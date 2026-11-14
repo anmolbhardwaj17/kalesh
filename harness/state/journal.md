@@ -722,3 +722,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 02:18 mentor message mmwgvorya handled: Your 28 interiors are uploaded and safe; the task that puts them in shops (P2-056) had not started. Now top priority and next on a free builder, matched to each shop's trade.
 - 2026-11-15 02:19 [P2-082] added: Doors, shutters, gates and close-range wall surfaces to the Watch Dogs 2 bar
 - 2026-11-15 02:19 mentor message mmwgvq9lv handled: You're right, those doors are flat panels and should never have passed. P2-082 rebuilds doors, shutters, gates and walls to the WD2 bar at close range, with image cards for you where images beat code; checks now judge at 1.5 to 3 m.
+- 2026-11-15 02:24 [P2-083] added: Material library and the no-flat-colour check
+- 2026-11-15 02:24 [P2-084] added: Benchmark board: reference pairs, auto shots, one critic, ranked gap tasks
+- 2026-11-15 02:24 mentor message mmwgvwaw3 handled: Going ahead: P2-083 material library and the flat-colour check, P2-084 the benchmark board. Safeguard: the old checks stay until the new system, replayed on the old build, catches every complaint you made these three days on its own.
