@@ -419,16 +419,22 @@ func test_flat_stand_ins_get_a_darker_twin() -> void:
 
 
 const StreetLamps := preload("res://render/street_lamps.gd")
+const StreetLampMeshes := preload("res://render/street_lamp_meshes.gd")
 const StylisedBScript := preload("res://render/styles/stylised_b.gd")
 
 
-## The shade fill is the preset's neutral warm grey with only a share of the sky's light, in every light: never blue
+## The shade fill is the preset's neutral warm grey with only a share of the sky's light by day (dusk and night: a cool grey); never blue
 ## (FIDELITY_BAR.md row 8); the sky is the stylised B sky shader with a disc by day and clouds in all four lights.
 func test_shade_is_warm_grey_and_the_sky_has_clouds_and_a_sun() -> void:
 	for light in ["dawn", "afternoon", "golden", "dusk", "night"]:
 		var p: Resource = DayCycle.key(light)
 		var c: Color = p.ambient_color
-		t.ok(c.b <= c.r and c.b <= c.g, "%s: the shade colour is not blue (%s)" % [light, c])
+		if light in ["dusk", "night"]:
+			# P2-075 round 2 (owner: "too yellow"): after sunset the shade is a cool blue-grey from the sky against the
+			# warm lamp pools, but a grey, never navy
+			t.ok(c.b >= c.r and c.b - c.r <= 0.1, "%s: the shade is a cool grey (%s)" % [light, c])
+		else:
+			t.ok(c.b <= c.r and c.b <= c.g, "%s: the shade colour is not blue (%s)" % [light, c])
 		t.ok(p.ambient_sky_share <= 0.4, "%s: at most 40%% of the fill from the sky (%.2f)" % [light, p.ambient_sky_share])
 		t.ok(p.shadow_tint.z <= p.shadow_tint.x + 0.005, "%s: the grade does not push shade toward blue" % light)
 		t.ok(p.cloud_cover > 0.0, "%s: a cloud layer" % light)
@@ -444,7 +450,7 @@ func test_shade_is_warm_grey_and_the_sky_has_clouds_and_a_sun() -> void:
 func test_street_lamp_kerb_points() -> void:
 	# a lane running north (-Z) along x = 0, 100 m long, 3.5 m wide
 	var pts := PackedVector3Array([Vector3(0, 0, 0), Vector3(0, 0, -50), Vector3(0, 0, -100)])
-	var f: Array = StreetLamps.kerb_points(pts, 3.5, 30.0)
+	var f: Array = StreetLampMeshes.kerb_points(pts, 3.5, 30.0)
 	t.ok(f.size() == 6, "3 stations, 2 sides (%d)" % f.size())
 	var q: Vector3 = f[0][0]
 	t.near(q.x, -(1.75 + 1.3), 1e-4, "the kerb side of a north lane is west (left when traffic keeps left)")
@@ -452,6 +458,44 @@ func test_street_lamp_kerb_points() -> void:
 	t.ok((f[0][1] as Vector3).is_equal_approx(Vector3(1, 0, 0)), "the kerb lamp faces the lane (east)")
 	t.near((f[1][0] as Vector3).x, 1.75 + 1.3, 1e-4, "the right side lamp is east")
 	t.near((f[4][0] as Vector3).z, -75.0, 1e-4, "spacing carries over the segment joint")
+
+
+## Lamp colours by area (P2-075): warm white LED outside the old city (arterials, CP, Lutyens), part sodium on the old
+## city poles and warm bulbs in its galis; the decal pool texture falls off from a bright middle to nothing at the rim.
+func test_street_lamp_colours_by_area() -> void:
+	var led := 0
+	var sodium := 0
+	for k in 100:
+		var h := (k + 0.5) / 100.0
+		var c: Color = StreetLamps.lamp_colour(false, false, h)
+		t.ok(c == StreetLamps.LED_4000 or c == StreetLamps.LED_3500, "outside the old city every pole is LED (%.2f)" % h)
+		if StreetLamps.lamp_colour(true, false, h) == StreetLamps.SODIUM:
+			sodium += 1
+		else:
+			led += 1
+	t.ok(sodium >= 6 and sodium <= 20, "about 1 in 8 old city poles is sodium, an accent (%d)" % sodium)
+	t.ok(StreetLamps.lamp_colour(true, true, 0.1) == StreetLamps.BULB, "an old city gali bracket is a warm bulb")
+	# LED warm white is far less saturated than sodium (3500 to 4000 K against about 2000 K)
+	var sat := func(c: Color) -> float: return (c.r - c.b) / c.r
+	t.ok(sat.call(StreetLamps.LED_4000) < 0.35 and sat.call(StreetLamps.SODIUM) > 0.6, "LED is near white, sodium orange")
+	var tex: ImageTexture = StreetLampMeshes.pool_texture(32)
+	var img := tex.get_image()
+	t.ok(img.get_pixel(16, 16).r > 0.8, "the pool is bright in the middle")
+	t.ok(img.get_pixel(0, 16).r < 0.03 and img.get_pixel(0, 0).r < 0.01, "and nothing at the rim")
+	# a few dead and flickering lamps per long street, the rest lit; a flicker stays in 0..1 and dips sometimes
+	var dead := 0
+	var flick := 0
+	for k in 1000:
+		var st := StreetLampMeshes.lamp_state((k + 0.5) / 1000.0)
+		dead += 1 if st == StreetLampMeshes.DEAD else 0
+		flick += 1 if st == StreetLampMeshes.FLICKER else 0
+	t.ok(dead >= 15 and dead <= 40 and flick >= 10 and flick <= 30, "about 1 in 40 dead, 1 in 50 flickering (%d, %d)" % [dead, flick])
+	var lo := 1.0
+	for k in 600:
+		var f := StreetLampMeshes.flicker(k * 0.05, 7)
+		t.ok(f >= 0.0 and f <= 1.0, "flicker in 0..1")
+		lo = minf(lo, f)
+	t.ok(lo < 0.2, "a flickering lamp blinks out now and then (%.2f)" % lo)
 
 
 func test_stylised_b_dark_stand_ins_are_neutral_grey() -> void:
@@ -466,3 +510,35 @@ func test_stylised_b_dark_stand_ins_are_neutral_grey() -> void:
 	t.ok(StylisedBScript.neutral_dark(lawn).is_equal_approx(lawn), "a coloured stand-in keeps its colour")
 	var path := Color(0.66, 0.64, 0.6).srgb_to_linear()
 	t.ok(StylisedBScript.neutral_dark(path).is_equal_approx(path), "a light stand-in keeps its colour")
+
+
+## P2-075 round 3: at night the light flat stand-ins of the city (footways, ground, lawns) are darker and cooler, the
+## asphalt and the lane markings keep theirs, and by day nothing moves; the lamp rig's real lights stay few and short.
+func test_night_flat_stand_ins_and_the_lamp_budget() -> void:
+	var luma := func(c: Color) -> float: return c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722
+	var g := Stylised.FLAT_GAIN
+	var walk := Color(0.7, 0.6, 0.52).srgb_to_linear() * g
+	var nw: Color = StylisedBScript.night_flat(walk, 1.0)
+	t.ok(luma.call(nw) < luma.call(walk) * 0.8, "a tan footway is darker at night (%.3f to %.3f)" % [luma.call(walk), luma.call(nw)])
+	t.ok(nw.r / nw.b < walk.r / walk.b * 0.7, "and cooler (red over blue %.2f to %.2f)" % [walk.r / walk.b, nw.r / nw.b])
+	var lawn := Color(0.42, 0.55, 0.32).srgb_to_linear() * 0.58
+	var nl: Color = StylisedBScript.night_flat(lawn, 1.0)
+	t.ok(nl.g > nl.r and nl.g >= nl.b and nl.b / nl.r > lawn.b / lawn.r * 1.3, "a lawn stays green and loses its olive (%s)" % nl)
+	t.ok(StylisedBScript.night_flat(walk, 0.0).is_equal_approx(walk), "by day nothing moves")
+	var road := Color(0.22, 0.22, 0.24).srgb_to_linear()
+	t.ok(StylisedBScript.night_flat(road, 1.0).is_equal_approx(road), "asphalt keeps its albedo")
+	var mark := Color(0.92, 0.92, 0.86).srgb_to_linear() * g
+	t.ok(StylisedBScript.night_flat(mark, 1.0).is_equal_approx(mark), "lane markings stay white")
+	# a twin follows the night on a relight and comes back by day
+	var st := _style("stylised_b", "night")
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.7, 0.6, 0.52)
+	m.set_meta(Stylised.FLAT_META, true)
+	var tw: StandardMaterial3D = st.material_for(m)
+	var day := _style("stylised_b", "afternoon")
+	var td: StandardMaterial3D = day.material_for(m)
+	t.ok(tw.albedo_color.get_luminance() < td.albedo_color.get_luminance() - 0.03, "the night twin is darker than the day twin")
+	# the cost levers (FIDELITY_BAR lights line, city_lamps_cost): few real lights, the long reach only for the sheen
+	t.ok(StreetLamps.MAX_LIGHTS <= 16 and StreetLamps.MAX_SHEEN <= 6, "at most 16 real lights, 6 of them long")
+	t.ok(StreetLamps.POOL_RANGE <= 26.0 and StreetLamps.SHEEN_RANGE <= 36.0, "short pool lights")
+	t.ok(StreetLamps.FILL_OLD < 1.0 and StreetLamps.GLOW_OLD < 1.0, "less fill in the old city")
