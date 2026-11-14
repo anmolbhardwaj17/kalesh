@@ -151,3 +151,44 @@ func test_a_lead_body_plays_mixamo_with_layers() -> void:
 	# freed now, not at the end of the frame: a later suite counts the engine's objects
 	tree.root.remove_child(h)
 	h.free()
+
+
+## P2-081: the wave is one handed. Mixamo's waving_gesture shrugs the free (left) shoulder 21 to 24 degrees up and
+## forward with the elbow out, a hump over the arm on Danny's padded jacket; the upper mask leaves that arm to the idle.
+func test_the_wave_leaves_the_free_arm_to_the_locomotion() -> void:
+	var h := Humanoid.new()
+	tree.root.add_child(h)
+	t.ok(h.setup("danny"), "Danny's body builds")
+	if h.layers == null:
+		t.ok(false, "Danny's body has the layers")
+		tree.root.remove_child(h)
+		h.free()
+		return
+	var sk := h.skeleton
+	var clav := sk.find_bone("LeftShoulder")
+	var r_arm := sk.find_bone("RightUpperArm")
+	var lift := func() -> float:
+		var r := sk.get_bone_rest(clav).basis.get_rotation_quaternion()
+		return rad_to_deg((r.inverse() * sk.get_bone_pose_rotation(clav)).get_angle())
+	for i in 30:
+		h.step(1.0 / 60.0, "ground", 0.0, false, "")
+	var idle_lift: float = lift.call()
+	var arm0 := sk.get_bone_pose_rotation(r_arm)
+	t.ok(h.upper("wave"), "the wave starts")
+	var worst := 0.0
+	for i in 55:
+		h.step(1.0 / 60.0, "ground", 0.0, false, "")
+		worst = maxf(worst, absf(float(lift.call()) - idle_lift))
+	var waved := rad_to_deg(arm0.angle_to(sk.get_bone_pose_rotation(r_arm)))
+	t.ok(waved > 20.0, "the right arm waves (%.1f deg)" % waved)
+	t.less(worst, 6.0, "the free left clavicle stays the idle's (largest change %.1f deg; the clip alone turns it 22 more)" % worst)
+	var path := NodePath(Layers.P + "LeftUpperArm")
+	t.ok(not h.layers._up_blend.is_path_filtered(path), "the left arm is out of the wave's mask")
+	# a two handed action asked while the wave shows: the wave eases out first, then the mask takes both arms back
+	t.ok(h.upper("pistol"), "the pistol aim is asked during the wave")
+	for i in 40:
+		h.step(1.0 / 60.0, "ground", 0.0, false, "")
+	t.ok(h.layers._up_blend.is_path_filtered(path) and h.layers.upper_action == "pistol" and h.layers.upper_w > 0.5,
+		"then the pistol plays with both arms (w %.2f)" % h.layers.upper_w)
+	tree.root.remove_child(h)
+	h.free()
