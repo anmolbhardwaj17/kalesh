@@ -696,3 +696,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 01:17 [P2-078] added: Area layout study for every pilot area: satellite plus street level, before any area pass
 - 2026-11-15 01:17 mentor message mmwgthwus handled: You're right: CP is not built to its real layout yet (generic shops on every floor, no parking). P2-078 (top priority) studies every area from satellite and street level first: block use, floor use, parking, parks, entrances; the area passes can't start without it.
 - 2026-11-15 01:17 [P2-078] start (attempt 1): Area layout study for every pilot area: satellite plus street level, before any area pass
+- 2026-11-15 01:19 mentor message mmwgtkf4t handled: Yes: CP gets modern boards (channel letters, clean fascia, glass fronts). Sent to the layout study (each area gets a signage and shopfront style section) and noted on the sign photo task.

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T19:47:45.731Z",
+  "updated": "2026-11-14T19:49:25.382Z",
   "phases": [
     {
       "id": "P0",
@@ -5274,7 +5274,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-15: CP has many modern stores: backlit channel letters, clean acrylic fascia, glass fronts, minimal signage within the colonnade fascia line; old painted boards are rare there. Board style mix per area from the P2-078 layout studies."
+      ],
       "created": "2026-11-14T17:20:37.299Z",
       "model": "sonnet"
     },
