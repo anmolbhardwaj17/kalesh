@@ -763,3 +763,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:36 [P2-046] moved P2 -> P2, priority 1
 - 2026-11-15 03:36 [P2-046] edited: desc+
 - 2026-11-15 03:36 mentor message mmwgyglgr handled: Agreed. The pillars on the Middle Circle faces go now (the parking builder has it in scope); P2-046 is top priority and measures every pilot road from the satellite views and photos, fixing the Middle Circle and any other wrong widths.
+- 2026-11-15 03:39 [P7-004] added: Centre additions: Karol Bagh (D24), Rashtrapati Bhavan and Parliament, Purana Qila, the Zoo, Raj Ghat, Sadar Bazar, Khari Baoli, Daryaganj
+- 2026-11-15 03:39 [P8-002] added: Far south additions: Sanjay Van (D25) and Hauz Khas Village with the Deer Park (D26)
+- 2026-11-15 03:39 mentor message mmwgyk4rk handled: Added to the map plan: Karol Bagh, Sanjay Van, Hauz Khas, Rashtrapati Bhavan and Parliament, Purana Qila, the Zoo, Raj Ghat, Sadar Bazar, Khari Baoli and Daryaganj for the release; Lotus Temple, Nehru Place, Lajpat Nagar, Sarojini, North Campus, Majnu ka Tilla, Chhatarpur, Saket and Tughlaqabad for later.
