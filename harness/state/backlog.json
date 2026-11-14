@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T23:39:26.885Z",
+  "updated": "2026-11-14T23:42:11.610Z",
   "phases": [
     {
       "id": "P0",
@@ -4807,13 +4807,14 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-14: shop fronts are bright boxes today; from the street you must see a little way inside each shop: open shutters showing a counter, shelves and goods by shop kind (sweets, cloth, hardware, phone), a shopkeeper or stool, a tube light or bulb lighting the inside, depth through windows. Near shops get a real shallow interior (1 to 2 m modelled), far ones a parallax interior map; night: lit interiors spill light onto the pavement.",
         "Owner 2026-11-14: shop insides look fake. Approach decided: near shops get a real shallow interior (counter, shelves, goods, tube light, 1 to 2 m modelled); everything behind uses interior mapping (parallax fake room) fed by the owner's AI shop interior images per shop kind (one-point perspective cards, day and night); never a flat image in the opening and no blur used to hide detail (glass gets a light reflection and slight dimming only).",
         "Owner 2026-11-15: his 28 interior images are uploaded and in public/assets (all 28 files present) but not used yet. Use them via interior mapping, matched to each shop's trade: a medical store shows medicine shelves and a counter, not the donut shelf every shop has now. Also the hanging Unani Dawakhana board shows black blotches; check with P2-071.",
-        "Owner 2026-11-15 shop_cp_night shot: thin black vertical bars across the shop glass (seams or gaps between room quads or frames showing black): a bug to fix in this task. Shopfronts show no glass or frame reflection."
+        "Owner 2026-11-15 shop_cp_night shot: thin black vertical bars across the shop glass (seams or gaps between room quads or frames showing black): a bug to fix in this task. Shopfronts show no glass or frame reflection.",
+        "attempt 1 failed: Verifier FAIL (about 6.5): rooms with depth, trade match and night all 8, big gain over the donut shelf; but black vertical bars across shop glass (unlit frame and door-bar quads at kit_modules.gd near 396, and room lookup falling outside the image to black; owner saw it), no glass reflection or Fresnel, upper windows still flat dark panes, kit_modules.gd 612 lines over the 600 limit (quick red, deterministic), rooms cost 0.65 to 0.73 ms at chandni_street vs 0.3 (load 13 to 15, not shown at low load). Branch task/P2-056-shop-interiors at 5d17f4e."
       ],
       "created": "2026-11-14T08:58:18.634Z",
       "started": "2026-11-14T22:06:02.145Z"
