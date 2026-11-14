@@ -799,3 +799,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 05:14 [P2-084] edited: desc+
 - 2026-11-15 05:14 mentor message mmwh1zd0x handled: Agreed: one consistent level per view, the WD2 and GTA V way. Interiors toned to the street, shells raised cheaply with tiling materials, trim sheets and decals, under measured budgets written from those games and checked against the M2.
 - 2026-11-15 05:17 [P2-056] start (attempt 2): Shop fronts and windows with depth: interior mapping, goods and awnings by area
+- 2026-11-15 05:17 mentor message mmwh22tdz handled: Told the vehicle builder: keep only what reads well and fits the budget, reject the rest with a reason on its card; one great model per type over several average.
