@@ -1,0 +1,579 @@
+// The streamed city's road surfaces in look B (P2-035): one lit shader for the tile materials of the road (the stand-in
+// flat colours before), picked by `surface`. Delhi as photographed (harness/design/areas/<area>.md "Road surface and
+// markings"): dark grounded asphalt, barely visible aggregate, darker polished tyre lanes, patches, cracks, oil, tyre
+// marks, damp patches, manhole covers and drain gratings, worn lane paint, worn zebra and stop line paint, painted kerb
+// stones where the area paints them, and dust, grit and litter swept to the kerbs. Nothing painted is crisp (OWNER_EYE).
+//   0 road     lane faces (UV: u 0..1 across the lane, v metres along; UV2: the marking codes of its two borders, 0 none
+//              (a gali: kerb to kerb), 1 dashed, 2 centre, 3 edge; tools/bake/mesh/stripfaces.ts borderMarks) and
+//              junction faces (UV and UV2 all 0: no lane frame)
+//   1 parking  kerbside parking lanes: the asphalt, more oil and dust, no paint
+//   2 gore     the painted gore between a slip road and its main road: worn white chevrons
+//   3 joint    a deck's expansion joint: a steel strip with ribs, rust and grit
+//   4 marking  stop lines and zebra bars (geometry 2 cm over the road; UV metres from the right-angle corner of its
+//              triangle, UV2 the rectangle's sides: game/world/systems/tile_mesh.gd mark_frames)
+//   5 kerb     kerb tops (lane frame) and kerb faces (no UV): concrete kerb stones, painted black and yellow or black and
+//              white in runs where the area paints them
+// The area style (game/data/road_style.json, sampled by world position): R wear, G paint, B kerb kind * 64 + share * 63,
+// A yellow centre (128) + drains * 127. The owner's images (game/render/road_look.gd loads them; 0 keeps the procedural
+// surface, the A/B): tex_road_asphalt_delhi (4 m a tile, anti-tiled), decal_road_marks_sheet, decal_road_wet_sheet.
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform int surface = 0;
+// the stand-in's colour after the look's tint (linear): the road's overall tone
+uniform vec3 tone = vec3(0.04, 0.038, 0.035);
+uniform sampler2D tex_asphalt : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_marks : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D tex_wet : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform float use_asphalt = 0.0;
+uniform float use_decals = 0.0;
+// the style grid twice (nearest for the kerb kind and flags, linear for wear and paint so areas blend)
+uniform sampler2D style_lin : filter_linear, repeat_disable;
+uniform sampler2D style_near : filter_nearest, repeat_disable;
+// world x, z of the grid's north-west corner, the cell size, 1 when a grid is set
+uniform vec4 style_rect = vec4(0.0, 0.0, 25.0, 0.0);
+uniform vec2 style_cells = vec2(1.0, 1.0);
+// the night sheen of P2-075 (stylised_b.gd NIGHT_ROUGHNESS and NIGHT_SPECULAR, set by road_look.gd on relight)
+uniform float night = 0.0;
+uniform float night_rough = 0.38;
+uniform float night_spec = 0.62;
+
+const vec3 ASPHALT_MEAN = vec3(0.1242, 0.1037, 0.0837);
+const vec4 MK_RECT[13] = {
+	vec4(0.033, 0.016, 0.949, 0.100), vec4(0.033, 0.105, 0.969, 0.211), vec4(0.627, 0.219, 0.826, 0.416),
+	vec4(0.016, 0.227, 0.348, 0.400), vec4(0.387, 0.229, 0.600, 0.404), vec4(0.879, 0.260, 0.979, 0.377),
+	vec4(0.027, 0.424, 0.221, 0.621), vec4(0.480, 0.424, 0.955, 0.590), vec4(0.268, 0.445, 0.426, 0.604),
+	vec4(0.045, 0.643, 0.934, 0.695), vec4(0.033, 0.719, 0.953, 0.775), vec4(0.061, 0.809, 0.402, 0.984),
+	vec4(0.506, 0.814, 0.896, 0.977)
+};
+const vec4 WET_RECT[3] = { vec4(0.031, 0.010, 0.449, 0.307), vec4(0.477, 0.020, 0.982, 0.322), vec4(0.025, 0.322, 0.469, 0.568) };
+const vec3 DUST = vec3(0.26, 0.225, 0.17);
+const vec3 GRIME = vec3(0.05, 0.045, 0.04);
+const vec3 PAINT_WHITE = vec3(0.56, 0.55, 0.51);
+const vec3 PAINT_YELLOW = vec3(0.6, 0.38, 0.02);
+const vec3 PAINT_BLACK = vec3(0.022, 0.021, 0.02);
+const vec3 CONCRETE = vec3(0.3, 0.285, 0.26);
+const float BIG = 99.0;
+
+varying vec3 v_w;
+// a kerb's direction in plan (tile_mesh.gd kerb_faces), one value a triangle
+varying flat vec2 v_al;
+
+void vertex() {
+	v_w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_al = COLOR.rg * 2.0 - 1.0;
+}
+
+// an integer hash of a point (to a thousandth): the usual fract(sin) and fract(p * k) hashes lose their low bits at
+// world coordinates times a cell count (a cell id of 1e5 times 456 is past float precision) and line up in rows
+float h2(vec2 p) {
+	uvec2 q = uvec2(ivec2(floor(p * 1000.0 + 0.5)));
+	uint h = (q.x * 1597334677u) ^ (q.y * 3812015801u);
+	h ^= h >> 16u;
+	h *= 2246822519u;
+	h ^= h >> 13u;
+	h *= 3266489917u;
+	h ^= h >> 16u;
+	return float(h) * (1.0 / 4294967296.0);
+}
+
+// value noise from a 256 px random texture (road_look.gd makes it): one filtered sample instead of four hashes, and its
+// mipmaps average the noise out where it is finer than a pixel, so detail fades instead of sparkling
+uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable;
+float n2(vec2 p) {
+	return texture(noise_tex, (p + 0.5) * (1.0 / 256.0)).r;
+}
+
+float fbm(vec2 p) {
+	return 0.5 * n2(p) + 0.3 * n2(p * 2.03 + 7.1) + 0.2 * n2(p * 4.11 + 3.7);
+}
+
+vec2 rot(vec2 p, float a) {
+	float c = cos(a);
+	float s = sin(a);
+	return vec2(c * p.x + s * p.y, -s * p.x + c * p.y);
+}
+
+// soft chips in a cell grid (cell metres), a share `density` of the cells holding one, irregular round shapes 0.2 to
+// 0.6 of a cell; anti-aliased by the footprint `fp` (metres a pixel) and faded to their mean cover once a chip is under
+// about two pixels, so it mips like a texture and never sparkles
+float chips(vec2 p, float cell, float density, float fp) {
+	float lod = smoothstep(0.2, 0.5, fp / cell);
+	if (lod > 0.999 || density <= 0.0) {
+		return density * 0.3;
+	}
+	vec2 g = p / cell;
+	vec2 id = floor(g);
+	vec2 f = fract(g);
+	float aa = fp / cell + 0.02;
+	float cov = 0.0;
+	for (int j = -1; j <= 1; j++) {
+		for (int i = -1; i <= 1; i++) {
+			vec2 o = vec2(float(i), float(j));
+			vec2 cid = id + o;
+			if (h2(cid + 0.37) < density) {
+				vec2 ctr = o + 0.25 + 0.5 * vec2(h2(cid + 1.1), h2(cid + 2.3));
+				float r = 0.2 + 0.25 * h2(cid + 3.7);
+				vec2 d = (f - ctr) * vec2(1.0, 0.6 + 0.8 * h2(cid + 5.1));
+				float dd = length(d) - r + 0.26 * (n2(g * 3.1) - 0.5) + 0.12 * (n2(g * 7.3 + 4.0) - 0.5);
+				cov = max(cov, smoothstep(aa, -aa, dd));
+			}
+		}
+	}
+	return mix(cov, density * 0.3, lod);
+}
+
+// an image tile without a visible repeat (after Inigo Quilez's texture variation, as tunnel_lit.gdshader)
+vec3 notile(vec2 x) {
+	float k = n2(x * 0.9 + 5.0) * 8.0;
+	vec2 dx = dFdx(x);
+	vec2 dy = dFdy(x);
+	float ia = floor(k);
+	vec3 a = textureGrad(tex_asphalt, x + sin(vec2(3.0, 7.0) * ia), dx, dy).rgb;
+	vec3 b = textureGrad(tex_asphalt, x + sin(vec2(3.0, 7.0) * (ia + 1.0)), dx, dy).rgb;
+	vec3 d = a - b;
+	return mix(a, b, smoothstep(0.2, 0.8, fract(k) - 0.1 * (d.x + d.y + d.z)));
+}
+
+// one item of a decal sheet (rect r, the sheet 4 m across) at p metres from its middle in its own frame, sz metres
+vec4 decal(sampler2D t, vec4 r, vec2 p, vec2 sz, vec2 dpx, vec2 dpy) {
+	vec2 q = p / sz + 0.5;
+	float inside = step(0.0, q.x) * step(0.0, q.y) * step(q.x, 1.0) * step(q.y, 1.0);
+	vec2 span = r.zw - r.xy;
+	return textureGrad(t, r.xy + clamp(q, 0.0, 1.0) * span, dpx / sz * span, dpy / sz * span) * inside;
+}
+
+// the area style at a world point: x wear, y paint (blended), z kerb byte, w flags byte (nearest)
+vec4 style_at(vec2 w) {
+	if (style_rect.w < 0.5) {
+		return vec4(0.5, 0.6, 0.0, 0.0);
+	}
+	vec2 g = (w - style_rect.xy) / style_rect.z;
+	vec2 lin = texture(style_lin, g / style_cells).rg;
+	ivec2 c = clamp(ivec2(floor(g)), ivec2(0), ivec2(style_cells) - 1);
+	vec2 cat = texelFetch(style_near, c, 0).ba * 255.0;
+	return vec4(lin, cat);
+}
+
+// the asphalt's own colour at w (shared by the road and the paint on it, so worn paint shows the same road)
+vec3 asphalt(vec2 w, float near, float wear) {
+	vec3 c = tone * (0.82 + 0.3 * fbm(w * 0.07)) * (0.95 + 0.1 * n2(w * 1.3));
+	// older, greyer, more open asphalt where the area is worn; fresher, blacker strips here and there
+	float fresh = smoothstep(0.62, 0.7, fbm(w * 0.021 + 3.0)) * (1.0 - wear);
+	c = mix(c, c * vec3(1.18, 1.16, 1.12), wear * 0.5 * smoothstep(0.3, 0.7, fbm(w * 0.045 + 11.0)));
+	c *= 1.0 - 0.25 * fresh;
+	if (use_asphalt > 0.5) {
+		vec3 det = notile(w / 4.0) / ASPHALT_MEAN;
+		det = mix(vec3(dot(det, vec3(0.3, 0.6, 0.1))), det, 0.45);
+		c *= mix(vec3(1.0), det, 0.55 * (0.35 + 0.65 * near));
+	} else {
+		c *= 1.0 + (n2(w * 55.0) - 0.5) * 0.22 * near + (n2(w * 13.0) - 0.5) * 0.1 * near;
+	}
+	return c;
+}
+
+// worn paint over road colour `under`: the paint's tone fades, chips through, carries grit and tyre dirt
+vec3 worn_paint(vec3 paint, vec3 under, vec2 w, float wear, float fresh, out float gone) {
+	float n = n2(w * vec2(3.1, 2.9)) * 0.45 + n2(w * 11.0) * 0.35 + n2(w * 29.0) * 0.2;
+	float t = 0.86 - 0.2 * wear * (1.0 - fresh);
+	gone = smoothstep(t, t + 0.03, n + 0.12 * fbm(w * 0.15));
+	float fade = clamp(0.12 + 0.45 * wear * (1.0 - 0.6 * fresh) + 0.3 * (fbm(w * 0.37 + 2.0) - 0.5), 0.0, 0.85);
+	vec3 c = mix(paint, mix(under * 1.4, DUST, 0.45), fade);
+	float dirt = smoothstep(0.45, 0.85, n2(w * vec2(4.0, 3.7) + 9.0));
+	c = mix(c, GRIME * 1.4, dirt * 0.4 * (0.4 + wear));
+	c *= 0.9 + 0.16 * n2(w * 70.0);
+	return c;
+}
+
+void fragment() {
+	vec2 w = v_w.xz;
+	float dist = length(VERTEX);
+	float near = clamp(1.0 - dist / 45.0, 0.0, 1.0);
+	vec4 st = style_at(w);
+	float wear = st.x;
+	float paint_lvl = st.y;
+	float kerb_kind = floor(st.z / 64.0);
+	float kerb_share = mod(st.z, 64.0) / 63.0;
+	bool yellow = st.w >= 127.5;
+	float drains = mod(st.w, 128.0) / 127.0;
+	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+
+	// the lane frame from the screen derivatives: metres across the lane (u is 0..1) and the along direction
+	vec2 dwx = dFdx(w);
+	vec2 dwy = dFdy(w);
+	mat2 jt = mat2(vec2(dwx.x, dwy.x), vec2(dwx.y, dwy.y));
+	float det = determinant(jt);
+	vec2 gu = vec2(0.0);
+	vec2 gv = vec2(0.0);
+	vec2 du = vec2(dFdx(UV.x), dFdy(UV.x));
+	vec2 dv = vec2(dFdx(UV.y), dFdy(UV.y));
+	if (abs(det) > 1e-12) {
+		mat2 ij = inverse(jt);
+		gu = ij * du;
+		gv = ij * dv;
+	}
+	float lgv = length(gv);
+	float lane_w = 1.0 / max(length(gu), 1e-4);
+	bool lane = lgv > 0.3 && lgv < 3.0 && lane_w > 0.8 && lane_w < 12.0;
+	vec2 along = lane ? gv / lgv : vec2(0.0, 1.0);
+	float s = UV.y;
+
+	vec3 c;
+	// how much lane or gore paint covers this pixel (paint keeps its own sheen at night)
+	float paint_a = 0.0;
+	float rough = 0.9;
+	float spec = 0.35;
+	float ao = 1.0;
+
+	if (surface == 0 || surface == 1 || surface == 2) {
+		c = asphalt(w, near, wear);
+		float cl = lane ? floor(UV2.x + 0.5) : -1.0;
+		float cr = lane ? floor(UV2.y + 0.5) : -1.0;
+		float dl = lane ? UV.x * lane_w : BIG;
+		float dr = lane ? (1.0 - UV.x) * lane_w : BIG;
+		float aa = lane ? max(fwidth(UV.x) * lane_w, 0.004) : 0.01;
+		// tyre lanes: two darker, polished bands a lane, their edges wandering
+		float track = 0.0;
+		if (lane && surface == 0) {
+			float x = UV.x * lane_w - lane_w * 0.5 + 0.12 * (n2(vec2(s * 0.06, 3.0)) - 0.5);
+			track = smoothstep(0.42, 0.12, abs(abs(x) - 0.82)) * (0.55 + 0.45 * n2(vec2(s * 0.25, 1.0 + step(0.0, x))));
+			c *= 1.0 - 0.2 * track * (0.6 + 0.4 * wear);
+		}
+		// edges: the kerb side of an edge lane (code 3) or of a gali (code 0)
+		float e = BIG;
+		if (lane) {
+			if (cl > 2.5 || cl < 0.5) e = min(e, dl);
+			if (cr > 2.5 || cr < 0.5) e = min(e, dr);
+		}
+		float oil = 0.0;
+		float damp = 0.0;
+		float cover = 0.0;
+		float patchy = 0.0;
+		if (dist < 110.0) {
+			if (use_decals > 0.5) {
+				vec2 dpx = dwx;
+				vec2 dpy = dwy;
+				// the marks sheet: one item at most per 10 m world cell, more where the area is worn; long items lie along
+				// the lane, round ones any way
+				vec2 cid = floor(w / 10.0);
+				float h = h2(cid + 17.0);
+				float more = 0.35 + 0.65 * wear;
+				int k = -1;
+				float turn = 0.0;
+				float sc = 1.0;
+				float la = atan(along.x, along.y);
+				if (h < 0.12 * more) { k = 3; }
+				else if (h < 0.2 * more) { k = 4; }
+				else if (h < 0.2 * more + 0.12) { k = 2; turn = h2(cid + 31.0) * 6.283; sc = 0.75; }
+				else if (h < 0.2 * more + 0.2) { k = 5; turn = h2(cid + 31.0) * 6.283; }
+				else if (h < 0.3 * more + 0.2) { k = h2(cid + 4.0) < 0.5 ? 0 : 1; sc = 0.55 + 0.4 * h2(cid + 37.0); turn = (h2(cid + 23.0) - 0.5) * 1.2; }
+				else if (h < 0.3 * more + 0.25) { k = 7; sc = 0.9; turn = (h2(cid + 23.0) - 0.5) * 0.3; }
+				else if (h < 0.3 * more + 0.28) { k = 11; sc = 0.6; turn = h2(cid + 31.0) * 6.283; }
+				else if (h < 0.3 * more + 0.3 + 0.06 * wear) { k = 12; sc = 0.6; turn = h2(cid + 31.0) * 6.283; }
+				if (k >= 0) {
+					if (k == 0 || k == 1 || k == 7 || k == 3 || k == 4) {
+						turn += lane ? -la + 1.5708 : h2(cid + 29.0) * 6.283;
+					}
+					vec4 r = MK_RECT[k];
+					vec2 sz = (r.zw - r.xy) * 4.0 * sc;
+					float rad = length(sz) * 0.5 + 0.1;
+					vec2 room = vec2(max(10.0 - 2.0 * rad, 0.0));
+					vec2 ctr = (cid + 0.5) * 10.0 + (vec2(h2(cid + 41.0), h2(cid + 43.0)) - 0.5) * room;
+					vec4 d = decal(tex_marks, r, rot(w - ctr, turn), sz, rot(dpx, turn), rot(dpy, turn));
+					float a = smoothstep(0.1, 0.55, d.a);
+					vec3 dc = (k == 2 || k == 5) ? d.rgb * 0.75 : min(d.rgb / ASPHALT_MEAN, vec3(1.35)) * tone * (k == 3 || k == 4 ? 0.8 : 0.92);
+					c = mix(c, dc, a * (k == 11 ? 0.5 : 0.9));
+					oil = (k == 2 || k == 5) ? a : 0.0;
+					patchy = (k == 3 || k == 4) ? a : 0.0;
+				}
+				// the wet sheet: a damp patch or a puddle in a 24 m cell now and then (wetter in the old city)
+				vec2 wid = floor(w / 24.0);
+				if (h2(wid + 53.0) < 0.06 + 0.1 * wear + 0.1 * drains) {
+					int wk = int(h2(wid + 59.0) * 2.99);
+					vec4 r = WET_RECT[wk];
+					vec2 sz = (r.zw - r.xy) * 4.0 * 0.9;
+					float ang = h2(wid + 61.0) * 6.283;
+					vec2 ctr = (wid + 0.5) * 24.0 + (vec2(h2(wid + 67.0), h2(wid + 71.0)) - 0.5) * 18.0;
+					vec4 d = decal(tex_wet, r, rot(w - ctr, ang), sz, rot(dpx, ang), rot(dpy, ang));
+					damp = smoothstep(0.1, 0.55, d.a);
+					c *= 1.0 - 0.35 * damp;
+				}
+				// a manhole cover in about half the 30 m cells, in the lanes
+				if (lane && surface == 0) {
+					vec2 mid = floor(w / 30.0);
+					if (h2(mid + 7.0) < 0.5) {
+						vec2 mc = (mid + 0.5) * 30.0 + (vec2(h2(mid + 8.0), h2(mid + 9.0)) - 0.5) * 26.0;
+						float ma = h2(mid + 3.0) * 6.283;
+						vec4 r6 = MK_RECT[6];
+						vec4 dm = decal(tex_marks, r6, rot(w - mc, ma), (r6.zw - r6.xy) * 4.0 * 0.8, rot(dpx, ma), rot(dpy, ma));
+						cover = smoothstep(0.1, 0.55, dm.a);
+						c = mix(c, min(dm.rgb, vec3(0.3)) * 0.55, cover);
+						// the cover sits a little proud or sunk: a dark ring of tar round it
+						c *= 1.0 - 0.45 * smoothstep(0.05, 0.0, abs(length(w - mc) - 0.33));
+					}
+				}
+				// a drain grating at the kerb every 20 to 35 m of an edge lane (not on a gali: it drains to its channel)
+				if (lane && e < 1.0 && surface == 0 && drains < 0.5) {
+					float side = dl < dr ? 0.0 : 1.0;
+					float gk = floor(s / 27.0);
+					if (h2(vec2(gk, side + 11.0)) < 0.7) {
+						float gs = (gk + 0.25 + 0.5 * h2(vec2(gk, side + 13.0))) * 27.0;
+						vec2 gp = vec2(e - 0.32, s - gs);
+						vec4 r8 = MK_RECT[8];
+						float sg = side < 0.5 ? lane_w : -lane_w;
+						vec4 dg = decal(tex_marks, r8, gp, (r8.zw - r8.xy) * 4.0 * 0.78, vec2(du.x * sg, dv.x), vec2(du.y * sg, dv.y));
+						float ga = smoothstep(0.1, 0.55, dg.a);
+						c = mix(c, min(dg.rgb, vec3(0.3)) * 0.5, ga);
+						cover = max(cover, ga);
+					}
+				}
+			} else {
+				// procedural stand-ins for the sheets: oil stains, patch repairs, cracks, a manhole cover
+				vec2 oid = floor(w / 7.0);
+				vec2 of = w - (oid + 0.5) * 7.0 - (vec2(h2(oid + 2.0), h2(oid + 5.0)) - 0.5) * 3.0;
+				oil = step(0.8, h2(oid)) * smoothstep(0.9, 0.3, length(of * vec2(1.0, 0.6)) + 0.5 * n2(w * 2.3));
+				c *= 1.0 - 0.35 * oil;
+				vec2 pid = floor(w / 11.0);
+				vec2 pf = w - (pid + 0.5) * 11.0;
+				vec2 hs = vec2(1.0 + 1.6 * h2(pid), 0.7 + 0.6 * h2(pid + 9.0));
+				float pd = max(abs(pf.x) - hs.x, abs(pf.y) - hs.y);
+				float has = step(1.0 - 0.18 * (0.3 + wear), h2(pid + 3.0));
+				patchy = has * smoothstep(0.02, -0.02, pd);
+				c *= 1.0 - has * (0.15 * patchy + 0.3 * smoothstep(0.03, 0.0, abs(pd)));
+				float crack = (1.0 - smoothstep(0.0, 0.012, abs(n2(w * 0.45 + 3.0) - 0.5))) * smoothstep(0.55, 0.7, n2(w * 0.06 + 9.0)) * wear;
+				c *= 1.0 - 0.45 * crack * near;
+				damp = smoothstep(0.7, 0.76, fbm(w * 0.05 + 9.0)) * (0.4 + wear);
+				c *= 1.0 - 0.3 * damp;
+				if (lane && surface == 0) {
+					vec2 mid = floor(w / 30.0);
+					vec2 md = w - (mid + 0.5) * 30.0 - (vec2(h2(mid + 8.0), h2(mid + 9.0)) - 0.5) * 26.0;
+					float mr = length(md);
+					cover = step(h2(mid + 7.0), 0.5) * smoothstep(0.32, 0.30, mr);
+					float ribs = step(0.5, fract(md.x * 9.0)) * step(0.5, fract(md.y * 9.0));
+					c = mix(c, vec3(0.04) * (1.0 + 0.7 * ribs * near), cover);
+				}
+			}
+		}
+		// open drains in the old city: a channel along the kerb edge under concrete slabs, some missing or broken
+		float drain = 0.0;
+		if (lane && e < 0.6 && drains > 0.02) {
+			float side = dl < dr ? 0.0 : 1.0;
+			float run = floor(s / 30.0);
+			if (h2(vec2(run, side + 41.0)) < drains) {
+				float dw = 0.32 + 0.06 * h2(vec2(run, side + 43.0));
+				float in_ch = smoothstep(dw + aa, dw - aa, e);
+				float slab = floor(s / 0.62);
+				float open = step(0.72, h2(vec2(slab, side + run * 7.0)));
+				float joint = smoothstep(0.03, 0.0, abs(fract(s / 0.62) - 0.5) - 0.47);
+				vec3 sc = CONCRETE * (0.75 + 0.3 * h2(vec2(slab, 5.0))) * (0.8 + 0.25 * n2(w * 9.0));
+				sc = mix(sc, DUST, 0.35 * n2(w * 3.0 + slab));
+				sc *= 1.0 - 0.5 * joint;
+				// the channel: black water and sludge between two lips
+				vec3 ch = mix(vec3(0.012, 0.012, 0.01), vec3(0.04, 0.035, 0.02), n2(w * 6.0));
+				float lip = smoothstep(0.05, 0.0, abs(e - dw));
+				vec3 dcol = mix(sc, ch, open);
+				dcol = mix(dcol, CONCRETE * 0.6, lip * 0.7);
+				c = mix(c, dcol, in_ch);
+				drain = in_ch * open;
+				e = max(e - dw, 0.0);
+			}
+		}
+		// lane paint: dashed lines between lanes of one way, a centre line between the two ways, an edge line inside
+		// the kerb on painted main roads; each line half drawn by the lane on its side, its edges ragged
+		if (lane && surface == 0 && paint_lvl > 0.12 && dist < 160.0 && (lane_w > 2.9 || paint_lvl > 0.7)) {
+			float fresh = smoothstep(0.75, 1.0, paint_lvl) * step(0.55, h2(vec2(floor(s / 60.0), 3.0)));
+			float cov = 0.0;
+			vec3 pcol = PAINT_WHITE;
+			for (int side = 0; side < 2; side++) {
+				float code = side == 0 ? cl : cr;
+				float d = side == 0 ? dl : dr;
+				float sd = float(side) * 17.0;
+				float rag = 0.012 * (n2(vec2(s * 2.7, 3.0 + sd)) - 0.5) + 0.008 * (n2(vec2(s * 23.0, 5.0 + sd)) - 0.5) + 0.02 * (h2(vec2(floor(s / 9.0), 7.0)) - 0.5);
+				if (code > 0.5 && code < 1.5) {
+					float hw = 0.06 + rag;
+					float on = step(fract((s + 0.05 * (n2(vec2(d * 30.0, s)) - 0.5)) / 7.5), 0.4);
+					cov = max(cov, on * smoothstep(hw + aa, hw - aa, d));
+				} else if (code > 1.5 && code < 2.5) {
+					if (yellow) {
+						float hw = 0.05 + rag;
+						cov = max(cov, smoothstep(hw + aa, hw - aa, abs(d - 0.1)));
+						pcol = PAINT_YELLOW;
+					} else {
+						float hw = 0.075 + rag;
+						cov = max(cov, smoothstep(hw + aa, hw - aa, d));
+					}
+				} else if (code > 2.5) {
+					bool main_road = paint_lvl > 0.55 && ((cl < 2.5 || cr < 2.5) || paint_lvl > 0.85);
+					if (main_road) {
+						float hw = 0.07 + rag;
+						cov = max(cov, smoothstep(hw + aa, hw - aa, abs(d - 0.28)));
+					}
+				}
+			}
+			// an old line left beside a repaint now and then (the repaint a hand off)
+			if (cov > 0.0) {
+				float paint_wear = clamp(wear * 0.75 + (1.0 - paint_lvl) * 0.6, 0.0, 1.0);
+				float gone;
+				vec3 col = worn_paint(pcol * (1.0 + 0.08 * (h2(vec2(floor(s / 23.0), 9.0)) - 0.5)), c, w, paint_wear, fresh, gone);
+				// off-colour repaint stretches: creamier, or a whiter fresh coat
+				float rep = h2(vec2(floor(s / 31.0), 21.0));
+				col = mix(col, col * vec3(1.06, 1.0, 0.82), step(0.82, rep) * (pcol.b > 0.3 ? 1.0 : 0.0));
+				// tyre scuffs: dark rubber streaks along the lane over the paint
+				float scuff = smoothstep(0.62, 0.85, n2(vec2(s * 0.8, (UV.x * lane_w) * 14.0))) * (0.3 + 0.7 * wear);
+				col = mix(col, GRIME, scuff * 0.55);
+				// where the area's paint is faded, whole stretches of line are gone (a stretch in two or three left)
+				float keep = paint_lvl > 0.6 ? 1.0 : step(h2(vec2(floor(s / 14.0), 31.0)), (paint_lvl - 0.1) * 1.4) * (0.45 + paint_lvl);
+				float a = cov * (1.0 - gone) * keep * mix(1.0, 0.55, smoothstep(60.0, 150.0, dist));
+				c = mix(c, col, a);
+				rough = mix(rough, 0.62, a);
+				paint_a = a;
+			}
+		}
+		// the gore: worn white chevrons on the asphalt between the edge lines
+		if (surface == 2 && lane) {
+			float x = UV.x * lane_w;
+			float band = fract((s + x * 1.0) / 3.0);
+			float hw = 0.3 / 3.0;
+			float cov = smoothstep(hw + 0.01, hw - 0.01, abs(band - 0.5)) + smoothstep(0.08 + aa, 0.08 - aa, abs(min(x, lane_w - x) - 0.15));
+			float gone;
+			vec3 col = worn_paint(PAINT_WHITE, c, w, clamp(wear + 0.2, 0.0, 1.0), 0.0, gone);
+			paint_a = clamp(cov, 0.0, 1.0) * (1.0 - gone);
+			c = mix(c, col, paint_a);
+		}
+		// dust, grit and a little litter swept to the kerbs: an uneven band, a few centimetres to most of a metre
+		// wide, thicker where the area is dirty; junctions take a thin film of dust all over
+		float reach = 0.06 + (0.25 + 0.5 * wear) * fbm(vec2(s * 0.09, 1.0)) * fbm(vec2(s * 0.31, 4.0) + 2.0) * 2.2;
+		float drift = lane ? smoothstep(reach + 0.15, max(reach - 0.3, 0.0), e + 0.12 * (n2(w * 2.7) - 0.5)) : 0.0;
+		if (surface == 1) {
+			drift = max(drift, 0.35 + 0.3 * n2(w * 0.6));
+		}
+		float film = lane ? 0.0 : 0.12 + 0.18 * wear * fbm(w * 0.11);
+		c = mix(c, DUST, clamp(drift * (0.3 + 0.35 * n2(w * 3.3)) + film * n2(w * 0.8 + 5.0), 0.0, 0.85) * (1.0 - drain));
+		// grit: small light and dark stones, thicker in the band
+		vec2 fw = fwidth(w);
+		float fpw = max(fw.x, fw.y);
+		float gd = 0.02 + 0.3 * max(drift, film);
+		float grit = chips(w + 11.3, 0.022, gd, fpw);
+		c = mix(c, mix(vec3(0.03, 0.027, 0.024), DUST * 1.4, n2(w * 4.0 + 3.0)), grit * 0.45);
+		// litter in the band: a scrap of paper, plastic or a dry leaf now and then
+		vec2 lc = floor(w * 3.0);
+		vec2 lf = fract(w * 3.0) - 0.5;
+		float lh = h2(lc + 77.0);
+		float lit = step(0.9 - 0.06 * wear, lh) * step(0.35, drift) * smoothstep(0.12, 0.07, max(abs(lf.x + lf.y * 0.4), abs(lf.y) * 1.6));
+		vec3 lcol = lh > 0.985 ? vec3(0.55, 0.53, 0.48) : (lh > 0.96 ? vec3(0.08, 0.14, 0.35) : vec3(0.22, 0.13, 0.05));
+		c = mix(c, lcol, lit * near * (1.0 - clamp(max(fw.x, fw.y) * 6.0, 0.0, 1.0)));
+		// rough asphalt, a little smoother where tyres polish it, wet only on oil and damp patches
+		rough = min(rough, 0.92 - 0.12 * track - 0.55 * oil - 0.7 * damp * (0.5 + 0.5 * n2(w * 4.0)) - 0.25 * cover) + 0.05 * drift;
+		rough = mix(rough, 0.12, drain * 0.8);
+		spec = 0.35 + 0.15 * damp;
+		ao = 1.0 - 0.25 * smoothstep(0.5, 0.0, e);
+	} else if (surface == 3) {
+		// a steel expansion joint: ribs across, rust and grit in the gaps
+		c = mix(vec3(0.05, 0.048, 0.045), vec3(0.11, 0.06, 0.03), n2(w * 3.0));
+		float rib = step(0.5, fract(dot(w, vec2(0.7, 0.7)) * 8.0));
+		c *= 0.7 + 0.5 * rib;
+		c = mix(c, DUST, 0.3 * n2(w * 7.0));
+		rough = 0.55;
+		spec = 0.5;
+	} else if (surface == 4) {
+		// a stop line or a zebra bar: worn paint, ragged and uneven edges, chipped, dirty, scuffed by tyres
+		vec2 p = UV;
+		vec2 dim = max(UV2, vec2(0.01));
+		float dx = min(p.x, dim.x - p.x);
+		float dy = min(p.y, dim.y - p.y);
+		float inner = min(dx, dy);
+		float mark_id = h2(floor(w * 0.5) + 1.0);
+		float rag = 0.022 * (n2(w * 6.5) - 0.5) + 0.012 * (n2(w * 27.0) - 0.5) + 0.018 * mark_id;
+		float aa = max(fwidth(inner), 0.003);
+		float cov = smoothstep(rag - aa, rag + aa, inner);
+		vec3 under = asphalt(w, near, wear);
+		float fresh = step(0.86, mark_id) * smoothstep(0.7, 1.0, paint_lvl);
+		float gone;
+		vec3 col = worn_paint(PAINT_WHITE * (0.93 + 0.12 * mark_id), under, w, clamp(wear * 0.9 + (1.0 - paint_lvl) * 0.5, 0.0, 1.0), fresh, gone);
+		col = mix(col, col * vec3(1.05, 1.0, 0.84), step(0.75, h2(floor(w * 0.2) + 5.0)));
+		// tyre scuffs: dark streaks, heaviest in the wheel paths
+		float scuff = smoothstep(0.6, 0.85, n2(w * vec2(1.3, 1.3) + 3.0)) * smoothstep(0.4, 0.7, n2(w * 0.4 + 8.0));
+		col = mix(col, GRIME, scuff * (0.35 + 0.4 * wear));
+		float a = cov * (1.0 - gone);
+		if (a < 0.5 && dist < 80.0) {
+			discard;
+		}
+		c = mix(under * 0.9, col, smoothstep(0.5, 1.0, a));
+		rough = mix(0.88, 0.6, a);
+	} else {
+		// a kerb: concrete kerb stones, painted in alternate colours in runs where the area paints them. One wear for
+		// the top and the upright face: soft chips 1 to 10 cm (filtered, they fade to their mean when under two
+		// pixels), most on the arris and low on the face where tyres and feet hit, tyre scuffs and splash dirt low on
+		// the face, dust on the top; every term is anti-aliased so nothing sparkles in motion.
+		bool face = UV.y < -0.5;
+		float hk = face ? -UV.y - 1.0 : 0.0;
+		float hh = face ? max(UV2.x, 0.04) : 0.0;
+		// along the kerb: one direction a triangle from the mesh (tile_mesh.gd kerb_faces), so a stripe's place does
+		// not hang on screen derivatives
+		bool frame = length(gu) > 0.5;
+		vec2 al = normalize(v_al + vec2(1e-6, 0.0));
+		float ks = dot(w, al);
+		// metres from the arris: on the face up to its top, on the top in from the road side (the border coded 3)
+		float kw = 1.0 / max(length(gu), 1e-3);
+		float arris = face ? hh - hk : (frame ? (UV2.x > 2.5 ? UV.x * kw : (UV2.y > 2.5 ? (1.0 - UV.x) * kw : 0.3)) : 0.3);
+		vec2 sp = face ? vec2(ks, v_w.y) : vec2(ks, dot(w, vec2(-al.y, al.x)));
+		vec2 fs = fwidth(sp);
+		float fp = max(max(fs.x, fs.y), 1e-4);
+		float stone = floor(ks / 0.9);
+		vec3 base = CONCRETE * (0.85 + 0.22 * h2(vec2(stone, 4.0))) * (0.88 + 0.24 * fbm(w * 1.3));
+		float runs = h2(floor(ks / 40.0) + vec2(kerb_kind, 9.0));
+		bool painted = kerb_kind > 0.5 && runs < kerb_share;
+		// the joint between stones: a soft dark line, its place a little uneven
+		float jt = abs(fract(ks / 0.9 + 0.02 * (h2(vec2(stone, 2.0)) - 0.5)) - 0.5) * 0.9;
+		float joint = smoothstep(0.006 + fp, 0.0, 0.45 - jt);
+		float zone = face ? 0.06 + 0.95 * smoothstep(0.035, 0.0, arris) + 0.6 * smoothstep(0.05, 0.0, hk) : 0.06 + 0.95 * smoothstep(0.05, 0.0, arris);
+		float dens = clamp(zone * (0.3 + 0.6 * wear), 0.0, 0.8);
+		float chip = max(chips(sp, 0.045, dens, fp), chips(sp + 3.7, 0.11, dens * 0.5, fp));
+		if (painted) {
+			float kj = floor((ks + 0.03 * (h2(vec2(stone, 1.0)) - 0.5)) / 0.9);
+			bool dark = mod(kj, 2.0) < 0.5;
+			vec3 lightc = kerb_kind > 1.5 ? PAINT_WHITE * 1.05 : vec3(0.6, 0.41, 0.035);
+			vec3 pc = dark ? PAINT_BLACK : lightc;
+			// each stone its own coat: a repainted one a shade off, the rest faded unevenly (low frequency only)
+			float freshk = step(0.85, h2(vec2(kj, 4.0)));
+			pc *= 0.86 + 0.2 * h2(vec2(kj, 6.0)) + 0.08 * freshk;
+			float lum = dot(pc, vec3(0.3, 0.6, 0.1));
+			float fade = (0.12 + 0.3 * fbm(vec2(ks * 0.8, v_w.y * 2.0 + 5.0)) + 0.25 * wear) * (1.0 - 0.7 * freshk);
+			pc = mix(pc, mix(DUST * 1.3, base, 0.5), fade * (lum > 0.2 ? 0.55 : 0.4));
+			c = mix(pc, base * 0.9, chip);
+		} else {
+			c = mix(base, base * 0.7, chip * 0.6);
+		}
+		c *= 1.0 - 0.5 * joint;
+		if (face) {
+			// splash dirt from the road in an uneven band low down, and black tyre scuffs along the foot
+			float band = 0.03 + 0.07 * fbm(vec2(ks * 0.35, 3.0)) + 0.03 * n2(vec2(ks * 2.0, 9.0));
+			float dirt = smoothstep(band + 0.03, band - 0.03, hk) * (0.6 + 0.4 * fbm(vec2(ks * 3.0, hk * 8.0)));
+			c = mix(c, mix(DUST * 0.7, GRIME * 1.6, 0.6), dirt * (0.55 + 0.4 * wear));
+			// grime run down from the top in a few streaks
+			c = mix(c, c * 0.75, 0.5 * smoothstep(0.55, 0.8, n2(vec2(ks * 6.0, 1.0))) * smoothstep(0.0, hh, hk));
+			float scuff = smoothstep(0.55, 0.8, n2(vec2(ks * 0.7, 2.0))) * smoothstep(0.09, 0.02, hk) * smoothstep(0.3, 0.6, n2(vec2(ks * 0.13, 5.0)));
+			c = mix(c, vec3(0.02), scuff * 0.65);
+			ao = mix(0.7, 1.0, smoothstep(0.0, 0.1, hk));
+		} else {
+			// dust on the top, more on the side away from the road
+			float dust = (0.2 + 0.3 * fbm(w * 1.5)) * (0.5 + 0.5 * smoothstep(0.03, 0.2, arris));
+			c = mix(c, DUST, dust * (0.35 + 0.5 * wear));
+			ao = 1.0;
+		}
+		rough = 0.88;
+		spec = 0.3;
+	}
+	if (surface <= 3) {
+		// the asphalt at night: smoother, a stronger F0, so the lamps leave a soft streak (paint keeps its own sheen)
+		rough = mix(rough, min(rough, night_rough), night * (1.0 - paint_a));
+		spec = mix(spec, night_spec, night * (1.0 - paint_a));
+	} else if (surface == 5) {
+		spec = mix(spec, 0.0, night);
+	}
+	ALBEDO = c;
+	ROUGHNESS = clamp(rough, 0.05, 1.0);
+	SPECULAR = spec;
+	AO = ao;
+	AO_LIGHT_AFFECT = 0.3;
+}

@@ -164,3 +164,116 @@ func test_the_magnitude_rule_refuses_a_tile_with_a_vertex_far_outside() -> void:
 	bytes.encode_float(at, 10000.0)
 	var tile := TileT1.build_tile(bytes)
 	t.ok(not tile.ok and str(tile.get("error", "")).contains("margin"), "a vertex outside the tile plus its margin refuses the tile (%s)" % str(tile.get("error", "")))
+
+
+# ---------------------------------------------------------------- road surfaces (P2-035)
+
+
+func _arrays(pos: PackedVector3Array, idx: PackedInt32Array, uv := PackedVector2Array(), uv2 := PackedVector2Array()) -> Array:
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = pos
+	var n := PackedVector3Array()
+	for p in pos:
+		n.append(Vector3.UP)
+	a[Mesh.ARRAY_NORMAL] = n
+	a[Mesh.ARRAY_INDEX] = idx
+	if not uv.is_empty():
+		a[Mesh.ARRAY_TEX_UV] = uv
+		a[Mesh.ARRAY_TEX_UV2] = uv2
+	return a
+
+
+func test_a_painted_mark_gets_the_same_edge_distances_from_both_triangles() -> void:
+	var TileMesh: GDScript = load("res://world/systems/tile_mesh.gd")
+	# a zebra bar 0.5 m by 3 m, turned 30 degrees, as the bake draws it (two triangles sharing the diagonal)
+	var b := Basis(Vector3.UP, deg_to_rad(30.0))
+	var c := [Vector3(0, 0, 0), Vector3(0.5, 0, 0), Vector3(0.5, 0, 3.0), Vector3(0, 0, 3.0)]
+	var pos := PackedVector3Array()
+	for p: Vector3 in c:
+		pos.append(b * p + Vector3(100, 2, -40))
+	var out: Array = TileMesh.mark_frames(_arrays(pos, PackedInt32Array([0, 1, 2, 0, 2, 3])))
+	var uv: PackedVector2Array = out[Mesh.ARRAY_TEX_UV]
+	var uv2: PackedVector2Array = out[Mesh.ARRAY_TEX_UV2]
+	t.ok(uv.size() == 6 and (out[Mesh.ARRAY_INDEX] as PackedInt32Array).size() == 6, "every triangle gets its own three vertices")
+	var dims_ok := true
+	for k in 6:
+		var d := uv2[k]
+		dims_ok = dims_ok and absf(minf(d.x, d.y) - 0.5) < 1e-4 and absf(maxf(d.x, d.y) - 3.0) < 1e-4
+	t.ok(dims_ok, "UV2 holds the bar's two sides, 0.5 and 3 m, at every vertex")
+	# the middle of the bar is 0.25 m from its long edges and 1.5 m from its ends in either triangle's frame
+	for tri in 2:
+		var m := (uv[tri * 3] + uv[tri * 3 + 1] + uv[tri * 3 + 2]) / 3.0
+		var dm := uv2[tri * 3]
+		var inner := minf(minf(m.x, dm.x - m.x), minf(m.y, dm.y - m.y))
+		t.ok(inner > 0.0 and inner <= 0.25 + 1e-4, "triangle %d: its centroid lies inside the bar (%.3f m from the nearest edge)" % [tri, inner])
+
+
+func test_kerb_faces_carry_their_height_and_one_direction_with_the_top() -> void:
+	var TileMesh: GDScript = load("res://world/systems/tile_mesh.gd")
+	# a kerb running north-east: a top (lane UV, u across) and its upright face 0.15 m high on the road side
+	var al := Vector3(1, 0, -1).normalized()
+	var across := Vector3(1, 0, 1).normalized()
+	var o := Vector3(500, 10.15, -800)
+	var pos := PackedVector3Array([o, o + al * 2.0, o + al * 2.0 + across * 0.3, o + across * 0.3,
+		o, o + al * 2.0, o + al * 2.0 - Vector3(0, 0.15, 0), o - Vector3(0, 0.15, 0)])
+	var uv := PackedVector2Array([Vector2(0, 0), Vector2(0, 2), Vector2(1, 2), Vector2(1, 0), Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+	var uv2 := PackedVector2Array([Vector2(3, 0), Vector2(3, 0), Vector2(3, 0), Vector2(3, 0), Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+	var out: Array = TileMesh.kerb_faces(_arrays(pos, PackedInt32Array([0, 1, 2, 0, 2, 3, 4, 6, 5, 4, 7, 6]), uv, uv2))
+	var t1: PackedVector2Array = out[Mesh.ARRAY_TEX_UV]
+	var t2: PackedVector2Array = out[Mesh.ARRAY_TEX_UV2]
+	var col: PackedColorArray = out[Mesh.ARRAY_COLOR]
+	var p: PackedVector3Array = out[Mesh.ARRAY_VERTEX]
+	t.ok(t1.size() == 12 and col.size() == 12, "12 vertices, one colour each")
+	t.ok(t1[0] == uv[0] and t2[0] == uv2[0], "the top keeps its lane UV and codes")
+	var face_ok := true
+	for k in range(6, 12):
+		var h := -t1[k].y - 1.0
+		face_ok = face_ok and absf(h - (p[k].y - (o.y - 0.15))) < 1e-4 and absf(t2[k].x - 0.15) < 1e-4
+	t.ok(face_ok, "the face's UV.y is -1 minus the metres over its foot, UV2.x its 0.15 m height")
+	var dirs_ok := true
+	for k in 12:
+		var d := Vector2(col[k].r * 2.0 - 1.0, col[k].g * 2.0 - 1.0)
+		dirs_ok = dirs_ok and d.distance_to(Vector2(al.x, al.z)) < 1e-3
+	t.ok(dirs_ok, "the top and the face carry the same kerb direction (east and north, one sign)")
+
+
+func test_the_road_look_gives_tile_road_materials_its_shader_and_the_style_grid() -> void:
+	var RoadLook: GDScript = load("res://render/road_look.gd")
+	var TileMesh: GDScript = load("res://world/systems/tile_mesh.gd")
+	var look: RefCounted = RoadLook.new(false)
+	var info: Dictionary = look.info()
+	t.ok(info.style, "the style grid (game/data/road_style.json) loads")
+	var stand: Dictionary = TileMesh.stand_ins()
+	t.ok(str((stand["road"] as Material).get_meta(TileMesh.TILE_META, "")) == "road", "stand-ins carry their bake material name")
+	var m: ShaderMaterial = look.material("road", (stand["road"] as StandardMaterial3D).albedo_color)
+	t.ok(m != null and m.get_shader_parameter("surface") == 0 and (m.get_shader_parameter("style_rect") as Vector4).w == 1.0, "the road gets surface 0 with the grid set")
+	t.ok(look.material("road", Color.BLACK) == m, "one material a name")
+	t.ok(RoadLook.handles("kerb") and RoadLook.handles("marking") and not RoadLook.handles("median") and not RoadLook.handles("footpath"), "medians and footpaths are other tasks' (P2-079, P2-038)")
+	var sb: RefCounted = load("res://render/styles/stylised_b.gd").new(load("res://render/styles/stylised_b.tres"), load("res://render/styles/light_afternoon.tres"))
+	var got: Material = sb.material_for(stand["kerb"])
+	t.ok(got is ShaderMaterial and (got as ShaderMaterial).get_shader_parameter("surface") == 5, "look B swaps the kerb stand-in for the road shader's kerb")
+	t.ok(sb.material_for(stand["footpath"]) is StandardMaterial3D, "the footpath keeps its flat twin")
+
+
+func test_the_mark_and_kerb_rework_of_the_largest_pilot_tile_stays_small() -> void:
+	var index_file := ProjectSettings.globalize_path(PILOT_TILES + "index.json")
+	if not FileAccess.file_exists(index_file):
+		t.ok(true, "no pilot tiles here: skipped")
+		return
+	var index: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(index_file))
+	var best: Dictionary = index.tiles[0]
+	for r: Dictionary in index.tiles:
+		if int(r.bytes) > int(best.bytes):
+			best = r
+	var TileReader: GDScript = load("res://world/streaming/tile_reader.gd")
+	var TileMesh: GDScript = load("res://world/systems/tile_mesh.gd")
+	var tile: Dictionary = TileReader.read(ProjectSettings.globalize_path(PILOT_TILES + str(best.file)))
+	t.ok(tile.ok, "the largest tile %s reads" % best.id)
+	if not tile.ok:
+		return
+	var t0 := Time.get_ticks_usec()
+	var part: Dictionary = TileMesh.build(tile, TileMesh.stand_ins(), ["marking", "kerb"], [])
+	var plain_us := Time.get_ticks_usec() - t0
+	print("    tile %s: marking and kerb surfaces built in %.1f ms (mark_frames and kerb_faces included), %d triangles" % [best.id, plain_us / 1000.0, int(part.triangles)])
+	t.ok(part.mesh != null and plain_us < 150000, "the worker-thread rework of marks and kerbs of the largest tile takes %.1f ms (limit 150 on this loaded machine)" % (plain_us / 1000.0))
