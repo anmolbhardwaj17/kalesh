@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T20:35:30.655Z",
+  "updated": "2026-11-14T20:36:46.802Z",
   "phases": [
     {
       "id": "P0",
@@ -5477,6 +5477,24 @@
         "Build the curation as a reusable bake stage that runs for every area, not a one-off for the pilot: the new areas from P7 use it too (DELHI_WORLD.md 'Road curation rule for every area')."
       ],
       "created": "2026-11-14T20:31:22.654Z",
+      "model": "opus"
+    },
+    {
+      "id": "P2-081",
+      "phase": "P2",
+      "title": "Danny's jacket shoulder hump",
+      "desc": "Owner 2026-11-15 screenshot: Danny waving with his right hand; his left jacket shoulder bulges up and out into a hump above the arm, the sleeve hangs off it. Bittu and Meera are fine. Find the cause, comparing the delivered FBX in its own pose and in Mixamo clips (was it in the source or added in our import, retarget or layers?): jacket vertices weighted to the wrong bone (clavicle or spine weights on the sleeve top), scale or rest-pose mismatch on one shoulder, or the upper-body layer (wave, phone, aim) adding shoulder rotation. Fix at the source of the problem (weights repair or a corrective, not hiding it), and check every Danny clip: idle, wave, walk, strut, jog, run, aim, phone, turns.",
+      "accept": [
+        "Bittu and Meera unchanged; typecheck, test:godot and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T20:36:46.801Z",
       "model": "opus"
     }
   ]

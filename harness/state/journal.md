@@ -713,3 +713,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 02:04 [P2-038] start (attempt 1): Plot edges and lived-in ground: boundary walls, gates, parking, auto stands, construction sites and roadworks
 - 2026-11-15 02:05 mentor message mmwgv7h2x handled: Yes, everywhere. The tunnel got it first because its builder was already working; P2-035 (road surfaces, now top priority in the map lane after the tunnel) brings worn markings, chipped kerbs and railings and dirt bands to every road.
 - 2026-11-15 02:05 [P2-035] moved P2 -> P2, priority 1
+- 2026-11-15 02:06 [P2-081] added: Danny's jacket shoulder hump
+- 2026-11-15 02:06 mentor message mmwgv9bko handled: Yes, clear in the shot: his left jacket shoulder humps up. P2-081 (top priority) finds whether it is the skin weights, a pose mismatch or the wave layer, fixes it at the cause and checks every Danny clip.
