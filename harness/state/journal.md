@@ -773,3 +773,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:45 [P2-090] edited: desc+
 - 2026-11-15 03:45 mentor message mmwgyscut handled: Yes: the same replan task redraws the map: blocks and joining roads for the kept places only, curated the agreed way (main streets kept, small noise roads removed, recognisable not exact), with a new map sketch on your dashboard.
 - 2026-11-15 03:50 mentor message mmwgyybj2 handled: Three bugs in that work-in-progress shot: road, parking and footpath merged flush with no kerbs, parking bays painted on pavers, and ghost car shadows with no cars. Sent to the builder with how CP really does it.
+- 2026-11-15 03:51 [P2-083] edited: desc+
