@@ -770,3 +770,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:39 mentor message mmwgykgir handled: Yes, a place without a reason to go is wasted. Planner task added: every district gets a main story beat or a side chain, plus fares, calls, jobs and a local activity that pull players there.
 - 2026-11-15 03:45 [P2-090] added: Replan map and story around the trimmed scope
 - 2026-11-15 03:45 mentor message mmwgyrqqk handled: Recorded: Gurugram kept, Noida and Lotus Temple dropped (a possible DLC pair), Vasant Kunj, Shahdara, Chhatarpur, Saket, Tughlaqabad, Lajpat, Sarojini dropped, North Campus as DLC, all 68 missions kept. The planner re-homes missions from dropped places.
+- 2026-11-15 03:45 [P2-090] edited: desc+
+- 2026-11-15 03:45 mentor message mmwgyscut handled: Yes: the same replan task redraws the map: blocks and joining roads for the kept places only, curated the agreed way (main streets kept, small noise roads removed, recognisable not exact), with a new map sketch on your dashboard.

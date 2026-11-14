@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T22:15:05.079Z",
+  "updated": "2026-11-14T22:15:33.768Z",
   "phases": [
     {
       "id": "P0",
@@ -5718,7 +5718,7 @@
       "id": "P2-090",
       "phase": "P2",
       "title": "Replan map and story around the trimmed scope",
-      "desc": "Decision 2026-11-15 'Map scope trimmed'. REPLAN: update GAME.md and milestones.json so every mission set in a dropped place (Shahdara, Noida and Film City, Vasant Kunj, Lotus Temple and Nehru Place, Lajpat, Sarojini, Chhatarpur, Saket, Tughlaqabad) moves to a kept place of the same kind; Act 4's east-of-river setting moves to Laxmi Nagar and the Yamuna floodplain; all 68 missions stay. Rewrite phase P11 (no Noida or Shahdara) and P8 (no Vasant Kunj), remove their tasks, and adjust the far-south block placement and corridors. Combine with P2-089 (stories for every district).",
+      "desc": "Decision 2026-11-15 'Map scope trimmed'. REPLAN: update GAME.md and milestones.json so every mission set in a dropped place (Shahdara, Noida and Film City, Vasant Kunj, Lotus Temple and Nehru Place, Lajpat, Sarojini, Chhatarpur, Saket, Tughlaqabad) moves to a kept place of the same kind; Act 4's east-of-river setting moves to Laxmi Nagar and the Yamuna floodplain; all 68 missions stay. Rewrite phase P11 (no Noida or Shahdara) and P8 (no Vasant Kunj), remove their tasks, and adjust the far-south block placement and corridors. Combine with P2-089 (stories for every district).  Map too: redraw the map plan (DELHI_WORLD.md signed map section and the block and corridor list): remove the Noida and Vasant Kunj blocks and their corridors, place AIIMS D23, Hauz Khas D26 and Sanjay Van D25, and decide the corridors so every kept block joins the centre by a real named road (Ring Road south arc past AIIMS and Hauz Khas, Aurobindo Marg to Mehrauli and Sanjay Van, NH-48 to the airport and Gurugram) with gradual area transitions. Every area and corridor follows the road curation rule (main and named streets kept, map noise and unneeded small roads removed, signature texture kept) and the GTA-way rule (recognisable, not an exact copy). Output an updated map sketch for Anmol on the dashboard.",
       "accept": [
         "GAME.md, milestones.json and the phase plans have no mission or task in a dropped place; Act 4 setting re-homed; 68 missions kept"
       ],
