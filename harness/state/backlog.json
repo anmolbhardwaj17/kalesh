@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T22:02:31.095Z",
+  "updated": "2026-11-14T22:03:08.354Z",
   "phases": [
     {
       "id": "P0",
@@ -5110,9 +5110,10 @@
       "id": "P2-064",
       "phase": "P2",
       "title": "World logic checks: automatic plausibility checks for light, support, scale, water, signs and urban logic",
-      "desc": "Anmol 2026-11-14 (harness/design/WORLD_LOGIC.md). Build the automatic layer of the world logic rulebook as a report like the map health report (place, id, rule, a shot link where useful), run in the bake (static: support for poles, signs, wires, fittings and props; wires end on supports; lamp posts not on running lanes; signs face readers or oncoming traffic; drains at low points; scale ranges per prop class) and in a game scenario (live: emitters have light or glow; sky ambient masked inside tunnels, subways and under flyovers; vehicles on their wheels; shadow direction consistent). Start with the rules the current pilot can break today (tunnel lights, kit fittings, wires, signs, lamps, bollards), list the rest as pending with the task that will make them checkable. Wire it into verify --quick as a fast check with a budget of known failures that may only go down.",
+      "desc": "Anmol 2026-11-14 (harness/design/WORLD_LOGIC.md). Build the automatic layer of the world logic rulebook as a report like the map health report (place, id, rule, a shot link where useful), run in the bake (static: support for poles, signs, wires, fittings and props; wires end on supports; lamp posts not on running lanes; signs face readers or oncoming traffic; drains at low points; scale ranges per prop class) and in a game scenario (live: emitters have light or glow; sky ambient masked inside tunnels, subways and under flyovers; vehicles on their wheels; shadow direction consistent). Start with the rules the current pilot can break today (tunnel lights, kit fittings, wires, signs, lamps, bollards), list the rest as pending with the task that will make them checkable. Wire it into verify --quick as a fast check with a budget of known failures that may only go down.  Owner 2026-11-15 screenshot (night gali): an outside staircase runs straight into a shop awning and a sign board, sits in front of a shop front, and ends nowhere. Add a usability and clearance audit over every kit and placed piece: stairs, doors, gates, shop fronts, footpaths and parking need a clear path (2.1 m headroom along a stair run, a landing that reaches a door or roof, nothing crossing the run: awnings, signs, balconies, wires, poles); awnings, signs and boxes never intersect stairs, doors, windows or each other; a stair never blocks a shop front or door; every door is reachable from a footpath or stair. Fix the generators so these cannot be placed, not by moving pieces after. Report counts per check (target zero) with positions, and add this view to the benchmark board (P2-084).",
       "accept": [
-        "npm test green"
+        "npm test green",
+        "Clearance audit (stair headroom and landing, nothing intersecting stairs, doors, windows or each other, no stair blocking a shop front, every door reachable) reports zero over the pilot; the owner screenshot view is fixed"
       ],
       "deps": [],
       "agent": "builder",
