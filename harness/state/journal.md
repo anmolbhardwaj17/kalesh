@@ -777,3 +777,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 04:03 [P2-081] done: Cause: Mixamo's wave clip shrugs the free left clavicle 30 to 34 degrees (proved from the raw FBX); on Danny's padded jacket it made the hump. Fix: one-handed upper actions mask out the other arm (wave right-handed), with a fade before mask swaps; all three leads. Self-checked: typecheck, test:godot 166 pass with a new test, before and after shots read (hump gone); quick's npm test timed out at load 20 to 42, gd-only change. Follow-up: milder jacket corner at sprint, hem flare on arms-out poses.
 - 2026-11-15 04:04 [P2-090] start (attempt 1): Replan map and story around the trimmed scope
 - 2026-11-15 04:04 [P2-089] start (attempt 1): Give every district a reason to visit: story beats, side stories and activities for the new places
+- 2026-11-15 04:17 [P2-054] edited: title
+- 2026-11-15 04:17 [P2-054] edited: desc+
+- 2026-11-15 04:17 [P2-054] moved P2 -> P2, priority 1
+- 2026-11-15 04:17 mentor message mmwgzxrma handled: Got all 20 (the two Royal Enfields were the same file). All CC-BY, so they need credits, which I'll keep. They are copied into the project and cleared from Downloads; P2-054 (now top priority) makes them game-ready and keeps only what reads well and runs light.
