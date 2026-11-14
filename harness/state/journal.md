@@ -750,3 +750,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:31 [P2-076] edited: desc+
 - 2026-11-15 03:31 [P2-076] edited: accept+
 - 2026-11-15 03:31 mentor message mmwgyauyd handled: Agreed, zero tolerance. P2-076 now removes z-fighting by construction the way big studios do (layer offsets, projected decals, depth bias, merged meshes, cutouts) with two automatic checks over the whole city that must report zero.
+- 2026-11-15 03:32 mentor message mmwgybkzy handled: It's work in progress, and you're right: the wear is per-pixel noise that reads as static and will flicker. Sent to the builder now: real chip-sized wear at edges, matching sides, no grid pattern on the asphalt, checked in motion.

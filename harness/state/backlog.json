@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T22:01:57.386Z",
+  "updated": "2026-11-14T22:02:31.095Z",
   "phases": [
     {
       "id": "P0",
@@ -4099,7 +4099,8 @@
         "Watch Dogs 2 bar (FIDELITY_BAR.md row 5, gap 2): today the asphalt is one flat colour with a single zebra. Reach: textured asphalt with patches, cracks, tyre and oil marks by class and area, faded and fresh paint, manholes and grates, chipped kerbs with paint, pavers by area, wet and oil patches that use P2-053's low-roughness response. Decal atlas laid by the bake, not per-node decals. Cost 0.2 ms or less (--style-off token printed), within the city line. The verifier answers the WD2 bar question on the 4 photo sites.",
         "Owner 2026-11-14: at night the lane lines are pure white, glow and look razor sharp (they read as unlit or emissive). Road paint must be a lit material (worn off-white, albedo about 0.6 to 0.7, darker and dirtier with wear), soft edges with mipmaps and anti-aliasing, and brighter only where a light or the vehicle headlights hit it (retroreflective boost in the headlight cone). WORLD_LOGIC: nothing glows that has no power.",
         "Owner 2026-11-14: roads look weird (tunnel shot: golden glitter road, uniform speckles). Road surfaces everywhere to the Watch Dogs 2 standard: dark grounded asphalt, barely visible aggregate, tyre lanes, decals for cracks, patches, manholes and tyre marks, controlled rough specular, wet only in patches.",
-        "Owner 2026-11-15: markings and kerbs imperfect and worn everywhere (zebra crossings, lane lines, black and white kerb stripes): chipped and faded paint, uneven edges and widths, dirt and tyre scuffs, off-colour repaint patches; road edges along kerbs collect dirt, dust, grit and litter in random uneven bands, thicker in corners. No road looks clean."
+        "Owner 2026-11-15: markings and kerbs imperfect and worn everywhere (zebra crossings, lane lines, black and white kerb stripes): chipped and faded paint, uneven edges and widths, dirt and tyre scuffs, off-colour repaint patches; road edges along kerbs collect dirt, dust, grit and litter in random uneven bands, thicker in corners. No road looks clean.",
+        "Owner 2026-11-15 on the live kerb shot: kerb top wear read as per-pixel static (unfiltered noise), side face clean, asphalt with a regular dotted grid. Sent to the builder: chip-scale filtered wear with edge masks, consistent across faces, anti-tiling, checked in motion."
       ],
       "created": "2026-11-13T11:54:41.170Z",
       "started": "2026-11-14T21:35:32.385Z"
