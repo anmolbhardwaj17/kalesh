@@ -672,6 +672,31 @@ Decision: (1) Cost: 14 real lights within 80 m (was 24 within 120 m), range 22 m
 Why: verifier round 2 (score about 6.5): cost 1.2 to 2.6 ms against the 0.8 ms lights line, old city pavements one evenly lit tan plane, round hot pools at ITO, olive brown grass, peach clouds; owner photos gb_road/07 and chandni_chowk_main/02 show dark cool surroundings and a few warm pools. Measured in one session at load 18 to 20 (rig on minus off, median of 5 pairs): ITO 0.50 ms, CP 0.18 ms, Chandni street 0.28 ms; the round 2 settings in the same session 0.72, 0.32, 0.46 ms.
 By: builder, P2-075 round 3.
 
+## 2026-11-15: Famous places added to the map plan
+Decision: release adds D24 Karol Bagh with the Hanuman statue, D25 Sanjay Van, D26 Hauz Khas Village and Deer Park, plus inside planned districts Rashtrapati Bhavan and Parliament, Purana Qila and the Zoo, Raj Ghat, Sadar Bazar, Khari Baoli and Daryaganj. Later releases: D27 Lotus Temple, Kalkaji and Nehru Place; D28 Lajpat Nagar and Sarojini Nagar; D29 North Campus, Kamla Nagar and Majnu ka Tilla; D30 Chhatarpur, Saket and Tughlaqabad. Each gets its layout study, curation and coverage sweep first.
+Why: Anmol 2026-11-15 asked what famous places are missing and agreed ("ok sure").
+By: orchestrator, from the mentor inbox.
+
+## 2026-11-15: Map scope trimmed to places that each add something new
+Decision (Anmol, with the orchestrator's recommendation): every place must give something no other place gives. Kept: the centre block with its additions (Karol Bagh, Sadar Bazar, Khari Baoli, Daryaganj, Rashtrapati Bhavan, Purana Qila, the Zoo, Raj Ghat), AIIMS D23, Hauz Khas D26, Sanjay Van D25, Mehrauli and Qutub, the airport, Gurugram Cyber City (the NCR new-money block), Laxmi Nagar and the Yamuna floodplain. Dropped: Vasant Kunj (D19, Gurugram has the malls), Shahdara (D13), Noida and Film City (D15), Lajpat Nagar and Sarojini Nagar (D28), Chhatarpur, Saket and Tughlaqabad (D30), Lotus Temple, Kalkaji and Nehru Place (D27; with Noida gone it no longer links anything, and the south already has Hauz Khas and AIIMS). DLC later: North Campus, Kamla Nagar and Majnu ka Tilla (D29); Noida and Lotus Temple can return together as a DLC. Story: all 68 missions stay (owner: no compromise on story); missions set in dropped places move to kept places of the same kind; Act 4's east-of-river setting moves to Laxmi Nagar and the floodplain.
+Why: Anmol 2026-11-15 scope discussion.
+By: orchestrator, from the mentor inbox.
+
+## 2026-11-15: One-handed upper body actions own only their arm (P2-081)
+Decision: upper body layer actions that use one hand (the wave, right-handed) mask out the other arm, which keeps the locomotion pose; applied to all three leads. Two-handed actions (point, phone, text, pistol, carry, shrug) keep both arms.
+Why: Mixamo's wave lifts the free shoulder 24 degrees up and forward, which made a hump on Danny's padded jacket (owner screenshot 2026-11-15); the fix belongs in the mask, not in the skin weights or the clip, and the free arm keeps swinging while walking and waving.
+By: builder P2-081, recorded by the orchestrator.
+
+## 2026-11-15: Machine load limit: 2 builders, one heavy check at a time
+Decision: at most 2 builders plus 1 verifier when needed; heavy checks (verify, shoot, npm test, test:godot) share one lock across all worktrees (harness/bin/heavylock.mjs, re-entrant via KALESH_HEAVY_LOCK); vitest capped at 3 workers; leftover shells killed when an agent ends.
+Why: Anmol 2026-11-15: the machine lagged and nearly hung with 3 builders, a planner and about 8 background shells; tests timed out under load 25 to 40 and had to be re-run.
+By: orchestrator, with the owner's go.
+
+## 2026-11-15: One consistent fidelity level per view, budgeted the WD2 and GTA V way
+Decision: neighbouring things in one view must sit at the same fidelity level; interiors are toned to the street (resolution about 1K, matched exposure, softened, glass reflection dominant) and exteriors raised cheaply (tiling materials, trim sheets, decals, baked bevels and grime) so they meet in the middle, not by making everything maximum quality. Measured budgets written into FIDELITY_BAR.md: texel density per distance band, triangle budgets per asset class (building facade, shop front, prop, vehicle, character), LOD distances, decal and draw-call counts per view, all checked against Watch Dogs 2 and GTA V references and the M2 frame budget. The benchmark board scores "fidelity consistency within a view" as its own line.
+Why: Anmol 2026-11-15: find a good match like WD2 and GTA V do; not flat inside, not overkill outside that kills the machine.
+By: orchestrator, from the mentor inbox.
+
 ## 2026-11-15: Shop and window interiors by interior mapping of the owner's room images (P2-056)
 Decision: every shop opening (bazaar, gali, hotel, hardware, market shutters; colonnade, arcade and glass shop fronts) and every upper window, office strip and glass wall of the area kits draws a room by interior mapping in the kit shader: the view ray's exit from a room box (shops 3.6 to 4 m deep, windows 3.5 m) mapped by perspective onto the owner's one-point room image (14 rooms, day and night, `tex_interior_*`), with no extra vertex data (the room size from screen derivatives). The room is chosen on the CPU per tile (`interior_rooms.gd`): shops by the area's trades from the P2-078 layout studies with no two neighbours in a row alike, windows a home, office or dark by kit, with curtains in the shader; the goods out front follow the trade (hardware drums and pipes, dry fruit sacks, cartons for cloth, phones, chemists, books and utensils; nothing for jewellers, sweets, tea). The old atlas goods cell (the donut shelf) is no longer drawn in openings. Images win the A/B outright (the procedural cell was one repeated shelf; owner 2026-11-15). Cost A/B `kit_rooms_on` 1 against 0 in one session: at or under 0 ms within noise in both busiest views by day and night at machine load 20 to 28.
 Why: owner 2026-11-14 and 15 (shop insides look fake; use his 28 images by trade; a medical store shows medicine shelves). The near shops' modelled shallow interior (counter, stool, 1 to 2 m) is left for a follow-up; the room image already shows counters.

@@ -760,3 +760,42 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:35 [P2-088] added: Night street light follow-up: density of light sources and the old city main street
 - 2026-11-15 03:35 [P2-075] done: Partial, merged as a clear improvement (owner rule 2026-11-15), not at the bar: real spot lights near the camera (14 within 80 m), pool decals, coronas, haze cones, colour by area (LED white, a few sodium in the old city), dead and flickering lamps, night road sheen; night no longer amber (cool shade, neutral grade, cool night clouds); cost 0.18 to 0.50 ms same-session A/B; REALITY_MATCH about 7.4 (from about 4 before). Remaining gaps in P2-088.
 - 2026-11-15 03:36 [P2-056] start (attempt 1): Shop fronts and windows with depth: interior mapping, goods and awnings by area
+- 2026-11-15 03:36 [P2-046] moved P2 -> P2, priority 1
+- 2026-11-15 03:36 [P2-046] edited: desc+
+- 2026-11-15 03:36 mentor message mmwgyglgr handled: Agreed. The pillars on the Middle Circle faces go now (the parking builder has it in scope); P2-046 is top priority and measures every pilot road from the satellite views and photos, fixing the Middle Circle and any other wrong widths.
+- 2026-11-15 03:39 [P7-004] added: Centre additions: Karol Bagh (D24), Rashtrapati Bhavan and Parliament, Purana Qila, the Zoo, Raj Ghat, Sadar Bazar, Khari Baoli, Daryaganj
+- 2026-11-15 03:39 [P8-002] added: Far south additions: Sanjay Van (D25) and Hauz Khas Village with the Deer Park (D26)
+- 2026-11-15 03:39 mentor message mmwgyk4rk handled: Added to the map plan: Karol Bagh, Sanjay Van, Hauz Khas, Rashtrapati Bhavan and Parliament, Purana Qila, the Zoo, Raj Ghat, Sadar Bazar, Khari Baoli and Daryaganj for the release; Lotus Temple, Nehru Place, Lajpat Nagar, Sarojini, North Campus, Majnu ka Tilla, Chhatarpur, Saket and Tughlaqabad for later.
+- 2026-11-15 03:39 [P2-089] added: Give every district a reason to visit: story beats, side stories and activities for the new places
+- 2026-11-15 03:39 mentor message mmwgykgir handled: Yes, a place without a reason to go is wasted. Planner task added: every district gets a main story beat or a side chain, plus fares, calls, jobs and a local activity that pull players there.
+- 2026-11-15 03:45 [P2-090] added: Replan map and story around the trimmed scope
+- 2026-11-15 03:45 mentor message mmwgyrqqk handled: Recorded: Gurugram kept, Noida and Lotus Temple dropped (a possible DLC pair), Vasant Kunj, Shahdara, Chhatarpur, Saket, Tughlaqabad, Lajpat, Sarojini dropped, North Campus as DLC, all 68 missions kept. The planner re-homes missions from dropped places.
+- 2026-11-15 03:45 [P2-090] edited: desc+
+- 2026-11-15 03:45 mentor message mmwgyscut handled: Yes: the same replan task redraws the map: blocks and joining roads for the kept places only, curated the agreed way (main streets kept, small noise roads removed, recognisable not exact), with a new map sketch on your dashboard.
+- 2026-11-15 03:50 mentor message mmwgyybj2 handled: Three bugs in that work-in-progress shot: road, parking and footpath merged flush with no kerbs, parking bays painted on pavers, and ghost car shadows with no cars. Sent to the builder with how CP really does it.
+- 2026-11-15 03:51 [P2-083] edited: desc+
+- 2026-11-15 04:03 [P2-081] done: Cause: Mixamo's wave clip shrugs the free left clavicle 30 to 34 degrees (proved from the raw FBX); on Danny's padded jacket it made the hump. Fix: one-handed upper actions mask out the other arm (wave right-handed), with a fade before mask swaps; all three leads. Self-checked: typecheck, test:godot 166 pass with a new test, before and after shots read (hump gone); quick's npm test timed out at load 20 to 42, gd-only change. Follow-up: milder jacket corner at sprint, hem flare on arms-out poses.
+- 2026-11-15 04:04 [P2-090] start (attempt 1): Replan map and story around the trimmed scope
+- 2026-11-15 04:04 [P2-089] start (attempt 1): Give every district a reason to visit: story beats, side stories and activities for the new places
+- 2026-11-15 04:17 [P2-054] edited: title
+- 2026-11-15 04:17 [P2-054] edited: desc+
+- 2026-11-15 04:17 [P2-054] moved P2 -> P2, priority 1
+- 2026-11-15 04:17 mentor message mmwgzxrma handled: Got all 20 (the two Royal Enfields were the same file). All CC-BY, so they need credits, which I'll keep. They are copied into the project and cleared from Downloads; P2-054 (now top priority) makes them game-ready and keeps only what reads well and runs light.
+- 2026-11-15 04:20 [P2-037] moved P2 -> P2, priority 1
+- 2026-11-15 04:20 [P2-037] edited: title
+- 2026-11-15 04:20 [P2-037] edited: desc+
+- 2026-11-15 04:20 [P2-037] edited: accept+
+- 2026-11-15 04:20 mentor message mmwh01b5k handled: Vehicle cards: only for what's missing, and your 20 listed as submitted with rework flagged if any fails. Vegetation: P2-037 is now top priority and covers everything (trees by species, hedges, bushes, lawns, dry grass, weeds, flowers, balcony plants).
+- 2026-11-15 04:53 mentor message mmwh18025 handled: The rooms shift in true 3D perspective as you move past; things moving inside (shopkeepers at the counter, fans, flickering tubes, window silhouettes) are added with street life (P2-055).
+- 2026-11-15 04:59 [P2-054] start (attempt 1): Vehicles from the owner's 20 free models: game-ready, simplified, LODs, parody, with procedural fallbacks
+- 2026-11-15 05:02 [P2-038] failed attempt 1: Verifier FAIL (marginal): ground, parking and the CP Middle Circle back faces are a big improvement and plan checks are zero, but: ghost shadow blobs still on open paving at CP (casters with no mesh: lot or stall decals or culled cars); paharganj_st2 after-shot camera under or inside raised ground (shot artefact or wrongly raised ground); cp_radial perf path 2 to 3 times more hitches with plots (141 ms spike); dark blotchy patches on CP asphalt; CP band sparse (aisles not reaching a lane). Branch task/P2-038-plot-edges-parking at cb0bfb2.
+- 2026-11-15 05:09 [P2-083] edited: desc+
+- 2026-11-15 05:09 mentor message mmwh1s89r handled: You're right on all of it. The fix is systemic: the material library (P2-083) now includes edge bevels, contact grime where surfaces meet, edge wear, variation and soft blends; the colonnade depth goes to the real 4 to 5 m; the black lines on the glass are a bug for the interiors task.
+- 2026-11-15 05:11 mentor message mmwh1ua42 handled: Updated the 7 new interior cards (busier, brighter, night made from the day image). Old 28: wait for the checker's verdict, then redo only the few it names, mostly night versions from the day images.
+- 2026-11-15 05:12 [P2-056] failed attempt 1: Verifier FAIL (about 6.5): rooms with depth, trade match and night all 8, big gain over the donut shelf; but black vertical bars across shop glass (unlit frame and door-bar quads at kit_modules.gd near 396, and room lookup falling outside the image to black; owner saw it), no glass reflection or Fresnel, upper windows still flat dark panes, kit_modules.gd 612 lines over the 600 limit (quick red, deterministic), rooms cost 0.65 to 0.73 ms at chandni_street vs 0.3 (load 13 to 15, not shown at low load). Branch task/P2-056-shop-interiors at 5d17f4e.
+- 2026-11-15 05:12 [P2-082] edited: desc+
+- 2026-11-15 05:12 mentor message mmwh1w7pj handled: The main reason it looks fake: the room photos are far more real than the flat shell around them, so the shell gets exposed. Fixes: the rooms get matched to the scene light; the doors, counters, awnings and walls get rebuilt with your textures and the softening layers.
+- 2026-11-15 05:14 [P2-083] edited: desc+
+- 2026-11-15 05:14 [P2-084] edited: desc+
+- 2026-11-15 05:14 mentor message mmwh1zd0x handled: Agreed: one consistent level per view, the WD2 and GTA V way. Interiors toned to the street, shells raised cheaply with tiling materials, trim sheets and decals, under measured budgets written from those games and checked against the M2.
+- 2026-11-15 05:17 [P2-056] start (attempt 2): Shop fronts and windows with depth: interior mapping, goods and awnings by area

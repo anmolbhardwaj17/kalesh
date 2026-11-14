@@ -3028,6 +3028,1712 @@
         "fit": "pending",
         "fitNote": "scene check"
       }
+    },
+    {
+      "id": "tex_door_haveli_pair",
+      "kind": "texture",
+      "intent": "Old Delhi haveli carved wooden double door",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Old city haveli door pair seen straight on, closed. Two tall arched-top timber leaves meeting in the centre, deep carved panels with geometric and floral relief, rows of round brass studs with dull green verdigris, black iron straps and hinge plates across each leaf, a heavy iron ring pull on each leaf, a thin iron latch bar in the middle, an old carved stone or timber frame around them. Paint worn through several layers: faded maroon over older green over bare dark wood, chipped at the edges and around the handles, soot at the bottom, light dust. Warm colours from the palette: ochre, faded maroon, brass, dark teak. REAL SCALE: the image shows 1.4 m wide x 2.1 m tall (frame included), about 730 px per metre; the door pair itself is about 1.2 m wide x 2.0 m tall; studs are 4 cm wide. Plain flat mid-grey background outside the frame, nothing else. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 1024 x 1536 px portrait.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_door_haveli_pair.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:50:55.161Z",
+      "promptAt": "2026-11-14T20:51:56.565Z"
+    },
+    {
+      "id": "tex_door_wood_plain",
+      "kind": "texture",
+      "intent": "Plainer old Delhi wooden door, single leaf",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Plain old single-leaf wooden door seen straight on, closed: vertical plank boards with two horizontal ledger battens, an iron latch and hasp, a small iron bolt, a plain timber frame. Paint peeling in layers: faded teal over older cream over bare grey wood, scuffs at hand height, a worn patch around the latch, water stain streaks running down from the top, dust at the bottom. No studs, no carving. REAL SCALE: the image shows 1.4 m wide x 2.1 m tall including the frame, about 730 px per metre; the door leaf is 0.9 m x 2.0 m; planks are 12 cm wide. Plain flat mid-grey background outside the frame. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 1024 x 1536 px portrait.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_door_wood_plain.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:50:55.297Z",
+      "promptAt": "2026-11-14T20:51:56.682Z"
+    },
+    {
+      "id": "tex_shutter_closed_ribbed",
+      "kind": "texture",
+      "intent": "Rolling steel shop shutter, closed, dented, rust streaks, faded painted lettering",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Rolling steel shop shutter, fully closed, seen straight on: horizontal ribbed slats with a pitch of 8 cm, a few dents and bulges at hand and kick height, rust streaks running down from the slat joins and the bottom rail, faded cream-yellow paint worn to bare metal along the ridges, a small padlock hasp and a central lock plate at the bottom, a heavy bottom rail. A faded hand-painted shop name band across the upper third in an old Hindi-style signwriter hand, mostly worn away and illegible, no readable words, only suggestions of brush lettering in faded red. Dust and soot at the base. TILEABLE HORIZONTALLY: the left edge continues into the right edge seamlessly; the top and bottom edges are the natural ends of the object. REAL SCALE: the image shows 3.0 m wide x 2.0 m tall of shutter, about 512 px per metre; slat pitch 8 cm, about 25 slats tall. Top edge shows the housing box lip, bottom edge the bottom rail on a plain flat grey background strip. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. 1536 x 1024 px landscape.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_shutter_closed_ribbed.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:50:55.438Z",
+      "promptAt": "2026-11-14T20:51:56.801Z"
+    },
+    {
+      "id": "tex_shutter_half_open",
+      "kind": "texture",
+      "intent": "Rolling steel shutter half open, bottom rail raised, dark shop gap below",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Rolling steel shop shutter raised about half way, seen straight on: the upper half is closed ribbed slats with a pitch of 8 cm in worn faded green paint with rust streaks and light dents; the bottom rail with a lifting handle and a padlock hasp sits at mid height; below the bottom rail is a plain flat very dark charcoal gap (the shop interior, no goods visible). Dust and soot on the bottom rail. TILEABLE HORIZONTALLY: the left edge continues into the right edge seamlessly; the top and bottom edges are the natural ends of the object. REAL SCALE: the image shows 3.0 m wide x 2.0 m tall, about 512 px per metre; slat pitch 8 cm. No text, no painted lettering. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. 1536 x 1024 px landscape.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_shutter_half_open.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:50:55.578Z",
+      "promptAt": "2026-11-14T20:51:56.920Z"
+    },
+    {
+      "id": "decal_gate_folding_grille",
+      "kind": "decal",
+      "intent": "Collapsible folding steel grille gate, transparent between bars, alpha mask",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Collapsible folding steel grille gate seen straight on, closed and stretched flat: diamond scissor lattice of flat steel bars joined with round rivets, vertical end posts, a top and bottom guide rail, a small padlock hasp on one post. Dull grey steel with chipped dark green paint, rust at the rivets, dust. The gaps between the bars are fully transparent so the shop behind shows through. REAL SCALE: the image shows 2.0 m x 2.0 m, about 512 px per metre; each diamond is about 12 cm across, bars 2 cm wide. Transparent background, centred, no ground, no shadow. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 1024 x 1024 px.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1024,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "decals/decal_gate_folding_grille.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:56.981Z",
+      "promptAt": "2026-11-14T20:51:57.045Z"
+    },
+    {
+      "id": "tex_door_cp_aluminium_glass",
+      "kind": "texture",
+      "intent": "Connaught Place modern aluminium and glass shop door",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Modern aluminium and glass shop door seen straight on, closed: a full-height glass leaf in a slim champagne-anodised aluminium frame, a vertical steel pull handle bar, a bottom kick rail and a small lock cylinder, glass slightly tinted green-grey with soft neutral reflection streaks of sky (no recognisable objects), faint smudges and fingerprints at hand height, dust line along the bottom rail, a few fine scuffs on the metal. Frame includes a transom bar and a fixed side panel. Clean but lived-in, not new. REAL SCALE: the image shows 1.4 m wide x 2.4 m tall, about 640 px per metre; the door leaf is 0.95 m wide, frame profiles 5 cm. Plain flat mid-grey background outside the frame. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 1024 x 1536 px portrait.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_door_cp_aluminium_glass.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:57.109Z",
+      "promptAt": "2026-11-14T20:51:57.170Z"
+    },
+    {
+      "id": "tex_shopfront_cp_glass_frame",
+      "kind": "texture",
+      "intent": "Connaught Place colonnade glass shopfront frame, repeating bay",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Modern shopfront glazing between colonnade columns seen straight on: large glass panes in a slim dark bronze aluminium grid, a lower stall-riser panel of dull stone cladding, thin mullions at 1.5 m spacing, glass lightly tinted with soft neutral sky reflection and a dim warm interior glow, light dust and water drip marks under the transoms, a few scuffs on the lower metal. No signs, no goods, no door. TILEABLE HORIZONTALLY: the left edge continues into the right edge seamlessly; the top and bottom edges are the natural ends of the object. REAL SCALE: the image shows 3.0 m wide x 2.0 m tall (two bays), about 512 px per metre; mullions 6 cm wide. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 1536 x 1024 px landscape.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_shopfront_cp_glass_frame.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:57.230Z",
+      "promptAt": "2026-11-14T20:51:57.287Z"
+    },
+    {
+      "id": "tex_door_steel_stairwell",
+      "kind": "texture",
+      "intent": "Flat painted steel stairwell door with poster residue",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Flat steel stairwell or service door seen straight on, closed: a plain pressed-steel leaf in a steel frame, painted dull institutional green, a lever handle with a worn escutcheon, a small steel kick plate, hinge barrels, a louvred vent slot near the bottom. Paint scuffed and chipped to grey primer and rust at the edges and handle, long dirty hand marks, water streaks, and patches of torn poster residue: ragged paper scraps and tape glue marks in off-white and faded red with no readable print. REAL SCALE: the image shows 1.2 m wide x 2.2 m tall including the frame, about 700 px per metre; the leaf is 0.9 m x 2.05 m. Plain flat mid-grey background outside the frame. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 1024 x 1536 px portrait.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_door_steel_stairwell.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:57.343Z",
+      "promptAt": "2026-11-14T20:51:57.406Z"
+    },
+    {
+      "id": "tex_gate_compound_iron",
+      "kind": "texture",
+      "intent": "Residential and Lutyens compound double gate, painted iron bars with sheet panel",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Compound double gate seen straight on, closed: two leaves of vertical painted iron bars with spear-point tops, a flat sheet-metal panel across the lower 70 cm of each leaf, a horizontal top rail and mid rail, a central drop bolt and a padlock loop, two heavy hinge pins on stone-faced pillars at each side. Black paint worn and chipped to brown rust at the joins and the sheet panel bottom, light dust, a few rust streaks. The gaps between bars show a plain flat soft grey-green blur (no detail). REAL SCALE: the image shows 3.0 m wide x 2.0 m tall (gate about 2.6 m wide x 1.7 m tall), about 512 px per metre; bars 2 cm, spacing 12 cm. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 1536 x 1024 px landscape.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_gate_compound_iron.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:57.465Z",
+      "promptAt": "2026-11-14T20:51:57.520Z"
+    },
+    {
+      "id": "tex_wall_oldcity_close",
+      "kind": "texture",
+      "intent": "Old city lime plaster with layered paint and damp, close range",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Old Delhi wall surface: lime plaster with several layers of paint (faded ochre over dusty mint over pink), shallow flaking exposing earlier layers, damp tide-marks rising from the bottom as soft brown-grey stains with white salt bloom, small chips showing red brick underneath, fine hairline cracks. TILEABLE: seamless on all four edges, even low-contrast variation, no single standout mark that would be noticed repeating from far. Keep marks small and spread evenly, no big standout patch. REAL SCALE: the image shows exactly 2 m x 2 m of wall at 2048 x 2048 px, about 1024 px per metre; flakes 2 to 10 cm, chips 3 to 8 cm. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 2048 x 2048 px.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_wall_oldcity_close.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:57.582Z",
+      "promptAt": "2026-11-14T20:51:57.643Z"
+    },
+    {
+      "id": "tex_wall_cement_patched",
+      "kind": "texture",
+      "intent": "Painted cement plaster with patches and stains, Paharganj and GB Road",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Painted cement plaster wall, dusty dull blue-green paint peeling in small areas, rough sand-cement patches in grey where old holes were filled, darker rain streaks running down from above, grey mould speckles, scuffed lower band, old nail holes and a few wire stubs. TILEABLE: seamless on all four edges, even low-contrast variation, no single standout mark that would be noticed repeating from far. Keep patches small (10 to 25 cm) and spread evenly, no single large feature. REAL SCALE: exactly 2 m x 2 m of wall at 2048 x 2048 px, about 1024 px per metre. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 2048 x 2048 px.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_wall_cement_patched.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:57.705Z",
+      "promptAt": "2026-11-14T20:51:57.771Z"
+    },
+    {
+      "id": "tex_wall_cp_whitewash_close",
+      "kind": "texture",
+      "intent": "Connaught Place whitewashed colonnade plaster, close range",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Whitewashed colonnade plaster, creamy off-white lime wash, very fine trowel texture, faint shadowless stains, light grey dust and soot film that is slightly heavier toward the bottom of the image, a few hairline cracks, subtle fine grain. Cleaner than the old city but honestly weathered. TILEABLE: seamless on all four edges, even low-contrast variation, no single standout mark that would be noticed repeating from far. REAL SCALE: exactly 2 m x 2 m at 2048 x 2048 px, about 1024 px per metre. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 2048 x 2048 px.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_wall_cp_whitewash_close.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:57.836Z",
+      "promptAt": "2026-11-14T20:51:57.901Z"
+    },
+    {
+      "id": "tex_wall_brick_mortar_patches",
+      "kind": "texture",
+      "intent": "Exposed brick with mortar patches, close range",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Exposed Delhi red-brown brick wall in running bond, bricks 23 cm x 7.5 cm with 1 cm lime mortar joints, colour varying brick to brick from rust red to brown, some bricks eroded and rounded, patches of pale grey cement mortar repair, soot dark patches, a few white salt crystals, a few lime plaster remnants stuck in the joints. TILEABLE: seamless on all four edges, even low-contrast variation, no single standout mark that would be noticed repeating from far. Keep repair patches small and evenly spread. REAL SCALE: exactly 2 m x 2 m at 2048 x 2048 px, about 1024 px per metre, about 26 brick courses. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 2048 x 2048 px.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_wall_brick_mortar_patches.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:57.965Z",
+      "promptAt": "2026-11-14T20:51:58.053Z"
+    },
+    {
+      "id": "tex_step_stone_worn",
+      "kind": "texture",
+      "intent": "Door threshold step, worn stone",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Door threshold step top surface seen straight down from above: a single slab of pale grey-buff sandstone, centre dished by decades of footfall, polished smooth in the middle and rougher at the edges, chipped front corner, dark grime and soil along the back edge where it meets the wall, a few cracks and a stain. TILEABLE HORIZONTALLY: the left edge continues into the right edge seamlessly; the top and bottom edges are the natural ends of the object. REAL SCALE: the image shows 1.5 m wide x 1.0 m deep, about 1024 px per metre. Plain flat grey background outside the slab if the slab does not fill the frame. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 1536 x 1024 px landscape.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_step_stone_worn.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:58.150Z",
+      "promptAt": "2026-11-14T20:51:58.248Z"
+    },
+    {
+      "id": "tex_step_cement_worn",
+      "kind": "texture",
+      "intent": "Door threshold step, worn cement",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. Door threshold step top surface seen straight down from above: a poured grey cement step with a rounded edge, worn to bare aggregate at the centre, a repaired corner with a lighter patch, an old painted red-oxide stripe faded and chipped along the front edge, dark grime at the back edge, a hairline crack. TILEABLE HORIZONTALLY: the left edge continues into the right edge seamlessly; the top and bottom edges are the natural ends of the object. REAL SCALE: the image shows 1.5 m wide x 1.0 m deep, about 1024 px per metre. Shot flat and straight on, orthographic, no perspective, no vertical or horizontal convergence. Even flat lighting, no baked shadows, no vignette, no gradient, no brighter or darker corner. No people, no real brand names or logos. No text, no letters, no numbers. 1536 x 1024 px landscape.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_step_cement_worn.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-082"
+      ],
+      "priority": 1,
+      "batch": "doors and walls",
+      "created": "2026-11-14T20:51:58.303Z",
+      "promptAt": "2026-11-14T20:51:58.367Z"
+    },
+    {
+      "id": "model_veh_innova",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/2013_-_2015_toyota_kijang_innova_2.5_v_kun40r.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Toyota Innova.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_innova.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:56.460Z"
+    },
+    {
+      "id": "model_veh_endeavour",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/2018_ford_everestendeavour.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Ford Endeavour.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_endeavour.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:56.569Z"
+    },
+    {
+      "id": "model_veh_alto800",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/2020_maruti_suzuki_alto_800.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Maruti Alto 800.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_alto800.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:56.686Z"
+    },
+    {
+      "id": "model_veh_scorpio_n",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/2022_mahindra_scorpio-n.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Mahindra Scorpio-N.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_scorpio_n.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:56.766Z"
+    },
+    {
+      "id": "model_veh_baleno",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/2022_maruti_suzuki_baleno.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Maruti Baleno.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_baleno.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:56.917Z"
+    },
+    {
+      "id": "model_veh_dzire",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/2022_maruti_suzuki_swift_dzire.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Swift Dzire.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_dzire.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:57.024Z"
+    },
+    {
+      "id": "model_veh_ertiga",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/2022_suzuki_ertiga.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Suzuki Ertiga.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_ertiga.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:57.118Z"
+    },
+    {
+      "id": "model_veh_eeco",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/2024_maruti_suzuki_eeco.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Maruti Eeco.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_eeco.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:57.206Z"
+    },
+    {
+      "id": "model_veh_ambulance",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/ambulance.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Ambulance.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_ambulance.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:57.310Z"
+    },
+    {
+      "id": "model_veh_royal_enfield_a",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/atif_royal_enfield.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Royal Enfield (variant 1).",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_royal_enfield_a.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:57.399Z"
+    },
+    {
+      "id": "model_veh_auto_rickshaw",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/autorikshaw_-_indian_tuk_tuk.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Auto rickshaw.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_auto_rickshaw.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:57.523Z"
+    },
+    {
+      "id": "model_veh_ambassador",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/hindustan_ambassador.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Hindustan Ambassador.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_ambassador.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:57.657Z"
+    },
+    {
+      "id": "model_veh_honda_city",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/honda_city_2017.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Honda City.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_honda_city.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:57.762Z"
+    },
+    {
+      "id": "model_veh_indian_bus",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/indian__bus.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Indian bus.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_indian_bus.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:57.857Z"
+    },
+    {
+      "id": "model_veh_indian_truck",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/indian_truck.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Indian truck.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_indian_truck.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:57.922Z"
+    },
+    {
+      "id": "model_veh_mini_truck",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/mini-truck.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Mini truck.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_mini_truck.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:58.020Z"
+    },
+    {
+      "id": "model_veh_ola_scooter",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/ola_electric_activa.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Ola electric scooter.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_ola_scooter.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:58.093Z"
+    },
+    {
+      "id": "model_veh_triber",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/renault_triber.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Renault Triber.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_triber.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:58.174Z"
+    },
+    {
+      "id": "model_veh_royal_enfield_b",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/royal_enfield_classic_350.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Royal Enfield Classic 350 (variant 2).",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_royal_enfield_b.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:58.265Z"
+    },
+    {
+      "id": "model_veh_tata_truck",
+      "kind": "model",
+      "intent": "SUBMITTED by owner 2026-11-15, file in assets_inbox/vehicles_raw/white_and_blue_tata_truck_3d_model_free.glb, being made game-ready in P2-054; if it fails the check this card becomes a redo with the reason. Vehicle: Tata truck.",
+      "prompt": "Already submitted by the owner. Nothing to do unless this card turns into a redo.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_tata_truck.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles submitted",
+      "created": "2026-11-14T22:50:58.335Z"
+    },
+    {
+      "id": "model_veh_dtc_lowfloor_bus",
+      "kind": "model",
+      "intent": "Needed vehicle: DTC low-floor city bus, green or red Delhi livery",
+      "prompt": "DTC low-floor city bus, green or red Delhi livery. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_dtc_lowfloor_bus.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 1,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:58.412Z"
+    },
+    {
+      "id": "model_veh_electric_bus",
+      "kind": "model",
+      "intent": "Needed vehicle: Delhi electric bus, blue",
+      "prompt": "Delhi electric bus, blue. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_electric_bus.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 1,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:58.496Z"
+    },
+    {
+      "id": "model_veh_cluster_bus",
+      "kind": "model",
+      "intent": "Needed vehicle: Delhi cluster bus, orange",
+      "prompt": "Delhi cluster bus, orange. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_cluster_bus.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:58.565Z"
+    },
+    {
+      "id": "model_veh_activa",
+      "kind": "model",
+      "intent": "Needed vehicle: Honda Activa scooter",
+      "prompt": "Honda Activa scooter. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_activa.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 1,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:58.680Z"
+    },
+    {
+      "id": "model_veh_splendor",
+      "kind": "model",
+      "intent": "Needed vehicle: Hero Splendor motorcycle",
+      "prompt": "Hero Splendor motorcycle. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_splendor.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 1,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:58.806Z"
+    },
+    {
+      "id": "model_veh_pulsar",
+      "kind": "model",
+      "intent": "Needed vehicle: Bajaj Pulsar motorcycle",
+      "prompt": "Bajaj Pulsar motorcycle. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_pulsar.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:58.877Z"
+    },
+    {
+      "id": "model_veh_i10_i20",
+      "kind": "model",
+      "intent": "Needed vehicle: Hyundai i10 or i20 hatchback",
+      "prompt": "Hyundai i10 or i20 hatchback. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_i10_i20.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 1,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:58.947Z"
+    },
+    {
+      "id": "model_veh_wagonr",
+      "kind": "model",
+      "intent": "Needed vehicle: Maruti WagonR",
+      "prompt": "Maruti WagonR. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_wagonr.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 1,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:59.054Z"
+    },
+    {
+      "id": "model_veh_fortuner",
+      "kind": "model",
+      "intent": "Needed vehicle: Toyota Fortuner SUV",
+      "prompt": "Toyota Fortuner SUV. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_fortuner.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:59.122Z"
+    },
+    {
+      "id": "model_veh_creta",
+      "kind": "model",
+      "intent": "Needed vehicle: Hyundai Creta SUV",
+      "prompt": "Hyundai Creta SUV. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_creta.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:59.269Z"
+    },
+    {
+      "id": "model_veh_thar",
+      "kind": "model",
+      "intent": "Needed vehicle: Mahindra Thar",
+      "prompt": "Mahindra Thar. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_thar.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:59.391Z"
+    },
+    {
+      "id": "model_veh_tata_ace",
+      "kind": "model",
+      "intent": "Needed vehicle: Tata Ace small goods truck",
+      "prompt": "Tata Ace small goods truck. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_tata_ace.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 1,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:59.490Z"
+    },
+    {
+      "id": "model_veh_tempo_goods",
+      "kind": "model",
+      "intent": "Needed vehicle: Tempo or three-wheeler goods carrier (Delhi loader auto)",
+      "prompt": "Tempo or three-wheeler goods carrier (Delhi loader auto). Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_tempo_goods.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:59.591Z"
+    },
+    {
+      "id": "model_veh_old_taxi",
+      "kind": "model",
+      "intent": "Needed vehicle: Old black and yellow Delhi taxi (Premier Padmini or Ambassador style)",
+      "prompt": "Old black and yellow Delhi taxi (Premier Padmini or Ambassador style). Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_old_taxi.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:59.732Z"
+    },
+    {
+      "id": "model_veh_school_van",
+      "kind": "model",
+      "intent": "Needed vehicle: Indian school van (Eeco or Omni style, yellow or white)",
+      "prompt": "Indian school van (Eeco or Omni style, yellow or white). Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_school_van.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 3,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:59.845Z"
+    },
+    {
+      "id": "model_veh_water_tanker",
+      "kind": "model",
+      "intent": "Needed vehicle: Water tanker truck (Delhi Jal Board style)",
+      "prompt": "Water tanker truck (Delhi Jal Board style). Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_water_tanker.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:50:59.954Z"
+    },
+    {
+      "id": "model_veh_garbage_truck",
+      "kind": "model",
+      "intent": "Needed vehicle: MCD garbage truck (municipal compactor or tipper)",
+      "prompt": "MCD garbage truck (municipal compactor or tipper). Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_garbage_truck.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:51:00.057Z"
+    },
+    {
+      "id": "model_veh_erickshaw",
+      "kind": "model",
+      "intent": "Needed vehicle: E-rickshaw (battery three-wheeler passenger)",
+      "prompt": "E-rickshaw (battery three-wheeler passenger). Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_erickshaw.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 1,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:51:00.183Z"
+    },
+    {
+      "id": "model_veh_cycle_rickshaw",
+      "kind": "model",
+      "intent": "Needed vehicle: Cycle rickshaw",
+      "prompt": "Cycle rickshaw. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_veh_cycle_rickshaw.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 1,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:51:00.327Z"
+    },
+    {
+      "id": "decal_police_pcr_livery",
+      "kind": "decal",
+      "intent": "Delhi Police PCR livery reference for reusing the given Innova and Ertiga models",
+      "prompt": "Plain flat side-view reference image of a Delhi Police PCR SUV (Innova style): white body with blue and red stripes, roof light bar, no readable text, no logos, clean light background, one vehicle only, 1024x1024.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 512,
+        "h": 512,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "decals/decal_police_pcr_livery.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-054"
+      ],
+      "priority": 2,
+      "batch": "vehicles needed",
+      "created": "2026-11-14T22:51:00.414Z"
+    },
+    {
+      "id": "tex_interior_machinery",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Machinery parts shop (GB Road pump, motor and bearing), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A cramped Delhi machinery parts shop interior: steel racks on the side walls stacked with oily boxed bearings, water pump bodies, copper wound electric motors and coils of cable, a greasy steel counter with a heavy brass-edged weighing scale and a worn ledger on the back wall, a chain hoist hanging from the ceiling, a dented steel stool, oil-stained concrete floor, cardboard cartons piled in corners. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_machinery.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 1,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:20.673Z",
+      "promptAt": "2026-11-14T23:40:44.667Z"
+    },
+    {
+      "id": "tex_interior_machinery_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Machinery parts shop (GB Road pump, motor and bearing), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A cramped Delhi machinery parts shop interior: steel racks on the side walls stacked with oily boxed bearings, water pump bodies, copper wound electric motors and coils of cable, a greasy steel counter with a heavy brass-edged weighing scale and a worn ledger on the back wall, a chain hoist hanging from the ceiling, a dented steel stool, oil-stained concrete floor, cardboard cartons piled in corners. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_machinery_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 1,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:20.764Z",
+      "promptAt": "2026-11-14T23:40:44.752Z"
+    },
+    {
+      "id": "tex_interior_shoes",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Shoe shop (Chandni Chowk), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A narrow Chandni Chowk shoe shop interior: floor to ceiling wooden shelves on both side walls packed with leather sandals, jootis, kolhapuris and sports shoes in pairs, a low cushioned bench in the middle, a mirror on a stand, a glass counter at the back wall with a stack of shoe boxes behind, a ceiling fan, patched cream paint and scuffed tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_shoes.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 1,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:20.852Z",
+      "promptAt": "2026-11-14T23:40:44.832Z"
+    },
+    {
+      "id": "tex_interior_shoes_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Shoe shop (Chandni Chowk), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A narrow Chandni Chowk shoe shop interior: floor to ceiling wooden shelves on both side walls packed with leather sandals, jootis, kolhapuris and sports shoes in pairs, a low cushioned bench in the middle, a mirror on a stand, a glass counter at the back wall with a stack of shoe boxes behind, a ceiling fan, patched cream paint and scuffed tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_shoes_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 1,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:20.940Z",
+      "promptAt": "2026-11-14T23:40:44.919Z"
+    },
+    {
+      "id": "tex_interior_cafe",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Modern cafe (Connaught Place), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A modern Connaught Place cafe interior: a wood and tile counter with an espresso machine and glass pastry case on the back wall, a chalkboard-style menu panel left blank, round wooden tables and bent-wood chairs, a long bench with cushions along the left wall, hanging warm pendant lamps, potted plants on a shelf, exposed brick patches, a worn terrazzo floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_cafe.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:21.027Z",
+      "promptAt": "2026-11-14T23:40:54.946Z"
+    },
+    {
+      "id": "tex_interior_cafe_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Modern cafe (Connaught Place), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A modern Connaught Place cafe interior: a wood and tile counter with an espresso machine and glass pastry case on the back wall, a chalkboard-style menu panel left blank, round wooden tables and bent-wood chairs, a long bench with cushions along the left wall, hanging warm pendant lamps, potted plants on a shelf, exposed brick patches, a worn terrazzo floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_cafe_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:21.119Z",
+      "promptAt": "2026-11-14T23:40:55.036Z"
+    },
+    {
+      "id": "tex_interior_bank",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Bank or money changer counter (Connaught Place, Paharganj), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A busy Delhi bank and money changer interior: a long laminate counter across the back wall with two glass teller windows and brass grilles, an old computer monitor and a stack of cash bundles with rubber bands, a steel safe door in the corner, plastic chairs in a row on the left wall, a wall clock, a ceiling fan and a water cooler, scuffed grey vitrified floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_bank.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:21.209Z",
+      "promptAt": "2026-11-14T23:40:55.121Z"
+    },
+    {
+      "id": "tex_interior_bank_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Bank or money changer counter (Connaught Place, Paharganj), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A busy Delhi bank and money changer interior: a long laminate counter across the back wall with two glass teller windows and brass grilles, an old computer monitor and a stack of cash bundles with rubber bands, a steel safe door in the corner, plastic chairs in a row on the left wall, a wall clock, a ceiling fan and a water cooler, scuffed grey vitrified floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_bank_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:21.297Z",
+      "promptAt": "2026-11-14T23:40:55.192Z"
+    },
+    {
+      "id": "tex_interior_hotel_room",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Budget hotel room (Paharganj), seen from the window, day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj budget hotel room seen from the window side: a double bed with a faded floral sheet and two thin pillows against the back wall, a steel almirah and a plastic chair on the left, a wall-mounted old television on the right, a ceiling fan, a narrow door to a tiny bathroom, peeling damp patches, mosaic tile floor, a thin curtain pushed aside. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_hotel_room.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:21.387Z",
+      "promptAt": "2026-11-14T23:40:55.265Z"
+    },
+    {
+      "id": "tex_interior_hotel_room_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Budget hotel room (Paharganj), seen from the window, night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj budget hotel room seen from the window side: a double bed with a faded floral sheet and two thin pillows against the back wall, a steel almirah and a plastic chair on the left, a wall-mounted old television on the right, a ceiling fan, a narrow door to a tiny bathroom, peeling damp patches, mosaic tile floor, a thin curtain pushed aside. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_hotel_room_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:21.477Z",
+      "promptAt": "2026-11-14T23:40:55.341Z"
+    },
+    {
+      "id": "tex_interior_godown",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Upper floor godown (bazaar or gali), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. An upper floor storeroom godown in an old bazaar building: stacks of taped cardboard cartons and jute-wrapped bales reaching the ceiling along the side walls, a wooden pallet and a hand trolley on the floor, a bare bulb on a wire, one bare wooden table with a ledger, thick cobwebs and dust, bare patched brick wall, a narrow ladder-like stair opening in the floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_godown.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:21.566Z",
+      "promptAt": "2026-11-14T23:40:45.668Z"
+    },
+    {
+      "id": "tex_interior_godown_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Upper floor godown (bazaar or gali), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. An upper floor storeroom godown in an old bazaar building: stacks of taped cardboard cartons and jute-wrapped bales reaching the ceiling along the side walls, a wooden pallet and a hand trolley on the floor, a bare bulb on a wire, one bare wooden table with a ledger, thick cobwebs and dust, bare patched brick wall, a narrow ladder-like stair opening in the floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_godown_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:21.655Z",
+      "promptAt": "2026-11-14T23:40:45.746Z"
+    },
+    {
+      "id": "tex_interior_travel_agent",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Travel and ticket agent (Paharganj), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj travel and ticket agent office interior: a cluttered desk with an old computer, a printer and a phone on the back wall, a wall map of India and a rack of blank brochures, a laminated blank rate board, two plastic chairs for customers facing the desk, a steel cabinet of files, a ceiling fan, a small god shrine garland corner, grey tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_travel_agent.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:21.743Z",
+      "promptAt": "2026-11-14T23:40:55.416Z"
+    },
+    {
+      "id": "tex_interior_travel_agent_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Travel and ticket agent (Paharganj), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj travel and ticket agent office interior: a cluttered desk with an old computer, a printer and a phone on the back wall, a wall map of India and a rack of blank brochures, a laminated blank rate board, two plastic chairs for customers facing the desk, a steel cabinet of files, a ceiling fan, a small god shrine garland corner, grey tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_travel_agent_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:21.831Z",
+      "promptAt": "2026-11-14T23:40:55.509Z"
     }
   ]
 }

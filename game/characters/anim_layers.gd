@@ -3,7 +3,11 @@
 ##   upper    an AnimationNodeBlend2 whose filter passes only the upper body (chest up: shoulders, arms, hands,
 ##            fingers, neck, head; the spine and legs stay the gait's), fed by one Up_* clip at a time: pistol aim,
 ##            phone talk, texting, carrying (held until cleared) and gestures (wave, point, shrug: played once). The
-##            weight eases in and out over FADE_S.
+##            weight eases in and out over FADE_S. A one handed action (UPPER's third field, the side that acts) masks
+##            the other arm out, clavicle to fingers: that arm keeps the gait's or idle's pose (P2-081: Mixamo's wave
+##            shrugs the free shoulder 21 to 24 degrees up and forward with the elbow out, which on Danny's padded,
+##            drop shoulder jacket read as a hump over the arm). Changing the mask while the layer shows waits for the
+##            weight to ease out first, so no bone jumps.
 ##   flinch   an AnimationNodeAdd2 laying an additive Add_* clip (each key relative to its first pose) over everything,
 ##            its amount a quick rise and a decay over the clip.
 ##   aim      spine aim IK after the tree: the turn to an aim yaw and pitch (relative to where the body faces) shared
@@ -12,10 +16,11 @@
 extends RefCounted
 
 const P := "%GeneralSkeleton:"
-## Upper body actions: clip, held (true: until cleared) or once.
+## Upper body actions: clip, held (true: until cleared) or once, and optionally the one arm that acts ("Left" or
+## "Right": the other arm stays the locomotion's).
 const UPPER := {
 	"pistol": ["Up_Pistol", true], "phone": ["Up_Phone", true], "text": ["Up_Text", true], "carry": ["Up_Carry", true],
-	"wave": ["Up_Wave", false], "point": ["Up_Point", false], "shrug": ["Up_Shrug", false],
+	"wave": ["Up_Wave", false, "Right"], "point": ["Up_Point", false], "shrug": ["Up_Shrug", false],
 }
 const FLINCH := {"head": "Add_Head", "body": "Add_Body"}
 const FADE_S := 0.2
@@ -41,6 +46,11 @@ var aim_on := false
 var aim_target := Vector2.ZERO
 var aim_now := Vector2.ZERO
 var _up_node: AnimationNodeAnimation
+var _up_blend: AnimationNodeBlend2
+## The arm the upper mask is limited to ("" both), and an action waiting for the weight to ease out before the mask
+## changes.
+var _mask_side := ""
+var _pending := ""
 var _fl_node: AnimationNodeAnimation
 var _up_left := 0.0
 var _up_held := false
@@ -61,9 +71,8 @@ func build(bt: AnimationNodeBlendTree, from: String, lib_prefix: String, sk: Ske
 	skeleton = sk
 	var up := AnimationNodeBlend2.new()
 	up.filter_enabled = true
-	for i in sk.get_bone_count():
-		if _is_upper(String(sk.get_bone_name(i))):
-			up.set_filter_path(NodePath(P + String(sk.get_bone_name(i))), true)
+	_up_blend = up
+	_set_mask("")
 	_up_node = AnimationNodeAnimation.new()
 	_up_node.animation = lib_prefix + "/Up_Pistol"
 	bt.add_node("up_anim", _up_node, Vector2(500, 200))
@@ -87,6 +96,20 @@ func build(bt: AnimationNodeBlendTree, from: String, lib_prefix: String, sk: Ske
 		_spine.append([sk.find_bone(n), float(SHARE[n])])
 
 
+## The upper layer's filter: every upper body bone, less the arm that does not act when `side` names the one that does.
+func _set_mask(side: String) -> void:
+	_mask_side = side
+	var other := "" if side == "" else ("Left" if side == "Right" else "Right")
+	for i in skeleton.get_bone_count():
+		var n := String(skeleton.get_bone_name(i))
+		_up_blend.set_filter_path(NodePath(P + n), _is_upper(n) and not (other != "" and _is_arm_of(n, other)))
+
+
+## True for the clavicle, arm, hand and finger bones of `side` (profile names: LeftShoulder, LeftUpperArm, LeftThumb...).
+static func _is_arm_of(n: String, side: String) -> bool:
+	return n.begins_with(side) and not (n.contains("Leg") or n.contains("Foot") or n.contains("Toes") or n.contains("Eye"))
+
+
 ## Upper body bones: from the chest up, the arms, hands and fingers (never the spine, hips or legs).
 static func _is_upper(n: String) -> bool:
 	if n in ["Chest", "UpperChest", "Neck", "Head"]:
@@ -102,10 +125,20 @@ func set_upper(action: String) -> bool:
 	if action == "":
 		_up_held = false
 		_up_left = 0.0
+		_pending = ""
 		return true
 	if not UPPER.has(action):
 		return false
 	var spec: Array = UPPER[action]
+	var side := str(spec[2]) if spec.size() > 2 else ""
+	if side != _mask_side and upper_w > 0.0:
+		# the shown action eases out under its own mask first (pre()), then this one starts
+		_pending = action
+		upper_action = action
+		return true
+	_pending = ""
+	if side != _mask_side:
+		_set_mask(side)
 	upper_action = action
 	_up_node.animation = "k/" + str(spec[0])
 	_up_held = bool(spec[1])
@@ -136,11 +169,20 @@ func aim(on: bool, yaw := 0.0, pitch := 0.0) -> void:
 
 ## Before the tree advances: the weights of this tick.
 func pre(dt: float) -> void:
-	var want := 1.0 if (_up_held or _up_left > FADE_S) and upper_action != "" else 0.0
-	_up_left -= dt
-	upper_w = move_toward(upper_w, want, dt / FADE_S)
-	if upper_w <= 0.0 and want <= 0.0:
-		upper_action = ""
+	if _pending != "":
+		# the shown action eases out; at zero the mask changes and the waiting one starts (it eases in from the
+		# next tick)
+		upper_w = move_toward(upper_w, 0.0, dt / FADE_S)
+		if upper_w <= 0.0:
+			var a := _pending
+			_pending = ""
+			set_upper(a)
+	else:
+		var want := 1.0 if (_up_held or _up_left > FADE_S) and upper_action != "" else 0.0
+		_up_left -= dt
+		upper_w = move_toward(upper_w, want, dt / FADE_S)
+		if upper_w <= 0.0 and want <= 0.0:
+			upper_action = ""
 	tree.set(P_UPPER, upper_w)
 	if flinch_kind != "":
 		_fl_t += dt
