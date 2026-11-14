@@ -740,3 +740,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:10 [P2-038] edited: accept+
 - 2026-11-15 03:10 mentor message mmwgxjrao handled: Sent to the builder and added to its pass criteria: continuous merged boundary runs, breaks only for real gates and entrances, no short fragments, nothing blocked, one style per street; checked automatically.
 - 2026-11-15 03:21 mentor message mmwgxx46r handled: Will do: every builder now lists the images it needs, and the art-director turns them into Needs-you cards the same day; nothing waits on them.
+- 2026-11-15 03:23 [P2-086] added: Institutions in every area: schools, colleges, hospitals, places of worship, police stations, government offices
+- 2026-11-15 03:23 mentor message mmwgy02hs handled: Good catch: the CP study missed Modern School. New task: every area's schools, colleges, hospitals, places of worship, police stations and offices, with kits per type and the famous ones built from photos; a standing rule for new areas too.
