@@ -734,3 +734,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:05 [P2-074] done: Owner textures in the tunnels (murals, ramp mural, asphalt detail, decals by rule, concrete marks) after A/B at 2, 15 and 60 m; fork slit capped; ladder trays, more strip bloom, small service exit signs; inauguration garlands only near the main tunnel's mouths; worn kerb stripes and lane lines with edge dust. Verifier PASS 8.1 (no line under 7.5); pragati_60 p95 5.3 ms; tunnel_drive flaked once at high load, then passed.
 - 2026-11-15 03:05 [P2-085] added: Tunnel polish: decal edges, mural repeat, kerb chips, lit facet
 - 2026-11-15 03:05 [P2-035] start (attempt 1): Road surfaces to Delhi standard: markings, kerbs, speed breakers, manholes, wear, pavers, roadside drains
+- 2026-11-15 03:09 [P2-038] edited: accept+
+- 2026-11-15 03:09 mentor message mmwgxhld7 handled: Sent to the parking builder now and added to its pass criteria: no clashes, and every car has a real way out, checked automatically; only the odd scrap car may be boxed in.
