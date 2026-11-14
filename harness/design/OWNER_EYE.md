@@ -1,5 +1,14 @@
 # Owner's eye: what Anmol checks, so nobody has to ask him
 
+## The look system in one place (read this first)
+Four short files, nothing else to remember:
+1. This file: Anmol's own corrections, one line each. Every new correction from him lands here the same day.
+2. WORLD_LOGIC.md: does the scene make physical and urban sense (light, support, scale, wear, urban logic).
+3. REALITY_MATCH.md: every object scored against dated real photos; image vs procedural by A/B; anti-tiling and real scale.
+4. FIDELITY_BAR.md: the Watch Dogs 2 bar and the gaps ranked by look per ms.
+Every look builder reads all four before starting; every verifier and look critic checks against all four. Before building a place, its area layout study (harness/design/areas/<area>_layout.md: satellite plus street photos) must exist.
+Missing photos: search free dated sources first; if still missing, ask Anmol through a dashboard notice (`node harness/bin/notice.mjs add "Photo request: ..."`) and keep working with the best set. Never wait on it.
+
 Every builder brief for a look task, every verifier and every look audit reads this file, harness/design/WORLD_LOGIC.md (does the scene make physical and urban sense) and harness/design/REALITY_MATCH.md (every object compared with real photos, scored, improved until it passes). A verifier fails a task that breaks any line here, the same as a missing feature. The orchestrator adds a line each time Anmol corrects something, so he never has to say it twice.
 
 ## The bar
@@ -21,6 +30,7 @@ Every builder brief for a look task, every verifier and every look audit reads t
 - Light fittings are attached to something real, line up with the structure, glow, and match the light they cast. A floating or angled bar of flat white fails (tunnel lights, 2026-11-14).
 - Light on surfaces matches its source: a continuous strip gives even light, never spaced pools; no sky light inside tunnels or rooms (2026-11-14).
 - Street lights are real lights near the camera (lighting road, kerb, poles, walls, cars) and projected decals far away; never flat painted ellipses; heads glow with a little haze; LED warm white on main roads (2026-11-14).
+- Night is not one colour: LED warm white near neutral on roads, warm accents only from real sources (sodium lamps, shop lights, signs), cool blue-grey sky light in shadow; lane markings and white cars read white-ish (2026-11-15).
 
 ## Systems are finished, not first steps
 - A system is done when it is complete everywhere it applies in the pilot (tunnels with depth, roof, walls, lights and inside, not an open trench). A planned split is named in the title and told to Anmol.
@@ -31,3 +41,5 @@ Every builder brief for a look task, every verifier and every look audit reads t
 ## Reporting
 - Say plainly what is still a stand-in. Show Anmol finished work, not work he has to correct.
 - Know the place before building it: every area is built from a layout study of satellite and street-level views (what each block is, what is on each floor, where the parking, parks, footpaths, kiosks and entrances are). Shops only where real shops are; parking where real parking is (2026-11-15).
+- Nothing painted on a road is crisp: zebra crossings, lane lines and kerb stripes are chipped, faded, uneven and scuffed; road edges gather dirt, dust and litter in random bands (2026-11-15).
+- Decoration has a reason and a place: event decor (inauguration marigolds, festival lights) appears only where that event happened and only at the spot it marks (a tunnel's mouths), never repeated along a whole length or copied to every instance (2026-11-15).
