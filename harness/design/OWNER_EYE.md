@@ -42,3 +42,4 @@ Every builder brief for a look task, every verifier and every look audit reads t
 - Say plainly what is still a stand-in. Show Anmol finished work, not work he has to correct.
 - Know the place before building it: every area is built from a layout study of satellite and street-level views (what each block is, what is on each floor, where the parking, parks, footpaths, kiosks and entrances are). Shops only where real shops are; parking where real parking is (2026-11-15).
 - Nothing painted on a road is crisp: zebra crossings, lane lines and kerb stripes are chipped, faded, uneven and scuffed; road edges gather dirt, dust and litter in random bands (2026-11-15).
+- Decoration has a reason and a place: event decor (inauguration marigolds, festival lights) appears only where that event happened and only at the spot it marks (a tunnel's mouths), never repeated along a whole length or copied to every instance (2026-11-15).

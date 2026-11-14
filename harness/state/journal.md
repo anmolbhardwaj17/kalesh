@@ -707,3 +707,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 01:57 mentor message mmwgux18j handled: Recorded as a decision: blocked or walk and scooter lanes allowed, hero list from the layout studies with your review, gradual transitions on the shortened joining roads. Question 4 asked again more simply.
 - 2026-11-15 02:01 [P2-080] added: Curate the centre's road network: remove map noise, propose blocks, coloured review map
 - 2026-11-15 02:01 mentor message mmwgv2d75 handled: Decided: Option B with the three rules. P2-080 removes only the map noise first, then shows you the coloured map for everything else before any change.
+- 2026-11-15 02:02 mentor message mmwgv3c0w handled: Got it: inauguration marigolds only at the two mouths of the main Pragati Maidan tunnel, slightly faded, nowhere else. Sent to the tunnel builder now; added a general rule to your checklist for event decor.
