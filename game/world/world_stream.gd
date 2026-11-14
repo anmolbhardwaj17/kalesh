@@ -170,6 +170,12 @@ func boot(car: Node3D) -> void:
 	core.target = car
 	if car != null:
 		await landmarks.settle(car.global_position, LANDMARK_READY_M)
+	# the shop and window room images (P2-056) load on the worker pool from boot: wait for them (8 s at most)
+	var rw := Time.get_ticks_msec()
+	while buildings.rooms_pending() and Time.get_ticks_msec() - rw < 8000:
+		await get_tree().process_frame
+	if buildings != null:
+		buildings.tick()
 	booted = true
 	load_ms = Time.get_ticks_msec() - _t0
 	if args != null:
@@ -204,6 +210,8 @@ func _spawn_on_pin(pin: Dictionary) -> Dictionary:
 func _process(_delta: float) -> void:
 	if infra != null:
 		infra.tick()
+	if buildings != null:
+		buildings.tick()
 	if not booted:
 		return
 	var p := get_tree().get_first_node_in_group("player") as Node3D

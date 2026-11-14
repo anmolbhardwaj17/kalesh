@@ -12,7 +12,9 @@ const PARAPET_H := 1.0
 ## the wall skin sits this far in front of the shell wall, so the two never fight for depth
 const SKIN := 0.05
 
-## part codes (kit_b.gdshader): tiling layers 0 to 7, then painted iron, atlas, sign board, dark interior
+## part codes (kit_b.gdshader): tiling layers 0 to 7, then painted iron, atlas, sign board, dark interior, and a room
+## seen through an opening by interior mapping (P2-056: UV is the opening's place on the room's front, v down; COLOR r
+## the room depth over its width / 4, g the class (0 shop, 1 window), b glass)
 const RENDER := 0
 const BRICK := 1
 const STONE := 2
@@ -25,6 +27,7 @@ const IRON := 8
 const ATLAS := 9
 const BOARD := 10
 const INTERIOR := 11
+const ROOM := 12
 ## colour modes: the vertex colour, the wall colour of the building times it, a kit accent per bay, a second accent
 const OWN := 0
 const WALL := 1

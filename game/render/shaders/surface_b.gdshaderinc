@@ -42,6 +42,14 @@ global uniform float kit_night;
 // the share of those boards that are lit boxes
 uniform float shell_signs = 0.0;
 uniform float shell_glow = 0.2;
+// shop and window interiors (P2-056, game/world/kits/interior_rooms.gd): the owner's one-point perspective room images as
+// one array (day layers 0..13, night 14..27), each room's back wall in its image, flags (1 lettered: never mirrored), and
+// a switch (0 until the images are loaded, or for the cost A/B: the dark stand-in interior)
+uniform sampler2DArray kit_rooms : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform vec4 room_back[16];
+uniform int room_flags[16];
+uniform float kit_rooms_on = 0.0;
+const int ROOM_N = 14;
 const vec4 SIGN_RECT[8] = vec4[](vec4(0.0, 0.0, 0.25, 0.0625), vec4(0.0, 0.3125, 0.25, 0.09375), vec4(0.0, 0.5, 0.25, 0.0625),
 	vec4(0.0, 0.625, 0.25, 0.0625), vec4(0.0, 0.6875, 0.0625, 0.25), vec4(0.5, 0.6875, 0.125, 0.125), vec4(0.5, 0.8125, 0.125, 0.0625),
 	vec4(0.0, 0.9375, 0.125, 0.0625));
@@ -115,6 +123,25 @@ vec3 lit_window(float h, float b, vec2 uv) {
 	// so no window blows out to a flat cream slab; the cool tubes are dimmer still (they read white first)
 	return c * curtain * (0.55 + 0.45 * fract(h * 13.7)) * (k < 0.9 ? 0.4 : 0.3) * kit_night;
 }
+
+// interior mapping (P2-056): `f` the point on the room's open front in metres (x right, y down), `r` the view ray in the
+// same frame (z into the room), `size` the room in metres. Answers the ray's exit point from the room box over its size
+// (0..1 each, z the depth).
+vec3 room_hit(vec2 f, vec3 r, vec3 size) {
+	vec3 p = vec3(f, 0.0);
+	vec3 rr = vec3(abs(r.x) < 1e-4 ? 1e-4 : r.x, abs(r.y) < 1e-4 ? 1e-4 : r.y, max(r.z, 1e-4));
+	vec3 tq = (step(vec3(0.0), rr) * size - p) / rr;
+	float t = min(tq.x, min(tq.y, tq.z));
+	return clamp((p + rr * t) / size, vec3(0.0), vec3(1.0));
+}
+
+// a hit in the room box to the room image, which is a one-point perspective view of the room through its open front:
+// the front maps to the whole image, the back wall to the rect B, and depth in between by perspective
+vec2 room_uv(vec3 h, vec4 B) {
+	float s = sqrt(max((B.z - B.x) * (B.w - B.y), 0.01));
+	float tz = h.z / (s + h.z * (1.0 - s));
+	return mix(h.xy, B.xy + h.xy * (B.zw - B.xy), tz);
+}
 #else
 float vnoise(vec2 p) {
 	vec2 i = floor(p);
@@ -186,6 +213,13 @@ void fragment() {
 	vec3 wnrm = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 k_tint = k_a.rgb;
 	float wear = k_a.a;
+	// a module's custom data carries its room with the wear (interior_rooms.gd encode: wear + 2 (room + 1))
+	int k_room = -1;
+	if (!kit_shell && wear >= 2.0) {
+		float rr = floor(wear * 0.5);
+		wear -= 2.0 * rr;
+		k_room = int(rr) - 1;
+	}
 	float k_code = k_b.x;
 	float k_mode = k_b.y;
 	float k_var = k_b.z;
@@ -549,6 +583,77 @@ void fragment() {
 			}
 			sk = 3;
 			kg = (flags & 16) != 0 ? 1.0 : 0.2;
+		} else if (code == 12) {
+			// a room behind a shop opening or a window (P2-056): interior mapping of the owner's room image for the
+			// bay's room (k_room); the opening's place on the room front in k_uv, the room's metres from how fast the
+			// world runs against k_uv (exact on a flat quad), the depth from the vertex colour
+			bool win = COLOR.g > 0.25;
+			// (a window across the whole bay: an office strip or a glass wall, tinted)
+			bool wide = COLOR.g > 0.75;
+			float glass = COLOR.b;
+			vec3 tng = normalize(cross(vec3(0.0, 1.0, 0.0), wnrm) + vec3(1e-5, 0.0, 0.0));
+			float al = dot(wpos, tng);
+			float rw = length(vec2(dFdx(al), dFdy(al))) / max(length(vec2(s_dkx.x, s_dky.x)), 1e-6);
+			float rh = length(vec2(dFdx(wpos.y), dFdy(wpos.y))) / max(length(vec2(s_dkx.y, s_dky.y)), 1e-6);
+			vec3 rsz = vec3(rw, rh, rw * COLOR.r * 4.0);
+			vec3 vd = normalize(wpos - CAMERA_POSITION_WORLD);
+			vec3 rd = vec3(dot(vd, tng), -vd.y, -dot(vd, wnrm));
+			int room = k_room;
+			if (room < 0) {
+				// (no room in the data: a shop by its bay draw, a window a home)
+				room = win ? 5 : int(k_var2 * 13.999) % ROOM_N;
+			}
+			float hb = hash12(vec2(k_var, k_var2) * 91.7 + 3.3);
+			bool dark = room >= ROOM_N || kit_rooms_on < 0.5;
+			// a building's windows light as a group, a shop's tube lights are on most nights
+			float bld = hash12(tint.rg * 97.0 + tint.b * 13.0);
+			float lit_share = win ? (0.15 + 0.45 * kit_night) * mix(0.35, 1.6, bld) : 0.88;
+			bool lit = k_var2 < lit_share;
+			sk = 3;
+			kg = 0.0;
+			rough = mix(0.85, 0.12, glass);
+			if (dark) {
+				// no room (a dark window, or the images not loaded yet): dark glass or a dim empty inside
+				col = mix(vec3(0.05, 0.045, 0.04), to_linear(vec3(0.16, 0.19, 0.21)), glass) * (0.85 + vnoise(uv * 3.0) * 0.3);
+			} else {
+				vec3 h = room_hit(k_uv * rsz.xy, rd, rsz);
+				if (win && (room_flags[room] & 1) == 0 && hb > 0.5) {
+					// mirrored rooms, so a row of windows is not one picture repeated
+					h.x = 1.0 - h.x;
+				}
+				vec2 iu = room_uv(h, room_back[room]);
+				float nt = smoothstep(0.25, 0.65, kit_night);
+				vec3 day = nt < 0.999 ? texture(kit_rooms, vec3(iu, float(room))).rgb : vec3(0.0);
+				vec3 ngt = nt > 0.001 ? texture(kit_rooms, vec3(iu, float(room + ROOM_N))).rgb : vec3(0.0);
+				// by day the room is lit by its own tubes and the daylight through the front: dimmer than the street,
+				// darker deep in; at night the lit rooms glow by their own light (an unlit one keeps a faint trace)
+				float deep = 1.0 - 0.35 * h.z;
+				vec3 inside = day * (win ? 0.32 : 0.42) * deep;
+				vec3 night_in = ngt * (lit ? (win ? 0.55 : 0.8) : 0.03);
+				emit = mix(inside * (1.0 - 0.25 * glass), night_in, nt) * (wide ? vec3(0.72, 0.82, 0.88) : vec3(1.0));
+				col = mix(day, ngt, nt) * 0.12;
+				if (win) {
+					// curtains on the inside of the pane: none, a pair drawn to the sides, or a thin net, in the
+					// colours of Delhi homes; folds every few centimetres, lit from behind at night
+					float wu = wide ? fract(k_uv.x * 2.0) : (k_uv.x - 0.3) / 0.4;
+					float cw = fract(hb * 7.13);
+					float cl = cw < 0.3 ? 0.0 : (cw < 0.85 ? 0.12 + 0.3 * fract(hb * 3.7) : 0.0);
+					float cr = cw < 0.3 ? 0.0 : (cw < 0.85 ? 0.12 + 0.3 * fract(hb * 5.3) : 0.0);
+					float net = cw >= 0.85 ? 0.55 : 0.0;
+					int cp = int(fract(hb * 11.9) * 5.999);
+					vec3 cc = cp == 0 ? vec3(0.45, 0.12, 0.1) : (cp == 1 ? vec3(0.62, 0.48, 0.16) : (cp == 2 ? vec3(0.2, 0.32, 0.22)
+						: (cp == 3 ? vec3(0.22, 0.28, 0.45) : (cp == 4 ? vec3(0.7, 0.62, 0.5) : vec3(0.5, 0.3, 0.35)))));
+					cc = to_linear(cc);
+					float fold = 0.72 + 0.28 * sin(k_uv.x * rw * 38.0 + hb * 20.0);
+					float cov = max(max(step(wu, cl), step(1.0 - cr, wu)), net);
+					if (cov > 0.0) {
+						vec3 cloth = (net > 0.0 ? to_linear(vec3(0.82, 0.8, 0.74)) : cc) * fold;
+						col = mix(col, cloth, cov);
+						emit = mix(emit, cloth * (nt * (lit ? 0.45 : 0.0) + (1.0 - nt) * 0.08), cov);
+						rough = mix(rough, 0.9, cov * (1.0 - glass * 0.5));
+					}
+				}
+			}
 		} else {
 			// a dark interior behind an opening
 			col = base * (0.85 + vnoise(uv * 3.0) * 0.3);

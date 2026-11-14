@@ -234,6 +234,20 @@ static func _opening(m: M, r: Rect2, depth: float, inner_code: int, inner_mode: 
 	m.face = false
 
 
+## A room seen through the opening `r` (P2-056, interior mapping in the kit shader): `room` is the room's open front in
+## the bay frame, `depth` its depth in metres; the quad's UV is where the opening lies on that front (v down), its
+## colour carries the depth over the width / 4, the class over 2 (interior_rooms.gd SHOP 0, WINDOW 1; 2 a window
+## across the whole bay, an office strip or glass wall) and the glass (0..1).
+## The room a bay shows is picked per bay on the placements (interior_rooms.gd assign, buildings.gd).
+static func _room(m: M, r: Rect2, room: Rect2, depth: float, cls: int, glass: float, z := M.SKIN + 0.004) -> void:
+	m.paint(M.ROOM, M.OWN, Color(depth / room.size.x / 4.0, float(cls) * 0.5, glass))
+	var atlas := Rect2((r.position.x - room.position.x) / room.size.x, (room.end.y - r.end.y) / room.size.y,
+		r.size.x / room.size.x, r.size.y / room.size.y)
+	m.face = true
+	m.front(r.position.x, r.position.y, r.end.x, r.end.y, z, atlas)
+	m.face = false
+
+
 ## Columns as eight-sided shafts with a base block and a capital.
 static func _column(m: M, x: float, z: float, y0: float, y1: float, r: float) -> void:
 	m.paint(M.STONE, M.OWN, Color(0.8, 0.78, 0.73))
@@ -262,8 +276,7 @@ static func _shop(m: M, o: Dictionary) -> void:
 		# a glass shop front with a door and a fascia (Connaught Place, offices)
 		m.paint(M.RENDER, M.WALL, Color(0.92, 0.92, 0.92))
 		m.reveal(r, 0.18)
-		m.paint(M.ATLAS, M.OWN, WHITE)
-		m.front(-w, 0.0, w, top, M.SKIN + 0.004, A_GOODS[int(o.get("goods", 0))])
+		_room(m, r, r, 3.6, 0, 1.0)
 		m.paint(M.IRON, M.OWN, BLACK)
 		m.front(-w, 0.0, w, 0.08, 0.13)
 		for x in [-w, -0.4, 0.4, w]:
@@ -272,8 +285,8 @@ static func _shop(m: M, o: Dictionary) -> void:
 		return
 	m.paint(M.RENDER, M.WALL, Color(0.9, 0.9, 0.9))
 	m.reveal(r, 0.35)
-	m.paint(M.ATLAS, M.OWN, WHITE)
-	m.front(-w, 0.0, w, top, M.SKIN + 0.004, A_GOODS[int(o.get("goods", 0)) % 2])
+	# the shop inside (P2-056): a room by the shop's trade, about 3.6 m deep
+	_room(m, r, r, 3.6, 0, 0.0)
 	# the rolled shutter: its drum under the lintel and the part left down
 	var down: float = o.get("shutter", 0.2)
 	m.paint(M.SHUTTER, M.ACCENT, WHITE)
@@ -380,9 +393,9 @@ static func _colonnade(m: M, o: Dictionary) -> void:
 	m.paint(M.RENDER, M.WALL, WHITE)
 	m.skin(0.0, M.MODULE_H, [r] if o.get("shop", true) else [Rect2(-0.65, 0.3, 1.3, 2.2)])
 	if o.get("shop", true):
-		# the showroom seen through its glass (P2-048: the glass is clear, its frame and door bars carry it)
-		m.paint(M.ATLAS, M.OWN, WHITE)
-		m.front(-1.25, 0.0, 1.25, 2.7, M.SKIN + 0.004, A_GOODS[0])
+		# the showroom seen through its glass (P2-048: the glass is clear, its frame and door bars carry it; P2-056 the
+		# room behind it by the shop's trade)
+		_room(m, Rect2(-1.25, 0.0, 2.5, 2.7), Rect2(-1.25, 0.0, 2.5, 2.7), 4.0, 0, 1.0)
 		m.paint(M.IRON, M.OWN, BLACK)
 		m.front(-1.25, 2.4, 1.25, 2.45, 0.11)
 		for x in [-1.22, -0.42, 0.42, 1.22]:
@@ -423,10 +436,7 @@ static func _arcade(m: M, _o: Dictionary) -> void:
 	var r := Rect2(-1.05, 0.0, 2.1, 2.9)
 	m.paint(M.RENDER, M.WALL, WHITE)
 	m.skin(0.0, M.MODULE_H, [r])
-	m.paint(M.INTERIOR, M.OWN, Color(0.3, 0.27, 0.24))
-	m.front(-1.05, 0.0, 1.05, 2.9, M.SKIN + 0.002)
-	m.paint(M.ATLAS, M.OWN, WHITE)
-	m.front(-0.8, 0.0, 0.8, 2.1, M.SKIN + 0.006, A_GOODS[0])
+	_room(m, r, r, 3.8, 0, 0.6)
 	m.paint(M.RENDER, M.WALL, WHITE)
 	_arch_fill(m, -1.05, 1.05, 1.95, 2.9, M.SKIN + 0.01)
 	m.paint(M.RENDER, M.WALL, Color(0.94, 0.94, 0.94))
@@ -443,7 +453,10 @@ static func _window(m: M, o: Dictionary) -> void:
 	var r := Rect2(-0.6, 0.8, 1.2, 1.6) if not tall else Rect2(-0.6, 0.35, 1.2, 2.35)
 	m.paint(M.RENDER, M.WALL, WHITE)
 	m.skin(0.0, M.MODULE_H, [r])
-	_opening(m, r, 0.12, M.GLASS, M.OWN, DARK_GLASS)
+	# the room behind the pane (P2-056): a home or an office about 3.5 m deep across the whole bay, or dark
+	m.paint(M.RENDER, M.WALL, Color(0.9, 0.9, 0.9))
+	m.reveal(r, 0.12)
+	_room(m, r, Rect2(-1.5, 0.25, 3.0, 2.75), 3.5, 1, 1.0)
 	# frame: a mullion and a transom
 	m.paint(M.WOOD, M.ACCENT, WHITE)
 	m.front(-0.03, r.position.y, 0.03, r.end.y, M.SKIN + 0.01)
@@ -555,8 +568,8 @@ static func _strip(m: M, _o: Dictionary) -> void:
 	var r := Rect2(-1.5, 0.9, 3.0, 1.55)
 	m.paint(M.CONCRETE, M.WALL, WHITE)
 	m.skin(0.0, M.MODULE_H, [r])
-	m.paint(M.GLASS, M.OWN, Color(0.3, 0.36, 0.4))
-	m.front(-1.5, 0.9, 1.5, 2.45, M.SKIN + 0.002)
+	# an office behind the strip window (P2-056)
+	_room(m, r, Rect2(-1.5, 0.25, 3.0, 2.75), 4.0, 2, 1.0, M.SKIN + 0.002)
 	m.paint(M.IRON, M.OWN, Color(0.3, 0.3, 0.32))
 	for x in [-1.5, -0.5, 0.5]:
 		m.box(Vector3(x - 0.03, 0.9, M.SKIN), Vector3(x + 0.03, 2.45, M.SKIN + 0.08), false, false)
@@ -565,8 +578,8 @@ static func _strip(m: M, _o: Dictionary) -> void:
 
 
 static func _glass(m: M, _o: Dictionary) -> void:
-	m.paint(M.GLASS, M.OWN, Color(0.36, 0.44, 0.5))
-	m.front(-1.5, 0.0, 1.5, M.MODULE_H, M.SKIN)
+	# a tinted glass wall with the office floor behind it (P2-056)
+	_room(m, Rect2(-1.5, 0.0, 3.0, M.MODULE_H), Rect2(-1.5, 0.0, 3.0, M.MODULE_H), 4.5, 2, 1.0, M.SKIN)
 	m.paint(M.IRON, M.OWN, Color(0.55, 0.57, 0.6))
 	for x in [-1.5, 0.0]:
 		m.box(Vector3(x - 0.03, 0.0, M.SKIN), Vector3(x + 0.03, M.MODULE_H, M.SKIN + 0.07), false, false)

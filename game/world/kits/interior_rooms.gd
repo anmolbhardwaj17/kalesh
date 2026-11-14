@@ -1,0 +1,239 @@
+## Shop and window interiors by trade (P2-056): which room each shop opening and upper window of the area kits shows,
+## drawn by interior mapping in the kit shader (surface_b.gdshaderinc, part code ROOM) from the owner's one-point
+## perspective room images (public/assets/textures/tex_interior_<room>[_night].webp, loaded by interior_images.gd).
+## A shop takes its trade from its area (the kit's TRADES, from the P2-078 layout studies) so that no two neighbouring
+## shops in a row show the same room; an upper window takes a home, an office or stays dark. The choice is made per
+## tile on the placements (buildings.gd cells_of) and rides in the MultiMesh custom data with the wear (`encode`), so
+## a rebake that keeps a bay keeps its room. The goods a shop puts out on the pavement follow its trade (`spill`).
+## Pure data and maths: safe on any thread; the tests call it on the test tiles.
+extends RefCounted
+
+const Modules := preload("res://world/kits/kit_modules.gd")
+
+## the room images, in the order of the texture array layers (day layers 0..N-1, night layers N..2N-1)
+const ROOMS := ["bookshop", "chemist", "cloth", "dryfruit", "hardware", "home", "hotel_reception", "jeweller", "office",
+	"phones", "sweet", "tailor", "tea_stall", "utensils"]
+## a window with no room: dark glass by day, unlit at night
+const DARK := 30
+## the back wall of each room image as (x0, y0, x1, y1) in image fractions (v down), measured on the day images; the
+## image's frame is the room's open front. The shader maps a ray's hit in the room box onto the image by perspective.
+const BACK := {
+	"bookshop": [0.25, 0.29, 0.76, 0.73], "chemist": [0.22, 0.23, 0.78, 0.81], "cloth": [0.25, 0.25, 0.74, 0.62],
+	"dryfruit": [0.26, 0.26, 0.73, 0.7], "hardware": [0.26, 0.27, 0.72, 0.78], "home": [0.2, 0.14, 0.82, 0.74],
+	"hotel_reception": [0.2, 0.21, 0.75, 0.69], "jeweller": [0.22, 0.24, 0.78, 0.66], "office": [0.22, 0.15, 0.75, 0.72],
+	"phones": [0.25, 0.29, 0.75, 0.7], "sweet": [0.21, 0.19, 0.76, 0.66], "tailor": [0.24, 0.21, 0.76, 0.68],
+	"tea_stall": [0.22, 0.17, 0.78, 0.63], "utensils": [0.26, 0.21, 0.74, 0.75],
+}
+## images with lettering in them (shop names): never mirrored
+const LETTERED := ["cloth", "jeweller", "sweet"]
+## the trades of each kit's shops and how common they are (harness/design/areas/<area>_layout.md "Ground floor"):
+## Chandni Chowk main road saris, sweets, electronics, jewellers; the galis dry fruit and spice (Khari Baoli), books (Nai
+## Sarak), silver (Dariba), trims (Kinari); Paharganj clothes, chemists, tailors, cafes, travel and money change, hotel
+## desks; GB Road hardware and machinery; Janpath clothes, brass, jewellery; Connaught Place clothes, phones, banks,
+## booksellers, chemists, sweets; ITO offices with a chemist, phone shop or tea counter at the foot.
+const TRADES := {
+	"bazaar": {"cloth": 4.0, "sweet": 2.0, "phones": 2.0, "jeweller": 2.0, "chemist": 1.0, "utensils": 1.0, "tailor": 1.0, "dryfruit": 1.0, "bookshop": 0.5},
+	"gali": {"dryfruit": 3.0, "bookshop": 2.0, "jeweller": 2.0, "cloth": 2.0, "utensils": 1.5, "tea_stall": 1.0, "tailor": 1.0, "sweet": 1.0, "hardware": 1.0},
+	"hotel": {"cloth": 3.0, "chemist": 2.0, "hotel_reception": 2.0, "tailor": 1.5, "tea_stall": 1.5, "phones": 1.5, "office": 1.0, "bookshop": 0.5, "jeweller": 0.5},
+	"hardware": {"hardware": 6.0, "utensils": 1.5, "tea_stall": 1.0, "chemist": 0.7, "office": 0.7, "dryfruit": 0.5},
+	"market": {"cloth": 3.0, "jeweller": 2.0, "utensils": 1.5, "tailor": 1.0, "bookshop": 1.0, "phones": 1.0, "tea_stall": 0.7},
+	"colonnade": {"cloth": 3.0, "phones": 2.0, "jeweller": 1.5, "bookshop": 1.5, "chemist": 1.5, "sweet": 1.5, "office": 1.5, "tailor": 1.0, "hotel_reception": 0.5},
+	"office": {"office": 3.0, "chemist": 1.5, "phones": 1.5, "tea_stall": 1.5, "bookshop": 1.0, "sweet": 1.0},
+	"lutyens": {"office": 1.0, "home": 1.0, "bookshop": 1.0},
+}
+## what the upper windows of each kit look into ("dark": no room, curtains drawn or an empty godown)
+const UPPER := {
+	"bazaar": {"home": 3.0, "office": 1.5, "dark": 1.5},
+	"gali": {"home": 5.0, "office": 0.5, "dark": 1.5},
+	"hotel": {"home": 4.0, "office": 0.5, "dark": 1.0},
+	"hardware": {"home": 3.0, "office": 1.5, "dark": 2.0},
+	"market": {"office": 2.0, "home": 1.5, "dark": 1.5},
+	"colonnade": {"office": 4.0, "home": 0.5, "dark": 1.5},
+	"office": {"office": 5.0, "dark": 2.0},
+	"lutyens": {"home": 4.0, "office": 1.0, "dark": 1.0},
+}
+## the goods a shop of each trade stacks on its step and the pavement (kit_goods.gd kinds; kit pieces goods_<kind>)
+const SPILL := {
+	"hardware": ["drums", "pipes", "cartons"], "dryfruit": ["sacks"], "utensils": ["cartons"], "phones": ["cartons"],
+	"cloth": ["cartons"], "chemist": ["cartons"], "bookshop": ["cartons"],
+}
+## room classes (the vertex colour green of a ROOM quad, kit_modules.gd)
+const SHOP := 0
+const WINDOW := 1
+
+
+static func index_of(room: String) -> int:
+	return ROOMS.find(room)
+
+
+## The class of room a module part of a kit draws: SHOP, WINDOW or -1 (no room part).
+static func class_of(kit: String, part: String) -> int:
+	var r: Array = Modules.RECIPES.get(kit, {}).get(part, Modules.DEFAULT.get(part, ["", {}]))
+	var design: String = r[0]
+	var o: Dictionary = r[1]
+	match design:
+		"shop", "arcade":
+			return SHOP
+		"colonnade":
+			return SHOP if o.get("shop", true) else -1
+		"window", "strip", "glass":
+			return WINDOW
+	return -1
+
+
+static func _hash(x: float, z: float, y: float, salt: int) -> float:
+	var h := hash(Vector4i(roundi(x * 4.0), roundi(z * 4.0), roundi(y * 2.0), salt))
+	return (float(h & 0xffff) + 0.5) / 65536.0
+
+
+## The rooms of a weight table in a weighted random order for one bay (an exponential race: each room's draw is
+## -log(u) / weight, smallest first), so the first is the bay's own pick and the rest its fallbacks.
+static func _order(table: Dictionary, x: float, z: float, y: float) -> Array:
+	var keyed := []
+	var i := 0
+	for room: String in table:
+		var w := float(table[room])
+		if w > 0.0:
+			var u := _hash(x, z, y, 7919 + i * 104729)
+			keyed.append([-log(u) / w, room])
+		i += 1
+	keyed.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var out := []
+	for k: Array in keyed:
+		out.append(k[1])
+	return out
+
+
+static func _code(room: String) -> int:
+	return DARK if room == "dark" else index_of(room)
+
+
+## Rooms for a list of bays: each item {x, y, z (the bay origin, metres), nx, nz (the wall's outward normal), w (bay
+## width, metres), kit, cls (SHOP or WINDOW)}. Answers one room code per item (index into ROOMS, DARK, or -1 when the
+## class is -1). Shops: the bay's weighted pick from its kit's TRADES, unless a neighbouring shop in the same row (same
+## facing, same floor, side by side) already shows it; then the next of its order. Windows: the weighted pick of UPPER.
+static func assign(items: Array) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	out.resize(items.size())
+	out.fill(-1)
+	# a grid of 6 m cells for the neighbour search
+	var grid := {}
+	for i in items.size():
+		var it: Dictionary = items[i]
+		if int(it.cls) != SHOP:
+			continue
+		var key := Vector2i(floori(float(it.x) / 6.0), floori(float(it.z) / 6.0))
+		if not grid.has(key):
+			grid[key] = []
+		(grid[key] as Array).append(i)
+	for i in items.size():
+		var it: Dictionary = items[i]
+		var cls := int(it.cls)
+		var x := float(it.x)
+		var y := float(it.y)
+		var z := float(it.z)
+		if cls == WINDOW:
+			var up: Dictionary = UPPER.get(str(it.kit), UPPER["gali"])
+			out[i] = _code(str(_order(up, x, z, y)[0]))
+			continue
+		if cls != SHOP:
+			continue
+		var trades: Dictionary = TRADES.get(str(it.kit), TRADES["bazaar"])
+		var taken := {}
+		for j: int in neighbours(items, grid, i):
+			if out[j] >= 0:
+				taken[out[j]] = true
+		var order := _order(trades, x, z, y)
+		var pick := _code(str(order[0]))
+		for room: String in order:
+			if not taken.has(_code(room)):
+				pick = _code(room)
+				break
+		out[i] = pick
+	return out
+
+
+## The shops side by side with shop i in its row: same facing (normals within about 18 degrees), same floor (origins
+## within 1 m in height), on the same wall line (within 0.6 m of it) and touching or nearly (centres within 0.75 of the
+## two widths along the wall).
+static func neighbours(items: Array, grid: Dictionary, i: int) -> Array:
+	var it: Dictionary = items[i]
+	var x := float(it.x)
+	var z := float(it.z)
+	var nx := float(it.nx)
+	var nz := float(it.nz)
+	var out := []
+	var c := Vector2i(floori(x / 6.0), floori(z / 6.0))
+	for dx in range(-1, 2):
+		for dz in range(-1, 2):
+			for j: int in grid.get(c + Vector2i(dx, dz), []):
+				if j == i:
+					continue
+				var o: Dictionary = items[j]
+				if float(o.nx) * nx + float(o.nz) * nz < 0.95 or absf(float(o.y) - float(it.y)) > 1.0:
+					continue
+				var ddx := float(o.x) - x
+				var ddz := float(o.z) - z
+				var across := absf(ddx * nx + ddz * nz)
+				var along := absf(ddx * nz - ddz * nx)
+				if across < 0.6 and along < 0.75 * (float(it.w) + float(o.w)) and along > 0.05:
+					out.append(j)
+	return out
+
+
+## The goods kind a shop of room `code` stacks out front, from the kinds its kit has meshes for, or "" for none; `h` in
+## 0..1 picks among several.
+static func spill(code: int, available: Array, h: float) -> String:
+	if code < 0 or code >= ROOMS.size():
+		return ""
+	var kinds := []
+	for k: String in SPILL.get(ROOMS[code], []):
+		if k in available:
+			kinds.append(k)
+	if kinds.is_empty():
+		return ""
+	return kinds[mini(int(h * kinds.size()), kinds.size() - 1)]
+
+
+## The fourth custom data float of a module instance: the wear (0..1) plus twice the room code plus one (0: no room).
+static func encode(wear: float, code: int) -> float:
+	return wear if code < 0 else wear + 2.0 * float(code + 1)
+
+
+## [wear, room code or -1] back from the custom data float (the shader does the same).
+static func decode(a: float) -> Array:
+	var r := floori(a * 0.5)
+	if a >= 2.0 and absf(a - 2.0 * r) <= 1.0001:
+		return [a - 2.0 * r, r - 1]
+	return [a, -1]
+
+
+## The back wall rects of every room in ROOMS order (the shader's room_back uniform), padded to 16.
+static func back_rects() -> PackedVector4Array:
+	var out := PackedVector4Array()
+	for r: String in ROOMS:
+		var b: Array = BACK[r]
+		out.append(Vector4(b[0], b[1], b[2], b[3]))
+	while out.size() < 16:
+		out.append(Vector4(0.25, 0.25, 0.75, 0.75))
+	return out
+
+
+## The room ids whose images the shader reads by layer: day ids then night ids.
+static func image_ids() -> Array:
+	var out := []
+	for r: String in ROOMS:
+		out.append("tex_interior_%s" % r)
+	for r: String in ROOMS:
+		out.append("tex_interior_%s_night" % r)
+	return out
+
+
+## Bit flags per room for the shader (room_flags uniform): 1 lettered (never mirrored).
+static func flags() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	for r: String in ROOMS:
+		out.append(1 if r in LETTERED else 0)
+	while out.size() < 16:
+		out.append(0)
+	return out

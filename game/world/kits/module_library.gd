@@ -11,6 +11,8 @@ const KIT_SHADER := preload("res://render/shaders/kit_b.gdshader")
 const POOL_SHADER := preload("res://render/shaders/sign_pool.gdshader")
 const Pieces := preload("res://world/kits/kit_pieces.gd")
 const MeshSink := preload("res://world/kits/module_mesh.gd")
+const Rooms := preload("res://world/kits/interior_rooms.gd")
+const RoomImages := preload("res://world/kits/interior_images.gd")
 ## Lit sign pieces (P2-048) that throw light round them at night: design -> [ground pool [half width, reach] or [],
 ## wall spill [x0, y0, x1, y1] or [], colour, vertical (lit only when the bay's vertical cell is a glow box)]. The light is
 ## a second surface drawn additive (game/render/shaders/sign_pool.gdshader).
@@ -51,6 +53,10 @@ var shell_materials := {}
 var pool_materials := {}
 ## id -> true for ids replaced since the library was built
 var replaced := {}
+## the owner's room images for the shop and window interiors (P2-056), loading on the worker pool after the library is made
+var rooms: RoomImages = null
+## false shows the dark stand-in interiors (the cost A/B, `--style-off=rooms`)
+var rooms_on := true
 ## palette words the bake tints walls with: [[r, g, b, sum]] in kits.json `palette` order, and their names
 var _words := []
 var _word_names := []
@@ -76,6 +82,36 @@ func _init(with_materials := true) -> void:
 			shell_materials[kit] = sm
 	_build()
 	_build_walls()
+	if with_materials:
+		# (the loads start when a streamed city makes its buildings system: buildings.gd _init)
+		rooms = RoomImages.new()
+
+
+## Main thread: hands the room images to the kit materials once they are loaded (true the call they arrive).
+func poll_rooms() -> bool:
+	if rooms == null or not rooms.poll():
+		return false
+	set_rooms(rooms_on)
+	return true
+
+
+## Shows the room images in the shop and window openings, or (false, or not loaded) the dark stand-in interiors.
+func set_rooms(on: bool) -> void:
+	rooms_on = on
+	var shown := on and rooms != null and rooms.texture != null
+	for kit: String in materials:
+		var m: ShaderMaterial = materials[kit]
+		if rooms != null and rooms.texture != null:
+			m.set_shader_parameter("kit_rooms", rooms.texture)
+		m.set_shader_parameter("kit_rooms_on", 1.0 if shown else 0.0)
+
+
+## The room images' state for the debug state.
+func rooms_info() -> Dictionary:
+	if rooms == null:
+		return {"loaded": false, "pending": false}
+	return {"loaded": rooms.texture != null, "pending": rooms.pending(), "on": rooms_on, "layers": rooms.ids.size(),
+		"missing": rooms.missing, "loadMs": rooms.load_ms}
 
 
 static func load_data() -> Dictionary:
@@ -112,6 +148,8 @@ func material(kit: String) -> ShaderMaterial:
 	s.set_shader_parameter("tex_mix", 1.0)
 	s.set_shader_parameter("calm", 1.0)
 	s.set_shader_parameter("mottle", 0.7)
+	s.set_shader_parameter("room_back", Rooms.back_rects())
+	s.set_shader_parameter("room_flags", Rooms.flags())
 	return s
 
 

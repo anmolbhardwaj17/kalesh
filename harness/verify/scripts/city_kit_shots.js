@@ -9,7 +9,7 @@
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
-// [name, origin x, y, z, wall normal x, z, out, back, look]
+// [name, origin x, y, z, wall normal x, z, out, back, look, eye height (1.7), target height over the origin (2.4 + ...)]
 const VIEWS = P.views || [
   ['kit_colonnade', -0.6, 217.1, -1630.4, -0.27, 0.96, 7, 12, 8],
   ['kit_bazaar', 979.5, 222.9, -4317.7, 0.11, -0.99, 7, 12, 8],
@@ -27,13 +27,13 @@ await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 
 const problems = [];
 const out = {};
 for (const v of VIEWS) {
-  const [name, x, y, z, nx, nz, o, back, look, h = 1.7] = v;
+  const [name, x, y, z, nx, nz, o, back, look, h = 1.7, ty = null] = v;
   const tx = nz;
   const tz = -nx;
   // the player waits on the street behind the camera, out of the frame
   await D.teleport([x + nx * Math.min(o, 3) - tx * (back + 8), y, z + nz * Math.min(o, 3) - tz * (back + 8)]);
   await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 20, label: `${name}: tiles attached` });
-  await D.setCamera({ pos: [x + nx * o - tx * back, y + h, z + nz * o - tz * back], target: [x + tx * look, y + 2.4 + (h - 1.7) * 0.5, z + tz * look] });
+  await D.setCamera({ pos: [x + nx * o - tx * back, y + h, z + nz * o - tz * back], target: [x + tx * look, ty == null ? y + 2.4 + (h - 1.7) * 0.5 : y + ty, z + tz * look] });
   await S.waitSim(1.5);
   const b = D.state().world.buildings;
   if (!b || !(b.instances > 0)) problems.push(`${name}: no kit module drawn`);

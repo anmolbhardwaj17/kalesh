@@ -460,7 +460,8 @@
       "scenarios": [
         "city_kit_shots",
         "city_sign_shots",
-        "city_sign_night"
+        "city_sign_night",
+        "city_shop_fronts"
       ]
     },
     {
