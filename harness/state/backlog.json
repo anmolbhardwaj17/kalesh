@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T20:33:15.535Z",
+  "updated": "2026-11-14T20:33:49.408Z",
   "phases": [
     {
       "id": "P0",
@@ -5429,12 +5429,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-14T19:47:28.348Z",
       "model": "opus",
-      "started": "2026-11-14T19:47:45.730Z"
+      "started": "2026-11-14T19:47:45.730Z",
+      "done": "2026-11-14T20:33:49.335Z",
+      "summary": "Layout studies for all 11 pilot areas (block and floor use, parking, open space, footpaths, kiosks, entrances, underground, sign mix) with annotated satellite top views (local, Esri) and current-build shot sheets; LAYOUT_SUMMARY ranks the top 10 mismatches with owners (bare sand ground, no trees, no parking, Chandni asphalt, placeholder landmarks, one shop interior, generic CP boards). Self-checked: typecheck, tests, quick 12/12; CP sheets read.",
+      "commit": "b915319"
     },
     {
       "id": "P2-079",
