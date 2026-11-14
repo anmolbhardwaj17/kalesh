@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T20:10:43.018Z",
+  "updated": "2026-11-14T20:14:19.496Z",
   "phases": [
     {
       "id": "P0",
@@ -4143,7 +4143,8 @@
       "attempts": 0,
       "notes": [
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
-        "Watch Dogs 2 bar (FIDELITY_BAR.md row 11): today Lutyens and the CP radial sides are open sand. Lawns, hedges, median planting and roundabout gardens are part of this task (ground cover, not only trees); impostors past about 150 m with P2-012; wind sway comes from P2-058's shared wind function. Cost about 0.3 ms with impostors (printed)."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md row 11): today Lutyens and the CP radial sides are open sand. Lawns, hedges, median planting and roundabout gardens are part of this task (ground cover, not only trees); impostors past about 150 m with P2-012; wind sway comes from P2-058's shared wind function. Cost about 0.3 ms with impostors (printed).",
+        "Median planting (oleander, bougainvillea, grass, small trees) coordinates with P2-079."
       ],
       "created": "2026-11-13T11:54:41.171Z"
     },
@@ -5434,6 +5435,24 @@
       "created": "2026-11-14T19:47:28.348Z",
       "model": "opus",
       "started": "2026-11-14T19:47:45.730Z"
+    },
+    {
+      "id": "P2-079",
+      "phase": "P2",
+      "title": "Road medians to Delhi standard",
+      "desc": "Owner 2026-11-15 on an ITO street shot: the dividers look wrong. Today a median is a flat lime-green slab, its width changes in hard steps (jagged notches along its length), its side is a plain dark face with no kerb stone, and nothing grows on it. Delhi medians (check the area layout studies P2-078 and dated photos): a raised concrete kerb of precast blocks about 15 to 30 cm high, painted black and yellow (or black and white) in alternating blocks, chipped and dirty; inside, soil with patchy grass, oleander or bougainvillea shrubs, small trees on wide arterials, sometimes an iron railing or a steel crash barrier on fast roads; gaps for U-turns with worn ends; light poles in the median on arterials with base plates and a little soil disturbance. Fix in the map (smooth width transitions, no notches: the median outline follows the lane taper as a smooth curve) and in the game (kerb blocks with the painted stripes and wear per OWNER_EYE, planted fill per area via P2-037 species, railings where real). Before and after at ITO, the CP radials and Kartavya Path, side by side with dated photos.",
+      "accept": [
+        "Whole bake green if the bake changes; npm test and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T20:14:19.452Z",
+      "model": "opus"
     }
   ]
 }
