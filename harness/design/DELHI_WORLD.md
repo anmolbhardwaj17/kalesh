@@ -33,10 +33,10 @@ Signed. Anmol's answers in the map round (interview sitting 2, 2026-11-10; decis
 
 Anmol (inbox mmwarg8cw, 2026-11-10): a compressed Delhi, the way big open world games treat a real city: main areas, monuments, localities, roads, the Yamuna, the airport, parts of NCR and East Delhi, merged into one smaller map. Not a 1:1 copy. "smaller than gta5 but not too small to feel boring and not vast". On the stitch shot (2026-11-11): "some seamless connection should be there ... It's not like these should be different region. There should be easily blendable, like an open" world.
 
-**The signed map:**
+**The signed map** (as signed 2026-11-11; the scope trim of 2026-11-15 changes the south and the stages, see section 0.5, which wins where they differ):
 - **One seamless open city.** No islands, no bare ground. Streets run across every edge as one road network, and area profiles blend across every edge, so no border shows.
 - **The centre at true scale.** Central Delhi is one continuous block at factor 1.0 with one frame (origin India Gate) and one road graph: Kashmere Gate to Nizamuddin, Karol Bagh and the Central Ridge to the Yamuna, the river and floodplain as the real place, and the east bank with Laxmi Nagar. Every place in it is at its real position, so every direction and distance there is real.
-- **The far south pulled in on its real bearing.** Mehrauli with Qutub, Vasant Kunj, IGI Airport T3 with Aerocity and Gurugram Cyber City are each their own block, placed on their real bearing from India Gate at 0.5 of their real distance (owner answer). Cyber City is 9.5 km from India Gate, about 4.7 minutes by car at 140 km/h and 10 by auto. A far block is true scale inside, so it has to be compact: its outline (`harness/data/districts/<id>.geojson`, 1.7 to 2.9 km2 each, drawn in P1-008) must keep 250 m clear of every other block once placed (rule R-STITCH). Directions are exact from India Gate and up to about 9 degrees off from Connaught Place (20 at worst for one pair).
+- **The far south pulled in on its real bearing** (placement distance replaced on 2026-11-15, section 0.5). Mehrauli with Qutub, Vasant Kunj (dropped 2026-11-15), IGI Airport T3 with Aerocity and Gurugram Cyber City are each their own block, placed on their real bearing from India Gate at 0.5 of their real distance (owner answer). Cyber City is 9.5 km from India Gate, about 4.7 minutes by car at 140 km/h and 10 by auto. A far block is true scale inside, so it has to be compact: its outline (`harness/data/districts/<id>.geojson`, 1.7 to 2.9 km2 each, drawn in P1-008) must keep 250 m clear of every other block once placed (rule R-STITCH). Directions are exact from India Gate and up to about 9 degrees off from Connaught Place (20 at worst for one pair).
 - **Corridors** join the far blocks to the centre: authored connectors that carry the real road's name (Aurobindo Marg, the Ring Road south arc with Dhaula Kuan as an authored junction, NH-48, MG Road, the airport road), lined with generated city blended from the neighbouring area profiles. Generated city never takes the name of a real colony.
 - **Focus districts** are outlines inside a block where hand attention goes: hero roads, hand-drawn area profiles, inspector review. Between them is real city from the same sources, with archetype profiles chosen by rule and reviewed later.
 - **Translation only** everywhere: no rotation, no scale, no mirror; north is -Z.
@@ -45,10 +45,10 @@ Anmol (inbox mmwarg8cw, 2026-11-10): a compressed Delhi, the way big open world 
 **Stages (owner, sitting 2, kept as the district list):**
 - **Pilot** (Act 1 and the slice): the pilot centre, one continuous piece of the centre block: Connaught Place with Jantar Mantar, India Gate, ITO with Pragati Maidan, Chandni Chowk with Red Fort as focus districts, plus Paharganj with the New Delhi station, GB Road and everything between them. About 20 km2 (estimate).
 - **First release:** the rest of the centre block (Kashmere Gate with ISBT, the Lutyens bungalows and Delhi Gymkhana, Khan Market with Lodhi Garden and the Golf Club, Nizamuddin with Humayun's Tomb, the Central Ridge with Malcha Mahal, Karol Bagh, the Yamuna and its bridges, Laxmi Nagar on the east bank), then the far blocks with their corridors.
-- **Later unlocks:** Noida (a far block at 0.5), Shahdara and Akshardham (east bank of the centre block). The east bank stays narrow at the first release.
+- **Later unlocks** (as signed; replaced 2026-11-15): Noida (a far block at 0.5), Shahdara and Akshardham (east bank of the centre block). Now: Shahdara is dropped, Noida is DLC later with the Lotus Temple, Akshardham is skyline only (section 0.5). The east bank stays narrow at the first release.
 - `harness/data/districts.json` gives every district a `stage` (pilot, release, later), so the bake and the story open them in order.
 
-**Homes and story places (owner, sitting 2):** the driver lives in Laxmi Nagar and works the CP stands, the station and airport runs, so his day crosses the ITO bridge. The cop works from a made-up station in the ITO district and patrols the core, with VIP duty in Lutyens and at India Gate and protests at Jantar Mantar. The fixer works out of Chandni Chowk and Paharganj, has contacts on GB Road, deals in East Delhi, and meets rich clients at Khan Market, Vasant Kunj and Cyber City. The haunted place is Malcha Mahal in the Central Ridge. The police force is invented and Delhi-like.
+**Homes and story places (owner, sitting 2):** the driver lives in Laxmi Nagar and works the CP stands, the station and airport runs, so his day crosses the ITO bridge. The cop works from a made-up station in the ITO district and patrols the core, with VIP duty in Lutyens and at India Gate and protests at Jantar Mantar. The fixer works out of Chandni Chowk and Paharganj, has contacts on GB Road, deals in East Delhi, and meets rich clients at Khan Market, Vasant Kunj and Cyber City (Vasant Kunj became Hauz Khas and the Mehrauli farmhouses in the scope trim). The haunted place is Malcha Mahal in the Central Ridge. The police force is invented and Delhi-like.
 
 ### 0.1 Places and what each gives the game
 
@@ -78,10 +78,10 @@ Centres are read from public maps to about 200 m (estimates); the bake uses each
 | D20 | Mehrauli and Qutub Minar: the Qutub complex, Archaeological Park ruins, Mehrauli village | 28.52442, 77.18545 (Qutub Minar, checked P1-008) | Own block at 0.5, release | Hero later: Qutub Minar. Ruins at night | L: hero model, ruins, village lanes |
 | D21 | IGI Airport T3 (Aerocity is left to the airport road corridor: at true scale inside the block it would land on the Vasant Kunj malls, measured P1-008) | 28.55485, 77.08417 (Terminal 3, checked P1-008) | Own block at 0.5, release | T3 and the control tower (signatures). Airport runs for the driver, a smuggling line for the fixer, a chase on the perimeter road | M: one big signature terminal; the rest is flat fenced ground |
 | D22 | Gurugram Cyber City and Cyber Hub, with the NH-48 toll edge | 28.49490, 77.08870 (DLF Cyber Hub, checked P1-008) | Own block at 0.5, release | Glass towers, Rapid Metro, Cyber Hub (signature). Corporate money, a heist in a tower, highway chases on NH-48 | M: tower kit repeats well; glass needs good reflections |
-| D23 | AIIMS and Safdarjung: AIIMS and Safdarjung Hospital across Ring Road, INA Market, Dilli Haat, the AIIMS flyover and underpass | 28.5672, 77.2100 (AIIMS) | Centre edge on the Ring Road south arc at its real position, release (owner 2026-11-15) | AIIMS and Safdarjung Hospital (signature), INA Market, Dilli Haat. Ambulance runs, the cop life, crowds waiting outside overnight, chases over the flyover and through the underpass | M: hospital campus kit, flyover from the infrastructure references; needs its layout study first |
+| D23 | AIIMS and Safdarjung: AIIMS and Safdarjung Hospital across Ring Road, INA Market, Dilli Haat, the AIIMS flyover and underpass | 28.5672, 77.2100 (AIIMS) | Centre block, the south tongue, at its real position, release, P7 (owner 2026-11-15; placement section 0.5) | AIIMS and Safdarjung Hospital (signature), INA Market, Dilli Haat. Ambulance runs, the cop life, crowds waiting outside overnight, chases over the flyover and through the underpass | M: hospital campus kit, flyover from the infrastructure references; needs its layout study first |
 | D24 | Karol Bagh: Ajmal Khan Road and Gaffar Market, the giant Hanuman statue at Jhandewalan | 28.6519, 77.1909 | Centre, release (owner 2026-11-15) | Hanuman statue (signature). Markets, parking chaos, the Blue Line overhead | M: inside the centre block already; needs its layout study |
-| D25 | Sanjay Van: the city forest with ruins, between Mehrauli and Vasant Kunj | 28.5290, 77.1720 | Joined to the Mehrauli block, release (owner 2026-11-15) | Forest, ruined walls, eerie at night: chases, hideouts, the fixer's meets | M: dense trees cost; LOD and impostors |
-| D26 | Hauz Khas Village and Deer Park: the lake, madrasa ruins, nightlife | 28.5535, 77.1940 | On the Ring Road south arc near AIIMS, release (owner 2026-11-15) | Hauz Khas complex (signature). Bars, the lake at night, the deer park | M: placement next to D23 on the corridor |
+| D25 | Sanjay Van: the city forest with ruins, between Mehrauli and Vasant Kunj | 28.5290, 77.1720 | Inside the Mehrauli block (its north-west part with the Lal Kot walls), release, P8 (owner 2026-11-15; section 0.5) | Forest, ruined walls, eerie at night: chases, hideouts, the fixer's meets | M: dense trees cost; LOD and impostors |
+| D26 | Hauz Khas Village and Deer Park: the lake, madrasa ruins, nightlife | 28.5535, 77.1940 | Centre block, the south tongue, at its real position 2.2 km south-west of AIIMS, release, P7 (section 0.5) | Hauz Khas complex (signature). Bars, the lake at night, the deer park | M: placement next to D23 on the corridor |
 | D27 | Lotus Temple, Kalkaji and Nehru Place | 28.5535, 77.2588 | Later release | Lotus Temple (hero shape). Nehru Place electronics market fits the fixer | |
 | D28 | Lajpat Nagar and Sarojini Nagar markets | 28.5677, 77.2433 / 28.5770, 77.1960 | Later release | Huge street markets everyone knows | |
 | D29 | North Campus, Kamla Nagar and Majnu ka Tilla | 28.6880, 77.2100 | Later release | Student life, Tibetan colony food | |
@@ -98,11 +98,11 @@ Between the centre and the far blocks the roads are authored connectors (`harnes
 | Corridor | Stands for | Joins | Kind |
 |---|---|---|---|
 | Aurobindo Marg | Aurobindo Marg | the centre (south of Lodhi) to Mehrauli and Qutub | Arterial |
-| Ring Road south arc and Dhaula Kuan | Ring Road from the south of the centre to the Dhaula Kuan interchange | the centre to Vasant Kunj and NH-48 | 6 lane arterial; Dhaula Kuan an authored junction |
-| NH-48 | NH-48 from Dhaula Kuan | Vasant Kunj to the airport turn and Cyber City, then off the map towards Jaipur | Expressway |
+| Ring Road south arc and Dhaula Kuan | Ring Road from AIIMS west to the Dhaula Kuan interchange (changed 2026-11-15, section 0.5) | the south tongue to NH-48 | 6 lane arterial; Dhaula Kuan an authored junction |
+| NH-48 | NH-48 from Dhaula Kuan | Dhaula Kuan to the airport turn and Cyber City, then off the map towards Jaipur | Expressway |
 | Airport road | the T3 link | NH-48 to the T3 forecourt ramps and Aerocity | Expressway spur |
 | MG Road | Mehrauli-Gurgaon Road, with the elevated Metro beside it | Qutub to Cyber City | Arterial |
-| Later: DND Flyway and NH-9 | the DND Flyway and NH-9 | the centre to Noida | Expressway |
+| Dropped 2026-11-15: DND Flyway and NH-9 | the DND Flyway and NH-9 | the centre to Noida (DLC later) | Expressway |
 
 ### 0.3 How the map was chosen
 
@@ -111,6 +111,47 @@ The P0-028 draft offered three layouts of islands (A compact core, B Delhi shape
 ### 0.4 Pilot inside the map
 
 The pilot centre (about 20 km2, estimate) is the first piece selected, repaired and baked. It holds all three of Anmol's first heroes (CP circle, India Gate, Red Fort), the ITO flyovers, the Chandni Chowk lanes, the New Delhi station for M01 and the Yamuna bank at ITO. It is the same piece in every later stage, so nothing in it moves when the map grows.
+
+### 0.5 Map after the scope trim (2026-11-15, P2-090)
+
+Owner decisions of 2026-11-15: "Map scope trimmed to places that each add something new", "AIIMS district added" (real position), "Famous places added", the road curation rule and "Recognisable buildings, the GTA way". Sketch: [`map_sketches/scope_2026-11-15.png`](map_sketches/scope_2026-11-15.png), drawn by `map_sketches/make_scope_sketch.mjs` (north up; every outline and number is an estimate until the bake measures it).
+
+**Why the placement changed.** At half the real distance, the Mehrauli block's frame origin (Qutub) lands 2.15 km west and 4.91 km south of India Gate. AIIMS at its real position is 1.90 km west and 5.07 km south. They would sit on top of each other. Hauz Khas at its real position (3.46 km west, 6.59 km south) would also overlap. So the far blocks move out, the bearing rule stays.
+
+**Placement rule (replaces "0.5 of real distance").** Translation only, true scale inside every block, north is -Z, as before. Everything within 8 km of India Gate sits at its real position (factor 1.0). A far block's frame origin sits on its exact real bearing from India Gate at a placed distance of 8 km + 0.35 x (real distance - 8 km). Estimates from the sketch:
+
+| Block | Frame origin | Real distance | Placed distance | Factor | Notes |
+|---|---|---|---|---|---|
+| Centre (with the south tongue) | India Gate | | real | 1.0 | AIIMS 5.4 km and Hauz Khas 7.4 km out at their real places; Dhaula Kuan (7.0 km) at its real place as an authored junction |
+| Mehrauli with Qutub and Sanjay Van | Qutub Minar | 10.7 km | 9.0 km | 0.84 | Outline trimmed to about 1.3 km south of Qutub and grown north-west to take in the south of Sanjay Van with the Lal Kot walls |
+| IGI Airport T3 and Aerocity | Terminal 3 | 15.6 km | 10.7 km | 0.68 | |
+| Gurugram Cyber City | DLF Cyber Hub | 19.0 km | 11.8 km | 0.62 | About 5.1 minutes at 140 km/h, so "about 5 minutes" still holds |
+
+Pairs between far places stay within about 20 degrees of their real bearing (Qutub to Cyber City 269 against a real 251; T3 to Cyber City 164 against 176; Dhaula Kuan to T3 235 against 242). Map box about 15.8 by 16.1 km (estimate), larger than the signed 13.0 by 13.4 km: the floating origin (P7-002) comes before any far bake, and the R-STITCH limits (`mapWidthMaxKm`, `reachMaxKm`, the far distance gate) are rewritten for this rule and measured in the placement task. The Vasant Kunj block and outline are removed.
+
+**Blocks at the first release.**
+- **Centre block, west bank:** Kashmere Gate and ISBT, Sadar Bazar, Khari Baoli, Chandni Chowk with the Red Fort and Jama Masjid, Daryaganj, Raj Ghat, Karol Bagh with the Hanuman statue, the Ridge with Malcha Mahal, Paharganj and the station, GB Road, CP with Jantar Mantar, ITO and Pragati Maidan, India Gate and Kartavya Path with Rashtrapati Bhavan and Parliament, Purana Qila and the Zoo, Lutyens and the Gymkhana, Khan Market, Lodhi and the Golf Club, Nizamuddin with Humayun's Tomb.
+- **Centre block, the south tongue (new):** from Lodhi Road down Aurobindo Marg past Safdarjung's Tomb, INA and Dilli Haat to AIIMS and Safdarjung Hospital (D23, with the invented Sethi Seva hospital beside them), then through Green Park to Hauz Khas Village and the Deer Park (D26). The Barapullah elevated road ties the tongue to Nizamuddin. The colonies along the tongue (Lodhi Colony, Kidwai Nagar, Safdarjung Enclave, Green Park) are curated fill: their named roads kept, their grid kept as signature texture, map noise removed. The Ring Road east of AIIMS (towards Lajpat Nagar, dropped) ends at a believable edge.
+- **Centre block, east bank:** Laxmi Nagar and Shakarpur, and the floodplain strip north of the Vikas Marg bridge to the Loha Pul landing, with the invented Bela basti (Act 4). The Loha Pul's east landing at the Shahdara edge ends at a believable edge (the line runs on, the road is closed by the railway works); Shahdara itself is not built.
+- **Far blocks:** Mehrauli with Qutub and the south of Sanjay Van (D20, D25); IGI Airport T3 with Aerocity on the airport road (D21); Gurugram Cyber City with Cyber Hub and the NH-48 toll edge (D22).
+- **Not built:** Vasant Kunj, Shahdara, Noida and Film City, Lotus Temple with Kalkaji and Nehru Place, Lajpat and Sarojini, Chhatarpur, Saket and Tughlaqabad. DLC later: North Campus, Kamla Nagar and Majnu ka Tilla; Noida with the Lotus Temple. Skyline only (P2-039 backdrop): Akshardham, the Noida towers, the Signature Bridge.
+
+**Corridors (every kept block joins the centre by a real named road).**
+
+| Corridor | Joins | Length in game (estimate) | Kind | Area transition along it |
+|---|---|---|---|---|
+| Aurobindo Marg, inside the tongue | Lodhi Road to AIIMS and Hauz Khas | real, about 4.5 km | Real arterial in the centre block, never shortened | Lutyens green, then Lodhi Colony flats, the INA market bustle, the hospital crowd at AIIMS, Green Park shops, Hauz Khas cafes |
+| Aurobindo Marg corridor | Hauz Khas to Mehrauli and Qutub | about 1 km (real 3.3 km) | Authored connector, shortened | IIT and Adhchini walls and trees, then Mehrauli village; the Qutub Minar on the skyline ahead |
+| Ring Road south arc | AIIMS west to Dhaula Kuan | real length, about 5.4 km | 6 lane arterial; Bhikaji Cama towers as markers | Hospital district, then government flats (RK Puram), office towers, cantonment green at Dhaula Kuan |
+| Sardar Patel Marg link (stretch, priority 5) | Chanakyapuri to Dhaula Kuan | about 2.5 km | Arterial | Embassy green into the cantonment; closes a loop for chases |
+| NH-48 | Dhaula Kuan to the airport turn and Cyber City, on towards Jaipur off the map | about 6.5 km | Expressway | Cantonment green, Mahipalpur hotels, then glass towers and the toll |
+| Airport road | NH-48 to the T3 forecourt ramps and Aerocity | about 2 km | Expressway spur | Aerocity hotels |
+| MG Road | Qutub to Cyber City, the elevated Metro beside it | about 5 km | Arterial | Farmhouse walls and wedding venues, then malls, then Gurugram towers |
+| Barapullah elevated road | Nizamuddin to INA and Aurobindo Marg | real | Elevated, real road | Over the Barapullah drain and the stadium |
+
+Every block and corridor follows the road curation rule (below): main and named streets kept, map noise and unneeded small roads removed, the signature texture kept, the rest proposed on the coloured map for Anmol. Every recognisable building is built the GTA way (recognisable, parody names, not an exact copy). Gradual transitions: each corridor's generated city blends the two neighbouring area profiles over its length, never an abrupt switch.
+
+**Story places in the trimmed map** (GAME.md "Districts and reasons to visit"): the Sethi Seva hospital beside AIIMS (M20, M43, M48), Khanna's farmhouse on the Mehrauli edge of Sanjay Van (M27), the Hauz Khas lake (M26), the NewsTez studio on press row, Bahadur Shah Zafar Marg (M29), the High Court on Sher Shah Road (M46), the Shakarpur den (M40), the Old Delhi rail yard below the Loha Pul approach (M49), Sethi's party office in Sadar Bazar (M58), the Gadodia Market roof at Khari Baoli (M63), police HQ on Jai Singh Road (M33, M54).
 
 ## 1. Landmark registry
 
@@ -475,4 +516,4 @@ Inside the centre block, at real positions and promoted in the landmark registry
 
 
 ## Scope trim (owner 2026-11-15, decisions.md "Map scope trimmed")
-Dropped: D13 Shahdara, D15 Noida and Film City, D19 Vasant Kunj, D27 Lotus Temple with Nehru Place, D28 Lajpat Nagar and Sarojini Nagar, D30 Chhatarpur, Saket and Tughlaqabad. DLC later: D29 North Campus and Majnu ka Tilla (Noida and Lotus Temple may return together as a DLC). Rows above stay for reference; these districts are not built.
+Dropped: D13 Shahdara, D15 Noida and Film City, D19 Vasant Kunj, D27 Lotus Temple with Nehru Place, D28 Lajpat Nagar and Sarojini Nagar, D30 Chhatarpur, Saket and Tughlaqabad. DLC later: D29 North Campus and Majnu ka Tilla (Noida and Lotus Temple may return together as a DLC). Rows above stay for reference; these districts are not built. The redrawn map (blocks, placement, corridors) is section 0.5; every mission set in a dropped place moved to a kept place of the same kind (GAME.md "Districts and reasons to visit").
