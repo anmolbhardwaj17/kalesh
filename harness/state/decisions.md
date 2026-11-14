@@ -691,3 +691,8 @@ By: builder P2-081, recorded by the orchestrator.
 Decision: at most 2 builders plus 1 verifier when needed; heavy checks (verify, shoot, npm test, test:godot) share one lock across all worktrees (harness/bin/heavylock.mjs, re-entrant via KALESH_HEAVY_LOCK); vitest capped at 3 workers; leftover shells killed when an agent ends.
 Why: Anmol 2026-11-15: the machine lagged and nearly hung with 3 builders, a planner and about 8 background shells; tests timed out under load 25 to 40 and had to be re-run.
 By: orchestrator, with the owner's go.
+
+## 2026-11-15: One consistent fidelity level per view, budgeted the WD2 and GTA V way
+Decision: neighbouring things in one view must sit at the same fidelity level; interiors are toned to the street (resolution about 1K, matched exposure, softened, glass reflection dominant) and exteriors raised cheaply (tiling materials, trim sheets, decals, baked bevels and grime) so they meet in the middle, not by making everything maximum quality. Measured budgets written into FIDELITY_BAR.md: texel density per distance band, triangle budgets per asset class (building facade, shop front, prop, vehicle, character), LOD distances, decal and draw-call counts per view, all checked against Watch Dogs 2 and GTA V references and the M2 frame budget. The benchmark board scores "fidelity consistency within a view" as its own line.
+Why: Anmol 2026-11-15: find a good match like WD2 and GTA V do; not flat inside, not overkill outside that kills the machine.
+By: orchestrator, from the mentor inbox.
