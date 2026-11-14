@@ -755,3 +755,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:33 [P2-064] edited: desc+
 - 2026-11-15 03:33 [P2-064] edited: accept+
 - 2026-11-15 03:33 mentor message mmwgycdn5 handled: Right, nobody could use those stairs: the awning and sign cut across them, they block a shop and lead nowhere. The world logic task P2-064 is now top priority with an automatic clearance check over every building, and the generators fixed so it cannot happen.
+- 2026-11-15 03:34 [P7-003] added: AIIMS district (D23): AIIMS, Safdarjung Hospital, INA Market, Dilli Haat, the AIIMS flyover
+- 2026-11-15 03:34 mentor message mmwgyep8m handled: Added: AIIMS district (D23) in the first release at its real spot on the Ring Road, with Safdarjung Hospital, INA Market, Dilli Haat and the flyover; built in P7 after the pilot.

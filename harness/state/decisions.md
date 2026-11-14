@@ -650,3 +650,8 @@ By: orchestrator, from the mentor inbox.
 Decision: beyond monuments, each area gets its recognisable everyday buildings built to read as themselves at a glance (real silhouette, massing, facade rhythm, colour, materials, rooftop and street-level features), slightly changed and with parody names and no real logos, the way GTA V and VI treat Los Angeles and Miami. They are promoted from marker to signature tier (or hero when the owner names them and they dominate a view). Pilot candidates: Statesman House, Palika Kendra by the Park Hotel, Jeevan Bharti, Hindustan Times House, Gopal Das Bhawan, the Indian Express and Times buildings on Bahadur Shah Zafar Marg, Vikas Minar, Civic Centre, Delhi Police HQ, Shankar Market, Hanuman Mandir CP, Gole Dak Khana, Sacred Heart Cathedral, Modern School, Kamla Market, Bharat Mandapam; the list is finalised per area from photos and the layout studies, and every new area does the same.
 Why: Anmol 2026-11-15 ("some places like that ... at a glimpse ... more memorable").
 By: orchestrator, from the mentor inbox.
+
+## 2026-11-15: AIIMS district added to the first release
+Decision: add D23, AIIMS and Safdarjung (AIIMS, Safdarjung Hospital, INA Market, Dilli Haat, the AIIMS flyover and underpass) at its real position on the Ring Road south arc, true scale like the centre block, built in P7 with its layout study, curation and coverage sweep first. AIIMS and Safdarjung Hospital are signature buildings.
+Why: Anmol 2026-11-15: "yes would be nice" to the proposal; famous, and rich for missions.
+By: orchestrator, from the mentor inbox.
