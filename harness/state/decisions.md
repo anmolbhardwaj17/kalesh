@@ -640,3 +640,8 @@ Why: Anmol 2026-11-14 ("see if this image is better or you making a texture is b
 By: builder, P2-074.
 Owner notes in the same round (2026-11-15): the marigold garlands are a leftover of the inauguration, only in the main tunnel near its mouths and a little faded (kit: within 22 to 50 m of a TUN-T1 mouth); kerb stripes and lane lines under a roof are worn paint (ragged edges, uneven widths, fading, chips, dirt and scuffs, a repainted stripe now and then) and the road edge carries an uneven band of dust, grit and litter. Zebra crossings are bake paint outside the tunnels and every open road's paint goes to P2-035.
 
+
+## 2026-11-15: Ask for images whenever they would beat code
+Decision: any builder that hits a surface, decal, sign, interior or prop where an owner image would likely beat the procedural version (REALITY_MATCH image vs procedural) lists the card it needs in its REQUESTS section (id, what, real size, tileable or not, area); the orchestrator spawns the art-director to write the prompts the same day, with `generate` matching the target size. Work never waits: the procedural version ships until the image arrives, then the A/B decides.
+Why: Anmol 2026-11-15: "keep adding textures and all you need in Needs-you whenever you require."
+By: orchestrator, from the mentor inbox.
