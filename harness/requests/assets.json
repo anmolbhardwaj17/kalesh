@@ -4356,6 +4356,384 @@
       "priority": 2,
       "batch": "vehicles needed",
       "created": "2026-11-14T22:51:00.414Z"
+    },
+    {
+      "id": "tex_interior_machinery",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Machinery parts shop (GB Road pump, motor and bearing), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A cramped Delhi machinery parts shop interior: steel racks on the side walls stacked with oily boxed bearings, water pump bodies, copper wound electric motors and coils of cable, a greasy steel counter with a heavy brass-edged weighing scale and a worn ledger on the back wall, a chain hoist hanging from the ceiling, a dented steel stool, oil-stained concrete floor, cardboard cartons piled in corners. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_machinery.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 1,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:20.673Z",
+      "promptAt": "2026-11-14T23:25:20.719Z"
+    },
+    {
+      "id": "tex_interior_machinery_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Machinery parts shop (GB Road pump, motor and bearing), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A cramped Delhi machinery parts shop interior: steel racks on the side walls stacked with oily boxed bearings, water pump bodies, copper wound electric motors and coils of cable, a greasy steel counter with a heavy brass-edged weighing scale and a worn ledger on the back wall, a chain hoist hanging from the ceiling, a dented steel stool, oil-stained concrete floor, cardboard cartons piled in corners. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_machinery_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 1,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:20.764Z",
+      "promptAt": "2026-11-14T23:25:20.807Z"
+    },
+    {
+      "id": "tex_interior_shoes",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Shoe shop (Chandni Chowk), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A narrow Chandni Chowk shoe shop interior: floor to ceiling wooden shelves on both side walls packed with leather sandals, jootis, kolhapuris and sports shoes in pairs, a low cushioned bench in the middle, a mirror on a stand, a glass counter at the back wall with a stack of shoe boxes behind, a ceiling fan, patched cream paint and scuffed tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_shoes.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 1,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:20.852Z",
+      "promptAt": "2026-11-14T23:25:20.895Z"
+    },
+    {
+      "id": "tex_interior_shoes_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Shoe shop (Chandni Chowk), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A narrow Chandni Chowk shoe shop interior: floor to ceiling wooden shelves on both side walls packed with leather sandals, jootis, kolhapuris and sports shoes in pairs, a low cushioned bench in the middle, a mirror on a stand, a glass counter at the back wall with a stack of shoe boxes behind, a ceiling fan, patched cream paint and scuffed tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_shoes_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 1,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:20.940Z",
+      "promptAt": "2026-11-14T23:25:20.984Z"
+    },
+    {
+      "id": "tex_interior_cafe",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Modern cafe (Connaught Place), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A modern Connaught Place cafe interior: a wood and tile counter with an espresso machine and glass pastry case on the back wall, a chalkboard-style menu panel left blank, round wooden tables and bent-wood chairs, a long bench with cushions along the left wall, hanging warm pendant lamps, potted plants on a shelf, exposed brick patches, a worn terrazzo floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_cafe.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:21.027Z",
+      "promptAt": "2026-11-14T23:25:21.074Z"
+    },
+    {
+      "id": "tex_interior_cafe_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Modern cafe (Connaught Place), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A modern Connaught Place cafe interior: a wood and tile counter with an espresso machine and glass pastry case on the back wall, a chalkboard-style menu panel left blank, round wooden tables and bent-wood chairs, a long bench with cushions along the left wall, hanging warm pendant lamps, potted plants on a shelf, exposed brick patches, a worn terrazzo floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_cafe_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:21.119Z",
+      "promptAt": "2026-11-14T23:25:21.162Z"
+    },
+    {
+      "id": "tex_interior_bank",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Bank or money changer counter (Connaught Place, Paharganj), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A busy Delhi bank and money changer interior: a long laminate counter across the back wall with two glass teller windows and brass grilles, an old computer monitor and a stack of cash bundles with rubber bands, a steel safe door in the corner, plastic chairs in a row on the left wall, a wall clock, a ceiling fan and a water cooler, scuffed grey vitrified floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_bank.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:21.209Z",
+      "promptAt": "2026-11-14T23:25:21.253Z"
+    },
+    {
+      "id": "tex_interior_bank_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Bank or money changer counter (Connaught Place, Paharganj), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A busy Delhi bank and money changer interior: a long laminate counter across the back wall with two glass teller windows and brass grilles, an old computer monitor and a stack of cash bundles with rubber bands, a steel safe door in the corner, plastic chairs in a row on the left wall, a wall clock, a ceiling fan and a water cooler, scuffed grey vitrified floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_bank_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:21.297Z",
+      "promptAt": "2026-11-14T23:25:21.343Z"
+    },
+    {
+      "id": "tex_interior_hotel_room",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Budget hotel room (Paharganj), seen from the window, day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj budget hotel room seen from the window side: a double bed with a faded floral sheet and two thin pillows against the back wall, a steel almirah and a plastic chair on the left, a wall-mounted old television on the right, a ceiling fan, a narrow door to a tiny bathroom, peeling damp patches, mosaic tile floor, a thin curtain pushed aside. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_hotel_room.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:21.387Z",
+      "promptAt": "2026-11-14T23:25:21.431Z"
+    },
+    {
+      "id": "tex_interior_hotel_room_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Budget hotel room (Paharganj), seen from the window, night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj budget hotel room seen from the window side: a double bed with a faded floral sheet and two thin pillows against the back wall, a steel almirah and a plastic chair on the left, a wall-mounted old television on the right, a ceiling fan, a narrow door to a tiny bathroom, peeling damp patches, mosaic tile floor, a thin curtain pushed aside. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_hotel_room_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:21.477Z",
+      "promptAt": "2026-11-14T23:25:21.521Z"
+    },
+    {
+      "id": "tex_interior_godown",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Upper floor godown (bazaar or gali), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. An upper floor storeroom godown in an old bazaar building: stacks of taped cardboard cartons and jute-wrapped bales reaching the ceiling along the side walls, a wooden pallet and a hand trolley on the floor, a bare bulb on a wire, one bare wooden table with a ledger, thick cobwebs and dust, bare patched brick wall, a narrow ladder-like stair opening in the floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_godown.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:21.566Z",
+      "promptAt": "2026-11-14T23:25:21.610Z"
+    },
+    {
+      "id": "tex_interior_godown_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Upper floor godown (bazaar or gali), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. An upper floor storeroom godown in an old bazaar building: stacks of taped cardboard cartons and jute-wrapped bales reaching the ceiling along the side walls, a wooden pallet and a hand trolley on the floor, a bare bulb on a wire, one bare wooden table with a ledger, thick cobwebs and dust, bare patched brick wall, a narrow ladder-like stair opening in the floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_godown_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:21.655Z",
+      "promptAt": "2026-11-14T23:25:21.698Z"
+    },
+    {
+      "id": "tex_interior_travel_agent",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Travel and ticket agent (Paharganj), day",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj travel and ticket agent office interior: a cluttered desk with an old computer, a printer and a phone on the back wall, a wall map of India and a rack of blank brochures, a laminated blank rate board, two plastic chairs for customers facing the desk, a steel cabinet of files, a ceiling fan, a small god shrine garland corner, grey tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_travel_agent.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2",
+      "created": "2026-11-14T23:25:21.743Z",
+      "promptAt": "2026-11-14T23:25:21.787Z"
+    },
+    {
+      "id": "tex_interior_travel_agent_night",
+      "kind": "texture",
+      "intent": "Interior-mapping room image: Travel and ticket agent (Paharganj), night variant",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj travel and ticket agent office interior: a cluttered desk with an old computer, a printer and a phone on the back wall, a wall map of India and a rack of blank brochures, a laminated blank rate board, two plastic chairs for customers facing the desk, a steel cabinet of files, a ceiling fan, a small god shrine garland corner, grey tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_interior_travel_agent_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-056"
+      ],
+      "priority": 2,
+      "batch": "interiors 2 night",
+      "created": "2026-11-14T23:25:21.831Z",
+      "promptAt": "2026-11-14T23:25:21.877Z"
     }
   ]
 }
