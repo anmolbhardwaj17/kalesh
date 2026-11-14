@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T19:09:12.417Z",
+  "updated": "2026-11-14T21:17:04.655Z",
   "phases": [
     {
       "id": "P0",
@@ -2783,7 +2783,8 @@
       "attempts": 0,
       "notes": [
         "Anmol 2026-11-13: write this area's blueprint (harness/data/blueprints/) from photos; the area must read in its own style (for CP: the uniform two storey white colonnade ring, towers behind the outer circle), not as raw OSM shapes. Acceptance: side by side of a reference photo and the same view in game.",
-        "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
+        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2812,7 +2813,8 @@
       "attempts": 0,
       "notes": [
         "Anmol 2026-11-13: write this area's blueprint (harness/data/blueprints/) from photos; the area must read in its own style (for CP: the uniform two storey white colonnade ring, towers behind the outer circle), not as raw OSM shapes. Acceptance: side by side of a reference photo and the same view in game.",
-        "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
+        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2843,7 +2845,8 @@
       "notes": [
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
         "Owner photos of the ITO crossing and the ITO skywalk (white tube arch skywalk with fabric roof, round piers with black and yellow bases): OWNER_PHOTOS.md ito section.",
-        "Owner photos (2026-11-14, OWNER_PHOTOS.md ITO second set): satellite plan of the W-Point skywalk (canopy chain along Bahadur Shah Zafar Marg, Tilak Marg branch, two star-shaped plazas either side of Mathura Road), design renders and the entry diagram. Build the skywalk to the satellite footprint."
+        "Owner photos (2026-11-14, OWNER_PHOTOS.md ITO second set): satellite plan of the W-Point skywalk (canopy chain along Bahadur Shah Zafar Marg, Tilak Marg branch, two star-shaped plazas either side of Mathura Road), design renders and the entry diagram. Build the skywalk to the satellite footprint.",
+        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2874,7 +2877,8 @@
       "notes": [
         "Anmol 2026-11-13: write this area's blueprint (harness/data/blueprints/) from photos; the area must read in its own style (for CP: the uniform two storey white colonnade ring, towers behind the outer circle), not as raw OSM shapes. Acceptance: side by side of a reference photo and the same view in game.",
         "Anmol 2026-11-14: compare with how Chandni Chowk looks today (current photos), not only its map. The main road is the redeveloped sandstone street (see P2-047 and decisions.md). Facade colours from the photos.",
-        "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
+        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2905,7 +2909,8 @@
         "Anmol 2026-11-13: write this area's blueprint (harness/data/blueprints/) from photos; the area must read in its own style (for CP: the uniform two storey white colonnade ring, towers behind the outer circle), not as raw OSM shapes. Acceptance: side by side of a reference photo and the same view in game.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
         "Owner photos of GB Road (day and night: decayed upper floors with jali balconies, dense faded hardware shop flex boards, wires): OWNER_PHOTOS.md. Three of the five look like Mumbai or Kolkata: mood only. Respect rule.",
-        "Owner photos (2026-11-14): GB Road street view Oct 2025 (dense blue printed flex of bearing and machinery shops on two levels, cable band, white pillar colonnade, jali screens, AC units, rooftop plants), GB Road at night from above, and the Ajmeri Gate in three views (red sandstone arch in grey rubble, octagonal bastion, crenellations, iron grille, small plaza with a tree)."
+        "Owner photos (2026-11-14): GB Road street view Oct 2025 (dense blue printed flex of bearing and machinery shops on two levels, cable band, white pillar colonnade, jali screens, AC units, rooftop plants), GB Road at night from above, and the Ajmeri Gate in three views (red sandstone arch in grey rubble, octagonal bastion, crenellations, iron grille, small plaza with a tree).",
+        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -4083,7 +4088,7 @@
       ],
       "deps": [],
       "agent": "builder",
-      "priority": 2,
+      "priority": 1,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
@@ -4091,7 +4096,8 @@
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md row 5, gap 2): today the asphalt is one flat colour with a single zebra. Reach: textured asphalt with patches, cracks, tyre and oil marks by class and area, faded and fresh paint, manholes and grates, chipped kerbs with paint, pavers by area, wet and oil patches that use P2-053's low-roughness response. Decal atlas laid by the bake, not per-node decals. Cost 0.2 ms or less (--style-off token printed), within the city line. The verifier answers the WD2 bar question on the 4 photo sites.",
         "Owner 2026-11-14: at night the lane lines are pure white, glow and look razor sharp (they read as unlit or emissive). Road paint must be a lit material (worn off-white, albedo about 0.6 to 0.7, darker and dirtier with wear), soft edges with mipmaps and anti-aliasing, and brighter only where a light or the vehicle headlights hit it (retroreflective boost in the headlight cone). WORLD_LOGIC: nothing glows that has no power.",
-        "Owner 2026-11-14: roads look weird (tunnel shot: golden glitter road, uniform speckles). Road surfaces everywhere to the Watch Dogs 2 standard: dark grounded asphalt, barely visible aggregate, tyre lanes, decals for cracks, patches, manholes and tyre marks, controlled rough specular, wet only in patches."
+        "Owner 2026-11-14: roads look weird (tunnel shot: golden glitter road, uniform speckles). Road surfaces everywhere to the Watch Dogs 2 standard: dark grounded asphalt, barely visible aggregate, tyre lanes, decals for cracks, patches, manholes and tyre marks, controlled rough specular, wet only in patches.",
+        "Owner 2026-11-15: markings and kerbs imperfect and worn everywhere (zebra crossings, lane lines, black and white kerb stripes): chipped and faded paint, uneven edges and widths, dirt and tyre scuffs, off-colour repaint patches; road edges along kerbs collect dirt, dust, grit and litter in random uneven bands, thicker in corners. No road looks clean."
       ],
       "created": "2026-11-13T11:54:41.170Z"
     },
@@ -4137,7 +4143,8 @@
       "attempts": 0,
       "notes": [
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
-        "Watch Dogs 2 bar (FIDELITY_BAR.md row 11): today Lutyens and the CP radial sides are open sand. Lawns, hedges, median planting and roundabout gardens are part of this task (ground cover, not only trees); impostors past about 150 m with P2-012; wind sway comes from P2-058's shared wind function. Cost about 0.3 ms with impostors (printed)."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md row 11): today Lutyens and the CP radial sides are open sand. Lawns, hedges, median planting and roundabout gardens are part of this task (ground cover, not only trees); impostors past about 150 m with P2-012; wind sway comes from P2-058's shared wind function. Cost about 0.3 ms with impostors (printed).",
+        "Median planting (oleander, bougainvillea, grass, small trees) coordinates with P2-079."
       ],
       "created": "2026-11-13T11:54:41.171Z"
     },
@@ -4156,13 +4163,15 @@
       "agent": "builder",
       "priority": 2,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
-        "Watch Dogs 2 bar (FIDELITY_BAR.md rows 1, 2): no open sand plains at the play camera anywhere in the pilot (kit_lutyens and the CP radial today); every plot edge has a wall, fence, gate, parking or planting from the area photos. Parked rows here share the vehicle meshes of P2-054."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md rows 1, 2): no open sand plains at the play camera anywhere in the pilot (kit_lutyens and the CP radial today); every plot edge has a wall, fence, gate, parking or planting from the area photos. Parked rows here share the vehicle meshes of P2-054.",
+        "Use the P2-078 layout studies: top mismatches 1 (bare sand ground between kerb and buildings in every area) and 3 (no parking bays or parked vehicles); CP parking band, Middle Circle both sides, outer face lane, two-wheeler rows at the colonnade edge; paved forecourts, footpaths and planting instead of sand."
       ],
-      "created": "2026-11-13T11:54:41.171Z"
+      "created": "2026-11-13T11:54:41.171Z",
+      "started": "2026-11-14T20:34:24.148Z"
     },
     {
       "id": "P2-039",
@@ -4683,7 +4692,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "Owner 2026-11-14 dusk and night shot (city_buildings_busiest): the whole city goes flat blue-grey, windows are black holes, no lit windows, no street lamps on, sky ambient dominates. Dusk and night must read: warm lit windows varying per building, street lamps on with pools (emissive plus near real lights), shop fronts glowing, sky ambient lowered so night is lit by the city, not tinted blue.",
@@ -4691,7 +4700,10 @@
         "attempt 1 failed: Verifier narrow FAIL (look a large real improvement, blue shade gone by day, warm dusk, lit night): night cp_street_eye luma 0.144 under the 0.15 floor with a black foreground road; gali road still B-R +10 and gali_foot not shootable (walk stops at 53 m); relight_live_street failed twice under load 95+; a few blown white windows at night."
       ],
       "created": "2026-11-14T08:58:18.634Z",
-      "started": "2026-11-14T16:03:16.305Z"
+      "started": "2026-11-14T16:03:16.305Z",
+      "done": "2026-11-14T19:18:10.063Z",
+      "summary": "Shade, sky and grade: shade fill a warm neutral grey (blue minus red 6 or less in every city view and light, gali road +5), procedural sky with clouds and sun disc, lit windows varying per window and building, street lamps on kerbs and medians with warm pools and a street glow near the camera, night CP luma 0.163 over the 0.15 floor, relight incremental (main-thread 3.6 ms at load 17). Attempt 1 verifier: large real improvement, narrow fail; attempt 2 fixes measured; quick 15/15 at load 15.",
+      "commit": "090386b"
     },
     {
       "id": "P2-053",
@@ -4781,13 +4793,14 @@
         "P2-048"
       ],
       "agent": "builder",
-      "priority": 2,
+      "priority": 1,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
       "notes": [
         "Owner 2026-11-14: shop fronts are bright boxes today; from the street you must see a little way inside each shop: open shutters showing a counter, shelves and goods by shop kind (sweets, cloth, hardware, phone), a shopkeeper or stool, a tube light or bulb lighting the inside, depth through windows. Near shops get a real shallow interior (1 to 2 m modelled), far ones a parallax interior map; night: lit interiors spill light onto the pavement.",
-        "Owner 2026-11-14: shop insides look fake. Approach decided: near shops get a real shallow interior (counter, shelves, goods, tube light, 1 to 2 m modelled); everything behind uses interior mapping (parallax fake room) fed by the owner's AI shop interior images per shop kind (one-point perspective cards, day and night); never a flat image in the opening and no blur used to hide detail (glass gets a light reflection and slight dimming only)."
+        "Owner 2026-11-14: shop insides look fake. Approach decided: near shops get a real shallow interior (counter, shelves, goods, tube light, 1 to 2 m modelled); everything behind uses interior mapping (parallax fake room) fed by the owner's AI shop interior images per shop kind (one-point perspective cards, day and night); never a flat image in the opening and no blur used to hide detail (glass gets a light reflection and slight dimming only).",
+        "Owner 2026-11-15: his 28 interior images are uploaded and in public/assets (all 28 files present) but not used yet. Use them via interior mapping, matched to each shop's trade: a medical store shows medicine shelves and a counter, not the donut shelf every shop has now. Also the hanging Unani Dawakhana board shows black blotches; check with P2-071."
       ],
       "created": "2026-11-14T08:58:18.634Z"
     },
@@ -5282,12 +5295,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Verifier: motion good (Bittu 4/4/4, Meera 5/4/4, Danny 4/3/4, picks clearly better than the stiff candidates); narrow FAIL: foot_feel jog on stairs_north p95 0.0204 m vs 0.02, caused by the new jog blend. Small fix round."
+      ],
       "created": "2026-11-14T17:39:13.193Z",
       "model": "opus",
-      "started": "2026-11-14T17:39:14.168Z"
+      "started": "2026-11-14T17:39:14.168Z",
+      "done": "2026-11-14T19:46:54.395Z",
+      "summary": "161 Mixamo clips imported for the leads (raw files out of git), picked per lead in game: Bittu relaxed idle and loose walk, Meera composed idle and upright walk, Danny hip-cocked idle and strut; jog and run blends at game speed; start, stop and turns; upper-body layers (pistol aim, phone, texting, carrying, gestures), spine aim, additive flinches. Verifier: motion natural and characterful; jog stairs foot fixed (p95 0.0182 m); Danny walk and sprint wander 6.2 and 8.0 percent left as a known item, not visible at play distance.",
+      "commit": "a26bb33"
     },
     {
       "id": "P2-073",
@@ -5321,10 +5339,223 @@
       "kind": "mentor",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Builder done: owner textures in, fork cap, worn paint, garlands at the main tunnel's mouths only; self score 7.9; tunnel_drive flake once at load 35. Follow-up: lit triangular facet on wide tunnel roads near kerbs (strip light choice per road piece)."
+      ],
       "created": "2026-11-14T18:54:14.743Z",
       "model": "opus",
       "started": "2026-11-14T19:09:12.399Z"
+    },
+    {
+      "id": "P2-075",
+      "phase": "P2",
+      "title": "Street lights that look real at night",
+      "desc": "Owner 2026-11-14 on the night ITO junction shot: street light bloom and spread look fake and low quality. What is wrong: the pools are flat orange ellipses painted on the ground, the same on road and grass, often under the pole instead of under the lamp head that overhangs the road, with no falloff into the asphalt texture; nothing vertical is lit (poles, kerbs, walls, cars, people); the colour is saturated orange while Delhi now uses LED (warm white about 3500 to 4000 K, some old sodium in the old city); the heads are tiny dark shapes with no glow; no haze around the heads. Fix the Watch Dogs 2 way within the M2 budget: real SpotLights (no shadows, distance fade, clustered Forward+) for the lamps within about 120 m of the camera, aimed from the head down and slightly toward the road, lighting road, kerb, poles, walls and cars correctly; beyond that, projected Decal nodes (not painted quads) so far pools follow the surfaces; emissive heads with a soft glow and a little haze halo (fog or a billboard sprite with depth fade); colour per area (LED warm white on arterials and CP, some sodium orange in the old city); spacing and pole types from P2-036 later. Measure: frame cost A/B with the load quoted, and a night side by side with a dated photo of a Delhi street at night.",
+      "accept": [
+        "Frame cost inside the city budget (same-session A/B, load quoted); npm test and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "doing",
+      "attempts": 3,
+      "notes": [
+        "Owner 2026-11-14: use the Watch Dogs 2 and GTA V night toolbox: light tiers by distance, coronas on every lamp head, asymmetric road-shaped pools (cookies or IES-like), faint cones in haze, specular road reflections and wet sheen, tuned bloom with dark exposure, colour variety with a few dead or flickering lamps.",
+        "attempt 1 failed: Verifier FAIL (score 7.0): ITO and CP night clearly improved (real lights, vertical surfaces lit, glowing heads, haze, variation), but old city and gali pavement show a flat saturated orange wash with a hard edge (the owner's complaint), mid-distance road pools still round blobs, no road sheen visible, far heads tiny with no glow at 200 m; cost A/B noise-bound under load.",
+        "attempt 2 failed: Verifier FAIL round 2 (about 6.5): CP sheen and dusk colour now good (relight_street_night 8, white lines read white); but lamp cost 1.2 to 2.6 ms against 0.8 (noisy, no same-session A/B), old city road and pavement still evenly lit tan with no falloff between lamps (ambient or fill too high), ITO pools round hot blobs, night clouds peach.",
+        "Attempt 3 on Fable (third attempt rule)."
+      ],
+      "created": "2026-11-14T19:19:30.415Z",
+      "model": "opus",
+      "started": "2026-11-14T20:44:39.680Z"
+    },
+    {
+      "id": "P2-076",
+      "phase": "P2",
+      "title": "No z-fighting or flicker anywhere: automatic shimmer check",
+      "desc": "Owner 2026-11-14 does not want the z-fighting and flicker seen in browser 3D. Godot 4.7 desktop uses a reversed-Z depth buffer, so far depth precision is good; the risks left are coplanar layers (road markings and decals on roads, signs and posters on walls, kerb tops on footpaths, water on beds, murals on tunnel walls) and LOD overlaps. Build an automatic check: a scenario that holds a still camera at 20 set views (day and night, near and far, including the tunnel, sign streets, junctions with markings) and renders 4 frames with tiny camera nudges (sub-centimetre); any pixel block that flips colour between frames where nothing moves is flagged with a crop. Fix every hit at its cause (render priority, a depth offset on decal layers, a real gap of a few millimetres, removing a duplicate face). Add the rule to WORLD_LOGIC.md and the check to the gate set.",
+      "accept": [
+        "Coplanar layer rules written in WORLD_LOGIC.md; npm test green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T19:42:07.553Z",
+      "model": "sonnet"
+    },
+    {
+      "id": "P7-002",
+      "phase": "P7",
+      "title": "Large-world precision before the far blocks: floating origin",
+      "desc": "TECH.md: the planned map reaches 8.03 km from the world origin against the 8,192 m single-precision comfort limit, and the far blocks (P8 Gurugram and the airport, P11 east of the Yamuna) go further. Before those bakes, add a floating origin (shift the world so the player stays near 0,0,0 when they move more than about 2 km, rebasing streamed tiles, physics, traffic, particles and the camera in one frame without a hitch) or move to a double-precision build if measured better; prove no jitter, z-fighting or physics drift at 15 km.",
+      "accept": [
+        "At 15 km from the origin: no vertex jitter, no shimmer, physics and camera stable, measured; the shift costs no visible hitch at 140 km/h"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T19:42:08.003Z",
+      "model": "opus"
+    },
+    {
+      "id": "P2-077",
+      "phase": "P2",
+      "title": "Danny's planted feet at walk and sprint; root-motion starts and turns",
+      "desc": "From P2-072: Danny's walk and sprint planted-foot wander 6.2 and 8.0 percent (limit 5) in lead_anim, not visible at play distance; the Mixamo start, stop and turn clips need the motor to follow their root motion before they play in game; foot_anim cost check is load-sensitive.",
+      "accept": [
+        "lead_anim clean for all three; Mx start, stop and turn clips play in game without sliding"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T19:46:54.595Z",
+      "model": "opus"
+    },
+    {
+      "id": "P2-078",
+      "phase": "P2",
+      "title": "Area layout study for every pilot area: satellite plus street level, before any area pass",
+      "desc": "Anmol 2026-11-15: CP in game has shops on every floor and no parking, unlike the photos; build only with clarity of how each place is actually laid out. For each of the 11 pilot areas write harness/design/areas/<area>_layout.md with an annotated satellite top view (free imagery as used by the access judge, Esri World Imagery) and dated street-level photos (area boards plus owner photos), answering: what each block is (shops, offices, homes, hotels, institutions, worship, markets), what is on each floor (ground floor shops and upper floor offices in CP colonnades; galis shops below, homes above), setbacks and frontages, parking (where, kind: surface lots, CP inner circle radial parking, multi-level, on-street, two-wheeler rows), open spaces and parks (CP Central Park, India Gate lawns), footpaths and colonnades, medians, kiosks and vendors, entrances, underground (Palika Bazaar, metro exits), trees, typical vehicles and crowd. Then compare with what the game builds today (a top view and street shots per area from the current build) and list every mismatch as a fix, assigned to the area pass or kit task that owns it. This is the input for P2-020 to P2-024; they do not start without it.",
+      "accept": [
+        "CP specifically: colonnade ground-floor shops and upper-floor offices, the inner and outer circle parking, Central Park, Palika Bazaar entrances, the radial road blocks, all matched or listed as fixes"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-14T19:47:28.348Z",
+      "model": "opus",
+      "started": "2026-11-14T19:47:45.730Z",
+      "done": "2026-11-14T20:33:49.335Z",
+      "summary": "Layout studies for all 11 pilot areas (block and floor use, parking, open space, footpaths, kiosks, entrances, underground, sign mix) with annotated satellite top views (local, Esri) and current-build shot sheets; LAYOUT_SUMMARY ranks the top 10 mismatches with owners (bare sand ground, no trees, no parking, Chandni asphalt, placeholder landmarks, one shop interior, generic CP boards). Self-checked: typecheck, tests, quick 12/12; CP sheets read.",
+      "commit": "b915319"
+    },
+    {
+      "id": "P2-079",
+      "phase": "P2",
+      "title": "Road medians to Delhi standard",
+      "desc": "Owner 2026-11-15 on an ITO street shot: the dividers look wrong. Today a median is a flat lime-green slab, its width changes in hard steps (jagged notches along its length), its side is a plain dark face with no kerb stone, and nothing grows on it. Delhi medians (check the area layout studies P2-078 and dated photos): a raised concrete kerb of precast blocks about 15 to 30 cm high, painted black and yellow (or black and white) in alternating blocks, chipped and dirty; inside, soil with patchy grass, oleander or bougainvillea shrubs, small trees on wide arterials, sometimes an iron railing or a steel crash barrier on fast roads; gaps for U-turns with worn ends; light poles in the median on arterials with base plates and a little soil disturbance. Fix in the map (smooth width transitions, no notches: the median outline follows the lane taper as a smooth curve) and in the game (kerb blocks with the painted stripes and wear per OWNER_EYE, planted fill per area via P2-037 species, railings where real). Before and after at ITO, the CP radials and Kartavya Path, side by side with dated photos.",
+      "accept": [
+        "Whole bake green if the bake changes; npm test and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T20:14:19.452Z",
+      "model": "opus"
+    },
+    {
+      "id": "P2-080",
+      "phase": "P2",
+      "title": "Curate the centre's road network: remove map noise, propose blocks, coloured review map",
+      "desc": "Decision 2026-11-15 (Option B, three rules). In the map pipeline: (1) a noise filter that drops parking aisles, private driveways inside compounds, duplicate service roads and dead-end stubs that lead nowhere (OSM tags plus geometry tests; listed per area with counts); (2) a protected list that is never touched: named streets, every street in the P2-078 hero lists, mission and chase galis (grep the milestone play scripts and GAME.md), the old city maze; (3) a proposal for the rest from the layout studies: keep, block believably (gate, wall with a board, barricade, too narrow for cars) or walk and scooter only, or remove. Make the coloured review map (green kept, orange blocked or walk-only, red removed) per area and over the whole pilot, plus counts, and post it as a Needs-you notice for Anmol. Apply only rule 1 (noise) in this task; the orange and red proposals wait for his review in a follow-up task. Also a coverage sweep tool: drive and walk every reachable street, a picture every 25 m, flag bare, unfinished or repetitive spots with location.",
+      "accept": [
+        "Coloured review map for every pilot area posted for Anmol; coverage sweep tool runs and writes a flagged list"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Build the curation as a reusable bake stage that runs for every area, not a one-off for the pilot: the new areas from P7 use it too (DELHI_WORLD.md 'Road curation rule for every area')."
+      ],
+      "created": "2026-11-14T20:31:22.654Z",
+      "model": "opus"
+    },
+    {
+      "id": "P2-081",
+      "phase": "P2",
+      "title": "Danny's jacket shoulder hump",
+      "desc": "Owner 2026-11-15 screenshot: Danny waving with his right hand; his left jacket shoulder bulges up and out into a hump above the arm, the sleeve hangs off it. Bittu and Meera are fine. Find the cause, comparing the delivered FBX in its own pose and in Mixamo clips (was it in the source or added in our import, retarget or layers?): jacket vertices weighted to the wrong bone (clavicle or spine weights on the sleeve top), scale or rest-pose mismatch on one shoulder, or the upper-body layer (wave, phone, aim) adding shoulder rotation. Fix at the source of the problem (weights repair or a corrective, not hiding it), and check every Danny clip: idle, wave, walk, strut, jog, run, aim, phone, turns.",
+      "accept": [
+        "Bittu and Meera unchanged; typecheck, test:godot and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-14T20:36:46.801Z",
+      "model": "opus",
+      "started": "2026-11-14T20:45:33.161Z"
+    },
+    {
+      "id": "P2-082",
+      "phase": "P2",
+      "title": "Doors, shutters, gates and close-range wall surfaces to the Watch Dogs 2 bar",
+      "desc": "Owner 2026-11-15 on a night gali shot: doors are flat brown panels with yellow dots, walls flat pink tiles with a smudge; 'trash and low quality'. Rebuild the door family with real material and depth, area by area from the P2-078 layout studies and dated photos: old city carved wooden haveli doors with brass studs, iron straps, chain and padlock, worn paint; rolling steel shutters (ribbed, dented, rust, padlocks at the base, painted shop names); folding steel grille gates; aluminium and glass shop doors (CP); flat steel doors of stairwells; compound gates. Each with a frame, threshold step worn by feet, depth (recessed into the wall), parallax or normal detail and wear decals. Use the owner's images (cards from the art pass) where an A/B says they read better at 2, 15 and 60 m, procedural detail otherwise; anti-tiling. Same pass for the plain wall face near doors: plaster, paint layers, stains, patches, wiring. Close-range critic: shots at 1.5 to 3 m of every door kind, scored against photos and WD2 frames on REALITY_MATCH; nothing under 8.",
+      "accept": [
+        "Perf inside budget; typecheck, test:godot and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T20:49:57.349Z",
+      "model": "opus"
+    },
+    {
+      "id": "P2-083",
+      "phase": "P2",
+      "title": "Material library and the no-flat-colour check",
+      "desc": "Decision 2026-11-15 (look quality system, part 1). Build one material library for the stylised B look: each entry has albedo detail, normal or parallax depth, roughness, and wear and dirt layers driven by world-space masks (edges, ground contact, rain streaks), with anti-tiling and fixed texel density; sources are code or the owner's images by A/B (REALITY_MATCH image vs procedural). Move every kit (buildings, shopfronts, doors, walls, roads, kerbs, medians, street furniture, tunnels, landmarks) onto library materials. Add a scene check (): sample the visible surfaces in the benchmark and coverage views and fail any surface that is a flat colour (no detail texture or procedural detail above a threshold) or has no wear layer, listing material, mesh and position. Perf inside budget on the M2 preset.  The check is a verify scenario named material_audit (run with verify.mjs --only material_audit).  Hard rule recorded in STYLE_BIBLE.md: the check fails the build; exceptions only HUD and menus, sky and pure light emitters, listed by name.",
+      "accept": [
+        "Before and after at the owner's complaint views (doors gali, median ITO, CP colonnade, kerb, tunnel) read better by eye; perf in budget; typecheck, test:godot, quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T20:54:41.573Z",
+      "model": "fable"
+    },
+    {
+      "id": "P2-084",
+      "phase": "P2",
+      "title": "Benchmark board: reference pairs, auto shots, one critic, ranked gap tasks",
+      "desc": "Decision 2026-11-15 (look quality system, parts 2 and 3). harness/data/benchmark.json lists about 40 views by asset class (doors, shutters, walls, roads, kerbs, medians, signs, lamps, trees, vehicles, people, interiors, tunnels, landmarks, sky and light at day, dusk and night) at 2, 15 and 60 m, each with a camera pose, a dated real photo (owner photos and area boards) and a Watch Dogs 2 or GTA V reference frame (local, gitignored). A tool (harness/bin/benchmark.mjs) shoots all views, builds side-by-side sheets (game, real, reference), runs one critic per batch on the single scorecard (shape, scale, material, wear, detail, placement, light, game feel) and writes ranked gaps;  adds the worst gaps as tasks with the view attached. Add every owner screenshot complaint of 2026-11-13 to 15 as a board view (doors, median, yellow night, CP layout, tunnel lights, marigolds, Danny shoulder, sign boards, shop interior). Run at phase gates and weekly (dashboard shows the latest sheet). Safeguard test: a replay on the build before the fixes must flag every one of those owner complaints without being told; only then fold OWNER_EYE, WORLD_LOGIC and REALITY_MATCH into the scorecard.  The tool flag --tasks adds the worst gaps as tasks with the view attached.  Cadence (Anmol 2026-11-15, no pile-up): shots are scripted and free of AI usage. On every merged look task, benchmark.mjs --changed re-shoots only the views affected by the changed files, asset classes and areas, and the task verifier judges those board views instead of its own ad hoc shots (no extra agent). The full board runs at phase gates and weekly as a sweep for drift. The views list grows by asset class and area, about 40 to start, not a fixed limit.",
+      "accept": [
+        "Replay on the pre-fix build flags every listed owner complaint; report shows which view caught each"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T20:54:43.136Z",
+      "model": "opus"
     }
   ]
 }

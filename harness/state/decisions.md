@@ -589,9 +589,49 @@ Decision: harness/design/REALITY_MATCH.md. A catalog of every visible object cla
 Why: Anmol 2026-11-14: "compare, give a score and improve until it looks good or matches our game language ... I don't have to provide a list of each and every prop".
 By: orchestrator, from the mentor inbox.
 
+## 2026-11-14: Shade fill is a neutral warm grey, not the sky; street lamps from the lane graph until P2-036 (P2-052)
+Decision: the stylised B shade fill takes the light preset's ambient_color with a small sky share (0.12 to 0.35), so shadows read warm grey, never navy; a procedural sky with clouds and a sun disc; lit windows at night varying per window and building; street lamps placed from the lane graph in game/render (poles every 30 m on kerbs and medians, bracket lamps in galis), drawn as warm LED white, until P2-036 bakes real lamps.
+Why: owner screenshots of navy shade and a flat blue dusk with black windows (2026-11-14); FIDELITY_BAR gap 1.
+By: builder, P2-052.
+
+## 2026-11-15: Night readability from a street glow light over the camera, not ambient (P2-052 round 2)
+Decision: street_lamps.gd hangs one soft warm SpotLight 14 m over the camera at night, its strength set by the lamps within 45 m (a third at least); the ambient stays the warm low fill. Dark grey city stand-ins (road, joints, parking) are tinted to a warm neutral in stylised_b.
+Why: verifier FAIL on attempt 1: night cp_street_eye mean luma 0.144 under the 0.15 floor with a near black wedge of road at the camera; more ambient would bring back the blue shade. The gali lanes read blue-grey (B-R +10) from the bake's bluish road grey.
+By: builder, P2-052.
 ## 2026-11-14: AI image textures from the owner where they beat procedural ones
 Decision: surfaces whose realism is hard to generate in code (wall plaster, brick, stone, concrete, asphalt and road decals, rust and grime decals, posters and paper notices, hero sign board artwork, mural panels, shop goods sheets) come from the owner's AI images (ChatGPT) through art cards. Cards ask for flat, evenly lit, seamless (tileable where needed) images at 1024 or 2048 px with no shadows, perspective or text unless the card wants text; the ingest makes the normal, roughness and AO maps; the art reviewer checks each in game against REALITY_MATCH; procedural versions stay as placeholders until a card lands, so nothing waits.
 Why: Anmol 2026-11-14 offered images made with ChatGPT; photo-like textures carry the Watch Dogs 2 level of material detail better than procedural ones.
+By: orchestrator, from the mentor inbox.
+
+## 2026-11-15: The leads move on Mixamo clips, picked per lead, with upper body, flinch and aim layers (P2-072)
+Decision: the 161 Mixamo clips the owner downloaded are converted into rig/mixamo/<category>.res (listed by name in game/data/mixamo_clips.json; raw FBX stay in the gitignored assets_inbox/mixamo, licence). Each lead plays rig/mx_<id>.res: its built set (crouch, the motor's start, stop and turn moves) with a Mixamo idle and walk, jog and sprint over it, picked from shot strips (harness/reports/leads/mixamo_picks.md): Bittu loose (idle, walking), Meera upright (idle_4, female_walk's upper body on walking's legs), Danny swagger (neutral_idle, strut_walking's upper body on walking's legs); jog a half blend of slow_run and run_forward, sprint 0.8 sprint with fast_run, for all (Bittu's and Meera's sprints with the planted feet held by leg IK). Limbs are aimed at the source skeleton's directions (never the mesh). Layers: an upper body Blend2 by bone mask (pistol, phone, texting, carrying, wave, point, shrug), an additive flinch (Add2), spine aim IK shared over the spine bones. The Mixamo start, stop and turn picks are in each set as Mx_* but the motor still plays the built moves.
+Why: Anmol 2026-11-14 judged the library idle and walk stiff (wide stance, elbows out, fists). Mixamo's character walks are 0.9 to 1.3 m/s against the game's 1.6, its jog 2.9 against 3.8: played at the game's speed (feet planted) they look sped up, so the speed comes from fitting legs and the character from the upper body. The built moves are fitted to the motor's speed ramps with feet planted; the Mixamo ones would slide until the motor follows their root motion.
+By: builder, P2-072.
+
+## 2026-11-15: The orchestrator owns the look sign-off, to the written standard
+Decision: Anmol hands look judgement to the orchestrator. A look task is accepted only when the verifier and the orchestrator agree it meets the written standard (OWNER_EYE.md and its four rule files; REALITY_MATCH average 8 with no line under 6; the Watch Dogs 2 question). A partial result is merged only when it clearly improves on main and every remaining gap is a named, prioritised follow-up task; it is never called finished. Anmol sees progress shots, not approval requests.
+Why: Anmol 2026-11-15: "if you think it's ok it's ok, otherwise it's not ... you know the standard, and if that is achieved I'm ok."
+By: orchestrator, from the mentor inbox.
+
+## 2026-11-15: Map curation in three tiers (hero, real layout, curated fill), owner answers
+Decision: the city keeps one quality floor for every reachable street; detail is spent most on hero places (exact, photo matched), real layout on named arterials and main roads, and curated fill between them (tiny back lanes may be blocked believably or be walk and scooter only, never a bare dead end). The hero list per area comes from the P2-078 layout studies and Anmol reviews it before any simplifying. Far areas join the centre by shortened real roads with gradual transitions: the area look changes over a long band of streets so the player slowly feels a new area, never an abrupt switch. An automatic coverage sweep (every reachable street, pictures every few metres, flagged if bare or repetitive) guards the floor. Procedural builders fill similar areas with anti-repetition rules (variety budgets, per-block seeds, repetition check).
+Why: Anmol 2026-11-15 discussion on street density versus richness ("I don't want anything where if the user goes there they feel why work was not done here").
+By: orchestrator, from the mentor inbox.
+
+## 2026-11-15: Option B: tidy the centre's road network now, with three hard rules
+Decision: the pilot centre is curated too, not only new areas. Rule 1: map noise goes without asking (parking aisles, private driveways inside compounds, duplicate service roads, stubs that lead nowhere). Rule 2: never touched: named streets, anything famous or recognisable, and the galis that missions or chases use; the old city keeps its maze and only a few true dead ends get gates or walls. Rule 3: everything else is judged case by case from the P2-078 layout studies and shown to Anmol on a coloured map (green kept, orange blocked or walk and scooter only, red removed) before anything changes. Every reachable street keeps the quality floor, checked by a coverage sweep.
+Why: Anmol 2026-11-15 after the pros and cons: "I agree with you." Fewer fully finished streets beat many half finished ones; better driving flow; less to build and stream.
+By: orchestrator, from the mentor inbox.
+
+## 2026-11-15: Area passes start from a layout study per area (P2-078)
+Decision: each pilot area has `harness/design/areas/<area>_layout.md` (blocks and what is on each floor, setbacks, parking, open space and trees, footpaths and medians, kiosks and entrances, underground, vehicles and crowd, a signage and shopfront mix, and a table of current-build mismatches each assigned to its owner task) with an annotated satellite top view and a sheet of current-build shots; `LAYOUT_SUMMARY.md` ranks the top 10 mismatches. The satellite top views (Esri World Imagery under our pins) stay local and gitignored like the access judge sheets and are rebuilt from `layout_top.json` with `build_layout_top.mjs`; the game shot sheets (`<area>_layout_game.jpg`) are committed.
+Why: Anmol 2026-11-15: build only with clarity of how each place is laid out (CP: shops on the ground floor, mixed use above, parking in the inner circle band, the Middle and Outer Circles). The repo is public, so third-party imagery is not committed.
+By: builder, P2-078.
+
+## 2026-11-15: Look quality system: material library, benchmark board, feedback as pictures
+Decision: stop adding a rule per owner complaint. Three parts: (1) a material library: every visible surface uses a library material (albedo detail, normal or parallax, roughness, wear and dirt layers; from code or owner images by A/B); a scene check fails flat-colour surfaces. (2) A benchmark board: about 40 fixed views by asset class at 2, 15 and 60 m, each paired with a dated real photo and a Watch Dogs 2 or GTA V frame; shot automatically at phase gates and weekly; one critic scores all views on one scorecard; the worst gaps become ranked tasks automatically. (3) Owner screenshots become permanent board views, not new rules; OWNER_EYE, WORLD_LOGIC and REALITY_MATCH fold into the scorecard plus board.
+Safeguard (Anmol: "should for sure work and not be worse than our current system"): the old rule files stay in force until the new system has run in parallel for one full cycle and caught at least everything the old checks and the owner caught in that window (replay: every owner complaint of 2026-11-13 to 15 must be flagged by the board or the flat-colour check without being told). Only then the rule files are folded in; if it misses any, it is fixed first.
+Why: Anmol 2026-11-15: too many rules make the system inefficient; a standard system should reach WD2 or GTA V look without him repeating himself.
 By: orchestrator, from the mentor inbox.
 
 ## 2026-11-15: Tunnel surfaces from the owner's images where they win the A/B (P2-074)

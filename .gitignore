@@ -48,3 +48,9 @@ harness/design/reference/owner/**/*.jp*g
 harness/design/reference/owner/**/*.webp
 harness/design/reference/owner/**/*.avif
 harness/design/reference/owner/**/*.png
+# the Mixamo clips while tools/characters/mixamo_build.mjs imports them (removed after the build; the raw FBX are
+# licence-restricted and never committed)
+game/characters/mixamo_src/
+# area layout top views (P2-078): Esri World Imagery under our pins; kept local like the access judge sheets,
+# rebuilt from harness/design/areas/layout_top.json with node harness/design/areas/build_layout_top.mjs
+harness/design/areas/*_layout_top.jpg
