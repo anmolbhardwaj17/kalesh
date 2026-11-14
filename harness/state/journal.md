@@ -727,3 +727,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 02:24 mentor message mmwgvwaw3 handled: Going ahead: P2-083 material library and the flat-colour check, P2-084 the benchmark board. Safeguard: the old checks stay until the new system, replayed on the old build, catches every complaint you made these three days on its own.
 - 2026-11-15 02:26 [P2-083] edited: desc+
 - 2026-11-15 02:26 [P2-084] edited: desc+
+- 2026-11-15 02:43 [P2-084] edited: desc+
+- 2026-11-15 02:43 mentor message mmwgwk7c0 handled: Not a rule: 40 is just the starting set of camera views. No pile-up: every look task re-shoots its affected views at merge (scripted, free) and its verifier judges those; the full board weekly and at gates only catches drift.
