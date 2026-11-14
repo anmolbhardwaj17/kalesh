@@ -696,3 +696,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 01:17 [P2-078] added: Area layout study for every pilot area: satellite plus street level, before any area pass
 - 2026-11-15 01:17 mentor message mmwgthwus handled: You're right: CP is not built to its real layout yet (generic shops on every floor, no parking). P2-078 (top priority) studies every area from satellite and street level first: block use, floor use, parking, parks, entrances; the area passes can't start without it.
 - 2026-11-15 01:17 [P2-078] start (attempt 1): Area layout study for every pilot area: satellite plus street level, before any area pass
+- 2026-11-15 01:24 mentor message mmwgtrfc9 handled: Done: one entry point at the top of OWNER_EYE.md pointing to the four short rule files (about 170 lines in total) that every builder and verifier reads; missing photos become a photo request notice on your dashboard, never a wait.
