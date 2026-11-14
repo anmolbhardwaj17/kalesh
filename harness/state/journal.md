@@ -725,3 +725,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 02:24 [P2-083] added: Material library and the no-flat-colour check
 - 2026-11-15 02:24 [P2-084] added: Benchmark board: reference pairs, auto shots, one critic, ranked gap tasks
 - 2026-11-15 02:24 mentor message mmwgvwaw3 handled: Going ahead: P2-083 material library and the flat-colour check, P2-084 the benchmark board. Safeguard: the old checks stay until the new system, replayed on the old build, catches every complaint you made these three days on its own.
+- 2026-11-15 02:26 [P2-083] edited: desc+
+- 2026-11-15 02:26 [P2-084] edited: desc+
