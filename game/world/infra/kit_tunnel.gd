@@ -82,7 +82,14 @@ const CCTV_EVERY_M := 50.0
 const SIGNAL_MIN_WIDTH_M := 8.5
 const KNOT_EVERY_M := 64.0
 const STRIPE_M := 0.5
-const MARIGOLD_EVERY_M := 6.0
+## Half the width of a lane line's quad under a roof (the line is 0.06, its ragged edge is cut by the shader).
+const LINE_QUAD_M := 0.085
+const MARIGOLD_EVERY_M := 3.0
+## The inauguration garlands hang within GARLAND_FULL_M of a mouth, thinning out to none at GARLAND_REACH_M.
+const GARLAND_FULL_M := 22.0
+const GARLAND_REACH_M := 50.0
+## The cross channels the garlands hang from (owner photo 03: dark red steel across the soffit).
+const CHANNEL := Color("#6a3329")
 
 
 ## The finish of a variant: wall colours, dado, lamp colour and spacing, what hangs from the ceiling.
@@ -262,7 +269,8 @@ static func wall(base: KitMesh, near: KitMesh, w: Dictionary, med: Array = []) -
 			if not clear.call(i) or lerpf(T[i], T[mini(i + 1, n - 1)], t) - p.y < 3.4:
 				return
 			var d2 := _d2(P, i)
-			Services.exit_sign(near, p + Vector3(0, 2.55, 0) - O[i] * 0.04, -O[i], Vector3(d2.x, 0, d2.y)))
+			var small := v == "TUN-T3"
+			Services.exit_sign(near, p + Vector3(0, Services.EXIT_SMALL_AT_M if small else 2.55, 0) - O[i] * 0.04, -O[i], Vector3(d2.x, 0, d2.y), Services.EXIT_SMALL if small else 1.0))
 	# the runs along the top of the wall under the curve: a cable tray, and in the road tunnels a fire main and conduits
 	if f.get("strips", false):
 		var i0 := 0
@@ -387,14 +395,39 @@ static func _stripes(m: KitMesh, a: Vector3, b: Vector3, sa: float, sb: float, h
 		if mat == "tunnel_wall":
 			var s0 := lerpf(sa, sb, u0)
 			var s1 := lerpf(sa, sb, u1)
-			Paint._oquad_uv(m, p, q, q + Vector3(0, h, 0), p + Vector3(0, h, 0), Vector2(s0, -1.0), Vector2(s1, -1.0), Vector2(s1, -1.0 - h), Vector2(s0, -1.0 - h), col, col, col, col, want)
+			# the alpha names the neighbouring stripes' paint (stripe_code): the shader wears the edges between them
+			var cc := Color(col, stripe_code(c1 if k % 2 == 0 else c0))
+			Paint._oquad_uv(m, p, q, q + Vector3(0, h, 0), p + Vector3(0, h, 0), Vector2(s0, -1.0), Vector2(s1, -1.0), Vector2(s1, -1.0 - h), Vector2(s0, -1.0 - h), cc, cc, cc, cc, want)
 		else:
 			K.oquad(m, p, q, q + Vector3(0, h, 0), p + Vector3(0, h, 0), want, col)
 	m.use("main", "matte")
 
 
+## A fixed pseudo random number in 0 to 1 for x.
+static func _h01(x: float) -> float:
+	return fposmod(sin(x * 12.9898) * 43758.5453, 1.0)
+
+
+## The plan distance from p to the nearest of the mouths (INF when there are none).
+static func mouth_distance(p: Vector2, mouths: PackedVector2Array) -> float:
+	var best := INF
+	for q in mouths:
+		best = minf(best, p.distance_to(q))
+	return best
+
+
+## The paint of a stripe's neighbours for the kerb band shader (tunnel_lit.gdshader surface 2, kerb band: the
+## vertex alpha; P2-074): 0 black, 0.5 white, 0.75 yellow.
+static func stripe_code(c: Color) -> float:
+	if c.get_luminance() < 0.3:
+		return 0.0
+	return 0.75 if c.b < c.g * 0.6 else 0.5
+
+
 ## A ceiling run (tceils): the soffit, a light row down the middle, and the variant's jet fans and message signs.
-static func ceiling(base: KitMesh, near: KitMesh, c: Dictionary, lines: Array = []) -> void:
+## `mouths`: the plan points of the Pragati Maidan tunnel's mouths (infra.gd gathers them from every tile's TUN-T1
+## headwalls), for its inauguration garlands near them.
+static func ceiling(base: KitMesh, near: KitMesh, c: Dictionary, lines: Array = [], mouths := PackedVector2Array()) -> void:
 	var pts := K.points(c.p, 6)
 	var n := pts.size()
 	if n < 2:
@@ -431,7 +464,7 @@ static func ceiling(base: KitMesh, near: KitMesh, c: Dictionary, lines: Array = 
 				_shade(f.soffit, w0 * e0 / 4.0), _shade(f.soffit, w1 * e0 / 4.0), _shade(f.soffit, w1 * e1 / 4.0), _shade(f.soffit, w0 * e1 / 4.0), Vector3.DOWN)
 	base.use("main", "matte")
 	# the light grey concrete road under it (owner photos 02 and 03)
-	Paint.road(base, c, lines)
+	Paint.road(base, c, lines, mouths)
 	# two continuous LED strip lines along the soffit near each upper wall edge (every tunnel and underpass), mounted on
 	# it just past the curve (owner photos 02 and 03): 25 cm wide, 4 cm deep, in the tunnel's glow material (bright
 	# enough to bloom at any hour, fading into the tunnel's haze)
@@ -452,11 +485,11 @@ static func ceiling(base: KitMesh, near: KitMesh, c: Dictionary, lines: Array = 
 		var ac := R[i] - L[i]
 		U.append(Vector3(ac.x, 0, ac.z).normalized())
 	var has_fans: bool = f.fans and width > 6.0
-	var at := strip_offset(width, v) + 0.3
+	var at := strip_offset(width, v) + 0.36
 	var room := (0.28 * width - 0.5 if has_fans else width * 0.5 - 0.2) - 0.05
-	if f.get("strips", false) and v != "SUB-S4" and at + 0.15 <= room:
+	if f.get("strips", false) and v != "SUB-S4" and at + 0.22 <= room:
 		for side in 2:
-			Services.ceiling_tray(near, L, R, S, at, side == 1, at + 0.43 <= room)
+			Services.ceiling_tray(near, L, R, S, at, side == 1, at + 0.5 <= room)
 	if has_fans and width >= SIGNAL_MIN_WIDTH_M:
 		Services.ceiling_duct(near, M, U, S, VMS_EVERY_M if f.vms else 0.0, 45.0, 3.0)
 		_along(M, S, Services.SIGNAL_EVERY_M, 100.0, func(p: Vector3, i: int, t: float) -> void:
@@ -465,27 +498,38 @@ static func ceiling(base: KitMesh, near: KitMesh, c: Dictionary, lines: Array = 
 			for side in [-0.14, 0.14]:
 				Services.lane_signal(near, p + across * side, Vector3(dir0.x, 0, dir0.y)))
 	if f.get("marigold", false):
-		# orange marigold garlands hung across the soffit in loops (owner photo 02): flower heads on a string
-		var bud := PackedVector2Array([Vector2(0.0, -0.05), Vector2(0.062, 0.0), Vector2(0.0, 0.05)])
-		_along(M, S, MARIGOLD_EVERY_M, 1.5, func(_p: Vector3, i: int, t: float) -> void:
+		# the marigold garlands left from the tunnel's inauguration (owner photo 02; owner 2026-11-15: a one-off,
+		# only in the main Pragati Maidan tunnel and only near its mouths, thinning out by GARLAND_REACH_M, a little
+		# faded): each hung from a steel cross channel under the soffit every MARIGOLD_EVERY_M, loops about 1.7 m
+		# wide, every other one half a loop on and under the duct
+		_along(M, S, MARIGOLD_EVERY_M, 1.5, func(p: Vector3, i: int, t: float) -> void:
+			var dm := mouth_distance(Vector2(p.x, p.z), mouths)
+			if dm > GARLAND_REACH_M or _h01(p.x * 0.37 + p.z * 0.11) > 1.0 - smoothstep(GARLAND_FULL_M, GARLAND_REACH_M, dm):
+				return
 			var l: Vector3 = L[i].lerp(L[i + 1], t)
 			var r: Vector3 = R[i].lerp(R[i + 1], t)
-			var span := (r - l).length()
-			var k := int(maxf(10.0, span / 0.3))
-			# an odd number of loops, so the lowest point of the middle one hangs under the duct
-			var loops := 1 if span < 6.5 else (3 if span < 15.0 else 5)
+			var across := r - l
+			var span := across.length()
+			if span < 2.0:
+				return
+			var u := across / span
+			# none where a jet fan pair, a message sign or a lane signal hangs
+			var sh := S[i] + t * (S[i + 1] - S[i])
+			if has_fans and absf(fposmod(sh - 40.0 + FAN_EVERY_M * 0.5, FAN_EVERY_M) - FAN_EVERY_M * 0.5) < 1.7:
+				return
+			if f.vms and width > 6.0 and absf(fposmod(sh - 45.0 + VMS_EVERY_M * 0.5, VMS_EVERY_M) - VMS_EVERY_M * 0.5) < 2.0:
+				return
+			var c0 := l + u * (CURVE_M * 0.6)
+			var c1 := r - u * (CURVE_M * 0.6)
 			near.use("main", "tunnel_lit")
-			var last := Vector3.ZERO
-			for j in k + 1:
-				var u := float(j) / k
-				var ul := fposmod(u * loops, 1.0) if j < k else 1.0
-				var sag := (0.5 if loops > 1 else 0.55) * 4.0 * ul * (1.0 - ul)
-				var q: Vector3 = l.lerp(r, u) + Vector3(0, -0.12 - sag, 0)
-				near.lathe(bud, 5, q, MARIGOLD if j % 3 != 1 else T1_SAFFRON, PackedColorArray(), float(j) * 0.7)
-				# the string between the flowers
-				if j > 0:
-					K.beam_box(near, last, q, 0.03, 0.03, MARIGOLD, true)
-				last = q
+			K.beam_box(near, c0 - Vector3(0, 0.14, 0), c1 - Vector3(0, 0.14, 0), 0.1, 0.13, CHANNEL, true)
+			var loops := maxi(3, int(round(span / 1.7)) | 1)
+			# every other one half a loop on (hung under the duct), so the rows interleave down the tunnel
+			var odd := roundi((sh - 1.5) / MARIGOLD_EVERY_M) % 2 == 1
+			if odd:
+				Services.garland(near, c0 - Vector3(0, 0.3, 0), c1 - Vector3(0, 0.3, 0), loops, 0.36, 0.5, i * 31 + int(t * 7.0) + 17)
+			else:
+				Services.garland(near, c0 - Vector3(0, 0.15, 0), c1 - Vector3(0, 0.15, 0), loops, 0.5, 0.0, i * 31 + int(t * 7.0))
 			near.use("main", "matte"))
 	if f.fans and width > 6.0:
 		# jet fan pairs flush under the soffit every FAN_EVERY_M (kit_tunnel_fit.gd: 1 m across, 1.9 m long)
@@ -498,41 +542,3 @@ static func ceiling(base: KitMesh, near: KitMesh, c: Dictionary, lines: Array = 
 		_along(M, S, VMS_EVERY_M, 45.0, func(p: Vector3, i: int, _t: float) -> void:
 			var dir0 := _d2(M, i)
 			Fit.message_sign(near, p, Vector3(dir0.x, 0, dir0.y), minf(2.6, width * 0.4)))
-
-
-## A lane line along a lowered stretch (tlines; m 1 dashed 3 m on, 4.5 m off; 2 centre and 3 edge solid), 12 cm wide,
-## 2 cm over the road. The game has no road shader for the lane UV's codes yet, so the tunnels carry their own paint.
-## `under` (a point -> bool) says where a roof is over the line: there it is lit by the tunnel's strips like the road
-## (over the tunnel's road finish, 8 mm), on an open ramp it is road paint under the sky.
-static func line(base: KitMesh, l: Dictionary, under := Callable()) -> void:
-	var pts := K.points(l.p, 3)
-	var n := pts.size()
-	if n < 2:
-		return
-	var dashed := int(l.get("m", 3)) == 1
-	var s := float(l.get("s0", 0.0))
-	for i in n - 1:
-		var a := Vector3(float(pts[i][0]), float(pts[i][1]) + 0.02, float(pts[i][2]))
-		var b := Vector3(float(pts[i + 1][0]), float(pts[i + 1][1]) + 0.02, float(pts[i + 1][2]))
-		base.use("main", "tunnel_lit" if under.is_valid() and under.call((a + b) * 0.5) else "paint")
-		var d := Vector3(b.x - a.x, 0, b.z - a.z)
-		var len := d.length()
-		if len < 1e-3:
-			continue
-		var u := Vector3(-d.z, 0, d.x) / len * 0.06
-		if not dashed:
-			K.oquad(base, a - u, b - u, b + u, a + u, Vector3.UP, WHITE)
-		else:
-			# dashes by the run's metres: 3 m on in every 7.5 m
-			var k0 := floori(s / 7.5)
-			var k1 := floori((s + len) / 7.5)
-			for k in range(k0, k1 + 1):
-				var u0 := clampf((k * 7.5 - s) / len, 0.0, 1.0)
-				var u1 := clampf((k * 7.5 + 3.0 - s) / len, 0.0, 1.0)
-				if u1 - u0 < 1e-3:
-					continue
-				var p := a.lerp(b, u0)
-				var q := a.lerp(b, u1)
-				K.oquad(base, p - u, q - u, q + u, p + u, Vector3.UP, WHITE)
-		s += len
-	base.use("main", "matte")

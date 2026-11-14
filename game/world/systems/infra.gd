@@ -15,9 +15,23 @@ const MURAL_INSIDE_SHADER := preload("res://world/infra/tunnel_mural_inside.gdsh
 const TUNNEL_LIT_SHADER := preload("res://world/infra/tunnel_lit.gdshader")
 const TUNNEL_GLOW_SHADER := preload("res://world/infra/tunnel_glow.gdshader")
 ## The surfaces of tunnel_lit.gdshader (P2-032): key -> its `surface`
-const TUNNEL_SURFACES := {"tunnel_lit": 0, "tunnel_road": 1, "tunnel_wall": 2, "tunnel_soffit": 3, "tunnel_road_petals": 4}
+const TUNNEL_SURFACES := {"tunnel_lit": 0, "tunnel_road": 1, "tunnel_wall": 2, "tunnel_soffit": 3, "tunnel_road_petals": 4, "tunnel_line": 5}
 ## Mural materials (P2-032): key -> [shader kind, inside a roofed tunnel]
 const MURALS := {"mural_wave": [0, true], "mural_ramp": [1, false], "mural_pillar": [2, true]}
+const AssetImages := preload("res://core/asset_images.gd")
+## The owner's images in the tunnel materials (P2-074, REALITY_MATCH.md "Image textures vs procedural"): shader uniform
+## -> [asset id, longest side in px (about 512 px a metre at their stated size), the switch uniform that turns it on].
+## Loaded on a worker after boot; until then, or when an id has no file, the procedural surface stays.
+const TUNNEL_IMAGES := {
+	"tex_asphalt": ["tex_road_asphalt_delhi", 2048, "use_asphalt"],
+	"tex_concrete": ["tex_tunnel_concrete_panel", 1024, "use_concrete"],
+	"tex_marks": ["decal_road_marks_sheet", 2048, "use_decals"],
+	"tex_wet": ["decal_road_wet_sheet", 1024, "use_decals"],
+	"tex_wave": ["tex_pragati_mural_wave", 2048, "use_murals"],
+	"tex_madhubani": ["tex_pragati_mural_madhubani", 2048, "use_murals"],
+	"tex_warli": ["tex_pragati_mural_warli", 2048, "use_murals"],
+	"tex_ramp": ["tex_pragati_ramp_wall", 2048, "use_ramp"],
+}
 
 
 var id := "infra"
@@ -35,6 +49,13 @@ var _exposure := -1.0
 var live := 0
 var triangles := 0
 var nodes := 0
+## The owner's images (TUNNEL_IMAGES): uniform -> Texture2D once loaded; `images_on` false shows the procedural
+## surfaces instead (the A/B, debug city('tunnel_tex')).
+var images := {}
+var images_on := true
+var _image_task := -1
+var _image_out := {}
+var _mouths := PackedVector2Array()
 
 
 func _init(parent: Node3D, tile_records: Dictionary) -> void:
@@ -67,11 +88,57 @@ func _init(parent: Node3D, tile_records: Dictionary) -> void:
 	for k: String in MURALS:
 		if MURALS[k][1]:
 			_tunnel.append(materials[k])
+	# the main Pragati Maidan tunnel's mouths (every tile's TUN-T1 headwalls), for its garlands near them
+	for tid: String in records:
+		for h: Dictionary in (records[tid] as Dictionary).get("theads", []):
+			if str(h.get("v", "")) == "TUN-T1":
+				_mouths.append(Vector2((float(h.a[0]) + float(h.b[0])) * 0.5, (float(h.a[1]) + float(h.b[1])) * 0.5))
+	var want := {}
+	for u: String in TUNNEL_IMAGES:
+		want[u] = TUNNEL_IMAGES[u]
+	_image_task = WorkerThreadPool.add_task(AssetImages.prepare_all.bind(want, _image_out), false, "tunnel images")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and _image_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_image_task)
+		_image_task = -1
+
+
+## Sets the owner's images on the tunnel materials, or (on false, or for an image not loaded) their procedural surfaces.
+func set_images(on: bool) -> void:
+	images_on = on
+	var mats := []
+	for k: String in TUNNEL_SURFACES:
+		mats.append(materials[k])
+	for k: String in MURALS:
+		mats.append(materials[k])
+	var switches := {}
+	for u: String in TUNNEL_IMAGES:
+		var sw: String = TUNNEL_IMAGES[u][2]
+		switches[sw] = bool(switches.get(sw, true)) and images.has(u)
+	for m: ShaderMaterial in mats:
+		for u: String in images:
+			m.set_shader_parameter(u, images[u])
+		for sw: String in switches:
+			m.set_shader_parameter(sw, 1.0 if on and switches[sw] else 0.0)
+
+
+## The images' state for the debug state: which are loaded and whether they are shown.
+func image_info() -> Dictionary:
+	return {"on": images_on, "loaded": images.keys(), "pending": _image_task >= 0}
 
 
 ## Keeps the tunnels' light the same at any hour: their materials are unshaded and go through the scene's tonemap, so
 ## they take the scene's exposure back out (`exposure_comp`). Called every frame by the city (world_stream.gd).
 func tick() -> void:
+	if _image_task >= 0 and WorkerThreadPool.is_task_completed(_image_task):
+		WorkerThreadPool.wait_for_task_completion(_image_task)
+		_image_task = -1
+		for u: String in _image_out:
+			images[u] = ImageTexture.create_from_image(_image_out[u])
+		_image_out.clear()
+		set_images(images_on)
 	if not is_instance_valid(root) or not root.is_inside_tree():
 		return
 	var world := root.get_viewport().find_world_3d()
@@ -89,7 +156,9 @@ func prepare(tile: Dictionary) -> Variant:
 	var recs: Dictionary = records.get(tid, {})
 	if recs.is_empty():
 		return {"meshes": [], "triangles": 0, "nodes": [], "labels": []}
-	var built := InfraKit.build(recs, tile.origin)
+	var with_mouths := recs.duplicate()
+	with_mouths["tmouths"] = _mouths
+	var built := InfraKit.build(with_mouths, tile.origin)
 	var meshes := []
 	for g: String in InfraKit.GROUPS:
 		for level: String in ["base", "near"]:

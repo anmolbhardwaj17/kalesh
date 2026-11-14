@@ -22,6 +22,8 @@ uniform float cloud_cover = 0.35;
 uniform vec3 cloud_color : source_color = vec3(1.0, 0.97, 0.92);
 uniform vec3 cloud_shade : source_color = vec3(0.62, 0.62, 0.64);
 uniform float city_glow = 0.0;
+// linear (no source_color hint): the glow's colour on the clouds
+uniform vec3 city_glow_color = vec3(1.0, 0.55, 0.3);
 uniform vec2 cloud_offset = vec2(0.0);
 
 float h12(vec2 p) {
@@ -91,8 +93,8 @@ void sky() {
 		vec3 base = mix(under, cloud_color * mix(vec3(1.0), sun_col, 0.35), lit) * energy;
 		// silver lining near the sun
 		base += sun_col * sun_e * 0.25 * exp(-sun_ang * 4.0) * (1.0 - dens) * day;
-		// at night the clouds take the sodium glow of the city from below, strongest low in the sky
-		vec3 glow = vec3(1.0, 0.55, 0.3) * city_glow * (0.6 + 0.4 * (1.0 - d.y));
+		// at night the clouds take the glow of the city from below, strongest low in the sky
+		vec3 glow = city_glow_color * city_glow * (0.6 + 0.4 * (1.0 - d.y));
 		vec3 cc = mix(base * mix(0.25, 1.0, day), glow + base * 0.15, (1.0 - day) * step(0.001, city_glow));
 		float fade = smoothstep(0.02, 0.22, d.y);
 		col = mix(col, cc, dens * fade * 0.92);

@@ -12,6 +12,8 @@
 ##   probe {x, z, y}              the collider under a point (a ray down) against the drawn surface there (the tile
 ##                                files' own triangles, paint, water and deck undersides left out)
 ##   mem                          engine object counts, static and process memory, tiles held
+##   lamps {lights, decals, halos, glow}  P2-075: the street lamp night rig A/B (street_lamps.gd set_ab): the real light
+##                                cap (0 to 24) and the decals, halos and street glow on or off; {} answers the stats
 ## It reads the game and moves the player the way a staging hook may; it changes nothing in the streaming code.
 extends Node
 
@@ -102,7 +104,14 @@ func hook(a: Array) -> Dictionary:
 			return {"ok": true, "result": _mem(city)}
 		"layers":
 			return {"ok": true, "result": _layers(city, o)}
-	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, layers)" % cmd}
+		"lamps":
+			var lamps: Node = null
+			if get_tree().current_scene != null:
+				lamps = get_tree().current_scene.find_child("StreetLamps", true, false)
+			if lamps == null or not lamps.has_method("set_ab"):
+				return {"ok": false, "error": "stream(lamps): no street lamps in this scene (the stylised B look of the city makes them)"}
+			return {"ok": true, "result": lamps.set_ab(o)}
+	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, layers, lamps)" % cmd}
 
 
 ## Hides or shows the drawn meshes of the named streaming systems on every live tile; answers the count per system.

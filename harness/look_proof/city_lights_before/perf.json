@@ -1,0 +1,66 @@
+{
+  "rows": {
+    "cp_street_eye": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 2372,
+      "hostLoad": {
+        "avg1": 12.96,
+        "cores": 12,
+        "perCore": 1.08
+      },
+      "cpuP95": 2.60500001144409,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 4.75,
+      "frameCostP95": 4.95,
+      "gpuCostMs": 4.95,
+      "ballastN": 1200,
+      "fps": 145.227220644116,
+      "drawCalls": 256,
+      "triangles": 481777,
+      "frameP95": 4.95,
+      "verdict": "ok",
+      "notes": []
+    },
+    "ito_junction": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 1999,
+      "hostLoad": {
+        "avg1": 13.84,
+        "cores": 12,
+        "perCore": 1.15
+      },
+      "cpuP95": 17.9270002288818,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 9.46,
+      "frameCostP95": 11.51,
+      "gpuCostMs": 11.51,
+      "ballastN": 1200,
+      "fps": 99.5156682260783,
+      "drawCalls": 516,
+      "triangles": 293763,
+      "frameP95": 17.9270002288818,
+      "verdict": "FAIL",
+      "notes": [
+        "frame time: cpu p95 17.9 ms is over the 12 ms limit (45 fps): cpu p95 17.9 ms, gpu cost 11.51 ms (stable), gpu p95 n/a (the renderer reported no GPU time: the Metal driver gives no timestamp queries in Godot 4.7 (run with the engine arg --rendering-driver vulkan for gpuMs), or the game runs headless) (raw), rAF p95 12.0 ms, 99.5 fps"
+      ]
+    }
+  },
+  "driver": "godot",
+  "machine": "macbook-pro, darwin arm64, Apple M2 Pro, 12 cores, 16 GB",
+  "godotVersion": "4.7.2.stable",
+  "renderer": "Forward+",
+  "renderingDriver": "metal",
+  "gpuAdapter": "Apple M2 Pro (Apple8)",
+  "load": {
+    "avg1": 12.96,
+    "cores": 12,
+    "perCore": 1.08
+  },
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "budgets": "harness/verify/perf_budgets.json (signed)",
+  "sceneKind": "city"
+}

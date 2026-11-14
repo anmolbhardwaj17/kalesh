@@ -1,0 +1,193 @@
+## The street lamp parts (P2-052, split out of street_lamps.gd in P2-075): the meshes (a tapered pole with an arm and a
+## head housing, the arm out along +Z, the road; a wall bracket; the lens; the haze cone), the texture (the decal pool)
+## and the pure helpers (lamp feet along a lane, dead and flickering lamps). Tested in test_style.gd.
+extends RefCounted
+
+## Lamp states (lamp_state).
+const LIT := 0
+const DEAD := 1
+const FLICKER := 2
+
+
+static func pole(pole_h: float, arm: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# a tapered octagonal pole on a base plate, the arm out along +Z (the road), a brace under it
+	_cyl(st, Vector3.ZERO, 0.11, 0.07, pole_h, 8)
+	_box(st, Vector3(0, 0.05, 0), Vector3(0.36, 0.1, 0.36))
+	_box(st, Vector3(0, pole_h - 0.05, arm * 0.5), Vector3(0.07, 0.07, arm + 0.1))
+	_box(st, Vector3(0, pole_h - 0.42, 0.28), Vector3(0.045, 0.75, 0.045), Vector3(0.62, 0, 0))
+	# the head housing over the lens
+	_box(st, Vector3(0, pole_h + 0.02, arm), Vector3(0.32, 0.14, 0.62))
+	return st.commit()
+
+
+## A wall bracket: a plate on the wall, an arm out along +Z, a small shade at its end (the lens is the head mesh).
+static func bracket(reach: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_box(st, Vector3(0, 0, 0.02), Vector3(0.16, 0.24, 0.04))
+	_box(st, Vector3(0, 0.05, reach * 0.5), Vector3(0.04, 0.04, reach))
+	_box(st, Vector3(0, 0.07, reach), Vector3(0.2, 0.06, 0.3))
+	return st.commit()
+
+
+static func head() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# the lens under the housing (the head transform sits at its centre)
+	_box(st, Vector3(0, -0.04, 0), Vector3(0.28, 0.05, 0.56))
+	return st.commit()
+
+
+## A box with flat normals (both faces drawn: the materials do not cull, so the winding does not matter).
+static func _box(st: SurfaceTool, c: Vector3, s: Vector3, tilt := Vector3.ZERO) -> void:
+	var b := Basis.from_euler(tilt)
+	var h := s * 0.5
+	for f: Array in [[Vector3.RIGHT, Vector3.UP, Vector3.BACK], [Vector3.UP, Vector3.BACK, Vector3.RIGHT],
+			[Vector3.BACK, Vector3.RIGHT, Vector3.UP]]:
+		for sg in [1.0, -1.0]:
+			var n: Vector3 = f[0] * sg
+			var u: Vector3 = f[1] * h
+			var v: Vector3 = f[2] * h
+			var o := n * h
+			var q := [o - u - v, o + u - v, o + u + v, o - u + v]
+			st.set_normal((b * n).normalized())
+			for k in [0, 1, 2, 0, 2, 3]:
+				st.add_vertex(c + b * (q[k] as Vector3))
+
+
+static func _cyl(st: SurfaceTool, base: Vector3, r0: float, r1: float, h: float, n: int) -> void:
+	for i in n:
+		var a0 := TAU * i / n
+		var a1 := TAU * (i + 1) / n
+		var n0 := Vector3(cos(a0), 0, sin(a0))
+		var n1 := Vector3(cos(a1), 0, sin(a1))
+		var p0 := base + n0 * r0
+		var p1 := base + n1 * r0
+		var q0 := base + n0 * r1 + Vector3.UP * h
+		var q1 := base + n1 * r1 + Vector3.UP * h
+		for e: Array in [[p0, n0], [q1, n1], [p1, n1], [p0, n0], [q0, n0], [q1, n1]]:
+			st.set_normal(e[1])
+			st.add_vertex(e[0])
+
+
+## Lamp feet along one lane piece: a point every `spacing` metres (from the piece start, half a spacing in), set out
+## from the lane's centre to its left (the kerb side when traffic keeps left) and to its right (a median or the far
+## kerb) by half its width plus 1.3 m, with the unit direction from the foot back toward the lane. Pure; tested in game/tests/test_style.gd.
+static func kerb_points(pts: PackedVector3Array, width: float, spacing: float) -> Array:
+	var out: Array = []
+	var next := spacing * 0.5
+	var walk := 0.0
+	for i in pts.size() - 1:
+		var a := pts[i]
+		var b := pts[i + 1]
+		var d := Vector3(b.x - a.x, 0.0, b.z - a.z)
+		var len := d.length()
+		if len < 1e-4:
+			continue
+		var t := d / len
+		# east +X, north -Z: the left of a heading t is up x t
+		var left := Vector3.UP.cross(t)
+		while next <= walk + len:
+			var f := (next - walk) / len
+			var off := maxf(width, 2.5) * 0.5 + 1.3
+			# the kerb side first, then the right side (a median or the far kerb; placement drops it when a lane is there)
+			out.append([a.lerp(b, f) + left * off, -left])
+			out.append([a.lerp(b, f) - left * off, left])
+			next += spacing
+		walk += len
+	return out
+
+
+## A lamp's state from its own 0..1 draw: about 1 in 40 dead, 1 in 50 flickering, the rest lit. Pure.
+static func lamp_state(h: float) -> int:
+	if h < 0.025:
+		return DEAD
+	if h < 0.045:
+		return FLICKER
+	return LIT
+
+
+## How lit a flickering lamp is at time t (seconds): mostly on, with short dips and blinks out, different per lamp.
+## Pure: 0..1.
+static func flicker(t: float, id: int) -> float:
+	var ph := float(id % 97) * 0.37
+	var slow := sin(t * 0.9 + ph) * 0.5 + 0.5
+	var fast := sin(t * 23.0 + ph * 3.1) * sin(t * 37.0 + ph)
+	if slow > 0.78 and fast > 0.1:
+		return 0.05
+	return clampf(0.85 + 0.15 * fast, 0.0, 1.0)
+
+
+## The pool a decal draws (P2-075): a soft falloff, brightest in the middle, white in the emission (the decal's modulate
+## carries the colour). Stretched to the pool's size by the Decal.
+static func pool_texture(n: int) -> ImageTexture:
+	# x runs along the road (the decal's X), y across it. A hot core under the head and a long, narrow throw along the
+	# carriageway (round 2: a round falloff read as a soft blob at mid distance), nothing at the rim.
+	var img := Image.create(n, n, true, Image.FORMAT_RGBA8)
+	for y in n:
+		for x in n:
+			var p := Vector2((x + 0.5) / n - 0.5, (y + 0.5) / n - 0.5) * 2.0
+			var core := exp(-(p.x * p.x * 9.0 + p.y * p.y * 4.5))
+			var throw := exp(-(p.x * p.x * 1.6 + p.y * p.y * 7.0))
+			var rim := smoothstep(1.0, 0.72, maxf(absf(p.x), absf(p.y))) * smoothstep(1.0, 0.8, p.length() / 1.25)
+			var a := clampf((core * 0.55 + throw * 0.55) * rim, 0.0, 1.0)
+			img.set_pixel(x, y, Color(a, a, a, a))
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+
+## A pool decal (street_lamps.gd): emission only, soft at its top, bottom and on steep faces, gone by `far` metres.
+static func pool_decal(tex: Texture2D, far: float) -> Decal:
+	var nd := Decal.new()
+	nd.texture_emission = tex
+	nd.albedo_mix = 0.0
+	nd.upper_fade = 0.25
+	nd.lower_fade = 0.4
+	nd.normal_fade = 0.25
+	nd.distance_fade_enabled = true
+	nd.distance_fade_begin = far - 70.0
+	nd.distance_fade_length = 70.0
+	nd.cull_mask = 1
+	return nd
+
+
+## The haze cone under a lit head: an open cone, apex up at +h/2 (radius 0.12), base down at -h/2 (radius r). UV.y runs
+## 0 at the apex to 1 at the base.
+static func cone(h: float, r: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n := 16
+	for i in n:
+		var a0 := TAU * i / n
+		var a1 := TAU * (i + 1) / n
+		var d0 := Vector3(cos(a0), 0, sin(a0))
+		var d1 := Vector3(cos(a1), 0, sin(a1))
+		var t0 := d0 * 0.12 + Vector3.UP * h * 0.5
+		var t1 := d1 * 0.12 + Vector3.UP * h * 0.5
+		var b0 := d0 * r - Vector3.UP * h * 0.5
+		var b1 := d1 * r - Vector3.UP * h * 0.5
+		for e: Array in [[t0, d0, 0.0], [b0, d0, 1.0], [b1, d1, 1.0], [t0, d0, 0.0], [b1, d1, 1.0], [t1, d1, 0.0]]:
+			st.set_normal(e[1])
+			st.set_uv(Vector2(0.0, e[2]))
+			st.add_vertex(e[0])
+	return st.commit()
+
+
+## A stable 0..1 draw per lamp from its position (the same lamp keeps its colour as the ring is placed again).
+static func lamp_hash(p: Vector3) -> float:
+	var h := hash(Vector2i(roundi(p.x * 2.0), roundi(p.z * 2.0)))
+	return float(h % 1000) / 1000.0
+
+
+## The street glow's frame (street_lamps.gd): `h` metres over a point 3 m behind the camera `cam`, aimed down at the
+## ground some 12 m ahead of it (P2-075 round 2: straight down from over the camera it lit the roof of the player's
+## vehicle and left its back, the side the play camera sees, and the street foreground dark).
+static func glow_frame(cam: Transform3D, h: float) -> Transform3D:
+	var f := -cam.basis.z
+	f.y = 0.0
+	f = f.normalized() if f.length() > 0.1 else Vector3.FORWARD
+	var at := cam.origin - f * 3.0 + Vector3.UP * h
+	var to := cam.origin + f * 12.0 + Vector3.DOWN * 2.5
+	return Transform3D(Basis.looking_at((to - at).normalized(), f), at)

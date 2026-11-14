@@ -121,7 +121,7 @@ static func pillar(m: KitMesh, foot: Vector3, top: float, inw: Vector3, d: Vecto
 ## the lane lines of the tile (tlines: the road at its stations, level across). Where an edge line runs over 0.5 m off
 ## a wall there is a raised walkway (the bake's footpath and kerb, 0.15 m): it gets the same finish on its top and a
 ## black and white striped kerb. Lit by the strips like the walls.
-static func road(m: KitMesh, c: Dictionary, lines: Array) -> void:
+static func road(m: KitMesh, c: Dictionary, lines: Array, mouths := PackedVector2Array()) -> void:
 	var pts := K.points(c.p, 6)
 	var n := pts.size()
 	if n < 2 or lines.is_empty():
@@ -161,7 +161,10 @@ static func road(m: KitMesh, c: Dictionary, lines: Array) -> void:
 		var up := Vector3(0, 0.008, 0)
 		# the asphalt (tunnel_road: UV metres along the run and across from the left kerb line, the alpha the metres
 		# to the nearest kerb line over 4 m), cut across at the kerb lines and near them
-		m.use("main", "tunnel_road_petals" if petals else "tunnel_road")
+		# petals only where the inauguration garlands hang (near the main tunnel's mouths, kit_tunnel.gd)
+		var mid := (L[i] + R[i]) * 0.5
+		var near_mouth := T.mouth_distance(Vector2(mid.x, mid.z), mouths) < T.GARLAND_REACH_M
+		m.use("main", "tunnel_road_petals" if petals and near_mouth else "tunnel_road")
 		var rw0 := Vector2(R[i].x - L[i].x, R[i].z - L[i].z).length()
 		var rw1 := Vector2(R[i + 1].x - L[i + 1].x, R[i + 1].z - L[i + 1].z).length()
 		var q0 := _road_cuts(rw0, WL[i], WR[i])
@@ -193,7 +196,9 @@ static func road(m: KitMesh, c: Dictionary, lines: Array) -> void:
 			K.oquad(m, a0 + top, a1 + top, k1, k0, Vector3.UP, WALKWAY)
 			var e0 := a0 + d0 * w0
 			var e1 := a1 + d1 * w1
+			m.use("main", "tunnel_wall")
 			_kerb(m, k0, k1, e0 + top, e1 + top, e0 + Vector3(0, 0.008, 0), e1 + Vector3(0, 0.008, 0), S[i], S[i + 1], -d0)
+			m.use("main", "tunnel_lit")
 	m.use("main", "matte")
 
 
@@ -224,9 +229,14 @@ static func _kerb(m: KitMesh, k0: Vector3, k1: Vector3, e0: Vector3, e1: Vector3
 		var u1 := clampf(((j + 1) * 0.5 - sa) / maxf(1e-3, sb - sa), 0.0, 1.0)
 		if u1 - u0 < 1e-3:
 			continue
-		var col := T.WHITE if j % 2 == 0 else T.BLACK
-		K.oquad(m, k0.lerp(k1, u0), k0.lerp(k1, u1), e0.lerp(e1, u1), e0.lerp(e1, u0), Vector3.UP, col)
-		K.oquad(m, f0.lerp(f1, u0), f0.lerp(f1, u1), e0.lerp(e1, u1), e0.lerp(e1, u0), -want, col)
+		# worn paint like the kerb bands on the walls (tunnel_wall's kerb band: UV metres along, -1 less the height
+		# over the road; the top as if 0.2 to 0.4 m up; the alpha the neighbouring stripes' paint, P2-074)
+		var col := Color(T.WHITE if j % 2 == 0 else T.BLACK, 0.0 if j % 2 == 0 else 0.5)
+		var s0 := lerpf(sa, sb, u0)
+		var s1 := lerpf(sa, sb, u1)
+		var kh := e0.y - f0.y
+		_oquad_uv(m, k0.lerp(k1, u0), k0.lerp(k1, u1), e0.lerp(e1, u1), e0.lerp(e1, u0), Vector2(s0, -1.4), Vector2(s1, -1.4), Vector2(s1, -1.2), Vector2(s0, -1.2), col, col, col, col, Vector3.UP)
+		_oquad_uv(m, f0.lerp(f1, u0), f0.lerp(f1, u1), e0.lerp(e1, u1), e0.lerp(e1, u0), Vector2(s0, -1.0), Vector2(s1, -1.0), Vector2(s1, -1.0 - kh), Vector2(s0, -1.0 - kh), col, col, col, col, -want)
 
 
 ## The width of a walkway or kerb beside a wall corner p (plan metres to the nearest edge line, the kerb's road side),

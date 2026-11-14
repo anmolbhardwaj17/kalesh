@@ -1,0 +1,25 @@
+{
+  "views": {
+    "cp_street_eye": {
+      "file": "cp_street_eye.png",
+      "at": "2026-11-14T19:22:06.849Z",
+      "query": "debug=1&verify=1&light=night",
+      "error": null
+    },
+    "ito_junction": {
+      "file": "ito_junction.png",
+      "at": "2026-11-14T19:22:21.789Z",
+      "query": "debug=1&verify=1&light=night",
+      "error": null
+    },
+    "gali_foot": {
+      "file": "gali_foot.png",
+      "at": "2026-11-14T19:23:05.322Z",
+      "query": "debug=1&verify=1&light=night",
+      "error": "script harness/verify/scripts/city_look_gali.js: into the gali: stuck at 121.3 of 182 m (1165.91, 219.38, -4161.78)"
+    }
+  },
+  "commit": "558b9f4",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-14T19:23:05.819Z"
+}
