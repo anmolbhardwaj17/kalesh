@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T20:14:19.496Z",
+  "updated": "2026-11-14T20:31:22.661Z",
   "phases": [
     {
       "id": "P0",
@@ -5452,6 +5452,24 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-14T20:14:19.452Z",
+      "model": "opus"
+    },
+    {
+      "id": "P2-080",
+      "phase": "P2",
+      "title": "Curate the centre's road network: remove map noise, propose blocks, coloured review map",
+      "desc": "Decision 2026-11-15 (Option B, three rules). In the map pipeline: (1) a noise filter that drops parking aisles, private driveways inside compounds, duplicate service roads and dead-end stubs that lead nowhere (OSM tags plus geometry tests; listed per area with counts); (2) a protected list that is never touched: named streets, every street in the P2-078 hero lists, mission and chase galis (grep the milestone play scripts and GAME.md), the old city maze; (3) a proposal for the rest from the layout studies: keep, block believably (gate, wall with a board, barricade, too narrow for cars) or walk and scooter only, or remove. Make the coloured review map (green kept, orange blocked or walk-only, red removed) per area and over the whole pilot, plus counts, and post it as a Needs-you notice for Anmol. Apply only rule 1 (noise) in this task; the orange and red proposals wait for his review in a follow-up task. Also a coverage sweep tool: drive and walk every reachable street, a picture every 25 m, flag bare, unfinished or repetitive spots with location.",
+      "accept": [
+        "Coloured review map for every pilot area posted for Anmol; coverage sweep tool runs and writes a flagged list"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T20:31:22.654Z",
       "model": "opus"
     }
   ]
