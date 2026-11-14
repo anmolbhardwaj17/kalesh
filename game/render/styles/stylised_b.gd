@@ -40,6 +40,9 @@ const CLOTH_COLS := [Color("#c2185b"), Color("#f2c230"), Color("#1f6f8b"), Color
 const NEON_COLS := [Color("#ff3fa4"), Color("#36e0ff"), Color("#7dff5a"), Color("#ffd23f"), Color("#ff5a36")]
 const DOG_COLS := [Color("#b98a5a"), Color("#7a5232"), Color("#d8c3a0"), Color("#3a302a")]
 const SODIUM := Color("#ffa04a")
+## Warm white LED (about 3700 K), the stand-in street's pole lamps since P2-075 round 2 (owner: "too yellow"; Delhi's
+## arterials run LED now, sodium is an old city accent).
+const LED_WARM := Color("#ffdcb8")
 
 var off := {}
 static var _tiles: Texture2DArray = null
@@ -174,13 +177,16 @@ func _flat_twin(o: StandardMaterial3D) -> StandardMaterial3D:
 		var c := tw.albedo_color.srgb_to_linear()
 		if c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722 < 0.1:
 			tw.set_meta("day_roughness", tw.roughness)
+			tw.set_meta("day_specular", tw.metallic_specular)
 			_sheen(tw)
 	return tw
 
 
 func _sheen(tw: StandardMaterial3D) -> void:
 	var n := clampf(float(light.night), 0.0, 1.0)
-	tw.roughness = lerpf(float(tw.get_meta("day_roughness")), minf(float(tw.get_meta("day_roughness")), 0.55), n)
+	# 0.3 and a stronger specular at night (round 2: at 0.55 the lamps left only a faint broad sheen; it shows once the lamps reach the reflection point)
+	tw.roughness = lerpf(float(tw.get_meta("day_roughness")), minf(float(tw.get_meta("day_roughness")), 0.3), n)
+	tw.metallic_specular = lerpf(float(tw.get_meta("day_specular", 0.5)), 0.65, n)
 
 
 ## A dark (linear luma under about 0.1), nearly grey colour moved to a warm neutral of the same luma; others unchanged.
@@ -244,6 +250,9 @@ func setup_sun(sun: DirectionalLight3D) -> void:
 		sun.light_angular_distance = 0.0
 		sun.shadow_blur = 1.6
 		sun.directional_shadow_blend_splits = false
+		# the moon (P2-075 round 2): a lit city drowns moon shadows; at full strength they drew a hard diagonal edge
+		# across a wide pale pavement (Chandni Chowk). The shadow fades with the night (day: 1, unchanged).
+		sun.shadow_opacity = lerpf(1.0, 0.25, clampf(float(light.night), 0.0, 1.0))
 	if off.has("nopcss"):
 		sun.light_angular_distance = 0.0
 	if off.has("noblend"):
@@ -1155,7 +1164,7 @@ func _set_haze(m: ShaderMaterial, wear: float) -> void:
 	var n: float = light.night
 	var day_light: float = 0.3 + 0.3 * light.sun_energy * (1.0 - n)
 	var c: Color = light.area_haze_color.srgb_to_linear() * day_light
-	c = c.lerp(SODIUM.srgb_to_linear() * 0.1, n)
+	c = c.lerp(LED_WARM.srgb_to_linear() * 0.1, n)
 	m.set_shader_parameter("haze_color", Vector3(c.r, c.g, c.b))
 	m.set_shader_parameter("density", light.area_haze * wear * 0.32)
 
@@ -1223,12 +1232,12 @@ func _bounce(xf: Transform3D, d: Dictionary) -> void:
 		z += 16.0
 
 
-## Sodium street light: inverse square falloff (attenuation 2) from the 8 to 10 m head, so each lamp throws a warm
+## Street light (warm white LED since P2-075 round 2): inverse square falloff (attenuation 2) from the 8 to 10 m head, so each lamp throws a warm
 ## pool that is bright under the head and fades over 10 to 15 m, tipped 15 degrees out along the arm so the pool lies
 ## on the carriageway (the same light count as before: no extra cost). The dark asphalt needs a strong source.
 func _street_lamp(xf: Transform3D, d := {}) -> void:
 	var s := SpotLight3D.new()
-	s.light_color = SODIUM
+	s.light_color = LED_WARM
 	s.light_energy = 300.0 * light.night
 	s.spot_range = 30.0
 	s.spot_angle = 68.0

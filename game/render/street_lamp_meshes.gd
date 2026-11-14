@@ -123,12 +123,16 @@ static func flicker(t: float, id: int) -> float:
 ## The pool a decal draws (P2-075): a soft falloff, brightest in the middle, white in the emission (the decal's modulate
 ## carries the colour). Stretched to the pool's size by the Decal.
 static func pool_texture(n: int) -> ImageTexture:
+	# x runs along the road (the decal's X), y across it. A hot core under the head and a long, narrow throw along the
+	# carriageway (round 2: a round falloff read as a soft blob at mid distance), nothing at the rim.
 	var img := Image.create(n, n, true, Image.FORMAT_RGBA8)
 	for y in n:
 		for x in n:
 			var p := Vector2((x + 0.5) / n - 0.5, (y + 0.5) / n - 0.5) * 2.0
-			var r := p.length()
-			var a := pow(clampf(1.0 - r, 0.0, 1.0), 1.7) * 0.85 + exp(-r * r * 10.0) * 0.15
+			var core := exp(-(p.x * p.x * 9.0 + p.y * p.y * 4.5))
+			var throw := exp(-(p.x * p.x * 1.6 + p.y * p.y * 7.0))
+			var rim := smoothstep(1.0, 0.72, maxf(absf(p.x), absf(p.y))) * smoothstep(1.0, 0.8, p.length() / 1.25)
+			var a := clampf((core * 0.55 + throw * 0.55) * rim, 0.0, 1.0)
 			img.set_pixel(x, y, Color(a, a, a, a))
 	img.generate_mipmaps()
 	return ImageTexture.create_from_image(img)
@@ -154,3 +158,21 @@ static func cone(h: float, r: float) -> ArrayMesh:
 			st.set_uv(Vector2(0.0, e[2]))
 			st.add_vertex(e[0])
 	return st.commit()
+
+
+## A stable 0..1 draw per lamp from its position (the same lamp keeps its colour as the ring is placed again).
+static func lamp_hash(p: Vector3) -> float:
+	var h := hash(Vector2i(roundi(p.x * 2.0), roundi(p.z * 2.0)))
+	return float(h % 1000) / 1000.0
+
+
+## The street glow's frame (street_lamps.gd): `h` metres over a point 3 m behind the camera `cam`, aimed down at the
+## ground some 12 m ahead of it (P2-075 round 2: straight down from over the camera it lit the roof of the player's
+## vehicle and left its back, the side the play camera sees, and the street foreground dark).
+static func glow_frame(cam: Transform3D, h: float) -> Transform3D:
+	var f := -cam.basis.z
+	f.y = 0.0
+	f = f.normalized() if f.length() > 0.1 else Vector3.FORWARD
+	var at := cam.origin - f * 3.0 + Vector3.UP * h
+	var to := cam.origin + f * 12.0 + Vector3.DOWN * 2.5
+	return Transform3D(Basis.looking_at((to - at).normalized(), f), at)

@@ -423,13 +423,18 @@ const StreetLampMeshes := preload("res://render/street_lamp_meshes.gd")
 const StylisedBScript := preload("res://render/styles/stylised_b.gd")
 
 
-## The shade fill is the preset's neutral warm grey with only a share of the sky's light, in every light: never blue
+## The shade fill is the preset's neutral warm grey with only a share of the sky's light by day (dusk and night: a cool grey); never blue
 ## (FIDELITY_BAR.md row 8); the sky is the stylised B sky shader with a disc by day and clouds in all four lights.
 func test_shade_is_warm_grey_and_the_sky_has_clouds_and_a_sun() -> void:
 	for light in ["dawn", "afternoon", "golden", "dusk", "night"]:
 		var p: Resource = DayCycle.key(light)
 		var c: Color = p.ambient_color
-		t.ok(c.b <= c.r and c.b <= c.g, "%s: the shade colour is not blue (%s)" % [light, c])
+		if light in ["dusk", "night"]:
+			# P2-075 round 2 (owner: "too yellow"): after sunset the shade is a cool blue-grey from the sky against the
+			# warm lamp pools, but a grey, never navy
+			t.ok(c.b >= c.r and c.b - c.r <= 0.1, "%s: the shade is a cool grey (%s)" % [light, c])
+		else:
+			t.ok(c.b <= c.r and c.b <= c.g, "%s: the shade colour is not blue (%s)" % [light, c])
 		t.ok(p.ambient_sky_share <= 0.4, "%s: at most 40%% of the fill from the sky (%.2f)" % [light, p.ambient_sky_share])
 		t.ok(p.shadow_tint.z <= p.shadow_tint.x + 0.005, "%s: the grade does not push shade toward blue" % light)
 		t.ok(p.cloud_cover > 0.0, "%s: a cloud layer" % light)
@@ -468,7 +473,7 @@ func test_street_lamp_colours_by_area() -> void:
 			sodium += 1
 		else:
 			led += 1
-	t.ok(sodium >= 25 and sodium <= 45, "about a third of the old city poles are sodium (%d)" % sodium)
+	t.ok(sodium >= 6 and sodium <= 20, "about 1 in 8 old city poles is sodium, an accent (%d)" % sodium)
 	t.ok(StreetLamps.lamp_colour(true, true, 0.1) == StreetLamps.BULB, "an old city gali bracket is a warm bulb")
 	# LED warm white is far less saturated than sodium (3500 to 4000 K against about 2000 K)
 	var sat := func(c: Color) -> float: return (c.r - c.b) / c.r

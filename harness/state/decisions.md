@@ -608,3 +608,8 @@ Decision: street_lamps.gd puts real SpotLights (no shadows, Forward+ clustered, 
 Why: owner 2026-11-14 on the night ITO shot ("bloom and spread look fake and low quality") and the WD2 and GTA V toolbox from the coordinator; 24 is the cost lever (FIDELITY_BAR lights line 0.8 ms; measured rig cost 0.22 to 0.55 ms, lights alone 0.01 to 0.39 ms, at a machine load of 23 to 36).
 By: builder, P2-075.
 
+
+## 2026-11-15: Night colour balance: cool shade, neutral grade, warmth from sources (P2-075 round 2)
+Decision: the night and dusk presets drop the amber grade: night ambient fill is a cool blue-grey (0.33, 0.35, 0.41), grade saturation 1.0, highlight tint near zero, cool shadow tint, neutral fog and haze; dusk the same, milder. The stand-in street's pole lamps are warm white LED (#ffdcb8), not sodium. In the streamed city the old city poles are LED with about 1 in 8 sodium heads, the sodium and bulb tones are less saturated, and old city lamps run at 0.85. The moon's shadow fades to 0.25 opacity at night. The P2-052 rule "shade is never blue" now holds by day only; after sunset the shade may be a cool grey (blue minus red at most 0.1), checked in test_style.gd.
+Why: owner 2026-11-15 on relight_street_night ("don't you think it's too yellow?") and the verifier's P2-075 FAIL (flat orange pavement with a hard diagonal edge, which was the moon's shadow, not a lamp). Real Delhi night photos (owner gb_road/07, chandni_chowk_main/02) show warm white pools against cool grey shade.
+By: builder, P2-075 round 2.

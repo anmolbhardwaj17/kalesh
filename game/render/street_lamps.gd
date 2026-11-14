@@ -24,11 +24,14 @@ const CONE_SHADER := preload("res://render/shaders/lamp_cone.gdshader")
 ## Colours (sRGB): warm white LED at about 4000 K and 3500 K, high pressure sodium (about 2000 K), a warm bulb.
 const LED_4000 := Color(1.0, 0.84, 0.69)
 const LED_3500 := Color(1.0, 0.79, 0.6)
-const SODIUM := Color(1.0, 0.6, 0.29)
-const BULB := Color(1.0, 0.7, 0.43)
+## (round 2: the old sodium and bulb tones are less saturated; at full strength a light pavement went flat orange)
+const SODIUM := Color(1.0, 0.64, 0.36)
+const BULB := Color(1.0, 0.76, 0.52)
 ## Old Delhi (Shahjahanabad, from Kashmere Gate to Delhi Gate, Chandni Chowk, Jama Masjid, Daryaganj) and Paharganj:
-## [lat min, lat max, lon min, lon max]. Their poles are part sodium, their gali bulbs warm.
+## [lat min, lat max, lon min, lon max]. Their poles are mostly warm white LED with a few sodium heads left, their gali
+## bulbs part warm, and their lamps a little weaker (narrow streets of light plaster wash out fast).
 const OLD_CITY := [[28.6455, 28.668, 77.2155, 77.2455], [28.639, 28.648, 77.205, 77.2175]]
+const OLD_GAIN := 0.85
 const SPACING := 30.0
 const RADIUS := 220.0
 ## The camera moves this far before the lamps round it are placed again.
@@ -53,8 +56,13 @@ const CONE_ELSE := 0.35
 ## The street glow (P2-052 round 2): one wide, soft warm light hung over the camera, the summed spill of the lamps
 ## round the player off the road, the walls and the haze. Its strength follows how many lamps stand within GLOW_NEAR_M.
 const GLOW_H := 14.0
-const GLOW_ENERGY := 3.5
+const GLOW_ENERGY := 2.6
 const GLOW_NEAR_M := 45.0
+## The far pool decal of a pole: long along the road, narrow across it (a street lamp optic throws its light along
+## the carriageway; neighbours 30 m apart overlap into a band with a brighter core under each head).
+const POOL_ALONG := 40.0
+const SHEEN_RANGE := 36.0
+const POOL_ACROSS := 9.0
 const POLE_H := 8.5
 const ARM := 1.8
 ## Wall bracket lamps in galis and car-free streets (WORLD_LOGIC.md: deep galis are lit by their own lamps).
@@ -132,11 +140,12 @@ func _ready() -> void:
 		var s := SpotLight3D.new()
 		# a soft centre-weighted cone; its tilt toward the road stretches the pool along it. (A light cookie,
 		# Light3D.light_projector with a generated ImageTexture, turned the light near black on Metal in 4.7: not used.)
-		s.spot_angle = 58.0
-		s.spot_angle_attenuation = 2.2
+		# wide and long enough to light the road where it reflects toward a low camera 20 to 40 m off (round 2 sheen)
+		s.spot_angle = 74.0
+		s.spot_angle_attenuation = 1.8
 		s.spot_attenuation = 2.0
 		# a soft sheen streak on the asphalt toward the camera (the night road twins are smoother, stylised_b)
-		s.light_specular = 0.8
+		s.light_specular = 1.0
 		s.shadow_enabled = false
 		s.light_volumetric_fog_energy = 0.0
 		s.distance_fade_enabled = true
@@ -145,7 +154,7 @@ func _ready() -> void:
 		_lights.append(s)
 	_street_glow = SpotLight3D.new()
 	_street_glow.name = "StreetGlow"
-	_street_glow.light_color = LED_3500.lerp(SODIUM, 0.3)
+	_street_glow.light_color = LED_4000.lerp(LED_3500, 0.5)
 	_street_glow.spot_range = 34.0
 	_street_glow.spot_angle = 74.0
 	_street_glow.spot_angle_attenuation = 0.6
@@ -213,7 +222,7 @@ func _process(delta: float) -> void:
 	if _street_glow.visible:
 		var gc := get_viewport().get_camera_3d()
 		if gc != null:
-			_street_glow.global_position = gc.global_position + Vector3.UP * GLOW_H
+			_street_glow.global_transform = Meshes.glow_frame(gc.global_transform, GLOW_H)
 	if not _flicker.is_empty() and night >= 0.2:
 		_flick()
 	_pick_t += delta
@@ -368,8 +377,8 @@ func _fill(feet: Array, walls: Array) -> void:
 		hm.set_instance_transform(i, Transform3D(b, head))
 		om.set_instance_transform(i, Transform3D(Basis(), head + Vector3.DOWN * 0.08))
 		# down and a little toward the road: the pool's centre lands about 2.5 m further out than the head; the far
-		# pool 18 m along the road, 10 across
-		_add_head(i, foot, head, (Vector3.DOWN + out * 0.3).normalized(), false, 125.0, 24.0, Vector3(18.0, 10.0, foot.y))
+		# pool runs POOL_ALONG along the road and POOL_ACROSS over it (round 2: 18 by 10 read as a round blob)
+		_add_head(i, foot, head, (Vector3.DOWN + out * 0.3).normalized(), false, 125.0, SHEEN_RANGE, Vector3(POOL_ALONG, POOL_ACROSS, foot.y))
 	for j in walls.size():
 		var foot: Vector3 = walls[j][0]
 		var out: Vector3 = walls[j][1]
@@ -387,10 +396,12 @@ func _fill(feet: Array, walls: Array) -> void:
 ## the odd flickering one: about 1 in 40 dead and 1 in 50 flickering, Meshes.lamp_state).
 func _add_head(i: int, foot: Vector3, head: Vector3, aim: Vector3, wall: bool, e: float, rng: float, pool: Vector3) -> void:
 	var old := _old_at(foot)
-	var col := lamp_colour(old, wall, _hash(foot))
+	var col := lamp_colour(old, wall, Meshes.lamp_hash(foot))
+	if old:
+		e *= OLD_GAIN
 	_count(col)
-	col = col.lerp(Color.WHITE, (_hash(foot + Vector3(7.0, 0.0, 3.0)) - 0.5) * 0.12)
-	var st := Meshes.lamp_state(_hash(foot + Vector3(-5.0, 0.0, 11.0)))
+	col = col.lerp(Color.WHITE, (Meshes.lamp_hash(foot + Vector3(7.0, 0.0, 3.0)) - 0.5) * 0.12)
+	var st := Meshes.lamp_state(Meshes.lamp_hash(foot + Vector3(-5.0, 0.0, 11.0)))
 	if st == Meshes.DEAD:
 		stats.dead += 1
 		e = 0.0
@@ -424,20 +435,15 @@ func _count(c: Color) -> void:
 		stats.led += 1
 
 
-## A stable 0..1 draw per lamp from its position (the same lamp keeps its colour as the ring is placed again).
-static func _hash(p: Vector3) -> float:
-	var h := hash(Vector2i(roundi(p.x * 2.0), roundi(p.z * 2.0)))
-	return float(h % 1000) / 1000.0
-
-
 ## The colour of a lamp (sRGB) by area (P2-075): warm white LED (about 4000 K, some 3500 K) on every pole outside the
-## old city, so on the arterials, CP and Lutyens; in the old city 35% of the poles keep their old sodium heads and the
-## gali brackets are mostly warm bulbs. `h` is the lamp's own 0..1 draw. Pure; tested in game/tests/test_style.gd.
+## old city, so on the arterials, CP and Lutyens; in the old city the poles are warm white LED too, with about 1 in 8
+## still on its old sodium head (an accent, round 2: a third sodium washed the old streets orange), and the gali
+## brackets are part warm bulbs, part LED. `h` is the lamp's own 0..1 draw. Pure; tested in game/tests/test_style.gd.
 static func lamp_colour(old_city: bool, wall: bool, h: float) -> Color:
 	if old_city:
 		if wall:
-			return BULB if h < 0.7 else LED_3500
-		return SODIUM if h < 0.35 else (LED_4000 if h < 0.8 else LED_3500)
+			return BULB if h < 0.4 else (LED_3500 if h < 0.75 else LED_4000)
+		return SODIUM if h < 0.12 else (LED_3500 if h < 0.55 else LED_4000)
 	if wall:
 		return LED_4000 if h < 0.6 else LED_3500
 	return LED_4000 if h < 0.7 else LED_3500
@@ -553,11 +559,12 @@ func _pick() -> void:
 	for k in range(used, _decals.size()):
 		_decals[k].visible = false
 	stats.decals = used
-	# the street glow over the camera, as strong as the lamps near it allow (a third at least: the haze glows anyway)
+	# the street glow over the camera, as strong as the lamps near it allow (half at least: the haze glows anyway, and a
+	# street with its poles out of reach left the foreground black, round 2)
 	_street_glow.visible = bool(ab.glow)
 	if _street_glow.visible:
-		_street_glow.light_energy = GLOW_ENERGY * night * clampf(near / 4.0, 0.35, 1.0)
-		_street_glow.transform = Transform3D(Basis.looking_at(Vector3.DOWN, Vector3.FORWARD), c + Vector3.UP * GLOW_H)
+		_street_glow.light_energy = GLOW_ENERGY * night * clampf(near / 4.0, 0.5, 1.0)
+		_street_glow.global_transform = Meshes.glow_frame(cam.global_transform, GLOW_H)
 	stats.glow = snappedf(_street_glow.light_energy, 0.01) if _street_glow.visible else 0.0
 
 
