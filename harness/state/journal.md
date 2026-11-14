@@ -786,3 +786,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 04:20 [P2-037] edited: desc+
 - 2026-11-15 04:20 [P2-037] edited: accept+
 - 2026-11-15 04:20 mentor message mmwh01b5k handled: Vehicle cards: only for what's missing, and your 20 listed as submitted with rework flagged if any fails. Vegetation: P2-037 is now top priority and covers everything (trees by species, hedges, bushes, lawns, dry grass, weeds, flowers, balcony plants).
+- 2026-11-15 04:53 mentor message mmwh18025 handled: The rooms shift in true 3D perspective as you move past; things moving inside (shopkeepers at the counter, fans, flickering tubes, window silhouettes) are added with street life (P2-055).
