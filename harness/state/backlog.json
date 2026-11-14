@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T22:09:25.318Z",
+  "updated": "2026-11-14T22:15:05.079Z",
   "phases": [
     {
       "id": "P0",
@@ -5713,6 +5713,23 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-14T22:09:25.317Z"
+    },
+    {
+      "id": "P2-090",
+      "phase": "P2",
+      "title": "Replan map and story around the trimmed scope",
+      "desc": "Decision 2026-11-15 'Map scope trimmed'. REPLAN: update GAME.md and milestones.json so every mission set in a dropped place (Shahdara, Noida and Film City, Vasant Kunj, Lotus Temple and Nehru Place, Lajpat, Sarojini, Chhatarpur, Saket, Tughlaqabad) moves to a kept place of the same kind; Act 4's east-of-river setting moves to Laxmi Nagar and the Yamuna floodplain; all 68 missions stay. Rewrite phase P11 (no Noida or Shahdara) and P8 (no Vasant Kunj), remove their tasks, and adjust the far-south block placement and corridors. Combine with P2-089 (stories for every district).",
+      "accept": [
+        "GAME.md, milestones.json and the phase plans have no mission or task in a dropped place; Act 4 setting re-homed; 68 missions kept"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 3,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T22:15:05.079Z"
     }
   ]
 }

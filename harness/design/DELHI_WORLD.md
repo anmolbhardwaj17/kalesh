@@ -472,3 +472,7 @@ Every area, the pilot and every new area from P7 on, is curated in the bake with
 
 ## Landmarks and markets added inside planned districts (owner 2026-11-15)
 Inside the centre block, at real positions and promoted in the landmark registry: Rashtrapati Bhavan and Parliament (hero at the west end of Kartavya Path, part of D03), Purana Qila and the Delhi Zoo (signature, D04 edge), Raj Ghat (signature, D11 bank). Old Delhi grows to include Sadar Bazar, Khari Baoli spice market and Daryaganj (part of D09).
+
+
+## Scope trim (owner 2026-11-15, decisions.md "Map scope trimmed")
+Dropped: D13 Shahdara, D15 Noida and Film City, D19 Vasant Kunj, D27 Lotus Temple with Nehru Place, D28 Lajpat Nagar and Sarojini Nagar, D30 Chhatarpur, Saket and Tughlaqabad. DLC later: D29 North Campus and Majnu ka Tilla (Noida and Lotus Temple may return together as a DLC). Rows above stay for reference; these districts are not built.
