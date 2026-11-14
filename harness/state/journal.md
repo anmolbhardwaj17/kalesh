@@ -742,3 +742,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:21 mentor message mmwgxx46r handled: Will do: every builder now lists the images it needs, and the art-director turns them into Needs-you cards the same day; nothing waits on them.
 - 2026-11-15 03:23 [P2-086] added: Institutions in every area: schools, colleges, hospitals, places of worship, police stations, government offices
 - 2026-11-15 03:23 mentor message mmwgy02hs handled: Good catch: the CP study missed Modern School. New task: every area's schools, colleges, hospitals, places of worship, police stations and offices, with kits per type and the famous ones built from photos; a standing rule for new areas too.
+- 2026-11-15 03:25 [P2-076] moved P2 -> P2, priority 1
+- 2026-11-15 03:25 [P2-084] edited: desc+
+- 2026-11-15 03:25 mentor message mmwgy1xmi handled: Seen: three bugs in one shot (window and wall paint fighting on one plane, grey poster backing cards, paint placed over a window). The z-fighting task P2-076 is now top priority with these fixes, and the view goes on the benchmark board.
