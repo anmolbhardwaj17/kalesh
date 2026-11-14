@@ -781,3 +781,8 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 04:17 [P2-054] edited: desc+
 - 2026-11-15 04:17 [P2-054] moved P2 -> P2, priority 1
 - 2026-11-15 04:17 mentor message mmwgzxrma handled: Got all 20 (the two Royal Enfields were the same file). All CC-BY, so they need credits, which I'll keep. They are copied into the project and cleared from Downloads; P2-054 (now top priority) makes them game-ready and keeps only what reads well and runs light.
+- 2026-11-15 04:20 [P2-037] moved P2 -> P2, priority 1
+- 2026-11-15 04:20 [P2-037] edited: title
+- 2026-11-15 04:20 [P2-037] edited: desc+
+- 2026-11-15 04:20 [P2-037] edited: accept+
+- 2026-11-15 04:20 mentor message mmwh01b5k handled: Vehicle cards: only for what's missing, and your 20 listed as submitted with rework flagged if any fails. Vegetation: P2-037 is now top priority and covers everything (trees by species, hedges, bushes, lawns, dry grass, weeds, flowers, balcony plants).
