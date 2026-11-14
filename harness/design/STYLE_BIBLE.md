@@ -254,3 +254,6 @@ Delhi sound palette, close and warm: auto-rickshaw two-stroke and CNG engine, la
 6. Afternoon heat shimmer costs 1 to 2 ms; keep an eye on it when real content arrives (it is the first thing to cut under load).
 7. Night perf drifts 3 to 5 ms when other GPU work runs: budget checks need a calm machine.
 8. The hero landmarks, area kits and photo reference boards do not exist yet: each is its own task with its sheet before any building.
+
+## Hard rule: every surface is a material (Anmol 2026-11-15)
+Every visible world surface uses a library material with detail, depth and wear; no plain flat-colour surface ships. Enforced by the material_audit check (P2-083), which fails the build. Only exceptions: HUD and menus, the sky, and pure light emitters (lamp lenses, glowing sign faces), which are listed in the check by name.

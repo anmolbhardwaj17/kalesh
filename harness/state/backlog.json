@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T21:13:14.279Z",
+  "updated": "2026-11-14T21:17:04.655Z",
   "phases": [
     {
       "id": "P0",
@@ -5525,7 +5525,7 @@
       "id": "P2-083",
       "phase": "P2",
       "title": "Material library and the no-flat-colour check",
-      "desc": "Decision 2026-11-15 (look quality system, part 1). Build one material library for the stylised B look: each entry has albedo detail, normal or parallax depth, roughness, and wear and dirt layers driven by world-space masks (edges, ground contact, rain streaks), with anti-tiling and fixed texel density; sources are code or the owner's images by A/B (REALITY_MATCH image vs procedural). Move every kit (buildings, shopfronts, doors, walls, roads, kerbs, medians, street furniture, tunnels, landmarks) onto library materials. Add a scene check (): sample the visible surfaces in the benchmark and coverage views and fail any surface that is a flat colour (no detail texture or procedural detail above a threshold) or has no wear layer, listing material, mesh and position. Perf inside budget on the M2 preset.  The check is a verify scenario named material_audit (run with verify.mjs --only material_audit).",
+      "desc": "Decision 2026-11-15 (look quality system, part 1). Build one material library for the stylised B look: each entry has albedo detail, normal or parallax depth, roughness, and wear and dirt layers driven by world-space masks (edges, ground contact, rain streaks), with anti-tiling and fixed texel density; sources are code or the owner's images by A/B (REALITY_MATCH image vs procedural). Move every kit (buildings, shopfronts, doors, walls, roads, kerbs, medians, street furniture, tunnels, landmarks) onto library materials. Add a scene check (): sample the visible surfaces in the benchmark and coverage views and fail any surface that is a flat colour (no detail texture or procedural detail above a threshold) or has no wear layer, listing material, mesh and position. Perf inside budget on the M2 preset.  The check is a verify scenario named material_audit (run with verify.mjs --only material_audit).  Hard rule recorded in STYLE_BIBLE.md: the check fails the build; exceptions only HUD and menus, sky and pure light emitters, listed by name.",
       "accept": [
         "Before and after at the owner's complaint views (doors gali, median ITO, CP colonnade, kerb, tunnel) read better by eye; perf in budget; typecheck, test:godot, quick green"
       ],

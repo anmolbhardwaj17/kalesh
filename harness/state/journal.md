@@ -729,3 +729,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 02:26 [P2-084] edited: desc+
 - 2026-11-15 02:43 [P2-084] edited: desc+
 - 2026-11-15 02:43 mentor message mmwgwk7c0 handled: Not a rule: 40 is just the starting set of camera views. No pile-up: every look task re-shoots its affected views at merge (scripted, free) and its verifier judges those; the full board weekly and at gates only catches drift.
+- 2026-11-15 02:47 [P2-083] edited: desc+
+- 2026-11-15 02:47 mentor message mmwgwp55s handled: Yes, a hard rule now in the style bible: every world surface is a real material; the check fails the build otherwise. Only HUD, sky and light emitters are exempt.
