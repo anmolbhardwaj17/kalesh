@@ -686,3 +686,8 @@ By: orchestrator, from the mentor inbox.
 Decision: upper body layer actions that use one hand (the wave, right-handed) mask out the other arm, which keeps the locomotion pose; applied to all three leads. Two-handed actions (point, phone, text, pistol, carry, shrug) keep both arms.
 Why: Mixamo's wave lifts the free shoulder 24 degrees up and forward, which made a hump on Danny's padded jacket (owner screenshot 2026-11-15); the fix belongs in the mask, not in the skin weights or the clip, and the free arm keeps swinging while walking and waving.
 By: builder P2-081, recorded by the orchestrator.
+
+## 2026-11-15: Machine load limit: 2 builders, one heavy check at a time
+Decision: at most 2 builders plus 1 verifier when needed; heavy checks (verify, shoot, npm test, test:godot) share one lock across all worktrees (harness/bin/heavylock.mjs, re-entrant via KALESH_HEAVY_LOCK); vitest capped at 3 workers; leftover shells killed when an agent ends.
+Why: Anmol 2026-11-15: the machine lagged and nearly hung with 3 builders, a planner and about 8 background shells; tests timed out under load 25 to 40 and had to be re-run.
+By: orchestrator, with the owner's go.

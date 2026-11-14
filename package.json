@@ -8,9 +8,9 @@
     "bake": "node tools/bake/main.ts",
     "landmarks": "node tools/bake/landmarks/build.mjs",
     "build": "node harness/bin/godot.mjs check",
-    "test": "vitest run && npm run test:godot",
+    "test": "node harness/bin/heavylock.mjs -- sh -c \"vitest run && npm run test:godot\"",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tools.json && node harness/bin/godot.mjs parse",
-    "test:godot": "node harness/bin/godot.mjs test",
+    "test:godot": "node harness/bin/heavylock.mjs -- node harness/bin/godot.mjs test",
     "godot:check": "node harness/bin/godot.mjs check",
     "godot:parse": "node harness/bin/godot.mjs parse"
   },
