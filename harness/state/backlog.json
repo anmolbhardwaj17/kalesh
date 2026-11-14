@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T20:44:39.760Z",
+  "updated": "2026-11-14T20:45:33.161Z",
   "phases": [
     {
       "id": "P0",
@@ -5338,7 +5338,9 @@
       "kind": "mentor",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Builder done: owner textures in, fork cap, worn paint, garlands at the main tunnel's mouths only; self score 7.9; tunnel_drive flake once at load 35. Follow-up: lit triangular facet on wide tunnel roads near kerbs (strip light choice per road piece)."
+      ],
       "created": "2026-11-14T18:54:14.743Z",
       "model": "opus",
       "started": "2026-11-14T19:09:12.399Z"
@@ -5493,11 +5495,12 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-14T20:36:46.801Z",
-      "model": "opus"
+      "model": "opus",
+      "started": "2026-11-14T20:45:33.161Z"
     }
   ]
 }

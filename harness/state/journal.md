@@ -717,3 +717,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 02:06 mentor message mmwgv9bko handled: Yes, clear in the shot: his left jacket shoulder humps up. P2-081 (top priority) finds whether it is the skin weights, a pose mismatch or the wave layer, fixes it at the cause and checks every Danny clip.
 - 2026-11-15 02:14 [P2-075] failed attempt 2: Verifier FAIL round 2 (about 6.5): CP sheen and dusk colour now good (relight_street_night 8, white lines read white); but lamp cost 1.2 to 2.6 ms against 0.8 (noisy, no same-session A/B), old city road and pavement still evenly lit tan with no falloff between lamps (ambient or fill too high), ITO pools round hot blobs, night clouds peach.
 - 2026-11-15 02:14 [P2-075] start (attempt 3): Street lights that look real at night
+- 2026-11-15 02:15 [P2-081] start (attempt 1): Danny's jacket shoulder hump
