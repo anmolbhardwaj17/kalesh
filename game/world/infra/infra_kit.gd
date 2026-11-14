@@ -16,6 +16,7 @@ const Road := preload("res://world/infra/kit_road.gd")
 const Rail := preload("res://world/infra/kit_rail.gd")
 const Elevated := preload("res://world/infra/kit_elevated.gd")
 const Tunnel := preload("res://world/infra/kit_tunnel.gd")
+const TunnelNose := preload("res://world/infra/kit_tunnel_nose.gd")
 const TunnelMouth := preload("res://world/infra/kit_tunnel_mouth.gd")
 const TunnelPaint := preload("res://world/infra/kit_tunnel_paint.gd")
 const TunnelLight := preload("res://world/infra/kit_tunnel_light.gd")
@@ -74,9 +75,10 @@ static func build(recs: Dictionary, origin: Vector3) -> Dictionary:
 	var med := TunnelPaint.median_flags(twalls)
 	for wi in twalls.size():
 		Tunnel.wall(tun.base, tun.near, twalls[wi], med[wi])
+	TunnelNose.noses(tun.base, twalls)
 	var tlines: Array = recs.get("tlines", [])
 	for c: Dictionary in recs.get("tceils", []):
-		Tunnel.ceiling(tun.base, tun.near, c, tlines)
+		Tunnel.ceiling(tun.base, tun.near, c, tlines, recs.get("tmouths", PackedVector2Array()))
 	var labels := []
 	for h: Dictionary in recs.get("theads", []):
 		TunnelMouth.head(tun.base, tun.near, h)
@@ -91,7 +93,7 @@ static func build(recs: Dictionary, origin: Vector3) -> Dictionary:
 		var mid := Vector3((float(d.a[0]) + float(d.b[0])) * 0.5, (float(d.a[1]) + float(d.b[1])) * 0.5, (float(d.a[2]) + float(d.b[2])) * 0.5)
 		TunnelMouth.drain(tun.base, d, TunnelLight.under(mid, wsegs, wgrid))
 	for l: Dictionary in recs.get("tlines", []):
-		Tunnel.line(tun.base, l, func(p: Vector3) -> bool: return TunnelLight.under(p, wsegs, wgrid))
+		TunnelMouth.line(tun.base, l, func(p: Vector3) -> bool: return TunnelLight.under(p, wsegs, wgrid))
 	# the light of the two LED strip lines inside every roofed stretch, per vertex (kit_tunnel_light.gd)
 	if not tceils.is_empty():
 		var segs := TunnelLight.strips(tceils, to_local)

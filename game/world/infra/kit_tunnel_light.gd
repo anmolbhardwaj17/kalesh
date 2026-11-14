@@ -13,7 +13,7 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Tunnel := preload("res://world/infra/kit_tunnel.gd")
 
 ## The materials whose vertices carry the strip vectors.
-const KEYS := ["tunnel_lit", "tunnel_road", "tunnel_road_petals", "tunnel_wall", "tunnel_soffit", "mural_wave", "mural_pillar"]
+const KEYS := ["tunnel_lit", "tunnel_road", "tunnel_road_petals", "tunnel_wall", "tunnel_soffit", "tunnel_line", "mural_wave", "mural_pillar"]
 ## Plan cell of the strip segment grid (m) and how far a strip lights.
 const CELL := 8.0
 const REACH_M := 14.0

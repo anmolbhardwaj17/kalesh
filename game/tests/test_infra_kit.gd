@@ -156,3 +156,68 @@ func test_a_tile_of_the_test_block_builds_inside_its_budget() -> void:
 	var ms := Time.get_ticks_msec() - t0
 	t.ok(int(out.triangles) > 1000 and int(out.triangles) < 400000, "the ITO tile builds %d triangles (1,000 to 400,000)" % int(out.triangles))
 	t.less(float(ms), 1500.0, "the ITO tile builds in under 1.5 s on one thread (%d ms)" % ms)
+
+
+## P2-074: two roofed wall runs that start back to back 0.4 m apart (a fork nose, like the one north of the Pragati
+## Maidan tunnel at 1667, -248) get an end cap across the gap from the road to the wall tops, facing the bore they
+## come out of, with hazard bands at its foot; walls that only face each other across a road get none.
+func test_a_fork_nose_is_capped_and_the_slit_to_the_sky_is_closed() -> void:
+	const Tunnel := preload("res://world/infra/kit_tunnel_nose.gd")
+	const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
+	# the left branch's right wall (outward +x) and the right branch's left wall (outward -x), both running north (-z)
+	var a := {"v": "TUN-T1", "r": 1, "s0": 0.0, "p": [0.0, 0.0, 0.0, 5.3, 7.2, 1.0, 0.0, 0.0, 0.0, -20.0, 5.3, 7.2, 1.0, 0.0]}
+	var b := {"v": "TUN-T3", "r": 1, "s0": 0.0, "p": [0.4, 0.0, 0.0, 5.3, 7.2, -1.0, 0.0, 3.0, 0.0, -20.0, 5.3, 7.2, -1.0, 0.0]}
+	var m := KitMesh.new()
+	var made := Tunnel.noses(m, [a, b])
+	t.ok(made == 1, "one nose cap between the two wall ends (%d)" % made)
+	var arr: Dictionary = m.arrays_of("main")
+	var v := PackedVector3Array()
+	var nrm := PackedVector3Array()
+	for key: String in ["tunnel_lit", "tunnel_wall"]:
+		if arr.has(key):
+			v.append_array(arr[key][Mesh.ARRAY_VERTEX])
+			nrm.append_array(arr[key][Mesh.ARRAY_NORMAL])
+	var lo := INF
+	var hi := -INF
+	var facing := 0
+	for i in v.size():
+		if absf(v[i].z) < 0.01:
+			lo = minf(lo, v[i].y)
+			hi = maxf(hi, v[i].y)
+			if nrm[i].z > 0.9:
+				facing += 1
+	t.ok(lo <= 0.0 and hi >= 5.29, "the cap closes the gap from the road (%.2f) to the wall tops (%.2f)" % [lo, hi])
+	t.ok(facing > 0 and facing == v.size(), "the cap faces the bore the walls come out of, +z (%d of %d)" % [facing, v.size()])
+	t.ok(arr.has("tunnel_lit") and arr.has("matte"), "hazard bands at its foot and a lid over the gap")
+	# two walls facing each other across a road (normals toward each other) are no nose
+	var c := {"v": "TUN-T1", "r": 1, "s0": 0.0, "p": [0.0, 0.0, 0.0, 5.3, 7.2, -1.0, 0.0, 0.0, 0.0, -20.0, 5.3, 7.2, -1.0, 0.0]}
+	var d := {"v": "TUN-T1", "r": 1, "s0": 0.0, "p": [1.0, 0.0, 0.0, 5.3, 7.2, 1.0, 0.0, 1.0, 0.0, -20.0, 5.3, 7.2, 1.0, 0.0]}
+	t.ok(Tunnel.noses(KitMesh.new(), [c, d]) == 0, "walls facing each other across a road get no cap")
+
+
+## P2-074: the marigold garlands hang in loops under their channel (every point under it, the loops reaching the sag),
+## and the service tunnels' exit signs are smaller than the road tunnels'.
+func test_garlands_hang_in_loops_and_service_exit_signs_are_small() -> void:
+	const Services := preload("res://world/infra/kit_tunnel_services.gd")
+	const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
+	var m := KitMesh.new()
+	m.use("main", "tunnel_lit")
+	Services.garland(m, Vector3(0, 5, 0), Vector3(8, 5, 0), 5, 0.5, 0.0, 3)
+	var v: PackedVector3Array = m.arrays_of("main")["tunnel_lit"][Mesh.ARRAY_VERTEX]
+	var top := -INF
+	var low := INF
+	for p in v:
+		top = maxf(top, p.y)
+		low = minf(low, p.y)
+	t.ok(top <= 5.0 + Services.GARLAND_R_M + 1e-3, "the garland hangs from its channel, never over it (%.3f)" % top)
+	t.ok(low < 4.55 and low > 4.4, "its loops hang about 0.5 m (lowest %.2f)" % low)
+	var sizes := []
+	for k: float in [1.0, Services.EXIT_SMALL]:
+		var s := KitMesh.new()
+		Services.exit_sign(s, Vector3.ZERO, Vector3(0, 0, 1), Vector3(1, 0, 0), k)
+		var w := 0.0
+		for key: String in s.arrays_of("main"):
+			for p: Vector3 in s.arrays_of("main")[key][Mesh.ARRAY_VERTEX]:
+				w = maxf(w, absf(p.x))
+		sizes.append(w * 2.0)
+	t.ok(sizes[1] < 0.5 and sizes[0] > 0.7, "a service tunnel's exit sign is %.2f m long, a road tunnel's %.2f m" % [sizes[1], sizes[0]])

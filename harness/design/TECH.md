@@ -192,7 +192,7 @@ A JSON save per profile in `user://saves/` with a version number and a migration
 
 ### Assets
 
-Assets are referenced by id. The game reads `public/assets/manifest.json` (`{images, audio, models}`: id to path) and uses a procedural placeholder for any id with no file yet (colour, pattern, simple mesh, a beep). New ids are registered with `harness/bin/assets.mjs`; uploads go through the dashboard and `harness/bin/ingest.mjs`. Kit modules keep fixed ids, so baked placements never change when a stand-in module is replaced. Hero landmarks: up to 8 parts of up to 25,000 triangles, up to 6 materials, 3 LODs per part, one far silhouette under 2,000 triangles (ingest gets a hero rule).
+Assets are referenced by id (delivered images: `game/core/asset_images.gd`, P2-074). The game reads `public/assets/manifest.json` (`{images, audio, models}`: id to path) and uses a procedural placeholder for any id with no file yet (colour, pattern, simple mesh, a beep). New ids are registered with `harness/bin/assets.mjs`; uploads go through the dashboard and `harness/bin/ingest.mjs`. Kit modules keep fixed ids, so baked placements never change when a stand-in module is replaced. Hero landmarks: up to 8 parts of up to 25,000 triangles, up to 6 materials, 3 LODs per part, one far silhouette under 2,000 triangles (ingest gets a hero rule).
 
 ### Audio
 

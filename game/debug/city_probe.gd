@@ -115,6 +115,13 @@ func hook(a: Array) -> Dictionary:
 					"material": top.get("material", ""), "gapM": absf(float(ray.y) - float(top.y)) if ray.hit and drawn else -1.0,
 				})
 			return {"ok": true, "result": res}
+		"tunnel_tex":
+			# the owner's images in the tunnel materials (P2-074): {on: false} shows the procedural surfaces (the A/B)
+			if city.infra == null:
+				return {"ok": false, "error": "city(tunnel_tex): this tile folder has no infra.json"}
+			if o.has("on"):
+				city.infra.set_images(bool(o.on))
+			return {"ok": true, "result": city.infra.image_info()}
 		"watch":
 			if o.has("on"):
 				if bool(o.on):
@@ -127,7 +134,7 @@ func hook(a: Array) -> Dictionary:
 			var out := _w.duplicate(true)
 			out["readMs"] = _ds.read_ms if _ds != null else 0.0
 			return {"ok": true, "result": out}
-	return {"ok": false, "error": "city(cmd, opts): unknown cmd '%s' (pins, landmarks, kit, geo, screen, mirror, surface, watch)" % cmd}
+	return {"ok": false, "error": "city(cmd, opts): unknown cmd '%s' (pins, landmarks, kit, geo, screen, mirror, surface, tunnel_tex, watch)" % cmd}
 
 
 func _surface(city: Node) -> RefCounted:

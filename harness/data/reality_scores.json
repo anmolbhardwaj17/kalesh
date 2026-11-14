@@ -1,0 +1,30 @@
+{
+  "_doc": "REALITY_MATCH.md scores: per object the 0 to 10 lines (shape, size, material, wear, detail, mounting, light, game), the average, pass (average 8 or more and no line under 6), date, task, the sheet and the reference photos. Builders self-score; verifiers rescore.",
+  "objects": [
+    {
+      "id": "tunnel_pragati_interior",
+      "task": "P2-074",
+      "date": "2026-11-15",
+      "by": "builder (self score)",
+      "sheet": "harness/reports/tunnels/compare_inside_owner_camera.jpg",
+      "ab": "harness/reports/tunnels/ab_owner_textures.jpg",
+      "refs": ["harness/design/reference/owner/pragati_maidan_tunnel/02_inside_wave_murals_marigold_ceiling.jpg", "harness/design/reference/owner/pragati_maidan_tunnel/03_inside_painted_pillars_jet_fans.jpg"],
+      "scores": {"shape": 8, "size": 8, "material": 8, "wear": 8, "detail": 8, "mounting": 8, "light": 7, "game": 8},
+      "average": 7.9,
+      "pass": false,
+      "notes": "Owner mural strips, asphalt with decals, ladder trays, cross channels with garlands, nose cap. Light is the weak line: the photo is brighter and whiter far down the tunnel, ours warmer and darker into its haze (the owner asked for the darker look in P2-032 attempt 3). The road is darker asphalt than the photo's pale surface (owner choice, P2-032)."
+    },
+    {
+      "id": "tunnel_pragati_ramp_wall",
+      "task": "P2-074",
+      "date": "2026-11-15",
+      "by": "builder (self score)",
+      "sheet": "harness/reports/tunnels/ab_owner_textures.jpg",
+      "refs": ["harness/design/reference/owner/pragati_maidan_tunnel/01_approach_ramp_mural_walls.jpg"],
+      "scores": {"shape": 8, "size": 8, "material": 9, "wear": 8, "detail": 9, "mounting": 8, "light": 8, "game": 8},
+      "average": 8.25,
+      "pass": true,
+      "notes": "The owner's strip hung from the coping, tiers under it on the portal's 8 m walls."
+    }
+  ]
+}
