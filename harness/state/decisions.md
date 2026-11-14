@@ -645,3 +645,8 @@ Owner notes in the same round (2026-11-15): the marigold garlands are a leftover
 Decision: any builder that hits a surface, decal, sign, interior or prop where an owner image would likely beat the procedural version (REALITY_MATCH image vs procedural) lists the card it needs in its REQUESTS section (id, what, real size, tileable or not, area); the orchestrator spawns the art-director to write the prompts the same day, with `generate` matching the target size. Work never waits: the procedural version ships until the image arrives, then the A/B decides.
 Why: Anmol 2026-11-15: "keep adding textures and all you need in Needs-you whenever you require."
 By: orchestrator, from the mentor inbox.
+
+## 2026-11-15: Recognisable buildings, the GTA way
+Decision: beyond monuments, each area gets its recognisable everyday buildings built to read as themselves at a glance (real silhouette, massing, facade rhythm, colour, materials, rooftop and street-level features), slightly changed and with parody names and no real logos, the way GTA V and VI treat Los Angeles and Miami. They are promoted from marker to signature tier (or hero when the owner names them and they dominate a view). Pilot candidates: Statesman House, Palika Kendra by the Park Hotel, Jeevan Bharti, Hindustan Times House, Gopal Das Bhawan, the Indian Express and Times buildings on Bahadur Shah Zafar Marg, Vikas Minar, Civic Centre, Delhi Police HQ, Shankar Market, Hanuman Mandir CP, Gole Dak Khana, Sacred Heart Cathedral, Modern School, Kamla Market, Bharat Mandapam; the list is finalised per area from photos and the layout studies, and every new area does the same.
+Why: Anmol 2026-11-15 ("some places like that ... at a glimpse ... more memorable").
+By: orchestrator, from the mentor inbox.
