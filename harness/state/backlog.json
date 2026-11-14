@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T22:09:10.097Z",
+  "updated": "2026-11-14T22:09:25.318Z",
   "phases": [
     {
       "id": "P0",
@@ -5696,6 +5696,23 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-14T22:09:10.096Z"
+    },
+    {
+      "id": "P2-089",
+      "phase": "P2",
+      "title": "Give every district a reason to visit: story beats, side stories and activities for the new places",
+      "desc": "Owner 2026-11-15: new places (AIIMS D23, Karol Bagh D24, Sanjay Van D25, Hauz Khas D26, Rashtrapati Bhavan, Purana Qila, the Zoo, Raj Ghat, Sadar Bazar, Khari Baoli, Daryaganj, and the later D27 to D30) need stories so players go there. Planner (REPLAN, content): for each district map (1) where an existing main mission in GAME.md can move or extend there without breaking the acts (for example an ambulance run to AIIMS, a meet in Sanjay Van at night, a chase through Khari Baoli); (2) one side story chain per district for the life that fits it best (auto driver, cop, fixer); (3) systemic reasons: fares, patrol calls and jobs (P6) weighted to send players there, discoveries and collectibles, a district-specific activity (Hauz Khas nightlife, Karol Bagh market haggling, Sanjay Van ghost story). Update GAME.md and the milestones plan, add content-writer and builder tasks in the right phases, keep every district with at least one main beat or a side chain.",
+      "accept": [
+        "Every planned district has at least one main story beat or a side story chain plus systemic reasons to visit, listed in GAME.md; tasks added in the matching phases"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 3,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T22:09:25.317Z"
     }
   ]
 }

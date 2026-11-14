@@ -766,3 +766,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:39 [P7-004] added: Centre additions: Karol Bagh (D24), Rashtrapati Bhavan and Parliament, Purana Qila, the Zoo, Raj Ghat, Sadar Bazar, Khari Baoli, Daryaganj
 - 2026-11-15 03:39 [P8-002] added: Far south additions: Sanjay Van (D25) and Hauz Khas Village with the Deer Park (D26)
 - 2026-11-15 03:39 mentor message mmwgyk4rk handled: Added to the map plan: Karol Bagh, Sanjay Van, Hauz Khas, Rashtrapati Bhavan and Parliament, Purana Qila, the Zoo, Raj Ghat, Sadar Bazar, Khari Baoli and Daryaganj for the release; Lotus Temple, Nehru Place, Lajpat Nagar, Sarojini, North Campus, Majnu ka Tilla, Chhatarpur, Saket and Tughlaqabad for later.
+- 2026-11-15 03:39 [P2-089] added: Give every district a reason to visit: story beats, side stories and activities for the new places
+- 2026-11-15 03:39 mentor message mmwgykgir handled: Yes, a place without a reason to go is wasted. Planner task added: every district gets a main story beat or a side chain, plus fares, calls, jobs and a local activity that pull players there.
