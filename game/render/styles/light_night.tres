@@ -8,6 +8,7 @@
 ; P2-075 round 2 (owner 2026-11-15 "don't you think it's too yellow?"): no amber grade at night. The shade fill is a
 ; cool blue-grey from the sky, the grade is neutral (saturation 1, a hair of warmth in highlights), and the warmth comes
 ; from the sources (sodium accents, bulbs, shop tubes, signs) so warm pools stand against cool shade.
+; P2-075 round 3: the clouds take a cool grey glow from the city (they read peach and amber over warm white LED).
 [resource]
 script = ExtResource("1_light")
 sun_azimuth_deg = 140.0
@@ -52,3 +53,4 @@ cloud_cover = 0.35
 cloud_color = Color(0.3, 0.3, 0.32, 1)
 cloud_shade = Color(0.08, 0.08, 0.09, 1)
 city_glow = 0.35
+city_glow_color = Color(0.5, 0.52, 0.62, 1)

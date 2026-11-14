@@ -1,5 +1,5 @@
-// P2-075 perf: the GPU cost of the street lamp night rig (game/render/street_lamps.gd: up to 24 real SpotLights near the
-// camera, projected pool decals past them, haze halos) in three night views: the ITO junction from 30 m up, the CP
+// P2-075 perf: the GPU cost of the street lamp night rig (game/render/street_lamps.gd: up to 14 real SpotLights near the
+// camera, projected pool decals under and past them, haze halos) in three night views: the ITO junction from 30 m up, the CP
 // inner circle at street eye and a street off Chandni Chowk at street eye. Same ballast method as
 // city_buildings_busiest.js (harness/bin/ballast.mjs): the frame with the rig on minus the frame with it off (stream
 // lamps: lights 0, no decals, no halos; the street glow stays, it is the readability floor), the median of 4
@@ -8,7 +8,8 @@ const S = window.__sim;
 const D = S.D;
 const params = window.__scriptParams || {};
 const BUDGET = params.budgetMs ?? 0.8;
-const FULL = { lights: 24, decals: true, halos: true, glow: true };
+// lights 99: the rig's own cap (set_ab clamps)
+const FULL = { lights: 99, decals: true, halos: true, glow: true };
 const OFF = { lights: 0, decals: false, halos: false, glow: true };
 const NOLIGHTS = { lights: 0, decals: true, halos: true, glow: true };
 const poses = params.poses || [

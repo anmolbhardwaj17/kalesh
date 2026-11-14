@@ -17,6 +17,12 @@ const GLOW_WINDOW_SHADER := preload("res://render/shaders/glow_window.gdshader")
 const HAZE_SHADER := preload("res://render/shaders/haze_b.gdshader")
 const SKY_SHADER := preload("res://render/shaders/sky_b.gdshader")
 const STREET_LAMPS := preload("res://render/street_lamps.gd")
+## The night asphalt (the dark flat twins): roughness and F0 (metallic_specular) at full night.
+const NIGHT_ROUGHNESS := 0.38
+const NIGHT_SPECULAR := 0.62
+## Light flat stand-ins at full night: albedo gain, and how far toward a cool grey (night_flat).
+const NIGHT_FLAT_GAIN := 0.76
+const NIGHT_FLAT_COOL := 0.5
 ## A sky uniform change smaller than this (a colour channel or a number) is not worth a radiance rebuild.
 const SKY_EPS := 0.004
 const Geo := preload("res://scenes/standin/geo.gd")
@@ -121,6 +127,9 @@ func light_environment(env: Environment, sync := true) -> void:
 	env.ambient_light_color = light.ambient_color
 	env.ambient_light_sky_contribution = clampf(light.ambient_sky_share, 0.0, 1.0)
 	env.ambient_light_energy = light.ambient_energy
+	# the street lamps scale the fill down in the old city at night (street_lamps.gd FILL_OLD)
+	if _street_lamps != null and is_instance_valid(_street_lamps):
+		_street_lamps.set_ambient(env, light.ambient_energy)
 	# dawn reads flat through its thick haze: a little more contrast and slightly thinner haze
 	var dawn := _dawn_weight()
 	env.adjustment_contrast = preset.contrast + 0.08 * dawn
@@ -156,6 +165,7 @@ func _sky_b(env: Environment) -> void:
 	_sky_param(sm, "cloud_color", light.cloud_color)
 	_sky_param(sm, "cloud_shade", light.cloud_shade)
 	_sky_param(sm, "city_glow", light.city_glow)
+	_sky_param(sm, "city_glow_color", light.city_glow_color)
 
 
 ## Dark grey stand-ins of the streamed city (the road, joints, parking, bollards) are a neutral, slightly dusty grey
@@ -173,20 +183,53 @@ func _flat_tint(c: Color) -> Color:
 ## (night 0 keeps the day roughness), so the day looks stay byte for byte.
 func _flat_twin(o: StandardMaterial3D) -> StandardMaterial3D:
 	var tw: StandardMaterial3D = super(o)
-	if _lean() and not tw.has_meta("day_roughness"):
+	if _lean() and not tw.has_meta("night_twin"):
+		tw.set_meta("night_twin", true)
 		var c := tw.albedo_color.srgb_to_linear()
 		if c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722 < 0.1:
 			tw.set_meta("day_roughness", tw.roughness)
 			tw.set_meta("day_specular", tw.metallic_specular)
 			_sheen(tw)
+		elif o.resource_path.is_empty():
+			# the streamed city's tile materials (made in code; the scaffold's are scene resources and keep theirs)
+			tw.set_meta("day_albedo", tw.albedo_color)
+			tw.set_meta("day_specular", tw.metallic_specular)
+			_night_albedo(tw)
 	return tw
 
 
 func _sheen(tw: StandardMaterial3D) -> void:
 	var n := clampf(float(light.night), 0.0, 1.0)
-	# 0.3 and a stronger specular at night (round 2: at 0.55 the lamps left only a faint broad sheen; it shows once the lamps reach the reflection point)
-	tw.roughness = lerpf(float(tw.get_meta("day_roughness")), minf(float(tw.get_meta("day_roughness")), 0.3), n)
-	tw.metallic_specular = lerpf(float(tw.get_meta("day_specular", 0.5)), 0.65, n)
+	# smoother at night (round 2: at 0.55 the lamps left only a faint broad sheen; it shows once the lamps reach the
+	# reflection point). Round 3: 0.38, not 0.3: seen from above a lamp's highlight was a small white hot core on the
+	# road; a wider lobe is lower and softer there and the grazing streak keeps most of its length. F0 stays at
+	# metallic_specular 0.62 or more: Godot takes f90 from F0 (f90 = F0 * 16.5, at most 1), so a lower F0 dims the
+	# grazing streak as much as the core (0.42 halved it).
+	tw.roughness = lerpf(float(tw.get_meta("day_roughness")), minf(float(tw.get_meta("day_roughness")), NIGHT_ROUGHNESS), n)
+	tw.metallic_specular = lerpf(float(tw.get_meta("day_specular", 0.5)), NIGHT_SPECULAR, n)
+
+
+## Light flat stand-ins of the city (ground, footways, plots, lawns, plain walls) at night (P2-075 round 3).
+func _night_albedo(tw: StandardMaterial3D) -> void:
+	var n := clampf(float(light.night), 0.0, 1.0)
+	var day: Color = tw.get_meta("day_albedo")
+	tw.albedo_color = day if n <= 0.0 else night_flat(day.srgb_to_linear(), n).linear_to_srgb()
+	# no specular at night: on a matt footway seen at a grazing angle every lamp ahead left a broad veil, which lit the
+	# pavements evenly edge to edge whatever the pools did (F0 0 also gives f90 0 in Godot)
+	tw.metallic_specular = lerpf(float(tw.get_meta("day_specular", 0.5)), 0.0, n)
+
+
+## The night colour of a light flat stand-in (linear in and out; `n` 0 day, 1 full night): darker and pulled half way
+## to a cool grey of its own luma. By day the tan footways and khaki ground are right; at night under warm lamps and
+## the fill they read as one evenly lit tan plane and the lawns olive brown (verifier round 2), where a real street
+## falls to dark cool stone between the pools (owner photos gb_road/07, chandni_chowk_main/02). Dark colours (asphalt,
+## under 0.05) and the brightest (lane markings, over 0.33) keep theirs. Pure; tested in game/tests/test_style.gd.
+static func night_flat(c: Color, n: float) -> Color:
+	var l := c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722
+	var k := smoothstep(0.05, 0.12, l) * (1.0 - smoothstep(0.27, 0.33, l)) * clampf(n, 0.0, 1.0)
+	var o := c.lerp(Color(l * 0.92, l, l * 1.12, c.a), NIGHT_FLAT_COOL * k)
+	var g := lerpf(1.0, NIGHT_FLAT_GAIN, k)
+	return Color(o.r * g, o.g * g, o.b * g, c.a)
 
 
 ## A dark (linear luma under about 0.1), nearly grey colour moved to a warm neutral of the same luma; others unchanged.
@@ -314,6 +357,8 @@ func _add_street_lamps(we: WorldEnvironment) -> void:
 		parent.add_child.call_deferred(lamps)
 	_street_lamps = lamps
 	_street_lamps.set_night(light.night, light.lamp_gain)
+	if we.environment != null:
+		_street_lamps.set_ambient(we.environment, light.ambient_energy)
 
 
 # ---------------------------------------------------------------- materials
@@ -406,6 +451,8 @@ func _relight_materials() -> void:
 	for tw: StandardMaterial3D in _flat.values():
 		if tw.has_meta("day_roughness"):
 			_sheen(tw)
+		elif tw.has_meta("day_albedo"):
+			_night_albedo(tw)
 	win.set_shader_parameter("share", 0.0 if off.has("lights") else light.window_share)
 	var keep: Array = []
 	for e in _night_lights:

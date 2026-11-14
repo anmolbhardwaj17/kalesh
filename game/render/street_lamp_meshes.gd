@@ -138,6 +138,21 @@ static func pool_texture(n: int) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 
+## A pool decal (street_lamps.gd): emission only, soft at its top, bottom and on steep faces, gone by `far` metres.
+static func pool_decal(tex: Texture2D, far: float) -> Decal:
+	var nd := Decal.new()
+	nd.texture_emission = tex
+	nd.albedo_mix = 0.0
+	nd.upper_fade = 0.25
+	nd.lower_fade = 0.4
+	nd.normal_fade = 0.25
+	nd.distance_fade_enabled = true
+	nd.distance_fade_begin = far - 70.0
+	nd.distance_fade_length = 70.0
+	nd.cull_mask = 1
+	return nd
+
+
 ## The haze cone under a lit head: an open cone, apex up at +h/2 (radius 0.12), base down at -h/2 (radius r). UV.y runs
 ## 0 at the apex to 1 at the base.
 static func cone(h: float, r: float) -> ArrayMesh:

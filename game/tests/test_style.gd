@@ -510,3 +510,35 @@ func test_stylised_b_dark_stand_ins_are_neutral_grey() -> void:
 	t.ok(StylisedBScript.neutral_dark(lawn).is_equal_approx(lawn), "a coloured stand-in keeps its colour")
 	var path := Color(0.66, 0.64, 0.6).srgb_to_linear()
 	t.ok(StylisedBScript.neutral_dark(path).is_equal_approx(path), "a light stand-in keeps its colour")
+
+
+## P2-075 round 3: at night the light flat stand-ins of the city (footways, ground, lawns) are darker and cooler, the
+## asphalt and the lane markings keep theirs, and by day nothing moves; the lamp rig's real lights stay few and short.
+func test_night_flat_stand_ins_and_the_lamp_budget() -> void:
+	var luma := func(c: Color) -> float: return c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722
+	var g := Stylised.FLAT_GAIN
+	var walk := Color(0.7, 0.6, 0.52).srgb_to_linear() * g
+	var nw: Color = StylisedBScript.night_flat(walk, 1.0)
+	t.ok(luma.call(nw) < luma.call(walk) * 0.8, "a tan footway is darker at night (%.3f to %.3f)" % [luma.call(walk), luma.call(nw)])
+	t.ok(nw.r / nw.b < walk.r / walk.b * 0.7, "and cooler (red over blue %.2f to %.2f)" % [walk.r / walk.b, nw.r / nw.b])
+	var lawn := Color(0.42, 0.55, 0.32).srgb_to_linear() * 0.58
+	var nl: Color = StylisedBScript.night_flat(lawn, 1.0)
+	t.ok(nl.g > nl.r and nl.g >= nl.b and nl.b / nl.r > lawn.b / lawn.r * 1.3, "a lawn stays green and loses its olive (%s)" % nl)
+	t.ok(StylisedBScript.night_flat(walk, 0.0).is_equal_approx(walk), "by day nothing moves")
+	var road := Color(0.22, 0.22, 0.24).srgb_to_linear()
+	t.ok(StylisedBScript.night_flat(road, 1.0).is_equal_approx(road), "asphalt keeps its albedo")
+	var mark := Color(0.92, 0.92, 0.86).srgb_to_linear() * g
+	t.ok(StylisedBScript.night_flat(mark, 1.0).is_equal_approx(mark), "lane markings stay white")
+	# a twin follows the night on a relight and comes back by day
+	var st := _style("stylised_b", "night")
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.7, 0.6, 0.52)
+	m.set_meta(Stylised.FLAT_META, true)
+	var tw: StandardMaterial3D = st.material_for(m)
+	var day := _style("stylised_b", "afternoon")
+	var td: StandardMaterial3D = day.material_for(m)
+	t.ok(tw.albedo_color.get_luminance() < td.albedo_color.get_luminance() - 0.03, "the night twin is darker than the day twin")
+	# the cost levers (FIDELITY_BAR lights line, city_lamps_cost): few real lights, the long reach only for the sheen
+	t.ok(StreetLamps.MAX_LIGHTS <= 16 and StreetLamps.MAX_SHEEN <= 6, "at most 16 real lights, 6 of them long")
+	t.ok(StreetLamps.POOL_RANGE <= 26.0 and StreetLamps.SHEEN_RANGE <= 36.0, "short pool lights")
+	t.ok(StreetLamps.FILL_OLD < 1.0 and StreetLamps.GLOW_OLD < 1.0, "less fill in the old city")
