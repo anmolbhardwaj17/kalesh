@@ -533,6 +533,96 @@
       "w": 1024,
       "h": 1024,
       "ingestedAt": "2026-11-14T18:50:10.031Z"
+    },
+    "decal_gate_folding_grille": {
+      "path": "assets/decals/decal_gate_folding_grille.webp",
+      "w": 1024,
+      "h": 1024,
+      "ingestedAt": "2026-11-14T20:55:43.733Z"
+    },
+    "tex_door_cp_aluminium_glass": {
+      "path": "assets/textures/tex_door_cp_aluminium_glass.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-14T20:56:37.301Z"
+    },
+    "tex_door_haveli_pair": {
+      "path": "assets/textures/tex_door_haveli_pair.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-14T20:58:55.666Z"
+    },
+    "tex_door_steel_stairwell": {
+      "path": "assets/textures/tex_door_steel_stairwell.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-14T20:59:19.132Z"
+    },
+    "tex_door_wood_plain": {
+      "path": "assets/textures/tex_door_wood_plain.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-14T21:00:51.306Z"
+    },
+    "tex_gate_compound_iron": {
+      "path": "assets/textures/tex_gate_compound_iron.webp",
+      "w": 1536,
+      "h": 1024,
+      "ingestedAt": "2026-11-14T21:01:10.263Z"
+    },
+    "tex_shopfront_cp_glass_frame": {
+      "path": "assets/textures/tex_shopfront_cp_glass_frame.webp",
+      "w": 1536,
+      "h": 1024,
+      "ingestedAt": "2026-11-14T21:31:30.568Z"
+    },
+    "tex_shutter_closed_ribbed": {
+      "path": "assets/textures/tex_shutter_closed_ribbed.webp",
+      "w": 1536,
+      "h": 1024,
+      "ingestedAt": "2026-11-14T21:03:16.038Z"
+    },
+    "tex_shutter_half_open": {
+      "path": "assets/textures/tex_shutter_half_open.webp",
+      "w": 1536,
+      "h": 1024,
+      "ingestedAt": "2026-11-14T21:03:39.779Z"
+    },
+    "tex_step_cement_worn": {
+      "path": "assets/textures/tex_step_cement_worn.webp",
+      "w": 1536,
+      "h": 1024,
+      "ingestedAt": "2026-11-14T21:03:59.167Z"
+    },
+    "tex_step_stone_worn": {
+      "path": "assets/textures/tex_step_stone_worn.webp",
+      "w": 1536,
+      "h": 1024,
+      "ingestedAt": "2026-11-14T21:04:20.702Z"
+    },
+    "tex_wall_brick_mortar_patches": {
+      "path": "assets/textures/tex_wall_brick_mortar_patches.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-14T21:05:57.055Z"
+    },
+    "tex_wall_cp_whitewash_close": {
+      "path": "assets/textures/tex_wall_cp_whitewash_close.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-14T21:06:53.300Z"
+    },
+    "tex_wall_oldcity_close": {
+      "path": "assets/textures/tex_wall_oldcity_close.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-14T21:07:41.710Z"
+    },
+    "tex_wall_cement_patched": {
+      "path": "assets/textures/tex_wall_cement_patched.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-14T21:07:43.640Z"
     }
   },
   "audio": {},
