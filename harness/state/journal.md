@@ -718,3 +718,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 02:14 [P2-075] failed attempt 2: Verifier FAIL round 2 (about 6.5): CP sheen and dusk colour now good (relight_street_night 8, white lines read white); but lamp cost 1.2 to 2.6 ms against 0.8 (noisy, no same-session A/B), old city road and pavement still evenly lit tan with no falloff between lamps (ambient or fill too high), ITO pools round hot blobs, night clouds peach.
 - 2026-11-15 02:14 [P2-075] start (attempt 3): Street lights that look real at night
 - 2026-11-15 02:15 [P2-081] start (attempt 1): Danny's jacket shoulder hump
+- 2026-11-15 02:18 [P2-056] moved P2 -> P2, priority 1
+- 2026-11-15 02:18 mentor message mmwgvorya handled: Your 28 interiors are uploaded and safe; the task that puts them in shops (P2-056) had not started. Now top priority and next on a free builder, matched to each shop's trade.
