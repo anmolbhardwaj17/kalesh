@@ -736,3 +736,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:05 [P2-035] start (attempt 1): Road surfaces to Delhi standard: markings, kerbs, speed breakers, manholes, wear, pavers, roadside drains
 - 2026-11-15 03:09 [P2-038] edited: accept+
 - 2026-11-15 03:09 mentor message mmwgxhld7 handled: Sent to the parking builder now and added to its pass criteria: no clashes, and every car has a real way out, checked automatically; only the odd scrap car may be boxed in.
+- 2026-11-15 03:10 mentor message mmwgxirgd handled: Yes, got it: Middle Circle faces are the blocks' backs, no colonnade. Written into the CP layout study and the CP area pass, and sent to the parking builder working on the Middle Circle.

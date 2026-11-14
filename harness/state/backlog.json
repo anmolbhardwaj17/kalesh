@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T21:39:11.942Z",
+  "updated": "2026-11-14T21:40:06.463Z",
   "phases": [
     {
       "id": "P0",
@@ -2784,7 +2784,8 @@
       "notes": [
         "Anmol 2026-11-13: write this area's blueprint (harness/data/blueprints/) from photos; the area must read in its own style (for CP: the uniform two storey white colonnade ring, towers behind the outer circle), not as raw OSM shapes. Acceptance: side by side of a reference photo and the same view in game.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
-        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch."
+        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch.",
+        "Owner 2026-11-15: no colonnade on the Middle Circle faces. Pillared corridors only on the Inner Circle face of the inner blocks and the Outer Circle face of the outer blocks; Middle Circle faces are the backs (plain rear walls, service doors, back stairs, small back shops and eateries, kitchen ducts, AC units, pipes, wiring, parking). See cp_outer_circle_layout.md."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
