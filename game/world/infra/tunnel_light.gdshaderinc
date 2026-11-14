@@ -91,7 +91,10 @@ void t_strip(vec4 s, vec3 d, vec3 n, vec3 r, float gloss, inout float e, inout f
 	}
 	float dist = max(length(s.xyz), 0.05);
 	vec3 l = s.xyz / dist;
-	float emit = sqrt(max(l.y, 0.0));
+	// a strip fades out before the reach the kit picks strips in (kit_tunnel_light.gd REACH_M 14 m): a primitive
+	// that sees one strip fewer than its neighbour then matches it (P2-074: a lit facet on wide roads)
+	float fade = smoothstep(13.5, 9.5, dist);
+	float emit = sqrt(max(l.y, 0.0)) * fade;
 	e += max(dot(n, l), 0.0) * emit / max(dist, 0.3);
 	halo += exp(-dist / 0.45);
 	// the point of the line nearest the mirror direction (the line runs on: a long streak)
@@ -101,7 +104,7 @@ void t_strip(vec4 s, vec3 d, vec3 n, vec3 r, float gloss, inout float e, inout f
 	float ml = max(length(m), 0.05);
 	m /= ml;
 	float up = smoothstep(0.02, 0.2, m.y) * step(0.0, dot(n, m));
-	spec += pow(max(dot(r, m), 0.0), gloss) * up / (1.0 + 0.02 * ml);
+	spec += pow(max(dot(r, m), 0.0), gloss) * up * fade / (1.0 + 0.02 * ml);
 }
 
 // albedo (linear) lit by the strips at the pixel: n the (bent) world normal, v the unit vector to the camera, s0 and

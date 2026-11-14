@@ -6,6 +6,7 @@ extends RefCounted
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const K := preload("res://world/infra/infra_kit.gd")
 const T := preload("res://world/infra/kit_tunnel.gd")
+const Paint := preload("res://world/infra/kit_tunnel_paint.gd")
 
 
 ## A headwall (theads): the face across the mouth from the ceiling up, a protruding lip, the name band, lights at the
@@ -91,4 +92,68 @@ static func drain(base: KitMesh, d: Dictionary, roofed := false) -> void:
 	for i in k:
 		var p := a.lerp(b, (i + 0.5) / k) + Vector3(0, 0.004, 0)
 		K.oquad(base, p - t * 0.9 - across * 0.03, p + t * 0.9 - across * 0.03, p + t * 0.9 + across * 0.03, p - t * 0.9 + across * 0.03, Vector3.UP, T.GALV)
+	base.use("main", "matte")
+
+
+## A lane line along a lowered stretch (tlines; m 1 dashed 3 m on, 4.5 m off; 2 centre and 3 edge solid), 12 cm wide,
+## 2 cm over the road. The game has no road shader for the lane UV's codes yet, so the tunnels carry their own paint.
+## `under` (a point -> bool) says where a roof is over the line: there it is lit by the tunnel's strips like the road
+## (over the tunnel's road finish, 8 mm), on an open ramp it is road paint under the sky.
+static func line(base: KitMesh, l: Dictionary, under := Callable()) -> void:
+	var pts := K.points(l.p, 3)
+	var n := pts.size()
+	if n < 2:
+		return
+	var dashed := int(l.get("m", 3)) == 1
+	var s := float(l.get("s0", 0.0))
+	for i in n - 1:
+		var a := Vector3(float(pts[i][0]), float(pts[i][1]) + 0.02, float(pts[i][2]))
+		var b := Vector3(float(pts[i + 1][0]), float(pts[i + 1][1]) + 0.02, float(pts[i + 1][2]))
+		var roofed: bool = under.is_valid() and under.call((a + b) * 0.5)
+		base.use("main", "tunnel_line" if roofed else "paint")
+		var d := Vector3(b.x - a.x, 0, b.z - a.z)
+		var len := d.length()
+		if len < 1e-3:
+			continue
+		var u := Vector3(-d.z, 0, d.x) / len * 0.06
+		if roofed:
+			# worn paint (P2-074, tunnel_lit.gdshader surface 5): a quad a little wider than the line, the shader cuts
+			# its ragged edges and dash ends, fades, chips and dirties it (UV metres along, metres across; the alpha
+			# 1 for a solid line, 0.5 for a dash with UV.x from the dash's start)
+			var w := u * (T.LINE_QUAD_M / 0.06)
+			if not dashed:
+				Paint._oquad_uv(base, a - w, b - w, b + w, a + w, Vector2(s, -T.LINE_QUAD_M), Vector2(s + len, -T.LINE_QUAD_M), Vector2(s + len, T.LINE_QUAD_M), Vector2(s, T.LINE_QUAD_M), Color(T.WHITE, 1.0), Color(T.WHITE, 1.0), Color(T.WHITE, 1.0), Color(T.WHITE, 1.0), Vector3.UP)
+			else:
+				var j0 := floori(s / 7.5)
+				var j1 := floori((s + len) / 7.5)
+				for k in range(j0, j1 + 1):
+					var d0 := k * 7.5 - 0.06
+					var d1 := k * 7.5 + 3.06
+					var u0 := clampf((d0 - s) / len, 0.0, 1.0)
+					var u1 := clampf((d1 - s) / len, 0.0, 1.0)
+					if u1 - u0 < 1e-3:
+						continue
+					var p := a.lerp(b, u0)
+					var q := a.lerp(b, u1)
+					var x0 := s + u0 * len - k * 7.5
+					var x1 := s + u1 * len - k * 7.5
+					var cd := Color(T.WHITE, 0.5)
+					Paint._oquad_uv(base, p - w, q - w, q + w, p + w, Vector2(x0, -T.LINE_QUAD_M), Vector2(x1, -T.LINE_QUAD_M), Vector2(x1, T.LINE_QUAD_M), Vector2(x0, T.LINE_QUAD_M), cd, cd, cd, cd, Vector3.UP)
+			s += len
+			continue
+		if not dashed:
+			K.oquad(base, a - u, b - u, b + u, a + u, Vector3.UP, T.WHITE)
+		else:
+			# dashes by the run's metres: 3 m on in every 7.5 m
+			var k0 := floori(s / 7.5)
+			var k1 := floori((s + len) / 7.5)
+			for k in range(k0, k1 + 1):
+				var u0 := clampf((k * 7.5 - s) / len, 0.0, 1.0)
+				var u1 := clampf((k * 7.5 + 3.0 - s) / len, 0.0, 1.0)
+				if u1 - u0 < 1e-3:
+					continue
+				var p := a.lerp(b, u0)
+				var q := a.lerp(b, u1)
+				K.oquad(base, p - u, q - u, q + u, p + u, Vector3.UP, T.WHITE)
+		s += len
 	base.use("main", "matte")
