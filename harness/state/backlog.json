@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T21:40:06.463Z",
+  "updated": "2026-11-14T21:40:52.963Z",
   "phases": [
     {
       "id": "P0",
@@ -4160,7 +4160,8 @@
         "Parked vehicles and stands placed without blocking lanes (bake check)",
         "Two construction sites or roadworks in the pilot",
         "Wide shots per area read by the verifier; perf inside budget; typecheck, npm test and verify --quick green",
-        "Parked vehicles never overlap buildings, walls, poles, kerbs, trees or each other, and each has a clear exit path to a drivable lane (automatic check); only rare scrap cars may be boxed in"
+        "Parked vehicles never overlap buildings, walls, poles, kerbs, trees or each other, and each has a clear exit path to a drivable lane (automatic check); only rare scrap cars may be boxed in",
+        "Boundaries read as designed: one continuous run per frontage merged across same-kind plots; no wall piece under 4 m unless it ends at a gate pier; every gate leads to a path; nothing blocks a footpath, entrance, parking exit or lane (automatic check)"
       ],
       "deps": [],
       "agent": "builder",

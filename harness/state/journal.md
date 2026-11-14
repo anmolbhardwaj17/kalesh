@@ -737,3 +737,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:09 [P2-038] edited: accept+
 - 2026-11-15 03:09 mentor message mmwgxhld7 handled: Sent to the parking builder now and added to its pass criteria: no clashes, and every car has a real way out, checked automatically; only the odd scrap car may be boxed in.
 - 2026-11-15 03:10 mentor message mmwgxirgd handled: Yes, got it: Middle Circle faces are the blocks' backs, no colonnade. Written into the CP layout study and the CP area pass, and sent to the parking builder working on the Middle Circle.
+- 2026-11-15 03:10 [P2-038] edited: accept+
+- 2026-11-15 03:10 mentor message mmwgxjrao handled: Sent to the builder and added to its pass criteria: continuous merged boundary runs, breaks only for real gates and entrances, no short fragments, nothing blocked, one style per street; checked automatically.
