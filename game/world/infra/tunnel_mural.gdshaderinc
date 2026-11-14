@@ -18,6 +18,15 @@
 //           0 to 1.1 on the front; a side face has UV.x from 3)
 uniform int kind = 0;
 uniform float roughness_base = 0.75;
+// The owner's mural strips (P2-074, public/assets by id, set by game/world/systems/infra.gd once loaded; use_* 0 keeps
+// the procedural art: the A/B and the placeholder). All are seamless left to right; the inside ones show 8 m x 2 m,
+// the ramp one 8 m x 4 m. Read as stored (sRGB), like the colours here.
+uniform sampler2D tex_wave : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_madhubani : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_warli : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_ramp : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float use_murals = 0.0;
+uniform float use_ramp = 0.0;
 
 const vec3 YELLOW = vec3(0.925, 0.776, 0.165);
 const vec3 OCHRE = vec3(0.827, 0.604, 0.09);
@@ -40,6 +49,10 @@ const vec3 TEAL = vec3(0.16, 0.5, 0.52);
 const vec3 TRUNK = vec3(0.42, 0.29, 0.18);
 const vec3 BROWN = vec3(0.45, 0.25, 0.16);
 const vec3 CONCRETE = vec3(0.66, 0.65, 0.62);
+// the owner's ramp strip's own field, disc and band colours (sampled from tex_pragati_ramp_wall)
+const vec3 R_CREAM = vec3(0.93, 0.88, 0.76);
+const vec3 R_DISC = vec3(0.72, 0.73, 0.72);
+const vec3 R_GREEN = vec3(0.15, 0.35, 0.22);
 
 float fill(float d) {
 	// 1 inside (d < 0), anti-aliased over a little more than a pixel (a brushed edge, never a vector edge)
@@ -364,6 +377,96 @@ vec3 tree(vec3 col, vec2 p, vec2 tp, float k) {
 	return col;
 }
 
+// a strip image along the wall, s metres along, v 0 at its top to 1 at its foot; every other 8 m tile mirrored, so the
+// same birds never march past in step (a mirrored seam always meets itself)
+vec3 strip(sampler2D t, float s, float v, vec2 dsx, vec2 dsy) {
+	float u = s / 8.0;
+	float k = floor(u);
+	float f = fract(u);
+	bool flip = mod(k, 2.0) > 0.5;
+	vec2 g = vec2(flip ? 1.0 - f : f, clamp(v, 0.004, 0.996));
+	vec2 gx = vec2(flip ? -dsx.x : dsx.x, dsx.y);
+	vec2 gy = vec2(flip ? -dsy.x : dsy.x, dsy.y);
+	return textureGrad(t, g, gx, gy).rgb;
+}
+
+// the inside wall with the owner's strips (kind 0, use_murals): the base coat (yellow or green by the wall's side) from
+// the dado to the curve and a 2 m painted strip across its middle, bending gently along the wall, between a border
+// and a dotted line; the strip changes every 48 m (mostly the wave with birds, now and then the Madhubani fish or the
+// Warli scenes), with a painted upright band at each change
+vec3 inside_img(vec2 uv0, float left, float scheme) {
+	float s = uv0.x;
+	float y = uv0.y;
+	float top = y + left - 0.62;
+	float F = max(top - 1.0, 2.4);
+	bool green = scheme > 0.5;
+	vec3 base = green ? M_GREEN : M_YELLOW;
+	vec3 border = green ? M_YELLOW : M_OCHRE;
+	vec3 col = base * (0.95 + 0.1 * vnoise(vec2(s * 0.35, y * 0.8)));
+	col = brushed(col, uv0, floor(s / 1.2), true);
+	// the strip: 2 m tall, its middle a little under the field's middle (clear of the trays and pipes along the wall
+	// top, the yellow field over it as in owner photo 02), a slow bend of 0.25 m over 24 m
+	float bend = 0.25 * sin(s * 0.2618 + scheme * 2.0);
+	float b0 = F * 0.42 + bend;
+	float v = 1.0 - (y - b0) / 2.0;
+	float stretch = floor(s / 48.0);
+	float pick = hash(stretch * 3.7 + scheme * 11.0);
+	vec2 dsx = vec2(dFdx(s) / 8.0, -dFdx(y) / 2.0);
+	vec2 dsy = vec2(dFdy(s) / 8.0, -dFdy(y) / 2.0);
+	vec3 art;
+	if (pick < 0.68) {
+		art = strip(tex_wave, s, v, dsx, dsy);
+	} else if (pick < 0.86) {
+		art = strip(tex_madhubani, s, v, dsx, dsy);
+	} else {
+		art = strip(tex_warli, s, v, dsx, dsy);
+	}
+	// its painted edges wobble a little, as a brush leaves them
+	float wob = (vnoise(vec2(s * 3.1, 7.0)) - 0.5) * 0.03;
+	float inb = fill(abs(v - 0.5) - 0.5 + wob);
+	col = mix(col, art, inb);
+	// a border band and a line of dots over and under the strip
+	float db = abs(y - (b0 + 1.0)) - 1.0;
+	col = mix(col, border, fill(abs(db - 0.05) - 0.045 + wob));
+	float kd = floor(s / 0.3);
+	float sd = (kd + 0.5) * 0.3;
+	float yd = (y > b0 + 1.0 ? b0 + 2.21 : b0 - 0.21) + 0.25 * sin(sd * 0.2618 + scheme * 2.0) - bend;
+	col = mix(col, mod(kd, 3.0) < 1.0 ? M_RED : M_WHITE, fill(length(vec2(s - sd, y - yd)) - 0.045 - 0.01 * hash(kd)));
+	// an upright band where the strip changes, its colour the border's with white dots
+	float dj = abs(s - floor(s / 48.0 + 0.5) * 48.0);
+	float jb = fill(dj - 0.22) * fill(abs(y - (b0 + 1.0)) - 1.15);
+	col = mix(col, border * 0.9, jb);
+	col = mix(col, M_WHITE, jb * fill(length(vec2(dj, fract(y / 0.3) * 0.3 - 0.15)) - 0.05));
+	// a line under the curve and one over the dado close the field
+	col = mix(col, border, dab(top - 0.13 - y, uv0));
+	col = mix(col, M_WHITE, fill(abs(y - (top - 0.16)) - 0.012));
+	col = mix(col, border, dab(y - 1.1, uv0));
+	return concrete(col, uv0, left);
+}
+
+// the ramp walls with the owner's strip (kind 1, use_ramp): 8 m x 4 m hung from the coping (the saffron band always
+// under it, as on the real ramps where the rising road cuts the scene off at the foot). A wall taller than the strip
+// (near the portals) goes on under its green band in tiers of the strip's scene without the saffron band (3.2 m each,
+// 4 m along, a green band between), a green band at the foot over the kit's green base
+vec3 ramp_img(vec2 uv0, float left) {
+	float v = left / 4.0;
+	float s = uv0.x;
+	vec2 dsx = vec2(dFdx(uv0.x) / 8.0, dFdx(left) / 4.0);
+	vec2 dsy = vec2(dFdy(uv0.x) / 8.0, dFdy(left) / 4.0);
+	vec3 col;
+	if (v < 0.935) {
+		col = strip(tex_ramp, s, v, dsx, dsy);
+	} else {
+		float t = (v - 0.935) * 4.0;
+		float tier = floor(t / 3.2);
+		float local = t - tier * 3.2;
+		col = strip(tex_ramp, s + 4.0 * (tier + 1.0), 0.1 + max(local - 0.12, 0.0) / 4.0, dsx, dsy);
+		col = mix(col, R_GREEN, fill(local - 0.12 + 0.02 * vnoise(uv0 * 6.0)));
+	}
+	col = mix(col, R_GREEN * 0.9, fill(uv0.y - 0.95 + 0.02 * vnoise(uv0 * 6.0)) * step(0.935, v));
+	return concrete(col, uv0, left);
+}
+
 vec3 ramp(vec2 uv0, float left) {
 	vec2 uv = hand(uv0);
 	float s = uv.x;
@@ -485,9 +588,9 @@ void fragment() {
 	vec3 c;
 	float left = COLOR.r * 16.0;
 	if (kind == 0) {
-		c = inside(UV, left, COLOR.g);
+		c = use_murals > 0.5 ? inside_img(UV, left, COLOR.g) : inside(UV, left, COLOR.g);
 	} else if (kind == 1) {
-		c = ramp(UV, left);
+		c = use_ramp > 0.5 ? ramp_img(UV, left) : ramp(UV, left);
 	} else {
 		c = pillar(UV, COLOR.rgb);
 	}

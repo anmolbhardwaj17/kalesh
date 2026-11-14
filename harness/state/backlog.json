@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T21:17:04.655Z",
+  "updated": "2026-11-14T21:35:08.157Z",
   "phases": [
     {
       "id": "P0",
@@ -5337,14 +5337,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Builder done: owner textures in, fork cap, worn paint, garlands at the main tunnel's mouths only; self score 7.9; tunnel_drive flake once at load 35. Follow-up: lit triangular facet on wide tunnel roads near kerbs (strip light choice per road piece)."
       ],
       "created": "2026-11-14T18:54:14.743Z",
       "model": "opus",
-      "started": "2026-11-14T19:09:12.399Z"
+      "started": "2026-11-14T19:09:12.399Z",
+      "done": "2026-11-14T21:35:07.937Z",
+      "summary": "Owner textures in the tunnels (murals, ramp mural, asphalt detail, decals by rule, concrete marks) after A/B at 2, 15 and 60 m; fork slit capped; ladder trays, more strip bloom, small service exit signs; inauguration garlands only near the main tunnel's mouths; worn kerb stripes and lane lines with edge dust. Verifier PASS 8.1 (no line under 7.5); pragati_60 p95 5.3 ms; tunnel_drive flaked once at high load, then passed.",
+      "commit": "f2ce046"
     },
     {
       "id": "P2-075",
@@ -5556,6 +5559,23 @@
       "notes": [],
       "created": "2026-11-14T20:54:43.136Z",
       "model": "opus"
+    },
+    {
+      "id": "P2-085",
+      "phase": "P2",
+      "title": "Tunnel polish: decal edges, mural repeat, kerb chips, lit facet",
+      "desc": "From the P2-074 verifier and builder: feather rectangular decal patch edges on tunnel asphalt at 2 m; break the repeating tree motif across the ramp mural; vary kerb paint chip sizes; remove the lit triangular facet on wide tunnel roads near kerbs (strip light choice per road piece). Watch: tunnel_drive flaked once at load 190 (route tun-t3_67_1948, wheel 0.088 m off the surface near 83.6, -1981); if it fails at the gate, a P1 bug.",
+      "accept": [
+        "Close shots clean; tunnel_drive green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "polish",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-14T21:35:08.156Z"
     }
   ]
 }

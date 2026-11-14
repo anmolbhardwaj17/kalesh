@@ -23,9 +23,18 @@ const EXIT_WHITE := Color("#f2f5ee")
 const SOS_ORANGE := Color("#e2761b")
 const SOS_BLUE := Color("#1f4f9e")
 const SIGNAL_GREEN := Color("#3ee06a")
+## Marigold garland flowers (P2-074), left from the inauguration: faded orange, some dried brown heads.
+const GARLAND := [Color("#d98a2c"), Color("#cf7f2a"), Color("#d98a2c"), Color("#b8702e"), Color("#e09a3a"), Color("#a8642c"), Color("#d6a043")]
+const GARLAND_PIECE_M := 0.2
+const GARLAND_R_M := 0.035
 
 const HANGER_EVERY_M := 3.6
+const LADDER_RUNG_M := 0.6
 const EXIT_EVERY_M := 60.0
+## The exit signs of the 4 m service tunnels (TUN-T3, owner P2-074: the road tunnel's 0.78 m sign filled their walls):
+## a 0.43 by 0.19 m box like the small LED exit signs of basements, hung lower (EXIT_SMALL_AT_M over the road).
+const EXIT_SMALL := 0.55
+const EXIT_SMALL_AT_M := 2.3
 const SOS_EVERY_M := 120.0
 const SIGNAL_EVERY_M := 180.0
 const FLANGE_EVERY_M := 3.0
@@ -49,6 +58,24 @@ static func pipe(m: KitMesh, pts: Array[Vector3], us: Array[Vector3], r: float, 
 static func tray(m: KitMesh, pts: Array[Vector3], us: Array[Vector3], w: float, h: float, col: Color) -> void:
 	var hw := w * 0.5
 	K.sweep(m, _frames(pts, us), PackedVector2Array([Vector2(-hw, h), Vector2(-hw, 0), Vector2(hw, 0), Vector2(hw, h)]), Vector2(0, h * 3.0), col)
+
+
+## A ladder cable tray through the points (its bottom at them): two side rails h tall with a lip, w apart, and a rung
+## across every LADDER_RUNG_M of the run's metres S (from the road the cables show between the rungs).
+static func ladder(m: KitMesh, pts: Array[Vector3], us: Array[Vector3], S: PackedFloat32Array, w: float, h: float, col: Color) -> void:
+	var hw := w * 0.5
+	var fr := _frames(pts, us)
+	K.sweep(m, fr, PackedVector2Array([Vector2(-hw + 0.03, h), Vector2(-hw, h), Vector2(-hw, 0.0), Vector2(-hw + 0.035, 0.0)]), Vector2(0, h * 0.5), col)
+	K.sweep(m, fr, PackedVector2Array([Vector2(hw - 0.03, h), Vector2(hw, h), Vector2(hw, 0.0), Vector2(hw - 0.035, 0.0)]), Vector2(0, h * 0.5), col)
+	# a rung: its underside and its two long faces (only ever seen from under the tray)
+	along(pts, us, S, LADDER_RUNG_M, 0.2, func(p: Vector3, u: Vector3, d: Vector3, _s: float) -> void:
+		var a := p - u * hw
+		var b := p + u * hw
+		var e := d * 0.018
+		var up := Vector3(0, 0.02, 0)
+		K.oquad(m, a - e, b - e, b + e, a + e, Vector3.DOWN, col)
+		K.oquad(m, a - e, b - e, b - e + up, a - e + up, -d, col)
+		K.oquad(m, a + e, b + e, b + e + up, a + e + up, d, col))
 
 
 ## A closed rectangular duct through the points (its top at the points, h down), with its two end faces.
@@ -163,24 +190,26 @@ static func ceiling_tray(m: KitMesh, L: Array[Vector3], R: Array[Vector3], S: Pa
 	var c1: Array[Vector3] = []
 	for i in n:
 		tr.append(P[i] - Vector3(0, 0.26, 0))
-		c0.append(P[i] + U[i] * 0.33 - Vector3(0, 0.03, 0))
-		c1.append(P[i] + U[i] * 0.41 - Vector3(0, 0.03, 0))
-	tray(m, tr, U, 0.3, 0.07, TRAY)
+		c0.append(P[i] + U[i] * 0.4 - Vector3(0, 0.03, 0))
+		c1.append(P[i] + U[i] * 0.48 - Vector3(0, 0.03, 0))
+	# a ladder tray 0.45 m wide (owner photo 02): two side rails and a rung every LADDER_RUNG_M, the cables seen
+	# through it from the road
+	ladder(m, tr, U, S, 0.45, 0.08, TRAY)
 	# the cables in it show over its rim from the road
 	var cb: Array[Vector3] = []
 	for i in n:
 		cb.append(P[i] - Vector3(0, 0.2, 0))
-	K.sweep(m, _frames(cb, U), PackedVector2Array([Vector2(-0.11, 0.0), Vector2(-0.05, 0.05), Vector2(0.06, 0.04), Vector2(0.11, 0.0)]), Vector2(0, -1.0), CAM_DARK)
+	K.sweep(m, _frames(cb, U), PackedVector2Array([Vector2(0.17, -0.055), Vector2(-0.17, -0.055), Vector2(-0.16, -0.01), Vector2(-0.05, 0.04), Vector2(0.06, 0.03), Vector2(0.16, -0.01)]), Vector2(0, -0.02), CAM_DARK, true)
 	if conduits:
 		pipe(m, c0, U, 0.022, CONDUIT, 3)
 		pipe(m, c1, U, 0.022, GALV, 3)
 	along(P, U, S, HANGER_EVERY_M, 0.6, func(p: Vector3, u: Vector3, d: Vector3, _s: float) -> void:
 		var d2 := Vector2(d.x, d.z)
 		for sg in [-1.0, 1.0]:
-			K.post(m, p + u * (0.17 * sg) - Vector3(0, 0.29, 0), Vector3(0.016, 0.29, 0.016), d2, GALV)
-		K.post(m, p - Vector3(0, 0.295, 0), Vector3(0.04, 0.03, 0.4), Vector2(u.x, u.z), GALV_DARK)
+			K.post(m, p + u * (0.25 * sg) - Vector3(0, 0.29, 0), Vector3(0.016, 0.29, 0.016), d2, GALV)
+		K.post(m, p - Vector3(0, 0.295, 0), Vector3(0.04, 0.03, 0.56), Vector2(u.x, u.z), GALV_DARK)
 		if conduits:
-			K.post(m, p + u * 0.37 - Vector3(0, 0.06, 0), Vector3(0.03, 0.025, 0.16), Vector2(u.x, u.z), CLIP))
+			K.post(m, p + u * 0.44 - Vector3(0, 0.06, 0), Vector3(0.03, 0.025, 0.16), Vector2(u.x, u.z), CLIP))
 	m.use("main", "matte")
 
 
@@ -244,25 +273,28 @@ static func camera(m: KitMesh, p: Vector3, inw: Vector3, d: Vector3) -> void:
 
 
 ## A lit exit sign flat on the wall at `p` (wall face, the sign's middle), facing `inw`: a green box with the white
-## running figure, a door and an arrow along `d`.
-static func exit_sign(m: KitMesh, p: Vector3, inw: Vector3, d: Vector3) -> void:
+## running figure, a door and an arrow along `d`. `k` scales it (1: 0.78 by 0.34 m, a road tunnel's; the 4 m service
+## tunnels take EXIT_SMALL, P2-074).
+static func exit_sign(m: KitMesh, p: Vector3, inw: Vector3, d: Vector3, k := 1.0) -> void:
 	var d2 := Vector2(d.x, d.z)
+	var up := Vector3(0, k, 0)
 	m.use("main", "tunnel_lit")
-	K.post(m, p + inw * 0.03 - Vector3(0, 0.17, 0), Vector3(0.06, 0.34, 0.78), d2, CAM_DARK)
+	K.post(m, p + inw * 0.03 - up * 0.17, Vector3(0.06, 0.34 * k, 0.78 * k), d2, CAM_DARK)
 	m.use("main", "tunnel_glow")
 	var f := p + inw * 0.062
+	var e := d * k
 	var g := Color(EXIT_GREEN, LIT_SIGN)
 	var wh := Color(EXIT_WHITE, LIT_SIGN * 1.6)
-	K.oquad(m, f - d * 0.36 - Vector3(0, 0.14, 0), f + d * 0.36 - Vector3(0, 0.14, 0), f + d * 0.36 + Vector3(0, 0.14, 0), f - d * 0.36 + Vector3(0, 0.14, 0), inw, g)
+	K.oquad(m, f - e * 0.36 - up * 0.14, f + e * 0.36 - up * 0.14, f + e * 0.36 + up * 0.14, f - e * 0.36 + up * 0.14, inw, g)
 	var o := inw * 0.004
 	# the door, the figure (head, body, a leg forward and a leg back) and the arrow
-	K.oquad(m, f + o - d * 0.31 - Vector3(0, 0.1, 0), f + o - d * 0.2 - Vector3(0, 0.1, 0), f + o - d * 0.2 + Vector3(0, 0.1, 0), f + o - d * 0.31 + Vector3(0, 0.1, 0), inw, wh)
-	K.oquad(m, f + o - d * 0.11 + Vector3(0, 0.05, 0), f + o - d * 0.06 + Vector3(0, 0.05, 0), f + o - d * 0.06 + Vector3(0, 0.1, 0), f + o - d * 0.11 + Vector3(0, 0.1, 0), inw, wh)
-	K.oquad(m, f + o - d * 0.13 - Vector3(0, 0.03, 0), f + o - d * 0.07 - Vector3(0, 0.03, 0), f + o - d * 0.05 + Vector3(0, 0.04, 0), f + o - d * 0.11 + Vector3(0, 0.04, 0), inw, wh)
-	_tri(m, f + o - d * 0.13 - Vector3(0, 0.03, 0), f + o - d * 0.08 - Vector3(0, 0.03, 0), f + o - d * 0.17 - Vector3(0, 0.1, 0), inw, wh)
-	_tri(m, f + o - d * 0.1 - Vector3(0, 0.03, 0), f + o - d * 0.06 - Vector3(0, 0.03, 0), f + o - d * 0.02 - Vector3(0, 0.1, 0), inw, wh)
-	K.oquad(m, f + o + d * 0.06 - Vector3(0, 0.02, 0), f + o + d * 0.22 - Vector3(0, 0.02, 0), f + o + d * 0.22 + Vector3(0, 0.02, 0), f + o + d * 0.06 + Vector3(0, 0.02, 0), inw, wh)
-	_tri(m, f + o + d * 0.2 - Vector3(0, 0.07, 0), f + o + d * 0.31, f + o + d * 0.2 + Vector3(0, 0.07, 0), inw, wh)
+	K.oquad(m, f + o - e * 0.31 - up * 0.1, f + o - e * 0.2 - up * 0.1, f + o - e * 0.2 + up * 0.1, f + o - e * 0.31 + up * 0.1, inw, wh)
+	K.oquad(m, f + o - e * 0.11 + up * 0.05, f + o - e * 0.06 + up * 0.05, f + o - e * 0.06 + up * 0.1, f + o - e * 0.11 + up * 0.1, inw, wh)
+	K.oquad(m, f + o - e * 0.13 - up * 0.03, f + o - e * 0.07 - up * 0.03, f + o - e * 0.05 + up * 0.04, f + o - e * 0.11 + up * 0.04, inw, wh)
+	_tri(m, f + o - e * 0.13 - up * 0.03, f + o - e * 0.08 - up * 0.03, f + o - e * 0.17 - up * 0.1, inw, wh)
+	_tri(m, f + o - e * 0.1 - up * 0.03, f + o - e * 0.06 - up * 0.03, f + o - e * 0.02 - up * 0.1, inw, wh)
+	K.oquad(m, f + o + e * 0.06 - up * 0.02, f + o + e * 0.22 - up * 0.02, f + o + e * 0.22 + up * 0.02, f + o + e * 0.06 + up * 0.02, inw, wh)
+	_tri(m, f + o + e * 0.2 - up * 0.07, f + o + e * 0.31, f + o + e * 0.2 + up * 0.07, inw, wh)
 	m.use("main", "matte")
 
 
@@ -330,3 +362,41 @@ static func _tri(m: KitMesh, a: Vector3, b: Vector3, c: Vector3, want: Vector3, 
 		m.tri(a, b, c, col)
 	else:
 		m.tri(a, c, b, col)
+
+
+## A marigold garland hung from a to b in `loops` loops of `sag` metres, the loops shifted by `phase` (0 to 1) of a loop:
+## a rope of flowers about 7 cm thick (a three sided tube in pieces of GARLAND_PIECE_M, each piece its own colour
+## from GARLAND by `seed`). In the current material (tunnel_lit).
+static func garland(m: KitMesh, a: Vector3, b: Vector3, loops: int, sag: float, phase: float, seed: int) -> void:
+	var span := (b - a).length()
+	if span < 0.5:
+		return
+	var k := maxi(8, int(span / GARLAND_PIECE_M))
+	var pts: Array[Vector3] = []
+	for j in k + 1:
+		var u := float(j) / k
+		var x := u * loops + phase
+		var ul := fposmod(x, 1.0)
+		# the loops cut off at the ends hang only part way (a shifted string starts on a loop's side)
+		var hang := sag * 4.0 * ul * (1.0 - ul)
+		pts.append(a.lerp(b, u) - Vector3(0, hang, 0))
+	for j in k:
+		var p0 := pts[j]
+		var p1 := pts[j + 1]
+		var t := (p1 - p0).normalized()
+		var side := t.cross(Vector3.UP)
+		if side.length() < 1e-3:
+			side = Vector3.RIGHT
+		side = side.normalized()
+		var up := side.cross(t).normalized()
+		var col: Color = GARLAND[posmod(seed * 7 + j * 3 + (j * j) % 5, GARLAND.size())]
+		var q := []
+		for e in 3:
+			var ang := float(e) * TAU / 3.0 + PI * 0.5
+			q.append(side * cos(ang) * GARLAND_R_M + up * sin(ang) * GARLAND_R_M)
+		for e in 3:
+			var qa: Vector3 = q[e]
+			var qb: Vector3 = q[(e + 1) % 3]
+			var out := (qa + qb) * 0.5
+			K.oquad(m, p0 + qa, p1 + qa, p1 + qb, p0 + qb, out, col)
+
