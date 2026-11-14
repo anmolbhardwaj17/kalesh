@@ -747,3 +747,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:25 mentor message mmwgy1xmi handled: Seen: three bugs in one shot (window and wall paint fighting on one plane, grey poster backing cards, paint placed over a window). The z-fighting task P2-076 is now top priority with these fixes, and the view goes on the benchmark board.
 - 2026-11-15 03:27 [P2-087] added: Recognisable buildings the GTA way: Statesman House, Palika Kendra and the area's famous everyday buildings
 - 2026-11-15 03:27 mentor message mmwgy4jmk handled: Yes, the GTA way. They are only boxes today; P2-087 builds Statesman House, Palika Kendra and the area's famous buildings to read as themselves at a glance, parody names, from photos; every new area gets the same.
+- 2026-11-15 03:31 [P2-076] edited: desc+
+- 2026-11-15 03:31 [P2-076] edited: accept+
+- 2026-11-15 03:31 mentor message mmwgyauyd handled: Agreed, zero tolerance. P2-076 now removes z-fighting by construction the way big studios do (layer offsets, projected decals, depth bias, merged meshes, cutouts) with two automatic checks over the whole city that must report zero.

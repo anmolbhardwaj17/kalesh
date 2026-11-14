@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-14T21:57:03.007Z",
+  "updated": "2026-11-14T22:01:57.386Z",
   "phases": [
     {
       "id": "P0",
@@ -5382,9 +5382,10 @@
       "id": "P2-076",
       "phase": "P2",
       "title": "No z-fighting or flicker anywhere: automatic shimmer check",
-      "desc": "Owner 2026-11-14 does not want the z-fighting and flicker seen in browser 3D. Godot 4.7 desktop uses a reversed-Z depth buffer, so far depth precision is good; the risks left are coplanar layers (road markings and decals on roads, signs and posters on walls, kerb tops on footpaths, water on beds, murals on tunnel walls) and LOD overlaps. Build an automatic check: a scenario that holds a still camera at 20 set views (day and night, near and far, including the tunnel, sign streets, junctions with markings) and renders 4 frames with tiny camera nudges (sub-centimetre); any pixel block that flips colour between frames where nothing moves is flagged with a crop. Fix every hit at its cause (render priority, a depth offset on decal layers, a real gap of a few millimetres, removing a duplicate face). Add the rule to WORLD_LOGIC.md and the check to the gate set.",
+      "desc": "Owner 2026-11-14 does not want the z-fighting and flicker seen in browser 3D. Godot 4.7 desktop uses a reversed-Z depth buffer, so far depth precision is good; the risks left are coplanar layers (road markings and decals on roads, signs and posters on walls, kerb tops on footpaths, water on beds, murals on tunnel walls) and LOD overlaps. Build an automatic check: a scenario that holds a still camera at 20 set views (day and night, near and far, including the tunnel, sign streets, junctions with markings) and renders 4 frames with tiny camera nudges (sub-centimetre); any pixel block that flips colour between frames where nothing moves is flagged with a crop. Fix every hit at its cause (render priority, a depth offset on decal layers, a real gap of a few millimetres, removing a duplicate face). Add the rule to WORLD_LOGIC.md and the check to the gate set.  Owner 2026-11-15: zero z-fighting anywhere, by construction, using AAA techniques: (a) no coplanar surfaces in any kit: layered parts (windows, signs, paint, posters, trims, road markings) are built with a fixed inset or offset per layer from a shared layer table, never placed on the same plane; (b) wall paint, posters, stains and road marks as projected decals (Godot Decal or a decal pass) or as material layers in the base surface, not floating quads; (c) per-layer depth bias on overlay materials as the safety net; (d) reversed-Z depth kept, a sensible near plane, floating origin before the map grows (P7-002); (e) merged and welded meshes so no duplicate faces between pieces; (f) alpha-tested cutouts on posters and decals so no backing card shows. Detection: a coplanar-overlap audit over every kit and the baked tiles (overlapping triangles within 1 mm and less than 1 degree apart, target zero) plus a flicker scan: render the benchmark and coverage views twice with a sub-pixel camera jitter and flag pixels that flip between surfaces.",
       "accept": [
-        "Coplanar layer rules written in WORLD_LOGIC.md; npm test green"
+        "Coplanar layer rules written in WORLD_LOGIC.md; npm test green",
+        "Coplanar overlap audit reports zero over all kits and baked tiles; flicker scan over the benchmark and coverage views reports zero flipping pixels; the owner screenshot view is clean"
       ],
       "deps": [],
       "agent": "builder",
