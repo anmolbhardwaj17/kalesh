@@ -165,6 +165,24 @@ func _flat_tint(c: Color) -> Color:
 	return neutral_dark(c)
 
 
+## Night sheen on the city's asphalt (P2-075, the GTA V night look: the lamps leave a soft specular streak on the road
+## toward the camera): the dark flat twins (road, joints, parking) get smoother with the night. By day nothing moves
+## (night 0 keeps the day roughness), so the day looks stay byte for byte.
+func _flat_twin(o: StandardMaterial3D) -> StandardMaterial3D:
+	var tw: StandardMaterial3D = super(o)
+	if _lean() and not tw.has_meta("day_roughness"):
+		var c := tw.albedo_color.srgb_to_linear()
+		if c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722 < 0.1:
+			tw.set_meta("day_roughness", tw.roughness)
+			_sheen(tw)
+	return tw
+
+
+func _sheen(tw: StandardMaterial3D) -> void:
+	var n := clampf(float(light.night), 0.0, 1.0)
+	tw.roughness = lerpf(float(tw.get_meta("day_roughness")), minf(float(tw.get_meta("day_roughness")), 0.55), n)
+
+
 ## A dark (linear luma under about 0.1), nearly grey colour moved to a warm neutral of the same luma; others unchanged.
 static func neutral_dark(c: Color) -> Color:
 	var l := c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722
@@ -376,6 +394,9 @@ func _relight_materials() -> void:
 	(_mats["neon"] as ShaderMaterial).set_shader_parameter("gain", 1.8 + 3.0 * n)
 	var win: ShaderMaterial = _mats["winlit"]
 	win.set_shader_parameter("gain", 1.0 + 1.6 * n)
+	for tw: StandardMaterial3D in _flat.values():
+		if tw.has_meta("day_roughness"):
+			_sheen(tw)
 	win.set_shader_parameter("share", 0.0 if off.has("lights") else light.window_share)
 	var keep: Array = []
 	for e in _night_lights:
