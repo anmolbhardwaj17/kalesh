@@ -1,0 +1,359 @@
+// The plot edge plan (P2-038), its model: the input and output types, the sizes and rules every placement keeps,
+// the seeded draws, the lane index (clearance from every lane, the street lamp line kept free) and the road edge index.
+// Pure.
+import type { Grid } from './raster.ts';
+import type { Run } from './edges.ts';
+import { Path } from './edges.ts';
+export type XZ = [number, number];
+
+export interface AreaRule {
+  cover: string;
+  wear: number;
+  frontage: 'open' | 'compound' | 'auto';
+  wall?: string;
+  green_edge?: string;
+  kerb_parking?: { fill: number; rows: number; kinds?: Record<string, number> } | null;
+  two_wheelers?: { fill: number; offset_m: number } | null;
+  /** A raised paved footpath strip (about 15 cm, kerb, bollards, a tactile line, ramps at its ends) along the
+   * building fronts, this wide (m); the back faces get `back_width`. */
+  footpath_strip?: { width: number; back_width: number } | null;
+  mix: Record<string, number>;
+}
+
+export interface Rules {
+  covers: Record<string, number>;
+  default: AreaRule;
+  areas: Record<string, Partial<AreaRule>>;
+}
+
+export interface PinnedLot {
+  id: string;
+  x: number;
+  z: number;
+  r: number;
+  rows: number;
+  fill: number;
+}
+
+export interface Stand {
+  id: string;
+  x: number;
+  z: number;
+  kinds: Record<string, number>;
+  count: number;
+}
+
+export interface Roadwork {
+  id: string;
+  x: number;
+  z: number;
+  length_m: number;
+}
+
+export interface OsmFeatures {
+  lots: { id: string; ring: XZ[] }[];
+  walls: { id: string; kind: 'wall' | 'fence' | 'hedge'; pts: XZ[]; gates: XZ[] }[];
+  sites: { id: string; ring: XZ[] }[];
+  fuel: { id: string; x: number; z: number; name: string }[];
+  taxi: { id: string; x: number; z: number }[];
+}
+
+export interface Lane {
+  /** x, y, z points (world). */
+  pts: [number, number, number][];
+  half: number;
+  /** A car road that gets street lamp poles 1.3 m past its kerb side edge (game/render/street_lamps.gd). */
+  lamp?: boolean;
+}
+
+/** A ring round a centre whose building faces are back sides (the Middle Circle faces of the CP blocks). */
+export interface BackFace {
+  id: string;
+  x: number;
+  z: number;
+  r0: number;
+  r1: number;
+  areas: string[];
+}
+
+export interface PlanInput {
+  grid: Grid;
+  cls: Uint8Array;
+  /** Height of the ground per cell (NaN where unknown). */
+  height: Float32Array;
+  /** Distance (m) to the nearest footpath, kerb or carriageway cell. */
+  roadDist: Float32Array;
+  /** Distance (m) to the nearest building cell. */
+  buildDist: Float32Array;
+  /** Boundary runs of the open ground (left of travel is the ground). */
+  runs: Run[];
+  /** Boundary runs of the lawns (left of travel is the lawn). */
+  greenRuns: Run[];
+  lanes: Lane[];
+  areaAt: (x: number, z: number) => string | null;
+  rules: Rules;
+  lots: PinnedLot[];
+  stands: Stand[];
+  roadworks: Roadwork[];
+  osm: OsmFeatures;
+  backFaces?: BackFace[];
+  seed: number;
+}
+
+export interface Prop {
+  k: string;
+  x: number;
+  z: number;
+  /** Bearing of the item's front (-Z of its local frame) in radians about +Y, Godot's rotation.y. */
+  yaw: number;
+  /** A variant draw 0..1 (colour, model). */
+  v: number;
+  /** Who placed it: lot, kerb, two_wheeler, stand, site, fuel, compound, osm_wall, roadworks, service. */
+  by: string;
+  /** Half sizes of its footprint along its front and across (props that stand on the ground; vehicles use SIZES). */
+  hu?: number;
+  hv?: number;
+}
+
+export interface Wall {
+  k: string;
+  pts: XZ[];
+  by: string;
+  /** The finish draw (paint, grille colour) shared by every piece of one street side. */
+  v: number;
+  /** True when an end of the piece stands at a gate pier. */
+  gate?: boolean;
+}
+
+export interface Line {
+  a: XZ;
+  b: XZ;
+  /** 0 white, 1 yellow. */
+  c: number;
+}
+
+export interface Plan {
+  props: Prop[];
+  walls: Wall[];
+  lines: Line[];
+  /** Car park surfaces (stall and aisle quads) for the asphalt of the ground shader. */
+  lotQuads: XZ[][];
+  /** Rings of bare earth (construction sites, roadworks trenches). */
+  dirt: XZ[][];
+  /** Rings of concrete slab (petrol pump forecourts). */
+  slabs: XZ[][];
+  stats: Record<string, number>;
+  /** Per area: metres of road edge by what stands on it (coverage of the frontage rule). */
+  frontage: Record<string, Record<string, number>>;
+  /** Vehicles turned away because they would reach into a lane. */
+  laneRefusals: number;
+  /** The automatic checks (checkPlan): every count but scrap must be zero. */
+  checks: Record<string, number>;
+}
+
+/** Car stall width and depth, aisle width, kerb gap (m). */
+export const STALL_W = 2.5;
+export const STALL_D = 5.0;
+export const AISLE_W = 6.0;
+export const KERB_GAP = 0.35;
+/** Vehicle footprints (length, width) in metres: the parked models of game/world/plots/plot_kit.gd (test_plots.gd checks them). */
+export const SIZES: Record<string, [number, number]> = {
+  hatch: [4.4, 1.8], sedan: [4.8, 1.8], suv: [4.8, 1.85], taxi: [4.8, 1.8], van: [3.95, 1.55],
+  auto: [2.9, 1.4], erick: [2.85, 1.15], scooter: [1.9, 0.75], moto: [2.1, 0.85], scrap: [4.4, 1.8],
+};
+export const CARS = new Set(['hatch', 'sedan', 'suv', 'taxi', 'van']);
+export const VEHICLES = new Set([...CARS, 'auto', 'erick', 'scooter', 'moto', 'scrap']);
+/** Vehicles that must be able to drive out (two-wheelers are wheeled out; scrap stays where it died). */
+export const DRIVEN = new Set([...CARS, 'auto', 'erick']);
+/** A lamp pole stands 1.3 m past a lamp road's edge: vehicles keep this far from such an edge (m). */
+export const LAMP_KEEP = 1.65;
+/** Exit path: the free corridor in front of or behind a vehicle (m), the clearance there to turn (m), and the
+ * clearance a car needs along its way to a lane (m, half its width and a margin). */
+export const EXIT_M = 3.5;
+export const TURN_CLEAR = 1.6;
+export const PASS_CLEAR = 1.0;
+/** Shortest wall piece that does not end at a gate pier (m). */
+export const MIN_WALL_M = 4;
+/** The taken-cells grid (m) and how far inside its edges an item samples its footprint (m). */
+export const OCC_M = 0.4;
+export const OCC_INSET = 0.3;
+/** A vehicle keeps this clear of a lane's edge (m). */
+export const LANE_CLEAR = 0.15;
+
+export function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function hashStr(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+export function pick(r: number, mix: Record<string, number>): string {
+  let tot = 0;
+  for (const v of Object.values(mix)) tot += v;
+  let acc = 0;
+  const keys = Object.keys(mix);
+  for (const k of keys) {
+    acc += (mix[k] as number) / tot;
+    if (r < acc) return k;
+  }
+  return keys[keys.length - 1] as string;
+}
+
+/** The rule of an area (the default with the area's fields over it). */
+export function ruleOf(rules: Rules, area: string | null): AreaRule {
+  const a = area ? rules.areas[area] : undefined;
+  return a ? ({ ...rules.default, ...a } as AreaRule) : rules.default;
+}
+
+/** Lane segments in 20 m buckets, for the lane check. */
+export class LaneIndex {
+  readonly cell = 20;
+  readonly map = new Map<string, [number, number, number, number, number, number][]>();
+
+  constructor(lanes: Lane[]) {
+    for (const l of lanes) {
+      for (let i = 1; i < l.pts.length; i++) {
+        const a = l.pts[i - 1] as [number, number, number];
+        const b = l.pts[i] as [number, number, number];
+        const seg: [number, number, number, number, number, number] = [a[0], a[2], b[0], b[2], (a[1] + b[1]) / 2, l.half + (l.lamp ? LAMP_KEEP : 0)];
+        const i0 = Math.floor((Math.min(a[0], b[0]) - l.half) / this.cell);
+        const i1 = Math.floor((Math.max(a[0], b[0]) + l.half) / this.cell);
+        const j0 = Math.floor((Math.min(a[2], b[2]) - l.half) / this.cell);
+        const j1 = Math.floor((Math.max(a[2], b[2]) + l.half) / this.cell);
+        for (let ci = i0; ci <= i1; ci++) {
+          for (let cj = j0; cj <= j1; cj++) {
+            const k = `${ci},${cj}`;
+            let list = this.map.get(k);
+            if (!list) this.map.set(k, (list = []));
+            list.push(seg);
+          }
+        }
+      }
+    }
+  }
+
+  /** Smallest clearance (m) from the point to any lane's edge (a lamp road's edge pushed out by LAMP_KEEP, so the
+   * poles' line stays free) whose level is within 3 m of y (negative: inside). */
+  clearance(x: number, z: number, y: number): number {
+    const list = this.map.get(`${Math.floor(x / this.cell)},${Math.floor(z / this.cell)}`);
+    let best = Infinity;
+    if (!list) return best;
+    for (const s of list) {
+      if (Number.isFinite(y) && Math.abs(s[4] - y) > 3) continue;
+      const dx = s[2] - s[0];
+      const dz = s[3] - s[1];
+      const l2 = dx * dx + dz * dz;
+      const t = l2 > 0 ? Math.min(1, Math.max(0, ((x - s[0]) * dx + (z - s[1]) * dz) / l2)) : 0;
+      const d = Math.hypot(x - (s[0] + dx * t), z - (s[1] + dz * t)) - s[5];
+      if (d < best) best = d;
+    }
+    return best;
+  }
+}
+
+/** The four corners of a rectangle centred at c with half sizes along u (unit) and v (its left normal). */
+export function rectCorners(cx: number, cz: number, ux: number, uz: number, hu: number, hv: number): XZ[] {
+  const vx = -uz;
+  const vz = ux;
+  return [
+    [cx - ux * hu - vx * hv, cz - uz * hu - vz * hv],
+    [cx + ux * hu - vx * hv, cz + uz * hu - vz * hv],
+    [cx + ux * hu + vx * hv, cz + uz * hu + vz * hv],
+    [cx - ux * hu + vx * hv, cz - uz * hu + vz * hv],
+  ];
+}
+
+
+export function carMix(mix: Record<string, number>): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(mix)) if (CARS.has(k)) out[k] = v;
+  return Object.keys(out).length ? out : { hatch: 1 };
+}
+
+export function centroid(ring: XZ[]): XZ {
+  let x = 0;
+  let z = 0;
+  for (const p of ring) {
+    x += p[0];
+    z += p[1];
+  }
+  return [x / ring.length, z / ring.length];
+}
+
+export function ringArea(ring: XZ[]): number {
+  let a = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) a += ((ring[j] as XZ)[0] * (ring[i] as XZ)[1]) - ((ring[i] as XZ)[0] * (ring[j] as XZ)[1]);
+  return a / 2;
+}
+
+/** Arc length of the point of the path nearest to (x, z). */
+export function nearestOn(path: Path, x: number, z: number): number {
+  let best = Infinity;
+  let bs = 0;
+  for (let i = 1; i < path.pts.length; i++) {
+    const a = path.pts[i - 1] as XZ;
+    const b = path.pts[i] as XZ;
+    const dx = b[0] - a[0];
+    const dz = b[1] - a[1];
+    const l2 = dx * dx + dz * dz;
+    const t = l2 > 0 ? Math.min(1, Math.max(0, ((x - a[0]) * dx + (z - a[1]) * dz) / l2)) : 0;
+    const d = Math.hypot(x - (a[0] + dx * t), z - (a[1] + dz * t));
+    if (d < best) {
+      best = d;
+      bs = (path.acc[i - 1] as number) + t * Math.sqrt(l2);
+    }
+  }
+  return bs;
+}
+
+/** Road edge runs in 25 m buckets: the nearest run point to a pin. */
+export class RunIndex {
+  readonly cell = 25;
+  readonly map = new Map<string, Path[]>();
+
+  constructor(runs: Run[]) {
+    for (const r of runs) {
+      const p = new Path(r.pts);
+      const seen = new Set<string>();
+      for (const [x, z] of r.pts) {
+        const k = `${Math.floor(x / this.cell)},${Math.floor(z / this.cell)}`;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        let l = this.map.get(k);
+        if (!l) this.map.set(k, (l = []));
+        l.push(p);
+      }
+    }
+  }
+
+  nearest(x: number, z: number, reach: number): { path: Path; s: number; d: number } | null {
+    const n = Math.ceil(reach / this.cell) + 1;
+    const ci = Math.floor(x / this.cell);
+    const cj = Math.floor(z / this.cell);
+    let best: { path: Path; s: number; d: number } | null = null;
+    const seen = new Set<Path>();
+    for (let i = ci - n; i <= ci + n; i++) {
+      for (let j = cj - n; j <= cj + n; j++) {
+        for (const p of this.map.get(`${i},${j}`) ?? []) {
+          if (seen.has(p) || p.length < 12) continue;
+          seen.add(p);
+          const s = nearestOn(p, x, z);
+          const q = p.at(s);
+          const d = Math.hypot(q.x - x, q.z - z);
+          if (d <= reach && (!best || d < best.d)) best = { path: p, s, d };
+        }
+      }
+    }
+    return best;
+  }
+}

@@ -21,6 +21,8 @@ const MODULE_RANGE_M := 200.0
 const PIECE_RANGE_M := 120.0
 const SMALL := ["board", "ac", "rail", "vsign", "tank", "board_tilt", "board_lamp", "flex", "glow", "vboard", "band", "stack", "enamel", "small", "notice", "wallsign", "upflex", "upboards", "blade", "shutpaint", "cables", "wallboards", "overboard", "goods_drums", "goods_pipes", "goods_cartons", "goods_sacks"]
 const STEP_NODES := 40
+## What a colonnade bay becomes on a back face, by share: plain rear wall 40%, service door 25%, small back shop 35%.
+const BACK_PARTS := ["gf_plain", "gf_door", "gf_shop"]
 
 ## one library for every streamed city (built on the main thread the first time a system is made)
 static var _lib: Library = null
@@ -38,6 +40,8 @@ var triangles := 0
 var instances := 0
 var multimeshes := 0
 var unknown := 0
+## Rings whose faces are backs (plots.json back_faces, P2-038), set by world_stream.gd; empty: colonnades everywhere.
+var back_faces: Array = []
 
 
 func _init(parent: Node3D, stand_ins: Dictionary) -> void:
@@ -54,7 +58,7 @@ static func library() -> Library:
 
 
 func prepare(tile: Dictionary) -> Variant:
-	var cells := cells_of(tile, lib)
+	var cells := cells_of(tile, lib, back_faces)
 	# the shells take the same photo wall colours as their modules (a far building keeps its colour as it nears)
 	var tints: Dictionary = cells.tints
 	var kit: String = cells.kit
@@ -81,7 +85,7 @@ func prepare(tile: Dictionary) -> Variant:
 ## The module instances of a tile grouped by mesh and 125 m cell: {groups: [{id, mesh, cell, small, count, buffer
 ## (16 floats an instance: 12 of transform, then colour r, g, b and wear)}], instances, unknown}. Pure: reads the
 ## placements and the library only (the tests call it on the test tiles).
-static func cells_of(tile: Dictionary, library: Library) -> Dictionary:
+static func cells_of(tile: Dictionary, library: Library, back_faces: Array = []) -> Dictionary:
 	var lists := {}
 	var meta := {}
 	var xfs := []
@@ -124,6 +128,14 @@ static func cells_of(tile: Dictionary, library: Library) -> Dictionary:
 		datas.append(data)
 		var part := mid.get_slice(".", 1)
 		var outs := [_lists(lists, meta, mesh, mid, false)]
+		# a back face (P2-038, owner 2026-11-15: the Middle Circle faces of the CP blocks are their backs): no colonnade
+		# or arcade there, but the type's plain wall, service doors and small back shops, picked per bay
+		var back_alt := []
+		if not back_faces.is_empty() and (part == "gf_colonnade" or part == "gf_arcade"):
+			var typ := mid.get_slice(".", 0)
+			for ap: String in BACK_PARTS:
+				var am: Mesh = library.mesh_of("%s.%s" % [typ, ap])
+				back_alt.append(_lists(lists, meta, am, "%s.%s" % [typ, ap], false) if am != null else null)
 		var pieces := []
 		# pieces of one slot (the front sign board, P2-048) share the slot's hash and take back to back ranges of it
 		var slot_at := {}
@@ -150,6 +162,13 @@ static func cells_of(tile: Dictionary, library: Library) -> Dictionary:
 			var oz := xf[b + 11]
 			var cell := (1 if ox >= CELL_M else 0) + (2 if oz >= CELL_M else 0)
 			var key := (pi << 20) | i
+			if not back_alt.is_empty() and on_back_face(tile.origin.x + ox, tile.origin.z + oz, back_faces):
+				var bh := bay_hash(ox, oz, 0, 7919)
+				var which := 0 if bh < 0.4 else (1 if bh < 0.65 else 2)
+				if back_alt[which] != null:
+					(back_alt[which][cell] as Array).append(key)
+					total += 1
+					continue
 			(outs[0][cell] as Array).append(key)
 			total += 1
 			for pc: Array in pieces:
@@ -204,6 +223,15 @@ static func shell_tints(uv2: PackedVector2Array, tints: Dictionary, kit: String,
 			last_out = float(tints[rgb] if tints.has(rgb) else library.wall_tint(kit, rgb))
 		uv2[i].x = last_out
 	return uv2
+
+
+## Is a world point on a back face ring ({x, z, r0, r1} of the folder's plots.json `back_faces`)?
+static func on_back_face(x: float, z: float, back_faces: Array) -> bool:
+	for b: Dictionary in back_faces:
+		var d := Vector2(x - float(b.x), z - float(b.z)).length()
+		if d >= float(b.r0) and d <= float(b.r1):
+			return true
+	return false
 
 
 static func _lists(lists: Dictionary, meta: Dictionary, mesh: Mesh, mid: String, small: bool) -> Array:

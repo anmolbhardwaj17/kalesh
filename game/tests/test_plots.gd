@@ -1,0 +1,159 @@
+## The plot edge pass (P2-038, game/world/systems/plot_dress.gd and game/world/plots/): the parked vehicle parts are
+## real meshes standing on the ground, a tile record turns into walls, vehicles, props and car park paint with the
+## right materials, the vehicles keep their footprint (no part sticks out past its size), walls stand on the ground
+## points they were given, and the ground cover materials read their image.
+extends RefCounted
+
+const PlotDress := preload("res://world/systems/plot_dress.gd")
+const PlotKit := preload("res://world/plots/plot_kit.gd")
+const Geo := preload("res://scenes/standin/geo.gd")
+
+## Vehicle footprints of tools/plots/plan.ts SIZES (length, width): a part may not reach past them by more than 10 cm.
+const SIZES := {"hatch": [4.4, 1.8], "sedan": [4.8, 1.8], "suv": [4.8, 1.85], "taxi": [4.8, 1.8], "van": [3.95, 1.55],
+	"auto": [2.9, 1.4], "erick": [2.85, 1.15], "scooter": [1.9, 0.75], "moto": [2.1, 0.85], "scrap": [4.4, 1.8]}
+
+var t
+var tree: SceneTree
+
+
+func _sys() -> RefCounted:
+	return PlotDress.new(Node3D.new(), "res://nowhere/", {"tiles": {}})
+
+
+func test_vehicle_parts_are_meshes_on_the_ground() -> void:
+	var sys := _sys()
+	for kind: String in PlotKit.VEHICLES:
+		var list: Array = sys.protos[kind]
+		t.ok(list.size() == int(PlotKit.VEHICLES[kind]), "%s has its %d paint variants" % [kind, int(PlotKit.VEHICLES[kind])])
+		var proto: Dictionary = list[0]
+		var lo := INF
+		var hi := -INF
+		var box := AABB()
+		var first := true
+		var tris := 0
+		for k: String in proto:
+			var v: PackedVector3Array = proto[k][0]
+			t.ok(v.size() % 3 == 0 and v.size() == (proto[k][1] as PackedVector3Array).size() and v.size() == (proto[k][2] as PackedColorArray).size(), "%s %s: whole triangles with a normal and a colour each" % [kind, k])
+			tris += v.size() / 3
+			for p in v:
+				lo = minf(lo, p.y)
+				hi = maxf(hi, p.y)
+				if first:
+					box = AABB(p, Vector3.ZERO)
+					first = false
+				else:
+					box = box.expand(p)
+		t.ok(tris > 60, "%s is a real shape (%d triangles)" % [kind, tris])
+		t.less(tris, 2600.0, "%s stays light for a parked car (%d triangles)" % [kind, tris])
+		t.near(lo, 0.0, 0.06, "%s stands on the ground (lowest point %.3f)" % [kind, lo])
+		var size: Array = SIZES[kind]
+		t.less(box.size.z, float(size[0]) + 0.1, "%s is no longer than its footprint (%.2f m)" % [kind, box.size.z])
+		t.less(box.size.x, float(size[1]) + 0.1, "%s is no wider than its footprint (%.2f m)" % [kind, box.size.x])
+
+
+func test_a_tile_record_builds_walls_vehicles_props_and_paint() -> void:
+	var dir := "user://plots_test/"
+	DirAccess.make_dir_recursive_absolute(dir + "plots")
+	var rec := {
+		"p": [["sedan", 10.0, 0.0, 20.0, 0.0, 0.3], ["scooter", 14.0, 0.0, 20.0, 1.5, 0.6], ["gate", 30.0, 0.0, 5.0, 0.0, 0.5],
+			["barricade", 40.0, 0.0, 40.0, 0.0, 0.2], ["fuel_canopy", 60.0, 0.0, 60.0, 0.4, 0.1]],
+		"w": [["compound", [0.0, 0.0, 5.0, 27.4, 0.0, 5.0]], ["railing", [0.0, 0.0, 9.0, 20.0, 0.0, 9.0]], ["hedge", [0.0, 0.0, 12.0, 8.0, 0.0, 12.0]],
+			["site_mesh", [0.0, 0.0, 70.0, 10.0, 0.0, 70.0, 10.0, 0.0, 80.0]], ["chain", [0.0, 0.0, 90.0, 9.0, 0.0, 90.0]],
+			["strip", [100.0, 0.0, 0.0, 120.0, 0.0, 0.0]], ["band_kerb", [100.0, 0.0, 20.0, 115.0, 0.0, 20.0]]],
+		"l": [[8.75, 0.0, 17.6, 8.75, 0.0, 22.4, 0]],
+	}
+	var f := FileAccess.open(dir + "plots/0_0.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(rec))
+	f.close()
+	var root := Node3D.new()
+	var sys = PlotDress.new(root, dir, {"tiles": {"0_0": 13}})
+	var tile := {"key": Vector2i(0, 0), "origin": Vector3(0, 100, 0)}
+	var part: Dictionary = sys.prepare(tile)
+	var levels := {}
+	for m: Dictionary in part.meshes:
+		levels[m.level] = m
+	t.ok(levels.has("static") and levels.has("small") and levels.has("vehicles") and levels.has("paint"), "walls and big props, small props, vehicles and paint each get a mesh (%s)" % [levels.keys()])
+	t.ok(int(part.vehicles) == 2 and int(part.walls) == 7, "two vehicles and seven wall runs (%d, %d)" % [part.vehicles, part.walls])
+	var mats := {}
+	var st: ArrayMesh = levels.static.mesh
+	for i in st.get_surface_count():
+		mats[st.surface_get_material(i)] = true
+	t.ok(mats.has(sys.materials["fence_bars"]) and mats.has(sys.materials["fence_net"]) and mats.has(sys.materials["matte"]), "the walls carry the masonry, the grille and the shade net materials")
+	# the raised strip: its paved top 15 cm up, facing up, on the ground side (left of its line: +z here)
+	var slab := -1
+	for i in st.get_surface_count():
+		if st.surface_get_material(i) == sys.materials["slab_top"]:
+			slab = i
+	t.ok(slab >= 0, "the strip's top is paved with the footway material")
+	if slab >= 0:
+		var sa := st.surface_get_arrays(slab)
+		var sv: PackedVector3Array = sa[Mesh.ARRAY_VERTEX]
+		var si: PackedInt32Array = sa[Mesh.ARRAY_INDEX]
+		var up_ok := true
+		for k in range(0, si.size(), 3):
+			if (sv[si[k + 1]] - sv[si[k]]).cross(sv[si[k + 2]] - sv[si[k]]).y >= 0.0:
+				up_ok = false
+		t.ok(up_ok, "every slab and ramp triangle faces up (Godot's clockwise front face seen from above)")
+		var top := -INF
+		var zmax := -INF
+		for v in sv:
+			top = maxf(top, v.y)
+			zmax = maxf(zmax, v.z)
+		t.near(top, 0.15, 0.001, "the strip stands 15 cm up")
+		t.near(zmax, 2.6, 0.05, "the strip is 2.6 m wide on the ground side")
+	var vm: ArrayMesh = levels.vehicles.mesh
+	var vb := vm.get_aabb()
+	t.ok(vb.position.y > -0.05 and vb.position.y < 0.05, "the vehicles stand on their ground points (lowest %.3f)" % vb.position.y)
+	t.ok(vb.position.x > 7.5 and vb.end.x < 15.5, "the vehicles stand where the record puts them (x %.2f to %.2f)" % [vb.position.x, vb.end.x])
+	t.ok(levels.paint.mesh.get_aabb().position.y > 0.0, "the paint lies just over the ground")
+	var pa: Array = (levels.paint.mesh as ArrayMesh).surface_get_arrays(0)
+	var pv: PackedVector3Array = pa[Mesh.ARRAY_VERTEX]
+	var pi: PackedInt32Array = pa[Mesh.ARRAY_INDEX]
+	# Godot's front faces are clockwise seen from the front: (b - a) x (c - a) points away from the viewer
+	var face := (pv[pi[1]] - pv[pi[0]]).cross(pv[pi[2]] - pv[pi[0]])
+	t.ok(face.y < 0.0 and (pa[Mesh.ARRAY_NORMAL] as PackedVector3Array)[0].y > 0.99, "the paint faces up (seen from above, not culled)")
+	t.ok(float(levels.paint.range) < float(levels.static.range), "the paint fades in nearer than the walls")
+	sys.attach(tile, part)
+	t.ok(root.get_child_count() == part.meshes.size(), "one node per mesh")
+	# a vehicle and its shadow come and go together: the vehicles cast their own shadow from the node that draws them
+	# (no shadow-only node anywhere) and switch whole at their range (no dithered fade)
+	for n: Node in root.get_children():
+		var gi := n as GeometryInstance3D
+		t.ok(gi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY, "%s draws what it shadows" % n.name)
+		if String(n.name).begins_with("Plots_vehicles_"):
+			t.ok(gi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON and gi.visibility_range_fade_mode == GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED, "the vehicles cast their shadow and switch whole")
+	t.ok(sys.info().vehicles == 2 and sys.info().tiles == 1, "info counts the live tile and its vehicles")
+	sys.dispose(tile, part)
+	t.ok(sys.info().tiles == 0 and sys.info().vehicles == 0, "dispose takes them back")
+	root.free()
+
+
+func test_ground_cover_materials_read_the_image() -> void:
+	var dir := "user://plots_test/"
+	DirAccess.make_dir_recursive_absolute(dir)
+	var w := 4
+	var h := 3
+	var bytes := PackedByteArray()
+	bytes.resize(w * h * 4)
+	var f := FileAccess.open(dir + "plots_cover.bin", FileAccess.WRITE)
+	f.store_buffer(bytes)
+	f.close()
+	var data := {"cover": {"file": "plots_cover.bin", "x0": -10.0, "z0": -20.0, "res": 2.0, "w": w, "h": h, "wear": {"3": 0.9}}}
+	var mats := PlotDress.ground_materials(dir, data)
+	t.ok(mats.has("ground") and mats.has("forecourt") and mats.has("walkway") and mats.has("pad"), "the four open ground materials")
+	var g: ShaderMaterial = mats.ground
+	t.ok(g.get_shader_parameter("cover_rect") == Vector4(-10, -20, 8, 6), "the image's frame in metres")
+	t.near((g.get_shader_parameter("wear_by_code") as PackedFloat32Array)[3], 0.9, 1e-6, "the old city's wear")
+	t.ok(int((mats.walkway as ShaderMaterial).get_shader_parameter("surface")) == 2, "a footway is always paved")
+	data.cover.w = 5
+	t.ok(PlotDress.ground_materials(dir, data).is_empty(), "an image of the wrong size keeps the stand-in ground")
+
+
+func test_back_face_ring() -> void:
+	const Buildings := preload("res://world/systems/buildings.gd")
+	var ring := [{"x": -341.2, "z": -1739.0, "r0": 196.0, "r1": 260.0}]
+	t.ok(Buildings.on_back_face(-341.2 + 228.0, -1739.0, ring), "a Middle Circle face is a back face")
+	t.ok(not Buildings.on_back_face(-341.2 + 150.0, -1739.0, ring), "an Inner Circle face keeps its colonnade")
+	t.ok(not Buildings.on_back_face(-341.2, -1739.0 - 320.0, ring), "an Outer Circle face keeps its colonnade")
+	t.ok(not Buildings.on_back_face(0.0, 0.0, []), "no rings: no back faces")
+	t.ok(Buildings.BACK_PARTS.size() == 3 and not "gf_colonnade" in Buildings.BACK_PARTS, "a back face takes plain walls, doors and back shops")
