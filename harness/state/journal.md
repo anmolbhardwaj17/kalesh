@@ -760,3 +760,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 03:35 [P2-088] added: Night street light follow-up: density of light sources and the old city main street
 - 2026-11-15 03:35 [P2-075] done: Partial, merged as a clear improvement (owner rule 2026-11-15), not at the bar: real spot lights near the camera (14 within 80 m), pool decals, coronas, haze cones, colour by area (LED white, a few sodium in the old city), dead and flickering lamps, night road sheen; night no longer amber (cool shade, neutral grade, cool night clouds); cost 0.18 to 0.50 ms same-session A/B; REALITY_MATCH about 7.4 (from about 4 before). Remaining gaps in P2-088.
 - 2026-11-15 03:36 [P2-056] start (attempt 1): Shop fronts and windows with depth: interior mapping, goods and awnings by area
+- 2026-11-15 03:36 [P2-046] moved P2 -> P2, priority 1
+- 2026-11-15 03:36 [P2-046] edited: desc+
+- 2026-11-15 03:36 mentor message mmwgyglgr handled: Agreed. The pillars on the Middle Circle faces go now (the parking builder has it in scope); P2-046 is top priority and measures every pilot road from the satellite views and photos, fixing the Middle Circle and any other wrong widths.
