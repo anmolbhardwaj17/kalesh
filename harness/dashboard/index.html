@@ -110,6 +110,8 @@
   .howto { background: var(--night); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 13.5px; }
   .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
   .filters button.on { border-color: var(--white); color: var(--white); }
+  .filters.needkinds { border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 10px; }
+  .filters.needkinds button { font-size: 15px; padding: 8px 14px; }
   .missions { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
   .mission { border: 1px solid var(--line); border-radius: 10px; background: var(--night); overflow: hidden; }
   .mission .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
@@ -229,7 +231,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ago = (t) => { if (!t) return 'never'; const s = Math.round((Date.now() - (typeof t === 'number' ? t : Date.parse(t))) / 1000); if (s < 60) return `${s} s ago`; if (s < 3600) return `${Math.round(s / 60)} min ago`; if (s < 86400) return `${Math.round(s / 3600)} h ago`; return `${Math.round(s / 86400)} d ago`; };
-let S = null; let tab = 'overview'; const sigs = {}; const openDetails = new Set(); let needsFilter = 'todo'; let uploading = 0;
+let S = null; let tab = 'overview'; const sigs = {}; const openDetails = new Set(); let needsFilter = 'todo'; let needsKind = 'images'; let uploading = 0;
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => (t.style.display = 'none'), 2600); };
 
 document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b)); document.querySelectorAll('main section').forEach((s) => (s.hidden = s.dataset.panel !== tab)); render(true); }));
@@ -269,6 +271,7 @@ document.addEventListener('click', (e) => {
   const c = e.target.closest('[data-copy]'); if (c) { copy(c.dataset.copy); return; }
   const u = e.target.closest('[data-upload]'); if (u) { pick(u.dataset.upload, u.dataset.accept || 'image/*'); return; }
   const fi = e.target.closest('[data-filter]'); if (fi) { needsFilter = fi.dataset.filter; render(true); return; }
+  const nk = e.target.closest('[data-needkind]'); if (nk) { needsKind = nk.dataset.needkind; render(true); return; }
   if (e.target.closest('.lb-prev')) { lbStep(-1); return; }
   if (e.target.closest('.lb-next')) { lbStep(1); return; }
   const fig = e.target.closest('[data-src]'); if (fig && !e.target.closest('#lightbox')) { lbOpen(fig); return; }
@@ -542,7 +545,10 @@ function renderNeeds() {
   // Batches stay in a fixed order (B1, B2, ... B10) so a section never jumps when some of its cards are uploaded.
   // In "To make", a batch that still has open cards also shows its finished cards, so you see what is done and what is left.
   const bkey = (x) => x.batch || 'Unbatched';
-  const withPrompt = r.images.filter((x) => x.prompt);
+  // Sub-tabs (owner 2026-11-16): images, 3D models, voices, sounds and music, each on its own tab; images by default.
+  const isModel = (x) => x.kind === 'model';
+  const allPrompt = r.images.filter((x) => x.prompt);
+  const withPrompt = allPrompt.filter((x) => (needsKind === 'models') === isModel(x));
   const openBatches = new Set(withPrompt.filter(open).map(bkey));
   const imgs = withPrompt.filter((x) => needsFilter === 'todo' ? openBatches.has(bkey(x)) : keep(x))
     .sort((a, b) => bkey(a).localeCompare(bkey(b), undefined, { numeric: true }) || (open(b) - open(a)) || (a.priority - b.priority) || a.id.localeCompare(b.id));
@@ -551,16 +557,20 @@ function renderNeeds() {
   const lines = r.lines.filter(keep); const bySpeaker = {}; lines.forEach((l) => (bySpeaker[l.speaker] ||= []).push(l));
   const sounds = [...r.sfx.map((x) => ({ ...x, _t: 'sfx' })), ...r.music.map((x) => ({ ...x, _t: 'music' }))].filter(keep);
   const pts = S.phases.filter((p) => p.playtest && p.playtest.length);
+  const openN = (l) => l.filter(open).length;
+  const kinds = [['images', 'Images', openN(allPrompt.filter((x) => !isModel(x)))], ['models', '3D models', openN(allPrompt.filter(isModel))], ['voices', 'Voices', openN(r.lines)], ['sounds', 'Sounds and music', openN([...r.sfx, ...r.music])], ['notices', 'Notices', (S.notices || []).length], ['playtests', 'Playtests', pts.length]];
+  const kindTabs = kinds.map(([k, label, n]) => `<button data-needkind="${k}" class="${needsKind === k ? 'on' : ''}">${label}${n ? ` <span class="muted small">${n}</span>` : ''}</button>`).join('');
   const filters = ['todo', 'received', 'ready', 'all'].map((f) => `<button data-filter="${f}" class="${needsFilter === f ? 'on' : ''}">${{ todo: 'To make', received: 'Processing', ready: 'In the game', all: 'All' }[f]}</button>`).join('');
-  return `${renderNotices()}${pts.map((p) => `<details class="playtest" data-pt="${esc(p.id)}" data-key="pt-${esc(p.id)}" ${openDetails.has('pt-' + p.id) ? 'open' : ''}><summary><strong>Play ${esc(p.id)}: ${esc(p.name)}</strong> <span class="muted small">${p.playtest.length} things to check</span></summary><p class="muted small">Open "Play latest build" and check what feels right. Unchecked items are sent as "not ok".</p>${p.playtest.map((i) => `<label><input type="checkbox"> ${esc(i)}</label>`).join('')}<textarea placeholder="Anything else you noticed" style="min-height:70px;margin-top:8px"></textarea><p><button data-playtest="${esc(p.id)}">Send playtest notes</button></p></details>`).join('')}
-    <div class="howto"><strong>How this works.</strong> Keep one AI image chat per batch so the style stays consistent. Paste the prompt, download the PNG, then press Upload file on the same card. Claude turns it into game-ready files (resizing, encoding) and uses it on its next build. Voice lines and sounds work the same way with your AI audio tool. Nothing here blocks Claude: the game uses placeholders until your file arrives.</div>
+  const art = ['images', 'models', 'voices', 'sounds'].includes(needsKind);
+  return `<div class="filters needkinds">${kindTabs}</div>${needsKind === 'notices' ? (renderNotices() || '<div class="empty">No open notices.</div>') : ''}${needsKind !== 'playtests' ? '' : pts.length ? '' : '<div class="empty">No playtests waiting.</div>'}${(needsKind === 'playtests' ? pts : []).map((p) => `<details class="playtest" data-pt="${esc(p.id)}" data-key="pt-${esc(p.id)}" ${openDetails.has('pt-' + p.id) ? 'open' : ''}><summary><strong>Play ${esc(p.id)}: ${esc(p.name)}</strong> <span class="muted small">${p.playtest.length} things to check</span></summary><p class="muted small">Open "Play latest build" and check what feels right. Unchecked items are sent as "not ok".</p>${p.playtest.map((i) => `<label><input type="checkbox"> ${esc(i)}</label>`).join('')}<textarea placeholder="Anything else you noticed" style="min-height:70px;margin-top:8px"></textarea><p><button data-playtest="${esc(p.id)}">Send playtest notes</button></p></details>`).join('')}
+    ${art ? `<div class="howto"><strong>How this works.</strong> Keep one AI image chat per batch so the style stays consistent. Paste the prompt, download the PNG, then press Upload file on the same card. Claude turns it into game-ready files (resizing, encoding) and uses it on its next build. Voice lines and sounds work the same way with your AI audio tool. Nothing here blocks Claude: the game uses placeholders until your file arrives.</div>
     <p><strong>${needsCount(true)} to make</strong> <span class="muted">(${needsCount(false)} most useful now: priority 1, redo requests and voice lines). Batches stay in order. Uploaded cards stay in their batch and show as done.</span></p>
     ${reviewSummary()}
-    <div class="filters">${filters}</div>
-    <h2>Images</h2>${Object.keys(batches).length ? Object.entries(batches).map(([b, list]) => `<h3>${esc(b)} <span class="muted small">${batchCount(list)}</span></h3>${list.map((x) => reqCard(x, 'image')).join('')}`).join('') : '<div class="empty">No images in this view.</div>'}
-    <h2>Voices</h2>${S.requests.voices.length ? S.requests.voices.map((v) => `<div class="req"><div class="thumb">voice</div><div><div class="id">${esc(v.name)} <span class="muted small">${esc(v.speaker)}</span></div><pre>${esc(v.profile)}</pre></div><div class="actions"><button data-copy="${esc(v.profile)}">Copy voice design</button></div></div>`).join('') : ''}
-    ${Object.keys(bySpeaker).length ? Object.entries(bySpeaker).map(([sp, list]) => `<h3>${esc(sp)} <span class="muted small">${list.length} lines</span></h3>${list.map((x) => reqCard(x, 'voice')).join('')}`).join('') : '<div class="empty">No voice lines in this view yet. They appear as Claude writes the story.</div>'}
-    <h2>Sound effects and music</h2>${sounds.length ? sounds.map((x) => reqCard(x, x._t)).join('') : '<div class="empty">No sounds in this view.</div>'}`;
+    <div class="filters">${filters}</div>` : ''}
+    ${needsKind === 'images' || needsKind === 'models' ? `<h2>${needsKind === 'models' ? '3D models' : 'Images'}</h2>${Object.keys(batches).length ? Object.entries(batches).map(([b, list]) => `<h3>${esc(b)} <span class="muted small">${batchCount(list)}</span></h3>${list.map((x) => reqCard(x, 'image')).join('')}`).join('') : '<div class="empty">Nothing in this view.</div>'}` : ''}
+    ${needsKind === 'voices' ? `<h2>Voices</h2>${S.requests.voices.length ? S.requests.voices.map((v) => `<div class="req"><div class="thumb">voice</div><div><div class="id">${esc(v.name)} <span class="muted small">${esc(v.speaker)}</span></div><pre>${esc(v.profile)}</pre></div><div class="actions"><button data-copy="${esc(v.profile)}">Copy voice design</button></div></div>`).join('') : ''}
+    ${Object.keys(bySpeaker).length ? Object.entries(bySpeaker).map(([sp, list]) => `<h3>${esc(sp)} <span class="muted small">${list.length} lines</span></h3>${list.map((x) => reqCard(x, 'voice')).join('')}`).join('') : '<div class="empty">No voice lines in this view yet. They appear as Claude writes the story.</div>'}` : ''}
+    ${needsKind === 'sounds' ? `<h2>Sound effects and music</h2>${sounds.length ? sounds.map((x) => reqCard(x, x._t)).join('') : '<div class="empty">No sounds in this view.</div>'}` : ''}`;
 }
 
 function renderMissions() {
@@ -604,7 +614,7 @@ function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journ
 
 const panels = {
   overview: [() => ({ so: S.signoffs, ag: S.agents, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
-  needs: [() => ({ r: S.requests, f: needsFilter, p: S.phases.map((p) => p.playtest), n: S.notices }), renderNeeds, '#p-needs'],
+  needs: [() => ({ r: S.requests, f: needsFilter, k: needsKind, p: S.phases.map((p) => p.playtest), n: S.notices }), renderNeeds, '#p-needs'],
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases }), renderTasks, '#p-tasks'],
   perf: [() => S.perf, renderPerf, '#p-perf'],
