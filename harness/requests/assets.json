@@ -964,12 +964,15 @@
       "created": "2026-11-14T15:52:18.472Z",
       "promptAt": "2026-11-14T16:05:12.388Z",
       "review": {
-        "at": "2026-11-14T16:44:14.952Z",
-        "verdict": "ok",
-        "note": "Good one-point room, symmetric, text is on the card",
+        "at": "2026-11-15T00:27:17.603Z",
+        "verdict": "redo",
+        "note": "Remove the painted shop name and any lettering, so every sweet shop can use it and it can be mirrored.",
         "ingestedAt": "2026-11-14T16:40:57.338Z",
-        "fit": "pending",
-        "fitNote": "scene check when wired (P2-032/P2-056)"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.603Z",
+        "note": "Remove the painted shop name and any lettering, so every sweet shop can use it and it can be mirrored."
       }
     },
     {
@@ -999,12 +1002,15 @@
       "created": "2026-11-14T15:52:18.624Z",
       "promptAt": "2026-11-14T16:05:12.514Z",
       "review": {
-        "at": "2026-11-14T18:58:25.114Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.309Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:50:17.098Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.308Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1034,12 +1040,15 @@
       "created": "2026-11-14T15:52:18.789Z",
       "promptAt": "2026-11-14T16:05:12.786Z",
       "review": {
-        "at": "2026-11-14T16:44:14.996Z",
-        "verdict": "ok",
-        "note": "Good, saree shelves, centred",
+        "at": "2026-11-15T00:27:17.562Z",
+        "verdict": "redo",
+        "note": "Counter or cloth bolts at the front instead of the white floor mattress with bolsters in the front third (reads as a bed in the doorway). No painted shop name or lettering.",
         "ingestedAt": "2026-11-14T16:33:31.937Z",
-        "fit": "pending",
-        "fitNote": "scene check when wired (P2-032/P2-056)"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.562Z",
+        "note": "Counter or cloth bolts at the front instead of the white floor mattress with bolsters in the front third (reads as a bed in the doorway). No painted shop name or lettering."
       }
     },
     {
@@ -1069,12 +1078,15 @@
       "created": "2026-11-14T15:52:19.047Z",
       "promptAt": "2026-11-14T16:05:12.978Z",
       "review": {
-        "at": "2026-11-14T18:58:25.323Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.385Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:44:58.009Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.384Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1139,12 +1151,15 @@
       "created": "2026-11-14T15:52:19.295Z",
       "promptAt": "2026-11-14T16:05:13.396Z",
       "review": {
-        "at": "2026-11-14T18:58:25.462Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.457Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:46:27.685Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.456Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1209,12 +1224,15 @@
       "created": "2026-11-14T15:52:19.798Z",
       "promptAt": "2026-11-14T16:05:13.938Z",
       "review": {
-        "at": "2026-11-14T18:58:25.652Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.527Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:52:25.213Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.527Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1279,12 +1297,15 @@
       "created": "2026-11-14T15:52:20.080Z",
       "promptAt": "2026-11-14T16:05:14.243Z",
       "review": {
-        "at": "2026-11-14T18:58:25.863Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.597Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:47:55.388Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.597Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1349,12 +1370,15 @@
       "created": "2026-11-14T15:52:20.293Z",
       "promptAt": "2026-11-14T16:05:14.405Z",
       "review": {
-        "at": "2026-11-14T18:58:26.072Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.667Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:50:09.996Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.666Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1419,12 +1443,15 @@
       "created": "2026-11-14T15:52:20.524Z",
       "promptAt": "2026-11-14T16:05:14.563Z",
       "review": {
-        "at": "2026-11-14T18:58:26.285Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.740Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:44:45.203Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.739Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1454,12 +1481,15 @@
       "created": "2026-11-14T15:52:20.672Z",
       "promptAt": "2026-11-14T16:05:14.690Z",
       "review": {
-        "at": "2026-11-14T16:44:15.246Z",
-        "verdict": "ok",
-        "note": "Good, soot wall, stools; side stools near camera ok",
+        "at": "2026-11-15T00:27:17.643Z",
+        "verdict": "redo",
+        "note": "Tone down the soot-black wall: soot as streaks and patches on a lighter wall, not a solid black area (reads as a black blotch at a distance).",
         "ingestedAt": "2026-11-14T16:41:37.232Z",
-        "fit": "pending",
-        "fitNote": "scene check when wired (P2-032/P2-056)"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.642Z",
+        "note": "Tone down the soot-black wall: soot as streaks and patches on a lighter wall, not a solid black area (reads as a black blotch at a distance)."
       }
     },
     {
@@ -1489,12 +1519,15 @@
       "created": "2026-11-14T15:52:20.844Z",
       "promptAt": "2026-11-14T16:05:14.866Z",
       "review": {
-        "at": "2026-11-14T18:58:26.452Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.826Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:51:07.016Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.826Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1559,12 +1592,15 @@
       "created": "2026-11-14T15:52:21.496Z",
       "promptAt": "2026-11-14T16:05:15.043Z",
       "review": {
-        "at": "2026-11-14T18:58:26.616Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.898Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:51:22.086Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.897Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1629,12 +1665,15 @@
       "created": "2026-11-14T15:52:25.318Z",
       "promptAt": "2026-11-14T16:05:15.597Z",
       "review": {
-        "at": "2026-11-14T18:58:26.938Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.967Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:48:03.022Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.967Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1699,12 +1738,15 @@
       "created": "2026-11-14T15:52:30.975Z",
       "promptAt": "2026-11-14T16:05:15.797Z",
       "review": {
-        "at": "2026-11-14T18:58:27.360Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:17.060Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:45:12.922Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.059Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1734,12 +1776,15 @@
       "created": "2026-11-14T15:52:33.555Z",
       "promptAt": "2026-11-14T16:05:15.876Z",
       "review": {
-        "at": "2026-11-14T16:44:15.412Z",
-        "verdict": "ok",
-        "note": "Good, vault and counters",
+        "at": "2026-11-15T00:27:17.522Z",
+        "verdict": "redo",
+        "note": "Move the glass display cases or the counter to the front; no white floor mattress with bolsters in the front third (through a shop opening it reads as a bed in the doorway). No painted shop name or any lettering, so every jeweller can use it and it can be mirrored.",
         "ingestedAt": "2026-11-14T16:38:49.049Z",
-        "fit": "pending",
-        "fitNote": "scene check when wired (P2-032/P2-056)"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.522Z",
+        "note": "Move the glass display cases or the counter to the front; no white floor mattress with bolsters in the front third (through a shop opening it reads as a bed in the doorway). No painted shop name or any lettering, so every jeweller can use it and it can be mirrored."
       }
     },
     {
@@ -1769,12 +1814,15 @@
       "created": "2026-11-14T15:52:35.039Z",
       "promptAt": "2026-11-14T16:05:15.972Z",
       "review": {
-        "at": "2026-11-14T18:58:27.881Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:17.132Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:48:12.374Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.132Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1839,12 +1887,15 @@
       "created": "2026-11-14T15:52:38.327Z",
       "promptAt": "2026-11-14T16:05:16.133Z",
       "review": {
-        "at": "2026-11-14T18:58:28.047Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:17.205Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:46:39.729Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.205Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1909,12 +1960,15 @@
       "created": "2026-11-14T15:52:40.870Z",
       "promptAt": "2026-11-14T16:05:16.319Z",
       "review": {
-        "at": "2026-11-14T18:58:28.224Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:17.273Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:50:03.579Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.272Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
