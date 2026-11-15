@@ -288,18 +288,51 @@ func mesh() -> ArrayMesh:
 	return m
 
 
+## The mesh as the city draws it (P2-103): the SURF quads (the owner's close range door, shutter, gate, step and wall
+## images) on a surface of their own named "surf", for the kit shader's KIT_SURF variant, and every other quad on a
+## surface named "kit" before it. Both share the vertex arrays (an indexed draw only runs the vertices it uses) and keep
+## their LOD levels. Why: the SURF relief writes NORMAL, and with SSAO on Godot runs a shader that writes NORMAL a
+## second time in its depth prepass; on one surface every kit pixel paid that.
+func mesh_split() -> ArrayMesh:
+	if levels.size() * 6 != idx.size():
+		return mesh()
+	var m := ArrayMesh.new()
+	var a := arrays()
+	if a.is_empty():
+		return m
+	for surf: bool in [false, true]:
+		var keep := PackedInt32Array()
+		var lv := PackedByteArray()
+		for q in levels.size():
+			if (roundi(uv2[idx[q * 6]].x) == SURF) == surf:
+				keep.append_array(idx.slice(q * 6, q * 6 + 6))
+				lv.append(levels[q])
+		if keep.is_empty():
+			continue
+		var sa := a.duplicate()
+		sa[Mesh.ARRAY_INDEX] = keep
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, sa, [], _lods(keep, lv))
+		m.surface_set_name(m.get_surface_count() - 1, "surf" if surf else "kit")
+	return m
+
+
 ## The LOD index buffers {edge length: indices}: LOD 1 leaves out the FINE quads, LOD 2 keeps the FACE quads only; a
 ## level that drops nothing is left out. Godot draws LOD i once edge * view width / (distance * 2 tan(hfov / 2)) is
 ## under the mesh LOD threshold (1 px), so the key for a switch at d metres is d * 2 tan(hfov / 2) / 1280.
 func lods() -> Dictionary:
+	return _lods(idx, levels)
+
+
+## The LOD index buffers of the quads `ix` (6 indices a quad) with their levels `lvs`.
+func _lods(ix: PackedInt32Array, lvs: PackedByteArray) -> Dictionary:
 	var out := {}
 	var k := 2.0 * tan(deg_to_rad(35.0)) * (16.0 / 9.0) / 1280.0
-	var last := idx.size()
+	var last := ix.size()
 	for lv: Array in [[LOD1_M, RELIEF], [LOD2_M, FACE]]:
 		var keep := PackedInt32Array()
-		for q in levels.size():
-			if levels[q] <= int(lv[1]):
-				keep.append_array(idx.slice(q * 6, q * 6 + 6))
+		for q in lvs.size():
+			if lvs[q] <= int(lv[1]):
+				keep.append_array(ix.slice(q * 6, q * 6 + 6))
 		if keep.is_empty():
 			# nothing left (a rail is bars only): one triangle with no area
 			keep = PackedInt32Array([0, 0, 0])
