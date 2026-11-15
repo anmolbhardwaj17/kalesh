@@ -11,6 +11,7 @@ Status: being refined. Nothing is built until a test reel is shown and Anmol agr
 - Real images for comparisons: Google or Esri satellite views and good-looking photos from online are fine at this stage (Anmol 2026-11-15: no licensing worry for now; he adds credits in the caption). Keep a note of each source for the caption.
 - Pace is picked per reel: slow and moody for world reels, fast and snappy for tech and comparison reels. Cinematic like a fast-cut film: cuts on the beat, match cuts on shape, whip pans, speed ramps, hard cut to black before the title.
 - Music: Instagram reels are cut to a tempo and the sound is added in the app; Twitter needs royalty-free or AI music baked in.
+- No end card for now (Anmol 2026-11-15: keep it simple; the handle is decided later). Remind him before the reels become a daily rule.
 - Anmol posts; Claude prepares the video, a cover frame and a caption.
 
 ## How it is made
