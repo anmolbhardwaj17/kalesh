@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T08:00:58.530Z",
+  "updated": "2026-11-15T09:29:57.008Z",
   "phases": [
     {
       "id": "P0",
@@ -6364,11 +6364,31 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T08:00:24.401Z",
-      "started": "2026-11-15T08:00:58.530Z"
+      "started": "2026-11-15T08:00:58.530Z",
+      "done": "2026-11-15T09:29:56.991Z",
+      "summary": "Partial merge. Kit shader split into modules, close surfaces and shells; roughness per vertex; only surfaces write NORMAL (SSAO depth prepass ran the old shader's work twice). city_buildings_busiest 2.6 to 2.07 / 2.23 ms (budget kept at 2 ms). White blob fixed (unset texture), tube glow at shop edges, dim rooms and reflections in unlit windows. Verifier: about 7.7, not worse at 2 and 15 m, no line under 6; typecheck, test, quick ok. Gaps in P2-104.",
+      "commit": "37b921b"
+    },
+    {
+      "id": "P2-104",
+      "phase": "P2",
+      "title": "Last building cost cut, lime-green weed patches, hot tube lights",
+      "desc": "From the P2-103 check (partial, about 7.7; cost 2.07 / 2.23 ms vs the signed 2 ms, kept at 2 ms by the orchestrator). Take the last 0.1 to 0.25 ms: bake part roughness into UV2 so the depth prepass reads one attribute (constant roughness measured 1.90 / 2.06), or a lean shader for far modules; profile modules and shells. Lime-green ground blobs in every street shot come from the weeds and moss pass in game/world/plots/ground_cover.gdshader (lines 267 to 281, P2-037: colour boosted 1.35, clumps large): tone down saturation and size so they read as weeds, not paint; a flat bright green strip (median or cycle lane) also shows at 15 m. Night shop edge tubes are a little hot (bloom). Night haveli door texture near-white and flat. CP colonnade cream column bases blown out by day; Janpath piers boxy at night; check angled-wall UV in Lutyens and CP outer circle.",
+      "accept": [
+        "typecheck, test:godot and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T09:29:56.953Z"
     }
   ]
 }
