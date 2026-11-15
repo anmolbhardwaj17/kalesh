@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T09:29:57.008Z",
+  "updated": "2026-11-15T10:21:03.013Z",
   "phases": [
     {
       "id": "P0",
@@ -6389,6 +6389,23 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T09:29:56.953Z"
+    },
+    {
+      "id": "P2-105",
+      "phase": "P2",
+      "title": "Golden hour grade too strong: whole frame orange",
+      "desc": "Owner 2026-11-15 on ig_walk_east_golden (India Gate at golden hour): 'is this sky too orange? color seems too strong'. The whole frame is tinted orange: sky, the pale stone arch (reads yellow), the red paving, the trees. Real Delhi golden hour: low warm sun on lit faces, long shadows, but the sky stays pale blue to hazy cream away from the sun, shadows stay cool and neutral, stone keeps its own colour, haze is warm only near the sun. Rebalance the golden preset (sun colour and strength, sky gradient, fog and haze colour, any global grade or LUT tint, exposure) against dated golden-hour photos of India Gate and Kartavya Path and a WD2 sunset frame, then check dawn and night presets did not shift. Side by side sheet of the same poses before and after beside photos. The kp_west_sun_golden view (owner: the far end of the axis vanishes in the haze) must keep Rashtrapati Bhavan readable.",
+      "accept": [
+        "Afternoon, dawn and night unchanged or better; typecheck, test:godot and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T10:21:03.012Z"
     }
   ]
 }
