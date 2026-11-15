@@ -818,3 +818,15 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 07:58 [P2-082] done: Partial merge. The owner's 14 door, wall and step images on the kit buildings: haveli doors, plank and steel doors, compound gates, ribbed shutters, CP glass doors, awnings, worn steps, contact grime. Verifier: clearly better than main, REALITY_MATCH about 7.3, no line under 6; typecheck and tests ok; surface cost 0.1 ms of 0.3. city_buildings_busiest over budget before this task too (noisy). Gaps in P2-095.
 - 2026-11-15 08:40 [P2-096] added: Vehicles follow-up: traffic spacing, wear, LODs, buses and trucks, parked models
 - 2026-11-15 08:40 [P2-054] done: Partial merge. 12 of the owner's 20 models in the game (player auto, Ola scooter, Ertiga car, white Innova patrol; 8 traffic types), simplified to 7k to 25k triangles with LODs and one atlas each; 8 rejected with reasons on their cards. Verifier: clearly better than main, REALITY_MATCH about 7.0, no line under 6; typecheck, quick and vehicle scenarios ok; handling and colliders unchanged; cost same as stand-ins. Gaps in P2-096.
+- 2026-11-15 08:42 added 18 tasks: P2-097, P2-098, P6-001, P7-005, P7-006, P7-007, P7-008, P8-003, P8-004, P8-005, P8-006, P11-002, P11-003, P11-004, P11-005, P11-006, P11-007, P11-008
+- 2026-11-15 08:42 [P2-039] edited: desc
+- 2026-11-15 08:42 [P7-001] edited: desc+
+- 2026-11-15 08:42 [P7-002] edited: desc
+- 2026-11-15 08:42 [P7-003] edited: desc+, accept+
+- 2026-11-15 08:42 [P7-003] deps now: P7-005
+- 2026-11-15 08:42 [P7-004] edited: desc+
+- 2026-11-15 08:42 [P8-001] edited: desc
+- 2026-11-15 08:42 [P8-002] edited: title, desc, accept
+- 2026-11-15 08:42 [P11-001] edited: title, desc
+- 2026-11-15 08:42 [P2-090] done: Replan after the scope trim: GAME.md districts and reasons to visit, DELHI_WORLD.md 0.5 map with far-block rule, milestones re-homed (all 67 kept), map sketch; 18 new tasks (P2-097 to P11-008), edits to P2-039, P7-001 to P7-004, P8-001, P8-002, P11-001; phase edits saved for after P2-097. Self-check: JSON parses, no markers.
+- 2026-11-15 08:42 [P2-089] done: District table and side chains 13 to 15 in GAME.md 'Districts and reasons to visit'; city life and chain tasks added (P6-001, P7-007, P7-008, P8-005, P8-006). Done with the P2-090 replan.

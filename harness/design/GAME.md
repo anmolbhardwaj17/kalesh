@@ -58,11 +58,11 @@ Signed: chapters with a lead (owner, 2026-11-10). The auto driver leads first (o
 |---|---|---|---|---|
 | 1 | Sawari | CP, ITO, New Delhi station, Chandni Chowk, Red Fort (the pilot) | The bag, the dead passenger, Meera on Bittu's trail, Danny hired; three-way chase to Red Fort. Ends on a call: "Gurugram mein milte hain." | about 10 |
 | 2 | Paisa | Gurugram towers, Cyber City, Laxmi Nagar, Kashmere Gate ISBT, Delhi Gymkhana | Follow the money; Bittu's family threatened; a forced alliance; a tower heist; Sethi at a charity gala | about 13 |
-| 3 | Gaddari | Vasant Kunj, Khan Market, Nizamuddin, the airport | Khanna's betrayal; the fake encounter order; Bittu's brother arrested; the runway chase | about 13 |
-| 4 | Jalaawatan | Yamuna floodplains, Shahdara, Noida, Malcha Mahal | Exile in a basti marked for demolition; Danny's playable flashback of the fire night; the woman at Malcha Mahal | about 13 |
+| 3 | Gaddari | Khan Market, Hauz Khas, Mehrauli with Sanjay Van, ITO press row, Nizamuddin, Malcha Mahal, the airport | Khanna's betrayal; the fake encounter order; Bittu's brother arrested; the runway chase | about 13 |
+| 4 | Jalaawatan | The Yamuna floodplain (the Bela basti), Laxmi Nagar and its back lanes, the Seva hospital by AIIMS, Paharganj, the Loha Pul and the Old Delhi rail yard, Malcha Mahal | Exile in a basti marked for demolition; Danny's playable flashback of the fire night; the woman at Malcha Mahal | about 13 |
 | 5 | Kalesh | Core Delhi: Lutyens, Kartavya Path, India Gate, CP, Chandni Chowk, Red Fort | Election night; the finale ends at dawn on the Red Fort ramparts at 6:10; 3 endings plus a hidden fourth | about 13 |
 
-- **Side content** (not counted in the story total): endless per-character city life (fares, patrol calls, contact jobs); 30 to 40 stranger missions in chains of 2 to 4; activities (auto race, Metro race, street fights, kite fights, gali cricket); discovery collectibles linked to the mysteries (the three missing pages, 6:10 marks, the radio host, the first passenger's name in every newspaper).
+- **Side content** (not counted in the story total): endless per-character city life (fares, patrol calls, contact jobs); 30 to 40 stranger missions in chains of 2 to 4; activities (auto race, Metro race, street fights, kite fights, gali cricket); discovery collectibles linked to the mysteries (the three missing pages, 6:10 marks, the radio host, the first passenger's name in every newspaper). Every district has a reason to visit: see "Districts and reasons to visit".
 - Each act ends on a merged peak mission; acts 2 to 5 have their own mission lists written by the content writer (STORY.md) before their phase is planned.
 - The Act 1 list is in "Milestones" below and in `harness/data/milestones.json`.
 
@@ -211,7 +211,7 @@ A tag changes only with a decisions.md entry. Each phase plan checks this list a
 | DTC bus | RELEASE | Drivable, slow |
 | Cycle rickshaw, e-rickshaw | RELEASE | Old Delhi traffic; e-rickshaw drivable |
 | Helicopter or drone (police, wanted top level) | RELEASE | AI only; never player flown in the first release |
-| Boats on the Yamuna | LATER | |
+| Boats on the Yamuna | RELEASE (Act 4 only) | Moved from LATER 2026-11-15 (P2-090): M52 needs a fisherman's boat and a police boat on the river at night. Free boating stays LATER |
 | Metro as a ride (fast travel between stations) | LATER | The Metro train runs on its track as scenery from RELEASE |
 
 ### Vehicle actions
@@ -289,8 +289,8 @@ A tag changes only with a decisions.md entry. Each phase plan checks this list a
 | Time of day: hot hazy afternoon, golden evening | SLICE | Owner's test lights; night RELEASE |
 | Full day and night cycle | RELEASE | |
 | Weather: winter fog, monsoon rain | LATER | |
-| First release map: the whole centre at true scale with Laxmi Nagar, plus the far south (Qutub, Vasant Kunj, the airport, Gurugram) | RELEASE | About 68 km2, one seamless city |
-| Later unlocks (Noida, Shahdara, Akshardham) | LATER | |
+| First release map: the whole centre at true scale with Laxmi Nagar and the south tongue to AIIMS and Hauz Khas, plus the far south (Mehrauli with Qutub and Sanjay Van, the airport, Gurugram) | RELEASE | About 75 km2 (estimate, scope trim 2026-11-15), one seamless city |
+| DLC later (North Campus, Kamla Nagar and Majnu ka Tilla; Noida with the Lotus Temple) | LATER | Dropped from the plan 2026-11-15: Shahdara, Vasant Kunj, Lajpat and Sarojini, Chhatarpur, Saket and Tughlaqabad. Akshardham and the Noida towers are skyline only |
 | Interiors (a few: police station, safe houses, a dhaba) | RELEASE | Most buildings closed |
 
 ### Progression and economy
@@ -397,15 +397,53 @@ Camera (owner: third person behind):
 Signed in the map round (owner, 2026-11-10), changed on the stitch shot (owner, 2026-11-11) and fixed by the architecture sign-off (owner, 2026-11-11). Details in `harness/design/DELHI_WORLD.md` section 0, `MAP_REPAIR.md` "District frames and stitching" and TECH.md "World layout".
 - **One seamless open city.** No islands, no empty ground between places, no visible borders. Streets run straight through as one road network. "smaller than gta5 but not too small to feel boring and not vast" (owner).
 - **The centre at true scale.** Central Delhi is one continuous real piece, built from OSM data at its real size and positions: Kashmere Gate to Nizamuddin, Karol Bagh and the Ridge to the Yamuna, and Laxmi Nagar across the river. Every direction and distance inside it is real. The places between the famous ones (Paharganj, Daryaganj, Mandi House, Pragati Maidan and the rest) are real streets too.
-- **The far south pulled closer on its real bearing.** Mehrauli with Qutub, Vasant Kunj, the airport and Gurugram Cyber City sit in their real direction from India Gate at half their real distance (owner). Gurugram is about 9.5 km from India Gate, about 5 minutes by car. Roads to them carry their real names (Aurobindo Marg, NH-48, MG Road), lined with generated Delhi-style city blended from the neighbouring areas.
+- **The south tongue at true scale (scope trim, 2026-11-15).** The centre runs south along Aurobindo Marg to AIIMS and Safdarjung (real position, owner) and on to Hauz Khas Village, all at their real places. The Barapullah elevated road joins it to Nizamuddin.
+- **The far south pulled closer on its real bearing.** Mehrauli with Qutub and Sanjay Van, the airport and Gurugram Cyber City sit in their real direction from India Gate. Within 8 km of India Gate everything is at its real position; a far block sits at 8 km plus 0.35 of the rest (Qutub 9.0 km, the airport 10.7 km, Cyber City 11.8 km, about 5 minutes by car). This replaces "half the real distance", which would have put Qutub on top of AIIMS (DELHI_WORLD.md section 0). Roads to them carry their real names (the Ring Road south arc to Dhaula Kuan, NH-48, the airport road, Aurobindo Marg, MG Road), lined with generated Delhi-style city blended from the neighbouring areas, and every area changes gradually along them.
 - No rotation and no mirroring anywhere; north is up on the map.
 - **Stages** (owner):
   - **Pilot** (Act 1 and the slice): the pilot centre, about 20 km2: Connaught Place with Jantar Mantar, India Gate, ITO with Pragati Maidan, Chandni Chowk with Red Fort, and Paharganj with the New Delhi station, GB Road and everything between them.
-  - **First release:** the rest of the centre (Kashmere Gate with ISBT, Lutyens and Delhi Gymkhana, Khan Market, Lodhi and the Golf Club, Nizamuddin with Humayun's Tomb, the Ridge with Malcha Mahal, the Yamuna and its bridges, Laxmi Nagar), then Qutub, Vasant Kunj, the airport and Gurugram. About 68 km2.
-  - **Later unlocks:** Noida, Shahdara, Akshardham.
+  - **First release:** the rest of the centre (Kashmere Gate with ISBT, Karol Bagh, Sadar Bazar, Khari Baoli and Daryaganj, Rashtrapati Bhavan, Purana Qila and the Zoo, Raj Ghat, Lutyens and Delhi Gymkhana, Khan Market, Lodhi and the Golf Club, Nizamuddin with Humayun's Tomb, the Ridge with Malcha Mahal, the Yamuna and its bridges, Laxmi Nagar, the south tongue with AIIMS and Hauz Khas), then Mehrauli with Qutub and Sanjay Van, the airport and Gurugram. About 75 km2 (estimate).
+  - **Act 4 places:** the Bela basti on the east-bank floodplain, the Loha Pul and the Old Delhi rail yard (phase P11).
+  - **DLC later:** North Campus, Kamla Nagar and Majnu ka Tilla; Noida with the Lotus Temple. Not built: Shahdara, Vasant Kunj, Lajpat and Sarojini, Chhatarpur, Saket and Tughlaqabad (owner, 2026-11-15: every place must give something no other place gives).
 - Hero landmarks first: Connaught Place circle, India Gate, Red Fort (owner).
-- Story places (owner): GB Road (treatment in the respect rule), Jantar Mantar (protests), Vasant Kunj, Delhi Gymkhana, the Golf Club, Khan Market, and Malcha Mahal as the haunted place.
+- Story places (owner): GB Road (treatment in the respect rule), Jantar Mantar (protests), Delhi Gymkhana, the Golf Club, Khan Market, and Malcha Mahal as the haunted place. Vasant Kunj's rich set moved to Hauz Khas and the Mehrauli farmhouses (scope trim).
 - The map pipeline and engine are set by the architecture sign-off (TECH.md, MAP_REPAIR.md).
+
+## Districts and reasons to visit
+
+Owner 2026-11-15 (P2-089, P2-090): every kept district gives the player a reason to go there: at least one main story beat or a side chain, plus city life weighted to send each lead there, a discovery and one local activity. Missions that were set in dropped places moved to kept places of the same kind (milestones.json summaries). The P6 city life systems read a per-district table (fares, patrol calls and jobs weighted by district and time of day, activity anchors, discovery spots), so each new district adds rows, not code. Side chain numbers are STORY_OUTLINE.md section 10; 13 to 15 are new.
+
+| District | Main story beats | Side chain | City life (fares, calls, jobs) | Discovery and local activity |
+|---|---|---|---|---|
+| D01, D02 Connaught Place, Jantar Mantar, police HQ (Jai Singh Road) | M02, M33 (shoot path), M54, M55, M56, M62 | 1 Akhbaar Chacha (Driver) | The driver's main stand at the Metro exits; protest and pickpocket calls; fixer meets in the colonnades | CP laps; CP circle stamp |
+| D03 India Gate, Kartavya Path, Rashtrapati Bhavan and Parliament | M61 (Vijay Chowk to India Gate) | none (main beat) | Evening family fares; VIP route duty for the cop | C-Hexagon night laps; stamps for India Gate and Rashtrapati Bhavan. The War Memorial is a no-combat zone |
+| D04 ITO, Pragati Maidan, press row on BSZ Marg | M03, M09, M25, M29 (NewsTez studio), M46 (route) | none (main beats) | The cop's station; crash and barricade calls on the flyovers | Flyover sprint; the tunnel run |
+| Purana Qila and the Zoo (D04 edge) | M46 (the High Court on Sher Shah Road) | 15 Chidiyaghar (Cop) | Family fares at the zoo gate; "animal loose on Mathura Road" calls | Purana Qila night sound and light (photo spot); stamp |
+| D05 Lutyens and Delhi Gymkhana | M19, M22, M60 | none (main beats) | VIP convoy duty (cop); tail-a-car jobs (fixer); bungalow staff fares | Tree tunnel roads at night; Gymkhana stamp |
+| D06 Khan Market, Lodhi Garden, Golf Club | M26 (start), M59 | none (main beats) | Rich client jobs (fixer); cafe fares | Lodhi tombs stamp; morning walkers (atmosphere) |
+| D07 Paharganj and New Delhi station | M01, M07, M41, M51 | 10 Akhada (Fixer) | Station fares; tout and theft calls; the fixer's hotel contacts | Paharganj street fight rounds |
+| D08 GB Road | M15, M16, M17 | 11 Rani's new life (Driver and Cop) | Cop rescue calls only | No activity on purpose (respect rule) |
+| D09 Chandni Chowk, Red Fort, Jama Masjid | M04, M05, M10, M57, M63, M64, M65, M66 | 2 Dadi's son (Driver) | Rickshaw and porter fares; bazaar calls; pickups for contacts | Kite fights on the roofs; gali cricket; Red Fort stamp |
+| Khari Baoli and Sadar Bazar (D09) | M58 (Sethi's party office in Sadar Bazar), M63 (Gadodia Market roof) | 7 Kabootarbaaz (Fixer) | Wholesale delivery and debt jobs; porter fares | "Collect the debt" through the wholesale lanes; Gadodia rooftop view |
+| Daryaganj (D09) | M14 | none (main beat) | Book market and press fares | Missing page 1; the Sunday book bazaar hunt |
+| D10 Kashmere Gate and ISBT | M17, M18 | none (main beats) | Bus arrival fares; smuggling-by-bus jobs; bus bay calls | ISBT arrivals fare rush; the old gate stamp |
+| D11 Yamuna, Raj Ghat, Loha Pul, the Bela basti on the floodplain | M28, M34, M39, M46, M49 (Old Delhi rail yard), M50, M52, M53 (barricades by Raj Ghat) | 9 Gullu ki Maa (Cop) | Floodplain fares for basti families; river patrol calls; ghat atmosphere at night | Race the train across the Loha Pul; Raj Ghat stamp (memorial: quiet, no combat) |
+| D12 Laxmi Nagar and Shakarpur | M11, M34, M39, M40 (Shakarpur den), M47 | 8 Neetu's exam (Cop, coaching centres) | The driver's home stand; coaching crowd fares; the fixer's East Delhi deals | Metro race under the Blue Line; gali cricket |
+| D16 Nizamuddin and Humayun's Tomb | M29 (chase end), M30 | none (main beats) | Train arrival fares at Nizamuddin station | Qawwali nights (atmosphere only); Humayun's Tomb stamp |
+| D17 Ridge and Malcha Mahal | M31, M44 | 12 The ghost fares (Driver) | Few: the ridge road at night | Fog nights; the Malcha Mahal mystery |
+| D23 AIIMS, Safdarjung, INA, Dilli Haat, the Sethi Seva hospital (invented) | M20, M43, M48 (the Seva hospital beside AIIMS); M11 points there | 13 Bahar wale (Driver) | Ambulance and patient fares; crowd calls at the OPD gates; medicine and bed "arrangement" jobs shown as the racket they are | Ambulance run against the clock; Dilli Haat food and INA Market stamps |
+| D24 Karol Bagh, Gaffar Market, the Hanuman statue | M12 (the phone unlocked at Gaffar Market) | 3 Band master (Driver, wedding shopping) | Shopper fares; parking chaos calls; parts and phone jobs | Market haggling; Hanuman statue stamp (the Metro runs past it) |
+| D26 Hauz Khas Village and Deer Park | M26 (the meet by the lake) | 5 Reel Pinky (Fixer, her home turf) | Night fares from the bars with twists; bar fight calls; door and VIP jobs | Hauz Khas nights: the lake, bars, the madrasa ruins; stamp |
+| D18 Dhaula Kuan and the Ring Road south arc | M35 (route), M37 (barricade at the cloverleaf) | none (main beats) | Highway patrol calls; through fares | Cloverleaf time trial |
+| D20 Mehrauli and Qutub | M32 (MG Road), M33 (refuse path) | 4 The cartographer (any lead; Bakshi lives in Mehrauli) | Tourist fares; ruins patrol at night | On-foot ruins run; Qutub Minar stamp |
+| D25 Sanjay Van | M27 (the farmhouse on its edge, escape through the forest), M33 (refuse path, the Lal Kot walls) | 14 Raat ka chowkidar (Cop) | Night patrol calls; the farmhouse belt's guard jobs | The Sanjay Van ghost story at night (owner) |
+| D21 IGI Airport T3 and Aerocity | M35, M36, M37, M38 | none (main beats) | Long, well paid airport fares; smuggling jobs; perimeter patrol | Airport fare rush; T3 stamp |
+| D22 Gurugram Cyber City | M12, M13, M21, M23, M24 | 6 Jhatpat riders (Driver) | Late night corporate fares; delivery jobs | Night auto race on the empty expressway; Rapid Metro race |
+
+New side chains (2 missions each; the content writer keeps the stranger total near 40 by shortening chains 1 and 4 to 3 missions):
+- **13 Bahar wale (Driver, Acts 2 to 5).** Families who wait for days outside AIIMS between the station, the night shelter and the OPD queue. Bittu drives one family through the city; the last ride lands on the day Amma's own care is decided. Respect: a real condition shown honestly; the families have names, humour and their own plans.
+- **14 Raat ka chowkidar (Cop, Acts 3 and 4).** A night watchman says the old walls of Lal Kot in Sanjay Van walk at night. Meera finds the farmhouse guards' smuggling path (M27) and one thing she cannot explain. Mystery 3 stays unanswered.
+- **15 Chidiyaghar (Cop, Acts 2 and 3).** A zoo keeper's tip: Bhola's trucks use the zoo's Mathura Road service gate at night. Ends in a truck chase past Purana Qila. No harm to animals is shown.
 
 ## Milestones
 
