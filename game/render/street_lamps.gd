@@ -20,6 +20,7 @@
 ## Made by stylised_b.gd decorate_environment; it calls set_night() on every relight. No world stream: nothing is made.
 extends Node3D
 
+const Lib := preload("res://render/materials/material_library.gd")
 const Meshes := preload("res://render/street_lamp_meshes.gd")
 const Place := preload("res://render/street_lamp_place.gd")
 const HEAD_SHADER := preload("res://render/shaders/lamp_head.gdshader")
@@ -151,13 +152,12 @@ var stats := {"lamps": 0, "wall": 0, "lit": 0, "sheen": 0, "decals": 0, "lightM"
 
 
 func _ready() -> void:
-	var pole_mat := StandardMaterial3D.new()
-	pole_mat.albedo_color = Color(0.5, 0.51, 0.5)
-	pole_mat.roughness = 0.55
-	pole_mat.metallic = 0.4
-	pole_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# galvanised steel from the material library (P2-083): spangle, rust where water sits, splash and dust at the foot
+	# (a pole's origin stands on the ground; a wall bracket hangs on its wall, so it has no foot)
+	var pole_mat := Lib.surface("metal_galvanised", {"cull": false})
+	var bracket_mat := Lib.surface("metal_galvanised", {"cull": false, "contact": 0})
 	_poles = _mm("Poles", Meshes.pole(POLE_H, ARM), pole_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
-	_brackets = _mm("Brackets", Meshes.bracket(BRACKET), pole_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_brackets = _mm("Brackets", Meshes.bracket(BRACKET), bracket_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 	_head_mat.shader = HEAD_SHADER
 	_glow = _mm("Heads", Meshes.head(), _head_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, true)
 	_halo_mat.shader = HALO_SHADER

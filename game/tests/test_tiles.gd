@@ -253,7 +253,9 @@ func test_the_road_look_gives_tile_road_materials_its_shader_and_the_style_grid(
 	var sb: RefCounted = load("res://render/styles/stylised_b.gd").new(load("res://render/styles/stylised_b.tres"), load("res://render/styles/light_afternoon.tres"))
 	var got: Material = sb.material_for(stand["kerb"])
 	t.ok(got is ShaderMaterial and (got as ShaderMaterial).get_shader_parameter("surface") == 5, "look B swaps the kerb stand-in for the road shader's kerb")
-	t.ok(sb.material_for(stand["footpath"]) is StandardMaterial3D, "the footpath keeps its flat twin")
+	# (P2-083) a tile material the road look does not draw is a material library surface, never a flat twin
+	var fp: Material = sb.material_for(stand["footpath"])
+	t.ok(fp is ShaderMaterial and str(fp.get_meta("lib_id", "")) == "paving_footpath", "the footpath is the library's paving (the footway of the plots cover in the city, world_stream.gd)")
 
 
 func test_the_mark_and_kerb_rework_of_the_largest_pilot_tile_stays_small() -> void:

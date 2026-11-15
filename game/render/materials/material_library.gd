@@ -1,0 +1,282 @@
+## The material library (P2-083, STYLE_BIBLE.md "Hard rule: every surface is a material"): the one place a kit, a prop,
+## a road or a tile surface gets its material from, and the one place the audit asks what a material is.
+## The registry is game/data/materials.json: an id per material with its class, the shader family that draws it and
+## the layers it carries (albedo detail, depth, roughness, wear and dirt). Three ways in:
+##   Lib.surface(id, opts)   a material of the general library shader (lib_surface.gdshader: concrete, pavers, stone,
+##                           plaster, painted and bare metal, earth, water, wood, plastic), shared per id and options.
+##                           For props and kits: `Lib.surface("metal_painted")` tints by vertex colour;
+##                           opts {tone: Color (sRGB, as drawn), tone2, wear, contact, piece: Vector2, cull: false}.
+##   Lib.tile(name, cover)   the id of a bake tile material (road, footpath, wall, ...): the look gives the tile
+##                           stand-in that material (stylised_b.gd material_for).
+##   Lib.tag(material, id)   marks a material some other shader family made (roads, facades, tunnels) with its id;
+##                           most are found without a tag from their shader file (`shaders` in the registry).
+## And one way out: Lib.describe(material) -> {id, family, class, detail, depth, rough, wear, exempt, debt} or
+## {id: ""} for a material the library does not know (the audit fails those: game/debug/material_probe.gd).
+## Static and main thread only (materials are made at setup, never on the worker threads).
+extends RefCounted
+
+const FILE := "res://data/materials.json"
+const SURFACE := preload("res://render/materials/lib_surface.gdshader")
+const NOISE := "res://world/kits/textures/kit_noise.png"
+## Metadata on a material: its library id.
+const META := "lib_id"
+## The wear masks an entry may name, and the depth and detail kinds.
+const WEAR := ["contact", "edge", "streak", "dust", "stain", "variation", "blend"]
+const DEPTH := ["bump", "normal", "parallax", "geometry", "none"]
+const DETAIL := ["procedural", "image", "both"]
+## Classes whose seams must carry a contact layer (a wall on the ground, a floor at a wall or a kerb).
+const NEEDS_CONTACT := ["wall", "stone", "concrete", "paving", "kerb", "facade", "ground"]
+
+static var _data := {}
+static var _cache := {}
+static var _tile := {}
+static var _tile_cover := {}
+static var _cover: Texture2D = null
+static var _cover_rect := Vector4(0, 0, 1, 1)
+static var _detail := 1.0
+
+
+## The registry (read once).
+static func data() -> Dictionary:
+	if _data.is_empty():
+		var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE))
+		if not (j is Dictionary):
+			push_warning("material library: %s does not parse" % FILE)
+			return {}
+		_data = j
+		var mats: Dictionary = _data.get("materials", {})
+		for id: String in mats:
+			for name: String in (mats[id] as Dictionary).get("tile", []):
+				# the first entry that names a tile material is its default
+				if not _tile.has(name):
+					_tile[name] = id
+			for name: String in (mats[id] as Dictionary).get("tile_cover", []):
+				_tile_cover[name] = id
+	return _data
+
+
+static func ids() -> PackedStringArray:
+	return PackedStringArray((data().get("materials", {}) as Dictionary).keys())
+
+
+static func has(id: String) -> bool:
+	return (data().get("materials", {}) as Dictionary).has(id)
+
+
+## The registry entry of an id ({} when unknown).
+static func entry(id: String) -> Dictionary:
+	return (data().get("materials", {}) as Dictionary).get(id, {})
+
+
+## The library id of a bake tile material ("" when the registry names none). `cover`: the tile folder has the plots
+## cover image, so the open ground and the footways draw with it.
+static func tile(name: String, cover := false) -> String:
+	data()
+	if cover and _tile_cover.has(name):
+		return _tile_cover[name]
+	return _tile.get(name, "")
+
+
+## The plots cover image (plot_dress.gd ground_materials): floors of the library read their seams from it (metres to
+## the road edge and to the buildings). Set before the first tile draws; null takes it away.
+static func set_cover(field: Texture2D, rect: Vector4) -> void:
+	_cover = field
+	_cover_rect = rect
+	for m: ShaderMaterial in _cache.values():
+		_apply_cover(m)
+
+
+## The audit's A/B: 0 draws every library surface as the plain tone it replaced, 1 the material.
+static func set_detail(v: float) -> void:
+	_detail = v
+	for m: ShaderMaterial in _cache.values():
+		m.set_shader_parameter("detail", v)
+
+
+## A material of the general library shader for `id` (an entry with a `surface`), shared by everything that asks for
+## the same id and options. Null for an id the registry does not draw with lib_surface.
+static func surface(id: String, opts := {}) -> ShaderMaterial:
+	var e := entry(id)
+	if not e.has("surface"):
+		push_warning("material library: no surface entry '%s'" % id)
+		return null
+	var key := id if opts.is_empty() else "%s|%s" % [id, JSON.stringify(_plain(opts))]
+	if _cache.has(key):
+		return _cache[key]
+	var s: Dictionary = e.surface
+	var m := ShaderMaterial.new()
+	m.shader = _two_sided() if opts.get("cull", true) == false else SURFACE
+	m.resource_name = "lib_%s" % id
+	m.set_meta(META, id)
+	m.set_shader_parameter("lib_noise", load(NOISE))
+	m.set_shader_parameter("kind", int(s.get("kind", 0)))
+	m.set_shader_parameter("tone", _lin(opts.get("tone", Color.html(str(s.get("tone", "#808080"))))))
+	m.set_shader_parameter("tone2", _lin(opts.get("tone2", Color.html(str(s.get("tone2", s.get("tone", "#808080")))))))
+	m.set_shader_parameter("rough", float(opts.get("rough", s.get("rough", 0.9))))
+	m.set_shader_parameter("metal", float(opts.get("metal", s.get("metal", 0.0))))
+	m.set_shader_parameter("wear", float(opts.get("wear", s.get("wear", 0.5))))
+	var piece: Variant = opts.get("piece", s.get("piece", [0.3, 0.3]))
+	m.set_shader_parameter("piece", piece if piece is Vector2 else Vector2(float(piece[0]), float(piece[1])))
+	m.set_shader_parameter("joint", float(opts.get("joint", s.get("joint", 0.008))))
+	m.set_shader_parameter("contact_mode", int(opts.get("contact", s.get("contact", 0))))
+	m.set_shader_parameter("use_color", float(opts.get("use_color", s.get("use_color", 0.0))))
+	m.set_shader_parameter("detail", _detail)
+	_apply_cover(m)
+	_cache[key] = m
+	return m
+
+
+## Marks a material with its library id (for a material whose shader file alone does not say which entry it is).
+static func tag(m: Material, id: String) -> Material:
+	if m != null:
+		m.set_meta(META, id)
+	return m
+
+
+## The stand-in kit's vertex colour materials (game/scenes/standin/kit.gd materials(): satin, metal, paint) of a system
+## that builds static world pieces from them (infrastructure kits, landmark parts): tagged so the look draws them as
+## library surfaces tinted by the vertex colour instead of flat colours. Not for anything that moves (the patterns
+## are fixed in the world).
+const KIT_KEYS := {"metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin"}
+## The same for the boundary walls, posts and site props of the plots (plot_dress.gd): their painted masonry too
+## (a coloured wall had no texture at all in the stand-in shader), and their iron.
+const PLOT_KEYS := {"matte": "kit_masonry", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin"}
+
+
+static func tag_kit(materials: Dictionary, keys := KIT_KEYS) -> void:
+	for k: String in keys:
+		if materials.has(k):
+			tag(materials[k], keys[k])
+
+
+## The library id of a material, "" when the library does not know it: its tag, else its shader file (and the int
+## uniform the registry names), else its resource_name.
+static func id_of(m: Material) -> String:
+	if m == null:
+		return ""
+	if m.has_meta(META):
+		return str(m.get_meta(META))
+	var d := data()
+	if m is ShaderMaterial and (m as ShaderMaterial).shader != null:
+		var rule: Variant = (d.get("shaders", {}) as Dictionary).get((m as ShaderMaterial).shader.resource_path)
+		if rule is String:
+			return rule
+		if rule is Dictionary and (rule as Dictionary).has("param"):
+			var v: Variant = (m as ShaderMaterial).get_shader_parameter(str(rule.param))
+			var k := str(int(v)) if v != null else "0"
+			return str((rule.ids as Dictionary).get(k, rule.get("other", "")))
+		return ""
+	return str((d.get("names", {}) as Dictionary).get(m.resource_name, ""))
+
+
+## What the library knows of a material: {id, family, class, detail, depth, rough, wear: [..], exempt, debt: {..}};
+## id "" (and nothing else) for a material it does not know.
+static func describe(m: Material) -> Dictionary:
+	var id := id_of(m)
+	var e := entry(id)
+	if id == "" or e.is_empty():
+		return {"id": ""}
+	return {
+		"id": id, "family": str(e.get("family", "")), "class": str(e.get("class", "")), "detail": str(e.get("detail", "")),
+		"depth": str(e.get("depth", "none")), "rough": bool(e.get("rough", false)), "wear": e.get("wear", []),
+		"exempt": str(e.get("exempt", "")), "debt": e.get("debt", {}),
+	}
+
+
+## What the registry itself gets wrong, as sentences ([] when sound): every entry has a class and a family; an entry
+## that is not exempt names its detail, a depth and at least one wear mask (or lists the gap as debt), and a contact
+## mask where its class meets the ground; every shader rule points at an entry. Pure; game/tests/test_materials.gd.
+static func problems(d: Dictionary) -> PackedStringArray:
+	var out := PackedStringArray()
+	var mats: Dictionary = d.get("materials", {})
+	for id: String in mats:
+		var e: Dictionary = mats[id]
+		if str(e.get("class", "")) == "" or str(e.get("family", "")) == "":
+			out.append("%s: no class or family" % id)
+		if e.has("exempt"):
+			if str(e.exempt).length() < 12:
+				out.append("%s: an exempt entry says why" % id)
+			continue
+		var debt: Dictionary = e.get("debt", {})
+		if not str(e.get("detail", "")) in DETAIL:
+			out.append("%s: detail is one of %s" % [id, DETAIL])
+		if not str(e.get("depth", "")) in DEPTH:
+			out.append("%s: depth is one of %s" % [id, DEPTH])
+		elif str(e.depth) == "none" and not debt.has("depth"):
+			out.append("%s: no depth layer and no debt entry for it" % id)
+		var wear: Array = e.get("wear", [])
+		for w: Variant in wear:
+			if not str(w) in WEAR:
+				out.append("%s: unknown wear mask '%s'" % [id, w])
+		if wear.is_empty() and not debt.has("wear"):
+			out.append("%s: no wear mask and no debt entry for it" % id)
+		if str(e.get("class", "")) in NEEDS_CONTACT and not "contact" in wear and not debt.has("contact"):
+			out.append("%s: a %s meets the ground or a wall and has no contact mask" % [id, e.get("class", "")])
+		if str(e.get("family", "")) == "lib_surface" and not e.has("surface"):
+			out.append("%s: a lib_surface entry needs its surface uniforms" % id)
+	var shaders: Dictionary = d.get("shaders", {})
+	for path: String in shaders:
+		var rule: Variant = shaders[path]
+		var named := []
+		if rule is String:
+			named = [rule]
+		elif rule is Dictionary and (rule as Dictionary).has("ids"):
+			named = (rule.ids as Dictionary).values()
+			if rule.has("other"):
+				named.append(rule.other)
+		for id: Variant in named:
+			if not mats.has(str(id)):
+				out.append("%s: names '%s', which is no entry" % [path, id])
+	for name: String in (d.get("names", {}) as Dictionary):
+		if not mats.has(str(d.names[name])):
+			out.append("names.%s: '%s' is no entry" % [name, d.names[name]])
+	return out
+
+
+## Forgets the made materials (tests).
+static func reset() -> void:
+	_cache.clear()
+	_cover = null
+	_detail = 1.0
+	_two = null
+
+
+static func _apply_cover(m: ShaderMaterial) -> void:
+	if int(m.get_shader_parameter("contact_mode")) != 3 and not m.has_meta("lib_wants_cover"):
+		return
+	m.set_meta("lib_wants_cover", true)
+	if _cover == null:
+		# no cover image in this tile folder: the floor has no seam data
+		m.set_shader_parameter("contact_mode", 0)
+		return
+	m.set_shader_parameter("contact_mode", 3)
+	m.set_shader_parameter("cover_field", _cover)
+	m.set_shader_parameter("cover_rect", _cover_rect)
+
+
+static func _lin(c: Variant) -> Vector3:
+	var col: Color = c if c is Color else Color.html(str(c))
+	var l := col.srgb_to_linear()
+	return Vector3(l.r, l.g, l.b)
+
+
+## Options as plain JSON values, so a cache key is stable.
+static func _plain(opts: Dictionary) -> Dictionary:
+	var out := {}
+	var keys := opts.keys()
+	keys.sort()
+	for k: Variant in keys:
+		var v: Variant = opts[k]
+		out[str(k)] = (v as Color).to_html() if v is Color else (str(v) if v is Vector2 else v)
+	return out
+
+
+static var _two: Shader = null
+
+
+## The library shader drawn on both faces (thin sheets: boards, fins).
+static func _two_sided() -> Shader:
+	if _two == null:
+		_two = Shader.new()
+		_two.code = SURFACE.code.replace("cull_back", "cull_disabled")
+	return _two

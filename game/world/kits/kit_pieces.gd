@@ -462,8 +462,10 @@ static func _stair(m: M, _o: Dictionary) -> void:
 		var xb := x0 + (x1 - x0) * float(i + 1) / n
 		var ya := y0 + (0.0 - y0) * float(i) / n
 		var yb := y0 + (0.0 - y0) * float(i + 1) / n
-		m.quad(Vector3(xa, ya, z0), Vector3(xa, ya, z1), Vector3(xa, yb, z1), Vector3(xa, yb, z0)) # riser faces -x
-		m.quad(Vector3(xa, yb, z0), Vector3(xa, yb, z1), Vector3(xb, yb, z1), Vector3(xb, yb, z0)) # tread faces +y
+		# (P2-083) a worn nosing: a small chamfer where the tread meets its riser (a FINE quad, LOD 0 only)
+		m.quad(Vector3(xa, ya, z0), Vector3(xa, ya, z1), Vector3(xa, yb - 0.015, z1), Vector3(xa, yb - 0.015, z0)) # riser faces -x
+		m.fine = true; m.quad(Vector3(xa, yb - 0.015, z0), Vector3(xa, yb - 0.015, z1), Vector3(xa + 0.015, yb, z1), Vector3(xa + 0.015, yb, z0)); m.fine = false
+		m.quad(Vector3(xa + 0.015, yb, z0), Vector3(xa + 0.015, yb, z1), Vector3(xb, yb, z1), Vector3(xb, yb, z0)) # tread faces +y
 	# the flight's underside and its outer stringer
 	m.quad(Vector3(x0, y0 - 0.15, z1), Vector3(x0, y0 - 0.15, z0), Vector3(x1, -0.15, z0), Vector3(x1, -0.15, z1))
 	m.quad(Vector3(x0, y0 - 0.15, z1), Vector3(x1, -0.15, z1), Vector3(x1, 0.0, z1), Vector3(x0, y0 + 0.28, z1))
