@@ -1062,3 +1062,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 21:04 [P2-119] start (attempt 1): Reel renderer v2: owner's text styles, title card, old-build before shots, grade
 - 2026-11-15 21:04 [P2-119] done: Motion engine on Remotion reads edit.json timelines: live game plates, clean-matte cutouts, the owner's locked text system, simple bright and dark collage presets, old-build before plates, landscape and vertical; prims.gd crash fix. India Gate sample 6/10 by its builder; place only, clean, still soft in pacing and light. Self-check: typecheck, vitest 1278, Godot 209, quick 17/17.
 - 2026-11-15 21:04 [P2-120] start (attempt 2): Brutal audit of the reel system (director, cinematography, editing, styling)
+- 2026-11-15 21:16 [P2-121] edited: accept
+- 2026-11-15 21:16 [P2-122] done: Unbiased Fable audit of the whole system written (harness/reports/audits/SYSTEM_AUDIT.md, published as a private page): 25 findings S1 to S25 with system-level fixes, a direction verdict, the first five changes. First fix applied at once: repeated --accept flags were silently dropped (only the last kept); they now add up.

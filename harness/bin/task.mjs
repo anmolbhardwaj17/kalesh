@@ -55,7 +55,7 @@ const HELP = `Harness task CLI
   log "text"                      Append a line to the journal
 `;
 
-const args = parseArgs(process.argv.slice(2));
+const args = parseArgs(process.argv.slice(2), { repeat: ['accept', 'accept-add'] });
 const cmd = args._[0];
 
 function loadBacklog() { return readJSON(PATHS.backlog); }
