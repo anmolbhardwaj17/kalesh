@@ -863,3 +863,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 16:06 mentor message mmwhp8wyl handled: Honest answer: the trees are not at Watch Dogs 2 or GTA V level yet (checker about 7 on shape and materials). Leaves and bark are made in code, grass is a flat shader with no 3D tufts. Help that matters most: free 3D tree, shrub and grass models (cards added) and the 8 leaf, bark and lawn images.
 - 2026-11-15 16:07 [P2-093] edited: desc+, accept+
 - 2026-11-15 16:07 [P2-093] moved P2 -> P2, priority 2
+- 2026-11-15 16:30 [P2-107] added: Reel pipeline: cinematic camera rig and reel renderer

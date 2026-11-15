@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T10:37:01.754Z",
+  "updated": "2026-11-15T11:00:42.948Z",
   "phases": [
     {
       "id": "P0",
@@ -6431,6 +6431,23 @@
       "notes": [],
       "created": "2026-11-15T10:35:59.953Z",
       "order": 30
+    },
+    {
+      "id": "P2-107",
+      "phase": "P2",
+      "title": "Reel pipeline: cinematic camera rig and reel renderer",
+      "desc": "Owner 2026-11-15: daily cinematic marketing reels (harness/design/REELS.md, CINEMATOGRAPHY.md, .claude/agents/director.md). Build: (1) a cinematic camera rig in game/debug (behind ?debug=1, through the hook contract): spline camera paths from key lists (pos, look-at, fov, roll, focus), easing, dolly zoom, rack focus (camera attributes DOF), procedural handheld shake, speed ramps, time-of-day keys within a shot (time-lapse), HUD and debug overlays hidden, traffic and life running with fixed seeds, sim held while the world streams in before each shot. (2) harness/bin/reel.mjs <date>: reads harness/reports/reels/<date>/storyboard.json (format in CINEMATOGRAPHY.md), renders every shot with Godot Movie Maker at a fixed 60 fps in 1080x1920 (and 1920x1080 on request) at quality settings above live play, takes the shared heavy lock, renders still images (satellite or photo) into shots with pan and zoom, assembles with ffmpeg (cuts: hard, whip, match, flash, wipe, speed ramp; text overlays in a clean font; a short Kalesh title card; optional music file and beat grid from bpm), writes reel.mp4, cover.jpg, a contact sheet for review and caption.txt under harness/reports/reels/<date>/ (gitignored). (3) A drawing animator: draws a technical image (inspector, widths table, flyover lane diagrams, map sketches) line by line or by reveal mask with a moving camera. Prove it with a 10 s sample storyboard of 4 shots (drone rise at India Gate, bumper cam on a CP road, satellite to game wipe at the CP Middle Circle, rack focus) and read its contact sheet.",
+      "accept": [
+        "Render of a 25 s reel finishes in under 30 minutes on this machine under the heavy lock; typecheck, npm test and quick green; hook contract unchanged except additions documented in GAME_HOOKS.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T11:00:42.947Z"
     }
   ]
 }
