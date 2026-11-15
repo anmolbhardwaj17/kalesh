@@ -68,3 +68,8 @@ Every reel uses at least four different cut types, chosen for a reason, never on
 - Real vs game: photo or satellite to game on the beat, wipes and flash cuts, jump cuts between several pairs.
 - Street life: low tracking shots, invisible cuts behind passing traffic, J cuts on horns and engines.
 Storyboard: per shot "cut_in" may be any of the above; per shot "audio_lead_s" (J cut, sound before picture) and "audio_tail_s" (L cut, sound after picture); reel-level "style".
+
+## Owner notes on the first sample (2026-11-15): "too zoomed in, too many transitions, India Gate too crammed, satellite too blurry"
+- Breathe: frame wider. In 9:16 use 18 to 28 mm equivalent for places (vertical fov about 70 to 90 degrees), keep the landmark at about a third to a half of the frame height with sky and ground around it, never filling the frame edge to edge. Tight shots only as a short cutaway.
+- Transitions are seasoning: most cuts are clean hard cuts on the beat; at most 2 or 3 styled transitions (whip, punch, impact) in a 25 s reel, each with a reason. The "four cut types" rule counts J and L cuts and match cuts, which are invisible, not flashy transitions.
+- Satellite and photos must be sharp: use a high resolution single image (Esri or Google at zoom 18 to 19, at least 1080 px wide for the shown area), never a crop of a side-by-side sheet, never zoomed beyond its native resolution; a slow push of 5 to 10 percent at most.
