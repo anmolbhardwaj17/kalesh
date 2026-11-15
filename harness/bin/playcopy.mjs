@@ -99,7 +99,10 @@ async function buildCopy(sha, dest) {
 async function play(copy, extra = []) {
   const g = await resolveGodot({ allowDownload: true });
   console.log(`PLAY ${copy.sha} (${copy.subject}) with Godot ${g.cfg.version}`);
-  const r = spawnSync(g.path, ['--path', copy.project, ...extra], { stdio: 'inherit' });
+  // The owner's play session starts at India Gate (owner 2026-11-15) unless a --spawn=<pin> is given; tests keep the game default.
+  const args = [...extra];
+  if (!args.some((a) => a.startsWith('--spawn='))) { if (!args.includes('--')) args.push('--'); args.push(`--spawn=${process.env.KALESH_PLAY_SPAWN || 'rajpath_india_gate'}`); }
+  const r = spawnSync(g.path, ['--path', copy.project, ...args], { stdio: 'inherit' });
   return r.status ?? 1;
 }
 
