@@ -988,3 +988,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 19:27 mentor message mmwhwec2l handled: Strong direction; three retro samples in Downloads/kalesh_type_samples/RETRO. Agree the edit felt like a slideshow: that is the editor's miss, not the shots. Proposal and questions in the reply.
 - 2026-11-15 19:29 mentor message mmwhwhnz7 handled: Fair: code-made posters cannot reach designer quality. The art director is writing about 10 AI prompt cards in one shared retro style, English first (KALESH title poster and wordmark, five location card templates, a caption strip, a chapter card, a paper texture) for you to make.
 - 2026-11-15 19:30 mentor message mmwhwjb67 handled: Dropped the retro caption label; captions stay the plain film subtitle (one white line in a translucent black box).
+- 2026-11-15 19:21 [P2-119] added: Reel renderer v2: owner's text styles, title card, old-build before shots, grade
+- 2026-11-15 19:21 order set: P2-119, P2-069, P2-083, P2-084
