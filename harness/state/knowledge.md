@@ -25,3 +25,4 @@ Gotchas that hold across every area of this repo, one line each. Area gotchas go
 - A data file or image written into the tile folder must not be a PNG (the Godot importer picks it up): write raw bytes and build the Image with Image.create_from_data (P2-038 plots_cover.bin).
 - Play copy after a merge: run `node harness/bin/playcopy.mjs $(git rev-parse --short origin/main)` (playcopy --verified follows the main checkout's HEAD, which is often a task branch) and confirm the printed sha is the merge (2026-11-15).
 - Merging a branch: resolve conflicts one file at a time (zsh does not split a $U list in for loops; use a while read loop) and grep the result for conflict markers before any commit (2026-11-15, markers reached main twice).
+- GDScript: packed arrays inside a Dictionary are values; `(d.x as PackedVector3Array).append(v)` changes a copy. Take the array out, append, put it back. (P2-096)

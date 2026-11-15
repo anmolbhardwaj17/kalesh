@@ -20,7 +20,8 @@
 //     an ambient occlusion value (depth in the stylised shading).
 //  4. Wheels found as ground-touching round parts (or the tyre class), split out with a pivot at the axle centre.
 //  5. LODs over one vertex buffer (meshoptimizer with normal, colour, uv and class weights): LOD0 (player 25k,
-//     traffic 12k), LOD1 3k (the parked mesh), LOD2 900, a far proxy of about 250 (sloppy).
+//     traffic 12k), LOD1 3k (the parked mesh), LOD2 900, a far proxy of about 250 (permissive with a raised error
+//     cap, sloppy only as the last step; P2-096).
 //  6. Written as nodes (COLOR_0 holds sRGB encoded colour: Godot keeps vertex colour in 8 bits, where linear darks band) body (LOD0 without wheels), lod0..lod2, far, wheel_<i>, all sharing one vertex buffer; the
 //     scene extras carry the parody name, kind, wheels, paint reference, stats and the CC-BY credit.
 // Prints a table row per model and writes tools/vehicles/stats.json.
@@ -538,6 +539,48 @@ function simplify(m, idx, target, sloppy = false, permissive = false) {
   return s;
 }
 
+/** Total length of the open edges (used by one triangle) of an index list: holes a far proxy shows the ground through. */
+export function openEdgeLength(pos, idx) {
+  // vertices are keyed by position (1 mm): a uv or normal seam splits vertices but is no hole
+  const vk = (i) => `${Math.round(pos[i * 3] * 1000)},${Math.round(pos[i * 3 + 1] * 1000)},${Math.round(pos[i * 3 + 2] * 1000)}`;
+  const count = new Map();
+  const ends = new Map();
+  for (let i = 0; i < idx.length; i += 3) {
+    for (let k = 0; k < 3; k++) {
+      const a = idx[i + k];
+      const b = idx[i + ((k + 1) % 3)];
+      const ka = vk(a);
+      const kb = vk(b);
+      if (ka === kb) continue;
+      const key = ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
+      count.set(key, (count.get(key) || 0) + 1);
+      ends.set(key, [a, b]);
+    }
+  }
+  let len = 0;
+  for (const [key, n] of count) {
+    if (n !== 1) continue;
+    const [a, b] = ends.get(key);
+    len += Math.hypot(pos[a * 3] - pos[b * 3], pos[a * 3 + 1] - pos[b * 3 + 1], pos[a * 3 + 2] - pos[b * 3 + 2]);
+  }
+  return len;
+}
+
+/**
+ * The far proxy (P2-096): a permissive collapse of LOD2 (keeps the shape, can open holes where parts were separate) and
+ * the sloppy clustering (closed but shard-like; its flipped faces draw lit past 13 m in vehicle_b.gdshader); the one
+ * with less open edge length wins, so the ground never shows through a far car.
+ */
+function farProxy(m, lod2, target) {
+  const pos = positionsOf(m);
+  const a = simplify(m, lod2, target, false, true);
+  const b = simplify(m, lod2, target, true);
+  const la = openEdgeLength(pos, a);
+  const lb = openEdgeLength(pos, b);
+  m.farPick = la <= lb ? `permissive (open ${la.toFixed(1)} m vs ${lb.toFixed(1)} m)` : `sloppy (open ${lb.toFixed(1)} m vs ${la.toFixed(1)} m)`;
+  return la <= lb ? a : b;
+}
+
 function compact(m, idx) {
   const used = new Int32Array(m.v.length / STRIDE).fill(-1);
   const verts = [];
@@ -876,9 +919,50 @@ async function write(m, lods, wheels, atlas, meta, file) {
   return bin.length;
 }
 
+/**
+ * Paints rectangles of a raw texture flat (models.json `texPaint`, P2-096): real lettering or a plate format baked into
+ * a scanned texture. Each entry {tex: texture index, rect: [x0, y0, x1, y1] in the texture's own pixels, fill:
+ * "mean" (the rectangle's mean colour) or "#rrggbb"}. Changes the in-memory document only.
+ */
+export async function paintTextures(doc, cfg) {
+  const textures = doc.getRoot().listTextures();
+  const by = new Map();
+  for (const e of cfg.texPaint || []) {
+    if (!by.has(e.tex)) by.set(e.tex, []);
+    by.get(e.tex).push(e);
+  }
+  for (const [ti, list] of by) {
+    const t = textures[ti];
+    if (!t) continue;
+    const { data, info } = await sharp(Buffer.from(t.getImage())).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    for (const e of list) {
+      const [x0, y0, x1, y1] = e.rect.map((v) => Math.round(v));
+      let fill = null;
+      if (typeof e.fill === 'string' && e.fill.startsWith('#')) fill = [1, 3, 5].map((k) => parseInt(e.fill.slice(k, k + 2), 16));
+      else {
+        const sum = [0, 0, 0];
+        let n = 0;
+        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+          const o = (y * info.width + x) * 4;
+          for (let c = 0; c < 3; c++) sum[c] += data[o + c];
+          n++;
+        }
+        fill = sum.map((v) => Math.round(v / Math.max(1, n)));
+      }
+      for (let y = Math.max(0, y0); y < Math.min(info.height, y1); y++) for (let x = Math.max(0, x0); x < Math.min(info.width, x1); x++) {
+        const o = (y * info.width + x) * 4;
+        for (let c = 0; c < 3; c++) data[o + c] = fill[c];
+      }
+    }
+    const png = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
+    t.setImage(new Uint8Array(png)).setMimeType('image/png');
+  }
+}
+
 async function buildOne(cfg, io) {
   const t0 = Date.now();
   const doc = await io.read(path.join(RAW_DIR, cfg.file));
+  await paintTextures(doc, cfg);
   const credit = doc.getRoot().getAsset().extras || {};
   // spec/gloss materials (an older Sketchfab export) to metal/rough, so the base colour texture is where we read it
   if (doc.getRoot().listExtensionsUsed().some((e) => e.extensionName === 'KHR_materials_pbrSpecularGlossiness')) await doc.transform(metalRough());
@@ -910,7 +994,8 @@ async function buildOne(cfg, io) {
   const lods = { lod0: m.idx };
   lods.lod1 = simplify(m, lods.lod0, budget[1], false, true);
   lods.lod2 = simplify(m, lods.lod1, budget[2], false, true);
-  lods.far = simplify(m, lods.lod2, budget[3], true);
+  // the far proxy (P2-096): the permissive collapse or the sloppy clustering, whichever leaves less open edge
+  lods.far = farProxy(m, lods.lod2, budget[3]);
   if (wf.wheels.length) lods.body = split(m, lods.lod0, (_c, w) => w < 0);
   // paint reference: the mean linear luminance of the paint class (the shader repaints relative to it)
   let pl = 0;
@@ -928,7 +1013,7 @@ async function buildOne(cfg, io) {
     paint: triCount(m, lods.lod0, (c) => c % 16 === CLASS.paint), atlasPx: atlas ? atlas.size : 0, atlasCells: atlas ? atlas.cells : 0,
     rawTextureMB: +(flat.rawTexBytes / 1048576).toFixed(1), gameTextureMB: atlas ? +((atlas.size * atlas.size * 1.33) / 1048576).toFixed(1) : 0,
     credit: { author: credit.author || '', title: credit.title || '', source: credit.source || '', license: credit.license || '' },
-    vertices: m.v.length / STRIDE, rays: hid.rays, flipped: hid.flipped, dims: flat.dims.map((x) => +x.toFixed(2)), droppedParts: flat.dropped, seconds: Math.round((Date.now() - t0) / 1000),
+    vertices: m.v.length / STRIDE, farPick: m.farPick || '', rays: hid.rays, flipped: hid.flipped, dims: flat.dims.map((x) => +x.toFixed(2)), droppedParts: flat.dropped, seconds: Math.round((Date.now() - t0) / 1000),
   };
   const meta = {
     id: cfg.id, card: cfg.card, kind: cfg.kind, role: cfg.role, parody: cfg.parody, length: cfg.length, dims: stats.dims,
@@ -974,7 +1059,7 @@ async function main() {
     try {
       const s = await buildOne({ ...cfg }, io);
       all[cfg.id] = s;
-      console.log(`raw ${s.rawTriangles} (${s.badges} badge pieces) -> visible ${s.visible} (${s.flipped} back faces) -> LOD0 ${s.lod0} / LOD1 ${s.lod1} / LOD2 ${s.lod2} / far ${s.far}; wheels ${s.wheels}; atlas ${s.atlasPx} (${s.atlasCells} cells); ${s.fileKB} KB; ${s.seconds} s`);
+      console.log(`raw ${s.rawTriangles} (${s.badges} badge pieces) -> visible ${s.visible} (${s.flipped} back faces) -> LOD0 ${s.lod0} / LOD1 ${s.lod1} / LOD2 ${s.lod2} / far ${s.far}; wheels ${s.wheels}; far ${s.farPick}; atlas ${s.atlasPx} (${s.atlasCells} cells); ${s.fileKB} KB; ${s.seconds} s`);
     } catch (e) {
       console.log(`FAILED ${e.stack}`);
     }
@@ -989,7 +1074,19 @@ async function main() {
       const r = spawnSync('node', ['harness/bin/ingest.mjs', '--id', cfg.card], { cwd: ROOT, encoding: 'utf8' });
       console.log(`ingest ${cfg.card}: ${(r.stdout || '').trim().split('\n').slice(-2).join(' | ')}`);
     }
+    compressAtlases(MODELS.filter((x) => (!ids.length || ids.includes(x.id)) && x.status === 'build').map((x) => path.join(ROOT, 'public/assets/models', `${x.card}.glb`)));
   }
+  if (args.includes('--compress')) compressAtlases(MODELS.filter((x) => (!ids.length || ids.includes(x.id)) && x.status === 'build').map((x) => path.join(ROOT, 'public/assets/models', `${x.card}.glb`)));
+}
+
+/** The VRAM-compressed atlas beside each ingested .glb (<card>.atlas.bin, game/vehicles/tools/compress_atlas.gd, P2-096). */
+function compressAtlases(files) {
+  const list = files.filter((f) => fs.existsSync(f));
+  if (!list.length) return;
+  const bin = spawnSync('node', ['harness/bin/godot.mjs', 'path'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  const r = spawnSync(bin, ['--headless', '--path', 'game', '-s', 'res://vehicles/tools/compress_atlas.gd', '--', ...list], { cwd: ROOT, encoding: 'utf8', timeout: 600000 });
+  for (const l of (r.stdout || '').split('\n')) if (l.startsWith('compress_atlas')) console.log(l);
+  if (r.status !== 0) console.log(`compress_atlas failed (${r.status}): ${(r.stderr || '').split('\n').filter((l) => /ERROR/.test(l)).slice(0, 5).join(' | ')}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();

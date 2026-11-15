@@ -67,6 +67,8 @@ func test_a_tile_record_builds_walls_vehicles_props_and_paint() -> void:
 	f.close()
 	var root := Node3D.new()
 	var sys = PlotDress.new(root, dir, {"tiles": {"0_0": 13}})
+	# the stand-in parts here (the delivered model path has its own test below)
+	sys.models_on = false
 	var tile := {"key": Vector2i(0, 0), "origin": Vector3(0, 100, 0)}
 	var part: Dictionary = sys.prepare(tile)
 	var levels := {}
@@ -160,3 +162,41 @@ func test_back_face_ring() -> void:
 	t.ok(not Buildings.on_back_face(-341.2, -1739.0 - 320.0, ring), "an Outer Circle face keeps its colonnade")
 	t.ok(not Buildings.on_back_face(0.0, 0.0, []), "no rings: no back faces")
 	t.ok(Buildings.BACK_PARTS.size() == 3 and not "gf_colonnade" in Buildings.BACK_PARTS, "a back face takes plain walls, doors and back shops")
+
+
+## P2-096: a parked kind with a delivered model becomes a MultiMesh row of that model (four distance bands, all far
+## until the first tick), a kind without one keeps the stand-in parts; dispose takes the nodes back.
+func test_parked_kinds_draw_delivered_models_as_banded_multimeshes() -> void:
+	const VehicleSet := preload("res://vehicles/vehicle_set.gd")
+	var r := RandomNumberGenerator.new()
+	if VehicleSet.pick("parked", "sedan", "", r).is_empty():
+		print("  no delivered sedan model: skipped")
+		return
+	var dir := "user://plots_test2/"
+	DirAccess.make_dir_recursive_absolute(dir + "plots")
+	var rec := {"p": [["sedan", 10.0, 0.0, 20.0, 0.0, 0.3], ["sedan", 16.0, 0.0, 20.0, 0.0, 0.7], ["taxi", 22.0, 0.0, 20.0, 0.0, 0.5]], "w": [], "l": []}
+	var f := FileAccess.open(dir + "plots/0_0.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(rec))
+	f.close()
+	var root := Node3D.new()
+	var sys = PlotDress.new(root, dir, {"tiles": {"0_0": 3}})
+	var tile := {"key": Vector2i(0, 0), "origin": Vector3(0, 100, 0)}
+	var part: Dictionary = sys.prepare(tile)
+	t.ok(int(part.vehicles) == 3 and int(part.models) == 2, "two sedans from models, the taxi a stand-in (%d, %d)" % [part.vehicles, part.models])
+	var rows := 0
+	for id: String in part.groups:
+		rows += (part.groups[id].pos as PackedVector3Array).size()
+		t.ok((part.groups[id].rows as PackedFloat32Array).size() == (part.groups[id].pos as PackedVector3Array).size() * 16, "%s: 16 floats a row" % id)
+	t.ok(rows == 2, "two MultiMesh rows")
+	while not sys.attach(tile, part):
+		pass
+	var mm := 0
+	for n: Node in root.get_children():
+		if n is MultiMeshInstance3D:
+			mm += 1
+			t.ok(String(n.name).begins_with("Plots_parked_"), "%s is a parked model node" % n.name)
+	t.ok(mm == (part.groups as Dictionary).size() * 4, "four band nodes per model (%d)" % mm)
+	t.ok(sys.info().modelVehicles == 2, "info counts the model vehicles")
+	sys.dispose(tile, part)
+	t.ok(sys.info().modelVehicles == 0, "dispose takes them back")
+	root.free()

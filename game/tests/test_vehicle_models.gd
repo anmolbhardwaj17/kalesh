@@ -79,3 +79,38 @@ func test_a_model_body_keeps_the_tune_collider_and_hardpoints() -> void:
 		if tu.model != "" and VehicleModels.find(tu.model) != "":
 			t.ok(v.model_id == tu.model, "%s draws the delivered model %s" % [id, tu.model])
 		v.free()
+
+
+## P2-096: the procedural bus, truck and loader answer the model dictionary, inside the traffic budget, two materials,
+## a reduced mesh LOD, invented names, picked by the car traffic mix.
+func test_procedural_heavy_vehicles() -> void:
+	const VehicleProc := preload("res://vehicles/vehicle_proc.gd")
+	for id: String in VehicleProc.IDS:
+		var m := VehicleProc.model(id)
+		t.ok(not m.is_empty(), "%s builds" % id)
+		if m.is_empty():
+			continue
+		var mesh: ArrayMesh = m.traffic
+		var tris := VehicleModels.triangles(mesh)
+		t.ok(tris > 300 and tris <= 12000, "%s %d triangles (traffic budget 12k)" % [id, tris])
+		t.ok(mesh.get_surface_count() <= 2 and mesh.surface_get_name(0) == "veh_body", "%s draws body and glass only" % id)
+		var dims: Array = m.meta.dims
+		t.ok(float(dims[2]) > float(dims[0]), "%s is longer than wide (faces -Z)" % id)
+		t.ok(VehicleSet.display_name(id).length() > 3, "%s has an invented name" % id)
+		t.ok((m.far1 as ArrayMesh).get_surface_count() == 1, "%s far mesh is one surface" % id)
+
+
+## P2-096: traffic footprints: the overlap test the spacing and the overlap count use.
+func test_traffic_footprint_overlap() -> void:
+	const Traffic := preload("res://ai/traffic.gd")
+	var f := Vector3(0, 0, -1)
+	var l := Vector3(-1, 0, 0)
+	var a := {"p": Vector3.ZERO, "f": f, "l": l, "hl": 2.0, "hw": 0.9}
+	var behind := {"p": Vector3(0, 0, 4.5), "f": f, "l": l, "hl": 2.0, "hw": 0.9}
+	var touching := {"p": Vector3(0, 0, 3.5), "f": f, "l": l, "hl": 2.0, "hw": 0.9}
+	var beside := {"p": Vector3(2.0, 0, 0), "f": f, "l": l, "hl": 2.0, "hw": 0.9}
+	var crossing := {"p": Vector3(1.5, 0, 0), "f": Vector3(1, 0, 0), "l": Vector3(0, 0, -1), "hl": 2.0, "hw": 0.9}
+	t.ok(Traffic._box_overlap(a, behind, 0.0) == 0.0, "a car 0.5 m behind does not overlap")
+	t.near(Traffic._box_overlap(a, touching, 0.0), 0.5, 1e-4, "a car 3.5 m behind overlaps by 0.5 m")
+	t.ok(Traffic._box_overlap(a, beside, 0.0) == 0.0, "a car in the next lane does not overlap")
+	t.ok(Traffic._box_overlap(a, crossing, 0.0) > 0.0, "a car across the nose overlaps")

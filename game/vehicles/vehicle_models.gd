@@ -5,7 +5,8 @@
 ## (models[id].path). `model(id)` loads it once (GLTFDocument, outside res:// like the lead models) and answers:
 ##   {id, meta, traffic: ArrayMesh (LOD0 with wheels; mesh LODs lod1, lod2, far), parked: ArrayMesh (LOD1 base; lods
 ##    lod2, far), body: ArrayMesh (LOD0 without wheels, for a driven vehicle), wheels: [{mesh, pos, r, width}],
-##    atlas: Texture2D or null}
+##    bands: {close, near, mid, far} the parked MultiMesh meshes with their materials (mid and far one surface, the glass folded in as a dark class:
+##    one draw for the parked bands past 35 m, P2-096), atlas: Texture2D or null}
 ## or {} when the id has no file: the caller keeps its procedural stand-in. `material(m, paint, wear)` and
 ## `glass()` are the shared materials (cached per paint and wear). Thread safe (a mutex around the caches); loading
 ## builds ArrayMeshes and an ImageTexture, so call it from the main thread or warm it on a worker with `warm`.
@@ -14,10 +15,12 @@ extends RefCounted
 const AssetImages := preload("res://core/asset_images.gd")
 const BODY_SHADER := preload("res://vehicles/shaders/vehicle_b.gdshader")
 const GLASS_SHADER := preload("res://vehicles/shaders/vehicle_glass.gdshader")
+const VehicleProc := preload("res://vehicles/vehicle_proc.gd")
 
 ## Mesh LOD keys (Godot swaps when key * view width / (distance * 2 tan(hfov / 2)) drops under one pixel; 1920 px,
 ## 70 degree vertical FOV): lod1 from about 27 m (18 m at 1280 px; the atlas fades out by 16 m), lod2 from 60 m, the far proxy from 150 m.
-## The largest atlas side kept in memory (RGBA8 with mipmaps: about 5.6 MB at 1024).
+## The largest atlas side kept in memory (RGBA8 with mipmaps: about 5.6 MB at 1024; the compressed atlas beside the
+## file, P2-096, is 0.7 MB in DXT1 or 1.4 MB in DXT5).
 const ATLAS_PX := 1024
 const LOD_KEYS := {"lod1": 0.035, "lod2": 0.078, "far": 0.195}
 
@@ -25,6 +28,7 @@ static var _cache := {}
 static var _mats := {}
 static var _glass: ShaderMaterial = null
 static var _mutex := Mutex.new()
+static var _loading := {}
 static var _manifest := {}
 static var _manifest_read := false
 
@@ -36,11 +40,30 @@ static func model(id: String) -> Dictionary:
 	_mutex.unlock()
 	if hit != null:
 		return hit
+	# one load per id at a time (the parked placement asks from several tile workers, P2-096): a second caller of the
+	# same id waits and takes the first one's result; different ids load in parallel
+	_mutex.lock()
+	if not _loading.has(id):
+		_loading[id] = Mutex.new()
+	var lm: Mutex = _loading[id]
+	_mutex.unlock()
+	lm.lock()
+	_mutex.lock()
+	hit = _cache.get(id)
+	_mutex.unlock()
+	if hit != null:
+		lm.unlock()
+		return hit
 	var file := find(id)
 	var m := load_file(file) if file != "" else {}
+	# the procedural heavy vehicles (bus, truck, loader: vehicle_proc.gd, P2-096) answer the same dictionary; off with
+	# the delivered models (--vehicle-models=off keeps every stand-in for the A/B)
+	if file == "" and VehicleProc.is_proc(id) and not ("--vehicle-models=off" in OS.get_cmdline_user_args()):
+		m = VehicleProc.model(id)
 	_mutex.lock()
 	_cache[id] = m
 	_mutex.unlock()
+	lm.unlock()
 	return m
 
 
@@ -92,9 +115,15 @@ static func load_file(path: String, levels := false) -> Dictionary:
 		return {}
 	# the atlas straight from the file's bytes (the importer was told to skip textures)
 	var atlas: Texture2D = null
-	var img := atlas_image(path, st.json)
+	# the VRAM-compressed atlas beside the file when there is one (P2-096: compress_atlas.gd at ingest), else the
+	# glb's own image as RGBA8 with mipmaps
+	var img := atlas_bin(atlas_bin_path(path))
+	if img == null:
+		img = atlas_image(path, st.json)
+		if img != null:
+			img = _mipmapped(img, ATLAS_PX)
 	if img != null:
-		atlas = ImageTexture.create_from_image(_mipmapped(img, ATLAS_PX))
+		atlas = ImageTexture.create_from_image(img)
 	var out := {"id": str(meta.get("card", path.get_file().get_basename())), "meta": meta, "atlas": atlas}
 	out.traffic = _with_lods(by_name, "lod0", ["lod1", "lod2", "far"])
 	out.parked = _with_lods(by_name, "lod1", ["lod2", "far"])
@@ -109,6 +138,9 @@ static func load_file(path: String, levels := false) -> Dictionary:
 		var mesh := _with_lods(by_name, "wheel_%d" % i, [])
 		wheels.append({"mesh": mesh, "pos": Vector3(float(w.pos[0]), float(w.pos[1]), float(w.pos[2])), "r": float(w.r), "width": float(w.width)})
 	out.wheels = wheels
+	# the parked bands (P2-096) built here from the CPU arrays with their materials set: duplicating an uploaded mesh
+	# reads it back from the GPU, which stalls the hidden harness window while the city boots
+	out.bands = _bands(by_name, out)
 	if levels:
 		out.levels = {}
 		for ln in ["lod0", "lod1", "lod2", "far"]:
@@ -126,6 +158,28 @@ static func _mipmapped(img: Image, max_px: int) -> Image:
 		img.resize(maxi(1, img.get_width() / 2), maxi(1, img.get_height() / 2), Image.INTERPOLATE_LANCZOS)
 	img.generate_mipmaps()
 	return img
+
+
+## Where the compressed atlas of a vehicle .glb lives (<name>.atlas.bin beside it).
+static func atlas_bin_path(glb: String) -> String:
+	return glb.get_basename() + ".atlas.bin"
+
+
+## The compressed atlas written by compress_atlas.gd (mipmapped S3TC), or null when there is none or it is unreadable.
+static func atlas_bin(path: String) -> Image:
+	if not FileAccess.file_exists(path):
+		return null
+	var b := FileAccess.get_file_as_bytes(path)
+	if b.size() < 20 or b.slice(0, 4).get_string_from_ascii() != "KVA1":
+		return null
+	var w := b.decode_u32(4)
+	var h := b.decode_u32(8)
+	var fmt := b.decode_u32(12)
+	var n := b.decode_u32(16)
+	if b.size() < 20 + n or w == 0 or h == 0:
+		return null
+	var img := Image.create_from_data(w, h, true, fmt, b.slice(20, 20 + n))
+	return img if img != null and not img.is_empty() else null
 
 
 ## The first image of a .glb (the vehicle atlas, PNG or JPEG in the binary chunk), or null.
@@ -178,6 +232,62 @@ static func _with_lods(by_name: Dictionary, base: String, lods: Array) -> ArrayM
 		arrays[Mesh.ARRAY_TANGENT] = null
 		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], lod_map)
 		out.surface_set_name(s, mname)
+	return out
+
+
+## Glass folded into the body (the parked bands past 35 m): a dark blue grey, class 2 (dark), sRGB encoded like COLOR.
+const GLASS_FAR := Color(0.2, 0.24, 0.27)
+
+
+## One surface (`veh_body`) with every surface of node `name`, the glass recoloured as dark body (one draw).
+static func _single(by_name: Dictionary, name: String) -> ArrayMesh:
+	var src: ImporterMesh = by_name[name]
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var c := PackedColorArray()
+	var uv := PackedVector2Array()
+	var uv2 := PackedVector2Array()
+	var idx := PackedInt32Array()
+	for s in src.get_surface_count():
+		var a := src.get_surface_arrays(s)
+		var mat := src.get_surface_material(s)
+		var glass_s := mat != null and mat.resource_name == "veh_glass"
+		var sv: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var cnt := sv.size()
+		var base := v.size()
+		v.append_array(sv)
+		var sn: Variant = a[Mesh.ARRAY_NORMAL]
+		if sn is PackedVector3Array and (sn as PackedVector3Array).size() == cnt:
+			n.append_array(sn)
+		else:
+			for i in cnt:
+				n.append(Vector3.UP)
+		var sc: Variant = a[Mesh.ARRAY_COLOR]
+		var su: Variant = a[Mesh.ARRAY_TEX_UV]
+		var s2: Variant = a[Mesh.ARRAY_TEX_UV2]
+		for i in cnt:
+			c.append(GLASS_FAR if glass_s or not (sc is PackedColorArray and (sc as PackedColorArray).size() == cnt) else (sc as PackedColorArray)[i])
+			uv.append((su as PackedVector2Array)[i] if su is PackedVector2Array and (su as PackedVector2Array).size() == cnt else Vector2.ZERO)
+			var u2: Vector2 = (s2 as PackedVector2Array)[i] if s2 is PackedVector2Array and (s2 as PackedVector2Array).size() == cnt else Vector2(1.0, 1.0)
+			uv2.append(Vector2(2.0, u2.y) if glass_s else u2)
+		var si: Variant = a[Mesh.ARRAY_INDEX]
+		if si is PackedInt32Array and (si as PackedInt32Array).size() > 0:
+			for k: int in si:
+				idx.append(base + k)
+		else:
+			for k in cnt:
+				idx.append(base + k)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = v
+	arrays[Mesh.ARRAY_NORMAL] = n
+	arrays[Mesh.ARRAY_COLOR] = c
+	arrays[Mesh.ARRAY_TEX_UV] = uv
+	arrays[Mesh.ARRAY_TEX_UV2] = uv2
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	out.surface_set_name(0, "veh_body")
 	return out
 
 
@@ -295,6 +405,77 @@ static func painted(m: Dictionary, which: String, paint: Color, wear: float) -> 
 	_mats[key] = mesh
 	_mutex.unlock()
 	return mesh
+
+
+## The parked MultiMesh body material of a model (P2-096): paint and wear per instance from INSTANCE_CUSTOM (rgb paint,
+## a = +-(1 + wear), negative keeps the model's own colours), vertex colour only. Cached per model.
+static func parked_material(m: Dictionary, textured := false) -> ShaderMaterial:
+	var key := "%s|parked_mm|%s" % [m.get("id", ""), textured]
+	_mutex.lock()
+	var hit: Variant = _mats.get(key)
+	_mutex.unlock()
+	if hit != null:
+		return hit
+	var mat := ShaderMaterial.new()
+	mat.shader = BODY_SHADER
+	mat.resource_name = "veh_body"
+	var atlas: Texture2D = m.get("atlas")
+	mat.set_shader_parameter("use_atlas", atlas != null and textured)
+	if atlas != null and textured:
+		mat.set_shader_parameter("atlas", atlas)
+	mat.set_shader_parameter("per_instance", true)
+	mat.set_shader_parameter("paint_ref", float((m.get("meta", {}) as Dictionary).get("paintRef", 0.4)))
+	_mutex.lock()
+	_mats[key] = mat
+	_mutex.unlock()
+	return mat
+
+
+## The parked band meshes of a loaded .glb, fresh from the importer's arrays (no GPU readback).
+static func _bands(by_name: Dictionary, m: Dictionary) -> Dictionary:
+	var pm := parked_material(m)
+	var cm := parked_material(m, true)
+	var close := _with_lods(by_name, "lod0", ["lod1", "lod2", "far"])
+	var near := _with_lods(by_name, "lod1", ["lod2", "far"])
+	var mid := _single(by_name, "lod2") if by_name.has("lod2") else _with_lods(by_name, "lod1", [])
+	var far := _single(by_name, "far") if by_name.has("far") else mid
+	for x: ArrayMesh in [close, near, mid, far]:
+		for s in x.get_surface_count():
+			x.surface_set_material(s, glass() if x.surface_get_name(s) == "veh_glass" else (cm if x == close else pm))
+	return {"close": close, "near": near, "mid": mid, "far": far}
+
+
+## The parked band meshes of a model for MultiMesh (P2-096): {close: the traffic mesh (LOD0 base, atlas on), near: the
+## parked mesh (LOD1 base, glass on its own material), mid: LOD2 in one surface, far: the far proxy in one surface},
+## on parked_material. Built at load (`bands`); a model without them (the procedural ones) gets copies, cached.
+static func parked_bands(m: Dictionary) -> Dictionary:
+	if m.has("bands"):
+		return m.bands
+	var key := "%s|parked_bands" % m.get("id", "")
+	_mutex.lock()
+	var hit: Variant = _mats.get(key)
+	_mutex.unlock()
+	if hit != null:
+		return hit
+	var pm := parked_material(m)
+	var near := (m.parked as ArrayMesh).duplicate() as ArrayMesh
+	for s in near.get_surface_count():
+		near.surface_set_material(s, glass() if near.surface_get_name(s) == "veh_glass" else pm)
+	# close: the traffic mesh (LOD0, its mesh LODs below) on a per-instance material that keeps the atlas
+	var cm := parked_material(m, true)
+	var close := (m.traffic as ArrayMesh).duplicate() as ArrayMesh
+	for s in close.get_surface_count():
+		close.surface_set_material(s, glass() if close.surface_get_name(s) == "veh_glass" else cm)
+	var mid := (m.mid as ArrayMesh).duplicate() as ArrayMesh
+	var far := (m.far1 as ArrayMesh).duplicate() as ArrayMesh
+	for x: ArrayMesh in [mid, far]:
+		for s in x.get_surface_count():
+			x.surface_set_material(s, glass() if x.surface_get_name(s) == "veh_glass" else pm)
+	var out := {"close": close, "near": near, "mid": mid, "far": far}
+	_mutex.lock()
+	_mats[key] = out
+	_mutex.unlock()
+	return out
 
 
 ## A whole vehicle node (the traffic mesh, wheels included) for shots and stand-ins.

@@ -732,3 +732,8 @@ By: builder, P2-082.
 Decision: kerb to kerb widths read from Esri imagery live in `harness/data/road_widths.json` (per named road, optionally one stretch, with the measured points and the reference) and are applied by `tools/bake/repair/widths.ts` at the start of the repair step, before any rule, as if OSM had tagged the width (and a lane count). Roads measured and found right are kept in its `checked` list. Hero roads with a spec file keep their spec.
 Why: per edge `set_tag` overrides break when joins rename edges and run after the gali rule has already narrowed the road; a width tag before the rules lets the existing rules do the rest (buildings give way, the access width rule opens the road). Owner 2026-11-15: the CP Middle Circle reads far too thin.
 By: builder, P2-046.
+
+## 2026-11-15: Parked and heavy vehicles (P2-096)
+- Parked delivered models are MultiMeshes per tile and model in 4 CPU-chosen distance bands (12, 35, 90, 230 m), with paint and wear per instance through INSTANCE_CUSTOM.
+- Buses, trucks and loaders are procedural (vehicle_proc.gd) and use the same model dictionary; the owner's bus and truck models were rejected in P2-054.
+- The far proxy is whichever of the permissive or sloppy simplify leaves less open edge.

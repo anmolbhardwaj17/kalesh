@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { classify } from './build.mjs';
+import { classify, openEdgeLength } from './build.mjs';
 import { MODELS } from './models.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -53,7 +53,9 @@ describe('vehicle set', () => {
   });
   it('the game set only names kept models', () => {
     const kept = new Set(MODELS.filter((m) => m.status !== 'reject').map((m) => m.card));
-    for (const id of Object.keys(SET.models)) expect(kept.has(id), id).toBe(true);
+    // the procedural heavy vehicles (game/vehicles/vehicle_proc.gd, P2-096) have no file
+    const PROC = ['proc_veh_dtc_bus', 'proc_veh_truck', 'proc_veh_loader'];
+    for (const id of Object.keys(SET.models)) expect(kept.has(id) || PROC.includes(id), id).toBe(true);
     for (const table of ['traffic', 'parked'])
       for (const mode of Object.values(SET[table])) for (const mix of Object.values(mode)) for (const id of Object.keys(mix)) expect(SET.models[id], id).toBeTruthy();
   });
@@ -68,5 +70,16 @@ describe('material classes', () => {
     expect(classify('mat.3', [0.01, 0.01, 0.01, 1], 'OPAQUE', 0)).toBe('dark');
     expect(classify('number_plate', [1, 1, 1, 1], 'OPAQUE', 0)).toBe('plate');
     expect(classify('mat.9', [1, 1, 1, 1], 'OPAQUE', 0, { 'mat\\.9': 'paint' })).toBe('paint');
+  });
+});
+
+describe('far proxy (P2-096)', () => {
+  it('open edge length counts holes, not seams', () => {
+    // two triangles sharing an edge through duplicated (seam) vertices: the shared edge is not open
+    const pos = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0]);
+    const closedPair = openEdgeLength(pos, [0, 1, 2, 3, 5, 4]);
+    expect(closedPair).toBeCloseTo(4, 5);
+    // one triangle alone: all three edges open
+    expect(openEdgeLength(pos, [0, 1, 2])).toBeCloseTo(2 + Math.SQRT2, 5);
   });
 });

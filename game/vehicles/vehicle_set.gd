@@ -75,3 +75,11 @@ static func parked(kind: String, variant: int, kit := "") -> ArrayMesh:
 	r.seed = hash([kind, variant, "parked"])
 	var pk := pick("parked", kind, kit, r)
 	return mesh(pk, "parked") if not pk.is_empty() else null
+
+
+## A parked pick for a parked kind at one spot (P2-096): model, paint and wear drawn from `seed` (the spot), so each
+## parked vehicle varies on its own. {} when no model of the kind is delivered (keep the stand-in).
+static func parked_pick(kind: String, seed: int, kit := "") -> Dictionary:
+	var r := RandomNumberGenerator.new()
+	r.seed = seed
+	return pick("parked", kind, kit, r)

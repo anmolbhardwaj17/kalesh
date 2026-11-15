@@ -3,15 +3,22 @@
 // camera's view is the shot vehicle_street_<pin>, a raised view down the street ahead vehicle_street_<pin>_high and the
 // nearest traffic car from 7 m vehicle_street_<pin>_near (all with
 // _before when the game runs with --vehicle-models=off: the procedural stand-ins). Pass: at least 30 agents down, with the models on at least 30 of them
-// drawn from delivered models (traffic info().models) and the player's auto drawn from its model.
+// drawn from delivered models (traffic info().models) and the player's auto drawn from its model. P2-096: no two
+// agents overlap (traffic info().overlaps, footprint boxes) at any of the ten samples over the 5 s nor at the shots.
 const S = window.__sim;
 const D = S.D;
 await S.until(() => D.state().world && D.state().world.ready, { sim: 10, label: 'the city ring is attached' });
 const pin = D.state().world.spawn.pin;
 const start = await D.traffic('start', { count: 50, radius: 100, seed: 11, mix: { car: 0.5, auto: 0.25, two_wheeler: 0.25 } });
 if (start.count < 30) return S.failed(`only ${start.count} of 50 agents put down`);
-await S.waitSim(5);
+const overlapSeen = [];
+for (let k = 0; k < 10; k++) {
+  await S.waitSim(0.5);
+  const o = (await D.traffic('info')).overlaps || [];
+  if (o.length) overlapSeen.push(`${((k + 1) * 0.5).toFixed(1)} s: ${o.slice(0, 4).map((x) => `${x[0]}/${x[1]} ${x[2]} m`).join(', ')}`);
+}
 const info = await D.traffic('info');
+if ((info.overlaps || []).length) overlapSeen.push(`at the shot: ${info.overlaps.length} pairs`);
 const used = Object.values(info.models || {}).reduce((a, b) => a + b, 0);
 const before = used === 0;
 const tag = `${pin}${before ? '_before' : ''}`;
@@ -38,7 +45,8 @@ if (cars.length) {
 }
 await D.setCamera(null);
 const st = D.state();
-S.log('vehicles', { pin, agents: info.count, models: info.models, player: st.player && st.player.model });
+S.log('vehicles', { pin, agents: info.count, models: info.models, player: st.player && st.player.model, overlaps: overlapSeen.length, spawnRetries: info.audit.spawnRetries || 0 });
 await D.traffic('stop');
+if (overlapSeen.length) return S.failed(`traffic bodies overlap: ${overlapSeen.slice(0, 4).join('; ')}`);
 if (!before && used < 30) return S.failed(`only ${used} of ${info.count} agents use a delivered model (${JSON.stringify(info.models)})`);
 return S.ok({ pin, agents: info.count, models: info.models, before });

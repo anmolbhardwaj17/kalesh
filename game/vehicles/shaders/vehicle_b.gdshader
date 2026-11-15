@@ -5,10 +5,17 @@
 // cell), past about 16 m and on LOD1 and beyond only COLOR, which holds the texture's colour around each vertex.
 // Classes: 0 paint, 1 trim, 2 dark, 3 metal, 4 interior, 5 head lamp, 6 tail lamp, 7 amber lamp, 8 plate, 10 tyre.
 // Paint is repainted to `paint` (alpha 0 keeps the model's own) relative to `paint_ref`, the model's mean paint
-// luminance. Detail: a fine grain on every surface; wear: dust on the lower body and sills (older vehicles only).
+// luminance. Detail: a fine grain on every surface. Wear (P2-096, 0..1 per vehicle; every street vehicle has some):
+// dust settled on the bonnet, roof and boot, a dust band on the lower body and sills, grime in the creases (low
+// occlusion), rain streaks down the sides, duller paint, and near the camera small dents (a bump from screen
+// derivatives on the paint). All from object space noise, no textures.
 // Back faces: the build adds a flipped copy of a double-sided part where its back is seen from outside. Any other back
-// face seen (through a shut line or a gap into a stripped engine bay) draws near black, like a shadowed cavity; an
-// interior part's back face is not drawn (a roof liner must not show through the roof).
+// face seen near (through a shut line or a gap into a stripped engine bay) draws near black, like a shadowed cavity;
+// past about 13 m (LOD1 and beyond, where simplification opens small gaps) it draws lit like the front, so a gap
+// closes over in the body colour instead of a black hole (P2-096). An interior part's back face is not drawn (a roof
+// liner must not show through the roof).
+// Parked MultiMesh (P2-096, `per_instance`): paint and wear come per instance from INSTANCE_CUSTOM (rgb paint, a < 0
+// keeps the model's own colours; |a| - 1 is the wear), so one MultiMesh draws many paints.
 // Lamps light at night from the kit_night global. Works on MeshInstance3D and MultiMesh alike (no instance uniforms).
 shader_type spatial;
 render_mode cull_disabled;
@@ -18,6 +25,7 @@ uniform bool use_atlas = false;
 uniform vec4 paint : source_color = vec4(0.0);
 uniform float paint_ref = 0.4;
 uniform float wear : hint_range(0.0, 1.0) = 0.0;
+uniform bool per_instance = false;
 global uniform float kit_night;
 
 varying float v_cls;
@@ -25,6 +33,7 @@ varying float v_tex;
 varying float v_cut;
 varying float v_ao;
 varying vec3 v_pos;
+varying vec4 v_inst;
 
 float hash3(vec3 p) {
 	p = fract(p * 0.3183099 + 0.1);
@@ -50,10 +59,19 @@ void vertex() {
 	v_cut = step(31.5, UV2.x);
 	v_ao = UV2.y;
 	v_pos = VERTEX;
+	v_inst = per_instance ? INSTANCE_CUSTOM : vec4(0.0);
 }
 
 void fragment() {
 	vec3 alb = srgb_to_lin(COLOR.rgb);
+	float dist = length(VERTEX);
+	vec4 paint_c = paint;
+	float wr = wear;
+	if (per_instance) {
+		paint_c = v_inst.a < 0.0 ? vec4(0.0) : vec4(v_inst.rgb, 1.0);
+		wr = clamp(abs(v_inst.a) - 1.0, 0.0, 1.0);
+	}
+	vec3 wn = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
 	if (use_atlas && v_tex > 0.5) {
 		float near = 1.0 - smoothstep(10.0, 16.0, length(VERTEX));
 		if (near > 0.0) {
@@ -74,13 +92,28 @@ void fragment() {
 	vec3 emit = vec3(0.0);
 	float grain = vnoise(v_pos * 37.0) * 0.6 + vnoise(v_pos * 9.0) * 0.4;
 	if (c == 0) {
-		if (paint.a > 0.0) {
+		if (paint_c.a > 0.0) {
 			float l = dot(alb, vec3(0.2126, 0.7152, 0.0722));
-			alb = paint.rgb * clamp(l / max(paint_ref, 0.005), 0.35, 1.5);
+			alb = paint_c.rgb * clamp(l / max(paint_ref, 0.005), 0.35, 1.5);
 		}
-		// glossy paint from roughness and specular (no clearcoat: one less lighting path for every vehicle)
-		rough = 0.24 + grain * 0.06;
-		spec = 0.65;
+		// glossy paint from roughness and specular (no clearcoat: one less lighting path for every vehicle); older
+		// paint is duller and a little chalky
+		rough = 0.24 + grain * 0.06 + wr * 0.2;
+		spec = 0.65 - wr * 0.2;
+		alb = mix(alb, vec3(dot(alb, vec3(0.333))), wr * 0.18);
+		// dents: a few shallow pits in the panels, near only (a bump from screen derivatives, no tangents)
+		float near_d = 1.0 - smoothstep(14.0, 24.0, dist);
+		if (wr > 0.2 && near_d > 0.0) {
+			float pit = smoothstep(0.66, 0.86, vnoise(v_pos * 2.3 + 11.0)) + smoothstep(0.7, 0.9, vnoise(v_pos * 5.1 + 3.0)) * 0.5;
+			float h = -pit * 0.012 * wr * near_d;
+			vec3 dpdx = dFdx(VERTEX);
+			vec3 dpdy = dFdy(VERTEX);
+			vec3 r1 = cross(dpdy, NORMAL);
+			vec3 r2 = cross(NORMAL, dpdx);
+			float det = dot(dpdx, r1);
+			vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+			NORMAL = normalize(abs(det) * NORMAL - grad);
+		}
 
 	} else if (c == 1) {
 		rough = 0.5 + grain * 0.15;
@@ -109,21 +142,32 @@ void fragment() {
 	if (c != 5 && c != 6) {
 		alb *= 0.955 + 0.09 * grain;
 	}
-	// dust: lower body, sills and arches, broken up; never on lamps
-	if (wear > 0.0 && c != 5 && c != 6 && c != 7) {
-		float low = 1.0 - smoothstep(0.12, 0.85, v_pos.y);
-		float d = clamp(low * 0.9 + (vnoise(v_pos * 2.7) - 0.5) * 0.9, 0.0, 1.0) * wear;
-		alb = mix(alb, vec3(0.36, 0.31, 0.25), d * 0.7);
+	// wear: never on lamps
+	if (wr > 0.0 && c != 5 && c != 6 && c != 7) {
+		vec3 dust = vec3(0.34, 0.29, 0.22);
+		float n1 = vnoise(v_pos * 2.7);
+		// a dust band on the lower body, sills and arches, broken up
+		float low = 1.0 - smoothstep(0.1, 0.75 + wr * 0.25, v_pos.y);
+		float d = clamp(low * 0.95 + (n1 - 0.5) * 0.9, 0.0, 1.0);
+		// dust settled on the flat tops (bonnet, roof, boot): the world up normal, blotchy
+		float top = smoothstep(0.55, 0.95, wn.y) * clamp(0.35 + (vnoise(v_pos * 4.3 + 7.0) - 0.5) * 1.2, 0.0, 1.0);
+		// rain streaks down the sides (a stretched noise on the near-vertical faces)
+		float side = 1.0 - smoothstep(0.25, 0.6, abs(wn.y));
+		float streak = side * smoothstep(0.58, 0.85, vnoise(vec3(v_pos.x * 11.0, v_pos.y * 0.9, v_pos.z * 11.0))) * 0.6;
+		d = max(d, max(top * 0.75, streak)) * wr;
+		alb = mix(alb, dust, d * 0.75);
 		rough = mix(rough, 0.92, d);
-		
+		spec = mix(spec, 0.3, d);
+		// grime in the creases (where the build's occlusion is low)
+		alb *= 1.0 - (1.0 - v_ao) * wr * 0.45;
 	}
 	alb *= mix(0.72, 1.0, v_ao);
-	if (!FRONT_FACING) {
-		alb = vec3(0.015);
-		rough = 1.0;
-		spec = 0.0;
-		emit = vec3(0.0);
-		
+	if (!FRONT_FACING && dist < 15.0) {
+		float lit = smoothstep(10.0, 15.0, dist);
+		alb = mix(vec3(0.015), alb, lit);
+		rough = mix(1.0, rough, lit);
+		spec = mix(0.0, spec, lit);
+		emit *= lit;
 	}
 	ALBEDO = alb;
 	ROUGHNESS = rough;
