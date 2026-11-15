@@ -17,6 +17,10 @@
 ##   mirror                   every node under the scene's World root: a negative scale or a mirrored basis (local or
 ##                            global), every MultiMesh instance and every streamed collider body (server bodies, no
 ##                            node) with a mirrored basis: {nodes, instances, bodies, bad}
+##   materials {nearM, rangeM, minBlocks, flat, idsPng, edges, flush, detail}  the material audit of the current view
+##                            (P2-083, game/debug/material_probe.gd): every visible material with its library id, its
+##                            share of the frame and its measured near detail, and the problems (flat, unregistered,
+##                            no_wear, no_contact, no_depth, hard_edge, flush) with material, mesh, node and position
 ##   surface {points: [[x, z]]}  for each point a ray down from above everything against the colliders, and the highest
 ##                            drawn surface there: [{x, z, hit, colliderY, drawn, drawnY, material, gapM}]
 ##   watch {on}               starts ({on: true}) or stops ({on: false}) a per-tick record of the player against the drawn
@@ -115,6 +119,19 @@ func hook(a: Array) -> Dictionary:
 					"material": top.get("material", ""), "gapM": absf(float(ray.y) - float(top.y)) if ray.hit and drawn else -1.0,
 				})
 			return {"ok": true, "result": res}
+		"materials":
+			# the material audit of the current view (P2-083, material_probe.gd); {detail: 0|1} first sets the library
+			# surfaces' A/B (0 draws the plain tone each replaced)
+			if o.has("detail"):
+				load("res://render/materials/material_library.gd").set_detail(float(o.detail))
+				if o.get("only", "") == "detail":
+					return {"ok": true, "result": {"detail": float(o.detail)}}
+			var mp := get_node_or_null("MaterialProbe")
+			if mp == null:
+				mp = load("res://debug/material_probe.gd").new()
+				mp.name = "MaterialProbe"
+				add_child(mp)
+			return await mp.run(o)
 		"tunnel_tex":
 			# the owner's images in the tunnel materials (P2-074): {on: false} shows the procedural surfaces (the A/B)
 			if city.infra == null:

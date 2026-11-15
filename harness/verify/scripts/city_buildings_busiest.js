@@ -14,6 +14,8 @@ const LAYERS = params.layers || ['buildings'];
 // or an A/B of one shader parameter on those layers' materials instead of hiding them (P2-048 round 3: {name, on, off}:
 // `shell_signs` 1 against 0 is the cost of the signs the kit shader draws on shell walls, at the densest setting)
 const PARAM = params.param || null;
+// or the material library's own A/B (P2-083): every library surface drawn (1) against the plain tone it replaced (0)
+const LIBRARY = params.library || false;
 const poses = params.poses || [
   { id: 'busiest_40m', tp: [1093.5, 222.1, -4316.2], pos: [1120, 262, -4280], target: [1090, 222, -4320] },
   { id: 'chandni_street', tp: [982.0, 222.9, -4321.0], pos: [992.2, 224.6, -4323.3], target: [939.9, 226.0, -4322.1] },
@@ -63,7 +65,8 @@ for (const p of poses) {
   try {
     for (let r = 0; r < 4; r++) {
       for (const shown of r % 2 ? [false, true] : [true, false]) {
-        if (PARAM) await D.stream('layers', { param: { [PARAM.name]: shown ? PARAM.on : PARAM.off }, of: LAYERS });
+        if (LIBRARY) await D.city('materials', { detail: shown ? 1 : 0, only: 'detail' });
+        else if (PARAM) await D.stream('layers', { param: { [PARAM.name]: shown ? PARAM.on : PARAM.off }, of: LAYERS });
         else await D.stream('layers', shown ? { show: LAYERS } : { hide: LAYERS });
         await D.perf(300);
         const w = await D.perf(1500);
@@ -73,7 +76,8 @@ for (const p of poses) {
     }
   } finally {
     await D.bench('ballast', { n: 0 });
-    if (!PARAM) await D.stream('layers', { show: LAYERS });
+    if (LIBRARY) await D.city('materials', { detail: 1, only: 'detail' });
+    else if (!PARAM) await D.stream('layers', { show: LAYERS });
   }
   const pairs = on.map((v, i) => v - off[i]);
   const cost = median(pairs);

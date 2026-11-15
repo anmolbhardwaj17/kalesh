@@ -62,6 +62,8 @@ func _init(parent: Node3D, tile_records: Dictionary) -> void:
 	root = parent
 	records = tile_records
 	materials = Kit.materials()
+	# railings, fittings and painted parts draw as library surfaces tinted by their vertex colour (P2-083)
+	load("res://render/materials/material_library.gd").tag_kit(materials)
 	# the Pragati Maidan tunnel's painted walls (P2-032): drawn by a shader from the quads' UVs (metres along, height)
 	for k: String in MURALS:
 		var m := ShaderMaterial.new()

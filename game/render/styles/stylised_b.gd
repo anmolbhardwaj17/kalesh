@@ -30,6 +30,7 @@ const NIGHT_SPECULAR := 0.4
 const NIGHT_FLAT_GAIN := 0.76
 const NIGHT_FLAT_COOL := 0.5
 const RoadLook := preload("res://render/road_look.gd")
+const Lib := preload("res://render/materials/material_library.gd")
 ## A sky uniform change smaller than this (a colour channel or a number) is not worth a radiance rebuild.
 const SKY_EPS := 0.004
 const Geo := preload("res://scenes/standin/geo.gd")
@@ -653,6 +654,16 @@ func material_for(original: Material) -> Material:
 			var made: ShaderMaterial = _roads.material(name, twin.albedo_color)
 			_roads.set_night(clampf(float(light.night), 0.0, 1.0), NIGHT_ROUGHNESS, NIGHT_SPECULAR)
 			return made
+	# every other flat tile stand-in (footpath, plot, wall, pier, water, ...) and any stand-in a system tagged with a
+	# library id draws with its library material (P2-083); `--style-off=library` keeps the flat twins (the A/B)
+	if original is StandardMaterial3D and not off.has("library"):
+		var id := ""
+		if original.has_meta(Lib.META):
+			id = str(original.get_meta(Lib.META))
+		elif original.has_meta("tile_material"):
+			id = Lib.tile(str(original.get_meta("tile_material")))
+		if id != "" and Lib.entry(id).has("surface"):
+			return Lib.surface(id)
 	return super(original)
 
 

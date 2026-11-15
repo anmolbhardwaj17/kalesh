@@ -1008,6 +1008,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 19:46 mentor message mmwhx3q3u handled: Poster prompts for the wide GitHub banner and 9 cut-out pieces are in Downloads/kalesh_poster_followups.txt and on dashboard cards (batch B-reels-cutouts).
 - 2026-11-15 19:46 mentor message mmwhx3q3u handled: Poster prompts for the wide GitHub banner and 9 cut-out pieces are in Downloads/kalesh_poster_followups.txt and on dashboard cards (batch B-reels-cutouts).
 - 2026-11-15 19:46 mentor message mmwhx4ml9 handled: Poster prompts for the wide GitHub banner and 9 cut-out pieces are in Downloads/kalesh_poster_followups.txt and on dashboard cards (batch B-reels-cutouts).
+- 2026-11-15 19:47 [P2-083] start (attempt 1): Material library and the no-flat-colour check
 - 2026-11-15 19:47 [P2-119] start (attempt 1): Reel renderer v2: owner's text styles, title card, old-build before shots, grade
 - 2026-11-15 19:49 mentor message mmwhx7z9p handled: A poster is one flat picture; to animate pieces over the footage each needs to be its own whole layer. Cutting them out of the poster leaves holes where characters overlap. Only 4 matter first: title, Bittu, Danny, skyline.
 - 2026-11-15 19:56 mentor message mmwhxhber handled: Got all 9 (Bittu, Danny, Meera, Khanna, Sethi, skyline, props, cracked background, wide banner); they look great and went straight to the reel builder. Still missing: the KALESH title alone, and the vertical poster file on its card.
