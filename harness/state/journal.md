@@ -863,3 +863,13 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 16:07 mentor message mmwhp9vcp handled: Yes: building wraps, the long flex ads hung from the terrace down half a tall office facade. Added to the billboards task P2-093: only a few tall commercial buildings by main roads, never heritage or old city, with ropes, sag, flutter, fading and floodlights at night; parody brands like the billboards.
 - 2026-11-15 16:31 mentor message mmwhq5sew handled: Too shiny, agreed: the street lights task gave the road a deliberate night sheen (lower roughness at night), which makes dry asphalt look wet, and the headlight pool is too bright. Given to the golden hour builder now, since it owns the light: matte dry asphalt, softer lamp pools, before and after of these views.
 - 2026-11-15 16:41 mentor message mmwhqhnfe handled: These shots are from main, before the India Gate and weeds fixes merge: the cube hedges are already replaced by clipped shrub rows, and the lime dots are fixed in P2-104 (under check). The building: agreed, no commercial or residential inside the precinct; real structures (toilets, guard rooms, kiosks, admin blocks) get a pale Central Vista style, the rest are removed, and the tall yellow blocks behind the lawns go too. Sent to the India Gate builder now.
+- 2026-11-15 15:51 [P2-105] added: Golden hour grade too strong: whole frame orange
+- 2026-11-15 16:05 [P2-106] added: Far landmark levels blend into the haze, not dark spots
+- 2026-11-15 16:06 [P2-102] moved P2 -> P2, priority 1
+- 2026-11-15 16:06 [P2-101] moved P2 -> P2, priority 1
+- 2026-11-15 16:06 order set: P2-104, P2-105, P2-106, P2-102, P2-101
+- 2026-11-15 16:06 mentor message mmwhp8wyl handled: Honest answer: the trees are not at Watch Dogs 2 or GTA V level yet (checker about 7 on shape and materials). Leaves and bark are made in code, grass is a flat shader with no 3D tufts. Help that matters most: free 3D tree, shrub and grass models (cards added) and the 8 leaf, bark and lawn images.
+- 2026-11-15 16:07 [P2-093] edited: desc+, accept+
+- 2026-11-15 16:07 [P2-093] moved P2 -> P2, priority 2
+- 2026-11-15 16:30 [P2-107] added: Reel pipeline: cinematic camera rig and reel renderer
+- 2026-11-15 16:30 order set: P2-104, P2-105, P2-107, P2-021, P2-106, P2-102, P2-101

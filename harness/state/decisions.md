@@ -761,3 +761,11 @@ By: builder, P2-103.
 - Median and planter tops get the road look's soil and grass surface until P2-079 builds Delhi medians.
 By: builder, P2-104.
 
+
+## 2026-11-15: Finish one thing to the bar before starting the next (owner: "why are you doing this half stuff ... why not proper?")
+- Until now a look task that was clearly better than main but under the 8 bar was merged as partial and its follow-up queued behind other work, so trees, doors, vehicles and India Gate all sat at about 7 at once. From now on the follow-up of a partial is the next task in that lane, run until the bar is met (or blocked on something only the owner can give, which is then asked for at once), before a new area or system starts. Partial merges stay (nothing is lost and the play copy moves forward), but a partial is never left behind.
+- Far landmarks rendered as dark spots instead of fading into haze: P2-106.
+
+## 2026-11-15: Marketing reels set up as a standing pipeline (owner: "lets have this setup ... achievable all the time and instructions are not passed everyday")
+- Standing instructions live in files, not in daily briefs: harness/design/REELS.md (agreed rules), harness/design/CINEMATOGRAPHY.md (craft guide and storyboard format), .claude/agents/director.md (the director agent, Opus, plans and reviews each reel). Build of the camera rig and reel renderer: P2-107.
+- After the test reel is approved by the owner, the orchestrator loop gets a daily step: at about 18:00 spawn the director (PLAN), render with reel.mjs, director REVIEW, at most one re-render, ready by 18:30 for a 19:00 to 20:00 post. The render takes the heavy lock and counts toward the machine load limit.
