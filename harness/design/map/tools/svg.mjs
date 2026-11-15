@@ -71,6 +71,7 @@ export async function save(canvas, name, tag, opts = {}) {
   if (tag) {
     fs.mkdirSync(reportDir, { recursive: true });
     await sharp(png).resize({ width: 1600 }).jpeg({ quality: 86 }).toFile(path.join(reportDir, tag + '.jpg'));
+    const hist = path.join(mapDir, 'history'); fs.mkdirSync(hist, { recursive: true }); fs.copyFileSync(path.join(reportDir, tag + '.jpg'), path.join(hist, tag + '.jpg'));
   }
   return png;
 }

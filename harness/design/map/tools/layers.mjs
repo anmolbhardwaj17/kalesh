@@ -2,7 +2,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Canvas, INSP, REAL, wrap, mapDir } from './svg.mjs';
-import { DISTRICTS, ROADS, RIVER, FLOODPLAIN, RAIL_OUT, GREEN, METRO, LANDMARKS, SIGHTLINES, HEIGHTS, STRUCTS_OUT, HYDRO, BEATS, TIER } from './design_geo.mjs';
+import { DISTRICTS, ROADS, RIVER, FLOODPLAIN, RAIL_OUT, GREEN, METRO, LANDMARKS, SIGHTLINES, HEIGHTS, STRUCTS_OUT, HYDRO, BEATS, TIER, MAP_EDGE, GAPZONES, GAPCOLOR, GAPS, CLOSURES, RAIL_STATIONS, PHATAKS, RAIL_EXITS } from './design_geo.mjs';
+export const frameDem = JSON.parse(fs.readFileSync(path.join(mapDir, 'base/frame_dem.json'), 'utf8'));
+export const groundAt = (p) => { const c = Math.round((p[0] - frameDem.x0) / frameDem.step), r = Math.round((frameDem.y0 - p[1]) / frameDem.step); return c < 0 || r < 0 || c >= frameDem.w || r >= frameDem.h ? null : frameDem.v[r * frameDem.w + c]; };
 import { BLOCKS } from './design_play.mjs';
 
 export const base = JSON.parse(fs.readFileSync(path.join(mapDir, 'base/pilot_base.json'), 'utf8'));
@@ -13,7 +15,7 @@ export const ROAD = {
 };
 
 function ramp(h) {
-  const stops = [[196, [168, 213, 197]], [205, [214, 232, 190]], [212, [240, 232, 184]], [220, [236, 208, 150]], [230, [218, 170, 118]], [240, [190, 135, 95]], [250, [150, 100, 75]]];
+  const stops = [[196, [168, 213, 197]], [205, [214, 232, 190]], [212, [240, 232, 184]], [220, [236, 208, 150]], [230, [218, 170, 118]], [240, [190, 135, 95]], [250, [158, 108, 80]], [262, [128, 86, 68]], [285, [98, 66, 58]]];
   if (h <= stops[0][0]) return stops[0][1];
   for (let i = 1; i < stops.length; i++) if (h <= stops[i][0]) { const [h0, c0] = stops[i - 1], [h1, c1] = stops[i]; const t = (h - h0) / (h1 - h0); return c0.map((v, k) => Math.round(v + (c1[k] - v) * t)); }
   return stops[stops.length - 1][1];
@@ -32,6 +34,21 @@ export async function prepareDem() {
   }
   const png = await sharp(buf, { raw: { width: d.w, height: d.h, channels: 4 } }).resize({ width: d.w * 4, kernel: 'cubic' }).png().toBuffer();
   demB64 = png.toString('base64');
+  const f = frameDem; const fb = Buffer.alloc(f.w * f.h * 4);
+  for (let i = 0; i < f.w * f.h; i++) {
+    const v = f.v[i]; const c = ramp(Math.round(v / 2) * 2);
+    let sh = 0; if (i % f.w > 0 && i >= f.w) sh = Math.max(-30, Math.min(30, (v - f.v[i - 1]) * 7 + (v - f.v[i - f.w]) * 7));
+    fb[i * 4] = Math.max(0, Math.min(255, c[0] + sh)); fb[i * 4 + 1] = Math.max(0, Math.min(255, c[1] + sh)); fb[i * 4 + 2] = Math.max(0, Math.min(255, c[2] + sh)); fb[i * 4 + 3] = 255;
+  }
+  frameB64 = (await sharp(fb, { raw: { width: f.w, height: f.h, channels: 4 } }).resize({ width: f.w * 3, kernel: 'cubic' }).png().toBuffer()).toString('base64');
+}
+let frameB64 = null;
+// Whole-frame relief from the Copernicus GLO-30 grid, with the bake's own ground model on top inside the pilot.
+export function drawReliefAll(c, opacity = 0.85) {
+  const f = frameDem; const id = 'edgeclip' + c.defs.length;
+  c.defs.push(`<clipPath id="${id}"><polygon points="${MAP_EDGE.map((p) => c.pt(p)).join(' ')}"/></clipPath>`);
+  c.add(`<image x="${c.X(f.x0)}" y="${c.Y(f.y0)}" width="${(f.w * f.step * c.s).toFixed(1)}" height="${(f.h * f.step * c.s).toFixed(1)}" preserveAspectRatio="none" opacity="${opacity}" clip-path="url(#${id})" xlink:href="data:image/png;base64,${frameB64}"/>`);
+  drawRelief(c, opacity);
 }
 export function drawRelief(c, opacity = 0.85) {
   const d = base.dem; const x0 = d.x0, y0 = d.y0, x1 = d.x0 + d.dx * d.w, y1 = d.y0 + d.dy * d.h;
@@ -41,9 +58,27 @@ export function drawRelief(c, opacity = 0.85) {
 }
 
 export function drawGround(c, o = {}) {
-  c.poly(FLOODPLAIN, { fill: o.relief ? '#cfe3c8' : '#e3ecd5', stroke: 'none', opacity: 0.9 });
-  for (const g of GREEN) if (c.anyIn(g.poly, 0.5)) c.poly(g.poly, { fill: '#cfdfb8', stroke: 'none', opacity: 0.85 });
+  // beyond the map edge: hatched, never white
+  const hid = 'offmap' + c.defs.length;
+  c.defs.push(`<pattern id="${hid}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#d9d6cf"/><line x1="0" y1="0" x2="0" y2="9" stroke="#c4c0b6" stroke-width="3"/></pattern>`);
+  c.rectPx(c.pad.l, c.pad.t, c.mw, c.mh, { fill: `url(#${hid})` });
+  // inside the edge: backdrop city is the base. Other gap kinds are drawn over it.
+  c.poly(MAP_EDGE, { fill: GAPCOLOR.city, stroke: 'none' });
+  for (const g of GAPZONES) if (c.anyIn(g.poly, 0.5)) c.poly(g.poly, { fill: GAPCOLOR[g.t], stroke: 'none' });
+  c.poly(FLOODPLAIN, { fill: o.relief ? '#cfe3c8' : '#dbe8cc', stroke: 'none', opacity: 0.95 });
+  for (const g of GREEN) if (c.anyIn(g.poly, 0.5)) c.poly(g.poly, { fill: '#c4d8ae', stroke: 'none', opacity: 0.9 });
   for (const g of base.open) for (const r of g.rings) if (c.anyIn(r, 0.2)) c.poly(r, { fill: '#cfdfb8', stroke: 'none', opacity: 0.8 });
+}
+export function drawEdge(c, o = {}) {
+  c.poly(MAP_EDGE, { fill: 'none', stroke: '#2b2b2b', strokeWidth: o.w || 2.4, strokeDasharray: '12 4 2 4', strokeLinejoin: 'round' });
+  for (const [name, x, y, how] of CLOSURES) {
+    if (!c.inView([x, y])) continue; const X = c.X(x), Y = c.Y(y);
+    c.add(`<g><rect x="${X - 8}" y="${Y - 4}" width="16" height="8" fill="#fff" stroke="#b00020" stroke-width="1.2"/><path d="M${X - 8},${Y + 4} l4,-8 h4 l-4,8 Z M${X},${Y + 4} l4,-8 h4 l-4,8 Z" fill="#b00020"/></g>`);
+    if (o.labels) c.text([x, y], o.notes ? `${name}: ${how}` : name, { size: o.size || 10, dx: 11, dy: 3.5, fill: '#7a0016', weight: 600 });
+  }
+}
+export function gapLabels(c, o = {}) {
+  for (const [id, label, x, y] of GAPS) { if (!c.inView([x, y])) continue; const lines = wrap(o.ids ? `${id} ${label}` : label, o.chars || 26); lines.forEach((l, i) => c.text([x, y], l, { size: o.size || 10.5, dy: i * (o.size ? o.size + 2 : 12.5), anchor: 'middle', fill: '#5b574d', weight: 600, italic: false, ls: 0.2 })); }
 }
 export function drawWater(c) {
   c.line(RIVER.line, { stroke: WATER, strokeWidth: RIVER.widthKm * c.s, strokeLinejoin: 'round', strokeLinecap: 'butt', opacity: 0.95 });
@@ -103,9 +138,20 @@ export function drawOutRoads(c, o = {}) {
     c.line(r.p, { stroke: st.c, strokeWidth: st.w * k, strokeLinejoin: 'round', strokeLinecap: 'round', strokeDasharray: r.k === 'closed' ? '6 4' : r.k === 'promenade' ? '2 5' : 'none' });
   }
 }
-export function drawRail(c) {
+export function drawRail(c, o = {}) {
   const all = [...base.rail.filter((r) => r.k === 'rail').map((r) => r.p), ...RAIL_OUT.map((r) => r.p)];
-  for (const p of all) if (c.anyIn(p)) { c.line(p, { stroke: '#3b3b3b', strokeWidth: 1.5 }); c.line(p, { stroke: '#fbf8f1', strokeWidth: 0.7, strokeDasharray: '4 4' }); }
+  const w = o.w || 1.5;
+  for (const p of all) if (c.anyIn(p)) { c.line(p, { stroke: '#2f2f2f', strokeWidth: w }); c.line(p, { stroke: '#fbf8f1', strokeWidth: w * 0.45, strokeDasharray: '4 4' }); }
+  if (!o.marks) return;
+  for (const [name, x, y, enter] of RAIL_STATIONS) { if (!c.inView([x, y])) continue; const X = c.X(x), Y = c.Y(y); const r = enter ? 6 : 3.5;
+    c.add(`<rect x="${X - r}" y="${Y - r}" width="${2 * r}" height="${2 * r}" fill="${enter ? '#2f2f2f' : '#fff'}" stroke="#2f2f2f" stroke-width="1.5"/>`);
+    if (o.labels && (enter || o.all)) c.text([x, y], name, { size: o.size || 10.5, dx: r + 4, dy: 4, weight: enter ? 700 : 500, fill: '#1d1d1b' }); }
+  for (const [name, x, y] of PHATAKS) { if (!c.inView([x, y])) continue; const X = c.X(x), Y = c.Y(y);
+    c.add(`<path d="M${X - 6},${Y - 6} L${X + 6},${Y + 6} M${X - 6},${Y + 6} L${X + 6},${Y - 6}" stroke="#b00020" stroke-width="3"/><circle cx="${X}" cy="${Y}" r="8.5" fill="none" stroke="#b00020" stroke-width="1.5"/>`);
+    if (o.labels) c.text([x, y], name, { size: o.size || 10.5, dx: 12, dy: 4, weight: 700, italic: true, fill: INSP }); }
+  for (const [name, x, y, how] of RAIL_EXITS) { if (!c.inView([x, y], 0.2)) continue; const X = c.X(x), Y = c.Y(y);
+    c.add(`<circle cx="${X}" cy="${Y}" r="6" fill="#fbf8f1" stroke="#2f2f2f" stroke-width="2"/><circle cx="${X}" cy="${Y}" r="2" fill="#2f2f2f"/>`);
+    if (o.exits) c.text([x, y], o.notes ? `${name}: ${how}` : name, { size: o.size || 10, dx: 9, dy: -7, fill: '#333', weight: 600 }); }
 }
 export function drawMetro(c, o = {}) {
   for (const l of METRO) {
@@ -141,11 +187,12 @@ export function drawSightlines(c) {
   }
 }
 export function drawHeights(c, o = {}) {
-  for (const [name, x, y, h, src] of HEIGHTS) {
+  for (const [name, x, y, h0, src] of HEIGHTS) {
     if (!c.inView([x, y])) continue;
+    const h = src === 'glo' ? Math.round(groundAt([x, y])) : h0;
     const X = c.X(x), Y = c.Y(y);
     c.add(`<path d="M${X - 5},${Y + 4} L${X},${Y - 5} L${X + 5},${Y + 4} Z" fill="${rampCss(h)}" stroke="#333" stroke-width="1"/>`);
-    c.text([x, y], `${h} m${src === 'est' ? '*' : ''}${o.names === false ? '' : ' ' + name}`, { size: o.size || 10.5, dx: 8, dy: 4, fill: '#3b2f2f', weight: 600 });
+    c.text([x, y], `${h} m${src === 'est' ? '*' : src === 'glo' ? '\u00b0' : ''}${o.names === false ? '' : ' ' + name}`, { size: o.size || 10.5, dx: 8, dy: 4, fill: '#3b2f2f', weight: 600 });
   }
 }
 export function drawStructures(c, o = {}) {
@@ -195,4 +242,4 @@ export function tileGrid(c, o = {}) {
   for (let x = Math.ceil(x0 * 4) / 4; x <= x1; x += 0.25) c.line([[x, y0], [x, y1]], { stroke: '#000', strokeWidth: 0.4, opacity: o.opacity || 0.12 });
   for (let y = Math.ceil(y0 * 4) / 4; y <= y1; y += 0.25) c.line([[x0, y], [x1, y]], { stroke: '#000', strokeWidth: 0.4, opacity: o.opacity || 0.12 });
 }
-export { Canvas, INSP, REAL, TIER, DISTRICTS, BLOCKS, METRO, LANDMARKS };
+export { Canvas, INSP, REAL, TIER, DISTRICTS, BLOCKS, METRO, LANDMARKS, MAP_EDGE, GAPS, CLOSURES, GAPCOLOR, HEIGHTS, RAIL_EXITS, PHATAKS, RAIL_STATIONS };

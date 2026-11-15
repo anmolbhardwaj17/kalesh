@@ -6,24 +6,29 @@ Maps for this stage:
 
 - `map_overview.png`: districts, tiers, the road spine, landmarks, sightlines.
 - `map_overview_metro.png`: the Metro lines and stations kept.
-- `map_overview_3d.png`: ground height, flyovers, tunnels, water.
+- `map_overview_3d.png`: real ground height for the whole frame, flyovers, tunnels, water.
+- `map_overview_gaps.png`: what fills every gap, the map edge, and how each road ends.
+- `map_overview_rail.png`: every rail line, station, level crossing and exit.
 - `layout_before_after.png`: the signed layout beside the recommended one.
 - `refs/ref_pilot_relief.png`: the built pilot with its real ground heights and structures.
+- `history/`: every draft of every picture, by version.
+
+**Round 1 (owner review, 2026-11-15) changed this file:** the Upper Ridge Road is kept and designed (section 3 and Stage 2 district 12). Heights now come from real data for the whole frame (section 8). New sections: railways (5), what fills the gaps (11). The Metro split is written in (section 4).
 
 Every number marked "measured" comes from the pilot bake or from the routing tool in `tools/`. Everything outside the built pilot is a sketch from public maps and my knowledge of Delhi. It must be checked against map data before a task depends on it.
 
 ## Summary in 10 lines
 
-1. **One city, 12 districts, three tiers.** {{WALK}} km2 is dense and walkable ({{NWALK}} blocks). {{SETS}} km2 is mission sets. {{STRIPS}} km2 is hero strips. About 180 km of main road is drive-through. The rest is backdrop.
-2. **The built pilot stays exactly as it is.** True scale, real streets. It holds 4 districts and {{PILOT_MISSIONS}} of the 67 missions play entirely inside it.
-3. **Everything outside the pilot is pulled closer than signed.** This is my one big recommendation. Real position within 3 km of India Gate. Then half the extra distance up to 8 km. Then 0.35 beyond. Bearings stay true. Nothing outside the pilot is built yet, so it costs no rework.
-4. **Why.** End to end by car drops from {{E2E_OLD_CAR}} to {{E2E_NEW_CAR}} minutes (your target is 12 to 15). About 9 km of road with no purpose goes away. AIIMS, Hauz Khas and Qutub become one short drive each.
-5. **The spine is fast and signal free.** Ring Road along the river, the Barapullah elevated road, the Ring Road south arc, Dhaula Kuan, NH-48. Sardar Patel Marg closes the loop on the west.
-6. **The Metro is fast travel.** Six lines, {{METRO_NODES}} stations. It traces the map's spine and solves the auto's long trips.
-7. **Wayfinding is designed.** Ten sightlines end on landmarks. A set of tall compass landmarks stays in view. Every walkable block has one thing you can name.
-8. **The map is planned in 3D.** The old city sits on a hill 24 m above the river. ITO is the low point. The Ridge and Mehrauli are the high ground. 35 real flyovers, tunnels and underpasses are already built in the pilot and all are kept.
+1. **One city, 12 districts, three tiers.** {{WALK}} km2 is dense and walkable ({{NWALK}} blocks). {{SETS}} km2 is mission sets. {{STRIPS}} km2 is hero strips. About 190 km of main road is drive-through. The rest is backdrop.
+2. **The built pilot stays exactly as it is.** True scale, real streets. {{PILOT_MISSIONS}} of the 67 missions play entirely inside it.
+3. **Everything outside the pilot is pulled closer than signed.** Real position within 3 km of India Gate. Then half the extra distance up to 8 km. Then 0.35 beyond. Bearings stay true. End to end by car drops from {{E2E_OLD_CAR}} to {{E2E_NEW_CAR}} minutes.
+4. **The spine is fast and signal free.** Ring Road by the river, the Barapullah, the south arc, Dhaula Kuan, NH-48. Sardar Patel Marg closes the loop on the west, and the Upper Ridge Road runs 5.4 km north from it through the forest to the statue.
+5. **No white space.** Every gap inside the map edge is named: backdrop city, forest, army land, airfield, farms or river land. Every road that reaches the edge ends the Delhi way, with a reason ({{NGAPS}} gaps, {{NCLOSE}} closures).
+6. **The Metro is three things.** Viaducts and trains seen everywhere. {{METRO_NODES}} station gates as fast travel. Three stations fully built for missions.
+7. **The railways are a full layer.** Four lines, six exits, three stations you can enter, two level crossings, trains that run, and the main line as the barrier that shapes every chase in the centre.
+8. **Real heights for the whole frame.** The bake's ground model in the pilot, the Copernicus GLO-30 model outside. The old city is a hill. ITO is the low point. The Ridge and the Aravalli rock in the south are the high ground, up to 265 m.
 9. **Water shapes the map.** The Yamuna and its floodplain, one ghat, six stepwells and tanks, three drains, and ten places that flood in a monsoon state.
-10. **Names follow your rule.** Landmarks, districts and main roads keep real names. Lanes, markets, mohallas, clubs and malls get invented Delhi names ({{NNAMES}} so far, listed in `MAP_DESIGN.md`).
+10. **Names follow your rule.** Landmarks, districts and main roads keep real names. Lanes, markets, mohallas, clubs and malls get invented Delhi names ({{NNAMES}}, listed in `MAP_DESIGN.md`).
 
 ## 1. The frame
 
@@ -32,7 +37,7 @@ Every number marked "measured" comes from the pilot bake or from the routing too
 - **True scale core.** The built pilot (21.8 km2, measured), the Kashmere Gate strip north of it, the Central Vista out to Rashtrapati Bhavan, and Lutyens and Nizamuddin down to Lodhi Road. Inside the core every direction and distance is real.
 - **Placed blocks.** AIIMS with INA, the Sarojini block, Hauz Khas, Mehrauli with Qutub and Sanjay Van, Dhaula Kuan, the airport, Cyber City, the Ridge, Laxmi Nagar. Each is true scale inside. Each sits on its true bearing from India Gate at a shorter distance.
 - **The rule I recommend.** Game distance = real distance up to 3 km. From 3 to 8 km: 3 + 0.5 x (real - 3). Beyond 8 km: 5.5 + 0.35 x (real - 8). The far factor stays 0.35. What changes is the ring from 3 to 8 km, which was true scale.
-- Two blocks are placed by hand, not by the rule. Laxmi Nagar sits at the bridgehead on the straight line of Vikas Marg. The Hanuman statue block sits at the end of Panchkuian Road, just past the pilot edge.
+- Two blocks are placed by hand, not by the rule. Laxmi Nagar sits at the bridgehead on the straight line of Vikas Marg. The Hanuman statue block sits at the end of Panchkuian Road, just past the pilot edge. The Upper Ridge Road between the statue and Sardar Patel Marg is drawn by hand through the forest between them: 5.4 km in the game, about 6.4 km in real life.
 
 | Place | Real km from India Gate | As signed | Recommended |
 |---|---|---|---|
@@ -77,10 +82,10 @@ Tier is a floor, not a ceiling. Your note of 16:44: more detail can be added to 
 | Mission sets | {{SETS}} km2 in {{NSETS}} blocks | Sum of the block list |
 | Hero strips | {{STRIPS}} km2 in {{NSTRIPS}} blocks | Sum of the block list |
 | Drive-through roads, inside the pilot | {{PILOT_MAIN_KM}} km of main road, centreline. I expect about 80 km after curation closes streets that only serve backdrop | Measured from the pilot graph (trunk, primary, secondary, tertiary). The pilot has {{PILOT_ALL_KM}} km of street in all |
-| Drive-through roads, outside the pilot | {{OUT_KM}} km | Sketch lines, times 1.06 |
+| Drive-through roads, outside the pilot | {{OUT_KM}} km, the Upper Ridge Road included | Sketch lines, times 1.06 |
 | Backdrop | The rest of the district frames ({{FRAMES_TOTAL}} km2 in all, river included), less the tiers and road corridors | Estimate |
 
-For comparison: Watch Dogs 2 has about 11 km2 of land. GTA IV's Liberty City is about 16 km2. Los Santos city is 20 to 25 km2. Kalesh has 9.4 km2 walkable inside a city you can drive across in 13 to 15 minutes.
+For comparison: Watch Dogs 2 has about 11 km2 of land. GTA IV's Liberty City is about 16 km2. Los Santos city is 20 to 25 km2. Kalesh has {{WALK}} km2 walkable inside a city you can drive across in 13 to 15 minutes.
 
 ### Day and night
 
@@ -99,6 +104,7 @@ One loop of fast road holds the map together. A player who knows these seven roa
 | **Ring Road south arc** | AIIMS to Dhaula Kuan. 4.2 km | Fast. Flyovers at AIIMS and Moti Bagh | Carries the Sarojini block and the M20 chase |
 | **NH-48** | Dhaula Kuan to Cyber City. 4 km to the border, then off the map towards Jaipur | Expressway | The fastest road in the game. The towers rise ahead of you |
 | **Sardar Patel Marg and Mother Teresa Crescent** | Dhaula Kuan to Talkatora and CP. 5.7 km | Fast avenue through Ridge forest | Closes the loop on the west. Malcha Mahal is on it. Required, not a stretch goal |
+| **Upper Ridge Road** (kept, owner 2026-11-15) | Sardar Patel Marg to the Hanuman statue. 5.4 km | Forest avenue, no street lights, one cross link at Mandir Marg | The only road with no police post and no signal. Ghost fares, the night run, the fixer's quiet line to the airport road. It may be built later than the rest, but it is in the map |
 | **Vikas Marg and its bridge** | ITO to Laxmi Nagar. 2.6 km | Fast, on a deck, no signals | Bittu's way home. The class line of the story |
 | **Kartavya Path axis** | Rashtrapati Bhavan to India Gate. 2.9 km | Promenade with side roads | The ceremonial heart. The Act 5 chase |
 
@@ -121,16 +127,83 @@ Other roads that matter:
 
 ## 4. The Metro
 
+The Metro is three different things in this game, at three different costs.
+
+**1. Skyline and life, everywhere.** The elevated viaducts, their numbered pillars and the trains on them are built wherever a line runs above ground: the Blue Line from the statue to RK Ashram Marg and from Mandi House across the river to Laxmi Nagar, the Airport Express over Dhaula Kuan and beside NH-48, the Yellow Line beside MG Road, the Rapid Metro loop. Trains run on a timetable and can be raced. Elevated stations are shells seen from the street. Underground stretches need no track at all. Cost: one viaduct kit, one train, one station shell.
+
+**2. Every station gate is a fast travel point.** {{METRO_NODES}} gates. Walk to the stair or escalator mouth, pick a station from a line map, watch a short ride scene (the lead standing in a full coach, the next station announced), walk out of the other gate. About a minute. A gate is a stair mouth, a sign, a ticket barrier and a few people: small, and the same kit everywhere. 20 gates go in with Act 2. Seven can wait: Hanuman Murti, Delhi Gate, Jama Masjid, Central Secretariat, Nalini Nagar, Mandi House, Dhaula Kuan.
+
+**3. Three stations are fully built, because missions happen inside them.**
+
+| Station | Kind | Why this one | What is built | Cost |
+|---|---|---|---|---|
+| **Connaught Place** (real: Rajiv Chowk) | Underground interchange, two levels under the park | It is under the hub of the game. The crowd chase of M55 and the relay of M62 pass through it. It joins Patal Bazaar and the foot subways, so CP gets a whole floor below the street | Two concourse rings, two platforms with trains that stop, eight exits to the colonnades | Large: the biggest interior after Tower 9 |
+| **Kagazi Bazaar** (real: Chawri Bazar) | Deep underground, the deepest in the system | M58 starts here: Bhola runs from the party office into the Metro works tunnel. The long escalators down into the old city's rock are a place nobody else has | One long escalator shaft, one platform, the works tunnel and the boring machine platform (already counted as set 19) | Medium |
+| **Laxmi Nagar** | Elevated, over the market | Bittu's own station. The chase of M11 runs under it, the refuse path of M47 runs between its pillars, the Metro race starts here. From the platform you see his lanes and the river | One elevated platform with stairs both sides, a train that stops | Medium. Its shell is the kit for every other elevated station |
+
+Your examples were Chandni Chowk, ITO and Rajiv Chowk. I kept Rajiv Chowk. I chose Kagazi Bazaar over Chandni Chowk because the tunnel mission is there and the two are 1 km apart, so one deep old city station is enough. ITO's station is underground in real life, so the elevated one is Laxmi Nagar, where two missions and the race need it.
+
 {{METRO_TABLE}}
 
-- {{METRO_NODES}} stations are fast travel nodes. 20 go in with Act 2. Seven are optional and can wait: Hanuman Murti, Delhi Gate, Jama Masjid, Central Secretariat, Nalini Nagar, Mandi House, Dhaula Kuan.
-- A ride: walk in, pay, a 15 second ride shot, walk out. One station kit in three sizes: underground hall, elevated platform, interchange.
 - The lines are real. The Yellow Line is the north to south spine. The Blue Line is Bittu's commute. The Airport Express is the fast way to T3. The Violet Line serves the old city's east side and Khan Market. The Rapid Metro is a loop to race in Gurugram.
-- The Pink Line is cut to one underground stretch with two stations (Nalini Nagar and Nizamuddin). It costs two stairways and gives Nizamuddin a station.
-- Viaducts are wayfinding. Pillars carry numbers. People in Delhi give directions by pillar number, so the game does too.
-- Station names follow the naming rule. A station takes the game name of the place it serves.
+- The Pink Line is cut to one underground stretch with two gates (Nalini Nagar and Nizamuddin). It costs two stair mouths.
+- Pillars carry numbers. People in Delhi give directions by pillar number, so the game does too.
+- A station takes the game name of the place it serves.
+- Metro heights outside the pilot are in section 8.
 
-## 5. Landmarks and sightlines
+## 5. The railways
+
+Map: `map_overview_rail.png`. The rail layer is also on every district map. Inside the pilot the tracks are the bake's own.
+
+**The lines.**
+
+| Line | Runs | Leaves the map at | How the edge is hidden |
+|---|---|---|---|
+| **The main line** | Old Delhi station, the yard, Sadar Bazar, New Delhi station, the Minto and Tilak bridges, Pragati Maidan, Nizamuddin | South of Nizamuddin | Between walls under the Sarai Kale Khan flyovers. Signal lights fade into haze |
+| | | North, toward Subzi Mandi | Under the Mori Gate bridge and a second road bridge into a walled cutting. Yard lights and haze |
+| | | West, toward Sarai Rohilla | Round the back of Idgah hill in a cutting |
+| **The Loha Pul line** | Old Delhi station east over the old iron bridge | East bank | On an embankment across the East Delhi roofs. A curve and haze hide the end |
+| **The ring railway** | Nizamuddin west beside the Barapullah nallah, Lodhi Colony, under the Safdarjung flyover, past the Sarojini block, over Sardar Patel Marg | West | Into a cutting behind the cantonment wall |
+| **The second river bridge line** (to be checked against map data) | From south of the Tilak bridge east across the river beside the Metro bridge | East bank | On its own bridge, then behind the Laxmi Nagar roofs |
+
+Does the ring railway earn its place? Yes, narrowly. It is real, it costs one track and a slow goods train, and it gives three things: trains passing under the Barapullah, a rail bridge over Sardar Patel Marg, and the one level crossing the south needs. The second river bridge line is scenery only: a train crossing beside the Metro, seen from the Vikas Marg bridge.
+
+**Trains.**
+
+- Eight train sets run the whole layer on a fixed timetable. Each is one engine and a rake that swaps to a flat lit strip when far away. At most three are near the player at once. Stopped trains at platforms are static props until a mission wakes them.
+- You see one somewhere every two to three minutes from any high place in the centre. You hear horns at night across the whole old city.
+- **Trains that stop or matter for missions.** The 6:10 at New Delhi station (M01: it stands at the platform and leaves as the family runs; the hour comes back in M17 and M66). Parked rakes at Nizamuddin (M30, climbed and run along). Wagons and one shunting engine in Purana Yard (M49). The train over the Loha Pul, above the road deck, in M50, M52 and the train race. The goods train at Chhota Phatak (M43).
+- **The Loha Pul** is two decks: trains on top, a narrow road below. A train passing overhead while you drive under it is the bridge's whole character.
+
+**Stations you can enter.**
+
+| Station | What is enterable | What is seen only |
+|---|---|---|
+| **New Delhi station** (ST-01) | Both forecourts. The concourse. The long foot bridge over every platform (1.8 km, measured in the bake), with stairs down to platforms 1 and 16, where trains stop | The other platforms from above |
+| **Old Delhi station** (KG-04, by the Chowk) | The forecourt under the red towers, the booking hall, platform 1, the foot bridge to platforms 2 and 3 | The far platforms and the yard |
+| **Nizamuddin station** (SS-06) | Forecourt, concourse, the foot bridge, the platforms and parked trains of M30, a small bus stand | The goods lines |
+| Halts: Tilak Bridge, Shivaji Bridge, Pragati Maidan, Sadar Bazar, Lodhi Colony, Safdarjung, Nalini Nagar | Nothing. A platform and a name board seen from the road | |
+
+**Level crossings.** Two, where they make sense.
+
+| Crossing | Where | Real or plausible | What it does |
+|---|---|---|---|
+| ***Chhota Phatak*** | The ring railway at the Lodhi Colony flats, by Rangrez Gali (SS-07) | Inspired by the real Sewa Nagar crossing | Gates, a bell, a gateman's hut, scooters ducking under the boom. A slow goods train every few minutes. In M43 Bittu beats the train and the gate comes down on Rawat's men. In free roam it is a real choice in any chase through the south: wait, duck under, or go round by the flyover |
+| ***Yard Phatak*** | A goods siding across the yard lane below the Loha Pul approach (KG-S1) | Plausible, not real | A hand-swung gate and a man with a flag. The crew car of M10 is caught here. It guards the way into the yard for M49 |
+
+No crossing is put on the main line. In real life every road crosses it by a bridge or an underpass.
+
+**The line as a barrier.** The main line cuts the centre in two from the yard to Nizamuddin. Roads cross it only here:
+
+| Over the line | Under the line |
+|---|---|
+| The Mori Gate bridge. The station flyover (+9.5 m). The Ranjit Singh flyover (+8.9 m). The Barapullah | The SPM Marg underpasses (-2.5 m). The Minto Bridge underpass (-2.6 m). The Tilak Bridge underpass (-2.6 m). The Bhairon Marg underpass (-2.6 m). The Pragati Maidan tunnel (-7.8 m) |
+| On foot: the station foot bridge and two foot bridges at Old Delhi station | |
+
+That is what makes the cop's barricade call work: nine crossings in 7 km. And it is what the monsoon state changes. The underpasses are the lowest road points in the centre. When they flood, they close one by one, the tunnel shuts when its pumps fail, and the line becomes a wall with three ways over. Every route across the centre funnels onto the station flyover and the Ranjit Singh flyover.
+
+## 6. Landmarks and sightlines
+
 
 **Compass landmarks.** Tall things kept visible, one or more in each direction. The check: from sample points on every walkable and drive-through road, at least one is in view.
 
@@ -156,11 +229,11 @@ Other roads that matter:
 9. The Vikas Marg bridge faces Vikas Minar.
 10. The Barapullah looks at Humayun's dome.
 
-**Skyline only.** Akshardham, the Signature Bridge, the Ghazipur landfill, the East Delhi roofscape, Karol Bagh behind the statue, Civil Lines north of Kashmere Gate. Noida is not in this map in any form.
+**Skyline only.** Akshardham, the Signature Bridge, the Ghazipur landfill, the East Delhi roofscape, Karol Bagh behind the statue, Civil Lines north of Kashmere Gate. Added in round 1: the Lotus Temple seen from the Barapullah, the Chhatarpur temple spires south of MG Road, the Vasant Kunj mall lights on the ridge, and planes on final approach over NH-48. Noida is not in this map in any form.
 
-**Dark places with stories.** GB Road. Jantar Mantar's protest road. Agrasen ki Baoli. Khooni Darwaza. The Feroz Shah Kotla ruins. Malcha Mahal at its real place on Bistdari Road. The Lal Kot walls in Sanjay Van. The stepwell in the Mehrauli Archaeological Park. The Patri Wali Basti by the rail yard. The Bela basti on the floodplain. The Sunday flea market.
+**Dark places with stories.** Purani Rangshala and Bhuli Bhatiyari ka Mahal on the Upper Ridge Road. GB Road. Jantar Mantar's protest road. Agrasen ki Baoli. Khooni Darwaza. The Feroz Shah Kotla ruins. Malcha Mahal at its real place on Bistdari Road. The Lal Kot walls in Sanjay Van. The stepwell in the Mehrauli Archaeological Park. The Patri Wali Basti by the rail yard. The Bela basti on the floodplain. The Sunday flea market.
 
-## 6. The far blocks and how you reach them
+## 7. The far blocks and how you reach them
 
 | Block | By road | By Metro | First time in the story |
 |---|---|---|---|
@@ -171,35 +244,35 @@ Other roads that matter:
 | Dhaula Kuan | The south arc. Sardar Patel Marg | Airport Express | Act 2, M12 and M20 |
 | Airport | NH-48 and the airport road, 4.2 km from Dhaula Kuan | Airport Express | Act 3, M35 |
 | Cyber City | NH-48. MG Road | Yellow Line and the Rapid Metro | Act 2, M12 |
-| The Ridge | Sardar Patel Marg. Mother Teresa Crescent | None, on purpose | Act 3, M31 |
+| The Ridge | Sardar Patel Marg. Mother Teresa Crescent. The Upper Ridge Road from the statue | A gate at the statue only. None in the forest, on purpose | Act 3, M31 |
 
 Dhaula Kuan, the airport, Cyber City, Qutub, Hauz Khas, AIIMS and back to Dhaula Kuan is a closed loop of about 24 km, or 19 km without the airport spur. Sardar Patel Marg ties it to the centre on the west. Aurobindo Marg and the Barapullah tie it on the east.
 
-## 7. Height: the map in 3D
+## 8. Height: the map in 3D
 
-Map: `map_overview_3d.png`. Reference: `refs/ref_pilot_relief.png`. Inside the pilot the heights are the bake's own (the ground model and the elevation solve). Outside they are estimates until the far bakes.
+Maps: `map_overview_3d.png` for the whole frame, `refs/ref_pilot_relief.png` for the pilot, and the ground colour under every district map.
+
+**Where the heights come from.**
+
+- **Inside the built pilot:** the bake's own ground model and elevation solve. These are the heights the game already drives on.
+- **Everywhere else:** the Copernicus GLO-30 model, from the tile already on disk (`data/pilot/dem/glo30_N28_E077.tif`). It is a surface model, so roofs and tree tops lift it. `tools/extract_dem.mjs` takes the lowest value in each 150 m window to find street level, smooths it, and shifts it by {{DEM_BIAS}} m so that it agrees with the bake's model inside the pilot. Against the bake's model the middle 80% of points agree within {{DEM_SPREAD}} m, so read these as good to about 3 m. Marked with a degree sign on the maps.
+- Because the layout pulls far places closer, each game position is sampled at its real position. The relief is real; the distances between hills are the game's.
+- **Still estimates:** the water level, and how high each deck or tunnel outside the pilot sits above or below the ground. The bake's elevation solve sets those when the roads are built.
 
 **The ground.**
 
-| Place | Height | Note |
-|---|---|---|
-| Yamuna water | about 201 m | Lowest point of the map |
-| Floodplain | 203 to 205 m | Measured in the pilot |
-| Ring Road bund | 208 m | The road is the flood wall |
-| ITO | 206 m | The low point of the centre. It floods |
-| India Gate, Vijay Chowk, CP | 210 to 212 m | A flat shallow bowl |
-| Red Fort | 219 m | |
-| Chandni Chowk, Jama Masjid | 225 to 227 m | The old city stands on a low hill |
-| Paharganj | 228 m | "Pahar" means hill. It is one |
-| Raisina Hill | 226 m | 14 m above Vijay Chowk |
-| The Ridge, Malcha Mahal | 245 to 250 m (estimate) | The west wall of the centre |
-| AIIMS, Hauz Khas | 220 to 228 m (estimate) | The south climbs steadily |
-| Qutub, Lal Kot | 250 to 258 m (estimate) | The highest ground a player can stand on |
-| Airport, Cyber City | 228 to 240 m (estimate) | |
+{{HEIGHT_TABLE}}
+
+What the real data corrected: the Ridge is not highest in the middle. It rises toward both ends, and its south end by Dhaula Kuan is as high as the forest crest. Mehmaanpur on NH-48 sits on rock at over 250 m. The Aravalli rise along MG Road and at Lal Kot is the highest ground in the game. The airport lies on a plain 20 to 30 m below the ridges round it.
+
+**Flyovers, underpasses and the Metro outside the pilot.** Ground from GLO-30. The height above or below ground is a design value, marked with a star.
+
+{{STRUCT_TABLE}}
 
 **What height does for play.**
 
 - **The old city hill.** From the Jama Masjid steps the ground falls 24 m to the river in 2 km. Streets running east drop toward the Red Fort. A scooter getaway from the mosque runs downhill and fast.
+- **The Upper Ridge Road.** It climbs about 12 m from Sardar Patel Marg to the crest in two bends, runs the spine of the forest, and drops to the statue. From the rock lay-by at the crest you see the dome and the CP towers through the trees. At night it has no street lights at all.
 - **The Raisina climb.** Cars crest the slope at Vijay Chowk. In M61 the chase starts on the crest and the whole axis opens below.
 - **The station flyover.** 873 m long, 9.5 m over the station's tracks. It is the only quick road between Paharganj and the old city. A jump for the brave, a barricade point for the cop.
 - **The ITO stack.** Three decks and the tunnel mouth within 600 m. Over and under chases. The M03 pursuit.
@@ -212,7 +285,7 @@ Map: `map_overview_3d.png`. Reference: `refs/ref_pilot_relief.png`. Inside the p
 
 **Rules for the build.** Road grades: up to 6% on main roads, 8% on ramps, 12% in lanes. Clear height: 5.5 m over a road, 6.5 m over rail, 5 m inside a tunnel. The auto must climb every ramp at 30 km/h or more. These are checks in the grey test.
 
-## 8. Water
+## 9. Water
 
 - **The Yamuna.** It flows north to south. The channel is about 300 m wide. The floodplain is 1 to 1.5 km wide between two bunds. The Ring Road rides the west bund. Pushta Road rides the east bund. The floodplain is farms, nurseries, dirt tracks and the Bela basti.
 - **The ghat.** Kashti Ghat by Kashmere Gate: boats, winter gulls, dawn fog. The cremation ghat beside it is quiet ground. Raj Ghat's bank is the landing of M52.
@@ -225,7 +298,7 @@ Map: `map_overview_3d.png`. Reference: `refs/ref_pilot_relief.png`. Inside the p
 
 **How water shapes the look.** Drains have a smell and a colour: no blue water inside the city. The river is grey-green with foam at the bridges in winter. Stepwells are dark and dry or hold a little green water. Canals at Kartavya Path are the only clean water in the map, which is true and tells the class story.
 
-## 9. Tunnels and the underground
+## 10. Tunnels and the underground
 
 Kept as built in the pilot:
 
@@ -235,23 +308,54 @@ Kept as built in the pilot:
 
 To design:
 
-- **Metro underground.** Halls at Connaught Place (two levels), Kagazi Bazaar (the deepest), Kashmere Gate (the biggest), New Delhi, Chandni Chowk, Lal Qila, ITO, AIIMS, Hauz Khas and the airport. One kit.
+- **Metro underground.** Two built halls: Connaught Place (two levels) and Kagazi Bazaar (the deepest). Every other underground station is a gate: a stair mouth and a ticket barrier.
 - **Patal Bazaar.** The underground market under CP, with an underground car park beside it. A hub and a hiding place.
 - **The Parade Ground car park** at the Red Fort, two levels down. The fight of M10.
 - **Foot subways.** CP's Outer Circle, AIIMS (M48), ITO, Kashmere Gate.
 - **Story places below ground.** The old godown's cellar (M42, M64). Danny's cellar safe house in a haveli. The Metro works tunnel and the boring machine under the old city (M58). Tower 9's three basements and the tanker bay (M21, M24). The records basement at police headquarters (M54). The stepwell at Agrasen ki Baoli (M02).
 - **The Airport Express tunnel** from the hotels to T3.
 
-## 10. What changed from the signed plan, in one place
+## 11. What fills the gaps
+
+Map: `map_overview_gaps.png`. Your question: what is in the blank areas, and how does the map end.
+
+**The rule.** Inside the map edge there is no empty ground. Every piece is one of eight things: a playable block, district ground with drive-through roads, backdrop city (buildings and lights you see and never reach), forest, army or embassy land, an airfield, a farm belt, or river land. Beyond the edge nothing is drawn, and nothing beyond it is ever in reach: the player meets a wall, a gate, a works barricade, the river or the forest first.
+
+**Every gap.**
+
+{{GAPS_TABLE}}
+
+**How each road ends at the edge.**
+
+{{CLOSURES_TABLE}}
+
+**Backdrop city, in practice.** Low-detail building shells with lit windows at night, real silhouettes (water tanks, mobile towers, temple and mosque tops), traffic lights moving on roads you cannot reach, and sound: a wedding band, a train horn, a call to prayer. It is cheap, and it is what makes the edge feel like more city and not like the end of a level.
+
+**Missed chances I looked for, and what I recommend.**
+
+| Idea | Verdict |
+|---|---|
+| A link road from Mehrauli to the airport through the JNU ridge | No. It would cut the far loop into two small loops and add about 4 km with no story use. The forest stays whole |
+| Lajpat Nagar, Nehru Place, Okhla as places | No. You dropped them on 15 Nov and nothing in the story needs them |
+| The Lotus Temple | Yes, as a skyline shape only, seen from the Barapullah. It gives the south-east a compass landmark for almost no cost |
+| Vasant Kunj | Yes, as mall lights on the ridge at night. No road |
+| Chhatarpur | Yes, as temple spires on the skyline south of MG Road. No road |
+| Planes on final approach over NH-48 | Yes. A plane crossing low over the road every few minutes is the best sign that the airport is near |
+| A bus stand at Sarai Kale Khan | Yes, folded into the Nizamuddin station block. It adds arrival fares for nothing |
+| Embassy row, the cantonment, JNU, Gandhi Nagar market | No. Each is a wall that explains why you cannot go there, which is its job |
+
+None of the three lives is missing a place. The gaps are honest backdrop.
+
+## 12. What changed from the signed plan, in one place
 
 | Signed or planned | This design | Why |
 |---|---|---|
 | Real position within 8 km of India Gate | Real within 3 km and inside the pilot. Half the extra distance from 3 to 8 km | Drive time targets. Cuts about 9 km of road with no purpose |
 | Far blocks at 8 + 0.35 x the rest | Same factor, starting from 5.5 km | The far factor was not the problem |
 | Laxmi Nagar 3.6 km from ITO | At the bridgehead, 2.6 km from ITO | Bittu's way home |
-| Ridge Road north to the statue | Cut. The statue block sits at the end of Panchkuian Road | 4.6 km of road with one use |
+| Ridge Road north to the statue | Kept (owner, 2026-11-15) and designed as the Upper Ridge Road. May be built later than the rest | The forest road, the ghost fares, the night run |
 | Karol Bagh, Sadar Bazar as districts | Gone, as you approved. M12 moves to Patal Bazaar. M58 moves to Kagazi Bazaar | The audit's cuts |
 | Sarojini Nagar not built | One market block on the south arc | Approved cut list |
-| Metro rides later | Fast travel at Act 2 | Solves the auto's long trips |
+| Metro rides later | Every gate is fast travel from Act 2. Three stations fully built | Solves the auto's long trips |
 | Malcha Mahal at 28.642 N on the Ridge near Paharganj | 28.6096 N, Bistdari Road, off Sardar Patel Marg | The pin was wrong by 3.6 km. Longitude still to be checked against map data |
 | Noida as DLC later | Not in the map design at all | Your decision |

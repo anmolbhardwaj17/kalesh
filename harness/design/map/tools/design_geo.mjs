@@ -57,9 +57,9 @@ export const DISTRICTS = [
     purpose: 'New money. Glass. The heist.',
     day: 'Office shuttles, delivery riders, lunch crowds.', night: 'Bars peak, towers lit, 2 am biryani runs, tankers.' },
   { id: 'RG', name: 'The Ridge', color: '#386641', act: 3, label: [-3.0, 2.25],
-    poly: [[-4.25, -1.3], [-3.25, -1.2], [-3.3, -0.45], [-3.4, 0.75], [-2.0, 1.1], [-1.51, 1.34], [-1.66, 1.9], [-2.12, 2.93], [-2.1, 3.0], [-2.2, 3.6], [-2.75, 3.6], [-3.3, 2.6], [-3.9, 1.2], [-4.1, 0.0], [-4.6, -0.9]],
-    purpose: 'The dark edge of the city. Forest road, Malcha Mahal, the giant statue.',
-    day: 'Monkeys, joggers, embassy cars.', night: 'No lights between lamps. Fog. The ghost fares.' },
+    poly: [[-4.25, -1.3], [-3.25, -1.2], [-3.3, -0.45], [-3.4, 0.75], [-2.0, 1.1], [-1.51, 1.34], [-1.66, 1.9], [-2.12, 2.93], [-2.1, 3.0], [-2.2, 3.6], [-2.75, 3.6], [-3.6, 2.6], [-4.15, 1.2], [-4.45, 0.0], [-4.7, -1.0]],
+    purpose: 'The dark edge of the city. A 5 km forest road over the crest, Malcha Mahal, two ruins, the giant statue.',
+    day: 'Monkeys, joggers, embassy cars.', night: 'No street lights on the forest road. Fog. The ghost fares.' },
 ];
 
 // Roads outside the baked pilot. k: express, fast, avenue, city, lane, promenade, closed. e: elevated. u: underground.
@@ -85,6 +85,8 @@ export const ROADS = [
   { n: 'Talkatora Road', k: 'city', p: [[-3.0, 1.55], [-2.3, 1.75], [-1.64, 1.9]] },
   { n: 'Sardar Patel Marg', k: 'fast', p: [[-3.3, -0.45], [-3.75, -0.67], [-4.25, -1.1], [-4.72, -1.67]] },
   { n: 'Bistdari Road', k: 'lane', p: [[-3.75, -0.67], [-3.59, -0.32]] },
+  { n: 'Upper Ridge Road', k: 'avenue', p: [[-4.25, -1.1], [-4.1, -0.75], [-4.2, -0.35], [-3.95, 0.05], [-3.85, 0.6], [-3.7, 1.0], [-3.6, 1.4], [-3.3, 1.95], [-3.05, 2.45], [-2.7, 3.05], [-2.4, 3.35]] },
+  { n: 'Mandir Marg link', k: 'city', p: [[-3.6, 1.4], [-3.3, 1.5], [-3.0, 1.55]] },
   { n: 'Panchkuian Road', k: 'city', p: [[-2.1, 2.95], [-2.4, 3.35]] },
   { n: 'Aurobindo Marg', k: 'city', p: [[-1.84, -2.62], [-1.7, -3.0], [-1.58, -3.3], [-1.48, -3.94], [-1.5, -4.4], [-1.55, -4.75], [-2.0, -5.3], [-2.5, -5.8]] },
   { n: 'Hauz Khas road', k: 'city', p: [[-1.55, -4.75], [-2.0, -4.7], [-2.43, -4.62]] },
@@ -110,11 +112,28 @@ export const RIVER = { line: [[1.55, 7.0], [1.7, 6.2], [1.95, 5.5], [2.3, 4.5], 
 export const FLOODPLAIN = [[0.9, 6.9], [1.05, 5.7], [1.5, 5.3], [1.95, 4.3], [2.0, 3.1], [1.78, 1.7], [1.95, 0.2], [2.1, -0.6], [2.4, -1.5], [2.75, -2.6], [2.9, -3.3],
   [3.45, -3.3], [3.35, -2.6], [3.2, -1.45], [3.3, -0.6], [3.3, 0.6], [3.2, 1.75], [3.5, 2.45], [3.55, 3.2], [3.45, 4.2], [3.1, 5.2], [2.6, 5.75], [2.4, 6.9]];
 export const RAIL_OUT = [
-  { p: [[1.9, -0.3], [2.1, -1.3], [2.35, -2.65], [2.5, -3.3]] },
-  { p: [[1.3, 5.4], [1.45, 5.52], [2.4, 5.62], [3.3, 5.8], [4.2, 5.95]] },
+  { n: 'Main line south', p: [[1.9, -0.3], [2.1, -1.3], [2.35, -2.65], [2.5, -3.3], [2.6, -3.75]] },
+  { n: 'Loha Pul line east', p: [[1.3, 5.4], [1.45, 5.52], [2.4, 5.62], [3.3, 5.8], [4.05, 5.95]] },
+  { n: 'Ring railway', p: [[2.35, -2.69], [1.9, -3.0], [1.2, -3.08], [0.43, -3.25], [-0.45, -3.4], [-1.2, -3.2], [-1.7, -3.0], [-2.3, -2.85], [-2.75, -3.0], [-3.2, -2.6], [-3.7, -1.95], [-4.1, -1.25], [-4.6, -0.95], [-5.3, -0.75]] },
+  { n: 'East bank line (to be checked)', p: [[1.85, 0.3], [2.2, 0.62], [2.9, 0.75], [3.6, 0.75], [3.95, 0.68]] },
 ];
+// Rail stations outside the pilot data: [name, x, y, enterable?]. Pilot stations come from the bake.
+export const RAIL_STATIONS = [['Old Delhi station', -0.18, 5.32, 1], ['New Delhi station', -0.75, 3.22, 1], ['Nizamuddin station', 2.35, -2.69, 1], ['Tilak Bridge halt', 0.78, 1.69, 0], ['Shivaji Bridge halt', -0.27, 2.28, 0],
+  ['Pragati Maidan halt', 1.74, 0.35, 0], ['Sadar Bazar halt', -1.22, 5.01, 0], ['Lodhi Colony halt', -0.45, -3.4, 0], ['Safdarjung halt', -2.3, -2.85, 0], ['Nalini Nagar halt', -2.75, -3.0, 0]];
+// Level crossings: [name, x, y, note].
+export const PHATAKS = [['Chhota Phatak', -0.3, -3.37, 'ring railway at the Lodhi Colony flats, inspired by the Sewa Nagar crossing'], ['Yard Phatak', 1.12, 5.33, 'a goods siding across the yard lane below the bridge approach (plausible, not real)']];
+// Where each line leaves the frame: [name, x, y, how it is hidden].
+export const RAIL_EXITS = [
+  ['North, to Subzi Mandi', -1.68, 5.62, 'Under two road bridges into a walled cutting. Yard lights and haze'],
+  ['West, to Sarai Rohilla', -2.28, 5.05, 'Round the back of Idgah hill in a cutting'],
+  ['East, over the Loha Pul', 4.05, 5.95, 'On an embankment across the east bank roofs. A curve and haze hide the end'],
+  ['East, the second river bridge', 3.95, 0.68, 'On its own bridge beside the Metro bridge, then behind the Laxmi Nagar roofs'],
+  ['South, from Nizamuddin', 2.6, -3.75, 'Between walls under the Sarai Kale Khan flyovers. Signal lights fade into haze'],
+  ['West, the ring railway', -5.3, -0.75, 'Into a cutting behind the cantonment wall'],
+];
+
 export const GREEN = [
-  { n: 'Central Ridge forest', poly: [[-4.6, -1.0], [-3.4, -0.5], [-3.5, 0.9], [-3.25, 1.75], [-2.55, 2.0], [-2.2, 2.9], [-2.75, 3.6], [-3.35, 2.6], [-3.95, 1.2], [-4.15, 0.0]] },
+  { n: 'Central Ridge forest', poly: [[-4.6, -1.0], [-3.4, -0.5], [-3.5, 0.9], [-3.25, 1.75], [-2.55, 2.0], [-2.2, 2.9], [-2.75, 3.6], [-3.65, 2.6], [-4.2, 1.2], [-4.5, 0.0], [-4.75, -1.05]] },
   { n: 'Lodhi Garden', poly: [[-1.3, -2.0], [-0.7, -1.95], [-0.65, -2.35], [-1.3, -2.4]] },
   { n: 'Golf Club', poly: [[0.35, -1.6], [1.05, -1.55], [1.15, -2.2], [0.4, -2.25]] },
   { n: 'Sundar Nursery and Humayun\'s Tomb gardens', poly: [[1.6, -1.75], [2.3, -1.85], [2.35, -2.4], [1.75, -2.45]] },
@@ -165,7 +184,8 @@ export const LANDMARKS = [
   ['Lal Kot walls', -3.75, -5.3, 'dark', 0], ['Malcha Mahal', -3.59, -0.32, 'dark', 0], ['Hanuman statue', -2.4, 3.35, 'sig', 1],
   ['Dhaula Kuan', -4.72, -1.67, 'sig', 0], ['Shiv Murti', -5.57, -4.15, 'sig', 0], ['Terminal 3 and the control tower', -7.43, -3.36, 'sig', 1],
   ['Cyber City towers', -6.72, -6.14, 'hero', 1], ['Loha Pul', 1.9, 5.56, 'sig', 0],
-  ['Akshardham (skyline)', 3.85, -0.15, 'sky', 0], ['Signature Bridge (skyline)', 1.75, 7.0, 'sky', 0], ['Ghazipur landfill (skyline)', 4.6, 0.6, 'sky', 0],
+  ['Akshardham (skyline)', 3.85, -0.15, 'sky', 0], ['Lotus Temple (skyline)', 2.2, -3.95, 'sky', 0], ['Chhatarpur temple spires (skyline)', -3.9, -7.25, 'sky', 0], ['Vasant Kunj mall lights (skyline)', -4.35, -4.55, 'sky', 0],
+  ['Purani Rangshala', -3.62, 1.38, 'dark', 0], ['Bhuli Bhatiyari ka Mahal', -2.68, 3.08, 'dark', 0], ['Signature Bridge (skyline)', 1.75, 7.0, 'sky', 0], ['Ghazipur landfill (skyline)', 4.6, 0.6, 'sky', 0],
 ];
 
 // Designed sightlines: [from, to, name].
@@ -185,12 +205,13 @@ export const SIGHTLINES = [
 // Spot heights in metres above the geoid. src: dem = measured in the pilot ground model, est = estimate.
 export const HEIGHTS = [
   ['Yamuna water', 2.62, 1.3, 201, 'est'], ['Floodplain', 2.3, 3.5, 205, 'dem'], ['Ring Road bund', 1.95, 3.1, 208, 'dem'], ['ITO', 1.14, 1.7, 206, 'dem'],
-  ['India Gate', 0.0, -0.12, 210, 'dem'], ['CP', -0.95, 2.05, 212, 'dem'], ['Vijay Chowk', -1.9, 0.0, 212, 'dem'], ['Raisina Hill', -2.6, 0.3, 226, 'dem'],
+  ['India Gate', 0.0, -0.12, 210, 'dem'], ['CP', -0.95, 2.05, 212, 'dem'], ['Vijay Chowk', -1.9, 0.0, 0, 'glo'], ['Raisina Hill', -2.75, 0.3, 0, 'glo'],
   ['Red Fort', 1.2, 4.6, 219, 'dem'], ['Jama Masjid hill', 0.3, 4.32, 227, 'dem'], ['Chandni Chowk', -0.1, 4.92, 225, 'dem'], ['Paharganj', -1.6, 3.3, 228, 'dem'],
-  ['Idgah hill', -2.05, 4.9, 248, 'dem'], ['Old Delhi yard', 1.0, 5.25, 211, 'dem'], ['Kashmere Gate', 0.2, 6.3, 217, 'dem'],
-  ['Laxmi Nagar', 3.9, 1.5, 205, 'est'], ['Khan Market', -0.5, -1.25, 212, 'est'], ['Nizamuddin', 1.5, -2.6, 207, 'est'], ['Ridge crest', -3.9, 0.9, 250, 'est'],
-  ['Malcha Mahal', -3.8, -0.2, 245, 'est'], ['Dhaula Kuan', -4.95, -1.5, 232, 'est'], ['AIIMS', -1.25, -4.05, 220, 'est'], ['Hauz Khas', -2.2, -4.45, 228, 'est'],
-  ['Qutub', -2.35, -6.05, 250, 'est'], ['Lal Kot ridge', -4.0, -5.2, 258, 'est'], ['Airport', -7.9, -3.6, 228, 'est'], ['Cyber City', -7.1, -6.3, 240, 'est'],
+  ['Idgah hill', -2.05, 4.9, 248, 'dem'], ['Old Delhi yard', 1.0, 5.25, 211, 'dem'], ['Kashmere Gate', 0.2, 6.3, 0, 'glo'],
+  ['Laxmi Nagar', 3.9, 1.5, 0, 'glo'], ['Bela floodplain', 3.2, 2.9, 0, 'glo'], ['East bank bund', 3.55, 3.6, 0, 'glo'], ['Khan Market', -0.5, -1.25, 0, 'glo'], ['Nizamuddin', 1.5, -2.6, 0, 'glo'],
+  ['Ridge crest', -3.85, 0.6, 0, 'glo'], ['Ridge, north end', -2.9, 2.75, 0, 'glo'], ['Malcha Mahal', -3.8, -0.2, 0, 'glo'], ['Ridge, south end', -4.3, -1.2, 0, 'glo'], ['Dhaula Kuan', -4.95, -1.5, 0, 'glo'],
+  ['Sarojini block', -2.6, -3.0, 0, 'glo'], ['AIIMS', -1.25, -4.05, 0, 'glo'], ['Hauz Khas', -2.2, -4.45, 0, 'glo'], ['Qutub', -2.35, -6.05, 0, 'glo'], ['Lal Kot ridge', -4.0, -5.2, 0, 'glo'],
+  ['Aravalli rise, MG Road', -4.3, -6.45, 0, 'glo'], ['Mehmaanpur', -5.1, -3.5, 0, 'glo'], ['Airport plain', -7.9, -3.6, 0, 'glo'], ['Border Naka', -5.85, -5.35, 0, 'glo'], ['Cyber City', -7.1, -6.3, 0, 'glo'],
 ];
 
 // Structures outside the pilot (the pilot's 35 structures come from the bake). kind: fly, tun, cut, bridge.
@@ -253,10 +274,66 @@ export const BEATS = [
   ['Aurobindo Marg', -1.7, -3.0, 'Safdarjung flyover and the airfield wall'], ['Aurobindo Marg', -1.5, -4.4, 'Green Park shops'], ['Aurobindo Marg', -2.0, -5.3, 'IIT wall, Qutub Minar ahead'],
   ['Barapullah', 1.9, -2.9, 'Humayun\'s dome on the left'], ['Barapullah', 0.43, -3.14, 'The stadium and the only mid ramp'], ['Barapullah', -0.9, -3.31, 'Over the nallah and the rail line'],
   ['Sardar Patel Marg', -3.75, -0.67, 'Bistdari turn into the forest (Malcha Mahal)'], ['Sardar Patel Marg', -4.25, -1.1, 'Ridge forest both sides, monkeys, fog at night'],
+  ['Upper Ridge Road', -4.1, -0.75, 'Buddha Jayanti Park gate (quiet ground)'], ['Upper Ridge Road', -4.2, -0.35, 'The climb: two bends between rock outcrops'],
+  ['Upper Ridge Road', -3.85, 0.6, 'Crest lookout: the dome and the towers through the trees'], ['Upper Ridge Road', -3.7, 1.0, 'Polo ground fence, nilgai on the road'],
+  ['Upper Ridge Road', -3.6, 1.4, 'Purani Rangshala and the Mandir Marg turn'], ['Upper Ridge Road', -3.3, 1.95, 'Forest gate and a watchman\'s hut'], ['Upper Ridge Road', -3.05, 2.45, 'Old water reservoir on the hill'],
+  ['Upper Ridge Road', -2.7, 3.05, 'Bhuli Bhatiyari ka Mahal, then the statue above the trees'],
   ['Mother Teresa Crescent', -3.45, 0.3, 'The estate wall on one side, forest on the other'], ['Talkatora Road', -3.0, 1.55, 'Talkatora garden and stadium dome'],
   ['Pushta Road', 3.55, 3.2, 'Bund road above the floodplain farms'], ['Pushta Road', 3.3, -0.3, 'Akshardham on the skyline'],
   ['Vikas Marg', 2.99, 1.7, 'Bridge crest: the whole river both ways'],
   ['Ring Road', 2.35, -1.5, 'Nizamuddin bridge loops'], ['Ring Road', 0.3, 5.95, 'ISBT flyover and the old city wall'],
   ['Mathura Road', 1.2, -1.2, 'The zoo wall and Sundar Nagar gates'], ['Lodhi Road', 0.2, -2.33, 'Institutional row, the tomb dome ahead'],
   ['Akbar Road', -1.05, -0.65, 'Roundabouts and tree tunnels'], ['Safdarjung Road', -2.1, -2.0, 'The racecourse wall'],
+];
+
+// ---- Round 1 (owner review): the map edge and what fills every gap ----
+// MAP_EDGE: everything inside is in the game (playable, drive-through or backdrop). Outside is never drawn.
+export const MAP_EDGE = [[-1.7, 6.85], [2.9, 6.85], [3.9, 5.9], [4.1, 3.2], [4.75, 3.0], [4.75, 0.8], [3.95, 0.6], [3.8, -1.9], [3.45, -3.65], [2.0, -4.05], [0.2, -4.3], [-0.9, -5.2], [-1.6, -7.0], [-3.4, -7.65], [-4.6, -7.15], [-5.6, -7.35], [-6.0, -7.7], [-7.9, -7.7],
+  [-8.2, -5.9], [-7.0, -5.05], [-6.6, -4.3], [-9.2, -4.3], [-9.3, -2.1], [-6.9, -2.0], [-5.6, -0.9], [-5.0, 0.3], [-4.5, 1.6], [-3.9, 2.9], [-3.4, 4.0], [-2.4, 4.3], [-2.3, 5.3], [-1.7, 6.0]];
+// Gap zones that are not backdrop city (backdrop city is the base fill inside the edge). t: forest, defence, compound, airfield, farm.
+export const GAPZONES = [
+  { t: 'forest', poly: [[-4.7, -3.2], [-3.8, -3.3], [-3.2, -4.25], [-3.3, -4.95], [-4.3, -5.05], [-5.0, -4.5]] },
+  { t: 'forest', poly: [[-5.15, -3.95], [-4.75, -4.2], [-4.7, -5.0], [-5.5, -5.15], [-5.55, -4.3]] },
+  { t: 'forest', poly: [[-5.9, -7.3], [-5.6, -6.9], [-4.7, -6.65], [-3.5, -7.2], [-2.1, -6.8], [-1.6, -7.0], [-3.4, -7.65], [-4.6, -7.15], [-5.6, -7.35], [-6.0, -7.7]] },
+  { t: 'defence', poly: [[-5.6, -0.9], [-4.6, -0.9], [-4.25, -1.3], [-5.2, -1.2], [-5.3, -2.1], [-5.7, -2.9], [-6.9, -2.0]] },
+  { t: 'compound', poly: [[-4.25, -1.3], [-3.25, -1.2], [-2.9, -1.9], [-3.6, -2.0], [-4.2, -2.3], [-4.4, -2.2]] },
+  { t: 'airfield', poly: [[-2.9, -1.9], [-1.9, -2.5], [-2.2, -2.75], [-2.9, -2.7], [-3.6, -2.0]] },
+  { t: 'airfield', poly: [[-9.3, -2.1], [-6.9, -2.0], [-5.7, -2.9], [-7.0, -2.5], [-8.9, -2.3]] },
+  { t: 'farm', poly: [[-4.7, -6.15], [-4.5, -5.6], [-5.5, -5.2], [-5.5, -6.1]] },
+  { t: 'farm', poly: [[-4.7, -6.65], [-5.6, -6.9], [-4.6, -7.15], [-3.5, -7.2]] },
+];
+export const GAPCOLOR = { city: '#e7e1d3', forest: '#c4d8ae', defence: '#d5d9bd', compound: '#dfe6cf', airfield: '#dcdcd2', farm: '#dde6b8' };
+// Every gap: [id, label on the map, x, y, real places, what it is in the game, how it is closed, missed chance?]
+export const GAPS = [
+  ['G1', 'RK Puram, Vasant Vihar, Munirka', -4.05, -3.0, 'RK Puram, Vasant Vihar, Munirka, Ber Sarai', 'Backdrop city: government flats and plotted houses, seen from the south arc and NH-48', 'Colony gates with guards on every side road. The south arc has a central railing', 'No'],
+  ['G2', 'JNU ridge forest', -4.1, -4.2, 'The JNU campus and the South-Central Ridge up to Sanjay Van', 'Ridge forest: rock and thorn scrub. It joins Sanjay Van, so the forest behind HM-06 is deep and real', 'The university wall, then forest fence. No road in', 'No. A link road from Mehrauli to the airport through here would split the far loop in two for no story use'],
+  ['G3', 'Vasant Kunj (dropped): mall lights on the ridge', -4.4, -4.75, 'Vasant Kunj and its malls', 'Skyline only: lit mall boxes above the trees, seen from NH-48 and MG Road', 'No road reaches them', 'Small one, taken: the lights are a free night landmark for the south-west'],
+  ['G4', 'Rangpuri hill and farmhouses', -5.15, -4.6, 'Rangpuri, the hill east of NH-48, Rajokri', 'Ridge scrub and farmhouse walls. Planes on final approach pass low over the road here: a moving beat', 'Highway crash barrier, then farm walls', 'Taken: the landing planes'],
+  ['G5', 'Chhatarpur farm belt', -4.9, -5.7, 'Ghitorni, Sultanpur, the farms north of MG Road', 'Farm belt: high walls, gates, wedding lawns glimpsed. Shehnai Farms (HM-07) is the one you can enter', 'Farm walls and locked gates', 'No'],
+  ['G6', 'Aravalli scrub', -4.2, -7.1, 'Chhatarpur, Asola, the Aravalli ridge south of MG Road', 'The south edge of the map: thorn forest, old quarry pits, the temple spires on the skyline', 'Forest and broken ground. Farm lanes end at locked gates', 'No'],
+  ['G7', 'South Delhi colonies', 0.9, -3.85, 'Jangpura, Defence Colony, Lajpat Nagar, with GK, Kalkaji and Okhla beyond', 'Backdrop city seen from the Barapullah: two and three storey houses, market lights, the Lotus Temple and the Nehru Place towers on the skyline', 'The rail line and the nallah wall the south side. The Barapullah has noise walls and its down ramps here are barricaded', 'Small one, taken: the Lotus Temple as a skyline shape from the Barapullah. It is the only famous silhouette the south-east lacked'],
+  ['G8', 'South Extension and Siri Fort', -0.6, -4.75, 'South Extension, Gulmohar Park, Siri Fort, Shahpur Jat, Panchsheel', 'Backdrop city with the Siri Fort wall and woods as a dark band', 'Colony gates. The Outer Ring Road flyover deck above Aurobindo Marg is closed for repair, with traffic lights moving behind the barricades', 'No. Hauz Khas already gives ruins, boutiques and bars'],
+  ['G9', 'Malviya Nagar and Saket', -1.5, -6.2, 'Malviya Nagar, Saket, Lado Sarai', 'Backdrop city behind Aurobindo Marg, mall lights far off', 'Colony gates and the Qutub golf course wall', 'No (dropped on 15 Nov)'],
+  ['G10', 'Safdarjung airfield and the racecourse', -2.75, -2.3, 'Safdarjung Airport, the Race Course, the Polo ground', 'Open land behind a long wall: an old airstrip where VIP helicopters land, and a racecourse', 'One continuous wall along Aurobindo Marg and Safdarjung Road', 'No'],
+  ['G11', 'Chanakyapuri embassies', -3.75, -1.7, 'The diplomatic enclave and Shanti Path', 'Compounds behind walls and flags, a wide green avenue glimpsed from Sardar Patel Marg', 'Embassy walls and police posts. Shanti Path has a permanent barrier', 'No'],
+  ['G12', 'Delhi Cantonment', -5.45, -1.75, 'Delhi Cantonment and Naraina', 'Army land: white-painted walls, sentry posts, parade ground lights', '"Army area, no entry" gates with sentries. The most believable wall in Delhi', 'No'],
+  ['G13', 'The airfield', -8.1, -2.2, 'The runways and cargo side of the airport', 'Flat fenced land with runway lights and taxiing aircraft. Entered only in M38', 'The airport wall and double fence', 'No'],
+  ['G14', 'Kapashera farms and Udyog Vihar', -6.7, -4.7, 'Kapashera, Samalka, Udyog Vihar sheds', 'Farmhouses, then factory sheds toward Gurugram, seen over the expressway wall', 'The expressway wall and service road barricades', 'No'],
+  ['G15', 'More towers and the golf greens', -7.2, -7.45, 'Gurugram beyond Cyber City: Golf Course Road, the sectors', 'Skyline: lit towers and cranes. Ground level is backdrop', 'NH-48 ends at the toll plaza: closed lanes and a truck queue. The ring road has a Metro works barricade', 'No'],
+  ['G16', 'Karol Bagh behind the statue', -3.1, 3.75, 'Karol Bagh, Rajinder Nagar, Pusa', 'Backdrop city: dense market roofs and the Metro viaduct going on west', 'The road is dug up for Metro pillars past the statue. Side lanes are gated', 'No (cut on the audit\'s advice)'],
+  ['G17', 'Sadar Bazar and Idgah hill', -1.95, 4.75, 'Sadar Bazar, Idgah, Kishanganj', 'Backdrop city on the highest hill of the centre (248 m), seen across the rail yard', 'The rail yard and its wall. One flyover ramp is closed', 'No (merged into the old city)'],
+  ['G18', 'Civil Lines', -0.4, 6.72, 'Civil Lines, Tis Hazari, Majnu ka Tilla', 'Backdrop: colonial bungalows and court buildings in trees', 'Ring Road works and a diversion back to ISBT. Gated lanes', 'No'],
+  ['G19', 'East Delhi roofs', 4.3, 4.3, 'Geeta Colony, Gandhi Nagar, Shastri Park, Seelampur', 'Backdrop city to the horizon: water tanks, kites, mosque and temple tops, the landfill hill', 'The bund road has lanes down into the colonies, all gated or blocked by parked tempos. The Loha Pul road is closed by railway works past its east landing', 'No'],
+  ['G20', 'Shakarpur and Preet Vihar', 4.45, 1.35, 'Shakarpur, Preet Vihar, Nirman Vihar', 'Backdrop city behind Laxmi Nagar. The Blue Line runs on east', 'Vikas Marg narrows to one lane at a Metro works site with a police barricade', 'No'],
+  ['G21', 'Games Village and the floodplain south', 3.35, -2.6, 'Akshardham, the Games Village, Mayur Vihar, the floodplain to Okhla', 'River land and one lit temple on the skyline. The south Pushta road and the Nizamuddin bridge are the only roads', 'The river. The expressway east of the bridge is closed by works. The DND lights are far skyline', 'No. Noida is out'],
+  ['G22', 'Lutyens bungalows, behind the hedges', -1.7, -1.55, 'The bungalow zone between the avenues', 'Backdrop: hedges, gates, guard huts, tree tops. Three sets open in missions', 'Bungalow gates and security posts, as in real life', 'No'],
+  ['G23', 'Ridge forest', -3.55, 2.3, 'The Central Ridge reserved forest', 'Real forest both sides of the Upper Ridge Road. Three places to stop: the crest lookout, Purani Rangshala, Bhuli Bhatiyari ka Mahal', 'Forest fence and rock. Walkable for 50 m from the road, then thorn scrub', 'Taken: see the Upper Ridge Road'],
+];
+// How each road ends at the map edge: [name, x, y, how].
+export const CLOSURES = [
+  ['Ring Road north', -0.15, 6.62, 'Road works and a diversion back to ISBT'], ['Blue Line and Pusa Road', -3.35, 3.52, 'Dug up for Metro pillars'], ['Loha Pul east landing', 3.3, 5.8, 'Closed by railway works'],
+  ['Vikas Marg east', 4.45, 1.95, 'Metro works site, police barricade'], ['Expressway east of the Nizamuddin bridge', 3.55, -1.45, 'Closed by works'], ['Ring Road south', 2.85, -3.1, 'Flyover under repair'],
+  ['Mathura Road south', 2.15, -3.15, 'Flyover works and a queue of trucks'], ['Outer Ring Road at the IIT flyover', -1.4, -4.85, 'Deck closed, ramps barricaded'], ['NH-48 south', -6.45, -7.3, 'Toll plaza: closed lanes'],
+  ['Airport perimeter', -9.05, -3.2, 'Airport wall and double fence'], ['Cantonment gates', -5.75, -1.35, 'Army area, no entry'], ['Geeta Colony bridge', 2.6, 4.23, 'Closed by bridge works'],
+  ['Farm lanes south of MG Road', -3.25, -7.05, 'Locked farm gates'], ['Rail yard edge', -1.75, 5.55, 'Yard wall, ramp closed'],
 ];

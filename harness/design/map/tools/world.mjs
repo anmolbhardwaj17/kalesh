@@ -82,6 +82,8 @@ export const A = {
   // the Ridge
   malcha: [-4.19, -0.37, 'ridge'], malcha_x: [-4.35, -0.72, 'ridge'], gyarah: [-3.51, -0.25, 'core', [-3.3, -0.45]],
   statue: [-2.93, 3.52, 'statue'],
+  // Upper Ridge Road (kept, owner 2026-11-15): real line through the Central Ridge, hand placed in the new layout
+  ridge_s: [-5.6, -1.6, 'core', [-4.25, -1.1]], ridge_crest: [-5.1, -0.3, 'core', [-3.85, 0.6]], ridge_mid: [-4.6, 1.0, 'core', [-3.6, 1.4]], ridge_n: [-3.4, 3.1, 'core', [-2.7, 3.05]],
   // Jamna paar
   laxmi: [4.7, 1.96, 'laxmi'], home: [4.4, 1.66, 'laxmi'], den: [4.85, 2.26, 'laxmi'], market_w: [4.3, 1.9, 'laxmi'], topper: [4.55, 1.7, 'laxmi'],
   pushta_x: [3.77, 1.75, 'core', [3.15, 1.72]], bela: [3.3, 2.5, 'core', [3.2, 2.5]], bela_gate: [3.75, 2.5, 'core', [3.5, 2.45]],
@@ -130,7 +132,9 @@ export const EDGES = [
   ['vijay', 'janpath_kp', 'avenue', 1.03, 'Kartavya Path side road'], ['janpath_kp', 'P:-0.57,0.02', 'avenue', 1.03, 'Kartavya Path side road'], ['janpath_kp', 'P:-0.98,0.87', 'avenue', 1.03, 'Janpath'],
   ['janpath_kp', 'tughlaq_x', 'avenue', 1.1, 'Janpath'],
   ['gyarah', 'talkatora', 'avenue', 1.25, 'Mother Teresa Crescent'], ['talkatora', 'rml', 'city', 1.08, 'Talkatora Road'], ['rml', 'P:-1.64,1.9', 'city', 1.08, 'Baba Kharak Singh Marg'],
-  ['gyarah', 'malcha_x', 'fast', 1.06, 'Sardar Patel Marg'], ['malcha_x', 'dk', 'fast', 1.06, 'Sardar Patel Marg'], ['malcha_x', 'malcha', 'lane', 1.15, 'Bistdari Road'],
+  ['gyarah', 'malcha_x', 'fast', 1.06, 'Sardar Patel Marg'], ['malcha_x', 'ridge_s', 'fast', 1.06, 'Sardar Patel Marg'], ['ridge_s', 'dk', 'fast', 1.06, 'Sardar Patel Marg'],
+  ['ridge_s', 'ridge_crest', 'avenue', 1.12, 'Upper Ridge Road'], ['ridge_crest', 'ridge_mid', 'avenue', 1.08, 'Upper Ridge Road'], ['ridge_mid', 'ridge_n', 'avenue', 1.08, 'Upper Ridge Road'], ['ridge_n', 'statue', 'avenue', 1.1, 'Upper Ridge Road'],
+  ['ridge_mid', 'talkatora', 'city', 1.15, 'Mandir Marg link'], ['malcha_x', 'malcha', 'lane', 1.15, 'Bistdari Road'],
   ['P:-2.1,2.95', 'statue', 'city', 1.1, 'Panchkuian Road'],
   ['tomb', 'ina', 'city', 1.05, 'Aurobindo Marg'], ['ina', 'aiims', 'city', 1.05, 'Aurobindo Marg'], ['aiims', 'seva', 'city', 1.2, 'Ring Road'],
   ['aiims', 'hk_x', 'city', 1.08, 'Aurobindo Marg'], ['hk_x', 'hkv', 'city', 1.15, 'Hauz Khas road'], ['hk_x', 'qutub', 'city', 1.1, 'Aurobindo Marg'],

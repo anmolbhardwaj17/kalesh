@@ -1,11 +1,13 @@
 # Kalesh map, Stage 2: districts and blocks
 
-Task P2-185, 2026-11-15. Design only. Read `STAGE1_OVERVIEW.md` first. One map per district is in `districts/`. The same block list is in `block_sheet.json`, with the tile ids of every block, ready for the bake to read.
+Task P2-185, 2026-11-15. Design only. Read `STAGE1_OVERVIEW.md` first. One map per district is in `districts/`.
+
+**Round 1 (owner review) changed this file:** the Ridge district is redesigned round the Upper Ridge Road, with three new blocks. Old Delhi station is a block. Every district map now has the real height layer under it, the rail layer, the map edge with its closures, and the names of the gaps round it. Each district lists its real ground range. Metro stations are gates except the three built ones. The same block list is in `block_sheet.json`, with the tile ids of every block, ready for the bake to read.
 
 ## How to read a block
 
 - **A block** is one or more 250 m streaming tiles. On the maps the grid squares are those tiles. A block is the unit of play: it has a purpose, a tier, a building type, an anchor, a schedule and a list of interiors.
-- **78 blocks** are listed: 64 walkable, 8 mission sets, 6 hero strips. Everything else inside a district is drive-through road or backdrop.
+- **82 blocks** are listed: 67 walkable, 8 mission sets, 7 hero strips. Everything else inside a district is drive-through road or backdrop.
 - **Name style.** Plain text is a real name at its real place. *Italic* is an invented name inspired by a real place (the full list is in `MAP_DESIGN.md`).
 - **Tier.** Walk = dense walkable. Set = mission set, closed in free roam. Strip = drive-through hero strip.
 - **Anchor.** One thing a player can name. "The lane behind the tamarind tree." A walkable block with no anchor fails the bake.
@@ -68,6 +70,7 @@ Two extra states sit on the same data: **election night** (Act 5: barricades, fl
 
 - **Open shopfronts.** Delhi shops are one room deep behind a shutter. In walkable market blocks they are real rooms from a kit of 8 to 10 shop types.
 - **Hubs.** Always open. Marked "(hub)" in the tables.
+- **Metro.** A "Metro gate" is a stair mouth and a ticket barrier used for fast travel. Three stations are fully built: Connaught Place, Kagazi Bazaar and Laxmi Nagar.
 - **Mission sets.** Open in their mission. Marked with the mission id.
 
 The full list with counts is in `STAGE3_PLAY.md`.
@@ -105,23 +108,24 @@ The walled city. The densest part of the game and the fixer's home ground. It pl
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
 | PD-01 | Red Fort crossing, Netaji Subhash Marg | Walk, 0.25 | heritage_fort_precinct with an old_city_bazaar front | M01 starts here. The fort wall on one side, a market front on the other, the auto stand, Radio Market, the view down the Chowk, the car park of the M10 fight. | Lahori Gate and the flag above it | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Radio Market phone stalls (shopfronts). Parade Ground car park, two levels below ground. | M01, M09, M10, M57, M67. Chain 2. First sight of the Red Fort. Stamp. | 1 |
-| PD-02 | Chandni Chowk, east half | Walk, 0.13 | old_city_bazaar | The walking street at its busiest. Cycle rickshaws, the fountain chowk, cloth and sweets. Roof route passes above. | The fountain chowk and the gold dome of the gurudwara (quiet ground) | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Shopfronts. Roshni Mahal roof studio (M57). Chandni Chowk Metro entrance. | M04, M06, M57. Rickshaw and porter fares. Kite fights on the roofs. | 1 |
+| PD-02 | Chandni Chowk, east half | Walk, 0.13 | old_city_bazaar | The walking street at its busiest. Cycle rickshaws, the fountain chowk, cloth and sweets. Roof route passes above. | The fountain chowk and the gold dome of the gurudwara (quiet ground) | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Shopfronts. Roshni Mahal roof studio (M57). Chandni Chowk Metro gate. | M04, M06, M57. Rickshaw and porter fares. Kite fights on the roofs. | 1 |
 | PD-03 | Chandni Chowk, west half | Walk, 0.13 | old_city_bazaar | The quieter end. The witness shop, old banks, the Town Hall front. The street ends on the Fatehpuri mosque. | Town Hall and the mosque gate closing the street | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Shopfronts. The witness's shop (M05). | M05, M06, M63 (overhead). Chain 2. | 1 |
 | PD-04 | *Meethi Baoli* | Walk, 0.13 | old_city_bazaar, wholesale | Spice wholesale. Sacks, porters, sneezing. Debt runs through the crowd. The roof route starts on the courtyard market roof. | Katra Girdhari: a three-storey courtyard market with the best roof in the old city | Dawn: Porters loading. Day: Carts and jams. Evening: Thinning. Late: Trucks unloading. | Spice godown shopfronts. Katra Girdhari courtyard, stairs and roof. | M63 start. Chain 7 Kabootarbaaz. Activity: collect the debt. Rooftop view stamp. | 2 |
 | PD-05 | *Jhalar Bazaar and Kucha Zargaran* | Walk, 0.13 | old_city_lanes | The wedding glitter lane and the silver lane, with the paratha lane (Gali Tawe Wali) between. Shoulder to shoulder on foot. M04 pickup. | Paratha smoke at the lane mouth and the jewellers' scales | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Shopfronts: bridal trim, silver, a paratha shop with seats. | M04, M05. Chain 3 Band master (moved here). Gali cricket. | 1 |
 | PD-06 | *Kucha Gulab Rai and Kucha Shayar* | Walk, 0.13 | old_city_lanes with havelis | The fire building and its godown. Danny's first job. Haveli courtyards. The roof route ends on the fire building. | The scorched godown door, and the poet's haveli with its blue arch | Dawn: Milk, school buses. Day: Coaching crowds, hawkers. Evening: Vegetable carts, cricket. Late: Gates shut, one dog. | The old godown and its cellar (M42, M64). The fire building roof (M63). Danny's cellar safe house (hub). | M04, M06, M42, M63, M64. Chains 2 and 4. A 6:10 mark. | 1 |
-| PD-07 | *Kagazi Bazaar and Kitab Sadak* | Walk, 0.25 | old_city_bazaar | Brass, paper, wedding cards, schoolbooks. The deepest Metro station. Sethi's party office and the tunnel under the old city. The M01 gali shortcut runs through it. | The crossroads with the Metro stair and the brass pots stacked to the first floor | Dawn: Porters loading. Day: Carts and jams. Evening: Thinning. Late: Trucks unloading. | Kagazi Bazaar Metro (hub). Party office (M58). Metro works tunnel and the boring machine platform (M58). Guru Mangal Akhada yard. | M01 route, M04, M08, M58. Chain 10 Akhada. | 1 |
+| PD-07 | *Kagazi Bazaar and Kitab Sadak* | Walk, 0.25 | old_city_bazaar | Brass, paper, wedding cards, schoolbooks. The deepest Metro station. Sethi's party office and the tunnel under the old city. The M01 gali shortcut runs through it. | The crossroads with the Metro stair and the brass pots stacked to the first floor | Dawn: Porters loading. Day: Carts and jams. Evening: Thinning. Late: Trucks unloading. | Kagazi Bazaar Metro, fully built: the deepest station. Party office (M58). Metro works tunnel and the boring machine platform (M58). Guru Mangal Akhada yard. | M01 route, M04, M08, M58. Chain 10 Akhada. | 1 |
 | PD-08 | Jama Masjid, steps and gates | Walk, 0.25 | heritage precinct on a hill | The mosque on its hill is quiet ground: no combat, never entered in play. The steps are the old city's meeting place and its best view. | Three domes, two minarets, the long steps | Dawn: Empty, golden light. Day: Tourists, guides. Evening: Lit up, hawkers at the gate. Late: Closed, one guard, bats. | None. | M05. First sight. Stamp. Photo spot down to the Red Fort. | 1 |
 | PD-09 | *Bazaar Dastarkhwan* | Walk, 0.13 | old_city_lanes, food | Food lanes that peak after midnight. Smoke, queues, night fares. The M05 tail and the M08 hide. | Kebab smoke and a tandoor glowing at the lane mouth | Dawn: Quiet. Day: Steady. Evening: Busy. Late: The busiest hour. | One dhaba with seats (hub). Shopfronts. | M05, M08. Night fares for the driver. Chain 12 (a ghost fare ends here). | 1 |
-| PD-10 | *Sitara Bazaar and the Itwar Bazaar ground* | Walk, 0.13 | old_city_bazaar, stalls | Stalls from the mosque's east steps down to the main road. The Sunday flea market on the open ground. The M01 family waits here. | The east steps seen from the road, with the stalls spilling down | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Jama Masjid Metro entrance. Stall shopfronts. | M01 pickup, M10 route. Fixer jobs (stolen goods). Sunday-only market. | 1 |
+| PD-10 | *Sitara Bazaar and the Itwar Bazaar ground* | Walk, 0.13 | old_city_bazaar, stalls | Stalls from the mosque's east steps down to the main road. The Sunday flea market on the open ground. The M01 family waits here. | The east steps seen from the road, with the stalls spilling down | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Jama Masjid Metro gate. Stall shopfronts. | M01 pickup, M10 route. Fixer jobs (stolen goods). Sunday-only market. | 1 |
 | PD-11 | *Daryaganj: Itwari Kitab Bazaar and Dilruba Talkies* | Walk, 0.13 | commercial_midrise, colonial fronts | Books on the pavement on Sunday. Small presses. A single-screen cinema. Ira Bose works above a press. | Delhi Gate in the road, and the cinema's hand-painted hoarding | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Cinema lobby. Ira Bose's office (M12, M55). Shopfronts. | M12, M14, M55. Missing page 1. Sunday book hunt. | 1 |
 | PD-S1 | Red Fort: Lahori Gate, the covered bazaar, the ramparts | Set, 0.13 | heritage_fort_precinct | The finale. A climb and fight up the ramparts at dawn. Seen from outside for the whole game, entered once. | The flag on the rampart | Closed until its mission | Covered bazaar arcade. Rampart stairs and walk. | M65, M66. | 5 |
 
 - **Drive-through.** Netaji Subhash Marg (the Red Fort's road). Asaf Ali Road and JLN Marg along the south wall. SPM Marg along the north. Ansari Road. The gali shortcut through Kagazi Bazaar is kept open for autos on purpose: it is the lesson of M01.
 - **Chandni Chowk itself** is a walking street from 9 am to 9 pm, as in real life: cycle rickshaws and feet only. Before 9 am a vehicle may use it. M67 uses that.
 - **Backdrop.** The lanes south of Kagazi Bazaar and west of Daryaganj (Sitaram Bazar, Chitli Qabar). Seen from roofs as a sea of water tanks. Closed by lane gates and parked handcarts.
+- **Ground (real data).** 209 to 229 m, middle 220 m.
 - **Height.** The mosque stands on the top of the hill at 227 m. The Chowk is at 225 m, the Red Fort at 219 m. Roofs at 12 to 18 m carry the M63 route for 700 m. The Red Fort moat is a dry ditch.
-- **Underground.** Four Metro halls (Chandni Chowk, Kagazi Bazaar, Lal Qila, Jama Masjid). The Parade Ground car park. The godown cellar. Danny's cellar. The Metro works tunnel of M58.
+- **Underground.** One built Metro station (Kagazi Bazaar, the deepest) and three gates (Chandni Chowk, Lal Qila, Jama Masjid). The Parade Ground car park. The godown cellar. Danny's cellar. The Metro works tunnel of M58.
 - **Water.** Open drains run down the middle of the smaller lanes. In the monsoon state the low end of Kagazi Bazaar is ankle deep.
 
 ## 2. Station
@@ -132,7 +136,7 @@ Where the city arrives. The rail yards cut this district in two: Paharganj on th
 
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
-| ST-01 | Ajmeri Gate forecourt | Walk, 0.25 | transit forecourt | M01 ends here. Porters in red, a hundred taxis, nobody in a line. The three first meet here in M07. | The station clock, and Ajmeri Gate standing in the road | Dawn: Arrival rush. Day: Steady. Evening: Steady. Late: Night trains, touts, sleepers. | Station concourse (hub). New Delhi Metro and Airport Express hall (hub). A chai stall with seats. | M01, M07, M08, M51. Station fares. Chain 13. | 1 |
+| ST-01 | Ajmeri Gate forecourt | Walk, 0.25 | transit forecourt | M01 ends here. Porters in red, a hundred taxis, nobody in a line. The three first meet here in M07. | The station clock, and Ajmeri Gate standing in the road | Dawn: Arrival rush. Day: Steady. Evening: Steady. Late: Night trains, touts, sleepers. | Station concourse (hub). The long foot bridge over every platform, with stairs down to platforms 1 and 16, where trains stop. New Delhi Metro gate. A chai stall with seats. | M01, M07, M08, M51. Station fares. Chain 13. | 1 |
 | ST-02 | GB Road | Walk, 0.19 | old_city_bazaar | Hardware and pump shops below, the story above. Respect rule: people shown with dignity, no activity here on purpose. | A long row of barred balconies over pipe and motor shops | Dawn: Porters loading. Day: Carts and jams. Evening: Thinning. Late: Trucks unloading. | The stairs and two floors of one house (M15). The money men's office (M16). Hardware shopfronts. | M15, M16, M17. Chain 11. Cop rescue calls only. | 2 |
 | ST-03 | *Musafir Bazaar* | Walk, 0.19 | old_city_bazaar, backpacker street | Backpackers, touts, neon, money changers. Danny's working street. | The neon tangle and the bazaar's gate arch | Dawn: Cleaning up. Day: Quiet. Evening: Filling. Late: Peak, then drunk fares. | Shopfronts. One rooftop cafe (roof access). One hotel lobby. | M41, M50, M51. Fixer jobs: hotel contacts. | 1 |
 | ST-04 | *Sarai Road hotels* | Walk, 0.13 | hotel_strip, budget | Cheap hotels stacked five high, travel agents, bus touts. Jaggi's room. Street fight rounds in the yard behind. | Hotel signs stacked up both sides of the road | Dawn: Airport cabs. Day: Quiet. Evening: Check-ins, neon on. Late: Neon, touts, late fares. | Jaggi's room (M41, M51). One hotel stair and roof. The fight yard. | M41, M51. Activity: street fight rounds. | 2 |
@@ -141,6 +145,8 @@ Where the city arrives. The rail yards cut this district in two: Paharganj on th
 
 - **Drive-through.** Chelmsford Road and Qutab Road beside the tracks. DBG Road. Panchkuian Road. The station flyover (873 m, 9.5 m over the tracks).
 - **Backdrop.** The rail yards, Nabi Karim, the railway colonies. Seen from the flyover.
+- **Ground (real data).** 215 to 229 m, middle 221 m.
+- **Rail.** New Delhi station is entered from both forecourts. The long foot bridge crosses every platform, with stairs down to platforms 1 and 16, where trains stop. The 6:10 of M01 leaves from here.
 - **Height.** Paharganj is on a hill at 228 m, 12 m above the forecourt. The flyover is the high point. The concourse foot bridge runs 1.8 km over the platforms, 11 m up: a route on foot from one side to the other.
 - **Underground.** New Delhi Metro and the Airport Express hall.
 - **Respect.** GB Road follows the signed treatment. Patri Wali Basti is built with the same care as CP.
@@ -153,7 +159,7 @@ The planned white city, the driver's stand and the best race track in the game. 
 
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
-| CP-01 | Inner Circle and Central Park | Walk, 0.25 | colonial_cbd | The hub of the game. White colonnades, the park, the flag, the Metro below. Laps of the circle. | The big flag in Central Park | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Colonnade shopfronts. Connaught Place Metro concourse (hub). One bar (hub). Roof terrace route on two blocks. | M02, M55, M62. Chain 1 Akhbaar Chacha. CP laps. Stamp. | 1 |
+| CP-01 | Inner Circle and Central Park | Walk, 0.25 | colonial_cbd | The hub of the game. White colonnades, the park, the flag, the Metro below. Laps of the circle. | The big flag in Central Park | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Colonnade shopfronts. Connaught Place Metro, fully built: two levels under the park. One bar (hub). Roof terrace route on two blocks. | M02, M55, M62. Chain 1 Akhbaar Chacha. CP laps. Stamp. | 1 |
 | CP-02 | Outer Circle west: the cinema corner | Walk, 0.13 | colonial_cbd | A cinema front, bangle sellers in the lane by the temple (quiet ground), foot subways under the road. | The marquee of Rajmahal Cinema | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Cinema lobby front. Two foot subways. | M02 route, M55. Fares. | 1 |
 | CP-03 | Outer Circle east: the Barakhamba mouth and Shanti Market | Walk, 0.13 | colonial_cbd meeting office towers | Where the white circle meets the towers. The broadcast roof of M62. | The round tower on the Barakhamba corner | Dawn: Newspaper vans, hawkers. Day: Full. Evening: Rush out, jammed roads. Late: Empty, guards, one chai stall. | Tower stair and roof (M62). Shopfronts. | M02, M62. Fares. | 1 |
 | CP-04 | *Patal Bazaar and the Janpath mouth* | Walk, 0.13 | underground market under a park | An underground market: phones, electronics, bargains. The phone unlock of M12. An underground car park for chases and hiding. | The sunken dome and the stair mouths in the lawn | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Patal Bazaar, two rings of stalls (hub). Underground car park, two levels. | M12, M55. Fixer jobs: phones and parts. | 1 |
@@ -163,6 +169,7 @@ The planned white city, the driver's stand and the best race track in the game. 
 
 - **Drive-through.** The Outer Circle and all eight radials. Barakhamba Road with its towers. KG Marg. Tolstoy Marg. Sansad Marg, which points at Parliament.
 - **Backdrop.** The blocks between the radials behind the Outer Circle: offices, hotels, the school on Barakhamba Road, the cathedral and round post office to the west. Recognisable fronts on the main roads, shells behind.
+- **Ground (real data).** 213 to 218 m, middle 216 m.
 - **Height.** A flat bowl at 212 m. The Ranjit Singh flyover (+8.9 m) lifts Barakhamba Road traffic over the rail line toward the old city. CP's own roofs are a continuous terrace at 12 m.
 - **Underground.** The Metro hall under the park, two levels. Patal Bazaar and its car park. Eight foot subways under the Outer Circle. Agrasen ki Baoli, 15 m down.
 - **Water.** The Minto Bridge underpass on the north edge is the most famous flood in Delhi.
@@ -175,7 +182,7 @@ The cop's district. Offices, courts, the press, and the hardest road junction in
 
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
-| IT-01 | ITO crossing | Walk, 0.25 | institutional_offices | The cop's home. The crossing, the skywalk, the courts crowd. Bittu's morning stand is at the Metro gate. | The skywalk and Vikas Minar behind it | Dawn: Newspaper vans, hawkers. Day: Full. Evening: Rush out, jammed roads. Late: Empty, guards, one chai stall. | Thana Indraprastha: desk, lock-up, yard (hub). ITO Metro. | M03, M09, M25, M53. Crash and barricade calls. Flyover sprint. | 1 |
+| IT-01 | ITO crossing | Walk, 0.25 | institutional_offices | The cop's home. The crossing, the skywalk, the courts crowd. Bittu's morning stand is at the Metro gate. | The skywalk and Vikas Minar behind it | Dawn: Newspaper vans, hawkers. Day: Full. Evening: Rush out, jammed roads. Late: Empty, guards, one chai stall. | Thana Indraprastha: desk, lock-up, yard (hub). ITO Metro gate. | M03, M09, M25, M53. Crash and barricade calls. Flyover sprint. | 1 |
 | IT-02 | Press row, Bahadur Shah Zafar Marg | Walk, 0.19 | institutional_offices | Newspaper buildings in a row, the NewsTez studio, the chai stall of M09, and Khooni Darwaza standing in the middle of the road. | Khooni Darwaza: a dark gate in the median | Dawn: Newspaper vans, hawkers. Day: Full. Evening: Rush out, jammed roads. Late: Empty, guards, one chai stall. | NewsTez studio and edit room (M29). The newspaper lot. | M09, M29. Chain 1. Missing page hunt. | 1 |
 | IT-03 | Feroz Shah Kotla ruins | Walk, 0.13 | ruins park | A dark place. People leave letters for djinns here on Thursdays. The foot chase of M03 ends in these ruins. | The old stone pillar on top of the stepped ruin | Dawn: Empty, golden light. Day: Tourists, guides. Evening: Lit up, hawkers at the gate. Late: Closed, one guard, bats. | Ruin cells, open. | M03. Chain 12. Fixer night meets. A letter collectible. | 1 |
 | IT-04 | Purana Qila lake and the zoo gate | Walk, 0.13 | heritage with a lake | Family fares. The fort gate over the lake, lit at night. The zoo's service gate on Mathura Road. | The fort gate above the water | Dawn: Empty, golden light. Day: Tourists, guides. Evening: Lit up, hawkers at the gate. Late: Closed, one guard, bats. | None. | Chain 15 Chidiyaghar. M46 nearby. Stamp. | 2 |
@@ -184,6 +191,7 @@ The cop's district. Offices, courts, the press, and the hardest road junction in
 
 - **Drive-through.** The Ring Road. BSZ Marg. Tilak Marg. Mathura Road. Bhairon Marg. The ITO flyover and the IP flyover. The Pragati Maidan tunnel. Vikas Marg to the bridge.
 - **Backdrop.** The exhibition grounds, the Supreme Court, the stadium, the power station, Babu Colony (government quarters, home of Meera's mother).
+- **Ground (real data).** 206 to 217 m, middle 210 m.
 - **Height.** The lowest ground in the centre: 206 m at the crossing, 2 m below the Ring Road bund. Decks at +7.5 m, the tunnel at -7.8 m. Three levels of road within 600 m.
 - **Underground.** The tunnel (1.3 km) and its five underpasses. ITO Metro. The Tilak Bridge rail underpass.
 - **Water.** The ITO nallah. The Purana Qila lake. The river bank at Raj Ghat. ITO floods knee deep in the monsoon state and the tunnel closes.
@@ -208,7 +216,8 @@ Power, in trees. Mostly walls and hedges, which is true to life and cheap to bui
 - **Drive-through.** Akbar Road, Janpath, Shahjahan Road, Prithviraj Road, Safdarjung Road, Teen Murti Marg, South Avenue, Lodhi Road, Zakir Hussain Marg. Roundabouts every 400 to 600 m.
 - **Backdrop.** Everything behind a wall: bungalows, the President's Estate, Parliament, the golf course, the racecourse. Seen as hedges, gates, guard huts, tree tops and domes.
 - **Zoning.** Near India Gate only princely houses, government blocks and bungalows. No shops and no houses inside the hexagon lawns. This is the owner's note of 15 Nov as a rule.
-- **Height.** Flat at 210 to 212 m, then the 14 m climb to the dome. Two foot underpasses at the hexagon.
+- **Ground (real data).** 211 to 228 m, middle 215 m.
+- **Height.** Flat at 210 to 214 m, then a climb of about 10 m to the dome (Vijay Chowk 214 m, Raisina Hill 222 m). Two foot underpasses at the hexagon.
 - **Water.** The two long canals. The India Gate pond.
 
 ## 6. Kashmere Gate
@@ -220,12 +229,15 @@ The north door of the city. Small on purpose.
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
 | KG-01 | ISBT | Walk, 0.13 | transit, bus terminal | Buses in from every hill town. The bus bays of M17 and the midnight meeting of M18. | The long roof of the bus bays under the flyover | Dawn: Arrival rush. Day: Steady. Evening: Steady. Late: Night trains, touts, sleepers. | Terminal hall (hub). Bus bays. | M17, M18. Arrivals fare rush. Smuggling-by-bus jobs. | 2 |
-| KG-02 | Kashmere Gate and Purza Bazaar | Walk, 0.13 | old gate, parts market | The old city gate with cannon scars. A motor parts market. The biggest Metro interchange. | The double-arched gate | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Kashmere Gate Metro (hub). Parts shopfronts. | Fixer parts jobs. Stamp. | 2 |
+| KG-02 | Kashmere Gate and Purza Bazaar | Walk, 0.13 | old gate, parts market | The old city gate with cannon scars. A motor parts market. The biggest Metro interchange. | The double-arched gate | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Kashmere Gate Metro gate. Parts shopfronts. | Fixer parts jobs. Stamp. | 2 |
 | KG-03 | *Kashti Ghat* | Walk, 0.13 | riverside | Boats, winter gulls, dawn fog. The river as a place. The cremation ghat beside it is quiet ground. | A row of painted boats | Dawn: Fog, boats, birds. Day: Farmers. Evening: Smoke, kites. Late: Dark. | A boatman's shed. | M18 escape, M52 landing. Chains 2 and 12. Boat ride at dawn. | 2 |
+| KG-04 | Old Delhi station | Walk, 0.06 | transit, old terminus | The old red station north of the Chowk. Trains pull in and out at its platforms all day. | The red towers of the station front | Dawn: Arrival rush. Day: Steady. Evening: Steady. Late: Night trains, touts, sleepers. | Booking hall. Platform 1 and the foot bridge to platforms 2 and 3. | Arrival fares to the old city. Chain 13. Stamp. | 2 |
 | KG-S1 | *Purana Yard* | Set, 0.13 | rail_land | The old rail yard below the bridge approach. The fight of M49 across the wagons. | The water tower and the signal gantry | Closed until its mission | Wagons to climb. A signal cabin. | M49. Start of the train race. | 4 |
 
 - **Drive-through.** The Ring Road and the ISBT flyover. Lothian Road. SPM Marg. The Loha Pul approach.
 - **Backdrop.** Civil Lines to the north, the college and church compound, the Old Delhi station building (seen from its forecourt road).
+- **Ground (real data).** 203 to 221 m, middle 213 m.
+- **Rail.** Old Delhi station (KG-04) is entered: forecourt, booking hall, platform 1 and the foot bridge. The Loha Pul line leaves east from here with trains above the road deck. The Yard Phatak guards the yard lane.
 - **Height.** The ISBT flyover at +7.2 m. Two rail bridges over Lothian Road. The yard sits at 211 m, 8 m below the station.
 - **Water.** Kashti Ghat. The cremation ghat is quiet ground: no combat, no missions inside.
 
@@ -237,7 +249,7 @@ Across the river. Bittu's home, and the class line the story is about. Kept smal
 
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
-| JP-01 | Laxmi Nagar market on Vikas Marg | Walk, 0.19 | mixed_midrise under a Metro viaduct | The market under the Blue Line. Coaching hoardings five high. Bhola's men wait at the pillar. | Metro pillar 54 with its wall of posters | Dawn: Milk, school buses. Day: Coaching crowds, hawkers. Evening: Vegetable carts, cricket. Late: Gates shut, one dog. | Laxmi Nagar Metro (hub). Shopfronts. | M11, M39, M47. Home stand fares. Metro race. | 2 |
+| JP-01 | Laxmi Nagar market on Vikas Marg | Walk, 0.19 | mixed_midrise under a Metro viaduct | The market under the Blue Line. Coaching hoardings five high. Bhola's men wait at the pillar. | Metro pillar 54 with its wall of posters | Dawn: Milk, school buses. Day: Coaching crowds, hawkers. Evening: Vegetable carts, cricket. Late: Gates shut, one dog. | Laxmi Nagar Metro, fully built: an elevated platform over the market. Shopfronts. | M11, M39, M47. Home stand fares. Metro race. | 2 |
 | JP-02 | *Kiran Mohalla* | Walk, 0.25 | mixed_midrise lanes | Bittu's lanes. Five-storey houses one lane apart, wires, water tanks, cricket. | The water tank tower at the lane mouth | Dawn: Milk, school buses. Day: Coaching crowds, hawkers. Evening: Vegetable carts, cricket. Late: Gates shut, one dog. | Bittu's home (hub). | M11, M28, M34. Chain 2 ends here. Gali cricket. | 2 |
 | JP-03 | *Topper Gali* | Walk, 0.06 | mixed_midrise, coaching street | Coaching centres stacked on photocopy shops and hostels. | The wall of toppers' photographs | Dawn: Milk, school buses. Day: Coaching crowds, hawkers. Evening: Vegetable carts, cricket. Late: Gates shut, one dog. | One classroom. | Chain 8 Neetu's exam. Coaching crowd fares. | 2 |
 | JP-04 | *Gali Kabadi Wali* | Walk, 0.13 | mixed_midrise back lanes | Scrap dealers and back lanes. The den of M40, shown honestly. | The scrap yard's hill of bicycles | Dawn: Milk, school buses. Day: Coaching crowds, hawkers. Evening: Vegetable carts, cricket. Late: Gates shut, one dog. | The den: stairs, three floors, roof (M40). | M40. Fixer East Delhi deals. | 4 |
@@ -247,7 +259,8 @@ Across the river. Bittu's home, and the class line the story is about. Kept smal
 
 - **Drive-through.** Vikas Marg under the Blue Line. Pushta Road on the bund, north to the Loha Pul and south to the Nizamuddin bridge.
 - **Backdrop.** East Delhi's roofs to the horizon, the landfill hill and Akshardham on the skyline. Shakarpur behind the den. The floodplain farms.
-- **Height.** Laxmi Nagar sits at about 205 m, below the bund. The Blue Line is 9 m up. The bridge deck is 7 m over the water.
+- **Ground (real data).** 202 to 212 m, middle 207 m. The lanes of Laxmi Nagar read 213 m in the GLO-30 model, which runs a little high in dense lanes; they lie behind the east bund.
+- **Height.** The floodplain is 203 to 206 m. The Blue Line is 9 m up. The bridge deck is 7 m over the water.
 - **Water.** This district is the river. The basti floods first. The Khadar tracks go under. The Loha Pul closes at the danger mark.
 - **Moved.** Laxmi Nagar is 1 km closer to the bridge than in real life. The floodplain east of the channel at Vikas Marg is narrowed. The Metro depot there is not built.
 
@@ -260,17 +273,19 @@ A band of fast road with five stops on it: Nizamuddin, the mural street, INA, AI
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
 | SS-01 | AIIMS gates and the Seva hospital | Walk, 0.25 | hospital campus fronts | The hospital pavement: queues from four in the morning, families who wait for days. The invented Sethi Seva hospital stands beside it. | Gate 1, and the pavement of waiting families | Dawn: Queue forms at four. Day: Crowd at the gates. Evening: Visitors, food carts. Late: Families asleep on the pavement. | Seva hospital: lobby, ward, billing office (M20, M43, M48). Night shelter. Foot subway. | M20, M26, M43, M48. Chain 13 Bahar wale. Ambulance run. | 2 |
-| SS-02 | *Fauji Market and Rajdhani Haat* | Walk, 0.13 | covered market and craft bazaar | A covered food market and a craft bazaar across the road from each other. | The haat's thatched gate | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Covered market lanes. Food court seats (hub). Fauji Market Metro. | M48 getaway. Two stamps. | 2 |
+| SS-02 | *Fauji Market and Rajdhani Haat* | Walk, 0.13 | covered market and craft bazaar | A covered food market and a craft bazaar across the road from each other. | The haat's thatched gate | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Covered market lanes. Food court seats (hub). Fauji Market Metro gate. | M48 getaway. Two stamps. | 2 |
 | SS-03 | *Nalini Nagar Market* | Walk, 0.13 | street market in a government colony | The big street market on the Ring Road arc. Clothes hung from trees, haggling, college crowds. | The banyan in the middle with clothes hanging from it | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Stall shopfronts. | Activity: haggling. Fixer debt job. Fares. | 2 |
 | SS-04 | *Gali Qawwal, Nizamuddin* | Walk, 0.13 | old_city_lanes | The lane to the shrine: rose petals, attar, kebabs. Qawwali on Thursday nights is atmosphere only. The shrine is quiet ground. | The rose petal sellers | Dawn: Quiet. Day: Steady. Evening: Busy. Late: The busiest hour. | Shopfronts. | Qawwali nights. Stamp. Train arrival fares. | 3 |
 | SS-05 | Humayun's Tomb forecourt | Walk, 0.13 | heritage garden | A hero for later. The garden and the gate. | The white dome on red stone | Dawn: Empty, golden light. Day: Tourists, guides. Evening: Lit up, hawkers at the gate. Late: Closed, one guard, bats. | None. | First sight. Stamp. | 3 |
-| SS-06 | Nizamuddin station | Walk, 0.13 | transit | The southern station. The foot chase of M30 over parked trains. | The footbridge over six platforms | Dawn: Arrival rush. Day: Steady. Evening: Steady. Late: Night trains, touts, sleepers. | Concourse. CCTV room (M30). Platforms and parked trains. | M29 end, M30. Arrival fares. | 3 |
+| SS-06 | Nizamuddin station | Walk, 0.13 | transit | The southern station. The foot chase of M30 over parked trains. | The footbridge over six platforms | Dawn: Arrival rush. Day: Steady. Evening: Steady. Late: Night trains, touts, sleepers. | Concourse. CCTV room (M30). Platforms and parked trains. A small bus stand on the Ring Road side. | M29 end, M30. Arrival fares. | 3 |
 | SS-07 | *Rangrez Gali* | Walk, 0.06 | government flats with murals | One street of three-storey murals on plain flats. Bittu loses Rawat's men here in M43. | A mural of a woman three storeys tall | Dawn: Milk, school buses. Day: Coaching crowds, hawkers. Evening: Vegetable carts, cricket. Late: Gates shut, one dog. | None. | M43 end. Photo spot. | 4 |
 
 - **Drive-through.** The Barapullah. Aurobindo Marg. The south arc. Lodhi Road. Mathura Road.
 - **Backdrop.** Lodhi Colony, Kidwai Nagar, the stadium, Safdarjung Hospital's back blocks, the government flats along the arc. One beat each from the road.
+- **Ground (real data).** 206 to 236 m, middle 215 m.
+- **Rail.** The ring railway runs the length of this district beside the nallah. Chhota Phatak is its level crossing by Rangrez Gali. Nizamuddin station is entered.
 - **Height.** The Barapullah at +8 to 12 m. The AIIMS flyover and loops at +7 m. The Moti Bagh flyover.
-- **Underground.** Three Metro halls. The AIIMS foot subway (M48).
+- **Underground.** Three Metro gates. The AIIMS foot subway (M48).
 - **Water.** The Barapullah and Kushak nallahs. The Nizamuddin baoli.
 - **Respect.** The pavement outside AIIMS shows families who wait for days. They have names, humour and plans (chain 13).
 
@@ -293,7 +308,8 @@ Ruins, water, forest and nightlife. Two real places 4 km apart, 1.3 km apart in 
 
 - **Drive-through.** Aurobindo Marg. The Hauz Khas road along the Deer Park wall. MG Road with the Metro viaduct. The farmhouse lane.
 - **Backdrop.** Green Park, the IIT wall, Mehrauli village beyond its bazaar street, the farmhouses behind their walls, the forest interior.
-- **Height.** The highest ground in the game: Qutub at about 250 m, the Lal Kot ridge at 258 m. Hauz Khas terraces stand 10 m over the lake.
+- **Ground (real data).** 222 to 273 m, middle 253 m.
+- **Height.** The highest ground in the game: the Lal Kot ridge at 265 m and the rise along MG Road at 264 m. Qutub stands at 242 m. Hauz Khas terraces stand 10 m over the lake.
 - **Water.** The Hauz Khas tank. Hauz-i-Shamsi. Rajon ki Baoli.
 
 ## 10. Airport road
@@ -304,7 +320,7 @@ The way out of the city. One interchange, one expressway, two hotel strips and a
 
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
-| AR-01 | Terminal 3 forecourt | Walk, 0.13 | airport terminal front | Departures ramp above, arrivals rank below. Long well-paid fares. | The control tower and the big hands on the wall | Dawn: Arrival rush. Day: Steady. Evening: Steady. Late: Night trains, touts, sleepers. | Departures hall front (hub). Terminal 3 Metro. | M35, M38. Airport fare rush. Stamp. | 3 |
+| AR-01 | Terminal 3 forecourt | Walk, 0.13 | airport terminal front | Departures ramp above, arrivals rank below. Long well-paid fares. | The control tower and the big hands on the wall | Dawn: Arrival rush. Day: Steady. Evening: Steady. Late: Night trains, touts, sleepers. | Departures hall front (hub). Terminal 3 Metro gate. | M35, M38. Airport fare rush. Stamp. | 3 |
 | AR-02 | *Udaan City hotel block* | Walk, 0.06 | hotel towers | Glass hotels on the airport road. The trap of M36. | A hotel porch with a fountain | Dawn: Airport cabs. Day: Quiet. Evening: Check-ins, neon on. Late: Neon, touts, late fares. | Lobby, one room, service stairs (M36). | M36. Fixer smuggling jobs. | 3 |
 | AR-03 | *Mehmaanpur* | Walk, 0.13 | hotel_strip, budget neon | A strip of neon budget hotels and travel agents under the flyover. A dhaba where delivery riders eat. | The wall of neon hotel names | Dawn: Airport cabs. Day: Quiet. Evening: Check-ins, neon on. Late: Neon, touts, late fares. | The dhaba (hub). | M21 start. Fixer place. Chain 6. | 2 |
 | AR-S1 | The apron and the perimeter road | Set, 0.38 | airport airside | The runway chase of M38. Flat, fenced, lit. | A parked wide-body under floodlights | Closed until its mission | Aircraft stairs. A baggage tug. | M38. | 3 |
@@ -312,6 +328,7 @@ The way out of the city. One interchange, one expressway, two hotel strips and a
 
 - **Drive-through.** NH-48. The airport road. The Dhaula Kuan loops.
 - **Backdrop.** The cantonment behind its wall, the runway and hangars behind the fence, cargo sheds.
+- **Ground (real data).** 214 to 254 m, middle 233 m. NH-48 climbs onto rock at Mehmaanpur and the airport lies on the plain below it.
 - **Height.** Dhaula Kuan on three levels. The Mehmaanpur flyover. The T3 departures ramp at +9 m with arrivals below.
 - **Underground.** The Airport Express from the hotels to T3.
 - **Name.** The airport's real name carries a politician's name, so in the game it is "Dilli International, Terminal 3".
@@ -325,7 +342,7 @@ Glass, new money and the heist.
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
 | GG-01 | *Cyber Adda* | Walk, 0.13 | glass towers, food court | A court of bars and restaurants between towers. Late corporate fares. | The open-air stage in the court | Dawn: Cleaning up. Day: Quiet. Evening: Filling. Late: Peak, then drunk fares. | One bar (hub). Food court. | M13. Chain 6. Late night fares. | 2 |
-| GG-02 | Cyber City towers and Tower 9 | Walk, 0.25 | glass towers | The heist. A rooftop bar, parking ramps, a basement the delivery riders know. | Tower 9: the one with the blue crown | Dawn: Newspaper vans, hawkers. Day: Full. Evening: Rush out, jammed roads. Late: Empty, guards, one chai stall. | Rooftop bar and parking ramps (M13). Tower 9 basement, tanker bay, counting room, control room, vault (M21, M24). Cyber City Rapid Metro. | M12, M13, M21, M24. | 2 |
+| GG-02 | Cyber City towers and Tower 9 | Walk, 0.25 | glass towers | The heist. A rooftop bar, parking ramps, a basement the delivery riders know. | Tower 9: the one with the blue crown | Dawn: Newspaper vans, hawkers. Day: Full. Evening: Rush out, jammed roads. Late: Empty, guards, one chai stall. | Rooftop bar and parking ramps (M13). Tower 9 basement, tanker bay, counting room, control room, vault (M21, M24). Cyber City Rapid Metro gate. | M12, M13, M21, M24. | 2 |
 | GG-03 | *Jhatpat Gali* | Walk, 0.06 | service lane behind towers | Where the delivery riders wait: dark kitchens, a tea stall, phone chargers on a pole. | Fifty parked delivery bikes | Dawn: Quiet. Day: Steady. Evening: Busy. Late: The busiest hour. | A tea stall with seats. | Chain 6 Jhatpat riders. Delivery jobs. | 2 |
 | GG-04 | *Mall Mile* | Walk, 0.13 | malls on a main road | Mall fronts in a row with the Metro overhead. | The Metro station bridging the road | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | One mall atrium, ground floor. | Fares. Fixer jobs. Rapid Metro race. | 2 |
 | GG-H1 | *Sector 99A* | Strip, 0.25 | unfinished sectors | Half-built towers, dirt roads, tanker yards. The tanker chase of M23. | A tower crane lit at night | Dawn: Trucks leaving. Day: Steady fast traffic. Evening: Jam at the border. Late: Empty: racing hour. | The tanker yard. | M23. Night auto race. | 2 |
@@ -333,6 +350,7 @@ Glass, new money and the heist.
 
 - **Drive-through.** NH-48 through the block. MG Road. The Cyber City ring road under the Rapid Metro loop.
 - **Backdrop.** More towers south and west, drawn as skyline. The golf course greens.
+- **Ground (real data).** 232 to 275 m, middle 245 m.
 - **Height.** Towers of 20 to 30 floors with one rooftop bar. Three underpasses in a row at -6 m. The Rapid Metro at +10 m.
 - **Water.** The underpasses flood: the Gurugram jam, as a monsoon event.
 
@@ -340,15 +358,37 @@ Glass, new money and the heist.
 
 Map: `districts/district_12_RG.png`.
 
-The dark edge. A forest road, a ruin and a statue.
+The dark edge of the city: real forest on a rock ridge, between the white city and the cantonment. Two roads cross it. Sardar Patel Marg is the fast one. The Upper Ridge Road is the one this district is about.
 
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
 | RG-01 | Malcha Mahal | Walk, 0.06 | ridge forest with a ruined lodge | The haunted place. A ruined hunting lodge in the forest, reached by one lane. | The steps where the woman sits | Dawn: Mist, peacocks. Day: Monkeys, heat. Evening: Long shadows, jackals call. Late: No light at all. | The lodge's halls, open ruin. | M31, M44. Chain 12 The ghost fares. Fog nights. | 3 |
-| RG-02 | The Hanuman statue block | Walk, 0.06 | edge landmark | A giant statue with the Metro passing its shoulder. Flower sellers. The temple mouth is quiet ground. | The statue | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Hanuman Murti Metro. | First sight. Stamp. Metro race start. | 3 |
+| RG-03 | *Purani Rangshala* | Walk, 0.06 | ridge forest with a ruined open-air theatre | A dark place. A huge open-air theatre left to the forest: stone tiers, a stage, trees growing through the seats. The ghost fares start here. | The stone tiers in the trees | Dawn: Mist, peacocks. Day: Monkeys, heat. Evening: Long shadows, jackals call. Late: No light at all. | The stage and its back rooms, open ruin. | M44 start. Chain 12 The ghost fares. Fixer night meets. A 6:10 mark. | 4 |
+| RG-04 | Bhuli Bhatiyari ka Mahal | Walk, 0.06 | ridge forest with a ruined lodge | A small ruined hunting lodge in the trees by the statue, with a ghost story of its own. The north gate of the forest road. | The arched gate and its board: no entry after sunset | Dawn: Mist, peacocks. Day: Monkeys, heat. Evening: Long shadows, jackals call. Late: No light at all. | The lodge court, open ruin. | Chain 4 (a pin). Night visit. Collectible. | 3 |
+| RG-H1 | Upper Ridge Road: the crest lookout | Strip, 0.06 | ridge forest road | The top of the forest road. A lay-by on bare rock: the dome and the CP towers to the east, planes landing to the west. No street lights for 5 km. | The rock lay-by at the crest | Dawn: Mist, peacocks. Day: Monkeys, heat. Evening: Long shadows, jackals call. Late: No light at all. | None. | Ridge night run (a time trial in the dark). The fixer's quiet line from Paharganj to the airport road. Cop night pursuit. Photo spot. | 4 |
+| RG-02 | The Hanuman statue block | Walk, 0.06 | edge landmark | A giant statue with the Metro passing its shoulder. Flower sellers. The temple mouth is quiet ground. | The statue | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Hanuman Murti Metro gate. | First sight. Stamp. Metro race start. | 3 |
 
-- **Drive-through.** Sardar Patel Marg. Mother Teresa Crescent. Talkatora Road. Bistdari Road is one lane into the forest.
-- **Backdrop.** The Ridge forest. The President's Estate wall. Gole Market and Karol Bagh behind the statue.
-- **Height.** The Ridge crest at about 250 m, 35 m above CP. The road climbs from Dhaula Kuan and drops to Talkatora.
-- **Cut.** The upper Ridge Road north to the statue. The statue block stands at the end of Panchkuian Road.
+**The Upper Ridge Road (kept, owner 2026-11-15).** 5.4 km in the game from Sardar Patel Marg to the Hanuman statue. 4 minutes by car, 7.1 by auto. It may be built later than the rest, but it is designed now and it is in the block sheet and the drive times.
+
+| Along the road, south to north | What is there | Ground |
+|---|---|---|
+| The turn off Sardar Patel Marg | A forest department board, a barrier that is always up, the last street lamp | 243 m |
+| Buddha Jayanti Park gate | A big garden on the left, quiet ground. Morning walkers' cars by day, a locked gate at night | |
+| The climb | Two bends between rock outcrops, the only real bends on the road. Monkeys on the wall | |
+| **The crest lookout** (RG-H1) | A lay-by on bare rock. East: the dome and the CP towers through the trees. West: the cantonment lights and planes landing. A photo spot and a stamp | 242 m |
+| The polo ground fence | A long rail fence, nilgai on the road at dusk, peacocks | |
+| ***Purani Rangshala*** (RG-03) and the Mandir Marg turn | A ruined open-air theatre in the trees, stone tiers and a stage. The one cross link, east to Talkatora, leaves here | |
+| The forest gate | A watchman's hut with one bulb. The only light for 2 km either way | |
+| The old reservoir | A round covered tank on the hill. Bats | 250 m |
+| **Bhuli Bhatiyari ka Mahal** (RG-04) | A small ruined lodge with its own ghost story and a board: no entry after sunset | |
+| The statue | The road drops out of the trees under the statue and the Metro viaduct, into light and noise | 238 m |
+
+- **The forest.** Thorn scrub and keekar on red rock, both sides, for the whole length. Walkable for about 50 m from the road, then too thick to pass. No building is visible from the road except the two ruins and the watchman's hut.
+- **Night.** No street lights between the first lamp and the statue. Headlights only. In winter, fog from dusk. Jackals call. This is the darkest drive in the game, and it is meant to be.
+- **The ghost fares (chain 12).** On fog nights a woman hails Bittu at Purani Rangshala. Each fare starts on this road. M44 starts here too: she asks for Kucha Gulab Rai, he turns, she is gone, and he drives 4.6 minutes down the forest road to Malcha Mahal.
+- **A chase use, and it earns one.** The road has no police post, no signal and no camera. For the fixer it is the quiet line from Paharganj to the airport road: statue, forest, Sardar Patel Marg, Dhaula Kuan. For the cop it is the hardest pursuit in the game: one long dark road where the only way to stop a runner is a barricade at one of its three ends (the statue, the Mandir Marg turn, Sardar Patel Marg). It becomes chase loop 11, "the Ridge run", and a night time trial.
+- **Drive-through.** Sardar Patel Marg. Mother Teresa Crescent. Talkatora Road. The Mandir Marg link. Bistdari Road is one lane into the forest to Malcha Mahal.
+- **Backdrop.** The forest itself. The President's Estate wall. Gole Market. Karol Bagh behind the statue.
+- **Ground (real data).** 218 to 254 m, middle 236 m. The Ridge is highest at its ends: 250 m in the north, 244 m in the south by Sardar Patel Marg. The crest lookout is at 242 m, about 30 m above CP. Malcha Mahal stands at 234 m.
+- **Rail.** The ring railway crosses Sardar Patel Marg on a bridge near the south turn and leaves the map into a cutting behind the cantonment wall.
 - **Fix.** Malcha Mahal is at 28.6096 N on Bistdari Road, Chanakyapuri. The old pin was 3.6 km too far north.

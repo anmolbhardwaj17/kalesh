@@ -2,28 +2,38 @@
 
 Task P2-185, 2026-11-15. The final map of the game, on paper, in stages for the owner to review. Design, not build.
 
+## Round 1: what the owner's review changed (2026-11-15)
+
+1. **The Upper Ridge Road is kept** and designed: {{RIDGE_KM}} km of forest road from Sardar Patel Marg to the statue, three new blocks, the ghost fares and M44 on it, a chase loop and a night time trial. Stage 2 district 12.
+2. **Real heights for the whole frame.** The Copernicus GLO-30 tile was on disk. The 3D map and every district map now carry it. Estimates remain only for the water level and for deck and tunnel heights outside the pilot. Stage 1 section 8.
+3. **No white space.** A map edge, {{NGAPS}} named gaps, {{NCLOSE}} road closures, each with what it is and how it is closed. New map `map_overview_gaps.png`. Stage 1 section 11.
+4. **Railways.** Four lines, six exits, three stations you can enter, two level crossings, trains, and the main line as a barrier. New map `map_overview_rail.png`. Stage 1 section 5.
+5. **The Metro split.** Viaducts and trains everywhere, every gate a fast travel point, three stations fully built. Stage 1 section 4.
+6. Every draft from v6 on is saved in `history/` as well as on the dashboard.
+
 ## One page
 
 - **The map.** Real Delhi and NCR, edited the way big city games edit a real city. 12 districts. The built pilot stays as it is. Everything else is pulled closer on its true bearing.
-- **The size.** {{WALK}} km2 dense and walkable in {{NWALK}} blocks. {{SETS}} km2 of mission sets. About 180 km of drive-through road. The rest is backdrop. Map box about 13.5 by 14 km.
+- **The size.** {{WALK}} km2 dense and walkable in {{NWALK}} blocks. {{SETS}} km2 of mission sets. About 190 km of drive-through road. The rest is backdrop. Map box about 13.5 by 14 km.
 - **The drive.** End to end by car in {{E2E_NEW_CAR}} minutes. No auto mission leg over {{AUTO_MAX}} minutes. Bittu's morning stand is {{HOME_ITO_NEW_AUTO}} minutes from his door.
-- **The play.** All 67 missions placed and timed. Three lives with home turf, stands, beats and hideouts. Ten chase loops. The Metro as fast travel with {{METRO_NODES}} stations. 22 mission sets. About 30 things to do per km2 of walkable city.
-- **In 3D.** Real ground heights in the pilot, 35 built structures kept, the river and its floodplain, stepwells and drains, and a monsoon state.
+- **The play.** All 67 missions placed and timed. Three lives with home turf, stands, beats and hideouts. Eleven chase loops. The Metro as fast travel with {{METRO_NODES}} gates and three built stations. Trains and two level crossings. 22 mission sets. About 30 things to do per km2 of walkable city.
+- **In 3D.** Real ground heights for the whole frame, 35 built structures kept, the river and its floodplain, stepwells and drains, and a monsoon state.
 - **My three recommendations.** (1) Adopt the tighter layout. (2) Make the Red Fort crossing the golden street. (3) Build the grey test before any art outside the golden street.
 
 ## Index, in review order
 
 | Stage | File | Pictures |
 |---|---|---|
-| 1. Overview | `STAGE1_OVERVIEW.md` | `map_overview.png`, `map_overview_metro.png`, `map_overview_3d.png`, `layout_before_after.png`, `refs/ref_pilot_relief.png` |
+| 1. Overview | `STAGE1_OVERVIEW.md` | `map_overview.png`, `map_overview_metro.png`, `map_overview_rail.png`, `map_overview_3d.png`, `map_overview_gaps.png`, `layout_before_after.png`, `refs/ref_pilot_relief.png` |
 | 2. Districts and blocks | `STAGE2_DISTRICTS.md` | `districts/district_01_PD.png` to `district_12_RG.png` |
 | 3. Play | `STAGE3_PLAY.md` | `missions_map.png`, `missions_map_centre.png` |
 | 4. Grey test spec | `STAGE4_GREY_TEST.md` | none |
 | Reference rule | `REFERENCE_RULE.md` | none |
-| Data | `block_sheet.json` (the block list with tile ids), `base/facts.json` (every number in these files) | |
+| Data | `block_sheet.json` (the block list with tile ids), `base/facts.json` (every number in these files), `base/frame_dem.json` (ground height for the whole frame) | |
+| Drafts | `history/` | Every version of every picture |
 | Tools | `tools/` | The drawings and tables are made by scripts, so they can be redrawn after your notes |
 
-To redraw everything: `node tools/extract_base.mjs`, then `make_stage1.mjs`, `make_stage1b.mjs`, `make_stage2.mjs`, `make_stage3.mjs`, `build_docs.mjs` (all under `harness/design/map/tools/`).
+To redraw everything: `node tools/extract_base.mjs`, `extract_dem.mjs`, then `make_stage1.mjs`, `make_stage1b.mjs`, `make_stage2.mjs`, `make_stage3.mjs`, `build_docs.mjs` (all under `harness/design/map/tools/`).
 
 ## The recommendation that changes a signed decision
 
@@ -70,20 +80,20 @@ The map grows with the story. No block is built to walkable quality before a mis
 6. **Act 4, Jalaawatan.** The Bela basti and the floodplain. The Loha Pul. The rail yard. The den. The basti flood.
 7. **Act 5, Kalesh.** No new ground. Election night is a state of the blocks that exist. Five sets open: the party office and tunnel, the bungalow, the Golf Club, the tower roof, the Red Fort.
 
-**If a block costs more than hoped, cut in this order.** The south half of Pushta Road with the Nizamuddin bridge. The statue block. Rangrez Gali. The Sarojini block. Humayun's Tomb forecourt (facade only). Mall Mile (facade only). The Archaeological Park block. Nawab Market (facade only). The story survives every one.
+**If a block costs more than hoped, cut in this order.** The south half of Pushta Road with the Nizamuddin bridge. The ring railway west of the Safdarjung flyover. Rangrez Gali. The Sarojini block. Humayun's Tomb forecourt (facade only). Mall Mile (facade only). The Archaeological Park block. Nawab Market (facade only). The story survives every one.
 
 ## How each map audit finding is answered
 
 | Finding | Answer in this design |
 |---|---|
-| **M1. Too big by three times** | Three tiers as data. {{WALK}} km2 walkable, about 180 km drive-through (the audit guessed 135; the pilot's main roads measure {{PILOT_MAIN_KM}} km before curation), the rest backdrop. `block_sheet.json` carries the tier of every block. The map box also shrinks from 15.8 by 16.1 to about 13.5 by 14 km |
+| **M1. Too big by three times** | Three tiers as data. {{WALK}} km2 walkable, about 190 km drive-through (the audit guessed 135; the pilot's main roads measure {{PILOT_MAIN_KM}} km before curation), the rest backdrop. `block_sheet.json` carries the tier of every block. The map box also shrinks from 15.8 by 16.1 to about 13.5 by 14 km |
 | **M2. No block has a purpose** | {{NBLOCKS}} blocks, each with a purpose, tier, building type, anchor, schedule, interiors and uses. Stage 2. A walkable block without them fails the bake |
 | **M3. The first lead drives an auto** | Stage 3 section 1. No auto mission leg over {{AUTO_MAX}} minutes. Travel rules. Trip skip. The Metro. Far missions start where they happen |
 | **M4. The centre is true scale with all its in-between** | The pilot stays true (it is built and it is the game's identity). Inside it the in-between is drive-through and backdrop. Outside it the in-between is cut by the tighter layout |
 | **M5. 50 km2 of map before any Act 2 mission** | Build order by act, above. Every block has its first act. P7, P8 and P11 fold into the act phases |
 | **M6. 20 km of corridor with no purpose** | About 9 km removed by the layout. The rest carries {{NBEATS}} named beats from what is really on those roads. Stage 3 section 11 lists every corridor with its longest gap |
 | **M7. Interiors are a hidden scope** | Stage 3 section 9: a shopfront kit, 12 hubs first and 5 later, 22 mission sets, each tied to a block |
-| **M8. The Metro is the skeleton** | Six lines, {{METRO_NODES}} fast travel stations from Act 2, viaducts and pillar numbers for wayfinding. Stage 1 section 4 |
+| **M8. The Metro is the skeleton** | Six lines, {{METRO_NODES}} gates as fast travel from Act 2, three built stations, viaducts and pillar numbers for wayfinding. Stage 1 section 4 |
 | **M9. A flat city under trees** | Compass landmarks by direction, ten designed sightlines, one anchor per walkable block. Checks in the grey test |
 | **M10. Things to do** | About 300 on {{WALK}} km2: about 30 per km2. Targets per tier. Stage 3 section 10 |
 | **M11. Too many places of one kind** | Each market has its own trade, prop and activity in its block row: spices at Meethi Baoli, wedding trim at Jhalar Bazaar, paper and brass at Kagazi Bazaar, books at Daryaganj on Sunday, phones at Patal Bazaar, backpackers at Musafir Bazaar, food at Bazaar Dastarkhwan. Sadar Bazar and Karol Bagh are gone |
@@ -126,10 +136,14 @@ If you say nothing, the default stands.
 | 3 | Golden street | **The Red Fort crossing (PD-01), then a gali, the Ajmeri Gate forecourt, then CP** | CP Inner Circle first |
 | 4 | Where the naming line sits: districts, monuments and main roads real; lanes, markets, mohallas, clubs, malls invented | **As listed** | More real (keep Khan Market, Palika Bazaar, Sarojini, Dilli Haat by name). Or more invented (rename Laxmi Nagar, Paharganj, Daryaganj too) |
 | 5 | Places named after modern politicians take plain names (Connaught Place station, Dilli International, Kotla Stadium) | **Yes** | Keep real names |
-| 6 | Metro: {{METRO_NODES}} stations, 20 with Act 2, and the short Pink Line stretch for Nizamuddin and the Sarojini block | **Yes** | 20 only, no Pink Line |
+| 6 | Metro: {{METRO_NODES}} gates as fast travel, 20 with Act 2, and the short Pink Line stretch for Nizamuddin and the Sarojini block | **Yes** | 20 only, no Pink Line |
 | 7 | The Geeta Colony bridge: its flyover stub is already in the pilot | **Closed by works, with a barricade and a reason** | Open it in Act 4 as the basti's bridge |
 | 8 | Pushta Road's south half and the Nizamuddin bridge | **Build last, cut first** | Build with Act 2 for the full river loop |
-| 9 | The upper Ridge Road | **Cut. The statue block stands at the end of Panchkuian Road** | Keep it for the ghost fares (4.6 km of forest road) |
+| 9 | The upper Ridge Road | **Decided by the owner on 15 Nov: kept.** Designed in Stage 2 district 12. It may be built later than the rest | |
 | 10 | Story placements proposed here: Meera's mother in Babu Colony (M45), the gala in the Gymkhana ballroom (M22), the epilogue down the empty Chowk at dawn (M67), the M03 foot chase in the Kotla ruins, the M02 hide-out by the stepwell | **Yes to all** | Tell me which to change |
 | 11 | The monsoon state | **Flags in the block sheet now. Flooded underpasses with Act 2. The basti flood with Act 4** | Leave it out of the first release |
 | 12 | Build the grey test next, beside the golden street | **Yes** | Golden street only |
+| 13 | The three fully built Metro stations | **Connaught Place, Kagazi Bazaar, Laxmi Nagar** | Chandni Chowk in place of Kagazi Bazaar. A fourth at the airport |
+| 14 | The ring railway with Chhota Phatak, and the Yard Phatak | **Keep both. The ring railway is scenery plus one crossing** | Main line only, no level crossings |
+| 15 | Skyline additions: the Lotus Temple from the Barapullah, the Chhatarpur spires, the Vasant Kunj mall lights, planes over NH-48 | **Yes** | None |
+| 16 | The second river rail bridge beside the Metro bridge (not in the pilot data, to be checked) | **Draw it as scenery if the map data confirms it** | Leave it out |
