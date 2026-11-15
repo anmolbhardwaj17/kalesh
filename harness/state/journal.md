@@ -860,3 +860,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 16:06 [P2-102] moved P2 -> P2, priority 1
 - 2026-11-15 16:06 [P2-101] moved P2 -> P2, priority 1
 - 2026-11-15 16:06 order set: P2-104, P2-105, P2-106, P2-102, P2-101
+- 2026-11-15 16:06 mentor message mmwhp8wyl handled: Honest answer: the trees are not at Watch Dogs 2 or GTA V level yet (checker about 7 on shape and materials). Leaves and bark are made in code, grass is a flat shader with no 3D tufts. Help that matters most: free 3D tree, shrub and grass models (cards added) and the 8 leaf, bark and lawn images.
