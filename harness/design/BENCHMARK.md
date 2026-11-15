@@ -28,5 +28,52 @@ The reality match lines (shape, size, material, wear, detail, mounting, light, g
 ## The safeguard (decision 2026-11-15)
 The old rule files stay in force until a replay on the builds before the owner's fixes flags every complaint of `benchmark_complaints.json` without being told: a complaint is caught when a named auto check fires on one of its views, or the critic scores one of its lines under 8 and writes a finding that names the problem (the complaint's `match` words). A low score alone does not count. Only then OWNER_EYE, WORLD_LOGIC and REALITY_MATCH fold into the scorecard. The last replay is on the Board page.
 
-## Rule
-Game frames set the quality bar, real Delhi sets the content (owner 2026-11-15: "I do not want you to just copy what they did; Indian streets differ from LA or the Bay Area"). Watch Dogs 2 and GTA V frames are judged only for craft: detail density, material quality, wear and grime, lighting, depth, polish and how full the street feels. What is in the street (shop types, signs and scripts, wires, kerbs, medians, vehicles, people, colours, clutter, plants, building types) always comes from dated real Delhi photos. A critic never asks for an American object, layout or palette because a reference frame has it; a pair is scored "as finished as the game frame, as Delhi as the photo".
+## Rule: what each source is for (from REFERENCE_RULE.md)
+
+| Source | Use it for | Never use it for |
+|---|---|---|
+| **Dated real Delhi photos**, street level, three or more per place, day and night | What is in the street: shop types, signs and scripts, wires, kerbs, medians, vehicles, people, plants, colours, clutter and where it sits. Counts per 50 m of street. The palette | The quality bar. A phone photo is not a target for lighting or sharpness |
+| **Satellite and aerial images** | Layout: what stands where, road and footpath widths, setbacks, parking, tree spacing, roof clutter, plot pattern, how a district ends | Facade detail. Anything under a tree canopy |
+| **Street maps (OSM and the like)** | Road geometry, classes, names, one-ways, stations, footprints, land use. The starting point of the bake | The truth where we know better. Owner, 13 Nov: map data is a reference, not the final word |
+| **Watch Dogs 2 and GTA V frames** | Craft only. See the list below | Content, layout, palette, mood, anything about Delhi |
+| **Their maps and structure** | Method: tiers of detail, purpose per block, things to do per km2, drive times, loops, sightlines, how a district announces itself | The shape of our city. Los Santos has no galis |
+| **Games that built South Asian or dense Asian streets** | Craft at a density close to ours: crowds, stalls, hanging cables, stacked signs, wet neon | Content. Their India is a set, not a record |
+| **Hindi films and series shot in Delhi** | Mood, framing, light, colour, how a place is introduced. Proof that a street can be both messy and beautiful | Content truth without checking. Films dress, clear and grade their streets |
+| **The owner's eye** | The final word on both scores | |
+
+## Rule: how a checker scores a pair
+
+A view is judged against two references side by side: a dated Delhi photo set of the same kind of place, and a game frame of the same kind of shot. It gets two scores and they are never averaged.
+
+**Score D: is it Delhi? (0 to 10, against the photo set and the signature sheet)**
+
+| Line | Question | Weight |
+|---|---|---|
+| Content | Are the things in the street the things in the photos? | 3 |
+| Counts | Do the twelve signatures fall inside their ranges? | 2 |
+| Layout | Do widths, setbacks, parking and trees match the satellite view? | 2 |
+| Palette and haze | Is the colour of the frame inside the photo set's range? | 1 |
+| Scripts and boards | Right mix of languages and board styles for this place and trade? | 1 |
+| Place test | Would it be placed in the right district? | 1 |
+
+An **import flag** sets D to 0 for that view: any object, layout, grade or sign style that comes from a game frame and is not in the Delhi photos.
+
+**Score C: is it finished? (0 to 10, against the game frame)**
+
+| Line | Question | Weight |
+|---|---|---|
+| Detail density at 2, 15 and 60 m | As many separate things in frame as the game frame holds at that distance? | 2 |
+| Materials | Variation, wear, dirt and repair at the game frame's level? | 2 |
+| Silhouette and depth | Does geometry break from the box? Do near, middle and far all hold? | 2 |
+| Light | Exposure, contrast, shadow colour, night pools? | 2 |
+| Consistency | One level of finish across the view? | 1 |
+| Polish | No pop, shimmer, float, repeat? | 1 |
+
+**To pass.** D of 8 or more, C of 7 or more, and no import flag. A golden street or a zone asking to become final needs D of 8 and C of 8.
+
+**The checker's own rules.**
+
+- Every content finding cites a photo by its file name and date. A content finding that cites a game frame is invalid and is dropped.
+- Every craft finding cites the game frame and names the craft line. It says "more wear at the step edges", never "add the planter from the frame".
+- If the photo set for a place has fewer than three dated photos, the checker stops and asks for photos. It does not fall back on the game frame.
+- The checker reports the two scores apart, with the worst line of each first.

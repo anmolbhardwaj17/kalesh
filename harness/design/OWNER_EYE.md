@@ -55,5 +55,9 @@ Every builder brief for a look task, every verifier and every look audit reads t
   - Props sit at the detail floor of their neighbours: no toy-like carts, octagon wheels or box hedges.
   - Glow is soft and shaped by its source (no white ovals on facades); the same board never repeats on one corner; a flag is cloth moving in the wind.
 - Every new owner screenshot becomes a benchmark board view the same day (harness/data/benchmark_complaints.json, harness/design/BENCHMARK.md).
-
-- Game frames set the quality bar, real Delhi sets the content (owner 2026-11-15: "I do not want you to just copy what they did; Indian streets differ from LA or the Bay Area"). Watch Dogs 2 and GTA V frames are judged only for craft: detail density, material quality, wear and grime, lighting, depth, polish and how full the street feels. What is in the street (shop types, signs and scripts, wires, kerbs, medians, vehicles, people, colours, clutter, plants, building types) always comes from dated real Delhi photos. A critic never asks for an American object, layout or palette because a reference frame has it; a pair is scored "as finished as the game frame, as Delhi as the photo".
+- References (owner 2026-11-15, rule in harness/design/map/REFERENCE_RULE.md):
+  1. **Delhi decides what is there. Games decide how well it is made.** These are two different questions and they get two different scores.
+  2. **Every reference has one job.** A game frame is evidence about craft. A dated Delhi photo is evidence about content. A satellite image is evidence about layout. A street map is evidence about names and geometry. No source may be used for another source's job.
+  3. **A request must cite the right kind of source.** "Add a bench because the GTA frame has one" is not a valid request. "The photo of 12 March shows two handcarts and a tea stall on this corner" is.
+  4. **Nothing from a game frame is ever placed in a Kalesh street.** No object, no layout, no colour grade, no sign style, no level of cleanliness.
+  5. **A view passes only when it is Delhi enough and finished enough.** One high score never makes up for the other.
