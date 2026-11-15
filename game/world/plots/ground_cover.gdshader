@@ -264,22 +264,26 @@ void fragment() {
 	vec3 dust = lin(vec3(0.5, 0.45, 0.38));
 	col = mix(col, col * 0.62 + dust * 0.2, kerb_band * (0.55 + wear * 0.45));
 	col = mix(col, col * 0.7, wall_band * 0.6);
-	// weeds and moss (P2-037): small green tufts in the joints of old paving, along the kerb line and at the foot of
-	// the walls, more where the ground is worn; a dull green-grey damp in the wall band; near only
+	// weeds and moss (P2-037; P2-104 toned down: the boosted lime clumps up to half a metre read as paint blobs in every
+	// street shot): small ragged tufts of dull olive and dry khaki in the joints of old paving, along the kerb line and at
+	// the foot of the walls, more where the ground is worn, never lighter than the ground they grow from; a few low clumps
+	// a hand or two across where the zone is strongest; a faint grey-green damp in the wall band; near only
 	float weed_zone = max(kerb_band * 0.8, wall_band) * (0.4 + wear) + jm * 0.6 * wear;
-	// two sizes: small tufts in joints, and clumps up to half a metre that still read at the play camera
-	vec2 wc = floor(xz / 0.17);
-	vec2 wf = fract(xz / 0.17) - 0.5 + (vec2(h12(wc + 1.0), h12(wc + 3.0)) - 0.5) * 0.3;
-	float weed = step(1.0 - clamp(weed_zone * 0.3, 0.0, 0.4), h12(wc + 31.0)) * near * (1.0 - lot);
-	weed *= 1.0 - smoothstep(0.14, 0.4, length(wf));
-	vec2 wc2 = floor(xz / 0.55);
-	vec2 wf2 = fract(xz / 0.55) - 0.5 + (vec2(h12(wc2 + 5.0), h12(wc2 + 6.0)) - 0.5) * 0.35;
-	float clump = step(1.0 - clamp(weed_zone * 0.28, 0.0, 0.35), h12(wc2 + 61.0)) * (1.0 - lot);
-	clump *= 1.0 - smoothstep(0.12 + 0.12 * h12(wc2 + 9.0), 0.36, length(wf2) + (vn(xz * 6.0) - 0.5) * 0.18);
-	weed = max(weed, clump * (1.0 - smoothstep(90.0, 180.0, dist)));
-	vec3 weed_col = mix(lin(vec3(0.36, 0.47, 0.19)), lin(vec3(0.52, 0.55, 0.27)), h12(wc + 8.0)) * (1.35 + 0.3 * vn(xz * 9.0));
-	col = mix(col, weed_col, weed * 0.9);
-	col = mix(col, col * lin(vec3(0.72, 0.85, 0.62)), wall_band * (0.3 + wear) * 0.6 * smoothstep(0.35, 0.65, vn(xz * 0.8 + 5.0)));
+	vec2 wc = floor(xz / 0.15);
+	vec2 wf = fract(xz / 0.15) - 0.5 + (vec2(h12(wc + 1.0), h12(wc + 3.0)) - 0.5) * 0.3;
+	float weed = step(1.0 - clamp(weed_zone * 0.22, 0.0, 0.3), h12(wc + 31.0)) * near * (1.0 - lot);
+	weed *= 1.0 - smoothstep(0.1, 0.34, length(wf) + (vn(xz * 31.0) - 0.5) * 0.22);
+	vec2 wc2 = floor(xz / 0.5);
+	vec2 wf2 = fract(xz / 0.5) - 0.5 + (vec2(h12(wc2 + 5.0), h12(wc2 + 6.0)) - 0.5) * 0.35;
+	float clump = step(1.0 - clamp((weed_zone - 0.3) * 0.2, 0.0, 0.16), h12(wc2 + 61.0)) * (1.0 - lot);
+	clump *= 1.0 - smoothstep(0.07 + 0.06 * h12(wc2 + 9.0), 0.23, length(wf2) + (vn(xz * 9.0) - 0.5) * 0.16);
+	weed = max(weed, clump * (1.0 - smoothstep(50.0, 110.0, dist)));
+	vec3 weed_col = mix(lin(vec3(0.3, 0.36, 0.17)), lin(vec3(0.42, 0.4, 0.22)), h12(wc + 8.0)) * (0.75 + 0.3 * vn(xz * 19.0));
+	weed_col *= min(1.0, luma(col) / max(luma(weed_col), 1e-3));
+	// blades: lit tips and dark gaps a few centimetres across, so a tuft reads as a plant and not a stain (close only)
+	weed_col *= 1.0 + (vn(xz * 55.0) - 0.5) * 0.9 * (1.0 - smoothstep(4.0, 14.0, dist));
+	col = mix(col, weed_col, weed * 0.8);
+	col = mix(col, col * lin(vec3(0.84, 0.88, 0.78)), wall_band * (0.3 + wear) * 0.45 * smoothstep(0.35, 0.65, vn(xz * 0.8 + 5.0)));
 	// wear: big dusty and dark stains, chewing gum and paan spots, scraps of litter; heavier in the old city
 	float stain = smoothstep(0.6, 0.75, fb(xz * 0.33 + 13.0));
 	// on asphalt (the CP band, car parks) the big dark stains read as shadows: kept faint there

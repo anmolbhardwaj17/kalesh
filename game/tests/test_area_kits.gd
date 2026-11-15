@@ -127,7 +127,7 @@ func test_every_module_mesh_is_finite_and_inside_its_bay() -> void:
 				out += 1
 		var codes := 0
 		for q in u2:
-			if q.x < 0.0 or q.x > float(M.SURF) or q.y < 0.0 or q.y > 3.0:
+			if q.x < 0.0 or roundi(q.x) > M.SURF or q.y < 0.0 or roundi(q.y) > 3 or fposmod(q.x, 1.0) > M.ROUGH_PACK + 1e-4 or fposmod(q.y, 1.0) > M.ROUGH_PACK + 1e-4:
 				codes += 1
 		t.ok(bad == 0 and out == 0, "%s: every vertex finite and inside the bay frame (%d bad, %d out)" % [id, bad, out])
 		t.ok(codes == 0, "%s: every part code and colour mode known (%d not)" % [id, codes])
@@ -136,6 +136,28 @@ func test_every_module_mesh_is_finite_and_inside_its_bay() -> void:
 
 func _tile(path: String) -> Dictionary:
 	return TileReader.read(path)
+
+
+func test_part_roughness_rides_in_uv2() -> void:
+	# P2-104: the kit shader reads a part's roughness from the fraction of UV2 (module_mesh.gd part_rough), so the depth
+	# prepass's vertex() reads one attribute; the code and mode still round to themselves
+	var m := M.new()
+	m.paint(M.GLASS, M.OWN)
+	m.quad(Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0), Vector3(0, 1, 0))
+	m.paint(M.BOARD, M.OWN, Color(0, 0, 64.0 / 255.0))
+	m.quad(Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0), Vector3(0, 1, 0))
+	m.paint(M.RENDER, M.WALL)
+	m.quad(Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0), Vector3(0, 1, 0))
+	var want := [[M.GLASS, M.OWN, 0.1, 0.25], [M.BOARD, M.OWN, 0.25, 0.2], [M.RENDER, M.WALL, 0.92, 1.0]]
+	var bad := 0
+	for i in want.size():
+		var q: Vector2 = m.uv2[i * 4]
+		var w: Array = want[i]
+		if roundi(q.x) != int(w[0]) or roundi(q.y) != int(w[1]):
+			bad += 1
+		elif absf(fposmod(q.y, 1.0) / M.ROUGH_PACK - float(w[2])) > 1e-4 or absf(fposmod(q.x, 1.0) / M.ROUGH_PACK - float(w[3])) > 1e-4:
+			bad += 1
+	t.ok(bad == 0, "glass, a bulkhead globe and a plain wall carry their roughness and wear share in UV2 (%d wrong)" % bad)
 
 
 func test_shells_show_their_kits_wall_and_surface_images() -> void:
