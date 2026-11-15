@@ -11,6 +11,7 @@ Images (textures, decals, icons, portraits, keyart, backdrops, ui):
   add --kind <texture|decal|icon|portrait|keyart|backdrop|ui> --id <id> --intent "what it is"
       [--prompt "final ChatGPT prompt"] [--placeholder "color=#1f2533,pattern=noise,scale=1"]
       [--used-by L03,main_menu] [--priority 1-3] [--batch B1-textures] [--w 1024 --h 1024]
+  drop --id <id> [--reason "..."]                       remove a request no longer needed (direction changed)
   set-prompt --id <id> --prompt "..." [--priority n] [--batch name]     (works for sfx/music ids too)
   revise --id <id> --note "what to change" [--prompt "new prompt"] [--remove]
                                                  ask the owner for a new version (--remove: take the bad file out of the game)
@@ -128,6 +129,20 @@ switch (cmd) {
       if (str(args.batch)) hit.req.batch = str(args.batch);
       hit.req.promptAt = nowISO();
       writeJSON(hit.file, hit.data); print(`prompt set: ${id}`);
+    });
+    break;
+  }
+
+  case 'drop': {
+    // Remove a request the owner no longer needs (a changed direction), so it leaves the dashboard. Delivered files stay in the manifest.
+    const id = str(args.id);
+    if (!id) { console.error('drop --id <id> [--reason "..."]'); process.exit(2); }
+    withLock(() => {
+      const hit = findAny(id); if (!hit) { console.error(`no request ${id}`); process.exit(2); }
+      const list = Array.isArray(hit.data.requests) ? hit.data.requests : hit.data.lines;
+      const i = list.indexOf(hit.req); if (i < 0) { console.error(`cannot drop ${id}`); process.exit(2); }
+      list.splice(i, 1);
+      writeJSON(hit.file, hit.data); print(`dropped ${id}${str(args.reason) ? ` (${str(args.reason)})` : ''}`);
     });
     break;
   }
