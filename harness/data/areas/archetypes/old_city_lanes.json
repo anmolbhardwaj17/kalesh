@@ -15,9 +15,19 @@
    "arab"
   ]
  },
+ "greenery": {
+  "street_trees": "rare",
+  "lawns": "none",
+  "planters": "low",
+  "species": [
+   "neem",
+   "peepal"
+  ]
+ },
  "evidence": {
   "buildings.wires": "sheet chandni_chowk_galis 'Typical clutter and wear': tangled overhead wires and cable bundles above the lanes",
   "buildings.upkeep": "sheet chandni_chowk_galis 'Typical clutter and wear': peeling paint, patched plaster, soot",
-  "signs": "sheet chandni_chowk_galis 'Buildings': hand-painted shop boards in Urdu, Hindi and English; hanging signs"
+  "signs": "sheet chandni_chowk_galis 'Buildings': hand-painted shop boards in Urdu, Hindi and English; hanging signs",
+  "greenery": "sheet chandni_chowk_galis 'Trees and planting': almost none inside the lanes, a neem or peepal at a crossing, plants only in pots; gb_road_ajmeri_gate 'Trees and planting': few, a neem or peepal above the old buildings"
  }
 }
