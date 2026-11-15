@@ -14,6 +14,17 @@ Status: being refined. Nothing is built until a test reel is shown and Anmol agr
 - No end card for now (Anmol 2026-11-15: keep it simple; the handle is decided later). Remind him before the reels become a daily rule.
 - Anmol posts; Claude prepares the video, a cover frame and a caption.
 
+## Reel formats and voice (agreed with Anmol 2026-11-15)
+- The creator's voice: a creative person who shows his work cinematically. Every reel is shot and cut like film; the personal feel comes from first-person text ("I"), the story of the process and honest before views, not from rough footage. No voiceover: text only.
+- Formats, rotated so no single one repeats every day:
+  1. Before and after: the best shot of now as the hook, the same camera path in an old build, then now again.
+  2. Detail reel: close detail shots (a door, a sign, a lamp, a canopy) then a zoom-out reveal of the place, or a 3D fly-through of the place.
+  3. Process reel: the best shot of today as the hook, then the approach: the sketch, the research (satellite, photos, layout studies, drawings), how it came together, then the payoff.
+  4. Showcase: purely cinematic, one place or one light.
+  5. Behind the scenes now and then: tools, map inspector, a proper look at how it is made.
+  6. Video postcards later (see below).
+- Old builds are kept (harness/reports/play/<sha>) so before shots render the identical camera path in an older version.
+
 ## How it is made
 - Godot Movie Maker renders frames at a fixed 60 fps (smooth whatever the machine speed, higher settings than live play), HUD hidden, clean world, fixed seeds. ffmpeg cuts, grades, adds text and music. Rendering takes the shared heavy lock and pauses builders for about 15 to 25 minutes.
 - Shot library: drone flyover, orbit, push-in, crane-up reveal, low tracking beside traffic, parallax through trees, time-lapse golden hour to night, depth of field.
