@@ -13,6 +13,8 @@
 //              triangle, UV2 the rectangle's sides: game/world/systems/tile_mesh.gd mark_frames)
 //   5 kerb     kerb tops (lane frame) and kerb faces (no UV): concrete kerb stones, painted black and yellow or black and
 //              white in runs where the area paints them
+//   6 median   a median's or a planter's top (P2-104): dusty soil and patchy grass by world position (P2-079 builds the
+//              real medians)
 // The area style (game/data/road_style.json, sampled by world position): R wear, G paint, B kerb kind * 64 + share * 63,
 // A yellow centre (128) + drains * 127. The owner's images (game/render/road_look.gd loads them; 0 keeps the procedural
 // surface, the A/B): tex_road_asphalt_delhi (4 m a tile, anti-tiled), decal_road_marks_sheet, decal_road_wet_sheet.
@@ -500,6 +502,22 @@ void fragment() {
 		}
 		c = mix(under * 0.9, col, smoothstep(0.5, 1.0, a));
 		rough = mix(0.88, 0.6, a);
+	} else if (surface == 6) {
+		// a median's top (P2-104, until P2-079 builds Delhi medians): packed dusty soil with patches of dry grass and a few
+		// low dark clumps, more and greener grass where the area is kept (low wear); never the flat pale green slab
+		float big = fbm(w * 0.09 + 5.0);
+		float mid = fbm(w * 0.6 + 17.0);
+		vec3 soil = vec3(0.115, 0.097, 0.072) * (0.8 + 0.4 * big) * (1.0 + (n2(w * 9.0) - 0.5) * 0.25 * near);
+		float cover = mix(0.25, -0.1, wear);
+		float grass = smoothstep(0.42, 0.62, mid + cover + (big - 0.5) * 0.3);
+		vec3 gc = mix(vec3(0.115, 0.105, 0.055), vec3(0.06, 0.075, 0.03), smoothstep(0.35, 0.7, n2(w * 0.35 + 2.0)) * (1.0 - 0.5 * wear));
+		gc *= 0.8 + 0.4 * n2(w * 23.0) * (0.4 + 0.6 * near);
+		c = mix(soil, gc, grass * 0.9);
+		float clump = smoothstep(0.7, 0.8, n2(w * 1.6 + 3.0)) * grass;
+		c = mix(c, vec3(0.03, 0.042, 0.018), clump * 0.75);
+		c = mix(c, DUST, 0.25 * smoothstep(0.55, 0.85, fbm(w * 0.3 + 9.0)) * (0.4 + 0.6 * wear));
+		rough = 0.95;
+		spec = 0.25;
 	} else {
 		// a kerb: concrete kerb stones, painted in alternate colours in runs where the area paints them. One wear for
 		// the top and the upright face: soft chips 1 to 10 cm (filtered, they fade to their mean when under two
@@ -568,7 +586,7 @@ void fragment() {
 		// the asphalt at night: smoother, a stronger F0, so the lamps leave a soft streak (paint keeps its own sheen)
 		rough = mix(rough, min(rough, night_rough), night * (1.0 - paint_a));
 		spec = mix(spec, night_spec, night * (1.0 - paint_a));
-	} else if (surface == 5) {
+	} else if (surface >= 5) {
 		spec = mix(spec, 0.0, night);
 	}
 	ALBEDO = c;
