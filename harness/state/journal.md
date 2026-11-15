@@ -1176,3 +1176,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 00:06 [P2-186] edited: accept+
 - 2026-11-16 00:21 [P2-185] done: Whole-map design final and approved by the owner with every default (16 decisions): 12 districts, 82 blocks with purposes, all 67 missions placed, one smooth ground for the whole frame, heights, water, underground, railways, Metro split, gaps and map edge, naming rule, whole-game deferred list. Design only; page and drafts kept.
 - 2026-11-16 00:21 [P2-186] start (attempt 1): Detailed road map of the whole frame: real main roads, curated and blended, invented streets where play needs them
+- 2026-11-16 00:26 mentor message mmwi73n28 handled: Language rule written (mostly Hindi with natural English, like a Hindi film). Everything deferred is now in one register, harness/design/DEFERRED.md, kept current by a rule.
+- 2026-11-16 00:34 mentor message mmwi7ejav handled: Added: P2-133 pulls their complaints into the ledger, P2-166 rewrites them or closes each with a reason, and every held task carries the note.
