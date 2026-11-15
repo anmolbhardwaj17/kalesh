@@ -73,7 +73,8 @@ void fragment() {
 		float skirt = pow(clamp(1.0 - sqrt(r2), 0.0, 1.0), 2.0);
 		// (a real depth test: the quad stands free of any surface, and a halo must never show through a wall)
 		float clear = smoothstep(-0.02, 0.08, -vp.z / vp.w + VERTEX.z);
-		a = (core * 0.42 + skirt * 0.1) * clear * smoothstep(1.2, 3.5, length(VERTEX));
+		// (P2-104: a tube's halo a third softer than a globe's; at the globe's level the shop edges bloomed hot at night)
+		a = (core * 0.42 + skirt * 0.1) * (tubeh > 0.5 ? 0.62 : 1.0) * clear * smoothstep(1.2, 3.5, length(VERTEX));
 	} else if (abs(n.y) > 0.5) {
 		// the pool on the ground: the surface must be at the quad's height (not the road below the kerb, not a body)
 		float across = 1.0 - pow(abs(UV.x * 2.0 - 1.0), 2.0);

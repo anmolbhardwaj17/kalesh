@@ -42,9 +42,11 @@ const ACCENT2 := 3
 const FACE := 0
 const RELIEF := 1
 const FINE := 2
-## LOD switch distances in metres at a 1280 px wide view (FOV 70): LOD 1 past LOD1_M, LOD 2 past LOD2_M
-const LOD1_M := 80.0
-const LOD2_M := 150.0
+## LOD switch distances in metres at a 1280 px wide view (FOV 70): LOD 1 past LOD1_M, LOD 2 past LOD2_M (P2-104: 66
+## and 125, were 80 and 150; a FINE bar of 2 to 4 cm is under half a pixel past 66 m; the switch goes by the distance
+## of the 125 m cell's box, so most modules switch later still; measured the largest single cut of the buildings cost)
+const LOD1_M := 66.0
+const LOD2_M := 125.0
 
 var v := PackedVector3Array()
 var n := PackedVector3Array()
@@ -67,6 +69,54 @@ var levels := PackedByteArray()
 var ground := false
 const GROUND_H := 0.5
 const GROUND_SPAN := 0.75
+
+
+## (P2-104) a part's roughness rides in the fraction of UV2: x = code + its wear share * ROUGH_PACK, y = mode + its
+## roughness * ROUGH_PACK (both under 0.5, so roundi still reads the code and mode), and the kit shader's vertex() reads
+## it with one attribute instead of working it out from the code, flags and glass (the depth prepass runs vertex() too)
+const ROUGH_PACK := 0.45
+
+
+## The roughness of a part and the share of the wear that raises it, (roughness, share), from its code and vertex
+## colour (the flags of a board in b, a room's glass in b). The close range surfaces (SURF) pick their layer per bay:
+## the shader works theirs out itself. Pure; the same table as the kit shader's part_rough.
+static func part_rough(part_code: int, colour: Color) -> Vector2:
+	if part_code <= GLASS or part_code == CLOTH:
+		match part_code:
+			GLASS:
+				return Vector2(0.1, 0.25)
+			SHUTTER:
+				return Vector2(0.55, 1.0)
+			WOOD:
+				return Vector2(0.75, 1.0)
+			STONE:
+				return Vector2(0.82, 1.0)
+		return Vector2(0.92, 1.0)
+	if part_code == IRON:
+		return Vector2(0.5, 0.5)
+	if part_code == ATLAS:
+		return Vector2(0.8, 0.5)
+	if part_code == BOARD:
+		var f := roundi(colour.b * 255.0)
+		var kr := 0.65
+		if f & 64:
+			kr = 0.25
+		elif f & 8:
+			kr = 0.4
+		elif f & 32:
+			kr = 0.3
+		elif f & 2:
+			kr = 0.25
+		elif (f & 17) == 1:
+			kr = 0.92
+		elif f & 16:
+			kr = 0.55
+		return Vector2(kr, 1.0 if ((f & 16) != 0 or (f & 17) == 1) else 0.2)
+	if part_code == ROOM:
+		return Vector2(lerpf(0.85, 0.08, colour.b), 0.0)
+	if part_code == SURF:
+		return Vector2(0.82, 0.35)
+	return Vector2(1.0, 0.3)
 
 
 func paint(part_code: int, colour_mode: int, colour := Color(1, 1, 1)) -> void:
@@ -98,7 +148,8 @@ func quad(a: Vector3, b: Vector3, cc: Vector3, d: Vector3, uvs: PackedVector2Arr
 		uv.append_array(uvs)
 	else:
 		uv.append_array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
-	var p := Vector2(code, mode)
+	var r := part_rough(code, col)
+	var p := Vector2(code + r.y * ROUGH_PACK, mode + r.x * ROUGH_PACK)
 	levels.append(FINE if fine else (FACE if face else RELIEF))
 	uv2.append_array([p, p, p, p])
 	idx.append_array([base, base + 2, base + 1, base, base + 3, base + 2])

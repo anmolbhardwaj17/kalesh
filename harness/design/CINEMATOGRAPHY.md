@@ -38,3 +38,33 @@ The director agent reads this every time. Short reels (20 to 30 s, 9:16) that fe
     "ease", "motion", "dof": { "on", "focus_m", "aperture" },
     "image": null | "path to a real photo or satellite image for a real vs game shot",
     "cut_in": "hard|whip|match|flash|wipe|ramp", "text": null | "on-screen line", "why" } ] }
+
+## Sound for reels (owner 2026-11-15: sound effects until proper audio exists, for reels only)
+- Every reel has a sound bed under the music: city ambience, wind at height for drone shots, birds at golden hour lawns, crickets at night.
+- Spot effects on picture: engine or auto pass-by when a vehicle crosses frame, whoosh on whip pans, riser into a big reveal, impact on the title.
+- Mix: music on top, ambience low, spot effects punchy; duck ambience under the impact. Effects come from the sfx_reel_* cards (owner makes them with an AI sound tool); until a file exists, the shot plays without it.
+- Storyboard: per shot "sfx": [ { "id", "at_s", "gain_db" } ] and a reel-level "ambience" id.
+
+## Editing vocabulary (owner 2026-11-15: "good cuts like J cuts ... zoom in then immediately a zoom out ... like a nice cinematographer thought about it")
+Every reel uses at least four different cut types, chosen for a reason, never one cut type throughout.
+- J cut: the next shot's sound starts before its picture (hear the traffic before we see the street).
+- L cut: the last shot's sound carries over into the next picture.
+- Smash cut: a hard cut from calm to loud or slow to fast, often on a beat drop.
+- Match cut: shape, motion or colour continues across the cut (arch to dome, a turning wheel to the CP ring).
+- Punch-in and punch-out: a crash zoom in, then immediately a hard cut to a wide pulling out (or the reverse).
+- Whip pan: the camera whips, a blur carries into the next shot moving the same way.
+- Invisible cut: hidden behind something passing the lens (a bus, a pillar, a tree trunk).
+- Speed ramp: real speed to slow motion to fast, landing on the beat.
+- Jump cut: the same framing a moment later, for rhythm or a time jump.
+- Cutaway: a quick detail (a chai glass, a sign, a flag) between two wides.
+- Impact frame: one or two frames of white or the title, on a hit.
+- Hold and release: a still beat, then everything moves on the drop.
+- Montage: a rapid run of 0.3 to 0.6 s shots on the beat.
+
+## Reel styles (each reel picks one; the series stays recognisable by the title card, the grade and the sound bed)
+- Trailer: big reveal, risers, smash cuts, punch-in and punch-out, speed ramps, a title on the impact.
+- Moody: slow push-ins and drones, L cuts, long dissolving ambience, 2 to 4 s shots, golden or blue hour.
+- Tech: drawings drawing on, match cuts from drawing to game, snappy montage, clean on-screen labels.
+- Real vs game: photo or satellite to game on the beat, wipes and flash cuts, jump cuts between several pairs.
+- Street life: low tracking shots, invisible cuts behind passing traffic, J cuts on horns and engines.
+Storyboard: per shot "cut_in" may be any of the above; per shot "audio_lead_s" (J cut, sound before picture) and "audio_tail_s" (L cut, sound after picture); reel-level "style".

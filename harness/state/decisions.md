@@ -750,11 +750,23 @@ Decision: trees, shrubs, hedges and flower beds are placed by `tools/vegetation/
 Verifier round (2026-11-15): open lawn precincts (areas with high lawns: India Gate, Kartavya Path, Central Park, parks) are mown grass framed by rows: avenue rows only along carriageways, lawn rows only along canals, a few specimen trees near lawn edges, OSM's grid of trees across a lawn's middle left out (canopy of the India Gate profile 15.5 percent from above, about a third in the 60 m view). Trees cast shadows through a stand-in (the mid cards) to 220 m; foliage cost line 0.8 ms in the densest avenue view (measured 0.73, Kartavya wide 0.37, CP radial 0.06).
 Why: owner 2026-11-13 and 15 (Delhi's look depends on its trees; all vegetation, not only trees); the map lane rebakes often, so a pass on finished tiles keeps the two apart, as P2-038 did; one mesh keeps the draw count at one per cell and kind.
 By: builder, P2-037.
+
+## 2026-11-15: Open ground in blueprints (P2-021)
+- Lawns and plazas are `clear` rings in the area blueprint, cleared before landmark placement and checked by AREA-08. Hand-placed dressing at mission spaces goes through plot_edges.json `vendors` pins, not code. Why: the owner found buildings in the India Gate lawns; machine footprints must never stand on designed open ground.
 ## 2026-11-15: The kit shader is three variants and its roughness comes from the vertex shader (P2-103)
 - `surface_b.gdshaderinc` with KIT compiles as `kit_b` (modules), `kit_surf_b` (the part code 13 quads, a `surf` surface of each module mesh, module_mesh.gd mesh_split) and `kit_shell_b` (shells, kit_shell a constant). Only kit_surf_b writes NORMAL; the kit ROUGHNESS is a flat varying from `part_rough` in vertex() (shells 0.92), so curtains, glass dust and far painted boards no longer vary it.
 - Why: with SSAO on, Godot's depth prepass runs every shader for its normal and roughness buffer; the one uber shader with a per pixel roughness and a NORMAL write paid most of its work twice. Measured city_buildings_busiest 2.69 / 2.61 ms before, 2.07 to 2.10 / 2.19 to 2.20 ms after (busiest_40m / chandni_street), draw calls 758 / 636 (were 726 / 604).
 - The 2.0 ms line is not met by about 0.1 / 0.2 ms; proposed line 2.25 ms, or a follow-up (roughness baked into UV2 so the prepass reads one attribute, a lean far module variant). perf_budgets.json is unchanged.
 By: builder, P2-103.
+
+## 2026-11-15: Golden hour is warm light, not an orange frame; night road matte (P2-105)
+- Owner: "is this sky too orange?" and "why road is too shiny like this at night?". Golden warmth only from sun colour, sky halo and fog sun scatter; values guarded by test_golden_is_warm_light_not_an_orange_frame. The night road keeps dry asphalt roughness, reversing the P2-075 sheen. Sun shadow blur 1.6 to 1.0 to remove the dotted penumbra.
+## 2026-11-15: Kit roughness in UV2, module LODs nearer, grime only on walls (P2-104)
+- A module part's roughness and wear share are baked into the fraction of UV2 on the CPU (module_mesh.gd part_rough); the kit vertex shader reads one attribute (the depth prepass runs vertex() too). Module LOD switches at 66 and 125 m (were 80 and 150). The wall grime chain is skipped for parts with code 8 and up (iron, atlas, boards, rooms, interiors, close surfaces), its flakes fade out from 40 to 65 m, and its rising damp is skipped above 2.3 m world height (it never showed in the city).
+- Why: city_buildings_busiest was 2.07 / 2.23 ms against the signed 2 ms; measured about 1.9 to 1.95 / 1.9 to 1.95 ms after (one run hit 2.1 at busiest_40m from one 4.7 ms pair while the GPU was shared). perf_budgets.json unchanged.
+- Median and planter tops get the road look's soil and grass surface until P2-079 builds Delhi medians.
+By: builder, P2-104.
+
 
 ## 2026-11-15: Finish one thing to the bar before starting the next (owner: "why are you doing this half stuff ... why not proper?")
 - Until now a look task that was clearly better than main but under the 8 bar was merged as partial and its follow-up queued behind other work, so trees, doors, vehicles and India Gate all sat at about 7 at once. From now on the follow-up of a partial is the next task in that lane, run until the bar is met (or blocked on something only the owner can give, which is then asked for at once), before a new area or system starts. Partial merges stay (nothing is lost and the play copy moves forward), but a partial is never left behind.
@@ -772,3 +784,15 @@ By: builder, P2-103.
 
 ## 2026-11-15: Reel cuts in ffmpeg after the render (P2-107)
 - Cuts and transitions (punch-in, whip blur, wipes, impact frames, J and L cuts) are done in ffmpeg after the game renders each shot, not in the game camera, so they also work on still images (satellite and photos).
+## 2026-11-15: Night shop interiors: use the owner's uploaded night images for now
+- Owner: "as of now let's use this. But keep a note of it. Later on ask me for sure." The uploaded night interior images are used as they are; where one does not line up with its day image, the dusk crossfade may ghost.
+- Open idea to ask the owner again (task P2-109): drop separate night images and let the game make night from each day image (darken, tube light glow, a little warm bulb), one image per room, perfect alignment at dusk; keep hand-made night images only where they line up.
+
+## 2026-11-15: Good cars: parked for later, no paid assets (owner: "this is for later, because i cant buy")
+- Paid routes (commissioned artist, bought game-ready pack) are off for now. Free path when vehicles come back: a vehicle spec sheet (triangle budgets, named parts with pivots, materials, LODs); only free models that are already game-ready (separate wheels and steering wheel, PBR, 30k to 100k triangles) go in at their own quality; proper car materials in the vehicle shader (clear-coat paint, glass, chrome, lit lamps); no more crushing million-triangle scans; AI 3D only for far traffic and filler.
+
+## 2026-11-15: Stop jumping the queue; build the quality system first (owner: "whatever task I tell you, that does not mean you will slack on the other tasks ... each prop should go through a validator ... what happened to that logic?")
+- Why things slipped: every new owner message went to the front of the queue, so the planned quality system never ran: the object catalog and validator (P2-069), the material library (P2-083), the benchmark board (P2-084) and the look critics (P2-051, P2-059 to P2-061) are all still todo, and the CP area pass (P2-020) sat at priority 3. Verifiers only judged the named shots of each task, so objects no task owned (bins, booths, kiosks) were never judged.
+- From now on: the queue order is fixed. New owner requests are added in their place in the plan (priority by impact), not pushed to the front, unless something is broken or blocks play. Nothing planned is dropped for a newer ask.
+- The quality system goes first, in this order: P2-069 object catalog and validator, P2-083 material library (Fable), P2-084 benchmark board. The validator lists every object kind in the game with a dated real photo, auto game shots at 2, 15 and 60 m, and a critic score; anything under 8 becomes a redo task automatically, and the board shows on the dashboard. Its first run sweeps every existing object (bins, booths, kiosks, barricades, lamps, signs, cars, trees, shop fronts) and produces the redo list. Look critics then run after every 3 to 4 look tasks, and every verifier reads the catalog scores of all objects in its shots.
+- Then, in order: the flag (P2-112), the CP pass with Central Park (P2-020 with P2-111), street furniture (P2-110), vegetation round 2 (P2-102), vehicles (P2-101), and the rest of the plan.

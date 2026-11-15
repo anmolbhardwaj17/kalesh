@@ -3,12 +3,14 @@
 // (harness/data/plot_edges.json) and the OSM features, in this order, each item taking its ground so later ones never
 // overlap it: place_pieces.ts (OSM car parks, OSM walls and gates, stands, roadworks, construction sites, petrol pumps),
 // place_edges.ts (parking rows along the road edges, compound walls with gates and guard huts, lawn edges),
+// place_dress.ts (an area's benches, water edge coping and vendor carts, P2-021),
 // place_finish.ts (gates checked, the exit pass, CP back faces, two-wheeler rows, frontage coverage). The working state
 // is ctx.ts, the types and rules model.ts, the checks check.ts (checkPlan: every count but scrap stays zero). Seeded:
 // the same input gives the same plan. Pure: no files.
 import { checkPlan } from './check.ts';
 import { makeCtx } from './ctx.ts';
 import type { Plan, PlanInput } from './model.ts';
+import { placeDress } from './place_dress.ts';
 import { placeEdges } from './place_edges.ts';
 import { placeFinish } from './place_finish.ts';
 import { placePieces } from './place_pieces.ts';
@@ -20,6 +22,7 @@ export function makePlan(inp: PlanInput): Plan {
   const c = makeCtx(inp);
   placePieces(c);
   placeEdges(c);
+  placeDress(c);
   placeFinish(c);
   c.plan.checks = checkPlan(inp, c.plan);
   return c.plan;

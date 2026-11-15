@@ -852,10 +852,20 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 13:30 [P2-103] added: Kit buildings shading cost and last door gaps
 - 2026-11-15 13:30 [P2-100] start (attempt 1): Doors round 3: pillar and post facets, night windows, busiest street cost
 - 2026-11-15 13:30 [P2-100] done: Partial merge. Shop piers 0.26 m and door frames 0.2 m (no more wedge facets), night windows with frame, mullions, glow falloff, curtains and per-window light colour, brick at 8.5 cm courses, wall UV along the wall, module shutters repainted per bay, Janpath cloth folds. Verifier: about 7.7 (from 7.5), better on depth, scale and night, no line under 6; typecheck, quick and door scenarios ok. city_buildings_busiest 2.6 ms vs 2 ms (from 2.84), cause measured as kit shading; budget not re-signed. Gaps in P2-103.
+- 2026-11-15 13:31 [P2-021] start (attempt 1): Area pass: India Gate and Kartavya Path
 - 2026-11-15 13:30 [P2-103] start (attempt 1): Kit buildings shading cost and last door gaps
 - 2026-11-15 14:59 [P2-104] added: Last building cost cut, lime-green weed patches, hot tube lights
 - 2026-11-15 14:59 [P2-103] done: Partial merge. Kit shader split into modules, close surfaces and shells; roughness per vertex; only surfaces write NORMAL (SSAO depth prepass ran the old shader's work twice). city_buildings_busiest 2.6 to 2.07 / 2.23 ms (budget kept at 2 ms). White blob fixed (unset texture), tube glow at shop edges, dim rooms and reflections in unlit windows. Verifier: about 7.7, not worse at 2 and 15 m, no line under 6; typecheck, test, quick ok. Gaps in P2-104.
+- 2026-11-15 15:00 [P2-104] start (attempt 1): Last building cost cut, lime-green weed patches, hot tube lights
+- 2026-11-15 15:45 mentor message mmwhoipvm handled: Agreed: the end of Kartavya Path should be Rashtrapati Bhavan on Raisina Hill with North and South Block, readable through the haze. Added to the India Gate fix round running now: real position and scale, the hill, and haze that does not swallow it, with a photo side by side.
+- 2026-11-15 15:49 mentor message mmwhomy1p handled: You are right, they are crude code-made props and should have failed: the checker listed them as polish. The check rule now says a toy-like prop at player height on foot is a fail. The India Gate builder is removing or rebuilding them now (tea cycle, cube hedges, barricade, balloons); real props will come from free 3D models like the vehicles.
+- 2026-11-15 15:51 mentor message mmwhopbn4 handled: Yes, too strong: the golden grade tints the whole frame, sky, stone and paving. Real golden hour keeps the sky pale away from the sun and shadows neutral. New task P2-105 rebalances the golden preset against real photos; it starts as soon as a builder slot frees.
+- 2026-11-15 16:06 mentor message mmwhp89ek handled: Far landmarks: agreed, they turn to dark spots instead of fading into the haze; task P2-106 makes every far level match the near colour and the fog. Half stuff: changed: a partial's follow-up is now the next task in that lane until it meets the bar, before anything new starts.
+- 2026-11-15 16:07 mentor message mmwhp9vcp handled: Yes: building wraps, the long flex ads hung from the terrace down half a tall office facade. Added to the billboards task P2-093: only a few tall commercial buildings by main roads, never heritage or old city, with ropes, sag, flutter, fading and floodlights at night; parody brands like the billboards.
+- 2026-11-15 16:31 mentor message mmwhq5sew handled: Too shiny, agreed: the street lights task gave the road a deliberate night sheen (lower roughness at night), which makes dry asphalt look wet, and the headlight pool is too bright. Given to the golden hour builder now, since it owns the light: matte dry asphalt, softer lamp pools, before and after of these views.
+- 2026-11-15 16:41 mentor message mmwhqhnfe handled: These shots are from main, before the India Gate and weeds fixes merge: the cube hedges are already replaced by clipped shrub rows, and the lime dots are fixed in P2-104 (under check). The building: agreed, no commercial or residential inside the precinct; real structures (toilets, guard rooms, kiosks, admin blocks) get a pale Central Vista style, the rest are removed, and the tall yellow blocks behind the lawns go too. Sent to the India Gate builder now.
 - 2026-11-15 15:51 [P2-105] added: Golden hour grade too strong: whole frame orange
+- 2026-11-15 15:57 [P2-105] start (attempt 1): Golden hour grade too strong: whole frame orange
 - 2026-11-15 16:05 [P2-106] added: Far landmark levels blend into the haze, not dark spots
 - 2026-11-15 16:06 [P2-102] moved P2 -> P2, priority 1
 - 2026-11-15 16:06 [P2-101] moved P2 -> P2, priority 1
@@ -899,3 +909,36 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 18:13 mentor message mmwhtr76k handled: FPS shows because it is the debug build. Time: for now launch with npm run play -- -- --light=night (or dawn, afternoon, golden); in-game keys are task P2-117. Mouse look while driving is missing: bug task P2-118 (GTA-style free look that recentres).
 - 2026-11-15 18:14 mentor message mmwhtt1pk handled: Started a third builder on the prop registry and validator (P2-069). Load is about 19; heavy steps share the check lock, and I drop back to 2 if the machine lags.
 - 2026-11-15 18:17 mentor message mmwhtxc6n handled: Yes: foot over bridges, stairs, steps, subway entrances, pillars, railings and bus stops go in the validator catalog and are scored like props; any not built yet show as missing. The foot over bridges themselves come with the Blue Line task P2-019.
+- 2026-11-15 16:36 [P2-021] start (attempt 1): Area pass: India Gate and Kartavya Path
+- 2026-11-15 16:36 [P2-106] start (attempt 1): Far landmark levels blend into the haze, not dark spots
+- 2026-11-15 17:08 [P2-108] added: Stable building cost check: median of more pairs, outlier drop
+- 2026-11-15 17:08 [P2-104] start (attempt 1): Last building cost cut, lime-green weed patches, hot tube lights
+- 2026-11-15 17:08 [P2-104] done: Kit roughness in UV2, grime only on walls, rising damp near the ground, flakes fade by distance, module LODs nearer; weeds small, dull olive and khaki; planter strip as dusty soil and grass; softer tubes; night haveli door keeps relief. Verifier: visuals pass (REALITY_MATCH 7.8, lowest 7), lime patches and green strip gone; city_buildings_busiest passes about 2 runs in 3 at 2 ms (scenario noise; robust check in P2-108). typecheck, test, quick ok.
+- 2026-11-15 17:20 [P2-109] added: Ask the owner: game-made night shop interiors from the day images
+- 2026-11-15 17:35 [P2-105] start (attempt 1): Golden hour grade too strong: whole frame orange
+- 2026-11-15 17:35 [P2-105] done: Golden hour is warm light, not an orange frame (sky pale blue and cream, neutral shade, stone keeps its colour); night road matte (P2-075 sheen reversed), lamp specular 0.9 keeps night CP at 0.152 luma; sun shadow blur 1.6 to 1.0 removes the dotted penumbra at play distance. Verifier PASS, REALITY_MATCH 7.8, no line under 7; typecheck and quick ok; test_golden guard added.
+- 2026-11-15 17:39 [P2-110] added: Street furniture kit built in code to the bar, in breakable parts
+- 2026-11-15 17:39 [P3-013] added: Breakable and pushable props, explosions and hit marks
+- 2026-11-15 17:42 [P2-111] added: CP Central Park: remove stray railings, real park layout
+- 2026-11-15 17:42 order set: P2-111, P2-110, P2-102, P2-101
+- 2026-11-15 17:43 [P2-112] added: Real Indian national flag that waves in the wind (CP Central Park and every flag)
+- 2026-11-15 17:43 order set: P2-112, P2-111, P2-110, P2-102, P2-101
+- 2026-11-15 17:45 [P2-020] moved P2 -> P2, priority 1
+- 2026-11-15 17:45 [P2-020] edited: desc+
+- 2026-11-15 17:45 order set: P2-112, P2-020, P2-111, P2-110, P2-102, P2-101
+- 2026-11-15 17:48 order set: P2-069, P2-083, P2-084, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101, P2-051
+- 2026-11-15 17:51 [P2-088] moved P2 -> P2, priority 1
+- 2026-11-15 17:54 [P2-069] edited: desc+, accept+
+- 2026-11-15 17:56 [P2-113] added: One data pipeline command with a dependency chain (bake, plots, vegetation, landmarks)
+- 2026-11-15 17:56 [P2-114] added: Task state off task branches: no more backlog and journal merge conflicts
+- 2026-11-15 17:56 order set: P2-069, P2-083, P2-084, P2-113, P2-114, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101, P2-088, P2-051
+- 2026-11-15 17:58 [P2-115] added: Vehicle parts spec and intake check
+- 2026-11-15 17:58 order set: P2-069, P2-083, P2-084, P2-113, P2-114, P2-108, P2-115, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101, P2-088, P2-051
+- 2026-11-15 18:00 [P2-116] added: India Gate and far landmarks: last gaps
+- 2026-11-15 18:00 [P2-021] start (attempt 1): Area pass: India Gate and Kartavya Path
+- 2026-11-15 18:00 [P2-106] start (attempt 1): Far landmark levels blend into the haze, not dark spots
+- 2026-11-15 18:00 [P2-021] done: Partial merge after three rounds. Lawns cleared by blueprint clear rings (61 footprints, AREA-08 check), precinct restyle to Lutyens bungalows and low admin blocks (the owner's shop-kit toilet block gone), arch in pale stone with joints, ceremonial road paint, open axis with tree rows set back, canal coping, lantern lamps, pale War Memorial with tablets, crude props removed, hedges and marigold beds as foliage. Verifier: about 7.0 (from 5.7), no line under 6; area scenarios ok. Gaps in P2-116.
+- 2026-11-15 18:00 [P2-106] done: Partial merge. Far landmark levels lighten toward the sky and lose saturation with distance (no dark spots), warm wash at night for floodlit ones, Rashtrapati Bhavan far profile with wings, colonnade and dome on raised Raisina; distance sheets and scenario landmark_distances. Verifier: owner's complaint fixed for India Gate and Rashtrapati Bhavan; floating bases at 2.5 km and Red Fort saturation in P2-116.
+- 2026-11-15 18:09 [P2-102] edited: desc+, accept+
+- 2026-11-15 18:13 [P2-117] added: In-game time of day switch for the owner's play copy
+- 2026-11-15 18:13 [P2-118] added: Mouse look while driving (free look with auto recentre)

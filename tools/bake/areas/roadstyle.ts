@@ -4,7 +4,9 @@
 // (A: bit 7 the yellow centre, the low 7 bits the drain share). Pure: the caller gives the area lookup.
 import type { Resolved } from './profiles.ts';
 
-export const KERB_KINDS = ['plain', 'black_yellow', 'black_white'] as const;
+// 'ceremonial' (P2-021, Kartavya Path today): no kerb paint, the kerb in red granite like the flush verge, a white
+// dashed centre line and yellow edge lines (game/render/shaders/road_b.gdshader)
+export const KERB_KINDS = ['plain', 'black_yellow', 'black_white', 'ceremonial'] as const;
 export type KerbKind = (typeof KERB_KINDS)[number];
 
 export interface RoadStyle {

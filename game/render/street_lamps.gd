@@ -60,9 +60,11 @@ const SPOT_ANGLE := 74.0
 ## The cone's angular falloff (spot_angle_attenuation; measured in round 3: a HIGHER value gathers the light under the
 ## head, 1.0 and 0.7 lit the whole street evenly). At 1.8 the pool is about 5 m to half and under a tenth at 10 m, and
 ## the faint skirt still reaches the reflection point of the sheen; past 2.4 the streak shortens to a blob at the foot.
-## SPOT_SPEC (light_specular) makes up the sheen for the rougher night asphalt (stylised_b NIGHT_ROUGHNESS).
+## SPOT_SPEC (light_specular): P2-105 dropped the P2-075 sheen (1.6 made up a wet streak on the asphalt; the owner
+## asked why the road was so shiny at night): a dry matte road keeps a faint highlight only. 0.9 on the rough road is
+## a broad dim lobe, no streak, and keeps the CP night view over the 0.15 mean luma floor (0.6 read 0.147).
 const SPOT_K := 1.8
-const SPOT_SPEC := 1.6
+const SPOT_SPEC := 0.9
 ## The band over which a real light fades out and its decal fades in.
 const FADE_M := 18.0
 ## Decals for the heads past the lights, at most MAX_DECALS, gone by DECAL_M. A lit pole keeps NEAR_DECAL of its decal:
@@ -80,6 +82,7 @@ const CONE_OLD := 1.0
 const CONE_ELSE := 0.35
 ## The street glow (P2-052 round 2): one wide, soft warm light hung over the camera, the summed spill of the lamps
 ## round the player off the road, the walls and the haze. Its strength follows how many lamps stand within GLOW_NEAR_M.
+## P2-105: kept at 2.6 with the matte night road (2.2 put the CP night view under the 0.15 mean luma floor).
 const GLOW_H := 14.0
 const GLOW_ENERGY := 2.6
 const GLOW_NEAR_M := 45.0
@@ -190,7 +193,8 @@ func _ready() -> void:
 	_street_glow.light_color = LED_4000.lerp(LED_3500, 0.5)
 	_street_glow.spot_range = 34.0
 	_street_glow.spot_angle = 74.0
-	_street_glow.spot_angle_attenuation = 0.6
+	# P2-105: a softer falloff to the sides (0.6 lit the road round the player as one even bright pool)
+	_street_glow.spot_angle_attenuation = 1.0
 	_street_glow.spot_attenuation = 1.3
 	_street_glow.light_specular = 0.0
 	_street_glow.shadow_enabled = false

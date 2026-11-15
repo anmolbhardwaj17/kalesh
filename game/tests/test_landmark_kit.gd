@@ -26,6 +26,7 @@ static func cases() -> Array:
 	return [
 		{"id": "india_gate", "tier": "hero", "height": 42.0, "yaw": 272.3, "kit": {"recipe": "india_gate", "axis": {"deg": 2.3, "lengthM": 27.3, "widthM": 17.7, "c": [0, 0]}}},
 		{"id": "canopy", "tier": "marker", "height": 22.3, "yaw": 270.0, "kit": {"recipe": "canopy", "axis": {"deg": 99.9, "lengthM": 12.0, "widthM": 11.1, "c": [0, 0]}}},
+		{"id": "national_war_memorial", "tier": "marker", "height": 15.5, "yaw": 0.0, "kit": {"recipe": "war_memorial", "axis": {"deg": 0.0, "lengthM": 14.0, "widthM": 13.5, "c": [0, 0]}}},
 		{"id": "jama_masjid", "tier": "signature", "height": 41.0, "yaw": 86.3, "worship": true, "kit": {"recipe": "jama_masjid", "axis": {"deg": 86.3, "lengthM": 123.1, "widthM": 121.5, "c": [0, 0]}}},
 		{"id": "red_fort", "tier": "hero", "height": 33.0, "yaw": 270.8, "kit": {"recipe": "red_fort", "walls": _square_walls(150.0, 33.0),
 			"gates": [{"id": "g", "ring": [[-152, -10], [-146, -10], [-146, 10], [-152, 10]], "base": 0.0, "top": 0.0, "name": "Lahori Gate"}]}},

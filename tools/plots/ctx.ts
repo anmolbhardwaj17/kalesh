@@ -1,6 +1,6 @@
 // The plot edge plan (P2-038), its working state: the taken cells, the exact footprints placed so far, the car parks,
 // and the helpers every placement goes through (samples, fits, take, vehicle, prop, gate). Pure.
-import { CL_GREEN, CL_OPEN, cellOf, inRing, sampleField } from './raster.ts';
+import { CL_GREEN, CL_OPEN, CL_WALK, cellOf, inRing, sampleField } from './raster.ts';
 import type { Plan, PlanInput, Wall, XZ } from './model.ts';
 import { LANE_CLEAR, LaneIndex, OCC_INSET, OCC_M, RunIndex, SIZES, STALL_D, STALL_W, rectCorners } from './model.ts';
 import type { Footprint } from './check.ts';
@@ -11,6 +11,8 @@ export interface Fit {
   road?: number;
   build?: number;
   green?: boolean;
+  /** May stand on a paved walk (benches, vendor carts; P2-021). */
+  walk?: boolean;
   lane?: boolean;
 }
 
@@ -64,7 +66,7 @@ export function makeCtx(inp: PlanInput) {
       const c = cellOf(g, x, z);
       if (c < 0) return false;
       const k = cls[c] as number;
-      if (k !== CL_OPEN && !(f.green && k === CL_GREEN)) return false;
+      if (k !== CL_OPEN && !(f.green && k === CL_GREEN) && !(f.walk && k === CL_WALK)) return false;
       if (occ && occAt(x, z)) return false;
       if (f.road !== undefined && (roadDist[c] as number) < f.road) return false;
       if (f.build !== undefined && (buildDist[c] as number) < f.build) return false;

@@ -1000,7 +1000,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:18.624Z",
-      "promptAt": "2026-11-15T11:53:41.611Z",
+      "promptAt": "2026-11-15T11:53:29.377Z",
       "review": {
         "at": "2026-11-15T00:27:16.309Z",
         "verdict": "redo",
@@ -1076,7 +1076,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:19.047Z",
-      "promptAt": "2026-11-15T11:53:41.668Z",
+      "promptAt": "2026-11-15T11:53:29.707Z",
       "review": {
         "at": "2026-11-15T00:27:16.385Z",
         "verdict": "redo",
@@ -1149,7 +1149,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:19.295Z",
-      "promptAt": "2026-11-15T11:53:41.722Z",
+      "promptAt": "2026-11-15T11:53:29.802Z",
       "review": {
         "at": "2026-11-15T00:27:16.457Z",
         "verdict": "redo",
@@ -1222,7 +1222,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:19.798Z",
-      "promptAt": "2026-11-15T11:53:41.806Z",
+      "promptAt": "2026-11-15T11:53:29.920Z",
       "review": {
         "at": "2026-11-15T00:27:16.527Z",
         "verdict": "redo",
@@ -1295,7 +1295,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:20.080Z",
-      "promptAt": "2026-11-15T11:53:41.888Z",
+      "promptAt": "2026-11-15T11:53:29.994Z",
       "review": {
         "at": "2026-11-15T00:27:16.597Z",
         "verdict": "redo",
@@ -1368,7 +1368,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:20.293Z",
-      "promptAt": "2026-11-15T11:53:41.951Z",
+      "promptAt": "2026-11-15T11:53:30.060Z",
       "review": {
         "at": "2026-11-15T00:27:16.667Z",
         "verdict": "redo",
@@ -1441,7 +1441,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:20.524Z",
-      "promptAt": "2026-11-15T11:53:42.013Z",
+      "promptAt": "2026-11-15T11:53:30.134Z",
       "review": {
         "at": "2026-11-15T00:27:16.740Z",
         "verdict": "redo",
@@ -1517,7 +1517,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:20.844Z",
-      "promptAt": "2026-11-15T11:53:42.087Z",
+      "promptAt": "2026-11-15T11:53:30.221Z",
       "review": {
         "at": "2026-11-15T00:27:16.826Z",
         "verdict": "redo",
@@ -1590,7 +1590,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:21.496Z",
-      "promptAt": "2026-11-15T11:53:42.145Z",
+      "promptAt": "2026-11-15T11:53:30.307Z",
       "review": {
         "at": "2026-11-15T00:27:16.898Z",
         "verdict": "redo",
@@ -1663,7 +1663,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:25.318Z",
-      "promptAt": "2026-11-15T11:53:42.263Z",
+      "promptAt": "2026-11-15T11:53:30.370Z",
       "review": {
         "at": "2026-11-15T00:27:16.967Z",
         "verdict": "redo",
@@ -1736,7 +1736,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:30.975Z",
-      "promptAt": "2026-11-15T11:53:42.348Z",
+      "promptAt": "2026-11-15T11:53:30.430Z",
       "review": {
         "at": "2026-11-15T00:27:17.060Z",
         "verdict": "redo",
@@ -1812,7 +1812,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:35.039Z",
-      "promptAt": "2026-11-15T11:53:42.415Z",
+      "promptAt": "2026-11-15T11:53:30.496Z",
       "review": {
         "at": "2026-11-15T00:27:17.132Z",
         "verdict": "redo",
@@ -1885,7 +1885,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:38.327Z",
-      "promptAt": "2026-11-15T11:53:42.521Z",
+      "promptAt": "2026-11-15T11:53:30.552Z",
       "review": {
         "at": "2026-11-15T00:27:17.205Z",
         "verdict": "redo",
@@ -1958,7 +1958,7 @@
       "priority": 2,
       "batch": "B1b-interiors-night",
       "created": "2026-11-14T15:52:40.870Z",
-      "promptAt": "2026-11-15T11:53:42.606Z",
+      "promptAt": "2026-11-15T11:53:30.607Z",
       "review": {
         "at": "2026-11-15T00:27:17.273Z",
         "verdict": "redo",
@@ -4551,7 +4551,7 @@
       "priority": 1,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:20.764Z",
-      "promptAt": "2026-11-15T11:53:42.717Z"
+      "promptAt": "2026-11-15T11:53:30.664Z"
     },
     {
       "id": "tex_interior_shoes",
@@ -4605,7 +4605,7 @@
       "priority": 1,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:20.940Z",
-      "promptAt": "2026-11-15T11:53:42.884Z"
+      "promptAt": "2026-11-15T11:53:30.720Z"
     },
     {
       "id": "tex_interior_cafe",
@@ -4659,7 +4659,7 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.119Z",
-      "promptAt": "2026-11-15T11:53:43.089Z"
+      "promptAt": "2026-11-15T11:53:30.768Z"
     },
     {
       "id": "tex_interior_bank",
@@ -4713,7 +4713,7 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.297Z",
-      "promptAt": "2026-11-15T11:53:43.188Z"
+      "promptAt": "2026-11-15T11:53:30.819Z"
     },
     {
       "id": "tex_interior_hotel_room",
@@ -4767,7 +4767,7 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.477Z",
-      "promptAt": "2026-11-15T11:53:43.252Z"
+      "promptAt": "2026-11-15T11:53:30.877Z"
     },
     {
       "id": "tex_interior_godown",
@@ -4821,7 +4821,7 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.655Z",
-      "promptAt": "2026-11-15T11:53:43.388Z"
+      "promptAt": "2026-11-15T11:53:30.926Z"
     },
     {
       "id": "tex_interior_travel_agent",
@@ -4875,7 +4875,7 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.831Z",
-      "promptAt": "2026-11-15T11:53:43.503Z"
+      "promptAt": "2026-11-15T11:53:30.991Z"
     },
     {
       "id": "tex_leaf_card_neem",
@@ -5136,7 +5136,7 @@
       "id": "model_barricade_police",
       "kind": "model",
       "intent": "Delhi police steel barricade, yellow and black bands, on feet",
-      "prompt": "Search for a free 3D model of a steel crowd control barrier or police barricade. GLB or FBX, CC0 or CC-BY. Colour does not matter; the game repaints it.",
+      "prompt": "NOT NEEDED (owner 2026-11-15): built in code by the game so it can break into parts. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_barricade_police.glb",
@@ -5149,15 +5149,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:27:35.710Z"
+      "created": "2026-11-15T10:27:35.710Z",
+      "promptAt": "2026-11-15T12:09:41.023Z"
     },
     {
       "id": "model_bench_park",
       "kind": "model",
       "intent": "Park bench, stone or cast iron with wooden slats (India Gate lawns)",
-      "prompt": "Search for a free 3D model of a park bench. GLB or FBX, CC0 or CC-BY.",
+      "prompt": "NOT NEEDED (owner 2026-11-15): built in code by the game so it can break into parts. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_bench_park.glb",
@@ -5170,15 +5171,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:27:35.769Z"
+      "created": "2026-11-15T10:27:35.769Z",
+      "promptAt": "2026-11-15T12:09:41.066Z"
     },
     {
       "id": "model_lamp_lantern",
       "kind": "model",
       "intent": "Tall black lantern street lamp post, classic style (Kartavya Path)",
-      "prompt": "Search for a free 3D model of a classic black lantern lamp post. GLB or FBX, CC0 or CC-BY.",
+      "prompt": "NOT NEEDED (owner 2026-11-15): built in code by the game so it can break into parts. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_lamp_lantern.glb",
@@ -5191,15 +5193,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:27:35.840Z"
+      "created": "2026-11-15T10:27:35.840Z",
+      "promptAt": "2026-11-15T12:09:41.110Z"
     },
     {
       "id": "model_tree_neem",
       "kind": "model",
       "intent": "Neem tree, mature, spreading crown (the most common Delhi street tree)",
-      "prompt": "Search Sketchfab (filter: downloadable, CC0 or CC-BY) or Poly Haven for a realistic neem tree, or any tropical broadleaf street tree with small compound leaves. Prefer models with leaf cards (flat textured planes), not millions of single leaves. GLB or FBX. Any size; the game cuts it down like the cars.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_tree_neem.glb",
@@ -5212,15 +5215,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:26.907Z"
+      "created": "2026-11-15T10:36:26.907Z",
+      "promptAt": "2026-11-15T12:09:56.075Z"
     },
     {
       "id": "model_tree_peepal",
       "kind": "model",
       "intent": "Peepal (sacred fig) tree, big heart-shaped leaves, wide crown",
-      "prompt": "Search for a realistic peepal, ficus religiosa or large fig tree model. GLB or FBX, CC0 or CC-BY, leaf cards preferred.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_tree_peepal.glb",
@@ -5233,15 +5237,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:26.972Z"
+      "created": "2026-11-15T10:36:26.972Z",
+      "promptAt": "2026-11-15T12:09:56.130Z"
     },
     {
       "id": "model_tree_jamun",
       "kind": "model",
       "intent": "Jamun avenue tree, dense dark crown (Lutyens and Kartavya Path avenues)",
-      "prompt": "Search for a realistic jamun, syzygium or dense dark evergreen broadleaf tree model. GLB or FBX, CC0 or CC-BY.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_tree_jamun.glb",
@@ -5254,15 +5259,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:27.043Z"
+      "created": "2026-11-15T10:36:27.043Z",
+      "promptAt": "2026-11-15T12:09:56.190Z"
     },
     {
       "id": "model_tree_gulmohar",
       "kind": "model",
       "intent": "Gulmohar (flame tree), flat umbrella crown with red flowers",
-      "prompt": "Search for a realistic flame tree, royal poinciana or delonix regia model. GLB or FBX, CC0 or CC-BY.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_tree_gulmohar.glb",
@@ -5275,15 +5281,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:27.115Z"
+      "created": "2026-11-15T10:36:27.115Z",
+      "promptAt": "2026-11-15T12:09:56.248Z"
     },
     {
       "id": "model_grass_tufts",
       "kind": "model",
       "intent": "Grass clumps and weeds for verges, lawn edges and cracks (several variants)",
-      "prompt": "Poly Haven (polyhaven.com, CC0) has free grass and plant models; download a few grass clump and weed models as GLB or FBX.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_grass_tufts.glb",
@@ -5296,15 +5303,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:27.186Z"
+      "created": "2026-11-15T10:36:27.186Z",
+      "promptAt": "2026-11-15T12:09:56.302Z"
     },
     {
       "id": "model_shrub_set",
       "kind": "model",
       "intent": "Bushes: oleander, bougainvillea, clipped hedge shrubs (several variants)",
-      "prompt": "Search Poly Haven or Sketchfab for free shrub and bush models (oleander, bougainvillea or any flowering shrub, plus a round clipped shrub). GLB or FBX, CC0 or CC-BY.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_shrub_set.glb",
@@ -5317,9 +5325,10 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:27.250Z"
+      "created": "2026-11-15T10:36:27.250Z",
+      "promptAt": "2026-11-15T12:09:56.357Z"
     }
   ]
 }

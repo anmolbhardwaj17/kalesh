@@ -1,5 +1,5 @@
 ## The streamed city's road surfaces in look B (P2-035): one ShaderMaterial of game/render/shaders/road_b.gdshader per
-## tile material of the road (road, parking, gore, joint, marking, kerb), in place of the flat stand-in colours. Holds
+## tile material of the road (road, parking, gore, joint, marking, kerb, median and planter: P2-104), in place of the flat stand-in colours. Holds
 ## the owner's images (loaded on a worker after boot; the procedural surface shows until then, or when an id has no
 ## file, or with --style-off=roadimages: the A/B of REALITY_MATCH.md) and the area style grid
 ## (game/data/road_style.json, written by tools/bake/areas/write_roadstyle.mjs). Made by stylised_b.gd; `poll` every
@@ -11,7 +11,7 @@ const AssetImages := preload("res://core/asset_images.gd")
 const STYLE_FILE := "res://data/road_style.json"
 const TILE_INDEX := "res://world/tiles/index.json"
 ## tile material -> the shader's `surface`
-const SURFACES := {"road": 0, "parking": 1, "gore": 2, "joint": 3, "marking": 4, "kerb": 5}
+const SURFACES := {"road": 0, "parking": 1, "gore": 2, "joint": 3, "marking": 4, "kerb": 5, "median": 6, "planter": 6}
 ## shader uniform -> [asset id, longest side in px, the switch uniform]
 const IMAGES := {
 	"tex_asphalt": ["tex_road_asphalt_delhi", 2048, "use_asphalt"],

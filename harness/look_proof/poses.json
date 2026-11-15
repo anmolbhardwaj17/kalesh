@@ -757,6 +757,20 @@
       ]
     },
     {
+      "name": "india_gate_plaza_busiest",
+      "group": "area_india_gate",
+      "size": [1920, 1080],
+      "_note": "P2-021 perf: the busiest view of the India Gate area at player height: the walk west of the arch with the carts, balloon sellers and barricades, the arch, the canopy and the hexagon lawns with their tree rows beyond (the mission space of the evening family fares).",
+      "steps": [
+        {"call": "teleport", "args": [[459.6, 0, 452.4]], "timeout": 60000},
+        {"call": "setCamera", "args": [{"pos": [473.6, 213.6, 454.2], "target": [626.2, 224.9, 463.0], "fov": 54}]},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
       "name": "city_busiest_40m",
       "group": "city",
       "size": [

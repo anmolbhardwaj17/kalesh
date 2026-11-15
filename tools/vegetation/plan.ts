@@ -15,7 +15,7 @@
 //    areas, trimmed hedges just inside the lawn edge where the area has high lawns, marigold beds in the hedge line.
 // Never on a road, a footpath, a kerb, a building footprint or a landmark pad; trees keep clear of flyover decks and
 // of the parked vehicles and walls of the plot pass. checkPlan proves it on the output.
-import { AVENUE_M, BUSH_INDEX, FILL_PER_M2, LAWN_PER_M2, SPECIES, SPECIES_INDEX, hash01, type Greenery } from './model.ts';
+import { AVENUE_M, OPEN_AVENUE_M, BUSH_INDEX, FILL_PER_M2, LAWN_PER_M2, SPECIES, SPECIES_INDEX, hash01, type Greenery } from './model.ts';
 
 /** Classes of the vegetation grid (later ones win where triangles overlap). */
 export const C_NONE = 0;
@@ -288,17 +288,24 @@ export function makePlan(inp: PlanInput): Plan {
     return inp.areas[areaCache[k] as number] as Area;
   };
 
-  // 2. avenue rows
+  // 2. avenue rows (OPEN_AVENUE_M: the band of distance from a carriageway the rows of an open precinct stand in)
   for (const c of ordered((c) => {
     const k = inp.cls[c];
     const rd = inp.roadDist[c] as number;
-    return (k === C_OPEN || k === C_GREEN) && rd >= TRUNK_ROAD_M && rd <= 2.4 && trunkOk(inp, c);
+    if (!(k === C_OPEN || k === C_GREEN) || rd < TRUNK_ROAD_M || !trunkOk(inp, c)) return false;
+    if (rd <= 2.4) return true;
+    // open precincts: the rows stand back behind the lawn strip (below)
+    const cd = inp.carDist[c] as number;
+    return cd >= OPEN_AVENUE_M[0] && cd <= OPEN_AVENUE_M[1] && areaAt(c).g.lawns >= 5;
   }, (c) => {
     const a = areaAt(c);
     if (!AVENUE_M[a.g.street_trees]) return 0;
     // open lawn precincts (Kartavya Path, India Gate, Central Park): rows along the carriageways only, never along
-    // every walk that crosses the lawns
-    return a.open && (inp.carDist[c] as number) > 9 ? 0 : 1;
+    // every walk that crosses the lawns; where the lawns are very high (the ceremonial avenue, the ridge parks) set back
+    // behind a strip of lawn so the axis keeps its open sky (sheet india_gate_kartavya_path C1 to C8; P2-021 verifier)
+    const cd = inp.carDist[c] as number;
+    if (a.g.lawns >= 5) return cd >= OPEN_AVENUE_M[0] && cd <= OPEN_AVENUE_M[1] ? 1 : 0;
+    return a.open && cd > 9 ? 0 : 1;
   }, 21)) {
     const area = areaAt(c);
     const d = AVENUE_M[area.g.street_trees] as number;

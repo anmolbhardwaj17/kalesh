@@ -208,6 +208,8 @@ export interface FarPlacement {
   movedOutM: number;
   heightM: number | null;
   type: string;
+  /** The registry's extent (front_m, depth_m, facing_deg read from a photo or the satellite): the far silhouette's size. */
+  extent?: Record<string, number | string>;
   reachable: false;
   /** Never a map destination. */
   nav: false;
@@ -722,6 +724,7 @@ export function placeLandmarks(input: PlaceInput): PlaceResult {
       id: e.id, name: e.name.en, tier: e.tier, lat: e.lat, lon: e.lon, wx: r1(x), wz: r1(z), bearingDeg: e.bearing_deg ?? 0, distanceM: e.distance_m ?? 0,
       worldBearingDeg: r2(((Math.atan2(x - input.pivot.x, -(z - input.pivot.z)) * 180) / Math.PI + 360) % 360), worldDistanceM: Math.round(Math.hypot(x - input.pivot.x, z - input.pivot.z)),
       blockPlanned: w.block, factor: w.factor, movedOutM: moved, heightM: e.height_m, type: e.type, reachable: false, nav: false,
+      ...(e.extent ? { extent: e.extent } : {}),
     });
   }
   // a pad that took the level of the pads inside it, and the landmarks that share a pad: one level each

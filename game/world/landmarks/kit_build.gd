@@ -10,6 +10,7 @@ const RECIPES := {
 	"red_fort": preload("res://world/landmarks/recipes/red_fort.gd"),
 	"cp_circle": preload("res://world/landmarks/recipes/cp_circle.gd"),
 	"jama_masjid": preload("res://world/landmarks/recipes/jama_masjid.gd"),
+	"war_memorial": preload("res://world/landmarks/recipes/war_memorial.gd"),
 }
 ## Levels built per landmark: 0 to 2 near, 3 the far silhouette.
 const LEVELS := 4

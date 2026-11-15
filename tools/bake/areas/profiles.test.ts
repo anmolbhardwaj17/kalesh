@@ -17,6 +17,7 @@ import { classifyCell, cellOf, ruleArchetypes } from './rules';
 
 const FILES = import.meta.glob(['/harness/data/areas/**/*.json', '/harness/data/areas/areas.geojson'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const SHEETS = import.meta.glob('/harness/design/areas/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const BLUEPRINTS = import.meta.glob('/harness/data/blueprints/*.json', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const NAMES = import.meta.glob('/game/data/names/*.json', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 const project = (lon: number, lat: number) => geoToWorld(lat, lon);
@@ -84,7 +85,11 @@ describe('area files: schema and evidence', () => {
     expect(variants.size).toBeGreaterThan(20);
     for (const id of Object.keys(data.profiles)) {
       const p = data.profiles[id] as JsonObject;
-      expect(p.blueprint, `${id} blueprint slot`).toBeNull();
+      // null until an authored blueprint exists; then the file, and it is drawn for this area
+      if (p.blueprint !== null) {
+        expect(p.blueprint, `${id} blueprint slot`).toBe(`harness/data/blueprints/${id}.json`);
+        expect((JSON.parse(BLUEPRINTS[`/${p.blueprint as string}`] ?? '{}') as { area?: string }).area, `${id} blueprint file`).toBe(id);
+      }
       expect(`/game/data/names/${id}.json` in NAMES, `${id} names file`).toBe(true);
       expect(p.names_file).toBe(`game/data/names/${id}.json`);
       for (const v of (p.infrastructure as string[]) ?? []) expect(variants.has(v), `${id}: variant ${v}`).toBe(true);

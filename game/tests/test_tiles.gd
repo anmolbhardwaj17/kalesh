@@ -249,7 +249,7 @@ func test_the_road_look_gives_tile_road_materials_its_shader_and_the_style_grid(
 	var m: ShaderMaterial = look.material("road", (stand["road"] as StandardMaterial3D).albedo_color)
 	t.ok(m != null and m.get_shader_parameter("surface") == 0 and (m.get_shader_parameter("style_rect") as Vector4).w == 1.0, "the road gets surface 0 with the grid set")
 	t.ok(look.material("road", Color.BLACK) == m, "one material a name")
-	t.ok(RoadLook.handles("kerb") and RoadLook.handles("marking") and not RoadLook.handles("median") and not RoadLook.handles("footpath"), "medians and footpaths are other tasks' (P2-079, P2-038)")
+	t.ok(RoadLook.handles("kerb") and RoadLook.handles("marking") and RoadLook.handles("median") and not RoadLook.handles("footpath"), "a median top is soil and grass in the road look (P2-104); footpaths are P2-038's")
 	var sb: RefCounted = load("res://render/styles/stylised_b.gd").new(load("res://render/styles/stylised_b.tres"), load("res://render/styles/light_afternoon.tres"))
 	var got: Material = sb.material_for(stand["kerb"])
 	t.ok(got is ShaderMaterial and (got as ShaderMaterial).get_shader_parameter("surface") == 5, "look B swaps the kerb stand-in for the road shader's kerb")

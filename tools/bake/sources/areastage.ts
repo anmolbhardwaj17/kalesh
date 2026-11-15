@@ -11,8 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { geoToWorld, worldToGeo } from '../../geo/projection.ts';
 import type { Transect } from '../areas/blend.ts';
-import { checkBlueprint } from '../areas/blueprints.ts';
-import type { Blueprint } from '../areas/blueprints.ts';
+import { checkBlueprint, clearOpenGround, clearRings, openGroundViolations } from '../areas/blueprints.ts';
+import type { Blueprint, BlueprintLine } from '../areas/blueprints.ts';
 import { INSTANCE_BYTES, PLACEMENT_BUDGET_BYTES, blendTransects, generateCity, planParcels } from '../areas/generator.ts';
 import type { CityResult, ParcelPlan } from '../areas/generator.ts';
 import { AREA_LIMITS, areaInvariants, mb } from '../areas/checks.ts';
@@ -104,10 +104,28 @@ function faceRings(meshed: { input: MeshInput; mesh: RoadMesh }): { ground: P2[]
 }
 
 /**
+ * Part zero, before the landmark placement: the blueprints' open ground (lawns, plazas; `clear` rings) loses every map
+ * footprint on it, so no stray machine outline stands on a lawn or becomes a part of a park site. Changes
+ * `repaired.footprints` in place; the lines go to parcels.json with the rest. Null when the stage has no area data.
+ */
+export function runClearGroundStep(ctx: StepContext, repaired: RepairedGraph): BlueprintLine[] | null {
+  if (ctx.plan.def.block !== AREA_BLOCK) return null;
+  const read = readAreaFiles(ctx.root);
+  if (!read) return null;
+  const origin = ctx.plan.origin;
+  const proj = (lon: number, lat: number): P2 => projectAt(lat, lon, origin);
+  const r = clearOpenGround(repaired.footprints, read.blueprints, proj);
+  repaired.footprints = r.footprints;
+  const rings = clearRings(read.blueprints, proj).length;
+  if (rings) ctx.log(`[areas] open ground: ${rings} clear rings of the blueprints, ${r.lines.length} map footprints left the lawns (${Object.entries(r.lines.reduce<Record<string, number>>((m, l) => ({ ...m, [l.blueprint]: (m[l.blueprint] ?? 0) + 1 }), {})).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'})`);
+  return r.lines;
+}
+
+/**
  * Part one. Changes `repaired.footprints` in place. Null when the stage is not in the block the area data is drawn
  * for, or the repo has no area data.
  */
-export function runParcelStep(ctx: StepContext, meshed: { input: MeshInput; mesh: RoadMesh }, repaired: RepairedGraph, zones: readonly (readonly P2[])[], reportDir: string): AreaStep | null {
+export function runParcelStep(ctx: StepContext, meshed: { input: MeshInput; mesh: RoadMesh }, repaired: RepairedGraph, zones: readonly (readonly P2[])[], reportDir: string, cleared: readonly BlueprintLine[] = []): AreaStep | null {
   if (ctx.plan.def.block !== AREA_BLOCK) {
     ctx.log(`[areas] the area data is drawn for block ${AREA_BLOCK}: stage ${ctx.plan.id} (block ${ctx.plan.def.block}) keeps the plain shells`);
     return null;
@@ -143,13 +161,14 @@ export function runParcelStep(ctx: StepContext, meshed: { input: MeshInput; mesh
   const parcelFile = path.join(dir, 'parcels.json');
   fs.writeFileSync(parcelFile, JSON.stringify({
     _doc: 'The parcels of the last bake (P2-009, tools/bake/areas/generator.ts planParcels): what the blueprints placed and replaced, and the lots cut from block faces where a street row had a hole. x, z are world metres.',
-    stage: ctx.plan.id, counts: plan.counts, infill: plan.infill.stats, blueprints: plan.blueprint.lines.map(world),
+    stage: ctx.plan.id, counts: plan.counts, infill: plan.infill.stats, blueprints: plan.blueprint.lines.map(world), cleared: cleared.map(world),
     lots: plan.infill.lots.map((l) => ({ id: l.id, profile: l.profile, edge: l.edge, widthM: l.widthM, depthM: l.depthM, areaM2: l.area, ...world(ringCentroid(l.ring)) })),
   }) + '\n');
   const ms = Math.round(clock.now() - t0);
   const rec: AreasRecord = {
     stage: ctx.plan.id, parcels: plan.counts, odd: plan.odd.counts, infill: plan.infill.stats, blueprints: { files: read.blueprintFiles, blocks: plan.blueprint.blocks, replaced: plan.blueprint.replaced },
     placementBudgetBytes: PLACEMENT_BUDGET_BYTES, files: { odd: path.relative(ctx.root, oddFile), parcels: path.relative(ctx.root, parcelFile) }, ms: { parcels: ms, city: 0, parts: { ...plan.ms } },
+    openGround: { rings: clearRings(read.blueprints, proj).length, cleared: cleared.length, violations: openGroundViolations(plan.footprints, read.blueprints, proj) },
   };
   const c = plan.counts;
   const o = plan.odd.counts;

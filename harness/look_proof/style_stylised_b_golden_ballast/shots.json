@@ -1,0 +1,61 @@
+{
+  "views": {
+    "car_closeup": {
+      "file": "car_closeup.png",
+      "at": "2026-11-10T22:59:28.531Z",
+      "query": "debug=1&verify=1&style=stylised_b&light=golden",
+      "error": null
+    },
+    "street_eye": {
+      "file": "street_eye.png",
+      "at": "2026-11-10T22:59:41.166Z",
+      "query": "debug=1&verify=1&style=stylised_b&light=golden",
+      "error": null
+    },
+    "junction": {
+      "file": "junction.png",
+      "at": "2026-11-10T22:59:53.886Z",
+      "query": "debug=1&verify=1&style=stylised_b&light=golden",
+      "error": null
+    },
+    "flyover_ramp": {
+      "file": "flyover_ramp.png",
+      "at": "2026-11-10T23:00:06.524Z",
+      "query": "debug=1&verify=1&style=stylised_b&light=golden",
+      "error": null
+    },
+    "hud_play": {
+      "file": "hud_play.png",
+      "at": "2026-11-10T23:00:19.218Z",
+      "query": "debug=1&verify=1&style=stylised_b&light=golden",
+      "error": null
+    },
+    "busiest_40m": {
+      "file": "busiest_40m.png",
+      "at": "2026-11-10T23:00:31.979Z",
+      "query": "debug=1&verify=1&style=stylised_b&light=golden",
+      "error": null
+    },
+    "landmark_tiers": {
+      "file": "landmark_tiers.png",
+      "at": "2026-11-10T23:00:44.448Z",
+      "query": "debug=1&verify=1&style=stylised_b&light=golden",
+      "error": null
+    },
+    "area_blocks_30m": {
+      "file": "area_blocks_30m.png",
+      "at": "2026-11-10T23:00:57.233Z",
+      "query": "debug=1&verify=1&style=stylised_b&light=golden",
+      "error": null
+    },
+    "on_foot_bazaar": {
+      "file": "on_foot_bazaar.png",
+      "at": "2026-11-10T23:01:09.812Z",
+      "query": "debug=1&verify=1&style=stylised_b&light=golden",
+      "error": null
+    }
+  },
+  "commit": "a9e5dcc",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (vulkan, forward_plus)",
+  "at": "2026-11-10T23:01:09.959Z"
+}

@@ -20,7 +20,7 @@ import { PLACEMENT_BYTES } from '../tile/tilesout.ts';
 import { clearFootprints, faceIndex, onRoadM2, roadFace } from '../repair/clear.ts';
 import { AreaSampler, transect } from './blend.ts';
 import type { Transect, Weight } from './blend.ts';
-import { applyBlueprints } from './blueprints.ts';
+import { applyBlueprints, clearRings, restyleFootprints } from './blueprints.ts';
 import type { Blueprint, BlueprintLine } from './blueprints.ts';
 import { facadeOf } from './facade.ts';
 import type { Exposure, FacadeInstance } from './facade.ts';
@@ -118,6 +118,8 @@ export function planParcels(input: ParcelInput): ParcelPlan {
   for (const r of input.open) raster.fill(r, F_OPEN);
   for (const r of input.walk) raster.fill(r, F_WALK);
   for (const r of input.zones) raster.fill(r, F_ZONE);
+  // a blueprint's open ground (lawns, plazas): no lot is cut there
+  for (const cl of clearRings(input.blueprints, input.project)) raster.fill(cl.ring, F_OPEN);
   // lines with a width: a footway between two houses stays open, a lot keeps off the rail and off a drain
   const strip = (pts: readonly P2[], half: number, flag: number): void => {
     for (let k = 0; k + 1 < pts.length; k++) {
@@ -143,6 +145,9 @@ export function planParcels(input: ParcelInput): ParcelPlan {
     footprints: input.footprints, blueprints: input.blueprints, project: input.project, inZone: (x, z) => (raster.at(x, z) & F_ZONE) !== 0,
     offRoad: (f) => clearFootprints([f as GraphFootprint], faces).footprints,
   });
+  // the blueprints' restyle rings: map footprints keep their outline and take the blueprint's style (P2-021)
+  const rs = restyleFootprints(bp.footprints as GraphFootprint[], input.blueprints, input.project);
+  bp.footprints = rs.footprints;
   lap('blueprints');
 
   // odd outlines

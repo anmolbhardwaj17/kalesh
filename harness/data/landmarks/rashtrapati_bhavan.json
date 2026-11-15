@@ -25,7 +25,7 @@
   "footprint": null,
   "height_m": 55,
   "height_source": "reference",
-  "height_evidence": "edit lm_0007: en.wikipedia 'Rashtrapati Bhavan' rev 1383778454, read 2026-11-13: infobox height 55 m (the dome)",
+  "height_evidence": "edit lm_0007: en.wikipedia 'Rashtrapati Bhavan' rev 1383778454, read 2026-11-13: infobox height 55 m (the dome); extent added P2-021",
   "era": "1929",
   "type": "presidential palace",
   "kind": "wikidata",
@@ -53,6 +53,16 @@
     "axis_deg": null,
     "elongation": null,
     "front_known": false
+  },
+  "extent": {
+    "front_m": 190,
+    "depth_m": 160,
+    "facing_deg": 90,
+    "base_m": 234,
+    "colour": "#ddd0b8",
+    "base_source": "GEDTM30 v1.2 window (data/pilot_centre/gedtm30_window.json), its westmost cells on the Kartavya Path line 28.6133 N, 77.2036 and 77.2050 E (the Raisina Hill slope between North and South Block) read 224 and 235 m against 209 m at India Gate; the window ends east of the palace, so its base is taken at the crest, 234 m (P2-106)",
+    "colour_source": "cream Dholpur sandstone of the upper storeys over a red base (en.wikipedia 'Rashtrapati Bhavan'): the far silhouette takes the cream",
+    "source": "the main building faces east down Kartavya Path; its east front about 190 m north to south and about 160 m deep (approximate, general knowledge of the plan; P2-021 owner feedback 2026-11-15: the axis end read as a tiny blob; to check on the satellite view)"
   },
   "licence_notes": "Facts from Wikidata, CC0. Photos are reference only, never shipped.",
   "art": {
