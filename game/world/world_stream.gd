@@ -25,6 +25,7 @@ const SpawnPins := preload("res://world/spawn_pins.gd")
 const LandmarkSlots := preload("res://world/landmark_slots.gd")
 const Landmarks := preload("res://world/systems/landmarks.gd")
 const Infra := preload("res://world/systems/infra.gd")
+const PlotDress := preload("res://world/systems/plot_dress.gd")
 const AccessWatch := preload("res://world/access_watch.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const Gps := preload("res://ui/gps.gd")
@@ -49,6 +50,8 @@ var colliders: RefCounted = null
 var ground_roads: RefCounted = null
 ## The infrastructure kits (game/world/systems/infra.gd, P2-034); null when the folder has no infra.json.
 var infra: RefCounted = null
+## The plot edges and lived-in ground (game/world/systems/plot_dress.gd, P2-038); null when the folder has no plots.json.
+var plots: RefCounted = null
 var buildings: RefCounted = null
 ## The parts kit landmarks and the far silhouettes (game/world/systems/landmarks.gd, P2-007).
 var landmarks: Node3D = null
@@ -79,6 +82,12 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	core.name = "Stream"
 	core.setup(index)
 	var stand_ins := TileMesh.stand_ins()
+	# the ground between the kerb and the buildings (P2-038): what it is made of per area, from the folder's plots
+	var ground := {}
+	if not index.plots.is_empty():
+		ground = PlotDress.ground_materials(dir, index.plots)
+		for k: String in ground:
+			stand_ins[k] = ground[k]
 	ground_roads = GroundRoads.new(self, stand_ins)
 	buildings = Buildings.new(self, stand_ins)
 	colliders = Colliders.new(self)
@@ -89,6 +98,10 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		infra = Infra.new(self, index.infra)
 		ground_roads.skip.append_array(GroundRoads.KIT_ENVELOPES)
 		systems.append(infra)
+	if not index.plots.is_empty():
+		plots = PlotDress.new(self, dir, index.plots, ground)
+		buildings.back_faces = index.plots.get("back_faces", [])
+		systems.append(plots)
 	for sys: Object in systems:
 		core.register(sys)
 	# The core is this node's first child, before any tile node: children leave the tree last child first, so when
@@ -170,6 +183,13 @@ func boot(car: Node3D) -> void:
 	core.target = car
 	if car != null:
 		await landmarks.settle(car.global_position, LANDMARK_READY_M)
+	# the shop and window room images (P2-056) and the surface images (P2-082) load on the worker pool from boot: wait
+	# for them (8 s at most)
+	var rw := Time.get_ticks_msec()
+	while buildings.rooms_pending() and Time.get_ticks_msec() - rw < 8000:
+		await get_tree().process_frame
+	if buildings != null:
+		buildings.tick()
 	booted = true
 	load_ms = Time.get_ticks_msec() - _t0
 	if args != null:
@@ -200,10 +220,22 @@ func _spawn_on_pin(pin: Dictionary) -> Dictionary:
 	return sp
 
 
+## The room image loads (P2-056) run as a worker pool group: wait for them when the city goes, or a city freed before
+## they finish leaves the group unwaited (the engine reports leaked pool pages at exit).
+func _exit_tree() -> void:
+	if buildings != null and buildings.lib != null and buildings.lib.rooms != null:
+		buildings.lib.rooms.finish()
+	# (the close range surface images, P2-082, load the same way)
+	if buildings != null and buildings.lib != null and buildings.lib.surfaces != null:
+		buildings.lib.surfaces.finish()
+
+
 ## The streaming focus follows the node the player controls (the vehicle or the character on foot).
 func _process(_delta: float) -> void:
 	if infra != null:
 		infra.tick()
+	if buildings != null:
+		buildings.tick()
 	if not booted:
 		return
 	var p := get_tree().get_first_node_in_group("player") as Node3D
@@ -305,6 +337,8 @@ func info() -> Dictionary:
 	out["infra"] = infra.info() if infra != null else {"tiles": 0, "triangles": 0, "nodes": 0}
 	# the area kits (P2-010): live tiles, shell triangles, module instances and MultiMesh nodes
 	out["buildings"] = buildings.info()
+	# the plot edges (P2-038): live tiles, triangles, parked vehicles and wall runs
+	out["plots"] = plots.info() if plots != null else {"tiles": 0, "triangles": 0, "vehicles": 0, "walls": 0, "nodes": 0}
 	out["colliderTriangles"] = int(colliders.triangles)
 	out["colliderChunks"] = int(colliders.chunks)
 	out["lanes"] = lanes.pieces.size()

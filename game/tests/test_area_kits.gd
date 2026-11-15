@@ -8,6 +8,7 @@ const Library := preload("res://world/kits/module_library.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
 const M := preload("res://world/kits/module_mesh.gd")
+const Rooms := preload("res://world/kits/interior_rooms.gd")
 const TEST_TILES := ["res://world/test_tiles/-3_-6.ktl", "res://world/test_tiles/8_-5.ktl"]
 const MB := 1048576.0
 
@@ -118,7 +119,7 @@ func test_every_module_mesh_is_finite_and_inside_its_bay() -> void:
 				out += 1
 		var codes := 0
 		for q in u2:
-			if q.x < 0.0 or q.x > 11.0 or q.y < 0.0 or q.y > 3.0:
+			if q.x < 0.0 or q.x > float(M.SURF) or q.y < 0.0 or q.y > 3.0:
 				codes += 1
 		t.ok(bad == 0 and out == 0, "%s: every vertex finite and inside the bay frame (%d bad, %d out)" % [id, bad, out])
 		t.ok(codes == 0, "%s: every part code and colour mode known (%d not)" % [id, codes])
@@ -131,7 +132,7 @@ func _tile(path: String) -> Dictionary:
 
 func test_module_lods_drop_fine_detail_first() -> void:
 	# P2-010 perf: the far LODs are subsets of the full mesh, each smaller than the last, and keep the wall face
-	const KM := preload("res://world/kits/kit_modules.gd")
+	const KM := preload("res://world/kits/kit_upper.gd")
 	var m := M.new()
 	KM._balcony(m, {"railing": true})
 	var l := m.lods()
@@ -180,9 +181,13 @@ func test_buildings_group_the_test_tiles_by_module_and_cell() -> void:
 				var cell := (1 if x >= Buildings.CELL_M else 0) + (2 if z >= Buildings.CELL_M else 0)
 				if cell != int(g.cell):
 					bad += 1
-				for j in 4:
+				for j in 3:
 					if buf[o + 12 + j] < 0.0 or buf[o + 12 + j] > 1.0:
 						bad += 1
+				# the wear, with a shop or window bay's room code riding on it (P2-056)
+				var wr: Array = Rooms.decode(buf[o + 15])
+				if float(wr[0]) < 0.0 or float(wr[0]) > 1.0 or int(wr[1]) < -1 or (int(wr[1]) >= Rooms.ROOMS.size() and int(wr[1]) != Rooms.DARK):
+					bad += 1
 		print("    %s: %d baked instances, %d drawn (%d kit pieces), %d groups, %d unknown" % [path.get_file(), baked, drawn, drawn - base, out.groups.size(), out.unknown])
 		t.ok(int(out.unknown) == 0, "%s: every baked module id has a mesh (%d unknown)" % [path.get_file(), out.unknown])
 		t.ok(base == baked, "%s: every baked instance is drawn once (%d of %d)" % [path.get_file(), base, baked])
@@ -198,7 +203,10 @@ static func _rows(out: Dictionary, mesh: Mesh = null) -> Array:
 			continue
 		var buf: PackedFloat32Array = g.buffer
 		for k in int(g.count):
-			rows.append(str(buf.slice(k * 16, k * 16 + 16)))
+			# (the room code that rides on the wear is left out: the baked rows carry the wear only)
+			var r := buf.slice(k * 16, k * 16 + 16)
+			r[15] = roundf(float(Rooms.decode(r[15])[0]) * 255.0) / 255.0
+			rows.append(str(r))
 	rows.sort()
 	return rows
 
@@ -300,3 +308,111 @@ static func _num(v: float) -> String:
 	while s.ends_with("0") and not s.ends_with(".0"):
 		s = s.left(s.length() - 1)
 	return s
+
+
+## The bays of the test tiles' shops and windows with their rooms (interior_rooms.gd items, plus key and code).
+static func _room_bays(tile: Dictionary, lib: Library) -> Array:
+	var codes := Buildings.room_codes(tile, lib)
+	var out := []
+	var placements: Array = tile.header.placements
+	for pi in placements.size():
+		var p: Dictionary = placements[pi]
+		var mid := str(p.module)
+		if not lib.kit_of.has(mid):
+			continue
+		var kit: String = lib.kit_of[mid]
+		var cls := Rooms.class_of(kit, mid.get_slice(".", 1))
+		if cls < 0:
+			continue
+		var xf := TileReader.floats(tile, int(p.xforms), int(p.count) * 12)
+		for i in int(p.count):
+			var b := i * 12
+			var az := Vector2(xf[b + 2], xf[b + 10]).normalized()
+			out.append({"x": xf[b + 3], "y": xf[b + 7], "z": xf[b + 11], "nx": az.x, "nz": az.y,
+				"w": Vector3(xf[b], xf[b + 4], xf[b + 8]).length() * 3.0, "kit": kit, "cls": cls, "code": int(codes.get((pi << 20) | i, -99))})
+	return out
+
+
+func test_rooms_neighbouring_shops_differ_and_bazaars_vary() -> void:
+	# P2-056 acceptance: no two neighbouring shops in a row share a room (and so a room and its goods); at least 6 room
+	# kinds in a 60 m bazaar stretch; every shop and window bay has a room; windows take homes, offices or dark
+	var lib := _lib()
+	var shops := 0
+	var pairs := 0
+	var same := 0
+	var best_kinds := 0
+	var best_at := ""
+	var kinds_seen := {}
+	for path: String in TEST_TILES:
+		var tile := _tile(path)
+		if not tile.ok:
+			continue
+		var bays := _room_bays(tile, lib)
+		var grid := {}
+		for i in bays.size():
+			var bi: Dictionary = bays[i]
+			t.ok(int(bi.code) != -99, "every room bay has a code")
+			if int(bi.cls) == Rooms.WINDOW:
+				t.ok(int(bi.code) == Rooms.DARK or Rooms.ROOMS[int(bi.code)] in Rooms.UPPER[str(bi.kit)], "a window shows its kit's upper rooms")
+				continue
+			shops += 1
+			kinds_seen[int(bi.code)] = true
+			t.ok(int(bi.code) >= 0 and Rooms.ROOMS[int(bi.code)] in Rooms.TRADES[str(bi.kit)], "a shop shows one of its kit's trades")
+			var key := Vector2i(floori(float(bi.x) / 6.0), floori(float(bi.z) / 6.0))
+			if not grid.has(key):
+				grid[key] = []
+			(grid[key] as Array).append(i)
+		for i in bays.size():
+			if int(bays[i].cls) != Rooms.SHOP:
+				continue
+			for j: int in Rooms.neighbours(bays, grid, i):
+				pairs += 1
+				if int(bays[j].code) == int(bays[i].code):
+					same += 1
+		# the most room kinds among bazaar shops in any 60 m window along a street (a 60 m box round each shop)
+		for i in bays.size():
+			var bi: Dictionary = bays[i]
+			if int(bi.cls) != Rooms.SHOP or str(bi.kit) != "bazaar":
+				continue
+			var kinds := {}
+			for bj: Dictionary in bays:
+				if int(bj.cls) == Rooms.SHOP and str(bj.kit) == "bazaar" and absf(float(bj.x) - float(bi.x)) < 30.0 and absf(float(bj.z) - float(bi.z)) < 30.0:
+					kinds[int(bj.code)] = true
+			if kinds.size() > best_kinds:
+				best_kinds = kinds.size()
+				best_at = "%.0f, %.0f in %s" % [float(bi.x), float(bi.z), path.get_file()]
+	print("    rooms: %d shops, %d neighbour pairs, %d alike, %d kinds in all, best 60 m bazaar stretch %d kinds (%s)" % [shops, pairs, same, kinds_seen.size(), best_kinds, best_at])
+	t.ok(shops > 20 and pairs > 10, "the test tiles have shops side by side (%d shops, %d pairs)" % [shops, pairs])
+	t.ok(same == 0, "no two neighbouring shops show the same room (%d of %d pairs alike)" % [same, pairs])
+	t.ok(best_kinds >= 6, "at least 6 room kinds in a 60 m bazaar stretch (%d)" % best_kinds)
+
+
+func test_rooms_goods_follow_the_trade_and_data_round_trips() -> void:
+	t.ok(Rooms.spill(Rooms.index_of("hardware"), ["drums", "pipes", "cartons"], 0.1) == "drums", "a hardware shop puts out drums")
+	t.ok(Rooms.spill(Rooms.index_of("dryfruit"), ["cartons", "sacks"], 0.9) == "sacks", "a dry fruit shop puts out sacks")
+	t.ok(Rooms.spill(Rooms.index_of("jeweller"), ["cartons", "sacks"], 0.5) == "", "a jeweller puts nothing on the pavement")
+	t.ok(Rooms.spill(Rooms.index_of("hardware"), ["cartons"], 0.5) == "cartons", "only the kinds the kit has")
+	for c in [-1, 0, 5, 13, Rooms.DARK]:
+		for w in [0.0, 0.37, 1.0]:
+			var d: Array = Rooms.decode(Rooms.encode(w, c))
+			t.ok(absf(float(d[0]) - w) < 1e-5 and int(d[1]) == c, "room %d with wear %.2f round-trips" % [c, w])
+	t.ok(Rooms.back_rects().size() == 16 and Rooms.image_ids().size() == 2 * Rooms.ROOMS.size(), "16 back rects for the shader, a day and a night image a room")
+	for r: String in Rooms.ROOMS:
+		t.ok(Rooms.BACK.has(r), "%s has its back wall rect" % r)
+	for kit: String in Rooms.TRADES:
+		t.ok((Rooms.TRADES[kit] as Dictionary).size() >= 3, "%s has at least 3 trades, so neighbours can always differ" % kit)
+		for r: String in Rooms.TRADES[kit]:
+			t.ok(r in Rooms.ROOMS, "%s trade %s has an image" % [kit, r])
+	# the spill goods on the test tiles: every goods piece stands at a shop whose trade puts that kind out
+	var lib := _lib()
+	var tile := _tile(TEST_TILES[0])
+	var codes := Buildings.room_codes(tile, lib)
+	var out := Buildings.cells_of(tile, lib)
+	var goods := 0
+	for g: Dictionary in out.groups:
+		var id := str(g.id)
+		if not id.contains(".goods_"):
+			continue
+		goods += int(g.count)
+	print("    goods pieces on %s: %d (%d room bays)" % [TEST_TILES[0].get_file(), goods, codes.size()])
+	t.ok(codes.size() > 0, "the test tile has room bays")

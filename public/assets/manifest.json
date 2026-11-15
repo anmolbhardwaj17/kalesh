@@ -644,6 +644,78 @@
       "bytes": 13582220,
       "kind": "model",
       "ingestedAt": "2026-11-14T13:24:11.203Z"
+    },
+    "model_veh_auto_rickshaw": {
+      "path": "assets/models/model_veh_auto_rickshaw.glb",
+      "bytes": 1111684,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.265Z"
+    },
+    "model_veh_alto800": {
+      "path": "assets/models/model_veh_alto800.glb",
+      "bytes": 875684,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.306Z"
+    },
+    "model_veh_dzire": {
+      "path": "assets/models/model_veh_dzire.glb",
+      "bytes": 939724,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.347Z"
+    },
+    "model_veh_baleno": {
+      "path": "assets/models/model_veh_baleno.glb",
+      "bytes": 1022720,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.389Z"
+    },
+    "model_veh_ola_scooter": {
+      "path": "assets/models/model_veh_ola_scooter.glb",
+      "bytes": 2848284,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.428Z"
+    },
+    "model_veh_royal_enfield_b": {
+      "path": "assets/models/model_veh_royal_enfield_b.glb",
+      "bytes": 761980,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.467Z"
+    },
+    "model_veh_innova": {
+      "path": "assets/models/model_veh_innova.glb",
+      "bytes": 2724532,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.509Z"
+    },
+    "model_veh_ertiga": {
+      "path": "assets/models/model_veh_ertiga.glb",
+      "bytes": 2388160,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.549Z"
+    },
+    "model_veh_eeco": {
+      "path": "assets/models/model_veh_eeco.glb",
+      "bytes": 938320,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.588Z"
+    },
+    "model_veh_ambassador": {
+      "path": "assets/models/model_veh_ambassador.glb",
+      "bytes": 768944,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.628Z"
+    },
+    "model_veh_scorpio_n": {
+      "path": "assets/models/model_veh_scorpio_n.glb",
+      "bytes": 1582000,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.668Z"
+    },
+    "model_veh_ambulance": {
+      "path": "assets/models/model_veh_ambulance.glb",
+      "bytes": 917764,
+      "kind": "model",
+      "ingestedAt": "2026-11-15T01:56:33.707Z"
     }
   }
 }

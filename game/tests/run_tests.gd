@@ -8,6 +8,7 @@ const Check := preload("res://tests/check.gd")
 const SUITES := [
 	"res://tests/test_projection.gd",
 	"res://tests/test_vehicle.gd",
+	"res://tests/test_vehicle_models.gd",
 	"res://tests/test_on_foot.gd",
 	"res://tests/test_humanoid.gd",
 	"res://tests/test_locomotion.gd",
@@ -24,8 +25,10 @@ const SUITES := [
 	"res://tests/test_landmarks.gd",
 	"res://tests/test_landmark_kit.gd",
 	"res://tests/test_infra_kit.gd",
+	"res://tests/test_plots.gd",
 	"res://tests/test_asset_images.gd",
 	"res://tests/test_area_kits.gd",
+	"res://tests/test_kit_surfaces.gd",
 	"res://tests/test_module_size.gd",
 	"res://tests/test_sim_clock.gd",
 	"res://tests/test_data_packs.gd",
