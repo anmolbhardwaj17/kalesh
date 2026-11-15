@@ -908,3 +908,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 18:09 [P2-102] edited: desc+, accept+
 - 2026-11-15 18:13 [P2-117] added: In-game time of day switch for the owner's play copy
 - 2026-11-15 18:13 [P2-118] added: Mouse look while driving (free look with auto recentre)
+- 2026-11-15 18:13 [P2-069] start (attempt 1): Reality match tooling: object catalog, reference vs game sheets, scores, dashboard
