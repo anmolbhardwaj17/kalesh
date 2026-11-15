@@ -405,8 +405,33 @@ static func tube(m: M, x: float, y0: float, y1: float, z: float, dir: float) -> 
 	var xb := x + dir * 0.03
 	m.box(Vector3(minf(xa, xb), y0 - 0.04, z - 0.03), Vector3(maxf(xa, xb), y1 + 0.04, z + 0.03), false, true)
 	_sign(m, 0, 0, F_TUBE)
+	# (P2-103) the diffuser: its three open faces with UV u across the tube (0..1 round the front and sides, so the
+	# shader draws a bright core down its middle and dimmer edges, a lit tube, not a flat white bar) and v along it;
+	# the ends are dark caps
 	var xc := x + dir * 0.065
-	m.box(Vector3(minf(xb, xc), y0, z - 0.018), Vector3(maxf(xb, xc), y1, z + 0.018), false, true)
+	var lo := Vector3(minf(xb, xc), y0, z - 0.018)
+	var hi := Vector3(maxf(xb, xc), y1, z + 0.018)
+	var near_x := xc
+	var uvs := func(u0: float, u1: float) -> PackedVector2Array:
+		return PackedVector2Array([Vector2(u0, 1), Vector2(u0, 0), Vector2(u1, 0), Vector2(u1, 1)])
+	# +z face (toward the street), the face toward the opening (+-x), the face toward the shop's inside (-z unseen)
+	m.quad(Vector3(hi.x, y0, hi.z), Vector3(hi.x, y1, hi.z), Vector3(lo.x, y1, hi.z), Vector3(lo.x, y0, hi.z), uvs.call(0.25, 0.75) if dir < 0.0 else uvs.call(0.75, 0.25))
+	if near_x > x:
+		m.quad(Vector3(hi.x, y0, lo.z), Vector3(hi.x, y1, lo.z), Vector3(hi.x, y1, hi.z), Vector3(hi.x, y0, hi.z), uvs.call(1.0, 0.75))
+	else:
+		m.quad(Vector3(lo.x, y0, hi.z), Vector3(lo.x, y1, hi.z), Vector3(lo.x, y1, lo.z), Vector3(lo.x, y0, lo.z), uvs.call(0.75, 1.0))
+	m.paint(M.IRON, M.OWN, Color(0.8, 0.8, 0.78))
+	m.quad(Vector3(lo.x, y1, lo.z), Vector3(lo.x, y1, hi.z), Vector3(hi.x, y1, hi.z), Vector3(hi.x, y1, lo.z))
+	m.quad(Vector3(lo.x, y0, lo.z), Vector3(hi.x, y0, lo.z), Vector3(hi.x, y0, hi.z), Vector3(lo.x, y0, hi.z))
+
+
+## The glow round a shop's tube light at night (P2-103) in the additive light surface (sign_pool.gdshader, its tube halo
+## kind: painted green): a strip a little longer and much wider than the diffuser, just in front of it, brightest along
+## the tube and soft to its sides, so a lit tube reads as light in the air, not a flat white bar. Same arguments as tube.
+static func tube_glow(m: M, x: float, y0: float, y1: float, z: float, dir: float) -> void:
+	m.paint(M.BOARD, M.OWN, Color(0, 1, 0))
+	var xc := x + dir * 0.0475
+	m.front(xc - 0.17, y0 - 0.12, xc + 0.17, y1 + 0.12, z + 0.03, Rect2(0, 0, 1, 1))
 
 
 ## The light a lit board throws round it at night (WORLD_LOGIC.md: a shop sign glows on the pavement under it), drawn

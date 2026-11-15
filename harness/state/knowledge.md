@@ -26,3 +26,4 @@ Gotchas that hold across every area of this repo, one line each. Area gotchas go
 - Play copy after a merge: run `node harness/bin/playcopy.mjs $(git rev-parse --short origin/main)` (playcopy --verified follows the main checkout's HEAD, which is often a task branch) and confirm the printed sha is the merge (2026-11-15).
 - Merging a branch: resolve conflicts one file at a time (zsh does not split a $U list in for loops; use a while read loop) and grep the result for conflict markers before any commit (2026-11-15, markers reached main twice).
 - GDScript: packed arrays inside a Dictionary are values; `(d.x as PackedVector3Array).append(v)` changes a copy. Take the array out, append, put it back. (P2-096)
+- Godot's shader errors print only "Shader compilation failed" through shoot and verify; the real message (line and reason) is in ~/Library/Application Support/Godot/app_userdata/Kalesh/logs/godot.log. `return` is not allowed in fragment(). (P2-103)

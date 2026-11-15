@@ -31,7 +31,16 @@ uniform sampler2DArray kit_tiles : source_color, filter_linear_mipmap_anisotropi
 uniform sampler2D kit_atlas : source_color, filter_linear_mipmap_anisotropic;
 uniform vec3 kit_accents[8];
 uniform int kit_accent_count = 1;
-uniform bool kit_shell = false;
+// (P2-103) the kit shader is three variants: the shells (kit_shell_b.gdshader, KIT_SHELL), the modules' close range
+// surfaces (kit_surf_b.gdshader, KIT_SURF: the part code 13 quads, a surface of their own, module_mesh.gd mesh_split) and
+// the rest of the modules (kit_b.gdshader). kit_shell is a constant, not a uniform, so each variant compiles only its
+// own branches. Only the surfaces variant writes NORMAL: with SSAO on, Godot's depth prepass runs a shader that writes
+// NORMAL for its normal buffer, and the one uber shader made every kit pixel pay most of its work twice (0.45 ms).
+#ifdef KIT_SHELL
+const bool kit_shell = true;
+#else
+const bool kit_shell = false;
+#endif
 uniform vec3 kit_shell_colour = vec3(0.78, 0.7, 0.58);
 // sign boards (P2-048, tools/kits/make_signs.mjs): the kit's 2048 px sign atlas, its groups of cells (x, y, cell w, h in
 // atlas fractions; columns and count), and the night (project global, set by the look: glow boxes and lamps emit)
@@ -73,6 +82,7 @@ const ivec2 SIGN_GRID[8] = ivec2[](ivec2(4, 20), ivec2(4, 8), ivec2(4, 8), ivec2
 varying flat vec4 k_a;
 varying flat vec4 k_b;
 varying vec2 k_uv;
+varying flat float k_rough;
 #endif
 
 const int L_PLASTER = 0;
@@ -121,15 +131,17 @@ float fbm(vec2 p) {
 // source (warm bulb, warm CFL or LED, a cool tube light, now and then a television's blue) and a level, as a colour
 vec3 night_source(float h) {
 	float k = fract(h * 7.31 + 0.37);
-	vec3 c = k < 0.42 ? vec3(1.0, 0.6, 0.3) : (k < 0.7 ? vec3(1.0, 0.8, 0.56) : (k < 0.95 ? vec3(0.78, 0.9, 0.95) : vec3(0.42, 0.55, 0.9)));
-	return c * (k < 0.95 ? 0.55 + 0.45 * fract(h * 13.7) : 0.45);
+	// (P2-103: the cool tube a shade warmer and dimmer, so a tube lit room reads as a room in the night, not a pale blue
+	// white pane: a 6500 K tube seen through glass and curtains from the street is a soft cool white)
+	vec3 c = k < 0.42 ? vec3(1.0, 0.6, 0.3) : (k < 0.7 ? vec3(1.0, 0.8, 0.56) : (k < 0.95 ? vec3(0.8, 0.88, 0.86) : vec3(0.42, 0.55, 0.9)));
+	return c * (k < 0.7 ? 0.55 + 0.45 * fract(h * 13.7) : (k < 0.95 ? 0.45 + 0.3 * fract(h * 13.7) : 0.45));
 }
 
 // the light across a lit pane (`q` 0..1 over the pane, v down): brightest high up round the room's lamp (a lit ceiling
 // and back wall), falling off to the sides and the sill, with a darker band of furniture low down in some rooms
 float pane_glow(vec2 q, float h) {
 	float lx = 0.2 + 0.6 * fract(h * 23.1);
-	float g = 0.42 + 0.58 * exp(-(pow(q.x - lx, 2.0) * 5.0 + pow(q.y - 0.12, 2.0) * 3.5));
+	float g = 0.3 + 0.7 * exp(-(pow(q.x - lx, 2.0) * 5.0 + pow(q.y - 0.12, 2.0) * 3.5));
 	return g * (1.0 - 0.5 * smoothstep(0.6, 0.85, q.y) * step(0.45, fract(h * 5.3)));
 }
 
@@ -165,7 +177,7 @@ vec3 lit_window(float h, float b, vec2 q, float fw) {
 	} else if (cs < 0.72) {
 		// a blind: slats across, the light between them
 		cov = mix(0.55, 0.85 * step(0.45, fract(q.y * 11.0)), detail_on);
-		cc = vec3(0.9, 0.85, 0.72);
+		cc = vec3(0.78, 0.7, 0.56);
 	}
 	light = mix(light, light * cc * 1.25 * fold, cov);
 	// the frame round the pane, its mullion and transom (thin dark bars, averaged once under a pixel)
@@ -261,13 +273,17 @@ vec3 street_mirror(vec3 rv, float nt) {
 	float az = atan(rv.x, rv.z) * 9.0;
 	float cell = floor(az);
 	float line = 0.06 + 0.4 * hash12(vec2(cell, 3.7));
-	vec3 sky = mix(kit_sky_low, kit_sky_high, clamp(rv.y * 1.6, 0.0, 1.0));
+	// (P2-103: at night the mirrored sky is dimmed to the dark sky over a lit street; the night preset's horizon colour
+	// made panes seen at a grazing angle pale blue white)
+	vec3 sky = mix(kit_sky_low, kit_sky_high, clamp(rv.y * 1.6, 0.0, 1.0)) * (1.0 - 0.7 * nt);
 	vec3 fac = kit_room_day * mix(0.35, 0.8, hash12(vec2(cell, 9.1)));
 	float gy = rv.y * 16.0;
 	float pane = step(0.25, fract(az * 4.0)) * step(fract(az * 4.0), 0.75) * step(0.35, fract(gy)) * step(fract(gy), 0.85);
 	float lw = step(0.88, hash12(vec2(floor(az * 4.0), floor(gy)) + 5.3)) * nt;
 	fac = mix(fac, fac * 0.5 + vec3(0.45, 0.3, 0.15) * lw * 0.18, pane);
-	vec3 street = kit_room_day * 0.3;
+	// (P2-103) at night the street the glass mirrors is lit by its lamps and shop fronts (warm white), so an unlit window
+	// keeps a faint reflection instead of a black square
+	vec3 street = kit_room_day * 0.3 + vec3(0.05, 0.042, 0.032) * nt;
 	return rv.y > line ? sky : (rv.y > -0.03 ? fac : street);
 }
 
@@ -314,6 +330,48 @@ vec3 surf_bump(vec3 n, vec3 wp, float h, float k) {
 }
 #endif
 
+#ifdef KIT
+// the roughness of a module's part (P2-103, k_rough): from its part code, flags, glass share and layer (the vertex data),
+// raised by its wear as the fragment's wear raises it; `vert` a wall (not a top)
+float part_rough(vec4 a, vec4 b, vec4 c, bool vert) {
+	float kr = 0.92;
+	float kk = 1.0;
+	int kc = int(b.x + 0.5);
+	float w = a.a;
+	if (w >= 2.0) {
+		w -= 2.0 * floor(w * 0.5);
+	}
+	if (kc == 13) {
+		int l1 = int(c.r * 255.0 + 0.5);
+		int l2 = int(c.g * 255.0 + 0.5);
+		float b2 = hash12(vec2(b.z + dot(a.rgb, vec3(3.1, 5.7, 7.3)), b.w + w * 13.0) * 57.3 + 1.7);
+		int ly = (l2 != 255 && b2 < c.b) ? l2 : l1;
+		kr = ly == 3 ? 0.3 : ((ly == 2 || ly == 4 || ly == 5 || ly == 6 || ly == 13) ? 0.55 : 0.82);
+		kk = 0.35;
+	} else if (kc <= 7) {
+		kr = kc == 6 ? 0.1 : (kc == 4 ? 0.55 : (kc == 5 ? 0.75 : (kc == 2 ? 0.82 : 0.92)));
+		kk = kc == 6 ? 0.25 : 1.0;
+	} else if (kc == 8) {
+		kr = 0.5;
+		kk = 0.5;
+	} else if (kc == 9) {
+		kr = 0.8;
+		kk = 0.5;
+	} else if (kc == 10) {
+		int f = int(c.b * 255.0 + 0.5);
+		kr = (f & 64) != 0 ? 0.25 : ((f & 8) != 0 ? 0.4 : ((f & 32) != 0 ? 0.3 : ((f & 2) != 0 ? 0.25 : ((f & 17) == 1 ? 0.92 : ((f & 16) != 0 ? 0.55 : 0.65)))));
+		kk = ((f & 16) != 0 || (f & 17) == 1) ? 1.0 : 0.2;
+	} else if (kc == 12) {
+		kr = mix(0.85, 0.08, c.b);
+		kk = 0.0;
+	} else {
+		kr = 1.0;
+		kk = 0.3;
+	}
+	return mix(kr, 1.0, clamp(w * wear_scale, 0.0, 1.0) * kk * 0.3 * (vert ? 1.0 : 0.5));
+}
+#endif
+
 void vertex() {
 #ifndef KIT
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -333,6 +391,7 @@ void vertex() {
 		k_a = INSTANCE_CUSTOM;
 		k_b = vec4(UV2.x, UV2.y, v1, v2);
 	}
+	k_rough = kit_shell ? 0.92 : part_rough(k_a, k_b, COLOR, abs(NORMAL.y) < 0.7);
 #endif
 }
 
@@ -359,9 +418,16 @@ void fragment() {
 	float metal = 0.0;
 #ifdef KIT
 	int code = int(k_code + 0.5);
+#ifdef KIT_SURF
+	// (every quad of this variant is a close range surface: the constant prunes the other branches)
+	code = 13;
+#endif
 	int mode = int(k_mode + 0.5);
 	vec3 emit = vec3(0.0);
 	float kg = 1.0;
+	// the specular level (P2-103: module glass draws its own mirrored street; the engine's sky reflection on top made panes
+	// seen at a grazing angle pale blue white at night)
+	float kspec = 0.4;
 	vec3 tint = dot(k_tint, vec3(1.0)) > 0.001 ? k_tint : kit_shell_colour;
 	int na = max(kit_accent_count, 1);
 	vec3 acc = kit_accents[int(k_var * 7.999) % na];
@@ -723,6 +789,8 @@ void fragment() {
 				vec2 gq = tuv / vec2(1.4, 1.6);
 				emit = lit_window(fract(k_var2 + hash12(floor(gq) + 0.5) * 0.37), hash12(tint.rg * 97.0 + tint.b * 13.0), fract(gq), max((abs(tuv_dx.x) + abs(tuv_dy.x)) / 1.4, (abs(tuv_dx.y) + abs(tuv_dy.y)) / 1.6));
 			}
+#ifndef KIT_SHELL
+		// (the module parts: iron, atlas, sign boards, rooms, close range surfaces; never on a shell)
 		} else if (code == 8) {
 			// painted iron: grilles, railings, gates
 			col = base * (0.9 + vnoise(uv * 9.0) * 0.2);
@@ -783,9 +851,14 @@ void fragment() {
 				emit = vec3(1.0, 0.72, 0.42) * 7.0 * kit_night;
 				rough = 0.4;
 			} else if ((flags & 32) != 0) {
-				// a shop's tube light: milky white by day, a cool white light at night
-				col = vec3(0.72, 0.73, 0.7);
-				emit = vec3(0.82, 0.92, 1.0) * 5.0 * kit_night;
+				// a shop's tube light: milky white by day, a cool white light at night (P2-103: brightest down the middle
+				// of the tube, softer to its sides and toward its ends, so it reads as a lit tube, not a flat white bar; UV
+				// u round the diffuser, v along it, kit_pieces.gd tube)
+				float tu = abs(k_uv.x - 0.5) * 2.0;
+				float tv = min(k_uv.y, 1.0 - k_uv.y);
+				float core = exp(-tu * tu * 7.0) * (0.55 + 0.45 * smoothstep(0.0, 0.08, tv));
+				col = vec3(0.72, 0.73, 0.7) * (0.85 + 0.15 * core);
+				emit = mix(vec3(0.62, 0.74, 0.86), vec3(0.88, 0.95, 1.0), core) * (0.5 + 3.2 * core) * kit_night;
 				rough = 0.3;
 			} else {
 				int g8 = clamp(grp, 0, 7);
@@ -936,7 +1009,9 @@ void fragment() {
 				// (its colour and level follow the time of day), so a room is never brighter than the shaded wall round
 				// its opening; at night the lit rooms glow by their own light (an unlit one keeps a faint trace)
 				vec3 day_in = day * (kit_room_day * (win ? 0.8 : 1.3) + vec3(0.012, 0.013, 0.014));
-				vec3 night_in = ngt * (lit ? (win ? 0.4 : 0.55) : 0.03);
+				// (P2-103: an unlit room keeps what the street's lamps and the neighbours' windows put into it, so a dark
+				// window reads as a room with its light off, not a black square)
+				vec3 night_in = ngt * (lit ? (win ? 0.4 : 0.55) : 0.075);
 				if (win && lit) {
 					// (P2-100) a home's own light: its source's colour and level (bulb, CFL, tube, a television) and the
 					// light falling off across the pane from the lamp high in the room; the one graded night image alone
@@ -969,6 +1044,7 @@ void fragment() {
 					}
 				}
 			}
+			kspec = mix(0.4, 0.1, glass);
 			if (glass > 0.0) {
 				// the glass: the street and sky mirrored by Fresnel (faint head on, dominant at grazing angles) and a thin
 				// dust film, thicker toward the sill, lit by the scene like the wall round it
@@ -981,6 +1057,7 @@ void fragment() {
 				rough = mix(rough, 0.75, dust * 0.6);
 			}
 			emit = inside;
+#ifdef KIT_SURF
 		} else if (code == 13) {
 			// a close range surface (P2-082): one of the owner's door, shutter, gate, step or wall images on a quad whose UV
 			// runs over the image (v down); vertex colour r the layer, g a second layer for some bays (255 none), b its
@@ -1028,6 +1105,8 @@ void fragment() {
 			}
 			sk = 3;
 			kg = 0.35;
+#endif
+#endif
 		} else {
 			// a dark interior behind an opening
 			col = base * (0.85 + vnoise(uv * 3.0) * 0.3);
@@ -1174,6 +1253,10 @@ void fragment() {
 				sc = clamp((sc - vec3(1.0 - a)) / max(a, 0.08), vec3(0.0), vec3(1.0));
 				key = 1.0 - smoothstep(0.1, 0.6, a);
 			}
+			// (P2-103) the cell's own edge is wall: the atlas cell's border texels came through the key as a dashed light
+			// outline round pasted notices at night
+			vec2 se = min(s_q, vec2(1.0) - s_q);
+			key = max(key, 1.0 - smoothstep(0.004, 0.03, min(se.x, se.y)));
 			if (s_shut) {
 				int pc = int(s_hash * 3.999);
 				vec3 ink = pc == 0 ? vec3(0.85, 0.62, 0.08) : (pc == 1 ? vec3(0.86, 0.85, 0.8) : (pc == 2 ? vec3(0.62, 0.06, 0.04) : vec3(0.05, 0.05, 0.06)));
@@ -1241,8 +1324,10 @@ void fragment() {
 			float edge = smoothstep(0.6, 0.63, pf) * (1.0 - peel) * paint;
 			// (from the lit wall, not the paint colour: a flake must never read paler than the wall round it)
 			vec3 under = mix(vec3(luma(col)), col, 0.45) * 0.72;
-			if (tex_mix > 0.0 && !brick && hash12(floor(uv * 0.35)) > 0.5) {
-				under = layer(tuv, 0.96, L_BRICK).rgb * 0.75;
+			// (P2-103) bare brick only under a plastered wall (its colour mode), from the kit's own brick layer: the stand-in
+			// look's `tiles` array is not set on kit materials, so it drew a white flake (the soft white blobs on door frames)
+			if (tex_mix > 0.0 && !brick && mode == 1 && hash12(floor(uv * 0.35)) > 0.5) {
+				under = texture(kit_tiles, vec3(tuv / kit_brick_tile, 1.0)).rgb * 0.75;
 			}
 			col = mix(col, under, peel * w);
 			// a thin dirty lip round each flake
@@ -1289,6 +1374,7 @@ void fragment() {
 			// dust on roofs, ledges and the street (no streaks on flat tops)
 			float dust = smoothstep(0.35, 0.8, fbm(uv * 0.4 + 2.0));
 			col = mix(col, vec3(0.2, 0.165, 0.12), dust * 0.45 * w);
+#ifndef KIT
 			if (sk == 1) {
 				float oil = smoothstep(0.64, 0.7, fbm(uv * 0.7 + 9.0));
 				col = mix(col, col * 0.4, oil * 0.85 * w);
@@ -1310,6 +1396,7 @@ void fragment() {
 				float grit = hash12(floor(uv * 45.0) + 5.0) * vnoise(uv * 3.0);
 				col = mix(col, vec3(0.16, 0.13, 0.095), step(0.72, grit) * 0.4 * w);
 			}
+#endif
 			col = mix(col, col * 0.6, mask * 0.5 * w);
 		}
 		// faded, sun-bleached paint in big soft blotches (walls only, kept light)
@@ -1320,6 +1407,8 @@ void fragment() {
 		}
 		rough = mix(rough, 1.0, w * 0.3 * (vertical ? 1.0 : 0.5));
 	}
+#ifndef KIT
+	// (the realistic layer: no kit material sets pbr, so the kit variants leave it out)
 	float ao = 1.0;
 	if (pbr > 0.0 && sk != 2) {
 		// dust: settles on flat tops and the street, and splashes up the wall base
@@ -1369,6 +1458,7 @@ void fragment() {
 		AO = ao;
 		AO_LIGHT_AFFECT = 0.25;
 	}
+#endif
 #ifdef KIT
 	// roofs differ per building (P2-052 round 2): a little lighter or darker, warmer or greyer by the building's draw, and
 	// at night a few carry the faint warm spill of a rooftop bulb or a stair light, so the roofscape is not one flat tone
@@ -1386,14 +1476,27 @@ void fragment() {
 	}
 #endif
 	ALBEDO = col;
+#ifdef KIT
+	// (P2-103) the roughness of the part, worked out per vertex (k_rough, vertex()), not from `rough` above: with SSAO on,
+	// Godot's depth prepass runs every shader again for its normal and roughness buffer, and a roughness from the whole
+	// part chain (or from the many varyings it reads) made the prepass cost about as much as the colour pass's light.
+	// Left out: curtains and dust on module glass, boards painted on far shells, grime noise; far shells are one
+	// roughness (their walls; shutters and dark panes far off differ little).
+	ROUGHNESS = k_rough;
+#else
 	ROUGHNESS = rough;
+#endif
 #ifdef KIT
 	METALLIC = metal;
 	EMISSION = emit;
 #else
 	METALLIC = sk == 3 ? 0.35 : 0.0;
 #endif
+#ifdef KIT
+	SPECULAR = kspec;
+#else
 	SPECULAR = pbr > 0.0 ? 0.5 : 0.4;
+#endif
 #ifndef KIT
 	// (no kit sets a backlight: leaving it out keeps the backlight term out of the kit's light loop)
 	BACKLIGHT = backlight_tint * col;

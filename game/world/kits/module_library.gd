@@ -8,6 +8,10 @@ extends RefCounted
 
 const Modules := preload("res://world/kits/kit_modules.gd")
 const KIT_SHADER := preload("res://render/shaders/kit_b.gdshader")
+## the shells' variant of the kit shader (P2-103: only the shell branches compiled, kit_shell a constant)
+const SHELL_SHADER := preload("res://render/shaders/kit_shell_b.gdshader")
+## the close range surfaces' variant (P2-103: the part code 13 quads of every module on a surface of their own)
+const SURF_SHADER := preload("res://render/shaders/kit_surf_b.gdshader")
 const POOL_SHADER := preload("res://render/shaders/sign_pool.gdshader")
 const Pieces := preload("res://world/kits/kit_pieces.gd")
 const MeshSink := preload("res://world/kits/module_mesh.gd")
@@ -52,6 +56,8 @@ var design_of := {}
 var light_meshes := {}
 ## kit id -> ShaderMaterial
 var materials := {}
+## kit id -> the material of the modules' close range surfaces (the "surf" surface of each module mesh; KIT_SURF)
+var surf_materials := {}
 var shell_material: ShaderMaterial
 ## kit id -> the shell material of a tile whose main kit it is: the shell layers, with that kit's sign atlas and density
 var shell_materials := {}
@@ -79,12 +85,11 @@ func _init(with_materials := true) -> void:
 	if with_materials:
 		for kit: String in data.kits:
 			materials[kit] = material(kit)
-		shell_material = material(SHELL_KIT)
-		shell_material.set_shader_parameter("kit_shell", true)
+			surf_materials[kit] = material(kit, false, true)
+		shell_material = material(SHELL_KIT, true)
 		for kit: String in data.kits:
-			var sm := material(SHELL_KIT)
+			var sm := material(SHELL_KIT, true)
 			sm.resource_name = "kit_shell_%s" % kit
-			sm.set_shader_parameter("kit_shell", true)
 			sm.set_shader_parameter("kit_signs", load(TEX_DIR + kit + "_signs.png"))
 			var ss: Array = SHELL_SIGNS.get(kit, [0.0, 0.0])
 			sm.set_shader_parameter("shell_signs", float(ss[0]))
@@ -121,7 +126,7 @@ func set_surfaces(on: bool) -> void:
 	surfaces_on = on
 	var shown := on and surfaces != null and surfaces.texture != null
 	# (the shells too, P2-095: their walls and closed shutters show the same images as the modules beside them)
-	var all: Array = materials.values() + shell_materials.values()
+	var all: Array = materials.values() + surf_materials.values() + shell_materials.values()
 	if shell_material != null:
 		all.append(shell_material)
 	for m: ShaderMaterial in all:
@@ -142,7 +147,7 @@ func set_rooms(on: bool) -> void:
 	rooms_on = on
 	var shown := on and rooms != null and rooms.texture != null
 	# (the shells too: their far windows show a day room within 140 m, P2-056 attempt 2)
-	var all: Array = materials.values() + shell_materials.values()
+	var all: Array = materials.values() + surf_materials.values() + shell_materials.values()
 	if shell_material != null:
 		all.append(shell_material)
 	for m: ShaderMaterial in all:
@@ -167,11 +172,11 @@ static func load_data() -> Dictionary:
 
 ## The kit material: the stylised B surface with KIT on, the kit's layers and atlas and its accent colours. The look
 ## numbers are the signed stylised B ones (styles/stylised_b.tres: detail, albedo saturation, wear scale; calm on).
-func material(kit: String) -> ShaderMaterial:
+func material(kit: String, shell := false, surf := false) -> ShaderMaterial:
 	var k: Dictionary = data.kits[kit]
 	var s := ShaderMaterial.new()
-	s.shader = KIT_SHADER
-	s.resource_name = "kit_%s" % kit
+	s.shader = SHELL_SHADER if shell else (SURF_SHADER if surf else KIT_SHADER)
+	s.resource_name = "kit_%s%s" % [kit, "_surf" if surf else ""]
 	s.set_shader_parameter("kit_tiles", load(TEX_DIR + kit + "_tiles.png"))
 	s.set_shader_parameter("kit_atlas", load(TEX_DIR + kit + "_atlas.png"))
 	s.set_shader_parameter("kit_noise", load(TEX_DIR + "kit_noise.png"))
@@ -210,6 +215,21 @@ static func brick_tile(k: Dictionary) -> float:
 
 
 const COURSE_M := 0.085
+
+
+## The additive glow round a shop's tube lights (P2-103): one shared material, the cool white of a tube.
+var _tube_light: ShaderMaterial = null
+
+
+func tube_light_material() -> ShaderMaterial:
+	if _tube_light == null:
+		_tube_light = ShaderMaterial.new()
+		_tube_light.shader = POOL_SHADER
+		_tube_light.resource_name = "kit_tube_light"
+		_tube_light.set_shader_parameter("tint", Vector3(0.78, 0.9, 1.0))
+		_tube_light.set_shader_parameter("gain", 0.0)
+		_tube_light.set_shader_parameter("wall_gain", 0.0)
+	return _tube_light
 
 
 ## The additive light of a door's bulkhead lamp (P2-095): one shared material, much dimmer than a lit sign's (a bare
@@ -332,16 +352,26 @@ func _build() -> void:
 func _add(id: String, kit: String, design: String, opts: Dictionary, by_design: Dictionary) -> void:
 	var key := "%s/%s/%s" % [kit, design, JSON.stringify(opts)]
 	if not by_design.has(key):
-		var mesh := Modules.build(design, opts, kit)
-		if mesh.get_surface_count() > 0 and materials.has(kit):
-			mesh.surface_set_material(0, materials[kit])
+		var mesh := Modules.build(design, opts, kit, true)
+		if materials.has(kit):
+			for si in mesh.get_surface_count():
+				mesh.surface_set_material(si, surf_materials[kit] if mesh.surface_get_name(si) == "surf" else materials[kit])
 		if POOLS.has(design) and mesh.get_surface_count() > 0:
 			var pd: Array = POOLS[design]
 			var pm := MeshSink.new()
 			Pieces.pool(pm, pd[0], pd[1])
 			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, pm.arrays())
 			if not materials.is_empty():
-				mesh.surface_set_material(1, pool_material(pd[2], bool(pd[3])))
+				mesh.surface_set_material(mesh.get_surface_count() - 1, pool_material(pd[2], bool(pd[3])))
+			light_meshes[mesh] = true
+		elif design == "shop" and not Modules.shop_tubes(opts).is_empty() and mesh.get_surface_count() > 0:
+			# (P2-103) the glow round the shop's tube lights at night, in the additive light surface
+			var tm := MeshSink.new()
+			for t: Array in Modules.shop_tubes(opts):
+				Pieces.tube_glow(tm, t[0], t[1], t[2], t[3], t[4])
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tm.arrays())
+			if not materials.is_empty():
+				mesh.surface_set_material(mesh.get_surface_count() - 1, tube_light_material())
 			light_meshes[mesh] = true
 		elif design == "door" and Modules.door_lamp_y(opts) > 0.0 and mesh.get_surface_count() > 0:
 			# (P2-095) a door's bulkhead lamp throws its light down the wall and the door, onto the step, with a halo
@@ -349,7 +379,7 @@ func _add(id: String, kit: String, design: String, opts: Dictionary, by_design: 
 			Fittings.door_light(dm, Fittings.bulkhead_centre(Modules.door_lamp_y(opts)))
 			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, dm.arrays())
 			if not materials.is_empty():
-				mesh.surface_set_material(1, door_light_material())
+				mesh.surface_set_material(mesh.get_surface_count() - 1, door_light_material())
 			light_meshes[mesh] = true
 		by_design[key] = mesh
 	meshes[id] = by_design[key]
