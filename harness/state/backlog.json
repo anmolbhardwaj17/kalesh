@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T08:00:24.492Z",
+  "updated": "2026-11-15T08:01:01.746Z",
   "phases": [
     {
       "id": "P0",
@@ -2812,8 +2812,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Anmol 2026-11-13: write this area's blueprint (harness/data/blueprints/) from photos; the area must read in its own style (for CP: the uniform two storey white colonnade ring, towers behind the outer circle), not as raw OSM shapes. Acceptance: side by side of a reference photo and the same view in game.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
@@ -2821,7 +2821,8 @@
         "Owner 2026-11-15 walking near India Gate in game: buildings stand inside the India Gate lawns, which must not exist; the C-Hexagon and Kartavya Path are open lawns with a proper boundary (low stone bollards with chains, hedges), red granite walks, benches, lamp posts, trees, vendors, the canals (boat ponds) on both sides with stone edges and bridges, the canopy, the National War Memorial. Build from the P2-078 layout study (india_gate_kartavya_path_layout.md: canals not read at street level, bare sand verges) plus new dated street photos; remove every building inside the lawns (a check: no building footprint inside the hexagon and axis lawn polygons). Also: the edge toward the Lutyens bungalow zone blends gradually (white plaster, hedges, avenue trees) so the later D05 district continues it without a seam."
       ],
       "created": "2026-11-11T12:31:54.059Z",
-      "model": "opus"
+      "model": "opus",
+      "started": "2026-11-15T08:01:01.746Z"
     },
     {
       "id": "P2-022",
