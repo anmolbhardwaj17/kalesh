@@ -811,3 +811,19 @@ By: builder, P2-104.
 - Text uses Geist (OFL, committed in harness/assets/fonts). KALESH is a small light wide-spaced Geist card until the owner's wordmark art is uploaded.
 - prims.gd's unit mesh cache is now mutex guarded: tiles build stand-ins on worker threads and a concurrent insert crashed the game in Batch.add (plot_dress_kit _lamp_lantern, seen during a reel render).
 - Owner 2026-11-15 on the first collage sample: cut-outs only where relevant (character and trailer reels), never with an outline. The India Gate sample is the simple bright preset; the dark collage preset is kept for character reels (edit_dark_test.json). Cutouts and keyed art get no border by default and a 1 to 2 px choke.
+## 2026-11-15: Quality over speed; ask when in doubt (owner: "I have no issues with how much time it will take ... you should not slack ... if you have any doubt you can still ask me")
+- Keep the full order (P2 polish before P3 and P4); no shortcut to the playable slice.
+- Before anything is shown to the owner or merged, the orchestrator checks it against the owner's eye itself: reads the key shots, the Props board scores and the checker's report, and sends back anything a careful person would spot (toy props, clones, flat colour, wrong direction, repetition). A flaw the owner has to point out counts as our miss.
+- When a choice is genuinely the owner's (taste, direction, scope) and unclear, ask him with options instead of guessing; the never-wait rule still holds for everything else.
+
+## 2026-11-15: The reel system audit runs now, on Fable (owner)
+- Owner: "I'm waiting for the first audit ... it should run on Fable and figure out exactly what I want and what the system should do ... what we have right now is broken for sure." P2-120 starts now (not after P2-119) so its findings steer the rebuild; Fable on the owner's word.
+- Correction (owner, minutes later): "I want it to run only once the reel engine is complete ... not in between ... it should be proper production-based." The early audit was stopped before it wrote anything; P2-120 waits for P2-119 again and runs once on the finished engine, on Fable.
+
+## 2026-11-15: Owner notes become rules, and a district zoning map (owner)
+- Every owner note is generalised into a rule in the matching rulebook that the checks enforce everywhere (CLAUDE.md loop step 2); tasks only fix instances.
+- District zoning (P2-121, Fable): replace the noisy 100 m OSM rule grid with a smooth district map with a building set per zone and blend belts, new Lutyens and princely archetypes, princely houses as named buildings, a dashboard heat map and a zone-fit check. Chosen over a fixed 1 or 2 km grid because real districts follow roads and land use, not squares; this is how open-world games zone a city.
+
+## 2026-11-15: Fable limit raised to 60 (owner: "don't think about the Fable budget, I have 2 weekly resets; use some more, not for everything, but whatever is necessary")
+- Fable still only for core systems, audits, 3rd attempts and hard bugs; the limit is no longer the reason to avoid it there.
+- Audit results (reel engine P2-120, whole system P2-122) are delivered as a private page plus a dashboard notice with the link, so the owner finds them after the terminal scrolls; direction-level items wait for his picks, clear defects go into the queue as rules plus tasks.

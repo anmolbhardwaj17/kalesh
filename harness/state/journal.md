@@ -1044,3 +1044,18 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 21:02 mentor message mmwhztusm handled: Whole-system Fable audit started; Fable limit raised to 60; results come as a private page linked from a dashboard notice.
 - 2026-11-15 21:02 mentor message mmwhzu9g7 handled: Checked: 2 real shells, both needed (the reel builder's final quick check and a waiter); the rest are idle slots. Nothing to stop.
 - 2026-11-15 21:04 [P2-119] done: Motion engine on Remotion reads edit.json timelines (layers, keyframes, beat markers, cuts): live game plates, clean-matte cutouts (no outlines), the owner's locked text system (Geist titles top right, subtitle box, small KALESH), simple bright and dark collage presets, old-build before plates on the same camera path, landscape and vertical; crash fix in prims.gd (mutex on the shared mesh cache, unproven). India Gate sample self-scored 6/10 (place only, five camera moves on the beat); orchestrator read the contact sheet: relevant and clean, still soft in pacing and light. Self-check: typecheck, vitest 1278, Godot 209, quick 17/17.
+- 2026-11-15 20:32 [P2-116] edited: desc+, accept+
+- 2026-11-15 20:32 order set: P2-116, P2-110, P2-102, P2-101, P2-084
+- 2026-11-15 20:32 order set: P2-084, P2-113, P2-114, P2-108, P2-079, P2-116, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101
+- 2026-11-15 20:33 [P2-102] edited: desc+
+- 2026-11-15 20:33 [P2-116] edited: desc+
+- 2026-11-15 20:44 [P2-102] edited: desc+
+- 2026-11-15 20:50 [P2-120] deps now: -
+- 2026-11-15 20:50 [P2-120] model: fable
+- 2026-11-15 20:50 [P2-120] start (attempt 1): Brutal audit of the reel system (director, cinematography, editing, styling)
+- 2026-11-15 20:51 [P2-120] deps now: P2-119
+- 2026-11-15 20:55 [P2-084] edited: desc+
+- 2026-11-15 20:55 [P2-087] edited: desc+
+- 2026-11-15 20:58 [P2-121] added: District zoning map: which buildings belong where, with transitions (the style heat map)
+- 2026-11-15 20:58 order set: P2-084, P2-121, P2-113, P2-114, P2-108, P2-079, P2-116, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101
+- 2026-11-15 21:01 [P2-122] added: Unbiased audit of the whole Kalesh build system (pipelines, rules, direction, quality bar)
