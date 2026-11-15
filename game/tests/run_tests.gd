@@ -24,6 +24,7 @@ const SUITES := [
 	"res://tests/test_landmarks.gd",
 	"res://tests/test_landmark_kit.gd",
 	"res://tests/test_infra_kit.gd",
+	"res://tests/test_plots.gd",
 	"res://tests/test_asset_images.gd",
 	"res://tests/test_area_kits.gd",
 	"res://tests/test_kit_surfaces.gd",

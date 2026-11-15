@@ -32,6 +32,9 @@ var landmark_limits := {}
 var infra := {}
 ## Far skyline pieces of infra.json (the Signature Bridge): never reachable.
 var infra_skyline: Array = []
+## The plot edges of the folder (plots.json, P2-038; empty when the folder has none): the cover image's frame and
+## the tiles that have a plots/<id>.json (game/world/systems/plot_dress.gd).
+var plots := {}
 
 
 ## The tile folder of a --tiles value ("" for an unknown name).
@@ -65,6 +68,15 @@ static func open(dir: String) -> RefCounted:
 		if typeof(parsed_infra) == TYPE_DICTIONARY and typeof((parsed_infra as Dictionary).get("tiles")) == TYPE_DICTIONARY:
 			out.infra = parsed_infra.tiles
 			out.infra_skyline = parsed_infra.get("skyline", [])
+	var pf := dir + "plots.json"
+	if FileAccess.file_exists(pf):
+		var parsed_plots: Variant = JSON.parse_string(FileAccess.get_file_as_string(pf))
+		if typeof(parsed_plots) == TYPE_DICTIONARY and typeof((parsed_plots as Dictionary).get("tiles")) == TYPE_DICTIONARY:
+			# plots made for another bake would stand off the new ground: left out until `npm run plots` runs again
+			if str(parsed_plots.get("bakeHash", "")) == out.bake_hash:
+				out.plots = parsed_plots
+			else:
+				push_warning("tiles: %s was made for bake %s, the tiles are %s: no plot edges until `npm run plots`" % [pf, parsed_plots.get("bakeHash", ""), out.bake_hash])
 	return out
 
 
