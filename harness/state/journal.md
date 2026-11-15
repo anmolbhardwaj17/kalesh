@@ -1017,3 +1017,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 20:50 [P2-120] deps now: -
 - 2026-11-15 20:50 [P2-120] model: fable
 - 2026-11-15 20:50 [P2-120] start (attempt 1): Brutal audit of the reel system (director, cinematography, editing, styling)
+- 2026-11-15 20:51 [P2-120] deps now: P2-119

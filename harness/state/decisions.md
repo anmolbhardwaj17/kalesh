@@ -812,3 +812,4 @@ By: builder, P2-104.
 
 ## 2026-11-15: The reel system audit runs now, on Fable (owner)
 - Owner: "I'm waiting for the first audit ... it should run on Fable and figure out exactly what I want and what the system should do ... what we have right now is broken for sure." P2-120 starts now (not after P2-119) so its findings steer the rebuild; Fable on the owner's word.
+- Correction (owner, minutes later): "I want it to run only once the reel engine is complete ... not in between ... it should be proper production-based." The early audit was stopped before it wrote anything; P2-120 waits for P2-119 again and runs once on the finished engine, on Fable.
