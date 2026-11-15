@@ -1022,3 +1022,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 20:55 [P2-087] edited: desc+
 - 2026-11-15 20:58 [P2-121] added: District zoning map: which buildings belong where, with transitions (the style heat map)
 - 2026-11-15 20:58 order set: P2-084, P2-121, P2-113, P2-114, P2-108, P2-079, P2-116, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101
+- 2026-11-15 21:01 [P2-122] added: Unbiased audit of the whole Kalesh build system (pipelines, rules, direction, quality bar)
