@@ -856,3 +856,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 14:59 [P2-104] added: Last building cost cut, lime-green weed patches, hot tube lights
 - 2026-11-15 14:59 [P2-103] done: Partial merge. Kit shader split into modules, close surfaces and shells; roughness per vertex; only surfaces write NORMAL (SSAO depth prepass ran the old shader's work twice). city_buildings_busiest 2.6 to 2.07 / 2.23 ms (budget kept at 2 ms). White blob fixed (unset texture), tube glow at shop edges, dim rooms and reflections in unlit windows. Verifier: about 7.7, not worse at 2 and 15 m, no line under 6; typecheck, test, quick ok. Gaps in P2-104.
 - 2026-11-15 15:51 [P2-105] added: Golden hour grade too strong: whole frame orange
+- 2026-11-15 16:05 [P2-106] added: Far landmark levels blend into the haze, not dark spots
+- 2026-11-15 16:06 [P2-102] moved P2 -> P2, priority 1
+- 2026-11-15 16:06 [P2-101] moved P2 -> P2, priority 1
+- 2026-11-15 16:06 order set: P2-104, P2-105, P2-106, P2-102, P2-101
