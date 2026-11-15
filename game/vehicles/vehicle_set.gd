@@ -30,10 +30,12 @@ static func pick(table: String, mode: String, kit: String, rng: RandomNumberGene
 	var modes: Dictionary = (d.get(table, {}) as Dictionary).get(mode, {})
 	var mix: Dictionary = modes.get(kit, modes.get("default", {}))
 	var ids: Array = []
+	# a mix may name its own paint list ("_paints": the white of Delhi's taxis), over each model's
+	var mix_paints := str(mix.get("_paints", ""))
 	var weights: Array = []
 	var total := 0.0
 	for id: String in mix:
-		if VehicleModels.model(id).is_empty():
+		if id.begins_with("_") or VehicleModels.model(id).is_empty():
 			continue
 		ids.append(id)
 		weights.append(float(mix[id]))
@@ -48,7 +50,7 @@ static func pick(table: String, mode: String, kit: String, rng: RandomNumberGene
 			chosen = ids[i]
 			break
 	var info: Dictionary = (d.models as Dictionary).get(chosen, {})
-	var paints: Array = (d.get("paints", {}) as Dictionary).get(str(info.get("paints", "own")), [])
+	var paints: Array = (d.get("paints", {}) as Dictionary).get(mix_paints if mix_paints != "" else str(info.get("paints", "own")), [])
 	var paint := Color(str(paints[rng.randi_range(0, paints.size() - 1)])) if paints.size() > 0 else Color(0, 0, 0, 0)
 	var wr: Array = info.get("wear", [0.0, 0.0])
 	# wear in a few steps, so the material cache stays small
@@ -75,3 +77,16 @@ static func parked(kind: String, variant: int, kit := "") -> ArrayMesh:
 	r.seed = hash([kind, variant, "parked"])
 	var pk := pick("parked", kind, kit, r)
 	return mesh(pk, "parked") if not pk.is_empty() else null
+
+
+## A parked pick for a parked kind at one spot (P2-096): model, paint and wear drawn from `seed` (the spot), so each
+## parked vehicle varies on its own. {} when no model of the kind is delivered (keep the stand-in).
+static func parked_pick(kind: String, seed: int, kit := "") -> Dictionary:
+	var r := RandomNumberGenerator.new()
+	r.seed = seed
+	return pick("parked", kind, kit, r)
+
+
+## True when the parked table has a mix for the kind (P2-096: taxis, vans and the rest that may draw from models).
+static func has_parked(kind: String) -> bool:
+	return ((data().get("parked", {}) as Dictionary).get(kind, {}) as Dictionary).size() > 0

@@ -6,6 +6,13 @@
 ## motorbikes (one merged mesh: each vehicle is a prebuilt part moved into place by one native call, no per-vertex
 ## script work); the car park lines (paint.gdshader). Built on a worker thread, attached in one step. The ground under
 ## them is drawn by ground_cover.gdshader on the tiles' own ground (`ground_materials`, set up by world_stream.gd).
+## Parked models (P2-096): a parked kind the vehicle set has delivered models for (hatch, sedan, suv, van, auto,
+## scooter, moto; game/data/vehicles/vehicle_set.json `parked`) is drawn from those models instead, picked per spot
+## (model, paint, wear), as MultiMeshes per tile and model in three distance bands chosen per vehicle as the camera
+## moves (`tick`): close (under CLOSE_BAND_M) the full traffic mesh (LOD0, so a car beside the player has no
+## simplification gaps), near (to NEAR_BAND_M) the parked mesh (LOD1 base, about 3k triangles), mid (to MID_BAND_M)
+## LOD2 (about 900) and far (to VEHICLE_M) the far proxy (about 200), each band one or two draws. Taxis, e-rickshaws
+## and scrap cars keep the stand-in parts (no model yet).
 ## Budget: inside the city's GPU line (perf_budgets.json world.gpuMs); walls and vehicles to FAR_M, paint and the small
 ## props to NEAR_M (visibility ranges), vehicles and walls cast shadows, paint does not.
 extends RefCounted
@@ -13,6 +20,28 @@ extends RefCounted
 const PlotKit := preload("res://world/plots/plot_kit.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const Geo := preload("res://scenes/standin/geo.gd")
+const VehicleSet := preload("res://vehicles/vehicle_set.gd")
+const VehicleModels := preload("res://vehicles/vehicle_models.gd")
+const Buildings := preload("res://world/systems/buildings.gd")
+const Traffic := preload("res://ai/traffic.gd")
+## Parked model bands (P2-096): the parked mesh to NEAR_BAND_M, LOD2 to MID_BAND_M, the far proxy beyond; HYST_M of
+## hysteresis; bands are chosen again when the camera has moved REBAND_M (one tile a frame).
+const CLOSE_BAND_M := 12.0
+const NEAR_BAND_M := 35.0
+const MID_BAND_M := 90.0
+const HYST_M := 3.0
+const REBAND_M := 3.0
+## MultiMesh rows: a 3 x 4 transform and the custom data (paint rgb, +-(1 + wear)).
+const ROW := 16
+## Parked models at their real size (P2-096 fix round): a spot tries FIT_TRIES picks and takes the first whose
+## footprint (width times MIRROR_W, length) clears the vehicles already there by FIT_GAP_M (an inset: bodies may touch
+## within 5 cm); the stand-in kinds keep their own size (STANDIN_DIMS, width and length) and are put down first come.
+const FIT_TRIES := 4
+const FIT_GAP_M := 0.05
+const FIT_CELL_M := 8.0
+const MIRROR_W := 0.9
+const STANDIN_DIMS := {"hatch": [1.74, 4.2], "sedan": [1.74, 4.6], "suv": [1.74, 4.2], "taxi": [1.74, 4.6],
+	"van": [1.5, 3.75], "auto": [1.3, 2.6], "erick": [1.0, 2.7], "scooter": [0.45, 1.5], "moto": [0.55, 2.0], "scrap": [1.74, 4.2]}
 const PAINT_SHADER := preload("res://world/plots/paint.gdshader")
 const FENCE_SHADER := preload("res://world/plots/fence.gdshader")
 const GROUND_SHADER := preload("res://world/plots/ground_cover.gdshader")
@@ -39,11 +68,22 @@ var folder := ""
 var materials := {}
 ## Parked vehicle parts: kind -> [variant -> {material key -> [verts, normals, colours]}] (non-indexed triangles).
 var protos := {}
+## Parked kinds come from delivered vehicle models (P2-096); false under --vehicle-models=off (the stand-in A/B).
+var models_on := true
 var live := 0
 var triangles := 0
 var vehicles := 0
 var walls := 0
 var nodes := 0
+## Parked vehicles drawn from delivered models (live tiles) and the parts with model groups ({tile key: part}).
+var model_vehicles := 0
+## Parked spots left empty because no model fitted at its real size (live tiles).
+var parked_skipped := 0
+var _banded := {}
+var _band_queue: Array = []
+var _band_from := Vector3(INF, INF, INF)
+var _band_count := [0, 0, 0, 0]
+var _band_passes := 0
 
 
 func _init(parent: Node3D, dir: String, data: Dictionary, ground := {}) -> void:
@@ -65,6 +105,7 @@ func _init(parent: Node3D, dir: String, data: Dictionary, ground := {}) -> void:
 	paint.set_shader_parameter("noise_tex", noise)
 	materials["paint_lines"] = paint
 	PlotKit.warm()
+	models_on = not ("--vehicle-models=off" in OS.get_cmdline_user_args())
 	for kind: String in PlotKit.VEHICLES:
 		var list := []
 		for v in int(PlotKit.VEHICLES[kind]):
@@ -136,7 +177,7 @@ static func _flat(s: Geo.Sink) -> Dictionary:
 
 func prepare(tile: Dictionary) -> Variant:
 	var tid := "%d_%d" % [tile.key.x, tile.key.y]
-	var part := {"meshes": [], "triangles": 0, "vehicles": 0, "walls": 0, "nodes": []}
+	var part := {"meshes": [], "triangles": 0, "vehicles": 0, "walls": 0, "nodes": [], "models": 0, "groups": {}, "skipped": 0}
 	if not tiles.has(tid):
 		return part
 	var path := folder + "plots/%s.json" % tid
@@ -150,6 +191,10 @@ func prepare(tile: Dictionary) -> Variant:
 	var q_far := {}
 	var q_near := {}
 	var veh := {}
+	var groups: Dictionary = part.groups
+	# parked footprints put down so far in this tile (grid cells of FIT_CELL_M -> [footprint])
+	var occupied := {}
+	var kit := Buildings.kit_of_tile(tile.key)
 	for w: Array in rec.get("w", []):
 		var flat: Array = w[1]
 		var pts := PackedVector3Array()
@@ -166,6 +211,27 @@ func prepare(tile: Dictionary) -> Variant:
 		var xf := Transform3D(Basis(Vector3.UP, float(p[4])), Vector3(float(p[1]), float(p[2]), float(p[3])))
 		var v := float(p[5])
 		if protos.has(k):
+			if models_on and VehicleSet.has_parked(k):
+				# a delivered model at its own size (never scaled to the slot): the first of a few picks for this spot
+				# whose real footprint is clear of the vehicles already put down; none fits: the slot stays empty
+				var seed := hash([k, roundi(xf.origin.x * 10.0), roundi(xf.origin.z * 10.0), tid])
+				var fitted := false
+				for attempt in FIT_TRIES:
+					var pk := VehicleSet.parked_pick(k, seed + attempt * 7919, kit)
+					if pk.is_empty():
+						break
+					var fp := _footprint(xf, ((pk.model as Dictionary).get("meta", {}) as Dictionary).get("dims", []), k)
+					if _clear(occupied, fp):
+						_occupy(occupied, fp)
+						_add_parked(groups, pk, xf)
+						part.vehicles += 1
+						part.models += 1
+						fitted = true
+						break
+				if not fitted:
+					part.skipped += 1
+				continue
+			_occupy(occupied, _footprint(xf, [], k))
 			var list: Array = protos[k]
 			_merge(veh, list[clampi(int(v * list.size()), 0, list.size() - 1)], xf)
 			part.vehicles += 1
@@ -223,6 +289,62 @@ static func _merge(out: Dictionary, proto: Dictionary, xf: Transform3D) -> void:
 		o[2] = c
 
 
+## The footprint of a parked vehicle at xf: its real size (meta.dims [w, h, l]; the width without the mirrors, which
+## pass over a neighbour's), or the stand-in's size by kind.
+static func _footprint(xf: Transform3D, dims: Array, kind: String) -> Dictionary:
+	var f := -xf.basis.z
+	f.y = 0.0
+	f = f.normalized() if f.length_squared() > 1e-6 else Vector3.FORWARD
+	var wl: Array = [float(dims[0]) * MIRROR_W, float(dims[2])] if dims.size() >= 3 else STANDIN_DIMS.get(kind, [1.74, 4.2])
+	return {"p": xf.origin, "f": f, "l": Vector3(f.z, 0.0, -f.x), "hw": float(wl[0]) * 0.5, "hl": float(wl[1]) * 0.5}
+
+
+static func _cell(p: Vector3) -> Vector2i:
+	return Vector2i(floori(p.x / FIT_CELL_M), floori(p.z / FIT_CELL_M))
+
+
+## True when the footprint overlaps no footprint already put down (a FIT_GAP_M allowance: bodies may nearly touch).
+static func _clear(occupied: Dictionary, fp: Dictionary) -> bool:
+	var c := _cell(fp.p)
+	for dx in [-1, 0, 1]:
+		for dz in [-1, 0, 1]:
+			for o: Dictionary in occupied.get(c + Vector2i(dx, dz), []):
+				if absf((o.p as Vector3).y - (fp.p as Vector3).y) < 2.0 and Traffic._box_overlap(fp, o, FIT_GAP_M) > 0.0:
+					return false
+	return true
+
+
+static func _occupy(occupied: Dictionary, fp: Dictionary) -> void:
+	var c := _cell(fp.p)
+	if not occupied.has(c):
+		occupied[c] = []
+	(occupied[c] as Array).append(fp)
+
+
+## One parked model vehicle into its model's group: the MultiMesh row (tile-local transform, custom paint and wear).
+static func _add_parked(groups: Dictionary, pk: Dictionary, xf: Transform3D) -> void:
+	var id: String = pk.id
+	if not groups.has(id):
+		groups[id] = {"model": pk.model, "rows": PackedFloat32Array(), "pos": PackedVector3Array()}
+	var g: Dictionary = groups[id]
+	var rows: PackedFloat32Array = g.rows
+	g.rows = PackedFloat32Array()
+	var b := xf.basis
+	var o := xf.origin
+	# the shader reads custom data as it is: linear (a source_color uniform is converted, INSTANCE_CUSTOM is not)
+	var paint: Color = (pk.paint as Color).srgb_to_linear()
+	paint.a = (pk.paint as Color).a
+	var w := 1.0 + float(pk.wear)
+	rows.append_array([b.x.x, b.y.x, b.z.x, o.x, b.x.y, b.y.y, b.z.y, o.y, b.x.z, b.y.z, b.z.z, o.z,
+		paint.r, paint.g, paint.b, w if paint.a > 0.0 else -w])
+	g.rows = rows
+	# packed arrays are values: take it out, append, put it back
+	var pos: PackedVector3Array = g.pos
+	g.pos = PackedVector3Array()
+	pos.append(o)
+	g.pos = pos
+
+
 func _veh_mesh(veh: Dictionary) -> ArrayMesh:
 	if veh.is_empty():
 		return null
@@ -275,6 +397,9 @@ static func _tris(s: Geo.Sink, q: Dictionary) -> int:
 ## One mesh node a step (walls and props, the small props, the vehicles, the paint), so a dense tile spreads its
 ## nodes over a few frames instead of adding them all in one (verifier 2026-11-15: hitches on the CP radial path).
 func attach(tile: Dictionary, part: Variant) -> bool:
+	if not (part.groups as Dictionary).is_empty() and not part.has("mm"):
+		_attach_parked(tile, part)
+		return false
 	var at := int(part.get("next", 0))
 	if at < part.meshes.size():
 		var m: Dictionary = part.meshes[at]
@@ -298,6 +423,8 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 	live += 1
 	triangles += int(part.triangles)
 	vehicles += int(part.vehicles)
+	model_vehicles += int(part.models)
+	parked_skipped += int(part.get("skipped", 0))
 	walls += int(part.walls)
 	nodes += part.nodes.size()
 	part["on"] = true
@@ -310,6 +437,8 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 		live -= 1
 		triangles -= int(part.triangles)
 		vehicles -= int(part.vehicles)
+		model_vehicles -= int(part.models)
+		parked_skipped -= int(part.get("skipped", 0))
 		walls -= int(part.walls)
 		nodes -= part.nodes.size()
 	for n: Node in part.nodes:
@@ -320,8 +449,121 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 				n.queue_free()
 	part.nodes.clear()
 	part.meshes = []
+	_banded.erase(_tile.key)
+	part.erase("mm")
 	return true
 
 
 func info() -> Dictionary:
-	return {"tiles": live, "triangles": triangles, "vehicles": vehicles, "walls": walls, "nodes": nodes}
+	return {"tiles": live, "triangles": triangles, "vehicles": vehicles, "walls": walls, "nodes": nodes,
+		"modelVehicles": model_vehicles, "parkedSkipped": parked_skipped, "bands": {"close": _band_count[0], "near": _band_count[1], "mid": _band_count[2], "far": _band_count[3],
+		"tiles": _banded.size(), "queue": _band_queue.size(), "passes": _band_passes}}
+
+
+## The parked model MultiMeshes of a tile (P2-096): per model three nodes (near, mid, far bands), every vehicle in the
+## far band until the next tick() bands it.
+func _attach_parked(tile: Dictionary, part: Dictionary) -> void:
+	var mm := {}
+	for id: String in part.groups:
+		var g: Dictionary = part.groups[id]
+		var meshes := VehicleModels.parked_bands(g.model)
+		var n := (g.pos as PackedVector3Array).size()
+		var nodes3 := []
+		for band in 4:
+			var m := MultiMesh.new()
+			m.transform_format = MultiMesh.TRANSFORM_3D
+			m.use_custom_data = true
+			m.mesh = meshes[["close", "near", "mid", "far"][band]]
+			m.instance_count = n
+			m.visible_instance_count = 0
+			var mi := MultiMeshInstance3D.new()
+			mi.name = "Plots_parked_%s_%d_%d_%d" % [id.trim_prefix("model_veh_"), band, tile.key.x, tile.key.y]
+			mi.multimesh = m
+			mi.position = tile.origin
+			mi.set_meta("wear", 0.25)
+			mi.visibility_range_end = VEHICLE_M
+			mi.visibility_range_end_margin = VEHICLE_M * 0.1
+			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+			root.add_child(mi)
+			part.nodes.append(mi)
+			nodes3.append(m)
+		g["mm"] = nodes3
+		var bands := PackedByteArray()
+		bands.resize(n)
+		bands.fill(255)
+		g["band"] = bands
+		g["origin"] = tile.origin
+	part["mm"] = true
+	_banded[tile.key] = part
+	_band_queue.append(tile.key)
+
+
+## Bands the parked model vehicles by camera distance (P2-096): when the camera has moved REBAND_M, every live tile
+## with parked models is queued and one is banded a frame (only groups whose membership changed are rewritten).
+func tick() -> void:
+	if _banded.is_empty():
+		return
+	var cam := root.get_viewport().get_camera_3d() if root.is_inside_tree() else null
+	if cam == null:
+		return
+	var at := cam.global_position
+	if _band_queue.is_empty() and at.distance_to(_band_from) > REBAND_M:
+		_band_from = at
+		_band_queue = _banded.keys()
+	if _band_queue.is_empty():
+		return
+	var key: Variant = _band_queue.pop_back()
+	_band_passes += 1
+	var part: Variant = _banded.get(key)
+	if part == null:
+		return
+	_band_count = [0, 0, 0, 0]
+	for id: String in part.groups:
+		_band_group(part.groups[id], at)
+	for k: Variant in _banded:
+		for id: String in _banded[k].groups:
+			var c: Array = _banded[k].groups[id].get("counts", [0, 0, 0, 0])
+			for b in 4:
+				_band_count[b] += int(c[b])
+
+
+func _band_group(g: Dictionary, cam: Vector3) -> void:
+	if not g.has("mm"):
+		return
+	var pos: PackedVector3Array = g.pos
+	var bands: PackedByteArray = g.band
+	var origin: Vector3 = g.origin
+	var changed := false
+	for i in pos.size():
+		var d := (origin + pos[i]).distance_to(cam)
+		var cur := bands[i]
+		var want := 0 if d < CLOSE_BAND_M else (1 if d < NEAR_BAND_M else (2 if d < MID_BAND_M else 3))
+		if cur != 255 and want != cur:
+			# hysteresis: keep the current band within HYST_M of its edge (one band apart)
+			var edge: float = [CLOSE_BAND_M, NEAR_BAND_M, MID_BAND_M][mini(want, cur)]
+			if absi(want - cur) == 1 and absf(d - edge) < HYST_M:
+				want = cur
+		if want != cur:
+			bands[i] = want
+			changed = true
+	if not changed:
+		return
+	g.band = bands
+	var rows: PackedFloat32Array = g.rows
+	var counts := [0, 0, 0, 0]
+	for b in 4:
+		var buf := PackedFloat32Array()
+		for i in pos.size():
+			if bands[i] == b:
+				buf.append_array(rows.slice(i * ROW, i * ROW + ROW))
+		var n := buf.size() / ROW
+		counts[b] = n
+		var m: MultiMesh = g.mm[b]
+		m.visible_instance_count = 0
+		if n > 0:
+			var full := buf
+			if n < m.instance_count:
+				full.resize(m.instance_count * ROW)
+			m.buffer = full
+		m.visible_instance_count = n
+	g["counts"] = counts

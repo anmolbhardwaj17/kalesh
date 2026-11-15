@@ -250,6 +250,9 @@ func _process(_delta: float) -> void:
 		infra.tick()
 	if buildings != null:
 		buildings.tick()
+	# parked model vehicles change distance bands as the camera moves (P2-096)
+	if plots != null:
+		plots.tick()
 	if not booted:
 		return
 	var p := get_tree().get_first_node_in_group("player") as Node3D
