@@ -865,3 +865,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 16:07 [P2-093] moved P2 -> P2, priority 2
 - 2026-11-15 16:30 [P2-107] added: Reel pipeline: cinematic camera rig and reel renderer
 - 2026-11-15 16:30 order set: P2-104, P2-105, P2-107, P2-021, P2-106, P2-102, P2-101
+- 2026-11-15 16:46 [P2-107] start (attempt 1): Reel pipeline: cinematic camera rig and reel renderer
