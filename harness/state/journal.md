@@ -996,3 +996,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 19:31 [P2-119] edited: desc+, accept+
 - 2026-11-15 19:33 [P2-120] added: Brutal audit of the reel system (director, cinematography, editing, styling)
 - 2026-11-15 19:33 [P2-120] deps now: P2-119
+- 2026-11-15 19:38 mentor message mmwhwsec8 handled: Agreed, the bright retro style is out. Made a character reference sheet and a full ChatGPT prompt for a dark crime-thriller ensemble poster (Downloads), plus cut-out pieces for the reels; the old retro cards are on hold.
+- 2026-11-15 19:40 mentor message mmwhww2c8 handled: Checked: one real Kalesh shell (the validator's test dashboard and its tests); the rest are idle agent slots or another project.
+- 2026-11-15 19:40 mentor message mmwhwwhxw handled: Dividers builder (before and after sheets done, finishing), validator builder (38 prop comparison sheets so far, Props page), director finished the test reel.
+- 2026-11-15 19:43 mentor message mmwhx0u3x handled: Editor agent added now; the motion design rebuild (P2-119) starts when the next builder slot frees, about 3 hours of work; then director plus editor redo the reel; then the audit.
