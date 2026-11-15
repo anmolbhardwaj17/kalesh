@@ -326,6 +326,13 @@ void fragment() {
 	int s_cell = -1;
 	vec2 s_dkx = dFdx(k_uv);
 	vec2 s_dky = dFdy(k_uv);
+	// a closed shutter on a far shell (P2-095): its place on the owner's ribbed shutter image (x < 0: none), the image
+	// UV's screen gradients, its bay draw and paint
+	vec2 sh_uv = vec2(-1.0);
+	vec2 sh_dx = vec2(0.0);
+	vec2 sh_dy = vec2(0.0);
+	float sh_h = 0.0;
+	vec3 sh_acc = vec3(0.5);
 	if (kit_shell) {
 		// far shells: windows and shop openings drawn from the facade UV where no module stands (bays across, floors up)
 		bool up = abs(wnrm.y) > 0.7;
@@ -334,6 +341,8 @@ void fragment() {
 		float alongw = dot(wpos, tng);
 		float bay_m = clamp(length(vec2(dFdx(alongw), dFdy(alongw))) / max(length(vec2(s_dkx.x, s_dky.x)), 1e-6), 1.6, 14.0);
 		float flr_m = clamp(length(vec2(dFdx(wpos.y), dFdy(wpos.y))) / max(length(vec2(s_dkx.y, s_dky.y)), 1e-6), 2.4, 6.0);
+		// (the facade UV may run against the wall's tangent: then a picture on it runs the other way)
+		bool u_back = dFdx(alongw) * s_dkx.x + dFdy(alongw) * s_dky.x < 0.0;
 		if (up) {
 			code = 3;
 			srgb = mix(tint, vec3(0.6, 0.58, 0.55), 0.6);
@@ -355,7 +364,7 @@ void fragment() {
 					vec3 rsz = vec3(bay_m, flr_m, 3.5);
 					vec2 fq = vec2(0.32 * bay_m + (fu - 0.32) / 0.36 * wsz, (1.0 - fv) * flr_m);
 					// (the facade UV may run against the wall's tangent: then the room's x runs the other way)
-					if (dFdx(alongw) * s_dkx.x + dFdy(alongw) * s_dky.x < 0.0) {
+					if (u_back) {
 						fq.x = bay_m - fq.x;
 					}
 					vec3 vd = normalize(wpos - CAMERA_POSITION_WORLD);
@@ -390,6 +399,14 @@ void fragment() {
 				vec3 sacc = sp == 0 ? vec3(0.34, 0.43, 0.52) : (sp == 1 ? vec3(0.37, 0.45, 0.37) : (sp == 2 ? vec3(0.46, 0.37, 0.3) : vec3(0.58, 0.55, 0.45)));
 				srgb = hs0 < 0.45 ? vec3(0.5, 0.51, 0.5) : sacc;
 				mode = 0;
+				// (P2-095) the owner's ribbed shutter image over the whole shutter (its housing band at the top, the
+				// bottom rail and lock at the foot), in the bay's paint, so a far street matches the close shutters
+				float su0 = (fu - 0.12) / 0.76;
+				sh_uv = vec2(u_back ? 1.0 - su0 : su0, 0.97 * (1.0 - (fv - 0.04) / 0.74) + 0.015);
+				sh_dx = vec2(s_dkx.x / 0.76, s_dkx.y * 1.31);
+				sh_dy = vec2(s_dky.x / 0.76, s_dky.y * 1.31);
+				sh_h = hs0;
+				sh_acc = hs0 < 0.45 ? vec3(0.5, 0.51, 0.5) : sacc;
 			} else {
 				srgb = tint;
 			}
@@ -519,6 +536,11 @@ void fragment() {
 	// planar coordinates in metres: walls use (along the wall, height), floors and roofs use (x, z); v runs down
 	vec2 uv = vertical ? (an.x > an.z ? wpos.zy : wpos.xy) : wpos.xz;
 	vec2 tuv = vertical ? vec2(uv.x, -uv.y) : uv;
+#ifdef KIT
+	// (its screen gradients, taken outside any branch, for images sampled with jumps in their UV)
+	vec2 tuv_dx = dFdx(tuv);
+	vec2 tuv_dy = dFdy(tuv);
+#endif
 	float rough = roughness_base;
 	vec3 col = base;
 	float mask = 0.0;
@@ -568,29 +590,58 @@ void fragment() {
 				float frontd = smoothstep(0.6, 1.4, k_uv.y);
 				col *= 1.0 - 0.18 * frontd * (0.6 + 0.4 * vnoise(k_uv * 6.0));
 			}
-			if (kit_surf_on > 0.5 && vertical && !kit_shell && (L == 0 || L == 1 || L == 3) && mode == 1) {
-				// close range wall (P2-082): the owner's wall image of the kit (brick on brick walls) as detail over the
-				// wall colour at a fixed texel density (plaster 2 m, brick 1 m a tile), two scales blended by a slow noise
-				// against tiling; its light and a little of its colour (old paint layers, patches) as a ratio to its mean,
-				// so the bay's wall colour stays; faded out by 30 m where the kit layer carries the wall
+			if (kit_surf_on > 0.5 && L == 4 && sh_uv.x >= 0.0) {
+				// a far shell's closed shutter (P2-095): the owner's ribbed shutter image in the bay's paint, its ribs as relief
+				// (repainted: the bay's shutter colour, bare galvanised grey or one of the dull paints, over the image's light,
+				// ribs, dents and rust, with a quarter of the photo's own colour: the photo's cream paint on every shutter made
+				// a street of identical shutters)
+				vec3 st = textureGrad(kit_surf, vec3(sh_uv, 4.0), sh_dx, sh_dy).rgb;
+				float sm = luma(textureLod(kit_surf, vec3(0.5, 0.5, 4.0), 10.0).rgb);
+				col = mix(to_linear(sh_acc) * clamp(luma(st) / max(sm, 0.02), 0.2, 1.8), st, 0.25 + 0.2 * step(0.85, sh_h));
+				mask = 0.0;
+				hgt = luma(st) * 0.02;
+			}
+			if (kit_surf_on > 0.5 && vertical && (L == 0 || L == 1 || L == 3) && mode == 1) {
+				// the owner's wall image of the kit (brick on brick walls) on every plain wall, modules and far shells alike
+				// (P2-095: the shells were flat colour squares beside the new doors; one fidelity level per street):
+				// - plaster and render: close detail over the wall colour at 2 m a tile, its light and a little of its colour
+				//   (old paint layers, patches) as a ratio to its mean, two scales against tiling (the second mirrored, so the
+				//   rain runs stay vertical), faded out by 32 m; and at every distance the same image at 6.6 m a tile as
+				//   building scale paint layers, stains and patches (the wall colour of the bay stays)
+				// - brick: the image itself at its real scale (20 courses of 8.5 cm a tile, 1.66 m), every tile row shifted
+				//   along by its own draw and some mirrored: rows meet at a bed joint, so the shift reads as the bond's stagger,
+				//   never a seam or a grid (a rotated copy drew a stack bond grid, P2-082 check)
 				float wd = length(VERTEX);
-				if (wd < 32.0) {
-					int wl = L == 1 ? 12 : kit_wall_close;
-					if (wl >= 0) {
-						float ws = L == 1 ? 1.0 : 2.0;
-						vec2 wa = tuv / ws;
-						vec2 wb = vec2(-tuv.y, tuv.x) / (ws * 1.37) + vec2(0.31, 0.57);
-						float pick = smoothstep(0.35, 0.65, vnoise(tuv * 0.21 + 5.0));
-						vec3 ta = texture(kit_surf, vec3(wa, float(wl))).rgb;
-						vec3 tb = texture(kit_surf, vec3(wb, float(wl))).rgb;
-						vec3 mean = textureLod(kit_surf, vec3(0.5, 0.5, float(wl)), 10.0).rgb;
-						vec3 tw = mix(ta, tb, pick);
-						vec3 ratio = tw / max(mean, vec3(0.02));
-						ratio = clamp(mix(vec3(luma(ratio)), ratio, L == 1 ? 1.0 : 0.4), vec3(0.35), vec3(1.7));
-						float wk = (1.0 - smoothstep(18.0, 32.0, wd)) * (L == 1 ? 0.9 : 0.75);
-						vec3 wc = L == 1 ? tw : base * ratio;
-						col = mix(col, wc, wk);
-						mask *= 1.0 - wk * 0.6;
+				int wl = L == 1 ? 12 : kit_wall_close;
+				if (wl >= 0 && wd < 180.0) {
+					// a draw per building (its wall colour), so neighbours do not share one pattern
+					float bo = hash12(tint.rg * 71.0 + tint.b * 19.0 + 0.7);
+					vec3 mean = textureLod(kit_surf, vec3(0.5, 0.5, float(wl)), 10.0).rgb;
+					if (L == 1) {
+						vec2 bq = tuv / 1.66;
+						float rh = hash12(vec2(floor(bq.y), bo * 31.0) + 0.5);
+						vec2 ba = vec2((rh > 0.6 ? -bq.x : bq.x) + rh * 7.0 + bo * 3.0, bq.y);
+						vec3 tw = textureGrad(kit_surf, vec3(ba, 12.0), tuv_dx / 1.66, tuv_dy / 1.66).rgb;
+						// a little per building in tone (fired darker or paler), never the paint colour
+						tw *= mix(0.86, 1.1, bo) * mix(vec3(1.0), vec3(1.04, 0.97, 0.92), step(0.6, fract(bo * 7.3)));
+						col = mix(col, tw, 0.92);
+						mask *= 0.4;
+					} else {
+						vec3 rn = vec3(1.0);
+						float kn = (1.0 - smoothstep(18.0, 32.0, wd)) * 0.75;
+						if (wd < 32.0) {
+							vec2 wa = tuv / 2.0 + vec2(bo * 5.0, 0.0);
+							vec2 wb = vec2(-tuv.x, tuv.y) / 2.74 + vec2(0.31 + bo * 3.0, 0.57);
+							float pick = smoothstep(0.35, 0.65, vnoise(tuv * 0.21 + 5.0 + bo * 11.0));
+							vec3 tw = mix(texture(kit_surf, vec3(wa, float(wl))).rgb, texture(kit_surf, vec3(wb, float(wl))).rgb, pick);
+							rn = clamp(mix(vec3(luma(tw / max(mean, vec3(0.02)))), tw / max(mean, vec3(0.02)), 0.4), vec3(0.35), vec3(1.7));
+						}
+						vec3 tm = texture(kit_surf, vec3(tuv / 6.6 + vec2(bo * 3.7, bo * 1.3), float(wl))).rgb;
+						vec3 rm = tm / max(mean, vec3(0.02));
+						rm = clamp(mix(vec3(luma(rm)), rm, 0.5), vec3(0.45), vec3(1.6));
+						col = mix(col, base * rn, kn);
+						col *= mix(vec3(1.0), rm, 0.62 - 0.22 * kn);
+						mask *= 1.0 - kn * 0.6;
 					}
 				}
 			}
@@ -649,7 +700,16 @@ void fragment() {
 			int grp = int(COLOR.r * 255.0 + 0.5);
 			int slot = int(COLOR.g * 255.0 + 0.5);
 			int flags = int(COLOR.b * 255.0 + 0.5);
-			if ((flags & 8) != 0) {
+			if ((flags & 64) != 0) {
+				// a bulkhead lamp's frosted glass (P2-095, kit_pieces.gd bulkhead; UV 0..1 over each face): milky white by
+				// day, at night a warm glow brightest round the bulb in the middle and dimmer to the glass's edges, so it
+				// reads as a lit globe in its housing, not a flat white cube (OWNER_EYE: flat white fittings fail)
+				vec2 gq = k_uv * 2.0 - 1.0;
+				float core = exp(-dot(gq, gq) * 1.6);
+				col = to_linear(vec3(0.74, 0.72, 0.66)) * (0.85 + 0.15 * core);
+				emit = vec3(1.0, 0.78, 0.52) * (0.8 + 4.2 * core) * kit_night;
+				rough = 0.25;
+			} else if ((flags & 8) != 0) {
 				// the lamp head: a warm bulb under a dark shade, on at night only
 				col = vec3(0.05, 0.045, 0.04);
 				emit = vec3(1.0, 0.72, 0.42) * 7.0 * kit_night;
@@ -796,7 +856,10 @@ void fragment() {
 				// plus the softening: about one level near the front, two at the back
 				// (the footprint's area, not its long side: at a grazing look along the street the long side smeared
 				// the room into streaks; the short side stays sharp as with anisotropic filtering)
-				float lod = 0.5 * log2(max(abs(s_dkx.x * s_dky.y - s_dkx.y * s_dky.x) * 1048576.0, 1e-6)) + 0.6 + 0.9 * h.z;
+				// (P2-095: within a few metres the softening is mostly dropped: the doors, shutters and walls round a shop are
+				// sharp photographs there now, and a soft room beside them read as a blurry card, Janpath stall)
+				float soft = smoothstep(3.0, 12.0, length(VERTEX));
+				float lod = 0.5 * log2(max(abs(s_dkx.x * s_dky.y - s_dkx.y * s_dky.x) * 1048576.0, 1e-6)) + mix(0.0, 0.6, soft) + mix(0.45, 0.9, soft) * h.z;
 				vec3 day = nt < 0.999 ? room_tone(room_tex(room, iu, lod), h.z) : vec3(0.0);
 				vec3 ngt = nt > 0.001 ? room_tone(room_tex(room + ROOM_N, iu, lod), h.z * 0.6) : vec3(0.0);
 				// (the night images share one orange grade; Delhi shops burn white tubes: pulled part way to neutral)

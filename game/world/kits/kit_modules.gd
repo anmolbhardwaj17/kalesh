@@ -12,6 +12,7 @@ const Goods := preload("res://world/kits/kit_goods.gd")
 const U := preload("res://world/kits/kit_upper.gd")
 const Surf := preload("res://world/kits/kit_surfaces.gd")
 const SF := preload("res://world/kits/kit_shopfront.gd")
+const F := preload("res://world/kits/kit_fittings.gd")
 
 ## atlas cells (tools/kits/make_textures.mjs): lower half, 256 px each
 const A_POSTERS := Rect2(0.0, 0.5, 0.25, 0.25)
@@ -100,6 +101,8 @@ const PIECES := {
 	"cables": {"from": ["gf_shop", "gf_door", "gf_plain", "gf_gate"], "share": "cables", "column": false},
 	"stack": {"from": ["up_blank"], "share": "stack", "column": false},
 	"enamel": {"from": ["gf_door"], "share": "enamel", "column": false},
+	"grille_fold": {"from": ["gf_shop"], "share": "grille_fold", "column": false},
+	"grille_door": {"from": ["gf_door"], "share": "grille_door", "column": false},
 	"small": {"from": ["gf_door"], "share": "small", "column": false},
 	"notice": {"from": ["gf_door", "gf_plain"], "share": "notice", "column": false},
 	"wallsign": {"from": ["gf_plain"], "share": "wallsign", "column": false},
@@ -117,7 +120,13 @@ const PIECES := {
 	"vsign": {"from": ["gf_door"], "share": "vsign", "column": false},
 }
 ## Pieces a kit has beyond kits.json shares (kit id -> piece -> share).
-const EXTRA_SHARES := {"market": {"awning": 1.0}, "hotel": {"vsign": 0.6}}
+## The collapsible gates (P2-095) are on shops and house doors of the old city, GB Road and the markets (layout studies
+## and dated photos: shop fronts with the gate folded at the jambs, gali doors behind a half drawn gate).
+const EXTRA_SHARES := {
+	"market": {"awning": 1.0, "grille_fold": 0.45}, "hotel": {"vsign": 0.6, "grille_fold": 0.3},
+	"gali": {"grille_fold": 0.55, "grille_door": 0.3}, "bazaar": {"grille_fold": 0.5, "grille_door": 0.15},
+	"hardware": {"grille_fold": 0.6, "grille_door": 0.3},
+}
 ## Modules of a kit no bake placement uses yet (the Lutyens boundary wall and gate pier; DELHI_WORLD.md "Area kits").
 const UNPLACED := {"lutyens": ["wall", "gate_pier"]}
 
@@ -158,6 +167,8 @@ static func build(design: String, o: Dictionary, kit: String) -> ArrayMesh:
 		"stack": P._stack(m)
 		"enamel": P._enamel(m)
 		"small": P._small(m)
+		"grille_fold": F._grille_fold(m, {"w": 1.15 if RECIPES.get(kit, {}).get("gf_shop", ["", {}])[1].get("narrow", false) else 1.3})
+		"grille_door": F._grille_door(m)
 		"notice": P._notice(m)
 		"wallsign": P._wallsign(m)
 		"wallboards": P._wallboards(m, kit)
@@ -266,25 +277,35 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 	U._band(m, M.MODULE_H - 0.1, M.MODULE_H, 0.06)
 
 
+## The door opening of a door module with options `o`.
+static func door_rect(o: Dictionary) -> Rect2:
+	return Rect2(-0.75, 0.15, 1.5, 2.6) if o.get("portico", false) else Rect2(-0.6, 0.15, 1.2, 2.3)
+
+
+## The top of a door module's bulkhead lamp (the soffit of its opening), or -1 for a door with none (glass doors).
+static func door_lamp_y(o: Dictionary) -> float:
+	return -1.0 if o.get("glass", false) else door_rect(o).end.y + 0.02
+
+
 static func _door(m: M, o: Dictionary, kit := "") -> void:
-	var r := Rect2(-0.6, 0.15, 1.2, 2.3)
-	if o.get("portico", false):
-		r = Rect2(-0.75, 0.15, 1.5, 2.6)
+	var r := door_rect(o)
 	var dk: Array = Surf.door_of(kit)
 	m.ground = true
 	m.paint(M.RENDER, M.WALL, WHITE)
 	m.skin(0.0, M.MODULE_H, [r])
 	# (P2-082) every door sits in a reveal 0.24 m deep behind a frame, on a worn threshold step; the leaf is the
 	# owner's door image for the kit (a second kind on some bays), never a flat colour
+	# (P2-095: the reveal ends 2 cm behind the frame's front, inside its chamfer; deeper, its edge showed through the
+	# chamfer as a dashed light line down each post)
 	m.paint(M.RENDER, M.WALL, Color(0.88, 0.88, 0.88))
-	m.reveal(r, 0.24)
+	m.reveal(r, 0.18 if o.get("glass", false) else 0.21)
 	m.paint(M.SURF, M.OWN, Surf.paint(int(dk[0]), int(dk[1]) if float(dk[2]) > 0.0 else Surf.NONE, float(dk[2]), false, not o.get("glass", false)))
 	m.face = true
 	m.front(r.position.x, r.position.y, r.end.x, r.end.y, M.SKIN + 0.004, Rect2(0.035, 0.015, 0.93, 0.975))
 	m.face = false
 	if not o.get("glass", false):
 		# a bulkhead lamp over the door (fix round 3: a door was a black void at night)
-		P.bulkhead(m, r.end.y + 0.02)
+		F.bulkhead(m, door_lamp_y(o))
 	# the frame round the opening: a thick timber chaukhat in the old city (a lime head over a haveli door), timber elsewhere,
 	# aluminium on glass doors, a moulded render surround on the bungalows
 	var fw := 0.1
@@ -301,8 +322,10 @@ static func _door(m: M, o: Dictionary, kit := "") -> void:
 		m.paint(M.RENDER, M.WALL, Color(1.0, 1.0, 1.0))
 	else:
 		m.paint(M.WOOD, M.OWN, Color(0.75, 0.7, 0.62))
-	m.bevel_box(Vector3(r.position.x - fw, r.position.y, 0.0), Vector3(r.position.x, r.end.y, fz), 0.02)
-	m.bevel_box(Vector3(r.end.x, r.position.y, 0.0), Vector3(r.end.x + fw, r.end.y, fz), 0.02)
+	# (P2-095: the posts stand 5 mm into the opening; flush, their inner faces shared a plane with the reveal sides and
+	# the two fought for depth, a dark wedge that read as a skewed post)
+	m.bevel_box(Vector3(r.position.x - fw, r.position.y, 0.0), Vector3(r.position.x + 0.005, r.end.y, fz), 0.02)
+	m.bevel_box(Vector3(r.end.x - 0.005, r.position.y, 0.0), Vector3(r.end.x + fw, r.end.y, fz), 0.02)
 	m.bevel_box(Vector3(r.position.x - fw - 0.04, r.end.y, 0.0), Vector3(r.end.x + fw + 0.04, r.end.y + fw + 0.04, fz + 0.03), 0.025)
 	if o.get("arch", false):
 		# a pointed head over the haveli door, in lime against the wall colour
@@ -316,7 +339,8 @@ static func _door(m: M, o: Dictionary, kit := "") -> void:
 			_column(m, 0.95, 1.05, 0.0, r.end.y + 0.16, 0.12)
 	# the threshold step, worn by feet (the owner's step image, tiling at 0.9 m), and a lower kerb step in front of it
 	m.paint(M.SURF, M.OWN, Surf.paint(int(Surf.STEPS.get(kit, Surf.STEP_STONE)), Surf.NONE, 0.0, true))
-	m.bevel_box(Vector3(r.position.x - fw, 0.0, 0.0), Vector3(r.end.x + fw, 0.15, 0.44), 0.025, 0.9)
+	# (its top 5 mm over the reveal's sill, which it hides: the two in one plane fought for depth)
+	m.bevel_box(Vector3(r.position.x - fw, 0.0, 0.0), Vector3(r.end.x + fw, r.position.y + 0.005, 0.44), 0.025, 0.9)
 	m.ground = false
 	U._band(m, M.MODULE_H - 0.1, M.MODULE_H, 0.06)
 	if o.has("fence"):

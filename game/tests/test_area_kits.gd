@@ -102,9 +102,11 @@ func test_every_module_mesh_is_finite_and_inside_its_bay() -> void:
 		if seen.has(mesh):
 			continue
 		seen[mesh] = true
-		# one surface (one draw a cell); a lit sign piece adds its pavement pool as a second (P2-048, Library.POOLS)
-		var want := 2 if Library.POOLS.has(lib.design_of[id]) else 1
-		t.ok(mesh.get_surface_count() == want, "%s is %d surface(s) (one draw a cell, plus a lit sign's pool)" % [id, want])
+		# one surface (one draw a cell); a lit sign piece adds its pavement pool as a second (P2-048, Library.POOLS), a
+		# door with a bulkhead lamp its light (P2-095)
+		var lamp: bool = lib.design_of[id] == "door" and lib.light_meshes.has(mesh)
+		var want := 2 if Library.POOLS.has(lib.design_of[id]) or lamp else 1
+		t.ok(mesh.get_surface_count() == want, "%s is %d surface(s) (one draw a cell, plus a lit sign's pool or a door lamp's light)" % [id, want])
 		if mesh.get_surface_count() == 0:
 			continue
 		var a := mesh.surface_get_arrays(0)
@@ -128,6 +130,21 @@ func test_every_module_mesh_is_finite_and_inside_its_bay() -> void:
 
 func _tile(path: String) -> Dictionary:
 	return TileReader.read(path)
+
+
+func test_shells_show_their_kits_wall_and_surface_images() -> void:
+	# (P2-095) far shells take the kit's own close wall image and the surface images (walls and closed shutters), so a
+	# street reads at one fidelity level next to the doors
+	const Surf := preload("res://world/kits/kit_surfaces.gd")
+	var lib := _lib()
+	for kit: String in lib.shell_materials:
+		var sm: ShaderMaterial = lib.shell_materials[kit]
+		t.ok(int(sm.get_shader_parameter("kit_wall_close")) == int(Surf.WALLS.get(kit, -1)), "the %s shells use the kit's wall image" % kit)
+	lib.set_surfaces(lib.surfaces_on)
+	var want := 1.0 if lib.surfaces != null and lib.surfaces.texture != null and lib.surfaces_on else 0.0
+	for kit: String in lib.shell_materials:
+		var sm: ShaderMaterial = lib.shell_materials[kit]
+		t.ok(is_equal_approx(float(sm.get_shader_parameter("kit_surf_on")), want), "set_surfaces reaches the %s shells" % kit)
 
 
 func test_module_lods_drop_fine_detail_first() -> void:
