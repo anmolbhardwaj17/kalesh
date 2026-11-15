@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T18:51:17.204Z",
+  "updated": "2026-11-15T19:00:14.074Z",
   "phases": [
     {
       "id": "P0",
@@ -5677,7 +5677,17 @@
         "Perf on a quiet machine with load quoted: library materials cost 0.3 ms or less over the old kit materials in city_buildings_busiest; frame p95 at or under warn 10 ms",
         "Close shots at 1 to 3 m of a wall base, a kerb and a pillar show bevels, contact grime and edge wear (sheet read by the task verifier)"
       ],
-      "deps": [],
+      "deps": [
+        "P2-124",
+        "P2-125",
+        "P2-126",
+        "P2-129",
+        "P2-130",
+        "P2-131",
+        "P2-133",
+        "P2-134",
+        "P2-142"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
@@ -5702,7 +5712,17 @@
         "Every rule in benchmark_rules.json has a by field; rules no picture or script checks are listed as not enforced (count printed)",
         "Critic briefs contain only scripted board shots, never a builder's shots or scores (test)"
       ],
-      "deps": [],
+      "deps": [
+        "P2-124",
+        "P2-125",
+        "P2-126",
+        "P2-129",
+        "P2-130",
+        "P2-131",
+        "P2-133",
+        "P2-134",
+        "P2-142"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
@@ -6467,7 +6487,16 @@
         "perf_baseline draw calls under the warn line; typecheck, test:godot and quick green"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-124",
+        "P2-125",
+        "P2-126",
+        "P2-129",
+        "P2-130",
+        "P2-131",
+        "P2-133",
+        "P2-134",
+        "P2-142"
       ],
       "agent": "builder",
       "priority": 1,
@@ -6848,13 +6877,25 @@
         "With no mouse input the camera eases back behind the vehicle within 2 s at speed (scenario measures the yaw error)",
         "5-run flakecheck of the new scenarios passes"
       ],
-      "deps": [],
+      "deps": [
+        "P2-124",
+        "P2-125",
+        "P2-126",
+        "P2-129",
+        "P2-130",
+        "P2-131",
+        "P2-133",
+        "P2-134",
+        "P2-142"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-16: the audit's system fixes come before any game or look work; deps added."
+      ],
       "created": "2026-11-15T12:43:08.183Z",
       "order": 850
     },

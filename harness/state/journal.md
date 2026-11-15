@@ -1176,3 +1176,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 00:06 [P2-186] edited: accept+
 - 2026-11-16 00:21 [P2-185] done: Whole-map design final and approved by the owner with every default (16 decisions): 12 districts, 82 blocks with purposes, all 67 missions placed, one smooth ground for the whole frame, heights, water, underground, railways, Metro split, gaps and map edge, naming rule, whole-game deferred list. Design only; page and drafts kept.
 - 2026-11-16 00:21 [P2-186] start (attempt 1): Detailed road map of the whole frame: real main roads, curated and blended, invented streets where play needs them
+- 2026-11-16 00:30 [P2-118] deps now: P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142
+- 2026-11-16 00:30 [P2-101] deps now: P2-165, P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142
+- 2026-11-16 00:30 [P2-083] deps now: P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142
+- 2026-11-16 00:30 [P2-084] deps now: P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142
