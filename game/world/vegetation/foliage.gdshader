@@ -97,13 +97,16 @@ void fragment() {
 	if (v_part < 0.5) {
 		// bark: vertical fissures, ridges between them, lichen and dust patches, darker toward the foot
 		vec2 b = UV;
+		// two scales of vertical fissures (stretched noise) and fine cross cracks
 		float fis = texture(noise_tex, vec2(b.x * 0.9, b.y * 0.12) + v_cu.z).r;
-		float ridge = smoothstep(0.35, 0.65, fis);
+		float fis2 = texture(noise_tex, vec2(b.x * 2.6, b.y * 0.3) + v_cu.z * 2.0).a;
+		float crack = texture(noise_tex, vec2(b.x * 4.0, b.y * 2.2) + 7.0).r;
+		float ridge = smoothstep(0.35, 0.65, fis) * mix(0.55, 1.0, smoothstep(0.3, 0.6, fis2)) * mix(0.8, 1.0, smoothstep(0.25, 0.45, crack));
 		float blot = texture(noise_tex, b * 0.35 + 3.7).a;
 		vec3 dark = lin(vec3(0.27, 0.23, 0.2));
 		vec3 pale = lin(vec3(0.62, 0.58, 0.5));
 		vec3 base = mix(dark, pale, v_bark);
-		col = base * mix(0.55, 1.12, ridge);
+		col = base * mix(0.45, 1.15, ridge);
 		col = mix(col, lin(vec3(0.5, 0.55, 0.42)) * mix(0.6, 1.0, v_bark), smoothstep(0.62, 0.8, blot) * 0.35);
 		// dust and a whitewash ring at the foot of some street trees (Delhi's municipal lime band)
 		float lime = step(0.55, v_cu.z) * smoothstep(0.08, 0.12, v_obj.y) * (1.0 - smoothstep(1.05, 1.12, v_obj.y));

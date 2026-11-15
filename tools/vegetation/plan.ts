@@ -7,9 +7,10 @@
 // 2. Avenue rows: the band 1.0 to 2.4 m beyond the footpath or kerb (open ground or lawn), spaced by the area's
 //    street tree level (model.ts AVENUE_M); a row on the other side of a road does not count against this side.
 //    One species per 120 m stretch, the way avenues are planted.
-// 3. Lawn rows: inside lawns of areas with high lawns, 2 to 3.2 m from the lawn edge (Kartavya Path, India Gate).
-// 4. Fill: free open ground and lawns by the area's density (gardens, compounds, verges); the middle of a big lawn
-//    stays open.
+// 3. Lawn rows: inside lawns of areas with high lawns, 2 to 3.2 m from the lawn edge, only where the edge runs along a
+//    canal (Kartavya Path, India Gate); in those open precincts the avenue rows follow carriageways only.
+// 4. Fill: free open ground and lawns by the area's density (gardens, compounds, verges); an open lawn precinct gets
+//    only a few specimen trees near its lawn edges, the middle stays mown grass.
 // 5. Bushes: planted medians (where the median is at least 1.5 m wide), garden bushes near walls in the compound
 //    areas, trimmed hedges just inside the lawn edge where the area has high lawns, marigold beds in the hedge line.
 // Never on a road, a footpath, a kerb, a building footprint or a landmark pad; trees keep clear of flyover decks and
@@ -56,6 +57,8 @@ export interface PlanInput {
   lawnEdge: Float32Array;
   /** Distance (m) to a cell under a deck (flyover, viaduct, foot bridge). */
   overheadDist: Float32Array;
+  /** Distance (m) to water (canals, ponds); optional. */
+  waterDist?: Float32Array;
   /** 1 where a parked vehicle, a wall or a prop of the plot pass stands (dilated). */
   blocked: Uint8Array;
   /** The area index of a cell (into `areas`). */
@@ -245,6 +248,15 @@ export function makePlan(inp: PlanInput): Plan {
     }
     if (!clearOf(x, z, 4.5, false)) continue;
     const area = inp.areas[inp.areaOf(x, z)] as Area;
+    // OSM is a first reference (core rule): in an open lawn precinct its grid of trees across the middle of the lawns
+    // would read as a forest (verifier P2-037); keep the rows that frame a lawn (by water, a carriageway or the edge)
+    if (area.open && inp.cls[c] === C_GREEN) {
+      const w = inp.waterDist ? (inp.waterDist[c] as number) : Infinity;
+      if (w > 8 && (inp.carDist[c] as number) > 10 && (inp.lawnEdge[c] as number) > 2.5) {
+        stats.osmOpenLawn = (stats.osmOpenLawn ?? 0) + 1;
+        continue;
+      }
+    }
     const s = o.species && o.species in SPECIES_INDEX ? (SPECIES_INDEX[o.species] as number) : pickSpecies(area, x, z, true);
     addTree(place(s, c, x, z, 'osm'));
   }
@@ -281,7 +293,13 @@ export function makePlan(inp: PlanInput): Plan {
     const k = inp.cls[c];
     const rd = inp.roadDist[c] as number;
     return (k === C_OPEN || k === C_GREEN) && rd >= TRUNK_ROAD_M && rd <= 2.4 && trunkOk(inp, c);
-  }, (c) => (AVENUE_M[areaAt(c).g.street_trees] ? 1 : 0), 21)) {
+  }, (c) => {
+    const a = areaAt(c);
+    if (!AVENUE_M[a.g.street_trees]) return 0;
+    // open lawn precincts (Kartavya Path, India Gate, Central Park): rows along the carriageways only, never along
+    // every walk that crosses the lawns
+    return a.open && (inp.carDist[c] as number) > 9 ? 0 : 1;
+  }, 21)) {
     const area = areaAt(c);
     const d = AVENUE_M[area.g.street_trees] as number;
     const [x, z] = at(c);
@@ -293,10 +311,15 @@ export function makePlan(inp: PlanInput): Plan {
   for (const c of ordered((c) => {
     const e = inp.lawnEdge[c] as number;
     return inp.cls[c] === C_GREEN && e >= 2.0 && e <= 3.2 && trunkOk(inp, c);
-  }, (c) => (areaAt(c).g.lawns >= 4 ? 1 : 0), 23)) {
+  }, (c) => {
+    if (areaAt(c).g.lawns < 4) return 0;
+    // a row along a canal frames the lawn (the carriageways have the avenue rows); the lawn's other edges stay open
+    const w = inp.waterDist ? (inp.waterDist[c] as number) : Infinity;
+    return w <= 6 ? 1 : 0;
+  }, 23)) {
     const area = areaAt(c);
     const [x, z] = at(c);
-    if (!clearOf(x, z, 9, true)) continue;
+    if (!clearOf(x, z, 10, true)) continue;
     addTree(place(pickSpecies(area, x, z, true), c, x, z, 'lawn'));
   }
 
@@ -308,10 +331,11 @@ export function makePlan(inp: PlanInput): Plan {
     const a = areaAt(c);
     if (inp.cls[c] === C_GREEN) {
       const p = Math.max(LAWN_PER_M2[a.g.lawns] as number, FILL_PER_M2[a.g.street_trees] as number);
-      // the middle of a big lawn stays open (India Gate, Kartavya Path, Central Park)
-      return a.open ? ((inp.lawnEdge[c] as number) > 14 ? p * 0.04 : p * 0.15) : p;
+      // open lawn precincts are mown grass: only a few specimen trees near the lawn edge, the middle stays open
+      // (India Gate, Kartavya Path, Central Park; verifier P2-037: 60 to 70 percent canopy read as a forest)
+      return a.open ? ((inp.lawnEdge[c] as number) > 12 ? 0 : 1 / 9000) : p;
     }
-    return FILL_PER_M2[a.g.street_trees] as number;
+    return (FILL_PER_M2[a.g.street_trees] as number) * (a.open ? 0.3 : 1);
   }, 25)) {
     const area = areaAt(c);
     const [x, z] = at(c);

@@ -268,6 +268,7 @@ export async function buildVegetation(opts = {}) {
   const buildDist = field((c) => cls[c] === C_BUILDING);
   const lawnEdge = field((c) => cls[c] !== C_GREEN);
   const overheadDist = field((c) => deck[c] === 1);
+  const waterDist = field((c) => cls[c] === C_WATER);
   log(`distance fields in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
   // OSM trees
@@ -293,7 +294,7 @@ export async function buildVegetation(opts = {}) {
   }
   const inGrid = (x, z) => x >= grid.x0 && z >= grid.z0 && x < grid.x0 + grid.w && z < grid.z0 + grid.h;
   const { areas, ids, areaOf } = loadAreas(toWorld, off);
-  const inp = { grid, cls, height, roadDist, carDist, buildDist, lawnEdge, overheadDist, blocked, areaOf, areas, osm: osm.filter((p) => inGrid(p.x, p.z)), seed: 37 };
+  const inp = { grid, cls, height, roadDist, carDist, buildDist, lawnEdge, overheadDist, waterDist, blocked, areaOf, areas, osm: osm.filter((p) => inGrid(p.x, p.z)), seed: 37 };
   const plan = makePlan(inp);
   const checks = checkPlan(inp, plan);
   log(`plan in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${plan.trees.length} trees, ${plan.bushes.length} bushes; ${JSON.stringify(plan.stats)}`);
@@ -335,6 +336,9 @@ export async function buildVegetation(opts = {}) {
     byArea: {},
   };
   for (const t of plan.trees) { const a = ids[areaOf(t.x, t.z)]; summary.byArea[a] = (summary.byArea[a] ?? 0) + 1; }
+  // canopy share seen from above in the open lawn precincts (verifier target about 30 to 40 percent at India Gate)
+  summary.canopy = canopyShare(grid, plan.trees, areaOf, ids, ['profile:india_gate_kartavya_path', 'profile:cp_inner_circle']);
+  log(`canopy share: ${JSON.stringify(summary.canopy)}`);
   const rep = path.join(ROOT, 'harness', 'reports', 'map', 'vegetation');
   fs.mkdirSync(rep, { recursive: true });
   fs.writeFileSync(path.join(rep, 'summary.json'), JSON.stringify(summary, null, 1));
@@ -359,6 +363,33 @@ export async function buildVegetation(opts = {}) {
   }, null, 1));
   log(`wrote ${Object.keys(counts).length} tile files in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   return summary;
+}
+
+/** Share of each named area's ground (2 m samples, buildings counted) under a tree crown. */
+function canopyShare(grid, trees, areaOf, ids, names) {
+  const want = new Map(names.map((n) => [ids.indexOf(n), n]).filter(([k]) => k >= 0));
+  const R = 2;
+  const w = Math.ceil(grid.w / R); const h = Math.ceil(grid.h / R);
+  const cov = new Uint8Array(w * h);
+  for (const t of trees) {
+    const r = t.r / R;
+    const ic = (t.x - grid.x0) / R; const jc = (t.z - grid.z0) / R;
+    for (let j = Math.floor(jc - r); j <= jc + r; j++) for (let i = Math.floor(ic - r); i <= ic + r; i++) {
+      if (i >= 0 && j >= 0 && i < w && j < h && (i + 0.5 - ic) ** 2 + (j + 0.5 - jc) ** 2 <= r * r) cov[j * w + i] = 1;
+    }
+  }
+  const tot = {}; const hit = {};
+  // area per 10 m block (the area lookup is a polygon test), samples within
+  for (let J = 0; J < h; J += 5) for (let I = 0; I < w; I += 5) {
+    const k = areaOf(grid.x0 + (I + 2.5) * R, grid.z0 + (J + 2.5) * R);
+    const n = want.get(k);
+    if (!n) continue;
+    for (let j = J; j < Math.min(h, J + 5); j++) for (let i = I; i < Math.min(w, I + 5); i++) {
+      tot[n] = (tot[n] ?? 0) + 1;
+      hit[n] = (hit[n] ?? 0) + cov[j * w + i];
+    }
+  }
+  return Object.fromEntries(Object.keys(tot).map((n) => [n, Math.round((hit[n] / tot[n]) * 1000) / 1000]));
 }
 
 const HARD = new Set(['road', 'parking', 'gore', 'joint', 'median', 'footpath', 'kerb', 'walkway', 'planter', 'building', 'plot', 'landmark', 'landmark_red', 'wallbase', 'railbed', 'platform']);

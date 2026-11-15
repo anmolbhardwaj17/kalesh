@@ -19,8 +19,10 @@ const TRUNK_TOP := 4.2
 const HEIGHT := 12.0
 ## Godot's LOD key for a switch distance in metres (module_mesh.gd lods(): 1280 px wide, 70 degree fov).
 const LOD_K := 2.0 * 0.7002075382 * (16.0 / 9.0) / 1280.0
-const MID_M := 32.0
-const FAR_M := 110.0
+const MID_M := 28.0
+const FAR_M := 85.0
+## The shadow stand-in switches to the impostor past this (its shadow is a few pixels by then).
+const SHADOW_FAR_M := 45.0
 
 
 class Build:
@@ -55,7 +57,8 @@ class Build:
 			else:
 				l2.append_array(tri)
 
-	func mesh(material: Material) -> ArrayMesh:
+	## `shadow`: the shadow stand-in (the mid cards as its first level, the far impostor past SHADOW_FAR_M)
+	func mesh(material: Material, shadow := false) -> ArrayMesh:
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = v
@@ -67,12 +70,15 @@ class Build:
 		white.fill(Color.WHITE)
 		arrays[Mesh.ARRAY_COLOR] = white
 		arrays[Mesh.ARRAY_CUSTOM0] = c
-		arrays[Mesh.ARRAY_INDEX] = l0
+		arrays[Mesh.ARRAY_INDEX] = l1 if shadow else l0
 		var lods := {}
-		if l1.size() > 0:
-			lods[MID_M * LOD_K] = l1
-		if l2.size() > 0:
-			lods[FAR_M * LOD_K] = l2
+		if shadow:
+			lods[SHADOW_FAR_M * LOD_K] = l2
+		else:
+			if l1.size() > 0:
+				lods[MID_M * LOD_K] = l1
+			if l2.size() > 0:
+				lods[FAR_M * LOD_K] = l2
 		var m := ArrayMesh.new()
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 		m.surface_set_material(0, material)
@@ -125,7 +131,9 @@ static func _card(b: Build, c: Vector3, nrm: Vector3, h: float, cell: int, level
 	b.quad(ids[0], ids[1], ids[2], ids[3], levels)
 
 
-static func tree(material: Material) -> ArrayMesh:
+## The tree; with `shadow` its shadow stand-in (the mid cards, then the impostor): the drawn tree casts no shadow
+## itself, so the shadow pass draws about a third of the cards (P2-037 cost round).
+static func tree(material: Material, shadow := false) -> ArrayMesh:
 	var b := Build.new()
 	var r := _rng(37)
 	var sway_of := func(y: float) -> float: return clampf(y / HEIGHT, 0.0, 1.0)
@@ -187,7 +195,7 @@ static func tree(material: Material) -> ArrayMesh:
 	for k in 10:
 		var i := first + k * 2
 		b.quad(i, i + 1, i + 3, i + 2, [0])
-	return b.mesh(material)
+	return b.mesh(material, shadow)
 
 
 ## A shrub about 1 m high: cards on a half dome, no trunk (flowers per instance in the shader).

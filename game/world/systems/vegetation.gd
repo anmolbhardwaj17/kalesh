@@ -18,6 +18,8 @@ const CELL_M := 62.5
 const TREE_M := 900.0
 const BUSH_M := 140.0
 const BOX_M := 170.0
+## Tree shadows are drawn to this distance (per 62.5 m cell, from the cell's middle).
+const SHADOW_M := 220.0
 const NODES_PER_STEP := 2
 ## Bush kinds drawn as hedge blocks (index.json bushes), and the bloom code per kind (foliage.gdshader flower()).
 const BOX_KINDS := ["hedge", "marigold"]
@@ -37,6 +39,7 @@ var bushes: Array = []
 var tiles := {}
 var material: ShaderMaterial
 var tree_mesh: ArrayMesh
+var tree_shadow: ArrayMesh
 var bush_mesh: ArrayMesh
 var box_mesh: ArrayMesh
 var live := 0
@@ -62,6 +65,7 @@ func _init(parent: Node3D, bake := "") -> void:
 	material.set_shader_parameter("noise_tex", load(NOISE))
 	material.set_shader_parameter("crown_foot", Meshes.TRUNK_TOP)
 	tree_mesh = Meshes.tree(material)
+	tree_shadow = Meshes.tree(material, true)
 	bush_mesh = Meshes.bush(material)
 	box_mesh = Meshes.box(material)
 
@@ -156,6 +160,16 @@ func prepare(tile: Dictionary) -> Variant:
 			mm.instance_count = buf.size() / stride
 			mm.buffer = buf
 			part.groups.append({"mm": mm, "slot": slot, "cell": key})
+			if slot == 0:
+				# the trees' shadow stand-in: the same instances, fewer cards, shadows only, near only
+				var sm := MultiMesh.new()
+				sm.transform_format = MultiMesh.TRANSFORM_3D
+				sm.use_colors = true
+				sm.use_custom_data = true
+				sm.mesh = tree_shadow
+				sm.instance_count = mm.instance_count
+				sm.buffer = buf
+				part.groups.append({"mm": sm, "slot": 3, "cell": key})
 	return part
 
 
@@ -188,11 +202,14 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		# the crown deform and the wind reach past the mesh's own box
 		mi.extra_cull_margin = 6.0
 		var slot := int(g.slot)
-		mi.visibility_range_end = [TREE_M, BUSH_M, BOX_M][slot]
+		mi.visibility_range_end = [TREE_M, BUSH_M, BOX_M, SHADOW_M][slot]
 		mi.visibility_range_end_margin = mi.visibility_range_end * 0.1
-		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-		if slot == 1:
+		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF if slot != 3 else GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+		# trees cast through their shadow stand-in (slot 3), shrubs not at all, hedge blocks themselves
+		if slot == 0 or slot == 1:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		elif slot == 3:
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		root.add_child(mi)
 		part.nodes.append(mi)
 	part["next"] = end
