@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { P2 } from '../geom.ts';
-import { angleIn, compassOf, cpSectors, kitRecipe, outsideWall, wallRuns } from './kit.ts';
+import { angleIn, compassOf, cpSectors, groundRings, kitRecipe, outsideWall, wallRuns } from './kit.ts';
 import { buildMassing } from './massing.ts';
 import type { PlaceFootprint, Placement } from './place.ts';
 
@@ -20,6 +20,10 @@ describe('landmark parts kit inputs (P2-007)', () => {
     expect(kitRecipe('cp_circle')).toBe('cp_circle');
     expect(kitRecipe('jama_masjid')).toBe('jama_masjid');
     expect(kitRecipe('jama_masjid_q19580828')).toBeNull();
+    expect(kitRecipe('national_war_memorial_q17747063')).toBe('war_memorial');
+    // the ground round a ring landmark by radius: a slope down to the east reads as its median and its lowest side
+    const g = groundRings(0, 0, [10, 20], (x) => 100 - x * 0.05, 100);
+    expect(g).toEqual([{ r: 10, y: 0, lo: -0.5 }, { r: 20, y: 0, lo: -1 }]);
   });
 
   it('compass bearings: 0 north (-z), 90 east; angleIn wraps past 360', () => {

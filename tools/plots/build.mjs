@@ -289,7 +289,7 @@ export async function buildPlots(opts = {}) {
   const inp = {
     grid, cls, height, roadDist, buildDist, runs, greenRuns, lanes, areaAt, rules,
     lots: rules.lots.map(pin), stands: rules.stands.map(pin), roadworks: rules.roadworks.map(pin), osm, seed: 38,
-    backFaces: (rules.back_faces ?? []).map(pin),
+    backFaces: (rules.back_faces ?? []).map(pin), vendors: (rules.vendors ?? []).map(pin),
   };
   const plan = makePlan(inp);
   log(`plan in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${plan.props.length} props, ${plan.walls.length} walls, ${plan.lines.length} lines`);

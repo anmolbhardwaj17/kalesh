@@ -17,7 +17,20 @@ export interface AreaRule {
   /** A raised paved footpath strip (about 15 cm, kerb, bollards, a tactile line, ramps at its ends) along the
    * building fronts, this wide (m); the back faces get `back_width`. */
   footpath_strip?: { width: number; back_width: number } | null;
+  /** Area dressing (P2-021, place_dress.ts): benches along the walks that meet a lawn, one about every `bench_every_m`;
+   * a stone coping along the water's edge (the canals). */
+  dress?: { bench_every_m?: number; canal_edge?: boolean } | null;
   mix: Record<string, number>;
+}
+
+/** Vendor carts near a pin (P2-021): kinds and their shares, how many, within r m. */
+export interface VendorPin {
+  id: string;
+  x: number;
+  z: number;
+  r: number;
+  count: number;
+  kinds: Record<string, number>;
 }
 
 export interface Rules {
@@ -97,6 +110,7 @@ export interface PlanInput {
   roadworks: Roadwork[];
   osm: OsmFeatures;
   backFaces?: BackFace[];
+  vendors?: VendorPin[];
   seed: number;
 }
 

@@ -11,7 +11,7 @@ import { decodeContent, encodeT1, tileBadVertices } from '../tile/codec';
 import type { TileContent } from '../tile/codec';
 import { WorldCutter } from '../tile/cutter';
 import { AreaSampler, BLEND, mixStep, transect } from './blend';
-import { applyBlueprints, checkBlueprint } from './blueprints';
+import { applyBlueprints, checkBlueprint, clearOpenGround, openGroundViolations } from './blueprints';
 import type { Blueprint } from './blueprints';
 import { MODULE_H, MODULE_W, facadeOf, packData } from './facade';
 import { PLACEMENT_BUDGET_BYTES, generateCity, planParcels } from './generator';
@@ -261,6 +261,23 @@ describe('area blueprints', () => {
     expect(checkBlueprint(bp, 'f', ids, data.palette)).toEqual([]);
     const bad: Blueprint = { area: 'nowhere', evidence: 'x', blocks: [{ id: 'a b', ring: [[0, 0]], type: 'castle', floors: 0, tint: 'mauve', evidence: '' }] };
     expect(checkBlueprint(bad, 'f', ids, data.palette)).toHaveLength(8);
+    expect(checkBlueprint({ ...bp, clear_keep: [3] as unknown as string[] }, 'f', ids, data.palette)).toHaveLength(1);
+  });
+
+  it('open ground (P2-021): a footprint with its centre or any corner on a clear ring leaves, a kept id and one outside stay', () => {
+    const lawn: Blueprint = { area: 'old', evidence: 'sheet old "Open space": the lawns are open, no building stands on them', clear: [square(0, 0, 100, 100) as [number, number][]], clear_keep: ['way/gate'], blocks: [] };
+    const fps = [
+      fp('ov/inside', rect(40, 40, 50, 50)), fp('ov/corner', rect(95, 95, 120, 120)), fp('way/gate', rect(10, 10, 20, 20)),
+      fp('ov/outside', rect(110, 10, 120, 20)), fp('ov/round', rect(-10, -10, 110, 110)),
+    ];
+    const r = clearOpenGround(fps, [lawn], project);
+    expect(r.footprints.map((f) => f.id)).toEqual(['way/gate', 'ov/outside']);
+    expect(r.lines.map((l) => [l.id, l.action])).toEqual([['ov/inside', 'cleared'], ['ov/corner', 'cleared'], ['ov/round', 'cleared']]);
+    expect(openGroundViolations(fps, [lawn], project)).toEqual(['ov/inside', 'ov/corner', 'ov/round']);
+    expect(openGroundViolations(r.footprints, [lawn], project)).toEqual([]);
+    // the parcels step clears the same ground (a blueprint applied on its own)
+    const res = applyBlueprints({ footprints: fps, blueprints: [lawn], project, inZone: () => false, offRoad: (f) => [f] });
+    expect(res.footprints.map((f) => f.id).sort()).toEqual(['ov/outside', 'way/gate']);
   });
 });
 

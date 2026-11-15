@@ -52,7 +52,7 @@ const FAR_M := 300.0
 const NEAR_M := 150.0
 const VEHICLE_M := 230.0
 ## The small props drawn only near (NEAR_M).
-const SMALL := ["barricade", "work_sign", "stand_sign", "pipes", "rebar", "cement_bags", "bricks", "trench", "pit", "earth_heap", "sand_heap", "mixer", "bins", "generator"]
+const SMALL := ["barricade", "work_sign", "stand_sign", "pipes", "rebar", "cement_bags", "bricks", "trench", "pit", "earth_heap", "sand_heap", "mixer", "bins", "generator", "bench", "cart_icecream", "cart_tea", "balloon_seller", "sign_green"]
 ## Tile materials the ground shader draws (ground_cover.gdshader `surface`).
 const GROUND_SURFACES := {"ground": 0, "forecourt": 1, "pad": 1, "walkway": 2}
 

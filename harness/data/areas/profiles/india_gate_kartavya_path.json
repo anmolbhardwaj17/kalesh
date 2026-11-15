@@ -4,7 +4,7 @@
  "archetype": "ceremonial_avenue",
  "sheet": "harness/design/areas/india_gate_kartavya_path.md",
  "confidence": "medium",
- "blueprint": null,
+ "blueprint": "harness/data/blueprints/india_gate_kartavya_path.json",
  "names_file": "game/data/names/india_gate_kartavya_path.json",
  "infrastructure": [
   "SUB-S4"

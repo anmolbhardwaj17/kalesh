@@ -2,7 +2,7 @@
 // small made-up block (a road along the south of a lot, a building to the north): stalls along the kerb with cars that
 // never reach into the lane, a compound wall where the frontage asks for one, two-wheelers along the building front.
 import { describe, expect, it } from 'vitest';
-import { CL_BUILDING, CL_OPEN, CL_ROAD, CL_WALK, cellOf, distanceField, makeGrid, sampleField, scanPolygon, scanTriangle } from './raster.ts';
+import { CL_BUILDING, CL_GREEN, CL_OPEN, CL_ROAD, CL_WALK, CL_WATER, cellOf, distanceField, makeGrid, sampleField, scanPolygon, scanTriangle } from './raster.ts';
 import { Path, boundaryRuns, joinRuns, simplify } from './edges.ts';
 import type { Rules } from './plan.ts';
 import type { Plan } from './plan.ts';
@@ -199,5 +199,56 @@ describe('plan', () => {
     expect(c.wall_stubs).toBe(1);
     expect(c.gate_no_way).toBe(1);
     expect(footOverlap(footprintOf(plan.props[0]!)!, footprintOf(plan.props[1]!)!)).toBe(true);
+  });
+});
+
+describe('area dressing (P2-021)', () => {
+  /** A lawn z 0..30 with a canal z 10..16 in it, a walk z 30..38 south of the lawn, x 0..100. */
+  function park(dress: boolean) {
+    const g = makeGrid(-10, -10, 120, 60, 1);
+    const cls = new Uint8Array(g.w * g.h);
+    scanPolygon(g, [[-10, -10], [110, -10], [110, 50], [-10, 50]], (c) => { cls[c] = CL_OPEN; });
+    scanPolygon(g, [[0, 0], [100, 0], [100, 30], [0, 30]], (c) => { cls[c] = CL_GREEN; });
+    scanPolygon(g, [[10, 10], [90, 10], [90, 16], [10, 16]], (c) => { cls[c] = CL_WATER; });
+    scanPolygon(g, [[0, 30], [100, 30], [100, 38], [0, 38]], (c) => { cls[c] = CL_WALK; });
+    const height = new Float32Array(g.w * g.h).fill(0);
+    const rules: Rules = {
+      covers: { verge: 0 },
+      default: { cover: 'verge', wear: 0.1, frontage: 'open', green_edge: 'none', kerb_parking: null, two_wheelers: null, mix: { hatch: 1 }, dress: dress ? { bench_every_m: 20, canal_edge: true } : null },
+      areas: {},
+    };
+    // lawn edge runs: the lawn on the left of travel; the walk edge along z = 30 runs west, the canal's north bank
+    // (z = 10) runs west too (the lawn north of it)
+    const greenRuns = [
+      { kind: 'walk' as const, pts: [[100, 30], [0, 30]] as [number, number][] },
+      { kind: 'water' as const, pts: [[90, 10], [10, 10]] as [number, number][] },
+    ];
+    const inp = {
+      grid: g, cls, height, roadDist: distanceField(g, (c) => cls[c] === CL_WALK), buildDist: distanceField(g, () => false), runs: [], greenRuns, lanes: [], areaAt: () => null, rules,
+      lots: [], stands: [], roadworks: [], osm: { lots: [], walls: [], sites: [], fuel: [], taxi: [] }, seed: 3,
+      vendors: dress ? [{ id: 'v', x: 50, z: 34, r: 4, count: 2, kinds: { cart_icecream: 1 } }] : [],
+    };
+    return makePlan(inp);
+  }
+
+  it('benches stand on the walk facing the lawn, a coping runs along the water, carts stand near their pin; nothing without the rule', () => {
+    const plan = park(true);
+    const benches = plan.props.filter((p) => p.k === 'bench');
+    expect(benches.length).toBeGreaterThanOrEqual(3);
+    for (const b of benches) {
+      expect(b.z).toBeGreaterThan(30);
+      expect(b.z).toBeLessThan(32);
+      // the front (-Z of its frame) points north, into the lawn
+      expect(-Math.cos(b.yaw)).toBeLessThan(-0.99);
+    }
+    const coping = plan.walls.filter((w) => w.k === 'canal_edge');
+    expect(coping.length).toBe(1);
+    for (const [, z] of coping[0]!.pts) expect(z).toBeCloseTo(9.7, 1);
+    const carts = plan.props.filter((p) => p.k === 'cart_icecream');
+    expect(carts.length).toBe(2);
+    for (const c of carts) expect(Math.hypot(c.x - 50, c.z - 34)).toBeLessThanOrEqual(4);
+    expect(noScrap(plan.checks)).toEqual(ZERO);
+    const bare = park(false);
+    expect(bare.props.length + bare.walls.length).toBe(0);
   });
 });

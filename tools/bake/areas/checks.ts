@@ -17,6 +17,9 @@ export interface AreasRecord {
   city?: CityStats;
   transects?: { id: string; name: string; area: string; samples: number; maxStep: number; maxRise: number; from: number; to: number }[];
   offRoad?: { count: number; areaM2: number };
+  /** The blueprints' open ground (P2-021): clear rings, map footprints cleared before the landmark placement, and the
+   * parcels still standing on a ring (none expected; a lot or a block on a lawn). */
+  openGround?: { rings: number; cleared: number; violations: string[] };
   placementBudgetBytes: number;
   files: Record<string, string | string[]>;
   ms: { parcels: number; city: number; parts: Record<string, number> };
@@ -44,6 +47,7 @@ export function areaInvariants(rec: AreasRecord): InvariantResult[] {
     { id: 'AREA-04.blend', ok: blendOff.length === 0 && (rec.transects?.length ?? 0) > 0, detail: (rec.transects ?? []).map((t) => `${t.id}: step ${t.maxStep}, rise ${t.maxRise}`).join('; ') || 'no transect' },
     { id: 'AREA-05.variety', ok: s.variety.sameInTile === 0 && typeOff.length === 0, detail: `${s.variety.sameInTile} pairs side by side the same inside a tile (${s.variety.sameAcrossTiles} across a tile line)${typeOff.length ? `; one type over its share: ${typeOff.map((x) => `${x.key} ${x.topType} ${x.topShare}`).join(', ')}` : '; no type over 75 percent of a profile unless its own mix asks for it'}` },
     { id: 'AREA-06.off_the_road', ok: (rec.offRoad?.count ?? 1) === 0, detail: `${rec.offRoad?.count ?? '?'} parcels share more than 0.01 m2 with a road face` },
+    { id: 'AREA-08.open_ground', ok: (rec.openGround?.violations.length ?? 0) === 0, detail: rec.openGround ? `${rec.openGround.rings} clear rings (lawns and plazas of the blueprints), ${rec.openGround.cleared} map footprints cleared off them; ${rec.openGround.violations.length} parcels still on them${rec.openGround.violations.length ? `: ${rec.openGround.violations.slice(0, 5).join(', ')}` : ''}` : 'no blueprint open ground' },
     { id: 'AREA-07.placement_bytes', ok: p.overBudget.length === 0, detail: `densest tile ${p.largest ? `${p.largest.id} ${mb(p.largest.bytes)}` : 'none'} (budget ${mb(rec.placementBudgetBytes)})` },
   ];
 }

@@ -750,3 +750,6 @@ Decision: trees, shrubs, hedges and flower beds are placed by `tools/vegetation/
 Verifier round (2026-11-15): open lawn precincts (areas with high lawns: India Gate, Kartavya Path, Central Park, parks) are mown grass framed by rows: avenue rows only along carriageways, lawn rows only along canals, a few specimen trees near lawn edges, OSM's grid of trees across a lawn's middle left out (canopy of the India Gate profile 15.5 percent from above, about a third in the 60 m view). Trees cast shadows through a stand-in (the mid cards) to 220 m; foliage cost line 0.8 ms in the densest avenue view (measured 0.73, Kartavya wide 0.37, CP radial 0.06).
 Why: owner 2026-11-13 and 15 (Delhi's look depends on its trees; all vegetation, not only trees); the map lane rebakes often, so a pass on finished tiles keeps the two apart, as P2-038 did; one mesh keeps the draw count at one per cell and kind.
 By: builder, P2-037.
+
+## 2026-11-15: Open ground in blueprints (P2-021)
+- Lawns and plazas are `clear` rings in the area blueprint, cleared before landmark placement and checked by AREA-08. Hand-placed dressing at mission spaces goes through plot_edges.json `vendors` pins, not code. Why: the owner found buildings in the India Gate lawns; machine footprints must never stand on designed open ground.

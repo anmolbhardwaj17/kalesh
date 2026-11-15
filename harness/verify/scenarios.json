@@ -1230,6 +1230,17 @@
       "_note": "P2-007. The parts kit heroes at player height from their named poses (game/data/landmark_poses.json): India Gate first sight on Kartavya Path, near and from 1.5 and 2.5 km; the Red Fort's Lahori Gate from Netaji Subhash Marg and from Chandni Chowk; the Connaught Place colonnade from the inner circle; Jama Masjid from the road at its grounds. Every kit landmark is built, its built height is within 5 percent of the registry height (city('kit')), the landmark looked at is in the middle half of the frame, Jama Masjid is flagged worship and never a combat arena. Shots hero_* and sig_jama_masjid (default look)."
     },
     {
+      "name": "area_india_gate",
+      "query": "light=afternoon&spawn=rajpath_india_gate",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/area_india_gate.js",
+          "timeout": 600000
+        }
+      ],
+      "_note": "P2-021. The India Gate and Kartavya Path area pass at player height: views matched to the dated photos of the area sheet (view direction and vertical field of view; the refs are in the script), the first sight of India Gate down Kartavya Path in afternoon and golden light (hero_india_gate_first_sight, _golden), the War Memorial rings, and the mission spaces of D03 (family fares at the gate, the C-Hexagon pickup, the Kartavya Path route) for the small-detail rule. Checks: India Gate, the canopy and the War Memorial are built by their kits, every eye stands on drawn ground, no tile error. Side by side sheet: node harness/design/areas/area_sheet.mjs india_gate_kartavya_path."
+    },
+    {
       "name": "landmarks_two_heroes",
       "query": "light=afternoon&spawn=rajpath_india_gate",
       "solo": true,

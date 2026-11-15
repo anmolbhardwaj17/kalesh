@@ -10,6 +10,7 @@ extends RefCounted
 
 const Geo := preload("res://scenes/standin/geo.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
+const Dress := preload("res://world/plots/plot_dress_kit.gd")
 
 ## Fence panel kinds of fence.gdshader (its `kind` uniform), by material key.
 const FENCES := {"fence_bars": 0, "fence_net": 1, "fence_sheet": 2}
@@ -106,6 +107,8 @@ static func wall(s: Geo.Sink, q: Dictionary, kind: String, pts: PackedVector3Arr
 			_hedge(s, pts, v)
 		"chain":
 			_chain(s, pts)
+		"canal_edge":
+			Dress.canal_edge(s, pts)
 		"site_mesh", "site_sheet":
 			_hoarding(s, q, kind, pts, v)
 		"strip":
@@ -327,6 +330,8 @@ static func prop(s: Geo.Sink, q: Dictionary, k: String, v: float) -> void:
 			s.box("paint", Color("#1c1c1e"), Vector3(0, 2.2, -0.03), Vector3(0.86, 0.14, 0.01))
 		"barricade":
 			_barricade(s, v)
+		"bench", "cart_icecream", "cart_tea", "balloon_seller", "sign_green":
+			Dress.prop(s, k, v)
 		"work_sign":
 			for a in [0.0, 2.1, 4.2]:
 				s.rod("metal", Color("#3a3a3a"), Vector3.ZERO + Vector3(sin(a) * 0.35, 0, cos(a) * 0.35), Vector3(0, 1.1, 0), 0.02, 6)

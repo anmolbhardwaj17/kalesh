@@ -8,7 +8,11 @@
 //
 // File (rings are [lon, lat] lists, like areas.geojson):
 //   { "area": "<area id>", "evidence": "<sheet section, photo set>",
-//     "clear": [ ring, ... ],                       optional: map footprints with their centre inside leave
+//     "clear": [ ring, ... ],                       optional: open ground (lawns, plazas) no building may stand on:
+//                                                   map footprints with their centre or a corner inside leave, before
+//                                                   the landmark placement (clearOpenGround) and again in the parcels
+//     "clear_keep": [ "<footprint id>", ... ],      optional: map footprints that stay inside a clear ring (a hero
+//                                                   landmark's own outline), each named in the evidence
 //     "blocks": [ { "id": "A1", "ring": ring, "type": "<building type>", "floors": 2, "height_m": 12,
 //                   "roof": "flat", "tint": "<palette word>", "ground_floor": "colonnade", "evidence": "..." } ] }
 import type { P2 } from '../geom.ts';
@@ -31,6 +35,8 @@ export interface Blueprint {
   area: string;
   evidence: string;
   clear?: [number, number][][];
+  /** Map footprints that stay inside a clear ring: the outline a landmark structure stands on. */
+  clear_keep?: string[];
   blocks: BlueprintBlock[];
 }
 
@@ -48,7 +54,7 @@ export interface BlueprintLine {
   /** The block ("bp/<area>/<id>") or the map footprint the line is about. */
   id: string;
   blueprint: string;
-  action: 'placed' | 'in_landmark_zone' | 'on_road' | 'replaced_footprint';
+  action: 'placed' | 'in_landmark_zone' | 'on_road' | 'replaced_footprint' | 'cleared';
   detail: string;
   x: number;
   z: number;
@@ -63,6 +69,7 @@ export function checkBlueprint(bp: Blueprint, file: string, areaIds: ReadonlySet
   if (typeof bp.area !== 'string' || !areaIds.has(bp.area)) out.push(`${file}: area "${String(bp.area)}" is not a drawn area`);
   if (typeof bp.evidence !== 'string' || bp.evidence.length < 25) out.push(`${file}: needs an evidence line (sheet section, photo set)`);
   for (const r of bp.clear ?? []) if (!ringOk(r)) out.push(`${file}: a clear ring is not a list of [lon, lat]`);
+  if (bp.clear_keep !== undefined && !(Array.isArray(bp.clear_keep) && bp.clear_keep.every((k) => typeof k === 'string' && k.length > 0))) out.push(`${file}: clear_keep must be a list of footprint ids`);
   if (!Array.isArray(bp.blocks)) return [...out, `${file}: blocks must be a list`];
   const seen = new Set<string>();
   for (const b of bp.blocks) {
@@ -103,13 +110,60 @@ const centreOf = (ring: readonly P2[]): P2 => {
 };
 const r2 = (v: number): number => Math.round(v * 100) / 100 + 0;
 
+/** The clear rings of the blueprints in block metres, with the footprint ids that may stay inside them. */
+export function clearRings(blueprints: readonly Blueprint[], project: (lon: number, lat: number) => P2): { area: string; ring: P2[]; keep: ReadonlySet<string> }[] {
+  const out: { area: string; ring: P2[]; keep: ReadonlySet<string> }[] = [];
+  for (const bp of blueprints) {
+    const keep = new Set(bp.clear_keep ?? []);
+    for (const r of bp.clear ?? []) out.push({ area: bp.area, ring: r.map(([lon, lat]) => project(lon, lat)), keep });
+  }
+  return out;
+}
+
+/** Does a footprint stand on cleared ground: its centre or any corner inside the ring, or a corner of the ring inside it. */
+export function onClearGround(ring: readonly P2[], clear: readonly P2[]): boolean {
+  if (pointInRing(centreOf(ring), clear)) return true;
+  for (const p of ring) if (pointInRing(p, clear)) return true;
+  for (const p of clear) if (pointInRing(p, ring)) return true;
+  return false;
+}
+
+/**
+ * The open ground of the blueprints cleared before anything else reads the footprints (the landmark placement would
+ * otherwise take a stray machine footprint on a lawn as a part of a park site): every map footprint on a clear ring
+ * leaves with a log line, except the ids its blueprint keeps.
+ */
+export function clearOpenGround<F extends BlueprintFootprint>(footprints: readonly F[], blueprints: readonly Blueprint[], project: (lon: number, lat: number) => P2): { footprints: F[]; lines: BlueprintLine[] } {
+  const rings = clearRings(blueprints, project);
+  if (!rings.length) return { footprints: footprints.slice(), lines: [] };
+  const out: F[] = [];
+  const lines: BlueprintLine[] = [];
+  for (const f of footprints) {
+    const hit = rings.find((cl) => !cl.keep.has(f.id) && onClearGround(f.ring, cl.ring));
+    if (!hit) {
+      out.push(f);
+      continue;
+    }
+    const c = centreOf(f.ring);
+    lines.push({ id: f.id, blueprint: hit.area, action: 'cleared', detail: `on the open ground of blueprint ${hit.area} (${f.source}, ${Math.round(f.area)} m2): no building stands on a lawn, the map footprint leaves`, x: r2(c.x), z: r2(c.z) });
+  }
+  return { footprints: out, lines };
+}
+
+/** Footprints that stand on cleared ground (the check AREA-08): ids of every one, none expected. */
+export function openGroundViolations(footprints: readonly { id: string; ring: readonly P2[] }[], blueprints: readonly Blueprint[], project: (lon: number, lat: number) => P2): string[] {
+  const rings = clearRings(blueprints, project);
+  const out: string[] = [];
+  for (const f of footprints) if (f.ring.length >= 3 && rings.some((cl) => !cl.keep.has(f.id) && onClearGround(f.ring, cl.ring))) out.push(f.id);
+  return out;
+}
+
 /** The footprints with the blueprint blocks in place of what they cover. */
 export function applyBlueprints<F extends BlueprintFootprint>(input: BlueprintInput<F>): { footprints: (F | BlueprintFootprint)[]; lines: BlueprintLine[]; blocks: number; replaced: number } {
   const lines: BlueprintLine[] = [];
   const blocks: BlueprintFootprint[] = [];
-  const clears: { area: string; ring: P2[] }[] = [];
+  const clears = clearRings(input.blueprints, input.project);
   for (const bp of input.blueprints) {
-    for (const r of bp.clear ?? []) clears.push({ area: bp.area, ring: r.map(([lon, lat]) => input.project(lon, lat)) });
     for (const b of bp.blocks) {
       const id = `bp/${bp.area}/${b.id}`;
       const ring = b.ring.map(([lon, lat]) => input.project(lon, lat)).map((p) => ({ x: r2(p.x), z: r2(p.z) }));
@@ -156,7 +210,7 @@ export function applyBlueprints<F extends BlueprintFootprint>(input: BlueprintIn
   for (const f of input.footprints) {
     const c = centreOf(f.ring);
     let why = '';
-    for (const cl of clears) if (pointInRing(c, cl.ring)) why = `inside the cleared ground of blueprint ${cl.area}`;
+    for (const cl of clears) if (!cl.keep.has(f.id) && onClearGround(f.ring, cl.ring)) why = `inside the cleared ground of blueprint ${cl.area}`;
     if (!why) {
       for (const { b, x0, x1, z0, z1 } of boxes) {
         // its centre under the block, or a third of its corners and edge middles

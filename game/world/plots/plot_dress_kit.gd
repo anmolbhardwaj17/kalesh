@@ -1,0 +1,142 @@
+## The area dressing parts of the plot edge pass (P2-021, tools/plots/place_dress.ts): the Kartavya Path benches, the
+## canal coping, vendor carts (ice cream, tea on a bicycle, balloons) and the green name boards. Same conventions as
+## plot_kit.gd (which dispatches here): Geo.Sink material keys of the stand-in kit, every part faces -Z, origin on the
+## ground. Pure geometry.
+extends RefCounted
+
+const Geo := preload("res://scenes/standin/geo.gd")
+const WHEEL_SEG := 10
+
+
+static func prop(s: Geo.Sink, k: String, v: float) -> void:
+	match k:
+		"bench":
+			_bench(s, v)
+		"cart_icecream":
+			_cart_icecream(s, v)
+		"cart_tea":
+			_cart_tea(s, v)
+		"balloon_seller":
+			_balloons(s, v)
+		"sign_green":
+			_sign_green(s, v)
+
+
+## The stone coping of a canal (P2-021, the Kartavya Path water channels): a cream sandstone kerb 0.6 m wide, its outer
+## face down into the water, its top 0.3 m over the ground, a darker drip band under the lip.
+static func canal_edge(s: Geo.Sink, pts: PackedVector3Array) -> void:
+	var stone := Color("#d9cfb8")
+	var prev := Vector3.INF
+	for p: Vector3 in _every(pts, 1.5):
+		if prev != Vector3.INF:
+			_seg_box(s, "matte", stone, prev, p, 0.62, -0.7, 0.3, 0.06)
+			_seg_box(s, "matte", stone.darkened(0.25), prev, p, 0.66, -0.75, -0.1, 0.06)
+		prev = p
+
+
+## A stone bench of the Kartavya Path walks (P2-021, sheet C1 to C8): a red granite slab seat on two cream plinths,
+## 1.8 m long, no back; it faces -Z (the lawn).
+static func _bench(s: Geo.Sink, v: float) -> void:
+	var plinth := Color("#d4c9b2")
+	var seat := Color("#8f5b4b").lerp(Color("#9e6a58"), v)
+	for x in [-0.65, 0.65]:
+		s.box("matte", plinth, Vector3(x, 0.2, 0), Vector3(0.28, 0.4, 0.42))
+	s.box("matte", seat, Vector3(0, 0.45, 0), Vector3(1.8, 0.09, 0.5))
+
+
+## An ice cream tricycle cart (P2-021, layout [11]): an insulated white box with a coloured band (no brand), a handle
+## bar, three wheels, a sun shade on a pole now and then.
+static func _cart_icecream(s: Geo.Sink, v: float) -> void:
+	var band: Color = [Color("#c62828"), Color("#1f4fa0"), Color("#e2711d")][clampi(int(v * 3.0), 0, 2)]
+	s.box("paint", Color("#eeeeea"), Vector3(0, 0.95, 0.15), Vector3(1.0, 0.7, 0.7))
+	s.box("paint", band, Vector3(0, 0.85, 0.15), Vector3(1.02, 0.18, 0.72))
+	s.box("metal", Color("#9a9c9e"), Vector3(0, 1.31, 0.15), Vector3(1.04, 0.03, 0.74))
+	s.box("metal", Color("#3a3a3a"), Vector3(0, 0.58, 0.1), Vector3(1.0, 0.04, 1.4))
+	_wheel(s, Vector3(-0.48, 0.28, 0.4), 0.28, 0.05)
+	_wheel(s, Vector3(0.48, 0.28, 0.4), 0.28, 0.05)
+	_wheel(s, Vector3(0, 0.3, -0.7), 0.3, 0.05)
+	s.rod("metal", Color("#2a2a2a"), Vector3(0, 0.3, -0.7), Vector3(0, 1.05, -0.62), 0.02, 6)
+	s.rod("metal", Color("#2a2a2a"), Vector3(-0.28, 1.05, -0.62), Vector3(0.28, 1.05, -0.62), 0.016, 6)
+	s.box("matte", Color("#1c1c1e"), Vector3(0, 0.9, -0.45), Vector3(0.22, 0.05, 0.28))
+	if v > 0.4:
+		s.rod("metal", Color("#cfcfcf"), Vector3(0.4, 1.3, 0.4), Vector3(0.4, 2.3, 0.4), 0.018, 6)
+		s.dome("paint", band.lightened(0.25), Vector3(0.4, 2.15, 0.4), 0.85, 0.3, 10)
+
+
+## Tea on a bicycle (P2-021, sheet "Typical clutter"): a black bicycle with a steel kettle and a crate of cups on its
+## carrier, standing on its stand.
+static func _cart_tea(s: Geo.Sink, v: float) -> void:
+	var frame := Color("#1c1d20")
+	_wheel(s, Vector3(0, 0.34, -0.55), 0.34, 0.035)
+	_wheel(s, Vector3(0, 0.34, 0.55), 0.34, 0.035)
+	s.rod("metal", frame, Vector3(0, 0.34, -0.55), Vector3(0, 0.95, -0.4), 0.018, 6)
+	s.rod("metal", frame, Vector3(0, 0.95, -0.4), Vector3(0, 0.9, 0.2), 0.018, 6)
+	s.rod("metal", frame, Vector3(0, 0.45, -0.05), Vector3(0, 0.9, 0.2), 0.018, 6)
+	s.rod("metal", frame, Vector3(0, 0.45, -0.05), Vector3(0, 0.34, 0.55), 0.016, 6)
+	s.rod("metal", frame, Vector3(-0.28, 1.0, -0.42), Vector3(0.28, 1.0, -0.42), 0.014, 6)
+	s.box("metal", frame, Vector3(0, 0.82, 0.45), Vector3(0.36, 0.03, 0.5))
+	s.cyl("metal", Color("#b9bcbf"), Vector3(0, 1.02, 0.4), 0.17, 0.36, 12, 0.8)
+	s.rod("metal", Color("#b9bcbf"), Vector3(0, 1.1, 0.25), Vector3(0, 1.2, 0.12), 0.025, 6)
+	s.box("matte", Color("#c49a5a").lerp(Color("#8a6a40"), v), Vector3(0, 0.95, 0.62), Vector3(0.3, 0.22, 0.2))
+	s.box("matte", Color("#1c1c1e"), Vector3(0, 0.98, 0.0), Vector3(0.12, 0.05, 0.24))
+
+
+## A balloon seller's pole (P2-021, layout [11]): a bamboo pole with a cluster of bright balloons tied at its top.
+static func _balloons(s: Geo.Sink, v: float) -> void:
+	s.rod("matte", Color("#b08a52"), Vector3.ZERO, Vector3(0, 2.1, 0), 0.025, 6)
+	var cols := [Color("#e53935"), Color("#fdd835"), Color("#1e88e5"), Color("#43a047"), Color("#d81b60"), Color("#fb8c00"), Color("#8e24aa")]
+	for k in 11:
+		var a := float(k) * 2.4 + v * 6.0
+		var r := 0.12 + 0.2 * float(k % 3)
+		var c := Vector3(cos(a) * r, 2.25 + 0.16 * float(k % 4), sin(a) * r)
+		s.ball("paint", cols[(k + int(v * 7.0)) % cols.size()], c, Vector3(0.15, 0.19, 0.15), 8)
+
+
+## A Kartavya Path name board (P2-021, sheet C7 and C8): a green panel on two black posts, white lettering bands and
+## an arrow strip (the four scripts are not drawn as text at this distance), facing -Z.
+static func _sign_green(s: Geo.Sink, _v: float) -> void:
+	for x in [-0.82, 0.82]:
+		s.box("metal", Color("#1b1c1d"), Vector3(x, 1.25, 0), Vector3(0.12, 2.5, 0.12))
+	s.box("paint", Color("#1f8a3a"), Vector3(0, 1.75, -0.02), Vector3(1.5, 1.3, 0.05))
+	for k in 4:
+		var w := 1.0 if k % 2 == 0 else 0.8
+		s.box("paint", Color("#f4f4f0"), Vector3(0, 2.25 - float(k) * 0.24, -0.05), Vector3(w, 0.07, 0.01))
+	s.box("paint", Color("#f4f4f0"), Vector3(-0.45, 1.27, -0.05), Vector3(0.3, 0.05, 0.01))
+	s.box("paint", Color("#f4f4f0"), Vector3(0.45, 1.27, -0.05), Vector3(0.3, 0.05, 0.01))
+
+
+## Points every `step` metres along the polyline (and its last point).
+static func _every(pts: PackedVector3Array, step: float) -> Array:
+	var out: Array = [pts[0]]
+	var acc := 0.0
+	var next := step
+	for k in range(1, pts.size()):
+		var a := pts[k - 1]
+		var b := pts[k]
+		var l := a.distance_to(b)
+		while acc + l >= next:
+			out.append(a.lerp(b, (next - acc) / maxf(l, 1e-6)))
+			next += step
+		acc += l
+	if out[-1] != pts[pts.size() - 1]:
+		out.append(pts[pts.size() - 1])
+	return out
+
+
+## A box from a to b (thickness th, from y0 to y1 over the lower end's ground), as plot_kit.gd _seg_box.
+static func _seg_box(s: Geo.Sink, mat: String, col: Color, a: Vector3, b: Vector3, th: float, y0: float, y1: float, extra := 0.0) -> void:
+	var d := Vector2(b.x - a.x, b.z - a.z)
+	var l := d.length()
+	if l < 0.02:
+		return
+	var base := minf(a.y, b.y)
+	var top := maxf(a.y, b.y)
+	var mid := (a + b) * 0.5
+	var h := (top - base) + y1 - y0
+	s.box(mat, col, Vector3(mid.x, base + y0 + h * 0.5, mid.z), Vector3(l + extra, h, th), atan2(-d.y, d.x))
+
+
+static func _wheel(s: Geo.Sink, c: Vector3, r: float, w: float) -> void:
+	var b := Basis(Vector3.BACK, PI * 0.5)
+	s.put("satin", Geo.unit_cyl(WHEEL_SEG), Transform3D(b * Basis.from_scale(Vector3(r, w, r)), c), Color("#1b1b1b"))
+	s.put("metal", Geo.unit_cyl(8), Transform3D(b * Basis.from_scale(Vector3(r * 0.55, w + 0.02, r * 0.55)), c), Color("#8e9396"))
