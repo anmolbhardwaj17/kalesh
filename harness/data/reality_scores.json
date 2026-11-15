@@ -149,6 +149,1032 @@
       "average": 6.4,
       "pass": false,
       "notes": "No lane paint, heavier wear, wetter, open drains under slabs at the edge (drawn flat in the shader, no depth). Below the bar: the photos show patched concrete, setts and broken surfaces, not asphalt; the drain needs real geometry (follow-up)."
+    },
+    {
+      "id": "plot_bins",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/plot_bins.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_bins/01.jpg",
+        "harness/design/reference/reality/plot_bins/05.jpg",
+        "harness/design/reference/reality/plot_bins/00.jpg"
+      ],
+      "scores": {
+        "shape": 2,
+        "size": 6,
+        "material": 4,
+        "wear": 2,
+        "detail": 2,
+        "mounting": 5,
+        "light": 5,
+        "game": 2
+      },
+      "average": 3.5,
+      "pass": false,
+      "notes": "Two plain painted boxes with a flat lid strip and a ball for a bag. Real municipal bins are moulded wheeled bins (domed hinged lid, wheels, handle, embossed maker text) or the twin dry and wet bins on a post; dirt, dents and litter round them. Needs a modelled bin pair, not boxes.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "plot_booth",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/plot_booth.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_booth/00.jpg",
+        "harness/design/reference/reality/plot_booth/06.jpg"
+      ],
+      "scores": {
+        "shape": 4,
+        "size": 7,
+        "material": 4,
+        "wear": 2,
+        "detail": 3,
+        "mounting": 6,
+        "light": 4,
+        "game": 3
+      },
+      "average": 4.13,
+      "pass": false,
+      "notes": "A blue box with a dark slab for a window. Real car park and guard booths have a framed sliding window, a door, a roof overhang, a sign board, a chair and fan inside, faded paint and rust streaks. Size is right. Night: no light inside or over the window; real booths have a tube light.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "plot_guard_hut",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/plot_guard_hut.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_guard_hut/plot_booth_00.jpg",
+        "harness/design/reference/reality/plot_guard_hut/plot_booth_07.jpg"
+      ],
+      "scores": {
+        "shape": 3,
+        "size": 6,
+        "material": 4,
+        "wear": 2,
+        "detail": 2,
+        "mounting": 5,
+        "light": 4,
+        "game": 3
+      },
+      "average": 3.63,
+      "pass": false,
+      "notes": "A plain cream box at the gate. Real guard cabins: window with grille, door, roof slab or tin roof with overhang, stool, sign, wires; stained plaster. Found facing the wall in the data (yaw), the shot turns it. Night: no lamp at the hut or gate.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "plot_barricade",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/plot_barricade.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_barricade/00.jpg",
+        "harness/design/reference/reality/plot_barricade/01.jpg"
+      ],
+      "scores": {
+        "shape": 3,
+        "size": 6,
+        "material": 4,
+        "wear": 2,
+        "detail": 3,
+        "mounting": 5,
+        "light": 5,
+        "game": 3
+      },
+      "average": 3.88,
+      "pass": false,
+      "notes": "Striped panels and a white block with a cone. The real Delhi Police barricade is a yellow steel frame on small wheels with a mesh panel and a red DELHI POLICE plate, chipped and dusty. Shape and lettering missing.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "plot_bench",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/plot_bench.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_bench/00.jpg",
+        "harness/design/reference/reality/plot_bench/03.jpg",
+        "harness/design/reference/reality/plot_bench/06.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 4,
+        "detail": 5,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 5.88,
+      "pass": false,
+      "notes": "Red sandstone slab bench on two blocks, close to the Kartavya Path benches in form and colour. Too clean and sharp edged: no chipped arrises, stains or worn top; slab reads thin from 2 m.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "plot_lamp_lantern",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/plot_lamp_lantern.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_lamp_lantern/03.jpg",
+        "harness/design/reference/reality/plot_lamp_lantern/04.jpg",
+        "harness/design/reference/reality/plot_lamp_lantern/07.jpg"
+      ],
+      "scores": {
+        "shape": 4,
+        "size": 6,
+        "material": 5,
+        "wear": 4,
+        "detail": 3,
+        "mounting": 6,
+        "light": 3,
+        "game": 4
+      },
+      "average": 4.38,
+      "pass": false,
+      "notes": "Reads as a thin black pole; the lantern head is small and plain. The Kartavya Path and Central Vista posts are tall black cast posts with a fluted shaft, base plinth and lantern heads. Night glow to check. Night: the lantern heads stay dark; the real posts are lit warm white.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "plot_generator",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/plot_generator.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_generator/02.jpg",
+        "harness/design/reference/reality/plot_generator/03.jpg"
+      ],
+      "scores": {
+        "shape": 4,
+        "size": 7,
+        "material": 4,
+        "wear": 2,
+        "detail": 2,
+        "mounting": 6,
+        "light": 5,
+        "game": 3
+      },
+      "average": 4.13,
+      "pass": false,
+      "notes": "Grey box with a black panel and a pipe up the wall. Real silent DG sets: louvred canopy, doors with handles, maker branding, control panel, oil stains under, exhaust with rain cap. Placement against the building back is right.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "plot_gate",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/plot_gate.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_gate/00.jpg",
+        "harness/design/reference/reality/plot_gate/01.jpg",
+        "harness/design/reference/reality/plot_gate/03.jpg",
+        "harness/design/reference/reality/plot_gate/04.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 7,
+        "material": 5,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 6,
+        "light": 5,
+        "game": 5
+      },
+      "average": 5.13,
+      "pass": false,
+      "notes": "Masonry piers with a gate leaf; the leaf is plain and hard to read from the street. Real Delhi gates: MS sheet or bar gates in green, black or maroon with patterns, a wicket door, number plates on the piers, rust.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "plot_stand_sign",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/plot_stand_sign.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_stand_sign/02.jpg",
+        "harness/design/reference/reality/plot_stand_sign/05.jpg",
+        "harness/design/reference/reality/plot_stand_sign/06.jpg"
+      ],
+      "scores": {
+        "shape": 4,
+        "size": 6,
+        "material": 4,
+        "wear": 2,
+        "detail": 2,
+        "mounting": 6,
+        "light": 5,
+        "game": 3
+      },
+      "average": 4,
+      "pass": false,
+      "notes": "A yellow panel with a black bar on a rod: no text, no frame. Real boards: blue or green MCD or parking boards with Hindi and English text, a steel frame on two posts, faded and stickered.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "plot_fuel_kiosk",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/plot_fuel_kiosk.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_fuel_kiosk/01.jpg",
+        "harness/design/reference/reality/plot_fuel_kiosk/04.jpg",
+        "harness/design/reference/reality/plot_fuel_kiosk/06.jpg"
+      ],
+      "scores": {
+        "shape": 4,
+        "size": 6,
+        "material": 4,
+        "wear": 3,
+        "detail": 2,
+        "mounting": 6,
+        "light": 3,
+        "game": 3
+      },
+      "average": 3.88,
+      "pass": false,
+      "notes": "White box with a dark glass front and an orange band; canopy is a plain slab. Real pumps: branded canopy fascia (IOCL, HP, BPCL) with stripe and lights, dispensers with displays, price board, air pump, kerbs painted black and yellow. Night: canopy and kiosk unlit; real pumps are the brightest thing on the road.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "parked_hatch",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/parked_hatch.jpg",
+      "refs": [
+        "harness/design/reference/reality/parked_hatch/03.jpg",
+        "harness/design/reference/reality/parked_hatch/04.jpg",
+        "harness/design/reference/reality/parked_hatch/00.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 8,
+        "wear": 6,
+        "detail": 8,
+        "mounting": 7,
+        "light": 8,
+        "game": 8
+      },
+      "average": 7.63,
+      "pass": false,
+      "notes": "Delivered hatch models in Delhi colours, right size, good at 2 and 15 m. Wear is light for Delhi street parking (dust, bumper scuffs); parked tight rows read right.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "parked_scooter",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/parked_scooter.jpg",
+      "refs": [
+        "harness/design/reference/reality/parked_scooter/00.jpg",
+        "harness/design/reference/reality/parked_scooter/02.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 8
+      },
+      "average": 7.25,
+      "pass": false,
+      "notes": "Delivered scooter and bike models parked in gali rows: right. Paint is a little clean; real ones carry dust covers, helmets and stickers.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "parked_auto",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/parked_auto.jpg",
+      "refs": [
+        "harness/design/reference/reality/parked_auto/00.jpg",
+        "harness/design/reference/reality/parked_auto/01.jpg",
+        "harness/design/reference/reality/parked_auto/05.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 8,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 6,
+        "light": 7,
+        "game": 8
+      },
+      "average": 7.25,
+      "pass": false,
+      "notes": "Delivered green and yellow CNG auto model, correct for Delhi. Parked out on the carriageway edge rather than at a stand or kerb line; little dust on the hood.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "parked_taxi",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/parked_taxi.jpg",
+      "refs": [
+        "harness/design/reference/reality/parked_taxi/03.jpg",
+        "harness/design/reference/reality/parked_taxi/parked_hatch_00.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 7,
+        "material": 5,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 6,
+        "light": 6,
+        "game": 5
+      },
+      "average": 5.25,
+      "pass": false,
+      "notes": "Taxi kind keeps the stand-in parts (no model): a generic white car with no Delhi taxi signs (yellow plate, roof sign, black and yellow or white fleet livery).",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "parked_erick",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/parked_erick.jpg",
+      "refs": [
+        "harness/design/reference/reality/parked_erick/00.jpg",
+        "harness/design/reference/reality/parked_erick/03.jpg",
+        "harness/design/reference/reality/parked_erick/04.jpg"
+      ],
+      "scores": {
+        "shape": 3,
+        "size": 6,
+        "material": 4,
+        "wear": 2,
+        "detail": 2,
+        "mounting": 6,
+        "light": 5,
+        "game": 3
+      },
+      "average": 3.88,
+      "pass": false,
+      "notes": "Stand-in e-rickshaw: a blue box with a canopy. Real e-rickshaws: open bench seats front and back, steel frame, coloured canopy with side flaps, three wheels, battery box, route stickers.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "wall_compound",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/wall_compound.jpg",
+      "refs": [
+        "harness/design/reference/reality/wall_compound/00.jpg",
+        "harness/design/reference/reality/wall_compound/04.jpg",
+        "harness/design/reference/reality/wall_compound/01.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 5,
+        "mounting": 6,
+        "light": 6,
+        "game": 6
+      },
+      "average": 5.88,
+      "pass": false,
+      "notes": "Plastered compound walls with grille tops and piers: right family. Plaster too even, no paint bands, no posters, no stains along the foot; some short runs read as lone pillars.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "wall_railing",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/wall_railing.jpg",
+      "refs": [
+        "harness/design/reference/reality/wall_railing/06.jpg",
+        "harness/design/reference/reality/wall_railing/07.jpg",
+        "harness/design/reference/reality/wall_railing/04.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 4,
+        "detail": 5,
+        "mounting": 6,
+        "light": 6,
+        "game": 6
+      },
+      "average": 5.75,
+      "pass": false,
+      "notes": "Black bar railing on a low base: right type for CP. Uniform and clean; real ones have bent bars, paint loss, rust at the foot.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "wall_chain",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/wall_chain.jpg",
+      "refs": [
+        "harness/design/reference/reality/wall_chain/03.jpg",
+        "harness/design/reference/reality/wall_chain/04.jpg",
+        "harness/design/reference/reality/wall_chain/kit_board_06.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 5,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 6,
+      "pass": false,
+      "notes": "Short posts with hanging chains along the Kartavya Path lawns: right kind and place. Posts plain; real ones are sandstone or cast iron with caps.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "veg_tree_neem",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/veg_tree_neem.jpg",
+      "refs": [
+        "harness/design/reference/reality/veg_tree_neem/04.jpg",
+        "harness/design/reference/reality/veg_tree_neem/05.jpg",
+        "harness/design/reference/reality/veg_tree_neem/01.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 7
+      },
+      "average": 6.38,
+      "pass": false,
+      "notes": "Fair street trees with trunks and crowns; reads as a tree at 15 and 60 m. Crown too smooth and even for neem (fine pinnate leaves, open drooping crown), trunk without whitewash band seen on roadside trees.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "veg_bush_bougainvillea",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/veg_bush_bougainvillea.jpg",
+      "refs": [
+        "harness/design/reference/reality/veg_bush_bougainvillea/03.jpg",
+        "harness/design/reference/reality/veg_bush_bougainvillea/02.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 7,
+        "material": 5,
+        "wear": 6,
+        "detail": 5,
+        "mounting": 6,
+        "light": 5,
+        "game": 5
+      },
+      "average": 5.5,
+      "pass": false,
+      "notes": "Pink blobs on green: colour right, form too round and flat shaded. Real bougainvillea drapes over walls and medians in arching sprays with papery bracts and woody stems.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "veg_bush_hedge",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/veg_bush_hedge.jpg",
+      "refs": [
+        "harness/design/reference/reality/veg_bush_hedge/00.jpg",
+        "harness/design/reference/reality/veg_bush_hedge/07.jpg",
+        "harness/design/reference/reality/veg_bush_hedge/01.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 5,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 6.13,
+      "pass": false,
+      "notes": "Clipped hedges along the lawns: right form and place. Surface a little noisy close up and edges too soft for clipped box hedges.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "lamp_street_pole",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/lamp_street_pole.jpg",
+      "refs": [
+        "harness/design/reference/reality/lamp_street_pole/00.jpg",
+        "harness/design/reference/reality/lamp_street_pole/03.jpg",
+        "harness/design/reference/reality/lamp_street_pole/06.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 6,
+        "material": 5,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 6,
+        "light": 6,
+        "game": 5
+      },
+      "average": 5.13,
+      "pass": false,
+      "notes": "The road lamp poles are thin and plain and hard to pick out in the frames. Real Delhi road lights: tall octagonal galvanised poles with a curved single or double arm and LED heads, base box, posters and cables.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_shop",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/kit_shop.jpg",
+      "refs": [
+        "harness/design/reference/reality/kit_shop/01.jpg",
+        "harness/design/reference/reality/kit_shop/05.jpg",
+        "harness/design/reference/reality/kit_shop/00.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 8,
+        "light": 8,
+        "game": 7
+      },
+      "average": 7.25,
+      "pass": false,
+      "notes": "Bazaar shop front: counters, glass, boards, door, shutter and goods. Close to the Chandni Chowk photos; boards and wires a bit sparse and the goods thin at 2 m.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_door",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/kit_door.jpg",
+      "refs": [
+        "harness/design/reference/reality/kit_door/01.jpg",
+        "harness/design/reference/reality/kit_door/00.jpg",
+        "harness/design/reference/reality/kit_door/03.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 8,
+        "wear": 8,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "average": 7.25,
+      "pass": false,
+      "notes": "Owner door image on a timber frame: wear and colour match the gali photos. Frame depth and the step are a little shallow; hardware is flat.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_shutpaint",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/kit_shutpaint.jpg",
+      "refs": [
+        "harness/design/reference/reality/kit_shutpaint/02.jpg",
+        "harness/design/reference/reality/kit_shutpaint/07.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7,
+        "game": 7
+      },
+      "average": 7.13,
+      "pass": false,
+      "notes": "Rolling shutter with the owner image, half raised with the shop inside: reads right. Lock and handle detail flat; bottom bar clean.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_awning",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/kit_awning.jpg",
+      "refs": [
+        "harness/design/reference/reality/kit_awning/kit_shop_05.jpg",
+        "harness/design/reference/reality/kit_awning/kit_shop_01.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 6.13,
+      "pass": false,
+      "notes": "Striped cloth awning over a stall: right idea. Cloth reads stiff and new; real Janpath awnings sag, are faded and patched, and have tarpaulin extensions and hanging goods.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_board",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/kit_board.jpg",
+      "refs": [
+        "harness/design/reference/reality/kit_board/kit_shop_05.jpg",
+        "harness/design/reference/reality/kit_board/kit_shop_01.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6
+      },
+      "average": 6.38,
+      "pass": false,
+      "notes": "Shop boards with Hindi lettering on a brick facade: busy and plausible. Lettering scale and layout repeat; flex boards lack the curl and tears of the photos.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_vboard",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/kit_vboard.jpg",
+      "refs": [
+        "harness/design/reference/reality/kit_vboard/add_00.jpg",
+        "harness/design/reference/reality/kit_vboard/add_01.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 5,
+        "mounting": 7,
+        "light": 7,
+        "game": 6
+      },
+      "average": 6.13,
+      "pass": false,
+      "notes": "Paharganj hotel verticals and boards: right type. Fewer and smaller than the real stacks of LED and glow boards; night to judge the LED lettering.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_balcony",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/kit_balcony.jpg",
+      "refs": [
+        "harness/design/reference/reality/kit_balcony/03.jpg",
+        "harness/design/reference/reality/kit_balcony/01.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 6.13,
+      "pass": false,
+      "notes": "Balcony slabs with green bar railings and window grilles: right family. Railings repeat the same pattern and colour across the facade; real ones mix patterns, add clothes, plants and covers.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_ac",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/kit_ac.jpg",
+      "refs": [
+        "harness/design/reference/reality/kit_ac/01.jpg",
+        "harness/design/reference/reality/kit_ac/kit_shutpaint_00.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 6,
+        "material": 5,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 6,
+        "light": 5,
+        "game": 5
+      },
+      "average": 5,
+      "pass": false,
+      "notes": "Outdoor AC units are small and hard to find in the frames; where seen they are plain boxes. Real units: grille fan face, side fins, brackets, drip pipe and a stain under.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_stair",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/kit_stair.jpg",
+      "refs": [
+        "harness/design/reference/reality/kit_stair/03.jpg",
+        "harness/design/reference/reality/kit_stair/00.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 6,
+        "material": 6,
+        "wear": 5,
+        "detail": 5,
+        "mounting": 6,
+        "light": 6,
+        "game": 6
+      },
+      "average": 5.75,
+      "pass": false,
+      "notes": "Outside stair with green railing on the facade: present and readable. Steps thin and the stair floats a little off the wall; real ones are concrete with MS railings, stained and stacked with pots.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_tank",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/kit_tank.jpg",
+      "refs": [
+        "harness/design/reference/reality/kit_tank/00.jpg",
+        "harness/design/reference/reality/kit_tank/02.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 6,
+        "material": 5,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 6,
+        "light": 5,
+        "game": 5
+      },
+      "average": 5,
+      "pass": false,
+      "notes": "Roof tanks are only visible from above and read as plain black cylinders. Real roofs: black or blue plastic tanks with ribs and lids on brick stands, pipes, several per roof.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "infra_fly_t1_piers",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/infra_fly_t1_piers.jpg",
+      "refs": [
+        "harness/design/reference/reality/infra_fly_t1_piers/00.jpg",
+        "harness/design/reference/reality/infra_fly_t1_piers/05.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 7,
+        "material": 5,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 7,
+        "light": 4,
+        "game": 5
+      },
+      "average": 5.13,
+      "pass": false,
+      "notes": "Concrete piers and deck underside: right mass and placement at ITO. Concrete too clean and uniform; real T beam flyover piers carry posters, paan stains, cable runs, pigeon marks and painted bands. Night: the underside is dark with no lamps under the deck.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "infra_fob_b4_fobs",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/infra_fob_b4_fobs.jpg",
+      "refs": [
+        "harness/design/reference/reality/infra_fob_b4_fobs/00.jpg",
+        "harness/design/reference/reality/infra_fob_b4_fobs/04.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 4,
+        "detail": 5,
+        "mounting": 6,
+        "light": 4,
+        "game": 6
+      },
+      "average": 5.5,
+      "pass": false,
+      "notes": "PWD steel FOB with blue members, roof sheets and stairs: right type. Members thin and clean; real ones carry ads, rust and patched roof sheets, and lifts at the ends. Night: no lights on the deck or stairs.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "infra_fob_b3_fobs",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/infra_fob_b3_fobs.jpg",
+      "refs": [
+        "harness/design/reference/reality/infra_fob_b3_fobs/02.jpg",
+        "harness/design/reference/reality/infra_fob_b3_fobs/infra_fob_b4_fobs_04.jpg"
+      ],
+      "scores": {
+        "shape": 4,
+        "size": 6,
+        "material": 4,
+        "wear": 3,
+        "detail": 3,
+        "mounting": 6,
+        "light": 4,
+        "game": 4
+      },
+      "average": 4.25,
+      "pass": false,
+      "notes": "ITO skywalk drawn as a thin white slab on posts. The real skywalk has an arched steel roof with polycarbonate sheets, glazed sides and big stair towers. Night: the skywalk is dark.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "infra_sub_s4_theads",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/infra_sub_s4_theads.jpg",
+      "refs": [
+        "harness/design/reference/reality/infra_sub_s4_theads/01.jpg",
+        "harness/design/reference/reality/infra_sub_s4_theads/05.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 4,
+        "wear": 2,
+        "detail": 4,
+        "mounting": 7,
+        "light": 4,
+        "game": 5
+      },
+      "average": 4.88,
+      "pass": false,
+      "notes": "Subway mouth with ramp walls and railing: right layout. Clean white walls with no tiles, posters, stains or lights at the mouth; real Delhi subways are tiled and grimy. Night: the white walls glow flat; no lamps at the mouth.",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

@@ -1,0 +1,180 @@
+// Reference photos for the reality match (P2-069): free, dated photos of the real thing from Wikimedia Commons.
+//   node harness/bin/reality.mjs refs-find <id ...>      search, download candidates and write a numbered contact sheet
+//                                                       per object: harness/reports/reality/refs/<id>_candidates.jpg
+//   node harness/bin/reality.mjs refs-pick <id> 2,5,7    keep those candidates: copies to harness/design/reference/reality/
+//                                                       <id>/ (about 760 px JPEG) and records source URL, date, author and
+//                                                       licence in harness/data/reality_refs.json (merged into the catalog)
+// Dates come from the photo's EXIF DateTimeOriginal (else the upload date, marked basis upload). Photos before
+// MIN_YEAR are left out (OWNER_EYE: old photos are never used for surfaces, signs or colours).
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+
+export const MIN_YEAR = 2014;
+const UA = 'kalesh-reference-research/1.0 (game reference board)';
+const FREE = /^(CC BY|CC0|CC-BY|Public domain|PD|CC BY-SA|Attribution|GODL)/i;
+
+/** Commons search words per catalog id (the real thing, in Delhi or the closest Indian city). */
+export const QUERIES = {
+  plot_bins: { cats: ['Waste containers in India'], q: ['dustbin Delhi street', 'garbage bin India street'], must: 'bin|waste|garbage|dust|trash|litter' },
+  plot_booth: { cats: ['Kiosks in India'], q: ['parking booth India', 'parking attendant booth', 'toll booth India'], must: 'booth|kiosk|cabin|parking|toll' },
+  plot_guard_hut: { cats: ['Sentry boxes'], q: ['security cabin India', 'guard post India gate'], must: 'india|delhi|mumbai|kolkata|bangalore|bengaluru|chennai|hyderabad|indian' },
+  plot_barricade: { cats: ['Delhi Police'], q: ['police barricade Delhi', 'barricade Delhi road'], must: 'barricade|barrier' },
+  plot_bench: { cats: ['Benches in India', 'Kartavya Path'], q: [] },
+  plot_lamp_lantern: { cats: ['Kartavya Path', 'Lamp posts in India'], q: [] },
+  plot_generator: { cats: [], q: ['diesel generator India', 'generator set India', 'DG set'], must: 'generator|genset|dg set' },
+  plot_gate: { cats: ['Gates in Delhi'], q: [] },
+  plot_stand_sign: { cats: ['Signs in Delhi'], q: [] },
+  plot_fuel_kiosk: { cats: ['Petrol stations in India'], q: [] },
+  parked_hatch: { cats: ['Car parks in India'], q: ['parked cars Delhi street', 'Maruti Swift India'], must: 'car|park|maruti|swift|hatch' },
+  parked_scooter: { cats: ['Motor scooters in India'], q: [] },
+  parked_auto: { cats: ['Bajaj RE'], q: ['auto rickshaw Delhi'], must: 'auto|rickshaw|bajaj' },
+  parked_taxi: { cats: [], q: ['Delhi taxi', 'taxi New Delhi', 'Mumbai taxi Premier Padmini'], must: 'taxi|cab' },
+  parked_erick: { cats: ['Electric rickshaws in India'], q: [] },
+  wall_compound: { cats: ['Boundary walls in India', 'Walls in India'], q: [] },
+  wall_railing: { cats: ['Railings in India', 'Fences in Delhi'], q: [] },
+  wall_chain: { cats: ['Kartavya Path'], q: ['chain bollards India Gate', 'bollards chain Delhi'], must: '' },
+  veg_tree_neem: { cats: ['Azadirachta indica in Delhi', 'Azadirachta indica in India'], q: [] },
+  veg_bush_bougainvillea: { cats: ['Bougainvillea in India'], q: [] },
+  veg_bush_hedge: { cats: ['Hedges in India', 'Kartavya Path'], q: [] },
+  lamp_street_pole: { cats: ['Street lights in Delhi', 'Street lights in India'], q: [] },
+  kit_shop: { cats: ['Chandni Chowk', 'Shops in Delhi'], q: [] },
+  kit_door: { cats: ['Doors in Delhi', 'Old Delhi'], q: [], must: 'door|gate|haveli|entrance' },
+  kit_shutpaint: { cats: ['Roller shutters in India', 'Roller shutters'], q: [], must: 'india|delhi|mumbai|kolkata|indian|shop' },
+  kit_awning: { cats: ['Janpath', 'Markets in Delhi', 'Street vendors in Delhi'], q: [] },
+  kit_board: { cats: ['Signs in India', 'Shops in Delhi'], q: [] },
+  kit_vboard: { cats: ['Paharganj'], q: [], must: 'hotel|sign|bazaar|night|street' },
+  kit_balcony: { cats: ['Balconies in India', 'Houses in Delhi'], q: [] },
+  kit_ac: { cats: ['Air conditioners in India'], q: ['air conditioner units building India'], must: 'air|ac |conditioner|split' },
+  kit_stair: { cats: ['Houses in Delhi', 'External staircases'], q: [], must: 'india|delhi|stair|indian' },
+  kit_tank: { cats: ['Water tanks in India'], q: [] },
+  infra_fly_t1_piers: { cats: ['Road bridges in Delhi'], q: ['flyover Delhi', 'ITO flyover'], must: 'flyover|overpass|bridge' },
+  infra_fob_b4_fobs: { cats: ['Footbridges in India', 'Footbridges in Delhi'], q: ['foot over bridge Delhi', 'foot overbridge India'], must: 'bridge|fob|skywalk|overbridge' },
+  infra_fob_b3_fobs: { cats: ['Footbridges in India'], q: ['skywalk Delhi', 'ITO skywalk', 'foot over bridge Delhi'], must: 'bridge|fob|skywalk|overbridge' },
+  infra_sub_s4_theads: { cats: ['Underpasses in India'], q: ['pedestrian subway Delhi', 'India Gate subway'], must: 'subway|underpass|tunnel' },
+};
+
+const strip = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
+
+async function api(params) {
+  const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ format: 'json', origin: '*', ...params });
+  // Commons throttles bursts ("too many requests"): one call every 1.5 s, long back-off on a refusal
+  for (let i = 0; i < 4; i++) {
+    await new Promise((r) => setTimeout(r, 1500));
+    try { const r = await fetch(u, { headers: { 'User-Agent': UA } }); if (r.ok) { const t = await r.text(); if (t.startsWith('{')) return JSON.parse(t); } } catch { /* retry */ }
+    await new Promise((r) => setTimeout(r, 15000 * (i + 1)));
+  }
+  return {};
+}
+
+/** The date of a Commons file: EXIF original if there is one, else the upload date. */
+export function photoDate(meta, uploaded) {
+  const d = strip(meta?.DateTimeOriginal?.value);
+  const m = /(\d{4})[-:](\d{2})[-:](\d{2})/.exec(d) || /(\d{4})/.exec(d);
+  if (m && Number(m[1]) > 1990) return { date: m[2] ? `${m[1]}-${m[2]}-${m[3]}` : m[1], year: Number(m[1]), basis: 'exif' };
+  const u = /(\d{4})-(\d{2})-(\d{2})/.exec(uploaded || '');
+  return u ? { date: `${u[1]}-${u[2]}-${u[3]}`, year: Number(u[1]), basis: 'upload' } : { date: null, year: 0, basis: 'none' };
+}
+
+/** Searches and downloads up to `max` candidates per id; returns the candidate list and writes a contact sheet. */
+export async function findRefs(id, { root, max = 12 } = {}) {
+  const spec = QUERIES[id];
+  if (!spec) throw new Error(`refs: no search words for ${id} (add them to tools/reality/refs.mjs QUERIES)`);
+  const qs = [...(spec.cats || []).map((c) => `cat:${c}`), ...(spec.q || [])];
+  const must = spec.must ? new RegExp(spec.must, 'i') : null;
+  const dir = path.join(root, 'harness', 'reports', 'reality', 'refs', id);
+  fs.mkdirSync(dir, { recursive: true });
+  const seen = new Map();
+  for (const f of fs.readdirSync(dir)) if (/^c\d+\.jpg$/.test(f)) fs.unlinkSync(path.join(dir, f));
+  for (const q of qs) {
+    // 'cat:<Category name>' lists a curated Commons category (newest first); anything else is a full text search
+    const info = { prop: 'imageinfo', iiprop: 'url|extmetadata|timestamp|size', iiurlwidth: 900 };
+    const j = q.startsWith('cat:')
+      ? await api({ action: 'query', generator: 'categorymembers', gcmtitle: `Category:${q.slice(4)}`, gcmtype: 'file', gcmlimit: 40, gcmsort: 'timestamp', gcmdir: 'desc', ...info })
+      : await api({ action: 'query', generator: 'search', gsrsearch: `${q} filetype:bitmap`, gsrnamespace: 6, gsrlimit: 20, ...info });
+    for (const p of Object.values(j.query?.pages || {})) {
+      const ii = p.imageinfo?.[0];
+      if (!ii || seen.has(p.title)) continue;
+      const m = ii.extmetadata || {};
+      const lic = strip(m.LicenseShortName?.value);
+      if (!FREE.test(lic)) continue;
+      const desc = strip(m.ImageDescription?.value);
+      if (must && !must.test(`${p.title} ${desc} ${strip(m.Categories?.value)}`)) continue;
+      const d = photoDate(m, ii.timestamp);
+      if (d.year < MIN_YEAR) continue;
+      if (ii.width < 500) continue;
+      seen.set(p.title, { title: p.title.replace(/^File:/, ''), url: ii.descriptionurl, thumb: ii.thumburl, date: d.date, basis: d.basis, author: strip(m.Artist?.value).slice(0, 60), lic, q, desc: desc.slice(0, 160) });
+    }
+    if (seen.size >= max * 2) break;
+  }
+  const list = [...seen.values()].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, max);
+  // a contact sheet of 8 (two rows) is enough to pick from
+  const out = [];
+  for (const [i, c] of list.entries()) {
+    const f = path.join(dir, `c${i}.jpg`);
+    try {
+      if (!fs.existsSync(f)) {
+        const r = await fetch(c.thumb, { headers: { 'User-Agent': UA } });
+        if (!r.ok) continue;
+        await sharp(Buffer.from(await r.arrayBuffer())).resize(760, 760, { fit: 'inside' }).jpeg({ quality: 76 }).toFile(f);
+      }
+      out.push({ n: i, file: f, ...c });
+    } catch { /* skip a broken file */ }
+  }
+  fs.writeFileSync(path.join(dir, 'candidates.json'), JSON.stringify(out, null, 1));
+  // contact sheet: 4 across, numbered
+  const cw = 400, chh = 260;
+  const comps = [];
+  for (const [k, c] of out.entries()) {
+    const img = await sharp(c.file).resize(cw, chh - 22, { fit: 'cover' }).toBuffer();
+    const lab = Buffer.from(`<svg width="${cw}" height="22"><rect width="100%" height="100%" fill="#222"/><text x="6" y="16" font-family="Helvetica" font-size="13" fill="#ff0">${c.n}</text><text x="30" y="16" font-family="Helvetica" font-size="12" fill="#eee">${String(c.date)} ${c.title.slice(0, 44).replace(/[<&]/g, '')}</text></svg>`);
+    comps.push({ input: lab, left: (k % 4) * cw, top: Math.floor(k / 4) * chh }, { input: img, left: (k % 4) * cw, top: Math.floor(k / 4) * chh + 22 });
+  }
+  const sheet = path.join(root, 'harness', 'reports', 'reality', 'refs', `${id}_candidates.jpg`);
+  if (out.length) await sharp({ create: { width: 4 * cw, height: Math.ceil(out.length / 4) * chh, channels: 3, background: '#111' } }).composite(comps).jpeg({ quality: 72 }).toFile(sheet);
+  return { id, candidates: out.length, sheet: out.length ? sheet : null };
+}
+
+/** Keeps candidates n of an id: copies them into the reference folder and records them. */
+export function pickRefs(id, ns, { root, from = id, append = false }) {
+  const dir = path.join(root, 'harness', 'reports', 'reality', 'refs', from);
+  const cands = JSON.parse(fs.readFileSync(path.join(dir, 'candidates.json'), 'utf8'));
+  const keep = path.join(root, 'harness', 'design', 'reference', 'reality', id);
+  fs.mkdirSync(keep, { recursive: true });
+  const refsFile = path.join(root, 'harness', 'data', 'reality_refs.json');
+  const all = fs.existsSync(refsFile) ? JSON.parse(fs.readFileSync(refsFile, 'utf8')) : { _doc: '', refs: {} };
+  all._doc = 'Reference photos of the reality match (P2-069, tools/reality/refs.mjs): per catalog id the kept photos (file in harness/design/reference/reality/<id>/, the Commons page, the date with its basis: exif = taken, upload = uploaded, author, licence). Merged into harness/data/reality_catalog.json.';
+  if (!append || !all.refs[id]) all.refs[id] = [];
+  for (const n of ns) {
+    const c = cands.find((x) => x.n === n);
+    if (!c) throw new Error(`refs-pick ${id}: no candidate ${n}`);
+    const f = path.join(keep, `${from === id ? '' : from + '_'}${String(n).padStart(2, '0')}.jpg`);
+    fs.copyFileSync(c.file, f);
+    all.refs[id].push({ file: path.relative(root, f).split(path.sep).join('/'), url: c.url, date: c.date, basis: c.basis, author: c.author, lic: c.lic, title: c.title });
+  }
+  fs.writeFileSync(refsFile, JSON.stringify(all, null, 2) + '\n');
+  return all.refs[id];
+}
+
+/** Adds one named Commons file (its title, with or without "File:") to an object's kept photos. */
+export async function addRef(id, title, { root }) {
+  const t = title.startsWith('File:') ? title : `File:${title}`;
+  const j = await api({ action: 'query', titles: t, prop: 'imageinfo', iiprop: 'url|extmetadata|timestamp|size', iiurlwidth: 900 });
+  const p = Object.values(j.query?.pages || {})[0];
+  const ii = p?.imageinfo?.[0];
+  if (!ii) throw new Error(`refs-add: no Commons file ${t}`);
+  const m = ii.extmetadata || {};
+  const d = photoDate(m, ii.timestamp);
+  const keep = path.join(root, 'harness', 'design', 'reference', 'reality', id);
+  fs.mkdirSync(keep, { recursive: true });
+  const refsFile = path.join(root, 'harness', 'data', 'reality_refs.json');
+  const all = fs.existsSync(refsFile) ? JSON.parse(fs.readFileSync(refsFile, 'utf8')) : { refs: {} };
+  const list = (all.refs[id] ||= []);
+  const f = path.join(keep, `add_${String(list.length).padStart(2, '0')}.jpg`);
+  const r = await fetch(ii.thumburl, { headers: { 'User-Agent': UA } });
+  if (!r.ok) throw new Error(`refs-add: download failed ${r.status}`);
+  await sharp(Buffer.from(await r.arrayBuffer())).resize(760, 760, { fit: 'inside' }).jpeg({ quality: 76 }).toFile(f);
+  list.push({ file: path.relative(root, f).split(path.sep).join('/'), url: ii.descriptionurl, date: d.date, basis: d.basis, author: strip(m.Artist?.value).slice(0, 60), lic: strip(m.LicenseShortName?.value), title: p.title.replace(/^File:/, '') });
+  fs.writeFileSync(refsFile, JSON.stringify(all, null, 2) + '\n');
+  return list;
+}

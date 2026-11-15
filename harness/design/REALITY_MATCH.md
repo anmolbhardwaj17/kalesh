@@ -36,3 +36,11 @@ Anmol 2026-11-14: "even when I send back images, see if this image is better or 
 - No visible repetition from far: tiling surfaces use anti-tiling (stochastic or rotated tiling, a large-scale macro variation layer, and decals placed by rules: stains under sills, cracks, patches), and a repetition check on the 60 m shot (a pattern repeating more than a few times across the frame fails).
 - Detail at two scales: a near detail layer that fades out with distance and a far macro layer, so it is never grainy close up or a fine noise far away; mipmaps and anisotropic filtering on.
 - The art reviewer and the verifier read the three distance shots before an image texture replaces anything.
+
+## Commands (P2-069)
+- `node harness/bin/reality.mjs catalog`: every object kind from the code and the baked data, with usage and areas, into harness/data/reality_catalog.json. Kinds the owner asked for that the game does not draw are listed as missing.
+- `node harness/bin/reality.mjs jobs`, then `shoot` (off screen, the scenarios reality_shots and reality_shots_night; `--ids a,b` for a few): the objects of harness/data/reality_sweep.json alone (front, three quarter, close) and at eye height from 2, 15 and 60 m, day and night.
+- `refs-find <id>`, `refs-pick <id> 1,3`, `refs-add <id> <Commons file>`: dated free reference photos, kept in harness/design/reference/reality/<id>/ with source, date and licence in harness/data/reality_refs.json.
+- `sheet <id>` or `sheet --all`: harness/reports/reality/<id>.jpg. `score <id> --shape n ... --note "..."`: writes the score and the sheet. `list`, `coverage`, `status <id> in_progress`.
+- The dashboard Props page (/props): every kind with photos, shots, score, usage and status. The owner's redo marks land in harness/state/props_redo.jsonl; `reality.mjs requests` lists the open ones for the orchestrator, `requests --ack <rid> --task <id>` closes one.
+- `dupes`: near-duplicate prop definitions in the game code (the registry rule: one shared definition per prop kind).

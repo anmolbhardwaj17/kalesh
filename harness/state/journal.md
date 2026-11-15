@@ -942,6 +942,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 18:09 [P2-102] edited: desc+, accept+
 - 2026-11-15 18:13 [P2-117] added: In-game time of day switch for the owner's play copy
 - 2026-11-15 18:13 [P2-118] added: Mouse look while driving (free look with auto recentre)
+- 2026-11-15 18:13 [P2-069] start (attempt 1): Reality match tooling: object catalog, reference vs game sheets, scores, dashboard
 - 2026-11-15 18:28 [P2-107] start (attempt 1): Reel pipeline: cinematic camera rig and reel renderer
 - 2026-11-15 18:28 [P2-107] done: Cinematic camera rig (spline paths, dolly zoom, rack focus, shake, speed ramps, time-lapse keys), reel.mjs renderer (Movie Maker 60 fps 9:16 and 16:9, stills with pan and zoom, ffmpeg cuts incl. J and L cuts, punch-in and pull-out, whip, invisible, impact, montage, text, KALESH title, sound bed and effects), drawing animator. Sample 10.25 s reel renders smoothly (615 frames, even pacing); a 25 s reel takes about 5 minutes. Self-check: typecheck, vitest 1229, Godot 207, quick 14/14.
 - 2026-11-15 18:45 mentor message mmwhuxzdk handled: Yes: harness/reports/reels/2026-11-15/reel.mp4 (machinery test, old orange look).
@@ -997,3 +998,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 19:33 [P2-120] added: Brutal audit of the reel system (director, cinematography, editing, styling)
 - 2026-11-15 19:33 [P2-120] deps now: P2-119
 - 2026-11-15 19:43 [P2-119] edited: desc+
+- 2026-11-15 19:45 [P2-069] start (attempt 1): Reality match tooling: object catalog, reference vs game sheets, scores, dashboard
+- 2026-11-15 19:45 [P2-069] done: Prop registry and validator: reality.mjs (catalog 220 kinds, shoot, sheet, score, redo requests, dupes, reference search), Props page on the dashboard (/props) where the owner marks redo with a note (props_redo.jsonl), 36 objects swept day and night with real photos; all under 8 (bins 3.5 worst, parked hatch 7.6 best). Self-check: typecheck, vitest 1239 and Godot tests, quick 12/12.
+- 2026-11-15 19:45 [P2-110] edited: desc+
