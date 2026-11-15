@@ -845,3 +845,8 @@ By: builder, P2-104.
 - The 13 legacy partial tasks are debt that gates the phase but does not count against the new one-partial-per-lane limit, since their follow-ups wait for the golden street.
 - Look judging under LOW USAGE MODE changes to the zone judge pattern at the weekly reset (P2-128): scripts and the task verifier judge look tasks on board views and walk shots; the strong independent judge runs once per zone asking to become final. The judge and reel critic exams run after the reset.
 - Reels stop until the rulebook, engine cleanup, scout, blur, preflight and critic exist (reel audit D1): the first reel P2-180 depends on them.
+
+## 2026-11-15: Owner answers on the audit plan decisions (inbox, his words recorded)
+- Reels: 3 a week from a weekly list he ticks; music from his folder (he adds more); no poster characters over game footage; title card about 1.2 s; "built with AI agents" is not said publicly; no phone check, we set text sizes ourselves and judge them on a phone-size preview; the wordmark file stays as uploaded; no collage reels until bigger pieces exist; no baked music on Twitter unless the track's rights allow it; first reel is the satellite to street dive at India Gate; he approves each of the first five reels.
+- Art requests: no weekly cap of 15; more cards are fine.
+- Explained and pending his answer: the golden street, the target frames (item 2), the reel reference board (we build it, he does not need one), the one line per reel, the honest limit.
