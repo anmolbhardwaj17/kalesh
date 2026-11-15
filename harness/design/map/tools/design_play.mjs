@@ -239,7 +239,7 @@ export const MISSIONS = [
   m('M42', 4, 'fixer', 'The fire night (flashback)', [], ['PD-06'], ''),
   m('M43', 4, 'driver', 'Settlement', [['seva', 'ina', 'auto', 'over the AIIMS flyover'], ['ina', 'jln', 'auto', 'Barapullah to the stadium ramp'], ['jln', 'rangrez', 'auto', 'lose them in Rangrez Gali']], ['SS-01', 'SS-07'], 'The chase leaves the Barapullah at its only mid ramp. Bittu beats the train at Chhota Phatak and the gate comes down behind him.'),
   m('M44', 4, 'driver', 'Malcha', [['ridge_mid', 'malcha_x', 'auto', 'the fare down the forest road'], ['malcha_x', 'malcha', 'auto', 'back to the Mahal']], ['RG-03', 'RG-H1', 'RG-01'], 'She hails him at Purani Rangshala on the Upper Ridge Road, in fog, with no street lights.'),
-  m('M45', 4, 'cop', 'Maa', [['thana', 'babu', 'car', 'home']], ['IT-01'], 'Proposal: Malti Rana lives in Babu Colony, government quarters ten minutes on foot from the station.'),
+  m('M45', 4, 'cop', 'Maa', [['thana', 'babu', 'car', 'home']], ['IT-01'], 'Malti Rana lives in Babu Colony, government quarters ten minutes on foot from the station (decision 10).'),
   m('M46', 4, 'all', 'Bulldozers', [['highcourt', 'bela', 'car', 'Danny races the stay order on a borrowed motorcycle']], ['IT-S1', 'JP-05'], 'A fast bike, timed at car speeds. Two routes: Mathura Road and ITO, or the tunnel.'),
   m('M47', 4, 'cop', 'Gullu ki Maa / The witness', [['bela', 'shelter', 'car', 'to the shelter (shoot path)']], ['JP-05', 'JP-01'], 'Refuse path: on foot under the viaduct.'),
   m('M48', 4, 'fixer', 'Records', [['seva', 'ina', 'scooter', 'the subway and the market lanes']], ['SS-01', 'SS-02'], ''),
@@ -261,7 +261,7 @@ export const MISSIONS = [
   m('M64', 5, 'driver', 'Darwaza', [], ['PD-06'], ''),
   m('M65', 5, 'all', 'Rampart', [], ['PD-S1'], ''),
   m('M66', 5, 'all', '6:10', [], ['PD-S1'], ''),
-  m('M67', 5, 'all', 'Aakhri sawari', [], ['PD-01', 'PD-02', 'PD-03'], 'Proposal: at dawn the walking street is open to vehicles. Bittu drives the empty Chandni Chowk once, from the Red Fort to the mosque at its end: 1.35 km, under 3 minutes. The street he could never drive.'),
+  m('M67', 5, 'all', 'Aakhri sawari', [], ['PD-01', 'PD-02', 'PD-03'], 'At dawn the walking street is open to vehicles. Bittu drives the empty Chandni Chowk once, from the Red Fort to the mosque at its end: 1.35 km, under 3 minutes. The street he could never drive.'),
 ];
 
 // Key trips for the drive time table: [from, to, label].

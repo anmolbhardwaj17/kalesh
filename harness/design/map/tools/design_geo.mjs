@@ -204,14 +204,14 @@ export const SIGHTLINES = [
 
 // Spot heights in metres above the geoid. src: dem = measured in the pilot ground model, est = estimate.
 export const HEIGHTS = [
-  ['Yamuna water', 2.62, 1.3, 201, 'est'], ['Floodplain', 2.3, 3.5, 205, 'dem'], ['Ring Road bund', 1.95, 3.1, 208, 'dem'], ['ITO', 1.14, 1.7, 206, 'dem'],
-  ['India Gate', 0.0, -0.12, 210, 'dem'], ['CP', -0.95, 2.05, 212, 'dem'], ['Vijay Chowk', -1.9, 0.0, 0, 'glo'], ['Raisina Hill', -2.75, 0.3, 0, 'glo'],
-  ['Red Fort', 1.2, 4.6, 219, 'dem'], ['Jama Masjid hill', 0.3, 4.32, 227, 'dem'], ['Chandni Chowk', -0.1, 4.92, 225, 'dem'], ['Paharganj', -1.6, 3.3, 228, 'dem'],
-  ['Idgah hill', -2.05, 4.9, 248, 'dem'], ['Old Delhi yard', 1.0, 5.25, 211, 'dem'], ['Kashmere Gate', 0.2, 6.3, 0, 'glo'],
-  ['Laxmi Nagar', 3.9, 1.5, 0, 'glo'], ['Bela floodplain', 3.2, 2.9, 0, 'glo'], ['East bank bund', 3.55, 3.6, 0, 'glo'], ['Khan Market', -0.5, -1.25, 0, 'glo'], ['Nizamuddin', 1.5, -2.6, 0, 'glo'],
-  ['Ridge crest', -3.85, 0.6, 0, 'glo'], ['Ridge, north end', -2.9, 2.75, 0, 'glo'], ['Malcha Mahal', -3.8, -0.2, 0, 'glo'], ['Ridge, south end', -4.3, -1.2, 0, 'glo'], ['Dhaula Kuan', -4.95, -1.5, 0, 'glo'],
-  ['Sarojini block', -2.6, -3.0, 0, 'glo'], ['AIIMS', -1.25, -4.05, 0, 'glo'], ['Hauz Khas', -2.2, -4.45, 0, 'glo'], ['Qutub', -2.35, -6.05, 0, 'glo'], ['Lal Kot ridge', -4.0, -5.2, 0, 'glo'],
-  ['Aravalli rise, MG Road', -4.3, -6.45, 0, 'glo'], ['Mehmaanpur', -5.1, -3.5, 0, 'glo'], ['Airport plain', -7.9, -3.6, 0, 'glo'], ['Border Naka', -5.85, -5.35, 0, 'glo'], ['Cyber City', -7.1, -6.3, 0, 'glo'],
+  ['Yamuna water', 2.62, 1.3, 201, 'est'], ['Floodplain', 2.3, 3.5, 0, 'gnd'], ['Ring Road bund', 1.95, 3.1, 0, 'gnd'], ['ITO', 1.14, 1.7, 0, 'gnd'],
+  ['India Gate', 0.0, -0.12, 0, 'gnd'], ['CP', -0.95, 2.05, 0, 'gnd'], ['Vijay Chowk', -1.9, 0.0, 0, 'gnd'], ['Raisina Hill', -2.75, 0.3, 0, 'gnd'],
+  ['Red Fort', 1.2, 4.6, 0, 'gnd'], ['Jama Masjid hill', 0.3, 4.32, 0, 'gnd'], ['Chandni Chowk', -0.1, 4.92, 0, 'gnd'], ['Paharganj', -1.6, 3.3, 0, 'gnd'],
+  ['Idgah hill', -2.05, 4.9, 0, 'gnd'], ['Old Delhi yard', 1.0, 5.25, 0, 'gnd'], ['Kashmere Gate', 0.2, 6.3, 0, 'gnd'],
+  ['Laxmi Nagar', 3.9, 1.5, 0, 'gnd'], ['Bela floodplain', 3.2, 2.9, 0, 'gnd'], ['East bank bund', 3.55, 3.6, 0, 'gnd'], ['Khan Market', -0.5, -1.25, 0, 'gnd'], ['Nizamuddin', 1.5, -2.6, 0, 'gnd'],
+  ['Ridge crest', -3.85, 0.6, 0, 'gnd'], ['Ridge, north end', -2.9, 2.75, 0, 'gnd'], ['Malcha Mahal', -3.8, -0.2, 0, 'gnd'], ['Ridge, south end', -4.3, -1.2, 0, 'gnd'], ['Dhaula Kuan', -4.95, -1.5, 0, 'gnd'],
+  ['Sarojini block', -2.6, -3.0, 0, 'gnd'], ['AIIMS', -1.25, -4.05, 0, 'gnd'], ['Hauz Khas', -2.2, -4.45, 0, 'gnd'], ['Qutub', -2.35, -6.05, 0, 'gnd'], ['Lal Kot ridge', -4.0, -5.2, 0, 'gnd'],
+  ['Aravalli rise, MG Road', -4.3, -6.45, 0, 'gnd'], ['Mehmaanpur', -5.1, -3.5, 0, 'gnd'], ['Airport plain', -7.9, -3.6, 0, 'gnd'], ['Border Naka', -5.85, -5.35, 0, 'gnd'], ['Cyber City', -7.1, -6.3, 0, 'gnd'],
 ];
 
 // Structures outside the pilot (the pilot's 35 structures come from the bake). kind: fly, tun, cut, bridge.
@@ -249,7 +249,7 @@ export const HYDRO = [
   ['Red Fort moat', 0.95, 4.95, 'canal', 'dry moat, a ditch to cross'],
   ['Minto Bridge underpass', -0.69, 2.62, 'flood', 'the famous one: floods to bus-roof height'],
   ['Tilak Bridge underpass', 1.1, 1.46, 'flood', 'rail underpass on BSZ Marg'],
-  ['ITO crossing', 1.4, 1.72, 'flood', 'low ground at 206 m, knee deep'],
+  ['ITO crossing', 1.4, 1.72, 'flood', 'the low point of the centre, knee deep'],
   ['Pragati Maidan tunnel mouths', 1.05, -0.02, 'flood', 'pumps fail: tunnel closed'],
   ['Laxmi Nagar lanes', 3.5, 1.45, 'flood', 'below the river bund'],
   ['Bela basti', 3.2, 2.5, 'flood', 'the river itself: boats between huts'],
@@ -274,7 +274,7 @@ export const BEATS = [
   ['Aurobindo Marg', -1.7, -3.0, 'Safdarjung flyover and the airfield wall'], ['Aurobindo Marg', -1.5, -4.4, 'Green Park shops'], ['Aurobindo Marg', -2.0, -5.3, 'IIT wall, Qutub Minar ahead'],
   ['Barapullah', 1.9, -2.9, 'Humayun\'s dome on the left'], ['Barapullah', 0.43, -3.14, 'The stadium and the only mid ramp'], ['Barapullah', -0.9, -3.31, 'Over the nallah and the rail line'],
   ['Sardar Patel Marg', -3.75, -0.67, 'Bistdari turn into the forest (Malcha Mahal)'], ['Sardar Patel Marg', -4.25, -1.1, 'Ridge forest both sides, monkeys, fog at night'],
-  ['Upper Ridge Road', -4.1, -0.75, 'Buddha Jayanti Park gate (quiet ground)'], ['Upper Ridge Road', -4.2, -0.35, 'The climb: two bends between rock outcrops'],
+  ['Upper Ridge Road', -4.1, -0.75, 'Buddha Jayanti Park gate (quiet ground)'], ['Upper Ridge Road', -4.2, -0.35, 'Two bends between rock outcrops'],
   ['Upper Ridge Road', -3.85, 0.6, 'Crest lookout: the dome and the towers through the trees'], ['Upper Ridge Road', -3.7, 1.0, 'Polo ground fence, nilgai on the road'],
   ['Upper Ridge Road', -3.6, 1.4, 'Purani Rangshala and the Mandir Marg turn'], ['Upper Ridge Road', -3.3, 1.95, 'Forest gate and a watchman\'s hut'], ['Upper Ridge Road', -3.05, 2.45, 'Old water reservoir on the hill'],
   ['Upper Ridge Road', -2.7, 3.05, 'Bhuli Bhatiyari ka Mahal, then the statue above the trees'],
@@ -321,7 +321,7 @@ export const GAPS = [
   ['G14', 'Kapashera farms and Udyog Vihar', -6.7, -4.7, 'Kapashera, Samalka, Udyog Vihar sheds', 'Farmhouses, then factory sheds toward Gurugram, seen over the expressway wall', 'The expressway wall and service road barricades', 'No'],
   ['G15', 'More towers and the golf greens', -7.2, -7.45, 'Gurugram beyond Cyber City: Golf Course Road, the sectors', 'Skyline: lit towers and cranes. Ground level is backdrop', 'NH-48 ends at the toll plaza: closed lanes and a truck queue. The ring road has a Metro works barricade', 'No'],
   ['G16', 'Karol Bagh behind the statue', -3.1, 3.75, 'Karol Bagh, Rajinder Nagar, Pusa', 'Backdrop city: dense market roofs and the Metro viaduct going on west', 'The road is dug up for Metro pillars past the statue. Side lanes are gated', 'No (cut on the audit\'s advice)'],
-  ['G17', 'Sadar Bazar and Idgah hill', -1.95, 4.75, 'Sadar Bazar, Idgah, Kishanganj', 'Backdrop city on the highest hill of the centre (248 m), seen across the rail yard', 'The rail yard and its wall. One flyover ramp is closed', 'No (merged into the old city)'],
+  ['G17', 'Sadar Bazar and Idgah hill', -1.95, 4.75, 'Sadar Bazar, Idgah, Kishanganj', 'Backdrop city on the highest hill of the centre, seen across the rail yard', 'The rail yard and its wall. One flyover ramp is closed', 'No (merged into the old city)'],
   ['G18', 'Civil Lines', -0.4, 6.72, 'Civil Lines, Tis Hazari, Majnu ka Tilla', 'Backdrop: colonial bungalows and court buildings in trees', 'Ring Road works and a diversion back to ISBT. Gated lanes', 'No'],
   ['G19', 'East Delhi roofs', 4.3, 4.3, 'Geeta Colony, Gandhi Nagar, Shastri Park, Seelampur', 'Backdrop city to the horizon: water tanks, kites, mosque and temple tops, the landfill hill', 'The bund road has lanes down into the colonies, all gated or blocked by parked tempos. The Loha Pul road is closed by railway works past its east landing', 'No'],
   ['G20', 'Shakarpur and Preet Vihar', 4.45, 1.35, 'Shakarpur, Preet Vihar, Nirman Vihar', 'Backdrop city behind Laxmi Nagar. The Blue Line runs on east', 'Vikas Marg narrows to one lane at a Metro works site with a police barricade', 'No'],

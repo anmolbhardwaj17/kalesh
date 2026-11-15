@@ -1,8 +1,6 @@
 # Kalesh map, Stage 2: districts and blocks
 
-Task P2-185, 2026-11-15. Design only. Read `STAGE1_OVERVIEW.md` first. One map per district is in `districts/`.
-
-**Round 1 (owner review) changed this file:** the Ridge district is redesigned round the Upper Ridge Road, with three new blocks. Old Delhi station is a block. Every district map now has the real height layer under it, the rail layer, the map edge with its closures, and the names of the gaps round it. Each district lists its real ground range. Metro stations are gates except the three built ones. The same block list is in `block_sheet.json`, with the tile ids of every block, ready for the bake to read.
+Task P2-185. Final, signed off by the owner on 2026-11-15. Design only. Read `STAGE1_OVERVIEW.md` first. One map per district is in `districts/`. Every district map carries the one ground model as its ground colour, the rail layer, the Metro, the map edge with its closures, and the names of the gaps round it.
 
 ## How to read a block
 
@@ -81,12 +79,12 @@ A district never ends on a line. The building types blend over a belt of 100 to 
 
 | From, to | What the player crosses | How it changes |
 |---|---|---|
-| CP to Station | The Minto Bridge rail underpass, or Chelmsford Road | White colonnades give way to railway quarters and walls, then hotel signs. 14 m climb to Paharganj |
+| CP to Station | The Minto Bridge rail underpass, or Chelmsford Road | White colonnades give way to railway quarters and walls, then hotel signs. A climb of {{PAHAR_OVER_CP}} m to Paharganj |
 | Station to Purani Dilli | Ajmeri Gate and GB Road, or the station flyover | The old wall line. Wide road to bazaar street in one block |
-| CP to ITO | Barakhamba Road and Mandi House | Towers, then theatres and trees, then courts and offices. The ground drops 6 m to ITO |
+| CP to ITO | Barakhamba Road and Mandi House | Towers, then theatres and trees, then courts and offices. The ground drops {{CP_OVER_ITO}} m to ITO |
 | Purani Dilli to ITO | Delhi Gate | The city gate stands in the road. Old fronts end, press buildings start |
 | Purani Dilli to Kashmere Gate | Lothian Road under the rail bridges | Bazaar to colonial church and college fronts, then the bus terminal |
-| CP to Raisina and Lutyens | Janpath or KG Marg across Tolstoy Marg | Shops stop. Hedges, gates and tree tunnels start. Your note: this one must be smooth, so the belt is 250 m of hotels and institutes |
+| CP to Raisina and Lutyens | Janpath or KG Marg across Tolstoy Marg | Shops stop. Hedges, gates and tree tunnels start. The owner's note: this one must be smooth, so the belt is 250 m of hotels and institutes |
 | ITO to Raisina and Lutyens | Tilak Marg past the Supreme Court | Offices to princely houses round the hexagon |
 | ITO to Jamna paar | The Vikas Marg bridge | The biggest change in the map: 600 m of open river, then the viaduct and five-storey lanes |
 | Raisina and Lutyens to the Ridge | Sardar Patel Marg at the eleven statues | Bungalow walls to forest in 200 m. Street lights thin out |
@@ -110,8 +108,8 @@ The walled city. The densest part of the game and the fixer's home ground. It pl
 - **Drive-through.** Netaji Subhash Marg (the Red Fort's road). Asaf Ali Road and JLN Marg along the south wall. SPM Marg along the north. Ansari Road. The gali shortcut through Kagazi Bazaar is kept open for autos on purpose: it is the lesson of M01.
 - **Chandni Chowk itself** is a walking street from 9 am to 9 pm, as in real life: cycle rickshaws and feet only. Before 9 am a vehicle may use it. M67 uses that.
 - **Backdrop.** The lanes south of Kagazi Bazaar and west of Daryaganj (Sitaram Bazar, Chitli Qabar). Seen from roofs as a sea of water tanks. Closed by lane gates and parked handcarts.
-- **Ground (real data).** {{HR_PD}}.
-- **Height.** The mosque stands on the top of the hill at 227 m. The Chowk is at 225 m, the Red Fort at 219 m. Roofs at 12 to 18 m carry the M63 route for 700 m. The Red Fort moat is a dry ditch.
+- **Ground.** {{HR_PD}}.
+- **Height.** The mosque stands on the top of the hill at {{G_JAMA}} m. The Chowk is at {{G_CHOWK}} m, the Red Fort at {{G_REDFORT}} m. Roofs at 12 to 18 m carry the M63 route for 700 m. The Red Fort moat is a dry ditch.
 - **Underground.** One built Metro station (Kagazi Bazaar, the deepest) and three gates (Chandni Chowk, Lal Qila, Jama Masjid). The Parade Ground car park. The godown cellar. Danny's cellar. The Metro works tunnel of M58.
 - **Water.** Open drains run down the middle of the smaller lanes. In the monsoon state the low end of Kagazi Bazaar is ankle deep.
 
@@ -125,9 +123,9 @@ Where the city arrives. The rail yards cut this district in two: Paharganj on th
 
 - **Drive-through.** Chelmsford Road and Qutab Road beside the tracks. DBG Road. Panchkuian Road. The station flyover (873 m, 9.5 m over the tracks).
 - **Backdrop.** The rail yards, Nabi Karim, the railway colonies. Seen from the flyover.
-- **Ground (real data).** {{HR_ST}}.
+- **Ground.** {{HR_ST}}.
 - **Rail.** New Delhi station is entered from both forecourts. The long foot bridge crosses every platform, with stairs down to platforms 1 and 16, where trains stop. The 6:10 of M01 leaves from here.
-- **Height.** Paharganj is on a hill at 228 m, 12 m above the forecourt. The flyover is the high point. The concourse foot bridge runs 1.8 km over the platforms, 11 m up: a route on foot from one side to the other.
+- **Height.** Paharganj is on a hill at {{G_PAHAR}} m, {{PAHAR_OVER_NDLS}} m above the forecourt. The flyover is the high point. The concourse foot bridge runs 1.8 km over the platforms, 11 m up: a route on foot from one side to the other.
 - **Underground.** New Delhi Metro and the Airport Express hall.
 - **Respect.** GB Road follows the signed treatment. Patri Wali Basti is built with the same care as CP.
 
@@ -141,8 +139,8 @@ The planned white city, the driver's stand and the best race track in the game. 
 
 - **Drive-through.** The Outer Circle and all eight radials. Barakhamba Road with its towers. KG Marg. Tolstoy Marg. Sansad Marg, which points at Parliament.
 - **Backdrop.** The blocks between the radials behind the Outer Circle: offices, hotels, the school on Barakhamba Road, the cathedral and round post office to the west. Recognisable fronts on the main roads, shells behind.
-- **Ground (real data).** {{HR_CP}}.
-- **Height.** A flat bowl at 212 m. The Ranjit Singh flyover (+8.9 m) lifts Barakhamba Road traffic over the rail line toward the old city. CP's own roofs are a continuous terrace at 12 m.
+- **Ground.** {{HR_CP}}.
+- **Height.** A flat bowl at {{G_CP}} m. The Ranjit Singh flyover (+8.9 m) lifts Barakhamba Road traffic over the rail line toward the old city. CP's own roofs are a continuous terrace at 12 m.
 - **Underground.** The Metro hall under the park, two levels. Patal Bazaar and its car park. Eight foot subways under the Outer Circle. Agrasen ki Baoli, 15 m down.
 - **Water.** The Minto Bridge underpass on the north edge is the most famous flood in Delhi.
 
@@ -156,8 +154,8 @@ The cop's district. Offices, courts, the press, and the hardest road junction in
 
 - **Drive-through.** The Ring Road. BSZ Marg. Tilak Marg. Mathura Road. Bhairon Marg. The ITO flyover and the IP flyover. The Pragati Maidan tunnel. Vikas Marg to the bridge.
 - **Backdrop.** The exhibition grounds, the Supreme Court, the stadium, the power station, Babu Colony (government quarters, home of Meera's mother).
-- **Ground (real data).** {{HR_IT}}.
-- **Height.** The lowest ground in the centre: 206 m at the crossing, 2 m below the Ring Road bund. Decks at +7.5 m, the tunnel at -7.8 m. Three levels of road within 600 m.
+- **Ground.** {{HR_IT}}.
+- **Height.** The lowest ground in the centre: {{G_ITO}} m at the crossing. Decks at +7.5 m, the tunnel at -7.8 m. Three levels of road within 600 m.
 - **Underground.** The tunnel (1.3 km) and its five underpasses. ITO Metro. The Tilak Bridge rail underpass.
 - **Water.** The ITO nallah. The Purana Qila lake. The river bank at Raj Ghat. ITO floods knee deep in the monsoon state and the tunnel closes.
 
@@ -171,9 +169,9 @@ Power, in trees. Mostly walls and hedges, which is true to life and cheap to bui
 
 - **Drive-through.** Akbar Road, Janpath, Shahjahan Road, Prithviraj Road, Safdarjung Road, Teen Murti Marg, South Avenue, Lodhi Road, Zakir Hussain Marg. Roundabouts every 400 to 600 m.
 - **Backdrop.** Everything behind a wall: bungalows, the President's Estate, Parliament, the golf course, the racecourse. Seen as hedges, gates, guard huts, tree tops and domes.
-- **Zoning.** Near India Gate only princely houses, government blocks and bungalows. No shops and no houses inside the hexagon lawns. This is the owner's note of 15 Nov as a rule.
-- **Ground (real data).** {{HR_RL}}.
-- **Height.** Flat at 210 to 214 m, then a climb of about 10 m to the dome (Vijay Chowk {{G_VIJAY}} m, Raisina Hill {{G_RAISINA}} m). Two foot underpasses at the hexagon.
+- **Zoning.** Near India Gate only princely houses, government blocks and bungalows. No shops and no houses inside the hexagon lawns (the owner's note of 15 Nov, as a rule).
+- **Ground.** {{HR_RL}}.
+- **Height.** Flat at {{G_IG}} to {{G_VIJAY}} m, then a climb of {{RAISE}} m to the dome (Vijay Chowk {{G_VIJAY}} m, Raisina Hill {{G_RAISINA}} m). Two foot underpasses at the hexagon.
 - **Water.** The two long canals. The India Gate pond.
 
 ## 6. Kashmere Gate
@@ -186,9 +184,9 @@ The north door of the city. Small on purpose.
 
 - **Drive-through.** The Ring Road and the ISBT flyover. Lothian Road. SPM Marg. The Loha Pul approach.
 - **Backdrop.** Civil Lines to the north, the college and church compound, the Old Delhi station building (seen from its forecourt road).
-- **Ground (real data).** {{HR_KG}}.
+- **Ground.** {{HR_KG}}.
 - **Rail.** Old Delhi station (KG-04) is entered: forecourt, booking hall, platform 1 and the foot bridge. The Loha Pul line leaves east from here with trains above the road deck. The Yard Phatak guards the yard lane.
-- **Height.** The ISBT flyover at +7.2 m. Two rail bridges over Lothian Road. The yard sits at 211 m, 8 m below the station.
+- **Height.** The ISBT flyover at +7.2 m. Two rail bridges over Lothian Road. The yard sits at {{G_YARD}} m, {{ODS_OVER_YARD}} m below the station.
 - **Water.** Kashti Ghat. The cremation ghat is quiet ground: no combat, no missions inside.
 
 ## 7. Jamna paar
@@ -201,8 +199,8 @@ Across the river. Bittu's home, and the class line the story is about. Kept smal
 
 - **Drive-through.** Vikas Marg under the Blue Line. Pushta Road on the bund, north to the Loha Pul and south to the Nizamuddin bridge.
 - **Backdrop.** East Delhi's roofs to the horizon, the landfill hill and Akshardham on the skyline. Shakarpur behind the den. The floodplain farms.
-- **Ground (real data).** {{HR_JP}}. The lanes of Laxmi Nagar read {{G_LAXMI}} m in the GLO-30 model, which runs a little high in dense lanes; they lie behind the east bund.
-- **Height.** The floodplain is 203 to 206 m. The Blue Line is 9 m up. The bridge deck is 7 m over the water.
+- **Ground.** {{HR_JP}}. Laxmi Nagar is at {{G_LAXMI}} m, behind the east bund.
+- **Height.** The floodplain is at about {{G_FLOOD}} m. The Blue Line is 9 m up. The bridge deck is 7 m over the water.
 - **Water.** This district is the river. The basti floods first. The Khadar tracks go under. The Loha Pul closes at the danger mark.
 - **Moved.** Laxmi Nagar is 1 km closer to the bridge than in real life. The floodplain east of the channel at Vikas Marg is narrowed. The Metro depot there is not built.
 
@@ -216,7 +214,7 @@ A band of fast road with five stops on it: Nizamuddin, the mural street, INA, AI
 
 - **Drive-through.** The Barapullah. Aurobindo Marg. The south arc. Lodhi Road. Mathura Road.
 - **Backdrop.** Lodhi Colony, Kidwai Nagar, the stadium, Safdarjung Hospital's back blocks, the government flats along the arc. One beat each from the road.
-- **Ground (real data).** {{HR_SS}}.
+- **Ground.** {{HR_SS}}.
 - **Rail.** The ring railway runs the length of this district beside the nallah. Chhota Phatak is its level crossing by Rangrez Gali. Nizamuddin station is entered.
 - **Height.** The Barapullah at +8 to 12 m. The AIIMS flyover and loops at +7 m. The Moti Bagh flyover.
 - **Underground.** Three Metro gates. The AIIMS foot subway (M48).
@@ -233,7 +231,7 @@ Ruins, water, forest and nightlife. Two real places 4 km apart, 1.3 km apart in 
 
 - **Drive-through.** Aurobindo Marg. The Hauz Khas road along the Deer Park wall. MG Road with the Metro viaduct. The farmhouse lane.
 - **Backdrop.** Green Park, the IIT wall, Mehrauli village beyond its bazaar street, the farmhouses behind their walls, the forest interior.
-- **Ground (real data).** {{HR_HM}}.
+- **Ground.** {{HR_HM}}.
 - **Height.** The highest ground in the game: the Lal Kot ridge at {{G_LALKOT}} m and the rise along MG Road at {{G_MG}} m. Qutub stands at {{G_QUTUB}} m. Hauz Khas terraces stand 10 m over the lake.
 - **Water.** The Hauz Khas tank. Hauz-i-Shamsi. Rajon ki Baoli.
 
@@ -247,7 +245,7 @@ The way out of the city. One interchange, one expressway, two hotel strips and a
 
 - **Drive-through.** NH-48. The airport road. The Dhaula Kuan loops.
 - **Backdrop.** The cantonment behind its wall, the runway and hangars behind the fence, cargo sheds.
-- **Ground (real data).** {{HR_AR}}. NH-48 climbs onto rock at Mehmaanpur and the airport lies on the plain below it.
+- **Ground.** {{HR_AR}}. NH-48 climbs onto rock at Mehmaanpur and the airport lies on the plain below it.
 - **Height.** Dhaula Kuan on three levels. The Mehmaanpur flyover. The T3 departures ramp at +9 m with arrivals below.
 - **Underground.** The Airport Express from the hotels to T3.
 - **Name.** The airport's real name carries a politician's name, so in the game it is "Dilli International, Terminal 3".
@@ -262,7 +260,7 @@ Glass, new money and the heist.
 
 - **Drive-through.** NH-48 through the block. MG Road. The Cyber City ring road under the Rapid Metro loop.
 - **Backdrop.** More towers south and west, drawn as skyline. The golf course greens.
-- **Ground (real data).** {{HR_GG}}.
+- **Ground.** {{HR_GG}}.
 - **Height.** Towers of 20 to 30 floors with one rooftop bar. Three underpasses in a row at -6 m. The Rapid Metro at +10 m.
 - **Water.** The underpasses flood: the Gurugram jam, as a monsoon event.
 
@@ -274,13 +272,13 @@ The dark edge of the city: real forest on a rock ridge, between the white city a
 
 {{BLOCKS_RG}}
 
-**The Upper Ridge Road (kept, owner 2026-11-15).** {{RIDGE_KM}} km in the game from Sardar Patel Marg to the Hanuman statue. {{RIDGE_CAR}} minutes by car, {{RIDGE_AUTO}} by auto. It may be built later than the rest, but it is designed now and it is in the block sheet and the drive times.
+**The Upper Ridge Road (decision 9: kept).** {{RIDGE_KM}} km in the game from Sardar Patel Marg to the Hanuman statue. {{RIDGE_CAR}} minutes by car, {{RIDGE_AUTO}} by auto. It may be built later than the rest, but it is designed now and it is in the block sheet and the drive times.
 
 | Along the road, south to north | What is there | Ground |
 |---|---|---|
 | The turn off Sardar Patel Marg | A forest department board, a barrier that is always up, the last street lamp | {{G_SPM}} m |
 | Buddha Jayanti Park gate | A big garden on the left, quiet ground. Morning walkers' cars by day, a locked gate at night | |
-| The climb | Two bends between rock outcrops, the only real bends on the road. Monkeys on the wall | |
+| The bends | Two bends between rock outcrops, the only real bends on the road. Monkeys on the wall | |
 | **The crest lookout** (RG-H1) | A lay-by on bare rock. East: the dome and the CP towers through the trees. West: the cantonment lights and planes landing. A photo spot and a stamp | {{G_CREST}} m |
 | The polo ground fence | A long rail fence, nilgai on the road at dusk, peacocks | |
 | ***Purani Rangshala*** (RG-03) and the Mandir Marg turn | A ruined open-air theatre in the trees, stone tiers and a stage. The one cross link, east to Talkatora, leaves here | |
@@ -295,6 +293,6 @@ The dark edge of the city: real forest on a rock ridge, between the white city a
 - **A chase use, and it earns one.** The road has no police post, no signal and no camera. For the fixer it is the quiet line from Paharganj to the airport road: statue, forest, Sardar Patel Marg, Dhaula Kuan. For the cop it is the hardest pursuit in the game: one long dark road where the only way to stop a runner is a barricade at one of its three ends (the statue, the Mandir Marg turn, Sardar Patel Marg). It becomes chase loop 11, "the Ridge run", and a night time trial.
 - **Drive-through.** Sardar Patel Marg. Mother Teresa Crescent. Talkatora Road. The Mandir Marg link. Bistdari Road is one lane into the forest to Malcha Mahal.
 - **Backdrop.** The forest itself. The President's Estate wall. Gole Market. Karol Bagh behind the statue.
-- **Ground (real data).** {{HR_RG}}. The Ridge is highest at its ends: {{G_RIDGE_N}} m in the north, {{G_RIDGE_S}} m in the south by Sardar Patel Marg. The crest lookout is at {{G_CREST}} m, about 30 m above CP. Malcha Mahal stands at {{G_MALCHA}} m.
+- **Ground.** {{HR_RG}}. The Ridge is high along its whole length: {{G_RIDGE_N}} m in the north, {{G_RIDGE_S}} m in the south by Sardar Patel Marg. The crest lookout is at {{G_CREST}} m, {{CREST_OVER_CP}} m above CP. Malcha Mahal stands at {{G_MALCHA}} m.
 - **Rail.** The ring railway crosses Sardar Patel Marg on a bridge near the south turn and leaves the map into a cutting behind the cantonment wall.
 - **Fix.** Malcha Mahal is at 28.6096 N on Bistdari Road, Chanakyapuri. The old pin was 3.6 km too far north.

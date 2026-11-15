@@ -1,55 +1,68 @@
 # Kalesh: the map design
 
-Task P2-185, 2026-11-15. The final map of the game, on paper, in stages for the owner to review. Design, not build.
+Task P2-185. **Final. Signed off by the owner on 2026-11-15**: "for the decisions I'm ok with what you recommended." All 16 decisions are recorded below as decided. This file is the index, the decisions, the build order and the list of everything deferred or cut in the whole game.
 
-## Round 1: what the owner's review changed (2026-11-15)
-
-1. **The Upper Ridge Road is kept** and designed: 5.4 km of forest road from Sardar Patel Marg to the statue, three new blocks, the ghost fares and M44 on it, a chase loop and a night time trial. Stage 2 district 12.
-2. **Real heights for the whole frame.** The Copernicus GLO-30 tile was on disk. The 3D map and every district map now carry it. Estimates remain only for the water level and for deck and tunnel heights outside the pilot. Stage 1 section 8.
-3. **No white space.** A map edge, 23 named gaps, 14 road closures, each with what it is and how it is closed. New map `map_overview_gaps.png`. Stage 1 section 11.
-4. **Railways.** Four lines, six exits, three stations you can enter, two level crossings, trains, and the main line as a barrier. New map `map_overview_rail.png`. Stage 1 section 5.
-5. **The Metro split.** Viaducts and trains everywhere, every gate a fast travel point, three stations fully built. Stage 1 section 4.
-6. Every draft from v6 on is saved in `history/` as well as on the dashboard.
+Design, not build: no game code and no bake were changed by this work.
 
 ## One page
 
 - **The map.** Real Delhi and NCR, edited the way big city games edit a real city. 12 districts. The built pilot stays as it is. Everything else is pulled closer on its true bearing.
-- **The size.** 9.63 km2 dense and walkable in 67 blocks. 1.00 km2 of mission sets. About 190 km of drive-through road. The rest is backdrop. Map box about 13.5 by 14 km.
+- **The size.** 9.63 km2 dense and walkable in 67 blocks. 1.00 km2 of mission sets in 8. 1.56 km2 of hero strips in 7. About 190 km of drive-through road. The rest is backdrop. Map box about 13.5 by 14 km. No white space: 23 named gaps and 14 road closures at the edge.
 - **The drive.** End to end by car in 14.6 minutes. No auto mission leg over 4.8 minutes. Bittu's morning stand is 3.9 minutes from his door.
-- **The play.** All 67 missions placed and timed. Three lives with home turf, stands, beats and hideouts. Eleven chase loops. The Metro as fast travel with 27 gates and three built stations. Trains and two level crossings. 22 mission sets. About 30 things to do per km2 of walkable city.
-- **In 3D.** Real ground heights for the whole frame, 35 built structures kept, the river and its floodplain, stepwells and drains, and a monsoon state.
-- **My three recommendations.** (1) Adopt the tighter layout. (2) Make the Red Fort crossing the golden street. (3) Build the grey test before any art outside the golden street.
+- **The play.** All 67 missions placed and timed. Three lives with home turf, stands, beats and hideouts. Eleven chase loops. The Metro as fast travel with 27 gates and three built stations. Trains, three stations you can enter and two level crossings. 22 mission sets. About 30 things to do per km2 of walkable city.
+- **In 3D.** One ground model for the whole frame, the same inside and outside the pilot. 35 built structures kept. The river and its floodplain, stepwells and drains, and a monsoon state.
+- **Names.** Landmarks, districts and main roads real. 67 invented Delhi names for lanes, markets, mohallas, clubs and malls.
 
-## Index, in review order
+## Index
 
 | Stage | File | Pictures |
 |---|---|---|
-| 1. Overview | `STAGE1_OVERVIEW.md` | `map_overview.png`, `map_overview_metro.png`, `map_overview_rail.png`, `map_overview_3d.png`, `map_overview_gaps.png`, `layout_before_after.png`, `refs/ref_pilot_relief.png` |
+| 1. Overview | `STAGE1_OVERVIEW.md` | `map_overview.png`, `map_overview_metro.png`, `map_overview_rail.png`, `map_overview_3d.png`, `ground_before_after.png`, `map_overview_gaps.png`, `layout_before_after.png`, `refs/ref_pilot_relief.png` |
 | 2. Districts and blocks | `STAGE2_DISTRICTS.md` | `districts/district_01_PD.png` to `district_12_RG.png` |
 | 3. Play | `STAGE3_PLAY.md` | `missions_map.png`, `missions_map_centre.png` |
 | 4. Grey test spec | `STAGE4_GREY_TEST.md` | none |
 | Reference rule | `REFERENCE_RULE.md` | none |
-| Data | `block_sheet.json` (the block list with tile ids), `base/facts.json` (every number in these files), `base/frame_dem.json` (ground height for the whole frame) | |
+| Data | `block_sheet.json` (the block list with tile ids), `base/facts.json` (every number in these files), `base/frame_dem.json` (the one ground model) | |
 | Drafts | `history/` | Every version of every picture |
-| Tools | `tools/` | The drawings and tables are made by scripts, so they can be redrawn after your notes |
+| Tools | `tools/` | The drawings and tables are made by scripts, so they always agree |
 
-To redraw everything: `node tools/extract_base.mjs`, `extract_dem.mjs`, then `make_stage1.mjs`, `make_stage1b.mjs`, `make_stage2.mjs`, `make_stage3.mjs`, `build_docs.mjs` (all under `harness/design/map/tools/`).
+To redraw everything, from `harness/design/map/tools/`: `extract_base.mjs`, `extract_dem.mjs`, `make_stage1.mjs`, `make_stage1b.mjs`, `make_stage2.mjs`, `make_stage3.mjs`, `build_docs.mjs`.
 
-## The recommendation that changes a signed decision
+## Decisions (all 16 decided by the owner, 2026-11-15)
 
-You said nothing is untouchable if it is not a good idea. One thing was not: keeping everything within 8 km of India Gate at true scale.
+| # | Subject | Decided |
+|---|---|---|
+| 1 | The layout | Real position inside the built pilot and within 3 km of India Gate. Half the extra distance from 3 to 8 km. The 0.35 factor beyond. End to end by car goes from 16.5 to 14.6 minutes, with about 9 km less road that had no purpose. The built pilot is not compressed |
+| 2 | Bittu's day | His morning stand is the ITO Metro gate. The first fare of the day is paid and goes toward CP. The Blue Line when he is on foot. Trip skip on routes already driven. An empty auto from home to CP stays over 5 minutes, and that is accepted |
+| 3 | The golden street | The Red Fort crossing (PD-01), then a gali in Kagazi Bazaar, the Ajmeri Gate forecourt, then a quadrant of the CP Inner Circle |
+| 4 | Where the naming line sits | Districts, monuments and main roads keep real names. Lanes, markets, mohallas, clubs and malls get invented names, as listed under "Names" |
+| 5 | Places named after modern politicians | Plain names: Connaught Place station, Dilli International, Kotla Stadium |
+| 6 | Metro | 27 gates as fast travel, 20 with Act 2, with the short Pink Line stretch for Nizamuddin and the Sarojini block |
+| 7 | The Geeta Colony bridge | Closed by works, with a barricade and a reason |
+| 8 | Pushta Road's south half and the Nizamuddin bridge | Built last. First to be cut if costs run over |
+| 9 | The Upper Ridge Road | Kept, and designed in Stage 2 district 12. It may be built later than the rest |
+| 10 | Story placements | Meera's mother in Babu Colony (M45). The gala in the Gymkhana ballroom (M22). The epilogue down the empty Chowk at dawn (M67). The M03 foot chase in the Kotla ruins. The M02 hide-out by the stepwell |
+| 11 | The monsoon state | Flags in the block sheet now. Flooded underpasses with Act 2. The basti flood with Act 4 |
+| 12 | The grey test | Built next, beside the golden street, after the detailed road map |
+| 13 | The three fully built Metro stations | Connaught Place, Kagazi Bazaar, Laxmi Nagar |
+| 14 | The ring railway and the level crossings | Both kept. The ring railway is scenery plus Chhota Phatak. The Yard Phatak guards the old yard |
+| 15 | Skyline additions | The Lotus Temple from the Barapullah, the Chhatarpur spires, the Vasant Kunj mall lights, planes over NH-48 |
+| 16 | The second river rail bridge | Drawn as scenery only if the map data confirms it |
 
-- **Change:** real position inside the built pilot and within 3 km of India Gate. Half the extra distance from 3 to 8 km. The far factor of 0.35 stays, counted from there.
+Decided in the final round, on top of the 16: **one ground model for the whole map** (Stage 1 section 8).
+
+## The layout, in short
+
+- **Change from the first signed plan:** everything within 8 km of India Gate was to be true scale. Now only the built pilot and the first 3 km are.
 - **Before and after:** end to end by car 16.5 to 14.6 minutes. Laxmi Nagar to Cyber City 16 to 13.1. CP to the airport 9.7 to 7.9. Bittu's home to ITO by auto 5 to 3.9.
-- **Cost:** no rework. Nothing outside the pilot is built. Some real distances in the south get shorter. Every bearing and every real street in the pilot stays.
-- **Gain:** your drive time targets, about 9 km less road with no purpose, a smaller map box.
-- **Not recommended:** compressing the built pilot. It is the only way to drive an empty auto from Laxmi Nagar to CP in under 5 minutes, and it costs the real streets of CP and the old city and a rebuild of 21.8 km2. The grey test decides whether to reopen it.
+- **Cost:** no rework, because nothing outside the pilot was built. Some real distances in the south are shorter. Every bearing and every real street in the pilot stays.
+- **Not done:** compressing the built pilot. The grey test decides whether that question ever comes back.
 
 Picture: `layout_before_after.png`. Detail: `STAGE1_OVERVIEW.md` section 1 and `STAGE3_PLAY.md` section 1.
 
 ## The golden street
 
-**I recommend the Red Fort crossing: 150 m of Netaji Subhash Marg at the mouth of Chandni Chowk (block PD-01).** Not the CP Inner Circle.
+**The Red Fort crossing: 150 m of Netaji Subhash Marg at the mouth of Chandni Chowk (block PD-01).** Not the CP Inner Circle.
 
 | | Red Fort crossing (PD-01) | CP Inner Circle (CP-01) |
 |---|---|---|
@@ -62,7 +75,7 @@ Picture: `layout_before_after.png`. Detail: `STAGE1_OVERVIEW.md` section 1 and `
 | How much is already done there? | Less | More: a layout study, the colonnade kit, many of your notes |
 | Risk | Harder: the old city kit is the hardest kit | Easier, so it can pass while the hard problem stays unsolved |
 
-The system audit's point was that the golden street must prove the recipe that is copied most. That is the old city front, and it is also the riskiest, so it should be proven first. CP is the second golden place, straight after, because M02 needs it and because it proves the opposite recipe: planned, white, clean.
+The golden street must prove the recipe that is copied most. That is the old city front, and it is also the riskiest, so it is proven first. CP is the second golden place, straight after, because M02 needs it and because it proves the opposite recipe: planned, white, clean.
 
 **The golden route, in order:** (1) the Red Fort crossing, (2) one gali in Kagazi Bazaar, (3) the Ajmeri Gate forecourt, (4) one quadrant of the Inner Circle with Rafiq's stand on Janpath. After the first three, M01 is playable start to finish at the bar. After the fourth, M02.
 
@@ -78,8 +91,9 @@ The map grows with the story. No block is built to walkable quality before a mis
 | Act 4 | JP-04, SS-07, RG-03 | IT-S1, KG-S1, JP-H1, JP-H2, RG-H1 | 0.25 |
 | Act 5 | none | PD-S1, RL-S2, RL-S3 |  |
 
+0. **The detailed road map** of the whole frame (owner, 16 Nov): comes before the grey test and any building.
 1. **Stage 0: the golden route.** PD-01, a lane of PD-07, ST-01, a quadrant of CP-01 with CP-05.
-2. **The grey test** for the whole map, in parallel. No art.
+2. **The grey test** for the whole map, beside the golden route. No art.
 3. **Act 1, Sawari.** The pilot's four districts and India Gate. Ten missions. A complete small game: about 4.3 km2 walkable with a full city to drive through round it.
 4. **Act 2, Paisa.** The bridge and Laxmi Nagar. Kashmere Gate. The south arc as drive-through with AIIMS. Dhaula Kuan, NH-48, Cyber City. The Metro goes in here.
 5. **Act 3, Gaddari.** Nawab Market. Nizamuddin. Hauz Khas and Mehrauli. The airport. Sardar Patel Marg and Malcha Mahal.
@@ -123,7 +137,7 @@ On every map, real names are in plain dark type and invented names are in *magen
 - It is not one letter off the real name, and it is not a joke at anyone's expense.
 - It names no real person, community, caste or religion. Places whose real name carries a modern politician's name take a plain one: the Metro station under CP is "Connaught Place", the airport is "Dilli International".
 - A Metro station takes the game name of the place it serves.
-- Before a name ships it is checked against the map data, so it is not by accident the real name of another Delhi street. I checked these from memory only.
+- Before a name ships it is checked against the map data, so it is not by accident the real name of another Delhi street. These were checked from memory only.
 
 **The full list (67 names).**
 
@@ -197,27 +211,134 @@ On every map, real names are in plain dark type and invented names are in *magen
 | *Hanuman Murti (Metro)* | Jhandewalan station | Metro station | RG-02 |
 | *Connaught Place (Metro)* | Rajiv Chowk station (the real name carries a politician's name) | Metro station | CP-01 |
 
-**Kept real on purpose, though they are everyday places:** GB Road (you named it, and its treatment is signed), Laxmi Nagar, Paharganj, Daryaganj, Mehrauli and Hauz Khas as district names (the signed story uses them), Janpath and Chandni Chowk as streets. See the open questions if you want any of these changed.
+**Kept real on purpose, though they are everyday places (decision 4):** GB Road (the owner named it, and its treatment is signed), Laxmi Nagar, Paharganj, Daryaganj, Mehrauli and Hauz Khas as district names (the signed story uses them), Janpath and Chandni Chowk as streets.
 
-## Open questions for you, each with a default
+## What comes next
 
-If you say nothing, the default stands.
+1. **The detailed road map of the whole frame** (owner, 2026-11-16). Real main roads, flyovers, tunnels, bridges, rail and landmark streets stay. Most minor streets go. Roads and galis are invented where compression or play needs them, in Delhi patterns, and labelled as invented. The road rules are written down for the bake.
+2. **The grey test** (`STAGE4_GREY_TEST.md`), on that road map and the one ground model.
+3. **The golden route**, beside it.
+4. **Edits outside this folder that this design needs. None were made here:**
+   - `GAME.md`: "Map and districts" (the layout rule, the 12 districts, the cuts), "Metro as a ride" from LATER to Act 2, the district table, interiors ("a few" becomes hubs and sets).
+   - `DELHI_WORLD.md` section 0.5, `harness/data/districts.json` and the placement task P7-005: the new placement rule.
+   - `harness/data/milestones.json`: M12 at Patal Bazaar, M58 at Kagazi Bazaar, M22 at the Gymkhana, and the start points of M17, M21, M26, M43, M44, M50, M67.
+   - `STORY_OUTLINE.md` and task P2-098: chain 3 at Jhalar Bazaar, chain 12 on the Upper Ridge Road.
+   - The backlog: phases P7, P8 and P11 fold into the act phases. Goals that name Vasant Kunj, Shahdara or Noida are cleaned.
+   - `tools/bake/heights.ts`: the one ground model (a later builder task with the acceptance in Stage 1 section 8).
+   - `OWNER_EYE.md`, `BENCHMARK.md`, `SHOT_LIST.md`: the reference rule.
 
-| # | Question | Default | Other choice |
-|---|---|---|---|
-| 1 | Adopt the tighter layout (3 km true, then 0.5, then 0.35)? | **Yes** | Keep 8 km true: end to end is 16.5 minutes and about 9 km more corridor |
-| 2 | Bittu's day: morning stand at the ITO Metro gate, first fare paid toward CP, the Blue Line when on foot, trip skip? | **Yes** | Compress the built centre (reopen after the grey test). Or move his home to the west bank |
-| 3 | Golden street | **The Red Fort crossing (PD-01), then a gali, the Ajmeri Gate forecourt, then CP** | CP Inner Circle first |
-| 4 | Where the naming line sits: districts, monuments and main roads real; lanes, markets, mohallas, clubs, malls invented | **As listed** | More real (keep Khan Market, Palika Bazaar, Sarojini, Dilli Haat by name). Or more invented (rename Laxmi Nagar, Paharganj, Daryaganj too) |
-| 5 | Places named after modern politicians take plain names (Connaught Place station, Dilli International, Kotla Stadium) | **Yes** | Keep real names |
-| 6 | Metro: 27 gates as fast travel, 20 with Act 2, and the short Pink Line stretch for Nizamuddin and the Sarojini block | **Yes** | 20 only, no Pink Line |
-| 7 | The Geeta Colony bridge: its flyover stub is already in the pilot | **Closed by works, with a barricade and a reason** | Open it in Act 4 as the basti's bridge |
-| 8 | Pushta Road's south half and the Nizamuddin bridge | **Build last, cut first** | Build with Act 2 for the full river loop |
-| 9 | The upper Ridge Road | **Decided by the owner on 15 Nov: kept.** Designed in Stage 2 district 12. It may be built later than the rest | |
-| 10 | Story placements proposed here: Meera's mother in Babu Colony (M45), the gala in the Gymkhana ballroom (M22), the epilogue down the empty Chowk at dawn (M67), the M03 foot chase in the Kotla ruins, the M02 hide-out by the stepwell | **Yes to all** | Tell me which to change |
-| 11 | The monsoon state | **Flags in the block sheet now. Flooded underpasses with Act 2. The basti flood with Act 4** | Leave it out of the first release |
-| 12 | Build the grey test next, beside the golden street | **Yes** | Golden street only |
-| 13 | The three fully built Metro stations | **Connaught Place, Kagazi Bazaar, Laxmi Nagar** | Chandni Chowk in place of Kagazi Bazaar. A fourth at the airport |
-| 14 | The ring railway with Chhota Phatak, and the Yard Phatak | **Keep both. The ring railway is scenery plus one crossing** | Main line only, no level crossings |
-| 15 | Skyline additions: the Lotus Temple from the Barapullah, the Chhatarpur spires, the Vasant Kunj mall lights, planes over NH-48 | **Yes** | None |
-| 16 | The second river rail bridge beside the Metro bridge (not in the pilot data, to be checked) | **Draw it as scenery if the map data confirms it** | Leave it out |
+## Deferred and cut, the whole game
+
+Everything that is not being built now, across the whole game and not only the map. Sources: `harness/state/decisions.md`, the owner's words in the inbox, `GAME.md`, the audits and `AUDIT_PLAN.md`, the backlog on 2026-11-16, and this map design.
+
+Status words: **Cut** = not in the game, for good unless the owner reopens it. **DLC** = after the first release, as an add-on. **Later** = in the plan, after the first release or at a named point. **Held** = ready to do, waiting behind a gate. **Waiting** = needs the owner, the weekly reset, or data.
+
+### Places and districts
+
+| Item | Status | Why | Who and when | What brings it back | Task |
+|---|---|---|---|---|---|
+| North Campus, Kamla Nagar, Majnu ka Tilla | DLC | Not needed by the story. A good add-on of student life | Owner, 14 Nov: "North Campus not now, later as a DLC for sure" | A DLC after the first release | none |
+| Noida (Sector 18, Film City) | Cut | Was "DLC later" on 15 Nov. Then removed entirely | Owner, 15 Nov: no Noida in the map design, not even as a future district | Only the owner | none |
+| Lotus Temple, Kalkaji, Nehru Place | Cut as a place | With Noida gone it linked nothing | Owner and orchestrator, 15 Nov scope trim | The Lotus Temple is kept as a skyline shape (decision 15) | none |
+| Shahdara and Seelampur | Cut | Nothing no other place gives | Owner, 14 Nov: "fine to drop" | Backdrop only: East Delhi roofs | none |
+| Vasant Kunj | Cut | Gurugram has the malls | Owner, 14 Nov: "Vasant Kunj mall can be dropped" | Mall lights on the skyline only. Its rich set moved to Hauz Khas and the Mehrauli farmhouses | none |
+| Chhatarpur, Saket, Tughlaqabad | Cut | Nothing no other place gives | Owner, 14 Nov: "fine to drop" | Chhatarpur spires on the skyline only | none |
+| Lajpat Nagar | Cut | Same kind of market as others | Scope trim, 15 Nov | Backdrop only | none |
+| Sarojini Nagar as a district | Cut as a district, back as one block | The south arc passes it anyway | Map audit, approved by the owner 15 Nov | Built as *Nalini Nagar Market* (SS-03), Act 2 | block sheet |
+| Karol Bagh as a district | Cut | One story beat, a fourth dense market | Map audit. Owner, 15 Nov: "I 100% agree, remove those" | The statue edge block stays (RG-02). M12 moved to Patal Bazaar | none |
+| Sadar Bazar as its own place | Cut, merged into the old city | Same kit as the spice market | Same | M58 moved to Kagazi Bazaar | none |
+| Lutyens as a walkable carpet | Cut back to avenues and three sets | It is walls and trees. Real life closes it too | Same | A block can be raised to walkable later, one at a time | block sheet |
+| Purana Qila and the zoo inside, the Golf Club, the President's Estate, Parliament, the Red Fort inside, the airport airside | Closed in free roam | Each is used by one mission | Map audit, approved 15 Nov | Open inside their missions as sets | block sheet |
+| Akshardham, the Signature Bridge, the Ghazipur landfill | Skyline only | Landmarks without play | Owner 13 to 15 Nov, P2-039 | none | P2-039 |
+| The Geeta Colony bridge | Closed by works | Its stub is in the pilot. A fourth bridge is not needed | Decision 7 | Could open in Act 4 if the basti needs it | none |
+| Pushta Road south and the Nizamuddin bridge | Later, first to cut | The weakest road in the map | Decision 8 | Built last, if the grey test and the cost allow | none |
+| The Upper Ridge Road | Later inside the plan | Kept and designed. "May be built later" | Owner, 15 Nov round 1 | Act 3, with the Ridge | block sheet RG-H1, RG-03, RG-04 |
+| A link road from Mehrauli to the airport | Cut | It would split the far loop for no story use | Map design round 1 | Only if the grey test shows the far loop is too long | none |
+| The second river rail bridge | Waiting | Not in the pilot data | Decision 16 | Map data confirming it | none |
+| Compressing the built pilot | Not done | It would cost the real streets of CP and the old city and a rebuild | Decision 1 | The grey test, if the centre measures too big for the auto | Stage 4 "Decision points" |
+| Walkable detail on drive-through streets | Later | Tier is a floor, not a ceiling | Owner, 15 Nov: "a bit later if needed we can add good details in those streets" | Any block can move from drive-through to walkable in the block sheet | block sheet |
+| Seven Metro gates (Hanuman Murti, Delhi Gate, Jama Masjid, Central Secretariat, Nalini Nagar, Mandi House, Dhaula Kuan) | Later | 20 gates are enough for Act 2 | Decision 6 | Acts 3 to 5 | none |
+| Five hubs (a cafe, a terrace bar, a bar, the Mehmaanpur dhaba, the basti hut) | Later inside the plan | Not needed before their acts | Map design | Acts 2 to 4 | none |
+| Phases P7, P8, P11 as map-only phases | To be folded into the act phases | Map built before its missions gets rebuilt | Map audit M5, approved | The replan after the golden street | P2-166 |
+
+### Game systems and features
+
+From the capability list in `GAME.md`. LATER there means after the first release or when the owner asks. Owner, 10 Nov: "have a list of all capabilites so later it doesnt forget".
+
+| Item | Status | Why | Who and when | What brings it back | Task |
+|---|---|---|---|---|---|
+| Free switching between the three at any time, and off-screen life | Later | Chapters with a lead come first | Signed game design, 10 Nov | After Act 1, if playtests want it. All three states are saved from day 1 | none |
+| The cop's "internal pressure" meter in place of wanted stars | Later | An option, not a need | Our call in GAME.md | When the cop's chapters are planned | none |
+| Climbing walls and ledges, roof to roof jumps | Later (mantle up to 2.2 m is in the slice) | Combat and movement grow in steps | Owner, 13 and 14 Nov | Act 5 planning at the latest: the roof chase of M63 needs roof to roof movement | P3-008 covers the mantle |
+| Swimming | Later | Deep water is a fail with a stated reason until then | Owner, 13 Nov: "if thats planned for later tis ok" | After the first release | none |
+| Grapples and throws, pistol whip and disarm, 10 or more weapons with a wheel and attachments, aiming from bikes | Later | Lean combat first | Owner, 10 Nov: "lean and then grow" | After the first release | none |
+| Free boating on the Yamuna | Later | Boats are built for Act 4 only (M52) | P2-090, 15 Nov | After the first release | P11-007 for the Act 4 boats |
+| Metro as a ride | Was Later. Now Act 2 as fast travel through gates | It solves the auto's long trips | Map design decision 6 | Act 2. A rideable coach interior stays Later | none yet. GAME.md needs the edit |
+| Vehicle repair and customising | Later | Not core | GAME.md | After the first release | none |
+| Police search grids and dogs | Later | Not core | GAME.md | After the first release | none |
+| Crowds of 150 and more | Later | Performance | GAME.md | After the first release, or M53 planning if 500 autos need it | none |
+| Outfits, photo spots, photo mode | Later | Not core | GAME.md | After the first release | none |
+| Events: fog run, Holi, Diwali, monsoon, baraat | Later, with two exceptions | Not core | GAME.md | The baraat chase is in the release. The monsoon state follows decision 11 | none |
+| Weather: winter fog and monsoon rain as free-roam weather | Later | Not core | GAME.md | Fog nights are needed by M31 and M44 in Acts 3 and 4. Rain comes with the monsoon state | none |
+| Daily jobs and streaks | Cut | "A chore" | Signed game design | Only the owner | none |
+| Ordinary buildings you can enter | Cut | Nobody ships that. Interiors are shopfronts, hubs and sets | Map audit, approved | Only the owner | none |
+| Activities on GB Road, and any sex or nudity mechanic | Cut | The respect rule | Owner, 10 Nov | Never | none |
+| Combat inside places of worship and memorials | Cut | The respect rule. They are quiet ground | Signed game design | Never | none |
+| Consoles, phones, touch, online play, accounts, ads, purchases | Cut | Scope guardrails | Signed game design | Only the owner | none |
+| A web demo | Later, maybe | Desktop first | Owner, 10 Nov | After the first release | none |
+| Selling the game | Later, kept possible | Release is free. Open sources only, so a sale stays possible | Owner, 10 and 11 Nov | The owner | none |
+| A Hindi language option | Later | Hinglish first | Owner, 10 Nov: "Hinglish, Hindi option later" | After the first release | none |
+| Lip sync | Later | Simple cutscene faces first | Owner, 11 Nov: "Simple now, lip sync later" | After the slice | P3-010 covers faces |
+| The full monsoon event | Later inside the plan | One more state on the block data | Decision 11 | Flags now, underpasses Act 2, the basti flood Act 4 | none yet |
+| Mission beats, fails and checks for Acts 2 to 5 (M11 to M67) | Waiting | Written when each act's phase is planned | Planner rule | Each act's planning | P9 to P13 |
+| Story and cast sections of STORY.md | Waiting | Still a template beyond the approved seed | Content writer | Before dialogue work | P4-002 and later |
+
+### Look, assets, vehicles, people, audio
+
+| Item | Status | Why | Who and when | What brings it back | Task |
+|---|---|---|---|---|---|
+| All finishing work outside the golden street (32 tasks) | Held behind the golden street gate | "Wide before deep": nothing was finished anywhere | System audit S3. Owner approved the audit plan, 15 Nov | The gate P2-165 passing | P2-001, 014, 015, 016, 019, 020, 022, 023, 024, 029, 030, 031, 036, 040, 044, 047, 055, 058, 085, 086, 087, 088, 091, 092, 093, 094, 101, 102, 111, 112, 116, 166 |
+| The 13 legacy partial merges | Open debt | Merged as clear improvements, not at the bar | Owner rule, 15 Nov | Their follow-ups, most of them in the held list above | P2-021, 035, 037, 038, 054, 056, 075, 082, 095, 096, 100, 103, 106 |
+| Material library, step 2 (gali doors, the ITO median, the night colonnade, tunnel depth, infrastructure) | Open | Step 1 merged as PR 105 | Audit plan | Next in the queue once building resumes | P2-083 |
+| Benchmark board, step 2 (the complaint ledger and the judge's exam) | Open | Step 1 merged | Audit plan | P2-133 and P2-139 | P2-084 |
+| Per-task look critics | Cut, replaced | The look-judge per zone replaces them | Audit plan, 15 Nov | none | P2-051, 059, 060, 061 skipped |
+| Street furniture built in code | Cut, replaced | The asset library with real meshes replaces it | System audit S1 | none | P2-110 skipped. P2-149, P2-154 |
+| The realistic look (style A) and its comparison | Cut | The owner chose stylised B | Owner, 10 Nov | none | P0-012, P0-013 skipped |
+| Final lead character models | Waiting on the owner | The good result is from a paid tool | Owner, 13 Nov: "maybe later on i can downlaod" | An owner upload. Stand-in leads stay until then | cards at priority 3. P14-005 |
+| Good cars | Waiting on the owner | Paid assets | Owner, 15 Nov: "this is for later, because i cant buy" | An owner upload | none |
+| Water tanker and garbage truck models | Waiting on the owner | Not found free | Owner, 14 Nov: "will add later from other places" | An owner upload. M23 needs the tanker by Act 2. A procedural truck stands in | none |
+| 8 of the owner's 20 vehicle models | Rejected, redo cards open | Too heavy or wrong | Builder P2-054 with reasons on each card | A new upload | cards |
+| Night shop interior images | Use as they are for now | Remaking them all is slow | Owner, 15 Nov: "Later on ask me for sure" | Ask the owner again before the interiors pass | P2-092 |
+| Owner art in the queue | Waiting | 8 intents need prompts. 58 delivered images are not reviewed. 66 are not yet confirmed in the game | Status, 16 Nov | The art-director and art-reviewer passes | harness/requests |
+| Target frames from Watch Dogs 2 and GTA V | Waiting on the owner | He is taking the screenshots | Owner, 15 Nov | His uploads, taken to the revised shot list | P2-143 |
+| All sound, music and voice | Waiting | No audio is in the game yet. Placeholders by rule | Rule 2. Names stay changeable until voice work starts | Requests through the dashboard, from the slice on | P3-004 and the audio requests |
+| Key art and the wordmark | Waiting | The bright retro poster was rejected | Owner, 15 Nov | A new direction: premium crime series key art | none |
+| Quality presets from the M2 up to a gaming PC | Not started | After the look is proven | Plan | The golden street | P2-070 |
+| Moving trains and Metro trains | Not started | Planned for P3 | Plan. Now specified in Stage 1 sections 4 and 5 | P3 | P3-006 |
+| Traffic, people, police, combat, missions | Not started | P3 and P4 have not begun. Only the free drive plays | Plan | The map sign-off, then P3 and P4 | P3-001 to P3-013, P4-001 to P4-006 |
+| Stranger missions, activities, city life | Not started | After the slice | Plan | P6 | P6-001 |
+
+### Process, tools and reels
+
+| Item | Status | Why | Who and when | What brings it back | Task |
+|---|---|---|---|---|---|
+| All building | Held | "Map design first": no builder runs until the map is signed | Owner, 15 Nov | This sign-off, then the detailed road map (owner, 16 Nov) | P2-185 |
+| The look-judge exam and its first runs, and the reel critic exam | Waiting for the weekly reset | Usage saver | Owner, 15 Nov, at 91 percent | The reset | P2-136, P2-139, P2-178 |
+| Size checks on memory files and modes in one settings file | Takes effect at the reset | Usage saver | Audit plan | The reset | P2-128 |
+| New Fable runs outside what the owner approves | Held | Usage saver | Owner, 15 Nov | The reset | none |
+| More than one builder and one verifier | Held | Usage saver and the machine load limit | Owner, 15 Nov | The reset, and the owner's word | none |
+| The map lane, lane 2, the mid-phase sweep | Off | Usage and machine load | Owner, 14 Nov. Default rules | The owner's word. A bad gate turns the sweep on | none |
+| The map inspector as a daily tool | Parked | "Basic issues" are the builders' job, not his | Owner, 13 Nov | Only for unclear, high-impact cases | none |
+| Reels | Held | No reel until the rulebook, the engine cleanup, the scout, motion blur, the preflights and the critic exist | Reel audit and the owner, 15 Nov: "proper production-based" | Those tasks. Then three a week | P2-167 to P2-182. First reel P2-180 |
+| The reel end card with his handle | Later | Not wanted yet | Owner, 15 Nov: "we'll see later" | The owner | none |
+| Saying "built with AI agents" in public | Not done | The owner's choice | Owner, 15 Nov | The owner | none |
+| The full verify run | Only at phase gates | Cost | Loop rules | Each gate | none |
+| Replanning the map from the measured cost of one street | Held | Needs the golden street's cost | Audit plan | P2-165 | P2-166 |
+| Re-homing dropped places in the story files | Not started | Story text still names some dropped places | Scope trim | Before Act 2 dialogue | P2-098 |
+| Rule registry, agent files, briefs, consolidation, zone states, target board, complaint ledger | Queued | The audit's system changes come before more look work | Audit plan, approved 15 Nov | Building resuming | P2-124 to P2-147 |
+
+## Change history
+
+- **2026-11-15, first design.** Four stages, the tighter layout, 78 blocks.
+- **2026-11-15, round 1.** The Upper Ridge Road kept and designed. Heights for the whole frame. Every gap named and the map edge drawn. The railways. The Metro split into viaducts, gates and three built stations.
+- **2026-11-16, round 2, final.** All 16 decisions recorded. One ground model for the whole frame. Labels on every map cleared of overlaps. The list of everything deferred or cut. One pass for consistency across all files.

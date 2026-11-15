@@ -55,7 +55,7 @@ const PILOT_STRUCT = [
 ];
 async function threeD() {
   const c = new L.Canvas(VIEW, S, PAD);
-  frame(c, 'Kalesh in 3D: ground height, flyovers, tunnels and water', 'Real ground heights for the whole frame, in metres. Inside the dashed pilot: the bake\'s ground model. Outside: the Copernicus GLO-30 model (marked \u00b0, about 3 m either way). A star (*) is an estimate.');
+  frame(c, 'Kalesh in 3D: one ground for the whole map, flyovers, tunnels and water', 'One ground model, the same inside and outside the built pilot: real landforms only, in metres, in 2 m colour bands. Structures sit on top of it. A star (*) is an estimate.');
   c.clipStart('m');
   L.drawGround(c, { relief: true }); L.drawReliefAll(c, 0.95); L.drawWater(c);
   L.drawDistricts(c, { fill: 0.0, w: 1.2 }); L.drawEdge(c, { w: 2 });
@@ -63,11 +63,11 @@ async function threeD() {
   L.drawMetro(c, { w: 2.2, stations: false });
   L.drawPilotOutline(c, false);
   L.drawStructures(c, { labels: false, minLen: 400 });
-  for (const [name, x, y, k, note] of STRUCTS_OUT) if (!/subway|underpasses/.test(name)) c.text([x, y], `${name} ${(note.match(/[+-]\d+( to \d+)? m/) || [''])[0]}`, { size: 10, dx: 9, dy: -5, weight: 600, fill: '#111' });
-  for (const [t, x, y, dx, dy, an] of PILOT_STRUCT) c.text([x, y], t, { size: 10, dx, dy, anchor: an || 'start', weight: 600, fill: '#111' });
-  L.drawHydro(c, { size: 10 });
-  L.drawHeights(c, { size: 10.5 });
-  L.districtLabels(c, { size: 13 });
+  L.districtLabels(c, { size: 13 }); for (const d of L.DISTRICTS) c.reserve(c.X(d.label[0]) - 90, c.Y(d.label[1]) - 14, 180, 18);
+  L.drawHeights(c, { size: 10.5, auto: true });
+  for (const [t, x, y] of PILOT_STRUCT) c.label([x, y], t, { size: 10, weight: 600, fill: '#111', must: true });
+  for (const [name, x, y, k, note] of STRUCTS_OUT) if (!/subway|underpasses/.test(name)) c.label([x, y], `${name} ${(note.match(/[+-]\d+( to \d+)? m/) || [''])[0]}`, { size: 10, weight: 600, fill: '#111', must: true });
+  L.drawHydro(c, { size: 10, auto: true });
   c.clipEnd();
   const lx = PAD.l + 14, ly = PAD.t + 14; box(c, lx, ly, 452, 566);
   let y = ly + 26; c.textPx(lx + 14, y, 'Height, water and underground', { size: 15, weight: 700, halo: false }); y += 22;
@@ -76,14 +76,14 @@ async function threeD() {
   y += 50;
   const g = (p) => Math.round(L.groundAt(p));
   const rows = [
-    ['The river is the lowest ground: water at about 201 m, the floodplain 203 to 206 m.', 0],
-    [`Both banks are bunds. Laxmi Nagar behind the east bund is at ${g([3.9, 1.5])} m.`, 0],
-    ['The old city stands on a low hill: Jama Masjid 227 m, Chandni Chowk 225 m.', 0],
-    ['CP is a shallow bowl at 212 m. ITO is the low point of the centre at 206 m.', 0],
-    [`Raisina Hill is ${g([-2.75, 0.3])} m. The Ridge crest on the forest road is ${g([-3.85, 0.6])} m,`, 0],
-    [`and the Ridge is highest at its south end by Dhaula Kuan: ${g([-4.95, -1.5])} m.`, 0],
-    [`The south climbs onto the Aravalli rock: AIIMS ${g([-1.25, -4.05])}, Hauz Khas ${g([-2.2, -4.45])}, Qutub ${g([-2.35, -6.05])},`, 0],
-    [`Lal Kot ${g([-4.0, -5.2])}, MG Road ${g([-4.3, -6.45])}. The airport plain is ${g([-7.9, -3.6])} m, Cyber City ${g([-7.1, -6.3])} m.`, 0],
+    [`The river is the lowest ground: water at about 201 m, the floodplain ${g([2.3, 3.5])} m.`, 0],
+    [`The old city stands on a low hill: Chandni Chowk ${g([-0.1, 4.82])} m, the Red Fort ${g([1.2, 4.6])} m below it.`, 0],
+    [`Paharganj is a hill too: ${g([-1.6, 3.3])} m. Idgah hill behind it reaches ${g([-2.05, 4.9])} m.`, 0],
+    [`CP is a shallow bowl at ${g([-0.95, 2.05])} m. ITO is the low point of the centre at ${g([1.14, 1.7])} m.`, 0],
+    [`Raisina Hill is ${g([-2.85, 0.2])} m, about ${g([-2.85, 0.2]) - g([-1.9, 0.1])} m above Vijay Chowk.`, 0],
+    [`The Ridge: ${g([-3.85, 0.6])} m at the crest lookout, ${g([-2.9, 2.75])} m at its north end.`, 0],
+    [`The south climbs onto the Aravalli rock: AIIMS ${g([-1.48, -3.94])}, Hauz Khas ${g([-2.43, -4.62])}, Qutub ${g([-2.59, -5.91])},`, 0],
+    [`MG Road ${g([-4.3, -6.45])}. The airport plain is ${g([-7.9, -3.6])} m, Cyber City ${g([-6.77, -6.44])} m.`, 0],
   ];
   for (const [t] of rows) { c.textPx(lx + 14, y, t, { size: 11.2, fill: '#333', halo: false }); y += 14.5; }
   y += 10; c.textPx(lx + 14, y, 'Marks', { size: 12.5, weight: 700, halo: false }); y += 18;
@@ -91,7 +91,7 @@ async function threeD() {
   c.add(`<path d="M${lx + 16},${y - 1} a6,6 0 0 1 12,0 Z" fill="#222"/>`); c.textPx(lx + 38, y, 'Tunnel, underpass or subway (dotted road)', { size: 12, halo: false }); y += 17;
   c.add(`<path d="M${lx + 16},${y - 4} q3,-4 6,0 t6,0" fill="none" stroke="#1565c0" stroke-width="2.2"/>`); c.textPx(lx + 38, y, 'Ghat, drain, canal, pond or stepwell', { size: 12, halo: false }); y += 17;
   c.add(`<path d="M${lx + 22},${y - 12} C${lx + 28},${y - 5} ${lx + 27},${y + 1} ${lx + 22},${y + 1} C${lx + 17},${y + 1} ${lx + 16},${y - 5} ${lx + 22},${y - 12} Z" fill="#0d47a1"/>`); c.textPx(lx + 38, y, 'Floods in the monsoon state', { size: 12, halo: false }); y += 17;
-  c.add(`<path d="M${lx + 17},${y - 1} l5,-9 l5,9 Z" fill="#e3c088" stroke="#333"/>`); c.textPx(lx + 38, y, 'Spot height: plain = bake, \u00b0 = GLO-30, * = estimate', { size: 12, halo: false }); y += 17;
+  c.add(`<path d="M${lx + 17},${y - 1} l5,-9 l5,9 Z" fill="#e3c088" stroke="#333"/>`); c.textPx(lx + 38, y, 'Spot height on the one ground model (* = estimate)', { size: 12, halo: false }); y += 17;
   c.add(`<line x1="${lx + 14}" y1="${y - 4}" x2="${lx + 32}" y2="${y - 4}" stroke="#1e73be" stroke-width="3" stroke-dasharray="6 3"/>`); c.textPx(lx + 38, y, 'Metro underground. Solid: on a viaduct 9 to 16 m up', { size: 12, halo: false }); y += 26;
   L.scaleBar(c, lx + 18, ly + 544, 2); L.northArrow(c, lx + 410, ly + 50);
   await save(c, 'map_overview_3d', `stage1_3d_${ver}`);
@@ -180,5 +180,26 @@ async function railMap() {
   await save(c, 'map_overview_rail', `stage1_rail_${ver}`);
 }
 
+async function groundBeforeAfter() {
+  const V = [-2.6, -0.9, 3.0, 6.0]; const s2 = 118; const gap = 26; const pw = (V[2] - V[0]) * s2, ph = (V[3] - V[1]) * s2;
+  const c = new L.Canvas(V, s2, { l: 20, t: 92, r: 20 + gap + pw, b: 60 });
+  c.textPx(20, 34, 'One ground model: the built centre before and after', { size: 25, weight: 700, halo: false });
+  c.textPx(20, 58, 'Left: the ground model the bake uses today, as it was drawn in round 1 (the raw 30 m model). Right: the one ground model. Same colours, same 2 m bands, same area.', { size: 13, fill: '#444', halo: false });
+  const N = L.frameDem.noise;
+  const panel = (ox, title, sub, fn) => {
+    const c2 = new L.Canvas(V, s2, { l: ox, t: 92, r: 0, b: 0 }); c2.defs = c.defs; c2.out = c.out;
+    c2.add(`<svg x="0" y="0" width="${ox + pw}" height="${92 + ph}" viewBox="0 0 ${ox + pw} ${92 + ph}"><defs><clipPath id="pc${ox}"><rect x="${ox}" y="92" width="${pw}" height="${ph}"/></clipPath></defs><g clip-path="url(#pc${ox})">`);
+    L.drawGround(c2, { relief: true }); fn(c2); L.drawWater(c2); L.drawPilotRoads(c2, { scale: 0.7 }); L.drawPilotOutline(c2, false);
+    c2.add('</g></svg>');
+    c.rectPx(ox, 92, pw, ph, { fill: 'none', stroke: '#999' });
+    c.textPx(ox + 10, 84, title, { size: 15, weight: 700, halo: false });
+    c.textPx(ox, 92 + ph + 20, sub, { size: 12.5, fill: '#333', halo: false });
+  };
+  panel(20, 'Before: the bake ground today, raw', `Bumps of ${N.pilot_raw_today.bump} m. Height changes ${N.pilot_raw_today.step25} m in 25 m and ${N.pilot_raw_today.step100} m in 100 m (after the bake's own smoothing: ${N.pilot_bake_today.step25} and ${N.pilot_bake_today.step100}).`, (c2) => L.drawRelief(c2, 1));
+  panel(20 + pw + gap, 'After: the one ground model', `Bumps of ${N.unified_pilot.bump} m. Height changes ${N.unified_pilot.step25} m in 25 m and ${N.unified_pilot.step100} m in 100 m. Outside the pilot: ${N.unified_outside.step25} and ${N.unified_outside.step100}.`, (c2) => L.drawReliefAll(c2, 1));
+  c.textPx(20, c.H - 12, 'The landforms stay: the old city hill, Paharganj, Idgah hill, the drop to the river. The block-sized bumps go.', { size: 12.5, fill: '#333', halo: false });
+  await save(c, 'ground_before_after', `stage1_ground_before_after_${ver}`);
+}
+
 await L.prepareDem();
-await metro(); await threeD(); await beforeAfter(); await gapsMap(); await railMap();
+await metro(); await threeD(); await beforeAfter(); await gapsMap(); await railMap(); await groundBeforeAfter();

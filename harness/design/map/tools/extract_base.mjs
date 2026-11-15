@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../../..');
-const src = path.join(root, 'data/pilot_centre');
+const src = path.join(fs.existsSync(path.join(root, 'data/pilot_centre')) ? root : path.resolve(root, '../..'), 'data/pilot_centre');
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const P = (p) => [r3(p.x / 1000), r3(-p.z / 1000)];
 

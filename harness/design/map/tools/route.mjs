@@ -8,10 +8,11 @@ import { A, EDGES, VIRTUAL, SPEED, vpos } from './world.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../../..');
+const dataRoot = fs.existsSync(path.join(root, 'data/pilot_centre')) ? root : path.resolve(root, '../..');
 let G = null;
 function loadPilot() {
   if (G) return G;
-  const g = JSON.parse(fs.readFileSync(path.join(root, 'data/pilot_centre/graph_repaired.json'), 'utf8'));
+  const g = JSON.parse(fs.readFileSync(path.join(dataRoot, 'data/pilot_centre/graph_repaired.json'), 'utf8'));
   const idx = new Map();
   const nodes = [];
   const edges = [];

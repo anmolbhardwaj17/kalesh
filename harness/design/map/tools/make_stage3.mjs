@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as L from './layers.mjs';
-import { save, INSP, REAL, wrap, mapDir, root } from './svg.mjs';
+import { save, INSP, REAL, wrap, mapDir, root, dataRoot } from './svg.mjs';
 import { buildRouter } from './route.mjs';
 import { A, vpos, SPEED } from './world.mjs';
 import { ROADS, METRO, DISTRICTS, BEATS } from './design_geo.mjs';
@@ -28,7 +28,7 @@ facts.tiers = tiers; facts.byDistrict = byD;
 const polyArea = (p) => Math.abs(p.reduce((s, q, i) => { const n = p[(i + 1) % p.length]; return s + q[0] * n[1] - n[0] * q[1]; }, 0) / 2);
 facts.districtFrames = Object.fromEntries(DISTRICTS.map((d) => [d.id, r1(polyArea(d.poly))]));
 // drive-through road km
-const g = JSON.parse(fs.readFileSync(path.join(root, 'data/pilot_centre/graph_repaired.json'), 'utf8'));
+const g = JSON.parse(fs.readFileSync(path.join(dataRoot, 'data/pilot_centre/graph_repaired.json'), 'utf8'));
 let pilotMajor = 0, pilotAll = 0;
 for (const e of g.edges) { const c = e.road?.cls; const w = e.road?.carriageway === 'paired' ? 0.5 : 1; pilotAll += e.len / 1000; if (['trunk', 'primary', 'secondary', 'tertiary'].includes(c)) pilotMajor += (e.len / 1000) * w; }
 const len = (p) => p.reduce((s, q, i) => (i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0);
