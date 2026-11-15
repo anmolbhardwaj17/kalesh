@@ -833,3 +833,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 08:43 [P2-046] start (attempt 1): Width repair for named old city roads modelled too narrow
 - 2026-11-15 09:44 [P2-099] added: Road widths follow-up: lane defaults for main roads, Lutyens widths from photos
 - 2026-11-15 09:44 [P2-046] done: Survey widths in the repair layer (road_widths.json, widths.ts, SURVEY rule): 21 roads fixed within 15% of measured, incl. CP Middle Circle 3 to 9.6 m, Outer Circle 13.2 to 17 m, radials, Janpath, Barakhamba, Nai Sarak 8 m open end to end, old city lanes. Table harness/reports/map/widths_P2-046.md. Self-check: 3 pilot bakes 0 FAIL, typecheck, npm test and quick 17/17 ok; before and after vs Esri read. Follow-up P2-099.
+- 2026-11-15 09:45 [P2-073] start (attempt 1): Forced draw freezes shader TIME in harness shots; relight_live_street regression check
