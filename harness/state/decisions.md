@@ -813,3 +813,7 @@ By: builder, P2-104.
 ## 2026-11-15: The reel system audit runs now, on Fable (owner)
 - Owner: "I'm waiting for the first audit ... it should run on Fable and figure out exactly what I want and what the system should do ... what we have right now is broken for sure." P2-120 starts now (not after P2-119) so its findings steer the rebuild; Fable on the owner's word.
 - Correction (owner, minutes later): "I want it to run only once the reel engine is complete ... not in between ... it should be proper production-based." The early audit was stopped before it wrote anything; P2-120 waits for P2-119 again and runs once on the finished engine, on Fable.
+
+## 2026-11-15: Owner notes become rules, and a district zoning map (owner)
+- Every owner note is generalised into a rule in the matching rulebook that the checks enforce everywhere (CLAUDE.md loop step 2); tasks only fix instances.
+- District zoning (P2-121, Fable): replace the noisy 100 m OSM rule grid with a smooth district map with a building set per zone and blend belts, new Lutyens and princely archetypes, princely houses as named buildings, a dashboard heat map and a zone-fit check. Chosen over a fixed 1 or 2 km grid because real districts follow roads and land use, not squares; this is how open-world games zone a city.
