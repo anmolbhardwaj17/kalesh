@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T15:02:10.263Z",
+  "updated": "2026-11-15T15:02:19.837Z",
   "phases": [
     {
       "id": "P0",
@@ -2791,7 +2791,7 @@
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus",
-      "order": 90
+      "order": 80
     },
     {
       "id": "P2-021",
@@ -5528,7 +5528,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-14T20:14:19.452Z",
-      "model": "opus"
+      "model": "opus",
+      "order": 50
     },
     {
       "id": "P2-080",
@@ -5630,7 +5631,7 @@
       "notes": [],
       "created": "2026-11-14T20:54:43.136Z",
       "model": "opus",
-      "order": 50
+      "order": 10
     },
     {
       "id": "P2-085",
@@ -6357,7 +6358,7 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T07:18:11.416Z",
-      "order": 40
+      "order": 120
     },
     {
       "id": "P2-102",
@@ -6376,7 +6377,7 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T07:39:42.749Z",
-      "order": 30
+      "order": 110
     },
     {
       "id": "P2-103",
@@ -6506,7 +6507,7 @@
       "notes": [],
       "created": "2026-11-15T11:38:43.906Z",
       "model": "sonnet",
-      "order": 60
+      "order": 40
     },
     {
       "id": "P2-109",
@@ -6541,7 +6542,7 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T12:09:40.933Z",
-      "order": 20
+      "order": 100
     },
     {
       "id": "P3-013",
@@ -6576,7 +6577,7 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T12:12:50.388Z",
-      "order": 100
+      "order": 90
     },
     {
       "id": "P2-112",
@@ -6594,7 +6595,7 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T12:13:29.736Z",
-      "order": 80
+      "order": 70
     },
     {
       "id": "P2-113",
@@ -6613,7 +6614,7 @@
       "notes": [],
       "created": "2026-11-15T12:26:32.237Z",
       "model": "sonnet",
-      "order": 40
+      "order": 20
     },
     {
       "id": "P2-114",
@@ -6632,7 +6633,7 @@
       "notes": [],
       "created": "2026-11-15T12:26:32.284Z",
       "model": "sonnet",
-      "order": 50
+      "order": 30
     },
     {
       "id": "P2-115",
@@ -6672,7 +6673,7 @@
         "Owner 2026-11-15 on a Kartavya Path frame: Rashtrapati Bhavan 'seems floating, that's wrong'. The far silhouette hovers above the horizon with sky under it. First item of this task: ground under far landmarks (Raisina Hill rising to the palace, North and South Block), no gap between base and road end."
       ],
       "created": "2026-11-15T12:30:56.154Z",
-      "order": 10
+      "order": 60
     },
     {
       "id": "P2-117",
