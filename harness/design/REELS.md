@@ -20,6 +20,10 @@ Status: being refined. Nothing is built until a test reel is shown and Anmol agr
 - Real vs game: satellite view aligned pixel for pixel with the game's top view, a wipe or flash between them; a dive from satellite through the game top view down to street level; real photo to the same game view on a beat.
 - Depth reels: animated technical drawings (lines draw on, camera pans, labels pop): map repair layer and inspector, road widths measured from satellite, flyover lane and ramp models, tunnel sections, area layout studies, the scope map.
 
+## Video postcards (later; owner 2026-11-15)
+- Living postcards of the big places (Jama Masjid, India Gate, Red Fort, CP, Kartavya Path): a near-still, beautifully framed view at the best light where small things move: pigeons lifting off, people walking, a flag waving, traffic passing, haze drifting, lamps coming on. 6 to 10 s, loopable, minimal cuts.
+- Wait until the city has birds, pedestrians, good cars and the waving flag (P2-055, P2-101, P2-112); until then they would look empty. The director adds a postcard to a place's ideas once its life is in.
+
 ## Ideas list
 - India Gate first sight down Kartavya Path, drone pull-back.
 - Real vs game: CP Middle Circle satellite to game.
