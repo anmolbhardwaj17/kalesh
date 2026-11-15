@@ -57,7 +57,7 @@ describe('vehicle set', () => {
     const PROC = ['proc_veh_dtc_bus', 'proc_veh_truck', 'proc_veh_loader'];
     for (const id of Object.keys(SET.models)) expect(kept.has(id) || PROC.includes(id), id).toBe(true);
     for (const table of ['traffic', 'parked'])
-      for (const mode of Object.values(SET[table])) for (const mix of Object.values(mode)) for (const id of Object.keys(mix)) expect(SET.models[id], id).toBeTruthy();
+      for (const mode of Object.values(SET[table])) for (const mix of Object.values(mode)) for (const id of Object.keys(mix).filter((k) => !k.startsWith("_"))) expect(SET.models[id], id).toBeTruthy();
   });
 });
 

@@ -1,9 +1,10 @@
 {
-  "_doc": "The game's vehicle set (P2-054, game/vehicles/vehicle_set.gd). models: each delivered model by asset id (tools/vehicles/build.mjs makes them from the owner's files; tools/vehicles/models.json lists which were kept and why the rest were left out), with its kind, the invented make and model players read (never a real brand), its paint list and wear range (dust, grime, streaks and dents in vehicle_b.gdshader; P2-096: every street vehicle has some, older kinds more). traffic: per traffic mode, per area kit (game/world/kits/kits.json kit ids; 'default' for the rest), the weighted mix. parked: the same for parked placement. Ids proc_veh_* are the procedural heavy vehicles (game/vehicles/vehicle_proc.gd, P2-096: DTC style bus, goods truck, loader), always there unless the models are off. A model id that is not delivered is skipped; a mode with none left keeps the procedural stand-in. paints: named lists of hex colours (STYLE_BIBLE.md 'Vehicles': CAR_PAINT, mostly white, silver, grey, one black, a dark red, a dark blue).",
+  "_doc": "The game's vehicle set (P2-054, game/vehicles/vehicle_set.gd). models: each delivered model by asset id (tools/vehicles/build.mjs makes them from the owner's files; tools/vehicles/models.json lists which were kept and why the rest were left out), with its kind, the invented make and model players read (never a real brand), its paint list and wear range (dust, grime, streaks and dents in vehicle_b.gdshader; P2-096: every street vehicle has some, older kinds more). traffic: per traffic mode, per area kit (game/world/kits/kits.json kit ids; 'default' for the rest), the weighted mix. parked: the same for parked placement (P2-096: a mix may set `_paints`, a paint list over its models', the white taxis). Ids proc_veh_* are the procedural heavy vehicles (game/vehicles/vehicle_proc.gd, P2-096: DTC style bus, goods truck, loader), always there unless the models are off. A model id that is not delivered is skipped; a mode with none left keeps the procedural stand-in. paints: named lists of hex colours (STYLE_BIBLE.md 'Vehicles': CAR_PAINT, mostly white, silver, grey, one black, a dark red, a dark blue).",
   "paints": {
     "car": ["#eeeeec", "#eeeeec", "#e9e8e2", "#c9cbcd", "#c9cbcd", "#8d9095", "#5d6166", "#1d1f22", "#7a1f1f", "#1f3d6b"],
     "suv": ["#eeeeec", "#e9e8e2", "#1d1f22", "#5d6166", "#c9cbcd", "#3a4a3c"],
     "own": [],
+    "taxi": ["#f1f0eb"],
     "bus": ["#2f8a4a", "#2f8a4a", "#2f8a4a", "#b7302a", "#d9741c"],
     "truck": ["#e07b1a", "#e8b923", "#2b5fa8", "#b03a2e", "#2e7d4f", "#e07b1a"],
     "loader": ["#eeeeec", "#eeeeec", "#c9cbcd", "#7fa7c9", "#e9e3cf"]
@@ -40,6 +41,7 @@
     "hatch": {"default": {"model_veh_alto800": 3, "model_veh_baleno": 2}},
     "sedan": {"default": {"model_veh_dzire": 3}, "lutyens": {"model_veh_ambassador": 2, "model_veh_dzire": 1}},
     "suv": {"default": {"model_veh_scorpio_n": 2, "model_veh_innova": 2, "model_veh_ertiga": 1}},
+    "taxi": {"default": {"model_veh_dzire": 3, "model_veh_ertiga": 1, "_paints": "taxi"}},
     "van": {"default": {"model_veh_eeco": 1}},
     "auto": {"default": {"model_veh_auto_rickshaw": 1}},
     "scooter": {"default": {"model_veh_ola_scooter": 1}},

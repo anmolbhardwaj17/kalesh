@@ -174,7 +174,7 @@ func test_parked_kinds_draw_delivered_models_as_banded_multimeshes() -> void:
 		return
 	var dir := "user://plots_test2/"
 	DirAccess.make_dir_recursive_absolute(dir + "plots")
-	var rec := {"p": [["sedan", 10.0, 0.0, 20.0, 0.0, 0.3], ["sedan", 16.0, 0.0, 20.0, 0.0, 0.7], ["taxi", 22.0, 0.0, 20.0, 0.0, 0.5]], "w": [], "l": []}
+	var rec := {"p": [["sedan", 10.0, 0.0, 20.0, 0.0, 0.3], ["sedan", 16.0, 0.0, 20.0, 0.0, 0.7], ["erick", 22.0, 0.0, 20.0, 0.0, 0.5]], "w": [], "l": []}
 	var f := FileAccess.open(dir + "plots/0_0.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(rec))
 	f.close()
@@ -182,7 +182,7 @@ func test_parked_kinds_draw_delivered_models_as_banded_multimeshes() -> void:
 	var sys = PlotDress.new(root, dir, {"tiles": {"0_0": 3}})
 	var tile := {"key": Vector2i(0, 0), "origin": Vector3(0, 100, 0)}
 	var part: Dictionary = sys.prepare(tile)
-	t.ok(int(part.vehicles) == 3 and int(part.models) == 2, "two sedans from models, the taxi a stand-in (%d, %d)" % [part.vehicles, part.models])
+	t.ok(int(part.vehicles) == 3 and int(part.models) == 2, "two sedans from models, the e-rickshaw a stand-in (%d, %d)" % [part.vehicles, part.models])
 	var rows := 0
 	for id: String in part.groups:
 		rows += (part.groups[id].pos as PackedVector3Array).size()
@@ -200,3 +200,13 @@ func test_parked_kinds_draw_delivered_models_as_banded_multimeshes() -> void:
 	sys.dispose(tile, part)
 	t.ok(sys.info().modelVehicles == 0, "dispose takes them back")
 	root.free()
+	# two bikes 0.3 m apart side by side: the second does not fit at its real size and its slot stays empty
+	var rec2 := {"p": [["moto", 5.0, 0.0, 5.0, 0.0, 0.2], ["moto", 5.3, 0.0, 5.0, 0.0, 0.6]], "w": [], "l": []}
+	var f2 := FileAccess.open(dir + "plots/0_1.json", FileAccess.WRITE)
+	f2.store_string(JSON.stringify(rec2))
+	f2.close()
+	var sys2 = PlotDress.new(Node3D.new(), dir, {"tiles": {"0_1": 2}})
+	var part2: Dictionary = sys2.prepare({"key": Vector2i(0, 1), "origin": Vector3.ZERO})
+	if VehicleSet.has_parked("moto") and not VehicleSet.pick("parked", "moto", "", r).is_empty():
+		t.ok(int(part2.models) == 1 and int(part2.skipped) == 1, "overlapping bikes: one drawn, one slot left empty (%d, %d)" % [part2.models, part2.skipped])
+	(sys2.root as Node).free()

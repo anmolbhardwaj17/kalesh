@@ -23,6 +23,7 @@ const Geo := preload("res://scenes/standin/geo.gd")
 const VehicleSet := preload("res://vehicles/vehicle_set.gd")
 const VehicleModels := preload("res://vehicles/vehicle_models.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
+const Traffic := preload("res://ai/traffic.gd")
 ## Parked model bands (P2-096): the parked mesh to NEAR_BAND_M, LOD2 to MID_BAND_M, the far proxy beyond; HYST_M of
 ## hysteresis; bands are chosen again when the camera has moved REBAND_M (one tile a frame).
 const CLOSE_BAND_M := 12.0
@@ -32,6 +33,15 @@ const HYST_M := 3.0
 const REBAND_M := 3.0
 ## MultiMesh rows: a 3 x 4 transform and the custom data (paint rgb, +-(1 + wear)).
 const ROW := 16
+## Parked models at their real size (P2-096 fix round): a spot tries FIT_TRIES picks and takes the first whose
+## footprint (width times MIRROR_W, length) clears the vehicles already there by FIT_GAP_M (an inset: bodies may touch
+## within 5 cm); the stand-in kinds keep their own size (STANDIN_DIMS, width and length) and are put down first come.
+const FIT_TRIES := 4
+const FIT_GAP_M := 0.05
+const FIT_CELL_M := 8.0
+const MIRROR_W := 0.9
+const STANDIN_DIMS := {"hatch": [1.74, 4.2], "sedan": [1.74, 4.6], "suv": [1.74, 4.2], "taxi": [1.74, 4.6],
+	"van": [1.5, 3.75], "auto": [1.3, 2.6], "erick": [1.0, 2.7], "scooter": [0.45, 1.5], "moto": [0.55, 2.0], "scrap": [1.74, 4.2]}
 const PAINT_SHADER := preload("res://world/plots/paint.gdshader")
 const FENCE_SHADER := preload("res://world/plots/fence.gdshader")
 const GROUND_SHADER := preload("res://world/plots/ground_cover.gdshader")
@@ -67,6 +77,8 @@ var walls := 0
 var nodes := 0
 ## Parked vehicles drawn from delivered models (live tiles) and the parts with model groups ({tile key: part}).
 var model_vehicles := 0
+## Parked spots left empty because no model fitted at its real size (live tiles).
+var parked_skipped := 0
 var _banded := {}
 var _band_queue: Array = []
 var _band_from := Vector3(INF, INF, INF)
@@ -165,7 +177,7 @@ static func _flat(s: Geo.Sink) -> Dictionary:
 
 func prepare(tile: Dictionary) -> Variant:
 	var tid := "%d_%d" % [tile.key.x, tile.key.y]
-	var part := {"meshes": [], "triangles": 0, "vehicles": 0, "walls": 0, "nodes": [], "models": 0, "groups": {}}
+	var part := {"meshes": [], "triangles": 0, "vehicles": 0, "walls": 0, "nodes": [], "models": 0, "groups": {}, "skipped": 0}
 	if not tiles.has(tid):
 		return part
 	var path := folder + "plots/%s.json" % tid
@@ -180,6 +192,8 @@ func prepare(tile: Dictionary) -> Variant:
 	var q_near := {}
 	var veh := {}
 	var groups: Dictionary = part.groups
+	# parked footprints put down so far in this tile (grid cells of FIT_CELL_M -> [footprint])
+	var occupied := {}
 	var kit := Buildings.kit_of_tile(tile.key)
 	for w: Array in rec.get("w", []):
 		var flat: Array = w[1]
@@ -197,12 +211,27 @@ func prepare(tile: Dictionary) -> Variant:
 		var xf := Transform3D(Basis(Vector3.UP, float(p[4])), Vector3(float(p[1]), float(p[2]), float(p[3])))
 		var v := float(p[5])
 		if protos.has(k):
-			var pk := {} if not models_on else VehicleSet.parked_pick(k, hash([k, roundi(xf.origin.x * 10.0), roundi(xf.origin.z * 10.0), tid]), kit)
-			if not pk.is_empty():
-				_add_parked(groups, pk, xf)
-				part.vehicles += 1
-				part.models += 1
+			if models_on and VehicleSet.has_parked(k):
+				# a delivered model at its own size (never scaled to the slot): the first of a few picks for this spot
+				# whose real footprint is clear of the vehicles already put down; none fits: the slot stays empty
+				var seed := hash([k, roundi(xf.origin.x * 10.0), roundi(xf.origin.z * 10.0), tid])
+				var fitted := false
+				for attempt in FIT_TRIES:
+					var pk := VehicleSet.parked_pick(k, seed + attempt * 7919, kit)
+					if pk.is_empty():
+						break
+					var fp := _footprint(xf, ((pk.model as Dictionary).get("meta", {}) as Dictionary).get("dims", []), k)
+					if _clear(occupied, fp):
+						_occupy(occupied, fp)
+						_add_parked(groups, pk, xf)
+						part.vehicles += 1
+						part.models += 1
+						fitted = true
+						break
+				if not fitted:
+					part.skipped += 1
 				continue
+			_occupy(occupied, _footprint(xf, [], k))
 			var list: Array = protos[k]
 			_merge(veh, list[clampi(int(v * list.size()), 0, list.size() - 1)], xf)
 			part.vehicles += 1
@@ -258,6 +287,38 @@ static func _merge(out: Dictionary, proto: Dictionary, xf: Transform3D) -> void:
 		o[0] = v
 		o[1] = n
 		o[2] = c
+
+
+## The footprint of a parked vehicle at xf: its real size (meta.dims [w, h, l]; the width without the mirrors, which
+## pass over a neighbour's), or the stand-in's size by kind.
+static func _footprint(xf: Transform3D, dims: Array, kind: String) -> Dictionary:
+	var f := -xf.basis.z
+	f.y = 0.0
+	f = f.normalized() if f.length_squared() > 1e-6 else Vector3.FORWARD
+	var wl: Array = [float(dims[0]) * MIRROR_W, float(dims[2])] if dims.size() >= 3 else STANDIN_DIMS.get(kind, [1.74, 4.2])
+	return {"p": xf.origin, "f": f, "l": Vector3(f.z, 0.0, -f.x), "hw": float(wl[0]) * 0.5, "hl": float(wl[1]) * 0.5}
+
+
+static func _cell(p: Vector3) -> Vector2i:
+	return Vector2i(floori(p.x / FIT_CELL_M), floori(p.z / FIT_CELL_M))
+
+
+## True when the footprint overlaps no footprint already put down (a FIT_GAP_M allowance: bodies may nearly touch).
+static func _clear(occupied: Dictionary, fp: Dictionary) -> bool:
+	var c := _cell(fp.p)
+	for dx in [-1, 0, 1]:
+		for dz in [-1, 0, 1]:
+			for o: Dictionary in occupied.get(c + Vector2i(dx, dz), []):
+				if absf((o.p as Vector3).y - (fp.p as Vector3).y) < 2.0 and Traffic._box_overlap(fp, o, FIT_GAP_M) > 0.0:
+					return false
+	return true
+
+
+static func _occupy(occupied: Dictionary, fp: Dictionary) -> void:
+	var c := _cell(fp.p)
+	if not occupied.has(c):
+		occupied[c] = []
+	(occupied[c] as Array).append(fp)
 
 
 ## One parked model vehicle into its model's group: the MultiMesh row (tile-local transform, custom paint and wear).
@@ -363,6 +424,7 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 	triangles += int(part.triangles)
 	vehicles += int(part.vehicles)
 	model_vehicles += int(part.models)
+	parked_skipped += int(part.get("skipped", 0))
 	walls += int(part.walls)
 	nodes += part.nodes.size()
 	part["on"] = true
@@ -376,6 +438,7 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 		triangles -= int(part.triangles)
 		vehicles -= int(part.vehicles)
 		model_vehicles -= int(part.models)
+		parked_skipped -= int(part.get("skipped", 0))
 		walls -= int(part.walls)
 		nodes -= part.nodes.size()
 	for n: Node in part.nodes:
@@ -393,7 +456,7 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 
 func info() -> Dictionary:
 	return {"tiles": live, "triangles": triangles, "vehicles": vehicles, "walls": walls, "nodes": nodes,
-		"modelVehicles": model_vehicles, "bands": {"close": _band_count[0], "near": _band_count[1], "mid": _band_count[2], "far": _band_count[3],
+		"modelVehicles": model_vehicles, "parkedSkipped": parked_skipped, "bands": {"close": _band_count[0], "near": _band_count[1], "mid": _band_count[2], "far": _band_count[3],
 		"tiles": _banded.size(), "queue": _band_queue.size(), "passes": _band_passes}}
 
 
