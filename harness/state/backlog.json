@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T14:13:37.700Z",
+  "updated": "2026-11-15T14:15:38.195Z",
   "phases": [
     {
       "id": "P0",
@@ -5287,12 +5287,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-14T13:38:38.609Z",
       "model": "opus",
-      "order": 20
+      "order": 20,
+      "started": "2026-11-15T14:15:38.099Z",
+      "done": "2026-11-15T14:15:38.138Z",
+      "summary": "Prop registry and validator: reality.mjs (catalog 220 kinds, shoot, sheet, score, redo requests, dupes, reference search), Props page on the dashboard (/props) where the owner marks redo with a note (props_redo.jsonl), 36 objects swept day and night with real photos; all under 8 (bins 3.5 worst, parked hatch 7.6 best). Self-check: typecheck, vitest 1239 and Godot tests, quick 12/12.",
+      "commit": "81fc976"
     },
     {
       "id": "P2-070",
@@ -6525,7 +6529,7 @@
       "id": "P2-110",
       "phase": "P2",
       "title": "Street furniture kit built in code to the bar, in breakable parts",
-      "desc": "Owner 2026-11-15: the orchestrator makes hard-surface props itself (owner makes people and soft or cluttered things with AI 3D). Build in code, to the one-fidelity-per-view bar at 2 m (bevels, real proportions, materials from the material library P2-083, wear): Delhi police barricade, park bench (stone and cast iron), lantern lamp post, traffic signal, road and name signs, phone booth, water cooler, bins, bollards, railings, gas cylinder, wooden and plastic crates, plastic chairs, bricks, water drum, generator. Each built as named parts with the break plan ready for P3 (legs, slats, glass, planks, lids), a collision shape, mass and a strength value. Place them by data (area profiles, plot dressing). Replaces the crude code props removed in P2-021.",
+      "desc": "Owner 2026-11-15: the orchestrator makes hard-surface props itself (owner makes people and soft or cluttered things with AI 3D). Build in code, to the one-fidelity-per-view bar at 2 m (bevels, real proportions, materials from the material library P2-083, wear): Delhi police barricade, park bench (stone and cast iron), lantern lamp post, traffic signal, road and name signs, phone booth, water cooler, bins, bollards, railings, gas cylinder, wooden and plastic crates, plastic chairs, bricks, water drum, generator. Each built as named parts with the break plan ready for P3 (legs, slats, glass, planks, lids), a collision shape, mass and a strength value. Place them by data (area profiles, plot dressing). Replaces the crude code props removed in P2-021. Prop lane from the P2-069 validator (run node harness/bin/reality.mjs list for the live worst-first list): first consolidate the registry so each prop kind is one shared definition (lamps defined in 9 files, railings 7, cars 6, gates 3, kerbs 4, signs 5, barricade 2, trees 2; booth, guard hut and site hut share one box), then redo worst first: bins 3.5, guard hut 3.6, barricade 3.9, fuel kiosk 3.9, e-rickshaw 3.9, stand sign 4.0, generator 4.1, booth 4.1, ITO skywalk 4.3, Kartavya lantern 4.4, subway mouth 4.9, AC 5.0, roof tank 5.0, gate 5.1, street lamp 5.1, flyover piers 5.1 and onward; add the missing kinds (bus stop, MCD bin, police booth, tea stall placement, electric pole, traffic signal, road signs, entrance steps); night lights on lanterns, booths, kiosks, foot over bridges and flyover undersides. Each redo is re-scored with reality.mjs and must reach 8.",
       "accept": [
         "Perf inside budget; typecheck, test:godot and quick green"
       ],

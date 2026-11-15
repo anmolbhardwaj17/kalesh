@@ -998,3 +998,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 19:33 [P2-120] added: Brutal audit of the reel system (director, cinematography, editing, styling)
 - 2026-11-15 19:33 [P2-120] deps now: P2-119
 - 2026-11-15 19:43 [P2-119] edited: desc+
+- 2026-11-15 19:45 [P2-069] start (attempt 1): Reality match tooling: object catalog, reference vs game sheets, scores, dashboard
+- 2026-11-15 19:45 [P2-069] done: Prop registry and validator: reality.mjs (catalog 220 kinds, shoot, sheet, score, redo requests, dupes, reference search), Props page on the dashboard (/props) where the owner marks redo with a note (props_redo.jsonl), 36 objects swept day and night with real photos; all under 8 (bins 3.5 worst, parked hatch 7.6 best). Self-check: typecheck, vitest 1239 and Godot tests, quick 12/12.
+- 2026-11-15 19:45 [P2-110] edited: desc+
