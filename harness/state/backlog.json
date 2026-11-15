@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T15:34:17.030Z",
+  "updated": "2026-11-15T15:34:38.490Z",
   "phases": [
     {
       "id": "P0",
@@ -6748,13 +6748,13 @@
       "priority": 1,
       "kind": "mentor",
       "status": "doing",
-      "attempts": 1,
+      "attempts": 2,
       "notes": [
         "Owner: run only once the reel engine (P2-119) is complete, on Fable; a first attempt was stopped early at his request. Inputs ready: harness/reports/reels/OWNER_FEEDBACK.md (his words)."
       ],
       "created": "2026-11-15T14:03:41.221Z",
       "model": "fable",
-      "started": "2026-11-15T15:20:17.092Z"
+      "started": "2026-11-15T15:34:38.489Z"
     },
     {
       "id": "P2-121",

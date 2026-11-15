@@ -1061,3 +1061,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 21:01 [P2-122] added: Unbiased audit of the whole Kalesh build system (pipelines, rules, direction, quality bar)
 - 2026-11-15 21:04 [P2-119] start (attempt 1): Reel renderer v2: owner's text styles, title card, old-build before shots, grade
 - 2026-11-15 21:04 [P2-119] done: Motion engine on Remotion reads edit.json timelines: live game plates, clean-matte cutouts, the owner's locked text system, simple bright and dark collage presets, old-build before plates, landscape and vertical; prims.gd crash fix. India Gate sample 6/10 by its builder; place only, clean, still soft in pacing and light. Self-check: typecheck, vitest 1278, Godot 209, quick 17/17.
+- 2026-11-15 21:04 [P2-120] start (attempt 2): Brutal audit of the reel system (director, cinematography, editing, styling)
