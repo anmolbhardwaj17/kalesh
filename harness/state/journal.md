@@ -1196,3 +1196,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 02:06 mentor message mmwiaorwi handled: Sent to the road mapper in this pass: no interchange arm may end as a stub; it either continues to a real junction or the unused ramps are removed (AIIMS as a three-way), with a rule and a check over all interchanges.
 - 2026-11-16 02:49 mentor message mmwic79gi handled: All three recorded. Step 2 started on Fable: the one-centre-line fix and your three decisions first, then Purani Dilli's streets; you review after the batch.
 - 2026-11-16 05:06 [P2-183] start (attempt 1): Fly mode for reviewing the city: free camera, fast travel to places, top view
+- 2026-11-16 05:12 [P2-188] added: One ground model in the game: smooth street-level terrain everywhere, no building bumps, no seam
