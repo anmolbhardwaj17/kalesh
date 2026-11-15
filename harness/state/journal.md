@@ -1184,3 +1184,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 00:30 [P2-084] deps now: P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142
 - 2026-11-16 00:34 [P2-166] edited: accept+
 - 2026-11-16 00:34 [P2-133] edited: accept+
+- 2026-11-16 00:42 [P2-187] added: Photos wanted: reference photo requests on the dashboard
