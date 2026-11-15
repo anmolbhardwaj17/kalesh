@@ -15,6 +15,10 @@
 ## the frames where it is inside geometry: reel.mjs fails the render on any.
 ## Pure maths (splines, easing, dolly zoom, shake, speed ramps, depth of field) live in reel_path.gd, still shots in
 ## reel_still.gd.
+## A shot with `matte` {keep: [node name prefixes]} renders the holdout matte of the same camera path (P2-119, the cutouts
+## of the motion engine harness/bin/motion.mjs): the kept nodes and everything under them white, every other surface
+## black (so what stands in front of a kept node still hides it), no sky, fog, glow or grade (depth of field as in the beauty pass); effects
+## (particles, decals, fog volumes, halos, heat shimmer) are hidden.
 extends Node
 
 const ReelPath := preload("res://debug/reel_path.gd")
@@ -187,9 +191,67 @@ func _stage_world() -> Dictionary:
 		if Time.get_ticks_msec() - t0 > LOAD_LIMIT_S * 1000.0:
 			return _fail("reel('stage'): the world round shot %s never settled (queues %s)" % [shot.get("id", "?"), city.core.info().queue])
 		await get_tree().process_frame
+	if shot.get("matte") is Dictionary:
+		_start_matte(shot.matte)
 	phase = "staged"
 	return _ok({"stage": [_stage_pt.x, _stage_pt.y, _stage_pt.z], "frames": _frames, "footageS": _tau_total,
 		"loadMs": Time.get_ticks_msec() - t0, "tiles": city.core.live_ids().size()})
+
+
+var _matte_keep: Array = []
+var _matte_white: StandardMaterial3D = null
+var _matte_black: StandardMaterial3D = null
+## Names of effect nodes the matte hides (street lamp halos, the heat shimmer quad).
+const MATTE_HIDE := ["Halos", "HeatShimmer"]
+
+
+func _start_matte(m: Dictionary) -> void:
+	_matte_keep = m.get("keep", []) if m.get("keep") is Array else [str(m.get("keep", ""))]
+	_matte_white = _flat(Color.WHITE)
+	_matte_black = _flat(Color.BLACK)
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color.BLACK
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	_cam.environment = env
+	_attrs = CameraAttributesPractical.new() # exposure 1; _apply_dof writes to this one
+	_cam.attributes = _attrs
+	_matte_walk(get_tree().root)
+	if not get_tree().node_added.is_connected(_matte_node):
+		get_tree().node_added.connect(_matte_node)
+
+
+static func _flat(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = c
+	m.disable_fog = true
+	return m
+
+
+func _matte_walk(n: Node) -> void:
+	_matte_node(n)
+	for c in n.get_children():
+		_matte_walk(c)
+
+
+func _matte_node(n: Node) -> void:
+	if n is GPUParticles3D or n is CPUParticles3D or n is Decal or n is FogVolume or str(n.name) in MATTE_HIDE:
+		(n as Node3D).visible = false
+	elif n is GeometryInstance3D:
+		(n as GeometryInstance3D).material_override = _matte_white if _matte_kept(n) else _matte_black
+
+
+func _matte_kept(n: Node) -> bool:
+	var p := n
+	while p != null:
+		var nm := str(p.name)
+		for k: Variant in _matte_keep:
+			if str(k) != "" and nm.begins_with(str(k)):
+				return true
+		p = p.get_parent()
+	return false
 
 
 func _world_settled(city: Node) -> bool:
@@ -327,6 +389,8 @@ func _process(_delta: float) -> void:
 				"processFrame": Engine.get_process_frames()}
 			phase = "done"
 			drawing = false
+			if get_tree().node_added.is_connected(_matte_node):
+				get_tree().node_added.disconnect(_matte_node)
 			_events().emit_event("reel:end", result)
 
 
