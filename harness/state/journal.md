@@ -882,3 +882,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 17:35 [P2-105] done: Golden hour is warm light, not an orange frame (sky pale blue and cream, neutral shade, stone keeps its colour); night road matte (P2-075 sheen reversed), lamp specular 0.9 keeps night CP at 0.152 luma; sun shadow blur 1.6 to 1.0 removes the dotted penumbra at play distance. Verifier PASS, REALITY_MATCH 7.8, no line under 7; typecheck and quick ok; test_golden guard added.
 - 2026-11-15 17:39 [P2-110] added: Street furniture kit built in code to the bar, in breakable parts
 - 2026-11-15 17:39 [P3-013] added: Breakable and pushable props, explosions and hit marks
+- 2026-11-15 17:40 [P2-079] start (attempt 1): Road medians to Delhi standard
