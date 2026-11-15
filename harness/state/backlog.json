@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T11:50:04.868Z",
+  "updated": "2026-11-15T12:05:03.896Z",
   "phases": [
     {
       "id": "P0",
@@ -6413,11 +6413,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "done",
+      "attempts": 1,
+      "notes": [
+        "Verifier PASS (7.8): re-approve the golden look_proof set (lookproof.mjs --approve) and check dawn, afternoon and night compares at the next gate; polish: faint dither within 2 m, stronger low-sun glare."
+      ],
       "created": "2026-11-15T10:21:03.012Z",
-      "order": 20
+      "order": 20,
+      "started": "2026-11-15T12:05:03.656Z",
+      "done": "2026-11-15T12:05:03.854Z",
+      "summary": "Golden hour is warm light, not an orange frame (sky pale blue and cream, neutral shade, stone keeps its colour); night road matte (P2-075 sheen reversed), lamp specular 0.9 keeps night CP at 0.152 luma; sun shadow blur 1.6 to 1.0 removes the dotted penumbra at play distance. Verifier PASS, REALITY_MATCH 7.8, no line under 7; typecheck and quick ok; test_golden guard added.",
+      "commit": "480739b"
     },
     {
       "id": "P2-106",

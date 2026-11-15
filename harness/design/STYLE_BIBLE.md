@@ -52,22 +52,23 @@ Four lights on one day curve, game args `--light=dawn|afternoon|golden|night` or
 
 | | Dawn (6.3 h) | Afternoon (15.0 h) | Golden (17.75 h) | Night (22 h) |
 |---|---|---|---|---|
-| Mood | Pink and peach light through thick morning haze, damp street | Hot, hazy, dusty, bright | Orange glow, long shadows, lamps start to bloom | Dark blue sky, warm city glow, sodium pools, neon |
-| Sun | (1, 0.72, 0.55), energy 1.9, 7 degrees up from ESE (azimuth 108) | (1, 0.94, 0.85), energy 2.3, 52 degrees up from SW (235) | (1, 0.66, 0.36), energy 2.6, 12 degrees up from WNW (285) | Moon (0.8, 0.82, 0.88), energy 0.12, 48 degrees (140) |
-| Sky top / horizon | (0.42, 0.50, 0.64) / (0.96, 0.74, 0.60) | (0.40, 0.56, 0.75) / (0.86, 0.79, 0.66) | (0.50, 0.55, 0.62) / (0.98, 0.70, 0.40) | (0.035, 0.05, 0.10) / (0.26, 0.20, 0.20) |
+| Mood | Pink and peach light through thick morning haze, damp street | Hot, hazy, dusty, bright | Low warm sun on lit faces, long shadows, a pale blue to cream sky away from the sun, neutral shade, warm haze only near the sun (P2-105), lamps start to bloom | Dark blue sky, warm city glow, sodium pools, neon |
+| Sun | (1, 0.72, 0.55), energy 1.9, 7 degrees up from ESE (azimuth 108) | (1, 0.94, 0.85), energy 2.3, 52 degrees up from SW (235) | (1, 0.80, 0.60), energy 2.5, 12 degrees up from WNW (285) | Moon (0.8, 0.82, 0.88), energy 0.12, 48 degrees (140) |
+| Sky top / horizon | (0.42, 0.50, 0.64) / (0.96, 0.74, 0.60) | (0.40, 0.56, 0.75) / (0.86, 0.79, 0.66) | (0.50, 0.60, 0.74) / (0.90, 0.84, 0.74) | (0.035, 0.05, 0.10) / (0.26, 0.20, 0.20) |
 | Ambient energy, exposure | 0.45, 1.15 | 0.5, 0.85 | 0.4, 1.0 | 0.48, 1.45 |
-| Shade fill colour, sky share (P2-052) | (0.66, 0.57, 0.53), 0.35 | (0.66, 0.62, 0.56), 0.3 | (0.62, 0.54, 0.46), 0.3 | (0.46, 0.37, 0.30), 0.12: the city's warm glow, not moonlight (dusk (0.55, 0.45, 0.38), 0.2, energy 0.45) |
-| Sky: sun disc, clouds (P2-052) | disc 1.4 degrees, cover 0.3, peach | disc 1.1 degrees, cover 0.32, white | disc 1.5 degrees, cover 0.4, orange lit | moon disc 0.8 degrees, cover 0.35, sodium city glow under the clouds 0.35 |
-| LUT shadow tint | (0.006, 0, -0.002) | (0.004, 0.002, -0.004) | (0.008, 0.002, -0.006) | (0.004, 0, 0.002) |
-| Fog density, colour | 0.0042, (0.88, 0.72, 0.64) | 0.0026, (0.86, 0.77, 0.62) | 0.0032, (0.96, 0.68, 0.40), sun scatter 0.45 | 0.0034, (0.22, 0.18, 0.18) |
+| Shade fill colour, sky share (P2-052) | (0.66, 0.57, 0.53), 0.35 | (0.66, 0.62, 0.56), 0.3 | (0.60, 0.58, 0.55), 0.3 | (0.46, 0.37, 0.30), 0.12: the city's warm glow, not moonlight (dusk (0.55, 0.45, 0.38), 0.2, energy 0.45) |
+| Sky: sun disc, clouds (P2-052) | disc 1.4 degrees, cover 0.3, peach | disc 1.1 degrees, cover 0.32, white | disc 1.5 degrees, cover 0.4, warm cream lit | moon disc 0.8 degrees, cover 0.35, sodium city glow under the clouds 0.35 |
+| LUT shadow tint | (0.006, 0, -0.002) | (0.004, 0.002, -0.004) | (0.002, 0, 0), saturation 1.08 | (0.004, 0, 0.002) |
+| Fog density, colour | 0.0042, (0.88, 0.72, 0.64) | 0.0026, (0.86, 0.77, 0.62) | 0.0026, (0.80, 0.78, 0.74), sun scatter 0.22 | 0.0034, (0.22, 0.18, 0.18) |
 | Lamp gain, night factor | 2.5, 0.25 (lamps still on) | 1.2, 0 | 3.0, 0 | 6.0, 1.0 |
 | Lit windows, heat shimmer | 12%, none | none, 1.0 (hot asphalt) | 8%, none | 55%, none |
 | Wet, dust (reference only) | 0.55, 0.2 | 0, 0.7 | 0.08, 0.55 | 0.4, 0.3 |
 
 What each preset turns on or off (stylised_b lean path, `_lean()` in `stylised_b.gd`, P0-037):
-- All lights: no volumetric fog (a depth haze box over the bazaar instead, `haze_b.gdshader`), SSAO and SSIL at low quality, sun shadows plain filtered with a wide blur (no PCSS, no split blending), glow softlight with threshold 1.0, 4 shadow splits to 240 m (160 m at night).
+- All lights: no volumetric fog (a depth haze box over the bazaar instead, `haze_b.gdshader`), SSAO and SSIL at low quality, sun shadows plain filtered with a moderate blur (1.0, Godot's Low soft filter; P2-105: the old 1.6 drew a band of halftone dots in every penumbra; no PCSS, no split blending), glow softlight with threshold 1.0, 4 shadow splits to 240 m (160 m at night).
 - Dawn adds contrast (plus 0.08) and thinner haze (minus 15%). Afternoon runs the heat shimmer over hot asphalt (a full-screen pass, 1 to 2 ms: the only light that pays for it). Golden has no shimmer and the strongest bloom on lamps and bulbs.
 - Streamed city (P2-052, `street_lamps.gd`): galvanised poles with an arm on the kerb side and medians of every car road (one per 30 m) and wall bracket bulbs in galis and car-free streets (one per 9 m), at every hour; at night the heads glow warm LED white (Delhi replaced most sodium lamps with LED), each throws a soft additive pool on the road and only the 6 nearest the camera are real lights. Lit windows of the area kits vary per window and per building (share 0.15 at dusk's start to 0.6, mostly warm bulbs, some CFL white, a few cool tubes). A stand-in until the street furniture kit (P2-036) places lamps from the bake.
+- The road stays dry and matte at night (P2-105, owner "why road is too shiny like this at night?"): asphalt keeps about its day roughness, lamp pools are soft and diffuse, highlights only on polished wheel tracks and paint, never a wet mirror sheen.
 - Night turns on sodium street lamps (inverse square, tilted 15 degrees over the carriageway, about 170 energy from 9 m), one open shop in three with a real light, headlights, lit windows and neon, and a cool moonlit ambient fill so no surface goes black. These are created only when night is 0.2 or more.
 - Time of day for play: `--time` curve, default opening light afternoon (Anmol's "Afternoon heat" and "Golden hour" are both main lights; the game's clock decides, missions may pin an hour).
 

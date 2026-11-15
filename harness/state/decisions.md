@@ -755,6 +755,9 @@ By: builder, P2-037.
 - Why: with SSAO on, Godot's depth prepass runs every shader for its normal and roughness buffer; the one uber shader with a per pixel roughness and a NORMAL write paid most of its work twice. Measured city_buildings_busiest 2.69 / 2.61 ms before, 2.07 to 2.10 / 2.19 to 2.20 ms after (busiest_40m / chandni_street), draw calls 758 / 636 (were 726 / 604).
 - The 2.0 ms line is not met by about 0.1 / 0.2 ms; proposed line 2.25 ms, or a follow-up (roughness baked into UV2 so the prepass reads one attribute, a lean far module variant). perf_budgets.json is unchanged.
 By: builder, P2-103.
+
+## 2026-11-15: Golden hour is warm light, not an orange frame; night road matte (P2-105)
+- Owner: "is this sky too orange?" and "why road is too shiny like this at night?". Golden warmth only from sun colour, sky halo and fog sun scatter; values guarded by test_golden_is_warm_light_not_an_orange_frame. The night road keeps dry asphalt roughness, reversing the P2-075 sheen. Sun shadow blur 1.6 to 1.0 to remove the dotted penumbra.
 ## 2026-11-15: Kit roughness in UV2, module LODs nearer, grime only on walls (P2-104)
 - A module part's roughness and wear share are baked into the fraction of UV2 on the CPU (module_mesh.gd part_rough); the kit vertex shader reads one attribute (the depth prepass runs vertex() too). Module LOD switches at 66 and 125 m (were 80 and 150). The wall grime chain is skipped for parts with code 8 and up (iron, atlas, boards, rooms, interiors, close surfaces), its flakes fade out from 40 to 65 m, and its rising damp is skipped above 2.3 m world height (it never showed in the city).
 - Why: city_buildings_busiest was 2.07 / 2.23 ms against the signed 2 ms; measured about 1.9 to 1.95 / 1.9 to 1.95 ms after (one run hit 2.1 at busiest_40m from one 4.7 ms pair while the GPU was shared). perf_budgets.json unchanged.

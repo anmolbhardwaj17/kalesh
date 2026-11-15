@@ -864,6 +864,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 16:31 mentor message mmwhq5sew handled: Too shiny, agreed: the street lights task gave the road a deliberate night sheen (lower roughness at night), which makes dry asphalt look wet, and the headlight pool is too bright. Given to the golden hour builder now, since it owns the light: matte dry asphalt, softer lamp pools, before and after of these views.
 - 2026-11-15 16:41 mentor message mmwhqhnfe handled: These shots are from main, before the India Gate and weeds fixes merge: the cube hedges are already replaced by clipped shrub rows, and the lime dots are fixed in P2-104 (under check). The building: agreed, no commercial or residential inside the precinct; real structures (toilets, guard rooms, kiosks, admin blocks) get a pale Central Vista style, the rest are removed, and the tall yellow blocks behind the lawns go too. Sent to the India Gate builder now.
 - 2026-11-15 15:51 [P2-105] added: Golden hour grade too strong: whole frame orange
+- 2026-11-15 15:57 [P2-105] start (attempt 1): Golden hour grade too strong: whole frame orange
 - 2026-11-15 16:05 [P2-106] added: Far landmark levels blend into the haze, not dark spots
 - 2026-11-15 16:06 [P2-102] moved P2 -> P2, priority 1
 - 2026-11-15 16:06 [P2-101] moved P2 -> P2, priority 1
@@ -877,3 +878,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 17:08 [P2-104] start (attempt 1): Last building cost cut, lime-green weed patches, hot tube lights
 - 2026-11-15 17:08 [P2-104] done: Kit roughness in UV2, grime only on walls, rising damp near the ground, flakes fade by distance, module LODs nearer; weeds small, dull olive and khaki; planter strip as dusty soil and grass; softer tubes; night haveli door keeps relief. Verifier: visuals pass (REALITY_MATCH 7.8, lowest 7), lime patches and green strip gone; city_buildings_busiest passes about 2 runs in 3 at 2 ms (scenario noise; robust check in P2-108). typecheck, test, quick ok.
 - 2026-11-15 17:20 [P2-109] added: Ask the owner: game-made night shop interiors from the day images
+- 2026-11-15 17:35 [P2-105] start (attempt 1): Golden hour grade too strong: whole frame orange
+- 2026-11-15 17:35 [P2-105] done: Golden hour is warm light, not an orange frame (sky pale blue and cream, neutral shade, stone keeps its colour); night road matte (P2-075 sheen reversed), lamp specular 0.9 keeps night CP at 0.152 luma; sun shadow blur 1.6 to 1.0 removes the dotted penumbra at play distance. Verifier PASS, REALITY_MATCH 7.8, no line under 7; typecheck and quick ok; test_golden guard added.
