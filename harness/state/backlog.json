@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T14:17:24.372Z",
+  "updated": "2026-11-15T15:34:07.876Z",
   "phases": [
     {
       "id": "P0",
@@ -6720,12 +6720,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T13:51:10.073Z",
       "order": 10,
-      "started": "2026-11-15T14:17:24.371Z"
+      "started": "2026-11-15T14:17:24.371Z",
+      "done": "2026-11-15T15:34:07.834Z",
+      "summary": "Motion engine on Remotion reads edit.json timelines (layers, keyframes, beat markers, cuts): live game plates, clean-matte cutouts (no outlines), the owner's locked text system (Geist titles top right, subtitle box, small KALESH), simple bright and dark collage presets, old-build before plates on the same camera path, landscape and vertical; crash fix in prims.gd (mutex on the shared mesh cache, unproven). India Gate sample self-scored 6/10 (place only, five camera moves on the beat); orchestrator read the contact sheet: relevant and clean, still soft in pacing and light. Self-check: typecheck, vitest 1278, Godot 209, quick 17/17.",
+      "commit": "bf94d50"
     },
     {
       "id": "P2-120",
