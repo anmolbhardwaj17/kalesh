@@ -900,3 +900,8 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 17:56 order set: P2-069, P2-083, P2-084, P2-113, P2-114, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101, P2-088, P2-051
 - 2026-11-15 17:58 [P2-115] added: Vehicle parts spec and intake check
 - 2026-11-15 17:58 order set: P2-069, P2-083, P2-084, P2-113, P2-114, P2-108, P2-115, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101, P2-088, P2-051
+- 2026-11-15 18:00 [P2-116] added: India Gate and far landmarks: last gaps
+- 2026-11-15 18:00 [P2-021] start (attempt 1): Area pass: India Gate and Kartavya Path
+- 2026-11-15 18:00 [P2-106] start (attempt 1): Far landmark levels blend into the haze, not dark spots
+- 2026-11-15 18:00 [P2-021] done: Partial merge after three rounds. Lawns cleared by blueprint clear rings (61 footprints, AREA-08 check), precinct restyle to Lutyens bungalows and low admin blocks (the owner's shop-kit toilet block gone), arch in pale stone with joints, ceremonial road paint, open axis with tree rows set back, canal coping, lantern lamps, pale War Memorial with tablets, crude props removed, hedges and marigold beds as foliage. Verifier: about 7.0 (from 5.7), no line under 6; area scenarios ok. Gaps in P2-116.
+- 2026-11-15 18:00 [P2-106] done: Partial merge. Far landmark levels lighten toward the sky and lose saturation with distance (no dark spots), warm wash at night for floodlit ones, Rashtrapati Bhavan far profile with wings, colonnade and dome on raised Raisina; distance sheets and scenario landmark_distances. Verifier: owner's complaint fixed for India Gate and Rashtrapati Bhavan; floating bases at 2.5 km and Red Fort saturation in P2-116.

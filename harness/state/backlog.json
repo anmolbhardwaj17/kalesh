@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T12:28:32.181Z",
+  "updated": "2026-11-15T12:30:56.375Z",
   "phases": [
     {
       "id": "P0",
@@ -2813,8 +2813,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [
         "Anmol 2026-11-13: write this area's blueprint (harness/data/blueprints/) from photos; the area must read in its own style (for CP: the uniform two storey white colonnade ring, towers behind the outer circle), not as raw OSM shapes. Acceptance: side by side of a reference photo and the same view in game.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
@@ -2823,7 +2823,11 @@
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus",
-      "order": 40
+      "order": 40,
+      "started": "2026-11-15T12:30:56.198Z",
+      "done": "2026-11-15T12:30:56.287Z",
+      "summary": "Partial merge after three rounds. Lawns cleared by blueprint clear rings (61 footprints, AREA-08 check), precinct restyle to Lutyens bungalows and low admin blocks (the owner's shop-kit toilet block gone), arch in pale stone with joints, ceremonial road paint, open axis with tree rows set back, canal coping, lantern lamps, pale War Memorial with tablets, crude props removed, hedges and marigold beds as foliage. Verifier: about 7.0 (from 5.7), no line under 6; area scenarios ok. Gaps in P2-116.",
+      "commit": "d6b853a"
     },
     {
       "id": "P2-022",
@@ -6448,11 +6452,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-15T10:35:59.953Z",
-      "order": 50
+      "order": 50,
+      "started": "2026-11-15T12:30:56.243Z",
+      "done": "2026-11-15T12:30:56.354Z",
+      "summary": "Partial merge. Far landmark levels lighten toward the sky and lose saturation with distance (no dark spots), warm wash at night for floodlit ones, Rashtrapati Bhavan far profile with wings, colonnade and dome on raised Raisina; distance sheets and scenario landmark_distances. Verifier: owner's complaint fixed for India Gate and Rashtrapati Bhavan; floating bases at 2.5 km and Red Fort saturation in P2-116.",
+      "commit": "d6b853a"
     },
     {
       "id": "P2-107",
@@ -6635,6 +6643,23 @@
       "created": "2026-11-15T12:28:32.129Z",
       "model": "sonnet",
       "order": 70
+    },
+    {
+      "id": "P2-116",
+      "phase": "P2",
+      "title": "India Gate and far landmarks: last gaps",
+      "desc": "From the P2-021 and P2-106 checks (partial, about 7.0; far levels now pale, not dark). Far landmarks at 2 to 2.5 km float on haze with no ground under them (Rashtrapati Bhavan's base hovers above the road end in kp_mid_west): add a distant ground or horizon plane, or fade bases into the haze. War Memorial: name tablets barely visible, the floating arc reads as a wire, the paving speckle (recheck after the P2-104 weeds fix, now merged). Canal water is a flat green plane: water material with reflections and ripples, coping and the fountains as in the photos. Red Fort far levels still saturated at 1 km; Jama Masjid distance views blocked (better camera points). Golden hour (recheck after P2-105, now merged). North and South Block as far landmarks (find the OSM and Wikidata ids). The bake timing test needs a whole bake on a calm machine.",
+      "accept": [
+        "Distance sheets for India Gate, Rashtrapati Bhavan, Red Fort and Jama Masjid: no floating bases, no dark or saturated far levels"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T12:30:56.154Z"
     }
   ]
 }
