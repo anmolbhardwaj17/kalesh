@@ -14,10 +14,14 @@ Owner, 2026-11-16: a detailed map with all the roads, not sketch lines. Real dat
 | `roads/frame_layers.json` | Water, green and closed land outside the pilot, in game space |
 | `roads/places_check.json` | Every landmark and named place, and whether a road reaches it. Made by `tools/roads_check_places.mjs` |
 | `roads/roads_main_overview.png`, `roads_closeup_*.png`, `roads_warp.png` | The drawings. Made by `tools/roads_draw.mjs` and `tools/roads_draw_warp.mjs` |
-| `roads/STEP1_NOTES.md` | What step 1 did, open issues, the brief for step 2 |
+| `roads/edge.json` | The map edge, the four exits, the turn-backs, the closed arms, the designed airport and the backdrop ring. Made by `tools/roads_edge.mjs` from `tools/roads_edge_data.mjs` (the one place the edge is written down) |
+| `roads/metro.json` | The Metro layer: one chain per line with levels, portals and stations. Made by `tools/roads_metro.mjs` |
+| `roads/interchange_footprints.json`, `roads/interchange_check.json` | The true-scale footprint of each interchange, and the result of rules I1 to I6. `tools/roads_check_interchanges.mjs` |
+| `roads/edge_plan.png`, `edge_today.png`, `edge_airport.png`, `metro_map.png`, `metro_map_centre.png`, `interchanges_before.png`, `interchanges_after.png` | The edge, Metro and interchange drawings |
+| `roads/STEP1_NOTES.md`, `roads/EDGE_PLAN.md`, `roads/STEP1_DONE.md` | What step 1 did. The edge, interchange and Metro plan the owner approved. What was executed, every check result and the brief for step 2 |
 | `data/frame/osm/frame.osm.pbf` | OpenStreetMap for the whole frame (local only, pinned in `data/SOURCES.json` as `frame_osm`) |
 
-To make everything again, from the repo root: `node harness/design/map/tools/roads_fetch_osm.mjs`, then `roads_warp.mjs`, `roads_main.mjs`, `roads_check_places.mjs`, `roads_draw_warp.mjs <n>`, `roads_draw.mjs <n>`.
+To make everything again, from the repo root, in this order: `node harness/design/map/tools/roads_fetch_osm.mjs`, then `roads_warp.mjs`, `roads_main.mjs`, `roads_edge.mjs <n>`, `roads_metro.mjs <n>`, `roads_check_places.mjs`, `roads_check_interchanges.mjs <n> --after`, `roads_draw_warp.mjs <n>`, `roads_draw.mjs <n>`. `<n>` is the draft number for the dashboard copies.
 
 Coordinates in every file: km from India Gate, x east, y north. Game metres are km times 1000, with z equal to minus y. Real positions use the bake's own projection (`tools/geo/projection.ts`).
 
@@ -187,7 +191,11 @@ Tier is a floor. A block can be raised later in the block sheet. Its streets the
 
 Nothing ends in a bare stub. Every road end is one of these.
 
-**At the map edge.** The 14 closures of Stage 1 section 11. Step 1 found the roads that reach the edge or a listed closure: Ring Road north (5 pieces), Ring Road south (4), Vikas Marg east (2), NH-48 south (2), the expressway east of the Nizamuddin bridge (2), the Geeta Colony bridge (1), Mathura Road south (2, 700 m from where the sketch drew it). Changes to the list are in `STEP1_NOTES.md`.
+**At the map edge: an exit, never a barricade.** Four main roads reach the edge, each at a manned state border (section 17): X1 the Gurugram toll plaza on NH-48, X2 the Badarpur border post on Mathura Road, X3 the Ghazipur naka on NH-9, X4 the GT Road naka on the Ring Road north. The 14 closures of Stage 1 section 11 are replaced by these four exits and the 11 closed side arms of `roads/edge.json`.
+
+**A road may also end where it arrives.** A terminal forecourt (Terminal 3), or a walkable block whose own streets take the road on in step 2 (the Hauz Khas road at the village, Vikas Marg at the east end of Laxmi Nagar). `main_network.json` lists these ends as `destinations`.
+
+**Everything else is cut back (rule I6, section 16).** A piece of road with a loose end is removed back to its last junction, again and again, until no loose end is left. `tools/roads_main.mjs` does this on every build and prints what it cut.
 
 **Inside the map: a side road closed the Delhi way.** One of: colony gate with a guard hut, compound wall, parked tempo or water tanker, water board trench, police barricade, a temple or a transformer built in the road, a gate with a height bar. Pick by the zone it leads into:
 
@@ -286,39 +294,43 @@ Limits a place must meet to count as reached: a block, 150 m from its rectangle 
 
 ---
 
-# Proposed rules (edge round, 2026-11-16)
+# Rules of the edge round (2026-11-16)
 
-Sections 16 to 18 were written with `EDGE_PLAN.md`. **They are proposed.** The checks exist and run today, and the network fails them in the places `EDGE_PLAN.md` lists. They become binding, and the word "proposed" goes, when the owner approves the round and it is executed. Until then sections 1 to 15 describe the network as it is.
+Sections 16 to 19 were written with `EDGE_PLAN.md`, approved by the owner on 2026-11-16 and executed the same day. They are binding. What the checks say today is in `STEP1_DONE.md`.
 
-## 16. Interchanges (proposed)
+## 16. Interchanges
 
-An interchange is any place where ramps meet a raised or sunk road: a cloverleaf, a flyover with slip roads, a bridge head.
+An interchange is any place where ramps meet a raised or sunk road: a cloverleaf, a flyover with slip roads, a bridge head. A flat junction with slip lanes (nothing raised, nothing sunk) is not one: its slips are re-drawn with its roads, and it is tested on I2 to I6 only.
 
 | Rule | In words | Test |
 |---|---|---|
-| I1 Whole, at true scale | Every interchange has its own footprint in the warp: the hull of its ramps and flyovers in the map data plus 60 m, moved by one shift (its block's shift if it touches a block, else the warp's own value at its centre). No part of an interchange is in blended ground | 100% of its ramp and flyover length in one kind of true-scale ground |
+| I1 Whole, at true scale | Every interchange has its own footprint in the warp (`roads/interchange_footprints.json`): the hull of its ramps and flyovers in the map data plus 60 m, moved by one shift (its block's shift if it touches a block, no shift beside the core, else the warp's own value at its centre). No part of an interchange is re-drawn | 0 km of its ramps and flyovers re-drawn (ground within 3% of true scale) |
 | I2 Every slip road joins at both ends | No ramp ends loose | 0 loose ramp ends |
 | I3 No squashed loop | Inside a footprint the map data is used as it is: nothing is smoothed or re-drawn. A ramp outside one is never tighter than 16 m and is never a loop | 0 re-drawn loops. 0 re-drawn ramps under 16 m |
-| I4 No crossing at one level where there is a flyover | Two roads that cross without a junction are on different levels. The two sides of a divided road are re-drawn as one pair and never cross each other | 0 crossings of two roads at one level with no junction |
+| I4 No crossing at one level where there is a flyover | Two roads that cross without a junction are on different levels. The two sides of a divided road never cross each other | 0 crossings of two roads at one level with no junction |
 | I5 The drawing shows the levels | A raised road has a black edge and breaks the road under it. A sunk road is dashed. Ramps have their own colour with a dark edge. Each structure carries its height. A main line is coloured by its game kind (section 4), not by the map data's tag. Every district sheet has an inset of each of its interchanges at 600 px per km or more | Read on the sheet |
+| I6 No arm ends as a stub (owner, 2026-11-16) | Every arm of an interchange either runs on as a road you can drive to a real junction, or it is removed with the ramps that serve only it. No ramp and no flyover ends in open ground. A closure stands at a junction, never mid-road | 0 loose ends on any piece in or beside an interchange. An end at the pilot, at an exit, at a destination (section 10) or where a hand-drawn road starts is not loose |
 
-- **If it does not fit.** A footprint that the warp cannot hold (a fold, or ground beside it under 0.15) is reported with the metres missing. Then either the block moves outward on its bearing, or the interchange is cut to a plain junction. A real flyover is never drawn smaller than it is.
-- **The pilot.** Its interchanges are baked at true scale. The check reads the baked graph for I2 and I4.
-- **Check.** `tools/roads_check_interchanges.mjs` finds the interchanges, tests I1 to I4, writes `roads/interchange_check.json` and draws every failure with the real layout beside it. It runs after every network build and fails the build.
+- **If it does not fit.** `tools/roads_warp.mjs` drops a footprint the warp cannot hold (a fold, or ground beside it under 0.15) and prints why. The owner then decides that one: shown first, case by case (owner, 2026-11-16). The choices are: move a block outward on its bearing, or cut the interchange to a plain flyover or a plain junction. A real flyover is never drawn smaller than it is.
+- **How I6 was applied.** AIIMS: the Ring Road runs on east to the South Extension junction and turns north up Bhishma Pitamah Marg to Lodhi Road. Dhaula Kuan: the north-west Ring Road arm and its ramps are removed (four arms). The IIT crossing: the Outer Ring Road deck and its slips are removed (a plain stretch of Aurobindo Marg). The Barapullah: ends at its last ramp.
+- **Slips in squeezed ground.** Service slips beside a main road in ground squeezed below half scale are not kept unless they belong to a footprint. An unnamed one-way stretch under 250 m counts as a slip only in ground at half scale or more.
+- **Twin carriageways: open.** In squeezed ground the two carriageways of one road are still re-drawn one by one. Step 2 or 3 must re-draw one centre line and set both off it (`STEP1_DONE.md`).
+- **The pilot.** Its interchanges are baked at true scale and are not in `main_network.json`.
+- **Check.** `tools/roads_check_interchanges.mjs <n> --after` finds the interchanges, tests I1 to I4 and I6, writes `roads/interchange_check.json` and draws every failure with the real layout beside it. Run it after every network build.
 
-## 17. The edge (proposed)
+## 17. The edge
 
 1. **The edge follows something real.** Each stretch names the feature that forms it. The player meets that feature before the edge.
 2. **Rounded is for natural edges only**: river banks, forest, scrub. The line follows the real bank or tree line, eased.
-3. **A man-made edge keeps its real geometry**: straight runs, real corners, gates. This covers an airport fence, cantonment and colony walls, rail yards, rail and road embankments, bunds, drains, toll plazas and works at an interchange. It is simplified to 12 m at most and never smoothed.
-4. **Where the real feature runs on out of sight**, the edge leaves it along another real straight line (a taxiway, a track, a road).
-5. **How far out.** 150 to 400 m beyond the last road a player can use, on the far side of the feature. An enclosure (the airport) is the exception: its edge is its real boundary.
-6. **No main road runs into a barricade.** A main road turns back before the edge (its own main line bends into another kept road), or it leaves through an exit.
-7. **An exit** is a manned state border: traffic flows through, the player is turned back by a rule that fits his life, and a U-turn gap stands 60 to 100 m before it.
-8. **A closure** may stand only on a side arm at a junction (a ramp, a bridge mouth, a side road), 15 to 40 m up the arm. Works are used on six arms at most, and no two within sight of each other.
-9. **Checks.** Every block is inside the edge. No usable road is within 150 m of it. No point of a man-made stretch is more than 15 m from its real line. Every road that reaches the edge is an exit. Data: `roads/edge_proposed.json`, `roads/edge_airport.json`. Tool: `tools/roads_edge.mjs`.
+3. **A man-made edge is straight**: straight runs, real corners, gates. This covers the airport wall, cantonment and colony walls, rail yards, rail and road embankments, bunds, drains, toll plazas and works at an interchange. It is never smoothed. In step 2 each such stretch is fitted to its real line (15 m at most from it) when its district is drawn.
+4. **The airport is designed, not copied (owner, 2026-11-16).** The real airport is the reference for the runway headings, the terminal and the approach road. The boundary is a simple clean shape: four long straight sides and one bend, 5 corners, 9.2 km round. A 3 m wall, a light every 50 m, a watch tower every 500 m. Four runways on the real headings (285, 285, 272 and 271 degrees), all pointing west, out of the city. A perimeter road 90 m inside the wall. The wall's city side stands 300 m west of NH-48. Data: `AIRPORT` in `tools/roads_edge_data.mjs`.
+5. **How far out.** 150 to 400 m beyond the last road a player can use, on the far side of the feature. An enclosure (the airport) is the exception: its edge is its wall.
+6. **No main road runs into a barricade.** A main road turns back before the edge (its own main line bends into another kept road: loops L1 to L7 of `roads/edge.json`), or it leaves through an exit.
+7. **An exit** is a manned state border: traffic flows through, the player is turned back by a rule that fits his life (the border is the fail line of a chase), and a U-turn gap with a painted line stands 60 to 100 m before it. There are four.
+8. **A closure** may stand only on a side arm at a junction (a ramp, a bridge mouth, a side road), 15 to 40 m up the arm. There are 11. Works are used on six arms at most, and no two within sight of each other.
+9. **Checks.** Every block is inside the edge. Every road that reaches the edge is an exit or a listed closed arm (0 unlisted). No loose end anywhere. Data: `roads/edge.json`. Tools: `tools/roads_edge.mjs`, `tools/roads_main.mjs`.
 
-## 18. Metro and rail lines (proposed)
+## 18. Metro and rail lines
 
 | Rule | In words | Test |
 |---|---|---|
@@ -331,5 +343,22 @@ An interchange is any place where ramps meet a raised or sunk road: a cloverleaf
 | M7 The edge is a real exit | A viaduct leaves over roofs into haze. A tunnel carries on. A railway leaves in a cutting, behind a wall or over a bridge | Each line end names the edge stretch it crosses |
 
 - A line is taken from the map data for the whole frame, the pilot included, and carried through the warp. In blended ground it is re-drawn by section 12.
-- Check and data: `tools/roads_metro.mjs`, `roads/metro_plan.json`.
+- **The Yellow Line south of Hauz Khas follows the signed sketch, not the map data.** The real line runs on south to Saket and reaches its Qutub Minar station 1.3 km south of the minar. In the game that is the bottom edge of the map. So the real line is kept to Hauz Khas station. From there: a tunnel west, a portal, then the viaduct past the design's Qutub Minar station and beside MG Road to Mall Mile, IFFCO Chowk and out over Gurugram.
+- The Metro is not in `main_network.json`. Check and data: `tools/roads_metro.mjs`, `roads/metro.json`.
 
+## 19. The backdrop ring (owner, 2026-11-16)
+
+The city has a boundary, and it must never look like one: not from the ground, not from a flyover, not from the air.
+
+1. **What it is.** A band beyond the playable edge, all the way round, filled with low-detail city, skyline and lights, hills, the river and haze. Nobody walks or drives in it.
+2. **How wide.** 3 km everywhere. 5 km where the view is open: along the river and the east bund, and beyond the Gurugram toll. 10 km in a wedge west of each runway (12 degrees either side of the runway heading): the climb-out corridor. Data: `RING` in `tools/roads_edge_data.mjs`, drawn on `edge_plan.png`.
+3. **What fills it**, from the real map data of the frame and its warp, so it joins the playable city without a seam:
+   - 0 to 600 m: the real blocks continue as merged low-detail shells, one mesh per 250 m tile, with lit windows at night. Roads are painted on the ground. No collision, no props, no people.
+   - 600 m to 3 km: block massing as boxes by area type, drawn as impostor cards beyond 1.5 km. Road lights as sprites. One ground colour map (built up, green, water, sand).
+   - The rim: a skyline ring of silhouettes on a cylinder at 3 to 5 km: towers of Gurugram and Noida, the power station chimneys, the Aravalli ridge, the river running on to the horizon. Haze, and the night glow of the city, close it.
+4. **Cost.** One draw call per ring tile for shells, one for all impostors, one for the skyline, one for lights. It is streamed like the far tiles of the map. Budget: under 5% of the frame time of a city view. The numbers are set and measured in the tile and far-view work of the architecture (`TECH.md`), not here.
+5. **What is seen from where.** On the ground a wall, an embankment or trees end the view 100 to 300 m out: only the first band and the skyline are seen. From a flyover or a bridge, 1 to 2 km: shells and massing. From a roof or a tower, 3 to 5 km: all of it. From the air: the whole ring, with the rim always in haze.
+6. **Each edge stretch names its backdrop.** River: the far bank, sand bars and the next bridge. Forest and scrub: tree canopy, then roofs. Walls and rail: roofs, water tanks and masts over the wall. The east bund: the roofs of east Delhi below the road, to the Noida towers. A toll: the highway running on with moving light sprites. The airport: the far runway lights and the fields beyond.
+7. **Flight.** Take-off is always westward, along a climb-out corridor, so an aircraft is over backdrop within seconds and never meets a wall. The air boundary is 1 km inside the outer rim of the ring (9 km out in the corridor). There the controller orders a turn back, then the autopilot turns the aircraft. It is never a wall. Over Lutyens Delhi the real no-fly zone applies. A helicopter keeps to the map and the first 2 km of the ring.
+8. **Open technical point.** The far end of a climb-out is 19 km from India Gate. Positions that far need a floating origin. This goes to the architecture notes when a flight mission is planned.
+9. **Check.** No view from a playable place, at eye height or from any flyover, shows the end of the world: every edge stretch has a far-view shot in the look proof set once its district is built.

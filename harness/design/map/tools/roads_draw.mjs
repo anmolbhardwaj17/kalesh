@@ -6,13 +6,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Canvas, save, mapDir, INSP } from './svg.mjs';
 import { roadsDir, PILOT, CORE_R } from './roads_warp.mjs';
-import { MAP_EDGE, DISTRICTS, LANDMARKS, CLOSURES, RIVER, FLOODPLAIN } from './design_geo.mjs';
+import { MAP_EDGE, DISTRICTS, LANDMARKS, FLOODPLAIN } from './design_geo.mjs';
+import { EXITS, ARMS, AIRPORT } from './roads_edge_data.mjs';
 import { BLOCKS } from './design_play.mjs';
 import { scaleBar, northArrow } from './layers.mjs';
 
 const ver = process.argv[2] || '1'; const only = process.argv[3] && !process.argv[3].startsWith('--') ? process.argv[3] : null;
 // --metro-plan: draw the proposed Metro layer (roads/metro_plan.json) in place of the old one, on the overview only, as a separate picture
-const metroPlan = process.argv.includes('--metro-plan') ? JSON.parse(fs.readFileSync(path.join(roadsDir, 'metro_plan.json'), 'utf8')) : null;
+const metroPlan = JSON.parse(fs.readFileSync(path.join(roadsDir, 'metro.json'), 'utf8')); // the Metro layer (tools/roads_metro.mjs)
 const net = JSON.parse(fs.readFileSync(path.join(roadsDir, 'main_network.json'), 'utf8'));
 const lay = JSON.parse(fs.readFileSync(path.join(roadsDir, 'frame_layers.json'), 'utf8'));
 const base = JSON.parse(fs.readFileSync(path.join(mapDir, 'base/pilot_base.json'), 'utf8'));
@@ -62,7 +63,7 @@ function draw(view, pxKm, title, sub, o = {}) {
   }
   // Metro
   if (metroPlan) { const W = 3.4 * k;
-    for (const L of metroPlan.lines) for (const st of L.stretches) { const op = L.skyline ? 0.55 : 1;
+    for (const L of metroPlan.lines) for (const st of L.stretches) { if (L.gatesOnly) continue; /* gates only: two station gates, no track (owner, 2026-11-16) */ const op = L.skyline ? 0.55 : 1;
       if (st.level === 'underground') c.line(st.pts, { stroke: L.color, strokeWidth: W, strokeDasharray: `${W * 1.6} ${W}`, opacity: op });
       else if (st.level === 'elevated') { c.line(st.pts, { stroke: '#1d1d1b', strokeWidth: W + 2 * k, strokeLinejoin: 'round', opacity: op }); c.line(st.pts, { stroke: L.color, strokeWidth: W, strokeLinejoin: 'round', opacity: op }); }
       else { c.line(st.pts, { stroke: L.color, strokeWidth: W, opacity: op }); c.line(st.pts, { stroke: '#fff', strokeWidth: W * 0.3 }); } }
@@ -77,8 +78,10 @@ function draw(view, pxKm, title, sub, o = {}) {
   c.line(circle, { stroke: '#6b5ca5', strokeWidth: 1.3, strokeDasharray: '3 6', opacity: 0.8 });
   c.poly(PILOT, { fill: 'none', stroke: '#222', strokeWidth: 1.5, strokeDasharray: '9 4', opacity: 0.8 });
   c.poly(MAP_EDGE, { fill: 'none', stroke: '#111', strokeWidth: 2.4 });
-  // closures (design list) and loose ends that still need one
-  for (const [n, x, y] of CLOSURES) if (c.inView([x, y])) { c.add(`<g transform="translate(${c.X(x)},${c.Y(y)})"><rect x="-7" y="-7" width="14" height="14" fill="#fff" stroke="#b00020" stroke-width="2"/><path d="M-5,-5 L5,5 M-5,5 L5,-5" stroke="#b00020" stroke-width="2"/></g>`); if (o.closureNames) lab([x, y], n, { size: 10.5, fill: '#8a0019', weight: 600, gap: 10 }); }
+  // the airport wall and runways, the exits, the closed side arms
+  c.poly(AIRPORT.fence, { fill: 'none', stroke: '#6f6f6f', strokeWidth: 2.2 * k }); for (const r of AIRPORT.runways) c.line([r.a, r.b], { stroke: '#8a8a82', strokeWidth: 3.5 * k });
+  for (const [n, x, y] of ARMS) if (c.inView([x, y])) { c.add(`<g transform="translate(${c.X(x)},${c.Y(y)})"><rect x="-6" y="-6" width="12" height="12" fill="#fff" stroke="#7a1020" stroke-width="1.8"/><path d="M-4,-4 L4,4 M-4,4 L4,-4" stroke="#7a1020" stroke-width="1.8"/></g>`); if (o.closureNames) lab([x, y], n, { size: 9.5, fill: '#7a1020', weight: 500, gap: 9 }); }
+  for (const e of EXITS) if (c.inView(e.at)) { c.circle(e.at, 9 * Math.max(1, k), { fill: '#b00020', stroke: '#fff', strokeWidth: 2 }); c.text(e.at, e.id, { size: 9.5, weight: 700, fill: '#fff', anchor: 'middle', dy: 3.5, halo: false }); lab(e.at, `${e.name}: ${e.road}`, { size: 11.5, fill: '#8a0019', weight: 700, gap: 12, must: true }); }
   if (o.loose) for (const l of net.loose) if (l.cls !== 'tertiary' && l.cls !== 'link' && c.inView(l.at)) c.circle(l.at, 4.5, { fill: 'none', stroke: '#b00020', strokeWidth: 1.6 });
   // names: landmarks first (never dropped), then corridors and long roads
   for (const [n, x, y, t] of LANDMARKS) if (c.inView([x, y]) && t !== 'sky') { c.circle([x, y], t === 'hero' ? 4.5 : 3.2, { fill: '#111', stroke: '#fff', strokeWidth: 1.2 }); lab([x, y], n, { size: t === 'hero' ? 12.5 : 11, weight: t === 'hero' ? 700 : 600, must: true }); }
@@ -100,7 +103,8 @@ function draw(view, pxKm, title, sub, o = {}) {
   x = 20; y += 26;
   item(220, cased(COL.trunk, 4.6, '#1d1d1b', 2.6), 'Flyover or bridge (black edge)'); item(220, (X, Y) => { ln('#7b8794', 6, 'stroke-dasharray="6 4"')(X, Y); ln(COL.trunk, 4.4, 'opacity="0.55"')(X, Y); }, 'Tunnel or underpass (dashed)'); item(260, (X, Y) => { ln(BLEND, 12, 'opacity="0.45" stroke-linecap="round"')(X, Y); cased(COL.trunk, 4.6)(X, Y); }, 'Real road, re-drawn in squeezed ground'); item(220, ln(INSP, 2.4, 'stroke-dasharray="7 4"'), 'Invented road'); item(170, ln('#bdbdbd', 4), 'Closed road');
   x = 20; y += 26;
-  item(130, (X, Y) => { ln('#3b3b3b', 2.4)(X, Y); ln('#fff', 1, 'stroke-dasharray="5 5"')(X, Y); }, 'Railway'); item(170, ln('#1e73be', 2.4), 'Metro, above ground'); item(180, ln('#7b3fa0', 2.4, 'stroke-dasharray="3 4" opacity="0.6"'), 'Metro, underground'); item(190, (X, Y) => c.add(`<g transform="translate(${X + 17},${Y})"><rect x="-6" y="-6" width="12" height="12" fill="#fff" stroke="#b00020" stroke-width="2"/><path d="M-4,-4 L4,4 M-4,4 L4,-4" stroke="#b00020" stroke-width="2"/></g>`), 'Road closed at the edge');
+  item(130, (X, Y) => { ln('#3b3b3b', 2.4)(X, Y); ln('#fff', 1, 'stroke-dasharray="5 5"')(X, Y); }, 'Railway'); item(200, (X, Y) => { ln('#1d1d1b', 5.4)(X, Y); ln('#1e73be', 3.4)(X, Y); }, 'Metro on a viaduct (line colour)'); item(190, ln('#7b3fa0', 3.4, 'stroke-dasharray="5.5 3.4"'), 'Metro underground'); item(190, (X, Y) => c.add(`<g transform="translate(${X + 17},${Y})"><rect x="-6" y="-6" width="12" height="12" fill="#fff" stroke="#b00020" stroke-width="2"/><path d="M-4,-4 L4,4 M-4,4 L4,-4" stroke="#b00020" stroke-width="2"/></g>`), 'Side arm closed at a junction');
+  item(170, (X, Y) => c.add(`<circle cx="${X + 17}" cy="${Y}" r="8" fill="#b00020"/>`), 'Exit: a manned border');
   item(170, ln('#222', 1.5, 'stroke-dasharray="9 4"'), 'Built pilot (baked)'); item(170, ln('#6b5ca5', 1.4, 'stroke-dasharray="3 6"'), '3 km true-scale circle'); item(150, ln('#111', 2.4), 'Map edge');
   x = 20; y += 26;
   item(170, (X, Y) => c.rectPx(X, Y - 7, 34, 14, { fill: '#e4572e', opacity: 0.25, stroke: '#c0392b' }), 'Walkable block'); item(150, (X, Y) => c.rectPx(X, Y - 7, 34, 14, { fill: '#8e44ad', opacity: 0.25, stroke: '#8e44ad' }), 'Mission set'); item(150, (X, Y) => c.rectPx(X, Y - 7, 34, 14, { fill: '#f2a541', opacity: 0.3, stroke: '#b9770e' }), 'Hero strip');
@@ -111,19 +115,20 @@ function draw(view, pxKm, title, sub, o = {}) {
 }
 
 const VIEWS = [
-  ['main_overview', [-9.5, -7.95, 5.0, 7.05], 235, 'Kalesh road map, step 1: the main network of the whole frame', 'Game space, north up. Real main roads in true-scale ground, real roads re-drawn in squeezed ground, invented roads, flyovers, tunnels, bridges, rail and Metro. The built pilot keeps its baked roads.', { barKm: 2, nameMinKm: 0.9, districts: true, closureNames: true, font: 1.45 }],
+  ['main_overview', [-9.5, -8.1, 5.75, 7.05], 225, 'Kalesh road map, step 1 done: the main network, the edge, the exits and the Metro', 'Game space, north up. Real main roads in true-scale ground, real roads re-drawn in squeezed ground, invented roads, flyovers, tunnels, bridges, rail and Metro. The built pilot keeps its baked roads.', { barKm: 2, nameMinKm: 0.9, districts: true, closureNames: true, font: 1.45 }],
+  ['closeup_aiims', [-2.75, -4.85, 0.45, -3.05], 500, 'Close-up: AIIMS, INA and the Ring Road east to South Extension', 'The AIIMS cloverleaf and the INA ramps are one true-scale piece. The Ring Road runs on east to the South Extension junction and turns north up Bhishma Pitamah Marg to Lodhi Road. No arm ends as a stub.', { loose: true, closureNames: true, places: true }],
   ['closeup_3km_south', [-3.3, -5.2, 0.9, -2.0], 560, 'Close-up: the 3 km handover in the south (Safdarjung\'s Tomb, INA, AIIMS, the Barapullah end)', 'Aurobindo Marg leaves true-scale Lutyens at the tomb, crosses squeezed ground to Fauji Market and the AIIMS loops. Ring Road south arc leaves west.', { loose: true, closureNames: true, places: true }],
   ['closeup_dhaula_kuan', [-5.9, -2.9, -2.7, 0.1], 620, 'Close-up: Dhaula Kuan, Sardar Patel Marg and the foot of the Upper Ridge Road', 'Three levels at the interchange. NH-48 leaves south-west, the south arc east, Sardar Patel Marg north-east to the eleven statues.', { loose: true, closureNames: true, places: true }],
   ['closeup_sarai_kale_khan', [-0.7, -4.2, 3.6, -1.2], 560, 'Close-up: Sarai Kale Khan, the Nizamuddin bridge and the Barapullah', 'Ring Road, the bridge to the east bank, Mathura Road, the station, and the elevated road west to INA with its one mid ramp.', { loose: true, closureNames: true, places: true }],
-  ['closeup_airport', [-8.7, -4.7, -4.9, -2.3], 600, 'Close-up: NH-48, Mehmaanpur, the airport road and Terminal 3', 'The Mehmaanpur flyover carries NH-48 over the airport road. Udaan City sits on the airport road. Terminal 3 is true scale.', { loose: true, closureNames: true, places: true }],
-  ['closeup_cyber_city', [-8.0, -7.75, -5.3, -5.0], 640, 'Close-up: the Cyber City join', 'NH-48 arrives from the Border Naka. Cyber City is true scale. MG Road arrives from Mehrauli at Mall Mile.', { loose: true, closureNames: true, places: true }],
+  ['closeup_airport', [-9.6, -4.8, -4.9, -1.3], 340, 'Close-up: NH-48, Mehmaanpur, the airport road and Terminal 3', 'The Mehmaanpur flyover carries NH-48 over the airport road. Udaan City is on its real site by the junction. The airport is a designed shape: wall, four runways, Terminal 3 at true scale.', { loose: true, closureNames: true, places: true }],
+  ['closeup_cyber_city', [-8.0, -7.75, -5.3, -5.0], 640, 'Close-up: the Cyber City join', 'NH-48 arrives from the Border Naka and runs on to the Gurugram toll (exit X1). Cyber City is true scale. MG Road arrives from Mehrauli at Mall Mile and meets NH-48 at IFFCO Chowk.', { loose: true, closureNames: true, places: true }],
   ['closeup_8km_qutub', [-4.7, -7.7, -1.2, -4.2], 560, 'Close-up: the 8 km handover (Hauz Khas, Qutub Minar, Mehrauli, MG Road)', 'Aurobindo Marg from the IIT crossing to Qutub Minar. MG Road is drawn by hand west of Mehrauli (the real line falls outside the map).', { loose: true, closureNames: true, places: true }],
   ['closeup_ridge', [-4.9, -1.5, -1.7, 3.9], 520, 'Close-up: the Ridge (Upper Ridge Road, the Crescent, the statue)', 'The forest road from Sardar Patel Marg to the Hanuman statue, the invented cross link, Malcha Mahal on its lane.', { loose: true, closureNames: true, places: true }],
-  ['closeup_laxmi_nagar', [2.2, -0.2, 4.9, 3.2], 620, 'Close-up: the Vikas Marg bridge, Pushta Road and Laxmi Nagar', 'The east floodplain is squeezed so Laxmi Nagar sits at the bridgehead. Pushta Road runs on the bund.', { loose: true, closureNames: true, places: true }],
+  ['closeup_laxmi_nagar', [2.1, -1.9, 5.7, 3.3], 440, 'Close-up: the east bank (Laxmi Nagar, the Vikas Marg bridge, the east loop and the Ghazipur exit)', 'Vikas Marg, Mother Dairy Road and NH-9 make the east loop back over the Nizamuddin bridge. Exit X3 is the Ghazipur naka. Pushta Road runs on the bund north of Vikas Marg.', { loose: true, closureNames: true, places: true }],
 ];
 for (const [name0, view, px, title0, sub, o] of VIEWS) {
-  if (only && !name0.includes(only)) continue; if (metroPlan && name0 !== 'main_overview') continue;
-  const name = metroPlan ? 'main_overview_metro' : name0; const title = metroPlan ? 'Kalesh road map with the proposed Metro layer: every line unbroken, in its colour, at its real level' : title0;
+  if (only && !name0.includes(only)) continue;
+  const name = name0, title = title0;
   const c = draw(view, px, title, sub, o);
   await save(c, 'roads_' + name, `roads_${name}_v${ver}`, { dir: roadsDir, noSvg: true, width: Math.min(4200, c.W) });
   console.log('wrote roads_' + name + '.png', c.W + 'x' + c.H);

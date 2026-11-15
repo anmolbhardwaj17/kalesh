@@ -18,7 +18,7 @@ const ver = process.argv[2] || '1';
 const net = JSON.parse(fs.readFileSync(path.join(roadsDir, 'main_network.json'), 'utf8'));
 const lay = JSON.parse(fs.readFileSync(path.join(roadsDir, 'frame_layers.json'), 'utf8'));
 const base = JSON.parse(fs.readFileSync(path.join(mapDir, 'base/pilot_base.json'), 'utf8'));
-const edge = JSON.parse(fs.readFileSync(path.join(roadsDir, 'edge_proposed.json'), 'utf8'));
+const edge = JSON.parse(fs.readFileSync(path.join(roadsDir, 'edge.json'), 'utf8'));
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const lenOf = (p) => p.reduce((s, q, i) => (i ? s + dist(q, p[i - 1]) : 0), 0);
@@ -74,7 +74,13 @@ for (const L of LINES) {
   const parts = [];
   for (const ch of chains) {
     let pts = toGame(ch);
-    if (L.tail) { const y = METRO.find((m) => m.id === 'Y').segs.find((s) => s.s === 'e').p; const last = pts[pts.length - 1].g; const from = y.findIndex((q) => q[0] < last[0] - 0.15); let tail = [last, ...y.slice(Math.max(1, from))]; for (let it = 0; it < 3; it++) { const o = [tail[0]]; for (let i = 0; i < tail.length - 1; i++) o.push([0.75 * tail[i][0] + 0.25 * tail[i + 1][0], 0.75 * tail[i][1] + 0.25 * tail[i + 1][1]], [0.25 * tail[i][0] + 0.75 * tail[i + 1][0], 0.25 * tail[i][1] + 0.75 * tail[i + 1][1]]); o.push(tail[tail.length - 1]); tail = o; } pts = pts.concat(tail.slice(1).map((g) => ({ g, level: 'elevated', hand: true }))); }
+    if (L.tail) { // The real line runs on south from Hauz Khas to Saket and reaches its Qutub Minar station 1.3 km south of the minar: in the game that is the very bottom edge of the map,
+      // and the line then had to double back north to MG Road. So the real line is kept as far as Hauz Khas station, and from there the line follows the signed sketch:
+      // a tunnel west to a portal, then the viaduct past the design's Qutub Minar station and beside MG Road to Mall Mile, IFFCO Chowk and out over Gurugram.
+      const y = METRO.find((m) => m.id === 'Y').segs.find((s2) => s2.s === 'e').p; const cut = pts.findIndex((q) => q.g[1] < -5.3); if (cut > 0) pts = pts.slice(0, cut + 1); const last = pts[pts.length - 1].g;
+      let tail = [last, [-1.6, -5.52], ...y.slice(1), [-7.0, -7.1], [-7.5, -7.35], [-8.3, -7.9]];
+      for (let it = 0; it < 3; it++) { const o = [tail[0]]; for (let i = 0; i < tail.length - 1; i++) o.push([0.75 * tail[i][0] + 0.25 * tail[i + 1][0], 0.75 * tail[i][1] + 0.25 * tail[i + 1][1]], [0.25 * tail[i][0] + 0.75 * tail[i + 1][0], 0.25 * tail[i][1] + 0.75 * tail[i + 1][1]]); o.push(tail[tail.length - 1]); tail = o; }
+      pts = pts.concat(tail.slice(1).map((g) => ({ g, level: g[0] > -1.95 ? 'underground' : 'elevated', hand: true }))); }
     // keep what lies inside the proposed edge (the longest run), and note how it leaves
     const ins = pts.map((q) => inside(q.g, edge.polygon)); const i0 = ins.indexOf(true), i1 = ins.lastIndexOf(true); if (i0 < 0 || i1 - i0 < 2) continue;
     const best = [i0, i1 + 1]; const run = pts.slice(i0, i1 + 1);
@@ -103,7 +109,7 @@ for (const L of LINES) {
 }
 
 // ---- today's layer, for the "before" numbers: pieces per line and loose ends inside the map
-const today = {}; for (const m of net.metro) { const t = today[m.line] || (today[m.line] = { pieces: 0, km: 0, ends: [] }); t.pieces++; t.km += m.lengthKm; t.ends.push(m.pts[0], m.pts[m.pts.length - 1]); }
+const today = {}; for (const m of net.metro || []) { const t = today[m.line] || (today[m.line] = { pieces: 0, km: 0, ends: [] }); t.pieces++; t.km += m.lengthKm; t.ends.push(m.pts[0], m.pts[m.pts.length - 1]); }
 for (const [k, t] of Object.entries(today)) { t.km = r3(t.km); const loose = t.ends.filter((p) => !t.ends.some((q) => q !== p && dist(p, q) < 0.03)); t.looseEndsInsideTheMap = loose.filter((p) => inside(p, MAP_EDGE) && MAP_EDGE.every((e, i) => true)).length; delete t.ends; }
 const pilotMetro = base.rail.filter((r) => r.k === 'metro');
 // rail, the same test: a track end inside the map that meets no other track, the pilot outline or the edge is a break
@@ -111,9 +117,9 @@ const dPoly = (p, poly) => { let d = 9; for (let i = 0; i < poly.length; i++) { 
 const railEnds = net.rail.flatMap((r) => [r.pts[0], r.pts[r.pts.length - 1]]); const railAll = net.rail.flatMap((r) => r.pts);
 const railLoose = railEnds.filter((p) => railAll.filter((q) => dist(p, q) < 0.04).length < 2 && dPoly(p, PILOT) > 0.06 && dPoly(p, MAP_EDGE) > 0.08);
 const railToday = { pieces: net.rail.length, km: r3(net.rail.reduce((a, r) => a + r.lengthKm, 0)), looseEndsInsideTheMap: railLoose.length, at: railLoose.slice(0, 40).map((p) => p.map(r3)) };
-const out = { _doc: 'The proposed Metro layer of the Kalesh map (EDGE_PLAN.md section 8, ROAD_RULES.md section 18). Game km, x east, y north. One entry per line: its stretches in order with the level of each (from the tunnel and bridge tags of the map data) and a design height in metres above or below ground, the portals where the level changes, how each end leaves the map, and the design stations snapped onto the line. PLAN ONLY: roads/main_network.json still holds the old layer. Made by tools/roads_metro.mjs.', made: new Date().toISOString().slice(0, 10),
+const out = { _doc: 'The proposed Metro layer of the Kalesh map (EDGE_PLAN.md section 8, ROAD_RULES.md section 18). Game km, x east, y north. One entry per line: its stretches in order with the level of each (from the tunnel and bridge tags of the map data) and a design height in metres above or below ground, the portals where the level changes, how each end leaves the map, and the design stations snapped onto the line. Approved by the owner on 2026-11-16. It is the Metro layer of the map: roads/main_network.json holds none. Made by tools/roads_metro.mjs.', made: new Date().toISOString().slice(0, 10),
   today: { outsideThePilot: today, insideThePilot: { pieces: pilotMetro.length, note: 'drawn from the baked rail features, which carry no line name and no level: all one colour, all shown as above ground' }, stationsDrawn: 0, rail: railToday }, lines: plan };
-fs.writeFileSync(path.join(roadsDir, 'metro_plan.json'), JSON.stringify(out));
+fs.writeFileSync(path.join(roadsDir, 'metro.json'), JSON.stringify(out));
 console.log('today outside the pilot:', Object.entries(today).map(([k, t]) => `${k} ${t.pieces} pieces, ${t.looseEndsInsideTheMap} loose ends`).join('; '), '| inside the pilot', pilotMetro.length, 'pieces, no line, no level', '| rail outside the pilot:', railToday.pieces, 'pieces,', railToday.looseEndsInsideTheMap, 'loose ends inside the map', JSON.stringify(railToday.at.slice(0, 12)));
 for (const L of plan) { console.log(L.name.padEnd(26), 'km', String(L.km).padStart(6), JSON.stringify(L.kmByLevel), 'chains', L.checks.chains, 'join gap m', L.checks.joinGapUsedM, 'largest step m', L.checks.largestStepM, 'beyond edge under/above km', L.checks.underGroundBeyondTheEdgeKm + '/' + L.checks.aboveGroundBeyondTheEdgeKm, 'portals', L.portals.length, 'stations', L.stations.length, '| from design mark:', L.checks.stationsFromDesignMark.join(', ') || 'none', '| moved over 250 m:', L.checks.stationsOver250mFromDesignMark.join(', ') || 'none');
   for (const e of L.ends) console.log('    end', e.at.join(','), e.level, e.leavesTheMap ? 'leaves at: ' + e.edgeStretch : 'inside the map', '|', e.how); }
@@ -151,12 +157,12 @@ function metroMap(view, px, title, sub, o = {}) {
   it(240, (X, Y) => c.add(`<path d="M${X + 18},${Y - 6} l5.5,10 h-11 Z" fill="#fff" stroke="#222" stroke-width="1.3"/>`), 'Portal: the line changes level');
   it(180, (X, Y) => c.add(`<circle cx="${X + 18}" cy="${Y}" r="4.4" fill="#fff" stroke="#222" stroke-width="1.6"/>`), 'Station with a gate'); it(210, (X, Y) => c.add(`<circle cx="${X + 18}" cy="${Y}" r="4.4" fill="#ddd" stroke="#222" stroke-width="1.6"/>`), 'Station seen only, no gate');
   it(210, (X, Y) => c.add(`<circle cx="${X + 18}" cy="${Y}" r="6.2" fill="#fff" stroke="#c0392b" stroke-width="2.8"/>`), 'Station fully built (3)');
-  x = 16; y += 23; c.textPx(x, y + 4, 'Station names: real, plain. Invented, magenta italic. Black line: the proposed map edge. Dashed: the built pilot. Levels are from the tunnel and bridge tags of the map data. Map data © OpenStreetMap contributors. Plan only.', { size: 11.5, halo: false, fill: '#444' });
+  x = 16; y += 23; c.textPx(x, y + 4, 'Station names: real, plain. Invented, magenta italic. Black line: the map edge. Dashed: the built pilot. Levels are from the tunnel and bridge tags of the map data. Map data © OpenStreetMap contributors.', { size: 11.5, halo: false, fill: '#444' });
   scaleBar(c, c.W - 30 - (o.barKm || 2) * px, c.H - 20, o.barKm || 2); northArrow(c, c.W - 34, 100);
   return c;
 }
 const tot = plan.reduce((a, L) => a + L.km, 0);
-const c1 = metroMap([-9.9, -8.25, 5.9, 7.35], 101, 'The Metro, as proposed: every line unbroken, in its colour, at its real level', `Game space, north up. ${plan.length} lines, ${tot.toFixed(0)} km, ${plan.reduce((a, L) => a + L.stations.length, 0)} stations of the design. A proposal: the network file still holds the old layer.`, { f: 0.95 });
+const c1 = metroMap([-9.9, -8.25, 5.9, 7.35], 101, 'The Metro: every line unbroken, in its colour, at its real level', `Game space, north up. ${plan.length} lines, ${tot.toFixed(0)} km, ${plan.reduce((a, L) => a + L.stations.length, 0)} stations of the design. Approved 2026-11-16.`, { f: 0.95 });
 await save(c1, 'metro_map', `roads_metro_map_v${ver}`, { dir: roadsDir, noSvg: true });
 const c2 = metroMap([-2.75, 0.75, 2.75, 6.75], 290, 'The Metro in the centre: almost all of it is underground', 'The same layer, closer. Dashed lines are tunnels. The Blue Line rises on a viaduct only west of RK Ashram Marg and east of Pragati Maidan. The three red rings are the stations that are fully built.', { k: 1.25, barKm: 1, f: 1.1, landmarks: ['Red Fort', 'Jama Masjid', 'India Gate', 'CP Central Park flag'] });
 await save(c2, 'metro_map_centre', `roads_metro_map_centre_v${ver}`, { dir: roadsDir, noSvg: true });
