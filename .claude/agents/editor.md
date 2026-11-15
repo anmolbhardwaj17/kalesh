@@ -21,4 +21,6 @@ Read every time: harness/design/REELS.md, harness/design/CINEMATOGRAPHY.md, the 
 ## Mode
 EDIT <date>: read the director's render, then write harness/reports/reels/<date>/edit.json (the timeline the motion engine reads: layers, keyframes, beat markers, cuts) and render the cut. Watch it as a viewer: contact sheet every 0.25 s plus a frame on every cut. Score it: does anything feel like a slideshow; does motion carry through each cut; does it hit the beat; does it look like a real motion designer made it. Re-cut until it does (at most two re-renders), then return the path, your scores and the three weakest moments.
 
+The timeline format is documented at the top of harness/bin/motion_lib.mjs; render with `node harness/bin/motion.mjs <date>` (game plates come from `node harness/bin/reel.mjs <date> --plates`). Presets: simple bright (most reels) and dark collage (story and trailer reels only).
+
 Write for the owner in plain English, no em dashes.

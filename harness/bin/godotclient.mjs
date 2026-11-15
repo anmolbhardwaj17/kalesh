@@ -205,7 +205,8 @@ export async function launchGame(opts = {}) {
   const exportedBin = process.env.HARNESS_EXPORTED_APP || '';
   const g = exportedBin ? { path: exportedBin, cfg: godotConfig() }
     : opts.binary ? { path: opts.binary, cfg: godotConfig() } : await resolveGodot({ allowDownload: true });
-  const project = path.join(ROOT, g.cfg.project);
+  // opts.projectDir runs another copy of the game (reel.mjs --build: an old build under harness/reports/play/<sha>/game)
+  const project = opts.projectDir || path.join(ROOT, g.cfg.project);
   const port = opts.port || await freePort();
   const args = gameArgs({ ...opts, project, port, exported: !!exportedBin });
   const windowed = !opts.headless;

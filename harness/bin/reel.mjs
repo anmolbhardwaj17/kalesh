@@ -2,6 +2,14 @@
 // Renders a marketing reel from a storyboard (P2-107; harness/design/REELS.md, CINEMATOGRAPHY.md "Storyboard format").
 //
 //   node harness/bin/reel.mjs <date> [--landscape] [--only <id,id>] [--keep] [--dry] [--storyboard <file>]
+//                                [--build <sha>] [--plates]
+//
+// --build <sha> renders the shots in an old build (harness/reports/play/<sha>/game, kept by playcopy.mjs) for before
+// shots on the identical camera path: the build is cloned (APFS copy on write) into <folder>/work_build_<sha>/ and,
+// when it predates the reel rig (P2-107), the current rig scripts and the `reel` hook are added to the clone.
+// --plates renders the shot clips only (work/<id>.mp4, plus a <id>__matte_<m>.mp4 holdout matte per entry of a shot's
+// `mattes` [{id, keep: [node name prefixes]}]) and writes work/plates.json: the plates of the motion engine
+// (harness/bin/motion.mjs, P2-119), which composes the reel from the editor's edit.json.
 //
 // Reads harness/reports/reels/<date>/storyboard.json and writes into the same folder: reel.mp4 (H.264, 60 fps,
 // 1080x1920, or 1920x1080 with --landscape, named reel_landscape.mp4), cover.jpg, contact_sheet.jpg (a frame every
@@ -29,7 +37,7 @@ import { launchGame } from './godotclient.mjs';
 import { acquire } from './heavylock.mjs';
 import {
   FPS, validateStoryboard, planTimeline, shotGameArgs, findMarkers, contactTimes, pacing, textOf, textWindow, fitTextSize, soundPlan,
-  audioGraph, videoGraph, resolveAudio, captionText, esc, isStill,
+  audioGraph, videoGraph, resolveAudio, captionText, esc, isStill, shotPasses, injectReelHook,
 } from './reel_lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -40,7 +48,7 @@ const FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 // Movie Maker records the project's viewport size and ignores --resolution (checked 2026-11-15 on Godot 4.7.2), so the
 // render size goes in game/override.cfg (gitignored; harness/bench/arch.mjs uses the same file and removes it) for the
 // length of the render, with a higher MJPEG quality. An earlier file that is not ours is kept and put back after.
-const OVERRIDE = path.join(ROOT, 'game', 'override.cfg');
+let OVERRIDE = path.join(ROOT, 'game', 'override.cfg');
 const OVERRIDE_TAG = '; written by harness/bin/reel.mjs for the length of a render (removed after)';
 function overrideText(w, h) {
   return `${OVERRIDE_TAG}\n[display]\n\nwindow/size/viewport_width=${w}\nwindow/size/viewport_height=${h}\n\n[editor]\n\nmovie_writer/mjpeg_quality=0.95\n`;
@@ -88,8 +96,36 @@ function frameColours(file) {
   return out;
 }
 
+/**
+ * An old build ready for the reel rig: a copy-on-write clone of harness/reports/play/<sha>/game in <dir>, with the
+ * current rig scripts and the `reel` hook added when the build predates them. Returns the clone's project folder.
+ */
+function prepareBuild(sha, dir) {
+  const src = path.join(ROOT, 'harness', 'reports', 'play', sha, 'game');
+  if (!fs.existsSync(path.join(src, 'project.godot'))) throw new Error(`no old build at ${path.relative(ROOT, src)} (playcopy.mjs keeps them)`);
+  const dst = path.join(dir, 'game');
+  if (!fs.existsSync(path.join(dst, 'project.godot'))) {
+    fs.mkdirSync(dir, { recursive: true });
+    const r = spawnSync('cp', ['-cR', src, dst], { encoding: 'utf8' }); // APFS clone: instant, no extra disk
+    if (r.status !== 0) {
+      const r2 = spawnSync('cp', ['-R', src, dst], { encoding: 'utf8' });
+      if (r2.status !== 0) throw new Error(`could not copy the old build: ${r2.stderr}`);
+    }
+  }
+  const dbg = path.join(dst, 'debug', 'debug_server.gd');
+  // every reel_* script and shader of the rig (reel_rig, reel_path, reel_still, reel_draw.gdshader) the build lacks
+  const missing = fs.readdirSync(path.join(ROOT, 'game', 'debug')).filter((f) => f.startsWith('reel_') && !f.endsWith('.uid'))
+    .filter((f) => !fs.existsSync(path.join(dst, 'debug', f)));
+  for (const f of missing) fs.copyFileSync(path.join(ROOT, 'game', 'debug', f), path.join(dst, 'debug', f));
+  if (missing.length) log(`build ${sha}: added the reel rig files it predates (${missing.join(', ')})`);
+  const patched = injectReelHook(fs.readFileSync(dbg, 'utf8'));
+  if (patched === null) throw new Error(`build ${sha}: its debug_server.gd has no setCamera case to add the reel hook to`);
+  fs.writeFileSync(dbg, patched);
+  return dst;
+}
+
 /** Renders one shot to <work>/<id>.mp4 with exactly plan frames; returns its render notes. */
-async function renderShot(shot, frames, { work, w, h, quality }) {
+async function renderShot(shot, frames, { work, w, h, quality, projectDir }) {
   const avi = path.join(work, `${shot.id}.avi`);
   const clip = path.join(work, `${shot.id}.mp4`);
   fs.rmSync(avi, { force: true });
@@ -99,7 +135,7 @@ async function renderShot(shot, frames, { work, w, h, quality }) {
   const s = { ...shot, duration_s: frames / FPS };
   if (s.image && !path.isAbsolute(s.image)) s.image = path.join(ROOT, s.image);
   const run = await launchGame({
-    resolution: winRes, quitAfter: 200000, extra: shotGameArgs(s),
+    resolution: winRes, quitAfter: 200000, extra: shotGameArgs(s), projectDir,
     engineExtra: ['--write-movie', avi, '--fixed-fps', String(FPS)],
   });
   const c = run.client;
@@ -227,8 +263,13 @@ async function main(argv) {
   if (args.includes('--dry')) return 0;
 
   const only = opt(args, '--only') ? new Set(opt(args, '--only').split(',')) : null;
-  const work = path.join(dir, landscape ? 'work_landscape' : 'work'); // kept clips must match the orientation
+  const build = opt(args, '--build');
+  const platesOnly = args.includes('--plates');
+  // kept clips must match the orientation and the build
+  const work = path.join(dir, `${landscape ? 'work_landscape' : 'work'}${build ? `_build_${build}` : ''}`);
   fs.mkdirSync(work, { recursive: true });
+  const projectDir = build ? prepareBuild(build, path.join(dir, `build_${build}`)) : null;
+  if (projectDir) OVERRIDE = path.join(projectDir, 'override.cfg');
   const release = await acquire(`reel ${date}`);
   const restoreOverride = setOverride(w, h);
   const t0 = Date.now();
@@ -239,10 +280,24 @@ async function main(argv) {
       const frames = plan.shots[i].frames;
       const clip = path.join(work, `${shot.id}.mp4`);
       if (only && !only.has(shot.id) && fs.existsSync(clip)) { log(`  ${shot.id}: kept the earlier clip`); renders.push({ id: shot.id, frames, clip, kept: true }); continue; }
-      log(`rendering ${shot.id} (${isStill(shot) ? shot.kind || 'image' : 'game'}, ${frames} frames)`);
-      const r = await renderShot(shot, frames, { work, w, h, quality });
-      log(`  ${shot.id}: ${(r.ms / 1000).toFixed(1)} s wall (${r.movieFrames} movie frames)`);
-      renders.push(r);
+      for (const pass of shotPasses(shot)) {
+        if (pass.matte && only && !only.has(shot.id) && !only.has(pass.id) && fs.existsSync(path.join(work, `${pass.id}.mp4`))) continue;
+        log(`rendering ${pass.id} (${isStill(shot) ? shot.kind || 'image' : pass.matte ? `matte ${pass.matte}` : 'game'}, ${frames} frames)${build ? ` in build ${build}` : ''}`);
+        const r = await renderShot(pass.shot, frames, { work, w, h, quality, projectDir });
+        log(`  ${pass.id}: ${(r.ms / 1000).toFixed(1)} s wall (${r.movieFrames} movie frames)`);
+        if (pass.matte) { if (!args.includes('--keep')) fs.rmSync(r.avi, { force: true }); continue; }
+        renders.push(r);
+      }
+    }
+    if (platesOnly) {
+      const plates = { date, size: [w, h], fps: FPS, build: build || null, shots: sb.shots.map((s, i) => ({
+        id: s.id, frames: plan.shots[i].frames, clip: path.relative(ROOT, path.join(work, `${s.id}.mp4`)),
+        mattes: shotPasses(s).filter((p) => p.matte).map((p) => ({ id: p.matte, clip: path.relative(ROOT, path.join(work, `${p.id}.mp4`)) })),
+      })) };
+      fs.writeFileSync(path.join(work, 'plates.json'), JSON.stringify(plates, null, 2));
+      if (!args.includes('--keep')) for (const f of fs.readdirSync(work)) if (f.endsWith('.avi')) fs.rmSync(path.join(work, f), { force: true });
+      log(`plates only: wrote ${path.relative(ROOT, path.join(work, 'plates.json'))} in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+      return 0;
     }
     // text cards, title, sound
     const overlays = [];
