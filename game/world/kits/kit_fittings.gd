@@ -99,16 +99,18 @@ static func _grille_fold(m: M, o := {}) -> void:
 	var y0 := 0.19
 	var y1 := 2.3
 	m.paint(M.IRON, M.OWN, GATE_STEEL)
-	_gate_stack(m, -w + 0.02, -w + 0.15, y0, y1, 0.385)
-	_gate_stack(m, w - 0.15, w - 0.02, y0, y1, 0.385)
-	m.box(Vector3(-w, y1, 0.365), Vector3(w, y1 + 0.035, 0.41), false, true)
+	# (P2-100: inside the jambs, behind the piers' front, kit_modules.gd SHOP_PIER_Z)
+	_gate_stack(m, -w + 0.02, -w + 0.15, y0, y1, 0.21)
+	_gate_stack(m, w - 0.15, w - 0.02, y0, y1, 0.21)
+	m.box(Vector3(-w, y1, 0.19), Vector3(w, y1 + 0.035, 0.235), false, true)
 
 
 ## A collapsible gate in front of a house door (the old city galis, GB Road): its left half drawn across to the middle,
 ## the right half folded at the right post, in a track under the door head.
 static func _grille_door(m: M, _o := {}) -> void:
 	var r: Rect2 = Rect2(-0.6, 0.15, 1.2, 2.3)
-	var z := 0.335
+	# (3.5 cm in front of the door frame, kit_modules.gd DOOR_FRAME_Z)
+	var z := 0.235
 	var y1 := r.end.y - 0.02
 	m.paint(M.IRON, M.OWN, GATE_STEEL)
 	_gate_drawn(m, r.position.x + 0.02, -0.02, r.position.y + 0.01, y1, z, 0.1)

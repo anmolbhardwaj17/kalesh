@@ -196,7 +196,20 @@ func material(kit: String) -> ShaderMaterial:
 	s.set_shader_parameter("room_back", Rooms.back_rects())
 	s.set_shader_parameter("room_flags", Rooms.flags())
 	s.set_shader_parameter("kit_wall_close", int(Surf.WALLS.get(kit, -1)))
+	s.set_shader_parameter("kit_brick_tile", brick_tile(k))
 	return s
+
+
+## Real brick courses are 8.5 cm (a 7.5 cm brick and its joint): the metres one tile of a kit's procedural brick layer
+## spans so its courses come out at that size (P2-100: at the old 0.96 m a tile they were 2 to 4 cm). The layer has
+## round(512 / h) courses a tile (tools/kits/make_textures.mjs brick).
+static func brick_tile(k: Dictionary) -> float:
+	var b: Dictionary = k.get("tex", {}).get("brick", {})
+	var h := float(b.get("h", 0.0))
+	return COURSE_M * maxf(1.0, roundf(512.0 / h)) if h > 0.0 else 0.96
+
+
+const COURSE_M := 0.085
 
 
 ## The additive light of a door's bulkhead lamp (P2-095): one shared material, much dimmer than a lit sign's (a bare
