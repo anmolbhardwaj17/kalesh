@@ -1,0 +1,135 @@
+# Kalesh: the map design
+
+Task P2-185, 2026-11-15. The final map of the game, on paper, in stages for the owner to review. Design, not build.
+
+## One page
+
+- **The map.** Real Delhi and NCR, edited the way big city games edit a real city. 12 districts. The built pilot stays as it is. Everything else is pulled closer on its true bearing.
+- **The size.** {{WALK}} km2 dense and walkable in {{NWALK}} blocks. {{SETS}} km2 of mission sets. About 180 km of drive-through road. The rest is backdrop. Map box about 13.5 by 14 km.
+- **The drive.** End to end by car in {{E2E_NEW_CAR}} minutes. No auto mission leg over {{AUTO_MAX}} minutes. Bittu's morning stand is {{HOME_ITO_NEW_AUTO}} minutes from his door.
+- **The play.** All 67 missions placed and timed. Three lives with home turf, stands, beats and hideouts. Ten chase loops. The Metro as fast travel with {{METRO_NODES}} stations. 22 mission sets. About 30 things to do per km2 of walkable city.
+- **In 3D.** Real ground heights in the pilot, 35 built structures kept, the river and its floodplain, stepwells and drains, and a monsoon state.
+- **My three recommendations.** (1) Adopt the tighter layout. (2) Make the Red Fort crossing the golden street. (3) Build the grey test before any art outside the golden street.
+
+## Index, in review order
+
+| Stage | File | Pictures |
+|---|---|---|
+| 1. Overview | `STAGE1_OVERVIEW.md` | `map_overview.png`, `map_overview_metro.png`, `map_overview_3d.png`, `layout_before_after.png`, `refs/ref_pilot_relief.png` |
+| 2. Districts and blocks | `STAGE2_DISTRICTS.md` | `districts/district_01_PD.png` to `district_12_RG.png` |
+| 3. Play | `STAGE3_PLAY.md` | `missions_map.png`, `missions_map_centre.png` |
+| 4. Grey test spec | `STAGE4_GREY_TEST.md` | none |
+| Reference rule | `REFERENCE_RULE.md` | none |
+| Data | `block_sheet.json` (the block list with tile ids), `base/facts.json` (every number in these files) | |
+| Tools | `tools/` | The drawings and tables are made by scripts, so they can be redrawn after your notes |
+
+To redraw everything: `node tools/extract_base.mjs`, then `make_stage1.mjs`, `make_stage1b.mjs`, `make_stage2.mjs`, `make_stage3.mjs`, `build_docs.mjs` (all under `harness/design/map/tools/`).
+
+## The recommendation that changes a signed decision
+
+You said nothing is untouchable if it is not a good idea. One thing was not: keeping everything within 8 km of India Gate at true scale.
+
+- **Change:** real position inside the built pilot and within 3 km of India Gate. Half the extra distance from 3 to 8 km. The far factor of 0.35 stays, counted from there.
+- **Before and after:** end to end by car {{E2E_OLD_CAR}} to {{E2E_NEW_CAR}} minutes. Laxmi Nagar to Cyber City {{E2E2_OLD_CAR}} to {{E2E2_NEW_CAR}}. CP to the airport {{CP_T3_OLD_CAR}} to {{CP_T3_NEW_CAR}}. Bittu's home to ITO by auto {{HOME_ITO_OLD_AUTO}} to {{HOME_ITO_NEW_AUTO}}.
+- **Cost:** no rework. Nothing outside the pilot is built. Some real distances in the south get shorter. Every bearing and every real street in the pilot stays.
+- **Gain:** your drive time targets, about 9 km less road with no purpose, a smaller map box.
+- **Not recommended:** compressing the built pilot. It is the only way to drive an empty auto from Laxmi Nagar to CP in under 5 minutes, and it costs the real streets of CP and the old city and a rebuild of 21.8 km2. The grey test decides whether to reopen it.
+
+Picture: `layout_before_after.png`. Detail: `STAGE1_OVERVIEW.md` section 1 and `STAGE3_PLAY.md` section 1.
+
+## The golden street
+
+**I recommend the Red Fort crossing: 150 m of Netaji Subhash Marg at the mouth of Chandni Chowk (block PD-01).** Not the CP Inner Circle.
+
+| | Red Fort crossing (PD-01) | CP Inner Circle (CP-01) |
+|---|---|---|
+| Is it the first minute of the game? | Yes. M01 starts at this auto stand | No. The player reaches it at the end of M01 |
+| What recipe does it prove? | The old city market front: 3 to 4 storeys, wires, stacked boards, encroachment. {{OLDCITY_BLOCKS}} of the {{NWALK}} walkable blocks use it | The white colonnade. {{COLONIAL_BLOCKS}} blocks use it |
+| Does it prove "this is Delhi"? | Yes. A red sandstone wall, haze, an auto stand, three scripts on one board, a road shared by everything | Partly. It is Delhi's cleanest, most planned place. Passing here says little about mess, and mess is where generic comes from |
+| Does it test a hero landmark with a street? | Yes. The fort wall fills one side and is cheap per metre | The flag and the park |
+| Does it test traffic, people and sound? | Yes. It is a main road with a stand, a crossing and a market | Yes |
+| Does it test the walking street and the gali? | Yes. Both start at its edge | No |
+| How much is already done there? | Less | More: a layout study, the colonnade kit, many of your notes |
+| Risk | Harder: the old city kit is the hardest kit | Easier, so it can pass while the hard problem stays unsolved |
+
+The system audit's point was that the golden street must prove the recipe that is copied most. That is the old city front, and it is also the riskiest, so it should be proven first. CP is the second golden place, straight after, because M02 needs it and because it proves the opposite recipe: planned, white, clean.
+
+**The golden route, in order:** (1) the Red Fort crossing, (2) one gali in Kagazi Bazaar, (3) the Ajmeri Gate forecourt, (4) one quadrant of the Inner Circle with Rafiq's stand on Janpath. After the first three, M01 is playable start to finish at the bar. After the fourth, M02.
+
+## Build order by act
+
+The map grows with the story. No block is built to walkable quality before a mission, a chain or an activity claims it. "Act" is the first act that needs the block, from the mission table.
+
+{{BUILD_ORDER}}
+
+1. **Stage 0: the golden route.** PD-01, a lane of PD-07, ST-01, a quadrant of CP-01 with CP-05.
+2. **The grey test** for the whole map, in parallel. No art.
+3. **Act 1, Sawari.** The pilot's four districts and India Gate. Ten missions. A complete small game: about {{ACT1_KM2}} km2 walkable with a full city to drive through round it.
+4. **Act 2, Paisa.** The bridge and Laxmi Nagar. Kashmere Gate. The south arc as drive-through with AIIMS. Dhaula Kuan, NH-48, Cyber City. The Metro goes in here.
+5. **Act 3, Gaddari.** Nawab Market. Nizamuddin. Hauz Khas and Mehrauli. The airport. Sardar Patel Marg and Malcha Mahal.
+6. **Act 4, Jalaawatan.** The Bela basti and the floodplain. The Loha Pul. The rail yard. The den. The basti flood.
+7. **Act 5, Kalesh.** No new ground. Election night is a state of the blocks that exist. Five sets open: the party office and tunnel, the bungalow, the Golf Club, the tower roof, the Red Fort.
+
+**If a block costs more than hoped, cut in this order.** The south half of Pushta Road with the Nizamuddin bridge. The statue block. Rangrez Gali. The Sarojini block. Humayun's Tomb forecourt (facade only). Mall Mile (facade only). The Archaeological Park block. Nawab Market (facade only). The story survives every one.
+
+## How each map audit finding is answered
+
+| Finding | Answer in this design |
+|---|---|
+| **M1. Too big by three times** | Three tiers as data. {{WALK}} km2 walkable, about 180 km drive-through (the audit guessed 135; the pilot's main roads measure {{PILOT_MAIN_KM}} km before curation), the rest backdrop. `block_sheet.json` carries the tier of every block. The map box also shrinks from 15.8 by 16.1 to about 13.5 by 14 km |
+| **M2. No block has a purpose** | {{NBLOCKS}} blocks, each with a purpose, tier, building type, anchor, schedule, interiors and uses. Stage 2. A walkable block without them fails the bake |
+| **M3. The first lead drives an auto** | Stage 3 section 1. No auto mission leg over {{AUTO_MAX}} minutes. Travel rules. Trip skip. The Metro. Far missions start where they happen |
+| **M4. The centre is true scale with all its in-between** | The pilot stays true (it is built and it is the game's identity). Inside it the in-between is drive-through and backdrop. Outside it the in-between is cut by the tighter layout |
+| **M5. 50 km2 of map before any Act 2 mission** | Build order by act, above. Every block has its first act. P7, P8 and P11 fold into the act phases |
+| **M6. 20 km of corridor with no purpose** | About 9 km removed by the layout. The rest carries {{NBEATS}} named beats from what is really on those roads. Stage 3 section 11 lists every corridor with its longest gap |
+| **M7. Interiors are a hidden scope** | Stage 3 section 9: a shopfront kit, 12 hubs first and 5 later, 22 mission sets, each tied to a block |
+| **M8. The Metro is the skeleton** | Six lines, {{METRO_NODES}} fast travel stations from Act 2, viaducts and pillar numbers for wayfinding. Stage 1 section 4 |
+| **M9. A flat city under trees** | Compass landmarks by direction, ten designed sightlines, one anchor per walkable block. Checks in the grey test |
+| **M10. Things to do** | About 300 on {{WALK}} km2: about 30 per km2. Targets per tier. Stage 3 section 10 |
+| **M11. Too many places of one kind** | Each market has its own trade, prop and activity in its block row: spices at Meethi Baoli, wedding trim at Jhalar Bazaar, paper and brass at Kagazi Bazaar, books at Daryaganj on Sunday, phones at Patal Bazaar, backpackers at Musafir Bazaar, food at Bazaar Dastarkhwan. Sadar Bazar and Karol Bagh are gone |
+| **M12. Districts used once** | 12 districts, each with three or more uses. Single-use places are one block or one set: the High Court, the Golf Club, the zoo gate |
+| **M13. Day and night are not in the data** | A schedule type on every block, 15 types, four slots, plus election night and monsoon. Stage 2 |
+| **M14. Estimates, and one wrong pin** | Malcha Mahal is at 28.6096 N on Bistdari Road (longitude still to be checked against map data). Every number in these files comes from `base/facts.json`, made by a tool. Phase goals that name Vasant Kunj, Shahdara or Noida need a cleanup task: Noida is out in every form |
+
+## Names
+
+**The rule (owner, 2026-11-15).** Keep the real daily life of Delhi. Two kinds of place:
+
+1. **Famous landmarks stay real**, at their real places, with their real names. Monuments, memorials, places of worship, districts, main roads and avenues, bridges, the river, the big public buildings and hospitals. India Gate, Rashtrapati Bhavan, Kartavya Path, Akbar Road, Jama Masjid, Red Fort, Chandni Chowk (the main street), Connaught Place, Jantar Mantar, Qutub Minar, AIIMS, the Ring Road.
+2. **Everyday places are inspired by real ones, not copied.** Lanes, galis, katras, kuchas, markets, mohallas, hotel strips, clubs, malls and cinemas keep the reference and the feel, and take an invented Delhi name. Shops and businesses always have invented names (existing rule: parody names, no real brands).
+
+On every map, real names are in plain dark type and invented names are in *magenta italic*.
+
+**How an invented name is made.**
+
+- It uses the forms Delhi uses: Kucha, Katra, Gali ... Wali, ... Bazaar, ... Market, ... Mohalla, ... Nagar, ... Ghat, ... pur.
+- It says what the place is: Kagazi Bazaar sells paper, Jhalar Bazaar sells trim, Mehmaanpur is the town of guests.
+- It is not one letter off the real name, and it is not a joke at anyone's expense.
+- It names no real person, community, caste or religion. Places whose real name carries a modern politician's name take a plain one: the Metro station under CP is "Connaught Place", the airport is "Dilli International".
+- A Metro station takes the game name of the place it serves.
+- Before a name ships it is checked against the map data, so it is not by accident the real name of another Delhi street. I checked these from memory only.
+
+**The full list ({{NNAMES}} names).**
+
+{{NAMES_TABLE}}
+
+**Kept real on purpose, though they are everyday places:** GB Road (you named it, and its treatment is signed), Laxmi Nagar, Paharganj, Daryaganj, Mehrauli and Hauz Khas as district names (the signed story uses them), Janpath and Chandni Chowk as streets. See the open questions if you want any of these changed.
+
+## Open questions for you, each with a default
+
+If you say nothing, the default stands.
+
+| # | Question | Default | Other choice |
+|---|---|---|---|
+| 1 | Adopt the tighter layout (3 km true, then 0.5, then 0.35)? | **Yes** | Keep 8 km true: end to end is {{E2E_OLD_CAR}} minutes and about 9 km more corridor |
+| 2 | Bittu's day: morning stand at the ITO Metro gate, first fare paid toward CP, the Blue Line when on foot, trip skip? | **Yes** | Compress the built centre (reopen after the grey test). Or move his home to the west bank |
+| 3 | Golden street | **The Red Fort crossing (PD-01), then a gali, the Ajmeri Gate forecourt, then CP** | CP Inner Circle first |
+| 4 | Where the naming line sits: districts, monuments and main roads real; lanes, markets, mohallas, clubs, malls invented | **As listed** | More real (keep Khan Market, Palika Bazaar, Sarojini, Dilli Haat by name). Or more invented (rename Laxmi Nagar, Paharganj, Daryaganj too) |
+| 5 | Places named after modern politicians take plain names (Connaught Place station, Dilli International, Kotla Stadium) | **Yes** | Keep real names |
+| 6 | Metro: {{METRO_NODES}} stations, 20 with Act 2, and the short Pink Line stretch for Nizamuddin and the Sarojini block | **Yes** | 20 only, no Pink Line |
+| 7 | The Geeta Colony bridge: its flyover stub is already in the pilot | **Closed by works, with a barricade and a reason** | Open it in Act 4 as the basti's bridge |
+| 8 | Pushta Road's south half and the Nizamuddin bridge | **Build last, cut first** | Build with Act 2 for the full river loop |
+| 9 | The upper Ridge Road | **Cut. The statue block stands at the end of Panchkuian Road** | Keep it for the ghost fares (4.6 km of forest road) |
+| 10 | Story placements proposed here: Meera's mother in Babu Colony (M45), the gala in the Gymkhana ballroom (M22), the epilogue down the empty Chowk at dawn (M67), the M03 foot chase in the Kotla ruins, the M02 hide-out by the stepwell | **Yes to all** | Tell me which to change |
+| 11 | The monsoon state | **Flags in the block sheet now. Flooded underpasses with Act 2. The basti flood with Act 4** | Leave it out of the first release |
+| 12 | Build the grey test next, beside the golden street | **Yes** | Golden street only |
