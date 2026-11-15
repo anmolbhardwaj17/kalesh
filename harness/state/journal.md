@@ -810,3 +810,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 06:26 [P2-021] moved P2 -> P2, priority 1
 - 2026-11-15 06:26 [P2-016] edited: desc+
 - 2026-11-15 06:26 mentor message mmwh4j7e5 handled: You're right: buildings don't belong inside the India Gate lawns, and the canals aren't readable. The India Gate area pass (P2-021) is now top priority: remove them, real boundary, walks, benches, canals with stone edges, from the layout study plus new photos, and a gradual edge toward the Lutyens zone.
+- 2026-11-15 06:50 [P2-082] start (attempt 1): Doors, shutters, gates and close-range wall surfaces to the Watch Dogs 2 bar
