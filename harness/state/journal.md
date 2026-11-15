@@ -1166,3 +1166,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 23:30 mentor message mmwi54czx handled: Sent to the map designer: a full railway plan (lines, map edges, running trains, stations, one or two phataks) and the Metro split (skyline everywhere, gates as fast travel, 2 or 3 full stations).
 - 2026-11-16 00:03 [P2-186] added: Detailed road map of the whole frame: real main roads, curated and blended, invented streets where play needs them
 - 2026-11-16 00:06 [P2-186] edited: accept+
+- 2026-11-16 00:21 [P2-185] done: Whole-map design final and approved by the owner with every default (16 decisions): 12 districts, 82 blocks with purposes, all 67 missions placed, one smooth ground for the whole frame, heights, water, underground, railways, Metro split, gaps and map edge, naming rule, whole-game deferred list. Design only; page and drafts kept.
+- 2026-11-16 00:21 [P2-186] start (attempt 1): Detailed road map of the whole frame: real main roads, curated and blended, invented streets where play needs them
