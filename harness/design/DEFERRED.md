@@ -94,7 +94,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 | Owner art in the queue | Waiting | 8 intents need prompts. 58 delivered images are not reviewed. 66 are not yet confirmed in the game | Status, 16 Nov | The art-director and art-reviewer passes | harness/requests |
 | Target frames from Watch Dogs 2 and GTA V | Waiting on the owner | He is taking the screenshots | Owner, 15 Nov | His uploads, taken to the revised shot list | P2-143 |
 | All sound, music and voice | Waiting | No audio is in the game yet. Placeholders by rule | Rule 2. Names stay changeable until voice work starts | Requests through the dashboard, from the slice on | P3-004 and the audio requests |
-| Key art and the wordmark | Waiting | The bright retro poster was rejected | Owner, 15 Nov | A new direction: premium crime series key art | none |
+| Key art and the wordmark | Done | The dark crime-series poster, the wide banner, the cut-out pieces and the wordmark are uploaded (15 Nov) | Owner, 15 Nov | Used in reels by the reel tasks | P2-167 to P2-182 |
 | Quality presets from the M2 up to a gaming PC | Not started | After the look is proven | Plan | The golden street | P2-070 |
 | Moving trains and Metro trains | Not started | Planned for P3 | Plan. Now specified in Stage 1 sections 4 and 5 | P3 | P3-006 |
 | Traffic, people, police, combat, missions | Not started | P3 and P4 have not begun. Only the free drive plays | Plan | The map sign-off, then P3 and P4 | P3-001 to P3-013, P4-001 to P4-006 |
