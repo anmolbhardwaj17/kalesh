@@ -41,7 +41,12 @@ export function scanReports(checkout, n = PER_LANE) {
   let ents;
   try { ents = fs.readdirSync(base, { withFileTypes: true }); } catch { return []; }
   for (const e of ents) {
-    if (e.isDirectory() && !SKIP_DIRS.has(e.name)) listImages(path.join(base, e.name), e.name, out);
+    if (!e.isDirectory() || SKIP_DIRS.has(e.name)) continue;
+    listImages(path.join(base, e.name), e.name, out);
+    // one level deeper too (reels/<date>/, reality/<id>/ and the like), so work that writes into dated subfolders shows live
+    let subs = [];
+    try { subs = fs.readdirSync(path.join(base, e.name), { withFileTypes: true }); } catch { /* gone */ }
+    for (const s of subs) if (s.isDirectory() && !SKIP_DIRS.has(s.name)) listImages(path.join(base, e.name, s.name), `${e.name}/${s.name}`, out);
   }
   for (const x of EXTRA_DIRS) listImages(path.join(base, x), x, out);
   return out.sort((a, b) => b.t - a.t).slice(0, n);
