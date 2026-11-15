@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T12:21:12.263Z",
+  "updated": "2026-11-15T12:24:44.764Z",
   "phases": [
     {
       "id": "P0",
@@ -5274,9 +5274,10 @@
       "id": "P2-069",
       "phase": "P2",
       "title": "Reality match tooling: object catalog, reference vs game sheets, scores, dashboard",
-      "desc": "harness/design/REALITY_MATCH.md (Anmol 2026-11-14). Build: (1) a catalog tool that lists every visible object class from the code and data (kit module ids and pieces, infra variants and fittings, street props, landmark parts, vehicles, characters) into harness/data/reality_catalog.json, with the area or kind each belongs to; (2) a render step (off-screen, through the harness) that shoots each object alone (front, three quarter, close) and in context at player height, day and night; (3) a sheet maker that puts 2 to 4 dated reference photos beside the renders with the 8 score lines and writes harness/reports/reality/<id>.jpg; (4) harness/data/reality_scores.json and a CLI to record scores (node harness/bin/reality.mjs score <id> --shape 7 ... --note), list worst first, and show coverage; (5) a dashboard tab 'Reality match' with pass, fail and not-yet-scored and the sheets; (6) a first sweep: score the 30 most visible objects in the pilot (the critic does it with the sheets), and add one fix task per failing group.",
+      "desc": "harness/design/REALITY_MATCH.md (Anmol 2026-11-14). Build: (1) a catalog tool that lists every visible object class from the code and data (kit module ids and pieces, infra variants and fittings, street props, landmark parts, vehicles, characters) into harness/data/reality_catalog.json, with the area or kind each belongs to; (2) a render step (off-screen, through the harness) that shoots each object alone (front, three quarter, close) and in context at player height, day and night; (3) a sheet maker that puts 2 to 4 dated reference photos beside the renders with the 8 score lines and writes harness/reports/reality/<id>.jpg; (4) harness/data/reality_scores.json and a CLI to record scores (node harness/bin/reality.mjs score <id> --shape 7 ... --note), list worst first, and show coverage; (5) a dashboard tab 'Reality match' with pass, fail and not-yet-scored and the sheets; (6) a first sweep: score the 30 most visible objects in the pilot (the critic does it with the sheets), and add one fix task per failing group. Owner 2026-11-15: a complete prop list on the dashboard. A Props page listing every object kind in the game once (one shared definition reused everywhere it appears: bins, railings, booths, kiosks, barricades, lamps, signs, fire extinguishers, buckets, crates, chairs, cylinders, coolers, vehicles, trees, shop fronts and all small clutter), each with: a dated real photo, auto game shots at 2, 15 and 60 m, the critic score, where it is used (count and areas), its status (ok, redo, in progress) and a short note box. The owner can mark any prop 'redo' with a note from the dashboard; that becomes a task. A prop lane builder then works through the redo list by lowest score; because every prop is one shared definition, a fix updates every place it is used. Duplicated near-identical prop code is merged into one definition.",
       "accept": [
-        "npm test green"
+        "npm test green",
+        "Dashboard Props page lists every object kind with real photo, game shots, score, usage and status; the owner can mark redo with a note and it becomes a task"
       ],
       "deps": [],
       "agent": "builder",
