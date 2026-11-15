@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T17:39:30.858Z",
+  "updated": "2026-11-15T18:33:29.511Z",
   "phases": [
     {
       "id": "P0",
@@ -8441,6 +8441,29 @@
       "created": "2026-11-15T16:44:47.951Z",
       "model": "fable",
       "started": "2026-11-15T16:44:54.979Z"
+    },
+    {
+      "id": "P2-186",
+      "phase": "P2",
+      "title": "Detailed road map of the whole frame: real main roads, curated and blended, invented streets where play needs them",
+      "desc": "Owner 2026-11-16: before building, a detailed map with all roads, not the rough sketch. Real data is the reference, not the rule: keep the real main roads, flyovers, underpasses, tunnels, bridges, rail and Metro, landmark streets and the famous lanes; drop most minor streets; invent connecting roads, side lanes and galis where the compression or play needs them, in real Delhi patterns (gali widths, dead ends, chowks, service lanes, U-turn gaps), each invention labelled as invented. Blend the compressed ring (3 to 8 km) and the far joins so junctions, curves and spacing look natural and smooth, never squeezed. Built on the one smooth ground. Output: a full detailed road map (zoomable image plus per-district sheets) with road classes, heights, open, drive-through or closed-at-edge per road, and the road rules written down (what is kept, dropped, invented, and how blends are made) so the bake and every later task follow them. Runs after the final round of P2-185; the grey test (STAGE4) is built on this road map.",
+      "accept": [
+        "Detailed road map images for the whole frame and every district, with flyovers, tunnels, underpasses, side lanes, rail, Metro and water",
+        "Road rules written: kept, dropped, invented (labelled) and blend rules for the compressed ring and far joins",
+        "Every mission route and chase loop drivable on it; drive times recomputed on these roads",
+        "Owner reviews it before the grey test is built"
+      ],
+      "deps": [
+        "P2-185"
+      ],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T18:33:29.510Z",
+      "model": "fable"
     }
   ]
 }
