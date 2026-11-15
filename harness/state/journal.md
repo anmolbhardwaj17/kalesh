@@ -807,3 +807,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 05:59 [P2-038] start (attempt 2): Plot edges and lived-in ground: boundary walls, gates, parking, auto stands, construction sites and roadworks
 - 2026-11-15 06:13 [P2-093] added: Billboards and advertising: hoardings, wall ads, banners with parody films, the story's parties and invented brands
 - 2026-11-15 06:13 mentor message mmwh420aa handled: Yes: P2-093 adds hoardings, wall ads, banners and Metro and bus shelter ads with parody films, the story's invented parties (Sethi's Dilli 2040 and rivals), invented brands and coaching ads, lit at night and changing with the story acts. Image cards for you come in batches.
+- 2026-11-15 06:26 [P2-021] moved P2 -> P2, priority 1
+- 2026-11-15 06:26 [P2-016] edited: desc+
+- 2026-11-15 06:26 mentor message mmwh4j7e5 handled: You're right: buildings don't belong inside the India Gate lawns, and the canals aren't readable. The India Gate area pass (P2-021) is now top priority: remove them, real boundary, walks, benches, canals with stone edges, from the layout study plus new photos, and a gradual edge toward the Lutyens zone.
