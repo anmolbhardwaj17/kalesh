@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T04:14:24.259Z",
+  "updated": "2026-11-15T04:38:13.100Z",
   "phases": [
     {
       "id": "P0",
@@ -5353,11 +5353,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-14T18:22:13.870Z",
-      "model": "sonnet"
+      "model": "sonnet",
+      "started": "2026-11-15T04:15:51.624Z",
+      "done": "2026-11-15T04:38:13.082Z",
+      "summary": "force_draw(false, delta) already on main from P2-048; new guard test forcedraw.test.mjs. LED sign shots 0.2 s apart differ (about 6,500 px) and are identical with step 0 (control). relight_live_street ok: tick max 2.1 to 2.3 ms (limit 4), p95 7.75 ms (limit 12); earlier fails not reproduced, worst-frame check is load sensitive. Self-check: npm test, typecheck, quick 12/12 ok.",
+      "commit": "28efcb3"
     },
     {
       "id": "P2-074",
