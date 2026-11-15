@@ -10,7 +10,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { mapDir, dataRoot } from './svg.mjs';
 import { roadsDir, gameToReal, PILOT, inside } from './roads_warp.mjs';
-import { LANDMARKS, METRO, RAIL_STATIONS, PHATAKS, STRUCTS_OUT, CLOSURES } from './design_geo.mjs';
+import { LANDMARKS, METRO, RAIL_STATIONS, PHATAKS, STRUCTS_OUT } from './design_geo.mjs';
+import { EXITS, ARMS } from './roads_edge_data.mjs';
 import { BLOCKS, NAMES } from './design_play.mjs';
 
 const net = JSON.parse(fs.readFileSync(path.join(roadsDir, 'main_network.json'), 'utf8'));
@@ -40,7 +41,8 @@ for (const m of METRO) for (const [n, x, y, gate, realName] of m.st) add('metro'
 for (const [n, x, y, enter] of RAIL_STATIONS) add('rail station', n, n, 'real', [x, y], enter ? 250 : 500, !!enter, { note: enter ? '' : 'a halt seen from the road' });
 for (const [n, x, y] of PHATAKS) add('level crossing', n, n, 'insp', [x, y], 200, true);
 for (const [n, x, y, k] of STRUCTS_OUT) add('structure', n, n, 'real', [x, y], 400, !/Metro|Express|subway/.test(n), { what: k });
-for (const [n, x, y, how] of CLOSURES) add('closure', n, n, 'real', [x, y], 600, true, { how });
+for (const e of EXITS) add('exit', e.id, `${e.id} ${e.name}`, 'real', e.at, 300, true, { how: e.road });
+for (const [n, x, y, how] of ARMS) add('closed arm', n, n, 'real', [x, y], 600, true, { how });
 
 for (const p of places) {
   if (!p.game) continue;

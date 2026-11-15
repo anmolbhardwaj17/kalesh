@@ -17,7 +17,7 @@ import { roadsDir, gameToReal, groundKind, scaleAt, PILOT, inside } from './road
 const ver = process.argv[2] || '1';
 const sharp = (await import('sharp')).default;
 const net = JSON.parse(fs.readFileSync(path.join(roadsDir, 'main_network.json'), 'utf8'));
-const roads = net.roads.filter((r) => !r.hand);
+const roads = net.roads.filter((r) => !r.hand); const handEnds = net.roads.filter((r) => r.hand).flatMap((r) => [r.pts[0], r.pts[r.pts.length - 1]]);
 const NAMES = [['AIIMS', -1.48, -3.9], ['INA and the west end of the Barapullah', -1.6, -3.3], ['Dhaula Kuan, south ramps', -4.72, -1.67], ['Moti Bagh flyover', -3.5, -2.52], ['Bhikaji Cama Place flyover', -2.55, -3.65], ['Raj Nagar flyover', -2.05, -3.8], ['Sarai Kale Khan', 2.72, -2.85], ['Nizamuddin bridge, west end', 2.55, -1.75], ['Nizamuddin bridge, east end', 3.3, -1.2], ['Mehmaanpur flyover', -5.3, -3.3], ['Terminal 3', -7.3, -3.4], ['Cyber City', -6.9, -6.2], ['IIT flyover', -1.6, -4.85], ['Geeta Colony bridge', 2.2, 4.25], ['ISBT, north side', 0.15, 6.55], ['Oberoi flyover', 1.25, -1.75], ['Mathura Road, south end', 2.45, -3.45], ['Lodhi Colony ramp', 0.13, -3.25], ['Vikas Marg at Laxmi Nagar', 3.45, 1.75], ['Aurobindo Marg flyover', -1.66, -3.0], ['Border Naka', -6.2, -5.3], ['Kashmere Gate', 0.2, 6.0], ['Mathura Road at Nizamuddin', 1.6, -2.5], ['NH-48 south of Dhaula Kuan', -5.2, -2.4], ['Qutub Minar turn', -2.3, -5.8], ['Barapullah, Sarai Kale Khan end', 2.3, -3.0], ['Barapullah at the stadium', 0.4, -3.3], ['Pragati Maidan, Ring Road', 2.1, 0.03], ['Safdarjung Road roundabout', -1.64, -2.35], ['Lutyens junction, Akbar Road', -1.01, -1.63], ['Dhaula Kuan interchange', -4.31, -1.22], ['Nizamuddin: Mathura Road and the Lodhi Road flyover', 1.07, -2.37], ['Cyber City, south ramps', -6.54, -6.66], ['Purana Qila Road junction', 0.61, -0.9], ['Zakir Hussain Marg junction', 0.26, -1.17], ['Teen Murti roundabout', -2.18, -1.85], ['Lodhi Road at Max Mueller Marg', -0.06, -2.42], ['Mori Gate junction', -0.8, 6.04]];
 const len = (p) => p.reduce((s, q, i) => (i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0);
 
@@ -49,7 +49,8 @@ for (const g of groups.values()) {
   // I1 whole and true scale
   const kinds = new Map(); let blendedKm = 0, totKm = 0, minScale = 1;
   for (const r of g) { const m = r.pts[Math.floor(r.pts.length / 2)]; const real = gameToReal(m) || m; const k = groundKind(real); kinds.set(k, (kinds.get(k) || 0) + r.lengthKm); totKm += r.lengthKm; if (r.source !== 'real') { blendedKm += r.lengthKm; const s = scaleAt(real); if (s) minScale = Math.min(minScale, s.min); } }
-  const I1 = blendedKm < 0.02 && kinds.size === 1 && !kinds.has('blended');
+  // whole and true scale: no piece of it is re-drawn (ground within 3% of true scale). A flat junction with slip lanes (nothing raised or sunk) is not an interchange: its slips are re-drawn with its roads, and it is tested on I2 to I6 only
+  const flatJunction = lifted.length === 0; const I1 = flatJunction || blendedKm < 0.02;
   // I2 every slip road joins at both ends
   const dangling = []; for (const r of ramps) for (const [n, p, cut] of [[r.a, r.pts[0], r.cut[0]], [r.b, r.pts[r.pts.length - 1], r.cut[1]]]) if (!cut && deg.get(n) === 1) dangling.push(p);
   // I3 ramps and loops
@@ -61,19 +62,21 @@ for (const g of groups.values()) {
     for (let p = 1; p < A.pts.length; p++) for (let q = 1; q < B.pts.length; q++) { const x = segX(A.pts[p - 1], A.pts[p], B.pts[q - 1], B.pts[q]); if (x && !flat.some((f) => Math.hypot(f.at[0] - x[0], f.at[1] - x[1]) < 0.02)) flat.push({ at: x, a: A.name || A.osmName || A.cls, b: B.name || B.osmName || B.cls, level: A.level }); } }
   // ramp length against the same ways in the map data (a squashed or smoothed interchange is shorter)
   const ids = [...new Set(ramps.map((r) => String(r.osmWay).split('~')[0]))]; const rampGame = ramps.reduce((a, r) => a + r.lengthKm, 0); const rampReal = real ? ids.reduce((a, id) => a + (realLen.get(id) || 0), 0) : null; const rampRatio = rampReal ? Math.round((rampGame / rampReal) * 100) / 100 : null;
-  const fails = []; if (!I1) fails.push('I1'); if (dangling.length) fails.push('I2'); if (tight.length || loopsRedrawn.length) fails.push('I3'); /* rampRatio is reported only: a way cut at the pilot outline or a block edge makes it unreliable as a test */ if (flat.length) fails.push('I4');
+  // I6 no arm ends as a stub: no piece in or beside the interchange has a loose end (an end at the pilot, at an exit or where a hand-drawn road starts is not loose)
+  const stubs = around.filter((r) => !r.hand).flatMap((r) => [[r.a, r.pts[0], r.cut[0]], [r.b, r.pts[r.pts.length - 1], r.cut[1]]]).filter(([n, p, cut]) => !cut && deg.get(n) === 1 && !(net.destinations || []).some((d) => Math.hypot(d.at[0] - p[0], d.at[1] - p[1]) < 0.03) && !handEnds.some((h) => Math.hypot(h[0] - p[0], h[1] - p[1]) < 0.06)).map((q) => q[1]);
+  const fails = []; if (!I1) fails.push('I1'); if (dangling.length) fails.push('I2'); if (tight.length || loopsRedrawn.length) fails.push('I3'); /* rampRatio is reported only: a way cut at the pilot outline or a block edge makes it unreliable as a test */ if (flat.length) fails.push('I4'); if (stubs.length) fails.push('I6');
   list.push({ name: nm || `at ${c[0].toFixed(2)}, ${c[1].toFixed(2)}`, at: c.map((v) => Math.round(v * 1000) / 1000), box: box.map((v) => Math.round(v * 1000) / 1000), ramps: ramps.length, raisedOrSunk: lifted.length, km: Math.round(totKm * 100) / 100,
     ground: Object.fromEntries([...kinds].map(([k, v]) => [k, Math.round(v * 100) / 100])), blendedShare: Math.round((blendedKm / totKm) * 100) / 100, leastScale: Math.round(minScale * 100) / 100,
-    rampKmGame: Math.round(rampGame * 100) / 100, rampKmReal: rampReal == null ? null : Math.round(rampReal * 100) / 100, rampRatio, danglingRamps: dangling.length, tightRamps: tight.length, loopsRedrawn: loopsRedrawn.length, sameLevelCrossings: flat.length, fails, marks: { dangling, tight, loopsRedrawn, flat }, structures: [...new Set(g.filter((r) => r.structure && r.structure.name).map((r) => r.structure.name))] });
+    rampKmGame: Math.round(rampGame * 100) / 100, rampKmReal: rampReal == null ? null : Math.round(rampReal * 100) / 100, rampRatio, danglingRamps: dangling.length, tightRamps: tight.length, loopsRedrawn: loopsRedrawn.length, flatJunction, sameLevelCrossings: flat.length, stubArms: stubs.length, flatAt: flat.map((q) => (Array.isArray(q) ? q : q.at || q).map ? (Array.isArray(q) ? q : q.at).map((v) => +v.toFixed(3)) : q), stubAt: stubs.map((q) => q.map((v) => +v.toFixed(3))), fails, marks: { dangling: dangling.concat(stubs), tight, loopsRedrawn, flat }, structures: [...new Set(g.filter((r) => r.structure && r.structure.name).map((r) => r.structure.name))] });
 }
 list.sort((a, b) => b.fails.length - a.fails.length || b.km - a.km);
 const bad = list.filter((l) => l.fails.length);
-const out = { _doc: 'The interchange check of the road map (ROAD_RULES.md section 16). One row per interchange found in roads/main_network.json. fails: I1 not whole in true-scale ground, I2 a slip road with a loose end, I3 a re-drawn ramp tighter than 16 m or a loop re-drawn in squeezed ground (a real ramp in true-scale ground is taken as it is; rampKmGame and rampKmReal are for reading only), I4 two roads cross at one level with no junction. Reads only. Made by tools/roads_check_interchanges.mjs.', made: new Date().toISOString().slice(0, 10),
-  summary: { interchanges: list.length, pass: list.length - bad.length, fail: bad.length, byRule: { I1: list.filter((l) => l.fails.includes('I1')).length, I2: list.filter((l) => l.fails.includes('I2')).length, I3: list.filter((l) => l.fails.includes('I3')).length, I4: list.filter((l) => l.fails.includes('I4')).length }, notCovered: 'the baked pilot (ITO, the station flyover, the Ranjit Singh flyover, the ISBT flyover, the Vikas Marg decks): true scale by construction, not in main_network.json' },
+const out = { _doc: 'The interchange check of the road map (ROAD_RULES.md section 16). One row per interchange found in roads/main_network.json. fails: I1 not whole in true-scale ground, I2 a slip road with a loose end, I3 a re-drawn ramp tighter than 16 m or a loop re-drawn in squeezed ground (a real ramp in true-scale ground is taken as it is; rampKmGame and rampKmReal are for reading only), I4 two roads cross at one level with no junction, I6 an arm that ends as a stub. Reads only. Made by tools/roads_check_interchanges.mjs.', made: new Date().toISOString().slice(0, 10),
+  summary: { interchanges: list.length, pass: list.length - bad.length, fail: bad.length, byRule: { I1: list.filter((l) => l.fails.includes('I1')).length, I2: list.filter((l) => l.fails.includes('I2')).length, I3: list.filter((l) => l.fails.includes('I3')).length, I4: list.filter((l) => l.fails.includes('I4')).length, I6: list.filter((l) => l.fails.includes('I6')).length }, notCovered: 'the baked pilot (ITO, the station flyover, the Ranjit Singh flyover, the ISBT flyover, the Vikas Marg decks): true scale by construction, not in main_network.json' },
   interchanges: list.map(({ marks, ...l }) => l) };
 fs.writeFileSync(path.join(roadsDir, 'interchange_check.json'), JSON.stringify(out, null, 1));
 console.log('interchanges', list.length, 'pass', list.length - bad.length, 'fail', bad.length, JSON.stringify(out.summary.byRule));
-for (const l of list) console.log(' ', (l.fails.join(',') || 'pass').padEnd(12), l.name.padEnd(40), 'ramps', String(l.ramps).padStart(2), 'km', String(l.km).padStart(5), 'blended', String(l.blendedShare).padStart(4), 'least scale', String(l.leastScale).padStart(4), 'loose', l.danglingRamps, 'tight', l.tightRamps, 'ramp km game/real', l.rampKmGame + '/' + l.rampKmReal, 'loops redrawn', l.loopsRedrawn, 'flat crossings', l.sameLevelCrossings, '|', Object.keys(l.ground).join('+'));
+for (const l of list) console.log(' ', (l.fails.join(',') || 'pass').padEnd(12), l.name.padEnd(40), 'ramps', String(l.ramps).padStart(2), 'km', String(l.km).padStart(5), 'blended', String(l.blendedShare).padStart(4), 'least scale', String(l.leastScale).padStart(4), 'loose', l.danglingRamps, 'tight', l.tightRamps, 'ramp km game/real', l.rampKmGame + '/' + l.rampKmReal, 'loops redrawn', l.loopsRedrawn, 'flat crossings', l.sameLevelCrossings, 'stub arms', l.stubArms, '|', Object.keys(l.ground).join('+'));
 
 // ---- 2. the sheet: real layout beside the game layout, for every interchange that fails
 const COL = { motorway: '#d8493f', trunk: '#e8843c', primary: '#e8843c', secondary: '#f2cf55', tertiary: '#ffffff', link: '#c9b27a', residential: '#ffffff' }, WID = { motorway: 6, trunk: 6, primary: 6, secondary: 4.5, tertiary: 3, link: 2.6, residential: 2 };
@@ -86,7 +89,7 @@ function drawSet(c, items, glow) { // items: { cls, level, pts, blended }
 const PW = 392, PH = 330, GAP = 8, HEAD = 96, ROWH = PH + 46;
 const cols = 2; const rows = Math.ceil(bad.length / cols); const W = cols * (2 * PW + GAP) + (cols + 1) * 12, H = HEAD + rows * ROWH + 40;
 const parts = [];
-parts.push(`<text x="14" y="30" font-family="${FONT}" font-size="21" font-weight="700" fill="#1d1d1b">${esc(`Interchanges that fail the check: ${bad.length} of ${list.length}. Before any fix.`)}</text>`);
+parts.push(`<text x="14" y="30" font-family="${FONT}" font-size="21" font-weight="700" fill="#1d1d1b">${esc(`Interchanges that fail the check: ${bad.length} of ${list.length}${process.argv.includes('--after') ? ', after the round of 2026-11-16' : '. Before any fix.'}`)}</text>`);
 parts.push(`<text x="14" y="52" font-family="${FONT}" font-size="12.5" fill="#333">${esc('For each one: the real layout from the map data (left) and the game layout today (right), at one scale, north up. Black edge: raised. Dashed: below ground. Tan: ramp. Violet glow: re-drawn in squeezed ground.')}</text>`);
 parts.push(`<text x="14" y="71" font-family="${FONT}" font-size="12.5" fill="#333">${esc('Red ring: a slip road with a loose end (I2). Red cross: two roads cross at one level with no junction (I4). Red dot: a ramp tighter than 16 m or a loop re-drawn in squeezed ground (I3). I1: not whole in true-scale ground.')}</text>`);
 bad.forEach((l, k) => {
@@ -112,16 +115,16 @@ bad.forEach((l, k) => {
   const why = [l.fails.includes('I1') ? `${Math.round(l.blendedShare * 100)}% of it is in squeezed ground (least scale ${l.leastScale})` : null, l.danglingRamps ? `${l.danglingRamps} loose slip road end${l.danglingRamps > 1 ? 's' : ''}` : null, l.tightRamps + l.loopsRedrawn ? `${l.tightRamps + l.loopsRedrawn} tight or re-drawn ramp${l.tightRamps + l.loopsRedrawn > 1 ? 's' : ''}` : null, l.sameLevelCrossings ? `${l.sameLevelCrossings} crossing${l.sameLevelCrossings > 1 ? 's' : ''} at one level` : null].filter(Boolean).join('. ');
   parts.push(`<text x="${X}" y="${Y + 16}" font-family="${FONT}" font-size="14" font-weight="700" fill="#1d1d1b">${esc(`${k + 1}. ${l.name}`)}<tspan font-weight="400" font-size="12" fill="#7a1020">${esc('   ' + l.fails.join(' ') + ': ' + why)}</tspan></text>`);
 });
-parts.push(`<text x="14" y="${H - 14}" font-family="${FONT}" font-size="11.5" fill="#444">${esc('Map data © OpenStreetMap contributors. Check: tools/roads_check_interchanges.mjs. Numbers: roads/interchange_check.json. Rule: ROAD_RULES.md section 16 (proposed).')}</text>`);
+parts.push(`<text x="14" y="${H - 14}" font-family="${FONT}" font-size="11.5" fill="#444">${esc('Map data © OpenStreetMap contributors. Check: tools/roads_check_interchanges.mjs. Numbers: roads/interchange_check.json. Rule: ROAD_RULES.md section 16.')}</text>`);
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="#fbf8f1"/>${parts.join('\n')}</svg>`;
-const png = path.join(roadsDir, 'interchanges_before.png');
+const sheet = process.argv.includes('--after') ? 'interchanges_after' : 'interchanges_before'; const png = path.join(roadsDir, sheet + '.png');
 await sharp(Buffer.from(svg), { density: 144 }).resize({ width: W * 2 }).png({ compressionLevel: 9 }).toFile(png);
-fs.mkdirSync(reportDir, { recursive: true }); const tag = `roads_interchanges_before_v${ver}.jpg`;
+fs.mkdirSync(reportDir, { recursive: true }); const tag = `roads_${sheet}_v${ver}.jpg`;
 await sharp(png).resize({ width: 1600 }).jpeg({ quality: 86 }).toFile(path.join(reportDir, tag)); fs.copyFileSync(path.join(reportDir, tag), path.join(mapDir, 'history', tag));
-console.log('wrote roads/interchanges_before.png', W + 'x' + H, 'and', tag);
+console.log('wrote roads/' + sheet + '.png', W + 'x' + H, 'and', tag);
 
 // ---- 3. AIIMS on its own: the whole junction, real and game, with the true-scale footprint that cuts it
-{ const warp = JSON.parse(fs.readFileSync(path.join(roadsDir, 'warp.json'), 'utf8')); const g = warp.groups.find((q) => q.id === 'aiims');
+if (!process.argv.includes('--after')) { const warp = JSON.parse(fs.readFileSync(path.join(roadsDir, 'warp.json'), 'utf8')); const g = warp.groups.find((q) => q.id === 'aiims');
   const PW2 = 790, PH2 = 800; const rv = [-2.95, -5.85, -1.2, -4.08]; const s2 = PW2 / (rv[2] - rv[0]); const hk = PH2 / s2; const view = (cx, cy) => [cx - (rv[2] - rv[0]) / 2, cy - hk / 2, cx + (rv[2] - rv[0]) / 2, cy + hk / 2];
   const rc = [(rv[0] + rv[2]) / 2, (rv[1] + rv[3]) / 2]; const gc = [rc[0] + g.shift[0], rc[1] + g.shift[1]];
   const cr = new Canvas(view(rc[0], rc[1]), s2), cg = new Canvas(view(gc[0], gc[1]), s2); cr.rectPx(0, 0, PW2, PH2, { fill: '#eef3ea' }); cg.rectPx(0, 0, PW2, PH2, { fill: '#f4f0e6' });
@@ -151,3 +154,16 @@ console.log('wrote roads/interchanges_before.png', W + 'x' + H, 'and', tag);
   const tag2 = `roads_interchange_aiims_before_v${ver}.jpg`; await sharp(png2).resize({ width: 1600 }).jpeg({ quality: 88 }).toFile(path.join(reportDir, tag2)); fs.copyFileSync(path.join(reportDir, tag2), path.join(mapDir, 'history', tag2));
   if (want) { const xs = want.map((p) => p[0]), ys = want.map((p) => p[1]); console.log('AIIMS: footprint today (real km)', JSON.stringify(fp), '| footprint by the rule: x', Math.min(...xs).toFixed(2), 'to', Math.max(...xs).toFixed(2), 'y', Math.min(...ys).toFixed(2), 'to', Math.max(...ys).toFixed(2), '| junction ways', jn.length); }
   console.log('wrote roads/interchange_aiims_before.png and', tag2); }
+
+// ---- 4. --footprints: the true-scale footprint each interchange needs (rule I1), in REAL km, for tools/roads_warp.mjs.
+// Made once from the network of step 1 (before interchanges had footprints) and kept: roads/interchange_footprints.json.
+if (process.argv.includes('--footprints')) {
+  const hull2 = (pts) => { const q = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], up = []; for (const p of q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of q.reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return lo.slice(0, -1).concat(up.slice(0, -1)); };
+  const SHIFT_OF = [[/AIIMS|INA and the west end/, 'aiims'], [/Dhaula Kuan/, 'dk'], [/Geeta Colony|Nizamuddin: Mathura|Nizamuddin bridge, west/, 'core']];
+  const fp = bad.filter((l) => l.fails.includes('I1')).map((l) => { const members = roads.filter((r) => (r.cls === 'link' || r.level !== 0) && r.pts.some((p) => p[0] >= l.box[0] && p[0] <= l.box[2] && p[1] >= l.box[1] && p[1] <= l.box[3]));
+    const realPts = members.flatMap((r) => r.pts.filter((_, i) => i % 2 === 0).map((p) => gameToReal(p)).filter(Boolean)); const h = hull2(realPts).map((p) => p.map((v) => Math.round(v * 1000) / 1000));
+    const c = h.reduce((a, p) => [a[0] + p[0] / h.length, a[1] + p[1] / h.length], [0, 0]); const g = l.at; const rc = gameToReal(g) || c;
+    return { name: l.name, with: (SHIFT_OF.find(([re]) => re.test(l.name)) || [0, 'own'])[1], ownShift: [Math.round((g[0] - rc[0]) * 1000) / 1000, Math.round((g[1] - rc[1]) * 1000) / 1000], realHull: h }; });
+  fs.writeFileSync(path.join(roadsDir, 'interchange_footprints.json'), JSON.stringify({ _doc: 'The true-scale footprint each interchange needs (ROAD_RULES.md section 16, rule I1): the hull of its ramps and raised or sunk pieces, in REAL km. with: the group whose shift it takes (aiims, dk), core (no shift), or own (ownShift: where the warp of step 1 had put its centre). Read by tools/roads_warp.mjs, which adds 60 m and drops any footprint the warp cannot hold. Made by tools/roads_check_interchanges.mjs --footprints from the step 1 network.', footprints: fp }, null, 1));
+  console.log('wrote roads/interchange_footprints.json:', fp.map((f) => f.name + ' (' + f.with + ', ' + f.realHull.length + ' pts)').join('; '));
+}

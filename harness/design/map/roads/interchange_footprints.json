@@ -1,0 +1,475 @@
+{
+ "_doc": "The true-scale footprint each interchange needs (ROAD_RULES.md section 16, rule I1): the hull of its ramps and raised or sunk pieces, in REAL km. with: the group whose shift it takes (aiims, dk), core (no shift), or own (ownShift: where the warp of step 1 had put its centre). Read by tools/roads_warp.mjs, which adds 60 m and drops any footprint the warp cannot hold. Made by tools/roads_check_interchanges.mjs --footprints from the step 1 network. Edited by hand on 2026-11-16: see byHand.",
+ "footprints": [
+  {
+   "name": "AIIMS and INA",
+   "with": "aiims",
+   "ownShift": [
+    0,
+    0
+   ],
+   "byHand": "the hull of every ramp and flyover of the junction in the map data plus 60 m (the green line of interchange_aiims_before.png), cut at y -5.3 in the south to stay clear of the Hauz Khas block. The two automatic entries (AIIMS, INA and the west end of the Barapullah) reached along the Barapullah into the core and are replaced by this one",
+   "realHull": [
+    [
+     -2.29,
+     -5.3
+    ],
+    [
+     -1.5,
+     -5.3
+    ],
+    [
+     -1.5,
+     -4.34
+    ],
+    [
+     -2.29,
+     -4.34
+    ]
+   ]
+  },
+  {
+   "name": "Dhaula Kuan interchange",
+   "with": "dk",
+   "ownShift": [
+    1.89,
+    0.66
+   ],
+   "realHull": [
+    [
+     -6.685,
+     -2.274
+    ],
+    [
+     -5.934,
+     -2.446
+    ],
+    [
+     -5.98,
+     -1.93
+    ],
+    [
+     -6.142,
+     -1.705
+    ],
+    [
+     -6.488,
+     -1.54
+    ]
+   ]
+  },
+  {
+   "name": "Geeta Colony bridge",
+   "with": "core",
+   "ownShift": [
+    -0.034,
+    0
+   ],
+   "realHull": [
+    [
+     1.914,
+     4.726
+    ],
+    [
+     1.945,
+     4.333
+    ],
+    [
+     1.958,
+     4.24
+    ],
+    [
+     2.094,
+     4.232
+    ],
+    [
+     2.095,
+     4.232
+    ],
+    [
+     2.284,
+     4.233
+    ],
+    [
+     2.448,
+     4.249
+    ],
+    [
+     2.425,
+     4.277
+    ]
+   ]
+  },
+  {
+   "name": "IIT flyover",
+   "with": "own",
+   "ownShift": [
+    0.729,
+    1.736
+   ],
+   "realHull": [
+    [
+     -2.326,
+     -6.499
+    ],
+    [
+     -2.294,
+     -6.417
+    ],
+    [
+     -2.261,
+     -6.333
+    ],
+    [
+     -2.255,
+     -6.309
+    ],
+    [
+     -2.249,
+     -6.263
+    ],
+    [
+     -2.272,
+     -6.299
+    ],
+    [
+     -2.291,
+     -6.37
+    ]
+   ]
+  },
+  {
+   "name": "Nizamuddin: Mathura Road and the Lodhi Road flyover",
+   "with": "core",
+   "ownShift": [
+    0,
+    0
+   ],
+   "realHull": [
+    [
+     1.2,
+     -3.3
+    ],
+    [
+     2.58,
+     -3.33
+    ],
+    [
+     1.12,
+     -1.68
+    ],
+    [
+     0.85,
+     -2.24
+    ]
+   ],
+   "byHand": "2026-11-16: the west tip (the Barapullah deck out to x 0.45) is cut back to x 1.2. West of there the deck runs south-west out of the strip into squeezed ground, and the handover bent it at 17 m radius and crossed its two carriageways"
+  },
+  {
+   "name": "Nizamuddin bridge, west end",
+   "with": "core",
+   "ownShift": [
+    -0.01,
+    0
+   ],
+   "realHull": [
+    [
+     2.468,
+     -1.259
+    ],
+    [
+     2.471,
+     -1.374
+    ],
+    [
+     2.52,
+     -1.558
+    ],
+    [
+     2.531,
+     -1.597
+    ],
+    [
+     2.623,
+     -1.906
+    ],
+    [
+     2.657,
+     -1.878
+    ],
+    [
+     2.956,
+     -1.504
+    ]
+   ]
+  },
+  {
+   "name": "Bhikaji Cama Place flyover",
+   "with": "own",
+   "ownShift": [
+    0.854,
+    1.219
+   ],
+   "realHull": [
+    [
+     -4.049,
+     -4.598
+    ],
+    [
+     -4.019,
+     -4.65
+    ],
+    [
+     -3.865,
+     -4.883
+    ],
+    [
+     -3.836,
+     -4.875
+    ],
+    [
+     -3.656,
+     -4.819
+    ],
+    [
+     -3.55,
+     -4.768
+    ],
+    [
+     -3.567,
+     -4.643
+    ],
+    [
+     -3.619,
+     -4.633
+    ]
+   ]
+  },
+  {
+   "name": "Nizamuddin bridge, east end",
+   "with": "own",
+   "ownShift": [
+    -0.27,
+    -0.005
+   ],
+   "realHull": [
+    [
+     3.751,
+     -1.052
+    ],
+    [
+     3.821,
+     -1.062
+    ],
+    [
+     3.935,
+     -0.99
+    ],
+    [
+     3.947,
+     -0.964
+    ],
+    [
+     3.866,
+     -0.996
+    ],
+    [
+     3.827,
+     -1.014
+    ],
+    [
+     3.789,
+     -1.033
+    ]
+   ]
+  },
+  {
+   "name": "Aurobindo Marg flyover",
+   "with": "own",
+   "ownShift": [
+    0.302,
+    0.806
+   ],
+   "realHull": [
+    [
+     -1.923,
+     -4.069
+    ],
+    [
+     -1.912,
+     -4.033
+    ],
+    [
+     -1.861,
+     -3.842
+    ],
+    [
+     -1.759,
+     -3.425
+    ],
+    [
+     -1.751,
+     -3.388
+    ],
+    [
+     -1.746,
+     -3.351
+    ],
+    [
+     -1.895,
+     -3.725
+    ],
+    [
+     -1.907,
+     -3.756
+    ]
+   ]
+  },
+  {
+   "name": "Dhaula Kuan, south ramps",
+   "with": "dk",
+   "ownShift": [
+    1.896,
+    0.67
+   ],
+   "realHull": [
+    [
+     -6.96,
+     -2.441
+    ],
+    [
+     -6.835,
+     -2.392
+    ],
+    [
+     -6.582,
+     -2.236
+    ],
+    [
+     -6.685,
+     -2.274
+    ],
+    [
+     -6.858,
+     -2.342
+    ],
+    [
+     -6.888,
+     -2.362
+    ],
+    [
+     -6.93,
+     -2.403
+    ]
+   ]
+  },
+  {
+   "name": "Sarai Kale Khan",
+   "with": "core",
+   "ownShift": [
+    0,
+    0
+   ],
+   "byHand": "added 2026-11-16 after the first check of the executed network: the box of its ramps in the map data",
+   "realHull": [
+    [
+     2.742,
+     -2.992
+    ],
+    [
+     2.98,
+     -2.992
+    ],
+    [
+     2.98,
+     -2.264
+    ],
+    [
+     2.742,
+     -2.264
+    ]
+   ]
+  },
+  {
+   "name": "Mathura Road, south end",
+   "with": "core",
+   "ownShift": [
+    0,
+    0
+   ],
+   "byHand": "added 2026-11-16 after the first check of the executed network: the box of its ramps in the map data",
+   "realHull": [
+    [
+     2.14,
+     -3.561
+    ],
+    [
+     2.216,
+     -3.561
+    ],
+    [
+     2.216,
+     -3.319
+    ],
+    [
+     2.14,
+     -3.319
+    ]
+   ]
+  },
+  {
+   "name": "South Extension junction",
+   "with": "own",
+   "ownShift": [
+    0.32,
+    0.85
+   ],
+   "byHand": "added 2026-11-16: the junction where the Ring Road now turns north (owner note on the AIIMS east arm). The box of its slips in the map data",
+   "realHull": [
+    [
+     -0.7,
+     -5.06
+    ],
+    [
+     -0.3,
+     -5.06
+    ],
+    [
+     -0.3,
+     -4.85
+    ],
+    [
+     -0.7,
+     -4.85
+    ]
+   ]
+  },
+  {
+   "name": "NH-9 at Pandav Nagar",
+   "with": "own",
+   "ownShift": [
+    -0.469,
+    -0.017
+   ],
+   "byHand": "added 2026-11-16: the slips between NH-9 and its side road on the east loop, found once NH-9 ran on to the Ghazipur exit. The box of its slips in the map data",
+   "realHull": [
+    [
+     5.194,
+     -0.115
+    ],
+    [
+     5.382,
+     -0.115
+    ],
+    [
+     5.382,
+     0.135
+    ],
+    [
+     5.194,
+     0.135
+    ]
+   ]
+  }
+ ]
+}

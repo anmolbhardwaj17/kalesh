@@ -1,5 +1,7 @@
 # Road map, step 1: notes
 
+**2026-11-16, later the same day:** the seven decisions below, the edge plan, the interchange fixes and the Metro layer were executed. What changed, every check result and the brief for step 2 are in `STEP1_DONE.md`. The step 2 brief at the end of this file is replaced by the one there. Numbers in this file describe the network before that pass.
+
 Task P2-186, step 1 of 3. Done 2026-11-16. Step 1 is the data, the road rules and the main network. Step 2 is the districts. Step 3 is the stitch, the missions and the drive times.
 
 Read `ROAD_RULES.md` first. This file says what was done, what is still open, and what step 2 must do.

@@ -1,6 +1,33 @@
 # The edge pass: how the map ends
 
-Task P2-186, between step 1 and step 2. Written 2026-11-16. **A plan only.** Nothing was changed: not `main_network.json`, not `warp.json`, not the block sheet, not any design file. The owner reviews this before anything is executed.
+Task P2-186, between step 1 and step 2. Written 2026-11-16 as a plan. **Approved by the owner the same day, with two changes, and executed.** What was done and what every check says now is in `STEP1_DONE.md`. This file is kept as the plan the owner read: sections 1 to 8 describe the state before the execution, and "proposed" in them means "as proposed then".
+
+## Executed, 2026-11-16: what differs from the plan below
+
+The owner approved the AIIMS fix and rules I1 to I5, the Metro layer and rules M1 to M7, and choices 8 to 12 as recommended. He changed two things and added two.
+
+**1. The airport is designed, not copied (replaces section 7 "The airport edge").** His words: the 37-corner real fence is "too sharp"; the airport does not have to copy the real one, it is a reference. So the boundary is now a simple clean shape: four long straight sides and one bend, 5 corners, 9.2 km round (the real perimeter was 10.4 km with 37 corners). It keeps the 3 m wall, the lights every 50 m and a tower every 500 m, the four runways on their real headings, Terminal 3 and the approach road. All four runways point west, out of the city. The wall's city side stands 300 m west of NH-48, so the expressway stays in the map. Picture: `edge_airport.png` (the real perimeter above as the reference, the designed airport below). Rule: `ROAD_RULES.md` section 17, point 4.
+
+**2. The backdrop ring (new, for the whole map).** Beyond the edge, all the way round, a band of city that is seen and never reached: 3 km wide, 5 km along the river, the east bund and beyond the Gurugram toll, and 10 km in a wedge west of each runway. Low-detail shells for the first 600 m, block massing and impostor cards to 3 km, a skyline ring with haze at the rim. From the ground only the first band and the skyline show. From a flyover, 1 to 2 km. From a roof, all of it. From the air, the whole ring with the rim in haze. A plane always takes off westward along a climb-out corridor; the air boundary is 1 km inside the rim (9 km out in the corridor), and the controller turns the aircraft back there. The four exits stay. Full rule: `ROAD_RULES.md` section 19. Picture: the pale band and the blue wedges on `edge_plan.png`.
+
+**3. No interchange arm ends as a stub: rule I6 (new).** His note on `interchange_aiims_before.png`: the Ring Road's east arm at AIIMS came to a pointed tip and stopped ("half built, where does it go"). Three ways were weighed:
+
+| Way | What it means | Cost | Verdict |
+|---|---|---|---|
+| (a) The Ring Road runs on east to a real junction | 1.45 km of real Ring Road to the South Extension junction. There the main line turns north up Bhishma Pitamah Marg (real, 2.2 km in the game) to Lodhi Road. The arms beyond the junction, the Ring Road east and August Kranti Marg, are closed at the junction: market barricades with a police post, and a colony gate | The edge moves out by up to 300 m for 1.9 km ("South Extension walls"). Two more closed arms. 3.6 km more road to build, most of it between walls | **Chosen.** AIIMS keeps all its real loops and the flyover he approved. The player gets a real drive and a new turn-back (L7) instead of a dead end |
+| (b) AIIMS as a three-way junction | Remove the flyover's east end and the two east ramps | Nothing to build, but the designed AIIMS flyover and half the cloverleaf go | Rejected: it throws away the interchange he just approved |
+| (c) Keep the arm 300 m and close it mid-road | A barricade on the Ring Road | None | Rejected: a closure mid-road is what he does not want |
+
+The same rule was then run over every interchange and applied the cheaper way where no real junction was near: the north-west Ring Road arm at Dhaula Kuan and its ramps are removed (four arms), the Outer Ring Road deck at the IIT crossing and its slips are removed, the Barapullah ends at its last ramp. After that the builder cuts every loose end back to its last junction on every build. Result: 0 stub arms, 0 loose ends in the whole network.
+
+**4. Small changes found while executing.**
+
+- Closed arms are 11, not 12. Turn-backs are 7, not 6 (L7 above).
+- The east loop needed two more real roads to close: the NH-9 side road ("NH24 Bypass" and its service road) and Patparganj Road, which is how Mother Dairy Road really reaches NH-9. The Ghazipur exit sits 180 m past that junction.
+- Vikas Marg runs on through Laxmi Nagar to the east end of the Gali Kabadi Wali block. Its closure (the flooded rail underpass) stands there, where the block's lanes meet it.
+- The edge at the golf course moved out by up to 350 m (choice 10 asked for 300 m), so Hauz Khas station and the Yellow Line tunnel are inside.
+- The Yellow Line south of Hauz Khas follows the signed sketch, not the map data (`ROAD_RULES.md` section 18).
+- Data files have their final names: `edge.json` (was `edge_proposed.json`), `metro.json` (was `metro_plan.json`). The old two are kept as the record of the plan.
 
 Pictures and data, all in this folder:
 
@@ -10,11 +37,11 @@ Pictures and data, all in this folder:
 | Interchanges (section 6) | `interchange_aiims_before.png`, `interchanges_before.png` (all that fail) | `interchange_check.json` | `tools/roads_check_interchanges.mjs` |
 | The Metro (section 8) | `metro_map.png`, `metro_map_centre.png`, `roads_main_overview_metro.png` | `metro_plan.json` | `tools/roads_metro.mjs` |
 
-Every tool here only reads the network and draws. `main_network.json`, `warp.json` and `roads_main_overview.png` are as step 1 left them.
+When this was written every tool here only read the network and drew. Since the execution `main_network.json`, `warp.json`, `edge.json` and `metro.json` hold the result.
 
 The owner, 2026-11-16: how many roads and bridges go out of the map and need blocking? Can the map have a rounded layout with natural areas, so roads do not run straight to nowhere (NH-48 past Gurgaon, the east side, the bridges, the Faridabad side)? Some are fine, but no random edges.
 
-## Owner review, 2026-11-16: approved, not yet executed
+## Owner review 1, 2026-11-16: the seven edge choices approved
 
 The owner approved all seven choices of section 5 as recommended:
 
@@ -26,7 +53,7 @@ The owner approved all seven choices of section 5 as recommended:
 6. Akshardham is a near landmark behind its wall.
 7. The sketch is approved as the plan. The exact line is fitted to the real features when it is executed.
 
-**Nothing is executed yet.** The owner first looks at the interchange answer (section 6). Then the step 1 decisions, this edge plan and the interchange fixes are executed together.
+These were executed with everything else on 2026-11-16 (the block above).
 
 ## The answer in ten lines
 
@@ -498,7 +525,7 @@ The check is in `tools/roads_metro.mjs`.
 
 ## If approved, what gets executed
 
-In this order. None of it is done yet. The step 1 decisions, the edge plan, the interchange fixes, the airport edge and the Metro layer go together.
+In this order. **Done on 2026-11-16**, with the changes listed at the top of this file. What was left for step 2, and why, is in `STEP1_DONE.md` under "Not done".
 
 1. `tools/roads_warp.mjs`: an interchange footprint for every interchange in blended ground (rule I1). Dhaula Kuan's footprint on the cloverleaf. The build check stays: no fold, least scale 0.15. Every footprint that does not fit is reported before anything else moves.
 2. `tools/design_geo.mjs`: the new `MAP_EDGE`. Natural stretches eased along the real bank, forest and scrub lines. Man-made stretches fitted to their real lines (section 7). The airport stretch from `edge_airport.json`. The closure list becomes exits, turn-backs and closed arms.

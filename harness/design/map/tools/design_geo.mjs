@@ -1,3 +1,4 @@
+import { edgePolygon } from './roads_edge_data.mjs';
 // Kalesh map design: geography layers in the recommended layout (km from India Gate, x east, y north).
 // Inside the baked pilot the drawings use real geometry from base/pilot_base.json. Everything here is
 // outside the pilot or is a design overlay. Outside the pilot every line is a sketch from public maps.
@@ -159,7 +160,7 @@ export const METRO = [
   { id: 'A', name: 'Airport Express', color: '#f08a24', segs: [
     { s: 'u', p: [[-0.62, 3.28], [-1.45, 2.0], [-2.6, 0.9], [-3.6, -0.6], [-4.4, -1.4]] }, { s: 'e', p: [[-4.4, -1.4], [-4.72, -1.75], [-5.0, -2.5], [-5.31, -3.3]] },
     { s: 'u', p: [[-5.31, -3.3], [-6.3, -3.4], [-7.43, -3.4]] }],
-    st: [['Shivaji Stadium', -1.45, 2.0, 0], ['Dhaula Kuan', -4.72, -1.75, 1], ['Udaan City', -6.3, -3.4, 1, 'Aerocity'], ['Terminal 3', -7.43, -3.4, 1]] },
+    st: [['Shivaji Stadium', -1.45, 2.0, 0], ['Dhaula Kuan', -4.72, -1.75, 1], ['Udaan City', -5.64, -3.04, 1, 'Aerocity'], ['Terminal 3', -7.43, -3.4, 1]] },
   { id: 'V', name: 'Violet Line', color: '#7b3fa0', segs: [
     { s: 'u', p: [[-0.12, 6.05], [0.705, 4.94], [0.79, 4.13], [1.108, 2.917], [1.134, 1.695], [0.465, 1.41], [-0.996, 1.236], [-1.35, 0.25], [-0.3, -1.35], [0.43, -3.05], [0.9, -3.5]] }],
     st: [['Lal Qila', 0.705, 4.94, 1], ['Jama Masjid', 0.79, 4.13, 1], ['Delhi Gate', 1.108, 2.917, 1], ['ITO', 1.134, 1.695, 1], ['Janpath', -0.996, 1.236, 0], ['Nawab Market', -0.3, -1.35, 1, 'Khan Market']] },
@@ -184,7 +185,7 @@ export const LANDMARKS = [
   ['Lal Kot walls', -3.75, -5.3, 'dark', 0], ['Malcha Mahal', -3.59, -0.32, 'dark', 0], ['Hanuman statue', -2.4, 3.35, 'sig', 1],
   ['Dhaula Kuan', -4.72, -1.67, 'sig', 0], ['Shiv Murti', -5.57, -4.15, 'sig', 0], ['Terminal 3 and the control tower', -7.43, -3.36, 'sig', 1],
   ['Cyber City towers', -6.72, -6.14, 'hero', 1], ['Loha Pul', 1.9, 5.56, 'sig', 0],
-  ['Akshardham (skyline)', 3.85, -0.15, 'sky', 0], ['Lotus Temple (skyline)', 2.2, -3.95, 'sky', 0], ['Chhatarpur temple spires (skyline)', -3.9, -7.25, 'sky', 0], ['Vasant Kunj mall lights (skyline)', -4.35, -4.55, 'sky', 0],
+  ['Akshardham', 4.17, -0.09, 'sig', 0], ['Lotus Temple (skyline)', 2.2, -3.95, 'sky', 0], ['Chhatarpur temple spires (skyline)', -3.9, -7.25, 'sky', 0], ['Vasant Kunj mall lights (skyline)', -4.35, -4.55, 'sky', 0],
   ['Purani Rangshala', -3.62, 1.38, 'dark', 0], ['Bhuli Bhatiyari ka Mahal', -2.68, 3.08, 'dark', 0], ['Signature Bridge (skyline)', 1.75, 7.0, 'sky', 0], ['Ghazipur landfill (skyline)', 4.6, 0.6, 'sky', 0],
 ];
 
@@ -288,7 +289,9 @@ export const BEATS = [
 
 // ---- Round 1 (owner review): the map edge and what fills every gap ----
 // MAP_EDGE: everything inside is in the game (playable, drive-through or backdrop). Outside is never drawn.
-export const MAP_EDGE = [[-1.7, 6.85], [2.9, 6.85], [3.9, 5.9], [4.1, 3.2], [4.75, 3.0], [4.75, 0.8], [3.95, 0.6], [3.8, -1.9], [3.45, -3.65], [2.0, -4.05], [0.2, -4.3], [-0.9, -5.2], [-1.6, -7.0], [-3.4, -7.65], [-4.6, -7.15], [-5.6, -7.35], [-6.0, -7.7], [-7.9, -7.7],
+// 2026-11-16 (P2-186, owner approved): MAP_EDGE is the edge of roads/EDGE_PLAN.md, kept as data in roads_edge_data.mjs. MAP_EDGE_V1 is the first edge (32 straight sides), kept for the record.
+export const MAP_EDGE = edgePolygon();
+export const MAP_EDGE_V1 = [[-1.7, 6.85], [2.9, 6.85], [3.9, 5.9], [4.1, 3.2], [4.75, 3.0], [4.75, 0.8], [3.95, 0.6], [3.8, -1.9], [3.45, -3.65], [2.0, -4.05], [0.2, -4.3], [-0.9, -5.2], [-1.6, -7.0], [-3.4, -7.65], [-4.6, -7.15], [-5.6, -7.35], [-6.0, -7.7], [-7.9, -7.7],
   [-8.2, -5.9], [-7.0, -5.05], [-6.6, -4.3], [-9.2, -4.3], [-9.3, -2.1], [-6.9, -2.0], [-5.6, -0.9], [-5.0, 0.3], [-4.5, 1.6], [-3.9, 2.9], [-3.4, 4.0], [-2.4, 4.3], [-2.3, 5.3], [-1.7, 6.0]];
 // Gap zones that are not backdrop city (backdrop city is the base fill inside the edge). t: forest, defence, compound, airfield, farm.
 export const GAPZONES = [

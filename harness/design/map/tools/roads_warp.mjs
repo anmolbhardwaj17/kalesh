@@ -48,7 +48,7 @@ const OSM_REAL = {
   statue: [-2.89, 3.48, 'node 6539894849 Jhandewalan station, beside the statue'],
 };
 // Sketch nodes that are not places (they would pin ground nothing needs pinned), and points the rule already places.
-const SKIP = new Set(['bridge_e', 'tunnel_w', 'ring_pm', 'golf_x', 'tughlaq_x', 'akbar_end', 'janpath_kp', 'nizbr_w', 'malcha_x', 'rangrez', 'jln', 'hk_x', 'pushta_x', 'bela_gate', 'bela']);
+const SKIP = new Set(['bridge_e', 'tunnel_w', 'ring_pm', 'golf_x', 'tughlaq_x', 'akbar_end', 'janpath_kp', 'nizbr_w', 'malcha_x', 'rangrez', 'jln', 'hk_x', 'pushta_x', 'bela_gate', 'bela', 'ridge_s']); // ridge_s: the foot of the Ridge road is inside the Dhaula Kuan interchange footprint, which places it
 // A block group whose pad is smaller than the default, with the reason.
 const PAD = { laxmi: 0.12 }; // Pushta Road must stay on the river side of every Laxmi Nagar street
 // Places the block sheet has placed that world.mjs has no anchor for: [id, real, game, source].
@@ -59,7 +59,7 @@ const EXTRA = [
 ];
 
 /** The placed groups: { id, shift, pts: real anchor points, pad, src }. */
-export function groups() {
+export function groups(drop = new Set()) {
   const out = new Map();
   const add = (id, shift, p, pad, src) => { if (!out.has(id)) out.set(id, { id, shift, pts: [], pad, src }); out.get(id).pts.push(p); };
   for (const id of Object.keys(A)) {
@@ -72,6 +72,10 @@ export function groups() {
   }
   { const g = out.get('airport'); if (g) g.pts.push([-13.75, -6.45]); } // the Terminal 3 forecourt and its ramp (block AR-01) belong to the airport block
   for (const [id, real, game, src] of EXTRA) add(id, [game[0] - real[0], game[1] - real[1]], real, 0.12, (id === 'north' ? '' : 'osm: ') + src);
+  { const g = out.get('mah'); if (g) { g.pts.push([-10.5, -6.85]); g.block = true; g.src += '. With it, as one true-scale block: the real hotel district (Udaan City, block AR-02), moved here by the owner on 2026-11-16'; } }
+  // every interchange in blended ground gets its own true-scale footprint (ROAD_RULES.md section 16, rule I1)
+  const fpFile = path.join(roadsDir, 'interchange_footprints.json');
+  if (fs.existsSync(fpFile)) for (const f of JSON.parse(fs.readFileSync(fpFile, 'utf8')).footprints) { if (/IIT flyover/.test(f.name) || drop.has(f.name)) continue; const shift = f.with === 'core' ? [0, 0] : f.with === 'own' ? f.ownShift : out.get(f.with).shift; const id = 'ix:' + f.name; out.set(id, { id, shift, pts: f.realHull.filter((p) => !inCore(p) || f.with !== 'core'), pad: 0.06, block: true, ix: true, own: f.with === 'own', src: 'interchange footprint (rule I1), with the shift of: ' + f.with }); if (!out.get(id).pts.length) out.delete(id); }
   return [...out.values()];
 }
 function hull(points) { const p = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], up = []; for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); } for (const q of p.reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); } return lo.slice(0, -1).concat(up.slice(0, -1)); }
@@ -104,8 +108,8 @@ const affine = (R, G) => { // real triangle R to game triangle G: the linear par
 };
 
 /** Builds the mesh: points { real, game, of } and triangles. Shrinks footprints until no triangle is under MIN_SCALE. */
-export function build() {
-  const gs = groups(); const log = [];
+export function build(drop = new Set()) {
+  const gs = groups(drop); const log = [];
   for (let round = 0; round < 40; round++) {
     const pts = []; const push = (real, shift, of) => { if (pts.some((q) => Math.hypot(q.real[0] - real[0], q.real[1] - real[1]) < 0.03)) return; pts.push({ real, game: [real[0] + shift[0], real[1] + shift[1]], of }); };
     // the core edge: the 3 km circle where it is outside the pilot, the pilot outline where it is outside the circle
@@ -159,18 +163,27 @@ export function scaleAt(p) { if (inCore(p)) return { max: 1, min: 1, det: 1 }; c
 /** The kind of ground at a real point: 'core' (the pilot and the 3 km circle, no shift), 'block:<group>' (inside the rigid
  * footprint of a placed block, true scale), or 'blended'. The small footprint of a single hand-placed point counts as
  * blended: it fixes where a place lands, it does not make the roads through it rigid. */
-export function groundKind(p) { if (inCore(p)) return 'core'; const w = loadWarp(); const hit = locate(p, w.real); if (!hit) return 'blended'; const owners = new Set(w.j.triangles[hit[0]].map((i) => w.j.points[i].of)); if (owners.size !== 1) { const s = affine(w.real.T[hit[0]], w.game.T[hit[0]]); const zero = [...owners].every((o) => w.zero.has(o)); return zero && s.min > 0.985 && s.max < 1.015 ? 'core' : 'blended'; } const o = [...owners][0]; if (o === 'core' || w.zero.has(o)) return 'core'; return w.blocks.has(o) ? 'block:' + o : 'blended'; }
+export function groundKind(p) { if (inCore(p)) return 'core'; const w = loadWarp(); const hit = locate(p, w.real); if (!hit) return 'blended'; const owners = [...new Set(w.j.triangles[hit[0]].map((i) => w.j.points[i].of))];
+  // true scale wherever the triangle only shifts the ground (no squeeze, no stretch): inside a block or an interchange footprint, between two of them that move together, and beside the core where nothing moves
+  const s = affine(w.real.T[hit[0]], w.game.T[hit[0]]); if (!(s.min > 0.995 && s.max < 1.005)) return 'blended';
+  if (owners.every((o) => o === 'core' || w.zero.has(o))) return 'core'; const b = owners.find((o) => w.blocks.has(o)); return b ? 'block:' + b : 'blended'; }
 /** True where the warp is a pure shift (true scale). */
 export function isRigid(p) { const s = scaleAt(p); return !!s && s.min > 0.985 && s.max < 1.015; }
 
 if (process.argv[1] && process.argv[1].endsWith('roads_warp.mjs')) {
-  const { pts, tris, gs, log, worst } = build();
+  // an interchange footprint the warp cannot hold (a fold, or ground beside it under the limit) is dropped and reported
+  const drop = new Set(); let res;
+  for (;;) { res = build(drop); const bad = res.tris.map((t) => ({ t, s: affine(t.map((i) => res.pts[i].real), t.map((i) => res.pts[i].game)) })).filter((q) => q.s.det <= 0 || q.s.min < MIN_SCALE);
+    const owners = bad.flatMap((q) => q.t.map((i) => res.pts[i].of)).filter((o) => o.startsWith('ix:')); if (!owners.length) break;
+    // one that only holds its own place goes before one that belongs to a block (AIIMS, Dhaula Kuan) or to the core
+    const count = {}; for (const o of owners) count[o] = (count[o] || 0) + 1; const own = (o) => (res.gs.find((g) => g.id === o).own ? 1 : 0); const worstIx = Object.entries(count).sort((a, b) => own(b[0]) - own(a[0]) || b[1] - a[1])[0][0]; const why = bad.filter((q) => q.t.some((i) => res.pts[i].of === worstIx)).sort((a, b) => a.s.min - b.s.min)[0]; drop.add(worstIx.slice(3)); console.log('  DOES NOT FIT, dropped:', worstIx.slice(3), '| ground beside it would be squeezed to', why.s.min.toFixed(2), 'between', [...new Set(why.t.map((i) => res.pts[i].of))].join(' and ')); }
+  const { pts, tris, gs, log, worst } = res;
   fs.mkdirSync(roadsDir, { recursive: true });
   const r4 = (v) => Math.round(v * 10000) / 10000;
   const stats = tris.map((t) => ({ t, s: affine(t.map((i) => pts[i].real), t.map((i) => pts[i].game)), area: Math.abs((pts[t[1]].real[0] - pts[t[0]].real[0]) * (pts[t[2]].real[1] - pts[t[0]].real[1]) - (pts[t[2]].real[0] - pts[t[0]].real[0]) * (pts[t[1]].real[1] - pts[t[0]].real[1])) / 2 }));
   const out = { _doc: 'THE LAYOUT WARP of the Kalesh map (P2-186): a triangle mesh. Positions are km from India Gate, x east, y north (real: the bake projection tools/geo/projection.ts divided by 1000). A real point inside the pilot outline or within coreRadiusKm of India Gate keeps its position. Any other real point is found in a triangle of `triangles` (indices into `points`, by their `real` corners) and moves to the same barycentric position between the `game` corners. The inverse uses the same triangles by their game corners. `groups` lists the rigid footprints (true scale inside) with their shift. Made by tools/roads_warp.mjs.',
     rule: { coreRadiusKm: CORE_R, blockPadKm: 0.25, pointPadKm: 0.12, leastScale: MIN_SCALE, farRing: 'points on the frame box with the mean shift of the groups weighted by 1 / d^3', method: 'Delaunay triangles in real space, affine inside each' },
-    frame: FRAME, groups: gs.map((g) => ({ id: g.id, block: !!GROUPS[g.id], shift: g.shift.map(r4), padKm: r4(g.pad), realFootprint: footprint(g).map((p) => p.map(r4)), source: g.src })), shrinkLog: log,
+    frame: FRAME, interchangeFootprintsThatDoNotFit: [...drop], groups: gs.map((g) => ({ id: g.id, block: !!GROUPS[g.id] || !!g.block, shift: g.shift.map(r4), padKm: r4(g.pad), realFootprint: footprint(g).map((p) => p.map(r4)), source: g.src })), shrinkLog: log,
     points: pts.map((p) => ({ real: p.real.map(r4), game: p.game.map(r4), of: p.of })), triangles: tris };
   fs.writeFileSync(path.join(roadsDir, 'warp.json'), JSON.stringify(out));
   W = null;

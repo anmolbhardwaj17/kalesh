@@ -7,11 +7,11 @@
   "primary": 13,
   "secondary": 15,
   "tertiary": 38,
-  "lanes": 250,
-  "rail": 7,
-  "metroKept": 10,
+  "lanes": 256,
+  "rail": 8,
+  "metroKept": 9,
   "metroDropped": 9,
-  "mainRunToEdge": 2,
+  "mainRunToEdge": 3,
   "bridgesOverTheYamunaInFrame": 5
  },
  "places": [
@@ -21,14 +21,14 @@
    "name": "Delhi-Gurugram Expressway",
    "at": [
     -7.951,
-    -7.397
+    -7.392
    ],
    "bridge": false,
    "tunnel": false,
    "link": false,
    "keptLine": true,
    "lines": 4,
-   "today": "dropped: not in the main network",
+   "today": "the network stops 149 m short (NH-48)",
    "inNetwork": false
   },
   {
@@ -37,15 +37,15 @@
    "name": "Delhi - Meerut Expressway",
    "at": [
     3.861,
-    -0.876
+    -0.875
    ],
    "bridge": true,
    "tunnel": false,
    "link": false,
    "keptLine": true,
    "lines": 6,
-   "today": "the network stops 217 m short (link)",
-   "inNetwork": false
+   "today": "runs to the edge, nearest listed closure \"Expressway east of the Nizamuddin bridge\"",
+   "inNetwork": true
   },
   {
    "kind": "road",
@@ -76,8 +76,8 @@
    "link": false,
    "keptLine": true,
    "lines": 6,
-   "today": "runs to the edge, closure \"Ring Road north\": Road works and a diversion back to ISBT",
-   "inNetwork": true
+   "today": "the network stops 152 m short (link)",
+   "inNetwork": false
   },
   {
    "kind": "road",
@@ -85,30 +85,30 @@
    "name": "NH248BB",
    "at": [
     -9.201,
-    -4.27
+    -4.287
    ],
    "bridge": false,
    "tunnel": true,
    "link": false,
    "keptLine": true,
    "lines": 7,
-   "today": "dropped: not in the main network",
-   "inNetwork": false
+   "today": "runs to the edge, NO closure listed",
+   "inNetwork": true
   },
   {
    "kind": "road",
    "cls": "trunk",
    "name": "Baba Banda Singh Bahadur Setu",
    "at": [
-    3.515,
-    -3.323
+    3.509,
+    -3.353
    ],
    "bridge": true,
    "tunnel": false,
    "link": true,
    "keptLine": true,
    "lines": 5,
-   "today": "the network stops 107 m short (Ring Road)",
+   "today": "dropped: not in the main network",
    "inNetwork": false
   },
   {
@@ -124,7 +124,7 @@
    "link": false,
    "keptLine": true,
    "lines": 2,
-   "today": "the network stops 432 m short (tertiary)",
+   "today": "dropped: not in the main network",
    "inNetwork": false
   },
   {
@@ -132,15 +132,15 @@
    "cls": "trunk",
    "name": "Baba Banda Singh Bahadur Setu",
    "at": [
-    3.548,
-    -3.159
+    3.546,
+    -3.169
    ],
    "bridge": true,
    "tunnel": false,
    "link": false,
    "keptLine": true,
    "lines": 2,
-   "today": "the network stops 194 m short (Ring Road)",
+   "today": "the network stops 593 m short (Ring Road)",
    "inNetwork": false
   },
   {
@@ -164,15 +164,15 @@
    "cls": "trunk",
    "name": "100 Feet Road",
    "at": [
-    -2.78,
-    -7.426
+    -2.784,
+    -7.427
    ],
    "bridge": false,
    "tunnel": false,
    "link": true,
    "keptLine": true,
    "lines": 4,
-   "today": "the network stops 553 m short (tertiary)",
+   "today": "dropped: not in the main network",
    "inNetwork": false
   },
   {
@@ -180,15 +180,15 @@
    "cls": "trunk",
    "name": "",
    "at": [
-    3.582,
-    -2.989
+    3.579,
+    -3.007
    ],
    "bridge": true,
    "tunnel": false,
    "link": true,
    "keptLine": true,
    "lines": 1,
-   "today": "the network stops 334 m short (Ring Road)",
+   "today": "the network stops 599 m short (Ring Road)",
    "inNetwork": false
   },
   {
@@ -196,15 +196,15 @@
    "cls": "trunk",
    "name": "Delhi-Dehradun Expressway",
    "at": [
-    4.177,
-    0.657
+    4.221,
+    0.668
    ],
    "bridge": true,
    "tunnel": false,
    "link": false,
    "keptLine": true,
    "lines": 5,
-   "today": "dropped: not in the main network",
+   "today": "the network stops 555 m short (Mother Dairy Road)",
    "inNetwork": false
   },
   {
@@ -212,15 +212,15 @@
    "cls": "primary",
    "name": "Mahatma Gandhi Marg",
    "at": [
-    0.266,
-    -4.291
+    0.196,
+    -4.303
    ],
    "bridge": false,
    "tunnel": false,
-   "link": false,
+   "link": true,
    "keptLine": true,
-   "lines": 3,
-   "today": "dropped: not in the main network",
+   "lines": 5,
+   "today": "the network stops 282 m short (secondary)",
    "inNetwork": false
   },
   {
@@ -228,15 +228,31 @@
    "cls": "primary",
    "name": "Dwarka-Palam Road",
    "at": [
-    -6.877,
-    -1.981
+    -6.968,
+    -2.003
    ],
    "bridge": false,
    "tunnel": false,
    "link": false,
    "keptLine": true,
    "lines": 5,
-   "today": "dropped: not in the main network",
+   "today": "the network stops 216 m short (Airport perimeter road, closed)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Jangpura Road Flyover",
+   "at": [
+    2.495,
+    -3.914
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "the network stops 458 m short (Mathura Road)",
    "inNetwork": false
   },
   {
@@ -244,8 +260,8 @@
    "cls": "primary",
    "name": "Khelgaon Flyover",
    "at": [
-    -0.977,
-    -5.398
+    -0.974,
+    -5.391
    ],
    "bridge": true,
    "tunnel": false,
@@ -260,15 +276,15 @@
    "cls": "primary",
    "name": "Abdul Gaffar Khan Marg",
    "at": [
-    -3.573,
-    -7.578
+    -3.597,
+    -7.568
    ],
    "bridge": false,
    "tunnel": false,
    "link": false,
    "keptLine": true,
    "lines": 4,
-   "today": "the network stops 529 m short (tertiary)",
+   "today": "dropped: not in the main network",
    "inNetwork": false
   },
   {
@@ -308,7 +324,7 @@
    "cls": "primary",
    "name": "DLF Cyber City Flyover",
    "at": [
-    -6.369,
+    -6.405,
     -7.7
    ],
    "bridge": true,
@@ -324,8 +340,8 @@
    "cls": "primary",
    "name": "Cariappa Marg",
    "at": [
-    -5.839,
-    -1.102
+    -5.782,
+    -1.054
    ],
    "bridge": false,
    "tunnel": false,
@@ -340,8 +356,8 @@
    "cls": "primary",
    "name": "Mehrauli Badarpur Road",
    "at": [
-    -1.394,
-    -6.471
+    -1.398,
+    -6.48
    ],
    "bridge": false,
    "tunnel": false,
@@ -357,39 +373,23 @@
    "name": "Vikas Marg",
    "at": [
     4.75,
-    2.524
+    2.523
    ],
    "bridge": false,
    "tunnel": false,
    "link": false,
    "keptLine": true,
    "lines": 3,
-   "today": "the network stops 431 m short (Vikas Marg)",
+   "today": "the network stops 481 m short (Vikas Marg)",
    "inNetwork": false
-  },
-  {
-   "kind": "road",
-   "cls": "primary",
-   "name": "Jangpura Road Flyover",
-   "at": [
-    2.68,
-    -3.862
-   ],
-   "bridge": true,
-   "tunnel": false,
-   "link": false,
-   "keptLine": true,
-   "lines": 4,
-   "today": "runs to the edge, NO closure listed",
-   "inNetwork": true
   },
   {
    "kind": "road",
    "cls": "primary",
    "name": "Mahatma Gandhi Marg",
    "at": [
-    -5.357,
-    -0.415
+    -5.318,
+    -0.336
    ],
    "bridge": false,
    "tunnel": false,
@@ -420,15 +420,31 @@
    "cls": "secondary",
    "name": "",
    "at": [
-    -6.701,
-    -4.489
+    -6.693,
+    -4.475
    ],
    "bridge": false,
    "tunnel": false,
    "link": false,
    "keptLine": true,
    "lines": 1,
-   "today": "the network stops 592 m short (NH-48)",
+   "today": "the network stops 100 m short (Airport perimeter road, closed)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Lala Lajpat Rai Path",
+   "at": [
+    0.809,
+    -4.215
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "dropped: not in the main network",
    "inNetwork": false
   },
   {
@@ -436,8 +452,8 @@
    "cls": "secondary",
    "name": "Shankar Road",
    "at": [
-    -3.853,
-    3.003
+    -3.852,
+    3.005
    ],
    "bridge": false,
    "tunnel": false,
@@ -452,8 +468,8 @@
    "cls": "secondary",
    "name": "Pusa Road",
    "at": [
-    -3.636,
-    3.48
+    -3.635,
+    3.482
    ],
    "bridge": false,
    "tunnel": false,
@@ -468,8 +484,8 @@
    "cls": "secondary",
    "name": "Shankar Chowk Road",
    "at": [
-    -7.694,
-    -5.542
+    -7.723,
+    -5.562
    ],
    "bridge": false,
    "tunnel": false,
@@ -485,7 +501,7 @@
    "name": "Basant Kaur Marg",
    "at": [
     -1.183,
-    -5.929
+    -5.928
    ],
    "bridge": false,
    "tunnel": false,
@@ -498,33 +514,17 @@
   {
    "kind": "road",
    "cls": "secondary",
-   "name": "Lala Lajpat Rai Path",
-   "at": [
-    0.797,
-    -4.217
-   ],
-   "bridge": false,
-   "tunnel": false,
-   "link": true,
-   "keptLine": true,
-   "lines": 3,
-   "today": "dropped: not in the main network",
-   "inNetwork": false
-  },
-  {
-   "kind": "road",
-   "cls": "secondary",
-   "name": "Mother Dairy Road",
+   "name": "Maharaja Agrasen Marg",
    "at": [
     4.75,
-    0.826
+    1.895
    ],
    "bridge": false,
    "tunnel": false,
    "link": false,
    "keptLine": true,
    "lines": 2,
-   "today": "dropped: not in the main network",
+   "today": "the network stops 561 m short (Vikas Marg)",
    "inNetwork": false
   },
   {
@@ -546,22 +546,6 @@
   {
    "kind": "road",
    "cls": "secondary",
-   "name": "",
-   "at": [
-    4.75,
-    1.326
-   ],
-   "bridge": false,
-   "tunnel": false,
-   "link": false,
-   "keptLine": true,
-   "lines": 2,
-   "today": "dropped: not in the main network",
-   "inNetwork": false
-  },
-  {
-   "kind": "road",
-   "cls": "secondary",
    "name": "Sham Nath Marg",
    "at": [
     -0.381,
@@ -572,7 +556,7 @@
    "link": false,
    "keptLine": true,
    "lines": 2,
-   "today": "the network stops 444 m short (link)",
+   "today": "the network stops 507 m short (link)",
    "inNetwork": false
   },
   {
@@ -580,24 +564,8 @@
    "cls": "secondary",
    "name": "Pandit Trilok Chandra Sharma Marg",
    "at": [
-    -1.252,
-    -6.105
-   ],
-   "bridge": false,
-   "tunnel": false,
-   "link": false,
-   "keptLine": true,
-   "lines": 4,
-   "today": "dropped: not in the main network",
-   "inNetwork": false
-  },
-  {
-   "kind": "road",
-   "cls": "secondary",
-   "name": "Old Delhi Gurgaon Road",
-   "at": [
-    -6.854,
-    -4.3
+    -1.253,
+    -6.108
    ],
    "bridge": false,
    "tunnel": false,
@@ -610,9 +578,25 @@
   {
    "kind": "road",
    "cls": "secondary",
+   "name": "Old Delhi Gurgaon Road",
+   "at": [
+    -6.892,
+    -4.3
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "the network stops 84 m short (Airport perimeter road, closed)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
    "name": "Maharaja Ajmeedh Marg",
    "at": [
-    4.538,
+    4.54,
     3.065
    ],
    "bridge": false,
@@ -621,6 +605,22 @@
    "keptLine": true,
    "lines": 2,
    "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "",
+   "at": [
+    2.33,
+    -3.959
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "the network stops 423 m short (Mathura Road)",
    "inNetwork": false
   },
   {
@@ -642,18 +642,18 @@
   {
    "kind": "road",
    "cls": "secondary",
-   "name": "Maharaja Agrasen Marg Underpass",
+   "name": "Mother Dairy Road",
    "at": [
     4.75,
-    1.594
+    0.954
    ],
    "bridge": false,
    "tunnel": false,
    "link": false,
    "keptLine": true,
-   "lines": 3,
-   "today": "dropped: not in the main network",
-   "inNetwork": false
+   "lines": 5,
+   "today": "runs to the edge, NO closure listed",
+   "inNetwork": true
   },
   {
    "kind": "road",
@@ -675,8 +675,8 @@
    "cls": "tertiary",
    "name": "Veer Savarkar Marg",
    "at": [
-    1.359,
-    -4.139
+    1.182,
+    -4.164
    ],
    "bridge": false,
    "tunnel": false,
@@ -690,7 +690,7 @@
    "cls": "tertiary",
    "name": "Jacaranda Marg",
    "at": [
-    -6.671,
+    -6.691,
     -7.7
    ],
    "bridge": false,
@@ -705,14 +705,14 @@
    "cls": "tertiary",
    "name": "Cavalry Road",
    "at": [
-    -6.62,
-    -1.763
+    -6.667,
+    -1.803
    ],
    "bridge": false,
    "tunnel": false,
    "link": false,
    "keptLine": true,
-   "lines": 4,
+   "lines": 3,
    "today": "not in the main network"
   },
   {
@@ -720,8 +720,8 @@
    "cls": "tertiary",
    "name": "Jwala Mill Marg",
    "at": [
-    -8.164,
-    -6.118
+    -8.16,
+    -6.137
    ],
    "bridge": false,
    "tunnel": false,
@@ -735,8 +735,8 @@
    "cls": "tertiary",
    "name": "Shiv Mandir Marg",
    "at": [
-    1.822,
-    -4.075
+    1.742,
+    -4.086
    ],
    "bridge": false,
    "tunnel": false,
@@ -750,8 +750,8 @@
    "cls": "tertiary",
    "name": "Deshbandhu Gupta Road",
    "at": [
-    -2.729,
-    4.201
+    -2.728,
+    4.202
    ],
    "bridge": false,
    "tunnel": false,
@@ -780,14 +780,14 @@
    "cls": "tertiary",
    "name": "Padam Singh Road",
    "at": [
-    -3.346,
-    4.016
+    -3.344,
+    4.017
    ],
    "bridge": false,
    "tunnel": false,
    "link": false,
    "keptLine": true,
-   "lines": 4,
+   "lines": 5,
    "today": "not in the main network"
   },
   {
@@ -795,8 +795,8 @@
    "cls": "tertiary",
    "name": "Tank Road",
    "at": [
-    -3.445,
-    3.901
+    -3.444,
+    3.903
    ],
    "bridge": false,
    "tunnel": false,
@@ -840,8 +840,8 @@
    "cls": "tertiary",
    "name": "",
    "at": [
-    -7.018,
-    -5.063
+    -7.031,
+    -5.072
    ],
    "bridge": false,
    "tunnel": false,
@@ -855,8 +855,8 @@
    "cls": "tertiary",
    "name": "Siri Fort Road",
    "at": [
-    -0.503,
-    -4.875
+    -0.491,
+    -4.866
    ],
    "bridge": false,
    "tunnel": false,
@@ -885,8 +885,8 @@
    "cls": "tertiary",
    "name": "",
    "at": [
-    -8.808,
-    -2.079
+    -8.976,
+    -2.087
    ],
    "bridge": false,
    "tunnel": false,
@@ -901,7 +901,7 @@
    "name": "Acharya Nagraj Marg",
    "at": [
     4.75,
-    2.111
+    2.11
    ],
    "bridge": false,
    "tunnel": false,
@@ -916,7 +916,7 @@
    "name": "Professor Ram Nath Vij Marg",
    "at": [
     -4.113,
-    2.438
+    2.439
    ],
    "bridge": false,
    "tunnel": false,
@@ -946,7 +946,7 @@
    "name": "",
    "at": [
     4.75,
-    2.955
+    2.954
    ],
    "bridge": false,
    "tunnel": false,
@@ -960,8 +960,8 @@
    "cls": "tertiary",
    "name": "",
    "at": [
-    -6.615,
-    -4.328
+    -6.652,
+    -4.3
    ],
    "bridge": false,
    "tunnel": false,
@@ -975,8 +975,8 @@
    "cls": "tertiary",
    "name": "",
    "at": [
-    -9.243,
-    -3.359
+    -9.242,
+    -3.375
    ],
    "bridge": false,
    "tunnel": false,
@@ -990,8 +990,8 @@
    "cls": "tertiary",
    "name": "",
    "at": [
-    -4.617,
-    -7.153
+    -4.633,
+    -7.157
    ],
    "bridge": false,
    "tunnel": false,
@@ -1005,8 +1005,8 @@
    "cls": "tertiary",
    "name": "Siris Road",
    "at": [
-    -5.672,
-    -7.413
+    -5.711,
+    -7.447
    ],
    "bridge": false,
    "tunnel": false,
@@ -1065,8 +1065,8 @@
    "cls": "tertiary",
    "name": "",
    "at": [
-    -3.325,
-    -7.623
+    -3.336,
+    -7.627
    ],
    "bridge": false,
    "tunnel": false,
@@ -1080,8 +1080,8 @@
    "cls": "tertiary",
    "name": "Parade Road",
    "at": [
-    -6.452,
-    -1.621
+    -6.501,
+    -1.662
    ],
    "bridge": false,
    "tunnel": false,
@@ -1125,8 +1125,8 @@
    "cls": "tertiary",
    "name": "JP House Road",
    "at": [
-    -0.746,
-    -5.074
+    -0.736,
+    -5.066
    ],
    "bridge": false,
    "tunnel": false,
@@ -1140,8 +1140,8 @@
    "cls": "tertiary",
    "name": "Road No 9",
    "at": [
-    -3.541,
-    3.69
+    -3.54,
+    3.692
    ],
    "bridge": false,
    "tunnel": false,
@@ -1155,8 +1155,8 @@
    "cls": "tertiary",
    "name": "",
    "at": [
-    -8.019,
-    -6.984
+    -8.017,
+    -6.999
    ],
    "bridge": false,
    "tunnel": false,
@@ -1170,8 +1170,8 @@
    "cls": "tertiary",
    "name": "Feroze Gandhi Road",
    "at": [
-    1.187,
-    -4.163
+    1.029,
+    -4.185
    ],
    "bridge": false,
    "tunnel": false,
@@ -1185,8 +1185,8 @@
    "cls": "tertiary",
    "name": "Church Mall Road",
    "at": [
-    -4.045,
-    -7.381
+    -4.058,
+    -7.376
    ],
    "bridge": false,
    "tunnel": false,
@@ -1200,7 +1200,7 @@
    "cls": "tertiary",
    "name": "Hardhyan Singh Marg",
    "at": [
-    -3.064,
+    -3.063,
     4.101
    ],
    "bridge": false,
@@ -1215,8 +1215,8 @@
    "cls": "tertiary",
    "name": "",
    "at": [
-    -9.283,
-    -2.47
+    -9.281,
+    -2.514
    ],
    "bridge": false,
    "tunnel": false,
@@ -1230,14 +1230,28 @@
    "cls": "rail",
    "name": "New Delhi - Mathura",
    "at": [
-    2.58,
-    -3.89
+    2.478,
+    -3.918
    ],
    "bridge": false,
    "tunnel": false,
    "link": false,
    "keptLine": true,
-   "lines": 6
+   "lines": 4
+  },
+  {
+   "kind": "rail",
+   "cls": "rail",
+   "name": "",
+   "at": [
+    2.226,
+    -3.988
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
   },
   {
    "kind": "rail",
@@ -1286,8 +1300,8 @@
    "cls": "metro",
    "name": "Delhi Metro Yellow Line",
    "at": [
-    -2.682,
-    -7.391
+    -2.668,
+    -7.386
    ],
    "bridge": true,
    "tunnel": false,
@@ -1314,8 +1328,8 @@
    "cls": "metro",
    "name": "Airport Express Line",
    "at": [
-    -9.264,
-    -2.903
+    -9.263,
+    -2.912
    ],
    "bridge": false,
    "tunnel": true,
@@ -1328,8 +1342,8 @@
    "cls": "metro",
    "name": "Blue Line",
    "at": [
-    4.112,
-    0.64
+    4.162,
+    0.653
    ],
    "bridge": true,
    "tunnel": false,
@@ -1342,8 +1356,8 @@
    "cls": "metro",
    "name": "Delhi Metro Yellow Line",
    "at": [
-    -1.841,
-    -7.087
+    -1.865,
+    -7.096
    ],
    "bridge": false,
    "tunnel": true,
@@ -1356,8 +1370,8 @@
    "cls": "metro",
    "name": "Delhi Metro Yellow Line",
    "at": [
-    -1.088,
-    -5.683
+    -1.09,
+    -5.688
    ],
    "bridge": false,
    "tunnel": true,
@@ -1371,7 +1385,7 @@
    "name": "Blue Line",
    "at": [
     -3.64,
-    3.471
+    3.473
    ],
    "bridge": true,
    "tunnel": false,
@@ -1384,8 +1398,8 @@
    "cls": "rail",
    "name": "New Delhi - Ahmedabad Line",
    "at": [
-    -9.255,
-    -3.089
+    -9.257,
+    -3.04
    ],
    "bridge": false,
    "tunnel": false,
@@ -1398,8 +1412,8 @@
    "cls": "rail",
    "name": "New Delhi - Ahmedabad Line",
    "at": [
-    -8.633,
-    -2.072
+    -8.727,
+    -2.076
    ],
    "bridge": false,
    "tunnel": false,
@@ -1412,8 +1426,8 @@
    "cls": "metro",
    "name": "Delhi Metro Magenta Line",
    "at": [
-    -6.866,
-    -1.972
+    -6.934,
+    -2.001
    ],
    "bridge": true,
    "tunnel": false,
@@ -1426,22 +1440,22 @@
    "cls": "metro",
    "name": "Delhi Metro Pink Line",
    "at": [
-    1.144,
-    -4.169
+    0.989,
+    -4.19
    ],
-   "bridge": false,
+   "bridge": true,
    "tunnel": true,
    "link": false,
    "keptLine": false,
-   "lines": 2
+   "lines": 4
   },
   {
    "kind": "metro",
    "cls": "metro",
    "name": "Delhi Metro Pink Line",
    "at": [
-    -5.36,
-    -0.419
+    -5.32,
+    -0.341
    ],
    "bridge": true,
    "tunnel": false,
@@ -1455,7 +1469,7 @@
    "name": "Delhi Metro Pink Line",
    "at": [
     3.853,
-    -1.021
+    -1.013
    ],
    "bridge": true,
    "tunnel": false,
@@ -1468,8 +1482,8 @@
    "cls": "rail",
    "name": "Delhi Ring Railway - Goods Avoiding Line",
    "at": [
-    -5.342,
-    -0.384
+    -5.303,
+    -0.307
    ],
    "bridge": false,
    "tunnel": false,
@@ -1482,8 +1496,8 @@
    "cls": "metro",
    "name": "Delhi Metro Magenta Line",
    "at": [
-    -0.986,
-    -5.421
+    -0.983,
+    -5.414
    ],
    "bridge": false,
    "tunnel": true,
@@ -1494,24 +1508,10 @@
   {
    "kind": "metro",
    "cls": "metro",
-   "name": "Delhi Metro Violet Line",
-   "at": [
-    0.841,
-    -4.211
-   ],
-   "bridge": true,
-   "tunnel": false,
-   "link": false,
-   "keptLine": true,
-   "lines": 2
-  },
-  {
-   "kind": "metro",
-   "cls": "metro",
    "name": "Delhi Metro Pink Line (underground)",
    "at": [
-    3.05,
-    -3.76
+    2.962,
+    -3.785
    ],
    "bridge": false,
    "tunnel": true,
@@ -1524,8 +1524,8 @@
    "cls": "metro",
    "name": "Delhi–Meerut RRTS",
    "at": [
-    3.514,
-    -3.332
+    3.509,
+    -3.354
    ],
    "bridge": true,
    "tunnel": false,
@@ -1538,7 +1538,7 @@
    "cls": "metro",
    "name": "Rapid MetroRail Gurgaon",
    "at": [
-    -6.371,
+    -6.392,
     -7.7
    ],
    "bridge": true,
@@ -1581,7 +1581,7 @@
    "name": "Howrah - Delhi Railway",
    "at": [
     4.75,
-    1.579
+    1.544
    ],
    "bridge": false,
    "tunnel": false,
@@ -1592,184 +1592,168 @@
  ],
  "lanes": [
   [
-   -3.768,
-   -7.497
+   -3.784,
+   -7.49
   ],
   [
-   -7.456,
+   -7.532,
    -7.7
   ],
   [
-   -7.933,
-   -7.503
+   -7.924,
+   -7.553
   ],
   [
-   3.883,
-   -0.511
+   3.895,
+   -0.32
   ],
   [
-   0.021,
-   -4.447
+   0.008,
+   -4.457
   ],
   [
-   -3.477,
-   3.83
+   -3.476,
+   3.832
   ],
   [
-   -3.575,
-   3.616
+   -3.574,
+   3.617
   ],
   [
    -3.499,
-   3.781
+   3.783
   ],
   [
-   -3.588,
-   3.586
+   -3.587,
+   3.588
   ],
   [
-   -7.619,
+   -7.632,
    -7.7
   ],
   [
-   -5.863,
-   -7.58
-  ],
-  [
-   -5.891,
-   -7.605
+   -5.894,
+   -7.607
   ],
   [
    -5.918,
-   -7.628
+   -7.629
+  ],
+  [
+   -5.946,
+   -7.653
   ],
   [
    -4.622,
    1.282
   ],
   [
-   1.625,
-   -4.102
+   1.557,
+   -4.111
   ],
   [
-   1.702,
-   -4.091
+   1.635,
+   -4.101
   ],
   [
-   1.236,
-   -4.156
+   1.499,
+   -4.12
   ],
   [
-   1.507,
-   -4.118
+   3.495,
+   -3.423
   ],
   [
-   1.41,
-   -4.132
+   3.489,
+   -3.457
   ],
   [
-   1.469,
-   -4.124
+   3.089,
+   -3.749
   ],
   [
-   3.503,
-   -3.386
-  ],
-  [
-   3.491,
-   -3.444
-  ],
-  [
-   3.186,
-   -3.723
-  ],
-  [
-   3.127,
-   -3.739
-  ],
-  [
-   2.846,
-   -3.817
+   2.957,
+   -3.786
   ],
   [
    -3.782,
-   3.159
+   3.161
   ],
   [
-   -0.923,
-   -5.26
+   -0.925,
+   -5.263
   ],
   [
-   -3.912,
-   2.873
+   -3.911,
+   2.876
   ],
   [
-   -4.022,
-   2.636
+   -4.021,
+   2.638
   ],
   [
-   -4.043,
-   2.591
+   -4.042,
+   2.592
   ],
   [
-   -4.062,
-   2.55
+   -4.061,
+   2.551
   ],
   [
    -4.004,
-   2.674
+   2.675
   ],
   [
-   -3.985,
-   2.716
+   -3.984,
+   2.717
   ],
   [
    -3.873,
-   2.959
+   2.96
   ],
   [
-   -3.806,
-   3.107
+   -3.805,
+   3.109
   ],
   [
-   -4.08,
-   2.511
+   -4.079,
+   2.513
   ],
   [
    -3.93,
-   2.834
+   2.836
   ],
   [
-   -5.029,
-   -7.236
+   -5.066,
+   -7.243
   ],
   [
-   -4.823,
-   -7.195
+   -4.845,
+   -7.199
   ],
   [
-   -4.751,
-   -7.18
+   -4.768,
+   -7.184
   ],
   [
-   -6.959,
-   -4.973
+   -6.961,
+   -4.976
   ],
   [
-   -6.8,
-   -4.676
+   -6.797,
+   -4.669
   ],
   [
-   -3.52,
-   -7.6
+   -3.538,
+   -7.593
   ],
   [
    -4.131,
-   2.399
+   2.4
   ],
   [
-   0.078,
-   -4.4
+   0.06,
+   -4.415
   ],
   [
    -2.349,
@@ -1780,64 +1764,92 @@
    5.622
   ],
   [
-   3.57,
+   3.569,
    6.214
   ],
   [
-   -3.76,
-   3.208
+   -3.759,
+   3.21
   ],
   [
    3.973,
    4.911
   ],
   [
-   4.216,
+   4.217,
    3.164
   ],
   [
    4.095,
-   3.267
+   3.268
   ],
   [
-   4.623,
-   0.768
+   4.707,
+   0.789
   ],
   [
-   4.672,
-   0.781
+   4.75,
+   0.819
   ],
   [
-   4.254,
-   0.676
+   4.297,
+   0.687
   ],
   [
-   4.571,
-   0.755
+   4.643,
+   0.773
   ],
   [
-   -9.251,
-   -3.17
+   4.677,
+   0.782
   ],
   [
-   -7.468,
-   -2.024
-  ],
-  [
-   -7.529,
-   -2.026
-  ],
-  [
-   -8.044,
+   -6.606,
    -4.3
   ],
   [
-   -7.175,
+   -9.25,
+   -3.197
+  ],
+  [
+   -9.254,
+   -3.107
+  ],
+  [
+   -6.828,
+   -1.939
+  ],
+  [
+   -7.59,
+   -2.029
+  ],
+  [
+   -7.654,
+   -2.031
+  ],
+  [
+   -7.698,
+   -2.033
+  ],
+  [
+   -7.761,
+   -2.036
+  ],
+  [
+   -8.047,
    -4.3
   ],
   [
-   -6.697,
-   -1.829
+   -7.081,
+   -4.3
+  ],
+  [
+   -7.2,
+   -4.3
+  ],
+  [
+   -6.744,
+   -1.868
   ],
   [
    2.662,
@@ -1856,48 +1868,44 @@
    6.85
   ],
   [
-   -6.904,
-   -4.3
+   -6.924,
+   -4.908
   ],
   [
-   -6.923,
-   -4.905
+   -5.778,
+   -7.506
   ],
   [
-   -5.736,
-   -7.469
+   -5.809,
+   -7.533
   ],
   [
-   -5.766,
-   -7.496
+   -5.674,
+   -7.415
   ],
   [
-   -5.638,
-   -7.383
+   -5.646,
+   -7.391
   ],
   [
-   -5.608,
-   -7.357
+   -4.138,
+   -7.343
   ],
   [
-   -4.103,
-   -7.357
+   -4.013,
+   -7.395
   ],
   [
-   -3.999,
-   -7.401
+   -5.738,
+   -7.471
   ],
   [
-   -3.919,
-   -7.434
+   -5.833,
+   -7.554
   ],
   [
-   -5.697,
-   -7.435
-  ],
-  [
-   -8.149,
-   -6.205
+   -8.146,
+   -6.224
   ],
   [
    4.034,
@@ -1925,11 +1933,11 @@
   ],
   [
    4.052,
-   3.851
+   3.852
   ],
   [
    4.044,
-   3.95
+   3.951
   ],
   [
    4.084,
@@ -1937,7 +1945,7 @@
   ],
   [
    4.04,
-   4.016
+   4.015
   ],
   [
    4.047,
@@ -1945,75 +1953,95 @@
   ],
   [
    4.03,
-   4.15
+   4.149
   ],
   [
    4.027,
-   4.182
+   4.181
   ],
   [
    4.078,
-   3.499
+   3.5
   ],
   [
    4.01,
-   4.417
+   4.419
   ],
   [
    4.049,
    3.884
   ],
   [
-   4.361,
-   3.12
+   4.362,
+   3.119
   ],
   [
-   4.367,
-   0.704
+   4.403,
+   0.713
   ],
   [
    4.099,
    3.214
   ],
   [
-   4.465,
-   0.729
+   4.508,
+   0.74
   ],
   [
-   4.524,
-   0.744
+   4.583,
+   0.758
   ],
   [
    4.75,
    2.44
   ],
   [
-   4.284,
-   0.683
+   4.75,
+   1.201
   ],
   [
-   4.328,
-   0.694
+   4.75,
+   1.342
   ],
   [
-   4.157,
+   4.75,
+   1.057
+  ],
+  [
+   4.75,
+   1.01
+  ],
+  [
+   4.75,
+   1.623
+  ],
+  [
+   4.75,
+   1.271
+  ],
+  [
+   4.75,
+   1.09
+  ],
+  [
+   4.366,
+   0.704
+  ],
+  [
+   4.158,
    3.182
   ],
   [
-   4.39,
-   3.111
-  ],
-  [
-   4.725,
-   0.794
+   4.391,
+   3.11
   ],
   [
    4.445,
    3.094
   ],
   [
-   4.426,
-   0.719
+   4.46,
+   0.728
   ],
   [
    4.308,
@@ -2024,32 +2052,36 @@
    3.146
   ],
   [
-   -2.513,
-   -7.33
+   4.337,
+   0.697
   ],
   [
-   3.821,
-   -1.549
+   -2.528,
+   -7.335
   ],
   [
-   3.468,
-   -3.558
+   3.82,
+   -1.562
+  ],
+  [
+   3.458,
+   -3.609
   ],
   [
    3.594,
-   -2.929
+   -2.931
   ],
   [
-   3.461,
-   -3.593
+   3.478,
+   -3.511
   ],
   [
-   3.452,
-   -3.64
+   3.471,
+   -3.546
   ],
   [
-   3.481,
-   -3.494
+   3.451,
+   -3.644
   ],
   [
    3.221,
@@ -2076,20 +2108,16 @@
    5.666
   ],
   [
-   -9.256,
-   -3.061
+   -9.259,
+   -3.005
   ],
   [
-   -9.246,
-   -3.279
+   -9.245,
+   -3.321
   ],
   [
-   -9.258,
-   -3.014
-  ],
-  [
-   -9.249,
-   -3.212
+   -9.252,
+   -3.16
   ],
   [
    3.767,
@@ -2097,75 +2125,83 @@
   ],
   [
    3.908,
-   5.791
+   5.79
   ],
   [
    3.879,
    5.92
   ],
   [
-   -8.686,
-   -4.3
+   -1.03,
+   -5.533
   ],
   [
-   -8.603,
-   -4.3
+   -1.007,
+   -5.476
   ],
   [
-   -1.004,
-   -5.468
+   -0.953,
+   -5.336
   ],
   [
-   -1.032,
-   -5.539
+   -0.941,
+   -5.305
   ],
   [
-   -0.944,
-   -5.314
-  ],
-  [
-   -0.894,
-   -5.195
+   -0.893,
+   -5.194
   ],
   [
    -2.459,
    4.282
   ],
   [
-   -2.795,
-   4.181
+   -2.794,
+   4.182
   ],
   [
-   1.761,
-   -4.083
+   1.334,
+   -4.142
   ],
   [
-   1.591,
-   -4.107
+   1.434,
+   -4.129
   ],
   [
-   -5.502,
-   -7.33
+   1.263,
+   -4.152
   ],
   [
-   -0.863,
-   -5.169
+   -5.533,
+   -7.337
   ],
   [
-   -5.322,
-   -0.345
+   4.75,
+   0.912
+  ],
+  [
+   4.75,
+   0.854
+  ],
+  [
+   -0.855,
+   -5.164
+  ],
+  [
+   -5.281,
+   -0.262
   ],
   [
    3.712,
    6.079
   ],
   [
-   3.945,
-   0.521
+   3.938,
+   0.406
   ],
   [
    4.75,
-   1.948
+   1.949
   ],
   [
    -2.334,
@@ -2176,28 +2212,32 @@
    4.906
   ],
   [
-   -1.213,
-   -6.005
+   2.598,
+   -3.885
   ],
   [
-   -3.743,
-   3.245
+   -1.214,
+   -6.007
   ],
   [
-   -3.728,
-   3.279
+   -3.742,
+   3.247
   ],
   [
-   -3.672,
-   3.401
+   -3.727,
+   3.281
   ],
   [
-   -5.83,
-   -7.551
+   -3.671,
+   3.403
+  ],
+  [
+   -5.869,
+   -7.586
   ],
   [
    -3.414,
-   3.969
+   3.97
   ],
   [
    3.984,
@@ -2208,12 +2248,24 @@
    5.19
   ],
   [
-   4.085,
-   0.634
+   3.384,
+   -3.668
   ],
   [
-   2.617,
-   -3.88
+   4.15,
+   0.65
+  ],
+  [
+   2.665,
+   -3.867
+  ],
+  [
+   2.718,
+   -3.852
+  ],
+  [
+   0.88,
+   -4.206
   ],
   [
    4.073,
@@ -2221,7 +2273,7 @@
   ],
   [
    4.75,
-   2.306
+   2.309
   ],
   [
    3.372,
@@ -2232,6 +2284,10 @@
    4.719
   ],
   [
+   4.75,
+   1.154
+  ],
+  [
    -2.331,
    4.991
   ],
@@ -2240,11 +2296,11 @@
    5.41
   ],
   [
-   -0.803,
-   -5.121
+   -0.793,
+   -5.113
   ],
   [
-   -2.654,
+   -2.653,
    4.224
   ],
   [
@@ -2252,40 +2308,32 @@
    5.68
   ],
   [
-   -3.035,
+   -3.033,
    4.11
   ],
   [
-   -1.195,
-   -5.958
+   -1.197,
+   -5.964
   ],
   [
-   3.343,
-   -3.68
+   3.295,
+   -3.693
   ],
   [
-   -0.626,
-   -4.976
+   -5.129,
+   -7.256
   ],
   [
-   -5.104,
-   -7.251
+   -5.998,
+   -7.699
   ],
   [
-   -5.796,
-   -7.521
-  ],
-  [
-   -5.969,
-   -7.673
-  ],
-  [
-   4.615,
+   4.617,
    3.041
   ],
   [
-   4.481,
-   3.083
+   4.482,
+   3.082
   ],
   [
    -2.38,
@@ -2298,10 +2346,6 @@
   [
    -2.323,
    5.07
-  ],
-  [
-   -2.326,
-   5.04
   ],
   [
    -2.396,
@@ -2320,7 +2364,11 @@
    5.585
   ],
   [
-   3.536,
+   -0.83,
+   -5.143
+  ],
+  [
+   3.535,
    6.246
   ],
   [
@@ -2328,24 +2376,12 @@
    6.168
   ],
   [
-   2.743,
-   -3.845
-  ],
-  [
    -0.924,
    6.85
   ],
   [
-   -6.325,
-   -1.513
-  ],
-  [
    3.307,
    6.463
-  ],
-  [
-   -6.585,
-   -1.733
   ],
   [
    3.941,
@@ -2372,7 +2408,7 @@
    5.726
   ],
   [
-   3.663,
+   3.662,
    6.126
   ],
   [
@@ -2380,56 +2416,60 @@
    5.799
   ],
   [
-   -2.966,
-   4.13
+   -2.965,
+   4.131
   ],
   [
-   -2.922,
+   -2.92,
    4.144
   ],
   [
-   -2.877,
+   -2.875,
    4.157
   ],
   [
-   -3.14,
-   4.078
+   -3.138,
+   4.079
   ],
   [
-   -3.097,
-   4.091
+   -3.095,
+   4.092
   ],
   [
-   -3.398,
+   -3.395,
    4.001
   ],
   [
-   -3.254,
+   -3.252,
    4.044
   ],
   [
-   -3.289,
-   4.033
+   -3.287,
+   4.034
   ],
   [
    -0.502,
    6.85
   ],
   [
+   -4.096,
+   -7.36
+  ],
+  [
    3.811,
-   5.984
+   5.985
   ],
   [
    -3.696,
-   3.348
+   3.35
   ],
   [
-   -3.711,
-   3.317
+   -3.71,
+   3.318
   ],
   [
-   -3.605,
-   3.548
+   -3.604,
+   3.55
   ],
   [
    4.015,
@@ -2440,11 +2480,15 @@
    5.901
   ],
   [
-   -3.679,
-   -7.534
+   1.468,
+   -4.124
   ],
   [
-   -2.299,
+   -3.692,
+   -7.528
+  ],
+  [
+   -2.298,
    5.302
   ],
   [
@@ -2452,76 +2496,80 @@
    5.247
   ],
   [
-   -8.732,
+   4.75,
+   1.409
+  ],
+  [
+   -8.798,
    -4.3
   ],
   [
-   3.3,
-   -3.691
+   3.182,
+   -3.724
+  ],
+  [
+   3.913,
+   -0.022
   ],
   [
    -0.096,
    6.85
   ],
   [
-   -4.146,
-   2.367
+   -4.145,
+   2.369
   ],
   [
-   -4.1,
-   2.466
+   -4.099,
+   2.468
   ],
   [
-   -3.949,
-   2.794
+   -3.948,
+   2.795
   ],
   [
    3.109,
-   6.651
+   6.652
   ],
   [
    -0.621,
    6.85
   ],
   [
-   1.557,
-   -4.112
+   4.75,
+   1.731
   ],
   [
    -3.558,
-   3.651
+   3.653
   ],
   [
-   -1.05,
-   -5.586
+   -1.048,
+   -5.581
   ],
   [
-   -1.616,
-   -7.006
+   -1.629,
+   -7.01
   ],
   [
-   1.073,
-   -4.179
-  ],
-  [
-   -2.69,
-   -7.394
+   -2.702,
+   -7.398
   ],
   [
    -0.048,
    6.85
   ],
   [
-   -4.658,
-   1.188
+   -4.659,
+   1.187
   ],
   [
    -4.557,
    1.453
   ],
   [
-   -4.31,
-   2.012
+   -4.309,
+   2.013
   ],
   [
    3.923,
@@ -2529,67 +2577,43 @@
   ],
   [
    -7.964,
-   -7.316
+   -7.313
   ],
   [
-   -5.944,
-   -7.651
+   -5.973,
+   -7.676
   ],
   [
-   -3.522,
-   3.732
+   -3.521,
+   3.733
   ],
   [
-   -3.428,
-   3.938
+   -3.427,
+   3.94
   ],
   [
-   4.75,
-   1.689
-  ],
-  [
-   1.289,
-   -4.149
-  ],
-  [
-   1.118,
-   -4.173
+   0.964,
+   -4.194
   ],
   [
    4.75,
-   2.276
-  ],
-  [
-   -1.554,
-   -6.883
-  ],
-  [
-   3.225,
-   -3.712
-  ],
-  [
-   -8.666,
-   -2.074
+   2.275
   ],
   [
    -1.817,
    5.864
   ],
   [
-   -1.064,
-   -5.621
+   -1.062,
+   -5.617
   ],
   [
    -2.359,
    4.713
   ],
   [
-   4.219,
-   0.667
-  ],
-  [
-   0.882,
-   -4.205
+   4.262,
+   0.678
   ]
  ]
 }
