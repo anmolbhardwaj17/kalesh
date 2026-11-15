@@ -1059,3 +1059,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 20:58 [P2-121] added: District zoning map: which buildings belong where, with transitions (the style heat map)
 - 2026-11-15 20:58 order set: P2-084, P2-121, P2-113, P2-114, P2-108, P2-079, P2-116, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101
 - 2026-11-15 21:01 [P2-122] added: Unbiased audit of the whole Kalesh build system (pipelines, rules, direction, quality bar)
+- 2026-11-15 21:04 [P2-119] start (attempt 1): Reel renderer v2: owner's text styles, title card, old-build before shots, grade
+- 2026-11-15 21:04 [P2-119] done: Motion engine on Remotion reads edit.json timelines: live game plates, clean-matte cutouts, the owner's locked text system, simple bright and dark collage presets, old-build before plates, landscape and vertical; prims.gd crash fix. India Gate sample 6/10 by its builder; place only, clean, still soft in pacing and light. Self-check: typecheck, vitest 1278, Godot 209, quick 17/17.
