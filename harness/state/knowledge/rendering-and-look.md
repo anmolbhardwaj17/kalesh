@@ -96,3 +96,4 @@ Since about midnight of 2026-11-11 (IST; the cause is not known, it was not so f
 - Golden hour warmth comes only from the sun colour, the sky halo and the fog sun scatter; an orange fog colour or a grade push tints the whole frame (owner 2026-11-15, P2-105).
 - Shadow dots: Godot's soft filter Low over a wide shadow_blur (1.6) draws halftone dots in every penumbra; Medium and High barely help and cost 1.3 to 3.7 ms in the busiest building views. Lower the blur instead (1.0). (P2-105)
 - Night road: dry asphalt keeps its day roughness; the P2-075 night sheen (roughness 0.38, F0 0.62, lamp specular 1.6) read as a wet mirror. (P2-105)
+- Night lamps on a matte road: SPOT_SPEC 0.9 gives a broad dim lobe and keeps the CP night view at 0.152 mean luma (floor 0.15); 0.6 read 0.147. (P2-105)
