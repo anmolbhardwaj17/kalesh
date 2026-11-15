@@ -817,3 +817,7 @@ By: builder, P2-104.
 ## 2026-11-15: Owner notes become rules, and a district zoning map (owner)
 - Every owner note is generalised into a rule in the matching rulebook that the checks enforce everywhere (CLAUDE.md loop step 2); tasks only fix instances.
 - District zoning (P2-121, Fable): replace the noisy 100 m OSM rule grid with a smooth district map with a building set per zone and blend belts, new Lutyens and princely archetypes, princely houses as named buildings, a dashboard heat map and a zone-fit check. Chosen over a fixed 1 or 2 km grid because real districts follow roads and land use, not squares; this is how open-world games zone a city.
+
+## 2026-11-15: Fable limit raised to 60 (owner: "don't think about the Fable budget, I have 2 weekly resets; use some more, not for everything, but whatever is necessary")
+- Fable still only for core systems, audits, 3rd attempts and hard bugs; the limit is no longer the reason to avoid it there.
+- Audit results (reel engine P2-120, whole system P2-122) are delivered as a private page plus a dashboard notice with the link, so the owner finds them after the terminal scrolls; direction-level items wait for his picks, clear defects go into the queue as rules plus tasks.
