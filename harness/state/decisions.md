@@ -769,3 +769,7 @@ By: builder, P2-104.
 ## 2026-11-15: Marketing reels set up as a standing pipeline (owner: "lets have this setup ... achievable all the time and instructions are not passed everyday")
 - Standing instructions live in files, not in daily briefs: harness/design/REELS.md (agreed rules), harness/design/CINEMATOGRAPHY.md (craft guide and storyboard format), .claude/agents/director.md (the director agent, Opus, plans and reviews each reel). Build of the camera rig and reel renderer: P2-107.
 - After the test reel is approved by the owner, the orchestrator loop gets a daily step: at about 18:00 spawn the director (PLAN), render with reel.mjs, director REVIEW, at most one re-render, ready by 18:30 for a 19:00 to 20:00 post. The render takes the heavy lock and counts toward the machine load limit.
+
+## 2026-11-15: Night shop interiors: use the owner's uploaded night images for now
+- Owner: "as of now let's use this. But keep a note of it. Later on ask me for sure." The uploaded night interior images are used as they are; where one does not line up with its day image, the dusk crossfade may ghost.
+- Open idea to ask the owner again (task P2-109): drop separate night images and let the game make night from each day image (darken, tube light glow, a little warm bulb), one image per room, perfect alignment at dusk; keep hand-made night images only where they line up.

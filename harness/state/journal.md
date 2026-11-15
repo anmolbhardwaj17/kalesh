@@ -876,3 +876,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 17:08 [P2-108] added: Stable building cost check: median of more pairs, outlier drop
 - 2026-11-15 17:08 [P2-104] start (attempt 1): Last building cost cut, lime-green weed patches, hot tube lights
 - 2026-11-15 17:08 [P2-104] done: Kit roughness in UV2, grime only on walls, rising damp near the ground, flakes fade by distance, module LODs nearer; weeds small, dull olive and khaki; planter strip as dusty soil and grass; softer tubes; night haveli door keeps relief. Verifier: visuals pass (REALITY_MATCH 7.8, lowest 7), lime patches and green strip gone; city_buildings_busiest passes about 2 runs in 3 at 2 ms (scenario noise; robust check in P2-108). typecheck, test, quick ok.
+- 2026-11-15 17:20 [P2-109] added: Ask the owner: game-made night shop interiors from the day images
