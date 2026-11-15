@@ -990,3 +990,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 19:30 mentor message mmwhwjb67 handled: Dropped the retro caption label; captions stay the plain film subtitle (one white line in a translucent black box).
 - 2026-11-15 19:21 [P2-119] added: Reel renderer v2: owner's text styles, title card, old-build before shots, grade
 - 2026-11-15 19:21 order set: P2-119, P2-069, P2-083, P2-084
+- 2026-11-15 19:31 [P2-119] edited: desc+, accept+
