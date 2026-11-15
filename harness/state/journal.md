@@ -1152,3 +1152,15 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 22:14 mentor message mmwi2etth handled: Agreed: GTA-style detail, more detail can be added to other streets later. Map design started on Fable (P2-185).
 - 2026-11-15 22:14 [P2-185] added: Whole-map design: the final Kalesh map on paper, in reviewed stages
 - 2026-11-15 22:14 [P2-185] start (attempt 1): Whole-map design: the final Kalesh map on paper, in reviewed stages
+- 2026-11-15 22:16 mentor message mmwi2gb4r handled: Yes: famous landmarks stay real and recognisable; everyday streets, galis and markets are inspired by real ones with invented Delhi-sounding names. Sent to the map designer.
+- 2026-11-15 22:17 mentor message mmwi2ialu handled: Noted: detail over speed on the map design.
+- 2026-11-15 22:17 mentor message mmwi2iwm7 handled: Yes: the map designer now saves every draft map and reference picture to harness/reports/mapdesign/, which the dashboard's live strip shows.
+- 2026-11-15 22:18 mentor message mmwi2jwce handled: Sent to the map designer: elevation (Ridge, floodplain, Raisina Hill, flyovers, Metro heights), hydrology (Yamuna, drains, baolis, monsoon waterlogging), tunnels and underground (Pragati Maidan, underpasses, subways) as their own layers.
+- 2026-11-15 22:20 mentor message mmwi2lqnz handled: Agreed and made a rule: game frames judge craft only, content always from real Delhi photos.
+- 2026-11-15 22:21 mentor message mmwi2nl2v handled: Sent to the Fable map designer; my rule is marked a draft until its REFERENCE_RULE.md replaces it.
+- 2026-11-15 22:28 mentor message mmwi2wb3x handled: No Noida, recorded. Drive-time targets sent to the map designer: car end to end 12 to 15 min, auto legs 5 min or less, centre stays true scale.
+- 2026-11-15 22:28 mentor message mmwi2un7d handled: Gurgaon (Cyber City), the airport and Qutub are in the design; Noida stays out.
+- 2026-11-15 22:29 mentor message mmwi2xt5w handled: Right. Told the map designer every earlier decision, the 8 km rule included, is open to challenge with a clear recommendation and costs.
+- 2026-11-15 23:09 mentor message mmwi4d6vz handled: Drafts show on the dashboard now; when the design finishes, every draft goes into git under harness/design/map/history/ and the key ones into the progress album.
+- 2026-11-15 23:25 mentor message mmwi4xj0a handled: Sent to the Fable map designer as review round 1: keep the upper Ridge Road, real heights for the whole map, and every gap defined (playable, drive-through, backdrop, forest, river or edge) with no white space.
+- 2026-11-15 23:30 mentor message mmwi54czx handled: Sent to the map designer: a full railway plan (lines, map edges, running trains, stations, one or two phataks) and the Metro split (skyline everywhere, gates as fast travel, 2 or 3 full stations).
