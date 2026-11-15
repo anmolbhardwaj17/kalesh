@@ -8,7 +8,7 @@ Status: being refined. Nothing is built until a test reel is shown and Anmol agr
 - Vertical 9:16 (1080x1920) for Reels and Shorts; 16:9 cut for Twitter when useful.
 - On-screen text and captions in English.
 - Work in progress may be shown (before and after, devlog), not only finished places.
-- Real images for comparisons: good-looking photos from online are fine for these sample reels (Anmol 2026-11-15); keep a note of each source.
+- Real images for comparisons: Google or Esri satellite views and good-looking photos from online are fine at this stage (Anmol 2026-11-15: no licensing worry for now; he adds credits in the caption). Keep a note of each source for the caption.
 - Pace is picked per reel: slow and moody for world reels, fast and snappy for tech and comparison reels. Cinematic like a fast-cut film: cuts on the beat, match cuts on shape, whip pans, speed ramps, hard cut to black before the title.
 - Music: Instagram reels are cut to a tempo and the sound is added in the app; Twitter needs royalty-free or AI music baked in.
 - Anmol posts; Claude prepares the video, a cover frame and a caption.
