@@ -830,3 +830,6 @@ By: builder, P2-104.
 
 ## 2026-11-15: Usage saver until the weekly reset (owner at 91 percent with a day left)
 - Let the in-flight work finish (material library, benchmark board, the two Fable audits; stopping them would waste what they already spent). Then one builder at a time until the reset, no new Fable runs, verifier only for look tasks on Sonnet. Recorded as a mode in CLAUDE.md.
+
+## 2026-11-15: Both Fable audits delivered
+- System audit (S1 to S25) and reel audit (R1 to R27) are kept in git under harness/design/audits/ (reports/ is gitignored, so they would not survive a cleanup) and published to the owner as private pages, linked from a dashboard notice. Direction-level items wait for his picks; clear defects are fixed as system changes. First one done: repeated --accept flags were dropped by task.mjs (PR 104).
