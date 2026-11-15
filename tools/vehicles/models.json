@@ -1,0 +1,458 @@
+{
+ "_doc": "The owner's vehicle models (P2-054) and how tools/vehicles/build.mjs makes each game-ready. file: in assets_inbox/vehicles_raw (gitignored). card: the asset id (model_veh_*). kind: the game kind (auto, scooter, moto, hatch, sedan, suv, mpv, van, bus, truck, pickup, ambulance). role: player (LOD0 at most 25k triangles) or traffic (12k). length: real length in metres. rot: degrees [x, y, z] that stand it up with its front to -Z. wheels: wheel count. parody: the invented make and model the game shows (never the real brand). status: build (made and checked) or reject (left out, with why).",
+ "models": [
+  {
+   "id": "auto_rickshaw",
+   "file": "autorikshaw_-_indian_tuk_tuk.glb",
+   "card": "model_veh_auto_rickshaw",
+   "kind": "auto",
+   "role": "player",
+   "length": 2.63,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 3,
+   "parody": {
+    "make": "Bajrang",
+    "model": "Tez 3W"
+   },
+   "wheelAt": [
+    [
+     0,
+     0.22,
+     -1.09,
+     0.225,
+     0.14
+    ],
+    [
+     0.53,
+     0.22,
+     0.715,
+     0.225,
+     0.14
+    ],
+    [
+     -0.53,
+     0.22,
+     0.715,
+     0.225,
+     0.14
+    ]
+   ],
+   "status": "build"
+  },
+  {
+   "id": "alto800",
+   "file": "2020_maruti_suzuki_alto_800.glb",
+   "card": "model_veh_alto800",
+   "kind": "hatch",
+   "role": "traffic",
+   "length": 3.43,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Maroota",
+    "model": "Aalu 800"
+   },
+   "status": "build"
+  },
+  {
+   "id": "dzire",
+   "file": "2022_maruti_suzuki_swift_dzire.glb",
+   "card": "model_veh_dzire",
+   "kind": "sedan",
+   "role": "traffic",
+   "length": 3.995,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Maroota",
+    "model": "Swish Desire"
+   },
+   "status": "build"
+  },
+  {
+   "id": "baleno",
+   "file": "2022_maruti_suzuki_baleno.glb",
+   "card": "model_veh_baleno",
+   "kind": "hatch",
+   "role": "traffic",
+   "length": 3.99,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Maroota",
+    "model": "Balloono"
+   },
+   "status": "build",
+   "erase": [
+    {
+     "at": [
+      0,
+      0.63,
+      -1.95
+     ],
+     "size": [
+      0.2,
+      0.16,
+      0.14
+     ],
+     "parts": "grill"
+    }
+   ]
+  },
+  {
+   "id": "ola_scooter",
+   "file": "ola_electric_activa.glb",
+   "card": "model_veh_ola_scooter",
+   "kind": "scooter",
+   "role": "player",
+   "length": 1.86,
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "wheels": 2,
+   "parody": {
+    "make": "Ullu",
+    "model": "E-Zip"
+   },
+   "status": "build",
+   "flat": "^main_color|^second_color",
+   "classes": {
+    "^Base\\b": "paint",
+    "^Second\\b": "trim"
+   },
+   "keepBadges": true,
+   "drop": "Material #20|Material #15"
+  },
+  {
+   "id": "royal_enfield_b",
+   "file": "royal_enfield_classic_350.glb",
+   "card": "model_veh_royal_enfield_b",
+   "kind": "moto",
+   "role": "traffic",
+   "length": 2.145,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 2,
+   "parody": {
+    "make": "Shahi",
+    "model": "Thumper 350"
+   },
+   "status": "build",
+   "flat": "Cube_texture_0",
+   "classes": {
+    "^texture\\b": "paint"
+   },
+   "keepBadges": true
+  },
+  {
+   "id": "royal_enfield_a",
+   "file": "atif_royal_enfield.glb",
+   "card": "model_veh_royal_enfield_a",
+   "kind": "moto",
+   "role": "traffic",
+   "length": 2.145,
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "wheels": 2,
+   "parody": {
+    "make": "Shahi",
+    "model": "Thumper Old"
+   },
+   "status": "reject",
+   "reason": "Kept the Classic 350 model instead: this one is a 1.5 million triangle single material scan that reads worse.",
+   "rawTriangles": 1495308
+  },
+  {
+   "id": "indian_bus",
+   "file": "indian__bus.glb",
+   "card": "model_veh_indian_bus",
+   "kind": "bus",
+   "role": "traffic",
+   "length": 12.0,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Akbar Leyline",
+    "model": "Nagar Seva"
+   },
+   "status": "reject",
+   "reason": "A cream and purple long-distance coach, not a Delhi city bus, and its 78 thin panel materials break up into holes from the 15 m level down. The DTC low-floor bus stays procedural until a city bus model arrives (card model_veh_dtc_lowfloor_bus).",
+   "rawTriangles": 50236
+  },
+  {
+   "id": "innova",
+   "file": "2013_-_2015_toyota_kijang_innova_2.5_v_kun40r.glb",
+   "card": "model_veh_innova",
+   "kind": "mpv",
+   "role": "player",
+   "length": 4.585,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Tayoyo",
+    "model": "Nayova"
+   },
+   "status": "build",
+   "classes": {
+    "^Ban\\.": "tyre",
+    "mica_lampu|LAMPU|innerside_lamp|light_inside": "lamp",
+    "crome|SILVERRIM": "metal",
+    "whiteplate": "plate"
+   }
+  },
+  {
+   "id": "ertiga",
+   "file": "2022_suzuki_ertiga.glb",
+   "card": "model_veh_ertiga",
+   "kind": "mpv",
+   "role": "player",
+   "length": 4.395,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Maroota",
+    "model": "Yatriga"
+   },
+   "status": "build"
+  },
+  {
+   "id": "eeco",
+   "file": "2024_maruti_suzuki_eeco.glb",
+   "card": "model_veh_eeco",
+   "kind": "van",
+   "role": "traffic",
+   "length": 3.675,
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Maroota",
+    "model": "Ekko"
+   },
+   "status": "build"
+  },
+  {
+   "id": "ambassador",
+   "file": "hindustan_ambassador.glb",
+   "card": "model_veh_ambassador",
+   "kind": "sedan",
+   "role": "traffic",
+   "length": 4.325,
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Rajpath Motors",
+    "model": "Embassy"
+   },
+   "status": "build"
+  },
+  {
+   "id": "honda_city",
+   "file": "honda_city_2017.glb",
+   "card": "model_veh_honda_city",
+   "kind": "sedan",
+   "role": "traffic",
+   "length": 4.44,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Udta",
+    "model": "Metro"
+   },
+   "status": "reject",
+   "reason": "One sedan is enough (owner: one great model per type): the Swish Desire covers it; this file also ships at a broken scale (1500 units long, a stray part).",
+   "rawTriangles": 27314
+  },
+  {
+   "id": "triber",
+   "file": "renault_triber.glb",
+   "card": "model_veh_triber",
+   "kind": "mpv",
+   "role": "traffic",
+   "length": 3.99,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Renolt",
+    "model": "Tribal"
+   },
+   "status": "reject",
+   "reason": "Duplicate type: a compact MPV next to the Yatriga and Nayova adds little; left out to keep the set lean.",
+   "rawTriangles": 680228
+  },
+  {
+   "id": "scorpio_n",
+   "file": "2022_mahindra_scorpio-n.glb",
+   "card": "model_veh_scorpio_n",
+   "kind": "suv",
+   "role": "traffic",
+   "length": 4.662,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Mahabali",
+    "model": "Bichhoo-N"
+   },
+   "status": "build"
+  },
+  {
+   "id": "endeavour",
+   "file": "2018_ford_everestendeavour.glb",
+   "card": "model_veh_endeavour",
+   "kind": "suv",
+   "role": "traffic",
+   "length": 4.903,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Pharad",
+    "model": "Koshish"
+   },
+   "status": "reject",
+   "reason": "Duplicate type: the Bichhoo-N is the one big SUV; a second adds memory for little.",
+   "rawTriangles": 212958
+  },
+  {
+   "id": "ambulance",
+   "file": "ambulance.glb",
+   "card": "model_veh_ambulance",
+   "kind": "ambulance",
+   "role": "traffic",
+   "length": 5.2,
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Zor",
+    "model": "Sevak Care"
+   },
+   "drop": "^[^|]*\\|[^|]*\\|(BASE|01_-_Default)$",
+   "status": "build"
+  },
+  {
+   "id": "mini_truck",
+   "file": "mini-truck.glb",
+   "card": "model_veh_mini_truck",
+   "kind": "pickup",
+   "role": "traffic",
+   "length": 4.7,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "wheels": 4,
+   "parody": {
+    "make": "Titli",
+    "model": "Chhotu"
+   },
+   "status": "reject",
+   "rawTriangles": 153449,
+   "reason": "A flat, untextured red cab with toy proportions: it does not read as a Delhi loader (Tata Ace type) next to the real thing. Loaders stay procedural until a better model arrives (card model_veh_tata_ace)."
+  },
+  {
+   "id": "indian_truck",
+   "file": "indian_truck.glb",
+   "card": "model_veh_indian_truck",
+   "kind": "truck",
+   "role": "traffic",
+   "length": 8.5,
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "wheels": 6,
+   "parody": {
+    "make": "Titli",
+    "model": "Haulmaster"
+   },
+   "status": "reject",
+   "rawTriangles": 207757,
+   "reason": "Its hand-painted panels are see-through textures layered over the cab and body (18 materials marked metal); in the one-atlas bake the cab and boards draw dark at every distance, so the decoration that makes it a Delhi truck is lost. Trucks stay procedural until a cleaner truck model arrives (cards model_veh_water_tanker, model_veh_garbage_truck or a redo of this one)."
+  },
+  {
+   "id": "tata_truck",
+   "file": "white_and_blue_tata_truck_3d_model_free.glb",
+   "card": "model_veh_tata_truck",
+   "kind": "truck",
+   "role": "traffic",
+   "length": 8.0,
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "wheels": 6,
+   "parody": {
+    "make": "Titli",
+    "model": "Blue Line"
+   },
+   "status": "reject",
+   "rawTriangles": 2041616,
+   "reason": "Tested: a 2 million triangle single material scan; at the 12k traffic budget its one texture tears across the scan seams (the white cab is smeared with blue at 2 and 15 m, harness/reports/vehicles/ab_tata_truck.jpg). Trucks stay procedural until a modelled (not scanned) truck arrives."
+  }
+ ]
+}

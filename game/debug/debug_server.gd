@@ -317,6 +317,9 @@ func state() -> Dictionary:
 		if "heading" in p:
 			player["heading"] = p.heading
 			player["speed"] = p.speed
+		# P2-054: the delivered vehicle model drawn ("" for the procedural stand-in)
+		if "model_id" in p:
+			player["model"] = p.model_id
 	var cam := get_viewport().get_camera_3d()
 	var camera = null
 	if cam != null:

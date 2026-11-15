@@ -12,6 +12,8 @@ extends Node3D
 const LaneRouter := preload("res://ai/lane_router.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const KitGeo := preload("res://scenes/standin/geo.gd")
+const VehicleSet := preload("res://vehicles/vehicle_set.gd")
+const Buildings := preload("res://world/systems/buildings.gd")
 
 ## Cruise speed per mode, m/s (light traffic in town).
 const SPEED := {"car": 10.0, "auto": 8.0, "two_wheeler": 8.5}
@@ -33,6 +35,8 @@ var audit := {}
 var opts := {}
 var _rng := RandomNumberGenerator.new()
 var _meshes := {}
+## Delivered vehicle models in use by asset id: count of agents (info().models).
+var models_used := {}
 var _next_id := 0
 
 
@@ -51,7 +55,9 @@ func _ready() -> void:
 func start(o: Dictionary) -> Dictionary:
 	stop()
 	opts = {"count": int(o.get("count", 24)), "radius": float(o.get("radius", 220.0)), "seed": int(o.get("seed", 7)),
-		"mix": o.get("mix", {"car": 0.4, "auto": 0.3, "two_wheeler": 0.3})}
+		"mix": o.get("mix", {"car": 0.4, "auto": 0.3, "two_wheeler": 0.3}),
+		# P2-054 perf probe: "parked" draws every body with the parked mesh (LOD1 base), as 60 parked vehicles would
+		"mesh": str(o.get("mesh", "traffic"))}
 	if o.get("at") is Array and (o.at as Array).size() >= 2:
 		opts["at"] = Vector3(float(o.at[0]), 0.0, float(o.at[1]))
 	_rng.seed = int(opts.seed)
@@ -71,6 +77,7 @@ func stop() -> void:
 		if is_instance_valid(a.node):
 			(a.node as Node).queue_free()
 	agents.clear()
+	models_used.clear()
 
 
 ## {on, count, agents: [{id, mode, piece, modes, pos, speed, dist}], audit}
@@ -81,7 +88,7 @@ func info() -> Dictionary:
 		var pos: Vector3 = (a.node as Node3D).global_position if is_instance_valid(a.node) else Vector3.ZERO
 		list.append({"id": a.id, "mode": a.mode, "piece": a.piece, "modes": p.get("modes", []), "cls": p.get("cls", ""),
 			"pos": [pos.x, pos.y, pos.z], "speed": a.speed, "dist": a.dist})
-	return {"on": running, "count": agents.size(), "agents": list, "audit": audit}
+	return {"on": running, "count": agents.size(), "agents": list, "audit": audit, "models": models_used}
 
 
 func _tick(dt: float) -> void:
@@ -194,7 +201,7 @@ func _put_down(a: Dictionary) -> bool:
 	if not is_instance_valid(a.node):
 		var m := MeshInstance3D.new()
 		m.name = "Agent%d" % a.id
-		m.mesh = _mesh_for(a.mode, int(a.id))
+		m.mesh = _mesh_for(a.mode, int(a.id), Buildings.kit_of_tile(p2.get("tile")))
 		add_child(m)
 		a.node = m
 	(a.node as Node3D).visible = true
@@ -259,8 +266,16 @@ func _pick_mode() -> String:
 	return "car"
 
 
-## A stand-in body per mode from the parts kit (cars in three paints), built once.
-func _mesh_for(mode: String, id: int) -> Mesh:
+## The body of an agent: a delivered model from the vehicle set for its mode and area kit (P2-054; its own rng per
+## agent, so the traffic's own draws do not change), else a stand-in per mode from the parts kit (cars in three
+## paints), built once.
+func _mesh_for(mode: String, id: int, kit := "") -> Mesh:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash([int(opts.get("seed", 7)), id, "vehicle"])
+	var pk := VehicleSet.pick("traffic", mode, kit, r)
+	if not pk.is_empty():
+		models_used[pk.id] = int(models_used.get(pk.id, 0)) + 1
+		return VehicleSet.mesh(pk, "parked" if str(opts.get("mesh", "")) == "parked" else "traffic")
 	var key := mode if mode != "car" else "car%d" % (id % 3)
 	if _meshes.has(key):
 		return _meshes[key]

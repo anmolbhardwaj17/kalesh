@@ -964,12 +964,15 @@
       "created": "2026-11-14T15:52:18.472Z",
       "promptAt": "2026-11-14T16:05:12.388Z",
       "review": {
-        "at": "2026-11-14T16:44:14.952Z",
-        "verdict": "ok",
-        "note": "Good one-point room, symmetric, text is on the card",
+        "at": "2026-11-15T00:27:17.603Z",
+        "verdict": "redo",
+        "note": "Remove the painted shop name and any lettering, so every sweet shop can use it and it can be mirrored.",
         "ingestedAt": "2026-11-14T16:40:57.338Z",
-        "fit": "pending",
-        "fitNote": "scene check when wired (P2-032/P2-056)"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.603Z",
+        "note": "Remove the painted shop name and any lettering, so every sweet shop can use it and it can be mirrored."
       }
     },
     {
@@ -999,12 +1002,15 @@
       "created": "2026-11-14T15:52:18.624Z",
       "promptAt": "2026-11-14T16:05:12.514Z",
       "review": {
-        "at": "2026-11-14T18:58:25.114Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.309Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:50:17.098Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.308Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1034,12 +1040,15 @@
       "created": "2026-11-14T15:52:18.789Z",
       "promptAt": "2026-11-14T16:05:12.786Z",
       "review": {
-        "at": "2026-11-14T16:44:14.996Z",
-        "verdict": "ok",
-        "note": "Good, saree shelves, centred",
+        "at": "2026-11-15T00:27:17.562Z",
+        "verdict": "redo",
+        "note": "Counter or cloth bolts at the front instead of the white floor mattress with bolsters in the front third (reads as a bed in the doorway). No painted shop name or lettering.",
         "ingestedAt": "2026-11-14T16:33:31.937Z",
-        "fit": "pending",
-        "fitNote": "scene check when wired (P2-032/P2-056)"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.562Z",
+        "note": "Counter or cloth bolts at the front instead of the white floor mattress with bolsters in the front third (reads as a bed in the doorway). No painted shop name or lettering."
       }
     },
     {
@@ -1069,12 +1078,15 @@
       "created": "2026-11-14T15:52:19.047Z",
       "promptAt": "2026-11-14T16:05:12.978Z",
       "review": {
-        "at": "2026-11-14T18:58:25.323Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.385Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:44:58.009Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.384Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1139,12 +1151,15 @@
       "created": "2026-11-14T15:52:19.295Z",
       "promptAt": "2026-11-14T16:05:13.396Z",
       "review": {
-        "at": "2026-11-14T18:58:25.462Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.457Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:46:27.685Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.456Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1209,12 +1224,15 @@
       "created": "2026-11-14T15:52:19.798Z",
       "promptAt": "2026-11-14T16:05:13.938Z",
       "review": {
-        "at": "2026-11-14T18:58:25.652Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.527Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:52:25.213Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.527Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1279,12 +1297,15 @@
       "created": "2026-11-14T15:52:20.080Z",
       "promptAt": "2026-11-14T16:05:14.243Z",
       "review": {
-        "at": "2026-11-14T18:58:25.863Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.597Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:47:55.388Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.597Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1349,12 +1370,15 @@
       "created": "2026-11-14T15:52:20.293Z",
       "promptAt": "2026-11-14T16:05:14.405Z",
       "review": {
-        "at": "2026-11-14T18:58:26.072Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.667Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:50:09.996Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.666Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1419,12 +1443,15 @@
       "created": "2026-11-14T15:52:20.524Z",
       "promptAt": "2026-11-14T16:05:14.563Z",
       "review": {
-        "at": "2026-11-14T18:58:26.285Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.740Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:44:45.203Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.739Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1454,12 +1481,15 @@
       "created": "2026-11-14T15:52:20.672Z",
       "promptAt": "2026-11-14T16:05:14.690Z",
       "review": {
-        "at": "2026-11-14T16:44:15.246Z",
-        "verdict": "ok",
-        "note": "Good, soot wall, stools; side stools near camera ok",
+        "at": "2026-11-15T00:27:17.643Z",
+        "verdict": "redo",
+        "note": "Tone down the soot-black wall: soot as streaks and patches on a lighter wall, not a solid black area (reads as a black blotch at a distance).",
         "ingestedAt": "2026-11-14T16:41:37.232Z",
-        "fit": "pending",
-        "fitNote": "scene check when wired (P2-032/P2-056)"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.642Z",
+        "note": "Tone down the soot-black wall: soot as streaks and patches on a lighter wall, not a solid black area (reads as a black blotch at a distance)."
       }
     },
     {
@@ -1489,12 +1519,15 @@
       "created": "2026-11-14T15:52:20.844Z",
       "promptAt": "2026-11-14T16:05:14.866Z",
       "review": {
-        "at": "2026-11-14T18:58:26.452Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.826Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:51:07.016Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.826Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1559,12 +1592,15 @@
       "created": "2026-11-14T15:52:21.496Z",
       "promptAt": "2026-11-14T16:05:15.043Z",
       "review": {
-        "at": "2026-11-14T18:58:26.616Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.898Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:51:22.086Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.897Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1629,12 +1665,15 @@
       "created": "2026-11-14T15:52:25.318Z",
       "promptAt": "2026-11-14T16:05:15.597Z",
       "review": {
-        "at": "2026-11-14T18:58:26.938Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:16.967Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:48:03.022Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:16.967Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1699,12 +1738,15 @@
       "created": "2026-11-14T15:52:30.975Z",
       "promptAt": "2026-11-14T16:05:15.797Z",
       "review": {
-        "at": "2026-11-14T18:58:27.360Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:17.060Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:45:12.922Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.059Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1734,12 +1776,15 @@
       "created": "2026-11-14T15:52:33.555Z",
       "promptAt": "2026-11-14T16:05:15.876Z",
       "review": {
-        "at": "2026-11-14T16:44:15.412Z",
-        "verdict": "ok",
-        "note": "Good, vault and counters",
+        "at": "2026-11-15T00:27:17.522Z",
+        "verdict": "redo",
+        "note": "Move the glass display cases or the counter to the front; no white floor mattress with bolsters in the front third (through a shop opening it reads as a bed in the doorway). No painted shop name or any lettering, so every jeweller can use it and it can be mirrored.",
         "ingestedAt": "2026-11-14T16:38:49.049Z",
-        "fit": "pending",
-        "fitNote": "scene check when wired (P2-032/P2-056)"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.522Z",
+        "note": "Move the glass display cases or the counter to the front; no white floor mattress with bolsters in the front third (through a shop opening it reads as a bed in the doorway). No painted shop name or any lettering, so every jeweller can use it and it can be mirrored."
       }
     },
     {
@@ -1769,12 +1814,15 @@
       "created": "2026-11-14T15:52:35.039Z",
       "promptAt": "2026-11-14T16:05:15.972Z",
       "review": {
-        "at": "2026-11-14T18:58:27.881Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:17.132Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:48:12.374Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.132Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1839,12 +1887,15 @@
       "created": "2026-11-14T15:52:38.327Z",
       "promptAt": "2026-11-14T16:05:16.133Z",
       "review": {
-        "at": "2026-11-14T18:58:28.047Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:17.205Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:46:39.729Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.205Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -1909,12 +1960,15 @@
       "created": "2026-11-14T15:52:40.870Z",
       "promptAt": "2026-11-14T16:05:16.319Z",
       "review": {
-        "at": "2026-11-14T18:58:28.224Z",
-        "verdict": "ok",
-        "note": "Looks right for the card.",
+        "at": "2026-11-15T00:27:17.273Z",
+        "verdict": "redo",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
         "ingestedAt": "2026-11-14T16:50:03.579Z",
-        "fit": "pending",
-        "fitNote": "scene check"
+        "removed": false
+      },
+      "redo": {
+        "at": "2026-11-15T00:27:17.272Z",
+        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image."
       }
     },
     {
@@ -3478,7 +3532,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:56.569Z"
+      "created": "2026-11-14T22:50:56.569Z",
+      "redo": {
+        "at": "2026-11-15T00:34:59.885Z",
+        "note": "Not used (P2-054): Duplicate type: the Bichhoo-N is the one big SUV; a second adds memory for little."
+      },
+      "review": {
+        "at": "2026-11-15T00:34:59.885Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): Duplicate type: the Bichhoo-N is the one big SUV; a second adds memory for little.",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_alto800",
@@ -3662,7 +3727,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:57.399Z"
+      "created": "2026-11-14T22:50:57.399Z",
+      "redo": {
+        "at": "2026-11-15T00:34:59.730Z",
+        "note": "Not used (P2-054): Kept the Classic 350 model instead: this one is a 1.5 million triangle single material scan that reads worse."
+      },
+      "review": {
+        "at": "2026-11-15T00:34:59.730Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): Kept the Classic 350 model instead: this one is a 1.5 million triangle single material scan that reads worse.",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_auto_rickshaw",
@@ -3731,7 +3807,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:57.762Z"
+      "created": "2026-11-14T22:50:57.762Z",
+      "redo": {
+        "at": "2026-11-15T00:34:59.806Z",
+        "note": "Not used (P2-054): One sedan is enough (owner: one great model per type): the Swish Desire covers it; this file also ships at a broken scale (1500 units long, a stray part)."
+      },
+      "review": {
+        "at": "2026-11-15T00:34:59.806Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): One sedan is enough (owner: one great model per type): the Swish Desire covers it; this file also ships at a broken scale (1500 units long, a stray part).",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_indian_bus",
@@ -3754,7 +3841,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:57.857Z"
+      "created": "2026-11-14T22:50:57.857Z",
+      "redo": {
+        "at": "2026-11-15T00:34:59.768Z",
+        "note": "Not used (P2-054): A cream and purple long-distance coach, not a Delhi city bus, and its 78 thin panel materials break up into holes from the 15 m level down. The DTC low-floor bus stays procedural until a city bus model arrives (card model_veh_dtc_lowfloor_bus)."
+      },
+      "review": {
+        "at": "2026-11-15T00:34:59.768Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): A cream and purple long-distance coach, not a Delhi city bus, and its 78 thin panel materials break up into holes from the 15 m level down. The DTC low-floor bus stays procedural until a city bus model arrives (card model_veh_dtc_lowfloor_bus).",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_indian_truck",
@@ -3777,7 +3875,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:57.922Z"
+      "created": "2026-11-14T22:50:57.922Z",
+      "redo": {
+        "at": "2026-11-15T01:38:46.423Z",
+        "note": "Not used (P2-054): Its hand-painted panels are see-through textures layered over the cab and body (18 materials marked metal); in the one-atlas bake the cab and boards draw dark at every distance, so the decoration that makes it a Delhi truck is lost. Trucks stay procedural until a cleaner truck model arrives (cards model_veh_water_tanker, model_veh_garbage_truck or a redo of this one)."
+      },
+      "review": {
+        "at": "2026-11-15T01:38:46.423Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): Its hand-painted panels are see-through textures layered over the cab and body (18 materials marked metal); in the one-atlas bake the cab and boards draw dark at every distance, so the decoration that makes it a Delhi truck is lost. Trucks stay procedural until a cleaner truck model arrives (cards model_veh_water_tanker, model_veh_garbage_truck or a redo of this one).",
+        "ingestedAt": "2026-11-15T01:27:16.300Z",
+        "removed": true
+      }
     },
     {
       "id": "model_veh_mini_truck",
@@ -3800,7 +3909,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:58.020Z"
+      "created": "2026-11-14T22:50:58.020Z",
+      "redo": {
+        "at": "2026-11-15T00:42:42.937Z",
+        "note": "Not used (P2-054): A flat, untextured red cab with toy proportions: it does not read as a Delhi loader (Tata Ace type) next to the real thing. Loaders stay procedural until a better model arrives (card model_veh_tata_ace)."
+      },
+      "review": {
+        "at": "2026-11-15T00:42:42.938Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): A flat, untextured red cab with toy proportions: it does not read as a Delhi loader (Tata Ace type) next to the real thing. Loaders stay procedural until a better model arrives (card model_veh_tata_ace).",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_ola_scooter",
@@ -3846,7 +3966,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:58.174Z"
+      "created": "2026-11-14T22:50:58.174Z",
+      "redo": {
+        "at": "2026-11-15T00:34:59.847Z",
+        "note": "Not used (P2-054): Duplicate type: a compact MPV next to the Yatriga and Nayova adds little; left out to keep the set lean."
+      },
+      "review": {
+        "at": "2026-11-15T00:34:59.847Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): Duplicate type: a compact MPV next to the Yatriga and Nayova adds little; left out to keep the set lean.",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_royal_enfield_b",
@@ -3892,7 +4023,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:58.335Z"
+      "created": "2026-11-14T22:50:58.335Z",
+      "redo": {
+        "at": "2026-11-15T02:22:03.767Z",
+        "note": "Not used (P2-054): Tested: a 2 million triangle single material scan; at the 12k traffic budget its one texture tears across the scan seams (the white cab is smeared with blue at 2 and 15 m, harness/reports/vehicles/ab_tata_truck.jpg). Trucks stay procedural until a modelled (not scanned) truck arrives."
+      },
+      "review": {
+        "at": "2026-11-15T02:22:03.767Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): Tested: a 2 million triangle single material scan; at the 12k traffic budget its one texture tears across the scan seams (the white cab is smeared with blue at 2 and 15 m, harness/reports/vehicles/ab_tata_truck.jpg). Trucks stay procedural until a modelled (not scanned) truck arrives.",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_dtc_lowfloor_bus",
@@ -4361,7 +4503,7 @@
       "id": "tex_interior_machinery",
       "kind": "texture",
       "intent": "Interior-mapping room image: Machinery parts shop (GB Road pump, motor and bearing), day",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A cramped Delhi machinery parts shop interior: steel racks on the side walls stacked with oily boxed bearings, water pump bodies, copper wound electric motors and coils of cable, a greasy steel counter with a heavy brass-edged weighing scale and a worn ledger on the back wall, a chain hoist hanging from the ceiling, a dented steel stool, oil-stained concrete floor, cardboard cartons piled in corners. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A cramped Delhi machinery parts shop interior: steel racks on the side walls stacked with oily boxed bearings, water pump bodies, copper wound electric motors and coils of cable, a greasy steel counter with a heavy brass-edged weighing scale and a worn ledger on the back wall, a chain hoist hanging from the ceiling, a dented steel stool, oil-stained concrete floor, cardboard cartons piled in corners. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4382,13 +4524,13 @@
       "priority": 1,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:20.673Z",
-      "promptAt": "2026-11-14T23:25:20.719Z"
+      "promptAt": "2026-11-14T23:40:44.667Z"
     },
     {
       "id": "tex_interior_machinery_night",
       "kind": "texture",
       "intent": "Interior-mapping room image: Machinery parts shop (GB Road pump, motor and bearing), night variant",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A cramped Delhi machinery parts shop interior: steel racks on the side walls stacked with oily boxed bearings, water pump bodies, copper wound electric motors and coils of cable, a greasy steel counter with a heavy brass-edged weighing scale and a worn ledger on the back wall, a chain hoist hanging from the ceiling, a dented steel stool, oil-stained concrete floor, cardboard cartons piled in corners. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A cramped Delhi machinery parts shop interior: steel racks on the side walls stacked with oily boxed bearings, water pump bodies, copper wound electric motors and coils of cable, a greasy steel counter with a heavy brass-edged weighing scale and a worn ledger on the back wall, a chain hoist hanging from the ceiling, a dented steel stool, oil-stained concrete floor, cardboard cartons piled in corners. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4409,13 +4551,13 @@
       "priority": 1,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:20.764Z",
-      "promptAt": "2026-11-14T23:25:20.807Z"
+      "promptAt": "2026-11-14T23:40:44.752Z"
     },
     {
       "id": "tex_interior_shoes",
       "kind": "texture",
       "intent": "Interior-mapping room image: Shoe shop (Chandni Chowk), day",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A narrow Chandni Chowk shoe shop interior: floor to ceiling wooden shelves on both side walls packed with leather sandals, jootis, kolhapuris and sports shoes in pairs, a low cushioned bench in the middle, a mirror on a stand, a glass counter at the back wall with a stack of shoe boxes behind, a ceiling fan, patched cream paint and scuffed tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A narrow Chandni Chowk shoe shop interior: floor to ceiling wooden shelves on both side walls packed with leather sandals, jootis, kolhapuris and sports shoes in pairs, a low cushioned bench in the middle, a mirror on a stand, a glass counter at the back wall with a stack of shoe boxes behind, a ceiling fan, patched cream paint and scuffed tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4436,13 +4578,13 @@
       "priority": 1,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:20.852Z",
-      "promptAt": "2026-11-14T23:25:20.895Z"
+      "promptAt": "2026-11-14T23:40:44.832Z"
     },
     {
       "id": "tex_interior_shoes_night",
       "kind": "texture",
       "intent": "Interior-mapping room image: Shoe shop (Chandni Chowk), night variant",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A narrow Chandni Chowk shoe shop interior: floor to ceiling wooden shelves on both side walls packed with leather sandals, jootis, kolhapuris and sports shoes in pairs, a low cushioned bench in the middle, a mirror on a stand, a glass counter at the back wall with a stack of shoe boxes behind, a ceiling fan, patched cream paint and scuffed tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A narrow Chandni Chowk shoe shop interior: floor to ceiling wooden shelves on both side walls packed with leather sandals, jootis, kolhapuris and sports shoes in pairs, a low cushioned bench in the middle, a mirror on a stand, a glass counter at the back wall with a stack of shoe boxes behind, a ceiling fan, patched cream paint and scuffed tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4463,13 +4605,13 @@
       "priority": 1,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:20.940Z",
-      "promptAt": "2026-11-14T23:25:20.984Z"
+      "promptAt": "2026-11-14T23:40:44.919Z"
     },
     {
       "id": "tex_interior_cafe",
       "kind": "texture",
       "intent": "Interior-mapping room image: Modern cafe (Connaught Place), day",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A modern Connaught Place cafe interior: a wood and tile counter with an espresso machine and glass pastry case on the back wall, a chalkboard-style menu panel left blank, round wooden tables and bent-wood chairs, a long bench with cushions along the left wall, hanging warm pendant lamps, potted plants on a shelf, exposed brick patches, a worn terrazzo floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A modern Connaught Place cafe interior: a wood and tile counter with an espresso machine and glass pastry case on the back wall, a chalkboard-style menu panel left blank, round wooden tables and bent-wood chairs, a long bench with cushions along the left wall, hanging warm pendant lamps, potted plants on a shelf, exposed brick patches, a worn terrazzo floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4490,13 +4632,13 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.027Z",
-      "promptAt": "2026-11-14T23:25:21.074Z"
+      "promptAt": "2026-11-14T23:40:54.946Z"
     },
     {
       "id": "tex_interior_cafe_night",
       "kind": "texture",
       "intent": "Interior-mapping room image: Modern cafe (Connaught Place), night variant",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A modern Connaught Place cafe interior: a wood and tile counter with an espresso machine and glass pastry case on the back wall, a chalkboard-style menu panel left blank, round wooden tables and bent-wood chairs, a long bench with cushions along the left wall, hanging warm pendant lamps, potted plants on a shelf, exposed brick patches, a worn terrazzo floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A modern Connaught Place cafe interior: a wood and tile counter with an espresso machine and glass pastry case on the back wall, a chalkboard-style menu panel left blank, round wooden tables and bent-wood chairs, a long bench with cushions along the left wall, hanging warm pendant lamps, potted plants on a shelf, exposed brick patches, a worn terrazzo floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4517,13 +4659,13 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.119Z",
-      "promptAt": "2026-11-14T23:25:21.162Z"
+      "promptAt": "2026-11-14T23:40:55.036Z"
     },
     {
       "id": "tex_interior_bank",
       "kind": "texture",
       "intent": "Interior-mapping room image: Bank or money changer counter (Connaught Place, Paharganj), day",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A busy Delhi bank and money changer interior: a long laminate counter across the back wall with two glass teller windows and brass grilles, an old computer monitor and a stack of cash bundles with rubber bands, a steel safe door in the corner, plastic chairs in a row on the left wall, a wall clock, a ceiling fan and a water cooler, scuffed grey vitrified floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A busy Delhi bank and money changer interior: a long laminate counter across the back wall with two glass teller windows and brass grilles, an old computer monitor and a stack of cash bundles with rubber bands, a steel safe door in the corner, plastic chairs in a row on the left wall, a wall clock, a ceiling fan and a water cooler, scuffed grey vitrified floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4544,13 +4686,13 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.209Z",
-      "promptAt": "2026-11-14T23:25:21.253Z"
+      "promptAt": "2026-11-14T23:40:55.121Z"
     },
     {
       "id": "tex_interior_bank_night",
       "kind": "texture",
       "intent": "Interior-mapping room image: Bank or money changer counter (Connaught Place, Paharganj), night variant",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A busy Delhi bank and money changer interior: a long laminate counter across the back wall with two glass teller windows and brass grilles, an old computer monitor and a stack of cash bundles with rubber bands, a steel safe door in the corner, plastic chairs in a row on the left wall, a wall clock, a ceiling fan and a water cooler, scuffed grey vitrified floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A busy Delhi bank and money changer interior: a long laminate counter across the back wall with two glass teller windows and brass grilles, an old computer monitor and a stack of cash bundles with rubber bands, a steel safe door in the corner, plastic chairs in a row on the left wall, a wall clock, a ceiling fan and a water cooler, scuffed grey vitrified floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4571,13 +4713,13 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.297Z",
-      "promptAt": "2026-11-14T23:25:21.343Z"
+      "promptAt": "2026-11-14T23:40:55.192Z"
     },
     {
       "id": "tex_interior_hotel_room",
       "kind": "texture",
       "intent": "Interior-mapping room image: Budget hotel room (Paharganj), seen from the window, day",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj budget hotel room seen from the window side: a double bed with a faded floral sheet and two thin pillows against the back wall, a steel almirah and a plastic chair on the left, a wall-mounted old television on the right, a ceiling fan, a narrow door to a tiny bathroom, peeling damp patches, mosaic tile floor, a thin curtain pushed aside. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj budget hotel room seen from the window side: a double bed with a faded floral sheet and two thin pillows against the back wall, a steel almirah and a plastic chair on the left, a wall-mounted old television on the right, a ceiling fan, a narrow door to a tiny bathroom, peeling damp patches, mosaic tile floor, a thin curtain pushed aside. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4598,13 +4740,13 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.387Z",
-      "promptAt": "2026-11-14T23:25:21.431Z"
+      "promptAt": "2026-11-14T23:40:55.265Z"
     },
     {
       "id": "tex_interior_hotel_room_night",
       "kind": "texture",
       "intent": "Interior-mapping room image: Budget hotel room (Paharganj), seen from the window, night variant",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj budget hotel room seen from the window side: a double bed with a faded floral sheet and two thin pillows against the back wall, a steel almirah and a plastic chair on the left, a wall-mounted old television on the right, a ceiling fan, a narrow door to a tiny bathroom, peeling damp patches, mosaic tile floor, a thin curtain pushed aside. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj budget hotel room seen from the window side: a double bed with a faded floral sheet and two thin pillows against the back wall, a steel almirah and a plastic chair on the left, a wall-mounted old television on the right, a ceiling fan, a narrow door to a tiny bathroom, peeling damp patches, mosaic tile floor, a thin curtain pushed aside. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4625,13 +4767,13 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.477Z",
-      "promptAt": "2026-11-14T23:25:21.521Z"
+      "promptAt": "2026-11-14T23:40:55.341Z"
     },
     {
       "id": "tex_interior_godown",
       "kind": "texture",
       "intent": "Interior-mapping room image: Upper floor godown (bazaar or gali), day",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. An upper floor storeroom godown in an old bazaar building: stacks of taped cardboard cartons and jute-wrapped bales reaching the ceiling along the side walls, a wooden pallet and a hand trolley on the floor, a bare bulb on a wire, one bare wooden table with a ledger, thick cobwebs and dust, bare patched brick wall, a narrow ladder-like stair opening in the floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. An upper floor storeroom godown in an old bazaar building: stacks of taped cardboard cartons and jute-wrapped bales reaching the ceiling along the side walls, a wooden pallet and a hand trolley on the floor, a bare bulb on a wire, one bare wooden table with a ledger, thick cobwebs and dust, bare patched brick wall, a narrow ladder-like stair opening in the floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4652,13 +4794,13 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.566Z",
-      "promptAt": "2026-11-14T23:25:21.610Z"
+      "promptAt": "2026-11-14T23:40:45.668Z"
     },
     {
       "id": "tex_interior_godown_night",
       "kind": "texture",
       "intent": "Interior-mapping room image: Upper floor godown (bazaar or gali), night variant",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. An upper floor storeroom godown in an old bazaar building: stacks of taped cardboard cartons and jute-wrapped bales reaching the ceiling along the side walls, a wooden pallet and a hand trolley on the floor, a bare bulb on a wire, one bare wooden table with a ledger, thick cobwebs and dust, bare patched brick wall, a narrow ladder-like stair opening in the floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. An upper floor storeroom godown in an old bazaar building: stacks of taped cardboard cartons and jute-wrapped bales reaching the ceiling along the side walls, a wooden pallet and a hand trolley on the floor, a bare bulb on a wire, one bare wooden table with a ledger, thick cobwebs and dust, bare patched brick wall, a narrow ladder-like stair opening in the floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): real Delhi shops are crammed, not tidy: goods packed to the ceiling and spilling right up to the front edge and the floor near the opening (stacks, sacks, boxes, hanging items), every shelf full and slightly messy, price tags and small handwritten cards with no readable text, a cluttered counter (calculator, ledger, phone, tea glass, bills on a spike), calendars and a small shrine on the wall, wiring and a switchboard, a bright cool-white tube light on each side wall plus the fan; well lit and slightly overexposed near the tubes, not a dim catalogue photo; worn floor and scuffed walls. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4679,13 +4821,13 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.655Z",
-      "promptAt": "2026-11-14T23:25:21.698Z"
+      "promptAt": "2026-11-14T23:40:45.746Z"
     },
     {
       "id": "tex_interior_travel_agent",
       "kind": "texture",
       "intent": "Interior-mapping room image: Travel and ticket agent (Paharganj), day",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj travel and ticket agent office interior: a cluttered desk with an old computer, a printer and a phone on the back wall, a wall map of India and a rack of blank brochures, a laminated blank rate board, two plastic chairs for customers facing the desk, a steel cabinet of files, a ceiling fan, a small god shrine garland corner, grey tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj travel and ticket agent office interior: a cluttered desk with an old computer, a printer and a phone on the back wall, a wall map of India and a rack of blank brochures, a laminated blank rate board, two plastic chairs for customers facing the desk, a steel cabinet of files, a ceiling fan, a small god shrine garland corner, grey tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Evenly lit by overhead white tube lights, no hard shadows. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4706,13 +4848,13 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.743Z",
-      "promptAt": "2026-11-14T23:25:21.787Z"
+      "promptAt": "2026-11-14T23:40:55.416Z"
     },
     {
       "id": "tex_interior_travel_agent_night",
       "kind": "texture",
       "intent": "Interior-mapping room image: Travel and ticket agent (Paharganj), night variant",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj travel and ticket agent office interior: a cluttered desk with an old computer, a printer and a phone on the back wall, a wall map of India and a rack of blank brochures, a laminated blank rate board, two plastic chairs for customers facing the desk, a steel cabinet of files, a ceiling fan, a small god shrine garland corner, grey tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, lived-in surfaces: soot, water stains, faded paint, patched plaster, dust; honest, not exaggerated. A small Paharganj travel and ticket agent office interior: a cluttered desk with an old computer, a printer and a phone on the back wall, a wall map of India and a rack of blank brochures, a laminated blank rate board, two plastic chairs for customers facing the desk, a steel cabinet of files, a ceiling fan, a small god shrine garland corner, grey tile floor. No readable text. A photographic one-point perspective view straight into the room from the shutter line, camera centred at 1.5 m height and exactly centred left to right, the back wall centred and square to the camera, left and right side walls and the ceiling and the floor all visible and mirror-symmetric so a game shader can map it as a box room of about 3 m wide, 2.6 m tall and 4 m deep. Nothing in the extreme foreground, no shutter or door frame in the picture. No people, no real brand names or logos, no readable text except where given. Same room at night: warm yellow tube light and a couple of warm bulbs, deeper shadows in the corners, the warm glow strong, no daylight. Sharp and in focus from the front to the back wall: no motion blur, no depth of field, no fisheye, no wide-angle stretching. 2048 x 2048, square, no vignette, no lens distortion. LESSONS FROM THE FIRST 28 IN GAME (2026-11-15): lived-in and busy, not a tidy catalogue photo: used furniture, things left out (papers, cups, a phone charger, a bag), notices and a calendar on the wall with no readable text, visible wiring and AC unit, worn floor and scuffed corners; bright and well lit (cool-white tubes or modern panel lights for the CP cafe and bank), slightly overexposed near the lights, not dim. No people. NIGHT VERSION: make it from YOUR DAY IMAGE of this card, not from scratch: upload the day image and ask for the same room at night after closing time is near, every object, shelf and wall in exactly the same place and framing, only the light changes (tubes and fan light on, no daylight from the street, warm and cool mix). Same size as the day image, so the two line up in game.",
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
@@ -4733,7 +4875,7 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.831Z",
-      "promptAt": "2026-11-14T23:25:21.877Z"
+      "promptAt": "2026-11-14T23:40:55.509Z"
     }
   ]
 }

@@ -48,6 +48,9 @@ const problems = [];
 for (const p of poses) {
   await D.teleport(p.tp);
   await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 20, label: `${p.id}: tiles attached` });
+  // P2-054: the vehicle cost runs this with traffic (params.traffic {count, radius, seed}) put down round the pose and
+  // layers ['Agent*'] (the traffic bodies)
+  if (params.traffic) await D.traffic('start', { ...params.traffic, at: [p.tp[0], p.tp[2]] });
   await D.setCamera({ pos: p.pos, target: p.target });
   await S.waitSim(2);
   const plain = await D.perf(1000);
@@ -79,7 +82,9 @@ for (const p of poses) {
   const calls = plain.drawCalls ?? plain.draws ?? null;
   out.poses[p.id] = { layers: LAYERS, costMs: Math.round(cost * 1000) / 1000, gpuCostMs: gpuCost === null ? null : Math.round(gpuCost * 1000) / 1000, pairs: pairs.map((v) => Math.round(v * 1000) / 1000), drawCalls: calls, triangles: plain.triangles ?? null, frameOnP50: median(on), frameOffP50: median(off), buildings: b };
   S.log(p.id, out.poses[p.id]);
-  await S.shot(`city_buildings_busiest_${p.id}`);
+  if (params.traffic) out.poses[p.id].traffic = { count: (await D.traffic('info')).count, models: (await D.traffic('info')).models };
+  await S.shot(`${params.shotPrefix || 'city_buildings_busiest'}_${p.id}`);
+  if (params.traffic) await D.traffic('stop');
   if (!(ms <= BUDGET)) problems.push(`${p.id}: buildings GPU cost ${ms.toFixed(3)} ms, budget ${BUDGET} ms`);
   if (calls != null && calls > CALLS) problems.push(`${p.id}: ${calls} draw calls, budget ${CALLS}`);
 }

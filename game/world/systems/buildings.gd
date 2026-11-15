@@ -24,6 +24,9 @@ const STEP_NODES := 40
 
 ## one library for every streamed city (built on the main thread the first time a system is made)
 static var _lib: Library = null
+## Tile key -> the tile's main kit (P2-054: the traffic picks its vehicle mix by area). Written from prepare (workers).
+static var _tile_kits := {}
+static var _tile_kits_mutex := Mutex.new()
 
 var id := "buildings"
 var lane := "mesh"
@@ -47,6 +50,14 @@ func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 	materials["building"] = lib.shell_material
 
 
+## The main kit of a loaded tile ("" when unknown).
+static func kit_of_tile(key: Variant) -> String:
+	_tile_kits_mutex.lock()
+	var k := str(_tile_kits.get(key, ""))
+	_tile_kits_mutex.unlock()
+	return k
+
+
 static func library() -> Library:
 	if _lib == null:
 		_lib = Library.new()
@@ -58,6 +69,9 @@ func prepare(tile: Dictionary) -> Variant:
 	# the shells take the same photo wall colours as their modules (a far building keeps its colour as it nears)
 	var tints: Dictionary = cells.tints
 	var kit: String = cells.kit
+	_tile_kits_mutex.lock()
+	_tile_kits[tile.key] = kit
+	_tile_kits_mutex.unlock()
 	# the shell takes the sign atlas of the tile's main kit (P2-048 fix round 3: boards on walls that carry no modules)
 	var mats := materials
 	if lib.shell_materials.has(kit):
