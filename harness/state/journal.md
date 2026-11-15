@@ -1165,3 +1165,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 23:25 mentor message mmwi4xj0a handled: Sent to the Fable map designer as review round 1: keep the upper Ridge Road, real heights for the whole map, and every gap defined (playable, drive-through, backdrop, forest, river or edge) with no white space.
 - 2026-11-15 23:30 mentor message mmwi54czx handled: Sent to the map designer: a full railway plan (lines, map edges, running trains, stations, one or two phataks) and the Metro split (skyline everywhere, gates as fast travel, 2 or 3 full stations).
 - 2026-11-16 00:03 [P2-186] added: Detailed road map of the whole frame: real main roads, curated and blended, invented streets where play needs them
+- 2026-11-16 00:06 [P2-186] edited: accept+
