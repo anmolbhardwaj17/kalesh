@@ -852,3 +852,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 13:30 [P2-103] added: Kit buildings shading cost and last door gaps
 - 2026-11-15 13:30 [P2-100] start (attempt 1): Doors round 3: pillar and post facets, night windows, busiest street cost
 - 2026-11-15 13:30 [P2-100] done: Partial merge. Shop piers 0.26 m and door frames 0.2 m (no more wedge facets), night windows with frame, mullions, glow falloff, curtains and per-window light colour, brick at 8.5 cm courses, wall UV along the wall, module shutters repainted per bay, Janpath cloth folds. Verifier: about 7.7 (from 7.5), better on depth, scale and night, no line under 6; typecheck, quick and door scenarios ok. city_buildings_busiest 2.6 ms vs 2 ms (from 2.84), cause measured as kit shading; budget not re-signed. Gaps in P2-103.
+- 2026-11-15 13:30 [P2-103] start (attempt 1): Kit buildings shading cost and last door gaps
