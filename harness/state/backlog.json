@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T12:58:19.593Z",
+  "updated": "2026-11-15T13:41:09.798Z",
   "phases": [
     {
       "id": "P0",
@@ -6663,7 +6663,9 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-15 on a Kartavya Path frame: Rashtrapati Bhavan 'seems floating, that's wrong'. The far silhouette hovers above the horizon with sky under it. First item of this task: ground under far landmarks (Raisina Hill rising to the palace, North and South Block), no gap between base and road end."
+      ],
       "created": "2026-11-15T12:30:56.154Z"
     },
     {
