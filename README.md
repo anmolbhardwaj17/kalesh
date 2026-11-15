@@ -8,7 +8,7 @@
 An open-world action game set in a real, data-built Delhi. Godot 4.7, Jolt physics, a custom map pipeline.</p>
 
 <p align="center">
-  <img src="progress/2026-11-15_kalesh-key-art-poster.jpg" width="70%" alt="Kalesh key art: Bittu with a bag of cash, Meera, Danny, ACP Khanna and Harish Sethi over a red Delhi skyline" />
+  <img src="progress/2026-11-15_kalesh-key-art-banner.jpg" width="100%" alt="Kalesh key art: Bittu with a bag of cash, Meera, Danny, ACP Khanna and Harish Sethi over a red Delhi skyline" />
   <br><sub>Key art (AI-made poster). Everything below this point is from the running game or its build tools.</sub>
 </p>
 
