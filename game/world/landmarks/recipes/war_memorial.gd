@@ -17,6 +17,9 @@ const PAVING := Color("#b5ab9c")
 const WALL := Color("#c9c0ad") # the pale stone of the walls of honour (P2-021 verifier: dark slabs read as blockout)
 const WALL_CAP := Color("#ddd5c4")
 const BRONZE := Color("#6e5434")
+const TABLET := Color("#9c958a") # the polished granite name tablets, a soft grey on the pale wall
+const RELIEF := Color("#b8ae9c")
+const JOINT := Color("#7d776d")
 const ROOF := Color("#77736c")
 const FLAME := Color("#ffb347")
 ## The walls of honour (Tyag Chakra): radii between the OSM path rings, and the gaps of the eight radial walks (deg).
@@ -98,6 +101,17 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 				m.lathe_arc(PackedVector2Array([Vector2(r + t, foot), Vector2(r + t, TYAG_H), Vector2(r + t, TYAG_H), Vector2(r - t, TYAG_H), Vector2(r - t, TYAG_H), Vector2(r - t, foot)]), n, a0, span, Vector3.ZERO, WALL)
 				if lod <= 1:
 					m.lathe_arc(PackedVector2Array([Vector2(r + t + 0.05, TYAG_H), Vector2(r + t + 0.05, TYAG_H + 0.12), Vector2(r + t + 0.05, TYAG_H + 0.12), Vector2(r - t - 0.05, TYAG_H + 0.12), Vector2(r - t - 0.05, TYAG_H + 0.12), Vector2(r - t - 0.05, TYAG_H)]), n, a0, span, Vector3.ZERO, WALL_CAP)
+					# the walls of honour: a band of granite name tablets on both faces (darker, a hair proud), and a carved
+					# relief band under the cap; the tablet joints every 1.2 m at full detail
+					for side in [1.0, -1.0]:
+						var rf: float = r + side * (t + 0.012)
+						m.lathe_arc(_band(rf, 0.35, 1.3, side), n, a0, span, Vector3.ZERO, TABLET)
+						m.lathe_arc(_band(rf, 1.42, 1.62, side), n, a0, span, Vector3.ZERO, RELIEF)
+						if lod == 0:
+							var nj := int(r * span / 1.2)
+							for jj in range(1, nj):
+								var aj := a0 + span * float(jj) / float(nj)
+								m.lathe_arc(_band(rf + side * 0.003, 0.35, 1.3, side), 1, aj - 0.02 / r, 0.04 / r, Vector3.ZERO, JOINT)
 				# colliders every 6 degrees along the arc
 				var steps := maxi(1, int(ceil(rad_to_deg(span) / 6.0)))
 				for j in steps:
@@ -136,6 +150,11 @@ static func _hi(g: Array, r0: float, r1: float) -> float:
 
 static func _lo(g: Array, r0: float, r1: float) -> float:
 	return minf(minf(_at(g, r0, 2), _at(g, r1, 2)), _at(g, (r0 + r1) * 0.5, 2))
+
+
+## A vertical band on a ring wall's face at radius r, from y0 to y1, facing out (side 1) or in (side -1).
+static func _band(r: float, y0: float, y1: float, side: float) -> PackedVector2Array:
+	return PackedVector2Array([Vector2(r, y0), Vector2(r, y1)]) if side > 0.0 else PackedVector2Array([Vector2(r, y1), Vector2(r, y0)])
 
 
 ## A flat ring of stone from radius r0 to r1, its top at y1, its sides down to y0 (sunk into the ground).

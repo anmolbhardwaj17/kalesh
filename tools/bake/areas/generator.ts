@@ -20,7 +20,7 @@ import { PLACEMENT_BYTES } from '../tile/tilesout.ts';
 import { clearFootprints, faceIndex, onRoadM2, roadFace } from '../repair/clear.ts';
 import { AreaSampler, transect } from './blend.ts';
 import type { Transect, Weight } from './blend.ts';
-import { applyBlueprints, clearRings } from './blueprints.ts';
+import { applyBlueprints, clearRings, restyleFootprints } from './blueprints.ts';
 import type { Blueprint, BlueprintLine } from './blueprints.ts';
 import { facadeOf } from './facade.ts';
 import type { Exposure, FacadeInstance } from './facade.ts';
@@ -145,6 +145,9 @@ export function planParcels(input: ParcelInput): ParcelPlan {
     footprints: input.footprints, blueprints: input.blueprints, project: input.project, inZone: (x, z) => (raster.at(x, z) & F_ZONE) !== 0,
     offRoad: (f) => clearFootprints([f as GraphFootprint], faces).footprints,
   });
+  // the blueprints' restyle rings: map footprints keep their outline and take the blueprint's style (P2-021)
+  const rs = restyleFootprints(bp.footprints as GraphFootprint[], input.blueprints, input.project);
+  bp.footprints = rs.footprints;
   lap('blueprints');
 
   // odd outlines

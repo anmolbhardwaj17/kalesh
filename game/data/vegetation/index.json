@@ -1,7 +1,7 @@
 {
  "_doc": "Vegetation by area (P2-037, tools/vegetation/build.mjs; do not edit by hand). tiles: id -> item count of <id>.json, whose t = trees [species, x, y, z, yaw, height, crown radius] and b = bushes and hedges [kind, x, y, z, yaw, height], tile metres from the tile origin (x * size, origin y, z * size). species and bushes: the tables of tools/vegetation/model.ts, in index order. bakeHash: the tile set it was planted on.",
  "version": 1,
- "bakeHash": "16173c119f34ef",
+ "bakeHash": "1490fdf3ca205e",
  "size": 250,
  "species": [
   {
@@ -369,7 +369,7 @@
   "4_0": 217,
   "4_-13": 131,
   "6_0": 273,
-  "1_0": 283,
+  "1_0": 284,
   "2_-4": 202,
   "-4_-13": 270,
   "3_-21": 144,

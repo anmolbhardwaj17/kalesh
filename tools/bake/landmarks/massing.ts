@@ -308,6 +308,8 @@ export interface Silhouette {
   triangles: number;
   heightM: number;
   from: 'massing' | 'type';
+  /** The stone colour of a far silhouette (sRGB hex) when the registry's extent names one (P2-106). */
+  colour?: string;
 }
 
 /** A ring with fewer points: every point nearer than `tol` to the line of its neighbours goes (Douglas-Peucker on a closed ring). */
@@ -376,6 +378,24 @@ function typeSilhouette(t: Tris, type: string, h: number, extent?: Record<string
   const box = (w: number, d: number, y0: number, y1: number): void => t.prism([{ x: -w / 2, z: -d / 2 }, { x: w / 2, z: -d / 2 }, { x: w / 2, z: d / 2 }, { x: -w / 2, z: d / 2 }], y0, y1);
   if (/minaret|tower|minar/.test(kind)) {
     lathe([[h * 0.1, 0], [h * 0.07, h * 0.45], [h * 0.05, h * 0.75], [h * 0.035, h * 0.97], [0, h]], 16);
+  } else if (/palace|presidential/.test(kind) && front !== null && depth !== null) {
+    // a palace with a measured plan (P2-106, Rashtrapati Bhavan): podium, the main block, two lower wings at the ends
+    // of the front, a colonnade along the facing side under its entablature, the drum and the dome with its finial
+    const ew = Math.abs(Math.sin((facing * Math.PI) / 180)) > 0.7;
+    const sign = ew ? (Math.sin((facing * Math.PI) / 180) > 0 ? 1 : -1) : (Math.cos((facing * Math.PI) / 180) > 0 ? -1 : 1);
+    // a: along the depth (toward the front is +a * sign), b: along the front
+    const boxAt = (a: number, b: number, sa: number, sb: number, y0: number, y1: number): void => {
+      const [cx, cz, sx, sz] = ew ? [a * sign, b, sa, sb] : [b, a * sign, sb, sa];
+      t.prism([{ x: cx - sx / 2, z: cz - sz / 2 }, { x: cx + sx / 2, z: cz - sz / 2 }, { x: cx + sx / 2, z: cz + sz / 2 }, { x: cx - sx / 2, z: cz + sz / 2 }], y0, y1);
+    };
+    boxAt(0, 0, depth, front, 0, h * 0.08);
+    boxAt(0, 0, depth * 0.8, front * 0.6, 0, h * 0.42);
+    for (const sb of [-1, 1]) boxAt(-depth * 0.05, sb * (front * 0.5 - front * 0.1), depth * 0.55, front * 0.2, 0, h * 0.33);
+    const ca = depth * 0.4 + 1.6;
+    const n = 14;
+    for (let k = 0; k < n; k++) boxAt(ca, -front * 0.25 + (front * 0.5 * k) / (n - 1), 1.6, 1.6, h * 0.08, h * 0.36);
+    boxAt(ca, 0, 3.2, front * 0.54, h * 0.36, h * 0.42);
+    lathe([[h * 0.2, h * 0.42], [h * 0.2, h * 0.6], [h * 0.19, h * 0.7], [h * 0.15, h * 0.82], [h * 0.08, h * 0.93], [h * 0.02, h * 0.97], [0, h]], 16);
   } else if (/temple|tomb|mausoleum|mosque|masjid|palace|presidential|dome/.test(kind)) {
     if (front !== null && depth !== null) {
       // facing east or west: the front runs north to south (z); facing north or south: east to west (x)
@@ -451,5 +471,8 @@ export function farSilhouette(f: FarPlacement, y: number): Silhouette {
   const t = new Tris(Infinity);
   const h = f.heightM ?? 30;
   typeSilhouette(t, f.type, h, f.extent);
-  return { id: f.id, origin: [f.wx, r2(y), f.wz], pos: t.pos.map(r2), triangles: t.count, heightM: h, from: 'type' };
+  // the ground under it when the registry knows it better than the stage's mean (base_m: Raisina Hill, P2-106)
+  const base = typeof f.extent?.['base_m'] === 'number' ? (f.extent['base_m'] as number) : y;
+  const colour = typeof f.extent?.['colour'] === 'string' ? (f.extent['colour'] as string) : undefined;
+  return { id: f.id, origin: [f.wx, r2(base), f.wz], pos: t.pos.map(r2), triangles: t.count, heightM: h, from: 'type', ...(colour ? { colour } : {}) };
 }

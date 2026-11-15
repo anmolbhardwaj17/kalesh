@@ -22,8 +22,9 @@ const BOX_M := 170.0
 const SHADOW_M := 220.0
 const NODES_PER_STEP := 2
 ## Bush kinds drawn as blocks (index.json bushes), and the bloom code per kind (foliage.gdshader flower()). Hedges are
-## rows of low clipped shrubs since P2-021 (owner 2026-11-15: the cube blocks read as blockout at player height).
-const BOX_KINDS := ["marigold"]
+## rows of low clipped shrubs and marigold beds low leafy mounds in flower since P2-021 (owner 2026-11-15: the cube
+## blocks read as blockout at player height); nothing is drawn as a block now.
+const BOX_KINDS: Array[String] = []
 const BLOOM := {"oleander": 1.0, "bougainvillea": 2.0, "hibiscus": 3.0, "marigold": 4.0}
 ## The tree mesh's crown radius at scale 1 (plant_meshes.gd CROWN_R.x) and height.
 const CROWN_X := 4.5
@@ -146,6 +147,8 @@ func prepare(tile: Dictionary) -> Variant:
 			# a hedge plant is spread wide so the row's shrubs (1.3 m apart) close into one clipped hedge
 			if kind == "hedge":
 				w = 2.0
+			elif kind == "marigold":
+				w = 1.7
 			var sc := h / 1.1
 			basis = basis.scaled(Vector3(sc * w, sc, sc * w))
 		_put(cells, _cell(x, z), slot, Transform3D(basis, Vector3(x, float(b[2]), z)), Color(leaf.r, leaf.g, leaf.b, 0.5), Color(1.0, 1.0, draw, bloom))

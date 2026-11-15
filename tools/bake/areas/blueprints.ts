@@ -37,6 +37,10 @@ export interface Blueprint {
   clear?: [number, number][][];
   /** Map footprints that stay inside a clear ring: the outline a landmark structure stands on. */
   clear_keep?: string[];
+  /** Ground whose map footprints keep their outline but take the blueprint's style (P2-021: the precinct edge of
+   * India Gate is Lutyens bungalows and low admin blocks, never the shop houses or flats of the rule cells): type by
+   * share, floors from..to (a footprint with a height or levels tag keeps it), a colour word. */
+  restyle?: { rings: [number, number][][]; types: Record<string, number>; floors: [number, number]; tints: string[]; evidence: string }[];
   blocks: BlueprintBlock[];
 }
 
@@ -69,6 +73,13 @@ export function checkBlueprint(bp: Blueprint, file: string, areaIds: ReadonlySet
   if (typeof bp.area !== 'string' || !areaIds.has(bp.area)) out.push(`${file}: area "${String(bp.area)}" is not a drawn area`);
   if (typeof bp.evidence !== 'string' || bp.evidence.length < 25) out.push(`${file}: needs an evidence line (sheet section, photo set)`);
   for (const r of bp.clear ?? []) if (!ringOk(r)) out.push(`${file}: a clear ring is not a list of [lon, lat]`);
+  for (const rs of bp.restyle ?? []) {
+    if (!Array.isArray(rs.rings) || !rs.rings.every(ringOk)) out.push(`${file}: a restyle ring is not a list of [lon, lat]`);
+    if (!rs.types || !Object.keys(rs.types).length || !Object.keys(rs.types).every((t) => (BUILDING_TYPES as readonly string[]).includes(t))) out.push(`${file}: restyle types must be known building types`);
+    if (!Array.isArray(rs.floors) || rs.floors.length !== 2 || !(rs.floors[0] >= 1 && rs.floors[1] >= rs.floors[0] && rs.floors[1] <= 60)) out.push(`${file}: restyle floors must be [from, to] in 1..60`);
+    if (!Array.isArray(rs.tints) || !rs.tints.every((t) => t in palette)) out.push(`${file}: restyle tints must be palette words`);
+    if (typeof rs.evidence !== 'string' || rs.evidence.length < 25) out.push(`${file}: a restyle needs an evidence line`);
+  }
   if (bp.clear_keep !== undefined && !(Array.isArray(bp.clear_keep) && bp.clear_keep.every((k) => typeof k === 'string' && k.length > 0))) out.push(`${file}: clear_keep must be a list of footprint ids`);
   if (!Array.isArray(bp.blocks)) return [...out, `${file}: blocks must be a list`];
   const seen = new Set<string>();
@@ -156,6 +167,47 @@ export function openGroundViolations(footprints: readonly { id: string; ring: re
   const out: string[] = [];
   for (const f of footprints) if (f.ring.length >= 3 && rings.some((cl) => !cl.keep.has(f.id) && onClearGround(f.ring, cl.ring))) out.push(f.id);
   return out;
+}
+
+const hash01 = (s: string): number => {
+  let h = 2166136261;
+  for (let k = 0; k < s.length; k++) h = Math.imul(h ^ s.charCodeAt(k), 16777619);
+  return ((h >>> 0) % 100000) / 100000;
+};
+
+/**
+ * The blueprints' restyle rings on the map footprints (P2-021): a footprint with its centre inside keeps its outline
+ * and takes a type, a floor count and a colour word from the ring, seeded by its id (gen:type, gen:floors, gen:tint and
+ * source "blueprint", so the plan follows them). One with a height or levels tag keeps its real height.
+ */
+export function restyleFootprints<F extends BlueprintFootprint>(footprints: readonly F[], blueprints: readonly Blueprint[], project: (lon: number, lat: number) => P2): { footprints: F[]; restyled: number } {
+  const rings = blueprints.flatMap((bp) => (bp.restyle ?? []).map((rs) => ({ bp: bp.area, rs, rings: rs.rings.map((r) => r.map(([lon, lat]) => project(lon, lat))) })));
+  if (!rings.length) return { footprints: footprints.slice(), restyled: 0 };
+  let restyled = 0;
+  const out = footprints.map((f) => {
+    if (f.source === 'blueprint') return f;
+    const c = centreOf(f.ring);
+    const hit = rings.find((x) => x.rings.some((r) => pointInRing(c, r)));
+    if (!hit) return f;
+    restyled++;
+    const u = hash01(f.id);
+    let acc = 0;
+    let type = Object.keys(hit.rs.types)[0] as string;
+    const total = Object.values(hit.rs.types).reduce((a, b) => a + b, 0);
+    for (const [t, w] of Object.entries(hit.rs.types)) {
+      acc += w / total;
+      if (u <= acc) {
+        type = t;
+        break;
+      }
+    }
+    const [f0, f1] = hit.rs.floors;
+    const tagged = f.height !== null || f.levels !== null;
+    const floors = tagged ? (f.levels ?? Math.max(1, Math.round((f.height as number) / 3.2))) : f0 + Math.floor(hash01(`${f.id}:f`) * (f1 - f0 + 1));
+    const tint = hit.rs.tints[Math.floor(hash01(`${f.id}:t`) * hit.rs.tints.length)] as string;
+    return { ...f, source: 'blueprint', tags: { ...f.tags, 'gen:type': type, 'gen:floors': String(floors), 'gen:tint': tint, 'gen:blueprint': hit.bp, 'gen:restyle': '1' } };
+  });
+  return { footprints: out, restyled };
 }
 
 /** The footprints with the blueprint blocks in place of what they cover. */

@@ -109,5 +109,12 @@ describe('far silhouettes (P2-021)', () => {
     expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(160, 0);
     expect(Math.max(...zs) - Math.min(...zs)).toBeCloseTo(190, 0);
     expect(Math.max(...s.pos.filter((_, i) => i % 3 === 1))).toBeCloseTo(55, 0);
+    // the colonnade stands on the east (facing) side; a base and a colour from the extent
+    expect(s.triangles).toBeGreaterThan(200);
+    expect(s.triangles).toBeLessThan(2000);
+    const g = farSilhouette({ ...f, extent: { front_m: 190, depth_m: 160, facing_deg: 90, base_m: 234, colour: '#ddd0b8' } } as typeof f, 217);
+    expect(g.origin[1]).toBe(234);
+    expect(g.colour).toBe('#ddd0b8');
+    expect(farSilhouette(f, 217).origin[1]).toBe(217);
   });
 });
