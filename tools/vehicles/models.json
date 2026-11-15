@@ -1,5 +1,5 @@
 {
- "_doc": "The owner's vehicle models (P2-054) and how tools/vehicles/build.mjs makes each game-ready. file: in assets_inbox/vehicles_raw (gitignored). card: the asset id (model_veh_*). kind: the game kind (auto, scooter, moto, hatch, sedan, suv, mpv, van, bus, truck, pickup, ambulance). role: player (LOD0 at most 25k triangles) or traffic (12k). length: real length in metres. rot: degrees [x, y, z] that stand it up with its front to -Z. wheels: wheel count. parody: the invented make and model the game shows (never the real brand). status: build (made and checked) or reject (left out, with why).",
+ "_doc": "The owner's vehicle models (P2-054) and how tools/vehicles/build.mjs makes each game-ready. file: in assets_inbox/vehicles_raw (gitignored). card: the asset id (model_veh_*). kind: the game kind (auto, scooter, moto, hatch, sedan, suv, mpv, van, bus, truck, pickup, ambulance). role: player (LOD0 at most 25k triangles) or traffic (12k). length: real length in metres. rot: degrees [x, y, z] that stand it up with its front to -Z. wheels: wheel count. parody: the invented make and model the game shows (never the real brand). status: build (made and checked) or reject (left out, with why). drop: a regex of part labels (node|mesh|material) left out (a badge or logo that is its own part). texPaint (P2-096): rectangles of a raw texture painted flat ({tex, rect [x0, y0, x1, y1] in texture pixels, fill 'mean' or '#rrggbb'}), for lettering or a plate format baked into a scanned texture.",
  "models": [
   {
    "id": "auto_rickshaw",
@@ -41,7 +41,29 @@
      0.14
     ]
    ],
-   "status": "build"
+   "status": "build",
+   "texPaint": [
+    {
+     "tex": 0,
+     "rect": [
+      886,
+      64,
+      905,
+      136
+     ],
+     "fill": "#ece6d4"
+    },
+    {
+     "tex": 0,
+     "rect": [
+      697,
+      356,
+      743,
+      434
+     ],
+     "fill": "mean"
+    }
+   ]
   },
   {
    "id": "alto800",
@@ -113,7 +135,8 @@
      ],
      "parts": "grill"
     }
-   ]
+   ],
+   "drop": "^grill2_reflector\\.4_0\\||^grill2_grill2\\.2_0\\|"
   },
   {
    "id": "ola_scooter",

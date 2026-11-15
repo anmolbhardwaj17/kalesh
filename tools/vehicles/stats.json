@@ -6,9 +6,9 @@
   "preSimplified": 8126,
   "visible": 7333,
   "lod0": 7333,
-  "lod1": 3000,
-  "lod2": 899,
-  "far": 195,
+  "lod1": 2999,
+  "lod2": 898,
+  "far": 193,
   "body": 6687,
   "wheels": 3,
   "glass": 0,
@@ -24,6 +24,7 @@
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
   "vertices": 11485,
+  "farPick": "sloppy (open 7.5 m vs 15.1 m)",
   "rays": 468977,
   "flipped": 187,
   "dims": [
@@ -32,23 +33,23 @@
    2.63
   ],
   "droppedParts": 0,
-  "seconds": 3,
-  "fileKB": 1086
+  "seconds": 6,
+  "fileKB": 1085
  },
  "alto800": {
   "rawTriangles": 633954,
   "badges": 11,
-  "welded": 631169,
-  "preSimplified": 220000,
-  "visible": 204857,
-  "lod0": 11854,
-  "lod1": 2951,
-  "lod2": 887,
-  "far": 208,
-  "body": 11854,
+  "welded": 631149,
+  "preSimplified": 219999,
+  "visible": 204838,
+  "lod0": 11866,
+  "lod1": 2958,
+  "lod2": 898,
+  "far": 214,
+  "body": 11866,
   "wheels": 0,
-  "glass": 3441,
-  "paint": 1474,
+  "glass": 3448,
+  "paint": 1496,
   "atlasPx": 1024,
   "atlasCells": 5,
   "rawTextureMB": 17.1,
@@ -59,32 +60,33 @@
    "source": "https://sketchfab.com/3d-models/2020-maruti-suzuki-alto-800-dad66ee4a05a4f51bd0b9bf64ba6d4ef",
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
-  "vertices": 10662,
-  "rays": 14867666,
-  "flipped": 56682,
+  "vertices": 10671,
+  "farPick": "sloppy (open 53.4 m vs 114.9 m)",
+  "rays": 14869133,
+  "flipped": 56637,
   "dims": [
    1.75,
    1.51,
    3.43
   ],
   "droppedParts": 0,
-  "seconds": 223,
-  "fileKB": 855
+  "seconds": 263,
+  "fileKB": 856
  },
  "baleno": {
   "rawTriangles": 707671,
   "badges": 132,
-  "welded": 669034,
-  "preSimplified": 219986,
-  "visible": 202605,
-  "lod0": 11839,
-  "lod1": 2994,
-  "lod2": 898,
-  "far": 206,
-  "body": 11839,
+  "welded": 668617,
+  "preSimplified": 219987,
+  "visible": 202542,
+  "lod0": 11842,
+  "lod1": 2999,
+  "lod2": 899,
+  "far": 194,
+  "body": 11842,
   "wheels": 0,
-  "glass": 1250,
-  "paint": 1801,
+  "glass": 1240,
+  "paint": 1817,
   "atlasPx": 1024,
   "atlasCells": 6,
   "rawTextureMB": 21.5,
@@ -95,17 +97,18 @@
    "source": "https://sketchfab.com/3d-models/2022-maruti-suzuki-baleno-438c1b0c1a4e4732aa1a3cbb505d19e5",
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
-  "vertices": 13548,
-  "rays": 15138713,
-  "flipped": 55621,
+  "vertices": 13508,
+  "farPick": "sloppy (open 66.7 m vs 119.2 m)",
+  "rays": 15140523,
+  "flipped": 55600,
   "dims": [
    1.95,
    1.62,
    3.99
   ],
   "droppedParts": 9,
-  "seconds": 151,
-  "fileKB": 999
+  "seconds": 269,
+  "fileKB": 996
  },
  "ola_scooter": {
   "rawTriangles": 340208,
@@ -132,6 +135,7 @@
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
   "vertices": 24566,
+  "farPick": "sloppy (open 9.8 m vs 16.5 m)",
   "rays": 14360394,
   "flipped": 121263,
   "dims": [
@@ -140,23 +144,23 @@
    1.86
   ],
   "droppedParts": 0,
-  "seconds": 91,
+  "seconds": 115,
   "fileKB": 2782
  },
  "dzire": {
   "rawTriangles": 1474666,
   "badges": 8,
   "welded": 1469909,
-  "preSimplified": 219973,
-  "visible": 207902,
-  "lod0": 11807,
-  "lod1": 2968,
-  "lod2": 894,
-  "far": 195,
-  "body": 11807,
+  "preSimplified": 219975,
+  "visible": 207942,
+  "lod0": 11797,
+  "lod1": 2976,
+  "lod2": 895,
+  "far": 196,
+  "body": 11797,
   "wheels": 0,
-  "glass": 1240,
-  "paint": 1735,
+  "glass": 1242,
+  "paint": 1733,
   "atlasPx": 1024,
   "atlasCells": 9,
   "rawTextureMB": 55.6,
@@ -167,17 +171,18 @@
    "source": "https://sketchfab.com/3d-models/2022-maruti-suzuki-swift-dzire-95451c00cb2d48778f67d798167e7237",
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
-  "vertices": 11482,
-  "rays": 15086543,
-  "flipped": 59685,
+  "vertices": 11434,
+  "farPick": "sloppy (open 63.3 m vs 109.4 m)",
+  "rays": 15087168,
+  "flipped": 59717,
   "dims": [
    1.85,
    1.61,
    4
   ],
   "droppedParts": 0,
-  "seconds": 299,
-  "fileKB": 918
+  "seconds": 241,
+  "fileKB": 915
  },
  "royal_enfield_b": {
   "rawTriangles": 732884,
@@ -188,7 +193,7 @@
   "lod0": 11159,
   "lod1": 2982,
   "lod2": 867,
-  "far": 204,
+  "far": 203,
   "body": 11159,
   "wheels": 0,
   "glass": 0,
@@ -204,6 +209,7 @@
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
   "vertices": 8920,
+  "farPick": "permissive (open 2.6 m vs 10.0 m)",
   "rays": 14036583,
   "flipped": 145848,
   "dims": [
@@ -212,7 +218,7 @@
    2.15
   ],
   "droppedParts": 0,
-  "seconds": 141,
+  "seconds": 182,
   "fileKB": 744
  },
  "indian_bus": {
@@ -252,18 +258,18 @@
  },
  "innova": {
   "rawTriangles": 214486,
-  "badges": 4,
-  "welded": 212330,
-  "preSimplified": 212330,
-  "visible": 165782,
-  "lod0": 24882,
-  "lod1": 2997,
-  "lod2": 900,
-  "far": 243,
-  "body": 17512,
+  "badges": 6,
+  "welded": 212300,
+  "preSimplified": 212300,
+  "visible": 165856,
+  "lod0": 24938,
+  "lod1": 2999,
+  "lod2": 888,
+  "far": 237,
+  "body": 17555,
   "wheels": 4,
-  "glass": 1715,
-  "paint": 4020,
+  "glass": 1708,
+  "paint": 3733,
   "atlasPx": 0,
   "atlasCells": 0,
   "rawTextureMB": 7,
@@ -274,17 +280,18 @@
    "source": "https://sketchfab.com/3d-models/2013-2015-toyota-kijang-innova-25-v-kun40r-43a8142b29d542de817e9f64f5ec1846",
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
-  "vertices": 29569,
-  "rays": 15940854,
-  "flipped": 29141,
+  "vertices": 29626,
+  "farPick": "sloppy (open 78.9 m vs 180.5 m)",
+  "rays": 15937763,
+  "flipped": 29213,
   "dims": [
    1.94,
    1.75,
    4.58
   ],
   "droppedParts": 5,
-  "seconds": 124,
-  "fileKB": 2661
+  "seconds": 167,
+  "fileKB": 2665
  },
  "ertiga": {
   "rawTriangles": 1111638,
@@ -311,6 +318,7 @@
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
   "vertices": 23174,
+  "farPick": "sloppy (open 76.0 m vs 111.2 m)",
   "rays": 15303869,
   "flipped": 47843,
   "dims": [
@@ -319,23 +327,23 @@
    4.39
   ],
   "droppedParts": 0,
-  "seconds": 151,
+  "seconds": 232,
   "fileKB": 2332
  },
  "eeco": {
   "rawTriangles": 941559,
-  "badges": 24,
-  "welded": 932176,
-  "preSimplified": 219997,
-  "visible": 207980,
-  "lod0": 11999,
-  "lod1": 2972,
-  "lod2": 899,
-  "far": 230,
-  "body": 11999,
+  "badges": 26,
+  "welded": 931564,
+  "preSimplified": 219996,
+  "visible": 207947,
+  "lod0": 12000,
+  "lod1": 2982,
+  "lod2": 894,
+  "far": 246,
+  "body": 12000,
   "wheels": 0,
-  "glass": 669,
-  "paint": 2981,
+  "glass": 657,
+  "paint": 2111,
   "atlasPx": 1024,
   "atlasCells": 3,
   "rawTextureMB": 33.2,
@@ -346,17 +354,18 @@
    "source": "https://sketchfab.com/3d-models/2024-maruti-suzuki-eeco-6d1931e262534c96a096b2d18bbc54b9",
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
-  "vertices": 10417,
-  "rays": 15284984,
-  "flipped": 55670,
+  "vertices": 10456,
+  "farPick": "permissive (open 66.5 m vs 76.3 m)",
+  "rays": 15285298,
+  "flipped": 55599,
   "dims": [
    1.87,
    1.79,
    3.67
   ],
   "droppedParts": 0,
-  "seconds": 184,
-  "fileKB": 916
+  "seconds": 203,
+  "fileKB": 919
  },
  "ambassador": {
   "rawTriangles": 12298,
@@ -365,13 +374,13 @@
   "preSimplified": 12298,
   "visible": 9330,
   "lod0": 9330,
-  "lod1": 2987,
+  "lod1": 2991,
   "lod2": 900,
-  "far": 233,
+  "far": 223,
   "body": 9330,
   "wheels": 0,
   "glass": 0,
-  "paint": 7328,
+  "paint": 0,
   "atlasPx": 1024,
   "atlasCells": 2,
   "rawTextureMB": 31.9,
@@ -383,6 +392,7 @@
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
   "vertices": 10059,
+  "farPick": "sloppy (open 22.7 m vs 43.7 m)",
   "rays": 763520,
   "flipped": 420,
   "dims": [
@@ -419,6 +429,7 @@
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
   "vertices": 14074,
+  "farPick": "sloppy (open 74.0 m vs 133.7 m)",
   "rays": 16274325,
   "flipped": 59396,
   "dims": [
@@ -427,7 +438,7 @@
    4.66
   ],
   "droppedParts": 0,
-  "seconds": 212,
+  "seconds": 256,
   "fileKB": 1545
  },
  "ambulance": {
@@ -455,6 +466,7 @@
    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
   },
   "vertices": 10572,
+  "farPick": "sloppy (open 28.8 m vs 65.3 m)",
   "rays": 415118,
   "flipped": 0,
   "dims": [
