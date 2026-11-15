@@ -880,3 +880,6 @@ By: builder P2-084.
 - Approved: the AIIMS and interchange rules and fixes, the Metro layer, and the 5 choices (Udaan City to the real hotel site; airport far side cut; edge out 300 m at Lado Sarai; Pink Line gates only; misfit interchanges case by case).
 - Airport: a reference, not a copy of IGI: a simple clean boundary, real runway directions, room to climb out for a future flying mission.
 - New map rule: a backdrop ring beyond the playable edge all round (low-detail city, skyline, lights, hills, river, haze), so the city has a boundary that never looks like one, from the ground or the air.
+
+## 2026-11-16: Road map step 1 last decisions; step 2 starts (owner)
+- Simplify the three misfit flyovers (Aurobindo Marg by INA to a plain rail bridge, the Bhikaji Cama Place deck to a flat road, the two Dhaula Kuan south ramps removed); move the Mehmaanpur and airport road pieces about 400 m out so NH-48 bends gently (three blocks move); the Yellow Line south of Hauz Khas follows the signed sketch. Nizamuddin's crossing is fixed in step 2 by the one-centre-line tool job. Step 2 starts: tool job and the three decisions first, then 2a Purani Dilli; each batch a fresh Fable run that reads the files, owner review after each.
