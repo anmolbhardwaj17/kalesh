@@ -996,3 +996,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 19:31 [P2-119] edited: desc+, accept+
 - 2026-11-15 19:33 [P2-120] added: Brutal audit of the reel system (director, cinematography, editing, styling)
 - 2026-11-15 19:33 [P2-120] deps now: P2-119
+- 2026-11-15 19:43 [P2-119] edited: desc+
