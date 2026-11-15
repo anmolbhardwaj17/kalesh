@@ -25,6 +25,7 @@ const SpawnPins := preload("res://world/spawn_pins.gd")
 const LandmarkSlots := preload("res://world/landmark_slots.gd")
 const Landmarks := preload("res://world/systems/landmarks.gd")
 const Infra := preload("res://world/systems/infra.gd")
+const PlotDress := preload("res://world/systems/plot_dress.gd")
 const AccessWatch := preload("res://world/access_watch.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const Gps := preload("res://ui/gps.gd")
@@ -49,6 +50,8 @@ var colliders: RefCounted = null
 var ground_roads: RefCounted = null
 ## The infrastructure kits (game/world/systems/infra.gd, P2-034); null when the folder has no infra.json.
 var infra: RefCounted = null
+## The plot edges and lived-in ground (game/world/systems/plot_dress.gd, P2-038); null when the folder has no plots.json.
+var plots: RefCounted = null
 var buildings: RefCounted = null
 ## The parts kit landmarks and the far silhouettes (game/world/systems/landmarks.gd, P2-007).
 var landmarks: Node3D = null
@@ -79,6 +82,12 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	core.name = "Stream"
 	core.setup(index)
 	var stand_ins := TileMesh.stand_ins()
+	# the ground between the kerb and the buildings (P2-038): what it is made of per area, from the folder's plots
+	var ground := {}
+	if not index.plots.is_empty():
+		ground = PlotDress.ground_materials(dir, index.plots)
+		for k: String in ground:
+			stand_ins[k] = ground[k]
 	ground_roads = GroundRoads.new(self, stand_ins)
 	buildings = Buildings.new(self, stand_ins)
 	colliders = Colliders.new(self)
@@ -89,6 +98,10 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		infra = Infra.new(self, index.infra)
 		ground_roads.skip.append_array(GroundRoads.KIT_ENVELOPES)
 		systems.append(infra)
+	if not index.plots.is_empty():
+		plots = PlotDress.new(self, dir, index.plots, ground)
+		buildings.back_faces = index.plots.get("back_faces", [])
+		systems.append(plots)
 	for sys: Object in systems:
 		core.register(sys)
 	# The core is this node's first child, before any tile node: children leave the tree last child first, so when
@@ -320,6 +333,8 @@ func info() -> Dictionary:
 	out["infra"] = infra.info() if infra != null else {"tiles": 0, "triangles": 0, "nodes": 0}
 	# the area kits (P2-010): live tiles, shell triangles, module instances and MultiMesh nodes
 	out["buildings"] = buildings.info()
+	# the plot edges (P2-038): live tiles, triangles, parked vehicles and wall runs
+	out["plots"] = plots.info() if plots != null else {"tiles": 0, "triangles": 0, "vehicles": 0, "walls": 0, "nodes": 0}
 	out["colliderTriangles"] = int(colliders.triangles)
 	out["colliderChunks"] = int(colliders.chunks)
 	out["lanes"] = lanes.pieces.size()
