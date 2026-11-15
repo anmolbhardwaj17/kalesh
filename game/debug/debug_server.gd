@@ -8,7 +8,7 @@
 ##   game -> client  {"type": "hello", ...} once on connect, then {"type": "snapshot", ...} after every drawn frame
 ##                   (state, clock, hold and the events since the last snapshot).
 ## Writes never block a frame: each client has an out queue (debug_peer.gd); a snapshot is skipped for a client that is
-## behind. The perf hooks live in debug_perf.gd, setCamera and shot in debug_camera.gd, stream in stream_probe.gd, vehicle in vehicle_probe.gd, foot in foot_probe.gd.
+## behind. The perf hooks live in debug_perf.gd, setCamera and shot in debug_camera.gd, stream in stream_probe.gd, vehicle in vehicle_probe.gd, foot in foot_probe.gd, reel in reel_rig.gd.
 ## Expected problems (unknown method, bad args, unknown scene) are error responses, never push_error.
 extends Node
 
@@ -20,7 +20,7 @@ const DebugInput := preload("res://debug/debug_input.gd")
 const PROTOCOL := 1
 const METHODS := [
 	"ping", "state", "clock", "frames", "input", "perf", "load", "teleport", "setCamera", "timeScale", "hold",
-	"events", "hud", "shot", "quality", "timeOfDay", "bench", "stream", "vehicle", "foot", "traffic", "gps", "quit",
+	"events", "hud", "shot", "quality", "timeOfDay", "bench", "stream", "vehicle", "foot", "traffic", "gps", "reel", "quit",
 ]
 const QUALITY_PRESETS := ["low", "medium", "high"]
 
@@ -213,6 +213,8 @@ func _call(method: String, a: Array) -> Dictionary:
 			return await _city_probe().hook(a)
 		"traffic", "gps":
 			return _route_probe().hook(method, a)
+		"reel":
+			return await _reel_rig().hook(a)
 		"setCamera":
 			return _cam.set_camera(a[0] if a.size() > 0 else null)
 		"hud":
@@ -435,6 +437,10 @@ var forced_draws := 0
 func _keep_drawing(delta: float) -> void:
 	if _headless:
 		return
+	# the reel rig (P2-107) draws every frame itself, last in the frame
+	var rig := get_node_or_null("ReelRig")
+	if rig != null and rig.drawing:
+		return
 	var drawn := Engine.get_frames_drawn()
 	if drawn != _seen_drawn:
 		_seen_drawn = drawn
@@ -510,6 +516,16 @@ func _route_probe() -> Node:
 		probe.name = "RouteProbe"
 		add_child(probe)
 	return probe
+
+
+## The reel camera rig (reel_rig.gd: stage, play, status), made on first use (P2-107).
+func _reel_rig() -> Node:
+	var rig := get_node_or_null("ReelRig")
+	if rig == null:
+		rig = load("res://debug/reel_rig.gd").new()
+		rig.name = "ReelRig"
+		add_child(rig)
+	return rig
 
 
 ## The V2 vehicle's probes (vehicle_probe.gd: info, run, cost, camrec), made on first use.
