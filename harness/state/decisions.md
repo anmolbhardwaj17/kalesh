@@ -809,3 +809,6 @@ By: builder, P2-104.
 - Keep the full order (P2 polish before P3 and P4); no shortcut to the playable slice.
 - Before anything is shown to the owner or merged, the orchestrator checks it against the owner's eye itself: reads the key shots, the Props board scores and the checker's report, and sends back anything a careful person would spot (toy props, clones, flat colour, wrong direction, repetition). A flaw the owner has to point out counts as our miss.
 - When a choice is genuinely the owner's (taste, direction, scope) and unclear, ask him with options instead of guessing; the never-wait rule still holds for everything else.
+
+## 2026-11-15: The reel system audit runs now, on Fable (owner)
+- Owner: "I'm waiting for the first audit ... it should run on Fable and figure out exactly what I want and what the system should do ... what we have right now is broken for sure." P2-120 starts now (not after P2-119) so its findings steer the rebuild; Fable on the owner's word.
