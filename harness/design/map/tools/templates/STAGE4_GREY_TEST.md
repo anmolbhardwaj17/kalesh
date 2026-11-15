@@ -1,6 +1,6 @@
 # Kalesh map, Stage 4: the grey drivable test (spec only)
 
-Task P2-185, 2026-11-15. This is a spec for a builder task. Nothing here is built by the map design. The grey test follows your sign-off of Stages 1 to 3.
+Task P2-185. Final, signed off by the owner on 2026-11-15 (decision 12: the grey test is built next, beside the golden street, after the detailed road map). This is a spec for builder tasks. Nothing here is built by the map design.
 
 ## What it is
 
@@ -28,7 +28,7 @@ It answers one question before any art is spent: **is this map the right size an
 
 - Inside the pilot: the baked lane model as it is. Real widths, real heights, the 35 structures (flyovers, tunnels, underpasses), the 24 foot bridges as plain decks.
 - Outside the pilot: the roads of `tools/design_geo.mjs` and `tools/world.mjs`, built by the same lane model from hand-authored centrelines. Width from road kind: expressway 2 x 14 m, Ring Road 2 x 10.5 m, avenue 2 x 7 m, main road 2 x 7 m, street 7 m, lane 3.5 m. Medians and footpaths as flat strips.
-- Heights outside the pilot from real data: the Copernicus GLO-30 tile already on disk, treated as in `tools/extract_dem.mjs`, or a wider window of the bake's own ground model. The design's height grid is `base/frame_dem.json`. Structures from the list in Stage 1: AIIMS loops, Barapullah, Moti Bagh, Dhaula Kuan, the Mehmaanpur flyover, the T3 ramp, the IIT flyover, Sarai Kale Khan, the three bridges, the Cyber City underpasses.
+- One ground for the whole grey map: the one ground model of Stage 1 section 8 (`base/frame_dem.json`, made by `tools/extract_dem.mjs`), inside the pilot too if the bake has moved to it by then. Structures from the list in Stage 1: AIIMS loops, Barapullah, Moti Bagh, Dhaula Kuan, the Mehmaanpur flyover, the T3 ramp, the IIT flyover, Sarai Kale Khan, the three bridges, the Cyber City underpasses.
 - Drive-through roads only. Side lanes into backdrop end at a plain grey gate or wall.
 - The Upper Ridge Road is in the grey test even if its art comes later.
 
@@ -76,6 +76,7 @@ For each of the loops in Stage 3: a grey "runner" car drives the loop at chase s
 
 | Check | Rule | On fail |
 |---|---|---|
+| Ground | The ground is the one ground model. Height changes no more than the Stage 1 limits in 25 m and in 100 m. No step where the pilot meets the outer ring | Lists the cell |
 | Road slope | Main roads 6% or less, ramps 8%, lanes 12% | Lists the stretch with its grade |
 | Auto on ramps | The auto holds 30 km/h or more up every ramp | Lists the ramp |
 | Clear height | 5.5 m over a road, 6.5 m over rail, 5 m inside a tunnel or underpass | Lists the crossing |
@@ -118,7 +119,7 @@ Your answers are recorded with the stage review. The measured drives sit next to
 - **If end to end is over 15 minutes when driven:** tighten the far factor from 0.35 toward 0.25 and rerun. It is a data change.
 - **If a join feels like a jump:** lengthen that one corridor by 300 to 500 m and add a beat. Also a data change.
 - **If auto legs inside the pilot measure 20% or more over the design's numbers, or you answer "the centre is too big for the auto":** the question of compressing the built centre comes back, with real numbers. It is the costly option, so it should be decided on a drive, not on paper.
-- **If Pushta Road is the boring one:** cut its south half and the Nizamuddin bridge from the first release.
+- **If Pushta Road is the boring one:** cut its south half and the Nizamuddin bridge from the first release (decision 8).
 
 ## What the grey test is not
 

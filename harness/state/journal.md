@@ -1172,3 +1172,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 23:58 mentor message mmwi63uxg handled: Added to the final round: a complete game-wide list of everything deferred, DLC, held or cut, with why, who decided, and what brings it back. It goes on the final page.
 - 2026-11-16 00:03 mentor message mmwi6alx8 handled: Yes, right: real main roads as reference, invented streets where play needs them, blended. Added as the step after the final design round, before the grey test.
 - 2026-11-16 00:06 mentor message mmwi6e91o handled: Written into the road map task's acceptance: a script check that no landmark is missing, and building zones per block with blend belts on every district sheet.
+- 2026-11-16 00:03 [P2-186] added: Detailed road map of the whole frame: real main roads, curated and blended, invented streets where play needs them
+- 2026-11-16 00:06 [P2-186] edited: accept+

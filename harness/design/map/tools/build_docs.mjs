@@ -64,9 +64,17 @@ T.OLDCITY_BLOCKS = String(typeCount['old city']); T.COLONIAL_BLOCKS = String(typ
 
 // ---- round 1: heights from real data, gaps, closures
 const g = (p) => Math.round(groundAt(p));
-T.DEM_BIAS = String(Math.abs(frameDem.biasM)); T.DEM_SPREAD = String(frameDem.spread80M);
-const srcName = { dem: 'bake ground model (pilot)', glo: 'Copernicus GLO-30', est: 'estimate' };
-T.HEIGHT_TABLE = ['| Place | Ground height, m | Source |', '|---|---|---|', ...HEIGHTS.map(([n, x, y, h, src]) => [n, src === 'glo' ? g([x, y]) : h, src]).sort((a, b) => a[1] - b[1]).map(([n, h, src]) => `| ${n} | ${h} | ${srcName[src]} |`)].join('\n');
+T.DEM_SHIFT = String(Math.abs(frameDem.shiftM)); T.DEM_SPREAD = String(frameDem.spread80M); T.DEM_HALF = String(Math.round(frameDem.spread80M * 5) / 10);
+const NZ = frameDem.noise; const nrow = (label, k) => `| ${label} | ${NZ[k].step25} | ${NZ[k].step100} | ${NZ[k].bump} |`;
+T.NOISE_TABLE = ['| Ground | Height change in 25 m | Height change in 100 m | Bump height |', '|---|---|---|---|',
+  nrow('**Before.** Built pilot, the raw 30 m model (what the earlier picture showed)', 'pilot_raw_today'), nrow('**Before.** Built pilot, as the bake uses it today (60 m smoothing)', 'pilot_bake_today'),
+  nrow('**Before.** Old city only, as the bake uses it today', 'oldcity_bake_today'), nrow('**Before.** Rest of the pilot, as the bake uses it today', 'restpilot_bake_today'), nrow('**Before.** Outside the pilot (the earlier treatment)', 'outside_round1'),
+  nrow('**After.** One ground model, built pilot', 'unified_pilot'), nrow('**After.** One ground model, old city only', 'oldcity_unified'), nrow('**After.** One ground model, outside the pilot', 'unified_outside')].join('\n');
+for (const [k, key] of [['RAW', 'pilot_raw_today'], ['BAKE', 'pilot_bake_today'], ['OLD', 'outside_round1'], ['UIN', 'unified_pilot'], ['UOUT', 'unified_outside'], ['PDB', 'oldcity_bake_today'], ['RESTB', 'restpilot_bake_today']]) { T['N_' + k + '_25'] = String(NZ[key].step25); T['N_' + k + '_100'] = String(NZ[key].step100); T['N_' + k + '_B'] = String(NZ[key].bump); }
+T.SEAM_MAX = String(frameDem.seamMaxStepM); T.SEAM_MEAN = String(frameDem.seamMeanStepM); T.MAXSTEP = String(frameDem.maxStep25M); T.OVER6 = String(frameDem.cellsOver6pct); T.OVER6_PCT = (frameDem.cellsOver6pct / frameDem.cells * 100).toFixed(1); T.GCELLS = String(frameDem.cells);
+T.FAB_MED = String(frameDem.fabdemCheck.medianM); T.FAB_SPREAD = String(frameDem.fabdemCheck.spread80M); T.GMIN = String(Math.round(frameDem.min)); T.GMAX = String(Math.round(frameDem.max));
+const srcName = { gnd: 'one ground model', est: 'estimate' };
+T.HEIGHT_TABLE = ['| Place | Ground height, m | Source |', '|---|---|---|', ...HEIGHTS.map(([n, x, y, h, src]) => [n, src === 'est' ? h : g([x, y]), src]).sort((a, b) => a[1] - b[1]).map(([n, h, src]) => `| ${n} | ${h} | ${srcName[src]} |`)].join('\n');
 const METRO_H = [['Blue Line viaduct at the Hanuman statue', -2.4, 3.42, 'rail at +12 m*'], ['Blue Line over the river', 2.7, 1.0, 'rail at +9 m (measured at the pilot edge) to +14 m* over the water'], ['Blue Line at Laxmi Nagar station', 3.75, 1.92, 'platform at +10 m*'],
   ['Airport Express under the Ridge', -3.0, 0.5, 'tunnel at about -25 m*'], ['Airport Express over Dhaula Kuan', -4.72, -1.75, 'rail at +16 to +20 m*, above the road loops'], ['Airport Express at Terminal 3', -7.43, -3.4, 'platform at -15 m*'],
   ['Yellow Line at AIIMS', -1.5, -3.95, 'platform at -18 m*'], ['Yellow Line at Hauz Khas', -1.55, -4.75, 'platform at -18 m*'], ['Yellow Line at Qutub Minar station', -2.35, -5.75, 'platform at +12 m*'],
@@ -83,6 +91,8 @@ T.RIDGE_KM = String(facts.trips.find((t) => t.a === 'statue' && t.b === 'ridge_s
 T.RIDGE_CAR = String(facts.trips.find((t) => t.a === 'statue' && t.b === 'ridge_s').new.car.min); T.RIDGE_AUTO = String(facts.trips.find((t) => t.a === 'statue' && t.b === 'ridge_s').new.auto.min);
 T.M44_MIN = String(facts.missions.find((m) => m.id === 'M44').legs[0].min);
 T.G_CREST = String(g([-3.85, 0.6])); T.G_RIDGE_N = String(g([-2.9, 2.75])); T.G_RIDGE_S = String(g([-4.3, -1.2])); T.G_MALCHA = String(g([-3.8, -0.2])); T.G_SPM = String(g([-4.25, -1.1])); T.G_STATUE = String(g([-2.4, 3.35]));
+for (const [k, p2] of Object.entries({ JAMA: [0.3, 4.32], CHOWK: [-0.1, 4.82], REDFORT: [1.2, 4.6], ITO: [1.14, 1.7], CP: [-0.95, 2.05], PAHAR: [-1.6, 3.3], FLOOD: [2.3, 3.5], IG: [0, -0.12], NDLS: [-0.58, 3.3], YARD: [1.0, 5.25], ODS: [-0.18, 5.32], IDGAH: [-2.05, 4.9], AIIMS: [-1.48, -3.94], HK: [-2.43, -4.62], DK: [-4.72, -1.67], MAH: [-5.1, -3.5], AIRPORT: [-7.9, -3.6], CYBER: [-6.77, -6.44], BUND: [1.95, 3.1] })) T['G_' + k] = String(g(p2));
+T.DROP_JAMA = String(g([0.3, 4.32]) - 201); T.RAISE = String(g([-2.75, 0.3]) - g([-1.9, 0.0])); T.RIDGE_CLIMB = String(g([-3.85, 0.6]) - g([-4.25, -1.1])); T.CREST_OVER_CP = String(g([-3.85, 0.6]) - g([-0.95, 2.05])); T.PAHAR_OVER_CP = String(g([-1.6, 3.3]) - g([-0.95, 2.05])); T.CP_OVER_ITO = String(g([-0.95, 2.05]) - g([1.14, 1.7])); T.PAHAR_OVER_NDLS = String(g([-1.6, 3.3]) - g([-0.58, 3.3])); T.ODS_OVER_YARD = String(g([-0.18, 5.32]) - g([1.0, 5.25]));
 T.G_QUTUB = String(g([-2.35, -6.05])); T.G_LALKOT = String(g([-4.0, -5.2])); T.G_MG = String(g([-4.3, -6.45])); T.G_LAXMI = String(g([3.9, 1.5])); T.G_RAISINA = String(g([-2.75, 0.3])); T.G_VIJAY = String(g([-1.9, 0.0]));
 let missing = new Set();
 for (const f of fs.readdirSync(path.join(here, 'templates'))) {

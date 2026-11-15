@@ -121,13 +121,12 @@ async function overview() {
 
 async function refRelief() {
   const c = new L.Canvas([-2.7, -1.1, 3.1, 6.2], 200, { l: 16, t: 70, r: 16, b: 16 });
-  c.textPx(16, 30, 'Reference: the baked pilot, real ground heights and structures', { size: 22, weight: 700, halo: false });
-  c.textPx(16, 52, 'Ground model GEDTM30 as used by the bake (2 m colour bands). Black bars are flyover decks, dashed lines are tunnels and underpasses. Heights in metres.', { size: 12.5, fill: '#444', halo: false });
+  c.textPx(16, 30, 'Reference: the built pilot, its structures, and the ground the bake uses today', { size: 22, weight: 700, halo: false });
+  c.textPx(16, 52, 'The raw 30 m ground model of the bake, before the one ground model replaces it (2 m colour bands). Black bars are flyover decks, dashed lines are tunnels and underpasses, with their solved height above or below ground.', { size: 12.5, fill: '#444', halo: false });
   c.clipStart('r');
   L.drawGround(c, { relief: true }); L.drawRelief(c, 0.9); L.drawWater(c);
   L.drawRail(c); L.drawPilotRoads(c, { minor: true, structures: true, scale: 1.2, minorW: 0.7 });
   L.drawPilotOutline(c, false); L.drawStructures(c, { labels: true, fob: true, minLen: 200 });
-  L.drawHeights(c, { size: 11.5 });
   c.clipEnd();
   // height key
   let x = 30, y = 100; c.rectPx(x - 8, y - 22, 150, 190, { fill: '#fffdf8', stroke: '#c9c2b2', rx: 5 });
