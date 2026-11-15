@@ -160,10 +160,11 @@ export function makeCtx(inp: PlanInput) {
     // the whole footprint on open ground (never on a kerb, a footpath, a lawn or a building), the inner part free
     const full = samples(cx, cz, fx, fz, hu, hv, 0.2, 0.06);
     const pts = samples(cx, cz, fx, fz, hu, hv, 0.6);
-    if (!fits(full, f, false) || !fits(pts, f)) return false;
+    if (!fits(full, f, false)) return void stat(`refused_${by}_ground`), false;
+    if (!fits(pts, f)) return void stat(`refused_${by}_taken`), false;
     const fp: Footprint = { x: cx, z: cz, fx, fz, hu: s[0] / 2, hv: s[1] / 2 };
-    if (clashes(fp, 0.15)) return false;
-    if (!laneFree(rectCorners(cx, cz, fx, fz, hu, hv), cx, cz)) return false;
+    if (clashes(fp, 0.15)) return void stat(`refused_${by}_clash`), false;
+    if (!laneFree(rectCorners(cx, cz, fx, fz, hu, hv), cx, cz)) return void stat(`refused_${by}_lane`), false;
     take(pts);
     addFoot(fp);
     // the local frame faces -Z: rotation.y = atan2(-fx, -fz)

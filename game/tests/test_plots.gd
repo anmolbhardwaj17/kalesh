@@ -113,7 +113,10 @@ func test_a_tile_record_builds_walls_vehicles_props_and_paint() -> void:
 	var face := (pv[pi[1]] - pv[pi[0]]).cross(pv[pi[2]] - pv[pi[0]])
 	t.ok(face.y < 0.0 and (pa[Mesh.ARRAY_NORMAL] as PackedVector3Array)[0].y > 0.99, "the paint faces up (seen from above, not culled)")
 	t.ok(float(levels.paint.range) < float(levels.static.range), "the paint fades in nearer than the walls")
-	sys.attach(tile, part)
+	var steps := 1
+	while not sys.attach(tile, part):
+		steps += 1
+	t.ok(steps == part.meshes.size(), "one node a step (%d steps for %d meshes)" % [steps, part.meshes.size()])
 	t.ok(root.get_child_count() == part.meshes.size(), "one node per mesh")
 	# a vehicle and its shadow come and go together: the vehicles cast their own shadow from the node that draws them
 	# (no shadow-only node anywhere) and switch whole at their range (no dithered fade)

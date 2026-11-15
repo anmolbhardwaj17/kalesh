@@ -272,8 +272,12 @@ static func _tris(s: Geo.Sink, q: Dictionary) -> int:
 	return n
 
 
+## One mesh node a step (walls and props, the small props, the vehicles, the paint), so a dense tile spreads its
+## nodes over a few frames instead of adding them all in one (verifier 2026-11-15: hitches on the CP radial path).
 func attach(tile: Dictionary, part: Variant) -> bool:
-	for m: Dictionary in part.meshes:
+	var at := int(part.get("next", 0))
+	if at < part.meshes.size():
+		var m: Dictionary = part.meshes[at]
 		var mi := MeshInstance3D.new()
 		mi.name = "Plots_%s_%d_%d" % [m.level, tile.key.x, tile.key.y]
 		mi.mesh = m.mesh
@@ -288,6 +292,9 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(mi)
 		part.nodes.append(mi)
+		part["next"] = at + 1
+		if at + 1 < part.meshes.size():
+			return false
 	live += 1
 	triangles += int(part.triangles)
 	vehicles += int(part.vehicles)

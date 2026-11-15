@@ -41,6 +41,12 @@ for (const [name, x, z, heading, h] of VIEWS) {
   const fz = heading < 0 ? 0 : -Math.cos(rad);
   const ok = await D.teleport([x - fx * 14, 0, z - fz * 14]);
   await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 30, label: `${name}: tiles attached` });
+  // the player's height right after a teleport can still be the old place's (paharganj_st2 after jantar_st1 put the
+  // camera 4 m under the station forecourt, verifier 2026-11-15): wait until it stands at the new place, on the ground
+  const px = x - fx * 14;
+  const pz = z - fz * 14;
+  await S.until(() => { const p = D.state().player; return p.grounded && Math.hypot(p.pos[0] - px, p.pos[2] - pz) < 3; }, { sim: 10, label: `${name}: the player on the ground` });
+  await S.waitSim(0.5);
   const y = D.state().player.pos[1];
   if (heading < -1.5) await D.setCamera({ pos: [x + h * 0.7, y + h, z + h * 0.9], target: [x, y, z] });
   else if (heading < 0) await D.setCamera({ pos: [x, y + h, z + h * 0.35], target: [x, y, z] });

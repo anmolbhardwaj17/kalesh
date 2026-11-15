@@ -3,8 +3,8 @@
 // pass after the bikes. Pure.
 import { CL_GREEN, CL_OPEN } from './raster.ts';
 import { Path } from './edges.ts';
-import type { Prop, Wall, XZ } from './model.ts';
-import { DRIVEN, EXIT_M, SIZES, hashStr, rng, ruleOf } from './model.ts';
+import type { Plan, Prop, Wall, XZ } from './model.ts';
+import { DRIVEN, EXIT_M, SIZES, VEHICLES, hashStr, rng, ruleOf } from './model.ts';
 import type { Footprint } from './check.ts';
 import { ItemIndex, exitOf, footprintOf, gateHasWay, reachField } from './check.ts';
 import type { Ctx } from './ctx.ts';
@@ -81,7 +81,10 @@ export function placeFinish(c: Ctx): void {
       } else if (r() < 0.03) {
         stat('scrap');
         keep.push({ ...p, k: 'scrap' });
-      } else stat(`no_exit_removed_${p.by}`);
+      } else {
+        stat(`no_exit_removed_${p.by}`);
+        (plan.removed ??= []).push(p);
+      }
     }
     plan.props = keep;
   };
@@ -182,4 +185,78 @@ export function placeFinish(c: Ctx): void {
   }
   // the bikes and props placed after the exit pass may narrow a way out further along: one more pass settles it
   exitPass(false);
+  pruneEmptyLots(plan);
+}
+
+/** Car park asphalt and bay lines only where vehicles stand: a stretch of marked stalls whose cars were all refused or
+ * taken away read in the game as a soft dark patch with nothing on it (a shadow with no caster, verifier 2026-11-15).
+ * A stall or aisle quad stays when a vehicle parked in a stall (placed by a lot, the kerb parking or a stand, not the
+ * bike rows at the shop fronts) stands within LOT_KEEP_M of its middle, and only in a group of at least LOT_GROUP
+ * quads (the cover image is 2 m a pixel: a lone stall comes out as a round blob). A bay line stays next to a kept quad. */
+const LOT_KEEP_M = 6.0;
+const LOT_GROUP = 3;
+const LOT_LINK_M = 5.6;
+const PARKED_BY = new Set(['lot', 'kerb', 'stand']);
+export function pruneEmptyLots(plan: Plan): void {
+  const B = 10;
+  const bucket = (pts: XZ[]): Map<string, number[]> => {
+    const m = new Map<string, number[]>();
+    pts.forEach((p, i) => {
+      const k = `${Math.floor(p[0] / B)},${Math.floor(p[1] / B)}`;
+      let l = m.get(k);
+      if (!l) m.set(k, (l = []));
+      l.push(i);
+    });
+    return m;
+  };
+  const within = (m: Map<string, number[]>, pts: XZ[], x: number, z: number, r: number): number[] => {
+    const out: number[] = [];
+    for (let a = Math.floor((x - r) / B); a <= Math.floor((x + r) / B); a++) {
+      for (let b = Math.floor((z - r) / B); b <= Math.floor((z + r) / B); b++) {
+        for (const i of m.get(`${a},${b}`) ?? []) {
+          const q = pts[i] as XZ;
+          if (Math.hypot(q[0] - x, q[1] - z) <= r) out.push(i);
+        }
+      }
+    }
+    return out;
+  };
+  const cars: XZ[] = plan.props.filter((p) => VEHICLES.has(p.k) && PARKED_BY.has(p.by)).map((p) => [p.x, p.z]);
+  const carAt = bucket(cars);
+  const mid = (q: XZ[]): XZ => {
+    let x = 0;
+    let z = 0;
+    for (const p of q) {
+      x += p[0];
+      z += p[1];
+    }
+    return [x / q.length, z / q.length];
+  };
+  const before = plan.lotQuads.length;
+  let quads = plan.lotQuads.filter((q) => {
+    const [x, z] = mid(q);
+    return within(carAt, cars, x, z, LOT_KEEP_M).length > 0;
+  });
+  // groups of quads whose middles are within LOT_LINK_M (neighbour stalls, a row and its aisle)
+  const mids = quads.map(mid);
+  const quadAt = bucket(mids);
+  const parent = mids.map((_, i) => i);
+  const find = (i: number): number => {
+    while (parent[i] !== i) i = parent[i] = parent[parent[i] as number] as number;
+    return i;
+  };
+  mids.forEach(([x, z], i) => {
+    for (const j of within(quadAt, mids, x, z, LOT_LINK_M)) parent[find(j)] = find(i);
+  });
+  const size = new Map<number, number>();
+  mids.forEach((_, i) => size.set(find(i), (size.get(find(i)) ?? 0) + 1));
+  const keep = mids.map((_, i) => (size.get(find(i)) ?? 0) >= LOT_GROUP);
+  quads = quads.filter((_, i) => keep[i]);
+  plan.lotQuads = quads;
+  const kept = quads.map(mid);
+  const keptAt = bucket(kept);
+  const lines = plan.lines.length;
+  plan.lines = plan.lines.filter((l) => within(keptAt, kept, (l.a[0] + l.b[0]) / 2, (l.a[1] + l.b[1]) / 2, 2.0).length > 0);
+  plan.stats.lot_quads_empty_pruned = before - plan.lotQuads.length;
+  plan.stats.lot_lines_empty_pruned = lines - plan.lines.length;
 }

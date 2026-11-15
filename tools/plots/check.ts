@@ -203,7 +203,7 @@ export function exitOf(inp: PlanInput, p: Prop, self: number, idx: ItemIndex, rf
         if ((k !== CL_OPEN && k !== CL_WALK && k !== CL_ROAD) || idx.blocked(x, z, self, 0.1, 0.35)) {
           free = false;
           if (why) {
-            const r = k !== CL_OPEN && k !== CL_WALK && k !== CL_ROAD ? `cls${k}` : 'item';
+            const r = k !== CL_OPEN && k !== CL_WALK && k !== CL_ROAD ? `cls${k}` : idx.blocked(x, z, self, 0.1, 0) ? 'item' : 'wall';
             why[r] = (why[r] ?? 0) + 1;
           }
           break;

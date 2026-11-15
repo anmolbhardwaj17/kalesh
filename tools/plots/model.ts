@@ -149,6 +149,8 @@ export interface Plan {
   laneRefusals: number;
   /** The automatic checks (checkPlan): every count but scrap must be zero. */
   checks: Record<string, number>;
+  /** Driven vehicles the exit pass took away (no way out): for the --dry debug picture only. */
+  removed?: Prop[];
 }
 
 /** Car stall width and depth, aisle width, kerb gap (m). */

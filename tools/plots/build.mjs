@@ -16,7 +16,7 @@ import sharp from 'sharp';
 import { geoToWorld } from '../geo/projection.ts';
 import { CL_BUILDING, CL_GREEN, CL_OPEN, CL_ROAD, CL_WALK, CL_WATER, cellOf, distanceField, makeGrid, scanPolygon, scanTriangle, inRing } from './raster.ts';
 import { boundaryRuns, joinRuns, simplify } from './edges.ts';
-import { makePlan, ruleOf } from './plan.ts';
+import { DRIVEN, footprintOf, makePlan, reachField, ruleOf } from './plan.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const COVER_RES = 2;
@@ -65,6 +65,10 @@ function args() {
     if (a[i] === '--tiles') o.tiles = path.resolve(a[++i]);
     else if (a[i] === '--osm') o.osm = path.resolve(a[++i]);
     else if (a[i] === '--quiet') o.quiet = true;
+    // a quick look at one corner while tuning: only the tiles within r of x, z; --dry writes nothing into the tile
+    // folder and draws harness/reports/plots/debug_<x>_<z>.png (classes, the reach field, lots, kept and removed cars)
+    else if (a[i] === '--near') o.near = a[++i].split(',').map(Number);
+    else if (a[i] === '--dry') o.dry = true;
   }
   return o;
 }
@@ -77,6 +81,10 @@ export async function buildPlots(opts = {}) {
   const index = JSON.parse(fs.readFileSync(path.join(o.tiles, 'index.json'), 'utf8'));
   const off = index.offset ?? [0, 0];
   const size = index.size ?? 250;
+  if (o.near) {
+    const [nx, nz, nr] = o.near;
+    index.tiles = index.tiles.filter((t) => Math.hypot((t.x + 0.5) * size - nx, (t.z + 0.5) * size - nz) <= nr + size * 0.71);
+  }
   const toWorld = (lat, lon) => { const w = geoToWorld(lat, lon); return [w.x + off[0], w.z + off[1]]; };
   let tx0 = Infinity; let tx1 = -Infinity; let tz0 = Infinity; let tz1 = -Infinity;
   for (const t of index.tiles) { tx0 = Math.min(tx0, t.x); tx1 = Math.max(tx1, t.x); tz0 = Math.min(tz0, t.z); tz1 = Math.max(tz1, t.z); }
@@ -278,13 +286,23 @@ export async function buildPlots(opts = {}) {
     return { ...p, x, z };
   };
 
-  const plan = makePlan({
+  const inp = {
     grid, cls, height, roadDist, buildDist, runs, greenRuns, lanes, areaAt, rules,
     lots: rules.lots.map(pin), stands: rules.stands.map(pin), roadworks: rules.roadworks.map(pin), osm, seed: 38,
     backFaces: (rules.back_faces ?? []).map(pin),
-  });
+  };
+  const plan = makePlan(inp);
   log(`plan in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${plan.props.length} props, ${plan.walls.length} walls, ${plan.lines.length} lines`);
 
+  if (o.dry) {
+    await debugMap(o, grid, cls, inp, plan);
+    const kept = {};
+    for (const p of plan.props) if (DRIVEN.has(p.k)) kept[p.by] = (kept[p.by] ?? 0) + 1;
+    log(`driven vehicles kept by placer: ${JSON.stringify(kept)}`);
+    log(`stats: ${JSON.stringify(plan.stats)}`);
+    log(`checks: ${JSON.stringify(plan.checks)}`);
+    return { stats: plan.stats, checks: plan.checks };
+  }
   // ---------------------------------------------------------------- heights and per tile output
   const groundY = (x, z) => {
     const c = cellOf(grid, x, z);
@@ -429,6 +447,74 @@ export async function buildPlots(opts = {}) {
   const bad = Object.entries(plan.checks).filter(([k, v]) => k !== 'scrap' && v > 0);
   log(`checks: ${JSON.stringify(plan.checks)}${bad.length ? ` (NOT ZERO: ${bad.map(([k]) => k).join(', ')})` : ' (all zero)'}`);
   return summary;
+}
+
+/** The --dry picture: 0.5 m a pixel over the --near circle. */
+async function debugMap(o, grid, cls, inp, plan) {
+  const [nx, nz, nr] = o.near ?? [grid.x0 + (grid.w * grid.res) / 2, grid.z0 + (grid.h * grid.res) / 2, 300];
+  const R = 0.5;
+  const W = Math.round((2 * nr) / R);
+  const px = Buffer.alloc(W * W * 3);
+  const CLS_COL = { [CL_OPEN]: [190, 170, 130], [CL_GREEN]: [110, 150, 90], [CL_WATER]: [80, 110, 160], [CL_WALK]: [215, 210, 200], [CL_ROAD]: [90, 90, 90], [CL_BUILDING]: [30, 30, 30] };
+  const rf = reachField(inp, plan);
+  const put = (x, z, col) => {
+    const i = Math.floor((x - (nx - nr)) / R);
+    const j = Math.floor((z - (nz - nr)) / R);
+    if (i < 0 || j < 0 || i >= W || j >= W) return;
+    const c = (j * W + i) * 3;
+    px[c] = col[0]; px[c + 1] = col[1]; px[c + 2] = col[2];
+  };
+  for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
+    const x = nx - nr + (i + 0.5) * R;
+    const z = nz - nr + (j + 0.5) * R;
+    const c = cellOf(grid, x, z);
+    let col = c < 0 ? [0, 0, 0] : (CLS_COL[cls[c]] ?? [255, 0, 255]);
+    if (c >= 0 && rf.reached[c]) col = [Math.round(col[0] * 0.6), Math.round(col[1] * 0.7), Math.min(255, col[2] + 70)];
+    put(x, z, col);
+  }
+  const fill = (ring, col) => {
+    const g = { x0: nx - nr, z0: nz - nr, res: R, w: W, h: W };
+    scanPolygon(g, ring, (c) => { const k = c * 3; px[k] = Math.round((px[k] + col[0]) / 2); px[k + 1] = Math.round((px[k + 1] + col[1]) / 2); px[k + 2] = Math.round((px[k + 2] + col[2]) / 2); });
+  };
+  for (const q of plan.lotQuads) fill(q, [40, 40, 40]);
+  const box = (p, col) => {
+    const f = footprintOf(p);
+    if (!f) return;
+    fill([[f.x + f.fx * f.hu - f.fz * f.hv, f.z + f.fz * f.hu + f.fx * f.hv], [f.x + f.fx * f.hu + f.fz * f.hv, f.z + f.fz * f.hu - f.fx * f.hv],
+      [f.x - f.fx * f.hu + f.fz * f.hv, f.z - f.fz * f.hu - f.fx * f.hv], [f.x - f.fx * f.hu - f.fz * f.hv, f.z - f.fz * f.hu + f.fx * f.hv]], col);
+    fill([[f.x + f.fx * f.hu - f.fz * 0.2, f.z + f.fz * f.hu + f.fx * 0.2], [f.x + f.fx * f.hu + f.fz * 0.2, f.z + f.fz * f.hu - f.fx * 0.2],
+      [f.x + f.fx * (f.hu - 0.8) + f.fz * 0.2, f.z + f.fz * (f.hu - 0.8) - f.fx * 0.2], [f.x + f.fx * (f.hu - 0.8) - f.fz * 0.2, f.z + f.fz * (f.hu - 0.8) + f.fx * 0.2]], [0, 0, 0]);
+  };
+  for (const p of plan.props) box(p, DRIVEN.has(p.k) ? [255, 255, 255] : [240, 200, 60]);
+  for (const p of plan.removed ?? []) box(p, [255, 30, 30]);
+  for (const w of plan.walls) for (let k = 1; k < w.pts.length; k++) {
+    const a = w.pts[k - 1]; const b = w.pts[k];
+    const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.25);
+    for (let t = 0; t <= n; t++) put(a[0] + ((b[0] - a[0]) * t) / n, a[1] + ((b[1] - a[1]) * t) / n, w.k === 'band_kerb' ? [255, 140, 0] : [250, 240, 40]);
+  }
+  for (const r of inp.runs) for (let k = 1; k < r.pts.length; k++) {
+    const a = r.pts[k - 1]; const b = r.pts[k];
+    const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.25);
+    const col = r.kind === 'road' ? [255, 0, 255] : r.kind === 'walk' ? [0, 255, 0] : [0, 0, 0];
+    for (let t = 0; t <= n; t++) put(a[0] + ((b[0] - a[0]) * t) / n, a[1] + ((b[1] - a[1]) * t) / n, col);
+    // the ground side (left) every 3 m
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let d = 0; d < L; d += 3) {
+      const x = a[0] + ((b[0] - a[0]) * d) / L; const z = a[1] + ((b[1] - a[1]) * d) / L;
+      const nx = (b[1] - a[1]) / L; const nz = -(b[0] - a[0]) / L;
+      for (let e = 0; e < 1.2; e += 0.25) put(x + nx * e, z + nz * e, col);
+    }
+  }
+  for (const l of inp.lanes) for (let k = 1; k < l.pts.length; k++) {
+    const a = l.pts[k - 1]; const b = l.pts[k];
+    const n = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 0.5);
+    for (let t = 0; t <= n; t++) put(a[0] + ((b[0] - a[0]) * t) / n, a[2] + ((b[2] - a[2]) * t) / n, [0, 200, 255]);
+  }
+  const dir = path.join(ROOT, 'harness', 'reports', 'plots');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `debug_${Math.round(nx)}_${Math.round(nz)}.png`);
+  await sharp(px, { raw: { width: W, height: W, channels: 3 } }).png().toFile(file);
+  console.log('plots: debug picture', file);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

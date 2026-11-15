@@ -144,11 +144,13 @@ void fragment() {
 		// (cp_inner_circle_layout.md section 3); the stone and the pavers are on the colonnade walk and the raised strip
 		float pick1 = smoothstep(0.4, 0.6, vn(xz * 0.045 + 7.0));
 		vec4 ta = mix(layer(xz, 7.0, L_ASPHALT), layer(xz.yx + vec2(3.7, 1.3), 11.3, L_ASPHALT), pick1);
-		col = lin(vec3(0.35, 0.35, 0.34)) * (0.74 + ta.r * 0.5) * (0.9 + big * 0.2);
-		col = mix(col, lin(vec3(0.44, 0.42, 0.38)), smoothstep(0.5, 0.8, mid) * 0.45);
-		// worn patches where the top coat has gone and the concrete base shows: soft edged, never on a grid
-		float pour = smoothstep(0.66, 0.7, fb(xz * 0.12 + 11.0)) * smoothstep(0.3, 0.5, vn(xz * 0.9));
-		col = mix(col, lin(vec3(0.5, 0.49, 0.46)) * (0.85 + ta.r * 0.3), pour * 0.55);
+		// one even tone at a distance: big soft light and dark clouds read as stains or shadows with no caster
+		// (verifier 2026-11-15), so the large scale variation stays within a few percent
+		col = lin(vec3(0.36, 0.36, 0.35)) * (0.8 + ta.r * 0.4) * (0.96 + big * 0.08);
+		col = mix(col, lin(vec3(0.42, 0.41, 0.38)), smoothstep(0.5, 0.8, mid) * 0.15);
+		// worn patches where the top coat has gone and the concrete base shows: small, soft edged, never on a grid
+		float pour = smoothstep(0.7, 0.74, fb(xz * 0.3 + 11.0)) * smoothstep(0.3, 0.5, vn(xz * 0.9));
+		col = mix(col, lin(vec3(0.46, 0.45, 0.42)) * (0.9 + ta.r * 0.2), pour * 0.3);
 		rough = 0.88;
 	} else if (kind == 2) {
 		// interlocking pavers: a red and pink band at the kerb, grey further in; under and by the colonnades of the CP
@@ -239,18 +241,19 @@ void fragment() {
 	}
 	// car parks: faded asphalt, fraying into the paving at the edge, oil under the cars
 	// the asphalt covers every stall and aisle whole and frays a little outward only, so no bay line ends on paving
-	float fray = abs(fb(xz * 0.9 + 31.0) - 0.5) * 0.8 + abs(n1 - 0.5) * 0.25;
-	float lot = 1.0 - smoothstep(-0.05, 0.12, lot_sd - fray);
-	if (lot > 0.0 && kind != 7) {
+	// a crisp edge that wobbles a little (a wide soft fringe on the paving read as a shadow, verifier 2026-11-15);
+	// on the CP band, already asphalt, a car park is the same surface and only its paint shows
+	float fray = abs(fb(xz * 0.9 + 31.0) - 0.5) * 0.25 + abs(n1 - 0.5) * 0.08;
+	float lot = 1.0 - smoothstep(-0.03, 0.04, lot_sd - fray);
+	if (lot > 0.0 && kind != 7 && kind != 1) {
 		float pick = smoothstep(0.4, 0.6, vn(xz * 0.045 + 7.0));
 		vec4 t = mix(layer(xz, 7.0, L_ASPHALT), layer(xz.yx + vec2(3.7, 1.3), 11.3, L_ASPHALT), pick);
-		vec3 asphalt = lin(vec3(0.33, 0.33, 0.32)) * (0.72 + t.r * 0.55) * (0.88 + big * 0.24);
-		// dust settles grey on old asphalt, darker where it was patched
-		asphalt = mix(asphalt, lin(vec3(0.42, 0.4, 0.36)), smoothstep(0.55, 0.8, mid) * 0.5);
-		float patchd = smoothstep(0.64, 0.7, fb(xz * 0.16 + 5.0));
-		asphalt *= 1.0 - patchd * 0.2;
-		float oil = smoothstep(0.66, 0.76, fb(xz * 0.62 + 41.0)) * smoothstep(0.3, 1.2, -lot_sd);
-		asphalt *= 1.0 - oil * 0.5;
+		vec3 asphalt = lin(vec3(0.36, 0.36, 0.35)) * (0.8 + t.r * 0.4) * (0.96 + big * 0.08);
+		// dust settles grey on old asphalt
+		asphalt = mix(asphalt, lin(vec3(0.42, 0.41, 0.38)), smoothstep(0.55, 0.8, mid) * 0.15);
+		// small drips of oil, never big dark clouds
+		float oil = smoothstep(0.7, 0.78, fb(xz * 1.3 + 41.0)) * smoothstep(0.3, 1.2, -lot_sd);
+		asphalt *= 1.0 - oil * 0.22;
 		col = mix(col, asphalt, lot);
 		jm *= 1.0 - lot;
 		rough = mix(rough, 0.86 - oil * 0.25, lot);
@@ -263,7 +266,9 @@ void fragment() {
 	col = mix(col, col * 0.7, wall_band * 0.6);
 	// wear: big dusty and dark stains, chewing gum and paan spots, scraps of litter; heavier in the old city
 	float stain = smoothstep(0.6, 0.75, fb(xz * 0.33 + 13.0));
-	col *= 1.0 - stain * (0.18 + wear * 0.22);
+	// on asphalt (the CP band, car parks) the big dark stains read as shadows: kept faint there
+	float paved_dark = (kind == 1 ? 1.0 : 0.0) + (kind == 7 ? 0.0 : lot);
+	col *= 1.0 - stain * (0.18 + wear * 0.22) * (1.0 - 0.75 * clamp(paved_dark, 0.0, 1.0));
 	col = mix(col, col * lin(vec3(1.05, 1.0, 0.9)) + dust * 0.08, smoothstep(0.35, 0.75, big) * wear * 0.6);
 	vec2 sc = floor(xz / 0.23);
 	float spot = step(1.0 - 0.012 * (0.5 + wear), h12(sc + 9.0)) * near * (1.0 - grass_mask);

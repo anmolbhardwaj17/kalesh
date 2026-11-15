@@ -7,6 +7,7 @@ import { Path, boundaryRuns, joinRuns, simplify } from './edges.ts';
 import type { Rules } from './plan.ts';
 import type { Plan } from './plan.ts';
 import { LANE_CLEAR, SIZES, VEHICLES, checkPlan, footOverlap, footprintOf, makePlan, rectCorners } from './plan.ts';
+import { pruneEmptyLots } from './place_finish.ts';
 
 describe('raster', () => {
   it('fills the cells whose centres lie in a triangle, with its height', () => {
@@ -124,6 +125,29 @@ describe('plan', () => {
     const kerbs = plan.walls.filter((w) => w.k === 'band_kerb');
     expect(kerbs.length).toBeGreaterThan(1);
     expect(plan.props.filter((p) => p.k === 'island').length).toBeGreaterThan(0);
+  });
+
+  it('keeps car park asphalt and bay lines only in groups where parked cars stand', () => {
+    const plan = block('open', true, false);
+    const cars = plan.props.filter((p) => p.by === 'kerb');
+    expect(plan.lotQuads.length).toBeGreaterThan(10);
+    for (const q of plan.lotQuads) {
+      const x = q.reduce((a, p) => a + p[0], 0) / q.length;
+      const z = q.reduce((a, p) => a + p[1], 0) / q.length;
+      expect(cars.some((c) => Math.hypot(c.x - x, c.z - z) <= 6.0)).toBe(true);
+    }
+    // an empty plan keeps no asphalt and no lines
+    const empty = { ...plan, props: plan.props.filter((p) => p.by !== 'kerb'), lotQuads: [...plan.lotQuads], lines: [...plan.lines] };
+    pruneEmptyLots(empty);
+    expect(empty.lotQuads.length).toBe(0);
+    expect(empty.lines.length).toBe(0);
+  });
+
+  it('starts every stretch of aisle with a driveway, so the deep rows can drive out', () => {
+    const plan = block('open', true, false);
+    const deep = plan.props.filter((p) => p.by === 'kerb' && p.k === 'hatch' && p.z < 33);
+    expect(deep.length).toBeGreaterThan(5);
+    expect(plan.checks.vehicle_no_exit).toBe(0);
   });
 
   it('builds a compound wall with gates where the frontage asks for one, none where it is open', () => {

@@ -36,6 +36,8 @@ export function placeEdges(c: Ctx): void {
     };
     const phase = r() * DRIVE_EVERY_M;
     let island = 0;
+    let aisleStart = -Infinity;
+    let aisleLast = false;
     for (let s = 4 + STALL_W / 2; s <= path.length - 4 - STALL_W / 2; s += STALL_W) {
       const p = path.at(s);
       // pinned lots first, then the area's kerb parking
@@ -52,21 +54,26 @@ export function placeEdges(c: Ctx): void {
       if (rows <= 0) {
         prevOk.length = 0;
         kflush();
+        aisleLast = false;
         continue;
       }
       if (path.turn(s - 3.5, s + 3.5) > 0.3) {
         prevOk.length = 0;
         kflush();
+        aisleLast = false;
         continue;
       }
       const deep = rows >= 2;
-      const gap = deep && fposmod(s - phase, DRIVE_EVERY_M) < DRIVE_GAP_M;
-      if (deep && !gap) {
-        for (const ds of [-STALL_W / 2, 0]) {
-          const q = path.at(s + ds);
-          kcur.push([q.x + q.nx * 0.14, q.z + q.nz * 0.14]);
-        }
-      } else kflush();
+      // every stretch of aisle starts with a driveway to the road (and gets one every DRIVE_EVERY_M), so no aisle is an
+      // island whose cars cannot drive out (they were taken away and left the band half empty, verifier 2026-11-15)
+      let aisleOk = false;
+      if (deep) {
+        const ac = KERB_GAP + STALL_D + AISLE_W / 2;
+        aisleOk = fits(samples(p.x + p.nx * ac, p.z + p.nz * ac, p.nx, p.nz, AISLE_W / 2 - 0.2, STALL_W / 2 - 0.1, 0.8), { build: 0.5 });
+      }
+      if (aisleOk && !aisleLast) aisleStart = s;
+      aisleLast = aisleOk;
+      const gap = deep && (fposmod(s - phase, DRIVE_EVERY_M) < DRIVE_GAP_M || (aisleOk && s - aisleStart < DRIVE_GAP_M));
       const fill = lot ? lot.fill : (kp?.fill ?? 0);
       const mix = kp?.kinds && !lot ? kp.kinds : carMix(rule.mix);
       // offsets from the edge: row 0 at the kerb, then aisle, then rows back to back, aisle, row
@@ -123,12 +130,31 @@ export function placeEdges(c: Ctx): void {
             // in and out of the stall a little, never past its ends
             const play = Math.max(0, (STALL_D - (SIZES[kind] as [number, number])[0]) / 2 - 0.05);
             const dd = (r() - 0.5) * 2 * play;
-            vehicle(kind, cx + p.tx * j + p.nx * dd, cz + p.tz * j + p.nz * dd, p.nx * nose, p.nz * nose, r(), lot ? 'lot' : 'kerb', {});
+            const v = r();
+            const by = lot ? 'lot' : 'kerb';
+            // a car whose corner would touch the kerb or come near a lane tries again pushed to the back of its stall,
+            // then as a smaller car (a full band reads right; an empty marked stall reads as a hole)
+            // (row 0 may stand up to 0.6 m deeper than its stall: the road edge is only known to the 1 m raster, and
+            // the aisle or the open ground behind has room; the footprint checks still hold)
+            const tries: [string, number][] = [[kind, dd], [kind, play]];
+            if (row === 0) tries.push([kind, play + 0.3], [kind, play + 0.6]);
+            for (const k2 of ['hatch', 'van']) if (k2 !== kind) tries.push([k2, Math.max(0, (STALL_D - (SIZES[k2] as [number, number])[0]) / 2 - 0.05)]);
+            for (const [k2, d2] of tries) {
+              if (vehicle(k2, cx + p.tx * j + p.nx * d2, cz + p.tz * j + p.nz * d2, p.nx * nose, p.nz * nose, v, by, {})) break;
+            }
           }
         }
         take(pts);
         off += STALL_D;
       }
+      // the low kerb of a deep band runs only along its stalls: a kerb with no car park behind it (where row 0 did not
+      // fit) stood alone on the paving
+      if (deep && !gap && prevOk[0] === true) {
+        for (const ds of [-STALL_W / 2, 0]) {
+          const q = path.at(s + ds);
+          kcur.push([q.x + q.nx * 0.14, q.z + q.nz * 0.14]);
+        }
+      } else kflush();
     }
     kflush();
     for (const k of kerb) {
