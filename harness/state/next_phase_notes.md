@@ -102,8 +102,7 @@ Every system re-measures its line of perf_budgets.json `systems` in the pilot.
 
 ## Unsettled (for the planner who reaches it, or for Anmol through the inbox)
 
-- **Act 4 places.** GAME.md tags Noida and Shahdara as later unlocks, but STORY_OUTLINE.md uses them in Act 4 (M43, M48, M49). P11 builds them before Act 4; the tag change needs a decisions.md entry when P11 is planned.
-- **Places in the story that are on no map list:** the TV studio in Okhla (M29), the Seva hospital (Act 2 and Noida in Act 4), police HQ (M33, M54). Decide per act: a real place inside the map, an interior, or a move to a place already built.
+- **Act 4 places.** See P11 (renamed "The river for Act 4"); Noida and Shahdara are dropped. Story places now on the map: DELHI_WORLD.md 0.5 "Story places".
 - **Order of acts and map.** The plan follows Anmol's area order (the rest of the centre, then the far south) before Act 2. If the wait for new missions feels long at the P6 gate, P7 and P8 can be cut to what Act 2 needs (Kashmere Gate, Gymkhana, Daryaganj, Laxmi Nagar and Gurugram) and the rest moved before Act 3.
 - **HUD answer.** If Anmol has not answered P1-003 when everything else in P3 is done, P3 waits on the HUD by his own rule (no HUD build before he sees the mockups).
 - **Names.** The wanted level name "Lal Batti" and the three working names are still proposals in GAME.md "Open questions".
