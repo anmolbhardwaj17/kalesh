@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T12:43:08.185Z",
+  "updated": "2026-11-15T12:58:19.593Z",
   "phases": [
     {
       "id": "P0",
@@ -6475,11 +6475,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-15T11:00:42.947Z",
-      "order": 30
+      "order": 30,
+      "started": "2026-11-15T12:58:19.530Z",
+      "done": "2026-11-15T12:58:19.572Z",
+      "summary": "Cinematic camera rig (spline paths, dolly zoom, rack focus, shake, speed ramps, time-lapse keys), reel.mjs renderer (Movie Maker 60 fps 9:16 and 16:9, stills with pan and zoom, ffmpeg cuts incl. J and L cuts, punch-in and pull-out, whip, invisible, impact, montage, text, KALESH title, sound bed and effects), drawing animator. Sample 10.25 s reel renders smoothly (615 frames, even pacing); a 25 s reel takes about 5 minutes. Self-check: typecheck, vitest 1229, Godot 207, quick 14/14.",
+      "commit": "93d43f8"
     },
     {
       "id": "P2-108",
