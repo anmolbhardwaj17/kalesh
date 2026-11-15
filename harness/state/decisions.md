@@ -773,3 +773,6 @@ By: builder, P2-104.
 ## 2026-11-15: Night shop interiors: use the owner's uploaded night images for now
 - Owner: "as of now let's use this. But keep a note of it. Later on ask me for sure." The uploaded night interior images are used as they are; where one does not line up with its day image, the dusk crossfade may ghost.
 - Open idea to ask the owner again (task P2-109): drop separate night images and let the game make night from each day image (darken, tube light glow, a little warm bulb), one image per room, perfect alignment at dusk; keep hand-made night images only where they line up.
+
+## 2026-11-15: Good cars: parked for later, no paid assets (owner: "this is for later, because i cant buy")
+- Paid routes (commissioned artist, bought game-ready pack) are off for now. Free path when vehicles come back: a vehicle spec sheet (triangle budgets, named parts with pivots, materials, LODs); only free models that are already game-ready (separate wheels and steering wheel, PBR, 30k to 100k triangles) go in at their own quality; proper car materials in the vehicle shader (clear-coat paint, glass, chrome, lit lamps); no more crushing million-triangle scans; AI 3D only for far traffic and filler.
