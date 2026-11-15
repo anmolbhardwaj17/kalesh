@@ -1065,3 +1065,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 21:16 [P2-121] edited: accept
 - 2026-11-15 21:16 [P2-122] done: Unbiased Fable audit of the whole system written (harness/reports/audits/SYSTEM_AUDIT.md, published as a private page): 25 findings S1 to S25 with system-level fixes, a direction verdict, the first five changes. First fix applied at once: repeated --accept flags were silently dropped (only the last kept); they now add up.
 - 2026-11-15 21:17 [P2-120] done: Fable audit of the finished reel engine: 27 findings R1 to R27, the owner brief, the target design and the path to a first postable reel (harness/design/audits/2026-11-15_REEL_AUDIT.md, published as a private page). Builder's 6/10 sample rescored 3/10 by the auditor.
+- 2026-11-15 21:38 [P2-123] added: Map gameplay audit: size, density and playability (after the weekly reset)

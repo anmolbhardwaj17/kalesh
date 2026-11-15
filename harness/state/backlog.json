@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T16:07:58.245Z",
+  "updated": "2026-11-15T16:08:26.017Z",
   "phases": [
     {
       "id": "P0",
@@ -6803,6 +6803,25 @@
       "done": "2026-11-15T15:46:45.374Z",
       "summary": "Unbiased Fable audit of the whole system written (harness/reports/audits/SYSTEM_AUDIT.md, published as a private page): 25 findings S1 to S25 with system-level fixes, a direction verdict, the first five changes. First fix applied at once: repeated --accept flags were silently dropped (only the last kept); they now add up.",
       "commit": "1b334af"
+    },
+    {
+      "id": "P2-123",
+      "phase": "P2",
+      "title": "Map gameplay audit: size, density and playability (after the weekly reset)",
+      "desc": "Owner 2026-11-15: is the map good enough, too big or too small, made so it is gameable? The system audit (harness/design/audits/2026-11-15_SYSTEM_AUDIT.md, S3 wide before deep, the 68 km2 limit) judged the build process, not the map as a play space. Unbiased Fable audit of the map design: total size and each district against GTA V (Los Santos), Watch Dogs 2 (Bay Area) and smaller dense open worlds (Yakuza Kamurocho, Mafia, Sleeping Dogs); drive and walk times between the places missions use (GAME.md mission list, the three lives); density of things to do per km2; landmark spacing and sightlines for navigation; road network fun (chases, shortcuts, galis, flyovers); the signed distance rule (8 km + 0.35); what to cut, shrink or densify; and how the golden street and district zoning fit. Do not wait for the plan of the two earlier audits to finish; do not edit the map. Run only after the weekly reset (usage saver).",
+      "accept": [
+        "harness/design/audits/MAP_AUDIT.md with a verdict (too big, right, too small, per district), measured drive times, density per km2 against the reference games, and ranked findings M1... each with a system-level fix",
+        "Owner decisions listed with recommended defaults; published as a private page linked from the dashboard"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:08:26.016Z",
+      "model": "fable"
     }
   ]
 }
