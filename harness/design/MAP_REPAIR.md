@@ -162,6 +162,10 @@ Features OSM lacks are patches too (`tools/bake/repair/adds.ts`). Each carries `
 
 The map inspector's Add tab draws these and writes them through `POST /api/inspector/add` (`tools/inspector/adds.ts`).
 
+### Measured widths (P2-046)
+
+OSM tags a width on under 4 percent of the pilot roads, so most roads take a class default and the gali rule narrows old city streets to their walls (Overture footprints often stand in the street). Roads whose width matters are measured from above instead: `node tools/inspector/widthsheet.mjs points` picks sample points along each named road, `sheets` draws each point as an Esri World Imagery crop (zoom 19 tiles) turned along the road with a metre ruler across it and the baked edges on the left part only, and `topview` draws a top view with the baked carriageways over the picture. The readings go to `harness/data/road_widths.json`: per road `name`, `width` (kerb to kerb of one carriageway), optional `lanes`, optional `near` (a circle: only that stretch), the measured `points` and the `reference` (source, date, sheet). The repair step applies the file before any rule (`tools/bake/repair/widths.ts`): the width becomes a tag (`widthFrom: tag`, a lane count `lanesFrom: ahead`), the edge is marked `width_from: survey`, the gali rule leaves it alone and a building standing in the measured width gives way. A hero road with a spec file keeps its spec. Each change is a line of the repair log (rule `SURVEY`). `checked` lists roads measured and found right; the bake does not read it. `widthsheet.mjs table` writes the measured against baked table (`harness/reports/map/widths_P2-046.md`).
+
 ## Elevation solver
 
 EL1. One height per node, solved on the whole graph, so two roads can never disagree about a shared node.

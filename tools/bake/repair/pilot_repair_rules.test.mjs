@@ -45,7 +45,7 @@ describe.skipIf(missing.length > 0)(`pilot centre repair rules${reason ? ` (skip
       const extra = readRepairInput(ROOT);
       const focusIds = new Set(districts.districts.filter((d) => d.block === plan.def.block).map((d) => d.id));
       const focus = districts.districts.filter((d) => focusIds.has(d.id) && typeof d.outline === 'string').map((d) => ({ id: d.id, ring: outlineRing(JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/data', d.outline), 'utf8')).features[0].geometry.coordinates[0], plan.origin) }));
-      const env = buildRuleEnv({ proj, offset: blockFrame(districts, plan.def.block).offset, focus, ground: (x, z) => ground.at(x, z), heightSource: grid, heroSpecs: extra.heroSpecs, heroList: extra.heroList, places: extra.places.filter((p) => p.block === plan.def.block), elements: input.elements, graph: g, mapEdge: 'stage' });
+      const env = buildRuleEnv({ proj, offset: blockFrame(districts, plan.def.block).offset, focus, ground: (x, z) => ground.at(x, z), heightSource: grid, heroSpecs: extra.heroSpecs, heroList: extra.heroList, places: extra.places.filter((p) => p.block === plan.def.block), elements: input.elements, graph: g, mapEdge: 'stage', roadWidths: extra.roadWidths });
       const a = timeRules(new RuleContext(g, env), () => performance.now());
       const b = timeRules(new RuleContext(g, env), () => performance.now());
       // the whole repair with the lane model's feedback (R-LANE-06), run here on its own

@@ -1,0 +1,853 @@
+{
+ "_doc": "Measured kerb to kerb widths of named roads (P2-046, MAP_REPAIR.md \"Measured widths\"). Read by the repair step before any rule (tools/bake/repair/widths.ts): an entry stands in for a width tag on every edge of that name, or only on the edges with a point inside `near`. width: one carriageway (each carriageway of a divided road); lanes: its lane count (absent: the road keeps its own). points: where the width was read and the reading there. Sheets: node tools/inspector/widthsheet.mjs points, then sheets (harness/reports/map/widths/). A hero road with a spec file is left to its spec. Table: harness/reports/map/widths_P2-046.md. checked: roads measured and found right (or left for a follow-up); the bake does not read them.",
+ "roads": [
+  {
+   "id": "cp_middle_circle",
+   "name": "Middle Circle",
+   "width": 9.6,
+   "lanes": 3,
+   "points": [
+    {
+     "id": "middle_circle_1",
+     "lat": 28.6309984,
+     "lon": 77.2209582,
+     "width": 10
+    },
+    {
+     "id": "middle_circle_2",
+     "lat": 28.6342007,
+     "lon": 77.2178998,
+     "width": 11
+    },
+    {
+     "id": "middle_circle_3",
+     "lat": 28.6322087,
+     "lon": 77.2173909,
+     "width": 9.5
+    },
+    {
+     "id": "middle_circle_4",
+     "lat": 28.6334843,
+     "lon": 77.2219779,
+     "width": 9
+    },
+    {
+     "id": "middle_circle_5",
+     "lat": 28.6348643,
+     "lon": 77.2202138,
+     "width": 9.5
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_01.png",
+    "note": "Asphalt between the back walls of the inner and outer blocks, 11 to 13 m wall to wall, cars parked along both sides on the carriageway. Owner 2026-11-15: far too thin at 3 m. One-way, three lanes of 3.2 m (two moving, the parked cars use the outer ones)."
+   }
+  },
+  {
+   "id": "cp_outer_circle",
+   "name": "Outer Circle",
+   "width": 17,
+   "lanes": 5,
+   "points": [
+    {
+     "id": "outer_circle_1",
+     "lat": 28.6356467,
+     "lon": 77.2202027,
+     "width": 16
+    },
+    {
+     "id": "outer_circle_3",
+     "lat": 28.6306467,
+     "lon": 77.2175507,
+     "width": 17
+    },
+    {
+     "id": "outer_circle_4",
+     "lat": 28.634866,
+     "lon": 77.2219439,
+     "width": 17
+    },
+    {
+     "id": "outer_circle_5",
+     "lat": 28.6348086,
+     "lon": 77.2175183,
+     "width": 18.5
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_01.png",
+    "note": "Kerb to kerb between the footpath in front of the outer colonnade and the kerb on the block side; point 2 is under trees and not read. Five lanes of 3.4 m."
+   }
+  },
+  {
+   "id": "cp_radial_3",
+   "name": "Radial Road 3",
+   "width": 10.5,
+   "lanes": 3,
+   "points": [
+    {
+     "id": "radial_road_3_1",
+     "lat": 28.6336576,
+     "lon": 77.2181757,
+     "width": 10
+    },
+    {
+     "id": "radial_road_3_2",
+     "lat": 28.6340904,
+     "lon": 77.2174128,
+     "width": 11
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_02.png",
+    "note": "Asphalt between the block ends; cars parked along it."
+   }
+  },
+  {
+   "id": "cp_radial_4",
+   "name": "Radial Road 4",
+   "width": 13,
+   "lanes": 4,
+   "points": [
+    {
+     "id": "radial_road_4_1",
+     "lat": 28.6353396,
+     "lon": 77.2198615,
+     "width": 13
+    },
+    {
+     "id": "radial_road_4_2",
+     "lat": 28.6346605,
+     "lon": 77.2198225,
+     "width": 13
+    },
+    {
+     "id": "radial_road_4_3",
+     "lat": 28.6344211,
+     "lon": 77.2198089,
+     "width": 14
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_02.png",
+    "note": "The parking bays beside it are left out."
+   }
+  },
+  {
+   "id": "cp_radial_6",
+   "name": "Radial Road 6",
+   "width": 11.1,
+   "lanes": 3,
+   "points": [
+    {
+     "id": "radial_road_6_1",
+     "lat": 28.633913,
+     "lon": 77.2221506,
+     "width": 12
+    },
+    {
+     "id": "radial_road_6_2",
+     "lat": 28.6336622,
+     "lon": 77.2215424,
+     "width": 11
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_03.png",
+    "note": "Point 2 partly under trees."
+   }
+  },
+  {
+   "id": "cp_radial_7",
+   "name": "Radial Road 7",
+   "width": 10.8,
+   "lanes": 3,
+   "points": [
+    {
+     "id": "radial_road_7_1",
+     "lat": 28.6314735,
+     "lon": 77.2219979,
+     "width": 12
+    },
+    {
+     "id": "radial_road_7_2",
+     "lat": 28.6319339,
+     "lon": 77.2211793,
+     "width": 11
+    },
+    {
+     "id": "radial_road_7_3",
+     "lat": 28.6318001,
+     "lon": 77.2214135,
+     "width": 10
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_03.png",
+    "note": "Between the parked cars on both sides."
+   }
+  },
+  {
+   "id": "janpath",
+   "name": "Janpath",
+   "width": 9.9,
+   "lanes": 3,
+   "points": [
+    {
+     "id": "janpath_1",
+     "lat": 28.6228626,
+     "lon": 77.2190212,
+     "width": 9.5
+    },
+    {
+     "id": "janpath_2",
+     "lat": 28.6295804,
+     "lon": 77.2194644,
+     "width": 9
+    },
+    {
+     "id": "janpath_3",
+     "lat": 28.6238379,
+     "lon": 77.2191922,
+     "width": 10.5
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_03.png",
+    "note": "Each carriageway, from the outer kerb to the median kerb."
+   }
+  },
+  {
+   "id": "barakhamba_road",
+   "name": "Barakhamba Road",
+   "width": 9.9,
+   "lanes": 3,
+   "points": [
+    {
+     "id": "barakhamba_road_2",
+     "lat": 28.626608,
+     "lon": 77.2305279,
+     "width": 9
+    },
+    {
+     "id": "barakhamba_road_3",
+     "lat": 28.6300898,
+     "lon": 77.2244678,
+     "width": 9
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_03.png",
+    "note": "Each carriageway; point 1 is under trees."
+   }
+  },
+  {
+   "id": "baba_kharak_singh_marg_south",
+   "name": "Baba Kharak Singh Marg",
+   "width": 9.9,
+   "lanes": 3,
+   "near": {
+    "lat": 28.6310074,
+    "lon": 77.2155683,
+    "radius_m": 60
+   },
+   "points": [
+    {
+     "id": "baba_kharak_singh_marg_2",
+     "lat": 28.6310074,
+     "lon": 77.2155683,
+     "width": 9.5
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_04.png",
+    "note": "Only the stretch baked at 6.6 m; the 9.9 m stretch (point 3, about 11 m) is right."
+   }
+  },
+  {
+   "id": "nai_sarak",
+   "name": "Nai Sarak",
+   "width": 8,
+   "lanes": 2,
+   "points": [
+    {
+     "id": "nai_sarak_1",
+     "lat": 28.6513364,
+     "lon": 77.2298141,
+     "width": 8
+    },
+    {
+     "id": "nai_sarak_2",
+     "lat": 28.655573,
+     "lon": 77.2274045,
+     "width": 9
+    },
+    {
+     "id": "nai_sarak_3",
+     "lat": 28.6525807,
+     "lon": 77.2290335,
+     "width": 8.5
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_06.png",
+    "note": "Shop front to shop front 8 to 10 m along the whole street (the access judge opened its neighbours); no real kerb, a narrow raised strip in front of the shops."
+   }
+  },
+  {
+   "id": "matia_mahal",
+   "name": "Matia Mahal",
+   "width": 5,
+   "points": [
+    {
+     "id": "matia_mahal_1",
+     "lat": 28.6493555,
+     "lon": 77.2335382,
+     "width": 6
+    },
+    {
+     "id": "matia_mahal_2",
+     "lat": 28.6490728,
+     "lon": 77.2335687,
+     "width": 5.5
+    },
+    {
+     "id": "matia_mahal_3",
+     "lat": 28.6479401,
+     "lon": 77.2336066,
+     "width": 4
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_06.png",
+    "note": "Bazaar street, shop front to shop front."
+   }
+  },
+  {
+   "id": "fasil_road_east",
+   "name": "Fasil Road",
+   "width": 5,
+   "near": {
+    "lat": 28.6469847,
+    "lon": 77.2234727,
+    "radius_m": 60
+   },
+   "points": [
+    {
+     "id": "fasil_road_1",
+     "lat": 28.6469847,
+     "lon": 77.2234727,
+     "width": 5
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_06.png",
+    "note": "Only the stretch baked at 1.8 m; points 2 (6 m) and 3 (3.5 m) match the bake."
+   }
+  },
+  {
+   "id": "sitaram_bazar_north",
+   "name": "Sitaram Bazar Road",
+   "width": 5,
+   "near": {
+    "lat": 28.6468133,
+    "lon": 77.2296901,
+    "radius_m": 60
+   },
+   "points": [
+    {
+     "id": "sitaram_bazar_road_3",
+     "lat": 28.6468133,
+     "lon": 77.2296901,
+     "width": 5.5
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_07.png",
+    "note": "Only the stretch baked at 1.8 m; points 1 and 2 (about 6 m) match the bake."
+   }
+  },
+  {
+   "id": "ballimaran",
+   "name": "Ballimaran",
+   "width": 5.5,
+   "points": [
+    {
+     "id": "ballimaran_1",
+     "lat": 28.6558808,
+     "lon": 77.2254111,
+     "width": 6.5
+    },
+    {
+     "id": "ballimaran_2",
+     "lat": 28.6510554,
+     "lon": 77.2288889,
+     "width": 6
+    },
+    {
+     "id": "ballimaran_3",
+     "lat": 28.6541887,
+     "lon": 77.2260113,
+     "width": 5
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_07.png",
+    "note": "Shop front to shop front."
+   }
+  },
+  {
+   "id": "chitli_qabar_bazar",
+   "name": "Chitli Qabar Bazar",
+   "width": 4,
+   "points": [
+    {
+     "id": "chitli_qabar_bazar_1",
+     "lat": 28.6486706,
+     "lon": 77.2302122,
+     "width": 4
+    },
+    {
+     "id": "chitli_qabar_bazar_2",
+     "lat": 28.6421794,
+     "lon": 77.2390032,
+     "width": 4.5
+    },
+    {
+     "id": "chitli_qabar_bazar_3",
+     "lat": 28.6479488,
+     "lon": 77.2329073,
+     "width": 4
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_08.png",
+    "note": "Bazaar lane, shop front to shop front."
+   }
+  },
+  {
+   "id": "lal_kuan_bazar",
+   "name": "Lal Kuan Bazar",
+   "width": 9,
+   "lanes": 2,
+   "points": [
+    {
+     "id": "lal_kuan_bazar_1",
+     "lat": 28.646927,
+     "lon": 77.2247178,
+     "width": 10
+    },
+    {
+     "id": "lal_kuan_bazar_2",
+     "lat": 28.6473367,
+     "lon": 77.2251576,
+     "width": 10
+    },
+    {
+     "id": "lal_kuan_bazar_3",
+     "lat": 28.648442,
+     "lon": 77.2258175,
+     "width": 10.5
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_08.png",
+    "note": "Facades 11 to 13 m apart, the carriageway about 10 m between the shop steps."
+   }
+  },
+  {
+   "id": "chawri_bazar",
+   "name": "Chawri Bazar",
+   "width": 8,
+   "lanes": 2,
+   "points": [
+    {
+     "id": "chawri_bazar_1",
+     "lat": 28.6495432,
+     "lon": 77.2276453,
+     "width": 9
+    },
+    {
+     "id": "chawri_bazar_2",
+     "lat": 28.6500515,
+     "lon": 77.2290989,
+     "width": 8.5
+    },
+    {
+     "id": "chawri_bazar_3",
+     "lat": 28.6505622,
+     "lon": 77.2313611,
+     "width": 8
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_07.png",
+    "note": "Shop front to shop front 9 to 10 m."
+   }
+  },
+  {
+   "id": "dakhni_rai_street",
+   "name": "Dakhni Rai Street",
+   "width": 4,
+   "points": [
+    {
+     "id": "dakhni_rai_street_2",
+     "lat": 28.6471987,
+     "lon": 77.2369388,
+     "width": 4
+    },
+    {
+     "id": "dakhni_rai_street_3",
+     "lat": 28.6470583,
+     "lon": 77.2392201,
+     "width": 4
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_10.png",
+    "note": "A Daryaganj lane, wall to wall."
+   }
+  },
+  {
+   "id": "cp_radial_5",
+   "name": "Radial Road 5",
+   "width": 10.8,
+   "lanes": 3,
+   "points": [
+    {
+     "id": "radial_road_5_1",
+     "lat": 28.6341721,
+     "lon": 77.2207059,
+     "width": 12
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_02.png",
+    "note": "Mostly under trees; the one clear point reads 12 m, like radials 3, 6 and 7."
+   }
+  },
+  {
+   "id": "arakashan_road",
+   "name": "Arakashan Road",
+   "width": 9,
+   "lanes": 2,
+   "points": [
+    {
+     "id": "arakashan_road_1",
+     "lat": 28.6456974,
+     "lon": 77.2172802,
+     "width": 10
+    },
+    {
+     "id": "arakashan_road_2",
+     "lat": 28.6459709,
+     "lon": 77.2148495,
+     "width": 10
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_11.png",
+    "note": "The residential road beside New Delhi station, front wall to front wall; the parked cars outside the kerb are left out."
+   }
+  },
+  {
+   "id": "deshbandhu_gupta_road",
+   "name": "Deshbandhu Gupta Road",
+   "width": 9.9,
+   "lanes": 3,
+   "points": [
+    {
+     "id": "deshbandhu_gupta_road_1",
+     "lat": 28.6449676,
+     "lon": 77.2136509,
+     "width": 9.5
+    },
+    {
+     "id": "deshbandhu_gupta_road_3",
+     "lat": 28.6459972,
+     "lon": 77.2088818,
+     "width": 9.5
+    }
+   ],
+   "reference": {
+    "source": "Esri World Imagery, zoom 19 tiles (about 0.24 m a pixel), read on a ruler across the road (tools/inspector/widthsheet.mjs)",
+    "fetched": "2026-11-15",
+    "sheet": "before_11.png",
+    "note": "Each carriageway, outer kerb to the median."
+   }
+  }
+ ],
+ "checked": [
+  {
+   "name": "Inner Circle",
+   "baked": 13,
+   "points": [
+    {
+     "id": "inner_circle_1",
+     "lat": 28.6330096,
+     "lon": 77.2209529,
+     "width": 12
+    },
+    {
+     "id": "inner_circle_4",
+     "lat": 28.6317194,
+     "lon": 77.2201419,
+     "width": 14
+    },
+    {
+     "id": "inner_circle_5",
+     "lat": 28.6328396,
+     "lon": 77.2184156,
+     "width": 14
+    }
+   ],
+   "note": "Hero road with a spec file (4 lanes of 3.25 m): within 10 percent, left to the spec."
+  },
+  {
+   "name": "Radial Road 1",
+   "baked": 9.9,
+   "points": [
+    {
+     "id": "radial_road_1_1",
+     "lat": 28.6302784,
+     "lon": 77.2195079,
+     "width": 11
+    }
+   ],
+   "note": "Under trees; within 15 percent."
+  },
+  {
+   "name": "Radial Road 2",
+   "baked": 14.4,
+   "points": [
+    {
+     "id": "radial_road_2_2",
+     "lat": 28.6316804,
+     "lon": 77.2172778,
+     "width": 15
+    }
+   ],
+   "note": "Within 5 percent."
+  },
+  {
+   "name": "Baba Kharak Singh Marg",
+   "baked": 9.9,
+   "points": [
+    {
+     "id": "baba_kharak_singh_marg_3",
+     "lat": 28.6303689,
+     "lon": 77.2143901,
+     "width": 11
+    }
+   ],
+   "note": "The northern stretch; within 15 percent."
+  },
+  {
+   "name": "Panchkuian Road",
+   "baked": 9.9,
+   "points": [
+    {
+     "id": "panchkuian_road_1",
+     "lat": 28.6357916,
+     "lon": 77.2143597,
+     "width": 9.5
+    }
+   ],
+   "note": "Within 5 percent."
+  },
+  {
+   "name": "Fasil Road",
+   "baked": 6,
+   "points": [
+    {
+     "id": "fasil_road_2",
+     "lat": 28.6486699,
+     "lon": 77.222279,
+     "width": 6
+    },
+    {
+     "id": "fasil_road_3",
+     "lat": 28.6522686,
+     "lon": 77.2197361,
+     "width": 3.5
+    }
+   ],
+   "note": "Outside the measured stretch the bake matches (6 m and 3.2 m)."
+  },
+  {
+   "name": "Sitaram Bazar Road",
+   "baked": 6,
+   "points": [
+    {
+     "id": "sitaram_bazar_road_1",
+     "lat": 28.6426589,
+     "lon": 77.2326159,
+     "width": 6
+    },
+    {
+     "id": "sitaram_bazar_road_2",
+     "lat": 28.6439179,
+     "lon": 77.2318926,
+     "width": 6
+    }
+   ],
+   "note": "Outside the measured stretch the bake matches."
+  },
+  {
+   "name": "Main Bazar Road",
+   "baked": 6.6,
+   "points": [
+    {
+     "id": "main_bazar_road_1",
+     "lat": 28.6407541,
+     "lon": 77.2116527,
+     "width": 6.5
+    },
+    {
+     "id": "main_bazar_road_2",
+     "lat": 28.6417058,
+     "lon": 77.2174296,
+     "width": 7.5
+    }
+   ],
+   "note": "Within 15 percent."
+  },
+  {
+   "name": "Urdu Bazaar Road",
+   "baked": 6.6,
+   "points": [
+    {
+     "id": "urdu_bazaar_road_3",
+     "lat": 28.6497734,
+     "lon": 77.234315,
+     "width": 7
+    }
+   ],
+   "note": "Within 10 percent."
+  },
+  {
+   "name": "Haidar Quli",
+   "baked": 1.8,
+   "points": [
+    {
+     "id": "haidar_quli_3",
+     "lat": 28.655322,
+     "lon": 77.2241114,
+     "width": 2.5
+    }
+   ],
+   "note": "A real gali of 2 to 3 m; the 1.8 m gali floor is close. Not changed."
+  },
+  {
+   "name": "Chel Puri",
+   "baked": 1.8,
+   "points": [
+    {
+     "id": "chel_puri_1",
+     "lat": 28.654866,
+     "lon": 77.2317084,
+     "width": 2.5
+    },
+    {
+     "id": "chel_puri_2",
+     "lat": 28.6545879,
+     "lon": 77.2316386,
+     "width": 2.5
+    }
+   ],
+   "note": "A real gali; not changed."
+  },
+  {
+   "name": "Tilak Gali",
+   "baked": 1.8,
+   "points": [
+    {
+     "id": "tilak_gali_1",
+     "lat": 28.6437908,
+     "lon": 77.2111405,
+     "width": 3
+    }
+   ],
+   "note": "A real gali; not changed."
+  },
+  {
+   "name": "Netaji Subhash Marg",
+   "baked": 6.6,
+   "points": [
+    {
+     "id": "netaji_subhash_marg_2",
+     "lat": 28.6510932,
+     "lon": 77.2382553,
+     "width": 8.5
+    }
+   ],
+   "note": "One clear point only (22 percent wider): follow-up with more points."
+  },
+  {
+   "name": "Khari Baoli Road",
+   "baked": 6.6,
+   "points": [
+    {
+     "id": "khari_baoli_road_3",
+     "lat": 28.6572499,
+     "lon": 77.2225517,
+     "width": 13
+    }
+   ],
+   "note": "Stalls and parked trucks hide the kerbs: follow-up with street photos."
+  },
+  {
+   "name": "Bahadur Shah Zafar Marg",
+   "baked": 6.6,
+   "points": [
+    {
+     "id": "bahadur_shah_zafar_marg_2",
+     "lat": 28.6393883,
+     "lon": 77.2410082,
+     "width": 11
+    }
+   ],
+   "note": "Each carriageway about 3 lanes: part of the follow-up on main road lane counts."
+  }
+ ]
+}

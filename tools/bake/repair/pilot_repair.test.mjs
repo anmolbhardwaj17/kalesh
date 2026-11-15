@@ -100,7 +100,10 @@ describe.skipIf(missing.length > 0)(`pilot centre repair${reason ? ` (skipped: $
   }, T);
 
   it('repairs.jsonl has one line per applied repair with before and after, and a second run applies 0 new repairs', async () => {
-    const { repairs, issues, health } = await baked();
+    const { repairs: all, issues, health } = await baked();
+    // the measured widths (harness/data/road_widths.json, P2-046) go in before any rule: logged lines with no issue
+    const repairs = all.filter((r) => !r.override);
+    for (const r of all.filter((x) => x.override)) expect(r.rule).toBe('SURVEY');
     // one line per applied patch: a building on a road that a later shift moved under it again has two (the footpath
     // or lane gave way, then the building), and an issue the policy settled whose patch had nothing left to change has none
     const auto = new Map(issues.issues.filter((i) => i.status === 'auto_repaired').map((i) => [i.id, i]));

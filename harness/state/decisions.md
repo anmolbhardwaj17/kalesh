@@ -727,3 +727,8 @@ By: builder, P2-082.
 - Boats on the Yamuna move to RELEASE for Act 4 only (M52).
 - P11 stays its own phase, renamed "The river for Act 4".
 - Seed tasks in unplanned phases no longer skip PLAN_PHASE (phase-edit --planned false, P2-097; commands saved in harness/state/plan_P2-090_phase_edits.md).
+
+## 2026-11-15: Measured road widths in the repair layer (P2-046)
+Decision: kerb to kerb widths read from Esri imagery live in `harness/data/road_widths.json` (per named road, optionally one stretch, with the measured points and the reference) and are applied by `tools/bake/repair/widths.ts` at the start of the repair step, before any rule, as if OSM had tagged the width (and a lane count). Roads measured and found right are kept in its `checked` list. Hero roads with a spec file keep their spec.
+Why: per edge `set_tag` overrides break when joins rename edges and run after the gali rule has already narrowed the road; a width tag before the rules lets the existing rules do the rest (buildings give way, the access width rule opens the road). Owner 2026-11-15: the CP Middle Circle reads far too thin.
+By: builder, P2-046.

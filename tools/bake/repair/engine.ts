@@ -17,6 +17,7 @@ import type { P2 } from '../geom.ts';
 import { applyPatch } from './apply.ts';
 import type { RepairState } from './apply.ts';
 import { decide, policyOf } from './bounds.ts';
+import { applyWidthSurvey } from './widths.ts';
 import { isDisable, overrideCounts, overrideFor, overrideRecords, resolveOverrides, unresolved } from './overrides.ts';
 import type { OverrideCounts, OverrideEntry, OverrideRecord, ResolvedOverride } from './overrides.ts';
 
@@ -141,6 +142,14 @@ export function repairGraph(raw: BlockGraph, env: RuleEnv, opts: RepairOptions =
     settled.set(issue.id, issue);
     if (!o.issues.includes(issue.id)) o.issues.push(issue.id);
   };
+  // measured widths (harness/data/road_widths.json, P2-046) go in before any rule, like a width tag the map lacks
+  for (const c of env.roadWidths?.length ? applyWidthSurvey(state, env.roadWidths, env.heroSpecs ?? []) : []) {
+    const e = state.graph.edges.find((x) => x.id === c.edge) as BlockGraph['edges'][number];
+    const m = e.pts[Math.floor(e.pts.length / 2)] as P2;
+    const issue = `SURVEY:${c.id}:${c.edge}`;
+    const patch: Patch = { id: `survey_${c.id}`, issue, action: 'set_tag', target: { ids: [c.edge], anchor: env.toGeo(m.x, m.z), tolerance_m: 15 }, params: { key: 'width', value: c.after.width, lanes: c.after.lanes, on: c.edge }, why: 'kerb to kerb width measured from above (harness/data/road_widths.json)', by: 'survey', source: 'road_widths', date: '2026-11-15' };
+    repairs.push({ rule: 'SURVEY', issue, before: c.before, after: c.after, confidence: 1, patch, pass: 0, override: true, note: `harness/data/road_widths.json ${c.id}` });
+  }
   let ctx = new RuleContext(state.graph, env, state.marks);
   const fresh = (): void => {
     if (state.geometryChanged) ctx = new RuleContext(state.graph, env, state.marks);
