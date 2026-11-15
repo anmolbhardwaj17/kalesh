@@ -147,6 +147,20 @@ export class GodotDebugClient {
     });
   }
 
+  /** Like call, with its own timeout (hooks that wait for the world, such as reel('stage'), can take minutes). */
+  callLong(timeoutMs, method, ...args) {
+    if (!this.sock || this.closed) return Promise.reject(new Error('not connected'));
+    const id = this.nextId++;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error(`${method} timed out after ${timeoutMs} ms`));
+      }, timeoutMs);
+      this.pending.set(id, { resolve, reject, method, timer });
+      this.sock.write(JSON.stringify({ id, method, args }) + '\n');
+    });
+  }
+
   /** Resolves with the first snapshot (from now on) for which pred(snapshot) is true. */
   waitSnapshot(pred, { timeoutMs = 10000 } = {}) {
     return new Promise((resolve, reject) => {

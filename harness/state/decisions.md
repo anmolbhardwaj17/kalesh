@@ -776,6 +776,14 @@ By: builder, P2-104.
 - Standing instructions live in files, not in daily briefs: harness/design/REELS.md (agreed rules), harness/design/CINEMATOGRAPHY.md (craft guide and storyboard format), .claude/agents/director.md (the director agent, Opus, plans and reviews each reel). Build of the camera rig and reel renderer: P2-107.
 - After the test reel is approved by the owner, the orchestrator loop gets a daily step: at about 18:00 spawn the director (PLAN), render with reel.mjs, director REVIEW, at most one re-render, ready by 18:30 for a 19:00 to 20:00 post. The render takes the heavy lock and counts toward the machine load limit.
 
+## 2026-11-15: Reel renderer design (P2-107)
+- One Godot Movie Maker run per storyboard shot (its own spawn, hour and seeds, a clean world), driven through the debug hook `reel`; the rig plays the shot one output frame per engine frame between two magenta marker frames, and reel.mjs keeps exactly the frames between them (no guessing which movie frame is which; a parked, hidden window still writes a movie frame per engine frame through the debug server's forced draw).
+- Movie Maker ignores --resolution here and records the project viewport size, so the render size goes in a temporary game/override.cfg (with MJPEG quality 0.95), restored after the render. Shots are written as MJPEG AVI (small and fast), cut to H.264 clips, then assembled.
+- Text cards and the KALESH title are drawn with sharp (SVG, Helvetica Neue): this ffmpeg has no drawtext. Labels of still shots are drawn in Godot so they follow the pan.
+- Speed ramps scale the sim clock with the camera; slow motion under 1x steps the traffic (no physics interpolation), so ramps should stay at 1x or faster until interpolation exists.
+
+## 2026-11-15: Reel cuts in ffmpeg after the render (P2-107)
+- Cuts and transitions (punch-in, whip blur, wipes, impact frames, J and L cuts) are done in ffmpeg after the game renders each shot, not in the game camera, so they also work on still images (satellite and photos).
 ## 2026-11-15: Night shop interiors: use the owner's uploaded night images for now
 - Owner: "as of now let's use this. But keep a note of it. Later on ask me for sure." The uploaded night interior images are used as they are; where one does not line up with its day image, the dusk crossfade may ghost.
 - Open idea to ask the owner again (task P2-109): drop separate night images and let the game make night from each day image (darken, tube light glow, a little warm bulb), one image per room, perfect alignment at dusk; keep hand-made night images only where they line up.
@@ -794,3 +802,5 @@ By: builder, P2-104.
 
 ## 2026-11-15: Prop validator and Props page (P2-069)
 - "Alone" shots frame a real instance in the streamed city (game materials and light), not an isolated stage (follow-up). Owner redo marks go to harness/state/props_redo.jsonl, read with `node harness/bin/reality.mjs requests`, closed with `--ack <rid> --task <id>`. First sweep: all 36 most visible objects scored under 8 (bins 3.5 worst, parked hatch 7.6 best); every one is a redo for the prop lane, worst first, with registry consolidation first (lamps in 9 files, railings in 7, cars in 6, gates, kerbs, signs).
+## 2026-11-15: Key art and reel graphics go dark crime-thriller, not bright retro (owner)
+- Owner: the bright retro poster and wordmark "won't work these days, too bright; my game has murder and shooting". New direction like a premium Indian crime series key art (inspiration, not a copy of Mirzapur): illustrated ensemble of Bittu, Meera, Danny, Sethi (as a giant hoarding) and Khanna in blood red, black and cream, distressed print, cracked glass, Delhi silhouette, KALESH in a sharp condensed sans. Also as separate cut-out pieces for the animated reel layers. Prompt and a character reference sheet are in the owner's Downloads; the other retro cards are on hold until the poster sets the style.

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T12:43:55.768Z",
+  "updated": "2026-11-15T14:13:37.700Z",
   "phases": [
     {
       "id": "P0",
@@ -5287,13 +5287,12 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
-      "attempts": 1,
+      "status": "todo",
+      "attempts": 0,
       "notes": [],
       "created": "2026-11-14T13:38:38.609Z",
       "model": "opus",
-      "order": 10,
-      "started": "2026-11-15T12:43:55.768Z"
+      "order": 20
     },
     {
       "id": "P2-070",
@@ -5608,7 +5607,7 @@
       "notes": [],
       "created": "2026-11-14T20:54:41.573Z",
       "model": "fable",
-      "order": 20
+      "order": 30
     },
     {
       "id": "P2-084",
@@ -5627,7 +5626,7 @@
       "notes": [],
       "created": "2026-11-14T20:54:43.136Z",
       "model": "opus",
-      "order": 30
+      "order": 40
     },
     {
       "id": "P2-085",
@@ -6476,11 +6475,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-15T11:00:42.947Z",
-      "order": 30
+      "order": 30,
+      "started": "2026-11-15T12:58:19.530Z",
+      "done": "2026-11-15T12:58:19.572Z",
+      "summary": "Cinematic camera rig (spline paths, dolly zoom, rack focus, shake, speed ramps, time-lapse keys), reel.mjs renderer (Movie Maker 60 fps 9:16 and 16:9, stills with pan and zoom, ffmpeg cuts incl. J and L cuts, punch-in and pull-out, whip, invisible, impact, montage, text, KALESH title, sound bed and effects), drawing animator. Sample 10.25 s reel renders smoothly (615 frames, even pacing); a 25 s reel takes about 5 minutes. Self-check: typecheck, vitest 1229, Godot 207, quick 14/14.",
+      "commit": "93d43f8"
     },
     {
       "id": "P2-108",
@@ -6660,7 +6663,9 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-15 on a Kartavya Path frame: Rashtrapati Bhavan 'seems floating, that's wrong'. The far silhouette hovers above the horizon with sky under it. First item of this task: ground under far landmarks (Raisina Hill rising to the palace, North and South Block), no gap between base and road end."
+      ],
       "created": "2026-11-15T12:30:56.154Z"
     },
     {
@@ -6697,6 +6702,44 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T12:43:08.183Z"
+    },
+    {
+      "id": "P2-119",
+      "phase": "P2",
+      "title": "Reel renderer v2: owner's text styles, title card, old-build before shots, grade",
+      "desc": "From the first test reel (director 5/10). reel.mjs today draws Helvetica bold with a drop shadow and cannot meet the owner's locked styles (harness/design/CINEMATOGRAPHY.md 'Text style', 'Location titles', 'Placement', 'Sizes', 'Titles appear directly'). Add: a font path per text style (Geist, Geist Mono, Magnuvo; fonts committed under harness/assets/fonts if their licences allow, Geist is OFL; Magnuvo is a personal-use demo kept outside git); location titles top right, right aligned at x 990, y 270, sizes 30, 20, 18 px, plain near-white, no shadow, a gentle top-third vignette, appearing whole (cut or 4 to 6 frame fade), hold 2 to 3 s; subtitles Geist Medium 34 in a translucent black box at y 1385; the title card KALESH small, light and wide spaced over a dimmed shot (title_1_prestige sample); storyboard location_title fields honoured; rendering a shot in an old build (harness/reports/play/<sha>/game) for before shots so before and after use the identical camera path; an optional contrast and colour grade per reel (deeper blacks, backlight glow) with a LUT; optional 2x supersampling for short shots. Also: the game crashed once in a streaming thread in plot_dress_kit.gd _lamp_lantern (prims.gd:27) during a render (fix or file); scout shots time out when another Godot run holds the GPU. Owner 2026-11-15 after the first test reel: 'a lot of cutouts and art with Indian music, not slideshows of one angle then another angle of India Gate; it looked like four slides left and right and someone waiting.' So the composition layer becomes real motion design, not ffmpeg cuts between clips: use a code-driven motion graphics engine installed in the repo (Remotion or Motion Canvas as a dev dependency, no global installs) to layer and animate: cutouts of game renders (render passes with alpha or a mask so India Gate, an auto, a lamp can be cut out of the scene), the owner's retro print assets (title poster, wordmark, stamp, matchbox, ticket, enamel sign, chapter card, paper texture: cards B-reels-graphics), halftone and paper grain, live game footage as moving plates. Animation language: collage and paper cutouts sliding, popping, stacking and parallaxing in depth, stop-motion feel on graphics (8 to 12 fps steps) against smooth 60 fps footage, everything moving on the music's beat, transitions made by layers (a stamp landing wipes to the next shot, a ticket tears to reveal the footage). Music: the owner supplies Indian tracks by mood; cut to their beat grid. Prove it with a 15 s India Gate sample in this style using placeholders where the owner's art is not uploaded yet. Owner 2026-11-15: an editor agent (.claude/agents/editor.md) now owns flow, pacing, music sync and the motion-design layer after the director shoots; the motion engine must read the editor's edit.json timeline (layers, keyframes, beat markers, cuts).",
+      "accept": [
+        "A before shot renders in an old build with the same camera path as the after shot; typecheck, npm test and quick green",
+        "A 15 s India Gate sample in the collage cutout style with music reads as motion design, not a slideshow (owner judges)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T13:51:10.073Z",
+      "order": 10
+    },
+    {
+      "id": "P2-120",
+      "phase": "P2",
+      "title": "Brutal audit of the reel system (director, cinematography, editing, styling)",
+      "desc": "Owner 2026-11-15: after the reel system is built (P2-119), one fresh agent with no stake in it does a brutal analysis of the whole reels setup: harness/design/REELS.md, CINEMATOGRAPHY.md, .claude/agents/director.md, harness/bin/reel.mjs and the motion engine, the owner's locked styles and assets, every reel made so far (watch the mp4s via contact sheets and frame grabs), and compare against real top creators and trailers (GTA VI and Watch Dogs 2 trailers, Indian motion design and collage reels, Mirzapur-style edits). Be real about what an AI-made pipeline will get wrong (taste, pacing, music sync, sameness across days, empty streets, text, overuse of effects, slideshow feel) and say for each: works, will not work, risky; why; and a concrete fix or a cut. Output a ranked audit the owner can choose from: harness/reports/reels/AUDIT.md plus a short summary for the owner, each item with an id so he can say improve or skip. Model opus, fresh context, no edits to the system itself.",
+      "accept": [
+        "AUDIT.md exists with ranked items (works / will not work / risky, why, fix) covering director, cinematography, editing, text and graphics, music, daily cadence and pipeline; read by the orchestrator and shown to the owner"
+      ],
+      "deps": [
+        "P2-119"
+      ],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T14:03:41.221Z"
     }
   ]
 }

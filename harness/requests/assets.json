@@ -5329,6 +5329,231 @@
       "batch": null,
       "created": "2026-11-15T10:36:27.250Z",
       "promptAt": "2026-11-15T12:09:56.357Z"
+    },
+    {
+      "id": "keyart_kalesh_title_poster",
+      "kind": "keyart",
+      "intent": "KALESH title poster for reels, 9:16, 1080x1920. Overlay or end card.",
+      "prompt": "Attach the character reference sheet (harness/design/marketing/kalesh_characters_reference.jpg, also in Downloads) first. Create an original key art poster for a crime-thriller open-world video game called KALESH, set in present-day Delhi. Vertical 2:3, high resolution.  Style: hand-painted illustrated crime-drama key art, like a premium Indian streaming series poster. Semi-realistic painted faces with strong graphic shadows, limited palette: deep blood red, black, off-white cream, with small accents of khaki and maroon. Gritty, dark and tense, never cheerful. Distressed print texture, torn and worn paper edges, faint film grain. Do not copy any existing poster: make a fresh layout.  Characters (use the attached reference image for their faces, builds and clothes; keep them recognisable): 1. BITTU, 28, auto rickshaw driver: unshaven, messy hair, olive work shirt over a vest, red checked gamchha scarf. Front and centre, gripping a canvas bag stuffed with cash, looking over his shoulder, scared but stubborn. 2. SI MEERA RANA, police sub-inspector: khaki uniform, hair tied back, hard eyes. Holding her service pistol low at her side, half turned, unsure who to trust. 3. DANNY (Dhananjay), the fixer: maroon bomber jacket over a loud printed shirt, sunglasses pushed up in his hair, a smirk. Leaning, pistol held casually, charming and dangerous. 4. HARISH SETHI, the villain: a smiling, silver-haired philanthropist politician in a white kurta and Nehru jacket, painted very large and faded in the background above everyone like a giant election hoarding, his smile cold. 5. ACP KHANNA, the mentor who is secretly corrupt: a senior police officer in uniform, greying moustache, half his face in deep red shadow, behind Meera.  Composition: an ensemble stack, characters overlapping at different scales, each doing something different, faces lit in red and cream against black shadow. Behind them, a silhouette of Delhi in dark red: India Gate, the Jama Masjid domes and an auto rickshaw's headlights cutting through haze. A cracked glass texture across the background. A few loose currency notes and diary pages flying.  Title: the word KALESH, large, in a sharp, tall, condensed bold sans-serif with slightly rough distressed edges, off-white, placed across the upper middle, overlapping the characters a little. Small text under it: \"DELHI\". No other text, no logos, no studio names, no ratings, no tagline.  Avoid: bright colours, yellow sunbursts, cartoon or comic style, cute or festive mood, copying Mirzapur or any real poster layout, misspelt text, extra words. ",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1080,
+        "h": 1920,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_kalesh_title_poster.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.546Z",
+      "promptAt": "2026-11-15T14:08:21.168Z"
+    },
+    {
+      "id": "keyart_kalesh_wordmark",
+      "kind": "keyart",
+      "intent": "KALESH wordmark alone for title cards. Cut-out friendly, 1600x800.",
+      "prompt": "ON HOLD (owner 2026-11-15: the bright retro style is out; the reels go dark crime-thriller like the key art). Do not make this yet; it will be rewritten to match the dark poster once that exists.",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1600,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_kalesh_wordmark.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.640Z",
+      "promptAt": "2026-11-15T14:08:02.985Z"
+    },
+    {
+      "id": "ui_loc_card_stamp",
+      "kind": "ui",
+      "intent": "Location card template as a perforated postage stamp, about 1200x800, name area for place text.",
+      "prompt": "ON HOLD (owner 2026-11-15: the bright retro style is out; the reels go dark crime-thriller like the key art). Do not make this yet; it will be rewritten to match the dark poster once that exists.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1200,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_loc_card_stamp.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.752Z",
+      "promptAt": "2026-11-15T14:08:02.332Z"
+    },
+    {
+      "id": "ui_loc_card_matchbox",
+      "kind": "ui",
+      "intent": "Location card template as a matchbox label, about 1200x800.",
+      "prompt": "ON HOLD (owner 2026-11-15: the bright retro style is out; the reels go dark crime-thriller like the key art). Do not make this yet; it will be rewritten to match the dark poster once that exists.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1200,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_loc_card_matchbox.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.843Z",
+      "promptAt": "2026-11-15T14:08:02.483Z"
+    },
+    {
+      "id": "ui_loc_card_cinema_ticket",
+      "kind": "ui",
+      "intent": "Location card template as an old cinema ticket stub, about 1200x800.",
+      "prompt": "ON HOLD (owner 2026-11-15: the bright retro style is out; the reels go dark crime-thriller like the key art). Do not make this yet; it will be rewritten to match the dark poster once that exists.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1200,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_loc_card_cinema_ticket.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.918Z",
+      "promptAt": "2026-11-15T14:08:02.666Z"
+    },
+    {
+      "id": "ui_loc_card_railway_ticket",
+      "kind": "ui",
+      "intent": "Location card template as a railway ticket, about 1200x800.",
+      "prompt": "ON HOLD (owner 2026-11-15: the bright retro style is out; the reels go dark crime-thriller like the key art). Do not make this yet; it will be rewritten to match the dark poster once that exists.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1200,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_loc_card_railway_ticket.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.995Z",
+      "promptAt": "2026-11-15T14:08:02.737Z"
+    },
+    {
+      "id": "ui_loc_card_enamel_sign",
+      "kind": "ui",
+      "intent": "Location card template as an enamel street sign, about 1200x800.",
+      "prompt": "ON HOLD (owner 2026-11-15: the bright retro style is out; the reels go dark crime-thriller like the key art). Do not make this yet; it will be rewritten to match the dark poster once that exists.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1200,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_loc_card_enamel_sign.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:51.129Z",
+      "promptAt": "2026-11-15T14:08:02.811Z"
+    },
+    {
+      "id": "ui_chapter_card",
+      "kind": "ui",
+      "intent": "Chapter card for reels, 9:16, 1080x1920.",
+      "prompt": "ON HOLD (owner 2026-11-15: the bright retro style is out; the reels go dark crime-thriller like the key art). Do not make this yet; it will be rewritten to match the dark poster once that exists.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1080,
+        "h": 1920,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_chapter_card.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:51.410Z",
+      "promptAt": "2026-11-15T14:08:02.868Z"
+    },
+    {
+      "id": "tex_retro_paper_pack",
+      "kind": "texture",
+      "intent": "Seamless overlay texture for reel graphics, 2048x2048. Multiply or overlay over cards.",
+      "prompt": "ON HOLD (owner 2026-11-15: the bright retro style is out; the reels go dark crime-thriller like the key art). Do not make this yet; it will be rewritten to match the dark poster once that exists.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_retro_paper_pack.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T14:00:05.624Z",
+      "promptAt": "2026-11-15T14:08:02.920Z"
     }
   ]
 }
