@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T12:39:50.165Z",
+  "updated": "2026-11-15T12:43:08.185Z",
   "phases": [
     {
       "id": "P0",
@@ -6661,6 +6661,41 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T12:30:56.154Z"
+    },
+    {
+      "id": "P2-117",
+      "phase": "P2",
+      "title": "In-game time of day switch for the owner's play copy",
+      "desc": "Owner 2026-11-15: 'should we have an option to change the time, so I can see night and day in the same area?' Today only a launch flag exists (--light=dawn|afternoon|golden|night, --time). Add a small in-game control in the play build: keys to step the hour (for example [ and ] by one hour, with Shift for 15 minutes), a key to pause or run the day clock, and number keys for the four presets, with a short on-screen line showing the time for 2 s. Works on foot and in a vehicle; never in the shipped release build without the debug flag. Model sonnet.",
+      "accept": [
+        "typecheck, test:godot and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T12:43:08.085Z",
+      "model": "sonnet"
+    },
+    {
+      "id": "P2-118",
+      "phase": "P2",
+      "title": "Mouse look while driving (free look with auto recentre)",
+      "desc": "Owner 2026-11-15: 'when I move my mouse around while driving, the camera doesn't move.' The chase camera (game/camera/chase_camera.gd) ignores mouse input in vehicles. Add free look like GTA: the mouse (and right stick) orbits the camera around the vehicle (yaw full circle, pitch limited), it holds while the player looks, then eases back behind the vehicle after about 1.5 s of no input or when speed rises; look-behind key still works; no clipping through walls (use the existing collision and wall fade). Tune sensitivity like on-foot. Camera task: run a 5-run flakecheck.",
+      "accept": [
+        "typecheck, test:godot and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T12:43:08.183Z"
     }
   ]
 }
