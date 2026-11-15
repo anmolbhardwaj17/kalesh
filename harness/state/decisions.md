@@ -854,3 +854,6 @@ By: builder P2-084.
 - Reels: 3 a week from a weekly list he ticks; music from his folder (he adds more); no poster characters over game footage; title card about 1.2 s; "built with AI agents" is not said publicly; no phone check, we set text sizes ourselves and judge them on a phone-size preview; the wordmark file stays as uploaded; no collage reels until bigger pieces exist; no baked music on Twitter unless the track's rights allow it; first reel is the satellite to street dive at India Gate; he approves each of the first five reels.
 - Art requests: no weekly cap of 15; more cards are fine.
 - Explained and pending his answer: the golden street, the target frames (item 2), the reel reference board (we build it, he does not need one), the one line per reel, the honest limit.
+
+## 2026-11-15: Map design first (owner)
+- Design the whole map before building more (not build it): districts and blocks with purposes, iconic places, connections, missions, drive times, on Fable, in reviewed stages, with a grey drivable test (my call: yes, roads and plain block boxes only, so drive times and chases can be felt before any art). He approved the map audit cuts. No builder runs until he signs the final map; he asked for all stages now, not after the reset.
