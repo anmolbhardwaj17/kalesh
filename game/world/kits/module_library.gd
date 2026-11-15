@@ -13,6 +13,7 @@ const Pieces := preload("res://world/kits/kit_pieces.gd")
 const MeshSink := preload("res://world/kits/module_mesh.gd")
 const Rooms := preload("res://world/kits/interior_rooms.gd")
 const RoomImages := preload("res://world/kits/interior_images.gd")
+const Surf := preload("res://world/kits/kit_surfaces.gd")
 ## Lit sign pieces (P2-048) that throw light round them at night: design -> [ground pool [half width, reach] or [],
 ## wall spill [x0, y0, x1, y1] or [], colour, vertical (lit only when the bay's vertical cell is a glow box)]. The light is
 ## a second surface drawn additive (game/render/shaders/sign_pool.gdshader).
@@ -57,6 +58,10 @@ var replaced := {}
 var rooms: RoomImages = null
 ## false shows the dark stand-in interiors (the cost A/B, `--style-off=rooms`)
 var rooms_on := true
+## the owner's close range door, shutter, gate, step and wall images (P2-082, kit_surfaces.gd), loading like the rooms
+var surfaces: RoomImages = null
+## false keeps the procedural stand-ins (the A/B, `--style-off=surfaces`)
+var surfaces_on := true
 ## palette words the bake tints walls with: [[r, g, b, sum]] in kits.json `palette` order, and their names
 var _words := []
 var _word_names := []
@@ -85,6 +90,7 @@ func _init(with_materials := true) -> void:
 	if with_materials:
 		# (the loads start when a streamed city makes its buildings system: buildings.gd _init)
 		rooms = RoomImages.new()
+		surfaces = RoomImages.new("", Surf.IDS, Surf.SIZE)
 
 
 ## Main thread: hands the room images to the kit materials once they are loaded (true the call they arrive).
@@ -93,6 +99,31 @@ func poll_rooms() -> bool:
 		return false
 	set_rooms(rooms_on)
 	return true
+
+
+## Main thread: hands the surface images to the kit materials once they are loaded (true the call they arrive).
+func poll_surfaces() -> bool:
+	if surfaces == null or not surfaces.poll():
+		return false
+	set_surfaces(surfaces_on)
+	return true
+
+
+## Shows the owner's door, shutter, gate, step and wall images, or (false, or not loaded) the procedural stand-ins.
+func set_surfaces(on: bool) -> void:
+	surfaces_on = on
+	var shown := on and surfaces != null and surfaces.texture != null
+	for m: ShaderMaterial in materials.values():
+		if surfaces != null and surfaces.texture != null:
+			m.set_shader_parameter("kit_surf", surfaces.texture)
+		m.set_shader_parameter("kit_surf_on", 1.0 if shown else 0.0)
+
+
+func surfaces_info() -> Dictionary:
+	if surfaces == null:
+		return {"loaded": false, "pending": false}
+	return {"loaded": surfaces.texture != null, "pending": surfaces.pending(), "on": surfaces_on, "layers": surfaces.ids.size(),
+		"missing": surfaces.missing, "loadMs": surfaces.load_ms}
 
 
 ## Shows the room images in the shop and window openings, or (false, or not loaded) the dark stand-in interiors.
@@ -153,6 +184,7 @@ func material(kit: String) -> ShaderMaterial:
 	s.set_shader_parameter("mottle", 0.7)
 	s.set_shader_parameter("room_back", Rooms.back_rects())
 	s.set_shader_parameter("room_flags", Rooms.flags())
+	s.set_shader_parameter("kit_wall_close", int(Surf.WALLS.get(kit, -1)))
 	return s
 
 

@@ -55,6 +55,12 @@ const int ROOM_N = 14;
 global uniform vec3 kit_room_day;
 global uniform vec3 kit_sky_low;
 global uniform vec3 kit_sky_high;
+// the owner's close range surfaces (P2-082, game/world/kits/kit_surfaces.gd): doors, shutters, gates, steps and wall
+// faces as one array (layer per quad, part code 13), a switch (0 until loaded, or the A/B: the procedural stand-ins), and
+// the kit's wall image for the close range detail on its plain walls (-1 none)
+uniform sampler2DArray kit_surf : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float kit_surf_on = 0.0;
+uniform int kit_wall_close = -1;
 const vec4 SIGN_RECT[8] = vec4[](vec4(0.0, 0.0, 0.25, 0.0625), vec4(0.0, 0.3125, 0.25, 0.09375), vec4(0.0, 0.5, 0.25, 0.0625),
 	vec4(0.0, 0.625, 0.25, 0.0625), vec4(0.0, 0.6875, 0.0625, 0.25), vec4(0.5, 0.6875, 0.125, 0.125), vec4(0.5, 0.8125, 0.125, 0.0625),
 	vec4(0.0, 0.9375, 0.125, 0.0625));
@@ -222,6 +228,37 @@ vec3 street_mirror(vec3 rv, float nt) {
 	fac = mix(fac, fac * 0.5 + vec3(0.45, 0.3, 0.15) * lw * 0.18, pane);
 	vec3 street = kit_room_day * 0.3;
 	return rv.y > line ? sky : (rv.y > -0.03 ? fac : street);
+}
+
+// a painted leaf or shutter takes its bay's paint (P2-082): the image's coloured paint swung toward the bay accent or one of
+// the paints Delhi doors and shutters wear (green, blue, maroon, brown, grey, cream), its bare wood, rust and steel
+// kept; one leaf in four keeps the photo's own paint. `t` the image texel, `bh` the bay's draw.
+vec3 surf_paint(vec3 col, vec3 t, int lay, float bh, vec3 acc) {
+	float mx = max(t.r, max(t.g, t.b));
+	float sat2 = (mx - min(t.r, min(t.g, t.b))) / max(mx, 0.02);
+	int pk = int(fract(bh * 11.7) * 6.999);
+	vec3 pc = pk == 0 ? acc : (pk == 1 ? vec3(0.16, 0.32, 0.22) : (pk == 2 ? vec3(0.2, 0.3, 0.48) : (pk == 3 ? vec3(0.42, 0.12, 0.1)
+		: (pk == 4 ? vec3(0.34, 0.22, 0.13) : (pk == 5 ? vec3(0.45, 0.45, 0.43) : vec3(0.75, 0.7, 0.58))))));
+	pc = to_linear(pc);
+	float swing = (lay == 0 ? 0.3 : (lay >= 4 ? 0.45 : 0.92)) * smoothstep(0.08, 0.3, sat2) * step(0.25, fract(bh * 3.7));
+	return mix(col, luma(t) * pc / max(luma(pc), 0.05), swing);
+}
+
+// the procedural stand-in of a surface layer (P2-082: no image yet, or the A/B): its main colour
+vec3 surf_standin(int l) {
+	return l <= 1 ? vec3(0.32, 0.2, 0.13) : (l == 2 ? vec3(0.22, 0.3, 0.24) : (l == 3 ? vec3(0.42, 0.45, 0.45)
+		: (l <= 5 ? vec3(0.45, 0.42, 0.33) : (l == 6 ? vec3(0.12, 0.11, 0.1) : (l <= 8 ? vec3(0.5, 0.47, 0.42) : vec3(0.08))))));
+}
+
+// a bump from a height (metres) by screen derivatives (Mikkelsen 2010) on the world normal `n`, faded with distance
+vec3 surf_bump(vec3 n, vec3 wp, float h, float k) {
+	vec3 dpx = dFdx(wp);
+	vec3 dpy = dFdy(wp);
+	vec3 r1 = cross(dpy, n);
+	vec3 r2 = cross(n, dpx);
+	float det = dot(dpx, r1);
+	vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+	return abs(det) > 1e-12 ? normalize(abs(det) * n - grad * k) : n;
 }
 #endif
 
@@ -512,6 +549,51 @@ void fragment() {
 			}
 			mask = t.a;
 			brick = L == 1;
+			if (L == 7 && !kit_shell && (k_uv.x != 0.0 || k_uv.y != 0.0)) {
+				// an awning's cloth (P2-082, kit_pieces.gd cloth_awning: UV in metres, u along the front, v down from the
+				// wall over the valance): stitched panels 0.9 m wide, stripes on some bays, tea and soot stains, the top
+				// bleached by the sun, dirt gathering toward the front edge (the valance is painted a shade darker)
+				float pf = fract(k_uv.x / 0.9);
+				float seam = 1.0 - smoothstep(0.006, 0.016, min(pf, 1.0 - pf) * 0.9);
+				if (k_var > 0.45) {
+					float st = step(0.5, fract(k_uv.x / (0.22 + 0.12 * k_var2)));
+					col = mix(col, vec3(luma(col)) * vec3(1.9, 1.85, 1.7) + vec3(0.03), st * 0.85);
+				}
+				col *= 1.0 - 0.35 * seam;
+				float stn = fbm(k_uv * 1.4 + vec2(k_var * 17.0, k_var2 * 9.0));
+				col = mix(col, col * vec3(0.72, 0.62, 0.48), smoothstep(0.6, 0.68, stn) * 0.7);
+				if (wnrm.y > 0.3) {
+					col = mix(col, vec3(luma(col)) * 1.12 + vec3(0.02), 0.28);
+				}
+				float frontd = smoothstep(0.6, 1.4, k_uv.y);
+				col *= 1.0 - 0.18 * frontd * (0.6 + 0.4 * vnoise(k_uv * 6.0));
+			}
+			if (kit_surf_on > 0.5 && vertical && !kit_shell && (L == 0 || L == 1 || L == 3) && mode == 1) {
+				// close range wall (P2-082): the owner's wall image of the kit (brick on brick walls) as detail over the
+				// wall colour at a fixed texel density (plaster 2 m, brick 1 m a tile), two scales blended by a slow noise
+				// against tiling; its light and a little of its colour (old paint layers, patches) as a ratio to its mean,
+				// so the bay's wall colour stays; faded out by 30 m where the kit layer carries the wall
+				float wd = length(VERTEX);
+				if (wd < 32.0) {
+					int wl = L == 1 ? 12 : kit_wall_close;
+					if (wl >= 0) {
+						float ws = L == 1 ? 1.0 : 2.0;
+						vec2 wa = tuv / ws;
+						vec2 wb = vec2(-tuv.y, tuv.x) / (ws * 1.37) + vec2(0.31, 0.57);
+						float pick = smoothstep(0.35, 0.65, vnoise(tuv * 0.21 + 5.0));
+						vec3 ta = texture(kit_surf, vec3(wa, float(wl))).rgb;
+						vec3 tb = texture(kit_surf, vec3(wb, float(wl))).rgb;
+						vec3 mean = textureLod(kit_surf, vec3(0.5, 0.5, float(wl)), 10.0).rgb;
+						vec3 tw = mix(ta, tb, pick);
+						vec3 ratio = tw / max(mean, vec3(0.02));
+						ratio = clamp(mix(vec3(luma(ratio)), ratio, L == 1 ? 1.0 : 0.4), vec3(0.35), vec3(1.7));
+						float wk = (1.0 - smoothstep(18.0, 32.0, wd)) * (L == 1 ? 0.9 : 0.75);
+						vec3 wc = L == 1 ? tw : base * ratio;
+						col = mix(col, wc, wk);
+						mask *= 1.0 - wk * 0.6;
+					}
+				}
+			}
 			rough = L == 6 ? 0.1 : (L == 4 ? 0.55 : (L == 5 ? 0.75 : (L == 2 ? 0.82 : 0.92)));
 			if (L == 4) {
 				sk = 3;
@@ -596,6 +678,16 @@ void fragment() {
 					vec3 sb = to_linear(acc);
 					sb = max(mix(vec3(luma(sb)), sb, albedo_saturation), vec3(0.0));
 					vec3 shut = sb * texture(kit_tiles, vec3(tuv, 4.0)).rgb * 2.0;
+					if (kit_surf_on > 0.5 && COLOR.a < 0.999) {
+						// (P2-082) the shutter under the letters is the owner's ribbed shutter image, continuing the part
+						// left down under it: COLOR.a is the image's v at the shutter's top edge, the board's height in
+						// metres comes from screen derivatives (1.75 m of shutter an image height, kit_modules.gd _shop)
+						float bhm = length(vec2(dFdx(wpos.y), dFdy(wpos.y))) / max(length(vec2(s_dkx.y, s_dky.y)), 1e-6);
+						vec2 iu = vec2(0.03 + 0.94 * clamp(k_uv.x, 0.0, 1.0), COLOR.a + clamp(k_uv.y, 0.0, 1.0) * bhm / 1.75);
+						vec3 st = texture(kit_surf, vec3(iu, 4.0)).rgb;
+						float bh3 = hash12(vec2(k_var + dot(k_tint, vec3(3.1, 5.7, 7.3)), k_var2 + wear * 13.0) * 57.3 + 1.7);
+						shut = surf_paint(st, st, 4, bh3, acc);
+					}
 					int pc = int(k_var2 * 3.999);
 					vec3 ink = pc == 0 ? vec3(0.85, 0.62, 0.08) : (pc == 1 ? vec3(0.86, 0.85, 0.8) : (pc == 2 ? vec3(0.62, 0.06, 0.04) : vec3(0.05, 0.05, 0.06)));
 					col = mix(ink * (0.85 + 0.3 * vnoise(uv * 23.0)), shut, key);
@@ -750,6 +842,53 @@ void fragment() {
 				rough = mix(rough, 0.75, dust * 0.6);
 			}
 			emit = inside;
+		} else if (code == 13) {
+			// a close range surface (P2-082): one of the owner's door, shutter, gate, step or wall images on a quad whose UV
+			// runs over the image (v down); vertex colour r the layer, g a second layer for some bays (255 none), b its
+			// share, alpha flags (1 the image tiles at a fixed texel density, 2 lit by the bulkhead lamp over a door)
+			int l1 = int(COLOR.r * 255.0 + 0.5);
+			int l2 = int(COLOR.g * 255.0 + 0.5);
+			int fl = int(COLOR.a * 255.0 + 0.5);
+			bool tiling = (fl & 1) != 0;
+			// (a draw per bay from its wear and wall colour as well as its place: the place hashes alone repeat on doors)
+			float bh2 = hash12(vec2(k_var + dot(k_tint, vec3(3.1, 5.7, 7.3)), k_var2 + wear * 13.0) * 57.3 + 1.7);
+			int lay = (l2 != 255 && bh2 < COLOR.b) ? l2 : l1;
+			vec2 su = k_uv;
+			// leaves hinge on either side (no lettering on any of them)
+			if (!tiling && lay <= 2 && fract(bh2 * 7.31) > 0.5) {
+				su.x = 1.0 - su.x;
+			}
+			float fade = 1.0 - smoothstep(10.0, 40.0, length(VERTEX));
+			if (kit_surf_on > 0.5) {
+				vec3 uvw = vec3(tiling ? su : clamp(su, vec2(0.002), vec2(0.998)), float(lay));
+				vec3 t = texture(kit_surf, uvw).rgb;
+				// cavities from the image against its blur (carving, panel grooves, ribs, rust pits) shade a little deeper
+				// than the photo's own soft light, so the relief holds under the game's sun
+				float tl = luma(t);
+				float bl = luma(textureLod(kit_surf, uvw, 4.5).rgb);
+				col = t * (1.0 + clamp((tl - bl) / max(bl, 0.02), -0.6, 0.6) * 0.35 * fade);
+				// a painted leaf takes the bay's paint: the image's coloured paint swung toward the bay accent (doors and
+				// shutters of one street differ), its bare wood, rust and steel kept
+				if (lay <= 2 || lay == 4 || lay == 5) {
+					col = surf_paint(col, t, lay, bh2, acc);
+				}
+				hgt = tl;
+				// relief: the image's light as height, a few millimetres (carving and panels), faded with distance
+				float rel = tiling ? 0.01 : (lay == 0 ? 0.015 : (lay <= 2 ? 0.008 : (lay == 3 ? 0.003 : (lay <= 5 ? 0.02 : 0.006))));
+				wnrm = surf_bump(wnrm, wpos, tl * rel * fade, 1.0);
+				NORMAL = normalize((VIEW_MATRIX * vec4(wnrm, 0.0)).xyz);
+			} else {
+				col = to_linear(surf_standin(lay)) * (0.85 + vnoise(uv * 3.0) * 0.3);
+			}
+			bool steel = lay == 2 || lay == 4 || lay == 5 || lay == 6 || lay == 13;
+			rough = lay == 3 ? 0.3 : (steel ? 0.55 : 0.82);
+			metal = steel ? 0.3 : (lay == 3 ? 0.2 : 0.0);
+			if ((fl & 2) != 0) {
+				// the bulkhead lamp under the lintel lights the leaf at night, brightest at the top
+				emit = col * vec3(1.0, 0.74, 0.46) * kit_night * (0.04 + 0.34 * pow(clamp(1.0 - su.y, 0.0, 1.0), 2.0));
+			}
+			sk = 3;
+			kg = 0.35;
 		} else {
 			// a dark interior behind an opening
 			col = base * (0.85 + vnoise(uv * 3.0) * 0.3);
@@ -1098,6 +1237,13 @@ void fragment() {
 		float rb = hash12(tint.rg * 53.0 + tint.b * 7.0 + 0.37);
 		col *= mix(0.86, 1.12, rb) * mix(vec3(1.0), vec3(1.05, 1.0, 0.9), step(0.6, fract(rb * 7.3)));
 		emit += vec3(1.0, 0.68, 0.4) * col * step(0.72, fract(rb * 13.1)) * 0.2 * kit_night;
+	}
+#endif
+#ifdef KIT
+	// contact grime (P2-082): baked into the vertex alpha where surfaces meet (the wall foot, the inner corner of a
+	// reveal against its door or shutter, under a counter or a step); module_mesh.gd `contact`
+	if (!kit_shell && code <= 9 && COLOR.a < 0.999) {
+		col *= mix(0.42, 1.0, COLOR.a);
 	}
 #endif
 	ALBEDO = col;

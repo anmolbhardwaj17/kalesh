@@ -48,6 +48,8 @@ func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 	materials["building"] = lib.shell_material
 	if lib.rooms != null:
 		lib.rooms.start()
+	if lib.surfaces != null:
+		lib.surfaces.start()
 
 
 static func library() -> Library:
@@ -266,15 +268,22 @@ static func room_codes(tile: Dictionary, library: Library) -> Dictionary:
 ## Main thread, every frame (world_stream.gd): hands the room images to the kit materials once they are loaded.
 func tick() -> void:
 	if lib != null and lib.poll_rooms():
-		var ml := Engine.get_main_loop()
-		var args: Node = (ml as SceneTree).root.get_node_or_null("GameArgs") if ml is SceneTree else null
-		if args != null and "rooms" in str(args.get("style_off")).split(","):
+		if "rooms" in _style_off():
 			lib.set_rooms(false)
+	if lib != null and lib.poll_surfaces():
+		if "surfaces" in _style_off():
+			lib.set_surfaces(false)
+
+
+static func _style_off() -> PackedStringArray:
+	var ml := Engine.get_main_loop()
+	var args: Node = (ml as SceneTree).root.get_node_or_null("GameArgs") if ml is SceneTree else null
+	return str(args.get("style_off")).split(",") if args != null else PackedStringArray()
 
 
 ## True while the room images load (the city waits for them before it reports ready, so shots show the rooms).
 func rooms_pending() -> bool:
-	return lib != null and lib.rooms != null and lib.rooms.pending()
+	return lib != null and ((lib.rooms != null and lib.rooms.pending()) or (lib.surfaces != null and lib.surfaces.pending()))
 
 
 static func bay_hash(x: float, z: float, hy: int, salt: int) -> float:
@@ -339,4 +348,4 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 
 
 func info() -> Dictionary:
-	return {"tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown, "rooms": lib.rooms_info()}
+	return {"tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown, "rooms": lib.rooms_info(), "surfaces": lib.surfaces_info()}
