@@ -1,32 +1,31 @@
 # Kalesh map, Stage 1: the overview
 
-Task P2-185, 2026-11-15. Design only. Nothing here is built. Review order: this file, then `STAGE2_DISTRICTS.md`, `STAGE3_PLAY.md`, `STAGE4_GREY_TEST.md`. The index and the open questions are in `MAP_DESIGN.md`.
+Task P2-185. Final, signed off by the owner on 2026-11-15. Design only: nothing here is built. Reading order: this file, then `STAGE2_DISTRICTS.md`, `STAGE3_PLAY.md`, `STAGE4_GREY_TEST.md`. The index, the decisions and the list of deferred work are in `MAP_DESIGN.md`.
 
 Maps for this stage:
 
 - `map_overview.png`: districts, tiers, the road spine, landmarks, sightlines.
 - `map_overview_metro.png`: the Metro lines and stations kept.
-- `map_overview_3d.png`: real ground height for the whole frame, flyovers, tunnels, water.
+- `map_overview_3d.png`: the one ground model for the whole frame, flyovers, tunnels, water.
+- `ground_before_after.png`: the built centre's ground before and after the one ground model.
 - `map_overview_gaps.png`: what fills every gap, the map edge, and how each road ends.
 - `map_overview_rail.png`: every rail line, station, level crossing and exit.
 - `layout_before_after.png`: the signed layout beside the recommended one.
-- `refs/ref_pilot_relief.png`: the built pilot with its real ground heights and structures.
+- `refs/ref_pilot_relief.png`: the built pilot, its structures, and the raw ground the bake uses today.
 - `history/`: every draft of every picture, by version.
 
-**Round 1 (owner review, 2026-11-15) changed this file:** the Upper Ridge Road is kept and designed (section 3 and Stage 2 district 12). Heights now come from real data for the whole frame (section 8). New sections: railways (5), what fills the gaps (11). The Metro split is written in (section 4).
-
-Every number marked "measured" comes from the pilot bake or from the routing tool in `tools/`. Everything outside the built pilot is a sketch from public maps and my knowledge of Delhi. It must be checked against map data before a task depends on it.
+Every number comes from a tool in `tools/` and is kept in `base/facts.json` and `base/frame_dem.json`. Everything outside the built pilot is a sketch from public maps and my knowledge of Delhi. It must be checked against map data before a task depends on it.
 
 ## Summary in 10 lines
 
 1. **One city, 12 districts, three tiers.** {{WALK}} km2 is dense and walkable ({{NWALK}} blocks). {{SETS}} km2 is mission sets. {{STRIPS}} km2 is hero strips. About 190 km of main road is drive-through. The rest is backdrop.
 2. **The built pilot stays exactly as it is.** True scale, real streets. {{PILOT_MISSIONS}} of the 67 missions play entirely inside it.
-3. **Everything outside the pilot is pulled closer than signed.** Real position within 3 km of India Gate. Then half the extra distance up to 8 km. Then 0.35 beyond. Bearings stay true. End to end by car drops from {{E2E_OLD_CAR}} to {{E2E_NEW_CAR}} minutes.
+3. **Everything outside the pilot is pulled closer than first signed.** Real position within 3 km of India Gate. Then half the extra distance up to 8 km. Then 0.35 beyond. Bearings stay true. End to end by car drops from {{E2E_OLD_CAR}} to {{E2E_NEW_CAR}} minutes.
 4. **The spine is fast and signal free.** Ring Road by the river, the Barapullah, the south arc, Dhaula Kuan, NH-48. Sardar Patel Marg closes the loop on the west, and the Upper Ridge Road runs 5.4 km north from it through the forest to the statue.
 5. **No white space.** Every gap inside the map edge is named: backdrop city, forest, army land, airfield, farms or river land. Every road that reaches the edge ends the Delhi way, with a reason ({{NGAPS}} gaps, {{NCLOSE}} closures).
 6. **The Metro is three things.** Viaducts and trains seen everywhere. {{METRO_NODES}} station gates as fast travel. Three stations fully built for missions.
 7. **The railways are a full layer.** Four lines, six exits, three stations you can enter, two level crossings, trains that run, and the main line as the barrier that shapes every chase in the centre.
-8. **Real heights for the whole frame.** The bake's ground model in the pilot, the Copernicus GLO-30 model outside. The old city is a hill. ITO is the low point. The Ridge and the Aravalli rock in the south are the high ground, up to 265 m.
+8. **One ground for the whole map.** A simple bare-earth surface, the same resolution and the same smoothing everywhere, keeping only the real landforms: the old city hill, Raisina, the Ridge, the floodplain, the Aravalli rise. Flyovers, underpasses and bunds sit on top of it as structures.
 9. **Water shapes the map.** The Yamuna and its floodplain, one ghat, six stepwells and tanks, three drains, and ten places that flood in a monsoon state.
 10. **Names follow your rule.** Landmarks, districts and main roads keep real names. Lanes, markets, mohallas, clubs and malls get invented Delhi names ({{NNAMES}}, listed in `MAP_DESIGN.md`).
 
@@ -36,7 +35,7 @@ Every number marked "measured" comes from the pilot bake or from the routing too
 - The map box is about 13.5 by 14 km. It was 15.8 by 16.1 km as signed.
 - **True scale core.** The built pilot (21.8 km2, measured), the Kashmere Gate strip north of it, the Central Vista out to Rashtrapati Bhavan, and Lutyens and Nizamuddin down to Lodhi Road. Inside the core every direction and distance is real.
 - **Placed blocks.** AIIMS with INA, the Sarojini block, Hauz Khas, Mehrauli with Qutub and Sanjay Van, Dhaula Kuan, the airport, Cyber City, the Ridge, Laxmi Nagar. Each is true scale inside. Each sits on its true bearing from India Gate at a shorter distance.
-- **The rule I recommend.** Game distance = real distance up to 3 km. From 3 to 8 km: 3 + 0.5 x (real - 3). Beyond 8 km: 5.5 + 0.35 x (real - 8). The far factor stays 0.35. What changes is the ring from 3 to 8 km, which was true scale.
+- **The rule (decision 1).** Game distance = real distance up to 3 km. From 3 to 8 km: 3 + 0.5 x (real - 3). Beyond 8 km: 5.5 + 0.35 x (real - 8). The far factor stays 0.35. What changes is the ring from 3 to 8 km, which was true scale.
 - Two blocks are placed by hand, not by the rule. Laxmi Nagar sits at the bridgehead on the straight line of Vikas Marg. The Hanuman statue block sits at the end of Panchkuian Road, just past the pilot edge. The Upper Ridge Road between the statue and Sardar Patel Marg is drawn by hand through the forest between them: 5.4 km in the game, about 6.4 km in real life.
 
 | Place | Real km from India Gate | As signed | Recommended |
@@ -55,7 +54,7 @@ Every number marked "measured" comes from the pilot bake or from the routing too
 
 **What it gains.** See `STAGE3_PLAY.md` "Drive times: before and after". The short version: end to end by car {{E2E_OLD_CAR}} to {{E2E_NEW_CAR}} minutes, Laxmi Nagar to Cyber City {{E2E2_OLD_CAR}} to {{E2E2_NEW_CAR}}, CP to the airport {{CP_T3_OLD_CAR}} to {{CP_T3_NEW_CAR}}.
 
-**What I do not recommend: compressing the built pilot.** It would make every trip shorter still. It also throws away the real street network of CP and the old city, which is the thing that makes this Delhi, and it means rebuilding 21.8 km2, the lane model, the heights and every position test. The grey test decides if this question comes back. See `STAGE4_GREY_TEST.md` "Decision points".
+**Not done: compressing the built pilot.** It would make every trip shorter still. It also throws away the real street network of CP and the old city, which is the thing that makes this Delhi, and it means rebuilding 21.8 km2, the lane model, the heights and every position test. The grey test decides if this question comes back. See `STAGE4_GREY_TEST.md` "Decision points".
 
 ## 2. Districts
 
@@ -141,7 +140,7 @@ The Metro is three different things in this game, at three different costs.
 | **Kagazi Bazaar** (real: Chawri Bazar) | Deep underground, the deepest in the system | M58 starts here: Bhola runs from the party office into the Metro works tunnel. The long escalators down into the old city's rock are a place nobody else has | One long escalator shaft, one platform, the works tunnel and the boring machine platform (already counted as set 19) | Medium |
 | **Laxmi Nagar** | Elevated, over the market | Bittu's own station. The chase of M11 runs under it, the refuse path of M47 runs between its pillars, the Metro race starts here. From the platform you see his lanes and the river | One elevated platform with stairs both sides, a train that stops | Medium. Its shell is the kit for every other elevated station |
 
-Your examples were Chandni Chowk, ITO and Rajiv Chowk. I kept Rajiv Chowk. I chose Kagazi Bazaar over Chandni Chowk because the tunnel mission is there and the two are 1 km apart, so one deep old city station is enough. ITO's station is underground in real life, so the elevated one is Laxmi Nagar, where two missions and the race need it.
+Decision 13. Rajiv Chowk is kept from the owner's examples. Kagazi Bazaar stands in for Chandni Chowk because the tunnel mission is there and the two are 1 km apart, so one deep old city station is enough. ITO's station is underground in real life, so the elevated one is Laxmi Nagar, where two missions and the race need it.
 
 {{METRO_TABLE}}
 
@@ -166,7 +165,7 @@ Map: `map_overview_rail.png`. The rail layer is also on every district map. Insi
 | **The ring railway** | Nizamuddin west beside the Barapullah nallah, Lodhi Colony, under the Safdarjung flyover, past the Sarojini block, over Sardar Patel Marg | West | Into a cutting behind the cantonment wall |
 | **The second river bridge line** (to be checked against map data) | From south of the Tilak bridge east across the river beside the Metro bridge | East bank | On its own bridge, then behind the Laxmi Nagar roofs |
 
-Does the ring railway earn its place? Yes, narrowly. It is real, it costs one track and a slow goods train, and it gives three things: trains passing under the Barapullah, a rail bridge over Sardar Patel Marg, and the one level crossing the south needs. The second river bridge line is scenery only: a train crossing beside the Metro, seen from the Vikas Marg bridge.
+The ring railway is kept (decision 14). It earns its place narrowly. It is real, it costs one track and a slow goods train, and it gives three things: trains passing under the Barapullah, a rail bridge over Sardar Patel Marg, and the one level crossing the south needs. The second river bridge line is scenery only: a train crossing beside the Metro, seen from the Vikas Marg bridge.
 
 **Trains.**
 
@@ -229,7 +228,7 @@ That is what makes the cop's barricade call work: nine crossings in 7 km. And it
 9. The Vikas Marg bridge faces Vikas Minar.
 10. The Barapullah looks at Humayun's dome.
 
-**Skyline only.** Akshardham, the Signature Bridge, the Ghazipur landfill, the East Delhi roofscape, Karol Bagh behind the statue, Civil Lines north of Kashmere Gate. Added in round 1: the Lotus Temple seen from the Barapullah, the Chhatarpur temple spires south of MG Road, the Vasant Kunj mall lights on the ridge, and planes on final approach over NH-48. Noida is not in this map in any form.
+**Skyline only.** Akshardham, the Signature Bridge, the Ghazipur landfill, the East Delhi roofscape, Karol Bagh behind the statue, Civil Lines north of Kashmere Gate. Also on the skyline: the Lotus Temple seen from the Barapullah, the Chhatarpur temple spires south of MG Road, the Vasant Kunj mall lights on the ridge, and planes on final approach over NH-48. Noida is not in this map in any form.
 
 **Dark places with stories.** Purani Rangshala and Bhuli Bhatiyari ka Mahal on the Upper Ridge Road. GB Road. Jantar Mantar's protest road. Agrasen ki Baoli. Khooni Darwaza. The Feroz Shah Kotla ruins. Malcha Mahal at its real place on Bistdari Road. The Lal Kot walls in Sanjay Van. The stepwell in the Mehrauli Archaeological Park. The Patri Wali Basti by the rail yard. The Bela basti on the floodplain. The Sunday flea market.
 
@@ -250,29 +249,74 @@ Dhaula Kuan, the airport, Cyber City, Qutub, Hauz Khas, AIIMS and back to Dhaula
 
 ## 8. Height: the map in 3D
 
-Maps: `map_overview_3d.png` for the whole frame, `refs/ref_pilot_relief.png` for the pilot, and the ground colour under every district map.
+Maps: `map_overview_3d.png` for the whole frame, `ground_before_after.png` for the built centre, and the ground colour under every district map. Data: `base/frame_dem.json`.
 
-**Where the heights come from.**
+### One ground model
 
-- **Inside the built pilot:** the bake's own ground model and elevation solve. These are the heights the game already drives on.
-- **Everywhere else:** the Copernicus GLO-30 model, from the tile already on disk (`data/pilot/dem/glo30_N28_E077.tif`). It is a surface model, so roofs and tree tops lift it. `tools/extract_dem.mjs` takes the lowest value in each 150 m window to find street level, smooths it, and shifts it by {{DEM_BIAS}} m so that it agrees with the bake's model inside the pilot. Against the bake's model the middle 80% of points agree within {{DEM_SPREAD}} m, so read these as good to about 3 m. Marked with a degree sign on the maps.
-- Because the layout pulls far places closer, each game position is sampled at its real position. The relief is real; the distances between hills are the game's.
-- **Still estimates:** the water level, and how high each deck or tunnel outside the pilot sits above or below the ground. The bake's elevation solve sets those when the roads are built.
+**The problem.** In an earlier draft the built pilot was drawn with the bake's own ground model and the rest with a smoothed Copernicus model. The pilot looked speckled and bumpy and the rest looked smooth. Owner: "make all simple so it doesn't mess up in game, as the Old Delhi one is more detailed."
 
-**The ground.**
+**What was measured.** The landform is taken out first (the average over 200 m), then three things are measured on what is left: how much the height changes between two points 25 m apart, between two points 100 m apart, and the height of a typical bump. All in metres.
+
+{{NOISE_TABLE}}
+
+**What causes the noise in the pilot.**
+
+1. **Left-overs of buildings.** The bake's source (GEDTM30) is a terrain model predicted from surface models. Under dense building it keeps block-sized bumps of 2 to 4 m. The old city is the densest place in the map, so it is the roughest: {{N_PDB_B}} m bumps against {{N_RESTB_B}} m in the rest of the pilot.
+2. **Smoothing shorter than the bumps.** The bake smooths over 60 m. The bumps are 100 to 200 m across, so they survive.
+3. **Sampling and stepping.** 30 m cells are read onto a 10 m grid, which leaves small steps at cell edges.
+4. **The drawing.** The earlier picture showed the raw model in 2 m colour bands with strong shading, so every bump showed. The bake's smoothed ground is calmer ({{N_BAKE_B}} m bumps, not {{N_RAW_B}}), but it is still rougher than it should be, and it was a different model from the rest of the map.
+
+**The rule: one ground for the whole frame.**
+
+| Step | Rule | Why |
+|---|---|---|
+| 1. One source | Copernicus GLO-30, one tile, for the whole frame, the pilot included | It is on disk, it is free to ship, and it covers everything |
+| 2. Bare earth | Take the lowest value in each 150 m window, then the highest of those in the same window. Then fit the ground four times, each time leaving out anything standing more than 3 m above the fit | The first step removes roofs and trees narrower than 150 m. The second removes big roofs: terminals, halls, stadiums. It is the same idea as the bake's own ground filter |
+| 3. One smoothing | A Gaussian of 90 m, everywhere | Nothing shorter than about 250 m is left. Hills stay, bumps go |
+| 4. One resolution | A 25 m grid in game space: 10 by 10 cells for each 250 m streaming tile | The same detail in the old city and at the airport |
+| 5. One level | One shift of {{DEM_SHIFT}} m so the new ground sits at the level of today's ground in the pilot | Roads and structures move as little as possible |
+| 6. No seam | Each game position is carried to its real position by one smooth warp across the whole map | The pilot and the outer ring are the same surface. Along the pilot outline the largest change between neighbouring cells is {{SEAM_MAX}} m (a real slope on Idgah hill), and the average is {{SEAM_MEAN}} m |
+| 7. Structures are not ground | Flyovers, underpasses, the tunnel, embankments, the river bunds and bridge approaches are road structures. The elevation solve places them on this ground | The ground stays simple. The engineered levels stay exact |
+
+**The result.** Inside the pilot and outside it the numbers are now the same: {{N_UIN_25}} m and {{N_UOUT_25}} m of change in 25 m, {{N_UIN_100}} m and {{N_UOUT_100}} m in 100 m. The landforms are all still there (table below). The ground runs from {{GMIN}} to {{GMAX}} m. The steepest 25 m step anywhere is {{MAXSTEP}} m, in the Aravalli scrub on the south edge, which is backdrop. {{OVER6_PCT}}% of cells are steeper than 6%.
+
+**How far it moves from today's ground.** After the shift, eight in ten points in the pilot are within {{DEM_HALF}} m of the bake's present ground. A second, independent bare-earth model (FABDEM, used for comparison only and never shipped) agrees with the new ground more closely: a middle difference of {{FAB_MED}} m and eight in ten points within {{FAB_SPREAD}} m of each other.
+
+**What the game's bake must change (a later task, not done here).**
+
+- Replace the ground source in `tools/bake/heights.ts` (GEDTM30 smoothed over 60 m) with this rule, for every stage, so the pilot and every later block read one ground.
+- Read the ground on the 25 m grid with smooth interpolation between cells.
+- Run the elevation solve again on the new ground. Structures keep their solved height above or below ground.
+- Rebuild the terrain, the plots and the building bases from the same ground.
+- River bunds and road embankments become structures in the road model where they are not already.
+
+Acceptance for that task:
+
+1. Roads, kerbs, plots and buildings stay flush. No gap or overlap over 2 cm between a road edge and the terrain, a kerb and a footpath, a plot edge and its wall, a building base and its ground.
+2. The terrain checks and the road fit tests are green: the R-TERR checks in `tools/bake/terrain/checks.ts`, the elevation tests, the pilot terrain and elevation tests, and the invariants.
+3. The 35 structures keep their height above or below ground to within 0.3 m, and every clear height still passes.
+4. The noise numbers of this section are met on the baked ground: no more than {{N_UIN_25}} m of change in 25 m and {{N_UIN_100}} m in 100 m, measured the same way, inside the pilot.
+5. No main road steeper than 6% that was not before. No new step over 0.15 m anywhere a road meets a road.
+6. The position tests are unchanged. Landmarks stand where they stood.
+7. Before and after shots at six fixed places (Chandni Chowk, the Jama Masjid steps, the CP Inner Circle, ITO, the India Gate lawns, the Old Delhi yard) are read: the old city hill is still a hill, the lawns are flat, nothing floats or sinks.
+8. Frame time and tile size are inside the signed budgets.
+
+### The ground
 
 {{HEIGHT_TABLE}}
 
-What the real data corrected: the Ridge is not highest in the middle. It rises toward both ends, and its south end by Dhaula Kuan is as high as the forest crest. Mehmaanpur on NH-48 sits on rock at over 250 m. The Aravalli rise along MG Road and at Lal Kot is the highest ground in the game. The airport lies on a plain 20 to 30 m below the ridges round it.
+What the real data shows: the Ridge is high along its whole length and highest at its north end. Its south end by Dhaula Kuan is as high as the forest crest. Mehmaanpur on NH-48 sits on rock at over 250 m. The Aravalli rise along MG Road is the highest ground in the game. The airport lies on a plain 20 to 30 m below the ridges round it.
 
-**Flyovers, underpasses and the Metro outside the pilot.** Ground from GLO-30. The height above or below ground is a design value, marked with a star.
+### Flyovers, underpasses and the Metro outside the pilot
+
+The ground value is from the one ground model. The height above or below it is a design value, marked with a star, until the elevation solve sets it.
 
 {{STRUCT_TABLE}}
 
 **What height does for play.**
 
-- **The old city hill.** From the Jama Masjid steps the ground falls 24 m to the river in 2 km. Streets running east drop toward the Red Fort. A scooter getaway from the mosque runs downhill and fast.
-- **The Upper Ridge Road.** It climbs about 12 m from Sardar Patel Marg to the crest in two bends, runs the spine of the forest, and drops to the statue. From the rock lay-by at the crest you see the dome and the CP towers through the trees. At night it has no street lights at all.
+- **The old city hill.** From the Jama Masjid steps the ground falls {{DROP_JAMA}} m to the river in 2 km. Streets running east drop toward the Red Fort. A scooter getaway from the mosque runs downhill and fast.
+- **The Upper Ridge Road.** It runs the spine of the Ridge between {{G_MALCHA}} and {{G_RIDGE_N}} m, about {{CREST_OVER_CP}} m above CP, and drops to the statue at its north end. From the rock lay-by at the crest you see the dome and the CP towers through the trees. At night it has no street lights at all.
 - **The Raisina climb.** Cars crest the slope at Vijay Chowk. In M61 the chase starts on the crest and the whole axis opens below.
 - **The station flyover.** 873 m long, 9.5 m over the station's tracks. It is the only quick road between Paharganj and the old city. A jump for the brave, a barricade point for the cop.
 - **The ITO stack.** Three decks and the tunnel mouth within 600 m. Over and under chases. The M03 pursuit.
@@ -283,18 +327,18 @@ What the real data corrected: the Ridge is not highest in the middle. It rises t
 - **Viaducts.** The Blue Line is 9 m up across the river. The Metro race runs under it.
 - **Foot bridges.** 24 in the pilot, 5.5 m clear. A way over a jammed road on foot, and a place to watch a chase from.
 
-**Rules for the build.** Road grades: up to 6% on main roads, 8% on ramps, 12% in lanes. Clear height: 5.5 m over a road, 6.5 m over rail, 5 m inside a tunnel. The auto must climb every ramp at 30 km/h or more. These are checks in the grey test.
+**Rules for the build.** The ground is the one ground model above. Road grades: up to 6% on main roads, 8% on ramps, 12% in lanes. Clear height: 5.5 m over a road, 6.5 m over rail, 5 m inside a tunnel. The auto must climb every ramp at 30 km/h or more. These are checks in the grey test.
 
 ## 9. Water
 
-- **The Yamuna.** It flows north to south. The channel is about 300 m wide. The floodplain is 1 to 1.5 km wide between two bunds. The Ring Road rides the west bund. Pushta Road rides the east bund. The floodplain is farms, nurseries, dirt tracks and the Bela basti.
+- **The Yamuna.** It flows north to south. The channel is about 300 m wide. The floodplain is 1 to 1.5 km wide between two bunds. The Ring Road rides the west bund. Pushta Road rides the east bund. The bunds are road embankments, built as structures on the one ground. The floodplain is farms, nurseries, dirt tracks and the Bela basti.
 - **The ghat.** Kashti Ghat by Kashmere Gate: boats, winter gulls, dawn fog. The cremation ghat beside it is quiet ground. Raj Ghat's bank is the landing of M52.
 - **Drains.** The ITO nallah runs from the Tilak Bridge underpass to the river (real, in the pilot bake). The Barapullah nallah runs under the elevated road. The Kushak nallah feeds it behind Lodhi Colony. The Najafgarh drain is outside the frame to the north-west and is not built. A drain is a route: a sunken dry-season track for bikes and people on foot.
 - **Canals and ponds.** The two long basins of Kartavya Path. The India Gate pond. The Purana Qila lake (in the pilot bake). The Hauz Khas tank. Hauz-i-Shamsi in Mehrauli. The dry moat of the Red Fort.
 - **Stepwells.** Agrasen ki Baoli (108 steps, 15 m deep, between office towers). Rajon ki Baoli in the Archaeological Park. The baoli at Nizamuddin (quiet ground).
 - **Where water collects.** Ten places flood in the monsoon state: the Minto Bridge underpass (the famous one), the Tilak Bridge underpass, the ITO crossing, the Pragati Maidan tunnel mouths, the Laxmi Nagar lanes, the Bela basti, the AIIMS subway, the Dhaula Kuan underpass, the Cyber City underpasses, and the Loha Pul, which closes to trains when the river crosses the danger mark.
 
-**The monsoon state.** One more schedule state on the block data, like election night. Flagged low spots fill. A flooded underpass is closed, so routes change: the flyover or the long way round. Autos stall in deep water. People wade. Boats move between the huts of the basti. The river covers the Khadar tracks and rises under the bridges. I recommend the flags go into the block sheet now and the full event is built after Act 1. See the open questions.
+**The monsoon state.** One more schedule state on the block data, like election night. Flagged low spots fill. A flooded underpass is closed, so routes change: the flyover or the long way round. Autos stall in deep water. People wade. Boats move between the huts of the basti. The river covers the Khadar tracks and rises under the bridges. Decision 11: the flags go into the block sheet now, flooded underpasses come with Act 2, and the basti flood with Act 4.
 
 **How water shapes the look.** Drains have a smell and a colour: no blue water inside the city. The river is grey-green with foam at the bridges in winter. Stepwells are dark and dry or hold a little green water. Canals at Kartavya Path are the only clean water in the map, which is true and tells the class story.
 
@@ -317,7 +361,7 @@ To design:
 
 ## 11. What fills the gaps
 
-Map: `map_overview_gaps.png`. Your question: what is in the blank areas, and how does the map end.
+Map: `map_overview_gaps.png`. What is in the areas between the districts, and how the map ends.
 
 **The rule.** Inside the map edge there is no empty ground. Every piece is one of eight things: a playable block, district ground with drive-through roads, backdrop city (buildings and lights you see and never reach), forest, army or embassy land, an airfield, a farm belt, or river land. Beyond the edge nothing is drawn, and nothing beyond it is ever in reach: the player meets a wall, a gate, a works barricade, the river or the forest first.
 
@@ -331,7 +375,7 @@ Map: `map_overview_gaps.png`. Your question: what is in the blank areas, and how
 
 **Backdrop city, in practice.** Low-detail building shells with lit windows at night, real silhouettes (water tanks, mobile towers, temple and mosque tops), traffic lights moving on roads you cannot reach, and sound: a wedding band, a train horn, a call to prayer. It is cheap, and it is what makes the edge feel like more city and not like the end of a level.
 
-**Missed chances I looked for, and what I recommend.**
+**Missed chances looked for, and what was decided (decision 15).**
 
 | Idea | Verdict |
 |---|---|
@@ -358,4 +402,5 @@ None of the three lives is missing a place. The gaps are honest backdrop.
 | Sarojini Nagar not built | One market block on the south arc | Approved cut list |
 | Metro rides later | Every gate is fast travel from Act 2. Three stations fully built | Solves the auto's long trips |
 | Malcha Mahal at 28.642 N on the Ridge near Paharganj | 28.6096 N, Bistdari Road, off Sardar Patel Marg | The pin was wrong by 3.6 km. Longitude still to be checked against map data |
+| Two ground models (the bake's in the pilot, another outside) | One ground model for the whole frame | Simple, the same everywhere, no seam |
 | Noida as DLC later | Not in the map design at all | Your decision |

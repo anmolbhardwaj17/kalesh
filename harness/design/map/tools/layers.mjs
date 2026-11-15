@@ -37,18 +37,17 @@ export async function prepareDem() {
   const f = frameDem; const fb = Buffer.alloc(f.w * f.h * 4);
   for (let i = 0; i < f.w * f.h; i++) {
     const v = f.v[i]; const c = ramp(Math.round(v / 2) * 2);
-    let sh = 0; if (i % f.w > 0 && i >= f.w) sh = Math.max(-30, Math.min(30, (v - f.v[i - 1]) * 7 + (v - f.v[i - f.w]) * 7));
+    let sh = 0; if (i % f.w > 0 && i >= f.w) sh = Math.max(-26, Math.min(26, (v - f.v[i - 1]) * 16 + (v - f.v[i - f.w]) * 16));
     fb[i * 4] = Math.max(0, Math.min(255, c[0] + sh)); fb[i * 4 + 1] = Math.max(0, Math.min(255, c[1] + sh)); fb[i * 4 + 2] = Math.max(0, Math.min(255, c[2] + sh)); fb[i * 4 + 3] = 255;
   }
-  frameB64 = (await sharp(fb, { raw: { width: f.w, height: f.h, channels: 4 } }).resize({ width: f.w * 3, kernel: 'cubic' }).png().toBuffer()).toString('base64');
+  frameB64 = (await sharp(fb, { raw: { width: f.w, height: f.h, channels: 4 } }).resize({ width: f.w * 2, kernel: 'cubic' }).png().toBuffer()).toString('base64');
 }
 let frameB64 = null;
-// Whole-frame relief from the Copernicus GLO-30 grid, with the bake's own ground model on top inside the pilot.
+// Whole-frame relief from the one ground model (base/frame_dem.json): the same surface inside and outside the pilot.
 export function drawReliefAll(c, opacity = 0.85) {
   const f = frameDem; const id = 'edgeclip' + c.defs.length;
   c.defs.push(`<clipPath id="${id}"><polygon points="${MAP_EDGE.map((p) => c.pt(p)).join(' ')}"/></clipPath>`);
   c.add(`<image x="${c.X(f.x0)}" y="${c.Y(f.y0)}" width="${(f.w * f.step * c.s).toFixed(1)}" height="${(f.h * f.step * c.s).toFixed(1)}" preserveAspectRatio="none" opacity="${opacity}" clip-path="url(#${id})" xlink:href="data:image/png;base64,${frameB64}"/>`);
-  drawRelief(c, opacity);
 }
 export function drawRelief(c, opacity = 0.85) {
   const d = base.dem; const x0 = d.x0, y0 = d.y0, x1 = d.x0 + d.dx * d.w, y1 = d.y0 + d.dy * d.h;
@@ -74,11 +73,13 @@ export function drawEdge(c, o = {}) {
   for (const [name, x, y, how] of CLOSURES) {
     if (!c.inView([x, y])) continue; const X = c.X(x), Y = c.Y(y);
     c.add(`<g><rect x="${X - 8}" y="${Y - 4}" width="16" height="8" fill="#fff" stroke="#b00020" stroke-width="1.2"/><path d="M${X - 8},${Y + 4} l4,-8 h4 l-4,8 Z M${X},${Y + 4} l4,-8 h4 l-4,8 Z" fill="#b00020"/></g>`);
-    if (o.labels) c.text([x, y], o.notes ? `${name}: ${how}` : name, { size: o.size || 10, dx: 11, dy: 3.5, fill: '#7a0016', weight: 600 });
+    c.reserve(X - 9, Y - 5, 18, 10);
+    if (o.labels) { const t = o.notes ? `${name}: ${how}` : name; if (o.auto) c.label([x, y], t, { size: o.size || 10, fill: '#7a0016', weight: 600, gap: 11, must: true }); else c.text([x, y], t, { size: o.size || 10, dx: 11, dy: 3.5, fill: '#7a0016', weight: 600 }); }
   }
 }
 export function gapLabels(c, o = {}) {
-  for (const [id, label, x, y] of GAPS) { if (!c.inView([x, y])) continue; const lines = wrap(o.ids ? `${id} ${label}` : label, o.chars || 26); lines.forEach((l, i) => c.text([x, y], l, { size: o.size || 10.5, dy: i * (o.size ? o.size + 2 : 12.5), anchor: 'middle', fill: '#5b574d', weight: 600, italic: false, ls: 0.2 })); }
+  for (const [id, label, x, y] of GAPS) { if (!c.inView([x, y])) continue; const lines = wrap(o.ids ? `${id} ${label}` : label, o.chars || 26); if (o.auto) { const w = Math.max(...lines.map((l) => l.length)) * 6.2, hh = lines.length * 13; const b = [c.X(x) - w / 2, c.Y(y) - 11, c.X(x) + w / 2, c.Y(y) - 11 + hh]; if (!c.free(b)) continue; c.boxes.push(b); }
+    lines.forEach((l, i) => c.text([x, y], l, { size: o.size || 10.5, dy: i * (o.size ? o.size + 2 : 12.5), anchor: 'middle', fill: '#5b574d', weight: 600, italic: false, ls: 0.2 })); }
 }
 export function drawWater(c) {
   c.line(RIVER.line, { stroke: WATER, strokeWidth: RIVER.widthKm * c.s, strokeLinejoin: 'round', strokeLinecap: 'butt', opacity: 0.95 });
@@ -109,11 +110,11 @@ export function blockLabels(c, o = {}) {
   for (const b of BLOCKS) {
     if (o.only && !o.only.includes(b.d)) continue;
     const r = b.r[0]; const wpx = r[2] * c.s; const x = c.X(r[0]) + 4; let y = c.Y(r[1] + r[3]) + 13;
-    c.textPx(x, y, b.id, { size: 11.5, weight: 700, fill: '#111', haloW: 3 });
+    c.textPx(x, y, b.id, { size: 11.5, weight: 700, fill: '#111', haloW: 3 }); c.reserve(x - 2, y - 11, 44, 13);
     if (o.names) {
       const chars = Math.max(9, Math.floor((Math.max(wpx, 90) - 6) / 5.6));
       const lines = wrap(b.name, chars).slice(0, 4);
-      lines.forEach((l) => { y += 12.5; c.textPx(x, y, l, { size: 10.5, fill: b.nk === 'insp' ? INSP : REAL, italic: b.nk === 'insp', weight: b.nk === 'insp' ? 600 : 500, haloW: 3 }); });
+      lines.forEach((l) => { y += 12.5; c.reserve(x - 2, y - 10.5, l.length * 5.9 + 6, 12.5); c.textPx(x, y, l, { size: 10.5, fill: b.nk === 'insp' ? INSP : REAL, italic: b.nk === 'insp', weight: b.nk === 'insp' ? 600 : 500, haloW: 3 }); });
     }
   }
 }
@@ -139,22 +140,29 @@ export function drawOutRoads(c, o = {}) {
   }
 }
 export function drawRail(c, o = {}) {
+  if (o.marksOnly) return railMarks(c, o);
   const all = [...base.rail.filter((r) => r.k === 'rail').map((r) => r.p), ...RAIL_OUT.map((r) => r.p)];
   const w = o.w || 1.5;
   for (const p of all) if (c.anyIn(p)) { c.line(p, { stroke: '#2f2f2f', strokeWidth: w }); c.line(p, { stroke: '#fbf8f1', strokeWidth: w * 0.45, strokeDasharray: '4 4' }); }
   if (!o.marks) return;
+  railMarks(c, o);
+}
+function railMarks(c, o) {
   for (const [name, x, y, enter] of RAIL_STATIONS) { if (!c.inView([x, y])) continue; const X = c.X(x), Y = c.Y(y); const r = enter ? 6 : 3.5;
     c.add(`<rect x="${X - r}" y="${Y - r}" width="${2 * r}" height="${2 * r}" fill="${enter ? '#2f2f2f' : '#fff'}" stroke="#2f2f2f" stroke-width="1.5"/>`);
-    if (o.labels && (enter || o.all)) c.text([x, y], name, { size: o.size || 10.5, dx: r + 4, dy: 4, weight: enter ? 700 : 500, fill: '#1d1d1b' }); }
+    c.reserve(X - r - 1, Y - r - 1, 2 * r + 2, 2 * r + 2);
+    if (o.labels && (enter || o.all)) { if (o.auto) c.label([x, y], name, { size: o.size || 10.5, weight: enter ? 700 : 500, fill: '#1d1d1b', must: !!enter }); else c.text([x, y], name, { size: o.size || 10.5, dx: r + 4, dy: 4, weight: enter ? 700 : 500, fill: '#1d1d1b' }); } }
   for (const [name, x, y] of PHATAKS) { if (!c.inView([x, y])) continue; const X = c.X(x), Y = c.Y(y);
     c.add(`<path d="M${X - 6},${Y - 6} L${X + 6},${Y + 6} M${X - 6},${Y + 6} L${X + 6},${Y - 6}" stroke="#b00020" stroke-width="3"/><circle cx="${X}" cy="${Y}" r="8.5" fill="none" stroke="#b00020" stroke-width="1.5"/>`);
-    if (o.labels) c.text([x, y], name, { size: o.size || 10.5, dx: 12, dy: 4, weight: 700, italic: true, fill: INSP }); }
+    c.reserve(X - 9, Y - 9, 18, 18);
+    if (o.labels) { if (o.auto) c.label([x, y], name, { size: o.size || 10.5, weight: 700, italic: true, fill: INSP, gap: 12, must: true }); else c.text([x, y], name, { size: o.size || 10.5, dx: 12, dy: 4, weight: 700, italic: true, fill: INSP }); } }
   for (const [name, x, y, how] of RAIL_EXITS) { if (!c.inView([x, y], 0.2)) continue; const X = c.X(x), Y = c.Y(y);
     c.add(`<circle cx="${X}" cy="${Y}" r="6" fill="#fbf8f1" stroke="#2f2f2f" stroke-width="2"/><circle cx="${X}" cy="${Y}" r="2" fill="#2f2f2f"/>`);
-    if (o.exits) c.text([x, y], o.notes ? `${name}: ${how}` : name, { size: o.size || 10, dx: 9, dy: -7, fill: '#333', weight: 600 }); }
+    c.reserve(X - 7, Y - 7, 14, 14);
+    if (o.exits) { const t = o.notes ? `${name}: ${how}` : name; if (o.auto) c.label([x, y], t, { size: o.size || 10, fill: '#333', weight: 600, must: true }); else c.text([x, y], t, { size: o.size || 10, dx: 9, dy: -7, fill: '#333', weight: 600 }); } }
 }
 export function drawMetro(c, o = {}) {
-  for (const l of METRO) {
+  if (!o.stationsOnly) for (const l of METRO) {
     for (const s of l.segs) {
       if (!c.anyIn(s.p, 0.5)) continue;
       if (s.s === 'e') { c.line(s.p, { stroke: '#fff', strokeWidth: (o.w || 3) + 2.4, strokeLinejoin: 'round' }); c.line(s.p, { stroke: l.color, strokeWidth: o.w || 3, strokeLinejoin: 'round' }); }
@@ -164,19 +172,23 @@ export function drawMetro(c, o = {}) {
   if (o.stations !== false) for (const l of METRO) for (const [name, x, y, node, rn] of l.st) {
     if (!c.inView([x, y])) continue;
     c.circle([x, y], node ? (o.r || 4.2) : 2.6, { fill: node ? '#fff' : '#ddd', stroke: l.color, strokeWidth: node ? 2.2 : 1.2 });
-    if (o.names && (node || o.all)) c.text([x, y], name, { size: o.size || 10.5, dx: 7, dy: 3.5, fill: rn ? INSP : REAL, italic: !!rn, weight: 600 });
+    c.reserve(c.X(x) - 6, c.Y(y) - 6, 12, 12);
+    if (o.names && (node || o.all)) { const st = { size: o.size || 10.5, fill: rn ? INSP : REAL, italic: !!rn, weight: 600 }; if (o.auto) c.label([x, y], name, { ...st, must: !!node }); else c.text([x, y], name, { ...st, dx: 7, dy: 3.5 }); }
   }
 }
 export function drawLandmarks(c, o = {}) {
   for (const [name, x, y, t, compass] of LANDMARKS) {
     if (!c.inView([x, y])) continue;
     if (o.heroOnly && !(t === 'hero' || compass)) continue;
+    if (o.auto && / station$/.test(name)) continue; // the rail layer marks and names the stations
     const X = c.X(x), Y = c.Y(y);
     if (t === 'hero') c.add(`<path d="M${X},${Y - 7} L${X + 2},${Y - 2} L${X + 7},${Y - 2} L${X + 3},${Y + 1.5} L${X + 4.5},${Y + 7} L${X},${Y + 3.6} L${X - 4.5},${Y + 7} L${X - 3},${Y + 1.5} L${X - 7},${Y - 2} L${X - 2},${Y - 2} Z" fill="#c1121f" stroke="#fff" stroke-width="1"/>`);
     else if (t === 'dark') c.add(`<rect x="${X - 4.5}" y="${Y - 4.5}" width="9" height="9" transform="rotate(45 ${X} ${Y})" fill="#2b2d42" stroke="#fff" stroke-width="1"/>`);
     else if (t === 'sky') c.add(`<path d="M${X - 6},${Y + 4} L${X},${Y - 6} L${X + 6},${Y + 4} Z" fill="none" stroke="#777" stroke-width="1.6"/>`);
     else c.circle([x, y], 3.6, { fill: '#c1121f', stroke: '#fff', strokeWidth: 1 });
-    if (o.names !== false) { const off = (o.offsets || {})[name] || [8, 4, 'start']; c.text([x, y], name, { size: o.size || 11, dx: off[0], dy: off[1], anchor: off[2] || 'start', weight: t === 'hero' ? 700 : 500, fill: t === 'sky' ? '#666' : REAL }); }
+    c.reserve(X - 7, Y - 7, 14, 14);
+    if (o.names !== false && o.auto) c.label([x, y], name, { size: o.size || 11, weight: t === 'hero' ? 700 : 500, fill: t === 'sky' ? '#666' : REAL, must: t === 'hero' || t === 'dark' });
+    else if (o.names !== false) { const off = (o.offsets || {})[name] || [8, 4, 'start']; c.text([x, y], name, { size: o.size || 11, dx: off[0], dy: off[1], anchor: off[2] || 'start', weight: t === 'hero' ? 700 : 500, fill: t === 'sky' ? '#666' : REAL }); }
   }
 }
 export function drawSightlines(c) {
@@ -189,10 +201,11 @@ export function drawSightlines(c) {
 export function drawHeights(c, o = {}) {
   for (const [name, x, y, h0, src] of HEIGHTS) {
     if (!c.inView([x, y])) continue;
-    const h = src === 'glo' ? Math.round(groundAt([x, y])) : h0;
+    const h = src === 'est' ? h0 : Math.round(groundAt([x, y]));
     const X = c.X(x), Y = c.Y(y);
     c.add(`<path d="M${X - 5},${Y + 4} L${X},${Y - 5} L${X + 5},${Y + 4} Z" fill="${rampCss(h)}" stroke="#333" stroke-width="1"/>`);
-    c.text([x, y], `${h} m${src === 'est' ? '*' : src === 'glo' ? '\u00b0' : ''}${o.names === false ? '' : ' ' + name}`, { size: o.size || 10.5, dx: 8, dy: 4, fill: '#3b2f2f', weight: 600 });
+    const t = `${h} m${src === 'est' ? '*' : ''}${o.names === false ? '' : ' ' + name}`; c.reserve(X - 6, Y - 6, 12, 11);
+    if (o.auto) c.label([x, y], t, { size: o.size || 10.5, fill: '#3b2f2f', weight: 600 }); else c.text([x, y], t, { size: o.size || 10.5, dx: 8, dy: 4, fill: '#3b2f2f', weight: 600 });
   }
 }
 export function drawStructures(c, o = {}) {
@@ -201,14 +214,16 @@ export function drawStructures(c, o = {}) {
     const X = c.X(s.at[0]), Y = c.Y(s.at[1]);
     if (s.k === 'deck') c.add(`<rect x="${X - 6}" y="${Y - 3}" width="12" height="6" fill="#222" stroke="#fff" stroke-width="0.8"/>`);
     else c.add(`<path d="M${X - 6},${Y + 4} a6,6 0 0 1 12,0 Z" fill="${s.k === 'tunnel' ? '#222' : '#777'}" stroke="#fff" stroke-width="0.8"/>`);
-    if (o.labels) c.text(s.at, `${s.k === 'deck' ? '+' + s.up.toFixed(1) : '-' + s.down.toFixed(1)} m`, { size: 9.5, dx: 8, dy: 3, fill: '#111', weight: 600 });
+    c.reserve(X - 7, Y - 5, 14, 10);
+    if (o.labels) { const t = `${s.k === 'deck' ? '+' + s.up.toFixed(1) : '-' + s.down.toFixed(1)} m`; if (o.auto) c.label(s.at, t, { size: 9.5, fill: '#111', weight: 600 }); else c.text(s.at, t, { size: 9.5, dx: 8, dy: 3, fill: '#111', weight: 600 }); }
   }
   for (const [name, x, y, k, note] of STRUCTS_OUT) {
     if (!c.inView([x, y])) continue;
     const X = c.X(x), Y = c.Y(y);
     if (k === 'tun') c.add(`<path d="M${X - 6},${Y + 4} a6,6 0 0 1 12,0 Z" fill="#222" stroke="#fff" stroke-width="0.8"/>`);
     else c.add(`<rect x="${X - 6}" y="${Y - 3}" width="12" height="6" fill="${k === 'bridge' ? '#555' : '#222'}" stroke="#fff" stroke-width="0.8"/>`);
-    if (o.labels) c.text([x, y], o.notes ? `${name}: ${note}` : name, { size: 9.5, dx: 8, dy: 3, fill: '#111', weight: 600 });
+    c.reserve(X - 7, Y - 5, 14, 10);
+    if (o.labels) { const t = o.notes ? `${name}: ${note}` : name; if (o.auto) c.label([x, y], t, { size: 9.5, fill: '#111', weight: 600, must: true }); else c.text([x, y], t, { size: 9.5, dx: 8, dy: 3, fill: '#111', weight: 600 }); }
   }
   if (o.fob) for (const f of base.footBridges) if (c.inView(f.at)) c.add(`<path d="M${c.X(f.at[0]) - 4},${c.Y(f.at[1])} h8 M${c.X(f.at[0])},${c.Y(f.at[1]) - 4} v8" stroke="#00695c" stroke-width="2"/>`);
 }
@@ -219,11 +234,12 @@ export function drawHydro(c, o = {}) {
     const X = c.X(x), Y = c.Y(y);
     if (k === 'flood' || k === 'danger') c.add(`<path d="M${X},${Y - 7} C${X + 6},${Y} ${X + 5},${Y + 6} ${X},${Y + 6} C${X - 5},${Y + 6} ${X - 6},${Y} ${X},${Y - 7} Z" fill="${HY[k]}" stroke="#fff" stroke-width="1"/>`);
     else c.add(`<path d="M${X - 6},${Y} q3,-4 6,0 t6,0" fill="none" stroke="${HY[k]}" stroke-width="2.2"/>`);
-    if (o.labels !== false) c.text([x, y], o.notes ? `${name}: ${note}` : name, { size: o.size || 9.5, dx: 9, dy: 3.5, fill: HY[k], weight: 600 });
+    c.reserve(X - 7, Y - 8, 14, 15);
+    if (o.labels !== false) { const t = o.notes ? `${name}: ${note}` : name; if (o.auto) c.label([x, y], t, { size: o.size || 9.5, fill: HY[k], weight: 600, must: k === 'flood' }); else c.text([x, y], t, { size: o.size || 9.5, dx: 9, dy: 3.5, fill: HY[k], weight: 600 }); }
   }
 }
 export function drawBeats(c, o = {}) {
-  for (const [road, x, y, what] of BEATS) { if (!c.inView([x, y])) continue; c.circle([x, y], 3, { fill: '#fff', stroke: '#b03a2e', strokeWidth: 1.6 }); if (o.labels) c.text([x, y], what, { size: 9.5, dx: 6, dy: 3, fill: '#5a2a22' }); }
+  for (const [road, x, y, what] of BEATS) { if (!c.inView([x, y])) continue; c.circle([x, y], 3, { fill: '#fff', stroke: '#b03a2e', strokeWidth: 1.6 }); if (o.labels && o.auto) c.label([x, y], what, { size: 9.5, fill: '#5a2a22', gap: 6 }); else if (o.labels) c.text([x, y], what, { size: 9.5, dx: 6, dy: 3, fill: '#5a2a22' }); }
 }
 export function roadNames(c, list, o = {}) {
   // list: [name, x, y, rotation, anchor]

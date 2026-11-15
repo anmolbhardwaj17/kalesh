@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url';
 export const here = path.dirname(fileURLToPath(import.meta.url));
 export const mapDir = path.resolve(here, '..');
 export const root = path.resolve(here, '../../../..');
-export const reportDir = path.join(root, 'harness/reports/mapdesign');
+// Source data (gitignored) lives in the main checkout. In a git worktree under .worktrees/ it is two levels up.
+export const dataRoot = fs.existsSync(path.join(root, 'data/pilot_centre')) ? root : path.resolve(root, '../..');
+export const reportDir = path.join(dataRoot, 'harness/reports/mapdesign');
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const FONT = 'Helvetica Neue, Helvetica, Arial, sans-serif';
@@ -20,7 +22,7 @@ export class Canvas {
     this.pad = { l: 0, t: 0, r: 0, b: 0, ...pad };
     this.mw = (view[2] - view[0]) * pxPerKm; this.mh = (view[3] - view[1]) * pxPerKm;
     this.W = Math.round(this.mw + this.pad.l + this.pad.r); this.H = Math.round(this.mh + this.pad.t + this.pad.b);
-    this.out = []; this.defs = [];
+    this.out = []; this.defs = []; this.boxes = [];
   }
   X(x) { return +(this.pad.l + (x - this.v[0]) * this.s).toFixed(1); }
   Y(y) { return +(this.pad.t + (this.v[3] - y) * this.s).toFixed(1); }
@@ -39,6 +41,23 @@ export class Canvas {
     const a = `x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${FONT}" font-size="${size}" text-anchor="${o.anchor || 'start'}" font-weight="${o.weight || 400}"${o.italic ? ' font-style="italic"' : ''}${o.rot ? ` transform="rotate(${o.rot} ${x.toFixed(1)} ${y.toFixed(1)})"` : ''}${o.ls ? ` letter-spacing="${o.ls}"` : ''}`;
     if (o.halo !== false) this.add(`<text ${a} fill="none" stroke="${o.haloColor || '#fbf8f1'}" stroke-width="${o.haloW || 3.2}" stroke-linejoin="round" opacity="0.92">${esc(s)}</text>`);
     this.add(`<text ${a} fill="${o.fill || REAL}"${o.opacity ? ` opacity="${o.opacity}"` : ''}>${esc(s)}</text>`);
+  }
+  // Registers a box that later labels must not cover (px).
+  reserve(x, y, w, h) { (this.boxes ||= []).push([x, y, x + w, y + h]); }
+  free(b) { return !(this.boxes || []).some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]); }
+  // Places a label near a km point where it covers no earlier label. o.must: draw even if crowded. Returns true if drawn.
+  label(p, s, o = {}) {
+    const size = o.size || 11; const w = s.length * size * (o.weight >= 600 ? 0.6 : 0.56) + 4, h = size * 1.2; const m = o.gap || 8;
+    const X = this.X(p[0]), Y = this.Y(p[1]);
+    const cands = [[m, 4, 'start'], [-m, 4, 'end'], [0, -m - 1, 'middle'], [0, m + size, 'middle'], [m, -m + 2, 'start'], [m, m + size - 2, 'start'], [-m, -m + 2, 'end'], [-m, m + size - 2, 'end'], [m + 14, 4, 'start'], [-m - 14, 4, 'end'], [0, -m - size - 2, 'middle'], [0, m + 2 * size, 'middle']];
+    for (const [dx, dy, an] of cands) {
+      const x0 = an === 'start' ? X + dx : an === 'end' ? X + dx - w : X + dx - w / 2; const b = [x0, Y + dy - size, x0 + w, Y + dy - size + h];
+      if (b[0] < this.pad.l + 2 || b[2] > this.pad.l + this.mw - 2 || b[1] < this.pad.t + 2 || b[3] > this.pad.t + this.mh - 2) continue;
+      if (!this.free(b)) continue;
+      this.boxes.push(b); this.textPx(X + dx, Y + dy, s, { ...o, anchor: an }); return true;
+    }
+    if (o.must) { this.textPx(X + m, Y + 4, s, { ...o, anchor: 'start' }); (this.boxes ||= []).push([X + m, Y + 4 - size, X + m + w, Y + 4 - size + h]); return true; }
+    return false;
   }
   // multi-line text block in px
   para(x, y, lines, o = {}) { const lh = o.lh || (o.size || 12) * 1.35; lines.forEach((l, i) => this.textPx(x, y + i * lh, l, { ...o, halo: o.halo ?? false })); return y + lines.length * lh; }

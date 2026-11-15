@@ -2124,7 +2124,7 @@
    "blocks": [
     "IT-01"
    ],
-   "note": "Proposal: Malti Rana lives in Babu Colony, government quarters ten minutes on foot from the station.",
+   "note": "Malti Rana lives in Babu Colony, government quarters ten minutes on foot from the station (decision 10).",
    "legs": [
     {
      "a": "thana",
@@ -2549,7 +2549,7 @@
     "PD-02",
     "PD-03"
    ],
-   "note": "Proposal: at dawn the walking street is open to vehicles. Bittu drives the empty Chandni Chowk once, from the Red Fort to the mosque at its end: 1.35 km, under 3 minutes. The street he could never drive.",
+   "note": "At dawn the walking street is open to vehicles. Bittu drives the empty Chandni Chowk once, from the Red Fort to the mosque at its end: 1.35 km, under 3 minutes. The street he could never drive.",
    "legs": []
   }
  ],
