@@ -73,6 +73,22 @@ Every "waiting" place needs its own approach street (a station road, a tomb fore
 9. **Laxmi Nagar.** The sketch pinned three points on the floodplain so close to Laxmi Nagar that the block could not stay rigid, and Vikas Marg turned 30 degrees inside it. Solved by dropping those three junction pins and giving Laxmi Nagar a 120 m pad. Vikas Marg now runs true through the market blocks.
 10. **The Ridge.** The real cross link (Shankar Road) meets the Ridge road 1.4 km north of where the design wants it. The Ridge road itself is the real road, re-drawn. The cross link is invented (Mandir Marg link), and so is the lane to Malcha Mahal (Bistdari Road: the forest track is not in the map data).
 
+## Owner review, 2026-11-16
+
+The owner accepted all seven decisions of step 1 with their defaults. They are recorded here. **None is executed yet.** They are carried out after the edge pass (`EDGE_PLAN.md`), because the edge pass may change some of them.
+
+| # | Decision | Accepted | When it is carried out |
+|---|---|---|---|
+| 1 | One warp for roads and ground | Yes. The ground outside the pilot is made again through `roads/warp.json` | With the heights task |
+| 2 | Cyber City blocks | The six Gurugram blocks move beside NH-48, on the real layout | Run 2d. The block sheet changes then |
+| 3 | Udaan City | Kept as designed, 1 km west of NH-48, as an inset | Run 2d |
+| 4 | The ISBT bridge to Shastri Park | Shown, and closed | After the edge pass (it is one of the closed arms there) |
+| 5 | The Red Line viaduct at Kashmere Gate | In, as skyline | Run 2b |
+| 6 | The east bank elevated expressway | Later, as skyline | After the first release, with the other skyline pieces. To be added to `DEFERRED.md` by the orchestrator |
+| 7 | The closure list changes | Accepted | Superseded in part by the edge pass: `EDGE_PLAN.md` section 3 is the new list once the owner approves it |
+
+**New before step 2: the edge pass.** The owner asked how many roads and bridges leave the map and whether the map can have a rounded edge on natural borders with only a handful of believable exits. The plan is `roads/EDGE_PLAN.md` with `edge_today.png` and `edge_plan.png`. It is a plan only. Nothing in `main_network.json`, `warp.json`, the block sheet or the design files was changed by it.
+
 ## Open issues
 
 **For the owner to decide.**

@@ -283,3 +283,53 @@ The road map passes when all of these hold. Each is a number a script prints.
 | Labels | Every road has a source. Every invented road has a reason | `main_network.json` |
 
 Limits a place must meet to count as reached: a block, 150 m from its rectangle (300 m for a set). A hero landmark, 350 m. Other landmarks, 450 m. A Metro gate or a station you can enter, 250 m. A skyline landmark must not be in reach.
+
+---
+
+# Proposed rules (edge round, 2026-11-16)
+
+Sections 16 to 18 were written with `EDGE_PLAN.md`. **They are proposed.** The checks exist and run today, and the network fails them in the places `EDGE_PLAN.md` lists. They become binding, and the word "proposed" goes, when the owner approves the round and it is executed. Until then sections 1 to 15 describe the network as it is.
+
+## 16. Interchanges (proposed)
+
+An interchange is any place where ramps meet a raised or sunk road: a cloverleaf, a flyover with slip roads, a bridge head.
+
+| Rule | In words | Test |
+|---|---|---|
+| I1 Whole, at true scale | Every interchange has its own footprint in the warp: the hull of its ramps and flyovers in the map data plus 60 m, moved by one shift (its block's shift if it touches a block, else the warp's own value at its centre). No part of an interchange is in blended ground | 100% of its ramp and flyover length in one kind of true-scale ground |
+| I2 Every slip road joins at both ends | No ramp ends loose | 0 loose ramp ends |
+| I3 No squashed loop | Inside a footprint the map data is used as it is: nothing is smoothed or re-drawn. A ramp outside one is never tighter than 16 m and is never a loop | 0 re-drawn loops. 0 re-drawn ramps under 16 m |
+| I4 No crossing at one level where there is a flyover | Two roads that cross without a junction are on different levels. The two sides of a divided road are re-drawn as one pair and never cross each other | 0 crossings of two roads at one level with no junction |
+| I5 The drawing shows the levels | A raised road has a black edge and breaks the road under it. A sunk road is dashed. Ramps have their own colour with a dark edge. Each structure carries its height. A main line is coloured by its game kind (section 4), not by the map data's tag. Every district sheet has an inset of each of its interchanges at 600 px per km or more | Read on the sheet |
+
+- **If it does not fit.** A footprint that the warp cannot hold (a fold, or ground beside it under 0.15) is reported with the metres missing. Then either the block moves outward on its bearing, or the interchange is cut to a plain junction. A real flyover is never drawn smaller than it is.
+- **The pilot.** Its interchanges are baked at true scale. The check reads the baked graph for I2 and I4.
+- **Check.** `tools/roads_check_interchanges.mjs` finds the interchanges, tests I1 to I4, writes `roads/interchange_check.json` and draws every failure with the real layout beside it. It runs after every network build and fails the build.
+
+## 17. The edge (proposed)
+
+1. **The edge follows something real.** Each stretch names the feature that forms it. The player meets that feature before the edge.
+2. **Rounded is for natural edges only**: river banks, forest, scrub. The line follows the real bank or tree line, eased.
+3. **A man-made edge keeps its real geometry**: straight runs, real corners, gates. This covers an airport fence, cantonment and colony walls, rail yards, rail and road embankments, bunds, drains, toll plazas and works at an interchange. It is simplified to 12 m at most and never smoothed.
+4. **Where the real feature runs on out of sight**, the edge leaves it along another real straight line (a taxiway, a track, a road).
+5. **How far out.** 150 to 400 m beyond the last road a player can use, on the far side of the feature. An enclosure (the airport) is the exception: its edge is its real boundary.
+6. **No main road runs into a barricade.** A main road turns back before the edge (its own main line bends into another kept road), or it leaves through an exit.
+7. **An exit** is a manned state border: traffic flows through, the player is turned back by a rule that fits his life, and a U-turn gap stands 60 to 100 m before it.
+8. **A closure** may stand only on a side arm at a junction (a ramp, a bridge mouth, a side road), 15 to 40 m up the arm. Works are used on six arms at most, and no two within sight of each other.
+9. **Checks.** Every block is inside the edge. No usable road is within 150 m of it. No point of a man-made stretch is more than 15 m from its real line. Every road that reaches the edge is an exit. Data: `roads/edge_proposed.json`, `roads/edge_airport.json`. Tool: `tools/roads_edge.mjs`.
+
+## 18. Metro and rail lines (proposed)
+
+| Rule | In words | Test |
+|---|---|---|
+| M1 Unbroken | Each Metro and rail line is one chain inside the map, the pilot included. It does not end, break or jump | One chain per line. No step over 60 m that is not track in the map data |
+| M2 It ends only at a real end | A line ends at its real terminus station or runs out through the edge. A gates-only line (the Pink Line) ends at its gates and has no track | Each end is one or the other |
+| M3 Real levels | Underground, at grade or elevated on every stretch as the real line is, from the tunnel and bridge tags of the map data. A portal wherever the level changes. Heights are design values until the elevation solve | Level per stretch equals the map data |
+| M4 Nothing above ground beyond the edge | Between its first and last point in the map a line may pass beyond the edge only underground | 0 km above ground beyond the edge |
+| M5 Stations on the line | Every station of the design sits on its line, at the station of the map data where there is one, under its game name | Each within 60 m of its line |
+| M6 Its colour | Each line is drawn in its real colour, end to end, on every map. Elevated: solid with a dark edge. At grade: solid with a white centre. Underground: dashed | Read on the map |
+| M7 The edge is a real exit | A viaduct leaves over roofs into haze. A tunnel carries on. A railway leaves in a cutting, behind a wall or over a bridge | Each line end names the edge stretch it crosses |
+
+- A line is taken from the map data for the whole frame, the pilot included, and carried through the warp. In blended ground it is re-drawn by section 12.
+- Check and data: `tools/roads_metro.mjs`, `roads/metro_plan.json`.
+

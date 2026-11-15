@@ -10,7 +10,9 @@ import { MAP_EDGE, DISTRICTS, LANDMARKS, CLOSURES, RIVER, FLOODPLAIN } from './d
 import { BLOCKS } from './design_play.mjs';
 import { scaleBar, northArrow } from './layers.mjs';
 
-const ver = process.argv[2] || '1'; const only = process.argv[3];
+const ver = process.argv[2] || '1'; const only = process.argv[3] && !process.argv[3].startsWith('--') ? process.argv[3] : null;
+// --metro-plan: draw the proposed Metro layer (roads/metro_plan.json) in place of the old one, on the overview only, as a separate picture
+const metroPlan = process.argv.includes('--metro-plan') ? JSON.parse(fs.readFileSync(path.join(roadsDir, 'metro_plan.json'), 'utf8')) : null;
 const net = JSON.parse(fs.readFileSync(path.join(roadsDir, 'main_network.json'), 'utf8'));
 const lay = JSON.parse(fs.readFileSync(path.join(roadsDir, 'frame_layers.json'), 'utf8'));
 const base = JSON.parse(fs.readFileSync(path.join(mapDir, 'base/pilot_base.json'), 'utf8'));
@@ -59,8 +61,17 @@ function draw(view, pxKm, title, sub, o = {}) {
       c.line(r.pts, { stroke: r.status === 'closed' ? '#bdbdbd' : COL[r.cls], strokeWidth: w, strokeLinecap: lvl > 0 ? 'butt' : 'round', strokeLinejoin: 'round', opacity: lvl < 0 ? 0.55 : 1 }); }
   }
   // Metro
+  if (metroPlan) { const W = 3.4 * k;
+    for (const L of metroPlan.lines) for (const st of L.stretches) { const op = L.skyline ? 0.55 : 1;
+      if (st.level === 'underground') c.line(st.pts, { stroke: L.color, strokeWidth: W, strokeDasharray: `${W * 1.6} ${W}`, opacity: op });
+      else if (st.level === 'elevated') { c.line(st.pts, { stroke: '#1d1d1b', strokeWidth: W + 2 * k, strokeLinejoin: 'round', opacity: op }); c.line(st.pts, { stroke: L.color, strokeWidth: W, strokeLinejoin: 'round', opacity: op }); }
+      else { c.line(st.pts, { stroke: L.color, strokeWidth: W, opacity: op }); c.line(st.pts, { stroke: '#fff', strokeWidth: W * 0.3 }); } }
+    for (const L of metroPlan.lines) for (const p of L.portals) c.add(`<path d="M${c.X(p.at[0])},${c.Y(p.at[1]) - 5 * k} l${4.5 * k},${8 * k} h${-9 * k} Z" fill="#fff" stroke="#222" stroke-width="${1.1 * k}"/>`);
+    const seen = []; for (const L of metroPlan.lines) for (const st of L.stations) { if (!c.inView(st.at)) continue; c.circle(st.at, (st.built ? 5 : 3.6) * k, { fill: st.gate ? '#fff' : '#ddd', stroke: st.built ? '#c0392b' : '#222', strokeWidth: (st.built ? 2.2 : 1.3) * k }); if (!seen.some((q) => q.name === st.name)) { lab(st.at, st.name, { size: 9.5, weight: 600, fill: st.invented ? INSP : '#1d3557', italic: st.invented, gap: 6 }); seen.push(st); } }
+  } else {
   for (const m of net.metro) if (c.anyIn(m.pts)) c.line(m.pts, { stroke: m.color, strokeWidth: 2.2 * k, opacity: m.level === 'underground' ? 0.55 : 0.95, ...(m.level === 'underground' ? { strokeDasharray: `${3 * k} ${4 * k}` } : {}) });
   for (const r of base.rail) if (r.k === 'metro' && c.anyIn(r.p)) c.line(r.p, { stroke: '#1e73be', strokeWidth: 2.2 * k, opacity: 0.9 });
+  }
   // frame, pilot, core circle
   const circle = []; for (let i = 0; i <= 120; i++) circle.push([CORE_R * Math.cos((i / 120) * 2 * Math.PI), CORE_R * Math.sin((i / 120) * 2 * Math.PI)]);
   c.line(circle, { stroke: '#6b5ca5', strokeWidth: 1.3, strokeDasharray: '3 6', opacity: 0.8 });
@@ -110,8 +121,9 @@ const VIEWS = [
   ['closeup_ridge', [-4.9, -1.5, -1.7, 3.9], 520, 'Close-up: the Ridge (Upper Ridge Road, the Crescent, the statue)', 'The forest road from Sardar Patel Marg to the Hanuman statue, the invented cross link, Malcha Mahal on its lane.', { loose: true, closureNames: true, places: true }],
   ['closeup_laxmi_nagar', [2.2, -0.2, 4.9, 3.2], 620, 'Close-up: the Vikas Marg bridge, Pushta Road and Laxmi Nagar', 'The east floodplain is squeezed so Laxmi Nagar sits at the bridgehead. Pushta Road runs on the bund.', { loose: true, closureNames: true, places: true }],
 ];
-for (const [name, view, px, title, sub, o] of VIEWS) {
-  if (only && !name.includes(only)) continue;
+for (const [name0, view, px, title0, sub, o] of VIEWS) {
+  if (only && !name0.includes(only)) continue; if (metroPlan && name0 !== 'main_overview') continue;
+  const name = metroPlan ? 'main_overview_metro' : name0; const title = metroPlan ? 'Kalesh road map with the proposed Metro layer: every line unbroken, in its colour, at its real level' : title0;
   const c = draw(view, px, title, sub, o);
   await save(c, 'roads_' + name, `roads_${name}_v${ver}`, { dir: roadsDir, noSvg: true, width: Math.min(4200, c.W) });
   console.log('wrote roads_' + name + '.png', c.W + 'x' + c.H);
