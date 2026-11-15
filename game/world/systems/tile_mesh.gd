@@ -9,7 +9,7 @@ const COLORS := {
 	"ground": Color(0.62, 0.58, 0.46), "plot": Color(0.56, 0.52, 0.42), "road": Color(0.22, 0.22, 0.24), "gore": Color(0.5, 0.5, 0.48),
 	"marking": Color(0.92, 0.92, 0.86), "joint": Color(0.3, 0.3, 0.32), "median": Color(0.45, 0.5, 0.38), "footpath": Color(0.66, 0.64, 0.6),
 	"kerb": Color(0.55, 0.54, 0.52), "wall": Color(0.72, 0.66, 0.56), "pier": Color(0.6, 0.6, 0.58), "underside": Color(0.4, 0.4, 0.4),
-	"building": Color(0.78, 0.7, 0.58), "lawn": Color(0.42, 0.55, 0.32), "bed": Color(0.45, 0.42, 0.36), "water": Color(0.27, 0.43, 0.5),
+	"building": Color(0.78, 0.7, 0.58), "lawn": Color(0.42, 0.55, 0.32), "bed": Color(0.45, 0.42, 0.36), "water": Color(0.25, 0.32, 0.28),
 	"parking": Color(0.3, 0.3, 0.32), "planter": Color(0.4, 0.5, 0.34),
 	# landmark ground and stand-in massing (P2-006): a forecourt, a flat pad, the footing of a wall, a moat bed, and
 	# the massing in buff and in red sandstone until the parts kit (P2-007) builds the real shapes

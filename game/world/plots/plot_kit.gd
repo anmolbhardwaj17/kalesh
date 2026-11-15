@@ -330,7 +330,7 @@ static func prop(s: Geo.Sink, q: Dictionary, k: String, v: float) -> void:
 			s.box("paint", Color("#1c1c1e"), Vector3(0, 2.2, -0.03), Vector3(0.86, 0.14, 0.01))
 		"barricade":
 			_barricade(s, v)
-		"bench", "cart_icecream", "cart_tea", "balloon_seller", "sign_green":
+		"bench", "cart_icecream", "cart_tea", "balloon_seller", "sign_green", "lamp_lantern":
 			Dress.prop(s, k, v)
 		"work_sign":
 			for a in [0.0, 2.1, 4.2]:

@@ -2,7 +2,7 @@
 // (harness/data/plot_edges.json `dress` per area, `vendors` pins): benches along the walks that meet a lawn, a stone
 // coping along the water's edge (the Kartavya Path canals), and vendor carts near a pin (ice cream, tea on a bicycle,
 // balloons). Runs after the road edges, before the finish, and takes its ground like every other item. Pure.
-import { CL_GREEN, CL_OPEN, CL_WALK, cellOf } from './raster.ts';
+import { CL_GREEN, CL_OPEN, CL_WALK, CL_WATER, cellOf } from './raster.ts';
 import { Path } from './edges.ts';
 import type { XZ } from './model.ts';
 import { MIN_WALL_M, hashStr, pick, rng, ruleOf } from './model.ts';
@@ -10,12 +10,14 @@ import { polyLength } from './check.ts';
 import type { Ctx } from './ctx.ts';
 
 /** Bench footprint: half depth along its front, half length across (m). */
-export const BENCH_HALF: [number, number] = [0.4, 1.0];
+export const BENCH_HALF: [number, number] = [0.4, 1.25];
+/** Lamp post base (m). */
+export const LAMP_HALF: [number, number] = [0.3, 0.3];
 /** Vendor cart footprint (m). */
 export const CART_HALF: [number, number] = [0.8, 0.9];
 
 export function placeDress(c: Ctx): void {
-  const { inp, g, cls, plan, occAt, stat, prop, take, nearFoot } = c;
+  const { inp, g, cls, plan, stat, prop, nearFoot } = c;
   // ------------------------------------------------------------------ benches on the walks along a lawn
   for (const run of inp.greenRuns) {
     if (run.kind !== 'walk') continue;
@@ -42,29 +44,61 @@ export function placeDress(c: Ctx): void {
       }
     }
   }
-  // ------------------------------------------------------------------ stone coping along the water's edge
-  const water = [...inp.greenRuns, ...inp.runs].filter((run) => run.kind === 'water');
-  for (const run of water) {
+  // ------------------------------------------------------------------ lamp posts along the walks (before the benches
+  // take the walk edge): on the walk 0.7 m from the lawn, about every `lamp_every_m`
+  for (const run of inp.greenRuns) {
+    if (run.kind !== 'walk') continue;
     const path = new Path(run.pts);
+    if (path.length < 20) continue;
+    let next = 3;
+    for (let s = 2; s <= path.length - 2; s += 1) {
+      if (s < next) continue;
+      const p = path.at(s);
+      const dress = ruleOf(inp.rules, inp.areaAt(p.x, p.z)).dress;
+      if (!dress?.lamp_every_m) {
+        next = s + 10;
+        continue;
+      }
+      if (prop('lamp_lantern', p.x - p.nx * 0.7, p.z - p.nz * 0.7, p.nx, p.nz, LAMP_HALF[0], LAMP_HALF[1], 0.5, 'dress', { walk: true, lane: true })) next = s + dress.lamp_every_m;
+      else next = s + 2;
+    }
+  }
+  // ------------------------------------------------------------------ stone coping along the water's edge
+  // along each OSM water outline in an area that asks for it, 0.3 m out on the bank (lawn, open ground or a walk)
+  for (const w of inp.osm.water ?? []) {
+    const ring = w.ring.slice();
+    if (ring.length < 4) continue;
+    const first = ring[0] as XZ;
+    const last = ring[ring.length - 1] as XZ;
+    if (first[0] !== last[0] || first[1] !== last[1]) ring.push([first[0], first[1]]);
+    const path = new Path(ring);
     if (path.length < MIN_WALL_M) continue;
+    // which side of the outline is the bank: the side whose probes are not water, more often
+    let left = 0;
+    for (let s = 0; s < path.length; s += 2) {
+      const p = path.at(s);
+      const k = cellOf(g, p.x + p.nx * 1.5, p.z + p.nz * 1.5);
+      if (k >= 0 && (cls[k] as number) !== CL_WATER) left++;
+      else left--;
+    }
+    const side = left >= 0 ? 1 : -1;
     let cur: XZ[] = [];
     const flush = (): void => {
       if (cur.length >= 2 && polyLength(cur) >= MIN_WALL_M) {
         plan.walls.push({ k: 'canal_edge', pts: cur, by: 'dress', v: 0.5 });
-        take(cur);
         stat('edge_canal_m', (cur.length - 1) * 0.5);
       }
       cur = [];
     };
-    for (let s = 0.25; s <= path.length - 0.25; s += 0.5) {
+    for (let s = 0; s <= path.length; s += 0.5) {
       const p = path.at(s);
       const dress = ruleOf(inp.rules, inp.areaAt(p.x, p.z)).dress;
-      // the coping stands on the ground side, its outer face over the water line
-      const x = p.x + p.nx * 0.3;
-      const z = p.z + p.nz * 0.3;
+      const x = p.x + p.nx * 0.3 * side;
+      const z = p.z + p.nz * 0.3 * side;
       const k = cellOf(g, x, z);
-      const ground = k >= 0 && ((cls[k] as number) === CL_GREEN || (cls[k] as number) === CL_OPEN);
-      if (dress?.canal_edge && ground && !occAt(x, z) && !nearFoot(x, z, 0.2)) cur.push([x, z]);
+      const kc = k >= 0 ? (cls[k] as number) : -1;
+      const bank = kc === CL_GREEN || kc === CL_OPEN || kc === CL_WALK || kc === CL_WATER;
+      if (dress?.canal_edge && bank && !nearFoot(x, z, 0.2)) cur.push([x, z]);
       else flush();
     }
     flush();
@@ -82,7 +116,10 @@ export function placeDress(c: Ctx): void {
       if (k < 0 || ((cls[k] as number) !== CL_WALK && (cls[k] as number) !== CL_OPEN)) continue;
       const yaw = r() * Math.PI * 2;
       const kind = pick(r(), pin.kinds);
-      if (prop(kind, x, z, Math.sin(yaw), Math.cos(yaw), CART_HALF[0], CART_HALF[1], r(), 'vendor', { walk: true, lane: true })) placed++;
+      // police barricades here are the yellow and black A-frames (plot_kit.gd _barricade v >= 0.55), never the white
+      // jersey block that reads as a slab at the gate (P2-021 verifier)
+      const v = kind === 'barricade' ? 0.6 + r() * 0.4 : r();
+      if (prop(kind, x, z, Math.sin(yaw), Math.cos(yaw), CART_HALF[0], CART_HALF[1], v, 'vendor', { walk: true, lane: true })) placed++;
     }
     stat(`vendors_${pin.id}`, placed);
   }

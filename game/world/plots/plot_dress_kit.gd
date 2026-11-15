@@ -20,12 +20,15 @@ static func prop(s: Geo.Sink, k: String, v: float) -> void:
 			_balloons(s, v)
 		"sign_green":
 			_sign_green(s, v)
+		"lamp_lantern":
+			_lamp_lantern(s, v)
 
 
-## The stone coping of a canal (P2-021, the Kartavya Path water channels): a cream sandstone kerb 0.6 m wide, its outer
+## The stone coping of a canal (P2-021, the Kartavya Path water channels): a red granite kerb 0.6 m wide, its outer
 ## face down into the water, its top 0.3 m over the ground, a darker drip band under the lip.
 static func canal_edge(s: Geo.Sink, pts: PackedVector3Array) -> void:
-	var stone := Color("#d9cfb8")
+	# red-pink granite as on the Central Vista canals (sheet C10, 2022-09-12; P2-021 verifier)
+	var stone := Color("#a8695a")
 	var prev := Vector3.INF
 	for p: Vector3 in _every(pts, 1.5):
 		if prev != Vector3.INF:
@@ -39,9 +42,24 @@ static func canal_edge(s: Geo.Sink, pts: PackedVector3Array) -> void:
 static func _bench(s: Geo.Sink, v: float) -> void:
 	var plinth := Color("#d4c9b2")
 	var seat := Color("#8f5b4b").lerp(Color("#9e6a58"), v)
-	for x in [-0.65, 0.65]:
-		s.box("matte", plinth, Vector3(x, 0.2, 0), Vector3(0.28, 0.4, 0.42))
-	s.box("matte", seat, Vector3(0, 0.45, 0), Vector3(1.8, 0.09, 0.5))
+	for x in [-0.9, 0.0, 0.9]:
+		s.box("matte", plinth, Vector3(x, 0.2, 0), Vector3(0.32, 0.4, 0.46))
+	s.box("matte", seat, Vector3(0, 0.45, 0), Vector3(2.4, 0.1, 0.56))
+	s.box("matte", seat.darkened(0.15), Vector3(0, 0.39, 0), Vector3(2.36, 0.02, 0.52))
+
+
+## A Kartavya Path lamp post (P2-021, sheet C1 to C8: black cast posts 6 to 8 m with a lantern head): a fluted black
+## post on a square base, a collar, and a four-sided lantern with a pale glazed body and a black crown and finial.
+static func _lamp_lantern(s: Geo.Sink, _v: float) -> void:
+	var iron := Color("#1d1e20")
+	s.box("metal", iron, Vector3(0, 0.35, 0), Vector3(0.42, 0.7, 0.42))
+	s.cyl("metal", iron, Vector3(0, 0.85, 0), 0.16, 0.3, 10, 0.75)
+	s.cyl("metal", iron, Vector3(0, 3.7, 0), 0.085, 5.4, 10, 0.75)
+	s.cyl("metal", iron, Vector3(0, 6.45, 0), 0.13, 0.12, 10)
+	s.cyl("metal", iron, Vector3(0, 6.62, 0), 0.2, 0.06, 4)
+	s.cyl("satin", Color("#efe6cf"), Vector3(0, 6.95, 0), 0.19, 0.6, 4, 1.25)
+	s.cyl("metal", iron, Vector3(0, 7.32, 0), 0.3, 0.16, 4, 0.55)
+	s.rod("metal", iron, Vector3(0, 7.38, 0), Vector3(0, 7.62, 0), 0.025, 6)
 
 
 ## An ice cream tricycle cart (P2-021, layout [11]): an insulated white box with a coloured band (no brand), a handle

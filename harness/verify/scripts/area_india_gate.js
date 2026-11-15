@@ -17,6 +17,8 @@ const VIEWS = [
   ['kp_axis_far', B(-430, -27), ['india_gate', 0.3], 42, false, 'Kartavya Path in the evening in New Delhi 01.jpg'],
   ['kp_road_south_edge', B(-300, -17.5), ['india_gate', 0.3], 42, false, 'Kartavya Path in the evening in New Delhi 02.jpg'],
   ['kp_west_sun', B(-250, -20), [-560, -38, 3], 42, true, 'Kartavya Path in the evening in New Delhi 05.jpg'],
+  // mid Kartavya Path west to Raisina Hill: Rashtrapati Bhavan on the far backdrop (2.5 km; owner 2026-11-15)
+  ['kp_mid_west', B(-420, -27), [-2899, -161, 18], 30, true, 'Kartavya Path in the evening in New Delhi 05.jpg'],
   ['ig_walk_east', B(-110, -11), ['india_gate', 0.42], 50, true, 'INDIA GATE 2024.jpg'],
   ['ig_front', B(-62, -8), ['india_gate', 0.5], 58, false, 'India Gate Delhi code.jpg'],
   ['canal_axis', B(-198, -96), [-420, -112, 0.5], 46, false, 'Central Vista eremodeled.jpg'],

@@ -225,7 +225,7 @@ describe('area dressing (P2-021)', () => {
     ];
     const inp = {
       grid: g, cls, height, roadDist: distanceField(g, (c) => cls[c] === CL_WALK), buildDist: distanceField(g, () => false), runs: [], greenRuns, lanes: [], areaAt: () => null, rules,
-      lots: [], stands: [], roadworks: [], osm: { lots: [], walls: [], sites: [], fuel: [], taxi: [] }, seed: 3,
+      lots: [], stands: [], roadworks: [], osm: { lots: [], walls: [], sites: [], fuel: [], taxi: [], water: [{ id: 'w1', ring: [[10, 10], [90, 10], [90, 16], [10, 16], [10, 10]] as [number, number][] }] }, seed: 3,
       vendors: dress ? [{ id: 'v', x: 50, z: 34, r: 4, count: 2, kinds: { cart_icecream: 1 } }] : [],
     };
     return makePlan(inp);
@@ -241,9 +241,16 @@ describe('area dressing (P2-021)', () => {
       // the front (-Z of its frame) points north, into the lawn
       expect(-Math.cos(b.yaw)).toBeLessThan(-0.99);
     }
+    // the coping runs round the whole outline, 0.3 m out on the bank
     const coping = plan.walls.filter((w) => w.k === 'canal_edge');
-    expect(coping.length).toBe(1);
-    for (const [, z] of coping[0]!.pts) expect(z).toBeCloseTo(9.7, 1);
+    expect(coping.length).toBeGreaterThanOrEqual(1);
+    const pts = coping.flatMap((w) => w.pts);
+    expect(pts.length).toBeGreaterThan(300);
+    for (const [x, z] of pts) {
+      const out = Math.max(10 - x, x - 90, 10 - z, z - 16);
+      expect(out).toBeGreaterThan(0.2);
+      expect(out).toBeLessThan(0.45);
+    }
     const carts = plan.props.filter((p) => p.k === 'cart_icecream');
     expect(carts.length).toBe(2);
     for (const c of carts) expect(Math.hypot(c.x - 50, c.z - 34)).toBeLessThanOrEqual(4);

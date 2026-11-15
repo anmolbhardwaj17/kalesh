@@ -17,7 +17,7 @@ const Kit := preload("res://scenes/standin/kit.gd")
 const HAZE_SHADER := preload("res://world/landmarks/landmark_haze.gdshader")
 ## The haze ceiling of the skyline material (landmark_haze.gdshader): past the distance where the scene fog reaches
 ## it, a landmark stays a pale silhouette. Level 0 keeps the look's own materials and fog.
-const HAZE_CAP := 0.75
+const HAZE_CAP := 0.62
 const HAZE_EVERY_S := 0.5
 
 ## Level distances (m) of the tiers without far slots in the file: [from, to] for levels 0, 1, 2 and the far one.

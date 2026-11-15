@@ -351,8 +351,12 @@ export function simplifyRing(ring: readonly P2[], tol: number): P2[] {
 }
 
 /** A stand-in outline for a landmark that has no footprint here (a far landmark), from its type and height. */
-function typeSilhouette(t: Tris, type: string, h: number): void {
+function typeSilhouette(t: Tris, type: string, h: number, extent?: Record<string, number | string>): void {
   const kind = type.toLowerCase();
+  // a measured front and depth (the registry's extent, P2-021): the long side across the facing bearing
+  const front = typeof extent?.['front_m'] === 'number' ? (extent['front_m'] as number) : null;
+  const depth = typeof extent?.['depth_m'] === 'number' ? (extent['depth_m'] as number) : null;
+  const facing = typeof extent?.['facing_deg'] === 'number' ? (extent['facing_deg'] as number) : 0;
   const lathe = (profile: [number, number][], seg: number): void => {
     for (let k = 0; k + 1 < profile.length; k++) {
       const [r0, y0] = profile[k] as [number, number];
@@ -373,7 +377,11 @@ function typeSilhouette(t: Tris, type: string, h: number): void {
   if (/minaret|tower|minar/.test(kind)) {
     lathe([[h * 0.1, 0], [h * 0.07, h * 0.45], [h * 0.05, h * 0.75], [h * 0.035, h * 0.97], [0, h]], 16);
   } else if (/temple|tomb|mausoleum|mosque|masjid|palace|presidential|dome/.test(kind)) {
-    box(h * 2.2, h * 1.6, 0, h * 0.45);
+    if (front !== null && depth !== null) {
+      // facing east or west: the front runs north to south (z); facing north or south: east to west (x)
+      const ew = Math.abs(Math.sin((facing * Math.PI) / 180)) > 0.7;
+      box(ew ? depth : front, ew ? front : depth, 0, h * 0.45);
+    } else box(h * 2.2, h * 1.6, 0, h * 0.45);
     lathe([[h * 0.42, h * 0.45], [h * 0.4, h * 0.62], [h * 0.3, h * 0.82], [h * 0.14, h * 0.95], [0, h]], 16);
   } else {
     box(h * 2, h * 1.4, 0, h * 0.7);
@@ -442,6 +450,6 @@ export function heroSilhouette(p: Placement, footprints: ReadonlyMap<string, Pla
 export function farSilhouette(f: FarPlacement, y: number): Silhouette {
   const t = new Tris(Infinity);
   const h = f.heightM ?? 30;
-  typeSilhouette(t, f.type, h);
+  typeSilhouette(t, f.type, h, f.extent);
   return { id: f.id, origin: [f.wx, r2(y), f.wz], pos: t.pos.map(r2), triangles: t.count, heightM: h, from: 'type' };
 }

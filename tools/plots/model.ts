@@ -19,7 +19,7 @@ export interface AreaRule {
   footpath_strip?: { width: number; back_width: number } | null;
   /** Area dressing (P2-021, place_dress.ts): benches along the walks that meet a lawn, one about every `bench_every_m`;
    * a stone coping along the water's edge (the canals). */
-  dress?: { bench_every_m?: number; canal_edge?: boolean } | null;
+  dress?: { bench_every_m?: number; canal_edge?: boolean; lamp_every_m?: number } | null;
   mix: Record<string, number>;
 }
 
@@ -69,6 +69,8 @@ export interface OsmFeatures {
   sites: { id: string; ring: XZ[] }[];
   fuel: { id: string; x: number; z: number; name: string }[];
   taxi: { id: string; x: number; z: number }[];
+  /** Closed water outlines (natural=water, water=*): the canals' coping follows them (P2-021, place_dress.ts). */
+  water?: { id: string; ring: XZ[] }[];
 }
 
 export interface Lane {

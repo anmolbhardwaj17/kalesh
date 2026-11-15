@@ -195,6 +195,8 @@ void fragment() {
 	float kerb_kind = floor(st.z / 64.0);
 	float kerb_share = mod(st.z, 64.0) / 63.0;
 	bool yellow = st.w >= 127.5;
+	// kerb kind 3, ceremonial (P2-021, Kartavya Path since 2022): white dashed centre, yellow edge lines, a red granite kerb
+	bool ceremonial = kerb_kind > 2.5;
 	float drains = mod(st.w, 128.0) / 127.0;
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 
@@ -394,7 +396,11 @@ void fragment() {
 					float on = step(fract((s + 0.05 * (n2(vec2(d * 30.0, s)) - 0.5)) / 7.5), 0.4);
 					cov = max(cov, on * smoothstep(hw + aa, hw - aa, d));
 				} else if (code > 1.5 && code < 2.5) {
-					if (yellow) {
+					if (ceremonial) {
+						float hw = 0.07 + rag;
+						float on = step(fract((s + 0.05 * (n2(vec2(d * 30.0, s)) - 0.5)) / 9.0), 0.45);
+						cov = max(cov, on * smoothstep(hw + aa, hw - aa, d));
+					} else if (yellow) {
 						float hw = 0.05 + rag;
 						cov = max(cov, smoothstep(hw + aa, hw - aa, abs(d - 0.1)));
 						pcol = PAINT_YELLOW;
@@ -404,9 +410,11 @@ void fragment() {
 					}
 				} else if (code > 2.5) {
 					bool main_road = paint_lvl > 0.55 && ((cl < 2.5 || cr < 2.5) || paint_lvl > 0.85);
-					if (main_road) {
+					if (main_road || ceremonial) {
 						float hw = 0.07 + rag;
-						cov = max(cov, smoothstep(hw + aa, hw - aa, abs(d - 0.28)));
+						float ce = smoothstep(hw + aa, hw - aa, abs(d - 0.28));
+						cov = max(cov, ce);
+						if (ceremonial && ce > 0.0) pcol = PAINT_YELLOW;
 					}
 				}
 			}
@@ -522,7 +530,9 @@ void fragment() {
 		float stone = floor(ks / 0.9);
 		vec3 base = CONCRETE * (0.85 + 0.22 * h2(vec2(stone, 4.0))) * (0.88 + 0.24 * fbm(w * 1.3));
 		float runs = h2(floor(ks / 40.0) + vec2(kerb_kind, 9.0));
-		bool painted = kerb_kind > 0.5 && runs < kerb_share;
+		bool painted = kerb_kind > 0.5 && kerb_kind < 2.5 && runs < kerb_share;
+		// the ceremonial kerb is the red granite of the flush verge (sheet india_gate_kartavya_path C7, C8)
+		if (ceremonial) base = vec3(0.30, 0.13, 0.095) * (0.85 + 0.22 * h2(vec2(stone, 4.0))) * (0.9 + 0.2 * fbm(w * 1.3));
 		// the joint between stones: a soft dark line, its place a little uneven
 		float jt = abs(fract(ks / 0.9 + 0.02 * (h2(vec2(stone, 2.0)) - 0.5)) - 0.5) * 0.9;
 		float joint = smoothstep(0.006 + fp, 0.0, 0.45 - jt);

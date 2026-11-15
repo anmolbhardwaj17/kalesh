@@ -10,6 +10,15 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 
 
+const STONE := Color("#c6bca6")
+const STONE_LIGHT := Color("#d3cbb8")
+const STONE_DARK := Color("#a49a87")
+const JOINT := Color("#8f8676")
+## Courses of the masonry (m) and the length of a block along a course.
+const COURSE_M := 0.95
+const BLOCK_M := 1.9
+
+
 static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dictionary:
 	var H := float(lm.get("height", 42.0)) if lm.get("height") != null else 42.0
 	var ax: Dictionary = kit.get("axis", {}) if kit.get("axis") is Dictionary else {}
@@ -19,9 +28,11 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 	var yaw := deg_to_rad(float(lm.get("yaw", 270.0)) if lm.get("yaw") != null else 270.0)
 	m.use("gate")
 	m.push(Transform3D(Basis(Vector3.UP, -yaw), c))
-	var stone := Parts.BUFF
-	var light := Parts.BUFF_LIGHT
-	var dark := Parts.BUFF_DARK
+	# pale buff-grey Bharatpur sandstone as photographed today (sheet C11 to C20: about #C9BFA8, desaturated, mid-grey in
+	# shade; P2-021 verifier), not the saturated buff of the stand-in parts
+	var stone := STONE
+	var light := STONE_LIGHT
+	var dark := STONE_DARK
 	var base_red := Color("#9c5a45")
 	# the low base of red Bharatpur stone: three steps
 	var y := 0.0
@@ -47,6 +58,8 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 	for xs in [-1.0, 1.0]:
 		m.solid(Vector3(xs * (ow * 0.5 + pier_w * 0.5), y0 + Hp * 0.5, 0), Vector3(pier_w, Hp, D))
 	m.solid(Vector3(0, y0 + (spring + ow * 0.5 + Hp) * 0.5, 0), Vector3(ow, Hp - spring - ow * 0.5, D))
+	if lod <= 1:
+		_joints(m, W, D, Hp, ow, spring, y0, lod)
 	if lod <= 2:
 		_faces(m, W, D, H, Hp, ow, spring, y0, lod, light, dark)
 	if lod <= 1:
@@ -171,6 +184,52 @@ static func _faces(m: KitMesh, W: float, D: float, H: float, Hp: float, ow: floa
 			m.extrude(band, 0.18, light, true)
 			m.pop()
 		m.pop()
+
+
+## The block joints of the piers and the lintel (P2-021): a thin darker line along every course on the front, back and
+## side faces, and staggered joints between the blocks at full detail; none across the arch opening.
+static func _joints(m: KitMesh, W: float, D: float, Hp: float, ow: float, spring: float, y0: float, lod: int) -> void:
+	var t := 0.035
+	var ar := ow * 0.5
+	var k := 0
+	var y := COURSE_M
+	while y < Hp - 2.4:
+		var yy := y0 + y
+		# half width of the opening at this height (the round arch above the springing line)
+		var oh := ar if y < spring else (sqrt(maxf(0.0, ar * ar - (y - spring) * (y - spring))) if y < spring + ar else 0.0)
+		for zf in [-1.0, 1.0]:
+			var z: float = zf * (D * 0.5 + 0.012)
+			var spans := [[-W * 0.5, -oh], [oh, W * 0.5]] if oh > 0.0 else [[-W * 0.5, W * 0.5]]
+			for sp: Array in spans:
+				var a := Vector3(float(sp[0]), yy - t, z)
+				var b := Vector3(float(sp[1]), yy + t, z)
+				if zf < 0:
+					m.quad(Vector3(a.x, a.y, z), Vector3(a.x, b.y, z), Vector3(b.x, b.y, z), Vector3(b.x, a.y, z), JOINT)
+				else:
+					m.quad(Vector3(b.x, a.y, z), Vector3(b.x, b.y, z), Vector3(a.x, b.y, z), Vector3(a.x, a.y, z), JOINT)
+				if lod == 0:
+					# the joints between blocks, half a block over every other course
+					var off := BLOCK_M * 0.5 if k % 2 == 1 else 0.0
+					var x := float(sp[0]) + BLOCK_M - off
+					while x < float(sp[1]) - 0.3:
+						var p0 := Vector3(x - t, yy, z)
+						var p1 := Vector3(x + t, yy + COURSE_M, z)
+						if zf < 0:
+							m.quad(Vector3(p0.x, p0.y, z), Vector3(p0.x, p1.y, z), Vector3(p1.x, p1.y, z), Vector3(p1.x, p0.y, z), JOINT)
+						else:
+							m.quad(Vector3(p1.x, p0.y, z), Vector3(p1.x, p1.y, z), Vector3(p0.x, p1.y, z), Vector3(p0.x, p0.y, z), JOINT)
+						x += BLOCK_M
+		# the side faces (east and west of the piers): course lines only
+		for xf in [-1.0, 1.0]:
+			var x2: float = xf * (W * 0.5 + 0.012)
+			var a2 := Vector3(x2, yy - t, -D * 0.5)
+			var b2 := Vector3(x2, yy + t, D * 0.5)
+			if xf > 0:
+				m.quad(Vector3(x2, a2.y, a2.z), Vector3(x2, b2.y, a2.z), Vector3(x2, b2.y, b2.z), Vector3(x2, a2.y, b2.z), JOINT)
+			else:
+				m.quad(Vector3(x2, a2.y, b2.z), Vector3(x2, b2.y, b2.z), Vector3(x2, b2.y, a2.z), Vector3(x2, a2.y, a2.z), JOINT)
+		y += COURSE_M
+		k += 1
 
 
 static func _disc(r: float, n: int) -> PackedVector2Array:
