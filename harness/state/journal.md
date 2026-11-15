@@ -1008,6 +1008,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 19:46 mentor message mmwhx3q3u handled: Poster prompts for the wide GitHub banner and 9 cut-out pieces are in Downloads/kalesh_poster_followups.txt and on dashboard cards (batch B-reels-cutouts).
 - 2026-11-15 19:46 mentor message mmwhx3q3u handled: Poster prompts for the wide GitHub banner and 9 cut-out pieces are in Downloads/kalesh_poster_followups.txt and on dashboard cards (batch B-reels-cutouts).
 - 2026-11-15 19:46 mentor message mmwhx4ml9 handled: Poster prompts for the wide GitHub banner and 9 cut-out pieces are in Downloads/kalesh_poster_followups.txt and on dashboard cards (batch B-reels-cutouts).
+- 2026-11-15 19:47 [P2-083] start (attempt 1): Material library and the no-flat-colour check
 - 2026-11-15 19:47 [P2-119] start (attempt 1): Reel renderer v2: owner's text styles, title card, old-build before shots, grade
 - 2026-11-15 19:49 mentor message mmwhx7z9p handled: A poster is one flat picture; to animate pieces over the footage each needs to be its own whole layer. Cutting them out of the poster leaves holes where characters overlap. Only 4 matter first: title, Bittu, Danny, skyline.
 - 2026-11-15 19:56 mentor message mmwhxhber handled: Got all 9 (Bittu, Danny, Meera, Khanna, Sethi, skyline, props, cracked background, wide banner); they look great and went straight to the reel builder. Still missing: the KALESH title alone, and the vertical poster file on its card.
@@ -1075,3 +1076,74 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 21:51 mentor message mmwi1kal4 handled: Done: no mouse wheel; one steady fly speed, Shift fast, Ctrl slow; look with the trackpad or arrow keys; place list works by keyboard.
 - 2026-11-15 21:55 mentor message mmwi1pwuh handled: Recorded all answers; explained golden street, target frames, reference board, one line per reel and the honest limit in the terminal.
 - 2026-11-15 22:01 mentor message mmwi1vqbv handled: Golden street agreed; 24-shot list for WD2 and GTA V written; reel line rule rewritten (cinematic, banned 'I built', 'my game'); scope stays as decided, pilot first. Map audit published.
+- 2026-11-15 21:16 [P2-121] edited: accept
+- 2026-11-15 21:16 [P2-122] done: Unbiased Fable audit of the whole system written (harness/reports/audits/SYSTEM_AUDIT.md, published as a private page): 25 findings S1 to S25 with system-level fixes, a direction verdict, the first five changes. First fix applied at once: repeated --accept flags were silently dropped (only the last kept); they now add up.
+- 2026-11-15 21:17 [P2-120] done: Fable audit of the finished reel engine: 27 findings R1 to R27, the owner brief, the target design and the path to a first postable reel (harness/design/audits/2026-11-15_REEL_AUDIT.md, published as a private page). Builder's 6/10 sample rescored 3/10 by the auditor.
+- 2026-11-15 21:38 [P2-123] added: Map gameplay audit: size, density and playability (after the weekly reset)
+- 2026-11-15 21:40 [P2-123] edited: title
+- 2026-11-15 21:40 [P2-123] start (attempt 1): Map gameplay audit: size, density, places missing or unneeded, playability
+- 2026-11-15 21:48 added 59 tasks: P2-124, P2-125, P2-126, P2-127, P2-128, P2-129, P2-130, P2-131, P2-132, P2-133, P2-134, P2-135, P2-136, P2-137, P2-138, P2-139, P2-140, P2-141, P2-142, P2-143, P2-144, P2-145, P2-146, P2-147, P2-148, P2-149, P2-150, P2-151, P2-152, P2-153, P2-154, P2-155, P2-156, P2-157, P2-158, P2-159, P2-160, P2-161, P2-162, P2-163, P2-164, P2-165, P2-166, P2-167, P2-168, P2-169, P2-170, P2-171, P2-172, P2-173, P2-174, P2-175, P2-176, P2-177, P2-178, P2-179, P2-180, P2-181, P2-182
+- 2026-11-15 21:48 [P2-084] edited: desc+, accept+
+- 2026-11-15 21:48 [P2-083] edited: desc+, accept+
+- 2026-11-15 21:48 [P2-121] edited: desc+, accept+
+- 2026-11-15 21:48 [P2-110] skipped: Superseded by the asset library (system audit S1, AUDIT_PLAN.md): registry consolidation moves to P2-149, the first 30 props for the golden street to P2-154 to P2-156, the rest of the prop redo list, missing kinds and break plans to P2-036 rewritten as asset library batch 2; code builds parametric shapes only
+- 2026-11-15 21:48 [P2-051] skipped: Superseded by the independent look-judge (system audit S8, AUDIT_PLAN.md): per-task Sonnet critics reading builder-picked shots are what the audit found broken. Replaced by board views per merged look task (P2-084), walk shots (P2-135) and the look-judge with its exam (P2-136, P2-139) per zone asking to become final; its WORLD_LOGIC and REALITY_MATCH sweeps are in the judge report
+- 2026-11-15 21:48 [P2-059] skipped: Superseded by the independent look-judge (system audit S8, AUDIT_PLAN.md): per-task Sonnet critics reading builder-picked shots are what the audit found broken. Replaced by board views per merged look task (P2-084), walk shots (P2-135) and the look-judge with its exam (P2-136, P2-139) per zone asking to become final; its WORLD_LOGIC and REALITY_MATCH sweeps are in the judge report
+- 2026-11-15 21:48 [P2-060] skipped: Superseded by the independent look-judge (system audit S8, AUDIT_PLAN.md): per-task Sonnet critics reading builder-picked shots are what the audit found broken. Replaced by board views per merged look task (P2-084), walk shots (P2-135) and the look-judge with its exam (P2-136, P2-139) per zone asking to become final; its WORLD_LOGIC and REALITY_MATCH sweeps are in the judge report
+- 2026-11-15 21:48 [P2-061] skipped: Superseded by the independent look-judge (system audit S8, AUDIT_PLAN.md): per-task Sonnet critics reading builder-picked shots are what the audit found broken. Replaced by board views per merged look task (P2-084), walk shots (P2-135) and the look-judge with its exam (P2-136, P2-139) per zone asking to become final; its WORLD_LOGIC and REALITY_MATCH sweeps are in the judge report
+- 2026-11-15 21:48 [P2-040] edited: desc+, accept
+- 2026-11-15 21:48 [P2-040] deps now: P2-020, P2-021, P2-022, P2-023, P2-024, P2-061, P2-165, P2-139
+- 2026-11-15 21:48 [P2-001] edited: desc+, accept
+- 2026-11-15 21:48 [P2-001] deps now: P2-165
+- 2026-11-15 21:48 [P2-108] edited: title, desc+, accept
+- 2026-11-15 21:48 [P2-118] edited: accept+
+- 2026-11-15 21:49 [P2-115] moved P2 -> P2, priority 1
+- 2026-11-15 21:49 [P2-115] deps now: P2-150
+- 2026-11-15 21:49 [P2-115] edited: desc+, accept+
+- 2026-11-15 21:49 [P2-013] moved P2 -> P2, priority 1
+- 2026-11-15 21:49 [P2-013] deps now: P2-010, P2-148
+- 2026-11-15 21:49 [P2-013] edited: desc+, accept+
+- 2026-11-15 21:49 [P2-036] edited: title, desc, accept
+- 2026-11-15 21:49 [P2-036] deps now: P2-156, P2-165, P2-013
+- 2026-11-15 21:49 [P2-014] deps now: P2-012, P2-013, P2-165
+- 2026-11-15 21:49 [P2-015] deps now: P2-013, P2-165
+- 2026-11-15 21:49 [P2-016] deps now: P2-015, P2-165
+- 2026-11-15 21:49 [P2-019] deps now: P2-009, P2-165
+- 2026-11-15 21:49 [P2-020] deps now: P2-014, P2-016, P2-165
+- 2026-11-15 21:49 [P2-022] deps now: P2-014, P2-019, P2-165
+- 2026-11-15 21:49 [P2-023] deps now: P2-007, P2-014, P2-165
+- 2026-11-15 21:49 [P2-024] deps now: P2-014, P2-165
+- 2026-11-15 21:49 [P2-029] deps now: P2-019, P2-165
+- 2026-11-15 21:49 [P2-030] deps now: P2-165
+- 2026-11-15 21:49 [P2-031] deps now: P2-165
+- 2026-11-15 21:49 [P2-044] deps now: P2-165
+- 2026-11-15 21:49 [P2-047] deps now: P2-165
+- 2026-11-15 21:49 [P2-055] deps now: P2-013, P2-054, P2-165
+- 2026-11-15 21:49 [P2-058] deps now: P2-036, P2-037, P2-165
+- 2026-11-15 21:49 [P2-085] deps now: P2-165
+- 2026-11-15 21:49 [P2-086] deps now: P2-165
+- 2026-11-15 21:49 [P2-087] deps now: P2-165
+- 2026-11-15 21:49 [P2-088] deps now: P2-165
+- 2026-11-15 21:49 [P2-091] deps now: P2-165
+- 2026-11-15 21:49 [P2-092] deps now: P2-165
+- 2026-11-15 21:49 [P2-093] deps now: P2-165
+- 2026-11-15 21:49 [P2-094] deps now: P2-165
+- 2026-11-15 21:49 [P2-101] deps now: P2-165
+- 2026-11-15 21:49 [P2-102] deps now: P2-165
+- 2026-11-15 21:49 [P2-111] deps now: P2-165
+- 2026-11-15 21:49 [P2-112] deps now: P2-165
+- 2026-11-15 21:49 [P2-116] deps now: P2-165
+- 2026-11-15 21:49 [P2-057] deps now: P2-036, P2-163
+- 2026-11-15 21:49 [P2-053] deps now: P2-010, P2-083
+- 2026-11-15 21:49 [P2-008] deps now: P2-005, P2-152
+- 2026-11-15 21:49 [P2-011] deps now: P2-010, P2-152
+- 2026-11-15 21:49 [P2-071] deps now: P2-153
+- 2026-11-15 21:49 [P7-001] edited: desc+
+- 2026-11-15 21:49 [P8-001] edited: desc+
+- 2026-11-15 21:49 [P11-001] edited: desc+
+- 2026-11-15 21:49 [P14-008] edited: desc+
+- 2026-11-15 21:49 [P2-183] added: Fly mode for reviewing the city: free camera, fast travel to places, top view
+- 2026-11-15 21:49 order set: P2-084, P2-183, P2-083, P2-124, P2-125, P2-126, P2-127, P2-128, P2-129, P2-130, P2-131, P2-114, P2-097, P2-132, P2-133, P2-134, P2-135, P2-136, P2-137, P2-138, P2-139, P2-140, P2-141, P2-142, P2-143, P2-144, P2-145, P2-146, P2-147, P2-148, P2-149, P2-150, P2-151, P2-152, P2-153, P2-115, P2-154, P2-155, P2-156, P2-064, P2-076, P2-121, P2-013, P2-157, P2-158, P2-159, P2-160, P2-161, P2-162, P2-163, P2-164, P2-165, P2-166, P2-167, P2-168, P2-169, P2-170, P2-171, P2-172, P2-173, P2-174, P2-175, P2-176, P2-177, P2-178, P2-179, P2-180, P2-181, P2-182, P2-113, P2-079, P2-080, P2-116, P2-112, P2-020, P2-111, P2-102, P2-101, P2-088, P2-087, P2-047, P2-040, P2-123, P2-108, P2-118
+- 2026-11-15 21:51 [P2-183] edited: desc, accept
+- 2026-11-15 22:00 [P2-184] added: Map audit follow-up: turn M1 to M14 into the plan after the owner's picks
+- 2026-11-15 22:00 [P2-123] done: Fable map audit written (harness/design/audits/2026-11-15_MAP_AUDIT.md, published as a private page): too big by about 3x, plan by block purpose, first slice the M01 route, 14 findings and 12 owner decisions; follow-up planning task added.

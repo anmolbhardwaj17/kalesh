@@ -67,6 +67,10 @@ var levels := PackedByteArray()
 ## contact grime (P2-082, kit shader): while true, quads no taller than GROUND_SPAN darken toward the street level (the
 ## vertex alpha, 1 clean), so a wall foot, a step or a counter base sits in the dirt it collects
 var ground := false
+## chamfered boxes (P2-083, `box`): off for a piece that must keep square corners
+var soft := true
+const SOFT_MIN := 0.15
+const SOFT_E := 0.018
 const GROUND_H := 0.5
 const GROUND_SPAN := 0.75
 
@@ -168,7 +172,15 @@ func front(x0: float, y0: float, x1: float, y1: float, z: float, atlas := Rect2(
 
 
 ## A box from lo to hi. `back` false leaves out the face against the wall (-z), `bottom` false the underside.
+## A solid box (every side SOFT_MIN, 15 cm, or more: piers, plinths, beams, steps, tanks; not bars, sills or thin slabs)
+## gets its arrises chamfered (P2-083, `soft`): the owner's "too
+## clean and sharp" was every slab, pier, plinth and beam meeting at a bare right angle; a chamfer catches a line of
+## light. The chamfers are FINE quads (LOD 0 only, within 66 m), so they add nothing to the far levels.
 func box(lo: Vector3, hi: Vector3, back := false, bottom := true) -> void:
+	var d := hi - lo
+	if soft and not fine and minf(d.x, minf(d.y, d.z)) >= SOFT_MIN:
+		_soft_box(lo, hi, back, bottom, minf(SOFT_E, minf(d.x, minf(d.y, d.z)) * 0.2))
+		return
 	var p := [Vector3(lo.x, lo.y, lo.z), Vector3(hi.x, lo.y, lo.z), Vector3(hi.x, lo.y, hi.z), Vector3(lo.x, lo.y, hi.z),
 		Vector3(lo.x, hi.y, lo.z), Vector3(hi.x, hi.y, lo.z), Vector3(hi.x, hi.y, hi.z), Vector3(lo.x, hi.y, hi.z)]
 	quad(p[4], p[7], p[6], p[5]) # top
@@ -179,6 +191,69 @@ func box(lo: Vector3, hi: Vector3, back := false, bottom := true) -> void:
 		quad(p[0], p[4], p[5], p[1])
 	if bottom:
 		quad(p[0], p[1], p[2], p[3])
+
+
+## The box of `box` with a chamfer `e` on every edge between two faces it draws (an edge against a face left out,
+## the wall behind or the ground below, stays square: the box stands against something there), and a small
+## triangle at each corner where three chamfers meet. The faces keep the box's level; the chamfers are FINE.
+func _soft_box(lo: Vector3, hi: Vector3, back: bool, bottom: bool, e: float) -> void:
+	var c := (lo + hi) * 0.5
+	# which of the six faces are drawn: [axis][0 the low side, 1 the high side]
+	var has := [[true, true], [bottom, true], [back, true]]
+	var was := fine
+	for i in 3:
+		var j := (i + 1) % 3
+		var k := (i + 2) % 3
+		for si in 2:
+			if not has[i][si]:
+				continue
+			# the face, set in by the chamfer wherever its neighbour is drawn
+			var p := Vector3.ZERO
+			p[i] = hi[i] if si == 1 else lo[i]
+			var j0: float = lo[j] + (e if has[j][0] else 0.0)
+			var j1: float = hi[j] - (e if has[j][1] else 0.0)
+			var k0: float = lo[k] + (e if has[k][0] else 0.0)
+			var k1: float = hi[k] - (e if has[k][1] else 0.0)
+			var q := [p, p, p, p]
+			for n in 4:
+				var v: Vector3 = p
+				v[j] = j0 if n == 0 or n == 3 else j1
+				v[k] = k0 if n < 2 else k1
+				q[n] = v
+			outq(q[0], q[1], q[2], q[3], c)
+			# the chamfers to the faces of the next axis (each pair once)
+			fine = true
+			for sj in 2:
+				if not has[j][sj]:
+					continue
+				var a := Vector3.ZERO
+				var b := Vector3.ZERO
+				a[i] = p[i]
+				a[j] = (hi[j] - e) if sj == 1 else (lo[j] + e)
+				b[i] = (hi[i] - e) if si == 1 else (lo[i] + e)
+				b[j] = hi[j] if sj == 1 else lo[j]
+				var a0 := a
+				var a1 := a
+				var b0 := b
+				var b1 := b
+				a0[k] = k0
+				b0[k] = k0
+				a1[k] = k1
+				b1[k] = k1
+				outq(a0, a1, b1, b0, c)
+				# the corner triangles at both ends of this chamfer, once per corner (from the pair of axes 0 and 1)
+				if i == 0:
+					for sk in 2:
+						if not has[k][sk]:
+							continue
+						var t := Vector3.ZERO
+						t[i] = b[i]
+						t[j] = a[j]
+						t[k] = hi[k] if sk == 1 else lo[k]
+						var ea: Vector3 = a1 if sk == 1 else a0
+						var eb: Vector3 = b1 if sk == 1 else b0
+						outq(ea, eb, t, t, c)
+			fine = was
 
 
 ## A face of a solid whose centre is `ctr`: wound so it faces away from the centre (P2-082 bevelled boxes). With

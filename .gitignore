@@ -54,3 +54,6 @@ game/characters/mixamo_src/
 # area layout top views (P2-078): Esri World Imagery under our pins; kept local like the access judge sheets,
 # rebuilt from harness/design/areas/layout_top.json with node harness/design/areas/build_layout_top.mjs
 harness/design/areas/*_layout_top.jpg
+harness/design/reference/games/**/*.png
+harness/design/reference/games/**/*.jp*g
+harness/design/reference/games/**/*.webp

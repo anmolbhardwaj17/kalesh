@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T15:35:02.812Z",
+  "updated": "2026-11-15T16:30:36.936Z",
   "phases": [
     {
       "id": "P0",
@@ -2236,15 +2236,16 @@
       "id": "P2-001",
       "phase": "P2",
       "title": "Fold the old style switches into stylised B, and one approved reference per light",
-      "desc": "After the P1 gate (decisions.md \"Style bible and signed budgets (P0-015)\", TECH.md \"Render pipeline\" last paragraph): fold game/render/styles/stylised.gd and stylised_grime.gd into stylised_b.gd, remove the --style=stylised and --style=stylised_grime switches with their lookproof sets (style_stylised_*, style_stylised_grime_* and their _vulkan copies) and the stale batch B lines in STYLE_OPTIONS.md. realistic stays as an unmaintained, documented reference. --style=none stays as the flat fast-verify look. Extend harness/bin/lookproof.mjs so --approve can hold one approved set per light (dawn, afternoon, golden, night) and --compare picks the reference by the light of the set. Approve the four existing stylised B sets as they are: this is the look Anmol already signed, not a new look. No change to how stylised B looks. Pillar: filmi, never cheap (one look, kept honest by a reference in every light).",
+      "desc": "After the P1 gate (decisions.md \"Style bible and signed budgets (P0-015)\", TECH.md \"Render pipeline\" last paragraph): fold game/render/styles/stylised.gd and stylised_grime.gd into stylised_b.gd, remove the --style=stylised and --style=stylised_grime switches with their lookproof sets (style_stylised_*, style_stylised_grime_* and their _vulkan copies) and the stale batch B lines in STYLE_OPTIONS.md. realistic stays as an unmaintained, documented reference. --style=none stays as the flat fast-verify look. Extend harness/bin/lookproof.mjs so --approve can hold one approved set per light (dawn, afternoon, golden, night) and --compare picks the reference by the light of the set. Approve the four existing stylised B sets as they are: this is the look Anmol already signed, not a new look. No change to how stylised B looks. Pillar: filmi, never cheap (one look, kept honest by a reference in every light).  Audit plan 2026-11-15 (S2, S9): the approved reference per light is no longer the Phase 0 stand-in street or the old stylised B sets: once the golden street passes its gate (P2-165), its frames per light become the approved lookproof references. The fold of the old style switches is unchanged.",
       "accept": [
-        "lookproof --set fold_dawn, fold_afternoon, fold_golden and fold_night, each compared against the stylised B set of its light, pass within harness/verify/look_rules.json",
+        "lookproof sets fold_dawn, fold_afternoon, fold_golden and fold_night of the golden street pass within look_rules.json against its approved frames",
         "game/tests/test_style.gd passes; grep finds the removed style ids only in decisions.md, the archive and STYLE_OPTIONS.md history",
-        "harness/look_proof/approved.json lists four sets, one per light, and lookproof.test.mjs covers the choice by light",
-        "The removed lookproof set folders are gone from the repo",
-        "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors"
+        "harness/look_proof/approved.json lists four sets, one per light, all from the golden street, and lookproof.test.mjs covers the choice by light",
+        "The removed lookproof set folders are gone; npm run typecheck, npm test and verify --quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
@@ -2440,14 +2441,17 @@
         "Respect rule: each card says real proportions, no real brand or person, and for Jama Masjid built with care; the orchestrator reads the four cards"
       ],
       "deps": [
-        "P2-005"
+        "P2-005",
+        "P2-152"
       ],
       "agent": "art-director",
       "priority": 3,
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Audit plan 2026-11-15 (S18): cards follow the asset contract of their kind (P2-152): one sample proven through the whole path first, a shared style reference and spec, batched by sitting with the weekly cap."
+      ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "sonnet"
     },
@@ -2531,7 +2535,8 @@
         "Respect rule: the orchestrator reads the people cards (variety, dignity, no caricature) and checks no card names a real brand, person or party"
       ],
       "deps": [
-        "P2-010"
+        "P2-010",
+        "P2-152"
       ],
       "agent": "art-director",
       "priority": 3,
@@ -2539,7 +2544,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Watch Dogs 2 bar (FIDELITY_BAR.md row 3): order the cards so the biggest look gains come first: road and footpath surfaces, the bazaar and gali wall layers, shop front interiors (P2-056 room atlas), then sign boards, then trees. Ask for a matching detail normal or height map per tiling texture card where the model can make one (P2-053 reads them)."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md row 3): order the cards so the biggest look gains come first: road and footpath surfaces, the bazaar and gali wall layers, shop front interiors (P2-056 room atlas), then sign boards, then trees. Ask for a matching detail normal or height map per tiling texture card where the model can make one (P2-053 reads them).",
+        "Audit plan 2026-11-15 (S18): cards follow the asset contract of their kind (P2-152): one sample proven through the whole path first, a shared style reference and spec, batched by sitting with the weekly cap."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "sonnet"
@@ -2573,7 +2579,7 @@
       "id": "P2-013",
       "phase": "P2",
       "title": "Street dressing and life points from the area profiles",
-      "desc": "DELHI_WORLD.md section 2 (profile schema: props, trees, signs, life) and section 5; STYLE_BIBLE.md \"Shapes\" and the Delhi detail list; GAME.md \"Level design rules\" (the small-detail rule). tools/bake/areas/dressing.ts and game/world/systems/dressing.gd. Place the props each profile asks for per 100 m of road: street lamps by area type, wires, electric boxes, boards, stalls, carts, parked two-wheelers, benches, bins, bollards, barricades, boundary walls and railings as the sheet shows, and trees by the sheet's species. Props stand along the lane model's footpath edges and never in a lane, a crossing, a junction or a doorway. Decals only within 55 m and no shadows from small dressing. Write the seeded life points into the tiles' life array (people, vendors, animals, parked two-wheelers) for the crowd system of P3. Night lights come from the placements: lamps, one open shop in three, a share of lit windows. Respect rule: a religious symbol is never used as decoration to label an area; lower income areas get the same craft as rich ones. Pillar: the city opens up (the space near the player is alive with the right small things).",
+      "desc": "DELHI_WORLD.md section 2 (profile schema: props, trees, signs, life) and section 5; STYLE_BIBLE.md \"Shapes\" and the Delhi detail list; GAME.md \"Level design rules\" (the small-detail rule). tools/bake/areas/dressing.ts and game/world/systems/dressing.gd. Place the props each profile asks for per 100 m of road: street lamps by area type, wires, electric boxes, boards, stalls, carts, parked two-wheelers, benches, bins, bollards, barricades, boundary walls and railings as the sheet shows, and trees by the sheet's species. Props stand along the lane model's footpath edges and never in a lane, a crossing, a junction or a doorway. Decals only within 55 m and no shadows from small dressing. Write the seeded life points into the tiles' life array (people, vendors, animals, parked two-wheelers) for the crowd system of P3. Night lights come from the placements: lamps, one open shop in three, a share of lit windows. Respect rule: a religious symbol is never used as decoration to label an area; lower income areas get the same craft as rich ones. Pillar: the city opens up (the space near the player is alive with the right small things).  Audit plan 2026-11-15 (S1, S17): this becomes the prop recipe system the golden street uses (P2-160): roads as recipes that place asset library kinds by id (bins at corners, lamps every N m), with random spacing and rotation inside the recipe, never straight rows at fixed spacing or zigzag planting; in a zone marked final only approved library assets may be placed (P2-151). Outside the golden street the recipes run on blockout placeholders until the zones become final.",
       "accept": [
         "The metric tool reports props per 100 m for each area within 15% of its profile",
         "Test: 0 props inside a lane, crossing or junction polygon",
@@ -2581,13 +2587,16 @@
         "Every tile with a footpath has life points (count per area printed)",
         "The verifier reads player-height shots in 5 areas for the small-detail rule, and city_night_chandni for lamps and windows that come from placements",
         "Test: dressing ids of a religious kind appear only inside a registry place of worship zone; Respect rule: the verifier reads the named shots and texts against GAME.md \"Respect rule\", DELHI_WORLD.md section 3 and VERIFY.md rubric line 21; any breach is a fail, never a polish item",
-        "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors"
+        "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
+        "Recipes reference library ids only (test); spacing and rotation vary within the recipe range (test over a 500 m fixture road)",
+        "The clone and pattern check (P2-135) reports 0 flags on a dressed fixture street"
       ],
       "deps": [
-        "P2-010"
+        "P2-010",
+        "P2-148"
       ],
       "agent": "builder",
-      "priority": 3,
+      "priority": 1,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
@@ -2597,7 +2606,8 @@
         "Watch Dogs 2 bar (FIDELITY_BAR.md rows 1, 2, 12): within 15 m of the player something real every 5 m of frontage in busy areas (bazaar, Paharganj, Janpath, CP), wires across the street where the area photos show them, and life points dense enough for P2-055 (parked vehicles, autos at stands, people at life points) to fill. Acceptance adds a side by side of 6 player-height views beside dated current photos, answering the WD2 bar question. Dressing line 0.5 ms stays."
       ],
       "created": "2026-11-11T12:31:54.059Z",
-      "model": "opus"
+      "model": "opus",
+      "order": 430
     },
     {
       "id": "P2-014",
@@ -2613,7 +2623,8 @@
       ],
       "deps": [
         "P2-012",
-        "P2-013"
+        "P2-013",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2623,7 +2634,8 @@
       "notes": [
         "From P1-006: retire game/bench/render/world.gd (on the module size exception list).",
         "From P1-026: city_golden cp_street_eye facing the sun is washed out by haze and bloom (buildings and road lose contrast). Tune the golden grade and fog on the streamed city; compare with harness/look_proof/city_golden/.",
-        "Watch Dogs 2 bar (FIDELITY_BAR.md rows 8, 9): the shade colour, clouds and sun disc are done in P2-052 first; keep them when carrying the look onto the city. This task owns the baked vertex AO (contact darkening at wall bases and under chhajjas) and the reflection probes at hero places that P2-053's glass, paint and wet patches read. Acceptance adds: the 6 city shots read beside dated current photos with the WD2 bar question answered per shot."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md rows 8, 9): the shade colour, clouds and sun disc are done in P2-052 first; keep them when carrying the look onto the city. This task owns the baked vertex AO (contact darkening at wall bases and under chhajjas) and the reflection probes at hero places that P2-053's glass, paint and wet patches read. Acceptance adds: the 6 city shots read beside dated current photos with the WD2 bar question answered per shot.",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2641,7 +2653,8 @@
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors"
       ],
       "deps": [
-        "P2-013"
+        "P2-013",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2650,7 +2663,8 @@
       "attempts": 0,
       "notes": [
         "Anmol 2026-11-13: write an authored road blueprint (cross section per stretch: carriageway, median width and type, footpaths, service lanes) from reference photos; OSM is only the starting point; delete OSM ways that are wrong as patches with reasons. Acceptance adds a photo and game side by side.",
-        "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker."
+        "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2668,7 +2682,8 @@
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors"
       ],
       "deps": [
-        "P2-015"
+        "P2-015",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2679,7 +2694,8 @@
         "Anmol 2026-11-13: write an authored road blueprint (cross section per stretch: carriageway, median width and type, footpaths, service lanes) from reference photos; OSM is only the starting point; delete OSM ways that are wrong as patches with reasons. Acceptance adds a photo and game side by side.",
         "From P1-046: Kartavya Path east of the hexagon is a thin pedestrian way in OSM but about 14 m of paving to India Gate on satellite: widen it in the hero road blueprint.",
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
-        "From P1-034: flat median wedges at junction approaches (keep corridor arms at one width); lane counts from satellite for BSZ Marg and the photo-backed 3 lanes on Sansad Marg not yet applied; turn restrictions inside junction clusters; Janpath medians that stop at one-carriageway junctions."
+        "From P1-034: flat median wedges at junction approaches (keep corridor arms at one width); lane counts from satellite for BSZ Marg and the photo-backed 3 lanes on Sansad Marg not yet applied; turn restrictions inside junction clusters; Janpath medians that stop at one-carriageway junctions.",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2746,7 +2762,8 @@
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors"
       ],
       "deps": [
-        "P2-009"
+        "P2-009",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2755,7 +2772,8 @@
       "attempts": 0,
       "notes": [
         "From P1-035: two Blue Line crossings are short over the Bangla Sahib Road junction (5.37 and 5.08 m of 5.5 m), 190 m from where the tracks leave the ground at 4 percent: steeper or longer ramp, or a lower girder there. Also the NDLS foot bridge group (way/34404746) has one flat level up to 11.2 m; per span levels would be better.",
-        "Anmol 2026-11-13: build from the P2-033 reference variants and the P2-034 kits; no plain box; side by side with a reference photo and a wide shot in the city for consistency (STYLE_BIBLE.md 'Infrastructure')."
+        "Anmol 2026-11-13: build from the P2-033 reference variants and the P2-034 kits; no plain box; side by side with a reference photo and a wide shot in the city for consistency (STYLE_BIBLE.md 'Infrastructure').",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-11T12:31:54.059Z"
     },
@@ -2774,7 +2792,8 @@
       ],
       "deps": [
         "P2-014",
-        "P2-016"
+        "P2-016",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 1,
@@ -2787,11 +2806,12 @@
         "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch.",
         "Owner 2026-11-15: no colonnade on the Middle Circle faces. Pillared corridors only on the Inner Circle face of the inner blocks and the Outer Circle face of the outer blocks; Middle Circle faces are the backs (plain rear walls, service doors, back stairs, small back shops and eateries, kitchen ducts, AC units, pipes, wiring, parking). See cp_outer_circle_layout.md.",
         "Owner 2026-11-15: CP area pass includes the institutions around it (Modern School on Barakhamba Road), see the institutions task.",
-        "Owner 2026-11-15: the CP colonnade corridor reads too narrow; the layout study gives 4 to 5 m deep. Measure the kit's arcade depth and pillar spacing against the study and photos and fix."
+        "Owner 2026-11-15: the CP colonnade corridor reads too narrow; the layout study gives 4 to 5 m deep. Measure the kit's arcade depth and pillar spacing against the study and photos and fix.",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus",
-      "order": 90
+      "order": 750
     },
     {
       "id": "P2-021",
@@ -2845,7 +2865,8 @@
       ],
       "deps": [
         "P2-014",
-        "P2-019"
+        "P2-019",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2856,7 +2877,8 @@
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
         "Owner photos of the ITO crossing and the ITO skywalk (white tube arch skywalk with fabric roof, round piers with black and yellow bases): OWNER_PHOTOS.md ito section.",
         "Owner photos (2026-11-14, OWNER_PHOTOS.md ITO second set): satellite plan of the W-Point skywalk (canopy chain along Bahadur Shah Zafar Marg, Tilak Marg branch, two star-shaped plazas either side of Mathura Road), design renders and the entry diagram. Build the skywalk to the satellite footprint.",
-        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch."
+        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch.",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2877,7 +2899,8 @@
       ],
       "deps": [
         "P2-007",
-        "P2-014"
+        "P2-014",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2888,7 +2911,8 @@
         "Anmol 2026-11-13: write this area's blueprint (harness/data/blueprints/) from photos; the area must read in its own style (for CP: the uniform two storey white colonnade ring, towers behind the outer circle), not as raw OSM shapes. Acceptance: side by side of a reference photo and the same view in game.",
         "Anmol 2026-11-14: compare with how Chandni Chowk looks today (current photos), not only its map. The main road is the redeveloped sandstone street (see P2-047 and decisions.md). Facade colours from the photos.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
-        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch."
+        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch.",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2908,7 +2932,8 @@
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors"
       ],
       "deps": [
-        "P2-014"
+        "P2-014",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2920,7 +2945,8 @@
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
         "Owner photos of GB Road (day and night: decayed upper floors with jali balconies, dense faded hardware shop flex boards, wires): OWNER_PHOTOS.md. Three of the five look like Mumbai or Kolkata: mood only. Respect rule.",
         "Owner photos (2026-11-14): GB Road street view Oct 2025 (dense blue printed flex of bearing and machinery shops on two levels, cable band, white pillar colonnade, jali screens, AC units, rooftop plants), GB Road at night from above, and the Ajmeri Gate in three views (red sandstone arch in grey rubble, octagonal bastion, crenellations, iron grille, small plaza with a tree).",
-        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch."
+        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch.",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -3058,7 +3084,8 @@
       "attempts": 0,
       "notes": [
         "Anmol 2026-11-13 agreed: plan these into P3 (they must be in before the P4 slice): (1) navigation: minimap plus a route line to the destination along the lane graph (GPS style, recalculates on a wrong turn); (2) a phone: contacts, calls and texts that start missions and side jobs; (3) money that matters: fares pay, spending on food, fuel, repairs and the fixer's contacts (light, not a full economy); also make sure audio (horns, engines, crowd, Hindi chatter, radio placeholders), save and load, settings and controller support are covered in P3 or P4.",
-        "Watch Dogs 2 bar (FIDELITY_BAR.md rows 2, 15): plan crowds and traffic to the bar's density (people at life points and moving, parked cars both sides, steady mixed traffic) inside the people 0.6 ms and vehicles 0.4 ms lines. Fold in P2-054 (vehicle meshes, LODs, parked variants) and P2-055 (static life at life points) instead of planning new meshes. Add a look critic task after every 3 to 4 look-affecting P3 tasks (FIDELITY_BAR.md 'The look critic')."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md rows 2, 15): plan crowds and traffic to the bar's density (people at life points and moving, parked cars both sides, steady mixed traffic) inside the people 0.6 ms and vehicles 0.4 ms lines. Fold in P2-054 (vehicle meshes, LODs, parked variants) and P2-055 (static life at life points) instead of planning new meshes. Add a look critic task after every 3 to 4 look-affecting P3 tasks (FIDELITY_BAR.md 'The look critic').",
+        "Audit plan 2026-11-15 (system audit S4): plan the life systems (traffic, crowds, sound) on the seeds the golden street builds (P2-161 lane follower traffic, P2-162 people and ambient sound); every phase must end with something new the owner can play."
       ],
       "created": "2026-11-11T12:33:40.827Z"
     },
@@ -3739,14 +3766,17 @@
         "Verifier reads close shots of Rajiv Chowk and Chandni Chowk entrances"
       ],
       "deps": [
-        "P2-019"
+        "P2-019",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 2,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-12T06:24:46.265Z"
     },
     {
@@ -3951,13 +3981,17 @@
         "Whole bake green with gates explained; frame budget unchanged within 0.3 ms on the city paths",
         "typecheck, npm test and verify --quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-13T10:42:24.428Z"
     },
     {
@@ -3972,14 +4006,17 @@
         "Car tunnels unchanged",
         "Whole bake green with gates explained; typecheck, npm test and verify --quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Anmol 2026-11-13: build from the P2-033 reference variants and the P2-034 kits; no plain box; side by side with a reference photo and a wide shot in the city for consistency (STYLE_BIBLE.md 'Infrastructure')."
+        "Anmol 2026-11-13: build from the P2-033 reference variants and the P2-034 kits; no plain box; side by side with a reference photo and a wide shot in the city for consistency (STYLE_BIBLE.md 'Infrastructure').",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-13T10:51:29.140Z"
     },
@@ -4119,15 +4156,19 @@
     {
       "id": "P2-036",
       "phase": "P2",
-      "title": "Street furniture and signage kit: poles and wires, streetlights, signals, direction boards, bus shelters, barricades, hoardings",
-      "desc": "Gap found for Anmol 2026-11-13. From Delhi references by area: electric poles with tangled wires and transformer boxes (old city dense, Lutyens none), streetlights by area (CP two-arm poles, highmasts at big junctions, Lutyens heritage lamps), traffic signals with countdown timers, green direction boards and gantries, DTC bus shelters, police barricades and jersey barriers, bollards, dustbins, phone and fibre boxes, hoardings and wall ads (invented brands, P2-003 names), political posters. Placed by the street dressing from area profiles (P2-013). Stylised B, instanced.",
+      "title": "Asset library batch 2: the rest of the prop redo list, street furniture and signage as real meshes",
+      "desc": "Rewritten by the audit plan 2026-11-15 (system audit S1, S17, S18; replaces the code kit of P2-110 and the original scope of this task). After the golden street passes (P2-165), take every remaining visible prop kind of the pilot through the asset library and intake (P2-148, P2-150) worst first by critic score: guard hut, barricade, fuel kiosk, e-rickshaw, stand sign, generator, booth, ITO skywalk, Kartavya lantern, subway mouth, AC, roof tank, gate, street lamp, flyover piers and onward (node harness/bin/reality.mjs list), plus the kinds this task first named: electric poles with wires and transformer boxes, streetlights by area, traffic signals with countdown timers, green direction boards and gantries, DTC bus shelters, police barricades and jersey barriers, bollards, dustbins, phone and fibre boxes, hoardings and wall ads (invented brands), political posters; and the missing kinds (bus stop, MCD bin, police booth, tea stall, entrance steps). Wires, poles and other parametric shapes may stay code; everything else is a mesh from CC0 libraries, AI image-to-3D or owner uploads under their contract. Each breakable kind carries its break plan (named parts, collision, mass, strength) for P3. Night lights on lanterns, booths, kiosks, foot over bridges and flyover undersides. Placed by the recipes of P2-013. No real brand or real person on any sign.",
       "accept": [
-        "Kit pieces built from references, each listed with its source",
-        "Each pilot area shows its own furniture mix in a wide shot read by the verifier",
-        "No real brand or real person on any sign",
-        "City perf paths stay inside budget; typecheck, npm test and verify --quick green"
+        "Every prop kind in the pilot has a library entry with source and licence; 0 code-built kinds that are not parametric remain in use (library report)",
+        "Every kind passes intake and has a critic or judge score of 8 with no line under 6, or is listed with its next source",
+        "Each pilot area shows its own furniture mix in walk shots with 0 clone flags",
+        "City perf paths stay inside budget; typecheck, test:godot, npm test and quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-156",
+        "P2-165",
+        "P2-013"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "mentor",
@@ -4268,12 +4309,11 @@
       "id": "P2-040",
       "phase": "P2",
       "title": "Pilot look audit: final look critic before the P2 gate (Watch Dogs 2 bar)",
-      "desc": "Standing check (Anmol 2026-11-13: 'there would be something I am missing out ... you have to find those out'). At the end of P2, before the gate: drive and walk the whole pilot at the play camera in both lights and list everything that looks basic, unfinished, out of scale or inconsistent with the signed look (structures, ground, edges, signage, trees, water, transitions between areas), each with a shot and its place. The orchestrator turns each finding into a task. Repeat at every later phase gate that adds map or look work.  Recurring from 2026-11-14 (decisions.md 'The orchestrator judges the look for Anmol'): this audit is now the LAST of a series of look critics (verifier on Sonnet, harness/design/FIDELITY_BAR.md 'The look critic'). Critics run after every 3 to 4 finished look tasks: P2-051 after P2-010, P2-059, P2-060 and P2-061 later. Standing rule for the orchestrator: when 3 or 4 more look tasks finish after the last critic and none is queued, add the next 'Look critic N' task (task.mjs add, agent verifier, model sonnet, priority 1, deps on those tasks) with the same acceptance. Each critic and this audit answer per shot the Watch Dogs 2 bar question, read dated current photos of the same place and OWNER_EYE.md, and name the weakest FIDELITY_BAR.md row. Here: the whole pilot in all four lights, and every open blocker of the earlier critics re-checked.",
+      "desc": "Standing check (Anmol 2026-11-13: 'there would be something I am missing out ... you have to find those out'). At the end of P2, before the gate: drive and walk the whole pilot at the play camera in both lights and list everything that looks basic, unfinished, out of scale or inconsistent with the signed look (structures, ground, edges, signage, trees, water, transitions between areas), each with a shot and its place. The orchestrator turns each finding into a task. Repeat at every later phase gate that adds map or look work.  Recurring from 2026-11-14 (decisions.md 'The orchestrator judges the look for Anmol'): this audit is now the LAST of a series of look critics (verifier on Sonnet, harness/design/FIDELITY_BAR.md 'The look critic'). Critics run after every 3 to 4 finished look tasks: P2-051 after P2-010, P2-059, P2-060 and P2-061 later. Standing rule for the orchestrator: when 3 or 4 more look tasks finish after the last critic and none is queued, add the next 'Look critic N' task (task.mjs add, agent verifier, model sonnet, priority 1, deps on those tasks) with the same acceptance. Each critic and this audit answer per shot the Watch Dogs 2 bar question, read dated current photos of the same place and OWNER_EYE.md, and name the weakest FIDELITY_BAR.md row. Here: the whole pilot in all four lights, and every open blocker of the earlier critics re-checked.  Audit plan 2026-11-15 (S8): the earlier Sonnet critics P2-051, P2-059, P2-060 and P2-061 are skipped. This audit is now run by the look-judge (P2-136, exam passed in P2-139) on walk shots of every zone (P2-135) in day, dusk and night, against the target board, never on builder-picked shots; the per-shot answer is a comparison with the target frames and the last accepted state.",
       "accept": [
-        "A findings list with at least one shot per finding and its place",
-        "Each finding marked blocker (must fix before the gate) or polish",
-        "Each shot is read beside dated current photos of the same place, OWNER_EYE.md and FIDELITY_BAR.md, and the report answers the Watch Dogs 2 bar question per shot",
-        "Every open blocker of P2-051, P2-059, P2-060 and P2-061 is marked fixed or still open with a shot",
+        "The look-judge (last exam passed) reviews walk shots of every pilot zone in day, dusk and night; reports saved under harness/data/judge/",
+        "Each finding has a shot, its place, its ledger class and blocker or polish (polish only where the player cannot reach)",
+        "Each zone's report compares with its target frames and last accepted state and names where it is weakest",
         "The orchestrator turns every blocker into a task before the P2 gate and lists the ids in the done summary"
       ],
       "deps": [
@@ -4282,7 +4322,9 @@
         "P2-022",
         "P2-023",
         "P2-024",
-        "P2-061"
+        "P2-061",
+        "P2-165",
+        "P2-139"
       ],
       "agent": "verifier",
       "priority": 1,
@@ -4296,7 +4338,8 @@
         "Also sweep harness/design/REALITY_MATCH.md: rescore catalog objects worst first, failures become fix tasks."
       ],
       "created": "2026-11-13T11:54:41.171Z",
-      "model": "sonnet"
+      "model": "sonnet",
+      "order": 820
     },
     {
       "id": "P1-048",
@@ -4523,7 +4566,9 @@
       "title": "Car-free streets look like pedestrian streets; striped bollards",
       "desc": "Follow-up of P2-042: car-free roads still draw lane lines and kerbs like car roads; give them a pedestrian street surface (paving, no lane paint). Bollards get their stripes from the parts kit. The 192 OSM gate nodes inside junctions get a prop or a reason.",
       "accept": [],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
@@ -4532,7 +4577,8 @@
       "notes": [
         "Anmol 2026-11-14: the pedestrian surface must come from photos of each street today (for Chandni Chowk: red sandstone paving). Coordinate with P2-047.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md row 5): pedestrian streets read as worn real paving with joints, stains and patches, not a clean flat colour; use P2-053's wear and detail normals.",
-        "Chandni Chowk surface from owner photos: red sandstone paving wall to wall with carved bollards (OWNER_PHOTOS.md)."
+        "Chandni Chowk surface from owner photos: red sandstone paving wall to wall with carved bollards (OWNER_PHOTOS.md).",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-14T03:52:01.388Z"
     },
@@ -4582,7 +4628,9 @@
       "accept": [
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
@@ -4591,10 +4639,12 @@
       "notes": [
         "Anmol 2026-11-14: every reference photo has its date checked (EXIF, the file page, or visible clues) and written next to it; a photo older than the current state of the place is marked old and never used for surfaces, signs or colours. Before building, check the set actually shows what is needed (the street surface, signs, colours, the view from the player's height); if not, keep searching other free sources until it does. If free photos still do not cover it, register a photo request for Anmol on the dashboard (assets.mjs) and keep working with the best dated set.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md rows 5, 1, 2): the sandstone street needs joint pattern, wear and stains, and the furniture, planters and bollards from the photos; acceptance adds a side by side of 4 views beside the dated photos answering the WD2 bar question. Life on the street comes from P2-055.",
-        "Owner photos confirm: the whole street is red sandstone wall to wall, no asphalt and no kerb, rows of carved octagonal sandstone bollards, central planter beds with nets and terracotta pots, heritage double-arm lamp posts, trilingual name stone, wires still cross. See OWNER_PHOTOS.md (5 photos, day and night)."
+        "Owner photos confirm: the whole street is red sandstone wall to wall, no asphalt and no kerb, rows of carved octagonal sandstone bollards, central planter beds with nets and terracotta pots, heritage double-arm lamp posts, trilingual name stone, wires still cross. See OWNER_PHOTOS.md (5 photos, day and night).",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-14T07:57:09.464Z",
-      "model": "opus"
+      "model": "opus",
+      "order": 810
     },
     {
       "id": "P2-048",
@@ -4694,11 +4744,12 @@
       "agent": "verifier",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
         "Look critics also answer every heading of harness/design/WORLD_LOGIC.md with a shot per finding.",
-        "Also sweep harness/design/REALITY_MATCH.md: rescore catalog objects worst first, failures become fix tasks."
+        "Also sweep harness/design/REALITY_MATCH.md: rescore catalog objects worst first, failures become fix tasks.",
+        "skipped: Superseded by the independent look-judge (system audit S8, AUDIT_PLAN.md): per-task Sonnet critics reading builder-picked shots are what the audit found broken. Replaced by board views per merged look task (P2-084), walk shots (P2-135) and the look-judge with its exam (P2-136, P2-139) per zone asking to become final; its WORLD_LOGIC and REALITY_MATCH sweeps are in the judge report"
       ],
       "created": "2026-11-14T08:58:18.633Z",
       "model": "sonnet",
@@ -4749,7 +4800,8 @@
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors"
       ],
       "deps": [
-        "P2-010"
+        "P2-010",
+        "P2-083"
       ],
       "agent": "builder",
       "priority": 2,
@@ -4758,7 +4810,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-14 (REALITY_MATCH.md 'Image textures vs procedural'): build the anti-tiling texture path every surface uses: fixed texel density, stochastic or rotated tiling, a macro variation layer, near detail fading with distance, rule-placed decals, a repetition check on 60 m shots, and an A/B harness that shows a surface with the procedural and the image texture at 2, 15 and 60 m, day and night.",
-        "Owner 2026-11-14 asked how Watch Dogs 2 does it. Use the same toolbox: trim sheets for the modular building kits (cornices, frames, ledges, pipes, railings on one strip), blended material layers per surface painted by area (clean, peeling, exposed brick, damp) so walls change along their length, parallax or bump depth on brick, cobbles and pavers, and a wetness layer (darker wet surfaces, puddles in dips, reflections) ready for weather."
+        "Owner 2026-11-14 asked how Watch Dogs 2 does it. Use the same toolbox: trim sheets for the modular building kits (cornices, frames, ledges, pipes, railings on one strip), blended material layers per surface painted by area (clean, peeling, exposed brick, damp) so walls change along their length, parallax or bump depth on brick, cobbles and pavers, and a wetness layer (darker wet surfaces, puddles in dips, reflections) ready for weather.",
+        "Audit plan 2026-11-15 (S16): check against the material library output (P2-083) first and drop the parts it already covers; the rest builds on the library, not beside it."
       ],
       "created": "2026-11-14T08:58:18.634Z"
     },
@@ -4802,7 +4855,8 @@
       ],
       "deps": [
         "P2-013",
-        "P2-054"
+        "P2-054",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 2,
@@ -4810,7 +4864,9 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Owner 2026-11-15: shops should feel alive inside: open ground-floor shops get a real 3D shopkeeper at the counter (idle, serving, phone), sometimes a customer at the threshold; cheap layers on the interior-mapped rooms: spinning ceiling fans, a flickering tube light, a TV glow; upper windows occasionally show a moving silhouette or a curtain sway at night. Budget by distance (only the nearest shops get people)."
+        "Owner 2026-11-15: shops should feel alive inside: open ground-floor shops get a real 3D shopkeeper at the counter (idle, serving, phone), sometimes a customer at the threshold; cheap layers on the interior-mapped rooms: spinning ceiling fans, a flickering tube light, a TV glow; upper windows occasionally show a moving silhouette or a curtain sway at night. Budget by distance (only the nearest shops get people).",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Audit plan 2026-11-15 (S4): reuse the golden street life systems (P2-161 vehicles, P2-162 people and sound) for the pilot-wide life points; do not build a second system."
       ],
       "created": "2026-11-14T08:58:18.634Z"
     },
@@ -4860,14 +4916,17 @@
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors"
       ],
       "deps": [
-        "P2-036"
+        "P2-036",
+        "P2-163"
       ],
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Audit plan 2026-11-15 (S16): the AA candidates are measured in the render A/B on the golden street (P2-163); this task applies the winner pilot-wide."
+      ],
       "created": "2026-11-14T08:58:18.634Z"
     },
     {
@@ -4882,14 +4941,17 @@
       ],
       "deps": [
         "P2-036",
-        "P2-037"
+        "P2-037",
+        "P2-165"
       ],
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-14T08:58:18.634Z"
     },
     {
@@ -4911,11 +4973,12 @@
       "agent": "verifier",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
         "Also answer every heading of harness/design/WORLD_LOGIC.md.",
-        "Also sweep harness/design/REALITY_MATCH.md: rescore catalog objects worst first, failures become fix tasks."
+        "Also sweep harness/design/REALITY_MATCH.md: rescore catalog objects worst first, failures become fix tasks.",
+        "skipped: Superseded by the independent look-judge (system audit S8, AUDIT_PLAN.md): per-task Sonnet critics reading builder-picked shots are what the audit found broken. Replaced by board views per merged look task (P2-084), walk shots (P2-135) and the look-judge with its exam (P2-136, P2-139) per zone asking to become final; its WORLD_LOGIC and REALITY_MATCH sweeps are in the judge report"
       ],
       "created": "2026-11-14T08:58:18.634Z",
       "model": "sonnet"
@@ -4939,11 +5002,12 @@
       "agent": "verifier",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
         "Also answer every heading of harness/design/WORLD_LOGIC.md.",
-        "Also sweep harness/design/REALITY_MATCH.md: rescore catalog objects worst first, failures become fix tasks."
+        "Also sweep harness/design/REALITY_MATCH.md: rescore catalog objects worst first, failures become fix tasks.",
+        "skipped: Superseded by the independent look-judge (system audit S8, AUDIT_PLAN.md): per-task Sonnet critics reading builder-picked shots are what the audit found broken. Replaced by board views per merged look task (P2-084), walk shots (P2-135) and the look-judge with its exam (P2-136, P2-139) per zone asking to become final; its WORLD_LOGIC and REALITY_MATCH sweeps are in the judge report"
       ],
       "created": "2026-11-14T08:58:18.634Z",
       "model": "sonnet"
@@ -4967,11 +5031,12 @@
       "agent": "verifier",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
         "Also answer every heading of harness/design/WORLD_LOGIC.md.",
-        "Also sweep harness/design/REALITY_MATCH.md: rescore catalog objects worst first, failures become fix tasks."
+        "Also sweep harness/design/REALITY_MATCH.md: rescore catalog objects worst first, failures become fix tasks.",
+        "skipped: Superseded by the independent look-judge (system audit S8, AUDIT_PLAN.md): per-task Sonnet critics reading builder-picked shots are what the audit found broken. Replaced by board views per merged look task (P2-084), walk shots (P2-135) and the look-judge with its exam (P2-136, P2-139) per zone asking to become final; its WORLD_LOGIC and REALITY_MATCH sweeps are in the judge report"
       ],
       "created": "2026-11-14T08:58:18.634Z",
       "model": "sonnet"
@@ -4980,7 +5045,7 @@
       "id": "P7-001",
       "phase": "P7",
       "title": "Watch Dogs 2 bar for the new centre areas: layers by data and recurring look critics",
-      "desc": "Seed for PLAN_PHASE P7 (harness/design/FIDELITY_BAR.md, OWNER_EYE.md, decisions.md 2026-11-14). Every new area is built to the bar the pilot reached in P2, through the same layers tuned by data (grade, soft wear and detail normals, road surfaces, shop interiors, street life, vehicles, trees and ground cover, motion, night emissives), never by hand-building what a layer does. The planner splits this into: one look critic task (verifier on Sonnet, priority 1) after every 3 to 4 look tasks of the phase, plus a side by side sheet per new area beside dated current photos with the WD2 bar question answered per shot. Lutyens, Khan Market, Lodhi, Nizamuddin, the Ridge and the Yamuna floodplain each have their own look (foliage-heavy areas lean on rows 11 and 12 of the bar). Scope trim 2026-11-15: the new centre areas also include Karol Bagh, Sadar Bazar and Khari Baoli, Daryaganj, Rashtrapati Bhavan, Purana Qila and the Zoo, Raj Ghat, and the south tongue with AIIMS (hospital campus) and Hauz Khas (village, lake, ruins); each gets its own side by side sheet.",
+      "desc": "Seed for PLAN_PHASE P7 (harness/design/FIDELITY_BAR.md, OWNER_EYE.md, decisions.md 2026-11-14). Every new area is built to the bar the pilot reached in P2, through the same layers tuned by data (grade, soft wear and detail normals, road surfaces, shop interiors, street life, vehicles, trees and ground cover, motion, night emissives), never by hand-building what a layer does. The planner splits this into: one look critic task (verifier on Sonnet, priority 1) after every 3 to 4 look tasks of the phase, plus a side by side sheet per new area beside dated current photos with the WD2 bar question answered per shot. Lutyens, Khan Market, Lodhi, Nizamuddin, the Ridge and the Yamuna floodplain each have their own look (foliage-heavy areas lean on rows 11 and 12 of the bar). Scope trim 2026-11-15: the new centre areas also include Karol Bagh, Sadar Bazar and Khari Baoli, Daryaganj, Rashtrapati Bhavan, Purana Qila and the Zoo, Raj Ghat, and the south tongue with AIIMS (hospital campus) and Hauz Khas (village, lake, ruins); each gets its own side by side sheet.  Audit plan 2026-11-15 (system audit S8, S2, S3): look critics are no longer Sonnet verifiers on builder-picked shots. Each place here is judged by the look-judge (P2-136, exam passed) on walk shots (P2-135) against its target board frames, once per zone asking to become final (zones.json, P2-138); only final zones claim the bar.",
       "accept": [
         "The P7 plan has a look critic task after every 3 to 4 look tasks, each with the acceptance of P2-051",
         "Each new area's side by side sheet is read beside dated current photos and passes the WD2 bar question and every OWNER_EYE.md line",
@@ -5000,7 +5065,7 @@
       "id": "P8-001",
       "phase": "P8",
       "title": "Watch Dogs 2 bar for the far south and the corridors: layers by data, speed, and look critics",
-      "desc": "Seed for PLAN_PHASE P8 (FIDELITY_BAR.md, OWNER_EYE.md). Mehrauli with Qutub, Sanjay Van, Khanna's farmhouse, the airport, Gurugram and the corridors get the bar through the same data-driven layers. Corridors at 100 to 200 km/h are judged on distance layering, LOD pop and skyline (bar rows 10 and 14) as much as close detail; Sanjay Van leans on the foliage rows (11 and 12) with LOD and impostors; Gurugram glass towers on reflections and sheen (row 9). The planner adds a look critic task (verifier on Sonnet, priority 1) after every 3 to 4 look tasks and a side by side sheet per area beside dated current photos. Vasant Kunj is not built (scope trim 2026-11-15).",
+      "desc": "Seed for PLAN_PHASE P8 (FIDELITY_BAR.md, OWNER_EYE.md). Mehrauli with Qutub, Sanjay Van, Khanna's farmhouse, the airport, Gurugram and the corridors get the bar through the same data-driven layers. Corridors at 100 to 200 km/h are judged on distance layering, LOD pop and skyline (bar rows 10 and 14) as much as close detail; Sanjay Van leans on the foliage rows (11 and 12) with LOD and impostors; Gurugram glass towers on reflections and sheen (row 9). The planner adds a look critic task (verifier on Sonnet, priority 1) after every 3 to 4 look tasks and a side by side sheet per area beside dated current photos. Vasant Kunj is not built (scope trim 2026-11-15).  Audit plan 2026-11-15 (system audit S8, S2, S3): look critics are no longer Sonnet verifiers on builder-picked shots. Each place here is judged by the look-judge (P2-136, exam passed) on walk shots (P2-135) against its target board frames, once per zone asking to become final (zones.json, P2-138); only final zones claim the bar.",
       "accept": [
         "The P8 plan has a look critic task after every 3 to 4 look tasks, each with the acceptance of P2-051, plus one driving critic at 140 km/h on a corridor",
         "Each new area's side by side sheet passes the WD2 bar question and every OWNER_EYE.md line",
@@ -5020,7 +5085,7 @@
       "id": "P11-001",
       "phase": "P11",
       "title": "Watch Dogs 2 bar for the Act 4 places: the floodplain, the Bela basti, the Loha Pul and the rail yard, with look critics",
-      "desc": "Seed for PLAN_PHASE P11 (FIDELITY_BAR.md, OWNER_EYE.md, GAME.md respect rule). The basti gets the same craft and density as the rich areas: wear and clutter are honest, never mockery. The floodplain at night leans on the water and foliage rows; the Loha Pul on steel and rail detail. The planner adds a look critic task (verifier on Sonnet, priority 1) after every 3 to 4 look tasks and a side by side sheet per area beside dated current photos. No Noida and no Shahdara (scope trim 2026-11-15).",
+      "desc": "Seed for PLAN_PHASE P11 (FIDELITY_BAR.md, OWNER_EYE.md, GAME.md respect rule). The basti gets the same craft and density as the rich areas: wear and clutter are honest, never mockery. The floodplain at night leans on the water and foliage rows; the Loha Pul on steel and rail detail. The planner adds a look critic task (verifier on Sonnet, priority 1) after every 3 to 4 look tasks and a side by side sheet per area beside dated current photos. No Noida and no Shahdara (scope trim 2026-11-15).  Audit plan 2026-11-15 (system audit S8, S2, S3): look critics are no longer Sonnet verifiers on builder-picked shots. Each place here is judged by the look-judge (P2-136, exam passed) on walk shots (P2-135) against its target board frames, once per zone asking to become final (zones.json, P2-138); only final zones claim the bar.",
       "accept": [
         "The P11 plan has a look critic task after every 3 to 4 look tasks, each with the acceptance of P2-051 plus the respect rule check",
         "Each new area's side by side sheet passes the WD2 bar question and every OWNER_EYE.md line",
@@ -5040,7 +5105,7 @@
       "id": "P14-008",
       "phase": "P14",
       "title": "Final look critic: the whole first release map against the Watch Dogs 2 bar",
-      "desc": "Before the release gate (FIDELITY_BAR.md, OWNER_EYE.md). Verifier on Sonnet. One side by side sheet per area of the first release map (pilot, centre, far south, east), each game view beside dated current photos, in golden and night, plus a driving sheet at 140 km/h and an on-foot sheet in a crowded bazaar. Answer the WD2 bar question per shot, re-check every open blocker of earlier critics, and list findings; the orchestrator turns blockers into P14 tasks.",
+      "desc": "Before the release gate (FIDELITY_BAR.md, OWNER_EYE.md). Verifier on Sonnet. One side by side sheet per area of the first release map (pilot, centre, far south, east), each game view beside dated current photos, in golden and night, plus a driving sheet at 140 km/h and an on-foot sheet in a crowded bazaar. Answer the WD2 bar question per shot, re-check every open blocker of earlier critics, and list findings; the orchestrator turns blockers into P14 tasks.  Audit plan 2026-11-15 (system audit S8, S2, S3): look critics are no longer Sonnet verifiers on builder-picked shots. Each place here is judged by the look-judge (P2-136, exam passed) on walk shots (P2-135) against its target board frames, once per zone asking to become final (zones.json, P2-138); only final zones claim the bar.",
       "accept": [
         "Sheets exist under harness/reports/look/ as JPEGs under 2 MB, one per area plus the driving and on-foot sheets",
         "A findings list: place, shot, FIDELITY_BAR.md row, blocker or polish, one-line fix; every blocker becomes a task before the final gate",
@@ -5163,7 +5228,8 @@
         "Add a world logic check: no road marking, kerb or decal is emissive or unshaded (owner 2026-11-14, glowing lane lines at night)."
       ],
       "created": "2026-11-14T11:13:12.256Z",
-      "model": "opus"
+      "model": "opus",
+      "order": 400
     },
     {
       "id": "P2-065",
@@ -5324,14 +5390,17 @@
       "accept": [
         "npm test and verify --quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-153"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Owner 2026-11-15: the same board (Dilli Hindustani Patrika) appears three times on one corner. Sign picks must not repeat within one facade or corner, and rarely within a street."
+        "Owner 2026-11-15: the same board (Dilli Hindustani Patrika) appears three times on one corner. Sign picks must not repeat within one facade or corner, and rarely within a street.",
+        "Audit plan 2026-11-15 (S18): owner uploads are checked on arrival and used in game only after a critic sees them in place (P2-153)."
       ],
       "created": "2026-11-14T17:20:37.299Z",
       "model": "sonnet"
@@ -5452,7 +5521,8 @@
         "Owner 2026-11-15 screenshot (Bittu at a wall): (1) a dark window panel and the painted wall text 'Cab Waiting Bay' sit on the same plane, so the window cuts the paint with a jagged, flickering edge (z-fighting); (2) posters show a grey rectangular backing card around them (decal quad or alpha not cut out); (3) placement logic: wall paint and posters must never sit over a window or opening (a placement rule: decals only on solid wall area, kept clear of openings, doors and signs). Fix all three at the cause in the kits and the decal placer, add the case to the shimmer and overlap check, and add this view to the benchmark board (P2-084)."
       ],
       "created": "2026-11-14T19:42:07.553Z",
-      "model": "sonnet"
+      "model": "sonnet",
+      "order": 410
     },
     {
       "id": "P7-002",
@@ -5529,7 +5599,7 @@
       "notes": [],
       "created": "2026-11-14T20:14:19.452Z",
       "model": "opus",
-      "order": 60
+      "order": 710
     },
     {
       "id": "P2-080",
@@ -5549,7 +5619,8 @@
         "Build the curation as a reusable bake stage that runs for every area, not a one-off for the pilot: the new areas from P7 use it too (DELHI_WORLD.md 'Road curation rule for every area')."
       ],
       "created": "2026-11-14T20:31:22.654Z",
-      "model": "opus"
+      "model": "opus",
+      "order": 720
     },
     {
       "id": "P2-081",
@@ -5599,9 +5670,12 @@
       "id": "P2-083",
       "phase": "P2",
       "title": "Material library and the no-flat-colour check",
-      "desc": "Decision 2026-11-15 (look quality system, part 1). Build one material library for the stylised B look: each entry has albedo detail, normal or parallax depth, roughness, and wear and dirt layers driven by world-space masks (edges, ground contact, rain streaks), with anti-tiling and fixed texel density; sources are code or the owner's images by A/B (REALITY_MATCH image vs procedural). Move every kit (buildings, shopfronts, doors, walls, roads, kerbs, medians, street furniture, tunnels, landmarks) onto library materials. Add a scene check (): sample the visible surfaces in the benchmark and coverage views and fail any surface that is a flat colour (no detail texture or procedural detail above a threshold) or has no wear layer, listing material, mesh and position. Perf inside budget on the M2 preset.  The check is a verify scenario named material_audit (run with verify.mjs --only material_audit).  Hard rule recorded in STYLE_BIBLE.md: the check fails the build; exceptions only HUD and menus, sky and pure light emitters, listed by name.  Lesson from P2-038 (2026-11-15): ground levels (kerbs, raised footpaths, steps, islands) must be real geometry, not paint on flat ground; material_audit also flags a footpath or plaza surface sitting flush with a carriageway with no kerb or edge between them.  Owner 2026-11-15 (CP colonnade night shot): everything looks too clean and sharp. The library and kits must also carry the AAA softening layers: (1) small chamfers or bevels on every hard edge of kit geometry (pillars, walls, steps, kerbs, frames) so edges catch light; (2) contact grime: ambient occlusion plus dirt, damp and dust masks where surfaces meet (wall bases, floor corners, pillar feet, under shopfronts, inside corners), driven by height from the ground and distance to the seam; (3) edge wear on exposed corners (chipped paint, polished stone where hands and feet rub); (4) variation in repeated pieces (tile tone shifts, stains, cracked or replaced tiles, gum and spit marks on footpaths); (5) gradual blends between materials instead of hard lines. The material_audit also flags hard unbevelled edges on kit pieces near the player and seams with no contact layer.  Also (decision 2026-11-15 one consistent fidelity level): research and write measured budgets into FIDELITY_BAR.md from how Watch Dogs 2 and GTA V do it (texel density per distance band, triangle budgets per asset class, trim sheets and decals for facades, interior mapping resolution and softening, LOD distances, draw calls per view), each checked against the M2 frame budget; then apply them to the library and kits so interiors and shells meet at one level.",
+      "desc": "Decision 2026-11-15 (look quality system, part 1). Build one material library for the stylised B look: each entry has albedo detail, normal or parallax depth, roughness, and wear and dirt layers driven by world-space masks (edges, ground contact, rain streaks), with anti-tiling and fixed texel density; sources are code or the owner's images by A/B (REALITY_MATCH image vs procedural). Move every kit (buildings, shopfronts, doors, walls, roads, kerbs, medians, street furniture, tunnels, landmarks) onto library materials. Add a scene check (): sample the visible surfaces in the benchmark and coverage views and fail any surface that is a flat colour (no detail texture or procedural detail above a threshold) or has no wear layer, listing material, mesh and position. Perf inside budget on the M2 preset.  The check is a verify scenario named material_audit (run with verify.mjs --only material_audit).  Hard rule recorded in STYLE_BIBLE.md: the check fails the build; exceptions only HUD and menus, sky and pure light emitters, listed by name.  Lesson from P2-038 (2026-11-15): ground levels (kerbs, raised footpaths, steps, islands) must be real geometry, not paint on flat ground; material_audit also flags a footpath or plaza surface sitting flush with a carriageway with no kerb or edge between them.  Owner 2026-11-15 (CP colonnade night shot): everything looks too clean and sharp. The library and kits must also carry the AAA softening layers: (1) small chamfers or bevels on every hard edge of kit geometry (pillars, walls, steps, kerbs, frames) so edges catch light; (2) contact grime: ambient occlusion plus dirt, damp and dust masks where surfaces meet (wall bases, floor corners, pillar feet, under shopfronts, inside corners), driven by height from the ground and distance to the seam; (3) edge wear on exposed corners (chipped paint, polished stone where hands and feet rub); (4) variation in repeated pieces (tile tone shifts, stains, cracked or replaced tiles, gum and spit marks on footpaths); (5) gradual blends between materials instead of hard lines. The material_audit also flags hard unbevelled edges on kit pieces near the player and seams with no contact layer.  Also (decision 2026-11-15 one consistent fidelity level): research and write measured budgets into FIDELITY_BAR.md from how Watch Dogs 2 and GTA V do it (texel density per distance band, triangle budgets per asset class, trim sheets and decals for facades, interior mapping resolution and softening, LOD distances, draw calls per view), each checked against the M2 frame budget; then apply them to the library and kits so interiors and shells meet at one level.  Audit plan 2026-11-15 (S16, S6, S9): material_audit becomes a bake and quick gate (wired with the other cheap checks in P2-157); its exceptions are a named list.",
       "accept": [
-        "Before and after at the owner's complaint views (doors gali, median ITO, CP colonnade, kerb, tunnel) read better by eye; perf in budget; typecheck, test:godot, quick green"
+        "Before and after at the owner's complaint views (doors gali, median ITO, CP colonnade, kerb, tunnel) read better by eye; perf in budget; typecheck, test:godot, quick green",
+        "material_audit runs in the bake and in verify --quick and fails on a flat-colour or no-wear surface outside the named exception list (fixture test)",
+        "Perf on a quiet machine with load quoted: library materials cost 0.3 ms or less over the old kit materials in city_buildings_busiest; frame p95 at or under warn 10 ms",
+        "Close shots at 1 to 3 m of a wall base, a kerb and a pillar show bevels, contact grime and edge wear (sheet read by the task verifier)"
       ],
       "deps": [],
       "agent": "builder",
@@ -5609,7 +5683,10 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Audit plan 2026-11-15: the acceptance lines added today (bake and quick gate, perf, close shots) apply to step 2.",
+        "Step 1 merged as PR 105. The task stays open for step 2: gali doors, ITO median, night colonnade, tunnel depth, infra and landmark matte to library kinds, audit views into the benchmark board."
+      ],
       "created": "2026-11-14T20:54:41.573Z",
       "model": "fable",
       "order": 30
@@ -5618,21 +5695,23 @@
       "id": "P2-084",
       "phase": "P2",
       "title": "Benchmark board: reference pairs, auto shots, one critic, ranked gap tasks",
-      "desc": "Decision 2026-11-15 (look quality system, parts 2 and 3). harness/data/benchmark.json lists about 40 views by asset class (doors, shutters, walls, roads, kerbs, medians, signs, lamps, trees, vehicles, people, interiors, tunnels, landmarks, sky and light at day, dusk and night) at 2, 15 and 60 m, each with a camera pose, a dated real photo (owner photos and area boards) and a Watch Dogs 2 or GTA V reference frame (local, gitignored). A tool (harness/bin/benchmark.mjs) shoots all views, builds side-by-side sheets (game, real, reference), runs one critic per batch on the single scorecard (shape, scale, material, wear, detail, placement, light, game feel) and writes ranked gaps;  adds the worst gaps as tasks with the view attached. Add every owner screenshot complaint of 2026-11-13 to 15 as a board view (doors, median, yellow night, CP layout, tunnel lights, marigolds, Danny shoulder, sign boards, shop interior). Run at phase gates and weekly (dashboard shows the latest sheet). Safeguard test: a replay on the build before the fixes must flag every one of those owner complaints without being told; only then fold OWNER_EYE, WORLD_LOGIC and REALITY_MATCH into the scorecard.  The tool flag --tasks adds the worst gaps as tasks with the view attached.  Cadence (Anmol 2026-11-15, no pile-up): shots are scripted and free of AI usage. On every merged look task, benchmark.mjs --changed re-shoots only the views affected by the changed files, asset classes and areas, and the task verifier judges those board views instead of its own ad hoc shots (no extra agent). The full board runs at phase gates and weekly as a sweep for drift. The views list grows by asset class and area, about 40 to start, not a fixed limit.  Add the owner z-fighting screenshot of 2026-11-15 (wall paint over a window, poster backing cards) as a board view.  Add a scorecard line: fidelity consistency within a view (no element far more or far less detailed than its neighbours). Owner 2026-11-15: 'if I come close to India Gate, how good does it look? do we have checks for the small things?' Add a close-detail tier to the benchmark: for every landmark and hero building, pairs at touching distance (1 to 3 m) and 10 m against close-up real photos and close-up Watch Dogs 2 or GTA V frames of comparable monuments: carved inscriptions and lettering (INDIA, the names on India Gate), cornices and mouldings, stone joints and weathering, base steps and plinths, lamps, railings, plaques. Scored like props; under 8 becomes a detail task. The validator catalog lists each landmark's detail views.",
+      "desc": "Decision 2026-11-15 (look quality system, parts 2 and 3). harness/data/benchmark.json lists about 40 views by asset class (doors, shutters, walls, roads, kerbs, medians, signs, lamps, trees, vehicles, people, interiors, tunnels, landmarks, sky and light at day, dusk and night) at 2, 15 and 60 m, each with a camera pose, a dated real photo (owner photos and area boards) and a Watch Dogs 2 or GTA V reference frame (local, gitignored). A tool (harness/bin/benchmark.mjs) shoots all views, builds side-by-side sheets (game, real, reference), runs one critic per batch on the single scorecard (shape, scale, material, wear, detail, placement, light, game feel) and writes ranked gaps;  adds the worst gaps as tasks with the view attached. Add every owner screenshot complaint of 2026-11-13 to 15 as a board view (doors, median, yellow night, CP layout, tunnel lights, marigolds, Danny shoulder, sign boards, shop interior). Run at phase gates and weekly (dashboard shows the latest sheet). Safeguard test: a replay on the build before the fixes must flag every one of those owner complaints without being told; only then fold OWNER_EYE, WORLD_LOGIC and REALITY_MATCH into the scorecard.  The tool flag --tasks adds the worst gaps as tasks with the view attached.  Cadence (Anmol 2026-11-15, no pile-up): shots are scripted and free of AI usage. On every merged look task, benchmark.mjs --changed re-shoots only the views affected by the changed files, asset classes and areas, and the task verifier judges those board views instead of its own ad hoc shots (no extra agent). The full board runs at phase gates and weekly as a sweep for drift. The views list grows by asset class and area, about 40 to start, not a fixed limit.  Add the owner z-fighting screenshot of 2026-11-15 (wall paint over a window, poster backing cards) as a board view.  Add a scorecard line: fidelity consistency within a view (no element far more or far less detailed than its neighbours). Owner 2026-11-15: 'if I come close to India Gate, how good does it look? do we have checks for the small things?' Add a close-detail tier to the benchmark: for every landmark and hero building, pairs at touching distance (1 to 3 m) and 10 m against close-up real photos and close-up Watch Dogs 2 or GTA V frames of comparable monuments: carved inscriptions and lettering (INDIA, the names on India Gate), cornices and mouldings, stone joints and weathering, base steps and plinths, lamps, railings, plaques. Scored like props; under 8 becomes a detail task. The validator catalog lists each landmark's detail views.  Audit plan 2026-11-15 (AUDIT_PLAN.md, S2, S8, S9, S11): this board is the base of four later tasks, so keep its file formats stable and documented in BENCHMARK.md: benchmark_rules.json grows into the rule registry (P2-124), benchmark_complaints.json into the complaint ledger (P2-133), the replay into the look-judge entrance exam (P2-139), and benchmark.json views into the target board (P2-143). The critic brief never contains builder-chosen shots or builder scores.",
       "accept": [
-        "Replay on the pre-fix build flags every listed owner complaint; report shows which view caught each"
+        "Replay on the pre-fix build flags every listed owner complaint; report shows which view caught each",
+        "BENCHMARK.md documents the formats of benchmark.json, benchmark_rules.json and benchmark_complaints.json and the replay command, with a schema test for each",
+        "Every rule in benchmark_rules.json has a by field; rules no picture or script checks are listed as not enforced (count printed)",
+        "Critic briefs contain only scripted board shots, never a builder's shots or scores (test)"
       ],
       "deps": [],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
-      "attempts": 1,
+      "status": "todo",
+      "attempts": 0,
       "notes": [],
       "created": "2026-11-14T20:54:43.136Z",
       "model": "opus",
-      "order": 10,
-      "started": "2026-11-15T15:35:02.811Z"
+      "order": 10
     },
     {
       "id": "P2-085",
@@ -5642,13 +5721,17 @@
       "accept": [
         "Close shots clean; tunnel_drive green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 3,
       "kind": "polish",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-14T21:35:08.156Z"
     },
     {
@@ -5659,13 +5742,17 @@
       "accept": [
         "Perf in budget; typecheck, test:godot and quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-14T21:53:34.748Z",
       "model": "opus"
     },
@@ -5677,17 +5764,21 @@
       "accept": [
         "Perf in budget; typecheck, test:godot and quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "From P2-021 and the owner (2026-11-15, the west end of Kartavya Path was a tiny dark blob): Rashtrapati Bhavan must read as the pale palace on raised Raisina Hill, framed by North and South Block (add both as landmarks; ids needed), visible from India Gate through haze. Far silhouettes need a base height (Raisina Hill) and an architectural profile (colonnade, drum, dome, light stone), not a dark slab. Priority within this task."
+        "From P2-021 and the owner (2026-11-15, the west end of Kartavya Path was a tiny dark blob): Rashtrapati Bhavan must read as the pale palace on raised Raisina Hill, framed by North and South Block (add both as landmarks; ids needed), visible from India Gate through haze. Far silhouettes need a base height (Raisina Hill) and an architectural profile (colonnade, drum, dome, light stone), not a dark slab. Priority within this task.",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-14T21:57:03.006Z",
-      "model": "opus"
+      "model": "opus",
+      "order": 800
     },
     {
       "id": "P7-003",
@@ -5719,18 +5810,21 @@
       "accept": [
         "Night views score 8 or more next to the owner photos; lamp cost stays under 0.8 ms"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Owner 2026-11-15 (night shop corner shot): the glow under a lit sign board is a big soft white oval stamped on the shop front (the sign_pool halo), it looks fake. Make board lighting natural: the board's own light falls off from its edge onto the wall and awning with the board's colour, a short soft spill, no oval sprite; tube-lit boards show a slight hot line at the tube only."
+        "Owner 2026-11-15 (night shop corner shot): the glow under a lit sign board is a big soft white oval stamped on the shop front (the sign_pool halo), it looks fake. Make board lighting natural: the board's own light falls off from its edge onto the wall and awning with the board's colour, a short soft spill, no oval sprite; tube-lit boards show a slight hot line at the tube only.",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-14T22:05:34.889Z",
       "model": "opus",
-      "order": 140
+      "order": 790
     },
     {
       "id": "P7-004",
@@ -5819,13 +5913,17 @@
       "accept": [
         "Old city and footpath views score 8 next to the area photo boards; no new hitch on the city paths"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-14T23:50:24.092Z"
     },
     {
@@ -5836,13 +5934,17 @@
       "accept": [
         "Shop views score 8 with fidelity consistency 8; no streaking at any angle"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-15T00:29:10.818Z"
     },
     {
@@ -5854,13 +5956,17 @@
         "Perf in budget; typecheck, test:godot and quick green",
         "Building wraps on a few tall commercial buildings by main roads, shots at 15 m and 60 m day and night; none on heritage or old city buildings (check)"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-15T00:43:02.043Z"
     },
     {
@@ -5871,13 +5977,17 @@
       "accept": [
         "CP band full like the photos; lawns and plots read real at 2, 15 and 60 m; plots triangles at CP under 500k"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-15T01:22:36.337Z"
     },
     {
@@ -5942,7 +6052,8 @@
       "notes": [
         "After merge, run the phase edits in harness/state/plan_P2-090_phase_edits.md, then delete that file."
       ],
-      "created": "2026-11-15T03:12:00.066Z"
+      "created": "2026-11-15T03:12:00.066Z",
+      "order": 130
     },
     {
       "id": "P2-098",
@@ -6001,7 +6112,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner signed the distance rule 2026-11-15: real position within 8 km of India Gate; beyond, 8 km + 0.35 x (real - 8 km) on the true bearing (Qutub ~9.0 km, IGI ~10.7, Cyber City ~11.8). Sketch harness/design/map_sketches/scope_2026-11-15.png."
+      ],
       "created": "2026-11-15T03:12:00.067Z"
     },
     {
@@ -6351,15 +6464,19 @@
       "accept": [
         "perf_baseline draw calls under the warn line; typecheck, test:godot and quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-15T07:18:11.416Z",
-      "order": 130
+      "order": 780
     },
     {
       "id": "P2-102",
@@ -6370,15 +6487,19 @@
         "city_vegetation_cost inside its line; typecheck, npm test and quick green",
         "Tree and bush density per area matches dated photos in side by sides (counts per 100 m of street reported); at least five flower colours across species; cost inside its line"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-15T07:39:42.749Z",
-      "order": 120
+      "order": 770
     },
     {
       "id": "P2-103",
@@ -6494,9 +6615,12 @@
     {
       "id": "P2-108",
       "phase": "P2",
-      "title": "Stable building cost check: median of more pairs, outlier drop",
-      "desc": "From the P2-104 check: city_buildings_busiest passes about 2 runs in 3 at the signed 2 ms (1.71 to 2.09 ms at busiest_40m, 0.89 to 2.34 ms at chandni_street) because the scenario takes 4 A/B pairs and single outliers of 3.5 to 4.7 ms (GPU shared with other work) pull it up; city_surfaces_cost flakes the same way against 0.3 ms. Make both robust: more pairs (8), median, drop the single largest, and report spread; keep the budgets. Then shave about 0.2 ms more from the busiest street if a 3-run check still fails (baked grime texture, one fetch, measured 0.2 to 0.3 ms).",
+      "title": "Perf window: perf only on a quiet machine, same-run reference, median of more pairs",
+      "desc": "From the P2-104 check: city_buildings_busiest passes about 2 runs in 3 at the signed 2 ms (1.71 to 2.09 ms at busiest_40m, 0.89 to 2.34 ms at chandni_street) because the scenario takes 4 A/B pairs and single outliers of 3.5 to 4.7 ms (GPU shared with other work) pull it up; city_surfaces_cost flakes the same way against 0.3 ms. Make both robust: more pairs (8), median, drop the single largest, and report spread; keep the budgets. Then shave about 0.2 ms more from the busiest street if a 3-run check still fails (baked grime texture, one fetch, measured 0.2 to 0.3 ms).  Audit plan 2026-11-15 (system audit S20, target system 12): five tasks chased frame cost measured under load (P2-100, 103, 104, 108 and the P2-010 rerun). Fix it at the cause: perf scenarios read the load average and wait (up to a time limit) for a quiet window under a set load (default 6 on this machine, in kit.config.json) before they measure; a number taken above it is marked not clean and never fails or passes a budget. Perf gates measure a fixed reference scene in the same run and judge the ratio as well as the raw time. Keep the median of 8 pairs with the largest dropped, and report the spread.",
       "accept": [
+        "Perf scenarios print the load at start and wait for the quiet window; a run forced above the limit is marked not clean and does not judge the budget (test)",
+        "city_buildings_busiest and city_surfaces_cost pass 5 runs out of 5 in a quiet window at the signed budgets (printed with load and spread)",
+        "A same-run reference scene is measured and its ratio printed in perf reports",
         "typecheck, npm test and quick green"
       ],
       "deps": [],
@@ -6508,7 +6632,7 @@
       "notes": [],
       "created": "2026-11-15T11:38:43.906Z",
       "model": "sonnet",
-      "order": 50
+      "order": 840
     },
     {
       "id": "P2-109",
@@ -6539,9 +6663,11 @@
       "agent": "builder",
       "priority": 2,
       "kind": "mentor",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: Superseded by the asset library (system audit S1, AUDIT_PLAN.md): registry consolidation moves to P2-149, the first 30 props for the golden street to P2-154 to P2-156, the rest of the prop redo list, missing kinds and break plans to P2-036 rewritten as asset library batch 2; code builds parametric shapes only"
+      ],
       "created": "2026-11-15T12:09:40.933Z",
       "order": 110
     },
@@ -6570,15 +6696,19 @@
       "accept": [
         "Whole bake green if it changes; npm test and quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-15T12:12:50.388Z",
-      "order": 100
+      "order": 760
     },
     {
       "id": "P2-112",
@@ -6588,15 +6718,19 @@
       "accept": [
         "Real mast height and flag size at Central Park; perf inside budget; typecheck, test:godot and quick green"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+      ],
       "created": "2026-11-15T12:13:29.736Z",
-      "order": 80
+      "order": 740
     },
     {
       "id": "P2-113",
@@ -6615,7 +6749,7 @@
       "notes": [],
       "created": "2026-11-15T12:26:32.237Z",
       "model": "sonnet",
-      "order": 30
+      "order": 700
     },
     {
       "id": "P2-114",
@@ -6634,26 +6768,30 @@
       "notes": [],
       "created": "2026-11-15T12:26:32.284Z",
       "model": "sonnet",
-      "order": 40
+      "order": 120
     },
     {
       "id": "P2-115",
       "phase": "P2",
       "title": "Vehicle parts spec and intake check",
-      "desc": "Makeshift today: vehicles come in as single crushed meshes. Write harness/design/VEHICLE_SPEC.md (triangle budgets per role, named parts with pivots: body, four wheels at hub pivots, brake discs, steering wheel, doors if opening, light parts; materials: clear-coat paint, glass, chrome, rubber, interior, emissive lamps; LODs; scale and axes; texture sizes) and an intake check in tools/vehicles that rejects a model missing the parts or over budget, so no new vehicle enters the game without it. Model sonnet.",
+      "desc": "Makeshift today: vehicles come in as single crushed meshes. Write harness/design/VEHICLE_SPEC.md (triangle budgets per role, named parts with pivots: body, four wheels at hub pivots, brake discs, steering wheel, doors if opening, light parts; materials: clear-coat paint, glass, chrome, rubber, interior, emissive lamps; LODs; scale and axes; texture sizes) and an intake check in tools/vehicles that rejects a model missing the parts or over budget, so no new vehicle enters the game without it. Model sonnet.  Audit plan 2026-11-15 (S1, S18): this is the vehicle kind contract of the asset library; the check runs inside the general intake gate (P2-150) as its vehicle rules, not as a separate tool. Golden street traffic (P2-161) uses only vehicles that pass it.",
       "accept": [
-        "VEHICLE_SPEC.md written; intake check rejects a single-mesh car and accepts a parted test model (test)"
+        "VEHICLE_SPEC.md written; intake check rejects a single-mesh car and accepts a parted test model (test)",
+        "tools/assets/intake.mjs --kind vehicle applies the parts spec and writes its report to harness/reports/intake/",
+        "The owner's 20 vehicle models are run through it and each is listed pass or the parts it lacks"
       ],
-      "deps": [],
+      "deps": [
+        "P2-150"
+      ],
       "agent": "builder",
-      "priority": 2,
+      "priority": 1,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T12:28:32.129Z",
       "model": "sonnet",
-      "order": 70
+      "order": 360
     },
     {
       "id": "P2-116",
@@ -6664,17 +6802,20 @@
         "Distance sheets for India Gate, Rashtrapati Bhavan, Red Fort and Jama Masjid: no floating bases, no dark or saturated far levels",
         "Canals at Kartavya Path read as real water at 2, 15 and 60 m, day and night, beside dated photos (reflections, ripples, coping step)"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Owner 2026-11-15 on a Kartavya Path frame: Rashtrapati Bhavan 'seems floating, that's wrong'. The far silhouette hovers above the horizon with sky under it. First item of this task: ground under far landmarks (Raisina Hill rising to the palace, North and South Block), no gap between base and road end."
+        "Owner 2026-11-15 on a Kartavya Path frame: Rashtrapati Bhavan 'seems floating, that's wrong'. The far silhouette hovers above the horizon with sky under it. First item of this task: ground under far landmarks (Raisina Hill rising to the palace, North and South Block), no gap between base and road end.",
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
       ],
       "created": "2026-11-15T12:30:56.154Z",
-      "order": 70
+      "order": 730
     },
     {
       "id": "P2-117",
@@ -6700,7 +6841,10 @@
       "title": "Mouse look while driving (free look with auto recentre)",
       "desc": "Owner 2026-11-15: 'when I move my mouse around while driving, the camera doesn't move.' The chase camera (game/camera/chase_camera.gd) ignores mouse input in vehicles. Add free look like GTA: the mouse (and right stick) orbits the camera around the vehicle (yaw full circle, pitch limited), it holds while the player looks, then eases back behind the vehicle after about 1.5 s of no input or when speed rises; look-behind key still works; no clipping through walls (use the existing collision and wall fade). Tune sensitivity like on-foot. Camera task: run a 5-run flakecheck.",
       "accept": [
-        "typecheck, test:godot and quick green"
+        "typecheck, test:godot and quick green",
+        "Camera stays outside walls and above 0.5 m in 6 orbit poses near walls in a gali and at CP (scenario)",
+        "With no mouse input the camera eases back behind the vehicle within 2 s at speed (scenario measures the yaw error)",
+        "5-run flakecheck of the new scenarios passes"
       ],
       "deps": [],
       "agent": "builder",
@@ -6709,7 +6853,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [],
-      "created": "2026-11-15T12:43:08.183Z"
+      "created": "2026-11-15T12:43:08.183Z",
+      "order": 850
     },
     {
       "id": "P2-119",
@@ -6748,22 +6893,31 @@
       "agent": "planner",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "Owner: run only once the reel engine (P2-119) is complete, on Fable; a first attempt was stopped early at his request. Inputs ready: harness/reports/reels/OWNER_FEEDBACK.md (his words)."
       ],
       "created": "2026-11-15T14:03:41.221Z",
       "model": "fable",
-      "started": "2026-11-15T15:34:38.489Z"
+      "started": "2026-11-15T15:34:38.489Z",
+      "done": "2026-11-15T15:47:30.617Z",
+      "summary": "Fable audit of the finished reel engine: 27 findings R1 to R27, the owner brief, the target design and the path to a first postable reel (harness/design/audits/2026-11-15_REEL_AUDIT.md, published as a private page). Builder's 6/10 sample rescored 3/10 by the auditor.",
+      "commit": "5f55add"
     },
     {
       "id": "P2-121",
       "phase": "P2",
       "title": "District zoning map: which buildings belong where, with transitions (the style heat map)",
-      "desc": "Owner 2026-11-15: near India Gate he sees old-school residential and commercial blocks like CP or Paharganj, but the real area is Lutyens and princely Delhi (Hyderabad House, Jaipur House now the NGMA, Baroda House, Patiala House, Bikaner House, the Central Vista offices, bungalows behind hedges). He wants a proper heat map of which area has which kind of building and how areas blend, maybe a 1 to 2 km grid, or a better way big games use. Today: harness/data/areas has only 11 hand-drawn area polygons and a 100 m rule grid derived from OSM tags (rule_cells.json); the grid is salt-and-pepper noisy (current map in the owner's Downloads as kalesh_zoning_now.png) and has no Lutyens or princely archetype, so everything near India Gate falls to mixed_midrise or low_density_compounds and renders as generic blocks. Do it the way open-world games do (district or zone maps with a building set per zone, blend borders, hand-placed hero buildings): (1) a district map covering the whole pilot as smooth zones from real land use, satellite and photos, no zone smaller than about 4 hectares, majority filter to remove speckle, curated by hand where the data is wrong; (2) new archetypes with their kits: lutyens_bungalow (white plaster bungalows behind hedges and gates on big plots), lutyens_government and princely houses (domed, colonnaded, sandstone, big forecourts), central_vista_offices; (3) the princely houses as named landmark-tier buildings at their real places; (4) transition belts of 100 to 250 m where archetype weights blend (height, plot size, palette, details), never a hard line; (5) the heat map as an image and a dashboard page for the owner, with each zone's name and building set, plus a check that fails a building whose kit does not belong to its zone. Rebake, plots and vegetation after.",
+      "desc": "Owner 2026-11-15: near India Gate he sees old-school residential and commercial blocks like CP or Paharganj, but the real area is Lutyens and princely Delhi (Hyderabad House, Jaipur House now the NGMA, Baroda House, Patiala House, Bikaner House, the Central Vista offices, bungalows behind hedges). He wants a proper heat map of which area has which kind of building and how areas blend, maybe a 1 to 2 km grid, or a better way big games use. Today: harness/data/areas has only 11 hand-drawn area polygons and a 100 m rule grid derived from OSM tags (rule_cells.json); the grid is salt-and-pepper noisy (current map in the owner's Downloads as kalesh_zoning_now.png) and has no Lutyens or princely archetype, so everything near India Gate falls to mixed_midrise or low_density_compounds and renders as generic blocks. Do it the way open-world games do (district or zone maps with a building set per zone, blend borders, hand-placed hero buildings): (1) a district map covering the whole pilot as smooth zones from real land use, satellite and photos, no zone smaller than about 4 hectares, majority filter to remove speckle, curated by hand where the data is wrong; (2) new archetypes with their kits: lutyens_bungalow (white plaster bungalows behind hedges and gates on big plots), lutyens_government and princely houses (domed, colonnaded, sandstone, big forecourts), central_vista_offices; (3) the princely houses as named landmark-tier buildings at their real places; (4) transition belts of 100 to 250 m where archetype weights blend (height, plot size, palette, details), never a hard line; (5) the heat map as an image and a dashboard page for the owner, with each zone's name and building set, plus a check that fails a building whose kit does not belong to its zone. Rebake, plots and vegetation after.  Audit plan 2026-11-15 (S14, S15, target system 5): make the district map a district bible as data: per district its building set, plot pattern, street section, planting, prop recipe and target frames (target_board.json), plus blend belts. The zone-fit check covers buildings, props and plants, runs in the bake (wired with the cheap checks in P2-157), and loads each layout study's facts file (P2-147). An area cannot leave blockout without its blueprint. The district zones replace the 11 area polygons in zones.json (P2-138).",
       "accept": [
-        "Whole bake green; npm test and quick green"
+        "Heat map of the whole pilot with named zones and transition belts, shown on the dashboard; no speckle (no isolated zone under 4 ha)",
+        "Near India Gate and along the Lutyens edge: bungalows, princely houses and government blocks only, side by side with dated photos at 15 and 60 m; zone-fit check 0 failures",
+        "Princely houses (Hyderabad, Jaipur, Baroda, Patiala, Bikaner) placed at their real sites as named buildings",
+        "Whole bake green; npm test and quick green",
+        "harness/data/districts.json holds, per district, building set, plot pattern, street section, planting, prop recipe and target frame ids (schema test)",
+        "Zone-fit fails a fixture prop and a fixture plant of the wrong district and a layout-study fact breach (tests); 0 failures on the pilot after the rebake",
+        "zones.json lists the district zones"
       ],
       "deps": [],
       "agent": "builder",
@@ -6774,7 +6928,7 @@
       "notes": [],
       "created": "2026-11-15T15:28:28.341Z",
       "model": "fable",
-      "order": 20
+      "order": 420
     },
     {
       "id": "P2-122",
@@ -6788,11 +6942,1477 @@
       "agent": "planner",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
+      "status": "done",
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T15:31:54.259Z",
-      "model": "fable"
+      "model": "fable",
+      "done": "2026-11-15T15:46:45.374Z",
+      "summary": "Unbiased Fable audit of the whole system written (harness/reports/audits/SYSTEM_AUDIT.md, published as a private page): 25 findings S1 to S25 with system-level fixes, a direction verdict, the first five changes. First fix applied at once: repeated --accept flags were silently dropped (only the last kept); they now add up.",
+      "commit": "1b334af"
+    },
+    {
+      "id": "P2-123",
+      "phase": "P2",
+      "title": "Map gameplay audit: size, density, places missing or unneeded, playability",
+      "desc": "Owner 2026-11-15: is the map good enough, too big or too small, made so it is gameable? The system audit (harness/design/audits/2026-11-15_SYSTEM_AUDIT.md, S3 wide before deep, the 68 km2 limit) judged the build process, not the map as a play space. Unbiased Fable audit of the map design: total size and each district against GTA V (Los Santos), Watch Dogs 2 (Bay Area) and smaller dense open worlds (Yakuza Kamurocho, Mafia, Sleeping Dogs); drive and walk times between the places missions use (GAME.md mission list, the three lives); density of things to do per km2; landmark spacing and sightlines for navigation; road network fun (chases, shortcuts, galis, flyovers); the signed distance rule (8 km + 0.35); what to cut, shrink or densify; and how the golden street and district zoning fit. Do not wait for the plan of the two earlier audits to finish; do not edit the map. Run only after the weekly reset (usage saver).",
+      "accept": [
+        "harness/design/audits/MAP_AUDIT.md with a verdict (too big, right, too small, per district), measured drive times, density per km2 against the reference games, and ranked findings M1... each with a system-level fix",
+        "Owner decisions listed with recommended defaults; published as a private page linked from the dashboard"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "done",
+      "attempts": 1,
+      "notes": [
+        "Owner 2026-11-15: run now on Fable (his explicit say, overrides the usage saver for this one agent)."
+      ],
+      "created": "2026-11-15T16:08:26.016Z",
+      "model": "fable",
+      "started": "2026-11-15T16:10:12.190Z",
+      "order": 830,
+      "done": "2026-11-15T16:30:36.873Z",
+      "summary": "Fable map audit written (harness/design/audits/2026-11-15_MAP_AUDIT.md, published as a private page): too big by about 3x, plan by block purpose, first slice the M01 route, 14 findings and 12 owner decisions; follow-up planning task added.",
+      "commit": "a0f6782"
+    },
+    {
+      "id": "P2-124",
+      "phase": "P2",
+      "title": "Rule registry: every rule a row with its check; rules nothing enforces are shown",
+      "desc": "System audit S9 and S10 (first change 1; plan in harness/design/audits/AUDIT_PLAN.md). Extend harness/data/benchmark_rules.json (P2-084) into one rule registry, harness/data/rules.json, covering every rule in OWNER_EYE.md, WORLD_LOGIC.md, REALITY_MATCH.md, VERIFY.md, FIDELITY_BAR.md, STYLE_BIBLE.md, REELS.md and CINEMATOGRAPHY.md, not only the ones a picture can show. Each row: id, the rule in one line, class (the complaint classes of the ledger), source file and line, enforced_by (a script check id, a critic question id, or none), status (enforced, pending with the task id that will build the check, not_enforced), last_caught (date and what). harness/bin/rules.mjs lists, validates (every check id resolves to a real scenario, script or critic question) and prints counts by status. The dashboard shows not-enforced rules in red. The rule files stay as the human text; tools read the registry.",
+      "accept": [
+        "rules.json covers every rule line of the eight files: rules.mjs coverage prints 0 unmapped lines (test with a fixture file)",
+        "Every row with enforced_by set resolves to an existing check or critic question: rules.mjs validate exits 0, and a test proves a bad id fails",
+        "The dashboard lists not-enforced and pending rules with their task ids",
+        "npm test and verify --quick green"
+      ],
+      "deps": [
+        "P2-084"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.440Z",
+      "model": "sonnet",
+      "order": 40
+    },
+    {
+      "id": "P2-125",
+      "phase": "P2",
+      "title": "Agent files rewritten for Kalesh: Godot, the look files, the Props page, one severity rule",
+      "desc": "System audit S10, S4, S24 (first change 1). The agent files in .claude/agents (builder, verifier, planner, art-director, art-reviewer, content-writer, director, editor) were written for the generic kit on day 1; the verifier still says it runs the game in a real browser, and none names OWNER_EYE.md, FIDELITY_BAR.md, REALITY_MATCH.md, WORLD_LOGIC.md or Godot. Rewrite each once for this game: Godot 4 and the harness commands that drive it, the rule digest from task.mjs brief (rule registry), the target board and benchmark board, the Props page and reality scores, the four look files by name, and that makers never score their own work (S8). Fix the contradiction between the VERIFY.md severity rule (close-up flaws are polish and never fail a task) and OWNER_EYE.md (close range counts): a close range flaw in a view the player can reach is a blocker; polish is only for views the player cannot reach. Planner file: check every phase against 'can the owner play something new at the end of it' (S4) and update the honest ceiling page at every phase gate (S24). Each file points at the digest instead of copying rules.",
+      "accept": [
+        "grep finds 0 mentions of 'real browser' or window.__game in .claude/agents/*.md, and each file names Godot and task.mjs brief",
+        "VERIFY.md severity rule and OWNER_EYE.md say the same thing about close range (both lines quoted in the summary)",
+        "planner.md has the playable-at-phase-end check and the honest page update step",
+        "Each agent file is 6 KB or less (wc -c printed)"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.441Z",
+      "order": 50
+    },
+    {
+      "id": "P2-126",
+      "phase": "P2",
+      "title": "task.mjs brief: generated briefs with a one-page rule digest, and a launch check",
+      "desc": "System audit S10 and target system 8 (first change 1). Add `task.mjs brief <id>` that prints the full agent brief for a task from its type: the task text, a rule digest generated from the rule registry for that type and area (one page, hard cap about 6 KB: adding a rule means merging or removing one), the target board frames for the task's zone once the target board exists, the acceptance template of its type, the knowledge and READ_MAP sections for its area, and the current mode lines. It ends with a stamp line (task id plus a hash of the digest). Add a PreToolUse hook in .claude/hooks that rejects an Agent launch for a builder, verifier, director or editor whose prompt has no fresh stamp. Update the brief template in the project rules to say: use task.mjs brief.",
+      "accept": [
+        "task.mjs brief prints a brief whose digest is 6 KB or less for a look, area, tooling, map and reel task (test over five fixture tasks)",
+        "The hook rejects an Agent call for a builder without the stamp and lets one with a fresh stamp through (node test of the hook script)",
+        "A rule added to rules.json shows in the next brief of a matching task with no other change (test)",
+        "The project rules brief template points at task.mjs brief; npm test and quick green"
+      ],
+      "deps": [
+        "P2-124"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.441Z",
+      "model": "sonnet",
+      "order": 60
+    },
+    {
+      "id": "P2-127",
+      "phase": "P2",
+      "title": "Consolidate decisions, journal and knowledge files to their size limits",
+      "desc": "System audit S21, S2, S24 (first change 1). decisions.md is about 200 KB, journal.md about 202 KB, knowledge/world-and-map.md about 100 KB and rendering-and-look.md 34 KB, against the 12 KB rule. Planner in CONSOLIDATE mode: move older decisions into decisions_archive.md with a one-line index; where two decisions contradict (for example 'stop adding a rule per owner complaint' and 'every note becomes a rule'), keep only the current one and say which it replaced; bring the honest ceiling of 10 Nov back from the archive into current decisions with today's restatement; rotate journal.md into a dated archive file; merge and prune each knowledge file. Nothing leaves git history.",
+      "accept": [
+        "decisions.md, knowledge.md and every knowledge/<area>.md are 12 KB or less; journal.md is 30 KB or less (wc -c printed)",
+        "No two current decisions contradict; the summary lists each pair resolved and which line won",
+        "The honest ceiling sentence is in current decisions.md with its date"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.441Z",
+      "order": 70
+    },
+    {
+      "id": "P2-128",
+      "phase": "P2",
+      "title": "Size checks hold new work when memory files overgrow; modes in one settings file",
+      "desc": "System audit S21 and S8 (first change 1). (1) task.mjs status prints a SIZE line, and next prints CONSOLIDATE_DUE (spawn the planner in CONSOLIDATE mode) before handing out new tasks when decisions.md, knowledge.md or any knowledge/<area>.md is over 12 KB, or journal.md over 30 KB. (2) Move the switchable modes out of the project rules into harness/state/modes.json: one entry each with name, on or off, date, the owner's words and what it changes; task.mjs, heavylock.mjs and the dashboard read it; the project rules keep one line pointing at it. (3) Replace the LOW USAGE MODE verifier line for look judging with the zone judge pattern (decision 2026-11-15 'Audit plan'): look tasks are judged on their board views and walk shots by scripts plus the task verifier; the strong independent judge runs once per zone asking to become final, not per task. It takes effect at the weekly reset.",
+      "accept": [
+        "next prints CONSOLIDATE_DUE when a fixture decisions.md is over 12 KB and a normal task when under (test)",
+        "modes.json holds every current mode with date and words; status prints the ON modes; the mode section of the project rules is 2 KB or less",
+        "The look judging entry in modes.json matches the audit plan decision",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-127"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.441Z",
+      "model": "sonnet",
+      "order": 80
+    },
+    {
+      "id": "P2-129",
+      "phase": "P2",
+      "title": "task.mjs partial state: one open partial per lane, gates fail on open partials",
+      "desc": "System audit S5 and target system 9 (first change 2). Add a status partial: `task.mjs partial <id> --reason \"...\" --followup <id>` for a task merged below its bar. A partial opened from today counts against a limit of one per lane (main, map, reel): while a lane has one, next does not hand out new look, area or prop work in that lane, only the partial's follow-up or non-look tasks. task.mjs gate fails while any partial in the phase is open. status and the dashboard show partials as debt, not progress (the done count excludes them). Mark the 13 tasks the audit lists (P2-021, 035, 037, 038, 054, 056, 075, 082, 095, 096, 100, 103, 106) as partial with their follow-up ids. These 13 are legacy debt: they show on the dashboard and gate the phase, but they do not count against the per-lane limit, because their follow-ups wait for the golden street gate (decision 2026-11-15 'Audit plan').",
+      "accept": [
+        "Tests: a new partial blocks a new look task in the same lane, allows its follow-up and a tooling task; gate fails with an open partial",
+        "The 13 listed tasks show status partial with a follow-up id; status prints done and partial counts separately",
+        "The dashboard shows a Debt list with the 13 and their follow-ups",
+        "npm test and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.441Z",
+      "model": "sonnet",
+      "order": 90
+    },
+    {
+      "id": "P2-130",
+      "phase": "P2",
+      "title": "task.mjs enforces dependencies, and a new approach after a failed round",
+      "desc": "System audit S5 and S22 (first change 2). (1) start and done refuse a task whose deps are not done or skipped (P2-021 was finished while P2-014 and P2-016 were todo); an override needs --force-deps \"reason\", which is journaled and shown on the dashboard. (2) After one failed round on a look, area or prop task, the next start needs --approach \"...\" naming a different asset source or technique from the one in the notes; the same approach twice is refused. (3) A report lists done tasks whose deps were open when they closed.",
+      "accept": [
+        "Tests: start and done refuse open deps; --force-deps works and is journaled",
+        "Test: a second start after fail without --approach is refused for a look task and allowed for a tooling task",
+        "The done-with-open-deps report lists P2-021",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-129"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.441Z",
+      "model": "sonnet",
+      "order": 100
+    },
+    {
+      "id": "P2-131",
+      "phase": "P2",
+      "title": "Acceptance templates by task type, attached by task.mjs; weak open tasks fixed",
+      "desc": "System audit S6 (first change 2). harness/data/accept_templates.json holds fixed acceptance lines per type: look, area, landmark, prop, vehicle, map, tooling, reel, bug, content, planner. Look: passes the target frame comparison on its board views; every object in view has a passing library score from a critic or judge; random walk shots of the changed zone pass the scripted checks; close range shots (1 to 3 m) pass; the owner's original complaint view is re-shot and passes. Area and landmark add: layout study, blueprint and target frames exist; zone-fit check 0 failures. task.mjs add and add-json take --type (type in JSON) and append the template; they refuse a look, area, landmark or prop task without a type. Lines whose check is not built yet are written as (pending: <task id>) and become hard when the rule registry marks the check enforced. Then apply the templates to every open task (44 of 76 mentor tasks and 17 of 21 bug tasks have one acceptance line or none today).",
+      "accept": [
+        "Tests: add --type look appends the look lines; a look task without --type is refused; add-json with type works",
+        "Every open task in P2 to P14 has a type and at least 3 acceptance lines (a check script prints 0 offenders)",
+        "Pending lines name the task that builds their check",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-130",
+        "P2-124"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.441Z",
+      "model": "sonnet",
+      "order": 110
+    },
+    {
+      "id": "P2-132",
+      "phase": "P2",
+      "title": "Promises list: every 'from now on' reply is tracked until it is true",
+      "desc": "System audit S12 and target system 13. Add `task.mjs promise add \"text\" --by <rule id or task id>`, `promise list` and `promise kept <id>`. inbox-ack refuses a reply that promises a standing behaviour ('from now on', 'every task', 'always', 'will check') unless --promise <id> is given. status prints how many promises are not yet true; the dashboard lists them with age. Backfill the broken promises the audit names: the replies to message 215 (a look critic every few tasks), 254 (every builder, verifier and critic uses the reality scores) and 273 (I own the look call), each tied to the task that will make it true.",
+      "accept": [
+        "Tests: promise add, list and kept; inbox-ack with 'from now on' and no --promise is refused",
+        "The three backfilled promises show on the dashboard with their tasks",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-130"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.441Z",
+      "model": "sonnet",
+      "order": 140
+    },
+    {
+      "id": "P2-133",
+      "phase": "P2",
+      "title": "Complaint ledger: classes, permanent test views and a repeat counter",
+      "desc": "System audit S11 and target system 10 (first change 3). Extend harness/data/benchmark_complaints.json (P2-084) into the complaint ledger: every owner look complaint (all of 13 to 15 Nov, about 53) with its class (not from real photos, flat surface, toy prop, light with no logic, too clean, empty, half done, floating, z-fighting, clone or pattern, wrong district, wrong scale, close range detail, reel), the owner's screenshot, its view pose (a board view re-shot on every relevant change by benchmark.mjs --changed), the rule registry row, and the check that should have caught it. A complaint counts as caught only when its check flags the old build. The dashboard shows repeats per class per week (target zero). A repeat in a class that already has an enforced check opens a priority 1 bug on the check itself (the ledger script runs task.mjs add --kind bug).",
+      "accept": [
+        "Every look complaint of 13 to 15 Nov is in the ledger with a class and a view: ledger coverage against inbox.jsonl prints 0 missing",
+        "The dashboard shows repeats per class per week",
+        "Test: a new complaint in a class with an enforced check creates a priority 1 bug task on that check",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-084",
+        "P2-124"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 150
+    },
+    {
+      "id": "P2-134",
+      "phase": "P2",
+      "title": "Inbox triage: broken, known class, new class or direction, shown to the owner",
+      "desc": "System audit S7 and S11. inbox-ack takes --triage broken|known|newclass|direction. broken: a priority 1 bug that may jump the queue. known: attached to its complaint ledger class as evidence, no new task. newclass: a rule registry row and a check task first, then the instance fix with a dep on the check. direction: a REPLAN item for the planner at the next task boundary. Owner notes no longer go to the front of the queue by default; the plan keeps its capacity. The dashboard shows each note with where it landed and when it will be worked. Rewrite loop step 2 of the project rules to match.",
+      "accept": [
+        "Tests: each triage kind does what it says (bug task, ledger entry, rule row plus check task with a dep, replan item)",
+        "inbox-ack without --triage is refused",
+        "The dashboard Inbox view shows the triage kind and the task or class per note",
+        "Loop step 2 of the project rules describes the four kinds; npm test and quick green"
+      ],
+      "deps": [
+        "P2-133",
+        "P2-132"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 160
+    },
+    {
+      "id": "P2-135",
+      "phase": "P2",
+      "title": "Walk shots: scripted shots every few metres of a zone, plus a clone and pattern check",
+      "desc": "System audit S8 and S17. harness/bin/walkshots.mjs <zone> walks the footpaths and roads of a zone and shoots every 10 m at 2, 15 and 60 m camera distance, by day and night, with seeded random headings, so no judge sees builder-picked shots. It runs the board auto checks (cast, flat, speckle, flicker, sheen) on every shot. Add a clone and pattern check: identical trees or props in view (same mesh, scale and rotation), props in straight rows at fixed spacing, zigzag planting, measured from the placement data and from the image. Output: a contact sheet and walk.json with flags per shot.",
+      "accept": [
+        "walkshots.mjs on the India Gate zone writes at least 60 shots by day and night with poses and flags (count printed)",
+        "The clone check flags the identical trees and zigzag bushes at India Gate (owner message 418) on the build before their fix",
+        "Runs off screen under the heavy lock with 0 console errors; npm test and quick green"
+      ],
+      "deps": [
+        "P2-084"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 170
+    },
+    {
+      "id": "P2-136",
+      "phase": "P2",
+      "title": "Independent art director: the look-judge agent and its blind review packet",
+      "desc": "System audit S8, S24 and target system 7 (first change 3). New agent .claude/agents/look-judge.md (strong model, Opus; used rarely: once per zone that asks to become final, at phase gates, and for the golden street). It never sees a builder's shots or summary. harness/bin/judge.mjs <zone> builds a blind packet: walk shots, board views of the zone, the target board frames and dated photos, the last accepted state of the zone, and the rule digest, with builds unlabelled. The judge writes harness/data/judge/<zone>/<date>.json: per view a comparison (closer to the target than the last accepted state: yes or no, and where it is weakest), findings by ledger class, every WORLD_LOGIC.md heading answered, catalog objects in view rescored worst first (REALITY_MATCH.md), a verdict (final or not) and reasons. Scores are comparisons, not absolute numbers. Its verdict is the only way a zone becomes final. Replaces the per-task Sonnet look critics P2-051, P2-059, P2-060 and P2-061 (skipped).",
+      "accept": [
+        "look-judge.md exists; judge.mjs builds a packet with no builder shot or summary in it (test checks the file sources)",
+        "The orchestrator runs the judge once on the India Gate packet and a report with a comparison per view and a verdict is saved (after the weekly reset)",
+        "The report format is documented in BENCHMARK.md; npm test and quick green"
+      ],
+      "deps": [
+        "P2-135",
+        "P2-084",
+        "P2-124"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 180
+    },
+    {
+      "id": "P2-137",
+      "phase": "P2",
+      "title": "Reality scores only from independent judges; builder self-scores marked unverified",
+      "desc": "System audit S8 and S17. All 42 entries in harness/data/reality_scores.json are builder self-scores. reality.mjs records a scorer (builder, critic, judge, owner); only critic, judge and owner scores count for pass and for placement; builder scores show as unverified on the Props page. A builder can no longer write a counting score.",
+      "accept": [
+        "Tests: a builder score does not count as a pass; a judge score does",
+        "The Props page shows the 42 scores as unverified with a scorer column",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-136"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 190
+    },
+    {
+      "id": "P2-138",
+      "phase": "P2",
+      "title": "Zone states: blockout or final for every place, final only through the judge",
+      "desc": "System audit S3 and target system 2 (first change 4). harness/data/zones.json lists every zone of the pilot (the 11 area polygons until the district map of P2-121 lands, then its zones) with state blockout or final, the judge report that made it final, and the date. Everything is blockout today. `node harness/bin/zones.mjs final <zone>` refuses without a passing judge report from a judge whose last exam passed. Shots, reels and the play copy read the state; the dashboard map shows it.",
+      "accept": [
+        "zones.json lists every zone as blockout; zones.mjs final refuses without a judge report and a passed exam (tests)",
+        "The dashboard map colours final and blockout zones",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-124"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 200
+    },
+    {
+      "id": "P2-139",
+      "phase": "P2",
+      "title": "The judge's entrance exam: the owner's past complaints mixed with good frames",
+      "desc": "System audit S8 (first change 3); the P2-084 safeguard replay becomes the entrance test. `judge.mjs exam` builds a calibration set: the owner's complaint screenshots and views of 13 to 15 Nov from the complaint ledger, on the builds before their fixes, mixed with frames that passed (owner approvals and real photos), shuffled and unlabelled. The look-judge must flag every complaint for the owner's reason (finding matches the ledger class and match words) and pass at least 80 percent of the good frames. Until it passes, its verdicts do not count. The exam re-runs whenever look-judge.md or the rule digest changes. Run after the weekly reset (usage saver).",
+      "accept": [
+        "The exam set holds every ledger complaint and at least as many good frames (counts printed)",
+        "The result is saved in harness/data/judge_exam.json; zones.mjs final refuses while the last exam failed (test)",
+        "The judge passes the exam, or the summary lists each missed complaint and the change made to look-judge.md, followed by a passing rerun"
+      ],
+      "deps": [
+        "P2-136",
+        "P2-133",
+        "P2-138"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 210
+    },
+    {
+      "id": "P2-140",
+      "phase": "P2",
+      "title": "Two feeds on the dashboard: work in progress, and ready for your eye",
+      "desc": "System audit S23 and reel audit R25 (first change 3). Split the dashboard into 'Work in progress, not for review' (the live builder strip, reel drafts stamped DRAFT, every partial) and 'Ready for your eye' (only what the look-judge or the reel critic passed, each as a side by side with the target frames and dated photos, with a three-line report). Reel folders and draft renders never show unstamped in the live strip. The play copy opens on a map that marks final and blockout zones. Only the second feed asks for the owner's opinion.",
+      "accept": [
+        "The dashboard has the two feeds; a reel draft folder shows only in work in progress with a DRAFT stamp (test on the page data)",
+        "The Ready feed lists only items with a passing judge or critic report (test)",
+        "The play copy map marks final and blockout zones (shot read)",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-136",
+        "P2-138"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 220
+    },
+    {
+      "id": "P2-141",
+      "phase": "P2",
+      "title": "Standing pages: the honest ceiling, promises, and Audits and Answers",
+      "desc": "System audit S24, S25 and S12. Dashboard page 'Honest status': the current honest ceiling (from decisions.md, restated: close to Watch Dogs 2 in the best areas at the best time of day, less in the average street, not GTA V density), the map size the measured cost per street supports (filled after the golden street), the final and blockout zones, and the promises not yet true. Page 'Audits and Answers': every audit in harness/design/audits/, long answer and decision the owner asked for, by date, with links. The planner updates the ceiling at each phase gate.",
+      "accept": [
+        "Both pages render from files, with no number typed into the page (test on the page data)",
+        "The system audit, the reel audit and AUDIT_PLAN.md are listed with dates",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-132",
+        "P2-127"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 230
+    },
+    {
+      "id": "P2-142",
+      "phase": "P2",
+      "title": "Process registry and reaper: every agent and shell registered with its task and purpose",
+      "desc": "System audit S20 and target system 12. harness/bin/procs.mjs: every agent and long shell registers pid, task id, a one-line purpose and start time (heavylock.mjs and verify register themselves). A reaper (procs.mjs reap, run by the orchestrator after every agent and by task.mjs done) kills processes whose task is no longer doing, and orphan Godot, ffmpeg, Remotion and Chromium processes older than their owner. The dashboard shows each running process with its purpose and age, answering 'what is running' without the owner asking.",
+      "accept": [
+        "Tests: register, list, and reap kills a fake orphan and keeps a live one",
+        "The dashboard Processes view shows purpose and age for each entry",
+        "task.mjs done runs the reaper; npm test and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 240
+    },
+    {
+      "id": "P2-143",
+      "phase": "P2",
+      "title": "Target board: the single picture target per district and light, signed frame by frame",
+      "desc": "System audit S2 and target system 1 (first change 4). Extend the benchmark board (P2-084) into the target board, harness/data/target_board.json: per district and light (day, dusk, night) 2 or 3 Watch Dogs 2 or GTA V frames (local, gitignored under harness/design/reference/games/), 2 or 3 dated real photos, and later the approved frame of our golden street. The owner signs frames, not text: a Sign button per frame on the Board page records his words and date (only his click, or his words relayed by the orchestrator, count). All look scoring (board critic, walk shots, judge) compares against these frames. Unsigned frames show as 'default, not signed'.",
+      "accept": [
+        "target_board.json schema with districts, lights, frames and signed fields; the Board page shows it with sign buttons (test on the page data)",
+        "judge.mjs and the board critic read their reference frames from target_board.json (test)",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-084",
+        "P2-136"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 250
+    },
+    {
+      "id": "P2-144",
+      "phase": "P2",
+      "title": "Candidate target frames for the owner to pick: Watch Dogs 2 and GTA V streets, dated Delhi photos",
+      "desc": "System audit S2 (first change 4; owner decision 1 and 2 in AUDIT_PLAN.md). Collect about 30 candidate frames from public press and screenshot pages: street level, day, dusk and night, street types comparable to the candidate golden streets (arcaded shopping street, dense market lane, wide ceremonial avenue, residential street), plus dated real photos of the candidate golden streets from the area boards. Keep them local under harness/design/reference/games/ (gitignored) with their source URLs, and show them on the Board page as a pick sheet. The default if the owner does not pick is the 6 to 9 frames this task recommends, marked unsigned.",
+      "accept": [
+        "At least 30 candidate frames on disk with source URLs in target_board.json, none in git (git check-ignore passes for each)",
+        "A pick sheet on the Board page and a recommended default set of 6 to 9 marked unsigned",
+        "A Needs-you notice asks the owner to pick; the default is recorded in decisions.md"
+      ],
+      "deps": [
+        "P2-143"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Owner 2026-11-15 will take the target frames himself in WD2 and GTA V from harness/design/reference/games/SHOT_LIST.md (24 shots, both games); this task collects candidates only to fill gaps and builds the board from his frames."
+      ],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 260
+    },
+    {
+      "id": "P2-145",
+      "phase": "P2",
+      "title": "STYLE_BIBLE.md cut to what the target board cannot say; FIDELITY_BAR.md reconciled",
+      "desc": "System audit S2, S16, S24. STYLE_BIBLE.md (41 KB, signed 10 Nov for the lean stylised B path) and FIDELITY_BAR.md (14 Nov, Watch Dogs 2 richness) pull in different directions. Cut STYLE_BIBLE.md to what pictures cannot say: palette numbers, budgets, the readability floor, the respect rules, prompt anchors. Mark its renderer limits (no SSR, no GI, no volumetric fog) as open until the render A/B on the golden street decides. Point both files at target_board.json as the source of truth for the look, and put the honest ceiling in FIDELITY_BAR.md. Update the rule registry rows that change.",
+      "accept": [
+        "STYLE_BIBLE.md is 15 KB or less; no line of STYLE_BIBLE.md contradicts FIDELITY_BAR.md (the summary lists each conflict removed)",
+        "Both files name target_board.json as the look target; rules.mjs validate exits 0"
+      ],
+      "deps": [
+        "P2-143",
+        "P2-124"
+      ],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "order": 270
+    },
+    {
+      "id": "P2-146",
+      "phase": "P2",
+      "title": "Golden street: two or three 150 m options with photos, and its definition of done",
+      "desc": "System audit S3 and S4 (first change 4; owner decision 1 in AUDIT_PLAN.md). Write harness/design/GOLDEN_STREET.md: two or three candidate stretches of about 150 m (recommended default: one stretch of the CP Inner Circle with its colonnade, parking and the Central Park edge; also consider a Janpath market stretch and the Chandni Chowk main road by Town Hall), each with satellite and dated street photos, shots of what exists in the game today, the assets it needs and the risk. The definition of done in numbers: passes the look-judge against signed target frames in day, dusk and night; props from the asset library only; minimum life (parked vehicles per 100 m, moving vehicles in view, people standing and walking in view, ambient sound); close range shots pass; frame time in budget on the M2. Post the options as a Needs-you notice; if the owner does not pick before the layout study starts, the default is used and recorded in decisions.md.",
+      "accept": [
+        "GOLDEN_STREET.md with 2 or 3 options, game shots of each today, and a definition of done in numbers",
+        "A Needs-you notice with the options, and the default recorded in decisions.md"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "order": 280
+    },
+    {
+      "id": "P2-147",
+      "phase": "P2",
+      "title": "Area and landmark tasks cannot start without a layout study, blueprint and target frames",
+      "desc": "System audit S15. task.mjs start refuses an area or landmark task (by its template type) unless its zone has a layout study, a blueprint in harness/data/blueprints/ and target frames in target_board.json. Each layout study ends with a list of checkable facts ('Middle Circle: no colonnade', 'Central Park: no railings inside the lawn') in a facts file that the zone-fit check loads (P2-121). Backfill the facts of the existing studies, including the owner's corrections (messages 289, 299, 342).",
+      "accept": [
+        "Tests: start refuses an area task with a missing study, blueprint or target frames, and allows a complete one",
+        "Facts files exist for every studied pilot area, including the CP corrections; the format is documented",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-131",
+        "P2-143"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 290
+    },
+    {
+      "id": "P2-148",
+      "phase": "P2",
+      "title": "Asset library: one entry per visible object kind, with source, licence, spec and state",
+      "desc": "System audit S1, S17 and target system 4 (first change 5). Turn the reality catalog (P2-069, 220 object kinds) into harness/data/asset_library.json: per kind its class, source (code_parametric, cc0_library, ai_3d, owner_upload, placeholder), licence and source URL, files, spec (triangle budget per LOD, texel density, material slots from the material library, LODs, collision, scale range, pivot and axes; for breakable kinds the break plan from P2-110: named parts, collision, mass, strength), score with scorer, and state (placeholder, candidate, approved). Allowed sources per class: code only for roads, kerbs, walls, building shells and other parametric shapes; everything else is a mesh from CC0 libraries first, then AI image-to-3D from an approved picture, then owner uploads. Every code-built kind that is not parametric is marked placeholder today. The Props page reads the library.",
+      "accept": [
+        "asset_library.json covers every catalog kind (count printed equals the catalog); each code-built kind that is not parametric is placeholder (test)",
+        "The allowed source table is enforced by a schema test",
+        "The Props page shows source, state and licence",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-137"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 300
+    },
+    {
+      "id": "P2-149",
+      "phase": "P2",
+      "title": "One shared definition per prop kind (lamps in 9 files, railings in 7, cars in 6)",
+      "desc": "From P2-110 (skipped, replaced by the asset library) and system audit S1. Consolidate the prop code so each kind is one shared definition addressed by its library id: lamps (9 files), railings (7), cars (6), gates (3), kerbs (4), signs (5), barricade (2), trees (2); booth, guard hut and site hut become their own kinds instead of one shared box. Placement code asks the library for a kind and never builds a prop inline. No visual change in this task.",
+      "accept": [
+        "A grep test: each listed kind is defined in one place; placement files reference library ids only",
+        "lookproof compare of the coverage views before and after passes within look_rules.json (no visual change)",
+        "typecheck, test:godot, npm test and quick green"
+      ],
+      "deps": [
+        "P2-148"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "opus",
+      "order": 310
+    },
+    {
+      "id": "P2-150",
+      "phase": "P2",
+      "title": "Asset intake gate: nothing enters the game without passing its spec",
+      "desc": "System audit S1 (first change 5). tools/assets/intake.mjs <file> --kind <id> imports a GLB or FBX through the Godot import and checks: triangle count per LOD, texel density, material slots mapped to library materials, LODs present, collision shape, real-world scale against the kind's range, pivot and axes (east +X, north -Z, up +Y), licence recorded; vehicle kinds use the parts spec of P2-115 when it lands. A pass writes the asset into game/assets/library/<kind>/ with state candidate; a fail prints each reason. An asset becomes approved only after a critic or the judge scores it in place.",
+      "accept": [
+        "Tests: rejects an over-budget mesh, a wrong scale, a missing LOD and a missing licence; accepts a CC0 test asset",
+        "The intake report is written to harness/reports/intake/<kind>.json and shown on the Props page",
+        "npm test, test:godot and quick green"
+      ],
+      "deps": [
+        "P2-148"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 320
+    },
+    {
+      "id": "P2-151",
+      "phase": "P2",
+      "title": "The bake refuses placeholder assets inside a final zone",
+      "desc": "System audit S1 and S17. The bake and the runtime placement refuse to place a kind whose library state is placeholder, or whose score fails, inside a zone marked final in zones.json; the bake fails with the list of kinds and positions. In blockout zones placeholders stay, counted per zone on the dashboard.",
+      "accept": [
+        "Test: a fixture final zone with a placeholder prop fails the bake with the kind and position; a blockout zone passes",
+        "The dashboard shows placeholder counts per zone",
+        "Whole bake green on the current pilot (all blockout); npm test and quick green"
+      ],
+      "deps": [
+        "P2-150",
+        "P2-138"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 330
+    },
+    {
+      "id": "P2-152",
+      "phase": "P2",
+      "title": "Asset contract per kind: one sample through the whole path before any card reaches the owner",
+      "desc": "System audit S18. For each asset kind the owner is asked to make (textures, decals, models, characters, music), harness/data/asset_contracts.json holds: the style reference image every card of that kind carries, the technical spec (format, size, triangle budget, file type; no paid tools, no Blender work), and the tested path. Before any card of a kind is shown, one sample (made by the system, or the best existing upload) goes through make, import, intake, place and the critic; only then are cards of that kind shown. Cards that break their contract are taken off the owner's dashboard.",
+      "accept": [
+        "Contracts exist for every card kind in harness/requests; each has a sample that passed intake and placement (report per kind)",
+        "Cards without a proven contract are hidden from the owner's dashboard (test on the card data)",
+        "A lint finds 0 cards asking for paid tools, Blender work or a format the pipeline cannot use"
+      ],
+      "deps": [
+        "P2-150"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 340
+    },
+    {
+      "id": "P2-153",
+      "phase": "P2",
+      "title": "Uploads checked on arrival, pass or redo in minutes; sittings with a weekly cap",
+      "desc": "System audit S18. When the owner uploads a file to a card, a watcher runs intake (models) or the image checks (size, format, tiling, alpha, colour space) within minutes and marks the card pass or redo with the reason. Nothing uploaded is used in game before a critic or the judge has seen it in place. Cards are grouped into sittings (one theme, one style reference) and capped per week (default 15, owner decision 16 in AUDIT_PLAN.md); the dashboard shows the current sitting only. The 58 delivered images not yet reviewed and 66 not checked in game get the automatic check first; the art-reviewer then reads only those that pass.",
+      "accept": [
+        "Test: a fixture upload is checked and its card shows pass or redo with reasons within one watcher cycle",
+        "The 58 unreviewed images have an automatic result (count printed)",
+        "The dashboard shows one sitting and the weekly cap",
+        "npm test and quick green"
+      ],
+      "deps": [
+        "P2-152"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 350
+    },
+    {
+      "id": "P2-154",
+      "phase": "P2",
+      "title": "Golden street props: the 30 kinds, their sources and licences checked",
+      "desc": "System audit S1 (first change 5; replaces P2-110 for the golden street). From GOLDEN_STREET.md and its dated photos, list the 30 prop kinds the street needs most (for example MCD bins, bollards, the area's lamp posts, benches, barricades, bus stop, police booth, electric pole and boxes, traffic signal, road signs, tea stall, planters, railings, AC units, roof tanks, parked two-wheelers, handcart). For each, find a source in this order: CC0 libraries (Poly Haven, ambientCG, Kenney, Quaternius and similar, licence page saved), then AI image-to-3D from an approved picture, then an owner card under its contract. Record every licence before use.",
+      "accept": [
+        "asset_library.json has the 30 kinds with source and licence URL; a test finds no source without a licence record",
+        "A sheet of each kind's source picture beside a dated photo of the real object"
+      ],
+      "deps": [
+        "P2-146",
+        "P2-148"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 370
+    },
+    {
+      "id": "P2-155",
+      "phase": "P2",
+      "title": "Golden street props 1 to 15 as real meshes through intake",
+      "desc": "System audit S1 and S17 (first change 5). Bring in the first 15 kinds of the list as meshes, move their materials onto the material library (P2-083), pass intake, place one of each in a test street and have them scored by a critic, never the builder. Each must reach the reality pass (8 with no line under 6) or carry the reason and the next source to try.",
+      "accept": [
+        "15 kinds in game/assets/library, each with an intake pass report",
+        "Critic scores for all 15 on the Props page (scorer critic or judge); at least 12 pass and the rest name their next source",
+        "Perf: the 15 instanced in the test street cost 0.3 ms or less (printed, quiet window); typecheck, test:godot, npm test and quick green"
+      ],
+      "deps": [
+        "P2-154",
+        "P2-150",
+        "P2-083"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "opus",
+      "order": 380
+    },
+    {
+      "id": "P2-156",
+      "phase": "P2",
+      "title": "Golden street props 16 to 30 as real meshes through intake",
+      "desc": "System audit S1 and S17 (first change 5). As the task before, for kinds 16 to 30 of the list, plus a second source for any of the first 15 that did not pass.",
+      "accept": [
+        "15 more kinds in game/assets/library, each with an intake pass report",
+        "Critic scores for all 30 kinds on the Props page; all 30 pass, or the summary names each failure with the next source",
+        "Perf: the 30 instanced in the test street cost 0.5 ms or less (printed, quiet window); typecheck, test:godot, npm test and quick green"
+      ],
+      "deps": [
+        "P2-155"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Owner 2026-11-15: 3 reels a week; his music folder; no characters over footage; title 1.2 s; no 'AI agents' publicly; no phone check (judge sizes on a phone-size preview); wordmark as uploaded; no collage until bigger pieces; first reel satellite to street dive at India Gate; he approves the first five; art cards: no weekly cap of 15. The reel reference board (P2-177) is built by us from public trailers and creators, he does not supply one."
+      ],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "opus",
+      "order": 390
+    },
+    {
+      "id": "P2-157",
+      "phase": "P2",
+      "title": "Cheap checks on every bake and task: support, scale, flat colour, shimmer, clones, zone fit",
+      "desc": "System audit S9 and target system 6. Wire the scripted checks into the bake and verify --quick with a budget of known failures that may only go down: support and scale (P2-064), flat colour (material_audit, P2-083), shimmer and coplanar overlap (P2-076), clones and patterns (walk shots), zone fit (P2-121), placeholder in a final zone (bake). Each check registers its id in the rule registry so those rules show as enforced. A count above its budget fails quick.",
+      "accept": [
+        "verify --quick runs all six checks; a test raises each count by one in a fixture and quick fails",
+        "The rule registry shows those rules as enforced with their check ids",
+        "Known failure budgets live in harness/verify/check_budgets.json; npm test and quick green"
+      ],
+      "deps": [
+        "P2-064",
+        "P2-076",
+        "P2-083",
+        "P2-135",
+        "P2-121",
+        "P2-151"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "sonnet",
+      "order": 440
+    },
+    {
+      "id": "P2-158",
+      "phase": "P2",
+      "title": "Golden street layout study, blueprint and checkable facts",
+      "desc": "System audit S3 and S15. For the chosen street (owner pick or the default in GOLDEN_STREET.md, recorded in decisions.md): satellite and dated street photos, plot by plot what is there (building kinds, frontage, levels, arcades, signage, parking pattern, trees, furniture with positions), the street section (carriageway, parking, kerb and footpath widths from photos), a blueprint in harness/data/blueprints/ and the facts file for the zone-fit check.",
+      "accept": [
+        "Blueprint and facts file exist; the start gate accepts the golden street tasks",
+        "A plan sheet with satellite, blueprint and photos side by side",
+        "Prop and life counts per 100 m written in the blueprint for the later tasks to meet"
+      ],
+      "deps": [
+        "P2-146",
+        "P2-147",
+        "P2-143"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "opus",
+      "order": 450
+    },
+    {
+      "id": "P2-159",
+      "phase": "P2",
+      "title": "Golden street build: buildings, ground, kerbs and materials to the target frames",
+      "desc": "System audit S3 (first change 4). Take the golden street from blockout to final geometry and materials: buildings from its district kit (P2-121) with the blueprint's variants, real kerbs and level changes, footpath and road surfaces from the material library (P2-083) with wear and contact grime, signage per the facts, no placeholder outside parametric kinds. Close range counts: every surface the player can touch passes at 1 to 3 m. Day light in this task; dusk and night come later.",
+      "accept": [
+        "Walk shots of the street pass the cheap checks with 0 flags (flat colour, shimmer, support, zone fit)",
+        "Board views at 2, 15 and 60 m beside the target frames (signed or default) and dated photos; the task verifier reads them with the rule digest",
+        "Frame p95 on the street at or under warn 10 ms on the M2 (quiet window, load quoted); typecheck, test:godot, npm test and quick green"
+      ],
+      "deps": [
+        "P2-158",
+        "P2-083",
+        "P2-121",
+        "P2-151",
+        "P2-157"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "opus",
+      "order": 460
+    },
+    {
+      "id": "P2-160",
+      "phase": "P2",
+      "title": "Golden street props placed by recipe from the asset library",
+      "desc": "System audit S1, S17, S3. Place the 30 library props along the golden street by the recipe system (P2-013) and the blueprint: corners, kerbs, frontage, with random spacing and rotation inside the recipe, never in a lane, crossing or doorway. Night lights on lanterns, booths and kiosks from their fittings.",
+      "accept": [
+        "Every prop in the street is an approved library asset (placement report: 0 placeholders)",
+        "Clone and pattern check: 0 flags on the walk shots",
+        "Props per 100 m within 15 percent of the blueprint; 0 props in lanes, crossings or doorways (test)",
+        "Perf in budget (printed); quick green"
+      ],
+      "deps": [
+        "P2-159",
+        "P2-156",
+        "P2-013"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "opus",
+      "order": 470
+    },
+    {
+      "id": "P2-161",
+      "phase": "P2",
+      "title": "Golden street life 1: parked vehicles and moving traffic on the lane model",
+      "desc": "System audit S4. Parked cars, two-wheelers and autos by the blueprint's parking pattern; a simple lane follower that drives a few vehicles along the lane model through the street (speed by lane, stop at the signal, no overlap), using library vehicles under the P2-115 parts spec. This is the seed of the P3 traffic system, built to be extended, not thrown away.",
+      "accept": [
+        "Parked vehicles per 100 m and moving vehicles in view meet the GOLDEN_STREET.md numbers (metric printed)",
+        "Test: 0 vehicles inside each other or off their lane over a 2 minute run; vehicles stop at the red signal",
+        "Life cost within its budget line (printed); typecheck, test:godot, npm test and quick green"
+      ],
+      "deps": [
+        "P2-159",
+        "P2-115"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "opus",
+      "order": 480
+    },
+    {
+      "id": "P2-162",
+      "phase": "P2",
+      "title": "Golden street life 2: people standing and walking, and the ambient sound bed",
+      "desc": "System audit S4. People standing, sitting and walking on the footpaths (the existing rigs with varied clothing as stand-ins, or approved library characters), walking footpath paths and avoiding each other; an ambient sound bed for the street (traffic, horns, voices, vendors; free licensed placeholders with licences recorded) mixed by time of day. Seed of the P3 crowds.",
+      "accept": [
+        "People in view meet the GOLDEN_STREET.md numbers by day, dusk and night (metric printed); 0 people in lanes or inside geometry (test)",
+        "Ambient audio plays with day and night mixes; licences recorded in the asset library",
+        "Perf in budget; typecheck, test:godot, npm test and quick green"
+      ],
+      "deps": [
+        "P2-159"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "opus",
+      "order": 490
+    },
+    {
+      "id": "P2-163",
+      "phase": "P2",
+      "title": "Render budget re-measured on the golden street: AO, probes or baked light, reflections, fog, AA",
+      "desc": "System audit S16 (lighting, grade and render pipeline foundation). The lean path (no SSR, no GI, no volumetric fog) was signed for stylised B; the city costs about 7.4 ms of 16.6 ms. On the golden street, test each candidate A/B against the target frames and price it in ms on the M2 in a quiet window: ambient occlusion quality (SSAO settings, SSIL), baked lightmaps or probe lighting (LightmapGI for static parts, VoxelGI, SDFGI), reflections on water and glass (SSR, reflection probes), volumetric fog, and anti-aliasing for wires and railings (from P2-057). Write the results in FIDELITY_BAR.md, re-sign the budgets in perf_budgets.json from them with a decisions.md entry, and turn on what wins.",
+      "accept": [
+        "harness/reports/render_ab/<candidate>.json for each candidate with its ms cost (quiet window, load quoted) and a side by side beside the target frames",
+        "perf_budgets.json updated with a decisions.md entry; frame p95 on the street by day and night at or under the signed budget",
+        "typecheck, test:godot, npm test and quick green"
+      ],
+      "deps": [
+        "P2-159"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "fable",
+      "order": 500
+    },
+    {
+      "id": "P2-164",
+      "phase": "P2",
+      "title": "Golden street in day, dusk and night to the target frames",
+      "desc": "System audit S3 and S16. Light the street by day, dusk and night with the winners of the render A/B: lamp pools from real fixtures, shop glow, lit windows, headlights of the moving traffic, a matte night road with no broad sheen (owner, night road), no light without a source (WORLD_LOGIC.md).",
+      "accept": [
+        "Board views and walk shots in the three lights beside the target frames; light-has-source and sheen checks report 0 flags",
+        "Perf in budget in all three lights (printed); quick green"
+      ],
+      "deps": [
+        "P2-163",
+        "P2-160"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.442Z",
+      "model": "opus",
+      "order": 510
+    },
+    {
+      "id": "P2-165",
+      "phase": "P2",
+      "title": "Golden street gate: the look-judge, the owner's sign-off request, and the measured cost",
+      "desc": "System audit S3 and target system 3 (first change 4). Run the look-judge (exam passed) on the street in the three lights with life on. When it passes: zones.mjs final for the street; show it in the Ready for your eye feed beside the target frames and ask the owner to sign; record the hours, builder runs and usage spent on the street (from the journal) in GOLDEN_STREET.md. The street's frames become the target board's own frames and the approved lookproof references per light (P2-001). Never wait: finishing work elsewhere starts on the judge pass; the owner's words are recorded when they come, and a rejection reopens the street as a priority 1 task.",
+      "accept": [
+        "A judge report with verdict final for day, dusk and night, from a judge whose last exam passed",
+        "zones.json marks the street final; the approved references per light point at its frames",
+        "GOLDEN_STREET.md records hours, runs and usage spent; the owner's sign-off is requested in the Ready feed"
+      ],
+      "deps": [
+        "P2-161",
+        "P2-162",
+        "P2-164",
+        "P2-139",
+        "P2-140"
+      ],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "order": 520
+    },
+    {
+      "id": "P2-166",
+      "phase": "P2",
+      "title": "Plan the map from the measured cost of one street",
+      "desc": "System audit S3, S4, S24. Planner REPLAN after the golden street: from the measured cost per street, size the map that can reach final (on the honest page), order the next final zones, bring life systems (P3 traffic and crowds) forward where the street showed they are needed, fold in the map gameplay audit (P2-123), re-check each phase against 'can the owner play something new at its end', and update P2-001 and the held area tasks.",
+      "accept": [
+        "The honest page shows the map size the cost supports and the next zones in order",
+        "Backlog reordered with a decisions.md entry; every phase has a 'playable something new' exit line"
+      ],
+      "deps": [
+        "P2-165",
+        "P2-123"
+      ],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "order": 530
+    },
+    {
+      "id": "P2-167",
+      "phase": "P2",
+      "title": "Reels: one current rulebook and matching director and editor briefs",
+      "desc": "Reel audit R4, R3, R7, R11, R21 and D2; system audit S19. Rewrite REELS.md and CINEMATOGRAPHY.md into one file, harness/design/REELS.md, with only today's rules, a short 'never' list from the owner's rejections (REEL_AUDIT.md section A table), and a maintenance rule: a new note replaces the old line, never sits beside it; history goes to decisions.md. Resolve every contradiction the audit lists (typewriter, text shadow, title corner, cut types, shot lengths, the old engine's house style, the wordmark font). Remove 'no shot over 4 s' (one continuous take is allowed). Add: the one line is on screen by 0.5 s; the first frame is chosen on purpose; every plan states the line through the reel in one sentence; captions promise only what the build shows; reels film final zones only, except process and map stories; poster characters stay off game footage (owner decision default); Magnuvo stays out of public posts unless bought. Update director.md and editor.md to match and to say makers never score.",
+      "accept": [
+        "One rulebook; CINEMATOGRAPHY.md removed or reduced to a pointer; the audit's seven contradiction pairs are each resolved (summary quotes the surviving line)",
+        "director.md and editor.md point at the rulebook and the preflight, and say makers never score",
+        "Every reel rule is in the rule registry with its preflight check id or 'critic'"
+      ],
+      "deps": [
+        "P2-124"
+      ],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "order": 540
+    },
+    {
+      "id": "P2-168",
+      "phase": "P2",
+      "title": "Reel engine cleanup: no border, no default shadow, no slow playback or scale creep; reel.mjs makes plates only",
+      "desc": "Reel audit R13, R15, R18, R22 and D3. In harness/motion and harness/bin: delete border_px, withBorder and the default drop shadow on cutouts and art; delete playback rate below 1 and the plate scale creep; reel.mjs keeps plates and scout stills only (delete its text cards, Helvetica title, orange rule and ffmpeg assembly); motion.mjs is the one path to a finished reel. Subtitles get a character limit and wrap. Update docs/ARCHITECTURE.md (no paper border) and the old daily reel step text.",
+      "accept": [
+        "A test finds no border, feDropShadow, withBorder, rate under 1 or scale creep in the reel code",
+        "reel.mjs help lists only plates and scout; a test renders a plate set",
+        "A subtitle over the limit wraps or fails validation (test); npm test green"
+      ],
+      "deps": [
+        "P2-167"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 550
+    },
+    {
+      "id": "P2-169",
+      "phase": "P2",
+      "title": "Reel audio layers: ambience, spot effects, J and L cuts in edit.json",
+      "desc": "Reel audit R20 and D3. Move the sound plan from reel_lib.mjs into motion.mjs: ambience bed, wind, pass-bys, riser and impact as edit.json layers with lead and tail times, J and L cuts, a loudness target and fades, using the nine sfx_reel_* files.",
+      "accept": [
+        "The edit.json schema has audio layers; a test edit with a J cut renders with its audio starting before the picture cut (measured)",
+        "Integrated loudness of the test render within 1 LU of the target (printed)",
+        "npm test green"
+      ],
+      "deps": [
+        "P2-168"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 560
+    },
+    {
+      "id": "P2-170",
+      "phase": "P2",
+      "title": "Reel brief.json, tracked reel sources, cover, caption and the wordmark end card",
+      "desc": "Reel audit R2, R12, R17, R22, R23, R24 and the smaller notes (cover grid, loop). A brief.json per reel (subject, format, mood, length, the one line, track, allowed asset kinds) is required before the plan. Reel sources (brief, scout, plan, edit, caption, reports) live in a tracked folder harness/reels/<id>/, renders stay in reports; the owner reel feedback file moves there. Cuts are derived from the plate layers, not typed. motion.mjs writes the cover (subject and title inside the middle 1080 by 1440) and the caption with credits and the Instagram sync note. The end card is the owner's wordmark on a clean dark field for about 1.2 s (owner decision default), and the reel ends on its best frame, not its dimmest. Text lines 2 and 3 at 26 px until the owner's phone check. Register an asset request for the wordmark on pure black.",
+      "accept": [
+        "motion.mjs refuses an edit without a valid brief.json (test); cuts come from the plate layers (test)",
+        "harness/reels/ is tracked (git check-ignore fails for it) and holds the owner reel feedback file",
+        "A test render writes the cover, a caption with credits and sync note, and ends on a 1.2 s wordmark card",
+        "The wordmark on black request is on the dashboard"
+      ],
+      "deps": [
+        "P2-168"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 570
+    },
+    {
+      "id": "P2-171",
+      "phase": "P2",
+      "title": "Reel scout with numbers: stills at every key, subject size, margins, motion, world edge",
+      "desc": "Reel audit R5, R11, R21 and the landscape note (D4). reel.mjs scout <plan>: a still at every camera key in vertical and horizontal, with the subject's height in frame and its margins (from the landmark node or a subject box), what crosses the foreground, the count of moving things in view, and whether ground beyond the built tiles shows. The director fixes the plan from these before any plate render; plan lint refuses a plan with no fresh scout.",
+      "accept": [
+        "scout writes stills and scout.json with subject height percent, margins, movers and world edge per key in both shapes; on the India Gate keys it reproduces the audit's 13 to 21 percent",
+        "Plan lint refuses a plan with no scout or a stale one (test)",
+        "npm test green"
+      ],
+      "deps": [
+        "P2-168"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 580
+    },
+    {
+      "id": "P2-172",
+      "phase": "P2",
+      "title": "Reel plates with motion blur at 30 fps delivery",
+      "desc": "Reel audit R9 and D4. Render plates at 240 fps in Movie Maker and blend groups down to the delivery rate with a half-open shutter; deliver 30 fps vertical for Instagram and horizontal for Twitter.",
+      "accept": [
+        "A test plate of a fast camera move at 30 fps shows blur (edge spread on a moving edge above a set threshold) and no repeated frames",
+        "Render time ratio against the old path printed; npm test green"
+      ],
+      "deps": [
+        "P2-168"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 590
+    },
+    {
+      "id": "P2-173",
+      "phase": "P2",
+      "title": "Beat map from the owner's track, sync notes, and the music folder",
+      "desc": "Reel audit R19. harness/bin/beatmap.mjs <track>: tempo, downbeats and the drop from the file (offline onset detection); the editor cuts to it; each reel ships the track name and the start time to pick in the Instagram app. For Twitter, only tracks with rights are baked in, else the reel posts without baked music (owner decision default). A music folder for the owner, harness/assets/music/<mood>/ (gitignored), with a README of the moods (thriller, Delhi rap, Punjabi, Delhi pop, high-beat Bollywood, calm).",
+      "accept": [
+        "beatmap.mjs finds tempo within 1 BPM and downbeats within one frame on a generated click track (test)",
+        "The edit validator reports the share of cuts on a beat",
+        "The music folder and README exist; npm test green"
+      ],
+      "deps": [
+        "P2-168"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 600
+    },
+    {
+      "id": "P2-174",
+      "phase": "P2",
+      "title": "Reel preflight 1: rhythm, angles, dead shots, stills, cadence, first frame, safe area, length",
+      "desc": "Reel audit R14 (replaces stillnessOf), R8, R11, R12, R13, R16 and section C. Script checks: shot lengths all within 15 percent of each other fails (unless one take); the same subject at similar size in more than half the shots fails; dead shots (camera travel against subject distance, plus movers) over 1.5 s, more than one fails; stills held over 2 beats without a designed move, or scaled above their real size; repeated frames outside a declared hold; a dark or empty first frame, or the brief's hook line not on screen by 0.5 s; anything important outside the platform safe rectangle; length under 12 or over 30 s; more than 2 styled transitions in 25 s. Calibrate until the reels 2026-11-15, 2026-11-15-test, the collage version and the current motion sample all fail for the owner's reasons.",
+      "accept": [
+        "Preflight fails the four calibration reels, each with the reasons the owner gave (report lines quoted)",
+        "Unit tests per check with fixtures",
+        "npm test green"
+      ],
+      "deps": [
+        "P2-171",
+        "P2-169"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 610
+    },
+    {
+      "id": "P2-175",
+      "phase": "P2",
+      "title": "Reel-ready places, lights and angles, and the ban list",
+      "desc": "Reel audit R21 and system audit S19. harness/data/reel_ready.json generated from zones.json (final zones), the board results and the scout: allowed places, lights and angles; a ban list: aerials that show the world edge, empty wide lawns, anything under the bar, blockout zones except in process and map stories. Preflight reads it.",
+      "accept": [
+        "reel_ready.json is generated by a script from zones.json and the board (test)",
+        "Preflight fails a plan that uses a banned angle (test)"
+      ],
+      "deps": [
+        "P2-138",
+        "P2-171"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 620
+    },
+    {
+      "id": "P2-176",
+      "phase": "P2",
+      "title": "Reel preflight 2: relevance, sticker edges, text lint, sound, framing, world edge, sameness",
+      "desc": "Reel audit section C remaining rows, R2, R15, R18, R19, R21, R26. Relevance against the brief's allow list; sticker edges (light fringe or outline on keyed pieces); text lint (one line, character limit, at most three text events, no text across a cut, no shadow, no rounded box, no typed-on text, banned patterns from the owner's rejections, minimum size); sound (a real track, not the placeholder; at least 80 percent of cuts within a frame of a beat; an ambience layer; loudness); framing from the scout (place subject 30 to 55 percent of height, 6 percent edge margin, level horizon); world edge and emptiness; sameness from the reels ledger (same format as the last reel, before and after above 1 in 4, a third dark reel in a row, a place used in the last four, a cover too close to a recent one); the reel-ready list.",
+      "accept": [
+        "Tests: the collage sample fails relevance and sticker edges; 'Real Delhi. Rebuilt.' fails the text lint; the placeholder bed fails sound",
+        "A fixture ledger triggers each sameness rule (tests)",
+        "npm test green"
+      ],
+      "deps": [
+        "P2-174",
+        "P2-170",
+        "P2-173",
+        "P2-175"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 630
+    },
+    {
+      "id": "P2-177",
+      "phase": "P2",
+      "title": "Reel reference board: candidate frames and clips for the owner to approve once",
+      "desc": "Reel audit R7 (owner decision 3 in AUDIT_PLAN.md). 20 to 30 frames and 5 or 6 short clips (game trailers, devlog reels, Indian series title work) kept local with source URLs and a one-line reason each, listed in harness/reels/reference.json and shown on the dashboard as a pick sheet; a default set marked unsigned. The reel critic compares against these files, not memory.",
+      "accept": [
+        "Frames and clips on disk (gitignored) with source and reason in harness/reels/reference.json",
+        "A pick sheet on the dashboard with a default set marked unsigned; a Needs-you notice asks the owner to pick"
+      ],
+      "deps": [
+        "P2-170"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Owner 2026-11-15: 3 reels a week; his music folder; no characters over footage; title 1.2 s; no 'AI agents' publicly; no phone check (judge sizes on a phone-size preview); wordmark as uploaded; no collage until bigger pieces; first reel satellite to street dive at India Gate; he approves the first five; art cards: no weekly cap of 15. The reel reference board (P2-177) is built by us from public trailers and creators, he does not supply one."
+      ],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 640
+    },
+    {
+      "id": "P2-178",
+      "phase": "P2",
+      "title": "Reel critic agent with an exam of the rejected reels",
+      "desc": "Reel audit R6 and R25; system audit S19. .claude/agents/reel-critic.md: sees only the output, the brief, the owner's rejection list and the reference board, never the makers' notes; writes pass or fail with reasons against the owner's words to harness/reels/<id>/critic.json. Exam: the four rejected reels must fail for the owner's reasons before its verdict counts. Exam run after the weekly reset.",
+      "accept": [
+        "reel-critic.md exists; the packet script includes only the allowed inputs (test)",
+        "The exam result is saved; the critic fails all four rejected reels with matching reasons"
+      ],
+      "deps": [
+        "P2-176",
+        "P2-177"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 650
+    },
+    {
+      "id": "P2-179",
+      "phase": "P2",
+      "title": "Reel gates in order: preflight, critic, owner; drafts stamped and kept off the live strip",
+      "desc": "Reel audit R1 and R25. motion.mjs release <id> runs preflight, then the critic, saves both reports, and only then puts the reel in the Ready for your eye feed with its cover, caption, sync note and a three-line report (what it is, what the checks found, the weakest moment). Anything without every chain output saved is labelled 'machinery test' and never shown as a reel. Drafts carry a DRAFT stamp.",
+      "accept": [
+        "Test: a reel missing a scout or a critic report cannot be released; a complete one appears in the Ready feed",
+        "Renders before release carry a DRAFT stamp in every frame (test)",
+        "npm test green"
+      ],
+      "deps": [
+        "P2-178",
+        "P2-140"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 660
+    },
+    {
+      "id": "P2-180",
+      "phase": "P2",
+      "title": "First reel through the full chain: satellite to street in one continuous move",
+      "desc": "Reel audit D6 to D8 (owner decisions 5, 6 and 14 in AUDIT_PLAN.md). Default subject: one continuous shot from the sharp satellite image of the India Gate hexagon, which becomes the game's top view, then drops in one move to the avenue and runs low toward the gate at dusk, landing on the wordmark; about 12 to 15 s; the hook is the satellite turning into the game in the first two seconds. A map story, allowed before the golden street (S19). The orchestrator runs the chain with saved outputs: brief (the owner's line, or the first of three plain lines proposed), scout stills, director plan, plates with blur, editor cut to the owner's track (or a licensed stand-in marked not for posting until his track arrives), preflight, critic, then the Ready feed.",
+      "accept": [
+        "harness/reels/<id>/ holds brief, scout, plan, edit, preflight and critic reports, all passing",
+        "The reel, cover, caption and sync note are in the Ready feed for the owner"
+      ],
+      "deps": [
+        "P2-179",
+        "P2-172",
+        "P2-170"
+      ],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Owner 2026-11-15: 3 reels a week; his music folder; no characters over footage; title 1.2 s; no 'AI agents' publicly; no phone check (judge sizes on a phone-size preview); wordmark as uploaded; no collage until bigger pieces; first reel satellite to street dive at India Gate; he approves the first five; art cards: no weekly cap of 15. The reel reference board (P2-177) is built by us from public trailers and creators, he does not supply one."
+      ],
+      "created": "2026-11-15T16:18:06.443Z",
+      "order": 670
+    },
+    {
+      "id": "P2-181",
+      "phase": "P2",
+      "title": "Reels ledger, weekly slate and a three a week cadence",
+      "desc": "Reel audit R26, R27 and D9 (owner decision 4 in AUDIT_PLAN.md). harness/reels/reels_log.json: date, subject, place, format, mood, hook type, track, cover hash, posted, views, stayed past 3 s, shares. A weekly slate of three one-line ideas on the dashboard for the owner's tick (defaults used if not ticked). A loop step for reels at the agreed slots. Cadence turns on only after the owner approves one reel; daily waits until five places are reel-ready and the city has people and traffic.",
+      "accept": [
+        "Ledger and slate files and dashboard views exist; preflight sameness reads the ledger (test)",
+        "The loop step is in the project rules, with the cadence off until the first approval is recorded"
+      ],
+      "deps": [
+        "P2-180"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Owner 2026-11-15: 3 reels a week; his music folder; no characters over footage; title 1.2 s; no 'AI agents' publicly; no phone check (judge sizes on a phone-size preview); wordmark as uploaded; no collage until bigger pieces; first reel satellite to street dive at India Gate; he approves the first five; art cards: no weekly cap of 15. The reel reference board (P2-177) is built by us from public trailers and creators, he does not supply one."
+      ],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 680
+    },
+    {
+      "id": "P2-182",
+      "phase": "P2",
+      "title": "Reel rig follow mode: camera keys relative to a vehicle or person",
+      "desc": "Reel audit R10. Camera keys relative to a chosen traffic agent or the player's vehicle on a scripted drive, with field of view changes along the path. Uses the golden street life.",
+      "accept": [
+        "A test shot follows a moving vehicle with the subject held within 5 percent of its frame position over 5 s (measured from scout numbers)",
+        "npm test green"
+      ],
+      "deps": [
+        "P2-161"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:18:06.443Z",
+      "model": "sonnet",
+      "order": 690
+    },
+    {
+      "id": "P2-183",
+      "phase": "P2",
+      "title": "Fly mode for reviewing the city: free camera, fast travel to places, top view",
+      "desc": "Owner 2026-11-15 (relayed by the orchestrator): a fly mode to see places from above and move around fast. He uses a trackpad only, no mouse wheel. A debug fly camera available in dev and play copies (hidden in release builds): toggle with F8; WASD to move, Q and E down and up; look around with the trackpad (move the cursor) and also with the arrow keys; one comfortable default speed of about 60 m/s, tuned so it is easy to steer and hold, Shift for fast (about 250 m/s), Ctrl for slow (about 10 m/s); no mouse wheel control. T snaps to a straight-down top view at the current height and back. M opens a list of places to jump to (every spawn pin in game/data/spawn_pins.json plus the landmarks and named areas: India Gate, CP inner circle, Chandni Chowk, ITO, Kartavya Path, Rashtrapati Bhavan, Red Fort, Jama Masjid, Khan Market, AIIMS, Hauz Khas and the rest of the pilot), usable by keyboard (number keys, or arrows plus Enter) as well as by a click. Tile streaming follows the fly camera (it loads the ring round the camera, with a lower detail ring when high up), no collision. Leaving fly mode drops the player's vehicle or person on the nearest lane under the camera. A small corner readout shows place name, height and speed. Hook: state().fly reports on, position, speed; a scenario checks toggling, a jump to three places, the top view and that tiles load round the camera with no holes. Add a line to the owner's play notes (README or the dashboard) on how to use it. Small, and it serves the owner's reviews of every later task, so it runs first after P2-084.",
+      "accept": [
+        "F8 toggles fly mode in the play copy; the camera moves at the default, Shift and Ctrl speeds with no stalls over 100 ms while streaming",
+        "Looking around works with trackpad cursor movement and with the arrow keys alone (scenario drives both)",
+        "M opens the place list, usable with number keys, with arrows plus Enter, and by click; every listed place loads with no holes within 3 s on this machine",
+        "T top view works at 50 m to 1500 m height, and leaving fly mode puts the player back on a lane safely",
+        "quick green; the dashboard play line mentions F8 and the keys"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:19:44.395Z",
+      "model": "opus",
+      "order": 20
+    },
+    {
+      "id": "P2-184",
+      "phase": "P2",
+      "title": "Map audit follow-up: turn M1 to M14 into the plan after the owner's picks",
+      "desc": "Fable map audit 2026-11-15 (harness/design/audits/2026-11-15_MAP_AUDIT.md): pilot already 21.8 km2 (bigger than GTA IV), release plan about 75 km2 (three times too big to finish), plan by block purpose (block sheet per 250 m), finish about 9 to 10 km2 walkable, drive-through frontage and backdrop for the rest; first slice the M01 route (Red Fort crossing, a gali, Ajmeri Gate forecourt); interiors, Old Delhi roofs, Metro, a big market; cuts and merges (Karol Bagh, Sadar Bazar, Lutyens carpet); Malcha Mahal pin 3.6 km wrong; stale P8, P10, P11 goals. Waits for the owner's answers on the decisions it lists, then maps every M finding to tasks the way AUDIT_PLAN.md does.",
+      "accept": [
+        "Every M1 to M14 maps to a task, an edit or a decision in AUDIT_PLAN.md",
+        "Owner picks recorded in decisions.md; stale phase goals fixed"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T16:30:36.750Z"
     }
   ]
 }

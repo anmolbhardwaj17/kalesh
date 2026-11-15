@@ -14,11 +14,11 @@ static func pole(pole_h: float, arm: float) -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# a tapered octagonal pole on a base plate, the arm out along +Z (the road), a brace under it
 	_cyl(st, Vector3.ZERO, 0.11, 0.07, pole_h, 8)
-	_box(st, Vector3(0, 0.05, 0), Vector3(0.36, 0.1, 0.36))
+	_cbox(st, Vector3(0, 0.05, 0), Vector3(0.36, 0.1, 0.36), 0.015)
 	_box(st, Vector3(0, pole_h - 0.05, arm * 0.5), Vector3(0.07, 0.07, arm + 0.1))
 	_box(st, Vector3(0, pole_h - 0.42, 0.28), Vector3(0.045, 0.75, 0.045), Vector3(0.62, 0, 0))
 	# the head housing over the lens
-	_box(st, Vector3(0, pole_h + 0.02, arm), Vector3(0.32, 0.14, 0.62))
+	_cbox(st, Vector3(0, pole_h + 0.02, arm), Vector3(0.32, 0.14, 0.62), 0.025)
 	return st.commit()
 
 
@@ -55,6 +55,43 @@ static func _box(st: SurfaceTool, c: Vector3, s: Vector3, tilt := Vector3.ZERO) 
 			st.set_normal((b * n).normalized())
 			for k in [0, 1, 2, 0, 2, 3]:
 				st.add_vertex(c + b * (q[k] as Vector3))
+
+
+## A box with every edge chamfered by `e` (P2-083: the base plate and the head housing; a bare right angle reads as
+## cardboard up close and catches no line of light). Flat normals, both faces drawn.
+static func _cbox(st: SurfaceTool, c: Vector3, s: Vector3, e: float) -> void:
+	var h := s * 0.5
+	var ax := [Vector3.RIGHT, Vector3.UP, Vector3.BACK]
+	for i in 3:
+		var j := (i + 1) % 3
+		var k := (i + 2) % 3
+		for sg: float in [1.0, -1.0]:
+			# the face, inset by the chamfer
+			var n: Vector3 = ax[i] * sg
+			var o: Vector3 = n * h[i]
+			var u: Vector3 = ax[j] * (h[j] - e)
+			var v: Vector3 = ax[k] * (h[k] - e)
+			_quad(st, c, o - u - v, o + u - v, o + u + v, o - u + v, n)
+		for sj: float in [1.0, -1.0]:
+			for sk: float in [1.0, -1.0]:
+				# the chamfer along axis i between faces j and k
+				var a: Vector3 = ax[j] * sj * h[j] + ax[k] * sk * (h[k] - e)
+				var d: Vector3 = ax[j] * sj * (h[j] - e) + ax[k] * sk * h[k]
+				var w: Vector3 = ax[i] * (h[i] - e)
+				_quad(st, c, a - w, a + w, d + w, d - w, (ax[j] * sj + ax[k] * sk).normalized())
+	for sx: float in [1.0, -1.0]:
+		for sy: float in [1.0, -1.0]:
+			for sz: float in [1.0, -1.0]:
+				st.set_normal(Vector3(sx, sy, sz).normalized())
+				st.add_vertex(c + Vector3(sx * h.x, sy * (h.y - e), sz * (h.z - e)))
+				st.add_vertex(c + Vector3(sx * (h.x - e), sy * h.y, sz * (h.z - e)))
+				st.add_vertex(c + Vector3(sx * (h.x - e), sy * (h.y - e), sz * h.z))
+
+
+static func _quad(st: SurfaceTool, c: Vector3, p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3, n: Vector3) -> void:
+	st.set_normal(n)
+	for p: Vector3 in [p0, p1, p2, p0, p2, p3]:
+		st.add_vertex(c + p)
 
 
 static func _cyl(st: SurfaceTool, base: Vector3, r0: float, r1: float, h: float, n: int) -> void:

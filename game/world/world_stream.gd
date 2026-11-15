@@ -13,6 +13,7 @@
 ## Loading, timing and building live in game/world/streaming/ and game/world/systems/, one job per file.
 extends Node3D
 
+const Lib := preload("res://render/materials/material_library.gd")
 const TileIndex := preload("res://world/streaming/tile_index.gd")
 const StreamCore := preload("res://world/streaming/stream_core.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
@@ -91,6 +92,12 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		ground = PlotDress.ground_materials(dir, index.plots)
 		for k: String in ground:
 			stand_ins[k] = ground[k]
+		# the raised footpaths along the roads are the same paving as the walks behind them (P2-083: they were a flat
+		# grey strip beside the pavers), and the library's floors read their seams from the same cover image
+		if ground.has("walkway"):
+			stand_ins["footpath"] = ground["walkway"]
+			var gm: ShaderMaterial = ground["walkway"]
+			Lib.set_cover(gm.get_shader_parameter("cover_field"), gm.get_shader_parameter("cover_rect"))
 	# the lawns (P2-037): mown grass with worn edges instead of the flat green
 	var lawn := Vegetation.lawn_material(ground)
 	stand_ins["lawn"] = lawn

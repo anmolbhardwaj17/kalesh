@@ -75,6 +75,12 @@ Storyboard: per shot "cut_in" may be any of the above; per shot "audio_lead_s" (
 - Satellite and photos must be sharp: use a high resolution single image (Esri or Google at zoom 18 to 19, at least 1080 px wide for the shown area), never a crop of a side-by-side sheet, never zoomed beyond its native resolution; a slow push of 5 to 10 percent at most.
 - Text (owner: "the text looks very AI like"): no slogans or taglines like "Real Delhi. Rebuilt." Very little text: a place name or a single plain fact at most, written like a person would say it, often none at all; the KALESH title is the only fixed text. Font: the owner will pick nice fonts; until then use a plain, well-spaced sans or no text.
 
+## The reel's line (owner 2026-11-15: "'I rebuilt India Gate for my game' looks so lame. I need better titles, more cinematic, hero-like and not AI-like")
+- Write it like a film title or a trailer line, not a status update. It names the place or the feeling, never the work.
+- Short: 1 to 5 words, often just a name and a charge. Examples of the register: "Rajpath. After dark." / "Every road leads to India Gate." / "Purani Dilli never sleeps." / "This city keeps score." / "Welcome to Kalesh." (Hindi or Hinglish is fine when it hits harder.)
+- Banned: "I built", "I rebuilt", "my game", "devlog", "update", "progress", "check out", "made with", exclamation marks, emoji, questions to the viewer, anything that explains instead of evokes.
+- The editor writes five, a check rejects banned words, the critic keeps three, the owner picks one; drafts use the critic's first.
+
 ## Text style (owner picked 2026-11-15 from samples in Downloads/kalesh_type_samples)
 - Liked: typo2_A (one short cinematic subtitle line, centred low, small white Geist Medium with a soft shadow; place name top left in small tracked capitals with a thin short rule) and typo2_C (KALESH alone in white Magnuvo, mid size; no tagline under it: the owner says "by one person" in the post caption if needed).
 - Rejected: colour blocks and orange fields, two-colour words, rounded pill backgrounds, big "NOW" words, numbered editorial lower thirds and any multi-line paragraph. Text is never more than one short line on screen.
