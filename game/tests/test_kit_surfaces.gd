@@ -91,3 +91,92 @@ func test_contact_grime_darkens_the_wall_foot_only() -> void:
 			high = maxf(high, m.c[i].a)
 	t.ok(low < 0.6, "the wall foot is darkened (alpha %.2f)" % low)
 	t.ok(is_equal_approx(high, 1.0), "the wall above the grime band is clean (alpha %.2f)" % high)
+
+
+## Quads of a mesh as [normal, plane offset, min, max] for the coplanar check.
+static func _quads(mesh: ArrayMesh) -> Array:
+	var out := []
+	var a := mesh.surface_get_arrays(0)
+	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	for q in range(0, v.size(), 4):
+		var lo := v[q].min(v[q + 1]).min(v[q + 2].min(v[q + 3]))
+		var hi := v[q].max(v[q + 1]).max(v[q + 2].max(v[q + 3]))
+		out.append([n[q], n[q].dot(v[q]), lo, hi])
+	return out
+
+
+func test_door_faces_never_share_a_plane() -> void:
+	# (P2-095) two faces in one plane fight for depth: the door posts' inner faces and the reveal sides made a dark wedge
+	# that read as a skewed post (door_gali_haveli); faces of opposite sides of a thin board are allowed
+	for kit: String in KITS:
+		var r: Array = Modules.RECIPES.get(kit, {}).get("gf_door", Modules.DEFAULT["gf_door"])
+		var qs := _quads(Modules.build(str(r[0]), r[1], kit))
+		var fights := 0
+		for i in qs.size():
+			for j in range(i + 1, qs.size()):
+				var a: Array = qs[i]
+				var b: Array = qs[j]
+				if (a[0] as Vector3).dot(b[0]) < 0.999 or absf(float(a[1]) - float(b[1])) > 0.0005:
+					continue
+				var ov: Vector3 = (a[3] as Vector3).min(b[3]) - (a[2] as Vector3).max(b[2])
+				var axes := [ov.x, ov.y, ov.z]
+				var nn: Vector3 = (a[0] as Vector3).abs()
+				var k := 0 if nn.x > 0.9 else (1 if nn.y > 0.9 else 2)
+				axes.remove_at(k)
+				if axes[0] > 0.01 and axes[1] > 0.01:
+					fights += 1
+		t.ok(fights == 0, "%s door: no two faces overlap in one plane (%d pairs)" % [kit, fights])
+
+
+func test_door_lamps_are_housed_and_light_their_door() -> void:
+	# (P2-095) the bulkhead lamp is a housing with a frosted globe (F_GLASS), never a flat lit face; the library gives a
+	# lamp's door a second, additive surface: the cone down the wall, the pool on the step and a halo (black quad)
+	const P := preload("res://world/kits/kit_pieces.gd")
+	const F := preload("res://world/kits/kit_fittings.gd")
+	for kit: String in KITS:
+		var r: Array = Modules.RECIPES.get(kit, {}).get("gf_door", Modules.DEFAULT["gf_door"])
+		var mesh := Modules.build(str(r[0]), r[1], kit)
+		var a := mesh.surface_get_arrays(0)
+		var uv2: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
+		var col: PackedColorArray = a[Mesh.ARRAY_COLOR]
+		var glass := 0
+		var flat_lamp := 0
+		for i in range(0, uv2.size(), 4):
+			if roundi(uv2[i].x) != M.BOARD:
+				continue
+			var fl := roundi(col[i].b * 255.0)
+			if fl & P.F_GLASS:
+				glass += 1
+			elif fl & P.F_LAMP:
+				flat_lamp += 1
+		var lamp: bool = Modules.door_lamp_y(r[1]) > 0.0
+		t.ok(flat_lamp == 0, "%s door: no flat lit lamp face (%d)" % [kit, flat_lamp])
+		t.ok(glass == (4 if lamp else 0), "%s door: %s (%d glass faces)" % [kit, "a frosted globe in a housing" if lamp else "no lamp on a glass door", glass])
+		if lamp:
+			var dm := M.new()
+			F.door_light(dm, F.bulkhead_centre(Modules.door_lamp_y(r[1])))
+			var halo := 0
+			for c: Color in dm.c:
+				if c.r < 0.5:
+					halo += 1
+			t.ok(halo == 4 and dm.v.size() == 12, "%s door: its light is a pool, a wall cone and a halo (%d vertices)" % [kit, dm.v.size()])
+
+
+func test_collapsible_gates_stand_in_front_of_their_openings() -> void:
+	# (P2-095) the folding grille as geometry: pickets and links in front of the shutter or door, inside the bay
+	for kit: String in ["gali", "hardware"]:
+		for piece: String in ["grille_fold", "grille_door"]:
+			var mesh := Modules.build(piece, {}, kit)
+			t.ok(mesh.get_surface_count() == 1, "%s %s draws" % [kit, piece])
+			if mesh.get_surface_count() == 0:
+				continue
+			var v: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+			var lo := Vector3(INF, INF, INF)
+			var hi := -lo
+			for p in v:
+				lo = lo.min(p)
+				hi = hi.max(p)
+			t.ok(lo.x >= -1.5 and hi.x <= 1.5 and lo.y >= 0.0 and hi.y <= M.MODULE_H, "%s %s inside the bay (%s to %s)" % [kit, piece, lo, hi])
+			t.ok(lo.z > 0.3, "%s %s stands in front of the door posts and the shutter (z from %.2f)" % [kit, piece, lo.z])
+			t.ok(v.size() / 4 >= 40, "%s %s has its pickets and links (%d quads)" % [kit, piece, v.size() / 4])
