@@ -1,0 +1,2595 @@
+{
+ "_doc": "Every place a real road, railway or Metro line crosses today's map edge (MAP_EDGE), from the frame_osm pin carried through roads/warp.json. One place per road: two carriageways, ramps and parallel tracks within 150 m count once. today: how it ends in roads/main_network.json. Made by tools/roads_edge.mjs for EDGE_PLAN.md. Plan only: nothing is changed by it.",
+ "made": "2026-11-15",
+ "counts": {
+  "motorway": 3,
+  "trunk": 9,
+  "primary": 13,
+  "secondary": 15,
+  "tertiary": 38,
+  "lanes": 250,
+  "rail": 7,
+  "metroKept": 10,
+  "metroDropped": 9,
+  "mainRunToEdge": 2,
+  "bridgesOverTheYamunaInFrame": 5
+ },
+ "places": [
+  {
+   "kind": "road",
+   "cls": "motorway",
+   "name": "Delhi-Gurugram Expressway",
+   "at": [
+    -7.951,
+    -7.397
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 4,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "motorway",
+   "name": "Delhi - Meerut Expressway",
+   "at": [
+    3.861,
+    -0.876
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 6,
+   "today": "the network stops 217 m short (link)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "motorway",
+   "name": "Delhi-Dehradun Expressway",
+   "at": [
+    2.616,
+    6.85
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": true,
+   "keptLine": true,
+   "lines": 6,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "trunk",
+   "name": "Mahatma Gandhi Marg",
+   "at": [
+    0.08,
+    6.85
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 6,
+   "today": "runs to the edge, closure \"Ring Road north\": Road works and a diversion back to ISBT",
+   "inNetwork": true
+  },
+  {
+   "kind": "road",
+   "cls": "trunk",
+   "name": "NH248BB",
+   "at": [
+    -9.201,
+    -4.27
+   ],
+   "bridge": false,
+   "tunnel": true,
+   "link": false,
+   "keptLine": true,
+   "lines": 7,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "trunk",
+   "name": "Baba Banda Singh Bahadur Setu",
+   "at": [
+    3.515,
+    -3.323
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": true,
+   "keptLine": true,
+   "lines": 5,
+   "today": "the network stops 107 m short (Ring Road)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "trunk",
+   "name": "Anuvrat Marg",
+   "at": [
+    -3.029,
+    -7.516
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "the network stops 432 m short (tertiary)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "trunk",
+   "name": "Baba Banda Singh Bahadur Setu",
+   "at": [
+    3.548,
+    -3.159
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "the network stops 194 m short (Ring Road)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "trunk",
+   "name": "",
+   "at": [
+    3.394,
+    6.38
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "trunk",
+   "name": "100 Feet Road",
+   "at": [
+    -2.78,
+    -7.426
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": true,
+   "keptLine": true,
+   "lines": 4,
+   "today": "the network stops 553 m short (tertiary)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "trunk",
+   "name": "",
+   "at": [
+    3.582,
+    -2.989
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": true,
+   "keptLine": true,
+   "lines": 1,
+   "today": "the network stops 334 m short (Ring Road)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "trunk",
+   "name": "Delhi-Dehradun Expressway",
+   "at": [
+    4.177,
+    0.657
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 5,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Mahatma Gandhi Marg",
+   "at": [
+    0.266,
+    -4.291
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Dwarka-Palam Road",
+   "at": [
+    -6.877,
+    -1.981
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 5,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Khelgaon Flyover",
+   "at": [
+    -0.977,
+    -5.398
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 7,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Abdul Gaffar Khan Marg",
+   "at": [
+    -3.573,
+    -7.578
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 4,
+   "today": "the network stops 529 m short (tertiary)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Rani Jhansi Flyover",
+   "at": [
+    -1.914,
+    5.75
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 6,
+   "today": "the network stops 488 m short (tertiary)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Rani Jhansi Flyover",
+   "at": [
+    -1.7,
+    6.046
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 5,
+   "today": "the network stops 321 m short (Nityanand Marg)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "DLF Cyber City Flyover",
+   "at": [
+    -6.369,
+    -7.7
+   ],
+   "bridge": true,
+   "tunnel": true,
+   "link": true,
+   "keptLine": true,
+   "lines": 5,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Cariappa Marg",
+   "at": [
+    -5.839,
+    -1.102
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Mehrauli Badarpur Road",
+   "at": [
+    -1.394,
+    -6.471
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Vikas Marg",
+   "at": [
+    4.75,
+    2.524
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "the network stops 431 m short (Vikas Marg)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Jangpura Road Flyover",
+   "at": [
+    2.68,
+    -3.862
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 4,
+   "today": "runs to the edge, NO closure listed",
+   "inNetwork": true
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "Mahatma Gandhi Marg",
+   "at": [
+    -5.357,
+    -0.415
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "primary",
+   "name": "New Rohtak Road",
+   "at": [
+    -2.375,
+    4.552
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 4,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "",
+   "at": [
+    -6.701,
+    -4.489
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "the network stops 592 m short (NH-48)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Shankar Road",
+   "at": [
+    -3.853,
+    3.003
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Pusa Road",
+   "at": [
+    -3.636,
+    3.48
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Shankar Chowk Road",
+   "at": [
+    -7.694,
+    -5.542
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Basant Kaur Marg",
+   "at": [
+    -1.183,
+    -5.929
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Lala Lajpat Rai Path",
+   "at": [
+    0.797,
+    -4.217
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": true,
+   "keptLine": true,
+   "lines": 3,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Mother Dairy Road",
+   "at": [
+    4.75,
+    0.826
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Master Plan Road",
+   "at": [
+    4.091,
+    3.317
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 4,
+   "today": "the network stops 555 m short (Pushta Road)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "",
+   "at": [
+    4.75,
+    1.326
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Sham Nath Marg",
+   "at": [
+    -0.381,
+    6.85
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "the network stops 444 m short (link)",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Pandit Trilok Chandra Sharma Marg",
+   "at": [
+    -1.252,
+    -6.105
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 4,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Old Delhi Gurgaon Road",
+   "at": [
+    -6.854,
+    -4.3
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Maharaja Ajmeedh Marg",
+   "at": [
+    4.538,
+    3.065
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Gaushala Road",
+   "at": [
+    -2.137,
+    5.49
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "secondary",
+   "name": "Maharaja Agrasen Marg Underpass",
+   "at": [
+    4.75,
+    1.594
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "dropped: not in the main network",
+   "inNetwork": false
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Rajpur Road",
+   "at": [
+    -1.22,
+    6.85
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Veer Savarkar Marg",
+   "at": [
+    1.359,
+    -4.139
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Jacaranda Marg",
+   "at": [
+    -6.671,
+    -7.7
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Cavalry Road",
+   "at": [
+    -6.62,
+    -1.763
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 4,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Jwala Mill Marg",
+   "at": [
+    -8.164,
+    -6.118
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Shiv Mandir Marg",
+   "at": [
+    1.822,
+    -4.075
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Deshbandhu Gupta Road",
+   "at": [
+    -2.729,
+    4.201
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 6,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Gautam Road",
+   "at": [
+    -2.345,
+    4.849
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Padam Singh Road",
+   "at": [
+    -3.346,
+    4.016
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 4,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Tank Road",
+   "at": [
+    -3.445,
+    3.901
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Nand Kishor Dhawan Marg",
+   "at": [
+    -2.423,
+    4.293
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    -1.7,
+    6.783
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    -7.018,
+    -5.063
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Siri Fort Road",
+   "at": [
+    -0.503,
+    -4.875
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    -1.565,
+    6.85
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    -8.808,
+    -2.079
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Acharya Nagraj Marg",
+   "at": [
+    4.75,
+    2.111
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Professor Ram Nath Vij Marg",
+   "at": [
+    -4.113,
+    2.438
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Geeta Colony Road",
+   "at": [
+    4.054,
+    3.819
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    4.75,
+    2.955
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    -6.615,
+    -4.328
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    -9.243,
+    -3.359
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    -4.617,
+    -7.153
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Siris Road",
+   "at": [
+    -5.672,
+    -7.413
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    3.173,
+    6.591
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    4.001,
+    4.53
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    3.959,
+    5.109
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    -3.325,
+    -7.623
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Parade Road",
+   "at": [
+    -6.452,
+    -1.621
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Geeta Colony Road",
+   "at": [
+    4.066,
+    3.663
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "taj enclave road",
+   "at": [
+    4.025,
+    4.213
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "JP House Road",
+   "at": [
+    -0.746,
+    -5.074
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Road No 9",
+   "at": [
+    -3.541,
+    3.69
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 3,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    -8.019,
+    -6.984
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Feroze Gandhi Road",
+   "at": [
+    1.187,
+    -4.163
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Church Mall Road",
+   "at": [
+    -4.045,
+    -7.381
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "Hardhyan Singh Marg",
+   "at": [
+    -3.064,
+    4.101
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "road",
+   "cls": "tertiary",
+   "name": "",
+   "at": [
+    -9.283,
+    -2.47
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 1,
+   "today": "not in the main network"
+  },
+  {
+   "kind": "rail",
+   "cls": "rail",
+   "name": "New Delhi - Mathura",
+   "at": [
+    2.58,
+    -3.89
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 6
+  },
+  {
+   "kind": "rail",
+   "cls": "rail",
+   "name": "",
+   "at": [
+    -1.84,
+    5.837
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 5
+  },
+  {
+   "kind": "rail",
+   "cls": "rail",
+   "name": "",
+   "at": [
+    3.508,
+    6.273
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Red Line",
+   "at": [
+    -1.7,
+    6.06
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": false,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Yellow Line",
+   "at": [
+    -2.682,
+    -7.391
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Yellow Line",
+   "at": [
+    -0.367,
+    6.85
+   ],
+   "bridge": false,
+   "tunnel": true,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Airport Express Line",
+   "at": [
+    -9.264,
+    -2.903
+   ],
+   "bridge": false,
+   "tunnel": true,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Blue Line",
+   "at": [
+    4.112,
+    0.64
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Yellow Line",
+   "at": [
+    -1.841,
+    -7.087
+   ],
+   "bridge": false,
+   "tunnel": true,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Yellow Line",
+   "at": [
+    -1.088,
+    -5.683
+   ],
+   "bridge": false,
+   "tunnel": true,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Blue Line",
+   "at": [
+    -3.64,
+    3.471
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "rail",
+   "cls": "rail",
+   "name": "New Delhi - Ahmedabad Line",
+   "at": [
+    -9.255,
+    -3.089
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "rail",
+   "cls": "rail",
+   "name": "New Delhi - Ahmedabad Line",
+   "at": [
+    -8.633,
+    -2.072
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Magenta Line",
+   "at": [
+    -6.866,
+    -1.972
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": false,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Pink Line",
+   "at": [
+    1.144,
+    -4.169
+   ],
+   "bridge": false,
+   "tunnel": true,
+   "link": false,
+   "keptLine": false,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Pink Line",
+   "at": [
+    -5.36,
+    -0.419
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": false,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Pink Line",
+   "at": [
+    3.853,
+    -1.021
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": false,
+   "lines": 2
+  },
+  {
+   "kind": "rail",
+   "cls": "rail",
+   "name": "Delhi Ring Railway - Goods Avoiding Line",
+   "at": [
+    -5.342,
+    -0.384
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Magenta Line",
+   "at": [
+    -0.986,
+    -5.421
+   ],
+   "bridge": false,
+   "tunnel": true,
+   "link": false,
+   "keptLine": false,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Violet Line",
+   "at": [
+    0.841,
+    -4.211
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Pink Line (underground)",
+   "at": [
+    3.05,
+    -3.76
+   ],
+   "bridge": false,
+   "tunnel": true,
+   "link": false,
+   "keptLine": false,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi–Meerut RRTS",
+   "at": [
+    3.514,
+    -3.332
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": false,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Rapid MetroRail Gurgaon",
+   "at": [
+    -6.371,
+    -7.7
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Blue Line",
+   "at": [
+    4.75,
+    2.532
+   ],
+   "bridge": true,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  },
+  {
+   "kind": "metro",
+   "cls": "metro",
+   "name": "Delhi Metro Red Line",
+   "at": [
+    3.476,
+    6.302
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": false,
+   "lines": 2
+  },
+  {
+   "kind": "rail",
+   "cls": "rail",
+   "name": "Howrah - Delhi Railway",
+   "at": [
+    4.75,
+    1.579
+   ],
+   "bridge": false,
+   "tunnel": false,
+   "link": false,
+   "keptLine": true,
+   "lines": 2
+  }
+ ],
+ "lanes": [
+  [
+   -3.768,
+   -7.497
+  ],
+  [
+   -7.456,
+   -7.7
+  ],
+  [
+   -7.933,
+   -7.503
+  ],
+  [
+   3.883,
+   -0.511
+  ],
+  [
+   0.021,
+   -4.447
+  ],
+  [
+   -3.477,
+   3.83
+  ],
+  [
+   -3.575,
+   3.616
+  ],
+  [
+   -3.499,
+   3.781
+  ],
+  [
+   -3.588,
+   3.586
+  ],
+  [
+   -7.619,
+   -7.7
+  ],
+  [
+   -5.863,
+   -7.58
+  ],
+  [
+   -5.891,
+   -7.605
+  ],
+  [
+   -5.918,
+   -7.628
+  ],
+  [
+   -4.622,
+   1.282
+  ],
+  [
+   1.625,
+   -4.102
+  ],
+  [
+   1.702,
+   -4.091
+  ],
+  [
+   1.236,
+   -4.156
+  ],
+  [
+   1.507,
+   -4.118
+  ],
+  [
+   1.41,
+   -4.132
+  ],
+  [
+   1.469,
+   -4.124
+  ],
+  [
+   3.503,
+   -3.386
+  ],
+  [
+   3.491,
+   -3.444
+  ],
+  [
+   3.186,
+   -3.723
+  ],
+  [
+   3.127,
+   -3.739
+  ],
+  [
+   2.846,
+   -3.817
+  ],
+  [
+   -3.782,
+   3.159
+  ],
+  [
+   -0.923,
+   -5.26
+  ],
+  [
+   -3.912,
+   2.873
+  ],
+  [
+   -4.022,
+   2.636
+  ],
+  [
+   -4.043,
+   2.591
+  ],
+  [
+   -4.062,
+   2.55
+  ],
+  [
+   -4.004,
+   2.674
+  ],
+  [
+   -3.985,
+   2.716
+  ],
+  [
+   -3.873,
+   2.959
+  ],
+  [
+   -3.806,
+   3.107
+  ],
+  [
+   -4.08,
+   2.511
+  ],
+  [
+   -3.93,
+   2.834
+  ],
+  [
+   -5.029,
+   -7.236
+  ],
+  [
+   -4.823,
+   -7.195
+  ],
+  [
+   -4.751,
+   -7.18
+  ],
+  [
+   -6.959,
+   -4.973
+  ],
+  [
+   -6.8,
+   -4.676
+  ],
+  [
+   -3.52,
+   -7.6
+  ],
+  [
+   -4.131,
+   2.399
+  ],
+  [
+   0.078,
+   -4.4
+  ],
+  [
+   -2.349,
+   4.812
+  ],
+  [
+   3.921,
+   5.622
+  ],
+  [
+   3.57,
+   6.214
+  ],
+  [
+   -3.76,
+   3.208
+  ],
+  [
+   3.973,
+   4.911
+  ],
+  [
+   4.216,
+   3.164
+  ],
+  [
+   4.095,
+   3.267
+  ],
+  [
+   4.623,
+   0.768
+  ],
+  [
+   4.672,
+   0.781
+  ],
+  [
+   4.254,
+   0.676
+  ],
+  [
+   4.571,
+   0.755
+  ],
+  [
+   -9.251,
+   -3.17
+  ],
+  [
+   -7.468,
+   -2.024
+  ],
+  [
+   -7.529,
+   -2.026
+  ],
+  [
+   -8.044,
+   -4.3
+  ],
+  [
+   -7.175,
+   -4.3
+  ],
+  [
+   -6.697,
+   -1.829
+  ],
+  [
+   2.662,
+   6.85
+  ],
+  [
+   2.896,
+   6.85
+  ],
+  [
+   2.759,
+   6.85
+  ],
+  [
+   2.794,
+   6.85
+  ],
+  [
+   -6.904,
+   -4.3
+  ],
+  [
+   -6.923,
+   -4.905
+  ],
+  [
+   -5.736,
+   -7.469
+  ],
+  [
+   -5.766,
+   -7.496
+  ],
+  [
+   -5.638,
+   -7.383
+  ],
+  [
+   -5.608,
+   -7.357
+  ],
+  [
+   -4.103,
+   -7.357
+  ],
+  [
+   -3.999,
+   -7.401
+  ],
+  [
+   -3.919,
+   -7.434
+  ],
+  [
+   -5.697,
+   -7.435
+  ],
+  [
+   -8.149,
+   -6.205
+  ],
+  [
+   4.034,
+   4.096
+  ],
+  [
+   4.018,
+   4.305
+  ],
+  [
+   4.042,
+   3.984
+  ],
+  [
+   4.088,
+   3.356
+  ],
+  [
+   4.022,
+   4.253
+  ],
+  [
+   4.081,
+   3.457
+  ],
+  [
+   4.052,
+   3.851
+  ],
+  [
+   4.044,
+   3.95
+  ],
+  [
+   4.084,
+   3.418
+  ],
+  [
+   4.04,
+   4.016
+  ],
+  [
+   4.047,
+   3.918
+  ],
+  [
+   4.03,
+   4.15
+  ],
+  [
+   4.027,
+   4.182
+  ],
+  [
+   4.078,
+   3.499
+  ],
+  [
+   4.01,
+   4.417
+  ],
+  [
+   4.049,
+   3.884
+  ],
+  [
+   4.361,
+   3.12
+  ],
+  [
+   4.367,
+   0.704
+  ],
+  [
+   4.099,
+   3.214
+  ],
+  [
+   4.465,
+   0.729
+  ],
+  [
+   4.524,
+   0.744
+  ],
+  [
+   4.75,
+   2.44
+  ],
+  [
+   4.284,
+   0.683
+  ],
+  [
+   4.328,
+   0.694
+  ],
+  [
+   4.157,
+   3.182
+  ],
+  [
+   4.39,
+   3.111
+  ],
+  [
+   4.725,
+   0.794
+  ],
+  [
+   4.445,
+   3.094
+  ],
+  [
+   4.426,
+   0.719
+  ],
+  [
+   4.308,
+   3.136
+  ],
+  [
+   4.275,
+   3.146
+  ],
+  [
+   -2.513,
+   -7.33
+  ],
+  [
+   3.821,
+   -1.549
+  ],
+  [
+   3.468,
+   -3.558
+  ],
+  [
+   3.594,
+   -2.929
+  ],
+  [
+   3.461,
+   -3.593
+  ],
+  [
+   3.452,
+   -3.64
+  ],
+  [
+   3.481,
+   -3.494
+  ],
+  [
+   3.221,
+   6.545
+  ],
+  [
+   3.339,
+   6.433
+  ],
+  [
+   3.273,
+   6.496
+  ],
+  [
+   3.93,
+   5.496
+  ],
+  [
+   3.927,
+   5.531
+  ],
+  [
+   3.917,
+   5.666
+  ],
+  [
+   -9.256,
+   -3.061
+  ],
+  [
+   -9.246,
+   -3.279
+  ],
+  [
+   -9.258,
+   -3.014
+  ],
+  [
+   -9.249,
+   -3.212
+  ],
+  [
+   3.767,
+   6.026
+  ],
+  [
+   3.908,
+   5.791
+  ],
+  [
+   3.879,
+   5.92
+  ],
+  [
+   -8.686,
+   -4.3
+  ],
+  [
+   -8.603,
+   -4.3
+  ],
+  [
+   -1.004,
+   -5.468
+  ],
+  [
+   -1.032,
+   -5.539
+  ],
+  [
+   -0.944,
+   -5.314
+  ],
+  [
+   -0.894,
+   -5.195
+  ],
+  [
+   -2.459,
+   4.282
+  ],
+  [
+   -2.795,
+   4.181
+  ],
+  [
+   1.761,
+   -4.083
+  ],
+  [
+   1.591,
+   -4.107
+  ],
+  [
+   -5.502,
+   -7.33
+  ],
+  [
+   -0.863,
+   -5.169
+  ],
+  [
+   -5.322,
+   -0.345
+  ],
+  [
+   3.712,
+   6.079
+  ],
+  [
+   3.945,
+   0.521
+  ],
+  [
+   4.75,
+   1.948
+  ],
+  [
+   -2.334,
+   4.956
+  ],
+  [
+   -2.339,
+   4.906
+  ],
+  [
+   -1.213,
+   -6.005
+  ],
+  [
+   -3.743,
+   3.245
+  ],
+  [
+   -3.728,
+   3.279
+  ],
+  [
+   -3.672,
+   3.401
+  ],
+  [
+   -5.83,
+   -7.551
+  ],
+  [
+   -3.414,
+   3.969
+  ],
+  [
+   3.984,
+   4.771
+  ],
+  [
+   3.953,
+   5.19
+  ],
+  [
+   4.085,
+   0.634
+  ],
+  [
+   2.617,
+   -3.88
+  ],
+  [
+   4.073,
+   3.568
+  ],
+  [
+   4.75,
+   2.306
+  ],
+  [
+   3.372,
+   6.401
+  ],
+  [
+   3.987,
+   4.719
+  ],
+  [
+   -2.331,
+   4.991
+  ],
+  [
+   3.936,
+   5.41
+  ],
+  [
+   -0.803,
+   -5.121
+  ],
+  [
+   -2.654,
+   4.224
+  ],
+  [
+   -1.975,
+   5.68
+  ],
+  [
+   -3.035,
+   4.11
+  ],
+  [
+   -1.195,
+   -5.958
+  ],
+  [
+   3.343,
+   -3.68
+  ],
+  [
+   -0.626,
+   -4.976
+  ],
+  [
+   -5.104,
+   -7.251
+  ],
+  [
+   -5.796,
+   -7.521
+  ],
+  [
+   -5.969,
+   -7.673
+  ],
+  [
+   4.615,
+   3.041
+  ],
+  [
+   4.481,
+   3.083
+  ],
+  [
+   -2.38,
+   4.5
+  ],
+  [
+   -2.363,
+   4.673
+  ],
+  [
+   -2.323,
+   5.07
+  ],
+  [
+   -2.326,
+   5.04
+  ],
+  [
+   -2.396,
+   4.34
+  ],
+  [
+   -2.391,
+   4.386
+  ],
+  [
+   -2.026,
+   5.62
+  ],
+  [
+   -2.056,
+   5.585
+  ],
+  [
+   3.536,
+   6.246
+  ],
+  [
+   3.618,
+   6.168
+  ],
+  [
+   2.743,
+   -3.845
+  ],
+  [
+   -0.924,
+   6.85
+  ],
+  [
+   -6.325,
+   -1.513
+  ],
+  [
+   3.307,
+   6.463
+  ],
+  [
+   -6.585,
+   -1.733
+  ],
+  [
+   3.941,
+   5.345
+  ],
+  [
+   3.949,
+   5.239
+  ],
+  [
+   3.994,
+   4.628
+  ],
+  [
+   3.996,
+   4.598
+  ],
+  [
+   3.971,
+   4.944
+  ],
+  [
+   3.913,
+   5.726
+  ],
+  [
+   3.663,
+   6.126
+  ],
+  [
+   -1.872,
+   5.799
+  ],
+  [
+   -2.966,
+   4.13
+  ],
+  [
+   -2.922,
+   4.144
+  ],
+  [
+   -2.877,
+   4.157
+  ],
+  [
+   -3.14,
+   4.078
+  ],
+  [
+   -3.097,
+   4.091
+  ],
+  [
+   -3.398,
+   4.001
+  ],
+  [
+   -3.254,
+   4.044
+  ],
+  [
+   -3.289,
+   4.033
+  ],
+  [
+   -0.502,
+   6.85
+  ],
+  [
+   3.811,
+   5.984
+  ],
+  [
+   -3.696,
+   3.348
+  ],
+  [
+   -3.711,
+   3.317
+  ],
+  [
+   -3.605,
+   3.548
+  ],
+  [
+   4.015,
+   4.354
+  ],
+  [
+   -1.785,
+   5.901
+  ],
+  [
+   -3.679,
+   -7.534
+  ],
+  [
+   -2.299,
+   5.302
+  ],
+  [
+   -2.305,
+   5.247
+  ],
+  [
+   -8.732,
+   -4.3
+  ],
+  [
+   3.3,
+   -3.691
+  ],
+  [
+   -0.096,
+   6.85
+  ],
+  [
+   -4.146,
+   2.367
+  ],
+  [
+   -4.1,
+   2.466
+  ],
+  [
+   -3.949,
+   2.794
+  ],
+  [
+   3.109,
+   6.651
+  ],
+  [
+   -0.621,
+   6.85
+  ],
+  [
+   1.557,
+   -4.112
+  ],
+  [
+   -3.558,
+   3.651
+  ],
+  [
+   -1.05,
+   -5.586
+  ],
+  [
+   -1.616,
+   -7.006
+  ],
+  [
+   1.073,
+   -4.179
+  ],
+  [
+   -2.69,
+   -7.394
+  ],
+  [
+   -0.048,
+   6.85
+  ],
+  [
+   -4.658,
+   1.188
+  ],
+  [
+   -4.557,
+   1.453
+  ],
+  [
+   -4.31,
+   2.012
+  ],
+  [
+   3.923,
+   5.585
+  ],
+  [
+   -7.964,
+   -7.316
+  ],
+  [
+   -5.944,
+   -7.651
+  ],
+  [
+   -3.522,
+   3.732
+  ],
+  [
+   -3.428,
+   3.938
+  ],
+  [
+   4.75,
+   1.689
+  ],
+  [
+   1.289,
+   -4.149
+  ],
+  [
+   1.118,
+   -4.173
+  ],
+  [
+   4.75,
+   2.276
+  ],
+  [
+   -1.554,
+   -6.883
+  ],
+  [
+   3.225,
+   -3.712
+  ],
+  [
+   -8.666,
+   -2.074
+  ],
+  [
+   -1.817,
+   5.864
+  ],
+  [
+   -1.064,
+   -5.621
+  ],
+  [
+   -2.359,
+   4.713
+  ],
+  [
+   4.219,
+   0.667
+  ],
+  [
+   0.882,
+   -4.205
+  ]
+ ]
+}
