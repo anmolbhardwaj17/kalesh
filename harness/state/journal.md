@@ -1147,3 +1147,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 21:51 [P2-183] edited: desc, accept
 - 2026-11-15 22:00 [P2-184] added: Map audit follow-up: turn M1 to M14 into the plan after the owner's picks
 - 2026-11-15 22:00 [P2-123] done: Fable map audit written (harness/design/audits/2026-11-15_MAP_AUDIT.md, published as a private page): too big by about 3x, plan by block purpose, first slice the M01 route, 14 findings and 12 owner decisions; follow-up planning task added.
+- 2026-11-15 22:14 [P2-185] added: Whole-map design: the final Kalesh map on paper, in reviewed stages
