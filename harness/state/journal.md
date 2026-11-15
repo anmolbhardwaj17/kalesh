@@ -886,3 +886,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 17:42 order set: P2-111, P2-110, P2-102, P2-101
 - 2026-11-15 17:43 [P2-112] added: Real Indian national flag that waves in the wind (CP Central Park and every flag)
 - 2026-11-15 17:43 order set: P2-112, P2-111, P2-110, P2-102, P2-101
+- 2026-11-15 17:45 [P2-020] moved P2 -> P2, priority 1
+- 2026-11-15 17:45 [P2-020] edited: desc+
+- 2026-11-15 17:45 order set: P2-112, P2-020, P2-111, P2-110, P2-102, P2-101
