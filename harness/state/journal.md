@@ -895,3 +895,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 17:56 [P2-113] added: One data pipeline command with a dependency chain (bake, plots, vegetation, landmarks)
 - 2026-11-15 17:56 [P2-114] added: Task state off task branches: no more backlog and journal merge conflicts
 - 2026-11-15 17:56 order set: P2-069, P2-083, P2-084, P2-113, P2-114, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101, P2-088, P2-051
+- 2026-11-15 17:58 [P2-115] added: Vehicle parts spec and intake check
+- 2026-11-15 17:58 order set: P2-069, P2-083, P2-084, P2-113, P2-114, P2-108, P2-115, P2-112, P2-020, P2-111, P2-110, P2-102, P2-101, P2-088, P2-051
