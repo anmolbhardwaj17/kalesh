@@ -19,6 +19,8 @@ uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable
 
 varying float lit;
 varying vec3 wn;
+// a halo quad (P2-095, a door's bulkhead lamp: kit_pieces.gd door_light), painted black; pools and spills are white
+varying float halo;
 
 float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -35,6 +37,7 @@ void vertex() {
 		lit = cell % 2 == 0 ? 1.0 : 0.0;
 	}
 	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	halo = COLOR.r < 0.5 ? 1.0 : 0.0;
 	if (kit_night <= 0.001 || lit < 0.5) {
 		// by day (or for an unlit vertical sign) the quad collapses to a point: no pixel is drawn at all
 		VERTEX = vec3(0.0);
@@ -53,7 +56,17 @@ void fragment() {
 	float d = dot(surf - here, n);
 	float side = length((surf - here) - n * d);
 	float a;
-	if (abs(n.y) > 0.5) {
+	if (halo > 0.5) {
+		// the halo round a lamp's globe: a soft core and a faint skirt, hidden by anything nearer the camera (a person, a
+		// car, a wall) and faded close to the camera, where a real eye sees the globe, not a haze
+		vec2 c = UV * 2.0 - 1.0;
+		float r2 = dot(c, c);
+		float core = exp(-r2 * 9.0);
+		float skirt = pow(clamp(1.0 - sqrt(r2), 0.0, 1.0), 2.0);
+		// (a real depth test: the quad stands free of any surface, and a halo must never show through a wall)
+		float clear = smoothstep(-0.02, 0.08, -vp.z / vp.w + VERTEX.z);
+		a = (core * 0.42 + skirt * 0.1) * clear * smoothstep(1.2, 3.5, length(VERTEX));
+	} else if (abs(n.y) > 0.5) {
 		// the pool on the ground: the surface must be at the quad's height (not the road below the kerb, not a body)
 		float across = 1.0 - pow(abs(UV.x * 2.0 - 1.0), 2.0);
 		float out_ = smoothstep(0.0, 0.12, UV.y) * pow(1.0 - clamp(UV.y, 0.0, 1.0), 1.6);

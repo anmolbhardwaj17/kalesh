@@ -29,6 +29,8 @@ const F_LAMP := 8
 const F_SHUTTER := 16
 ## a tube light: off-white by day, a cool white light at night
 const F_TUBE := 32
+## a bulkhead lamp's frosted glass (UV 0..1 over each face): milky by day, a warm glow round the bulb at night
+const F_GLASS := 64
 const UV1 := Rect2(0, 0, 1, 1)
 const STEEL := Color(0.16, 0.16, 0.17)
 
@@ -395,16 +397,6 @@ static func _overboard(m: M, _kit: String) -> void:
 	_face(m, -0.67, 2.76, 0.67, 3.1, 0.095, 1.5, 0.03)
 
 
-## A bulkhead lamp over a door, fixed under the lintel (its top at `y`, the soffit of the opening): a small hooded
-## fitting whose bulb face lights at night (it lights the door under it: the kit shader lights door leaves at night).
-static func bulkhead(m: M, y: float) -> void:
-	m.paint(M.IRON, M.OWN, STEEL)
-	m.box(Vector3(-0.09, y - 0.13, 0.03), Vector3(0.09, y, 0.2), false, true)
-	_sign(m, 0, 0, F_LAMP)
-	m.quad(Vector3(-0.08, y - 0.132, 0.04), Vector3(0.08, y - 0.132, 0.04), Vector3(0.08, y - 0.132, 0.2), Vector3(-0.08, y - 0.132, 0.2))
-	m.front(-0.08, y - 0.11, 0.08, y - 0.03, 0.202)
-
-
 ## A shop's tube light, upright on a door jamb as Delhi shops fix them: a batten on the reveal's side face at x, the
 ## tube on it facing into the opening (`dir` +1 on the left jamb, -1 on the right). F_TUBE: cool white at night.
 static func tube(m: M, x: float, y0: float, y1: float, z: float, dir: float) -> void:
@@ -570,7 +562,7 @@ static func _fence(m: M, gate: bool) -> void:
 		m.bar(Vector3(-0.78, 1.5, z), Vector3(0.78, 1.5, z), 0.04)
 		m.bar(Vector3(-0.78, 0.08, z), Vector3(0.78, 0.08, z), 0.04)
 		m.bar(Vector3(-0.78, 0.8, z), Vector3(0.78, 0.8, z), 0.03)
-		m.bar(Vector3(0.0, 0.05, z), Vector3(0.0, 1.55, z), 0.04)
+		m.bar(Vector3(0.0, 0.05, z), Vector3(0.0, 1.55, z), 0.046)
 		m.fine = true
 		var gx := -0.7
 		while gx < 0.75:

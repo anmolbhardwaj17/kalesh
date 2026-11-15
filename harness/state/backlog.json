@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T04:38:13.100Z",
+  "updated": "2026-11-15T05:47:18.213Z",
   "phases": [
     {
       "id": "P0",
@@ -5863,10 +5863,14 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
-      "created": "2026-11-15T02:27:55.103Z"
+      "created": "2026-11-15T02:27:55.103Z",
+      "started": "2026-11-15T04:38:32.894Z",
+      "done": "2026-11-15T05:47:18.189Z",
+      "summary": "Partial merge. Shell walls and shutters use the owner's images (ribbed, per-bay paint), brick at real scale without a grid, bulkhead door lamps with hood, globe, wall cone, step pool and depth-tested halo, folding grille as geometry, posts inset, stall sharper. Verifier: clearly better than main, about 7.5 (from 7.3), no line under 6; typecheck, test:godot, quick and door scenarios ok; surface cost 0.1 ms. Gaps in P2-100.",
+      "commit": "e7f53a1"
     },
     {
       "id": "P2-096",
@@ -6284,6 +6288,23 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T04:14:24.193Z"
+    },
+    {
+      "id": "P2-100",
+      "phase": "P2",
+      "title": "Doors round 3: pillar and post facets, night windows, busiest street cost",
+      "desc": "From the P2-095 check (partial, about 7.5, up from 7.3; clearly better than main). Brick pillars and posts show wedge, lean or skew facets and a dotted sparkle line across the brick (crops_post_brick_lamp, door_hardware_night); the left wall slab in the gali haveli shot looks slanted: check mitres, UVs and coplanar faces. Night lit windows are flat cream rectangles: frames, glow falloff and interior tint variation so they match the new doors and lamps. city_buildings_busiest at 2.84 ms vs 2 ms budget (tight A/B): profile modules, shells and rooms on an idle machine, cut the cost or re-sign the budget with numbers. Kit brick courses 3 to 5 cm vs 8.5 cm real; module shutters keep the photo's cream paint; Janpath cloth stacks are crude blocks.",
+      "accept": [
+        "city_buildings_busiest inside budget or re-signed with measured reason; typecheck, test:godot and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T05:47:18.131Z"
     }
   ]
 }
