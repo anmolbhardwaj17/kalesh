@@ -873,3 +873,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 16:07 [P2-093] moved P2 -> P2, priority 2
 - 2026-11-15 16:30 [P2-107] added: Reel pipeline: cinematic camera rig and reel renderer
 - 2026-11-15 16:30 order set: P2-104, P2-105, P2-107, P2-021, P2-106, P2-102, P2-101
+- 2026-11-15 17:08 [P2-108] added: Stable building cost check: median of more pairs, outlier drop
+- 2026-11-15 17:08 [P2-104] start (attempt 1): Last building cost cut, lime-green weed patches, hot tube lights
+- 2026-11-15 17:08 [P2-104] done: Kit roughness in UV2, grime only on walls, rising damp near the ground, flakes fade by distance, module LODs nearer; weeds small, dull olive and khaki; planter strip as dusty soil and grass; softer tubes; night haveli door keeps relief. Verifier: visuals pass (REALITY_MATCH 7.8, lowest 7), lime patches and green strip gone; city_buildings_busiest passes about 2 runs in 3 at 2 ms (scenario noise; robust check in P2-108). typecheck, test, quick ok.

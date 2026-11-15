@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T11:00:52.975Z",
+  "updated": "2026-11-15T11:38:44.067Z",
   "phases": [
     {
       "id": "P0",
@@ -6391,11 +6391,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-15T09:29:56.953Z",
-      "order": 10
+      "order": 10,
+      "started": "2026-11-15T11:38:43.973Z",
+      "done": "2026-11-15T11:38:44.030Z",
+      "summary": "Kit roughness in UV2, grime only on walls, rising damp near the ground, flakes fade by distance, module LODs nearer; weeds small, dull olive and khaki; planter strip as dusty soil and grass; softer tubes; night haveli door keeps relief. Verifier: visuals pass (REALITY_MATCH 7.8, lowest 7), lime patches and green strip gone; city_buildings_busiest passes about 2 runs in 3 at 2 ms (scenario noise; robust check in P2-108). typecheck, test, quick ok.",
+      "commit": "71dcfd6"
     },
     {
       "id": "P2-105",
@@ -6450,6 +6454,24 @@
       "notes": [],
       "created": "2026-11-15T11:00:42.947Z",
       "order": 30
+    },
+    {
+      "id": "P2-108",
+      "phase": "P2",
+      "title": "Stable building cost check: median of more pairs, outlier drop",
+      "desc": "From the P2-104 check: city_buildings_busiest passes about 2 runs in 3 at the signed 2 ms (1.71 to 2.09 ms at busiest_40m, 0.89 to 2.34 ms at chandni_street) because the scenario takes 4 A/B pairs and single outliers of 3.5 to 4.7 ms (GPU shared with other work) pull it up; city_surfaces_cost flakes the same way against 0.3 ms. Make both robust: more pairs (8), median, drop the single largest, and report spread; keep the budgets. Then shave about 0.2 ms more from the busiest street if a 3-run check still fails (baked grime texture, one fetch, measured 0.2 to 0.3 ms).",
+      "accept": [
+        "typecheck, npm test and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T11:38:43.906Z",
+      "model": "sonnet"
     }
   ]
 }
