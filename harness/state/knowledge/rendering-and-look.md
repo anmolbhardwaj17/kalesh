@@ -93,3 +93,6 @@ Since about midnight of 2026-11-11 (IST; the cause is not known, it was not so f
 - In KIT code never call layer() or read `tiles`: the stand-in look's sampler is unset on kit materials and draws white (the soft white blobs on door frames were peel flakes from it, P2-103).
 - Kit shader cost A/B in one run: harness/reports/p2103/probe_ab.js (none vs all) and probe_cut.js style skip bits; runs differ about 0.05 to 0.1 ms between sessions, so compare inside one session where you can (P2-103).
 - A shop's tube light glow is a halo strip in the additive light surface (kit_pieces.gd tube_glow, sign_pool.gdshader painted green); the diffuser's UV runs round the tube for a bright core (P2-103).
+- Golden hour warmth comes only from the sun colour, the sky halo and the fog sun scatter; an orange fog colour or a grade push tints the whole frame (owner 2026-11-15, P2-105).
+- Shadow dots: Godot's soft filter Low over a wide shadow_blur (1.6) draws halftone dots in every penumbra; Medium and High barely help and cost 1.3 to 3.7 ms in the busiest building views. Lower the blur instead (1.0). (P2-105)
+- Night road: dry asphalt keeps its day roughness; the P2-075 night sheen (roughness 0.38, F0 0.62, lamp specular 1.6) read as a wet mirror. (P2-105)

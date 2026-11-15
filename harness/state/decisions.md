@@ -755,3 +755,6 @@ By: builder, P2-037.
 - Why: with SSAO on, Godot's depth prepass runs every shader for its normal and roughness buffer; the one uber shader with a per pixel roughness and a NORMAL write paid most of its work twice. Measured city_buildings_busiest 2.69 / 2.61 ms before, 2.07 to 2.10 / 2.19 to 2.20 ms after (busiest_40m / chandni_street), draw calls 758 / 636 (were 726 / 604).
 - The 2.0 ms line is not met by about 0.1 / 0.2 ms; proposed line 2.25 ms, or a follow-up (roughness baked into UV2 so the prepass reads one attribute, a lean far module variant). perf_budgets.json is unchanged.
 By: builder, P2-103.
+
+## 2026-11-15: Golden hour is warm light, not an orange frame; night road matte (P2-105)
+- Owner: "is this sky too orange?" and "why road is too shiny like this at night?". Golden warmth only from sun colour, sky halo and fog sun scatter; values guarded by test_golden_is_warm_light_not_an_orange_frame. The night road keeps dry asphalt roughness, reversing the P2-075 sheen. Sun shadow blur 1.6 to 1.0 to remove the dotted penumbra.
