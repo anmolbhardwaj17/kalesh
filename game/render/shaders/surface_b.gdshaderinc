@@ -332,7 +332,9 @@ vec3 surf_bump(vec3 n, vec3 wp, float h, float k) {
 
 #ifdef KIT
 // the roughness of a module's part (P2-103, k_rough): from its part code, flags, glass share and layer (the vertex data),
-// raised by its wear as the fragment's wear raises it; `vert` a wall (not a top)
+// raised by its wear as the fragment's wear raises it; `vert` a wall (not a top). P2-104: only the close range surfaces
+// (KIT_SURF, a layer per bay) work it out here; every other module part reads it from UV2 (module_mesh.gd part_rough,
+// the same table: change both)
 float part_rough(vec4 a, vec4 b, vec4 c, bool vert) {
 	float kr = 0.92;
 	float kk = 1.0;
@@ -391,7 +393,18 @@ void vertex() {
 		k_a = INSTANCE_CUSTOM;
 		k_b = vec4(UV2.x, UV2.y, v1, v2);
 	}
-	k_rough = kit_shell ? 0.92 : part_rough(k_a, k_b, COLOR, abs(NORMAL.y) < 0.7);
+#ifdef KIT_SURF
+	k_rough = part_rough(k_a, k_b, COLOR, abs(NORMAL.y) < 0.7);
+#else
+	// (P2-104) the part's roughness and wear share, baked into the fraction of UV2 (module_mesh.gd part_rough)
+	if (kit_shell) {
+		k_rough = 0.92;
+	} else {
+		float w = k_a.a;
+		w -= 2.0 * floor(w * 0.5);
+		k_rough = mix(fract(UV2.y) * (1.0 / 0.45), 1.0, clamp(w * wear_scale, 0.0, 1.0) * fract(UV2.x) * (0.3 / 0.45) * (abs(NORMAL.y) < 0.7 ? 1.0 : 0.5));
+	}
+#endif
 #endif
 }
 
@@ -853,12 +866,12 @@ void fragment() {
 			} else if ((flags & 32) != 0) {
 				// a shop's tube light: milky white by day, a cool white light at night (P2-103: brightest down the middle
 				// of the tube, softer to its sides and toward its ends, so it reads as a lit tube, not a flat white bar; UV
-				// u round the diffuser, v along it, kit_pieces.gd tube)
+				// u round the diffuser, v along it, kit_pieces.gd tube; P2-104 a third dimmer, the core bloomed hot)
 				float tu = abs(k_uv.x - 0.5) * 2.0;
 				float tv = min(k_uv.y, 1.0 - k_uv.y);
 				float core = exp(-tu * tu * 7.0) * (0.55 + 0.45 * smoothstep(0.0, 0.08, tv));
 				col = vec3(0.72, 0.73, 0.7) * (0.85 + 0.15 * core);
-				emit = mix(vec3(0.62, 0.74, 0.86), vec3(0.88, 0.95, 1.0), core) * (0.5 + 3.2 * core) * kit_night;
+				emit = mix(vec3(0.62, 0.74, 0.86), vec3(0.88, 0.95, 1.0), core) * (0.4 + 2.2 * core) * kit_night;
 				rough = 0.3;
 			} else {
 				int g8 = clamp(grp, 0, 7);
@@ -1075,6 +1088,8 @@ void fragment() {
 				su.x = 1.0 - su.x;
 			}
 			float fade = 1.0 - smoothstep(10.0, 40.0, length(VERTEX));
+			// (P2-104) the image's cavities against its blur, kept for the lamp light at night
+			float cav = 1.0;
 			if (kit_surf_on > 0.5) {
 				vec3 uvw = vec3(tiling ? su : clamp(su, vec2(0.002), vec2(0.998)), float(lay));
 				vec3 t = texture(kit_surf, uvw).rgb;
@@ -1083,6 +1098,7 @@ void fragment() {
 				float tl = luma(t);
 				float bl = luma(textureLod(kit_surf, uvw, 4.5).rgb);
 				col = t * (1.0 + clamp((tl - bl) / max(bl, 0.02), -0.6, 0.6) * 0.35 * fade);
+				cav = clamp(tl / max(bl, 0.02), 0.45, 1.35);
 				// a painted leaf takes the bay's paint: the image's coloured paint swung toward the bay accent (doors and
 				// shutters of one street differ), its bare wood, rust and steel kept
 				if (lay <= 2 || lay == 4 || lay == 5) {
@@ -1100,8 +1116,11 @@ void fragment() {
 			rough = lay == 3 ? 0.3 : (steel ? 0.55 : 0.82);
 			metal = steel ? 0.3 : (lay == 3 ? 0.2 : 0.0);
 			if ((fl & 2) != 0) {
-				// the bulkhead lamp under the lintel lights the leaf at night, brightest at the top
-				emit = col * vec3(1.0, 0.74, 0.46) * kit_night * (0.04 + 0.34 * pow(clamp(1.0 - su.y, 0.0, 1.0), 2.0));
+				// the bulkhead lamp under the lintel lights the leaf at night, brightest at the top (P2-104: a pale limewashed
+				// leaf went near white and flat: at night its albedo is held under a mid tone and the lamp's light keeps the
+				// image's cavities, since an emission is not shaded by the relief)
+				col *= mix(1.0, min(1.0, 0.27 / max(luma(col), 0.01)), kit_night);
+				emit = col * vec3(1.0, 0.74, 0.46) * kit_night * (0.03 + 0.26 * pow(clamp(1.0 - su.y, 0.0, 1.0), 2.0)) * cav * cav;
 			}
 			sk = 3;
 			kg = 0.35;
@@ -1285,19 +1304,30 @@ void fragment() {
 #endif
 	float w = clamp(wear * wear_scale, 0.0, 1.0);
 #ifdef KIT
+	// (P2-104) the wall grime is for walls: iron, the atlas parts, boards (their wear is painted into each cell), rooms
+	// and dark interiors skip it; its whole chain left out where it is not needed is most of what it costs
+	if (code >= 8) {
+		w = 0.0;
+	}
+#endif
+#ifdef KIT
 	w *= kg;
 #endif
 	if (w > 0.001 && sk != 2) {
 		float h = wpos.y;
 		if (vertical) {
 			// rising damp at the base: a ragged line between 0.5 and 1.9 m, a dark tide line and salt above it
-			float line = 0.55 + fbm(vec2(uv.x * 0.9, 3.1)) * 1.4;
-			float damp = 1.0 - smoothstep(line - 0.3, line + 0.05, h);
-			float tide = smoothstep(line - 0.12, line, h) * (1.0 - smoothstep(line, line + 0.06, h));
-			float salt = smoothstep(line, line + 0.05, h) * (1.0 - smoothstep(line + 0.05, line + 0.35, h));
-			col = mix(col, col * vec3(0.42, 0.39, 0.33), damp * 0.9 * w);
-			col = mix(col, vec3(0.06, 0.05, 0.04), tide * 0.6 * w);
-			col = mix(col, col * 1.15 + vec3(0.04), salt * 0.5 * w * step(0.5, vnoise(vec2(uv.x * 3.0, 1.7))));
+			// (P2-104: h is the world height, so in the streamed city, 200 m up, this never shows and is skipped there; the
+			// kit's wall foot takes its grime from the vertex alpha, module_mesh.gd ground)
+			if (h < 2.3) {
+				float line = 0.55 + fbm(vec2(uv.x * 0.9, 3.1)) * 1.4;
+				float damp = 1.0 - smoothstep(line - 0.3, line + 0.05, h);
+				float tide = smoothstep(line - 0.12, line, h) * (1.0 - smoothstep(line, line + 0.06, h));
+				float salt = smoothstep(line, line + 0.05, h) * (1.0 - smoothstep(line + 0.05, line + 0.35, h));
+				col = mix(col, col * vec3(0.42, 0.39, 0.33), damp * 0.9 * w);
+				col = mix(col, vec3(0.06, 0.05, 0.04), tide * 0.6 * w);
+				col = mix(col, col * 1.15 + vec3(0.04), salt * 0.5 * w * step(0.5, vnoise(vec2(uv.x * 3.0, 1.7))));
+			}
 #ifdef KIT
 			// area kits (P2-010 fix round): soft, natural grime that holds up at player height (the noise is a baked 8 bit
 			// texture, so every edge is a smoothstep over a few hundredths, never a hard threshold that shows its texels)
@@ -1307,7 +1337,11 @@ void fragment() {
 			float below = band - h;
 			float len = 0.6 + vnoise(vec2(uv.x * 2.2, 0.5)) * 2.4;
 			float run = smoothstep(0.42, 0.78, vnoise(vec2(uv.x * 4.5, 2.0))) * smoothstep(0.0, 0.35, below) * (1.0 - smoothstep(0.2, len, below));
-			run *= step(1.2, band) * (0.55 + 0.45 * vnoise(vec2(uv.x * 30.0, h * 1.2)));
+			// (P2-104) the grime's small scale terms (the fine streak grain, peeling flakes and the brick under them) fade out
+			// from 40 to 65 m and are skipped past it, where a flake is a few pixels: the far walls of a 40 m street view are
+			// most of the buildings' shading cost
+			float gfar = smoothstep(40.0, 65.0, length(VERTEX));
+			run *= step(1.2, band) * (gfar < 0.999 ? 0.55 + 0.45 * mix(vnoise(vec2(uv.x * 30.0, h * 1.2)), 0.5, gfar) : 0.775);
 			col = mix(col, col * vec3(0.5, 0.47, 0.42), run * 0.75 * w);
 			// tea-coloured water stains, soft edged with a faint darker rim
 			float sf = fbm(uv * 0.5 + 13.0);
@@ -1318,20 +1352,25 @@ void fragment() {
 			// peeling paint: small flakes along the wall base and under the bands, an older, darker coat or brick under them
 			// (only where paint really fails: the splash zone at the base and the drip line under each band)
 			float near = max(1.0 - smoothstep(0.7, 1.5, h), 1.0 - smoothstep(0.1, 0.55, below));
-			float pf = fbm(uv * 2.2 + 31.0);
-			float paint = step(0.12, lum) * (sk == 0 ? 1.0 : 0.0) * near;
-			float peel = smoothstep(0.63, 0.66, pf) * step(0.3, h) * paint;
-			float edge = smoothstep(0.6, 0.63, pf) * (1.0 - peel) * paint;
-			// (from the lit wall, not the paint colour: a flake must never read paler than the wall round it)
-			vec3 under = mix(vec3(luma(col)), col, 0.45) * 0.72;
-			// (P2-103) bare brick only under a plastered wall (its colour mode), from the kit's own brick layer: the stand-in
-			// look's `tiles` array is not set on kit materials, so it drew a white flake (the soft white blobs on door frames)
-			if (tex_mix > 0.0 && !brick && mode == 1 && hash12(floor(uv * 0.35)) > 0.5) {
-				under = texture(kit_tiles, vec3(tuv / kit_brick_tile, 1.0)).rgb * 0.75;
+			float paint = step(0.12, lum) * (sk == 0 ? 1.0 : 0.0) * near * (1.0 - gfar);
+			// (inside a branch: the noise and brick reads take the planar UV's gradients from outside it)
+			vec2 g_dx = vec2(tuv_dx.x, -tuv_dx.y);
+			vec2 g_dy = vec2(tuv_dy.x, -tuv_dy.y);
+			if (paint > 0.0) {
+				float pf = textureGrad(kit_noise, (uv * 2.2 + 31.0) * (1.0 / 64.0), g_dx * (2.2 / 64.0), g_dy * (2.2 / 64.0)).r;
+				float peel = smoothstep(0.63, 0.66, pf) * step(0.3, h) * paint;
+				float edge = smoothstep(0.6, 0.63, pf) * (1.0 - peel) * paint;
+				// (from the lit wall, not the paint colour: a flake must never read paler than the wall round it)
+				vec3 under = mix(vec3(luma(col)), col, 0.45) * 0.72;
+				// (P2-103) bare brick only under a plastered wall (its colour mode), from the kit's own brick layer: the
+				// stand-in look's `tiles` array is not set on kit materials, so it drew a white flake (soft white blobs)
+				if (peel > 0.0 && tex_mix > 0.0 && !brick && mode == 1 && hash12(floor(uv * 0.35)) > 0.5) {
+					under = textureGrad(kit_tiles, vec3(tuv / kit_brick_tile, 1.0), tuv_dx / kit_brick_tile, tuv_dy / kit_brick_tile).rgb * 0.75;
+				}
+				col = mix(col, under, peel * w);
+				// a thin dirty lip round each flake
+				col = mix(col, col * 0.82, edge * 0.5 * w);
 			}
-			col = mix(col, under, peel * w);
-			// a thin dirty lip round each flake
-			col = mix(col, col * 0.82, edge * 0.5 * w);
 			// patched plaster: soft clouds of fresher, paler lime
 			float patched = smoothstep(0.6, 0.72, fbm(uv * 0.42 + 51.0)) * smoothstep(1.0, 1.6, h);
 			col = mix(col, mix(vec3(luma(col)), col, 0.6) * 1.12, patched * 0.35 * w);

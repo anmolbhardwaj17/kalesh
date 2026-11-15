@@ -144,6 +144,15 @@ func _layers(city: Node, o: Dictionary) -> Dictionary:
 				(node as GeometryInstance3D).visibility_range_end = float(o.rangeEnd)
 				count += 1
 		out["rangeEnd"] = {"meshes": count}
+	# {lodBias: x, of: [names]} (P2-104): the mesh LOD bias of those nodes (under 1 switches to the lower LODs nearer)
+	if o.get("lodBias") is float or o.get("lodBias") is int:
+		var count := 0
+		for n: Variant in o.get("of", []):
+			var name := str(n)
+			for node: Node in city.find_children(name if name.contains("*") else "%s_*" % name, "GeometryInstance3D", true, false):
+				(node as GeometryInstance3D).lod_bias = float(o.lodBias)
+				count += 1
+		out["lodBias"] = {"meshes": count}
 	# {fade: bool, of: [names]}: the visibility range fade (self) of those nodes on or off (A/B cost runs)
 	if o.get("fade") is bool:
 		for n: Variant in o.get("of", []):
