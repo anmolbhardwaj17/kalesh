@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T14:01:16.291Z",
+  "updated": "2026-11-15T14:03:41.222Z",
   "phases": [
     {
       "id": "P0",
@@ -6721,6 +6721,23 @@
       "notes": [],
       "created": "2026-11-15T13:51:10.073Z",
       "order": 10
+    },
+    {
+      "id": "P2-120",
+      "phase": "P2",
+      "title": "Brutal audit of the reel system (director, cinematography, editing, styling)",
+      "desc": "Owner 2026-11-15: after the reel system is built (P2-119), one fresh agent with no stake in it does a brutal analysis of the whole reels setup: harness/design/REELS.md, CINEMATOGRAPHY.md, .claude/agents/director.md, harness/bin/reel.mjs and the motion engine, the owner's locked styles and assets, every reel made so far (watch the mp4s via contact sheets and frame grabs), and compare against real top creators and trailers (GTA VI and Watch Dogs 2 trailers, Indian motion design and collage reels, Mirzapur-style edits). Be real about what an AI-made pipeline will get wrong (taste, pacing, music sync, sameness across days, empty streets, text, overuse of effects, slideshow feel) and say for each: works, will not work, risky; why; and a concrete fix or a cut. Output a ranked audit the owner can choose from: harness/reports/reels/AUDIT.md plus a short summary for the owner, each item with an id so he can say improve or skip. Model opus, fresh context, no edits to the system itself.",
+      "accept": [
+        "AUDIT.md exists with ranked items (works / will not work / risky, why, fix) covering director, cinematography, editing, text and graphics, music, daily cadence and pipeline; read by the orchestrator and shown to the owner"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T14:03:41.221Z"
     }
   ]
 }

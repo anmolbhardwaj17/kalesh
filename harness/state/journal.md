@@ -991,3 +991,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 19:21 [P2-119] added: Reel renderer v2: owner's text styles, title card, old-build before shots, grade
 - 2026-11-15 19:21 order set: P2-119, P2-069, P2-083, P2-084
 - 2026-11-15 19:31 [P2-119] edited: desc+, accept+
+- 2026-11-15 19:33 [P2-120] added: Brutal audit of the reel system (director, cinematography, editing, styling)
