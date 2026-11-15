@@ -14,6 +14,7 @@ const TileMesh := preload("res://world/systems/tile_mesh.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
 const Library := preload("res://world/kits/module_library.gd")
 const Modules := preload("res://world/kits/kit_modules.gd")
+const Rooms := preload("res://world/kits/interior_rooms.gd")
 const ONLY := ["building"]
 const CELL_M := 125.0
 ## visibility range ends, measured from a cell's middle (a 125 m cell reaches about 88 m from it)
@@ -45,6 +46,8 @@ func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 	lib = library()
 	materials = stand_ins.duplicate()
 	materials["building"] = lib.shell_material
+	if lib.rooms != null:
+		lib.rooms.start()
 
 
 static func library() -> Library:
@@ -92,6 +95,8 @@ static func cells_of(tile: Dictionary, library: Library) -> Dictionary:
 	var tints := {}
 	var kit_n := {}
 	var placements: Array = tile.header.get("placements", [])
+	# the room each shop opening and upper window shows (P2-056), and so the goods its shop puts out
+	var rooms := room_codes(tile, library)
 	for pi in placements.size():
 		var p: Dictionary = placements[pi]
 		var mid := str(p.module)
@@ -143,7 +148,14 @@ static func cells_of(tile: Dictionary, library: Library) -> Dictionary:
 				lo = float(slot_at.get(slot, 0.0))
 				slot_at[slot] = lo + s
 				salt = slot.hash()
-			pieces.append([lo + s, bool(spec.column), _lists(lists, meta, pm, pid, piece in SMALL), salt, lo])
+			pieces.append([lo + s, bool(spec.column), _lists(lists, meta, pm, pid, piece in SMALL), salt, lo, piece.trim_prefix("goods_") if slot == "spill" else ""])
+		# goods out front by the shop's trade (P2-056): the spill slot's whole share decides whether a shop puts goods out,
+		# its room which kind (interior_rooms.gd SPILL), from the kinds this kit has
+		var spill_all := float(slot_at.get("spill", 0.0))
+		var spill_kinds := []
+		for pc: Array in pieces:
+			if pc[5] != "":
+				spill_kinds.append(pc[5])
 		for i in cnt:
 			var b := i * 12
 			var ox := xf[b + 3]
@@ -155,7 +167,10 @@ static func cells_of(tile: Dictionary, library: Library) -> Dictionary:
 			for pc: Array in pieces:
 				var hy := 0 if pc[1] else roundi(xf[b + 7] * 2.0)
 				var h := bay_hash(ox, oz, hy, pc[3])
-				if h < float(pc[0]) and h >= float(pc[4]):
+				var on := h < float(pc[0]) and h >= float(pc[4])
+				if pc[5] != "":
+					on = h < spill_all and Rooms.spill(int(rooms.get(key, -1)), spill_kinds, h / spill_all) == pc[5]
+				if on:
 					(pc[2][cell] as Array).append(key)
 					total += 1
 	var groups := []
@@ -179,7 +194,8 @@ static func cells_of(tile: Dictionary, library: Library) -> Dictionary:
 				buf[o + 12] = float((d >> 24) & 255) / 255.0
 				buf[o + 13] = float((d >> 16) & 255) / 255.0
 				buf[o + 14] = float((d >> 8) & 255) / 255.0
-				buf[o + 15] = float(d & 255) / 255.0
+				# the wear, and the room of a shop or window bay with it (interior_rooms.gd encode)
+				buf[o + 15] = Rooms.encode(float(d & 255) / 255.0, int(rooms.get(key, -1)))
 				o += 16
 			groups.append({"id": m.id, "mesh": m.mesh, "cell": cell, "small": m.small, "count": list.size(), "buffer": buf})
 	var top := ""
@@ -216,6 +232,51 @@ static func _lists(lists: Dictionary, meta: Dictionary, mesh: Mesh, mid: String,
 
 ## A number in [0, 1) from a bay's place (x, z in tile metres, a height step) and a salt: the same bay always draws the
 ## same, whatever else changes in the tile.
+## The room codes of a tile's shop and window bays (P2-056, interior_rooms.gd assign): instance key ((placement << 20)
+## | instance) -> room code, for every bay whose module draws a room. Pure.
+static func room_codes(tile: Dictionary, library: Library) -> Dictionary:
+	var items := []
+	var keys := []
+	var placements: Array = tile.header.get("placements", [])
+	for pi in placements.size():
+		var p: Dictionary = placements[pi]
+		var mid := str(p.module)
+		var cnt := int(p.count)
+		if not library.kit_of.has(mid) or cnt <= 0:
+			continue
+		var kit: String = library.kit_of[mid]
+		var cls := Rooms.class_of(kit, mid.get_slice(".", 1))
+		if cls < 0:
+			continue
+		var xf := TileReader.floats(tile, int(p.xforms), cnt * 12)
+		for i in cnt:
+			var b := i * 12
+			# the bay's x axis (along the wall, its length the bay's scale) and z axis (out of the wall)
+			var ax := Vector3(xf[b], xf[b + 4], xf[b + 8])
+			var az := Vector2(xf[b + 2], xf[b + 10]).normalized()
+			items.append({"x": xf[b + 3], "y": xf[b + 7], "z": xf[b + 11], "nx": az.x, "nz": az.y, "w": ax.length() * 3.0, "kit": kit, "cls": cls})
+			keys.append((pi << 20) | i)
+	var codes := Rooms.assign(items)
+	var out := {}
+	for k in keys.size():
+		out[keys[k]] = codes[k]
+	return out
+
+
+## Main thread, every frame (world_stream.gd): hands the room images to the kit materials once they are loaded.
+func tick() -> void:
+	if lib != null and lib.poll_rooms():
+		var ml := Engine.get_main_loop()
+		var args: Node = (ml as SceneTree).root.get_node_or_null("GameArgs") if ml is SceneTree else null
+		if args != null and "rooms" in str(args.get("style_off")).split(","):
+			lib.set_rooms(false)
+
+
+## True while the room images load (the city waits for them before it reports ready, so shots show the rooms).
+func rooms_pending() -> bool:
+	return lib != null and lib.rooms != null and lib.rooms.pending()
+
+
 static func bay_hash(x: float, z: float, hy: int, salt: int) -> float:
 	var h := hash(Vector4i(roundi(x * 4.0), roundi(z * 4.0), hy, salt))
 	return float(h & 0xffff) / 65536.0
@@ -278,4 +339,4 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 
 
 func info() -> Dictionary:
-	return {"tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown}
+	return {"tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown, "rooms": lib.rooms_info()}
