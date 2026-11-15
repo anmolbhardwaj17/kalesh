@@ -5329,6 +5329,222 @@
       "batch": null,
       "created": "2026-11-15T10:36:27.250Z",
       "promptAt": "2026-11-15T12:09:56.357Z"
+    },
+    {
+      "id": "keyart_kalesh_title_poster",
+      "kind": "keyart",
+      "intent": "KALESH title poster for reels, 9:16, 1080x1920. Overlay or end card.",
+      "prompt": "Flat vector-style print artwork in the look of a vintage Indian screen print and risograph poster from the 1960s to 1980s: limited ink palette of deep vermilion red, mustard yellow, indigo blue, bottle green accent and warm cream paper, each colour printed as a separate flat layer with slight misregistration (about 2 px offset between layers), coarse halftone dot shading, visible ink grain, faint paper fibre and gentle ageing at the edges. Bold hand-cut display lettering, chunky and slightly irregular like sign-painter and cinema-hoarding type, mainly in English capitals; any Devanagari is small and decorative only. Shown as clean flat artwork filling the frame: no mockup, no hands, no photo of a wall or table, no perspective, no drop shadow outside the artwork, no 3D render, no gradients, no glossy effects. Lettering must be sharp and spelled exactly as given, with no extra words, no gibberish text, no watermark, no logos. SUBJECT: Vertical movie-poster composition. Giant bold custom retro display lettering reading exactly \"KALESH\" across the upper third, in vermilion red with a mustard yellow offset shadow and indigo outline, slightly misregistered. Centre: a halftone-shaded India Gate arch in indigo and cream on a mustard sun disc, with a small flat auto rickshaw in red and green on the road below, truck-art border of repeating marigold and paisley motifs framing the whole poster. Small line near the bottom reading exactly \"DELHI\" and below it exactly \"EST. 2026\". Portrait 9:16 aspect ratio, 1080x1920.",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1080,
+        "h": 1920,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_kalesh_title_poster.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.546Z"
+    },
+    {
+      "id": "keyart_kalesh_wordmark",
+      "kind": "keyart",
+      "intent": "KALESH wordmark alone for title cards. Cut-out friendly, 1600x800.",
+      "prompt": "Flat vector-style print artwork in the look of a vintage Indian screen print and risograph poster from the 1960s to 1980s: limited ink palette of deep vermilion red, mustard yellow, indigo blue, bottle green accent and warm cream paper, each colour printed as a separate flat layer with slight misregistration (about 2 px offset between layers), coarse halftone dot shading, visible ink grain, faint paper fibre and gentle ageing at the edges. Bold hand-cut display lettering, chunky and slightly irregular like sign-painter and cinema-hoarding type, mainly in English capitals; any Devanagari is small and decorative only. Shown as clean flat artwork filling the frame: no mockup, no hands, no photo of a wall or table, no perspective, no drop shadow outside the artwork, no 3D render, no gradients, no glossy effects. Lettering must be sharp and spelled exactly as given, with no extra words, no gibberish text, no watermark, no logos. SUBJECT: Only the single word \"KALESH\" in bold custom retro display lettering: heavy slab-like capitals with sign-painter quirks, vermilion red fill, mustard yellow offset shadow, thin indigo outline, tiny halftone dots inside the letters, slight misregistration. No other elements, no border, no icons. Place the artwork centred on a plain flat solid cream background (or transparent if your tool supports it) so it can be cut out. Landscape 2:1.",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1600,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_kalesh_wordmark.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.640Z"
+    },
+    {
+      "id": "ui_loc_card_stamp",
+      "kind": "ui",
+      "intent": "Location card template as a perforated postage stamp, about 1200x800, name area for place text.",
+      "prompt": "Flat vector-style print artwork in the look of a vintage Indian screen print and risograph poster from the 1960s to 1980s: limited ink palette of deep vermilion red, mustard yellow, indigo blue, bottle green accent and warm cream paper, each colour printed as a separate flat layer with slight misregistration (about 2 px offset between layers), coarse halftone dot shading, visible ink grain, faint paper fibre and gentle ageing at the edges. Bold hand-cut display lettering, chunky and slightly irregular like sign-painter and cinema-hoarding type, mainly in English capitals; any Devanagari is small and decorative only. Shown as clean flat artwork filling the frame: no mockup, no hands, no photo of a wall or table, no perspective, no drop shadow outside the artwork, no 3D render, no gradients, no glossy effects. Lettering must be sharp and spelled exactly as given, with no extra words, no gibberish text, no watermark, no logos. SUBJECT: A single large postage stamp with perforated scalloped edges, cream paper, a thick indigo inner frame, a flat halftone illustration of India Gate in red and mustard in the upper two thirds, a printed rectangle of denomination-style corner shapes (no numbers other than the postcode). A circular red postmark ring partly overlapping the corner with no readable text inside it. Printed text exactly: \"INDIA GATE\" large, and smaller beneath it \"KARTAVYA PATH, NEW DELHI 110001\". No other words. Leave a clear uncluttered area for the name. Place the artwork centred on a plain flat solid cream background (or transparent if your tool supports it) so it can be cut out. Landscape 3:2.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1200,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_loc_card_stamp.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.752Z"
+    },
+    {
+      "id": "ui_loc_card_matchbox",
+      "kind": "ui",
+      "intent": "Location card template as a matchbox label, about 1200x800.",
+      "prompt": "Flat vector-style print artwork in the look of a vintage Indian screen print and risograph poster from the 1960s to 1980s: limited ink palette of deep vermilion red, mustard yellow, indigo blue, bottle green accent and warm cream paper, each colour printed as a separate flat layer with slight misregistration (about 2 px offset between layers), coarse halftone dot shading, visible ink grain, faint paper fibre and gentle ageing at the edges. Bold hand-cut display lettering, chunky and slightly irregular like sign-painter and cinema-hoarding type, mainly in English capitals; any Devanagari is small and decorative only. Shown as clean flat artwork filling the frame: no mockup, no hands, no photo of a wall or table, no perspective, no drop shadow outside the artwork, no 3D render, no gradients, no glossy effects. Lettering must be sharp and spelled exactly as given, with no extra words, no gibberish text, no watermark, no logos. SUBJECT: A rectangular Indian matchbox label design: double border of red and indigo, a central oval medallion with a halftone India Gate silhouette on a mustard rising sun with radiating rays, corner ornaments of lotus and paisley, bold cream and red banner strips. Printed text exactly: \"INDIA GATE\" large, and smaller beneath it \"KARTAVYA PATH, NEW DELHI 110001\". No other words. Leave a clear uncluttered area for the name. Place the artwork centred on a plain flat solid cream background (or transparent if your tool supports it) so it can be cut out. Landscape 3:2.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1200,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_loc_card_matchbox.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.843Z"
+    },
+    {
+      "id": "ui_loc_card_cinema_ticket",
+      "kind": "ui",
+      "intent": "Location card template as an old cinema ticket stub, about 1200x800.",
+      "prompt": "Flat vector-style print artwork in the look of a vintage Indian screen print and risograph poster from the 1960s to 1980s: limited ink palette of deep vermilion red, mustard yellow, indigo blue, bottle green accent and warm cream paper, each colour printed as a separate flat layer with slight misregistration (about 2 px offset between layers), coarse halftone dot shading, visible ink grain, faint paper fibre and gentle ageing at the edges. Bold hand-cut display lettering, chunky and slightly irregular like sign-painter and cinema-hoarding type, mainly in English capitals; any Devanagari is small and decorative only. Shown as clean flat artwork filling the frame: no mockup, no hands, no photo of a wall or table, no perspective, no drop shadow outside the artwork, no 3D render, no gradients, no glossy effects. Lettering must be sharp and spelled exactly as given, with no extra words, no gibberish text, no watermark, no logos. SUBJECT: An old Indian cinema ticket stub laid flat: cream card with a perforated tear line on the left third, a mustard and red striped band, a small halftone star burst, dotted guide lines and a rounded notch cut at top and bottom of the perforation. A blank printed box reads exactly \"ADMIT ONE\" on the stub part. Printed text exactly: \"INDIA GATE\" large, and smaller beneath it \"KARTAVYA PATH, NEW DELHI 110001\". No other words. Leave a clear uncluttered area for the name. Place the artwork centred on a plain flat solid cream background (or transparent if your tool supports it) so it can be cut out. Landscape 3:2.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1200,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_loc_card_cinema_ticket.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.918Z"
+    },
+    {
+      "id": "ui_loc_card_railway_ticket",
+      "kind": "ui",
+      "intent": "Location card template as a railway ticket, about 1200x800.",
+      "prompt": "Flat vector-style print artwork in the look of a vintage Indian screen print and risograph poster from the 1960s to 1980s: limited ink palette of deep vermilion red, mustard yellow, indigo blue, bottle green accent and warm cream paper, each colour printed as a separate flat layer with slight misregistration (about 2 px offset between layers), coarse halftone dot shading, visible ink grain, faint paper fibre and gentle ageing at the edges. Bold hand-cut display lettering, chunky and slightly irregular like sign-painter and cinema-hoarding type, mainly in English capitals; any Devanagari is small and decorative only. Shown as clean flat artwork filling the frame: no mockup, no hands, no photo of a wall or table, no perspective, no drop shadow outside the artwork, no 3D render, no gradients, no glossy effects. Lettering must be sharp and spelled exactly as given, with no extra words, no gibberish text, no watermark, no logos. SUBJECT: An old Indian railway card ticket (Edmondson style): a long pale cream card with a thin red diagonal stripe corner, an indigo ruled header band, fine ruled lines, a small ink date-stamp ring with no readable text, rounded corners and a tiny punched hole. Printed text exactly: \"INDIA GATE\" large, and smaller beneath it \"KARTAVYA PATH, NEW DELHI 110001\". No other words. Leave a clear uncluttered area for the name. Place the artwork centred on a plain flat solid cream background (or transparent if your tool supports it) so it can be cut out. Landscape 3:2.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1200,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_loc_card_railway_ticket.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:50.995Z"
+    },
+    {
+      "id": "ui_loc_card_enamel_sign",
+      "kind": "ui",
+      "intent": "Location card template as an enamel street sign, about 1200x800.",
+      "prompt": "Flat vector-style print artwork in the look of a vintage Indian screen print and risograph poster from the 1960s to 1980s: limited ink palette of deep vermilion red, mustard yellow, indigo blue, bottle green accent and warm cream paper, each colour printed as a separate flat layer with slight misregistration (about 2 px offset between layers), coarse halftone dot shading, visible ink grain, faint paper fibre and gentle ageing at the edges. Bold hand-cut display lettering, chunky and slightly irregular like sign-painter and cinema-hoarding type, mainly in English capitals; any Devanagari is small and decorative only. Shown as clean flat artwork filling the frame: no mockup, no hands, no photo of a wall or table, no perspective, no drop shadow outside the artwork, no 3D render, no gradients, no glossy effects. Lettering must be sharp and spelled exactly as given, with no extra words, no gibberish text, no watermark, no logos. SUBJECT: A vintage Indian enamel street name plate: rounded rectangle in indigo blue with a thick cream inner border line, tiny rivet holes in the four corners, chipped enamel edges showing dark metal and a few rust speckles, flat and front-on, subtle halftone grain. A small mustard arrow at one end. Printed text exactly: \"INDIA GATE\" large, and smaller beneath it \"KARTAVYA PATH, NEW DELHI 110001\". No other words. Leave a clear uncluttered area for the name. Place the artwork centred on a plain flat solid cream background (or transparent if your tool supports it) so it can be cut out. Landscape 3:2.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1200,
+        "h": 800,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_loc_card_enamel_sign.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:51.129Z"
+    },
+    {
+      "id": "ui_chapter_card",
+      "kind": "ui",
+      "intent": "Chapter card for reels, 9:16, 1080x1920.",
+      "prompt": "Flat vector-style print artwork in the look of a vintage Indian screen print and risograph poster from the 1960s to 1980s: limited ink palette of deep vermilion red, mustard yellow, indigo blue, bottle green accent and warm cream paper, each colour printed as a separate flat layer with slight misregistration (about 2 px offset between layers), coarse halftone dot shading, visible ink grain, faint paper fibre and gentle ageing at the edges. Bold hand-cut display lettering, chunky and slightly irregular like sign-painter and cinema-hoarding type, mainly in English capitals; any Devanagari is small and decorative only. Shown as clean flat artwork filling the frame: no mockup, no hands, no photo of a wall or table, no perspective, no drop shadow outside the artwork, no 3D render, no gradients, no glossy effects. Lettering must be sharp and spelled exactly as given, with no extra words, no gibberish text, no watermark, no logos. SUBJECT: Vertical chapter title card. A thick truck-art border of marigold and paisley in red, mustard and indigo, a central halftone sun burst on cream. Text exactly: small \"PART 01\" in a red ribbon banner above, and big bold \"THE LAWNS\" in two stacked lines in indigo with a mustard offset shadow. Nothing else. Portrait 9:16 aspect ratio, 1080x1920.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1080,
+        "h": 1920,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "ui/ui_chapter_card.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T13:59:51.410Z"
+    },
+    {
+      "id": "tex_retro_paper_pack",
+      "kind": "texture",
+      "intent": "Seamless overlay texture for reel graphics, 2048x2048. Multiply or overlay over cards.",
+      "prompt": "Flat vector-style print artwork in the look of a vintage Indian screen print and risograph poster from the 1960s to 1980s: limited ink palette of deep vermilion red, mustard yellow, indigo blue, bottle green accent and warm cream paper, each colour printed as a separate flat layer with slight misregistration (about 2 px offset between layers), coarse halftone dot shading, visible ink grain, faint paper fibre and gentle ageing at the edges. Bold hand-cut display lettering, chunky and slightly irregular like sign-painter and cinema-hoarding type, mainly in English capitals; any Devanagari is small and decorative only. Shown as clean flat artwork filling the frame: no mockup, no hands, no photo of a wall or table, no perspective, no drop shadow outside the artwork, no 3D render, no gradients, no glossy effects. Lettering must be sharp and spelled exactly as given, with no extra words, no gibberish text, no watermark, no logos. SUBJECT: A seamless tileable texture, no text, no objects: aged cream paper with fine fibre, light foxing spots, soft halftone dot grain in faint warm grey, tiny ink speckle and a barely visible tint of misregistered red and blue dots. Evenly lit with no vignette, no folds, no edges, no border, no focal point, so it tiles in all directions. Square 2048x2048.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_retro_paper_pack.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-graphics",
+      "created": "2026-11-15T14:00:05.624Z"
     }
   ]
 }

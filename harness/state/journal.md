@@ -944,3 +944,47 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 18:13 [P2-118] added: Mouse look while driving (free look with auto recentre)
 - 2026-11-15 18:28 [P2-107] start (attempt 1): Reel pipeline: cinematic camera rig and reel renderer
 - 2026-11-15 18:28 [P2-107] done: Cinematic camera rig (spline paths, dolly zoom, rack focus, shake, speed ramps, time-lapse keys), reel.mjs renderer (Movie Maker 60 fps 9:16 and 16:9, stills with pan and zoom, ffmpeg cuts incl. J and L cuts, punch-in and pull-out, whip, invisible, impact, montage, text, KALESH title, sound bed and effects), drawing animator. Sample 10.25 s reel renders smoothly (615 frames, even pacing); a 25 s reel takes about 5 minutes. Self-check: typecheck, vitest 1229, Godot 207, quick 14/14.
+- 2026-11-15 18:45 mentor message mmwhuxzdk handled: Yes: harness/reports/reels/2026-11-15/reel.mp4 (machinery test, old orange look).
+- 2026-11-15 18:46 mentor message mmwhuyn0i handled: Checked: only 3 Kalesh jobs run (director test render, validator reference search, a validator check); 2 more shells belong to the nezumi-game project. Nothing unneeded to remove.
+- 2026-11-15 18:46 mentor message mmwhuyr4x handled: Copied to Downloads: kalesh_sample_reel.mp4 and kalesh_cut_test_reel.mp4.
+- 2026-11-15 18:48 mentor message mmwhv10ev handled: Yes, it was only a machinery test, and the notes are right. Saved as standing rules in the craft guide and sent to the director now: wider framing, mostly clean cuts with only 2 or 3 styled transitions per reel, sharp high resolution satellite images.
+- 2026-11-15 18:48 mentor message mmwhv1jt7 handled: Agreed, the slogans read AI-made. Rule saved and sent to the director: no taglines, at most a plain place name or one plain fact, often no text; keep KALESH. Send me the fonts you like and I will set them.
+- 2026-11-15 18:50 mentor message mmwhv3af5 handled: Agreed: those are basics a good cinematographer knows. The director's brief now holds the professional defaults and a taste test against real trailer frames before anything comes to you; any basic flaw you have to point out counts as our miss.
+- 2026-11-15 18:53 mentor message mmwhv7v6k handled: Agreed, and you are right: the creator's voice is cinematic, the personal feel comes from first-person text and the process story. Formats saved: before and after, detail with zoom-out or fly-through, process (hook, sketch, research, payoff), showcase, occasional behind the scenes; text only, 'I'. The director is making the first test as a process reel on India Gate.
+- 2026-11-15 18:59 mentor message mmwhvf4f4 handled: Made 4 sample frames with Magnuvo for titles and Geist for captions (Downloads/kalesh_type_samples). Note: the Magnuvo file is a demo, personal use only; public reels need its commercial licence.
+- 2026-11-15 19:04 mentor message mmwhvl9gs handled: Agreed, too loud and too rounded. Round 2 in Downloads/kalesh_type_samples (typo2_*): no colour blocks or pills; cinematic subtitles, an editorial lower third with a thin rule, KALESH alone in white.
+- 2026-11-15 19:05 mentor message mmwhvmyxe handled: Got it: B is out. Saved as the reel text style: A (one short subtitle line, small white, centred low, place name small top left) and C (KALESH alone in white Magnuvo); never more than one short line on screen, no blocks, pills or paragraphs.
+- 2026-11-15 19:05 mentor message mmwhpcqn9 handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhphukv handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhpwj3a handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhpyfr1 handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhpzja5 handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhq0z1g handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhq3bwd handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhq6nyh handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhqnt74 handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhv400f handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhvmubi handled: B is out. Text style saved: A and C only, one short line max.
+- 2026-11-15 19:05 mentor message mmwhvnerz handled: Removed: the title is KALESH alone, no line under it.
+- 2026-11-15 19:06 mentor message mmwhvo3rc handled: Made three film-style location titles (Downloads/kalesh_type_samples/typo3_*): thriller super bottom left with time, prestige wide-spaced centred title, documentary top-left label with a thin bar; in motion they type on or fade in and out.
+- 2026-11-15 19:06 mentor message mmwhvowhl handled: Drafts in Downloads/kalesh_type_samples/typo4_*: film subtitles in a translucent black box (white or classic yellow), a location title at the top left with place, city and time, and a chapter card with KALESH.
+- 2026-11-15 19:07 mentor message mmwhvpvrz handled: Four more thriller variants in Downloads/kalesh_type_samples/typo5_*: typewriter mono with cursor, one-line slug, top-right corner tag with coordinates, centred wide-spaced name with mono data line.
+- 2026-11-15 19:07 mentor message mmwhvqglp handled: Locked: typewriter as the signature, corner tag for night, centred for landmark reveals, slug line now and then; subtitles in a translucent box.
+- 2026-11-15 19:08 mentor message mmwhvqyuu handled: Done: thriller titles top right, kept inside the Reels safe area (clear of the top header, the bottom caption area and the right-side buttons).
+- 2026-11-15 19:08 mentor message mmwhvr7j4 handled: Done: thriller titles top right, inside the Reels safe area.
+- 2026-11-15 19:08 mentor message mmwhvrqdf handled: Final style frames in Downloads/kalesh_type_samples/FINAL: top-right thriller titles, one-line subtitle in a translucent box, KALESH title card, and a safe-area check frame.
+- 2026-11-15 19:11 mentor message mmwhvu1rx handled: Text smaller, subtitle lower, dark patch gone (tight shadow instead); floating Rashtrapati Bhavan is the first fix in P2-116.
+- 2026-11-15 19:11 mentor message mmwhvu1rx handled: Text smaller, subtitle lower, dark patch gone (tight shadow instead); floating Rashtrapati Bhavan is the first fix in P2-116.
+- 2026-11-15 19:11 mentor message mmwhvum7h handled: Text smaller, subtitle lower, dark patch gone (tight shadow instead); floating Rashtrapati Bhavan is the first fix in P2-116.
+- 2026-11-15 19:12 mentor message mmwhvw64h handled: Shadow removed; text is plain near-white with a gentle top vignette (FINAL frames updated); rule saved and sent to the director.
+- 2026-11-15 19:12 mentor message mmwhvwg2o handled: Shadow removed; text is plain near-white with a gentle top vignette (FINAL frames updated); rule saved and sent to the director.
+- 2026-11-15 19:12 mentor message mmwhvwox0 handled: Not on purpose: these mock-ups used 1280x720 test screenshots stretched and cropped to vertical, so they look soft and cut India Gate. The real reel renders natively at 1080x1920 at the highest quality, framed for vertical; told the director.
+- 2026-11-15 19:13 mentor message mmwhvx2hs handled: Locked: no shadow behind text.
+- 2026-11-15 19:16 mentor message mmwhw0oen handled: Four smaller title card stills in Downloads/kalesh_type_samples/FINAL/title_*; and yes, reel.mjs renders 1920x1080 for Twitter with --landscape.
+- 2026-11-15 19:16 mentor message mmwhw0oen handled: Four smaller title card stills in Downloads/kalesh_type_samples/FINAL/title_*; and yes, reel.mjs renders 1920x1080 for Twitter with --landscape.
+- 2026-11-15 19:16 mentor message mmwhw1r9e handled: Four smaller title card stills in Downloads/kalesh_type_samples/FINAL/title_*; and yes, reel.mjs renders 1920x1080 for Twitter with --landscape.
+- 2026-11-15 19:17 mentor message mmwhw2h5p handled: Done: titles appear whole, no typing. That clip was a still with a zoom just to test text; the real reel uses real camera moves in the running game.
+- 2026-11-15 19:18 mentor message mmwhw42sy handled: Checked: only one Kalesh shell is open (the validator's photo search) plus the director's video render; one other shell is nezumi-game. The rest of the 11 are idle agent slots. Nothing unneeded to remove.
+- 2026-11-15 19:27 mentor message mmwhwec2l handled: Strong direction; three retro samples in Downloads/kalesh_type_samples/RETRO. Agree the edit felt like a slideshow: that is the editor's miss, not the shots. Proposal and questions in the reply.
+- 2026-11-15 19:29 mentor message mmwhwhnz7 handled: Fair: code-made posters cannot reach designer quality. The art director is writing about 10 AI prompt cards in one shared retro style, English first (KALESH title poster and wordmark, five location card templates, a caption strip, a chapter card, a paper texture) for you to make.
+- 2026-11-15 19:30 mentor message mmwhwjb67 handled: Dropped the retro caption label; captions stay the plain film subtitle (one white line in a translucent black box).
