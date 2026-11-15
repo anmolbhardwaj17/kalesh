@@ -44,3 +44,7 @@ Status: being refined. Nothing is built until a test reel is shown and Anmol agr
 - Golden hour to night on a Chandni Chowk street.
 - Your car models in Delhi traffic.
 - Day N of building Delhi (series title).
+
+## Music palette (owner 2026-11-15)
+- Modern Indian sound first, matched to the reel's mood: gritty thriller background scores in the Mirzapur style (dark bass, distorted sitar or santoor, heavy drums), Delhi rap and desi hip-hop beats, Punjabi beats, Delhi pop, high-energy Bollywood, slow hip-hop for calm reels, dhol where it fits. Classical (shehnai, qawwali) only now and then, never the default.
+- The owner downloads tracks into one folder by mood; reels cut to their beat grid. Instagram may use an in-app sound instead; Twitter uses the file baked in.

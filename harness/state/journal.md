@@ -993,3 +993,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 19:31 mentor message mmwhwkika handled: Agreed, the draft was a slideshow. P2-119 now builds real motion design: a motion graphics engine with game cutouts, your retro art as layers, paper and halftone, collage animation on the beat of Indian music; first a 15 s India Gate sample.
 - 2026-11-15 19:33 mentor message mmwhwmvki handled: Yes, much better fit: Mirzapur-style thriller scores, Delhi rap and desi hip-hop, Punjabi beats, Delhi pop, high-energy Bollywood, slow hip-hop; classical only sometimes. Saved in the reels plan.
 - 2026-11-15 19:33 mentor message mmwhwnmwg handled: Added P2-121: once the reel system is built, a fresh agent audits all of it brutally (what works, what will not, what AI will get wrong, fixes) and writes a ranked list for you to pick from.
+- 2026-11-15 19:31 [P2-119] edited: desc+, accept+
+- 2026-11-15 19:33 [P2-120] added: Brutal audit of the reel system (director, cinematography, editing, styling)
+- 2026-11-15 19:33 [P2-120] deps now: P2-119
