@@ -804,3 +804,35 @@ By: builder, P2-104.
 - "Alone" shots frame a real instance in the streamed city (game materials and light), not an isolated stage (follow-up). Owner redo marks go to harness/state/props_redo.jsonl, read with `node harness/bin/reality.mjs requests`, closed with `--ack <rid> --task <id>`. First sweep: all 36 most visible objects scored under 8 (bins 3.5 worst, parked hatch 7.6 best); every one is a redo for the prop lane, worst first, with registry consolidation first (lamps in 9 files, railings in 7, cars in 6, gates, kerbs, signs).
 ## 2026-11-15: Key art and reel graphics go dark crime-thriller, not bright retro (owner)
 - Owner: the bright retro poster and wordmark "won't work these days, too bright; my game has murder and shooting". New direction like a premium Indian crime series key art (inspiration, not a copy of Mirzapur): illustrated ensemble of Bittu, Meera, Danny, Sethi (as a giant hoarding) and Khanna in blood red, black and cream, distressed print, cracked glass, Delhi silhouette, KALESH in a sharp condensed sans. Also as separate cut-out pieces for the animated reel layers. Prompt and a character reference sheet are in the owner's Downloads; the other retro cards are on hold until the poster sets the style.
+
+## 2026-11-15: Reel motion engine on Remotion (P2-119)
+- The reel composition layer is a Remotion project (harness/motion/, devDependencies remotion, @remotion/renderer, @remotion/bundler 4.0.540, react 19) driven by harness/bin/motion.mjs from the editor's edit.json. Why: it renders headless to H.264 reliably on this Mac (Motion Canvas renders through its editor UI), frame-exact video plates (OffthreadVideo), and React layers make collage pieces, torn reveals and the locked text system plain code. It uses Playwright's chrome-headless-shell already on the machine. Licence: Remotion is free for individuals and companies of up to 3 people (Anmol alone qualifies); revisit if that changes.
+- reel.mjs stays the plate renderer (`--plates`, holdout mattes, `--build <sha>` for old builds); its ffmpeg assembly stays for quick cuts. The engine has no default format or mood: presets only set the grade (`simple` clean, `dark_collage` crime LUT), graphics are the edit's own layers (owner: variety rule, mood variety).
+- Text uses Geist (OFL, committed in harness/assets/fonts). KALESH is a small light wide-spaced Geist card until the owner's wordmark art is uploaded.
+- prims.gd's unit mesh cache is now mutex guarded: tiles build stand-ins on worker threads and a concurrent insert crashed the game in Batch.add (plot_dress_kit _lamp_lantern, seen during a reel render).
+- Owner 2026-11-15 on the first collage sample: cut-outs only where relevant (character and trailer reels), never with an outline. The India Gate sample is the simple bright preset; the dark collage preset is kept for character reels (edit_dark_test.json). Cutouts and keyed art get no border by default and a 1 to 2 px choke.
+## 2026-11-15: Quality over speed; ask when in doubt (owner: "I have no issues with how much time it will take ... you should not slack ... if you have any doubt you can still ask me")
+- Keep the full order (P2 polish before P3 and P4); no shortcut to the playable slice.
+- Before anything is shown to the owner or merged, the orchestrator checks it against the owner's eye itself: reads the key shots, the Props board scores and the checker's report, and sends back anything a careful person would spot (toy props, clones, flat colour, wrong direction, repetition). A flaw the owner has to point out counts as our miss.
+- When a choice is genuinely the owner's (taste, direction, scope) and unclear, ask him with options instead of guessing; the never-wait rule still holds for everything else.
+
+## 2026-11-15: The reel system audit runs now, on Fable (owner)
+- Owner: "I'm waiting for the first audit ... it should run on Fable and figure out exactly what I want and what the system should do ... what we have right now is broken for sure." P2-120 starts now (not after P2-119) so its findings steer the rebuild; Fable on the owner's word.
+- Correction (owner, minutes later): "I want it to run only once the reel engine is complete ... not in between ... it should be proper production-based." The early audit was stopped before it wrote anything; P2-120 waits for P2-119 again and runs once on the finished engine, on Fable.
+
+## 2026-11-15: Owner notes become rules, and a district zoning map (owner)
+- Every owner note is generalised into a rule in the matching rulebook that the checks enforce everywhere (CLAUDE.md loop step 2); tasks only fix instances.
+- District zoning (P2-121, Fable): replace the noisy 100 m OSM rule grid with a smooth district map with a building set per zone and blend belts, new Lutyens and princely archetypes, princely houses as named buildings, a dashboard heat map and a zone-fit check. Chosen over a fixed 1 or 2 km grid because real districts follow roads and land use, not squares; this is how open-world games zone a city.
+
+## 2026-11-15: Fable limit raised to 60 (owner: "don't think about the Fable budget, I have 2 weekly resets; use some more, not for everything, but whatever is necessary")
+- Fable still only for core systems, audits, 3rd attempts and hard bugs; the limit is no longer the reason to avoid it there.
+- Audit results (reel engine P2-120, whole system P2-122) are delivered as a private page plus a dashboard notice with the link, so the owner finds them after the terminal scrolls; direction-level items wait for his picks, clear defects go into the queue as rules plus tasks.
+
+## 2026-11-15: Usage saver until the weekly reset (owner at 91 percent with a day left)
+- Let the in-flight work finish (material library, benchmark board, the two Fable audits; stopping them would waste what they already spent). Then one builder at a time until the reset, no new Fable runs, verifier only for look tasks on Sonnet. Recorded as a mode in CLAUDE.md.
+
+## 2026-11-15: Both Fable audits delivered
+- System audit (S1 to S25) and reel audit (R1 to R27) are kept in git under harness/design/audits/ (reports/ is gitignored, so they would not survive a cleanup) and published to the owner as private pages, linked from a dashboard notice. Direction-level items wait for his picks; clear defects are fixed as system changes. First one done: repeated --accept flags were dropped by task.mjs (PR 104).
+
+## 2026-11-15: Map distance rule signed (owner: "Yeah, whatever you recommended. Yes, let's do it.")
+- Real position within 8 km of India Gate; beyond it, far blocks sit on their true bearing at 8 km + 0.35 x (real distance - 8 km). Replaces the half distance rule (Qutub clashed with AIIMS). Built by P7-005; sketch harness/design/map_sketches/scope_2026-11-15.png.

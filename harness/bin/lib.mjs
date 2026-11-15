@@ -95,17 +95,19 @@ export function git(cmd) {
 
 // Parse "--flag value" and "--flag=value" plus positionals. `booleans` (P5-089) names flags that never take a value, so
 // `--no-build camera_jump` keeps camera_jump as a positional instead of no-build="camera_jump".
-export function parseArgs(argv, { booleans = [] } = {}) {
+export function parseArgs(argv, { booleans = [], repeat = [] } = {}) {
+  // repeat: flags that may be given more than once; their values are joined with '|' instead of the last one winning silently.
+  const put = (out, k, v) => { out[k] = repeat.includes(k) && typeof out[k] === 'string' && typeof v === 'string' ? `${out[k]}|${v}` : v; };
   const out = { _: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith('--')) {
       const eq = a.indexOf('=');
-      if (eq > 0) { out[a.slice(2, eq)] = a.slice(eq + 1); continue; }
+      if (eq > 0) { put(out, a.slice(2, eq), a.slice(eq + 1)); continue; }
       const key = a.slice(2);
       const next = argv[i + 1];
       if (next === undefined || next.startsWith('--') || booleans.includes(key)) out[key] = true;
-      else { out[key] = next; i++; }
+      else { put(out, key, next); i++; }
     } else out._.push(a);
   }
   return out;

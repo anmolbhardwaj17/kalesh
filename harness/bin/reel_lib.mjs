@@ -389,3 +389,38 @@ export function captionText(sb) {
 export function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+
+/**
+ * The render passes of one storyboard shot (P2-119): the shot itself, then one holdout matte pass per entry of its
+ * `mattes` [{id, keep: [node name prefixes]}] on the identical camera path (reel_rig.gd `matte`), written as
+ * <shot>__matte_<id>.mp4 for the motion engine's cutouts (harness/bin/motion.mjs).
+ */
+export function shotPasses(shot) {
+  const out = [{ id: shot.id, shot, matte: null }];
+  for (const m of Array.isArray(shot.mattes) ? shot.mattes : []) {
+    if (!m || !m.id || !m.keep) continue;
+    const keep = Array.isArray(m.keep) ? m.keep : [m.keep];
+    const { mattes: _drop, ...rest } = shot;
+    out.push({ id: `${shot.id}__matte_${m.id}`, shot: { ...rest, id: `${shot.id}__matte_${m.id}`, matte: { keep } }, matte: m.id });
+  }
+  return out;
+}
+
+/** Marker the rig injection leaves in an old build's debug_server.gd, so it is never patched twice. */
+export const RIG_INJECT_TAG = '## reel hook injected by harness/bin/reel.mjs --build (P2-119)';
+
+/**
+ * An old build's debug_server.gd with the reel hook added (old builds before P2-107 have no `reel` method): a `reel`
+ * case before the `setCamera` case and the _reel_rig() maker at the end. Returns null when the source has no
+ * `"setCamera":` case to anchor on; the source unchanged when it already has the hook.
+ */
+export function injectReelHook(src) {
+  if (/"reel":/.test(src) && /func _reel_rig\(/.test(src)) return src;
+  const m = src.match(/^([ \t]+)"setCamera":/m);
+  if (!m) return null;
+  const ind = m[1];
+  const body = `${ind}"reel":\n${ind}\treturn await _reel_rig().hook(a)\n`;
+  const at = m.index;
+  const fn = `\n\n${RIG_INJECT_TAG}\nfunc _reel_rig() -> Node:\n\tvar rig := get_node_or_null("ReelRig")\n\tif rig == null:\n\t\trig = load("res://debug/reel_rig.gd").new()\n\t\trig.name = "ReelRig"\n\t\tadd_child(rig)\n\treturn rig\n`;
+  return src.slice(0, at) + body + src.slice(at).replace(/\s*$/, '') + fn;
+}
