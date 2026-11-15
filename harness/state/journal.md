@@ -1184,3 +1184,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 00:30 [P2-084] deps now: P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142
 - 2026-11-16 00:34 [P2-166] edited: accept+
 - 2026-11-16 00:34 [P2-133] edited: accept+
+- 2026-11-16 00:39 mentor message mmwi7kxg5 handled: Done: Needs you now has tabs: Images (default), 3D models, Voices, Sounds and music, Notices, Playtests, each with its count.
+- 2026-11-16 00:42 mentor message mmwi7oa3h handled: Added: a Reference photos tab in Needs you, an optional reference upload on art cards, and automatic photo requests from the checkers. Game shots go in harness/design/reference/games/, film stills in games/films/.
