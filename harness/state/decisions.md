@@ -883,3 +883,6 @@ By: builder P2-084.
 
 ## 2026-11-16: Road map step 1 last decisions; step 2 starts (owner)
 - Simplify the three misfit flyovers (Aurobindo Marg by INA to a plain rail bridge, the Bhikaji Cama Place deck to a flat road, the two Dhaula Kuan south ramps removed); move the Mehmaanpur and airport road pieces about 400 m out so NH-48 bends gently (three blocks move); the Yellow Line south of Hauz Khas follows the signed sketch. Nizamuddin's crossing is fixed in step 2 by the one-centre-line tool job. Step 2 starts: tool job and the three decisions first, then 2a Purani Dilli; each batch a fresh Fable run that reads the files, owner review after each.
+
+## 2026-11-16: Road map step 2a decisions (owner: "do what's best")
+- Mehmaanpur flyover: our call, a plain 400 m flyover over the airport road junction with its two slips. True-scale pieces may turn as well as shift; the Mehmaanpur piece turns about 25 degrees to cure the NH-48 kink. A U-turn gap on Netaji Subhash Marg at Sitara Bazaar. Two gateway arches carry the roof route over the two widest lane mouths. Batch 2b starts, and also brings the tight curve count back down.
