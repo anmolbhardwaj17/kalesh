@@ -830,3 +830,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 08:42 [P11-001] edited: title, desc
 - 2026-11-15 08:42 [P2-090] done: Replan after the scope trim: GAME.md districts and reasons to visit, DELHI_WORLD.md 0.5 map with far-block rule, milestones re-homed (all 67 kept), map sketch; 18 new tasks (P2-097 to P11-008), edits to P2-039, P7-001 to P7-004, P8-001, P8-002, P11-001; phase edits saved for after P2-097. Self-check: JSON parses, no markers.
 - 2026-11-15 08:42 [P2-089] done: District table and side chains 13 to 15 in GAME.md 'Districts and reasons to visit'; city life and chain tasks added (P6-001, P7-007, P7-008, P8-005, P8-006). Done with the P2-090 replan.
+- 2026-11-15 08:43 [P2-046] start (attempt 1): Width repair for named old city roads modelled too narrow
