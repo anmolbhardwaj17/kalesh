@@ -8,13 +8,13 @@
 An open-world action game set in a real, data-built Delhi. Godot 4.7, Jolt physics, a custom map pipeline.</p>
 
 <p align="center">
-  <img src="progress/2026-11-10_anmol-concept-chase-haunted-three_1.jpg" width="100%" alt="Concept art: a police jeep chasing a car over a Delhi flyover at sunset" />
-  <br><sub>Concept art (mood target). Everything below this point is from the running game or its build tools.</sub>
+  <img src="progress/2026-11-15_kalesh-key-art-poster.jpg" width="70%" alt="Kalesh key art: Bittu with a bag of cash, Meera, Danny, ACP Khanna and Harish Sethi over a red Delhi skyline" />
+  <br><sub>Key art (AI-made poster). Everything below this point is from the running game or its build tools.</sub>
 </p>
 
 An auto driver who knows every gali. A cop who is honest enough to be in the way. A fixer who can get you anything, for a price. Three people with their own money, their own trouble and their own day, until their stories run into each other: chases over the ITO flyovers, fights in Chandni Chowk, a wanted level that brings the whole force down on you, and the city humming in between.
 
-> **Status: pre-alpha, in active development.** The foundation is in: the real city centre streams from baked tiles, you can drive and walk it, and the light follows the clock. Buildings are still plain shells and the characters are stand-ins. Screenshots are labelled for what they are.
+> **Status: pre-alpha, in active development.** The foundation is in: the real city centre streams from baked tiles, you can drive and walk it, and the light follows the clock. Areas, landmarks, vegetation and traffic are coming in area by area; characters and street life are next. Screenshots are labelled for what they are.
 
 ---
 
@@ -36,15 +36,21 @@ An auto driver who knows every gali. A cop who is honest enough to be in the way
 ## What it looks like today
 
 <p align="center">
-  <img src="progress/2026-11-13_first-real-street-drive-janpath-to-cp.jpg" width="49%" alt="An auto on Janpath driving toward Connaught Place in the streamed city" />
-  <img src="progress/2026-11-13_on-foot-in-a-chandni-chowk-gali.jpg" width="49%" alt="On foot in a Chandni Chowk gali" />
-  <br><sub>Left: driving an auto down Janpath toward Connaught Place on the real road network. Right: on foot in a Chandni Chowk gali. Buildings are placeholder shells until the area generator lands.</sub>
+  <img src="progress/2026-11-15_kartavya-path-lawns-and-avenue-trees.jpg" width="49%" alt="Kartavya Path with open lawns, canals and avenue trees" />
+  <img src="progress/2026-11-15_golden-hour-as-warm-light-not-orange.jpg" width="49%" alt="India Gate and Kartavya Path at golden hour" />
+  <br><sub>Left: Kartavya Path rebuilt from photos, open lawns framed by tree rows and canals. Right: golden hour as warm light, with India Gate in pale stone.</sub>
 </p>
 
 <p align="center">
-  <img src="progress/2026-11-13_street-at-golden-hour-live-relight.jpg" width="49%" alt="A Delhi street look test at golden hour" />
-  <img src="progress/2026-11-13_same-street-at-night-lamps-and-windows-on.jpg" width="49%" alt="The same street at night with lamps and windows on" />
-  <br><sub>The signed look on the street test scene. The light follows the day clock live: golden hour into night, lamps and windows switching on, with no reload.</sub>
+  <img src="progress/2026-11-15_door-lamps-brick-and-shell-walls-by-night.jpg" width="49%" alt="Old Delhi doors, shutters and lamps at night" />
+  <img src="progress/2026-11-15_owner-s-vehicles-in-chandni-chowk-traffic.jpg" width="49%" alt="Autos, cars and bikes in Chandni Chowk traffic" />
+  <br><sub>Left: old city doors, shutters, brick and door lamps at night. Right: Delhi traffic in Chandni Chowk.</sub>
+</p>
+
+<p align="center">
+  <img src="progress/2026-11-14_pragati-tunnel-with-anmol-s-murals.jpg" width="49%" alt="The Pragati Maidan tunnel with murals" />
+  <img src="progress/2026-11-15_cp-middle-circle-width-fixed-from-satellite.jpg" width="49%" alt="CP Middle Circle widths measured from satellite, before and after" />
+  <br><sub>Left: the Pragati Maidan tunnel. Right: road widths measured from satellite and fixed in the map pipeline (CP Middle Circle, before and after).</sub>
 </p>
 
 ## The approach
