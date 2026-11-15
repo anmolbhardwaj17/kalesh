@@ -884,3 +884,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 17:39 [P3-013] added: Breakable and pushable props, explosions and hit marks
 - 2026-11-15 17:42 [P2-111] added: CP Central Park: remove stray railings, real park layout
 - 2026-11-15 17:42 order set: P2-111, P2-110, P2-102, P2-101
+- 2026-11-15 17:43 [P2-112] added: Real Indian national flag that waves in the wind (CP Central Park and every flag)
+- 2026-11-15 17:43 order set: P2-112, P2-111, P2-110, P2-102, P2-101
