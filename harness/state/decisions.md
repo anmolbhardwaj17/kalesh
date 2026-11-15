@@ -791,3 +791,6 @@ By: builder, P2-104.
 
 ## 2026-11-15: Three builders allowed (Anmol: "you can run three builders right now if you want, if it won't load the system")
 - Machine load limit now 3 builders plus 1 verifier while the load stays reasonable (load average under about 16 on 12 cores, checked before each spawn); back to 2 if the machine lags. Heavy checks still share the lock.
+
+## 2026-11-15: Prop validator and Props page (P2-069)
+- "Alone" shots frame a real instance in the streamed city (game materials and light), not an isolated stage (follow-up). Owner redo marks go to harness/state/props_redo.jsonl, read with `node harness/bin/reality.mjs requests`, closed with `--ack <rid> --task <id>`. First sweep: all 36 most visible objects scored under 8 (bins 3.5 worst, parked hatch 7.6 best); every one is a redo for the prop lane, worst first, with registry consolidation first (lamps in 9 files, railings in 7, cars in 6, gates, kerbs, signs).

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Props: real vs game</title>
+<style>
+  :root {
+    --ink: #0a0a0a; --night: #111111; --asphalt: #1a1a1a; --line: #232323; --line-2: #2e2e2e; --mute: #8a8a8a; --dim: #5c5c5c;
+    --bone: #ededed; --white: #fafafa; --ok: #7ee2a8; --redo: #ff6a5a; --prog: #f2a33a; --none: #8a8a8a; --miss: #b48cff;
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--bone); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: var(--white); text-underline-offset: 3px; text-decoration-color: var(--dim); }
+  button, select, input, textarea { font: inherit; font-size: 13px; color: var(--bone); background: var(--asphalt); border: 1px solid var(--line-2); border-radius: 7px; padding: 6px 10px; }
+  button { cursor: pointer; }
+  button:hover { border-color: #4a4a4a; color: var(--white); }
+  button.redo { border-color: #6a2a24; color: #ffb4aa; }
+  header { position: sticky; top: 0; z-index: 2; background: rgba(10,10,10,.96); border-bottom: 1px solid var(--line); padding: 14px 24px; }
+  h1 { font-size: 19px; font-weight: 600; margin: 0 0 2px; color: var(--white); letter-spacing: -.01em; }
+  .sub { color: var(--mute); font-size: 12.5px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .bar input[type=search] { min-width: 200px; }
+  .cov { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 13px; }
+  .cov b { color: var(--white); font-weight: 600; }
+  main { padding: 18px 24px 80px; max-width: 1500px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; }
+  .card { background: var(--night); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; display: flex; flex-direction: column; }
+  .card.open { grid-column: 1 / -1; }
+  .head { display: flex; align-items: baseline; gap: 10px; padding: 11px 13px 6px; }
+  .head .name { font-weight: 600; color: var(--white); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .avg { font-family: var(--mono); font-weight: 600; font-size: 15px; }
+  .chip { font-size: 11.5px; padding: 1px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+  .s-ok { color: var(--ok); } .s-redo { color: var(--redo); } .s-in_progress { color: var(--prog); } .s-not_scored { color: var(--none); } .s-missing { color: var(--miss); }
+  .meta { padding: 0 13px 8px; color: var(--mute); font-size: 12px; }
+  .meta code { font-family: var(--mono); font-size: 11.5px; color: #b9b9b9; }
+  .pics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; background: #000; }
+  .pic { position: relative; aspect-ratio: 16 / 10; background: #161616; overflow: hidden; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+  .pic span { position: absolute; left: 0; bottom: 0; right: 0; padding: 2px 6px; font-size: 11px; background: rgba(0,0,0,.62); color: #ddd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pic.real span { background: rgba(20,60,30,.75); }
+  .pic .empty { display: flex; height: 100%; align-items: center; justify-content: center; color: var(--dim); font-size: 12px; text-align: center; padding: 8px; }
+  .foot { display: flex; gap: 8px; align-items: center; padding: 9px 13px 11px; flex-wrap: wrap; }
+  .foot .grow { flex: 1; }
+  .detail { border-top: 1px solid var(--line); padding: 12px 13px 14px; display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 18px; }
+  .lines { display: grid; grid-template-columns: 1fr 120px 28px; gap: 3px 8px; align-items: center; font-size: 12.5px; }
+  .meter { height: 8px; background: #222; border-radius: 4px; overflow: hidden; }
+  .meter i { display: block; height: 100%; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px; }
+  textarea { width: 100%; min-height: 64px; resize: vertical; }
+  .note { color: #cfcfcf; font-size: 12.5px; margin: 8px 0; }
+  .req { font-size: 12px; color: var(--mute); border-left: 2px solid var(--line-2); padding-left: 8px; margin: 4px 0; }
+  .toast { position: fixed; right: 18px; bottom: 18px; background: #1d2a1d; border: 1px solid #2f4a2f; border-radius: 8px; padding: 10px 14px; display: none; }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; z-index: 9; cursor: zoom-out; }
+  .zoom img { max-width: 96vw; max-height: 94vh; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .detail { grid-template-columns: 1fr; } header, main { padding-left: 14px; padding-right: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Props: real vs game</h1>
+  <div class="sub">Every object the game draws, next to dated photos of the real thing, with its score (8 lines, pass at 8 average and no line under 6). Mark redo with a note and a builder task follows.</div>
+  <div class="cov" id="cov"></div>
+  <div class="bar">
+    <select id="fStatus"><option value="">All statuses</option><option value="redo">Redo</option><option value="in_progress">In progress</option><option value="not_scored">Not scored</option><option value="ok">OK</option><option value="missing">Missing in game</option></select>
+    <select id="fKind"><option value="">All kinds</option></select>
+    <select id="fSort"><option value="worst">Worst first</option><option value="used">Most used</option><option value="name">Name</option></select>
+    <label class="sub"><input type="checkbox" id="fShots"> only with shots</label>
+    <input type="search" id="fText" placeholder="Search bins, booth, railing ...">
+  </div>
+</header>
+<main><div class="grid" id="grid"><div class="sub">Loading...</div></div></main>
+<div class="toast" id="toast"></div>
+<div class="zoom" id="zoom"><img alt=""></div>
+<script>
+const LINE_TEXT = { shape: 'Shape and proportion', size: 'Real size', material: 'Material and colour', wear: 'Wear and age', detail: 'Detail at play distance', mounting: 'Mounting and context', light: 'Light response', game: 'Game language' };
+const STATUS_TEXT = { ok: 'OK', redo: 'Redo', in_progress: 'In progress', not_scored: 'Not scored', missing: 'Missing in game' };
+const KIND_TEXT = { street_prop: 'Street props', plot_edge: 'Walls and fences', vehicle: 'Vehicles', kit_module: 'Facade modules', kit_piece: 'Facade pieces', sign: 'Signs', goods: 'Shop goods', infra: 'Bridges, flyovers, tunnels', street_light: 'Street lights', road_furniture: 'Road furniture', vegetation: 'Trees and plants', landmark: 'Landmarks', character: 'Characters', surface: 'Surfaces' };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const VIEW = (f) => { const m = /__([a-z0-9]+)(_night)?\.png$/.exec(f) || []; const v = { front: 'front', q3: 'three quarter', close: 'close', d2: '2 m', d15: '15 m', d60: '60 m' }[m[1]] || m[1]; return (m[2] ? 'night ' : 'day ') + v; };
+let data = null;
+const openSet = new Set();
+const $ = (id) => document.getElementById(id);
+function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => (el.style.display = 'none'), 3500); }
+async function load() {
+  const r = await fetch('/api/props', { cache: 'no-store' });
+  data = await r.json();
+  const kinds = [...new Set(data.rows.map((x) => x.kind))];
+  const sel = $('fKind');
+  if (sel.options.length === 1) for (const k of kinds) sel.add(new Option(KIND_TEXT[k] || k, k));
+  const c = data.coverage;
+  $('cov').innerHTML = `<span><b>${c.total}</b> object kinds</span><span class="s-ok"><b>${c.ok}</b> OK</span><span class="s-redo"><b>${c.redo}</b> redo</span><span class="s-in_progress"><b>${c.in_progress}</b> in progress</span><span class="s-not_scored"><b>${c.not_scored}</b> not scored</span><span class="s-missing"><b>${c.missing}</b> missing in game</span><span class="sub">${c.scoredShare}% of drawn kinds scored. ${data.open} open redo requests. Catalog ${esc(data.generated || '')}.</span>`;
+  render();
+}
+function picCell(src, label, real) {
+  if (!src) return `<div class="pic"><div class="empty">${esc(label)}</div></div>`;
+  return `<div class="pic${real ? ' real' : ''}"><img loading="lazy" src="${esc(src)}" alt="${esc(label)}"><span>${esc(label)}</span></div>`;
+}
+function card(x) {
+  const open = openSet.has(x.id);
+  const photo = x.photos[0];
+  const shot = (v) => x.shots.find((s) => s.endsWith(`__${v}.png`));
+  const g1 = shot('q3') || shot('front') || x.shots[0] || null;
+  const g2 = shot('d15') || shot('d2') || x.shots[1];
+  const avg = x.average == null ? '' : `<span class="avg s-${x.status}">${x.average.toFixed(1)}</span>`;
+  const used = x.usage == null ? (x.runtime ? 'placed at run time' : 'usage not counted') : `${x.usage.toLocaleString()}${x.estimated ? ' (est.)' : ''} in the pilot`;
+  const areas = x.areas.filter(([a]) => a !== 'outside_areas').map(([a, n]) => `${a.replace(/_/g, ' ')} ${n}`).join(', ');
+  let html = `<div class="card${open ? ' open' : ''}" data-id="${esc(x.id)}">
+    <div class="head"><span class="name" title="${esc(x.name)}">${esc(x.name)}</span>${avg}<span class="chip s-${x.status}">${STATUS_TEXT[x.status] || x.status}</span></div>
+    <div class="meta"><code>${esc(x.id)}</code> · ${esc(KIND_TEXT[x.kind] || x.kind)} · ${esc(used)}${areas ? ` · ${esc(areas)}` : ''}</div>
+    <div class="pics">${picCell(photo?.src, photo ? `real: ${photo.date || 'date ?'}` : 'no real photo yet', true)}${g1 ? picCell(`/reality/${g1}`, 'game: ' + VIEW(g1)) : x.otherSheet ? picCell(x.otherSheet, 'sheet: real vs game') : picCell(null, x.status === 'missing' ? 'not in the game yet' : 'no game shot yet')}${picCell(g2 && `/reality/${g2}`, g2 ? 'game: ' + VIEW(g2) : '')}</div>
+    <div class="foot"><span class="grow sub">${esc((x.score?.notes || x.catalogNote || x.note || '').slice(0, 150))}</span>${x.open ? `<span class="chip s-redo">${x.open} redo asked</span>` : ''}<button data-act="toggle">${open ? 'Close' : 'Details'}</button></div>`;
+  if (open) {
+    const lines = x.score ? Object.entries(x.score.scores).map(([k, v]) => `<span>${LINE_TEXT[k] || k}</span><span class="meter"><i style="width:${v * 10}%;background:${v >= 8 ? 'var(--ok)' : v >= 6 ? 'var(--prog)' : 'var(--redo)'}"></i></span><b>${v}</b>`).join('') : '<span class="sub">Not scored yet.</span>';
+    const photos = x.photos.map((p) => `<div class="pic real"><img loading="lazy" src="${esc(p.src)}" alt=""><span>${esc(p.date || '')} · <a href="${esc(p.url)}" target="_blank" rel="noopener">source</a> · ${esc(p.lic || '')}</span></div>`).join('');
+    const shots = x.shots.map((s) => picCell(`/reality/${s}`, VIEW(s))).join('');
+    const reqs = x.requests.map((q) => `<div class="req">${esc(q.ts.slice(0, 16).replace('T', ' '))} ${q.kind === 'note' ? 'note' : q.done ? 'redo (closed' + (q.task ? ', ' + esc(q.task) : '') + ')' : 'redo asked'}: ${esc(q.note || '(no note)')}</div>`).join('');
+    html += `<div class="detail"><div>
+      <div class="lines">${lines}</div>
+      ${x.score ? `<div class="note">${esc(x.score.notes || '')}</div><div class="sub">${esc(x.score.by || '')}, ${esc(x.score.date || '')}, round ${x.score.round}</div>` : ''}
+      ${x.sheet ? `<p><a href="/reality/${esc(x.sheet)}" target="_blank" rel="noopener">Open the full sheet</a></p>` : x.otherSheet ? `<p><a href="${esc(x.otherSheet)}" target="_blank" rel="noopener">Open the full sheet</a></p>` : ''}
+      <p class="sub">Defined in ${x.defs.map((d) => `<code>${esc(d.file)}:${d.line}</code>`).join(', ') || 'nothing yet'}</p>
+      ${reqs}
+      <textarea id="note-${esc(x.id)}" placeholder="What is wrong, what the real one has (shape, colour, wear, where it stands)"></textarea>
+      <div class="bar"><button class="redo" data-act="redo">Mark redo</button><button data-act="note">Save note only</button></div>
+    </div><div>
+      ${photos ? `<div class="sub">Real (dated, free sources)</div><div class="shots" style="margin-bottom:10px">${photos}</div>` : '<div class="sub">No real photo kept yet.</div>'}
+      <div class="sub">Game</div><div class="shots">${shots || '<div class="sub">No game shots yet.</div>'}</div>
+    </div></div>`;
+  }
+  return html + '</div>';
+}
+function render() {
+  const st = $('fStatus').value, kd = $('fKind').value, so = $('fSort').value, tx = $('fText').value.trim().toLowerCase(), withShots = $('fShots').checked;
+  let rows = data.rows.filter((x) => (!st || x.status === st) && (!kd || x.kind === kd) && (!tx || (x.id + ' ' + x.name).toLowerCase().includes(tx)) && (!withShots || x.shots.length));
+  if (so === 'used') rows = rows.slice().sort((a, b) => (b.usage ?? -1) - (a.usage ?? -1));
+  if (so === 'name') rows = rows.slice().sort((a, b) => a.name.localeCompare(b.name));
+  $('grid').innerHTML = rows.length ? rows.map(card).join('') : '<div class="sub">Nothing matches.</div>';
+}
+$('grid').addEventListener('click', async (ev) => {
+  const img = ev.target.closest('.pic img');
+  if (img) { $('zoom').querySelector('img').src = img.src; $('zoom').style.display = 'flex'; return; }
+  const b = ev.target.closest('button[data-act]');
+  if (!b) return;
+  const id = b.closest('.card').dataset.id;
+  const act = b.dataset.act;
+  if (act === 'toggle') { openSet.has(id) ? openSet.delete(id) : openSet.add(id); render(); return; }
+  const note = (document.getElementById('note-' + id)?.value || '').trim();
+  if (act === 'note' && !note) { toast('Write a note first.'); return; }
+  const r = await fetch(act === 'redo' ? '/api/props/redo' : '/api/props/note', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, note }) });
+  const j = await r.json();
+  if (!r.ok) { toast(j.error || 'Could not save.'); return; }
+  toast(act === 'redo' ? 'Marked for redo. A builder task will follow.' : 'Note saved.');
+  await load();
+});
+$('zoom').addEventListener('click', () => ($('zoom').style.display = 'none'));
+for (const id of ['fStatus', 'fKind', 'fSort', 'fShots']) $(id).addEventListener('change', render);
+$('fText').addEventListener('input', render);
+load().catch((e) => { $('grid').innerHTML = `<div class="sub">Could not load: ${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>
