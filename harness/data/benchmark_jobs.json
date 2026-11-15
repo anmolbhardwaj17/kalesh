@@ -1,0 +1,49 @@
+{
+  "_doc": "Benchmark board shot jobs (written by node harness/bin/benchmark.mjs shoot from harness/data/benchmark.json; do not edit). Read by harness/verify/scripts/benchmark_shots.js.",
+  "run": "replay1",
+  "build": "fcb3c79",
+  "jobs": [
+    {
+      "id": "danny_back_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "lead": {
+        "look": "danny",
+        "upper": "wave",
+        "dir": "back3",
+        "dist": 1.5,
+        "y": 1.75,
+        "ty": 1.4,
+        "wait": 0.9
+      },
+      "pos": null,
+      "target": null,
+      "player": null,
+      "key": "danny_back_d2__fcb3c79"
+    },
+    {
+      "id": "bittu_back_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "lead": {
+        "look": "bittu",
+        "upper": "",
+        "dir": "back3",
+        "dist": 1.6,
+        "y": 1.7,
+        "ty": 1.3,
+        "walk": 1.4
+      },
+      "pos": null,
+      "target": null,
+      "player": null,
+      "key": "bittu_back_d2__fcb3c79"
+    }
+  ]
+}

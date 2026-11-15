@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark board</title>
+<style>
+  :root {
+    --ink: #0a0a0a; --night: #111111; --asphalt: #1a1a1a; --line: #232323; --line-2: #2e2e2e; --mute: #8a8a8a; --dim: #5c5c5c;
+    --bone: #ededed; --white: #fafafa; --ok: #7ee2a8; --redo: #ff6a5a; --prog: #f2a33a;
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--bone); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: var(--white); text-underline-offset: 3px; text-decoration-color: var(--dim); }
+  header { position: sticky; top: 0; z-index: 2; background: rgba(10,10,10,.96); border-bottom: 1px solid var(--line); padding: 14px 24px; }
+  h1 { font-size: 19px; font-weight: 600; margin: 0 0 2px; color: var(--white); }
+  h2 { font-size: 15px; font-weight: 600; margin: 26px 0 10px; color: var(--white); }
+  .sub { color: var(--mute); font-size: 12.5px; }
+  select { font: inherit; font-size: 13px; color: var(--bone); background: var(--asphalt); border: 1px solid var(--line-2); border-radius: 7px; padding: 5px 8px; }
+  main { padding: 18px 24px 80px; max-width: 1500px; margin: 0 auto; }
+  img.board { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--mute); font-weight: 500; }
+  td.num { font-family: var(--mono); white-space: nowrap; }
+  .ok { color: var(--ok); } .bad { color: var(--redo); } .warn { color: var(--prog); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; }
+  .grid a img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .grid .k { font-family: var(--mono); font-size: 12px; color: var(--mute); margin: 4px 0 0; }
+  .empty { color: var(--mute); padding: 40px 0; }
+  @media (max-width: 600px) { header, main { padding-left: 16px; padding-right: 16px; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Benchmark board</h1>
+  <div class="sub" id="sub">Loading...</div>
+</header>
+<main id="main"></main>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function load(run) {
+  const r = await fetch('/api/board' + (run ? '?run=' + encodeURIComponent(run) : ''));
+  const d = await r.json();
+  const main = document.getElementById('main');
+  if (!d.run) { document.getElementById('sub').textContent = 'No board run yet.'; main.innerHTML = '<p class="empty">Run node harness/bin/benchmark.mjs shoot, then auto and sheet.</p>'; return; }
+  const m = d.meta || {};
+  const builds = Object.entries(m.builds || {}).map(([b, v]) => `${b} (${v.length})`).join(', ');
+  document.getElementById('sub').innerHTML = `Run <b>${esc(d.run)}</b>, commit ${esc(m.commit || '?')}, builds ${esc(builds)}. ${d.latest?.updated ? 'Updated ' + esc(d.latest.updated.slice(0, 16).replace('T', ' ')) + ' UTC.' : ''} `
+    + `<select id="runs">${(d.runs || []).map((x) => `<option ${x === d.run ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
+  document.getElementById('runs').onchange = (e) => load(e.target.value);
+  let h = d.board ? `<a href="${d.board}" target="_blank" rel="noopener"><img class="board" src="${d.board}" alt="contact board"></a>` : '';
+  if (d.replay) {
+    h += `<h2>Safeguard replay: ${d.replay.caught} of ${d.replay.complaints} owner complaints flagged without being told (run ${esc(d.replay.run)})</h2><table><tr><th>Complaint</th><th>Build</th><th>Caught by</th></tr>`;
+    for (const x of d.replay.results) h += `<tr><td>${esc(x.id)}<div class="sub">${esc(x.said)}</div></td><td class="num">${esc(x.build)}</td><td class="${x.caught ? 'ok' : 'bad'}">${x.caught ? x.hits.slice(0, 2).map((y) => `${esc(y.view)}: ${esc(y.by)}<div class="sub">${esc(String(y.note).slice(0, 160))}</div>`).join('') : 'MISSED' + (x.scoreOnly ? ` (score only: ${esc(x.scoreOnly.view)} ${esc(x.scoreOnly.lines.join(', '))})` : '')}</td></tr>`;
+    h += '</table>';
+  }
+  h += `<h2>Ranked gaps (${d.gaps.length})</h2>`;
+  if (d.gaps.length) {
+    h += '<table><tr><th>Weight</th><th>View</th><th>Average</th><th>Worst finding</th></tr>';
+    for (const g of d.gaps) h += `<tr><td class="num">${g.weight}</td><td><a href="/bfile/${esc(d.run)}/sheets/${esc(g.view)}.jpg" target="_blank" rel="noopener">${esc(g.view)}</a><div class="sub">${esc(g.class)}, ${esc(g.tier)}</div></td><td class="num ${g.average == null ? '' : g.average >= 8 ? 'ok' : g.average >= 6 ? 'warn' : 'bad'}">${g.average ?? '-'}</td><td>${esc((g.findings.find((f) => f.severity === 'blocker') || g.findings[0] || {}).note || g.auto[0] || g.summary)}</td></tr>`;
+    h += '</table>';
+  } else h += '<p class="sub">No gaps written for this run yet (benchmark.mjs gaps).</p>';
+  h += `<h2>Every view (${d.sheets.length})</h2><div class="grid">${d.sheets.map((s) => `<div><a href="${s.src}" target="_blank" rel="noopener"><img loading="lazy" src="${s.src}" alt="${esc(s.key)}"></a><p class="k">${esc(s.key)}</p></div>`).join('')}</div>`;
+  main.innerHTML = h;
+}
+load().catch((e) => { document.getElementById('sub').textContent = 'Could not load: ' + e.message; });
+</script>
+</body>
+</html>

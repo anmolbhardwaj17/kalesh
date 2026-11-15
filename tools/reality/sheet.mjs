@@ -12,10 +12,10 @@ const W = 1600;
 const REF_W = 520;
 const GAME_W = W - REF_W;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const text = (w, h, lines, { bg = '#161616', size = 14, color = '#e8e6e1' } = {}) => Buffer.from(
+export const text = (w, h, lines, { bg = '#161616', size = 14, color = '#e8e6e1' } = {}) => Buffer.from(
   `<svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="${bg}"/>${lines.map((l, i) => `<text x="8" y="${size + 4 + i * (size + 5)}" font-family="Helvetica, Arial" font-size="${l.size || size}" fill="${l.color || color}" font-weight="${l.bold ? 700 : 400}">${esc(l.t ?? l)}</text>`).join('')}</svg>`);
 
-async function cell(file, w, h, label) {
+export async function cell(file, w, h, label) {
   const lab = text(w, 20, [{ t: label, size: 13 }], { bg: '#222' });
   const img = file && fs.existsSync(file)
     ? await sharp(file).resize(w, h - 20, { fit: 'cover' }).toBuffer()

@@ -110,6 +110,9 @@ export async function openPage(browser, spec = {}, { width = 1280, height = 720 
     page.run = await launchGame({
       debug: true, verify: true, headless, resolution: `${width}x${height}`, quitAfter: QUIT_AFTER, binary: browser?.binary,
       extra: [...specArgs(spec), ...(spec.args || [])], engineExtra: engineArgs(), onLog,
+      // HARNESS_GODOT_PROJECT=<folder with project.godot> runs the scenarios on another copy of the game (benchmark.mjs
+      // --build <sha>: an old build for the safeguard replay); unset, the main checkout's game/
+      projectDir: process.env.HARNESS_GODOT_PROJECT || undefined,
     });
     page.client = page.run.client;
     page.run.exited.then((code) => { page.exited = true; page.exitCode = code; if (!page.closed) page.exitedEarly = code; });
