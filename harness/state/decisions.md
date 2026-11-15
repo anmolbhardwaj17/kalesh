@@ -827,3 +827,6 @@ By: builder, P2-104.
 ## 2026-11-15: Fable limit raised to 60 (owner: "don't think about the Fable budget, I have 2 weekly resets; use some more, not for everything, but whatever is necessary")
 - Fable still only for core systems, audits, 3rd attempts and hard bugs; the limit is no longer the reason to avoid it there.
 - Audit results (reel engine P2-120, whole system P2-122) are delivered as a private page plus a dashboard notice with the link, so the owner finds them after the terminal scrolls; direction-level items wait for his picks, clear defects go into the queue as rules plus tasks.
+
+## 2026-11-15: Usage saver until the weekly reset (owner at 91 percent with a day left)
+- Let the in-flight work finish (material library, benchmark board, the two Fable audits; stopping them would waste what they already spent). Then one builder at a time until the reset, no new Fable runs, verifier only for look tasks on Sonnet. Recorded as a mode in CLAUDE.md.
