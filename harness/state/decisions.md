@@ -875,3 +875,8 @@ By: builder P2-084.
 ## 2026-11-16: Road map step 1 decisions, and an edge pass first (owner)
 - All 7 road map step 1 defaults accepted: one warp for roads and ground; the six Gurugram blocks move beside NH-48; Udaan City stays as designed; the ISBT to Shastri Park bridge is shown but closed; the Red Line viaduct at Kashmere Gate as skyline; the east bank elevated expressway later as skyline; the closure list changes.
 - Before step 2, an edge pass on Fable, plan first: a natural, rounded map edge with few roads leaving it, believable Delhi endings (toll plazas, border checkposts, river, Ridge and Aravalli forest, airport and cantonment walls). Fable may contradict earlier decisions; it proposes, the owner approves, then it executes.
+
+## 2026-11-16: Road map plans approved; airport simplified; a backdrop ring around the map (owner)
+- Approved: the AIIMS and interchange rules and fixes, the Metro layer, and the 5 choices (Udaan City to the real hotel site; airport far side cut; edge out 300 m at Lado Sarai; Pink Line gates only; misfit interchanges case by case).
+- Airport: a reference, not a copy of IGI: a simple clean boundary, real runway directions, room to climb out for a future flying mission.
+- New map rule: a backdrop ring beyond the playable edge all round (low-detail city, skyline, lights, hills, river, haze), so the city has a boundary that never looks like one, from the ground or the air.
