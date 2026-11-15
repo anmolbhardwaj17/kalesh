@@ -838,3 +838,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 10:08 [P2-095] start (attempt 1): Doors follow-up: lamps, wall tiling, shell walls and grille
 - 2026-11-15 11:17 [P2-100] added: Doors round 3: pillar and post facets, night windows, busiest street cost
 - 2026-11-15 11:17 [P2-095] done: Partial merge. Shell walls and shutters use the owner's images (ribbed, per-bay paint), brick at real scale without a grid, bulkhead door lamps with hood, globe, wall cone, step pool and depth-tested halo, folding grille as geometry, posts inset, stall sharper. Verifier: clearly better than main, about 7.5 (from 7.3), no line under 6; typecheck, test:godot, quick and door scenarios ok; surface cost 0.1 ms. Gaps in P2-100.
+- 2026-11-15 11:18 [P2-037] start (attempt 1): Vegetation and ground cover by area: trees, bushes, hedges, grass, flowers, weeds
