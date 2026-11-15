@@ -36,6 +36,9 @@ extends Resource
 @export var cloud_color := Color(1.0, 0.97, 0.92)
 @export var cloud_shade := Color(0.62, 0.62, 0.64)
 @export var city_glow := 0.0
+## The colour of that glow on the clouds (linear, not sRGB): the old sodium amber by default (dusk); the night preset
+## sets a cool grey (P2-075 round 3: peach clouds over a city lit warm white).
+@export var city_glow_color := Color(1.0, 0.55, 0.3)
 
 ## Haze: exponential depth fog lit by the sun, a little thicker near the ground.
 @export var fog_color := Color("#e0cfae")

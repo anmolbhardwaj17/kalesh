@@ -71,3 +71,6 @@ Pictures: `cp_outer_circle_layout_top.jpg` (Esri World Imagery, fetched 2026-11-
 | 10 | Rooftop clutter, courtyards and passages missing (as the inner ring) | top view | P2-020, kit follow-up of P2-010 |
 
 Matched: the ring and radial road plan, one-way rings, the two-storey colonnade blocks round the ring, warm two-arm lamps, the flag seen over the park.
+
+## Owner correction (2026-11-15): the Middle Circle faces are back sides
+Anmol: the colonnade (pillared corridor) runs only on the Inner Circle faces of the inner blocks and the Outer Circle faces of the outer blocks (and the radial road ends). The faces on the Middle Circle are the backs of both rings of blocks: no pillars, no arcade; plain rear walls with service doors, back stairs, small back shops and eateries, kitchens and exhaust ducts, AC units, pipes and wiring, parked cars and two-wheelers along them.

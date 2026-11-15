@@ -7,7 +7,9 @@
 ## vehicles, footpaths, the bazaar lane). Gameplay, camera and UI are untouched, and the default look never loads
 ## this file. Every sign, stencil and poster is invented (no real brands, parties or offices).
 ## --style-off=<a,b> switches features off to measure their cost: volfog, shimmer, dressing, lights, textures, decals,
-## ssao, ssil, glow, sunshadow (and shadow options nopcss, noblend, split2, near80, dshadow; ssq; p34 = P0-034 setup).
+## ssao, ssil, glow, sunshadow (and shadow options nopcss, noblend, split2, near80, dshadow; ssq; p34 = P0-034 setup),
+## roads (the city road surfaces of P2-035 back to the flat stand-ins) and roadimages (the road surfaces without the
+## owner's images: the procedural A/B).
 ## P0-037 lean path (_lean(), the performance target; realistic.gd turns it off): see environment() and setup_sun().
 extends "res://render/styles/stylised_grime.gd"
 
@@ -17,6 +19,13 @@ const GLOW_WINDOW_SHADER := preload("res://render/shaders/glow_window.gdshader")
 const HAZE_SHADER := preload("res://render/shaders/haze_b.gdshader")
 const SKY_SHADER := preload("res://render/shaders/sky_b.gdshader")
 const STREET_LAMPS := preload("res://render/street_lamps.gd")
+## The night asphalt (the dark flat twins): roughness and F0 (metallic_specular) at full night.
+const NIGHT_ROUGHNESS := 0.38
+const NIGHT_SPECULAR := 0.62
+## Light flat stand-ins at full night: albedo gain, and how far toward a cool grey (night_flat).
+const NIGHT_FLAT_GAIN := 0.76
+const NIGHT_FLAT_COOL := 0.5
+const RoadLook := preload("res://render/road_look.gd")
 ## A sky uniform change smaller than this (a colour channel or a number) is not worth a radiance rebuild.
 const SKY_EPS := 0.004
 const Geo := preload("res://scenes/standin/geo.gd")
@@ -40,6 +49,9 @@ const CLOTH_COLS := [Color("#c2185b"), Color("#f2c230"), Color("#1f6f8b"), Color
 const NEON_COLS := [Color("#ff3fa4"), Color("#36e0ff"), Color("#7dff5a"), Color("#ffd23f"), Color("#ff5a36")]
 const DOG_COLS := [Color("#b98a5a"), Color("#7a5232"), Color("#d8c3a0"), Color("#3a302a")]
 const SODIUM := Color("#ffa04a")
+## Warm white LED (about 3700 K), the stand-in street's pole lamps since P2-075 round 2 (owner: "too yellow"; Delhi's
+## arterials run LED now, sodium is an old city accent).
+const LED_WARM := Color("#ffdcb8")
 
 var off := {}
 static var _tiles: Texture2DArray = null
@@ -69,6 +81,8 @@ var _hazes: Array = []
 var _shimmers: Array = []
 ## the street lamps node of the streamed city (P2-052), or null
 var _street_lamps: Node = null
+## the streamed city's road surfaces (P2-035, road_look.gd), made on the first tile road material
+var _roads: RoadLook = null
 
 
 ## Switch features off by name (cost measuring); rebuilds the materials.
@@ -109,6 +123,7 @@ func light_environment(env: Environment, sync := true) -> void:
 	super(env, sync)
 	# lit sign boards of the area kits and their pavement pools (P2-048: the project global kit_night)
 	RenderingServer.global_shader_parameter_set("kit_night", 0.0 if off.has("lights") else clampf(light.night, 0.0, 1.0))
+	_room_light()
 	if not _lean():
 		return
 	_sky_b(env)
@@ -118,10 +133,26 @@ func light_environment(env: Environment, sync := true) -> void:
 	env.ambient_light_color = light.ambient_color
 	env.ambient_light_sky_contribution = clampf(light.ambient_sky_share, 0.0, 1.0)
 	env.ambient_light_energy = light.ambient_energy
+	# the street lamps scale the fill down in the old city at night (street_lamps.gd FILL_OLD)
+	if _street_lamps != null and is_instance_valid(_street_lamps):
+		_street_lamps.set_ambient(env, light.ambient_energy)
 	# dawn reads flat through its thick haze: a little more contrast and slightly thinner haze
 	var dawn := _dawn_weight()
 	env.adjustment_contrast = preset.contrast + 0.08 * dawn
 	env.fog_density = light.fog_density * (1.0 - 0.15 * dawn)
+
+
+## The street's light for the kit rooms and glass (P2-056 attempt 2; project globals kit_room_day, kit_sky_low,
+## kit_sky_high, linear): the fill the street gets (the preset's ambient mixed with its sky share, times its energy), so a
+## shop's inside follows the time of day in level and white balance, and the sky the glass mirrors.
+func _room_light() -> void:
+	var amb: Color = light.ambient_color.srgb_to_linear()
+	var hor: Color = light.sky_horizon.srgb_to_linear()
+	var top: Color = light.sky_top.srgb_to_linear()
+	var fill: Color = amb.lerp(hor * float(light.sky_energy), clampf(light.ambient_sky_share, 0.0, 1.0)) * float(light.ambient_energy)
+	RenderingServer.global_shader_parameter_set("kit_room_day", Vector3(fill.r, fill.g, fill.b))
+	RenderingServer.global_shader_parameter_set("kit_sky_low", Vector3(hor.r, hor.g, hor.b) * float(light.sky_energy))
+	RenderingServer.global_shader_parameter_set("kit_sky_high", Vector3(top.r, top.g, top.b) * float(light.sky_energy))
 
 
 ## The stylised B sky (P2-052): sky_b.gdshader in place of the ProceduralSkyMaterial (a sun disc and a cloud layer;
@@ -153,6 +184,7 @@ func _sky_b(env: Environment) -> void:
 	_sky_param(sm, "cloud_color", light.cloud_color)
 	_sky_param(sm, "cloud_shade", light.cloud_shade)
 	_sky_param(sm, "city_glow", light.city_glow)
+	_sky_param(sm, "city_glow_color", light.city_glow_color)
 
 
 ## Dark grey stand-ins of the streamed city (the road, joints, parking, bollards) are a neutral, slightly dusty grey
@@ -163,6 +195,60 @@ func _flat_tint(c: Color) -> Color:
 	if not _lean():
 		return c
 	return neutral_dark(c)
+
+
+## Night sheen on the city's asphalt (P2-075, the GTA V night look: the lamps leave a soft specular streak on the road
+## toward the camera): the dark flat twins (road, joints, parking) get smoother with the night. By day nothing moves
+## (night 0 keeps the day roughness), so the day looks stay byte for byte.
+func _flat_twin(o: StandardMaterial3D) -> StandardMaterial3D:
+	var tw: StandardMaterial3D = super(o)
+	if _lean() and not tw.has_meta("night_twin"):
+		tw.set_meta("night_twin", true)
+		var c := tw.albedo_color.srgb_to_linear()
+		if c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722 < 0.1:
+			tw.set_meta("day_roughness", tw.roughness)
+			tw.set_meta("day_specular", tw.metallic_specular)
+			_sheen(tw)
+		elif o.resource_path.is_empty():
+			# the streamed city's tile materials (made in code; the scaffold's are scene resources and keep theirs)
+			tw.set_meta("day_albedo", tw.albedo_color)
+			tw.set_meta("day_specular", tw.metallic_specular)
+			_night_albedo(tw)
+	return tw
+
+
+func _sheen(tw: StandardMaterial3D) -> void:
+	var n := clampf(float(light.night), 0.0, 1.0)
+	# smoother at night (round 2: at 0.55 the lamps left only a faint broad sheen; it shows once the lamps reach the
+	# reflection point). Round 3: 0.38, not 0.3: seen from above a lamp's highlight was a small white hot core on the
+	# road; a wider lobe is lower and softer there and the grazing streak keeps most of its length. F0 stays at
+	# metallic_specular 0.62 or more: Godot takes f90 from F0 (f90 = F0 * 16.5, at most 1), so a lower F0 dims the
+	# grazing streak as much as the core (0.42 halved it).
+	tw.roughness = lerpf(float(tw.get_meta("day_roughness")), minf(float(tw.get_meta("day_roughness")), NIGHT_ROUGHNESS), n)
+	tw.metallic_specular = lerpf(float(tw.get_meta("day_specular", 0.5)), NIGHT_SPECULAR, n)
+
+
+## Light flat stand-ins of the city (ground, footways, plots, lawns, plain walls) at night (P2-075 round 3).
+func _night_albedo(tw: StandardMaterial3D) -> void:
+	var n := clampf(float(light.night), 0.0, 1.0)
+	var day: Color = tw.get_meta("day_albedo")
+	tw.albedo_color = day if n <= 0.0 else night_flat(day.srgb_to_linear(), n).linear_to_srgb()
+	# no specular at night: on a matt footway seen at a grazing angle every lamp ahead left a broad veil, which lit the
+	# pavements evenly edge to edge whatever the pools did (F0 0 also gives f90 0 in Godot)
+	tw.metallic_specular = lerpf(float(tw.get_meta("day_specular", 0.5)), 0.0, n)
+
+
+## The night colour of a light flat stand-in (linear in and out; `n` 0 day, 1 full night): darker and pulled half way
+## to a cool grey of its own luma. By day the tan footways and khaki ground are right; at night under warm lamps and
+## the fill they read as one evenly lit tan plane and the lawns olive brown (verifier round 2), where a real street
+## falls to dark cool stone between the pools (owner photos gb_road/07, chandni_chowk_main/02). Dark colours (asphalt,
+## under 0.05) and the brightest (lane markings, over 0.33) keep theirs. Pure; tested in game/tests/test_style.gd.
+static func night_flat(c: Color, n: float) -> Color:
+	var l := c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722
+	var k := smoothstep(0.05, 0.12, l) * (1.0 - smoothstep(0.27, 0.33, l)) * clampf(n, 0.0, 1.0)
+	var o := c.lerp(Color(l * 0.92, l, l * 1.12, c.a), NIGHT_FLAT_COOL * k)
+	var g := lerpf(1.0, NIGHT_FLAT_GAIN, k)
+	return Color(o.r * g, o.g * g, o.b * g, c.a)
 
 
 ## A dark (linear luma under about 0.1), nearly grey colour moved to a warm neutral of the same luma; others unchanged.
@@ -226,6 +312,9 @@ func setup_sun(sun: DirectionalLight3D) -> void:
 		sun.light_angular_distance = 0.0
 		sun.shadow_blur = 1.6
 		sun.directional_shadow_blend_splits = false
+		# the moon (P2-075 round 2): a lit city drowns moon shadows; at full strength they drew a hard diagonal edge
+		# across a wide pale pavement (Chandni Chowk). The shadow fades with the night (day: 1, unchanged).
+		sun.shadow_opacity = lerpf(1.0, 0.25, clampf(float(light.night), 0.0, 1.0))
 	if off.has("nopcss"):
 		sun.light_angular_distance = 0.0
 	if off.has("noblend"):
@@ -287,6 +376,8 @@ func _add_street_lamps(we: WorldEnvironment) -> void:
 		parent.add_child.call_deferred(lamps)
 	_street_lamps = lamps
 	_street_lamps.set_night(light.night, light.lamp_gain)
+	if we.environment != null:
+		_street_lamps.set_ambient(we.environment, light.ambient_energy)
 
 
 # ---------------------------------------------------------------- materials
@@ -376,6 +467,13 @@ func _relight_materials() -> void:
 	(_mats["neon"] as ShaderMaterial).set_shader_parameter("gain", 1.8 + 3.0 * n)
 	var win: ShaderMaterial = _mats["winlit"]
 	win.set_shader_parameter("gain", 1.0 + 1.6 * n)
+	for tw: StandardMaterial3D in _flat.values():
+		if tw.has_meta("day_roughness"):
+			_sheen(tw)
+		elif tw.has_meta("day_albedo"):
+			_night_albedo(tw)
+	if _roads != null:
+		_roads.set_night(clampf(n, 0.0, 1.0), NIGHT_ROUGHNESS, NIGHT_SPECULAR)
 	win.set_shader_parameter("share", 0.0 if off.has("lights") else light.window_share)
 	var keep: Array = []
 	for e in _night_lights:
@@ -523,6 +621,36 @@ static func _has_devanagari(t: String) -> bool:
 		if c >= 0x0900 and c <= 0x097F:
 			return true
 	return false
+
+
+# ---------------------------------------------------------------- the city road surfaces (P2-035)
+
+
+## The streamed city's road materials (road, parking, gore, joint, marking, kerb: tile_mesh.gd TILE_META) get the road
+## shader of road_look.gd, toned from their flat twin; every other material as look B gives it.
+func material_for(original: Material) -> Material:
+	if original != null and original.has_meta("tile_material") and not off.has("roads"):
+		var name := str(original.get_meta("tile_material"))
+		if RoadLook.handles(name) and original is StandardMaterial3D:
+			if _roads == null:
+				_roads = RoadLook.new(not off.has("roadimages"))
+			var twin := _flat_twin(original)
+			var made: ShaderMaterial = _roads.material(name, twin.albedo_color)
+			_roads.set_night(clampf(float(light.night), 0.0, 1.0), NIGHT_ROUGHNESS, NIGHT_SPECULAR)
+			return made
+	return super(original)
+
+
+func poll() -> bool:
+	var done := super()
+	if _roads != null:
+		_roads.poll()
+	return done
+
+
+## The road surfaces' state for the debug state (null before the city's first road).
+func road_info() -> Variant:
+	return _roads.info() if _roads != null else null
 
 
 # ---------------------------------------------------------------- dressing
@@ -1134,7 +1262,7 @@ func _set_haze(m: ShaderMaterial, wear: float) -> void:
 	var n: float = light.night
 	var day_light: float = 0.3 + 0.3 * light.sun_energy * (1.0 - n)
 	var c: Color = light.area_haze_color.srgb_to_linear() * day_light
-	c = c.lerp(SODIUM.srgb_to_linear() * 0.1, n)
+	c = c.lerp(LED_WARM.srgb_to_linear() * 0.1, n)
 	m.set_shader_parameter("haze_color", Vector3(c.r, c.g, c.b))
 	m.set_shader_parameter("density", light.area_haze * wear * 0.32)
 
@@ -1202,12 +1330,12 @@ func _bounce(xf: Transform3D, d: Dictionary) -> void:
 		z += 16.0
 
 
-## Sodium street light: inverse square falloff (attenuation 2) from the 8 to 10 m head, so each lamp throws a warm
+## Street light (warm white LED since P2-075 round 2): inverse square falloff (attenuation 2) from the 8 to 10 m head, so each lamp throws a warm
 ## pool that is bright under the head and fades over 10 to 15 m, tipped 15 degrees out along the arm so the pool lies
 ## on the carriageway (the same light count as before: no extra cost). The dark asphalt needs a strong source.
 func _street_lamp(xf: Transform3D, d := {}) -> void:
 	var s := SpotLight3D.new()
-	s.light_color = SODIUM
+	s.light_color = LED_WARM
 	s.light_energy = 300.0 * light.night
 	s.spot_range = 30.0
 	s.spot_angle = 68.0

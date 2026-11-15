@@ -1,0 +1,19 @@
+{
+  "views": {
+    "cp_street_eye": {
+      "file": "cp_street_eye.png",
+      "at": "2026-11-14T19:49:39.242Z",
+      "query": "debug=1&verify=1&light=night",
+      "error": null
+    },
+    "ito_junction": {
+      "file": "ito_junction.png",
+      "at": "2026-11-14T19:49:48.006Z",
+      "query": "debug=1&verify=1&light=night",
+      "error": null
+    }
+  },
+  "commit": "558b9f4",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-14T19:49:48.799Z"
+}

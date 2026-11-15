@@ -39,6 +39,7 @@ const GODOT = DRV.kind === 'godot';
 const str = (v) => (v === undefined || v === true ? undefined : String(v));
 
 async function main() {
+  await (await import('./heavylock.mjs')).acquire('shoot');
   if (args.build) { const b = npmRun('build'); if (!b.ok) { console.log(`build failed:\n${b.tail}`); process.exit(1); } }
   const built = GODOT ? R(CFG.buildDir) : R(CFG.buildDir, 'index.html');
   if ((GODOT || !args.play) && !fs.existsSync(built)) { console.log(`${CFG.buildDir}${GODOT ? '' : '/index.html'} missing: run with --build`); process.exit(1); }

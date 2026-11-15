@@ -711,3 +711,97 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 02:03 mentor message mmwgv4sm0 handled: Yes: now a standing rule for every area, new ones included. P2-080 builds the curation as a reusable step in the map pipeline, and every new area gets its layout study, curation and coverage sweep before it is built up.
 - 2026-11-15 02:03 [P2-078] done: Layout studies for all 11 pilot areas (block and floor use, parking, open space, footpaths, kiosks, entrances, underground, sign mix) with annotated satellite top views (local, Esri) and current-build shot sheets; LAYOUT_SUMMARY ranks the top 10 mismatches with owners (bare sand ground, no trees, no parking, Chandni asphalt, placeholder landmarks, one shop interior, generic CP boards). Self-checked: typecheck, tests, quick 12/12; CP sheets read.
 - 2026-11-15 02:04 [P2-038] start (attempt 1): Plot edges and lived-in ground: boundary walls, gates, parking, auto stands, construction sites and roadworks
+- 2026-11-15 02:05 mentor message mmwgv7h2x handled: Yes, everywhere. The tunnel got it first because its builder was already working; P2-035 (road surfaces, now top priority in the map lane after the tunnel) brings worn markings, chipped kerbs and railings and dirt bands to every road.
+- 2026-11-15 02:05 [P2-035] moved P2 -> P2, priority 1
+- 2026-11-15 02:06 [P2-081] added: Danny's jacket shoulder hump
+- 2026-11-15 02:06 mentor message mmwgv9bko handled: Yes, clear in the shot: his left jacket shoulder humps up. P2-081 (top priority) finds whether it is the skin weights, a pose mismatch or the wave layer, fixes it at the cause and checks every Danny clip.
+- 2026-11-15 02:14 [P2-075] failed attempt 2: Verifier FAIL round 2 (about 6.5): CP sheen and dusk colour now good (relight_street_night 8, white lines read white); but lamp cost 1.2 to 2.6 ms against 0.8 (noisy, no same-session A/B), old city road and pavement still evenly lit tan with no falloff between lamps (ambient or fill too high), ITO pools round hot blobs, night clouds peach.
+- 2026-11-15 02:14 [P2-075] start (attempt 3): Street lights that look real at night
+- 2026-11-15 02:15 [P2-081] start (attempt 1): Danny's jacket shoulder hump
+- 2026-11-15 02:18 [P2-056] moved P2 -> P2, priority 1
+- 2026-11-15 02:18 mentor message mmwgvorya handled: Your 28 interiors are uploaded and safe; the task that puts them in shops (P2-056) had not started. Now top priority and next on a free builder, matched to each shop's trade.
+- 2026-11-15 02:19 [P2-082] added: Doors, shutters, gates and close-range wall surfaces to the Watch Dogs 2 bar
+- 2026-11-15 02:19 mentor message mmwgvq9lv handled: You're right, those doors are flat panels and should never have passed. P2-082 rebuilds doors, shutters, gates and walls to the WD2 bar at close range, with image cards for you where images beat code; checks now judge at 1.5 to 3 m.
+- 2026-11-15 02:24 [P2-083] added: Material library and the no-flat-colour check
+- 2026-11-15 02:24 [P2-084] added: Benchmark board: reference pairs, auto shots, one critic, ranked gap tasks
+- 2026-11-15 02:24 mentor message mmwgvwaw3 handled: Going ahead: P2-083 material library and the flat-colour check, P2-084 the benchmark board. Safeguard: the old checks stay until the new system, replayed on the old build, catches every complaint you made these three days on its own.
+- 2026-11-15 02:26 [P2-083] edited: desc+
+- 2026-11-15 02:26 [P2-084] edited: desc+
+- 2026-11-15 02:43 [P2-084] edited: desc+
+- 2026-11-15 02:43 mentor message mmwgwk7c0 handled: Not a rule: 40 is just the starting set of camera views. No pile-up: every look task re-shoots its affected views at merge (scripted, free) and its verifier judges those; the full board weekly and at gates only catches drift.
+- 2026-11-15 02:47 [P2-083] edited: desc+
+- 2026-11-15 02:47 mentor message mmwgwp55s handled: Yes, a hard rule now in the style bible: every world surface is a real material; the check fails the build otherwise. Only HUD, sky and light emitters are exempt.
+- 2026-11-15 03:05 [P2-074] done: Owner textures in the tunnels (murals, ramp mural, asphalt detail, decals by rule, concrete marks) after A/B at 2, 15 and 60 m; fork slit capped; ladder trays, more strip bloom, small service exit signs; inauguration garlands only near the main tunnel's mouths; worn kerb stripes and lane lines with edge dust. Verifier PASS 8.1 (no line under 7.5); pragati_60 p95 5.3 ms; tunnel_drive flaked once at high load, then passed.
+- 2026-11-15 03:05 [P2-085] added: Tunnel polish: decal edges, mural repeat, kerb chips, lit facet
+- 2026-11-15 03:05 [P2-035] start (attempt 1): Road surfaces to Delhi standard: markings, kerbs, speed breakers, manholes, wear, pavers, roadside drains
+- 2026-11-15 03:09 [P2-038] edited: accept+
+- 2026-11-15 03:09 mentor message mmwgxhld7 handled: Sent to the parking builder now and added to its pass criteria: no clashes, and every car has a real way out, checked automatically; only the odd scrap car may be boxed in.
+- 2026-11-15 03:10 mentor message mmwgxirgd handled: Yes, got it: Middle Circle faces are the blocks' backs, no colonnade. Written into the CP layout study and the CP area pass, and sent to the parking builder working on the Middle Circle.
+- 2026-11-15 03:10 [P2-038] edited: accept+
+- 2026-11-15 03:10 mentor message mmwgxjrao handled: Sent to the builder and added to its pass criteria: continuous merged boundary runs, breaks only for real gates and entrances, no short fragments, nothing blocked, one style per street; checked automatically.
+- 2026-11-15 03:21 mentor message mmwgxx46r handled: Will do: every builder now lists the images it needs, and the art-director turns them into Needs-you cards the same day; nothing waits on them.
+- 2026-11-15 03:23 [P2-086] added: Institutions in every area: schools, colleges, hospitals, places of worship, police stations, government offices
+- 2026-11-15 03:23 mentor message mmwgy02hs handled: Good catch: the CP study missed Modern School. New task: every area's schools, colleges, hospitals, places of worship, police stations and offices, with kits per type and the famous ones built from photos; a standing rule for new areas too.
+- 2026-11-15 03:25 [P2-076] moved P2 -> P2, priority 1
+- 2026-11-15 03:25 [P2-084] edited: desc+
+- 2026-11-15 03:25 mentor message mmwgy1xmi handled: Seen: three bugs in one shot (window and wall paint fighting on one plane, grey poster backing cards, paint placed over a window). The z-fighting task P2-076 is now top priority with these fixes, and the view goes on the benchmark board.
+- 2026-11-15 03:27 [P2-087] added: Recognisable buildings the GTA way: Statesman House, Palika Kendra and the area's famous everyday buildings
+- 2026-11-15 03:27 mentor message mmwgy4jmk handled: Yes, the GTA way. They are only boxes today; P2-087 builds Statesman House, Palika Kendra and the area's famous buildings to read as themselves at a glance, parody names, from photos; every new area gets the same.
+- 2026-11-15 03:31 [P2-076] edited: desc+
+- 2026-11-15 03:31 [P2-076] edited: accept+
+- 2026-11-15 03:31 mentor message mmwgyauyd handled: Agreed, zero tolerance. P2-076 now removes z-fighting by construction the way big studios do (layer offsets, projected decals, depth bias, merged meshes, cutouts) with two automatic checks over the whole city that must report zero.
+- 2026-11-15 03:32 mentor message mmwgybkzy handled: It's work in progress, and you're right: the wear is per-pixel noise that reads as static and will flicker. Sent to the builder now: real chip-sized wear at edges, matching sides, no grid pattern on the asphalt, checked in motion.
+- 2026-11-15 03:33 [P2-064] moved P2 -> P2, priority 1
+- 2026-11-15 03:33 [P2-064] edited: desc+
+- 2026-11-15 03:33 [P2-064] edited: accept+
+- 2026-11-15 03:33 mentor message mmwgycdn5 handled: Right, nobody could use those stairs: the awning and sign cut across them, they block a shop and lead nowhere. The world logic task P2-064 is now top priority with an automatic clearance check over every building, and the generators fixed so it cannot happen.
+- 2026-11-15 03:34 [P7-003] added: AIIMS district (D23): AIIMS, Safdarjung Hospital, INA Market, Dilli Haat, the AIIMS flyover
+- 2026-11-15 03:34 mentor message mmwgyep8m handled: Added: AIIMS district (D23) in the first release at its real spot on the Ring Road, with Safdarjung Hospital, INA Market, Dilli Haat and the flyover; built in P7 after the pilot.
+- 2026-11-15 03:35 [P2-088] added: Night street light follow-up: density of light sources and the old city main street
+- 2026-11-15 03:35 [P2-075] done: Partial, merged as a clear improvement (owner rule 2026-11-15), not at the bar: real spot lights near the camera (14 within 80 m), pool decals, coronas, haze cones, colour by area (LED white, a few sodium in the old city), dead and flickering lamps, night road sheen; night no longer amber (cool shade, neutral grade, cool night clouds); cost 0.18 to 0.50 ms same-session A/B; REALITY_MATCH about 7.4 (from about 4 before). Remaining gaps in P2-088.
+- 2026-11-15 03:36 [P2-056] start (attempt 1): Shop fronts and windows with depth: interior mapping, goods and awnings by area
+- 2026-11-15 03:36 [P2-046] moved P2 -> P2, priority 1
+- 2026-11-15 03:36 [P2-046] edited: desc+
+- 2026-11-15 03:36 mentor message mmwgyglgr handled: Agreed. The pillars on the Middle Circle faces go now (the parking builder has it in scope); P2-046 is top priority and measures every pilot road from the satellite views and photos, fixing the Middle Circle and any other wrong widths.
+- 2026-11-15 03:39 [P7-004] added: Centre additions: Karol Bagh (D24), Rashtrapati Bhavan and Parliament, Purana Qila, the Zoo, Raj Ghat, Sadar Bazar, Khari Baoli, Daryaganj
+- 2026-11-15 03:39 [P8-002] added: Far south additions: Sanjay Van (D25) and Hauz Khas Village with the Deer Park (D26)
+- 2026-11-15 03:39 mentor message mmwgyk4rk handled: Added to the map plan: Karol Bagh, Sanjay Van, Hauz Khas, Rashtrapati Bhavan and Parliament, Purana Qila, the Zoo, Raj Ghat, Sadar Bazar, Khari Baoli and Daryaganj for the release; Lotus Temple, Nehru Place, Lajpat Nagar, Sarojini, North Campus, Majnu ka Tilla, Chhatarpur, Saket and Tughlaqabad for later.
+- 2026-11-15 03:39 [P2-089] added: Give every district a reason to visit: story beats, side stories and activities for the new places
+- 2026-11-15 03:39 mentor message mmwgykgir handled: Yes, a place without a reason to go is wasted. Planner task added: every district gets a main story beat or a side chain, plus fares, calls, jobs and a local activity that pull players there.
+- 2026-11-15 03:45 [P2-090] added: Replan map and story around the trimmed scope
+- 2026-11-15 03:45 mentor message mmwgyrqqk handled: Recorded: Gurugram kept, Noida and Lotus Temple dropped (a possible DLC pair), Vasant Kunj, Shahdara, Chhatarpur, Saket, Tughlaqabad, Lajpat, Sarojini dropped, North Campus as DLC, all 68 missions kept. The planner re-homes missions from dropped places.
+- 2026-11-15 03:45 [P2-090] edited: desc+
+- 2026-11-15 03:45 mentor message mmwgyscut handled: Yes: the same replan task redraws the map: blocks and joining roads for the kept places only, curated the agreed way (main streets kept, small noise roads removed, recognisable not exact), with a new map sketch on your dashboard.
+- 2026-11-15 03:50 mentor message mmwgyybj2 handled: Three bugs in that work-in-progress shot: road, parking and footpath merged flush with no kerbs, parking bays painted on pavers, and ghost car shadows with no cars. Sent to the builder with how CP really does it.
+- 2026-11-15 03:51 [P2-083] edited: desc+
+- 2026-11-15 04:03 [P2-081] done: Cause: Mixamo's wave clip shrugs the free left clavicle 30 to 34 degrees (proved from the raw FBX); on Danny's padded jacket it made the hump. Fix: one-handed upper actions mask out the other arm (wave right-handed), with a fade before mask swaps; all three leads. Self-checked: typecheck, test:godot 166 pass with a new test, before and after shots read (hump gone); quick's npm test timed out at load 20 to 42, gd-only change. Follow-up: milder jacket corner at sprint, hem flare on arms-out poses.
+- 2026-11-15 04:04 [P2-090] start (attempt 1): Replan map and story around the trimmed scope
+- 2026-11-15 04:04 [P2-089] start (attempt 1): Give every district a reason to visit: story beats, side stories and activities for the new places
+- 2026-11-15 04:17 [P2-054] edited: title
+- 2026-11-15 04:17 [P2-054] edited: desc+
+- 2026-11-15 04:17 [P2-054] moved P2 -> P2, priority 1
+- 2026-11-15 04:17 mentor message mmwgzxrma handled: Got all 20 (the two Royal Enfields were the same file). All CC-BY, so they need credits, which I'll keep. They are copied into the project and cleared from Downloads; P2-054 (now top priority) makes them game-ready and keeps only what reads well and runs light.
+- 2026-11-15 04:20 [P2-037] moved P2 -> P2, priority 1
+- 2026-11-15 04:20 [P2-037] edited: title
+- 2026-11-15 04:20 [P2-037] edited: desc+
+- 2026-11-15 04:20 [P2-037] edited: accept+
+- 2026-11-15 04:20 mentor message mmwh01b5k handled: Vehicle cards: only for what's missing, and your 20 listed as submitted with rework flagged if any fails. Vegetation: P2-037 is now top priority and covers everything (trees by species, hedges, bushes, lawns, dry grass, weeds, flowers, balcony plants).
+- 2026-11-15 04:53 mentor message mmwh18025 handled: The rooms shift in true 3D perspective as you move past; things moving inside (shopkeepers at the counter, fans, flickering tubes, window silhouettes) are added with street life (P2-055).
+- 2026-11-15 04:59 [P2-054] start (attempt 1): Vehicles from the owner's 20 free models: game-ready, simplified, LODs, parody, with procedural fallbacks
+- 2026-11-15 05:02 [P2-038] failed attempt 1: Verifier FAIL (marginal): ground, parking and the CP Middle Circle back faces are a big improvement and plan checks are zero, but: ghost shadow blobs still on open paving at CP (casters with no mesh: lot or stall decals or culled cars); paharganj_st2 after-shot camera under or inside raised ground (shot artefact or wrongly raised ground); cp_radial perf path 2 to 3 times more hitches with plots (141 ms spike); dark blotchy patches on CP asphalt; CP band sparse (aisles not reaching a lane). Branch task/P2-038-plot-edges-parking at cb0bfb2.
+- 2026-11-15 05:09 [P2-083] edited: desc+
+- 2026-11-15 05:09 mentor message mmwh1s89r handled: You're right on all of it. The fix is systemic: the material library (P2-083) now includes edge bevels, contact grime where surfaces meet, edge wear, variation and soft blends; the colonnade depth goes to the real 4 to 5 m; the black lines on the glass are a bug for the interiors task.
+- 2026-11-15 05:11 mentor message mmwh1ua42 handled: Updated the 7 new interior cards (busier, brighter, night made from the day image). Old 28: wait for the checker's verdict, then redo only the few it names, mostly night versions from the day images.
+- 2026-11-15 05:12 [P2-056] failed attempt 1: Verifier FAIL (about 6.5): rooms with depth, trade match and night all 8, big gain over the donut shelf; but black vertical bars across shop glass (unlit frame and door-bar quads at kit_modules.gd near 396, and room lookup falling outside the image to black; owner saw it), no glass reflection or Fresnel, upper windows still flat dark panes, kit_modules.gd 612 lines over the 600 limit (quick red, deterministic), rooms cost 0.65 to 0.73 ms at chandni_street vs 0.3 (load 13 to 15, not shown at low load). Branch task/P2-056-shop-interiors at 5d17f4e.
+- 2026-11-15 05:12 [P2-082] edited: desc+
+- 2026-11-15 05:12 mentor message mmwh1w7pj handled: The main reason it looks fake: the room photos are far more real than the flat shell around them, so the shell gets exposed. Fixes: the rooms get matched to the scene light; the doors, counters, awnings and walls get rebuilt with your textures and the softening layers.
+- 2026-11-15 05:14 [P2-083] edited: desc+
+- 2026-11-15 05:14 [P2-084] edited: desc+
+- 2026-11-15 05:14 mentor message mmwh1zd0x handled: Agreed: one consistent level per view, the WD2 and GTA V way. Interiors toned to the street, shells raised cheaply with tiling materials, trim sheets and decals, under measured budgets written from those games and checked against the M2.
+- 2026-11-15 05:17 [P2-056] start (attempt 2): Shop fronts and windows with depth: interior mapping, goods and awnings by area
+- 2026-11-15 05:17 mentor message mmwh22tdz handled: Told the vehicle builder: keep only what reads well and fits the budget, reject the rest with a reason on its card; one great model per type over several average.
+- 2026-11-15 05:20 [P2-091] added: Road surfaces follow-up: old city, footpaths by area, markings and edges
+- 2026-11-15 05:20 [P2-035] done: Partial, merged as a clear improvement (owner rule): one road shader for road, parking, markings and kerbs with the owner's asphalt and road-mark images (won the A/B), worn chipped zebras and lane lines, chipped painted kerbs on top and side with no static, no asphalt grid, edge dirt, night sheen kept; cost about 0.1 ms; quick 17/17. Verifier PARTIAL-MERGEABLE about 7.0, no line under 6, better than main on every view, owner's three kerb complaints fixed. Gaps in the follow-up task.
+- 2026-11-15 05:59 [P2-092] added: Shop interiors follow-up: grazing-angle streaks, glass reflection, night exposure, mid-height windows
+- 2026-11-15 05:59 [P2-056] done: Partial, merged as a clear improvement (owner rule): interior mapping on the owner's 28 images in every shop opening and upper window, rooms by trade and area with no two neighbours alike, goods on the pavement by trade, lit aluminium frames (black bars gone), Fresnel glass and dust film, rooms toned to the street light, lived-in upper windows; cost 0.05 to 0.21 ms at load 3 to 4. Verifier PARTIAL-MERGEABLE about 7, no regressions. Follow-up task lists the gaps; 18 weak owner images put back as redo cards.
+- 2026-11-15 05:59 [P2-038] start (attempt 2): Plot edges and lived-in ground: boundary walls, gates, parking, auto stands, construction sites and roadworks

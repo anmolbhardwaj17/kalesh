@@ -183,6 +183,12 @@ func boot(car: Node3D) -> void:
 	core.target = car
 	if car != null:
 		await landmarks.settle(car.global_position, LANDMARK_READY_M)
+	# the shop and window room images (P2-056) load on the worker pool from boot: wait for them (8 s at most)
+	var rw := Time.get_ticks_msec()
+	while buildings.rooms_pending() and Time.get_ticks_msec() - rw < 8000:
+		await get_tree().process_frame
+	if buildings != null:
+		buildings.tick()
 	booted = true
 	load_ms = Time.get_ticks_msec() - _t0
 	if args != null:
@@ -213,10 +219,19 @@ func _spawn_on_pin(pin: Dictionary) -> Dictionary:
 	return sp
 
 
+## The room image loads (P2-056) run as a worker pool group: wait for them when the city goes, or a city freed before
+## they finish leaves the group unwaited (the engine reports leaked pool pages at exit).
+func _exit_tree() -> void:
+	if buildings != null and buildings.lib != null and buildings.lib.rooms != null:
+		buildings.lib.rooms.finish()
+
+
 ## The streaming focus follows the node the player controls (the vehicle or the character on foot).
 func _process(_delta: float) -> void:
 	if infra != null:
 		infra.tick()
+	if buildings != null:
+		buildings.tick()
 	if not booted:
 		return
 	var p := get_tree().get_first_node_in_group("player") as Node3D

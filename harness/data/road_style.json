@@ -1,0 +1,45 @@
+{
+  "_doc": "Road surface style by area (P2-035): how worn the asphalt is, how much lane paint there is and how fresh, which kerbs are painted and in what colours, a yellow centre line, open drains at the lane edge. Read by tools/bake/areas/roadstyle.mjs, which writes the grid game/data/road_style.json that the city road shader (game/render/shaders/road_b.gdshader) samples by world position. Values 0 to 1: wear (0 new, 1 broken and patched), paint (0 no markings, 0.3 faded and few, 1 clear and repainted often), drains (share of lane edges with an open drain under slabs). kerb: plain, black_yellow, black_white. An area id wins over its archetype; an archetype over the default. Every value cites the area sheet line it comes from (harness/design/areas/<area>.md and the profile road.condition).",
+  "cell_m": 25,
+  "default": { "wear": 0.5, "paint": 0.6, "kerb": "plain", "kerb_share": 0.0, "yellow_centre": false, "drains": 0.0 },
+  "archetypes": {
+    "old_city_dense": { "wear": 0.8, "paint": 0.25, "drains": 0.5 },
+    "old_city_lanes": { "wear": 0.9, "paint": 0.0, "drains": 0.9 },
+    "old_city_bazaar": { "wear": 0.8, "paint": 0.2, "drains": 0.5 },
+    "colonial_cbd": { "wear": 0.4, "paint": 0.8, "kerb": "black_yellow", "kerb_share": 0.5 },
+    "ceremonial_avenue": { "wear": 0.15, "paint": 1.0, "yellow_centre": true },
+    "institutional_offices": { "wear": 0.4, "paint": 0.75, "kerb": "black_yellow", "kerb_share": 0.4 },
+    "low_density_compounds": { "wear": 0.35, "paint": 0.6 },
+    "commercial_midrise": { "wear": 0.55, "paint": 0.6, "kerb": "black_yellow", "kerb_share": 0.3 },
+    "mixed_midrise": { "wear": 0.6, "paint": 0.5 },
+    "industrial": { "wear": 0.75, "paint": 0.35 },
+    "rail_land": { "wear": 0.7, "paint": 0.3 }
+  },
+  "areas": {
+    "ito": { "wear": 0.7, "paint": 0.8, "kerb": "black_yellow", "kerb_share": 0.9 },
+    "cp_outer_circle": { "wear": 0.55, "paint": 0.85, "kerb": "black_yellow", "kerb_share": 0.85 },
+    "cp_inner_circle": { "wear": 0.3, "paint": 0.95, "kerb": "plain", "kerb_share": 0.0 },
+    "janpath": { "wear": 0.45, "paint": 0.85, "kerb": "black_yellow", "kerb_share": 0.9 },
+    "jantar_mantar": { "wear": 0.35, "paint": 0.9, "kerb": "black_yellow", "kerb_share": 0.9 },
+    "india_gate_kartavya_path": { "wear": 0.15, "paint": 1.0, "kerb": "plain", "kerb_share": 0.0, "yellow_centre": true },
+    "red_fort_surroundings": { "wear": 0.6, "paint": 0.55, "kerb": "black_white", "kerb_share": 0.5 },
+    "chandni_chowk_main": { "wear": 0.75, "paint": 0.3, "kerb": "plain", "kerb_share": 0.0, "drains": 0.3 },
+    "chandni_chowk_galis": { "wear": 0.92, "paint": 0.0, "kerb": "plain", "kerb_share": 0.0, "drains": 1.0 },
+    "paharganj_station": { "wear": 0.8, "paint": 0.35, "kerb": "plain", "kerb_share": 0.0, "drains": 0.5 },
+    "gb_road_ajmeri_gate": { "wear": 0.8, "paint": 0.3, "kerb": "black_yellow", "kerb_share": 0.6, "drains": 0.3 }
+  },
+  "evidence": {
+    "ito": "sheet ito 'Road surface and markings': asphalt of mixed age, patched and oil-stained, thick white lane lines, faded stop lines and zebra bars; kerbs yellow and black painted, black and white at the bus bay (profile footpath.kerb)",
+    "cp_outer_circle": "sheet cp_outer_circle 'Road surface and markings': grey and black asphalt that wears faster, white lane lines, patches show; raised medians with black and yellow kerbs on the radials (layout study)",
+    "cp_inner_circle": "sheet cp_inner_circle 'Road surface and markings': smooth, repainted often; grey stone kerb about 0.15 m (profile footpath.kerb)",
+    "janpath": "sheet janpath 'Road surface and markings': good mid-grey asphalt, white dashed lane lines; black and yellow painted kerb stones along the median edge (seen, C-photos 2022)",
+    "jantar_mantar": "sheet jantar_mantar 'Road surface and markings': good grey asphalt, clear white lines, a low yellow and black divider; profile footpath.kerb yellow and black stripe",
+    "india_gate_kartavya_path": "sheet india_gate_kartavya_path 'Road surface and markings': grey asphalt in very good condition, solid yellow centre line, white dashed lane lines, no kerb paint",
+    "red_fort_surroundings": "sheet red_fort_surroundings 'Road surface and markings': worn black asphalt with dust, few markings on the plaza, Netaji Subhash Marg 3 lanes each way with a kerbed divider; painted kerb along the moat (profile footpath.kerb; the colours are an estimate)",
+    "chandni_chowk_main": "sheet chandni_chowk_main 'Road surface and markings': asphalt worn smooth, oil-stained and patched, no lane lines in places",
+    "chandni_chowk_galis": "sheet chandni_chowk_galis 'Road surface and markings': patched concrete, stone setts or asphalt, wet patches, no markings; a drainage channel runs down one side",
+    "paharganj_station": "sheet paharganj_station 'Road surface and markings': Main Bazaar patched asphalt or concrete with no lane lines, DB Gupta Road painted dashes, faded lines under the flyover; low broken concrete kerbs, no markings",
+    "gb_road_ajmeri_gate": "sheet gb_road_ajmeri_gate 'Road surface and markings': patched grey asphalt, few readable markings; raised stone kerb painted black and yellow in segments at the forecourt",
+    "archetypes": "estimates for ground in no drawn area, from the nearest sheet of the same archetype (old city from the Chandni Chowk sheets, colonial_cbd from CP, ceremonial_avenue from Kartavya Path, institutional_offices from ITO)"
+  }
+}
