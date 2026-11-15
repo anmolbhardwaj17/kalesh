@@ -5202,7 +5202,7 @@
       "id": "model_tree_neem",
       "kind": "model",
       "intent": "Neem tree, mature, spreading crown (the most common Delhi street tree)",
-      "prompt": "Search Sketchfab (filter: downloadable, CC0 or CC-BY) or Poly Haven for a realistic neem tree, or any tropical broadleaf street tree with small compound leaves. Prefer models with leaf cards (flat textured planes), not millions of single leaves. GLB or FBX. Any size; the game cuts it down like the cars.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_tree_neem.glb",
@@ -5215,15 +5215,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:26.907Z"
+      "created": "2026-11-15T10:36:26.907Z",
+      "promptAt": "2026-11-15T12:09:56.075Z"
     },
     {
       "id": "model_tree_peepal",
       "kind": "model",
       "intent": "Peepal (sacred fig) tree, big heart-shaped leaves, wide crown",
-      "prompt": "Search for a realistic peepal, ficus religiosa or large fig tree model. GLB or FBX, CC0 or CC-BY, leaf cards preferred.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_tree_peepal.glb",
@@ -5236,15 +5237,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:26.972Z"
+      "created": "2026-11-15T10:36:26.972Z",
+      "promptAt": "2026-11-15T12:09:56.130Z"
     },
     {
       "id": "model_tree_jamun",
       "kind": "model",
       "intent": "Jamun avenue tree, dense dark crown (Lutyens and Kartavya Path avenues)",
-      "prompt": "Search for a realistic jamun, syzygium or dense dark evergreen broadleaf tree model. GLB or FBX, CC0 or CC-BY.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_tree_jamun.glb",
@@ -5257,15 +5259,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:27.043Z"
+      "created": "2026-11-15T10:36:27.043Z",
+      "promptAt": "2026-11-15T12:09:56.190Z"
     },
     {
       "id": "model_tree_gulmohar",
       "kind": "model",
       "intent": "Gulmohar (flame tree), flat umbrella crown with red flowers",
-      "prompt": "Search for a realistic flame tree, royal poinciana or delonix regia model. GLB or FBX, CC0 or CC-BY.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_tree_gulmohar.glb",
@@ -5278,15 +5281,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:27.115Z"
+      "created": "2026-11-15T10:36:27.115Z",
+      "promptAt": "2026-11-15T12:09:56.248Z"
     },
     {
       "id": "model_grass_tufts",
       "kind": "model",
       "intent": "Grass clumps and weeds for verges, lawn edges and cracks (several variants)",
-      "prompt": "Poly Haven (polyhaven.com, CC0) has free grass and plant models; download a few grass clump and weed models as GLB or FBX.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_grass_tufts.glb",
@@ -5299,15 +5303,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:27.186Z"
+      "created": "2026-11-15T10:36:27.186Z",
+      "promptAt": "2026-11-15T12:09:56.302Z"
     },
     {
       "id": "model_shrub_set",
       "kind": "model",
       "intent": "Bushes: oleander, bougainvillea, clipped hedge shrubs (several variants)",
-      "prompt": "Search Poly Haven or Sketchfab for free shrub and bush models (oleander, bougainvillea or any flowering shrub, plus a round clipped shrub). GLB or FBX, CC0 or CC-BY.",
+      "prompt": "NOT NEEDED (2026-11-15): trees, shrubs and grass are generated in the game by one tree builder for consistency; only the leaf, bark and lawn image cards are needed. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_shrub_set.glb",
@@ -5320,9 +5325,10 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:36:27.250Z"
+      "created": "2026-11-15T10:36:27.250Z",
+      "promptAt": "2026-11-15T12:09:56.357Z"
     }
   ]
 }
