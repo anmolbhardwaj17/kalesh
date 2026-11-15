@@ -5068,6 +5068,132 @@
       "priority": 2,
       "batch": null,
       "created": "2026-11-15T07:38:47.562Z"
+    },
+    {
+      "id": "model_cart_tea_cycle",
+      "kind": "model",
+      "intent": "Tea seller's bicycle with a kettle, cups and a box on the carrier (India Gate, parks)",
+      "prompt": "Search Sketchfab or similar for a free (CC0 or CC-BY) 3D model of an Indian chai or tea seller bicycle, or any delivery bicycle with a rear carrier. Download the GLB or FBX and drop it in the dashboard card. Any size is fine; the game cuts it down.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_cart_tea_cycle.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T10:27:35.535Z"
+    },
+    {
+      "id": "model_cart_icecream",
+      "kind": "model",
+      "intent": "Ice cream tricycle cart with a sun shade, the kind sold at India Gate",
+      "prompt": "Search for a free 3D model of an ice cream cart, tricycle cart or street food cart with an umbrella. GLB or FBX, CC0 or CC-BY.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_cart_icecream.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T10:27:35.595Z"
+    },
+    {
+      "id": "model_balloon_seller",
+      "kind": "model",
+      "intent": "Balloon seller's pole with a cluster of helium balloons",
+      "prompt": "Search for a free 3D model of a balloon bunch or balloon seller stand. GLB or FBX, CC0 or CC-BY.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_balloon_seller.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T10:27:35.652Z"
+    },
+    {
+      "id": "model_barricade_police",
+      "kind": "model",
+      "intent": "Delhi police steel barricade, yellow and black bands, on feet",
+      "prompt": "Search for a free 3D model of a steel crowd control barrier or police barricade. GLB or FBX, CC0 or CC-BY. Colour does not matter; the game repaints it.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_barricade_police.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T10:27:35.710Z"
+    },
+    {
+      "id": "model_bench_park",
+      "kind": "model",
+      "intent": "Park bench, stone or cast iron with wooden slats (India Gate lawns)",
+      "prompt": "Search for a free 3D model of a park bench. GLB or FBX, CC0 or CC-BY.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_bench_park.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T10:27:35.769Z"
+    },
+    {
+      "id": "model_lamp_lantern",
+      "kind": "model",
+      "intent": "Tall black lantern street lamp post, classic style (Kartavya Path)",
+      "prompt": "Search for a free 3D model of a classic black lantern lamp post. GLB or FBX, CC0 or CC-BY.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_lamp_lantern.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T10:27:35.840Z"
     }
   ]
 }
