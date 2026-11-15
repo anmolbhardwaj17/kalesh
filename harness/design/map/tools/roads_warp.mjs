@@ -54,8 +54,8 @@ const PAD = { laxmi: 0.12 }; // Pushta Road must stay on the river side of every
 // Places the block sheet has placed that world.mjs has no anchor for: [id, real, game, source].
 const EXTRA = [
   ['north', [-1.6, 7.0], [-1.6, 7.0], 'the Kashmere Gate strip is true scale up to the map edge (STAGE1 section 1)'], ['north', [0.6, 7.05], [0.6, 7.05], ''], ['north', [2.8, 7.0], [2.8, 7.0], ''],
-  ['mah', [-10.3, -7.45], [-5.31, -3.39], 'NH-48 under the Mahipalpur flyover, to the design junction MAH in block AR-03'],
-  ['shivmurti', [-11.0, -8.39], [-5.57, -4.15], 'the Shiv Murti on NH-48 at Rangpuri, to its landmark position'],
+  ['mah', [-10.3, -7.45], [-5.44, -3.77], 'NH-48 under the Mahipalpur flyover, to the design junction MAH in block AR-03 (moved about 400 m out along NH-48 on 2026-11-16, owner: the expressway bends gently)'],
+  ['shivmurti', [-11.0, -8.39], [-5.62, -4.29], 'the Shiv Murti on NH-48 at Rangpuri, to its landmark position (moved 150 m out with Mehmaanpur on 2026-11-16, so the ground between the two is not squeezed below the limit)'],
 ];
 
 /** The placed groups: { id, shift, pts: real anchor points, pad, src }. */

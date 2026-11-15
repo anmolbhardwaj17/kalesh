@@ -32,7 +32,7 @@ const PLACES = [
   ['ISBT', 0.0, 6.12, 0, 30, 4], ['Kashti Ghat', 1.0, 5.62, 1, 30, 22], ['Meethi Baoli', -0.75, 4.9, 1, -34, 24, 'end'], ['GB Road', -0.75, 4.05, 0, -32, 4, 'end'],
   ['Musafir Bazaar', -1.4, 3.12, 1, -42, 16, 'end'], ['Patal Bazaar', -1.0, 1.86, 1, -30, 12, 'end'], ['Nawab Market', -0.25, -1.38, 1, 30, 4], ['Laxmi Nagar', 3.6, 1.2, 0, 0, 14, 'middle'],
   ['Bela basti', 3.25, 2.5, 1, 30, -6], ['Nalini Nagar Market', -2.5, -3.12, 1, -30, -8, 'end'], ['Fauji Market', -1.5, -3.38, 1, -30, 26, 'end'], ['Talaab Wali Gali', -2.4, -4.5, 1, 12, 20],
-  ['Phoolwalon ki Gali', -3.0, -6.12, 1, -30, 14, 'end'], ['Shehnai Farms', -4.12, -6.12, 1, 0, -12, 'middle'], ['Mehmaanpur', -5.38, -3.25, 1, 16, -14], ['Udaan City', -6.38, -3.38, 1, 0, 30, 'middle'],
+  ['Phoolwalon ki Gali', -3.0, -6.12, 1, -30, 14, 'end'], ['Shehnai Farms', -4.12, -6.12, 1, 0, -12, 'middle'], ['Mehmaanpur', -5.51, -3.63, 1, 16, -14], ['Udaan City', -6.38, -3.38, 1, 0, 30, 'middle'],
   ['Cyber Adda', -6.75, -6.38, 1, -30, 14, 'end'], ['Mall Mile', -6.25, -6.62, 1, 30, 14], ['Border Naka', -6.12, -5.38, 1, 16, 2], ['Sector 99A', -7.25, -6.75, 1, -30, 4, 'end'],
   ['Kagazi Bazaar', -0.15, 4.12, 1, -8, 26, 'end'], ['Nizamuddin station', 2.38, -2.5, 0, 16, 16], ['Rangrez Gali', -0.38, -3.12, 1, 16, -14],
 ];

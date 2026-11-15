@@ -2,14 +2,14 @@
  "_doc": "The interchange check of the road map (ROAD_RULES.md section 16). One row per interchange found in roads/main_network.json. fails: I1 not whole in true-scale ground, I2 a slip road with a loose end, I3 a re-drawn ramp tighter than 16 m or a loop re-drawn in squeezed ground (a real ramp in true-scale ground is taken as it is; rampKmGame and rampKmReal are for reading only), I4 two roads cross at one level with no junction, I6 an arm that ends as a stub. Reads only. Made by tools/roads_check_interchanges.mjs.",
  "made": "2026-11-15",
  "summary": {
-  "interchanges": 24,
+  "interchanges": 22,
   "pass": 20,
-  "fail": 4,
+  "fail": 2,
   "byRule": {
-   "I1": 4,
+   "I1": 2,
    "I2": 0,
    "I3": 0,
-   "I4": 2,
+   "I4": 0,
    "I6": 0
   },
   "notCovered": "the baked pilot (ITO, the station flyover, the Ranjit Singh flyover, the ISBT flyover, the Vikas Marg decks): true scale by construction, not in main_network.json"
@@ -22,16 +22,16 @@
     -2.509
    ],
    "box": [
-    0.47,
-    -3.359,
+    0.48,
+    -3.372,
     1.567,
     -1.883
    ],
    "ramps": 27,
    "raisedOrSunk": 15,
-   "km": 6.51,
+   "km": 6.52,
    "ground": {
-    "core": 6.05,
+    "core": 6.06,
     "blended": 0.46
    },
    "blendedShare": 0.1,
@@ -43,129 +43,40 @@
    "tightRamps": 0,
    "loopsRedrawn": 0,
    "flatJunction": false,
-   "sameLevelCrossings": 1,
+   "sameLevelCrossings": 0,
    "stubArms": 0,
-   "flatAt": [
-    [
-     0.908,
-     -3.229
-    ]
-   ],
+   "flatAt": [],
    "stubAt": [],
    "fails": [
-    "I1",
-    "I4"
+    "I1"
    ],
    "structures": [
     "Baba Banda Singh Bahadur Setu"
    ]
   },
   {
-   "name": "Aurobindo Marg flyover",
+   "name": "Mehmaanpur flyover",
    "at": [
-    -1.56,
-    -2.938
+    -5.41,
+    -3.658
    ],
    "box": [
-    -1.647,
-    -3.049,
-    -1.468,
-    -2.812
-   ],
-   "ramps": 11,
-   "raisedOrSunk": 2,
-   "km": 0.39,
-   "ground": {
-    "blended": 0.39
-   },
-   "blendedShare": 1,
-   "leastScale": 0.18,
-   "rampKmGame": 0.25,
-   "rampKmReal": 0.7,
-   "rampRatio": 0.36,
-   "danglingRamps": 0,
-   "tightRamps": 0,
-   "loopsRedrawn": 0,
-   "flatJunction": false,
-   "sameLevelCrossings": 1,
-   "stubArms": 0,
-   "flatAt": [
-    [
-     -1.569,
-     -2.83
-    ]
-   ],
-   "stubAt": [],
-   "fails": [
-    "I1",
-    "I4"
-   ],
-   "structures": [
-    "Aurobindo Marg Flyover"
-   ]
-  },
-  {
-   "name": "Bhikaji Cama Place flyover",
-   "at": [
-    -2.898,
-    -3.621
-   ],
-   "box": [
-    -3.069,
-    -3.692,
-    -2.713,
-    -3.368
-   ],
-   "ramps": 8,
-   "raisedOrSunk": 2,
-   "km": 0.8,
-   "ground": {
-    "blended": 0.8
-   },
-   "blendedShare": 1,
-   "leastScale": 0.31,
-   "rampKmGame": 0.24,
-   "rampKmReal": 0.14,
-   "rampRatio": 1.71,
-   "danglingRamps": 0,
-   "tightRamps": 0,
-   "loopsRedrawn": 0,
-   "flatJunction": false,
-   "sameLevelCrossings": 0,
-   "stubArms": 0,
-   "flatAt": [],
-   "stubAt": [],
-   "fails": [
-    "I1"
-   ],
-   "structures": [
-    "Bikaji Cama Place Flyover"
-   ]
-  },
-  {
-   "name": "Dhaula Kuan, south ramps",
-   "at": [
-    -4.902,
-    -1.66
-   ],
-   "box": [
-    -5.014,
-    -1.747,
-    -4.636,
-    -1.516
+    -5.665,
+    -3.842,
+    -5.317,
+    -3.273
    ],
    "ramps": 2,
-   "raisedOrSunk": 3,
-   "km": 0.45,
+   "raisedOrSunk": 5,
+   "km": 0.96,
    "ground": {
-    "block:dk": 0.17,
-    "blended": 0.28
+    "block:mah": 0.96
    },
-   "blendedShare": 0.63,
-   "leastScale": 0.27,
-   "rampKmGame": 0.16,
-   "rampKmReal": 0.5,
-   "rampRatio": 0.33,
+   "blendedShare": 0.59,
+   "leastScale": 1,
+   "rampKmGame": 0.15,
+   "rampKmReal": 0.15,
+   "rampRatio": 1,
    "danglingRamps": 0,
    "tightRamps": 0,
    "loopsRedrawn": 0,
@@ -178,7 +89,7 @@
     "I1"
    ],
    "structures": [
-    "Flyover"
+    "Mahipalpur Flyover"
    ]
   },
   {
@@ -512,28 +423,28 @@
    ]
   },
   {
-   "name": "at -0.17, -4.10",
+   "name": "at -0.18, -4.10",
    "at": [
-    -0.172,
-    -4.104
+    -0.182,
+    -4.102
    ],
    "box": [
-    -0.412,
+    -0.413,
     -4.222,
-    0.019,
-    -3.981
+    -0.004,
+    -3.991
    ],
    "ramps": 13,
    "raisedOrSunk": 0,
-   "km": 0.76,
+   "km": 0.73,
    "ground": {
-    "blended": 0.76
+    "blended": 0.73
    },
    "blendedShare": 1,
    "leastScale": 0.67,
-   "rampKmGame": 0.76,
+   "rampKmGame": 0.73,
    "rampKmReal": 0.78,
-   "rampRatio": 0.98,
+   "rampRatio": 0.93,
    "danglingRamps": 0,
    "tightRamps": 0,
    "loopsRedrawn": 0,

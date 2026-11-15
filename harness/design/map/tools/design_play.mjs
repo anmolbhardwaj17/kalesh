@@ -24,6 +24,7 @@ export const SCHED = {
 
 const b = (id, name, nk, r, tier, type, purpose, anchor, sched, interiors, uses) => ({ id, d: id.slice(0, 2), name, nk, r: Array.isArray(r[0]) ? r : [r], tier, type, purpose, anchor, sched, interiors, uses });
 
+// 2026-11-16 (P2-186, owner, last decisions of step 1): the Mehmaanpur junction moved about 400 m out along NH-48, so AR-03 moved two tiles south and AR-02 (one true-scale piece with it) one tile south.
 // 2026-11-16 (P2-186, owner approved): AR-02 Udaan City moved to the real hotel site by the Mehmaanpur junction, AR-S1 onto the apron of the designed airport, AR-H1 onto the real Dhaula Kuan cloverleaf (now 0.5 by 0.5 km).
 export const BLOCKS = [
   // Purani Dilli
@@ -103,8 +104,8 @@ export const BLOCKS = [
   b('HM-S1', 'Khanna\'s farmhouse, Amrai Lane', 'insp', [-3.5, -5.75, 0.25, 0.25], 'S', 'farmhouse belt', 'Dogs, guards, a pool party. The fire file is in the study.', 'A high wall with bougainvillea and two cameras', 'set', 'House: hall, study, pool lawn, kennels.', 'M27.'),
   // Airport road
   b('AR-01', 'Terminal 3 forecourt', 'real', [-7.5, -3.5, 0.5, 0.25], 'A', 'airport terminal front', 'Departures ramp above, arrivals rank below. Long well-paid fares.', 'The control tower and the big hands on the wall', 'transit', 'Departures hall front (hub). Terminal 3 Metro gate.', 'M35, M38. Airport fare rush. Stamp.'),
-  b('AR-02', 'Udaan City hotel block', 'insp', [-5.75, -3.0, 0.25, 0.25], 'A', 'hotel towers', 'Glass hotels on the airport road. The trap of M36.', 'A hotel porch with a fountain', 'hotel', 'Lobby, one room, service stairs (M36).', 'M36. Fixer smuggling jobs.'),
-  b('AR-03', 'Mehmaanpur', 'insp', [-5.5, -3.5, 0.25, 0.5], 'A', 'hotel_strip, budget neon', 'A strip of neon budget hotels and travel agents under the flyover. A dhaba where delivery riders eat.', 'The wall of neon hotel names', 'hotel', 'The dhaba (hub).', 'M21 start. Fixer place. Chain 6.'),
+  b('AR-02', 'Udaan City hotel block', 'insp', [-5.75, -3.25, 0.25, 0.25], 'A', 'hotel towers', 'Glass hotels on the airport road. The trap of M36.', 'A hotel porch with a fountain', 'hotel', 'Lobby, one room, service stairs (M36).', 'M36. Fixer smuggling jobs.'),
+  b('AR-03', 'Mehmaanpur', 'insp', [-5.5, -4.0, 0.25, 0.5], 'A', 'hotel_strip, budget neon', 'A strip of neon budget hotels and travel agents under the flyover. A dhaba where delivery riders eat.', 'The wall of neon hotel names', 'hotel', 'The dhaba (hub).', 'M21 start. Fixer place. Chain 6.'),
   b('AR-S1', 'The apron and the perimeter road', 'real', [-8.0, -3.25, 0.75, 0.5], 'S', 'airport airside', 'The runway chase of M38. Flat, fenced, lit.', 'A parked wide-body under floodlights', 'set', 'Aircraft stairs. A baggage tug.', 'M38.'),
   b('AR-H1', 'Dhaula Kuan cloverleaf', 'real', [-4.5, -1.5, 0.5, 0.5], 'H', 'interchange', 'Loops over loops with the Metro on top. The barricade of M37.', 'The Metro viaduct crossing the loops', 'highway', 'None.', 'M20, M35, M37. Cloverleaf time trial.'),
   // Gurugram

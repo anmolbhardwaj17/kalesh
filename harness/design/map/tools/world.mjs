@@ -151,7 +151,8 @@ export const EDGES = [
   ['vijay', 'rb', 'city', 1.05, 'Raisina Hill'], ['kashti', 'P:0.9,5.45', 'city', 1.3, ''], ['hkv', 'hk_lake', 'lane', 1.2, ''], ['phool', 'shamsi', 'lane', 1.3, ''],
 ];
 // Virtual corridor nodes: MAH = Mahipalpur junction on NH-48, WED = the wedding venue on MG Road.
-export const VIRTUAL = { MAH: ['dk', 'border', 0.45], WED: ['qutub', 'mallmile', 0.42] };
+// 2026-11-16 (owner): MAH moved from 0.45 to 0.55 of the way (about 400 m further out along the expressway), so NH-48 is squeezed evenly either side of it and bends gently.
+export const VIRTUAL = { MAH: ['dk', 'border', 0.55], WED: ['qutub', 'mallmile', 0.42] };
 export function vpos(id, layout = 'new') {
   if (VIRTUAL[id]) { const [a, b, t] = VIRTUAL[id]; return along(a, b, t, layout); }
   return pos(id, layout);
