@@ -155,6 +155,136 @@
       ],
       "priority": 3,
       "created": "2026-11-13T17:09:46.246Z"
+    },
+    {
+      "id": "sfx_reel_city_ambience",
+      "desc": "Delhi street ambience bed: distant traffic hum, scattered auto and car horns, a hawker call far off, birds, no music",
+      "prompt": null,
+      "duration_s": 20,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "reels"
+      ],
+      "priority": 1,
+      "created": "2026-11-15T11:20:33.670Z"
+    },
+    {
+      "id": "sfx_reel_wind_high",
+      "desc": "Wind at height for drone shots: soft airy wind with gentle gusts, no hiss",
+      "prompt": null,
+      "duration_s": 15,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "reels"
+      ],
+      "priority": 1,
+      "created": "2026-11-15T11:20:33.806Z"
+    },
+    {
+      "id": "sfx_reel_engine_passby",
+      "desc": "A car passing close at speed, left to right, engine rising and falling with tyre roar",
+      "prompt": null,
+      "duration_s": 3,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "reels"
+      ],
+      "priority": 1,
+      "created": "2026-11-15T11:20:33.905Z"
+    },
+    {
+      "id": "sfx_reel_auto_passby",
+      "desc": "An Indian auto rickshaw passing close, two-stroke putter and a short horn",
+      "prompt": null,
+      "duration_s": 3,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "reels"
+      ],
+      "priority": 1,
+      "created": "2026-11-15T11:20:33.983Z"
+    },
+    {
+      "id": "sfx_reel_horn_burst",
+      "desc": "A short burst of mixed Delhi traffic horns, two or three cars",
+      "prompt": null,
+      "duration_s": 2,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "reels"
+      ],
+      "priority": 1,
+      "created": "2026-11-15T11:20:34.066Z"
+    },
+    {
+      "id": "sfx_reel_whoosh",
+      "desc": "Cinematic transition whoosh, fast, clean, for whip pans",
+      "prompt": null,
+      "duration_s": 1,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "reels"
+      ],
+      "priority": 1,
+      "created": "2026-11-15T11:20:34.152Z"
+    },
+    {
+      "id": "sfx_reel_riser",
+      "desc": "Cinematic riser building tension over two seconds into a cut",
+      "prompt": null,
+      "duration_s": 2,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "reels"
+      ],
+      "priority": 1,
+      "created": "2026-11-15T11:20:34.267Z"
+    },
+    {
+      "id": "sfx_reel_impact",
+      "desc": "Deep cinematic hit for a title card or hard cut, short tail",
+      "prompt": null,
+      "duration_s": 2,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "reels"
+      ],
+      "priority": 1,
+      "created": "2026-11-15T11:20:34.353Z"
+    },
+    {
+      "id": "sfx_reel_birds_morning",
+      "desc": "Morning birds in a park with distant traffic, calm, for lawns at golden hour",
+      "prompt": null,
+      "duration_s": 10,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "reels"
+      ],
+      "priority": 1,
+      "created": "2026-11-15T11:20:34.464Z"
+    },
+    {
+      "id": "sfx_reel_night_crickets",
+      "desc": "Night ambience: crickets, a far dog bark, faint traffic, for night shots",
+      "prompt": null,
+      "duration_s": 10,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "reels"
+      ],
+      "priority": 1,
+      "created": "2026-11-15T11:20:34.536Z"
     }
   ]
 }

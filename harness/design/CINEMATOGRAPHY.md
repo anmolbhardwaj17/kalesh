@@ -38,3 +38,9 @@ The director agent reads this every time. Short reels (20 to 30 s, 9:16) that fe
     "ease", "motion", "dof": { "on", "focus_m", "aperture" },
     "image": null | "path to a real photo or satellite image for a real vs game shot",
     "cut_in": "hard|whip|match|flash|wipe|ramp", "text": null | "on-screen line", "why" } ] }
+
+## Sound for reels (owner 2026-11-15: sound effects until proper audio exists, for reels only)
+- Every reel has a sound bed under the music: city ambience, wind at height for drone shots, birds at golden hour lawns, crickets at night.
+- Spot effects on picture: engine or auto pass-by when a vehicle crosses frame, a horn burst on a busy cut, whoosh on whip pans, riser into a big reveal, impact on the title.
+- Mix: music on top, ambience low, spot effects punchy; duck ambience under the impact. Effects come from the sfx_reel_* cards (owner makes them with an AI sound tool); until a file exists, the shot plays without it.
+- Storyboard: per shot "sfx": [ { "id", "at_s", "gain_db" } ] and a reel-level "ambience" id.
