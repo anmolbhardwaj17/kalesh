@@ -5136,7 +5136,7 @@
       "id": "model_barricade_police",
       "kind": "model",
       "intent": "Delhi police steel barricade, yellow and black bands, on feet",
-      "prompt": "Search for a free 3D model of a steel crowd control barrier or police barricade. GLB or FBX, CC0 or CC-BY. Colour does not matter; the game repaints it.",
+      "prompt": "NOT NEEDED (owner 2026-11-15): built in code by the game so it can break into parts. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_barricade_police.glb",
@@ -5149,15 +5149,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:27:35.710Z"
+      "created": "2026-11-15T10:27:35.710Z",
+      "promptAt": "2026-11-15T12:09:41.023Z"
     },
     {
       "id": "model_bench_park",
       "kind": "model",
       "intent": "Park bench, stone or cast iron with wooden slats (India Gate lawns)",
-      "prompt": "Search for a free 3D model of a park bench. GLB or FBX, CC0 or CC-BY.",
+      "prompt": "NOT NEEDED (owner 2026-11-15): built in code by the game so it can break into parts. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_bench_park.glb",
@@ -5170,15 +5171,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:27:35.769Z"
+      "created": "2026-11-15T10:27:35.769Z",
+      "promptAt": "2026-11-15T12:09:41.066Z"
     },
     {
       "id": "model_lamp_lantern",
       "kind": "model",
       "intent": "Tall black lantern street lamp post, classic style (Kartavya Path)",
-      "prompt": "Search for a free 3D model of a classic black lantern lamp post. GLB or FBX, CC0 or CC-BY.",
+      "prompt": "NOT NEEDED (owner 2026-11-15): built in code by the game so it can break into parts. Leave this card.",
       "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_lamp_lantern.glb",
@@ -5191,9 +5193,10 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
+      "priority": 3,
       "batch": null,
-      "created": "2026-11-15T10:27:35.840Z"
+      "created": "2026-11-15T10:27:35.840Z",
+      "promptAt": "2026-11-15T12:09:41.110Z"
     },
     {
       "id": "model_tree_neem",
