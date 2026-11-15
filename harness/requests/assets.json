@@ -5359,7 +5359,7 @@
       "id": "keyart_kalesh_wordmark",
       "kind": "keyart",
       "intent": "KALESH wordmark alone for title cards. Cut-out friendly, 1600x800.",
-      "prompt": "ON HOLD (owner 2026-11-15: the bright retro style is out; the reels go dark crime-thriller like the key art). Do not make this yet; it will be rewritten to match the dark poster once that exists.",
+      "prompt": "In the SAME ChatGPT chat as the dark KALESH poster: 'Using this exact poster's style, make the title only: KALESH with the small DELHI line under it, exactly as on the poster, alone, centred on a plain flat light grey background (#D9D9D9), nothing else in the frame.'",
       "generate": "landscape 1536x1024",
       "target": {
         "w": 1600,
@@ -5375,10 +5375,10 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 3,
+      "priority": 1,
       "batch": "B-reels-graphics",
       "created": "2026-11-15T13:59:50.640Z",
-      "promptAt": "2026-11-15T14:08:02.985Z"
+      "promptAt": "2026-11-15T14:16:47.512Z"
     },
     {
       "id": "ui_loc_card_stamp",
@@ -5554,6 +5554,222 @@
       "batch": "B-reels-graphics",
       "created": "2026-11-15T14:00:05.624Z",
       "promptAt": "2026-11-15T14:08:02.920Z"
+    },
+    {
+      "id": "keyart_cut_bittu",
+      "kind": "keyart",
+      "intent": "Reel cut-out piece from the dark KALESH poster: Bittu alone, full upper body, holding the cash bag, looking over his shoulder",
+      "prompt": "In the SAME ChatGPT chat as the dark KALESH poster: 'Using this exact poster's style and characters, make: Bittu alone, full upper body, holding the cash bag, looking over his shoulder. Alone, centred, on a plain flat light grey background (#D9D9D9) with nothing else in the frame, same painted look, lighting and texture as the poster.'",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_cut_bittu.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-cutouts",
+      "created": "2026-11-15T14:16:47.553Z"
+    },
+    {
+      "id": "keyart_cut_meera",
+      "kind": "keyart",
+      "intent": "Reel cut-out piece from the dark KALESH poster: Meera alone, upper body, pistol held low",
+      "prompt": "In the SAME ChatGPT chat as the dark KALESH poster: 'Using this exact poster's style and characters, make: Meera alone, upper body, pistol held low. Alone, centred, on a plain flat light grey background (#D9D9D9) with nothing else in the frame, same painted look, lighting and texture as the poster.'",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_cut_meera.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-cutouts",
+      "created": "2026-11-15T14:16:47.592Z"
+    },
+    {
+      "id": "keyart_cut_danny",
+      "kind": "keyart",
+      "intent": "Reel cut-out piece from the dark KALESH poster: Danny alone, upper body, pistol raised, smirking",
+      "prompt": "In the SAME ChatGPT chat as the dark KALESH poster: 'Using this exact poster's style and characters, make: Danny alone, upper body, pistol raised, smirking. Alone, centred, on a plain flat light grey background (#D9D9D9) with nothing else in the frame, same painted look, lighting and texture as the poster.'",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_cut_danny.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-cutouts",
+      "created": "2026-11-15T14:16:47.633Z"
+    },
+    {
+      "id": "keyart_cut_khanna",
+      "kind": "keyart",
+      "intent": "Reel cut-out piece from the dark KALESH poster: Khanna alone, upper body, half his face in red shadow",
+      "prompt": "In the SAME ChatGPT chat as the dark KALESH poster: 'Using this exact poster's style and characters, make: Khanna alone, upper body, half his face in red shadow. Alone, centred, on a plain flat light grey background (#D9D9D9) with nothing else in the frame, same painted look, lighting and texture as the poster.'",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_cut_khanna.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-cutouts",
+      "created": "2026-11-15T14:16:47.674Z"
+    },
+    {
+      "id": "keyart_cut_sethi",
+      "kind": "keyart",
+      "intent": "Reel cut-out piece from the dark KALESH poster: Sethi alone as the faded hoarding, smiling",
+      "prompt": "In the SAME ChatGPT chat as the dark KALESH poster: 'Using this exact poster's style and characters, make: Sethi alone as the faded hoarding, smiling. Alone, centred, on a plain flat light grey background (#D9D9D9) with nothing else in the frame, same painted look, lighting and texture as the poster.'",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_cut_sethi.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-cutouts",
+      "created": "2026-11-15T14:16:47.714Z"
+    },
+    {
+      "id": "keyart_cut_skyline",
+      "kind": "keyart",
+      "intent": "Reel cut-out piece from the dark KALESH poster: The Delhi skyline strip alone (India Gate, Jama Masjid domes, the auto with headlights), wide, dark red style",
+      "prompt": "In the SAME ChatGPT chat as the dark KALESH poster: 'Using this exact poster's style and characters, make: The Delhi skyline strip alone (India Gate, Jama Masjid domes, the auto with headlights), wide, dark red style. Alone, centred, on a plain flat light grey background (#D9D9D9) with nothing else in the frame, same painted look, lighting and texture as the poster.'",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_cut_skyline.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-cutouts",
+      "created": "2026-11-15T14:16:47.752Z"
+    },
+    {
+      "id": "keyart_cut_props",
+      "kind": "keyart",
+      "intent": "Reel cut-out piece from the dark KALESH poster: Loose props alone: the cash bag, flying rupee notes, two torn diary pages",
+      "prompt": "In the SAME ChatGPT chat as the dark KALESH poster: 'Using this exact poster's style and characters, make: Loose props alone: the cash bag, flying rupee notes, two torn diary pages. Alone, centred, on a plain flat light grey background (#D9D9D9) with nothing else in the frame, same painted look, lighting and texture as the poster.'",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_cut_props.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-cutouts",
+      "created": "2026-11-15T14:16:47.792Z"
+    },
+    {
+      "id": "keyart_cut_bg",
+      "kind": "keyart",
+      "intent": "Reel cut-out piece from the dark KALESH poster: The cracked red background texture alone, no people and no text, 9:16",
+      "prompt": "In the SAME ChatGPT chat as the dark KALESH poster: 'Using this exact poster's style and characters, make: The cracked red background texture alone, no people and no text, 9:16. Alone, centred, on a plain flat light grey background (#D9D9D9) with nothing else in the frame, same painted look, lighting and texture as the poster.'",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_cut_bg.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-cutouts",
+      "created": "2026-11-15T14:16:47.831Z"
+    },
+    {
+      "id": "keyart_kalesh_banner_wide",
+      "kind": "keyart",
+      "intent": "Wide 2:1 KALESH banner for GitHub and Twitter, from the dark poster",
+      "prompt": "Make a wide horizontal version of this exact poster for a GitHub banner, 2:1 (1280 x 640), same characters, same painting style, same red, black and cream colours and the same distressed texture. Recompose it for a wide frame: the KALESH title and the small DELHI line on the right third, large and readable; Bittu with the cash bag, Meera, Danny and Khanna across the left two thirds as an overlapping group; Sethi as a faded hoarding behind them; the red Delhi skyline (India Gate, Jama Masjid, auto headlights) running along the bottom behind everyone. Keep important faces and the title away from the outer 10 percent of the edges. No other text.",
+      "generate": "landscape 1536x1024",
+      "target": {
+        "w": 1536,
+        "h": 1024,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": false,
+        "out": "keyart/keyart_kalesh_banner_wide.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-reels-cutouts",
+      "created": "2026-11-15T14:16:47.873Z"
     }
   ]
 }
