@@ -1147,3 +1147,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 21:51 [P2-183] edited: desc, accept
 - 2026-11-15 22:00 [P2-184] added: Map audit follow-up: turn M1 to M14 into the plan after the owner's picks
 - 2026-11-15 22:00 [P2-123] done: Fable map audit written (harness/design/audits/2026-11-15_MAP_AUDIT.md, published as a private page): too big by about 3x, plan by block purpose, first slice the M01 route, 14 findings and 12 owner decisions; follow-up planning task added.
+- 2026-11-15 22:13 mentor message mmwi28rkc handled: Agreed: stages, all on Fable, grey drivable test yes, the map audit cuts approved; no new builders until the map is signed. One clarifying question asked before starting.
+- 2026-11-15 22:13 mentor message mmwi24b6c handled: Agreed: design the whole map first, build later.
+- 2026-11-15 22:14 mentor message mmwi2etth handled: Agreed: GTA-style detail, more detail can be added to other streets later. Map design started on Fable (P2-185).
