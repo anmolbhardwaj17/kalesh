@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T16:44:54.980Z",
+  "updated": "2026-11-15T16:50:10.425Z",
   "phases": [
     {
       "id": "P0",
@@ -7444,7 +7444,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-15: game frames are judged for craft only; content always from dated Delhi photos (OWNER_EYE.md, BENCHMARK.md rule). Each target pair is game frame for the bar plus Delhi photo for the content."
+      ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "sonnet",
       "order": 250

@@ -2,6 +2,7 @@
 
 Take each shot in BOTH Watch Dogs 2 and GTA V, as close to the same kind of place, distance and light as the game allows.
 HUD off, highest settings you can run, full screen size. Name files like `05_footpath_close_gta.png` and `05_footpath_close_wd2.png` and drop them in this folder (harness/design/reference/games/). They stay on this machine (not committed).
+These frames set the quality bar only (detail, materials, wear, light, polish). What goes in our streets always comes from real Delhi photos, never copied from LA or San Francisco.
 Where a game has no good match, skip it; one good frame beats two weak ones.
 
 | # | What to shoot | Distance | Light | Ideas where |

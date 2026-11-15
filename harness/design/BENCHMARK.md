@@ -27,3 +27,6 @@ The reality match lines (shape, size, material, wear, detail, mounting, light, g
 
 ## The safeguard (decision 2026-11-15)
 The old rule files stay in force until a replay on the builds before the owner's fixes flags every complaint of `benchmark_complaints.json` without being told: a complaint is caught when a named auto check fires on one of its views, or the critic scores one of its lines under 8 and writes a finding that names the problem (the complaint's `match` words). A low score alone does not count. Only then OWNER_EYE, WORLD_LOGIC and REALITY_MATCH fold into the scorecard. The last replay is on the Board page.
+
+## Rule
+Game frames set the quality bar, real Delhi sets the content (owner 2026-11-15: "I do not want you to just copy what they did; Indian streets differ from LA or the Bay Area"). Watch Dogs 2 and GTA V frames are judged only for craft: detail density, material quality, wear and grime, lighting, depth, polish and how full the street feels. What is in the street (shop types, signs and scripts, wires, kerbs, medians, vehicles, people, colours, clutter, plants, building types) always comes from dated real Delhi photos. A critic never asks for an American object, layout or palette because a reference frame has it; a pair is scored "as finished as the game frame, as Delhi as the photo".
