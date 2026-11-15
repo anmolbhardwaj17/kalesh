@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T13:41:09.798Z",
+  "updated": "2026-11-15T13:51:10.141Z",
   "phases": [
     {
       "id": "P0",
@@ -5292,7 +5292,7 @@
       "notes": [],
       "created": "2026-11-14T13:38:38.609Z",
       "model": "opus",
-      "order": 10
+      "order": 20
     },
     {
       "id": "P2-070",
@@ -5607,7 +5607,7 @@
       "notes": [],
       "created": "2026-11-14T20:54:41.573Z",
       "model": "fable",
-      "order": 20
+      "order": 30
     },
     {
       "id": "P2-084",
@@ -5626,7 +5626,7 @@
       "notes": [],
       "created": "2026-11-14T20:54:43.136Z",
       "model": "opus",
-      "order": 30
+      "order": 40
     },
     {
       "id": "P2-085",
@@ -6702,6 +6702,24 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T12:43:08.183Z"
+    },
+    {
+      "id": "P2-119",
+      "phase": "P2",
+      "title": "Reel renderer v2: owner's text styles, title card, old-build before shots, grade",
+      "desc": "From the first test reel (director 5/10). reel.mjs today draws Helvetica bold with a drop shadow and cannot meet the owner's locked styles (harness/design/CINEMATOGRAPHY.md 'Text style', 'Location titles', 'Placement', 'Sizes', 'Titles appear directly'). Add: a font path per text style (Geist, Geist Mono, Magnuvo; fonts committed under harness/assets/fonts if their licences allow, Geist is OFL; Magnuvo is a personal-use demo kept outside git); location titles top right, right aligned at x 990, y 270, sizes 30, 20, 18 px, plain near-white, no shadow, a gentle top-third vignette, appearing whole (cut or 4 to 6 frame fade), hold 2 to 3 s; subtitles Geist Medium 34 in a translucent black box at y 1385; the title card KALESH small, light and wide spaced over a dimmed shot (title_1_prestige sample); storyboard location_title fields honoured; rendering a shot in an old build (harness/reports/play/<sha>/game) for before shots so before and after use the identical camera path; an optional contrast and colour grade per reel (deeper blacks, backlight glow) with a LUT; optional 2x supersampling for short shots. Also: the game crashed once in a streaming thread in plot_dress_kit.gd _lamp_lantern (prims.gd:27) during a render (fix or file); scout shots time out when another Godot run holds the GPU.",
+      "accept": [
+        "A before shot renders in an old build with the same camera path as the after shot; typecheck, npm test and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T13:51:10.073Z",
+      "order": 10
     }
   ]
 }

@@ -944,3 +944,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 18:13 [P2-118] added: Mouse look while driving (free look with auto recentre)
 - 2026-11-15 18:28 [P2-107] start (attempt 1): Reel pipeline: cinematic camera rig and reel renderer
 - 2026-11-15 18:28 [P2-107] done: Cinematic camera rig (spline paths, dolly zoom, rack focus, shake, speed ramps, time-lapse keys), reel.mjs renderer (Movie Maker 60 fps 9:16 and 16:9, stills with pan and zoom, ffmpeg cuts incl. J and L cuts, punch-in and pull-out, whip, invisible, impact, montage, text, KALESH title, sound bed and effects), drawing animator. Sample 10.25 s reel renders smoothly (615 frames, even pacing); a 25 s reel takes about 5 minutes. Self-check: typecheck, vitest 1229, Godot 207, quick 14/14.
+- 2026-11-15 19:21 [P2-119] added: Reel renderer v2: owner's text styles, title card, old-build before shots, grade
+- 2026-11-15 19:21 order set: P2-119, P2-069, P2-083, P2-084
