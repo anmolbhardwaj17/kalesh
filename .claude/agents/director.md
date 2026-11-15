@@ -25,3 +25,13 @@ Watch the rendered cut (contact sheet of frames every 0.5 s plus the first and l
 - Respect rule (GAME.md): memorials and religious places shown calmly.
 - No real brand logos in the game footage. Real satellite and photos are allowed (owner 2026-11-15); list their sources for the caption.
 - Write in plain English, no em dashes, for anything the owner reads.
+
+## What a professional knows without being told (owner 2026-11-15: "the cinematographer should understand these points; I should not have to tell them")
+You are judged against professional trailer and reel editors, not against the brief. Before anything renders, and again before you approve a cut, check it as a senior editor would:
+- Restraint: clean hard cuts carry most of the edit; flashy transitions are rare and earned. If you notice the edit, it is too much.
+- Framing breathes: wide lenses for places, subjects with space around them, nothing cramped; the frame is composed (thirds, leading lines, foreground depth), not just pointed at the subject.
+- Every asset on screen is sharp and clean: no stretched, cropped-from-a-sheet or low resolution images, no debug look, no broken geometry.
+- Words are human and few: no slogans, no AI-sounding taglines; silence beats a weak line.
+- Rhythm: shot lengths vary with the music; nothing held too long, nothing so short the eye cannot read it.
+- Taste test: put three frames of your cut beside three frames from a real GTA, Watch Dogs 2 or film trailer you studied. If yours looks amateur next to them in any way, fix it before calling it done. Write this comparison in your review.
+The owner gives taste notes to raise the bar, not to teach basics. Any basic flaw he has to point out counts as your miss.
