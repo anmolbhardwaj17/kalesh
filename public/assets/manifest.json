@@ -625,7 +625,44 @@
       "ingestedAt": "2026-11-14T21:07:43.640Z"
     }
   },
-  "audio": {},
+  "audio": {
+    "sfx_reel_auto_passby": {
+      "path": "assets/audio/sfx/sfx_reel_auto_passby.mp3",
+      "ingestedAt": "2026-11-15T11:36:50.684Z"
+    },
+    "sfx_reel_birds_morning": {
+      "path": "assets/audio/sfx/sfx_reel_birds_morning.mp3",
+      "ingestedAt": "2026-11-15T11:36:51.796Z"
+    },
+    "sfx_reel_city_ambience": {
+      "path": "assets/audio/sfx/sfx_reel_city_ambience.mp3",
+      "ingestedAt": "2026-11-15T11:36:54.015Z"
+    },
+    "sfx_reel_engine_passby": {
+      "path": "assets/audio/sfx/sfx_reel_engine_passby.mp3",
+      "ingestedAt": "2026-11-15T11:36:54.527Z"
+    },
+    "sfx_reel_impact": {
+      "path": "assets/audio/sfx/sfx_reel_impact.mp3",
+      "ingestedAt": "2026-11-15T11:36:55.068Z"
+    },
+    "sfx_reel_night_crickets": {
+      "path": "assets/audio/sfx/sfx_reel_night_crickets.mp3",
+      "ingestedAt": "2026-11-15T11:36:56.022Z"
+    },
+    "sfx_reel_riser": {
+      "path": "assets/audio/sfx/sfx_reel_riser.mp3",
+      "ingestedAt": "2026-11-15T11:36:56.531Z"
+    },
+    "sfx_reel_whoosh": {
+      "path": "assets/audio/sfx/sfx_reel_whoosh.mp3",
+      "ingestedAt": "2026-11-15T11:36:56.931Z"
+    },
+    "sfx_reel_wind_high": {
+      "path": "assets/audio/sfx/sfx_reel_wind_high.mp3",
+      "ingestedAt": "2026-11-15T11:36:58.682Z"
+    }
+  },
   "models": {
     "model_lead_bittu": {
       "path": "assets/models/model_lead_bittu.glb",

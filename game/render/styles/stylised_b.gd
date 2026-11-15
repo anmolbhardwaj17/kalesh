@@ -7,7 +7,8 @@
 ## vehicles, footpaths, the bazaar lane). Gameplay, camera and UI are untouched, and the default look never loads
 ## this file. Every sign, stencil and poster is invented (no real brands, parties or offices).
 ## --style-off=<a,b> switches features off to measure their cost: volfog, shimmer, dressing, lights, textures, decals,
-## ssao, ssil, glow, sunshadow (and shadow options nopcss, noblend, split2, near80, dshadow; ssq; p34 = P0-034 setup),
+## ssao, ssil, glow, sunshadow (and shadow options nopcss, noblend, split2, near80, dshadow, shadowmed, shadowhigh, blurwide; ssq;
+## p34 = P0-034 setup),
 ## roads (the city road surfaces of P2-035 back to the flat stand-ins) and roadimages (the road surfaces without the
 ## owner's images: the procedural A/B).
 ## P0-037 lean path (_lean(), the performance target; realistic.gd turns it off): see environment() and setup_sun().
@@ -19,9 +20,12 @@ const GLOW_WINDOW_SHADER := preload("res://render/shaders/glow_window.gdshader")
 const HAZE_SHADER := preload("res://render/shaders/haze_b.gdshader")
 const SKY_SHADER := preload("res://render/shaders/sky_b.gdshader")
 const STREET_LAMPS := preload("res://render/street_lamps.gd")
-## The night asphalt (the dark flat twins): roughness and F0 (metallic_specular) at full night.
-const NIGHT_ROUGHNESS := 0.38
-const NIGHT_SPECULAR := 0.62
+## The night asphalt (the dark flat twins and road_b.gdshader): roughness and F0 (metallic_specular) at full night.
+## P2-105 (owner: "why road is too shiny like this at night?"): dry Delhi asphalt stays matte at night. The P2-075 sheen
+## (0.38 and 0.62) read as a wet mirror under every lamp; now the road keeps about its day roughness (the night value
+## only caps it), so lamp pools are soft and diffuse and only polished wheel tracks and paint catch a highlight.
+const NIGHT_ROUGHNESS := 0.85
+const NIGHT_SPECULAR := 0.4
 ## Light flat stand-ins at full night: albedo gain, and how far toward a cool grey (night_flat).
 const NIGHT_FLAT_GAIN := 0.76
 const NIGHT_FLAT_COOL := 0.5
@@ -310,8 +314,19 @@ func setup_sun(sun: DirectionalLight3D) -> void:
 		# 1.8 ms and blending the shadow splits about 1 ms more. A plain filtered shadow with a wider blur keeps the
 		# soft stylised edge; the shadow map itself (triangles, distance, splits) was not the cost.
 		sun.light_angular_distance = 0.0
-		sun.shadow_blur = 1.6
+		sun.shadow_blur = 1.6 if off.has("blurwide") else 1.0
 		sun.directional_shadow_blend_splits = false
+		# P2-105 (owner: "what is this dotted effect on edges"): the soft filter spreads a few rotated taps over the blur
+		# radius, so a wide penumbra (blur 1.6) drew a band of halftone dots (no TAA to resolve it). Measured: Medium and
+		# High alone left the dots about as they were and Medium read 1.3 to 3.7 ms more in the busiest building views;
+		# the narrower blur (1.0) shrinks the band at no cost. The filter stays Godot's default Low; --style-off=shadowmed
+		# and shadowhigh try Medium and High, blurwide the old blur.
+		var q := RenderingServer.SHADOW_QUALITY_SOFT_LOW
+		if off.has("shadowmed"):
+			q = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+		elif off.has("shadowhigh"):
+			q = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+		RenderingServer.directional_soft_shadow_filter_set_quality(q)
 		# the moon (P2-075 round 2): a lit city drowns moon shadows; at full strength they drew a hard diagonal edge
 		# across a wide pale pavement (Chandni Chowk). The shadow fades with the night (day: 1, unchanged).
 		sun.shadow_opacity = lerpf(1.0, 0.25, clampf(float(light.night), 0.0, 1.0))

@@ -759,6 +759,15 @@ By: builder, P2-037.
 - The 2.0 ms line is not met by about 0.1 / 0.2 ms; proposed line 2.25 ms, or a follow-up (roughness baked into UV2 so the prepass reads one attribute, a lean far module variant). perf_budgets.json is unchanged.
 By: builder, P2-103.
 
+## 2026-11-15: Golden hour is warm light, not an orange frame; night road matte (P2-105)
+- Owner: "is this sky too orange?" and "why road is too shiny like this at night?". Golden warmth only from sun colour, sky halo and fog sun scatter; values guarded by test_golden_is_warm_light_not_an_orange_frame. The night road keeps dry asphalt roughness, reversing the P2-075 sheen. Sun shadow blur 1.6 to 1.0 to remove the dotted penumbra.
+## 2026-11-15: Kit roughness in UV2, module LODs nearer, grime only on walls (P2-104)
+- A module part's roughness and wear share are baked into the fraction of UV2 on the CPU (module_mesh.gd part_rough); the kit vertex shader reads one attribute (the depth prepass runs vertex() too). Module LOD switches at 66 and 125 m (were 80 and 150). The wall grime chain is skipped for parts with code 8 and up (iron, atlas, boards, rooms, interiors, close surfaces), its flakes fade out from 40 to 65 m, and its rising damp is skipped above 2.3 m world height (it never showed in the city).
+- Why: city_buildings_busiest was 2.07 / 2.23 ms against the signed 2 ms; measured about 1.9 to 1.95 / 1.9 to 1.95 ms after (one run hit 2.1 at busiest_40m from one 4.7 ms pair while the GPU was shared). perf_budgets.json unchanged.
+- Median and planter tops get the road look's soil and grass surface until P2-079 builds Delhi medians.
+By: builder, P2-104.
+
+
 ## 2026-11-15: Finish one thing to the bar before starting the next (owner: "why are you doing this half stuff ... why not proper?")
 - Until now a look task that was clearly better than main but under the 8 bar was merged as partial and its follow-up queued behind other work, so trees, doors, vehicles and India Gate all sat at about 7 at once. From now on the follow-up of a partial is the next task in that lane, run until the bar is met (or blocked on something only the owner can give, which is then asked for at once), before a new area or system starts. Partial merges stay (nothing is lost and the play copy moves forward), but a partial is never left behind.
 - Far landmarks rendered as dark spots instead of fading into haze: P2-106.
@@ -766,3 +775,16 @@ By: builder, P2-103.
 ## 2026-11-15: Marketing reels set up as a standing pipeline (owner: "lets have this setup ... achievable all the time and instructions are not passed everyday")
 - Standing instructions live in files, not in daily briefs: harness/design/REELS.md (agreed rules), harness/design/CINEMATOGRAPHY.md (craft guide and storyboard format), .claude/agents/director.md (the director agent, Opus, plans and reviews each reel). Build of the camera rig and reel renderer: P2-107.
 - After the test reel is approved by the owner, the orchestrator loop gets a daily step: at about 18:00 spawn the director (PLAN), render with reel.mjs, director REVIEW, at most one re-render, ready by 18:30 for a 19:00 to 20:00 post. The render takes the heavy lock and counts toward the machine load limit.
+
+## 2026-11-15: Night shop interiors: use the owner's uploaded night images for now
+- Owner: "as of now let's use this. But keep a note of it. Later on ask me for sure." The uploaded night interior images are used as they are; where one does not line up with its day image, the dusk crossfade may ghost.
+- Open idea to ask the owner again (task P2-109): drop separate night images and let the game make night from each day image (darken, tube light glow, a little warm bulb), one image per room, perfect alignment at dusk; keep hand-made night images only where they line up.
+
+## 2026-11-15: Good cars: parked for later, no paid assets (owner: "this is for later, because i cant buy")
+- Paid routes (commissioned artist, bought game-ready pack) are off for now. Free path when vehicles come back: a vehicle spec sheet (triangle budgets, named parts with pivots, materials, LODs); only free models that are already game-ready (separate wheels and steering wheel, PBR, 30k to 100k triangles) go in at their own quality; proper car materials in the vehicle shader (clear-coat paint, glass, chrome, lit lamps); no more crushing million-triangle scans; AI 3D only for far traffic and filler.
+
+## 2026-11-15: Stop jumping the queue; build the quality system first (owner: "whatever task I tell you, that does not mean you will slack on the other tasks ... each prop should go through a validator ... what happened to that logic?")
+- Why things slipped: every new owner message went to the front of the queue, so the planned quality system never ran: the object catalog and validator (P2-069), the material library (P2-083), the benchmark board (P2-084) and the look critics (P2-051, P2-059 to P2-061) are all still todo, and the CP area pass (P2-020) sat at priority 3. Verifiers only judged the named shots of each task, so objects no task owned (bins, booths, kiosks) were never judged.
+- From now on: the queue order is fixed. New owner requests are added in their place in the plan (priority by impact), not pushed to the front, unless something is broken or blocks play. Nothing planned is dropped for a newer ask.
+- The quality system goes first, in this order: P2-069 object catalog and validator, P2-083 material library (Fable), P2-084 benchmark board. The validator lists every object kind in the game with a dated real photo, auto game shots at 2, 15 and 60 m, and a critic score; anything under 8 becomes a redo task automatically, and the board shows on the dashboard. Its first run sweeps every existing object (bins, booths, kiosks, barricades, lamps, signs, cars, trees, shop fronts) and produces the redo list. Look critics then run after every 3 to 4 look tasks, and every verifier reads the catalog scores of all objects in its shots.
+- Then, in order: the flag (P2-112), the CP pass with Central Park (P2-020 with P2-111), street furniture (P2-110), vegetation round 2 (P2-102), vehicles (P2-101), and the rest of the plan.

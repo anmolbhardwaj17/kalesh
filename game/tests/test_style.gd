@@ -446,6 +446,24 @@ func test_shade_is_warm_grey_and_the_sky_has_clouds_and_a_sun() -> void:
 	t.ok(env.ambient_light_color == DayCycle.key("afternoon").ambient_color, "the fill colour from the preset")
 
 
+## P2-105 (owner 2026-11-15, "is this sky too orange?"): golden hour warms the lit faces and the sky near the sun only.
+## The fog, the sky away from the sun and the grade stay near neutral, so stone keeps its colour and the far end of
+## Kartavya Path is not lost in orange haze.
+func test_golden_is_warm_light_not_an_orange_frame() -> void:
+	var p: Resource = DayCycle.key("golden")
+	t.ok(p.sky_top.b > p.sky_top.r + 0.15, "golden: the sky top is pale blue (%s)" % p.sky_top)
+	t.ok(_spread(p.sky_horizon) <= 0.2, "golden: the horizon is hazy cream, not orange (%s)" % p.sky_horizon)
+	t.ok(_spread(p.fog_color) <= 0.1, "golden: the haze colour is near neutral (%s)" % p.fog_color)
+	t.ok(p.sun_color.g >= 0.75 and p.sun_color.b >= 0.5, "golden: a warm sun, not an orange one (%s)" % p.sun_color)
+	t.ok(p.grade_saturation <= 1.1, "golden: no saturation push in the grade (%.2f)" % p.grade_saturation)
+	t.ok(absf(p.shadow_tint.x - p.shadow_tint.z) <= 0.005, "golden: neutral shade in the grade (%s)" % p.shadow_tint)
+	t.ok(p.fog_density <= 0.0028, "golden: thin enough haze for the far axis (%.4f)" % p.fog_density)
+
+
+static func _spread(c: Color) -> float:
+	return maxf(c.r, maxf(c.g, c.b)) - minf(c.r, minf(c.g, c.b))
+
+
 ## Lamp feet along a lane: one every spacing metres on each side, set out by half the width plus 1.3 m, facing the lane.
 func test_street_lamp_kerb_points() -> void:
 	# a lane running north (-Z) along x = 0, 100 m long, 3.5 m wide
