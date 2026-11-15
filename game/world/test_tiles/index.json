@@ -5,24 +5,24 @@
  "block": "centre",
  "size": 250,
  "margin": 250,
- "bakeHash": "109184f08f6b62",
+ "bakeHash": "11cb61685cd50f",
  "offset": [
   621.6,
   467.2
  ],
  "bytes": {
-  "total": 12356537,
-  "average": 1372949,
+  "total": 12407693,
+  "average": 1378633,
   "largest": {
    "id": "-3_-6",
-   "bytes": 2145276
+   "bytes": 2146992
   }
  },
  "blocks": [
   {
    "id": "centre",
    "tiles": 9,
-   "bytes": 12356537
+   "bytes": 12407693
   }
  ],
  "tiles": [
@@ -31,8 +31,8 @@
    "x": -4,
    "z": -8,
    "file": "-4_-8.ktl",
-   "bytes": 1002068,
-   "hash": "60244c9714df1c8b",
+   "bytes": 1002604,
+   "hash": "9a979f19abaf0366",
    "origin": [
     -1000,
     216,
@@ -52,9 +52,9 @@
     "building",
     "landmark"
    ],
-   "vertices": 15510,
-   "triangles": 7651,
-   "colliderTriangles": 7617,
+   "vertices": 15521,
+   "triangles": 7653,
+   "colliderTriangles": 7619,
    "chunks": 23,
    "largestChunk": 484,
    "buildings": 2,
@@ -69,8 +69,8 @@
    "x": -3,
    "z": -8,
    "file": "-3_-8.ktl",
-   "bytes": 1062440,
-   "hash": "ba89fa88edf2d5af",
+   "bytes": 1097644,
+   "hash": "4c675e1815d53261",
    "origin": [
     -750,
     215,
@@ -95,13 +95,13 @@
     "landmark",
     "bollard"
    ],
-   "vertices": 16782,
-   "triangles": 8105,
-   "colliderTriangles": 7997,
-   "chunks": 22,
-   "largestChunk": 500,
+   "vertices": 17404,
+   "triangles": 8251,
+   "colliderTriangles": 8071,
+   "chunks": 23,
+   "largestChunk": 499,
    "buildings": 3,
-   "lanes": 84,
+   "lanes": 102,
    "pins": 3,
    "overhangM": 14.32,
    "placements": 221,
@@ -112,8 +112,8 @@
    "x": -4,
    "z": -7,
    "file": "-4_-7.ktl",
-   "bytes": 1293396,
-   "hash": "1b5aacda15f4e2d8",
+   "bytes": 1295088,
+   "hash": "a8d9407d52840f8f",
    "origin": [
     -1000,
     215,
@@ -134,13 +134,13 @@
     "landmark",
     "bollard"
    ],
-   "vertices": 15797,
-   "triangles": 8273,
-   "colliderTriangles": 8273,
+   "vertices": 15822,
+   "triangles": 8287,
+   "colliderTriangles": 8287,
    "chunks": 27,
    "largestChunk": 488,
    "buildings": 63,
-   "lanes": 84,
+   "lanes": 85,
    "pins": 1,
    "overhangM": 25.99,
    "placements": 5184,
@@ -151,8 +151,8 @@
    "x": -3,
    "z": -7,
    "file": "-3_-7.ktl",
-   "bytes": 1491089,
-   "hash": "1d8075f408ec705a",
+   "bytes": 1503097,
+   "hash": "4710ed78a2b19939",
    "origin": [
     -750,
     215,
@@ -175,25 +175,25 @@
     "building",
     "landmark"
    ],
-   "vertices": 21509,
-   "triangles": 10536,
-   "colliderTriangles": 10298,
-   "chunks": 28,
-   "largestChunk": 494,
+   "vertices": 21612,
+   "triangles": 10636,
+   "colliderTriangles": 10376,
+   "chunks": 30,
+   "largestChunk": 499,
    "buildings": 18,
-   "lanes": 196,
+   "lanes": 211,
    "pins": 3,
    "overhangM": 20.18,
-   "placements": 2008,
-   "placementBytes": 104416
+   "placements": 1998,
+   "placementBytes": 103896
   },
   {
    "id": "-3_-6",
    "x": -3,
    "z": -6,
    "file": "-3_-6.ktl",
-   "bytes": 2145276,
-   "hash": "36394e66640921f2",
+   "bytes": 2146992,
+   "hash": "fed56570421479fd",
    "origin": [
     -750,
     215,
@@ -217,17 +217,17 @@
     "landmark",
     "bollard"
    ],
-   "vertices": 27294,
-   "triangles": 13055,
-   "colliderTriangles": 12986,
-   "chunks": 35,
-   "largestChunk": 453,
+   "vertices": 27304,
+   "triangles": 13074,
+   "colliderTriangles": 13006,
+   "chunks": 36,
+   "largestChunk": 458,
    "buildings": 33,
-   "lanes": 252,
+   "lanes": 256,
    "pins": 1,
    "overhangM": 49.85,
-   "placements": 7437,
-   "placementBytes": 386724
+   "placements": 7423,
+   "placementBytes": 385996
   },
   {
    "id": "8_-6",
@@ -235,7 +235,7 @@
    "z": -6,
    "file": "8_-6.ktl",
    "bytes": 863524,
-   "hash": "b12891e97a5955ea",
+   "hash": "209e4b80bf98fcbb",
    "origin": [
     2000,
     206,
@@ -272,7 +272,7 @@
    "z": -6,
    "file": "9_-6.ktl",
    "bytes": 1474176,
-   "hash": "f1dfd32d918a93d9",
+   "hash": "fce4fa72e40c135c",
    "origin": [
     2250,
     203,
@@ -321,7 +321,7 @@
    "z": -5,
    "file": "8_-5.ktl",
    "bytes": 1389748,
-   "hash": "c0a5904b0b1923fa",
+   "hash": "4d103caf1448b53b",
    "origin": [
     2000,
     206,
@@ -365,7 +365,7 @@
    "z": -5,
    "file": "9_-5.ktl",
    "bytes": 1634820,
-   "hash": "8ec8f12d9c3c9f9c",
+   "hash": "8b6c132893fc2bc2",
    "origin": [
     2250,
     206,

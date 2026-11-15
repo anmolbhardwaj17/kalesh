@@ -6,6 +6,7 @@ import type { P2 } from '../geom.ts';
 import type { Tags } from '../osm.ts';
 import type { HeroSpec } from '../roads/hero.ts';
 import type { LaneConflict } from '../roads/surfaces.ts';
+import type { WidthSurvey } from '../repair/widths.ts';
 
 export type PatchAction = 'connect' | 'terminate' | 'remove' | 'set_tag' | 'move_node' | 'set_lanes' | 'set_height' | 'replace_geometry' | 'disable_repair'
   // features OSM lacks, drawn from a photo or satellite reference (P1-045, MAP_REPAIR.md "OSM is the starting point")
@@ -140,6 +141,8 @@ export interface RuleEnv {
   laneConflicts?: readonly LaneConflict[];
   /** Map edge node id to the authored connector that takes the road over. */
   connectors?: ReadonlyMap<string, string>;
+  /** Measured kerb to kerb widths of named roads (harness/data/road_widths.json, P2-046), applied before any rule. */
+  roadWidths?: readonly WidthSurvey[];
 }
 
 export type RuleArea = 'roads' | 'bridges' | 'junctions' | 'lanes' | 'footpaths' | 'buildings' | 'rail' | 'fob' | 'stitch' | 'hero' | 'terrain';

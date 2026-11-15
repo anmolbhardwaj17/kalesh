@@ -1516,6 +1516,20 @@
       "modes": ["car", "auto", "two_wheeler", "cycle", "foot", "emergency"],
       "barrier": "none",
       "match": { "ways": ["way/1252115368"], "within": { "lat": 28.6325243, "lon": 77.2155073, "radiusM": 39 } }
+    },
+    {
+      "id": "judge_p2046_nai_sarak_open",
+      "by": "judge",
+      "kind": "context",
+      "why": "Nai Sarak end to end: one straight street 8 to 10 m shop front to shop front with vehicles on it (P2-046 width survey); before it the 1.8 m stretches stayed closed by the width step and site 18 closed its middle, so the street read half open",
+      "refs": [
+        "harness/reports/access/widths_nai_sarak_P2-046.png (Nai Sarak over Esri World Imagery, before and after, judged 2026-11-15)",
+        "harness/reports/map/widths/before_06.png (points nai_sarak_1 to 3, zoom 19, read 2026-11-15)",
+        "harness/data/road_widths.json (nai_sarak)"
+      ],
+      "modes": ["car", "auto", "two_wheeler", "cycle", "foot", "emergency"],
+      "barrier": "none",
+      "match": { "ways": ["way/44141299"], "within": { "lat": 28.6539, "lon": 77.2286, "radiusM": 450 } }
     }
   ],
   "zones": [

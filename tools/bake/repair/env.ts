@@ -11,6 +11,8 @@ import { tileOf } from '../layout/grid.ts';
 import type { OsmElement, Tags } from '../osm.ts';
 import type { HeroSpec } from '../roads/hero.ts';
 import type { HeroListEntry, RuleEnv } from '../rules/types.ts';
+import { surveyToBlock } from './widths.ts';
+import type { WidthEntry } from './widths.ts';
 
 export interface EnvInput {
   proj: Projector;
@@ -27,6 +29,8 @@ export interface EnvInput {
   elements: readonly OsmElement[];
   graph: BlockGraph;
   mapEdge: 'stage' | 'map';
+  /** Measured road widths (harness/data/road_widths.json, P2-046); absent: none. */
+  roadWidths?: readonly WidthEntry[];
 }
 
 /** OSM tags of the graph's nodes that carry any, by graph node id ("n<osm id>"). */
@@ -73,5 +77,6 @@ export function buildRuleEnv(i: EnvInput): RuleEnv {
     nodeTags: graphNodeTags(i.elements, i.graph),
     walkways: walkways(i.elements, (lat, lon) => i.proj.toWorld(lat, lon)),
     mapEdge: i.mapEdge,
+    roadWidths: surveyToBlock(i.roadWidths ?? [], (lat, lon) => i.proj.toWorld(lat, lon)),
   };
 }

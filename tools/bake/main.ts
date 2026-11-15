@@ -334,7 +334,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
         proj, offset,
         focus: layout.input.outlines.filter((o) => focusIds.has(o.id)).map((o) => ({ id: o.id, ring: outlineRing(o.coords, plan.origin) })),
         ground: ground ? (x, z) => ground.at(x, z) : null, heightSource, heroSpecs: extra.heroSpecs, heroList: extra.heroList,
-        places: extra.places.filter((p) => p.block === plan.def.block), elements: graphInput.elements, graph, mapEdge: 'stage',
+        places: extra.places.filter((p) => p.block === plan.def.block), elements: graphInput.elements, graph, mapEdge: 'stage', roadWidths: extra.roadWidths,
       });
       // every rule once on the raw graph, timed; then the repair itself, and a second run on its result
       const timed = timeRules(new RuleContext(graph, env), () => clock.now());

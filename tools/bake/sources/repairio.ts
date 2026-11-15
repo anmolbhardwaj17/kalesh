@@ -12,14 +12,18 @@ import { issueRecords, policyLines, repairLog } from '../repair/engine.ts';
 import type { HeroSpec } from '../roads/hero.ts';
 import { CATALOGUE } from '../rules/catalogue.ts';
 import type { HeroListEntry } from '../rules/types.ts';
+import { surveyProblems } from '../repair/widths.ts';
+import type { WidthEntry } from '../repair/widths.ts';
 
 export interface RepairInput {
   heroSpecs: HeroSpec[];
   heroList: HeroListEntry[];
   places: (PlaceIn & { pilot?: boolean })[];
+  /** Measured road widths (harness/data/road_widths.json, P2-046). */
+  roadWidths: WidthEntry[];
 }
 
-/** Hero specs (harness/data/hero_roads/*.json), the hero list (harness/data/hero_list.json) and the named places. */
+/** Hero specs (harness/data/hero_roads/*.json), the hero list (harness/data/hero_list.json), the named places and the measured road widths. */
 export function readRepairInput(root: string): RepairInput {
   const data = path.join(root, 'harness', 'data');
   const dir = path.join(data, 'hero_roads');
@@ -34,7 +38,11 @@ export function readRepairInput(root: string): RepairInput {
   const heroList = fs.existsSync(listFile) ? (JSON.parse(fs.readFileSync(listFile, 'utf8')) as { roads: HeroListEntry[] }).roads : [];
   const placesFile = path.join(data, 'districts', 'places.json');
   const places = fs.existsSync(placesFile) ? (JSON.parse(fs.readFileSync(placesFile, 'utf8')) as { places: RepairInput['places'] }).places : [];
-  return { heroSpecs, heroList, places };
+  const widthsFile = path.join(data, 'road_widths.json');
+  const roadWidths = fs.existsSync(widthsFile) ? (JSON.parse(fs.readFileSync(widthsFile, 'utf8')) as { roads: WidthEntry[] }).roads : [];
+  const bad = surveyProblems(roadWidths);
+  if (bad.length) throw new Error(`harness/data/road_widths.json: ${bad.join('; ')}`);
+  return { heroSpecs, heroList, places, roadWidths };
 }
 
 /** Where the stage sits in the world and what the inspector marks: the block's world offset, the outline ring and the places. */
