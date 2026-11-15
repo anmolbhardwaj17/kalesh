@@ -118,6 +118,7 @@ func light_environment(env: Environment, sync := true) -> void:
 	super(env, sync)
 	# lit sign boards of the area kits and their pavement pools (P2-048: the project global kit_night)
 	RenderingServer.global_shader_parameter_set("kit_night", 0.0 if off.has("lights") else clampf(light.night, 0.0, 1.0))
+	_room_light()
 	if not _lean():
 		return
 	_sky_b(env)
@@ -134,6 +135,19 @@ func light_environment(env: Environment, sync := true) -> void:
 	var dawn := _dawn_weight()
 	env.adjustment_contrast = preset.contrast + 0.08 * dawn
 	env.fog_density = light.fog_density * (1.0 - 0.15 * dawn)
+
+
+## The street's light for the kit rooms and glass (P2-056 attempt 2; project globals kit_room_day, kit_sky_low,
+## kit_sky_high, linear): the fill the street gets (the preset's ambient mixed with its sky share, times its energy), so a
+## shop's inside follows the time of day in level and white balance, and the sky the glass mirrors.
+func _room_light() -> void:
+	var amb: Color = light.ambient_color.srgb_to_linear()
+	var hor: Color = light.sky_horizon.srgb_to_linear()
+	var top: Color = light.sky_top.srgb_to_linear()
+	var fill: Color = amb.lerp(hor * float(light.sky_energy), clampf(light.ambient_sky_share, 0.0, 1.0)) * float(light.ambient_energy)
+	RenderingServer.global_shader_parameter_set("kit_room_day", Vector3(fill.r, fill.g, fill.b))
+	RenderingServer.global_shader_parameter_set("kit_sky_low", Vector3(hor.r, hor.g, hor.b) * float(light.sky_energy))
+	RenderingServer.global_shader_parameter_set("kit_sky_high", Vector3(top.r, top.g, top.b) * float(light.sky_energy))
 
 
 ## The stylised B sky (P2-052): sky_b.gdshader in place of the ProceduralSkyMaterial (a sun disc and a cloud layer;

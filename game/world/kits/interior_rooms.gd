@@ -41,16 +41,18 @@ const TRADES := {
 	"office": {"office": 3.0, "chemist": 1.5, "phones": 1.5, "tea_stall": 1.5, "bookshop": 1.0, "sweet": 1.0},
 	"lutyens": {"office": 1.0, "home": 1.0, "bookshop": 1.0},
 }
-## what the upper windows of each kit look into ("dark": no room, curtains drawn or an empty godown)
+## what the upper windows of each kit look into ("dark": no room, an empty godown or a store room). The owner expects
+## lived-in windows (P2-056 attempt 2): about one in ten to one in seven stays dark; the curtains (shader) and the night
+## lit share vary the rest.
 const UPPER := {
-	"bazaar": {"home": 3.0, "office": 1.5, "dark": 1.5},
-	"gali": {"home": 5.0, "office": 0.5, "dark": 1.5},
-	"hotel": {"home": 4.0, "office": 0.5, "dark": 1.0},
-	"hardware": {"home": 3.0, "office": 1.5, "dark": 2.0},
-	"market": {"office": 2.0, "home": 1.5, "dark": 1.5},
-	"colonnade": {"office": 4.0, "home": 0.5, "dark": 1.5},
-	"office": {"office": 5.0, "dark": 2.0},
-	"lutyens": {"home": 4.0, "office": 1.0, "dark": 1.0},
+	"bazaar": {"home": 3.0, "office": 1.5, "dark": 0.6},
+	"gali": {"home": 5.0, "office": 0.5, "dark": 0.6},
+	"hotel": {"home": 4.0, "office": 0.5, "dark": 0.5},
+	"hardware": {"home": 3.0, "office": 1.5, "dark": 0.8},
+	"market": {"office": 2.0, "home": 1.5, "dark": 0.5},
+	"colonnade": {"office": 4.0, "home": 0.5, "dark": 0.6},
+	"office": {"office": 5.0, "dark": 0.8},
+	"lutyens": {"home": 4.0, "office": 1.0, "dark": 0.5},
 }
 ## the goods a shop of each trade stacks on its step and the pavement (kit_goods.gd kinds; kit pieces goods_<kind>)
 const SPILL := {
@@ -75,8 +77,8 @@ static func class_of(kit: String, part: String) -> int:
 		"shop", "arcade":
 			return SHOP
 		"colonnade":
-			return SHOP if o.get("shop", true) else -1
-		"window", "strip", "glass":
+			return SHOP if o.get("shop", true) else WINDOW
+		"window", "strip", "glass", "plain", "balcony", "jharokha":
 			return WINDOW
 	return -1
 

@@ -132,7 +132,7 @@ func _tile(path: String) -> Dictionary:
 
 func test_module_lods_drop_fine_detail_first() -> void:
 	# P2-010 perf: the far LODs are subsets of the full mesh, each smaller than the last, and keep the wall face
-	const KM := preload("res://world/kits/kit_modules.gd")
+	const KM := preload("res://world/kits/kit_upper.gd")
 	var m := M.new()
 	KM._balcony(m, {"railing": true})
 	var l := m.lods()

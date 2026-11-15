@@ -206,6 +206,13 @@ func _spawn_on_pin(pin: Dictionary) -> Dictionary:
 	return sp
 
 
+## The room image loads (P2-056) run as a worker pool group: wait for them when the city goes, or a city freed before
+## they finish leaves the group unwaited (the engine reports leaked pool pages at exit).
+func _exit_tree() -> void:
+	if buildings != null and buildings.lib != null and buildings.lib.rooms != null:
+		buildings.lib.rooms.finish()
+
+
 ## The streaming focus follows the node the player controls (the vehicle or the character on foot).
 func _process(_delta: float) -> void:
 	if infra != null:

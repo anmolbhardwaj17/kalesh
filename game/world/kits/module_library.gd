@@ -99,8 +99,11 @@ func poll_rooms() -> bool:
 func set_rooms(on: bool) -> void:
 	rooms_on = on
 	var shown := on and rooms != null and rooms.texture != null
-	for kit: String in materials:
-		var m: ShaderMaterial = materials[kit]
+	# (the shells too: their far windows show a day room within 140 m, P2-056 attempt 2)
+	var all: Array = materials.values() + shell_materials.values()
+	if shell_material != null:
+		all.append(shell_material)
+	for m: ShaderMaterial in all:
 		if rooms != null and rooms.texture != null:
 			m.set_shader_parameter("kit_rooms", rooms.texture)
 		m.set_shader_parameter("kit_rooms_on", 1.0 if shown else 0.0)
