@@ -1178,3 +1178,9 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 00:21 [P2-186] start (attempt 1): Detailed road map of the whole frame: real main roads, curated and blended, invented streets where play needs them
 - 2026-11-16 00:26 mentor message mmwi73n28 handled: Language rule written (mostly Hindi with natural English, like a Hindi film). Everything deferred is now in one register, harness/design/DEFERRED.md, kept current by a rule.
 - 2026-11-16 00:34 mentor message mmwi7ejav handled: Added: P2-133 pulls their complaints into the ledger, P2-166 rewrites them or closes each with a reason, and every held task carries the note.
+- 2026-11-16 00:30 [P2-118] deps now: P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142
+- 2026-11-16 00:30 [P2-101] deps now: P2-165, P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142
+- 2026-11-16 00:30 [P2-083] deps now: P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142
+- 2026-11-16 00:30 [P2-084] deps now: P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142
+- 2026-11-16 00:34 [P2-166] edited: accept+
+- 2026-11-16 00:34 [P2-133] edited: accept+

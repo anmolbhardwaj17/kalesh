@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T18:51:17.204Z",
+  "updated": "2026-11-15T19:04:28.493Z",
   "phases": [
     {
       "id": "P0",
@@ -2635,7 +2635,8 @@
         "From P1-006: retire game/bench/render/world.gd (on the module size exception list).",
         "From P1-026: city_golden cp_street_eye facing the sun is washed out by haze and bloom (buildings and road lose contrast). Tune the golden grade and fog on the streamed city; compare with harness/look_proof/city_golden/.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md rows 8, 9): the shade colour, clouds and sun disc are done in P2-052 first; keep them when carrying the look onto the city. This task owns the baked vertex AO (contact darkening at wall bases and under chhajjas) and the reflection probes at hero places that P2-053's glass, paint and wet patches read. Acceptance adds: the 6 city shots read beside dated current photos with the WD2 bar question answered per shot.",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2664,7 +2665,8 @@
       "notes": [
         "Anmol 2026-11-13: write an authored road blueprint (cross section per stretch: carriageway, median width and type, footpaths, service lanes) from reference photos; OSM is only the starting point; delete OSM ways that are wrong as patches with reasons. Acceptance adds a photo and game side by side.",
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2695,7 +2697,8 @@
         "From P1-046: Kartavya Path east of the hexagon is a thin pedestrian way in OSM but about 14 m of paving to India Gate on satellite: widen it in the hero road blueprint.",
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
         "From P1-034: flat median wedges at junction approaches (keep corridor arms at one width); lane counts from satellite for BSZ Marg and the photo-backed 3 lanes on Sansad Marg not yet applied; turn restrictions inside junction clusters; Janpath medians that stop at one-carriageway junctions.",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2773,7 +2776,8 @@
       "notes": [
         "From P1-035: two Blue Line crossings are short over the Bangla Sahib Road junction (5.37 and 5.08 m of 5.5 m), 190 m from where the tracks leave the ground at 4 percent: steeper or longer ramp, or a lower girder there. Also the NDLS foot bridge group (way/34404746) has one flat level up to 11.2 m; per span levels would be better.",
         "Anmol 2026-11-13: build from the P2-033 reference variants and the P2-034 kits; no plain box; side by side with a reference photo and a wide shot in the city for consistency (STYLE_BIBLE.md 'Infrastructure').",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-11T12:31:54.059Z"
     },
@@ -2807,7 +2811,8 @@
         "Owner 2026-11-15: no colonnade on the Middle Circle faces. Pillared corridors only on the Inner Circle face of the inner blocks and the Outer Circle face of the outer blocks; Middle Circle faces are the backs (plain rear walls, service doors, back stairs, small back shops and eateries, kitchen ducts, AC units, pipes, wiring, parking). See cp_outer_circle_layout.md.",
         "Owner 2026-11-15: CP area pass includes the institutions around it (Modern School on Barakhamba Road), see the institutions task.",
         "Owner 2026-11-15: the CP colonnade corridor reads too narrow; the layout study gives 4 to 5 m deep. Measure the kit's arcade depth and pillar spacing against the study and photos and fix.",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus",
@@ -2878,7 +2883,8 @@
         "Owner photos of the ITO crossing and the ITO skywalk (white tube arch skywalk with fabric roof, round piers with black and yellow bases): OWNER_PHOTOS.md ito section.",
         "Owner photos (2026-11-14, OWNER_PHOTOS.md ITO second set): satellite plan of the W-Point skywalk (canopy chain along Bahadur Shah Zafar Marg, Tilak Marg branch, two star-shaped plazas either side of Mathura Road), design renders and the entry diagram. Build the skywalk to the satellite footprint.",
         "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch.",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2912,7 +2918,8 @@
         "Anmol 2026-11-14: compare with how Chandni Chowk looks today (current photos), not only its map. The main road is the redeveloped sandstone street (see P2-047 and decisions.md). Facade colours from the photos.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
         "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch.",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -2946,7 +2953,8 @@
         "Owner photos of GB Road (day and night: decayed upper floors with jali balconies, dense faded hardware shop flex boards, wires): OWNER_PHOTOS.md. Three of the five look like Mumbai or Kolkata: mood only. Respect rule.",
         "Owner photos (2026-11-14): GB Road street view Oct 2025 (dense blue printed flex of bearing and machinery shops on two levels, cable band, white pillar colonnade, jali screens, AC units, rooftop plants), GB Road at night from above, and the Ajmeri Gate in three views (red sandstone arch in grey rubble, octagonal bastion, crenellations, iron grille, small plaza with a tree).",
         "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch.",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -3775,7 +3783,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-12T06:24:46.265Z"
     },
@@ -3990,7 +3999,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-13T10:42:24.428Z"
     },
@@ -4016,7 +4026,8 @@
       "attempts": 0,
       "notes": [
         "Anmol 2026-11-13: build from the P2-033 reference variants and the P2-034 kits; no plain box; side by side with a reference photo and a wide shot in the city for consistency (STYLE_BIBLE.md 'Infrastructure').",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-13T10:51:29.140Z"
     },
@@ -4578,7 +4589,8 @@
         "Anmol 2026-11-14: the pedestrian surface must come from photos of each street today (for Chandni Chowk: red sandstone paving). Coordinate with P2-047.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md row 5): pedestrian streets read as worn real paving with joints, stains and patches, not a clean flat colour; use P2-053's wear and detail normals.",
         "Chandni Chowk surface from owner photos: red sandstone paving wall to wall with carved bollards (OWNER_PHOTOS.md).",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-14T03:52:01.388Z"
     },
@@ -4640,7 +4652,8 @@
         "Anmol 2026-11-14: every reference photo has its date checked (EXIF, the file page, or visible clues) and written next to it; a photo older than the current state of the place is marked old and never used for surfaces, signs or colours. Before building, check the set actually shows what is needed (the street surface, signs, colours, the view from the player's height); if not, keep searching other free sources until it does. If free photos still do not cover it, register a photo request for Anmol on the dashboard (assets.mjs) and keep working with the best dated set.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md rows 5, 1, 2): the sandstone street needs joint pattern, wear and stains, and the furniture, planters and bollards from the photos; acceptance adds a side by side of 4 views beside the dated photos answering the WD2 bar question. Life on the street comes from P2-055.",
         "Owner photos confirm: the whole street is red sandstone wall to wall, no asphalt and no kerb, rows of carved octagonal sandstone bollards, central planter beds with nets and terracotta pots, heritage double-arm lamp posts, trilingual name stone, wires still cross. See OWNER_PHOTOS.md (5 photos, day and night).",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-14T07:57:09.464Z",
       "model": "opus",
@@ -4866,7 +4879,8 @@
       "notes": [
         "Owner 2026-11-15: shops should feel alive inside: open ground-floor shops get a real 3D shopkeeper at the counter (idle, serving, phone), sometimes a customer at the threshold; cheap layers on the interior-mapped rooms: spinning ceiling fans, a flickering tube light, a TV glow; upper windows occasionally show a moving silhouette or a curtain sway at night. Budget by distance (only the nearest shops get people).",
         "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
-        "Audit plan 2026-11-15 (S4): reuse the golden street life systems (P2-161 vehicles, P2-162 people and sound) for the pilot-wide life points; do not build a second system."
+        "Audit plan 2026-11-15 (S4): reuse the golden street life systems (P2-161 vehicles, P2-162 people and sound) for the pilot-wide life points; do not build a second system.",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-14T08:58:18.634Z"
     },
@@ -4950,7 +4964,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-14T08:58:18.634Z"
     },
@@ -5677,7 +5692,17 @@
         "Perf on a quiet machine with load quoted: library materials cost 0.3 ms or less over the old kit materials in city_buildings_busiest; frame p95 at or under warn 10 ms",
         "Close shots at 1 to 3 m of a wall base, a kerb and a pillar show bevels, contact grime and edge wear (sheet read by the task verifier)"
       ],
-      "deps": [],
+      "deps": [
+        "P2-124",
+        "P2-125",
+        "P2-126",
+        "P2-129",
+        "P2-130",
+        "P2-131",
+        "P2-133",
+        "P2-134",
+        "P2-142"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
@@ -5702,7 +5727,17 @@
         "Every rule in benchmark_rules.json has a by field; rules no picture or script checks are listed as not enforced (count printed)",
         "Critic briefs contain only scripted board shots, never a builder's shots or scores (test)"
       ],
-      "deps": [],
+      "deps": [
+        "P2-124",
+        "P2-125",
+        "P2-126",
+        "P2-129",
+        "P2-130",
+        "P2-131",
+        "P2-133",
+        "P2-134",
+        "P2-142"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
@@ -5732,7 +5767,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-14T21:35:08.156Z"
     },
@@ -5753,7 +5789,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-14T21:53:34.748Z",
       "model": "opus"
@@ -5776,7 +5813,8 @@
       "attempts": 0,
       "notes": [
         "From P2-021 and the owner (2026-11-15, the west end of Kartavya Path was a tiny dark blob): Rashtrapati Bhavan must read as the pale palace on raised Raisina Hill, framed by North and South Block (add both as landmarks; ids needed), visible from India Gate through haze. Far silhouettes need a base height (Raisina Hill) and an architectural profile (colonnade, drum, dome, light stone), not a dark slab. Priority within this task.",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-14T21:57:03.006Z",
       "model": "opus",
@@ -5822,7 +5860,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-15 (night shop corner shot): the glow under a lit sign board is a big soft white oval stamped on the shop front (the sign_pool halo), it looks fake. Make board lighting natural: the board's own light falls off from its edge onto the wall and awning with the board's colour, a short soft spill, no oval sprite; tube-lit boards show a slight hot line at the tube only.",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-14T22:05:34.889Z",
       "model": "opus",
@@ -5924,7 +5963,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-14T23:50:24.092Z"
     },
@@ -5945,7 +5985,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-15T00:29:10.818Z"
     },
@@ -5967,7 +6008,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-15T00:43:02.043Z"
     },
@@ -5988,7 +6030,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-15T01:22:36.337Z"
     },
@@ -6467,7 +6510,16 @@
         "perf_baseline draw calls under the warn line; typecheck, test:godot and quick green"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-124",
+        "P2-125",
+        "P2-126",
+        "P2-129",
+        "P2-130",
+        "P2-131",
+        "P2-133",
+        "P2-134",
+        "P2-142"
       ],
       "agent": "builder",
       "priority": 1,
@@ -6475,7 +6527,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-15T07:18:11.416Z",
       "order": 780
@@ -6498,7 +6551,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-15T07:39:42.749Z",
       "order": 770
@@ -6707,7 +6761,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-15T12:12:50.388Z",
       "order": 760
@@ -6729,7 +6784,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-15T12:13:29.736Z",
       "order": 740
@@ -6814,7 +6870,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-15 on a Kartavya Path frame: Rashtrapati Bhavan 'seems floating, that's wrong'. The far silhouette hovers above the horizon with sky under it. First item of this task: ground under far landmarks (Raisina Hill rising to the palace, North and South Block), no gap between base and road end.",
-        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames)."
+        "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
       ],
       "created": "2026-11-15T12:30:56.154Z",
       "order": 730
@@ -6848,13 +6905,25 @@
         "With no mouse input the camera eases back behind the vehicle within 2 s at speed (scenario measures the yaw error)",
         "5-run flakecheck of the new scenarios passes"
       ],
-      "deps": [],
+      "deps": [
+        "P2-124",
+        "P2-125",
+        "P2-126",
+        "P2-129",
+        "P2-130",
+        "P2-131",
+        "P2-133",
+        "P2-134",
+        "P2-142"
+      ],
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-16: the audit's system fixes come before any game or look work; deps added."
+      ],
       "created": "2026-11-15T12:43:08.183Z",
       "order": 850
     },
@@ -7195,7 +7264,8 @@
         "Every look complaint of 13 to 15 Nov is in the ledger with a class and a view: ledger coverage against inbox.jsonl prints 0 missing",
         "The dashboard shows repeats per class per week",
         "Test: a new complaint in a class with an enforced check creates a priority 1 bug task on that check",
-        "npm test and quick green"
+        "npm test and quick green",
+        "Every owner complaint inside the 32 held tasks is a ledger class with a permanent test view; a list maps each held task to its ledger classes"
       ],
       "deps": [
         "P2-084",
@@ -7206,7 +7276,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-16: when building the ledger, extract every owner complaint and request inside the 32 tasks held behind P2-165 (India Gate fake water and paving direction, the waving flag, CP shop fronts, ads and roofline, CP stray railings, floating bushes, zigzag and double-row hedges, identical trees, flower colours, the far landmarks, North and South Block, vehicles, interiors, and the rest) into ledger classes with permanent test views, so none is lost when P2-166 rewrites those tasks."
+      ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "sonnet",
       "order": 150
@@ -7987,7 +8059,8 @@
       "desc": "System audit S3, S4, S24. Planner REPLAN after the golden street: from the measured cost per street, size the map that can reach final (on the honest page), order the next final zones, bring life systems (P3 traffic and crowds) forward where the street showed they are needed, fold in the map gameplay audit (P2-123), re-check each phase against 'can the owner play something new at its end', and update P2-001 and the held area tasks.",
       "accept": [
         "The honest page shows the map size the cost supports and the next zones in order",
-        "Backlog reordered with a decisions.md entry; every phase has a 'playable something new' exit line"
+        "Backlog reordered with a decisions.md entry; every phase has a 'playable something new' exit line",
+        "Every one of the 32 held tasks is rewritten as new zone tasks or closed with a stated reason; a table in the replan lists old id, outcome, new ids"
       ],
       "deps": [
         "P2-165",
@@ -7998,7 +8071,10 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-16: this replan REWRITES the 32 tasks held behind P2-165 (list in the P2-165 deps and harness/design/DEFERRED.md, including P2-014,015,016,019,020,022,023,024,029,030,031,044,047,055,058,085,086,087,088,091,092,093,094,101,102,111,112,116). Do not run them as written. Keep their goals (the owner's complaints and requests), write fresh tasks per zone in act order, from the block sheet, the target board, the asset library, the golden street recipe and its measured cost, with the acceptance templates. Close every old task with a reason (covered by the asset library, done in the golden street, out of date after the map design, or rewritten as <new id>). No old task is left open or silently dropped.",
+        "Correction: of the 32 tasks behind P2-165, 28 are the old finishing tasks to rewrite (the list above). P2-001 (approved references from the golden street), P2-036 (asset library batch 2) and P2-040 (the look-judge) were already rewritten by the audit plan and run as they are; P2-166 is this replan."
+      ],
       "created": "2026-11-15T16:18:06.443Z",
       "order": 530
     },
