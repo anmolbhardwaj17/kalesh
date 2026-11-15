@@ -871,3 +871,7 @@ By: builder P2-084.
 
 ## 2026-11-16: System fixes before any game or look work (owner)
 - Owner: the audit changes must be in place before we start building the game. Checked the queue: P2-118 (mouse look), P2-101 (vehicles round 3), P2-083 step 2 and P2-084 step 2 were set to run before the system fixes. They now depend on the core system tasks (P2-124 rule registry, P2-125 agent files, P2-126 briefs, P2-129 partial state, P2-130 enforced deps, P2-131 acceptance templates, P2-133 complaint ledger, P2-134 inbox triage, P2-142 process registry). Order after the map work: system fixes, then the honest judge, target board and asset library, then the golden street, then everything else. Only map work (road map, grey test, ground fix), the perf window tool and fly mode (needed to drive the grey test) run before them.
+
+## 2026-11-16: Road map step 1 decisions, and an edge pass first (owner)
+- All 7 road map step 1 defaults accepted: one warp for roads and ground; the six Gurugram blocks move beside NH-48; Udaan City stays as designed; the ISBT to Shastri Park bridge is shown but closed; the Red Line viaduct at Kashmere Gate as skyline; the east bank elevated expressway later as skyline; the closure list changes.
+- Before step 2, an edge pass on Fable, plan first: a natural, rounded map edge with few roads leaving it, believable Delhi endings (toll plazas, border checkposts, river, Ridge and Aravalli forest, airport and cantonment walls). Fable may contradict earlier decisions; it proposes, the owner approves, then it executes.

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T19:12:06.969Z",
+  "updated": "2026-11-15T19:54:16.379Z",
   "phases": [
     {
       "id": "P0",
@@ -8543,7 +8543,8 @@
       "status": "doing",
       "attempts": 1,
       "notes": [
-        "Owner 2026-11-16: blend nicely; no landmark forgotten; buildings by area type (commercial, residential, bungalows, government, blends, shopping). Run in steps: (1) rules and the main network over the whole frame, owner review; (2) districts in batches of 3 or 4, Old Delhi alone; (3) stitch, missions, drive times, owner review. Every step writes its decisions to files and the next reads them."
+        "Owner 2026-11-16: blend nicely; no landmark forgotten; buildings by area type (commercial, residential, bungalows, government, blends, shopping). Run in steps: (1) rules and the main network over the whole frame, owner review; (2) districts in batches of 3 or 4, Old Delhi alone; (3) stitch, missions, drive times, owner review. Every step writes its decisions to files and the next reads them.",
+        "Owner 2026-11-16: all 7 step 1 defaults accepted. Before step 2: an edge pass (plan first, owner approves, then execute)."
       ],
       "created": "2026-11-15T18:33:29.510Z",
       "model": "fable",
