@@ -347,6 +347,46 @@
       "licenceUrl": "https://www.wikidata.org/wiki/Wikidata:Copyright",
       "credit": "none needed (Wikidata, CC0)",
       "note": "SPARQL: items with P625 inside each pilot box, and 164 rows with an ASI id N-DL-*"
+    },
+    "frame_osm_zone": {
+      "file": "data/frame/osm/northern-zone-261114.osm.pbf",
+      "bytes": 224990611,
+      "sha256": "a10255deac4e54785612632a43d91cc2e19b72c07dd1a35e28436e5dd1075430",
+      "date": "2026-11-15",
+      "licence": "ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "credit": "© OpenStreetMap contributors (extract by Geofabrik GmbH)",
+      "osmBase": "2026-11-14T21:20:41Z",
+      "url": "https://download.geofabrik.de/asia/india/northern-zone-261114.osm.pbf",
+      "remote": {
+        "md5": "c38c9e381e92e94c735e4c77de116e56",
+        "md5Url": "https://download.geofabrik.de/asia/india/northern-zone-261114.osm.pbf.md5"
+      },
+      "note": "Geofabrik daily extract of India, northern zone, the dated file of 2026-11-14 (all of OSM for the zone). Kept only so the frame box can be cut again; the map design reads frame_osm. osmBase is the date of the OSM data"
+    },
+    "frame_osm": {
+      "file": "data/frame/osm/frame.osm.pbf",
+      "bytes": 15783201,
+      "sha256": "0f5858b05a52e111d340ebd829964cb9d84c67c098a8a651fbbc29da0353d085",
+      "date": "2026-11-15",
+      "licence": "ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "credit": "© OpenStreetMap contributors (extract by Geofabrik GmbH)",
+      "osmBase": "2026-11-14T21:20:41Z",
+      "url": "https://download.geofabrik.de/asia/india/northern-zone-261114.osm.pbf",
+      "box": {
+        "south": 28.465,
+        "west": 77.055,
+        "north": 28.695,
+        "east": 77.305
+      },
+      "stage": "frame_design",
+      "elements": {
+        "nodes": 1652261,
+        "ways": 318251,
+        "relations": 4174
+      },
+      "note": "the whole map frame cut out of frame_osm_zone with osmium 1.19.1: osmium extract -b 77.055,28.465,77.305,28.695 -s smart (ways and multipolygons that cross the box are kept whole). Read by the road map design (P2-186, harness/design/map/tools/roads_fetch_osm.mjs); the derived files in data/frame/derived are made from it by the same script and are not pinned"
     }
   },
   "unreachable": {}

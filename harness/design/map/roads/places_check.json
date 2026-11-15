@@ -1,0 +1,7658 @@
+{
+ "_doc": "Landmark and named-place check of the road map (P2-186). One row per place of the map design. road: the nearest open or drive-through road (to the block rectangle for a block), its distance and whether it is joined to the built pilot. reached: within limM and joined. osm: the nearest OpenStreetMap feature of that name and how far the design position is from it, in real metres. Made by tools/roads_check_places.mjs.",
+ "made": "2026-11-15",
+ "summary": {
+  "places": 261,
+  "byKind": {
+   "landmark": {
+    "all": 41,
+    "mustReach": 35,
+    "reached": 32,
+    "missing": [
+     "Humayun's Tomb",
+     "Hauz Khas madrasa and lake",
+     "Lal Kot walls"
+    ]
+   },
+   "block": {
+    "all": 82,
+    "mustReach": 82,
+    "reached": 75,
+    "missing": [
+     "Khadar tracks",
+     "Nalini Nagar Market",
+     "Humayun's Tomb forecourt",
+     "Nizamuddin station",
+     "Hauz Khas tank and madrasa ruins",
+     "Sanjay Van edge and the Lal Kot walls",
+     "Khanna's farmhouse, Amrai Lane"
+    ]
+   },
+   "name": {
+    "all": 67,
+    "mustReach": 64,
+    "reached": 61,
+    "missing": [
+     "Khadar tracks",
+     "Nalini Nagar Market",
+     "Amrai Lane"
+    ]
+   },
+   "metro": {
+    "all": 31,
+    "mustReach": 27,
+    "reached": 25,
+    "missing": [
+     "Nalini Nagar (Pink Line (short underground stretch))",
+     "Nizamuddin (Pink Line (short underground stretch))"
+    ]
+   },
+   "rail station": {
+    "all": 10,
+    "mustReach": 3,
+    "reached": 2,
+    "missing": [
+     "Nizamuddin station"
+    ]
+   },
+   "level crossing": {
+    "all": 2,
+    "mustReach": 2,
+    "reached": 2,
+    "missing": []
+   },
+   "structure": {
+    "all": 14,
+    "mustReach": 11,
+    "reached": 11,
+    "missing": []
+   },
+   "closure": {
+    "all": 14,
+    "mustReach": 14,
+    "reached": 10,
+    "missing": [
+     "Blue Line and Pusa Road",
+     "Loha Pul east landing",
+     "Airport perimeter",
+     "Cantonment gates"
+    ]
+   }
+  },
+  "notReached": [
+   "landmark: Humayun's Tomb",
+   "landmark: Hauz Khas madrasa and lake",
+   "landmark: Lal Kot walls",
+   "block: Khadar tracks",
+   "block: Nalini Nagar Market",
+   "block: Humayun's Tomb forecourt",
+   "block: Nizamuddin station",
+   "block: Hauz Khas tank and madrasa ruins",
+   "block: Sanjay Van edge and the Lal Kot walls",
+   "block: Khanna's farmhouse, Amrai Lane",
+   "name: Khadar tracks",
+   "name: Nalini Nagar Market",
+   "name: Amrai Lane",
+   "metro: Nalini Nagar (Pink Line (short underground stretch))",
+   "metro: Nizamuddin (Pink Line (short underground stretch))",
+   "rail station: Nizamuddin station",
+   "closure: Blue Line and Pusa Road",
+   "closure: Loha Pul east landing",
+   "closure: Airport perimeter",
+   "closure: Cantonment gates"
+  ],
+  "osmChecked": 28,
+  "over250mFromMapData": [
+   {
+    "name": "Akshardham (skyline)",
+    "offM": 327,
+    "osm": "Akshardham",
+    "note": ""
+   },
+   {
+    "name": "Lotus Temple (skyline)",
+    "offM": 2416,
+    "osm": "Lotus Temple",
+    "note": ""
+   },
+   {
+    "name": "Purani Rangshala",
+    "offM": 2525,
+    "osm": "Rabindra Rangshala",
+    "note": "placed by design, not at its real spot"
+   },
+   {
+    "name": "Purani Rangshala",
+    "offM": 2532,
+    "osm": "Rabindra Rangshala",
+    "note": ""
+   },
+   {
+    "name": "Purani Rangshala",
+    "offM": 2532,
+    "osm": "Rabindra Rangshala",
+    "note": ""
+   }
+  ]
+ },
+ "places": [
+  {
+   "kind": "landmark",
+   "id": "India Gate",
+   "name": "India Gate",
+   "nameKind": "real",
+   "game": [
+    0,
+    0
+   ],
+   "limM": 350,
+   "must": true,
+   "tier": "hero",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 23,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a723419304",
+    "name": "India Gate",
+    "real": [
+     0.005,
+     0.004
+    ],
+    "offM": 6
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Rashtrapati Bhavan",
+   "name": "Rashtrapati Bhavan",
+   "nameKind": "real",
+   "game": [
+    -2.92,
+    0.16
+   ],
+   "limM": 350,
+   "must": true,
+   "tier": "hero",
+   "note": "",
+   "road": {
+    "id": "R0241",
+    "name": "Mother Teresa Crescent",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 327,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a10709933",
+    "name": "Rashtrapati Bhavan",
+    "real": [
+     -2.933,
+     0.176
+    ],
+    "offM": 21
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Red Fort",
+   "name": "Red Fort",
+   "nameKind": "real",
+   "game": [
+    1.05,
+    4.8
+   ],
+   "limM": 350,
+   "must": true,
+   "tier": "hero",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 43,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a529727814",
+    "name": "Red Fort",
+    "real": [
+     1.128,
+     4.727
+    ],
+    "offM": 106
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Jama Masjid",
+   "name": "Jama Masjid",
+   "nameKind": "real",
+   "game": [
+    0.39,
+    4.19
+   ],
+   "limM": 350,
+   "must": true,
+   "tier": "hero",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 99,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a7852115",
+    "name": "Jama Masjid",
+    "real": [
+     0.392,
+     4.188
+    ],
+    "offM": 3
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "CP Central Park flag",
+   "name": "CP Central Park flag",
+   "nameKind": "real",
+   "game": [
+    -0.95,
+    2.21
+   ],
+   "limM": 350,
+   "must": true,
+   "tier": "hero",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 120,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Jantar Mantar",
+   "name": "Jantar Mantar",
+   "nameKind": "real",
+   "game": [
+    -1.32,
+    1.5
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 24,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Agrasen ki Baoli",
+   "name": "Agrasen ki Baoli",
+   "nameKind": "real",
+   "game": [
+    -0.43,
+    1.46
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "dark",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 42,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a1000823378",
+    "name": "Agrasen ki Baoli",
+    "real": [
+     -0.434,
+     1.462
+    ],
+    "offM": 4
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Vikas Minar",
+   "name": "Vikas Minar",
+   "nameKind": "real",
+   "game": [
+    1.47,
+    1.97
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 199,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Khooni Darwaza",
+   "name": "Khooni Darwaza",
+   "nameKind": "real",
+   "game": [
+    1.15,
+    2.55
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "dark",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 38,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a928507828",
+    "name": "Khooni Darwaza",
+    "real": [
+     1.131,
+     2.56
+    ],
+    "offM": 21
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Feroz Shah Kotla ruins",
+   "name": "Feroz Shah Kotla ruins",
+   "nameKind": "real",
+   "game": [
+    1.52,
+    2.48
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "dark",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 139,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Raj Ghat",
+   "name": "Raj Ghat",
+   "nameKind": "real",
+   "game": [
+    1.9,
+    3.1
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 27,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a2896798770",
+    "name": "Raj Ghat",
+    "real": [
+     1.961,
+     3.071
+    ],
+    "offM": 68
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Purana Qila",
+   "name": "Purana Qila",
+   "nameKind": "real",
+   "game": [
+    1.39,
+    -0.37
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 227,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "n10608005577",
+    "name": "Purana Qila",
+    "real": [
+     1.386,
+     -0.393
+    ],
+    "offM": 24
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Fatehpuri Masjid",
+   "name": "Fatehpuri Masjid",
+   "nameKind": "real",
+   "game": [
+    -0.62,
+    4.86
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 16,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a88283296",
+    "name": "Fatehpuri Masjid",
+    "real": [
+     -0.666,
+     4.853
+    ],
+    "offM": 47
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Kashmere Gate",
+   "name": "Kashmere Gate",
+   "nameKind": "real",
+   "game": [
+    -0.05,
+    5.93
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R0466",
+    "name": "Nicholson Road",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 35,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a928624584",
+    "name": "Kashmiri Gate",
+    "real": [
+     -0.041,
+     5.947
+    ],
+    "offM": 20
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Old Delhi station",
+   "name": "Old Delhi station",
+   "nameKind": "real",
+   "game": [
+    -0.18,
+    5.32
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 73,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "New Delhi station",
+   "name": "New Delhi station",
+   "nameKind": "real",
+   "game": [
+    -0.75,
+    3.22
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 82,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Civic Centre tower",
+   "name": "Civic Centre tower",
+   "nameKind": "real",
+   "game": [
+    -0.28,
+    3.02
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 16,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Barakhamba towers",
+   "name": "Barakhamba towers",
+   "nameKind": "real",
+   "game": [
+    -0.3,
+    1.78
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 9,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Safdarjung's Tomb",
+   "name": "Safdarjung's Tomb",
+   "nameKind": "real",
+   "game": [
+    -1.84,
+    -2.62
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R0185",
+    "name": "Aurobindo Marg",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 213,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a207204498",
+    "name": "Safdarjung's Tomb",
+    "real": [
+     -1.843,
+     -2.622
+    ],
+    "offM": 4
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Lodhi tombs",
+   "name": "Lodhi tombs",
+   "nameKind": "real",
+   "game": [
+    -0.97,
+    -2.15
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R1255",
+    "name": "Prithviraj Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 361,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a160885004",
+    "name": "Lodhi Gardens",
+    "real": [
+     -0.932,
+     -2.167
+    ],
+    "offM": 42
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Humayun's Tomb",
+   "name": "Humayun's Tomb",
+   "nameKind": "real",
+   "game": [
+    2.07,
+    -2.17
+   ],
+   "limM": 350,
+   "must": true,
+   "tier": "hero",
+   "note": "",
+   "road": {
+    "id": "R0237",
+    "name": "Mathura Road",
+    "cls": "primary",
+    "source": "real",
+    "distM": 582,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false,
+   "osm": {
+    "id": "a440771308",
+    "name": "Humayun's Tomb",
+    "real": [
+     2.074,
+     -2.173
+    ],
+    "offM": 5
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Nizamuddin Dargah",
+   "name": "Nizamuddin Dargah",
+   "nameKind": "real",
+   "game": [
+    1.22,
+    -2.38
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R0753",
+    "name": "Lodhi Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 169,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a2722196098",
+    "name": "Nizamuddin Dargah Complex",
+    "real": [
+     1.215,
+     -2.384
+    ],
+    "offM": 6
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "AIIMS",
+   "name": "AIIMS",
+   "nameKind": "real",
+   "game": [
+    -1.48,
+    -3.94
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R1086",
+    "name": "Aurobindo Marg",
+    "cls": "trunk",
+    "source": "real",
+    "distM": 199,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Hauz Khas madrasa and lake",
+   "name": "Hauz Khas madrasa and lake",
+   "nameKind": "real",
+   "game": [
+    -2.67,
+    -4.53
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R0457",
+    "name": "Hauz Khas road",
+    "cls": "residential",
+    "source": "blended",
+    "distM": 488,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false,
+   "osm": {
+    "id": "w153152576",
+    "name": "Hauz Khas Complex",
+    "real": [
+     -3.626,
+     -6.631
+    ],
+    "offM": 155
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Qutub Minar",
+   "name": "Qutub Minar",
+   "nameKind": "real",
+   "game": [
+    -2.59,
+    -5.91
+   ],
+   "limM": 350,
+   "must": true,
+   "tier": "hero",
+   "note": "",
+   "road": {
+    "id": "R0110",
+    "name": "Aurobindo Marg",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 123,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "w369140381",
+    "name": "Qutb Minar",
+    "real": [
+     -4.306,
+     -9.812
+    ],
+    "offM": 5
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Lal Kot walls",
+   "name": "Lal Kot walls",
+   "nameKind": "real",
+   "game": [
+    -3.75,
+    -5.3
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "dark",
+   "note": "",
+   "road": {
+    "id": "H004",
+    "name": "MG Road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 901,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "landmark",
+   "id": "Malcha Mahal",
+   "name": "Malcha Mahal",
+   "nameKind": "real",
+   "game": [
+    -3.59,
+    -0.32
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "dark",
+   "note": "",
+   "road": {
+    "id": "H006",
+    "name": "Bistdari Road",
+    "cls": "residential",
+    "source": "invented",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "w749743849",
+    "name": "Malcha Mahal",
+    "real": [
+     -4.716,
+     -0.374
+    ],
+    "offM": 5
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Hanuman statue",
+   "name": "Hanuman statue",
+   "nameKind": "real",
+   "game": [
+    -2.4,
+    3.35
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R0447",
+    "name": "Panchkuian Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 7,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "n6539894849",
+    "name": "Jhandewalan",
+    "real": [
+     -2.887,
+     3.483
+    ],
+    "offM": 4
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Dhaula Kuan",
+   "name": "Dhaula Kuan",
+   "nameKind": "real",
+   "game": [
+    -4.72,
+    -1.67
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R1352",
+    "name": "NH-48",
+    "cls": "trunk",
+    "source": "real",
+    "distM": 85,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "n927873513",
+    "name": "Dhaula Kuan",
+    "real": [
+     -6.625,
+     -2.328
+    ],
+    "offM": 15
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Shiv Murti",
+   "name": "Shiv Murti",
+   "nameKind": "real",
+   "game": [
+    -5.57,
+    -4.15
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R1618",
+    "name": "NH-48",
+    "cls": "motorway",
+    "source": "blended",
+    "distM": 217,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Terminal 3 and the control tower",
+   "name": "Terminal 3 and the control tower",
+   "nameKind": "real",
+   "game": [
+    -7.43,
+    -3.36
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R0496",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 140,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a102838116",
+    "name": "Terminal 3",
+    "real": [
+     -14.217,
+     -6.424
+    ],
+    "offM": 17
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Cyber City towers",
+   "name": "Cyber City towers",
+   "nameKind": "real",
+   "game": [
+    -6.72,
+    -6.14
+   ],
+   "limM": 350,
+   "must": true,
+   "tier": "hero",
+   "note": "",
+   "road": {
+    "id": "R0717",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 8,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "n2727388994",
+    "name": "DLF Cyber City",
+    "real": [
+     -13.477,
+     -12.802
+    ],
+    "offM": 231
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Loha Pul",
+   "name": "Loha Pul",
+   "nameKind": "real",
+   "game": [
+    1.9,
+    5.56
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "sig",
+   "note": "",
+   "road": {
+    "id": "R1690",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 83,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Akshardham (skyline)",
+   "name": "Akshardham (skyline)",
+   "nameKind": "real",
+   "game": [
+    3.85,
+    -0.15
+   ],
+   "limM": 450,
+   "must": false,
+   "tier": "sky",
+   "note": "skyline only: must not be reached",
+   "road": {
+    "id": "H003",
+    "name": "Pushta Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 550,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": true,
+   "osm": {
+    "id": "w400921719",
+    "name": "Akshardham",
+    "real": [
+     4.667,
+     -0.061
+    ],
+    "offM": 327
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Lotus Temple (skyline)",
+   "name": "Lotus Temple (skyline)",
+   "nameKind": "real",
+   "game": [
+    2.2,
+    -3.95
+   ],
+   "limM": 450,
+   "must": false,
+   "tier": "sky",
+   "note": "skyline only: must not be reached",
+   "road": {
+    "id": "R0359",
+    "name": "Mathura Road",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 434,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a89654556",
+    "name": "Lotus Temple",
+    "real": [
+     2.855,
+     -6.597
+    ],
+    "offM": 2416
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Chhatarpur temple spires (skyline)",
+   "name": "Chhatarpur temple spires (skyline)",
+   "nameKind": "real",
+   "game": [
+    -3.9,
+    -7.25
+   ],
+   "limM": 450,
+   "must": false,
+   "tier": "sky",
+   "note": "skyline only: must not be reached",
+   "road": {
+    "id": "R0599",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 648,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Vasant Kunj mall lights (skyline)",
+   "name": "Vasant Kunj mall lights (skyline)",
+   "nameKind": "real",
+   "game": [
+    -4.35,
+    -4.55
+   ],
+   "limM": 450,
+   "must": false,
+   "tier": "sky",
+   "note": "skyline only: must not be reached",
+   "road": {
+    "id": "R0239",
+    "name": "NH-48",
+    "cls": "motorway",
+    "source": "blended",
+    "distM": 1476,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Purani Rangshala",
+   "name": "Purani Rangshala",
+   "nameKind": "real",
+   "game": [
+    -3.62,
+    1.38
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "dark",
+   "note": "",
+   "road": {
+    "id": "R0140",
+    "name": "Upper Ridge Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 10,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a2242441482",
+    "name": "Rabindra Rangshala",
+    "real": [
+     -3.02,
+     2.819
+    ],
+    "offM": 2525
+   }
+  },
+  {
+   "kind": "landmark",
+   "id": "Bhuli Bhatiyari ka Mahal",
+   "name": "Bhuli Bhatiyari ka Mahal",
+   "nameKind": "real",
+   "game": [
+    -2.68,
+    3.08
+   ],
+   "limM": 450,
+   "must": true,
+   "tier": "dark",
+   "note": "",
+   "road": {
+    "id": "R1024",
+    "name": "Upper Ridge Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 30,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Signature Bridge (skyline)",
+   "name": "Signature Bridge (skyline)",
+   "nameKind": "real",
+   "game": [
+    1.75,
+    7
+   ],
+   "limM": 450,
+   "must": false,
+   "tier": "sky",
+   "note": "skyline only: must not be reached",
+   "road": {
+    "id": "R0647",
+    "name": "(unnamed trunk)",
+    "cls": "trunk",
+    "source": "real",
+    "distM": 924,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": true
+  },
+  {
+   "kind": "landmark",
+   "id": "Ghazipur landfill (skyline)",
+   "name": "Ghazipur landfill (skyline)",
+   "nameKind": "real",
+   "game": [
+    4.6,
+    0.6
+   ],
+   "limM": 450,
+   "must": false,
+   "tier": "sky",
+   "note": "skyline only: must not be reached",
+   "road": {
+    "id": "R1484",
+    "name": "Mother Dairy Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 1503,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-01",
+   "name": "Red Fort crossing, Netaji Subhash Marg",
+   "nameKind": "real",
+   "game": [
+    0.75,
+    4.75
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     0.5,
+     4.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-02",
+   "name": "Chandni Chowk, east half",
+   "nameKind": "real",
+   "game": [
+    0.25,
+    4.875
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     0,
+     4.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-03",
+   "name": "Chandni Chowk, west half",
+   "nameKind": "real",
+   "game": [
+    -0.25,
+    4.875
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.5,
+     4.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-04",
+   "name": "Meethi Baoli",
+   "nameKind": "insp",
+   "game": [
+    -0.75,
+    4.875
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1,
+     4.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-05",
+   "name": "Jhalar Bazaar and Kucha Zargaran",
+   "nameKind": "insp",
+   "game": [
+    0.25,
+    4.625
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     0,
+     4.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-06",
+   "name": "Kucha Gulab Rai and Kucha Shayar",
+   "nameKind": "insp",
+   "game": [
+    -0.25,
+    4.625
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.5,
+     4.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-07",
+   "name": "Kagazi Bazaar and Kitab Sadak",
+   "nameKind": "insp",
+   "game": [
+    -0.125,
+    4.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.5,
+     4,
+     0.75,
+     0.25
+    ],
+    [
+     -0.25,
+     4.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-08",
+   "name": "Jama Masjid, steps and gates",
+   "nameKind": "real",
+   "game": [
+    0.5,
+    4.25
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     0.25,
+     4,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-09",
+   "name": "Bazaar Dastarkhwan",
+   "nameKind": "insp",
+   "game": [
+    0.5,
+    3.875
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     0.25,
+     3.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-10",
+   "name": "Sitara Bazaar and the Itwar Bazaar ground",
+   "nameKind": "insp",
+   "game": [
+    0.875,
+    4.25
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     0.75,
+     4,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-11",
+   "name": "Daryaganj: Itwari Kitab Bazaar and Dilruba Talkies",
+   "nameKind": "insp",
+   "game": [
+    1,
+    3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     0.75,
+     3,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "PD-S1",
+   "name": "Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+   "nameKind": "real",
+   "game": [
+    1.125,
+    4.75
+   ],
+   "limM": 300,
+   "must": true,
+   "tier": "S",
+   "rects": [
+    [
+     1,
+     4.5,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "ST-01",
+   "name": "Ajmeri Gate forecourt",
+   "nameKind": "real",
+   "game": [
+    -0.5,
+    3.5
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.75,
+     3.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "ST-02",
+   "name": "GB Road",
+   "nameKind": "real",
+   "game": [
+    -0.625,
+    3.875
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.75,
+     3.75,
+     0.25,
+     0.25
+    ],
+    [
+     -1,
+     4,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "ST-03",
+   "name": "Musafir Bazaar",
+   "nameKind": "insp",
+   "game": [
+    -1.375,
+    3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.75,
+     3,
+     0.75,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "ST-04",
+   "name": "Sarai Road hotels",
+   "nameKind": "insp",
+   "game": [
+    -1.25,
+    3.625
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.5,
+     3.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "ST-05",
+   "name": "Gali Imli Wali",
+   "nameKind": "insp",
+   "game": [
+    -1.25,
+    3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.5,
+     3.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "ST-06",
+   "name": "Patri Wali Basti",
+   "nameKind": "insp",
+   "game": [
+    -1.375,
+    4.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.5,
+     4,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "CP-01",
+   "name": "Inner Circle and Central Park",
+   "nameKind": "real",
+   "game": [
+    -1,
+    2.25
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.25,
+     2,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "CP-02",
+   "name": "Outer Circle west: the cinema corner",
+   "nameKind": "real",
+   "game": [
+    -1.375,
+    2.25
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.5,
+     2,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "CP-03",
+   "name": "Outer Circle east: the Barakhamba mouth and Shanti Market",
+   "nameKind": "real",
+   "game": [
+    -0.625,
+    2.25
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.75,
+     2,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "CP-04",
+   "name": "Patal Bazaar and the Janpath mouth",
+   "nameKind": "insp",
+   "game": [
+    -1,
+    1.875
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.25,
+     1.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "CP-05",
+   "name": "Pahadi Market, Janpath",
+   "nameKind": "insp",
+   "game": [
+    -1,
+    1.625
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.25,
+     1.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "CP-06",
+   "name": "Jantar Mantar and the protest road",
+   "nameKind": "real",
+   "game": [
+    -1.375,
+    1.5
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.5,
+     1.25,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "CP-07",
+   "name": "Agrasen ki Baoli and the Hailey lanes",
+   "nameKind": "real",
+   "game": [
+    -0.375,
+    1.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.5,
+     1.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "IT-01",
+   "name": "ITO crossing",
+   "nameKind": "real",
+   "game": [
+    1.25,
+    1.75
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     1,
+     1.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "IT-02",
+   "name": "Press row, Bahadur Shah Zafar Marg",
+   "nameKind": "real",
+   "game": [
+    1.125,
+    2.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     1,
+     2,
+     0.25,
+     0.75
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "IT-03",
+   "name": "Feroz Shah Kotla ruins",
+   "nameKind": "real",
+   "game": [
+    1.5,
+    2.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     1.25,
+     2.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "IT-04",
+   "name": "Purana Qila lake and the zoo gate",
+   "nameKind": "real",
+   "game": [
+    1.125,
+    -0.5
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     1,
+     -0.75,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "IT-05",
+   "name": "Raj Ghat",
+   "nameKind": "real",
+   "game": [
+    1.875,
+    3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     1.75,
+     3,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a2896798770",
+    "name": "Raj Ghat",
+    "real": [
+     1.961,
+     3.071
+    ],
+    "offM": 102
+   }
+  },
+  {
+   "kind": "block",
+   "id": "IT-S1",
+   "name": "The High Court on Sher Shah Road",
+   "nameKind": "real",
+   "game": [
+    0.625,
+    -0.375
+   ],
+   "limM": 300,
+   "must": true,
+   "tier": "S",
+   "rects": [
+    [
+     0.5,
+     -0.5,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RL-01",
+   "name": "India Gate and the hexagon",
+   "nameKind": "real",
+   "game": [
+    0,
+    0
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.5,
+     -0.25,
+     1,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RL-02",
+   "name": "Vijay Chowk and the Raisina slope",
+   "nameKind": "real",
+   "game": [
+    -2,
+    0.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -2.25,
+     0,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1208",
+    "name": "(unnamed link)",
+    "cls": "link",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RL-03",
+   "name": "Nawab Market",
+   "nameKind": "insp",
+   "game": [
+    -0.25,
+    -1.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.5,
+     -1.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1446",
+    "name": "Subramaniyam Bharti Marg",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RL-04",
+   "name": "Lodhi Garden corner",
+   "nameKind": "real",
+   "game": [
+    -1,
+    -2.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.25,
+     -2.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1255",
+    "name": "Prithviraj Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 57,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RL-S1",
+   "name": "Rajdhani Gymkhana",
+   "nameKind": "insp",
+   "game": [
+    -2.375,
+    -1.625
+   ],
+   "limM": 300,
+   "must": true,
+   "tier": "S",
+   "rects": [
+    [
+     -2.5,
+     -1.75,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0638",
+    "name": "Safdarjung Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RL-S2",
+   "name": "Rajdhani Golf Club",
+   "nameKind": "insp",
+   "game": [
+    0.75,
+    -1.875
+   ],
+   "limM": 300,
+   "must": true,
+   "tier": "S",
+   "rects": [
+    [
+     0.5,
+     -2,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0746",
+    "name": "(unnamed link)",
+    "cls": "link",
+    "source": "real",
+    "distM": 58,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RL-S3",
+   "name": "The bungalow on Amaltas Lane",
+   "nameKind": "insp",
+   "game": [
+    -1.125,
+    -0.875
+   ],
+   "limM": 300,
+   "must": true,
+   "tier": "S",
+   "rects": [
+    [
+     -1.25,
+     -1,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0217",
+    "name": "Janpath",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RL-H1",
+   "name": "Kartavya Path lawns",
+   "nameKind": "real",
+   "game": [
+    -1.125,
+    0
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "H",
+   "rects": [
+    [
+     -1.75,
+     -0.25,
+     1.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "KG-01",
+   "name": "ISBT",
+   "nameKind": "real",
+   "game": [
+    0,
+    6.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.25,
+     6,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0986",
+    "name": "Nityanand Marg",
+    "cls": "primary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "KG-02",
+   "name": "Kashmere Gate and Purza Bazaar",
+   "nameKind": "real",
+   "game": [
+    0,
+    5.875
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.25,
+     5.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0466",
+    "name": "Nicholson Road",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "KG-03",
+   "name": "Kashti Ghat",
+   "nameKind": "insp",
+   "game": [
+    1,
+    5.625
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     0.75,
+     5.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "KG-04",
+   "name": "Old Delhi station",
+   "nameKind": "real",
+   "game": [
+    -0.125,
+    5.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.25,
+     5.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 3,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "KG-S1",
+   "name": "Purana Yard",
+   "nameKind": "insp",
+   "game": [
+    1,
+    5.375
+   ],
+   "limM": 300,
+   "must": true,
+   "tier": "S",
+   "rects": [
+    [
+     0.75,
+     5.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "JP-01",
+   "name": "Laxmi Nagar market on Vikas Marg",
+   "nameKind": "real",
+   "game": [
+    3.625,
+    1.875
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     3.25,
+     1.75,
+     0.75,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H002",
+    "name": "Pushta Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "JP-02",
+   "name": "Kiran Mohalla",
+   "nameKind": "insp",
+   "game": [
+    3.5,
+    1.5
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     3.25,
+     1.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R0482",
+    "name": "Vikas Marg",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "JP-03",
+   "name": "Topper Gali",
+   "nameKind": "insp",
+   "game": [
+    3.875,
+    1.625
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     3.75,
+     1.5,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1484",
+    "name": "Mother Dairy Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 76,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "JP-04",
+   "name": "Gali Kabadi Wali",
+   "nameKind": "insp",
+   "game": [
+    4,
+    2.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     3.75,
+     2,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0651",
+    "name": "Vikas Marg",
+    "cls": "primary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "JP-05",
+   "name": "Bela basti",
+   "nameKind": "insp",
+   "game": [
+    3.25,
+    2.5
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     3,
+     2.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "H002",
+    "name": "Pushta Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "JP-H1",
+   "name": "Loha Pul",
+   "nameKind": "real",
+   "game": [
+    2,
+    5.625
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "H",
+   "rects": [
+    [
+     1.5,
+     5.5,
+     1,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1690",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "JP-H2",
+   "name": "Khadar tracks",
+   "nameKind": "insp",
+   "game": [
+    2.875,
+    3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "H",
+   "rects": [
+    [
+     2.75,
+     2.75,
+     0.25,
+     0.75
+    ]
+   ],
+   "road": {
+    "id": "H002",
+    "name": "Pushta Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 517,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "block",
+   "id": "SS-01",
+   "name": "AIIMS gates and the Seva hospital",
+   "nameKind": "real",
+   "game": [
+    -1.5,
+    -4
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.75,
+     -4.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R0167",
+    "name": "Aurobindo Marg",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "SS-02",
+   "name": "Fauji Market and Rajdhani Haat",
+   "nameKind": "insp",
+   "game": [
+    -1.5,
+    -3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -1.75,
+     -3.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1345",
+    "name": "Barapullah elevated road",
+    "cls": "link",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "SS-03",
+   "name": "Nalini Nagar Market",
+   "nameKind": "insp",
+   "game": [
+    -2.5,
+    -3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -2.75,
+     -3.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1772",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": false
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "block",
+   "id": "SS-04",
+   "name": "Gali Qawwal, Nizamuddin",
+   "nameKind": "insp",
+   "game": [
+    1.25,
+    -2.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     1,
+     -2.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0344",
+    "name": "(unnamed link)",
+    "cls": "link",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "SS-05",
+   "name": "Humayun's Tomb forecourt",
+   "nameKind": "real",
+   "game": [
+    2,
+    -2.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     1.75,
+     -2.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0237",
+    "name": "Mathura Road",
+    "cls": "primary",
+    "source": "real",
+    "distM": 264,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "block",
+   "id": "SS-06",
+   "name": "Nizamuddin station",
+   "nameKind": "real",
+   "game": [
+    2.375,
+    -2.5
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     2.25,
+     -2.75,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R1411",
+    "name": "Ring Road",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 216,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "block",
+   "id": "SS-07",
+   "name": "Rangrez Gali",
+   "nameKind": "insp",
+   "game": [
+    -0.375,
+    -3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -0.5,
+     -3.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1408",
+    "name": "Jor Bagh Road",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 53,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "HM-01",
+   "name": "Talaab Wali Gali",
+   "nameKind": "insp",
+   "game": [
+    -2.375,
+    -4.5
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -2.5,
+     -4.75,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R0457",
+    "name": "Hauz Khas road",
+    "cls": "residential",
+    "source": "blended",
+    "distM": 67,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "HM-02",
+   "name": "Hauz Khas tank and madrasa ruins",
+   "nameKind": "real",
+   "game": [
+    -2.625,
+    -4.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -2.75,
+     -4.75,
+     0.25,
+     0.75
+    ]
+   ],
+   "road": {
+    "id": "R1897",
+    "name": "Ring Road",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 310,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "block",
+   "id": "HM-03",
+   "name": "Qutub complex",
+   "nameKind": "real",
+   "game": [
+    -2.5,
+    -6
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -2.75,
+     -6.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R0110",
+    "name": "Aurobindo Marg",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "HM-04",
+   "name": "Phoolwalon ki Gali",
+   "nameKind": "insp",
+   "game": [
+    -3,
+    -6.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -3.25,
+     -6.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0599",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "HM-05",
+   "name": "Archaeological Park: the stepwell and the twin tomb",
+   "nameKind": "real",
+   "game": [
+    -2.5,
+    -6.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -2.75,
+     -6.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1894",
+    "name": "Aurobindo Marg",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 109,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "HM-06",
+   "name": "Sanjay Van edge and the Lal Kot walls",
+   "nameKind": "real",
+   "game": [
+    -3.75,
+    -5.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -4,
+     -5.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H004",
+    "name": "MG Road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 674,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "block",
+   "id": "HM-07",
+   "name": "Shehnai Farms",
+   "nameKind": "insp",
+   "game": [
+    -4.125,
+    -6.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -4.25,
+     -6.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H004",
+    "name": "MG Road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "HM-S1",
+   "name": "Khanna's farmhouse, Amrai Lane",
+   "nameKind": "insp",
+   "game": [
+    -3.375,
+    -5.625
+   ],
+   "limM": 300,
+   "must": true,
+   "tier": "S",
+   "rects": [
+    [
+     -3.5,
+     -5.75,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H004",
+    "name": "MG Road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 364,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "block",
+   "id": "AR-01",
+   "name": "Terminal 3 forecourt",
+   "nameKind": "real",
+   "game": [
+    -7.25,
+    -3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -7.5,
+     -3.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0496",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "AR-02",
+   "name": "Udaan City hotel block",
+   "nameKind": "insp",
+   "game": [
+    -6.375,
+    -3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -6.5,
+     -3.5,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H001",
+    "name": "Airport road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "AR-03",
+   "name": "Mehmaanpur",
+   "nameKind": "insp",
+   "game": [
+    -5.375,
+    -3.25
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -5.5,
+     -3.5,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R0239",
+    "name": "NH-48",
+    "cls": "motorway",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "AR-S1",
+   "name": "The apron and the perimeter road",
+   "nameKind": "real",
+   "game": [
+    -7.875,
+    -2.75
+   ],
+   "limM": 300,
+   "must": true,
+   "tier": "S",
+   "rects": [
+    [
+     -8.25,
+     -3,
+     0.75,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R0514",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 167,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "AR-H1",
+   "name": "Dhaula Kuan cloverleaf",
+   "nameKind": "real",
+   "game": [
+    -4.75,
+    -1.625
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "H",
+   "rects": [
+    [
+     -5,
+     -1.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0198",
+    "name": "NH-48",
+    "cls": "trunk",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "GG-01",
+   "name": "Cyber Adda",
+   "nameKind": "insp",
+   "game": [
+    -6.75,
+    -6.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -7,
+     -6.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0502",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "GG-02",
+   "name": "Cyber City towers and Tower 9",
+   "nameKind": "real",
+   "game": [
+    -6.75,
+    -6
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -7,
+     -6.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R1198",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "GG-03",
+   "name": "Jhatpat Gali",
+   "nameKind": "insp",
+   "game": [
+    -6.375,
+    -6.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -6.5,
+     -6.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0706",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "GG-04",
+   "name": "Mall Mile",
+   "nameKind": "insp",
+   "game": [
+    -6.25,
+    -6.625
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -6.5,
+     -6.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H004",
+    "name": "MG Road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "GG-H1",
+   "name": "Sector 99A",
+   "nameKind": "insp",
+   "game": [
+    -7.25,
+    -6.75
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "H",
+   "rects": [
+    [
+     -7.5,
+     -7,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R1193",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "GG-H2",
+   "name": "Border Naka",
+   "nameKind": "insp",
+   "game": [
+    -6.125,
+    -5.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "H",
+   "rects": [
+    [
+     -6.25,
+     -5.5,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0494",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RG-01",
+   "name": "Malcha Mahal",
+   "nameKind": "real",
+   "game": [
+    -3.625,
+    -0.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -3.75,
+     -0.5,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H006",
+    "name": "Bistdari Road",
+    "cls": "residential",
+    "source": "invented",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a1499487698",
+    "name": "Malcha Mahal",
+    "real": [
+     -4.729,
+     -0.368
+    ],
+    "offM": 66
+   }
+  },
+  {
+   "kind": "block",
+   "id": "RG-03",
+   "name": "Purani Rangshala",
+   "nameKind": "insp",
+   "game": [
+    -3.625,
+    1.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -3.75,
+     1.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0140",
+    "name": "Upper Ridge Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a2242441482",
+    "name": "Rabindra Rangshala",
+    "real": [
+     -3.02,
+     2.819
+    ],
+    "offM": 2532
+   }
+  },
+  {
+   "kind": "block",
+   "id": "RG-04",
+   "name": "Bhuli Bhatiyari ka Mahal",
+   "nameKind": "real",
+   "game": [
+    -2.625,
+    3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -2.75,
+     3,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0570",
+    "name": "Upper Ridge Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RG-H1",
+   "name": "Upper Ridge Road: the crest lookout",
+   "nameKind": "real",
+   "game": [
+    -3.875,
+    0.625
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "H",
+   "rects": [
+    [
+     -4,
+     0.5,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0420",
+    "name": "Upper Ridge Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "block",
+   "id": "RG-02",
+   "name": "The Hanuman statue block",
+   "nameKind": "real",
+   "game": [
+    -2.375,
+    3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "tier": "A",
+   "rects": [
+    [
+     -2.5,
+     3.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0169",
+    "name": "Panchkuian Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Kucha Gulab Rai",
+   "name": "Kucha Gulab Rai",
+   "nameKind": "insp",
+   "game": [
+    -0.25,
+    4.625
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the kuchas south of Chandni Chowk (the story's own name)",
+   "what": "lane",
+   "block": "PD-06",
+   "rects": [
+    [
+     -0.5,
+     4.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Kucha Shayar",
+   "name": "Kucha Shayar",
+   "nameKind": "insp",
+   "game": [
+    -0.25,
+    4.625
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Ballimaran, the poet's lane",
+   "what": "lane",
+   "block": "PD-06",
+   "rects": [
+    [
+     -0.5,
+     4.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Jhalar Bazaar",
+   "name": "Jhalar Bazaar",
+   "nameKind": "insp",
+   "game": [
+    0.25,
+    4.625
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Kinari Bazaar",
+   "what": "lane market",
+   "block": "PD-05",
+   "rects": [
+    [
+     0,
+     4.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Kucha Zargaran",
+   "name": "Kucha Zargaran",
+   "nameKind": "insp",
+   "game": [
+    0.25,
+    4.625
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Dariba Kalan",
+   "what": "lane market",
+   "block": "PD-05",
+   "rects": [
+    [
+     0,
+     4.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Gali Tawe Wali",
+   "name": "Gali Tawe Wali",
+   "nameKind": "insp",
+   "game": [
+    0.25,
+    4.625
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Gali Paranthe Wali",
+   "what": "food lane",
+   "block": "PD-05",
+   "rects": [
+    [
+     0,
+     4.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Meethi Baoli",
+   "name": "Meethi Baoli",
+   "nameKind": "insp",
+   "game": [
+    -0.75,
+    4.875
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Khari Baoli",
+   "what": "wholesale market",
+   "block": "PD-04",
+   "rects": [
+    [
+     -1,
+     4.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Katra Girdhari",
+   "name": "Katra Girdhari",
+   "nameKind": "insp",
+   "game": [
+    -0.75,
+    4.875
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Gadodia Market",
+   "what": "courtyard market",
+   "block": "PD-04",
+   "rects": [
+    [
+     -1,
+     4.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Katra Resham",
+   "name": "Katra Resham",
+   "nameKind": "insp",
+   "game": [
+    -0.25,
+    4.875
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Katra Neel",
+   "what": "cloth katra",
+   "block": "PD-03",
+   "rects": [
+    [
+     -0.5,
+     4.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Kagazi Bazaar",
+   "name": "Kagazi Bazaar",
+   "nameKind": "insp",
+   "game": [
+    -0.125,
+    4.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Chawri Bazar",
+   "what": "market street and Metro station",
+   "block": "PD-07",
+   "rects": [
+    [
+     -0.5,
+     4,
+     0.75,
+     0.25
+    ],
+    [
+     -0.25,
+     4.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Kitab Sadak",
+   "name": "Kitab Sadak",
+   "nameKind": "insp",
+   "game": [
+    -0.125,
+    4.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Nai Sarak",
+   "what": "book street",
+   "block": "PD-07",
+   "rects": [
+    [
+     -0.5,
+     4,
+     0.75,
+     0.25
+    ],
+    [
+     -0.25,
+     4.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Guru Mangal Akhada",
+   "name": "Guru Mangal Akhada",
+   "nameKind": "insp",
+   "game": [
+    -0.125,
+    4.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the old city's wrestling akhadas",
+   "what": "akhada",
+   "block": "PD-07",
+   "rects": [
+    [
+     -0.5,
+     4,
+     0.75,
+     0.25
+    ],
+    [
+     -0.25,
+     4.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Bazaar Dastarkhwan",
+   "name": "Bazaar Dastarkhwan",
+   "nameKind": "insp",
+   "game": [
+    0.5,
+    3.875
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Matia Mahal and Urdu Bazaar",
+   "what": "food lanes",
+   "block": "PD-09",
+   "rects": [
+    [
+     0.25,
+     3.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Sitara Bazaar",
+   "name": "Sitara Bazaar",
+   "nameKind": "insp",
+   "game": [
+    0.875,
+    4.25
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Meena Bazaar",
+   "what": "stall market",
+   "block": "PD-10",
+   "rects": [
+    [
+     0.75,
+     4,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Itwar Bazaar",
+   "name": "Itwar Bazaar",
+   "nameKind": "insp",
+   "game": [
+    0.875,
+    4.25
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Sunday chor bazaar",
+   "what": "flea market",
+   "block": "PD-10",
+   "rects": [
+    [
+     0.75,
+     4,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Radio Market",
+   "name": "Radio Market",
+   "nameKind": "insp",
+   "game": [
+    0.75,
+    4.75
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Lajpat Rai Market",
+   "what": "electronics market",
+   "block": "PD-01",
+   "rects": [
+    [
+     0.5,
+     4.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Roshni Mahal",
+   "name": "Roshni Mahal",
+   "nameKind": "insp",
+   "game": [
+    0.25,
+    4.875
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Bhagirath Palace",
+   "what": "electrical market",
+   "block": "PD-02",
+   "rects": [
+    [
+     0,
+     4.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Itwari Kitab Bazaar",
+   "name": "Itwari Kitab Bazaar",
+   "nameKind": "insp",
+   "game": [
+    1,
+    3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Daryaganj Sunday book market",
+   "what": "pavement market",
+   "block": "PD-11",
+   "rects": [
+    [
+     0.75,
+     3,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Dilruba Talkies",
+   "name": "Dilruba Talkies",
+   "nameKind": "insp",
+   "game": [
+    1,
+    3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Delite cinema",
+   "what": "cinema",
+   "block": "PD-11",
+   "rects": [
+    [
+     0.75,
+     3,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Musafir Bazaar",
+   "name": "Musafir Bazaar",
+   "nameKind": "insp",
+   "game": [
+    -1.375,
+    3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Paharganj Main Bazaar",
+   "what": "bazaar street",
+   "block": "ST-03",
+   "rects": [
+    [
+     -1.75,
+     3,
+     0.75,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Sarai Road",
+   "name": "Sarai Road",
+   "nameKind": "insp",
+   "game": [
+    -1.25,
+    3.625
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Arakashan Road",
+   "what": "hotel street",
+   "block": "ST-04",
+   "rects": [
+    [
+     -1.5,
+     3.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Gali Imli Wali",
+   "name": "Gali Imli Wali",
+   "nameKind": "insp",
+   "game": [
+    -1.25,
+    3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Paharganj back lanes",
+   "what": "lane",
+   "block": "ST-05",
+   "rects": [
+    [
+     -1.5,
+     3.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Patri Wali Basti",
+   "name": "Patri Wali Basti",
+   "nameKind": "insp",
+   "game": [
+    -1.375,
+    4.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "rail-side bastis by the New Delhi yards",
+   "what": "basti",
+   "block": "ST-06",
+   "rects": [
+    [
+     -1.5,
+     4,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Vimla Market",
+   "name": "Vimla Market",
+   "nameKind": "insp",
+   "game": [
+    -0.5,
+    3.5
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Kamla Market",
+   "what": "market",
+   "block": "ST-01",
+   "rects": [
+    [
+     -0.75,
+     3.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Patal Bazaar",
+   "name": "Patal Bazaar",
+   "nameKind": "insp",
+   "game": [
+    -1,
+    1.875
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Palika Bazaar",
+   "what": "underground market",
+   "block": "CP-04",
+   "rects": [
+    [
+     -1.25,
+     1.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Pahadi Market",
+   "name": "Pahadi Market",
+   "nameKind": "insp",
+   "game": [
+    -1,
+    1.625
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Janpath stall market",
+   "what": "stall market",
+   "block": "CP-05",
+   "rects": [
+    [
+     -1.25,
+     1.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Shanti Market",
+   "name": "Shanti Market",
+   "nameKind": "insp",
+   "game": [
+    -0.625,
+    2.25
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Shankar Market",
+   "what": "market",
+   "block": "CP-03",
+   "rects": [
+    [
+     -0.75,
+     2,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Mishti Market",
+   "name": "Mishti Market",
+   "nameKind": "insp",
+   "game": null,
+   "must": false,
+   "inspiredBy": "Bengali Market",
+   "what": "food market",
+   "note": "no block of its own in the sheet (CP edge): placed in step 2"
+  },
+  {
+   "kind": "name",
+   "id": "Rajmahal Cinema",
+   "name": "Rajmahal Cinema",
+   "nameKind": "insp",
+   "game": [
+    -1.375,
+    2.25
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Regal",
+   "what": "cinema",
+   "block": "CP-02",
+   "rects": [
+    [
+     -1.5,
+     2,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Thana Indraprastha",
+   "name": "Thana Indraprastha",
+   "nameKind": "insp",
+   "game": [
+    1.25,
+    1.75
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the police station at IP Estate",
+   "what": "police station",
+   "block": "IT-01",
+   "rects": [
+    [
+     1,
+     1.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Kotla Stadium",
+   "name": "Kotla Stadium",
+   "nameKind": "insp",
+   "game": [
+    1.5,
+    2.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the cricket stadium at Feroz Shah Kotla",
+   "what": "stadium",
+   "block": "IT-03",
+   "rects": [
+    [
+     1.25,
+     2.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Babu Colony",
+   "name": "Babu Colony",
+   "nameKind": "insp",
+   "game": null,
+   "must": false,
+   "inspiredBy": "government quarters around Minto Road and Kotla Road",
+   "what": "colony",
+   "note": "no block of its own in the sheet (IT, backdrop): placed in step 2"
+  },
+  {
+   "kind": "name",
+   "id": "Nawab Market",
+   "name": "Nawab Market",
+   "nameKind": "insp",
+   "game": [
+    -0.25,
+    -1.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Khan Market",
+   "what": "market",
+   "block": "RL-03",
+   "rects": [
+    [
+     -0.5,
+     -1.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1446",
+    "name": "Subramaniyam Bharti Marg",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Rajdhani Gymkhana",
+   "name": "Rajdhani Gymkhana",
+   "nameKind": "insp",
+   "game": [
+    -2.375,
+    -1.625
+   ],
+   "limM": 300,
+   "must": true,
+   "inspiredBy": "Delhi Gymkhana Club",
+   "what": "club",
+   "block": "RL-S1",
+   "rects": [
+    [
+     -2.5,
+     -1.75,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0638",
+    "name": "Safdarjung Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Rajdhani Golf Club",
+   "name": "Rajdhani Golf Club",
+   "nameKind": "insp",
+   "game": [
+    0.75,
+    -1.875
+   ],
+   "limM": 300,
+   "must": true,
+   "inspiredBy": "Delhi Golf Club",
+   "what": "club",
+   "block": "RL-S2",
+   "rects": [
+    [
+     0.5,
+     -2,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0746",
+    "name": "(unnamed link)",
+    "cls": "link",
+    "source": "real",
+    "distM": 58,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Amaltas Lane",
+   "name": "Amaltas Lane",
+   "nameKind": "insp",
+   "game": [
+    -1.125,
+    -0.875
+   ],
+   "limM": 300,
+   "must": true,
+   "inspiredBy": "the service lanes of the bungalow zone",
+   "what": "lane",
+   "block": "RL-S3",
+   "rects": [
+    [
+     -1.25,
+     -1,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0217",
+    "name": "Janpath",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Purza Bazaar",
+   "name": "Purza Bazaar",
+   "nameKind": "insp",
+   "game": [
+    0,
+    5.875
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Kashmere Gate motor parts market",
+   "what": "market",
+   "block": "KG-02",
+   "rects": [
+    [
+     -0.25,
+     5.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0466",
+    "name": "Nicholson Road",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Kashti Ghat",
+   "name": "Kashti Ghat",
+   "nameKind": "insp",
+   "game": [
+    1,
+    5.625
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Yamuna ghats by Kashmere Gate",
+   "what": "ghat",
+   "block": "KG-03",
+   "rects": [
+    [
+     0.75,
+     5.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Purana Yard",
+   "name": "Purana Yard",
+   "nameKind": "insp",
+   "game": [
+    1,
+    5.375
+   ],
+   "limM": 300,
+   "must": true,
+   "inspiredBy": "the Old Delhi station yard",
+   "what": "rail yard",
+   "block": "KG-S1",
+   "rects": [
+    [
+     0.75,
+     5.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Kiran Mohalla",
+   "name": "Kiran Mohalla",
+   "nameKind": "insp",
+   "game": [
+    3.5,
+    1.5
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the lanes of Laxmi Nagar",
+   "what": "mohalla",
+   "block": "JP-02",
+   "rects": [
+    [
+     3.25,
+     1.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R0482",
+    "name": "Vikas Marg",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Topper Gali",
+   "name": "Topper Gali",
+   "nameKind": "insp",
+   "game": [
+    3.875,
+    1.625
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Laxmi Nagar's coaching lanes",
+   "what": "lane",
+   "block": "JP-03",
+   "rects": [
+    [
+     3.75,
+     1.5,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1484",
+    "name": "Mother Dairy Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 76,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Gali Kabadi Wali",
+   "name": "Gali Kabadi Wali",
+   "nameKind": "insp",
+   "game": [
+    4,
+    2.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Shakarpur back lanes",
+   "what": "lane",
+   "block": "JP-04",
+   "rects": [
+    [
+     3.75,
+     2,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0651",
+    "name": "Vikas Marg",
+    "cls": "primary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Bela basti",
+   "name": "Bela basti",
+   "nameKind": "insp",
+   "game": [
+    3.25,
+    2.5
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the floodplain bastis (already invented in the story)",
+   "what": "basti",
+   "block": "JP-05",
+   "rects": [
+    [
+     3,
+     2.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "H002",
+    "name": "Pushta Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Khadar tracks",
+   "name": "Khadar tracks",
+   "nameKind": "insp",
+   "game": [
+    2.875,
+    3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Yamuna Khadar farm tracks",
+   "what": "tracks",
+   "block": "JP-H2",
+   "rects": [
+    [
+     2.75,
+     2.75,
+     0.25,
+     0.75
+    ]
+   ],
+   "road": {
+    "id": "H002",
+    "name": "Pushta Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 517,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "name",
+   "id": "Fauji Market",
+   "name": "Fauji Market",
+   "nameKind": "insp",
+   "game": [
+    -1.5,
+    -3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "INA Market",
+   "what": "market and Metro station",
+   "block": "SS-02",
+   "rects": [
+    [
+     -1.75,
+     -3.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1345",
+    "name": "Barapullah elevated road",
+    "cls": "link",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Rajdhani Haat",
+   "name": "Rajdhani Haat",
+   "nameKind": "insp",
+   "game": [
+    -1.5,
+    -3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Dilli Haat",
+   "what": "craft bazaar",
+   "block": "SS-02",
+   "rects": [
+    [
+     -1.75,
+     -3.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1345",
+    "name": "Barapullah elevated road",
+    "cls": "link",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Nalini Nagar Market",
+   "name": "Nalini Nagar Market",
+   "nameKind": "insp",
+   "game": [
+    -2.5,
+    -3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Sarojini Nagar market",
+   "what": "market and Metro station",
+   "block": "SS-03",
+   "rects": [
+    [
+     -2.75,
+     -3.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1772",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": false
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "name",
+   "id": "Gali Qawwal",
+   "name": "Gali Qawwal",
+   "nameKind": "insp",
+   "game": [
+    1.25,
+    -2.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the lane to the Nizamuddin shrine",
+   "what": "lane",
+   "block": "SS-04",
+   "rects": [
+    [
+     1,
+     -2.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0344",
+    "name": "(unnamed link)",
+    "cls": "link",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Rangrez Gali",
+   "name": "Rangrez Gali",
+   "nameKind": "insp",
+   "game": [
+    -0.375,
+    -3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Lodhi Colony mural streets",
+   "what": "street",
+   "block": "SS-07",
+   "rects": [
+    [
+     -0.5,
+     -3.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1408",
+    "name": "Jor Bagh Road",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 53,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Rajdhani Stadium",
+   "name": "Rajdhani Stadium",
+   "nameKind": "insp",
+   "game": null,
+   "must": false,
+   "inspiredBy": "the big stadium by the Barapullah",
+   "what": "stadium",
+   "note": "no block of its own in the sheet (SS, backdrop): placed in step 2"
+  },
+  {
+   "kind": "name",
+   "id": "Sethi Seva hospital",
+   "name": "Sethi Seva hospital",
+   "nameKind": "insp",
+   "game": [
+    -1.5,
+    -4
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "private trust hospitals near AIIMS (already invented)",
+   "what": "hospital",
+   "block": "SS-01",
+   "rects": [
+    [
+     -1.75,
+     -4.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R0167",
+    "name": "Aurobindo Marg",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Talaab Wali Gali",
+   "name": "Talaab Wali Gali",
+   "nameKind": "insp",
+   "game": [
+    -2.375,
+    -4.5
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the main lane of Hauz Khas Village",
+   "what": "lane",
+   "block": "HM-01",
+   "rects": [
+    [
+     -2.5,
+     -4.75,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R0457",
+    "name": "Hauz Khas road",
+    "cls": "residential",
+    "source": "blended",
+    "distM": 67,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Phoolwalon ki Gali",
+   "name": "Phoolwalon ki Gali",
+   "nameKind": "insp",
+   "game": [
+    -3,
+    -6.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Mehrauli bazaar (after the flower sellers' festival)",
+   "what": "bazaar street",
+   "block": "HM-04",
+   "rects": [
+    [
+     -3.25,
+     -6.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0599",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Amrai Lane",
+   "name": "Amrai Lane",
+   "nameKind": "insp",
+   "game": [
+    -3.375,
+    -5.625
+   ],
+   "limM": 300,
+   "must": true,
+   "inspiredBy": "the Mehrauli farmhouse lanes",
+   "what": "lane",
+   "block": "HM-S1",
+   "rects": [
+    [
+     -3.5,
+     -5.75,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H004",
+    "name": "MG Road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 364,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "name",
+   "id": "Shehnai Farms",
+   "name": "Shehnai Farms",
+   "nameKind": "insp",
+   "game": [
+    -4.125,
+    -6.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the MG Road wedding farmhouses",
+   "what": "venue",
+   "block": "HM-07",
+   "rects": [
+    [
+     -4.25,
+     -6.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H004",
+    "name": "MG Road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Udaan City",
+   "name": "Udaan City",
+   "nameKind": "insp",
+   "game": [
+    -6.375,
+    -3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Aerocity",
+   "what": "hotel district and Metro station",
+   "block": "AR-02",
+   "rects": [
+    [
+     -6.5,
+     -3.5,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H001",
+    "name": "Airport road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Mehmaanpur",
+   "name": "Mehmaanpur",
+   "nameKind": "insp",
+   "game": [
+    -5.375,
+    -3.25
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Mahipalpur",
+   "what": "hotel strip",
+   "block": "AR-03",
+   "rects": [
+    [
+     -5.5,
+     -3.5,
+     0.25,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R0239",
+    "name": "NH-48",
+    "cls": "motorway",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Dilli International, Terminal 3",
+   "name": "Dilli International, Terminal 3",
+   "nameKind": "insp",
+   "game": [
+    -7.25,
+    -3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the airport (its real name carries a politician's name)",
+   "what": "airport",
+   "block": "AR-01",
+   "rects": [
+    [
+     -7.5,
+     -3.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0496",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Cyber Adda",
+   "name": "Cyber Adda",
+   "nameKind": "insp",
+   "game": [
+    -6.75,
+    -6.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Cyber Hub",
+   "what": "food court",
+   "block": "GG-01",
+   "rects": [
+    [
+     -7,
+     -6.5,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0502",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Jhatpat Gali",
+   "name": "Jhatpat Gali",
+   "nameKind": "insp",
+   "game": [
+    -6.375,
+    -6.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "service lanes behind the Cyber City towers",
+   "what": "lane",
+   "block": "GG-03",
+   "rects": [
+    [
+     -6.5,
+     -6.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0706",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Mall Mile",
+   "name": "Mall Mile",
+   "nameKind": "insp",
+   "game": [
+    -6.25,
+    -6.625
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the MG Road malls",
+   "what": "mall strip and Metro station",
+   "block": "GG-04",
+   "rects": [
+    [
+     -6.5,
+     -6.75,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "H004",
+    "name": "MG Road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Sector 99A",
+   "name": "Sector 99A",
+   "nameKind": "insp",
+   "game": [
+    -7.25,
+    -6.75
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Gurugram's unfinished sectors",
+   "what": "sector",
+   "block": "GG-H1",
+   "rects": [
+    [
+     -7.5,
+     -7,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "id": "R1193",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Border Naka",
+   "name": "Border Naka",
+   "nameKind": "insp",
+   "game": [
+    -6.125,
+    -5.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Delhi and Haryana border toll",
+   "what": "police post",
+   "block": "GG-H2",
+   "rects": [
+    [
+     -6.25,
+     -5.5,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0494",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Purani Rangshala",
+   "name": "Purani Rangshala",
+   "nameKind": "insp",
+   "game": [
+    -3.625,
+    1.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the abandoned open-air theatre on the Ridge",
+   "what": "ruin",
+   "block": "RG-03",
+   "rects": [
+    [
+     -3.75,
+     1.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0140",
+    "name": "Upper Ridge Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true,
+   "osm": {
+    "id": "a2242441482",
+    "name": "Rabindra Rangshala",
+    "real": [
+     -3.02,
+     2.819
+    ],
+    "offM": 2532
+   }
+  },
+  {
+   "kind": "name",
+   "id": "Chhota Phatak",
+   "name": "Chhota Phatak",
+   "nameKind": "insp",
+   "game": [
+    -0.375,
+    -3.125
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "the Sewa Nagar level crossing on the ring railway",
+   "what": "level crossing",
+   "block": "SS-07",
+   "rects": [
+    [
+     -0.5,
+     -3.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R1408",
+    "name": "Jor Bagh Road",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 53,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Yard Phatak",
+   "name": "Yard Phatak",
+   "nameKind": "insp",
+   "game": [
+    1,
+    5.375
+   ],
+   "limM": 300,
+   "must": true,
+   "inspiredBy": "goods siding crossings in old rail yards",
+   "what": "level crossing",
+   "block": "KG-S1",
+   "rects": [
+    [
+     0.75,
+     5.25,
+     0.5,
+     0.25
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Hanuman Murti (Metro)",
+   "name": "Hanuman Murti (Metro)",
+   "nameKind": "insp",
+   "game": [
+    -2.375,
+    3.375
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Jhandewalan station",
+   "what": "Metro station",
+   "block": "RG-02",
+   "rects": [
+    [
+     -2.5,
+     3.25,
+     0.25,
+     0.25
+    ]
+   ],
+   "road": {
+    "id": "R0169",
+    "name": "Panchkuian Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "name",
+   "id": "Connaught Place (Metro)",
+   "name": "Connaught Place (Metro)",
+   "nameKind": "insp",
+   "game": [
+    -1,
+    2.25
+   ],
+   "limM": 150,
+   "must": true,
+   "inspiredBy": "Rajiv Chowk station (the real name carries a politician's name)",
+   "what": "Metro station",
+   "block": "CP-01",
+   "rects": [
+    [
+     -1.25,
+     2,
+     0.5,
+     0.5
+    ]
+   ],
+   "road": {
+    "name": "baked pilot street",
+    "distM": 0,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:Kashmere Gate",
+   "name": "Kashmere Gate (Yellow Line)",
+   "nameKind": "real",
+   "game": [
+    -0.12,
+    6.05
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R1091",
+    "name": "Lothiyan Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 69,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:Chandni Chowk",
+   "name": "Chandni Chowk (Yellow Line)",
+   "nameKind": "real",
+   "game": [
+    0.087,
+    5.046
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 28,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:Kagazi Bazaar",
+   "name": "Kagazi Bazaar (Yellow Line)",
+   "nameKind": "insp",
+   "game": [
+    -0.287,
+    4.031
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 10,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:New Delhi",
+   "name": "New Delhi (Yellow Line)",
+   "nameKind": "real",
+   "game": [
+    -0.655,
+    3.39
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 83,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:Connaught Place",
+   "name": "Connaught Place (Yellow Line)",
+   "nameKind": "insp",
+   "game": [
+    -0.99,
+    2.2
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 88,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:Central Secretariat",
+   "name": "Central Secretariat (Yellow Line)",
+   "nameKind": "real",
+   "game": [
+    -1.35,
+    0.25
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R1485",
+    "name": "Doctor Rajendra Prasad Road",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 186,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:Fauji Market",
+   "name": "Fauji Market (Yellow Line)",
+   "nameKind": "insp",
+   "game": [
+    -1.6,
+    -3.3
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R1345",
+    "name": "Barapullah elevated road",
+    "cls": "link",
+    "source": "real",
+    "distM": 41,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:AIIMS",
+   "name": "AIIMS (Yellow Line)",
+   "nameKind": "real",
+   "game": [
+    -1.5,
+    -3.95
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R1086",
+    "name": "Aurobindo Marg",
+    "cls": "trunk",
+    "source": "real",
+    "distM": 182,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:Hauz Khas",
+   "name": "Hauz Khas (Yellow Line)",
+   "nameKind": "real",
+   "game": [
+    -1.55,
+    -4.75
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R0892",
+    "name": "Aurobindo Marg",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 37,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:Qutub Minar",
+   "name": "Qutub Minar (Yellow Line)",
+   "nameKind": "real",
+   "game": [
+    -2.35,
+    -5.75
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R1341",
+    "name": "Aurobindo Marg",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 40,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "Y:Mall Mile",
+   "name": "Mall Mile (Yellow Line)",
+   "nameKind": "insp",
+   "game": [
+    -6.17,
+    -6.6
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "H004",
+    "name": "MG Road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 90,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "B:Hanuman Murti",
+   "name": "Hanuman Murti (Blue Line)",
+   "nameKind": "insp",
+   "game": [
+    -2.4,
+    3.42
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R0169",
+    "name": "Panchkuian Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 52,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "B:RK Ashram Marg",
+   "name": "RK Ashram Marg (Blue Line)",
+   "nameKind": "real",
+   "game": [
+    -2.04,
+    2.92
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 48,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "B:Barakhamba Road",
+   "name": "Barakhamba Road (Blue Line)",
+   "nameKind": "real",
+   "game": [
+    -0.43,
+    1.87
+   ],
+   "limM": 250,
+   "must": false,
+   "note": "scenery only, no gate",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 9,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "B:Mandi House",
+   "name": "Mandi House (Blue Line)",
+   "nameKind": "real",
+   "game": [
+    0.465,
+    1.41
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 14,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "B:Supreme Court",
+   "name": "Supreme Court (Blue Line)",
+   "nameKind": "real",
+   "game": [
+    1.28,
+    1.17
+   ],
+   "limM": 250,
+   "must": false,
+   "note": "scenery only, no gate",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 48,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "B:Indraprastha",
+   "name": "Indraprastha (Blue Line)",
+   "nameKind": "real",
+   "game": [
+    1.97,
+    0.85
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 96,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "B:Laxmi Nagar",
+   "name": "Laxmi Nagar (Blue Line)",
+   "nameKind": "real",
+   "game": [
+    3.75,
+    1.92
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R0651",
+    "name": "Vikas Marg",
+    "cls": "primary",
+    "source": "real",
+    "distM": 29,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "A:Shivaji Stadium",
+   "name": "Shivaji Stadium (Airport Express)",
+   "nameKind": "real",
+   "game": [
+    -1.45,
+    2
+   ],
+   "limM": 250,
+   "must": false,
+   "note": "scenery only, no gate",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 15,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "A:Dhaula Kuan",
+   "name": "Dhaula Kuan (Airport Express)",
+   "nameKind": "real",
+   "game": [
+    -4.72,
+    -1.75
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R0198",
+    "name": "NH-48",
+    "cls": "trunk",
+    "source": "real",
+    "distM": 130,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "A:Udaan City",
+   "name": "Udaan City (Airport Express)",
+   "nameKind": "insp",
+   "game": [
+    -6.3,
+    -3.4
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "H001",
+    "name": "Airport road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 41,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "A:Terminal 3",
+   "name": "Terminal 3 (Airport Express)",
+   "nameKind": "real",
+   "game": [
+    -7.43,
+    -3.4
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R0496",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 159,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "V:Lal Qila",
+   "name": "Lal Qila (Violet Line)",
+   "nameKind": "real",
+   "game": [
+    0.705,
+    4.94
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 38,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "V:Jama Masjid",
+   "name": "Jama Masjid (Violet Line)",
+   "nameKind": "real",
+   "game": [
+    0.79,
+    4.13
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 104,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "V:Delhi Gate",
+   "name": "Delhi Gate (Violet Line)",
+   "nameKind": "real",
+   "game": [
+    1.108,
+    2.917
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 29,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "V:ITO",
+   "name": "ITO (Violet Line)",
+   "nameKind": "real",
+   "game": [
+    1.134,
+    1.695
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 20,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "V:Janpath",
+   "name": "Janpath (Violet Line)",
+   "nameKind": "real",
+   "game": [
+    -0.996,
+    1.236
+   ],
+   "limM": 250,
+   "must": false,
+   "note": "scenery only, no gate",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 8,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "V:Nawab Market",
+   "name": "Nawab Market (Violet Line)",
+   "nameKind": "insp",
+   "game": [
+    -0.3,
+    -1.35
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R1446",
+    "name": "Subramaniyam Bharti Marg",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 135,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "metro",
+   "id": "P:Nalini Nagar",
+   "name": "Nalini Nagar (Pink Line (short underground stretch))",
+   "nameKind": "insp",
+   "game": [
+    -2.56,
+    -3.25
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R1773",
+    "name": "Shri Vinayak Mandir Marg",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 244,
+    "joined": false
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "metro",
+   "id": "P:Nizamuddin",
+   "name": "Nizamuddin (Pink Line (short underground stretch))",
+   "nameKind": "insp",
+   "game": [
+    2.45,
+    -2.75
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R0529",
+    "name": "Barapullah elevated road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 350,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "metro",
+   "id": "R:Cyber City",
+   "name": "Cyber City (Rapid Metro)",
+   "nameKind": "real",
+   "game": [
+    -6.75,
+    -6.05
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R0493",
+    "name": "Road to Sector 56",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 11,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "rail station",
+   "id": "Old Delhi station",
+   "name": "Old Delhi station",
+   "nameKind": "real",
+   "game": [
+    -0.18,
+    5.32
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 73,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "rail station",
+   "id": "New Delhi station",
+   "name": "New Delhi station",
+   "nameKind": "real",
+   "game": [
+    -0.75,
+    3.22
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 82,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "rail station",
+   "id": "Nizamuddin station",
+   "name": "Nizamuddin station",
+   "nameKind": "real",
+   "game": [
+    2.35,
+    -2.69
+   ],
+   "limM": 250,
+   "must": true,
+   "note": "",
+   "road": {
+    "id": "R0529",
+    "name": "Barapullah elevated road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 365,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "rail station",
+   "id": "Tilak Bridge halt",
+   "name": "Tilak Bridge halt",
+   "nameKind": "real",
+   "game": [
+    0.78,
+    1.69
+   ],
+   "limM": 500,
+   "must": false,
+   "note": "a halt seen from the road",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 60,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "rail station",
+   "id": "Shivaji Bridge halt",
+   "name": "Shivaji Bridge halt",
+   "nameKind": "real",
+   "game": [
+    -0.27,
+    2.28
+   ],
+   "limM": 500,
+   "must": false,
+   "note": "a halt seen from the road",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 57,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "rail station",
+   "id": "Pragati Maidan halt",
+   "name": "Pragati Maidan halt",
+   "nameKind": "real",
+   "game": [
+    1.74,
+    0.35
+   ],
+   "limM": 500,
+   "must": false,
+   "note": "a halt seen from the road",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 62,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "rail station",
+   "id": "Sadar Bazar halt",
+   "name": "Sadar Bazar halt",
+   "nameKind": "real",
+   "game": [
+    -1.22,
+    5.01
+   ],
+   "limM": 500,
+   "must": false,
+   "note": "a halt seen from the road",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 63,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "rail station",
+   "id": "Lodhi Colony halt",
+   "name": "Lodhi Colony halt",
+   "nameKind": "real",
+   "game": [
+    -0.45,
+    -3.4
+   ],
+   "limM": 500,
+   "must": false,
+   "note": "a halt seen from the road",
+   "road": {
+    "id": "R1116",
+    "name": "Barapullah elevated road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 65,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "rail station",
+   "id": "Safdarjung halt",
+   "name": "Safdarjung halt",
+   "nameKind": "real",
+   "game": [
+    -2.3,
+    -2.85
+   ],
+   "limM": 500,
+   "must": false,
+   "note": "a halt seen from the road",
+   "road": {
+    "id": "R1510",
+    "name": "Brigadier Hoshiar Singh Marg",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 36,
+    "joined": false
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": true
+  },
+  {
+   "kind": "rail station",
+   "id": "Nalini Nagar halt",
+   "name": "Nalini Nagar halt",
+   "nameKind": "real",
+   "game": [
+    -2.75,
+    -3
+   ],
+   "limM": 500,
+   "must": false,
+   "note": "a halt seen from the road",
+   "road": {
+    "id": "R0505",
+    "name": "Brigadier Hoshiar Singh Marg",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 111,
+    "joined": false
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": true
+  },
+  {
+   "kind": "level crossing",
+   "id": "Chhota Phatak",
+   "name": "Chhota Phatak",
+   "nameKind": "insp",
+   "game": [
+    -0.3,
+    -3.37
+   ],
+   "limM": 200,
+   "must": true,
+   "road": {
+    "id": "R1116",
+    "name": "Barapullah elevated road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 47,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "level crossing",
+   "id": "Yard Phatak",
+   "name": "Yard Phatak",
+   "nameKind": "insp",
+   "game": [
+    1.12,
+    5.33
+   ],
+   "limM": 200,
+   "must": true,
+   "road": {
+    "name": "baked pilot street",
+    "distM": 9,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "AIIMS flyover and loops",
+   "name": "AIIMS flyover and loops",
+   "nameKind": "real",
+   "game": [
+    -1.48,
+    -3.94
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "fly",
+   "road": {
+    "id": "R1086",
+    "name": "Aurobindo Marg",
+    "cls": "trunk",
+    "source": "real",
+    "distM": 199,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "Barapullah elevated road",
+   "name": "Barapullah elevated road",
+   "nameKind": "real",
+   "game": [
+    0.43,
+    -3.14
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "fly",
+   "road": {
+    "id": "R1115",
+    "name": "Barapullah elevated road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 102,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "Moti Bagh flyover",
+   "name": "Moti Bagh flyover",
+   "nameKind": "real",
+   "game": [
+    -3.5,
+    -2.52
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "fly",
+   "road": {
+    "id": "R0262",
+    "name": "Ring Road",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 338,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "Dhaula Kuan interchange",
+   "name": "Dhaula Kuan interchange",
+   "nameKind": "real",
+   "game": [
+    -4.72,
+    -1.67
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "fly",
+   "road": {
+    "id": "R1352",
+    "name": "NH-48",
+    "cls": "trunk",
+    "source": "real",
+    "distM": 85,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "Mehmaanpur flyover",
+   "name": "Mehmaanpur flyover",
+   "nameKind": "real",
+   "game": [
+    -5.31,
+    -3.39
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "fly",
+   "road": {
+    "id": "R0239",
+    "name": "NH-48",
+    "cls": "motorway",
+    "source": "blended",
+    "distM": 30,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "T3 departures ramp",
+   "name": "T3 departures ramp",
+   "nameKind": "real",
+   "game": [
+    -7.3,
+    -3.3
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "fly",
+   "road": {
+    "id": "R0496",
+    "name": "(unnamed secondary)",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 8,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "Cyber City underpasses",
+   "name": "Cyber City underpasses",
+   "nameKind": "real",
+   "game": [
+    -6.25,
+    -6
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "tun",
+   "road": {
+    "id": "R0718",
+    "name": "Moulsari Road",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 205,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "IIT flyover",
+   "name": "IIT flyover",
+   "nameKind": "real",
+   "game": [
+    -1.55,
+    -4.75
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "fly",
+   "road": {
+    "id": "R0892",
+    "name": "Aurobindo Marg",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 37,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "Sarai Kale Khan flyovers",
+   "name": "Sarai Kale Khan flyovers",
+   "nameKind": "real",
+   "game": [
+    2.69,
+    -2.65
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "fly",
+   "road": {
+    "id": "R0300",
+    "name": "Ring Road",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 159,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "Nizamuddin bridge",
+   "name": "Nizamuddin bridge",
+   "nameKind": "real",
+   "game": [
+    2.8,
+    -1.48
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "bridge",
+   "road": {
+    "id": "R0741",
+    "name": "Nizamuddin bridge",
+    "cls": "motorway",
+    "source": "blended",
+    "distM": 18,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "Loha Pul",
+   "name": "Loha Pul",
+   "nameKind": "real",
+   "game": [
+    1.9,
+    5.56
+   ],
+   "limM": 400,
+   "must": true,
+   "what": "bridge",
+   "road": {
+    "id": "R1690",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 83,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "AIIMS subway",
+   "name": "AIIMS subway",
+   "nameKind": "real",
+   "game": [
+    -1.6,
+    -3.85
+   ],
+   "limM": 400,
+   "must": false,
+   "what": "tun",
+   "road": {
+    "id": "R1185",
+    "name": "Aurobindo Marg",
+    "cls": "link",
+    "source": "real",
+    "distM": 54,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "Airport Express tunnel",
+   "name": "Airport Express tunnel",
+   "nameKind": "real",
+   "game": [
+    -6.3,
+    -3.4
+   ],
+   "limM": 400,
+   "must": false,
+   "what": "tun",
+   "road": {
+    "id": "H001",
+    "name": "Airport road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 41,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "structure",
+   "id": "MG Road Metro viaduct",
+   "name": "MG Road Metro viaduct",
+   "nameKind": "real",
+   "game": [
+    -4.5,
+    -6.2
+   ],
+   "limM": 400,
+   "must": false,
+   "what": "fly",
+   "road": {
+    "id": "H004",
+    "name": "MG Road",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 111,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "closure",
+   "id": "Ring Road north",
+   "name": "Ring Road north",
+   "nameKind": "real",
+   "game": [
+    -0.15,
+    6.62
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Road works and a diversion back to ISBT",
+   "road": {
+    "id": "R0207",
+    "name": "(unnamed link)",
+    "cls": "link",
+    "source": "real",
+    "distM": 267,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "closure",
+   "id": "Blue Line and Pusa Road",
+   "name": "Blue Line and Pusa Road",
+   "nameKind": "real",
+   "game": [
+    -3.35,
+    3.52
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Dug up for Metro pillars",
+   "road": {
+    "id": "R0570",
+    "name": "Upper Ridge Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 725,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "closure",
+   "id": "Loha Pul east landing",
+   "name": "Loha Pul east landing",
+   "nameKind": "real",
+   "game": [
+    3.3,
+    5.8
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Closed by railway works",
+   "road": {
+    "id": "H002",
+    "name": "Pushta Road",
+    "cls": "secondary",
+    "source": "blended",
+    "distM": 610,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "closure",
+   "id": "Vikas Marg east",
+   "name": "Vikas Marg east",
+   "nameKind": "real",
+   "game": [
+    4.45,
+    1.95
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Metro works site, police barricade",
+   "road": {
+    "id": "R0292",
+    "name": "Vikas Marg",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 334,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "closure",
+   "id": "Expressway east of the Nizamuddin bridge",
+   "name": "Expressway east of the Nizamuddin bridge",
+   "nameKind": "real",
+   "game": [
+    3.55,
+    -1.45
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Closed by works",
+   "road": {
+    "id": "R1435",
+    "name": "Nizamuddin bridge",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 309,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "closure",
+   "id": "Ring Road south",
+   "name": "Ring Road south",
+   "nameKind": "real",
+   "game": [
+    2.85,
+    -3.1
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Flyover under repair",
+   "road": {
+    "id": "R0349",
+    "name": "Ring Road",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 215,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "closure",
+   "id": "Mathura Road south",
+   "name": "Mathura Road south",
+   "nameKind": "real",
+   "game": [
+    2.15,
+    -3.15
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Flyover works and a queue of trucks",
+   "road": {
+    "id": "R0328",
+    "name": "Mathura Road",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 17,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "closure",
+   "id": "Outer Ring Road at the IIT flyover",
+   "name": "Outer Ring Road at the IIT flyover",
+   "nameKind": "real",
+   "game": [
+    -1.4,
+    -4.85
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Deck closed, ramps barricaded",
+   "road": {
+    "id": "R0892",
+    "name": "Aurobindo Marg",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 210,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "closure",
+   "id": "NH-48 south",
+   "name": "NH-48 south",
+   "nameKind": "real",
+   "game": [
+    -6.45,
+    -7.3
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Toll plaza: closed lanes",
+   "road": {
+    "id": "R0493",
+    "name": "Road to Sector 56",
+    "cls": "secondary",
+    "source": "real",
+    "distM": 441,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "closure",
+   "id": "Airport perimeter",
+   "name": "Airport perimeter",
+   "nameKind": "real",
+   "game": [
+    -9.05,
+    -3.2
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Airport wall and double fence",
+   "road": {
+    "name": "baked pilot street",
+    "distM": 1000000000000,
+    "joined": true
+   },
+   "in": "pilot",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "closure",
+   "id": "Cantonment gates",
+   "name": "Cantonment gates",
+   "nameKind": "real",
+   "game": [
+    -5.75,
+    -1.35
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Army area, no entry",
+   "road": {
+    "id": "R0733",
+    "name": "NH-48",
+    "cls": "trunk",
+    "source": "blended",
+    "distM": 835,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": false,
+   "ok": false
+  },
+  {
+   "kind": "closure",
+   "id": "Geeta Colony bridge",
+   "name": "Geeta Colony bridge",
+   "nameKind": "real",
+   "game": [
+    2.6,
+    4.23
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Closed by bridge works",
+   "road": {
+    "id": "R0550",
+    "name": "(unnamed link)",
+    "cls": "link",
+    "source": "blended",
+    "distM": 233,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "closure",
+   "id": "Farm lanes south of MG Road",
+   "name": "Farm lanes south of MG Road",
+   "nameKind": "real",
+   "game": [
+    -3.25,
+    -7.05
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Locked farm gates",
+   "road": {
+    "id": "R0599",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 12,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  },
+  {
+   "kind": "closure",
+   "id": "Rail yard edge",
+   "name": "Rail yard edge",
+   "nameKind": "real",
+   "game": [
+    -1.75,
+    5.55
+   ],
+   "limM": 600,
+   "must": true,
+   "how": "Yard wall, ramp closed",
+   "road": {
+    "id": "R0389",
+    "name": "(unnamed tertiary)",
+    "cls": "tertiary",
+    "source": "real",
+    "distM": 355,
+    "joined": true
+   },
+   "in": "frame",
+   "reached": true,
+   "ok": true
+  }
+ ]
+}
