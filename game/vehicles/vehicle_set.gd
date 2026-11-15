@@ -1,0 +1,77 @@
+## The game's vehicle set (P2-054): which delivered models stand for which traffic mode and parked kind, per area kit,
+## with paints and wear (game/data/vehicles/vehicle_set.json). Models come through vehicle_models.gd by asset id; an
+## id that is not delivered is skipped, and when none is left for a mode the caller keeps its procedural stand-in
+## (game/scenes/standin/kit.gd), so nothing waits for art.
+##   pick(table, mode, kit, rng) -> {id, model, paint, wear} or {}
+##   mesh(pick, "traffic" | "parked") -> the painted mesh (shared per model, paint and wear)
+extends RefCounted
+
+const VehicleModels := preload("res://vehicles/vehicle_models.gd")
+const DATA := "res://data/vehicles/vehicle_set.json"
+
+static var _data := {}
+static var _mutex := Mutex.new()
+
+
+static func data() -> Dictionary:
+	_mutex.lock()
+	if _data.is_empty():
+		var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+		_data = j if j is Dictionary else {"models": {}, "traffic": {}, "parked": {}, "paints": {}}
+	var d := _data
+	_mutex.unlock()
+	return d
+
+
+## A weighted pick of a delivered model for `mode` of table "traffic" or "parked" in area kit `kit` ("" = default),
+## with its paint and wear drawn from the same rng. {} when no model of the mode is delivered.
+static func pick(table: String, mode: String, kit: String, rng: RandomNumberGenerator) -> Dictionary:
+	var d := data()
+	var modes: Dictionary = (d.get(table, {}) as Dictionary).get(mode, {})
+	var mix: Dictionary = modes.get(kit, modes.get("default", {}))
+	var ids: Array = []
+	var weights: Array = []
+	var total := 0.0
+	for id: String in mix:
+		if VehicleModels.model(id).is_empty():
+			continue
+		ids.append(id)
+		weights.append(float(mix[id]))
+		total += float(mix[id])
+	if ids.is_empty():
+		return {}
+	var r := rng.randf() * total
+	var chosen: String = ids[ids.size() - 1]
+	for i in ids.size():
+		r -= float(weights[i])
+		if r <= 0.0:
+			chosen = ids[i]
+			break
+	var info: Dictionary = (d.models as Dictionary).get(chosen, {})
+	var paints: Array = (d.get("paints", {}) as Dictionary).get(str(info.get("paints", "own")), [])
+	var paint := Color(str(paints[rng.randi_range(0, paints.size() - 1)])) if paints.size() > 0 else Color(0, 0, 0, 0)
+	var wr: Array = info.get("wear", [0.0, 0.0])
+	# wear in a few steps, so the material cache stays small
+	var wear := snappedf(rng.randf_range(float(wr[0]), float(wr[1])), 0.25)
+	return {"id": chosen, "model": VehicleModels.model(chosen), "paint": paint, "wear": wear}
+
+
+## The painted mesh of a pick: "traffic" (LOD0 with wheels, mesh LODs down to the far proxy) or "parked" (LOD1 base).
+static func mesh(p: Dictionary, which := "traffic") -> ArrayMesh:
+	return VehicleModels.painted(p.model, which, p.paint, float(p.wear))
+
+
+## The name players read for a model id: "<make> <name>" (invented; never a real brand).
+static func display_name(id: String) -> String:
+	var info: Dictionary = (data().models as Dictionary).get(id, {})
+	return ("%s %s" % [info.get("make", ""), info.get("name", "")]).strip_edges()
+
+
+## The parked mesh (LOD1 base, about 3k triangles, mesh LODs to the far proxy) for a parked kind (hatch, sedan, suv,
+## van, auto, scooter, moto) and paint variant, deterministic per variant, or null when none is delivered (keep the
+## stand-in). For the parked placement of P2-038 (game/world/systems/plot_dress.gd protos).
+static func parked(kind: String, variant: int, kit := "") -> ArrayMesh:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash([kind, variant, "parked"])
+	var pk := pick("parked", kind, kit, r)
+	return mesh(pk, "parked") if not pk.is_empty() else null

@@ -16,6 +16,7 @@ const DriveInput := preload("res://vehicles/drive_input.gd")
 const Tyre := preload("res://vehicles/tyre_model.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const KitGeo := preload("res://scenes/standin/geo.gd")
+const VehicleModels := preload("res://vehicles/vehicle_models.gd")
 ## How far below the wheel ray a settle looks for ground after place().
 ## What the body collides with: the world (1), vehicles (2) and characters on foot (4).
 const MASK := 7
@@ -74,6 +75,10 @@ var _si := PackedFloat32Array()
 var _spin := PackedFloat32Array()
 var _query := PhysicsRayQueryParameters3D.new()
 var _wheel_nodes: Array[Node3D] = []
+## The axle centre of each drawn model wheel at rest, in Lean space (NAN when the wheel is the stand-in cylinder).
+var _model_axle: Array[Vector3] = []
+## The delivered model drawn for this vehicle ("" for the stand-in body).
+var model_id := ""
 var _lean_node: Node3D
 var _built := false
 var _stepped := false
@@ -152,7 +157,7 @@ func setup(t: Tune) -> void:
 	_lean_node.name = "Lean"
 	_lean_node.position = Vector3(0, -t.ride_height(), 0)
 	add_child(_lean_node)
-	_build_body(t)
+	var model_wheels := _build_body(t)
 	_n = t.wheels.size()
 	for arr in [_hard, _r, _nrm, _axle, _fdir, wheel_hits]:
 		arr.resize(_n)
@@ -177,6 +182,24 @@ func setup(t: Tune) -> void:
 		var pivot := Node3D.new()
 		pivot.name = "Wheel%d" % i
 		pivot.position = _hard[i] - Vector3(0, t.rest, 0) - _lean_node.position
+		var mw := _match_wheel(model_wheels, _hard[i])
+		if not mw.is_empty():
+			# the model's own wheel at its own axle (in Lean space: Lean sits on the ground); the suspension moves it
+			_model_axle.append(mw.pos)
+			pivot.position = mw.pos
+			var wmi := MeshInstance3D.new()
+			wmi.name = "ModelWheel"
+			wmi.mesh = mw.mesh
+			pivot.add_child(wmi)
+			_lean_node.add_child(pivot)
+			_wheel_nodes.append(pivot)
+			continue
+		_model_axle.append(Vector3(NAN, NAN, NAN))
+		if model_id != "":
+			# the model's wheels are part of its body: the pivot only (no stand-in cylinder)
+			_lean_node.add_child(pivot)
+			_wheel_nodes.append(pivot)
+			continue
 		# the drawn wheel stands just proud of the body side (the physics hardpoint stays where the tune puts it); under
 		# a kit car body, where the kit draws its own wheels (their centre KIT_WHEEL_X out)
 		var side_x := KIT_WHEEL_X if _kit_car(t) else t.box_half.x - t.wheel_width * 0.5 + 0.025
@@ -207,8 +230,30 @@ func setup(t: Tune) -> void:
 
 ## The stand-in body: the kit's auto, scooter, hatch or sedan (origin on the ground, so it sits on the Lean node; the
 ## cars without their own wheels), or a plain body over the collision box with a cabin set back from the bonnet.
-func _build_body(t: Tune) -> void:
+## With a delivered model (tune.model) it draws that and answers its wheels [{pos, mesh}] (empty when the model's
+## wheel count differs from the tune's: the model's wheels then stay in its body and the stand-in wheels are hidden).
+func _build_body(t: Tune) -> Array:
 	var col := body_color if body_color.a > 0.0 else t.paint
+	if t.model != "":
+		var m := VehicleModels.model(t.model)
+		if not m.is_empty():
+			var km := MeshInstance3D.new()
+			km.name = "Body"
+			var paint := col if (t.model_paint or body_color.a > 0.0) else Color(0, 0, 0, 0)
+			var wheels: Array = m.wheels
+			var mesh_kind := "body" if wheels.size() == t.wheels.size() else "traffic"
+			km.mesh = VehicleModels.painted(m, mesh_kind, paint, 0.0)
+			_lean_node.add_child(km)
+			model_id = t.model
+			if mesh_kind == "traffic":
+				return []
+			var out := []
+			for w: Dictionary in wheels:
+				var wm: ArrayMesh = (w.mesh as ArrayMesh).duplicate()
+				for s in wm.get_surface_count():
+					wm.surface_set_material(s, VehicleModels.material(m, paint, 0.0))
+				out.append({"pos": w.pos, "mesh": wm})
+			return out
 	if t.body == "auto" or t.body == "scooter" or _kit_car(t):
 		var sink := KitGeo.Sink.new()
 		if t.body == "auto":
@@ -221,7 +266,7 @@ func _build_body(t: Tune) -> void:
 		km.name = "Body"
 		km.mesh = sink.to_mesh(Kit.materials())
 		_lean_node.add_child(km)
-		return
+		return []
 	var paint := StandardMaterial3D.new()
 	paint.albedo_color = col
 	paint.roughness = 0.45
@@ -249,6 +294,22 @@ func _build_body(t: Tune) -> void:
 	cabin.mesh = cm
 	cabin.position = Vector3(0, bottom + lower_h + cab_h * 0.5, h.z * 0.12) - _lean_node.position
 	_lean_node.add_child(cabin)
+	return []
+
+
+## The model wheel nearest a tune hardpoint on the same side ({} when there is none).
+func _match_wheel(wheels: Array, hard: Vector3) -> Dictionary:
+	var best := {}
+	var bd := INF
+	for w: Dictionary in wheels:
+		var p: Vector3 = w.pos
+		if absf(hard.x) > 0.05 and signf(p.x) != signf(hard.x):
+			continue
+		var d := absf(p.z - hard.z) + absf(p.x - hard.x) * 0.5
+		if d < bd:
+			bd = d
+			best = w
+	return best
 
 
 static func _kit_car(t: Tune) -> bool:
@@ -512,7 +573,10 @@ func _update_wheels(dt: float) -> void:
 		_lean_node.basis = Basis(Vector3.FORWARD, lean)
 	for i in _n:
 		var node := _wheel_nodes[i]
-		node.position = _hard[i] - Vector3(0, susp_len[i], 0) - _lean_node.position
+		if not is_nan(_model_axle[i].x):
+			node.position = _model_axle[i] + Vector3(0, tune.rest - susp_len[i], 0)
+		else:
+			node.position = _hard[i] - Vector3(0, susp_len[i], 0) - _lean_node.position
 		_spin[i] = wrapf(_spin[i] - fwd_speed * dt / tune.radius, -PI, PI)
 		var yaw := -input.steer if _steers[i] == 1 else 0.0
 		node.basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, _spin[i])

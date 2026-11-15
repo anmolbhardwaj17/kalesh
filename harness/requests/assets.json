@@ -3532,7 +3532,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:56.569Z"
+      "created": "2026-11-14T22:50:56.569Z",
+      "redo": {
+        "at": "2026-11-15T00:34:59.885Z",
+        "note": "Not used (P2-054): Duplicate type: the Bichhoo-N is the one big SUV; a second adds memory for little."
+      },
+      "review": {
+        "at": "2026-11-15T00:34:59.885Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): Duplicate type: the Bichhoo-N is the one big SUV; a second adds memory for little.",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_alto800",
@@ -3716,7 +3727,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:57.399Z"
+      "created": "2026-11-14T22:50:57.399Z",
+      "redo": {
+        "at": "2026-11-15T00:34:59.730Z",
+        "note": "Not used (P2-054): Kept the Classic 350 model instead: this one is a 1.5 million triangle single material scan that reads worse."
+      },
+      "review": {
+        "at": "2026-11-15T00:34:59.730Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): Kept the Classic 350 model instead: this one is a 1.5 million triangle single material scan that reads worse.",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_auto_rickshaw",
@@ -3785,7 +3807,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:57.762Z"
+      "created": "2026-11-14T22:50:57.762Z",
+      "redo": {
+        "at": "2026-11-15T00:34:59.806Z",
+        "note": "Not used (P2-054): One sedan is enough (owner: one great model per type): the Swish Desire covers it; this file also ships at a broken scale (1500 units long, a stray part)."
+      },
+      "review": {
+        "at": "2026-11-15T00:34:59.806Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): One sedan is enough (owner: one great model per type): the Swish Desire covers it; this file also ships at a broken scale (1500 units long, a stray part).",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_indian_bus",
@@ -3808,7 +3841,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:57.857Z"
+      "created": "2026-11-14T22:50:57.857Z",
+      "redo": {
+        "at": "2026-11-15T00:34:59.768Z",
+        "note": "Not used (P2-054): A cream and purple long-distance coach, not a Delhi city bus, and its 78 thin panel materials break up into holes from the 15 m level down. The DTC low-floor bus stays procedural until a city bus model arrives (card model_veh_dtc_lowfloor_bus)."
+      },
+      "review": {
+        "at": "2026-11-15T00:34:59.768Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): A cream and purple long-distance coach, not a Delhi city bus, and its 78 thin panel materials break up into holes from the 15 m level down. The DTC low-floor bus stays procedural until a city bus model arrives (card model_veh_dtc_lowfloor_bus).",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_indian_truck",
@@ -3831,7 +3875,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:57.922Z"
+      "created": "2026-11-14T22:50:57.922Z",
+      "redo": {
+        "at": "2026-11-15T01:38:46.423Z",
+        "note": "Not used (P2-054): Its hand-painted panels are see-through textures layered over the cab and body (18 materials marked metal); in the one-atlas bake the cab and boards draw dark at every distance, so the decoration that makes it a Delhi truck is lost. Trucks stay procedural until a cleaner truck model arrives (cards model_veh_water_tanker, model_veh_garbage_truck or a redo of this one)."
+      },
+      "review": {
+        "at": "2026-11-15T01:38:46.423Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): Its hand-painted panels are see-through textures layered over the cab and body (18 materials marked metal); in the one-atlas bake the cab and boards draw dark at every distance, so the decoration that makes it a Delhi truck is lost. Trucks stay procedural until a cleaner truck model arrives (cards model_veh_water_tanker, model_veh_garbage_truck or a redo of this one).",
+        "ingestedAt": "2026-11-15T01:27:16.300Z",
+        "removed": true
+      }
     },
     {
       "id": "model_veh_mini_truck",
@@ -3854,7 +3909,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:58.020Z"
+      "created": "2026-11-14T22:50:58.020Z",
+      "redo": {
+        "at": "2026-11-15T00:42:42.937Z",
+        "note": "Not used (P2-054): A flat, untextured red cab with toy proportions: it does not read as a Delhi loader (Tata Ace type) next to the real thing. Loaders stay procedural until a better model arrives (card model_veh_tata_ace)."
+      },
+      "review": {
+        "at": "2026-11-15T00:42:42.938Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): A flat, untextured red cab with toy proportions: it does not read as a Delhi loader (Tata Ace type) next to the real thing. Loaders stay procedural until a better model arrives (card model_veh_tata_ace).",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_ola_scooter",
@@ -3900,7 +3966,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:58.174Z"
+      "created": "2026-11-14T22:50:58.174Z",
+      "redo": {
+        "at": "2026-11-15T00:34:59.847Z",
+        "note": "Not used (P2-054): Duplicate type: a compact MPV next to the Yatriga and Nayova adds little; left out to keep the set lean."
+      },
+      "review": {
+        "at": "2026-11-15T00:34:59.847Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): Duplicate type: a compact MPV next to the Yatriga and Nayova adds little; left out to keep the set lean.",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_royal_enfield_b",
@@ -3946,7 +4023,18 @@
       ],
       "priority": 2,
       "batch": "vehicles submitted",
-      "created": "2026-11-14T22:50:58.335Z"
+      "created": "2026-11-14T22:50:58.335Z",
+      "redo": {
+        "at": "2026-11-15T02:22:03.767Z",
+        "note": "Not used (P2-054): Tested: a 2 million triangle single material scan; at the 12k traffic budget its one texture tears across the scan seams (the white cab is smeared with blue at 2 and 15 m, harness/reports/vehicles/ab_tata_truck.jpg). Trucks stay procedural until a modelled (not scanned) truck arrives."
+      },
+      "review": {
+        "at": "2026-11-15T02:22:03.767Z",
+        "verdict": "redo",
+        "note": "Not used (P2-054): Tested: a 2 million triangle single material scan; at the 12k traffic budget its one texture tears across the scan seams (the white cab is smeared with blue at 2 and 15 m, harness/reports/vehicles/ab_tata_truck.jpg). Trucks stay procedural until a modelled (not scanned) truck arrives.",
+        "ingestedAt": null,
+        "removed": false
+      }
     },
     {
       "id": "model_veh_dtc_lowfloor_bus",

@@ -1296,6 +1296,57 @@
         }
       ],
       "_note": "P2-010 look. One street shot per area kit at player height (kit_colonnade, kit_bazaar, kit_gali, kit_hotel, kit_office, kit_lutyens, kit_market, kit_hardware), the grime pair kit_wear_bazaar and kit_wear_lutyens, and kit_railings_close; the verifier reads them against each area sheet board and the respect rule. Fails only when a view draws no kit module or a tile is bad."
-    }
+    },
+    {
+      "name": "vehicle_street_cp",
+      "query": "spawn=cp_inner_circle",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/vehicle_street.js",
+          "timeout": 180000
+        }
+      ],
+      "_note": "P2-054: the vehicle set in a street: the traffic stand-in (50 agents within 100 m, seed 11) runs 5 s of sim near the spawn pin, then the chase camera view and a raised view down the street ahead (_high) are the shots; with the models on at least 30 agents use delivered models. The _before variants run with --vehicle-models=off (the procedural stand-ins) for the before and after pair."
+    },
+    {
+      "name": "vehicle_street_cp_before",
+      "query": "spawn=cp_inner_circle&vehicle-models=off",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/vehicle_street.js",
+          "timeout": 180000
+        }
+      ],
+      "_note": "P2-054: the vehicle set in a street: the traffic stand-in (50 agents within 100 m, seed 11) runs 5 s of sim near the spawn pin, then the chase camera view and a raised view down the street ahead (_high) are the shots; with the models on at least 30 agents use delivered models. The _before variants run with --vehicle-models=off (the procedural stand-ins) for the before and after pair."
+    },
+    {
+      "name": "vehicle_street_cc",
+      "query": "spawn=chandni_chowk_east",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/vehicle_street.js",
+          "timeout": 180000
+        }
+      ],
+      "_note": "P2-054: the vehicle set in a street: the traffic stand-in (50 agents within 100 m, seed 11) runs 5 s of sim near the spawn pin, then the chase camera view and a raised view down the street ahead (_high) are the shots; with the models on at least 30 agents use delivered models. The _before variants run with --vehicle-models=off (the procedural stand-ins) for the before and after pair."
+    },
+    {
+      "name": "vehicle_street_cc_before",
+      "query": "spawn=chandni_chowk_east&vehicle-models=off",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/vehicle_street.js",
+          "timeout": 180000
+        }
+      ],
+      "_note": "P2-054: the vehicle set in a street: the traffic stand-in (50 agents within 100 m, seed 11) runs 5 s of sim near the spawn pin, then the chase camera view and a raised view down the street ahead (_high) are the shots; with the models on at least 30 agents use delivered models. The _before variants run with --vehicle-models=off (the procedural stand-ins) for the before and after pair."
+    },
+    {"name": "vehicle_cost", "query": "light=afternoon&spawn=chandni_chowk_east", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/city_buildings_busiest.js", "timeout": 420000, "params": {"layers": ["Agent*"], "traffic": {"count": 60, "radius": 80, "seed": 3}, "budgetMs": 0.4, "shotPrefix": "vehicle_cost"}}], "_note": "P2-054 perf. The GPU cost of 60 traffic vehicles drawn from the delivered models (traffic('start') round each pose, 80 m) plus the player's auto in the busiest Chandni Chowk views: the frame with the traffic bodies shown minus hidden (stream layers Agent*), same ballast method as city_buildings_busiest; 0.4 ms at most (TECH.md vehicles line). Stands in for the 60 parked vehicles until P2-038 parking uses the set (parked draw LOD1, cheaper than traffic LOD0). Not in quick."},
+    {"name": "vehicle_cost_standin", "query": "light=afternoon&spawn=chandni_chowk_east&vehicle-models=off", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/city_buildings_busiest.js", "timeout": 420000, "params": {"layers": ["Agent*"], "traffic": {"count": 60, "radius": 80, "seed": 3}, "budgetMs": 0.4, "shotPrefix": "vehicle_cost_standin"}}], "_note": "P2-054 perf A/B. vehicle_cost with --vehicle-models=off: the same 60 traffic bodies as procedural stand-ins, for the before and after table. Not in quick."},
+    {"name": "vehicle_cost_parked", "query": "light=afternoon&spawn=chandni_chowk_east", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/city_buildings_busiest.js", "timeout": 420000, "params": {"layers": ["Agent*"], "traffic": {"count": 60, "radius": 80, "seed": 3, "mesh": "parked"}, "budgetMs": 0.2, "shotPrefix": "vehicle_cost_parked"}}], "_note": "P2-054 perf. As vehicle_cost, with every traffic body drawn by the parked mesh (traffic('start') mesh: parked, LOD1 base about 3k triangles with its own LODs): stands in for 60 parked vehicles plus the player's auto; 0.2 ms at most (the task's parked line). Not in quick."}
   ]
 }

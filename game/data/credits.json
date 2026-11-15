@@ -9,6 +9,90 @@
       "licenceFile": "res://characters/rig/LICENSE_UAL.txt",
       "since": "P1-023",
       "note": "P2-041: the locomotion clips in res://characters/rig/loco_clips.res (walk, jog, sprint, crouch walk, start, stop, turn) are built by this project from the library's clips (tools/characters/loco_build.mjs); no other source."
+    },
+    {
+      "id": "veh_auto_rickshaw",
+      "text": "Vehicle model \"Autorikshaw - Indian Tuk Tuk\" by bhagathartworks (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Bajrang Tez 3W",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/autorikshaw-indian-tuk-tuk-5775d012693741008acff9dad410e92d",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_alto800",
+      "text": "Vehicle model \"2020 Maruti Suzuki Alto 800\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Aalu 800",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2020-maruti-suzuki-alto-800-dad66ee4a05a4f51bd0b9bf64ba6d4ef",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_dzire",
+      "text": "Vehicle model \"2022 Maruti Suzuki Swift Dzire\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Swish Desire",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-maruti-suzuki-swift-dzire-95451c00cb2d48778f67d798167e7237",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_baleno",
+      "text": "Vehicle model \"2022 Maruti Suzuki Baleno\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Balloono",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-maruti-suzuki-baleno-438c1b0c1a4e4732aa1a3cbb505d19e5",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_ola_scooter",
+      "text": "Vehicle model \"OLA Electric Activa\" by nijjar creative (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Ullu E-Zip",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/ola-electric-activa-e1f193f3097344df851db30d07332257",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_royal_enfield_b",
+      "text": "Vehicle model \"Royal enfield classic 350\" by Mansoor (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Shahi Thumper 350",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/royal-enfield-classic-350-f6495bfbffe443e89c499a2ba8766c88",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_innova",
+      "text": "Vehicle model \"2013 - 2015 Toyota Kijang Innova 2.5 V [KUN40R]\" by boiledfish.vvti (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Tayoyo Nayova",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2013-2015-toyota-kijang-innova-25-v-kun40r-43a8142b29d542de817e9f64f5ec1846",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_ertiga",
+      "text": "Vehicle model \"2022 Suzuki Ertiga\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Yatriga",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-suzuki-ertiga-4f14afac3ac44ec4a2fb153e18452f8b",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_eeco",
+      "text": "Vehicle model \"2024 Maruti Suzuki Eeco\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Ekko",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2024-maruti-suzuki-eeco-6d1931e262534c96a096b2d18bbc54b9",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_ambassador",
+      "text": "Vehicle model \"Hindustan Ambassador\" by rSquare (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Rajpath Motors Embassy",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/hindustan-ambassador-a84ef7126b2b43adb7b4b28a4d42e5fb",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_scorpio_n",
+      "text": "Vehicle model \"2022 Mahindra Scorpio-N\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Mahabali Bichhoo-N",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8",
+      "since": "P2-054"
+    },
+    {
+      "id": "veh_ambulance",
+      "text": "Vehicle model \"Ambulance\" by RCC Design (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Zor Sevak Care",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/ambulance-1061168f9ec345db81cffb81c17f3649",
+      "since": "P2-054"
     }
   ]
 }

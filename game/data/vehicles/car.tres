@@ -18,3 +18,5 @@ gears = [37.0, 62.0, 88.0, 112.0, 132.0, 145.0]
 fade_share = 0.06
 shift_at = 0.93
 brake = 64.0
+model = "model_veh_ertiga"
+model_paint = false

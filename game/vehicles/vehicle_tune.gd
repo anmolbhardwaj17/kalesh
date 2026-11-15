@@ -26,6 +26,12 @@ extends Resource
 ## or "sedan" (the stand-in kit parts, game/scenes/standin/kit.gd, without their own wheels; the vehicle draws the
 ## wheels it steps). The look stand-in scenes drive the car tune with the "hatch" body (P1-044).
 @export var body := "box"
+## The owner's game-ready model drawn instead of the stand-in body when it is delivered (P2-054, an asset id in
+## public/assets/manifest.json, game/vehicles/vehicle_models.gd): the body over the Lean node, its own wheels at its own
+## axles. Visual only: the collision box and the wheel hardpoints stay the tune's.
+@export var model := ""
+## Repaint the model's paint with `paint` (false keeps the model's own colour).
+@export var model_paint := true
 @export var paint := Color(0.95, 0.76, 0.0)
 ## The chase camera view this vehicle starts in ("wide" or "close", GAME.md: the auto uses the close chase).
 @export var camera_view := "wide"
