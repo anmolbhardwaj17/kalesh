@@ -8,8 +8,20 @@
       "by": "builder (self score)",
       "sheet": "harness/reports/tunnels/compare_inside_owner_camera.jpg",
       "ab": "harness/reports/tunnels/ab_owner_textures.jpg",
-      "refs": ["harness/design/reference/owner/pragati_maidan_tunnel/02_inside_wave_murals_marigold_ceiling.jpg", "harness/design/reference/owner/pragati_maidan_tunnel/03_inside_painted_pillars_jet_fans.jpg"],
-      "scores": {"shape": 8, "size": 8, "material": 8, "wear": 8, "detail": 8, "mounting": 8, "light": 7, "game": 8},
+      "refs": [
+        "harness/design/reference/owner/pragati_maidan_tunnel/02_inside_wave_murals_marigold_ceiling.jpg",
+        "harness/design/reference/owner/pragati_maidan_tunnel/03_inside_painted_pillars_jet_fans.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 8,
+        "wear": 8,
+        "detail": 8,
+        "mounting": 8,
+        "light": 7,
+        "game": 8
+      },
       "average": 7.9,
       "pass": false,
       "notes": "Owner mural strips, asphalt with decals, ladder trays, cross channels with garlands, nose cap. Light is the weak line: the photo is brighter and whiter far down the tunnel, ours warmer and darker into its haze (the owner asked for the darker look in P2-032 attempt 3). The road is darker asphalt than the photo's pale surface (owner choice, P2-032)."
@@ -20,11 +32,123 @@
       "date": "2026-11-15",
       "by": "builder (self score)",
       "sheet": "harness/reports/tunnels/ab_owner_textures.jpg",
-      "refs": ["harness/design/reference/owner/pragati_maidan_tunnel/01_approach_ramp_mural_walls.jpg"],
-      "scores": {"shape": 8, "size": 8, "material": 9, "wear": 8, "detail": 9, "mounting": 8, "light": 8, "game": 8},
+      "refs": [
+        "harness/design/reference/owner/pragati_maidan_tunnel/01_approach_ramp_mural_walls.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 9,
+        "wear": 8,
+        "detail": 9,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
       "average": 8.25,
       "pass": true,
       "notes": "The owner's strip hung from the coping, tiers under it on the portal's 8 m walls."
+    },
+    {
+      "task": "P2-035",
+      "date": "2026-11-15",
+      "by": "builder (self score)",
+      "sheet": "harness/reports/roads/reality_sites.jpg",
+      "ab": "harness/reports/roads/ab_images.jpg",
+      "id": "road_surface_arterial",
+      "refs": [
+        "harness/design/areas/ito_board.jpg",
+        "harness/design/areas/janpath_board.jpg",
+        "harness/design/areas/cp_outer_circle_board.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7,
+        "game": 7
+      },
+      "average": 7.4,
+      "pass": false,
+      "notes": "Owner asphalt with anti-tiling and a macro layer, tyre lanes, patches, oil, cracks, damp patches, manholes, kerb gratings, worn dashed, centre and edge lines with repaint stretches, dust band at the kerbs. Below the bar: no lane arrows, bus lanes or yellow boxes; no corner dust at junction kerbs (junction faces have no kerb distance); the photos' asphalt is a lighter grey in sun."
+    },
+    {
+      "task": "P2-035",
+      "date": "2026-11-15",
+      "by": "builder (self score)",
+      "sheet": "harness/reports/roads/ba_close_day.jpg",
+      "ab": "harness/reports/roads/ab_images.jpg",
+      "id": "road_markings_zebra_stop",
+      "refs": [
+        "harness/design/areas/ito_board.jpg",
+        "harness/design/areas/cp_outer_circle_board.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7,
+        "wear": 8,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7,
+        "game": 7
+      },
+      "average": 7.5,
+      "pass": false,
+      "notes": "Zebra bars and stop lines with ragged uneven edges, chips through to the asphalt, fade, tyre scuffs, off-colour repaints; lit paint at night, no glow. Paint still reads a little bright and creamy in full sun."
+    },
+    {
+      "task": "P2-035",
+      "date": "2026-11-15",
+      "by": "builder (self score)",
+      "sheet": "harness/reports/roads/kerb_fix.jpg",
+      "ab": "harness/reports/roads/ab_images.jpg",
+      "id": "kerb_painted_black_yellow",
+      "refs": [
+        "harness/design/areas/ito_board.jpg",
+        "harness/design/areas/janpath_board.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 8,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7,
+        "game": 7
+      },
+      "average": 7.1,
+      "pass": false,
+      "notes": "Stripes per kerb stone run on over top and face, chips on the arris and low on the face, splash dirt and tyre scuffs at the foot, faded and repainted stones; filtered so nothing shimmers between two frames 4 cm apart. Shape is the bake's sharp box kerb (no rounded arris, no broken or missing stones)."
+    },
+    {
+      "task": "P2-035",
+      "date": "2026-11-15",
+      "by": "builder (self score)",
+      "sheet": "harness/reports/roads/reality_sites.jpg",
+      "ab": "harness/reports/roads/ab_images.jpg",
+      "id": "road_surface_old_city",
+      "refs": [
+        "harness/design/areas/chandni_chowk_galis_board.jpg",
+        "harness/design/areas/paharganj_station_board.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6
+      },
+      "average": 6.4,
+      "pass": false,
+      "notes": "No lane paint, heavier wear, wetter, open drains under slabs at the edge (drawn flat in the shader, no depth). Below the bar: the photos show patched concrete, setts and broken surfaces, not asphalt; the drain needs real geometry (follow-up)."
     }
   ]
 }

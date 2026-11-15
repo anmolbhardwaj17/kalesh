@@ -7,7 +7,9 @@
 ## vehicles, footpaths, the bazaar lane). Gameplay, camera and UI are untouched, and the default look never loads
 ## this file. Every sign, stencil and poster is invented (no real brands, parties or offices).
 ## --style-off=<a,b> switches features off to measure their cost: volfog, shimmer, dressing, lights, textures, decals,
-## ssao, ssil, glow, sunshadow (and shadow options nopcss, noblend, split2, near80, dshadow; ssq; p34 = P0-034 setup).
+## ssao, ssil, glow, sunshadow (and shadow options nopcss, noblend, split2, near80, dshadow; ssq; p34 = P0-034 setup),
+## roads (the city road surfaces of P2-035 back to the flat stand-ins) and roadimages (the road surfaces without the
+## owner's images: the procedural A/B).
 ## P0-037 lean path (_lean(), the performance target; realistic.gd turns it off): see environment() and setup_sun().
 extends "res://render/styles/stylised_grime.gd"
 
@@ -23,6 +25,7 @@ const NIGHT_SPECULAR := 0.62
 ## Light flat stand-ins at full night: albedo gain, and how far toward a cool grey (night_flat).
 const NIGHT_FLAT_GAIN := 0.76
 const NIGHT_FLAT_COOL := 0.5
+const RoadLook := preload("res://render/road_look.gd")
 ## A sky uniform change smaller than this (a colour channel or a number) is not worth a radiance rebuild.
 const SKY_EPS := 0.004
 const Geo := preload("res://scenes/standin/geo.gd")
@@ -78,6 +81,8 @@ var _hazes: Array = []
 var _shimmers: Array = []
 ## the street lamps node of the streamed city (P2-052), or null
 var _street_lamps: Node = null
+## the streamed city's road surfaces (P2-035, road_look.gd), made on the first tile road material
+var _roads: RoadLook = null
 
 
 ## Switch features off by name (cost measuring); rebuilds the materials.
@@ -467,6 +472,8 @@ func _relight_materials() -> void:
 			_sheen(tw)
 		elif tw.has_meta("day_albedo"):
 			_night_albedo(tw)
+	if _roads != null:
+		_roads.set_night(clampf(n, 0.0, 1.0), NIGHT_ROUGHNESS, NIGHT_SPECULAR)
 	win.set_shader_parameter("share", 0.0 if off.has("lights") else light.window_share)
 	var keep: Array = []
 	for e in _night_lights:
@@ -614,6 +621,36 @@ static func _has_devanagari(t: String) -> bool:
 		if c >= 0x0900 and c <= 0x097F:
 			return true
 	return false
+
+
+# ---------------------------------------------------------------- the city road surfaces (P2-035)
+
+
+## The streamed city's road materials (road, parking, gore, joint, marking, kerb: tile_mesh.gd TILE_META) get the road
+## shader of road_look.gd, toned from their flat twin; every other material as look B gives it.
+func material_for(original: Material) -> Material:
+	if original != null and original.has_meta("tile_material") and not off.has("roads"):
+		var name := str(original.get_meta("tile_material"))
+		if RoadLook.handles(name) and original is StandardMaterial3D:
+			if _roads == null:
+				_roads = RoadLook.new(not off.has("roadimages"))
+			var twin := _flat_twin(original)
+			var made: ShaderMaterial = _roads.material(name, twin.albedo_color)
+			_roads.set_night(clampf(float(light.night), 0.0, 1.0), NIGHT_ROUGHNESS, NIGHT_SPECULAR)
+			return made
+	return super(original)
+
+
+func poll() -> bool:
+	var done := super()
+	if _roads != null:
+		_roads.poll()
+	return done
+
+
+## The road surfaces' state for the debug state (null before the city's first road).
+func road_info() -> Variant:
+	return _roads.info() if _roads != null else null
 
 
 # ---------------------------------------------------------------- dressing
