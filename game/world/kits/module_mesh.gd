@@ -12,7 +12,9 @@ const PARAPET_H := 1.0
 ## the wall skin sits this far in front of the shell wall, so the two never fight for depth
 const SKIN := 0.05
 
-## part codes (kit_b.gdshader): tiling layers 0 to 7, then painted iron, atlas, sign board, dark interior
+## part codes (kit_b.gdshader): tiling layers 0 to 7, then painted iron, atlas, sign board, dark interior, and a room
+## seen through an opening by interior mapping (P2-056: UV is the opening's place on the room's front, v down; COLOR r
+## the room depth over its width / 4, g the class (0 shop, 1 window), b glass)
 const RENDER := 0
 const BRICK := 1
 const STONE := 2
@@ -25,6 +27,10 @@ const IRON := 8
 const ATLAS := 9
 const BOARD := 10
 const INTERIOR := 11
+const ROOM := 12
+## one of the owner's close range surface images (P2-082, kit_surfaces.gd): COLOR is data (Surf.paint), UV runs over
+## the image (v down)
+const SURF := 13
 ## colour modes: the vertex colour, the wall colour of the building times it, a kit accent per bay, a second accent
 const OWN := 0
 const WALL := 1
@@ -56,6 +62,11 @@ var fine := false
 var face := false
 ## the detail level of each quad, in order
 var levels := PackedByteArray()
+## contact grime (P2-082, kit shader): while true, quads no taller than GROUND_SPAN darken toward the street level (the
+## vertex alpha, 1 clean), so a wall foot, a step or a counter base sits in the dirt it collects
+var ground := false
+const GROUND_H := 0.5
+const GROUND_SPAN := 0.75
 
 
 func paint(part_code: int, colour_mode: int, colour := Color(1, 1, 1)) -> void:
@@ -65,7 +76,7 @@ func paint(part_code: int, colour_mode: int, colour := Color(1, 1, 1)) -> void:
 
 
 ## A flat quad a b c d, counter-clockwise seen from the side it faces; atlas UVs for its corners (optional).
-func quad(a: Vector3, b: Vector3, cc: Vector3, d: Vector3, uvs: PackedVector2Array = PackedVector2Array()) -> void:
+func quad(a: Vector3, b: Vector3, cc: Vector3, d: Vector3, uvs: PackedVector2Array = PackedVector2Array(), ao := PackedFloat32Array()) -> void:
 	var nrm := (b - a).cross(cc - a) + (cc - a).cross(d - a)
 	if nrm.length_squared() < 1e-12:
 		return
@@ -73,7 +84,16 @@ func quad(a: Vector3, b: Vector3, cc: Vector3, d: Vector3, uvs: PackedVector2Arr
 	var base := v.size()
 	v.append_array([a, b, cc, d])
 	n.append_array([nrm, nrm, nrm, nrm])
-	c.append_array([col, col, col, col])
+	if ao.size() == 4 or (ground and code < BOARD):
+		var span := maxf(maxf(a.y, b.y), maxf(cc.y, d.y)) - minf(minf(a.y, b.y), minf(cc.y, d.y))
+		var pts := [a, b, cc, d]
+		for i in 4:
+			var k := ao[i] if ao.size() == 4 else 1.0
+			if ground and code < BOARD and span <= GROUND_SPAN:
+				k = minf(k, lerpf(0.45, 1.0, clampf(pts[i].y / GROUND_H, 0.0, 1.0)))
+			c.append(Color(col.r, col.g, col.b, k))
+	else:
+		c.append_array([col, col, col, col])
 	if uvs.size() == 4:
 		uv.append_array(uvs)
 	else:
@@ -110,6 +130,59 @@ func box(lo: Vector3, hi: Vector3, back := false, bottom := true) -> void:
 		quad(p[0], p[1], p[2], p[3])
 
 
+## A face of a solid whose centre is `ctr`: wound so it faces away from the centre (P2-082 bevelled boxes). With
+## `planar` > 0 its UV is the face's planar projection in units of `planar` metres (v down), for tiling surfaces.
+func outq(a: Vector3, b: Vector3, cc: Vector3, d: Vector3, ctr: Vector3, planar := 0.0) -> void:
+	var nrm := (b - a).cross(cc - a) + (cc - a).cross(d - a)
+	var pts := [a, b, cc, d]
+	if nrm.dot((a + b + cc + d) * 0.25 - ctr) < 0.0:
+		pts = [a, d, cc, b]
+		nrm = -nrm
+	var uvs := PackedVector2Array()
+	if planar > 0.0:
+		var an := nrm.abs()
+		for p: Vector3 in pts:
+			if an.y >= an.x and an.y >= an.z:
+				uvs.append(Vector2(p.x, p.z) / planar)
+			elif an.z >= an.x:
+				uvs.append(Vector2(p.x, -p.y) / planar)
+			else:
+				uvs.append(Vector2(p.z, -p.y) / planar)
+	quad(pts[0], pts[1], pts[2], pts[3], uvs)
+
+
+## A box from lo to hi with its three front edges (top, left, right, toward +z) and its two top side edges chamfered by
+## `e` (P2-082: hard 90 degree edges read as cardboard up close; a chamfer catches a line of light). The back face is
+## left out unless `back` (it stands against the wall), the bottom too unless `bottom`.
+func bevel_box(lo: Vector3, hi: Vector3, e: float, planar := 0.0, bottom := false, back := false) -> void:
+	e = minf(e, minf((hi.x - lo.x) * 0.45, minf((hi.y - lo.y) * 0.45, (hi.z - lo.z) * 0.45)))
+	var c := (lo + hi) * 0.5
+	var x0 := lo.x
+	var x1 := hi.x
+	var y0 := lo.y
+	var y1 := hi.y
+	var z0 := lo.z
+	var z1 := hi.z
+	# front, top, sides
+	outq(Vector3(x0 + e, y0, z1), Vector3(x1 - e, y0, z1), Vector3(x1 - e, y1 - e, z1), Vector3(x0 + e, y1 - e, z1), c, planar)
+	outq(Vector3(x0 + e, y1, z0), Vector3(x1 - e, y1, z0), Vector3(x1 - e, y1, z1 - e), Vector3(x0 + e, y1, z1 - e), c, planar)
+	outq(Vector3(x0, y0, z0), Vector3(x0, y0, z1 - e), Vector3(x0, y1 - e, z1 - e), Vector3(x0, y1 - e, z0), c, planar)
+	outq(Vector3(x1, y0, z0), Vector3(x1, y0, z1 - e), Vector3(x1, y1 - e, z1 - e), Vector3(x1, y1 - e, z0), c, planar)
+	# chamfers: top front, left front, right front, top left, top right, and the two front top corners
+	outq(Vector3(x0 + e, y1 - e, z1), Vector3(x1 - e, y1 - e, z1), Vector3(x1 - e, y1, z1 - e), Vector3(x0 + e, y1, z1 - e), c, planar)
+	outq(Vector3(x0, y0, z1 - e), Vector3(x0 + e, y0, z1), Vector3(x0 + e, y1 - e, z1), Vector3(x0, y1 - e, z1 - e), c, planar)
+	outq(Vector3(x1, y0, z1 - e), Vector3(x1 - e, y0, z1), Vector3(x1 - e, y1 - e, z1), Vector3(x1, y1 - e, z1 - e), c, planar)
+	outq(Vector3(x0, y1 - e, z0), Vector3(x0, y1 - e, z1 - e), Vector3(x0 + e, y1, z1 - e), Vector3(x0 + e, y1, z0), c, planar)
+	outq(Vector3(x1, y1 - e, z0), Vector3(x1, y1 - e, z1 - e), Vector3(x1 - e, y1, z1 - e), Vector3(x1 - e, y1, z0), c, planar)
+	outq(Vector3(x0, y1 - e, z1 - e), Vector3(x0 + e, y1 - e, z1), Vector3(x0 + e, y1, z1 - e), Vector3(x0 + e, y1, z1 - e), c, planar)
+	outq(Vector3(x1, y1 - e, z1 - e), Vector3(x1 - e, y1 - e, z1), Vector3(x1 - e, y1, z1 - e), Vector3(x1 - e, y1, z1 - e), c, planar)
+	if bottom:
+		outq(Vector3(x0, y0, z0), Vector3(x1, y0, z0), Vector3(x1, y0, z1), Vector3(x0, y0, z1), c, planar)
+	if back:
+		outq(Vector3(x0, y0, z0), Vector3(x1, y0, z0), Vector3(x1, y1 - e, z0), Vector3(x0, y1 - e, z0), c, planar)
+		outq(Vector3(x0, y1 - e, z0), Vector3(x1, y1 - e, z0), Vector3(x1 - e, y1, z0), Vector3(x0 + e, y1, z0), c, planar)
+
+
 ## A thin bar from a to b (points in the frame), square section `t`; for railings, grilles and posts.
 func bar(a: Vector3, b: Vector3, t: float) -> void:
 	var h := t * 0.5
@@ -134,6 +207,8 @@ func skin(y0: float, y1: float, holes: Array, x0 := -MODULE_W * 0.5, x1 := MODUL
 	var was := face
 	face = true
 	var ys := [y0, y1]
+	if ground and y0 < GROUND_H and y1 > GROUND_H:
+		ys.append(GROUND_H)
 	for h: Rect2 in holes:
 		ys.append(clampf(h.position.y, y0, y1))
 		ys.append(clampf(h.end.y, y0, y1))
@@ -180,10 +255,13 @@ func reveal(r: Rect2, d: float, z := SKIN) -> void:
 	var x1 := r.end.x
 	var y0 := r.position.y
 	var y1 := r.end.y
-	quad(Vector3(x0, y0, z), Vector3(x0, y1, z), Vector3(x0, y1, z + d), Vector3(x0, y0, z + d)) # left side faces +x
-	quad(Vector3(x1, y0, z + d), Vector3(x1, y1, z + d), Vector3(x1, y1, z), Vector3(x1, y0, z)) # right side faces -x
-	quad(Vector3(x0, y1, z), Vector3(x1, y1, z), Vector3(x1, y1, z + d), Vector3(x0, y1, z + d)) # head faces -y
-	quad(Vector3(x0, y0, z + d), Vector3(x1, y0, z + d), Vector3(x1, y0, z), Vector3(x0, y0, z)) # sill faces +y
+	# (contact grime, P2-082: the reveal darkens into its inner corner, where it meets the door, shutter or pane)
+	var o1 := PackedFloat32Array([0.55, 0.55, 1.0, 1.0])
+	var o2 := PackedFloat32Array([1.0, 1.0, 0.55, 0.55])
+	quad(Vector3(x0, y0, z), Vector3(x0, y1, z), Vector3(x0, y1, z + d), Vector3(x0, y0, z + d), PackedVector2Array(), o1) # left side faces +x
+	quad(Vector3(x1, y0, z + d), Vector3(x1, y1, z + d), Vector3(x1, y1, z), Vector3(x1, y0, z), PackedVector2Array(), o2) # right side faces -x
+	quad(Vector3(x0, y1, z), Vector3(x1, y1, z), Vector3(x1, y1, z + d), Vector3(x0, y1, z + d), PackedVector2Array(), o1) # head faces -y
+	quad(Vector3(x0, y0, z + d), Vector3(x1, y0, z + d), Vector3(x1, y0, z), Vector3(x0, y0, z), PackedVector2Array(), o2) # sill faces +y
 	fine = was
 
 

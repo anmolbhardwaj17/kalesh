@@ -42,6 +42,25 @@ global uniform float kit_night;
 // the share of those boards that are lit boxes
 uniform float shell_signs = 0.0;
 uniform float shell_glow = 0.2;
+// shop and window interiors (P2-056, game/world/kits/interior_rooms.gd): the owner's one-point perspective room images as
+// one array (day layers 0..13, night 14..27), each room's back wall in its image, flags (1 lettered: never mirrored), and
+// a switch (0 until the images are loaded, or for the cost A/B: the dark stand-in interior)
+uniform sampler2DArray kit_rooms : source_color, filter_linear_mipmap, repeat_disable;
+uniform vec4 room_back[16];
+uniform int room_flags[16];
+uniform float kit_rooms_on = 0.0;
+const int ROOM_N = 14;
+// the street's light for the rooms and the glass (P2-056 attempt 2, stylised_b.gd light_environment, linear): the fill
+// light of the street (ambient and sky, its colour and level follow the time of day) and the sky low and high
+global uniform vec3 kit_room_day;
+global uniform vec3 kit_sky_low;
+global uniform vec3 kit_sky_high;
+// the owner's close range surfaces (P2-082, game/world/kits/kit_surfaces.gd): doors, shutters, gates, steps and wall
+// faces as one array (layer per quad, part code 13), a switch (0 until loaded, or the A/B: the procedural stand-ins), and
+// the kit's wall image for the close range detail on its plain walls (-1 none)
+uniform sampler2DArray kit_surf : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float kit_surf_on = 0.0;
+uniform int kit_wall_close = -1;
 const vec4 SIGN_RECT[8] = vec4[](vec4(0.0, 0.0, 0.25, 0.0625), vec4(0.0, 0.3125, 0.25, 0.09375), vec4(0.0, 0.5, 0.25, 0.0625),
 	vec4(0.0, 0.625, 0.25, 0.0625), vec4(0.0, 0.6875, 0.0625, 0.25), vec4(0.5, 0.6875, 0.125, 0.125), vec4(0.5, 0.8125, 0.125, 0.0625),
 	vec4(0.0, 0.9375, 0.125, 0.0625));
@@ -115,6 +134,25 @@ vec3 lit_window(float h, float b, vec2 uv) {
 	// so no window blows out to a flat cream slab; the cool tubes are dimmer still (they read white first)
 	return c * curtain * (0.55 + 0.45 * fract(h * 13.7)) * (k < 0.9 ? 0.4 : 0.3) * kit_night;
 }
+
+// interior mapping (P2-056): `f` the point on the room's open front in metres (x right, y down), `r` the view ray in the
+// same frame (z into the room), `size` the room in metres. Answers the ray's exit point from the room box over its size
+// (0..1 each, z the depth).
+vec3 room_hit(vec2 f, vec3 r, vec3 size) {
+	vec3 p = vec3(f, 0.0);
+	vec3 rr = vec3(abs(r.x) < 1e-4 ? 1e-4 : r.x, abs(r.y) < 1e-4 ? 1e-4 : r.y, max(r.z, 1e-4));
+	vec3 tq = (step(vec3(0.0), rr) * size - p) / rr;
+	float t = min(tq.x, min(tq.y, tq.z));
+	return clamp((p + rr * t) / size, vec3(0.0), vec3(1.0));
+}
+
+// a hit in the room box to the room image, which is a one-point perspective view of the room through its open front:
+// the front maps to the whole image, the back wall to the rect B, and depth in between by perspective
+vec2 room_uv(vec3 h, vec4 B) {
+	float s = sqrt(max((B.z - B.x) * (B.w - B.y), 0.01));
+	float tz = h.z / (s + h.z * (1.0 - s));
+	return mix(h.xy, B.xy + h.xy * (B.zw - B.xy), tz);
+}
 #else
 float vnoise(vec2 p) {
 	vec2 i = floor(p);
@@ -158,6 +196,72 @@ vec4 fine(vec4 t, vec2 tuv, float tile, int l) {
 	return vec4(t.rgb * mix(1.0, clamp(luma(f.rgb) / max(luma(t.rgb), 0.02), 0.6, 1.5), 0.35), max(t.a, f.a * 0.6));
 }
 
+#ifdef KIT
+// a room image at `iu` with an explicit level (P2-056 attempt 2): the level comes from the texel rate on the room's
+// front, so the corners of the room box (where the hit jumps from wall to floor) never pick a garbage small mip (the
+// thin dark seams), and a bias softens the image to about the street's detail, more toward the back
+vec3 room_tex(int layer, vec2 iu, float lod) {
+	return textureLod(kit_rooms, vec3(clamp(iu, vec2(0.002), vec2(0.998)), float(layer)), clamp(lod, 0.0, 7.0)).rgb;
+}
+
+// the room toned into the street (owner 2026-11-15: a photo-real room in a flat shell looks pasted): less saturation and
+// contrast and darker toward the back (`z` the depth 0..1)
+vec3 room_tone(vec3 c, float z) {
+	float l = luma(c);
+	c = mix(vec3(l), c, 0.8 - 0.2 * z);
+	c = mix(c, vec3(0.55 * l + 0.03), 0.14 + 0.24 * z);
+	return c * (1.0 - 0.42 * z);
+}
+
+// the street mirrored in shop and window glass (`rv` the reflected view ray, world): the sky above a skyline of the
+// buildings across, their facades with rows of panes (a few lit at night), the street below; all in the street's own
+// light, so the glass sits in the scene
+vec3 street_mirror(vec3 rv, float nt) {
+	float az = atan(rv.x, rv.z) * 9.0;
+	float cell = floor(az);
+	float line = 0.06 + 0.4 * hash12(vec2(cell, 3.7));
+	vec3 sky = mix(kit_sky_low, kit_sky_high, clamp(rv.y * 1.6, 0.0, 1.0));
+	vec3 fac = kit_room_day * mix(0.35, 0.8, hash12(vec2(cell, 9.1)));
+	float gy = rv.y * 16.0;
+	float pane = step(0.25, fract(az * 4.0)) * step(fract(az * 4.0), 0.75) * step(0.35, fract(gy)) * step(fract(gy), 0.85);
+	float lw = step(0.88, hash12(vec2(floor(az * 4.0), floor(gy)) + 5.3)) * nt;
+	fac = mix(fac, fac * 0.5 + vec3(0.45, 0.3, 0.15) * lw * 0.18, pane);
+	vec3 street = kit_room_day * 0.3;
+	return rv.y > line ? sky : (rv.y > -0.03 ? fac : street);
+}
+
+// a painted leaf or shutter takes its bay's paint (P2-082): the image's coloured paint swung toward the bay accent or one of
+// the paints Delhi doors and shutters wear (green, blue, maroon, brown, grey, cream), its bare wood, rust and steel
+// kept; one leaf in four keeps the photo's own paint. `t` the image texel, `bh` the bay's draw.
+vec3 surf_paint(vec3 col, vec3 t, int lay, float bh, vec3 acc) {
+	float mx = max(t.r, max(t.g, t.b));
+	float sat2 = (mx - min(t.r, min(t.g, t.b))) / max(mx, 0.02);
+	int pk = int(fract(bh * 11.7) * 6.999);
+	vec3 pc = pk == 0 ? acc : (pk == 1 ? vec3(0.16, 0.32, 0.22) : (pk == 2 ? vec3(0.2, 0.3, 0.48) : (pk == 3 ? vec3(0.42, 0.12, 0.1)
+		: (pk == 4 ? vec3(0.34, 0.22, 0.13) : (pk == 5 ? vec3(0.45, 0.45, 0.43) : vec3(0.75, 0.7, 0.58))))));
+	pc = to_linear(pc);
+	float swing = (lay == 0 ? 0.3 : (lay >= 4 ? 0.45 : 0.92)) * smoothstep(0.08, 0.3, sat2) * step(0.25, fract(bh * 3.7));
+	return mix(col, luma(t) * pc / max(luma(pc), 0.05), swing);
+}
+
+// the procedural stand-in of a surface layer (P2-082: no image yet, or the A/B): its main colour
+vec3 surf_standin(int l) {
+	return l <= 1 ? vec3(0.32, 0.2, 0.13) : (l == 2 ? vec3(0.22, 0.3, 0.24) : (l == 3 ? vec3(0.42, 0.45, 0.45)
+		: (l <= 5 ? vec3(0.45, 0.42, 0.33) : (l == 6 ? vec3(0.12, 0.11, 0.1) : (l <= 8 ? vec3(0.5, 0.47, 0.42) : vec3(0.08))))));
+}
+
+// a bump from a height (metres) by screen derivatives (Mikkelsen 2010) on the world normal `n`, faded with distance
+vec3 surf_bump(vec3 n, vec3 wp, float h, float k) {
+	vec3 dpx = dFdx(wp);
+	vec3 dpy = dFdy(wp);
+	vec3 r1 = cross(dpy, n);
+	vec3 r2 = cross(n, dpx);
+	float det = dot(dpx, r1);
+	vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+	return abs(det) > 1e-12 ? normalize(abs(det) * n - grad * k) : n;
+}
+#endif
+
 void vertex() {
 #ifndef KIT
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -186,6 +290,13 @@ void fragment() {
 	vec3 wnrm = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 k_tint = k_a.rgb;
 	float wear = k_a.a;
+	// a module's custom data carries its room with the wear (interior_rooms.gd encode: wear + 2 (room + 1))
+	int k_room = -1;
+	if (!kit_shell && wear >= 2.0) {
+		float rr = floor(wear * 0.5);
+		wear -= 2.0 * rr;
+		k_room = int(rr) - 1;
+	}
 	float k_code = k_b.x;
 	float k_mode = k_b.y;
 	float k_var = k_b.z;
@@ -234,7 +345,42 @@ void fragment() {
 				srgb = vec3(0.24, 0.23, 0.22);
 				mode = 0;
 				// far windows light up at night: a draw per window (bay and floor) and per building (its wall colour)
-				emit = lit_window(hash12(floor(k_uv) + vec2(3.1, 7.7)), hash12(tint.rg * 97.0 + tint.b * 13.0), k_uv * 1.5);
+				float wh = hash12(floor(k_uv) + vec2(3.1, 7.7));
+				emit = lit_window(wh, hash12(tint.rg * 97.0 + tint.b * 13.0), k_uv * 1.5);
+				if (kit_rooms_on > 0.5 && kit_night < 0.65 && length(VERTEX) < 140.0) {
+					// (P2-056 attempt 2) by day a lived-in room behind the far pane, a home or an office, about one in
+					// eight dark, in the street's light with the street mirrored in the glass, as the modules' windows
+					float wsz = 0.36 * bay_m;
+					float hsz = 0.48 * flr_m;
+					vec3 rsz = vec3(bay_m, flr_m, 3.5);
+					vec2 fq = vec2(0.32 * bay_m + (fu - 0.32) / 0.36 * wsz, (1.0 - fv) * flr_m);
+					// (the facade UV may run against the wall's tangent: then the room's x runs the other way)
+					if (dFdx(alongw) * s_dkx.x + dFdy(alongw) * s_dky.x < 0.0) {
+						fq.x = bay_m - fq.x;
+					}
+					vec3 vd = normalize(wpos - CAMERA_POSITION_WORLD);
+					vec3 rd = vec3(dot(vd, tng), -vd.y, -dot(vd, wnrm));
+					vec3 hh = room_hit(fq, rd, rsz);
+					if (wh > 0.5) {
+						hh.x = 1.0 - hh.x;
+					}
+					int wroom = fract(wh * 17.3) < 0.62 ? 5 : 8;
+					float lod = 0.5 * log2(max(abs(s_dkx.x * s_dky.y - s_dkx.y * s_dky.x) * 1048576.0, 1e-6)) + 0.2 + 0.6 * hh.z;
+					vec3 rc = room_tone(room_tex(wroom, room_uv(hh, room_back[wroom]), lod), hh.z);
+					float dk = step(0.875, fract(wh * 29.1));
+					vec3 rin = rc * (kit_room_day * 1.0 + vec3(0.012)) * (1.0 - dk);
+					// a curtain drawn to one side or both in half the homes (the module windows' colours, kept dim)
+					float cs = fract(wh * 41.7);
+					float cu = (fu - 0.32) / 0.36;
+					float cov = cs < 0.5 ? max(step(cu, 0.18 + 0.2 * cs), step(1.0 - 0.3 * cs, cu)) : 0.0;
+					rin = mix(rin, to_linear(cs < 0.25 ? vec3(0.55, 0.2, 0.15) : vec3(0.62, 0.55, 0.42)) * kit_room_day * 0.9, cov);
+					float cv = clamp(dot(-vd, wnrm), 0.0, 1.0);
+					float fg = clamp(0.05 + 0.95 * pow(1.0 - cv, 4.0), 0.0, 0.92);
+					vec3 wday = rin * (1.0 - fg) + street_mirror(reflect(vd, wnrm), 0.0) * fg;
+					float dayw = 1.0 - smoothstep(0.25, 0.65, kit_night);
+					emit = mix(emit, wday, dayw);
+					srgb = mix(srgb, vec3(0.1), dayw);
+				}
 			} else if (k_uv.y < 1.0 && fu > 0.12 && fu < 0.88 && fv > 0.04 && fv < 0.78) {
 				// a closed rolling shutter: bare galvanised grey, or painted in one of the kit's accents (by bay)
 				code = 4;
@@ -403,6 +549,51 @@ void fragment() {
 			}
 			mask = t.a;
 			brick = L == 1;
+			if (L == 7 && !kit_shell && (k_uv.x != 0.0 || k_uv.y != 0.0)) {
+				// an awning's cloth (P2-082, kit_pieces.gd cloth_awning: UV in metres, u along the front, v down from the
+				// wall over the valance): stitched panels 0.9 m wide, stripes on some bays, tea and soot stains, the top
+				// bleached by the sun, dirt gathering toward the front edge (the valance is painted a shade darker)
+				float pf = fract(k_uv.x / 0.9);
+				float seam = 1.0 - smoothstep(0.006, 0.016, min(pf, 1.0 - pf) * 0.9);
+				if (k_var > 0.45) {
+					float st = step(0.5, fract(k_uv.x / (0.22 + 0.12 * k_var2)));
+					col = mix(col, vec3(luma(col)) * vec3(1.9, 1.85, 1.7) + vec3(0.03), st * 0.85);
+				}
+				col *= 1.0 - 0.35 * seam;
+				float stn = fbm(k_uv * 1.4 + vec2(k_var * 17.0, k_var2 * 9.0));
+				col = mix(col, col * vec3(0.72, 0.62, 0.48), smoothstep(0.6, 0.68, stn) * 0.7);
+				if (wnrm.y > 0.3) {
+					col = mix(col, vec3(luma(col)) * 1.12 + vec3(0.02), 0.28);
+				}
+				float frontd = smoothstep(0.6, 1.4, k_uv.y);
+				col *= 1.0 - 0.18 * frontd * (0.6 + 0.4 * vnoise(k_uv * 6.0));
+			}
+			if (kit_surf_on > 0.5 && vertical && !kit_shell && (L == 0 || L == 1 || L == 3) && mode == 1) {
+				// close range wall (P2-082): the owner's wall image of the kit (brick on brick walls) as detail over the
+				// wall colour at a fixed texel density (plaster 2 m, brick 1 m a tile), two scales blended by a slow noise
+				// against tiling; its light and a little of its colour (old paint layers, patches) as a ratio to its mean,
+				// so the bay's wall colour stays; faded out by 30 m where the kit layer carries the wall
+				float wd = length(VERTEX);
+				if (wd < 32.0) {
+					int wl = L == 1 ? 12 : kit_wall_close;
+					if (wl >= 0) {
+						float ws = L == 1 ? 1.0 : 2.0;
+						vec2 wa = tuv / ws;
+						vec2 wb = vec2(-tuv.y, tuv.x) / (ws * 1.37) + vec2(0.31, 0.57);
+						float pick = smoothstep(0.35, 0.65, vnoise(tuv * 0.21 + 5.0));
+						vec3 ta = texture(kit_surf, vec3(wa, float(wl))).rgb;
+						vec3 tb = texture(kit_surf, vec3(wb, float(wl))).rgb;
+						vec3 mean = textureLod(kit_surf, vec3(0.5, 0.5, float(wl)), 10.0).rgb;
+						vec3 tw = mix(ta, tb, pick);
+						vec3 ratio = tw / max(mean, vec3(0.02));
+						ratio = clamp(mix(vec3(luma(ratio)), ratio, L == 1 ? 1.0 : 0.4), vec3(0.35), vec3(1.7));
+						float wk = (1.0 - smoothstep(18.0, 32.0, wd)) * (L == 1 ? 0.9 : 0.75);
+						vec3 wc = L == 1 ? tw : base * ratio;
+						col = mix(col, wc, wk);
+						mask *= 1.0 - wk * 0.6;
+					}
+				}
+			}
 			rough = L == 6 ? 0.1 : (L == 4 ? 0.55 : (L == 5 ? 0.75 : (L == 2 ? 0.82 : 0.92)));
 			if (L == 4) {
 				sk = 3;
@@ -487,6 +678,16 @@ void fragment() {
 					vec3 sb = to_linear(acc);
 					sb = max(mix(vec3(luma(sb)), sb, albedo_saturation), vec3(0.0));
 					vec3 shut = sb * texture(kit_tiles, vec3(tuv, 4.0)).rgb * 2.0;
+					if (kit_surf_on > 0.5 && COLOR.a < 0.999) {
+						// (P2-082) the shutter under the letters is the owner's ribbed shutter image, continuing the part
+						// left down under it: COLOR.a is the image's v at the shutter's top edge, the board's height in
+						// metres comes from screen derivatives (1.75 m of shutter an image height, kit_modules.gd _shop)
+						float bhm = length(vec2(dFdx(wpos.y), dFdy(wpos.y))) / max(length(vec2(s_dkx.y, s_dky.y)), 1e-6);
+						vec2 iu = vec2(0.03 + 0.94 * clamp(k_uv.x, 0.0, 1.0), COLOR.a + clamp(k_uv.y, 0.0, 1.0) * bhm / 1.75);
+						vec3 st = texture(kit_surf, vec3(iu, 4.0)).rgb;
+						float bh3 = hash12(vec2(k_var + dot(k_tint, vec3(3.1, 5.7, 7.3)), k_var2 + wear * 13.0) * 57.3 + 1.7);
+						shut = surf_paint(st, st, 4, bh3, acc);
+					}
 					int pc = int(k_var2 * 3.999);
 					vec3 ink = pc == 0 ? vec3(0.85, 0.62, 0.08) : (pc == 1 ? vec3(0.86, 0.85, 0.8) : (pc == 2 ? vec3(0.62, 0.06, 0.04) : vec3(0.05, 0.05, 0.06)));
 					col = mix(ink * (0.85 + 0.3 * vnoise(uv * 23.0)), shut, key);
@@ -549,6 +750,145 @@ void fragment() {
 			}
 			sk = 3;
 			kg = (flags & 16) != 0 ? 1.0 : 0.2;
+		} else if (code == 12) {
+			// a room behind a shop opening or a window (P2-056): interior mapping of the owner's room image for the
+			// bay's room (k_room); the opening's place on the room front in k_uv, the room's metres from how fast the
+			// world runs against k_uv (exact on a flat quad), the depth from the vertex colour. Attempt 2: toned to the
+			// street's light, softened, behind glass with a Fresnel reflection of the street and a dust film.
+			bool win = COLOR.g > 0.25;
+			// (a window across the whole bay: an office strip or a glass wall, tinted)
+			bool wide = COLOR.g > 0.75;
+			float glass = COLOR.b;
+			vec3 tng = normalize(cross(vec3(0.0, 1.0, 0.0), wnrm) + vec3(1e-5, 0.0, 0.0));
+			float al = dot(wpos, tng);
+			float rw = length(vec2(dFdx(al), dFdy(al))) / max(length(vec2(s_dkx.x, s_dky.x)), 1e-6);
+			float rh = length(vec2(dFdx(wpos.y), dFdy(wpos.y))) / max(length(vec2(s_dkx.y, s_dky.y)), 1e-6);
+			vec3 rsz = vec3(rw, rh, rw * COLOR.r * 4.0);
+			vec3 vd = normalize(wpos - CAMERA_POSITION_WORLD);
+			vec3 rd = vec3(dot(vd, tng), -vd.y, -dot(vd, wnrm));
+			int room = k_room;
+			if (room < 0) {
+				// (no room in the data: a shop by its bay draw, a window a home)
+				room = win ? 5 : int(k_var2 * 13.999) % ROOM_N;
+			}
+			float hb = hash12(vec2(k_var, k_var2) * 91.7 + 3.3);
+			bool dark = room >= ROOM_N || kit_rooms_on < 0.5;
+			// a building's windows light as a group, a shop's tube lights are on most nights
+			float bld = hash12(tint.rg * 97.0 + tint.b * 13.0);
+			float lit_share = win ? (0.15 + 0.45 * kit_night) * mix(0.35, 1.6, bld) : 0.88;
+			bool lit = k_var2 < lit_share;
+			float nt = smoothstep(0.25, 0.65, kit_night);
+			sk = 3;
+			kg = 0.0;
+			rough = mix(0.85, 0.08, glass);
+			vec3 inside = vec3(0.0);
+			if (dark) {
+				// no room (a dark window, or the images not loaded yet): dark glass or a dim empty inside
+				col = mix(vec3(0.05, 0.045, 0.04), to_linear(vec3(0.16, 0.19, 0.21)), glass) * (0.85 + vnoise(uv * 3.0) * 0.3);
+			} else {
+				vec3 h = room_hit(k_uv * rsz.xy, rd, rsz);
+				if (win && (room_flags[room] & 1) == 0 && hb > 0.5) {
+					// mirrored rooms, so a row of windows is not one picture repeated
+					h.x = 1.0 - h.x;
+				}
+				vec2 iu = room_uv(h, room_back[room]);
+				// texels per pixel on the room's front (k_uv runs over the opening's share of it; the image is 1024),
+				// plus the softening: about one level near the front, two at the back
+				// (the footprint's area, not its long side: at a grazing look along the street the long side smeared
+				// the room into streaks; the short side stays sharp as with anisotropic filtering)
+				float lod = 0.5 * log2(max(abs(s_dkx.x * s_dky.y - s_dkx.y * s_dky.x) * 1048576.0, 1e-6)) + 0.6 + 0.9 * h.z;
+				vec3 day = nt < 0.999 ? room_tone(room_tex(room, iu, lod), h.z) : vec3(0.0);
+				vec3 ngt = nt > 0.001 ? room_tone(room_tex(room + ROOM_N, iu, lod), h.z * 0.6) : vec3(0.0);
+				// (the night images share one orange grade; Delhi shops burn white tubes: pulled part way to neutral)
+				ngt = mix(ngt, vec3(luma(ngt)), 0.3) * vec3(0.93, 1.0, 1.12);
+				// by day the room is lit by the street's daylight through its front and its own tubes: the street's fill
+				// (its colour and level follow the time of day), so a room is never brighter than the shaded wall round
+				// its opening; at night the lit rooms glow by their own light (an unlit one keeps a faint trace)
+				vec3 day_in = day * (kit_room_day * (win ? 0.8 : 1.3) + vec3(0.012, 0.013, 0.014));
+				vec3 night_in = ngt * (lit ? (win ? 0.4 : 0.55) : 0.03);
+				inside = mix(day_in, night_in, nt) * (wide ? vec3(0.78, 0.86, 0.9) : vec3(1.0));
+				col = mix(day, ngt, nt) * 0.05;
+				if (win) {
+					// curtains on the inside of the pane: none, a pair drawn to the sides, or a thin net, in the
+					// colours of Delhi homes; folds every few centimetres, lit from behind at night
+					float wu = wide ? fract(k_uv.x * 2.0) : (k_uv.x - 0.3) / 0.4;
+					float cw = fract(hb * 7.13);
+					float cl = cw < 0.3 ? 0.0 : (cw < 0.85 ? 0.12 + 0.3 * fract(hb * 3.7) : 0.0);
+					float cr = cw < 0.3 ? 0.0 : (cw < 0.85 ? 0.12 + 0.3 * fract(hb * 5.3) : 0.0);
+					float net = cw >= 0.85 ? 0.55 : 0.0;
+					int cp = int(fract(hb * 11.9) * 5.999);
+					vec3 cc = cp == 0 ? vec3(0.45, 0.12, 0.1) : (cp == 1 ? vec3(0.62, 0.48, 0.16) : (cp == 2 ? vec3(0.2, 0.32, 0.22)
+						: (cp == 3 ? vec3(0.22, 0.28, 0.45) : (cp == 4 ? vec3(0.7, 0.62, 0.5) : vec3(0.5, 0.3, 0.35)))));
+					cc = to_linear(cc);
+					float fold = 0.72 + 0.28 * sin(k_uv.x * rw * 38.0 + hb * 20.0);
+					float cov = max(max(step(wu, cl), step(1.0 - cr, wu)), net);
+					if (cov > 0.0) {
+						vec3 cloth = (net > 0.0 ? to_linear(vec3(0.82, 0.8, 0.74)) : cc) * fold;
+						col = mix(col, cloth * 0.5, cov);
+						inside = mix(inside, cloth * (nt * (lit ? 0.45 : 0.0) + (1.0 - nt) * (kit_room_day * 0.6)), cov);
+						rough = mix(rough, 0.9, cov * (1.0 - glass * 0.5));
+					}
+				}
+			}
+			if (glass > 0.0) {
+				// the glass: the street and sky mirrored by Fresnel (faint head on, dominant at grazing angles) and a thin
+				// dust film, thicker toward the sill, lit by the scene like the wall round it
+				float cv = clamp(dot(-vd, wnrm), 0.0, 1.0);
+				float fg = glass * clamp(0.05 + 0.95 * pow(1.0 - cv, 4.0), 0.0, 0.92);
+				float dust = glass * clamp(vnoise(k_uv * rsz.xy * 1.3 + hb * 37.0) * 0.8 + k_uv.y * 0.3 - 0.25, 0.0, 1.0);
+				vec3 refl = street_mirror(reflect(vd, wnrm), nt);
+				inside = inside * (1.0 - fg) * (1.0 - 0.25 * dust) + refl * fg * (1.0 - 0.5 * dust);
+				col = mix(col, vec3(0.3, 0.28, 0.25), dust * 0.35);
+				rough = mix(rough, 0.75, dust * 0.6);
+			}
+			emit = inside;
+		} else if (code == 13) {
+			// a close range surface (P2-082): one of the owner's door, shutter, gate, step or wall images on a quad whose UV
+			// runs over the image (v down); vertex colour r the layer, g a second layer for some bays (255 none), b its
+			// share, alpha flags (1 the image tiles at a fixed texel density, 2 lit by the bulkhead lamp over a door)
+			int l1 = int(COLOR.r * 255.0 + 0.5);
+			int l2 = int(COLOR.g * 255.0 + 0.5);
+			int fl = int(COLOR.a * 255.0 + 0.5);
+			bool tiling = (fl & 1) != 0;
+			// (a draw per bay from its wear and wall colour as well as its place: the place hashes alone repeat on doors)
+			float bh2 = hash12(vec2(k_var + dot(k_tint, vec3(3.1, 5.7, 7.3)), k_var2 + wear * 13.0) * 57.3 + 1.7);
+			int lay = (l2 != 255 && bh2 < COLOR.b) ? l2 : l1;
+			vec2 su = k_uv;
+			// leaves hinge on either side (no lettering on any of them)
+			if (!tiling && lay <= 2 && fract(bh2 * 7.31) > 0.5) {
+				su.x = 1.0 - su.x;
+			}
+			float fade = 1.0 - smoothstep(10.0, 40.0, length(VERTEX));
+			if (kit_surf_on > 0.5) {
+				vec3 uvw = vec3(tiling ? su : clamp(su, vec2(0.002), vec2(0.998)), float(lay));
+				vec3 t = texture(kit_surf, uvw).rgb;
+				// cavities from the image against its blur (carving, panel grooves, ribs, rust pits) shade a little deeper
+				// than the photo's own soft light, so the relief holds under the game's sun
+				float tl = luma(t);
+				float bl = luma(textureLod(kit_surf, uvw, 4.5).rgb);
+				col = t * (1.0 + clamp((tl - bl) / max(bl, 0.02), -0.6, 0.6) * 0.35 * fade);
+				// a painted leaf takes the bay's paint: the image's coloured paint swung toward the bay accent (doors and
+				// shutters of one street differ), its bare wood, rust and steel kept
+				if (lay <= 2 || lay == 4 || lay == 5) {
+					col = surf_paint(col, t, lay, bh2, acc);
+				}
+				hgt = tl;
+				// relief: the image's light as height, a few millimetres (carving and panels), faded with distance
+				float rel = tiling ? 0.01 : (lay == 0 ? 0.015 : (lay <= 2 ? 0.008 : (lay == 3 ? 0.003 : (lay <= 5 ? 0.02 : 0.006))));
+				wnrm = surf_bump(wnrm, wpos, tl * rel * fade, 1.0);
+				NORMAL = normalize((VIEW_MATRIX * vec4(wnrm, 0.0)).xyz);
+			} else {
+				col = to_linear(surf_standin(lay)) * (0.85 + vnoise(uv * 3.0) * 0.3);
+			}
+			bool steel = lay == 2 || lay == 4 || lay == 5 || lay == 6 || lay == 13;
+			rough = lay == 3 ? 0.3 : (steel ? 0.55 : 0.82);
+			metal = steel ? 0.3 : (lay == 3 ? 0.2 : 0.0);
+			if ((fl & 2) != 0) {
+				// the bulkhead lamp under the lintel lights the leaf at night, brightest at the top
+				emit = col * vec3(1.0, 0.74, 0.46) * kit_night * (0.04 + 0.34 * pow(clamp(1.0 - su.y, 0.0, 1.0), 2.0));
+			}
+			sk = 3;
+			kg = 0.35;
 		} else {
 			// a dark interior behind an opening
 			col = base * (0.85 + vnoise(uv * 3.0) * 0.3);
@@ -897,6 +1237,13 @@ void fragment() {
 		float rb = hash12(tint.rg * 53.0 + tint.b * 7.0 + 0.37);
 		col *= mix(0.86, 1.12, rb) * mix(vec3(1.0), vec3(1.05, 1.0, 0.9), step(0.6, fract(rb * 7.3)));
 		emit += vec3(1.0, 0.68, 0.4) * col * step(0.72, fract(rb * 13.1)) * 0.2 * kit_night;
+	}
+#endif
+#ifdef KIT
+	// contact grime (P2-082): baked into the vertex alpha where surfaces meet (the wall foot, the inner corner of a
+	// reveal against its door or shutter, under a counter or a step); module_mesh.gd `contact`
+	if (!kit_shell && code <= 9 && COLOR.a < 0.999) {
+		col *= mix(0.42, 1.0, COLOR.a);
 	}
 #endif
 	ALBEDO = col;

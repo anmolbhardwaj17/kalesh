@@ -171,3 +171,15 @@ kit_night={
 "type": "float",
 "value": 0.0
 }
+kit_room_day={
+"type": "vec3",
+"value": Vector3(0.24, 0.21, 0.16)
+}
+kit_sky_low={
+"type": "vec3",
+"value": Vector3(0.71, 0.59, 0.39)
+}
+kit_sky_high={
+"type": "vec3",
+"value": Vector3(0.13, 0.27, 0.52)
+}
