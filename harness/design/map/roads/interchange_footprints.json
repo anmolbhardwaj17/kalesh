@@ -1,5 +1,5 @@
 {
- "_doc": "The true-scale footprint each interchange needs (ROAD_RULES.md section 16, rule I1): the hull of its ramps and raised or sunk pieces, in REAL km. with: the group whose shift it takes (aiims, dk), core (no shift), or own (ownShift: where the warp of step 1 had put its centre). Read by tools/roads_warp.mjs, which adds 60 m and drops any footprint the warp cannot hold. Made by tools/roads_check_interchanges.mjs --footprints from the step 1 network. Edited by hand on 2026-11-16: see byHand.",
+ "_doc": "The true-scale footprint each interchange needs (ROAD_RULES.md section 16, rule I1): the hull of its ramps and raised or sunk pieces, in REAL km. with: the group whose shift it takes (aiims, dk), core (no shift), or own (ownShift: where the warp of step 1 had put its centre). Read by tools/roads_warp.mjs, which adds 60 m and drops any footprint the warp cannot hold. Made by tools/roads_check_interchanges.mjs --footprints from the step 1 network. Edited by hand on 2026-11-16: see byHand. 2026-11-16, step 2: three footprints moved to removed (owner decisions on the interchanges that do not fit).",
  "footprints": [
   {
    "name": "AIIMS and INA",
@@ -204,48 +204,6 @@
    ]
   },
   {
-   "name": "Bhikaji Cama Place flyover",
-   "with": "own",
-   "ownShift": [
-    0.854,
-    1.219
-   ],
-   "realHull": [
-    [
-     -4.049,
-     -4.598
-    ],
-    [
-     -4.019,
-     -4.65
-    ],
-    [
-     -3.865,
-     -4.883
-    ],
-    [
-     -3.836,
-     -4.875
-    ],
-    [
-     -3.656,
-     -4.819
-    ],
-    [
-     -3.55,
-     -4.768
-    ],
-    [
-     -3.567,
-     -4.643
-    ],
-    [
-     -3.619,
-     -4.633
-    ]
-   ]
-  },
-  {
    "name": "Nizamuddin bridge, east end",
    "with": "own",
    "ownShift": [
@@ -280,86 +238,6 @@
     [
      3.789,
      -1.033
-    ]
-   ]
-  },
-  {
-   "name": "Aurobindo Marg flyover",
-   "with": "own",
-   "ownShift": [
-    0.302,
-    0.806
-   ],
-   "realHull": [
-    [
-     -1.923,
-     -4.069
-    ],
-    [
-     -1.912,
-     -4.033
-    ],
-    [
-     -1.861,
-     -3.842
-    ],
-    [
-     -1.759,
-     -3.425
-    ],
-    [
-     -1.751,
-     -3.388
-    ],
-    [
-     -1.746,
-     -3.351
-    ],
-    [
-     -1.895,
-     -3.725
-    ],
-    [
-     -1.907,
-     -3.756
-    ]
-   ]
-  },
-  {
-   "name": "Dhaula Kuan, south ramps",
-   "with": "dk",
-   "ownShift": [
-    1.896,
-    0.67
-   ],
-   "realHull": [
-    [
-     -6.96,
-     -2.441
-    ],
-    [
-     -6.835,
-     -2.392
-    ],
-    [
-     -6.582,
-     -2.236
-    ],
-    [
-     -6.685,
-     -2.274
-    ],
-    [
-     -6.858,
-     -2.342
-    ],
-    [
-     -6.888,
-     -2.362
-    ],
-    [
-     -6.93,
-     -2.403
     ]
    ]
   },
@@ -468,6 +346,118 @@
     [
      5.194,
      0.135
+    ]
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "name": "Bhikaji Cama Place flyover",
+   "why": "owner, 2026-11-16: the deck is removed, the Ring Road runs flat",
+   "realHull": [
+    [
+     -4.049,
+     -4.598
+    ],
+    [
+     -4.019,
+     -4.65
+    ],
+    [
+     -3.865,
+     -4.883
+    ],
+    [
+     -3.836,
+     -4.875
+    ],
+    [
+     -3.656,
+     -4.819
+    ],
+    [
+     -3.55,
+     -4.768
+    ],
+    [
+     -3.567,
+     -4.643
+    ],
+    [
+     -3.619,
+     -4.633
+    ]
+   ]
+  },
+  {
+   "name": "Aurobindo Marg flyover",
+   "why": "owner, 2026-11-16: simplified to a plain bridge over the railway, 250 m, no slips. It is no longer an interchange",
+   "realHull": [
+    [
+     -1.923,
+     -4.069
+    ],
+    [
+     -1.912,
+     -4.033
+    ],
+    [
+     -1.861,
+     -3.842
+    ],
+    [
+     -1.759,
+     -3.425
+    ],
+    [
+     -1.751,
+     -3.388
+    ],
+    [
+     -1.746,
+     -3.351
+    ],
+    [
+     -1.895,
+     -3.725
+    ],
+    [
+     -1.907,
+     -3.756
+    ]
+   ]
+  },
+  {
+   "name": "Dhaula Kuan, south ramps",
+   "why": "owner, 2026-11-16: the two south ramps are removed. (With Mehmaanpur moved 400 m out this footprint would now fit; the decision stands, and the room goes to the bend of NH-48)",
+   "realHull": [
+    [
+     -6.96,
+     -2.441
+    ],
+    [
+     -6.835,
+     -2.392
+    ],
+    [
+     -6.582,
+     -2.236
+    ],
+    [
+     -6.685,
+     -2.274
+    ],
+    [
+     -6.858,
+     -2.342
+    ],
+    [
+     -6.888,
+     -2.362
+    ],
+    [
+     -6.93,
+     -2.403
     ]
    ]
   }

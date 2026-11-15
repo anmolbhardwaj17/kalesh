@@ -1245,7 +1245,7 @@
    "nameKind": "invented",
    "reach": "A",
    "tiles": [
-    "-23_11"
+    "-23_12"
    ],
    "type": "hotel towers",
    "purpose": "Glass hotels on the airport road. The trap of M36.",
@@ -1262,8 +1262,8 @@
    "nameKind": "invented",
    "reach": "A",
    "tiles": [
-    "-22_13",
-    "-22_12"
+    "-22_15",
+    "-22_14"
    ],
    "type": "hotel_strip, budget neon",
    "purpose": "A strip of neon budget hotels and travel agents under the flyover. A dhaba where delivery riders eat.",

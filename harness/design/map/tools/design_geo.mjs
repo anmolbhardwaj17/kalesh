@@ -94,7 +94,7 @@ export const ROADS = [
   { n: 'Barapullah elevated road', k: 'express', e: 1, p: [[2.69, -2.65], [1.9, -2.9], [1.2, -2.95], [0.43, -3.14], [-0.5, -3.3], [-1.2, -3.32], [-1.58, -3.3]] },
   { n: 'Ring Road south arc', k: 'fast', p: [[-1.48, -3.94], [-2.0, -3.75], [-2.5, -3.3], [-3.1, -2.8], [-3.8, -2.3], [-4.72, -1.67]] },
   { n: 'NH-48', k: 'express', p: [[-4.72, -1.67], [-4.95, -2.4], [-5.31, -3.39], [-5.57, -4.15], [-5.85, -5.0], [-6.02, -5.49], [-6.25, -6.2], [-6.4, -7.0], [-6.5, -7.3]] },
-  { n: 'Airport road', k: 'express', p: [[-5.31, -3.39], [-6.3, -3.45], [-7.0, -3.4], [-7.43, -3.36]] },
+  { n: 'Airport road', k: 'express', p: [[-5.44, -3.77], [-5.95, -3.6], [-6.5, -3.47], [-7.0, -3.4], [-7.43, -3.36]] }, // 2026-11-16: starts at the moved Mehmaanpur flyover and enters the airport by the gate, on the real bearing of the approach road
   { n: 'Perimeter road', k: 'closed', p: [[-7.43, -3.36], [-7.6, -2.9], [-8.2, -2.6], [-8.7, -2.9], [-8.6, -3.6], [-7.9, -3.8], [-7.43, -3.36]] },
   { n: 'MG Road', k: 'city', p: [[-2.59, -5.91], [-3.2, -6.15], [-4.09, -6.24], [-5.0, -6.4], [-5.6, -6.62], [-6.17, -6.69], [-6.6, -6.75]] },
   { n: '', k: 'city', p: [[-6.02, -5.49], [-6.5, -5.9], [-6.72, -6.14], [-6.77, -6.44], [-6.17, -6.69]] },
@@ -160,7 +160,7 @@ export const METRO = [
   { id: 'A', name: 'Airport Express', color: '#f08a24', segs: [
     { s: 'u', p: [[-0.62, 3.28], [-1.45, 2.0], [-2.6, 0.9], [-3.6, -0.6], [-4.4, -1.4]] }, { s: 'e', p: [[-4.4, -1.4], [-4.72, -1.75], [-5.0, -2.5], [-5.31, -3.3]] },
     { s: 'u', p: [[-5.31, -3.3], [-6.3, -3.4], [-7.43, -3.4]] }],
-    st: [['Shivaji Stadium', -1.45, 2.0, 0], ['Dhaula Kuan', -4.72, -1.75, 1], ['Udaan City', -5.64, -3.04, 1, 'Aerocity'], ['Terminal 3', -7.43, -3.4, 1]] },
+    st: [['Shivaji Stadium', -1.45, 2.0, 0], ['Dhaula Kuan', -4.72, -1.75, 1], ['Udaan City', -5.77, -3.42, 1, 'Aerocity'], ['Terminal 3', -7.43, -3.4, 1]] },
   { id: 'V', name: 'Violet Line', color: '#7b3fa0', segs: [
     { s: 'u', p: [[-0.12, 6.05], [0.705, 4.94], [0.79, 4.13], [1.108, 2.917], [1.134, 1.695], [0.465, 1.41], [-0.996, 1.236], [-1.35, 0.25], [-0.3, -1.35], [0.43, -3.05], [0.9, -3.5]] }],
     st: [['Lal Qila', 0.705, 4.94, 1], ['Jama Masjid', 0.79, 4.13, 1], ['Delhi Gate', 1.108, 2.917, 1], ['ITO', 1.134, 1.695, 1], ['Janpath', -0.996, 1.236, 0], ['Nawab Market', -0.3, -1.35, 1, 'Khan Market']] },
@@ -183,7 +183,7 @@ export const LANDMARKS = [
   ['Safdarjung\'s Tomb', -1.84, -2.62, 'sig', 0], ['Lodhi tombs', -0.97, -2.15, 'sig', 0], ['Humayun\'s Tomb', 2.07, -2.17, 'hero', 1], ['Nizamuddin Dargah', 1.22, -2.38, 'sig', 0],
   ['AIIMS', -1.48, -3.94, 'sig', 0], ['Hauz Khas madrasa and lake', -2.67, -4.53, 'sig', 0], ['Qutub Minar', -2.59, -5.91, 'hero', 1],
   ['Lal Kot walls', -3.75, -5.3, 'dark', 0], ['Malcha Mahal', -3.59, -0.32, 'dark', 0], ['Hanuman statue', -2.4, 3.35, 'sig', 1],
-  ['Dhaula Kuan', -4.72, -1.67, 'sig', 0], ['Shiv Murti', -5.57, -4.15, 'sig', 0], ['Terminal 3 and the control tower', -7.43, -3.36, 'sig', 1],
+  ['Dhaula Kuan', -4.72, -1.67, 'sig', 0], ['Shiv Murti', -5.62, -4.29, 'sig', 0], ['Terminal 3 and the control tower', -7.43, -3.36, 'sig', 1],
   ['Cyber City towers', -6.72, -6.14, 'hero', 1], ['Loha Pul', 1.9, 5.56, 'sig', 0],
   ['Akshardham', 4.17, -0.09, 'sig', 0], ['Lotus Temple (skyline)', 2.2, -3.95, 'sky', 0], ['Chhatarpur temple spires (skyline)', -3.9, -7.25, 'sky', 0], ['Vasant Kunj mall lights (skyline)', -4.35, -4.55, 'sky', 0],
   ['Purani Rangshala', -3.62, 1.38, 'dark', 0], ['Bhuli Bhatiyari ka Mahal', -2.68, 3.08, 'dark', 0], ['Signature Bridge (skyline)', 1.75, 7.0, 'sky', 0], ['Ghazipur landfill (skyline)', 4.6, 0.6, 'sky', 0],
@@ -212,7 +212,7 @@ export const HEIGHTS = [
   ['Laxmi Nagar', 3.9, 1.5, 0, 'gnd'], ['Bela floodplain', 3.2, 2.9, 0, 'gnd'], ['East bank bund', 3.55, 3.6, 0, 'gnd'], ['Khan Market', -0.5, -1.25, 0, 'gnd'], ['Nizamuddin', 1.5, -2.6, 0, 'gnd'],
   ['Ridge crest', -3.85, 0.6, 0, 'gnd'], ['Ridge, north end', -2.9, 2.75, 0, 'gnd'], ['Malcha Mahal', -3.8, -0.2, 0, 'gnd'], ['Ridge, south end', -4.3, -1.2, 0, 'gnd'], ['Dhaula Kuan', -4.95, -1.5, 0, 'gnd'],
   ['Sarojini block', -2.6, -3.0, 0, 'gnd'], ['AIIMS', -1.25, -4.05, 0, 'gnd'], ['Hauz Khas', -2.2, -4.45, 0, 'gnd'], ['Qutub', -2.35, -6.05, 0, 'gnd'], ['Lal Kot ridge', -4.0, -5.2, 0, 'gnd'],
-  ['Aravalli rise, MG Road', -4.3, -6.45, 0, 'gnd'], ['Mehmaanpur', -5.1, -3.5, 0, 'gnd'], ['Airport plain', -7.9, -3.6, 0, 'gnd'], ['Border Naka', -5.85, -5.35, 0, 'gnd'], ['Cyber City', -7.1, -6.3, 0, 'gnd'],
+  ['Aravalli rise, MG Road', -4.3, -6.45, 0, 'gnd'], ['Mehmaanpur', -5.23, -3.88, 0, 'gnd'], ['Airport plain', -7.9, -3.6, 0, 'gnd'], ['Border Naka', -5.85, -5.35, 0, 'gnd'], ['Cyber City', -7.1, -6.3, 0, 'gnd'],
 ];
 
 // Structures outside the pilot (the pilot's 35 structures come from the bake). kind: fly, tun, cut, bridge.
@@ -221,7 +221,7 @@ export const STRUCTS_OUT = [
   ['Barapullah elevated road', 0.43, -3.14, 'fly', '+8 to 12 m for 4 km, two ramps only'],
   ['Moti Bagh flyover', -3.5, -2.52, 'fly', '+7 m'],
   ['Dhaula Kuan interchange', -4.72, -1.67, 'fly', '3 levels: road, loops +8 m, Metro +16 m'],
-  ['Mehmaanpur flyover', -5.31, -3.39, 'fly', '+8 m, NH-48 over the airport road'],
+  ['Mehmaanpur flyover', -5.44, -3.77, 'fly', '+8 m, NH-48 over the airport road'],
   ['T3 departures ramp', -7.3, -3.3, 'fly', '+9 m'],
   ['Cyber City underpasses', -6.25, -6.0, 'tun', '-6 m, three in a row'],
   ['IIT flyover', -1.55, -4.75, 'fly', '+7 m'],
@@ -265,10 +265,10 @@ export const BEATS = [
   ['Ring Road south arc', -2.0, -3.75, 'AIIMS flyover and loops'], ['Ring Road south arc', -2.5, -3.3, 'Nalini Nagar Market turn and foot bridge'],
   ['Ring Road south arc', -3.1, -2.8, 'Office towers with hanging banners'], ['Ring Road south arc', -3.5, -2.52, 'Moti Bagh flyover, gurudwara on the skyline'],
   ['Ring Road south arc', -4.2, -2.0, 'Cantonment wall and the Metro viaduct joining'],
-  ['NH-48', -4.95, -2.4, 'Dhaula Kuan loops and the Airport Express overhead'], ['NH-48', -5.31, -3.39, 'Mehmaanpur hotel strip and flyover'],
-  ['NH-48', -5.57, -4.15, 'The giant Shiv Murti beside the road'], ['NH-48', -5.85, -5.0, 'First sight of the towers, hoardings both sides'],
+  ['NH-48', -4.95, -2.4, 'Dhaula Kuan loops and the Airport Express overhead'], ['NH-48', -5.44, -3.77, 'Mehmaanpur hotel strip and flyover'],
+  ['NH-48', -5.62, -4.29, 'The giant Shiv Murti beside the road'], ['NH-48', -5.85, -5.0, 'First sight of the towers, hoardings both sides'],
   ['NH-48', -6.02, -5.49, 'Border Naka: police post, toll gantry, liquor shops'],
-  ['Airport road', -6.3, -3.45, 'Udaan City hotels'], ['Airport road', -7.0, -3.4, 'Departures ramp and the control tower'],
+  ['Airport road', -6.2, -3.53, 'Udaan City hotels'], ['Airport road', -7.0, -3.4, 'Departures ramp and the control tower'],
   ['MG Road', -3.2, -6.15, 'Andheria crossing, the Metro viaduct joins the road'], ['MG Road', -4.09, -6.24, 'Shehnai Farms wedding venue'],
   ['MG Road', -4.6, -6.33, 'Farmhouse gates, the dark stretch (M32)'], ['MG Road', -5.2, -6.47, 'State border: liquor shops and a police post'],
   ['MG Road', -5.75, -6.65, 'Mall Mile begins'],

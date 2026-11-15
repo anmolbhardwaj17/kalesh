@@ -76,7 +76,21 @@ export const EXCLUDE = [
   { box: [-1.56, -4.93, -1.27, -4.8], links: true, why: 'the U-turn underpass on the Ring Road east of AIIMS: a 170 m facility in squeezed ground, where its slips crossed the carriageway at one level (rule I4). Dropped' },
   { box: [-2.45, -6.2, -2.0, -5.3], links: true, why: 'the service slips on Aurobindo Marg between AIIMS and the IIT crossing (Yusuf Sarai, Green Park): 1 km of real road is 170 m here, and they read as a stubby fork under the AIIMS loops' },
   { box: [-2.42, -6.62, -2.2, -6.2], links: true, why: 'the slips of the IIT crossing: the Outer Ring Road is not in the map, so the crossing is a plain stretch of Aurobindo Marg (rule I6)' },
-  { box: [-0.365, -5.12, -0.15, -4.975], links: true, why: 'the slips east of the South Extension junction: the Ring Road arm east of it is closed, so nothing runs on past the junction (rule I6)' },
+  { box: [-0.365, -5.12, -0.15, -4.975], links: true, why: 'the slips east of the South Extension junction: the Ring Road arm east of it is closed, so nothing runs on past the junction (rule I6)' },  // owner, 2026-11-16 (the three flyovers that do not fit at true scale are simplified; ROAD_RULES.md section 16 "If it does not fit")
+  { box: [-4.25, -4.91, -3.53, -4.73], cls: /^(tertiary|secondary|.*_link)$/, why: 'Bhikaji Cama Place: the deck is removed and the Ring Road runs flat. The service roads, the slips and the stub of Africa Avenue under it go with it (the road it crossed is not in the map)' },
+  { box: [-1.96, -4.21, -1.6, -3.26], cls: /^(tertiary|.*_link)$/, why: 'the Aurobindo Marg flyover north of INA: a plain bridge over the ring railway, 250 m long, with no slips and no service roads' },
+  { way: '754391959', why: 'the two south ramps of Dhaula Kuan on NH-48: they reach into the hardest squeeze of the map. The cloverleaf itself is whole' }, { way: '754391966', why: 'the second of the two south ramps of Dhaula Kuan' },
+  // found by the twin carriageway job, 2026-11-16
+  { way: '1283524751', why: 'a two-lane connector on the Nizamuddin bridge that the map data draws across the NH-9 carriageway at one level with no junction. It doubles the expressway carriageway beside it. Dropped (rule I4)' },
+];
+/** Structures the owner has simplified (2026-11-16): the named ways lose their bridge tags and run at ground level. A plain bridge is then set by PLAIN_BRIDGES where one is wanted. */
+const RETAG = [
+  { re: /Bikaji Cama Place Flyover/, why: 'the deck is removed: a flat road' },
+  { re: /Aurobindo Marg Flyover/, why: 'rebuilt as a plain bridge over the railway (PLAIN_BRIDGES)' },
+];
+/** Plain bridges set in game space: the carriageways of a corridor are raised for lengthKm, centred where they cross the railway nearest to realNear. No slips. (ROAD_RULES.md section 7 "Structures in blended ground".) */
+const PLAIN_BRIDGES = [
+  { corridor: 'aurobindo', realNear: [-1.744, -3.642], lengthKm: 0.25, heightM: 7, name: 'Aurobindo Marg rail bridge', why: 'owner, 2026-11-16: the flyover north of INA is a plain bridge over the ring railway. Least length: 6.5 m clear over rail at 6% needs 108 m of ramp each side' },
 ];
 
 // ---------------------------------------------------------------- 1. read and carry through the warp
@@ -84,6 +98,7 @@ const HW = /^(motorway|trunk|primary|secondary|tertiary)(_link)?$/;
 const minorRe = CORRIDORS.find((c) => c.minor).re;
 const ways = readLines((t) => t.highway && (HW.test(t.highway) || ((t.highway === 'residential' || t.highway === 'unclassified') && minorRe.test(t.name || ''))) && t.access !== 'private' && t.access !== 'no');
 console.log('OSM ways read:', ways.length);
+for (const w of ways) if (RETAG.some((x) => x.re.test(w.tags.name || ''))) { w.tags = { ...w.tags }; delete w.tags.bridge; delete w.tags.layer; }
 const clsOf = (t) => t.highway.replace('_link', '');
 const isLink = (t) => /_link$/.test(t.highway);
 
@@ -147,7 +162,7 @@ for (const w of ways) {
       // the rule: true-scale ground keeps by class; blended ground keeps corridors only
       const cls = clsOf(w.tags); let corridor = null, keep = false;
       const name = [w.tags.name, w.tags.ref].filter(Boolean).join('|');
-      if (EXCLUDE.some((x) => (!x.links || isLink(w.tags)) && run.real.some((p) => inBox(p, x.box))) || DROP_NAMES.test(w.tags.name || '')) { s = i; continue; }
+      if (EXCLUDE.some((x) => (x.way ? String(w.id).split('~')[0] === x.way : (!x.links || isLink(w.tags)) && (!x.cls || x.cls.test(w.tags.highway)) && run.real.some((p) => inBox(p, x.box)))) || DROP_NAMES.test(w.tags.name || '')) { s = i; continue; }
       if (w.bridgeFor) { if (run.rigid) { s = i; continue; } corridor = CORRIDORS.find((c) => c.id === w.bridgeFor); run.forced = true; }
       else for (const c of CORRIDORS) { if (!run.real.some((p) => inBox(p, c.box))) continue; if (matches(c, w)) { corridor = c; break; } }
       if (corridor && !run.forced && !run.real.every((p) => inBox(p, corridor.box))) { // keep only the stretch inside the corridor box
@@ -252,29 +267,163 @@ for (const e of edges) { e.minR = isLink(e.tags) ? LINK_MIN_R : CLASSES[clsOf(e.
   e.g = resample(e.g, 0.02);
   // the harder the ground is squeezed, the more of the road's small bends are ironed out (a bend squeezed along its length gets sharper). Ramps keep their loops.
   e.lam = isLink(e.tags) ? 0.02 : e.scale < 0.5 ? 0.5 : 0.05 + 0.6 * (1 - e.scale); } }
+// ---------------------------------------------------------------- 3a. twin carriageways: ONE centre line per divided road
+// (the tool job of step 2, 2026-11-16; ROAD_RULES.md section 7 "Two carriageways"). In squeezed ground the two
+// carriageways of a divided road used to be re-drawn one by one, so the squeeze could pull them across each other.
+// Now: (1) each point of a one-way carriageway finds the carriageway of the same road and level that runs the other
+// way, on the warped line, before any smoothing; (2) the mid points make ONE centre line per divided stretch; (3) only
+// the centre line is re-drawn (it is smoothed like any road, as a helper edge); (4) both carriageways, and any other
+// line of the same road that runs beside them (a service road, the deck above), are set off the centre line by a
+// fixed offset: half the real spacing, never less than the class spacing (lanes x lane width + median), tapering to
+// the real spacing where the stretch meets true-scale ground and to nothing where the two carriageways merge;
+// (5) a junction on a carriageway rides with it, and the side roads and ramps that meet there follow the junction.
+const TWIN = { dmax: 0.07, taper: 0.08, minPts: 4, sideGap: 0.008 };
+const lvlOf = (t) => (t.tunnel && t.tunnel !== 'no' ? Math.min(-1, parseInt(t.layer, 10) || -1) : t.bridge && t.bridge !== 'no' ? Math.max(1, parseInt(t.layer, 10) || 1) : 0);
+const corrName = new Map(CORRIDORS.map((c) => [c.id, c.name])); const famOf = (e) => (e.corridor ? corrName.get(e.corridor) : '') || e.tags.name || e.tags.ref || ''; // one road, whatever corridor entry it came in by
+const lanesOf = (t) => { const ow = t.oneway === 'yes' || t.junction === 'roundabout' || clsOf(t) === 'motorway'; const n = parseInt(t.lanes, 10); return Number.isFinite(n) && n > 0 && n < 9 ? (ow ? n : Math.max(1, Math.round(n / 2))) : isLink(t) ? 1 : CLASSES[clsOf(t)].lanes; };
+/** Half the centre-to-centre spacing of the two carriageways of a class, km: (lanes x lane width + median) / 2. */
+const halfSpacing = (t) => { const c = clsOf(t); const laneW = c === 'secondary' || c === 'tertiary' ? 3.3 : c === 'residential' ? 3.0 : 3.5; const median = c === 'motorway' || c === 'trunk' || c === 'primary' ? 3 : 1.5; return (lanesOf(t) * laneW + median) / 2000; };
+const centreRuns = [], mergeNodes = new Set(), pinned = new Map(), noPin = new Set(), follows = []; const twinStats = { runs: 0, km: 0, masterPts: 0, slavePts: 0, besidePts: 0, conflicts: 0, looseEnds: 0, filled: 0, anchors: 0, held: 0 };
+{ const movable = (e) => !e.rigid && !e.still && !e.stitch;
+  const oneWay = (e) => e.tags.oneway === 'yes' || (clsOf(e.tags) === 'motorway' && e.tags.oneway !== 'no');
+  const isCand = (e) => process.env.ROADS_TWIN !== '0' && !e.stitch && !isLink(e.tags) && e.tags.junction !== 'roundabout' && oneWay(e) && !!famOf(e);
+  const cell = 0.1; const put = (m, key, v) => { if (!m.has(key)) m.set(key, []); m.get(key).push(v); };
+  const grid = new Map();
+  edges.forEach((e, k) => { if (!isCand(e)) return; for (let i = 0; i + 1 < e.g.length; i++) { const a = e.g[i], b = e.g[i + 1]; for (let x = Math.floor(Math.min(a[0], b[0]) / cell); x <= Math.floor(Math.max(a[0], b[0]) / cell); x++) for (let y = Math.floor(Math.min(a[1], b[1]) / cell); y <= Math.floor(Math.max(a[1], b[1]) / cell); y++) put(grid, x + '_' + y, [k, i]); } });
+  const tanAt = (g, i) => { const a = g[Math.max(0, i - 1)], b = g[Math.min(g.length - 1, i + 1)]; const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
+  // the nearest point on a carriageway of the same road and level that runs the other way
+  const other = (p, t, fam, notK) => { let best = null; const cx = Math.floor(p[0] / cell), cy = Math.floor(p[1] / cell); const seen = new Set();
+    for (let x = cx - 1; x <= cx + 1; x++) for (let y = cy - 1; y <= cy + 1; y++) for (const [q, j] of grid.get(x + '_' + y) || []) { if (q === notK) continue; const key = q * 100000 + j; if (seen.has(key)) continue; seen.add(key); const f = edges[q]; if (famOf(f) !== fam) continue;
+      const a = f.g[j], b = f.g[j + 1]; const sx = b[0] - a[0], sy = b[1] - a[1]; const L2 = sx * sx + sy * sy; if (L2 < 1e-12) continue; const sl = Math.sqrt(L2); if ((sx * t[0] + sy * t[1]) / sl > -0.5) continue;
+      const u = Math.max(0, Math.min(1, ((p[0] - a[0]) * sx + (p[1] - a[1]) * sy) / L2)); const qq = [a[0] + u * sx, a[1] + u * sy]; const d = Math.hypot(qq[0] - p[0], qq[1] - p[1]); if (d < TWIN.dmax && (!best || d < best.d)) best = { k: q, j, u, q: qq, d, dir: [sx / sl, sy / sl] }; }
+    return best; };
+  // is another line of the same road between p and q? Then p is an outer line (a service road, the second pair of a
+  // dual-dual road): it is not paired, it rides beside the inner pair
+  const segX = (a, b, c, d) => { const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1]; const den = rx * sy - ry * sx; if (Math.abs(den) < 1e-14) return false; const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den; return t > 0.02 && t < 0.98 && u >= 0 && u <= 1; };
+  const between = (p, q, fam, k1, k2) => { const cx = Math.floor(p[0] / cell), cy = Math.floor(p[1] / cell); for (let x = cx - 1; x <= cx + 1; x++) for (let y = cy - 1; y <= cy + 1; y++) for (const [k, j] of grid.get(x + '_' + y) || []) { if (k === k1 || k === k2) continue; const f = edges[k]; if (famOf(f) !== fam) continue; if (segX(p, q, f.g[j], f.g[j + 1])) return true; } return false; };
+  // (1) partners, point by point. A pair must be mutual: nothing else of the road is nearer to the partner than this carriageway
+  const P = new Map();
+  edges.forEach((e, k) => { if (!isCand(e) || !movable(e)) return; const fam = famOf(e);
+    P.set(k, e.g.map((p, i) => { const b = other(p, tanAt(e.g, i), fam, k); if (!b || b.d < 1e-6 || between(p, b.q, fam, k, b.k)) return null; b.held = !movable(edges[b.k]); /* held: the partner stands on fixed ground */ const back = other(b.q, b.dir, fam, b.k); if (!back) return null; if (back.k !== k && back.d < b.d - 0.004 && Math.hypot(back.q[0] - p[0], back.q[1] - p[1]) > 0.75 * b.d + 0.01) return null; return b; })); });
+  // two sides: a carriageway and its partner get opposite colours. Colour 0 carries the centre line (the master side)
+  // a piece that runs straight on from another piece of the same carriageway keeps its colour, so one side stays the master along the whole road
+  const col = new Map(), adj = new Map(); for (const [k, arr] of P) for (const b of arr) if (b) { put(adj, k, [b.k, 1]); put(adj, b.k, [k, 1]); }
+  { const st0 = new Map(); for (const k of P.keys()) put(st0, edges[k].n[0], k); for (const k of P.keys()) { const e = edges[k]; const tEnd = tanAt(e.g, e.g.length - 1); let best = null, bc = 0.7; for (const q of st0.get(e.n[e.n.length - 1]) || []) { if (q === k) continue; const t2 = tanAt(edges[q].g, 0); const c = tEnd[0] * t2[0] + tEnd[1] * t2[1]; if (c > bc) { bc = c; best = q; } } if (best != null) { put(adj, k, [best, 0]); put(adj, best, [k, 0]); } } }
+  for (const k of [...adj.keys()].sort((a, b) => a - b)) { if (col.has(k)) continue; col.set(k, 0); const st = [k]; while (st.length) { const x = st.pop(); for (const [y, par] of adj.get(x)) if (!col.has(y)) { col.set(y, col.get(x) ^ par); st.push(y); } } }
+  for (const [k, arr] of P) arr.forEach((b, i) => { if (b && col.get(b.k) === col.get(k)) { arr[i] = null; twinStats.conflicts++; } });
+  // (2) chains of master pieces, in the direction of travel
+  const masters = [...P.keys()].filter((k) => col.get(k) === 0 && P.get(k).some(Boolean));
+  const startAt = new Map(); for (const k of masters) put(startAt, edges[k].n[0], k);
+  const nextOf = new Map(), prevOf = new Map();
+  for (const k of masters) { const e = edges[k]; const tEnd = tanAt(e.g, e.g.length - 1); let best = null, bc = 0.7; for (const q of startAt.get(e.n[e.n.length - 1]) || []) { if (q === k) continue; const t2 = tanAt(edges[q].g, 0); const c = tEnd[0] * t2[0] + tEnd[1] * t2[1]; if (c > bc) { bc = c; best = q; } }
+    if (best != null) { const old = prevOf.get(best); if (!old || bc > old[1]) { if (old) nextOf.delete(old[0]); nextOf.set(k, best); prevOf.set(best, [k, bc]); } } }
+  const visited = new Set(), chains = []; const walk = (k0) => { const ch = []; for (let k = k0; k != null && !visited.has(k); k = nextOf.get(k)) { visited.add(k); ch.push(k); } return ch; };
+  for (const k of masters) if (!prevOf.has(k)) chains.push(walk(k)); for (const k of masters) if (!visited.has(k)) chains.push(walk(k));
+  const runAt = new Map(); // master piece -> per point { run, idx }
+  const lerpA = (arr, u) => { const k = Math.min(arr.length - 2, Math.max(0, Math.floor(u))); return arr[k] + (arr[k + 1] - arr[k]) * (u - k); };
+  for (const ch of chains) {
+    const ent = []; ch.forEach((k, m) => { const e = edges[k], arr = P.get(k), last = e.g.length - 1; for (let i = m ? 1 : 0; i <= last; i++) { const nxt = i === last && m + 1 < ch.length ? ch[m + 1] : null; ent.push({ k, i, p: e.g[i], b: arr[i] || (nxt != null ? P.get(nxt)[0] : null), alias: nxt }); } });
+    // where the two carriageways meet at one node (the divided road becomes one road) the pair has no spacing: a merge
+    const nodeOf = (x) => { const e = edges[x.k]; return x.i === 0 ? e.n[0] : x.i === e.g.length - 1 ? e.n[e.n.length - 1] : null; };
+    ent.forEach((x, q) => { if (x.b) return; const N = nodeOf(x); if (!N) return; for (const y of [ent[q - 1], ent[q + 1]]) { if (!y || !y.b || y.b.merge) continue; const f = edges[y.b.k]; if (f.n[0] === N || f.n[f.n.length - 1] === N) { x.b = { merge: true, q: x.p, d: 0, k: y.b.k }; return; } } });
+    for (let s = 0; s < ent.length;) { if (!ent[s].b) { s++; continue; } let t = s; while (t + 1 < ent.length && ent[t + 1].b) t++; const run = ent.slice(s, t + 1); const s0 = s; s = t + 1; if (run.length < TWIN.minPts) continue;
+      const n = run.length; const C = run.map((x) => (x.b.merge ? [x.p[0], x.p[1]] : [(x.p[0] + x.b.q[0]) / 2, (x.p[1] + x.b.q[1]) / 2]));
+      let sg = 0; for (const x of run) { if (x.b.merge) continue; const tt = tanAt(edges[x.k].g, x.i); sg += Math.sign(tt[0] * (x.b.q[1] - x.p[1]) - tt[1] * (x.b.q[0] - x.p[0])); } const side = sg >= 0 ? 1 : -1; // +1: the partner lies to the left of the master's direction of travel
+      const S = [0]; for (let i = 1; i < n; i++) S.push(S[i - 1] + Math.hypot(C[i][0] - C[i - 1][0], C[i][1] - C[i - 1][1]));
+      const raw = run.map((x) => x.b.d / 2); let rs = raw.slice(); for (let it = 0; it < 10; it++) rs = rs.map((v, i) => (i === 0 || i === n - 1 ? v : (rs[i - 1] + 2 * v + rs[i + 1]) / 4));
+      const hc = run.map((x) => halfSpacing(edges[x.k].tags));
+      const first = edges[run[0].k]; const R = { id: 'C' + String(centreRuns.length + 1).padStart(3, '0'), fam: famOf(first), lvl: lvlOf(first.tags), lv: run.map((x) => lvlOf(edges[x.k].tags)), side, h: null, rs, raw, hc, C0: C.map((p) => p.slice()), S, run, edge: null, anchors: [], fix: new Set() };
+      // the ends of the centre line: a merge node (the real junction), a master junction (fixed if that junction is), or a point inside a piece
+      const ends = [0, 1].map((end) => { const x = run[end ? n - 1 : 0]; const N = nodeOf(x); if (x.b.merge && N) { mergeNodes.add(N); return { id: N }; }
+        let inK = null; if (end === 0) { if (x.i === 0) inK = x.k; else if (x.alias != null && n > 1 && run[1].k === x.alias) inK = x.alias; } else if (x.i === edges[x.k].g.length - 1) inK = x.k;
+        if (inK != null) { const NN = end === 0 ? edges[inK].n[0] : edges[inK].n[edges[inK].n.length - 1]; return nodeFixed.get(NN) ? { id: 'cn:' + NN, real: NN, master: [inK, end], fixed: true } : { id: 'cn:' + R.id + ':' + end, follow: [inK, end === 0 ? 0 : edges[inK].g.length - 1], node: NN }; }
+        twinStats.looseEnds++; return { id: 'cn:' + R.id + ':' + end, follow: [x.k, x.i], loose: true }; });
+      const ce = { id: 'centre:' + R.id, centre: R, tags: first.tags, g: C, n: [ends[0].id, ends[1].id], rigid: false, corridor: first.corridor, minR: Math.max(...run.map((x) => edges[x.k].minR)), minRAt: run.map((x) => edges[x.k].minR), lamAt: run.map((x) => edges[x.k].lam), ends };
+      R.edge = ce; edges.push(ce); centreRuns.push(R);
+      ends.forEach((q, end) => { if (!nodePos.has(q.id)) nodePos.set(q.id, C[end ? n - 1 : 0]); if (q.fixed) nodeFixed.set(q.id, true); });
+      run.forEach((x, idx) => { if (x.b.held) { R.fix.add(idx); R.anchors.push({ u: idx, v: raw[idx] }); } });
+      run.forEach((x, idx) => { const m = { r: R, u: idx, sgn: -side, o: 0 }; for (const [k, i] of [[x.k, x.i]].concat(x.alias != null ? [[x.alias, 0]] : [])) { const e = edges[k]; (e.tw ||= new Array(e.g.length).fill(null))[i] = m; e.twRole = 'master'; if (!runAt.has(k)) runAt.set(k, []); runAt.get(k)[i] = { R, idx }; } twinStats.masterPts++; });
+      twinStats.runs++; twinStats.km += S[n - 1]; }
+  }
+  // (4a) the other carriageway: each of its points sits opposite a point of the centre line
+  for (const [k, arr] of P) { if (col.get(k) !== 1) continue; const e = edges[k]; arr.forEach((b, i) => { if (!b) return; if (b.held) { (e.fixAt ||= new Array(e.g.length).fill(false))[i] = true; twinStats.held++; return; } const ra = runAt.get(b.k); if (!ra) return; const A = ra[b.j], B = ra[b.j + 1]; let R = null, u = 0; if (A && B && A.R === B.R) { R = A.R; u = A.idx + b.u * (B.idx - A.idx); } else if (A && b.u < 0.5) { R = A.R; u = A.idx; } else if (B && b.u >= 0.5) { R = B.R; u = B.idx; } if (!R) return;
+      (e.tw ||= new Array(e.g.length).fill(null))[i] = { r: R, u, sgn: R.side, o: 0 }; e.twRole = 'slave'; twinStats.slavePts++; }); }
+  // (4b) any other line of the same road that runs beside the centre line (a service road, the deck over it) rides with it,
+  // pushed outward by as much as the carriageway on its side was
+  { const cg = new Map(); centreRuns.forEach((R, ri) => { for (let j = 0; j + 1 < R.C0.length; j++) { const a = R.C0[j], b = R.C0[j + 1]; for (let x = Math.floor(Math.min(a[0], b[0]) / cell); x <= Math.floor(Math.max(a[0], b[0]) / cell); x++) for (let y = Math.floor(Math.min(a[1], b[1]) / cell); y <= Math.floor(Math.max(a[1], b[1]) / cell); y++) put(cg, x + '_' + y, [ri, j]); } });
+    const famsAt = new Map(); edges.forEach((e) => { for (const n of [e.n[0], e.n[e.n.length - 1]]) { if (!famsAt.has(n)) famsAt.set(n, new Set()); if (!isLink(e.tags) && famOf(e)) famsAt.get(n).add(famOf(e)); } });
+    // a ramp has no road name: it belongs to the roads it touches, and rides only while it runs close beside the carriageway (30 m)
+    edges.forEach((e) => { if (e.centre || !movable(e)) return; const link = isLink(e.tags); const fams = link ? new Set([...(famsAt.get(e.n[0]) || []), ...(famsAt.get(e.n[e.n.length - 1]) || [])]) : new Set([famOf(e)]); fams.delete(''); if (!fams.size) return; const lv = lvlOf(e.tags);
+      for (let i = 0; i < e.g.length; i++) { if (e.tw && e.tw[i]) continue; const p = e.g[i], t = tanAt(e.g, i); let best = null; const cx = Math.floor(p[0] / cell), cy = Math.floor(p[1] / cell);
+        for (let x = cx - 1; x <= cx + 1; x++) for (let y = cy - 1; y <= cy + 1; y++) for (const [ri, j] of cg.get(x + '_' + y) || []) { const R = centreRuns[ri]; if (!fams.has(R.fam)) continue; const a = R.C0[j], b = R.C0[j + 1]; const sx = b[0] - a[0], sy = b[1] - a[1]; const L2 = sx * sx + sy * sy; if (L2 < 1e-12) continue; const w = ((p[0] - a[0]) * sx + (p[1] - a[1]) * sy) / L2; if (w < (j === 0 ? 0.001 : -0.001) || w > (j === R.C0.length - 2 ? 0.999 : 1.001)) continue; const sl = Math.sqrt(L2); if (!link && Math.abs(sx * t[0] + sy * t[1]) / sl < 0.75) continue; const ww = Math.max(0, Math.min(1, w)); const q = [a[0] + ww * sx, a[1] + ww * sy]; const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < (link ? lerpA(R.rs, j + ww) + 0.03 : 0.06) && (!best || d < best.d)) best = { R, u: j + ww, d, off: ((p[0] - q[0]) * -sy + (p[1] - q[1]) * sx) / sl }; }
+        if (!best) continue; (e.tw ||= new Array(e.g.length).fill(null))[i] = { r: best.R, u: best.u, off: best.off, same: lv === best.R.lv[Math.min(best.R.lv.length - 1, Math.round(best.u))], link, o: 0 }; e.twRole ||= 'beside'; twinStats.besidePts++; } }); }
+  // short gaps in the pairing (a few points the mutual test dropped) are filled from their two neighbours
+  for (const e of edges) { if (!e.tw || e.centre) continue; for (let i = 1; i < e.tw.length - 1; i++) { if (e.tw[i]) continue; let j = i; while (j < e.tw.length && !e.tw[j]) j++; const a = e.tw[i - 1], b = e.tw[j]; if (a && b && j - i <= 5 && a.r === b.r && a.sgn === b.sgn && (a.sgn != null || a.same === b.same)) for (let q = i; q < j; q++) { const w = (q - i + 1) / (j - i + 1); e.tw[q] = a.sgn != null ? { r: a.r, u: a.u + (b.u - a.u) * w, sgn: a.sgn, o: 0 } : { r: a.r, u: a.u + (b.u - a.u) * w, off: a.off + (b.off - a.off) * w, same: a.same, o: 0 }; twinStats.filled++; } i = j; } }
+  // anchors: where a carriageway is held by fixed ground (a junction with a true-scale road), the centre line is held there too,
+  // and the spacing there is the real one. So nothing in fixed ground moves and no carriageway kinks at such a junction.
+  const projC0 = (R, p, u0) => { let best = null; for (let j = Math.max(0, Math.floor(u0) - 4); j <= Math.min(R.C0.length - 2, Math.floor(u0) + 4); j++) { const a = R.C0[j], b = R.C0[j + 1]; const sx = b[0] - a[0], sy = b[1] - a[1]; const L2 = sx * sx + sy * sy || 1e-12; const w = Math.max(0, Math.min(1, ((p[0] - a[0]) * sx + (p[1] - a[1]) * sy) / L2)); const d = Math.hypot(a[0] + w * sx - p[0], a[1] + w * sy - p[1]); if (!best || d < best.d) best = { u: j + w, d }; } return best; };
+  for (const e of edges) { if (!e.tw || e.centre) continue; for (const [iEnd, iNext, n] of [[0, 1, e.n[0]], [e.g.length - 1, e.g.length - 2, e.n[e.n.length - 1]]]) { if (!nodeFixed.get(n)) continue; const m = e.tw[iNext] || e.tw[iEnd]; if (!m) continue; const pr = projC0(m.r, e.g[iEnd], m.u); if (!pr || pr.d > 0.08) continue; { const fi = Math.round(pr.u); if (fi >= 2 && fi <= m.r.C0.length - 3) m.r.fix.add(fi); } /* next to a fixed end the handover rule shapes the line: no second hold there */ if (m.sgn != null && pr.d < 1.5 * lerpA(m.r.rs, pr.u) + 0.005) m.r.anchors.push({ u: pr.u, v: pr.d }); else m.r.anchors.push({ u: pr.u, v: lerpA(m.r.raw, pr.u) }); /* beside a fixed ramp nose or side road the carriageways keep their real spacing */ twinStats.anchors++; } }
+  const mix = (a, b, w) => a + (b - a) * w;
+  for (const R of centreRuns) { const n = R.C0.length; const sAt = (u) => lerpA(R.S, u); const anc = [{ u: 0, v: R.raw[0] }, { u: n - 1, v: R.raw[n - 1] }].concat(R.anchors);
+    let h = R.rs.map((rv, i) => { const t = Math.max(rv, R.hc[i]); let best = null, bd = 1e9; for (const a of anc) { const d = Math.abs(R.S[i] - sAt(a.u)); if (d < bd) { bd = d; best = a; } } return mix(best.v, t, Math.min(1, bd / TWIN.taper)); });
+    const hold = new Set([0, n - 1]); for (const a of R.anchors) { hold.add(Math.floor(a.u)); hold.add(Math.ceil(a.u)); }
+    for (let it = 0; it < 6; it++) h = h.map((v, i) => (hold.has(i) ? v : (h[i - 1] + 2 * v + h[i + 1]) / 4));
+    R.h = h; R.edge.fixAt = R.C0.map((_, i) => R.fix.has(i) && i > 0 && i < n - 1); }
+  for (const e of edges) { if (!e.tw || e.centre) continue; for (const m of e.tw) { if (!m) continue; const hu = lerpA(m.r.h, m.u); if (m.sgn != null) { m.o = m.sgn * hu; continue; } const rr = lerpA(m.r.rs, m.u); let o = m.off; const sn = Math.sign(o) || 1; if (Math.abs(o) > 0.5 * rr + 0.001) { o = sn * (Math.abs(o) + (hu - rr)); if (m.link) o = sn * Math.max(Math.abs(o), hu + 0.003); else if (m.same && hu > rr) o = sn * Math.max(Math.abs(o), hu + TWIN.sideGap); } m.o = o; } }
+  // a centre line that ends where the pairing ends (not at fixed ground, not at a merge) follows its master carriageway there
+  for (const R of centreRuns) R.edge.ends.forEach((q, end) => { if (!q.follow) return; const [k, i] = q.follow; const e = edges[k]; q.o = -R.side * R.h[end ? R.h.length - 1 : 0]; if (q.loose) e.tw[i] = null; else noPin.add(q.node); follows.push({ ce: R.edge, end, k, i, o: q.o }); });
+  // (5) a junction on a re-set line rides with it (unless it is fixed ground, or the merge node at the end of a centre line)
+  for (const pass of [0, 1]) edges.forEach((e) => { if (!e.tw || e.centre || (e.twRole === 'beside') !== (pass === 1)) return; for (const [i, n] of [[0, e.n[0]], [e.g.length - 1, e.n[e.n.length - 1]]]) { const m = e.tw[i]; if (!m || nodeFixed.get(n) || mergeNodes.has(n) || noPin.has(n) || pinned.has(n)) continue; pinned.set(n, m); } });
+  console.log('twin carriageways: centre lines', twinStats.runs, 'km', twinStats.km.toFixed(1), '| points set off them: master', twinStats.masterPts, 'other side', twinStats.slavePts, 'beside', twinStats.besidePts, '| junctions that ride with them', pinned.size, '| merges', mergeNodes.size, '| centre ends that follow a carriageway', follows.length, '(inside a piece', twinStats.looseEnds + ')', '| gaps filled', twinStats.filled, '| anchors at fixed junctions', twinStats.anchors, '| points held beside fixed ground', twinStats.held, '| colour conflicts', twinStats.conflicts);
+}
+/** Where a point set off a centre line lies now: the centre line at u, moved o km to the left of its direction. */
+const twPos = (m) => { const C = m.r.edge.g; const k = Math.min(C.length - 2, Math.max(0, Math.floor(m.u))); const f = m.u - k; const a = C[k], b = C[k + 1], a0 = C[Math.max(0, k - 1)], b1 = C[Math.min(C.length - 1, k + 2)]; let tx = b1[0] - a0[0], ty = b1[1] - a0[1]; const d = Math.hypot(tx, ty) || 1; tx /= d; ty /= d; return [a[0] + (b[0] - a[0]) * f - ty * m.o, a[1] + (b[1] - a[1]) * f + tx * m.o]; };
 edges.forEach((e, k) => { for (const [n, end] of [[e.n[0], 0], [e.n[e.n.length - 1], 1]]) { if (!inc.has(n)) inc.set(n, []); inc.get(n).push([k, end]); } });
 const nb = (k, end) => { const g = edges[k].g; return end === 0 ? g[1] : g[g.length - 2]; };
 const radius = (a, p, b) => { const A = Math.hypot(p[0] - a[0], p[1] - a[1]), B = Math.hypot(b[0] - p[0], b[1] - p[1]), C = Math.hypot(b[0] - a[0], b[1] - a[1]); const area = Math.abs((p[0] - a[0]) * (b[1] - a[1]) - (b[0] - a[0]) * (p[1] - a[1])) / 2; return area < 1e-12 ? 1e9 : (A * B * C) / (4 * area); };
 const through = (n) => { // the pair of edges that run straight on through a node, or null
-  const list = inc.get(n) || []; if (list.length < 2) return null; let best = null, bc = -0.8; const p = nodePos.get(n);
+  let list = inc.get(n) || []; if (mergeNodes.has(n)) list = list.filter(([k]) => !edges[k].twRole); if (list.length < 2) return null; let best = null, bc = -0.8; const p = nodePos.get(n);
   for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) { const a = nb(...list[i]), b = nb(...list[j]); const ux = a[0] - p[0], uy = a[1] - p[1], vx = b[0] - p[0], vy = b[1] - p[1]; const c = (ux * vx + uy * vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy) || 1); if (c < bc) { bc = c; best = [list[i], list[j]]; } }
   return best;
 };
-for (let it = 0; it < 1400; it++) {
-  for (const e of edges) { if (e.rigid || e.stitch || e.still) continue; const g = e.g; const next = g.map((p) => p);
-    for (let i = 1; i < g.length - 1; i++) { const R = radius(g[i - 1], g[i], g[i + 1]) * 1000; const lam = R < e.minR * 1.15 ? 0.5 : e.lam; next[i] = [g[i][0] + lam * ((g[i - 1][0] + g[i + 1][0]) / 2 - g[i][0]), g[i][1] + lam * ((g[i - 1][1] + g[i + 1][1]) / 2 - g[i][1])]; }
-    // clamp the first points onto the straight-on line of a fixed neighbour
-    for (const [end, n] of [[0, e.n[0]], [1, e.n[e.n.length - 1]]]) { if (!nodeFixed.get(n) || g.length < 4) continue; let from = null; if (/^pilot:/.test(n)) from = end === 0 ? e.dirStart : e.dirEnd; else { const t = through(n); const k = edges.indexOf(e); if (t) { const other = t[0][0] === k && t[0][1] === end ? t[1] : t[1][0] === k && t[1][1] === end ? t[0] : null; if (other) from = nb(...other); } }
-      if (!from) continue; const p0 = nodePos.get(n); const dx = p0[0] - from[0], dy = p0[1] - from[1]; const dl = Math.hypot(dx, dy) || 1; const i1 = end === 0 ? 1 : g.length - 2; const d1 = Math.hypot(g[i1][0] - p0[0], g[i1][1] - p0[1]); const tgt = [p0[0] + (dx / dl) * d1, p0[1] + (dy / dl) * d1]; next[i1] = [0.5 * next[i1][0] + 0.5 * tgt[0], 0.5 * next[i1][1] + 0.5 * tgt[1]]; }
+// the straight-on point for the fixed end of a centre line: that of its master carriageway, moved over by the half spacing
+const centreFrom = (e, end) => { const q = e.ends[end]; const c = e.g[end === 0 ? 0 : e.g.length - 1];
+  if (!q.real) return null; const [mk, mend] = q.master; let f = null;
+  if (/^pilot:/.test(q.real)) f = mend === 0 ? edges[mk].dirStart : edges[mk].dirEnd; else { const t = through(q.real); if (t) { const o = t[0][0] === mk && t[0][1] === mend ? t[1] : t[1][0] === mk && t[1][1] === mend ? t[0] : null; if (o) f = nb(...o); } }
+  if (!f) return null; const np = nodePos.get(q.real); return [f[0] + c[0] - np[0], f[1] + c[1] - np[1]]; };
+const setNode = (n, q) => { nodePos.set(n, q); for (const [k, end] of inc.get(n) || []) { const g = edges[k].g; if (end === 0) g[0] = q; else g[g.length - 1] = q; } };
+const FAIR = +(process.env.ROADS_FAIR || 0); // fairing step, OFF by default. Tried on 2026-11-16 at 0.05: it turns a corner at a true-scale piece into a longer bend that still fails the class radius (32 pieces flagged against 23). Kept as a switch for step 3 (ROADS_FAIR=0.05)
+const ITERS = +(process.env.ROADS_ITERS ?? 1400); // debug only: ROADS_ITERS=0 shows the lines before any re-drawing
+const twinNodes = () => { for (const [n, m] of pinned) setNode(n, twPos(m));
+  for (const f of follows) { const g = edges[f.k].g; const a = g[Math.max(0, f.i - 1)], b = g[Math.min(g.length - 1, f.i + 1)]; let tx = b[0] - a[0], ty = b[1] - a[1]; const d = Math.hypot(tx, ty) || 1; tx /= d; ty /= d; setNode(f.ce.n[f.end], [g[f.i][0] + ty * f.o, g[f.i][1] - tx * f.o]); } };
+const twinSync = () => { for (const e of edges) if (e.tw) for (let i = 1; i < e.g.length - 1; i++) if (e.tw[i]) e.g[i] = twPos(e.tw[i]); twinNodes(); };
+for (let it = 0; it < ITERS; it++) {
+  for (const e of edges) { if (e.rigid || e.stitch || e.still) continue; const g = e.g; const next = g.map((p) => p); const last = g.length - 1; const fair = FAIR && !isLink(e.tags);
+    // the straight-on point beyond each fixed end: the handover rule and the fairing both use it
+    const from = [null, null];
+    for (const [end, n] of [[0, e.n[0]], [1, e.n[e.n.length - 1]]]) { if (!(nodeFixed.get(n) || pinned.has(n))) continue; if (e.centre) from[end] = centreFrom(e, end); else if (/^pilot:/.test(n)) from[end] = end === 0 ? e.dirStart : e.dirEnd; else { const t = through(n); const k = edges.indexOf(e); if (t) { const other = t[0][0] === k && t[0][1] === end ? t[1] : t[1][0] === k && t[1][1] === end ? t[0] : null; if (other) from[end] = nb(...other); } } }
+    // a point beyond an end, for the fairing: on the straight-on line of a fixed neighbour, else the mirror of the first point (no curvature at a free end)
+    const ghost = (end) => { const p0 = g[end ? last : 0], p1 = g[end ? last - 1 : 1], f = from[end]; if (f) { const d1 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), dl = Math.hypot(f[0] - p0[0], f[1] - p0[1]) || 1; return [p0[0] + ((f[0] - p0[0]) / dl) * d1, p0[1] + ((f[1] - p0[1]) / dl) * d1]; } return [2 * p0[0] - p1[0], 2 * p0[1] - p1[1]]; };
+    const G = (i) => (i < 0 ? ghost(0) : i > last ? ghost(1) : g[i]);
+    for (let i = 1; i < last; i++) { if (e.tw && e.tw[i]) { next[i] = twPos(e.tw[i]); continue; } if (e.fixAt && e.fixAt[i]) continue; const R = radius(g[i - 1], g[i], g[i + 1]) * 1000; const tight = R < (e.minRAt ? e.minRAt[i] : e.minR) * 1.15;
+      // a bend tighter than the class radius is FAIRED: its curvature is spread along the road (a step against the fourth difference), so a turn that the layout forces (a true-scale piece that points another way than the squeezed road) becomes one long curve and not a corner
+      if (tight && fair) { const a = G(i - 2), b = g[i - 1], c = g[i], d = g[i + 1], f = G(i + 2); next[i] = [c[0] - FAIR * (a[0] - 4 * b[0] + 6 * c[0] - 4 * d[0] + f[0]), c[1] - FAIR * (a[1] - 4 * b[1] + 6 * c[1] - 4 * d[1] + f[1])]; continue; }
+      const lam = tight ? 0.5 : e.lamAt ? e.lamAt[i] : e.lam; next[i] = [g[i][0] + lam * ((g[i - 1][0] + g[i + 1][0]) / 2 - g[i][0]), g[i][1] + lam * ((g[i - 1][1] + g[i + 1][1]) / 2 - g[i][1])]; }
+    // handover: the first point is pulled onto the straight-on line of a fixed neighbour
+    for (const end of [0, 1]) { if (!from[end] || g.length < 4) continue; const i1 = end === 0 ? 1 : last - 1; if (e.tw && e.tw[i1]) continue; const n = end === 0 ? e.n[0] : e.n[e.n.length - 1]; const p0 = nodePos.get(n); const dx = p0[0] - from[end][0], dy = p0[1] - from[end][1]; const dl = Math.hypot(dx, dy) || 1; const d1 = Math.hypot(g[i1][0] - p0[0], g[i1][1] - p0[1]); const tgt = [p0[0] + (dx / dl) * d1, p0[1] + (dy / dl) * d1]; next[i1] = [0.5 * next[i1][0] + 0.5 * tgt[0], 0.5 * next[i1][1] + 0.5 * tgt[1]]; }
     e.g = next; }
+  // a junction on a line that is set off a centre line rides with that line; every arm that meets there follows it
+  twinNodes();
   // free junction nodes follow the pair of edges that runs straight on through them
-  for (const [n, list] of inc) { if (nodeFixed.get(n)) continue; const t = through(n); if (!t) continue; const a = nb(...t[0]), b = nb(...t[1]); const p = nodePos.get(n); const q = [p[0] + 0.3 * ((a[0] + b[0]) / 2 - p[0]), p[1] + 0.3 * ((a[1] + b[1]) / 2 - p[1])]; nodePos.set(n, q); for (const [k, end] of list) { const g = edges[k].g; if (end === 0) g[0] = q; else g[g.length - 1] = q; } }
+  for (const [n, list] of inc) { if (nodeFixed.get(n) || pinned.has(n)) continue; const t = through(n); if (!t) continue; const a = nb(...t[0]), b = nb(...t[1]); const p = nodePos.get(n); const q = [p[0] + 0.3 * ((a[0] + b[0]) / 2 - p[0]), p[1] + 0.3 * ((a[1] + b[1]) / 2 - p[1])]; nodePos.set(n, q); for (const [k, end] of list) { const g = edges[k].g; if (end === 0) g[0] = q; else g[g.length - 1] = q; } }
 }
-// Twin carriageways: still open. Squeezed ground pulls the two carriageways of one road towards each other, and each is
-// re-drawn on its own, so in two places they cross (the check reports them as I4). A first try on 2026-11-16 pushed each
-// carriageway to the left of its direction of travel at the class spacing: it took tight curves from 16 to 24 and added
-// crossings on the Barapullah decks, so it was taken out. The right fix is to re-draw ONE centre line per road in squeezed
-// ground and set both carriageways off it (STEP1_DONE.md, open problems).
+twinSync();
+if (process.env.TWIN_DEBUG) fs.writeFileSync(process.env.TWIN_DEBUG, JSON.stringify(centreRuns.map((R) => ({ id: R.id, fam: R.fam, lvl: R.lvl, side: R.side, n: R.C0.length, ends: R.edge.ends.map((q) => ({ id: q.id, fixed: !!q.fixed, follow: q.follow || null, loose: !!q.loose })), anchors: R.anchors, fix: [...R.fix], c0: [R.C0[0], R.C0[R.C0.length - 1]], h: R.h.map((v) => Math.round(v * 1000)), raw: R.raw.map((v) => Math.round(v * 1000)), masters: [...new Set(R.run.map((x) => x.k))].map((k) => edges[k].id) })), null, 0));
+// the centre lines are helpers: they are written out for the lane model and the drawings, and are not roads
+const centreLines = centreRuns.map((R) => ({ id: R.id, road: R.fam, level: R.lvl, lengthKm: r3(len(R.edge.g)), halfSpacingM: [Math.round(Math.min(...R.h) * 1000 * 10) / 10, Math.round(Math.max(...R.h) * 1000 * 10) / 10], pts: R.edge.g.map((p) => [r3(p[0]), r3(p[1])]) }));
+for (const e of edges) if (e.tw && !e.centre) e.centreId = (e.tw.find(Boolean) || { r: {} }).r.id;
+edges = edges.filter((e) => !e.centre);
+// Twin carriageways (ROAD_RULES.md section 7): one centre line per divided road in squeezed ground, both carriageways set off it (section 3a above).
 const minRadius = (g) => { let m = 1e9; for (let i = 1; i < g.length - 1; i++) m = Math.min(m, radius(g[i - 1], g[i], g[i + 1]) * 1000); return m; };
 
 // ---------------------------------------------------------------- 4. attributes
@@ -296,7 +445,7 @@ edges.forEach((e, k) => {
   const status = (corr && corr.status) || (onA > 0.5 ? 'open' : 'drive');
   const realMid = gameToReal(mid) || mid; const sc = scaleAt(realMid) || { min: 1, max: 1 };
   roads.push({ id: 'R' + String(k + 1).padStart(4, '0'), name: corr ? corr.name : (t.name || ''), osmName: t.name || '', cls: isLink(t) ? 'link' : cls, kind: isLink(t) ? 'ramp' : C.kind,
-    oneway, lanes, level, structure, source: e.rigid || e.still ? 'real' : 'blended', ...(e.stitch ? { stitch: true } : {}), scale: e.rigid ? 1 : r3(sc.min), corridor: e.corridor, status,
+    oneway, lanes, level, structure, source: e.rigid || e.still ? 'real' : 'blended', ...(e.stitch ? { stitch: true } : {}), ...(e.centreId ? { centre: e.centreId, twin: e.twRole } : {}), scale: e.rigid ? 1 : r3(sc.min), corridor: e.corridor, status,
     lengthKm: r3(len(e.g)), minRadiusM: Math.round(Math.min(9999, minRadius(e.g))), radiusOk: e.rigid || minRadius(e.g) >= e.minR * 0.9, groundM: [groundAt(e.g[0]), groundAt(e.g[e.g.length - 1])],
     osmWay: e.id, a: e.n[0], b: e.n[e.n.length - 1], cut: [e.cutStart || null, e.cutEnd || null], pts: e.g.map((p) => [r3(p[0]), r3(p[1])]) });
 });
@@ -363,15 +512,38 @@ for (const w of railWays) {
     layers[kind].push({ n: t.name || '', k: t.natural || t.landuse || t.leisure || t.aeroway || t.military || t.waterway || '', p: ring.map((q) => [r3(q[0]), r3(q[1])]) }); }
   fs.writeFileSync(path.join(roadsDir, 'frame_layers.json'), JSON.stringify(layers)); console.log('frame layers: water', layers.water.length, 'green', layers.green.length, 'closed land', layers.closedLand.length); }
 
+// ---------------------------------------------------------------- 6c. plain bridges (owner, 2026-11-16)
+// A flyover that does not fit at true scale is cut to a plain bridge: every carriageway of the corridor is raised for
+// lengthKm, centred where the corridor crosses the railway. The pieces are split at the two bridge ends.
+{ const segX = (a, b, c, d) => { const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1]; const den = rx * sy - ry * sx; if (Math.abs(den) < 1e-14) return null; const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den; return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? [a[0] + t * rx, a[1] + t * ry] : null; };
+  for (const B of PLAIN_BRIDGES) { const near = realToGame(B.realNear); const lines = roads.filter((r) => r.corridor === B.corridor && r.cls !== 'link' && !r.hand && r.pts.some((p) => Math.hypot(p[0] - near[0], p[1] - near[1]) < 0.4));
+    const xs = []; for (const r of lines) for (const t of rail) for (let i = 1; i < r.pts.length; i++) for (let j = 1; j < t.pts.length; j++) { const x = segX(r.pts[i - 1], r.pts[i], t.pts[j - 1], t.pts[j]); if (x && Math.hypot(x[0] - near[0], x[1] - near[1]) < 0.4) xs.push(x); }
+    if (!xs.length) { console.log('  PLAIN BRIDGE NOT SET, no rail crossing found:', B.name); continue; }
+    const X = [xs.reduce((a, p) => a + p[0], 0) / xs.length, xs.reduce((a, p) => a + p[1], 0) / xs.length], R = B.lengthKm / 2; let n = 0, km = 0;
+    for (const r of lines) { const ins = r.pts.map((p) => Math.hypot(p[0] - X[0], p[1] - X[1]) <= R); if (!ins.some(Boolean)) continue;
+      let parts = [], cur = { in: ins[0], pts: [r.pts[0]] };
+      for (let i = 1; i < r.pts.length; i++) { if (ins[i] !== ins[i - 1]) { const a = r.pts[i - 1], b = r.pts[i]; let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; const q = [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m]; if ((Math.hypot(q[0] - X[0], q[1] - X[1]) <= R) === ins[i - 1]) lo = m; else hi = m; } const q = [r3(a[0] + (b[0] - a[0]) * lo), r3(a[1] + (b[1] - a[1]) * lo)]; cur.pts.push(q); parts.push(cur); cur = { in: ins[i], pts: [q] }; } cur.pts.push(r.pts[i]); }
+      parts.push(cur); parts = parts.filter((q) => len(q.pts) > 0.001); if (!parts.length) continue;
+      const subs = parts.map((q, k) => ({ ...r, id: k ? r.id + 'abcdef'[k] : r.id, pts: q.pts, lengthKm: r3(len(q.pts)), a: k ? `${r.id}:cut${k}` : r.a, b: k < parts.length - 1 ? `${r.id}:cut${k + 1}` : r.b, cut: [k ? null : r.cut[0], k < parts.length - 1 ? null : r.cut[1]],
+        level: q.in ? 1 : 0, structure: q.in ? { kind: 'rail bridge', heightM: B.heightM, name: B.name, lengthM: Math.round(B.lengthKm * 1000) } : null, minRadiusM: Math.round(Math.min(9999, minRadius(q.pts))), groundM: [groundAt(q.pts[0]), groundAt(q.pts[q.pts.length - 1])] }));
+      roads.splice(roads.indexOf(r), 1, ...subs); for (const q of subs) if (q.level) { n++; km += q.lengthKm; } }
+    console.log('plain bridge:', B.name, 'at', X.map((v) => v.toFixed(3)).join(','), '| raised pieces', n, 'km', km.toFixed(2)); } }
+
+// ---------------------------------------------------------------- 6d. the whole-network crossing check (rule I4 everywhere, not only near ramps)
+const flatCrossings = []; { const segX = (a, b, c, d) => { const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1]; const den = rx * sy - ry * sx; if (Math.abs(den) < 1e-14) return null; const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den; return t > 0.001 && t < 0.999 && u > 0.001 && u < 0.999 ? [a[0] + t * rx, a[1] + t * ry] : null; };
+  const cell = 0.1, grid = new Map(); roads.forEach((r, k) => { if (r.hand) return; for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; for (let x = Math.floor(Math.min(a[0], b[0]) / cell); x <= Math.floor(Math.max(a[0], b[0]) / cell); x++) for (let y = Math.floor(Math.min(a[1], b[1]) / cell); y <= Math.floor(Math.max(a[1], b[1]) / cell); y++) { const key = x + '_' + y; if (!grid.has(key)) grid.set(key, []); grid.get(key).push([k, i]); } } });
+  const seen = new Set(); for (const list of grid.values()) for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) { const [k1, i1] = list[a], [k2, i2] = list[b]; if (k1 === k2) continue; const A = roads[k1], B = roads[k2]; if (A.level !== B.level || A.a === B.a || A.a === B.b || A.b === B.a || A.b === B.b) continue; const x = segX(A.pts[i1 - 1], A.pts[i1], B.pts[i2 - 1], B.pts[i2]); const key = Math.min(k1, k2) + '_' + Math.max(k1, k2); if (!x || seen.has(key)) continue; seen.add(key); flatCrossings.push({ at: [r3(x[0]), r3(x[1])], a: A.id, b: B.id, level: A.level, names: [A.name || A.osmName || A.cls, B.name || B.osmName || B.cls] }); }
+  console.log('two pieces crossing at one level with no junction, whole network:', flatCrossings.length, flatCrossings.map((q) => q.at.join(',') + ' ' + q.names.join(' x ')).join('; ')); }
+
 // ---------------------------------------------------------------- 7. write
 const sum = (list, f) => { const m = {}; for (const r of list) { const k = f(r); m[k] = r3((m[k] || 0) + r.lengthKm); } return m; };
 const byName = {}; for (const r of roads) { if (!r.corridor && !r.hand) continue; byName[r.name] = r3((byName[r.name] || 0) + r.lengthKm); }
 const out = { _doc: 'THE MAIN ROAD NETWORK of the Kalesh map frame outside the built pilot, in game space (P2-186 step 1, with the edge, interchange and Metro round of 2026-11-16 executed). Positions are km from India Gate, x east, y north (game metres = km x 1000, z = -y). Rules: harness/design/map/roads/ROAD_RULES.md. Each road is one carriageway piece between two junctions, as OpenStreetMap draws it (a divided road is two one-way pieces). source: real = true-scale ground, the OSM line moved by its block shift only; blended = a real road re-drawn in squeezed ground; invented = no real line. status: open (in a walkable block), drive (drive-through), closed. level: 0 ground, 1 or 2 raised, -1 below. structure.heightM is a design value above or below the one ground until the elevation solve sets it. groundM is the one ground model (base/frame_dem.json) at both ends. The pilot is not in this file: its baked roads are kept exactly (data/pilot_centre, drawn from base/pilot_base.json); joins lists where a frame road meets the pilot outline. Made by tools/roads_main.mjs from the frame_osm pin and roads/warp.json.',
   made: new Date().toISOString().slice(0, 10), classes: CLASSES, corridors: CORRIDORS.map((c) => ({ id: c.id, name: c.name, osmNames: c.re.source, realBox: c.box, note: c.note, status: c.status || null })),
   stats: { roads: roads.length, km: r3(roads.reduce((a, r) => a + r.lengthKm, 0)), kmBySource: sum(roads, (r) => r.source), kmByClass: sum(roads, (r) => r.cls), kmByStatus: sum(roads, (r) => r.status), kmRaised: r3(roads.filter((r) => r.level > 0).reduce((a, r) => a + r.lengthKm, 0)), kmBelow: r3(roads.filter((r) => r.level < 0).reduce((a, r) => a + r.lengthKm, 0)),
-    tightCurves: roads.filter((r) => !r.radiusOk).length, corridorCarriagewayKm: byName, railKm: r3(rail.reduce((a, r) => a + r.lengthKm, 0)) },
-  roads, joins, closures, loose, destinations, rail, metroNote: 'The Metro layer is roads/metro.json (tools/roads_metro.mjs): one chain per line, the pilot included.', droppedMajor: [...droppedMajor].sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ road: k, km: r3(v) })), droppedMetro: [...droppedLines].map(([k, v]) => ({ line: k, km: r3(v) })) };
-fs.writeFileSync(path.join(roadsDir, 'main_network.json'), JSON.stringify(out));
+    tightCurves: roads.filter((r) => !r.radiusOk).length, sameLevelCrossings: flatCrossings.length, corridorCarriagewayKm: byName, railKm: r3(rail.reduce((a, r) => a + r.lengthKm, 0)) },
+  roads, centreLines, flatCrossings, joins, closures, loose, destinations, rail, metroNote: 'The Metro layer is roads/metro.json (tools/roads_metro.mjs): one chain per line, the pilot included.', droppedMajor: [...droppedMajor].sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ road: k, km: r3(v) })), droppedMetro: [...droppedLines].map(([k, v]) => ({ line: k, km: r3(v) })) };
+fs.writeFileSync(process.env.ROADS_OUT || path.join(roadsDir, 'main_network.json'), JSON.stringify(out)); // ROADS_OUT: debug only
 console.log(JSON.stringify(out.stats));
 if (process.argv.includes('--loose')) { for (const l of loose) console.log('  loose', l.cls.padEnd(10), l.source.padEnd(8), l.at.map((v) => v.toFixed(2)).join(','), l.name); for (const c of closures) console.log('  closure', c.cls.padEnd(10), c.at.map((v) => v.toFixed(2)).join(','), c.name, '|', c.listed || 'UNLISTED'); }
 console.log('pilot joins:', joins.length, 'worst gap m:', Math.max(...joins.map((j) => j.gapM)), '| edge closures:', closures.length, 'unlisted:', closures.filter((c) => !c.listed).length, '| loose ends:', loose.length);

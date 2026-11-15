@@ -18,10 +18,11 @@ Owner, 2026-11-16: a detailed map with all the roads, not sketch lines. Real dat
 | `roads/metro.json` | The Metro layer: one chain per line with levels, portals and stations. Made by `tools/roads_metro.mjs` |
 | `roads/interchange_footprints.json`, `roads/interchange_check.json` | The true-scale footprint of each interchange, and the result of rules I1 to I6. `tools/roads_check_interchanges.mjs` |
 | `roads/edge_plan.png`, `edge_today.png`, `edge_airport.png`, `metro_map.png`, `metro_map_centre.png`, `interchanges_before.png`, `interchanges_after.png` | The edge, Metro and interchange drawings |
+| `roads/districts/<ID>.json`, `districts/roads_<ID>.png`, `districts/roads_<ID>_insets.png`, `roads/districts/<ID>_NOTES.md` | Step 2: the streets of one district, its sheet, its insets and its notes. Made by `tools/roads_district.mjs <ID> <n>` (section 20). Done: PD |
 | `roads/STEP1_NOTES.md`, `roads/EDGE_PLAN.md`, `roads/STEP1_DONE.md` | What step 1 did. The edge, interchange and Metro plan the owner approved. What was executed, every check result and the brief for step 2 |
 | `data/frame/osm/frame.osm.pbf` | OpenStreetMap for the whole frame (local only, pinned in `data/SOURCES.json` as `frame_osm`) |
 
-To make everything again, from the repo root, in this order: `node harness/design/map/tools/roads_fetch_osm.mjs`, then `roads_warp.mjs`, `roads_main.mjs`, `roads_edge.mjs <n>`, `roads_metro.mjs <n>`, `roads_check_places.mjs`, `roads_check_interchanges.mjs <n> --after`, `roads_draw_warp.mjs <n>`, `roads_draw.mjs <n>`. `<n>` is the draft number for the dashboard copies.
+To make everything again, from the repo root, in this order: `node harness/design/map/tools/roads_fetch_osm.mjs`, then `roads_warp.mjs`, `roads_main.mjs`, `roads_edge.mjs <n>`, `roads_metro.mjs <n>`, `roads_district.mjs <ID> <n>` for each district that has a table, `roads_check_places.mjs`, `roads_check_interchanges.mjs <n> --after`, `roads_draw_warp.mjs <n>`, `roads_draw.mjs <n>`. `<n>` is the draft number for the dashboard copies.
 
 Coordinates in every file: km from India Gate, x east, y north. Game metres are km times 1000, with z equal to minus y. Real positions use the bake's own projection (`tools/geo/projection.ts`).
 
@@ -161,7 +162,17 @@ Where the squeeze brings two real junctions closer than this, the lesser road is
 
 **Structures in blended ground.** A flyover, bridge or underpass keeps its real length if the gap has room. Else it is rebuilt at its least length: span plus two ramps, each ramp as long as the height divided by the largest grade. Example: 7 m over a road at 6% needs 117 m each side. A structure is never shorter than that, whatever the warp says. Step 1 draws structures as the warp and the smoothing leave them. Step 3 checks each one against this rule.
 
-**Two carriageways** are re-drawn each on its own. They may come within 2 m after smoothing. The lane model's pairing and median rule then holds them apart.
+**Two carriageways: one centre line (2026-11-16, the tool job of step 2).** In squeezed ground a divided road is re-drawn as one line, not two.
+
+1. Each point of a one-way carriageway finds the carriageway of the same road that runs the other way, on the warped line, before any re-drawing. The pair must be mutual. No other line of the road may lie between the two: an outer service road, or the outer pair of a four-line road, is not a pair.
+2. The mid points make one centre line per divided stretch. Only the centre line is re-drawn, by steps 2 to 5 above.
+3. Both carriageways are set off the centre line by half the real spacing, and never by less than the class spacing: (lanes times lane width plus the median) divided by two. The median is 3 m on an expressway or a fast road and 1.5 m on an avenue or a street. Within 80 m of true-scale ground the spacing eases back to the real one. At a merge it eases to nothing.
+4. Every other line of the same road beside the pair rides with it, pushed out by as much as the carriageway on its side: service roads, the outer pair, and a ramp while it runs within 30 m.
+5. A junction on such a line rides with it. Side roads and ramps follow the junction.
+6. Where one carriageway, or a ramp nose beside it, stands on fixed ground, the centre line is held there at the real spacing. Nothing in true-scale ground moves.
+7. The centre lines are written to `main_network.json` `centreLines` for the lane model.
+
+Check: no two pieces of the network cross at one level without a junction. 0 today, in the whole network.
 
 **Drawn by hand.** Where no warped line fits, the road is drawn from the signed sketch (`tools/design_geo.mjs`), smoothed, and its ends snapped to the network within 350 m. Each carries its reason in the data. Today: MG Road, Pushta Road (two halves), the Airport road (all blended: a real road on our own line), and the Mandir Marg link, Bistdari Road and the airside Perimeter road (invented).
 
@@ -289,6 +300,8 @@ The road map passes when all of these hold. Each is a number a script prints.
 | Places | Every landmark, block, name, gate, station, crossing, structure and closure of the design is listed with its nearest road | `roads_check_places.mjs` |
 | Drops | Every dropped motorway, trunk and primary road in blended ground is listed | `roads_main.mjs` (`droppedMajor`) |
 | Labels | Every road has a source. Every invented road has a reason | `main_network.json` |
+| No crossing at one level | No two pieces cross at one level without a junction, anywhere | `roads_main.mjs` (`stats.sameLevelCrossings`, `flatCrossings`: the whole network), `roads_check_interchanges.mjs` (I4, near interchanges) |
+| District streets | Per district file: no place miss, no street end in nothing, one network, two ways in for a vehicle and three on foot for every walkable block | `roads_district.mjs`, summed in `roads_check_places.mjs` |
 
 Limits a place must meet to count as reached: a block, 150 m from its rectangle (300 m for a set). A hero landmark, 350 m. Other landmarks, 450 m. A Metro gate or a station you can enter, 250 m. A skyline landmark must not be in reach.
 
@@ -314,7 +327,10 @@ An interchange is any place where ramps meet a raised or sunk road: a cloverleaf
 - **If it does not fit.** `tools/roads_warp.mjs` drops a footprint the warp cannot hold (a fold, or ground beside it under 0.15) and prints why. The owner then decides that one: shown first, case by case (owner, 2026-11-16). The choices are: move a block outward on its bearing, or cut the interchange to a plain flyover or a plain junction. A real flyover is never drawn smaller than it is.
 - **How I6 was applied.** AIIMS: the Ring Road runs on east to the South Extension junction and turns north up Bhishma Pitamah Marg to Lodhi Road. Dhaula Kuan: the north-west Ring Road arm and its ramps are removed (four arms). The IIT crossing: the Outer Ring Road deck and its slips are removed (a plain stretch of Aurobindo Marg). The Barapullah: ends at its last ramp.
 - **Slips in squeezed ground.** Service slips beside a main road in ground squeezed below half scale are not kept unless they belong to a footprint. An unnamed one-way stretch under 250 m counts as a slip only in ground at half scale or more.
-- **Twin carriageways: open.** In squeezed ground the two carriageways of one road are still re-drawn one by one. Step 2 or 3 must re-draw one centre line and set both off it (`STEP1_DONE.md`).
+- **Twin carriageways: done (2026-11-16).** One centre line per divided road, both carriageways set off it (section 7). I4 is 0.
+- **Decided by the owner, 2026-11-16, for the three that did not fit.** The Aurobindo Marg flyover north of INA is a plain bridge over the ring railway, 250 m, +7 m, no slips. The Bhikaji Cama Place deck is removed: the Ring Road runs flat. The two south ramps of Dhaula Kuan are removed. Their footprints are in `interchange_footprints.json` `removed`.
+- **Open: the Mehmaanpur flyover.** With the junction under it at true scale and its two slips kept, the check now counts it, and its deck is half its real length (I1). It waits for the owner (`districts/PD_NOTES.md` section 5).
+- **A true-scale piece cannot turn.** The warp shifts a footprint. Where a true-scale piece points another way than the squeezed road beside it, the road kinks at both ends of the piece (NH-48 at Mehmaanpur). Open: let a footprint turn as well as shift.
 - **The pilot.** Its interchanges are baked at true scale and are not in `main_network.json`.
 - **Check.** `tools/roads_check_interchanges.mjs <n> --after` finds the interchanges, tests I1 to I4 and I6, writes `roads/interchange_check.json` and draws every failure with the real layout beside it. Run it after every network build.
 
@@ -343,7 +359,7 @@ An interchange is any place where ramps meet a raised or sunk road: a cloverleaf
 | M7 The edge is a real exit | A viaduct leaves over roofs into haze. A tunnel carries on. A railway leaves in a cutting, behind a wall or over a bridge | Each line end names the edge stretch it crosses |
 
 - A line is taken from the map data for the whole frame, the pilot included, and carried through the warp. In blended ground it is re-drawn by section 12.
-- **The Yellow Line south of Hauz Khas follows the signed sketch, not the map data.** The real line runs on south to Saket and reaches its Qutub Minar station 1.3 km south of the minar. In the game that is the bottom edge of the map. So the real line is kept to Hauz Khas station. From there: a tunnel west, a portal, then the viaduct past the design's Qutub Minar station and beside MG Road to Mall Mile, IFFCO Chowk and out over Gurugram.
+- **The Yellow Line south of Hauz Khas follows the signed sketch, not the map data (decided by the owner, 2026-11-16).** The real line runs on south to Saket and reaches its Qutub Minar station 1.3 km south of the minar. In the game that is the bottom edge of the map. So the real line is kept to Hauz Khas station. From there: a tunnel west, a portal, then the viaduct past the design's Qutub Minar station and beside MG Road to Mall Mile, IFFCO Chowk and out over Gurugram.
 - The Metro is not in `main_network.json`. Check and data: `tools/roads_metro.mjs`, `roads/metro.json`.
 
 ## 19. The backdrop ring (owner, 2026-11-16)
@@ -362,3 +378,17 @@ The city has a boundary, and it must never look like one: not from the ground, n
 7. **Flight.** Take-off is always westward, along a climb-out corridor, so an aircraft is over backdrop within seconds and never meets a wall. The air boundary is 1 km inside the outer rim of the ring (9 km out in the corridor). There the controller orders a turn back, then the autopilot turns the aircraft. It is never a wall. Over Lutyens Delhi the real no-fly zone applies. A helicopter keeps to the map and the first 2 km of the ring.
 8. **Open technical point.** The far end of a climb-out is 19 km from India Gate. Positions that far need a floating origin. This goes to the architecture notes when a flight mission is planned.
 9. **Check.** No view from a playable place, at eye height or from any flyover, shows the end of the world: every edge stretch has a far-view shot in the look proof set once its district is built.
+
+## 20. District streets inside the built pilot (step 2, from batch 2a)
+
+A district that lies inside the pilot takes its streets from the baked graph. The bake is not changed. `tools/roads_district.mjs` writes what the design makes of each baked piece, by the bake's edge ids, and the little it adds.
+
+1. **Status.** A main road or a street (secondary, tertiary and up) is open in a walkable block and drive-through elsewhere. Every other piece is open inside a walkable block, a set inside a mission set, and backdrop elsewhere. A street the design names is open from end to end, whatever block it runs through.
+2. **Backdrop lanes** exist and are closed at their mouths (section 10): a gate at the mohalla mouth for a lane of 3 m or more, a handcart and a water drum where a narrower one starts. The closure stands at the junction with an open street.
+3. **One network.** A backdrop lane that joins two open streets is opened (section 5). An open piece that no such lane reaches goes back to backdrop.
+4. **Pattern and access.** By class and width: main road, street, bazaar street, lane (3 m and more), gali (under 3 m, and living streets, pedestrian and service ways). The design's own streets carry their pattern in the district table. Access follows the pattern (`<ID>.json` `accessByPattern`): galis on foot and two-wheelers.
+5. **Dead ends.** A dead end of the map data is the old city pattern and stays: it ends at a haveli door, a court gate, a well or a shrine. A dead-end piece under 12 m is a stub and is cut back. A main road or a street may never end dead.
+6. **Names.** A baked street takes a game name only from the signed list (`MAP_DESIGN.md`) or because it is a real main road. Every other lane has no name in the game. Its real name stays in the data for reference.
+7. **Added streets** are invented, labelled, carry a reason, and join at a new lane mouth on a lane or a bazaar street. Never on a main road mid-block, never inside an interchange footprint. Each is an add patch for the bake.
+8. **The roof layer** is a line with its stairs and its gaps. It is not a road. Each gap names how it is crossed: a jump up to 2.6 m, a plank up to 4.6 m, an arch above that (an add patch).
+9. **Conflicts with the bake are listed, never fixed here** (`<ID>.json` `conflictsWithTheBake`).

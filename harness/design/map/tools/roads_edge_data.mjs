@@ -10,11 +10,11 @@ export const WHAT = { river: ['#3f86c6', 'River and floodplain'], forest: ['#3c8
  * runways on the real headings, Terminal 3 and its approach at their real places. All inside one 3 m wall. */
 export const AIRPORT = {
   fence: [[-5.95, -2.44], [-9.3, -1.54], [-9.3, -4.45], [-6.45, -4.45], [-5.95, -3.7]], // north-east, north-west, south-west, south-east, and the bend on the city side (that side runs 300 m west of NH-48 and is inside the map)
-  gate: { at: [-5.95, -3.4], name: 'Airport road gate' },
+  gate: { at: [-5.95, -3.6], name: 'Airport road gate' }, // 200 m south of the first place (2026-11-16): the airport road now comes from the moved Mehmaanpur flyover on its real bearing
   runways: [ // each points west, out of the city: take-off is always westward
     { ref: '09/27', a: [-6.3, -2.55], b: [-8.9, -1.85] }, { ref: '10/28', a: [-6.3, -2.9], b: [-8.9, -2.2] },
     { ref: '11L/29R', a: [-6.3, -3.95], b: [-9.0, -3.85] }, { ref: '11R/29L', a: [-6.5, -4.2], b: [-9.1, -4.15] }],
-  landside: [[-5.95, -3.25], [-6.9, -3.2], [-7.55, -3.2], [-7.55, -3.6], [-6.9, -3.62], [-5.95, -3.56]], // the airport road and the forecourt: open ground inside the wall line, walled off from the airside
+  landside: [[-5.95, -3.46], [-6.9, -3.2], [-7.55, -3.2], [-7.55, -3.6], [-6.9, -3.62], [-5.95, -3.7]], // the airport road and the forecourt: open ground inside the wall line, walled off from the airside
   apron: [-8.0, -3.25, 0.75, 0.5], // set AR-S1
   wallM: 3, lightEveryM: 50, towerEveryM: 500,
 };
