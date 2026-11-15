@@ -131,7 +131,7 @@ static func _window(m: M, o: Dictionary) -> void:
 		_arch_fill(m, r.position.x, r.end.x, r.end.y - 0.45, r.end.y, M.SKIN + 0.02)
 	# sill
 	m.paint(M.STONE, M.OWN, Color(0.7, 0.68, 0.64))
-	m.box(Vector3(r.position.x - 0.12, r.position.y - 0.08, 0.0), Vector3(r.end.x + 0.12, r.position.y, 0.2), false, true)
+	m.bevel_box(Vector3(r.position.x - 0.12, r.position.y - 0.08, 0.0), Vector3(r.end.x + 0.12, r.position.y, 0.2), 0.012, 0.0, true)
 	if o.get("shutters", false):
 		m.paint(M.WOOD, M.ACCENT, WHITE)
 		m.front(r.position.x - 0.62, r.position.y, r.position.x - 0.04, r.end.y, M.SKIN + 0.03)

@@ -56,6 +56,8 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	index = tile_index
 	name = "Landmarks"
 	materials = Kit.materials()
+	# railings, fittings and painted parts draw as library surfaces tinted by their vertex colour (P2-083)
+	load("res://render/materials/material_library.gd").tag_kit(materials)
 	haze = ShaderMaterial.new()
 	haze.shader = HAZE_SHADER
 	haze.resource_name = "landmark_haze"

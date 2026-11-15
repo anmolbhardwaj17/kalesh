@@ -1,0 +1,247 @@
+// The material library's general surface (P2-083): one shader for every world surface that has no specialised one
+// (roads road_b, facades kit_b, open ground ground_cover, tunnels, foliage, vehicles keep theirs and are registered in
+// game/data/materials.json). A material of the library is this shader plus the uniforms of its registry entry
+// (material_library.gd `surface`): a kind of stuff, its tones, the size of its pieces in metres and its wear. Every
+// kind draws the same layers, so a prop, a kit and a tile surface age the same way:
+//   albedo detail   procedural, in world metres (fixed texel density, no tiling: every piece draws its own tone)
+//   depth           a bumped normal from the pattern's height (joints, chips, grain), faded out by 45 m
+//   roughness       per kind, raised by dust and grime, lowered by polish and damp
+//   wear and dirt   contact grime at the seam, edge wear on corners, rain runs on walls, dust on tops, stains and
+//                   spots, tone shifts and replaced or cracked pieces, a dirt band that softens the line at a seam
+// No instance uniforms (a MultiMesh of props may use it). Where the seam is comes from `contact_mode`:
+//   0 none known, 1 the mesh's own height (a prop whose origin stands on the ground), 2 vertex alpha (1 at the seam,
+//   baked by the mesh), 3 the plots cover image (floors: metres to the road edge and to the buildings).
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+#include "res://render/materials/material_lib.gdshaderinc"
+
+// 0 concrete, 1 pavers or tiles, 2 dressed stone, 3 plaster or painted masonry, 4 painted metal, 5 bare or
+// galvanised metal, 6 earth, 7 still water, 8 wood, 9 plastic or rubber
+uniform int kind = 0;
+// albedo as drawn (linear); tone2 is the second tone of the kind (the other pieces, the primer under paint, rust)
+uniform vec3 tone = vec3(0.2, 0.2, 0.19);
+uniform vec3 tone2 = vec3(0.16, 0.16, 0.15);
+uniform float rough = 0.9;
+uniform float metal = 0.0;
+uniform float wear = 0.5;
+// a piece (paver, flag, panel, plank) in metres and its joint
+uniform vec2 piece = vec2(0.3, 0.3);
+uniform float joint = 0.008;
+uniform int contact_mode = 0;
+// 1: the vertex colour (sRGB) tints the tone
+uniform float use_color = 0.0;
+// the A/B of the audit and the cost probe: 0 draws the plain tone (the flat stand-in this material replaced)
+uniform float detail = 1.0;
+uniform sampler2D cover_field : filter_linear, repeat_disable;
+uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
+
+varying vec3 v_w;
+varying vec3 v_n;
+varying vec3 v_l;
+varying vec3 v_nl;
+varying flat float v_seed;
+varying vec4 v_c;
+
+void vertex() {
+	v_w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_n = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	v_l = VERTEX;
+	v_nl = NORMAL;
+	v_seed = lib_seed(MODEL_MATRIX[3].xyz);
+	v_c = vec4(pow(COLOR.rgb, vec3(2.2)), COLOR.a);
+}
+
+void fragment() {
+	vec3 n = normalize(v_n);
+	vec2 p = lib_frame(v_w, n, v_l, v_nl, v_seed);
+	float dist = length(VERTEX);
+	float near = 1.0 - smoothstep(22.0, 55.0, dist);
+	float close = 1.0 - smoothstep(6.0, 18.0, dist);
+	bool top = n.y > 0.7;
+	bool wall = abs(n.y) <= 0.7;
+	vec3 base = mix(tone, tone * v_c.rgb, use_color);
+	// the second tone follows the tint where it is more of the same stuff (the other pieces, a newer coat); under
+	// paint and on metal it is the primer or the rust, whatever the coat's colour
+	bool same = kind <= 3 || kind == 6 || kind == 8;
+	vec3 base2 = same ? mix(tone2, tone2 * v_c.rgb, use_color) : tone2;
+	float big = lib_fbm(p * 0.06);
+	float mid = lib_fbm(p * 0.45 + 7.0);
+	float fine = lib_vn(p * 2.1);
+	float grain = lib_vn(p * 23.0);
+	// grit about a centimetre across (the noise is mip mapped: it fades to its mean with distance by itself)
+	float micro = lib_fbm(p * 37.0 + 17.0);
+	vec3 col = base;
+	float h = 0.0;
+	float r = rough;
+	float m = metal;
+	float jm = 0.0;
+	float chip = 0.0;
+	// the A/B of the audit and the cost probe: with `detail` 0 none of the layers below is worked out
+	if (detail > 0.5) {
+		if (kind == 0) {
+			// cast concrete: panels with shutter joints, pour bands, pores, a few rust-brown tie stains
+			vec4 pc = lib_pieces(p, piece, joint, 0.0);
+			jm = pc.x * near;
+			col = mix(base, base2, pc.y * 0.6) * (0.86 + grain * 0.2 * near + (mid - 0.5) * 0.22);
+			float pore = step(0.9, lib_hash(floor(p / 0.045) + 5.0)) * close * smoothstep(0.55, 0.8, lib_vn(p * 9.0));
+			col *= 1.0 - pore * 0.35;
+			col = mix(col, col * 0.6, jm * 0.7);
+			h = -(jm * 0.004 + pore * 0.002) + (grain - 0.5) * 0.0015 * near;
+		} else if (kind == 1 || kind == 2) {
+			// pavers, tiles and dressed stone: every piece its own tone, a few replaced (clean, lighter) and a few cracked,
+			// joints packed with dirt; stone has bedding bands and chipped arrises
+			float bond = abs(piece.x - piece.y) > 0.01 ? 0.5 : 0.0;
+			vec2 pp = p + (kind == 2 ? (vec2(mid, fine) - 0.5) * 0.004 : vec2(0.0));
+			vec4 pc = lib_pieces(pp, piece, joint * (kind == 2 ? 1.0 + fine : 1.0), bond);
+			jm = pc.x * near;
+			float d2 = lib_hash(pc.zw + 41.0);
+			col = mix(base, base2, pc.y);
+			col *= 0.9 + (lib_vn(p * 7.0) - 0.5) * 0.16 * near + (mid - 0.5) * 0.14;
+			if (kind == 2) {
+				col *= 0.94 + 0.12 * lib_fbm(vec2(p.x * 0.8, p.y * 6.0) + pc.y * 9.0);
+			}
+			// worn arrises: a lighter, polished rim just inside each joint
+			float rim = (lib_pieces(pp, piece, joint * 4.0, bond).x - pc.x) * near;
+			col = mix(col, col * 1.16 + 0.004, rim * (0.25 + wear * 0.35));
+			float fresh = step(0.94, d2);
+			col = mix(col, base * 1.18, fresh * 0.6 * near);
+			// a crack across a piece: a thin dark line along one of its diagonals
+			vec2 f = fract(pp / piece + vec2(step(1.0, mod(floor(pp.y / piece.y), 2.0)) * bond, 0.0)) - 0.5;
+			float crack = step(d2, 0.05 + wear * 0.05) * (1.0 - smoothstep(0.0, 0.035, abs(f.x - f.y * (d2 * 30.0 - 1.0)) - 0.005)) * close;
+			col = mix(col, col * 0.45, max(jm * (0.55 + wear * 0.3), crack * 0.7));
+			h = -(jm * 0.005 + crack * 0.003) + (pc.y - 0.5) * 0.002 * near + (grain - 0.5) * 0.001 * near;
+		} else if (kind == 3) {
+			// plaster and painted masonry: trowel undulation, hairline cracks, patches of newer paint, flaking at wear
+			col = base * (0.92 + (mid - 0.5) * 0.2 + (grain - 0.5) * 0.08 * near);
+			float patchy = smoothstep(0.6, 0.66, lib_fbm(p * 0.23 + 31.0)) * wear;
+			col = mix(col, base2, patchy * 0.6);
+			float hair = (1.0 - smoothstep(0.004, 0.02, abs(lib_fbm(p * 0.9 + 11.0) - 0.5))) * smoothstep(0.45, 0.7, big) * near * (0.4 + wear);
+			col *= 1.0 - hair * 0.4;
+			chip = smoothstep(0.72, 0.78, lib_fbm(p * 1.7 + 53.0)) * smoothstep(0.5, 0.9, wear + fine * 0.4) * near;
+			col = mix(col, base2 * 0.8 + 0.02, chip * 0.7);
+			h = (mid - 0.5) * 0.004 - hair * 0.002 - chip * 0.002;
+		} else if (kind == 4 || kind == 9) {
+			// painted metal, plastic and rubber: an even coat, chips down to the primer or the steel (tone2) where it is
+			// worn, scuffs, rust running down from the chips
+			col = base * (0.95 + (mid - 0.5) * 0.1);
+			chip = smoothstep(0.7 - wear * 0.12, 0.76 - wear * 0.12, lib_fbm(p * 3.1 + 71.0)) * smoothstep(0.3, 0.6, lib_vn(p * 11.0)) * near;
+			float scuff = (1.0 - smoothstep(0.0, 0.03, abs(lib_fbm(vec2(p.x * 1.3 + p.y * 0.4, p.y * 9.0)) - 0.5))) * close * wear;
+			col = mix(col, col * 1.25 + 0.01, scuff * 0.35);
+			if (kind == 4) {
+				float run = chip > 0.0 ? 0.0 : smoothstep(0.62, 0.7, lib_fbm(vec2(p.x * 3.1 + 71.0, p.y * 0.9 + 73.0))) * wear * near * float(wall);
+				col = mix(col, base2, chip * 0.85);
+				col = mix(col, col * vec3(0.8, 0.62, 0.45), run * 0.35);
+				r = mix(r, 0.85, chip);
+				m = mix(m, 0.0, chip);
+			} else {
+				col = mix(col, base2, chip * 0.3);
+			}
+			h = -chip * 0.0008;
+		} else if (kind == 5) {
+			// bare and galvanised metal: a soft mottle (no hard cells: they read as blocky patches), faint drawn lines
+			// along the piece, pale zinc bloom, rust spots where water sits
+			float sp = lib_vn(p * vec2(27.0, 11.0) + 3.0);
+			float drawn = lib_vn(vec2(p.x * 61.0, p.y * 1.7));
+			col = base * (0.92 + (sp - 0.5) * 0.28 * close + (drawn - 0.5) * 0.22 * near + (mid - 0.5) * 0.14);
+			float bloom = smoothstep(0.55, 0.75, lib_fbm(p * 0.8 + 37.0)) * wear;
+			col = mix(col, col * 1.12 + 0.01, bloom * 0.5);
+			float rust = smoothstep(0.68, 0.76, lib_fbm(p * 1.9 + 91.0)) * wear * near;
+			col = mix(col, base2 * (0.8 + grain * 0.4), rust);
+			r = mix(r + bloom * 0.15, 0.9, rust);
+			m = mix(m, 0.0, rust);
+			h = rust * 0.0006;
+		} else if (kind == 6) {
+			// earth: packed soil with grit, pebbles and dry cracks
+			col = mix(base, base2, smoothstep(0.35, 0.65, mid)) * (0.82 + big * 0.3 + (grain - 0.5) * 0.25 * near);
+			vec2 pc = floor(p / 0.12);
+			vec2 pf = fract(p / 0.12) - 0.5 + (vec2(lib_hash(pc + 1.0), lib_hash(pc + 2.0)) - 0.5) * 0.5;
+			float peb = step(0.86, lib_hash(pc + 9.0)) * (1.0 - smoothstep(0.1, 0.22, length(pf))) * near;
+			col = mix(col, vec3(0.2, 0.19, 0.17) * (0.7 + lib_hash(pc + 4.0) * 0.6), peb * 0.7);
+			h = peb * 0.006 + (grain - 0.5) * 0.004 * near;
+		} else if (kind == 7) {
+			// still water: dark and green-brown, slow ripples, scum drifting in streaks; it mirrors the sky
+			vec2 q = p * 0.35 + vec2(TIME * 0.02, TIME * 0.013);
+			float rip = lib_fbm(q * 2.0) * 0.6 + lib_fbm(q * 5.3 - vec2(TIME * 0.03, 0.0)) * 0.4;
+			float scum = smoothstep(0.55, 0.75, lib_fbm(p * vec2(0.05, 0.2) + 3.0));
+			col = mix(base, base2, scum * 0.6) * (0.85 + rip * 0.3);
+			h = (rip - 0.5) * 0.02;
+			r = mix(0.12, 0.6, scum);
+		} else {
+			// wood: planks with grain along them, each its own tone, grey where the weather has had it
+			vec4 pc = lib_pieces(p, piece, joint, 0.5);
+			jm = pc.x * near;
+			float g = lib_fbm(vec2(p.x * 1.1 + pc.y * 13.0, p.y * 14.0));
+			col = mix(base, base2, pc.y * 0.7) * (0.8 + g * 0.4);
+			col = mix(col, vec3(lib_luma(col)) * vec3(1.0, 0.98, 0.94), wear * 0.45 * smoothstep(0.3, 0.7, big));
+			col = mix(col, col * 0.4, jm * 0.8);
+			h = -jm * 0.004 + (g - 0.5) * 0.0015 * near;
+		}
+		// variation across the whole surface, a few percent, so no two stretches match, and grit up close (less on a
+		// smooth coat or water)
+		col *= 0.94 + big * 0.12;
+		col *= 1.0 + (micro - 0.5) * (kind == 7 ? 0.0 : (kind == 4 || kind == 9 ? 0.3 : 0.55));
+		h += (micro - 0.5) * (kind == 7 || kind == 4 || kind == 9 ? 0.0 : 0.0006) * near;
+		// the seam: how far this point is from where the surface meets another
+		float seam = 99.0;
+		float seam2 = 99.0;
+		if (contact_mode == 1) {
+			seam = max(v_l.y, 0.0);
+		} else if (contact_mode == 2) {
+			seam = (1.0 - v_c.a) * 0.6;
+		} else if (contact_mode == 3) {
+			vec4 f = texture(cover_field, (v_w.xz - cover_rect.xy) / cover_rect.zw);
+			seam = f.g * 25.5;
+			seam2 = f.b * 25.5;
+		}
+		float contact = 0.0;
+		if (kind != 7) {
+			if (contact_mode == 3) {
+				// a floor: a dusty band at the kerb, thicker in places, and a darker one at the foot of the walls
+				float kerb_band = 1.0 - smoothstep(0.2, 0.8 + mid * 0.7, seam + (fine - 0.5) * 0.3);
+				float wall_band = 1.0 - smoothstep(0.1, 0.5 + mid * 0.5, seam2);
+				col = mix(col, col * 0.62 + LIB_DUST * 0.2, kerb_band * (0.5 + wear * 0.5));
+				col = mix(col, col * 0.68, wall_band * 0.6);
+				contact = max(kerb_band, wall_band);
+			} else if (contact_mode != 0) {
+				// a wall, a post, a pier: splash and damp rising from the ground, dust in the corner
+				contact = lib_contact(seam, 0.28 + wear * 0.3, p);
+				col = mix(col, col * 0.5 + LIB_GRIME, contact * (0.45 + wear * 0.4));
+				col = mix(col, LIB_DUST * 0.8, (1.0 - smoothstep(0.0, 0.07, seam)) * 0.5);
+			}
+			// rain runs down walls; dust settles on tops; floors get big soft stains and small dark spots (gum, oil, paan).
+			// Every mask is read outside the branches on the normal (texture derivatives)
+			float fw = float(wall);
+			float ft = float(top);
+			float streak = lib_streak(p) * (0.35 + wear * 0.65) * near * fw;
+			col *= 1.0 - streak * (kind == 4 || kind == 5 || kind == 9 ? 0.16 : 0.28);
+			float dusty = smoothstep(0.35, 0.75, big) * (0.3 + wear * 0.5) * ft;
+			col = mix(col, col * 0.85 + LIB_DUST * 0.22, dusty * (kind <= 2 ? 0.5 : 0.8));
+			if (kind <= 2) {
+				float stain = smoothstep(0.6, 0.75, lib_fbm(p * 0.33 + 13.0)) * ft;
+				col *= 1.0 - stain * (0.12 + wear * 0.2);
+				vec2 sc = floor(p / 0.23);
+				vec2 sf = fract(p / 0.23) - 0.5 + (vec2(lib_hash(sc + 1.0), lib_hash(sc + 2.0)) - 0.5) * 0.4;
+				float spot = step(1.0 - 0.02 * (0.4 + wear), lib_hash(sc + 9.0)) * near * (1.0 - smoothstep(0.08, 0.22, length(sf))) * ft;
+				col = mix(col, lib_hash(sc + 4.0) < 0.6 ? vec3(0.03, 0.028, 0.026) : vec3(0.14, 0.014, 0.008), spot * 0.7);
+				r = mix(r, 0.6, spot * 0.5);
+			}
+			// exposed corners: paint and plaster chip, stone and concrete polish lighter
+			float edge = lib_edge(n, dist) * (0.4 + wear * 0.6) * (0.55 + 0.45 * lib_vn(p * 6.0 + 1.0));
+			if (kind == 4) {
+				col = mix(col, base2 * 1.1, edge * 0.8);
+				r = mix(r, 0.75, edge);
+			} else {
+				col = mix(col, col * 1.3 + 0.012, edge * 0.55);
+			}
+			r = clamp(r + contact * 0.06 + jm * 0.05, 0.05, 1.0);
+		}
+	} else {
+		col = base * (0.94 + big * 0.12);
+	}
+	ALBEDO = lib_night(col);
+	ROUGHNESS = r;
+	METALLIC = m;
+	SPECULAR = mix(kind == 7 ? 0.6 : 0.35, kind == 7 ? 0.6 : (m > 0.1 ? 0.35 : 0.04), kit_night);
+	NORMAL = lib_bump(NORMAL, VERTEX, h * (1.0 - smoothstep(18.0, 45.0, dist)));
+}

@@ -191,16 +191,28 @@ static func build(design: String, o: Dictionary, kit: String, split := false) ->
 # ------------------------------------------------------------------ columns
 
 static func _column(m: M, x: float, z: float, y0: float, y1: float, r: float) -> void:
-	m.paint(M.STONE, M.OWN, Color(0.8, 0.78, 0.73))
-	m.box(Vector3(x - r * 1.35, y0, z - r * 1.35), Vector3(x + r * 1.35, y0 + 0.35, z + r * 1.35), true, false)
+	# the plinth: chamfered edges (P2-083: a hard box read as cardboard), in the dirt of the walk (contact grime)
+	var was := m.ground
+	m.ground = true
+	m.paint(M.STONE, M.OWN, Color(0.62, 0.6, 0.55))
+	m.bevel_box(Vector3(x - r * 1.35, y0, z - r * 1.35), Vector3(x + r * 1.35, y0 + 0.35, z + r * 1.35), 0.025, 0.0, false, true)
 	m.paint(M.RENDER, M.WALL, WHITE)
 	var n := 8
+	# the shaft in two bands, so the splash at its foot fades out by GROUND_H
+	var ys := [y0 + 0.35, maxf(y0 + 0.35, M.GROUND_H + 0.35), y1 - 0.2]
 	for i in n:
 		var a0 := TAU * float(i) / n
 		var a1 := TAU * float(i + 1) / n
 		var p0 := Vector3(x + cos(a0) * r, 0, z + sin(a0) * r)
 		var p1 := Vector3(x + cos(a1) * r, 0, z + sin(a1) * r)
-		m.quad(Vector3(p1.x, y0 + 0.35, p1.z), Vector3(p0.x, y0 + 0.35, p0.z), Vector3(p0.x, y1 - 0.2, p0.z), Vector3(p1.x, y1 - 0.2, p1.z))
+		for k in 2:
+			m.ground = k == 0
+			var ya: float = ys[k]
+			var yb: float = ys[k + 1]
+			# the lower band's alpha runs from the plinth's top (splashed) to clean
+			var ao := PackedFloat32Array([0.6, 0.6, 1.0, 1.0]) if k == 0 else PackedFloat32Array()
+			m.quad(Vector3(p1.x, ya, p1.z), Vector3(p0.x, ya, p0.z), Vector3(p0.x, yb, p0.z), Vector3(p1.x, yb, p1.z), PackedVector2Array(), ao)
+	m.ground = was
 	m.box(Vector3(x - r * 1.3, y1 - 0.2, z - r * 1.3), Vector3(x + r * 1.3, y1, z + r * 1.3), true, true)
 
 
@@ -382,7 +394,11 @@ static func _plain(m: M, o: Dictionary) -> void:
 			U._grille(m, h, M.SKIN + 0.12, 0.12)
 	if o.get("plinth", false) or o.get("band", false):
 		m.paint(M.STONE, M.OWN, Color(0.66, 0.64, 0.6) if o.get("band", false) else Color(0.55, 0.53, 0.5))
-		m.box(Vector3(-1.5, 0.0, 0.0), Vector3(1.5, 0.6, 0.12), false, false)
+		# (P2-083) a chamfered arris, and the splash and dirt a plinth stands in
+		var was := m.ground
+		m.ground = true
+		m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(1.5, 0.6, 0.12), 0.02)
+		m.ground = was
 	if o.get("cornice", false):
 		U._band(m, M.MODULE_H - 0.25, M.MODULE_H, 0.18)
 	else:
@@ -467,9 +483,11 @@ static func _colonnade(m: M, o: Dictionary) -> void:
 	m.box(Vector3(-1.5, 3.0, z - 0.3), Vector3(1.5, M.MODULE_H, z + 0.3), false, true)
 	m.paint(M.RENDER, M.WALL, Color(0.8, 0.8, 0.8))
 	m.box(Vector3(-1.5, 3.05, 0.0), Vector3(1.5, 3.15, z - 0.3), false, true)
-	# the floor of the walk: cream stone (kept under the whitewash so it does not glare in the sun)
-	m.paint(M.STONE, M.OWN, Color(0.78, 0.75, 0.69))
-	m.box(Vector3(-1.5, 0.0, 0.0), Vector3(1.5, 0.12, z + 0.35), false, false)
+	# the floor of the walk: worn cream stone, a slab a bay with a chamfered nose and joints (P2-083: the hard edged
+	# box at 0.78 clipped to a white sheet in the afternoon sun, and still did at 0.63: a sunlit top needs about half a
+	# wall's albedo)
+	m.paint(M.STONE, M.OWN, Color(0.5, 0.47, 0.42))
+	m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(1.5, 0.12, z + 0.35), 0.018)
 	if o.get("fence", false):
 		P._fence(m, false)
 

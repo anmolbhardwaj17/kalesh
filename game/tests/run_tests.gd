@@ -34,6 +34,7 @@ const SUITES := [
 	"res://tests/test_data_packs.gd",
 	"res://tests/test_fps_counter.gd",
 	"res://tests/test_reel_path.gd",
+	"res://tests/test_materials.gd",
 ]
 
 

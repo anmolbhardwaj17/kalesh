@@ -21,10 +21,13 @@ uniform float wear_by_code[16];
 // 0 open ground, 1 a landmark forecourt or pad (paved, never lawn), 2 a footway (pavers)
 uniform int surface = 0;
 uniform bool has_cover = true;
+uniform float lib_layers = 1.0;
 
 const int L_CONCRETE = 2;
 const int L_ASPHALT = 3;
 const int L_PAVER = 4;
+
+#include "res://render/materials/material_lib.gdshaderinc"
 
 varying vec3 wpos;
 
@@ -308,8 +311,22 @@ void fragment() {
 	float lh = h12(lc + 5.0);
 	vec3 lcol = lh < 0.3 ? lin(vec3(0.85, 0.84, 0.8)) : (lh < 0.5 ? lin(vec3(0.72, 0.2, 0.15)) : (lh < 0.7 ? lin(vec3(0.2, 0.38, 0.6)) : lin(vec3(0.55, 0.48, 0.3))));
 	col = mix(col, lcol, lit);
+	// tooth (P2-083: the audit measured slabs and worn concrete as one flat tone up close): every ground surface has
+	// grit a centimetre and a few centimetres across; the noise is mip mapped, so it fades to its mean with distance
+	// (`lib_layers` 0 leaves the grit and the depth out: the cost A/B, scenario city_ground_depth_cost)
+	float tooth = 0.5;
+	float grit = 0.5;
+	if (lib_layers > 0.5) {
+		tooth = vn(xz * 19.0);
+		grit = fb(xz * 37.0 + 11.0);
+		col *= 1.0 + (tooth - 0.5) * 0.18 + (grit - 0.5) * 0.5;
+	}
 	// the look's exposure: plain light colours read near white unless they sit at about half (stylised.gd FLAT_GAIN)
 	ALBEDO = col * 0.55;
 	ROUGHNESS = clamp(rough + jm * 0.05, 0.0, 1.0);
 	SPECULAR = 0.3;
+	// depth (P2-083, the material library's depth layer): joints sit a few millimetres down and the surface has grit,
+	// as a bumped normal within 45 m
+	float relief = -jm * 0.005 + ((tooth - 0.5) * 0.003 + (grit - 0.5) * 0.0012) * near;
+	NORMAL = lib_bump(NORMAL, VERTEX, relief * (1.0 - smoothstep(18.0, 45.0, dist)));
 }

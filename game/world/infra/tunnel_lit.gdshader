@@ -371,6 +371,9 @@ void fragment() {
 		// paint over board-marked concrete: a board line every 1.2 m along, pours of slightly different tone
 		c = mix(base, vec3(dot(base, vec3(0.3, 0.6, 0.1))), 0.25) * (0.92 + 0.08 * t_h2(vec2(floor(s / 7.2), 5.0)));
 		c *= 0.92 + 0.16 * t_fbm(w * 0.21);
+		// the tooth of rolled paint on concrete (P2-083: the audit measured the soffit as one flat tone)
+		// (in the soffit's own metres: a hash of world cells this fine lines up in rows)
+		c *= 1.0 + 0.14 * (t_n2(UV * 37.0) - 0.5) * (0.4 + 0.6 * near);
 		if (use_concrete > 0.5) {
 			// the board marks under the soffit's paint, faint (each 7.2 m pour its own place in the image)
 			vec2 cu = UV / 2.0;
