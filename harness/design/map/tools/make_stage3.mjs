@@ -53,7 +53,7 @@ async function missionMap(name, tag, view, s, title, sub, opts = {}) {
   c.clipStart('m');
   L.drawGround(c); L.drawWater(c); L.drawDistricts(c, { fill: 0.07, w: 1.2 });
   L.drawRail(c); L.drawPilotRoads(c, { scale: opts.zoom ? 1.0 : 0.55, minor: !!opts.zoom, minorW: 0.6 }); L.drawOutRoads(c, { scale: opts.zoom ? 1.1 : 0.7 });
-  L.drawMetro(c, { w: 1.6, stations: false });
+  L.drawMetro(c, { w: 1.6, stations: false }); L.drawEdge(c, { w: 1.8 });
   L.drawBlocks(c, { opacity: 0.3, stroke: 0.6 });
   // routes
   const starts = [];

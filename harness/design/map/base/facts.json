@@ -53,15 +53,15 @@
    },
    "new": {
     "auto": {
-     "km": 18,
-     "min": 26.7
+     "km": 18.4,
+     "min": 26.5
     },
     "scooter": {
-     "km": 18,
+     "km": 18.4,
      "min": 19.1
     },
     "car": {
-     "km": 19,
+     "km": 18.8,
      "min": 14.6
     }
    },
@@ -746,7 +746,7 @@
      "min": 10.1
     },
     "car": {
-     "km": 11.2,
+     "km": 11,
      "min": 7.9
     }
    },
@@ -755,10 +755,10 @@
     "Outer Circle",
     "Baba Kharak Singh Marg",
     "Talkatora Road",
-    "Mother Teresa Crescent",
+    "Mandir Marg link",
+    "Upper Ridge Road",
     "Sardar Patel Marg",
-    "NH-48",
-    "Airport road"
+    "NH-48"
    ]
   },
   {
@@ -781,15 +781,15 @@
    },
    "new": {
     "auto": {
-     "km": 13,
+     "km": 13.1,
      "min": 16.4
     },
     "scooter": {
-     "km": 12.6,
+     "km": 12.7,
      "min": 11.9
     },
     "car": {
-     "km": 12.6,
+     "km": 12.5,
      "min": 9.2
     }
    },
@@ -798,7 +798,8 @@
     "Outer Circle",
     "Baba Kharak Singh Marg",
     "Talkatora Road",
-    "Mother Teresa Crescent",
+    "Mandir Marg link",
+    "Upper Ridge Road",
     "Sardar Patel Marg",
     "NH-48"
    ]
@@ -867,17 +868,96 @@
      "min": 7.2
     },
     "car": {
-     "km": 7,
+     "km": 6.8,
      "min": 5.4
     }
    },
    "via": [
     "Sardar Patel Marg",
-    "Mother Teresa Crescent",
+    "Upper Ridge Road",
+    "Mandir Marg link",
     "Talkatora Road",
     "Baba Kharak Singh Marg",
     "Outer Circle",
     "Janpath"
+   ]
+  },
+  {
+   "a": "pahar",
+   "b": "dk",
+   "label": "Paharganj to Dhaula Kuan",
+   "old": {
+    "auto": {
+     "km": 9.5,
+     "min": 12.9
+    },
+    "scooter": {
+     "km": 9.5,
+     "min": 9.5
+    },
+    "car": {
+     "km": 9.5,
+     "min": 7.3
+    }
+   },
+   "new": {
+    "auto": {
+     "km": 7.7,
+     "min": 11
+    },
+    "scooter": {
+     "km": 7.7,
+     "min": 8
+    },
+    "car": {
+     "km": 7.5,
+     "min": 6
+    }
+   },
+   "via": [
+    "Chelmsford Road",
+    "Outer Circle",
+    "Baba Kharak Singh Marg",
+    "Talkatora Road",
+    "Mandir Marg link",
+    "Upper Ridge Road",
+    "Sardar Patel Marg"
+   ]
+  },
+  {
+   "a": "statue",
+   "b": "ridge_s",
+   "label": "The Upper Ridge Road, statue to Sardar Patel Marg",
+   "old": {
+    "auto": {
+     "km": 6.4,
+     "min": 8.5
+    },
+    "scooter": {
+     "km": 6.4,
+     "min": 6.4
+    },
+    "car": {
+     "km": 6.4,
+     "min": 4.8
+    }
+   },
+   "new": {
+    "auto": {
+     "km": 5.4,
+     "min": 7.1
+    },
+    "scooter": {
+     "km": 5.4,
+     "min": 5.4
+    },
+    "car": {
+     "km": 5.4,
+     "min": 4
+    }
+   },
+   "via": [
+    "Upper Ridge Road"
    ]
   }
  ],
@@ -894,7 +974,7 @@
     "ST-01",
     "CP-05"
    ],
-   "note": "Main road is Netaji Subhash Marg and Asaf Ali Road. Gali route is through Kagazi Bazaar.",
+   "note": "Main road is Netaji Subhash Marg and Asaf Ali Road. Gali route is through Kagazi Bazaar. The 6:10 train stands at the platform as they arrive, and leaves.",
    "legs": [
     {
      "a": "cc_stand",
@@ -1168,7 +1248,7 @@
     "PD-10",
     "PD-01"
    ],
-   "note": "Danny fights in the underground car park.",
+   "note": "Danny fights in the underground car park. Meera's chase ends at the Yard Phatak with the gate down.",
    "legs": [
     {
      "a": "daryaganj",
@@ -1862,7 +1942,7 @@
      "v": "car",
      "what": "Ramphal drives, then the barricade",
      "km": 1.5,
-     "min": 1,
+     "min": 1.1,
      "kmOld": 3,
      "minOld": 2.1
     }
@@ -1968,7 +2048,7 @@
     "SS-01",
     "SS-07"
    ],
-   "note": "The chase leaves the Barapullah at its only mid ramp.",
+   "note": "The chase leaves the Barapullah at its only mid ramp. Bittu beats the train at Chhota Phatak and the gate comes down behind him.",
    "legs": [
     {
      "a": "seva",
@@ -2008,19 +2088,21 @@
    "lead": "driver",
    "title": "Malcha",
    "blocks": [
+    "RG-03",
+    "RG-H1",
     "RG-01"
    ],
-   "note": "",
+   "note": "She hails him at Purani Rangshala on the Upper Ridge Road, in fog, with no street lights.",
    "legs": [
     {
-     "a": "gyarah",
+     "a": "ridge_mid",
      "b": "malcha_x",
      "v": "auto",
-     "what": "the fare on the ridge road",
-     "km": 0.5,
-     "min": 0.6,
-     "kmOld": 1,
-     "minOld": 1.1
+     "what": "the fare down the forest road",
+     "km": 3.6,
+     "min": 4.6,
+     "kmOld": 4.7,
+     "minOld": 5.9
     },
     {
      "a": "malcha_x",
@@ -2495,9 +2577,9 @@
   }
  },
  "tiers": {
-  "A": 9.4375,
+  "A": 9.625,
   "S": 1,
-  "H": 1.5
+  "H": 1.5625
  },
  "byDistrict": {
   "PD": {
@@ -2531,10 +2613,10 @@
    "blocks": 8
   },
   "KG": {
-   "A": 0.375,
+   "A": 0.4375,
    "S": 0.125,
    "H": 0,
-   "blocks": 4
+   "blocks": 5
   },
   "JP": {
    "A": 0.875,
@@ -2567,10 +2649,10 @@
    "blocks": 6
   },
   "RG": {
-   "A": 0.125,
+   "A": 0.25,
    "S": 0,
-   "H": 0,
-   "blocks": 2
+   "H": 0.0625,
+   "blocks": 5
   }
  },
  "districtFrames": {
@@ -2585,12 +2667,12 @@
   "HM": 6,
   "AR": 7.9,
   "GG": 4.6,
-  "RG": 6.1
+  "RG": 7.2
  },
  "roads": {
   "pilotStreetKmAll": 468.3,
   "pilotMainCentrelineKm": 106.6,
-  "outsideKm": 76.8,
+  "outsideKm": 82.7,
   "outside": {
    "Ring Road": 5,
    "Lothian Road": 0.7,
@@ -2610,6 +2692,8 @@
    "Mother Teresa Crescent": 2.2,
    "Talkatora Road": 1.5,
    "Sardar Patel Marg": 2,
+   "Upper Ridge Road": 5.3,
+   "Mandir Marg link": 0.7,
    "Panchkuian Road": 0.5,
    "Aurobindo Marg": 3.8,
    "Hauz Khas road": 0.9,
@@ -2624,11 +2708,11 @@
    "Nizamuddin bridge": 0.9,
    "Loha Pul": 1.3
   },
-  "beats": 36
+  "beats": 44
  },
  "metro": {
   "nodes": 27,
   "lines": 6
  },
- "names": 64
+ "names": 67
 }

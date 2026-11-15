@@ -35,7 +35,7 @@
    "purpose": "The walking street at its busiest. Cycle rickshaws, the fountain chowk, cloth and sweets. Roof route passes above.",
    "anchor": "The fountain chowk and the gold dome of the gurudwara (quiet ground)",
    "schedule": "retail",
-   "interiors": "Shopfronts. Roshni Mahal roof studio (M57). Chandni Chowk Metro entrance.",
+   "interiors": "Shopfronts. Roshni Mahal roof studio (M57). Chandni Chowk Metro gate.",
    "uses": "M04, M06, M57. Rickshaw and porter fares. Kite fights on the roofs.",
    "state": "blockout"
   },
@@ -127,7 +127,7 @@
    "purpose": "Brass, paper, wedding cards, schoolbooks. The deepest Metro station. Sethi's party office and the tunnel under the old city. The M01 gali shortcut runs through it.",
    "anchor": "The crossroads with the Metro stair and the brass pots stacked to the first floor",
    "schedule": "wholesale",
-   "interiors": "Kagazi Bazaar Metro (hub). Party office (M58). Metro works tunnel and the boring machine platform (M58). Guru Mangal Akhada yard.",
+   "interiors": "Kagazi Bazaar Metro, fully built: the deepest station. Party office (M58). Metro works tunnel and the boring machine platform (M58). Guru Mangal Akhada yard.",
    "uses": "M01 route, M04, M08, M58. Chain 10 Akhada.",
    "state": "blockout"
   },
@@ -183,7 +183,7 @@
    "purpose": "Stalls from the mosque's east steps down to the main road. The Sunday flea market on the open ground. The M01 family waits here.",
    "anchor": "The east steps seen from the road, with the stalls spilling down",
    "schedule": "retail",
-   "interiors": "Jama Masjid Metro entrance. Stall shopfronts.",
+   "interiors": "Jama Masjid Metro gate. Stall shopfronts.",
    "uses": "M01 pickup, M10 route. Fixer jobs (stolen goods). Sunday-only market.",
    "state": "blockout"
   },
@@ -239,7 +239,7 @@
    "purpose": "M01 ends here. Porters in red, a hundred taxis, nobody in a line. The three first meet here in M07.",
    "anchor": "The station clock, and Ajmeri Gate standing in the road",
    "schedule": "transit",
-   "interiors": "Station concourse (hub). New Delhi Metro and Airport Express hall (hub). A chai stall with seats.",
+   "interiors": "Station concourse (hub). The long foot bridge over every platform, with stairs down to platforms 1 and 16, where trains stop. New Delhi Metro gate. A chai stall with seats.",
    "uses": "M01, M07, M08, M51. Station fares. Chain 13.",
    "state": "blockout"
   },
@@ -350,7 +350,7 @@
    "purpose": "The hub of the game. White colonnades, the park, the flag, the Metro below. Laps of the circle.",
    "anchor": "The big flag in Central Park",
    "schedule": "retail",
-   "interiors": "Colonnade shopfronts. Connaught Place Metro concourse (hub). One bar (hub). Roof terrace route on two blocks.",
+   "interiors": "Colonnade shopfronts. Connaught Place Metro, fully built: two levels under the park. One bar (hub). Roof terrace route on two blocks.",
    "uses": "M02, M55, M62. Chain 1 Akhbaar Chacha. CP laps. Stamp.",
    "state": "blockout"
   },
@@ -477,7 +477,7 @@
    "purpose": "The cop's home. The crossing, the skywalk, the courts crowd. Bittu's morning stand is at the Metro gate.",
    "anchor": "The skywalk and Vikas Minar behind it",
    "schedule": "office",
-   "interiors": "Thana Indraprastha: desk, lock-up, yard (hub). ITO Metro.",
+   "interiors": "Thana Indraprastha: desk, lock-up, yard (hub). ITO Metro gate.",
    "uses": "M03, M09, M25, M53. Crash and barricade calls. Flyover sprint.",
    "state": "blockout"
   },
@@ -758,7 +758,7 @@
    "purpose": "The old city gate with cannon scars. A motor parts market. The biggest Metro interchange.",
    "anchor": "The double-arched gate",
    "schedule": "retail",
-   "interiors": "Kashmere Gate Metro (hub). Parts shopfronts.",
+   "interiors": "Kashmere Gate Metro gate. Parts shopfronts.",
    "uses": "Fixer parts jobs. Stamp.",
    "state": "blockout"
   },
@@ -778,6 +778,23 @@
    "schedule": "river",
    "interiors": "A boatman's shed.",
    "uses": "M18 escape, M52 landing. Chains 2 and 12. Boat ride at dawn.",
+   "state": "blockout"
+  },
+  {
+   "id": "KG-04",
+   "district": "KG",
+   "name": "Old Delhi station",
+   "nameKind": "real",
+   "reach": "A",
+   "tiles": [
+    "-1_-22"
+   ],
+   "type": "transit, old terminus",
+   "purpose": "The old red station north of the Chowk. Trains pull in and out at its platforms all day.",
+   "anchor": "The red towers of the station front",
+   "schedule": "transit",
+   "interiors": "Booking hall. Platform 1 and the foot bridge to platforms 2 and 3.",
+   "uses": "Arrival fares to the old city. Chain 13. Stamp.",
    "state": "blockout"
   },
   {
@@ -813,7 +830,7 @@
    "purpose": "The market under the Blue Line. Coaching hoardings five high. Bhola's men wait at the pillar.",
    "anchor": "Metro pillar 54 with its wall of posters",
    "schedule": "resi",
-   "interiors": "Laxmi Nagar Metro (hub). Shopfronts.",
+   "interiors": "Laxmi Nagar Metro, fully built: an elevated platform over the market. Shopfronts.",
    "uses": "M11, M39, M47. Home stand fares. Metro race.",
    "state": "blockout"
   },
@@ -965,7 +982,7 @@
    "purpose": "A covered food market and a craft bazaar across the road from each other.",
    "anchor": "The haat's thatched gate",
    "schedule": "retail",
-   "interiors": "Covered market lanes. Food court seats (hub). Fauji Market Metro.",
+   "interiors": "Covered market lanes. Food court seats (hub). Fauji Market Metro gate.",
    "uses": "M48 getaway. Two stamps.",
    "state": "blockout"
   },
@@ -1037,7 +1054,7 @@
    "purpose": "The southern station. The foot chase of M30 over parked trains.",
    "anchor": "The footbridge over six platforms",
    "schedule": "transit",
-   "interiors": "Concourse. CCTV room (M30). Platforms and parked trains.",
+   "interiors": "Concourse. CCTV room (M30). Platforms and parked trains. A small bus stand on the Ring Road side.",
    "uses": "M29 end, M30. Arrival fares.",
    "state": "blockout"
   },
@@ -1217,7 +1234,7 @@
    "purpose": "Departures ramp above, arrivals rank below. Long well-paid fares.",
    "anchor": "The control tower and the big hands on the wall",
    "schedule": "transit",
-   "interiors": "Departures hall front (hub). Terminal 3 Metro.",
+   "interiors": "Departures hall front (hub). Terminal 3 Metro gate.",
    "uses": "M35, M38. Airport fare rush. Stamp.",
    "state": "blockout"
   },
@@ -1330,7 +1347,7 @@
    "purpose": "The heist. A rooftop bar, parking ramps, a basement the delivery riders know.",
    "anchor": "Tower 9: the one with the blue crown",
    "schedule": "office",
-   "interiors": "Rooftop bar and parking ramps (M13). Tower 9 basement, tanker bay, counting room, control room, vault (M21, M24). Cyber City Rapid Metro.",
+   "interiors": "Rooftop bar and parking ramps (M13). Tower 9 basement, tanker bay, counting room, control room, vault (M21, M24). Cyber City Rapid Metro gate.",
    "uses": "M12, M13, M21, M24.",
    "state": "blockout"
   },
@@ -1424,6 +1441,57 @@
    "state": "blockout"
   },
   {
+   "id": "RG-03",
+   "district": "RG",
+   "name": "Purani Rangshala",
+   "nameKind": "invented",
+   "reach": "A",
+   "tiles": [
+    "-15_-6"
+   ],
+   "type": "ridge forest with a ruined open-air theatre",
+   "purpose": "A dark place. A huge open-air theatre left to the forest: stone tiers, a stage, trees growing through the seats. The ghost fares start here.",
+   "anchor": "The stone tiers in the trees",
+   "schedule": "forest",
+   "interiors": "The stage and its back rooms, open ruin.",
+   "uses": "M44 start. Chain 12 The ghost fares. Fixer night meets. A 6:10 mark.",
+   "state": "blockout"
+  },
+  {
+   "id": "RG-04",
+   "district": "RG",
+   "name": "Bhuli Bhatiyari ka Mahal",
+   "nameKind": "real",
+   "reach": "A",
+   "tiles": [
+    "-11_-13"
+   ],
+   "type": "ridge forest with a ruined lodge",
+   "purpose": "A small ruined hunting lodge in the trees by the statue, with a ghost story of its own. The north gate of the forest road.",
+   "anchor": "The arched gate and its board: no entry after sunset",
+   "schedule": "forest",
+   "interiors": "The lodge court, open ruin.",
+   "uses": "Chain 4 (a pin). Night visit. Collectible.",
+   "state": "blockout"
+  },
+  {
+   "id": "RG-H1",
+   "district": "RG",
+   "name": "Upper Ridge Road: the crest lookout",
+   "nameKind": "real",
+   "reach": "H",
+   "tiles": [
+    "-16_-3"
+   ],
+   "type": "ridge forest road",
+   "purpose": "The top of the forest road. A lay-by on bare rock: the dome and the CP towers to the east, planes landing to the west. No street lights for 5 km.",
+   "anchor": "The rock lay-by at the crest",
+   "schedule": "forest",
+   "interiors": "None.",
+   "uses": "Ridge night run (a time trial in the dark). The fixer's quiet line from Paharganj to the airport road. Cop night pursuit. Photo spot.",
+   "state": "blockout"
+  },
+  {
    "id": "RG-02",
    "district": "RG",
    "name": "The Hanuman statue block",
@@ -1436,7 +1504,7 @@
    "purpose": "A giant statue with the Metro passing its shoulder. Flower sellers. The temple mouth is quiet ground.",
    "anchor": "The statue",
    "schedule": "retail",
-   "interiors": "Hanuman Murti Metro.",
+   "interiors": "Hanuman Murti Metro gate.",
    "uses": "First sight. Stamp. Metro race start.",
    "state": "blockout"
   }

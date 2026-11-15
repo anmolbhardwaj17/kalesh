@@ -3,7 +3,7 @@
 import * as L from './layers.mjs';
 import { save, INSP, REAL, wrap } from './svg.mjs';
 import { A, pos, vpos, EDGES, rule } from './world.mjs';
-import { METRO, HYDRO, STRUCTS_OUT } from './design_geo.mjs';
+import { METRO, HYDRO, STRUCTS_OUT, GAPS, CLOSURES } from './design_geo.mjs';
 
 const ver = process.argv[2] || 'v1';
 const VIEW = [-9.4, -7.8, 5.2, 7.2];
@@ -21,7 +21,7 @@ async function metro() {
   frame(c, 'Kalesh: the Metro (fast travel and wayfinding)', 'Six lines kept. Solid with a white edge is a viaduct you can see and race. Dashed is underground: only the station stairs show on the street.');
   c.clipStart('m');
   L.drawGround(c); L.drawWater(c); L.drawDistricts(c, { fill: 0.08, w: 1.2 });
-  L.drawPilotRoads(c, { scale: 0.55 }); L.drawOutRoads(c, { scale: 0.6 });
+  L.drawPilotRoads(c, { scale: 0.55 }); L.drawOutRoads(c, { scale: 0.6 }); L.drawEdge(c, { w: 1.6 });
   L.drawBlocks(c, { opacity: 0.28, stroke: 0.4 });
   L.drawMetro(c, { w: 4.2, names: true, all: true, size: 11.5, r: 5.2 });
   L.drawLandmarks(c, { heroOnly: true, names: false });
@@ -55,15 +55,15 @@ const PILOT_STRUCT = [
 ];
 async function threeD() {
   const c = new L.Canvas(VIEW, S, PAD);
-  frame(c, 'Kalesh in 3D: ground height, flyovers, tunnels and water', 'Heights in metres. Inside the dashed pilot they are measured from the bake. A star (*) marks an estimate. Blue drops are places that flood in the monsoon state.');
+  frame(c, 'Kalesh in 3D: ground height, flyovers, tunnels and water', 'Real ground heights for the whole frame, in metres. Inside the dashed pilot: the bake\'s ground model. Outside: the Copernicus GLO-30 model (marked \u00b0, about 3 m either way). A star (*) is an estimate.');
   c.clipStart('m');
-  L.drawGround(c, { relief: true }); L.drawRelief(c, 0.95); L.drawWater(c);
-  L.drawDistricts(c, { fill: 0.05, w: 1.2 });
+  L.drawGround(c, { relief: true }); L.drawReliefAll(c, 0.95); L.drawWater(c);
+  L.drawDistricts(c, { fill: 0.0, w: 1.2 }); L.drawEdge(c, { w: 2 });
   L.drawRail(c); L.drawPilotRoads(c, { scale: 0.7, structures: true }); L.drawOutRoads(c, { scale: 0.9, structures: true });
   L.drawMetro(c, { w: 2.2, stations: false });
   L.drawPilotOutline(c, false);
   L.drawStructures(c, { labels: false, minLen: 400 });
-  for (const [name, x, y] of STRUCTS_OUT) if (!/subway|underpasses/.test(name)) c.text([x, y], name, { size: 10, dx: 9, dy: -5, weight: 600, fill: '#111' });
+  for (const [name, x, y, k, note] of STRUCTS_OUT) if (!/subway|underpasses/.test(name)) c.text([x, y], `${name} ${(note.match(/[+-]\d+( to \d+)? m/) || [''])[0]}`, { size: 10, dx: 9, dy: -5, weight: 600, fill: '#111' });
   for (const [t, x, y, dx, dy, an] of PILOT_STRUCT) c.text([x, y], t, { size: 10, dx, dy, anchor: an || 'start', weight: 600, fill: '#111' });
   L.drawHydro(c, { size: 10 });
   L.drawHeights(c, { size: 10.5 });
@@ -71,16 +71,19 @@ async function threeD() {
   c.clipEnd();
   const lx = PAD.l + 14, ly = PAD.t + 14; box(c, lx, ly, 452, 566);
   let y = ly + 26; c.textPx(lx + 14, y, 'Height, water and underground', { size: 15, weight: 700, halo: false }); y += 22;
-  c.textPx(lx + 14, y, 'Ground height (pilot, measured)', { size: 12.5, weight: 700, halo: false }); y += 10;
-  [198, 204, 210, 216, 222, 228, 236, 246].forEach((h, i) => { c.rectPx(lx + 14 + i * 52, y, 50, 14, { fill: L.rampCss(h), stroke: '#777', strokeWidth: 0.5 }); c.textPx(lx + 39 + i * 52, y + 28, `${h}`, { size: 11, anchor: 'middle', halo: false }); });
+  c.textPx(lx + 14, y, 'Ground height in metres (2 m bands)', { size: 12.5, weight: 700, halo: false }); y += 10;
+  [198, 206, 214, 222, 230, 240, 250, 262, 280].forEach((h, i) => { c.rectPx(lx + 14 + i * 47, y, 45, 14, { fill: L.rampCss(h), stroke: '#777', strokeWidth: 0.5 }); c.textPx(lx + 36 + i * 47, y + 28, `${h}`, { size: 11, anchor: 'middle', halo: false }); });
   y += 50;
+  const g = (p) => Math.round(L.groundAt(p));
   const rows = [
-    ['The river is the lowest ground: water at about 201 m, the floodplain at 203 to 205 m.', 0],
-    ['The Ring Road rides the west bund at 208 m. East of the river, Laxmi Nagar sits below', 0], ['the east bund, so its lanes flood.', 0],
-    ['The old city stands on a low hill: Jama Masjid 227 m, Chandni Chowk 225 m.', 0], ['From the mosque steps to the river is a drop of 24 m in 2 km.', 0],
+    ['The river is the lowest ground: water at about 201 m, the floodplain 203 to 206 m.', 0],
+    [`Both banks are bunds. Laxmi Nagar behind the east bund is at ${g([3.9, 1.5])} m.`, 0],
+    ['The old city stands on a low hill: Jama Masjid 227 m, Chandni Chowk 225 m.', 0],
     ['CP is a shallow bowl at 212 m. ITO is the low point of the centre at 206 m.', 0],
-    ['Raisina Hill rises 14 m above Vijay Chowk. The Ridge reaches about 250 m.', 0],
-    ['The south climbs: AIIMS 220, Hauz Khas 228, Qutub 250, Lal Kot 258.', 0],
+    [`Raisina Hill is ${g([-2.75, 0.3])} m. The Ridge crest on the forest road is ${g([-3.85, 0.6])} m,`, 0],
+    [`and the Ridge is highest at its south end by Dhaula Kuan: ${g([-4.95, -1.5])} m.`, 0],
+    [`The south climbs onto the Aravalli rock: AIIMS ${g([-1.25, -4.05])}, Hauz Khas ${g([-2.2, -4.45])}, Qutub ${g([-2.35, -6.05])},`, 0],
+    [`Lal Kot ${g([-4.0, -5.2])}, MG Road ${g([-4.3, -6.45])}. The airport plain is ${g([-7.9, -3.6])} m, Cyber City ${g([-7.1, -6.3])} m.`, 0],
   ];
   for (const [t] of rows) { c.textPx(lx + 14, y, t, { size: 11.2, fill: '#333', halo: false }); y += 14.5; }
   y += 10; c.textPx(lx + 14, y, 'Marks', { size: 12.5, weight: 700, halo: false }); y += 18;
@@ -88,7 +91,7 @@ async function threeD() {
   c.add(`<path d="M${lx + 16},${y - 1} a6,6 0 0 1 12,0 Z" fill="#222"/>`); c.textPx(lx + 38, y, 'Tunnel, underpass or subway (dotted road)', { size: 12, halo: false }); y += 17;
   c.add(`<path d="M${lx + 16},${y - 4} q3,-4 6,0 t6,0" fill="none" stroke="#1565c0" stroke-width="2.2"/>`); c.textPx(lx + 38, y, 'Ghat, drain, canal, pond or stepwell', { size: 12, halo: false }); y += 17;
   c.add(`<path d="M${lx + 22},${y - 12} C${lx + 28},${y - 5} ${lx + 27},${y + 1} ${lx + 22},${y + 1} C${lx + 17},${y + 1} ${lx + 16},${y - 5} ${lx + 22},${y - 12} Z" fill="#0d47a1"/>`); c.textPx(lx + 38, y, 'Floods in the monsoon state', { size: 12, halo: false }); y += 17;
-  c.add(`<path d="M${lx + 17},${y - 1} l5,-9 l5,9 Z" fill="#e3c088" stroke="#333"/>`); c.textPx(lx + 38, y, 'Spot height in metres (* estimate)', { size: 12, halo: false }); y += 17;
+  c.add(`<path d="M${lx + 17},${y - 1} l5,-9 l5,9 Z" fill="#e3c088" stroke="#333"/>`); c.textPx(lx + 38, y, 'Spot height: plain = bake, \u00b0 = GLO-30, * = estimate', { size: 12, halo: false }); y += 17;
   c.add(`<line x1="${lx + 14}" y1="${y - 4}" x2="${lx + 32}" y2="${y - 4}" stroke="#1e73be" stroke-width="3" stroke-dasharray="6 3"/>`); c.textPx(lx + 38, y, 'Metro underground. Solid: on a viaduct 9 to 16 m up', { size: 12, halo: false }); y += 26;
   L.scaleBar(c, lx + 18, ly + 544, 2); L.northArrow(c, lx + 410, ly + 50);
   await save(c, 'map_overview_3d', `stage1_3d_${ver}`);
@@ -118,5 +121,64 @@ async function beforeAfter() {
   await save(c, 'layout_before_after', `stage1_layout_before_after_${ver}`);
 }
 
+async function gapsMap() {
+  const c = new L.Canvas(VIEW, S, PAD);
+  frame(c, 'Kalesh: what fills the gaps, and how the map ends', 'No white space. Inside the edge line every piece of ground is a district, drive-through city, backdrop city, forest, army or embassy land, an airfield, farms or river land. G numbers match the table in Stage 1.');
+  c.clipStart('m');
+  L.drawGround(c); L.drawWater(c); L.drawDistricts(c, { fill: 0.2, w: 1.6 });
+  L.drawRail(c); L.drawPilotRoads(c, { scale: 0.6 }); L.drawOutRoads(c, { scale: 0.8 });
+  L.drawBlocks(c, { opacity: 0.55, stroke: 0.4 });
+  L.drawEdge(c, { labels: true, size: 10 });
+  L.drawLandmarks(c, { names: true, size: 10, heroOnly: false, offsets: {} });
+  L.gapLabels(c, { ids: true, size: 10.5, chars: 24 });
+  L.districtLabels(c, { size: 13 });
+  c.clipEnd();
+  const lx = PAD.l + 14, ly = PAD.t + 14; box(c, lx, ly, 452, 420);
+  let y = ly + 26; c.textPx(lx + 14, y, 'Every kind of ground', { size: 15, weight: 700, halo: false }); y += 24;
+  const sw = (fill, t, d) => { c.rectPx(lx + 14, y - 10, 16, 12, { fill, stroke: '#666', strokeWidth: 0.6 }); c.textPx(lx + 38, y, t, { size: 12.5, weight: 600, halo: false }); y += 15; c.textPx(lx + 38, y, d, { size: 11, fill: '#555', halo: false }); y += 19; };
+  sw('#e4572e', 'Playable block', 'Walk, set or hero strip. Listed in Stage 2.');
+  sw('#c9a227', 'District ground with its roads', 'Drive-through roads with finished frontage. Backdrop behind.');
+  sw(L.GAPCOLOR.city, 'Backdrop city', 'Buildings and lights you see and never reach.');
+  sw(L.GAPCOLOR.forest, 'Forest and Ridge', 'Real forest. Walkable a little way from a road, then thorn scrub.');
+  sw(L.GAPCOLOR.defence, 'Army land, embassies', 'Walls, sentry posts, flags.');
+  sw(L.GAPCOLOR.airfield, 'Airfield', 'Fenced flat land with lights and aircraft.');
+  sw(L.GAPCOLOR.farm, 'Farm belt', 'High walls and gates.');
+  sw('#dbe8cc', 'River land', 'Floodplain farms, the river, the bunds.');
+  c.add(`<line x1="${lx + 14}" y1="${y - 4}" x2="${lx + 44}" y2="${y - 4}" stroke="#2b2b2b" stroke-width="2.4" stroke-dasharray="12 4 2 4"/>`); c.textPx(lx + 52, y, 'The map edge', { size: 12.5, weight: 600, halo: false }); y += 19;
+  c.add(`<rect x="${lx + 16}" y="${y - 9}" width="16" height="8" fill="#fff" stroke="#b00020" stroke-width="1.2"/>`); c.textPx(lx + 52, y, 'A road closed at the edge, with its reason', { size: 12.5, weight: 600, halo: false });
+  L.northArrow(c, lx + 410, ly + 50); L.scaleBar(c, lx + 18, ly + 400, 2);
+  await save(c, 'map_overview_gaps', `stage1_gaps_${ver}`);
+}
+
+async function railMap() {
+  const V = [-5.7, -4.3, 4.9, 7.1]; const s2 = 138;
+  const c = new L.Canvas(V, s2, PAD);
+  frame(c, 'Kalesh: the railways', 'Every line in the frame, the three stations you can enter, two level crossings, each place a line leaves the map, and each place a road crosses the main line.');
+  c.clipStart('m');
+  L.drawGround(c); L.drawWater(c); L.drawDistricts(c, { fill: 0.08, w: 1.2 });
+  L.drawPilotRoads(c, { scale: 0.75, structures: true }); L.drawOutRoads(c, { scale: 0.9, structures: true });
+  L.drawMetro(c, { w: 1.6, stations: false });
+  L.drawBlocks(c, { opacity: 0.25, stroke: 0.4 });
+  L.drawEdge(c, { w: 2 });
+  L.drawRail(c, { w: 3.2, marks: true, labels: true, all: true, exits: true, notes: false, size: 11.5 });
+  const CROSS = [['Minto Bridge underpass', -0.69, 2.62, 1], ['Tilak Bridge underpass', 1.1, 1.46, 1], ['Station flyover', -0.93, 3.51, 0], ['Ranjit Singh flyover', -0.02, 2.18, 0], ['SPM Marg underpasses', 0.87, 5.29, 1],
+    ['Mori Gate bridge', -0.82, 5.49, 0], ['Bhairon Marg underpass', 1.89, 0.05, 1], ['Pragati Maidan tunnel', 1.5, -0.03, 1], ['Station foot bridge', -0.76, 3.12, 0], ['Barapullah, over the lines', 1.9, -2.93, 0], ['Safdarjung flyover', -1.7, -3.0, 0], ['Sardar Patel Marg rail bridge', -4.1, -1.25, 0]];
+  for (const [n, x, y, flood] of CROSS) { const X = c.X(x), Y = c.Y(y); if (flood) c.add(`<path d="M${X},${Y - 8} C${X + 7},${Y} ${X + 6},${Y + 7} ${X},${Y + 7} C${X - 6},${Y + 7} ${X - 7},${Y} ${X},${Y - 8} Z" fill="#0d47a1" stroke="#fff"/>`); else c.add(`<rect x="${X - 7}" y="${Y - 3.5}" width="14" height="7" fill="#222" stroke="#fff"/>`); c.text([x, y], n, { size: 10.5, dx: 10, dy: 4, weight: 600, fill: flood ? '#0d47a1' : '#111' }); }
+  L.districtLabels(c, { size: 12.5 });
+  c.clipEnd();
+  const lx = PAD.l + 14, ly = PAD.t + 14; box(c, lx, ly, 470, 286);
+  let y = ly + 26; c.textPx(lx + 14, y, 'Rail marks', { size: 15, weight: 700, halo: false }); y += 24;
+  const row = (draw, t) => { c.add(draw(lx + 24, y - 4)); c.textPx(lx + 44, y, t, { size: 12, halo: false }); y += 19; };
+  row((x, yy) => `<rect x="${x - 6}" y="${yy - 6}" width="12" height="12" fill="#2f2f2f"/>`, 'Station you can enter: forecourt, hall, platforms, trains that stop');
+  row((x, yy) => `<rect x="${x - 3.5}" y="${yy - 3.5}" width="7" height="7" fill="#fff" stroke="#2f2f2f" stroke-width="1.5"/>`, 'Halt: a platform seen from the road, trains pass or pause');
+  row((x, yy) => `<path d="M${x - 6},${yy - 6} L${x + 6},${yy + 6} M${x - 6},${yy + 6} L${x + 6},${yy - 6}" stroke="#b00020" stroke-width="3"/>`, 'Level crossing (phatak) with gates and bells');
+  row((x, yy) => `<circle cx="${x}" cy="${yy}" r="6" fill="#fbf8f1" stroke="#2f2f2f" stroke-width="2"/><circle cx="${x}" cy="${yy}" r="2" fill="#2f2f2f"/>`, 'Where a line leaves the map');
+  row((x, yy) => `<rect x="${x - 7}" y="${yy - 3.5}" width="14" height="7" fill="#222"/>`, 'A road or foot bridge over the line');
+  row((x, yy) => `<path d="M${x},${yy - 8} C${x + 7},${yy} ${x + 6},${yy + 7} ${x},${yy + 7} C${x - 6},${yy + 7} ${x - 7},${yy} ${x},${yy - 8} Z" fill="#0d47a1"/>`, 'A road under the line. It floods in the monsoon state');
+  for (const l of ['In the monsoon state the underpasses close one by one, and the', 'main line becomes a wall with three ways over: the station flyover,', 'the Ranjit Singh flyover and the Mori Gate bridge.', 'The line marked "to be checked" must be confirmed against map data.']) { c.textPx(lx + 14, y + 4, l, { size: 11.5, fill: '#333', halo: false }); y += 15; }
+  L.northArrow(c, c.W - 50, PAD.t + 50); L.scaleBar(c, c.W - 340, c.H - PAD.b - 22, 2);
+  await save(c, 'map_overview_rail', `stage1_rail_${ver}`);
+}
+
 await L.prepareDem();
-await metro(); await threeD(); await beforeAfter();
+await metro(); await threeD(); await beforeAfter(); await gapsMap(); await railMap();

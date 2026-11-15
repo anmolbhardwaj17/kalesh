@@ -12,6 +12,7 @@ const S = 100;
 const PAD = { l: 20, t: 78, r: 20, b: 24 };
 
 const LM_OFF = {
+  'Lotus Temple (skyline)': [9, 4], 'Chhatarpur temple spires (skyline)': [9, 4], 'Vasant Kunj mall lights (skyline)': [0, 16, 'middle'], 'Purani Rangshala': [-9, 4, 'end'], 'Bhuli Bhatiyari ka Mahal': [-9, -6, 'end'],
   'India Gate': [9, 14], 'Rashtrapati Bhavan': [-8, -8, 'end'], 'Red Fort': [10, -4], 'Jama Masjid': [-8, 14, 'end'], 'CP Central Park flag': [-9, -8, 'end'],
   'Jantar Mantar': [-8, 12, 'end'], 'Agrasen ki Baoli': [6, 14], 'Vikas Minar': [8, -5], 'Khooni Darwaza': [-7, -5, 'end'], 'Feroz Shah Kotla ruins': [8, 12], 'Raj Ghat': [9, 4],
   'Purana Qila': [9, 4], 'Fatehpuri Masjid': [-8, -9, 'end'], 'Kashmere Gate': [-8, 4, 'end'], 'Old Delhi station': [-8, 12, 'end'], 'New Delhi station': [-8, 12, 'end'],
@@ -23,7 +24,7 @@ const LM_OFF = {
 const ROADNAMES = [
   ['Ring Road', 2.13, 4.05, 80], ['Ring Road south arc', -3.3, -2.5, 35], ['NH-48', -5.02, -2.95, -70], ['Airport road', -6.55, -3.55, 0], ['MG Road', -4.75, -6.5, 8],
   ['Aurobindo Marg', -1.34, -4.45, 88], ['Barapullah', 0.9, -3.12, 6], ['Sardar Patel Marg', -4.2, -1.22, -40], ['Vikas Marg', 3.05, 1.6, 0], ['Kartavya Path', -1.2, 0.22, 3],
-  ['Lodhi Road', 0.15, -2.45, 3], ['Mathura Road', 1.38, -1.45, 76], ['Pushta Road', 3.68, 3.4, 88], ['Akbar Road', -1.5, -0.75, 29], ['Mother Teresa Crescent', -3.55, 0.75, -80],
+  ['Lodhi Road', 0.15, -2.45, 3], ['Upper Ridge Road', -3.5, 1.72, -58], ['Mathura Road', 1.38, -1.45, 76], ['Pushta Road', 3.68, 3.4, 88], ['Akbar Road', -1.5, -0.75, 29], ['Mother Teresa Crescent', -3.55, 0.75, -80],
 ];
 
 // Place labels on the overview: [name, x, y, inspired?, dx, dy, anchor]
@@ -55,7 +56,8 @@ async function overview() {
   frame(c, 'Kalesh: the whole map (Stage 1 overview)', 'North up. True scale inside the dashed pilot and within 3 km of India Gate. Farther places sit on their true bearing, pulled closer. Outside the pilot every line is a design sketch.');
   c.clipStart('m');
   L.drawGround(c); L.drawWater(c); L.drawDistricts(c, { fill: 0.16 });
-  L.drawRail(c); L.drawPilotRoads(c, { scale: 0.75 }); L.drawOutRoads(c, { scale: 1 });
+  L.drawRail(c, { marks: true }); L.drawPilotRoads(c, { scale: 0.75 }); L.drawOutRoads(c, { scale: 1 });
+  L.drawEdge(c);
   L.drawMetro(c, { w: 2, stations: false });
   L.drawBlocks(c, { opacity: 0.8 });
   L.drawPilotOutline(c);
@@ -67,7 +69,7 @@ async function overview() {
   c.clipEnd();
   // legend, top left (empty ground)
   const lx = PAD.l + 14, ly = PAD.t + 14;
-  legendBox(c, lx, ly, 452, 566);
+  legendBox(c, lx, ly, 452, 640);
   let y = ly + 26;
   c.textPx(lx + 14, y, 'How to read this map', { size: 15, weight: 700, halo: false }); y += 24;
   c.textPx(lx + 14, y, 'Detail tiers (the GTA way)', { size: 12.5, weight: 700, halo: false }); y += 20;
@@ -87,10 +89,14 @@ async function overview() {
   c.add(`<rect x="${lx + 150}" y="${y - 9}" width="9" height="9" transform="rotate(45 ${lx + 154.5} ${y - 4.5})" fill="#2b2d42"/>`); c.textPx(lx + 168, y, 'Dark place with a story', { size: 12, halo: false }); y += 17;
   c.textPx(lx + 14, y, 'India Gate', { size: 12, weight: 600, halo: false }); c.textPx(lx + 84, y, 'real name, real place', { size: 12, fill: '#555', halo: false }); y += 17;
   c.textPx(lx + 14, y, 'Meethi Baoli', { size: 12, weight: 600, italic: true, fill: INSP, halo: false }); c.textPx(lx + 96, y, 'invented name, inspired by a real place', { size: 12, fill: '#555', halo: false }); y += 28;
+  c.textPx(lx + 14, y - 8, 'The edge and the gaps', { size: 12.5, weight: 700, halo: false }); y += 12;
+  c.add(`<line x1="${lx + 14}" y1="${y - 4}" x2="${lx + 44}" y2="${y - 4}" stroke="#2b2b2b" stroke-width="2.4" stroke-dasharray="12 4 2 4"/>`); c.textPx(lx + 52, y, 'Map edge. Hatched ground beyond it is never seen up close', { size: 12, halo: false }); y += 17;
+  c.add(`<rect x="${lx + 16}" y="${y - 9}" width="16" height="8" fill="#fff" stroke="#b00020" stroke-width="1.2"/>`); c.textPx(lx + 52, y, 'A road closed the Delhi way (works, wall, gate)', { size: 12, halo: false }); y += 17;
+  swatch(c, lx + 14, y, L.GAPCOLOR.city, 'Backdrop city'); c.rectPx(lx + 150, y - 10, 16, 12, { fill: L.GAPCOLOR.forest, stroke: '#666', strokeWidth: 0.6 }); c.textPx(lx + 174, y, 'Forest', { size: 12, halo: false }); c.rectPx(lx + 240, y - 10, 16, 12, { fill: L.GAPCOLOR.defence, stroke: '#666', strokeWidth: 0.6 }); c.textPx(lx + 264, y, 'Army and embassy land', { size: 12, halo: false }); y += 30;
   L.scaleBar(c, lx + 18, y, 2); L.northArrow(c, lx + 410, ly + 50);
   // district table, bottom right
   const { t, byD } = tierTotals();
-  const tx = c.X(0.35), ty = c.Y(-3.72);
+  const tx = c.X(0.35), ty = c.Y(-4.3);
   legendBox(c, tx, ty, 476, 330);
   let yy = ty + 24;
   c.textPx(tx + 14, yy, 'The 12 districts', { size: 15, weight: 700, halo: false });

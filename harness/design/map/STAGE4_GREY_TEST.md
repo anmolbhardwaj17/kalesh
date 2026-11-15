@@ -28,8 +28,13 @@ It answers one question before any art is spent: **is this map the right size an
 
 - Inside the pilot: the baked lane model as it is. Real widths, real heights, the 35 structures (flyovers, tunnels, underpasses), the 24 foot bridges as plain decks.
 - Outside the pilot: the roads of `tools/design_geo.mjs` and `tools/world.mjs`, built by the same lane model from hand-authored centrelines. Width from road kind: expressway 2 x 14 m, Ring Road 2 x 10.5 m, avenue 2 x 7 m, main road 2 x 7 m, street 7 m, lane 3.5 m. Medians and footpaths as flat strips.
-- Heights outside the pilot from the same ground model as the pilot (fetch the wider window). Structures from the list in Stage 1: AIIMS loops, Barapullah, Moti Bagh, Dhaula Kuan, the Mehmaanpur flyover, the T3 ramp, the IIT flyover, Sarai Kale Khan, the three bridges, the Cyber City underpasses.
+- Heights outside the pilot from real data: the Copernicus GLO-30 tile already on disk, treated as in `tools/extract_dem.mjs`, or a wider window of the bake's own ground model. The design's height grid is `base/frame_dem.json`. Structures from the list in Stage 1: AIIMS loops, Barapullah, Moti Bagh, Dhaula Kuan, the Mehmaanpur flyover, the T3 ramp, the IIT flyover, Sarai Kale Khan, the three bridges, the Cyber City underpasses.
 - Drive-through roads only. Side lanes into backdrop end at a plain grey gate or wall.
+- The Upper Ridge Road is in the grey test even if its art comes later.
+
+**Rail.** Tracks as flat strips. Eight grey box trains on the timetable. The two level crossings with working gates. The Loha Pul with its two decks.
+
+**The edge and the gaps.** Backdrop city as low dark boxes. Forest as green slabs. The 14 closures as plain barricades with their reason as floating text.
 
 **Blocks.**
 
@@ -65,7 +70,7 @@ The harness also drives each one with a script (inputs only) at the design's ave
 
 ## The chase loop test
 
-For each of the ten loops in Stage 3: a grey "runner" car drives the loop at chase speed. You chase it as the cop. The test records how long you held the chase, where the runner left the loop, and whether a barricade call at the named points stops it. Pass: the CP circles, the ITO figure of eight, the station loop and the old city wall loop each hold 60 to 120 seconds and offer two or more exits. Then the reverse: you run, three grey cars chase.
+For each of the loops in Stage 3: a grey "runner" car drives the loop at chase speed. You chase it as the cop. The test records how long you held the chase, where the runner left the loop, and whether a barricade call at the named points stops it. Pass: the CP circles, the ITO figure of eight, the station loop and the old city wall loop each hold 60 to 120 seconds and offer two or more exits. Then the reverse: you run, three grey cars chase.
 
 ## Automatic checks (no human needed)
 
@@ -77,6 +82,9 @@ For each of the ten loops in Stage 3: a grey "runner" car drives the loop at cha
 | No step at a join | Under 0.15 m where a design road meets a pilot road | Lists the join |
 | Tunnel routes | Each tunnel and underpass can be driven end to end both ways by the script | Lists the blocked one |
 | Flyover routes | Each flyover can be driven both ways. Each has the at-grade route beside it open | Lists it |
+| Level crossings | Each gate closes before a train and opens after it. A vehicle cannot be trapped between the booms. The scripted driver can wait, and can go round | Lists the crossing |
+| Trains | Each train set completes its loop. None passes through a closed road or a vehicle stopped at a platform edge | Lists the train |
+| Map edge | Every road that reaches the edge ends at a closure object. Nothing beyond the edge can be reached on foot or by vehicle | Lists the leak |
 | Bridges | Each open bridge driven both ways. The deck is above the monsoon water level | Lists it |
 | Water | No road below water level except the ten flagged places in the monsoon toggle | Lists the spot |
 | Reach | Every walkable block can be reached by road from every other. No drive-through road ends in a bare stub | Lists the block or stub |

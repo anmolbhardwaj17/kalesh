@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { mapDir, here } from './svg.mjs';
-import { DISTRICTS, METRO, TIER } from './design_geo.mjs';
+import { DISTRICTS, METRO, TIER, HEIGHTS, STRUCTS_OUT, GAPS, CLOSURES } from './design_geo.mjs';
+import { groundAt, frameDem } from './layers.mjs';
 import { BLOCKS, MISSIONS, NAMES, SCHED } from './design_play.mjs';
 
 const facts = JSON.parse(fs.readFileSync(path.join(mapDir, 'base/facts.json'), 'utf8'));
@@ -61,6 +62,28 @@ T.PILOT_MISSIONS = String(MISSIONS.filter((m) => m.blocks.every((b) => ['PD', 'S
 const typeCount = {}; for (const b of BLOCKS.filter((x) => x.tier === 'A')) { const k = /old_city/.test(b.type) ? 'old city' : /colonial/.test(b.type) ? 'colonial' : 'other'; typeCount[k] = (typeCount[k] || 0) + 1; }
 T.OLDCITY_BLOCKS = String(typeCount['old city']); T.COLONIAL_BLOCKS = String(typeCount.colonial);
 
+// ---- round 1: heights from real data, gaps, closures
+const g = (p) => Math.round(groundAt(p));
+T.DEM_BIAS = String(Math.abs(frameDem.biasM)); T.DEM_SPREAD = String(frameDem.spread80M);
+const srcName = { dem: 'bake ground model (pilot)', glo: 'Copernicus GLO-30', est: 'estimate' };
+T.HEIGHT_TABLE = ['| Place | Ground height, m | Source |', '|---|---|---|', ...HEIGHTS.map(([n, x, y, h, src]) => [n, src === 'glo' ? g([x, y]) : h, src]).sort((a, b) => a[1] - b[1]).map(([n, h, src]) => `| ${n} | ${h} | ${srcName[src]} |`)].join('\n');
+const METRO_H = [['Blue Line viaduct at the Hanuman statue', -2.4, 3.42, 'rail at +12 m*'], ['Blue Line over the river', 2.7, 1.0, 'rail at +9 m (measured at the pilot edge) to +14 m* over the water'], ['Blue Line at Laxmi Nagar station', 3.75, 1.92, 'platform at +10 m*'],
+  ['Airport Express under the Ridge', -3.0, 0.5, 'tunnel at about -25 m*'], ['Airport Express over Dhaula Kuan', -4.72, -1.75, 'rail at +16 to +20 m*, above the road loops'], ['Airport Express at Terminal 3', -7.43, -3.4, 'platform at -15 m*'],
+  ['Yellow Line at AIIMS', -1.5, -3.95, 'platform at -18 m*'], ['Yellow Line at Hauz Khas', -1.55, -4.75, 'platform at -18 m*'], ['Yellow Line at Qutub Minar station', -2.35, -5.75, 'platform at +12 m*'],
+  ['Yellow Line viaduct on MG Road', -4.5, -6.2, 'rail at +10 to +12 m*'], ['Violet Line at Nawab Market', -0.3, -1.35, 'platform at -18 m*'], ['Pink Line at Nalini Nagar', -2.56, -3.25, 'platform at -20 m*'], ['Rapid Metro loop', -6.75, -6.05, 'rail at +10 m*']];
+T.STRUCT_TABLE = ['| Structure | Ground, m | Above or below ground |', '|---|---|---|', ...STRUCTS_OUT.map(([n, x, y, k, note]) => `| ${n} | ${g([x, y])} | ${note}* |`), ...METRO_H.map(([n, x, y, note]) => `| ${n} | ${g([x, y])} | ${note} |`)].join('\n');
+T.GAPS_TABLE = ['| # | On the map | Real places | What it is in the game | How it is closed | A missed chance? |', '|---|---|---|---|---|---|', ...GAPS.map((x) => `| ${x[0]} | ${x[1]} | ${x[4]} | ${x[5]} | ${x[6]} | ${x[7]} |`)].join('\n');
+T.CLOSURES_TABLE = ['| Road | How it ends |', '|---|---|', ...CLOSURES.map((x) => `| ${x[0]} | ${x[3]} |`)].join('\n');
+T.NGAPS = String(GAPS.length); T.NCLOSE = String(CLOSURES.length);
+function inside(pt, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi) c = !c; } return c; }
+for (const d of DISTRICTS) { const vals = []; const xs = d.poly.map((p) => p[0]), ys = d.poly.map((p) => p[1]);
+  for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.09) for (let y = Math.min(...ys); y <= Math.max(...ys); y += 0.09) if (inside([x, y], d.poly)) { const h = groundAt([x, y]); if (h != null) vals.push(h); }
+  vals.sort((a, b) => a - b); T['HR_' + d.id] = `${Math.round(vals[Math.floor(vals.length * 0.03)])} to ${Math.round(vals[Math.floor(vals.length * 0.97)])} m, middle ${Math.round(vals[Math.floor(vals.length / 2)])} m`; }
+T.RIDGE_KM = String(facts.trips.find((t) => t.a === 'statue' && t.b === 'ridge_s').new.car.km);
+T.RIDGE_CAR = String(facts.trips.find((t) => t.a === 'statue' && t.b === 'ridge_s').new.car.min); T.RIDGE_AUTO = String(facts.trips.find((t) => t.a === 'statue' && t.b === 'ridge_s').new.auto.min);
+T.M44_MIN = String(facts.missions.find((m) => m.id === 'M44').legs[0].min);
+T.G_CREST = String(g([-3.85, 0.6])); T.G_RIDGE_N = String(g([-2.9, 2.75])); T.G_RIDGE_S = String(g([-4.3, -1.2])); T.G_MALCHA = String(g([-3.8, -0.2])); T.G_SPM = String(g([-4.25, -1.1])); T.G_STATUE = String(g([-2.4, 3.35]));
+T.G_QUTUB = String(g([-2.35, -6.05])); T.G_LALKOT = String(g([-4.0, -5.2])); T.G_MG = String(g([-4.3, -6.45])); T.G_LAXMI = String(g([3.9, 1.5])); T.G_RAISINA = String(g([-2.75, 0.3])); T.G_VIJAY = String(g([-1.9, 0.0]));
 let missing = new Set();
 for (const f of fs.readdirSync(path.join(here, 'templates'))) {
   let s = fs.readFileSync(path.join(here, 'templates', f), 'utf8');

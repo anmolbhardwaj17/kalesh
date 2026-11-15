@@ -54,10 +54,11 @@ async function district(d, idx) {
   const lines = wrap(`${d.purpose} Day: ${d.day} Night: ${d.night}`, Math.floor(c.W / 6.7));
   lines.slice(0, 3).forEach((l, i) => c.textPx(16, 56 + i * 16, l, { size: 12.5, fill: '#333', halo: false }));
   c.clipStart('m' + d.id);
-  L.drawGround(c); L.drawWater(c);
-  L.drawDistricts(c, { fill: 0.07, w: 1.2 }); L.drawDistricts(c, { only: [d.id], fill: 0.1, w: 3 });
+  L.drawGround(c); L.drawReliefAll(c, 0.55); L.drawWater(c);
+  L.drawDistricts(c, { fill: 0.0, w: 1.2 }); L.drawDistricts(c, { only: [d.id], fill: 0.0, w: 3.2 });
+  L.drawEdge(c, { labels: true, notes: true, size: 10 });
   L.tileGrid(c);
-  L.drawRail(c);
+  L.drawRail(c, { marks: true, labels: true, all: true, exits: true, notes: true, size: 10.5 });
   const k = Math.min(2.2, Math.max(1.2, s / 200));
   L.drawPilotRoads(c, { minor: true, structures: true, scale: k, minorW: Math.max(0.8, k * 0.6) }); L.drawOutRoads(c, { scale: k, structures: true });
   L.drawBlocks(c, { opacity: 0.5 });
@@ -68,6 +69,7 @@ async function district(d, idx) {
   L.drawStructures(c, { labels: true, notes: true, fob: true, minLen: 150 });
   L.drawHydro(c, { size: 10 });
   L.drawHeights(c, { size: 10.5 });
+  L.gapLabels(c, { size: 10.5, chars: 24 });
   L.drawLandmarks(c, { size: 11.5 });
   L.blockLabels(c, { only: [d.id], names: true });
   L.DISTRICTS.forEach((o, i) => { if (o.id !== d.id && c.inView(o.label, -0.15)) c.text(o.label, `to ${i + 1}. ${o.name}`, { size: 12.5, weight: 700, fill: o.color, anchor: 'middle', haloW: 4 }); });
@@ -83,10 +85,11 @@ async function district(d, idx) {
   c.add(`<path d="M${x + 5},${y - 11} C${x + 11},${y - 4} ${x + 10},${y + 2} ${x + 5},${y + 2} C${x},${y + 2} ${x - 1},${y - 4} ${x + 5},${y - 11} Z" fill="#0d47a1"/>`); c.textPx(x + 17, y, 'floods in monsoon', { size: 11.5, halo: false }); x += 124;
   c.add(`<path d="M${x},${y} l5,-9 l5,9 Z" fill="#e3c088" stroke="#333"/>`); c.textPx(x + 16, y, 'height in m', { size: 11.5, halo: false }); x += 84;
   c.add(`<circle cx="${x + 5}" cy="${y - 4}" r="3" fill="#fff" stroke="#b03a2e" stroke-width="1.6"/>`); c.textPx(x + 14, y, 'road beat', { size: 11.5, halo: false });
-  c.textPx(20, c.H - 28, 'Grid squares are 250 m streaming tiles. Dashed Metro is underground. A cross (+) is a foot bridge. Outside the built pilot every line is a design sketch.', { size: 11, fill: '#555', halo: false });
+  c.textPx(20, c.H - 28, 'Ground colour is real height (key: Stage 1 3D map). Heights: plain = bake, \u00b0 = Copernicus GLO-30. Grid squares are 250 m tiles. Dashed Metro is underground. Hatched = beyond the map edge.', { size: 11, fill: '#555', halo: false });
   L.scaleBar(c, c.W - 16 - s * 0.5 - 60, c.H - 22, 0.5); L.northArrow(c, c.W - 34, 46);
   await save(c, `district_${String(idx + 1).padStart(2, '0')}_${d.id}`, `stage2_district_${String(idx + 1).padStart(2, '0')}_${d.id}_${ver}`, { dir: (await import('./svg.mjs')).mapDir + '/districts', width: Math.min(2600, c.W * 2), noSvg: true });
 }
+await L.prepareDem();
 let i = 0;
 for (const d of L.DISTRICTS) { if (!only || only === d.id) await district(d, i); i++; }
 console.log('done');
