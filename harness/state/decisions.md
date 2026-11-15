@@ -886,3 +886,6 @@ By: builder P2-084.
 
 ## 2026-11-16: Road map step 2a decisions (owner: "do what's best")
 - Mehmaanpur flyover: our call, a plain 400 m flyover over the airport road junction with its two slips. True-scale pieces may turn as well as shift; the Mehmaanpur piece turns about 25 degrees to cure the NH-48 kink. A U-turn gap on Netaji Subhash Marg at Sitara Bazaar. Two gateway arches carry the roof route over the two widest lane mouths. Batch 2b starts, and also brings the tight curve count back down.
+
+## 2026-11-16: Road map batches run without owner review in between (owner)
+- Owner: "I'm saying yes to all your recommendations." Batches 2b, 2c and 2d run back to back: each batch's recommendations are taken as decided, the orchestrator reads every batch's images and checks before the next starts, and each batch is committed and added to the road map page. The owner reviews the whole stitched map at step 3. Exception: anything that would change the story, a mission, a signed place or the edge, or add a large cost, is held and asked.
