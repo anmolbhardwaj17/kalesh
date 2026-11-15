@@ -231,18 +231,20 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 		m.ground = false
 		return
 	m.paint(M.RENDER, M.WALL, Color(0.9, 0.9, 0.9))
-	m.reveal(r, 0.35)
+	m.reveal(r, SHOP_PIER_Z - 0.02 - M.SKIN)
 	# the shop inside (P2-056): a room by the shop's trade, about 3.6 m deep
 	U._room(m, r, r, 3.6, 0, 0.0)
 	# (P2-082) side pilasters standing proud of the jambs, a plinth at their foot where the grime collects, and a lintel
 	# over the opening: the shell meets the room at the same fidelity (bevelled edges catch a line of light)
+	# (P2-100: the piers stand SHOP_PIER_Z out, about their own width; at 0.42 m, twice their width, their side faces read
+	# as deep fins and skewed wedges in every close view, P2-095 check)
 	m.paint(M.RENDER, M.WALL, Color(0.86, 0.86, 0.86))
-	m.bevel_box(Vector3(-1.5, 0.3, 0.0), Vector3(-w - 0.004, top + 0.12, 0.42), 0.025)
-	m.bevel_box(Vector3(w + 0.004, 0.3, 0.0), Vector3(1.5, top + 0.12, 0.42), 0.025)
+	m.bevel_box(Vector3(-1.5, 0.3, 0.0), Vector3(-w - 0.004, top + 0.12, SHOP_PIER_Z), 0.025)
+	m.bevel_box(Vector3(w + 0.004, 0.3, 0.0), Vector3(1.5, top + 0.12, SHOP_PIER_Z), 0.025)
 	m.bevel_box(Vector3(-1.5, top + 0.12, 0.0), Vector3(1.5, top + 0.3, 0.3), 0.02)
 	m.paint(M.STONE, M.OWN, Color(0.5, 0.48, 0.44))
-	m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(-w - 0.004, 0.3, 0.46), 0.02)
-	m.bevel_box(Vector3(w + 0.004, 0.0, 0.0), Vector3(1.5, 0.3, 0.46), 0.02)
+	m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(-w - 0.004, 0.3, SHOP_PIER_Z + 0.04), 0.02)
+	m.bevel_box(Vector3(w + 0.004, 0.0, 0.0), Vector3(1.5, 0.3, SHOP_PIER_Z + 0.04), 0.02)
 	# the rolled shutter: its drum under the lintel (the housing band of the owner's shutter image on its face) and the
 	# part left down, ribbed and dented with its bottom rail and padlock hasps (the lower part of the image)
 	var down: float = o.get("shutter", 0.2)
@@ -261,11 +263,11 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 	m.bevel_box(Vector3(-w, 0.0, 0.0), Vector3(w, 0.18, 0.55), 0.03, 0.9)
 	# the shop's tube lights, upright on the jambs under the shutter (goods out front are pieces: kit_goods.gd)
 	var ty1 := minf(1.95, top - 0.22 - top * down - 0.08)
-	P.tube(m, -w, 0.8, ty1, 0.17, 1.0)
-	P.tube(m, w, 0.8, ty1, 0.17, -1.0)
+	P.tube(m, -w, 0.8, ty1, 0.12, 1.0)
+	P.tube(m, w, 0.8, ty1, 0.12, -1.0)
 	# the electricity meter on the left pilaster, its cable up the wall to the bundle over the fronts (P2-082)
 	if kit in ["gali", "bazaar", "hardware", "hotel", "market"]:
-		SF.meter(m, -1.5 + (1.5 - w) * 0.5, 1.55, top + 0.12, 0.42)
+		SF.meter(m, -1.5 + (1.5 - w) * 0.5, 1.55, top + 0.12, SHOP_PIER_Z)
 	if o.get("chhajja", false):
 		U._chhajja(m, top + 0.05, 0.6)
 	if o.get("awning", false):
@@ -275,6 +277,11 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 			SF.cloth_awning(m, -1.5, 1.5, top + 0.08, 0.44, 1.3, 0.45)
 	m.ground = false
 	U._band(m, M.MODULE_H - 0.1, M.MODULE_H, 0.06)
+
+
+## How far the shop piers (P2-100) and the door frames stand out of the wall, in the module frame (z).
+const SHOP_PIER_Z := 0.26
+const DOOR_FRAME_Z := 0.2
 
 
 ## The door opening of a door module with options `o`.
@@ -298,7 +305,7 @@ static func _door(m: M, o: Dictionary, kit := "") -> void:
 	# (P2-095: the reveal ends 2 cm behind the frame's front, inside its chamfer; deeper, its edge showed through the
 	# chamfer as a dashed light line down each post)
 	m.paint(M.RENDER, M.WALL, Color(0.88, 0.88, 0.88))
-	m.reveal(r, 0.18 if o.get("glass", false) else 0.21)
+	m.reveal(r, 0.18 if o.get("glass", false) else DOOR_FRAME_Z - 0.02 - M.SKIN)
 	m.paint(M.SURF, M.OWN, Surf.paint(int(dk[0]), int(dk[1]) if float(dk[2]) > 0.0 else Surf.NONE, float(dk[2]), false, not o.get("glass", false)))
 	m.face = true
 	m.front(r.position.x, r.position.y, r.end.x, r.end.y, M.SKIN + 0.004, Rect2(0.035, 0.015, 0.93, 0.975))
@@ -309,7 +316,9 @@ static func _door(m: M, o: Dictionary, kit := "") -> void:
 	# the frame round the opening: a thick timber chaukhat in the old city (a lime head over a haveli door), timber elsewhere,
 	# aluminium on glass doors, a moulded render surround on the bungalows
 	var fw := 0.1
-	var fz := 0.3
+	# (P2-100: the frame stands DOOR_FRAME_Z out of the wall, a moulding's depth; at 0.3 m its outer sides showed as
+	# dark wedges beside the door in every close view)
+	var fz := DOOR_FRAME_Z
 	if o.get("glass", false):
 		m.paint(M.IRON, M.OWN, U.ALU)
 		fw = 0.06

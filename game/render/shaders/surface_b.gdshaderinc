@@ -60,6 +60,8 @@ global uniform vec3 kit_sky_high;
 // the kit's wall image for the close range detail on its plain walls (-1 none)
 uniform sampler2DArray kit_surf : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float kit_surf_on = 0.0;
+// metres a tile of the kit's procedural brick layer spans: real 8.5 cm courses (P2-100, module_library.gd brick_tile)
+uniform float kit_brick_tile = 0.96;
 uniform int kit_wall_close = -1;
 const vec4 SIGN_RECT[8] = vec4[](vec4(0.0, 0.0, 0.25, 0.0625), vec4(0.0, 0.3125, 0.25, 0.09375), vec4(0.0, 0.5, 0.25, 0.0625),
 	vec4(0.0, 0.625, 0.25, 0.0625), vec4(0.0, 0.6875, 0.0625, 0.25), vec4(0.5, 0.6875, 0.125, 0.125), vec4(0.5, 0.8125, 0.125, 0.0625),
@@ -115,11 +117,28 @@ float fbm(vec2 p) {
 	return texture(kit_noise, p * (1.0 / 64.0)).r;
 }
 
-// a lit window at night (P2-052, WORLD_LOGIC.md 1: lit windows vary, not all at once): `h` the window's own draw, `b` a
-// draw per building, `uv` the wall plane in metres. The share of lit windows rises with the night (0.15 at dusk's
-// start to 0.6) and differs per building (some dark, some most lit); the light is mostly warm bulbs, some CFL white
-// and a few cool tube lights, behind curtains that vary across the pane.
-vec3 lit_window(float h, float b, vec2 uv) {
+// the light a lit room shows through its pane at night (P2-100, OWNER_EYE "night is not one colour"): per window a
+// source (warm bulb, warm CFL or LED, a cool tube light, now and then a television's blue) and a level, as a colour
+vec3 night_source(float h) {
+	float k = fract(h * 7.31 + 0.37);
+	vec3 c = k < 0.42 ? vec3(1.0, 0.6, 0.3) : (k < 0.7 ? vec3(1.0, 0.8, 0.56) : (k < 0.95 ? vec3(0.78, 0.9, 0.95) : vec3(0.42, 0.55, 0.9)));
+	return c * (k < 0.95 ? 0.55 + 0.45 * fract(h * 13.7) : 0.45);
+}
+
+// the light across a lit pane (`q` 0..1 over the pane, v down): brightest high up round the room's lamp (a lit ceiling
+// and back wall), falling off to the sides and the sill, with a darker band of furniture low down in some rooms
+float pane_glow(vec2 q, float h) {
+	float lx = 0.2 + 0.6 * fract(h * 23.1);
+	float g = 0.42 + 0.58 * exp(-(pow(q.x - lx, 2.0) * 5.0 + pow(q.y - 0.12, 2.0) * 3.5));
+	return g * (1.0 - 0.5 * smoothstep(0.6, 0.85, q.y) * step(0.45, fract(h * 5.3)));
+}
+
+// a lit window at night (P2-052, WORLD_LOGIC.md 1: lit windows vary, not all at once; P2-100: a frame, a mullion and a
+// transom, the light falling off across the pane, curtains, a blind or a sheer, and the source's colour, so a far
+// window is not a flat cream slab): `h` the window's own draw, `b` a draw per building, `q` 0..1 over the pane (v
+// down), `fw` how much of the pane a pixel spans (fine detail averages out once it is under a pixel). The share of lit
+// windows rises with the night (0.15 at dusk's start to 0.6) and differs per building (some dark, some most lit).
+vec3 lit_window(float h, float b, vec2 q, float fw) {
 	if (kit_night <= 0.001) {
 		return vec3(0.0);
 	}
@@ -127,12 +146,34 @@ vec3 lit_window(float h, float b, vec2 uv) {
 	if (h >= share) {
 		return vec3(0.0);
 	}
-	float k = fract(h * 7.31 + b * 3.7);
-	vec3 c = k < 0.55 ? vec3(1.0, 0.64, 0.34) : (k < 0.9 ? vec3(1.0, 0.82, 0.6) : vec3(0.82, 0.86, 0.88));
-	float curtain = 0.3 + 0.8 * vnoise(uv * vec2(2.7, 1.3) + h * 40.0);
-	// capped gain (P2-052 round 2): the brightest pane peaks near 0.45 (night's exposure is 1.45 under the filmic curve),
-	// so no window blows out to a flat cream slab; the cool tubes are dimmer still (they read white first)
-	return c * curtain * (0.55 + 0.45 * fract(h * 13.7)) * (k < 0.9 ? 0.4 : 0.3) * kit_night;
+	vec3 light = night_source(h) * pane_glow(q, h);
+	float cs = fract(h * 41.7);
+	int cp = int(fract(h * 11.9) * 5.999);
+	vec3 cc = cp == 0 ? vec3(0.62, 0.2, 0.16) : (cp == 1 ? vec3(0.85, 0.62, 0.25) : (cp == 2 ? vec3(0.32, 0.5, 0.34)
+		: (cp == 3 ? vec3(0.35, 0.42, 0.7) : (cp == 4 ? vec3(0.95, 0.88, 0.75) : vec3(0.8, 0.45, 0.55)))));
+	float detail_on = 1.0 - smoothstep(0.04, 0.12, fw);
+	float fold = mix(1.0, 0.72 + 0.28 * sin(q.x * 44.0 + h * 20.0), detail_on);
+	float cov = 0.0;
+	if (cs < 0.4) {
+		// a pair of curtains drawn to the sides
+		float cl = 0.12 + 0.3 * fract(h * 3.7);
+		float cr = 0.12 + 0.3 * fract(h * 5.3);
+		cov = max(1.0 - smoothstep(cl - fw, cl + fw, q.x), smoothstep(1.0 - cr - fw, 1.0 - cr + fw, q.x));
+	} else if (cs < 0.62) {
+		// a sheer drawn across: the light comes through it, coloured and softened
+		cov = 0.75;
+	} else if (cs < 0.72) {
+		// a blind: slats across, the light between them
+		cov = mix(0.55, 0.85 * step(0.45, fract(q.y * 11.0)), detail_on);
+		cc = vec3(0.9, 0.85, 0.72);
+	}
+	light = mix(light, light * cc * 1.25 * fold, cov);
+	// the frame round the pane, its mullion and transom (thin dark bars, averaged once under a pixel)
+	float ed = min(min(q.x, 1.0 - q.x), min(q.y, 1.0 - q.y));
+	float f = max(1.0 - smoothstep(0.045 - fw, 0.045 + fw, ed), 1.0 - smoothstep(0.022 - fw, 0.022 + fw, abs(q.x - 0.5)));
+	f = max(f, 1.0 - smoothstep(0.018 - fw, 0.018 + fw, abs(q.y - 0.3)));
+	// capped gain (P2-052 round 2): the brightest pane peaks near 0.45 (night's exposure is 1.45 under the filmic curve)
+	return light * (1.0 - 0.85 * f) * 0.45 * kit_night;
 }
 
 // interior mapping (P2-056): `f` the point on the room's open front in metres (x right, y down), `r` the view ray in the
@@ -234,6 +275,17 @@ vec3 street_mirror(vec3 rv, float nt) {
 // the paints Delhi doors and shutters wear (green, blue, maroon, brown, grey, cream), its bare wood, rust and steel
 // kept; one leaf in four keeps the photo's own paint. `t` the image texel, `bh` the bay's draw.
 vec3 surf_paint(vec3 col, vec3 t, int lay, float bh, vec3 acc) {
+	if (lay == 4 || lay == 5) {
+		// (P2-100) a shutter is repainted per bay as the far shells' shutters are: bare galvanised grey or one of the dull
+		// paints Delhi shutters carry, over the image's light, ribs, dents and rust, with a quarter of the photo's own
+		// colour (its cream paint on every close shutter made a street of identical shutters beside the shells' paints)
+		float hs = fract(bh * 17.3);
+		int sp = int(fract(bh * 37.1) * 3.999);
+		vec3 sc = hs < 0.45 ? vec3(0.5, 0.51, 0.5) : (sp == 0 ? vec3(0.34, 0.43, 0.52) : (sp == 1 ? vec3(0.37, 0.45, 0.37)
+			: (sp == 2 ? vec3(0.46, 0.37, 0.3) : vec3(0.58, 0.55, 0.45))));
+		float sm = luma(textureLod(kit_surf, vec3(0.5, 0.5, float(lay)), 10.0).rgb);
+		return mix(to_linear(sc) * clamp(luma(col) / max(sm, 0.02), 0.2, 1.8), col, 0.25 + 0.2 * step(0.85, hs));
+	}
 	float mx = max(t.r, max(t.g, t.b));
 	float sat2 = (mx - min(t.r, min(t.g, t.b))) / max(mx, 0.02);
 	int pk = int(fract(bh * 11.7) * 6.999);
@@ -355,7 +407,10 @@ void fragment() {
 				mode = 0;
 				// far windows light up at night: a draw per window (bay and floor) and per building (its wall colour)
 				float wh = hash12(floor(k_uv) + vec2(3.1, 7.7));
-				emit = lit_window(wh, hash12(tint.rg * 97.0 + tint.b * 13.0), k_uv * 1.5);
+				// (P2-100) the pane's own frame, v down, and how much of it one pixel spans
+				vec2 wq = vec2((fu - 0.32) / 0.36, 1.0 - (fv - 0.26) / 0.48);
+				float wfw = max(length(vec2(s_dkx.x, s_dky.x)) / 0.36, length(vec2(s_dkx.y, s_dky.y)) / 0.48);
+				emit = lit_window(wh, hash12(tint.rg * 97.0 + tint.b * 13.0), wq, wfw);
 				if (kit_rooms_on > 0.5 && kit_night < 0.65 && length(VERTEX) < 140.0) {
 					// (P2-056 attempt 2) by day a lived-in room behind the far pane, a home or an office, about one in
 					// eight dark, in the street's light with the street mirrored in the glass, as the modules' windows
@@ -534,7 +589,18 @@ void fragment() {
 	vec3 an = abs(wnrm);
 	bool vertical = an.y < 0.7;
 	// planar coordinates in metres: walls use (along the wall, height), floors and roofs use (x, z); v runs down
+#ifdef KIT
+	// (P2-100) a kit wall runs its planar coordinates along its own direction: projected on a world axis, a wall at an
+	// angle drew its bricks up to 1.4 times too long, and a chamfer at 45 degrees flipped between the two projections
+	// from pixel to pixel. The direction's sign follows its larger world axis, so walls along an axis keep the old UV.
+	vec2 wt = normalize(vec2(wnrm.z, -wnrm.x) + vec2(1e-6, 0.0));
+	if (abs(wt.x) >= abs(wt.y) ? wt.x < 0.0 : wt.y < 0.0) {
+		wt = -wt;
+	}
+	vec2 uv = vertical ? vec2(dot(wpos.xz, wt), wpos.y) : wpos.xz;
+#else
 	vec2 uv = vertical ? (an.x > an.z ? wpos.zy : wpos.xy) : wpos.xz;
+#endif
 	vec2 tuv = vertical ? vec2(uv.x, -uv.y) : uv;
 #ifdef KIT
 	// (its screen gradients, taken outside any branch, for images sampled with jumps in their UV)
@@ -561,7 +627,7 @@ void fragment() {
 		}
 		float m = fbm(uv * 0.55) - 0.5;
 		if (L <= 7) {
-			float sc = L == 0 ? 2.0 : (L == 1 ? 0.96 : (L == 2 ? 2.4 : (L == 3 ? 2.4 : (L == 4 ? 1.0 : (L == 5 ? 1.2 : (L == 6 ? 3.0 : 1.0))))));
+			float sc = L == 0 ? 2.0 : (L == 1 ? kit_brick_tile : (L == 2 ? 2.4 : (L == 3 ? 2.4 : (L == 4 ? 1.0 : (L == 5 ? 1.2 : (L == 6 ? 3.0 : 1.0))))));
 			vec4 t = texture(kit_tiles, vec3(tuv / sc, float(L)));
 			if (L == 1 || L == 2 || L == 5) {
 				col = t.rgb * (mode == 0 ? base / max(vec3(0.6), base) : vec3(1.0));
@@ -653,7 +719,9 @@ void fragment() {
 				sk = 3;
 				kg = 0.25;
 				// glass: lit from inside at night, per window (the bay's draw) and per building (its wall colour)
-				emit = lit_window(k_var2, hash12(tint.rg * 97.0 + tint.b * 13.0), uv);
+				// (P2-100: panes of glazing about 1.4 by 1.6 m, each with its own draw)
+				vec2 gq = tuv / vec2(1.4, 1.6);
+				emit = lit_window(fract(k_var2 + hash12(floor(gq) + 0.5) * 0.37), hash12(tint.rg * 97.0 + tint.b * 13.0), fract(gq), max((abs(tuv_dx.x) + abs(tuv_dy.x)) / 1.4, (abs(tuv_dx.y) + abs(tuv_dy.y)) / 1.6));
 			}
 		} else if (code == 8) {
 			// painted iron: grilles, railings, gates
@@ -869,6 +937,14 @@ void fragment() {
 				// its opening; at night the lit rooms glow by their own light (an unlit one keeps a faint trace)
 				vec3 day_in = day * (kit_room_day * (win ? 0.8 : 1.3) + vec3(0.012, 0.013, 0.014));
 				vec3 night_in = ngt * (lit ? (win ? 0.4 : 0.55) : 0.03);
+				if (win && lit) {
+					// (P2-100) a home's own light: its source's colour and level (bulb, CFL, tube, a television) and the
+					// light falling off across the pane from the lamp high in the room; the one graded night image alone
+					// made every lit window one flat cream at 60 m
+					float wsh = hash12(vec2(k_var2, hb) * 53.1 + 0.9);
+					vec2 pq = clamp(vec2(wide ? fract(k_uv.x * 2.0) : (k_uv.x - 0.3) / 0.4, (k_uv.y - 0.22) / 0.58), vec2(0.0), vec2(1.0));
+					night_in *= night_source(wsh) * pane_glow(pq, wsh) * 1.7;
+				}
 				inside = mix(day_in, night_in, nt) * (wide ? vec3(0.78, 0.86, 0.9) : vec3(1.0));
 				col = mix(day, ngt, nt) * 0.05;
 				if (win) {

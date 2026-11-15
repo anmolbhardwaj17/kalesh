@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T07:39:42.857Z",
+  "updated": "2026-11-15T08:00:24.492Z",
   "phases": [
     {
       "id": "P0",
@@ -6309,10 +6309,14 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
-      "created": "2026-11-15T05:47:18.131Z"
+      "created": "2026-11-15T05:47:18.131Z",
+      "started": "2026-11-15T08:00:24.438Z",
+      "done": "2026-11-15T08:00:24.475Z",
+      "summary": "Partial merge. Shop piers 0.26 m and door frames 0.2 m (no more wedge facets), night windows with frame, mullions, glow falloff, curtains and per-window light colour, brick at 8.5 cm courses, wall UV along the wall, module shutters repainted per bay, Janpath cloth folds. Verifier: about 7.7 (from 7.5), better on depth, scale and night, no line under 6; typecheck, quick and door scenarios ok. city_buildings_busiest 2.6 ms vs 2 ms (from 2.84), cause measured as kit shading; budget not re-signed. Gaps in P2-103.",
+      "commit": "4a4f2fb"
     },
     {
       "id": "P2-101",
@@ -6347,6 +6351,23 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T07:39:42.749Z"
+    },
+    {
+      "id": "P2-103",
+      "phase": "P2",
+      "title": "Kit buildings shading cost and last door gaps",
+      "desc": "From the P2-100 check (partial, about 7.7, up from 7.5). city_buildings_busiest 2.61 to 2.66 ms vs the 2 ms budget: the cost is shading in the kit shader (flat material leaves 0.6 to 1.1 ms; probes in harness/reports/p2100/probe_cost.js and probe2.js). Make a lean shader variant for shells and far modules, fade grime by distance, then measure; re-sign the budget only if the lean path cannot reach it, with numbers in perf_budgets.json. Gali haveli left wall still leans in the close shot (check the wall plane and normals, not perspective). White soft blob beside door posts (notice scrap). Bright flat white strips at shop interior edges at night: proper tube glow. A fully black window square and pale blue-white panes at 60 m night. CP colonnade cream column bases blown out by day; Janpath piers boxy at night. Check the per-wall UV change on angled walls in Lutyens and the CP outer circle.",
+      "accept": [
+        "typecheck, test:godot and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T08:00:24.401Z"
     }
   ]
 }

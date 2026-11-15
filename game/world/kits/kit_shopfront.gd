@@ -61,15 +61,23 @@ static func _awning(m: M, _o: Dictionary, _kit := "") -> void:
 				k += 1
 				var jx := 0.014 * float((i * 7 + sx * 3 + sz) % 3 - 1)
 				var jz := 0.01 * float((i * 5 + sz) % 3 - 1)
-				var lo := Vector3(x0 + jx, y0, z0 + jz)
-				var hi := Vector3(x0 + 0.34 + jx, y0 + 0.033, z0 + 0.3 + jz)
-				# a fold: its four sides only (the next fold covers its top), the last fold its top too
-				m.quad(Vector3(lo.x, lo.y, hi.z), Vector3(hi.x, lo.y, hi.z), Vector3(hi.x, hi.y, hi.z), Vector3(lo.x, hi.y, hi.z))
+				# (P2-100: each fold a little its own size, its folded edges rolled: the front and sides bulge out at mid
+				# height, so a stack reads as folded cloth, not a pile of thin boards)
+				var dw := 0.025 * float((i * 3 + sx + sz * 2) % 3 - 1)
+				var lo := Vector3(x0 + jx - dw, y0, z0 + jz)
+				var hi := Vector3(x0 + 0.34 + jx + dw, y0 + 0.033, z0 + 0.3 + jz - absf(dw))
+				var ym := (lo.y + hi.y) * 0.5
+				var b := 0.008
+				# front (+z), back (-z), left (-x), right (+x): the rolled ones in two strips with the middle pushed out
+				m.quad(Vector3(lo.x, lo.y, hi.z), Vector3(hi.x, lo.y, hi.z), Vector3(hi.x + b, ym, hi.z + b), Vector3(lo.x - b, ym, hi.z + b))
+				m.quad(Vector3(lo.x - b, ym, hi.z + b), Vector3(hi.x + b, ym, hi.z + b), Vector3(hi.x, hi.y, hi.z - 0.004), Vector3(lo.x, hi.y, hi.z - 0.004))
 				m.quad(Vector3(hi.x, lo.y, lo.z), Vector3(lo.x, lo.y, lo.z), Vector3(lo.x, hi.y, lo.z), Vector3(hi.x, hi.y, lo.z))
-				m.quad(Vector3(lo.x, lo.y, lo.z), Vector3(lo.x, lo.y, hi.z), Vector3(lo.x, hi.y, hi.z), Vector3(lo.x, hi.y, lo.z))
-				m.quad(Vector3(hi.x, lo.y, hi.z), Vector3(hi.x, lo.y, lo.z), Vector3(hi.x, hi.y, lo.z), Vector3(hi.x, hi.y, hi.z))
+				m.quad(Vector3(lo.x, lo.y, lo.z), Vector3(lo.x, lo.y, hi.z), Vector3(lo.x - b, ym, hi.z + b), Vector3(lo.x - b, ym, lo.z))
+				m.quad(Vector3(lo.x - b, ym, lo.z), Vector3(lo.x - b, ym, hi.z + b), Vector3(lo.x, hi.y, hi.z - 0.004), Vector3(lo.x, hi.y, lo.z))
+				m.quad(Vector3(hi.x, lo.y, hi.z), Vector3(hi.x, lo.y, lo.z), Vector3(hi.x + b, ym, lo.z), Vector3(hi.x + b, ym, hi.z + b))
+				m.quad(Vector3(hi.x + b, ym, hi.z + b), Vector3(hi.x + b, ym, lo.z), Vector3(hi.x, hi.y, lo.z), Vector3(hi.x, hi.y, hi.z - 0.004))
 				if i == n - 1:
-					m.quad(Vector3(lo.x, hi.y, hi.z), Vector3(hi.x, hi.y, hi.z), Vector3(hi.x, hi.y, lo.z), Vector3(lo.x, hi.y, lo.z))
+					m.quad(Vector3(lo.x, hi.y, hi.z - 0.004), Vector3(hi.x, hi.y, hi.z - 0.004), Vector3(hi.x, hi.y, lo.z), Vector3(lo.x, hi.y, lo.z))
 				y0 += 0.034
 	m.fine = false
 

@@ -129,6 +129,49 @@ func test_door_faces_never_share_a_plane() -> void:
 		t.ok(fights == 0, "%s door: no two faces overlap in one plane (%d pairs)" % [kit, fights])
 
 
+func test_shop_piers_and_door_frames_are_shallow() -> void:
+	# (P2-100) the shop piers stood 0.42 m out on a 0.2 m face and the door frames 0.3 m: their side faces read as deep
+	# fins and skewed wedges in close views. No wall, stone or timber face between knee and head height of a shop or door
+	# bay stands further out than the pier or frame depth (the shutter drum, awnings and steps are other parts)
+	for kit: String in KITS:
+		for part: String in ["gf_shop", "gf_door"]:
+			var r: Array = Modules.RECIPES.get(kit, {}).get(part, Modules.DEFAULT[part])
+			if r[1].get("glass", false) or r[1].has("fence") or r[1].get("portico", false):
+				# (glass fronts have their own frames; the bungalow portico and its boundary fence stand out on purpose)
+				continue
+			var lim: float = Modules.SHOP_PIER_Z if part == "gf_shop" else Modules.DOOR_FRAME_Z + 0.03
+			var mesh := Modules.build(str(r[0]), r[1], kit)
+			var a := mesh.surface_get_arrays(0)
+			var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+			var uv2: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
+			var worst := 0.0
+			for q in range(0, v.size(), 4):
+				var code := roundi(uv2[q].x)
+				if n[q].z < 0.99 or not code in [M.RENDER, M.BRICK, M.STONE, M.CONCRETE, M.WOOD]:
+					continue
+				var cy := (v[q].y + v[q + 2].y) * 0.5
+				if cy < 0.35 or cy > 2.2 or absf(v[q].x) > M.MODULE_W * 0.5 + 0.01:
+					continue
+				worst = maxf(worst, v[q].z)
+			t.ok(worst <= lim + 0.001, "%s %s: piers and frames stand %.3f m out at most (limit %.2f)" % [kit, part, worst, lim])
+
+
+func test_procedural_brick_courses_are_real_size() -> void:
+	# (P2-100) the kit brick layer drew 2 to 4 cm courses at 0.96 m a tile; Delhi's are 8.5 cm (a 7.5 cm brick and joint)
+	const Library := preload("res://world/kits/module_library.gd")
+	var data := Library.load_data()
+	for kit: String in data.kits:
+		var b: Dictionary = data.kits[kit].get("tex", {}).get("brick", {})
+		if b.is_empty():
+			continue
+		var rows := roundf(512.0 / float(b.h))
+		var course := Library.brick_tile(data.kits[kit]) / rows
+		var brick := Library.brick_tile(data.kits[kit]) / roundf(512.0 / float(b.w))
+		t.ok(absf(course - 0.085) < 0.002, "%s: brick course %.3f m" % [kit, course])
+		t.ok(brick > 0.18 and brick < 0.36, "%s: brick length with its joint %.3f m" % [kit, brick])
+
+
 func test_door_lamps_are_housed_and_light_their_door() -> void:
 	# (P2-095) the bulkhead lamp is a housing with a frosted globe (F_GLASS), never a flat lit face; the library gives a
 	# lamp's door a second, additive surface: the cone down the wall, the pool on the step and a halo (black quad)
@@ -178,5 +221,10 @@ func test_collapsible_gates_stand_in_front_of_their_openings() -> void:
 				lo = lo.min(p)
 				hi = hi.max(p)
 			t.ok(lo.x >= -1.5 and hi.x <= 1.5 and lo.y >= 0.0 and hi.y <= M.MODULE_H, "%s %s inside the bay (%s to %s)" % [kit, piece, lo, hi])
-			t.ok(lo.z > 0.3, "%s %s stands in front of the door posts and the shutter (z from %.2f)" % [kit, piece, lo.z])
+			# (P2-100) a house door's gate stands in front of its frame; a shop's folds inside the jambs, behind the piers'
+			# front (kit_modules.gd DOOR_FRAME_Z, SHOP_PIER_Z)
+			if piece == "grille_door":
+				t.ok(lo.z > Modules.DOOR_FRAME_Z, "%s %s stands in front of the door frame (z from %.2f)" % [kit, piece, lo.z])
+			else:
+				t.ok(lo.z > 0.15 and hi.z < Modules.SHOP_PIER_Z, "%s %s folds inside the jambs (z %.2f to %.2f)" % [kit, piece, lo.z, hi.z])
 			t.ok(v.size() / 4 >= 40, "%s %s has its pickets and links (%d quads)" % [kit, piece, v.size() / 4])
