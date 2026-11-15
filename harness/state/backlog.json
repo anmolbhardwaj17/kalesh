@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T00:29:10.877Z",
+  "updated": "2026-11-15T00:29:46.967Z",
   "phases": [
     {
       "id": "P0",
@@ -4174,8 +4174,8 @@
       "agent": "builder",
       "priority": 2,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md rows 1, 2): no open sand plains at the play camera anywhere in the pilot (kit_lutyens and the CP radial today); every plot edge has a wall, fence, gate, parking or planting from the area photos. Parked rows here share the vehicle meshes of P2-054.",
@@ -4183,7 +4183,7 @@
         "attempt 1 failed: Verifier FAIL (marginal): ground, parking and the CP Middle Circle back faces are a big improvement and plan checks are zero, but: ghost shadow blobs still on open paving at CP (casters with no mesh: lot or stall decals or culled cars); paharganj_st2 after-shot camera under or inside raised ground (shot artefact or wrongly raised ground); cp_radial perf path 2 to 3 times more hitches with plots (141 ms spike); dark blotchy patches on CP asphalt; CP band sparse (aisles not reaching a lane). Branch task/P2-038-plot-edges-parking at cb0bfb2."
       ],
       "created": "2026-11-13T11:54:41.171Z",
-      "started": "2026-11-14T20:34:24.148Z"
+      "started": "2026-11-15T00:29:46.967Z"
     },
     {
       "id": "P2-039",
