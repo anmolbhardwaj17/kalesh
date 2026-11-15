@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { P2 } from '../geom.ts';
-import { angleIn, compassOf, cpSectors, kitRecipe, outsideWall, wallRuns } from './kit.ts';
-import { buildMassing } from './massing.ts';
+import { angleIn, compassOf, cpSectors, groundRings, kitRecipe, outsideWall, wallRuns } from './kit.ts';
+import { buildMassing, farSilhouette } from './massing.ts';
 import type { PlaceFootprint, Placement } from './place.ts';
 
 const arcRing = (r0: number, r1: number, a0: number, a1: number): P2[] => {
@@ -20,6 +20,10 @@ describe('landmark parts kit inputs (P2-007)', () => {
     expect(kitRecipe('cp_circle')).toBe('cp_circle');
     expect(kitRecipe('jama_masjid')).toBe('jama_masjid');
     expect(kitRecipe('jama_masjid_q19580828')).toBeNull();
+    expect(kitRecipe('national_war_memorial_q17747063')).toBe('war_memorial');
+    // the ground round a ring landmark by radius: a slope down to the east reads as its median and its lowest side
+    const g = groundRings(0, 0, [10, 20], (x) => 100 - x * 0.05, 100);
+    expect(g).toEqual([{ r: 10, y: 0, lo: -0.5 }, { r: 20, y: 0, lo: -1 }]);
   });
 
   it('compass bearings: 0 north (-z), 90 east; angleIn wraps past 360', () => {
@@ -93,5 +97,24 @@ describe('landmark parts kit inputs (P2-007)', () => {
     expect(buildMassing([base], fps, g, g).triangles).toBeGreaterThan(0);
     expect(buildMassing([base], fps, g, g, { ids: new Set(['india_gate']), parts: new Set(['b1']) }).triangles).toBe(0);
     expect(buildMassing([base], fps, g, g, { ids: new Set(['india_gate']), parts: new Set() }).records[0]!.parts).toBe(1);
+  });
+});
+
+describe('far silhouettes (P2-021)', () => {
+  it('a palace with a measured extent facing east runs its front north to south', () => {
+    const f = { id: 'p', wx: 0, wz: 0, heightM: 55, type: 'presidential palace', extent: { front_m: 190, depth_m: 160, facing_deg: 90 } } as unknown as Parameters<typeof farSilhouette>[0];
+    const s = farSilhouette(f, 0);
+    const xs = s.pos.filter((_, i) => i % 3 === 0);
+    const zs = s.pos.filter((_, i) => i % 3 === 2);
+    expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(160, 0);
+    expect(Math.max(...zs) - Math.min(...zs)).toBeCloseTo(190, 0);
+    expect(Math.max(...s.pos.filter((_, i) => i % 3 === 1))).toBeCloseTo(55, 0);
+    // the colonnade stands on the east (facing) side; a base and a colour from the extent
+    expect(s.triangles).toBeGreaterThan(200);
+    expect(s.triangles).toBeLessThan(2000);
+    const g = farSilhouette({ ...f, extent: { front_m: 190, depth_m: 160, facing_deg: 90, base_m: 234, colour: '#ddd0b8' } } as typeof f, 217);
+    expect(g.origin[1]).toBe(234);
+    expect(g.colour).toBe('#ddd0b8');
+    expect(farSilhouette(f, 217).origin[1]).toBe(217);
   });
 });

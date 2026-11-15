@@ -106,7 +106,7 @@ import { platformSources } from './infra/platforms.ts';
 import type { OverheadResult } from './elevation/overhead.ts';
 import type { Shell } from './tile/shells.ts';
 import { runTileStep } from './sources/tilestage.ts';
-import { runCityStep, runParcelStep } from './sources/areastage.ts';
+import { runCityStep, runClearGroundStep, runParcelStep } from './sources/areastage.ts';
 import type { AreaStep } from './sources/areastage.ts';
 import { readWarm, warmKey, writeWarm } from './sources/warmstart.ts';
 import type { SourceResult } from './sources/stage.ts';
@@ -576,6 +576,8 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       // landmark placement (P2-006): the zones take their buildings out of the plain footprints and the pads, forecourts
       // and wall strips go into the ground; after the ground is built the pads are checked on it and the massing stands on it
       const model = groundModel;
+      // the blueprints' open ground first (P2-021): no map footprint stays on a lawn, so none becomes a part of a park site
+      const cleared = runClearGroundStep(stepCtx, repaired) ?? [];
       const placed = graphInput ? await runPlaceStep(stepCtx, districts, meshed, repaired, (x, z) => model.at(x, z), graphInput.elements, path.dirname(healthFile)) : null;
       if (placed) {
         report.landmarks = placed.rec;
@@ -584,7 +586,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       // the area generator, part one (P2-009): blueprints, odd outlines and the lots of block faces become the parcels
       // the ground is cut round; landmark zones are left out
       landmarkZones = placed ? placed.result.placements.flatMap((p) => [p.zone?.ring, p.pad?.ring].filter((r): r is P2[] => r !== undefined && r.length >= 3)) : [];
-      areaStep = runParcelStep(stepCtx, meshed, repaired, landmarkZones, path.dirname(healthFile));
+      areaStep = runParcelStep(stepCtx, meshed, repaired, landmarkZones, path.dirname(healthFile), cleared);
       if (areaStep) {
         report.areas = areaStep.rec;
         fs.writeFileSync(path.join(path.dirname(healthFile), 'context.json'), JSON.stringify(inspectorContext(repaired, blockFrame(districts, plan.def.block).offset, repaired.outline)));

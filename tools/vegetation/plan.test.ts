@@ -65,6 +65,14 @@ describe('model', () => {
 });
 
 describe('plan', () => {
+  it('with very high lawns (the ceremonial avenue) the avenue rows stand back 16 to 17.5 m from the carriageway (P2-021)', () => {
+    const plan = makePlan(block('very_high'));
+    const rows = plan.trees.filter((t) => t.by === 'avenue');
+    expect(rows.length).toBeGreaterThan(4);
+    // the road is z 50..62: no avenue tree nearer it than 15 m
+    for (const t of rows) expect(Math.min(Math.abs(t.z - 50), Math.abs(t.z - 62))).toBeGreaterThan(15);
+  });
+
   it('never puts a tree on the road, the footpath, a building, a parked car or under the deck', () => {
     const inp = block('very_high');
     const plan = makePlan(inp);
@@ -86,7 +94,7 @@ describe('plan', () => {
   });
 
   it('lines both sides of the road at the area spacing (an avenue), keeps OSM trees with their species', () => {
-    const inp = block('very_high');
+    const inp = block('very_high', 'high');
     const plan = makePlan(inp);
     const north = plan.trees.filter((t) => t.by === 'avenue' && t.z < 47 && t.x < 165).sort((a, b) => a.x - b.x);
     const south = plan.trees.filter((t) => t.by === 'avenue' && t.z > 65 && t.z < 70 && t.x < 115).sort((a, b) => a.x - b.x);

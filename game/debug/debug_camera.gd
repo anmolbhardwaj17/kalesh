@@ -13,7 +13,7 @@ func is_override(cam: Camera3D) -> bool:
 	return _camera != null and cam == _camera
 
 
-## {pos, target} puts a debug camera there until null hands back to the game camera. {ok, result} or {ok: false, error}.
+## {pos, target, fov?} puts a debug camera there until null hands back to the game camera. {ok, result} or {ok: false, error}.
 func set_camera(pose: Variant) -> Dictionary:
 	if pose == null:
 		clear()
@@ -38,6 +38,9 @@ func set_camera(pose: Variant) -> Dictionary:
 			_camera.near = game_cam.near
 			_camera.far = game_cam.far
 		scene.add_child(_camera)
+	# an optional vertical field of view (degrees) to match a reference photo's focal length (P2-021)
+	if pose.get("fov") != null:
+		_camera.fov = clampf(float(pose.fov), 10.0, 120.0)
 	_camera.global_position = from
 	var dir := (to - from).normalized()
 	var up := Vector3.UP if absf(dir.dot(Vector3.UP)) < 0.999 else Vector3.FORWARD

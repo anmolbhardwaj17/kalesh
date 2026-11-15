@@ -243,7 +243,7 @@ export async function buildPlots(opts = {}) {
   }));
   // the first area that holds the point (outside its holes: the CP outer ring has the inner circle as a hole)
   const areaAt = (x, z) => { for (const a of areas) if (inRing(x, z, a.ring) && !a.holes.some((h) => inRing(x, z, h))) return a.id; return null; };
-  const osm = { lots: [], walls: [], sites: [], fuel: [], taxi: [] };
+  const osm = { lots: [], walls: [], sites: [], fuel: [], taxi: [], water: [] };
   if (fs.existsSync(o.osm)) {
     const data = JSON.parse(fs.readFileSync(o.osm, 'utf8'));
     const nodes = new Map();
@@ -259,6 +259,7 @@ export async function buildPlots(opts = {}) {
           const gates = e.nodes.filter((n) => gateNodes.has(n)).map((n) => nodes.get(n)).filter(Boolean).map((n) => toWorld(n.lat, n.lon));
           osm.walls.push({ id: `w${e.id}`, kind: t.barrier, pts: ring(e), gates });
         } else if (t.landuse === 'construction' && e.nodes[0] === e.nodes[e.nodes.length - 1]) osm.sites.push({ id: `w${e.id}`, ring: ring(e) });
+        else if ((t.natural === 'water' || t.water) && e.nodes[0] === e.nodes[e.nodes.length - 1]) osm.water.push({ id: `w${e.id}`, ring: ring(e) });
         else if (t.amenity === 'fuel') {
           const r = ring(e);
           if (r.length) { let x = 0; let z = 0; for (const p of r) { x += p[0]; z += p[1]; } osm.fuel.push({ id: `w${e.id}`, x: x / r.length, z: z / r.length, name: t.name ?? '' }); }
@@ -278,6 +279,7 @@ export async function buildPlots(opts = {}) {
   osm.sites = osm.sites.filter((l) => l.ring.some((p) => inBox(p[0], p[1])));
   osm.fuel = osm.fuel.filter((f) => inBox(f.x, f.z));
   osm.taxi = osm.taxi.filter((f) => inBox(f.x, f.z));
+  osm.water = osm.water.filter((l) => l.ring.some((p) => inBox(p[0], p[1])));
   const pin = (p) => {
     // a ring may name the landmark whose middle it is (the CP rings: the cp_circle recipe measures from there)
     const lm = p.landmark ? landmarks.find((l) => l.id === p.landmark) : null;
@@ -289,7 +291,7 @@ export async function buildPlots(opts = {}) {
   const inp = {
     grid, cls, height, roadDist, buildDist, runs, greenRuns, lanes, areaAt, rules,
     lots: rules.lots.map(pin), stands: rules.stands.map(pin), roadworks: rules.roadworks.map(pin), osm, seed: 38,
-    backFaces: (rules.back_faces ?? []).map(pin),
+    backFaces: (rules.back_faces ?? []).map(pin), vendors: (rules.vendors ?? []).map(pin),
   };
   const plan = makePlan(inp);
   log(`plan in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${plan.props.length} props, ${plan.walls.length} walls, ${plan.lines.length} lines`);

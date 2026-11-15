@@ -31,7 +31,11 @@ describe.skipIf(missing.length > 0)(`pilot centre area generator${reason ? ` (sk
   it('every footprint gets a shell or a log line; OSM tagged buildings are within a floor of their tag', async () => {
     const { sb, rec, dir } = await baked();
     const inv = Object.fromEntries(sb.health.invariants.filter((i) => i.id.startsWith('AREA-')).map((i) => [i.id, i.ok]));
-    expect(inv).toEqual({ 'AREA-01.every_parcel': true, 'AREA-02.osm_tags': true, 'AREA-03.floors': true, 'AREA-04.blend': true, 'AREA-05.variety': true, 'AREA-06.off_the_road': true, 'AREA-07.placement_bytes': true });
+    expect(inv).toEqual({ 'AREA-01.every_parcel': true, 'AREA-02.osm_tags': true, 'AREA-03.floors': true, 'AREA-04.blend': true, 'AREA-05.variety': true, 'AREA-06.off_the_road': true, 'AREA-07.placement_bytes': true, 'AREA-08.open_ground': true });
+    // the India Gate lawns and the Kartavya Path axis (P2-021): stray machine outlines left them, nothing stands there
+    expect(rec.openGround.rings).toBeGreaterThanOrEqual(2);
+    expect(rec.openGround.cleared).toBeGreaterThan(30);
+    expect(rec.openGround.violations).toEqual([]);
     const c = rec.parcels;
     const s = rec.city;
     expect(c.in).toBeGreaterThan(30000);

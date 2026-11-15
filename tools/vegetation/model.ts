@@ -100,6 +100,8 @@ export const DELHI_MIX = ['neem', 'jamun', 'peepal', 'arjun', 'gulmohar', 'amalt
 
 /** Avenue spacing along a road edge (m) per street tree level; 0 = none. */
 export const AVENUE_M = [0, 48, 26, 15, 10, 8];
+/** Very high lawns (P2-021, the ceremonial avenue): their avenue rows stand this far from a carriageway (m), behind a strip of lawn. */
+export const OPEN_AVENUE_M: [number, number] = [16, 17.5];
 /** Trees per square metre of free open ground per street tree level (gardens, compounds, verges). */
 export const FILL_PER_M2 = [0, 1 / 9000, 1 / 2600, 1 / 900, 1 / 320, 1 / 220];
 /** Trees per square metre inside lawns per lawn level (the middle of a big lawn stays open, plan.ts). */

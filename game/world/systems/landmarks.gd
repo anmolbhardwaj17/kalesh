@@ -17,7 +17,7 @@ const Kit := preload("res://scenes/standin/kit.gd")
 const HAZE_SHADER := preload("res://world/landmarks/landmark_haze.gdshader")
 ## The haze ceiling of the skyline material (landmark_haze.gdshader): past the distance where the scene fog reaches
 ## it, a landmark stays a pale silhouette. Level 0 keeps the look's own materials and fog.
-const HAZE_CAP := 0.75
+const HAZE_CAP := 0.7
 const HAZE_EVERY_S := 0.5
 
 ## Level distances (m) of the tiers without far slots in the file: [from, to] for levels 0, 1, 2 and the far one.
@@ -32,6 +32,8 @@ const FADE := 0.1
 const WEAR := {"red_fort": 0.35, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05}
 ## Parts whose level 0 gets the night uplight of the look (its decorate() lights meshes named Landmark_*).
 const LIT := ["gate", "gate0", "gate1", "masjid", "canopy"]
+## Far landmarks of the backdrop that are floodlit at night (their silhouettes keep a warm wash, P2-106).
+const FLOODLIT_FAR := ["rashtrapati_bhavan", "humayuns_tomb", "qutub_minar"]
 const CAP_EVERY_S := 0.25
 
 var index: RefCounted = null
@@ -168,6 +170,9 @@ func _attach(id: String) -> void:
 			var box := mesh.get_aabb()
 			_set_range(mi, ranges, lod, Vector2(box.size.x, box.size.z).length() * 0.5 if box.size.length() > 120.0 else 0.0)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod <= 1 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			# the far levels of a floodlit part stay lit at night (landmark_haze.gdshader floodlit, P2-106)
+			if lod > 0 and part in LIT:
+				mi.set_instance_shader_parameter("floodlit", 1.0)
 			mi.set_meta("wear", WEAR.get(str(r.recipe), 0.1))
 			mi.set_meta("landmark", id)
 			mi.set_meta("begin", mi.visibility_range_begin)
@@ -248,7 +253,7 @@ func _far_silhouettes() -> void:
 		var verts := PackedVector3Array()
 		var norms := PackedVector3Array()
 		var cols := PackedColorArray()
-		var col := Color("#c9b49a")
+		var col := Color(str(s.get("colour", "#c9b49a")))
 		for k in range(0, pos.size() - 8, 9):
 			var a := Vector3(pos[k], pos[k + 1], pos[k + 2])
 			var b := Vector3(pos[k + 3], pos[k + 4], pos[k + 5])
@@ -273,6 +278,8 @@ func _far_silhouettes() -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.position = Vector3(float(s.origin[0]), float(s.origin[1]), float(s.origin[2]))
 		mi.set_meta("landmark", str(f.id))
+		if str(f.id) in FLOODLIT_FAR:
+			mi.set_instance_shader_parameter("floodlit", 1.0)
 		add_child(mi)
 		far_nodes.append(mi)
 

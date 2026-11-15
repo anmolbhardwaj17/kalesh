@@ -235,7 +235,8 @@ static func box(material: Material) -> ArrayMesh:
 		for k in 4:
 			var p: Vector3 = f[k]
 			# rounded edges in the light: normals lean out of the block's middle
-			var sn := (nr * 0.7 + (p - Vector3(0, h * 0.5, 0)).normalized() * 0.3).normalized()
+			# (a light lean only: a strong one lit every block as its own cube along a row, P2-021)
+			var sn := (nr * 0.88 + (p - Vector3(0, h * 0.5, 0)).normalized() * 0.12).normalized()
 			var t := Vector2(p.x + p.z, p.y) if absf(nr.y) < 0.5 else Vector2(p.x, p.z)
 			ids.append(b.vert(p, sn, t, 3.0, 1.0, Color(1, lerpf(0.65, 1.0, p.y / h), 0.5, p.y / h * 0.3)))
 		# wound clockwise seen from outside (Build.quad expects a b c d counter-clockwise from the front, flips it)

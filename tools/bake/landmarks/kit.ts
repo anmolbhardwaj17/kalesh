@@ -16,7 +16,7 @@ import { mainAxis } from './orient.ts';
 import type { PlaceFootprint, Placement } from './place.ts';
 import { partHeight, simplifyRing } from './massing.ts';
 
-export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid';
+export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid' | 'war_memorial';
 
 /** The landmarks the kit builds, by registry id (the pilot heroes, Jama Masjid as a signature, the India Gate canopy). */
 export const KIT_RECIPES: Readonly<Record<string, KitRecipe>> = {
@@ -25,7 +25,11 @@ export const KIT_RECIPES: Readonly<Record<string, KitRecipe>> = {
   red_fort: 'red_fort',
   cp_circle: 'cp_circle',
   jama_masjid: 'jama_masjid',
+  // P2-021: the concentric rings of the National War Memorial in the C-Hexagon (layout study mismatch 5)
+  national_war_memorial_q17747063: 'war_memorial',
 };
+/** A marker this close to the War Memorial's centre (the eternal flame of Amar Jawan Jyoti) is built by its kit (m). */
+const WAR_MEMORIAL_SHARED_M = 25;
 
 export const kitRecipe = (id: string): KitRecipe | null => KIT_RECIPES[id] ?? null;
 
@@ -73,6 +77,26 @@ export interface KitInput {
   /** A fort's buildings near its gates (the barbican, the guard rooms): built as rampart blocks in its stone. */
   blocks: KitPart[];
   sectors: KitSector[];
+  /** A ring landmark (the War Memorial): the ground round its centre by radius, m from its foot (the median of 24
+   * bearings, the lowest), so its rings sit on the ground the bake made. */
+  rings?: { r: number; y: number; lo: number }[];
+}
+
+/** Radii the War Memorial's ground is read at (m): its rings, kerbs and walls (recipes/war_memorial.gd). */
+export const WAR_MEMORIAL_RADII = [6, 10, 15, 21, 24.5, 30, 33, 38, 43, 48, 53.5, 58, 62.5, 68.5];
+
+/** The ground round a point by radius: median and lowest of `n` bearings, m over y0. */
+export function groundRings(cx: number, cz: number, radii: readonly number[], at: (x: number, z: number) => number, y0: number, n = 24): { r: number; y: number; lo: number }[] {
+  return radii.map((r) => {
+    const ys: number[] = [];
+    for (let k = 0; k < n; k++) {
+      const a = (2 * Math.PI * k) / n;
+      const y = at(cx + Math.cos(a) * r, cz + Math.sin(a) * r);
+      if (Number.isFinite(y)) ys.push(y - y0);
+    }
+    ys.sort((a, b) => a - b);
+    return { r, y: ys.length ? r2(ys[Math.floor(ys.length / 2)] as number) : 0, lo: ys.length ? r2(ys[0] as number) : 0 };
+  });
 }
 
 export interface KitBuild {
@@ -169,6 +193,10 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
         builtBy.set(q.id, p.id);
       }
     }
+    // the flame at the foot of the obelisk is a landmark of its own in the registry (Amar Jawan Jyoti): the memorial's kit builds it
+    if (recipe === 'war_memorial') {
+      for (const q of placements) if (q !== p && !kitRecipe(q.id) && Math.hypot(q.x - p.x, q.z - p.z) < WAR_MEMORIAL_SHARED_M) builtBy.set(q.id, p.id);
+    }
     // a fort's buildings round its gates (the barbican in front of the Lahori Gate) are rampart, not plain prisms
     const blocks: KitPart[] = [];
     if (recipe === 'red_fort') {
@@ -198,6 +226,7 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
       gates,
       blocks,
       sectors,
+      ...(recipe === 'war_memorial' ? { rings: groundRings(p.x, p.z, WAR_MEMORIAL_RADII, at, y0) } : {}),
     });
   }
   return { inputs, takenParts, builtBy };
