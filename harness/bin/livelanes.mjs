@@ -49,7 +49,8 @@ export function scanReports(checkout, n = PER_LANE) {
     for (const s of subs) if (s.isDirectory() && !SKIP_DIRS.has(s.name)) listImages(path.join(base, e.name, s.name), `${e.name}/${s.name}`, out);
   }
   for (const x of EXTRA_DIRS) listImages(path.join(base, x), x, out);
-  return out.sort((a, b) => b.t - a.t).slice(0, n);
+  const seen = new Set();
+  return out.filter((o) => !seen.has(o.name) && seen.add(o.name)).sort((a, b) => b.t - a.t).slice(0, n);
 }
 
 /**
