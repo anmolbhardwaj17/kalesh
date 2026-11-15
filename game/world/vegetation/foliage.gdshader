@@ -1,0 +1,185 @@
+// Trees, shrubs and hedges of the streamed city (P2-037, game/world/systems/vegetation.gd, meshes from
+// game/world/vegetation/plant_meshes.gd). One material for every part, so a cell of trees is one draw:
+// UV2.x the part (0 bark, 1 leaf card, 2 fallen leaves, 3 trimmed hedge surface), UV2.y the crown weight.
+// Per instance (MultiMesh): COLOR rgb the leaf colour (sRGB), COLOR a the bark lightness (dark neem to pale arjun)
+// (the mesh's own colour is white; its per vertex data is in CUSTOM0);
+// INSTANCE_CUSTOM x crown spread, y crown stretch, z a draw (wind phase, tone), w the bloom (0 none, else the
+// flower colour index + share, see flower()).
+// Wind: the whole tree leans and swings with a slow gust, clumps bob, leaf cards flutter; the foot never moves.
+// Leaves pass a little light (backlight) and darken inside the crown (CUSTOM0.g, baked); far trees fade their card
+// detail into the crown mass. Material rule: bark has fissures and lichen, leaves a real leaf image with tone per
+// leaf, hedges a clipped leafy surface; nothing is a flat colour.
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D leaf_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable;
+uniform vec2 wind_dir = vec2(0.82, 0.57);
+uniform float wind = 1.0;
+uniform float alpha_cut = 0.4;
+// crown origin of the tree mesh (plant_meshes.gd TRUNK_TOP): the crown deform is measured from here
+uniform float crown_foot = 4.2;
+
+varying float v_part;
+varying vec3 v_col;
+varying float v_bark;
+varying vec4 v_vc;
+varying vec4 v_cu;
+varying vec3 v_obj;
+
+vec3 lin(vec3 c) {
+	return pow(max(c, vec3(0.0)), vec3(2.2));
+}
+
+float h12(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
+void vertex() {
+	v_part = UV2.x;
+	// CUSTOM0: the mesh's per vertex data (tone, ambient occlusion, clump draw, sway); COLOR is the instance colour
+	// (the mesh colour is white)
+	v_vc = CUSTOM0;
+	v_cu = INSTANCE_CUSTOM;
+	v_col = lin(COLOR.rgb);
+	v_bark = COLOR.a;
+	float w = UV2.y;
+	vec3 p = VERTEX;
+	// the species: a wider or flatter crown, a taller one (only the crown moves; the trunk keeps its foot)
+	if (v_part < 2.5) {
+		p.xz *= mix(1.0, max(INSTANCE_CUSTOM.x, 0.2), w);
+		p.y = mix(p.y, crown_foot + (p.y - crown_foot) * max(INSTANCE_CUSTOM.y, 0.2), w);
+	}
+	v_obj = p;
+	// wind in object space (the instance scale scales it with the tree): a slow lean plus gusts, clumps bob,
+	// cards flutter; the sway weight is 0 at the foot
+	float s = CUSTOM0.a;
+	float ph = INSTANCE_CUSTOM.z * 6.2832;
+	vec3 wpos = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	float gust = 0.55 + 0.45 * sin(TIME * 0.37 + wpos.x * 0.011 + wpos.z * 0.007);
+	float swing = sin(TIME * 0.9 + ph) * 0.6 + sin(TIME * 1.63 + ph * 1.7) * 0.3;
+	vec2 wd = normalize(wind_dir);
+	mat3 inv = inverse(mat3(MODEL_MATRIX[0].xyz, MODEL_MATRIX[1].xyz, MODEL_MATRIX[2].xyz));
+	vec3 wl = inv * vec3(wd.x, 0.0, wd.y);
+	wl.y = 0.0;
+	wl = normalize(wl) * length(vec2(MODEL_MATRIX[0].x, MODEL_MATRIX[0].z));
+	p += wl * (0.25 + swing * 0.35) * gust * wind * s * s * 0.55;
+	if (v_part > 0.5 && v_part < 1.5) {
+		float f = sin(TIME * 5.3 + dot(p, vec3(2.1, 1.3, 1.7)) + ph) * sin(TIME * 2.1 + CUSTOM0.b * 9.0);
+		p += NORMAL * f * 0.07 * wind * gust * s;
+		p.y += sin(TIME * 1.3 + CUSTOM0.b * 12.0 + ph) * 0.05 * wind * s;
+	}
+	VERTEX = p;
+}
+
+// bloom colours: 0 none, 1 oleander pink, 2 bougainvillea magenta, 3 hibiscus red, 4 marigold orange
+vec3 flower(float code) {
+	if (code < 1.5) return lin(vec3(0.89, 0.48, 0.63));
+	if (code < 2.5) return lin(vec3(0.78, 0.16, 0.48));
+	if (code < 3.5) return lin(vec3(0.85, 0.2, 0.18));
+	return lin(vec3(0.94, 0.55, 0.07));
+}
+
+void fragment() {
+	// the mesh normals are meant for both sides of a card or a tube (built with explicit normals): undo Godot's flip
+	if (!FRONT_FACING) {
+		NORMAL = -NORMAL;
+	}
+	float dist = length(VERTEX);
+	vec3 col;
+	float rough = 0.8;
+	float spec = 0.35;
+	float alpha = 1.0;
+	vec3 back = vec3(0.0);
+	float ao = 1.0;
+	if (v_part < 0.5) {
+		// bark: vertical fissures, ridges between them, lichen and dust patches, darker toward the foot
+		vec2 b = UV;
+		// two scales of vertical fissures (stretched noise) and fine cross cracks
+		float fis = texture(noise_tex, vec2(b.x * 0.9, b.y * 0.12) + v_cu.z).r;
+		float fis2 = texture(noise_tex, vec2(b.x * 2.6, b.y * 0.3) + v_cu.z * 2.0).a;
+		float crack = texture(noise_tex, vec2(b.x * 4.0, b.y * 2.2) + 7.0).r;
+		float ridge = smoothstep(0.35, 0.65, fis) * mix(0.55, 1.0, smoothstep(0.3, 0.6, fis2)) * mix(0.8, 1.0, smoothstep(0.25, 0.45, crack));
+		float blot = texture(noise_tex, b * 0.35 + 3.7).a;
+		vec3 dark = lin(vec3(0.27, 0.23, 0.2));
+		vec3 pale = lin(vec3(0.62, 0.58, 0.5));
+		vec3 base = mix(dark, pale, v_bark);
+		col = base * mix(0.45, 1.15, ridge);
+		col = mix(col, lin(vec3(0.5, 0.55, 0.42)) * mix(0.6, 1.0, v_bark), smoothstep(0.62, 0.8, blot) * 0.35);
+		// dust and a whitewash ring at the foot of some street trees (Delhi's municipal lime band)
+		float lime = step(0.55, v_cu.z) * smoothstep(0.08, 0.12, v_obj.y) * (1.0 - smoothstep(1.05, 1.12, v_obj.y));
+		col = mix(col, lin(vec3(0.86, 0.84, 0.78)) * (0.85 + ridge * 0.15), lime * 0.85);
+		col *= mix(0.75, 1.0, clamp(v_obj.y / 2.5, 0.0, 1.0));
+		rough = 0.95;
+		spec = 0.2;
+	} else if (v_part < 1.5) {
+		vec4 t = texture(leaf_tex, UV);
+		alpha = t.a;
+		// per clump tone (sun side, new growth) and per tree draw; leaves pass some light
+		float tone = v_vc.r * (0.88 + 0.24 * fract(v_cu.z * 7.13 + v_vc.b));
+		vec3 leaf = v_col * tone * (0.7 + 0.45 * t.r);
+		// a few yellowed leaves (November), more in the open-crowned species
+		float yel = step(0.82, h12(floor(UV * 96.0) + v_vc.b * 31.0)) * 0.35;
+		leaf = mix(leaf, leaf * vec3(1.35, 1.2, 0.55), yel);
+		// flowers (bushes): small blooms over the outer cards
+		if (v_cu.w > 0.0) {
+			float code = floor(v_cu.w);
+			float share = fract(v_cu.w);
+			float fl = step(1.0 - share, h12(floor(UV * 40.0) + v_vc.b * 17.0)) * step(0.5, t.r);
+			leaf = mix(leaf, flower(code) * (0.8 + 0.3 * t.g), fl);
+		}
+		// Delhi foliage carries dust: a little less saturated and darker than the clean leaf colour
+		leaf = mix(leaf, vec3(dot(leaf, vec3(0.3, 0.55, 0.15))), 0.18) * 0.88;
+		col = leaf;
+		ao = v_vc.g;
+		back = v_col * 0.3 * ao;
+		rough = 0.72;
+		spec = 0.32;
+		// far cards: soften the cut so a crown does not shimmer into dots
+		alpha = mix(alpha, smoothstep(0.1, 0.5, alpha), smoothstep(60.0, 200.0, dist));
+	} else if (v_part < 2.5) {
+		// fallen leaves on the ground (their own colours)
+		vec4 t = texture(leaf_tex, UV);
+		alpha = t.a * (1.0 - smoothstep(30.0, 45.0, dist));
+		col = t.rgb * 0.9;
+		NORMAL = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+		rough = 0.9;
+	} else {
+		// a trimmed hedge or a flower bed: dense small leaves clipped flat, with gaps and woody bits showing
+		// two scales of small leaves, shifted per block, so the faces show no tile grid
+		vec2 q = UV * 4.3 + v_cu.z * 3.7;
+		vec4 t = texture(leaf_tex, vec2(fract(q.x) * 0.25 + 0.25, fract(q.y) * 0.5));
+		vec2 q2 = UV * 7.1 + vec2(0.37, 0.61);
+		vec4 t2 = texture(leaf_tex, vec2(fract(q2.x) * 0.25, fract(q2.y) * 0.5 + 0.5));
+		t = mix(t, t2, 0.5);
+		float n = texture(noise_tex, UV * 0.37 + v_cu.z).r;
+		vec3 leaf = v_col * (0.8 + 0.35 * t.r * t.a) * (0.85 + 0.3 * n);
+		// small gaps: the darker inside of the hedge
+		leaf = mix(leaf * 0.6, leaf, smoothstep(0.1, 0.5, t.a + n * 0.4));
+		// the clipped top catches the light: lighter, fresher growth
+		leaf *= mix(1.0, 1.15, smoothstep(0.85, 1.0, v_obj.y));
+		if (v_cu.w > 0.0) {
+			float code = floor(v_cu.w);
+			float share = fract(v_cu.w);
+			vec2 cell = floor(UV * 9.0);
+			float fl = step(1.0 - share, h12(cell + v_cu.z * 13.0));
+			vec2 f = fract(UV * 9.0) - 0.5;
+			fl *= 1.0 - smoothstep(0.22, 0.34, length(f));
+			leaf = mix(leaf, flower(code) * (0.85 + 0.25 * n), fl);
+		}
+		col = leaf;
+		ao = v_vc.g;
+		back = v_col * 0.15;
+		rough = 0.85;
+	}
+	// the look's exposure (stylised.gd FLAT_GAIN, ground_cover.gdshader): plain light colours sit near 0.6 or read
+	// over-bright in the sun
+	ALBEDO = col * ao * 0.8;
+	ROUGHNESS = rough;
+	SPECULAR = spec;
+	BACKLIGHT = back;
+	ALPHA = alpha;
+	ALPHA_SCISSOR_THRESHOLD = alpha_cut;
+}

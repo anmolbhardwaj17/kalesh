@@ -4876,6 +4876,198 @@
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.831Z",
       "promptAt": "2026-11-14T23:40:55.509Z"
+    },
+    {
+      "id": "tex_leaf_card_neem",
+      "kind": "texture",
+      "intent": "Neem compound-leaf sprays on transparent background (alpha cards), several sprays on one sheet, seen from below and the side. Replaces the code-made leaf atlas on the most common Delhi tree.",
+      "prompt": null,
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_leaf_card_neem.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T07:38:47.293Z"
+    },
+    {
+      "id": "tex_leaf_card_broad",
+      "kind": "texture",
+      "intent": "Peepal and jamun broad-leaf clusters on transparent background (alpha cards), several on one sheet. These species need their own leaf shape.",
+      "prompt": null,
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_leaf_card_broad.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T07:38:47.333Z"
+    },
+    {
+      "id": "tex_bark_neem",
+      "kind": "texture",
+      "intent": "Dark fissured neem bark, seamless tile about 1 m, straight-on photo look, dusty. Trunks are seen at 2 m on every avenue.",
+      "prompt": null,
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_bark_neem.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T07:38:47.372Z"
+    },
+    {
+      "id": "tex_bark_arjun",
+      "kind": "texture",
+      "intent": "Pale smooth arjun bark with flaking grey and cream patches, seamless tile. Arjun's pale trunk is a Lutyens signature.",
+      "prompt": null,
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_bark_arjun.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T07:38:47.410Z"
+    },
+    {
+      "id": "tex_grass_lawn_mown",
+      "kind": "texture",
+      "intent": "India Gate lawn grass from above, mown, slightly patchy with dry spots, seamless tile about 2 m. The big lawns fill whole frames.",
+      "prompt": null,
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_grass_lawn_mown.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T07:38:47.449Z"
+    },
+    {
+      "id": "tex_leaf_litter_dust",
+      "kind": "texture",
+      "intent": "Dry fallen neem and peepal leaves scattered on dusty earth, transparent gaps between leaves (alpha), seamless tile. Litter under trees.",
+      "prompt": null,
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_leaf_litter_dust.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T07:38:47.486Z"
+    },
+    {
+      "id": "tex_bougainvillea_card",
+      "kind": "texture",
+      "intent": "Magenta bougainvillea bract clusters with a few leaves on transparent background (alpha cards), several on one sheet. For medians and walls.",
+      "prompt": null,
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_bougainvillea_card.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T07:38:47.523Z"
+    },
+    {
+      "id": "tex_hedge_clipped",
+      "kind": "texture",
+      "intent": "Clipped dense hedge surface, small dark green leaves, seamless tile, straight-on. Hedges at India Gate and Kartavya Path.",
+      "prompt": null,
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_hedge_clipped.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": null,
+      "created": "2026-11-15T07:38:47.562Z"
     }
   ]
 }
