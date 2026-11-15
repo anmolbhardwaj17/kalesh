@@ -212,7 +212,7 @@ A tag changes only with a decisions.md entry. Each phase plan checks this list a
 | Cycle rickshaw, e-rickshaw | RELEASE | Old Delhi traffic; e-rickshaw drivable |
 | Helicopter or drone (police, wanted top level) | RELEASE | AI only; never player flown in the first release |
 | Boats on the Yamuna | RELEASE (Act 4 only) | Moved from LATER 2026-11-15 (P2-090): M52 needs a fisherman's boat and a police boat on the river at night. Free boating stays LATER |
-| Metro as a ride (fast travel between stations) | LATER | The Metro train runs on its track as scenery from RELEASE |
+| Metro as a ride (fast travel between stations) | RELEASE (Act 2) | Moved from LATER 2026-11-16 by the map design decision 6: all 27 gates are fast travel; trains run on the viaducts as scenery; three stations fully built |
 
 ### Vehicle actions
 

@@ -864,3 +864,7 @@ By: builder P2-084.
 
 ## 2026-11-16: Detailed road map before building (owner)
 - A detailed road map of the whole frame comes before the grey test and any building. Real map data is the reference, not a copy: real main roads, flyovers, tunnels, bridges, rail and landmark streets stay; most minor streets go; roads and galis are invented where compression or play needs them, in Delhi patterns and labelled as invented; the compressed ring and far joins are blended so they look natural. The road rules are written down for the bake and every later task. Fable, after the final design round.
+
+## 2026-11-16: Language, and one deferred register (owner)
+- Dialogue is mostly Hindi, like a Hindi film, with English words and some English lines where a character would speak them; subtitles in Hindi and English; voices by release; lip sync later. Written in STORY.md and the content-writer's instructions.
+- harness/design/DEFERRED.md is the single register of everything deferred, DLC, held or cut (from the final map design plus every LATER row of GAME.md). A new loop rule keeps it current the same day; the planner reads it at every PLAN_PHASE and REPLAN. Metro as a ride moved from LATER to RELEASE (Act 2) per map decision 6.

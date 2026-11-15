@@ -1,0 +1,151 @@
+# Deferred, later, DLC and cut: the whole game
+
+The one list to come back to when we ask "what is pending" or "what did we decide to do later". Owner rule (2026-11-16): nothing deferred is kept only in memory.
+
+How it stays current:
+- Every time something is deferred, parked as DLC, held behind a gate or cut (by the owner or by us), a row is added here the same day, with why, who and when, and what brings it back.
+- When an item comes back, its row gets the task id and the date; when it is done, it moves to "Done since" at the end.
+- `node harness/bin/task.mjs status` shows the count; the planner reads this file at every PLAN_PHASE and REPLAN and pulls in what is due.
+- Also listed in GAME.md ("LATER" markers) and the map design; this file is the single register.
+
+First written from the final map design (harness/design/map/MAP_DESIGN.md, 2026-11-16).
+
+
+Everything that is not being built now, across the whole game and not only the map. Sources: `harness/state/decisions.md`, the owner's words in the inbox, `GAME.md`, the audits and `AUDIT_PLAN.md`, the backlog on 2026-11-16, and this map design.
+
+Status words: **Cut** = not in the game, for good unless the owner reopens it. **DLC** = after the first release, as an add-on. **Later** = in the plan, after the first release or at a named point. **Held** = ready to do, waiting behind a gate. **Waiting** = needs the owner, the weekly reset, or data.
+
+### Places and districts
+
+| Item | Status | Why | Who and when | What brings it back | Task |
+|---|---|---|---|---|---|
+| North Campus, Kamla Nagar, Majnu ka Tilla | DLC | Not needed by the story. A good add-on of student life | Owner, 14 Nov: "North Campus not now, later as a DLC for sure" | A DLC after the first release | none |
+| Noida (Sector 18, Film City) | Cut | Was "DLC later" on 15 Nov. Then removed entirely | Owner, 15 Nov: no Noida in the map design, not even as a future district | Only the owner | none |
+| Lotus Temple, Kalkaji, Nehru Place | Cut as a place | With Noida gone it linked nothing | Owner and orchestrator, 15 Nov scope trim | The Lotus Temple is kept as a skyline shape (decision 15) | none |
+| Shahdara and Seelampur | Cut | Nothing no other place gives | Owner, 14 Nov: "fine to drop" | Backdrop only: East Delhi roofs | none |
+| Vasant Kunj | Cut | Gurugram has the malls | Owner, 14 Nov: "Vasant Kunj mall can be dropped" | Mall lights on the skyline only. Its rich set moved to Hauz Khas and the Mehrauli farmhouses | none |
+| Chhatarpur, Saket, Tughlaqabad | Cut | Nothing no other place gives | Owner, 14 Nov: "fine to drop" | Chhatarpur spires on the skyline only | none |
+| Lajpat Nagar | Cut | Same kind of market as others | Scope trim, 15 Nov | Backdrop only | none |
+| Sarojini Nagar as a district | Cut as a district, back as one block | The south arc passes it anyway | Map audit, approved by the owner 15 Nov | Built as *Nalini Nagar Market* (SS-03), Act 2 | block sheet |
+| Karol Bagh as a district | Cut | One story beat, a fourth dense market | Map audit. Owner, 15 Nov: "I 100% agree, remove those" | The statue edge block stays (RG-02). M12 moved to Patal Bazaar | none |
+| Sadar Bazar as its own place | Cut, merged into the old city | Same kit as the spice market | Same | M58 moved to Kagazi Bazaar | none |
+| Lutyens as a walkable carpet | Cut back to avenues and three sets | It is walls and trees. Real life closes it too | Same | A block can be raised to walkable later, one at a time | block sheet |
+| Purana Qila and the zoo inside, the Golf Club, the President's Estate, Parliament, the Red Fort inside, the airport airside | Closed in free roam | Each is used by one mission | Map audit, approved 15 Nov | Open inside their missions as sets | block sheet |
+| Akshardham, the Signature Bridge, the Ghazipur landfill | Skyline only | Landmarks without play | Owner 13 to 15 Nov, P2-039 | none | P2-039 |
+| The Geeta Colony bridge | Closed by works | Its stub is in the pilot. A fourth bridge is not needed | Decision 7 | Could open in Act 4 if the basti needs it | none |
+| Pushta Road south and the Nizamuddin bridge | Later, first to cut | The weakest road in the map | Decision 8 | Built last, if the grey test and the cost allow | none |
+| The Upper Ridge Road | Later inside the plan | Kept and designed. "May be built later" | Owner, 15 Nov round 1 | Act 3, with the Ridge | block sheet RG-H1, RG-03, RG-04 |
+| A link road from Mehrauli to the airport | Cut | It would split the far loop for no story use | Map design round 1 | Only if the grey test shows the far loop is too long | none |
+| The second river rail bridge | Waiting | Not in the pilot data | Decision 16 | Map data confirming it | none |
+| Compressing the built pilot | Not done | It would cost the real streets of CP and the old city and a rebuild | Decision 1 | The grey test, if the centre measures too big for the auto | Stage 4 "Decision points" |
+| Walkable detail on drive-through streets | Later | Tier is a floor, not a ceiling | Owner, 15 Nov: "a bit later if needed we can add good details in those streets" | Any block can move from drive-through to walkable in the block sheet | block sheet |
+| Seven Metro gates (Hanuman Murti, Delhi Gate, Jama Masjid, Central Secretariat, Nalini Nagar, Mandi House, Dhaula Kuan) | Later | 20 gates are enough for Act 2 | Decision 6 | Acts 3 to 5 | none |
+| Five hubs (a cafe, a terrace bar, a bar, the Mehmaanpur dhaba, the basti hut) | Later inside the plan | Not needed before their acts | Map design | Acts 2 to 4 | none |
+| Phases P7, P8, P11 as map-only phases | To be folded into the act phases | Map built before its missions gets rebuilt | Map audit M5, approved | The replan after the golden street | P2-166 |
+
+### Game systems and features
+
+From the capability list in `GAME.md`. LATER there means after the first release or when the owner asks. Owner, 10 Nov: "have a list of all capabilites so later it doesnt forget".
+
+| Item | Status | Why | Who and when | What brings it back | Task |
+|---|---|---|---|---|---|
+| Free switching between the three at any time, and off-screen life | Later | Chapters with a lead come first | Signed game design, 10 Nov | After Act 1, if playtests want it. All three states are saved from day 1 | none |
+| The cop's "internal pressure" meter in place of wanted stars | Later | An option, not a need | Our call in GAME.md | When the cop's chapters are planned | none |
+| Climbing walls and ledges, roof to roof jumps | Later (mantle up to 2.2 m is in the slice) | Combat and movement grow in steps | Owner, 13 and 14 Nov | Act 5 planning at the latest: the roof chase of M63 needs roof to roof movement | P3-008 covers the mantle |
+| Swimming | Later | Deep water is a fail with a stated reason until then | Owner, 13 Nov: "if thats planned for later tis ok" | After the first release | none |
+| Grapples and throws, pistol whip and disarm, 10 or more weapons with a wheel and attachments, aiming from bikes | Later | Lean combat first | Owner, 10 Nov: "lean and then grow" | After the first release | none |
+| Free boating on the Yamuna | Later | Boats are built for Act 4 only (M52) | P2-090, 15 Nov | After the first release | P11-007 for the Act 4 boats |
+| Metro as a ride | Was Later. Now Act 2 as fast travel through gates | It solves the auto's long trips | Map design decision 6 | Act 2. A rideable coach interior stays Later | none yet. GAME.md needs the edit |
+| Vehicle repair and customising | Later | Not core | GAME.md | After the first release | none |
+| Police search grids and dogs | Later | Not core | GAME.md | After the first release | none |
+| Crowds of 150 and more | Later | Performance | GAME.md | After the first release, or M53 planning if 500 autos need it | none |
+| Outfits, photo spots, photo mode | Later | Not core | GAME.md | After the first release | none |
+| Events: fog run, Holi, Diwali, monsoon, baraat | Later, with two exceptions | Not core | GAME.md | The baraat chase is in the release. The monsoon state follows decision 11 | none |
+| Weather: winter fog and monsoon rain as free-roam weather | Later | Not core | GAME.md | Fog nights are needed by M31 and M44 in Acts 3 and 4. Rain comes with the monsoon state | none |
+| Daily jobs and streaks | Cut | "A chore" | Signed game design | Only the owner | none |
+| Ordinary buildings you can enter | Cut | Nobody ships that. Interiors are shopfronts, hubs and sets | Map audit, approved | Only the owner | none |
+| Activities on GB Road, and any sex or nudity mechanic | Cut | The respect rule | Owner, 10 Nov | Never | none |
+| Combat inside places of worship and memorials | Cut | The respect rule. They are quiet ground | Signed game design | Never | none |
+| Consoles, phones, touch, online play, accounts, ads, purchases | Cut | Scope guardrails | Signed game design | Only the owner | none |
+| A web demo | Later, maybe | Desktop first | Owner, 10 Nov | After the first release | none |
+| Selling the game | Later, kept possible | Release is free. Open sources only, so a sale stays possible | Owner, 10 and 11 Nov | The owner | none |
+| A Hindi language option | Later | Hinglish first | Owner, 10 Nov: "Hinglish, Hindi option later" | After the first release | none |
+| Lip sync | Later | Simple cutscene faces first | Owner, 11 Nov: "Simple now, lip sync later" | After the slice | P3-010 covers faces |
+| The full monsoon event | Later inside the plan | One more state on the block data | Decision 11 | Flags now, underpasses Act 2, the basti flood Act 4 | none yet |
+| Mission beats, fails and checks for Acts 2 to 5 (M11 to M67) | Waiting | Written when each act's phase is planned | Planner rule | Each act's planning | P9 to P13 |
+| Story and cast sections of STORY.md | Waiting | Still a template beyond the approved seed | Content writer | Before dialogue work | P4-002 and later |
+
+### Look, assets, vehicles, people, audio
+
+| Item | Status | Why | Who and when | What brings it back | Task |
+|---|---|---|---|---|---|
+| All finishing work outside the golden street (32 tasks) | Held behind the golden street gate | "Wide before deep": nothing was finished anywhere | System audit S3. Owner approved the audit plan, 15 Nov | The gate P2-165 passing | P2-001, 014, 015, 016, 019, 020, 022, 023, 024, 029, 030, 031, 036, 040, 044, 047, 055, 058, 085, 086, 087, 088, 091, 092, 093, 094, 101, 102, 111, 112, 116, 166 |
+| The 13 legacy partial merges | Open debt | Merged as clear improvements, not at the bar | Owner rule, 15 Nov | Their follow-ups, most of them in the held list above | P2-021, 035, 037, 038, 054, 056, 075, 082, 095, 096, 100, 103, 106 |
+| Material library, step 2 (gali doors, the ITO median, the night colonnade, tunnel depth, infrastructure) | Open | Step 1 merged as PR 105 | Audit plan | Next in the queue once building resumes | P2-083 |
+| Benchmark board, step 2 (the complaint ledger and the judge's exam) | Open | Step 1 merged | Audit plan | P2-133 and P2-139 | P2-084 |
+| Per-task look critics | Cut, replaced | The look-judge per zone replaces them | Audit plan, 15 Nov | none | P2-051, 059, 060, 061 skipped |
+| Street furniture built in code | Cut, replaced | The asset library with real meshes replaces it | System audit S1 | none | P2-110 skipped. P2-149, P2-154 |
+| The realistic look (style A) and its comparison | Cut | The owner chose stylised B | Owner, 10 Nov | none | P0-012, P0-013 skipped |
+| Final lead character models | Waiting on the owner | The good result is from a paid tool | Owner, 13 Nov: "maybe later on i can downlaod" | An owner upload. Stand-in leads stay until then | cards at priority 3. P14-005 |
+| Good cars | Waiting on the owner | Paid assets | Owner, 15 Nov: "this is for later, because i cant buy" | An owner upload | none |
+| Water tanker and garbage truck models | Waiting on the owner | Not found free | Owner, 14 Nov: "will add later from other places" | An owner upload. M23 needs the tanker by Act 2. A procedural truck stands in | none |
+| 8 of the owner's 20 vehicle models | Rejected, redo cards open | Too heavy or wrong | Builder P2-054 with reasons on each card | A new upload | cards |
+| Night shop interior images | Use as they are for now | Remaking them all is slow | Owner, 15 Nov: "Later on ask me for sure" | Ask the owner again before the interiors pass | P2-092 |
+| Owner art in the queue | Waiting | 8 intents need prompts. 58 delivered images are not reviewed. 66 are not yet confirmed in the game | Status, 16 Nov | The art-director and art-reviewer passes | harness/requests |
+| Target frames from Watch Dogs 2 and GTA V | Waiting on the owner | He is taking the screenshots | Owner, 15 Nov | His uploads, taken to the revised shot list | P2-143 |
+| All sound, music and voice | Waiting | No audio is in the game yet. Placeholders by rule | Rule 2. Names stay changeable until voice work starts | Requests through the dashboard, from the slice on | P3-004 and the audio requests |
+| Key art and the wordmark | Waiting | The bright retro poster was rejected | Owner, 15 Nov | A new direction: premium crime series key art | none |
+| Quality presets from the M2 up to a gaming PC | Not started | After the look is proven | Plan | The golden street | P2-070 |
+| Moving trains and Metro trains | Not started | Planned for P3 | Plan. Now specified in Stage 1 sections 4 and 5 | P3 | P3-006 |
+| Traffic, people, police, combat, missions | Not started | P3 and P4 have not begun. Only the free drive plays | Plan | The map sign-off, then P3 and P4 | P3-001 to P3-013, P4-001 to P4-006 |
+| Stranger missions, activities, city life | Not started | After the slice | Plan | P6 | P6-001 |
+
+### Process, tools and reels
+
+| Item | Status | Why | Who and when | What brings it back | Task |
+|---|---|---|---|---|---|
+| All building | Held | "Map design first": no builder runs until the map is signed | Owner, 15 Nov | This sign-off, then the detailed road map (owner, 16 Nov) | P2-185 |
+| The look-judge exam and its first runs, and the reel critic exam | Waiting for the weekly reset | Usage saver | Owner, 15 Nov, at 91 percent | The reset | P2-136, P2-139, P2-178 |
+| Size checks on memory files and modes in one settings file | Takes effect at the reset | Usage saver | Audit plan | The reset | P2-128 |
+| New Fable runs outside what the owner approves | Held | Usage saver | Owner, 15 Nov | The reset | none |
+| More than one builder and one verifier | Held | Usage saver and the machine load limit | Owner, 15 Nov | The reset, and the owner's word | none |
+| The map lane, lane 2, the mid-phase sweep | Off | Usage and machine load | Owner, 14 Nov. Default rules | The owner's word. A bad gate turns the sweep on | none |
+| The map inspector as a daily tool | Parked | "Basic issues" are the builders' job, not his | Owner, 13 Nov | Only for unclear, high-impact cases | none |
+| Reels | Held | No reel until the rulebook, the engine cleanup, the scout, motion blur, the preflights and the critic exist | Reel audit and the owner, 15 Nov: "proper production-based" | Those tasks. Then three a week | P2-167 to P2-182. First reel P2-180 |
+| The reel end card with his handle | Later | Not wanted yet | Owner, 15 Nov: "we'll see later" | The owner | none |
+| Saying "built with AI agents" in public | Not done | The owner's choice | Owner, 15 Nov | The owner | none |
+| The full verify run | Only at phase gates | Cost | Loop rules | Each gate | none |
+| Replanning the map from the measured cost of one street | Held | Needs the golden street's cost | Audit plan | P2-165 | P2-166 |
+| Re-homing dropped places in the story files | Not started | Story text still names some dropped places | Scope trim | Before Act 2 dialogue | P2-098 |
+| Rule registry, agent files, briefs, consolidation, zone states, target board, complaint ledger | Queued | The audit's system changes come before more look work | Audit plan, approved 15 Nov | Building resuming | P2-124 to P2-147 |
+
+
+## From the GAME.md capability list (marked LATER)
+
+These come from the signed game design. They return after the first release or when Anmol asks, unless a row above says otherwise.
+
+| Item | Note |
+|---|---|
+| Climbing walls and ledges (rooftops, Old Delhi roofs) | Ledge grab up to 2.2 m, roof to roof jumps |
+| Swimming (Yamuna, park ponds) | Until then deep water is a fail with a stated reason ("Deep water"), and mission routes keep players away from it |
+| Grapples and throws |  |
+| Weapons in melee (pistol whip, disarm) |  |
+| 10 or more weapons, weapon wheel with attachments |  |
+| Aim from bikes and scooters |  |
+| Metro as a ride (fast travel between stations) | The Metro train runs on its track as scenery from RELEASE |
+| Vehicle repair and customising | Puncture shops, auto paint |
+| Search grids, dogs |  |
+| Cop's flipped "internal pressure" meter | Option, see the cop |
+| Crowd density 150 and more |  |
+| Free switching any time (sky camera) | After Act 1 if playtests want it |
+| Off-screen life (where the others are when you switch) | With free switching |
+| Outfits |  |
+| Events (fog run, Holi, Diwali, monsoon, baraat) | One or two may land in RELEASE as story missions |
+| Photo spots |  |
+| Weather: winter fog, monsoon rain |  |
+| DLC later (North Campus, Kamla Nagar and Majnu ka Tilla; Noida with the Lotus Temple) | Dropped from the plan 2026-11-15: Shahdara, Vasant Kunj, Lajpat and Sarojini, Chhatarpur, Saket and Tughlaqabad. Akshardham and the Noida towers are skyline only |
+| Photo mode |  |
+
+## Done since
+
+(none yet)

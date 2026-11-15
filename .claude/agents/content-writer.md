@@ -38,6 +38,7 @@ Reuse bark voice ids across milestones where the same bark fits (for example `vo
 - Teach through character, not manuals ("Tile is loud. Carpet is your friend." beats "Press C to sneak").
 - Each speaker sounds like their STORY.md voice. Keep every speaker distinct: word choice, sentence length, what they care about.
 - A second language (if STORY.md uses one): short phrases only, with `romanized` (if needed) and `meaning` fields. Use only phrases you are certain are correct and natural; when unsure, use the main language.
+- Language: mostly Hindi with natural English mixed in, like a Hindi film; some lines in English where the character would speak it (STORY.md "Terms and second language"). Each line has `hi`, `romanized` and `en`.
 - No real brand names, no slurs, no gore beyond what STORY.md allows. Mild language unless STORY.md says otherwise.
 - No em dashes anywhere. Use commas, colons, ellipses or separate sentences.
 
