@@ -26,6 +26,7 @@ const LandmarkSlots := preload("res://world/landmark_slots.gd")
 const Landmarks := preload("res://world/systems/landmarks.gd")
 const Infra := preload("res://world/systems/infra.gd")
 const PlotDress := preload("res://world/systems/plot_dress.gd")
+const Vegetation := preload("res://world/systems/vegetation.gd")
 const AccessWatch := preload("res://world/access_watch.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const Gps := preload("res://ui/gps.gd")
@@ -52,6 +53,8 @@ var ground_roads: RefCounted = null
 var infra: RefCounted = null
 ## The plot edges and lived-in ground (game/world/systems/plot_dress.gd, P2-038); null when the folder has no plots.json.
 var plots: RefCounted = null
+## Trees, shrubs, hedges and lawns (game/world/systems/vegetation.gd, P2-037); null when game/data/vegetation has no index.
+var vegetation: RefCounted = null
 var buildings: RefCounted = null
 ## The parts kit landmarks and the far silhouettes (game/world/systems/landmarks.gd, P2-007).
 var landmarks: Node3D = null
@@ -88,6 +91,10 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		ground = PlotDress.ground_materials(dir, index.plots)
 		for k: String in ground:
 			stand_ins[k] = ground[k]
+	# the lawns (P2-037): mown grass with worn edges instead of the flat green
+	var lawn := Vegetation.lawn_material(ground)
+	stand_ins["lawn"] = lawn
+	stand_ins["moat"] = lawn
 	ground_roads = GroundRoads.new(self, stand_ins)
 	buildings = Buildings.new(self, stand_ins)
 	colliders = Colliders.new(self)
@@ -102,6 +109,13 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		plots = PlotDress.new(self, dir, index.plots, ground)
 		buildings.back_faces = index.plots.get("back_faces", [])
 		systems.append(plots)
+	# trees, shrubs and hedges (P2-037) from the committed planting of this bake
+	# `--style-off=vegetation` leaves it out (the cost A/B)
+	var ga: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("GameArgs")
+	var off := str(ga.get("style_off")) if ga != null else ""
+	if not Vegetation.load_index().is_empty() and index.count() > 50 and not "vegetation" in off.split(","):
+		vegetation = Vegetation.new(self, index.bake_hash)
+		systems.append(vegetation)
 	for sys: Object in systems:
 		core.register(sys)
 	# The core is this node's first child, before any tile node: children leave the tree last child first, so when
@@ -339,6 +353,7 @@ func info() -> Dictionary:
 	out["buildings"] = buildings.info()
 	# the plot edges (P2-038): live tiles, triangles, parked vehicles and wall runs
 	out["plots"] = plots.info() if plots != null else {"tiles": 0, "triangles": 0, "vehicles": 0, "walls": 0, "nodes": 0}
+	out["vegetation"] = vegetation.info() if vegetation != null else {"tiles": 0, "trees": 0, "plants": 0, "nodes": 0, "bakeHash": ""}
 	out["colliderTriangles"] = int(colliders.triangles)
 	out["colliderChunks"] = int(colliders.chunks)
 	out["lanes"] = lanes.pieces.size()

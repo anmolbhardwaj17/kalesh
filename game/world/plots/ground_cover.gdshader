@@ -264,6 +264,16 @@ void fragment() {
 	vec3 dust = lin(vec3(0.5, 0.45, 0.38));
 	col = mix(col, col * 0.62 + dust * 0.2, kerb_band * (0.55 + wear * 0.45));
 	col = mix(col, col * 0.7, wall_band * 0.6);
+	// weeds and moss (P2-037): small green tufts in the joints of old paving, along the kerb line and at the foot of
+	// the walls, more where the ground is worn; a dull green-grey damp in the wall band; near only
+	float weed_zone = max(kerb_band * 0.8, wall_band) * (0.4 + wear) + jm * 0.6 * wear;
+	vec2 wc = floor(xz / 0.17);
+	vec2 wf = fract(xz / 0.17) - 0.5 + (vec2(h12(wc + 1.0), h12(wc + 3.0)) - 0.5) * 0.3;
+	float weed = step(1.0 - clamp(weed_zone * 0.22, 0.0, 0.3), h12(wc + 31.0)) * near * (1.0 - lot);
+	weed *= 1.0 - smoothstep(0.14, 0.4, length(wf));
+	vec3 weed_col = mix(lin(vec3(0.36, 0.45, 0.2)), lin(vec3(0.5, 0.52, 0.28)), h12(wc + 8.0)) * 1.5;
+	col = mix(col, weed_col, weed * 0.85);
+	col = mix(col, col * lin(vec3(0.8, 0.88, 0.72)), wall_band * (0.2 + wear) * 0.35 * smoothstep(0.4, 0.7, vn(xz * 0.8 + 5.0)));
 	// wear: big dusty and dark stains, chewing gum and paan spots, scraps of litter; heavier in the old city
 	float stain = smoothstep(0.6, 0.75, fb(xz * 0.33 + 13.0));
 	// on asphalt (the CP band, car parks) the big dark stains read as shadows: kept faint there
