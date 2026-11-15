@@ -10,6 +10,8 @@ const M := preload("res://world/kits/module_mesh.gd")
 const P := preload("res://world/kits/kit_pieces.gd")
 const Goods := preload("res://world/kits/kit_goods.gd")
 const U := preload("res://world/kits/kit_upper.gd")
+const Surf := preload("res://world/kits/kit_surfaces.gd")
+const SF := preload("res://world/kits/kit_shopfront.gd")
 
 ## atlas cells (tools/kits/make_textures.mjs): lower half, 256 px each
 const A_POSTERS := Rect2(0.0, 0.5, 0.25, 0.25)
@@ -124,10 +126,10 @@ const UNPLACED := {"lutyens": ["wall", "gate_pier"]}
 static func build(design: String, o: Dictionary, kit: String) -> ArrayMesh:
 	var m := M.new()
 	match design:
-		"shop": _shop(m, o)
-		"door": _door(m, o)
+		"shop": _shop(m, o, kit)
+		"door": _door(m, o, kit)
 		"plain": _plain(m, o)
-		"gate": _gate(m, o)
+		"gate": _gate(m, o, kit)
 		"colonnade": _colonnade(m, o)
 		"arcade": _arcade(m, o)
 		"window": U._window(m, o)
@@ -165,7 +167,7 @@ static func build(design: String, o: Dictionary, kit: String) -> ArrayMesh:
 		"tank": P._tank(m, o)
 		"rail": P._rail(m, o)
 		"ac": P._ac(m, o)
-		"awning": P._awning(m, o)
+		"awning": SF._awning(m, o, kit)
 		"vsign": P._vsign(m, o)
 		"wall": P._wall(m, o)
 		"gate_pier": P._gate_pier(m, o)
@@ -193,10 +195,11 @@ static func _column(m: M, x: float, z: float, y0: float, y1: float, r: float) ->
 # ------------------------------------------------------------------ ground floor
 
 
-static func _shop(m: M, o: Dictionary) -> void:
+static func _shop(m: M, o: Dictionary, kit := "") -> void:
 	var w := 1.15 if o.get("narrow", false) else 1.3
 	var top := 2.55
 	var r := Rect2(-w, 0.0, w * 2.0, top)
+	m.ground = true
 	m.paint(M.RENDER, M.WALL, WHITE)
 	m.skin(0.0, M.MODULE_H, [r])
 	if o.get("glass", false):
@@ -210,59 +213,111 @@ static func _shop(m: M, o: Dictionary) -> void:
 			var hw := 0.025 if absf(x) > 1.0 else 0.016
 			U._frame(m, x - hw, 0.08, x + hw, top, 0.13)
 		U._frame(m, -w, top - 0.35, w, top - 0.3, 0.13)
+		# (P2-082) a polished stone plinth under the glass and the pilasters each side, bevelled
+		m.paint(M.STONE, M.OWN, Color(0.72, 0.7, 0.66))
+		m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(-w, top + 0.1, 0.22), 0.02)
+		m.bevel_box(Vector3(w, 0.0, 0.0), Vector3(1.5, top + 0.1, 0.22), 0.02)
+		m.ground = false
 		return
 	m.paint(M.RENDER, M.WALL, Color(0.9, 0.9, 0.9))
 	m.reveal(r, 0.35)
 	# the shop inside (P2-056): a room by the shop's trade, about 3.6 m deep
 	U._room(m, r, r, 3.6, 0, 0.0)
-	# the rolled shutter: its drum under the lintel and the part left down
+	# (P2-082) side pilasters standing proud of the jambs, a plinth at their foot where the grime collects, and a lintel
+	# over the opening: the shell meets the room at the same fidelity (bevelled edges catch a line of light)
+	m.paint(M.RENDER, M.WALL, Color(0.86, 0.86, 0.86))
+	m.bevel_box(Vector3(-1.5, 0.3, 0.0), Vector3(-w - 0.004, top + 0.12, 0.42), 0.025)
+	m.bevel_box(Vector3(w + 0.004, 0.3, 0.0), Vector3(1.5, top + 0.12, 0.42), 0.025)
+	m.bevel_box(Vector3(-1.5, top + 0.12, 0.0), Vector3(1.5, top + 0.3, 0.3), 0.02)
+	m.paint(M.STONE, M.OWN, Color(0.5, 0.48, 0.44))
+	m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(-w - 0.004, 0.3, 0.46), 0.02)
+	m.bevel_box(Vector3(w + 0.004, 0.0, 0.0), Vector3(1.5, 0.3, 0.46), 0.02)
+	# the rolled shutter: its drum under the lintel (the housing band of the owner's shutter image on its face) and the
+	# part left down, ribbed and dented with its bottom rail and padlock hasps (the lower part of the image)
 	var down: float = o.get("shutter", 0.2)
 	m.paint(M.SHUTTER, M.ACCENT, WHITE)
 	m.box(Vector3(-w, top - 0.22, 0.12), Vector3(w, top, 0.34), false, true)
+	m.paint(M.SURF, M.OWN, Surf.paint(Surf.SHUTTER_SHUT))
+	m.face = true
+	m.front(-w, top - 0.22, w, top, 0.342, Rect2(0.04, 0.02, 0.92, 0.08))
 	if down > 0.0:
-		m.front(-w + 0.02, top - 0.22 - top * down, w - 0.02, top - 0.22, 0.3)
-	# a step and the counter at the front (shop spill)
-	m.paint(M.STONE, M.OWN, Color(0.62, 0.6, 0.56))
-	m.box(Vector3(-1.5, 0.0, 0.0), Vector3(1.5, 0.18, 0.55), false, false)
+		var dh := top * down
+		var vh := minf(dh / 1.75, 0.88)
+		m.front(-w + 0.02, top - 0.22 - dh, w - 0.02, top - 0.22, 0.3, Rect2(0.03, 0.97 - vh, 0.94, vh))
+	m.face = false
+	# the threshold step: worn stone or cement (the owner's step image, tiling at 0.9 m), bevelled, its foot in the dirt
+	m.paint(M.SURF, M.OWN, Surf.paint(int(Surf.STEPS.get(kit, Surf.STEP_STONE)), Surf.NONE, 0.0, true))
+	m.bevel_box(Vector3(-w, 0.0, 0.0), Vector3(w, 0.18, 0.55), 0.03, 0.9)
 	# the shop's tube lights, upright on the jambs under the shutter (goods out front are pieces: kit_goods.gd)
 	var ty1 := minf(1.95, top - 0.22 - top * down - 0.08)
 	P.tube(m, -w, 0.8, ty1, 0.17, 1.0)
 	P.tube(m, w, 0.8, ty1, 0.17, -1.0)
+	# the electricity meter on the left pilaster, its cable up the wall to the bundle over the fronts (P2-082)
+	if kit in ["gali", "bazaar", "hardware", "hotel", "market"]:
+		SF.meter(m, -1.5 + (1.5 - w) * 0.5, 1.55, top + 0.12, 0.42)
 	if o.get("chhajja", false):
 		U._chhajja(m, top + 0.05, 0.6)
 	if o.get("awning", false):
-		m.paint(M.CLOTH, M.ACCENT2, WHITE)
-		m.both(Vector3(-1.5, top + 0.15, 0.42), Vector3(1.5, top + 0.15, 0.42), Vector3(1.5, top - 0.3, 1.35), Vector3(-1.5, top - 0.3, 1.35))
+		if kit == "hardware":
+			SF.tin_awning(m, -1.5, 1.5, top + 0.08, 0.44, 1.3, 0.4)
+		else:
+			SF.cloth_awning(m, -1.5, 1.5, top + 0.08, 0.44, 1.3, 0.45)
+	m.ground = false
 	U._band(m, M.MODULE_H - 0.1, M.MODULE_H, 0.06)
 
 
-static func _door(m: M, o: Dictionary) -> void:
+static func _door(m: M, o: Dictionary, kit := "") -> void:
 	var r := Rect2(-0.6, 0.15, 1.2, 2.3)
 	if o.get("portico", false):
 		r = Rect2(-0.75, 0.15, 1.5, 2.6)
+	var dk: Array = Surf.door_of(kit)
+	m.ground = true
 	m.paint(M.RENDER, M.WALL, WHITE)
 	m.skin(0.0, M.MODULE_H, [r])
-	if o.get("glass", false):
-		U._opening(m, r, 0.2, M.GLASS, M.OWN, Color(0.45, 0.52, 0.56))
-		U._frame(m, -0.02, r.position.y, 0.02, r.end.y, M.SKIN + 0.04)
-	else:
-		U._opening(m, r, 0.22, M.ATLAS, M.ACCENT, WHITE, A_DOOR)
+	# (P2-082) every door sits in a reveal 0.24 m deep behind a frame, on a worn threshold step; the leaf is the
+	# owner's door image for the kit (a second kind on some bays), never a flat colour
+	m.paint(M.RENDER, M.WALL, Color(0.88, 0.88, 0.88))
+	m.reveal(r, 0.24)
+	m.paint(M.SURF, M.OWN, Surf.paint(int(dk[0]), int(dk[1]) if float(dk[2]) > 0.0 else Surf.NONE, float(dk[2]), false, not o.get("glass", false)))
+	m.face = true
+	m.front(r.position.x, r.position.y, r.end.x, r.end.y, M.SKIN + 0.004, Rect2(0.035, 0.015, 0.93, 0.975))
+	m.face = false
+	if not o.get("glass", false):
 		# a bulkhead lamp over the door (fix round 3: a door was a black void at night)
-		P.bulkhead(m, r.end.y)
+		P.bulkhead(m, r.end.y + 0.02)
+	# the frame round the opening: a thick timber chaukhat in the old city (a lime head over a haveli door), timber elsewhere,
+	# aluminium on glass doors, a moulded render surround on the bungalows
+	var fw := 0.1
+	var fz := 0.3
+	if o.get("glass", false):
+		m.paint(M.IRON, M.OWN, U.ALU)
+		fw = 0.06
+		fz = 0.27
+	elif kit in ["gali", "bazaar"]:
+		# the old city's timber chaukhat, thick and dark with age
+		m.paint(M.WOOD, M.OWN, Color(0.55, 0.5, 0.46))
+		fw = 0.14
+	elif kit == "lutyens":
+		m.paint(M.RENDER, M.WALL, Color(1.0, 1.0, 1.0))
+	else:
+		m.paint(M.WOOD, M.OWN, Color(0.75, 0.7, 0.62))
+	m.bevel_box(Vector3(r.position.x - fw, r.position.y, 0.0), Vector3(r.position.x, r.end.y, fz), 0.02)
+	m.bevel_box(Vector3(r.end.x, r.position.y, 0.0), Vector3(r.end.x + fw, r.end.y, fz), 0.02)
+	m.bevel_box(Vector3(r.position.x - fw - 0.04, r.end.y, 0.0), Vector3(r.end.x + fw + 0.04, r.end.y + fw + 0.04, fz + 0.03), 0.025)
 	if o.get("arch", false):
 		# a pointed head over the haveli door, in lime against the wall colour
 		m.paint(M.STONE, M.OWN, Color(0.85, 0.8, 0.7))
-		m.box(Vector3(r.position.x - 0.15, r.end.y, 0.0), Vector3(r.end.x + 0.15, r.end.y + 0.35, 0.18), false, true)
-		m.box(Vector3(r.position.x - 0.18, r.position.y, 0.0), Vector3(r.position.x, r.end.y, 0.18), false, false)
-		m.box(Vector3(r.end.x, r.position.y, 0.0), Vector3(r.end.x + 0.18, r.end.y, 0.18), false, false)
+		m.bevel_box(Vector3(r.position.x - 0.2, r.end.y + 0.18, 0.0), Vector3(r.end.x + 0.2, r.end.y + 0.42, 0.24), 0.03)
 	if o.get("canopy", false) or o.get("portico", false):
 		m.paint(M.CONCRETE, M.WALL, Color(0.85, 0.85, 0.85))
-		m.box(Vector3(-1.1, r.end.y + 0.1, 0.0), Vector3(1.1, r.end.y + 0.25, 1.2), false, true)
+		m.bevel_box(Vector3(-1.1, r.end.y + 0.16, 0.0), Vector3(1.1, r.end.y + 0.3, 1.2), 0.03, 0.0, true)
 		if o.get("portico", false):
-			_column(m, -0.95, 1.05, 0.0, r.end.y + 0.1, 0.12)
-			_column(m, 0.95, 1.05, 0.0, r.end.y + 0.1, 0.12)
-	m.paint(M.STONE, M.OWN, Color(0.6, 0.58, 0.55))
-	m.box(Vector3(-0.8, 0.0, 0.0), Vector3(0.8, 0.15, 0.4), false, false)
+			_column(m, -0.95, 1.05, 0.0, r.end.y + 0.16, 0.12)
+			_column(m, 0.95, 1.05, 0.0, r.end.y + 0.16, 0.12)
+	# the threshold step, worn by feet (the owner's step image, tiling at 0.9 m), and a lower kerb step in front of it
+	m.paint(M.SURF, M.OWN, Surf.paint(int(Surf.STEPS.get(kit, Surf.STEP_STONE)), Surf.NONE, 0.0, true))
+	m.bevel_box(Vector3(r.position.x - fw, 0.0, 0.0), Vector3(r.end.x + fw, 0.15, 0.44), 0.025, 0.9)
+	m.ground = false
 	U._band(m, M.MODULE_H - 0.1, M.MODULE_H, 0.06)
 	if o.has("fence"):
 		P._fence(m, o.fence == "gate")
@@ -293,26 +348,48 @@ static func _plain(m: M, o: Dictionary) -> void:
 	m.box(Vector3(1.32, 0.0, 0.05), Vector3(1.4, M.MODULE_H, 0.13), false, false)
 
 
-static func _gate(m: M, _o: Dictionary) -> void:
+static func _gate(m: M, _o: Dictionary, _kit := "") -> void:
 	var r := Rect2(-1.15, 0.0, 2.3, 2.35)
+	m.ground = true
 	m.paint(M.RENDER, M.WALL, WHITE)
 	m.skin(0.0, M.MODULE_H, [r])
 	U._opening(m, r, 0.25, M.INTERIOR, M.OWN, Color(0.16, 0.14, 0.12))
-	# the gate: painted iron bars, a mid rail and rings (front gates of Delhi houses)
-	m.paint(M.IRON, M.ACCENT, WHITE)
-	m.box(Vector3(-1.15, 0.0, 0.12), Vector3(-1.08, 2.25, 0.2), false, false)
-	m.box(Vector3(1.08, 0.0, 0.12), Vector3(1.15, 2.25, 0.2), false, false)
-	m.box(Vector3(-1.15, 2.18, 0.12), Vector3(1.15, 2.25, 0.2), false, true)
-	m.box(Vector3(-1.15, 1.1, 0.12), Vector3(1.15, 1.16, 0.2), false, true)
+	# (P2-082) the compound gate of the owner's image: two leaves, a solid sheet steel lower half (the image's rusted
+	# black panel) and spear-headed bars over it, a hasp and padlock where the leaves meet; the bars are geometry, so they
+	# cut out cleanly against the yard behind
+	var zf := 0.16
+	m.paint(M.SURF, M.OWN, Surf.paint(Surf.GATE))
+	m.face = true
+	m.front(-1.08, 0.04, -0.02, 1.0, zf + 0.012, Rect2(0.13, 0.62, 0.37, 0.31))
+	m.front(0.02, 0.04, 1.08, 1.0, zf + 0.012, Rect2(0.5, 0.62, 0.37, 0.31))
+	m.face = false
+	m.paint(M.IRON, M.ACCENT, Color(0.55, 0.55, 0.55))
+	for x0: float in [-1.1, 0.0]:
+		var x1 := x0 + 1.1
+		m.box(Vector3(x0, 0.02, zf - 0.02), Vector3(x0 + 0.05, 2.15, zf + 0.03), false, false)
+		m.box(Vector3(x1 - 0.05, 0.02, zf - 0.02), Vector3(x1, 2.15, zf + 0.03), false, false)
+		m.box(Vector3(x0, 0.98, zf - 0.02), Vector3(x1, 1.04, zf + 0.03), false, true)
+		m.box(Vector3(x0, 1.95, zf - 0.02), Vector3(x1, 2.0, zf + 0.03), false, true)
 	var x := -1.0
 	m.fine = true
 	while x < 1.05:
-		m.front(x - 0.015, 0.05, x + 0.015, 2.2, 0.2)
-		x += 0.13
+		if absf(x) > 0.06:
+			m.box(Vector3(x - 0.012, 1.0, zf - 0.012), Vector3(x + 0.012, 2.2, zf + 0.012), false, false)
+			# the spear head
+			m.quad(Vector3(x - 0.03, 2.2, zf), Vector3(x + 0.03, 2.2, zf), Vector3(x, 2.3, zf), Vector3(x, 2.3, zf))
+		x += 0.12
 	m.fine = false
+	# the hasp and the padlock where the leaves meet
+	m.paint(M.IRON, M.OWN, Color(0.42, 0.36, 0.22))
+	m.box(Vector3(-0.05, 0.9, zf + 0.03), Vector3(0.05, 1.0, zf + 0.06), false, true)
+	# the piers: rendered, bevelled, with a cap
 	m.paint(M.RENDER, M.WALL, Color(0.85, 0.85, 0.85))
-	m.box(Vector3(-1.5, 0.0, 0.0), Vector3(-1.15, 2.6, 0.3), false, false)
-	m.box(Vector3(1.15, 0.0, 0.0), Vector3(1.5, 2.6, 0.3), false, false)
+	m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(-1.15, 2.6, 0.32), 0.03)
+	m.bevel_box(Vector3(1.15, 0.0, 0.0), Vector3(1.5, 2.6, 0.32), 0.03)
+	m.paint(M.STONE, M.OWN, Color(0.72, 0.68, 0.6))
+	m.bevel_box(Vector3(-1.54, 2.6, -0.02), Vector3(-1.11, 2.72, 0.36), 0.03)
+	m.bevel_box(Vector3(1.11, 2.6, -0.02), Vector3(1.54, 2.72, 0.36), 0.03)
+	m.ground = false
 	U._band(m, M.MODULE_H - 0.1, M.MODULE_H, 0.06)
 
 

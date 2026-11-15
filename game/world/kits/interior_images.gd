@@ -3,6 +3,8 @@
 ## read by id through the asset manifest (core/asset_images.gd) on worker threads, one task per image (decode, halve to
 ## SIZE, mipmaps, S3TC), and the array is made on the main thread by `poll`. An id with no file gets a plain dim layer
 ## and `missing` names it; until the array exists the shader draws the dark stand-in interior (kit_rooms_on 0).
+## P2-082 uses the same loader for the close range surface images (kit_surfaces.gd): `ids` and `size` from the caller;
+## an image with alpha (the folding grille) is laid over a near black back first, so every layer shares one format.
 extends RefCounted
 
 const AssetImages := preload("res://core/asset_images.gd")
@@ -10,7 +12,7 @@ const Rooms := preload("res://world/kits/interior_rooms.gd")
 ## the longest side of each layer: a 2.6 m shop opening at 1.7 m fills about 1000 px of a 1080p view
 const SIZE := 1024
 
-var ids: Array = Rooms.image_ids()
+var ids: Array = []
 var images: Array = []
 var missing: Array = []
 var texture: Texture2DArray = null
@@ -20,8 +22,13 @@ var _t0 := 0
 var _root := ""
 
 
-func _init(root := "") -> void:
+var size := SIZE
+
+
+func _init(root := "", image_ids: Array = [], side := SIZE) -> void:
 	_root = root
+	ids = image_ids if not image_ids.is_empty() else Rooms.image_ids()
+	size = side
 
 
 ## Starts the loads on the worker pool (once).
@@ -42,7 +49,12 @@ func _load_one(i: int) -> void:
 		return
 	if img.get_format() != Image.FORMAT_RGBA8:
 		img.convert(Image.FORMAT_RGBA8)
-	img.resize(SIZE, SIZE, Image.INTERPOLATE_LANCZOS)
+	if img.detect_alpha() != Image.ALPHA_NONE:
+		var back := Image.create(img.get_width(), img.get_height(), false, Image.FORMAT_RGBA8)
+		back.fill(Color(0.035, 0.032, 0.03))
+		back.blend_rect(img, Rect2i(Vector2i.ZERO, img.get_size()), Vector2i.ZERO)
+		img = back
+	img.resize(size, size, Image.INTERPOLATE_LANCZOS)
 	img.generate_mipmaps()
 	img.compress(Image.COMPRESS_S3TC, Image.COMPRESS_SOURCE_SRGB)
 	images[i] = img
@@ -75,7 +87,7 @@ func poll() -> bool:
 			layers.append(img)
 		else:
 			missing.append(ids[i])
-			layers.append(_plain(ref.get_format()))
+			layers.append(_plain(ref.get_format(), size))
 	var arr := Texture2DArray.new()
 	if arr.create_from_images(layers) != OK:
 		missing = ids.duplicate()
@@ -88,8 +100,8 @@ func poll() -> bool:
 
 
 ## A dim warm grey layer in the format of the others (a room whose image is not delivered).
-static func _plain(fmt: Image.Format) -> Image:
-	var img := Image.create(SIZE, SIZE, false, Image.FORMAT_RGBA8)
+static func _plain(fmt: Image.Format, side := SIZE) -> Image:
+	var img := Image.create(side, side, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0.22, 0.2, 0.18))
 	img.generate_mipmaps()
 	if fmt != Image.FORMAT_RGBA8:

@@ -324,6 +324,9 @@ static func shutpaint(m: M, w: float, down: float) -> void:
 	# the lettering band keeps the cell's 4:1 shape at the foot of the part left down (the rest stays plain shutter)
 	var y0 := y1 - minf(top * down, (w * 2.0 - 0.04) / 3.6)
 	_sign(m, G_WALL, 1, F_SHUTTER)
+	# (P2-082) the alpha carries the shutter image's v at the shutter's top edge (kit_modules.gd _shop maps the part left
+	# down onto the image's lower part), so the shader continues the same ribs under the letters
+	m.col.a = 0.97 - minf(top * down / 1.75, 0.88)
 	var was := m.face
 	m.face = true
 	m.front(-w + 0.02, y0, w - 0.02, y1, 0.304, UV1)
@@ -503,20 +506,6 @@ static func _ac(m: M, _o: Dictionary) -> void:
 	m.front(0.66, 0.11, 1.34, 0.64, 0.505, A_AC)
 	m.paint(M.IRON, M.OWN, Color(0.35, 0.35, 0.35))
 	m.box(Vector3(0.7, 0.04, 0.05), Vector3(1.3, 0.1, 0.5), false, true)
-
-
-static func _awning(m: M, _o: Dictionary) -> void:
-	# a deep tarp on two poles over the goods spread in front of the stall (Janpath)
-	m.paint(M.CLOTH, M.ACCENT2, WHITE)
-	m.both(Vector3(-1.5, 2.75, 0.45), Vector3(1.5, 2.75, 0.45), Vector3(1.5, 2.25, 2.2), Vector3(-1.5, 2.25, 2.2))
-	m.paint(M.IRON, M.OWN, Color(0.35, 0.35, 0.35))
-	m.bar(Vector3(-1.4, 0.0, 2.15), Vector3(-1.4, 2.27, 2.15), 0.045)
-	m.bar(Vector3(1.4, 0.0, 2.15), Vector3(1.4, 2.27, 2.15), 0.045)
-	# the low table of goods under it
-	m.paint(M.WOOD, M.OWN, WHITE)
-	m.box(Vector3(-1.2, 0.0, 0.7), Vector3(1.2, 0.72, 1.6), false, false)
-	m.paint(M.CLOTH, M.ACCENT, WHITE)
-	m.box(Vector3(-1.15, 0.72, 0.75), Vector3(1.15, 0.8, 1.55), false, false)
 
 
 static func _vsign(m: M, _o: Dictionary) -> void:

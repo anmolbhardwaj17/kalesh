@@ -119,7 +119,7 @@ func test_every_module_mesh_is_finite_and_inside_its_bay() -> void:
 				out += 1
 		var codes := 0
 		for q in u2:
-			if q.x < 0.0 or q.x > float(M.ROOM) or q.y < 0.0 or q.y > 3.0:
+			if q.x < 0.0 or q.x > float(M.SURF) or q.y < 0.0 or q.y > 3.0:
 				codes += 1
 		t.ok(bad == 0 and out == 0, "%s: every vertex finite and inside the bay frame (%d bad, %d out)" % [id, bad, out])
 		t.ok(codes == 0, "%s: every part code and colour mode known (%d not)" % [id, codes])

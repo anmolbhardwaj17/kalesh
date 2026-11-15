@@ -183,7 +183,8 @@ func boot(car: Node3D) -> void:
 	core.target = car
 	if car != null:
 		await landmarks.settle(car.global_position, LANDMARK_READY_M)
-	# the shop and window room images (P2-056) load on the worker pool from boot: wait for them (8 s at most)
+	# the shop and window room images (P2-056) and the surface images (P2-082) load on the worker pool from boot: wait
+	# for them (8 s at most)
 	var rw := Time.get_ticks_msec()
 	while buildings.rooms_pending() and Time.get_ticks_msec() - rw < 8000:
 		await get_tree().process_frame
@@ -224,6 +225,9 @@ func _spawn_on_pin(pin: Dictionary) -> Dictionary:
 func _exit_tree() -> void:
 	if buildings != null and buildings.lib != null and buildings.lib.rooms != null:
 		buildings.lib.rooms.finish()
+	# (the close range surface images, P2-082, load the same way)
+	if buildings != null and buildings.lib != null and buildings.lib.surfaces != null:
+		buildings.lib.surfaces.finish()
 
 
 ## The streaming focus follows the node the player controls (the vehicle or the character on foot).
