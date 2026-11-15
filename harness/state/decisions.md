@@ -753,3 +753,16 @@ By: builder, P2-037.
 
 ## 2026-11-15: Open ground in blueprints (P2-021)
 - Lawns and plazas are `clear` rings in the area blueprint, cleared before landmark placement and checked by AREA-08. Hand-placed dressing at mission spaces goes through plot_edges.json `vendors` pins, not code. Why: the owner found buildings in the India Gate lawns; machine footprints must never stand on designed open ground.
+## 2026-11-15: The kit shader is three variants and its roughness comes from the vertex shader (P2-103)
+- `surface_b.gdshaderinc` with KIT compiles as `kit_b` (modules), `kit_surf_b` (the part code 13 quads, a `surf` surface of each module mesh, module_mesh.gd mesh_split) and `kit_shell_b` (shells, kit_shell a constant). Only kit_surf_b writes NORMAL; the kit ROUGHNESS is a flat varying from `part_rough` in vertex() (shells 0.92), so curtains, glass dust and far painted boards no longer vary it.
+- Why: with SSAO on, Godot's depth prepass runs every shader for its normal and roughness buffer; the one uber shader with a per pixel roughness and a NORMAL write paid most of its work twice. Measured city_buildings_busiest 2.69 / 2.61 ms before, 2.07 to 2.10 / 2.19 to 2.20 ms after (busiest_40m / chandni_street), draw calls 758 / 636 (were 726 / 604).
+- The 2.0 ms line is not met by about 0.1 / 0.2 ms; proposed line 2.25 ms, or a follow-up (roughness baked into UV2 so the prepass reads one attribute, a lean far module variant). perf_budgets.json is unchanged.
+By: builder, P2-103.
+
+## 2026-11-15: Finish one thing to the bar before starting the next (owner: "why are you doing this half stuff ... why not proper?")
+- Until now a look task that was clearly better than main but under the 8 bar was merged as partial and its follow-up queued behind other work, so trees, doors, vehicles and India Gate all sat at about 7 at once. From now on the follow-up of a partial is the next task in that lane, run until the bar is met (or blocked on something only the owner can give, which is then asked for at once), before a new area or system starts. Partial merges stay (nothing is lost and the play copy moves forward), but a partial is never left behind.
+- Far landmarks rendered as dark spots instead of fading into haze: P2-106.
+
+## 2026-11-15: Marketing reels set up as a standing pipeline (owner: "lets have this setup ... achievable all the time and instructions are not passed everyday")
+- Standing instructions live in files, not in daily briefs: harness/design/REELS.md (agreed rules), harness/design/CINEMATOGRAPHY.md (craft guide and storyboard format), .claude/agents/director.md (the director agent, Opus, plans and reviews each reel). Build of the camera rig and reel renderer: P2-107.
+- After the test reel is approved by the owner, the orchestrator loop gets a daily step: at about 18:00 spawn the director (PLAN), render with reel.mjs, director REVIEW, at most one re-render, ready by 18:30 for a 19:00 to 20:00 post. The render takes the heavy lock and counts toward the machine load limit.

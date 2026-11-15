@@ -853,3 +853,16 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-15 13:30 [P2-100] start (attempt 1): Doors round 3: pillar and post facets, night windows, busiest street cost
 - 2026-11-15 13:30 [P2-100] done: Partial merge. Shop piers 0.26 m and door frames 0.2 m (no more wedge facets), night windows with frame, mullions, glow falloff, curtains and per-window light colour, brick at 8.5 cm courses, wall UV along the wall, module shutters repainted per bay, Janpath cloth folds. Verifier: about 7.7 (from 7.5), better on depth, scale and night, no line under 6; typecheck, quick and door scenarios ok. city_buildings_busiest 2.6 ms vs 2 ms (from 2.84), cause measured as kit shading; budget not re-signed. Gaps in P2-103.
 - 2026-11-15 13:31 [P2-021] start (attempt 1): Area pass: India Gate and Kartavya Path
+- 2026-11-15 13:30 [P2-103] start (attempt 1): Kit buildings shading cost and last door gaps
+- 2026-11-15 14:59 [P2-104] added: Last building cost cut, lime-green weed patches, hot tube lights
+- 2026-11-15 14:59 [P2-103] done: Partial merge. Kit shader split into modules, close surfaces and shells; roughness per vertex; only surfaces write NORMAL (SSAO depth prepass ran the old shader's work twice). city_buildings_busiest 2.6 to 2.07 / 2.23 ms (budget kept at 2 ms). White blob fixed (unset texture), tube glow at shop edges, dim rooms and reflections in unlit windows. Verifier: about 7.7, not worse at 2 and 15 m, no line under 6; typecheck, test, quick ok. Gaps in P2-104.
+- 2026-11-15 15:51 [P2-105] added: Golden hour grade too strong: whole frame orange
+- 2026-11-15 16:05 [P2-106] added: Far landmark levels blend into the haze, not dark spots
+- 2026-11-15 16:06 [P2-102] moved P2 -> P2, priority 1
+- 2026-11-15 16:06 [P2-101] moved P2 -> P2, priority 1
+- 2026-11-15 16:06 order set: P2-104, P2-105, P2-106, P2-102, P2-101
+- 2026-11-15 16:06 mentor message mmwhp8wyl handled: Honest answer: the trees are not at Watch Dogs 2 or GTA V level yet (checker about 7 on shape and materials). Leaves and bark are made in code, grass is a flat shader with no 3D tufts. Help that matters most: free 3D tree, shrub and grass models (cards added) and the 8 leaf, bark and lawn images.
+- 2026-11-15 16:07 [P2-093] edited: desc+, accept+
+- 2026-11-15 16:07 [P2-093] moved P2 -> P2, priority 2
+- 2026-11-15 16:30 [P2-107] added: Reel pipeline: cinematic camera rig and reel renderer
+- 2026-11-15 16:30 order set: P2-104, P2-105, P2-107, P2-021, P2-106, P2-102, P2-101

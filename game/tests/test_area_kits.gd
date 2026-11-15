@@ -8,6 +8,7 @@ const Library := preload("res://world/kits/module_library.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
 const M := preload("res://world/kits/module_mesh.gd")
+const Modules := preload("res://world/kits/kit_modules.gd")
 const Rooms := preload("res://world/kits/interior_rooms.gd")
 const TEST_TILES := ["res://world/test_tiles/-3_-6.ktl", "res://world/test_tiles/8_-5.ktl"]
 const MB := 1048576.0
@@ -102,11 +103,16 @@ func test_every_module_mesh_is_finite_and_inside_its_bay() -> void:
 		if seen.has(mesh):
 			continue
 		seen[mesh] = true
-		# one surface (one draw a cell); a lit sign piece adds its pavement pool as a second (P2-048, Library.POOLS), a
-		# door with a bulkhead lamp its light (P2-095)
-		var lamp: bool = lib.design_of[id] == "door" and lib.light_meshes.has(mesh)
-		var want := 2 if Library.POOLS.has(lib.design_of[id]) or lamp else 1
-		t.ok(mesh.get_surface_count() == want, "%s is %d surface(s) (one draw a cell, plus a lit sign's pool or a door lamp's light)" % [id, want])
+		# one kit surface (one draw a cell), a second for the close range surfaces when it has any (P2-103, KIT_SURF); a lit
+		# sign piece adds its pavement pool (P2-048, Library.POOLS), a door with a bulkhead lamp its light (P2-095)
+		# (and an open shop front the glow of its tube lights, P2-103)
+		var lamp: bool = lib.design_of[id] in ["door", "shop"] and lib.light_meshes.has(mesh)
+		var kit_surfaces := 0
+		for si in mesh.get_surface_count():
+			if mesh.surface_get_name(si) in ["kit", "surf"]:
+				kit_surfaces += 1
+		var want := kit_surfaces + (1 if Library.POOLS.has(lib.design_of[id]) or lamp else 0)
+		t.ok(kit_surfaces >= 1 and kit_surfaces <= 2 and mesh.get_surface_count() == want, "%s is %d surface(s) (the kit's, its close range surfaces, plus a lit sign's pool or a door lamp's light)" % [id, want])
 		if mesh.get_surface_count() == 0:
 			continue
 		var a := mesh.surface_get_arrays(0)
@@ -145,6 +151,35 @@ func test_shells_show_their_kits_wall_and_surface_images() -> void:
 	for kit: String in lib.shell_materials:
 		var sm: ShaderMaterial = lib.shell_materials[kit]
 		t.ok(is_equal_approx(float(sm.get_shader_parameter("kit_surf_on")), want), "set_surfaces reaches the %s shells" % kit)
+
+
+func test_close_range_surfaces_draw_on_their_own_surface() -> void:
+	# P2-103 perf: the part code 13 quads (the owner's door, shutter, gate, step and wall images, whose relief writes NORMAL)
+	# are a surface of their own with the KIT_SURF variant; the kit surface keeps every other quad and no quad is lost
+	var lib := _lib()
+	var split := 0
+	for kit: String in lib.data.kits:
+		t.ok(lib.surf_materials.has(kit) and (lib.surf_materials[kit] as ShaderMaterial).shader == Library.SURF_SHADER, "%s has its close range material" % kit)
+	for design: String in ["shop", "door", "gate", "plain", "window"]:
+		var kit := "gali"
+		var whole := Modules.build(design, {}, kit)
+		var parts := Modules.build(design, {}, kit, true)
+		var n_whole: int = (whole.surface_get_arrays(0)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() if whole.get_surface_count() > 0 else 0
+		var n_parts := 0
+		var wrong := 0
+		for si in parts.get_surface_count():
+			var a := parts.surface_get_arrays(si)
+			var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+			var u2: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
+			var surf := parts.surface_get_name(si) == "surf"
+			n_parts += ix.size()
+			for i in range(0, ix.size(), 3):
+				if (roundi(u2[ix[i]].x) == M.SURF) != surf:
+					wrong += 1
+			if surf:
+				split += 1
+		t.ok(n_parts == n_whole and wrong == 0, "%s: the split keeps every triangle (%d of %d) and puts each on its side (%d wrong)" % [design, n_parts, n_whole, wrong])
+	t.ok(split >= 2, "doors and shops carry a close range surface (%d)" % split)
 
 
 func test_module_lods_drop_fine_detail_first() -> void:

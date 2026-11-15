@@ -131,8 +131,9 @@ const EXTRA_SHARES := {
 const UNPLACED := {"lutyens": ["wall", "gate_pier"]}
 
 
-## The mesh of one design with its options.
-static func build(design: String, o: Dictionary, kit: String) -> ArrayMesh:
+## The mesh of one design with its options (`split`: as the city draws it, the close range surfaces on a surface of
+## their own, module_mesh.gd mesh_split).
+static func build(design: String, o: Dictionary, kit: String, split := false) -> ArrayMesh:
 	var m := M.new()
 	match design:
 		"shop": _shop(m, o, kit)
@@ -184,7 +185,7 @@ static func build(design: String, o: Dictionary, kit: String) -> ArrayMesh:
 		"gate_pier": P._gate_pier(m, o)
 		_:
 			U._blank(m, o)
-	return m.mesh()
+	return m.mesh_split() if split else m.mesh()
 
 
 # ------------------------------------------------------------------ columns
@@ -204,6 +205,17 @@ static func _column(m: M, x: float, z: float, y0: float, y1: float, r: float) ->
 
 
 # ------------------------------------------------------------------ ground floor
+
+
+## The tube lights of an open shop front (none on a glass front): [x, y0, y1, z, dir] each, kit_pieces.gd tube.
+static func shop_tubes(o: Dictionary) -> Array:
+	if o.get("glass", false):
+		return []
+	var w := 1.15 if o.get("narrow", false) else 1.3
+	var top := 2.55
+	var down: float = o.get("shutter", 0.2)
+	var ty1 := minf(1.95, top - 0.22 - top * down - 0.08)
+	return [[-w, 0.8, ty1, 0.12, 1.0], [w, 0.8, ty1, 0.12, -1.0]]
 
 
 static func _shop(m: M, o: Dictionary, kit := "") -> void:
@@ -262,9 +274,8 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 	m.paint(M.SURF, M.OWN, Surf.paint(int(Surf.STEPS.get(kit, Surf.STEP_STONE)), Surf.NONE, 0.0, true))
 	m.bevel_box(Vector3(-w, 0.0, 0.0), Vector3(w, 0.18, 0.55), 0.03, 0.9)
 	# the shop's tube lights, upright on the jambs under the shutter (goods out front are pieces: kit_goods.gd)
-	var ty1 := minf(1.95, top - 0.22 - top * down - 0.08)
-	P.tube(m, -w, 0.8, ty1, 0.12, 1.0)
-	P.tube(m, w, 0.8, ty1, 0.12, -1.0)
+	for t: Array in shop_tubes(o):
+		P.tube(m, t[0], t[1], t[2], t[3], t[4])
 	# the electricity meter on the left pilaster, its cable up the wall to the bundle over the fronts (P2-082)
 	if kit in ["gali", "bazaar", "hardware", "hotel", "market"]:
 		SF.meter(m, -1.5 + (1.5 - w) * 0.5, 1.55, top + 0.12, SHOP_PIER_Z)

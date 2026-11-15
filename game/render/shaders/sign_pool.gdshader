@@ -21,6 +21,8 @@ varying float lit;
 varying vec3 wn;
 // a halo quad (P2-095, a door's bulkhead lamp: kit_pieces.gd door_light), painted black; pools and spills are white
 varying float halo;
+// (P2-103) a tube light's glow (kit_pieces.gd tube_glow): a halo quad painted green, a strip along its v
+varying float tubeh;
 
 float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -38,6 +40,7 @@ void vertex() {
 	}
 	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	halo = COLOR.r < 0.5 ? 1.0 : 0.0;
+	tubeh = COLOR.g > 0.5 ? 1.0 : 0.0;
 	if (kit_night <= 0.001 || lit < 0.5) {
 		// by day (or for an unlit vertical sign) the quad collapses to a point: no pixel is drawn at all
 		VERTEX = vec3(0.0);
@@ -61,6 +64,11 @@ void fragment() {
 		// car, a wall) and faded close to the camera, where a real eye sees the globe, not a haze
 		vec2 c = UV * 2.0 - 1.0;
 		float r2 = dot(c, c);
+		if (tubeh > 0.5) {
+			// (a tube: the distance from its line, round at its two ends; the quad is 0.34 m wide)
+			float e = max(abs(c.y) - 0.84, 0.0) / 0.16;
+			r2 = c.x * c.x + e * e;
+		}
 		float core = exp(-r2 * 9.0);
 		float skirt = pow(clamp(1.0 - sqrt(r2), 0.0, 1.0), 2.0);
 		// (a real depth test: the quad stands free of any surface, and a halo must never show through a wall)
