@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T00:29:46.967Z",
+  "updated": "2026-11-15T01:20:12.977Z",
   "phases": [
     {
       "id": "P0",
@@ -2659,7 +2659,7 @@
       "id": "P2-016",
       "phase": "P2",
       "title": "Hero roads 2: Janpath, Kartavya Path and the India Gate hexagon",
-      "desc": "The next hero roads of the owner's list inside the pilot: Janpath with its market edge; Kartavya Path with its lawns, water channels, lamp posts and bollards; the India Gate hexagon with its radial avenues and their Lutyens avenue trees; and the garden edge of the India Gate lawns. Specs with references from the janpath and india_gate_kartavya_path sheets, the same rules as P2-015. Pillar: the city opens up (India Gate at the end of Kartavya Path is a first-sight moment).",
+      "desc": "The next hero roads of the owner's list inside the pilot: Janpath with its market edge; Kartavya Path with its lawns, water channels, lamp posts and bollards; the India Gate hexagon with its radial avenues and their Lutyens avenue trees; and the garden edge of the India Gate lawns. Specs with references from the janpath and india_gate_kartavya_path sheets, the same rules as P2-015. Pillar: the city opens up (India Gate at the end of Kartavya Path is a first-sight moment).  Owner 2026-11-15: the India Gate hexagon and Kartavya Path must read as open lawns with walks, benches and canals; coordinate with P2-021.",
       "accept": [
         "The spec check passes and the bake equals the spec for every road (test); avenue tree spacing is within 15% of the spec",
         "Gate counts on these roads are 0",
@@ -2810,14 +2810,15 @@
         "P2-016"
       ],
       "agent": "builder",
-      "priority": 3,
+      "priority": 1,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
       "notes": [
         "Anmol 2026-11-13: write this area's blueprint (harness/data/blueprints/) from photos; the area must read in its own style (for CP: the uniform two storey white colonnade ring, towers behind the outer circle), not as raw OSM shapes. Acceptance: side by side of a reference photo and the same view in game.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
-        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch."
+        "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch.",
+        "Owner 2026-11-15 walking near India Gate in game: buildings stand inside the India Gate lawns, which must not exist; the C-Hexagon and Kartavya Path are open lawns with a proper boundary (low stone bollards with chains, hedges), red granite walks, benches, lamp posts, trees, vendors, the canals (boat ponds) on both sides with stone edges and bridges, the canopy, the National War Memorial. Build from the P2-078 layout study (india_gate_kartavya_path_layout.md: canals not read at street level, bare sand verges) plus new dated street photos; remove every building inside the lawns (a check: no building footprint inside the hexagon and axis lawn polygons). Also: the edge toward the Lutyens bungalow zone blends gradually (white plaster, hedges, avenue trees) so the later D05 district continues it without a seam."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus"
@@ -5550,11 +5551,12 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-14T20:49:57.349Z",
-      "model": "opus"
+      "model": "opus",
+      "started": "2026-11-15T01:20:12.976Z"
     },
     {
       "id": "P2-083",
@@ -5784,6 +5786,23 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T00:29:10.818Z"
+    },
+    {
+      "id": "P2-093",
+      "phase": "P2",
+      "title": "Billboards and advertising: hoardings, wall ads, banners with parody films, the story's parties and invented brands",
+      "desc": "Owner 2026-11-15. Structures placed by area from the layout studies and photos: big unipole and gantry hoardings on flyovers and arterials (ITO, Ring Road, Pragati Maidan, NH-48), rooftop hoardings (Paharganj, Karol Bagh), bus shelter ad panels, Metro pillar wraps, building wraps on CP and Janpath, flex banners on poles and railings, wall-painted ads and posters in the old city; each with real material, frame, lights for night (lit from below or backlit), weathering, torn and layered flex. Content system: categories with weights per area: parody films (Bollywood style, invented titles and stars, no real actors or posters), the story's invented parties and campaigns (Sethi's 'Dilli 2040' and rivals, GAME.md respect rule: no real party, symbol, colours combination or leader), invented brands (harness/design/areas/parody_names.md), coaching centres (Laxmi Nagar), real estate, mobile plans, government notices. Story-reactive: the political boards change by act (campaign, counting day, Dilli 2040 demolition notices, then the wanted posters of Bittu, Meera and Danny in Act 4). Placeholder art procedural until the owner's images arrive; the art-director writes image cards in batches (films, parties, brands) when a card agent slot is free. Never on a road, a door, a window or a sign (clearance check P2-064).",
+      "accept": [
+        "Perf in budget; typecheck, test:godot and quick green"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T00:43:02.043Z"
     }
   ]
 }
