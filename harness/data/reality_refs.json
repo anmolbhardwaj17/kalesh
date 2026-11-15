@@ -1,0 +1,880 @@
+{
+  "_doc": "Reference photos of the reality match (P2-069, tools/reality/refs.mjs): per catalog id the kept photos (file in harness/design/reference/reality/<id>/, the Commons page, the date with its basis: exif = taken, upload = uploaded, author, licence). Merged into harness/data/reality_catalog.json.",
+  "refs": {
+    "plot_bins": [
+      {
+        "file": "harness/design/reference/reality/plot_bins/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:State_Highway_57_(4_September_2026).jpg",
+        "date": "2026",
+        "basis": "exif",
+        "author": "Sbb1413",
+        "lic": "CC BY-SA 3.0",
+        "title": "State Highway 57 (4 September 2026).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_bins/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Dustbins_near_Necklace_Road.jpg",
+        "date": "2023-05-01",
+        "basis": "exif",
+        "author": "Kritzolina",
+        "lic": "CC BY-SA 4.0",
+        "title": "Dustbins near Necklace Road.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_bins/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Dust_bin_(2026,_Bengaluru).jpg",
+        "date": "2026-10-17",
+        "basis": "exif",
+        "author": "Gpkp",
+        "lic": "CC BY-SA 4.0",
+        "title": "Dust bin (2026, Bengaluru).jpg"
+      }
+    ],
+    "plot_booth": [
+      {
+        "file": "harness/design/reference/reality/plot_booth/06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Amber,_India_(23611383725).jpg",
+        "date": "2015-11-27",
+        "basis": "exif",
+        "author": "Juan Antonio Segal from Madrid, Spain",
+        "lic": "CC BY 2.0",
+        "title": "Amber, India (23611383725).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_booth/07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Rohini-Toll-Plaza.jpg",
+        "date": "2015-06-06",
+        "basis": "exif",
+        "author": "Rsrikanth05",
+        "lic": "CC BY-SA 4.0",
+        "title": "Rohini-Toll-Plaza.jpg"
+      }
+    ],
+    "plot_guard_hut": [
+      {
+        "file": "harness/design/reference/reality/plot_guard_hut/plot_booth_07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Rohini-Toll-Plaza.jpg",
+        "date": "2015-06-06",
+        "basis": "exif",
+        "author": "Rsrikanth05",
+        "lic": "CC BY-SA 4.0",
+        "title": "Rohini-Toll-Plaza.jpg"
+      }
+    ],
+    "plot_barricade": [
+      {
+        "file": "harness/design/reference/reality/plot_barricade/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Graffiti_on_police_barricades_no_nrc_caa_road_blocked_for_protesters_who_have_been_sitting_for_over_three_weeks_in_background_New_Delhi_7_Jan_2020.jpg",
+        "date": "2020-01-07",
+        "basis": "exif",
+        "author": "DiplomatTesterMan",
+        "lic": "CC BY-SA 4.0",
+        "title": "Graffiti on police barricades no nrc caa road blocked for protesters who have been sitting for over three weeks in background New Delhi 7 Jan 2020.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_barricade/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Delhi_Police%27s_Barricade.jpeg",
+        "date": "2017-09-16",
+        "basis": "upload",
+        "author": "Sidheeq",
+        "lic": "CC BY-SA 3.0",
+        "title": "Delhi Police's Barricade.jpeg"
+      }
+    ],
+    "plot_bench": [
+      {
+        "file": "harness/design/reference/reality/plot_bench/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:An_old_bench_inside_IIIT-H_Campus,_Hyderabad,_Telengana.jpg",
+        "date": "2026-07-11",
+        "basis": "exif",
+        "author": "Amitabha Gupta",
+        "lic": "CC BY 4.0",
+        "title": "An old bench inside IIIT-H Campus, Hyderabad, Telengana.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_bench/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Sit_on_the_platform.jpg",
+        "date": "2026",
+        "basis": "exif",
+        "author": "Julyro",
+        "lic": "CC0",
+        "title": "Sit on the platform.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_bench/06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A7%8D%E0%A6%AF_%E0%A6%AA%E0%A6%A5.jpg",
+        "date": "2023-08-13",
+        "basis": "exif",
+        "author": "শরদিন্দু ভট্টাচার্য্য",
+        "lic": "CC BY-SA 4.0",
+        "title": "কর্তব্য পথ.jpg"
+      }
+    ],
+    "plot_lamp_lantern": [
+      {
+        "file": "harness/design/reference/reality/plot_lamp_lantern/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A7%8D%E0%A6%AF_%E0%A6%AA%E0%A6%A5_%E0%A7%A8.jpg",
+        "date": "2023-08-13",
+        "basis": "exif",
+        "author": "শরদিন্দু ভট্টাচার্য্য",
+        "lic": "CC BY-SA 4.0",
+        "title": "কর্তব্য পথ ২.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_lamp_lantern/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A7%8D%E0%A6%AF_%E0%A6%AA%E0%A6%A5_%E0%A7%A9.jpg",
+        "date": "2023-08-13",
+        "basis": "exif",
+        "author": "শরদিন্দু ভট্টাচার্য্য",
+        "lic": "CC BY-SA 4.0",
+        "title": "কর্তব্য পথ ৩.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_lamp_lantern/07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Kartavya_Path_in_the_evening_in_New_Delhi_05.jpg",
+        "date": "2022-09-12",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Kartavya Path in the evening in New Delhi 05.jpg"
+      }
+    ],
+    "plot_generator": [
+      {
+        "file": "harness/design/reference/reality/plot_generator/02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:KOEL_Green_-_Diesel_Generator_Set_-_Kolkata_2018-01-17_7592.JPG",
+        "date": "2018-01-17",
+        "basis": "exif",
+        "author": "Biswarup Ganguly",
+        "lic": "CC BY 3.0",
+        "title": "KOEL Green - Diesel Generator Set - Kolkata 2018-01-17 7592.JPG"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_generator/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Kirloskar_-_Silent_Diesel_Generator_Set_-_Kolkata_2017-12-12_6083.JPG",
+        "date": "2017-12-12",
+        "basis": "exif",
+        "author": "Biswarup Ganguly",
+        "lic": "CC BY 3.0",
+        "title": "Kirloskar - Silent Diesel Generator Set - Kolkata 2017-12-12 6083.JPG"
+      }
+    ],
+    "plot_gate": [
+      {
+        "file": "harness/design/reference/reality/plot_gate/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Boys_hostel_(92096).jpg",
+        "date": "2026",
+        "basis": "exif",
+        "author": "The social view",
+        "lic": "CC BY-SA 4.0",
+        "title": "Boys hostel (92096).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_gate/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Kalka_Mandir,_Delhi-1070.jpg",
+        "date": "2024-10-15",
+        "basis": "exif",
+        "author": "Immanuelle",
+        "lic": "CC BY 4.0",
+        "title": "Kalka Mandir, Delhi-1070.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_gate/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Side_entrance_to_Shree_Atal_Park.jpg",
+        "date": "2023",
+        "basis": "exif",
+        "author": "Contrapunctus-1",
+        "lic": "CC0",
+        "title": "Side entrance to Shree Atal Park.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_gate/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Marginalised_child_in_Delhi.jpg",
+        "date": "2019-03-27",
+        "basis": "exif",
+        "author": "Banswalhemant",
+        "lic": "CC BY-SA 4.0",
+        "title": "Marginalised child in Delhi.jpg"
+      }
+    ],
+    "plot_stand_sign": [
+      {
+        "file": "harness/design/reference/reality/plot_stand_sign/02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Samalka_extension.jpg",
+        "date": "2025-02-03",
+        "basis": "exif",
+        "author": "Zuck",
+        "lic": "CC0",
+        "title": "Samalka extension.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_stand_sign/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Sikandar_Lodi%E2%80%99s_tomb_15.jpg",
+        "date": "2018-10-05",
+        "basis": "exif",
+        "author": "Indrajit Das",
+        "lic": "CC BY-SA 3.0",
+        "title": "Sikandar Lodi’s tomb 15.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_stand_sign/06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Tomb_of_Safdar_Jang_35.jpg",
+        "date": "2018-10-05",
+        "basis": "exif",
+        "author": "Indrajit Das",
+        "lic": "CC BY-SA 4.0",
+        "title": "Tomb of Safdar Jang 35.jpg"
+      }
+    ],
+    "plot_fuel_kiosk": [
+      {
+        "file": "harness/design/reference/reality/plot_fuel_kiosk/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Hindustan_Petrolium_filling_station_chullimanoor.jpg",
+        "date": "2026",
+        "basis": "exif",
+        "author": "Manukrishnan80",
+        "lic": "CC BY-SA 4.0",
+        "title": "Hindustan Petrolium filling station chullimanoor.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_fuel_kiosk/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Hindustan_Petroleum_Fuel_Filling_Station_(Auto_Care_Centre_-_Old_Airport).jpg",
+        "date": "2026",
+        "basis": "exif",
+        "author": "Dr. Chinchu C.",
+        "lic": "CC BY 4.0",
+        "title": "Hindustan Petroleum Fuel Filling Station (Auto Care Centre - Old Airport).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_fuel_kiosk/06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Cng,ag%26p,_Pratham.jpg",
+        "date": "2026",
+        "basis": "exif",
+        "author": "Sujithshivam511",
+        "lic": "CC BY-SA 4.0",
+        "title": "Cng,ag&p, Pratham.jpg"
+      }
+    ],
+    "parked_hatch": [
+      {
+        "file": "harness/design/reference/reality/parked_hatch/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Car_on_the_platform.jpg",
+        "date": "2018-04-04",
+        "basis": "exif",
+        "author": "Gausanchennai",
+        "lic": "CC BY-SA 4.0",
+        "title": "Car on the platform.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/parked_hatch/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%81%E0%A4%A4%E0%A5%80_%E0%A4%B8%E0%A5%81%E0%A4%9C%E0%A4%BC%E0%A5%81%E0%A4%95%E0%A5%80_%E0%A4%95%E0%A5%80_%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BF%E0%A4%AB%E0%A5%8D%E0%A4%9F_%E0%A4%A1%E0%A4%BF%E0%A4%9C%E0%A4%BC%E0%A4%BE%E0%A4%AF%E0%A4%B0.jpg",
+        "date": "2018",
+        "basis": "exif",
+        "author": "Ameykaran",
+        "lic": "CC BY-SA 3.0",
+        "title": "मारुती सुज़ुकी की स्विफ्ट डिज़ायर.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/parked_hatch/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:AC_Taxi_(25_February_2024).jpg",
+        "date": "2024-02-25",
+        "basis": "exif",
+        "author": "This photograph is created by Sbb1413. All photographs creat",
+        "lic": "CC BY 4.0",
+        "title": "AC Taxi (25 February 2024).jpg"
+      }
+    ],
+    "parked_scooter": [
+      {
+        "file": "harness/design/reference/reality/parked_scooter/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Zomato_delivery_partner_on_a_Yulu_bike.jpg",
+        "date": "2026",
+        "basis": "exif",
+        "author": "SerChevalerie",
+        "lic": "CC0",
+        "title": "Zomato delivery partner on a Yulu bike.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/parked_scooter/02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Pondicherry-WUS02356.jpg",
+        "date": "2025-02-23",
+        "basis": "exif",
+        "author": "Rainer Halama",
+        "lic": "CC BY-SA 4.0",
+        "title": "Pondicherry-WUS02356.jpg"
+      }
+    ],
+    "parked_auto": [
+      {
+        "file": "harness/design/reference/reality/parked_auto/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Bajaj_RE.jpg",
+        "date": "2025-09-07",
+        "basis": "exif",
+        "author": "Calreyn88",
+        "lic": "CC BY 4.0",
+        "title": "Bajaj RE.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/parked_auto/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:2023_Bajaj_RE45_Compact.jpg",
+        "date": "2024-08-04",
+        "basis": "exif",
+        "author": "Calreyn88",
+        "lic": "CC BY-SA 4.0",
+        "title": "2023 Bajaj RE45 Compact.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/parked_auto/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:%E0%B4%AA%E0%B5%8A%E0%B4%A8%E0%B5%8D%E0%B4%A8%E0%B4%BE%E0%B4%A8%E0%B4%BF_1zcc_26.jpg",
+        "date": "2022-08-21",
+        "basis": "exif",
+        "author": "Anish nellickal",
+        "lic": "CC BY-SA 4.0",
+        "title": "പൊന്നാനി 1zcc 26.jpg"
+      }
+    ],
+    "parked_taxi": [
+      {
+        "file": "harness/design/reference/reality/parked_taxi/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Taxi_area_Indira_Gandhi_International_Airport.jpg",
+        "date": "2023-03-18",
+        "basis": "exif",
+        "author": "Davide Mauro",
+        "lic": "CC BY-SA 4.0",
+        "title": "Taxi area Indira Gandhi International Airport.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/parked_taxi/parked_hatch_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:AC_Taxi_(25_February_2024).jpg",
+        "date": "2024-02-25",
+        "basis": "exif",
+        "author": "This photograph is created by Sbb1413. All photographs creat",
+        "lic": "CC BY 4.0",
+        "title": "AC Taxi (25 February 2024).jpg"
+      }
+    ],
+    "parked_erick": [
+      {
+        "file": "harness/design/reference/reality/parked_erick/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:A_packed_E-Rickshaw_in_Delhi.jpg",
+        "date": "2025-12-27",
+        "basis": "exif",
+        "author": "Nitin Maletha",
+        "lic": "CC BY-SA 4.0",
+        "title": "A packed E-Rickshaw in Delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/parked_erick/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Station_Road,_Tanakpur.jpg",
+        "date": "2021",
+        "basis": "exif",
+        "author": "ArmouredCyborg",
+        "lic": "CC BY-SA 4.0",
+        "title": "Station Road, Tanakpur.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/parked_erick/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Darbhanga_junction.jpg",
+        "date": "2019-06-09",
+        "basis": "exif",
+        "author": "Tanmay Jha",
+        "lic": "CC BY-SA 4.0",
+        "title": "Darbhanga junction.jpg"
+      }
+    ],
+    "wall_compound": [
+      {
+        "file": "harness/design/reference/reality/wall_compound/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Boundary_wall_of_Ganga_Vihar,_Marine_Drive,_Mumbai.jpg",
+        "date": "2024",
+        "basis": "exif",
+        "author": "DesiBoy101",
+        "lic": "CC BY 4.0",
+        "title": "Boundary wall of Ganga Vihar, Marine Drive, Mumbai.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/wall_compound/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Walls_of_Yerwada.jpg",
+        "date": "2021-10-30",
+        "basis": "exif",
+        "author": "Contributers2020",
+        "lic": "CC BY-SA 4.0",
+        "title": "Walls of Yerwada.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/wall_compound/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Boundary_wall_of_Sonawala_building,_Marine_Drive,_Mumbai.jpg",
+        "date": "2024",
+        "basis": "exif",
+        "author": "DesiBoy101",
+        "lic": "CC BY 4.0",
+        "title": "Boundary wall of Sonawala building, Marine Drive, Mumbai.jpg"
+      }
+    ],
+    "wall_railing": [
+      {
+        "file": "harness/design/reference/reality/wall_railing/06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:The_ruins_of_Feroz_Shah_Kotla_at_Delhi_32.jpg",
+        "date": "2017-09-11",
+        "basis": "exif",
+        "author": "KEVCHOW",
+        "lic": "CC BY-SA 4.0",
+        "title": "The ruins of Feroz Shah Kotla at Delhi 32.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/wall_railing/07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Qutub_Minar_Close_View.jpg",
+        "date": "2017-09-10",
+        "basis": "exif",
+        "author": "Tarun Bhardwaj",
+        "lic": "CC BY-SA 4.0",
+        "title": "Qutub Minar Close View.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/wall_railing/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Delhi_Gate_Delhi.jpg",
+        "date": "2017-09-13",
+        "basis": "exif",
+        "author": "Bibek Raj Pandeya",
+        "lic": "CC BY-SA 4.0",
+        "title": "Delhi Gate Delhi.jpg"
+      }
+    ],
+    "wall_chain": [
+      {
+        "file": "harness/design/reference/reality/wall_chain/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A7%8D%E0%A6%AF_%E0%A6%AA%E0%A6%A5_%E0%A7%A8.jpg",
+        "date": "2023-08-13",
+        "basis": "exif",
+        "author": "শরদিন্দু ভট্টাচার্য্য",
+        "lic": "CC BY-SA 4.0",
+        "title": "কর্তব্য পথ ২.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/wall_chain/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A7%8D%E0%A6%AF_%E0%A6%AA%E0%A6%A5_%E0%A7%A9.jpg",
+        "date": "2023-08-13",
+        "basis": "exif",
+        "author": "শরদিন্দু ভট্টাচার্য্য",
+        "lic": "CC BY-SA 4.0",
+        "title": "কর্তব্য পথ ৩.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/wall_chain/kit_board_06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:School_of_Distance_Education_Building_01.jpg",
+        "date": "2024-02-18",
+        "basis": "exif",
+        "author": "A.Murali",
+        "lic": "CC BY-SA 4.0",
+        "title": "School of Distance Education Building 01.jpg"
+      }
+    ],
+    "veg_tree_neem": [
+      {
+        "file": "harness/design/reference/reality/veg_tree_neem/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Flora_of_Viswanagar_in_Guntur_district_05.jpg",
+        "date": "2025-09-21",
+        "basis": "exif",
+        "author": "Rajasekhar1961",
+        "lic": "CC0",
+        "title": "Flora of Viswanagar in Guntur district 05.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/veg_tree_neem/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Flora_of_Viswanagar_in_Guntur_district_06.jpg",
+        "date": "2025-09-21",
+        "basis": "exif",
+        "author": "Rajasekhar1961",
+        "lic": "CC0",
+        "title": "Flora of Viswanagar in Guntur district 06.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/veg_tree_neem/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Jogulamba_temple_tour_2026_January_09.jpg",
+        "date": "2026-01-25",
+        "basis": "exif",
+        "author": "Rajasekhar1961",
+        "lic": "CC0",
+        "title": "Jogulamba temple tour 2026 January 09.jpg"
+      }
+    ],
+    "veg_bush_bougainvillea": [
+      {
+        "file": "harness/design/reference/reality/veg_bush_bougainvillea/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Bougainvillea_on_a_old_wall_02.jpg",
+        "date": "2025-01-14",
+        "basis": "exif",
+        "author": "AjayDas",
+        "lic": "CC BY-SA 4.0",
+        "title": "Bougainvillea on a old wall 02.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/veg_bush_bougainvillea/02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:GJ25N-01-N_Sabarmati_Ashram_Bougainvillea_flowers_3D.jpg",
+        "date": "2025-11-23",
+        "basis": "exif",
+        "author": "VasuVR",
+        "lic": "CC BY 4.0",
+        "title": "GJ25N-01-N Sabarmati Ashram Bougainvillea flowers 3D.jpg"
+      }
+    ],
+    "veg_bush_hedge": [
+      {
+        "file": "harness/design/reference/reality/veg_bush_hedge/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Purana_Qila_(Q1151529)_-New_Delhi_-N-DL-37_1.jpg",
+        "date": "2019-09-23",
+        "basis": "exif",
+        "author": "Pawan.kamrani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Purana Qila (Q1151529) -New Delhi -N-DL-37 1.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/veg_bush_hedge/07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Old_Fort(purana_qila)_Delhi.jpg",
+        "date": "2017-09-13",
+        "basis": "exif",
+        "author": "Bibek Raj Pandeya",
+        "lic": "CC BY-SA 4.0",
+        "title": "Old Fort(purana qila) Delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/veg_bush_hedge/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:View_of_Qutub_Minar_(1).jpg",
+        "date": "2019-07-04",
+        "basis": "exif",
+        "author": "Syed Sajidul Islam",
+        "lic": "CC BY-SA 4.0",
+        "title": "View of Qutub Minar (1).jpg"
+      }
+    ],
+    "lamp_street_pole": [
+      {
+        "file": "harness/design/reference/reality/lamp_street_pole/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Karaikudi_-_Madurai_Road.jpg",
+        "date": "2026-10-14",
+        "basis": "exif",
+        "author": "Lone wanderer siya",
+        "lic": "CC BY 4.0",
+        "title": "Karaikudi - Madurai Road.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/lamp_street_pole/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Twilight_over_Coastal_Bridge_with_Cloudscape_and_Streetlights.jpg",
+        "date": "2025-05-29",
+        "basis": "exif",
+        "author": "HEadlot7",
+        "lic": "CC BY-SA 4.0",
+        "title": "Twilight over Coastal Bridge with Cloudscape and Streetlights.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/lamp_street_pole/06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Street_Lamp_2.jpg",
+        "date": "2025-02-07",
+        "basis": "exif",
+        "author": "Ankurpandey2115",
+        "lic": "CC BY 4.0",
+        "title": "Street Lamp 2.jpg"
+      }
+    ],
+    "kit_shop": [
+      {
+        "file": "harness/design/reference/reality/kit_shop/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
+        "date": "2025-04-03",
+        "basis": "exif",
+        "author": "Pecha tenzin",
+        "lic": "CC0",
+        "title": "Chandni Chowk Area.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_shop/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Old_Delhi_market,_Jama_Masjid.jpg",
+        "date": "2024-03-25",
+        "basis": "exif",
+        "author": "Benison P Baby",
+        "lic": "CC BY-SA 4.0",
+        "title": "Old Delhi market, Jama Masjid.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_shop/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:32_-_Old_Delhi_Chandni_Chowk.jpg",
+        "date": "2026-02-16",
+        "basis": "exif",
+        "author": "Misa.stefanovic.07",
+        "lic": "CC BY-SA 4.0",
+        "title": "32 - Old Delhi Chandni Chowk.jpg"
+      }
+    ],
+    "kit_door": [
+      {
+        "file": "harness/design/reference/reality/kit_door/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Gate_of_sher_mandal,_old_fort_delhi.jpg",
+        "date": "2022-08-19",
+        "basis": "exif",
+        "author": "Mahi zahidi",
+        "lic": "CC BY-SA 4.0",
+        "title": "Gate of sher mandal, old fort delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_door/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Narrow_Lane_of_Ballimaran,_Old_Delhi_(Gali-E-Ghalib).jpg",
+        "date": "2025-11-01",
+        "basis": "exif",
+        "author": "Shadabgdg",
+        "lic": "CC BY-SA 4.0",
+        "title": "Narrow Lane of Ballimaran, Old Delhi (Gali-E-Ghalib).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_door/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:PwD_1.JPG",
+        "date": "2015-12-18",
+        "basis": "exif",
+        "author": "Rajeev Kumar",
+        "lic": "CC BY-SA 4.0",
+        "title": "PwD 1.JPG"
+      }
+    ],
+    "kit_shutpaint": [
+      {
+        "file": "harness/design/reference/reality/kit_shutpaint/02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Street_Scenes_and_Temples_of_Mathura_%26_Vrindavan_003.jpg",
+        "date": "2024-09-28",
+        "basis": "exif",
+        "author": "Shoot stufz",
+        "lic": "CC BY-SA 4.0",
+        "title": "Street Scenes and Temples of Mathura & Vrindavan 003.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_shutpaint/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:01_-_Old_Delhi_Bazaar.jpg",
+        "date": "2026-02-07",
+        "basis": "exif",
+        "author": "Misa.stefanovic.07",
+        "lic": "CC BY-SA 4.0",
+        "title": "01 - Old Delhi Bazaar.jpg"
+      }
+    ],
+    "kit_awning": [
+      {
+        "file": "harness/design/reference/reality/kit_awning/kit_shop_05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Old_Delhi_market,_Jama_Masjid.jpg",
+        "date": "2024-03-25",
+        "basis": "exif",
+        "author": "Benison P Baby",
+        "lic": "CC BY-SA 4.0",
+        "title": "Old Delhi market, Jama Masjid.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_awning/kit_shop_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
+        "date": "2025-04-03",
+        "basis": "exif",
+        "author": "Pecha tenzin",
+        "lic": "CC0",
+        "title": "Chandni Chowk Area.jpg"
+      }
+    ],
+    "kit_board": [
+      {
+        "file": "harness/design/reference/reality/kit_board/kit_shop_05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Old_Delhi_market,_Jama_Masjid.jpg",
+        "date": "2024-03-25",
+        "basis": "exif",
+        "author": "Benison P Baby",
+        "lic": "CC BY-SA 4.0",
+        "title": "Old Delhi market, Jama Masjid.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_board/kit_shop_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
+        "date": "2025-04-03",
+        "basis": "exif",
+        "author": "Pecha tenzin",
+        "lic": "CC0",
+        "title": "Chandni Chowk Area.jpg"
+      }
+    ],
+    "kit_vboard": [
+      {
+        "file": "harness/design/reference/reality/kit_vboard/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Diwali_market_at_Pahar_ganj_Delhi_02.jpg",
+        "date": "2024-10-28",
+        "basis": "exif",
+        "author": "Goutam1962",
+        "lic": "CC BY-SA 4.0",
+        "title": "Diwali market at Pahar ganj Delhi 02.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_vboard/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Evening_at_paharganj.jpg",
+        "date": "2019-03-15",
+        "basis": "exif",
+        "author": "Kushared",
+        "lic": "CC BY-SA 4.0",
+        "title": "Evening at paharganj.jpg"
+      }
+    ],
+    "kit_balcony": [
+      {
+        "file": "harness/design/reference/reality/kit_balcony/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:A_building_image.jpg",
+        "date": "2024-03-17",
+        "basis": "exif",
+        "author": "Luckyyadav1million",
+        "lic": "CC BY-SA 4.0",
+        "title": "A building image.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_balcony/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Balcony_of_building_Instruction_Publique_on_Puducherry_streets.jpg",
+        "date": "2025-05-03",
+        "basis": "exif",
+        "author": "iMahesh",
+        "lic": "CC BY-SA 4.0",
+        "title": "Balcony of building Instruction Publique on Puducherry streets.jpg"
+      }
+    ],
+    "kit_ac": [
+      {
+        "file": "harness/design/reference/reality/kit_ac/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Air_cooler_outlets_at_SBI_munnekollala.._.jpg",
+        "date": "2021",
+        "basis": "exif",
+        "author": "Gangaasoonu",
+        "lic": "CC BY-SA 4.0",
+        "title": "Air cooler outlets at SBI munnekollala.. .jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_ac/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:02_-_Old_Delhi_Bazaar.jpg",
+        "date": "2026-02-07",
+        "basis": "exif",
+        "author": "Misa.stefanovic.07",
+        "lic": "CC BY-SA 4.0",
+        "title": "02 - Old Delhi Bazaar.jpg"
+      }
+    ],
+    "kit_stair": [
+      {
+        "file": "harness/design/reference/reality/kit_stair/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:The_wall_in_Delhi.jpg",
+        "date": "2026-03-22",
+        "basis": "exif",
+        "author": "Puru.singh96",
+        "lic": "CC BY-SA 4.0",
+        "title": "The wall in Delhi.jpg"
+      }
+    ],
+    "kit_tank": [
+      {
+        "file": "harness/design/reference/reality/kit_tank/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Plumbex_India_2026,_Bangalore_International_Exhibition_Centre_101.jpg",
+        "date": "2026-04-17",
+        "basis": "exif",
+        "author": "Gpkp",
+        "lic": "CC BY-SA 4.0",
+        "title": "Plumbex India 2026, Bangalore International Exhibition Centre 101.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_tank/02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Plumbex_India_2026,_Bangalore_International_Exhibition_Centre_162.jpg",
+        "date": "2026-04-17",
+        "basis": "exif",
+        "author": "Gpkp",
+        "lic": "CC BY-SA 4.0",
+        "title": "Plumbex India 2026, Bangalore International Exhibition Centre 162.jpg"
+      }
+    ],
+    "bus_stop": [
+      {
+        "file": "harness/design/reference/reality/bus_stop/kit_ac_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Quest_Mall_AC_Bus_Shelter_-_Syed_Amir_Ali_Avenue_-_Kolkata_2017-07-15_1575.JPG",
+        "date": "2017-07-15",
+        "basis": "exif",
+        "author": "Biswarup Ganguly",
+        "lic": "CC BY 3.0",
+        "title": "Quest Mall AC Bus Shelter - Syed Amir Ali Avenue - Kolkata 2017-07-15 1575.JPG"
+      }
+    ],
+    "infra_fly_t1_piers": [
+      {
+        "file": "harness/design/reference/reality/infra_fly_t1_piers/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Dabri,_New_Delhi-3.jpg",
+        "date": "2026-08-20",
+        "basis": "exif",
+        "author": "VartamanVarta",
+        "lic": "CC BY 4.0",
+        "title": "Dabri, New Delhi-3.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/infra_fly_t1_piers/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Some_officials_at_work_on_a_flyover_in_Delhi,_India,_photographed_by_Yogabrata_Chakraborty,_on_May_26,_2022.jpg",
+        "date": "2022-05-26",
+        "basis": "exif",
+        "author": "Billjones94",
+        "lic": "CC BY-SA 4.0",
+        "title": "Some officials at work on a flyover in Delhi, India, photographed by Yogabrata Chakraborty, on May 26, 2022.jpg"
+      }
+    ],
+    "infra_fob_b4_fobs": [
+      {
+        "file": "harness/design/reference/reality/infra_fob_b4_fobs/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Kovilpatti_railway_station.jpg",
+        "date": "2026",
+        "basis": "exif",
+        "author": "Dr. Chinchu C.",
+        "lic": "CC BY 4.0",
+        "title": "Kovilpatti railway station.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/infra_fob_b4_fobs/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:A_foot-over-bridge_at_New_Delhi_railway_station.jpg",
+        "date": "2022-10-26",
+        "basis": "exif",
+        "author": "Pulakit",
+        "lic": "CC BY-SA 4.0",
+        "title": "A foot-over-bridge at New Delhi railway station.jpg"
+      }
+    ],
+    "infra_fob_b3_fobs": [
+      {
+        "file": "harness/design/reference/reality/infra_fob_b3_fobs/02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Minister_of_State_for_Housing_and_Urban_Affairs_(IC),_Shri_Hardeep_Singh_Puri_at_the_inauguration_of_the_Skywalk_%26_FOB,_at_%E2%80%98W%E2%80%99_Point,_in_New_Delhi_(1).JPG",
+        "date": "2018-10-15",
+        "basis": "exif",
+        "author": "Ministry of Housing and Urban Poverty Alleviation",
+        "lic": "GODL-India",
+        "title": "The Minister of State for Housing and Urban Affairs (IC), Shri Hardeep Singh Puri at the inauguration of the Skywalk & FOB, at ‘W’ Point, in New Delhi (1).JPG"
+      },
+      {
+        "file": "harness/design/reference/reality/infra_fob_b3_fobs/infra_fob_b4_fobs_04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:A_foot-over-bridge_at_New_Delhi_railway_station.jpg",
+        "date": "2022-10-26",
+        "basis": "exif",
+        "author": "Pulakit",
+        "lic": "CC BY-SA 4.0",
+        "title": "A foot-over-bridge at New Delhi railway station.jpg"
+      }
+    ],
+    "infra_sub_s4_theads": [
+      {
+        "file": "harness/design/reference/reality/infra_sub_s4_theads/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Karuneegar_street.jpg",
+        "date": "2020-09-26",
+        "basis": "exif",
+        "author": "Calvin aaron",
+        "lic": "CC BY-SA 4.0",
+        "title": "Karuneegar street.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/infra_sub_s4_theads/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Kendujhar,_Odisha,_India_-_panoramio_(58).jpg",
+        "date": "2015",
+        "basis": "exif",
+        "author": "Deepak das",
+        "lic": "CC BY 3.0",
+        "title": "Kendujhar, Odisha, India - panoramio (58).jpg"
+      }
+    ]
+  }
+}
