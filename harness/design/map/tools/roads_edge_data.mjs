@@ -68,7 +68,7 @@ export const CUT = [{ name: 'Pushta Road, south half (cut: the east loop replace
 /** Side arms closed at a junction: [name, x, y, what closes it]. Never a main line that runs into a barricade. */
 export const ARMS = [
   ['Pusa Road at the statue', -2.72, 3.5, 'market road dug up for Metro pillars'], ['Rani Jhansi flyover ramp', -1.8, 5.45, 'yard wall, ramp closed'],
-  ['ISBT bridge to Shastri Park', 0.75, 6.45, 'bridge closed for repair'], ['Geeta Colony bridge', 2.2, 4.25, 'closed by works (decision 7)'], ['Vikas Marg at the east end of Laxmi Nagar', 4.37, 2.31, 'the underpass below the railway is flooded and shut'],
+  ['ISBT bridge to Shastri Park', 0.42, 6.4, /* batch 2b: at the mouth of the bridge on the ISBT flyover, now that the deck is drawn (was 0.75, 6.45, a point on the deck) */ 'bridge closed for repair'], ['Geeta Colony bridge', 2.2, 4.25, 'closed by works (decision 7)'], ['Vikas Marg at the east end of Laxmi Nagar', 4.37, 2.31, 'the underpass below the railway is flooded and shut'],
   ['Ring Road south of the bus terminal', 2.95, -3.1, 'Ashram flyover works'], ['Ring Road east of the South Extension junction', 0.2, -4.2, 'market barricades and a police post'], ['August Kranti Marg', -0.05, -4.32, 'colony gate'],
   ['Mehrauli Badarpur Road at Lado Sarai', -1.95, -5.75, 'colony gate and golf course wall'], ['Chhatarpur road south of Mehrauli', -2.3, -6.4, 'farm gate'], ['Gurugram sector road', -6.6, -6.95, 'Metro works'],
 ];

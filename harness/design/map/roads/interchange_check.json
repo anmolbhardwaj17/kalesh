@@ -1,12 +1,12 @@
 {
  "_doc": "The interchange check of the road map (ROAD_RULES.md section 16). One row per interchange found in roads/main_network.json. fails: I1 not whole in true-scale ground, I2 a slip road with a loose end, I3 a re-drawn ramp tighter than 16 m or a loop re-drawn in squeezed ground (a real ramp in true-scale ground is taken as it is; rampKmGame and rampKmReal are for reading only), I4 two roads cross at one level with no junction, I6 an arm that ends as a stub. Reads only. Made by tools/roads_check_interchanges.mjs.",
- "made": "2026-11-15",
+ "made": "2026-11-16",
  "summary": {
   "interchanges": 22,
-  "pass": 20,
-  "fail": 2,
+  "pass": 21,
+  "fail": 1,
   "byRule": {
-   "I1": 2,
+   "I1": 1,
    "I2": 0,
    "I3": 0,
    "I4": 0,
@@ -22,8 +22,8 @@
     -2.509
    ],
    "box": [
-    0.48,
-    -3.372,
+    0.481,
+    -3.373,
     1.567,
     -1.883
    ],
@@ -52,44 +52,6 @@
    ],
    "structures": [
     "Baba Banda Singh Bahadur Setu"
-   ]
-  },
-  {
-   "name": "Mehmaanpur flyover",
-   "at": [
-    -5.41,
-    -3.658
-   ],
-   "box": [
-    -5.665,
-    -3.842,
-    -5.317,
-    -3.273
-   ],
-   "ramps": 2,
-   "raisedOrSunk": 5,
-   "km": 0.96,
-   "ground": {
-    "block:mah": 0.96
-   },
-   "blendedShare": 0.59,
-   "leastScale": 1,
-   "rampKmGame": 0.15,
-   "rampKmReal": 0.15,
-   "rampRatio": 1,
-   "danglingRamps": 0,
-   "tightRamps": 0,
-   "loopsRedrawn": 0,
-   "flatJunction": false,
-   "sameLevelCrossings": 0,
-   "stubArms": 0,
-   "flatAt": [],
-   "stubAt": [],
-   "fails": [
-    "I1"
-   ],
-   "structures": [
-    "Mahipalpur Flyover"
    ]
   },
   {
@@ -244,6 +206,40 @@
    ]
   },
   {
+   "name": "Kashmere Gate",
+   "at": [
+    0.362,
+    6.169
+   ],
+   "box": [
+    -0.174,
+    5.686,
+    0.962,
+    6.753
+   ],
+   "ramps": 16,
+   "raisedOrSunk": 12,
+   "km": 3.99,
+   "ground": {
+    "core": 3.99
+   },
+   "blendedShare": 0,
+   "leastScale": 1,
+   "rampKmGame": 3.44,
+   "rampKmReal": 4.1,
+   "rampRatio": 0.84,
+   "danglingRamps": 0,
+   "tightRamps": 0,
+   "loopsRedrawn": 0,
+   "flatJunction": false,
+   "sameLevelCrossings": 0,
+   "stubArms": 0,
+   "flatAt": [],
+   "stubAt": [],
+   "fails": [],
+   "structures": []
+  },
+  {
    "name": "Geeta Colony bridge",
    "at": [
     2.176,
@@ -279,40 +275,6 @@
     "Geeta Colony Road Flyover",
     "Geeta Colony Road Flyover Ramp"
    ]
-  },
-  {
-   "name": "Kashmere Gate",
-   "at": [
-    0.362,
-    6.169
-   ],
-   "box": [
-    -0.174,
-    5.686,
-    0.632,
-    6.753
-   ],
-   "ramps": 16,
-   "raisedOrSunk": 11,
-   "km": 3.44,
-   "ground": {
-    "core": 3.44
-   },
-   "blendedShare": 0,
-   "leastScale": 1,
-   "rampKmGame": 3.44,
-   "rampKmReal": 4.1,
-   "rampRatio": 0.84,
-   "danglingRamps": 0,
-   "tightRamps": 0,
-   "loopsRedrawn": 0,
-   "flatJunction": false,
-   "sameLevelCrossings": 0,
-   "stubArms": 0,
-   "flatAt": [],
-   "stubAt": [],
-   "fails": [],
-   "structures": []
   },
   {
    "name": "Nizamuddin bridge, west end",
@@ -423,6 +385,43 @@
    ]
   },
   {
+   "name": "Mehmaanpur flyover",
+   "at": [
+    -5.398,
+    -3.627
+   ],
+   "box": [
+    -5.588,
+    -3.859,
+    -5.296,
+    -3.388
+   ],
+   "ramps": 3,
+   "raisedOrSunk": 3,
+   "km": 1,
+   "ground": {
+    "block:ix:Mehmaanpur flyover": 0.72,
+    "block:mah": 0.27
+   },
+   "blendedShare": 0,
+   "leastScale": 1,
+   "rampKmGame": 0.2,
+   "rampKmReal": 0.2,
+   "rampRatio": 1,
+   "danglingRamps": 0,
+   "tightRamps": 0,
+   "loopsRedrawn": 0,
+   "flatJunction": false,
+   "sameLevelCrossings": 0,
+   "stubArms": 0,
+   "flatAt": [],
+   "stubAt": [],
+   "fails": [],
+   "structures": [
+    "Mehmaanpur flyover"
+   ]
+  },
+  {
    "name": "at -0.18, -4.10",
    "at": [
     -0.182,
@@ -430,8 +429,8 @@
    ],
    "box": [
     -0.413,
-    -4.222,
-    -0.004,
+    -4.223,
+    -0.005,
     -3.991
    ],
    "ramps": 13,

@@ -10,7 +10,9 @@
 // The rule (a triangle mesh, the simplest map that cannot pile up):
 //   1. RIGID, no shift: the built pilot (its outline) and every real point within 3.0 km of India Gate ("the core").
 //   2. RIGID, one shift each: the footprint of every placed group (a far block with all its anchors, or one
-//      hand-placed point). The shift is game minus real. A footprint is the convex hull round the group's real
+//      hand-placed point). The shift is game minus real. A piece may also TURN (owner, 2026-11-16): it is then
+//      turned by rotDeg about its pivot (a real point, which still lands at pivot + shift). Turning keeps the piece
+//      true scale; it only changes which way its roads point, so they line up with the squeezed road beside it. A footprint is the convex hull round the group's real
 //      anchor points plus a pad (0.25 km for a block, 0.12 km for a single point), shrunk where it would squeeze the
 //      ground beside it below 0.15 of its real length.
 //   3. The corners of all footprints, points along the core edge and a ring of far points on the frame box (each
@@ -54,11 +56,22 @@ const PAD = { laxmi: 0.12 }; // Pushta Road must stay on the river side of every
 // Places the block sheet has placed that world.mjs has no anchor for: [id, real, game, source].
 const EXTRA = [
   ['north', [-1.6, 7.0], [-1.6, 7.0], 'the Kashmere Gate strip is true scale up to the map edge (STAGE1 section 1)'], ['north', [0.6, 7.05], [0.6, 7.05], ''], ['north', [2.8, 7.0], [2.8, 7.0], ''],
-  ['mah', [-10.3, -7.45], [-5.44, -3.77], 'NH-48 under the Mahipalpur flyover, to the design junction MAH in block AR-03 (moved about 400 m out along NH-48 on 2026-11-16, owner: the expressway bends gently)'],
+  ['mah', [-10.3, -7.45], [-5.44, -3.77], 'NH-48 under the Mahipalpur flyover, to the design junction MAH in block AR-03 (moved about 400 m out along NH-48 on 2026-11-16, owner: the expressway bends gently). Its true-scale ground is the flyover footprint of interchange_footprints.json, so its own square is small', +(process.env.WARP_MAHPAD ?? 0.03)],
+  ['udaan', [-10.5, -6.85], [-5.64, -3.17], 'the real hotel district (Udaan City, block AR-02), moved here by the owner on 2026-11-16. It keeps the shift of the Mehmaanpur junction and does not turn with it: turned, it would stand on the airport wall'],
   ['shivmurti', [-11.0, -8.39], [-5.62, -4.29], 'the Shiv Murti on NH-48 at Rangpuri, to its landmark position (moved 150 m out with Mehmaanpur on 2026-11-16, so the ground between the two is not squeezed below the limit)'],
 ];
 
-/** The placed groups: { id, shift, pts: real anchor points, pad, src }. */
+// apron (OFF, kept as a switch: WARP_APRON=1): control points beside a turned piece that keep its shift and do not turn. Tried on 2026-11-16 to stop the turn from
+// pinching the ground toward Mehrauli (one triangle fell to 0.09). It cured the pinch and dragged NH-48 190 m east north of the piece. The cure in use is sqDeg below:
+// the piece draws its squares along its own road.
+const APRON_FRAC = +(process.env.WARP_APRON_FRAC ?? 0); // tried 0.5, 0.3, 0.25 and 0 with one to three points: only 0 (the apron holds the shift and does not turn) keeps every triangle at 0.15 or more without shrinking the Mehrauli block
+// Pieces that turn as well as shift (owner, 2026-11-16: "true-scale pieces may turn as well as shift"). deg is counter-clockwise, seen with north up. The pivot is a real point and keeps its place.
+const TURN = {
+  mah: { deg: +(process.env.WARP_TURN_MAH ?? 25), pivot: [-10.297, -7.305], sqDeg: +(process.env.WARP_SQ ?? 30), apron: (process.env.WARP_APRON ?? '0') === '0' ? null : process.env.WARP_APRON_PTS ? JSON.parse(process.env.WARP_APRON_PTS) : [[-9.75, -7.5]], why: 'the real expressway runs through this junction 45 degrees west of south; the squeezed road on both sides runs about 20 degrees west of south. Turned 25 degrees, the flyover lines up with the road and NH-48 does not kink going in and coming out' },
+};
+/** Where a real point of a placed group lands: its shift, and its turn about the pivot if it has one. */
+export const place = (g, p) => { if (!g.rot) return [p[0] + g.shift[0], p[1] + g.shift[1]]; const a = (g.rot.deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), dx = p[0] - g.rot.pivot[0], dy = p[1] - g.rot.pivot[1]; return [g.rot.pivot[0] + g.shift[0] + c * dx - s * dy, g.rot.pivot[1] + g.shift[1] + s * dx + c * dy]; };
+/** The placed groups: { id, shift, pts: real anchor points, pad, src, rot }. */
 export function groups(drop = new Set()) {
   const out = new Map();
   const add = (id, shift, p, pad, src) => { if (!out.has(id)) out.set(id, { id, shift, pts: [], pad, src }); out.get(id).pts.push(p); };
@@ -71,16 +84,19 @@ export function groups(drop = new Set()) {
     if (GROUPS[a[2]]) add(a[2], blockShift(a[2], 'new'), [a[0], a[1]], PAD[a[2]] ?? 0.25, 'block group, placed by the distance rule on its true bearing' + (GROUPS[a[2]].hand ? ' (hand placed: ' + GROUPS[a[2]].why + ')' : ''));
   }
   { const g = out.get('airport'); if (g) g.pts.push([-13.75, -6.45]); } // the Terminal 3 forecourt and its ramp (block AR-01) belong to the airport block
-  for (const [id, real, game, src] of EXTRA) add(id, [game[0] - real[0], game[1] - real[1]], real, 0.12, (id === 'north' ? '' : 'osm: ') + src);
-  { const g = out.get('mah'); if (g) { g.pts.push([-10.5, -6.85]); g.block = true; g.src += '. With it, as one true-scale block: the real hotel district (Udaan City, block AR-02), moved here by the owner on 2026-11-16'; } }
+  for (const [id, real, game, src, pad] of EXTRA) add(id, [game[0] - real[0], game[1] - real[1]], real, pad ?? 0.12, (id === 'north' ? '' : 'osm: ') + src);
+  { const g = out.get('mah'); if (g) g.block = true; const u = out.get('udaan'); if (u) { u.block = true; if (process.env.WARP_UDAAN2) u.pts.push(JSON.parse(process.env.WARP_UDAAN2)); /* tried [-10.43, -7.0]: it folds against the turned piece, and the pads shrink until anchors miss by 36 m. Left out */ } } // both are true-scale blocks: the junction under the flyover, and the hotel district
+  for (const [id, t] of Object.entries(TURN)) { const g = out.get(id); if (g && t.deg) { g.rot = { deg: t.deg, pivot: t.pivot }; g.sqDeg = t.sqDeg; g.src += `. Turned ${t.deg} degrees about its pivot: ${t.why}`;
+    if (t.apron) t.apron.forEach((p, k) => out.set(`${id}:apron${k + 1}`, { id: `${id}:apron${k + 1}`, shift: g.shift, rot: { deg: t.deg * APRON_FRAC, pivot: t.pivot }, pts: [p], pad: 0.03, apron: true, src: `the apron of the turned piece ${id}: a control point beside it that keeps the shift and turns ${t.deg * APRON_FRAC} degrees, so the ground between the turn and the squeeze is not pinched. Not true-scale ground: roads through it are re-drawn` })); } }
   // every interchange in blended ground gets its own true-scale footprint (ROAD_RULES.md section 16, rule I1)
   const fpFile = path.join(roadsDir, 'interchange_footprints.json');
-  if (fs.existsSync(fpFile)) for (const f of JSON.parse(fs.readFileSync(fpFile, 'utf8')).footprints) { if (/IIT flyover/.test(f.name) || drop.has(f.name)) continue; const shift = f.with === 'core' ? [0, 0] : f.with === 'own' ? f.ownShift : out.get(f.with).shift; const id = 'ix:' + f.name; out.set(id, { id, shift, pts: f.realHull.filter((p) => !inCore(p) || f.with !== 'core'), pad: 0.06, block: true, ix: true, own: f.with === 'own', src: 'interchange footprint (rule I1), with the shift of: ' + f.with }); if (!out.get(id).pts.length) out.delete(id); }
+  if (fs.existsSync(fpFile)) for (const f of JSON.parse(fs.readFileSync(fpFile, 'utf8')).footprints) { if (/IIT flyover/.test(f.name) || drop.has(f.name)) continue; const shift = f.with === 'core' ? [0, 0] : f.with === 'own' ? f.ownShift : out.get(f.with).shift; const rot = f.with !== 'core' && f.with !== 'own' ? out.get(f.with).rot : null; const id = 'ix:' + f.name; out.set(id, { id, shift, ...(rot ? { rot, sqDeg: out.get(f.with).sqDeg } : {}), pts: f.realHull.filter((p) => !inCore(p) || f.with !== 'core'), pad: 0.06, block: true, ix: true, own: f.with === 'own', src: 'interchange footprint (rule I1), with the shift' + (rot ? ' and the turn' : '') + ' of: ' + f.with }); if (!out.get(id).pts.length) out.delete(id); }
   return [...out.values()];
 }
 function hull(points) { const p = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], up = []; for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); } for (const q of p.reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); } return lo.slice(0, -1).concat(up.slice(0, -1)); }
 /** The rigid footprint of a group: the convex hull of a square of side 2 x pad round each of its real anchor points. */
-const footprint = (g) => hull(g.pts.flatMap((p) => [[p[0] - g.pad, p[1] - g.pad], [p[0] + g.pad, p[1] - g.pad], [p[0] + g.pad, p[1] + g.pad], [p[0] - g.pad, p[1] + g.pad]]));
+// A turned piece draws its squares along its own road (sqDeg, counter-clockwise from east), not along the map axes: a side that faces the squeeze square-on is pinched when the piece turns.
+const footprint = (g) => { const a = ((g.sqDeg || 0) * Math.PI) / 180, c = Math.cos(a) * g.pad, s = Math.sin(a) * g.pad; return hull(g.pts.flatMap((p) => [[p[0] - c + s, p[1] - s - c], [p[0] + c + s, p[1] + s - c], [p[0] + c - s, p[1] + s + c], [p[0] - c - s, p[1] - s + c]])); };
 
 // ---- Delaunay (Bowyer-Watson), small n
 function delaunay(pts) {
@@ -111,17 +127,20 @@ const affine = (R, G) => { // real triangle R to game triangle G: the linear par
 export function build(drop = new Set()) {
   const gs = groups(drop); const log = [];
   for (let round = 0; round < 40; round++) {
-    const pts = []; const push = (real, shift, of) => { if (pts.some((q) => Math.hypot(q.real[0] - real[0], q.real[1] - real[1]) < 0.03)) return; pts.push({ real, game: [real[0] + shift[0], real[1] + shift[1]], of }); };
+    const pts = []; const push = (real, shift, of, game) => { if (pts.some((q) => Math.hypot(q.real[0] - real[0], q.real[1] - real[1]) < 0.03)) return; pts.push({ real, game: game || [real[0] + shift[0], real[1] + shift[1]], of }); };
     // the core edge: the 3 km circle where it is outside the pilot, the pilot outline where it is outside the circle
     for (let k = 0; k < 96; k++) { const a = (k / 96) * 2 * Math.PI; const p = [CORE_R * Math.cos(a), CORE_R * Math.sin(a)]; if (!inside(p, PILOT)) push(p, [0, 0], 'core'); }
     for (let i = 0; i < PILOT.length; i++) { const a = PILOT[i], b = PILOT[(i + 1) % PILOT.length]; const len = Math.hypot(b[0] - a[0], b[1] - a[1]); const m = Math.max(1, Math.round(len / 0.2)); for (let k = 0; k < m; k++) { const p = [a[0] + ((b[0] - a[0]) * k) / m, a[1] + ((b[1] - a[1]) * k) / m]; if (Math.hypot(p[0], p[1]) > CORE_R) push(p, [0, 0], 'core'); } }
     // footprints: the hull corners, and extra points along sides longer than 0.8 km
-    for (const g of gs) { const h = footprint(g); for (let i = 0; i < h.length; i++) { const a = h[i], b = h[(i + 1) % h.length]; const m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.8)); for (let k = 0; k < m; k++) { const p = [a[0] + ((b[0] - a[0]) * k) / m, a[1] + ((b[1] - a[1]) * k) / m]; if (!inCore(p)) push(p, g.shift, g.id); } } }
+    for (const g of gs) { const h = footprint(g); for (let i = 0; i < h.length; i++) { const a = h[i], b = h[(i + 1) % h.length]; const m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.8)); for (let k = 0; k < m; k++) { const p = [a[0] + ((b[0] - a[0]) * k) / m, a[1] + ((b[1] - a[1]) * k) / m]; if (!inCore(p)) push(p, g.shift, g.id, place(g, p)); } } }
     // the far ring: points on the frame box, placed by the signed distance rule (never drawn, they keep the mesh whole)
     const ring = []; for (let x = FRAME.x0; x <= FRAME.x1 + 1e-9; x += (FRAME.x1 - FRAME.x0) / 10) ring.push([x, FRAME.y0], [x, FRAME.y1]); for (let y = FRAME.y0 + (FRAME.y1 - FRAME.y0) / 10; y < FRAME.y1 - 1e-9; y += (FRAME.y1 - FRAME.y0) / 10) ring.push([FRAME.x0, y], [FRAME.x1, y]);
     // a far point takes the distance-weighted mean shift of the placed groups and the core (weight 1 / d^3), so the
     // ground beyond the last block carries on with that block's shift and never fights it
-    const srcs = pts.map((q) => [q.real, [q.game[0] - q.real[0], q.game[1] - q.real[1]]]);
+    // The Mehmaanpur piece (the junction, its flyover footprint and Udaan City) is left out of this mean: a piece that turns has no one shift, and the airport and Cyber City
+    // blocks beside it already set the ring there. (With it in, the east ring moved 10 m and a marginal pair of service roads at the Mother Dairy junction, 70 m apart, flipped
+    // to a twin pair and crossed a carriageway. That pairing is at its limit and is listed for step 3.)
+    const srcs = pts.filter((q) => !/^ix:Mehmaanpur|^udaan$|^mah$|^mah:/.test(q.of)).map((q) => [q.real, [q.game[0] - q.real[0], q.game[1] - q.real[1]]]);
     for (const p of ring) { let sx = 0, sy = 0, sw = 0; for (const [r, sh] of srcs) { const d = Math.hypot(p[0] - r[0], p[1] - r[1]); const w = 1 / (d * d * d); sx += sh[0] * w; sy += sh[1] * w; sw += w; } push(p, [sx / sw, sy / sw], 'rule'); }
     const tris = delaunay(pts.map((p) => p.real));
     // check every triangle; shrink the footprints that own the worst ones
@@ -181,9 +200,9 @@ if (process.argv[1] && process.argv[1].endsWith('roads_warp.mjs')) {
   fs.mkdirSync(roadsDir, { recursive: true });
   const r4 = (v) => Math.round(v * 10000) / 10000;
   const stats = tris.map((t) => ({ t, s: affine(t.map((i) => pts[i].real), t.map((i) => pts[i].game)), area: Math.abs((pts[t[1]].real[0] - pts[t[0]].real[0]) * (pts[t[2]].real[1] - pts[t[0]].real[1]) - (pts[t[2]].real[0] - pts[t[0]].real[0]) * (pts[t[1]].real[1] - pts[t[0]].real[1])) / 2 }));
-  const out = { _doc: 'THE LAYOUT WARP of the Kalesh map (P2-186): a triangle mesh. Positions are km from India Gate, x east, y north (real: the bake projection tools/geo/projection.ts divided by 1000). A real point inside the pilot outline or within coreRadiusKm of India Gate keeps its position. Any other real point is found in a triangle of `triangles` (indices into `points`, by their `real` corners) and moves to the same barycentric position between the `game` corners. The inverse uses the same triangles by their game corners. `groups` lists the rigid footprints (true scale inside) with their shift. Made by tools/roads_warp.mjs.',
+  const out = { _doc: 'THE LAYOUT WARP of the Kalesh map (P2-186): a triangle mesh. Positions are km from India Gate, x east, y north (real: the bake projection tools/geo/projection.ts divided by 1000). A real point inside the pilot outline or within coreRadiusKm of India Gate keeps its position. Any other real point is found in a triangle of `triangles` (indices into `points`, by their `real` corners) and moves to the same barycentric position between the `game` corners. The inverse uses the same triangles by their game corners. `groups` lists the rigid footprints (true scale inside) with their shift; a group with rotDeg is also turned by that many degrees (counter-clockwise, north up) about its real `pivot`, and gameFootprint is where its footprint lands. Made by tools/roads_warp.mjs.',
     rule: { coreRadiusKm: CORE_R, blockPadKm: 0.25, pointPadKm: 0.12, leastScale: MIN_SCALE, farRing: 'points on the frame box with the mean shift of the groups weighted by 1 / d^3', method: 'Delaunay triangles in real space, affine inside each' },
-    frame: FRAME, interchangeFootprintsThatDoNotFit: [...drop], groups: gs.map((g) => ({ id: g.id, block: !!GROUPS[g.id] || !!g.block, shift: g.shift.map(r4), padKm: r4(g.pad), realFootprint: footprint(g).map((p) => p.map(r4)), source: g.src })), shrinkLog: log,
+    frame: FRAME, interchangeFootprintsThatDoNotFit: [...drop], groups: gs.map((g) => ({ id: g.id, block: !!GROUPS[g.id] || !!g.block, shift: g.shift.map(r4), ...(g.rot ? { rotDeg: g.rot.deg, pivot: g.rot.pivot } : {}), padKm: r4(g.pad), realFootprint: footprint(g).map((p) => p.map(r4)), gameFootprint: footprint(g).map((p) => place(g, p).map(r4)), source: g.src })), shrinkLog: log,
     points: pts.map((p) => ({ real: p.real.map(r4), game: p.game.map(r4), of: p.of })), triangles: tris };
   fs.writeFileSync(path.join(roadsDir, 'warp.json'), JSON.stringify(out));
   W = null;
@@ -195,8 +214,8 @@ if (process.argv[1] && process.argv[1].endsWith('roads_warp.mjs')) {
   console.log('least scale', Math.min(...stats.map((s) => s.s.min)).toFixed(2), 'largest stretch', Math.max(...stats.map((s) => s.s.max)).toFixed(2), worst ? 'still under the limit near real ' + worst.at.map((v) => v.toFixed(1)).join(',') + ' (' + worst.owners.join(', ') + ')' : '');
   console.log('blended ground by least scale (share of area): <0.2', share(-9, 0.2), '0.2-0.3', share(0.2, 0.3), '0.3-0.5', share(0.3, 0.5), '0.5-0.75', share(0.5, 0.75), '0.75-1', share(0.75, 9));
   for (const s of stats.filter((q) => q.s.max > 1.25).slice(0, 8)) console.log('  stretched', s.s.max.toFixed(2), 'near real', s.t.map((i) => pts[i].real).reduce((a, p) => [a[0] + p[0] / 3, a[1] + p[1] / 3], [0, 0]).map((v) => v.toFixed(1)).join(','), [...new Set(s.t.map((i) => pts[i].of))].join(', '));
-  let e = 0; for (const g of gs) for (const p of g.pts) { const q = realToGame(p); if (!q) { console.log('  outside the mesh:', g.id); continue; } e = Math.max(e, Math.hypot(q[0] - p[0] - g.shift[0], q[1] - p[1] - g.shift[1])); const b = gameToReal(q); e = Math.max(e, Math.hypot(b[0] - p[0], b[1] - p[1])); }
+  let e = 0; for (const g of gs) for (const p of g.pts) { const q = realToGame(p); if (!q) { console.log('  outside the mesh:', g.id); continue; } const want = place(g, p); const e1 = Math.hypot(q[0] - want[0], q[1] - want[1]); if (e1 > 0.001) console.log('  anchor off by', (e1 * 1000).toFixed(1), 'm:', g.id, p.join(',')); e = Math.max(e, e1); const b = gameToReal(q); e = Math.max(e, Math.hypot(b[0] - p[0], b[1] - p[1])); }
   console.log('anchors land within', (e * 1000).toFixed(2), 'm, forward and back');
-  for (const g of gs) console.log('  ', g.id.padEnd(12), 'shift', g.shift.map((v) => v.toFixed(2)).join(','), 'pad', g.pad.toFixed(2), 'anchors', g.pts.length);
+  for (const g of gs) console.log('  ', g.id.padEnd(12), 'shift', g.shift.map((v) => v.toFixed(2)).join(','), 'pad', g.pad.toFixed(2), 'anchors', g.pts.length, g.rot ? 'turned ' + g.rot.deg + ' deg' : '');
   if (flips.length) { console.error('FAIL: the warp folds'); process.exit(1); }
 }

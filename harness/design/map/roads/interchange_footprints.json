@@ -1,5 +1,5 @@
 {
- "_doc": "The true-scale footprint each interchange needs (ROAD_RULES.md section 16, rule I1): the hull of its ramps and raised or sunk pieces, in REAL km. with: the group whose shift it takes (aiims, dk), core (no shift), or own (ownShift: where the warp of step 1 had put its centre). Read by tools/roads_warp.mjs, which adds 60 m and drops any footprint the warp cannot hold. Made by tools/roads_check_interchanges.mjs --footprints from the step 1 network. Edited by hand on 2026-11-16: see byHand. 2026-11-16, step 2: three footprints moved to removed (owner decisions on the interchanges that do not fit).",
+ "_doc": "The true-scale footprint each interchange needs (ROAD_RULES.md section 16, rule I1): the hull of its ramps and raised or sunk pieces, in REAL km. with: the group whose shift it takes (aiims, dk), core (no shift), or own (ownShift: where the warp of step 1 had put its centre). Read by tools/roads_warp.mjs, which adds 60 m and drops any footprint the warp cannot hold. Made by tools/roads_check_interchanges.mjs --footprints from the step 1 network. Edited by hand on 2026-11-16: see byHand. 2026-11-16, step 2: three footprints moved to removed (owner decisions on the interchanges that do not fit). 2026-11-16, batch 2b: the Mehmaanpur flyover footprint added (owner: a plain 400 m flyover with its two slips, in a piece that turns).",
  "footprints": [
   {
    "name": "AIIMS and INA",
@@ -346,6 +346,53 @@
     [
      5.194,
      0.135
+    ]
+   ]
+  },
+  {
+   "name": "Mehmaanpur flyover",
+   "with": "mah",
+   "ownShift": [
+    4.86,
+    3.68
+   ],
+   "byHand": "added 2026-11-16 (owner, step 2a decisions): the plain 400 m flyover over the airport road junction, its two slips and the junction under it. Both ends are cut square across the road, so the two carriageways leave true-scale ground at one place. The hull of 220 m of deck each way from the junction, the slips and the junction roads in the map data. It takes the shift and the turn of the Mehmaanpur piece (25 degrees, tools/roads_warp.mjs TURN)",
+   "realHull": [
+    [
+     -10.158,
+     -7.13
+    ],
+    [
+     -10.106,
+     -7.19
+    ],
+    [
+     -10.2,
+     -7.252
+    ],
+    [
+     -10.227,
+     -7.345
+    ],
+    [
+     -10.333,
+     -7.367
+    ],
+    [
+     -10.451,
+     -7.47
+    ],
+    [
+     -10.489,
+     -7.4
+    ],
+    [
+     -10.313,
+     -7.292
+    ],
+    [
+     -10.236,
+     -7.224
     ]
    ]
   }

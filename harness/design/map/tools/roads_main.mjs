@@ -45,8 +45,10 @@ export const CORRIDORS = [
   { id: 'niz_bridge', name: 'Nizamuddin bridge', re: /Delhi - Meerut Expressway|Nizamuddin Road Flyover|NH24 Bypass|DME Service Road/, box: [1.9, -2.0, 6.3, 0.95], note: 'Ring Road over the river and on to the Ghazipur naka (the east loop)' },
   { id: 'mother_dairy', name: 'Mother Dairy Road', re: /^Mother Dairy Road$|^Patparganj Road$/, box: [4.4, 0.2, 5.75, 1.95], note: 'Vikas Marg to NH-9: the east loop' },
   { id: 'geeta', name: 'Geeta Colony bridge', re: /Geeta Colony Road Flyover/, box: [1.6, 3.9, 4.0, 4.6], status: 'closed', note: 'closed by works (decision 7)' },
+  { id: 'isbt_bridge', name: 'ISBT bridge', re: /^ISBT bridge$/, unnamed: /^trunk$/, box: [0.38, 6.38, 2.25, 6.72], status: 'closed', arm: 'ISBT bridge to Shastri Park', note: 'the bridge from the ISBT flyover to Shastri Park (batch 2b). Its ways carry no name in the map data, so they are taken by class inside this box. Shown whole to the map edge, closed at its mouth by repair works. Beyond the edge it runs on over the river into the backdrop' },
   { id: 'mathura', name: 'Mathura Road', re: /^Mathura Road$|Jangpura Road Flyover/, box: [0.9, -4.4, 2.7, -0.4], note: 'Nizamuddin south to the works barricade' },
   { id: 'ring_river', name: 'Ring Road', re: /^Mahatma Gandhi Marg$/, box: [1.9, -4.0, 3.4, -2.0], note: 'Sarai Kale Khan south to the flyover under repair' },
+  { id: 'udaan_road', name: 'Udaan City road', re: /^Manhattan Drive$/, unnamed: /^tertiary$/, box: [-10.45, -7.26, -10.24, -6.88], note: 'the street of the hotel district, on to the junction under the Mehmaanpur flyover. Since the Mehmaanpur piece turns and Udaan City does not (2026-11-16), the 150 m of street between the two is squeezed ground, and only a corridor is kept there' },
   { id: 'hk_road', name: 'Hauz Khas road', re: /Hauz Khas Village Road|^Hauz Khas Road$|Chaudhary Dalip Singh Marg/, box: [-3.7, -7.1, -2.1, -6.1], minor: true, note: 'Aurobindo Marg to the village gate' },
 ];
 /** Roads drawn by hand from the signed sketch (tools/design_geo.mjs), where no warped OSM line fits. source: invented = no real road; blended = a real road on a line of our own. */
@@ -59,6 +61,7 @@ const HAND = [
   { name: 'Bhogal road', kind: 'street', cls: 'tertiary', lanes: 1, pts: [[2.85, -2.65], [2.82, -3.0], [2.6, -3.3], [2.2, -3.35], [1.95, -3.15], [1.83, -2.93]], source: 'blended', why: 'Real: Jathedar Harbans Singh Bhogal Marg and the low underpass below the railway. It joins the Ring Road at the bus terminal to Mathura Road, so the Ring Road has a way on' },
   { name: 'NH-48', kind: 'express', cls: 'motorway', lanes: 3, pts: [[-7.31, -6.69], [-7.52, -6.98], [-7.82, -7.32]], source: 'blended', why: 'The expressway runs on from Cyber City past IFFCO Chowk to the Gurugram toll plaza (exit X1)' },
   { name: 'MG Road', kind: 'fast', cls: 'trunk', lanes: 2, pts: [[-6.6, -6.75], [-6.9, -7.05], [-7.3, -7.22], [-7.52, -6.98]], source: 'blended', why: 'MG Road meets NH-48 at IFFCO Chowk. The real junction is 2.5 km further out and is pulled in, like MG Road itself' },
+  { name: 'ISBT bridge', kind: 'fast', cls: 'trunk', lanes: 4, pts: [[0.91, 6.614], [1.25, 6.641], [1.6, 6.663]], free: true, straight: true, source: 'blended', status: 'closed', level: 1, structure: { kind: 'bridge', heightM: 9, name: 'ISBT bridge over the Yamuna' }, why: 'The river span of the ISBT bridge to Shastri Park, from the end of its approach deck to the map edge on the river (batch 2b). In the map data it is two unnamed ways with no bridge tag. The game shows one closed deck, straight, on the real line. It is shut at its mouth by repair works and runs on over the river into the backdrop' },
   { name: 'Airport perimeter road', kind: 'street', cls: 'tertiary', lanes: 1, pts: airportPerimeterRoad(), free: true, source: 'invented', status: 'closed', why: 'Inside the airport wall, 90 m from it. Open only in M38 (set AR-S1). The airport is designed, with the real one as its reference' },
 ];
 /** Named roads that are never kept (the airport block is Terminal 3 only). */
@@ -80,6 +83,7 @@ export const EXCLUDE = [
   { box: [-4.25, -4.91, -3.53, -4.73], cls: /^(tertiary|secondary|.*_link)$/, why: 'Bhikaji Cama Place: the deck is removed and the Ring Road runs flat. The service roads, the slips and the stub of Africa Avenue under it go with it (the road it crossed is not in the map)' },
   { box: [-1.96, -4.21, -1.6, -3.26], cls: /^(tertiary|.*_link)$/, why: 'the Aurobindo Marg flyover north of INA: a plain bridge over the ring railway, 250 m long, with no slips and no service roads' },
   { way: '754391959', why: 'the two south ramps of Dhaula Kuan on NH-48: they reach into the hardest squeeze of the map. The cloverleaf itself is whole' }, { way: '754391966', why: 'the second of the two south ramps of Dhaula Kuan' },
+  { way: '615472617', why: 'the river span of the ISBT bridge in the map data (one of two unnamed ways with no bridge tag): replaced by the hand-drawn closed deck "ISBT bridge" (batch 2b)' }, { way: '605840544', why: 'the other carriageway of the same span' },
   // found by the twin carriageway job, 2026-11-16
   { way: '1283524751', why: 'a two-lane connector on the Nizamuddin bridge that the map data draws across the NH-9 carriageway at one level with no junction. It doubles the expressway carriageway beside it. Dropped (rule I4)' },
 ];
@@ -87,10 +91,13 @@ export const EXCLUDE = [
 const RETAG = [
   { re: /Bikaji Cama Place Flyover/, why: 'the deck is removed: a flat road' },
   { re: /Aurobindo Marg Flyover/, why: 'rebuilt as a plain bridge over the railway (PLAIN_BRIDGES)' },
+  { re: /Mahipalpur Flyover/, why: 'owner, 2026-11-16 (step 2a decisions): the 1.65 km deck does not fit. Rebuilt as a plain 400 m flyover over the airport road junction, with its two slips (PLAIN_BRIDGES)' },
 ];
 /** Plain bridges set in game space: the carriageways of a corridor are raised for lengthKm, centred where they cross the railway nearest to realNear. No slips. (ROAD_RULES.md section 7 "Structures in blended ground".) */
 const PLAIN_BRIDGES = [
   { corridor: 'aurobindo', realNear: [-1.744, -3.642], lengthKm: 0.25, heightM: 7, name: 'Aurobindo Marg rail bridge', why: 'owner, 2026-11-16: the flyover north of INA is a plain bridge over the ring railway. Least length: 6.5 m clear over rail at 6% needs 108 m of ramp each side' },
+  // over: 'point' centres the bridge on realNear itself (a road junction under it), not on a rail crossing
+  { corridor: 'nh48', over: 'point', kind: 'flyover', realNear: [-10.297, -7.305], lengthKm: 0.4, heightM: 8, name: 'Mehmaanpur flyover', why: 'owner, 2026-11-16: a plain flyover, 400 m, over the airport road junction, with its two slips. 8 m over a road at 5% needs 160 m of ramp each side. The whole of it stands in the true-scale Mehmaanpur piece (interchange_footprints.json)' },
 ];
 
 // ---------------------------------------------------------------- 1. read and carry through the warp
@@ -99,6 +106,10 @@ const minorRe = CORRIDORS.find((c) => c.minor).re;
 const ways = readLines((t) => t.highway && (HW.test(t.highway) || ((t.highway === 'residential' || t.highway === 'unclassified') && minorRe.test(t.name || ''))) && t.access !== 'private' && t.access !== 'no');
 console.log('OSM ways read:', ways.length);
 for (const w of ways) if (RETAG.some((x) => x.re.test(w.tags.name || ''))) { w.tags = { ...w.tags }; delete w.tags.bridge; delete w.tags.layer; }
+// A way is cut into true-scale and re-drawn runs at its own points. The deck of the Mehmaanpur flyover has points 350 m apart, so the cut fell 330 m inside the true-scale piece and half the flyover was re-drawn.
+// Such a way gets a point every 25 m first, so it is cut where it really enters the piece (2026-11-16, batch 2b).
+const DENSIFY = /Mahipalpur Flyover/;
+for (const w of ways) if (DENSIFY.test(w.tags.name || '')) { const p = [w.p[0]], n = [w.n[0]]; for (let i = 1; i < w.p.length; i++) { const a = w.p[i - 1], b = w.p[i]; const m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.025)); for (let k = 1; k < m; k++) { p.push([a[0] + ((b[0] - a[0]) * k) / m, a[1] + ((b[1] - a[1]) * k) / m]); n.push(`${w.id}:d${i}_${k}`); } p.push(b); n.push(w.n[i]); } w.p = p; w.n = n; }
 const clsOf = (t) => t.highway.replace('_link', '');
 const isLink = (t) => /_link$/.test(t.highway);
 
@@ -162,7 +173,8 @@ for (const w of ways) {
       // the rule: true-scale ground keeps by class; blended ground keeps corridors only
       const cls = clsOf(w.tags); let corridor = null, keep = false;
       const name = [w.tags.name, w.tags.ref].filter(Boolean).join('|');
-      if (EXCLUDE.some((x) => (x.way ? String(w.id).split('~')[0] === x.way : (!x.links || isLink(w.tags)) && (!x.cls || x.cls.test(w.tags.highway)) && run.real.some((p) => inBox(p, x.box)))) || DROP_NAMES.test(w.tags.name || '')) { s = i; continue; }
+      const shutArm = CORRIDORS.some((c) => c.arm && matches(c, w) && run.real.some((p) => inBox(p, c.box))); // a shut bridge is drawn whole to the map edge, also where it crosses ground that keeps no road (the east bank)
+      if (EXCLUDE.some((x) => (x.way ? String(w.id).split('~')[0] === x.way : !shutArm && (!x.links || isLink(w.tags)) && (!x.cls || x.cls.test(w.tags.highway)) && run.real.some((p) => inBox(p, x.box)))) || DROP_NAMES.test(w.tags.name || '')) { s = i; continue; }
       if (w.bridgeFor) { if (run.rigid) { s = i; continue; } corridor = CORRIDORS.find((c) => c.id === w.bridgeFor); run.forced = true; }
       else for (const c of CORRIDORS) { if (!run.real.some((p) => inBox(p, c.box))) continue; if (matches(c, w)) { corridor = c; break; } }
       if (corridor && !run.forced && !run.real.every((p) => inBox(p, corridor.box))) { // keep only the stretch inside the corridor box
@@ -393,6 +405,7 @@ const centreFrom = (e, end) => { const q = e.ends[end]; const c = e.g[end === 0 
   if (!f) return null; const np = nodePos.get(q.real); return [f[0] + c[0] - np[0], f[1] + c[1] - np[1]]; };
 const setNode = (n, q) => { nodePos.set(n, q); for (const [k, end] of inc.get(n) || []) { const g = edges[k].g; if (end === 0) g[0] = q; else g[g.length - 1] = q; } };
 const FAIR = +(process.env.ROADS_FAIR || 0); // fairing step, OFF by default. Tried on 2026-11-16 at 0.05: it turns a corner at a true-scale piece into a longer bend that still fails the class radius (32 pieces flagged against 23). Kept as a switch for step 3 (ROADS_FAIR=0.05)
+const HAND_KM = +(process.env.ROADS_HAND ?? 0.15); // the length of road over which the handover pull fades. 0 is step 1 (the first point only): 21 tight curves. 0.1: 15. 0.15: 15, and milder. 0.2: 17. 0.3: 17
 const ITERS = +(process.env.ROADS_ITERS ?? 1400); // debug only: ROADS_ITERS=0 shows the lines before any re-drawing
 const twinNodes = () => { for (const [n, m] of pinned) setNode(n, twPos(m));
   for (const f of follows) { const g = edges[f.k].g; const a = g[Math.max(0, f.i - 1)], b = g[Math.min(g.length - 1, f.i + 1)]; let tx = b[0] - a[0], ty = b[1] - a[1]; const d = Math.hypot(tx, ty) || 1; tx /= d; ty /= d; setNode(f.ce.n[f.end], [g[f.i][0] + ty * f.o, g[f.i][1] - tx * f.o]); } };
@@ -410,7 +423,10 @@ for (let it = 0; it < ITERS; it++) {
       if (tight && fair) { const a = G(i - 2), b = g[i - 1], c = g[i], d = g[i + 1], f = G(i + 2); next[i] = [c[0] - FAIR * (a[0] - 4 * b[0] + 6 * c[0] - 4 * d[0] + f[0]), c[1] - FAIR * (a[1] - 4 * b[1] + 6 * c[1] - 4 * d[1] + f[1])]; continue; }
       const lam = tight ? 0.5 : e.lamAt ? e.lamAt[i] : e.lam; next[i] = [g[i][0] + lam * ((g[i - 1][0] + g[i + 1][0]) / 2 - g[i][0]), g[i][1] + lam * ((g[i - 1][1] + g[i + 1][1]) / 2 - g[i][1])]; }
     // handover: the first point is pulled onto the straight-on line of a fixed neighbour
-    for (const end of [0, 1]) { if (!from[end] || g.length < 4) continue; const i1 = end === 0 ? 1 : last - 1; if (e.tw && e.tw[i1]) continue; const n = end === 0 ? e.n[0] : e.n[e.n.length - 1]; const p0 = nodePos.get(n); const dx = p0[0] - from[end][0], dy = p0[1] - from[end][1]; const dl = Math.hypot(dx, dy) || 1; const d1 = Math.hypot(g[i1][0] - p0[0], g[i1][1] - p0[1]); const tgt = [p0[0] + (dx / dl) * d1, p0[1] + (dy / dl) * d1]; next[i1] = [0.5 * next[i1][0] + 0.5 * tgt[0], 0.5 * next[i1][1] + 0.5 * tgt[1]]; }
+    // EASED (2026-11-16, batch 2b): on a main line the pull does not stop at the first point. It fades over HAND_KM of road (weight 0.5 at the end, falling to nothing), so the road leaves the fixed piece straight and takes its turn as one long curve, not as a corner 40 m out
+    for (const end of [0, 1]) { if (!from[end] || g.length < 4) continue; const n = end === 0 ? e.n[0] : e.n[e.n.length - 1]; const p0 = nodePos.get(n); const dx = p0[0] - from[end][0], dy = p0[1] - from[end][1]; const dl = Math.hypot(dx, dy) || 1;
+      const K = isLink(e.tags) || !HAND_KM ? 1 : Math.max(1, Math.min(Math.round(HAND_KM / 0.02), Math.floor((g.length - 2) / 2)));
+      for (let j = 1; j <= K; j++) { const i1 = end === 0 ? j : last - j; if (e.tw && e.tw[i1]) { if (j === 1) break; continue; } if (e.fixAt && e.fixAt[i1]) continue; const d1 = Math.hypot(g[i1][0] - p0[0], g[i1][1] - p0[1]); const tgt = [p0[0] + (dx / dl) * d1, p0[1] + (dy / dl) * d1]; const w = 0.5 * (1 - (j - 1) / K) ** 2; next[i1] = [(1 - w) * next[i1][0] + w * tgt[0], (1 - w) * next[i1][1] + w * tgt[1]]; } }
     e.g = next; }
   // a junction on a line that is set off a centre line rides with that line; every arm that meets there follows it
   twinNodes();
@@ -454,8 +470,8 @@ const allPts = roads.flatMap((r) => r.pts.map((p) => [p, r]));
 const snap = (p, lim) => { let best = null, bd = lim; for (const [q] of allPts) { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; best = q; } } return best || p; };
 function smooth(pts) { let g = resample(pts, 0.02); for (let it = 0; it < 120; it++) { const nx = g.map((p) => p); for (let i = 1; i < g.length - 1; i++) nx[i] = [g[i][0] + 0.5 * ((g[i - 1][0] + g[i + 1][0]) / 2 - g[i][0]), g[i][1] + 0.5 * ((g[i - 1][1] + g[i + 1][1]) / 2 - g[i][1])]; g = nx; } return g; }
 let hn = 0;
-for (const v of HAND) for (const sk of (v.pts ? [{ p: v.pts }] : SKETCH.filter((r) => r.n === v.sketch).slice(0, v.first ? 1 : 9))) { const p = sk.p.map((q) => q.slice()); if (!v.free) { p[0] = snap(p[0], 0.35); if (!v.freeEnd) p[p.length - 1] = snap(p[p.length - 1], 0.35); } const g = smooth(p); const joinOf = (q) => { const h = allPts.find(([w]) => w[0] === q[0] && w[1] === q[1]); return h ? h[1].id : null; };
-  roads.push({ id: 'H' + String(++hn).padStart(3, '0'), name: v.name, osmName: '', cls: v.cls, kind: v.kind, oneway: false, lanes: v.lanes, level: 0, structure: null, source: v.source, hand: true, scale: null, corridor: null, status: v.status || 'drive', why: v.why,
+for (const v of HAND) for (const sk of (v.pts ? [{ p: v.pts }] : SKETCH.filter((r) => r.n === v.sketch).slice(0, v.first ? 1 : 9))) { const p = sk.p.map((q) => q.slice()); if (!v.free) { p[0] = snap(p[0], 0.35); if (!v.freeEnd) p[p.length - 1] = snap(p[p.length - 1], 0.35); } const g = v.straight ? resample(p, 0.02) : smooth(p); const joinOf = (q) => { const h = allPts.find(([w]) => w[0] === q[0] && w[1] === q[1]); return h ? h[1].id : null; };
+  roads.push({ id: 'H' + String(++hn).padStart(3, '0'), name: v.name, osmName: '', cls: v.cls, kind: v.kind, oneway: false, lanes: v.lanes, level: v.level || 0, structure: v.structure || null, source: v.source, hand: true, scale: null, corridor: null, status: v.status || 'drive', why: v.why,
     lengthKm: r3(len(g)), minRadiusM: Math.round(Math.min(9999, minRadius(g))), radiusOk: true, groundM: [groundAt(g[0]), groundAt(g[g.length - 1])], osmWay: null, a: null, b: null, joins: [joinOf(p[0]), joinOf(p[p.length - 1])], cut: [null, null], pts: g.map((q) => [r3(q[0]), r3(q[1])]) }); }
 
 // rule I6 again, now that the hand-drawn roads are in: an end that no hand-drawn road took is cut back too
@@ -472,7 +488,8 @@ const joins = [], closures = [], loose = []; const handPts = roads.filter((r) =>
 for (const r of roads) for (const [end, tag] of [[0, r.cut[0]], [1, r.cut[1]]]) {
   const p = end === 0 ? r.pts[0] : r.pts[r.pts.length - 1];
   if (tag === 'pilot') { let best = null, bd = 1e9; for (const [q, pr] of pilotEnds) { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; best = pr; } } joins.push({ road: r.id, name: r.name || r.osmName, at: p, pilotRoad: best ? best.n : '', gapM: Math.round(bd * 1000) }); }
-  else if (tag === 'edge') { let best = null, bd = 0.7; for (const c of CLOSURES) { const d = Math.hypot(c[1] - p[0], c[2] - p[1]); if (d < bd) { bd = d; best = c; } } closures.push({ road: r.id, name: r.name || r.osmName, cls: r.cls, at: p, kind: best ? best[4] : null, listed: best ? best[0] : null, how: best ? best[3] : null }); }
+  else if (tag === 'edge') { let best = null, bd = 0.7; for (const c of CLOSURES) { const d = Math.hypot(c[1] - p[0], c[2] - p[1]); if (d < bd) { bd = d; best = c; } } const shut = !best && r.status === 'closed' && (CORRIDORS.find((c) => c.id === r.corridor) || {}).arm; /* a shut bridge is drawn whole: its far end at the edge belongs to the closed arm at its mouth */ const arm = shut && CLOSURES.find((c) => c[0] === shut);
+    closures.push({ road: r.id, name: r.name || r.osmName, cls: r.cls, at: p, kind: best ? best[4] : arm ? 'far end of a closed arm' : null, listed: best ? best[0] : arm ? arm[0] : null, how: best ? best[3] : arm ? arm[3] + '. The road is shut at its mouth and runs on into the backdrop' : null }); }
   else if (!r.hand) { const n = end === 0 ? r.a : r.b; if (junctionCount.get(n) !== 1 || atTerminus(p) || handPts.some((h) => Math.hypot(h[0] - p[0], h[1] - p[1]) < 0.06)) continue; loose.push({ road: r.id, name: r.name || r.osmName, cls: r.cls, source: r.source, corridor: r.corridor, at: p }); }
 }
 // ends that are not stubs because they arrive somewhere: a walkable block (its streets take the road on in step 2) or a terminal forecourt
@@ -518,14 +535,15 @@ for (const w of railWays) {
 { const segX = (a, b, c, d) => { const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1]; const den = rx * sy - ry * sx; if (Math.abs(den) < 1e-14) return null; const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den; return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? [a[0] + t * rx, a[1] + t * ry] : null; };
   for (const B of PLAIN_BRIDGES) { const near = realToGame(B.realNear); const lines = roads.filter((r) => r.corridor === B.corridor && r.cls !== 'link' && !r.hand && r.pts.some((p) => Math.hypot(p[0] - near[0], p[1] - near[1]) < 0.4));
     const xs = []; for (const r of lines) for (const t of rail) for (let i = 1; i < r.pts.length; i++) for (let j = 1; j < t.pts.length; j++) { const x = segX(r.pts[i - 1], r.pts[i], t.pts[j - 1], t.pts[j]); if (x && Math.hypot(x[0] - near[0], x[1] - near[1]) < 0.4) xs.push(x); }
+    if (B.over === 'point') { xs.length = 0; xs.push(near); }
     if (!xs.length) { console.log('  PLAIN BRIDGE NOT SET, no rail crossing found:', B.name); continue; }
     const X = [xs.reduce((a, p) => a + p[0], 0) / xs.length, xs.reduce((a, p) => a + p[1], 0) / xs.length], R = B.lengthKm / 2; let n = 0, km = 0;
     for (const r of lines) { const ins = r.pts.map((p) => Math.hypot(p[0] - X[0], p[1] - X[1]) <= R); if (!ins.some(Boolean)) continue;
       let parts = [], cur = { in: ins[0], pts: [r.pts[0]] };
-      for (let i = 1; i < r.pts.length; i++) { if (ins[i] !== ins[i - 1]) { const a = r.pts[i - 1], b = r.pts[i]; let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; const q = [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m]; if ((Math.hypot(q[0] - X[0], q[1] - X[1]) <= R) === ins[i - 1]) lo = m; else hi = m; } const q = [r3(a[0] + (b[0] - a[0]) * lo), r3(a[1] + (b[1] - a[1]) * lo)]; cur.pts.push(q); parts.push(cur); cur = { in: ins[i], pts: [q] }; } cur.pts.push(r.pts[i]); }
+      for (let i = 1; i < r.pts.length; i++) { if (ins[i] !== ins[i - 1]) { const a = r.pts[i - 1], b = r.pts[i]; let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; const q = [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m]; if ((Math.hypot(q[0] - X[0], q[1] - X[1]) <= R) === ins[i - 1]) lo = m; else hi = m; } let q = [r3(a[0] + (b[0] - a[0]) * lo), r3(a[1] + (b[1] - a[1]) * lo)]; const nearA = Math.hypot(q[0] - a[0], q[1] - a[1]) < 0.004, nearB = Math.hypot(q[0] - b[0], q[1] - b[1]) < 0.004; /* no splinter: a cut within 4 m of a point of the line is made at that point */ if (nearA) q = a; else if (nearB) q = b; if (!nearA) cur.pts.push(q); parts.push(cur); cur = { in: ins[i], pts: [q] }; if (nearB) continue; } cur.pts.push(r.pts[i]); }
       parts.push(cur); parts = parts.filter((q) => len(q.pts) > 0.001); if (!parts.length) continue;
       const subs = parts.map((q, k) => ({ ...r, id: k ? r.id + 'abcdef'[k] : r.id, pts: q.pts, lengthKm: r3(len(q.pts)), a: k ? `${r.id}:cut${k}` : r.a, b: k < parts.length - 1 ? `${r.id}:cut${k + 1}` : r.b, cut: [k ? null : r.cut[0], k < parts.length - 1 ? null : r.cut[1]],
-        level: q.in ? 1 : 0, structure: q.in ? { kind: 'rail bridge', heightM: B.heightM, name: B.name, lengthM: Math.round(B.lengthKm * 1000) } : null, minRadiusM: Math.round(Math.min(9999, minRadius(q.pts))), groundM: [groundAt(q.pts[0]), groundAt(q.pts[q.pts.length - 1])] }));
+        level: q.in ? 1 : 0, structure: q.in ? { kind: B.kind || 'rail bridge', heightM: B.heightM, name: B.name, lengthM: Math.round(B.lengthKm * 1000) } : null, minRadiusM: Math.round(Math.min(9999, minRadius(q.pts))), radiusOk: r.radiusOk || minRadius(q.pts) >= r.minRadiusM * 1.02 + 1 && minRadius(q.pts) >= (r.cls === 'link' ? LINK_MIN_R : CLASSES[r.cls].minR) * 0.9, groundM: [groundAt(q.pts[0]), groundAt(q.pts[q.pts.length - 1])] }));
       roads.splice(roads.indexOf(r), 1, ...subs); for (const q of subs) if (q.level) { n++; km += q.lengthKm; } }
     console.log('plain bridge:', B.name, 'at', X.map((v) => v.toFixed(3)).join(','), '| raised pieces', n, 'km', km.toFixed(2)); } }
 
