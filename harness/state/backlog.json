@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T05:04:05.925Z",
+  "updated": "2026-11-16T05:07:31.724Z",
   "phases": [
     {
       "id": "P0",
@@ -8790,7 +8790,8 @@
         "Player-height shots of the four exits and four closed arms read by the builder; typecheck, npm test and quick green"
       ],
       "deps": [
-        "P2-191"
+        "P2-191",
+        "P2-215"
       ],
       "agent": "builder",
       "priority": 1,
@@ -8815,7 +8816,8 @@
       ],
       "deps": [
         "P2-192",
-        "P2-193"
+        "P2-193",
+        "P2-215"
       ],
       "agent": "builder",
       "priority": 1,
@@ -8863,7 +8865,8 @@
         "Frame time p95 while driving NH-48 at 140 km/h and the old city at 40 km/h is under 16.6 ms on this machine (load quoted); typecheck, npm test and quick green"
       ],
       "deps": [
-        "P2-191"
+        "P2-191",
+        "P2-215"
       ],
       "agent": "builder",
       "priority": 1,
@@ -9601,6 +9604,27 @@
       "notes": [],
       "created": "2026-11-16T04:28:11.636Z",
       "model": "opus"
+    },
+    {
+      "id": "P2-215",
+      "phase": "P2",
+      "title": "Open nature and a road through the south: every ground inside the edge reachable",
+      "desc": "Owner 2026-11-16, on the big empty area between NH-48 and Aurobindo Marg (JNU Ridge forest, RK Puram, Munirka, Vasant Vihar backdrop): anyone can go anywhere in an open world, by foot, bike or car off-road; something should be there even if there is nothing to do; open nature with some things here and there. He agreed to both: (1) the Southern Ridge forest as an open off-road area with dirt tracks, walkable and drivable, ruins and a few places here and there; (2) one or two real roads across it (for example Nelson Mandela Marg or the Outer Ring Road joining NH-48 to Aurobindo Marg) with the colonies as drive-past city. New rule (OWNER_EYE.md): everything inside the playable edge is reachable, no invisible walls; only visible walls, buildings, fences and water stop a player. Apply it to the WHOLE map, not only this area: list every piece of ground inside the edge that a player cannot reach today (backdrop city and gaps G1 to G23 inside the edge), and give each open nature, off-road tracks, a road, or a visible believable barrier. Update the road map (main network, districts, final_network.json), re-stitch, re-time the drives, update the map pages and GREY_TEST_BRIEF.md so the grey test includes it. Add a reachability check over a ground grid inside the edge (foot, bike, off-road car).",
+      "accept": [
+        "Every ground cell inside the edge reachable on foot and by bike, and by off-road car except behind a visible wall, fence, building or water (check over a 25 m grid, list of exceptions with their barrier)",
+        "The southern area has one or two real roads across it and an open forest with tracks, ruins and a few places, drawn on the district sheets and the final map",
+        "Stitch checks stay green (0 loose ends, 0 crossings, every place reached) and drive times recomputed",
+        "Grey test brief updated so the grey world includes open ground and off-road areas"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-16T05:07:20.613Z",
+      "model": "fable"
     }
   ]
 }

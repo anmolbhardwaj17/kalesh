@@ -1298,3 +1298,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 10:33 [P2-108] deps now: -
 - 2026-11-16 10:34 [P2-108] start (attempt 1): Perf window: perf only on a quiet machine, same-run reference, median of more pairs
 - 2026-11-16 10:34 [P2-205] start (attempt 1): Final map leftovers before the sign-off: stale district sheets, foot routes, the boat line, stage leg times
+- 2026-11-16 10:37 [P2-215] added: Open nature and a road through the south: every ground inside the edge reachable
+- 2026-11-16 10:37 [P2-193] deps now: P2-191, P2-215
+- 2026-11-16 10:37 [P2-194] deps now: P2-192, P2-193, P2-215
+- 2026-11-16 10:37 [P2-196] deps now: P2-191, P2-215
