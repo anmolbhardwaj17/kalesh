@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-15T19:54:16.379Z",
+  "updated": "2026-11-15T23:42:08.272Z",
   "phases": [
     {
       "id": "P0",
@@ -8469,12 +8469,13 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:19:44.395Z",
       "model": "opus",
-      "order": 20
+      "order": 20,
+      "started": "2026-11-15T23:36:09.028Z"
     },
     {
       "id": "P2-184",
@@ -8568,6 +8569,27 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T19:12:06.969Z"
+    },
+    {
+      "id": "P2-188",
+      "phase": "P2",
+      "title": "One ground model in the game: smooth street-level terrain everywhere, no building bumps, no seam",
+      "desc": "From the final map design (harness/design/map/STAGE1_OVERVIEW.md section 'One ground model', tools/extract_dem.mjs, base/frame_dem.json) and owner 2026-11-15/16 ('make all simple so it doesn't mess up in game'). The bake's ground (GEDTM30 with 60 m smoothing) keeps 2 to 4 m block-sized building remnants, worst in the old city. Change the bake's terrain to the one ground rule: bare-earth filter, one 90 m smoothing, 25 m grid, one level shift, real landforms kept, structures (flyovers, underpasses, the Pragati tunnel, bunds, bridge approaches) on top through the elevation solve. Heights only: the 2D road geometry, lanes and junctions do not change (the road map batches and stitching rely on them). Rebake the pilot, re-solve road heights, keep roads, kerbs, plots and buildings flush. Runs in a worktree while the road map batches continue; touch nothing under harness/design/map.",
+      "accept": [
+        "Noise in the pilot down to the design numbers (about 0.16 m per 25 m, 0.62 m per 100 m), measured before and after",
+        "Roads, kerbs, plots and buildings sit flush: terrain and road fit tests green; structures within 0.3 m of their solved levels",
+        "No 2D road geometry changed (lane graph diff shows heights only)",
+        "Whole bake green, quick green, before and after shots at six places read by the builder"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-15T23:42:08.272Z",
+      "model": "fable"
     }
   ]
 }

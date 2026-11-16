@@ -1,12 +1,40 @@
 {
  "_doc": "Landmark and named-place check of the road map (P2-186). One row per place of the map design. road: the nearest open or drive-through road (to the block rectangle for a block), its distance and whether it is joined to the built pilot. reached: within limM and joined. osm: the nearest OpenStreetMap feature of that name and how far the design position is from it, in real metres. Made by tools/roads_check_places.mjs.",
- "made": "2026-11-15",
+ "made": "2026-11-16",
  "summary": {
   "places": 262,
   "districts": {
+   "CP": {
+    "name": "Connaught Place",
+    "listed": 34,
+    "notReached": [],
+    "looseEnds": 0,
+    "oneNetwork": true
+   },
+   "IT": {
+    "name": "ITO and the riverfront",
+    "listed": 35,
+    "notReached": [],
+    "looseEnds": 0,
+    "oneNetwork": true
+   },
+   "KG": {
+    "name": "Kashmere Gate",
+    "listed": 26,
+    "notReached": [],
+    "looseEnds": 0,
+    "oneNetwork": true
+   },
    "PD": {
     "name": "Purani Dilli",
     "listed": 62,
+    "notReached": [],
+    "looseEnds": 0,
+    "oneNetwork": true
+   },
+   "ST": {
+    "name": "Station",
+    "listed": 31,
     "notReached": [],
     "looseEnds": 0,
     "oneNetwork": true
@@ -106,7 +134,7 @@
   "over250mFromMapData": [
    {
     "name": "Lotus Temple (skyline)",
-    "offM": 2599,
+    "offM": 2600,
     "osm": "Lotus Temple",
     "note": ""
    },
@@ -176,11 +204,11 @@
    "tier": "hero",
    "note": "",
    "road": {
-    "id": "R0240",
+    "id": "R0239",
     "name": "Mother Teresa Crescent",
     "cls": "secondary",
     "source": "blended",
-    "distM": 324,
+    "distM": 327,
     "joined": true
    },
    "in": "frame",
@@ -288,7 +316,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "Inner Circle at 120 m"
+   }
   },
   {
    "kind": "landmark",
@@ -310,7 +343,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "Tolstoy Marg at 4 m"
+   }
   },
   {
    "kind": "landmark",
@@ -341,6 +379,11 @@
      1.462
     ],
     "offM": 4
+   },
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "(unnamed lane) at 18 m"
    }
   },
   {
@@ -363,7 +406,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "(unnamed gali) at 140 m"
+   }
   },
   {
    "kind": "landmark",
@@ -394,6 +442,11 @@
      2.56
     ],
     "offM": 21
+   },
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "Bahadur Shah Zafar Marg at 11 m"
    }
   },
   {
@@ -416,7 +469,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "(unnamed lane) at 139 m"
+   }
   },
   {
    "kind": "landmark",
@@ -447,6 +505,11 @@
      3.071
     ],
     "offM": 68
+   },
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "(unnamed gali) at 27 m"
    }
   },
   {
@@ -478,6 +541,11 @@
      -0.393
     ],
     "offM": 24
+   },
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "Bhairon Marg at 226 m"
    }
   },
   {
@@ -530,7 +598,7 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R0464",
+    "id": "R0463",
     "name": "Nicholson Road",
     "cls": "tertiary",
     "source": "real",
@@ -548,6 +616,11 @@
      5.947
     ],
     "offM": 20
+   },
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "Nicholson Road at 35 m"
    }
   },
   {
@@ -570,7 +643,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "(unnamed forecourt road) at 7 m"
+   }
   },
   {
    "kind": "landmark",
@@ -592,7 +670,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "(unnamed forecourt road) at 57 m"
+   }
   },
   {
    "kind": "landmark",
@@ -614,7 +697,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "Minto Road at 117 m"
+   }
   },
   {
    "kind": "landmark",
@@ -636,7 +724,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "Barakhamba Road at 2 m"
+   }
   },
   {
    "kind": "landmark",
@@ -686,7 +779,7 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R1311",
+    "id": "R1314",
     "name": "Prithviraj Road",
     "cls": "secondary",
     "source": "real",
@@ -754,7 +847,7 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R0804",
+    "id": "R0807",
     "name": "Lodhi Road",
     "cls": "secondary",
     "source": "real",
@@ -788,7 +881,7 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R1136",
+    "id": "R1139",
     "name": "Aurobindo Marg",
     "cls": "trunk",
     "source": "real",
@@ -813,7 +906,7 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R0456",
+    "id": "R0455",
     "name": "Hauz Khas road",
     "cls": "residential",
     "source": "blended",
@@ -940,7 +1033,7 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R0448",
+    "id": "R0447",
     "name": "Panchkuian Road",
     "cls": "secondary",
     "source": "real",
@@ -974,7 +1067,7 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R1413",
+    "id": "R1416",
     "name": "NH-48",
     "cls": "trunk",
     "source": "real",
@@ -1008,11 +1101,11 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R1703",
+    "id": "R1706",
     "name": "NH-48",
     "cls": "motorway",
     "source": "blended",
-    "distM": 222,
+    "distM": 193,
     "joined": true
    },
    "in": "frame",
@@ -1033,7 +1126,7 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R0492",
+    "id": "R0491",
     "name": "(unnamed secondary)",
     "cls": "secondary",
     "source": "real",
@@ -1067,7 +1160,7 @@
    "tier": "hero",
    "note": "",
    "road": {
-    "id": "R0751",
+    "id": "R0753",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -1101,7 +1194,7 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R1780",
+    "id": "R1783",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -1126,11 +1219,11 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R1499",
+    "id": "R1502",
     "name": "Nizamuddin bridge",
     "cls": "trunk",
     "source": "blended",
-    "distM": 378,
+    "distM": 380,
     "joined": true
    },
    "in": "frame",
@@ -1151,7 +1244,7 @@
    "tier": "sky",
    "note": "skyline only: must not be reached",
    "road": {
-    "id": "R1279",
+    "id": "R1282",
     "name": "Mathura Road",
     "cls": "primary",
     "source": "real",
@@ -1168,7 +1261,7 @@
      2.855,
      -6.597
     ],
-    "offM": 2599
+    "offM": 2600
    }
   },
   {
@@ -1210,11 +1303,11 @@
    "tier": "sky",
    "note": "skyline only: must not be reached",
    "road": {
-    "id": "R0586",
+    "id": "R0585",
     "name": "(unnamed link)",
     "cls": "link",
     "source": "real",
-    "distM": 1348,
+    "distM": 1363,
     "joined": true
    },
    "in": "frame",
@@ -1269,11 +1362,11 @@
    "tier": "dark",
    "note": "",
    "road": {
-    "id": "R1066",
+    "id": "R1069",
     "name": "Upper Ridge Road",
     "cls": "secondary",
     "source": "blended",
-    "distM": 17,
+    "distM": 18,
     "joined": true
    },
    "in": "frame",
@@ -1294,7 +1387,7 @@
    "tier": "sky",
    "note": "skyline only: must not be reached",
    "road": {
-    "id": "R1573",
+    "id": "R1576",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -1319,7 +1412,7 @@
    "tier": "sky",
    "note": "skyline only: must not be reached",
    "road": {
-    "id": "R0668",
+    "id": "R0670",
     "name": "Mother Dairy Road",
     "cls": "secondary",
     "source": "blended",
@@ -1361,7 +1454,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "98 open pieces inside"
+    "by": "99 open pieces inside"
    }
   },
   {
@@ -1605,7 +1698,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "58 open pieces inside"
+    "by": "59 open pieces inside"
    }
   },
   {
@@ -1673,7 +1766,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "25 open pieces inside"
+    "by": "26 open pieces inside"
    }
   },
   {
@@ -1771,7 +1864,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "104 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -1806,7 +1904,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "45 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -1835,7 +1938,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "103 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -1864,7 +1972,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "97 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -1893,7 +2006,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "84 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -1922,7 +2040,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "17 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -1951,7 +2074,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "88 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -1980,7 +2108,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "46 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2009,7 +2142,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "57 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2038,7 +2176,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "70 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2067,7 +2210,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "69 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2096,7 +2244,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "76 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2125,7 +2278,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "48 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2154,7 +2312,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "59 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2183,7 +2346,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "38 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2212,7 +2380,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "21 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2241,7 +2414,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "10 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2279,6 +2457,11 @@
      3.071
     ],
     "offM": 102
+   },
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "12 open pieces inside"
    }
   },
   {
@@ -2308,7 +2491,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "Sher Shah Road"
+   }
   },
   {
    "kind": "block",
@@ -2360,7 +2548,7 @@
     ]
    ],
    "road": {
-    "id": "R1261",
+    "id": "R1264",
     "name": "(unnamed link)",
     "cls": "link",
     "source": "real",
@@ -2392,7 +2580,7 @@
     ]
    ],
    "road": {
-    "id": "R1513",
+    "id": "R1516",
     "name": "Subramaniyam Bharti Marg",
     "cls": "secondary",
     "source": "real",
@@ -2424,7 +2612,7 @@
     ]
    ],
    "road": {
-    "id": "R1311",
+    "id": "R1314",
     "name": "Prithviraj Road",
     "cls": "secondary",
     "source": "real",
@@ -2488,7 +2676,7 @@
     ]
    ],
    "road": {
-    "id": "R0792",
+    "id": "R0795",
     "name": "(unnamed link)",
     "cls": "link",
     "source": "real",
@@ -2581,7 +2769,7 @@
     ]
    ],
    "road": {
-    "id": "R1025",
+    "id": "R1028",
     "name": "Nityanand Marg",
     "cls": "primary",
     "source": "real",
@@ -2590,7 +2778,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "65 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2613,7 +2806,7 @@
     ]
    ],
    "road": {
-    "id": "R0464",
+    "id": "R0463",
     "name": "Nicholson Road",
     "cls": "tertiary",
     "source": "real",
@@ -2622,7 +2815,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "32 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2651,7 +2849,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "16 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2680,7 +2883,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "3 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2709,7 +2917,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "Ring Road"
+   }
   },
   {
    "kind": "block",
@@ -2764,7 +2977,7 @@
     ]
    ],
    "road": {
-    "id": "R0480",
+    "id": "R0553",
     "name": "Vikas Marg",
     "cls": "primary",
     "source": "blended",
@@ -2796,7 +3009,7 @@
     ]
    ],
    "road": {
-    "id": "R0340",
+    "id": "R0339",
     "name": "Mother Dairy Road",
     "cls": "secondary",
     "source": "real",
@@ -2828,7 +3041,7 @@
     ]
    ],
    "road": {
-    "id": "R0669",
+    "id": "R0671",
     "name": "Vikas Marg",
     "cls": "primary",
     "source": "real",
@@ -2892,7 +3105,7 @@
     ]
    ],
    "road": {
-    "id": "R1780",
+    "id": "R1783",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -2988,7 +3201,7 @@
     ]
    ],
    "road": {
-    "id": "R1408",
+    "id": "R1411",
     "name": "Barapullah elevated road",
     "cls": "link",
     "source": "real",
@@ -3020,7 +3233,7 @@
     ]
    ],
    "road": {
-    "id": "R1869",
+    "id": "R1873",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -3052,7 +3265,7 @@
     ]
    ],
    "road": {
-    "id": "R0363",
+    "id": "R0362",
     "name": "(unnamed link)",
     "cls": "link",
     "source": "real",
@@ -3116,7 +3329,7 @@
     ]
    ],
    "road": {
-    "id": "R0451",
+    "id": "R0450",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -3148,11 +3361,11 @@
     ]
    ],
    "road": {
-    "id": "R0624",
+    "id": "R0623",
     "name": "Barapullah elevated road",
     "cls": "trunk",
     "source": "blended",
-    "distM": 20,
+    "distM": 11,
     "joined": true
    },
    "in": "frame",
@@ -3180,7 +3393,7 @@
     ]
    ],
    "road": {
-    "id": "R0456",
+    "id": "R0455",
     "name": "Hauz Khas road",
     "cls": "residential",
     "source": "blended",
@@ -3212,7 +3425,7 @@
     ]
    ],
    "road": {
-    "id": "R0456",
+    "id": "R0455",
     "name": "Hauz Khas road",
     "cls": "residential",
     "source": "blended",
@@ -3308,7 +3521,7 @@
     ]
    ],
    "road": {
-    "id": "R0848",
+    "id": "R0851",
     "name": "Aurobindo Marg",
     "cls": "trunk",
     "source": "real",
@@ -3436,7 +3649,7 @@
     ]
    ],
    "road": {
-    "id": "R0492",
+    "id": "R0491",
     "name": "(unnamed secondary)",
     "cls": "secondary",
     "source": "real",
@@ -3468,10 +3681,10 @@
     ]
    ],
    "road": {
-    "id": "R0638",
-    "name": "(unnamed tertiary)",
+    "id": "R0637",
+    "name": "Udaan City road",
     "cls": "tertiary",
-    "source": "real",
+    "source": "blended",
     "distM": 0,
     "joined": true
    },
@@ -3500,7 +3713,7 @@
     ]
    ],
    "road": {
-    "id": "R0237",
+    "id": "R0236b",
     "name": "NH-48",
     "cls": "motorway",
     "source": "real",
@@ -3532,7 +3745,7 @@
     ]
    ],
    "road": {
-    "id": "R0492",
+    "id": "R0491",
     "name": "(unnamed secondary)",
     "cls": "secondary",
     "source": "real",
@@ -3564,7 +3777,7 @@
     ]
    ],
    "road": {
-    "id": "R0765",
+    "id": "R0768",
     "name": "NH-48",
     "cls": "trunk",
     "source": "real",
@@ -3596,7 +3809,7 @@
     ]
    ],
    "road": {
-    "id": "R0499",
+    "id": "R0498",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -3628,7 +3841,7 @@
     ]
    ],
    "road": {
-    "id": "R1250",
+    "id": "R1253",
     "name": "(unnamed secondary)",
     "cls": "secondary",
     "source": "real",
@@ -3660,7 +3873,7 @@
     ]
    ],
    "road": {
-    "id": "R0740",
+    "id": "R0742",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -3756,7 +3969,7 @@
     ]
    ],
    "road": {
-    "id": "R0578",
+    "id": "R0577",
     "name": "NH-48",
     "cls": "motorway",
     "source": "real",
@@ -3870,7 +4083,7 @@
     ]
    ],
    "road": {
-    "id": "R0562",
+    "id": "R0561",
     "name": "Upper Ridge Road",
     "cls": "secondary",
     "source": "blended",
@@ -3902,7 +4115,7 @@
     ]
    ],
    "road": {
-    "id": "R0427",
+    "id": "R0426",
     "name": "Upper Ridge Road",
     "cls": "secondary",
     "source": "blended",
@@ -3978,7 +4191,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Kucha Rehman)"
+    "by": "a street carries the name (map data: Kucha Rehman)"
    }
   },
   {
@@ -4014,7 +4227,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Ballimaran)"
+    "by": "a street carries the name (map data: Ballimaran)"
    }
   },
   {
@@ -4050,7 +4263,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Kinari Bazar)"
+    "by": "a street carries the name (map data: Kinari Bazar)"
    }
   },
   {
@@ -4086,7 +4299,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Dariba Kalan)"
+    "by": "a street carries the name (map data: Dariba Kalan)"
    }
   },
   {
@@ -4122,7 +4335,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Paranthe Wali Gali)"
+    "by": "a street carries the name (map data: Paranthe Wali Gali)"
    }
   },
   {
@@ -4158,7 +4371,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Khari Baoli Road)"
+    "by": "a street carries the name (map data: Khari Baoli Road)"
    }
   },
   {
@@ -4230,7 +4443,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Katra Neel)"
+    "by": "a street carries the name (map data: Katra Neel)"
    }
   },
   {
@@ -4272,7 +4485,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Chawri Bazar)"
+    "by": "a street carries the name (map data: Chawri Bazar)"
    }
   },
   {
@@ -4314,7 +4527,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Nai Sarak)"
+    "by": "a street carries the name (map data: Nai Sarak)"
    }
   },
   {
@@ -4392,7 +4605,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Matia Mahal)"
+    "by": "a street carries the name (map data: Matia Mahal)"
    }
   },
   {
@@ -4428,7 +4641,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a street carries the name (baked: Meena Bazaar)"
+    "by": "a street carries the name (map data: Meena Bazaar)"
    }
   },
   {
@@ -4640,7 +4853,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "a street carries the name (map data: Main Bazar Road)"
+   }
   },
   {
    "kind": "name",
@@ -4671,7 +4889,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "a street carries the name (map data: Arakashan Road)"
+   }
   },
   {
    "kind": "name",
@@ -4702,7 +4925,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "a street carries the name (map data: unnamed)"
+   }
   },
   {
    "kind": "name",
@@ -4733,7 +4961,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "a street carries the name (invented lane)"
+   }
   },
   {
    "kind": "name",
@@ -4764,7 +4997,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "a place on (unnamed gali)"
+   }
   },
   {
    "kind": "name",
@@ -4795,7 +5033,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "a street carries the name (a foot layer)"
+   }
   },
   {
    "kind": "name",
@@ -4826,7 +5069,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "a place on Janpath"
+   }
   },
   {
    "kind": "name",
@@ -4857,7 +5105,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "a street carries the name (map data: Connaught Lane)"
+   }
   },
   {
    "kind": "name",
@@ -4868,7 +5121,12 @@
    "must": false,
    "inspiredBy": "Bengali Market",
    "what": "food market",
-   "note": "no block of its own in the sheet (CP edge): placed in step 2"
+   "note": "no block of its own in the sheet (CP edge): placed in step 2",
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "a street carries the name (map data: Bazar Lane)"
+   }
   },
   {
    "kind": "name",
@@ -4899,7 +5157,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "a place on Outer Circle"
+   }
   },
   {
    "kind": "name",
@@ -4930,7 +5193,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "a place on IP Marg"
+   }
   },
   {
    "kind": "name",
@@ -4961,7 +5229,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "a place on (unnamed forecourt road)"
+   }
   },
   {
    "kind": "name",
@@ -4972,7 +5245,12 @@
    "must": false,
    "inspiredBy": "government quarters around Minto Road and Kotla Road",
    "what": "colony",
-   "note": "no block of its own in the sheet (IT, backdrop): placed in step 2"
+   "note": "no block of its own in the sheet (IT, backdrop): placed in step 2",
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "a place on (unnamed gali)"
+   }
   },
   {
    "kind": "name",
@@ -4997,7 +5275,7 @@
     ]
    ],
    "road": {
-    "id": "R1513",
+    "id": "R1516",
     "name": "Subramaniyam Bharti Marg",
     "cls": "secondary",
     "source": "real",
@@ -5065,7 +5343,7 @@
     ]
    ],
    "road": {
-    "id": "R0792",
+    "id": "R0795",
     "name": "(unnamed link)",
     "cls": "link",
     "source": "real",
@@ -5133,7 +5411,7 @@
     ]
    ],
    "road": {
-    "id": "R0464",
+    "id": "R0463",
     "name": "Nicholson Road",
     "cls": "tertiary",
     "source": "real",
@@ -5142,7 +5420,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "a street carries the name (map data: Gokhale Road)"
+   }
   },
   {
    "kind": "name",
@@ -5173,7 +5456,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "a street carries the name (invented lane)"
+   }
   },
   {
    "kind": "name",
@@ -5204,7 +5492,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "a place on Ring Road"
+   }
   },
   {
    "kind": "name",
@@ -5229,7 +5522,7 @@
     ]
    ],
    "road": {
-    "id": "R0480",
+    "id": "R0553",
     "name": "Vikas Marg",
     "cls": "primary",
     "source": "blended",
@@ -5263,7 +5556,7 @@
     ]
    ],
    "road": {
-    "id": "R0340",
+    "id": "R0339",
     "name": "Mother Dairy Road",
     "cls": "secondary",
     "source": "real",
@@ -5297,7 +5590,7 @@
     ]
    ],
    "road": {
-    "id": "R0669",
+    "id": "R0671",
     "name": "Vikas Marg",
     "cls": "primary",
     "source": "real",
@@ -5399,7 +5692,7 @@
     ]
    ],
    "road": {
-    "id": "R1408",
+    "id": "R1411",
     "name": "Barapullah elevated road",
     "cls": "link",
     "source": "real",
@@ -5433,7 +5726,7 @@
     ]
    ],
    "road": {
-    "id": "R1408",
+    "id": "R1411",
     "name": "Barapullah elevated road",
     "cls": "link",
     "source": "real",
@@ -5467,7 +5760,7 @@
     ]
    ],
    "road": {
-    "id": "R1869",
+    "id": "R1873",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -5501,7 +5794,7 @@
     ]
    ],
    "road": {
-    "id": "R0363",
+    "id": "R0362",
     "name": "(unnamed link)",
     "cls": "link",
     "source": "real",
@@ -5535,11 +5828,11 @@
     ]
    ],
    "road": {
-    "id": "R0624",
+    "id": "R0623",
     "name": "Barapullah elevated road",
     "cls": "trunk",
     "source": "blended",
-    "distM": 20,
+    "distM": 11,
     "joined": true
    },
    "in": "frame",
@@ -5614,7 +5907,7 @@
     ]
    ],
    "road": {
-    "id": "R0456",
+    "id": "R0455",
     "name": "Hauz Khas road",
     "cls": "residential",
     "source": "blended",
@@ -5750,10 +6043,10 @@
     ]
    ],
    "road": {
-    "id": "R0638",
-    "name": "(unnamed tertiary)",
+    "id": "R0637",
+    "name": "Udaan City road",
     "cls": "tertiary",
-    "source": "real",
+    "source": "blended",
     "distM": 0,
     "joined": true
    },
@@ -5784,7 +6077,7 @@
     ]
    ],
    "road": {
-    "id": "R0237",
+    "id": "R0236b",
     "name": "NH-48",
     "cls": "motorway",
     "source": "real",
@@ -5818,7 +6111,7 @@
     ]
    ],
    "road": {
-    "id": "R0492",
+    "id": "R0491",
     "name": "(unnamed secondary)",
     "cls": "secondary",
     "source": "real",
@@ -5852,7 +6145,7 @@
     ]
    ],
    "road": {
-    "id": "R0499",
+    "id": "R0498",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -5886,7 +6179,7 @@
     ]
    ],
    "road": {
-    "id": "R0740",
+    "id": "R0742",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -5988,7 +6281,7 @@
     ]
    ],
    "road": {
-    "id": "R0578",
+    "id": "R0577",
     "name": "NH-48",
     "cls": "motorway",
     "source": "real",
@@ -6065,11 +6358,11 @@
     ]
    ],
    "road": {
-    "id": "R0624",
+    "id": "R0623",
     "name": "Barapullah elevated road",
     "cls": "trunk",
     "source": "blended",
-    "distM": 20,
+    "distM": 11,
     "joined": true
    },
    "in": "frame",
@@ -6105,7 +6398,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "a place on SPM Marg"
+   }
   },
   {
    "kind": "name",
@@ -6170,7 +6468,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "a place on Inner Circle"
+   }
   },
   {
    "kind": "metro",
@@ -6185,7 +6488,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R1141",
+    "id": "R1144",
     "name": "Lothiyan Road",
     "cls": "secondary",
     "source": "real",
@@ -6194,7 +6497,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "(unnamed gali) at 36 m"
+   }
   },
   {
    "kind": "metro",
@@ -6262,7 +6570,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "(unnamed forecourt road) at 3 m"
+   }
   },
   {
    "kind": "metro",
@@ -6298,7 +6611,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R1556",
+    "id": "R1559",
     "name": "Doctor Rajendra Prasad Road",
     "cls": "secondary",
     "source": "real",
@@ -6322,7 +6635,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R1408",
+    "id": "R1411",
     "name": "Barapullah elevated road",
     "cls": "link",
     "source": "real",
@@ -6346,7 +6659,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R1136",
+    "id": "R1139",
     "name": "Aurobindo Marg",
     "cls": "trunk",
     "source": "real",
@@ -6370,11 +6683,11 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R0936",
+    "id": "R0939",
     "name": "Aurobindo Marg",
     "cls": "trunk",
     "source": "blended",
-    "distM": 95,
+    "distM": 103,
     "joined": true
    },
    "in": "frame",
@@ -6394,7 +6707,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R0494",
+    "id": "R0493",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -6472,7 +6785,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "Panchkuian Road at 12 m"
+   }
   },
   {
    "kind": "metro",
@@ -6493,7 +6811,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "Barakhamba Road at 3 m"
+   }
   },
   {
    "kind": "metro",
@@ -6514,7 +6837,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "Sikandra Road at 4 m"
+   }
   },
   {
    "kind": "metro",
@@ -6535,7 +6863,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "(unnamed main road) at 169 m"
+   }
   },
   {
    "kind": "metro",
@@ -6556,7 +6889,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "Ring Road at 93 m"
+   }
   },
   {
    "kind": "metro",
@@ -6571,7 +6909,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R0669",
+    "id": "R0671",
     "name": "Vikas Marg",
     "cls": "primary",
     "source": "real",
@@ -6644,7 +6982,7 @@
     "name": "Airport road",
     "cls": "trunk",
     "source": "blended",
-    "distM": 209,
+    "distM": 189,
     "joined": true
    },
    "in": "frame",
@@ -6664,7 +7002,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R0492",
+    "id": "R0491",
     "name": "(unnamed secondary)",
     "cls": "secondary",
     "source": "real",
@@ -6772,7 +7110,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "IT",
+    "reached": true,
+    "by": "(unnamed gali) at 4 m"
+   }
   },
   {
    "kind": "metro",
@@ -6793,7 +7136,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "Janpath at 3 m"
+   }
   },
   {
    "kind": "metro",
@@ -6808,7 +7156,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R1513",
+    "id": "R1516",
     "name": "Subramaniyam Bharti Marg",
     "cls": "secondary",
     "source": "real",
@@ -6832,7 +7180,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R1870",
+    "id": "R1874",
     "name": "Shri Vinayak Mandir Marg",
     "cls": "tertiary",
     "source": "real",
@@ -6856,7 +7204,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R0451",
+    "id": "R0450",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -6910,7 +7258,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "(unnamed forecourt road) at 7 m"
+   }
   },
   {
    "kind": "rail station",
@@ -6931,7 +7284,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "ST",
+    "reached": true,
+    "by": "(unnamed forecourt road) at 57 m"
+   }
   },
   {
    "kind": "rail station",
@@ -6946,7 +7304,7 @@
    "must": true,
    "note": "",
    "road": {
-    "id": "R0451",
+    "id": "R0450",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -7054,11 +7412,11 @@
    "must": false,
    "note": "a halt seen from the road",
    "road": {
-    "id": "R1166",
+    "id": "R1169",
     "name": "Barapullah elevated road",
     "cls": "trunk",
     "source": "blended",
-    "distM": 112,
+    "distM": 120,
     "joined": true
    },
    "in": "frame",
@@ -7078,7 +7436,7 @@
    "must": false,
    "note": "a halt seen from the road",
    "road": {
-    "id": "R1582",
+    "id": "R1585",
     "name": "Brigadier Hoshiar Singh Marg",
     "cls": "tertiary",
     "source": "real",
@@ -7102,7 +7460,7 @@
    "must": false,
    "note": "a halt seen from the road",
    "road": {
-    "id": "R0502",
+    "id": "R0501",
     "name": "Brigadier Hoshiar Singh Marg",
     "cls": "tertiary",
     "source": "real",
@@ -7125,11 +7483,11 @@
    "limM": 200,
    "must": true,
    "road": {
-    "id": "R1166",
+    "id": "R1169",
     "name": "Barapullah elevated road",
     "cls": "trunk",
     "source": "blended",
-    "distM": 71,
+    "distM": 76,
     "joined": true
    },
    "in": "frame",
@@ -7154,7 +7512,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "KG",
+    "reached": true,
+    "by": "a place on SPM Marg"
+   }
   },
   {
    "kind": "structure",
@@ -7169,7 +7532,7 @@
    "must": true,
    "what": "fly",
    "road": {
-    "id": "R1136",
+    "id": "R1139",
     "name": "Aurobindo Marg",
     "cls": "trunk",
     "source": "real",
@@ -7193,7 +7556,7 @@
    "must": true,
    "what": "fly",
    "road": {
-    "id": "R1165",
+    "id": "R1168",
     "name": "Barapullah elevated road",
     "cls": "trunk",
     "source": "blended",
@@ -7217,7 +7580,7 @@
    "must": true,
    "what": "fly",
    "road": {
-    "id": "R0263",
+    "id": "R0262",
     "name": "Ring Road",
     "cls": "primary",
     "source": "blended",
@@ -7241,7 +7604,7 @@
    "must": true,
    "what": "fly",
    "road": {
-    "id": "R1413",
+    "id": "R1416",
     "name": "NH-48",
     "cls": "trunk",
     "source": "real",
@@ -7265,11 +7628,11 @@
    "must": true,
    "what": "fly",
    "road": {
-    "id": "R0586",
-    "name": "(unnamed link)",
-    "cls": "link",
+    "id": "R2074",
+    "name": "NH-48",
+    "cls": "motorway",
     "source": "real",
-    "distM": 89,
+    "distM": 47,
     "joined": true
    },
    "in": "frame",
@@ -7289,7 +7652,7 @@
    "must": true,
    "what": "fly",
    "road": {
-    "id": "R0492",
+    "id": "R0491",
     "name": "(unnamed secondary)",
     "cls": "secondary",
     "source": "real",
@@ -7313,7 +7676,7 @@
    "must": true,
    "what": "tun",
    "road": {
-    "id": "R0753",
+    "id": "R0756",
     "name": "Moulsari Road",
     "cls": "tertiary",
     "source": "real",
@@ -7337,11 +7700,11 @@
    "must": true,
    "what": "fly",
    "road": {
-    "id": "R0936",
+    "id": "R0939",
     "name": "Aurobindo Marg",
     "cls": "trunk",
     "source": "blended",
-    "distM": 95,
+    "distM": 103,
     "joined": true
    },
    "in": "frame",
@@ -7361,7 +7724,7 @@
    "must": true,
    "what": "fly",
    "road": {
-    "id": "R0301",
+    "id": "R0300",
     "name": "Ring Road",
     "cls": "primary",
     "source": "real",
@@ -7385,7 +7748,7 @@
    "must": true,
    "what": "bridge",
    "road": {
-    "id": "R1494",
+    "id": "R1497",
     "name": "(unnamed link)",
     "cls": "link",
     "source": "real",
@@ -7409,7 +7772,7 @@
    "must": true,
    "what": "bridge",
    "road": {
-    "id": "R1780",
+    "id": "R1783",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -7433,7 +7796,7 @@
    "must": false,
    "what": "tun",
    "road": {
-    "id": "R1236",
+    "id": "R1239",
     "name": "Aurobindo Marg",
     "cls": "link",
     "source": "real",
@@ -7461,7 +7824,7 @@
     "name": "Airport road",
     "cls": "trunk",
     "source": "blended",
-    "distM": 116,
+    "distM": 115,
     "joined": true
    },
    "in": "frame",
@@ -7553,11 +7916,11 @@
    "must": true,
    "how": "NH-9 toward Ghaziabad and Meerut",
    "road": {
-    "id": "R1498",
+    "id": "R1369",
     "name": "Nizamuddin bridge",
-    "cls": "tertiary",
+    "cls": "trunk",
     "source": "blended",
-    "distM": 11,
+    "distM": 10,
     "joined": true
    },
    "in": "frame",
@@ -7601,11 +7964,11 @@
    "must": true,
    "how": "market road dug up for Metro pillars",
    "road": {
-    "id": "R1569",
+    "id": "R1572",
     "name": "Upper Ridge Road",
     "cls": "secondary",
     "source": "blended",
-    "distM": 112,
+    "distM": 109,
     "joined": true
    },
    "in": "frame",
@@ -7625,7 +7988,7 @@
    "must": true,
    "how": "yard wall, ramp closed",
    "road": {
-    "id": "R0405",
+    "id": "R0404",
     "name": "(unnamed tertiary)",
     "cls": "tertiary",
     "source": "real",
@@ -7642,18 +8005,18 @@
    "name": "ISBT bridge to Shastri Park",
    "nameKind": "real",
    "game": [
-    0.75,
-    6.45
+    0.42,
+    6.4
    ],
    "limM": 600,
    "must": true,
    "how": "bridge closed for repair",
    "road": {
-    "id": "R0280",
+    "id": "R0279",
     "name": "(unnamed link)",
     "cls": "link",
     "source": "real",
-    "distM": 345,
+    "distM": 14,
     "joined": true
    },
    "in": "frame",
@@ -7673,7 +8036,7 @@
    "must": true,
    "how": "closed by works (decision 7)",
    "road": {
-    "id": "R0533",
+    "id": "R0532",
     "name": "Ring Road",
     "cls": "trunk",
     "source": "real",
@@ -7697,7 +8060,7 @@
    "must": true,
    "how": "the underpass below the railway is flooded and shut",
    "road": {
-    "id": "R0670",
+    "id": "R0672",
     "name": "Vikas Marg",
     "cls": "primary",
     "source": "blended",
@@ -7721,7 +8084,7 @@
    "must": true,
    "how": "Ashram flyover works",
    "road": {
-    "id": "R0304",
+    "id": "R0303",
     "name": "Ring Road",
     "cls": "primary",
     "source": "real",
@@ -7745,7 +8108,7 @@
    "must": true,
    "how": "market barricades and a police post",
    "road": {
-    "id": "R0616",
+    "id": "R0615",
     "name": "(unnamed secondary)",
     "cls": "secondary",
     "source": "blended",
@@ -7769,11 +8132,11 @@
    "must": true,
    "how": "colony gate",
    "road": {
-    "id": "R0616",
+    "id": "R0615",
     "name": "(unnamed secondary)",
     "cls": "secondary",
     "source": "blended",
-    "distM": 148,
+    "distM": 147,
     "joined": true
    },
    "in": "frame",
@@ -7793,7 +8156,7 @@
    "must": true,
    "how": "colony gate and golf course wall",
    "road": {
-    "id": "R0845",
+    "id": "R0848",
     "name": "Aurobindo Marg",
     "cls": "trunk",
     "source": "blended",
@@ -7817,7 +8180,7 @@
    "must": true,
    "how": "farm gate",
    "road": {
-    "id": "R1133",
+    "id": "R1136",
     "name": "Anuvrat Marg",
     "cls": "trunk",
     "source": "real",
