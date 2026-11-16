@@ -1360,3 +1360,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 17:58 [P2-124] done: Rule registry: 266 rules (91 enforced, 76 pending, 99 not enforced) with checks, coverage of the eight rule files 0 unmapped, validate clean, Rules tab with not-enforced in red. Orchestrator read the tab.
 - 2026-11-16 17:58 [P2-097] start (attempt 1): task.mjs phase-edit: change a phase name, goal, exit lines and planned flag
 - 2026-11-16 18:09 [P2-097] done: task.mjs phase-edit (name, goal, exit lines, planned flag) with 6 tests; npm test, typecheck, quick 12/12; orchestrator reran the tests after merging main.
+- 2026-11-16 18:09 [P2-142] start (attempt 1): Process registry and reaper: every agent and shell registered with its task and purpose
