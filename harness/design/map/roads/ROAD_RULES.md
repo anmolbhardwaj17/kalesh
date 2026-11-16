@@ -18,7 +18,7 @@ Owner, 2026-11-16: a detailed map with all the roads, not sketch lines. Real dat
 | `roads/metro.json` | The Metro layer: one chain per line with levels, portals and stations. Made by `tools/roads_metro.mjs` |
 | `roads/interchange_footprints.json`, `roads/interchange_check.json` | The true-scale footprint of each interchange, and the result of rules I1 to I6. `tools/roads_check_interchanges.mjs` |
 | `roads/edge_plan.png`, `edge_today.png`, `edge_airport.png`, `metro_map.png`, `metro_map_centre.png`, `interchanges_before.png`, `interchanges_after.png` | The edge, Metro and interchange drawings |
-| `roads/districts/<ID>.json`, `districts/roads_<ID>.png`, `districts/roads_<ID>_insets.png`, `roads/districts/<ID>_NOTES.md` | Step 2: the streets of one district, its sheet, its insets and its notes. Made by `tools/roads_district.mjs <ID> <n>` (section 20). Done: PD |
+| `roads/districts/<ID>.json`, `districts/roads_<ID>.png`, `districts/roads_<ID>_insets.png`, `roads/districts/<ID>_NOTES.md` | Step 2: the streets of one district, its sheet, its insets and its notes. Made by `tools/roads_district.mjs <ID> <n>` (section 20; the tables of batch 2b are in `tools/roads_district_2b.mjs`). Done: PD, ST, CP, IT, KG. Notes of batch 2b: `roads/districts/2B_NOTES.md` |
 | `roads/STEP1_NOTES.md`, `roads/EDGE_PLAN.md`, `roads/STEP1_DONE.md` | What step 1 did. The edge, interchange and Metro plan the owner approved. What was executed, every check result and the brief for step 2 |
 | `data/frame/osm/frame.osm.pbf` | OpenStreetMap for the whole frame (local only, pinned in `data/SOURCES.json` as `frame_osm`) |
 
@@ -66,7 +66,8 @@ One map carries every real point to its game point: roads, rail, Metro, water, l
 2. Each placed group has a rigid footprint with one shift (game minus real). The footprint is the convex hull round the group's real anchor points plus a pad: 0.25 km for a block, 0.12 km for a single hand-placed point, 0.12 km for Laxmi Nagar (so Pushta Road stays on the river side of every Laxmi Nagar street). A pad shrinks where it would squeeze the ground beside it below 0.15.
 3. The footprint corners, points every 200 m along the core edge and a ring of far points on the frame box are joined into one Delaunay triangle mesh in real space. Inside a triangle the map is affine. So each gap is squeezed evenly between the pieces it lies between.
 4. A far ring point takes the mean shift of all groups weighted by 1 over distance cubed. The ground past the last block carries on with that block's shift. It is never drawn.
-5. The mesh must not fold. `tools/roads_warp.mjs` fails if any triangle flips. Today: 29 groups, 320 points, 598 triangles, no flip, least scale 0.15, largest stretch 1.85.
+5. The mesh must not fold. `tools/roads_warp.mjs` fails if any triangle flips. Today: 39 groups, 391 points, 740 triangles, no flip, least scale 0.15, largest stretch 1.85.
+6. **A piece may turn as well as shift (owner, 2026-11-16).** A true-scale piece can be turned about a pivot, a real point that still lands at pivot plus shift. Turning keeps the piece true scale. It is used where the real road through a piece points another way than the squeezed road on both sides. Today one piece turns: Mehmaanpur, 25 degrees, about the junction under its flyover. Three rules go with a turn. A turned piece draws its footprint squares along its own road, not along the map axes, so no side faces the squeeze square-on. A block beside it that would be swung onto a wall or another block keeps its shift and does not turn (Udaan City). The far ring leaves a turned piece out of its mean. Every check is run again after a turn. `warp.json` gives `rotDeg`, `pivot` and `gameFootprint` for such a group.
 
 **Only a block footprint or the core makes a road rigid.** The small footprint of a single hand-placed point (the Ridge road points, the eleven statues, Malcha Mahal, the Mehmaanpur junction, the Shiv Murti) fixes where that place lands. Roads through it are still blended and still re-drawn.
 
@@ -145,7 +146,9 @@ The squeeze shortens a road and sharpens its bends. A bend squeezed to 0.3 along
 
 **Handover (the 3 km circle, a block edge, the pilot outline).** Where a blended road runs on from a rigid road, its first points are pulled onto the straight-on line of the rigid road. So the road leaves true-scale ground with no kink and bends only after it. This is the whole rule for the 3 km and 8 km handovers: there is no line on the ground where the map changes scale, only a road that runs straight out of the true part and then takes a wider, calmer curve than the real one.
 
-**Curves.** After re-drawing, no curve may be tighter than 0.9 times the class radius of section 4. A road that fails is listed (`radiusOk: false`) and fixed by hand in step 3. Today 13 pieces fail: short pieces of NH-48, Mathura Road, the Barapullah and Panchkuian Road, and four ramps of the closed Geeta Colony bridge.
+**Eased handover (2026-11-16, batch 2b).** The pull onto the straight-on line does not stop at the first point. On a main line it fades over 150 m of road, from full weight at the fixed end to nothing. So the road leaves the fixed piece straight and takes its turn as one long curve. A ramp keeps the old rule. This took the tight curves from 21 to 15.
+
+**Curves.** After re-drawing, no curve may be tighter than 0.9 times the class radius of section 4. A piece split at a plain bridge is checked part by part. Today 15 pieces fail (`districts/2B_NOTES.md` section 3). A road that fails is listed (`radiusOk: false`) and fixed by hand in step 3. Today 13 pieces fail: short pieces of NH-48, Mathura Road, the Barapullah and Panchkuian Road, and four ramps of the closed Geeta Colony bridge.
 
 **Junction spacing in blended ground.**
 
@@ -329,8 +332,9 @@ An interchange is any place where ramps meet a raised or sunk road: a cloverleaf
 - **Slips in squeezed ground.** Service slips beside a main road in ground squeezed below half scale are not kept unless they belong to a footprint. An unnamed one-way stretch under 250 m counts as a slip only in ground at half scale or more.
 - **Twin carriageways: done (2026-11-16).** One centre line per divided road, both carriageways set off it (section 7). I4 is 0.
 - **Decided by the owner, 2026-11-16, for the three that did not fit.** The Aurobindo Marg flyover north of INA is a plain bridge over the ring railway, 250 m, +7 m, no slips. The Bhikaji Cama Place deck is removed: the Ring Road runs flat. The two south ramps of Dhaula Kuan are removed. Their footprints are in `interchange_footprints.json` `removed`.
-- **Open: the Mehmaanpur flyover.** With the junction under it at true scale and its two slips kept, the check now counts it, and its deck is half its real length (I1). It waits for the owner (`districts/PD_NOTES.md` section 5).
-- **A true-scale piece cannot turn.** The warp shifts a footprint. Where a true-scale piece points another way than the squeezed road beside it, the road kinks at both ends of the piece (NH-48 at Mehmaanpur). Open: let a footprint turn as well as shift.
+- **The Mehmaanpur flyover: decided and done (owner, 2026-11-16).** A plain flyover, 400 m, +8 m, over the airport road junction, with its two slips. It has its own footprint and passes I1.
+- **A true-scale piece may turn** (section 3, point 6). The Mehmaanpur piece is turned 25 degrees, and NH-48 no longer kinks there.
+- **A shut bridge is drawn whole.** The ISBT bridge to Shastri Park is a closed corridor: its decks run to the map edge and its closure stands at its mouth. Its far end at the edge is listed with the closed arm.
 - **The pilot.** Its interchanges are baked at true scale and are not in `main_network.json`.
 - **Check.** `tools/roads_check_interchanges.mjs <n> --after` finds the interchanges, tests I1 to I4 and I6, writes `roads/interchange_check.json` and draws every failure with the real layout beside it. Run it after every network build.
 
@@ -392,3 +396,11 @@ A district that lies inside the pilot takes its streets from the baked graph. Th
 7. **Added streets** are invented, labelled, carry a reason, and join at a new lane mouth on a lane or a bazaar street. Never on a main road mid-block, never inside an interchange footprint. Each is an add patch for the bake.
 8. **The roof layer** is a line with its stairs and its gaps. It is not a road. Each gap names how it is crossed: a jump up to 2.6 m, a plank up to 4.6 m, an arch above that (an add patch).
 9. **Conflicts with the bake are listed, never fixed here** (`<ID>.json` `conflictsWithTheBake`).
+10. **A second source outside the pilot (batch 2b).** The part of a district outside the pilot outline, in true-scale ground, takes its streets from the frame map data through the warp. A frame street joins the baked graph where it crosses the outline, at the baked node it continues (within 15 m today). Widths are class defaults. Main roads there are also in `main_network.json`, which is the record for them. Squeezed ground is not covered by this source: it needs corridors and invented streets (batch 2c).
+11. **Foot layers.** What is over and under the street is a line or a ring with its level, its ways up and down and what it crosses: foot bridges, colonnade walks, roof terraces, foot subways, underground markets and halls, bank tracks. They are not roads. A layer taken from the bake names the baked feature. A layer the bake does not have is an add patch.
+12. **A named path.** A lane of the design that runs over unnamed pieces of the bake is given as a list of points. The shortest way through them on lanes takes the game name.
+13. **A U-turn gap** cuts both carriageways and joins them by a short two-way piece. It stands 80 m or more from any junction. It is an add patch.
+14. **Forecourts.** The service ways of a station forecourt or a stadium approach are forecourt roads: open, all vehicles at walking pace.
+15. **Zones follow streets.** A side of a block's rectangle moves onto the nearest kept street within 125 m that runs within 30 degrees of it. The block's own spine never bounds it.
+16. **A listed exception** to the ways-in rule is allowed for quiet ground that is on foot inside (a memorial). It is named in the district file with its reason.
+17. **Edge stretches** of a district are checked against the map data before they are fitted. A stretch that follows no real line is reported, not bent (`districts/2B_NOTES.md` section 4).

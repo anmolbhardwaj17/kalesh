@@ -3,6 +3,8 @@
 Task P2-186. Done 2026-11-16. Design data and drawings only: no game code, no bake, no tile was changed.
 Rules: `../ROAD_RULES.md` (sections 7, 16, 18 and the new section 20). What step 1 left: `../STEP1_DONE.md`.
 
+**2026-11-16, later the same day: batch 2b is done (`2B_NOTES.md`).** The owner's answers to section 5 are applied: questions 1, 2, 5 and 6 as recommended, 3 and 4 kept. The Mehmaanpur flyover is a plain 400 m flyover and passes. The Mehmaanpur piece turns 25 degrees. The U-turn gap and the two arches are in `PD.json` (`uturnGaps`, `arches`). M01 by the main road is 3.72 km now. Tight curves are 15. `PD.json` and its sheet were made again with the same tool: zones now follow street lines where a street runs along a side. The numbers below describe the end of batch 2a.
+
 This run did three things, in this order:
 
 1. **The tool job.** Twin carriageways are re-drawn from one centre line.
