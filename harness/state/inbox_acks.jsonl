@@ -512,3 +512,4 @@
 {"id":"mmwjfrxle","ts":"2026-11-16T15:46:47.383Z","reply":"Stopped the leftover wait loops and the Cloudflare tunnel; the tunnel link no longer works.","tasks":[]}
 {"id":"mmwjft4s9","ts":"2026-11-16T15:47:55.367Z","reply":"Agreed. Task P2-219: Debt and Promises fold to one line on the Overview, and the Rules tab gets filter chips, a search box and one line per rule grouped by class.","tasks":["P2-219"]}
 {"id":"mmwjg2agt","ts":"2026-11-16T15:54:52.728Z","reply":"Not too many for this game; the cost is in unenforced rules and duplicates. Added P2-220 (Sonnet, after the grey test): merge duplicates to about 200, then real checks for the 20 most-raised rules.","tasks":["P2-220"],"noPromise":"a task, not a standing behaviour"}
+{"id":"mmwjg3x0n","ts":"2026-11-16T15:55:29.774Z","reply":"P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.","tasks":["P2-220"],"noPromise":"a task setting"}
