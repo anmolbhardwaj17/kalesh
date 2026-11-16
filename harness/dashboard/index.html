@@ -483,6 +483,18 @@ function agentsBlock() {
   return `<h2>Agents now</h2><div class="agents" id="agentsNow">${rows || '<div class="none">No agents running</div>'}</div>`;
 }
 
+// Processes (P2-142): what is running for this repo right now (harness/bin/procs.mjs): the agents above plus every registered
+// process with its purpose and age, and what the reaper would remove (left-overs of finished tasks).
+const ageWord = (s) => (s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min`);
+function processesBlock() {
+  const P = S.processes || { live: [], leftovers: [] };
+  const ag = (S.agents || []).map((a) => `<div class="ag" data-proc="agent-${esc(a.name)}"><b>${esc(ROLE_WORD[a.role] || a.role)}</b> &middot; ${esc(a.task || 'no task')} &middot; ${esc(a.what || 'working')} &middot; <span class="muted">${esc(LANE_WORD[a.lane] || a.lane)}, ${esc(spent(a.since))}</span></div>`);
+  const pr = (P.live || []).map((p) => `<div class="ag" data-proc="${p.pid}"><b>${esc(p.purpose)}</b> &middot; ${esc(p.task || 'no task')} &middot; <span class="muted">${esc(p.lane)} checkout, ${esc(ageWord(p.ageS))}, pid ${p.pid}${p.children.length ? `, running ${esc(p.children.join(', '))}` : ''}</span></div>`);
+  const lo = (P.leftovers || []).map((k) => `<div class="ag" data-proc-leftover="${k.pid}" style="color:var(--lantern)"><b>Left over</b> &middot; ${esc(k.name)}${k.children ? ` (+${k.children})` : ''} &middot; ${esc(k.reason)} <span class="muted">(procs.mjs reap --yes removes it)</span></div>`);
+  const rows = [...ag, ...pr, ...lo].join('');
+  return `<h2>Processes</h2><div class="agents" id="processesNow">${rows || '<div class="none">Nothing running</div>'}${P.error ? `<div class="none">${esc(P.error)}</div>` : ''}</div>`;
+}
+
 function renderOverview() {
   const rep = S.report;
   let v = '<div class="verify">No verification run yet. Claude runs it during Phase 0, right after the hook contract.</div>';
@@ -497,6 +509,7 @@ function renderOverview() {
   return `${pt ? `<div class="playtest"><strong>${esc(pt.id)} is ready for you to play.</strong> <span class="muted">Open "Play latest build", then check the list in Needs you.</span></div>` : ''}
     ${signoffBlock()}
     ${agentsBlock()}
+    ${processesBlock()}
     <h2>Verification</h2>${v}
     ${liveStrip()}
     <div class="cols"><div><h2>Recent work</h2><ul class="journal">${S.journal.slice(-10).reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Nothing yet</li>'}</ul></div>
@@ -644,7 +657,7 @@ function renderRules() {
 function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
 
 const panels = {
-  overview: [() => ({ so: S.signoffs, ag: S.agents, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
+  overview: [() => ({ so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
   needs: [() => ({ r: S.requests, f: needsFilter, k: needsKind, p: S.phases.map((p) => p.playtest), n: S.notices }), renderNeeds, '#p-needs'],
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases }), renderTasks, '#p-tasks'],

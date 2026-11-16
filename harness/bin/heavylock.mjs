@@ -25,6 +25,9 @@ function readOwner(dir) {
 
 export async function acquire(label = 'heavy check') {
   if (process.env.KALESH_HEAVY_LOCK === '1') return () => {};
+  // Process registry (P2-142): every heavy check is listed with its purpose; its Godot and Chromium runs show as its children.
+  const reg = await import('./procs.mjs').then((m) => m.registerSelf).catch(() => null);
+  reg?.({ purpose: `${label} (waiting for the heavy lock)`, kind: 'heavy' });
   const dir = lockDir();
   let told = false;
   for (;;) {
@@ -42,6 +45,7 @@ export async function acquire(label = 'heavy check') {
     }
   }
   process.env.KALESH_HEAVY_LOCK = '1';
+  reg?.({ purpose: label, kind: 'heavy' });
   const release = () => { const o = readOwner(dir); if (o && o.pid === process.pid) fs.rmSync(dir, { recursive: true, force: true }); };
   process.on('exit', release);
   for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => { release(); process.exit(130); });

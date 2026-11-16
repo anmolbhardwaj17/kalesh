@@ -268,7 +268,14 @@ switch (cmd) {
     const st = loadState();
     saveState({ currentTask: null, lastTaskDone: t.id, tasksDoneSinceArtPass: (t.agent === 'art-director' ? 0 : (st.tasksDoneSinceArtPass || 0) + 1) });
     appendJournal(`[${t.id}] done: ${t.summary}`);
-    print(`done ${t.id}`); break;
+    print(`done ${t.id}`);
+    // Process registry (P2-142): reap what this task left running (its registered processes and orphan Godot, ffmpeg,
+    // Remotion or Chromium runs of its checkout). Only proven leftovers of this task; --no-reap skips it.
+    if (!args['no-reap']) {
+      try { await (await import('./procs.mjs')).reap({ task: t.id, yes: true, quiet: false, statuses: { [t.id]: 'done' }, log: (l) => print(l) }); }
+      catch (e) { print(`reap skipped: ${e.message}`); }
+    }
+    break;
   }
 
   case 'fail': {

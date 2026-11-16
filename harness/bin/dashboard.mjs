@@ -19,6 +19,7 @@ import { inspectorHandler } from '../../tools/inspector/server.mjs';
 import { propsHandler } from './propsapi.mjs';
 import { boardHandler } from './boardapi.mjs';
 import { dashboardSummary } from './rules_lib.mjs';
+import { plan as reapPlan, liveProcesses } from './procs.mjs';
 
 const PORT = Number(process.env.HARNESS_DASHBOARD_PORT || config().dashboardPort || 4477);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf', '.webmanifest': 'application/manifest+json' };
@@ -141,6 +142,20 @@ function progressInfo(tasks, phases) {
   return { overallPct, overallTasks: { done: doneCount, total, estimated: sized || (gameEta && gameEta.guessedTasks > 0) }, phaseWeightedPct: Math.round((100 * wDone) / Math.max(1, wSum)), phases: per, taskMinutes: { median: median && Math.round(median), p75: p75 && Math.round(p75), samples: mins.length }, doing, phaseEta, gameEta };
 }
 
+// Processes (P2-142): every registered process (heavy checks, long shells) with its purpose, age and children, plus what the
+// reaper would take (left-overs of finished tasks). Read only; cached, since it runs ps and lsof.
+let procsCache = { at: 0, v: null };
+function processesInfo() {
+  if (Date.now() - procsCache.at < 8000 && procsCache.v) return procsCache.v;
+  let v;
+  try {
+    const p = reapPlan();
+    v = { live: liveProcesses({ table: p.table, registry: p.registry }), leftovers: p.kill.map((k) => ({ pid: k.pid, name: k.name, task: k.task, reason: k.reason, children: k.tree.length - 1 })) };
+  } catch (e) { v = { live: [], leftovers: [], error: e.message }; }
+  procsCache = { at: Date.now(), v };
+  return v;
+}
+
 function buildState() {
   const backlog = readJSON(PATHS.backlog, { phases: [], tasks: [] });
   const st = readJSON(PATHS.state, {});
@@ -193,6 +208,7 @@ function buildState() {
     notices: openNotices(readNotices()),
     // Agents now (P2-050): one line per running builder or verifier, from harness/state/agents.json.
     agents,
+    processes: processesInfo(),
     journal: tail(PATHS.journal, 80),
     commits: git('log --oneline -12').split('\n').filter(Boolean),
     playCommand: PLAY_COMMAND,
