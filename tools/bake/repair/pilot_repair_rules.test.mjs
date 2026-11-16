@@ -9,7 +9,6 @@ import { describe, expect, it } from 'vitest';
 import { projector } from '../../geo/projection.ts';
 import { buildBlockGraph } from '../graph/build.ts';
 import { graphHash } from '../graph/checks.ts';
-import { smoothedGround } from '../heights.ts';
 import { outlineRing } from '../layout/outline.ts';
 import { blockFrame } from '../layout/placement.ts';
 import { stagePlan } from '../layout/stages.ts';
@@ -18,17 +17,17 @@ import { laneInputs } from '../sites.ts';
 import { CATALOGUE, timeRules } from '../rules/catalogue.ts';
 import { RuleContext } from '../rules/context.ts';
 import { readGraphInput } from '../sources/graphinput.ts';
-import { readGedtmFile } from '../sources/ground.ts';
+import { readStageGround } from '../sources/ground.ts';
 import { readRepairInput } from '../sources/repairio.ts';
 import { readMedianRefs } from '../sources/meshstage.ts';
-import { memo, repairBaseline } from '../../testkit/sharedbake.mjs';
+import { memo, pilotMissing, repairBaseline } from '../../testkit/sharedbake.mjs';
 import { buildRuleEnv } from './env.ts';
 import { repairWithLanes } from './feedback.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const districts = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/data/districts.json'), 'utf8'));
 const plan = stagePlan(districts, 'pilot', fs.readFileSync(path.join(ROOT, 'harness/data/districts/pilot_centre.geojson'), 'utf8'));
-const missing = ['osm.json', 'overture_buildings.json', 'gedtm30_window.json'].filter((f) => !fs.existsSync(path.join(ROOT, plan.def.dataDir, f)));
+const { missing } = pilotMissing();
 const reason = missing.length ? `pilot data missing (${missing.join(', ')} in ${plan.def.dataDir}): run npm run bake -- pilot --stage sources` : '';
 
 describe.skipIf(missing.length > 0)(`pilot centre repair rules${reason ? ` (skipped: ${reason})` : ''}`, () => {
@@ -40,12 +39,11 @@ describe.skipIf(missing.length > 0)(`pilot centre repair rules${reason ? ` (skip
       const input = readGraphInput(ROOT, plan);
       const g = buildBlockGraph(input);
       const proj = projector(plan.origin);
-      const grid = readGedtmFile(path.join(ROOT, plan.def.dataDir, 'gedtm30_window.json'));
-      const ground = smoothedGround(grid, proj, boxMetres(plan));
+      const ground = await readStageGround(ROOT, path.join(ROOT, 'data', 'SOURCES.json'), plan, boxMetres(plan), blockFrame(districts, plan.def.block).offset);
       const extra = readRepairInput(ROOT);
       const focusIds = new Set(districts.districts.filter((d) => d.block === plan.def.block).map((d) => d.id));
       const focus = districts.districts.filter((d) => focusIds.has(d.id) && typeof d.outline === 'string').map((d) => ({ id: d.id, ring: outlineRing(JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/data', d.outline), 'utf8')).features[0].geometry.coordinates[0], plan.origin) }));
-      const env = buildRuleEnv({ proj, offset: blockFrame(districts, plan.def.block).offset, focus, ground: (x, z) => ground.at(x, z), heightSource: grid, heroSpecs: extra.heroSpecs, heroList: extra.heroList, places: extra.places.filter((p) => p.block === plan.def.block), elements: input.elements, graph: g, mapEdge: 'stage', roadWidths: extra.roadWidths });
+      const env = buildRuleEnv({ proj, offset: blockFrame(districts, plan.def.block).offset, focus, ground: (x, z) => ground.at(x, z), heightSource: null, heroSpecs: extra.heroSpecs, heroList: extra.heroList, places: extra.places.filter((p) => p.block === plan.def.block), elements: input.elements, graph: g, mapEdge: 'stage', roadWidths: extra.roadWidths });
       const a = timeRules(new RuleContext(g, env), () => performance.now());
       const b = timeRules(new RuleContext(g, env), () => performance.now());
       // the whole repair with the lane model's feedback (R-LANE-06), run here on its own

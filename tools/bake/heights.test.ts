@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { projector } from '../geo/projection';
 import { parseArgs } from './cli';
 import type { HeightGrid } from './ground';
-import { filteredGround, gedtmGrid, pickGround, smoothedGround } from './heights';
-import { groundInvariants } from './invariants';
+import { groundNoise, landformAt, noisePoints, NOISE_LIMITS } from './groundnoise';
+import { filteredGround, gedtmGrid, ONE_GROUND, oneGround, openGrid, pickGround, smoothedGround } from './heights';
+import { groundInvariants, groundNoiseInvariants } from './invariants';
 
 const ORIGIN = { lat: 28.63, lon: 77.23 };
 const proj = projector(ORIGIN);
@@ -56,10 +57,12 @@ describe('ground model (heights.ts)', () => {
     expect(smoothedGround(roofs, proj, BOX).at(0, 0) - 210).toBeGreaterThan(3);
   });
 
-  it('picks GEDTM30 first, GLO-30 when the window is missing, and fails with neither', () => {
-    expect(pickGround({ gedtm30: grid(60), glo30: grid(60) }, proj, BOX).source).toBe('gedtm30');
-    expect(pickGround({ gedtm30: null, glo30: grid(60) }, proj, BOX).source).toBe('glo30');
-    expect(() => pickGround({ gedtm30: null, glo30: null }, proj, BOX)).toThrow(/no ground source/);
+  it('the bake picks the one ground rule on GLO-30 and fails without the tile', () => {
+    const g = pickGround({ glo30: grid(140) }, proj, BOX);
+    expect(g.source).toBe('glo30');
+    expect(g.cell).toBe(25);
+    expect(g.method).toMatch(/one ground/);
+    expect(() => pickGround({ glo30: null }, proj, BOX)).toThrow(/no ground source/);
   });
 
   it('the ground invariant passes Delhi heights and fails a unit fault', () => {
@@ -67,6 +70,82 @@ describe('ground model (heights.ts)', () => {
     expect(groundInvariants(g)[0]!.ok).toBe(true);
     const tenfold = smoothedGround(grid(60, () => 1900), proj, BOX);
     expect(groundInvariants(tenfold)[0]!.ok).toBe(false);
+  });
+});
+
+describe('one ground rule (heights.ts oneGround, P2-188)', () => {
+  const plane = (x: number): number => 210 + 0.01 * x + ONE_GROUND.shift;
+
+  it('the opening removes what is narrower than its window and keeps a landform', () => {
+    // a 3 x 3 cell block of roofs 12 m up (about 90 m) goes; a 20 cell wide hill stays
+    const g = openGrid(grid(60, (i, j) => (i >= 10 && i <= 12 && j >= 10 && j <= 12 ? 12 : 0) + (i >= 30 && i < 50 && j >= 30 && j < 50 ? 8 : 0)), 5);
+    const flat = openGrid(grid(60), 5);
+    expect(Math.abs((g.data[11 * 60 + 11] as number) - (flat.data[11 * 60 + 11] as number))).toBeLessThan(0.01);
+    expect((g.data[40 * 60 + 40] as number) - (flat.data[40 * 60 + 40] as number)).toBeCloseTo(8, 3);
+  });
+
+  it('keeps a gentle slope, with the one level shift, and removes small roofs and a hall 270 m across', () => {
+    const roofs = grid(140, (i, j) => (i >= 68 && i <= 70 && j >= 68 && j <= 70 ? 12 : 0) + (i >= 80 && i <= 88 && j >= 60 && j <= 68 ? 15 : 0));
+    const g = oneGround(roofs, proj, BOX);
+    expect(g.stats.holes).toBe(0);
+    // the hall is wider than the opening: the fit leaves its cells out
+    expect(g.stats.dropped).toBeGreaterThan(40);
+    // the hall (15 m up, centred near x 380, z -185) leaves at most its rim: cells half on it, under the 3 m line
+    let worst = 0;
+    let far = 0;
+    for (let x = -500; x <= 500; x += 50) {
+      for (let z = -500; z <= 500; z += 50) {
+        const d = Math.abs(g.at(x, z) - plane(x));
+        worst = Math.max(worst, d);
+        if (x <= -100) far = Math.max(far, d);
+      }
+    }
+    expect(worst).toBeLessThan(1.5);
+    expect(far).toBeLessThan(0.1);
+    // the older smoothing keeps most of the hall
+    expect(smoothedGround(roofs, proj, BOX).at(380, -185) - (210 + 3.8)).toBeGreaterThan(8);
+  });
+
+  it('keeps a hill 900 m across (a landform) to within a metre of its top', () => {
+    const hill = grid(140, (i, j) => 12 * Math.exp(-((i - 70) ** 2 + (j - 70) ** 2) / (2 * 15 * 15)));
+    const g = oneGround(hill, proj, BOX);
+    expect(g.at(0, 0) - plane(0)).toBeGreaterThan(10.5);
+    expect(g.at(0, 0) - plane(0)).toBeLessThan(12.2);
+  });
+
+  it('puts its 25 m cells on the world tile grid and reads smoothly between cells', () => {
+    const align = { x: 621.6, z: 467.2 };
+    const bumpy = grid(140, (i, j) => 3 * Math.sin(i / 6) * Math.cos(j / 7));
+    const g = oneGround(bumpy, proj, BOX, ONE_GROUND, align);
+    const mod = (v: number): number => Math.abs(v / 25 - Math.round(v / 25));
+    expect(mod(g.x0 + align.x)).toBeLessThan(1e-6);
+    expect(mod(g.z0 + align.z)).toBeLessThan(1e-6);
+    // a lookup on a cell corner is the cell value; the slope does not jump across a cell edge
+    expect(g.at(g.x0 + 60 * 25, g.z0 + 50 * 25)).toBeCloseTo(g.h[50 * g.cols + 60] as number, 4);
+    let kink = 0;
+    for (let k = 40; k < 80; k++) {
+      const x = g.x0 + k * 25;
+      const z = g.z0 + 50.4 * 25;
+      const before = (g.at(x, z) - g.at(x - 0.05, z)) / 0.05;
+      const after = (g.at(x + 0.05, z) - g.at(x, z)) / 0.05;
+      kink = Math.max(kink, Math.abs(after - before));
+    }
+    expect(kink).toBeLessThan(2e-4);
+  });
+
+  it('the noise measure: zero on a plane, the design sizes on waves, and the bake invariant', () => {
+    const pts = noisePoints([{ x: -300, z: -300 }, { x: 300, z: -300 }, { x: 300, z: 300 }, { x: -300, z: 300 }]);
+    expect(pts.length).toBeGreaterThan(80);
+    const flat = groundNoise((x) => 210 + 0.01 * x, pts);
+    expect(flat.step25).toBeLessThan(0.001);
+    expect(flat.bump).toBeLessThan(0.001);
+    expect(landformAt((x) => 210 + 0.01 * x, 40, 0)).toBeCloseTo(210.4, 3);
+    // block-sized bumps 2 m high and 150 m apart: far over the limits; the same bumps 0.3 m high pass
+    const wave = (a: number) => (x: number, z: number): number => 210 + a * Math.sin((x * 2 * Math.PI) / 150) * Math.sin((z * 2 * Math.PI) / 150);
+    const rough = groundNoise(wave(2), pts);
+    expect(rough.step25).toBeGreaterThan(NOISE_LIMITS.step25);
+    expect(groundNoiseInvariants(rough)[0]!.ok).toBe(false);
+    expect(groundNoiseInvariants(groundNoise(wave(0.3), pts))[0]!.ok).toBe(true);
   });
 });
 

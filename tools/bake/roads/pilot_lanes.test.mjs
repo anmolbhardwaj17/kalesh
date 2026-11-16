@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { projector } from '../../geo/projection.ts';
 import { taggedLanes } from '../graph/classify.ts';
 import { stagePlan } from '../layout/stages.ts';
-import { logLines, sharedBake } from '../../testkit/sharedbake.mjs';
+import { logLines, pilotMissing, sharedBake } from '../../testkit/sharedbake.mjs';
 import { checkLaneModel, checkPlanOverlap } from './lanechecks.ts';
 import { classDefaults, GALI_MIN_LANE_M, MIN_DRIVE_LANE_M, MIN_TURN_RADIUS_M } from './model.ts';
 import { buildLaneModel } from './network.ts';
@@ -19,7 +19,7 @@ import { buildLaneModel } from './network.ts';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const districts = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/data/districts.json'), 'utf8'));
 const plan = stagePlan(districts, 'pilot', fs.readFileSync(path.join(ROOT, 'harness/data/districts/pilot_centre.geojson'), 'utf8'));
-const missing = ['osm.json', 'overture_buildings.json', 'gedtm30_window.json'].filter((f) => !fs.existsSync(path.join(ROOT, plan.def.dataDir, f)));
+const { missing } = pilotMissing();
 const reason = missing.length ? `pilot data missing (${missing.join(', ')} in ${plan.def.dataDir}): run npm run bake -- pilot --stage sources` : '';
 
 /** The ITO site of the Phase 0 road bench (harness/bench/roads.mjs): a box around its area centre, two classes, six ways left out. */

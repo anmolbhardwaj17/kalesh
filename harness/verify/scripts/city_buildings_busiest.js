@@ -17,8 +17,8 @@ const PARAM = params.param || null;
 // or the material library's own A/B (P2-083): every library surface drawn (1) against the plain tone it replaced (0)
 const LIBRARY = params.library || false;
 const poses = params.poses || [
-  { id: 'busiest_40m', tp: [1093.5, 222.1, -4316.2], pos: [1120, 262, -4280], target: [1090, 222, -4320] },
-  { id: 'chandni_street', tp: [982.0, 222.9, -4321.0], pos: [992.2, 224.6, -4323.3], target: [939.9, 226.0, -4322.1] },
+  { id: 'busiest_40m', tp: [1093.5, 222.2, -4316.2], pos: [1120, 262, -4280], target: [1090, 222, -4320] },
+  { id: 'chandni_street', tp: [982.0, 223.3, -4321.0], pos: [992.2, 224.9, -4323.3], target: [939.9, 226.7, -4322.1] },
 ];
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
 const next = (n, f) => {

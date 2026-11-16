@@ -78,11 +78,20 @@ export function pilotPlan() {
   return planned;
 }
 
-/** The pilot source files the bake needs, and the reason to skip when one is missing ('' when all are there). */
+/**
+ * The pilot source files the bake needs, and the reason to skip when one is missing ('' when all are there). Since
+ * P2-188 the ground is the pinned GLO-30 tile (data/SOURCES.json `glo30`); the GEDTM30 window is no longer read.
+ */
 export function pilotMissing() {
   const plan = pilotPlan();
-  const missing = ['osm.json', 'overture_buildings.json', 'gedtm30_window.json'].filter((f) => !fs.existsSync(path.join(ROOT, plan.def.dataDir, f)));
-  return { missing, reason: missing.length ? `pilot data missing (${missing.join(', ')} in ${plan.def.dataDir}): run npm run bake -- pilot --stage sources` : '' };
+  const files = ['osm.json', 'overture_buildings.json'].map((f) => path.join(plan.def.dataDir, f));
+  let glo = plan.sources.find((s) => s.kind === 'glo30')?.file ?? 'data/dem/glo30.tif';
+  try {
+    glo = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'SOURCES.json'), 'utf8')).files?.glo30?.file ?? glo;
+  } catch { /* no pin file: the planned path stands */ }
+  files.push(glo);
+  const missing = files.filter((f) => !fs.existsSync(path.join(ROOT, f)));
+  return { missing, reason: missing.length ? `pilot data missing (${missing.join(', ')}): run npm run bake -- pilot --stage sources` : '' };
 }
 
 const inProcess = new Map();

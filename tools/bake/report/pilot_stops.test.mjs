@@ -10,11 +10,12 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { parseArgs } from '../cli.ts';
 import { bake, offlineNet } from '../main.ts';
+import { pilotMissing } from '../../testkit/sharedbake.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const districts = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/data/districts.json'), 'utf8'));
 const pilotDir = path.join(ROOT, districts().stages.pilot.dataDir);
-const missing = ['osm.json', 'overture_buildings.json', 'gedtm30_window.json'].filter((f) => !fs.existsSync(path.join(pilotDir, f)));
+const { missing } = pilotMissing();
 
 /** A temp stage: its own data folder (relative to the repo, as districts.json holds it), tile folder and report. */
 function tempStage(name) {
