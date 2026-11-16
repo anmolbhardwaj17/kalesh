@@ -25,7 +25,8 @@ import { readStructures } from '../elevation/structures.ts';
 import { holdPilotGround, warpedGround } from '../frame/ground.ts';
 import { checkJoins, pilotAnchors, stationTargets } from '../frame/heights.ts';
 import type { PilotLaneData } from '../frame/heights.ts';
-import { mergeTiles, renameFrameLanes } from '../frame/merge.ts';
+import type { DesignPiece } from '../frame/designreach.ts';
+import type { JoinSpot } from '../frame/lanelinks.ts';
 import { buildFrameGraph } from '../frame/network.ts';
 import type { CentreLine, FinalNetwork, FrameGraph } from '../frame/network.ts';
 import { loadWarp } from '../frame/warp.ts';
@@ -33,7 +34,6 @@ import type { WarpFile } from '../frame/warp.ts';
 import type { P2 } from '../geom.ts';
 import type { EdgeAccess } from '../graph/access.ts';
 import type { BlockGraph, GraphEdge } from '../graph/build.ts';
-import { hashText } from '../graph/checks.ts';
 import { ONE_GROUND, oneGround, oneGroundReach } from '../heights.ts';
 import type { GroundModel } from '../heights.ts';
 import type { GeoBox } from '../layout/outline.ts';
@@ -50,17 +50,16 @@ import type { GateFile, GateReport } from '../report/gates.ts';
 import { BakeStop } from '../report/health.ts';
 import type { InvariantResult } from '../report/health.ts';
 import { laneGraph, laneModelFile, laneModelHash, lanesLayer } from '../roads/laneout.ts';
+import { checkEdgeSteps } from '../roads/edgesteps.ts';
 import { checkLaneModel } from '../roads/lanechecks.ts';
 import { buildLaneModel, giveWaySolved } from '../roads/network.ts';
 import type { LaneBuild, LaneModelInput } from '../roads/network.ts';
 import { CATALOGUE } from '../rules/catalogue.ts';
 import type { LandmarkGround } from '../terrain/collect.ts';
-import { decodeContent, encodeT1, tileBadVertices } from '../tile/codec.ts';
-import { lanePieces } from '../tile/lanes.ts';
-import { TILE_MARGIN_M, bakeTiles, bytesHash } from '../tile/write.ts';
-import type { TileRecord } from '../tile/write.ts';
 import type { TileIndex } from '../tile/tilesout.ts';
 import { writeElevation } from './elevationio.ts';
+import { bakeFrameEdges } from './frameedges.ts';
+import { writeFrameTiles } from './frametiles.ts';
 import { padGeoBox, readGlo30File, readStageGround } from './ground.ts';
 import { writeLanes } from './lanesio.ts';
 import { runMeshStep, runTerrainStep } from './meshstage.ts';
@@ -364,6 +363,11 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
         { id: 'FRAME-05.lanes_same_twice', ok: lanesHash === again, detail: lanesHash === again ? `the same lane model hash twice (${lanesHash})` : `two builds of one input differ: ${lanesHash} and ${again}` },
         { id: 'FRAME-06.left_hand', ok: c.trafficSide.wrongSide === 0, detail: `${c.trafficSide.wrongSide} two-way strips on the wrong side (Delhi keeps left)` },
       ]);
+      // road edges as one surface (owner 2026-11-16): no edge step over 0.3 m outside a 1 in 10 taper, no sliver under 0.5 m
+      const es = checkEdgeSteps(build.strips, build.joints);
+      const toWorld = <T extends { x: number; z: number }>(e: T): T => ({ ...e, x: r2(e.x + offset.x), z: r2(e.z + offset.z) });
+      (report['lanes'] as Record<string, unknown>)['edgeSteps'] = { _doc: 'Road edges that read as one surface (tools/bake/roads/edgesteps.ts): steps: the carriageway edge moves sideways by more than 0.3 m faster than 1 in 10 along a strip, or the edges of two strips miss each other by more than 0.3 m at their joint; slivers: a lane under 0.5 m wide for more than 3 m that is not tapering to nothing. World metres. Must be 0, or each explained.', steps: es.steps, slivers: es.slivers, worstStepM: es.worstStepM, alongStrips: es.list.filter((x) => x.where === 'along').length, atJoints: es.list.filter((x) => x.where === 'joint').length, list: es.list.slice(0, 120).map(toWorld), sliverList: es.sliverList.slice(0, 60).map(toWorld) };
+      note('lanes.edge_steps', es.steps + es.slivers === 0, `${es.steps} road edge steps over 0.3 m outside a 1 in 10 taper (${es.list.filter((x) => x.where === 'along').length} along strips, ${es.list.filter((x) => x.where === 'joint').length} at joints, worst ${es.worstStepM} m), ${es.slivers} slivers under 0.5 m`, 'P2-193 road step and sliver check; the lane model (frame_bake.json lanes.edgeSteps lists each)');
       note('lanes.zones', c.zones.withoutGoreOrNose + c.zones.endsOffCentreLine === 0, `${c.zones.withoutGoreOrNose} split zones without a gore or nose, ${c.zones.endsOffCentreLine} off a branch centre line`, 'grey test checks');
       note('lanes.widths', c.widths.tooNarrow === 0, `${c.widths.tooNarrow} lanes under their width limit`, 'grey test checks');
     } else if (step === 'elevation') {
@@ -469,22 +473,55 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       report['gates'] = gateReport;
       for (const l of gateLog(gateReport)) log(`[gates] ${l}`);
       check([gateInvariant(gateReport)].map((r) => ({ ...r, id: 'FRAME-12.gates' })));
-      const res = writeFrameTiles({ root, def, stage: args.target, offset, build, meshed, ground: grounded, pilotTiles, pilotIndex, log });
+      // where a frame road starts on a pilot road end, with the pilot junction that swallowed the end (lane links, P2-193)
+      const spots: JoinSpot[] = fg.joins.map((j) => ({ x: j.x + offset.x, z: j.z + offset.z, junction: anchors.get(j.pilotNode)?.junction ?? null }));
+      const design = { pieces: network.pieces as unknown as DesignPiece[], pilotStrips: readJson<{ strips: { edge: string }[] }>(pilotFiles[1] as string).strips.map((x) => x.edge), frameEdges: new Map(repaired.edges.map((e) => [e.id, e.pieces.map((p) => p.way.replace(/^frame\//, ''))])) };
+      const res = writeFrameTiles({ root, def, stage: args.target, offset, build, meshed, ground: grounded, pilotTiles, pilotIndex, log, spots, design });
       report['tiles'] = res.record;
       const pilotShaAfter = Object.fromEntries(pilotFiles.map((f) => [path.basename(f), sha(f)]));
       const same = Object.keys(pilotShaBefore).every((k) => pilotShaBefore[k] === pilotShaAfter[k]);
       const pilotIndexAfter = readJson<TileIndex>(path.join(pilotTiles, 'index.json'));
       report['pilot'] = {
         stage: def.joins, bakeHash: pilotIndex.bakeHash, files: pilotShaAfter, filesUnchangedByThisBake: same, tileFolderUnchangedByThisBake: pilotIndexAfter.bakeHash === pilotIndex.bakeHash,
-        tilesCopiedByteForByte: res.record.fromPilot, tilesMergedWithFrameContent: res.record.merged, pilotLanesKeptInMergedTiles: res.pilotLanesKept, laneLinksAcrossTheOutline: res.record.laneLinks,
+        tilesCopiedByteForByte: res.record.fromPilot - res.record.laneMend.pilotTilesWithANewHeader - res.record.laneMend.pilotTilesWithLinkPathsAdded, tilesWithMendedLaneLinksOnly: res.record.laneMend.pilotTilesWithANewHeader, tilesWithLinkPathsAdded: res.record.laneMend.pilotTilesWithLinkPathsAdded, tilesMergedWithFrameContent: res.record.merged, pilotLanesKeptInMergedTiles: res.pilotLanesKept, laneLinksAcrossTheOutline: res.record.laneLinks,
       };
+      report['laneLinks'] = res.record.laneMend;
       check([
-        { id: 'FRAME-13.pilot_untouched', ok: same && pilotIndexAfter.bakeHash === pilotIndex.bakeHash && res.pilotLanesKept, detail: `the ${def.joins} lane model, lane graph, heights and graph files have the same sha256 before and after, its tile folder is still bake ${pilotIndexAfter.bakeHash}; ${res.record.fromPilot} pilot tiles copied byte for byte, ${res.record.merged} merged with every pilot lane, mesh and collider kept` },
+        { id: 'FRAME-13.pilot_untouched', ok: same && pilotIndexAfter.bakeHash === pilotIndex.bakeHash && res.pilotLanesKept, detail: `the ${def.joins} lane model, lane graph, heights and graph files have the same sha256 before and after, its tile folder is still bake ${pilotIndexAfter.bakeHash}; ${res.record.fromPilot - res.record.laneMend.pilotTilesWithANewHeader - res.record.laneMend.pilotTilesWithLinkPathsAdded} pilot tiles copied byte for byte, ${res.record.laneMend.pilotTilesWithANewHeader} with mended lane links in a new header and the same arrays, ${res.record.laneMend.pilotTilesWithLinkPathsAdded} written again with link paths added or bollard lines taken out, ${res.record.merged} merged with every pilot lane, mesh and collider kept` },
         { id: 'FRAME-14.tiles', ok: res.record.skipped.length === 0, detail: res.record.skipped.length === 0 ? `all ${res.record.tiles} tiles written (${res.record.frameOnly} frame, ${res.record.merged} merged, ${res.record.fromPilot} pilot); bake hash ${res.record.bakeHash}` : `${res.record.skipped.length} tiles skipped: ${res.record.skipped.slice(0, 3).map((x) => `${x.id} ${x.reason}`).join('; ')}` },
       ]);
     }
   }
   if (report.steps.length) stepMs[report.steps[report.steps.length - 1] as string] = Math.round(clock.now() - tStep);
+  // the edge layer (P2-193) belongs to the tiles just written: closures, exits, gates, backdrop strips, the map edge
+  if (report.steps.includes('tiles')) {
+    const e = bakeFrameEdges(root, log);
+    report['roadUnderGround'] = e.summary['roadUnderGround'];
+    // the lane graph of the tiles against the design's own reach (P2-193): a link the wrong way stops the bake; a
+    // road the design reaches and the lanes do not is listed with what stands at its lane ends (edge_reach.json)
+    type ModeRec = { parts: number; main: { km: number }; design: { parts: number; outsidePieces: number; outsideKm: number }; designMain: { pieces: number; notReached: { pieces: number; pieceKm: number; laneKm: number; byWhy: Record<string, { pieces: number; laneKm: number }> } }; byDesignOutside: { pieces: number; pieceKm: number }; shutInTheDesign: { reachedLanes: number; reachedKm: number; openMouths?: { count: number; byStatus: Record<string, number> } }; blocks: { all: number; reached: number }; outsideMainByCause?: { faults: number; byKind: Record<string, { groups: number; km: number }>; byCause: Record<string, { groups: number; km: number }> } };
+    type ReachRec = { wrongWayLinks: { count: number; list: unknown[] }; modes: Record<string, ModeRec>; bareStubs?: { count: number } };
+    const graph = e.summary['laneGraph'] as ReachRec;
+    const built = e.summary['reach'] as ReachRec;
+    const line = (r: ReachRec): string => Object.entries(r.modes).map(([m, v]) => `${m} ${v.designMain.notReached.pieces} of ${v.designMain.pieces} pieces (${v.designMain.notReached.pieceKm} km of road, ${v.designMain.notReached.laneKm} km of lanes)`).join(', ');
+    const whys = (r: ReachRec): string => Object.entries(r.modes['car']?.designMain.notReached.byWhy ?? {}).sort((a, b) => b[1].laneKm - a[1].laneKm).slice(0, 4).map(([w, v]) => `${v.pieces} ${w}`).join(' | ');
+    // a fault: a group of lanes outside the main part that holds a road of the design's main part and is neither beyond
+    // an exit, a closed arm or the edge, nor at a road end listed by hand
+    const none = (r: ReachRec): boolean => Object.values(r.modes).every((v) => (v.outsideMainByCause?.faults ?? v.designMain.notReached.pieces) === 0);
+    const faults = (r: ReachRec): string => Object.entries(r.modes).map(([m, v]) => `${m} ${v.outsideMainByCause?.faults ?? '?'}`).join(', ');
+    report['reach'] = {
+      _doc: 'The reach of the built lanes against the design (harness/reports/greytest/edge_reach.json `laneGraph`: the roads the design leaves open, no barrier read; `reach`: every built lane with the barriers of the edge layer). design: the parts and the one-way stretches at exits and closed arms of final_network.json. notReached: pieces of the design\'s main part with a lane the walk does not reach.',
+      laneGraph: Object.fromEntries(Object.entries(graph.modes).map(([m, v]) => [m, { design: v.design, faultGroups: v.outsideMainByCause?.faults ?? null, outsideByKind: v.outsideMainByCause?.byKind ?? null, mainKmOfLanes: v.main.km, designMainPieces: v.designMain.pieces, notReached: { pieces: v.designMain.notReached.pieces, pieceKm: v.designMain.notReached.pieceKm, laneKm: v.designMain.notReached.laneKm, byWhy: v.designMain.notReached.byWhy } }])),
+      withBarriers: Object.fromEntries(Object.entries(built.modes).map(([m, v]) => [m, { design: v.design, faultGroups: v.outsideMainByCause?.faults ?? null, outsideByKind: v.outsideMainByCause?.byKind ?? null, mainKmOfLanes: v.main.km, notReached: { pieces: v.designMain.notReached.pieces, pieceKm: v.designMain.notReached.pieceKm, laneKm: v.designMain.notReached.laneKm, byWhy: v.designMain.notReached.byWhy }, byDesignOutside: v.byDesignOutside, shutInTheDesignReached: v.shutInTheDesign, blocks: v.blocks }])),
+      bareStubs: built.bareStubs?.count ?? null,
+    };
+    check([{ id: 'FRAME-15.lane_links', ok: graph.wrongWayLinks.count === 0, detail: graph.wrongWayLinks.count === 0 ? 'no lane link of the tile set names a lane that arrives where the link stands (links the wrong way are turned when the tiles are written)' : `${graph.wrongWayLinks.count} lane links name a lane that arrives where the link stands: ${JSON.stringify(graph.wrongWayLinks.list.slice(0, 4))}` }]);
+    note('FRAME-16.lane_graph_reach', none(graph), `the lane graph against the design, on the roads the design leaves open: ${Object.entries(graph.modes).map(([m, v]) => `${m} design ${v.design.parts} part and ${v.design.outsidePieces} one-way pieces by design`).join(', ')}; groups of lanes outside the main part that are faults (not by design, not at a listed road end): ${faults(graph)}; pieces of the design's main part with a lane not reached: ${line(graph)}${none(graph) ? '' : `; by cause (car): ${whys(graph)}`}`, 'P2-193 and the game\'s bake on the final road map (P2-213): edge_reach.json laneGraph lists every piece with its cause');
+    const mouthsOf = (m: string): string => `${m} ${built.modes[m]?.shutInTheDesign.openMouths?.count ?? 0} (${Object.entries(built.modes[m]?.shutInTheDesign.openMouths?.byStatus ?? {}).map(([k, v]) => `${v} ${k}`).join(', ') || 'none'})`;
+    const gates = ((e.summary['counts'] as { mouthGates?: { built: number } }).mouthGates?.built ?? 0);
+    (report['reach'] as Record<string, unknown>)['mouthGatesAdded'] = gates;
+    note('FRAME-17.reach_with_barriers', none(built) && (built.bareStubs?.count ?? 0) === 0 && Object.values(built.modes).every((v) => (v.shutInTheDesign.openMouths?.count ?? 0) === 0), `with the barriers as built (${gates} gates added at mouths of shut roads with no closure listed): fault groups ${faults(built)}; not reached ${line(built)}; ${built.bareStubs?.count ?? 0} bare stubs; mouths of shut roads with no barrier across them: ${mouthsOf('car')}, ${mouthsOf('auto')}, ${mouthsOf('two_wheeler')}; lanes of such roads reached: car ${built.modes['car']?.shutInTheDesign.reachedKm ?? 0} km, auto ${built.modes['auto']?.shutInTheDesign.reachedKm ?? 0} km, two-wheeler ${built.modes['two_wheeler']?.shutInTheDesign.reachedKm ?? 0} km`, 'P2-193: edge_reach.json reach; access posts for roads shut to one vehicle are not built yet');
+  }
   finish();
   log(`[frame] whole bake in ${((clock.now() - t0) / 1000).toFixed(1)} s (${Object.entries(stepMs).map(([k, v]) => `${k} ${(v / 1000).toFixed(1)}`).join(', ')} s); ${findings.length} open findings for the later grey test tasks; report ${path.relative(root, reportFile)}`);
   return report;
@@ -501,124 +538,4 @@ export function readPilotLaneData(pilotDir: string, graph: RepairedGraph): Pilot
     strips: lanes.strips, junctions: lanes.junctions, ends: lanes.ends, stripHeights: elev.strips.map((x) => x.h),
     junctionHeights: new Map(elev.junctions.map((j) => [j.id, j.h])), graph: { nodes: graph.nodes, edges: graph.edges },
   };
-}
-
-interface FrameTilesInput {
-  root: string;
-  def: FrameStageDef;
-  stage: string;
-  offset: P2;
-  build: LaneBuild;
-  meshed: { input: Awaited<ReturnType<typeof runMeshStep>>['input']; mesh: Awaited<ReturnType<typeof runMeshStep>>['mesh'] };
-  ground: Awaited<ReturnType<typeof runTerrainStep>>['ground'];
-  pilotTiles: string;
-  pilotIndex: TileIndex;
-  log: (line: string) => void;
-}
-
-export interface FrameTilesRecord {
-  dir: string;
-  bakeHash: string;
-  tiles: number;
-  frameOnly: number;
-  merged: number;
-  fromPilot: number;
-  bytes: number;
-  laneLinks: number;
-  frameStats: { triangles: number; colliderTriangles: number; lanes: number; maxOverhangM: number };
-  skipped: { id: string; reason: string }[];
-  hashFile: string;
-}
-
-/** The record of a merged tile, from its bytes and its two halves' records. */
-function mergedRecord(pilot: TileRecord, frame: TileRecord, bytes: Uint8Array, lanes: number, pins: number): TileRecord {
-  return {
-    ...pilot, bytes: bytes.length, hash: bytesHash(bytes), meshes: pilot.meshes + frame.meshes, materials: [...pilot.materials, ...frame.materials], vertices: pilot.vertices + frame.vertices, triangles: pilot.triangles + frame.triangles,
-    colliderTriangles: pilot.colliderTriangles + frame.colliderTriangles, chunks: pilot.chunks + frame.chunks, largestChunk: Math.max(pilot.largestChunk, frame.largestChunk), lanes, pins, overhangM: Math.max(pilot.overhangM, frame.overhangM),
-  };
-}
-
-/** Writes the frame tile folder: the frame's own tiles, the pilot's tiles, and the merged tiles along the pilot outline. */
-export function writeFrameTiles(s: FrameTilesInput): { record: FrameTilesRecord; pilotLanesKept: boolean } {
-  const dir = path.join(s.root, s.def.tiles ?? path.join('game', 'world', 'tiles_frame'));
-  fs.mkdirSync(dir, { recursive: true });
-  for (const f of fs.readdirSync(dir)) if (f.endsWith('.ktl') || f === 'index.json') fs.rmSync(path.join(dir, f), { force: true });
-  const lanes = renameFrameLanes(lanePieces(laneGraph(s.build, s.def.block, s.offset), s.meshed.input.strips, s.offset));
-  // the frame ground inside the pilot outline is not a tile's (terrain/build.ts leaves out a material it does not know)
-  const frameBytes = new Map<string, Uint8Array>();
-  const frameRecs = new Map<string, TileRecord>();
-  const res = bakeTiles({ block: s.def.block, offset: s.offset, road: [...s.meshed.mesh.sink.meshes.values()], ground: s.ground.tiles, shells: [], lanes, pins: [], only: null }, (rec, bytes) => {
-    frameBytes.set(rec.id, bytes);
-    frameRecs.set(rec.id, rec);
-  });
-  const records: TileRecord[] = [];
-  const skipped = res.skipped.slice();
-  let merged = 0;
-  let fromPilot = 0;
-  let frameOnly = 0;
-  let links = 0;
-  let pilotLanesKept = true;
-  const pilotIds = new Set(s.pilotIndex.tiles.map((t) => t.id));
-  for (const prec of s.pilotIndex.tiles) {
-    const src = path.join(s.pilotTiles, prec.file);
-    const fb = frameBytes.get(prec.id);
-    const fc = fb ? decodeContent(fb) : null;
-    // a cell the frame drew nothing in (inside the pilot outline the frame ground is cut away) keeps the pilot's file
-    if (!fc || (fc.meshes.length === 0 && fc.colliders.length === 0 && (fc.lanes ?? []).length === 0 && (fc.pins ?? []).length === 0)) {
-      // the pilot's tile as it is: a clone where the file system has them, else a copy
-      fs.copyFileSync(src, path.join(dir, prec.file), fs.constants.COPYFILE_FICLONE);
-      records.push(prec);
-      fromPilot++;
-      continue;
-    }
-    const pilot = decodeContent(new Uint8Array(fs.readFileSync(src)));
-    const m = mergeTiles(pilot, fc);
-    const bad = tileBadVertices(m.content, TILE_MARGIN_M);
-    if (bad.length) {
-      skipped.push({ id: prec.id, reason: `merged tile: ${bad.length} arrays with a vertex outside the tile plus ${TILE_MARGIN_M} m` });
-      continue;
-    }
-    const bytes = encodeT1(m.content);
-    // read back: every pilot lane is there with its points, and nothing of the pilot's meshes or colliders is gone
-    const back = decodeContent(bytes);
-    const pl = pilot.lanes ?? [];
-    const kept = pl.every((l, i) => {
-      const b = (back.lanes ?? [])[i];
-      return b !== undefined && b.id === l.id && b.pts.length === l.pts.length && b.pts.every((v, k) => v === l.pts[k]) && l.next.every((n) => b.next.includes(n));
-    });
-    if (!kept || back.meshes.length < pilot.meshes.length || back.colliders.length < pilot.colliders.length) pilotLanesKept = false;
-    fs.writeFileSync(path.join(dir, prec.file), bytes);
-    records.push(mergedRecord(prec, frameRecs.get(prec.id) as TileRecord, bytes, (m.content.lanes ?? []).length, (m.content.pins ?? []).length));
-    links += m.links.length;
-    merged++;
-  }
-  for (const [id, bytes] of frameBytes) {
-    if (pilotIds.has(id)) continue;
-    const rec = frameRecs.get(id) as TileRecord;
-    fs.writeFileSync(path.join(dir, rec.file), bytes);
-    records.push(rec);
-    frameOnly++;
-  }
-  const tiles = records.sort((p, q) => p.z - q.z || p.x - q.x);
-  const total = tiles.reduce((n, r) => n + r.bytes, 0);
-  const largest = tiles.reduce<{ id: string; bytes: number } | null>((a, r) => (!a || r.bytes > a.bytes ? { id: r.id, bytes: r.bytes } : a), null);
-  const bakeHash = hashText(tiles.map((r) => `${r.id}:${r.hash}`).join('\n'));
-  const index = {
-    version: 1,
-    _doc: 'Index of the KTL1 tiles of the frame bake (tools/bake/sources/framestage.ts, P2-191): the whole map frame on the one 250 m world grid. A tile inside the pilot is the pilot bake\'s own file, byte for byte (`pilot` names that bake); a tile the pilot outline runs through holds the pilot\'s content and the frame\'s; every other tile is the frame\'s. Same fields as the index of a stage bake (tools/bake/tile/tilesout.ts). No landmarks, infrastructure kits, plots or access file: the grey world draws the tiles\' own plain shapes.',
-    stage: s.stage, block: s.def.block, size: 250, margin: TILE_MARGIN_M, bakeHash, offset: [s.offset.x, s.offset.z],
-    pilot: { stage: s.def.joins, bakeHash: s.pilotIndex.bakeHash, tilesCopied: fromPilot, tilesMerged: merged },
-    bytes: { total, average: tiles.length ? Math.round(total / tiles.length) : 0, largest },
-    blocks: [{ id: s.def.block, tiles: tiles.length, bytes: total }],
-    tiles, skipped,
-  };
-  fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(index, null, 1) + '\n');
-  const hashFile = s.def.tilesHash;
-  fs.writeFileSync(path.join(s.root, hashFile), JSON.stringify({ _doc: 'The bake hash of the frame tile set (the stage\'s tile folder, index.json bakeHash) that the repo expects, with the pilot bake it holds. Written by a whole `npm run bake -- frame`.', stage: s.stage, bakeHash, pilotBake: s.pilotIndex.bakeHash, tiles: tiles.length, bytes: total }, null, 1) + '\n');
-  const record: FrameTilesRecord = {
-    dir: path.relative(s.root, dir), bakeHash, tiles: tiles.length, frameOnly, merged, fromPilot, bytes: total, laneLinks: links,
-    frameStats: { triangles: res.stats.triangles, colliderTriangles: res.stats.colliderTriangles, lanes: res.stats.lanes, maxOverhangM: res.stats.maxOverhangM }, skipped, hashFile,
-  };
-  s.log(`[tiles] ${tiles.length} tiles in ${record.dir}: ${frameOnly} frame, ${merged} merged along the pilot outline (${links} lane links across it), ${fromPilot} pilot tiles copied byte for byte; ${(total / 1048576).toFixed(1)} MB; ${skipped.length} skipped; bake hash ${bakeHash}`);
-  return { record, pilotLanesKept };
 }

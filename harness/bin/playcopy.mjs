@@ -26,7 +26,7 @@ import { provideTiles } from './tileset.mjs';
 export const COPY_ROOT = R('harness', 'reports', 'play');
 export const CURRENT = path.join(COPY_ROOT, 'current.json');
 const LOCK = path.join(COPY_ROOT, '.lock');
-const SETTLED = new Set(['done', 'skipped', 'blocked']);
+const SETTLED = new Set(['done', 'skipped', 'blocked', 'partial']); // partial (P2-129): merged below the bar, its verifier passed it as mergeable
 
 /** Task ids named in a commit subject: `[P4-073][P4-051] ...`. */
 export function taskIds(subject) {

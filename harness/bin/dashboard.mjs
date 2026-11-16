@@ -6,6 +6,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
+import { debtList, PARTIAL } from './partials.mjs';
+import { forcedList } from './deps.mjs';
+import { openList as openPromises, emptyList as emptyPromises } from './promises.mjs';
 import { PATHS, ROOT, R, H, config, readJSON, readJSONL, appendJSONL, nowISO, git, manifest, manifestEntry, statusOf, stateWrite } from './lib.mjs';
 import { perfSummary } from './perfgate.mjs';
 import { readNotices, openNotices } from './notice.mjs';
@@ -19,7 +22,9 @@ import { inspectorHandler } from '../../tools/inspector/server.mjs';
 import { propsHandler } from './propsapi.mjs';
 import { boardHandler } from './boardapi.mjs';
 import { dashboardSummary } from './rules_lib.mjs';
+import { rulesPayload } from './rulesview.mjs';
 import { plan as reapPlan, liveProcesses } from './procs.mjs';
+import { greySummary, lastScenarioRuns, greyTasks, perfTrend, forYouItems, GREY_SCENARIOS } from './dashview.mjs';
 
 const PORT = Number(process.env.HARNESS_DASHBOARD_PORT || config().dashboardPort || 4477);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf', '.webmanifest': 'application/manifest+json' };
@@ -84,6 +89,54 @@ function lastPerf() {
   }
   perfCache = { key, value: found || legacy };
   return perfCache.value;
+}
+
+// Owner view (P2-222): the grey test panel and the perf trend. Report files are read once per mtime and kept reduced to what
+// the page needs (grey scenario results and perf summaries), so a poll costs a directory listing per folder.
+const GREY_DIR = path.join(MAIN, 'harness', 'reports', 'greytest');
+const jsonCache = new Map();
+function cachedJSON(file, reduce = (j) => j) {
+  const mt = mtime(file);
+  if (!mt) return null;
+  const c = jsonCache.get(file);
+  if (c && c.mt === mt) return c.v;
+  const j = readJSON(file, null);
+  const v = j ? reduce(j) : null;
+  jsonCache.set(file, { mt, v });
+  return v;
+}
+function reduceReport(j) {
+  const scenarios = {};
+  for (const [name, x] of Object.entries(j.scenarios || {})) {
+    if (!x) continue;
+    if (GREY_SCENARIOS.includes(name)) scenarios[name] = { ok: x.ok, errors: (x.errors || []).slice(0, 1), ms: x.ms ?? null };
+    else if (x.perf) { const p = perfSummary(x.perf); scenarios[name] = { ok: x.ok, perf: { cpuMs: p?.cpuMs ? { p95: p.cpuMs.p95 } : null, drawCalls: p?.drawCalls ?? null } }; }
+  }
+  return { at: j.finishedAt || j.at || null, mode: j.mode || null, commit: j.commit || j.sha || null, scenarios };
+}
+// Report files: latest.json and history/ of this checkout and of the main checkout (the same folder in normal use), and for
+// the grey runs also of every worktree (the map lane runs the grey scenarios there).
+function reportFiles(withLanes) {
+  const roots = [...new Set([ROOT, MAIN])];
+  if (withLanes) { try { for (const d of fs.readdirSync(path.join(MAIN, '.worktrees'))) roots.push(path.join(MAIN, '.worktrees', d)); } catch { /* no worktrees */ } }
+  const files = [];
+  for (const r of [...new Set(roots)]) {
+    const rep = path.join(r, 'harness', 'reports');
+    files.push(path.join(rep, 'latest.json'));
+    try { for (const f of fs.readdirSync(path.join(rep, 'history'))) if (f.endsWith('.json')) files.push(path.join(rep, 'history', f)); } catch { /* none yet */ }
+  }
+  return [...new Set(files)];
+}
+function greyInfo(tasks) {
+  const frameFile = path.join(GREY_DIR, 'frame_bake.json'), edgeFile = path.join(GREY_DIR, 'edge_reach.json');
+  const iso = (t) => (t ? new Date(t).toISOString() : null);
+  const summary = greySummary(cachedJSON(frameFile), cachedJSON(edgeFile), { frameAt: iso(mtime(frameFile)), edgesAt: iso(mtime(edgeFile)) });
+  const reports = reportFiles(true).map((f) => cachedJSON(f, reduceReport)).filter(Boolean);
+  return { summary, runs: lastScenarioRuns(reports, GREY_SCENARIOS), tasks: greyTasks(tasks) };
+}
+function perfTrendInfo() {
+  const reports = reportFiles(false).map((f) => cachedJSON(f, reduceReport)).filter(Boolean);
+  return perfTrend(reports, null, 12);
 }
 
 // Progress and time estimates, all derived from the backlog (no guessing beyond what is recorded).
@@ -174,6 +227,7 @@ function buildState() {
   const mc = milestoneCounts(milestones, mstatus, scripts);
   const cfg = config();
   const agents = readAgents(AGENTS_FILE);
+  const reqs = { images: req(PATHS.reqAssets, 'requests'), sfx: req(PATHS.reqSfx, 'requests'), music: req(PATHS.reqMusic, 'requests'), voices: voice.voices || [], lines: (voice.lines || []).map((l) => ({ ...l, status: statusOf(l.id, l, man), file: man.audio?.[l.id]?.path || null })) };
   return {
     now: nowISO(),
     game: cfg.game, owner: cfg.owner, milestoneWord: cfg.milestoneWord,
@@ -181,7 +235,13 @@ function buildState() {
     phases: backlog.phases,
     tasks,
     // core = required milestones, side = optional ones (back = optional with a play script), the shape the page reads.
-    progress: { tasksDone: done, tasksTotal: tasks.length, milestones: mc, core: { total: mc.required.total, playable: mc.required.playable }, side: { total: mc.optional.total, playable: mc.optional.playable, back: mc.optional.scripted } },
+    // P2-129: partials are debt, not progress: they are not in tasksDone, and the Debt list shows each with its follow-up.
+    debt: debtList(backlog),
+    // P2-130: tasks started or closed with --force-deps (open dependencies overridden, with the reason).
+    forcedDeps: forcedList(backlog),
+    // P2-132: promises made in replies that are not yet true, with age and the tasks that make them true.
+    promises: openPromises(readJSON(PATHS.promises, emptyPromises()), backlog),
+    progress: { tasksDone: done, tasksPartial: tasks.filter((t) => t.status === PARTIAL).length, tasksTotal: tasks.length, milestones: mc, core: { total: mc.required.total, playable: mc.required.playable }, side: { total: mc.optional.total, playable: mc.optional.playable, back: mc.optional.scripted } },
     state: st,
     // The three Phase 0 sign-offs (style, architecture, game design) with their state and the owner's words.
     signoffs: signoffStates(st),
@@ -189,7 +249,7 @@ function buildState() {
     eta: progressInfo(tasks, backlog.phases || []),
     // `missions` and `chapters` are the page's names for milestones and their groups (milestones.json `chapter`, optional;
     // `chapters` in milestones.json may give each group a title).
-    missions: milestones.map((m) => ({ id: m.id, chapter: m.chapter ?? null, title: m.title || '', summary: m.summary || '', tags: m.tags || [], core: isRequired(m), solution: scripts.has(m.id), status: mstatus[m.id]?.status || 'planned', verify: report?.milestones?.[m.id] ? { ok: report.milestones[m.id].ok, reason: report.milestones[m.id].reason } : null })),
+    missions: milestones.map((m) => ({ id: m.id, chapter: m.chapter ?? null, act: m.act ?? null, lead: m.lead || null, slice: !!m.slice, districts: m.districts || [], title: m.title || '', summary: m.summary || '', tags: m.tags || [], core: isRequired(m), solution: scripts.has(m.id), status: mstatus[m.id]?.status || 'planned', verify: report?.milestones?.[m.id] ? { ok: report.milestones[m.id].ok, reason: report.milestones[m.id].reason } : null })),
     chapters: (() => {
       const named = readJSON(PATHS.milestones, {}).chapters || [];
       const ns = [...new Set(milestones.map((m) => m.chapter ?? null))];
@@ -203,7 +263,7 @@ function buildState() {
     rules: (() => { const r = rulesInfo(); return r && !r.error ? { total: r.total, status: r.status, pendingByTask: r.pendingByTask } : r; })(),
     shots: shotsList(),
     live: liveLanes(MAIN, agents, lookItems()),
-    requests: { images: req(PATHS.reqAssets, 'requests'), sfx: req(PATHS.reqSfx, 'requests'), music: req(PATHS.reqMusic, 'requests'), voices: voice.voices || [], lines: (voice.lines || []).map((l) => ({ ...l, status: statusOf(l.id, l, man), file: man.audio?.[l.id]?.path || null })) },
+    requests: reqs,
     inbox,
     notices: openNotices(readNotices()),
     // Agents now (P2-050): one line per running builder or verifier, from harness/state/agents.json.
@@ -213,6 +273,10 @@ function buildState() {
     commits: git('log --oneline -12').split('\n').filter(Boolean),
     playCommand: PLAY_COMMAND,
     play: playInfo(),
+    // P2-222: the grey test panel, the perf trend and "For you now" (dashview.mjs).
+    grey: greyInfo(tasks),
+    perfTrend: perfTrendInfo(),
+    forYou: forYouItems({ notices: openNotices(readNotices()), phases: backlog.phases || [], inbox, requests: reqs, signoffs: signoffStates(st), play: playInfo() }),
   };
 }
 
@@ -224,7 +288,7 @@ function rulesInfo() {
   const at = mtime(RULES_FILE);
   if (at !== rulesCache.at) {
     let data = null;
-    try { data = dashboardSummary(JSON.parse(fs.readFileSync(RULES_FILE, 'utf8'))); } catch (e) { data = { error: `harness/data/rules.json: ${e.message}` }; }
+    try { const reg = JSON.parse(fs.readFileSync(RULES_FILE, 'utf8')); data = rulesPayload(dashboardSummary(reg), reg); } catch (e) { data = { error: `harness/data/rules.json: ${e.message}` }; }
     rulesCache = { at, data };
   }
   return rulesCache.data;
@@ -307,6 +371,8 @@ const server = http.createServer(async (req, res) => {
     if (await props(req, res, url)) return;
     if (await boardPage(req, res, url)) return;
     if (req.method === 'GET' && (p === '/' || p === '/index.html')) return serveFile(res, [H('dashboard')], 'index.html') || send(res, 404, 'missing dashboard', 'text/plain');
+    // P2-222: the dashboard as it was before the redesign, one click away (links both ways).
+    if (req.method === 'GET' && (p === '/classic' || p === '/classic/' || p === '/classic.html')) return serveFile(res, [H('dashboard')], 'classic.html') || send(res, 404, 'missing classic dashboard', 'text/plain');
     if (req.method === 'GET' && p.startsWith('/fonts/')) return serveFile(res, [H('dashboard/fonts')], p.slice(7), 'public, max-age=86400') || send(res, 404, 'no font', 'text/plain');
     if (req.method === 'GET' && p === '/logo') { const f = ['logo.png', 'logo.jpg', 'logo.webp'].find((n) => fs.existsSync(H('dashboard', n))); return (f && serveFile(res, [H('dashboard')], f)) || send(res, 404, 'no logo', 'text/plain'); }
     if (req.method === 'GET' && p === '/api/ping') return send(res, 200, { ok: true });

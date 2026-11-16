@@ -1,0 +1,118 @@
+{
+ "_doc": "Repairs of the grey world listed by hand, one per site (P2-193; ROAD_RULES.md 21.25): what no rule of the frame bake mends. World metres, x east, z south (the numbers of harness/reports/greytest/edge_reach.json). joins: a link path from every lane that ends within 10 m of `from` to every lane that starts within 10 m of `to` (tools/bake/frame/lanelinks.ts; a join that finds no lane stops the bake). roadEnds: a place where a road a vehicle can use stops in the built world, with what stands there (tools/bake/frame/edgechecks.ts: a lane end within 40 m is explained by it; the design's own list is road_ends.json, made by tools/roads_reach.mjs).",
+ "joins": [],
+ "roadEnds": [
+  {
+   "at": [
+    1018,
+    -5935
+   ],
+   "reason": "the ISBT stack at exit X4: the one-way stretches here run to or from the GT Road naka and the closed arm 'ISBT bridge to Shastri Park' (by design, final_network.json checks.networks); the U-turn gap MX011 lies among them and joins only those",
+   "owner": "by design"
+  },
+  {
+   "at": [
+    1035,
+    -5916
+   ],
+   "reason": "the ISBT stack at exit X4: the same by-design one-way stretches as at 1018, -5935",
+   "owner": "by design"
+  },
+  {
+   "at": [
+    2473,
+    -3791
+   ],
+   "reason": "closed arm A04, the Geeta Colony bridge (closed by works): the eastbound carriageway ends at the barricade; the design's U-turn before it lies inside the pilot and is not built",
+   "owner": "pilot rebuild (P2-213)"
+  },
+  {
+   "at": [
+    2513,
+    -3766
+   ],
+   "reason": "closed arm A04, the Geeta Colony bridge: the westbound carriageway starts behind the barricade, on the closed deck",
+   "owner": "pilot rebuild (P2-213)"
+  },
+  {
+   "at": [
+    2184,
+    -3771
+   ],
+   "reason": "the slip off the Geeta Colony approach into a backdrop road: shut by its closure; the carriageway's only other way on is closed arm A04",
+   "owner": "pilot rebuild (P2-213)"
+  },
+  {
+   "at": [
+    -6668,
+    7178
+   ],
+   "reason": "R1699, a two-way street of 25 m between two junctions in Gurugram: its south-west lane reaches the junction where only a one-way road arrives, and has no way on; R1602, R1603 and the sector road GG-S1 hang on it",
+   "owner": "map data (stitch repair table): the way on at node 10799"
+  },
+  {
+   "at": [
+    244,
+    1966
+   ],
+   "reason": "f370955243.3, an 11 m end piece of a colony road: its two lanes have no junction of their own",
+   "owner": "map data (stitch repair table)"
+  },
+  {
+   "at": [
+    -6717,
+    3570
+   ],
+   "reason": "f1182649965.0, 19 m: a line of bollards of the frame bake stands across both its lanes at an access change",
+   "owner": "lane model access rule"
+  },
+  {
+   "at": [
+    -3452,
+    2267
+   ],
+   "reason": "R1969, a two-way slip of 17 m onto a one-way road: nothing leads into its second lane",
+   "owner": "map data (stitch repair table): the slip is one-way"
+  },
+  {
+   "at": [
+    -5156,
+    3614
+   ],
+   "reason": "MX016, a U-turn gap of 15 m: its two lanes of 2 m have no lane link at either end",
+   "owner": "lane model: a U-turn gap between two carriageways gets no junction paths"
+  },
+  {
+   "at": [
+    -750,
+    -5502
+   ],
+   "reason": "R0671, a two-way street: one lane reaches a junction with no way on; a car turns round on the street",
+   "owner": "map data (stitch repair table)"
+  },
+  {
+   "at": [
+    -1395,
+    467
+   ],
+   "reason": "R1266, a two-way slip of 41 m between one-way roads: its second lane leads nowhere; a car turns round on the slip",
+   "owner": "map data (stitch repair table): the slip is one-way"
+  },
+  {
+   "at": [
+    -1167,
+    1357
+   ],
+   "reason": "R0227, Krishna Menon Marg: one lane of the two-way road reaches a junction with no way on; a car turns round",
+   "owner": "map data (stitch repair table)"
+  },
+  {
+   "at": [
+    -2982,
+    3199
+   ],
+   "reason": "R1270, a two-way slip of 33 m between one-way roads: its second lane leads nowhere; a car turns round on the slip",
+   "owner": "map data (stitch repair table): the slip is one-way"
+  }
+ ]
+}

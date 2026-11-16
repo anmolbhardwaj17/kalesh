@@ -1368,3 +1368,51 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 19:38 [P2-216] done: Boot deadlock (worker loading a parked vehicle model waited on the main thread) fixed by warming parked models on the main thread; verify reports, samples and retries a hung boot. 30 of 30 boot-heavy runs after test:godot ok; quick 22/22.
 - 2026-11-16 19:38 [P2-217] added: Audit worker paths that create renderer resources (interior images, plot and landmark builders); give shoot and lookproof the boot hang sample and retry
 - 2026-11-16 19:38 [P2-217] start (attempt 1): Audit worker paths that create renderer resources (interior images, plot and landmark builders); give shoot and lookproof the boot hang sample and retry
+- 2026-11-16 20:08 [P2-129] done: Partial task state, debt list, gates fail on open partials; 8 tests, quick 12/12; orchestrator reran tests after merging main and marked the 13 legacy partials.
+- 2026-11-16 20:08 [P2-021] partial (legacy): Area pass merged at about 7 after three rounds; gaps in P2-116 (follow-up P2-116, lane main)
+- 2026-11-16 20:08 [P2-035] partial (legacy): Road surfaces merged at about 7; footpaths, old city lanes, decal layer, speed breakers in P2-091 (follow-up P2-091, lane main)
+- 2026-11-16 20:08 [P2-037] partial (legacy): Vegetation merged at about 6.5 to 7; photo side by sides, balcony plants, grass, cost in P2-102 (follow-up P2-102, lane main)
+- 2026-11-16 20:08 [P2-038] partial (legacy): Plot edges merged at about 7; CP F band row, residential plots, lawns, asphalt wear in P2-094 (follow-up P2-094, lane main)
+- 2026-11-16 20:09 [P2-054] partial (legacy): 12 of 20 vehicle models at about 7; spacing, wear, LODs in P2-096 (follow-up P2-096, lane main)
+- 2026-11-16 20:09 [P2-056] partial (legacy): Shop interiors merged at about 7; grazing streaks, glass reflection, night exposure in P2-092 (follow-up P2-092, lane main)
+- 2026-11-16 20:09 [P2-075] partial (legacy): Street lights at about 7.4 after three attempts; light density and old city main street in P2-088 (follow-up P2-088, lane main)
+- 2026-11-16 20:09 [P2-082] partial (legacy): Doors at about 7.3; lamps, wall tiling, shell walls, grille in P2-095 (follow-up P2-095, lane main)
+- 2026-11-16 20:09 [P2-095] partial (legacy): Doors round 2 at about 7.5; facets, night windows, busiest street cost in P2-100 (follow-up P2-100, lane main)
+- 2026-11-16 20:09 [P2-096] partial (legacy): Vehicles round 2 at about 7; heavy vehicles, draw calls, paint, parking widths in P2-101 (follow-up P2-101, lane main)
+- 2026-11-16 20:09 [P2-100] partial (legacy): Doors round 3 at about 7.7; kit shading cost over budget and last door gaps in P2-103 (follow-up P2-103, lane main)
+- 2026-11-16 20:09 [P2-103] partial (legacy): Kit shading cost and doors at about 7.7; last cost cut and weed patches in P2-104 (follow-up P2-104, lane main)
+- 2026-11-16 20:09 [P2-106] partial (legacy): Far landmarks fixed for India Gate and Rashtrapati Bhavan; floating bases at 2.5 km, Red Fort saturation in P2-116 (follow-up P2-116, lane main)
+- 2026-11-16 20:09 [P2-130] start (attempt 1): task.mjs enforces dependencies, and a new approach after a failed round
+- 2026-11-16 20:18 [P2-130] done: Deps enforced at start and done with a journaled override, a new approach required after a failed look round, deps-report (P2-021, P2-052). 9 tests, quick 12/12; orchestrator reran tests after merging main.
+- 2026-11-16 20:19 [P2-132] start (attempt 1): Promises list: every 'from now on' reply is tracked until it is true
+- 2026-11-16 20:58 promise PR-1 added (by P2-136, P2-040): A look critic checks the pilot against current photos and the Watch Dogs 2 bar every few tasks and makes its own fix tasks
+- 2026-11-16 20:58 promise PR-2 added (by P2-137): Every builder, verifier and critic uses the reality scores (REALITY_MATCH.md): real photos, side by side, a score on 8 lines
+- 2026-11-16 20:58 promise PR-3 added (by P2-139): I own the look call to the written standard (score 8, the Watch Dogs 2 bar, the owner's checklist); partial work merges only when clearly better with every gap a named follow-up
+- 2026-11-16 20:58 [P2-132] done: Promises list with inbox-ack gate, dashboard block with age; 5 tests, quick 12/12; orchestrator read the block, reran tests after merging main and backfilled the three promises.
+- 2026-11-16 20:58 [P2-131] start (attempt 1): Acceptance templates by task type, attached by task.mjs; weak open tasks fixed
+- 2026-11-16 21:12 [P2-218] added: Grey edges finish: shut-road reach, auto-passable posts, openMouths stub fix, A01 junction step, 34 unplaced closures, all 82 blocks reached (type bug)
+- 2026-11-16 21:16 mentor message mmwjfrxle handled: Stopped the leftover wait loops and the Cloudflare tunnel; the tunnel link no longer works.
+- 2026-11-16 21:17 [P2-219] added: Dashboard: Rules tab and Debt and Promises blocks cleaner
+- 2026-11-16 21:17 [P2-219] start (attempt 1): Dashboard: Rules tab and Debt and Promises blocks cleaner
+- 2026-11-16 21:17 mentor message mmwjft4s9 handled: Agreed. Task P2-219: Debt and Promises fold to one line on the Overview, and the Rules tab gets filter chips, a search box and one line per rule grouped by class.
+- 2026-11-16 21:22 [P2-219] done: Debt, Promises and overrides fold to one line; Rules tab with filter chips, search, one line per rule by class. 25 tests; orchestrator read the desktop shots and restarted the dashboard.
+- 2026-11-16 21:24 [P2-220] added: Rules: merge duplicates, then give the 20 most-hit not-enforced rules a real check
+- 2026-11-16 21:24 mentor message mmwjg2agt handled: Not too many for this game; the cost is in unenforced rules and duplicates. Added P2-220 (Sonnet, after the grey test): merge duplicates to about 200, then real checks for the 20 most-raised rules.
+- 2026-11-16 21:25 [P2-220] model: fable
+- 2026-11-16 21:25 mentor message mmwjg3x0n handled: P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.
+- 2026-11-16 21:25 mentor message mmwjg33ru handled: P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.
+- 2026-11-16 21:25 mentor message mmwj4noc9 handled: Done: idle slots ran the system fixes (P2-124, P2-097, P2-142, P2-114, P2-129, P2-130, P2-132; P2-131 running).
+- 2026-11-16 21:25 [P2-221] added: inbox-ack accepts an id that is not in the inbox
+- 2026-11-16 21:26 [P2-220] model: opus
+- 2026-11-16 21:26 mentor message mmwjg4263 handled: P2-220 runs on Opus, not Fable: it needs good judgement, not a core system build; Fable stays for the map.
+- 2026-11-16 21:26 [P2-220] model: fable
+- 2026-11-16 21:26 mentor message mmwjg4ylb handled: P2-220 runs on Fable, after the grey test.
+- 2026-11-16 21:43 [P2-222] added: Dashboard redesign for the owner's productivity (11 review points), with the old dashboard kept one click away
+- 2026-11-16 21:43 [P2-222] start (attempt 1): Dashboard redesign for the owner's productivity (11 review points), with the old dashboard kept one click away
+- 2026-11-16 21:43 mentor message mmwjgqf8j handled: Doing all 11 in P2-222. The old dashboard stays at /classic with a link both ways, and the change is one PR, so you can go back any time.
+- 2026-11-16 21:53 acceptance templates applied to 191 open tasks (P2-131)
+- 2026-11-16 21:53 [P2-131] done: Acceptance templates by type, attached by task.mjs; applied to the open backlog (0 offenders after); travel budget check; 9 rules enforced. 23 tests, quick 12/12; orchestrator reran tests after merging main and ran the apply.
+- 2026-11-16 22:03 [P2-193] partial: Edges and barriers built and holding, lane joins fixed by rule, 0 bare stubs, grey drive ok; reach not yet equal to the design (car 27 pieces, auto 136, two-wheeler 49), auto-passable posts, A01 step and 34 unplaced closures left (follow-up P2-218, lane map)
+- 2026-11-16 22:03 [P2-192] model: fable
+- 2026-11-16 22:03 [P2-192] start (attempt 1): Grey test 2: road heights right on the frame (slopes, clear heights, joins, tunnels and flyovers)
+- 2026-11-16 22:07 [P2-222] done: Dashboard redesign, all 11 review points; old page at /classic with links both ways; one PR for an easy revert. 93 tests; orchestrator read the Overview, Map health, Tasks and Missions shots and restarted 4488.

@@ -16,6 +16,8 @@ const Vault := preload("res://characters/vault.gd")
 const Humanoid := preload("res://characters/humanoid_anim.gd")
 
 const RADIUS := 0.3
+## A placing ray with no height hint starts this far up and ends this far down (m).
+const SKY_M := 3000.0
 const HEIGHT := 1.75
 const CROUCH_HEIGHT := 1.15
 ## Head pivot of the camera over the feet, standing and crouched.
@@ -215,9 +217,11 @@ func head_position() -> Vector3:
 func place(x: float, z: float, h: float = NAN, y: float = NAN) -> void:
 	var gy := y
 	if is_inside_tree():
-		var from := 50.0 if is_nan(y) else y + 2.0
+		# with no height given the ray runs through every height of the world (the city stands 200 m and more above 0:
+		# a ray from 50 m missed the ground there and the walker was put at 0, under the world)
+		var from := SKY_M if is_nan(y) else y + 2.0
 		_ray.from = Vector3(x, from, z)
-		_ray.to = Vector3(x, (0.0 if is_nan(y) else y) - 20.0, z)
+		_ray.to = Vector3(x, -SKY_M if is_nan(y) else y - 20.0, z)
 		var hit := get_world_3d().direct_space_state.intersect_ray(_ray)
 		if not hit.is_empty():
 			gy = float(hit.position.y)
