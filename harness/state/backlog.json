@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T14:39:09.731Z",
+  "updated": "2026-11-16T14:39:22.889Z",
   "phases": [
     {
       "id": "P0",
@@ -5747,7 +5747,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "done",
+      "status": "partial",
       "attempts": 2,
       "notes": [],
       "created": "2026-11-14T20:49:57.349Z",
@@ -5755,7 +5755,14 @@
       "started": "2026-11-15T02:28:02.681Z",
       "done": "2026-11-15T02:28:02.725Z",
       "summary": "Partial merge. The owner's 14 door, wall and step images on the kit buildings: haveli doors, plank and steel doors, compound gates, ribbed shutters, CP glass doors, awnings, worn steps, contact grime. Verifier: clearly better than main, REALITY_MATCH about 7.3, no line under 6; typecheck and tests ok; surface cost 0.1 ms of 0.3. city_buildings_busiest over budget before this task too (noisy). Gaps in P2-095.",
-      "commit": "f9d5e29"
+      "commit": "f9d5e29",
+      "partial": {
+        "at": "2026-11-16T14:39:22.889Z",
+        "reason": "Doors at about 7.3; lamps, wall tiling, shell walls, grille in P2-095",
+        "followup": "P2-095",
+        "lane": "main",
+        "legacy": true
+      }
     },
     {
       "id": "P2-083",
