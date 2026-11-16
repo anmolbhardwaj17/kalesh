@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { hashInputs } from './sharedbake.mjs';
+import { hashInputs, restoreStage } from './sharedbake.mjs';
 
 function tempRoot() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sharedbake-key-'));
@@ -48,5 +48,35 @@ describe('shared bake cache key', () => {
     put('tools/bake/new.ts', 'export {};\n');
     expect(key()).not.toBe(data);
     fs.rmSync(root, { recursive: true, force: true });
+  });
+});
+
+describe('the stage folder after a special bake (P2-191)', () => {
+  it('the whole bake\'s stage files go back: a changed one is replaced, an equal one and other files are left, no whole bake in the cache touches nothing', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sharedbake-stage-'));
+    const base = path.join(tmp, 'cache');
+    const stage = path.join(tmp, 'stage');
+    fs.mkdirSync(stage, { recursive: true });
+    fs.writeFileSync(path.join(stage, 'graph_repaired.json'), '{"edges":6739}');
+    fs.writeFileSync(path.join(stage, 'lanes.json'), '{"lanes":1}');
+    fs.writeFileSync(path.join(stage, 'osm.json'), '{"source":true}');
+    // no whole bake yet
+    expect(restoreStage(base, stage)).toEqual([]);
+    expect(fs.readFileSync(path.join(stage, 'graph_repaired.json'), 'utf8')).toBe('{"edges":6739}');
+    // the whole bake kept its copies but is not finished: still nothing
+    fs.mkdirSync(path.join(base, 'full', 'stage'), { recursive: true });
+    fs.writeFileSync(path.join(base, 'full', 'stage', 'graph_repaired.json'), '{"edges":6751}');
+    fs.writeFileSync(path.join(base, 'full', 'stage', 'lanes.json'), '{"lanes":1}');
+    expect(restoreStage(base, stage)).toEqual([]);
+    fs.writeFileSync(path.join(base, 'full', 'done.json'), '{}');
+    const lanesTime = fs.statSync(path.join(stage, 'lanes.json')).mtimeMs;
+    expect(restoreStage(base, stage)).toEqual(['graph_repaired.json']);
+    expect(fs.readFileSync(path.join(stage, 'graph_repaired.json'), 'utf8')).toBe('{"edges":6751}');
+    expect(fs.statSync(path.join(stage, 'lanes.json')).mtimeMs).toBe(lanesTime);
+    expect(fs.readFileSync(path.join(stage, 'osm.json'), 'utf8')).toBe('{"source":true}');
+    expect(fs.readdirSync(stage).sort()).toEqual(['graph_repaired.json', 'lanes.json', 'osm.json']);
+    // nothing to do the second time
+    expect(restoreStage(base, stage)).toEqual([]);
+    fs.rmSync(tmp, { recursive: true, force: true });
   });
 });

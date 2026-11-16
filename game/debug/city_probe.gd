@@ -37,6 +37,8 @@ const DrawnSurface := preload("res://debug/drawn_surface.gd")
 const LandmarkSlots := preload("res://world/landmark_slots.gd")
 ## A watched point farther than this from every drawn height counts in `over`.
 const LIMIT_M := 0.05
+## Cell size of the count of contacts off the carriageway (watch `offCells`, m).
+const OFF_CELL_M := 50.0
 ## The player is under the drawn surface (fell through) when its feet are this far below the highest drawn surface
 ## within FALL_UP of them.
 const FALL_M := 0.5
@@ -48,6 +50,7 @@ var _ds: RefCounted = null
 var _ds_index: RefCounted = null
 var _on := false
 var _w := {}
+var _cells := {}
 var _box_q: PhysicsShapeQueryParameters3D = null
 
 
@@ -146,13 +149,28 @@ func hook(a: Array) -> Dictionary:
 					_on = true
 					_w = {"ticks": 0, "samples": 0, "over": 0, "maxGapM": 0.0, "worst": {}, "undrawn": 0, "undrawnAt": {}, "airTicks": 0, "fallTicks": 0,
 						"fall": {}, "foot": 0, "vehicle": 0, "bodyTicks": 0, "body": {}, "groundTicks": 0, "materials": {}}
+					_cells = {}
 					_surface(city)
 					return {"ok": true, "result": {"watching": true}}
 				_on = false
 			var out := _w.duplicate(true)
 			out["readMs"] = _ds.read_ms if _ds != null else 0.0
+			out["offCells"] = _off_cells()
 			return {"ok": true, "result": out}
 	return {"ok": false, "error": "city(cmd, opts): unknown cmd '%s' (pins, landmarks, kit, geo, screen, mirror, surface, tunnel_tex, watch)" % cmd}
+
+
+## The cells with the most contacts on a surface that is not `road`, fullest first: [{x, z (the cell's middle), n,
+## materials}], at most 12.
+func _off_cells() -> Array:
+	var out := []
+	for ck: Vector2i in _cells:
+		var n := 0
+		for m: String in _cells[ck]:
+			n += int(_cells[ck][m])
+		out.append({"x": (float(ck.x) + 0.5) * OFF_CELL_M, "z": (float(ck.y) + 0.5) * OFF_CELL_M, "n": n, "materials": _cells[ck]})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.n) > int(b.n))
+	return out.slice(0, 12)
 
 
 func _surface(city: Node) -> RefCounted:
@@ -196,6 +214,12 @@ func _tick(_dt: float) -> void:
 			continue
 		# what each contact stands on (P2-191: the grey drive counts contacts off the road surfaces)
 		_w.materials[str(n.material)] = int(_w.materials.get(str(n.material), 0)) + 1
+		if str(n.material) != "road":
+			# where the contacts off the carriageway are (P2-191): counted in OFF_CELL_M cells, the fullest are reported
+			var ck := Vector2i(floori(q.x / OFF_CELL_M), floori(q.z / OFF_CELL_M))
+			if not _cells.has(ck):
+				_cells[ck] = {}
+			(_cells[ck] as Dictionary)[str(n.material)] = int((_cells[ck] as Dictionary).get(str(n.material), 0)) + 1
 		if float(n.gap) > LIMIT_M:
 			_w.over += 1
 		if float(n.gap) > float(_w.maxGapM):

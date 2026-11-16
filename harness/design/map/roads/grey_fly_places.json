@@ -858,6 +858,54 @@
    "heightM": 140
   },
   {
+   "id": "fix_t28",
+   "name": "Repair T28: Kashmere Gate: the ISBT flyover comes down to Nityanand Marg on two ramps",
+   "x": -121,
+   "z": -6238,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t29",
+   "name": "Repair T29: Terminal 3: the departures ramp starts at its own foot, beside the arrivals road",
+   "x": -6810,
+   "z": 3548,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t30",
+   "name": "Repair T30: Exit X4: the flyover ramp beside the Ring Road is a two-lane ramp",
+   "x": 122,
+   "z": -6625,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t31",
+   "name": "Repair T31: AIIMS: the slip to Aurobindo Marg leaves the Ring Road clear of the flyover approach",
+   "x": -1390,
+   "z": 3735,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t32",
+   "name": "Repair T32: AIIMS: the ramp down from the flyover stands clear of Aurobindo Marg",
+   "x": -1578,
+   "z": 3402,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t33",
+   "name": "Repair T33: Mother Dairy Road junction: no slip up to the bridge end; the service road is the way onto NH-9 westbound",
+   "x": 5218,
+   "z": -429,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
    "id": "ground_g01",
    "name": "Ground G01: The Southern Ridge: the ridge track and the rocks track",
    "x": -3700,

@@ -8,6 +8,9 @@ const SimClockScript := preload("res://core/sim_clock.gd")
 const GameEventsScript := preload("res://core/game_events.gd")
 const Stats := preload("res://debug/perf_stats.gd")
 const DebugPeer := preload("res://debug/debug_peer.gd")
+const DrawnSurface := preload("res://debug/drawn_surface.gd")
+const TileIndex := preload("res://world/streaming/tile_index.gd")
+const WorldFrame := preload("res://geo/world_frame.gd")
 
 var t
 var tree: SceneTree
@@ -177,3 +180,63 @@ func test_debug_peer_skips_snapshots_while_behind() -> void:
 	t.ok(not c.alive(), "a client with no socket is not alive")
 	c.flush() # no socket: does nothing, no error
 	t.ok(c.backlog() > before, "flush without a socket keeps the queue")
+
+
+## P2-191: the drawn surface reader of the city checks (debug/drawn_surface.gd nearest). A wheel on a kerb face lies on
+## the line between the road and the footpath, where no up-facing triangle covers it: it is read against the upright
+## face. A point on the shared edge of two triangles is read 2 cm to each side. A hole wider than that stays a hole.
+func test_drawn_surface_reads_upright_faces_and_shared_edges() -> void:
+	var index: RefCounted = TileIndex.open("res://world/test_tiles/")
+	t.ok(index != null and index.error == "", "the test block opens")
+	var rec: Dictionary = index.raw.tiles[0]
+	var key := Vector2i(int(rec.x), int(rec.z))
+	var x0 := float(key.x) * WorldFrame.TILE + 100.0
+	var z0 := float(key.y) * WorldFrame.TILE + 100.0
+	t.ok(WorldFrame.tile_of(x0, z0) == key, "the test point lies in the tile")
+	var ds: RefCounted = DrawnSurface.new(index)
+	# a made tile in place of the file: a road (y 0) west of x0 + 10, a kerb face on that line up to a footpath (y 0.15)
+	# that starts a hair east of it, then a hairline between two footpath triangles at x0 + 12, then a hole of 0.2 m
+	var hair := 0.0005
+	var tris := PackedVector3Array()
+	var mats := PackedStringArray()
+	var grid := {}
+	var walls := PackedVector3Array()
+	var wall_mats := PackedStringArray()
+	var wall_grid := {}
+	var quads := [
+		[x0, x0 + 10.0, 0.0, "road"],
+		[x0 + 10.0 + hair, x0 + 12.0, 0.15, "footpath"],
+		[x0 + 12.0 + hair, x0 + 14.0, 0.15, "footpath"],
+		[x0 + 14.2, x0 + 16.0, 0.15, "footpath"],
+	]
+	for q: Array in quads:
+		var a := Vector3(float(q[0]), float(q[2]), z0)
+		var b := Vector3(float(q[1]), float(q[2]), z0)
+		var c := Vector3(float(q[1]), float(q[2]), z0 + 4.0)
+		var d := Vector3(float(q[0]), float(q[2]), z0 + 4.0)
+		# up-facing as the reader sees it: (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z) > 0
+		for tri: Array in [[a, b, c], [a, c, d]]:
+			var n := mats.size()
+			tris.append_array(PackedVector3Array(tri))
+			mats.append(str(q[3]))
+			DrawnSurface._bin(grid, n, tri[0], tri[1], tri[2])
+	var k0 := Vector3(x0 + 10.0, 0.0, z0)
+	var k1 := Vector3(x0 + 10.0, 0.0, z0 + 4.0)
+	var k2 := Vector3(x0 + 10.0, 0.15, z0 + 4.0)
+	var k3 := Vector3(x0 + 10.0, 0.15, z0)
+	for tri: Array in [[k0, k1, k2], [k0, k2, k3]]:
+		var n := wall_mats.size()
+		walls.append_array(PackedVector3Array(tri))
+		wall_mats.append("kerb")
+		DrawnSurface._bin(wall_grid, n, tri[0], tri[1], tri[2])
+	ds._tiles[key] = {"tris": tris, "mats": mats, "grid": grid, "walls": walls, "wall_mats": wall_mats, "wall_grid": wall_grid}
+	var road: Dictionary = ds.nearest(x0 + 5.0, z0 + 2.0, 0.01)
+	t.ok(str(road.get("material", "")) == "road" and absf(float(road.gap) - 0.01) < 1e-4, "a contact on the road reads the road (%s)" % str(road))
+	t.ok(ds.heights(x0 + 10.0 + hair * 0.5, z0 + 2.0).is_empty(), "no up-facing triangle covers a point on the kerb line")
+	var kerb: Dictionary = ds.nearest(x0 + 10.0 + hair * 0.5, z0 + 2.0, 0.07)
+	t.ok(str(kerb.get("material", "")) == "kerb" and float(kerb.get("gap", 1.0)) == 0.0, "a contact on the kerb face stands on the kerb (%s)" % str(kerb))
+	var over: Dictionary = ds.nearest(x0 + 10.0 + hair * 0.5, z0 + 2.0, 0.6)
+	t.ok(str(over.get("material", "")) != "kerb" and float(over.get("gap", 0.0)) > 0.4, "a point 0.45 m over the kerb face is not on it: it reads the surface beside it, with its gap (%s)" % str(over))
+	var edge: Dictionary = ds.nearest(x0 + 12.0 + hair * 0.5, z0 + 2.0, 0.15)
+	t.ok(str(edge.get("material", "")) == "footpath" and float(edge.get("gap", 1.0)) < 1e-4, "a point on the shared edge of two triangles reads the surface beside it (%s)" % str(edge))
+	t.ok(ds.nearest(x0 + 14.1, z0 + 2.0, 0.15).is_empty(), "the middle of a hole 0.2 m wide stands on nothing")

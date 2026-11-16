@@ -4,7 +4,8 @@
 //   start    the spawn pin kashmere_gate_isbt (game/data/spawn_pins.json) snapped the way the game snaps it (lanes.gd
 //            snap: the nearest point on a lane at grade within 60 m whose direction is within 60 degrees of the pin)
 //   there    a car route from the start along `next` links (Dijkstra, the gen_city_routes rules: lanes a car may use,
-//            small roads cost more) to the car lane nearest Cyber City (the play anchor `hub` of the map design,
+//            small roads cost more) to the car lane nearest Cyber City; in a lane narrower than the car needs the line
+//            moves to the full lane beside it (CAR_LANE_M) (the play anchor `hub` of the map design,
 //            harness/design/map/tools/world.mjs PLAY, km from India Gate)
 //   back     from the end of `there` back to the start lane
 // World metres [x, y, z] (east +X, north -Z). Rerun after a frame bake that changes game/world/tiles_frame.hash:
@@ -20,6 +21,15 @@ const TILES = path.join(ROOT, 'game', 'world', 'tiles_frame');
 const OUT = path.join(ROOT, 'harness', 'data', 'fixtures', 'grey_routes.json');
 const PINS = JSON.parse(fs.readFileSync(path.join(ROOT, 'game', 'data', 'spawn_pins.json'), 'utf8'));
 const PIN = 'kashmere_gate_isbt';
+/**
+ * The narrowest lane the drive's car keeps to (m): the car is 1.7 m wide and steers within 0.3 m of its line, so in a
+ * lane under 2.7 m (a taper that narrows to nothing where a lane ends, a strip beside a kerb) a wheel rides the kerb
+ * or the ground. Rule: where the route's lane is narrower, the drive line moves to the full lane beside it (the lane
+ * of the same strip and stretch, going the same way), as a driver does before a lane ends: it leaves the narrow lane
+ * over MERGE_M and comes back over MERGE_M after it. The route itself (which roads, which turns) is not changed.
+ */
+const CAR_LANE_M = 2.7;
+const MERGE_M = 15;
 /** Cyber City (the play anchor `hub`), design km from India Gate: x east, y north. */
 const HUB_KM = [-6.716, -6.312];
 
@@ -58,10 +68,40 @@ function snap(x, z, heading, reach = 60, maxTurn = Math.PI / 3) {
   return best;
 }
 
+/** The full lane beside a narrow one: the same strip and stretch ("<strip>.<lane>:<stretch>"), going the same way, or null. */
+function laneBeside(p) {
+  const m = /^(.*)\.(\d+):(\d+)$/.exec(p.id);
+  if (!m || p.kind !== 'lane' || !(p.widthM > 0) || p.widthM >= CAR_LANE_M || p.pts.length < 2) return null;
+  const a = p.pts[0];
+  const b = p.pts[p.pts.length - 1];
+  for (const d of [1, -1, 2, -2]) {
+    const q = pieces.get(`${m[1]}.${Number(m[2]) + d}:${m[3]}`);
+    if (!q || q.kind !== 'lane' || q.layer !== p.layer || q.widthM < CAR_LANE_M || q.pts.length < 2 || !allows(q, 'car')) continue;
+    const c = q.pts[0];
+    const e = q.pts[q.pts.length - 1];
+    if ((b[0] - a[0]) * (e[0] - c[0]) + (b[2] - a[2]) * (e[2] - c[2]) > 0) return q;
+  }
+  return null;
+}
+/** Narrow lanes of the route whose line was moved to the lane beside them: [{lane, beside, widthM, lengthM}]. */
+const moved = [];
+/** The drive line of one lane piece: its own points, or (a narrow lane) those of the lane beside it away from its two ends. */
+function lineOf(id) {
+  const p = pieces.get(id);
+  const q = laneBeside(p);
+  if (!q) return p.pts;
+  moved.push({ lane: p.id, beside: q.id, widthM: p.widthM, lengthM: Math.round(p.len) });
+  const along = [0];
+  for (let i = 1; i < q.pts.length; i++) along.push(along[i - 1] + Math.hypot(q.pts[i][0] - q.pts[i - 1][0], q.pts[i][2] - q.pts[i - 1][2]));
+  const L = along[along.length - 1];
+  const keep = q.pts.filter((_, i) => along[i] >= MERGE_M && along[i] <= L - MERGE_M);
+  return keep.length ? keep : [q.pts[Math.floor(q.pts.length / 2)]];
+}
+
 /** The points of a chain of lane pieces, from a snapped start point. */
 function pointsOf(ids, from) {
-  const all = from ? [from.at, ...pieces.get(ids[0]).pts.slice(from.i + 1)] : [...pieces.get(ids[0]).pts];
-  for (const id of ids.slice(1)) for (const q of pieces.get(id).pts) {
+  const all = from ? [from.at, ...pieces.get(ids[0]).pts.slice(from.i + 1)] : [...lineOf(ids[0])];
+  for (const id of ids.slice(1)) for (const q of lineOf(id)) {
     const last = all[all.length - 1];
     if (Math.hypot(q[0] - last[0], q[1] - last[1], q[2] - last[2]) > 0.05) all.push(q);
   }
@@ -115,7 +155,9 @@ const out = {
   start: { pin: PIN, lane: s.id, at: r3(s.at), heading: Math.round(s.heading * 1e4) / 1e4, offM: Math.round(s.d * 100) / 100 },
   end: { lane: hub.id, fromAnchorM: hubM },
   routes: { there: leg(there, s), back: leg(back, null) },
+  movedToTheLaneBeside: moved,
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
+console.log(`${moved.length} narrow lanes (under ${CAR_LANE_M} m) driven in the lane beside them: ${moved.map((m) => `${m.lane} ${m.widthM} m for ${m.lengthM} m`).join(', ')}`);
 console.log(`${path.relative(ROOT, OUT)}: bake ${index.bakeHash}; there ${out.routes.there.lengthM} m over ${there.length} lane pieces (layers ${out.routes.there.minLayer} to ${out.routes.there.maxLayer}), back ${out.routes.back.lengthM} m over ${back.length}`);

@@ -215,6 +215,14 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
   // where the pilot's roads really end at its outline (strip ends, junction boxes), with their solved heights
   const anchors = pilotAnchors(readPilotLaneData(pilotDir, pilotGraph), pilotGraph.nodes.filter((n) => n.kind === 'map_edge').map((n) => n.id));
   check([{ id: 'FRAME-01.pilot_bake', ok: pilotIndex.bakeHash === network.pilotBake, detail: pilotIndex.bakeHash === network.pilotBake ? `the ${def.joins} tiles are bake ${pilotIndex.bakeHash}, the bake the final road map was checked against` : `the ${def.joins} tiles are bake ${pilotIndex.bakeHash}; the final road map was checked against ${network.pilotBake}` }]);
+  // the pilot's stage files must be one bake's: a repaired graph left by another run (a `--stage repair` bake with other
+  // overrides, as the test kit made until P2-191) moves frame joins and the final road map's stitch reads it too
+  {
+    const edgeIds = new Set(pilotGraph.edges.map((e) => e.id));
+    const laneModel = readJson<{ strips: { edge: string }[] }>(pilotFiles[1] as string);
+    const strange = [...new Set(laneModel.strips.map((st) => st.edge).filter((id) => !id.startsWith('node/') && !edgeIds.has(id)))];
+    check([{ id: 'FRAME-01.pilot_files_agree', ok: strange.length === 0, detail: strange.length === 0 ? `every road of the ${def.joins} lane model is an edge of its repaired graph (${laneModel.strips.length} strips, ${edgeIds.size} edges)` : `${strange.length} roads of the ${def.joins} lane model are not in its graph_repaired.json (${strange.slice(0, 4).join(', ')}): the file is not the whole bake's; run \`npm run bake -- ${def.joins}\` or put the whole bake's file back` }]);
+  }
   const offset = blockFrame(districts, def.block).offset;
   const origin = (districts.blocks.find((b) => b.id === def.block) as { frameOrigin: { lat: number; lon: number } }).frameOrigin;
   const proj = projector(origin);
@@ -434,12 +442,11 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       if (!build || !elevated) throw new Error('the mesh step needs the lanes and the elevation step before it');
       const m = await runMeshStep(ctx, build, elevated);
       meshed = m;
-      report['mesh'] = { hash: m.rec.hash, counts: m.rec.counts, gates: m.rec.gates, overlap: m.checks.overlap, watertight: m.checks.watertight, ends: { stripEnds: m.checks.ends.stripEnds, joined: m.checks.ends.joined, explained: m.checks.ends.explained, unjoined: m.checks.ends.unjoined, floating: m.checks.ends.floating }, walls: { _doc: 'Walls clear of other roads (tools/bake/mesh/wallclear.ts): wall segments of the frame mesh (cut and tunnel side walls, deck and fill edges) that stand in, or hang within 2 m over, the face of another road; a gate, must be 0. capped: wall segments the rule stopped at a road surface or left out.', conflicts: m.checks.walls.conflicts, tested: m.checks.walls.tested, capped: m.mesh.structures.wallsCapped, list: m.checks.walls.list } };
-      const hard = new Set(['MESH-05.same_twice', 'MESH-06.walls_clear']);
+      report['mesh'] = { hash: m.rec.hash, counts: m.rec.counts, gates: m.rec.gates, overlap: m.checks.overlap, watertight: m.checks.watertight, ends: { stripEnds: m.checks.ends.stripEnds, joined: m.checks.ends.joined, explained: m.checks.ends.explained, unjoined: m.checks.ends.unjoined, floating: m.checks.ends.floating }, walls: { _doc: 'Walls clear of other roads (tools/bake/mesh/wallclear.ts): wall segments of the frame mesh (cut and tunnel side walls, deck and fill edges) that stand in, or hang within 2 m over, the face of another road; a gate, must be 0. capped: wall segments the rule stopped at a road surface or left out.', conflicts: m.checks.walls.conflicts, tested: m.checks.walls.tested, capped: m.mesh.structures.wallsCapped, list: m.checks.walls.list }, paths: { _doc: 'Connecting lane paths of the junctions against the road faces (tools/bake/mesh/checks.ts): the length that lies on no road face, and the junctions with the most. A junction where roads of two levels meet (ROAD_RULES.md 21.23) shows here when its surface does not carry its paths.', ...m.checks.paths } };
+      const hard = new Set(['MESH-05.same_twice', 'MESH-06.walls_clear', 'MESH-07.stacked_roads']);
       const st = m.checks.stacked;
       const pieceName = (k: number): string => (build!.strips[k] as { id: string } | undefined)?.id ?? `junction ${(build!.junctions[k - build!.strips.length] as { id: string } | undefined)?.id ?? k}`;
-      (report['mesh'] as Record<string, unknown>)['stacked'] = { _doc: 'Road faces of two pieces stacked 0.5 to 4 m over each other at one point (tools/bake/mesh/wallclear.ts checkStackedRoads): the upper one hangs in a car on the lower. World metres.', pairs: st.pairs, list: st.list.map((p) => ({ a: pieceName(p.a), b: pieceName(p.b), x: Math.round((p.x + offset.x) * 10) / 10, z: Math.round((p.z + offset.z) * 10) / 10, lowY: p.lowY, highY: p.highY })) };
-      note('mesh.stacked_roads', st.pairs === 0, `${st.pairs} pairs of pieces with road faces 0.5 to 4 m over each other`, 'grey test checks (data faults of the final map go to the map design)');
+      (report['mesh'] as Record<string, unknown>)['stacked'] = { _doc: 'Road faces of two pieces stacked 0.5 to 4 m over each other at one point (tools/bake/mesh/wallclear.ts checkStackedRoads): the upper one hangs in a car on the lower. A gate, must be 0 (MESH-07.stacked_roads; ROAD_RULES.md 21.24): a pair is a fault of the road map, mended in its repair table. World metres.', pairs: st.pairs, list: st.list.map((p) => ({ a: pieceName(p.a), b: pieceName(p.b), x: Math.round((p.x + offset.x) * 10) / 10, z: Math.round((p.z + offset.z) * 10) / 10, lowY: p.lowY, highY: p.highY })) };
       check(m.invariants.filter((r) => hard.has(r.id)).map((r) => ({ ...r, id: `FRAME-10.${r.id}` })));
       for (const r of m.invariants.filter((x) => !hard.has(x.id))) note(r.id, r.ok, r.detail, 'grey test checks');
     } else if (step === 'terrain') {

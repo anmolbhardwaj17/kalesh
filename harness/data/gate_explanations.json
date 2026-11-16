@@ -85,10 +85,11 @@
           "f36807198.0_0 start",
           "R1370_0 end",
           "R1760_0 end",
-          "R1761_0 start"
+          "R1761_0 start",
+          "R0328_0 start"
         ],
         "owner": "exits X4 and X3 (P2-193)",
-        "why": "the roads of exit X4 (GT Road naka, the Ring Road ramps north of ISBT) and exit X3 (Ghazipur border naka, NH-9) run past the exit's booths to the map edge and end there, as FINAL_MAP.md section 3 says (3 pieces pass the line at X4). The exit object (booths, the turn-back line) that closes them is P2-193."
+        "why": "the roads of exit X4 (GT Road naka, the Ring Road ramps north of ISBT) and exit X3 (Ghazipur border naka, NH-9) run past the exit's booths to the map edge and end there, as FINAL_MAP.md section 3 says (3 pieces pass the line at X4). The exit object (booths, the turn-back line) that closes them is P2-193. Since repair T33 of the final road map (P2-191 attempt 3) the local westbound carriageway of NH-9 (R0329, R0328) has no slip tied to its bridge end, and arrives from the border on its approach fill, 4.9 m up at the edge line."
       },
       {
         "gate": "floatingEnds",
@@ -99,29 +100,12 @@
         "why": "the final road map gives the whole Moti Bagh flyover piece R0262 level 1 and starts it at a node in the middle of the service road R0104 at grade, with no ramp piece: the lane model does not join a deck to a road at grade at a junction, so the deck starts in the air. The data needs a ramp piece (or the level change inside R0262); the heights task P2-192 owns the frame's ramps and joins."
       },
       {
-        "gate": "floatingEnds",
-        "items": [
-          "R1284_0 start",
-          "R1286_0 end"
-        ],
-        "owner": "final road map: Jangpura Road flyover (P2-192)",
-        "why": "the two decks R1284 and R1286 of the Jangpura Road flyover over Mathura Road each have a loose end 9 m from the other's (2.205, -3.557 and 2.213, -3.553 km): the design leaves a gap the stitch's loose end check did not see (it reads ends within a tolerance). A data fix for P2-192; no grey route uses it."
-      },
-      {
         "gate": "unjoinedEnds",
         "items": [
           "R0262_0 start"
         ],
         "owner": "final road map: Moti Bagh flyover (P2-192)",
         "why": "the same deck start as the floating end R0262_0: no ramp piece in the data."
-      },
-      {
-        "gate": "unjoinedEnds",
-        "items": [
-          "H006~3_0 end"
-        ],
-        "owner": "final road map: Bhogal road (P2-192)",
-        "why": "the one-way Bhogal road pieces R0566 (chained with R0564) cross the drawn two-way Bhogal road H006 at grade at (2.309, -3.32 km), 11 m from H006's junction with R0449, with no node there: a same-level crossing without a junction that the stitch's crossing check missed. The two surfaces lie on each other and H006's end gives way short of its junction. A data fix (a node at the crossing) for P2-192."
       },
       {
         "gate": "overlappingRoadFaces",
@@ -136,10 +120,10 @@
       {
         "gate": "overlappingRoadFaces",
         "items": [
-          "R0707_0|R1375_0"
+          "R0328_0|R1761_0"
         ],
         "owner": "exit X3 (P2-193)",
-        "why": "the two NH-9 carriageways meet at the Ghazipur border naka where the exit's turn-back joins them (46 m2): the exit's own layout is P2-193."
+        "why": "the express and the local westbound carriageway of NH-9 start side by side on the edge line at the Ghazipur border naka, and the corners of their first metres touch (0.4 m2): the exit's own layout is P2-193. (The 46 m2 of the slip SX20 went with repair T33.)"
       },
       {
         "gate": "overlappingRoadFaces",
@@ -150,14 +134,6 @@
         ],
         "owner": "explained (frame joins): held on the pilot road ends",
         "why": "two frame roads leave neighbouring pilot road ends (Lothian Road, the Ring Road by ISBT, SPM Marg) and lie on each other for their first metres, where the pilot's own lanes merge: the pilot gave way on its side, and the frame ends are held on the pilot ends (lane model fixedEnds) so every join stays within 0.05 m. One grey material: nothing shows. The game's bake on the final map (P2-213) rebuilds both sides in one pipeline."
-      },
-      {
-        "gate": "overlappingRoadFaces",
-        "items": [
-          "H006~3_0|R0564_0"
-        ],
-        "owner": "final road map: Bhogal road (P2-192)",
-        "why": "the same-level crossing without a node of R0566 over H006 (17 m2), see the unjoined end H006~3_0."
       },
       {
         "gate": "overlappingRoadFaces",
