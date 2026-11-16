@@ -1441,3 +1441,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 00:07 mentor message mmwjlvslk handled: Live: the stacked rows (grey test, builders with processes, chips) and 8 shots in every builder lane (PRs 147 and 148).
 - 2026-11-17 00:09 mentor message mmwjlwolx handled: Back to separate sections (Grey test, Agents now, Processes, Verification, Open threads, Sign-offs) with 8 shots per builder lane in rows of 4 (PR 149).
 - 2026-11-17 01:21 [P2-228] added: Grey drive: one GPU-side 3-frame burst on the end-to-end drive, and memory growth of 10.8 percent (type tooling)
+- 2026-11-17 01:21 [P2-226] partial: Stalls from the harness window hider fixed (0 over 33 ms standing, river, far loop and fly pass), labels decluttered; one GPU-side 3-frame burst on the end-to-end drive and 10.8 percent memory growth left (follow-up P2-228, lane main)
