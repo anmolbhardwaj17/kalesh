@@ -52,6 +52,33 @@ var _proc: Array[float] = []
 var _render: Array[float] = []
 ## Per frame: Performance TIME_PHYSICS_PROCESS (the monitor refreshes about once a second, so read it as a mean).
 var _phys: Array[float] = []
+## P2-226, per frame from the frame probe pair (frame_probe.gd, true per frame), the interval from the last drawn frame
+## to this one cut into: tail (the rest of the last frame's logic after its draw: a forced draw runs inside the logic),
+## between (from the last logic end to this frame's first physics or process callback: deferred calls, the delete
+## queue, Godot's idle sleep of a window that cannot draw, OS events), logic (to this frame's draw, or to its logic end
+## for a real draw) and draw (to the draw end: the forced draw itself, or for a real draw the deferred calls, the delete
+## queue and the render server's sync, draw and present); the physics steps and the tiles that left the set.
+var _tail: Array[float] = []
+var _between: Array[float] = []
+var _logic: Array[float] = []
+var _draw: Array[float] = []
+var _steps: Array[int] = []
+var _gone: Array[int] = []
+## Per frame: process frames since the last drawn frame, frames drawn by hand by the debug server (a parked or covered
+## window, debug_server.gd _keep_drawing) and real draws (Engine frames drawn).
+var _procs: Array[int] = []
+var _forced: Array[int] = []
+var _real: Array[int] = []
+var _procs_last := 0
+## Per frame: the viewport's GPU time and the render pipelines compiled while drawing (draw and specialization), to tell a
+## long draw from a first sight compile (P2-226 follow-up).
+var _gpu: Array[float] = []
+var _pipes: Array[int] = []
+var _forced_last := 0
+var _real_last := 0
+var _step_n := 0
+var _gone_last := 0
+var _fprobe: Node = null
 var _chunks_max := 0
 var _chunk_frames := 0
 var _mesh_frames := 0
@@ -66,11 +93,18 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_node("/root/SimClock").sim_tick.connect(_tick)
 	RenderingServer.frame_post_draw.connect(_after_draw)
+	get_tree().physics_frame.connect(_on_physics_frame)
+
+
+func _on_physics_frame() -> void:
+	_step_n += 1
 
 
 func _exit_tree() -> void:
 	if RenderingServer.frame_post_draw.is_connected(_after_draw):
 		RenderingServer.frame_post_draw.disconnect(_after_draw)
+	if get_tree().physics_frame.is_connected(_on_physics_frame):
+		get_tree().physics_frame.disconnect(_on_physics_frame)
 
 
 ## The hook: {ok, result} or {ok = false, error}.
@@ -320,8 +354,15 @@ func _place() -> void:
 
 func _record_start(city: Node, skip_s: float) -> void:
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
-	for list: Array in [_frame, _sim, _core, _attach, _calls, _proc, _render, _phys]:
+	for list: Array in [_frame, _sim, _core, _attach, _calls, _proc, _render, _phys, _tail, _between, _logic, _draw, _steps, _gone, _procs, _forced, _real, _gpu, _pipes]:
 		list.clear()
+	_procs_last = Engine.get_process_frames()
+	_forced_last = int(get_parent().get("forced_draws")) if get_parent().get("forced_draws") != null else 0
+	_real_last = Engine.get_frames_drawn()
+	var perf := get_parent().get_node_or_null("DebugPerf")
+	_fprobe = perf.get("_probe_start") if perf != null else null
+	_gone_last = int(city.core.totals.gone)
+	_step_n = 0
 	_chunks_max = 0
 	_chunk_frames = 0
 	_mesh_frames = 0
@@ -352,6 +393,38 @@ func _after_draw() -> void:
 		_phys.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
 		_render.append(RenderingServer.viewport_get_measured_render_time_cpu(get_viewport().get_viewport_rid()) + RenderingServer.get_frame_setup_time_cpu())
 		_attach.append(float(q.ms))
+		var fs := int(_fprobe.frame_start_us) if _fprobe != null else 0
+		var fe := int(_fprobe.logic_end_us) if _fprobe != null else 0
+		var fd_now := int(get_parent().get("forced_draws")) if get_parent().get("forced_draws") != null else 0
+		var t1 := int(get_parent().get("force_start_us")) if fd_now != _forced_last else 0
+		if t1 > 0 and fs > 0 and fe <= fs and fe >= _last_usec and t1 >= fs:
+			_tail.append(float(fe - _last_usec) / 1000.0)
+			_between.append(float(fs - fe) / 1000.0)
+			_logic.append(float(t1 - fs) / 1000.0)
+			_draw.append(float(now - t1) / 1000.0)
+		elif t1 == 0 and fs > _last_usec and fe >= fs and fe <= now:
+			_tail.append(0.0)
+			_between.append(float(fs - _last_usec) / 1000.0)
+			_logic.append(float(fe - fs) / 1000.0)
+			_draw.append(float(now - fe) / 1000.0)
+		else:
+			for list: Array[float] in [_tail, _between, _logic, _draw]:
+				list.append(-1.0)
+		_steps.append(_step_n)
+		var gone := int(city.core.totals.gone)
+		_gone.append(gone - _gone_last)
+		_gone_last = gone
+		var pf := Engine.get_process_frames()
+		var fd := int(get_parent().get("forced_draws")) if get_parent().get("forced_draws") != null else 0
+		var rd := Engine.get_frames_drawn()
+		_procs.append(pf - _procs_last)
+		_gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid()))
+		_pipes.append(int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_DRAW) + Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SPECIALIZATION)))
+		_forced.append(fd - _forced_last)
+		_real.append(rd - _real_last)
+		_procs_last = pf
+		_forced_last = fd
+		_real_last = rd
 		_calls.append(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 		var chunks := int((q.attach as Dictionary).get("collider", 0))
 		var meshes := int((q.attach as Dictionary).get("mesh", 0))
@@ -364,7 +437,15 @@ func _after_draw() -> void:
 		_mixed += 1 if bool(q.mixed) or (chunks > 0 and meshes > 0) else 0
 		_held_max = maxi(_held_max, (city.core.tiles as Dictionary).size())
 		_live_max = maxi(_live_max, (city.core.live_ids() as Array).size())
+	_step_n = 0
 	_last_usec = now
+
+
+static func _count_over(values: Array[float], ms: float) -> int:
+	var n := 0
+	for v in values:
+		n += 1 if v > ms else 0
+	return n
 
 
 static func _pct(values: Array[float]) -> Dictionary:
@@ -385,12 +466,26 @@ func _record_stats(city: Node) -> Dictionary:
 		late.append(_frame[i])
 		if _frame[i] > 33.0 and over.size() < 20:
 			# a long frame with little process and render time was spent outside the game's work (present, the OS)
-			over.append({"t": _sim[i], "ms": _frame[i], "coreMs": _core[i], "processMs": _proc[i], "renderCpuMs": _render[i]})
+			# tailMs, betweenMs, logicMs and drawMs split the frame (frame_probe.gd, true per frame); processMs is the monitor's
+			# once a second mean, kept for comparison only
+			over.append({"t": _sim[i], "ms": _frame[i], "coreMs": _core[i], "tailMs": _tail[i], "betweenMs": _between[i], "logicMs": _logic[i], "drawMs": _draw[i],
+				"renderCpuMs": _render[i], "physicsSteps": _steps[i], "tilesGone": _gone[i], "processFrames": _procs[i], "forcedDraws": _forced[i],
+				"realDraws": _real[i], "gpuMs": _gpu[i], "pipelineCompiles": _pipes[i], "processMs": _proc[i]})
 	var count := 0
 	for ms in late:
 		count += 1 if ms > 33.0 else 0
 	var totals: Dictionary = city.core.totals
+	var forced := 0
+	var real := 0
+	var gaps := 0
+	for i in _procs.size():
+		forced += _forced[i]
+		real += _real[i]
+		gaps += 1 if _procs[i] > 1 else 0
 	return {
+		"draws": {"forced": forced, "real": real, "framesOverOneProcess": gaps},
+		"split": {"tailMs": _pct(_tail), "betweenMs": _pct(_between), "logicMs": _pct(_logic), "drawMs": _pct(_draw),
+			"over12": {"tail": _count_over(_tail, 12.0), "between": _count_over(_between, 12.0), "logic": _count_over(_logic, 12.0), "draw": _count_over(_draw, 12.0)}},
 		"recording": _rec, "frames": _frame.size(), "simS": _sim[-1] if not _sim.is_empty() else 0.0, "skipS": _rec_skip,
 		"frameMs": _pct(late), "frameMsAll": _pct(_frame), "over33": count, "over33List": over,
 		"coreMs": _pct(_core), "attachMs": _pct(_attach), "processMs": _pct(_proc), "physicsMs": _pct(_phys), "renderCpuMs": _pct(_render),
