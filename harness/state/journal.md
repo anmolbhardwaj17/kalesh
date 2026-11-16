@@ -1331,3 +1331,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 13:02 [P2-204] deps now: P2-195
 - 2026-11-16 13:02 [P2-206] deps now: P2-200, P2-204
 - 2026-11-16 13:02 [P2-192] edited: accept+
+- 2026-11-16 14:48 [P2-191] done: The whole map as one drivable grey world: frame bake stage from final_network.json, pilot untouched, 67 joins within 0.007 m, position tests, --grey; rules and gates MESH-06 (walls) and MESH-07 (stacked roads), level junctions only through ramps (26 known, may only shrink); grey_core_drive passes both ways three times. Three attempts: a Fable usage stop, underpass walls, then a Kashmere Gate level fault. Orchestrator read the Kashmere Gate before and after and the drive shots.
+- 2026-11-16 14:48 [P2-190] start (attempt 1): Ground model follow-ups: stable room hash, rail embankments as structures
+- 2026-11-16 14:48 [P2-193] start (attempt 1): Grey test 3: exits, closed arms, side closures and backdrop lanes; the map edge and reach checks
+- 2026-11-16 14:48 [P2-189] start (attempt 1): Fly mode: Pragati Maidan jump under 3 s, and restore the 3 s limit in the scenario
