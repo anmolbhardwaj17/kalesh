@@ -1,5 +1,7 @@
 # Kalesh map, Stage 3: play
 
+**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** The times below are the design's: measured on the signed sketch, with one-way rules ignored. Every leg, trip and loop is now measured on the final road map with the one-way sense: `roads/FINAL_MAP.md` section 6 and `roads/drive_times.json`. Where the two differ, the final map holds. Changed there by the parked defaults: M43's last leg starts on Bhishma Pitamah Marg (1.93 km), the three Gurugram legs of M12 and M23 are retimed (1.25, 2.48 and 2.67 km), the Khadar tracks block stands one tile east, the Yellow Line stays in its tunnel past Qutub. The maps of this stage draw the final roads, edge, blocks and Metro.
+
 Task P2-185. Final, signed off by the owner on 2026-11-15. Design only. Read Stages 1 and 2 first.
  Maps: `missions_map.png` (the whole map) and `missions_map_centre.png` (the centre). The story and the 67 missions are as signed. This stage places them, times them, and shows what the map gives each life between missions.
 
@@ -56,11 +58,11 @@ Top speeds in GAME.md are 65, 90 and 140.
 | CP to AIIMS | 7.9 | 6.3 | 11.9 | 6.8 | **5.4** | 7.3 | 10 |
 | Khan Market to Hauz Khas | 7.9 | 6.5 | 12.7 | 5.5 | **4.5** | 6.2 | 8.7 |
 | AIIMS to Dhaula Kuan | 6.1 | 4.3 | 6.6 | 4.4 | **3.1** | 3.8 | 4.8 |
-| Dhaula Kuan to T3 | 5.1 | 3.1 | 5.1 | 4.2 | **2.5** | 3 | 4.2 |
-| T3 to Cyber City | 7.1 | 4.6 | 8.1 | 6.1 | **4** | 5 | 7.1 |
+| Dhaula Kuan to T3 | 5.6 | 3.4 | 5.6 | 4.5 | **2.7** | 3.2 | 4.5 |
+| T3 to Cyber City | 6.5 | 4.3 | 7.6 | 5.6 | **3.7** | 4.6 | 6.6 |
 | Qutub to Cyber City by MG Road | 5.4 | 4.7 | 9.3 | 4.7 | **4** | 5.6 | 8 |
 | Hauz Khas to Qutub | 3.3 | 2.8 | 5.7 | 2.7 | **2.3** | 3.3 | 4.7 |
-| CP to T3 | 13.9 | 9.7 | 16.7 | 11 | **7.9** | 10.1 | 13.9 |
+| CP to T3 | 14.3 | 10 | 17.2 | 11.3 | **8.1** | 10.4 | 14.2 |
 | CP to Cyber City | 15.5 | 11 | 19.4 | 12.5 | **9.2** | 11.9 | 16.4 |
 | Nizamuddin to INA by the Barapullah | 5.3 | 3.2 | 5.3 | 4.5 | **2.7** | 3.2 | 4.5 |
 | Dhaula Kuan to CP by the Ridge | 8.7 | 6.6 | 11.6 | 6.8 | **5.4** | 7.2 | 9.7 |
@@ -126,7 +128,7 @@ Blocks are in `STAGE2_DISTRICTS.md`. Minutes are at average speed on the recomme
 | M18 | fixer | Teen patti | KG-01, KG-03 | escape by the ghat road: scooter, 1.5 km, 1.5 min |  |
 | M19 | fixer | Gymkhana favour | RL-03, RL-S1 | arrive as Kabir's guest: car, 2.7 km, 2.1 min |  |
 | M20 | cop | Free surgery | SS-01, AR-H1, GG-H2 | chase the fake ambulance on the arc: car, 4.7 km, 3.4 min. NH-48 to the Border Naka: car, 4.2 km, 2.5 min | Three places to stop it: Moti Bagh flyover, the cloverleaf, the Mehmaanpur flyover. The Naka is the last. |
-| M21 | driver | Delivery partner | AR-03, GG-02 | Sonu's 2 am run from the Mehmaanpur dhaba: auto, 3.4 km, 4.2 min | Starts at the dhaba, not in Laxmi Nagar. |
+| M21 | driver | Delivery partner | AR-03, GG-02 | Sonu's 2 am run from the Mehmaanpur dhaba: auto, 3 km, 3.8 min | Starts at the dhaba, not in Laxmi Nagar. |
 | M22 | cop | Charity gala | RL-S1 | On foot or inside a set | The gala is in the Gymkhana ballroom: one building for M19 and M22. |
 | M23 | fixer | Paani | GG-H1, GG-02 | steal the tanker: car, 0.8 km, 0.6 min. chase through the unfinished sector: car, 1.2 km, 1 min |  |
 | M24 | all | Tower heist | GG-02 | Bittu drives the tanker in: car, 1.1 km, 0.9 min |  |
@@ -140,7 +142,7 @@ Blocks are in `STAGE2_DISTRICTS.md`. Minutes are at average speed on the recomme
 | M32 | cop | Encounter | HM-07 | in Rawat's convoy: car, 1.6 km, 1.4 min | The stop is on the dark stretch of MG Road past the wedding venue. |
 | M33 | cop | Inspector Rana / Wanted: Rana | CP-06, HM-04, HM-06 | hunted through Mehrauli (refuse path): car, 0.5 km, 1.4 min | Shoot path: police HQ. Refuse path: Mehrauli, then on foot along the Lal Kot walls. |
 | M34 | driver | Hadtaal | JP-02, JP-05 | Amma and Rani out to the basti: auto, 1.8 km, 4 min |  |
-| M35 | fixer | Kabir's run | RL-S1, AR-H1, AR-01 | Kabir in the back: car, 4 km, 2.9 min. NH-48 with the crew behind (Act 3 journey): car, 4.2 km, 2.5 min |  |
+| M35 | fixer | Kabir's run | RL-S1, AR-H1, AR-01 | Kabir in the back: car, 4 km, 2.9 min. NH-48 with the crew behind (Act 3 journey): car, 4.5 km, 2.7 min |  |
 | M36 | fixer | Aerocity | AR-02 | On foot or inside a set | The hotel in Udaan City. |
 | M37 | cop | Ramphal | AR-H1 | Ramphal drives, then the barricade: car, 1.5 km, 1.1 min |  |
 | M38 | all | Runway | AR-01, AR-S1 | tug and perimeter road: car, 0.9 km, 0.8 min |  |

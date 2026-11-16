@@ -1,5 +1,7 @@
 # Kalesh map, Stage 3: play
 
+**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** The times below are the design's: measured on the signed sketch, with one-way rules ignored. Every leg, trip and loop is now measured on the final road map with the one-way sense: `roads/FINAL_MAP.md` section 6 and `roads/drive_times.json`. Where the two differ, the final map holds. Changed there by the parked defaults: M43's last leg starts on Bhishma Pitamah Marg (1.93 km), the three Gurugram legs of M12 and M23 are retimed (1.25, 2.48 and 2.67 km), the Khadar tracks block stands one tile east, the Yellow Line stays in its tunnel past Qutub. The maps of this stage draw the final roads, edge, blocks and Metro.
+
 Task P2-185. Final, signed off by the owner on 2026-11-15. Design only. Read Stages 1 and 2 first.
  Maps: `missions_map.png` (the whole map) and `missions_map_centre.png` (the centre). The story and the 67 missions are as signed. This stage places them, times them, and shows what the map gives each life between missions.
 

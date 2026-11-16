@@ -1,5 +1,7 @@
 # Kalesh map, Stage 2: districts and blocks
 
+**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** Block seats changed by the road map: the six Gurugram blocks beside NH-48, Udaan City, the apron, the Dhaula Kuan hero strip, the Khadar tracks one tile east. `block_sheet.json` is the record. The streets of each district are in `roads/districts/<ID>.json` and, as one network, in `roads/final_network.json`.
+
 Task P2-185. Final, signed off by the owner on 2026-11-15. Design only. Read `STAGE1_OVERVIEW.md` first. One map per district is in `districts/`. Every district map carries the one ground model as its ground colour, the rail layer, the Metro, the map edge with its closures, and the names of the gaps round it.
 
 ## How to read a block
@@ -322,11 +324,11 @@ The way out of the city. One interchange, one expressway, two hotel strips and a
 | AR-02 | *Udaan City hotel block* | Walk, 0.06 | hotel towers | Glass hotels on the airport road. The trap of M36. | A hotel porch with a fountain | Dawn: Airport cabs. Day: Quiet. Evening: Check-ins, neon on. Late: Neon, touts, late fares. | Lobby, one room, service stairs (M36). | M36. Fixer smuggling jobs. | 3 |
 | AR-03 | *Mehmaanpur* | Walk, 0.13 | hotel_strip, budget neon | A strip of neon budget hotels and travel agents under the flyover. A dhaba where delivery riders eat. | The wall of neon hotel names | Dawn: Airport cabs. Day: Quiet. Evening: Check-ins, neon on. Late: Neon, touts, late fares. | The dhaba (hub). | M21 start. Fixer place. Chain 6. | 2 |
 | AR-S1 | The apron and the perimeter road | Set, 0.38 | airport airside | The runway chase of M38. Flat, fenced, lit. | A parked wide-body under floodlights | Closed until its mission | Aircraft stairs. A baggage tug. | M38. | 3 |
-| AR-H1 | Dhaula Kuan cloverleaf | Strip, 0.13 | interchange | Loops over loops with the Metro on top. The barricade of M37. | The Metro viaduct crossing the loops | Dawn: Trucks leaving. Day: Steady fast traffic. Evening: Jam at the border. Late: Empty: racing hour. | None. | M20, M35, M37. Cloverleaf time trial. | 2 |
+| AR-H1 | Dhaula Kuan cloverleaf | Strip, 0.25 | interchange | Loops over loops with the Metro on top. The barricade of M37. | The Metro viaduct crossing the loops | Dawn: Trucks leaving. Day: Steady fast traffic. Evening: Jam at the border. Late: Empty: racing hour. | None. | M20, M35, M37. Cloverleaf time trial. | 2 |
 
 - **Drive-through.** NH-48. The airport road. The Dhaula Kuan loops.
 - **Backdrop.** The cantonment behind its wall, the runway and hangars behind the fence, cargo sheds.
-- **Ground.** 219 to 254 m, middle 230 m. NH-48 climbs onto rock at Mehmaanpur and the airport lies on the plain below it.
+- **Ground.** 219 to 254 m, middle 229 m. NH-48 climbs onto rock at Mehmaanpur and the airport lies on the plain below it.
 - **Height.** Dhaula Kuan on three levels. The Mehmaanpur flyover. The T3 departures ramp at +9 m with arrivals below.
 - **Underground.** The Airport Express from the hotels to T3.
 - **Name.** The airport's real name carries a politician's name, so in the game it is "Dilli International, Terminal 3".
@@ -348,7 +350,7 @@ Glass, new money and the heist.
 
 - **Drive-through.** NH-48 through the block. MG Road. The Cyber City ring road under the Rapid Metro loop.
 - **Backdrop.** More towers south and west, drawn as skyline. The golf course greens.
-- **Ground.** 236 to 269 m, middle 241 m.
+- **Ground.** 236 to 269 m, middle 242 m.
 - **Height.** Towers of 20 to 30 floors with one rooftop bar. Three underpasses in a row at -6 m. The Rapid Metro at +10 m.
 - **Water.** The underpasses flood: the Gurugram jam, as a monsoon event.
 

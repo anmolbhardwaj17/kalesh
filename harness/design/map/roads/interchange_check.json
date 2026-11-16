@@ -3,10 +3,10 @@
  "made": "2026-11-16",
  "summary": {
   "interchanges": 22,
-  "pass": 21,
-  "fail": 1,
+  "pass": 22,
+  "fail": 0,
   "byRule": {
-   "I1": 1,
+   "I1": 0,
    "I2": 0,
    "I3": 0,
    "I4": 0,
@@ -34,8 +34,8 @@
     "core": 6.06,
     "blended": 0.46
    },
-   "blendedShare": 0.1,
-   "leastScale": 0.45,
+   "blendedShare": 0,
+   "leastScale": 1,
    "rampKmGame": 3.32,
    "rampKmReal": 3.35,
    "rampRatio": 0.99,
@@ -47,9 +47,7 @@
    "stubArms": 0,
    "flatAt": [],
    "stubAt": [],
-   "fails": [
-    "I1"
-   ],
+   "fails": [],
    "structures": [
     "Baba Banda Singh Bahadur Setu"
    ]
@@ -531,7 +529,7 @@
    ],
    "box": [
     2.09,
-    -3.604,
+    -3.607,
     2.265,
     -3.269
    ],

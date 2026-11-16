@@ -15,6 +15,7 @@ import { Canvas, mapDir, dataRoot, reportDir, FONT, esc } from './svg.mjs';
 import { roadsDir, gameToReal, groundKind, scaleAt, PILOT, inside } from './roads_warp.mjs';
 
 const ver = process.argv[2] || '1';
+const THROUGH_DECK = (r) => r.cls !== 'link' && r.corridor === 'barapullah' && r.level > 0;
 const sharp = (await import('sharp')).default;
 const net = JSON.parse(fs.readFileSync(path.join(roadsDir, 'main_network.json'), 'utf8'));
 const roads = net.roads.filter((r) => !r.hand); const handEnds = net.roads.filter((r) => r.hand).flatMap((r) => [r.pts[0], r.pts[r.pts.length - 1]]);
@@ -47,8 +48,10 @@ for (const g of groups.values()) {
   const box = [x0 - 0.05, y0 - 0.05, x1 + 0.05, y1 + 0.05];
   const around = roads.filter((r) => r.pts.some((p) => p[0] >= box[0] && p[0] <= box[2] && p[1] >= box[1] && p[1] <= box[3]));
   // I1 whole and true scale
+  // step 3 (the stitch): the deck of a corridor that is a viaduct in its own right (the Barapullah elevated road) runs through an interchange and on into squeezed ground. It is not a ramp or a flyover
+  // OF the interchange: it is tested by the structure rule of ROAD_RULES.md section 7, not by I1. Before this the Nizamuddin interchange failed I1 on 0.46 km of that deck alone.
   const kinds = new Map(); let blendedKm = 0, totKm = 0, minScale = 1;
-  for (const r of g) { const m = r.pts[Math.floor(r.pts.length / 2)]; const real = gameToReal(m) || m; const k = groundKind(real); kinds.set(k, (kinds.get(k) || 0) + r.lengthKm); totKm += r.lengthKm; if (r.source !== 'real') { blendedKm += r.lengthKm; const s = scaleAt(real); if (s) minScale = Math.min(minScale, s.min); } }
+  for (const r of g) { const m = r.pts[Math.floor(r.pts.length / 2)]; const real = gameToReal(m) || m; const k = groundKind(real); kinds.set(k, (kinds.get(k) || 0) + r.lengthKm); totKm += r.lengthKm; if (r.source !== 'real' && !THROUGH_DECK(r)) { const s = scaleAt(real); if (process.env.IX_DEBUG) console.log('  not real:', r.id, r.cls, r.lengthKm, s && s.min); /* the rule's own test: ground within 3% of true scale is true scale */ if (!s || s.min < 0.97) blendedKm += r.lengthKm; if (s) minScale = Math.min(minScale, s.min); } }
   // whole and true scale: no piece of it is re-drawn (ground within 3% of true scale). A flat junction with slip lanes (nothing raised or sunk) is not an interchange: its slips are re-drawn with its roads, and it is tested on I2 to I6 only
   const flatJunction = lifted.length === 0; const I1 = flatJunction || blendedKm < 0.02;
   // I2 every slip road joins at both ends

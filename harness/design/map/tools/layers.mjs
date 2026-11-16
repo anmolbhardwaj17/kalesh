@@ -130,8 +130,17 @@ export function drawPilotRoads(c, o = {}) {
     else c.line(r.p, { stroke: r.x ? '#c7a56a' : st.c, strokeWidth: st.w * k * (kind === 'fast' ? 1 : 0.8), strokeLinecap: 'round', opacity: kind === 'street' ? 0.8 : 1 });
   }
 }
+// step 3 (the stitch): once the final road map exists, the stage sheets draw its roads outside the pilot, not the sketch lines, so every sheet agrees with the final map.
+// o.sketch forces the old sketch lines (the before and after sheet of the layout needs them).
+const FINALNET = fs.existsSync(path.join(mapDir, 'roads/final_network.json')) ? JSON.parse(fs.readFileSync(path.join(mapDir, 'roads/final_network.json'), 'utf8')) : null;
+const FINALMETRO = fs.existsSync(path.join(mapDir, 'roads/metro.json')) ? JSON.parse(fs.readFileSync(path.join(mapDir, 'roads/metro.json'), 'utf8')) : null;
+const FKIND = { express: 'express', fast: 'ring', avenue: 'avenue', city: 'city', street: 'city', lane: 'city' };
 export function drawOutRoads(c, o = {}) {
   const k = o.scale || 1;
+  if (FINALNET && !o.sketch) { const out = FINALNET.pieces.filter((e) => e.src !== 'baked pilot' && (e.status === 'open' || e.status === 'drive' || e.status === 'closed') && (e.kind !== 'lane' || e.nameKind === 'invented') && c.anyIn(e.pts, 0.3));
+    for (const pass of ['street', 'city', 'avenue', 'fast', 'express']) for (const e of out) { if ((e.kind === 'lane' ? 'street' : e.kind) !== pass) continue; const st = ROAD[e.status === 'closed' ? 'closed' : FKIND[e.kind]] || ROAD.city; const w = st.w * k * (e.kind === 'street' || e.kind === 'lane' ? 0.55 : e.oneway ? 0.7 : 1);
+      if (e.level > 0 && o.structures) c.line(e.pts, { stroke: '#222', strokeWidth: w + 2.2 }); c.line(e.pts, { stroke: st.c, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round', strokeDasharray: e.status === 'closed' ? '6 4' : 'none' }); }
+    return; }
   for (const r of ROADS) {
     if (!c.anyIn(r.p, 0.5)) continue;
     const st = ROAD[r.k];
@@ -162,6 +171,11 @@ function railMarks(c, o) {
     if (o.exits) { const t = o.notes ? `${name}: ${how}` : name; if (o.auto) c.label([x, y], t, { size: o.size || 10, fill: '#333', weight: 600, must: true }); else c.text([x, y], t, { size: o.size || 10, dx: 9, dy: -7, fill: '#333', weight: 600 }); } }
 }
 export function drawMetro(c, o = {}) {
+  if (FINALMETRO && !o.sketch) { // the Metro layer of the final map: real colours and levels, the Yellow Line in its tunnel past Qutub, the Rapid Metro loop as one chain
+    if (!o.stationsOnly) for (const l of FINALMETRO.lines) { if (l.gatesOnly) continue; for (const s of l.stretches) { if (!c.anyIn(s.pts, 0.5)) continue; if (s.level === 'elevated') { c.line(s.pts, { stroke: '#fff', strokeWidth: (o.w || 3) + 2.4, strokeLinejoin: 'round' }); c.line(s.pts, { stroke: l.color, strokeWidth: o.w || 3, strokeLinejoin: 'round', opacity: l.skyline ? 0.55 : 1 }); } else c.line(s.pts, { stroke: l.color, strokeWidth: (o.w || 3) * 0.85, strokeDasharray: s.level === 'underground' ? '7 4' : 'none', strokeLinejoin: 'round', opacity: 0.95 }); } }
+    if (o.stations !== false) for (const l of FINALMETRO.lines) for (const s of l.stations || []) { const [x, y] = s.at; if (!c.inView([x, y])) continue; const node = s.built || s.gate; c.circle([x, y], node ? (o.r || 4.2) : 2.6, { fill: s.built ? '#fff' : '#eee', stroke: l.color, strokeWidth: node ? 2.2 : 1.2 }); c.reserve(c.X(x) - 6, c.Y(y) - 6, 12, 12);
+      if (o.names && (node || o.all)) { const st = { size: o.size || 10.5, fill: s.invented ? INSP : REAL, italic: !!s.invented, weight: 600 }; if (o.auto) c.label([x, y], s.name, { ...st, must: !!s.built }); else c.text([x, y], s.name, { ...st, dx: 7, dy: 3.5 }); } }
+    return; }
   if (!o.stationsOnly) for (const l of METRO) {
     for (const s of l.segs) {
       if (!c.anyIn(s.p, 0.5)) continue;

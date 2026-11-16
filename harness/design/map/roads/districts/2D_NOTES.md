@@ -5,6 +5,8 @@ Rules: `../ROAD_RULES.md` (section 20, points 29 to 36 are new; sections 0 and 7
 
 This is the last district batch. All twelve districts have their streets now.
 
+**2026-11-16, later: step 3, the stitch, is done (`../FINAL_MAP.md`).** The parked defaults of section 8 B are applied (one of them in part), the items of section 8 C are done or recorded, and every leg is measured on one network with the one-way sense. The stitch found defects these checks could not see: read `../FINAL_MAP.md` sections 2 and 8 before building from any district file.
+
 This run did five things, in this order:
 
 1. **The six Gurugram blocks were re-seated beside NH-48** (decision 2 of step 1).

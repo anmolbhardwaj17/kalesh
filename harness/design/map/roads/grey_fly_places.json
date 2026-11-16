@@ -1,0 +1,1485 @@
+{
+ "_doc": "Places for fly mode in the grey drivable test (P2-186 step 3), in the style of game/data/fly_places.json for a world with no geo frame: x, z in game metres (x east, z = minus north, origin India Gate), headingDeg (0 north), heightM above the ground. Made by tools/roads_final_doc.mjs from the landmarks, the exits, the closed arms, the interchanges, the open items of roads/FINAL_MAP.md section 8, the edge stretches that moved, the drive anchors and every block of block_sheet.json.",
+ "places": [
+  {
+   "id": "lm_india_gate",
+   "name": "India Gate (hero landmark)",
+   "x": 0,
+   "z": 0,
+   "headingDeg": 0,
+   "heightM": 180
+  },
+  {
+   "id": "lm_rashtrapati_bhavan",
+   "name": "Rashtrapati Bhavan (hero landmark)",
+   "x": -2920,
+   "z": -160,
+   "headingDeg": 0,
+   "heightM": 180
+  },
+  {
+   "id": "lm_red_fort",
+   "name": "Red Fort (hero landmark)",
+   "x": 1050,
+   "z": -4800,
+   "headingDeg": 0,
+   "heightM": 180
+  },
+  {
+   "id": "lm_jama_masjid",
+   "name": "Jama Masjid (hero landmark)",
+   "x": 390,
+   "z": -4190,
+   "headingDeg": 0,
+   "heightM": 180
+  },
+  {
+   "id": "lm_cp_central_park_flag",
+   "name": "CP Central Park flag (hero landmark)",
+   "x": -950,
+   "z": -2210,
+   "headingDeg": 0,
+   "heightM": 180
+  },
+  {
+   "id": "lm_jantar_mantar",
+   "name": "Jantar Mantar",
+   "x": -1320,
+   "z": -1500,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_agrasen_ki_baoli",
+   "name": "Agrasen ki Baoli",
+   "x": -430,
+   "z": -1460,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_vikas_minar",
+   "name": "Vikas Minar",
+   "x": 1470,
+   "z": -1970,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_khooni_darwaza",
+   "name": "Khooni Darwaza",
+   "x": 1150,
+   "z": -2550,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_feroz_shah_kotla_ruins",
+   "name": "Feroz Shah Kotla ruins",
+   "x": 1520,
+   "z": -2480,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_raj_ghat",
+   "name": "Raj Ghat",
+   "x": 1900,
+   "z": -3100,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_purana_qila",
+   "name": "Purana Qila",
+   "x": 1390,
+   "z": 370,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_fatehpuri_masjid",
+   "name": "Fatehpuri Masjid",
+   "x": -620,
+   "z": -4860,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_kashmere_gate",
+   "name": "Kashmere Gate",
+   "x": -50,
+   "z": -5930,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_old_delhi_station",
+   "name": "Old Delhi station",
+   "x": -180,
+   "z": -5320,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_new_delhi_station",
+   "name": "New Delhi station",
+   "x": -750,
+   "z": -3220,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_civic_centre_tower",
+   "name": "Civic Centre tower",
+   "x": -280,
+   "z": -3020,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_barakhamba_towers",
+   "name": "Barakhamba towers",
+   "x": -300,
+   "z": -1780,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_safdarjung_s_tomb",
+   "name": "Safdarjung's Tomb",
+   "x": -1840,
+   "z": 2620,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_lodhi_tombs",
+   "name": "Lodhi tombs",
+   "x": -970,
+   "z": 2150,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_humayun_s_tomb",
+   "name": "Humayun's Tomb (hero landmark)",
+   "x": 2070,
+   "z": 2170,
+   "headingDeg": 0,
+   "heightM": 180
+  },
+  {
+   "id": "lm_nizamuddin_dargah",
+   "name": "Nizamuddin Dargah",
+   "x": 1220,
+   "z": 2380,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_aiims",
+   "name": "AIIMS",
+   "x": -1480,
+   "z": 3940,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_hauz_khas_madrasa_and_lake",
+   "name": "Hauz Khas madrasa and lake",
+   "x": -2670,
+   "z": 4530,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_qutub_minar",
+   "name": "Qutub Minar (hero landmark)",
+   "x": -2590,
+   "z": 5910,
+   "headingDeg": 0,
+   "heightM": 180
+  },
+  {
+   "id": "lm_lal_kot_walls",
+   "name": "Lal Kot walls",
+   "x": -3750,
+   "z": 5300,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_malcha_mahal",
+   "name": "Malcha Mahal",
+   "x": -3590,
+   "z": 320,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_hanuman_statue",
+   "name": "Hanuman statue",
+   "x": -2400,
+   "z": -3350,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_dhaula_kuan",
+   "name": "Dhaula Kuan",
+   "x": -4720,
+   "z": 1670,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_shiv_murti",
+   "name": "Shiv Murti",
+   "x": -5620,
+   "z": 4290,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_terminal_3_and_the_control_tower",
+   "name": "Terminal 3 and the control tower",
+   "x": -7430,
+   "z": 3360,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_cyber_city_towers",
+   "name": "Cyber City towers (hero landmark)",
+   "x": -6720,
+   "z": 6140,
+   "headingDeg": 0,
+   "heightM": 180
+  },
+  {
+   "id": "lm_loha_pul",
+   "name": "Loha Pul",
+   "x": 1900,
+   "z": -5560,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_akshardham",
+   "name": "Akshardham",
+   "x": 4170,
+   "z": 90,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_lotus_temple_skyline",
+   "name": "Lotus Temple (skyline)",
+   "x": 2200,
+   "z": 3950,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_chhatarpur_temple_spires_skyline",
+   "name": "Chhatarpur temple spires (skyline)",
+   "x": -3900,
+   "z": 7250,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_vasant_kunj_mall_lights_skyline",
+   "name": "Vasant Kunj mall lights (skyline)",
+   "x": -4350,
+   "z": 4550,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_purani_rangshala",
+   "name": "Purani Rangshala",
+   "x": -3620,
+   "z": -1380,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_bhuli_bhatiyari_ka_mahal",
+   "name": "Bhuli Bhatiyari ka Mahal",
+   "x": -2680,
+   "z": -3080,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_signature_bridge_skyline",
+   "name": "Signature Bridge (skyline)",
+   "x": 1750,
+   "z": -7000,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "lm_ghazipur_landfill_skyline",
+   "name": "Ghazipur landfill (skyline)",
+   "x": 4600,
+   "z": -600,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "exit_x1",
+   "name": "Exit X1: Gurugram toll plaza",
+   "x": -7820,
+   "z": 7320,
+   "headingDeg": 0,
+   "heightM": 160
+  },
+  {
+   "id": "exit_x2",
+   "name": "Exit X2: Badarpur border post",
+   "x": 2411,
+   "z": 3313,
+   "headingDeg": 0,
+   "heightM": 160
+  },
+  {
+   "id": "exit_x3",
+   "name": "Exit X3: Ghazipur border naka",
+   "x": 5084,
+   "z": -412,
+   "headingDeg": 0,
+   "heightM": 160
+  },
+  {
+   "id": "exit_x4",
+   "name": "Exit X4: GT Road naka",
+   "x": 118,
+   "z": -6697,
+   "headingDeg": 0,
+   "heightM": 160
+  },
+  {
+   "id": "arm_pusa_road_at_the_statue",
+   "name": "Closed arm: Pusa Road at the statue",
+   "x": -2604,
+   "z": -3482,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_rani_jhansi_flyover_ramp",
+   "name": "Closed arm: Rani Jhansi flyover ramp",
+   "x": -1358,
+   "z": -5494,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_isbt_bridge_to_shastri_park",
+   "name": "Closed arm: ISBT bridge to Shastri Park",
+   "x": 410,
+   "z": -6390,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_geeta_colony_bridge",
+   "name": "Closed arm: Geeta Colony bridge",
+   "x": 1938,
+   "z": -4374,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_vikas_marg_at_the_east_end_of_laxmi_naga",
+   "name": "Closed arm: Vikas Marg at the east end of Laxmi Nagar",
+   "x": 4331,
+   "z": -2286,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_ring_road_south_of_the_bus_terminal",
+   "name": "Closed arm: Ring Road south of the bus terminal",
+   "x": 2980,
+   "z": 2992,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_ring_road_east_of_the_south_extension_ju",
+   "name": "Closed arm: Ring Road east of the South Extension junction",
+   "x": -55,
+   "z": 4173,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_august_kranti_marg",
+   "name": "Closed arm: August Kranti Marg",
+   "x": -55,
+   "z": 4173,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_mehrauli_badarpur_road_at_lado_sarai",
+   "name": "Closed arm: Mehrauli Badarpur Road at Lado Sarai",
+   "x": -2068,
+   "z": 5569,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_chhatarpur_road_south_of_mehrauli",
+   "name": "Closed arm: Chhatarpur road south of Mehrauli",
+   "x": -2181,
+   "z": 6274,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_gurugram_sector_road",
+   "name": "Closed arm: Gurugram sector road",
+   "x": -6582,
+   "z": 6776,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "ix_aiims",
+   "name": "AIIMS loops",
+   "x": -1600,
+   "z": 3600,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_dhaula_kuan",
+   "name": "Dhaula Kuan cloverleaf",
+   "x": -4240,
+   "z": 1340,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_mehmaanpur",
+   "name": "Mehmaanpur flyover and the Airport road junction",
+   "x": -5430,
+   "z": 3620,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_cyber_city",
+   "name": "Cyber City junction and underpass",
+   "x": -6740,
+   "z": 6050,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_iffco",
+   "name": "IFFCO Chowk",
+   "x": -7520,
+   "z": 6970,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_nizamuddin",
+   "name": "Nizamuddin: Mathura Road and the Lodhi Road flyover",
+   "x": 1070,
+   "z": 2510,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_niz_bridge_w",
+   "name": "Nizamuddin bridge, west end",
+   "x": 2600,
+   "z": 1550,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_sarai_kale_khan",
+   "name": "Sarai Kale Khan",
+   "x": 2850,
+   "z": 2540,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_south_ext",
+   "name": "South Extension junction (turn-back L7)",
+   "x": -100,
+   "z": 4120,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_statue",
+   "name": "The statue junction: Panchkuian Road meets the Upper Ridge Road",
+   "x": -2600,
+   "z": -3480,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_ridge_cross",
+   "name": "Upper Ridge Road at the cross link",
+   "x": -3070,
+   "z": -2410,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_ridge_south",
+   "name": "Upper Ridge Road: the fork before Sardar Patel Marg",
+   "x": -4230,
+   "z": 950,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "join_vikas_marg",
+   "name": "Vikas Marg: the 197 m join east of the bridge",
+   "x": 2670,
+   "z": -1680,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "open_ring_road",
+   "name": "OPEN: the Ring Road at the south-east pilot outline",
+   "x": 2060,
+   "z": -190,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "open_barrage",
+   "name": "OPEN: the barrage road ends in mid-river",
+   "x": 2560,
+   "z": -2420,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "open_niz_bridge",
+   "name": "OPEN: the Nizamuddin bridge head",
+   "x": 2620,
+   "z": 1860,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "open_dbg_road",
+   "name": "OPEN: DBG Road ends at the Station line",
+   "x": -2080,
+   "z": -3670,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "edge_civil_lines",
+   "name": "Edge: the Subzi Mandi rail cutting and the Rani Jhansi Road bridge",
+   "x": -1900,
+   "z": -5870,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "edge_ring_rail",
+   "name": "Edge: the ring railway embankment",
+   "x": 1000,
+   "z": 3580,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "edge_east_bund",
+   "name": "Edge: the east bund corner",
+   "x": 3420,
+   "z": -5050,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "edge_hauz_khas",
+   "name": "Edge: south of Hauz Khas",
+   "x": -1350,
+   "z": 5900,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "metro_qutub_portal",
+   "name": "Yellow Line portal west of Qutub",
+   "x": -2935,
+   "z": 5953,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "naka",
+   "name": "Border Naka and its two slips",
+   "x": -6170,
+   "z": 5200,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "t3_fork",
+   "name": "Terminal 3: the fork of the forecourt",
+   "x": -6780,
+   "z": 3540,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "khadar",
+   "name": "Khadar tracks (one tile east)",
+   "x": 3120,
+   "z": -3000,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "pushta_bund",
+   "name": "Pushta Road on the bund at Laxmi Nagar",
+   "x": 3250,
+   "z": -1950,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "anchor_isbt",
+   "name": "Drive anchor: isbt",
+   "x": 0,
+   "z": -6100,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_hub",
+   "name": "Drive anchor: hub",
+   "x": -6716,
+   "z": 6312,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_home",
+   "name": "Drive anchor: home",
+   "x": 3430,
+   "z": -1470,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_ito",
+   "name": "Drive anchor: ito",
+   "x": 1140,
+   "z": -1700,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_cp_stand",
+   "name": "Drive anchor: cp_stand",
+   "x": -980,
+   "z": -1770,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_ndls",
+   "name": "Drive anchor: ndls",
+   "x": -580,
+   "z": -3300,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_dk",
+   "name": "Drive anchor: dk",
+   "x": -4724,
+   "z": 1670,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_t3",
+   "name": "Drive anchor: t3",
+   "x": -7262,
+   "z": 3300,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_qutub",
+   "name": "Drive anchor: qutub",
+   "x": -2589,
+   "z": 5906,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_hkv",
+   "name": "Drive anchor: hkv",
+   "x": -2300,
+   "z": 4490,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_aiims",
+   "name": "Drive anchor: aiims",
+   "x": -1476,
+   "z": 3940,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_skk",
+   "name": "Drive anchor: skk",
+   "x": 2690,
+   "z": 2650,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_bela",
+   "name": "Drive anchor: bela",
+   "x": 3440,
+   "z": -2560,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_border",
+   "name": "Drive anchor: border",
+   "x": -6168,
+   "z": 5140,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_tower9",
+   "name": "Drive anchor: tower9",
+   "x": -6578,
+   "z": 6190,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_sector99",
+   "name": "Drive anchor: sector99",
+   "x": -7190,
+   "z": 6990,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_mallmile",
+   "name": "Drive anchor: mallmile",
+   "x": -6240,
+   "z": 6672,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_mah",
+   "name": "Drive anchor: MAH",
+   "x": -5300,
+   "z": 3765,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_wed",
+   "name": "Drive anchor: WED",
+   "x": -4220,
+   "z": 6268,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_statue",
+   "name": "Drive anchor: statue",
+   "x": -2400,
+   "z": -3350,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "anchor_ridge_s",
+   "name": "Drive anchor: ridge_s",
+   "x": -4250,
+   "z": 1100,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "block_pd_01",
+   "name": "PD-01 Red Fort crossing, Netaji Subhash Marg",
+   "x": 750,
+   "z": -4750,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_02",
+   "name": "PD-02 Chandni Chowk, east half",
+   "x": 250,
+   "z": -4875,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_03",
+   "name": "PD-03 Chandni Chowk, west half",
+   "x": -250,
+   "z": -4875,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_04",
+   "name": "PD-04 Meethi Baoli",
+   "x": -750,
+   "z": -4875,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_05",
+   "name": "PD-05 Jhalar Bazaar and Kucha Zargaran",
+   "x": 250,
+   "z": -4625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_06",
+   "name": "PD-06 Kucha Gulab Rai and Kucha Shayar",
+   "x": -250,
+   "z": -4625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_07",
+   "name": "PD-07 Kagazi Bazaar and Kitab Sadak",
+   "x": -125,
+   "z": -4125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_08",
+   "name": "PD-08 Jama Masjid, steps and gates",
+   "x": 500,
+   "z": -4250,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_09",
+   "name": "PD-09 Bazaar Dastarkhwan",
+   "x": 500,
+   "z": -3875,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_10",
+   "name": "PD-10 Sitara Bazaar and the Itwar Bazaar ground",
+   "x": 875,
+   "z": -4250,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_11",
+   "name": "PD-11 Daryaganj: Itwari Kitab Bazaar and Dilruba Talkies",
+   "x": 1000,
+   "z": -3125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_pd_s1",
+   "name": "PD-S1 Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+   "x": 1125,
+   "z": -4750,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_st_01",
+   "name": "ST-01 Ajmeri Gate forecourt",
+   "x": -500,
+   "z": -3500,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_st_02",
+   "name": "ST-02 GB Road",
+   "x": -625,
+   "z": -3875,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_st_03",
+   "name": "ST-03 Musafir Bazaar",
+   "x": -1375,
+   "z": -3125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_st_04",
+   "name": "ST-04 Sarai Road hotels",
+   "x": -1250,
+   "z": -3625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_st_05",
+   "name": "ST-05 Gali Imli Wali",
+   "x": -1250,
+   "z": -3375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_st_06",
+   "name": "ST-06 Patri Wali Basti",
+   "x": -1375,
+   "z": -4125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_cp_01",
+   "name": "CP-01 Inner Circle and Central Park",
+   "x": -1000,
+   "z": -2250,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_cp_02",
+   "name": "CP-02 Outer Circle west: the cinema corner",
+   "x": -1375,
+   "z": -2250,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_cp_03",
+   "name": "CP-03 Outer Circle east: the Barakhamba mouth and Shanti Market",
+   "x": -625,
+   "z": -2250,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_cp_04",
+   "name": "CP-04 Patal Bazaar and the Janpath mouth",
+   "x": -1000,
+   "z": -1875,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_cp_05",
+   "name": "CP-05 Pahadi Market, Janpath",
+   "x": -1000,
+   "z": -1625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_cp_06",
+   "name": "CP-06 Jantar Mantar and the protest road",
+   "x": -1375,
+   "z": -1500,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_cp_07",
+   "name": "CP-07 Agrasen ki Baoli and the Hailey lanes",
+   "x": -375,
+   "z": -1375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_it_01",
+   "name": "IT-01 ITO crossing",
+   "x": 1250,
+   "z": -1750,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_it_02",
+   "name": "IT-02 Press row, Bahadur Shah Zafar Marg",
+   "x": 1125,
+   "z": -2375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_it_03",
+   "name": "IT-03 Feroz Shah Kotla ruins",
+   "x": 1500,
+   "z": -2375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_it_04",
+   "name": "IT-04 Purana Qila lake and the zoo gate",
+   "x": 1125,
+   "z": 500,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_it_05",
+   "name": "IT-05 Raj Ghat",
+   "x": 1875,
+   "z": -3125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_it_s1",
+   "name": "IT-S1 The High Court on Sher Shah Road",
+   "x": 625,
+   "z": 375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rl_01",
+   "name": "RL-01 India Gate and the hexagon",
+   "x": 0,
+   "z": 0,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rl_02",
+   "name": "RL-02 Vijay Chowk and the Raisina slope",
+   "x": -2000,
+   "z": -125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rl_03",
+   "name": "RL-03 Nawab Market",
+   "x": -250,
+   "z": 1375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rl_04",
+   "name": "RL-04 Lodhi Garden corner",
+   "x": -1000,
+   "z": 2125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rl_s1",
+   "name": "RL-S1 Rajdhani Gymkhana",
+   "x": -2375,
+   "z": 1625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rl_s2",
+   "name": "RL-S2 Rajdhani Golf Club",
+   "x": 750,
+   "z": 1875,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rl_s3",
+   "name": "RL-S3 The bungalow on Amaltas Lane",
+   "x": -1125,
+   "z": 875,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rl_h1",
+   "name": "RL-H1 Kartavya Path lawns",
+   "x": -1125,
+   "z": 0,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_kg_01",
+   "name": "KG-01 ISBT",
+   "x": 0,
+   "z": -6125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_kg_02",
+   "name": "KG-02 Kashmere Gate and Purza Bazaar",
+   "x": 0,
+   "z": -5875,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_kg_03",
+   "name": "KG-03 Kashti Ghat",
+   "x": 1000,
+   "z": -5625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_kg_04",
+   "name": "KG-04 Old Delhi station",
+   "x": -125,
+   "z": -5375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_kg_s1",
+   "name": "KG-S1 Purana Yard",
+   "x": 1000,
+   "z": -5375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_jp_01",
+   "name": "JP-01 Laxmi Nagar market on Vikas Marg",
+   "x": 3625,
+   "z": -1875,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_jp_02",
+   "name": "JP-02 Kiran Mohalla",
+   "x": 3500,
+   "z": -1500,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_jp_03",
+   "name": "JP-03 Topper Gali",
+   "x": 3875,
+   "z": -1625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_jp_04",
+   "name": "JP-04 Gali Kabadi Wali",
+   "x": 4000,
+   "z": -2125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_jp_05",
+   "name": "JP-05 Bela basti",
+   "x": 3250,
+   "z": -2500,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_jp_h1",
+   "name": "JP-H1 Loha Pul",
+   "x": 2000,
+   "z": -5625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_jp_h2",
+   "name": "JP-H2 Khadar tracks",
+   "x": 3125,
+   "z": -3125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ss_01",
+   "name": "SS-01 AIIMS gates and the Seva hospital",
+   "x": -1500,
+   "z": 4000,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ss_02",
+   "name": "SS-02 Fauji Market and Rajdhani Haat",
+   "x": -1500,
+   "z": 3375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ss_03",
+   "name": "SS-03 Nalini Nagar Market",
+   "x": -2500,
+   "z": 3125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ss_04",
+   "name": "SS-04 Gali Qawwal, Nizamuddin",
+   "x": 1250,
+   "z": 2375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ss_05",
+   "name": "SS-05 Humayun's Tomb forecourt",
+   "x": 2000,
+   "z": 2125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ss_06",
+   "name": "SS-06 Nizamuddin station",
+   "x": 2375,
+   "z": 2500,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ss_07",
+   "name": "SS-07 Rangrez Gali",
+   "x": -375,
+   "z": 3125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_hm_01",
+   "name": "HM-01 Talaab Wali Gali",
+   "x": -2375,
+   "z": 4500,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_hm_02",
+   "name": "HM-02 Hauz Khas tank and madrasa ruins",
+   "x": -2625,
+   "z": 4375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_hm_03",
+   "name": "HM-03 Qutub complex",
+   "x": -2500,
+   "z": 6000,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_hm_04",
+   "name": "HM-04 Phoolwalon ki Gali",
+   "x": -3000,
+   "z": 6125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_hm_05",
+   "name": "HM-05 Archaeological Park: the stepwell and the twin tomb",
+   "x": -2500,
+   "z": 6375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_hm_06",
+   "name": "HM-06 Sanjay Van edge and the Lal Kot walls",
+   "x": -3750,
+   "z": 5375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_hm_07",
+   "name": "HM-07 Shehnai Farms",
+   "x": -4125,
+   "z": 6125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_hm_s1",
+   "name": "HM-S1 Khanna's farmhouse, Amrai Lane",
+   "x": -3375,
+   "z": 5625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ar_01",
+   "name": "AR-01 Terminal 3 forecourt",
+   "x": -7250,
+   "z": 3375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ar_02",
+   "name": "AR-02 Udaan City hotel block",
+   "x": -5625,
+   "z": 3125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ar_03",
+   "name": "AR-03 Mehmaanpur",
+   "x": -5375,
+   "z": 3750,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ar_s1",
+   "name": "AR-S1 The apron and the perimeter road",
+   "x": -7625,
+   "z": 3000,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_ar_h1",
+   "name": "AR-H1 Dhaula Kuan cloverleaf",
+   "x": -4250,
+   "z": 1250,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_gg_01",
+   "name": "GG-01 Cyber Adda",
+   "x": -6750,
+   "z": 6375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_gg_02",
+   "name": "GG-02 Cyber City towers and Tower 9",
+   "x": -6500,
+   "z": 6125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_gg_03",
+   "name": "GG-03 Jhatpat Gali",
+   "x": -6125,
+   "z": 6125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_gg_04",
+   "name": "GG-04 Mall Mile",
+   "x": -6250,
+   "z": 6625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_gg_h1",
+   "name": "GG-H1 Sector 99A",
+   "x": -7000,
+   "z": 7000,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_gg_h2",
+   "name": "GG-H2 Border Naka",
+   "x": -6125,
+   "z": 5125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rg_01",
+   "name": "RG-01 Malcha Mahal",
+   "x": -3625,
+   "z": 375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rg_03",
+   "name": "RG-03 Purani Rangshala",
+   "x": -3625,
+   "z": -1375,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rg_04",
+   "name": "RG-04 Bhuli Bhatiyari ka Mahal",
+   "x": -2625,
+   "z": -3125,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rg_h1",
+   "name": "RG-H1 Upper Ridge Road: the crest lookout",
+   "x": -3875,
+   "z": -625,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "block_rg_02",
+   "name": "RG-02 The Hanuman statue block",
+   "x": -2375,
+   "z": -3375,
+   "headingDeg": 0,
+   "heightM": 220
+  }
+ ]
+}

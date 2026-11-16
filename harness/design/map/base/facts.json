@@ -577,30 +577,30 @@
    "label": "Dhaula Kuan to T3",
    "old": {
     "auto": {
-     "km": 5.1,
-     "min": 5.1
+     "km": 5.6,
+     "min": 5.6
     },
     "scooter": {
-     "km": 5.1,
-     "min": 3.6
+     "km": 5.6,
+     "min": 4
     },
     "car": {
-     "km": 5.1,
-     "min": 3.1
+     "km": 5.6,
+     "min": 3.4
     }
    },
    "new": {
     "auto": {
-     "km": 4.2,
-     "min": 4.2
+     "km": 4.5,
+     "min": 4.5
     },
     "scooter": {
-     "km": 4.2,
-     "min": 3
+     "km": 4.5,
+     "min": 3.2
     },
     "car": {
-     "km": 4.2,
-     "min": 2.5
+     "km": 4.5,
+     "min": 2.7
     }
    },
    "via": [
@@ -614,30 +614,30 @@
    "label": "T3 to Cyber City",
    "old": {
     "auto": {
-     "km": 7.1,
-     "min": 8.1
+     "km": 6.5,
+     "min": 7.6
     },
     "scooter": {
-     "km": 7.1,
-     "min": 5.7
+     "km": 6.5,
+     "min": 5.3
     },
     "car": {
-     "km": 7.1,
-     "min": 4.6
+     "km": 6.5,
+     "min": 4.3
     }
    },
    "new": {
     "auto": {
-     "km": 6.1,
-     "min": 7.1
+     "km": 5.6,
+     "min": 6.6
     },
     "scooter": {
-     "km": 6.1,
-     "min": 5
+     "km": 5.6,
+     "min": 4.6
     },
     "car": {
-     "km": 6.1,
-     "min": 4
+     "km": 5.6,
+     "min": 3.7
     }
    },
    "via": [
@@ -724,30 +724,30 @@
    "label": "CP to T3",
    "old": {
     "auto": {
-     "km": 13.9,
-     "min": 16.7
+     "km": 14.3,
+     "min": 17.2
     },
     "scooter": {
-     "km": 13.9,
-     "min": 12.3
+     "km": 14.3,
+     "min": 12.6
     },
     "car": {
-     "km": 13.9,
-     "min": 9.7
+     "km": 14.3,
+     "min": 10
     }
    },
    "new": {
     "auto": {
-     "km": 11.6,
-     "min": 13.9
+     "km": 11.9,
+     "min": 14.2
     },
     "scooter": {
-     "km": 11.2,
-     "min": 10.1
+     "km": 11.5,
+     "min": 10.4
     },
     "car": {
-     "km": 11,
-     "min": 7.9
+     "km": 11.3,
+     "min": 8.1
     }
    },
    "via": [
@@ -1558,10 +1558,10 @@
      "b": "tower9",
      "v": "auto",
      "what": "Sonu's 2 am run from the Mehmaanpur dhaba",
-     "km": 3.4,
-     "min": 4.2,
-     "kmOld": 4,
-     "minOld": 4.8
+     "km": 3,
+     "min": 3.8,
+     "kmOld": 3.5,
+     "minOld": 4.3
     }
    ]
   },
@@ -1908,10 +1908,10 @@
      "b": "t3",
      "v": "car",
      "what": "NH-48 with the crew behind (Act 3 journey)",
-     "km": 4.2,
-     "min": 2.5,
-     "kmOld": 5.1,
-     "minOld": 3.1
+     "km": 4.5,
+     "min": 2.7,
+     "kmOld": 5.6,
+     "minOld": 3.4
     }
    ]
   },
@@ -2579,7 +2579,7 @@
  "tiers": {
   "A": 9.625,
   "S": 1,
-  "H": 1.5625
+  "H": 1.6875
  },
  "byDistrict": {
   "PD": {
@@ -2639,7 +2639,7 @@
   "AR": {
    "A": 0.3125,
    "S": 0.375,
-   "H": 0.125,
+   "H": 0.25,
    "blocks": 5
   },
   "GG": {
@@ -2665,14 +2665,14 @@
   "JP": 13.1,
   "SS": 7.7,
   "HM": 6,
-  "AR": 7.9,
-  "GG": 4.6,
+  "AR": 7.7,
+  "GG": 4.8,
   "RG": 7.2
  },
  "roads": {
-  "pilotStreetKmAll": 468.3,
+  "pilotStreetKmAll": 468.9,
   "pilotMainCentrelineKm": 106.6,
-  "outsideKm": 82.7,
+  "outsideKm": 81.8,
   "outside": {
    "Ring Road": 5,
    "Lothian Road": 0.7,
@@ -2700,7 +2700,7 @@
    "Barapullah elevated road": 4.6,
    "Ring Road south arc": 4.2,
    "NH-48": 6.3,
-   "Airport road": 2.3,
+   "Airport road": 1.3,
    "MG Road": 4.4,
    "(link)": 2.6,
    "Vikas Marg": 2,

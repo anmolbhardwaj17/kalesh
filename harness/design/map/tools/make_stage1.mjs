@@ -53,7 +53,7 @@ function tierTotals() {
 
 async function overview() {
   const c = new L.Canvas(VIEW, S, PAD);
-  frame(c, 'Kalesh: the whole map (Stage 1 overview)', 'North up. True scale inside the dashed pilot and within 3 km of India Gate. Farther places sit on their true bearing, pulled closer. Outside the pilot every line is a design sketch.');
+  frame(c, 'Kalesh: the whole map (Stage 1 overview)', 'North up. True scale inside the dashed pilot and within 3 km of India Gate. Farther places sit on their true bearing, pulled closer. Outside the pilot the roads are the final road map (roads/FINAL_MAP.md).');
   c.clipStart('m');
   L.drawGround(c); L.drawWater(c); L.drawDistricts(c, { fill: 0.16 });
   L.drawRail(c, { marks: true }); L.drawPilotRoads(c, { scale: 0.75 }); L.drawOutRoads(c, { scale: 1 });

@@ -1,5 +1,7 @@
 # Kalesh map, Stage 1: the overview
 
+**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** The maps of this stage now draw its roads, its edge (52.5 km round, 108.6 km2, 4 exits and 11 closed arms), its Metro layer and the blocks where the road map seated them. The text below is the signed design; where a number of the road map differs, `roads/FINAL_MAP.md` holds.
+
 Task P2-185. Final, signed off by the owner on 2026-11-15. Design only: nothing here is built. Reading order: this file, then `STAGE2_DISTRICTS.md`, `STAGE3_PLAY.md`, `STAGE4_GREY_TEST.md`. The index, the decisions and the list of deferred work are in `MAP_DESIGN.md`.
 
 Maps for this stage:

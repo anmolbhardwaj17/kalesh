@@ -7,7 +7,7 @@ Design, not build: no game code and no bake were changed by this work.
 ## One page
 
 - **The map.** Real Delhi and NCR, edited the way big city games edit a real city. 12 districts. The built pilot stays as it is. Everything else is pulled closer on its true bearing.
-- **The size.** 9.63 km2 dense and walkable in 67 blocks. 1.00 km2 of mission sets in 8. 1.56 km2 of hero strips in 7. About 190 km of drive-through road. The rest is backdrop. Map box about 13.5 by 14 km. No white space: 23 named gaps and 14 road closures at the edge.
+- **The size.** 9.63 km2 dense and walkable in 67 blocks. 1.00 km2 of mission sets in 8. 1.69 km2 of hero strips in 7. About 190 km of drive-through road. The rest is backdrop. Map box about 13.5 by 14 km. No white space: 23 named gaps and 14 road closures at the edge.
 - **The drive.** End to end by car in 14.6 minutes. No auto mission leg over 4.8 minutes. Bittu's morning stand is 3.9 minutes from his door.
 - **The play.** All 67 missions placed and timed. Three lives with home turf, stands, beats and hideouts. Eleven chase loops. The Metro as fast travel with 27 gates and three built stations. Trains, three stations you can enter and two level crossings. 22 mission sets. About 30 things to do per km2 of walkable city.
 - **In 3D.** One ground model for the whole frame, the same inside and outside the pilot. 35 built structures kept. The river and its floodplain, stepwells and drains, and a monsoon state.
@@ -54,7 +54,7 @@ Decided in the final round, on top of the 16: **one ground model for the whole m
 ## The layout, in short
 
 - **Change from the first signed plan:** everything within 8 km of India Gate was to be true scale. Now only the built pilot and the first 3 km are.
-- **Before and after:** end to end by car 16.5 to 14.6 minutes. Laxmi Nagar to Cyber City 16 to 13.1. CP to the airport 9.7 to 7.9. Bittu's home to ITO by auto 5 to 3.9.
+- **Before and after:** end to end by car 16.5 to 14.6 minutes. Laxmi Nagar to Cyber City 16 to 13.1. CP to the airport 10 to 8.1. Bittu's home to ITO by auto 5 to 3.9.
 - **Cost:** no rework, because nothing outside the pilot was built. Some real distances in the south are shorter. Every bearing and every real street in the pilot stays.
 - **Not done:** compressing the built pilot. The grey test decides whether that question ever comes back.
 

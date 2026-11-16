@@ -25,21 +25,30 @@ export const airportTowers = () => { const f = AIRPORT.fence, out = []; for (let
 export const EDGE = [
   { what: 'river', name: 'The Yamuna, north', p: [[1.55, 6.72], [1.0, 6.78], [0.5, 6.72]] },
   { what: 'works', name: 'ISBT stack and the GT Road naka', p: [[0.5, 6.72], [0.1, 6.7], [-0.35, 6.62]] },
-  { what: 'wall', name: 'Civil Lines walls and the rail cutting', p: [[-0.35, 6.62], [-0.95, 6.45], [-1.45, 6.05], [-1.85, 5.55]] },
-  { what: 'rail', name: 'The rail yards and Idgah hill', p: [[-1.85, 5.55], [-2.2, 5.05], [-2.4, 4.45], [-2.6, 3.95], [-2.95, 3.65]] },
+  // step 3 (the stitch, 2026-11-16), parked default of batch 2b: the two north-west stretches are fitted to real lines. Civil Lines keeps its wall line as far as drive-through streets
+  // run north of the yard (Nityanand Marg, Boulevard Road: rule 17.5), then drops to the cutting of the railway toward Subzi Mandi and follows its north side to the Rani Jhansi Road bridge.
+  // Was: [[-0.35, 6.62], [-0.95, 6.45], [-1.45, 6.05], [-1.85, 5.55]] ('Civil Lines walls and the rail cutting').
+  { what: 'wall', name: 'Civil Lines walls and the Subzi Mandi rail cutting', p: [[-0.35, 6.62], [-0.95, 6.45], [-1.45, 6.05], [-1.62, 5.775], [-1.78, 5.83], [-1.905, 5.87]] },
+  // The west stretch follows the west side of Rani Jhansi Road down to the Idgah Road junction, then Faiz Road below the Idgah hill, then stays 350 m beyond the statue junction (rule 17.5).
+  // Was: [[-1.85, 5.55], [-2.2, 5.05], [-2.4, 4.45], [-2.6, 3.95], [-2.95, 3.65]] ('The rail yards and Idgah hill', what: rail).
+  { what: 'wall', name: 'Rani Jhansi Road and Idgah hill', p: [[-1.905, 5.87], [-1.93, 5.8], [-1.985, 5.56], [-2.14, 5.46], [-2.245, 5.28], [-2.284, 5.13], [-2.22, 4.82], [-2.19, 4.62], [-2.28, 4.41], [-2.39, 4.12], [-2.6, 3.95], [-2.95, 3.65]] },
   { what: 'forest', name: 'The Central Ridge forest', p: [[-2.95, 3.65], [-3.2, 3.25], [-3.5, 2.5], [-3.98, 1.5], [-4.28, 0.6], [-4.75, -0.4], [-5.05, -0.95], [-5.35, -1.4]] },
   { what: 'wall', name: 'Delhi Cantonment walls', p: [[-5.35, -1.4], [-5.5, -2.0], [-5.95, -2.44]] },
   { what: 'fence', name: 'The airport wall', p: AIRPORT.fence.slice(0, 4) },
   { what: 'scrub', name: 'Rangpuri hill and the expressway wall', p: [[-6.45, -4.45], [-6.65, -4.8], [-6.68, -5.2], [-7.1, -5.55], [-7.45, -6.05], [-7.78, -6.6], [-8.0, -6.95], [-8.12, -7.42]] },
   { what: 'toll', name: 'The Gurugram toll plaza', p: [[-8.12, -7.42], [-7.85, -7.62], [-7.5, -7.6]] },
-  { what: 'scrub', name: 'Aravalli scrub and farm walls', p: [[-7.5, -7.6], [-6.5, -7.36], [-5.6, -7.12], [-4.8, -6.92], [-4.0, -6.85], [-3.45, -7.25], [-2.7, -7.25], [-1.9, -7.1], [-1.2, -6.95], [-0.95, -6.4]] },
-  { what: 'wall', name: 'Golf course, Siri forest and colony gates', p: [[-0.95, -6.4], [-0.9, -5.7], [-0.95, -5.0], [-1.0, -4.5], [-1.02, -4.3]] }, // moved out by up to 350 m on 2026-11-16 so the Yellow Line tunnel stays inside the map (owner choice 10)
-  { what: 'wall', name: 'South Extension walls', p: [[-1.02, -4.3], [-0.5, -4.34], [0.05, -4.48], [0.38, -4.3], [0.45, -3.9]] },
-  { what: 'drain', name: 'The Barapullah nallah and the ring railway', p: [[0.45, -3.9], [1.2, -3.62], [2.0, -3.58], [2.62, -3.5], [3.05, -3.22]] },
+  { what: 'scrub', name: 'Aravalli scrub and farm walls', p: [[-7.5, -7.6], [-6.5, -7.36], [-5.6, -7.12], [-4.8, -6.92], [-4.0, -6.85], [-3.45, -7.25], [-2.7, -7.25], [-2.25, -7.0], [-1.9, -6.62]] }, // step 3, parked default of batch 2d: was ..., [-2.7, -7.25], [-1.9, -7.1], [-1.2, -6.95], [-0.95, -6.4]
+  // step 3, parked default of batch 2d (question 2): the south half is pulled in to 350 m from Aurobindo Marg (the green line of the Hauz Khas sheet). Was: [[-0.95, -6.4], [-0.9, -5.7], [-0.95, -5.0], [-1.0, -4.5], [-1.02, -4.3]]
+  { what: 'wall', name: 'Golf course, Siri forest and colony gates', p: [[-1.9, -6.62], [-1.75, -6.3], [-1.35, -5.9], [-1.0, -5.45], [-0.95, -5.0], [-1.0, -4.5], [-1.02, -4.3]] }, // moved out by up to 350 m on 2026-11-16 so the Yellow Line tunnel stays inside the map (owner choice 10)
+  { what: 'wall', name: 'South Extension walls', p: [[-1.02, -4.3], [-0.5, -4.34], [0.05, -4.48], [0.38, -4.3], [0.45, -3.9], [0.45, -3.487]] }, // step 3: one more run north to the rail embankment (was to [0.45, -3.9])
+  // step 3, parked default of batch 2c (question 2): west of Mathura Road the stretch lies 15 m beyond the south side of the ring railway embankment; east of it the line is kept (beyond exit X2 and the Bhogal road).
+  // Was: [[0.45, -3.9], [1.2, -3.62], [2.0, -3.58], [2.62, -3.5], [3.05, -3.22]] ('The Barapullah nallah and the ring railway', what: drain).
+  { what: 'rail', name: 'The ring railway embankment and the Barapullah nallah', p: [[0.45, -3.487], [0.74, -3.557], [1.64, -3.659], [1.9, -3.7], [2.213, -3.553], [2.62, -3.5], [3.05, -3.22]] },
   { what: 'river', name: 'The Yamuna, south', p: [[3.05, -3.22], [3.3, -2.4], [3.55, -1.62]] },
   { what: 'bund', name: 'The NH-9 embankment and the temple grounds', p: [[3.55, -1.62], [4.0, -1.18], [4.55, -0.78], [5.0, -0.22], [5.28, 0.45]] },
-  { what: 'rail', name: 'The rail embankment behind Laxmi Nagar', p: [[5.28, 0.45], [5.15, 0.85], [4.85, 1.2], [4.55, 1.55], [4.42, 2.05], [4.25, 2.5]] },
-  { what: 'bund', name: 'The east bund: roofs below the road', p: [[4.25, 2.5], [3.9, 2.85], [3.92, 3.6], [3.82, 4.3], [3.5, 5.2], [3.0, 5.78], [2.55, 6.05]] },
+  // step 3, parked default of batch 2c (question 3): the line is kept and takes its true name. Was 'The rail embankment behind Laxmi Nagar', what: rail
+  { what: 'wall', name: 'Colony walls behind Mother Dairy Road', p: [[5.28, 0.45], [5.15, 0.85], [4.85, 1.2], [4.55, 1.55], [4.42, 2.05], [4.25, 2.5]] },
+  { what: 'bund', name: 'The east bund: roofs below the road', p: [[4.25, 2.5], [3.9, 2.85], [3.92, 3.6], [3.85, 4.3], [3.42, 5.05], [2.78, 5.72], [2.55, 6.05]] }, // step 3, parked default of batch 2c (question 4): the north corner pulled in to 350 m from Pushta Road (the green line of the Jamna paar sheet). Was ..., [3.82, 4.3], [3.5, 5.2], [3.0, 5.78], [2.55, 6.05]
   { what: 'river', name: 'The Yamuna, north-east', p: [[2.55, 6.05], [2.05, 6.42], [1.55, 6.72]] },
 ];
 export const smooth = (pts, closed) => { let g = pts.slice(); for (let it = 0; it < 3; it++) { const o = []; const n = g.length; for (let i = 0; i < (closed ? n : n - 1); i++) { const a = g[i], b = g[(i + 1) % n]; o.push([0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]], [0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]]); } g = closed ? o : [pts[0], ...o, pts[pts.length - 1]]; } return g; };
