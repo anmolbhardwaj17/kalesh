@@ -4,26 +4,31 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { execSync, execFileSync } from 'node:child_process';
+import { stateBase, stateFile, beginWrite, endWrite, withStateWrite } from './statestore.mjs';
 
 // HARNESS_ROOT points the whole harness at a scratch copy (tests run in one); it is never set in normal use.
 export const ROOT = process.env.HARNESS_ROOT ? path.resolve(process.env.HARNESS_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const H = (...p) => path.join(ROOT, 'harness', ...p);
 export const R = (...p) => path.join(ROOT, ...p);
 
+// P2-114: the state files (backlog, state, journal, inbox, notices, milestone status, agents) live in the state worktree of
+// the git common dir (harness/bin/statestore.mjs), not in the checkout, so every checkout reads and writes the same ones.
+// The getters resolve the folder on first use (a scratch root or HARNESS_STATE=local keeps them in the root itself).
+const SP = (f) => path.join(stateBase(ROOT), 'harness', 'state', f);
 export const PATHS = {
-  backlog: H('state', 'backlog.json'),
-  state: H('state', 'state.json'),
-  journal: H('state', 'journal.md'),
+  get backlog() { return SP('backlog.json'); },
+  get state() { return SP('state.json'); },
+  get journal() { return SP('journal.md'); },
   decisions: H('state', 'decisions.md'),
   knowledge: H('state', 'knowledge.md'),
-  inbox: H('state', 'inbox.jsonl'),
-  inboxAcks: H('state', 'inbox_acks.jsonl'),
+  get inbox() { return SP('inbox.jsonl'); },
+  get inboxAcks() { return SP('inbox_acks.jsonl'); },
   // P2B-106: dashboard notices (push failures and similar), managed with harness/bin/notice.mjs.
-  notices: H('state', 'notices.jsonl'),
+  get notices() { return SP('notices.jsonl'); },
   // Agents now (P2-050): who is working, one line each, managed with harness/bin/agents.mjs. Live file, not committed.
-  agents: H('state', 'agents.json'),
+  get agents() { return SP('agents.json'); },
   // Milestones: the playable end-to-end units of the game (levels, missions, stages, quests). Word and files in kit.config.json.
-  milestoneStatus: H('state', 'milestones_status.json'),
+  get milestoneStatus() { return SP('milestones_status.json'); },
   milestones: H('data', 'milestones.json'),
   config: H('kit.config.json'),
   reqAssets: H('requests', 'assets.json'),
@@ -37,6 +42,14 @@ export const PATHS = {
   publicAssets: R('public', 'assets'),
   manifest: R('public', 'assets', 'manifest.json'),
 };
+
+/** A state write (P2-114): lock the state tree, sync it to main; endStateWrite commits "state: ..." and pushes it. Reentrant. */
+export const beginStateWrite = () => beginWrite(ROOT);
+export const endStateWrite = (opts) => endWrite(ROOT, opts);
+/** Runs fn as one state write and lands it on main (use for any script that writes the state files). */
+export const stateWrite = (message, fn) => withStateWrite(ROOT, message, fn);
+/** Path of a state file of another root (harness/bin scripts that take a root): the state tree's copy when there is one. */
+export const stateFileOf = (root, rel) => stateFile(root, rel);
 
 /** harness/kit.config.json merged over the defaults (see harness/kit.config.json for what each key means). */
 export const CONFIG_DEFAULTS = {

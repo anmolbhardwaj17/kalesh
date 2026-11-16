@@ -83,7 +83,7 @@ function main(argv) {
   return cmd ? 1 : 0;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+if (process.argv[1] && fs.realpathSync(fileURLToPath(import.meta.url)) === fs.realpathSync(path.resolve(process.argv[1]))) { // realpath: /var and /private/var are one folder
   try {
     process.exitCode = main(process.argv.slice(2));
   } catch (e) {

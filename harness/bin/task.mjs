@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { PATHS, ROOT, config, readJSON, writeJSON, readJSONL, appendJSONL, appendJournal, nowISO, git, parseArgs, splitList, treeHash } from './lib.mjs';
+import { PATHS, ROOT, config, readJSON, writeJSON, readJSONL, appendJSONL, appendJournal, nowISO, git, parseArgs, splitList, treeHash, beginStateWrite, endStateWrite } from './lib.mjs';
 import { loadMilestones, scriptIds, phaseRequired, requiredMilestones, milestoneReasons } from './milestoneset.mjs';
 import { PHASE_FLAGS, DESIGN_EXIT, signoffByCommand, statusLines as signoffStatusLines, phaseReasons as signoffPhaseReasons, finalReasons as signoffFinalReasons } from './signoffs.mjs';
 import { ensureAllCopy, fullRunReasons, decideRetry, failedItems, changedSince, loadSharedPaths, retryFile } from './gatecheck.mjs';
@@ -61,6 +61,22 @@ const HELP = `Harness task CLI
 
 const args = parseArgs(process.argv.slice(2), { repeat: ['accept', 'accept-add', 'exit', 'exit-add'] });
 const cmd = args._[0];
+
+// P2-114: every command that writes state runs as one state write: lock the state tree, sync it to main, change the files
+// there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
+// the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
+const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate']);
+let stateOpen = false;
+function landState(ok = true) {
+  if (!stateOpen) return;
+  stateOpen = false;
+  const what = [cmd, args._[1]].filter((x) => x && x !== true).join(' ').replace(/[^\w .:+-]/g, '').slice(0, 60);
+  try { endStateWrite({ ok, message: `state: ${what}` }); } catch (e) { process.stderr.write(`state: ${e.message}\n`); }
+}
+if (!READ_ONLY.has(cmd)) {
+  beginStateWrite(); stateOpen = true;
+  process.on('exit', (code) => landState(code === 0));
+}
 
 function loadBacklog() { return readJSON(PATHS.backlog); }
 function saveBacklog(b) { b.updated = nowISO(); writeJSON(PATHS.backlog, b); }
@@ -269,6 +285,7 @@ switch (cmd) {
     saveState({ currentTask: null, lastTaskDone: t.id, tasksDoneSinceArtPass: (t.agent === 'art-director' ? 0 : (st.tasksDoneSinceArtPass || 0) + 1) });
     appendJournal(`[${t.id}] done: ${t.summary}`);
     print(`done ${t.id}`);
+    landState();
     // Process registry (P2-142): reap what this task left running (its registered processes and orphan Godot, ffmpeg,
     // Remotion or Chromium runs of its checkout). Only proven leftovers of this task; --no-reap skips it.
     if (!args['no-reap']) {

@@ -1,0 +1,8 @@
+# P2-114: task state lives in the state worktree (harness/bin/statestore.mjs), not on task branches. These append-only files
+# merge as a union of both sides' lines, so a branch that still appends to one (a builder's decisions.md entry) never
+# conflicts with main. backlog.json and state.json are NOT listed: only task.mjs writes them, only in the state tree.
+harness/state/journal.md merge=union
+harness/state/decisions.md merge=union
+harness/state/decisions_archive.md merge=union
+harness/state/inbox.jsonl merge=union
+harness/state/inbox_acks.jsonl merge=union
