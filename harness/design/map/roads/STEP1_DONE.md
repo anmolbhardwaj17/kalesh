@@ -2,6 +2,8 @@
 
 **2026-11-16, step 2 has started.** The tool job (one centre line for twin carriageways), the owner's last decisions (the three flyovers, the Mehmaanpur move, the Yellow Line) and batch 2a (Purani Dilli) are done. What changed, the check table before and after, and the brief for batch 2b are in `districts/PD_NOTES.md`. Problems 1, 2 and 5 of section 4 below are closed. Problem 3 (tight curves) is not: 24 pieces now. The numbers below describe the end of step 1.
 
+**2026-11-16, step 2 is done.** Batches 2b, 2c and 2d followed (`districts/2B_NOTES.md`, `2C_NOTES.md`, `2D_NOTES.md`). All twelve districts have their streets, and no place of section 6 is left unreached. Decision 2 of section 2 (the six Gurugram blocks beside NH-48) is done. The brief for step 3, the stitch, is `districts/2D_NOTES.md` section 8.
+
 Task P2-186. Executed 2026-11-16, in one pass, after the owner's reviews of the same day. Rules: `ROAD_RULES.md` (sections 16 to 19 are new and binding). The plan he read: `EDGE_PLAN.md`. The first round of step 1: `STEP1_NOTES.md`.
 
 Nothing here is game code or baked tiles. It is the road plan of the whole map outside the built pilot, as data and drawings.

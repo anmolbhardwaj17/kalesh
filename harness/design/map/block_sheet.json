@@ -1340,10 +1340,10 @@
    "nameKind": "real",
    "reach": "A",
    "tiles": [
-    "-28_24",
-    "-28_23",
     "-27_24",
-    "-27_23"
+    "-26_24",
+    "-26_25",
+    "-26_23"
    ],
    "type": "glass towers",
    "purpose": "The heist. A rooftop bar, parking ramps, a basement the delivery riders know.",
@@ -1360,7 +1360,7 @@
    "nameKind": "invented",
    "reach": "A",
    "tiles": [
-    "-26_24"
+    "-25_24"
    ],
    "type": "service lane behind towers",
    "purpose": "Where the delivery riders wait: dark kitchens, a tea stall, phone chargers on a pole.",
@@ -1395,10 +1395,10 @@
    "nameKind": "invented",
    "reach": "H",
    "tiles": [
-    "-30_27",
-    "-30_26",
+    "-29_28",
     "-29_27",
-    "-29_26"
+    "-28_28",
+    "-28_27"
    ],
    "type": "unfinished sectors",
    "purpose": "Half-built towers, dirt roads, tanker yards. The tanker chase of M23.",
@@ -1415,7 +1415,7 @@
    "nameKind": "invented",
    "reach": "H",
    "tiles": [
-    "-25_21"
+    "-25_20"
    ],
    "type": "state border post",
    "purpose": "A police post, a toll gantry, liquor shops. A ready barricade.",

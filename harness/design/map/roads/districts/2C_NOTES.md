@@ -3,6 +3,8 @@
 Task P2-186. Done 2026-11-16. Design data and drawings only: no game code, no bake, no tile was changed.
 Rules: `../ROAD_RULES.md` (section 20, points 18 to 28 are new; sections 0 and 15 changed). The run before: `2B_NOTES.md`.
 
+**2026-11-16, later: batch 2d is done (`2D_NOTES.md`). All twelve districts have their streets.** The main network was built again in that batch (IFFCO Chowk, the Airport road at Terminal 3), so its R ids moved by one or two: the Loha Pul is now named by its map data ways. The check numbers of the four districts below are the same. Owner questions 1 to 7 of section 7 and the defaults of `harness/state/decisions.md` are carried into the brief for step 3 in `2D_NOTES.md` section 8.
+
 This run did four things, in this order:
 
 1. **The third source.** The district tool can now draw a district that lies mostly outside the pilot.
