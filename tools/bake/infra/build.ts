@@ -74,6 +74,8 @@ export interface InfraRecord {
   tracksKm: number;
   levelCrossingSamples: number;
   embankmentM: number;
+  /** Track samples on an approach embankment over a road too low to pass under it (P2-190; should be 0). */
+  blockedRoadSamples: number;
   railBridges: number;
   masts: number;
   platforms: number;
@@ -113,7 +115,7 @@ export function buildInfra(input: InfraInput): { file: unknown; meshes: SourceMe
   const used = (v: string): void => {
     count[v] = (count[v] ?? 0) + 1;
   };
-  const record: InfraRecord = { variants: count, edgesM: 0, piers: 0, tracksKm: 0, levelCrossingSamples: 0, embankmentM: 0, railBridges: 0, masts: 0, platforms: 0, platformsSkipped: 0, metroDecks: 0, metroPiers: 0, metroPiersMoved: 0, metroPiersSkipped: 0, footBridges: 0, footColumns: 0, stairs: 0, withoutKit: [], tiles: 0, envelopeTriangles: 0 };
+  const record: InfraRecord = { variants: count, edgesM: 0, piers: 0, tracksKm: 0, levelCrossingSamples: 0, embankmentM: 0, blockedRoadSamples: 0, railBridges: 0, masts: 0, platforms: 0, platformsSkipped: 0, metroDecks: 0, metroPiers: 0, metroPiersMoved: 0, metroPiersSkipped: 0, footBridges: 0, footColumns: 0, stairs: 0, withoutKit: [], tiles: 0, envelopeTriangles: 0 };
 
   /** Cuts a run of points into pieces per tile (by the midpoint of each segment), each piece sharing its end point with the next. */
   const perTile = <T>(pts: readonly T[], xz: (p: T) => [number, number], emit: (tile: string, piece: T[]) => void): void => {
@@ -246,6 +248,7 @@ export function buildInfra(input: InfraInput): { file: unknown; meshes: SourceMe
   record.tracksKm = rail.stats.km;
   record.levelCrossingSamples = rail.stats.crossings;
   record.embankmentM = rail.stats.embankmentM;
+  record.blockedRoadSamples = rail.stats.blockedRoad;
   record.railBridges = rail.stats.bridges;
   record.masts = rail.masts.length;
   for (const t of rail.tracks) {
