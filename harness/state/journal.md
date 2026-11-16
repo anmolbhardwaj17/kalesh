@@ -1382,3 +1382,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 20:09 [P2-100] partial (legacy): Doors round 3 at about 7.7; kit shading cost over budget and last door gaps in P2-103 (follow-up P2-103, lane main)
 - 2026-11-16 20:09 [P2-103] partial (legacy): Kit shading cost and doors at about 7.7; last cost cut and weed patches in P2-104 (follow-up P2-104, lane main)
 - 2026-11-16 20:09 [P2-106] partial (legacy): Far landmarks fixed for India Gate and Rashtrapati Bhavan; floating bases at 2.5 km, Red Fort saturation in P2-116 (follow-up P2-116, lane main)
+- 2026-11-16 20:09 [P2-130] start (attempt 1): task.mjs enforces dependencies, and a new approach after a failed round
