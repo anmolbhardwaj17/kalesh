@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T17:41:42.229Z",
+  "updated": "2026-11-16T18:02:25.204Z",
   "phases": [
     {
       "id": "P0",
@@ -11126,6 +11126,32 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-16T17:35:33.496Z",
+      "model": "sonnet",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-224",
+      "phase": "P2",
+      "title": "Dashboard Overview: compact status strip so the live shots show at first glance",
+      "desc": "Owner 2026-11-16: he views the dashboard in half of a 4K screen (a near-square window, about 1900x2100 css px or smaller); the live builder and verifier shots are below the fold. Compress the grey test panel, Agents now, Processes, Verification, Open threads and Sign-offs into one compact status area at the top (a few lines: grey test key numbers in one row; one line per running agent with its task, model and age, processes folded into its line; last verify as one chip; debt, promises and sign-offs as chips), details on click. The live shots come right after it: per lane a single row of the newest 4 shots, larger thumbnails that fill the width, newest first, label and age; the verifier row only when a verifier runs. At 1000 x 1100 px and at 1900 x 2100 px the first lane's shots are fully visible without scrolling.",
+      "accept": [
+        "At 1000x1100 and 1900x2100 viewports the first live shot row is fully on the first screen (screenshots)",
+        "Every block that was folded keeps its full detail one click away; no information removed",
+        "Dashboard tests pass; no page errors; no sideways scroll at 390 px",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-16T18:02:25.201Z",
       "model": "sonnet",
       "type": "tooling"
     }
