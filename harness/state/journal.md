@@ -1331,3 +1331,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 13:02 [P2-204] deps now: P2-195
 - 2026-11-16 13:02 [P2-206] deps now: P2-200, P2-204
 - 2026-11-16 13:02 [P2-192] edited: accept+
+- 2026-11-16 16:16 mentor message mmwj5252t handled: Cloudflare quick tunnel running to the dashboard, guarded by the access key; the link was given in the terminal.
