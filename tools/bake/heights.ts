@@ -232,6 +232,26 @@ const cubic = (t: number): [number, number, number, number] => {
   return [(-t3 + 2 * t2 - t) / 2, (3 * t3 - 5 * t2 + 2) / 2, (-3 * t3 + 4 * t2 + t) / 2, (t3 - t2) / 2];
 };
 
+/** Smooth lookup on a grid of cell values (bicubic through them), clamped to the grid edge: the one ground's `at`. */
+export function bicubicAt(h: Float32Array, cols: number, rows: number, x0: number, z0: number, c: number): (x: number, z: number) => number {
+  return (x: number, z: number): number => {
+    const fx = Math.max(0, Math.min(cols - 1, (x - x0) / c));
+    const fz = Math.max(0, Math.min(rows - 1, (z - z0) / c));
+    const i = Math.min(cols - 2, Math.floor(fx));
+    const j = Math.min(rows - 2, Math.floor(fz));
+    const wx = cubic(fx - i);
+    const wz = cubic(fz - j);
+    let out = 0;
+    for (let b = 0; b < 4; b++) {
+      const jj = Math.min(rows - 1, Math.max(0, j - 1 + b));
+      let row = 0;
+      for (let a = 0; a < 4; a++) row += (h[jj * cols + Math.min(cols - 1, Math.max(0, i - 1 + a))] as number) * (wx[a] as number);
+      out += row * (wz[b] as number);
+    }
+    return out;
+  };
+}
+
 /**
  * The one ground rule on a GLO-30 window (it must reach `oneGroundReach` outside the box). `align` is the world
  * offset of the block (world = block + offset): the 25 m cells then sit on the 250 m tile grid, 10 by 10 a tile.
@@ -314,22 +334,7 @@ export function oneGround(g: HeightGrid, proj: Projector, box: Box2, opts: OneGr
       count++;
     }
   }
-  const at = (x: number, z: number): number => {
-    const fx = Math.max(0, Math.min(cols - 1, (x - x0) / c));
-    const fz = Math.max(0, Math.min(rows - 1, (z - z0) / c));
-    const i = Math.min(cols - 2, Math.floor(fx));
-    const j = Math.min(rows - 2, Math.floor(fz));
-    const wx = cubic(fx - i);
-    const wz = cubic(fz - j);
-    let out = 0;
-    for (let b = 0; b < 4; b++) {
-      const jj = Math.min(rows - 1, Math.max(0, j - 1 + b));
-      let row = 0;
-      for (let a = 0; a < 4; a++) row += (h[jj * cols + Math.min(cols - 1, Math.max(0, i - 1 + a))] as number) * (wx[a] as number);
-      out += row * (wz[b] as number);
-    }
-    return out;
-  };
+  const at = bicubicAt(h, cols, rows, x0, z0, c);
   const method = `one ground: Copernicus GLO-30, opening over ${opts.openCells} cells (about 150 m), Gaussian ${opts.sigma} m fitted ${opts.passes} times leaving out cells more than ${opts.dropAbove} m above the fit, level shift ${opts.shift} m, on a ${c} m grid read smoothly`;
   return { source: 'glo30', method, x0, z0, cell: c, cols, rows, h, at, stats: { samples: n - holes, dropped, min, max, mean: sum / Math.max(1, count), holes } };
 }

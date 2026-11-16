@@ -41,6 +41,11 @@ export interface LaneModelInput {
   widthContinuity?: boolean;
   /** Reference dividers of divided streets (harness/data/medians.json): the carriageways widen up to them (dividers.ts, P1-034). */
   medianRefs?: readonly MedianRef[];
+  /**
+   * Nodes whose strip ends are never shortened where they run into another surface (P2-191: a frame road that goes on
+   * from a pilot road end must start on that end; the pilot side is the one that may have given way).
+   */
+  fixedEnds?: ReadonlySet<string>;
 }
 
 export interface LaneArm {

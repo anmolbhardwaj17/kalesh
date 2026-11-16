@@ -7,6 +7,8 @@ extends RefCounted
 const FOLDERS := {
 	"test": "res://world/test_tiles/",
 	"full": "res://world/tiles/",
+	# the frame tile set of the grey test (P2-191, `npm run bake -- frame`, gitignored): the pilot plus the whole map frame
+	"grey": "res://world/tiles_frame/",
 }
 
 var folder := ""

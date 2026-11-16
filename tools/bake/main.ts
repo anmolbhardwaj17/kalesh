@@ -110,6 +110,7 @@ import { runCityStep, runClearGroundStep, runParcelStep } from './sources/areast
 import type { AreaStep } from './sources/areastage.ts';
 import { readWarm, warmKey, writeWarm } from './sources/warmstart.ts';
 import type { SourceResult } from './sources/stage.ts';
+import { bakeFrame, isFrameStage } from './sources/framestage.ts';
 
 interface Proc {
   argv: string[];
@@ -699,6 +700,13 @@ async function main(): Promise<void> {
     return;
   }
   try {
+    // the frame stage (P2-191) bakes the final road map round the pilot's bake: its own driver
+    const districts = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness', 'data', 'districts.json'), 'utf8')) as DistrictsWithStages & LayoutFile;
+    const def = stageDefs(districts)[args.target];
+    if (isFrameStage(def)) {
+      await bakeFrame(args, { root: ROOT, log: (l) => out.log(l) }, districts, def);
+      return;
+    }
     await bake(args, { root: ROOT, net: args.offline ? offlineNet : realNet(), today: new Date().toISOString().slice(0, 10), log: (l) => out.log(l) });
   } catch (e) {
     out.log(e instanceof BakeStop ? `[bake] ${e.message}` : `[bake] failed: ${e instanceof Error ? e.message : String(e)}`);

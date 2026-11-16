@@ -81,6 +81,20 @@
         "shiftM": 0.6,
         "comparison": "gedtm30"
       }
+    },
+    "frame": {
+      "_doc": "The grey test's frame bake (P2-191, tools/bake/sources/framestage.ts): the final road map (network) outside the pilot, through the pilot's own lane model, elevation solve, mesh, one ground (carried through the layout warp, design/warp.json) and tile writer, into its own gitignored tile folder with its tiles hash. The stage named in joins (the pilot) is not baked again: its graph gives the outline and the road ends, its tiles are copied byte for byte, or merged where its outline runs through a tile. The map edge is design/edge.json; outline names the pilot's outline only because every stage has one.",
+      "name": "Map frame (grey test)",
+      "block": "centre",
+      "outline": "districts/pilot_centre.geojson",
+      "marginM": 0,
+      "dataDir": "data/frame",
+      "tiles": "game/world/tiles_frame",
+      "sources": [],
+      "network": "harness/design/map/roads/final_network.json",
+      "joins": "pilot",
+      "design": "harness/design/map/roads",
+      "tilesHash": "game/world/tiles_frame.hash"
     }
   },
   "planned": [

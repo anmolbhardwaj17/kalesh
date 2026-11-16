@@ -20,6 +20,9 @@ declare module 'node:fs' {
   export function readSync(fd: number, buf: Uint8Array, offset: number, length: number, position: number | null): number;
   export function closeSync(fd: number): void;
   export function readdirSync(path: string): string[];
+  /** COPYFILE_FICLONE: a copy-on-write clone where the file system has them (APFS), else a plain copy. */
+  export function copyFileSync(from: string, to: string, mode?: number): void;
+  export const constants: { COPYFILE_FICLONE: number };
   const fs: {
     existsSync: typeof existsSync;
     readFileSync: typeof readFileSync;
@@ -33,6 +36,8 @@ declare module 'node:fs' {
     readSync: typeof readSync;
     closeSync: typeof closeSync;
     readdirSync: typeof readdirSync;
+    copyFileSync: typeof copyFileSync;
+    constants: typeof constants;
   };
   export default fs;
 }

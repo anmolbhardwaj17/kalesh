@@ -59,5 +59,135 @@
       "measured": "a raised kerb 0.45 m deep across every dead end at grade (717 of 737 on the pilot; 10 raised or lowered ends and 10 with another face in the way keep a square end; health.json mesh.endKerbs). 90 raised corner pieces the polygon set cut to slivers under 0.6 m are left out",
       "owner": "fixed (P1-037)"
     }
-  ]
+  ],
+  "frame": {
+    "_doc": "Gate entries of the frame bake (P2-191, `npm run bake -- frame`, tools/bake/sources/framestage.ts readFrameGateFile): what explains each gate item of the final road map outside the pilot, with the task that owns it. Same format as the top-level entries (items by id, `*` for a number; or kinds).",
+    "explanations": [
+      {
+        "gate": "floatingEnds",
+        "items": [
+          "H009_0 start",
+          "H009_0 end",
+          "f395885043.0_0 start",
+          "f395885044.0_1 end",
+          "R0540_0 end",
+          "R1818_0 end",
+          "R1819_0 start"
+        ],
+        "owner": "closed decks (P2-193)",
+        "why": "decks with status closed in the final road map (a deck seen and never driven: the ISBT bridge over the Yamuna and the Geeta Colony flyover and its ramp). Their ends stand over roads that are backdrop or closed, which this task does not build; P2-193 builds the backdrop lanes and the closure objects that stand at a closed deck's ends."
+      },
+      {
+        "gate": "floatingEnds",
+        "items": [
+          "f1272950577.0_0 start",
+          "f36807195.0_0 end",
+          "f36807198.0_0 start",
+          "R1370_0 end",
+          "R1760_0 end",
+          "R1761_0 start"
+        ],
+        "owner": "exits X4 and X3 (P2-193)",
+        "why": "the roads of exit X4 (GT Road naka, the Ring Road ramps north of ISBT) and exit X3 (Ghazipur border naka, NH-9) run past the exit's booths to the map edge and end there, as FINAL_MAP.md section 3 says (3 pieces pass the line at X4). The exit object (booths, the turn-back line) that closes them is P2-193."
+      },
+      {
+        "gate": "floatingEnds",
+        "items": [
+          "R0262_0 start"
+        ],
+        "owner": "final road map: Moti Bagh flyover (P2-192)",
+        "why": "the final road map gives the whole Moti Bagh flyover piece R0262 level 1 and starts it at a node in the middle of the service road R0104 at grade, with no ramp piece: the lane model does not join a deck to a road at grade at a junction, so the deck starts in the air. The data needs a ramp piece (or the level change inside R0262); the heights task P2-192 owns the frame's ramps and joins."
+      },
+      {
+        "gate": "floatingEnds",
+        "items": [
+          "R1284_0 start",
+          "R1286_0 end"
+        ],
+        "owner": "final road map: Jangpura Road flyover (P2-192)",
+        "why": "the two decks R1284 and R1286 of the Jangpura Road flyover over Mathura Road each have a loose end 9 m from the other's (2.205, -3.557 and 2.213, -3.553 km): the design leaves a gap the stitch's loose end check did not see (it reads ends within a tolerance). A data fix for P2-192; no grey route uses it."
+      },
+      {
+        "gate": "unjoinedEnds",
+        "items": [
+          "R0262_0 start"
+        ],
+        "owner": "final road map: Moti Bagh flyover (P2-192)",
+        "why": "the same deck start as the floating end R0262_0: no ramp piece in the data."
+      },
+      {
+        "gate": "unjoinedEnds",
+        "items": [
+          "H006~3_0 end"
+        ],
+        "owner": "final road map: Bhogal road (P2-192)",
+        "why": "the one-way Bhogal road pieces R0566 (chained with R0564) cross the drawn two-way Bhogal road H006 at grade at (2.309, -3.32 km), 11 m from H006's junction with R0449, with no node there: a same-level crossing without a junction that the stitch's crossing check missed. The two surfaces lie on each other and H006's end gives way short of its junction. A data fix (a node at the crossing) for P2-192."
+      },
+      {
+        "gate": "overlappingRoadFaces",
+        "items": [
+          "f395885043.0_1|f395885044.0_0",
+          "zone_merge_*|zone_diverge_*",
+          "f395885044.0_0|zone_diverge_*"
+        ],
+        "owner": "closed decks (P2-193)",
+        "why": "the two closed carriageways of the ISBT bridge come from the frame map data on top of each other where they split (812 m2): closed decks are seen and never driven, and one grey material shows no fight. P2-193 decides the closed decks with their closures."
+      },
+      {
+        "gate": "overlappingRoadFaces",
+        "items": [
+          "R0707_0|R1375_0"
+        ],
+        "owner": "exit X3 (P2-193)",
+        "why": "the two NH-9 carriageways meet at the Ghazipur border naka where the exit's turn-back joins them (46 m2): the exit's own layout is P2-193."
+      },
+      {
+        "gate": "overlappingRoadFaces",
+        "items": [
+          "f1472553262.0_0|f1472553264.0_0",
+          "f1324343885.0_1|f1324343886.0_0",
+          "f706609567.0_0|f80940711.0_0"
+        ],
+        "owner": "explained (frame joins): held on the pilot road ends",
+        "why": "two frame roads leave neighbouring pilot road ends (Lothian Road, the Ring Road by ISBT, SPM Marg) and lie on each other for their first metres, where the pilot's own lanes merge: the pilot gave way on its side, and the frame ends are held on the pilot ends (lane model fixedEnds) so every join stays within 0.05 m. One grey material: nothing shows. The game's bake on the final map (P2-213) rebuilds both sides in one pipeline."
+      },
+      {
+        "gate": "overlappingRoadFaces",
+        "items": [
+          "H006~3_0|R0564_0"
+        ],
+        "owner": "final road map: Bhogal road (P2-192)",
+        "why": "the same-level crossing without a node of R0566 over H006 (17 m2), see the unjoined end H006~3_0."
+      },
+      {
+        "gate": "overlappingRoadFaces",
+        "items": [
+          "R0578_0|zone_diverge_*",
+          "H006~12_0|R1017_0",
+          "f1182837172.0_0|f235103621.9_0",
+          "R0523_0|R0624_0"
+        ],
+        "owner": "explained (lane model): under what a player sees",
+        "why": "hairline overlaps of 0.01 to 1.2 m2 where a road meets another at a shallow angle (NH-48 at a split, Bhogal road onto Mathura Road, two service roads, the Barapullah decks): the kerb rows of the two strips cross over a few centimetres, as the four hairlines of the pilot."
+      },
+      {
+        "gate": "laneContinuityBreaks",
+        "kinds": [
+          "lane_break",
+          "unlisted"
+        ],
+        "owner": "grey test checks (P2-194, P2-204)",
+        "why": "the frame takes its lane counts from the design widths (wall to wall / 3.4 m, frame/network.ts designLanes) and has no turn lane data: where a wider road meets narrower ones at a junction the lane model routes no turn from its outer lane (35 lanes: the Airport road, a few median crossings and streets), and one zone border lies 0.022 m off its joint. Every road still has lanes through each junction; the scripted driver of P2-194 drives every trip on the lane graph and P2-204 runs the checks that decide the widths."
+      },
+      {
+        "gate": "widthSteps",
+        "kinds": [
+          "width_step_junction"
+        ],
+        "owner": "grey test checks (P2-204)",
+        "why": "a carriageway meets the next across a junction at another design width (Aurobindo Marg 9 to 10.2 m, Mathura Road 6.8 to 10.2 m, Tyagaraj Marg 4.5 to 13.6 m): the widths are the final road map's per piece. The grey test's check pass decides them."
+      }
+    ],
+    "findings": []
+  }
 }

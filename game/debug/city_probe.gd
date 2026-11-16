@@ -29,7 +29,8 @@
 ##                            box (2 cm skin) against the world's colliders each tick (P2-032, a wall or a ceiling; touches under 0.35 m over
 ##                            the wheels are the road or a kerb and do not count, nor does a touch on an upward face,
 ##                            counted in groundTicks):
-##                            bodyTicks, body (the first touch: where, and the contact height over the wheels)
+##                            bodyTicks, body (the first touch: where, and the contact height over the wheels);
+##                            materials: contacts by the material of the nearest drawn surface (P2-191)
 extends Node
 
 const DrawnSurface := preload("res://debug/drawn_surface.gd")
@@ -144,7 +145,7 @@ func hook(a: Array) -> Dictionary:
 				if bool(o.on):
 					_on = true
 					_w = {"ticks": 0, "samples": 0, "over": 0, "maxGapM": 0.0, "worst": {}, "undrawn": 0, "airTicks": 0, "fallTicks": 0,
-						"fall": {}, "foot": 0, "vehicle": 0, "bodyTicks": 0, "body": {}, "groundTicks": 0}
+						"fall": {}, "foot": 0, "vehicle": 0, "bodyTicks": 0, "body": {}, "groundTicks": 0, "materials": {}}
 					_surface(city)
 					return {"ok": true, "result": {"watching": true}}
 				_on = false
@@ -191,6 +192,8 @@ func _tick(_dt: float) -> void:
 		if n.is_empty():
 			_w.undrawn += 1
 			continue
+		# what each contact stands on (P2-191: the grey drive counts contacts off the road surfaces)
+		_w.materials[str(n.material)] = int(_w.materials.get(str(n.material), 0)) + 1
 		if float(n.gap) > LIMIT_M:
 			_w.over += 1
 		if float(n.gap) > float(_w.maxGapM):
