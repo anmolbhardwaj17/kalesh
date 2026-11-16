@@ -28,6 +28,7 @@ const Landmarks := preload("res://world/systems/landmarks.gd")
 const Infra := preload("res://world/systems/infra.gd")
 const PlotDress := preload("res://world/systems/plot_dress.gd")
 const Vegetation := preload("res://world/systems/vegetation.gd")
+const GreyEdges := preload("res://world/systems/grey_edges.gd")
 const AccessWatch := preload("res://world/access_watch.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const Gps := preload("res://ui/gps.gd")
@@ -71,6 +72,8 @@ var gps: Node3D = null
 var booted := false
 ## The grey drivable test (--grey, P2-191): plain grey tiles, no dressing systems (buildings, plots, vegetation stay null).
 var grey := false
+## The grey world's edges (P2-193, game/world/systems/grey_edges.gd): exits, closures, gates, backdrop strips, the map edge.
+var grey_edges: Node3D = null
 var load_ms := 0
 ## The start: {pin, name, lane, pos: [x, y, z], heading, offM} (pin "" when the old start near India Gate was used).
 var spawn := {}
@@ -164,6 +167,9 @@ func _setup_grey() -> void:
 	landmarks = Landmarks.new()
 	landmarks.setup(index, false)
 	add_child(landmarks)
+	grey_edges = GreyEdges.new()
+	grey_edges.setup(index.folder, index.bake_hash)
+	add_child(grey_edges)
 	_lane_systems(index.folder)
 
 
@@ -394,6 +400,7 @@ func info() -> Dictionary:
 	out["loadMs"] = load_ms
 	out["triangles"] = int(ground_roads.triangles) + (int(buildings.triangles) if buildings != null else 0) + (int(infra.triangles) if infra != null else 0)
 	out["grey"] = grey
+	out["edges"] = grey_edges.info() if grey_edges != null else null
 	out["infra"] = infra.info() if infra != null else {"tiles": 0, "triangles": 0, "nodes": 0}
 	# the area kits (P2-010): live tiles, shell triangles, module instances and MultiMesh nodes
 	out["buildings"] = buildings.info() if buildings != null else {"tiles": 0, "triangles": 0}

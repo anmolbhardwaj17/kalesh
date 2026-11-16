@@ -1,0 +1,129 @@
+{
+  "_doc": "Acceptance templates by task type (P2-131, system audit S6). task.mjs add, add-json and edit --type append the lines of the type to a task's acceptance; harness/bin/apply_templates.mjs does the same for every open task; harness/bin/accept_check.mjs lists the open tasks that miss a type, three lines or a template line. A line is { id, text, covers?, rule?, task?, when? }: text is the criterion ({id} is the task id); covers is a regex, and an existing acceptance line that matches it counts as the line (nothing is duplicated, nothing is weakened); when is a regex over the task title and desc that switches the line on (conditional lines: camera, perf); rule is a row of harness/data/rules.json and task is the task that builds the check. A line whose check is not built is written with the suffix ' (pending: <task id>)': the task comes from the rule row (status pending) or from the line's task field while that task is not done. When the registry marks the rule enforced (or the task is done) the suffix goes (apply_templates.mjs --harden). Lines without a rule or a task are judged by a reader of the named shots. Types: look, area, landmark, prop, vehicle, map, tooling, reel, bug, content, planner (the eleven of the audit), and mission, art, system, audit, owner for the rest of the backlog. kind bug adds the bug lines to any type. Writing style: no em dashes.",
+  "types": ["look", "area", "landmark", "prop", "vehicle", "map", "tooling", "reel", "bug", "content", "planner", "mission", "art", "system", "audit", "owner"],
+  "strict": ["look", "area", "landmark", "prop"],
+  "minLines": 3,
+  "common": [
+    { "id": "green", "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)", "covers": "typecheck|npm test|test:godot|\\bquick\\b|vitest" },
+    { "id": "checkable", "text": "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence", "covers": "names? the (scenario|test|view|shot)|answers? (them )?one by one", "rule": "ve_accept_checkable" },
+    { "id": "camera", "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)", "covers": "flakecheck|every actor", "when": "\\b(camera|framing|orbit|free look|recentre)\\b", "rule": "ve_accept_camera" },
+    { "id": "perf", "text": "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed", "covers": "perf|frame time|budget|p95|draw calls", "when": "\\b(perf|performance|frame time|draw calls?|lod|streaming|anti-aliasing|bake cost|render budget)\\b", "rule": "ve_accept_perf" }
+  ],
+  "lines": {
+    "look": [
+      { "id": "look_target", "text": "The board views of the task pass the target frame comparison against the approved reference (lookproof --set {id}, then --compare {id}; the sheets are read)", "covers": "target frame|lookproof|--compare|approved reference", "rule": "ve_accept_look", "task": "P2-143" },
+      { "id": "look_library", "text": "Every object in view has a passing library score from a critic or judge, not a builder self-score", "covers": "library score|independent judge|judge or critic", "rule": "rm_builder_scores" },
+      { "id": "look_walk", "text": "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)", "covers": "walk shots?|random walk", "task": "P2-135" },
+      { "id": "look_close", "text": "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)", "covers": "close (range )?shots?|1 to 3 ?m" },
+      { "id": "look_complaint", "text": "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)", "covers": "complaint view|owner's original|original complaint", "task": "P2-133" }
+    ],
+    "area": [
+      { "id": "area_layout", "text": "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts", "covers": "layout study|blueprint", "rule": "layout_study" },
+      { "id": "area_zonefit", "text": "Zone-fit check over the buildings, props and plants of the area: 0 failures", "covers": "zone-?fit|zoning check", "task": "P2-157" },
+      { "id": "area_side", "text": "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game", "covers": "side by side|side-by-side", "rule": "sb_structure_side_by_side" },
+      { "id": "area_respect", "text": "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class", "covers": "respect rule|respect", "rule": "ve_respect_accept" },
+      { "id": "area_look", "text": "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass", "covers": "target frame|library score|complaint view", "task": "P2-143" }
+    ],
+    "landmark": [
+      { "id": "lm_layout", "text": "A layout study, a blueprint and target frames of the landmark exist before the build starts", "covers": "layout study|blueprint", "rule": "layout_study" },
+      { "id": "lm_place", "text": "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)", "covers": "registry position|projected position|footprint" },
+      { "id": "lm_side", "text": "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads", "covers": "side by side|side-by-side", "rule": "sb_structure_side_by_side" },
+      { "id": "lm_zonefit", "text": "Zone-fit check of the landmark and its surroundings: 0 failures", "covers": "zone-?fit|zoning check", "task": "P2-157" },
+      { "id": "lm_close", "text": "Close range shots (1 to 3 m) of the landmark's materials pass the rubric, and every object in view has a passing library score from a critic or judge", "covers": "close (range )?shots?|1 to 3 ?m|library score", "rule": "rm_builder_scores" },
+      { "id": "lm_respect", "text": "Respect rule (GAME.md): the named shots are read for it", "covers": "respect rule|respect", "rule": "ve_respect_accept" }
+    ],
+    "prop": [
+      { "id": "prop_entry", "text": "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed", "covers": "library entry|intake", "task": "P2-150" },
+      { "id": "prop_one", "text": "The kind has one shared definition: no copy of the mesh or the numbers in another file", "covers": "shared definition|one definition", "rule": "rm_one_definition" },
+      { "id": "prop_budget", "text": "Texel density and triangle count are inside the spec of its kind (the intake report is pasted)", "covers": "texel|triangle", "rule": "fb_texel_budget" },
+      { "id": "prop_close", "text": "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)", "covers": "close (range )?shots?|material_audit|1 to 3 ?m" },
+      { "id": "prop_scale", "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk", "covers": "real scale|reference figure|floating", "rule": "wl_vehicles_on_wheels" }
+    ],
+    "vehicle": [
+      { "id": "veh_spec", "text": "The vehicle meets the parts spec and passes the intake check (wheels, body, glass, lights, wheelbase and size against the reference)", "covers": "parts spec|intake", "task": "P2-115" },
+      { "id": "veh_wheels", "text": "All wheels rest on the ground and the body sits at real scale in a driving shot and a parked shot (support check)", "covers": "on wheels|wheels (rest|on)|support check", "rule": "wl_vehicles_on_wheels" },
+      { "id": "veh_close", "text": "Close shots (1 to 3 m) from the front, the side and the rear read as the real vehicle: paint, glass, lamps, number plate, wear (sheet read)", "covers": "close (range )?shots?|1 to 3 ?m" },
+      { "id": "veh_cost", "text": "Draw calls and triangles of a traffic scene with this vehicle stay inside the vehicle budget (perf scenario named in the report)", "covers": "draw calls|triangles|perf" },
+      { "id": "veh_look", "text": "Every object in view has a passing library score from a critic or judge, not a builder self-score", "covers": "library score|independent judge", "rule": "rm_builder_scores" }
+    ],
+    "map": [
+      { "id": "map_repro", "text": "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)", "covers": "repeatab|twice|same hash|tiles\\.hash" },
+      { "id": "map_health", "text": "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)", "covers": "maphealth|bake gates?|gate" },
+      { "id": "map_coord", "text": "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)", "covers": "coordinate|north is up|projected" },
+      { "id": "map_shot", "text": "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward", "covers": "before and after|render of a fixed|keepshot" }
+    ],
+    "tooling": [
+      { "id": "tool_tests", "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state", "covers": "unit tests?|vitest|test \\(|scratch" },
+      { "id": "tool_docs", "text": "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md", "covers": "ARCHITECTURE|READ_MAP|knowledge/" },
+      { "id": "tool_cli", "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero", "covers": "--help|usage" }
+    ],
+    "reel": [
+      { "id": "reel_pre", "text": "The reel preflight (length, rhythm, first frame, vertical safe area, dead shots, text) passes on the cut", "covers": "preflight", "rule": "ci_vertical_safe" },
+      { "id": "reel_critic", "text": "The reel critic reads the cut and its frames: motive, depth and relevance of every shot pass", "covers": "reel critic|critic", "rule": "ci_motive" },
+      { "id": "reel_sound", "text": "The sound bed, the spot effects and the mix are present and the cuts land on the beat map", "covers": "sound bed|beat map|audio layers", "rule": "ci_sound_bed" },
+      { "id": "reel_owner", "text": "A draft is stamped as a draft and kept off the live strip until the gates (preflight, critic, owner) are passed in order", "covers": "stamped|draft", "task": "P2-179" }
+    ],
+    "bug": [],
+    "content": [
+      { "id": "con_parse", "text": "Every written file parses (JSON.parse or the schema check) and every line has an id, a speaker and a place in a named scene", "covers": "parses?|JSON\\.parse|schema" },
+      { "id": "con_voice", "text": "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio", "covers": "voice (line|request)|assets\\.mjs|registered" },
+      { "id": "con_respect", "text": "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes", "covers": "respect rule|respect", "rule": "ve_respect_accept" }
+    ],
+    "planner": [
+      { "id": "plan_tasks", "text": "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)", "covers": "accept_check|offenders" },
+      { "id": "plan_pillars", "text": "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in", "covers": "pillars?|DEFERRED", "rule": "ve_pillars" },
+      { "id": "plan_state", "text": "The state is changed only through task.mjs and the journal and decisions.md carry the reason for each change", "covers": "task\\.mjs|decisions\\.md" }
+    ],
+    "mission": [
+      { "id": "mis_milestone", "text": "The mission matches its milestones.json entry beat by beat, `verify --milestone <ID>` passes, the shots pass the rubric, and `task.mjs milestone <ID> playable` is run", "covers": "milestones?\\.json|--milestone|beat by beat", "rule": "ve_accept_milestone" },
+      { "id": "mis_goal", "text": "Fun 1, clear goal: state().mission.goal is set and the objective marker is on screen within 5 s of sim time (play script asserts it; shot <ID>_goal)", "covers": "clear goal|mission\\.goal", "rule": "ve_fun_criteria" },
+      { "id": "mis_fail", "text": "Fun 2, fair fail: every fail shows its reason in words (event mission:fail with a non-empty reason; shot <ID>_fail) and the instant retry returns control at the last checkpoint in under 3 s of sim time (scenario <id>_fail_retry)", "covers": "fair fail|mission:fail|fail_retry", "rule": "ve_fun_criteria" },
+      { "id": "mis_retry", "text": "Fun 3, a reason to retry: the mission records a time, score or medal and the completion screen shows it next to the best so far (shot <ID>_done)", "covers": "reason to retry|medal|best so far", "rule": "ve_fun_criteria" },
+      { "id": "mis_reward", "text": "Fun 4, a reward that matters: the completion screen shows the reward (money, a place opened, a story turn or a stamp) and the play script checks it reached the save (state().progress)", "covers": "reward that matters|state\\(\\)\\.progress|reached the save", "rule": "ve_fun_criteria" },
+      { "id": "mis_drive", "text": "Driving stays central: the play script logs the time on foot and in a vehicle, on foot is about 40% of the mission or less, and at least one objective is a drive", "covers": "driving stays central|on foot (is|stays)|time on foot", "rule": "ve_driving_central" },
+      { "id": "mis_respect", "text": "Respect rule (GAME.md): the mission text and the named shots are read for it", "covers": "respect rule|respect", "rule": "ve_respect_accept" },
+      { "id": "mis_travel", "text": "Travel budget: every leg of the mission is in roads/drive_times.json (missionLegs) and inside the budget: a normal leg 3 min or less at the lead's average speed, an auto leg never over 5, any other leg never over 6, one journey of up to 10 per act (node harness/bin/travel_budget.mjs <ID> prints 0 problems)", "covers": "travel budget|drive_times", "rule": "ve_travel_budget" },
+      { "id": "mis_timed", "text": "Each leg is timed on the lane graph by the scripted driver of the grey test and matches drive_times.json within 10%", "covers": "scripted driver|lane graph", "task": "P2-195" },
+      { "id": "mis_long", "text": "Every long leg (over 3 min) has written dialogue in the mission script", "covers": "long leg|written dialogue", "task": "P2-195" }
+    ],
+    "art": [
+      { "id": "art_prompt", "text": "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md", "covers": "STYLE_BIBLE|asset contract|prompt" },
+      { "id": "art_reg", "text": "Each card is registered with assets.mjs (node harness/bin/assets.mjs list shows it) and the files in harness/requests/ parse", "covers": "assets\\.mjs|parse" },
+      { "id": "art_sitting", "text": "The cards are ordered so the owner makes the most useful ones first, in sittings inside the weekly cap, and nothing in the code waits for them", "covers": "sitting|ordered|weekly cap|nothing .* waits", "task": "P2-153" }
+    ],
+    "system": [
+      { "id": "sys_drive", "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report", "covers": "scenario|play script|real inputs" },
+      { "id": "sys_hooks", "text": "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error", "covers": "GAME_HOOKS|console error|__game\\.debug" },
+      { "id": "sys_unit", "text": "Unit tests cover the pure logic (state machines, maths, data validation) and pass", "covers": "unit tests?|vitest|test \\(" }
+    ],
+    "audit": [
+      { "id": "aud_report", "text": "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work", "covers": "report lists|independent" },
+      { "id": "aud_scores", "text": "Scores are written only by an independent judge; a builder self-score stays marked unverified", "covers": "independent judge|unverified|self-score", "rule": "rm_verifier_rescores" },
+      { "id": "aud_tasks", "text": "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task", "covers": "becomes? a task|polish" }
+    ],
+    "owner": [
+      { "id": "own_ask", "text": "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default", "covers": "ask|request|dashboard" },
+      { "id": "own_record", "text": "The owner's words are recorded verbatim (task.mjs inbox-add) and acknowledged, and the decision is written to decisions.md with the date", "covers": "verbatim|inbox-add|decisions\\.md" },
+      { "id": "own_never", "text": "No other task waits for the answer: work goes on with the default and the answer is applied when it arrives", "covers": "never wait|no other task|default" }
+    ]
+  },
+  "bug_lines": [
+    { "id": "bug_repro", "text": "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report", "covers": "fails before|before and after the fix|repro" },
+    { "id": "bug_view", "text": "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)", "covers": "re-shot|original view|permanent test view|complaint view", "task": "P2-133" },
+    { "id": "bug_flake", "text": "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed", "covers": "flakecheck|regressed" }
+  ],
+  "travel_budget": {
+    "_doc": "The travel budget of the final map (harness/design/map/roads/FINAL_MAP.md section 6, STAGE3_PLAY.md section 2, map audit M3; decisions.md 2026-11-16). Minutes of one mission leg at the lead's average speed. harness/bin/travel_budget.mjs checks a mission against roads/drive_times.json.",
+    "normalLegMin": 3,
+    "autoMaxMin": 5,
+    "otherMaxMin": 6,
+    "journeyMaxMin": 10,
+    "journeysPerAct": 1,
+    "journeys": { "M12": 2, "M35": 3, "M50": 4 },
+    "driveTimes": "harness/design/map/roads/drive_times.json"
+  },
+  "pillars": {
+    "_doc": "GAME.md Pillars. A task names its pillar in its desc as `Pillar: <name>` (VERIFY.md Writing acceptance criteria). accept_check.mjs warns for open tasks without it; it does not guess one.",
+    "names": ["Three lives, one city", "Filmi, never cheap", "The city opens up"]
+  }
+}

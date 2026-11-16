@@ -11,6 +11,7 @@ import { PHASE_FLAGS, DESIGN_EXIT, signoffByCommand, statusLines as signoffStatu
 import { ensureAllCopy, fullRunReasons, decideRetry, failedItems, changedSince, loadSharedPaths, retryFile } from './gatecheck.mjs';
 import { depsRefusal, forceRecord, approachCheck, doneWithOpenDeps, forcedList } from './deps.mjs';
 import { addPromise, keepPromise, openList as openPromises, statusLine as promiseStatusLine, ackRefusal, promisesOf, emptyList, splitBy } from './promises.mjs';
+import { loadTemplates, loadRules, typeForNewTask, appendTemplate } from './accept_lib.mjs';
 import { PARTIAL, LANES, DEP_OK, laneOf, isLookWork, holdReason, isCountedFollowup, checkMark, partialsWaitingOn, debtList, debtLine, gateReason as partialGateReason } from './partials.mjs';
 
 const HELP = `Harness task CLI
@@ -51,9 +52,12 @@ const HELP = `Harness task CLI
   move <id> --phase P7 [--priority 4]  Move an open task to another phase (id kept)
   order <id,id,...>               Explicit order among tasks of the same phase and priority
   planned <P>                     Mark a phase as planned (end of PLAN_PHASE); until then next prints PHASE_NEEDS_PLANNING
-  add --phase P2 --title "..." --desc "..." [--accept "a|b|c"] [--deps P2-001,P2-002]
+  add --phase P2 --title "..." --desc "..." [--accept "a|b|c"] [--deps P2-001,P2-002] [--type look|area|landmark|prop|vehicle|map|tooling|reel|bug|content|planner|mission|art|system|audit|owner]
       [--agent builder|planner|content-writer|art-director] [--priority 1-5] [--kind feature|bug|polish|mentor|art|content] [--model fable]
-  add-json <file>                 Add many tasks: [{phase,title,desc,accept[],deps[],agent,priority,kind,model?}]
+                                  Appends the acceptance lines of the task type (harness/data/accept_templates.json, P2-131); lines whose
+                                  check is not built end in (pending: <task id>). A task that looks like look, area, landmark or prop work
+                                  is refused without --type; any other task takes the type guessed from its agent, kind and title
+  add-json <file>                 Add many tasks: [{phase,title,desc,accept[],deps[],agent,priority,kind,type,model?}] (same type rule)
   phase-add --id P8 --name "..." --goal "..." [--exit "a|b"] [--milestones L05,L06] [--after P7]
   phase-edit <P> [--name "..."] [--goal "..."] [--exit "a|b"] [--exit-add "a|b"] [--planned false|true]
                                   Change a phase that is not done (planner REPLAN); journals the change. --exit replaces the
@@ -483,7 +487,14 @@ switch (cmd) {
     if (str(args['desc-append'])) { t.desc = `${t.desc || ''}${t.desc ? ' ' : ''}${str(args['desc-append'])}`; changed.push('desc+'); }
     if (str(args.accept)) { t.accept = splitList(args.accept, /\|/); changed.push('accept'); }
     if (str(args['accept-add'])) { t.accept = [...(t.accept || []), ...splitList(args['accept-add'], /\|/)]; changed.push('accept+'); }
-    if (!changed.length) { console.error('edit needs --title, --desc, --desc-append, --accept or --accept-add'); process.exit(2); }
+    if (str(args.type)) {
+      const tpl = loadTemplates();
+      if (!tpl.types.includes(str(args.type))) { console.error(`unknown --type ${args.type} (types: ${tpl.types.join(', ')})`); process.exit(2); }
+      t.type = str(args.type);
+      const r = appendTemplate(tpl, t.type, t, { rules: loadRules(), backlog: b });
+      t.accept = r.accept; changed.push(`type ${t.type} (+${r.added.length} lines)`);
+    }
+    if (!changed.length) { console.error('edit needs --title, --desc, --desc-append, --accept, --accept-add or --type'); process.exit(2); }
     saveBacklog(b); appendJournal(`[${t.id}] edited: ${changed.join(', ')}`); print(`${t.id} edited: ${changed.join(', ')}`); break;
   }
 
@@ -532,7 +543,13 @@ switch (cmd) {
       priority: args.priority ? parseInt(args.priority, 10) : 3, kind: args.kind && args.kind !== true ? String(args.kind) : 'feature',
       status: 'todo', attempts: 0, notes: [], created: nowISO(), ...(args.model && args.model !== true ? { model: String(args.model) } : {}),
     };
-    b.tasks.push(t); saveBacklog(b); appendJournal(`[${t.id}] added: ${t.title}`); print(`added ${t.id}`); break;
+    const tpl = loadTemplates(); const rules = loadRules();
+    const ty = typeForNewTask(tpl, t, args.type);
+    if (ty.error) { console.error(ty.error); process.exit(2); }
+    t.type = ty.type;
+    const ap = appendTemplate(tpl, t.type, t, { rules, backlog: b });
+    t.accept = ap.accept;
+    b.tasks.push(t); saveBacklog(b); appendJournal(`[${t.id}] added: ${t.title} (type ${t.type})`); print(`added ${t.id} (type ${t.type}, ${ap.added.length} template lines)`); break;
   }
 
   case 'add-json': {
@@ -540,6 +557,7 @@ switch (cmd) {
     const list = readJSON(path.resolve(process.cwd(), args._[1]));
     const items = Array.isArray(list) ? list : list.tasks;
     const added = [];
+    const tpl = loadTemplates(); const rules = loadRules();
     const localIds = {}; // allow deps that reference earlier items by "#n" (1-based index in this file)
     items.forEach((it, i) => {
       const phase = it.phase || activePhase(b)?.id;
@@ -548,6 +566,10 @@ switch (cmd) {
       localIds[`#${i + 1}`] = id;
       const deps = (it.deps || []).map((d) => localIds[d] || d);
       const t = { id, phase, title: it.title, desc: it.desc || '', accept: it.accept || [], deps, agent: it.agent || 'builder', priority: it.priority ?? 3, kind: it.kind || 'feature', status: 'todo', attempts: 0, notes: [], created: nowISO(), ...(it.model ? { model: String(it.model) } : {}) };
+      const ty = typeForNewTask(tpl, t, it.type);
+      if (ty.error) { console.error(`item ${i + 1} (${it.title}): ${ty.error}`); process.exit(2); }
+      t.type = ty.type;
+      t.accept = appendTemplate(tpl, t.type, t, { rules, backlog: b }).accept;
       b.tasks.push(t); added.push(id);
     });
     saveBacklog(b); appendJournal(`added ${added.length} tasks: ${added.join(', ')}`); print(`added ${added.length}: ${added.join(', ')}`); break;
