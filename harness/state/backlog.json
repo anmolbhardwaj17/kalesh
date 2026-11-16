@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T15:56:53.414Z",
+  "updated": "2026-11-16T16:13:32.236Z",
   "phases": [
     {
       "id": "P0",
@@ -9922,6 +9922,26 @@
       "notes": [],
       "created": "2026-11-16T15:55:52.777Z",
       "model": "sonnet"
+    },
+    {
+      "id": "P2-222",
+      "phase": "P2",
+      "title": "Dashboard redesign for the owner's productivity (11 review points), with the old dashboard kept one click away",
+      "desc": "Owner 2026-11-16 after the dashboard review: make all the changes, he will look; it must be easy to go back. Revert path: copy the current page to harness/dashboard/classic.html served at /classic, with a small 'Classic view' link in the new page and a 'New view' link in the classic one; the whole change in one PR so git revert -m 1 also works. Changes: (1) a 'For you now' box at the top of Overview: the 2 to 5 things that need the owner (notices, playtests waiting, art needing a redo, a drive or sign-off ready), each one line with a button; replaces the old fixed P1 playtest banner. (2) Red badges only for owner actions: Rules badge neutral grey; Needs you counts only cards he can make now (parked or waiting cards counted apart and shown folded). (3) A Grey test panel (in Map health or Overview): frame bake hash and age, reach per mode, bare stubs, road under ground count, grey_core_drive and grey_edges_push last result, the open grey tasks; Map health also labels the pilot block as the old centre with its age. (4) Messages: newest first, last 20 shown, search, folded replies with a 'show all', readable reply contrast. (5) Missions: a compact table by act (id, name, life, status chips), story text on click, no empty image boxes, no repeated boilerplate. (6) Tasks: search, filters by phase and status, doing tasks pinned on top, done folded. (7) Remove the Processes block's lines that repeat Agents now (show only processes, not agents). (8) Live shot strips show only shots made since the current task started, otherwise hide the strip; the verifier strip hides when no verifier runs. (9) Performance: a small trend of CPU p95 and draw calls over the last quick runs (from harness/reports history), GPU line explained once. (10) How this works boxes fold, remembered per viewer. (11) Sidebar: one line of counts and the estimate, no repeats.",
+      "accept": [
+        "/classic serves the old page unchanged and both pages link to each other",
+        "Each of the 11 points shown in a screenshot at 1440 px and 390 px, read by the orchestrator; no sideways scroll at 390 px; no page errors",
+        "Dashboard and rules view tests pass; Messages, Missions and Tasks each fit their first screen without a scroll of more than 3 screens by default"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-16T16:13:32.236Z",
+      "model": "opus"
     }
   ]
 }
