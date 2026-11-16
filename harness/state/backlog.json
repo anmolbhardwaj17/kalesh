@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T18:09:42.276Z",
+  "updated": "2026-11-16T18:17:09.068Z",
   "phases": [
     {
       "id": "P0",
@@ -11177,7 +11177,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-16: replace the strip with a rotating carousel he can also pick: grey test; builders, processes and verification; debt, promises, overrides and sign-offs."
@@ -11185,7 +11185,10 @@
       "created": "2026-11-16T18:08:46.029Z",
       "model": "sonnet",
       "type": "tooling",
-      "started": "2026-11-16T18:08:54.746Z"
+      "started": "2026-11-16T18:08:54.746Z",
+      "done": "2026-11-16T18:17:09.050Z",
+      "summary": "Overview carousel of three cards with arrows, keys, swipe, tabs and auto-rotation; processes visible; 8 shots per lane; body-size text. Orchestrator read two slides at 1900 px and restarted 4488.",
+      "commit": "f91aa290"
     }
   ]
 }
