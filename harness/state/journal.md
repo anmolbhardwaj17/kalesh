@@ -1428,3 +1428,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 23:38 [P2-225] added: Overview strip follow-up: 8 shots per lane again, processes visible, larger strip text (type tooling)
 - 2026-11-16 23:38 [P2-225] start (attempt 1): Overview strip follow-up: 8 shots per lane again, processes visible, larger strip text
 - 2026-11-16 23:38 mentor message mmwjkum7j handled: P2-225: 8 shots per lane again, processes as visible lines, strip text one size bigger.
+- 2026-11-16 23:39 mentor message mmwjkvtkq handled: Added to P2-225: a carousel of three bigger cards (grey test; builders, processes and verification; debt, promises, overrides and sign-offs), rotating on its own, pick by clicking, pauses on hover.
