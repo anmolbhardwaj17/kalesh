@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T10:36:19.693Z",
+  "updated": "2026-11-16T10:36:38.331Z",
   "phases": [
     {
       "id": "P0",
@@ -8764,7 +8764,8 @@
         "The 15 tight curves and the lane mouths on the four drawn ramp feet (FINAL_MAP.md section 8, items 4 and 6) are each fixed, or listed as accepted with the measured radius",
         "typecheck, npm test and quick green",
         "Terrain: the ground of the whole frame has no step or seam over 0.3 m between 25 m cells except at real banks and walls; the open off-road ground and its tracks are driven by an off-road car and walked across the Southern Ridge, the floodplain and the landfill without getting stuck",
-        "No road face lies below the ground surface by more than 5 cm anywhere in the frame or the pilot (a bake gate reading 0); the ground is cut and filled to every road, ramp and closed arm"
+        "No road face lies below the ground surface by more than 5 cm anywhere in the frame or the pilot (a bake gate reading 0); the ground is cut and filled to every road, ramp and closed arm",
+        "Road edges continuous and smooth across the whole frame: no edge step over 0.3 m, width changes tapered, no slivers under 0.5 m, junction surfaces without notches (a bake check reading 0 or each case explained)"
       ],
       "deps": [
         "P2-191",

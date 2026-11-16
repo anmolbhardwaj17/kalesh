@@ -1346,3 +1346,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 16:05 [P2-132] deps now: P2-130
 - 2026-11-16 16:05 [P2-142] deps now: -
 - 2026-11-16 16:06 [P2-192] edited: accept+
+- 2026-11-16 16:06 mentor message mmwj4ou9v handled: Right, the ground covers part of that closed ramp. Sent to the closures builder to fix now, plus a rule and a bake check that no road face is ever below the ground; the heights task must pass it too.
+- 2026-11-16 16:06 [P2-192] edited: accept+
