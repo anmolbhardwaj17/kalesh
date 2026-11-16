@@ -30,6 +30,16 @@
       "msg": "mmwgu504p",
       "added": "2026-11-14T20:05:25.000Z",
       "kept": null
+    },
+    {
+      "id": "PR-4",
+      "text": "Long grey drives run once per task at the end; builders iterate with bake gates and short spot drives",
+      "by": [
+        "P2-126"
+      ],
+      "msg": "mmwjt8m33",
+      "added": "2026-11-16T22:03:36.644Z",
+      "kept": null
     }
   ]
 }
