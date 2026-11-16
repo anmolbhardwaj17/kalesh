@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T14:39:22.889Z",
+  "updated": "2026-11-16T14:39:29.168Z",
   "phases": [
     {
       "id": "P0",
@@ -6133,14 +6133,21 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "done",
+      "status": "partial",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T02:27:55.103Z",
       "started": "2026-11-15T04:38:32.894Z",
       "done": "2026-11-15T05:47:18.189Z",
       "summary": "Partial merge. Shell walls and shutters use the owner's images (ribbed, per-bay paint), brick at real scale without a grid, bulkhead door lamps with hood, globe, wall cone, step pool and depth-tested halo, folding grille as geometry, posts inset, stall sharper. Verifier: clearly better than main, about 7.5 (from 7.3), no line under 6; typecheck, test:godot, quick and door scenarios ok; surface cost 0.1 ms. Gaps in P2-100.",
-      "commit": "e7f53a1"
+      "commit": "e7f53a1",
+      "partial": {
+        "at": "2026-11-16T14:39:29.168Z",
+        "reason": "Doors round 2 at about 7.5; facets, night windows, busiest street cost in P2-100",
+        "followup": "P2-100",
+        "lane": "main",
+        "legacy": true
+      }
     },
     {
       "id": "P2-096",
