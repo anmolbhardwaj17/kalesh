@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T14:38:46.779Z",
+  "updated": "2026-11-16T14:38:50.549Z",
   "phases": [
     {
       "id": "P0",
@@ -4165,7 +4165,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "done",
+      "status": "partial",
       "attempts": 1,
       "notes": [
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
@@ -4179,7 +4179,14 @@
       "started": "2026-11-14T21:35:32.385Z",
       "done": "2026-11-14T23:50:24.129Z",
       "summary": "Partial, merged as a clear improvement (owner rule): one road shader for road, parking, markings and kerbs with the owner's asphalt and road-mark images (won the A/B), worn chipped zebras and lane lines, chipped painted kerbs on top and side with no static, no asphalt grid, edge dirt, night sheen kept; cost about 0.1 ms; quick 17/17. Verifier PARTIAL-MERGEABLE about 7.0, no line under 6, better than main on every view, owner's three kerb complaints fixed. Gaps in the follow-up task.",
-      "commit": "3b443da"
+      "commit": "3b443da",
+      "partial": {
+        "at": "2026-11-16T14:38:50.549Z",
+        "reason": "Road surfaces merged at about 7; footpaths, old city lanes, decal layer, speed breakers in P2-091",
+        "followup": "P2-091",
+        "lane": "main",
+        "legacy": true
+      }
     },
     {
       "id": "P2-036",
