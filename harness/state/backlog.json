@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T16:33:47.084Z",
+  "updated": "2026-11-16T16:37:07.712Z",
   "phases": [
     {
       "id": "P0",
@@ -11089,12 +11089,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-16T16:13:32.236Z",
       "model": "opus",
-      "started": "2026-11-16T16:13:45.507Z"
+      "started": "2026-11-16T16:13:45.507Z",
+      "done": "2026-11-16T16:37:07.691Z",
+      "summary": "Dashboard redesign, all 11 review points; old page at /classic with links both ways; one PR for an easy revert. 93 tests; orchestrator read the Overview, Map health, Tasks and Missions shots and restarted 4488.",
+      "commit": "69433a02"
     }
   ]
 }

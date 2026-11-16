@@ -1415,3 +1415,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 22:03 [P2-193] partial: Edges and barriers built and holding, lane joins fixed by rule, 0 bare stubs, grey drive ok; reach not yet equal to the design (car 27 pieces, auto 136, two-wheeler 49), auto-passable posts, A01 step and 34 unplaced closures left (follow-up P2-218, lane map)
 - 2026-11-16 22:03 [P2-192] model: fable
 - 2026-11-16 22:03 [P2-192] start (attempt 1): Grey test 2: road heights right on the frame (slopes, clear heights, joins, tunnels and flyovers)
+- 2026-11-16 22:07 [P2-222] done: Dashboard redesign, all 11 review points; old page at /classic with links both ways; one PR for an easy revert. 93 tests; orchestrator read the Overview, Map health, Tasks and Missions shots and restarted 4488.
