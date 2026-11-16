@@ -5,7 +5,7 @@
 ##                                the sim tick (a scripted drive for perf and memory scenarios: the V2 vehicle is frozen
 ##                                and carried along it, vehicle.gd carry()). {stop: true} ends it and stands it there
 ##   record {on, skipS}           starts a recording of every drawn frame (frame time, the core's work, attach steps);
-##                                {on: false} stops it and answers the numbers; {} answers them so far
+##                                {on: false} stops it, answers the numbers and frees the buffers; {} answers them so far
 ##   layers {hide: [names], show: [names]}  P1-026: hides or shows the drawn meshes of a streaming system by its name
 ##                                (`ground_roads`, `buildings`) on every live tile, for GPU ablation runs; only for a
 ##                                player that stands still (a tile that streams in later is drawn). {} lists the counts
@@ -23,6 +23,7 @@ extends Node
 const Stats := preload("res://debug/perf_stats.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
+const StreamLayers := preload("res://debug/stream_layers.gd")
 ## Drawn meshes that are not a surface to stand on (the bake leaves them out of the colliders too).
 const NOT_GROUND := ["marking", "water", "underside"]
 ## The heading of a scripted drive looks this far along the path.
@@ -70,10 +71,16 @@ var _procs: Array[int] = []
 var _forced: Array[int] = []
 var _real: Array[int] = []
 var _procs_last := 0
-## Per frame: the viewport's GPU time and the render pipelines compiled while drawing (draw and specialization), to tell a
-## long draw from a first sight compile (P2-226 follow-up).
+## Per frame: the viewport's GPU time (always 0 on Metal in Godot 4.7: no timestamp queries) and the render pipelines
+## compiled since the frame before (every kind), to tell a long draw from a first sight compile (P2-226, P2-228).
 var _gpu: Array[float] = []
 var _pipes: Array[int] = []
+var _pipes_last := 0
+var _pipes0 := 0
+## P2-228: video memory (MB) at each frame over 20 ms and its change since the frame before, keyed by the frame's index,
+## to tell an upload burst (textures, buffers) from a pipeline compile or another GPU user.
+var _vmem_long := {}
+var _vmem_last := 0.0
 var _forced_last := 0
 var _real_last := 0
 var _step_n := 0
@@ -132,6 +139,9 @@ func hook(a: Array) -> Dictionary:
 			var res := _record_stats(city)
 			if o.has("on"):
 				_rec = false
+				# P2-228: free the per frame buffers once the numbers are out (19 arrays, about 0.8 KB a frame: a 200 s fly
+				# pass held 19 MB until the next start, which a memory check right after read as the game's growth)
+				_record_clear()
 			return {"ok": true, "result": res}
 		"probe":
 			if not (o.get("x") is float or o.get("x") is int) or not (o.get("z") is float or o.get("z") is int):
@@ -165,7 +175,7 @@ func hook(a: Array) -> Dictionary:
 				return {"ok": false, "error": pr.error}
 			return {"ok": true, "result": pr}
 		"layers":
-			return {"ok": true, "result": _layers(city, o)}
+			return {"ok": true, "result": StreamLayers.apply(city, o)}
 		"lamps":
 			var lamps: Node = null
 			if get_tree().current_scene != null:
@@ -174,87 +184,6 @@ func hook(a: Array) -> Dictionary:
 				return {"ok": false, "error": "stream(lamps): no street lamps in this scene (the stylised B look of the city makes them)"}
 			return {"ok": true, "result": lamps.set_ab(o)}
 	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, holes, precision, layers, lamps)" % cmd}
-
-
-## Hides or shows the drawn meshes of the named streaming systems on every live tile; answers the count per system.
-func _layers(city: Node, o: Dictionary) -> Dictionary:
-	var out := {}
-	for key: String in ["hide", "show", "flat", "unflat"]:
-		for n: Variant in o.get(key, []):
-			var name := str(n)
-			var count := 0
-			# meshes and, for buildings, the kit modules' MultiMesh nodes (P2-010); a name with a * is the pattern itself
-			# (buildings_*_m* the modules, buildings_*_p* the small pieces)
-			var pattern := name if name.contains("*") else "%s_*" % name
-			for node: Node in city.find_children(pattern, "GeometryInstance3D", true, false):
-				var g := node as GeometryInstance3D
-				match key:
-					"hide", "show":
-						g.visible = key == "show"
-					"flat":
-						g.material_override = _flat_material()
-					"unflat":
-						g.material_override = null
-				count += 1
-			out[name] = {"meshes": count, "visible": key == "show"} if key in ["hide", "show"] else {"meshes": count, "flat": key == "flat"}
-	# {rangeEnd: metres, of: [names]}: the visibility range end of those nodes (A/B cost runs)
-	if o.get("rangeEnd") is float or o.get("rangeEnd") is int:
-		var count := 0
-		for n: Variant in o.get("of", []):
-			var name := str(n)
-			for node: Node in city.find_children(name if name.contains("*") else "%s_*" % name, "GeometryInstance3D", true, false):
-				(node as GeometryInstance3D).visibility_range_end = float(o.rangeEnd)
-				count += 1
-		out["rangeEnd"] = {"meshes": count}
-	# {lodBias: x, of: [names]} (P2-104): the mesh LOD bias of those nodes (under 1 switches to the lower LODs nearer)
-	if o.get("lodBias") is float or o.get("lodBias") is int:
-		var count := 0
-		for n: Variant in o.get("of", []):
-			var name := str(n)
-			for node: Node in city.find_children(name if name.contains("*") else "%s_*" % name, "GeometryInstance3D", true, false):
-				(node as GeometryInstance3D).lod_bias = float(o.lodBias)
-				count += 1
-		out["lodBias"] = {"meshes": count}
-	# {fade: bool, of: [names]}: the visibility range fade (self) of those nodes on or off (A/B cost runs)
-	if o.get("fade") is bool:
-		for n: Variant in o.get("of", []):
-			var name := str(n)
-			for node: Node in city.find_children(name if name.contains("*") else "%s_*" % name, "GeometryInstance3D", true, false):
-				(node as GeometryInstance3D).visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF if bool(o.fade) else GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
-	# {param: {name: value}, of: [names]}: sets a shader parameter on the materials of those nodes (A/B cost runs)
-	var param: Variant = o.get("param")
-	if param is Dictionary:
-		var mats := {}
-		for n: Variant in o.get("of", []):
-			var name := str(n)
-			for node: Node in city.find_children(name if name.contains("*") else "%s_*" % name, "GeometryInstance3D", true, false):
-				var mesh: Mesh = null
-				if node is MultiMeshInstance3D and (node as MultiMeshInstance3D).multimesh != null:
-					mesh = (node as MultiMeshInstance3D).multimesh.mesh
-				elif node is MeshInstance3D:
-					mesh = (node as MeshInstance3D).mesh
-				if mesh != null:
-					for s in mesh.get_surface_count():
-						var m := mesh.surface_get_material(s)
-						if m is ShaderMaterial:
-							mats[m] = true
-		for m: ShaderMaterial in mats:
-			for k: String in param:
-				m.set_shader_parameter(k, param[k])
-		out["param"] = {"materials": mats.size()}
-	return out
-
-
-var _flat: StandardMaterial3D = null
-
-
-## A plain grey material for shader cost ablations (stream layers flat): no textures, per pixel lighting only.
-func _flat_material() -> StandardMaterial3D:
-	if _flat == null:
-		_flat = StandardMaterial3D.new()
-		_flat.albedo_color = Color(0.6, 0.58, 0.55)
-		_flat.roughness = 0.9
-	return _flat
 
 
 # ---------------------------------------------------------------- the scripted drive
@@ -354,8 +283,7 @@ func _place() -> void:
 
 func _record_start(city: Node, skip_s: float) -> void:
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
-	for list: Array in [_frame, _sim, _core, _attach, _calls, _proc, _render, _phys, _tail, _between, _logic, _draw, _steps, _gone, _procs, _forced, _real, _gpu, _pipes]:
-		list.clear()
+	_record_clear()
 	_procs_last = Engine.get_process_frames()
 	_forced_last = int(get_parent().get("forced_draws")) if get_parent().get("forced_draws") != null else 0
 	_real_last = Engine.get_frames_drawn()
@@ -374,7 +302,24 @@ func _record_start(city: Node, skip_s: float) -> void:
 	_rec_sim0 = get_node("/root/SimClock").t
 	_totals0 = (city.core.totals as Dictionary).duplicate()
 	_last_usec = 0
+	_vmem_last = float(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)) / MB
+	_pipes_last = _pipe_total()
+	_pipes0 = _pipes_last
 	_rec = true
+
+
+## P2-228: the engine's pipeline compile monitors are running totals since boot (canvas, mesh, surface, draw and
+## specialization), so a frame's compiles are the change of their sum.
+static func _pipe_total() -> int:
+	return int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_CANVAS) + Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_MESH)
+		+ Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SURFACE) + Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_DRAW)
+		+ Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SPECIALIZATION))
+
+
+func _record_clear() -> void:
+	for list: Array in [_frame, _sim, _core, _attach, _calls, _proc, _render, _phys, _tail, _between, _logic, _draw, _steps, _gone, _procs, _forced, _real, _gpu, _pipes]:
+		list.clear()
+	_vmem_long.clear()
 
 
 func _after_draw() -> void:
@@ -387,6 +332,10 @@ func _after_draw() -> void:
 	if _last_usec > 0:
 		var q: Dictionary = city.core.queue.frame
 		_frame.append(float(now - _last_usec) / 1000.0)
+		var vm := float(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)) / MB
+		if _frame[-1] > 20.0 and _vmem_long.size() < 200:
+			_vmem_long[_frame.size() - 1] = {"videoMB": snappedf(vm, 0.1), "videoDeltaMB": snappedf(vm - _vmem_last, 0.01)}
+		_vmem_last = vm
 		_sim.append(get_node("/root/SimClock").t - _rec_sim0)
 		_core.append(float(city.core.frame_ms))
 		_proc.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
@@ -419,7 +368,9 @@ func _after_draw() -> void:
 		var rd := Engine.get_frames_drawn()
 		_procs.append(pf - _procs_last)
 		_gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid()))
-		_pipes.append(int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_DRAW) + Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SPECIALIZATION)))
+		var pipes := _pipe_total()
+		_pipes.append(pipes - _pipes_last)
+		_pipes_last = pipes
 		_forced.append(fd - _forced_last)
 		_real.append(rd - _real_last)
 		_procs_last = pf
@@ -457,20 +408,33 @@ static func _pct(values: Array[float]) -> Dictionary:
 	return {"p50": q.call(0.5), "p95": q.call(0.95), "p99": q.call(0.99), "max": s[-1]}
 
 
+## One recorded frame, split (tailMs, betweenMs, logicMs and drawMs: frame_probe.gd, true per frame). A long frame with
+## little process and render time was spent outside the game's work (present, the OS); processMs is the monitor's once a
+## second mean, kept for comparison only.
+func _frame_entry(i: int) -> Dictionary:
+	var e := {"t": _sim[i], "ms": _frame[i], "coreMs": _core[i], "tailMs": _tail[i], "betweenMs": _between[i], "logicMs": _logic[i], "drawMs": _draw[i],
+		"renderCpuMs": _render[i], "physicsSteps": _steps[i], "tilesGone": _gone[i], "processFrames": _procs[i], "forcedDraws": _forced[i],
+		"realDraws": _real[i], "gpuMs": _gpu[i], "pipelineCompiles": _pipes[i], "processMs": _proc[i], "drawCalls": _calls[i]}
+	e.merge(_vmem_long.get(i, {}))
+	return e
+
+
 func _record_stats(city: Node) -> Dictionary:
 	var over: Array[Dictionary] = []
 	var late: Array[float] = []
+	var late_i: Array[int] = []
 	for i in _frame.size():
 		if _sim[i] < _rec_skip:
 			continue
 		late.append(_frame[i])
+		late_i.append(i)
 		if _frame[i] > 33.0 and over.size() < 20:
-			# a long frame with little process and render time was spent outside the game's work (present, the OS)
-			# tailMs, betweenMs, logicMs and drawMs split the frame (frame_probe.gd, true per frame); processMs is the monitor's
-			# once a second mean, kept for comparison only
-			over.append({"t": _sim[i], "ms": _frame[i], "coreMs": _core[i], "tailMs": _tail[i], "betweenMs": _between[i], "logicMs": _logic[i], "drawMs": _draw[i],
-				"renderCpuMs": _render[i], "physicsSteps": _steps[i], "tilesGone": _gone[i], "processFrames": _procs[i], "forcedDraws": _forced[i],
-				"realDraws": _real[i], "gpuMs": _gpu[i], "pipelineCompiles": _pipes[i], "processMs": _proc[i]})
+			over.append(_frame_entry(i))
+	# P2-228: the five longest frames after skipS with the same split, so a frame just under 33 ms can be named too
+	late_i.sort_custom(func(a: int, b: int) -> bool: return _frame[a] > _frame[b])
+	var worst: Array[Dictionary] = []
+	for k in mini(5, late_i.size()):
+		worst.append(_frame_entry(late_i[k]))
 	var count := 0
 	for ms in late:
 		count += 1 if ms > 33.0 else 0
@@ -487,7 +451,7 @@ func _record_stats(city: Node) -> Dictionary:
 		"split": {"tailMs": _pct(_tail), "betweenMs": _pct(_between), "logicMs": _pct(_logic), "drawMs": _pct(_draw),
 			"over12": {"tail": _count_over(_tail, 12.0), "between": _count_over(_between, 12.0), "logic": _count_over(_logic, 12.0), "draw": _count_over(_draw, 12.0)}},
 		"recording": _rec, "frames": _frame.size(), "simS": _sim[-1] if not _sim.is_empty() else 0.0, "skipS": _rec_skip,
-		"frameMs": _pct(late), "frameMsAll": _pct(_frame), "over33": count, "over33List": over,
+		"frameMs": _pct(late), "frameMsAll": _pct(_frame), "over33": count, "over33List": over, "worstList": worst, "pipelineCompiles": _pipe_total() - _pipes0, "pipelineCompilesAtStart": _pipes0,
 		"coreMs": _pct(_core), "attachMs": _pct(_attach), "processMs": _pct(_proc), "physicsMs": _pct(_phys), "renderCpuMs": _pct(_render),
 		"chunksMax": _chunks_max, "chunkFrames": _chunk_frames, "meshFrames": _mesh_frames, "mixedFrames": _mixed, "burstFrames": _burst,
 		"drawCalls": {"max": Stats.stats(_calls).max, "avg": Stats.mean(_calls)}, "heldMax": _held_max, "liveMax": _live_max,
