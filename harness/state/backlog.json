@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T05:16:15.818Z",
+  "updated": "2026-11-16T05:19:45.232Z",
   "phases": [
     {
       "id": "P0",
@@ -9108,7 +9108,8 @@
         "On a fresh play copy `npm run play -- --grey --quit-after 600` starts at Rafiq's stand in the auto with tiles loaded and no error; current.json names the verified sha",
         "The Grey test page shows how to play, the drives table, the chase table and the checks table from the report files, and changes when owner_drives.json changes",
         "Sending the six answers writes six inbox lines with source greytest (test) and shows them back on the page",
-        "Two shots kept in progress/; quick green"
+        "Two shots kept in progress/; quick green",
+        "The Grey test page lists the 10 to 15 spots worth driving closely (squeezed ground, invented roads, the big junctions, the open nature areas), each with a fly mode jump"
       ],
       "deps": [
         "P2-200",
