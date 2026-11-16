@@ -1368,3 +1368,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 19:38 [P2-216] done: Boot deadlock (worker loading a parked vehicle model waited on the main thread) fixed by warming parked models on the main thread; verify reports, samples and retries a hung boot. 30 of 30 boot-heavy runs after test:godot ok; quick 22/22.
 - 2026-11-16 19:38 [P2-217] added: Audit worker paths that create renderer resources (interior images, plot and landmark builders); give shoot and lookproof the boot hang sample and retry
 - 2026-11-16 19:38 [P2-217] start (attempt 1): Audit worker paths that create renderer resources (interior images, plot and landmark builders); give shoot and lookproof the boot hang sample and retry
+- 2026-11-16 20:08 [P2-129] done: Partial task state, debt list, gates fail on open partials; 8 tests, quick 12/12; orchestrator reran tests after merging main and marked the 13 legacy partials.

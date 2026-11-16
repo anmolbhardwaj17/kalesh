@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T14:08:29.189Z",
+  "updated": "2026-11-16T14:38:32.486Z",
   "phases": [
     {
       "id": "P0",
@@ -7250,13 +7250,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.441Z",
       "model": "sonnet",
       "order": 280,
-      "started": "2026-11-16T13:32:32.211Z"
+      "started": "2026-11-16T13:32:32.211Z",
+      "done": "2026-11-16T14:38:32.466Z",
+      "summary": "Partial task state, debt list, gates fail on open partials; 8 tests, quick 12/12; orchestrator reran tests after merging main and marked the 13 legacy partials.",
+      "commit": "03fe864a"
     },
     {
       "id": "P2-130",
