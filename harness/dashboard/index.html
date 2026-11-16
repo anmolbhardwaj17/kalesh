@@ -356,49 +356,35 @@
     .req { grid-template-columns: 1fr; }
     .req .thumb { width: 100%; height: 120px; }
   }
-  /* P2-227 Overview rows: grey test row, one line per builder with its processes under it, chips row, then the live shots.
-     Body text size (the page's own 14.5px, a little more on wide screens); two rows of four shots per lane. */
-  .strip { border: 1px solid var(--line); border-radius: 12px; background: var(--night); padding: 2px 16px; margin-bottom: 4px; font-size: 15px; line-height: 1.5; }
-  .strip .srow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 10px 0; min-width: 0; }
+  /* P2-224 Overview status strip: a few dense lines, then the live shots on the first screen. */
+  .strip { border: 1px solid var(--line); border-radius: 12px; background: var(--night); padding: 4px 14px; margin-bottom: 4px; font-size: 13px; }
+  .strip .srow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; padding: 7px 0; min-width: 0; }
   .strip .srow + .srow, .strip .agentrows { border-top: 1px solid var(--line); }
+  .strip .agentrows .srow + .srow { border-top: 1px dashed var(--line); }
   .strip .slab { color: var(--white); font-weight: 600; }
-  .strip .gks { display: flex; flex-wrap: wrap; gap: 3px 18px; align-items: baseline; }
-  .strip .gk b { font-family: var(--mono); font-weight: 500; color: var(--white); font-size: 14px; }
-  .strip .gruns2 { display: flex; gap: 6px; flex-wrap: wrap; }
-  .strip .gruns2 .chip { font-size: 13px; }
-  .strip .agentrows { padding: 4px 0; }
-  .strip .ablock { padding: 6px 0; min-width: 0; }
-  .strip .ablock + .ablock { border-top: 1px dashed var(--line); }
-  .strip .arow { display: flex; align-items: baseline; gap: 4px 12px; min-width: 0; padding: 0; }
+  .strip .gks { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
+  .strip .gk b { font-family: var(--mono); font-weight: 500; color: var(--white); font-size: 12.5px; }
+  .strip .gruns2 { display: flex; gap: 5px; flex-wrap: wrap; }
+  .strip .arow { flex-wrap: nowrap; align-items: center; }
   .strip .arow .atx { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone); }
+  .strip .arow .aprocs { flex: 0 1 auto; max-width: 34%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .strip .arow .aage { flex: none; }
-  .strip .adot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex: none; align-self: center; }
-  .strip .procl { display: flex; align-items: center; gap: 2px 10px; padding: 2px 0 0 20px; min-width: 0; font-size: 14px; color: var(--bone); }
-  .strip .procl .ptx { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .strip .procl .pst { flex: none; font-size: 12.5px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--mute); }
-  .strip .procl .pst.run { border-color: rgba(126,226,168,.4); color: #9be8bd; }
-  .strip .procl .pst.wait { border-color: rgba(242,163,58,.5); color: #f2a33a; }
-  .strip .procl .pa { flex: none; }
-  .strip .none .slab { font-weight: 600; }
-  .strip .chips { gap: 8px; padding: 12px 0 12px; }
-  .sc { font: inherit; font-size: 14.5px; color: var(--bone); background: var(--ink); border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .strip .adot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); flex: none; }
+  .strip .arow.none .slab { font-weight: 600; }
+  .strip .chips { gap: 6px; padding: 8px 0 6px; }
+  .sc { font: inherit; font-size: 12.5px; color: var(--bone); background: var(--ink); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
   .sc:hover { border-color: #4a4a4a; color: var(--white); }
   .sc.on { background: #1d1d1d; border-color: #5a5a5a; color: var(--white); }
   .sc.ok { border-color: rgba(126,226,168,.4); } .sc.warn { border-color: rgba(242,163,58,.4); } .sc.bad { border-color: rgba(255,95,86,.6); color: #ff9a93; }
-  .sc .muted { margin-left: 4px; font-size: 13px; }
+  .sc .muted { margin-left: 4px; }
   .spanel { border: 1px solid var(--line); border-radius: 12px; background: var(--ink); padding: 4px 14px 12px; margin: 8px 0; }
   .spanel h2 { margin: 10px 0 8px; font-size: 15px; }
   .spanel .grey { border: none; padding: 8px 0 0; margin: 0; background: none; }
   .spanel .fold { margin: 0; }
   h2.liveh { margin: 16px 0 2px; font-size: 15px; }
-  .shots.row4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 6px; }
+  .shots.row4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .shots.row4 figcaption { padding: 5px 8px; }
-  @media (max-width: 640px) {
-    .strip { font-size: 14.5px; }
-    .shots.row4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .strip .arow { flex-wrap: wrap; } .strip .arow .atx { white-space: normal; flex-basis: 80%; }
-    .strip .procl { flex-wrap: wrap; padding-left: 14px; } .strip .procl .ptx { white-space: normal; flex-basis: 100%; }
-  }
+  @media (max-width: 640px) { .shots.row4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .strip .arow { flex-wrap: wrap; } .strip .arow .atx { white-space: normal; flex-basis: 70%; } .strip .arow .aprocs { max-width: 100%; flex-basis: 100%; white-space: normal; } }
 </style>
 
 </head>
@@ -563,7 +549,7 @@ function liveStrip() {
   const fresh = (lane) => { const t0 = Date.parse(lane.since || ''); return isFinite(t0) ? (lane.items || []).filter((x) => x.t >= t0 - 1000) : []; };
   const part = (title, lanes) => {
     const rows = (lanes || []).map((lane) => {
-      const items = fresh(lane).sort((a, b) => b.t - a.t).slice(0, 8); if (!items.length) return '';
+      const items = fresh(lane).sort((a, b) => b.t - a.t).slice(0, 4); if (!items.length) return '';
       const head = `<div class="lanehead"><b>${esc(LANE_WORD[lane.lane] || lane.lane)}</b>${lane.task ? ' &middot; ' + esc(lane.task) : ''}${lane.what ? ' &middot; ' + esc(lane.what) : ''}${lane.since ? ` &middot; <span class="muted">${esc(spent(lane.since))}</span>` : ''}</div>`;
       return head + `<div class="shots row4">${items.map((x) => card(lane, x)).join('')}</div>`;
     }).join('');
@@ -867,28 +853,25 @@ function greyRow() {
   }
   return `<div class="srow grow" id="greyRow"><b class="slab">Grey test</b><span class="gks">${stats}</span><span class="gruns2">${run('grey_core_drive', 'Drive')}${run('grey_edges_push', 'Edge push')}</span></div>`;
 }
-const waitingProc = (p) => /waiting for the heavy lock/i.test(p.purpose || '');
-function procLine(p) {
-  const w = waitingProc(p); const name = String(p.purpose || '').replace(/\s*\(waiting for the heavy lock\)\s*$/i, '');
-  return `<div class="procl" data-proc-line="${p.pid}"><span class="ptx" title="${esc(`${name} (pid ${p.pid})${(p.children || []).length ? ', ' + p.children.join(', ') : ''}`)}">${esc(name)}</span><span class="pst ${w ? 'wait' : 'run'}">${w ? 'waiting for the heavy lock' : 'running'}</span><span class="muted small pa">${esc(ageWord(p.ageS))}</span></div>`;
-}
 function agentRows() {
   const T = S.strip || { agents: [], orphans: [], leftovers: 0 };
-  if (!T.agents.length && !T.orphans.length) return `<div class="ablock none"><div class="arow"><span class="slab">Builders</span><span class="muted">No agents running</span></div></div>`;
-  const blocks = T.agents.map((a) => `<div class="ablock" data-agent="${esc(a.name)}"><div class="arow"><span class="adot"></span><b class="slab">${esc(ROLE_WORD[a.role] || a.role)}</b><span class="atx">${esc(LANE_WORD[a.lane] || a.lane)}${a.task ? ` &middot; ${esc(a.task)}` : ''}${a.what ? ` &middot; ${esc(a.what)}` : ''}</span><span class="muted small aage">${esc(spent(a.since))}</span></div>${a.procs.map(procLine).join('')}</div>`);
-  if (T.orphans.length) blocks.push(`<div class="ablock" data-agent="orphans"><div class="arow"><b class="slab">Other processes</b><span class="muted small">not tied to a running agent</span></div>${T.orphans.map((p) => procLine({ ...p, purpose: `${p.task ? p.task + ': ' : ''}${p.purpose}` })).join('')}</div>`);
-  return blocks.join('');
+  if (!T.agents.length) return `<div class="srow arow none"><span class="slab">Agents</span><span class="muted">No agents running</span></div>`;
+  return T.agents.map((a) => {
+    const procs = a.procs.length ? `<span class="aprocs muted small" title="${esc(a.procs.map((p) => `${p.purpose} (${ageWord(p.ageS)}, pid ${p.pid})`).join('; '))}">running ${a.procs.map((p) => esc(p.purpose)).join(', ')}</span>` : '';
+    return `<div class="srow arow" data-agent="${esc(a.name)}"><span class="adot"></span><b class="slab">${esc(ROLE_WORD[a.role] || a.role)}</b><span class="atx">${esc(LANE_WORD[a.lane] || a.lane)}${a.task ? ` &middot; ${esc(a.task)}` : ''}${a.what ? ` &middot; ${esc(a.what)}` : ''}</span>${procs}<span class="muted small aage">${esc(spent(a.since))}</span></div>`;
+  }).join('');
 }
 function stripChips() {
   const T = S.strip; const c = T.chips; const rep = S.report;
   const ver = !rep ? scChip('verify', 'Verification: none yet', 'quiet') : scChip('verify', `Verification ${rep.ok ? 'passed' : 'failed'} <span class="muted small">${esc(rep.mode)}, ${esc(ago(rep.finishedAt))}</span>`, c.verify.tone);
+  const np = (S.processes?.live || []).length;
   const G = S.grey || {}; const gopen = (G.tasks || []).filter((t) => t.status !== 'done' && t.status !== 'skipped').length;
-  return [scChip('grey', `Grey test details<span class="muted"> ${gopen} open task${gopen === 1 ? '' : 's'}</span>`, 'quiet'), ver,
+  return [scChip('grey', `Grey test details<span class="muted small"> ${gopen} open task${gopen === 1 ? '' : 's'}</span>`, 'quiet'), ver,
     c.debt.n ? scChip('debt', `Debt ${c.debt.n}<span class="muted small"> oldest ${c.debt.oldestDays ? c.debt.oldestDays + ' d' : 'today'}</span>`, 'warn') : '',
     c.promises.n ? scChip('promises', `Promises ${c.promises.n}<span class="muted small"> oldest ${dayWord(c.promises.oldestDays)}</span>`, 'warn') : '',
     c.forced.n ? scChip('forced', `Overrides ${c.forced.n}`, 'warn') : '',
     c.signoffs.total ? scChip('signoffs', `Sign-offs ${c.signoffs.signed}/${c.signoffs.total}${c.signoffs.pending.length ? `<span class="muted small"> waiting: ${esc(c.signoffs.pending.join(', '))}</span>` : ''}`, c.signoffs.tone) : '',
-    T.leftovers ? scChip('procs', `Left over processes ${T.leftovers}`, 'warn') : '',
+    scChip('procs', `Processes ${np}${T.leftovers ? `<span class="muted small"> ${T.leftovers} left over</span>` : ''}`, T.leftovers ? 'warn' : 'quiet'),
   ].join('');
 }
 function verifyBlock() {
