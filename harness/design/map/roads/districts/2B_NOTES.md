@@ -3,6 +3,8 @@
 Task P2-186. Done 2026-11-16. Design data and drawings only: no game code, no bake, no tile was changed.
 Rules: `../ROAD_RULES.md` (sections 3, 7, 16 and 20 changed in this run). The run before: `PD_NOTES.md`.
 
+**2026-11-16, later: batch 2c is done (`2C_NOTES.md`).** The recommendations of section 6 are taken as decided, but for decision 2, which touches the map edge and waits for the owner. The four small sheet flaws of section 7 are fixed: the inset titles fit their panels, the stepwell block keeps its tile rectangle, the riverbank track has its label, and blend belts are one even tint. The Connaught Place numbers changed by that: 15 of 28 zone sides on a street line (was 18), 31 belts (was 30). Nothing else changed in the five district files.
+
 This run did three things, in this order:
 
 1. **The owner's four decisions of 2026-11-16** ("do what's best").
