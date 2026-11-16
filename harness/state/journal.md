@@ -1390,3 +1390,23 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 20:58 promise PR-3 added (by P2-139): I own the look call to the written standard (score 8, the Watch Dogs 2 bar, the owner's checklist); partial work merges only when clearly better with every gap a named follow-up
 - 2026-11-16 20:58 [P2-132] done: Promises list with inbox-ack gate, dashboard block with age; 5 tests, quick 12/12; orchestrator read the block, reran tests after merging main and backfilled the three promises.
 - 2026-11-16 20:58 [P2-131] start (attempt 1): Acceptance templates by task type, attached by task.mjs; weak open tasks fixed
+- 2026-11-16 21:12 [P2-218] added: Grey edges finish: shut-road reach, auto-passable posts, openMouths stub fix, A01 junction step, 34 unplaced closures, all 82 blocks reached (type bug)
+- 2026-11-16 21:16 mentor message mmwjfrxle handled: Stopped the leftover wait loops and the Cloudflare tunnel; the tunnel link no longer works.
+- 2026-11-16 21:17 [P2-219] added: Dashboard: Rules tab and Debt and Promises blocks cleaner
+- 2026-11-16 21:17 [P2-219] start (attempt 1): Dashboard: Rules tab and Debt and Promises blocks cleaner
+- 2026-11-16 21:17 mentor message mmwjft4s9 handled: Agreed. Task P2-219: Debt and Promises fold to one line on the Overview, and the Rules tab gets filter chips, a search box and one line per rule grouped by class.
+- 2026-11-16 21:22 [P2-219] done: Debt, Promises and overrides fold to one line; Rules tab with filter chips, search, one line per rule by class. 25 tests; orchestrator read the desktop shots and restarted the dashboard.
+- 2026-11-16 21:24 [P2-220] added: Rules: merge duplicates, then give the 20 most-hit not-enforced rules a real check
+- 2026-11-16 21:24 mentor message mmwjg2agt handled: Not too many for this game; the cost is in unenforced rules and duplicates. Added P2-220 (Sonnet, after the grey test): merge duplicates to about 200, then real checks for the 20 most-raised rules.
+- 2026-11-16 21:25 [P2-220] model: fable
+- 2026-11-16 21:25 mentor message mmwjg3x0n handled: P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.
+- 2026-11-16 21:25 mentor message mmwjg33ru handled: P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.
+- 2026-11-16 21:25 mentor message mmwj4noc9 handled: Done: idle slots ran the system fixes (P2-124, P2-097, P2-142, P2-114, P2-129, P2-130, P2-132; P2-131 running).
+- 2026-11-16 21:25 [P2-221] added: inbox-ack accepts an id that is not in the inbox
+- 2026-11-16 21:26 [P2-220] model: opus
+- 2026-11-16 21:26 mentor message mmwjg4263 handled: P2-220 runs on Opus, not Fable: it needs good judgement, not a core system build; Fable stays for the map.
+- 2026-11-16 21:26 [P2-220] model: fable
+- 2026-11-16 21:26 mentor message mmwjg4ylb handled: P2-220 runs on Fable, after the grey test.
+- 2026-11-16 21:43 [P2-222] added: Dashboard redesign for the owner's productivity (11 review points), with the old dashboard kept one click away
+- 2026-11-16 21:43 [P2-222] start (attempt 1): Dashboard redesign for the owner's productivity (11 review points), with the old dashboard kept one click away
+- 2026-11-16 21:43 mentor message mmwjgqf8j handled: Doing all 11 in P2-222. The old dashboard stays at /classic with a link both ways, and the change is one PR, so you can go back any time.
