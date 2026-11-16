@@ -159,3 +159,36 @@ export function forYouItems({ notices = [], phases = [], inbox = [], requests = 
   const badge = c.now + notices.length + waiting.length + unsigned;
   return { items: items.slice(0, max), more: Math.max(0, items.length - max), total: items.length, cards: c, playtests: waiting.length, badge };
 }
+
+// The Overview status strip (P2-224): the grey test, agents, processes, verification, debt, promises, overrides and sign-offs
+// squeezed into a few lines so the live shots sit on the first screen. Pure: dashboard.mjs passes the parsed state in.
+//   agents: one entry per running agent with the registered processes of its task folded in (matched by task id; a process with
+//           no task, or whose task no agent runs, stays in `orphans`), so no process line is lost.
+//   chips:  verify, debt, promises, forced, signoffs, each { n, label, tone } where tone is ok | warn | bad | quiet.
+export function statusStrip({ agents = [], processes = {}, report = null, debt = [], promises = [], forcedDeps = [], signoffs = [], now = Date.now() } = {}) {
+  const live = Array.isArray(processes.live) ? processes.live : [];
+  const taken = new Set();
+  const lines = (agents || []).map((a) => {
+    const procs = a.task ? live.filter((p) => p.task === a.task) : [];
+    procs.forEach((p) => taken.add(p.pid));
+    return { name: a.name, role: a.role, lane: a.lane, task: a.task || '', what: a.what || '', since: a.since || null, procs: procs.map((p) => ({ pid: p.pid, purpose: p.purpose, ageS: p.ageS, children: p.children || [] })) };
+  });
+  const orphans = live.filter((p) => !taken.has(p.pid));
+  const days = (t) => { const d = Date.parse(t || ''); return isFinite(d) ? Math.max(0, Math.floor((now - d) / 86400000)) : 0; };
+  const unsigned = (signoffs || []).filter((s) => !s.signed);
+  const chips = {
+    verify: report ? { ok: !!report.ok, mode: report.mode || '', at: report.finishedAt || null, tone: report.ok ? 'ok' : 'bad' } : { ok: null, mode: '', at: null, tone: 'quiet' },
+    debt: { n: (debt || []).length, oldestDays: Math.max(0, ...(debt || []).map((x) => days(x.at))), legacy: (debt || []).filter((x) => x.legacy).length, tone: (debt || []).length ? 'warn' : 'quiet' },
+    promises: { n: (promises || []).length, oldestDays: Math.max(0, ...(promises || []).map((x) => num(x.ageDays) ?? 0)), tone: (promises || []).length ? 'warn' : 'quiet' },
+    forced: { n: (forcedDeps || []).length, tone: (forcedDeps || []).length ? 'warn' : 'quiet' },
+    signoffs: { signed: (signoffs || []).length - unsigned.length, total: (signoffs || []).length, pending: unsigned.map((s) => s.label), tone: unsigned.length ? 'warn' : 'ok' },
+  };
+  return { agents: lines, orphans: orphans.map((p) => ({ pid: p.pid, purpose: p.purpose, task: p.task || '', lane: p.lane, ageS: p.ageS, children: p.children || [] })), leftovers: (processes.leftovers || []).length, chips };
+}
+
+// The newest `n` pictures of one live lane made since its task started, newest first (the Overview shows one row of four).
+export function freshShots(lane, n = 4) {
+  const t0 = Date.parse(lane?.since || '');
+  const items = (lane?.items || []).filter((x) => !isFinite(t0) || x.t >= t0 - 1000);
+  return items.slice().sort((a, b) => b.t - a.t).slice(0, Math.max(0, n));
+}

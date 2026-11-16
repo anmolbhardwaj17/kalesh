@@ -6,6 +6,7 @@ import path from 'node:path';
 import { PATHS, R, parseArgs, config } from './lib.mjs';
 import { npmRun } from './browser.mjs';
 import { loadDriver } from './driver.mjs';
+import { bootWithRetry } from './bootretry.mjs';
 
 const HELP = `shoot.mjs: screenshots of the game (target godot: the pinned Godot, windowed, with -- --debug --verify;
 target web: serves the build folder, public/ first for new assets)
@@ -53,14 +54,14 @@ async function main() {
     target = base + (str(args.url) ? str(args.url).replace(/^\//, '') : `index.html?${CFG.pageQuery}`);
     if (str(args.quality)) target += `${target.includes('?') ? '&' : '?'}quality=${encodeURIComponent(str(args.quality))}`;
   }
-  const { page, log } = await DRV.openPage(browser, target, { width: w, height: h, dpr: str(args.dpr) ? Number(args.dpr) : 1 });
-  const { waitReady, debugCall, runStep } = DRV;
+  // a hung boot (P2-216) is sampled into harness/reports/boot_hangs/ and booted once more (bootretry.mjs)
+  const { page, log, ready, bootRetry } = await bootWithRetry(DRV, () => DRV.openPage(browser, target, { width: w, height: h, dpr: str(args.dpr) ? Number(args.dpr) : 1 }), { label: `shoot-${str(args.out) || 'shot'}` });
+  const { debugCall, runStep } = DRV;
   const ctx = { page, shotsDir: PATHS.shots, shots: [], perf: null };
   const problems = [];
   const step = async (s) => { const r = await runStep(ctx, s); if (!r.ok) problems.push(r.error); else if (s.eval) console.log(`eval ${s.eval} => ${JSON.stringify(r.value) ?? 'undefined'}`); return r; };
   const xyz = (v) => v.split(',').map(Number);
   try {
-    const ready = await waitReady(page);
     if (!ready.ok) problems.push(ready.reason);
     else {
       if (str(args.load)) await step({ call: 'load', args: [str(args.load), str(args.opts) ? JSON.parse(str(args.opts)) : {}], timeout: 90000 });
@@ -91,6 +92,7 @@ async function main() {
     console.log(`${GODOT ? 'driver: godot,' : 'webgl:'} ${gl.renderer}${gl.software ? ' (software)' : ''}`);
     console.log(`screenshots:\n${ctx.shots.map((s) => '  ' + s).join('\n')}`);
     console.log(`state: ${st.ok ? JSON.stringify(st.value) : st.error}`);
+    if (bootRetry) console.log(`boot retried once: ${bootRetry.reason}${bootRetry.sample ? ` (main thread sample ${bootRetry.sample}: ${bootRetry.mainThread || '?'})` : ''}`);
     console.log(`console errors: ${log.errors.length}${log.errors.length ? '\n' + log.errors.slice(0, 10).map((e) => '  ' + e.text).join('\n') : ''}`);
     if (log.failedRequests.length) console.log(`failed requests:\n${[...new Set(log.failedRequests)].slice(0, 10).map((r) => '  ' + r).join('\n')}`);
     if (problems.length) console.log(`problems:\n${problems.map((p) => '  ' + p).join('\n')}`);

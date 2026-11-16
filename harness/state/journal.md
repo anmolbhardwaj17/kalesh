@@ -1415,3 +1415,12 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 22:03 [P2-193] partial: Edges and barriers built and holding, lane joins fixed by rule, 0 bare stubs, grey drive ok; reach not yet equal to the design (car 27 pieces, auto 136, two-wheeler 49), auto-passable posts, A01 step and 34 unplaced closures left (follow-up P2-218, lane map)
 - 2026-11-16 22:03 [P2-192] model: fable
 - 2026-11-16 22:03 [P2-192] start (attempt 1): Grey test 2: road heights right on the frame (slopes, clear heights, joins, tunnels and flyovers)
+- 2026-11-16 22:07 [P2-222] done: Dashboard redesign, all 11 review points; old page at /classic with links both ways; one PR for an easy revert. 93 tests; orchestrator read the Overview, Map health, Tasks and Missions shots and restarted 4488.
+- 2026-11-16 22:08 [P2-217] done: Worker path audit: stand-in shapes built on the CPU, worker safety test suite, boot hang retry in shoot and lookproof, bootloop; 30 of 30 boots, quick 15/15. Orchestrator reran typecheck and the retry test after merging main.
+- 2026-11-16 22:08 [P2-200] start (attempt 1): Grey test 10: fly mode with the 206 places, the map key, and no holes while driving and flying
+- 2026-11-16 23:05 [P2-223] added: Dashboard: stage panels retire by themselves (grey test panel leaves Overview after the final map sign-off) (type tooling)
+- 2026-11-16 23:05 mentor message mmwjjnwwv handled: Not yet: it always shows. Task P2-223 makes it leave Overview by itself after the final map sign-off, folded to one line in Map health.
+- 2026-11-16 23:07 mentor message mmwjjpafw handled: Removed the For you now box from Overview; the Needs you badge stays.
+- 2026-11-16 23:32 [P2-224] added: Dashboard Overview: compact status strip so the live shots show at first glance (type tooling)
+- 2026-11-16 23:32 [P2-224] start (attempt 1): Dashboard Overview: compact status strip so the live shots show at first glance
+- 2026-11-16 23:32 mentor message mmwjkmg90 handled: P2-224: one compact status area on top, then the live shots as one wide row per lane, checked at a half 4K window so they show without scrolling.

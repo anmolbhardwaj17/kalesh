@@ -20,6 +20,7 @@ import { execSync, spawnSync } from 'node:child_process';
 import { PATHS, ROOT, R, readJSON, writeJSON, nowISO, parseArgs, git, treeHash, TREE_RULE, powerInfo, config } from './lib.mjs';
 import { npmRun } from './browser.mjs';
 import { loadDriver } from './driver.mjs';
+import { bootWithRetry } from './bootretry.mjs';
 import { pickQuick, describePick, changedScenarioNames, useCommitFiles } from './quickset.mjs';
 import { frameTimeGate, loadText, perfSummary, perfTable, repeatList, runOrder } from './perfgate.mjs';
 import { checkVerifyArgs, scenarioNames, milestoneIds, VERIFY_BOOLEANS } from './cliguard.mjs';
@@ -129,29 +130,12 @@ function pageUrl(base, { quality, query = '', lockstep } = {}) {
 }
 
 async function freshPage(browser, base, opts = {}) {
-  const t0 = Date.now();
   // Godot: a fresh game run with the scenario's game args (godotdriver.mjs specArgs); web: the page URL with its params.
   const target = GODOT ? { quality: opts.quality, query: opts.query, lockstep: opts.lockstep, headless: opts.headless } : pageUrl(base, opts);
   const open = () => openPage(browser, target, { dpr: opts.dpr || 1, width: opts.viewport?.[0], height: opts.viewport?.[1] });
-  let { page, log } = await open();
-  let ready = await waitReady(page);
   // P2-216: a boot whose main thread hangs (the snapshots stop before ready) is sampled and booted once more, with the
   // reason printed and kept on the result (bootRetry), so the flake stays visible and the scenario still runs.
-  let bootRetry = null;
-  if (!ready.ok && ready.hung && !opts.noRetry) {
-    const label = opts.label || 'page';
-    const stamp = nowISO().replace(/[:.]/g, '-');
-    const sample = DRV.sampleHang ? DRV.sampleHang(page, path.join(ROOT, 'harness', 'reports', 'boot_hangs', `${label.replace(/[^a-zA-Z0-9_.-]/g, '_')}-${stamp}.txt`)) : null;
-    bootRetry = { reason: ready.reason, firstMs: Date.now() - t0, sample: sample?.file || null, mainThread: sample?.top || null };
-    console.log(`  boot retry ${label}: ${ready.reason}${sample ? `; main thread: ${sample.top || '?'} (${sample.file})` : ''}`);
-    await page.close().catch(() => {});
-    const t1 = Date.now();
-    ({ page, log } = await open());
-    ready = await waitReady(page);
-    if (!ready.ok) ready = { ...ready, reason: `${ready.reason} (after a boot retry; first boot: ${bootRetry.reason})` };
-    return { page, log, ready, loadMs: Date.now() - t1, bootRetry };
-  }
-  return { page, log, ready, loadMs: Date.now() - t0, bootRetry };
+  return bootWithRetry(DRV, open, { label: opts.label || 'page', noRetry: !!opts.noRetry });
 }
 
 /** A boot retry as a report line (report.bootRetries) and a warning. */

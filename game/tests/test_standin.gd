@@ -110,3 +110,44 @@ func test_seeded_and_not_mirrored() -> void:
 				t.ok(n.transform.basis.determinant() > 0.0, "%s: %s is not mirrored" % [layout, n.name])
 		a.free()
 		b.free()
+
+
+## P2-217: the CPU primitives are the engine's own (same vertices in the same order, same triangles), read back here
+## on the main thread where that is safe.
+func test_cpu_primitives_match_the_engine() -> void:
+	var Prims := preload("res://scenes/standin/prims.gd")
+	var cases := []
+	var bm := BoxMesh.new()
+	bm.size = Vector3(1, 2, 3)
+	cases.append(["box 1x2x3", Prims.box_arrays(Vector3(1, 2, 3)), bm])
+	for c: Array in [[32, 1.0], [10, 0.75], [4, 1.25], [12, 0.6], [6, 0.0]]:
+		var cm := CylinderMesh.new()
+		cm.bottom_radius = 1.0
+		cm.top_radius = float(c[1])
+		cm.height = 1.0
+		cm.radial_segments = int(c[0])
+		cm.rings = 0
+		cases.append(["cylinder %d taper %.2f" % [c[0], c[1]], Prims.unit_cyl(int(c[0]), float(c[1])), cm])
+	for seg in [6, 12, 32]:
+		var sm := SphereMesh.new()
+		sm.radius = 1.0
+		sm.height = 2.0
+		sm.radial_segments = seg
+		sm.rings = maxi(4, seg / 2)
+		cases.append(["sphere %d" % seg, Prims.unit_sphere(seg), sm])
+	for c: Array in cases:
+		var ours: Array = c[1]
+		var theirs: Array = (c[2] as PrimitiveMesh).get_mesh_arrays()
+		var v: PackedVector3Array = ours[Mesh.ARRAY_VERTEX]
+		var ev: PackedVector3Array = theirs[Mesh.ARRAY_VERTEX]
+		var n: PackedVector3Array = ours[Mesh.ARRAY_NORMAL]
+		var en: PackedVector3Array = theirs[Mesh.ARRAY_NORMAL]
+		var dv := 0.0
+		var dn := 0.0
+		if v.size() == ev.size():
+			for i in v.size():
+				dv = maxf(dv, v[i].distance_to(ev[i]))
+				# the engine stores normals octahedral-packed: about 1e-4 off
+				dn = maxf(dn, n[i].distance_to(en[i]))
+		t.ok(v.size() == ev.size() and dv < 1e-5 and dn < 2e-3 and ours[Mesh.ARRAY_INDEX] == theirs[Mesh.ARRAY_INDEX],
+			"%s: the CPU build is the engine's (%d/%d vertices, %.7f m, normals %.5f)" % [c[0], v.size(), ev.size(), dv, dn])

@@ -39,12 +39,13 @@ import path from 'node:path';
 import { ROOT, R, readJSON, writeJSON, nowISO, parseArgs, git, config } from './lib.mjs';
 import os from 'node:os';
 import { loadDriver } from './driver.mjs';
+import { bootWithRetry } from './bootretry.mjs';
 import { ballastPerf, ballastText } from './ballast.mjs';
 import { loadBudgets, judgeBudgets, SCENE_KINDS, DEFAULT_SCENE_KIND } from './perfbudget.mjs';
 
 /** The driver of kit.config.json "target" (driver.mjs): godot runs the pinned Godot, web the built page in Chromium. */
 const DRV = await loadDriver(config());
-const { npmRun, startServer, launch, openPage, waitReady, runStep } = DRV;
+const { npmRun, startServer, launch, openPage, runStep } = DRV;
 const GODOT = DRV.kind === 'godot';
 
 const args = parseArgs(process.argv.slice(2), { booleans: ['check', 'perf', 'no-build'] });
@@ -154,10 +155,11 @@ async function shootSet(name) {
       const t0 = Date.now();
       const query = typeof args.query === 'string' ? args.query : '';
       const target = GODOT ? { quality: v.quality, query } : `${server.url}index.html?${q}`;
-      const { page, log } = await openPage(browser, target, { width: v.size?.[0] || 1280, height: v.size?.[1] || 720 });
-      const ready = await waitReady(page);
+      // a hung boot (P2-216) is sampled into harness/reports/boot_hangs/ and booted once more (bootretry.mjs)
+      const { page, log, ready, bootRetry } = await bootWithRetry(DRV, () => openPage(browser, target, { width: v.size?.[0] || 1280, height: v.size?.[1] || 720 }), { label: `lookproof-${name}-${v.name}` });
       if (ready.ok && !meta.renderer && GODOT) Object.assign(meta, perfMeta({ gl, browser, hello: page.client?.hello }));
-      const loadMs = Date.now() - t0;
+      // the kept boot's own time (a retried boot's first, hung run is not load time)
+      const loadMs = bootRetry ? Date.now() - t0 - bootRetry.firstMs : Date.now() - t0;
       const ctx = { page, shotsDir: dir, shots: [], perf: null };
       let err = ready.ok ? null : ready.reason;
       for (const st of ready.ok ? v.steps : []) { const r = await runStep(ctx, st); if (!r.ok) { err = r.error; break; } }
@@ -173,8 +175,8 @@ async function shootSet(name) {
         } else err = `perf: ${r.error}`;
       }
       if (log.errors.length && !err) err = `${log.errors.length} console error(s): ${log.errors[0].text}`;
-      shots.views[v.name] = { file: `${v.name}.png`, at: nowISO(), query: q, error: err };
-      console.log(`  ${v.name}: ${err ? 'FAIL ' + err : 'ok'}${perf.rows[v.name] && args.perf ? ` (p95 ${perf.rows[v.name].frameP95?.toFixed?.(1) ?? '-'} ms, ${perf.rows[v.name].drawCalls ?? '-'} calls, ${perf.rows[v.name].verdict}; ${ballastText(ctx.perf?.gpuCost)}; capped gpu ${perf.rows[v.name].gpuP95Capped?.toFixed?.(1) ?? '-'} ms)` : ''}`);
+      shots.views[v.name] = { file: `${v.name}.png`, at: nowISO(), query: q, error: err, ...(bootRetry ? { bootRetry } : {}) };
+      console.log(`  ${v.name}: ${err ? 'FAIL ' + err : 'ok'}${bootRetry ? ` (boot retried once: ${bootRetry.sample || 'no sample'})` : ''}${perf.rows[v.name] && args.perf ? ` (p95 ${perf.rows[v.name].frameP95?.toFixed?.(1) ?? '-'} ms, ${perf.rows[v.name].drawCalls ?? '-'} calls, ${perf.rows[v.name].verdict}; ${ballastText(ctx.perf?.gpuCost)}; capped gpu ${perf.rows[v.name].gpuP95Capped?.toFixed?.(1) ?? '-'} ms)` : ''}`);
       if (err) bad++;
       await page.close();
     }
