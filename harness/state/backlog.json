@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T13:32:32.211Z",
+  "updated": "2026-11-16T14:08:17.926Z",
   "phases": [
     {
       "id": "P0",
@@ -9701,11 +9701,14 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-16T11:57:51.050Z",
-      "started": "2026-11-16T11:57:58.208Z"
+      "started": "2026-11-16T11:57:58.208Z",
+      "done": "2026-11-16T14:08:17.906Z",
+      "summary": "Boot deadlock (worker loading a parked vehicle model waited on the main thread) fixed by warming parked models on the main thread; verify reports, samples and retries a hung boot. 30 of 30 boot-heavy runs after test:godot ok; quick 22/22.",
+      "commit": "87bc8684"
     }
   ]
 }

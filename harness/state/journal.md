@@ -1365,3 +1365,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 18:38 [P2-114] start (attempt 1): Task state off task branches: no more backlog and journal merge conflicts
 - 2026-11-16 19:02 [P2-114] done: Task state in one shared state tree in the git common dir, pushed to main by every writer under a lock; task branches carry code and docs only. Test: three branches merged in a row with no state conflict and nothing lost. Orchestrator reran the test after merging main and switched the loop to it.
 - 2026-11-16 19:02 [P2-129] start (attempt 1): task.mjs partial state: one open partial per lane, gates fail on open partials
+- 2026-11-16 19:38 [P2-216] done: Boot deadlock (worker loading a parked vehicle model waited on the main thread) fixed by warming parked models on the main thread; verify reports, samples and retries a hung boot. 30 of 30 boot-heavy runs after test:godot ok; quick 22/22.
