@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T13:08:38.561Z",
+  "updated": "2026-11-16T13:32:23.157Z",
   "phases": [
     {
       "id": "P0",
@@ -6879,13 +6879,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T12:26:32.284Z",
       "model": "sonnet",
       "order": 310,
-      "started": "2026-11-16T13:08:38.560Z"
+      "started": "2026-11-16T13:08:38.560Z",
+      "done": "2026-11-16T13:32:23.139Z",
+      "summary": "Task state in one shared state tree in the git common dir, pushed to main by every writer under a lock; task branches carry code and docs only. Test: three branches merged in a row with no state conflict and nothing lost. Orchestrator reran the test after merging main and switched the loop to it.",
+      "commit": "1c1bc1d2"
     },
     {
       "id": "P2-115",
