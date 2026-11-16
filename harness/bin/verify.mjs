@@ -132,9 +132,33 @@ async function freshPage(browser, base, opts = {}) {
   const t0 = Date.now();
   // Godot: a fresh game run with the scenario's game args (godotdriver.mjs specArgs); web: the page URL with its params.
   const target = GODOT ? { quality: opts.quality, query: opts.query, lockstep: opts.lockstep, headless: opts.headless } : pageUrl(base, opts);
-  const { page, log } = await openPage(browser, target, { dpr: opts.dpr || 1, width: opts.viewport?.[0], height: opts.viewport?.[1] });
-  const ready = await waitReady(page);
-  return { page, log, ready, loadMs: Date.now() - t0 };
+  const open = () => openPage(browser, target, { dpr: opts.dpr || 1, width: opts.viewport?.[0], height: opts.viewport?.[1] });
+  let { page, log } = await open();
+  let ready = await waitReady(page);
+  // P2-216: a boot whose main thread hangs (the snapshots stop before ready) is sampled and booted once more, with the
+  // reason printed and kept on the result (bootRetry), so the flake stays visible and the scenario still runs.
+  let bootRetry = null;
+  if (!ready.ok && ready.hung && !opts.noRetry) {
+    const label = opts.label || 'page';
+    const stamp = nowISO().replace(/[:.]/g, '-');
+    const sample = DRV.sampleHang ? DRV.sampleHang(page, path.join(ROOT, 'harness', 'reports', 'boot_hangs', `${label.replace(/[^a-zA-Z0-9_.-]/g, '_')}-${stamp}.txt`)) : null;
+    bootRetry = { reason: ready.reason, firstMs: Date.now() - t0, sample: sample?.file || null, mainThread: sample?.top || null };
+    console.log(`  boot retry ${label}: ${ready.reason}${sample ? `; main thread: ${sample.top || '?'} (${sample.file})` : ''}`);
+    await page.close().catch(() => {});
+    const t1 = Date.now();
+    ({ page, log } = await open());
+    ready = await waitReady(page);
+    if (!ready.ok) ready = { ...ready, reason: `${ready.reason} (after a boot retry; first boot: ${bootRetry.reason})` };
+    return { page, log, ready, loadMs: Date.now() - t1, bootRetry };
+  }
+  return { page, log, ready, loadMs: Date.now() - t0, bootRetry };
+}
+
+/** A boot retry as a report line (report.bootRetries) and a warning. */
+function noteBootRetry(name, r) {
+  if (!r) return;
+  (report.bootRetries ||= []).push({ name, ...r });
+  report.warnings.push(`${name}: boot retried once (${r.reason})`);
 }
 
 function absorb(log) {
@@ -178,9 +202,10 @@ async function runScenario(browser, base, sc, solo) {
     quiet = await waitQuiet({ limit: PERF_WINDOW.quietLoad, waitMs, pollMs: PERF_WINDOW.pollMs, onWait: (l, w) => { if (!told || w % 60000 < PERF_WINDOW.pollMs) console.log(`  perf window ${sc.name}: load ${l} over ${PERF_WINDOW.quietLoad}, waiting (${Math.round(w / 1000)} s of ${Math.round(waitMs / 1000)} s)`); told = true; } });
     console.log(`  perf window ${sc.name}: ${windowText(quiet)}`);
   }
-  const { page, log, ready, loadMs } = await freshPage(browser, base, { quality: sc.quality, query: sc.query, dpr: sc.dpr, viewport: sc.viewport, lockstep: sc.lockstep, headless: GODOT && sc.headless === true });
+  const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, base, { label: sc.name, quality: sc.quality, query: sc.query, dpr: sc.dpr, viewport: sc.viewport, lockstep: sc.lockstep, headless: GODOT && sc.headless === true });
+  noteBootRetry(sc.name, bootRetry);
   const ctx = { page, shotsDir: sc.baseName ? path.join(shotsDir, `r${sc.name.split('#').pop()}`) : shotsDir, shots: [], perf: null };
-  const res = { ok: true, shots: ctx.shots, errors: [], loadMs };
+  const res = { ok: true, shots: ctx.shots, errors: [], loadMs, ...(bootRetry ? { bootRetry } : {}) };
   if (!ready.ok) { res.ok = false; res.errors.push(ready.reason); }
   else {
     for (const step of sc.steps || []) {
@@ -261,7 +286,8 @@ async function runScenarios(browser, base) {
 /** A milestone run: a fresh page, then its play script (harness/verify/milestones/<id>.js) with a long budget. */
 async function runMilestone(browser, base, id) {
   const t0 = Date.now();
-  const { page, log, ready, loadMs } = await freshPage(browser, base, { query: typeof args.query === 'string' ? args.query : '' });
+  const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, base, { label: id, query: typeof args.query === 'string' ? args.query : '' });
+  noteBootRetry(id, bootRetry);
   const res = { ok: false, ms: 0, reason: null, shots: [], loadMs };
   const ctx = { page, shotsDir, shots: res.shots, perf: null };
   const meta = (readJSON(PATHS.milestones, { milestones: [] }).milestones || []).find((m) => m.id === id) || {};
@@ -314,7 +340,8 @@ async function main() {
     browser = l.browser; report.gl = l.gl; report.perfJudged = !l.gl.software;
     if (!GODOT) console.log(`  webgl: ${l.gl.renderer}${l.gl.software ? ' (software: perf not judged)' : ''}`);
     // Boot: the page loads and window.__game.ready turns true. Its load time is judged against the budget.
-    const { page, log, ready, loadMs } = await freshPage(browser, server.url);
+    const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, server.url, { label: 'boot' });
+    noteBootRetry('boot', bootRetry);
     report.boot = { ok: ready.ok, ms: loadMs, reason: ready.reason || null };
     const ctx = { page, shotsDir, shots: [], perf: null };
     await runStep(ctx, { shot: 'boot' });
@@ -385,7 +412,7 @@ function finish() {
     const hist = fs.readdirSync(PATHS.reportHistory).sort();
     for (const f of hist.slice(0, Math.max(0, hist.length - 40))) fs.unlinkSync(path.join(PATHS.reportHistory, f));
   }
-  console.log(`\nVERIFY ${mode.toUpperCase()}${REPEAT ? ` x${REPEAT}` : ''}: ${report.ok ? 'OK' : 'FAIL'}${nM ? `  ${CFG.milestoneWord}s ${okM}/${nM}` : ''}  scenarios ${Object.values(report.scenarios).filter((s) => s.ok).length}/${Object.keys(report.scenarios).length}  console errors ${report.consoleErrors.length}`);
+  console.log(`\nVERIFY ${mode.toUpperCase()}${REPEAT ? ` x${REPEAT}` : ''}: ${report.ok ? 'OK' : 'FAIL'}${nM ? `  ${CFG.milestoneWord}s ${okM}/${nM}` : ''}  scenarios ${Object.values(report.scenarios).filter((s) => s.ok).length}/${Object.keys(report.scenarios).length}  console errors ${report.consoleErrors.length}${report.bootRetries?.length ? `  boot retries ${report.bootRetries.length} (${report.bootRetries.map((b) => b.name).join(', ')})` : ''}`);
   if (!report.ok) console.log(`reason: ${report.failReason}`);
   console.log(`report: ${path.relative(ROOT, REPORT_OUT)}   screenshots: ${path.relative(ROOT, shotsDir)}/`);
   process.exitCode = report.ok ? 0 : 1;

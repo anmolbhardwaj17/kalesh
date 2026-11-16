@@ -87,6 +87,26 @@ static func parked_pick(kind: String, seed: int, kit := "") -> Dictionary:
 	return pick("parked", kind, kit, r)
 
 
+## Loads every model a table can pick, with its parked bands, on the calling thread: the MAIN thread, before any tile
+## worker asks (P2-216). A model loaded on a tile worker makes textures and meshes there, which waits for the main
+## thread to flush the renderer, while the other workers wait on its per-id lock: with the main thread waiting on the
+## worker pool at the same time the boot hung for good (8 of 8 boots at rajpath_india_gate). Answers the ids loaded.
+static func warm(table := "parked") -> Array:
+	var ids := {}
+	for kind: String in (data().get(table, {}) as Dictionary):
+		for kit: String in (data()[table][kind] as Dictionary):
+			for id: String in (data()[table][kind][kit] as Dictionary):
+				if not id.begins_with("_"):
+					ids[id] = true
+	var out := []
+	for id: String in ids:
+		var m := VehicleModels.model(id)
+		if not m.is_empty():
+			VehicleModels.parked_bands(m)
+			out.append(id)
+	return out
+
+
 ## True when the parked table has a mix for the kind (P2-096: taxis, vans and the rest that may draw from models).
 static func has_parked(kind: String) -> bool:
 	return ((data().get("parked", {}) as Dictionary).get(kind, {}) as Dictionary).size() > 0
