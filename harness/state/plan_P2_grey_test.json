@@ -1,0 +1,272 @@
+[
+  {
+    "phase": "P2",
+    "title": "Grey test 1 (core): the whole frame's roads baked into one drivable grey world",
+    "desc": "Map work, allowed under MAP DESIGN FIRST. Read harness/design/map/roads/GREY_TEST_BRIEF.md first (sections 1, 2 and 4), then STAGE4_GREY_TEST.md and FINAL_MAP.md section 8. Add a bake stage `frame` (harness/data/districts.json stages) whose graph step reads harness/design/map/roads/final_network.json in place of map data. Inside the pilot the baked lane model stays exactly as it is (bake 05c52eb0ac566f; pieces with src 'baked pilot' are not rebuilt, only their status and access ride on top). Outside the pilot build the lane model from each piece's `pts`: pair the two one-way pieces of a divided road with `main_network.json centreLines`; width from `widthM` or the class defaults of the brief; `level` and `structure` feed the elevation solve with the design heights as targets (flyover +7, second level +14, the Barapullah +10, a river bridge +9, an underpass -6, the Terminal 3 departures deck +9); the add patches (drawn streets, ramps, the slips SX01 to SX21, U-turn gaps, median crossings) are built like any frame road. This task builds the pieces with status open, drive, set and closed (decks). Backdrop lanes and closure objects are the next task. Ground: the one ground model (tools/bake/heights.ts oneGround) for every frame tile, sampled through roads/warp.json so real ground lands where the warp puts it; structures stand on it through the elevation solve. Coordinates: the design files are km from India Gate, x east, y north; game X = x * 1000 and Z = -y * 1000, added to the pilot's pivot (India Gate keeps its world position of districts.json; nothing in the pilot moves; no mirroring, no flips, no negative scale). Tiles go to their own gitignored folder with a tiles hash and stream through the existing world stream. Game: a `--grey` game arg loads the frame tile set with one flat grey road and ground material, no kits, no props, no plots, no vegetation, and spawns the auto at Rafiq's stand on Janpath (CP-05). Report: harness/reports/greytest/frame_bake.json (pieces in and out by status and source, the pilot joins, gate counts). Core system task: do this one thing well; closures, blocks, water, rail, Metro, drives and checks are separate tasks. Self-check tier. Keep one before and after render of a fixed site for the progress album.",
+    "accept": [
+      "`npm run bake -- frame` run twice writes identical tile hashes; frame_bake.json shows every open, drive, set and closed piece of final_network.json built, by status and source (0 dropped, or each one listed with its reason)",
+      "The pilot is untouched: its lane graph and centre lines are byte for byte those of bake 05c52eb0ac566f, and each of the 66 pilot joins meets its frame road within 0.05 m in plan and 0.15 m in height (list printed)",
+      "Frame gate counts (open ports, floating ends, overlapping road faces, broken lane continuity) are 0, or each one is explained in gate_explanations.json",
+      "Position tests pass: India Gate at the pivot; Terminal 3 west of it, Laxmi Nagar east, Qutub Minar south and Cyber City south-west, each within 5 m of its warp position; a test finds no negative scale and no axis flip",
+      "The game run with --grey opens the grey world, and scenario grey_core_drive (inputs only) drives a car from Kashmere Gate to Cyber City and back on the road surface without falling, leaving the road or stalling; typecheck, npm test and quick green"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "fable"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 2: road heights right on the frame (slopes, clear heights, joins, tunnels and flyovers)",
+    "desc": "Map work. STAGE4 automatic checks Ground, Road slope, Auto on ramps, Clear height, No step at a join, Tunnel routes and Flyover routes; GREY_TEST_BRIEF section 2. The design has no heights: the elevation solve on the one ground sets them. Run the checks over the frame and fix what fails in the solve inputs or the data, never by moving a mesh by hand. Limits: grade 6% on main roads, 8% on ramps, 12% in lanes; clear height 5.5 m over a road, 6.5 m over rail, 5 m in a tunnel or underpass; ground change within the one ground limits (0.22 m in 25 m, 0.8 m in 100 m); no step over 0.15 m where a frame road meets a pilot road. Look hard at: the two touch-downs of the Barapullah by the stadium (ramps of 200 m), its east decks SX02 to SX07 at +10 m with their 235 m ramps, the Mehmaanpur flyover and its four slips, the AIIMS loops, Dhaula Kuan, the 22 interchanges, the three river bridges, the Cyber City underpasses, the Terminal 3 deck. A scripted driver (inputs only) drives every flyover, tunnel and underpass end to end both ways, and the at-grade road beside each flyover, and takes the auto up every ramp. Writes harness/reports/greytest/heights.json with each stretch, crossing and join and its number. Self-check tier.",
+    "accept": [
+      "heights.json: 0 stretches over the grade limits, 0 crossings under the clear heights, 0 joins with a step over 0.15 m, ground change inside the limits on every frame tile; or each exception listed with its reason and a decisions.md line",
+      "Scenario grey_structures drives every flyover, tunnel and underpass of the frame both ways (names from the pieces with level not 0) and the at-grade route beside each flyover: 0 blocked (list printed)",
+      "The auto holds 30 km/h or more up every ramp (list with the slowest five)",
+      "The 15 tight curves and the lane mouths on the four drawn ramp feet (FINAL_MAP.md section 8, items 4 and 6) are each fixed, or listed as accepted with the measured radius",
+      "typecheck, npm test and quick green"
+    ],
+    "deps": ["#1", "P2-190"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 3: exits, closed arms, side closures and backdrop lanes; the map edge and reach checks",
+    "desc": "Map work. GREY_TEST_BRIEF section 4, ROAD_RULES.md sections 10 and 17. Build from final_network.json: the 4 exits (X1 Gurugram toll plaza, X2 Badarpur border post, X3 Ghazipur border naka, X4 GT Road naka) as plain booths on the edge line, where the player is turned back and the carriageways beyond stay for through traffic (X1 at its U-turn line GG-U1 88 m before the booths; X3 at the Mother Dairy Road junction 180 m before the booths; X2 and X4 at the booths); the 13 closed arms as plain barricades in their 30 m mouths with the reason as floating text; the 2098 side closures as a plain grey gate, wall or barricade by `kind`; the 95 gates; pieces with status `set` shut by a wall or a gate (a debug key opens every set); backdrop pieces as flat grey lane strips behind their closures, with no lane model; closed decks seen and never drivable. Access by vehicle (`access`, `carAllowed`): a lane shut to cars has a bollard pair the auto and the two-wheeler pass, a gali shut to autos likewise. Checks, written to harness/reports/greytest/edge_reach.json: Map edge (every road that reaches the edge polygon of roads/edge.json ends at an exit or a listed arm; nothing beyond the edge can be reached on foot or by vehicle) and Reach (a scripted car, auto and two-wheeler each reach every walkable block from every other on the roads they may use; no drive-through road ends in a bare stub). Self-check tier.",
+    "accept": [
+      "Counts built equal the data: 4 exits, 13 closed arms, 2098 side closures, 95 gates, each within 2 m of its listed place (report); every closed arm shows its reason text",
+      "Map edge check: 0 leaks. A scripted car, auto, two-wheeler and walker pushed at each exit, each closed arm and 40 sampled side closures cannot pass (list); only the 3 ramps of exit X4 pass the edge line",
+      "Reach check: car, auto and two-wheeler networks are 1 part each and reach all 82 blocks; 0 bare stubs; the 6.192 km at exits and closed arms is listed as by design",
+      "Player-height shots of the four exits and four closed arms read by the builder; typecheck, npm test and quick green"
+    ],
+    "deps": ["#1"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 4: the scripted driver, and every trip and loop timed against drive_times.json",
+    "desc": "Map work. STAGE4 'Timed drives' and GREY_TEST_BRIEF section 3. A scripted driver (inputs only, through the hooks) that follows a route on the lane graph of the grey world at the design's average speeds by road kind (roads/drive_times.json speedsKmh), obeying the one-way sense and what each vehicle may use. It drives every trip of `trips` and `tripsTheWayBack` by car and by auto (start and end from harness/design/map/tools/world.mjs playPos), the 15 `loops`, Bittu's morning (home to the ITO stand, and on to the CP stand) and the M01 pair (by the gali of Kagazi Bazaar, and held to the main road). Results go to harness/reports/greytest/drives.json beside the design's numbers and the road map's numbers (FINAL_MAP.md section 6), with km, minutes and the difference. These numbers come first because a miss here is a data change (STAGE4 decision points: the far factor, a corridor length) that would send the bake round again. Self-check tier.",
+    "accept": [
+      "drives.json has every trip (23 and their ways back), every loop (15), Bittu's morning and the M01 pair, each with design, road map and driven minutes; 0 not found",
+      "End to end by car (Kashmere Gate to Cyber City and back; Laxmi Nagar to Cyber City and back) is printed against the 12 to 15 minute target; every trip's driven time is within 10% of its road map time, or the trip is listed with the reason",
+      "The driver never leaves the road surface, drives the wrong way or uses a piece its vehicle may not use: 0 violations over all runs",
+      "typecheck, npm test and quick green"
+    ],
+    "deps": ["#2", "#3"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 5: every mission leg timed, and the travel budget check",
+    "desc": "Map work. STAGE4 timed drives item 2 and the Travel budget check. The scripted driver drives all 73 legs of drive_times.json `missionLegs` in mission order in the right vehicle (28 by auto, the rest by scooter and car; the route of each leg is in roads/drive_lines.json; a mission may use its own set; M40 uses lanes of 3 m and more). The check fails any auto leg over 5 minutes and any other leg over 6, apart from the one long journey an act may have (M12 leg 3, limit 10). Known on paper: M01 leg 2 at 5.6 min and M21 leg 1 at 5.1 min. Drive both sides of each owner choice so he sees numbers (FINAL_MAP.md section 9, questions 2 and 3): M01 with the hail moved 250 m down Netaji Subhash Marg, M21 started at the mouth of the bazaar street. Results are added to harness/reports/greytest/drives.json, with a table image for the dashboard. Self-check tier.",
+    "accept": [
+      "73 legs driven, 0 not found; each with its vehicle and its design, road map and driven minutes",
+      "Travel budget: the legs over the limit are printed; for M01 leg 2 and M21 leg 1 the alternative start is driven too and both numbers are shown",
+      "Auto legs inside the pilot: driven against design minutes printed per leg and as a median (the 20% decision point of STAGE4)",
+      "typecheck, npm test and quick green"
+    ],
+    "deps": ["#4"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 6: blocks as slabs, buildings as boxes, and the colour modes",
+    "desc": "Map work. STAGE4 'Blocks' and 'On screen'. Every block of harness/design/map/block_sheet.json (82) as a flat slab on the ground over its tiles, coloured by tier (red walkable, purple set, amber strip), with its id and name as floating text. Buildings as plain boxes by height class from the building zone of the district files (roads/districts/<ID>.json zones and belts): 1 storey 4 m, low 8 m, mid 14 m, high 30 m, tower 80 m. Inside the pilot the baked footprints as they are, flat grey. Outside it, boxes on a simple grid along the road frontage, set back from every road and closure, never on a road, a rail line or water. Backdrop as darker boxes with collision only at the road edge. One key cycles the colour mode: by tier, by district, by first act (MAP_DESIGN.md 'Build order by act'), by building type. On screen: the block, district, tier and purpose line of where the player is. Self-check tier.",
+    "accept": [
+      "82 block slabs with id, name and tier colour; the on-screen line shows the right block and purpose at 12 sampled places (scenario)",
+      "0 boxes overlap a road, a rail line, water or a closure mouth (test over the whole frame); box heights follow the zone of their ground (sample table printed)",
+      "The four colour modes switch with one key and are read in four top-view shots taken from fly mode",
+      "Frame time p95 while driving NH-48 at 140 km/h and the old city at 40 km/h is under 16.6 ms on this machine (load quoted); typecheck, npm test and quick green"
+    ],
+    "deps": ["#1"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 7: landmark stand-ins, water, green and the monsoon toggle; compass and sightline checks",
+    "desc": "Map work. STAGE4 'Landmarks', 'Water' and 'The edge and the gaps'. A stand-in for each of the 41 landmarks of harness/design/map/tools/design_geo.mjs LANDMARKS (checked in roads/places_check.json) at its place, footprint and height, in one flat colour with its name as floating text: India Gate, the dome, the Red Fort wall, the mosque, the CP flag, Vikas Minar, the Barakhamba towers, the Civic Centre tower, Humayun's dome, Qutub Minar, the Hanuman statue, the Shiv Murti, the control tower, the Cyber City towers, the Loha Pul trusses and the rest. Water from roads/frame_layers.json and the pilot bake as flat blue (the river, canals, the lake, the tanks); the floodplain flat green; forest and green as green slabs; closed land in its own grey. The monsoon toggle (one key): the flood points of design_geo.mjs HYDRO (kind flood: the Minto Bridge underpass, the Tilak Bridge underpass, the ITO crossing, the Pragati Maidan tunnel mouths, the Laxmi Nagar lanes, the Bela basti, the AIIMS subway, the Dhaula Kuan underpass, the Cyber City underpasses) and the Loha Pul danger mark fill to their flood level, from a data file the game reads; a flooded underpass or tunnel is closed to vehicles and the river rises under the bridges and over the Khadar tracks. Checks to harness/reports/greytest/landmarks_water.json: Placement, Compass landmarks (from sample points every 100 m on every kept road, one or more compass landmarks in view), Sightlines (the ten SIGHTLINES clear of boxes from their start points), Water (no road below water level except the flagged places in the monsoon state) and Bridges (each open bridge driven both ways, its deck above the monsoon water level). Self-check tier.",
+    "accept": [
+      "41 stand-ins, each within its placement limit and on the right side of India Gate, each with its name floating above it",
+      "Monsoon toggle: the flagged places fill and their routes close; with it off 0 road points are under water; every open bridge deck is above the monsoon level and is driven both ways (list)",
+      "Compass check: the blind stretches are listed and drawn on a map image; sightlines 10 of 10 clear, or each blocked one listed with the box that blocks it",
+      "Top-view shots dry and in the monsoon state read by the builder; typecheck, npm test and quick green"
+    ],
+    "deps": ["#6", "#2"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 8: rail as strips, eight box trains on a timetable, and the two level crossings",
+    "desc": "Map work. STAGE4 'Rail' and STAGE1_OVERVIEW.md section 5. Tracks outside the pilot from roads/main_network.json `rail` as flat strips on the one ground (raised and cutting stretches by their level); the pilot's tracks as baked. A timetable data file for eight train sets (one engine box and a rake of boxes each) that between them cover the main line, the Loha Pul line and the ring railway, on the day clock, with at most three near the player. The Loha Pul with its two decks: rail above, the narrow road below. The two level crossings of final_network.json `levelCrossings` (Chhota Phatak on Rangrez Gali, the Yard Phatak on the yard lane) with gates that close before a train and open after it; a two-wheeler can duck under the boom, a car cannot. Checks to harness/reports/greytest/rail.json: Level crossings and Trains of STAGE4. Self-check tier.",
+    "accept": [
+      "Each of the eight train sets completes its loop in a sped-up run; none passes through a closed road, a structure or another train (scenario grey_trains)",
+      "At each crossing the gates close before the train and open after it; a scripted vehicle is never trapped between the booms, can wait, and can go round by the flyover (scenario grey_phatak, both crossings)",
+      "Clear height of 6.5 m holds at every road over rail in the frame, and a scenario drives the lower deck of the Loha Pul while a train crosses above",
+      "typecheck, npm test and quick green"
+    ],
+    "deps": ["#2"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 9: the Metro layer in grey, and fast travel between gates",
+    "desc": "Map work. STAGE4 'The Metro', STAGE1_OVERVIEW.md section 4, roads/metro.json (one chain per line with the level of each stretch, portals, stations with gate and built flags). Viaducts as plain decks on pillars where a line is raised; nothing is built underground, only the gates. The 27 gates as named boxes at their places; the stations with no gate as plain shells; the three built stations (Connaught Place, Kagazi Bazaar, Laxmi Nagar) as larger named boxes. Fast travel: a key press at a gate opens the list of gates by line; picking one moves the player to that gate with a one second fade; the vehicle stays behind. Pillars stand clear of every lane. Self-check tier.",
+    "accept": [
+      "27 gates and one chain per line as in metro.json (counts printed, each gate within 60 m of its line); 0 pillars inside a lane polygon; 5.5 m clear under every viaduct over a road",
+      "Scenario grey_metro: fast travel from the Connaught Place gate to Laxmi Nagar, Cyber City and Terminal 3 and back; each arrival stands on walkable ground at the gate with tiles loaded and no hole, in under 5 s",
+      "A top-view shot of the Blue Line across the river and a player-height shot under the viaduct beside MG Road read by the builder; typecheck, npm test and quick green"
+    ],
+    "deps": ["#2"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 10: fly mode with the 206 places, the map key, and no holes while driving and flying",
+    "desc": "Map work. GREY_TEST_BRIEF section 5 and fly mode (P2-183, decisions.md 2026-11-16). The grey world joins the `fly_world` group with its own places: copy harness/design/map/roads/grey_fly_places.json (206 places: the 41 landmarks, the 4 exits, the closed arms, 12 interchanges, the hand repairs, the edge stretches that moved, the 21 drive anchors and the 82 blocks) to game/data/ under the name the grey world loads, in the format of game/data/fly_places.json (x and z in metres, headingDeg, heightM), shifted by the pilot's pivot. F8, M and T work as in the city. The map key shows the design map (roads_final_overview) with the player's position and heading on it. Streaming over the whole frame: tiles load round the player and round the fly camera with no hole at car speed on NH-48 and at fly speed, and memory stays flat over a long drive. A precision probe at Cyber City and Terminal 3, the farthest places from the world origin, gives the number P7-002 (floating origin) needs. Perf lines are judged in the perf window of P2-108. Self-check tier.",
+    "accept": [
+      "Scenario grey_fly_places: a jump to each of the 206 places loads the ring with no hole within 3 s (any slower one listed with its time)",
+      "Scenario grey_no_holes: the end to end drive, the far loop and the river loop by the scripted car, and a fly pass along the whole edge at 250 m/s: 0 holes (a ray down from the vehicle or camera always hits ground or road), 0 frames over 33 ms in a quiet window, memory growth under 10% over the run",
+      "The map key shows the player within 20 m of the true position at 6 places (scenario); vertex jitter at Cyber City and Terminal 3 is measured and printed, and noted on P7-002",
+      "typecheck, npm test and quick green"
+    ],
+    "deps": ["#6", "#3", "P2-189", "P2-108"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 11: the drives menu, the stopwatch and the owner's own timed drives",
+    "desc": "Map work. STAGE4 'On screen' and 'Timed drives' for the player. A drives menu on one key, usable by keyboard: the end to end drive, Bittu's morning, the M01 pair, then every trip, loop and mission leg in groups. Picking one puts the player at the start in the right vehicle (auto, scooter or car), shows the end marker and the route line, starts the stopwatch and records the time on arrival to harness/reports/greytest/owner_drives.json beside the design and scripted numbers. Always on screen: the stopwatch, the road km driven and the average speed. Records survive leaving the game. Self-check tier.",
+    "accept": [
+      "Scenario grey_drive_menu opens the menu by keyboard, starts three drives (end to end by car, Bittu's morning by auto, one M43 leg), reaches each end by inputs and finds three records in owner_drives.json with the right vehicle, km and minutes",
+      "The route line follows the lane graph and the end marker is visible from 300 m (two shots read by the builder)",
+      "Stopwatch, km and average speed agree with the hooks within 1% over a 2 km drive",
+      "typecheck, npm test and quick green"
+    ],
+    "deps": ["#4"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 12: the chase loop test, both ways",
+    "desc": "Map work. STAGE4 'The chase loop test' and STAGE3_PLAY.md section 5. For the CP circles, the ITO figure of eight, the station loop and the old city wall loop: a grey runner car drives the loop at chase speed on the lane graph and leaves it by one of its ways out when pressed. The player chases as the cop in the car. The test records how long the chase was held, where the runner left the loop, and whether a barricade call at the loop's named points (real junctions on the loop) stops it. Then the reverse: the player runs and three grey cars chase. A scripted chaser and a scripted runner stand in for the player, so there is a number before he drives. Results to harness/reports/greytest/chases.json. Both tests start from the drives menu. This is a test rig on the grey map, not the wanted system of P3. Self-check tier.",
+    "accept": [
+      "Each of the four loops with a scripted chaser: the chase holds 60 to 120 s and the runner has two or more ways out, each taken at least once over 5 seeded runs (chases.json)",
+      "A barricade call at a named point stops the runner on each loop (scenario); the runner never drives the wrong way or through a closure",
+      "Reverse: a scripted runner with three chasers on each loop; the time to lose them or be boxed in is recorded; 0 chasers stuck for over 10 s",
+      "Both tests start from the drives menu; typecheck, npm test and quick green"
+    ],
+    "deps": ["#4", "#11"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 13: grey box traffic at three densities, and the key drives timed again",
+    "desc": "Map work. STAGE4 'Vehicles', second pass: an empty road tells a lie about drive times. Grey box vehicles that follow the lane graph of the grey world (their lane, the one-way sense, what each vehicle may use, a safe gap, a stop behind a stopped vehicle, giving way at junction mouths; no signals, no people), spawned round the player at three densities picked by a key: light, medium, heavy (vehicles per lane km by road kind, in a data file). Build it as a plain lane follower on the lane graph that the golden street life task (P2-161) and the P3 traffic can extend, not as a throwaway. The scripted driver then times the end to end drive, Bittu's morning, the M01 pair and the two legs over their limit again at each density. Self-check tier.",
+    "accept": [
+      "At each density over a 5 minute run on the CP circles, at ITO and on NH-48: 0 vehicles inside each other, off their lane, driving the wrong way or through a closure (scenario grey_traffic)",
+      "drives.json gains the drives timed at the three densities beside the empty road numbers",
+      "Frame time p95 at heavy density is under 16.6 ms on the three routes (quiet window, load quoted)",
+      "typecheck, npm test and quick green"
+    ],
+    "deps": ["#5"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 14: all 19 automatic checks in one command, with dead stretches and the block sheet check",
+    "desc": "Map work. STAGE4 'Automatic checks' has 19 rows. One command, `node harness/bin/greytest.mjs --checks`, runs them all on the grey world and writes harness/reports/greytest/checks.json with pass or fail and the listed cells, stretches, crossings or legs for each row. The earlier grey tasks built most of them (Ground, Road slope, Auto on ramps, Clear height, No step at a join, Tunnel routes, Flyover routes, Level crossings, Trains, Map edge, Bridges, Water, Reach, Compass landmarks, Sightlines, Travel budget, Placement): call them, do not copy them. Add the two that are left: Dead stretches (no drive-through run over 600 m in the city or 900 m on an expressway without a beat of design_geo.mjs BEATS; Pushta Road is the known weak one) and Block sheet (every walkable block has a purpose, an anchor, a schedule and one or more uses). The checks stay as tests of the frame stage: the real bake inherits them. Self-check tier.",
+    "accept": [
+      "`node harness/bin/greytest.mjs --checks` runs all 19 rows and exits non-zero on any fail; checks.json lists each row with its result and its listed items",
+      "Dead stretches are drawn on a map image with each run over the limit and its length; the block sheet check finds 0 missing fields on the 67 walkable blocks",
+      "A fixture test for each new check: a 700 m city run with no beat fails, a walkable block with no anchor fails",
+      "Every row passes, or each failing row has a fix task or a one-line accepted reason in decisions.md; npm test and quick green"
+    ],
+    "deps": ["#5", "#7", "#8", "#9"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Final map leftovers before the sign-off: stale district sheets, foot routes, the boat line, stage leg times",
+    "desc": "Map design work (data and drawings only, under harness/design/map; no game code, no bake). FINAL_MAP.md section 8 item 7 lists what the second stitch pass left: (1) seven district sheets are out of date where the stitch changed a road (ITO: the barrage road is drawn open; South spine: the Barapullah ends at Nizamuddin and the Ring Road gap; the Ridge: the Ring Road arm north-west of Dhaula Kuan; Purani Dilli: the Geeta Colony bridge road; Kashmere Gate and Station: the stubs at the north and west lines; Airport road: no slips at Mehmaanpur; Jamna paar: the Noida link ramps). Draw the twelve sheets and their insets again from final_network.json. (2) The foot routes of M30, M47 and M48 and the boat line of M52 are not timed: time them and add them to drive_times.json. (3) STAGE2_DISTRICTS.md and STAGE3_PLAY.md still carry the design's leg times: replace them with the numbers of FINAL_MAP.md section 6 (the docs are made by tools: change the tools, then build_docs.mjs). (4) The east loop side closures (item D5): record that the east loop has no side streets in the data and its closures come with its beats, or add them. Do not change a road, the edge or a place: anything that would is a question for the owner in the sign-off notice. Copy the new sheets to the dashboard and history as the earlier drafts were.",
+    "accept": [
+      "The twelve district sheets and insets are redrawn from final_network.json; the seven listed differences are gone (each checked on its sheet by the planner)",
+      "drive_times.json holds the three foot routes and the boat line with km and minutes; FINAL_MAP.md section 6 lists them",
+      "STAGE2_DISTRICTS.md and STAGE3_PLAY.md show the leg times of FINAL_MAP.md section 6 (a script prints 0 differences)",
+      "final_network.json road geometry is unchanged (hash of nodes and pieces before and after), and roads_check_places.mjs still reaches every place"
+    ],
+    "deps": [],
+    "agent": "planner",
+    "priority": 1,
+    "kind": "mentor"
+  },
+  {
+    "phase": "P2",
+    "title": "Grey test 15: the play copy with the grey map, and the owner's grey test page with the six questions",
+    "desc": "Map work. STAGE4 'How you play it'. (1) The play copy: harness/bin/playcopy.mjs builds a copy that holds the grey frame tiles (cloned the way the pilot tiles are) and passes --grey through to the game args, so `npm run play -- --grey` opens the grey map at Rafiq's stand in the auto from the verified commit. (2) A dashboard page 'Grey test': the seven steps of how to play it, with the keys (drives menu, colour modes, the monsoon toggle, Metro fast travel, fly mode on F8, the map); the measured drives beside the design numbers (drives.json, and owner_drives.json as he drives); the chase results; the table of automatic checks; the six open questions of FINAL_MAP.md section 9 with their recommended answers; and a form with the six questions of STAGE4, one line each: did end to end feel right, too long or too short; did any join between places feel like a jump; which road was boring; did you ever not know where you were; is the centre too big for the auto; anything missing or in the wrong place. His answers are recorded word for word in the inbox with source greytest. Keep two shots for the progress album with keepshot.mjs. Self-check tier.",
+    "accept": [
+      "On a fresh play copy `npm run play -- --grey --quit-after 600` starts at Rafiq's stand in the auto with tiles loaded and no error; current.json names the verified sha",
+      "The Grey test page shows how to play, the drives table, the chase table and the checks table from the report files, and changes when owner_drives.json changes",
+      "Sending the six answers writes six inbox lines with source greytest (test) and shows them back on the page",
+      "Two shots kept in progress/; quick green"
+    ],
+    "deps": ["#10", "#11", "#12", "#13", "#14"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "mentor",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Ask Anmol to drive the grey test and sign the final map",
+    "desc": "Yours, orchestrator. Post the Needs-you notice (node harness/bin/notice.mjs add) asking Anmol to play the grey test (`npm run play -- --grey`, the Grey test page), answer its six questions, and say in his own words whether he signs the final map. List with it the six open questions of FINAL_MAP.md section 9 (the east end of the Barapullah, M01 at 5.6 min, M21 at 5.1 min, end to end at 15.9 min one way, the 13 closed arms and the new turn-back, the Terminal 3 roads), the hero strip at Dhaula Kuan that is twice its first area, and the parked defaults he can still reverse (FINAL_MAP.md section 5). Record his answers word for word (inbox, source greytest) and the sign-off in decisions.md with his exact words. Only his explicit words count: 'looks nice' or silence do not. If an answer hits a decision point of STAGE4 (end to end over 15 minutes when he drives it: the far factor moves from 0.35 toward 0.25; a join feels like a jump: that corridor grows by 300 to 500 m and gets a beat; the centre is too big for the auto, or auto legs measured 20% over: the question of compressing the centre comes back with numbers; Pushta Road is the boring one: its south half and the Nizamuddin bridge are cut from the first release), spawn the planner in REPLAN with his words before anything else is built. MAP DESIGN FIRST waits for him by his own rule: while this task is open only map fixes that come from his answers run. On his sign-off: switch MAP DESIGN FIRST off in the project rules with a decisions.md entry; the audit's system fixes (P2-124 onward) start.",
+    "accept": [
+      "The notice is on the dashboard with the play command, the page link, the six questions and the open map questions",
+      "His answers to the six questions and his sign-off words are in the inbox and in decisions.md word for word, and the notice is resolved",
+      "Each answer that hits a decision point has a REPLAN task or a recorded data change; MAP DESIGN FIRST is switched off only after his explicit sign-off"
+    ],
+    "deps": ["#16", "#15"],
+    "agent": "orchestrator",
+    "priority": 1,
+    "kind": "mentor"
+  }
+]
