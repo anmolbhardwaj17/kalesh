@@ -1201,3 +1201,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 05:12 mentor message mmwihbj1h handled: Using the gap: the ground fix (P2-188, Fable) runs after fly mode in its own copy; heights only, no 2D road changes and nothing in the map design files, so stitching is not affected.
 - 2026-11-16 05:06 [P2-183] start (attempt 1): Fly mode for reviewing the city: free camera, fast travel to places, top view
 - 2026-11-16 05:12 [P2-188] added: One ground model in the game: smooth street-level terrain everywhere, no building bumps, no seam
+- 2026-11-16 05:56 [P2-183] done: Fly mode works end to end (F8, speeds, trackpad and arrow look, T top view, M place list three ways, streaming follows the camera, drop onto a lane). Known miss: the Pragati Maidan jump takes 3.3 s against 3 s (follow-up P2-189); far view sits on a plain ground until the backdrop ring exists. Checked by the orchestrator: shots read, fly_mode scenario green after merging main.
+- 2026-11-16 05:56 [P2-189] added: Fly mode: Pragati Maidan jump under 3 s, and restore the 3 s limit in the scenario
+- 2026-11-16 05:56 [P2-188] start (attempt 1): One ground model in the game: smooth street-level terrain everywhere, no building bumps, no seam

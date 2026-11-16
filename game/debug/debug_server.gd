@@ -8,7 +8,7 @@
 ##   game -> client  {"type": "hello", ...} once on connect, then {"type": "snapshot", ...} after every drawn frame
 ##                   (state, clock, hold and the events since the last snapshot).
 ## Writes never block a frame: each client has an out queue (debug_peer.gd); a snapshot is skipped for a client that is
-## behind. The perf hooks live in debug_perf.gd, setCamera and shot in debug_camera.gd, stream in stream_probe.gd, vehicle in vehicle_probe.gd, foot in foot_probe.gd, reel in reel_rig.gd.
+## behind. The perf hooks live in debug_perf.gd, setCamera and shot in debug_camera.gd, stream in stream_probe.gd, vehicle in vehicle_probe.gd, foot in foot_probe.gd, reel in reel_rig.gd, fly in fly_probe.gd.
 ## Expected problems (unknown method, bad args, unknown scene) are error responses, never push_error.
 extends Node
 
@@ -20,7 +20,7 @@ const DebugInput := preload("res://debug/debug_input.gd")
 const PROTOCOL := 1
 const METHODS := [
 	"ping", "state", "clock", "frames", "input", "perf", "load", "teleport", "setCamera", "timeScale", "hold",
-	"events", "hud", "shot", "quality", "timeOfDay", "bench", "stream", "vehicle", "foot", "traffic", "gps", "reel", "quit",
+	"events", "hud", "shot", "quality", "timeOfDay", "bench", "stream", "vehicle", "foot", "traffic", "gps", "reel", "fly", "quit",
 ]
 const QUALITY_PRESETS := ["low", "medium", "high"]
 
@@ -215,6 +215,8 @@ func _call(method: String, a: Array) -> Dictionary:
 			return _route_probe().hook(method, a)
 		"reel":
 			return await _reel_rig().hook(a)
+		"fly":
+			return await _fly_probe().hook(a)
 		"setCamera":
 			return _cam.set_camera(a[0] if a.size() > 0 else null)
 		"hud":
@@ -330,7 +332,10 @@ func state() -> Dictionary:
 		camera = {"pos": [cp.x, cp.y, cp.z], "dir": [look.x, look.y, look.z], "fov": cam.fov,
 			"override": _cam.is_override(cam)}
 	var block := get_tree().get_first_node_in_group("world_stream")
+	# P2-183: fly mode (game/camera/fly_mode.gd)
+	var fly := get_node_or_null("/root/FlyMode")
 	return {
+		"fly": fly.info() if fly != null else null,
 		"scene": id, "level": id, "milestone": null, "player": player, "camera": camera, "hud": _hud_on,
 		"world": block.info() if block != null else null,
 		"debugOverlay": _overlay != null and _overlay.visible, "quality": gargs.quality, "style": gargs.style, "light": gargs.light,
@@ -509,6 +514,15 @@ func _city_probe() -> Node:
 
 
 ## The traffic stand-in and the route line (route_probe.gd: traffic and gps), made on first use (P2-045).
+func _fly_probe() -> Node:
+	var probe := get_node_or_null("FlyProbe")
+	if probe == null:
+		probe = load("res://debug/fly_probe.gd").new()
+		probe.name = "FlyProbe"
+		add_child(probe)
+	return probe
+
+
 func _route_probe() -> Node:
 	var probe := get_node_or_null("RouteProbe")
 	if probe == null:

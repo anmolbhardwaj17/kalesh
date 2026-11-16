@@ -12,7 +12,7 @@ import vm from 'node:vm';
 import { performance } from 'node:perf_hooks';
 
 /** The hooks a script may call on window.__game.debug (GAME_HOOKS.md "Required" plus quality and timeOfDay). */
-export const SHIM_HOOKS = ['state', 'clock', 'frames', 'input', 'perf', 'load', 'teleport', 'setCamera', 'timeScale', 'hold', 'events', 'hud', 'quality', 'timeOfDay', 'stream', 'vehicle', 'foot', 'city', 'traffic', 'gps', 'bench'];
+export const SHIM_HOOKS = ['state', 'clock', 'frames', 'input', 'perf', 'load', 'teleport', 'setCamera', 'timeScale', 'hold', 'events', 'hud', 'quality', 'timeOfDay', 'stream', 'vehicle', 'foot', 'city', 'traffic', 'gps', 'bench', 'fly'];
 
 /**
  * window.__game for a connected GodotDebugClient (or any object with hello, snapshot, events and call(method, ...args)).
@@ -50,6 +50,8 @@ export function makeGame(client, { onAsyncError = () => {} } = {}) {
     traffic: (cmd = 'info', opts) => client.call('traffic', cmd, ...(opts === undefined ? [] : [opts])),
     /** The route line (GAME_HOOKS.md "gps", P2-045): set, clear, info, plan. */
     gps: (cmd = 'info', opts) => client.call('gps', cmd, ...(opts === undefined ? [] : [opts])),
+    /** Fly mode (GAME_HOOKS.md "fly", P2-183): info, key, mouse, click. */
+    fly: (cmd = 'info', opts) => client.call('fly', cmd, ...(opts === undefined ? [] : [opts])),
     input: (action, value = 1) => { fire('input', action, value); },
     setCamera: (pose) => { fire('setCamera', pose ?? null); },
     timeScale: (n) => { fire('timeScale', n); },
