@@ -30,6 +30,7 @@ import type { SourceMesh } from '../tile/cutter.ts';
 import { TILE_M } from '../layout/grid.ts';
 import { F_BALLAST, F_BRIDGE, F_CROSSING, buildTracks } from './rails.ts';
 import type { RailIn } from './rails.ts';
+import type { DesignedUnderpass } from '../elevation/railbridge.ts';
 import { footDecks, metroDecks, railBridgePiers, STAIR_SLOPE } from './elevated.ts';
 import { buildPlatforms } from './platforms.ts';
 import type { PlatformSource } from './platforms.ts';
@@ -54,6 +55,8 @@ export interface InfraInput {
   roadAt: (x: number, z: number, near: number) => number;
   blocked: (x: number, z: number, r: number, below: number) => boolean;
   railEmbankment: number;
+  /** Underpasses the design keeps under railway bridges (elevation/railbridge.ts). */
+  underpasses?: readonly DesignedUnderpass[];
   /** Skyline pieces outside the stage (the Signature Bridge, bridges.md BRI-Y2): block metres, the bearing of the deck. */
   skyline?: readonly { id: string; variant: string; name: string; x: number; z: number; y: number; bearingDeg: number }[];
   /** Railway platforms of the extract (platforms.ts); absent: none. */
@@ -244,7 +247,7 @@ export function buildInfra(input: InfraInput): { file: unknown; meshes: SourceMe
     id: r.id, name: r.name, kind: r.kind, pts: r.pts, bridge: r.bridge, tunnel: r.tunnel,
     variant: r.kind === 'metro' ? input.rules.metro.ramp : railVariant(r, input.rules),
   }));
-  const rail = buildTracks({ lines: railLines, ground: input.ground, groundModel: input.groundModel, roadAt: input.roadAt, blocked: input.blocked, railEmbankment: input.railEmbankment });
+  const rail = buildTracks({ lines: railLines, ground: input.ground, groundModel: input.groundModel, roadAt: input.roadAt, blocked: input.blocked, railEmbankment: input.railEmbankment, underpasses: input.underpasses ?? [] });
   record.tracksKm = rail.stats.km;
   record.levelCrossingSamples = rail.stats.crossings;
   record.embankmentM = rail.stats.embankmentM;

@@ -77,6 +77,7 @@ import { solveBlockElevation } from './elevation/solve.ts';
 import { readStructures } from './elevation/structures.ts';
 import { overheadHeights } from './elevation/overhead.ts';
 import { RAIL_EMBANKMENT_M } from './elevation/limits.ts';
+import { readDesignedUnderpasses } from './sources/underpasses.ts';
 import type { RoadMesh } from './mesh/build.ts';
 import type { MeshInput } from './mesh/input.ts';
 import type { LandmarkGround } from './terrain/collect.ts';
@@ -470,6 +471,8 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       const offset = blockFrame(districts, plan.def.block).offset;
       // the same lane model the lanes step wrote; solved twice, the second time to show the heights do not depend on the run
       const input = elevationInput(build, repaired, (x, z) => ground.at(x, z));
+      // the underpasses the design keeps under railway bridges (P2-192): the road dips there, elsewhere it stays at grade
+      input.underpasses = readDesignedUnderpasses(opts.root, plan.def.block);
       const first = solveBlockElevation(input);
       const before = build.strips.map((s) => s.st.map((st) => st.h));
       const res = quick ? first : solveBlockElevation(input);
@@ -482,7 +485,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       const over = overheadHeights({
         strips: build.strips, junctions: input.junctions.map((j, ji) => ({ ...j, id: (build.junctions[ji] as { id: string }).id })), junctionHeights: res.junctionHeights,
         rails: input.rails ?? [], metro: repaired.features.rail.filter((r) => r.kind === 'metro').map((r) => ({ id: r.id, name: r.name, pts: r.pts, layer: r.layer, bridge: r.bridge, tunnel: r.tunnel })),
-        footBridges: repaired.features.footBridges, water: input.water ?? [], ground: input.ground, railEmbankment: RAIL_EMBANKMENT_M,
+        footBridges: repaired.features.footBridges, water: input.water ?? [], ground: input.ground, railEmbankment: RAIL_EMBANKMENT_M, underpasses: input.underpasses,
       });
       overhead = over;
       // strips on each other only on the solved levels (a ramp on fill beside a road at grade): their edge lanes give
@@ -617,7 +620,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
         strips: meshed.input.strips, variants: meshed.input.variants ?? [], kit: meshed.mesh.structures.kit, piers: meshed.mesh.structures.piers,
         rails: repaired.features.rail, viaducts: overhead?.viaducts ?? [], footBridges: repaired.features.footBridges, footHeights: overhead?.footBridges ?? [],
         ground: (x, z) => finalGround.at(x, z), groundModel: (x, z) => (model ? model.at(x, z) : 0), roadAt: (x, z, near) => probe.roadAt(x, z, near),
-        blocked: (x, z, r, below) => probe.blocked(x, z, r, below), railEmbankment: RAIL_EMBANKMENT_M, rules: readInfraRules(opts.root),
+        blocked: (x, z, r, below) => probe.blocked(x, z, r, below), railEmbankment: RAIL_EMBANKMENT_M, underpasses: readDesignedUnderpasses(opts.root, plan.def.block), rules: readInfraRules(opts.root),
         skyline: infraSkyline(opts.root).map((k) => {
           const w = blockProj.toWorld(k.lat, k.lon);
           return { ...k, x: w.x, z: w.z };

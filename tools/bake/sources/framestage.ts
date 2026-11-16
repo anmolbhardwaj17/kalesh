@@ -19,6 +19,7 @@ import { checkElevation } from '../elevation/checks.ts';
 import { elevationFile, elevationHash, elevationRecord } from '../elevation/elevout.ts';
 import { elevationInput } from '../elevation/input.ts';
 import { RAIL_EMBANKMENT_M } from '../elevation/limits.ts';
+import type { RailLine } from '../elevation/crossings.ts';
 import { overheadHeights } from '../elevation/overhead.ts';
 import { solveBlockElevation } from '../elevation/solve.ts';
 import { readStructures } from '../elevation/structures.ts';
@@ -29,6 +30,10 @@ import type { DesignPiece } from '../frame/designreach.ts';
 import type { JoinSpot } from '../frame/lanelinks.ts';
 import { buildFrameGraph } from '../frame/network.ts';
 import type { CentreLine, FinalNetwork, FrameGraph } from '../frame/network.ts';
+import { HEIGHT_LIMITS, cellSteps, heightsReport, minPlanRadius } from '../frame/heightsreport.ts';
+import type { HeightException, HeightsReport } from '../frame/heightsreport.ts';
+import { groundNoise, noisePoints } from '../groundnoise.ts';
+import { pointInRing } from '../geom.ts';
 import { loadWarp } from '../frame/warp.ts';
 import type { WarpFile } from '../frame/warp.ts';
 import type { P2 } from '../geom.ts';
@@ -57,6 +62,8 @@ import type { LaneBuild, LaneModelInput } from '../roads/network.ts';
 import { CATALOGUE } from '../rules/catalogue.ts';
 import type { LandmarkGround } from '../terrain/collect.ts';
 import type { TileIndex } from '../tile/tilesout.ts';
+import { decodeContent } from '../tile/codec.ts';
+import type { TileContent } from '../tile/codec.ts';
 import { writeElevation } from './elevationio.ts';
 import { bakeFrameEdges } from './frameedges.ts';
 import { writeFrameTiles } from './frametiles.ts';
@@ -64,6 +71,7 @@ import { padGeoBox, readGlo30File, readStageGround } from './ground.ts';
 import { writeLanes } from './lanesio.ts';
 import { runMeshStep, runTerrainStep } from './meshstage.ts';
 import { loadSources } from './pinfile.ts';
+import { readDesignedUnderpasses } from './underpasses.ts';
 
 /** A stage of harness/data/districts.json that bakes the final road map round another stage's bake. */
 export interface FrameStageDef extends StageDef {
@@ -223,6 +231,53 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
     check([{ id: 'FRAME-01.pilot_files_agree', ok: strange.length === 0, detail: strange.length === 0 ? `every road of the ${def.joins} lane model is an edge of its repaired graph (${laneModel.strips.length} strips, ${edgeIds.size} edges)` : `${strange.length} roads of the ${def.joins} lane model are not in its graph_repaired.json (${strange.slice(0, 4).join(', ')}): the file is not the whole bake's; run \`npm run bake -- ${def.joins}\` or put the whole bake's file back` }]);
   }
   const offset = blockFrame(districts, def.block).offset;
+  // the pilot's heights file must be the bake its tiles came from (P2-192): a stale elevation.json (the test kit put an
+  // older whole bake's stage files back on 2026-11-16) gives every join a height its pilot road does not have
+  {
+    const cache = new Map<string, TileContent | null>();
+    const tileAt = (x: number, z: number): TileContent | null => {
+      const id = `${Math.floor(x / 250)}_${Math.floor(z / 250)}`;
+      if (!cache.has(id)) {
+        const f = path.join(pilotTiles, `${id}.ktl`);
+        cache.set(id, fs.existsSync(f) ? decodeContent(new Uint8Array(fs.readFileSync(f))) : null);
+      }
+      return cache.get(id) ?? null;
+    };
+    let tested = 0;
+    let off = 0;
+    let worst = 0;
+    let worstAt = '';
+    for (const a of anchors.values()) {
+      if (a.kind !== 'strip') continue;
+      const wx = a.x + offset.x;
+      const wz = a.z + offset.z;
+      let best = Infinity;
+      let dy = 0;
+      for (const [dx, dz] of [[0, 0], [-3, 0], [3, 0], [0, -3], [0, 3]] as const) {
+        const t = tileAt(wx + dx, wz + dz);
+        if (!t) continue;
+        for (const l of t.lanes ?? []) {
+          if (l.kind !== 'lane') continue;
+          for (let i = 0; i + 2 < l.pts.length; i += 3) {
+            const d = Math.hypot((l.pts[i] as number) + t.origin[0] - wx, (l.pts[i + 2] as number) + t.origin[2] - wz);
+            if (d < best) {
+              best = d;
+              dy = (l.pts[i + 1] as number) + t.origin[1] - a.h;
+            }
+          }
+        }
+      }
+      if (best > 4) continue;
+      tested++;
+      if (Math.abs(dy) > 0.25) off++;
+      if (Math.abs(dy) > worst) {
+        worst = Math.abs(dy);
+        worstAt = a.node;
+      }
+    }
+    const agree = tested > 0 && off === 0;
+    check([{ id: 'FRAME-01.pilot_heights_agree', ok: agree, detail: agree ? `the ${def.joins} heights file gives every road end at the outline the height its tile has (${tested} ends, largest difference ${Math.round(worst * 1000) / 1000} m)` : `${off} of ${tested} ${def.joins} road ends at the outline stand at another height in elevation.json than in the tiles (worst ${Math.round(worst * 100) / 100} m at ${worstAt}): the stage files are not the bake the tiles came from; run \`npm run bake -- ${def.joins}\`` }]);
+  }
   const origin = (districts.blocks.find((b) => b.id === def.block) as { frameOrigin: { lat: number; lon: number } }).frameOrigin;
   const proj = projector(origin);
   const design = (f: string): string => path.join(root, def.design, f);
@@ -250,6 +305,11 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
   let meshed: Awaited<ReturnType<typeof runMeshStep>> | null = null;
   let grounded: Awaited<ReturnType<typeof runTerrainStep>>['ground'] | null = null;
   let laneChecks: ReturnType<typeof checkLaneModel> | null = null;
+  let rails: RailLine[] = [];
+  let tightRoads: TightRoad[] = [];
+  // the heights report of the grey test (P2-192): harness/reports/greytest/heights.json
+  const heightsRec: Record<string, unknown> = {};
+  let heightsOk: HeightsReport | null = null;
   let tStep = clock.now();
   const steps = args.steps.filter((s) => s !== 'sources');
   for (const step of steps) {
@@ -299,9 +359,43 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       }
       report['ground'] = { method: g.method, cols: g.cols, rows: g.rows, cell: g.cell, minM: r2(g.stats.min), maxM: r2(g.stats.max), meanM: r2(g.stats.mean), cellsOutsideTheWarp: warped.outsideWarp, cellsOnThePilotGround: g.held, realGrid: { cols: real.cols, rows: real.rows, dropped: real.stats.dropped, holes: real.stats.holes }, seamWithThePilot: { samples, maxM: Math.round(seam * 1000) / 1000, at: seamAt, limitM: SEAM_TOL_M } };
       log(`[ground] ${g.cols} x ${g.rows} cells of ${g.cell} m in game space, ${r2(g.stats.min)} to ${r2(g.stats.max)} m, ${warped.outsideWarp} cells outside the warp, ${g.held} on the pilot's own ground; the real grid ${real.cols} x ${real.rows} (${real.stats.dropped} cells left out, ${real.stats.holes} holes); against the pilot ground along the pilot outline: at most ${Math.round(seam * 1000) / 1000} m (${samples} points)`);
+      // the ground against the one ground limits over the whole frame (P2-192): change in 25 m and 100 m with the
+      // landform removed, and steps or seams between neighbouring 25 m cells
+      {
+        const pts = noisePoints(mapEdge, 180);
+        const noise = groundNoise((x, z) => g.at(x, z), pts);
+        // the same measure per square kilometre: where the ground is rougher than the limits
+        const byKm = new Map<string, P2[]>();
+        for (const p of pts) {
+          const key = `${Math.floor((p.x + offset.x) / 1000)}_${Math.floor((p.z + offset.z) / 1000)}`;
+          const list = byKm.get(key);
+          if (list) list.push(p);
+          else byKm.set(key, [p]);
+        }
+        const kms: { km: [number, number]; points: number; in25M: number; in100M: number; meanHeightM: number }[] = [];
+        for (const [key, list] of byKm) {
+          if (list.length < 8) continue;
+          const n = groundNoise((x, z) => g.at(x, z), list);
+          const [kx, kz] = key.split('_').map(Number) as [number, number];
+          kms.push({ km: [kx, kz], points: n.n, in25M: n.step25, in100M: n.step100, meanHeightM: Math.round((list.reduce((a, p) => a + g.at(p.x, p.z), 0) / list.length) * 10) / 10 });
+        }
+        const rough = kms.filter((k) => k.in25M > HEIGHT_LIMITS.ground.in25M || k.in100M > HEIGHT_LIMITS.ground.in100M).sort((a, b) => b.in25M - a.in25M || a.km[0] - b.km[0] || a.km[1] - b.km[1]);
+        const steps = cellSteps(g, (x, z) => pointInRing({ x, z }, mapEdge), offset, HEIGHT_LIMITS.ground.cellStepM);
+        heightsRec['ground'] = {
+          _doc: 'The one ground of the whole frame (game space, inside the map edge). noise: the change in 25 m and in 100 m with the landform over 200 m removed (tools/bake/groundnoise.ts, points every 180 m). cellSteps: how far a 25 m cell stands off the line between its two neighbours, doubled (a slope has none; a step or a seam of d metres shows as d), limit 0.3 m. seamWithThePilotM: the frame ground against the pilot ground along the pilot outline.',
+          noise: { points: noise.n, in25M: noise.step25, in100M: noise.step100, limits: HEIGHT_LIMITS.ground, ok: noise.step25 <= HEIGHT_LIMITS.ground.in25M && noise.step100 <= HEIGHT_LIMITS.ground.in100M },
+          noiseBySquareKm: { _doc: 'The same measure in every square kilometre of world space with 8 points or more (km: the square from km[0] to km[0] + 1 km east and km[1] to km[1] + 1 km south of the world origin). over: the squares over a limit, roughest first.', squares: kms.length, over: rough.length, list: rough.slice(0, 60) },
+          cellSteps: { limitM: HEIGHT_LIMITS.ground.cellStepM, ...steps }, seamWithThePilotM: Math.round(seam * 1000) / 1000, rangeM: [r2(g.stats.min), r2(g.stats.max)],
+        };
+        log(`[ground] the frame inside the map edge: ${noise.step25} m in 25 m, ${noise.step100} m in 100 m (${noise.n} points, limits ${HEIGHT_LIMITS.ground.in25M} and ${HEIGHT_LIMITS.ground.in100M}); cells off the line of their neighbours by over ${HEIGHT_LIMITS.ground.cellStepM} m: ${steps.over} of ${steps.cells} (worst ${steps.worstM} m)`);
+        note('ground.noise', noise.step25 <= HEIGHT_LIMITS.ground.in25M && noise.step100 <= HEIGHT_LIMITS.ground.in100M && steps.over === 0, `the frame ground changes ${noise.step25} m in 25 m and ${noise.step100} m in 100 m, ${steps.over} cells step over ${HEIGHT_LIMITS.ground.cellStepM} m (worst ${steps.worstM} m)`, 'P2-192 heights.json ground');
+      }
       check([{ id: 'FRAME-02.ground_seam', ok: seam <= SEAM_TOL_M, detail: `the frame ground and the pilot ground differ by at most ${Math.round(seam * 1000) / 1000} m along the pilot outline (${samples} points, limit ${SEAM_TOL_M} m)` }]);
     } else if (step === 'graph') {
-      const main = readJson<{ centreLines: CentreLine[] }>(design('main_network.json'));
+      const main = readJson<{ centreLines: CentreLine[]; rail?: DesignRail[]; roads?: TightRoad[] }>(design('main_network.json'));
+      tightRoads = (main.roads ?? []).filter((r) => r.radiusOk === false);
+      // the railway lines of the design (P2-192): the solve keeps the clear heights at them, through railBridgeLevel
+      rails = frameRails(main.rail ?? []);
       const g = buildFrameGraph({ network, pilot: { ...pilotGraph, anchors }, centreLines: main.centreLines, outline, origin, block: def.block, stage: args.target });
       fg = g;
       const dir = path.join(root, def.dataDir);
@@ -375,6 +469,8 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       const g = ground;
       const input = elevationInput(build, repaired, (x, z) => g.at(x, z));
       input.targets = stationTargets(build, fg.targets);
+      input.rails = rails;
+      input.underpasses = readDesignedUnderpasses(root, def.block);
       const tieHeights = new Map<string, number>();
       const joinAt = new Map(fg.joins.map((j) => [j.node, j]));
       let noHeight = 0;
@@ -393,14 +489,14 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       build.strips.forEach((s, si) => s.st.forEach((st, i) => (twoRuns = Math.max(twoRuns, Math.abs(st.h - ((before[si] as number[])[i] as number))))));
       const c = checkElevation(build.strips, build.joints, input.junctions, res);
       const st = readStructures({ strips: build.strips, joints: build.joints, junctions: input.junctions, junctionHeights: res.junctionHeights, tunnels: res.tunnels, crossings: res.crossings, pairSamples: res.pairSamples, water: [], ties: input.ties ?? [], ground: input.ground });
-      const over = overheadHeights({ strips: build.strips, junctions: input.junctions.map((j, ji) => ({ ...j, id: (build!.junctions[ji] as { id: string }).id })), junctionHeights: res.junctionHeights, rails: [], metro: [], footBridges: [], water: [], ground: input.ground, railEmbankment: RAIL_EMBANKMENT_M });
+      const over = overheadHeights({ strips: build.strips, junctions: input.junctions.map((j, ji) => ({ ...j, id: (build!.junctions[ji] as { id: string }).id })), junctionHeights: res.junctionHeights, rails, metro: [], footBridges: [], water: [], ground: input.ground, railEmbankment: RAIL_EMBANKMENT_M, underpasses: input.underpasses });
       const solvedTrims = giveWaySolved(build, st.kinds);
       if (solvedTrims.stations > 0) {
         const model = laneModelFile(build, def.block, args.target);
         lanesHash = laneModelHash(model);
         writeLanes(root, plan, reportDir, model, laneGraph(build, def.block, offset), lanesLayer(build, def.block, offset, origin));
       }
-      const file = elevationFile(build.strips, build.junctions.map((j) => j.id), res, st, [], def.block, args.target, lanesHash, over);
+      const file = elevationFile(build.strips, build.junctions.map((j) => j.id), res, st, rails, def.block, args.target, lanesHash, over);
       const hash = elevationHash(file);
       const heights = writeElevation(root, plan, file);
       const rec = elevationRecord(build.strips, res, c, st, offset, hash, twoRuns, { heights, pictures: [] }, over);
@@ -439,6 +535,27 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
         { id: 'FRAME-08.no_steps', ok: c.steps.maxMismatchM < 0.01, detail: `largest height mismatch where strips meet: ${c.steps.maxMismatchM} m (${c.steps.joints} joints)` },
         { id: 'FRAME-09.elevation_same_twice', ok: twoRuns <= 1e-6, detail: `two solves of the same lane model differ by at most ${twoRuns} m` },
       ]);
+      // every stretch, climb, crossing and join with its number (P2-192)
+      {
+        const exFile = path.join(root, 'harness', 'data', 'height_exceptions.json');
+        const exceptions = fs.existsSync(exFile) ? readJson<{ exceptions: HeightException[] }>(exFile).exceptions : [];
+        heightsOk = heightsReport({ strips: build.strips, kinds: st.kinds, checks: c, joins, offset, exceptions });
+        Object.assign(heightsRec, heightsOk, { rails: { lines: rails.length, bridges: rails.filter((x) => x.bridge).length, crossings: res.crossings.rails.length, levelCrossings: res.crossings.levelCrossings }, solve: { rounds: s.rounds, converged: s.converged, givenUp: res.unmet.length } });
+        // FINAL_MAP.md section 8 item 6: the tight curves of the main network, each with its radius as drawn and as built
+        const edgeOfPiece = new Map<string, { edge: string; s0: number; s1: number }>();
+        for (const e of repaired.edges) for (const p of e.pieces) edgeOfPiece.set(p.way.replace(/^frame\//, ''), { edge: e.id, s0: p.s0, s1: p.s1 });
+        heightsRec['tightCurves'] = {
+          _doc: 'The pieces of the main network whose plan radius is under 0.9 of their class radius (main_network.json radiusOk false; FINAL_MAP.md section 8 item 6). designRadiusM: the centre line as drawn. builtRadiusM: the reference line of the built strip over the same stretch. None is redrawn by hand in this task: each is accepted with its measured radius, and the grey drives take every one that lies on their routes.',
+          count: tightRoads.length,
+          list: tightRoads.map((r) => {
+            const at = edgeOfPiece.get(r.id);
+            const radii = at ? build!.strips.filter((sp) => sp.edge === at.edge).map((sp) => minPlanRadius(sp.st, at.s0, at.s1)).filter((v): v is number => v !== null) : [];
+            return { id: r.id, name: r.name || r.osmName || '', cls: r.cls, level: r.level, designRadiusM: r.minRadiusM, builtRadiusM: radii.length ? Math.min(...radii) : null, built: at !== undefined, accepted: true };
+          }),
+        };
+        const h = heightsOk;
+        log(`[heights] ${h.grade.stretches} stretches: ${h.grade.over.count} over the brief's grade limits (${h.grade.over.explained} explained); steepest main ${h.grade.byKind.main.steepestPct}, ramp ${h.grade.byKind.ramp.steepestPct}, lane ${h.grade.byKind.lane.steepestPct} percent; ${h.climbs.count} climbs of 2 m or more; clearances short ${h.clearance.short.count} (${h.clearance.short.explained} explained); joins over ${HEIGHT_LIMITS.joinStepM} m: ${h.joins.over} of ${h.joins.count}`);
+      }
       note('elevation.solved', s.converged && res.unmet.length === 0, `the solve ${s.converged ? 'converged' : 'did not converge'} in ${s.rounds} rounds, ${res.unmet.length} limits given up${res.unmet.length ? `: ${res.unmet.slice(0, 6).map((u) => `${u.kind} ${r2(u.short)} m short on ${(build!.strips[u.strip] as { id: string }).id}`).join(', ')}` : ''}`, 'grey test checks (slope, clear height)');
       note('elevation.grades_and_curves', c.grade.violations + c.curves.violations === 0, `${c.grade.violations} grades over the class limit (steepest ${c.grade.steepestPct} percent on ${c.grade.steepest?.strip ?? 'none'}), ${c.curves.violations} vertical curves under the class limit`, 'grey test checks (slope)');
       note('elevation.clearances', c.clearance.violations === 0, `${c.clearance.violations} clearances short (least headroom over a road ${c.clearance.minRoadM} m)`, 'grey test checks (clear height)');
@@ -450,6 +567,7 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       const hard = new Set(['MESH-05.same_twice', 'MESH-06.walls_clear', 'MESH-07.stacked_roads']);
       const st = m.checks.stacked;
       const pieceName = (k: number): string => (build!.strips[k] as { id: string } | undefined)?.id ?? `junction ${(build!.junctions[k - build!.strips.length] as { id: string } | undefined)?.id ?? k}`;
+      (report['mesh'] as Record<string, unknown>)['junctionRoofs'] = m.mesh.structures.junctionRoofs;
       (report['mesh'] as Record<string, unknown>)['stacked'] = { _doc: 'Road faces of two pieces stacked 0.5 to 4 m over each other at one point (tools/bake/mesh/wallclear.ts checkStackedRoads): the upper one hangs in a car on the lower. A gate, must be 0 (MESH-07.stacked_roads; ROAD_RULES.md 21.24): a pair is a fault of the road map, mended in its repair table. World metres.', pairs: st.pairs, list: st.list.map((p) => ({ a: pieceName(p.a), b: pieceName(p.b), x: Math.round((p.x + offset.x) * 10) / 10, z: Math.round((p.z + offset.z) * 10) / 10, lowY: p.lowY, highY: p.highY })) };
       check(m.invariants.filter((r) => hard.has(r.id)).map((r) => ({ ...r, id: `FRAME-10.${r.id}` })));
       for (const r of m.invariants.filter((x) => !hard.has(x.id))) note(r.id, r.ok, r.detail, 'grey test checks');
@@ -497,6 +615,36 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
   if (report.steps.includes('tiles')) {
     const e = bakeFrameEdges(root, log);
     report['roadUnderGround'] = e.summary['roadUnderGround'];
+    // FINAL_MAP.md section 8 item 4: where a drawn ramp at ground level meets a small road (a lane mouth on a ramp foot):
+    // a lane the design shuts has its closure there, an open one its junction
+    {
+      const SMALL = new Set(['residential', 'service', 'living_street', 'unclassified']);
+      const byNode = new Map<number, typeof network.pieces>();
+      for (const p of network.pieces) for (const k of [p.a, p.b]) {
+        const list = byNode.get(k);
+        if (list) list.push(p);
+        else byNode.set(k, [p]);
+      }
+      const nodes = (network as unknown as { nodes: [number, number][] }).nodes;
+      const feet: Record<string, unknown>[] = [];
+      const seen = new Set<number>();
+      for (const p of network.pieces) {
+        const q = p as unknown as { id: string; src: string; pattern?: string; level: number; a: number; b: number };
+        if (q.src === 'baked pilot' || q.level !== 0 || !/ramp/.test(q.pattern ?? '')) continue;
+        for (const k of [q.a, q.b]) {
+          const lanes = (byNode.get(k) ?? []).filter((o) => o !== p && SMALL.has((o as unknown as { cls: string }).cls)) as unknown as { id: string; cls: string; name: string; status: string }[];
+          const at = nodes[k];
+          if (!lanes.length || !at || seen.has(k)) continue;
+          seen.add(k);
+          const wx = at[0] * 1000 + offset.x;
+          const wz = -at[1] * 1000 + offset.z;
+          const site = e.layer.sites.map((s) => ({ s, d: Math.hypot(s.x - wx, s.z - wz) })).filter((o) => o.d < 30 && o.s.kind !== 'wall').sort((a, b) => a.d - b.d)[0];
+          const jn = build ? build.junctions.map((j) => ({ j, d: Math.hypot(j.centre.x + offset.x - wx, j.centre.z + offset.z - wz) })).sort((a, b) => a.d - b.d)[0] : undefined;
+          feet.push({ ramp: q.id, at: [r2(wx), r2(wz)], lanes: lanes.map((o) => `${o.id} (${o.cls}, ${o.status})`), closure: site ? { id: site.s.id, kind: site.s.kind, barrier: site.s.barrier, fromTheNodeM: Math.round(site.d * 10) / 10, stops: site.s.stops !== false } : null, nearestJunction: jn ? { id: jn.j.id, fromTheNodeM: Math.round(jn.d * 10) / 10, arms: jn.j.arms.length } : null });
+        }
+      }
+      heightsRec['rampFeet'] = { _doc: 'Where a ramp drawn at ground level meets a small road at a node of the design (FINAL_MAP.md section 8 item 4: the Barapullah ramp feet at Sarai Kale Khan, the slips at Mehmaanpur). A lane the design shuts (backdrop) is closed at its mouth by the closure named here, so no junction is cut into the ramp; an open lane has its junction. World metres.', count: feet.length, list: feet };
+    }
     // the lane graph of the tiles against the design's own reach (P2-193): a link the wrong way stops the bake; a
     // road the design reaches and the lanes do not is listed with what stands at its lane ends (edge_reach.json)
     type ModeRec = { parts: number; main: { km: number }; design: { parts: number; outsidePieces: number; outsideKm: number }; designMain: { pieces: number; notReached: { pieces: number; pieceKm: number; laneKm: number; byWhy: Record<string, { pieces: number; laneKm: number }> } }; byDesignOutside: { pieces: number; pieceKm: number }; shutInTheDesign: { reachedLanes: number; reachedKm: number; openMouths?: { count: number; byStatus: Record<string, number> } }; blocks: { all: number; reached: number }; outsideMainByCause?: { faults: number; byKind: Record<string, { groups: number; km: number }>; byCause: Record<string, { groups: number; km: number }> } };
@@ -522,9 +670,63 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
     (report['reach'] as Record<string, unknown>)['mouthGatesAdded'] = gates;
     note('FRAME-17.reach_with_barriers', none(built) && (built.bareStubs?.count ?? 0) === 0 && Object.values(built.modes).every((v) => (v.shutInTheDesign.openMouths?.count ?? 0) === 0), `with the barriers as built (${gates} gates added at mouths of shut roads with no closure listed): fault groups ${faults(built)}; not reached ${line(built)}; ${built.bareStubs?.count ?? 0} bare stubs; mouths of shut roads with no barrier across them: ${mouthsOf('car')}, ${mouthsOf('auto')}, ${mouthsOf('two_wheeler')}; lanes of such roads reached: car ${built.modes['car']?.shutInTheDesign.reachedKm ?? 0} km, auto ${built.modes['auto']?.shutInTheDesign.reachedKm ?? 0} km, two-wheeler ${built.modes['two_wheeler']?.shutInTheDesign.reachedKm ?? 0} km`, 'P2-193: edge_reach.json reach; access posts for roads shut to one vehicle are not built yet');
   }
+  if (heightsOk) {
+    const t = report['terrain'] as { gates?: { seamMismatches?: number; groundAboveRoad?: number; groundGapMaxM?: number } } | undefined;
+    const tiles = report['tiles'] as { bakeHash?: string; groundYield?: unknown } | undefined;
+    const m = report['mesh'] as { junctionRoofs?: unknown; walls?: { conflicts?: number }; stacked?: { pairs?: number } } | undefined;
+    const under = report['roadUnderGround'] as { points?: number } | undefined;
+    const lanesRec = report['lanes'] as { edgeSteps?: { steps: number; slivers: number; worstStepM: number } } | undefined;
+    const out = {
+      _doc: 'Heights of the grey test (P2-192, tools/bake/frame/heightsreport.ts, written by npm run bake -- frame): every stretch of the frame lane model against the brief\'s grade limits (main roads 6 percent, ramps 8, lanes 12), every climb of 2 m or more, the crossings of two levels (5.5 m over a road, 6.5 over rail, 5 in a tunnel), the joins with the pilot (0.15 m), the ground (0.22 m in 25 m, 0.8 m in 100 m, no step over 0.3 m between cells), and the gates that read the built tiles: roads under the ground, walls in roads, stacked roads, tile seams. An item with `exception` is explained in harness/data/height_exceptions.json; ok is false while one is open. World metres.',
+      bake: { frame: tiles?.bakeHash ?? null, pilot: network.pilotBake, draft: network.draft }, limits: HEIGHT_LIMITS,
+      ok: heightsOk.ok && (under?.points ?? 1) === 0,
+      ...heightsRec,
+      built: {
+        _doc: 'Read from the built tiles and meshes. roadUnderGround: road faces over 5 cm under the ground with no roof (frame and pilot tiles, 4 m grid). tileSeams: ground seams between tiles. groundYield: ground lowered under the other bake\'s roads along the pilot outline. junctionRoofs: junctions under a tunnel roof. edgeSteps: road edge steps over 0.3 m outside a 1 in 10 taper.',
+        roadUnderGround: under ?? null, tileSeams: t?.gates?.seamMismatches ?? null, groundAboveRoad: t?.gates?.groundAboveRoad ?? null, groundGapMaxM: t?.gates?.groundGapMaxM ?? null,
+        groundYield: tiles?.groundYield ?? null, junctionRoofs: m?.junctionRoofs ?? null, wallsInRoads: m?.walls?.conflicts ?? null, stackedRoads: m?.stacked?.pairs ?? null, edgeSteps: lanesRec?.edgeSteps ? { steps: lanesRec.edgeSteps.steps, slivers: lanesRec.edgeSteps.slivers, worstStepM: lanesRec.edgeSteps.worstStepM } : null,
+      },
+    };
+    fs.mkdirSync(reportDir, { recursive: true });
+    fs.writeFileSync(path.join(reportDir, 'heights.json'), JSON.stringify(out, null, 1) + '\n');
+    log(`[heights] ${path.relative(root, path.join(reportDir, 'heights.json'))}: ${out.ok ? 'ok' : 'open items'}`);
+  }
+  // no road face under the ground (P2-192, OWNER_EYE): the count over the written tiles, frame and pilot, is a gate
+  if (report.steps.includes('tiles')) {
+    const u = report['roadUnderGround'] as { points: number; tiles: number; list: { tile: string; points: number }[] } | undefined;
+    const n = u?.points ?? -1;
+    check([{ id: 'FRAME-18.road_under_ground', ok: n === 0, detail: n === 0 ? 'no road face of the tile set lies more than 0.05 m under the ground with no roof over it (4 m grid of every tile, frame and pilot)' : `${n} road points lie more than 0.05 m under the ground with no roof over them, in ${u?.tiles ?? 0} tiles (${(u?.list ?? []).slice(0, 6).map((t) => `${t.tile} ${t.points}`).join(', ')}): the ground was not cut or filled to the road` }]);
+  }
   finish();
   log(`[frame] whole bake in ${((clock.now() - t0) / 1000).toFixed(1)} s (${Object.entries(stepMs).map(([k, v]) => `${k} ${(v / 1000).toFixed(1)}`).join(', ')} s); ${findings.length} open findings for the later grey test tasks; report ${path.relative(root, reportFile)}`);
   return report;
+}
+
+/** A road of the main network with its plan radius check (main_network.json `roads`). */
+interface TightRoad {
+  id: string;
+  name: string;
+  osmName?: string;
+  cls: string;
+  level: number;
+  minRadiusM: number;
+  radiusOk: boolean;
+}
+
+/** A railway line of the design (main_network.json `rail`): km from India Gate, x east, y north. */
+export interface DesignRail {
+  name: string;
+  osmWay: string;
+  level: 'ground' | 'elevated' | 'underground';
+  pts: [number, number][];
+}
+
+/** The design's railway lines as the elevation solve reads them (block metres): elevated is a bridge, underground a tunnel. */
+export function frameRails(lines: readonly DesignRail[]): RailLine[] {
+  return lines.filter((l) => l.pts.length >= 2).map((l, i) => ({
+    id: `rail/${l.osmWay || i}`, name: l.name, pts: l.pts.map((q) => ({ x: q[0] * 1000, z: -q[1] * 1000 })),
+    layer: l.level === 'elevated' ? 1 : l.level === 'underground' ? -1 : 0, bridge: l.level === 'elevated', tunnel: l.level === 'underground',
+  }));
 }
 
 /** The material name of the frame ground inside the pilot outline: no tile holds it. */

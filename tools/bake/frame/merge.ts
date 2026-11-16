@@ -5,6 +5,8 @@
 // (a join), the lanes of the two name each other in `next`, so a route runs through. Pure.
 import type { TileContent, TileLane } from '../tile/codec.ts';
 import { snap } from '../tile/cutter.ts';
+import { yieldGround } from './groundyield.ts';
+import type { YieldResult } from './groundyield.ts';
 
 /** Frame lane ids start with this: the pilot numbers its strips from 0 too ("s12.1"). */
 export const FRAME_LANE_PREFIX = 'f';
@@ -24,6 +26,8 @@ export interface MergeResult {
   content: TileContent;
   /** Lane links made across the pilot outline, as [from lane piece, to lane piece]. */
   links: [string, string][];
+  /** The ground of each bake lowered under the road faces of the other (P2-192, groundyield.ts). */
+  yielded: { pilotGround: YieldResult; frameGround: YieldResult };
 }
 
 /** The pilot tile and the frame tile of one grid cell as one tile, on the pilot tile's origin. */
@@ -34,16 +38,25 @@ export function mergeTiles(pilot: TileContent, frame: TileContent): MergeResult 
   const pilotLanes = (pilot.lanes ?? []).map((l) => ({ ...l, next: l.next.slice(), ...(l.back ? { back: l.back.slice() } : {}) }));
   const frameLanes = (frame.lanes ?? []).map((l) => ({ ...l, pts: liftY(l.pts), next: l.next.slice(), ...(l.back ? { back: l.back.slice() } : {}) }));
   const links = linkLanes(pilotLanes, frameLanes);
+  // the pilot's ground and colliders are copied: the ground of each bake goes down under the other's roads (P2-192)
+  const pilotMeshes = pilot.meshes.map((m) => (m.material === 'ground' ? { ...m, pos: m.pos.slice() } : m));
+  const frameMeshes = frame.meshes.map((m) => ({ ...m, name: `frame_${m.name}`, pos: liftY(m.pos) }));
+  const pilotColliders = pilot.colliders.map((c) => ({ name: c.name, faces: c.faces.slice() }));
+  const frameColliders = frame.colliders.map((c) => ({ name: `frame_${c.name}`, faces: liftY(c.faces) }));
+  const yielded = {
+    pilotGround: yieldGround(pilotMeshes, pilotMeshes, frameMeshes, pilotColliders, pilot.size),
+    frameGround: yieldGround(frameMeshes, frameMeshes, pilotMeshes, frameColliders, pilot.size),
+  };
   const content: TileContent = {
     district: pilot.district, tx: pilot.tx, tz: pilot.tz, size: pilot.size, origin: pilot.origin,
-    meshes: [...pilot.meshes, ...frame.meshes.map((m) => ({ ...m, name: `frame_${m.name}`, pos: liftY(m.pos) }))],
-    colliders: [...pilot.colliders, ...frame.colliders.map((c) => ({ name: `frame_${c.name}`, faces: liftY(c.faces) }))],
+    meshes: [...pilotMeshes, ...frameMeshes],
+    colliders: [...pilotColliders, ...frameColliders],
     placements: pilot.placements,
     lanes: [...pilotLanes, ...frameLanes],
     pins: [...(pilot.pins ?? []), ...(frame.pins ?? []).map((p) => ({ ...p, pos: [p.pos[0], p.pos[1] + dy, p.pos[2]] as [number, number, number] }))],
     ...(pilot.margin !== undefined ? { margin: pilot.margin } : {}),
   };
-  return { content, links };
+  return { content, links, yielded };
 }
 
 const first = (l: TileLane): [number, number, number] => [l.pts[0] as number, l.pts[1] as number, l.pts[2] as number];

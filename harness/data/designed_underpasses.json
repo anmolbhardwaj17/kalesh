@@ -1,0 +1,52 @@
+{
+ "_doc": "Underpasses the map design keeps under railway bridges (P2-192; harness/design/map/STAGE1_OVERVIEW.md 'the line as a wall' and 'where water collects'). Every other road under a railway bridge stays at grade and the rail stands on its embankment (P2-190). Here the old bridge is low and the road dips under it in a cut with walls: the rail top stands the road headroom and the rail deck (7 m) less depthM over the highest ground along the bridge (tools/bake/elevation/railbridge.ts), so the road lies depthM under that ground. at: km from the block origin (India Gate for centre), x east, y north (game metres = km x 1000, z = -y). radiusM: railway bridge lines with a point this close are the underpass's bridge. flood: the monsoon state closes it (STAGE1). Adding a place here is a design decision: add it to STAGE1 and decisions.md too.",
+ "underpasses": [
+  {
+   "id": "minto_bridge",
+   "name": "Minto Bridge underpass (Vivekanand Marg)",
+   "block": "centre",
+   "at": [
+    -0.691,
+    2.615
+   ],
+   "radiusM": 60,
+   "depthM": 2.6,
+   "flood": true
+  },
+  {
+   "id": "tilak_bridge",
+   "name": "Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg)",
+   "block": "centre",
+   "at": [
+    1.12,
+    1.453
+   ],
+   "radiusM": 70,
+   "depthM": 2.6,
+   "flood": true
+  },
+  {
+   "id": "spm_marg",
+   "name": "Shyama Prasad Mukherji Marg underpasses",
+   "block": "centre",
+   "at": [
+    0.857,
+    5.297
+   ],
+   "radiusM": 50,
+   "depthM": 2.5,
+   "flood": false
+  }
+ ],
+ "notKept": [
+  {
+   "id": "bhairon_marg",
+   "name": "Bhairon Marg underpass",
+   "at": [
+    1.897,
+    -0.045
+   ],
+   "why": "The pilot outline runs 15 to 30 m west of this railway bridge: two frame roads (Bhairon Marg R1784 and the tunnel link R1519) start on built pilot road ends at ground level and pass under the same bridge, and cannot dip 2.6 m in that length. The bridge stands on its embankment and every road under it stays at grade with the full clear height (P2-190 rule). To bring the dip back the pilot outline or its road ends there must move: the owner's call."
+  }
+ ]
+}

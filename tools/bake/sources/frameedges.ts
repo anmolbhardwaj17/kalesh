@@ -72,20 +72,64 @@ const CEILING = new Set(['ceiling', 'underside']);
 /** A road face this far under the ground at the same point has the ground over it (m). */
 export const ROAD_UNDER_GROUND_M = 0.05;
 
+/**
+ * The roofs of the whole tile set on the world grid (P2-192): a ceiling or a deck underside belongs to one tile and
+ * may hang over its edge (a tunnel roof quad across a tile line), so a road point at a tile edge is read against the
+ * roofs of every tile. Key: the tile; value: the highest roof at each point of that tile's own grid.
+ */
+function addRoofs(t: TileContent, roofs: Map<string, Float32Array>): void {
+  const [ox, oy, oz] = t.origin;
+  for (const m of t.meshes) {
+    if (!CEILING.has(m.material)) continue;
+    const P = m.pos;
+    for (let k = 0; k + 2 < m.idx.length; k += 3) {
+      const i0 = (m.idx[k] as number) * 3;
+      const i1 = (m.idx[k + 1] as number) * 3;
+      const i2 = (m.idx[k + 2] as number) * 3;
+      const x0 = (P[i0] as number) + ox, y0 = (P[i0 + 1] as number) + oy, z0 = (P[i0 + 2] as number) + oz;
+      const x1 = (P[i1] as number) + ox, y1 = (P[i1 + 1] as number) + oy, z1 = (P[i1 + 2] as number) + oz;
+      const x2 = (P[i2] as number) + ox, y2 = (P[i2 + 1] as number) + oy, z2 = (P[i2 + 2] as number) + oz;
+      const den = (z1 - z2) * (x0 - x2) + (x2 - x1) * (z0 - z2);
+      if (Math.abs(den) < 1e-9) continue;
+      const minX = Math.min(x0, x1, x2), maxX = Math.max(x0, x1, x2), minZ = Math.min(z0, z1, z2), maxZ = Math.max(z0, z1, z2);
+      // every tile the face reaches, each on its own grid (a tile's grid starts at its corner: the grids of two tiles do not line up)
+      for (let tx = Math.floor(minX / TILE); tx <= Math.floor(maxX / TILE); tx++) {
+        for (let tz = Math.floor(minZ / TILE); tz <= Math.floor(maxZ / TILE); tz++) {
+          const key = `${tx}_${tz}`;
+          let dst = roofs.get(key);
+          for (let i = Math.max(0, Math.ceil((minX - tx * TILE) / CELL)); i <= Math.min(N - 1, Math.floor((maxX - tx * TILE) / CELL)); i++) {
+            for (let j = Math.max(0, Math.ceil((minZ - tz * TILE) / CELL)); j <= Math.min(N - 1, Math.floor((maxZ - tz * TILE) / CELL)); j++) {
+              const x = tx * TILE + i * CELL;
+              const z = tz * TILE + j * CELL;
+              const a = ((z1 - z2) * (x - x2) + (x2 - x1) * (z - z2)) / den;
+              const b = ((z2 - z0) * (x - x2) + (x0 - x2) * (z - z2)) / den;
+              const c = 1 - a - b;
+              if (a < -1e-6 || b < -1e-6 || c < -1e-6) continue;
+              const y = a * y0 + b * y1 + c * y2;
+              if (!dst) roofs.set(key, (dst = new Float32Array(N * N).fill(NaN)));
+              const old = dst[j * N + i] as number;
+              if (Number.isNaN(old) || y > old) dst[j * N + i] = y;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
 /** Points where the ground stands over a road face that has no roof over it: the ground was not cut or filled to the road. */
-function roadUnderGround(t: TileContent, ground: Float32Array): { points: number; list: { x: number; z: number; roadY: number; groundY: number }[] } {
-  const road = rasterFaces(t, ROAD, true);
-  const roof = rasterFaces(t, CEILING);
+function roadUnderGround(tx: number, tz: number, road: Float32Array, ground: Float32Array, roofs: ReadonlyMap<string, Float32Array>): { points: number; list: { x: number; z: number; roadY: number; groundY: number }[] } {
   const out: { x: number; z: number; roadY: number; groundY: number }[] = [];
   let points = 0;
+  const roof = roofs.get(`${tx}_${tz}`);
   for (let k = 0; k < road.length; k++) {
     const r = road[k] as number;
     const g = ground[k] as number;
     if (!Number.isFinite(r) || !Number.isFinite(g) || r >= g - ROAD_UNDER_GROUND_M) continue;
-    const c = roof[k] as number;
+    const c = roof ? (roof[k] as number) : NaN;
     if (Number.isFinite(c) && c > r) continue;
     points++;
-    if (out.length < 5) out.push({ x: Math.round((t.tx * TILE + (k % N) * CELL) * 10) / 10, z: Math.round((t.tz * TILE + Math.floor(k / N) * CELL) * 10) / 10, roadY: Math.round(r * 100) / 100, groundY: Math.round(g * 100) / 100 });
+    if (out.length < 5) out.push({ x: Math.round((tx * TILE + (k % N) * CELL) * 10) / 10, z: Math.round((tz * TILE + Math.floor(k / N) * CELL) * 10) / 10, roadY: Math.round(r * 100) / 100, groundY: Math.round(g * 100) / 100 });
   }
   return { points, list: out };
 }
@@ -118,18 +162,24 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   const edge = readJson<EdgeFile>(path.join(root, def.design, 'edge.json'));
   const rasters = new Map<string, Float32Array>();
   const decoded: TileContent[] = [];
+  const roofs = new Map<string, Float32Array>();
+  const pending: { tx: number; tz: number; road: Float32Array; ground: Float32Array }[] = [];
   const under = { points: 0, tiles: [] as { tile: string; points: number; first: { x: number; z: number; roadY: number; groundY: number }[] }[] };
   for (const t of index.tiles) {
     const c = decodeContent(new Uint8Array(fs.readFileSync(path.join(dir, t.file))));
     const g = rasterFaces(c, GROUND);
     rasters.set(`${c.tx}_${c.tz}`, rasterGround(c, g));
-    const u = roadUnderGround(c, g);
-    if (u.points) {
-      under.points += u.points;
-      under.tiles.push({ tile: `${c.tx}_${c.tz}`, points: u.points, first: u.list });
-    }
+    pending.push({ tx: c.tx, tz: c.tz, road: rasterFaces(c, ROAD, true), ground: g });
+    addRoofs(c, roofs);
     // only the lanes are kept
     decoded.push({ ...c, meshes: [], colliders: [], placements: [] });
+  }
+  for (const t of pending) {
+    const u = roadUnderGround(t.tx, t.tz, t.road, t.ground, roofs);
+    if (u.points) {
+      under.points += u.points;
+      under.tiles.push({ tile: `${t.tx}_${t.tz}`, points: u.points, first: u.list });
+    }
   }
   // the design piece of every built lane piece: the strips of the two lane models and the frame's repaired graph
   const stage = (name: string, file: string): string => path.join(root, (districts.stages[name] as unknown as { dataDir: string }).dataDir, file);

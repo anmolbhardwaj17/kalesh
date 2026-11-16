@@ -192,6 +192,12 @@ Check: no two pieces of the network cross at one level without a junction. 0 tod
 - **Limits** (Stage 1): grade up to 6% on main roads, 8% on ramps, 12% in lanes. Clear height 5.5 m over a road, 6.5 m over rail, 5 m inside a tunnel. No step over 0.15 m where a frame road meets a pilot road.
 - **Bunds.** The Ring Road and Pushta Road ride river bunds. A bund is a road structure on the one ground, 3 to 5 m high, with the road on its crest.
 - `groundM` in the data is the signed ground (`base/frame_dem.json`) at both ends of each road, for reading only.
+- **Which kind a grade limit reads (P2-192).** A grade is judged segment by segment: a small road (residential, service, a lane) is a lane, 12%; a link, or a segment that stands on a structure (fill, deck, cut, tunnel: the ramp of a flyover or an underpass), is a ramp, 8%; every other segment is a main road at grade, 6%. `harness/reports/greytest/heights.json` lists every stretch over its limit.
+- **Underpasses under railway bridges (P2-192).** A road under a railway bridge stays at grade and the rail stands on its embankment (P2-190), except at the underpasses the design keeps: `harness/data/designed_underpasses.json` (Minto Bridge, Tilak Bridge, SPM Marg). There the bridge is low and the road dips by the design depth in a cut with walls, with 5.5 m of headroom. An underpass is added to that list, never to the bake.
+- **A junction where a tunnel begins is under the roof (P2-192).** A junction on a lowered level with an arm that is roofed where it meets the junction has a ceiling, walls on its free edges and a headwall across every arm that is open to the sky. The ground runs over it.
+- **No road face under the ground (P2-192).** The count of road faces more than 5 cm under the ground with no roof over them is 0 in every tile of the frame and the pilot (gate `FRAME-18.road_under_ground`). Where a frame road starts on a pilot road end, the ground of each bake goes down under the road of the other; a road never moves for the ground.
+- **A join never moves (P2-192).** A frame road that starts on a built pilot road end keeps that end's height; a clear height that cannot be met beside a join is given up and listed in `heights.json`, not bought with a step.
+- **Rail in the solve (P2-192).** The railway lines of `main_network.json` are in the frame's elevation solve: 6.5 m and the deck over a line, the bridge level of `railBridgeLevel` over a road.
 
 ## 9. Tiers and roads
 

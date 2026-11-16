@@ -54,6 +54,8 @@ export interface FrameTilesRecord {
   laneLinks: number;
   /** Lane links mended by rule over the whole tile set (tools/bake/frame/lanelinks.ts). */
   laneMend: { _doc: string; wrongWayLinksTurned: number; wrongWayLinksDropped: number; joinsLinked: number; linkPathsAdded: number; listedJoins: number; listedJoinPaths: number; turnBacksAdded: number; lanesChanged: number; pilotTilesWithANewHeader: number; pilotTilesWithLinkPathsAdded: number; designAccess: { _doc: string; lanesOpened: number; pathsOpened: number; byMode: Record<string, number>; bollardLinesAt: number; bollardTrianglesOut: number; tilesWithBollardsOut: number; at: [number, number][] }; turned: string[][]; joined: [string, string, number][]; linkPaths: { id: string; from: string; to: string; at: string }[] };
+  /** Ground lowered under the other bake's roads in merged tiles (P2-192, frame/groundyield.ts). */
+  groundYield: { _doc: string; tiles: number; vertices: number; triangles: number; colliderVertices: number; maxDropM: number; left: number; list: string[] };
   frameStats: { triangles: number; colliderTriangles: number; lanes: number; maxOverhangM: number };
   skipped: { id: string; reason: string }[];
   hashFile: string;
@@ -177,6 +179,7 @@ export function writeFrameTiles(s: FrameTilesInput): { record: FrameTilesRecord;
   let fromPilot = 0;
   let frameOnly = 0;
   let links = 0;
+  const groundYield = { _doc: 'Merged tiles where the ground of one bake lay over a road face of the other (tools/bake/frame/groundyield.ts): the ground vertices lowered under the road, the largest drop, and the triangles it could not bring under (left: their corners are held by faces of their own bake, a kerb or a footpath beside the join). The gate is the count of roads under the ground (FRAME-18).', tiles: 0, vertices: 0, triangles: 0, colliderVertices: 0, maxDropM: 0, left: 0, list: [] as string[] };
   let pilotLanesKept = true;
   const pilotIds = new Set(s.pilotIndex.tiles.map((t) => t.id));
   for (const prec of s.pilotIndex.tiles) {
@@ -259,6 +262,15 @@ export function writeFrameTiles(s: FrameTilesInput): { record: FrameTilesRecord;
     records.push(mergedRecord(prec, frameRecs.get(prec.id) as TileRecord, bytes, (m.content.lanes ?? []).length, (m.content.pins ?? []).length));
     links += m.links.length;
     merged++;
+    for (const y of [m.yielded.pilotGround, m.yielded.frameGround]) {
+      if (!y.vertices && !y.left) continue;
+      groundYield.vertices += y.vertices;
+      groundYield.triangles += y.triangles;
+      groundYield.colliderVertices += y.colliderVertices;
+      groundYield.maxDropM = Math.max(groundYield.maxDropM, y.maxDropM);
+      groundYield.left += y.left;
+      if (!groundYield.list.includes(prec.id)) groundYield.list.push(prec.id);
+    }
   }
   for (const [id, bytes0] of frameBytes) {
     if (pilotIds.has(id)) continue;
@@ -308,7 +320,7 @@ export function writeFrameTiles(s: FrameTilesInput): { record: FrameTilesRecord;
   s.log(`[tiles] design access: ${fix.opened.lanes} lanes and ${fix.opened.paths} junction paths opened (${Object.entries(fix.opened.byMode).map(([k, v]) => `${k} ${v}`).join(', ')}); bollards taken out at ${fix.points.length} lane ends: ${bollardTris} triangles in ${bollardTilesChanged} tiles`);
   s.log(`[tiles] lane links: ${mend.turned.length} wrong-way links turned (${mend.dropped.length} dropped), ${mend.joined.length} lanes joined across the pilot outline, ${laneMend.linkPathsAdded} link paths at joins and ${laneMend.turnBacksAdded} turn-backs added; ${patched} pilot tiles got a new header, ${withPaths} were written again (a link path added or bollards out)`);
   const record: FrameTilesRecord = {
-    dir: path.relative(s.root, dir), bakeHash, tiles: tiles.length, frameOnly, merged, fromPilot, bytes: total, laneLinks: links, laneMend,
+    dir: path.relative(s.root, dir), bakeHash, tiles: tiles.length, frameOnly, merged, fromPilot, bytes: total, laneLinks: links, laneMend, groundYield: { ...groundYield, tiles: groundYield.list.length },
     frameStats: { triangles: res.stats.triangles, colliderTriangles: res.stats.colliderTriangles, lanes: res.stats.lanes, maxOverhangM: res.stats.maxOverhangM }, skipped, hashFile,
   };
   s.log(`[tiles] ${tiles.length} tiles in ${record.dir}: ${frameOnly} frame, ${merged} merged along the pilot outline (${links} lane links across it), ${fromPilot} pilot tiles copied byte for byte; ${(total / 1048576).toFixed(1)} MB; ${skipped.length} skipped; bake hash ${bakeHash}`);
