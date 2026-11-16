@@ -523,3 +523,4 @@
 {"id":"mmwjkmg90","ts":"2026-11-16T18:02:40.194Z","reply":"P2-224: one compact status area on top, then the live shots as one wide row per lane, checked at a half 4K window so they show without scrolling.","tasks":["P2-224"],"noPromise":"a task"}
 {"id":"mmwjkum7j","ts":"2026-11-16T18:08:57.691Z","reply":"P2-225: 8 shots per lane again, processes as visible lines, strip text one size bigger.","tasks":["P2-225"],"noPromise":"a task"}
 {"id":"mmwjkvtkq","ts":"2026-11-16T18:09:45.305Z","reply":"Added to P2-225: a carousel of three bigger cards (grey test; builders, processes and verification; debt, promises, overrides and sign-offs), rotating on its own, pick by clicking, pauses on hover.","tasks":["P2-225"],"noPromise":"a task"}
+{"id":"mmwjlpkdd","ts":"2026-11-16T18:33:22.411Z","reply":"Reverted the carousel (PR 146); the Overview is back to the one-screen strip with the live shots below.","tasks":[],"noPromise":"a one-off revert"}
