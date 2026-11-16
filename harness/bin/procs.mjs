@@ -19,6 +19,7 @@ import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, readJSON, nowISO, config } from './lib.mjs';
+import { stateFile } from './statestore.mjs';
 
 const mainRoot = (root) => (path.basename(path.dirname(root)) === '.worktrees' ? path.dirname(path.dirname(root)) : root);
 export const MAIN = mainRoot(ROOT);
@@ -141,7 +142,8 @@ export function readRegistry(dir = procsDir()) {
  * so the main checkout's copy is often hours old (seen 2026-11-16: a done task read as todo there). Freshest = newest `updated`.
  */
 export function taskStatuses(root = MAIN) {
-  const files = [path.join(root, 'harness', 'state', 'backlog.json')];
+  // P2-114: the state tree's backlog is the one every checkout shares; the old per checkout copies stay as candidates (freshest wins).
+  const files = [stateFile(root, 'harness/state/backlog.json'), path.join(root, 'harness', 'state', 'backlog.json')];
   try { for (const d of fs.readdirSync(path.join(root, '.worktrees'))) files.push(path.join(root, '.worktrees', d, 'harness', 'state', 'backlog.json')); } catch { /* no worktrees */ }
   let best = null; let bestAt = -1;
   for (const f of files) {

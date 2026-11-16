@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execSync, spawnSync } from 'node:child_process';
-import { ROOT, R, readJSON } from './lib.mjs';
+import { ROOT, R, readJSON, PATHS } from './lib.mjs';
 import { perfSummary, perfTable } from './perfgate.mjs';
 
 const args = process.argv.slice(2);
@@ -19,7 +19,7 @@ const WT = R('.worktrees', 'sweep');
 const OUT = R('harness', 'reports', 'sweep');
 const sh = (c, cwd = ROOT) => execSync(c, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
-const backlog = readJSON(R('harness', 'state', 'backlog.json'));
+const backlog = readJSON(PATHS.backlog);
 const doneCount = backlog.tasks.filter((t) => t.status === 'done').length;
 const state = readJSON(STATE, { lastDoneCount: 0, runs: [] });
 if (args.includes('--due') && doneCount - state.lastDoneCount < 10) {

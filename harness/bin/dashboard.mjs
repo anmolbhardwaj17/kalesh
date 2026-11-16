@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
-import { PATHS, ROOT, R, H, config, readJSON, readJSONL, appendJSONL, nowISO, git, manifest, manifestEntry, statusOf } from './lib.mjs';
+import { PATHS, ROOT, R, H, config, readJSON, readJSONL, appendJSONL, nowISO, git, manifest, manifestEntry, statusOf, stateWrite } from './lib.mjs';
 import { perfSummary } from './perfgate.mjs';
 import { readNotices, openNotices } from './notice.mjs';
 import { readAgents } from './agents.mjs';
@@ -42,7 +42,7 @@ function shotsList() {
 // from every worktree under .worktrees/ (see livelanes.mjs). The dashboard runs from the main checkout; when it runs from a
 // worktree (a test), MAIN is the checkout above .worktrees, so the lanes are the same.
 const MAIN = mainRootOf(ROOT);
-const AGENTS_FILE = path.join(MAIN, 'harness', 'state', 'agents.json');
+const AGENTS_FILE = PATHS.agents; // the state tree's copy (P2-114): the same file from every checkout
 const VERIFY_SHOTS = path.join(MAIN, '.worktrees', 'verify', 'harness', 'reports', 'shots');
 
 // Look shots (owner 2026-11-10): the newest lookproof views (harness/look_proof/<set>/*.png, approved excluded), added to the
@@ -357,7 +357,7 @@ const server = http.createServer(async (req, res) => {
       const text = String(body.text || '').trim();
       if (!text) return send(res, 400, { error: 'empty message' });
       const msg = { id: `m${Date.now().toString(36)}`, ts: nowISO(), text, source: 'dashboard' };
-      appendJSONL(PATHS.inbox, msg);
+      stateWrite('state: inbox message', () => appendJSONL(PATHS.inbox, msg));
       return send(res, 200, msg);
     }
     if (req.method === 'PUT' && p === '/api/upload') {

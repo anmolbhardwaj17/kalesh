@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PATHS, readJSONL, nowISO } from './lib.mjs';
+import { PATHS, readJSONL, nowISO, stateWrite } from './lib.mjs';
 
 /** Next id: N1, N2, ... one more than the highest id in the file. */
 export function nextNoticeId(list) {
@@ -53,19 +53,24 @@ function writeNotices(list, file = PATHS.notices) {
 
 function main(argv) {
   const [cmd, ...rest] = argv;
-  const list = readNotices();
+  // P2-114: add and resolve are state writes (read inside the lock, committed to main with the state tree).
   if (cmd === 'add') {
-    const { list: next, notice } = addNotice(list, rest.join(' '));
-    writeNotices(next);
-    console.log(`${notice.id} added: ${notice.text}`);
-    return 0;
+    return stateWrite('state: notice add', () => {
+      const { list: next, notice } = addNotice(readNotices(), rest.join(' '));
+      writeNotices(next);
+      console.log(`${notice.id} added: ${notice.text}`);
+      return 0;
+    });
   }
   if (cmd === 'resolve') {
     if (!rest[0]) throw new Error('usage: notice.mjs resolve <id>');
-    writeNotices(resolveNotice(list, rest[0]));
-    console.log(`${rest[0].toUpperCase()} resolved`);
-    return 0;
+    return stateWrite('state: notice resolve', () => {
+      writeNotices(resolveNotice(readNotices(), rest[0]));
+      console.log(`${rest[0].toUpperCase()} resolved`);
+      return 0;
+    });
   }
+  const list = readNotices();
   if (cmd === 'list') {
     const shown = rest.includes('--all') ? list : openNotices(list);
     if (!shown.length) console.log('no open notices');
@@ -76,7 +81,7 @@ function main(argv) {
   return cmd ? 1 : 0;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+if (process.argv[1] && fs.realpathSync(fileURLToPath(import.meta.url)) === fs.realpathSync(path.resolve(process.argv[1]))) { // realpath: /var and /private/var are one folder
   try {
     process.exitCode = main(process.argv.slice(2));
   } catch (e) {

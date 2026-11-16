@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stateFile } from './statestore.mjs';
 import { coverage, validate, counts, relink, makeResolver, stringifyRegistry } from './rules_lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -31,7 +32,7 @@ export function readTexts(reg, root) {
 export function taskChecker(root) {
   let ids = null;
   return (id) => {
-    if (!ids) { try { ids = new Set(JSON.parse(fs.readFileSync(path.join(root, 'harness', 'state', 'backlog.json'), 'utf8')).tasks.map((t) => t.id)); } catch { ids = new Set(); } }
+    if (!ids) { try { ids = new Set(JSON.parse(fs.readFileSync(stateFile(root, 'harness/state/backlog.json'), 'utf8')).tasks.map((t) => t.id)); } catch { ids = new Set(); } }
     return ids.has(id);
   };
 }
