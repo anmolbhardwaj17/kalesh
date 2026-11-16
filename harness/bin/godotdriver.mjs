@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { launchGame, freePort, portOpen } from './godotclient.mjs';
 import { resolveGodot, godotConfig, errorLines } from './godot.mjs';
 import { makeGame, makeWindow, evaluateIn } from './godotshim.mjs';
@@ -157,15 +158,78 @@ async function closePage(page) {
   if (page.exitedEarly !== undefined) page.log.errors.push({ text: `godot exited on its own (code ${page.exitedEarly}) before the run ended` });
 }
 
-export async function waitReady(page, timeoutMs = 45000) {
+/** A boot whose snapshots stop for this long before it says ready has a hung main thread (P2-216): it never recovers. */
+export const BOOT_HANG_MS = 10000;
+
+/**
+ * window.__game.ready. Fails early (hung: true) when the snapshots stop for BOOT_HANG_MS before ready: the game's main
+ * thread hangs and waiting out the timeout only costs time. The reason always carries bootDiagnosis.
+ */
+export async function waitReady(page, timeoutMs = 45000, { hangMs = BOOT_HANG_MS } = {}) {
   if (page.startError) return { ok: false, reason: page.startError };
   const t0 = Date.now();
   while (Date.now() - t0 < timeoutMs) {
     if (page.game.ready) return { ok: true };
     if (page.exited) return { ok: false, reason: `the game exited (code ${page.exitCode}) before it was ready` };
+    const last = page.client?.lastSnapshotAt;
+    if (last && Date.now() - last > hangMs) return { ok: false, hung: true, reason: `the game hung while it booted, no snapshot for ${Math.round((Date.now() - last) / 1000)} s (${bootDiagnosis(page)})` };
     await sleep(50);
   }
-  return { ok: false, reason: 'the debug server connected but no snapshot said ready' };
+  return { ok: false, reason: `the debug server connected but no snapshot said ready (${bootDiagnosis(page)})` };
+}
+
+/**
+ * The main thread's stack of a hung game (macOS `sample`, 2 s): written to `file`, and the top frames of the main
+ * thread returned as one line ({file, top}), or null where `sample` is missing or the game is gone.
+ */
+export function sampleHang(page, file) {
+  const pid = page.run?.proc?.pid;
+  if (!pid || page.exited || process.platform !== 'darwin') return null;
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    spawnSync('sample', [String(pid), '2', '-file', file], { stdio: 'ignore', timeout: 20000 });
+    return { file: path.relative(ROOT, file), top: mainThreadTop(fs.readFileSync(file, 'utf8')) };
+  } catch { return null; }
+}
+
+/** The deepest named frames of the main thread in a `sample` report (the call tree under com.apple.main-thread). */
+export function mainThreadTop(text, n = 6) {
+  const lines = String(text).split('\n');
+  const i = lines.findIndex((l) => /com\.apple\.main-thread/.test(l));
+  if (i < 0) return '';
+  const frames = [];
+  for (let j = i + 1; j < lines.length; j++) {
+    const l = lines[j];
+    if (/^\s*\d+\s+Thread_/.test(l) || !l.trim()) break;
+    // "    +   2345 Foo::bar(int) (in Godot) + 12  [0x...]": keep the name, deepest last
+    const m = l.match(/^[\s+!:|]*\d+\s+(.+?)\s+\(in ([^)]+)\)/);
+    if (m) frames.push(`${m[1].replace(/\s+\+\s+\d+$/, '')} (${m[2]})`);
+  }
+  return frames.slice(-n).reverse().join(' < ');
+}
+
+/**
+ * Why a boot never said ready (P2-216), from what the harness already holds: the snapshots (none, stopped: the main thread
+ * hangs; still coming: the game runs but its world never booted), the world block of the last one and the last engine lines.
+ */
+export function bootDiagnosis(page, now = Date.now()) {
+  const c = page.client;
+  const parts = [];
+  const snap = c?.snapshot;
+  if (!c || !c.snapshots) parts.push('no snapshot at all after the hello');
+  else {
+    const age = snap?.w != null && c.lastSnapshotAt ? now - c.lastSnapshotAt : null;
+    parts.push(`${c.snapshots} snapshots, last at frame ${snap?.frame ?? '?'}${age != null ? `, ${(age / 1000).toFixed(1)} s ago` : ''}`);
+    if (age != null && age > 5000) parts.push('snapshots stopped: the main thread hangs');
+    const st = snap?.state || {};
+    parts.push(`scene ${st.scene ?? '?'}`);
+    const w = st.world;
+    if (w) parts.push(`world booted ${!!w.booted}, ${w.tiles ?? '?'} tiles live, queue ${JSON.stringify(w.queue ?? null)}`);
+  }
+  if (page.exited) parts.push(`the game exited (code ${page.exitCode})`);
+  const tail = (page.log?.lines || []).filter((l) => /^(tiles|landmarks|game|WARNING|ERROR)|ring|worker/i.test(l.trim())).slice(-4).map((l) => l.trim().slice(0, 200));
+  if (tail.length) parts.push(`last lines: ${tail.join(' || ')}`);
+  return parts.join('; ');
 }
 
 /** Hooks a `call` step reads from the newest snapshot; every other one is a request whose answer (or error) it waits for. */
