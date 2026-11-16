@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalesh (classic)</title>
+<style>
+  :root {
+    --ink: #0a0a0a; --night: #111111; --asphalt: #1a1a1a; --line: #232323; --line-2: #2e2e2e; --mute: #8a8a8a; --dim: #5c5c5c;
+    --bone: #ededed; --white: #fafafa;
+    --sodium: #f2a33a; --cyan: #7ee2a8; --lantern: #ff5f56; --moss: #7ee2a8;
+    --serif: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
+    --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--bone); font-family: var(--sans); font-size: 14.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--white); color: var(--ink); }
+  a { color: var(--white); text-decoration-color: var(--dim); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--white); }
+  button, .btn { font: inherit; font-size: 13px; font-weight: 500; color: var(--bone); background: var(--asphalt); border: 1px solid var(--line-2); border-radius: 7px; padding: 6px 12px; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+  button:hover, .btn:hover { border-color: #4a4a4a; background: #202020; color: var(--white); }
+  button:focus-visible, a:focus-visible, textarea:focus-visible, select:focus-visible { outline: 1px solid var(--white); outline-offset: 2px; }
+  .layout { display: grid; grid-template-columns: 300px 1fr; min-height: 100vh; }
+  aside { background: var(--ink); border-right: 1px solid var(--line); padding: 28px 22px; position: sticky; top: 0; height: 100vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+  main { padding: 28px 40px 80px; min-width: 0; max-width: 1280px; }
+  .mark { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .kanji { width: 36px; height: 36px; border-radius: 9px; background: var(--white); color: var(--ink); font-family: var(--sans); font-weight: 600; font-size: 19px; line-height: 36px; text-align: center; letter-spacing: -.02em; flex: none; }
+  .kanji.logo { background: none; overflow: hidden; }
+  .kanji.logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; display: block; }
+  .mark small { color: var(--mute); font-size: 12px; line-height: 1.25; letter-spacing: .01em; }
+  .mark .poster { display: none; }
+  .mark.hasPoster { display: block; }
+  .mark.hasPoster .poster { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .mark.hasPoster .kanji, .mark.hasPoster small { display: none; }
+  .mark b { display: block; font-size: 16px; font-weight: 600; color: var(--white); letter-spacing: -.01em; }
+  .now { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; background: var(--night); }
+  .now .title { font-weight: 500; color: var(--white); }
+  .pulse { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 3px rgba(126,226,168,.14); margin-right: 8px; vertical-align: 1px; animation: breathe 2.4s ease-in-out infinite; }
+  .pulse.idle { background: var(--dim); box-shadow: none; animation: none; }
+  @keyframes breathe { 0%,100% { box-shadow: 0 0 0 3px rgba(126,226,168,.14); } 50% { box-shadow: 0 0 0 5px rgba(126,226,168,.04); } }
+  .muted { color: var(--mute); }
+  .small { font-size: 12.5px; }
+  .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .count { background: var(--night); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; }
+  .count strong { font-family: var(--mono); font-weight: 500; font-size: 22px; display: block; line-height: 1.15; color: var(--white); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .count strong .small { font-family: var(--sans); letter-spacing: 0; }
+  .bar { height: 2px; background: var(--line); border-radius: 2px; margin-top: 9px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--white); transition: width .6s ease; }
+  .lanterns { list-style: none; margin: 22px 0 22px; padding: 0; position: relative; }
+  .lanterns:before { content: ''; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 1px; background: var(--line); }
+  .lanterns li { position: relative; padding: 3px 0 9px 22px; font-size: 13px; color: var(--mute); }
+  .lanterns li .orb { position: absolute; left: 0; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); border: 1px solid var(--line-2); }
+  .lanterns li.done { color: var(--bone); }
+  .lanterns li.done .orb { background: var(--bone); border-color: var(--bone); }
+  .lanterns li.active .orb { background: var(--sodium); border-color: var(--sodium); box-shadow: 0 0 0 4px rgba(242,163,58,.15); }
+  .lanterns li.active { color: var(--white); font-weight: 500; }
+  .lanterns li.planned { color: var(--dim); }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  .play { display: block; width: 100%; text-align: center; padding: 10px; border: none; border-radius: 8px; background: var(--white); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: opacity .15s; }
+  .play:hover { opacity: .88; background: var(--white); color: var(--ink); }
+  .play code { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; opacity: .75; user-select: all; }
+  nav.tabs { display: flex; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  nav.tabs button { background: none; border: none; border-bottom: 1px solid transparent; border-radius: 0; padding: 8px 12px 11px; margin-bottom: -1px; font-size: 14px; font-weight: 500; color: var(--mute); }
+  nav.tabs button:hover { color: var(--bone); background: none; }
+  nav.tabs button.on { color: var(--white); border-bottom-color: var(--white); }
+  nav.tabs .badge { background: var(--white); color: var(--ink); border-radius: 10px; padding: 0 6px; font-size: 11px; font-weight: 600; margin-left: 6px; font-family: var(--mono); }
+  nav.tabs .badge { background: var(--lantern); color: #fff; box-shadow: 0 0 0 3px rgba(255,95,86,.15); }
+  nav.tabs #needsBadge { background: var(--lantern); color: #fff; box-shadow: 0 0 0 3px rgba(255,95,86,.15); }
+  h2 { font-family: var(--sans); font-weight: 600; font-size: 18px; letter-spacing: -.015em; color: var(--white); margin: 34px 0 12px; }
+  h2:first-child { margin-top: 0; }
+  h3 { font-size: 14.5px; font-weight: 600; color: var(--white); margin: 22px 0 8px; }
+  .chip { display: inline-block; font-size: 11.5px; font-weight: 500; border-radius: 6px; padding: 1px 7px; border: 1px solid var(--line-2); color: var(--mute); white-space: nowrap; letter-spacing: .01em; }
+  .chip.ok, .chip.ready, .chip.done, .chip.playable, .chip.polished { color: var(--cyan); border-color: rgba(126,226,168,.3); background: rgba(126,226,168,.05); }
+  .review { margin-top: 8px; font-size: 13px; }
+  .chip.fail, .chip.redo, .chip.blocked { color: var(--lantern); border-color: rgba(255,95,86,.35); background: rgba(255,95,86,.06); }
+  .chip.partial { color: var(--lantern); border-color: rgba(255,95,86,.35); background: rgba(255,95,86,.06); border-style: dashed; }
+  /* Folds (P2-219): Debt, Promises and overridden dependencies are one line each, closed by default; the open list is one compact row per item. */
+  .fold { border: 1px solid var(--line); border-radius: 10px; background: var(--night); margin: 0 0 8px; }
+  .fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; padding: 9px 14px; font-size: 13px; }
+  .fold > summary::-webkit-details-marker, .frow > summary::-webkit-details-marker { display: none; }
+  .fold > summary b { color: var(--white); font-weight: 600; }
+  .fold > summary .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lantern); flex: none; }
+  .fold > summary:after { content: 'Open list'; margin-left: auto; color: var(--dim); font-size: 12px; }
+  .fold[open] > summary:after { content: 'Hide'; }
+  .fold > summary:hover:after { color: var(--bone); }
+  .fold .fnote { margin: 0; padding: 0 14px 8px; color: var(--mute); font-size: 12.5px; }
+  .frows { border-top: 1px solid var(--line); }
+  .frow + .frow { border-top: 1px solid var(--line); }
+  .frow > summary { cursor: pointer; list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 10px; padding: 6px 14px; font-size: 13px; }
+  .frow > summary:hover { background: #151515; }
+  .frow .rid { font-family: var(--mono); font-size: 12px; color: var(--mute); flex: none; min-width: 58px; }
+  .frow .rtitle { flex: 1 1 220px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone); }
+  .frow .rchips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: flex-end; }
+  .frow .rchips .chip { font-size: 11px; padding: 0 6px; }
+  .frow .rage { font-size: 12px; color: var(--dim); white-space: nowrap; min-width: 30px; text-align: right; }
+  .frow .rmore { padding: 2px 14px 10px 14px; font-size: 12.5px; color: var(--mute); overflow-wrap: anywhere; }
+  .frow .rmore p { margin: 0 0 4px; }
+  /* Rules tab (P2-219): filter chips, search, groups by class, one line per rule, details on click. */
+  .rtools { padding: 0 0 6px; margin-bottom: 6px; }
+  .rtools .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .fchip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; }
+  .fchip .n { font-family: var(--mono); color: var(--dim); margin-left: 5px; font-size: 11.5px; }
+  .fchip.on { border-color: var(--white); color: var(--white); }
+  .fchip.zero { opacity: .45; }
+  .rtools input[type=search] { font: inherit; font-size: 13px; color: var(--bone); background: var(--night); border: 1px solid var(--line-2); border-radius: 7px; padding: 6px 10px; width: 100%; max-width: 360px; min-width: 0; }
+  .rtools input[type=search]:focus { outline: none; border-color: #4a4a4a; }
+  details.rclassbox > summary { cursor: pointer; list-style: none; font-size: 12.5px; color: var(--mute); padding: 2px 0 6px; }
+  details.rclassbox > summary::-webkit-details-marker { display: none; }
+  details.rclassbox > summary:before { content: '\203A'; display: inline-block; width: 12px; transition: transform .12s; }
+  details.rclassbox[open] > summary:before { transform: rotate(90deg); }
+  .rtools .row.classes .fchip { font-size: 12px; padding: 1px 8px; }
+  details.rgroup { border: 1px solid var(--line); border-radius: 10px; background: var(--night); margin-bottom: 8px; }
+  details.rgroup > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 10px; padding: 9px 14px; font-weight: 600; color: var(--white); font-size: 13.5px; }
+  details.rgroup > summary::-webkit-details-marker { display: none; }
+  details.rgroup > summary:before { content: '\203A'; color: var(--dim); display: inline-block; width: 8px; transition: transform .12s; }
+  details.rgroup[open] > summary:before { transform: rotate(90deg); }
+  details.rgroup > summary .n { font-family: var(--mono); font-weight: 400; color: var(--mute); font-size: 12px; }
+  details.rgroup > summary .parts { margin-left: auto; display: flex; gap: 4px; }
+  details.rgroup .rlist { border-top: 1px solid var(--line); }
+  .rrule { border-top: 1px solid var(--line); }
+  .rrule:first-child { border-top: none; }
+  .rrule > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 190px minmax(0, 1fr) 86px minmax(0, 130px); gap: 10px; align-items: center; padding: 5px 14px; font-size: 13px; }
+  .rrule > summary::-webkit-details-marker { display: none; }
+  .rrule > summary:hover { background: #151515; }
+  .rrule .id { font-family: var(--mono); font-size: 12px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rrule .tx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone); }
+  .rrule .ck { font-family: var(--mono); font-size: 11.5px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rrule .chip { justify-self: start; font-size: 11px; padding: 0 6px; }
+  .rrule dl { margin: 0; padding: 2px 14px 10px 14px; display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 3px 12px; font-size: 12.5px; }
+  .rrule dt { color: var(--dim); }
+  .rrule dd { margin: 0; color: var(--bone); overflow-wrap: anywhere; }
+  .rrule dd code { color: var(--bone); }
+  .rempty { color: var(--mute); padding: 14px; border: 1px dashed var(--line-2); border-radius: 10px; }
+  @media (max-width: 640px) {
+    .rrule > summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'id st' 'tx tx' 'ck ck'; gap: 2px 8px; padding: 7px 12px; }
+    .rrule .id { grid-area: id; } .rrule .chip { grid-area: st; justify-self: end; } .rrule .tx { grid-area: tx; } .rrule .ck { grid-area: ck; }
+    .rrule dl { grid-template-columns: 70px minmax(0, 1fr); }
+    .frow .rtitle { flex-basis: 100%; order: 3; }
+    .frow .rchips { justify-content: flex-start; order: 4; }
+    .frow .rage { order: 2; margin-left: auto; }
+    details.rgroup > summary .parts { display: none; }
+  }
+  .chip.doing, .chip.received, .chip.building, .chip.active { color: var(--sodium); border-color: rgba(242,163,58,.35); background: rgba(242,163,58,.06); }
+  .signoffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .signoff { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--night); }
+  .signoff .quote { margin-top: 8px; color: var(--mute); font-size: 13px; border-left: 1px solid var(--line-2); padding-left: 10px; white-space: pre-wrap; }
+  .sobar { border: 1px solid var(--line); border-radius: 10px; background: var(--night); }
+  .sobar summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 8px 14px; font-size: 13px; }
+  .sobar summary::-webkit-details-marker { display: none; }
+  .sobar summary:after { content: 'Details'; margin-left: auto; color: var(--dim); font-size: 12px; }
+  .sobar[open] summary:after { content: 'Hide'; }
+  .sobar .soi .tick { color: var(--cyan); font-weight: 600; } .sobar .soi.no .tick { color: var(--sodium); }
+  .sobar .signoffs { padding: 0 14px 14px; }
+  .agents { border: 1px solid var(--line); border-radius: 10px; background: var(--night); padding: 4px 14px; font-size: 13px; }
+  .agents .ag { padding: 5px 0; } .agents .ag + .ag { border-top: 1px solid var(--line); }
+  .agents .ag b { color: var(--white); font-weight: 600; } .agents .none { padding: 5px 0; color: var(--dim); }
+  .verify { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--night); position: relative; }
+  .verify:before { content: ''; position: absolute; left: 16px; top: 20px; width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
+  .verify > div:first-child { padding-left: 16px; }
+  .verify.ok:before { background: var(--cyan); } .verify.fail:before { background: var(--lantern); }
+  .verify pre { white-space: pre-wrap; font-family: var(--mono); color: #ff9a93; font-size: 12px; margin: 10px 0 0; max-height: 220px; overflow: auto; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .shots figure { margin: 0; background: var(--night); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; cursor: zoom-in; transition: border-color .15s; }
+  .shots figure:hover { border-color: #444; }
+  .shots img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #000; }
+  .shots figcaption { font-size: 12px; color: var(--mute); padding: 6px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lanehead { font-size: 13px; color: var(--bone); margin: 14px 0 6px; } .lanehead b { color: var(--white); font-weight: 600; }
+  .shots figcaption .who { color: var(--dim); font-size: 11px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .journal { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  .journal li { padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--bone); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 12px; }
+  .shots + .cols, .shots + h2 { margin-top: 36px; }
+  .req { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 10px; background: var(--night); display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: start; }
+  .req .thumb { width: 76px; height: 76px; border-radius: 7px; background: var(--asphalt) center/cover no-repeat; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--mute); text-align: center; }
+  .req .id { font-family: var(--mono); font-weight: 500; font-size: 13px; color: var(--white); word-break: break-all; }
+  .req pre { white-space: pre-wrap; font-family: var(--sans); font-size: 13px; background: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; margin: 8px 0 0; max-height: 170px; overflow: auto; }
+  .req pre.steps { max-height: none; }
+  .req .actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 110px; }
+  .req .redo { color: var(--lantern); font-size: 13px; margin-top: 6px; }
+  .howto { background: var(--night); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 13.5px; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filters button.on { border-color: var(--white); color: var(--white); }
+  .filters.needkinds { border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 10px; }
+  .filters.needkinds button { font-size: 15px; padding: 8px 14px; }
+  .missions { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .mission { border: 1px solid var(--line); border-radius: 10px; background: var(--night); overflow: hidden; }
+  .mission .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+  .mission .pics img, .mission .pics span { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--asphalt); }
+  .mission .body { padding: 10px 12px; }
+  .mission.held { opacity: .5; }
+  .mission .t { font-weight: 600; color: var(--white); }
+  .ch { display: flex; align-items: baseline; gap: 12px; }
+  .ch .jp { font-family: var(--mono); color: var(--mute); }
+  details.phase { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: var(--night); }
+  details.phase > summary { padding: 12px 14px; cursor: pointer; font-weight: 600; color: var(--white); display: flex; gap: 10px; align-items: center; }
+  details.phase > summary .muted { font-weight: 400; }
+  .task { border-top: 1px solid var(--line); padding: 9px 14px; }
+  .task:hover { background: #141414; }
+  .task summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; list-style: none; }
+  .task summary::-webkit-details-marker { display: none; }
+  .task .tid { font-family: var(--mono); color: var(--dim); font-size: 12px; min-width: 64px; }
+  .task .detail { padding: 8px 0 4px 74px; font-size: 13.5px; }
+  .task .detail ol { margin: 6px 0; padding-left: 20px; }
+  textarea { width: 100%; min-height: 110px; background: var(--night); color: var(--bone); border: 1px solid var(--line-2); border-radius: 9px; padding: 11px 13px; font: inherit; resize: vertical; transition: border-color .15s; }
+  textarea:focus { border-color: #4a4a4a; outline: none; }
+  .msg { border-left: 1px solid var(--line-2); padding: 4px 0 8px 16px; margin: 18px 0; }
+  .msg .reply { border-left: 1px solid var(--white); padding-left: 14px; margin-top: 10px; color: var(--mute); }
+  .playtest { border: 1px solid rgba(242,163,58,.35); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; background: rgba(242,163,58,.04); }
+  .playtest label { display: block; padding: 3px 0; }
+  details.playtest > summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; }
+  details.playtest[open] > summary { margin-bottom: 8px; }
+  .notice { border: 1px solid rgba(255,95,86,.3); border-radius: 10px; padding: 11px 14px; margin-bottom: 10px; background: rgba(255,95,86,.04); }
+  .notice .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.94); display: none; align-items: center; justify-content: center; z-index: 10; padding: 24px; cursor: zoom-out; flex-direction: column; gap: 10px; backdrop-filter: blur(6px); }
+  .lightbox.on { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 8px; }
+  .lightbox .lb-nav { position: fixed; top: 50%; transform: translateY(-50%); background: rgba(20,20,20,.85); color: var(--bone); border: 1px solid var(--line-2); border-radius: 50%; width: 44px; height: 44px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .lightbox .lb-nav:hover { background: #262626; }
+  .lightbox .lb-prev { left: 18px; } .lightbox .lb-next { right: 18px; }
+  .lightbox .lb-nav[hidden] { display: none; }
+  .perf { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .perf th { text-align: right; font-weight: 500; color: var(--dim); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .perf td { text-align: right; padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; font-family: var(--mono); font-size: 12.5px; }
+  .perf tr:last-child td { border-bottom: none; }
+  .perf th:first-child, .perf td:first-child { text-align: left; font-family: var(--sans); font-size: 13px; }
+  .perf td.ms { color: var(--bone); }
+  .perf td.ms b { font-weight: 500; color: var(--white); }
+  .perf td.dim, .perf .sub { color: var(--dim); }
+  .perf td.warn b { color: var(--sodium); } .perf td.fail b { color: var(--lantern); }
+  .perfwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--night); }
+  .perf td.gate, .perf th:nth-child(2) { text-align: left; font-family: var(--sans); }
+  @media (max-width: 640px) {
+    .perf thead { display: none; }
+    .perf tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+    .perf td { border: none; padding: 1px 0; white-space: normal; }
+    .perf td:first-child { font-weight: 600; align-self: center; overflow-wrap: anywhere; }
+    .perf td.gate { text-align: right; }
+    .perf td[data-l] { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+    .perf td[data-l]::before { content: attr(data-l); color: var(--mute); font-size: 12px; font-family: var(--sans); }
+  }
+  .empty { color: var(--mute); padding: 18px; border: 1px dashed var(--line-2); border-radius: 10px; }
+  .toast { position: fixed; bottom: 18px; right: 18px; background: var(--white); color: var(--ink); font-weight: 500; border-radius: 8px; padding: 9px 14px; display: none; z-index: 20; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+    main { padding: 20px 16px 60px; }
+    .cols { grid-template-columns: 1fr; }
+    .req { grid-template-columns: 1fr; }
+    .req .thumb { width: 100%; height: 120px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="mark" id="mark"><img class="poster" src="/assets/keyart/dash_header.jpg" alt="Kalesh build monitor" onload="this.parentNode.classList.add('hasPoster')" onerror="this.remove()"><div class="kanji" id="markGlyph">&middot;</div><small><b id="markName">Game</b>build monitor</small></div>
+    <div class="now" id="now"><span class="muted">Loading...</span></div>
+    <div class="counts" id="counts"></div>
+    <div class="counts" id="eta"></div>
+    <ul class="lanterns" id="lanterns"></ul>
+    <button class="play" id="play" type="button">Play the latest build</button>
+    <div class="small muted" id="playInfo" style="margin-top:6px;text-align:center"></div>
+    <div class="small muted" id="playKeys" style="margin-top:4px;text-align:center">In game: F8 fly mode. WASD move, Q E down up, Shift fast, Ctrl slow, arrows or trackpad look, T top view, M places. F8 again lands you on the road.</div>
+    <a class="play" id="inspectorLink" href="/inspector/" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;text-decoration:none">Map inspector</a>
+    <a class="play" id="propsLink" href="/props" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;text-decoration:none">Props: real vs game</a>
+    <a class="play" id="boardLink" href="/board" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;text-decoration:none">Benchmark board</a>
+  </aside>
+  <main>
+    <nav class="tabs" id="tabs">
+      <button data-tab="overview" class="on">Overview</button>
+      <button data-tab="needs">Needs you<span class="badge" id="needsBadge" hidden></span></button>
+      <button data-tab="missions" id="msTab">Milestones</button>
+      <button data-tab="tasks">Tasks</button>
+      <button data-tab="perf">Performance</button>
+      <button data-tab="map">Map health</button>
+      <button data-tab="rules">Rules<span class="badge" id="rulesBadge" hidden></span></button>
+      <button data-tab="messages">Messages<span class="badge" id="msgBadge" hidden></span></button>
+      <button data-tab="journal">Journal</button>
+      <a href="/" id="newViewLink" style="margin-left:auto;align-self:center;font-size:12.5px;color:var(--mute);text-decoration:none;padding:0 4px" title="The redesigned dashboard (P2-222)">New view</a>
+    </nav>
+
+    <section data-panel="overview" id="p-overview"></section>
+    <section data-panel="needs" id="p-needs" hidden></section>
+    <section data-panel="missions" id="p-missions" hidden></section>
+    <section data-panel="tasks" id="p-tasks" hidden></section>
+    <section data-panel="perf" id="p-perf" hidden></section>
+    <section data-panel="map" id="p-map" hidden></section>
+    <section data-panel="rules" id="p-rules" hidden></section>
+    <section data-panel="messages" hidden>
+      <h2>Message Claude</h2>
+      <p class="muted">Claude reads new messages before it starts its next task, then replies here. You can also type straight into the Claude Code terminal.</p>
+      <textarea id="msgText" placeholder="For example: the camera feels too close at speed, pull it back a bit. Or: make the night scenes warmer and add more traffic."></textarea>
+      <p><button id="msgSend">Send to Claude</button> <span class="muted small" id="msgStatus"></span></p>
+      <div id="p-messages"></div>
+    </section>
+    <section data-panel="journal" id="p-journal" hidden></section>
+  </main>
+</div>
+<div class="lightbox" id="lightbox"><button class="lb-nav lb-prev" aria-label="Previous screenshot" title="Previous (left arrow)">&#8249;</button><img alt=""><span class="muted small"></span><button class="lb-nav lb-next" aria-label="Next screenshot" title="Next (right arrow)">&#8250;</button></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="filePick" hidden>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ago = (t) => { if (!t) return 'never'; const s = Math.round((Date.now() - (typeof t === 'number' ? t : Date.parse(t))) / 1000); if (s < 60) return `${s} s ago`; if (s < 3600) return `${Math.round(s / 60)} min ago`; if (s < 86400) return `${Math.round(s / 3600)} h ago`; return `${Math.round(s / 86400)} d ago`; };
+let S = null; let tab = 'overview'; const sigs = {}; const openDetails = new Set(); let needsFilter = 'todo'; let needsKind = 'images'; let uploading = 0;
+const toast = (m) => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => (t.style.display = 'none'), 2600); };
+
+document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b)); document.querySelectorAll('main section').forEach((s) => (s.hidden = s.dataset.panel !== tab)); render(true); }));
+
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('Copied');
+}
+
+let pickFor = null;
+$('#filePick').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; const id = pickFor; e.target.value = '';
+  if (!f || !id) return;
+  // Catch uploads to the wrong card: compare the image shape with the card's requested size (for example a tall portrait on a square texture card).
+  const req = S.requests.images.find((x) => x.id === id);
+  const want = req && /(\d+)x(\d+)/.exec(req.generate || '');
+  if (want && f.type.startsWith('image/')) {
+    try {
+      const bmp = await createImageBitmap(f); const got = bmp.width / bmp.height; const need = Number(want[1]) / Number(want[2]);
+      const shape = (r) => r > 1.15 ? 'wide' : r < 0.87 ? 'tall' : 'square';
+      if (shape(got) !== shape(need) && Math.abs(got - need) / need > 0.5 && !confirm(`This file is ${bmp.width}x${bmp.height}, but ${id} asks for ${req.generate}. It may belong to another card. Upload it here anyway?`)) { toast('Upload cancelled.'); return; }
+    } catch { /* unreadable image: let the server decide */ }
+  }
+  uploading++; toast(`Uploading ${f.name}...`);
+  try {
+    const r = await fetch(`/api/upload?id=${encodeURIComponent(id)}&name=${encodeURIComponent(f.name)}`, { method: 'PUT', body: f });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.statusText);
+    toast(`Uploaded ${id}. Processing.`);
+  } catch (err) { toast(`Upload failed: ${err.message}`); }
+  uploading--; setTimeout(load, 1500);
+});
+function pick(id, accept) { pickFor = id; $('#filePick').accept = accept; $('#filePick').click(); }
+
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-copy]'); if (c) { copy(c.dataset.copy); return; }
+  const u = e.target.closest('[data-upload]'); if (u) { pick(u.dataset.upload, u.dataset.accept || 'image/*'); return; }
+  const fi = e.target.closest('[data-filter]'); if (fi) { needsFilter = fi.dataset.filter; render(true); return; }
+  const nk = e.target.closest('[data-needkind]'); if (nk) { needsKind = nk.dataset.needkind; render(true); return; }
+  if (e.target.closest('.lb-prev')) { lbStep(-1); return; }
+  if (e.target.closest('.lb-next')) { lbStep(1); return; }
+  const fig = e.target.closest('[data-src]'); if (fig && !e.target.closest('#lightbox')) { lbOpen(fig); return; }
+  if (e.target.closest('#lightbox')) $('#lightbox').classList.remove('on');
+  const pt = e.target.closest('[data-playtest]'); if (pt) { sendPlaytest(pt.dataset.playtest); }
+  if (e.target.closest('#play')) { e.preventDefault(); fetch('/api/play', { method: 'POST' }).then((r) => r.json()).then((j) => toast(j.error || 'Opening the game in a new window...')).catch(() => toast('Could not start the game.')); return; }
+  if (e.target.closest('[data-playcopy]')) { e.preventDefault(); if (!(S.play || {}).building) fetch('/api/playcopy', { method: 'POST' }).then(() => load()); }
+});
+document.addEventListener('toggle', (e) => { const d = e.target; const k = d.dataset && d.dataset.key; if (!k) return; if (d.open) { openDetails.add(k); openDetails.delete('closed-' + k); } else { openDetails.delete(k); openDetails.add('closed-' + k); } }, true);
+// Lightbox: click a screenshot to zoom; left and right arrows (or the side buttons) step through the screenshots of the same group.
+const LB = { list: [], i: 0 };
+function lbShow() {
+  const lb = $('#lightbox'), el = LB.list[LB.i]; if (!el) return;
+  $('img', lb).src = el.dataset.src;
+  $('span', lb).textContent = `${el.dataset.name || ''}${LB.list.length > 1 ? `  (${LB.i + 1} of ${LB.list.length}, use left and right arrows)` : ''}`;
+  $('.lb-prev', lb).hidden = LB.i <= 0; $('.lb-next', lb).hidden = LB.i >= LB.list.length - 1;
+}
+function lbOpen(fig) {
+  const group = fig.closest('.shots, section, .panel, .card') || document;
+  LB.list = [...group.querySelectorAll('[data-src]')].filter((x) => !x.closest('#lightbox'));
+  LB.i = Math.max(0, LB.list.indexOf(fig)); lbShow(); $('#lightbox').classList.add('on');
+}
+function lbStep(d) { const n = LB.i + d; if (n < 0 || n >= LB.list.length) return; LB.i = n; lbShow(); }
+document.addEventListener('keydown', (e) => {
+  const on = $('#lightbox').classList.contains('on');
+  if (e.key === 'Escape') $('#lightbox').classList.remove('on');
+  else if (on && e.key === 'ArrowLeft') { e.preventDefault(); lbStep(-1); }
+  else if (on && e.key === 'ArrowRight') { e.preventDefault(); lbStep(1); }
+});
+
+$('#msgSend').addEventListener('click', async () => {
+  const text = $('#msgText').value.trim(); if (!text) return;
+  $('#msgSend').disabled = true;
+  try { const r = await fetch('/api/inbox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }); if (!r.ok) throw new Error((await r.json()).error); $('#msgText').value = ''; $('#msgStatus').textContent = 'Sent. Claude will pick it up before its next task.'; load(); }
+  catch (err) { $('#msgStatus').textContent = `Not sent: ${err.message}`; }
+  $('#msgSend').disabled = false;
+});
+
+async function sendPlaytest(pid) {
+  const box = document.querySelector(`[data-pt="${pid}"]`); if (!box) return;
+  const items = [...box.querySelectorAll('label')].map((l) => `${l.querySelector('input').checked ? 'OK' : 'NOT OK'}: ${l.textContent.trim()}`);
+  const notes = box.querySelector('textarea').value.trim();
+  const text = `Playtest notes for ${pid}:\n${items.join('\n')}${notes ? '\n\nNotes: ' + notes : ''}`;
+  const r = await fetch('/api/inbox', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+  toast(r.ok ? 'Playtest notes sent to Claude' : 'Could not send');
+  load();
+}
+
+function chip(s) { return `<span class="chip ${esc(s)}">${esc(String(s).replace(/_/g, ' '))}</span>`; }
+// Live now (P2-066): the newest pictures per lane, each card labelled with the lane, the task and the agent's one-line job.
+function liveStrip() {
+  const L = S.live || {};
+  const encp = (n) => n.split('/').map(encodeURIComponent).join('/');
+  const card = (lane, x) => {
+    const tag = [LANE_WORD[lane.lane] || lane.lane, lane.task, lane.what].filter(Boolean).join(', ');
+    return `<figure data-src="${esc(x.url)}?t=${x.t}" data-name="${esc(tag + ': ' + x.name)}" title="${esc(tag)}"><img loading="lazy" src="${esc(x.url)}?t=${x.t}" alt="${esc(x.name)}"><figcaption>${esc(x.name.replace(/^(look_proof|look)\//, '').replace(/\.(png|jpe?g)$/i, ''))}<div class="who"><span class="muted">${ago(x.t)}</span> \u00b7 ${esc([LANE_WORD[lane.lane] || lane.lane, lane.task].filter(Boolean).join(' \u00b7 '))}${lane.what ? ' \u00b7 ' + esc(lane.what) : ''}</div></figcaption></figure>`;
+  };
+  const part = (title, lanes, none) => {
+    const rows = (lanes || []).map((lane) => {
+      const head = `<div class="lanehead"><b>${esc(LANE_WORD[lane.lane] || lane.lane)}</b>${lane.task ? ' &middot; ' + esc(lane.task) : ''}${lane.what ? ' &middot; ' + esc(lane.what) : ''}${lane.since ? ` &middot; <span class="muted">${esc(spent(lane.since))}</span>` : ''}</div>`;
+      return head + (lane.items.length ? `<div class="shots">${lane.items.map((x) => card(lane, x)).join('')}</div>` : '<div class="empty">No pictures from this lane yet.</div>');
+    }).join('');
+    return `<h2>${title}</h2>` + (rows || `<div class="empty">${none}</div>`);
+  };
+  return part('Live now: builders', L.builders, 'No builder lanes found.') + part('Live now: verifier', L.verifiers, 'No verifier shots yet. They appear here when the next verifier checks a task.');
+}
+function shotUrl(name) { return `/shots/${encodeURIComponent(name)}?t=${(S.shots.find((x) => x.name === name) || {}).t || 0}`; }
+function hasShot(name) { return S.shots.some((x) => x.name === name); }
+
+function renderSide() {
+  const W = S.milestoneWord || 'milestone';
+  document.title = `${S.game || 'Game'} build monitor`;
+  $('#markName').textContent = S.game || 'Game';
+  if (!$('#markGlyph').classList.contains('logo')) $('#markGlyph').textContent = String(S.game || '?').trim().charAt(0).toUpperCase();
+  if (!window.__logoTried) { window.__logoTried = true; const im = new Image(); im.alt = ''; im.onload = () => { const g = $('#markGlyph'); g.textContent = ''; g.classList.add('logo'); g.appendChild(im); const l = document.querySelector('link[rel=icon]') || Object.assign(document.createElement('link'), { rel: 'icon' }); l.href = im.src; document.head.appendChild(l); }; im.src = '/logo?t=' + Date.now(); }
+  $('#msTab').textContent = W.charAt(0).toUpperCase() + W.slice(1) + 's';
+  const idle = Date.now() - S.lastActivity > 20 * 60 * 1000;
+  const cur = S.current;
+  $('#now').innerHTML = `<div class="small"><span class="pulse ${idle ? 'idle' : ''}"></span>${idle ? 'Quiet for' : 'Last activity'} ${ago(S.lastActivity)}</div>`
+    + (cur ? `<div class="title" style="margin-top:6px">${esc(cur.id)} ${esc(cur.title)}</div><div class="muted small">${esc(cur.agent || 'builder')}, attempt ${cur.attempts || 1}</div>`
+           : `<div class="muted small" style="margin-top:6px">${idle ? 'Claude may be waiting for a usage limit to reset, or the session stopped. Run harness/bin/start.sh to continue.' : 'Between tasks.'}</div>`);
+  const p = S.progress;
+  const E = S.eta || {};
+  const hm = (m) => m == null ? '?' : m < 60 ? `${m} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} h`;
+  const curPh = (E.phases || []).find((x) => x.status === 'active');
+  const doingLine = (E.doing || []).length ? `<div class="small muted" style="margin-top:4px">${E.doing.map((d) => `${esc(d.id)} running ${hm(d.elapsedMin)}`).join(', ')}${E.taskMinutes?.median ? ` (a task usually takes ${hm(E.taskMinutes.median)}, slow ones ${hm(E.taskMinutes.p75)})` : ''}</div>` : '';
+  const G = E.gameEta;
+  const gameLine = G ? `<div class="small" style="margin-top:4px">Whole game: ${G.tasksLeft} tasks left (${G.tasksLeft - (G.guessedTasks || 0)} planned, ${G.guessedTasks || 0} estimated for phases not planned yet), about ${Math.round(G.lowDays)} to ${Math.round(G.highDays)} days</div>` : '';
+  const etaLine = E.phaseEta ? `<div class="small" style="margin-top:4px">${esc(E.phaseEta.phase)}: ${E.phaseEta.tasksLeft} task${E.phaseEta.tasksLeft === 1 ? '' : 's'} left, about ${hm(E.phaseEta.lowMin)} to ${hm(E.phaseEta.highMin)} of work</div>` : '';
+  $('#eta').innerHTML = `<div class="count" style="grid-column:1/-1"><strong>${E.overallPct ?? 0}<span class="muted small">%</span></strong><span class="small muted">whole game done${E.overallTasks ? ` (${E.overallTasks.done} of ${E.overallTasks.estimated ? 'about ' : ''}${E.overallTasks.total} tasks${E.overallTasks.estimated ? ', size estimated until every phase is planned' : ''})` : ''}</span><div class="bar"><i style="width:${E.overallPct || 0}%"></i></div>`
+    + gameLine + (curPh ? `<div class="small" style="margin-top:6px">${esc(curPh.id)} ${curPh.pct}% (${curPh.done} of ${curPh.total} tasks done or skipped)</div>` : '') + etaLine + doingLine + `</div>`;
+  // Required milestones and optional ones (harness/data/milestones.json). An optional one counts once it has a play script.
+  const core = p.core || { playable: 0, total: 0 }, side = p.side || { playable: 0, back: 0, total: 0 };
+  const tile = (n, total, label) => `<div class="count"><strong>${n}<span class="muted small"> / ${total}</span></strong><span class="small muted">${label}</span><div class="bar"><i style="width:${(100 * n / Math.max(1, total)).toFixed(1)}%"></i></div></div>`;
+  $('#counts').innerHTML = tile(core.playable, core.total, `${W}s playable`)
+    + tile(side.playable, side.total, `optional ${W}s playable`)
+    + `<div class="count" style="grid-column:1/-1"><strong>${p.tasksDone}<span class="muted small"> / ${p.tasksTotal}</span></strong><span class="small muted">planned tasks done or skipped (${p.tasksTotal - p.tasksDone} open${p.tasksPartial ? `, of them <b style="color:var(--lantern)">${p.tasksPartial} partial</b>: debt, not done` : ''})</span><div class="bar"><i style="width:${(100 * p.tasksDone / Math.max(1, p.tasksTotal)).toFixed(1)}%"></i></div></div>`;
+  $('#lanterns').innerHTML = S.phases.map((ph) => `<li class="${esc(ph.status)}"><span class="orb"></span>${esc(ph.id)} ${esc(ph.name)}</li>`).join('');
+  // The game is Godot: no page to open. The play command launches the stable copy of a verified commit (playcopy.mjs); Refresh builds the newest verified one.
+  const pl = S.play || {};
+  $('#playInfo').innerHTML = (pl.sha ? `Build ${esc(pl.sha)}, made ${esc(ago(pl.builtAt))}` : 'No stable copy yet: Play builds one first')
+    + ` · <a href="#" data-playcopy="1" style="color:inherit">${pl.building ? 'building a new copy...' : 'Refresh'}</a>`;
+  // P2B-106: open notices count in the badge too.
+  const need = needsCount(true) + (S.notices || []).length;
+  $('#needsBadge').hidden = !need; $('#needsBadge').textContent = need;
+  const unread = S.inbox.filter((m) => !m.ack).length;
+  $('#msgBadge').hidden = !unread; $('#msgBadge').textContent = unread;
+  // P2-124: rules nothing enforces yet.
+  const notEnforced = (S.rules && S.rules.status && S.rules.status.not_enforced) || 0;
+  $('#rulesBadge').hidden = !notEnforced; $('#rulesBadge').textContent = notEnforced;
+}
+
+// Badge = every open card the owner can make right now (has a prompt, not uploaded yet, or asked for again), so it drops with each upload.
+// needsCount(false) narrows that to the most useful ones: priority 1, redo requests and voice lines.
+function needsCount(all) {
+  const r = S.requests; const open = (x) => x.status === 'waiting' || x.status === 'redo';
+  const now = (x) => all || x.priority === 1 || x.status === 'redo';
+  const make = (x) => x.prompt && open(x) && now(x);
+  return r.images.filter(make).length + r.lines.filter(open).length + r.sfx.filter(make).length + r.music.filter(make).length;
+}
+
+// Frame time (P2-118): CPU and GPU ms per perf scene, p95 in bold; the gate sits right after the scene name so it shows on a
+// phone. CPU p95 over 22 ms fails; the GPU timer over 22 ms fails only when frames drop (else "gpu overlap"); over 1 load
+// per core a fail is "not judged". fps and rAF p95 are secondary.
+function renderPerf() {
+  const p = S.perf;
+  if (!p || !p.rows || !p.rows.length) return '<h2>Frame time</h2><div class="empty">No perf run yet. Perf scenes are measured by verify --only and --all, and by the sweep.</div>';
+  const n = (v) => (typeof v === 'number' && isFinite(v) ? v.toFixed(1) : '-');
+  const cls = (r, side) => (r.bound === side && (r.frameGate === 'warn' || r.frameGate === 'fail') ? ` ${r.frameGate}` : '');
+  const triple = (s, r, side, label) => s ? `<td class="ms${cls(r, side)}" data-l="${label}"><span>${n(s.p50)} <span class="sub">/</span> <b>${n(s.p95)}</b> <span class="sub">/</span> ${n(s.max)}</span></td>` : `<td class="dim" data-l="${label}" title="${esc(r.gpuNote || '')}">unavailable</td>`;
+  const verdict = (r) => {
+    if (!r.cpuMs) return '<span class="chip">fps only</span>';
+    if (r.judged === false) return '<span class="chip">not judged</span>';
+    if (r.gateReason === 'loaded') return `<span class="chip doing" title="A fail on a loaded machine is not judged">not judged, loaded</span>`;
+    if (r.gateReason === 'gpu_overlap') return '<span class="chip doing" title="GPU timer over 22 ms but 60 fps held">gpu overlap</span>';
+    if (r.frameGate === 'fail') return '<span class="chip fail">fail</span>';
+    if (r.frameGate === 'warn') return '<span class="chip doing">over budget (warn)</span>';
+    return '<span class="chip ok">ok</span>';
+  };
+  const load = (r) => r.load ? `${n(r.load.avg1)} / ${r.load.cores}` : '-';
+  const rows = p.rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="gate">${verdict(r)}</td>${r.cpuMs ? triple(r.cpuMs, r, 'cpu', 'CPU ms') : '<td class="dim" data-l="CPU ms">not measured</td>'}${triple(r.gpuMs, r, 'gpu', 'GPU ms')}<td class="dim" data-l="rAF p95">${n(r.rafP95)}</td><td class="dim" data-l="fps">${n(r.fps)}</td><td class="dim" data-l="Calls">${r.drawCalls ?? '-'}</td><td class="dim${r.load && r.load.loaded ? ' warn' : ''}" data-l="Load / cores">${r.load && r.load.loaded ? `<b>${load(r)}</b>` : load(r)}</td></tr>`).join('');
+  const notes = [...new Set(p.rows.filter((r) => !r.gpuMs && r.gpuNote).map((r) => r.gpuNote))];
+  return `<h2>Frame time</h2><p class="muted small" style="margin:0 0 8px">From the ${esc(p.from)}${p.commit ? ` at ${esc(p.commit)}` : ''}, ${ago(p.at)}. Milliseconds per frame, p50 / <b>p95</b> / max, judged against harness/verify/perf_budgets.json. CPU p95 over the fail budget fails. The GPU timer over it fails only when frames really drop, because other GPU work inflates it. Over the warn budget warns. When the machine is loaded (more than 1 load per core) a fail is not judged. fps is capped at 60 by the display, so it is shown last.</p>
+    <div class="perfwrap"><table class="perf"><thead><tr><th>Scene</th><th>Gate</th><th>CPU ms</th><th>GPU ms</th><th>rAF p95</th><th>fps</th><th>Calls</th><th>Load / cores</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${notes.length ? `<p class="muted small">${notes.map(esc).join('<br>')}</p>` : ''}`;
+}
+
+// Map health (P1-011): the numbers of harness/reports/map/health.json from the last bake, in plain words, with a link to
+// the map inspector where the owner's picks change the map.
+function renderMap() {
+  const m = S.mapHealth;
+  const link = '<a class="play" href="/inspector/" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin:0 0 14px">Open the map inspector</a>';
+  if (!m) return `<h2>Map health</h2>${link}<div class="empty">No map report yet. Run <code>npm run bake -- pilot --stage repair --offline</code> in the project folder and this page fills in.</div>`;
+  if (m.error) return `<h2>Map health</h2>${link}<div class="empty">${esc(m.error)}</div>`;
+  const n = (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : '-');
+  const tile = (id, label, value, note, cls) => `<div class="signoff" data-health="${id}"><div class="muted small">${esc(label)}</div><div style="font-size:26px;font-weight:600;color:var(--white);margin:2px 0 4px${cls === 'warn' ? ';color:var(--sodium)' : ''}">${n(value)}</div><div class="muted small">${esc(note)}</div></div>`;
+  const tiles = [
+    tile('found', 'Problems found', m.found, 'Checked by the map rules, for example a road that stops just short of another.'),
+    tile('auto', 'Fixed by themselves', m.repairedAuto, 'Small fixes the bake is allowed to make on its own.'),
+    tile('overrides', 'Fixed by your picks', m.fixedByOverrides, m.repairsSwitchedOff ? `${n(m.repairsSwitchedOff)} more where you said leave it as drawn.` : 'Fixes you chose in the map inspector.'),
+    tile('stale', 'Picks that no longer fit', m.staleOverrides, m.staleOverrides ? 'The road or building they point at is gone. They stay in their files.' : 'Every pick still finds its place on the map.', m.staleOverrides ? 'warn' : ''),
+    tile('open', 'Still waiting for you', m.leftOpen, `${n(m.highImpactOpen)} of these matter most (big roads, hero streets).`),
+  ].join('');
+  const rules = m.byRule.slice(0, 8).map((r) => `<tr><td>${esc(r.rule)}</td><td class="ms"><b>${n(r.found)}</b></td><td class="dim">${n(r.auto)}</td></tr>`).join('');
+  const gates = m.gates.map((g) => `<tr data-gate="${esc(g.key)}"><td>${esc(g.name)}</td><td class="ms">${g.count === null ? '<span class="muted">not measured yet</span>' : `<b>${n(g.count)}</b>`}</td><td class="dim small">${g.explained === null || g.explained === undefined ? '' : g.count === 0 ? 'none' : g.explained === g.count ? `all explained (${esc(g.owners.join(', '))})` : `<span class="chip fail">${n(g.count - g.explained)} not explained</span>`}</td></tr>`).join('');
+  const ground = (m.ground || []).map((g) => `<tr data-ground="${esc(g.id)}"><td>${esc(g.id)} ${esc(g.name)}</td><td class="ms">${g.value === null ? '' : `<b>${g.value.toLocaleString('en-US', { maximumFractionDigits: 4 })}${g.unit ? ' ' + esc(g.unit) : ''}</b>`}</td><td class="dim small">limit ${esc(g.limit)}</td><td>${g.ok === null ? '<span class="muted small">not measured yet</span>' : g.ok ? '<span class="chip ok">ok</span>' : '<span class="chip fail">fails</span>'}</td></tr>`).join('');
+  const reportLink = `<a href="/map/${encodeURIComponent(m.report || 'health.json')}" target="_blank" rel="noopener">the full health report</a>`;
+  const t = m.timing;
+  const bakeLine = t ? `<p class="muted small" data-bake-time>The last ${t.partial ? 'partial bake' : 'whole bake'} took ${(t.totalMs / 1000).toFixed(0)} seconds${m.tiles ? ` and wrote ${n(m.tiles.written)} tiles (${(m.tiles.bytes / 1048576).toFixed(0)} MB, bake hash ${esc(m.tiles.bakeHash)})` : ''}. Every number here is in ${reportLink}.</p>` : `<p class="muted small">Every number here is in ${reportLink}.</p>`;
+  const findings = (m.findings || []).length ? `<h2>Known map defects and who fixes them</h2><ul class="journal">${m.findings.map((f) => `<li><b>${esc(f.owner)}</b>: ${esc(f.what)} (${esc(f.measured)})</li>`).join('')}</ul>` : '';
+  const pics = (m.pictures || []).length ? `<h2>Repaired places, before and after</h2><p class="muted small">${m.pictures.map((f) => `<a href="/map/${encodeURIComponent(f)}" target="_blank" rel="noopener">${esc(f.replace(/^repair_[a-z]+_/, '').replace(/\.png$/, '').replace(/_/g, ' '))}</a>`).join(' | ')}</p>` : '';
+  const stale = m.overrides.stale.length ? `<h2>Picks that no longer fit</h2><ul class="journal">${m.overrides.stale.map((s) => `<li><code>${esc(s.id)}</code> in ${esc(s.file)}: ${esc(s.note)}</li>`).join('')}</ul>` : '';
+  const failed = m.invariantsFailed.length ? `<div class="notice"><div class="text">The last bake stopped on a check: ${m.invariantsFailed.map((f) => esc(f.id + ': ' + f.detail)).join('; ')}</div></div>` : '';
+  const w = m.pairs.worst;
+  return `<h2>Map health</h2>${link}
+    <p class="muted small" style="margin:0 0 10px">From the last bake of stage <b>${esc(m.stage)}</b>, ${ago(m.at)}. This is the road and building map under the game, not the game itself.</p>${failed}${bakeLine}
+    <div class="signoffs" id="mapTiles">${tiles}</div>
+    <p class="muted small">${n(m.overrides.patches)} picks read from ${n(m.overrides.files)} files (${n(m.overrides.byId)} found by id, ${n(m.overrides.byAnchor)} found again by place)${m.overrides.outsideStage ? `, ${n(m.overrides.outsideStage)} belong to another part of the map` : ''}. ${n(m.explained)} problems are explained as real streets.</p>
+    <h2>Gate counts</h2><div class="perfwrap"><table class="perf"><tbody>${gates}</tbody></table></div>
+    ${ground ? `<h2>Ground checks</h2><p class="muted small">The ground the bake lays around the roads: how well it meets them, and whether it has holes, seams or slivers.</p><div class="perfwrap"><table class="perf" id="mapGround"><tbody>${ground}</tbody></table></div>` : ''}${findings}${pics}
+    <h2>Found by rule</h2><div class="perfwrap"><table class="perf"><thead><tr><th>Rule</th><th style="text-align:right">Found</th><th style="text-align:right">Fixed by itself</th></tr></thead><tbody>${rules}</tbody></table></div>
+    <h2>Centre places</h2><p class="small">${n(m.pairs.count)} pairs of places checked for direction and distance: ${m.pairs.failed ? `<span class="chip fail">${n(m.pairs.failed)} off</span>` : '<span class="chip ok">all within the limits</span>'}${w ? ` Worst direction error ${w.bearingDeg} degrees, worst distance error ${w.distancePct} percent.` : ''}</p>${stale}`;
+}
+
+// The Phase 0 sign-offs: style, architecture, game design. Signed shows the owner's words; not yet shows how it is recorded.
+let soOpen = false;
+const shortDate = (t) => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+function signoffBlock() {
+  const order = ['design', 'style', 'architecture'];
+  const list = (S.signoffs || []).slice().sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+  if (!list.length) return '';
+  const bar = list.map((x) => `<span class="soi${x.signed ? '' : ' no'}" data-signoff-line="${esc(x.key)}"><span class="tick">${x.signed ? '&#10003;' : '&#9675;'}</span> ${esc(x.label)} <span class="muted small">${x.signed ? esc(shortDate(x.at)) : 'not yet'}</span></span>`).join('');
+  const cards = list.map((x) => `<div class="signoff" data-signoff="${esc(x.key)}"><div><strong>${esc(x.label)}</strong> ${x.signed ? '<span class="chip ok">signed</span>' : '<span class="chip doing">not yet</span>'}</div>${x.signed ? `<div class="muted small" style="margin-top:4px">${ago(x.at)}</div><div class="quote">${esc(x.quote)}</div>` : `<div class="muted small" style="margin-top:6px">Waiting for your explicit words. Recorded with task.mjs ${esc(x.command)}.</div>`}</div>`).join('');
+  return `<h2>Sign-offs</h2><details class="sobar" id="soBar"${soOpen ? ' open' : ''}><summary>${bar}</summary><div class="signoffs">${cards}</div></details>`;
+}
+// Agents now: one line per running builder or verifier (harness/bin/agents.mjs), right below the sign-offs.
+const ROLE_WORD = { builder: 'Builder', verifier: 'Verifier', helper: 'Helper' };
+const LANE_WORD = { main: 'main lane', map: 'map lane', lane2: 'lane 2', verify: 'verify lane', verify2: 'verify lane 2' };
+const spent = (t) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(t)) / 60000)); return m < 1 ? 'just now' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
+function agentsBlock() {
+  const list = S.agents || [];
+  const rows = list.map((a) => `<div class="ag" data-agent="${esc(a.name)}"><b>${esc(ROLE_WORD[a.role] || a.role)}</b> &middot; ${esc(LANE_WORD[a.lane] || a.lane)}${a.task ? ` &middot; ${esc(a.task)}` : ''}${a.what ? ` &middot; ${esc(a.what)}` : ''} &middot; <span class="muted">${esc(spent(a.since))}</span></div>`).join('');
+  return `<h2>Agents now</h2><div class="agents" id="agentsNow">${rows || '<div class="none">No agents running</div>'}</div>`;
+}
+
+// Processes (P2-142): what is running for this repo right now (harness/bin/procs.mjs): the agents above plus every registered
+// process with its purpose and age, and what the reaper would remove (left-overs of finished tasks).
+const ageWord = (s) => (s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min`);
+function processesBlock() {
+  const P = S.processes || { live: [], leftovers: [] };
+  const ag = (S.agents || []).map((a) => `<div class="ag" data-proc="agent-${esc(a.name)}"><b>${esc(ROLE_WORD[a.role] || a.role)}</b> &middot; ${esc(a.task || 'no task')} &middot; ${esc(a.what || 'working')} &middot; <span class="muted">${esc(LANE_WORD[a.lane] || a.lane)}, ${esc(spent(a.since))}</span></div>`);
+  const pr = (P.live || []).map((p) => `<div class="ag" data-proc="${p.pid}"><b>${esc(p.purpose)}</b> &middot; ${esc(p.task || 'no task')} &middot; <span class="muted">${esc(p.lane)} checkout, ${esc(ageWord(p.ageS))}, pid ${p.pid}${p.children.length ? `, running ${esc(p.children.join(', '))}` : ''}</span></div>`);
+  const lo = (P.leftovers || []).map((k) => `<div class="ag" data-proc-leftover="${k.pid}" style="color:var(--lantern)"><b>Left over</b> &middot; ${esc(k.name)}${k.children ? ` (+${k.children})` : ''} &middot; ${esc(k.reason)} <span class="muted">(procs.mjs reap --yes removes it)</span></div>`);
+  const rows = [...ag, ...pr, ...lo].join('');
+  return `<h2>Processes</h2><div class="agents" id="processesNow">${rows || '<div class="none">Nothing running</div>'}${P.error ? `<div class="none">${esc(P.error)}</div>` : ''}</div>`;
+}
+
+// Folds (P2-219): one summary line each, closed by default (the toggle handler remembers what the owner opened). The open list
+// is one compact row per item (id, one-line title, chips); the reason or text shows when a row is clicked.
+const dayWord = (n) => (n < 1 ? 'today' : `${n} d`);
+const chainChip = (c) => `<span class="chip ${c.status === 'rule' ? '' : esc(c.status)}">${esc(c.id)}${c.status === 'rule' ? ' rule' : ' &middot; ' + esc(String(c.status).replace(/_/g, ' '))}</span>`;
+const frow = (key, id, title, chips, age, more) => `<details class="frow" data-key="${esc(key)}"${openDetails.has(key) ? ' open' : ''}><summary><span class="rid">${esc(id)}</span><span class="rtitle" title="${esc(title)}">${esc(title)}</span><span class="rchips">${chips}</span><span class="rage">${esc(age)}</span></summary><div class="rmore">${more}</div></details>`;
+function debtBlock() {
+  const d = S.debt || [];
+  if (!d.length) return '';
+  const legacy = d.filter((x) => x.legacy).length;
+  const days = (x) => Math.max(0, Math.floor((Date.now() - Date.parse(x.at || 0)) / 86400000));
+  const oldest = Math.max(...d.map((x) => (x.at ? days(x) : 0)));
+  const rows = d.map((x) => frow(`debt-${x.id}`, x.id, x.title,
+    (x.chain.map(chainChip).join('') || '<span class="chip">no follow-up</span>') + (x.legacy ? '<span class="chip">legacy</span>' : `<span class="chip">lane ${esc(x.lane)}</span>`),
+    x.at ? dayWord(days(x)) : '',
+    `<p>${esc(x.reason)}</p>${x.followup ? `<p>Follow-up: ${esc(x.followup)}</p>` : ''}`)).join('');
+  return `<details class="fold" id="debtList" data-key="debt"${openDetails.has('debt') ? ' open' : ''}><summary><span class="dot"></span><b>Debt: ${d.length} partial task${d.length === 1 ? '' : 's'}</b> <span class="muted small">oldest ${oldest ? oldest + ' d' : 'today'}${legacy ? `, ${legacy} legacy` : ''}</span></summary><p class="fnote">Merged below the bar and not counted as done. The phase gate fails until each follow-up brings it to the bar. Legacy ones wait for the golden street gate.</p><div class="frows">${rows}</div></details>`;
+}
+
+// Forced dependencies (P2-130): tasks that started or closed with --force-deps, with the reason given.
+function forcedDepsBlock() {
+  const f = S.forcedDeps || [];
+  if (!f.length) return '';
+  const rows = f.map((x) => frow(`forced-${x.id}`, x.id, x.title, chip(x.status), '', x.forced.map((r) => `<p>${esc(r.cmd)} over ${esc(r.deps.join(', '))}: ${esc(r.reason)}</p>`).join(''))).join('');
+  return `<details class="fold" id="forcedDeps" data-key="forced-deps"${openDetails.has('forced-deps') ? ' open' : ''}><summary><span class="dot"></span><b>Dependencies overridden: ${f.length} task${f.length === 1 ? '' : 's'}</b> <span class="muted small">started or closed with --force-deps</span></summary><div class="frows">${rows}</div></details>`;
+}
+
+// Promises (P2-132): things the replies promised ("from now on ...") that are not true yet, with age and the tasks that make
+// them true. Oldest first. An entry leaves the list only with `task.mjs promise kept`.
+function promisesBlock() {
+  const p = S.promises || [];
+  if (!p.length) return '';
+  const rows = p.map((x) => frow(`promise-${x.id}`, x.id, x.text,
+    x.tasks.map(chainChip).join('') + (x.ready ? '<span class="chip doing">confirm</span>' : ''),
+    dayWord(x.ageDays),
+    `<p>${esc(x.text)}</p>${x.msg ? `<p>Answer to message ${esc(x.msg)}.</p>` : ''}${x.ready ? '<p style="color:var(--lantern)">Every task is done: confirm it with task.mjs promise kept.</p>' : ''}`)).join('');
+  return `<details class="fold" id="promisesList" data-key="promises"${openDetails.has('promises') ? ' open' : ''}><summary><span class="dot"></span><b>Promises: ${p.length} not yet true</b> <span class="muted small">oldest ${dayWord(Math.max(...p.map((x) => x.ageDays)))}</span></summary><p class="fnote">Things the replies promised stay here until they are true. Each is tied to the task or rule that makes it true.</p><div class="frows">${rows}</div></details>`;
+}
+
+function renderOverview() {
+  const rep = S.report;
+  let v = '<div class="verify">No verification run yet. Claude runs it during Phase 0, right after the hook contract.</div>';
+  if (rep) {
+    const checks = Object.entries(rep.checks || {}).map(([k, x]) => `${k} ${x.ran ? (x.ok ? 'ok' : 'failed') : 'skipped'}`).join(', ');
+    v = `<div class="verify ${rep.ok ? 'ok' : 'fail'}"><div><strong>${rep.ok ? 'Last verification passed' : 'Last verification failed'}</strong> <span class="muted small">${esc(rep.mode)} run, ${ago(rep.finishedAt)}, ${Math.round((rep.durationMs || 0) / 1000)} s</span></div>
+      <div class="small muted" style="margin-top:4px">${esc(checks)}${rep.missionsRun ? `, ${esc(S.milestoneWord || 'milestone')}s ${rep.missionsOk}/${rep.missionsRun} passed` : ''}${rep.gl ? `, WebGL: ${esc(rep.gl.renderer)}${rep.gl.software ? ' (software)' : ''}` : ''}</div>
+      ${rep.failReason ? `<pre>${esc(rep.failReason)}</pre>` : ''}</div>`;
+  }
+  const shots = S.shots.slice(0, 12).map((s) => `<figure data-src="/shots/${encodeURIComponent(s.name)}?t=${s.t}" data-name="${esc(s.name)}"><img loading="lazy" src="/shots/${encodeURIComponent(s.name)}?t=${s.t}" alt="${esc(s.name)}"><figcaption>${esc(s.name.replace(/\.png$/, ''))} <span class="muted">new ${ago(s.first || s.t)}</span></figcaption></figure>`).join('');
+  const pt = S.phases.filter((p) => p.status === 'done' && p.playtest && p.playtest.length).slice(-1)[0];
+  return `${pt ? `<div class="playtest"><strong>${esc(pt.id)} is ready for you to play.</strong> <span class="muted">Open "Play latest build", then check the list in Needs you.</span></div>` : ''}
+    ${debtBlock()}
+    ${promisesBlock()}
+    ${forcedDepsBlock()}
+    ${signoffBlock()}
+    ${agentsBlock()}
+    ${processesBlock()}
+    <h2>Verification</h2>${v}
+    ${liveStrip()}
+    <div class="cols"><div><h2>Recent work</h2><ul class="journal">${S.journal.slice(-10).reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Nothing yet</li>'}</ul></div>
+    <div><h2>Commits</h2><ul class="journal">${S.commits.map((c) => `<li>${esc(c)}</li>`).join('') || '<li class="muted">No commits yet</li>'}</ul></div></div>`;
+}
+
+// Review state of a delivered image: being checked, checked ok (with game fit), or nothing yet.
+function reviewState(r) {
+  if (r.status !== 'ready' || r.kind === 'model') return null;
+  const rv = r.review;
+  if (!rv || !rv.ingestedAt || (r.ingestedAt && Date.parse(rv.ingestedAt) < Date.parse(r.ingestedAt))) return 'checking';
+  return rv.verdict === 'ok' ? 'checked' : null;
+}
+function reviewLine(r) {
+  const st = reviewState(r); if (!st) return '';
+  if (st === 'checking') return `<div class="review"><span class="chip received">checking</span> Claude is checking this upload. A redo request shows here if it needs one.</div>`;
+  const rv = r.review;
+  const fit = rv.fit === 'ok' ? 'Works in the game.' : rv.fit === 'mismatch' ? 'Your art is the better design, so the game is being changed to match it.' : 'Looks right. It gets checked in the game once its feature is built.';
+  return `<div class="review"><span class="chip ok">checked</span> ${esc(fit)}${rv.note ? ` <span class="muted">Note: ${esc(rv.note)}</span>` : ''}</div>`;
+}
+function reqCard(r, type) {
+  const isModel = r.kind === 'model';
+  const accept = isModel ? '.fbx,.glb,model/gltf-binary' : type === 'image' ? 'image/png,image/jpeg,image/webp' : 'audio/*';
+  const portrait = isModel && r.source ? (S.requests.images.find((x) => x.id === r.source)?.file || null) : null;
+  const thumbFile = isModel ? portrait : r.file;
+  const thumb = type === 'image' && thumbFile ? `<div class="thumb" style="background-image:url('/${esc(thumbFile)}?t=${Math.floor(Date.now() / 60000)}')" data-src="/${esc(thumbFile)}" data-name="${esc(r.source && isModel ? r.source : r.id)}"></div>` : `<div class="thumb">${esc(type === 'image' ? r.kind : type)}</div>`;
+  const prompt = type === 'image' ? r.prompt : type === 'voice' ? r.text : (r.prompt || r.desc);
+  const modelInfo = isModel && r.info ? ` In the game now: ${esc(r.info.triangles)} triangles, ${esc(r.info.materials)} materials.${(r.info.warnings || []).length ? ` Note: ${esc(r.info.warnings.join(' '))}` : ''}` : '';
+  const drop = ` Upload on this card, or drop it as assets_inbox/${esc(r.id)}.${isModel ? 'fbx (or .glb)' : type === 'image' ? 'png' : 'mp3'} and run node harness/bin/ingest.mjs.`;
+  const meta = isModel ? `3D model: upload the .fbx from Mixamo, or a .glb${r.source ? `, made from ${esc(r.source)} (the picture on the left)` : ''}. At most ${esc(r.target?.maxTriangles || 25000)} triangles and ${esc(r.target?.maxMaterials || 3)} materials. Used by ${esc((r.used_by || []).join(', ') || 'the game')}.${modelInfo}${drop}`
+    : type === 'image' ? `Generate as ${esc(r.generate || 'square 1024x1024')}${r.target?.alpha ? ', transparent background' : ''}${r.target?.tileable ? ', seamless tileable' : ''}. In the game: ${esc(r.target?.w || '?')}x${esc(r.target?.h || '?')} ${esc((r.target?.out || '').split('.').pop() || 'webp')}. Used by ${esc((r.used_by || []).join(', ') || 'the game')}.${drop}`
+    : type === 'voice' ? `${esc(r.speaker)}${r.milestone ? `, ${esc(r.milestone)}` : ''}. Direction: ${esc(r.direction || 'natural')}.${drop}`
+    : `${esc(r.duration_s)} s${r.loop ? ', seamless loop' : ''}. Used by ${esc((r.used_by || []).join(', ') || 'the game')}.${drop}`;
+  const audio = type !== 'image' && r.file ? `<audio controls preload="none" src="/${esc(r.file)}" style="width:100%;margin-top:8px"></audio>` : '';
+  return `<div class="req">${thumb}<div><div class="id">${esc(r.id)} ${chip(r.status)}</div><div class="muted small">${meta}</div>
+    ${prompt ? `<pre${isModel ? ' class="steps"' : ''}>${esc(prompt)}</pre>` : ''}${r.redo && r.status === 'redo' ? `<div class="redo">${isModel ? 'Please upload a new file' : 'Claude asked for a new version'}: ${esc(r.redo.note)}</div>` : ''}${type === 'image' ? reviewLine(r) : ''}${audio}</div>
+    <div class="actions">${prompt ? `<button data-copy="${esc(prompt)}">Copy ${type === 'voice' ? 'line' : isModel ? 'steps' : 'prompt'}</button>` : ''}<button data-upload="${esc(r.id)}" data-accept="${accept}">${r.status === 'ready' ? 'Replace file' : isModel ? 'Upload model (.fbx or .glb)' : 'Upload file'}</button></div></div>`;
+}
+
+function reviewSummary() {
+  const im = S.requests.images;
+  const redo = im.filter((x) => x.status === 'redo'); const checking = im.filter((x) => reviewState(x) === 'checking'); const ok = im.filter((x) => reviewState(x) === 'checked');
+  if (!redo.length && !checking.length && !ok.length) return '';
+  return `<div class="howto"><strong>Upload check.</strong> ${ok.length} checked and fine. ${checking.length ? `${checking.length} being checked now. ` : ''}${redo.length ? `<strong>${redo.length} need a new version:</strong> ${redo.map((x) => esc(x.id)).join(', ')}. Their cards say what to change.` : 'Nothing needs a redo.'}</div>`;
+}
+// Open notices from harness/state/notices.jsonl (node harness/bin/notice.mjs add / resolve), newest first.
+function renderNotices() {
+  const list = S.notices || [];
+  if (!list.length) return '';
+  return `<h2 style="margin-top:0">Notices <span class="muted small">${list.length} open</span></h2>${list.map((n) => `<div class="notice"><div class="muted small">${esc(n.id)}, ${ago(n.ts)}</div><div class="text">${esc(n.text)}</div></div>`).join('')}`;
+}
+function renderNeeds() {
+  const r = S.requests; const open = (x) => x.status === 'waiting' || x.status === 'redo';
+  const keep = (x) => needsFilter === 'all' || (needsFilter === 'todo' ? open(x) : x.status === needsFilter);
+  // Batches stay in a fixed order (B1, B2, ... B10) so a section never jumps when some of its cards are uploaded.
+  // In "To make", a batch that still has open cards also shows its finished cards, so you see what is done and what is left.
+  const bkey = (x) => x.batch || 'Unbatched';
+  // Sub-tabs (owner 2026-11-16): images, 3D models, voices, sounds and music, each on its own tab; images by default.
+  const isModel = (x) => x.kind === 'model';
+  const allPrompt = r.images.filter((x) => x.prompt);
+  const withPrompt = allPrompt.filter((x) => (needsKind === 'models') === isModel(x));
+  const openBatches = new Set(withPrompt.filter(open).map(bkey));
+  const imgs = withPrompt.filter((x) => needsFilter === 'todo' ? openBatches.has(bkey(x)) : keep(x))
+    .sort((a, b) => bkey(a).localeCompare(bkey(b), undefined, { numeric: true }) || (open(b) - open(a)) || (a.priority - b.priority) || a.id.localeCompare(b.id));
+  const batches = {}; imgs.forEach((x) => (batches[bkey(x)] ||= []).push(x));
+  const batchCount = (list) => { const left = list.filter(open).length; return needsFilter === 'todo' ? `${left} to make, ${list.length - left} done` : String(list.length); };
+  const lines = r.lines.filter(keep); const bySpeaker = {}; lines.forEach((l) => (bySpeaker[l.speaker] ||= []).push(l));
+  const sounds = [...r.sfx.map((x) => ({ ...x, _t: 'sfx' })), ...r.music.map((x) => ({ ...x, _t: 'music' }))].filter((x) => x.prompt || x.status === 'ready' || x.status === 'received').filter(keep);
+  const pts = S.phases.filter((p) => p.playtest && p.playtest.length);
+  const openN = (l) => l.filter(open).length;
+  const kinds = [['images', 'Images', openN(allPrompt.filter((x) => !isModel(x)))], ['models', '3D models', openN(allPrompt.filter(isModel))], ['voices', 'Voices', openN(r.lines)], ['sounds', 'Sounds and music', openN([...r.sfx, ...r.music].filter((x) => x.prompt))], ['notices', 'Notices', (S.notices || []).length], ['playtests', 'Playtests', pts.length]];
+  const kindTabs = kinds.map(([k, label, n]) => `<button data-needkind="${k}" class="${needsKind === k ? 'on' : ''}">${label}${n ? ` <span class="muted small">${n}</span>` : ''}</button>`).join('');
+  const filters = ['todo', 'received', 'ready', 'all'].map((f) => `<button data-filter="${f}" class="${needsFilter === f ? 'on' : ''}">${{ todo: 'To make', received: 'Processing', ready: 'In the game', all: 'All' }[f]}</button>`).join('');
+  const art = ['images', 'models', 'voices', 'sounds'].includes(needsKind);
+  return `<div class="filters needkinds">${kindTabs}</div>${needsKind === 'notices' ? (renderNotices() || '<div class="empty">No open notices.</div>') : ''}${needsKind !== 'playtests' ? '' : pts.length ? '' : '<div class="empty">No playtests waiting.</div>'}${(needsKind === 'playtests' ? pts : []).map((p) => `<details class="playtest" data-pt="${esc(p.id)}" data-key="pt-${esc(p.id)}" ${openDetails.has('pt-' + p.id) ? 'open' : ''}><summary><strong>Play ${esc(p.id)}: ${esc(p.name)}</strong> <span class="muted small">${p.playtest.length} things to check</span></summary><p class="muted small">Open "Play latest build" and check what feels right. Unchecked items are sent as "not ok".</p>${p.playtest.map((i) => `<label><input type="checkbox"> ${esc(i)}</label>`).join('')}<textarea placeholder="Anything else you noticed" style="min-height:70px;margin-top:8px"></textarea><p><button data-playtest="${esc(p.id)}">Send playtest notes</button></p></details>`).join('')}
+    ${art ? `<div class="howto"><strong>How this works.</strong> Keep one AI image chat per batch so the style stays consistent. Paste the prompt, download the PNG, then press Upload file on the same card. Claude turns it into game-ready files (resizing, encoding) and uses it on its next build. Voice lines and sounds work the same way with your AI audio tool. Nothing here blocks Claude: the game uses placeholders until your file arrives.</div>
+    <p><strong>${needsCount(true)} to make</strong> <span class="muted">(${needsCount(false)} most useful now: priority 1, redo requests and voice lines). Batches stay in order. Uploaded cards stay in their batch and show as done.</span></p>
+    ${reviewSummary()}
+    <div class="filters">${filters}</div>` : ''}
+    ${needsKind === 'images' || needsKind === 'models' ? `<h2>${needsKind === 'models' ? '3D models' : 'Images'}</h2>${Object.keys(batches).length ? Object.entries(batches).map(([b, list]) => `<h3>${esc(b)} <span class="muted small">${batchCount(list)}</span></h3>${list.map((x) => reqCard(x, 'image')).join('')}`).join('') : '<div class="empty">Nothing in this view.</div>'}` : ''}
+    ${needsKind === 'voices' ? `<h2>Voices</h2>${S.requests.voices.length ? S.requests.voices.map((v) => `<div class="req"><div class="thumb">voice</div><div><div class="id">${esc(v.name)} <span class="muted small">${esc(v.speaker)}</span></div><pre>${esc(v.profile)}</pre></div><div class="actions"><button data-copy="${esc(v.profile)}">Copy voice design</button></div></div>`).join('') : ''}
+    ${Object.keys(bySpeaker).length ? Object.entries(bySpeaker).map(([sp, list]) => `<h3>${esc(sp)} <span class="muted small">${list.length} lines</span></h3>${list.map((x) => reqCard(x, 'voice')).join('')}`).join('') : '<div class="empty">No voice lines in this view yet. They appear as Claude writes the story.</div>'}` : ''}
+    ${needsKind === 'sounds' ? `<h2>Sound effects and music</h2>${sounds.length ? sounds.map((x) => reqCard(x, x._t)).join('') : '<div class="empty">No sounds in this view.</div>'}` : ''}`;
+}
+
+function renderMissions() {
+  const W = S.milestoneWord || 'milestone';
+  const p = S.progress || {}, core = p.core || { playable: 0, total: 0 }, side = p.side || { playable: 0, back: 0, total: 0 };
+  const row = (n, total, label, note) => `<div class="count" style="margin-bottom:8px"><strong>${n}<span class="muted small"> / ${total}</span></strong><span class="small muted">${label}${note ? `. ${note}` : ''}</span><div class="bar"><i style="width:${(100 * n / Math.max(1, total)).toFixed(1)}%"></i></div></div>`;
+  const head = `<div style="margin-bottom:18px">${row(core.playable, core.total, `${W}s playable`, 'Gates count these.')}`
+    + `${row(side.playable, side.total, `optional ${W}s playable`, side.back ? `${side.back} with a play script` : 'Counted once they have a play script.')}</div>`;
+  if (!S.missions.length) return head + `<div class="empty">No ${esc(W)}s listed yet. Phase 0 lists what the game has in harness/data/milestones.json.</div>`;
+  return head + S.chapters.map((c) => {
+    const list = S.missions.filter((m) => (m.chapter ?? null) === c.n);
+    return `<div class="ch"><h2>${esc(c.title)}</h2>${c.sub ? `<span class="jp">${esc(c.sub)}</span>` : ''}</div><div class="missions">${list.map((m) => {
+      const a = `${m.id}_start.png`, b = `${m.id}_end.png`;
+      const pic = (n) => (hasShot(n) ? `<img loading="lazy" src="${shotUrl(n)}" data-src="${shotUrl(n)}" data-name="${esc(n)}" alt="">` : '<span></span>');
+      const v = m.verify ? (m.verify.ok ? chip('ok') : chip('fail')) : '';
+      const opt = m.core === false ? ` <span class="chip">${m.solution ? 'optional' : 'optional, no play script yet'}</span>` : '';
+      return `<div class="mission${m.core === false && !m.solution ? ' held' : ''}"><div class="pics">${pic(a)}${pic(b)}</div><div class="body"><div class="t">${esc(m.id)} ${esc(m.title || '')}</div><div class="muted small">${esc((m.tags || []).join(', '))}${m.solution ? '' : ' (no play script yet)'}</div><div class="small" style="margin-top:6px">${esc(m.summary || '')}</div><div style="margin-top:8px">${chip(m.status)} ${v}${opt}</div></div></div>`;
+    }).join('')}</div>`;
+  }).join('');
+}
+
+function renderTasks() {
+  return S.phases.map((p) => {
+    const list = S.tasks.filter((t) => t.phase === p.id);
+    const done = list.filter((t) => t.status === 'done' || t.status === 'skipped').length;
+    const partial = list.filter((t) => t.status === 'partial').length;
+    const key = `ph-${p.id}`; const open = openDetails.has(key) || (p.status === 'active' && !openDetails.has('closed-' + key));
+    return `<details class="phase" data-key="${key}" ${open ? 'open' : ''}><summary>${esc(p.id)} ${esc(p.name)} ${chip(p.status)} <span class="muted small">${list.length ? `${done}/${list.length} done${partial ? `, ${partial} partial` : ''}` : 'planned when it starts'}</span></summary>
+      <div class="muted small" style="padding:0 14px 10px">${esc(p.goal)}</div>
+      ${list.map((t) => { const k = `t-${t.id}`; return `<div class="task"><details data-key="${k}" ${openDetails.has(k) ? 'open' : ''}><summary><span class="tid">${esc(t.id)}</span><span style="flex:1">${esc(t.title)}</span>${chip(t.status)}</summary>
+        <div class="detail"><div class="muted small">${esc(t.agent || 'builder')}, attempts ${t.attempts || 0}${t.commit ? `, commit ${esc(t.commit)}` : ''}</div><p>${esc(t.desc)}</p>${t.accept?.length ? `<ol>${t.accept.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}${t.summary ? `<p><strong>Result:</strong> ${esc(t.summary)}</p>` : ''}${t.partial && !t.partial.closedAt ? `<p style="color:var(--lantern)"><strong>Partial (debt):</strong> ${esc(t.partial.reason)}. Follow-up ${esc(t.partial.followup || '?')}.</p>` : ''}${t.notes?.length ? `<p class="muted small">${t.notes.map(esc).join('<br>')}</p>` : ''}</div></details></div>`; }).join('')}
+    </details>`;
+  }).join('');
+}
+
+function renderMessages() {
+  if (!S.inbox.length) return '<div class="empty" style="margin-top:18px">No messages yet.</div>';
+  return S.inbox.map((m) => `<div class="msg"><div class="muted small">${ago(m.ts)}, ${esc(m.source || 'dashboard')}</div><div style="white-space:pre-wrap">${esc(m.text)}</div>${m.ack ? `<div class="reply"><div class="muted small">Claude, ${ago(m.ack.ts)}</div>${esc(m.ack.reply)}${m.ack.tasks?.length ? `<div class="muted small">Tasks: ${esc(m.ack.tasks.join(', '))}</div>` : ''}</div>` : '<div class="muted small" style="margin-top:6px">Waiting for Claude to read it.</div>'}</div>`).join('');
+}
+
+// The rule registry (P2-124, Rules tab cleaned in P2-219): every rule of harness/data/rules.json from /api/rules, filtered here by
+// status chips, class chips and a search box (all on the page, no reload), one line per rule grouped by class, details on click.
+// The list loads when the tab opens, then once a minute while it is open; the tab only redraws if the list changed.
+let rulesData = null; let rulesAt = 0; let rulesSig = '';
+const RF = { status: 'not_enforced', cls: '', q: '' };
+async function loadRules() {
+  try {
+    const r = await fetch('/api/rules', { cache: 'no-store' }); const j = await r.json(); rulesAt = Date.now();
+    const sg = JSON.stringify(j); const changed = sg !== rulesSig; rulesSig = sg; rulesData = j;
+    if (changed && tab === 'rules') render(true);
+  } catch { /* the next state poll retries */ }
+}
+const clsWord = (c) => String(c).replace(/_/g, ' ');
+const stWord = { enforced: 'enforced', pending: 'pending', not_enforced: 'not enforced' };
+function ruleLine(r) {
+  const chipCls = r.status === 'enforced' ? 'ok' : r.status === 'pending' ? 'doing' : 'fail';
+  const ck = r.status === 'enforced' ? (r.checks[0] || '') + (r.checks.length > 1 ? ` +${r.checks.length - 1}` : '') : r.status === 'pending' ? (r.task || '') : (r.judgedBy ? `eye: ${r.judgedBy}` : '');
+  const q = [r.id, r.text, r.class, clsWord(r.class), r.task || '', r.judgedBy || '', r.note || '', r.checks.join(' '), r.src.join(' ')].join(' ').toLowerCase();
+  const dl = [['Rule', esc(r.text)], ['Source', r.src.length ? esc(r.src.join(', ')) : '-'],
+    ['Check', r.checks.length ? r.checks.map((c) => `<code>${esc(c)}</code>`).join(', ') : r.status === 'pending' ? `built by <code>${esc(r.task || '?')}</code>` : 'none: nothing checks this rule'],
+    ...(r.judgedBy ? [['Judged by', esc(r.judgedBy) + ' (by eye, not a check)']] : []), ...(r.lastCaught ? [['Last caught', esc(r.lastCaught)]] : []), ...(r.note ? [['Note', esc(r.note)]] : [])];
+  return `<details class="rrule" data-key="rule-${esc(r.id)}" data-st="${esc(r.status)}" data-cl="${esc(r.class)}" data-q="${esc(q)}"${openDetails.has('rule-' + r.id) ? ' open' : ''}><summary><span class="id" title="${esc(r.id)}">${esc(r.id)}</span><span class="tx">${esc(r.text)}</span><span class="chip ${chipCls}">${esc(stWord[r.status] || r.status)}</span><span class="ck" title="${esc(ck)}">${esc(ck)}</span></summary><dl>${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></details>`;
+}
+function renderRules() {
+  if (!rulesData || Date.now() - rulesAt > 60000) { if (!rulesData) { loadRules(); return '<h2>Rules</h2><div class="empty">Loading the rule registry.</div>'; } loadRules(); }
+  const d = rulesData;
+  if (d.error) return `<h2>Rules</h2><div class="empty">${esc(d.error)}</div>`;
+  const all = d.all || [];
+  const classes = [...new Set(all.map((r) => r.class))].sort((a, b) => all.filter((r) => r.class === b).length - all.filter((r) => r.class === a).length || a.localeCompare(b));
+  const stChips = [['', 'All'], ['not_enforced', 'Not enforced'], ['pending', 'Pending a check'], ['enforced', 'Enforced']].map(([k, w]) => `<button type="button" class="fchip" data-rstatus="${k}">${w}<span class="n"></span></button>`).join('');
+  const clChips = `<button type="button" class="fchip" data-rclass="">All classes<span class="n"></span></button>` + classes.map((c) => `<button type="button" class="fchip" data-rclass="${esc(c)}" title="${esc((d.classes || {})[c] || '')}">${esc(clsWord(c))}<span class="n"></span></button>`).join('');
+  const groups = classes.map((c) => `<details class="rgroup" data-key="rg-${esc(c)}" data-group="${esc(c)}"${openDetails.has('rg-' + c) ? ' open' : ''}><summary>${esc(clsWord(c))} <span class="n"></span><span class="parts"></span></summary><div class="rlist">${all.filter((r) => r.class === c).map(ruleLine).join('')}</div></details>`).join('');
+  return `<h2>Rules</h2><p class="small muted" style="margin:0 0 10px"><b style="color:var(--white)">${d.total}</b> rules. Enforced means a script, scenario, bake gate or critic question checks it. Pending means a backlog task builds the check. Not enforced means only a person reading by eye can catch a break.</p>
+    <div class="rtools"><div class="row" id="rStatus">${stChips}</div><div class="row"><input type="search" id="rulesQ" placeholder="Search rules (id, words, check, task)" value="${esc(RF.q)}" autocomplete="off"><button type="button" id="rExpand" class="fchip">Expand all</button><button type="button" id="rCollapse" class="fchip">Collapse all</button></div><details class="rclassbox" data-key="rclasses"${(openDetails.has('rclasses') || (innerWidth > 640 && !openDetails.has('closed-rclasses'))) ? ' open' : ''}><summary>By class <span class="muted small">${classes.length}</span></summary><div class="row classes" id="rClass">${clChips}</div></details></div>
+    <div id="rGroups">${groups}</div><div class="rempty" id="rEmpty" hidden>No rule matches. Clear the search or pick another chip.</div>`;
+}
+// Apply the chips and the search to the drawn list: hide rows, set counts, open groups that have matches while searching.
+function applyRules() {
+  const root = $('#p-rules'); if (!root || !$('#rGroups')) return;
+  const q = RF.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const rows = [...root.querySelectorAll('.rrule')];
+  const match = (el, st, cl) => (!st || el.dataset.st === st) && (!cl || el.dataset.cl === cl) && q.every((w) => el.dataset.q.includes(w));
+  let shown = 0;
+  rows.forEach((el) => { const ok = match(el, RF.status, RF.cls); el.hidden = !ok; if (ok) shown++; });
+  const cnt = (n) => `<span class="n">${n}</span>`;
+  root.querySelectorAll('[data-rstatus]').forEach((b) => { const k = b.dataset.rstatus; const n = rows.filter((el) => match(el, k, RF.cls)).length; b.classList.toggle('on', k === RF.status); b.classList.toggle('zero', n === 0 && k !== RF.status); b.querySelector('.n').textContent = n; });
+  root.querySelectorAll('[data-rclass]').forEach((b) => { const k = b.dataset.rclass; const n = rows.filter((el) => match(el, RF.status, k)).length; b.classList.toggle('on', k === RF.cls); b.classList.toggle('zero', n === 0 && k !== RF.cls); b.querySelector('.n').textContent = n; });
+  root.querySelectorAll('.rgroup').forEach((g) => {
+    const mine = [...g.querySelectorAll('.rrule')]; const vis = mine.filter((el) => !el.hidden);
+    g.hidden = vis.length === 0;
+    g.querySelector('summary > .n').textContent = vis.length === mine.length ? `${mine.length}` : `${vis.length} of ${mine.length}`;
+    const part = (st, cls) => { const n = vis.filter((el) => el.dataset.st === st).length; return n ? `<span class="chip ${cls}">${n}</span>` : ''; };
+    g.querySelector('.parts').innerHTML = part('not_enforced', 'fail') + part('pending', 'doing') + part('enforced', 'ok');
+    if (q.length && vis.length && !g.open) g.open = true;
+  });
+  $('#rEmpty').hidden = shown > 0;
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'rulesQ') { RF.q = e.target.value; applyRules(); } });
+document.addEventListener('click', (e) => {
+  const st = e.target.closest('[data-rstatus]'); if (st) { RF.status = st.dataset.rstatus; applyRules(); return; }
+  const cl = e.target.closest('[data-rclass]'); if (cl) { RF.cls = RF.cls === cl.dataset.rclass ? '' : cl.dataset.rclass; applyRules(); return; }
+  if (e.target.closest('#rExpand')) { document.querySelectorAll('#rGroups .rgroup:not([hidden])').forEach((g) => (g.open = true)); return; }
+  if (e.target.closest('#rCollapse')) { document.querySelectorAll('#rGroups .rgroup').forEach((g) => (g.open = false)); }
+});
+
+function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
+
+const panels = {
+  overview: [() => ({ debt: S.debt, pr2: S.promises, so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
+  needs: [() => ({ r: S.requests, f: needsFilter, k: needsKind, p: S.phases.map((p) => p.playtest), n: S.notices }), renderNeeds, '#p-needs'],
+  missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
+  tasks: [() => ({ t: S.tasks, p: S.phases }), renderTasks, '#p-tasks'],
+  perf: [() => S.perf, renderPerf, '#p-perf'],
+  map: [() => S.mapHealth, renderMap, '#p-map'],
+  rules: [() => ({ r: S.rules, l: rulesSig.length }), renderRules, '#p-rules'],
+  messages: [() => S.inbox, renderMessages, '#p-messages'],
+  journal: [() => S.journal, renderJournal, '#p-journal'],
+};
+
+function render(force) {
+  if (!S) return;
+  renderSide();
+  const [sig, fn, sel] = panels[tab];
+  const s = JSON.stringify(sig());
+  if (!force && sigs[tab] === s) return;
+  if (tab === 'needs' && uploading && !force) return;
+  if (tab === 'needs' && !force && document.activeElement && document.activeElement.closest('#p-needs textarea')) return;
+  sigs[tab] = s;
+  const el = $(sel); el.innerHTML = fn();
+  if (tab === 'rules') applyRules();
+}
+
+async function load() {
+  try { const r = await fetch('/api/state', { cache: 'no-store' }); S = await r.json(); render(false); }
+  catch { $('#now').innerHTML = '<span class="muted">Dashboard server is not responding. Run node harness/bin/dashboard.mjs</span>'; }
+}
+document.addEventListener('toggle', (e) => { if (e.target && e.target.id === 'soBar') soOpen = e.target.open; }, true);
+load(); setInterval(load, 5000);
+// Browsers slow timers in background tabs (Chrome to about once a minute), so refresh the moment the page is seen again.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+window.addEventListener('focus', load);
+</script>
+</body>
+</html>
