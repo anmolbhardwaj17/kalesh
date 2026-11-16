@@ -1348,3 +1348,6 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 16:06 [P2-192] edited: accept+
 - 2026-11-16 16:06 mentor message mmwj4ou9v handled: Right, the ground covers part of that closed ramp. Sent to the closures builder to fix now, plus a rule and a bake check that no road face is ever below the ground; the heights task must pass it too.
 - 2026-11-16 16:06 [P2-192] edited: accept+
+- 2026-11-16 16:06 mentor message mmwj4p8nn handled: Agreed: stepped edges and a stray line. Sent to the closures builder to fix where it comes from, with a rule and a bake check for edge steps and slivers across the whole map; the heights task must pass it too.
+- 2026-11-16 16:09 [P2-204] edited: accept+
+- 2026-11-16 16:09 mentor message mmwj4sgy4 handled: Photo sweep added to the all-checks task. Ready to drive most likely tomorrow morning, 17 November.
