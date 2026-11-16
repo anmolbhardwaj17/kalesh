@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T15:56:08.289Z",
+  "updated": "2026-11-16T15:56:11.254Z",
   "phases": [
     {
       "id": "P0",
@@ -9898,7 +9898,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Owner 2026-11-16: a Fable agent runs this and works out the merges and the top 20 itself (not the orchestrator, not Sonnet)."
+        "Owner 2026-11-16: a Fable agent runs this and works out the merges and the top 20 itself (not the orchestrator, not Sonnet).",
+        "Owner 2026-11-16 then left the model to the orchestrator: Opus, not Fable (judgement on merges and ranking, no core system; Fable saved for map systems)."
       ],
       "created": "2026-11-16T15:54:45.972Z",
       "model": "opus"
