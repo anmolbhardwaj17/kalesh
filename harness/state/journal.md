@@ -1433,3 +1433,7 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 23:48 [P2-226] added: Grey drive stalls of 35 to 54 ms outside the game's own work; place labels pile up at the horizon (type tooling)
 - 2026-11-16 23:48 [P2-200] partial: Places, map key, buildings key and precision pass; grey_no_holes fails on a 1.3 m ground crack (tile -24_19, to P2-192) and 4 long frames (P2-226) (follow-up P2-226, lane map)
 - 2026-11-16 23:48 [P2-226] start (attempt 1): Grey drive stalls of 35 to 54 ms outside the game's own work; place labels pile up at the horizon
+- 2026-11-17 00:03 mentor message mmwjlpkdd handled: Reverted the carousel (PR 146); the Overview is back to the one-screen strip with the live shots below.
+- 2026-11-17 00:03 [P2-227] added: Overview: grey test, builders with processes, and debt as stacked rows at body size; 8 shots per lane; no carousel (type tooling)
+- 2026-11-17 00:04 [P2-227] start (attempt 1): Overview: grey test, builders with processes, and debt as stacked rows at body size; 8 shots per lane; no carousel
+- 2026-11-17 00:04 mentor message mmwjlqy3t handled: P2-227: the one-screen stacked rows (grey test, builders with processes, debt) at body size, 8 shots per lane, no carousel.
