@@ -18,6 +18,13 @@
     "looseEnds": 0,
     "oneNetwork": true
    },
+   "JP": {
+    "name": "Jamna paar",
+    "listed": 29,
+    "notReached": [],
+    "looseEnds": 0,
+    "oneNetwork": true
+   },
    "KG": {
     "name": "Kashmere Gate",
     "listed": 26,
@@ -28,6 +35,27 @@
    "PD": {
     "name": "Purani Dilli",
     "listed": 62,
+    "notReached": [],
+    "looseEnds": 0,
+    "oneNetwork": true
+   },
+   "RG": {
+    "name": "The Ridge",
+    "listed": 26,
+    "notReached": [],
+    "looseEnds": 0,
+    "oneNetwork": true
+   },
+   "RL": {
+    "name": "Raisina and Lutyens",
+    "listed": 40,
+    "notReached": [],
+    "looseEnds": 0,
+    "oneNetwork": true
+   },
+   "SS": {
+    "name": "South spine",
+    "listed": 47,
     "notReached": [],
     "looseEnds": 0,
     "oneNetwork": true
@@ -44,9 +72,8 @@
    "landmark": {
     "all": 41,
     "mustReach": 36,
-    "reached": 33,
+    "reached": 34,
     "missing": [
-     "Humayun's Tomb",
      "Hauz Khas madrasa and lake",
      "Lal Kot walls"
     ]
@@ -54,12 +81,8 @@
    "block": {
     "all": 82,
     "mustReach": 82,
-    "reached": 75,
+    "reached": 79,
     "missing": [
-     "Khadar tracks",
-     "Nalini Nagar Market",
-     "Humayun's Tomb forecourt",
-     "Nizamuddin station",
      "Hauz Khas tank and madrasa ruins",
      "Sanjay Van edge and the Lal Kot walls",
      "Khanna's farmhouse, Amrai Lane"
@@ -68,20 +91,16 @@
    "name": {
     "all": 67,
     "mustReach": 64,
-    "reached": 61,
+    "reached": 63,
     "missing": [
-     "Khadar tracks",
-     "Nalini Nagar Market",
      "Amrai Lane"
     ]
    },
    "metro": {
     "all": 31,
     "mustReach": 27,
-    "reached": 26,
-    "missing": [
-     "Nalini Nagar (Pink Line (short underground stretch))"
-    ]
+    "reached": 27,
+    "missing": []
    },
    "rail station": {
     "all": 10,
@@ -115,20 +134,12 @@
    }
   },
   "notReached": [
-   "landmark: Humayun's Tomb",
    "landmark: Hauz Khas madrasa and lake",
    "landmark: Lal Kot walls",
-   "block: Khadar tracks",
-   "block: Nalini Nagar Market",
-   "block: Humayun's Tomb forecourt",
-   "block: Nizamuddin station",
    "block: Hauz Khas tank and madrasa ruins",
    "block: Sanjay Van edge and the Lal Kot walls",
    "block: Khanna's farmhouse, Amrai Lane",
-   "name: Khadar tracks",
-   "name: Nalini Nagar Market",
-   "name: Amrai Lane",
-   "metro: Nalini Nagar (Pink Line (short underground stretch))"
+   "name: Amrai Lane"
   ],
   "osmChecked": 27,
   "over250mFromMapData": [
@@ -188,6 +199,11 @@
      0.004
     ],
     "offM": 6
+   },
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "(unnamed gali) at 19 m"
    }
   },
   {
@@ -222,6 +238,11 @@
      0.176
     ],
     "offM": 21
+   },
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "Mother Teresa Crescent at 327 m"
    }
   },
   {
@@ -320,7 +341,7 @@
    "district": {
     "id": "CP",
     "reached": true,
-    "by": "Inner Circle at 120 m"
+    "by": "Inner Circle at 119 m"
    }
   },
   {
@@ -383,7 +404,7 @@
    "district": {
     "id": "CP",
     "reached": true,
-    "by": "(unnamed lane) at 18 m"
+    "by": "(unnamed lane) at 17 m"
    }
   },
   {
@@ -446,7 +467,7 @@
    "district": {
     "id": "IT",
     "reached": true,
-    "by": "Bahadur Shah Zafar Marg at 11 m"
+    "by": "Bahadur Shah Zafar Marg at 4 m"
    }
   },
   {
@@ -620,7 +641,7 @@
    "district": {
     "id": "KG",
     "reached": true,
-    "by": "Nicholson Road at 35 m"
+    "by": "Nicholson Road at 33 m"
    }
   },
   {
@@ -647,7 +668,7 @@
    "district": {
     "id": "KG",
     "reached": true,
-    "by": "(unnamed forecourt road) at 7 m"
+    "by": "(unnamed forecourt road) at 6 m"
    }
   },
   {
@@ -674,7 +695,7 @@
    "district": {
     "id": "ST",
     "reached": true,
-    "by": "(unnamed forecourt road) at 57 m"
+    "by": "(unnamed forecourt road) at 25 m"
    }
   },
   {
@@ -701,7 +722,7 @@
    "district": {
     "id": "ST",
     "reached": true,
-    "by": "Minto Road at 117 m"
+    "by": "Minto Road at 112 m"
    }
   },
   {
@@ -763,6 +784,11 @@
      -2.622
     ],
     "offM": 4
+   },
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "Aurobindo Marg at 213 m"
    }
   },
   {
@@ -797,6 +823,11 @@
      -2.167
     ],
     "offM": 42
+   },
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "Amrita Shergil Lane at 90 m"
    }
   },
   {
@@ -821,8 +852,8 @@
     "joined": true
    },
    "in": "frame",
-   "reached": false,
-   "ok": false,
+   "reached": true,
+   "ok": true,
    "osm": {
     "id": "a440771308",
     "name": "Humayun's Tomb",
@@ -831,7 +862,13 @@
      -2.173
     ],
     "offM": 5
-   }
+   },
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "(unnamed forecourt road) at 185 m"
+   },
+   "reachedBy": "the streets of district SS: (unnamed forecourt road) at 185 m"
   },
   {
    "kind": "landmark",
@@ -865,6 +902,11 @@
      -2.384
     ],
     "offM": 6
+   },
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "Gali Qawwal at 12 m"
    }
   },
   {
@@ -890,7 +932,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "Aurobindo Marg at 199 m"
+   }
   },
   {
    "kind": "landmark",
@@ -1017,6 +1064,11 @@
      -0.374
     ],
     "offM": 5
+   },
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "Bistdari Road at 0 m"
    }
   },
   {
@@ -1051,6 +1103,11 @@
      3.483
     ],
     "offM": 4
+   },
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "Panchkuian Road at 7 m"
    }
   },
   {
@@ -1203,7 +1260,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "Loha Pul at 64 m"
+   }
   },
   {
    "kind": "landmark",
@@ -1346,6 +1408,11 @@
      2.819
     ],
     "offM": 2525
+   },
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "a place on (unnamed forest track)"
    }
   },
   {
@@ -1371,7 +1438,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "Upper Ridge Road at 18 m"
+   }
   },
   {
    "kind": "landmark",
@@ -1834,7 +1906,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "(unnamed gali)"
+    "by": "(unnamed gali) at 252 m from the set"
    }
   },
   {
@@ -2495,7 +2567,7 @@
    "district": {
     "id": "IT",
     "reached": true,
-    "by": "Sher Shah Road"
+    "by": "Sher Shah Road at 64 m from the set"
    }
   },
   {
@@ -2525,7 +2597,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "66 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2557,7 +2634,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "6 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2589,7 +2671,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "78 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2621,7 +2708,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "3 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2653,7 +2745,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "Safdarjung Road at 5 m from the set"
+   }
   },
   {
    "kind": "block",
@@ -2685,7 +2782,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "(unnamed ramp) at 52 m from the set"
+   }
   },
   {
    "kind": "block",
@@ -2717,7 +2819,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "Janpath at 2 m from the set"
+   }
   },
   {
    "kind": "block",
@@ -2746,7 +2853,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "38 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2921,7 +3033,7 @@
    "district": {
     "id": "KG",
     "reached": true,
-    "by": "Ring Road"
+    "by": "Ring Road at 12 m from the set"
    }
   },
   {
@@ -2954,7 +3066,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "207 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -2986,7 +3103,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "98 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -3018,7 +3140,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "20 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -3050,7 +3177,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "74 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -3082,7 +3214,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "17 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -3114,7 +3251,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "5 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -3145,8 +3287,14 @@
     "joined": true
    },
    "in": "frame",
-   "reached": false,
-   "ok": false
+   "reached": true,
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "1 open pieces inside"
+   },
+   "reachedBy": "the streets of district JP: 1 open pieces inside"
   },
   {
    "kind": "block",
@@ -3178,7 +3326,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "28 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -3210,7 +3363,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "88 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -3241,8 +3399,14 @@
     "joined": false
    },
    "in": "frame",
-   "reached": false,
-   "ok": false
+   "reached": true,
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "16 open pieces inside"
+   },
+   "reachedBy": "the streets of district SS: 16 open pieces inside"
   },
   {
    "kind": "block",
@@ -3274,7 +3438,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "49 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -3305,8 +3474,14 @@
     "joined": true
    },
    "in": "frame",
-   "reached": false,
-   "ok": false
+   "reached": true,
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "4 open pieces inside"
+   },
+   "reachedBy": "the streets of district SS: 4 open pieces inside"
   },
   {
    "kind": "block",
@@ -3337,8 +3512,14 @@
     "joined": true
    },
    "in": "frame",
-   "reached": false,
-   "ok": false
+   "reached": true,
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "23 open pieces inside"
+   },
+   "reachedBy": "the streets of district SS: 23 open pieces inside"
   },
   {
    "kind": "block",
@@ -3370,7 +3551,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "3 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -4019,6 +4205,11 @@
      -0.368
     ],
     "offM": 66
+   },
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "2 open pieces inside"
    }
   },
   {
@@ -4060,6 +4251,11 @@
      2.819
     ],
     "offM": 2532
+   },
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "8 open pieces inside"
    }
   },
   {
@@ -4092,7 +4288,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "2 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -4124,7 +4325,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "5 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -4156,7 +4362,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "6 open pieces inside"
+   }
   },
   {
    "kind": "name",
@@ -4749,7 +4960,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "a place on (unnamed gali)"
+    "by": "a place on (unnamed lane)"
    }
   },
   {
@@ -5249,7 +5460,7 @@
    "district": {
     "id": "IT",
     "reached": true,
-    "by": "a place on (unnamed gali)"
+    "by": "a place on Kotla Road"
    }
   },
   {
@@ -5284,7 +5495,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "a street carries the name (map data: Prithviraj Lane)"
+   }
   },
   {
    "kind": "name",
@@ -5318,7 +5534,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "a place on Safdarjung Road"
+   }
   },
   {
    "kind": "name",
@@ -5352,7 +5573,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "a place on Lala Lajpat Rai Path"
+   }
   },
   {
    "kind": "name",
@@ -5386,7 +5612,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "a street carries the name (map data: unnamed)"
+   }
   },
   {
    "kind": "name",
@@ -5531,7 +5762,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "a street carries the name (invented lane)"
+   }
   },
   {
    "kind": "name",
@@ -5565,7 +5801,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "a street carries the name (map data: unnamed)"
+   }
   },
   {
    "kind": "name",
@@ -5599,7 +5840,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "a street carries the name (map data: unnamed)"
+   }
   },
   {
    "kind": "name",
@@ -5633,7 +5879,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "a street carries the name (invented lane)"
+   }
   },
   {
    "kind": "name",
@@ -5666,8 +5917,14 @@
     "joined": true
    },
    "in": "frame",
-   "reached": false,
-   "ok": false
+   "reached": true,
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "a street carries the name (invented lane)"
+   },
+   "reachedBy": "the streets of district JP: a street carries the name (invented lane)"
   },
   {
    "kind": "name",
@@ -5701,7 +5958,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "a place on (unnamed lane)"
+   }
   },
   {
    "kind": "name",
@@ -5735,7 +5997,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "a place on (unnamed lane)"
+   }
   },
   {
    "kind": "name",
@@ -5768,8 +6035,14 @@
     "joined": false
    },
    "in": "frame",
-   "reached": false,
-   "ok": false
+   "reached": true,
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "a street carries the name (map data: Cross Road Number 1)"
+   },
+   "reachedBy": "the streets of district SS: a street carries the name (map data: Cross Road Number 1)"
   },
   {
    "kind": "name",
@@ -5803,7 +6076,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "a street carries the name (map data: unnamed)"
+   }
   },
   {
    "kind": "name",
@@ -5837,7 +6115,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "a street carries the name (invented lane)"
+   }
   },
   {
    "kind": "name",
@@ -5848,7 +6131,12 @@
    "must": false,
    "inspiredBy": "the big stadium by the Barapullah",
    "what": "stadium",
-   "note": "no block of its own in the sheet (SS, backdrop): placed in step 2"
+   "note": "no block of its own in the sheet (SS, backdrop): placed in step 2",
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "a place on Stadium Marg"
+   }
   },
   {
    "kind": "name",
@@ -5882,7 +6170,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "a place on (unnamed colony road)"
+   }
   },
   {
    "kind": "name",
@@ -6333,6 +6626,11 @@
      2.819
     ],
     "offM": 2532
+   },
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "a place on (unnamed forest track)"
    }
   },
   {
@@ -6367,7 +6665,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "a place on Rangrez Gali"
+   }
   },
   {
    "kind": "name",
@@ -6437,7 +6740,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "a place on Panchkuian Road"
+   }
   },
   {
    "kind": "name",
@@ -6501,7 +6809,7 @@
    "district": {
     "id": "KG",
     "reached": true,
-    "by": "(unnamed gali) at 36 m"
+    "by": "(unnamed gali) at 35 m"
    }
   },
   {
@@ -6527,7 +6835,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "(unnamed lane) at 10 m"
+    "by": "(unnamed lane) at 5 m"
    }
   },
   {
@@ -6549,7 +6857,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "PD",
+    "reached": true,
+    "by": "Hauz Kazi Chowk at 8 m"
+   }
   },
   {
    "kind": "metro",
@@ -6574,7 +6887,7 @@
    "district": {
     "id": "ST",
     "reached": true,
-    "by": "(unnamed forecourt road) at 3 m"
+    "by": "(unnamed forecourt road) at 1 m"
    }
   },
   {
@@ -6596,7 +6909,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "CP",
+    "reached": true,
+    "by": "Inner Circle at 78 m"
+   }
   },
   {
    "kind": "metro",
@@ -6620,7 +6938,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "Rafi Marg at 1 m"
+   }
   },
   {
    "kind": "metro",
@@ -6644,7 +6967,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "Aurobindo Marg at 10 m"
+   }
   },
   {
    "kind": "metro",
@@ -6668,7 +6996,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "Aurobindo Marg at 7 m"
+   }
   },
   {
    "kind": "metro",
@@ -6764,7 +7097,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "Panchkuian Road at 9 m"
+   }
   },
   {
    "kind": "metro",
@@ -6789,7 +7127,7 @@
    "district": {
     "id": "ST",
     "reached": true,
-    "by": "Panchkuian Road at 12 m"
+    "by": "Panchkuian Road at 8 m"
    }
   },
   {
@@ -6893,7 +7231,7 @@
    "district": {
     "id": "IT",
     "reached": true,
-    "by": "Ring Road at 93 m"
+    "by": "Ring Road at 92 m"
    }
   },
   {
@@ -6918,7 +7256,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "Vikas Marg at 7 m"
+   }
   },
   {
    "kind": "metro",
@@ -6939,7 +7282,12 @@
    },
    "in": "pilot",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RG",
+    "reached": true,
+    "by": "Baba Kharak Singh Marg at 8 m"
+   }
   },
   {
    "kind": "metro",
@@ -7036,7 +7384,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "(unnamed gali) at 16 m"
+    "by": "(unnamed gali) at 15 m"
    }
   },
   {
@@ -7062,7 +7410,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "(unnamed gali) at 87 m"
+    "by": "Bazaar Dastarkhwan at 71 m"
    }
   },
   {
@@ -7088,7 +7436,7 @@
    "district": {
     "id": "PD",
     "reached": true,
-    "by": "(unnamed main road) at 22 m"
+    "by": "(unnamed main road) at 19 m"
    }
   },
   {
@@ -7114,7 +7462,7 @@
    "district": {
     "id": "IT",
     "reached": true,
-    "by": "(unnamed gali) at 4 m"
+    "by": "(unnamed gali) at 0 m"
    }
   },
   {
@@ -7140,7 +7488,7 @@
    "district": {
     "id": "CP",
     "reached": true,
-    "by": "Janpath at 3 m"
+    "by": "Janpath at 2 m"
    }
   },
   {
@@ -7165,7 +7513,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "RL",
+    "reached": true,
+    "by": "Humayun Road at 10 m"
+   }
   },
   {
    "kind": "metro",
@@ -7188,8 +7541,14 @@
     "joined": false
    },
    "in": "frame",
-   "reached": false,
-   "ok": false
+   "reached": true,
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "Brigadier Hoshiar Singh Marg at 70 m"
+   },
+   "reachedBy": "the streets of district SS: Brigadier Hoshiar Singh Marg at 70 m"
   },
   {
    "kind": "metro",
@@ -7213,7 +7572,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "Bhogal road at 105 m"
+   }
   },
   {
    "kind": "metro",
@@ -7262,7 +7626,7 @@
    "district": {
     "id": "KG",
     "reached": true,
-    "by": "(unnamed forecourt road) at 7 m"
+    "by": "(unnamed forecourt road) at 6 m"
    }
   },
   {
@@ -7288,7 +7652,7 @@
    "district": {
     "id": "ST",
     "reached": true,
-    "by": "(unnamed forecourt road) at 57 m"
+    "by": "(unnamed forecourt road) at 25 m"
    }
   },
   {
@@ -7492,7 +7856,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "SS",
+    "reached": true,
+    "by": "a place on Rangrez Gali"
+   }
   },
   {
    "kind": "level crossing",
@@ -7781,7 +8150,12 @@
    },
    "in": "frame",
    "reached": true,
-   "ok": true
+   "ok": true,
+   "district": {
+    "id": "JP",
+    "reached": true,
+    "by": "Loha Pul at 64 m"
+   }
   },
   {
    "kind": "structure",

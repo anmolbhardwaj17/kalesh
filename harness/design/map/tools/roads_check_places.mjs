@@ -5,6 +5,7 @@
 // Where the frame OSM is on disk (data/frame/derived) it also compares the place with the map data: the real
 // position the design implies (the game position carried back through the layout warp) against the OSM position.
 // Writes roads/places_check.json. Exit code 1 if a place that must be reached is not.
+// Since batch 2c a place also counts as reached when its district file (roads/districts/<ID>.json) reaches it by its own streets: reachedBy says so.
 // Run: node harness/design/map/tools/roads_check_places.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -69,7 +70,9 @@ if (fs.existsSync(path.join(dataRoot, 'data/frame/derived/places.geojsonseq'))) 
 
 // ---- district files (step 2): each lists its own places (blocks, names, landmarks, gates, Metro gates, places) against its streets
 const districts = {}; { const dd = path.join(roadsDir, 'districts'); if (fs.existsSync(dd)) for (const f of fs.readdirSync(dd).filter((q) => q.endsWith('.json'))) { const d = JSON.parse(fs.readFileSync(path.join(dd, f), 'utf8')); districts[d.district] = { name: d.name, listed: d.places.length, notReached: d.places.filter((q) => !q.reached).map((q) => q.kind + ': ' + q.name), looseEnds: d.checks.streetEnds.endInNothing, oneNetwork: d.checks.oneNetwork };
-  for (const p of places) { const row = d.places.find((q) => q.name === p.name || q.name.startsWith(p.id + ' ')); if (row) p.district = { id: d.district, reached: row.reached, by: row.by }; } } }
+  for (const p of places) { const row = d.places.find((q) => q.name === p.name || q.name.startsWith(p.id + ' ') || (p.kind === 'metro' && q.kind === 'metro gate' && q.name.startsWith(p.name.split(' (')[0] + ' ('))); if (row) p.district = { id: d.district, reached: row.reached, by: row.by }; } } }
+// batch 2c: a place the main roads do not reach counts as reached when the streets of its district file reach it (a main road should not run into a tomb garden or a market lane)
+for (const p of places) if (p.game && p.must && !p.reached && p.district && p.district.reached) { p.reached = true; p.reachedBy = 'the streets of district ' + p.district.id + ': ' + p.district.by; p.ok = true; }
 
 // ---- report
 const fails = places.filter((p) => p.game && !p.ok);
