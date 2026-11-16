@@ -297,7 +297,7 @@ That is what makes the cop's barricade call work: nine crossings in 7 km. And it
 9. The Vikas Marg bridge faces Vikas Minar.
 10. The Barapullah looks at Humayun's dome.
 
-**Skyline only.** Akshardham, the Signature Bridge, the Ghazipur landfill, the East Delhi roofscape, Karol Bagh behind the statue, Civil Lines north of Kashmere Gate. Also on the skyline: the Lotus Temple seen from the Barapullah, the Chhatarpur temple spires south of MG Road, the Vasant Kunj mall lights on the ridge, and planes on final approach over NH-48. Noida is not in this map in any form.
+**Skyline only: beyond the edge, never inside it (owner, 2026-11-16).** The Signature Bridge, the Lotus Temple seen from the Barapullah, the Chhatarpur temple spires south of MG Road, the towers of Noida and Gurugram, and planes on final approach over NH-48. Inside the edge nothing is skyline only: the Ghazipur landfill is a garbage hill you can climb, the Vasant Kunj malls stand on Nelson Mandela Marg, and Akshardham stands behind its own wall at the end of its access road (P2-215, `roads/ground.json`). The East Delhi roofscape, Karol Bagh behind the statue and Civil Lines are backdrop city behind gates. Noida is not in this map in any form.
 
 **Dark places with stories.** Purani Rangshala and Bhuli Bhatiyari ka Mahal on the Upper Ridge Road. GB Road. Jantar Mantar's protest road. Agrasen ki Baoli. Khooni Darwaza. The Feroz Shah Kotla ruins. Malcha Mahal at its real place on Bistdari Road. The Lal Kot walls in Sanjay Van. The stepwell in the Mehrauli Archaeological Park. The Patri Wali Basti by the rail yard. The Bela basti on the floodplain. The Sunday flea market.
 
@@ -505,23 +505,25 @@ To design:
 
 Map: `map_overview_gaps.png`. What is in the areas between the districts, and how the map ends.
 
-**The rule.** Inside the map edge there is no empty ground. Every piece is one of eight things: a playable block, district ground with drive-through roads, backdrop city (buildings and lights you see and never reach), forest, army or embassy land, an airfield, a farm belt, or river land. Beyond the edge nothing is drawn, and nothing beyond it is ever in reach: the player meets a wall, a gate, a works barricade, the river or the forest first.
+**The rule.** Inside the map edge there is no empty ground. Every piece is one of eight things: a playable block, district ground with drive-through roads, backdrop city (buildings behind gates), forest, army or embassy land, an airfield, a farm belt, or river land. Beyond the edge nothing is drawn, and nothing beyond it is ever in reach.
+
+**Everything inside the edge is reachable (owner, 2026-11-16; P2-215).** Forest, scrub and river land are open nature: a player walks, rides and drives over them off-road, with tracks, ruins and a few places here and there. Only a wall, a fence, a building or water stops a player, and each is visible. No road ends without a visible reason. The record is `roads/ground.json` (every piece of ground with what it is and what bounds it), `roads/reach_check.json` (a 25 m grid: every cell is reached or lies behind a named barrier) and `roads/road_ends.json`. The rules are `roads/ROAD_RULES.md` section 22. Pictures: `roads/reach_before.png` and `roads/reach_after.png`. The table below says what each gap is now.
 
 **Every gap.**
 
 | # | On the map | Real places | What it is in the game | How it is closed | A missed chance? |
 |---|---|---|---|---|---|
-| G1 | RK Puram, Vasant Vihar, Munirka | RK Puram, Vasant Vihar, Munirka, Ber Sarai | Backdrop city: government flats and plotted houses, seen from the south arc and NH-48 | Colony gates with guards on every side road. The south arc has a central railing | No |
-| G2 | JNU ridge forest | The JNU campus and the South-Central Ridge up to Sanjay Van | Ridge forest: rock and thorn scrub. It joins Sanjay Van, so the forest behind HM-06 is deep and real | The university wall, then forest fence. No road in | No. A link road from Mehrauli to the airport through here would split the far loop in two for no story use |
-| G3 | Vasant Kunj (dropped): mall lights on the ridge | Vasant Kunj and its malls | Skyline only: lit mall boxes above the trees, seen from NH-48 and MG Road | No road reaches them | Small one, taken: the lights are a free night landmark for the south-west |
-| G4 | Rangpuri hill and farmhouses | Rangpuri, the hill east of NH-48, Rajokri | Ridge scrub and farmhouse walls. Planes on final approach pass low over the road here: a moving beat | Highway crash barrier, then farm walls | Taken: the landing planes |
+| G1 | RK Puram, Vasant Vihar, Munirka | RK Puram, Vasant Vihar, Munirka, Ber Sarai | Drive-past city. Rao Tula Ram Marg runs through it from Moti Bagh to Munirka, the Outer Ring Road along its south side: government flats and plotted houses behind sector walls | Sector walls and shut colony gates, each with its guard hut | Taken (P2-215): two real roads across it |
+| G2 | The Southern Ridge | The JNU campus and the South-Central Ridge up to Sanjay Van | Open ridge forest: rock and thorn scrub. Walk, ride and drive it off-road. The ridge track and the rocks track cross it; it joins Sanjay Van. A lookout rock, a roofless lodge, a pond | Nothing closes it. The Outer Ring Road and Nelson Mandela Marg bound it; the institute stands behind its own wall | Taken (P2-215): the owner asked for open nature with tracks and a road through. The verdict of round 1 (no link road) is reversed |
+| G3 | Vasant Kunj malls | Vasant Kunj and its malls | A real place on Nelson Mandela Marg: three lit malls with a forecourt lane and a plaza. Drive-past, the buildings are shut boxes | The mall buildings | Taken (P2-215): it was a skyline item. Nothing inside the edge is skyline only |
+| G4 | Rangpuri hill and farmhouses | Rangpuri, the hill east of NH-48, Rajokri | Open ridge scrub east of NH-48, on both sides of Nelson Mandela Marg. Planes on final approach pass low over it. The pylon track runs south from it through the forest to MG Road. West of NH-48: the airport approach land behind its fence | East of the road nothing. West of it the fence of the approach land and the noise wall of the expressway | Taken: the landing planes, and now the pylon track |
 | G5 | Chhatarpur farm belt | Ghitorni, Sultanpur, the farms north of MG Road | Farm belt: high walls, gates, wedding lawns glimpsed. Shehnai Farms (HM-07) is the one you can enter | Farm walls and locked gates | No |
-| G6 | Aravalli scrub | Chhatarpur, Asola, the Aravalli ridge south of MG Road | The south edge of the map: thorn forest, old quarry pits, the temple spires on the skyline | Forest and broken ground. Farm lanes end at locked gates | No |
+| G6 | Aravalli scrub | Chhatarpur, Asola, the Aravalli ridge south of MG Road | The south edge of the map: open thorn scrub and old quarry pits from MG Road to the sanctuary wall. The temple spires stand beyond the edge | The sanctuary wall at the edge. Farm walls where there are farms | No |
 | G7 | South Delhi colonies | Jangpura, Defence Colony, Lajpat Nagar, with GK, Kalkaji and Okhla beyond | Backdrop city seen from the Barapullah: two and three storey houses, market lights, the Lotus Temple and the Nehru Place towers on the skyline | The rail line and the nallah wall the south side. The Barapullah has noise walls and its down ramps here are barricaded | Small one, taken: the Lotus Temple as a skyline shape from the Barapullah. It is the only famous silhouette the south-east lacked |
-| G8 | South Extension and Siri Fort | South Extension, Gulmohar Park, Siri Fort, Shahpur Jat, Panchsheel | Backdrop city with the Siri Fort wall and woods as a dark band | Colony gates. The Outer Ring Road flyover deck above Aurobindo Marg is closed for repair, with traffic lights moving behind the barricades | No. Hauz Khas already gives ruins, boutiques and bars |
+| G8 | South Extension and Siri Fort | South Extension, Gulmohar Park, Siri Fort, Shahpur Jat, Panchsheel | Backdrop city with the Siri Fort wall and woods as a dark band | Colony gates. East of Hauz Khas station the Outer Ring Road is shut by the hoarding of the Metro works, wall to wall | No. Hauz Khas already gives ruins, boutiques and bars |
 | G9 | Malviya Nagar and Saket | Malviya Nagar, Saket, Lado Sarai | Backdrop city behind Aurobindo Marg, mall lights far off | Colony gates and the Qutub golf course wall | No (dropped on 15 Nov) |
-| G10 | Safdarjung airfield and the racecourse | Safdarjung Airport, the Race Course, the Polo ground | Open land behind a long wall: an old airstrip where VIP helicopters land, and a racecourse | One continuous wall along Aurobindo Marg and Safdarjung Road | No |
-| G11 | Chanakyapuri embassies | The diplomatic enclave and Shanti Path | Compounds behind walls and flags, a wide green avenue glimpsed from Sardar Patel Marg | Embassy walls and police posts. Shanti Path has a permanent barrier | No |
+| G10 | Safdarjung airfield and the racecourse | Safdarjung Airport, the Race Course, the Polo ground | Open land behind a long wall: an old airstrip where VIP helicopters land, and a racecourse. Kemal Ataturk Marg runs along its north wall to Shanti Path | One continuous wall along Kemal Ataturk Marg, Safdarjung Road and Aurobindo Marg, with the members' gate of the Race Course | Taken (P2-215): the road along it runs on to a junction |
+| G11 | Chanakyapuri embassies | The diplomatic enclave and Shanti Path | Compounds behind walls and flags on both sides of Shanti Path, which runs through from the Ring Road at Moti Bagh. Nehru Park is open on foot | Embassy walls with a police post at every gate | Taken (P2-215): Shanti Path is a road now, not a barrier |
 | G12 | Delhi Cantonment | Delhi Cantonment and Naraina | Army land: white-painted walls, sentry posts, parade ground lights | "Army area, no entry" gates with sentries. The most believable wall in Delhi | No |
 | G13 | The airfield | The runways and cargo side of the airport | Flat fenced land with runway lights and taxiing aircraft. Entered only in M38 | The airport wall and double fence | No |
 | G14 | Kapashera farms and Udyog Vihar | Kapashera, Samalka, Udyog Vihar sheds | Farmhouses, then factory sheds toward Gurugram, seen over the expressway wall | The expressway wall and service road barricades | No |
@@ -529,11 +531,11 @@ Map: `map_overview_gaps.png`. What is in the areas between the districts, and ho
 | G16 | Karol Bagh behind the statue | Karol Bagh, Rajinder Nagar, Pusa | Backdrop city: dense market roofs and the Metro viaduct going on west | The road is dug up for Metro pillars past the statue. Side lanes are gated | No (cut on the audit's advice) |
 | G17 | Sadar Bazar and Idgah hill | Sadar Bazar, Idgah, Kishanganj | Backdrop city on the highest hill of the centre, seen across the rail yard | The rail yard and its wall. One flyover ramp is closed | No (merged into the old city) |
 | G18 | Civil Lines | Civil Lines, Tis Hazari, Majnu ka Tilla | Backdrop: colonial bungalows and court buildings in trees | Ring Road works and a diversion back to ISBT. Gated lanes | No |
-| G19 | East Delhi roofs | Geeta Colony, Gandhi Nagar, Shastri Park, Seelampur | Backdrop city to the horizon: water tanks, kites, mosque and temple tops, the landfill hill | The bund road has lanes down into the colonies, all gated or blocked by parked tempos. The Loha Pul road is closed by railway works past its east landing | No |
+| G19 | East Delhi roofs | Geeta Colony, Gandhi Nagar, Shastri Park, Seelampur | Backdrop city to the horizon: water tanks, kites, mosque and temple tops. The landfill hill is a real place now (district 7) | The bund road has lanes down into the colonies, all gated. The Loha Pul road is closed by railway works past its east landing | No |
 | G20 | Shakarpur and Preet Vihar | Shakarpur, Preet Vihar, Nirman Vihar | Backdrop city behind Laxmi Nagar. The Blue Line runs on east | Vikas Marg narrows to one lane at a Metro works site with a police barricade | No |
-| G21 | Games Village and the floodplain south | Akshardham, the Games Village, Mayur Vihar, the floodplain to Okhla | River land and one lit temple on the skyline. The south Pushta road and the Nizamuddin bridge are the only roads | The river. The expressway east of the bridge is closed by works. The DND lights are far skyline | No. Noida is out |
+| G21 | Games Village and the floodplain south | Akshardham, the Games Village, Mayur Vihar, the floodplain to Okhla | Open river land on the east bank, reached by the old bund track from Laxmi Nagar. Akshardham stands behind its own wall with its access road and gate | The river, the temple wall and the embankment of NH-9 | No. Noida is out |
 | G22 | Lutyens bungalows, behind the hedges | The bungalow zone between the avenues | Backdrop: hedges, gates, guard huts, tree tops. Three sets open in missions | Bungalow gates and security posts, as in real life | No |
-| G23 | Ridge forest | The Central Ridge reserved forest | Real forest both sides of the Upper Ridge Road. Three places to stop: the crest lookout, Purani Rangshala, Bhuli Bhatiyari ka Mahal | Forest fence and rock. Walkable for 50 m from the road, then thorn scrub | Taken: see the Upper Ridge Road |
+| G23 | Ridge forest | The Central Ridge reserved forest | Real forest both sides of the Upper Ridge Road, open on foot, by two-wheeler and off-road up to the boundary wall at the edge. Three places to stop: the crest lookout, Purani Rangshala, Bhuli Bhatiyari ka Mahal | The boundary wall of the reserved forest at the edge | Taken: see the Upper Ridge Road |
 
 **How each road ends at the edge.**
 
@@ -546,7 +548,7 @@ Map: `map_overview_gaps.png`. What is in the areas between the districts, and ho
 | Expressway east of the Nizamuddin bridge | Closed by works |
 | Ring Road south | Flyover under repair |
 | Mathura Road south | Flyover works and a queue of trucks |
-| Outer Ring Road at the IIT flyover | Deck closed, ramps barricaded |
+| Outer Ring Road east of Hauz Khas station | Metro works hoarding, wall to wall, past the station forecourt (P2-215: the road runs west from the IIT crossing) |
 | NH-48 south | Toll plaza: closed lanes |
 | Airport perimeter | Airport wall and double fence |
 | Cantonment gates | Army area, no entry |
@@ -560,14 +562,14 @@ Map: `map_overview_gaps.png`. What is in the areas between the districts, and ho
 
 | Idea | Verdict |
 |---|---|
-| A link road from Mehrauli to the airport through the JNU ridge | No. It would cut the far loop into two small loops and add about 4 km with no story use. The forest stays whole |
+| A link road from Mehrauli to the airport through the JNU ridge | Round 1 said no. Reversed by the owner on 2026-11-16: the Outer Ring Road and Nelson Mandela Marg now cross the south from Aurobindo Marg to NH-48, with Rao Tula Ram Marg up to the Ring Road, and the forest is open (P2-215) |
 | Lajpat Nagar, Nehru Place, Okhla as places | No. You dropped them on 15 Nov and nothing in the story needs them |
 | The Lotus Temple | Yes, as a skyline shape only, seen from the Barapullah. It gives the south-east a compass landmark for almost no cost |
-| Vasant Kunj | Yes, as mall lights on the ridge at night. No road |
+| Vasant Kunj | Yes. Since P2-215 the malls are a place on Nelson Mandela Marg, not a skyline |
 | Chhatarpur | Yes, as temple spires on the skyline south of MG Road. No road |
 | Planes on final approach over NH-48 | Yes. A plane crossing low over the road every few minutes is the best sign that the airport is near |
 | A bus stand at Sarai Kale Khan | Yes, folded into the Nizamuddin station block. It adds arrival fares for nothing |
-| Embassy row, the cantonment, JNU, Gandhi Nagar market | No. Each is a wall that explains why you cannot go there, which is its job |
+| Embassy row, the cantonment, JNU, Gandhi Nagar market | The cantonment and Gandhi Nagar: no, each is a wall that explains why you cannot go there. Embassy row: Shanti Path runs through it since P2-215, the compounds stay behind their walls. JNU: its ridge is open forest since P2-215 |
 
 None of the three lives is missing a place. The gaps are honest backdrop.
 

@@ -59,9 +59,12 @@ for (const m of MISSIONS) m.legs.forEach(([a, b, veh, what], k) => { const o = {
   const d = design(a, b, veh);
   legs.push({ mission: m.id, title: m.title, lead: m.lead, leg: k + 1, what, from: a, to: b, vehicle: veh, kindsKm: r ? Object.fromEntries(Object.entries(r.kinds).map(([kd, km]) => [kd, r2(km)])) : null, designKm: d ? d.km : null, designMin: d ? d.min : null, km: r ? r2(r.km) : null, min: r ? r1(r.min) : null, snapM: r ? r.snapM : null, via: r ? r.names.slice(0, 7) : [], note, line: r ? r.line.filter((_, i) => i % 2 === 0 || i === r.line.length - 1).map((q) => [r3(q[0]), r3(q[1])]) : null }); });
 // ---------------------------------------------------------------- the timed trips, by car, scooter and auto
-const trips = TRIPS.map(([a, b, label]) => { const row = { label, from: a, to: b }; for (const v of ['car', 'scooter', 'auto']) { const r = route(playPos(a), playPos(b), v, {}); const d = design(a, b, v); row[v] = { designKm: d ? d.km : null, designMin: d ? d.min : null, km: r ? r2(r.km) : null, min: r ? r1(r.min) : null }; if (v === 'car') { row.kindsKm = r ? Object.fromEntries(Object.entries(r.kinds).map(([k, km]) => [k, r2(km)])) : null; row.via = r ? r.names.slice(0, 8) : []; row.line = r ? r.line.filter((_, i) => i % 3 === 0 || i === r.line.length - 1).map((q) => [r3(q[0]), r3(q[1])]) : null; row.snapM = r ? r.snapM : null; } } return row; });
+// P2-215: where a car stops when a trip ends in a place no car enters. The village chowk of Hauz Khas is on a village lane: a car stops at the village gate on the Hauz Khas road.
+// Without this the car is sent to the nearest road it may use, and since the Outer Ring Road that is a point across the park and the tank.
+const CAR_STOP = { hkv: 'hk_gate' }; const stopOf = (id, v) => playPos(v === 'car' && CAR_STOP[id] ? CAR_STOP[id] : id);
+const trips = TRIPS.map(([a, b, label]) => { const row = { label, from: a, to: b }; for (const v of ['car', 'scooter', 'auto']) { const r = route(stopOf(a, v), stopOf(b, v), v, {}); const d = design(a, b, v); row[v] = { designKm: d ? d.km : null, designMin: d ? d.min : null, km: r ? r2(r.km) : null, min: r ? r1(r.min) : null }; if (v === 'car') { row.kindsKm = r ? Object.fromEntries(Object.entries(r.kinds).map(([k, km]) => [k, r2(km)])) : null; row.via = r ? r.names.slice(0, 8) : []; row.line = r ? r.line.filter((_, i) => i % 3 === 0 || i === r.line.length - 1).map((q) => [r3(q[0]), r3(q[1])]) : null; row.snapM = r ? r.snapM : null; } } return row; });
 // the same trips the other way: a one-way city is not the same both ways
-const back = TRIPS.slice(0, 4).map(([a, b, label]) => { const r = route(playPos(b), playPos(a), 'car', {}); const ra = route(playPos(b), playPos(a), 'auto', {}); return { label: label + ', the way back', car: r ? { km: r2(r.km), min: r1(r.min) } : null, auto: ra ? { km: r2(ra.km), min: r1(ra.min) } : null }; });
+const back = TRIPS.slice(0, 4).map(([a, b, label]) => { const r = route(stopOf(b, 'car'), stopOf(a, 'car'), 'car', {}); const ra = route(playPos(b), playPos(a), 'auto', {}); return { label: label + ', the way back', car: r ? { km: r2(r.km), min: r1(r.min) } : null, auto: ra ? { km: r2(ra.km), min: r1(ra.min) } : null }; });
 // ---------------------------------------------------------------- loops: [name, design length text, vehicle, the points it passes]
 const W = (id) => playPos(id);
 const LOOPS = [
@@ -74,8 +77,8 @@ const LOOPS = [
   ['River loop, north', 'about 10 km', 'car', [W('bridge_w'), W('bridge_e'), [3.5, 2.45], [3.45, 4.2], W('loha_e'), W('loha_w'), [1.7, 3.6], W('bridge_w')]],
   ['Airport loop', 'about 8 km', 'car', [W('dk'), W('MAH'), W('t3'), W('MAH'), W('dk')]],
   ['The spine', 'about 23 km', 'car', [W('skk'), W('ina'), W('dk'), W('gyarah'), W('vijay'), W('ig'), W('ring_pm'), W('skk')]],
-  ['The far loop', '19 km', 'car', [W('dk'), W('border'), W('hub'), W('mallmile'), W('qutub'), W('hkv'), W('aiims'), W('dk')]],
-  ['The far loop with the airport', '24 km', 'car', [W('dk'), W('t3'), W('border'), W('hub'), W('mallmile'), W('qutub'), W('hkv'), W('aiims'), W('dk')]],
+  ['The far loop', '19 km', 'car', [W('dk'), W('border'), W('hub'), W('mallmile'), W('qutub'), W('hk_gate'), W('aiims'), W('dk')]],
+  ['The far loop with the airport', '24 km', 'car', [W('dk'), W('t3'), W('border'), W('hub'), W('mallmile'), W('qutub'), W('hk_gate'), W('aiims'), W('dk')]],
   ['The Ridge run, one way', '5.4 km', 'car', [W('statue'), W('ridge_s')]],
   ['The Ridge run as a loop', 'about 11 km', 'car', [W('statue'), W('ridge_s'), W('gyarah'), W('talkatora'), W('rml'), W('statue')]],
   ['East loop L1', '4 km of new road', 'car', [W('bridge_e'), [4.28, 1.25], [4.94, 0.6], [4.2, -0.66], W('nizbr_e'), W('nizbr_w')]],

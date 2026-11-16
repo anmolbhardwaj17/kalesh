@@ -46,7 +46,7 @@ To redraw everything, from `harness/design/map/tools/`: `extract_base.mjs`, `ext
 | 12 | The grey test | Built next, beside the golden street, after the detailed road map |
 | 13 | The three fully built Metro stations | Connaught Place, Kagazi Bazaar, Laxmi Nagar |
 | 14 | The ring railway and the level crossings | Both kept. The ring railway is scenery plus Chhota Phatak. The Yard Phatak guards the old yard |
-| 15 | Skyline additions | The Lotus Temple from the Barapullah, the Chhatarpur spires, the Vasant Kunj mall lights, planes over NH-48 |
+| 15 | Skyline additions | The Lotus Temple from the Barapullah, the Chhatarpur spires, planes over NH-48. The Vasant Kunj malls are a place since P2-215 (nothing inside the edge is skyline only) |
 | 16 | The second river rail bridge | Drawn as scenery only if the map data confirms it |
 
 Decided in the final round, on top of the 16: **one ground model for the whole map** (Stage 1 section 8).
@@ -249,11 +249,12 @@ Status words: **Cut** = not in the game, for good unless the owner reopens it. *
 | Sadar Bazar as its own place | Cut, merged into the old city | Same kit as the spice market | Same | M58 moved to Kagazi Bazaar | none |
 | Lutyens as a walkable carpet | Cut back to avenues and three sets | It is walls and trees. Real life closes it too | Same | A block can be raised to walkable later, one at a time | block sheet |
 | Purana Qila and the zoo inside, the Golf Club, the President's Estate, Parliament, the Red Fort inside, the airport airside | Closed in free roam | Each is used by one mission | Map audit, approved 15 Nov | Open inside their missions as sets | block sheet |
-| Akshardham, the Signature Bridge, the Ghazipur landfill | Skyline only | Landmarks without play | Owner 13 to 15 Nov, P2-039 | none | P2-039 |
+| The Signature Bridge | Skyline only | It stands beyond the edge | Owner 13 to 15 Nov, P2-039 | none | P2-039 |
+| Akshardham, the Ghazipur landfill | Brought back as places on 2026-11-16 (P2-215) | The owner: nothing inside the edge is skyline only | Owner, 16 Nov | Akshardham behind its wall with its access road; the landfill a hill with a haul road | P2-215 |
 | The Geeta Colony bridge | Closed by works | Its stub is in the pilot. A fourth bridge is not needed | Decision 7 | Could open in Act 4 if the basti needs it | none |
 | Pushta Road south and the Nizamuddin bridge | Later, first to cut | The weakest road in the map | Decision 8 | Built last, if the grey test and the cost allow | none |
 | The Upper Ridge Road | Later inside the plan | Kept and designed. "May be built later" | Owner, 15 Nov round 1 | Act 3, with the Ridge | block sheet RG-H1, RG-03, RG-04 |
-| A link road from Mehrauli to the airport | Cut | It would split the far loop for no story use | Map design round 1 | Only if the grey test shows the far loop is too long | none |
+| A link road from Mehrauli to the airport | Brought back on 2026-11-16 (P2-215) | The owner: one or two real roads across the south, and open nature | Owner, 16 Nov | The Outer Ring Road, Nelson Mandela Marg and Rao Tula Ram Marg | P2-215 |
 | The second river rail bridge | Waiting | Not in the pilot data | Decision 16 | Map data confirming it | none |
 | Compressing the built pilot | Not done | It would cost the real streets of CP and the old city and a rebuild | Decision 1 | The grey test, if the centre measures too big for the auto | Stage 4 "Decision points" |
 | Walkable detail on drive-through streets | Later | Tier is a floor, not a ceiling | Owner, 15 Nov: "a bit later if needed we can add good details in those streets" | Any block can move from drive-through to walkable in the block sheet | block sheet |
