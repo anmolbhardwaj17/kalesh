@@ -1401,3 +1401,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:25 [P2-220] model: fable
 - 2026-11-16 21:25 mentor message mmwjg3x0n handled: P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.
 - 2026-11-16 21:25 mentor message mmwjg33ru handled: P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.
+- 2026-11-16 21:25 mentor message mmwj4noc9 handled: Done: idle slots ran the system fixes (P2-124, P2-097, P2-142, P2-114, P2-129, P2-130, P2-132; P2-131 running).
