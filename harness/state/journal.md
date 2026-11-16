@@ -1335,3 +1335,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 14:48 [P2-190] start (attempt 1): Ground model follow-ups: stable room hash, rail embankments as structures
 - 2026-11-16 14:48 [P2-193] start (attempt 1): Grey test 3: exits, closed arms, side closures and backdrop lanes; the map edge and reach checks
 - 2026-11-16 14:48 [P2-189] start (attempt 1): Fly mode: Pragati Maidan jump under 3 s, and restore the 3 s limit in the scenario
+- 2026-11-16 16:04 [P2-194] edited: accept+

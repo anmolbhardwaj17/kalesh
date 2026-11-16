@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T09:18:42.992Z",
+  "updated": "2026-11-16T10:34:50.906Z",
   "phases": [
     {
       "id": "P0",
@@ -8831,7 +8831,8 @@
         "drives.json has every trip (23 and their ways back), every loop (15), Bittu's morning and the M01 pair, each with design, road map and driven minutes; 0 not found",
         "End to end by car (Kashmere Gate to Cyber City and back; Laxmi Nagar to Cyber City and back) is printed against the 12 to 15 minute target; every trip's driven time is within 10% of its road map time, or the trip is listed with the reason",
         "The driver never leaves the road surface, drives the wrong way or uses a piece its vehicle may not use: 0 violations over all runs",
-        "typecheck, npm test and quick green"
+        "typecheck, npm test and quick green",
+        "The goal's chase loop: one chase loop from STAGE3_PLAY (the cop's best loop) driven by the scripted driver both ways, timed against drive_times.json, with no stall, fall or wrong turn (the separate chase task P2-202 was cut; this keeps the goal's chase loop check)"
       ],
       "deps": [
         "P2-192",
