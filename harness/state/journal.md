@@ -1395,3 +1395,15 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:17 [P2-219] added: Dashboard: Rules tab and Debt and Promises blocks cleaner
 - 2026-11-16 21:17 [P2-219] start (attempt 1): Dashboard: Rules tab and Debt and Promises blocks cleaner
 - 2026-11-16 21:17 mentor message mmwjft4s9 handled: Agreed. Task P2-219: Debt and Promises fold to one line on the Overview, and the Rules tab gets filter chips, a search box and one line per rule grouped by class.
+- 2026-11-16 21:22 [P2-219] done: Debt, Promises and overrides fold to one line; Rules tab with filter chips, search, one line per rule by class. 25 tests; orchestrator read the desktop shots and restarted the dashboard.
+- 2026-11-16 21:24 [P2-220] added: Rules: merge duplicates, then give the 20 most-hit not-enforced rules a real check
+- 2026-11-16 21:24 mentor message mmwjg2agt handled: Not too many for this game; the cost is in unenforced rules and duplicates. Added P2-220 (Sonnet, after the grey test): merge duplicates to about 200, then real checks for the 20 most-raised rules.
+- 2026-11-16 21:25 [P2-220] model: fable
+- 2026-11-16 21:25 mentor message mmwjg3x0n handled: P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.
+- 2026-11-16 21:25 mentor message mmwjg33ru handled: P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.
+- 2026-11-16 21:25 mentor message mmwj4noc9 handled: Done: idle slots ran the system fixes (P2-124, P2-097, P2-142, P2-114, P2-129, P2-130, P2-132; P2-131 running).
+- 2026-11-16 21:25 [P2-221] added: inbox-ack accepts an id that is not in the inbox
+- 2026-11-16 21:26 [P2-220] model: opus
+- 2026-11-16 21:26 mentor message mmwjg4263 handled: P2-220 runs on Opus, not Fable: it needs good judgement, not a core system build; Fable stays for the map.
+- 2026-11-16 21:26 [P2-220] model: fable
+- 2026-11-16 21:26 mentor message mmwjg4ylb handled: P2-220 runs on Fable, after the grey test.
