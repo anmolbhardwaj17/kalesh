@@ -1418,3 +1418,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 22:07 [P2-222] done: Dashboard redesign, all 11 review points; old page at /classic with links both ways; one PR for an easy revert. 93 tests; orchestrator read the Overview, Map health, Tasks and Missions shots and restarted 4488.
 - 2026-11-16 22:08 [P2-217] done: Worker path audit: stand-in shapes built on the CPU, worker safety test suite, boot hang retry in shoot and lookproof, bootloop; 30 of 30 boots, quick 15/15. Orchestrator reran typecheck and the retry test after merging main.
 - 2026-11-16 22:08 [P2-200] start (attempt 1): Grey test 10: fly mode with the 206 places, the map key, and no holes while driving and flying
+- 2026-11-16 23:05 [P2-223] added: Dashboard: stage panels retire by themselves (grey test panel leaves Overview after the final map sign-off) (type tooling)
