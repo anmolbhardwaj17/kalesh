@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T04:37:07.032Z",
+  "updated": "2026-11-16T05:01:37.324Z",
   "phases": [
     {
       "id": "P0",
@@ -8744,7 +8744,9 @@
       "kind": "mentor",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Fable hit its weekly limit mid-task (resets 02:30 IST 2026-11-17); the owner said continue, so the task carries on with Opus from the working tree (tools/bake/frame/, sources/framestage.ts, heights.ts, elevation/solve.ts)."
+      ],
       "created": "2026-11-16T04:26:16.995Z",
       "model": "fable",
       "order": 10,
