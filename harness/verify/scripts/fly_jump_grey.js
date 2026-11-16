@@ -1,9 +1,9 @@
 // P2-189: fly mode jumps on the grey frame tiles (--grey, the frame bake game/world/tiles_frame/, `npm run bake -- frame`):
 // the same streaming path as the pilot (world_stream.gd fly_jump: core.warp, then the whole ring live) on the frame tile
-// set. F8, then a jump by the place list to Connaught Place, ITO and Cyber City (the grey world's hub, an x z place of
-// game/data/fly_places.json), each twice (from far away, then back): every jump has its ring attached within 3 s,
+// set. F8, then a jump by the place list to Connaught Place, ITO and Cyber City (places of the grey world's own list,
+// game/data/grey_fly_places.json since P2-200), each twice (from far away, then back): every jump has its ring attached within 3 s,
 // judged in a quiet window (P2-108: a jump over the limit while the 1 minute load is over perfWindow quietLoad is
-// printed as not judged). Times printed. The grey place list itself is P2-200.
+// printed as not judged). Times printed.
 const S = window.__sim;
 const D = window.__game.debug;
 const PW = window.__perfWindow || null;
@@ -20,7 +20,8 @@ if (!D.state().world.grey) return S.failed(`the world is not the grey test (stat
 await key('F8');
 await S.until(() => fly()?.on && fly().current, { sim: 3, label: 'F8 turns fly mode on' });
 const names = fly().menu.names;
-const want = ['Connaught Place inner circle', 'ITO crossing and flyover', 'Cyber City (grey frame)'];
+// P2-200: the grey world lists its own places (game/data/grey_fly_places.json): the CP flag, the ITO block and Cyber City
+const want = [/^CP Central Park flag/, /^IT-01 ITO crossing/, /^Cyber City towers/].map((re) => names.find((n) => re.test(n)) || String(re));
 for (const n of want) if (!names.includes(n)) problems.push(`${n} is not in the grey place list (${names.length} places)`);
 if (problems.length) return S.failed(problems.join('; '), { names });
 

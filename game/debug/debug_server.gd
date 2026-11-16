@@ -338,6 +338,8 @@ func state() -> Dictionary:
 		"fly": fly.info() if fly != null else null,
 		"scene": id, "level": id, "milestone": null, "player": player, "camera": camera, "hud": _hud_on,
 		"world": block.info() if block != null else null,
+		# P2-200: the grey test's building key, place labels and map key (null outside the grey world)
+		"grey": block.grey_info() if block != null and block.has_method("grey_info") else null,
 		"debugOverlay": _overlay != null and _overlay.visible, "quality": gargs.quality, "style": gargs.style, "light": gargs.light,
 		"arch": gargs.arch, "lockstep": gargs.lockstep, "time": time_state(), "frame": _frame_no(),
 	}
