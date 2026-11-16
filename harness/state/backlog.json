@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T14:39:01.645Z",
+  "updated": "2026-11-16T14:39:05.277Z",
   "phases": [
     {
       "id": "P0",
@@ -4950,7 +4950,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "done",
+      "status": "partial",
       "attempts": 2,
       "notes": [
         "Owner 2026-11-14: shop fronts are bright boxes today; from the street you must see a little way inside each shop: open shutters showing a counter, shelves and goods by shop kind (sweets, cloth, hardware, phone), a shopkeeper or stool, a tube light or bulb lighting the inside, depth through windows. Near shops get a real shallow interior (1 to 2 m modelled), far ones a parallax interior map; night: lit interiors spill light onto the pavement.",
@@ -4964,7 +4964,14 @@
       "started": "2026-11-14T23:47:15.584Z",
       "done": "2026-11-15T00:29:10.858Z",
       "summary": "Partial, merged as a clear improvement (owner rule): interior mapping on the owner's 28 images in every shop opening and upper window, rooms by trade and area with no two neighbours alike, goods on the pavement by trade, lit aluminium frames (black bars gone), Fresnel glass and dust film, rooms toned to the street light, lived-in upper windows; cost 0.05 to 0.21 ms at load 3 to 4. Verifier PARTIAL-MERGEABLE about 7, no regressions. Follow-up task lists the gaps; 18 weak owner images put back as redo cards.",
-      "commit": "ab79dcb"
+      "commit": "ab79dcb",
+      "partial": {
+        "at": "2026-11-16T14:39:05.277Z",
+        "reason": "Shop interiors merged at about 7; grazing streaks, glass reflection, night exposure in P2-092",
+        "followup": "P2-092",
+        "lane": "main",
+        "legacy": true
+      }
     },
     {
       "id": "P2-057",
