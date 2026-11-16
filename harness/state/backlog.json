@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T15:42:03.603Z",
+  "updated": "2026-11-16T15:47:39.346Z",
   "phases": [
     {
       "id": "P0",
@@ -9857,6 +9857,26 @@
       "created": "2026-11-16T15:42:03.601Z",
       "model": "opus",
       "type": "bug"
+    },
+    {
+      "id": "P2-219",
+      "phase": "P2",
+      "title": "Dashboard: Rules tab and Debt and Promises blocks cleaner",
+      "desc": "Owner 2026-11-16: the rules can look much cleaner (screenshot shows the Debt list filling the Overview). Overview: Debt and Promises collapse to one summary line each (count, oldest, a link to open the list), closed by default; the open list is compact: one row per item (task id, short title, follow-up chain as small chips), no long reason text unless the row is clicked. Rules tab: counts as filter chips at the top (enforced, pending, not enforced, by class), a search box, one line per rule (id, rule text cut to one line, status chip, check id), grouped by class with a count per group, details on click. Same dark style, readable at phone width, no layout jumps.",
+      "accept": [
+        "Overview shows Debt and Promises as one line each by default; the opened lists have one compact row per item",
+        "Rules tab: filter chips, search, one line per rule grouped by class, details on click; phone width with no sideways scroll",
+        "Screenshots of both at desktop and phone width read by the orchestrator; dashboard tests pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-16T15:47:39.346Z",
+      "model": "sonnet"
     }
   ]
 }
