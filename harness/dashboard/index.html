@@ -29,6 +29,8 @@
   .kanji.logo { background: none; overflow: hidden; }
   .kanji.logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; display: block; }
   .mark small { color: var(--mute); font-size: 12px; line-height: 1.25; letter-spacing: .01em; }
+  .shots.live8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 700px) { .shots.live8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .mark .poster { display: none; }
   .mark.hasPoster { display: block; }
   .mark.hasPoster .poster { display: block; width: 100%; height: auto; border-radius: 10px; }
@@ -356,64 +358,6 @@
     .req { grid-template-columns: 1fr; }
     .req .thumb { width: 100%; height: 120px; }
   }
-  /* P2-225 Overview carousel: three roomy cards (grey test; builders, processes and checks; debt and sign-offs) that slide sideways and
-     rotate on their own. Arrows, keys, swipe and tabs move it and stop the rotation. All cards share one grid cell, so the height never jumps. */
-  .carousel { position: relative; border: 1px solid var(--line); border-radius: 14px; background: var(--night); margin-bottom: 6px; font-size: 15px; line-height: 1.5; outline: none; }
-  .carousel:focus-visible { border-color: #5a5a5a; }
-  .carousel .chead { display: flex; align-items: center; gap: 6px; padding: 10px 14px 0 14px; flex-wrap: wrap; }
-  .carousel .ctab { font: inherit; font-size: 14.5px; font-weight: 500; color: var(--mute); background: none; border: 1px solid transparent; border-radius: 999px; padding: 5px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-  .carousel .ctab:hover { color: var(--white); border-color: var(--line-2); }
-  .carousel .ctab.on { color: var(--white); background: var(--ink); border-color: var(--line-2); }
-  .carousel .ctab .cdot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); flex: none; }
-  .carousel .ctab.ok .cdot { background: #7ee2a8; } .carousel .ctab.warn .cdot { background: #f2a33a; } .carousel .ctab.bad .cdot { background: #ff5f56; }
-  .carousel .cplay { margin-left: auto; font: inherit; font-size: 13.5px; color: var(--mute); background: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-  .carousel .cplay:hover { color: var(--white); }
-  .carousel .cbar { height: 2px; margin: 10px 14px 0; background: var(--line); border-radius: 2px; overflow: hidden; }
-  .carousel .cbar i { display: block; height: 100%; width: 0; background: var(--cyan); opacity: .7; }
-  .carousel .cbar i.run { width: 100%; transition: width 9s linear; }
-  .carousel .carr { position: absolute; top: 58%; transform: translateY(-50%); z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--ink); color: var(--bone); font: inherit; font-size: 22px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; }
-  .carousel .carr:hover { color: var(--white); border-color: #5a5a5a; background: #1d1d1d; }
-  .carousel .carr.l { left: 8px; } .carousel .carr.r { right: 8px; }
-  .cslides { display: grid; overflow: hidden; border-radius: 0 0 14px 14px; touch-action: pan-y; }
-  .cslide { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateX(0); transition: transform .4s ease, opacity .4s ease, visibility 0s .4s; padding: 12px 64px 16px; max-height: 300px; overflow-y: auto; min-width: 0; }
-  .cslide.pm { transform: translateX(-100%); } .cslide.pp { transform: translateX(100%); }
-  .cslide.p0 { visibility: visible; opacity: 1; transition: transform .4s ease, opacity .4s ease, visibility 0s 0s; }
-  .cslide .stitle { color: var(--white); font-weight: 600; font-size: 17px; margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
-  .cslide .stitle .muted { font-weight: 400; font-size: 14px; }
-  .cslide .grey { border: none; padding: 0; margin: 0; background: none; }
-  .cslide .grey .ghead { display: none; }
-  .cslide .gstats { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-  .cslide .gruns { font-size: 14.5px; gap: 6px; }
-  .cslide .gtasks .chip, .cslide .chip { font-size: 13px; }
-  .cslide .fold { margin: 0 0 8px; }
-  .cslide .fold > summary, .cslide .frow > summary { font-size: 14.5px; }
-  .c3 .cl { margin-bottom: 10px; }
-  .c3 .clh { margin-bottom: 3px; color: var(--white); } .c3 .clh .small { color: var(--mute); }
-  .c3 .cr { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; border-top: 1px solid var(--line); min-width: 0; }
-  .c3 .cr .rid { font-family: var(--mono); font-size: 13px; color: var(--mute); flex: none; min-width: 58px; }
-  .c3 .cr .rt { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone); }
-  .c3 .cr.so .rt b { color: var(--white); font-weight: 600; }
-  .c3 .quote2 { color: var(--mute); font-style: italic; }
-  .c3 .cr .chip, .c3 .cr .nw { flex: none; white-space: nowrap; }
-  .c3 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 4px 22px; align-items: start; }
-  .c2 .srow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; padding: 5px 0; min-width: 0; }
-  .c2 .arow { flex-wrap: nowrap; align-items: center; }
-  .c2 .arow .atx { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone); }
-  .c2 .arow .aage { flex: none; }
-  .c2 .adot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex: none; }
-  .c2 .slab { color: var(--white); font-weight: 600; }
-  .c2 .prow { flex-wrap: nowrap; align-items: center; padding: 2px 0 2px 20px; color: var(--mute); }
-  .c2 .prow .pst { flex: none; font-family: var(--mono); font-size: 12.5px; padding: 0 7px; border-radius: 5px; border: 1px solid rgba(126,226,168,.4); color: #7ee2a8; }
-  .c2 .prow.wait .pst { border-color: rgba(242,163,58,.5); color: #f2a33a; }
-  .c2 .prow .ptx { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone); }
-  .c2 .prow .pmeta { flex: 0 1 auto; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .c2 .vline { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
-  .c2 .verify { margin: 0; }
-  .c2 .verify pre { max-height: 80px; overflow: auto; }
-  h2.liveh { margin: 16px 0 2px; font-size: 15px; }
-  .shots.row4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .shots.row4 figcaption { padding: 5px 8px; }
-  @media (max-width: 760px) { .shots.row4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .c3 { grid-template-columns: minmax(0, 1fr); } .c3 .cr .chip { display: none; } .c3 .cr.so .chip { display: inline-block; } .carousel { padding-bottom: 52px; } .cslide .gstats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .cslide { max-height: 440px; padding: 12px 14px 14px 14px; } .carousel .carr { top: auto; bottom: 8px; transform: none; width: 34px; height: 34px; } .carousel .carr.l { left: 10px; } .carousel .carr.r { right: 10px; } .c2 .arow, .c2 .prow { flex-wrap: wrap; } .c2 .arow .atx, .c2 .prow .ptx { white-space: normal; flex-basis: 60%; } .c2 .prow .pmeta { max-width: 100%; } }
 </style>
 
 </head>
@@ -578,11 +522,11 @@ function liveStrip() {
   const fresh = (lane) => { const t0 = Date.parse(lane.since || ''); return isFinite(t0) ? (lane.items || []).filter((x) => x.t >= t0 - 1000) : []; };
   const part = (title, lanes) => {
     const rows = (lanes || []).map((lane) => {
-      const items = fresh(lane).sort((a, b) => b.t - a.t).slice(0, 8); if (!items.length) return '';
+      const fr = fresh(lane).sort((a, b) => b.t - a.t); const frSet = new Set(fr); const items = fr.concat((lane.items || []).filter((x) => !frSet.has(x)).sort((a, b) => b.t - a.t)).slice(0, 8); if (!fr.length && !lane.task) return ''; if (!items.length) return '';
       const head = `<div class="lanehead"><b>${esc(LANE_WORD[lane.lane] || lane.lane)}</b>${lane.task ? ' &middot; ' + esc(lane.task) : ''}${lane.what ? ' &middot; ' + esc(lane.what) : ''}${lane.since ? ` &middot; <span class="muted">${esc(spent(lane.since))}</span>` : ''}</div>`;
-      return head + `<div class="shots row4">${items.map((x) => card(lane, x)).join('')}</div>`;
+      return head + `<div class="shots live8">${items.map((x) => card(lane, x)).join('')}</div>`;
     }).join('');
-    return rows ? `<h2 class="liveh">${title}</h2>${rows}` : '';
+    return rows ? `<h2>${title}</h2>${rows}` : '';
   };
   const verifying = (S.agents || []).some((a) => a.role === 'verifier');
   return part('Live now: builders', L.builders) + (verifying ? part('Live now: verifier', L.verifiers) : '');
@@ -734,18 +678,26 @@ function renderMap() {
 }
 
 // The Phase 0 sign-offs: style, architecture, game design. Signed shows the owner's words; not yet shows how it is recorded.
+let soOpen = false;
 const shortDate = (t) => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
-function signoffCards() {
+function signoffBlock() {
   const order = ['design', 'style', 'architecture'];
   const list = (S.signoffs || []).slice().sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
   if (!list.length) return '';
+  const bar = list.map((x) => `<span class="soi${x.signed ? '' : ' no'}" data-signoff-line="${esc(x.key)}"><span class="tick">${x.signed ? '&#10003;' : '&#9675;'}</span> ${esc(x.label)} <span class="muted small">${x.signed ? esc(shortDate(x.at)) : 'not yet'}</span></span>`).join('');
   const cards = list.map((x) => `<div class="signoff" data-signoff="${esc(x.key)}"><div><strong>${esc(x.label)}</strong> ${x.signed ? '<span class="chip ok">signed</span>' : '<span class="chip doing">not yet</span>'}</div>${x.signed ? `<div class="muted small" style="margin-top:4px">${ago(x.at)}</div><div class="quote">${esc(x.quote)}</div>` : `<div class="muted small" style="margin-top:6px">Waiting for your explicit words. Recorded with task.mjs ${esc(x.command)}.</div>`}</div>`).join('');
-  return `<h2>Sign-offs</h2><div class="signoffs">${cards}</div>`;
+  return `<h2>Sign-offs</h2><details class="sobar" id="soBar"${soOpen ? ' open' : ''}><summary>${bar}</summary><div class="signoffs">${cards}</div></details>`;
 }
 // Agents now: one line per running builder or verifier (harness/bin/agents.mjs), right below the sign-offs.
 const ROLE_WORD = { builder: 'Builder', verifier: 'Verifier', helper: 'Helper' };
 const LANE_WORD = { main: 'main lane', map: 'map lane', lane2: 'lane 2', verify: 'verify lane', verify2: 'verify lane 2' };
 const spent = (t) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(t)) / 60000)); return m < 1 ? 'just now' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
+function agentsBlock() {
+  const list = S.agents || [];
+  const rows = list.map((a) => `<div class="ag" data-agent="${esc(a.name)}"><b>${esc(ROLE_WORD[a.role] || a.role)}</b> &middot; ${esc(LANE_WORD[a.lane] || a.lane)}${a.task ? ` &middot; ${esc(a.task)}` : ''}${a.what ? ` &middot; ${esc(a.what)}` : ''} &middot; <span class="muted">${esc(spent(a.since))}</span></div>`).join('');
+  return `<h2>Agents now</h2><div class="agents" id="agentsNow">${rows || '<div class="none">No agents running</div>'}</div>`;
+}
+
 // Processes (P2-142): what is running for this repo right now (harness/bin/procs.mjs): the agents above plus every registered
 // process with its purpose and age, and what the reaper would remove (left-overs of finished tasks).
 const ageWord = (s) => (s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min`);
@@ -763,7 +715,7 @@ function processesBlock() {
 const dayWord = (n) => (n < 1 ? 'today' : `${n} d`);
 const chainChip = (c) => `<span class="chip ${c.status === 'rule' ? '' : esc(c.status)}">${esc(c.id)}${c.status === 'rule' ? ' rule' : ' &middot; ' + esc(String(c.status).replace(/_/g, ' '))}</span>`;
 const frow = (key, id, title, chips, age, more) => `<details class="frow" data-key="${esc(key)}"${openDetails.has(key) ? ' open' : ''}><summary><span class="rid">${esc(id)}</span><span class="rtitle" title="${esc(title)}">${esc(title)}</span><span class="rchips">${chips}</span><span class="rage">${esc(age)}</span></summary><div class="rmore">${more}</div></details>`;
-function debtBlock(force) {
+function debtBlock() {
   const d = S.debt || [];
   if (!d.length) return '';
   const legacy = d.filter((x) => x.legacy).length;
@@ -773,27 +725,27 @@ function debtBlock(force) {
     (x.chain.map(chainChip).join('') || '<span class="chip">no follow-up</span>') + (x.legacy ? '<span class="chip">legacy</span>' : `<span class="chip">lane ${esc(x.lane)}</span>`),
     x.at ? dayWord(days(x)) : '',
     `<p>${esc(x.reason)}</p>${x.followup ? `<p>Follow-up: ${esc(x.followup)}</p>` : ''}`)).join('');
-  return `<details class="fold" id="debtList" data-key="debt"${force || openDetails.has('debt') ? ' open' : ''}><summary><span class="dot"></span><b>Debt: ${d.length} partial task${d.length === 1 ? '' : 's'}</b> <span class="muted small">oldest ${oldest ? oldest + ' d' : 'today'}${legacy ? `, ${legacy} legacy` : ''}</span></summary><p class="fnote">Merged below the bar and not counted as done. The phase gate fails until each follow-up brings it to the bar. Legacy ones wait for the golden street gate.</p><div class="frows">${rows}</div></details>`;
+  return `<details class="fold" id="debtList" data-key="debt"${openDetails.has('debt') ? ' open' : ''}><summary><span class="dot"></span><b>Debt: ${d.length} partial task${d.length === 1 ? '' : 's'}</b> <span class="muted small">oldest ${oldest ? oldest + ' d' : 'today'}${legacy ? `, ${legacy} legacy` : ''}</span></summary><p class="fnote">Merged below the bar and not counted as done. The phase gate fails until each follow-up brings it to the bar. Legacy ones wait for the golden street gate.</p><div class="frows">${rows}</div></details>`;
 }
 
 // Forced dependencies (P2-130): tasks that started or closed with --force-deps, with the reason given.
-function forcedDepsBlock(force) {
+function forcedDepsBlock() {
   const f = S.forcedDeps || [];
   if (!f.length) return '';
   const rows = f.map((x) => frow(`forced-${x.id}`, x.id, x.title, chip(x.status), '', x.forced.map((r) => `<p>${esc(r.cmd)} over ${esc(r.deps.join(', '))}: ${esc(r.reason)}</p>`).join(''))).join('');
-  return `<details class="fold" id="forcedDeps" data-key="forced-deps"${force || openDetails.has('forced-deps') ? ' open' : ''}><summary><span class="dot"></span><b>Dependencies overridden: ${f.length} task${f.length === 1 ? '' : 's'}</b> <span class="muted small">started or closed with --force-deps</span></summary><div class="frows">${rows}</div></details>`;
+  return `<details class="fold" id="forcedDeps" data-key="forced-deps"${openDetails.has('forced-deps') ? ' open' : ''}><summary><span class="dot"></span><b>Dependencies overridden: ${f.length} task${f.length === 1 ? '' : 's'}</b> <span class="muted small">started or closed with --force-deps</span></summary><div class="frows">${rows}</div></details>`;
 }
 
 // Promises (P2-132): things the replies promised ("from now on ...") that are not true yet, with age and the tasks that make
 // them true. Oldest first. An entry leaves the list only with `task.mjs promise kept`.
-function promisesBlock(force) {
+function promisesBlock() {
   const p = S.promises || [];
   if (!p.length) return '';
   const rows = p.map((x) => frow(`promise-${x.id}`, x.id, x.text,
     x.tasks.map(chainChip).join('') + (x.ready ? '<span class="chip doing">confirm</span>' : ''),
     dayWord(x.ageDays),
     `<p>${esc(x.text)}</p>${x.msg ? `<p>Answer to message ${esc(x.msg)}.</p>` : ''}${x.ready ? '<p style="color:var(--lantern)">Every task is done: confirm it with task.mjs promise kept.</p>' : ''}`)).join('');
-  return `<details class="fold" id="promisesList" data-key="promises"${force || openDetails.has('promises') ? ' open' : ''}><summary><span class="dot"></span><b>Promises: ${p.length} not yet true</b> <span class="muted small">oldest ${dayWord(Math.max(...p.map((x) => x.ageDays)))}</span></summary><p class="fnote">Things the replies promised stay here until they are true. Each is tied to the task or rule that makes it true.</p><div class="frows">${rows}</div></details>`;
+  return `<details class="fold" id="promisesList" data-key="promises"${openDetails.has('promises') ? ' open' : ''}><summary><span class="dot"></span><b>Promises: ${p.length} not yet true</b> <span class="muted small">oldest ${dayWord(Math.max(...p.map((x) => x.ageDays)))}</span></summary><p class="fnote">Things the replies promised stay here until they are true. Each is tied to the task or rule that makes it true.</p><div class="frows">${rows}</div></details>`;
 }
 
 // How this works boxes (P2-222, 10): folded, the open state remembered per viewer in this browser (localStorage, guarded:
@@ -861,127 +813,29 @@ function greyBlock(full) {
     <div class="gtasks">${tchips}</div></div>`;
 }
 
-// Overview carousel (P2-225): three cards that slide sideways and rotate on their own (every 9 s, paused while the pointer is over
-// it, stopped for good by any manual move: arrows, Left/Right keys, swipe or a tab). The pick is remembered per viewer in
-// localStorage (guarded); the play button clears it. All cards sit in the DOM and only classes change on a move, so the 5 s
-// data refresh and the rotation never fight.
-const CAR_MS = 9000; const CAR_N = 3;
-const car = { i: 0, pick: false };
-{ const v = LS.get('car.pick'); if (v !== null && /^[0-2]$/.test(v)) { car.i = Number(v); car.pick = true; } }
-const PROC_WAIT = /\s*\(waiting for the heavy lock\)\s*$/;
-const TONE = { ok: 'ok', warn: 'warn', bad: 'bad', quiet: '' };
-function procRow(p, extra) {
-  const wait = PROC_WAIT.test(p.purpose || ''); const what = String(p.purpose || '').replace(PROC_WAIT, '');
-  const meta = [ageWord(p.ageS), extra, p.children && p.children.length ? 'running ' + p.children.join(', ') : ''].filter(Boolean).join(' · ');
-  return `<div class="srow prow${wait ? ' wait' : ''}" data-proc-line="${p.pid}"><span class="pst">${wait ? 'waiting' : 'running'}</span><span class="ptx" title="pid ${p.pid}">${esc(what)}${wait ? ' <span class="muted">(waiting for the heavy lock)</span>' : ''}</span><span class="pmeta muted">${esc(meta)}</span></div>`;
-}
-function agentRows() {
-  const T = S.strip || { agents: [], orphans: [], leftovers: 0 };
-  const orph = (T.orphans || []).map((p) => procRow(p, [p.task, LANE_WORD[p.lane] || p.lane].filter(Boolean).join(' · '))).join('');
-  const left = T.leftovers ? `<div class="srow prow"><span class="muted">${T.leftovers} left-over process${T.leftovers === 1 ? '' : 'es'} of finished tasks (procs.mjs reap --yes removes them)</span></div>` : '';
-  if (!T.agents.length) return `<div class="srow arow none"><span class="slab">Agents</span><span class="muted">No agents running</span></div>${orph}${left}`;
-  return T.agents.map((a) => `<div class="srow arow" data-agent="${esc(a.name)}"><span class="adot"></span><b class="slab">${esc(ROLE_WORD[a.role] || a.role)}</b><span class="atx">${esc(LANE_WORD[a.lane] || a.lane)}${a.task ? ` &middot; ${esc(a.task)}` : ''}${a.what ? ` &middot; ${esc(a.what)}` : ''}</span><span class="muted small aage">${esc(spent(a.since))}</span></div>${a.procs.map((p) => procRow(p)).join('')}`).join('') + orph + left;
-}
-function verifyBlock() {
+function renderOverview() {
   const rep = S.report;
-  if (!rep) return '<div class="verify">No verification run yet.</div>';
-  const checks = Object.entries(rep.checks || {}).map(([k, x]) => `${k} ${x.ran ? (x.ok ? 'ok' : 'failed') : 'skipped'}`).join(', ');
-  return `<div class="verify ${rep.ok ? 'ok' : 'fail'}"><div><strong>${rep.ok ? 'Last verification passed' : 'Last verification failed'}</strong> <span class="muted small">${esc(rep.mode)} run, ${ago(rep.finishedAt)}, ${Math.round((rep.durationMs || 0) / 1000)} s</span></div>
+  let v = '<div class="verify">No verification run yet.</div>';
+  if (rep) {
+    const checks = Object.entries(rep.checks || {}).map(([k, x]) => `${k} ${x.ran ? (x.ok ? 'ok' : 'failed') : 'skipped'}`).join(', ');
+    v = `<div class="verify ${rep.ok ? 'ok' : 'fail'}"><div><strong>${rep.ok ? 'Last verification passed' : 'Last verification failed'}</strong> <span class="muted small">${esc(rep.mode)} run, ${ago(rep.finishedAt)}, ${Math.round((rep.durationMs || 0) / 1000)} s</span></div>
       <div class="small muted" style="margin-top:4px">${esc(checks)}${rep.missionsRun ? `, ${esc(S.milestoneWord || 'milestone')}s ${rep.missionsOk}/${rep.missionsRun} passed` : ''}${rep.gl ? `, WebGL: ${esc(rep.gl.renderer)}${rep.gl.software ? ' (software)' : ''}` : ''}</div>
       ${rep.failReason ? `<pre>${esc(rep.failReason)}</pre>` : ''}</div>`;
-}
-function carTones() {
-  const T = S.strip || { chips: {} }; const c = T.chips || {}; const G = S.grey || {}; const g = G.summary; const runs = G.runs || {};
-  const gbad = (g && (g.ok === false || g.gatesOk === false || (g.invariantsFailed || []).length)) || Object.values(runs).some((r) => r && !r.ok);
-  const rep = S.report;
-  const n3 = (c.debt?.n || 0) + (c.promises?.n || 0) + (c.forced?.n || 0);
-  return [gbad ? 'bad' : g ? 'ok' : '', rep ? (rep.ok ? (T.leftovers ? 'warn' : 'ok') : 'bad') : '', ((c.signoffs?.pending || []).length || n3) ? 'warn' : 'ok'];
-}
-function carSlides() {
-  const T = S.strip || { chips: {} }; const c = T.chips || {};
-  const G = S.grey || {}; const gopen = (G.tasks || []).filter((t) => t.status !== 'done' && t.status !== 'skipped').length;
-  const s1 = `<div class="stitle">Grey test <span class="muted">${gopen} open grey task${gopen === 1 ? '' : 's'}</span></div>${greyBlock(false)}`;
-  const n = ((S.strip || {}).agents || []).length;
-  const s2 = `<div class="c2"><div class="stitle">Builders, processes and checks <span class="muted">${n} agent${n === 1 ? '' : 's'} running</span></div><div id="agentsNow">${agentRows()}</div><div class="vline">${verifyBlock()}</div></div>`;
-  const dayW = (d) => (d < 1 ? 'today' : d + ' d');
-  const list = (title, tone, items, more) => `<div class="cl"><div class="clh"><b>${title}</b>${more}</div>${items.join('')}</div>`;
-  const row = (id, text, chips) => `<div class="cr"><span class="rid">${esc(id)}</span><span class="rt" title="${esc(text)}">${esc(text)}</span>${chips || ''}</div>`;
-  const debt = S.debt || []; const prom = S.promises || []; const forced = S.forcedDeps || [];
-  const dlist = debt.slice().sort((x, y) => (x.legacy ? 1 : 0) - (y.legacy ? 1 : 0)).slice(0, 5);
-  const left = [
-    debt.length ? list(`Debt: ${debt.length} partial task${debt.length === 1 ? '' : 's'}`, 'warn', dlist.map((x) => row(x.id, x.title, (x.chain || []).slice(0, 1).map(chainChip).join('') + (x.legacy ? '<span class="chip">legacy</span>' : ''))), `<span class="muted small"> oldest ${c.debt?.oldestDays ? c.debt.oldestDays + ' d' : 'today'}${debt.length > dlist.length ? `, ${debt.length - dlist.length} more in Tasks` : ''}</span>`) : '',
-  ].filter(Boolean).join('') || '<p class="muted">No debt, no open promises, no overrides.</p>';
-  const rightMore = [
-    prom.length ? list(`Promises: ${prom.length} not yet true`, 'warn', prom.slice(0, 3).map((x) => row(x.id, x.text, `<span class="muted small nw">${dayW(x.ageDays)}</span>`)), '') : '',
-    forced.length ? list(`Overrides: ${forced.length} task${forced.length === 1 ? '' : 's'}`, 'warn', forced.slice(0, 3).map((x) => row(x.id, x.title, '')), '') : '',
-  ].join('');
-  const order = ['design', 'style', 'architecture'];
-  const sol = (S.signoffs || []).slice().sort((x, y) => order.indexOf(x.key) - order.indexOf(y.key));
-  const so = sol.length ? `<div class="cl"><div class="clh"><b>Sign-offs ${c.signoffs?.signed || 0}/${c.signoffs?.total || sol.length}</b></div>${sol.map((x) => `<div class="cr so" data-signoff="${esc(x.key)}"><span class="rt"><b>${esc(x.label)}</b> ${x.signed ? `<span class="muted small">${ago(x.at)}</span> <span class="quote2">${esc(x.quote)}</span>` : `<span class="muted small">waiting for your words (task.mjs ${esc(x.command)})</span>`}</span>${x.signed ? '<span class="chip ok">signed</span>' : '<span class="chip doing">not yet</span>'}</div>`).join('')}</div>` : '';
-  const s3 = `<div class="stitle">Debt, promises and sign-offs <span class="muted">${debt.length} debt, ${prom.length} promises, ${forced.length} overrides</span></div>
-    <div class="c3"><div>${left}</div><div>${so}${rightMore}</div></div>`;
-  return [s1, s2, s3];
-}
-const CAR_TABS = ['Grey test', 'Builders and checks', 'Debt and sign-offs'];
-const carPos = (k) => { const o = ((k - car.i + CAR_N + 1) % CAR_N) - 1; return o === 0 ? 'p0' : o < 0 ? 'pm' : 'pp'; };
-function carouselHtml() {
-  const tones = carTones(); const slides = carSlides();
-  const tabs = CAR_TABS.map((t, i) => `<button type="button" class="ctab ${TONE[tones[i]] || ''}${i === car.i ? ' on' : ''}" data-ctab="${i}" aria-pressed="${i === car.i}"><span class="cdot"></span>${t}</button>`).join('');
-  return `<div class="carousel" id="overCar" tabindex="0" aria-roledescription="carousel" aria-label="Status cards"><div class="chead">${tabs}<button type="button" class="cplay" id="carPlay">${car.pick ? 'Play' : 'Pause'}</button></div><div class="cbar"><i></i></div>
-    <button type="button" class="carr l" data-cdir="-1" aria-label="Previous card">&#8249;</button><button type="button" class="carr r" data-cdir="1" aria-label="Next card">&#8250;</button>
-    <div class="cslides">${slides.map((h, i) => `<div class="cslide ${carPos(i)}" data-cslide="${i}">${h}</div>`).join('')}</div></div>`;
-}
-function carShow(i) {
-  car.i = ((i % CAR_N) + CAR_N) % CAR_N;
-  document.querySelectorAll('#overCar .cslide').forEach((n) => { n.classList.remove('p0', 'pm', 'pp'); n.classList.add(carPos(Number(n.dataset.cslide))); });
-  document.querySelectorAll('#overCar .ctab').forEach((n) => { const on = Number(n.dataset.ctab) === car.i; n.classList.toggle('on', on); n.setAttribute('aria-pressed', String(on)); });
-  carBar();
-}
-function carBar() {
-  const bar = document.querySelector('#overCar .cbar i'); if (!bar) return;
-  bar.classList.remove('run'); void bar.offsetWidth;
-  if (!car.pick) bar.classList.add('run');
-}
-function carManual(i) { car.pick = true; LS.set('car.pick', String(((i % CAR_N) + CAR_N) % CAR_N)); carShow(i); const b = document.getElementById('carPlay'); if (b) b.textContent = 'Play'; }
-function renderOverview() {
+  }
+  const folds = debtBlock() + promisesBlock() + forcedDepsBlock();
   const jl = S.journal.slice(-8).reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Nothing yet</li>';
   const cl = S.commits.slice(0, 8).map((c) => `<li>${esc(c)}</li>`).join('') || '<li class="muted">No commits yet</li>';
-  setTimeout(carBar, 0);
   return `
-    ${carouselHtml()}
+    ${greyBlock(false)}
+    ${agentsBlock()}
+    ${processesBlock()}
+    <h2>Verification</h2>${v}
+    ${folds ? `<h2>Open threads</h2>${folds}` : ''}
+    ${signoffBlock()}
     ${liveStrip()}
     <div class="cols"><div><h2>Recent work</h2><ul class="journal">${jl}</ul></div>
     <div><h2>Commits</h2><ul class="journal">${cl}</ul></div></div>`;
 }
-document.addEventListener('click', (e) => {
-  const t = e.target.closest && e.target.closest('[data-ctab]');
-  if (t) { carManual(Number(t.dataset.ctab)); return; }
-  const d = e.target.closest && e.target.closest('[data-cdir]');
-  if (d) { carManual(car.i + Number(d.dataset.cdir)); return; }
-  if (e.target.closest && e.target.closest('#carPlay')) {
-    if (car.pick) { car.pick = false; LS.set('car.pick', ''); } else { car.pick = true; LS.set('car.pick', String(car.i)); }
-    const b = document.getElementById('carPlay'); if (b) b.textContent = car.pick ? 'Play' : 'Pause';
-    carBar();
-  }
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  if (tab !== 'overview' || e.altKey || e.ctrlKey || e.metaKey) return;
-  const tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;
-  const el = document.getElementById('overCar'); if (!el || !(el.matches(':hover') || el.contains(document.activeElement))) return;
-  e.preventDefault(); carManual(car.i + (e.key === 'ArrowRight' ? 1 : -1));
-});
-{ let sx = null, sy = null;
-  document.addEventListener('touchstart', (e) => { const el = e.target.closest && e.target.closest('.cslides'); if (!el || e.touches.length !== 1) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  document.addEventListener('touchend', (e) => {
-    if (sx === null) return; const t = e.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) carManual(car.i + (dx < 0 ? 1 : -1));
-  }, { passive: true }); }
-setInterval(() => {
-  if (car.pick || document.hidden || tab !== 'overview') return;
-  const el = document.getElementById('overCar'); if (!el || el.matches(':hover') || (el.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) return;
-  carShow(car.i + 1);
-}, CAR_MS);
 
 // Review state of a delivered image: being checked, checked ok (with game fit), or nothing yet.
 function reviewState(r) {
@@ -1250,7 +1104,7 @@ document.addEventListener('click', (e) => {
 function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
 
 const panels = {
-  overview: [() => ({ st: S.strip, ag: S.agents, g: S.grey, debt: S.debt, pr2: S.promises, fd: S.forcedDeps, so: S.signoffs, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, lv: S.live, j: S.journal.slice(-8), c: S.commits }), renderOverview, '#p-overview'],
+  overview: [() => ({ fy: S.forYou, g: S.grey, debt: S.debt, pr2: S.promises, fd: S.forcedDeps, so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, lv: S.live, j: S.journal.slice(-8), c: S.commits }), renderOverview, '#p-overview'],
   needs: [() => ({ r: S.requests, f: needsFilter, k: needsKind, p: S.phases.map((p) => p.playtest), n: S.notices, o: [...openDetails].filter((k) => k.startsWith('parked-')) }), renderNeeds, '#p-needs'],
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases, f: TF }), renderTasks, '#p-tasks'],
@@ -1283,6 +1137,7 @@ async function load() {
   try { const r = await fetch('/api/state', { cache: 'no-store' }); S = await r.json(); if (!load.kind) { load.kind = true; needsKind = bestNeedKind(needsKind); } render(false); }
   catch { $('#now').innerHTML = '<span class="muted">Dashboard server is not responding. Run node harness/bin/dashboard.mjs</span>'; }
 }
+document.addEventListener('toggle', (e) => { if (e.target && e.target.id === 'soBar') soOpen = e.target.open; }, true);
 load(); setInterval(load, 5000);
 // Browsers slow timers in background tabs (Chrome to about once a minute), so refresh the moment the page is seen again.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
