@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T11:16:18.676Z",
+  "updated": "2026-11-16T11:46:35.318Z",
   "phases": [
     {
       "id": "P0",
@@ -8714,12 +8714,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-16T01:42:12.690Z",
       "order": 20,
-      "started": "2026-11-16T09:18:42.915Z"
+      "started": "2026-11-16T09:18:42.915Z",
+      "done": "2026-11-16T11:46:35.219Z",
+      "summary": "Rail embankments are structures (96 false road dips under rail bridges at grade, least headroom 5.52 m), rooms chosen by floor index never height (test), gedtm30 out of the pilot sources; pilot 0843e0b15ceb80, frame 00feb6e6da163e. Orchestrator read the Kashmere Gate before and after. Real designed underpasses (Minto Bridge, Tilak Bridge) to come back in P2-192.",
+      "commit": "b8fa0a12"
     },
     {
       "id": "P2-191",
@@ -8765,7 +8768,8 @@
         "typecheck, npm test and quick green",
         "Terrain: the ground of the whole frame has no step or seam over 0.3 m between 25 m cells except at real banks and walls; the open off-road ground and its tracks are driven by an off-road car and walked across the Southern Ridge, the floodplain and the landfill without getting stuck",
         "No road face lies below the ground surface by more than 5 cm anywhere in the frame or the pilot (a bake gate reading 0); the ground is cut and filled to every road, ramp and closed arm",
-        "Road edges continuous and smooth across the whole frame: no edge step over 0.3 m, width changes tapered, no slivers under 0.5 m, junction surfaces without notches (a bake check reading 0 or each case explained)"
+        "Road edges continuous and smooth across the whole frame: no edge step over 0.3 m, width changes tapered, no slivers under 0.5 m, junction surfaces without notches (a bake check reading 0 or each case explained)",
+        "Every underpass the design keeps (Minto Bridge, Tilak Bridge and the rest in final_network.json and STAGE1) is a proper underpass again with walls, drainage and clearance; no undesigned dip comes back"
       ],
       "deps": [
         "P2-191",
@@ -8778,7 +8782,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-16: the grey test's main goal is terrain by altitude, how the roads sit on it, and travel times. Include the terrain itself: the one ground across the whole frame (the Ridge, Raisina Hill, the floodplain and bunds, the Aravalli rise) with no steps or seams, the open off-road ground of P2-215 drivable by off-road car and walkable, and slopes on tracks within limits; a few drives across open ground.",
-        "From P2-191: 26 junctions where a level 1 or -1 piece still ends at a ground junction (LEVEL_JUNCTIONS_KNOWN in roads_stitch_fixes.mjs) each need a ramp piece like T28; the worst are the Mehmaanpur deck ends and the Moti Bagh deck R0262 (still starts in the air). Also junction paths within a wheel's width of corner kerbs (Mori Gate roundabout, the Qutab Road hairpin jf4887) and lane paths on no road face (926 m, jf10287 428 m). Close them with the heights work."
+        "From P2-191: 26 junctions where a level 1 or -1 piece still ends at a ground junction (LEVEL_JUNCTIONS_KNOWN in roads_stitch_fixes.mjs) each need a ramp piece like T28; the worst are the Mehmaanpur deck ends and the Moti Bagh deck R0262 (still starts in the air). Also junction paths within a wheel's width of corner kerbs (Mori Gate roundabout, the Qutab Road hairpin jf4887) and lane paths on no road face (926 m, jf10287 428 m). Close them with the heights work.",
+        "From P2-190: the rail fix removed every road dip under rail bridges, including the real ones the design keeps: the Minto Bridge underpass and the Tilak Bridge underpass (STAGE1 flood points, monsoon state) and any other underpass in final_network.json or the design. Bring each designed underpass back as a proper underpass (walls, drainage, clearance), while undesigned dips stay gone. Also from P2-190: feed rail lines to the frame's elevation solve through railBridgeLevel; one unnamed deck at Kashmere Gate (2155, -4993) now at 7.0 m. From P2-193: the roadUnderGround check found 53 points (5 to 7 m deep at world 1676..1720,1572..1790; -62..-50,-2856..-2848; 2000..2382,160..250; 5 to 11 cm at pilot edges near -960..-884,-1034..-888 and -118..-82,-122..-82)."
       ],
       "created": "2026-11-16T04:26:16.995Z",
       "model": "opus",

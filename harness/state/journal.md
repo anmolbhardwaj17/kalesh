@@ -1351,3 +1351,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 16:06 mentor message mmwj4p8nn handled: Agreed: stepped edges and a stray line. Sent to the closures builder to fix where it comes from, with a rule and a bake check for edge steps and slivers across the whole map; the heights task must pass it too.
 - 2026-11-16 16:09 [P2-204] edited: accept+
 - 2026-11-16 16:09 mentor message mmwj4sgy4 handled: Photo sweep added to the all-checks task. Ready to drive most likely tomorrow morning, 17 November.
+- 2026-11-16 17:16 [P2-190] done: Rail embankments are structures (96 false road dips under rail bridges at grade, least headroom 5.52 m), rooms chosen by floor index never height (test), gedtm30 out of the pilot sources; pilot 0843e0b15ceb80, frame 00feb6e6da163e. Orchestrator read the Kashmere Gate before and after. Real designed underpasses (Minto Bridge, Tilak Bridge) to come back in P2-192.
+- 2026-11-16 17:16 [P2-192] edited: accept+
