@@ -1393,3 +1393,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:12 [P2-218] added: Grey edges finish: shut-road reach, auto-passable posts, openMouths stub fix, A01 junction step, 34 unplaced closures, all 82 blocks reached (type bug)
 - 2026-11-16 21:16 mentor message mmwjfrxle handled: Stopped the leftover wait loops and the Cloudflare tunnel; the tunnel link no longer works.
 - 2026-11-16 21:17 [P2-219] added: Dashboard: Rules tab and Debt and Promises blocks cleaner
+- 2026-11-16 21:17 [P2-219] start (attempt 1): Dashboard: Rules tab and Debt and Promises blocks cleaner
