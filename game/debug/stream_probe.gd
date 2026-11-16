@@ -12,6 +12,9 @@
 ##   probe {x, z, y}              the collider under a point (a ray down) against the drawn surface there (the tile
 ##                                files' own triangles, paint, water and deck undersides left out)
 ##   mem                          engine object counts, static and process memory, tiles held
+##   holes {on}                   P2-200: the hole watch (hole_watch.gd): every drawn frame a ray down at the followed
+##                                point and the fly camera; {on: true} starts, {} answers so far, {on: false} stops
+##   precision {x, z, distM, ...}  P2-200: 32 bit vertex error and jitter at a far place (precision_probe.gd)
 ##   lamps {lights, decals, halos, glow}  P2-075: the street lamp night rig A/B (street_lamps.gd set_ab): the real light
 ##                                cap (0 to 24) and the decals, halos and street glow on or off; {} answers the stats
 ## It reads the game and moves the player the way a staging hook may; it changes nothing in the streaming code.
@@ -102,6 +105,31 @@ func hook(a: Array) -> Dictionary:
 			return {"ok": true, "result": _probe(city, float(o.x), float(o.z), float(o.y) if o.get("y") is float or o.get("y") is int else NAN)}
 		"mem":
 			return {"ok": true, "result": _mem(city)}
+		"holes":
+			# P2-200: the hole watch (game/debug/hole_watch.gd)
+			var hw := get_node_or_null("HoleWatch")
+			if hw == null:
+				hw = load("res://debug/hole_watch.gd").new()
+				hw.name = "HoleWatch"
+				add_child(hw)
+			if o.has("on") and bool(o.on):
+				var edge := PackedVector2Array()
+				for q: Variant in o.get("inside", []):
+					if q is Array and (q as Array).size() == 2:
+						edge.append(Vector2(float(q[0]), float(q[1])))
+				hw.start(edge)
+			var res: Dictionary = hw.stats()
+			if o.has("on") and not bool(o.on):
+				hw.on = false
+				res["on"] = false
+			return {"ok": true, "result": res}
+		"precision":
+			if not (o.get("x") is float or o.get("x") is int) or not (o.get("z") is float or o.get("z") is int):
+				return {"ok": false, "error": "stream(precision, {x, z}): x and z must be numbers (world metres)"}
+			var pr: Dictionary = load("res://debug/precision_probe.gd").measure(city, float(o.x), float(o.z), o)
+			if pr.has("error"):
+				return {"ok": false, "error": pr.error}
+			return {"ok": true, "result": pr}
 		"layers":
 			return {"ok": true, "result": _layers(city, o)}
 		"lamps":
@@ -111,7 +139,7 @@ func hook(a: Array) -> Dictionary:
 			if lamps == null or not lamps.has_method("set_ab"):
 				return {"ok": false, "error": "stream(lamps): no street lamps in this scene (the stylised B look of the city makes them)"}
 			return {"ok": true, "result": lamps.set_ab(o)}
-	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, layers, lamps)" % cmd}
+	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, holes, precision, layers, lamps)" % cmd}
 
 
 ## Hides or shows the drawn meshes of the named streaming systems on every live tile; answers the count per system.

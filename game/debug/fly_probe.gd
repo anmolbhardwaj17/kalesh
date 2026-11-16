@@ -3,7 +3,8 @@
 ## trackpad), and reads it back. It never moves the camera itself.
 ##   fly('info')                          state().fly
 ##   fly('key', {key, down?})             a key: "F8", "T", "M", "Q", "E", "W", "A", "S", "D", "Shift", "Ctrl", "Up",
-##                                        "Down", "Left", "Right", "Enter", "Escape", "0" to "9". down true or false
+##                                        "Down", "Left", "Right", "Enter", "Escape", "0" to "9", and the grey test's
+##                                        "B" (buildings) and "N" (map key), P2-200. down true or false
 ##                                        holds or lets go; no down taps it (pressed for 2 frames, then let go)
 ##   fly('mouse', {dx, dy})               cursor movement (a trackpad swipe) in pixels
 ##   fly('click', {row})                  a click on a row of the open place list's current page (0 is the top row)
@@ -12,7 +13,7 @@ extends Node
 const KEYS := {
 	"F8": KEY_F8, "T": KEY_T, "M": KEY_M, "Q": KEY_Q, "E": KEY_E, "W": KEY_W, "A": KEY_A, "S": KEY_S, "D": KEY_D,
 	"Shift": KEY_SHIFT, "Ctrl": KEY_CTRL, "Up": KEY_UP, "Down": KEY_DOWN, "Left": KEY_LEFT, "Right": KEY_RIGHT,
-	"Enter": KEY_ENTER, "Escape": KEY_ESCAPE,
+	"Enter": KEY_ENTER, "Escape": KEY_ESCAPE, "B": KEY_B, "N": KEY_N,
 	"0": KEY_0, "1": KEY_1, "2": KEY_2, "3": KEY_3, "4": KEY_4, "5": KEY_5, "6": KEY_6, "7": KEY_7, "8": KEY_8, "9": KEY_9,
 }
 
