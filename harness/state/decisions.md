@@ -889,3 +889,6 @@ By: builder P2-084.
 
 ## 2026-11-16: Road map batches run without owner review in between (owner)
 - Owner: "I'm saying yes to all your recommendations." Batches 2b, 2c and 2d run back to back: each batch's recommendations are taken as decided, the orchestrator reads every batch's images and checks before the next starts, and each batch is committed and added to the road map page. The owner reviews the whole stitched map at step 3. Exception: anything that would change the story, a mission, a signed place or the edge, or add a large cost, is held and asked.
+
+## 2026-11-16: Road map step 2b recommendations taken as decided (owner's standing yes)
+- U-turn gap 230 m up from the Sitara Bazaar stand (80 m rule); Udaan City does not turn; Raj Ghat on foot only; a right turn into the Ajmeri Gate forecourt; Gali Imli Wali ends on the station road. The two north-west edge stretches that follow no real line (Civil Lines and the rail yards) touch the map edge, so they are parked as a dashboard notice with the recommended default (fit them to the railway toward Subzi Mandi and to Rani Jhansi Road and the Idgah wall), applied at stitching unless the owner says otherwise.
