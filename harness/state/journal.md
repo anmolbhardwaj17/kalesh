@@ -1422,3 +1422,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 23:05 mentor message mmwjjnwwv handled: Not yet: it always shows. Task P2-223 makes it leave Overview by itself after the final map sign-off, folded to one line in Map health.
 - 2026-11-16 23:07 mentor message mmwjjpafw handled: Removed the For you now box from Overview; the Needs you badge stays.
 - 2026-11-16 23:32 [P2-224] added: Dashboard Overview: compact status strip so the live shots show at first glance (type tooling)
+- 2026-11-16 23:32 [P2-224] start (attempt 1): Dashboard Overview: compact status strip so the live shots show at first glance
