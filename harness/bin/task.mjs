@@ -13,6 +13,7 @@ import { ensureAllCopy, fullRunReasons, decideRetry, failedItems, changedSince, 
 import { depsRefusal, forceRecord, approachCheck, doneWithOpenDeps, forcedList } from './deps.mjs';
 import { addPromise, keepPromise, openList as openPromises, statusLine as promiseStatusLine, ackRefusal, promisesOf, emptyList, splitBy } from './promises.mjs';
 import { loadTemplates, loadRules, typeForNewTask, appendTemplate } from './accept_lib.mjs';
+import { buildBrief, loadContext, ROLES as BRIEF_ROLES } from './brief_lib.mjs';
 import { PARTIAL, LANES, DEP_OK, laneOf, isLookWork, holdReason, isCountedFollowup, checkMark, partialsWaitingOn, debtList, debtLine, gateReason as partialGateReason } from './partials.mjs';
 
 const HELP = `Harness task CLI
@@ -25,6 +26,12 @@ const HELP = `Harness task CLI
                                     STUCK <P>                  only blocked/waiting tasks remain
                                     ALL_PHASES_DONE            run: task.mjs gate --final
   show <id>                       Full task JSON
+  brief <id> [--role builder|verifier|director|editor] [--area "<READ_MAP heading>"] [--report <file>]
+  brief --gate <P> [--report <file>]
+                                  Print the whole agent brief (P2-126): the task, the rule digest of its type and role
+                                  (harness/data/brief_digest.json over rules.json, hard cap), the acceptance template lines it
+                                  lacks, target frames, READ_MAP and knowledge lines of its area, the mode lines, and a stamp
+                                  line. Paste it unchanged as the agent prompt (harness/bin/briefcheck.mjs checks the stamp)
   start <id> [--approach "..."] [--force-deps "reason"]
                                   Mark doing (attempts += 1). Refused while a dependency is not done, skipped or partial
                                   (P2-130); --force-deps "reason" overrides it (journaled, shown on the dashboard). After a
@@ -95,7 +102,7 @@ const cmd = args._[0];
 // P2-114: every command that writes state runs as one state write: lock the state tree, sync it to main, change the files
 // there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
 // the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
-const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials', 'deps-report', 'stages']);
+const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials', 'deps-report', 'stages', 'brief']);
 const readOnlyCmd = () => READ_ONLY.has(cmd) || (cmd === 'promise' && (args._[1] === undefined || args._[1] === 'list'));
 let stateOpen = false;
 function landState(ok = true) {
@@ -327,6 +334,30 @@ switch (cmd) {
     else if (nx.sentinel === 'STUCK') print(`STUCK ${nx.phase.id}\nOnly blocked, waiting or partial tasks remain:\n${nx.open.map((t) => `  ${t.id} [${t.status}] ${t.title} deps: ${(t.deps || []).join(',') || '-'}${t.status === PARTIAL ? ` follow-up: ${t.partial?.followup || '?'}` : ''}`).join('\n')}\n-> Re-plan: add tasks that unblock these, or unblock with a new approach. A partial closes with task.mjs done <id> once its follow-up brought it to the bar. Never wait for the owner (except Phase 0 interviews).${heldNote}`);
     else if (nx.sentinel === 'ALL_PHASES_DONE') print('ALL_PHASES_DONE\nRun: node harness/bin/verify.mjs --all, then node harness/bin/task.mjs gate --final');
     else print(fmtTask(nx.task, b) + heldNote);
+    break;
+  }
+
+  case 'brief': {
+    const usage = 'usage: task.mjs brief <id> [--role builder|verifier|director|editor] [--area "<READ_MAP heading>"] [--report <file>] | brief --gate <P> [--report <file>]';
+    const unknown = Object.keys(args).filter((k) => k !== '_' && !['role', 'area', 'report', 'gate', 'help'].includes(k));
+    const gate = args.gate && args.gate !== true ? String(args.gate) : null;
+    if (args.help) { print(usage); break; }
+    if (unknown.length || args._.length > (gate ? 1 : 2) || (!gate && !args._[1]) || args.gate === true) { console.error(`${unknown.length ? `unknown ${unknown.map((k) => `--${k}`).join(' ')}\n` : ''}${usage}`); process.exit(2); }
+    if (args.role !== undefined && !BRIEF_ROLES.includes(String(args.role))) { console.error(`--role must be one of ${BRIEF_ROLES.join(', ')}\n${usage}`); process.exit(2); }
+    let report = null;
+    if (args.report !== undefined) { try { report = fs.readFileSync(String(args.report), 'utf8'); } catch { console.error(`brief: cannot read --report ${args.report}`); process.exit(2); } }
+    const b = loadBacklog();
+    let t, text;
+    if (gate) {
+      const ph = b.phases.find((p) => p.id === gate);
+      if (!ph) { console.error(`No phase ${gate}`); process.exit(2); }
+      t = { id: `GATE-${gate}`, title: `Phase gate ${gate}`, type: 'audit', agent: 'verifier' };
+      text = `GATE ${gate}  ${ph.name}\nGoal: ${ph.goal || '-'}\nExit: ${(ph.exit || []).join(' | ') || '-'}\nMilestones: ${(ph.milestones || []).join(', ') || '-'}\nRun: node harness/bin/verify.mjs --all, then node harness/bin/task.mjs gate ${gate} (retry path: harness/bin/gateretry.mjs ${gate} --dry).`;
+    } else { t = taskById(b, args._[1]); text = fmtTask(t, b); }
+    const ctx = { ...loadContext(ROOT), backlog: b };
+    const r = buildBrief(ctx, t, text, { role: args.role ? String(args.role) : (gate ? 'verifier' : undefined), area: args.area, report });
+    if (r.error) { console.error(`brief ${t.id} refused: ${r.error}`); process.exit(1); }
+    print(r.text);
     break;
   }
 
