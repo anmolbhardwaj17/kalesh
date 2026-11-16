@@ -563,7 +563,7 @@ function liveStrip() {
   const fresh = (lane) => { const t0 = Date.parse(lane.since || ''); return isFinite(t0) ? (lane.items || []).filter((x) => x.t >= t0 - 1000) : []; };
   const part = (title, lanes) => {
     const rows = (lanes || []).map((lane) => {
-      const fr = fresh(lane).sort((a, b) => b.t - a.t); const frSet = new Set(fr); const items = fr.concat((lane.items || []).filter((x) => !frSet.has(x)).sort((a, b) => b.t - a.t)).slice(0, 8); if (!fr.length && !lane.task) return ''; if (!items.length) return '';
+      const items = fresh(lane).sort((a, b) => b.t - a.t).slice(0, 8); if (!items.length) return '';
       const head = `<div class="lanehead"><b>${esc(LANE_WORD[lane.lane] || lane.lane)}</b>${lane.task ? ' &middot; ' + esc(lane.task) : ''}${lane.what ? ' &middot; ' + esc(lane.what) : ''}${lane.since ? ` &middot; <span class="muted">${esc(spent(lane.since))}</span>` : ''}</div>`;
       return head + `<div class="shots row4">${items.map((x) => card(lane, x)).join('')}</div>`;
     }).join('');
