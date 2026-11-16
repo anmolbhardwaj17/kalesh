@@ -1,8 +1,8 @@
 {
  "_doc": "The bake hash of the frame tile set (the stage's tile folder, index.json bakeHash) that the repo expects, with the pilot bake it holds. Written by a whole `npm run bake -- frame`.",
  "stage": "frame",
- "bakeHash": "1759887a4d1778",
- "pilotBake": "05c52eb0ac566f",
+ "bakeHash": "00feb6e6da163e",
+ "pilotBake": "0843e0b15ceb80",
  "tiles": 2000,
- "bytes": 841212919
+ "bytes": 840704427
 }

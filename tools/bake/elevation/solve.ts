@@ -55,6 +55,8 @@ export interface ElevationInput {
   /** Per strip and station: 1 a tunnel under the ground, 2 a passage through a building (crossings.ts TunnelKind). */
   tunnels?: readonly (ArrayLike<number> | undefined)[];
   rails?: readonly RailLine[];
+  /** Rail top of a railway bridge over the highest ground along it (default RAIL_EMBANKMENT_M, P2-190); lower only to model a low old bridge the road must dip under (a test). */
+  railEmbankment?: number;
   water?: readonly WaterArea[];
   knotSpacing?: number;
   /** A line per solver round: the largest multiplier step and the limit that made it (a dev script prints it). */
@@ -203,7 +205,7 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
     stations += s.st.length;
     for (const st of s.st) st.g = input.ground(st.x, st.z);
   }
-  const crossings = findCrossings({ strips, joints, junctions, tunnels, rails: input.rails ?? [], water: input.water ?? [], ground: input.ground, railEmbankment: RAIL_EMBANKMENT_M });
+  const crossings = findCrossings({ strips, joints, junctions, tunnels, rails: input.rails ?? [], water: input.water ?? [], ground: input.ground, railEmbankment: input.railEmbankment ?? RAIL_EMBANKMENT_M });
   lap('crossings');
 
   // map edge ends: the ground model, or the height a deck or a tunnel has there

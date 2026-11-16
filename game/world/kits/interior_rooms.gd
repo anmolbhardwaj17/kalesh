@@ -4,7 +4,8 @@
 ## A shop takes its trade from its area (the kit's TRADES, from the P2-078 layout studies) so that no two neighbouring
 ## shops in a row show the same room; an upper window takes a home, an office or stays dark. The choice is made per
 ## tile on the placements (buildings.gd cells_of) and rides in the MultiMesh custom data with the wear (`encode`), so
-## a rebake that keeps a bay keeps its room. The goods a shop puts out on the pavement follow its trade (`spill`).
+## a rebake that keeps a bay keeps its room: the draw reads its place and floor index, never its height (P2-190), so a
+## ground-only rebake changes no room. The goods a shop puts out on the pavement follow its trade (`spill`).
 ## Pure data and maths: safe on any thread; the tests call it on the test tiles.
 extends RefCounted
 
@@ -83,20 +84,49 @@ static func class_of(kit: String, part: String) -> int:
 	return -1
 
 
-static func _hash(x: float, z: float, y: float, salt: int) -> float:
-	var h := hash(Vector4i(roundi(x * 4.0), roundi(z * 4.0), roundi(y * 2.0), salt))
+## A number in [0, 1) from a bay's place on the map (x, z, metres) and its floor index (P2-190: not its height, so a
+## rebake that only moves the ground keeps every room).
+static func _hash(x: float, z: float, floor_i: int, salt: int) -> float:
+	var h := hash(Vector4i(roundi(x * 4.0), roundi(z * 4.0), floor_i, salt))
 	return (float(h & 0xffff) + 0.5) / 65536.0
+
+
+## The floor index of each bay (P2-190): its rank, lowest first, among the bays of its column (the same place along
+## the wall, within 0.25 m, and the same facing); bays less than 0.5 m apart in height share a floor. A ground change
+## lifts or drops a whole building, so the ranks stay. Pure.
+static func floors(items: Array) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	out.resize(items.size())
+	var cols := {}
+	for i in items.size():
+		var it: Dictionary = items[i]
+		var key := Vector4i(roundi(float(it.x) * 4.0), roundi(float(it.z) * 4.0), roundi(float(it.nx) * 8.0), roundi(float(it.nz) * 8.0))
+		if not cols.has(key):
+			cols[key] = []
+		(cols[key] as Array).append(i)
+	for key: Vector4i in cols:
+		var col: Array = cols[key]
+		col.sort_custom(func(a: int, b: int) -> bool: return float(items[a].y) < float(items[b].y))
+		var f := 0
+		var last := float(items[col[0]].y)
+		for j: int in col:
+			var y := float(items[j].y)
+			if y - last > 0.5:
+				f += 1
+				last = y
+			out[j] = f
+	return out
 
 
 ## The rooms of a weight table in a weighted random order for one bay (an exponential race: each room's draw is
 ## -log(u) / weight, smallest first), so the first is the bay's own pick and the rest its fallbacks.
-static func _order(table: Dictionary, x: float, z: float, y: float) -> Array:
+static func _order(table: Dictionary, x: float, z: float, floor_i: int) -> Array:
 	var keyed := []
 	var i := 0
 	for room: String in table:
 		var w := float(table[room])
 		if w > 0.0:
-			var u := _hash(x, z, y, 7919 + i * 104729)
+			var u := _hash(x, z, floor_i, 7919 + i * 104729)
 			keyed.append([-log(u) / w, room])
 		i += 1
 	keyed.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
@@ -114,10 +144,12 @@ static func _code(room: String) -> int:
 ## width, metres), kit, cls (SHOP or WINDOW)}. Answers one room code per item (index into ROOMS, DARK, or -1 when the
 ## class is -1). Shops: the bay's weighted pick from its kit's TRADES, unless a neighbouring shop in the same row (same
 ## facing, same floor, side by side) already shows it; then the next of its order. Windows: the weighted pick of UPPER.
+## The draw reads the bay's place and floor index (`floors`), never its height (P2-190).
 static func assign(items: Array) -> PackedInt32Array:
 	var out := PackedInt32Array()
 	out.resize(items.size())
 	out.fill(-1)
+	var fl := floors(items)
 	# a grid of 6 m cells for the neighbour search
 	var grid := {}
 	for i in items.size():
@@ -132,20 +164,19 @@ static func assign(items: Array) -> PackedInt32Array:
 		var it: Dictionary = items[i]
 		var cls := int(it.cls)
 		var x := float(it.x)
-		var y := float(it.y)
 		var z := float(it.z)
 		if cls == WINDOW:
 			var up: Dictionary = UPPER.get(str(it.kit), UPPER["gali"])
-			out[i] = _code(str(_order(up, x, z, y)[0]))
+			out[i] = _code(str(_order(up, x, z, fl[i])[0]))
 			continue
 		if cls != SHOP:
 			continue
 		var trades: Dictionary = TRADES.get(str(it.kit), TRADES["bazaar"])
 		var taken := {}
-		for j: int in neighbours(items, grid, i):
+		for j: int in neighbours(items, grid, i, fl):
 			if out[j] >= 0:
 				taken[out[j]] = true
-		var order := _order(trades, x, z, y)
+		var order := _order(trades, x, z, fl[i])
 		var pick := _code(str(order[0]))
 		for room: String in order:
 			if not taken.has(_code(room)):
@@ -155,10 +186,10 @@ static func assign(items: Array) -> PackedInt32Array:
 	return out
 
 
-## The shops side by side with shop i in its row: same facing (normals within about 18 degrees), same floor (origins
-## within 1 m in height), on the same wall line (within 0.6 m of it) and touching or nearly (centres within 0.75 of the
-## two widths along the wall).
-static func neighbours(items: Array, grid: Dictionary, i: int) -> Array:
+## The shops side by side with shop i in its row: same facing (normals within about 18 degrees), same floor index
+## (`fl`, from `floors`; not the height, which a ground change moves), on the same wall line (within 0.6 m of it) and
+## touching or nearly (centres within 0.75 of the two widths along the wall).
+static func neighbours(items: Array, grid: Dictionary, i: int, fl: PackedInt32Array) -> Array:
 	var it: Dictionary = items[i]
 	var x := float(it.x)
 	var z := float(it.z)
@@ -172,7 +203,7 @@ static func neighbours(items: Array, grid: Dictionary, i: int) -> Array:
 				if j == i:
 					continue
 				var o: Dictionary = items[j]
-				if float(o.nx) * nx + float(o.nz) * nz < 0.95 or absf(float(o.y) - float(it.y)) > 1.0:
+				if float(o.nx) * nx + float(o.nz) * nz < 0.95 or fl[j] != fl[i]:
 					continue
 				var ddx := float(o.x) - x
 				var ddz := float(o.z) - z

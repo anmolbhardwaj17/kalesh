@@ -230,7 +230,7 @@ describe('clearance', () => {
     expect(Math.min(...stationsOf(solve(long.s, flat).b, long.low).map(hag))).toBeGreaterThan(under + 0.1);
   });
 
-  it('a road dips under a railway bridge on its embankment and climbs over a railway line on the ground (the limits named above)', () => {
+  it('a road keeps its grade under a railway bridge on its embankment and climbs over a railway line on the ground (the limits named above)', () => {
     const s = new Sketch();
     const under = s.way([[-300, 100], [300, 100]], { highway: 'secondary', name: 'Minto Road' });
     s.way([[0, 300], [0, -20]], { railway: 'rail', bridge: 'yes', layer: '1' });
@@ -247,14 +247,14 @@ describe('clearance', () => {
     expect(checks.clearance.roadOverRail).toBe(1);
     expect(checks.clearance.minRoadUnderRailM).toBeGreaterThanOrEqual(HEADROOM - 0.02);
     expect(checks.clearance.minRoadOverRailM).toBeGreaterThanOrEqual(RAIL_HEADROOM_M - 0.02);
-    // the rail stands RAIL_EMBANKMENT_M above the ground, so the road dips the rest of the way
+    // P2-190: the embankment is a structure: the rail stands RAIL_EMBANKMENT_M over the highest ground along its
+    // bridge, the headroom, the rail deck and 0.3 m to spare, so the road under it stays at grade (no cut)
+    expect(RAIL_EMBANKMENT_M).toBeCloseTo(RAIL_OVER_ROAD_M + 0.3, 6);
     const dip = Math.min(...stationsOf(b, under).map(hag));
-    expect(dip).toBeCloseTo(RAIL_EMBANKMENT_M - RAIL_OVER_ROAD_M, 1);
+    expect(Math.abs(dip)).toBeLessThan(0.02);
+    expect(checks.clearance.minRoadUnderRailM).toBeGreaterThanOrEqual(HEADROOM + 0.3 - 0.02);
     expect(Math.max(...stationsOf(b, over).map(hag))).toBeGreaterThanOrEqual(ROAD_OVER_RAIL_M - 0.01);
-    const cut = st.structures.find((q) => q.kind === 'cut')!;
-    expect(cut.name).toBe('Minto Road');
-    expect(cut.sunk).toBeCloseTo(-dip, 1);
-    expect(cut.crosses).toContain('railway');
+    expect(st.structures.some((q) => q.kind === 'cut')).toBe(false);
     expect(st.structures.find((q) => q.kind === 'deck')!.crosses).toContain('railway');
   });
 
@@ -387,7 +387,10 @@ describe('map edge tie', () => {
     const s = new Sketch();
     s.way([[-700, 0], [700, 0]], { highway: 'secondary', name: 'Bhairon Marg' });
     s.way([[480, 300], [480, -300]], { railway: 'rail', bridge: 'yes', layer: '1' });
-    const { b, res, checks } = solve(s, flat);
+    // a low old rail bridge (4.5 m over the ground, the rule before P2-190): the road must dip under it
+    const { b, res, checks } = solve(s, flat, 500, (i) => {
+      i.railEmbankment = 4.5;
+    });
     expect(res.unmet).toEqual([]);
     expect(checks.clearance.violations).toBe(0);
     expect(checks.grade.violations).toBe(0);
