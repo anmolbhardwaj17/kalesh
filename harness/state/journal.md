@@ -1450,3 +1450,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 03:31 [P2-223] start (attempt 1): Dashboard: stage panels retire by themselves (grey test panel leaves Overview after the final map sign-off)
 - 2026-11-17 03:31 mentor message mmwjt5fmo handled: Started P2-221 and P2-223 on Sonnet in lane 2, light checks only.
 - 2026-11-17 03:33 promise PR-4 added (by P2-126): Long grey drives run once per task at the end; builders iterate with bake gates and short spot drives
+- 2026-11-17 03:33 mentor message mmwjt8m33 handled: Rule now: short spot checks while working, the long drives once at the end of each task. The heights builder was told; written in decisions and knowledge.
