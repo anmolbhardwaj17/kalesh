@@ -959,3 +959,6 @@ By: builder, P2-108.
 
 ## 2026-11-16: M52 boat chase kept long; Windows build later (owner)
 - M52's boat chase keeps its full river run if it is built properly; it is judged by playtest when built (note on P11-007), not cut now. The Windows test build is deferred (DEFERRED.md).
+
+## 2026-11-16: Needs you cleaned (owner asked)
+- Dropped 9 model cards already marked NOT NEEDED on 15 Nov (police barricade, park bench, lantern lamp, four trees, grass tufts, shrub set: built or generated in the game) and sfx_reel_horn_burst (owner: not needed). The 28 vehicle cards (19 to find, 8 redos, the PCR livery) moved to priority 3 in a "Later: vehicles" batch until the vehicle spec and asset library exist. Sound cards with no prompt are hidden on the dashboard like image cards. Kept: the three cart and seller models (likely golden street props).

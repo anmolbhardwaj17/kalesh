@@ -209,20 +209,6 @@
       "created": "2026-11-15T11:20:33.983Z"
     },
     {
-      "id": "sfx_reel_horn_burst",
-      "desc": "A short burst of mixed Delhi traffic horns, two or three cars",
-      "prompt": "NOT NEEDED (owner 2026-11-15: the city ambience already has horns). Leave this card.",
-      "duration_s": 2,
-      "loop": false,
-      "mood": null,
-      "used_by": [
-        "reels"
-      ],
-      "priority": 3,
-      "created": "2026-11-15T11:20:34.066Z",
-      "promptAt": "2026-11-15T11:40:02.355Z"
-    },
-    {
       "id": "sfx_reel_whoosh",
       "desc": "Cinematic transition whoosh, fast, clean, for whip pans",
       "prompt": null,
