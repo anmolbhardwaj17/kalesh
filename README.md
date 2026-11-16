@@ -203,6 +203,8 @@ npm run bake -- pilot # rebuilds the map tiles from the pinned sources
 npm test              # TypeScript and Godot tests
 ```
 
+In the game, F8 is fly mode for looking round the city: WASD move, Q and E down and up, Shift fast, Ctrl slow, the arrow keys or the trackpad look, T a top view, M a list of places to jump to (number keys, arrows and Enter, or a click). F8 again puts you back on the road under the camera.
+
 Needs Node 20+ and Godot 4.7.2. Map data: OpenStreetMap contributors (ODbL), Overture Maps, Copernicus GLO-30 DEM, Wikidata. Animation: Quaternius Universal Animation Library (CC0).
 
 <br>

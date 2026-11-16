@@ -139,6 +139,16 @@ func set_focus(pos: Vector3, dir := Vector2.ZERO, metres_per_second := 0.0) -> v
 	_plan_dirty = true
 
 
+## Sets the full ring's radius and the memory cap (fly mode high up, P2-183: RingPlan.fly_reach). No args: the defaults.
+func set_reach(radius_m := -1.0, cap_tiles := -1, cap_bytes := -1) -> void:
+	var d := RingPlan.new()
+	plan.radius[RingPlan.RING_FULL] = radius_m if radius_m > 0.0 else float(d.radius[RingPlan.RING_FULL])
+	plan.cap_tiles = cap_tiles if cap_tiles > 0 else d.cap_tiles
+	plan.cap_bytes = cap_bytes if cap_bytes > 0 else d.cap_bytes
+	_plan_dirty = true
+	_ready_dirty = true
+
+
 ## Moves the focus to a new place at once and loads its ring in a burst (a load screen, a teleport).
 func warp(pos: Vector3) -> void:
 	set_focus(pos)
