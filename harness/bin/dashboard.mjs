@@ -18,6 +18,7 @@ import { HEALTH_FILE, mapHealth } from './maphealth.mjs';
 import { inspectorHandler } from '../../tools/inspector/server.mjs';
 import { propsHandler } from './propsapi.mjs';
 import { boardHandler } from './boardapi.mjs';
+import { dashboardSummary } from './rules_lib.mjs';
 
 const PORT = Number(process.env.HARNESS_DASHBOARD_PORT || config().dashboardPort || 4477);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf', '.webmanifest': 'application/manifest+json' };
@@ -183,6 +184,8 @@ function buildState() {
     perf: lastPerf(),
     // The map health of the last bake (P1-011), the same numbers as harness/reports/map/health.json.
     mapHealth: mapHealth(),
+    // The rule registry counts (P2-124); the list itself is /api/rules.
+    rules: (() => { const r = rulesInfo(); return r && !r.error ? { total: r.total, status: r.status, pendingByTask: r.pendingByTask } : r; })(),
     shots: shotsList(),
     live: liveLanes(MAIN, agents, lookItems()),
     requests: { images: req(PATHS.reqAssets, 'requests'), sfx: req(PATHS.reqSfx, 'requests'), music: req(PATHS.reqMusic, 'requests'), voices: voice.voices || [], lines: (voice.lines || []).map((l) => ({ ...l, status: statusOf(l.id, l, man), file: man.audio?.[l.id]?.path || null })) },
@@ -195,6 +198,20 @@ function buildState() {
     playCommand: PLAY_COMMAND,
     play: playInfo(),
   };
+}
+
+// The rule registry (P2-124): counts in the state, the full list of rules nothing enforces from /api/rules (the Rules tab
+// asks for it when it opens). Re-read only when rules.json changes.
+const RULES_FILE = H('data', 'rules.json');
+let rulesCache = { at: -1, data: null };
+function rulesInfo() {
+  const at = mtime(RULES_FILE);
+  if (at !== rulesCache.at) {
+    let data = null;
+    try { data = dashboardSummary(JSON.parse(fs.readFileSync(RULES_FILE, 'utf8'))); } catch (e) { data = { error: `harness/data/rules.json: ${e.message}` }; }
+    rulesCache = { at, data };
+  }
+  return rulesCache.data;
 }
 
 function send(res, code, body, type = 'application/json') {
@@ -278,6 +295,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && p === '/logo') { const f = ['logo.png', 'logo.jpg', 'logo.webp'].find((n) => fs.existsSync(H('dashboard', n))); return (f && serveFile(res, [H('dashboard')], f)) || send(res, 404, 'no logo', 'text/plain'); }
     if (req.method === 'GET' && p === '/api/ping') return send(res, 200, { ok: true });
     if (req.method === 'GET' && p === '/api/state') return send(res, 200, buildState());
+    if (req.method === 'GET' && p === '/api/rules') return send(res, 200, rulesInfo() || { error: 'no rules.json' });
     if (req.method === 'GET' && p.startsWith('/lshots/')) return serveFile(res, [LOOK_ROOT], p.slice(8)) || send(res, 404, 'no shot', 'text/plain');
     // Pictures from any lane (main checkout or .worktrees/<lane>): /lane/<lane>/<path under harness/reports>, images only (livelanes.mjs).
     if (req.method === 'GET' && p.startsWith('/lane/')) {

@@ -1,0 +1,13 @@
+{
+  "files": [{ "file": "harness/bin/fixtures/rules/RULES_FIXTURE.md", "full": true }],
+  "classes": { "floating": "floating", "road_map": "roads", "process": "process" },
+  "rules": [
+    { "id": "lamp_pole", "text": "Every lamp has a pole under it.", "class": "floating", "scope": "look", "src": [{ "file": "harness/bin/fixtures/rules/RULES_FIXTURE.md", "line": 6, "anchor": "every lamp has a pole under it." }], "enforced_by": ["scenario:hooks_contract"], "status": "enforced", "task": null, "judged_by": null, "last_caught": null },
+    { "id": "no_float", "text": "Nothing floats over the road; wires end on poles.", "class": "floating", "scope": "look", "src": [{ "file": "harness/bin/fixtures/rules/RULES_FIXTURE.md", "line": 7, "anchor": "nothing floats over the road." }, { "file": "harness/bin/fixtures/rules/RULES_FIXTURE.md", "line": 8, "anchor": "a sub rule: wires end on poles." }], "enforced_by": [], "status": "pending", "task": "P2-064", "judged_by": "verifier", "last_caught": null },
+    { "id": "road_ends", "text": "Every road end is a junction.", "class": "road_map", "scope": "map", "src": [{ "file": "harness/bin/fixtures/rules/RULES_FIXTURE.md", "line": 12, "anchor": "| ends | every road end is a junction |" }], "enforced_by": ["gate:MESH-07.stacked_roads"], "status": "enforced", "task": null, "judged_by": null, "last_caught": { "date": "2026-11-16", "what": "a fixture catch" } },
+    { "id": "numbered", "text": "A numbered rule with bold words.", "class": "process", "scope": "process", "src": [{ "file": "harness/bin/fixtures/rules/RULES_FIXTURE.md", "line": 19, "anchor": "a numbered rule with bold words." }], "enforced_by": [], "status": "not_enforced", "task": null, "judged_by": null, "last_caught": null }
+  ],
+  "notRules": [
+    { "file": "harness/bin/fixtures/rules/RULES_FIXTURE.md", "line": 3, "anchor": "the owner's words behind the file.", "why": "intro" }
+  ]
+}
