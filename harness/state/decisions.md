@@ -913,3 +913,8 @@ By: builder P2-084.
 ## 2026-11-16: Stitch pass 1 recommendations taken; a second stitch pass closes the defects
 - Taken (road choices): Civil Lines edge kept as applied in part (applying it whole would push three real roads out of the map); the barrage road shut as a twelfth closed arm; the five one-piece fixes for the auto legs over 5 minutes; the 107 median crossings made by rule; the end to end time left until the Ring Road is mended and the grey test is driven.
 - The interchange check was corrected for Nizamuddin (it counted a through viaduct and a ramp nose); recorded. Stitch pass 2 must reach 0 loose ends, 0 same-level crossings, 0 unreachable one-way roads (bar the designed exits and arms), 0 district line gaps and double roads, pilot joins both ways, the missing slips, before the grey test starts.
+
+## 2026-11-16: Final road map (P2-186 done)
+- The stitch makes the main network and the baked graph whole (rule 21.14); stubs of 150 m or less are cut back with a closure (21.20); stubs a car cannot reach or leave are removed, or shut if baked (21.18). The Barapullah is drawn on to Sarai Kale Khan (1.37 km, 450 m real, the rest invented because the real viaduct lands outside the map); closed arms 12 (barrage road) and 13 (Sham Nath Marg) and the Lala Lajpat Rai Path turn-back; Terminal 3 through roads are streets. Taken under the standing yes and listed on the dashboard for the owner.
+- Known and accepted until the grey test is driven: end to end 15.9 min one way (target 12 to 15); M01 leg 2 at 5.6 and M21 leg 1 at 5.1 min by auto; two small walk-only gali pockets (Purani Dilli 1 km, ITO 0.13 km).
+- Knowledge: district outlines do not tile the map; every road check runs on final_network.json, not the district files.

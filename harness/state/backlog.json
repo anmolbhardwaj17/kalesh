@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T01:42:12.690Z",
+  "updated": "2026-11-16T04:11:26.271Z",
   "phases": [
     {
       "id": "P0",
@@ -8544,7 +8544,7 @@
       "agent": "planner",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-16: blend nicely; no landmark forgotten; buildings by area type (commercial, residential, bungalows, government, blends, shopping). Run in steps: (1) rules and the main network over the whole frame, owner review; (2) districts in batches of 3 or 4, Old Delhi alone; (3) stitch, missions, drive times, owner review. Every step writes its decisions to files and the next reads them.",
@@ -8552,7 +8552,10 @@
       ],
       "created": "2026-11-15T18:33:29.510Z",
       "model": "fable",
-      "started": "2026-11-15T18:51:17.204Z"
+      "started": "2026-11-15T18:51:17.204Z",
+      "done": "2026-11-16T04:11:26.255Z",
+      "summary": "Detailed road map of the whole frame, final: whole-frame OSM pinned, road rules, layout warp, edge with four manned exits and a backdrop ring, a simple airport, interchanges 22 of 22, Metro layer, twelve districts with streets, zones and insets, stitched into one network (final_network.json). Checks re-run by the orchestrator: 0 loose road ends, 0 same-level crossings, 0 one-way traps (6.2 km by design), 0 district gaps, every place reached, one network per vehicle. Drive times: end to end 15.9 min one way, 26 of 28 auto legs under 5 min; misses recorded in FINAL_MAP.md. Parked owner defaults applied and listed for reversal.",
+      "commit": "0cba2c68"
     },
     {
       "id": "P2-187",
