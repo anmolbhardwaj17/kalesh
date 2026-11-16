@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T14:38:32.486Z",
+  "updated": "2026-11-16T14:38:35.640Z",
   "phases": [
     {
       "id": "P0",
@@ -6639,7 +6639,9 @@
       "kind": "bug",
       "status": "done",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Orchestrator 2026-11-16: the doors chain (P2-082, 095, 100, 103) ends here; P2-104 closed at about 7.8, still under the 8 bar. The four stay partial until the golden street gate checks doors and kit cost at 8 or above, then close them with done."
+      ],
       "created": "2026-11-15T09:29:56.953Z",
       "order": 10,
       "started": "2026-11-15T11:38:43.973Z",
