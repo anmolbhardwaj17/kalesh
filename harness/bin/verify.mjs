@@ -24,7 +24,8 @@ import { pickQuick, describePick, changedScenarioNames, useCommitFiles } from '.
 import { frameTimeGate, loadText, perfSummary, perfTable, repeatList, runOrder } from './perfgate.mjs';
 import { checkVerifyArgs, scenarioNames, milestoneIds, VERIFY_BOOLEANS } from './cliguard.mjs';
 import { loadBudgets, judgeBudgets } from './perfbudget.mjs';
-import { ballastPerf } from './ballast.mjs';
+import { ballastPerf, measureBlank } from './ballast.mjs';
+import { perfWindowConfig, readLoad, refKey, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
   console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 15).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
@@ -105,6 +106,10 @@ function milestoneList() {
 const measuresPerf = (sc) => !!(sc.perf && (mode === 'all' || mode === 'only' || sc.perfQuick === true));
 const runsAlone = (sc) => measuresPerf(sc) || sc.solo === true;
 const orderOf = (list) => runOrder(list, { measures: measuresPerf, solo: runsAlone });
+// P2-108: scenarios that measure perf (frame time, or a GPU cost script marked `perfWindow: true`) wait for a quiet machine
+// before the game boots (harness/bin/perfwindow.mjs; --quick waits at most a minute) and are judged only when clean.
+const PERF_WINDOW = perfWindowConfig();
+const needsWindow = (sc) => measuresPerf(sc) || sc.perfWindow === true;
 
 if (args.dry) {
   if (mode === 'quick') { console.log(pickScenarios().map((s) => s.name).join(' ')); process.exit(0); }
@@ -141,7 +146,7 @@ function absorb(log) {
 const ballastCache = {};
 
 /** One perf window (debug.perf(ms), docs/GAME_HOOKS.md) with the machine load around it. */
-async function measurePerf(ctx, ms) {
+async function measurePerf(ctx, ms, quiet = null) {
   const before = os.loadavg()[0];
   const r = await runStep(ctx, { perf: ms });
   // Godot: the window is capped at 120 fps, so a plain gpuMs is the idle frame. Add the ballast cost (perf.gpuCost, the GPU
@@ -150,6 +155,14 @@ async function measurePerf(ctx, ms) {
   if (r.ok && ctx.perf) {
     const after = os.loadavg()[0];
     ctx.perf.load = { avg1: Math.round(Math.max(before, after) * 100) / 100, cores: os.cpus().length };
+    // P2-108: the same-run reference (the ballast alone at a fixed size) and the clean verdict of this window
+    let refMs = null;
+    if (GODOT && ctx.page.client) {
+      try { refMs = (await measureBlank(ctx.page.client, PERF_WINDOW.reference.ballastN)).frameMs?.p50 ?? null; } catch { refMs = null; }
+    }
+    const key = refKey(ctx.page.client?.hello?.renderer?.driver);
+    const v = windowVerdict({ loads: [quiet?.load, before, after, readLoad()], limit: PERF_WINDOW.quietLoad, refMs, quietRefMs: PERF_WINDOW.reference.quietFrameMs[key] ?? null, maxRefRatio: PERF_WINDOW.maxRefRatio });
+    ctx.perf.window = { ...v, refKey: key, loadStart: quiet?.loadStart ?? null, waitedMs: quiet?.waitedMs ?? 0, forced: quiet?.forced ?? false, costShareOfRef: refMs && ctx.perf.gpuCost?.ms != null ? Math.round((ctx.perf.gpuCost.ms / refMs) * 10000) / 10000 : null };
     // HARNESS_PERF_STRICT=1: the GPU timer p95 over the fail budget fails on its own (perfgate.mjs).
     ctx.perf.strict = process.env.HARNESS_PERF_STRICT === '1';
   }
@@ -158,6 +171,13 @@ async function measurePerf(ctx, ms) {
 
 async function runScenario(browser, base, sc, solo) {
   const t0 = Date.now();
+  let quiet = null;
+  if (needsWindow(sc)) {
+    const waitMs = mode === 'quick' ? Math.min(PERF_WINDOW.waitMs, 60000) : PERF_WINDOW.waitMs;
+    let told = false;
+    quiet = await waitQuiet({ limit: PERF_WINDOW.quietLoad, waitMs, pollMs: PERF_WINDOW.pollMs, onWait: (l, w) => { if (!told || w % 60000 < PERF_WINDOW.pollMs) console.log(`  perf window ${sc.name}: load ${l} over ${PERF_WINDOW.quietLoad}, waiting (${Math.round(w / 1000)} s of ${Math.round(waitMs / 1000)} s)`); told = true; } });
+    console.log(`  perf window ${sc.name}: ${windowText(quiet)}`);
+  }
   const { page, log, ready, loadMs } = await freshPage(browser, base, { quality: sc.quality, query: sc.query, dpr: sc.dpr, viewport: sc.viewport, lockstep: sc.lockstep, headless: GODOT && sc.headless === true });
   const ctx = { page, shotsDir: sc.baseName ? path.join(shotsDir, `r${sc.name.split('#').pop()}`) : shotsDir, shots: [], perf: null };
   const res = { ok: true, shots: ctx.shots, errors: [], loadMs };
@@ -171,17 +191,20 @@ async function runScenario(browser, base, sc, solo) {
       res.script = { ok: ctx.scriptResult.ok, reason: ctx.scriptResult.reason || null, log: ctx.scriptResult.log || null };
       if (ctx.scriptResult.metrics) res.metrics = ctx.scriptResult.metrics;
       if (ctx.scriptResult.summary) res.summary = ctx.scriptResult.summary;
+      // P2-108: a cost script's perf window (city_buildings_busiest.js): clean or not, with the load and the reference
+      const pw = ctx.scriptResult.summary?.perfWindow;
+      if (pw) res.perfWindow = { clean: pw.clean !== false, quiet, limit: pw.limit, poses: pw.poses || {}, notJudged: ctx.scriptResult.summary?.notJudged || [] };
     }
     if (res.ok && measuresPerf(sc) && GODOT && sc.headless) { res.ok = false; res.errors.push('perf: a headless scenario has no frame times (drop `headless`)'); }
     if (res.ok && measuresPerf(sc)) {
       const power = powerInfo();
-      const r = await measurePerf(ctx, sc.perfMs || BUDGETS.windowMs);
+      const r = await measurePerf(ctx, sc.perfMs || BUDGETS.windowMs, quiet);
       if (r.ok) {
         res.perf = ctx.perf;
         // A fail is measured once more before it counts (a stray background job can spike one window).
         if (!report.gl.software && frameTimeGate(res.perf, BUDGETS.gateOpts).level === 'fail') {
           const first = frameTimeGate(res.perf, BUDGETS.gateOpts).p95;
-          const again = await measurePerf(ctx, sc.perfMs || BUDGETS.windowMs);
+          const again = await measurePerf(ctx, sc.perfMs || BUDGETS.windowMs, quiet);
           if (again.ok) { res.perf = ctx.perf; res.perf.firstP95Ms = first; }
         }
         res.perf.power = power;
@@ -196,12 +219,22 @@ async function runScenario(browser, base, sc, solo) {
   const b = judgeBudgets({ perf: res.perf, loadMs: res.loadMs, quality: sc.quality, budgets: BUDGETS, software: !!report.gl?.software, scenario: sc });
   for (const w of b.warnings) report.warnings.push(`${sc.name}: ${w}`);
   if (b.fails.length) { res.ok = false; res.errors.push(...b.fails); }
+  if (res.perf?.window) res.perfWindow = { clean: res.perf.window.clean, quiet, limit: res.perf.window.limit, poses: { frame: res.perf.window }, notJudged: res.perf.window.clean ? [] : [`frame time not judged: ${res.perf.window.reasons.join('; ')}`] };
+  if (res.perfWindow && !res.perfWindow.clean) {
+    (report.perfNotClean ||= []).push(sc.name);
+    const why = res.perfWindow.notJudged[0] || 'not a quiet window';
+    report.warnings.push(`${sc.name}: perf not judged (not a quiet window): ${why}`);
+  }
   if (res.perf) Object.assign(res.perf, { judged: !report.gl.software, frameGate: b.frame?.level ?? null, frameP95Ms: b.frame?.p95 ?? null, sceneKind: b.sceneKind });
   if (!res.ok) fail(`scenario ${sc.name}: ${res.errors[0]}`);
   res.ms = Date.now() - t0;
   res.parallel = !solo;
   console.log(`  scenario ${sc.name}: ${res.ok ? 'ok' : 'FAIL ' + res.errors.join('; ')}${res.perf ? ` (p95 ${b.frame?.p95 != null ? b.frame.p95.toFixed(1) : '-'} ms, ${res.perf.avgFps != null ? res.perf.avgFps.toFixed(1) : '-'} fps, ${res.perf.drawCalls ?? '-'} calls, ${res.perf.triangles != null ? Math.round(res.perf.triangles / 1000) + 'k' : '-'} tris, ${loadText(res.perf)})` : ''}`);
   for (const w of b.warnings) console.log(`    WARN ${w}`);
+  if (res.perfWindow) {
+    for (const [id, w] of Object.entries(res.perfWindow.poses)) console.log(`    perf window ${id}: ${w.costMs != null ? `cost ${w.costMs.toFixed(3)} ms${w.budgetMs != null ? ` (budget ${w.budgetMs})` : ''}${w.spread != null ? `, spread ${w.spread.toFixed(2)}` : ''}, ` : ''}${windowText(w)}${w.costShareOfRef != null ? `, cost / ref ${w.costShareOfRef}` : ''}`);
+    if (!res.perfWindow.clean) console.log(`    NOT CLEAN: the budget is not judged (${res.perfWindow.notJudged.join('; ') || 'not a quiet window'})`);
+  }
   return { res, log };
 }
 
@@ -335,6 +368,7 @@ function finish() {
     console.log(`\n  FRAME TIME (ms; budgets from ${BUDGETS.source}: p95 warn ${BUDGETS.frameMsWarn}, fail ${BUDGETS.frameMsFail})`);
     for (const l of perfTable(rows)) console.log(l);
   }
+  if (report.perfNotClean?.length) console.log(`\n  PERF NOT JUDGED (not a quiet window, limit load ${PERF_WINDOW.quietLoad}): ${report.perfNotClean.join(' ')}`);
   if (REPEAT) printRepeat();
   if (report.consoleErrors.length) fail(`${report.consoleErrors.length} console error(s), first: ${report.consoleErrors[0].text}`);
   report.ok = !report.failReason;

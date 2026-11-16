@@ -1,0 +1,4895 @@
+{
+ "_doc": "BEFORE P2-215 (the final road map of draft 21, with what Stage 1 said of each gap). The reach check of the Kalesh road map (P2-215; rules: roads/ROAD_RULES.md section 22). A grid of 25 m cells inside the map edge. reached: a road and its frontage, or open ground joined to a road. The rest lies behind water, a wall or a fence, or buildings: exceptions lists each such piece of ground with its barrier. failures must be empty. Game km, x east, y north. Made by tools/roads_reach.mjs.",
+ "made": "2026-11-16",
+ "draft": "23",
+ "cellM": 25,
+ "cellsInsideTheEdge": 173854,
+ "km2InsideTheEdge": 108.659,
+ "modes": {
+  "foot": {
+   "cells": 173854,
+   "reached": 32772,
+   "reachedKm2": 20.483,
+   "behindWater": 5194,
+   "behindAWallOrFence": 26040,
+   "behindBuildings": 78698,
+   "openGroundShutToThisMode": 0,
+   "notReached": 31150,
+   "exceptions": [
+    {
+     "area": "buildings",
+     "name": "buildings",
+     "cells": 36574,
+     "at": [
+      -7.838,
+      -7.613
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 22.859
+    },
+    {
+     "area": "AR:Z-AIR",
+     "name": "Airside",
+     "cells": 12299,
+     "at": [
+      -9.288,
+      -4.437
+     ],
+     "barrier": "a boundary wall (army or airport land of the map data)",
+     "km2": 7.687
+    },
+    {
+     "area": "RL:Z-BUNG",
+     "name": "Lutyens bungalows, behind the hedges",
+     "cells": 6328,
+     "at": [
+      -1.888,
+      -2.338
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 3.955
+    },
+    {
+     "area": "water",
+     "name": "the river, ponds and tanks",
+     "cells": 5194,
+     "at": [
+      -3.413,
+      -7.187
+     ],
+     "barrier": "water",
+     "km2": 3.246
+    },
+    {
+     "area": "RG:Z-QTR",
+     "name": "Quarters and hospital blocks",
+     "cells": 2239,
+     "at": [
+      -2.088,
+      1.113
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 1.399
+    },
+    {
+     "area": "IT:Z-MANDI",
+     "name": "Babu Colony, theatres and colleges",
+     "cells": 2219,
+     "at": [
+      0.338,
+      1.363
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 1.387
+    },
+    {
+     "area": "RL:Z-NORTH",
+     "name": "Hotels and institutes",
+     "cells": 1674,
+     "at": [
+      -0.138,
+      0.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 1.046
+    },
+    {
+     "area": "gap4",
+     "name": "gap zone: compound",
+     "cells": 1530,
+     "at": [
+      -4.212,
+      -2.287
+     ],
+     "barrier": "a wall",
+     "km2": 0.956
+    },
+    {
+     "area": "SS:Z-SEXT",
+     "name": "South Extension, behind walls",
+     "cells": 1470,
+     "at": [
+      -1.013,
+      -4.287
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.919
+    },
+    {
+     "area": "JP:Z-EAST",
+     "name": "Roofs below the bund",
+     "cells": 1384,
+     "at": [
+      3.588,
+      2.338
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.865
+    },
+    {
+     "area": "HM:Z-MEHV",
+     "name": "Mehrauli village lanes",
+     "cells": 1352,
+     "at": [
+      -3.313,
+      -7.087
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.845
+    },
+    {
+     "area": "AR:Z-CANTT",
+     "name": "Cantonment, behind its white wall",
+     "cells": 1261,
+     "at": [
+      -5.363,
+      -3.163
+     ],
+     "barrier": "a wall",
+     "km2": 0.788
+    },
+    {
+     "area": "GG:Z-UDYOG",
+     "name": "Sheds and office blocks across the expressway",
+     "cells": 1248,
+     "at": [
+      -7.888,
+      -6.937
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.78
+    },
+    {
+     "area": "RL:Z-GOLF",
+     "name": "The golf course",
+     "cells": 1192,
+     "at": [
+      0.512,
+      -2.237
+     ],
+     "barrier": "a wall",
+     "km2": 0.745
+    },
+    {
+     "area": "RL:Z-EST",
+     "name": "The President's Estate",
+     "cells": 1192,
+     "at": [
+      -3.213,
+      -0.487
+     ],
+     "barrier": "a wall",
+     "km2": 0.745
+    },
+    {
+     "area": "HM:Z-LADO",
+     "name": "Colony houses and the golf course wall",
+     "cells": 1135,
+     "at": [
+      -2.088,
+      -6.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.709
+    },
+    {
+     "area": "ST:Z-YARD",
+     "name": "New Delhi station and the yards",
+     "cells": 1127,
+     "at": [
+      -1.038,
+      2.613
+     ],
+     "barrier": "a wall",
+     "km2": 0.704
+    },
+    {
+     "area": "AR:Z-MAH",
+     "name": "Village lanes behind the strip",
+     "cells": 1113,
+     "at": [
+      -5.613,
+      -5.162
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.696
+    },
+    {
+     "area": "RL:Z-SEC",
+     "name": "The Secretariat blocks",
+     "cells": 1093,
+     "at": [
+      -2.388,
+      -0.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.683
+    },
+    {
+     "area": "IT:Z-EXPO",
+     "name": "The exhibition grounds",
+     "cells": 1085,
+     "at": [
+      1.737,
+      -0.037
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.678
+    },
+    {
+     "area": "gap7",
+     "name": "gap zone: farm",
+     "cells": 1062,
+     "at": [
+      -4.888,
+      -6.137
+     ],
+     "barrier": "a wall",
+     "km2": 0.664
+    },
+    {
+     "area": "RL:Z-INST",
+     "name": "Lodhi Estate and the institutes",
+     "cells": 1046,
+     "at": [
+      -0.538,
+      -2.437
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.654
+    },
+    {
+     "area": "JP:Z-PPG",
+     "name": "Colony flats along the loop",
+     "cells": 1018,
+     "at": [
+      5.188,
+      0.537
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.636
+    },
+    {
+     "area": "PD:Z-SOUTH",
+     "name": "The lanes south of Kagazi Bazaar",
+     "cells": 1005,
+     "at": [
+      0.287,
+      3.138
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.628
+    },
+    {
+     "area": "IT:Z-FORT",
+     "name": "Purana Qila and the zoo",
+     "cells": 846,
+     "at": [
+      1.262,
+      -0.937
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.529
+    },
+    {
+     "area": "IT:Z-COURT",
+     "name": "The courts and Tilak Marg",
+     "cells": 844,
+     "at": [
+      0.588,
+      -0.237
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.528
+    },
+    {
+     "area": "HM:Z-IIT",
+     "name": "The institute, behind its wall",
+     "cells": 842,
+     "at": [
+      -2.063,
+      -5.462
+     ],
+     "barrier": "a wall",
+     "km2": 0.526
+    },
+    {
+     "area": "HM:Z-FARM",
+     "name": "Farmhouses behind high walls",
+     "cells": 833,
+     "at": [
+      -3.563,
+      -7.137
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.521
+    },
+    {
+     "area": "GG:Z-GOLF",
+     "name": "Golf course greens",
+     "cells": 832,
+     "at": [
+      -6.738,
+      -7.288
+     ],
+     "barrier": "a wall",
+     "km2": 0.52
+    },
+    {
+     "area": "SS:Z-LODC",
+     "name": "The colony of flats",
+     "cells": 832,
+     "at": [
+      -0.113,
+      -3.237
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.52
+    },
+    {
+     "area": "KG:Z-CIVIL",
+     "name": "College and church compounds",
+     "cells": 779,
+     "at": [
+      -0.437,
+      5.588
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.487
+    },
+    {
+     "area": "SS:Z-AIRF",
+     "name": "The airfield",
+     "cells": 772,
+     "at": [
+      -1.688,
+      -2.937
+     ],
+     "barrier": "a wall",
+     "km2": 0.483
+    },
+    {
+     "area": "SS:Z-ARC",
+     "name": "Flats and office towers along the arc",
+     "cells": 754,
+     "at": [
+      -2.463,
+      -3.637
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.471
+    },
+    {
+     "area": "CP:Z-S",
+     "name": "Hotels and institutes",
+     "cells": 729,
+     "at": [
+      -0.988,
+      0.938
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.456
+    },
+    {
+     "area": "closed land of the map data",
+     "name": "closed land of the map data",
+     "cells": 724,
+     "at": [
+      -5.738,
+      -5.212
+     ],
+     "barrier": "a boundary wall (army or airport land of the map data)",
+     "km2": 0.453
+    },
+    {
+     "area": "CP:Z-E",
+     "name": "Barakhamba towers",
+     "cells": 706,
+     "at": [
+      -0.238,
+      1.512
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.441
+    },
+    {
+     "area": "SS:Z-STAD",
+     "name": "Rajdhani Stadium",
+     "cells": 625,
+     "at": [
+      0.137,
+      -3.288
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.391
+    },
+    {
+     "area": "SS:Z-JANG",
+     "name": "Colony houses",
+     "cells": 615,
+     "at": [
+      1.887,
+      -3.288
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.384
+    },
+    {
+     "area": "RL:Z-PAND",
+     "name": "Pandara Road and the colony by the golf course",
+     "cells": 581,
+     "at": [
+      0.313,
+      -1.237
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.363
+    },
+    {
+     "area": "HM:Z-GREEN",
+     "name": "Colony houses and shops",
+     "cells": 574,
+     "at": [
+      -1.163,
+      -4.988
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.359
+    },
+    {
+     "area": "JP:Z-TEMPLE",
+     "name": "The temple grounds",
+     "cells": 564,
+     "at": [
+      4.237,
+      -0.437
+     ],
+     "barrier": "a wall",
+     "km2": 0.353
+    },
+    {
+     "area": "PD:Z-DARYA",
+     "name": "Daryaganj grid",
+     "cells": 544,
+     "at": [
+      0.762,
+      3.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.34
+    },
+    {
+     "area": "gap5",
+     "name": "gap zone: airfield",
+     "cells": 537,
+     "at": [
+      -2.913,
+      -2.662
+     ],
+     "barrier": "a wall",
+     "km2": 0.336
+    },
+    {
+     "area": "SS:Z-KID",
+     "name": "Government flats",
+     "cells": 495,
+     "at": [
+      -2.238,
+      -3.637
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.309
+    },
+    {
+     "area": "ST:Z-PAH",
+     "name": "Paharganj lanes",
+     "cells": 490,
+     "at": [
+      -2.038,
+      2.963
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.306
+    },
+    {
+     "area": "SS:Z-SAFD",
+     "name": "Hospital back blocks",
+     "cells": 460,
+     "at": [
+      -2.238,
+      -4.287
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.288
+    },
+    {
+     "area": "SS:Z-NIZE",
+     "name": "The colony by the station",
+     "cells": 422,
+     "at": [
+      1.862,
+      -2.887
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.264
+    },
+    {
+     "area": "RL:Z-RACE",
+     "name": "The racecourse",
+     "cells": 420,
+     "at": [
+      -2.063,
+      -2.487
+     ],
+     "barrier": "a wall",
+     "km2": 0.263
+    },
+    {
+     "area": "PD:Z-FORT",
+     "name": "Red Fort and its lawns",
+     "cells": 410,
+     "at": [
+      1.012,
+      4.288
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.256
+    },
+    {
+     "area": "KG:Z-STN",
+     "name": "Old Delhi station and its yard",
+     "cells": 384,
+     "at": [
+      -0.812,
+      5.263
+     ],
+     "barrier": "a wall",
+     "km2": 0.24
+    },
+    {
+     "area": "GG:Z-AMB",
+     "name": "Border malls and hotels",
+     "cells": 371,
+     "at": [
+      -5.863,
+      -5.738
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.232
+    },
+    {
+     "area": "RL:Z-PRINCE",
+     "name": "The princely houses",
+     "cells": 366,
+     "at": [
+      -0.437,
+      -0.487
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.229
+    },
+    {
+     "area": "gap3",
+     "name": "gap zone: defence",
+     "cells": 343,
+     "at": [
+      -5.462,
+      -1.862
+     ],
+     "barrier": "a boundary wall (army or airport land of the map data)",
+     "km2": 0.214
+    },
+    {
+     "area": "KG:Z-MORI",
+     "name": "Mori Gate",
+     "cells": 323,
+     "at": [
+      -1.288,
+      5.238
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.202
+    },
+    {
+     "area": "GG:Z-DLF3",
+     "name": "Colony houses",
+     "cells": 321,
+     "at": [
+      -5.988,
+      -6.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.201
+    },
+    {
+     "area": "ST:Z-RLY",
+     "name": "Railway colonies",
+     "cells": 320,
+     "at": [
+      -1.413,
+      2.613
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.2
+    },
+    {
+     "area": "IT:Z-STAD",
+     "name": "Kotla Stadium and the Ring Road front",
+     "cells": 280,
+     "at": [
+      1.262,
+      2.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.175
+    },
+    {
+     "area": "SS:Z-RAIL",
+     "name": "rail_land: the station yard",
+     "cells": 260,
+     "at": [
+      2.313,
+      -3.387
+     ],
+     "barrier": "a wall",
+     "km2": 0.163
+    },
+    {
+     "area": "PD:Z-CIVIC",
+     "name": "Town Hall, the gardens and the bank row",
+     "cells": 254,
+     "at": [
+      -0.488,
+      5.013
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.159
+    },
+    {
+     "area": "GG:Z-TOLL",
+     "name": "Toll plaza yards",
+     "cells": 241,
+     "at": [
+      -7.713,
+      -7.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.151
+    },
+    {
+     "area": "RG:Z-CANT",
+     "name": "army land behind white walls (backdrop)",
+     "cells": 236,
+     "at": [
+      -4.363,
+      -1.213
+     ],
+     "barrier": "a wall",
+     "km2": 0.148
+    },
+    {
+     "area": "HM:Z-DEER",
+     "name": "Deer Park, behind its wall",
+     "cells": 229,
+     "at": [
+      -2.213,
+      -4.762
+     ],
+     "barrier": "a wall",
+     "km2": 0.143
+    },
+    {
+     "area": "RG:Z-KAROL",
+     "name": "Market streets behind the statue",
+     "cells": 218,
+     "at": [
+      -2.163,
+      2.963
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.136
+    },
+    {
+     "area": "GG:Z-PH2",
+     "name": "Colony houses",
+     "cells": 214,
+     "at": [
+      -6.763,
+      -6.738
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.134
+    },
+    {
+     "area": "PD:PD-S1",
+     "name": "Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+     "cells": 200,
+     "at": [
+      1.012,
+      4.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.125
+    },
+    {
+     "area": "JP:Z-SHAK",
+     "name": "Back lanes behind the den",
+     "cells": 186,
+     "at": [
+      4.413,
+      2.063
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.116
+    },
+    {
+     "area": "PD:Z-STN",
+     "name": "SPM Marg and the Old Delhi station wall",
+     "cells": 184,
+     "at": [
+      -1.038,
+      5.163
+     ],
+     "barrier": "a wall",
+     "km2": 0.115
+    },
+    {
+     "area": "IT:Z-IP",
+     "name": "IP Estate offices",
+     "cells": 171,
+     "at": [
+      1.512,
+      1.512
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.107
+    },
+    {
+     "area": "SS:Z-SKK",
+     "name": "The bus terminal",
+     "cells": 166,
+     "at": [
+      2.612,
+      -2.937
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.104
+    },
+    {
+     "area": "ST:Z-MINTO",
+     "name": "Minto Road quarters",
+     "cells": 152,
+     "at": [
+      -0.513,
+      2.713
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.095
+    },
+    {
+     "area": "CP:Z-N",
+     "name": "North of the Outer Circle",
+     "cells": 147,
+     "at": [
+      -1.488,
+      2.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.092
+    },
+    {
+     "area": "KG:Z-LOTH",
+     "name": "Lothian Road fronts",
+     "cells": 124,
+     "at": [
+      0.563,
+      5.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.078
+    },
+    {
+     "area": "CP:Z-MID",
+     "name": "Offices behind the circle",
+     "cells": 121,
+     "at": [
+      -0.738,
+      1.512
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.076
+    },
+    {
+     "area": "PD:Z-WEST",
+     "name": "The wholesale lanes west and north of Meethi Baoli",
+     "cells": 121,
+     "at": [
+      -1.013,
+      4.938
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.076
+    },
+    {
+     "area": "ST:Z-NABI",
+     "name": "Nabi Karim",
+     "cells": 119,
+     "at": [
+      -1.488,
+      3.763
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.074
+    },
+    {
+     "area": "ST:Z-NABI2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 115,
+     "at": [
+      -1.413,
+      4.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.072
+    },
+    {
+     "area": "CP:Z-W",
+     "name": "West of the circle",
+     "cells": 110,
+     "at": [
+      -1.513,
+      1.762
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.069
+    },
+    {
+     "area": "PD:Z-MID",
+     "name": "The lanes between the Chowk and Kagazi Bazaar",
+     "cells": 110,
+     "at": [
+      -0.388,
+      4.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.069
+    },
+    {
+     "area": "GG:Z-BACK",
+     "name": "Behind the towers",
+     "cells": 82,
+     "at": [
+      -6.238,
+      -6.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.051
+    },
+    {
+     "area": "PD:Z-WALL",
+     "name": "Asaf Ali Road front (the south wall line)",
+     "cells": 82,
+     "at": [
+      0.662,
+      3.037
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.051
+    },
+    {
+     "area": "ST:Z-WALL",
+     "name": "The wall line behind GB Road",
+     "cells": 81,
+     "at": [
+      -0.663,
+      4.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.051
+    },
+    {
+     "area": "PD:Z-MID2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 76,
+     "at": [
+      0.063,
+      4.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.048
+    },
+    {
+     "area": "IT:IT-S1",
+     "name": "The High Court on Sher Shah Road",
+     "cells": 69,
+     "at": [
+      0.512,
+      -0.487
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.043
+    },
+    {
+     "area": "KG:KG-S1",
+     "name": "Purana Yard",
+     "cells": 48,
+     "at": [
+      1.237,
+      5.313
+     ],
+     "barrier": "a wall",
+     "km2": 0.03
+    },
+    {
+     "area": "CP:Z-SW",
+     "name": "institutional_offices (backdrop)",
+     "cells": 36,
+     "at": [
+      -1.513,
+      1.412
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.023
+    },
+    {
+     "area": "RL:RL-S2",
+     "name": "Rajdhani Golf Club",
+     "cells": 2,
+     "at": [
+      1.063,
+      -1.787
+     ],
+     "barrier": "a wall",
+     "km2": 0.001
+    }
+   ],
+   "failures": [
+    {
+     "area": "green of the map data",
+     "name": "green of the map data",
+     "cells": 6899,
+     "at": [
+      -3.463,
+      -7.187
+     ],
+     "why": "open ground no player could enter",
+     "km2": 4.312
+    },
+    {
+     "area": "RG:Z-FOR",
+     "name": "The Central Ridge forest",
+     "cells": 5744,
+     "at": [
+      -4.288,
+      -1.037
+     ],
+     "why": "open ground no player could enter",
+     "km2": 3.59
+    },
+    {
+     "area": "gap0",
+     "name": "gap zone: forest",
+     "cells": 3931,
+     "at": [
+      -4.313,
+      -5.037
+     ],
+     "why": "open ground no player could enter",
+     "km2": 2.457
+    },
+    {
+     "area": "JP:Z-SOUTH",
+     "name": "River land",
+     "cells": 3453,
+     "at": [
+      3.213,
+      -1.287
+     ],
+     "why": "open ground no player could enter",
+     "km2": 2.158
+    },
+    {
+     "area": "IT:Z-RIVER",
+     "name": "The riverfront",
+     "cells": 2092,
+     "at": [
+      2.088,
+      0.237
+     ],
+     "why": "open ground no player could enter",
+     "km2": 1.308
+    },
+    {
+     "area": "JP:Z-KHADAR",
+     "name": "Floodplain fields",
+     "cells": 1956,
+     "at": [
+      2.963,
+      2.013
+     ],
+     "why": "open ground no player could enter",
+     "km2": 1.223
+    },
+    {
+     "area": "HM:Z-SVAN",
+     "name": "Sanjay Van",
+     "cells": 1226,
+     "at": [
+      -3.863,
+      -5.837
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.766
+    },
+    {
+     "area": "AR:Z-EAST",
+     "name": "Scrub and flats east of the expressway",
+     "cells": 1128,
+     "at": [
+      -5.213,
+      -3.362
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.705
+    },
+    {
+     "area": "AR:Z-RANG",
+     "name": "Rangpuri hill",
+     "cells": 1041,
+     "at": [
+      -6.438,
+      -5.187
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.651
+    },
+    {
+     "area": "KG:Z-RIV",
+     "name": "The river side",
+     "cells": 827,
+     "at": [
+      1.487,
+      5.738
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.517
+    },
+    {
+     "area": "gap2",
+     "name": "gap zone: forest",
+     "cells": 808,
+     "at": [
+      -3.238,
+      -7.238
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.505
+    },
+    {
+     "area": "gap1",
+     "name": "gap zone: forest",
+     "cells": 688,
+     "at": [
+      -5.488,
+      -5.137
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.43
+    },
+    {
+     "area": "PD:Z-RIVER",
+     "name": "Ring Road bund and Raj Ghat side",
+     "cells": 328,
+     "at": [
+      1.262,
+      3.162
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.205
+    },
+    {
+     "area": "RL:Z-LODHI",
+     "name": "Lodhi Garden",
+     "cells": 258,
+     "at": [
+      -0.638,
+      -2.437
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.161
+    },
+    {
+     "area": "KG:Z-QUD",
+     "name": "Qudsia Bagh and the stack",
+     "cells": 257,
+     "at": [
+      -0.163,
+      6.263
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.161
+    },
+    {
+     "area": "SS:Z-TOMB",
+     "name": "The tomb gardens",
+     "cells": 202,
+     "at": [
+      1.512,
+      -2.287
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.126
+    },
+    {
+     "area": "RG:Z-POLO",
+     "name": "The garden and the polo ground",
+     "cells": 197,
+     "at": [
+      -3.813,
+      0.762
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.123
+    },
+    {
+     "area": "RG:Z-TALK",
+     "name": "Talkatora gardens",
+     "cells": 115,
+     "at": [
+      -3.288,
+      1.213
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.072
+    }
+   ]
+  },
+  "bike": {
+   "cells": 173854,
+   "reached": 25021,
+   "reachedKm2": 15.638,
+   "behindWater": 5195,
+   "behindAWallOrFence": 26398,
+   "behindBuildings": 83823,
+   "openGroundShutToThisMode": 0,
+   "notReached": 33417,
+   "exceptions": [
+    {
+     "area": "buildings",
+     "name": "buildings",
+     "cells": 40713,
+     "at": [
+      -7.838,
+      -7.613
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 25.446
+    },
+    {
+     "area": "AR:Z-AIR",
+     "name": "Airside",
+     "cells": 12408,
+     "at": [
+      -9.288,
+      -4.437
+     ],
+     "barrier": "a boundary wall (army or airport land of the map data)",
+     "km2": 7.755
+    },
+    {
+     "area": "RL:Z-BUNG",
+     "name": "Lutyens bungalows, behind the hedges",
+     "cells": 6374,
+     "at": [
+      -1.888,
+      -2.338
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 3.984
+    },
+    {
+     "area": "water",
+     "name": "the river, ponds and tanks",
+     "cells": 5195,
+     "at": [
+      -3.413,
+      -7.187
+     ],
+     "barrier": "water",
+     "km2": 3.247
+    },
+    {
+     "area": "RG:Z-QTR",
+     "name": "Quarters and hospital blocks",
+     "cells": 2239,
+     "at": [
+      -2.088,
+      1.113
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 1.399
+    },
+    {
+     "area": "IT:Z-MANDI",
+     "name": "Babu Colony, theatres and colleges",
+     "cells": 2219,
+     "at": [
+      0.338,
+      1.363
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 1.387
+    },
+    {
+     "area": "RL:Z-NORTH",
+     "name": "Hotels and institutes",
+     "cells": 1674,
+     "at": [
+      -0.138,
+      0.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 1.046
+    },
+    {
+     "area": "gap4",
+     "name": "gap zone: compound",
+     "cells": 1530,
+     "at": [
+      -4.212,
+      -2.287
+     ],
+     "barrier": "a wall",
+     "km2": 0.956
+    },
+    {
+     "area": "SS:Z-SEXT",
+     "name": "South Extension, behind walls",
+     "cells": 1470,
+     "at": [
+      -1.013,
+      -4.287
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.919
+    },
+    {
+     "area": "JP:Z-EAST",
+     "name": "Roofs below the bund",
+     "cells": 1384,
+     "at": [
+      3.588,
+      2.338
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.865
+    },
+    {
+     "area": "HM:Z-MEHV",
+     "name": "Mehrauli village lanes",
+     "cells": 1353,
+     "at": [
+      -3.313,
+      -7.087
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.846
+    },
+    {
+     "area": "RL:Z-SEC",
+     "name": "The Secretariat blocks",
+     "cells": 1306,
+     "at": [
+      -2.388,
+      -0.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.816
+    },
+    {
+     "area": "AR:Z-CANTT",
+     "name": "Cantonment, behind its white wall",
+     "cells": 1281,
+     "at": [
+      -5.363,
+      -3.163
+     ],
+     "barrier": "a wall",
+     "km2": 0.801
+    },
+    {
+     "area": "GG:Z-UDYOG",
+     "name": "Sheds and office blocks across the expressway",
+     "cells": 1248,
+     "at": [
+      -7.888,
+      -6.937
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.78
+    },
+    {
+     "area": "ST:Z-YARD",
+     "name": "New Delhi station and the yards",
+     "cells": 1228,
+     "at": [
+      -1.038,
+      2.613
+     ],
+     "barrier": "a wall",
+     "km2": 0.768
+    },
+    {
+     "area": "RL:Z-GOLF",
+     "name": "The golf course",
+     "cells": 1192,
+     "at": [
+      0.512,
+      -2.237
+     ],
+     "barrier": "a wall",
+     "km2": 0.745
+    },
+    {
+     "area": "RL:Z-EST",
+     "name": "The President's Estate",
+     "cells": 1192,
+     "at": [
+      -3.213,
+      -0.487
+     ],
+     "barrier": "a wall",
+     "km2": 0.745
+    },
+    {
+     "area": "HM:Z-LADO",
+     "name": "Colony houses and the golf course wall",
+     "cells": 1135,
+     "at": [
+      -2.088,
+      -6.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.709
+    },
+    {
+     "area": "AR:Z-MAH",
+     "name": "Village lanes behind the strip",
+     "cells": 1113,
+     "at": [
+      -5.613,
+      -5.162
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.696
+    },
+    {
+     "area": "IT:Z-EXPO",
+     "name": "The exhibition grounds",
+     "cells": 1085,
+     "at": [
+      1.737,
+      -0.037
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.678
+    },
+    {
+     "area": "gap7",
+     "name": "gap zone: farm",
+     "cells": 1062,
+     "at": [
+      -4.888,
+      -6.137
+     ],
+     "barrier": "a wall",
+     "km2": 0.664
+    },
+    {
+     "area": "PD:Z-SOUTH",
+     "name": "The lanes south of Kagazi Bazaar",
+     "cells": 1058,
+     "at": [
+      0.287,
+      3.138
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.661
+    },
+    {
+     "area": "RL:Z-INST",
+     "name": "Lodhi Estate and the institutes",
+     "cells": 1046,
+     "at": [
+      -0.538,
+      -2.437
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.654
+    },
+    {
+     "area": "JP:Z-PPG",
+     "name": "Colony flats along the loop",
+     "cells": 1018,
+     "at": [
+      5.188,
+      0.537
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.636
+    },
+    {
+     "area": "SS:Z-LODC",
+     "name": "The colony of flats",
+     "cells": 884,
+     "at": [
+      -0.113,
+      -3.237
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.553
+    },
+    {
+     "area": "IT:Z-FORT",
+     "name": "Purana Qila and the zoo",
+     "cells": 846,
+     "at": [
+      1.262,
+      -0.937
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.529
+    },
+    {
+     "area": "GG:Z-GOLF",
+     "name": "Golf course greens",
+     "cells": 844,
+     "at": [
+      -6.738,
+      -7.288
+     ],
+     "barrier": "a wall",
+     "km2": 0.528
+    },
+    {
+     "area": "IT:Z-COURT",
+     "name": "The courts and Tilak Marg",
+     "cells": 844,
+     "at": [
+      0.588,
+      -0.237
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.528
+    },
+    {
+     "area": "HM:Z-IIT",
+     "name": "The institute, behind its wall",
+     "cells": 842,
+     "at": [
+      -2.063,
+      -5.462
+     ],
+     "barrier": "a wall",
+     "km2": 0.526
+    },
+    {
+     "area": "HM:Z-FARM",
+     "name": "Farmhouses behind high walls",
+     "cells": 833,
+     "at": [
+      -3.563,
+      -7.137
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.521
+    },
+    {
+     "area": "RL:Z-PRINCE",
+     "name": "The princely houses",
+     "cells": 825,
+     "at": [
+      -0.437,
+      -0.487
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.516
+    },
+    {
+     "area": "KG:Z-CIVIL",
+     "name": "College and church compounds",
+     "cells": 779,
+     "at": [
+      -0.437,
+      5.588
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.487
+    },
+    {
+     "area": "SS:Z-AIRF",
+     "name": "The airfield",
+     "cells": 772,
+     "at": [
+      -1.688,
+      -2.937
+     ],
+     "barrier": "a wall",
+     "km2": 0.483
+    },
+    {
+     "area": "SS:Z-ARC",
+     "name": "Flats and office towers along the arc",
+     "cells": 754,
+     "at": [
+      -2.463,
+      -3.637
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.471
+    },
+    {
+     "area": "CP:Z-S",
+     "name": "Hotels and institutes",
+     "cells": 729,
+     "at": [
+      -0.988,
+      0.938
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.456
+    },
+    {
+     "area": "closed land of the map data",
+     "name": "closed land of the map data",
+     "cells": 724,
+     "at": [
+      -5.738,
+      -5.212
+     ],
+     "barrier": "a boundary wall (army or airport land of the map data)",
+     "km2": 0.453
+    },
+    {
+     "area": "CP:Z-E",
+     "name": "Barakhamba towers",
+     "cells": 706,
+     "at": [
+      -0.238,
+      1.512
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.441
+    },
+    {
+     "area": "SS:Z-STAD",
+     "name": "Rajdhani Stadium",
+     "cells": 625,
+     "at": [
+      0.137,
+      -3.288
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.391
+    },
+    {
+     "area": "SS:Z-JANG",
+     "name": "Colony houses",
+     "cells": 615,
+     "at": [
+      1.887,
+      -3.288
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.384
+    },
+    {
+     "area": "RL:Z-PAND",
+     "name": "Pandara Road and the colony by the golf course",
+     "cells": 581,
+     "at": [
+      0.313,
+      -1.237
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.363
+    },
+    {
+     "area": "HM:Z-GREEN",
+     "name": "Colony houses and shops",
+     "cells": 574,
+     "at": [
+      -1.163,
+      -4.988
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.359
+    },
+    {
+     "area": "JP:Z-TEMPLE",
+     "name": "The temple grounds",
+     "cells": 564,
+     "at": [
+      4.237,
+      -0.437
+     ],
+     "barrier": "a wall",
+     "km2": 0.353
+    },
+    {
+     "area": "PD:Z-DARYA",
+     "name": "Daryaganj grid",
+     "cells": 544,
+     "at": [
+      0.762,
+      3.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.34
+    },
+    {
+     "area": "gap5",
+     "name": "gap zone: airfield",
+     "cells": 537,
+     "at": [
+      -2.913,
+      -2.662
+     ],
+     "barrier": "a wall",
+     "km2": 0.336
+    },
+    {
+     "area": "SS:Z-KID",
+     "name": "Government flats",
+     "cells": 495,
+     "at": [
+      -2.238,
+      -3.637
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.309
+    },
+    {
+     "area": "ST:Z-PAH",
+     "name": "Paharganj lanes",
+     "cells": 490,
+     "at": [
+      -2.038,
+      2.963
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.306
+    },
+    {
+     "area": "SS:Z-SAFD",
+     "name": "Hospital back blocks",
+     "cells": 475,
+     "at": [
+      -2.238,
+      -4.287
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.297
+    },
+    {
+     "area": "SS:Z-NIZE",
+     "name": "The colony by the station",
+     "cells": 422,
+     "at": [
+      1.862,
+      -2.887
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.264
+    },
+    {
+     "area": "RL:Z-RACE",
+     "name": "The racecourse",
+     "cells": 420,
+     "at": [
+      -2.063,
+      -2.487
+     ],
+     "barrier": "a wall",
+     "km2": 0.263
+    },
+    {
+     "area": "PD:Z-FORT",
+     "name": "Red Fort and its lawns",
+     "cells": 410,
+     "at": [
+      1.012,
+      4.288
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.256
+    },
+    {
+     "area": "KG:Z-STN",
+     "name": "Old Delhi station and its yard",
+     "cells": 384,
+     "at": [
+      -0.812,
+      5.263
+     ],
+     "barrier": "a wall",
+     "km2": 0.24
+    },
+    {
+     "area": "GG:Z-AMB",
+     "name": "Border malls and hotels",
+     "cells": 371,
+     "at": [
+      -5.863,
+      -5.738
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.232
+    },
+    {
+     "area": "HM:Z-DEER",
+     "name": "Deer Park, behind its wall",
+     "cells": 345,
+     "at": [
+      -2.213,
+      -4.762
+     ],
+     "barrier": "a wall",
+     "km2": 0.216
+    },
+    {
+     "area": "gap3",
+     "name": "gap zone: defence",
+     "cells": 343,
+     "at": [
+      -5.462,
+      -1.862
+     ],
+     "barrier": "a boundary wall (army or airport land of the map data)",
+     "km2": 0.214
+    },
+    {
+     "area": "KG:Z-MORI",
+     "name": "Mori Gate",
+     "cells": 323,
+     "at": [
+      -1.288,
+      5.238
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.202
+    },
+    {
+     "area": "GG:Z-DLF3",
+     "name": "Colony houses",
+     "cells": 321,
+     "at": [
+      -5.988,
+      -6.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.201
+    },
+    {
+     "area": "ST:Z-RLY",
+     "name": "Railway colonies",
+     "cells": 320,
+     "at": [
+      -1.413,
+      2.613
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.2
+    },
+    {
+     "area": "RG:Z-KAROL",
+     "name": "Market streets behind the statue",
+     "cells": 290,
+     "at": [
+      -2.163,
+      2.963
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.181
+    },
+    {
+     "area": "IT:Z-STAD",
+     "name": "Kotla Stadium and the Ring Road front",
+     "cells": 280,
+     "at": [
+      1.262,
+      2.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.175
+    },
+    {
+     "area": "PD:Z-CIVIC",
+     "name": "Town Hall, the gardens and the bank row",
+     "cells": 268,
+     "at": [
+      -0.488,
+      5.013
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.168
+    },
+    {
+     "area": "SS:Z-RAIL",
+     "name": "rail_land: the station yard",
+     "cells": 260,
+     "at": [
+      2.313,
+      -3.387
+     ],
+     "barrier": "a wall",
+     "km2": 0.163
+    },
+    {
+     "area": "GG:Z-TOLL",
+     "name": "Toll plaza yards",
+     "cells": 241,
+     "at": [
+      -7.713,
+      -7.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.151
+    },
+    {
+     "area": "RG:Z-CANT",
+     "name": "army land behind white walls (backdrop)",
+     "cells": 236,
+     "at": [
+      -4.363,
+      -1.213
+     ],
+     "barrier": "a wall",
+     "km2": 0.148
+    },
+    {
+     "area": "GG:Z-PH2",
+     "name": "Colony houses",
+     "cells": 214,
+     "at": [
+      -6.763,
+      -6.738
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.134
+    },
+    {
+     "area": "PD:PD-S1",
+     "name": "Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+     "cells": 200,
+     "at": [
+      1.012,
+      4.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.125
+    },
+    {
+     "area": "JP:Z-SHAK",
+     "name": "Back lanes behind the den",
+     "cells": 186,
+     "at": [
+      4.413,
+      2.063
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.116
+    },
+    {
+     "area": "PD:Z-STN",
+     "name": "SPM Marg and the Old Delhi station wall",
+     "cells": 184,
+     "at": [
+      -1.038,
+      5.163
+     ],
+     "barrier": "a wall",
+     "km2": 0.115
+    },
+    {
+     "area": "IT:Z-IP",
+     "name": "IP Estate offices",
+     "cells": 171,
+     "at": [
+      1.512,
+      1.512
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.107
+    },
+    {
+     "area": "SS:Z-SKK",
+     "name": "The bus terminal",
+     "cells": 166,
+     "at": [
+      2.612,
+      -2.937
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.104
+    },
+    {
+     "area": "ST:Z-MINTO",
+     "name": "Minto Road quarters",
+     "cells": 152,
+     "at": [
+      -0.513,
+      2.713
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.095
+    },
+    {
+     "area": "CP:Z-N",
+     "name": "North of the Outer Circle",
+     "cells": 147,
+     "at": [
+      -1.488,
+      2.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.092
+    },
+    {
+     "area": "KG:Z-LOTH",
+     "name": "Lothian Road fronts",
+     "cells": 124,
+     "at": [
+      0.563,
+      5.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.078
+    },
+    {
+     "area": "ST:Z-WALL",
+     "name": "The wall line behind GB Road",
+     "cells": 122,
+     "at": [
+      -0.613,
+      4.037
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.076
+    },
+    {
+     "area": "CP:Z-MID",
+     "name": "Offices behind the circle",
+     "cells": 121,
+     "at": [
+      -0.738,
+      1.512
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.076
+    },
+    {
+     "area": "PD:Z-WEST",
+     "name": "The wholesale lanes west and north of Meethi Baoli",
+     "cells": 121,
+     "at": [
+      -1.013,
+      4.938
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.076
+    },
+    {
+     "area": "ST:Z-NABI",
+     "name": "Nabi Karim",
+     "cells": 119,
+     "at": [
+      -1.488,
+      3.763
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.074
+    },
+    {
+     "area": "ST:Z-NABI2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 115,
+     "at": [
+      -1.413,
+      4.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.072
+    },
+    {
+     "area": "CP:Z-W",
+     "name": "West of the circle",
+     "cells": 110,
+     "at": [
+      -1.513,
+      1.762
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.069
+    },
+    {
+     "area": "PD:Z-MID",
+     "name": "The lanes between the Chowk and Kagazi Bazaar",
+     "cells": 110,
+     "at": [
+      -0.388,
+      4.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.069
+    },
+    {
+     "area": "PD:Z-WALL",
+     "name": "Asaf Ali Road front (the south wall line)",
+     "cells": 102,
+     "at": [
+      0.662,
+      3.037
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.064
+    },
+    {
+     "area": "GG:Z-BACK",
+     "name": "Behind the towers",
+     "cells": 82,
+     "at": [
+      -6.238,
+      -6.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.051
+    },
+    {
+     "area": "PD:Z-MID2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 76,
+     "at": [
+      0.063,
+      4.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.048
+    },
+    {
+     "area": "IT:IT-S1",
+     "name": "The High Court on Sher Shah Road",
+     "cells": 69,
+     "at": [
+      0.512,
+      -0.487
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.043
+    },
+    {
+     "area": "KG:KG-S1",
+     "name": "Purana Yard",
+     "cells": 48,
+     "at": [
+      1.237,
+      5.313
+     ],
+     "barrier": "a wall",
+     "km2": 0.03
+    },
+    {
+     "area": "CP:Z-SW",
+     "name": "institutional_offices (backdrop)",
+     "cells": 36,
+     "at": [
+      -1.513,
+      1.412
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.023
+    },
+    {
+     "area": "RL:RL-S2",
+     "name": "Rajdhani Golf Club",
+     "cells": 2,
+     "at": [
+      1.063,
+      -1.787
+     ],
+     "barrier": "a wall",
+     "km2": 0.001
+    }
+   ],
+   "failures": [
+    {
+     "area": "green of the map data",
+     "name": "green of the map data",
+     "cells": 8171,
+     "at": [
+      -3.463,
+      -7.187
+     ],
+     "why": "open ground no player could enter",
+     "km2": 5.107
+    },
+    {
+     "area": "RG:Z-FOR",
+     "name": "The Central Ridge forest",
+     "cells": 5963,
+     "at": [
+      -4.288,
+      -1.037
+     ],
+     "why": "open ground no player could enter",
+     "km2": 3.727
+    },
+    {
+     "area": "gap0",
+     "name": "gap zone: forest",
+     "cells": 3931,
+     "at": [
+      -4.313,
+      -5.037
+     ],
+     "why": "open ground no player could enter",
+     "km2": 2.457
+    },
+    {
+     "area": "JP:Z-SOUTH",
+     "name": "River land",
+     "cells": 3527,
+     "at": [
+      3.213,
+      -1.287
+     ],
+     "why": "open ground no player could enter",
+     "km2": 2.204
+    },
+    {
+     "area": "JP:Z-KHADAR",
+     "name": "Floodplain fields",
+     "cells": 2209,
+     "at": [
+      2.963,
+      2.013
+     ],
+     "why": "open ground no player could enter",
+     "km2": 1.381
+    },
+    {
+     "area": "IT:Z-RIVER",
+     "name": "The riverfront",
+     "cells": 2092,
+     "at": [
+      2.088,
+      0.237
+     ],
+     "why": "open ground no player could enter",
+     "km2": 1.308
+    },
+    {
+     "area": "HM:Z-SVAN",
+     "name": "Sanjay Van",
+     "cells": 1353,
+     "at": [
+      -3.863,
+      -5.837
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.846
+    },
+    {
+     "area": "AR:Z-EAST",
+     "name": "Scrub and flats east of the expressway",
+     "cells": 1128,
+     "at": [
+      -5.213,
+      -3.362
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.705
+    },
+    {
+     "area": "AR:Z-RANG",
+     "name": "Rangpuri hill",
+     "cells": 1041,
+     "at": [
+      -6.438,
+      -5.187
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.651
+    },
+    {
+     "area": "KG:Z-RIV",
+     "name": "The river side",
+     "cells": 827,
+     "at": [
+      1.487,
+      5.738
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.517
+    },
+    {
+     "area": "gap2",
+     "name": "gap zone: forest",
+     "cells": 808,
+     "at": [
+      -3.238,
+      -7.238
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.505
+    },
+    {
+     "area": "gap1",
+     "name": "gap zone: forest",
+     "cells": 688,
+     "at": [
+      -5.488,
+      -5.137
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.43
+    },
+    {
+     "area": "SS:Z-TOMB",
+     "name": "The tomb gardens",
+     "cells": 389,
+     "at": [
+      1.512,
+      -2.287
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.243
+    },
+    {
+     "area": "RL:Z-LODHI",
+     "name": "Lodhi Garden",
+     "cells": 387,
+     "at": [
+      -0.638,
+      -2.437
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.242
+    },
+    {
+     "area": "PD:Z-RIVER",
+     "name": "Ring Road bund and Raj Ghat side",
+     "cells": 334,
+     "at": [
+      1.213,
+      3.063
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.209
+    },
+    {
+     "area": "KG:Z-QUD",
+     "name": "Qudsia Bagh and the stack",
+     "cells": 257,
+     "at": [
+      -0.163,
+      6.263
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.161
+    },
+    {
+     "area": "RG:Z-POLO",
+     "name": "The garden and the polo ground",
+     "cells": 197,
+     "at": [
+      -3.813,
+      0.762
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.123
+    },
+    {
+     "area": "RG:Z-TALK",
+     "name": "Talkatora gardens",
+     "cells": 115,
+     "at": [
+      -3.288,
+      1.213
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.072
+    }
+   ]
+  },
+  "car": {
+   "cells": 173854,
+   "reached": 20006,
+   "reachedKm2": 12.504,
+   "behindWater": 5196,
+   "behindAWallOrFence": 26555,
+   "behindBuildings": 88342,
+   "openGroundShutToThisMode": 0,
+   "notReached": 33755,
+   "exceptions": [
+    {
+     "area": "buildings",
+     "name": "buildings",
+     "cells": 44410,
+     "at": [
+      -7.838,
+      -7.613
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 27.756
+    },
+    {
+     "area": "AR:Z-AIR",
+     "name": "Airside",
+     "cells": 12408,
+     "at": [
+      -9.288,
+      -4.437
+     ],
+     "barrier": "a boundary wall (army or airport land of the map data)",
+     "km2": 7.755
+    },
+    {
+     "area": "RL:Z-BUNG",
+     "name": "Lutyens bungalows, behind the hedges",
+     "cells": 6375,
+     "at": [
+      -1.888,
+      -2.338
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 3.984
+    },
+    {
+     "area": "water",
+     "name": "the river, ponds and tanks",
+     "cells": 5196,
+     "at": [
+      -3.413,
+      -7.187
+     ],
+     "barrier": "water",
+     "km2": 3.248
+    },
+    {
+     "area": "IT:Z-MANDI",
+     "name": "Babu Colony, theatres and colleges",
+     "cells": 2300,
+     "at": [
+      0.338,
+      1.363
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 1.438
+    },
+    {
+     "area": "RG:Z-QTR",
+     "name": "Quarters and hospital blocks",
+     "cells": 2239,
+     "at": [
+      -2.088,
+      1.113
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 1.399
+    },
+    {
+     "area": "RL:Z-NORTH",
+     "name": "Hotels and institutes",
+     "cells": 1676,
+     "at": [
+      -0.187,
+      0.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 1.048
+    },
+    {
+     "area": "gap4",
+     "name": "gap zone: compound",
+     "cells": 1530,
+     "at": [
+      -4.212,
+      -2.287
+     ],
+     "barrier": "a wall",
+     "km2": 0.956
+    },
+    {
+     "area": "SS:Z-SEXT",
+     "name": "South Extension, behind walls",
+     "cells": 1489,
+     "at": [
+      -1.013,
+      -4.287
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.931
+    },
+    {
+     "area": "JP:Z-EAST",
+     "name": "Roofs below the bund",
+     "cells": 1384,
+     "at": [
+      3.588,
+      2.338
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.865
+    },
+    {
+     "area": "HM:Z-MEHV",
+     "name": "Mehrauli village lanes",
+     "cells": 1372,
+     "at": [
+      -3.313,
+      -7.087
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.858
+    },
+    {
+     "area": "ST:Z-YARD",
+     "name": "New Delhi station and the yards",
+     "cells": 1349,
+     "at": [
+      -1.038,
+      2.613
+     ],
+     "barrier": "a wall",
+     "km2": 0.843
+    },
+    {
+     "area": "RL:Z-SEC",
+     "name": "The Secretariat blocks",
+     "cells": 1306,
+     "at": [
+      -2.388,
+      -0.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.816
+    },
+    {
+     "area": "AR:Z-CANTT",
+     "name": "Cantonment, behind its white wall",
+     "cells": 1281,
+     "at": [
+      -5.363,
+      -3.163
+     ],
+     "barrier": "a wall",
+     "km2": 0.801
+    },
+    {
+     "area": "GG:Z-UDYOG",
+     "name": "Sheds and office blocks across the expressway",
+     "cells": 1248,
+     "at": [
+      -7.888,
+      -6.937
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.78
+    },
+    {
+     "area": "RL:Z-GOLF",
+     "name": "The golf course",
+     "cells": 1192,
+     "at": [
+      0.512,
+      -2.237
+     ],
+     "barrier": "a wall",
+     "km2": 0.745
+    },
+    {
+     "area": "RL:Z-EST",
+     "name": "The President's Estate",
+     "cells": 1192,
+     "at": [
+      -3.213,
+      -0.487
+     ],
+     "barrier": "a wall",
+     "km2": 0.745
+    },
+    {
+     "area": "HM:Z-LADO",
+     "name": "Colony houses and the golf course wall",
+     "cells": 1135,
+     "at": [
+      -2.088,
+      -6.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.709
+    },
+    {
+     "area": "AR:Z-MAH",
+     "name": "Village lanes behind the strip",
+     "cells": 1113,
+     "at": [
+      -5.613,
+      -5.162
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.696
+    },
+    {
+     "area": "PD:Z-SOUTH",
+     "name": "The lanes south of Kagazi Bazaar",
+     "cells": 1098,
+     "at": [
+      0.287,
+      3.138
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.686
+    },
+    {
+     "area": "IT:Z-EXPO",
+     "name": "The exhibition grounds",
+     "cells": 1085,
+     "at": [
+      1.737,
+      -0.037
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.678
+    },
+    {
+     "area": "gap7",
+     "name": "gap zone: farm",
+     "cells": 1062,
+     "at": [
+      -4.888,
+      -6.137
+     ],
+     "barrier": "a wall",
+     "km2": 0.664
+    },
+    {
+     "area": "RL:Z-INST",
+     "name": "Lodhi Estate and the institutes",
+     "cells": 1046,
+     "at": [
+      -0.538,
+      -2.437
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.654
+    },
+    {
+     "area": "JP:Z-PPG",
+     "name": "Colony flats along the loop",
+     "cells": 1018,
+     "at": [
+      5.188,
+      0.537
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.636
+    },
+    {
+     "area": "RL:Z-PRINCE",
+     "name": "The princely houses",
+     "cells": 980,
+     "at": [
+      -0.437,
+      -0.487
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.613
+    },
+    {
+     "area": "SS:Z-LODC",
+     "name": "The colony of flats",
+     "cells": 884,
+     "at": [
+      -0.113,
+      -3.237
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.553
+    },
+    {
+     "area": "IT:Z-FORT",
+     "name": "Purana Qila and the zoo",
+     "cells": 846,
+     "at": [
+      1.262,
+      -0.937
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.529
+    },
+    {
+     "area": "GG:Z-GOLF",
+     "name": "Golf course greens",
+     "cells": 844,
+     "at": [
+      -6.738,
+      -7.288
+     ],
+     "barrier": "a wall",
+     "km2": 0.528
+    },
+    {
+     "area": "IT:Z-COURT",
+     "name": "The courts and Tilak Marg",
+     "cells": 844,
+     "at": [
+      0.588,
+      -0.237
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.528
+    },
+    {
+     "area": "HM:Z-IIT",
+     "name": "The institute, behind its wall",
+     "cells": 842,
+     "at": [
+      -2.063,
+      -5.462
+     ],
+     "barrier": "a wall",
+     "km2": 0.526
+    },
+    {
+     "area": "HM:Z-FARM",
+     "name": "Farmhouses behind high walls",
+     "cells": 833,
+     "at": [
+      -3.563,
+      -7.137
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.521
+    },
+    {
+     "area": "KG:Z-CIVIL",
+     "name": "College and church compounds",
+     "cells": 788,
+     "at": [
+      -0.437,
+      5.588
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.493
+    },
+    {
+     "area": "CP:Z-E",
+     "name": "Barakhamba towers",
+     "cells": 773,
+     "at": [
+      -0.238,
+      1.512
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.483
+    },
+    {
+     "area": "SS:Z-AIRF",
+     "name": "The airfield",
+     "cells": 772,
+     "at": [
+      -1.688,
+      -2.937
+     ],
+     "barrier": "a wall",
+     "km2": 0.483
+    },
+    {
+     "area": "SS:Z-ARC",
+     "name": "Flats and office towers along the arc",
+     "cells": 754,
+     "at": [
+      -2.463,
+      -3.637
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.471
+    },
+    {
+     "area": "CP:Z-S",
+     "name": "Hotels and institutes",
+     "cells": 754,
+     "at": [
+      -0.988,
+      0.938
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.471
+    },
+    {
+     "area": "closed land of the map data",
+     "name": "closed land of the map data",
+     "cells": 724,
+     "at": [
+      -5.738,
+      -5.212
+     ],
+     "barrier": "a boundary wall (army or airport land of the map data)",
+     "km2": 0.453
+    },
+    {
+     "area": "SS:Z-STAD",
+     "name": "Rajdhani Stadium",
+     "cells": 625,
+     "at": [
+      0.137,
+      -3.288
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.391
+    },
+    {
+     "area": "SS:Z-JANG",
+     "name": "Colony houses",
+     "cells": 615,
+     "at": [
+      1.887,
+      -3.288
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.384
+    },
+    {
+     "area": "HM:Z-GREEN",
+     "name": "Colony houses and shops",
+     "cells": 592,
+     "at": [
+      -1.163,
+      -4.988
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.37
+    },
+    {
+     "area": "RL:Z-PAND",
+     "name": "Pandara Road and the colony by the golf course",
+     "cells": 581,
+     "at": [
+      0.313,
+      -1.237
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.363
+    },
+    {
+     "area": "JP:Z-TEMPLE",
+     "name": "The temple grounds",
+     "cells": 564,
+     "at": [
+      4.237,
+      -0.437
+     ],
+     "barrier": "a wall",
+     "km2": 0.353
+    },
+    {
+     "area": "PD:Z-DARYA",
+     "name": "Daryaganj grid",
+     "cells": 557,
+     "at": [
+      0.762,
+      3.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.348
+    },
+    {
+     "area": "ST:Z-PAH",
+     "name": "Paharganj lanes",
+     "cells": 543,
+     "at": [
+      -2.038,
+      2.963
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.339
+    },
+    {
+     "area": "gap5",
+     "name": "gap zone: airfield",
+     "cells": 537,
+     "at": [
+      -2.913,
+      -2.662
+     ],
+     "barrier": "a wall",
+     "km2": 0.336
+    },
+    {
+     "area": "SS:Z-KID",
+     "name": "Government flats",
+     "cells": 506,
+     "at": [
+      -2.238,
+      -3.637
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.316
+    },
+    {
+     "area": "SS:Z-SAFD",
+     "name": "Hospital back blocks",
+     "cells": 475,
+     "at": [
+      -2.238,
+      -4.287
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.297
+    },
+    {
+     "area": "SS:Z-NIZE",
+     "name": "The colony by the station",
+     "cells": 424,
+     "at": [
+      1.862,
+      -2.887
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.265
+    },
+    {
+     "area": "RL:Z-RACE",
+     "name": "The racecourse",
+     "cells": 420,
+     "at": [
+      -2.063,
+      -2.487
+     ],
+     "barrier": "a wall",
+     "km2": 0.263
+    },
+    {
+     "area": "PD:Z-FORT",
+     "name": "Red Fort and its lawns",
+     "cells": 410,
+     "at": [
+      1.012,
+      4.288
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.256
+    },
+    {
+     "area": "KG:Z-STN",
+     "name": "Old Delhi station and its yard",
+     "cells": 386,
+     "at": [
+      -0.812,
+      5.263
+     ],
+     "barrier": "a wall",
+     "km2": 0.241
+    },
+    {
+     "area": "HM:Z-DEER",
+     "name": "Deer Park, behind its wall",
+     "cells": 373,
+     "at": [
+      -2.213,
+      -4.762
+     ],
+     "barrier": "a wall",
+     "km2": 0.233
+    },
+    {
+     "area": "GG:Z-AMB",
+     "name": "Border malls and hotels",
+     "cells": 371,
+     "at": [
+      -5.863,
+      -5.738
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.232
+    },
+    {
+     "area": "gap3",
+     "name": "gap zone: defence",
+     "cells": 343,
+     "at": [
+      -5.462,
+      -1.862
+     ],
+     "barrier": "a boundary wall (army or airport land of the map data)",
+     "km2": 0.214
+    },
+    {
+     "area": "ST:Z-RLY",
+     "name": "Railway colonies",
+     "cells": 340,
+     "at": [
+      -1.413,
+      2.613
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.213
+    },
+    {
+     "area": "KG:Z-MORI",
+     "name": "Mori Gate",
+     "cells": 323,
+     "at": [
+      -1.288,
+      5.238
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.202
+    },
+    {
+     "area": "GG:Z-DLF3",
+     "name": "Colony houses",
+     "cells": 321,
+     "at": [
+      -5.988,
+      -6.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.201
+    },
+    {
+     "area": "PD:Z-CIVIC",
+     "name": "Town Hall, the gardens and the bank row",
+     "cells": 318,
+     "at": [
+      -0.488,
+      5.013
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.199
+    },
+    {
+     "area": "RG:Z-KAROL",
+     "name": "Market streets behind the statue",
+     "cells": 290,
+     "at": [
+      -2.163,
+      2.963
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.181
+    },
+    {
+     "area": "IT:Z-STAD",
+     "name": "Kotla Stadium and the Ring Road front",
+     "cells": 280,
+     "at": [
+      1.262,
+      2.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.175
+    },
+    {
+     "area": "SS:Z-RAIL",
+     "name": "rail_land: the station yard",
+     "cells": 260,
+     "at": [
+      2.313,
+      -3.387
+     ],
+     "barrier": "a wall",
+     "km2": 0.163
+    },
+    {
+     "area": "GG:Z-TOLL",
+     "name": "Toll plaza yards",
+     "cells": 241,
+     "at": [
+      -7.713,
+      -7.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.151
+    },
+    {
+     "area": "RG:Z-CANT",
+     "name": "army land behind white walls (backdrop)",
+     "cells": 236,
+     "at": [
+      -4.363,
+      -1.213
+     ],
+     "barrier": "a wall",
+     "km2": 0.148
+    },
+    {
+     "area": "GG:Z-PH2",
+     "name": "Colony houses",
+     "cells": 214,
+     "at": [
+      -6.763,
+      -6.738
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.134
+    },
+    {
+     "area": "PD:PD-S1",
+     "name": "Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+     "cells": 200,
+     "at": [
+      1.012,
+      4.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.125
+    },
+    {
+     "area": "IT:Z-IP",
+     "name": "IP Estate offices",
+     "cells": 190,
+     "at": [
+      1.512,
+      1.512
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.119
+    },
+    {
+     "area": "PD:Z-STN",
+     "name": "SPM Marg and the Old Delhi station wall",
+     "cells": 190,
+     "at": [
+      -1.038,
+      5.163
+     ],
+     "barrier": "a wall",
+     "km2": 0.119
+    },
+    {
+     "area": "JP:Z-SHAK",
+     "name": "Back lanes behind the den",
+     "cells": 189,
+     "at": [
+      4.413,
+      2.063
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.118
+    },
+    {
+     "area": "CP:Z-N",
+     "name": "North of the Outer Circle",
+     "cells": 170,
+     "at": [
+      -1.488,
+      2.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.106
+    },
+    {
+     "area": "SS:Z-SKK",
+     "name": "The bus terminal",
+     "cells": 166,
+     "at": [
+      2.612,
+      -2.937
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.104
+    },
+    {
+     "area": "ST:Z-WALL",
+     "name": "The wall line behind GB Road",
+     "cells": 165,
+     "at": [
+      -0.687,
+      4.013
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.103
+    },
+    {
+     "area": "ST:Z-MINTO",
+     "name": "Minto Road quarters",
+     "cells": 159,
+     "at": [
+      -0.513,
+      2.713
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.099
+    },
+    {
+     "area": "ST:Z-NABI",
+     "name": "Nabi Karim",
+     "cells": 144,
+     "at": [
+      -1.488,
+      3.763
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.09
+    },
+    {
+     "area": "PD:Z-MID",
+     "name": "The lanes between the Chowk and Kagazi Bazaar",
+     "cells": 144,
+     "at": [
+      -0.513,
+      4.113
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.09
+    },
+    {
+     "area": "CP:Z-MID",
+     "name": "Offices behind the circle",
+     "cells": 139,
+     "at": [
+      -0.738,
+      1.512
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.087
+    },
+    {
+     "area": "CP:Z-W",
+     "name": "West of the circle",
+     "cells": 137,
+     "at": [
+      -1.513,
+      1.762
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.086
+    },
+    {
+     "area": "KG:Z-LOTH",
+     "name": "Lothian Road fronts",
+     "cells": 126,
+     "at": [
+      0.563,
+      5.513
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.079
+    },
+    {
+     "area": "PD:Z-WEST",
+     "name": "The wholesale lanes west and north of Meethi Baoli",
+     "cells": 122,
+     "at": [
+      -1.013,
+      4.913
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.076
+    },
+    {
+     "area": "ST:Z-NABI2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 116,
+     "at": [
+      -1.413,
+      4.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.073
+    },
+    {
+     "area": "PD:Z-WALL",
+     "name": "Asaf Ali Road front (the south wall line)",
+     "cells": 104,
+     "at": [
+      0.662,
+      3.037
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.065
+    },
+    {
+     "area": "PD:Z-MID2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 100,
+     "at": [
+      0.012,
+      4.263
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.063
+    },
+    {
+     "area": "GG:Z-BACK",
+     "name": "Behind the towers",
+     "cells": 82,
+     "at": [
+      -6.238,
+      -6.488
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.051
+    },
+    {
+     "area": "IT:IT-S1",
+     "name": "The High Court on Sher Shah Road",
+     "cells": 69,
+     "at": [
+      0.512,
+      -0.487
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.043
+    },
+    {
+     "area": "KG:KG-S1",
+     "name": "Purana Yard",
+     "cells": 48,
+     "at": [
+      1.237,
+      5.313
+     ],
+     "barrier": "a wall",
+     "km2": 0.03
+    },
+    {
+     "area": "CP:Z-SW",
+     "name": "institutional_offices (backdrop)",
+     "cells": 44,
+     "at": [
+      -1.513,
+      1.412
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 0.028
+    },
+    {
+     "area": "RL:RL-S2",
+     "name": "Rajdhani Golf Club",
+     "cells": 2,
+     "at": [
+      1.063,
+      -1.787
+     ],
+     "barrier": "a wall",
+     "km2": 0.001
+    }
+   ],
+   "failures": [
+    {
+     "area": "green of the map data",
+     "name": "green of the map data",
+     "cells": 8391,
+     "at": [
+      -3.463,
+      -7.187
+     ],
+     "why": "open ground no player could enter",
+     "km2": 5.244
+    },
+    {
+     "area": "RG:Z-FOR",
+     "name": "The Central Ridge forest",
+     "cells": 5963,
+     "at": [
+      -4.288,
+      -1.037
+     ],
+     "why": "open ground no player could enter",
+     "km2": 3.727
+    },
+    {
+     "area": "gap0",
+     "name": "gap zone: forest",
+     "cells": 3931,
+     "at": [
+      -4.313,
+      -5.037
+     ],
+     "why": "open ground no player could enter",
+     "km2": 2.457
+    },
+    {
+     "area": "JP:Z-SOUTH",
+     "name": "River land",
+     "cells": 3564,
+     "at": [
+      3.213,
+      -1.287
+     ],
+     "why": "open ground no player could enter",
+     "km2": 2.228
+    },
+    {
+     "area": "JP:Z-KHADAR",
+     "name": "Floodplain fields",
+     "cells": 2253,
+     "at": [
+      2.963,
+      2.013
+     ],
+     "why": "open ground no player could enter",
+     "km2": 1.408
+    },
+    {
+     "area": "IT:Z-RIVER",
+     "name": "The riverfront",
+     "cells": 2116,
+     "at": [
+      2.088,
+      0.237
+     ],
+     "why": "open ground no player could enter",
+     "km2": 1.323
+    },
+    {
+     "area": "HM:Z-SVAN",
+     "name": "Sanjay Van",
+     "cells": 1353,
+     "at": [
+      -3.863,
+      -5.837
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.846
+    },
+    {
+     "area": "AR:Z-EAST",
+     "name": "Scrub and flats east of the expressway",
+     "cells": 1128,
+     "at": [
+      -5.213,
+      -3.362
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.705
+    },
+    {
+     "area": "AR:Z-RANG",
+     "name": "Rangpuri hill",
+     "cells": 1041,
+     "at": [
+      -6.438,
+      -5.187
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.651
+    },
+    {
+     "area": "KG:Z-RIV",
+     "name": "The river side",
+     "cells": 831,
+     "at": [
+      1.487,
+      5.738
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.519
+    },
+    {
+     "area": "gap2",
+     "name": "gap zone: forest",
+     "cells": 808,
+     "at": [
+      -3.238,
+      -7.238
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.505
+    },
+    {
+     "area": "gap1",
+     "name": "gap zone: forest",
+     "cells": 688,
+     "at": [
+      -5.488,
+      -5.137
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.43
+    },
+    {
+     "area": "SS:Z-TOMB",
+     "name": "The tomb gardens",
+     "cells": 389,
+     "at": [
+      1.512,
+      -2.287
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.243
+    },
+    {
+     "area": "RL:Z-LODHI",
+     "name": "Lodhi Garden",
+     "cells": 387,
+     "at": [
+      -0.638,
+      -2.437
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.242
+    },
+    {
+     "area": "PD:Z-RIVER",
+     "name": "Ring Road bund and Raj Ghat side",
+     "cells": 339,
+     "at": [
+      1.213,
+      3.063
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.212
+    },
+    {
+     "area": "KG:Z-QUD",
+     "name": "Qudsia Bagh and the stack",
+     "cells": 261,
+     "at": [
+      -0.163,
+      6.263
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.163
+    },
+    {
+     "area": "RG:Z-POLO",
+     "name": "The garden and the polo ground",
+     "cells": 197,
+     "at": [
+      -3.813,
+      0.762
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.123
+    },
+    {
+     "area": "RG:Z-TALK",
+     "name": "Talkatora gardens",
+     "cells": 115,
+     "at": [
+      -3.288,
+      1.213
+     ],
+     "why": "open ground no player could enter",
+     "km2": 0.072
+    }
+   ]
+  }
+ },
+ "roadEnds": {
+  "all": 2338,
+  "withAVisibleReason": 2242,
+  "withNone": 96,
+  "byKind": {
+   "dead end: door, court or forecourt": 295,
+   "a shut piece at a junction: gate": 2,
+   "a shut piece at a junction: closure": 1906,
+   "dead end: gate": 7,
+   "dead end: closure": 20,
+   "a shut piece at a junction: closed arm": 4,
+   "dead end: exit": 6,
+   "dead end: closed arm": 2
+  },
+  "none": [
+   {
+    "at": [
+     -2.484,
+     0.14
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f946030929.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.484,
+     0.14
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f946030930.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.449,
+     0.138
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f278577250.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.449,
+     0.138
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f278577250.2",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.398,
+     0.135
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f946030932.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.398,
+     0.135
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f946030932.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.36,
+     0.133
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f946030931.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.36,
+     0.133
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f946030931.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -0.336,
+     5.188
+    ],
+    "district": "PD",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w320348716.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -0.338,
+     5.121
+    ],
+    "district": "PD",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w1076266783.2",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.583,
+     4.967
+    ],
+    "district": "PD",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w80429924.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.58,
+     4.861
+    ],
+    "district": "JP",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w1067871263.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.577,
+     4.793
+    ],
+    "district": "PD",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w1077611167.2",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.668,
+     3.689
+    ],
+    "district": "PD",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w1077914994.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.668,
+     3.689
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80429786.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -0.672,
+     4.508
+    ],
+    "district": "PD",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w1080170954.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.639,
+     4.065
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80431088.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -0.406,
+     3.619
+    ],
+    "district": "PD",
+    "road": "(Hanuman Mandir Road)",
+    "pattern": "lane",
+    "id": "w264592550.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -0.406,
+     3.619
+    ],
+    "district": "PD",
+    "road": "(Hanuman Mandir Road)",
+    "pattern": "gali",
+    "id": "w264592550.2",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -0.431,
+     3.714
+    ],
+    "district": "PD",
+    "road": "(Gali Kundewalan)",
+    "pattern": "gali",
+    "id": "w1420918098.3",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -0.431,
+     3.714
+    ],
+    "district": "PD",
+    "road": "(Gali Kundewalan)",
+    "pattern": "lane",
+    "id": "w1420918098.4",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -0.466,
+     3.655
+    ],
+    "district": "PD",
+    "road": "(Hanuman Mandir Road)",
+    "pattern": "lane",
+    "id": "w264592550.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -0.858,
+     4.821
+    ],
+    "district": "ST",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w169826213.2",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.451,
+     3.442
+    ],
+    "district": "IT",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w80429925.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.437,
+     3.509
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w423539770.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.461,
+     3.383
+    ],
+    "district": "PD",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w80429855.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -1.942,
+     3.641
+    ],
+    "district": "ST",
+    "road": "DBG Road",
+    "pattern": "main road",
+    "id": "w1035988353.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -1.787,
+     2.671
+    ],
+    "district": "ST",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w311994765.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -1.5,
+     1.331
+    ],
+    "district": "RG",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f1122228220.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -1.648,
+     2.343
+    ],
+    "district": "CP",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w125439728.4",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -1.601,
+     2.448
+    ],
+    "district": "CP",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w125439752.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     0.4,
+     1.826
+    ],
+    "district": "IT",
+    "road": "(Babar Road)",
+    "pattern": "lane",
+    "id": "w370765179.5",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     0.4,
+     1.826
+    ],
+    "district": "IT",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w993539947.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     2.322,
+     2.851
+    ],
+    "district": "JP",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w502429504.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.733,
+     3.085
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80431088.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     2.322,
+     1.699
+    ],
+    "district": "JP",
+    "road": "Vikas Marg",
+    "pattern": "main road",
+    "id": "w70255399.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     2.322,
+     1.699
+    ],
+    "district": "JP",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w993539153.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.462,
+     3.371
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80429785.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.47,
+     3.292
+    ],
+    "district": "IT",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w80429797.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.469,
+     3.207
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80429884.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.471,
+     3.225
+    ],
+    "district": "IT",
+    "road": "(Bharat Ram Road)",
+    "pattern": "lane",
+    "id": "w80429824.8",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.471,
+     3.225
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80429854.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.471,
+     3.248
+    ],
+    "district": "IT",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w80429858.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.47,
+     3.3
+    ],
+    "district": "IT",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w80429856.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.467,
+     3.337
+    ],
+    "district": "IT",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w80429850.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.333,
+     3.124
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80429912.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.452,
+     3.123
+    ],
+    "district": "IT",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w80429901.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.46,
+     3.143
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80429812.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.462,
+     3.152
+    ],
+    "district": "IT",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w80429803.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.465,
+     3.174
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80429812.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.466,
+     3.18
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80429884.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.468,
+     3.198
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80429807.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.457,
+     3.405
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w80429857.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -1.316,
+     5.334
+    ],
+    "district": "KG",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w1067862415.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -1.316,
+     5.334
+    ],
+    "district": "KG",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w682673397.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     0.699,
+     5.614
+    ],
+    "district": "KG",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "f77617157.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -0.285,
+     -1.227
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f1445348641.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.9,
+     0.689
+    ],
+    "district": "RL",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f80926773.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.9,
+     0.689
+    ],
+    "district": "RL",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f80926773.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.388,
+     0.921
+    ],
+    "district": "RL",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f686696454.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.382,
+     0.93
+    ],
+    "district": "RL",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f686696454.2",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.26,
+     0.949
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f1122257069.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.262,
+     0.923
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f1122257070.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.296,
+     0.812
+    ],
+    "district": "RL",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f1122260581.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.902,
+     0.641
+    ],
+    "district": "RL",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f1271156413.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.307,
+     0.826
+    ],
+    "district": "RL",
+    "road": "(Gurudwara Rakabganj Road)",
+    "pattern": "colony road",
+    "id": "f1438583474.7",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.259,
+     0.884
+    ],
+    "district": "RL",
+    "road": "(Rotary Number 47)",
+    "pattern": "street",
+    "id": "R1357",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.297,
+     0.875
+    ],
+    "district": "RL",
+    "road": "(Rotary Number 47)",
+    "pattern": "street",
+    "id": "R1893",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.305,
+     0.866
+    ],
+    "district": "RL",
+    "road": "(Rotary Number 47)",
+    "pattern": "street",
+    "id": "R1893",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.233,
+     0.863
+    ],
+    "district": "RL",
+    "road": "Gurudwara Rakabganj Road",
+    "pattern": "street",
+    "id": "R0087",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.255,
+     0.806
+    ],
+    "district": "RL",
+    "road": "Pandit Pant Marg",
+    "pattern": "street",
+    "id": "R1329",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.279,
+     0.884
+    ],
+    "district": "RL",
+    "road": "(Rotary Number 47)",
+    "pattern": "street",
+    "id": "R1357",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.236,
+     0.867
+    ],
+    "district": "RL",
+    "road": "Gurudwara Rakabganj Road",
+    "pattern": "street",
+    "id": "R1080",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.288,
+     0.808
+    ],
+    "district": "RL",
+    "road": "Pandit Pant Marg",
+    "pattern": "street",
+    "id": "R1328",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.061,
+     -1.321
+    ],
+    "district": "RL",
+    "road": "Underpass",
+    "pattern": "ramp",
+    "id": "R1625",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.088,
+     -1.564
+    ],
+    "district": "RL",
+    "road": "Underpass",
+    "pattern": "ramp",
+    "id": "R1856",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     2.88,
+     -2.913
+    ],
+    "district": "SS",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f80439698.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     2.807,
+     -2.677
+    ],
+    "district": "SS",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f80439698.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     2.807,
+     -2.677
+    ],
+    "district": "SS",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f80439698.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     2.804,
+     -2.668
+    ],
+    "district": "SS",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f80439698.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     2.804,
+     -2.668
+    ],
+    "district": "SS",
+    "road": "service lane",
+    "pattern": "service lane",
+    "id": "f80439698.1",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.683,
+     -3.333
+    ],
+    "district": "SS",
+    "road": "(Cross Road Number 3)",
+    "pattern": "colony road",
+    "id": "f96194435.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     2.697,
+     -2.064
+    ],
+    "district": "SS",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f422146847.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.25,
+     -1.939
+    ],
+    "district": "SS",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f1074749102.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -1.85,
+     2.574
+    ],
+    "district": "RG",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w1565130114.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -5.355,
+     -3.478
+    ],
+    "district": "AR",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f542077939.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -5.355,
+     -3.478
+    ],
+    "district": "AR",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f542077939.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -5.386,
+     -3.471
+    ],
+    "district": "AR",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f542077939.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -5.386,
+     -3.471
+    ],
+    "district": "AR",
+    "road": "colony road",
+    "pattern": "colony road",
+    "id": "f542077939.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -6.05,
+     -3.579
+    ],
+    "district": "AR",
+    "road": "Perimeter road",
+    "pattern": "airside road",
+    "id": "H010",
+    "status": "set",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -6.05,
+     -3.579
+    ],
+    "district": "AR",
+    "road": "Perimeter road",
+    "pattern": "airside road",
+    "id": "H010",
+    "status": "set",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     1.705,
+     3.599
+    ],
+    "district": "IT",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w1123532424.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -1.827,
+     2.61
+    ],
+    "district": "RG",
+    "road": "lane",
+    "pattern": "lane",
+    "id": "w1184935694.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -1.845,
+     2.582
+    ],
+    "district": "RG",
+    "road": "gali",
+    "pattern": "gali",
+    "id": "w1565130113.0",
+    "status": "backdrop",
+    "type": "a shut piece at a junction",
+    "kind": null,
+    "what": "NOTHING: a shut piece with nothing standing in its mouth"
+   },
+   {
+    "at": [
+     -2.57,
+     -1.565
+    ],
+    "district": "RL",
+    "road": "Lok Kalyan Marg",
+    "pattern": "main road",
+    "id": "R0475",
+    "type": "a turn-back: the two carriageways meet and the road stops",
+    "what": "NOTHING: a divided road that stops with no visible reason"
+   },
+   {
+    "at": [
+     -5.782,
+     -3.154
+    ],
+    "district": "AR",
+    "road": "Udaan City",
+    "pattern": "street",
+    "id": "f313541235.1",
+    "type": "a turn-back: the two carriageways meet and the road stops",
+    "what": "NOTHING: a divided road that stops with no visible reason"
+   }
+  ]
+ },
+ "closuresThatDoNotStopAWalker": null,
+ "skyline": {
+  "itemsInsideTheEdge": 2,
+  "stillSkylineOnly": 2,
+  "madeIntoPlaces": [],
+  "list": [
+   {
+    "name": "Lotus Temple (skyline)",
+    "at": [
+     2.2,
+     -3.95
+    ],
+    "insideTheEdge": false,
+    "now": null
+   },
+   {
+    "name": "Chhatarpur temple spires (skyline)",
+    "at": [
+     -3.9,
+     -7.25
+    ],
+    "insideTheEdge": false,
+    "now": null
+   },
+   {
+    "name": "Signature Bridge (skyline)",
+    "at": [
+     1.75,
+     7
+    ],
+    "insideTheEdge": false,
+    "now": null
+   },
+   {
+    "name": "Vasant Kunj mall lights (skyline)",
+    "at": [
+     -4.42,
+     -4.56
+    ],
+    "insideTheEdge": true,
+    "now": null
+   },
+   {
+    "name": "Ghazipur landfill (skyline)",
+    "at": [
+     4.52,
+     0.6
+    ],
+    "insideTheEdge": true,
+    "now": null
+   }
+  ]
+ },
+ "pass": false
+}

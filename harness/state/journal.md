@@ -1302,3 +1302,17 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 10:38 mentor message mmwiszjus handled: Will run P2-215 on Fable today, as soon as the map leftovers task finishes (both edit the same map files, and three builders are already running). If Fable is still blocked by its own weekly limit, it runs on Opus.
 - 2026-11-16 10:46 mentor message mmwit97v8 handled: Added to P2-215 with two rules: no road ends without a visible reason, and nothing inside the edge is skyline only; Lok Kalyan Marg's area and the Ghazipur landfill and Akshardham ground become real, reachable places.
 - 2026-11-16 10:49 mentor message mmwitdpgq handled: Continuing; the grey test page will list the 10 to 15 spots worth driving closely.
+- 2026-11-16 10:33 [P2-108] deps now: -
+- 2026-11-16 10:34 [P2-108] start (attempt 1): Perf window: perf only on a quiet machine, same-run reference, median of more pairs
+- 2026-11-16 10:34 [P2-205] start (attempt 1): Final map leftovers before the sign-off: stale district sheets, foot routes, the boat line, stage leg times
+- 2026-11-16 10:37 [P2-215] added: Open nature and a road through the south: every ground inside the edge reachable
+- 2026-11-16 10:37 [P2-193] deps now: P2-191, P2-215
+- 2026-11-16 10:37 [P2-194] deps now: P2-192, P2-193, P2-215
+- 2026-11-16 10:37 [P2-196] deps now: P2-191, P2-215
+- 2026-11-16 10:46 [P2-215] edited: desc+
+- 2026-11-16 10:46 [P2-215] edited: accept+
+- 2026-11-16 10:49 [P2-206] edited: accept+
+- 2026-11-16 10:58 [P2-205] done: District sheets and insets redrawn from final_network.json (seven differences gone), foot routes M30, M47, M48 and the M52 boat line timed, STAGE2 and STAGE3 show the final leg times (0 differences), east loop side closures recorded; final_network.json unchanged. Orchestrator read the South spine sheet.
+- 2026-11-16 10:58 [P2-215] start (attempt 1): Open nature and a road through the south: every ground inside the edge reachable
+- 2026-11-16 11:12 [P2-108] done: Perf window: perf scenarios wait for a quiet machine, a same-run reference scene, median of 8 pairs; runs above the load limit are NOT CLEAN and not judged; gates rerun them. Self-check: typecheck, 1316 vitest plus 223 Godot tests, flakecheck 5/5 clean on both perf scenarios, quick 14/14. Follow-ups: city_lamps_cost onto the window, lookproof --perf, the shown-window reference.
+- 2026-11-16 12:13 [P2-215] done: Five real roads through the south and south-west of Lutyens; open nature with tracks and 18 places on the Ridges, Aravalli, Sanjay Van and the floodplain; Lok Kalyan Marg ends at guard gates; the landfill and Akshardham real. Reach check 0 failures on foot, two-wheeler and off-road car over 108.7 km2; 2,341 of 2,341 road ends with a reason; no skyline inside the edge; stitch checks green; three bake data faults fixed. Orchestrator read the south reach sheet and the NW quarter.

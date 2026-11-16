@@ -69,9 +69,9 @@
    },
    "RL": {
     "name": "Raisina and Lutyens",
-    "listed": 40,
+    "listed": 41,
     "notReached": [],
-    "looseEnds": 0,
+    "looseEnds": 1,
     "oneNetwork": true
    },
    "SS": {
@@ -92,8 +92,8 @@
   "byKind": {
    "landmark": {
     "all": 41,
-    "mustReach": 36,
-    "reached": 36,
+    "mustReach": 38,
+    "reached": 38,
     "missing": []
    },
    "block": {
@@ -958,11 +958,11 @@
    "tier": "sig",
    "note": "",
    "road": {
-    "id": "R0455",
-    "name": "Hauz Khas road",
-    "cls": "residential",
+    "id": "H011",
+    "name": "Outer Ring Road",
+    "cls": "primary",
     "source": "blended",
-    "distM": 467,
+    "distM": 318,
     "joined": true
    },
    "in": "frame",
@@ -981,8 +981,7 @@
     "id": "HM",
     "reached": true,
     "by": "(unnamed foot path) at 158 m"
-   },
-   "reachedBy": "the streets of district HM: (unnamed foot path) at 158 m"
+   }
   },
   {
    "kind": "landmark",
@@ -1395,27 +1394,27 @@
   },
   {
    "kind": "landmark",
-   "id": "Vasant Kunj mall lights (skyline)",
-   "name": "Vasant Kunj mall lights (skyline)",
+   "id": "Vasant Kunj malls",
+   "name": "Vasant Kunj malls",
    "nameKind": "real",
    "game": [
     -4.35,
     -4.55
    ],
    "limM": 450,
-   "must": false,
-   "tier": "sky",
-   "note": "skyline only: must not be reached",
+   "must": true,
+   "tier": "sig",
+   "note": "",
    "road": {
-    "id": "R0587",
-    "name": "(unnamed link)",
-    "cls": "link",
-    "source": "real",
-    "distM": 1363,
+    "id": "H012",
+    "name": "Nelson Mandela Marg",
+    "cls": "primary",
+    "source": "blended",
+    "distM": 113,
     "joined": true
    },
    "in": "frame",
-   "reached": false,
+   "reached": true,
    "ok": true
   },
   {
@@ -1514,17 +1513,17 @@
   },
   {
    "kind": "landmark",
-   "id": "Ghazipur landfill (skyline)",
-   "name": "Ghazipur landfill (skyline)",
+   "id": "Ghazipur landfill",
+   "name": "Ghazipur landfill",
    "nameKind": "real",
    "game": [
     4.6,
     0.6
    ],
    "limM": 450,
-   "must": false,
-   "tier": "sky",
-   "note": "skyline only: must not be reached",
+   "must": true,
+   "tier": "dark",
+   "note": "",
    "road": {
     "id": "R0672",
     "name": "Mother Dairy Road",
@@ -3658,11 +3657,11 @@
     ]
    ],
    "road": {
-    "id": "R0455",
-    "name": "Hauz Khas road",
-    "cls": "residential",
+    "id": "H011",
+    "name": "Outer Ring Road",
+    "cls": "primary",
     "source": "blended",
-    "distM": 297,
+    "distM": 85,
     "joined": true
    },
    "in": "frame",
@@ -3672,8 +3671,7 @@
     "id": "HM",
     "reached": true,
     "by": "1 open pieces inside"
-   },
-   "reachedBy": "the streets of district HM: 1 open pieces inside"
+   }
   },
   {
    "kind": "block",
@@ -8197,11 +8195,11 @@
    "must": true,
    "what": "fly",
    "road": {
-    "id": "R0262",
-    "name": "Ring Road",
-    "cls": "primary",
+    "id": "H014",
+    "name": "Shanti Path",
+    "cls": "secondary",
     "source": "blended",
-    "distM": 168,
+    "distM": 10,
     "joined": true
    },
    "in": "frame",

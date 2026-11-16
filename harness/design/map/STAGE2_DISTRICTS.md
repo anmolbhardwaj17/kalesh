@@ -1,6 +1,6 @@
 # Kalesh map, Stage 2: districts and blocks
 
-**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** Block seats changed by the road map: the six Gurugram blocks beside NH-48, Udaan City, the apron, the Dhaula Kuan hero strip, the Khadar tracks one tile east. `block_sheet.json` is the record. The streets of each district are in `roads/districts/<ID>.json` and, as one network, in `roads/final_network.json`.
+**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** Block seats changed by the road map: the six Gurugram blocks beside NH-48, Udaan City, the apron, the Dhaula Kuan hero strip, the Khadar tracks one tile east. `block_sheet.json` is the record. The streets of each district are in `roads/districts/<ID>.json` and, as one network, in `roads/final_network.json`. The drive times in this file are those of the final road map (`roads/FINAL_MAP.md` section 6, P2-205), and the twelve street sheets `districts/roads_<ID>.png` are drawn from `roads/final_network.json`.
 
 Task P2-185. Final, signed off by the owner on 2026-11-15. Design only. Read `STAGE1_OVERVIEW.md` first. One map per district is in `districts/`. Every district map carries the one ground model as its ground colour, the rail layer, the Metro, the map edge with its closures, and the names of the gaps round it.
 
@@ -202,6 +202,8 @@ Map: `districts/district_05_RL.png`.
 
 Power, in trees. Mostly walls and hedges, which is true to life and cheap to build. The avenues are the fastest city roads in the game.
 
+**Since P2-215 (2026-11-16).** Lok Kalyan Marg ends at the crash gates of the guard force, as the real road does. Kemal Ataturk Marg no longer stops as a stub at Safdarjung Road: it runs on along the north wall of the Race Course to Shanti Path. Road sheet: `districts/roads_RL.png`. Ground: `roads/ground.json`.
+
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
 | RL-01 | India Gate and the hexagon | Walk, 0.50 | ceremonial_avenue ringed by princely_houses | A first hero. Lawns, the canopy, the pond, ice cream carts. The evening fare hub. The War Memorial is quiet ground. | India Gate | Dawn: Walkers, sweepers, peacocks. Day: Convoys, tourists. Evening: Family crowds, lit monuments. Late: Police posts, fog in winter. | None. | M60 end, M61 end. First sight. Hexagon night laps. Stamp. | 1 |
@@ -247,6 +249,8 @@ Map: `districts/district_07_JP.png`.
 
 Across the river. Bittu's home, and the class line the story is about. Kept small: 0.9 km2 walkable.
 
+**Since P2-215 (2026-11-16).** The river land is open ground on both banks: walk it, ride it, drive it off-road. The old bund track runs from the last lane of Laxmi Nagar south to the temple wall. The Ghazipur landfill is a real place: a garbage hill with a haul road from the weighbridge gate on Mother Dairy Road to its top. Akshardham stands behind its own wall at the end of its access road. Road sheet: `districts/roads_JP.png`. Close sheet: `roads/reach_east.png`.
+
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
 | JP-01 | Laxmi Nagar market on Vikas Marg | Walk, 0.19 | mixed_midrise under a Metro viaduct | The market under the Blue Line. Coaching hoardings five high. Bhola's men wait at the pillar. | Metro pillar 54 with its wall of posters | Dawn: Milk, school buses. Day: Coaching crowds, hawkers. Evening: Vegetable carts, cricket. Late: Gates shut, one dog. | Laxmi Nagar Metro, fully built: an elevated platform over the market. Shopfronts. | M11, M39, M47. Home stand fares. Metro race. | 2 |
@@ -269,6 +273,8 @@ Across the river. Bittu's home, and the class line the story is about. Kept smal
 Map: `districts/district_08_SS.png`.
 
 A band of fast road with five stops on it: Nizamuddin, the mural street, INA, AIIMS and the Sarojini block.
+
+**Since P2-215 (2026-11-16).** The Moti Bagh flyover has its cross road: Shanti Path arrives from the embassies, Rao Tula Ram Marg leaves for Munirka between the walls of RK Puram and Vasant Vihar. Road sheet: `districts/roads_SS.png`. Close sheets: `roads/reach_south.png`, `roads/reach_southwest_lutyens.png`.
 
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
@@ -295,6 +301,8 @@ Map: `districts/district_09_HM.png`.
 
 Ruins, water, forest and nightlife. Two real places 4 km apart, 1.3 km apart in the game, and one district.
 
+**Since P2-215 (2026-11-16).** The Outer Ring Road leaves Aurobindo Marg at the IIT crossing and runs west past the Rose Garden and the institute wall to Munirka, where Nelson Mandela Marg takes over through the ridge to NH-48. North of Sanjay Van the Southern Ridge is open forest: the ridge track crosses it, and the rocks track runs down to the pond where the Sanjay Van track ended, so the two forests are one. The Vasant Kunj malls are a place on Nelson Mandela Marg. The Deer Park and the Rose Garden are open on foot. Road sheet: `districts/roads_HM.png`. Close sheet: `roads/reach_south.png`.
+
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
 | HM-01 | *Talaab Wali Gali* | Walk, 0.13 | urban village, nightlife | Bars and boutiques stacked four floors high in a village lane. | Fairy lights over a lane two metres wide | Dawn: Cleaning up. Day: Quiet. Evening: Filling. Late: Peak, then drunk fares. | One bar with a terrace (hub). Two stairwells. | M26 end. Chain 5 Reel Pinky. Night fares with twists. | 3 |
@@ -317,6 +325,8 @@ Ruins, water, forest and nightlife. Two real places 4 km apart, 1.3 km apart in 
 Map: `districts/district_10_AR.png`.
 
 The way out of the city. One interchange, one expressway, two hotel strips and a terminal.
+
+**Since P2-215 (2026-11-16).** The junction under the Mehmaanpur flyover has an east arm: Nelson Mandela Marg, from Munirka and the Outer Ring Road. Rangpuri hill east of NH-48 is open scrub, with the pylon track south through the forest to MG Road. The strip between the expressway and the airport wall is the approach lights field behind its fence. Road sheet: `districts/roads_AR.png`.
 
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
@@ -360,6 +370,8 @@ Map: `districts/district_12_RG.png`.
 
 The dark edge of the city: real forest on a rock ridge, between the white city and the cantonment. Two roads cross it. Sardar Patel Marg is the fast one. The Upper Ridge Road is the one this district is about.
 
+**Since P2-215 (2026-11-16).** The forest is open ground from the road to the boundary wall at the edge: on foot, by two-wheeler and off-road. It was walkable for 50 m from the road.
+
 | Block | Name | Tier, km2 | Building type | Purpose | Anchor | Day and night | Interiors | Used by | Act |
 |---|---|---|---|---|---|---|---|---|---|
 | RG-01 | Malcha Mahal | Walk, 0.06 | ridge forest with a ruined lodge | The haunted place. A ruined hunting lodge in the forest, reached by one lane. | The steps where the woman sits | Dawn: Mist, peacocks. Day: Monkeys, heat. Evening: Long shadows, jackals call. Late: No light at all. | The lodge's halls, open ruin. | M31, M44. Chain 12 The ghost fares. Fog nights. | 3 |
@@ -368,7 +380,7 @@ The dark edge of the city: real forest on a rock ridge, between the white city a
 | RG-H1 | Upper Ridge Road: the crest lookout | Strip, 0.06 | ridge forest road | The top of the forest road. A lay-by on bare rock: the dome and the CP towers to the east, planes landing to the west. No street lights for 5 km. | The rock lay-by at the crest | Dawn: Mist, peacocks. Day: Monkeys, heat. Evening: Long shadows, jackals call. Late: No light at all. | None. | Ridge night run (a time trial in the dark). The fixer's quiet line from Paharganj to the airport road. Cop night pursuit. Photo spot. | 4 |
 | RG-02 | The Hanuman statue block | Walk, 0.06 | edge landmark | A giant statue with the Metro passing its shoulder. Flower sellers. The temple mouth is quiet ground. | The statue | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Hanuman Murti Metro gate. | First sight. Stamp. Metro race start. | 3 |
 
-**The Upper Ridge Road (decision 9: kept).** 5.4 km in the game from Sardar Patel Marg to the Hanuman statue. 4 minutes by car, 7.1 by auto. It may be built later than the rest, but it is designed now and it is in the block sheet and the drive times.
+**The Upper Ridge Road (decision 9: kept).** 5.18 km on the final road map from the Hanuman statue to Sardar Patel Marg. 3.9 minutes by car, 7 by auto. It may be built later than the rest, but it is designed now and it is in the block sheet and the drive times.
 
 | Along the road, south to north | What is there | Ground |
 |---|---|---|
@@ -385,7 +397,7 @@ The dark edge of the city: real forest on a rock ridge, between the white city a
 
 - **The forest.** Thorn scrub and keekar on red rock, both sides, for the whole length. Walkable for about 50 m from the road, then too thick to pass. No building is visible from the road except the two ruins and the watchman's hut.
 - **Night.** No street lights between the first lamp and the statue. Headlights only. In winter, fog from dusk. Jackals call. This is the darkest drive in the game, and it is meant to be.
-- **The ghost fares (chain 12).** On fog nights a woman hails Bittu at Purani Rangshala. Each fare starts on this road. M44 starts here too: she asks for Kucha Gulab Rai, he turns, she is gone, and he drives 4.6 minutes down the forest road to Malcha Mahal.
+- **The ghost fares (chain 12).** On fog nights a woman hails Bittu at Purani Rangshala. Each fare starts on this road. M44 starts here too: she asks for Kucha Gulab Rai, he turns, she is gone, and he drives 2.4 minutes down the forest road to the mouth of the forest track, and 1.7 more up the track to Malcha Mahal.
 - **A chase use, and it earns one.** The road has no police post, no signal and no camera. For the fixer it is the quiet line from Paharganj to the airport road: statue, forest, Sardar Patel Marg, Dhaula Kuan. For the cop it is the hardest pursuit in the game: one long dark road where the only way to stop a runner is a barricade at one of its three ends (the statue, the Mandir Marg turn, Sardar Patel Marg). It becomes chase loop 11, "the Ridge run", and a night time trial.
 - **Drive-through.** Sardar Patel Marg. Mother Teresa Crescent. Talkatora Road. The Mandir Marg link. Bistdari Road is one lane into the forest to Malcha Mahal.
 - **Backdrop.** The forest itself. The President's Estate wall. Gole Market. Karol Bagh behind the statue.

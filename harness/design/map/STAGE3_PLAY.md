@@ -1,6 +1,6 @@
 # Kalesh map, Stage 3: play
 
-**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** The times below are the design's: measured on the signed sketch, with one-way rules ignored. Every leg, trip and loop is now measured on the final road map with the one-way sense: `roads/FINAL_MAP.md` section 6 and `roads/drive_times.json`. Where the two differ, the final map holds. Changed there by the parked defaults: M43's last leg starts on Bhishma Pitamah Marg (1.93 km), the three Gurugram legs of M12 and M23 are retimed (1.25, 2.48 and 2.67 km), the Khadar tracks block stands one tile east, the Yellow Line stays in its tunnel past Qutub. The maps of this stage draw the final roads, edge, blocks and Metro.
+**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** The leg times, trips and loops below are those of the final road map, measured with the one-way sense: `roads/FINAL_MAP.md` section 6, from `roads/drive_times.json` (task P2-205; `tools/stage_times_check.mjs` checks that the two agree). The design's number, measured on the signed sketch with one-way rules ignored, stands beside each in brackets or in its own column. Where the two differ, the final map holds. Changed there by the parked defaults: M43's last leg starts on Bhishma Pitamah Marg (1.93 km), the three Gurugram legs of M12 and M23 are retimed (1.25, 2.48 and 2.67 km), the Khadar tracks block stands one tile east, the Yellow Line stays in its tunnel past Qutub. The maps of this stage draw the final roads, edge, blocks and Metro.
 
 Task P2-185. Final, signed off by the owner on 2026-11-15. Design only. Read Stages 1 and 2 first.
  Maps: `missions_map.png` (the whole map) and `missions_map_centre.png` (the centre). The story and the 67 missions are as signed. This stage places them, times them, and shows what the map gives each life between missions.
@@ -20,9 +20,9 @@ Top speeds in GAME.md are 65, 90 and 140.
 
 ## Summary in 10 lines
 
-1. **End to end by car is 14.6 minutes** (Kashmere Gate to Cyber City, 18.8 km). It was 16.5 on the signed layout. GTA V is 10 to 15. Target met.
-2. **No auto mission leg is over 5 minutes.** There are 28 auto legs. The longest is 4.8 minutes (M01). Target met, by moving where six missions start and by the tighter layout.
-3. **Bittu's day: met by Metro and by a stand near home, not by driving to CP.** Home to the ITO stand is 3.9 minutes by auto. Home to the CP stand by Metro is about 2 minutes. Driving the empty auto from home to CP is 8.4 minutes, and that cannot go under 5 while the built centre stays at true scale. I say why below.
+1. **End to end by car is 15.9 minutes** on the final road map (Kashmere Gate to Cyber City, 19.45 km). The design made it 14.6, and it was 16.5 on the signed layout. GTA V is 10 to 15. Over the target by 0.9 min one way; the way back is 13.8 min. Not a missing road: FINAL_MAP.md sections 6 and 9 (question 4) say why, and the grey test drives it.
+2. **1 of 28 auto mission legs are over 5 minutes on the final road map: M01 leg 2 5.6 min.** The longest is 5.6 minutes (M01). Neither is a road defect: FINAL_MAP.md section 6 gives each its cause, and section 9 (questions 2 and 3) its owner choice. The design got every auto leg under 5 minutes by moving where six missions start and by the tighter layout.
+3. **Bittu's day: met by Metro and by a stand near home, not by driving to CP.** Home to the ITO stand is 4.9 minutes by auto. Home to the CP stand by Metro is about 2 minutes. Driving the empty auto from home to CP is 9.4 minutes, and that cannot go under 5 while the built centre stays at true scale. I say why below.
 4. **All 67 missions are placed.** 47 touch the centre. 31 play entirely inside the built pilot.
 5. **Three missions moved place**, as the approved cuts need: M12 (Patal Bazaar), M58 (Kagazi Bazaar), M22 (the Gymkhana ballroom). Six changed where the drive starts.
 6. **Each life has a home turf.** The driver: CP, the stations, ITO, home across the bridge. The cop: ITO, CP, the fast roads. The fixer: the old city, Paharganj, the dark places.
@@ -35,62 +35,62 @@ Top speeds in GAME.md are 65, 90 and 140.
 
 **The owner's three targets.**
 
-| Target | Before (as signed) | After (this design) | Met? |
+| Target | Before (as signed) | On the final road map (FINAL_MAP.md section 6) | Met? |
 |---|---|---|---|
-| End to end by car, normal driving, 12 to 15 min | 16.5 min, 21.8 km (Kashmere Gate to Cyber City). The map audit's simpler estimate was 18.6 | **14.6 min, 18.8 km**. Laxmi Nagar to Cyber City: **13.1 min** | Yes |
-| Any single mission leg by auto, 5 min or less | As first written: M21 37 min, M26 14 min, airport fares 25 min (map audit). With the starts moved but the signed layout, still over: M44 (5.9), M26 (5.3) | **Longest auto leg 4.8 min** (M01) | Yes |
-| Bittu's daily loop, home to work, under 5 min by auto | Home to CP stand 9.4 min. Home to ITO 5 min | Home to ITO stand **3.9 min**. Home to CP stand by Metro **about 2 min**. Home to CP stand driven: 8.4 min | Yes to his first stand and by Metro. No for the empty drive to CP |
+| End to end by car, normal driving, 12 to 15 min | 16.5 min, 21.8 km (Kashmere Gate to Cyber City). The map audit's simpler estimate was 18.6 | **15.9 min, 19.45 km** (the design: 14.6 min). Laxmi Nagar to Cyber City: **14.3 min** | No, by 0.9 min one way (the way back is 13.8) |
+| Any single mission leg by auto, 5 min or less | As first written: M21 37 min, M26 14 min, airport fares 25 min (map audit). With the starts moved but the signed layout, still over: M44 (5.9), M26 (5.3) | **Longest auto leg 5.6 min** (M01 leg 2; the design: 4.8 min, M01) | No: M01 leg 2 5.6 min |
+| Bittu's daily loop, home to work, under 5 min by auto | Home to CP stand 9.4 min. Home to ITO 5 min | Home to ITO stand **4.9 min**. Home to CP stand by Metro **about 2 min**. Home to CP stand driven: 9.4 min | Yes to his first stand and by Metro. No for the empty drive to CP |
 
-**The table.** Before = the signed layout. After = the recommended layout. Same roads, same speeds, same tool. Minutes.
+**The table.** Signed = the signed layout. Design = the recommended layout. Both were timed by the design's route tool with one-way rules ignored. Final = the final road map with the one-way sense (`roads/FINAL_MAP.md` section 6), which holds. Minutes.
 
-| Trip | Before: km | Before: car | Before: auto | After: km | After: car | After: scooter | After: auto |
-|---|---|---|---|---|---|---|---|
-| End to end: Kashmere Gate to Cyber City | 21.8 | 16.5 | 29.7 | 18.8 | **14.6** | 19.1 | 26.5 |
-| End to end: Laxmi Nagar to Cyber City | 21.2 | 16 | 27.4 | 16.9 | **13.1** | 16.6 | 22.8 |
-| Bittu: home to the ITO stand | 3.6 | 3.3 | 5 | 2.6 | **2.6** | 2.9 | 3.9 |
-| Bittu: home to the CP stand | 6.2 | 5.6 | 9.4 | 5.2 | **4.9** | 6 | 8.4 |
-| CP to New Delhi station | 1.8 | 1.8 | 3.4 | 1.8 | **1.8** | 2.4 | 3.4 |
-| CP to ITO | 2.7 | 2.3 | 4.6 | 2.7 | **2.3** | 3.2 | 4.6 |
-| CP to India Gate | 2.4 | 2.1 | 4 | 2.4 | **2.1** | 2.9 | 4 |
-| CP to the Red Fort | 5 | 4.2 | 8 | 5 | **4.2** | 5.7 | 8 |
-| Red Fort to New Delhi station | 3.7 | 3.2 | 6.4 | 3.7 | **3.2** | 4.5 | 6.4 |
-| Kashmere Gate to Nizamuddin by the Ring Road | 10.2 | 7.6 | 12.9 | 10.2 | **7.6** | 9.7 | 12.9 |
-| CP to AIIMS | 7.9 | 6.3 | 11.9 | 6.8 | **5.4** | 7.3 | 10 |
-| Khan Market to Hauz Khas | 7.9 | 6.5 | 12.7 | 5.5 | **4.5** | 6.2 | 8.7 |
-| AIIMS to Dhaula Kuan | 6.1 | 4.3 | 6.6 | 4.4 | **3.1** | 3.8 | 4.8 |
-| Dhaula Kuan to T3 | 5.6 | 3.4 | 5.6 | 4.5 | **2.7** | 3.2 | 4.5 |
-| T3 to Cyber City | 6.5 | 4.3 | 7.6 | 5.6 | **3.7** | 4.6 | 6.6 |
-| Qutub to Cyber City by MG Road | 5.4 | 4.7 | 9.3 | 4.7 | **4** | 5.6 | 8 |
-| Hauz Khas to Qutub | 3.3 | 2.8 | 5.7 | 2.7 | **2.3** | 3.3 | 4.7 |
-| CP to T3 | 14.3 | 10 | 17.2 | 11.3 | **8.1** | 10.4 | 14.2 |
-| CP to Cyber City | 15.5 | 11 | 19.4 | 12.5 | **9.2** | 11.9 | 16.4 |
-| Nizamuddin to INA by the Barapullah | 5.3 | 3.2 | 5.3 | 4.5 | **2.7** | 3.2 | 4.5 |
-| Dhaula Kuan to CP by the Ridge | 8.7 | 6.6 | 11.6 | 6.8 | **5.4** | 7.2 | 9.7 |
-| Paharganj to Dhaula Kuan | 9.5 | 7.3 | 12.9 | 7.5 | **6** | 8 | 11 |
-| The Upper Ridge Road, statue to Sardar Patel Marg | 6.4 | 4.8 | 8.5 | 5.4 | **4** | 5.4 | 7.1 |
+| Trip | Signed: km | Signed: car | Signed: auto | Design: km | Design: car | Design: auto | **Final: km** | **Final: car** | **Final: scooter** | **Final: auto** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| End to end: Kashmere Gate to Cyber City | 21.8 | 16.5 | 29.7 | 18.8 | 14.6 | 26.5 | 19.45 | **15.9** | 20.8 | 28.5 |
+| End to end: Laxmi Nagar to Cyber City | 21.2 | 16 | 27.4 | 16.9 | 13.1 | 22.8 | 17.71 | **14.3** | 19.6 | 25.4 |
+| Bittu: home to the ITO stand | 3.6 | 3.3 | 5 | 2.6 | 2.6 | 3.9 | 2.28 | **1.7** | 3.6 | 4.9 |
+| Bittu: home to the CP stand | 6.2 | 5.6 | 9.4 | 5.2 | 4.9 | 8.4 | 4.94 | **4** | 6.8 | 9.4 |
+| CP to New Delhi station | 1.8 | 1.8 | 3.4 | 1.8 | 1.8 | 3.4 | 2.67 | **2.3** | 3.2 | 4.6 |
+| CP to ITO | 2.7 | 2.3 | 4.6 | 2.7 | 2.3 | 4.6 | 2.87 | **2.5** | 3.4 | 4.9 |
+| CP to India Gate | 2.4 | 2.1 | 4 | 2.4 | 2.1 | 4 | 2.93 | **2.7** | 4 | 5.2 |
+| CP to the Red Fort | 5 | 4.2 | 8 | 5 | 4.2 | 8 | 5.32 | **4.3** | 5.9 | 8.3 |
+| Red Fort to New Delhi station | 3.7 | 3.2 | 6.4 | 3.7 | 3.2 | 6.4 | 3.78 | **3.3** | 4.6 | 6.5 |
+| Kashmere Gate to Nizamuddin by the Ring Road | 10.2 | 7.6 | 12.9 | 10.2 | 7.6 | 12.9 | 10.04 | **8.1** | 10.5 | 14.1 |
+| CP to AIIMS | 7.9 | 6.3 | 11.9 | 6.8 | 5.4 | 10 | 6.1 | **5.1** | 7 | 9.9 |
+| Khan Market to Hauz Khas | 7.9 | 6.5 | 12.7 | 5.5 | 4.5 | 8.7 | 4.59 | **4.3** | 7.1 | 9.8 |
+| AIIMS to Dhaula Kuan | 6.1 | 4.3 | 6.6 | 4.4 | 3.1 | 4.8 | 5.12 | **4.8** | 5.3 | 7 |
+| Dhaula Kuan to T3 | 5.6 | 3.4 | 5.6 | 4.5 | 2.7 | 4.5 | 4.22 | **3** | 3.7 | 5 |
+| T3 to Cyber City | 6.5 | 4.3 | 7.6 | 5.6 | 3.7 | 6.6 | 6.7 | **6.3** | 7.8 | 10.8 |
+| Qutub to Cyber City by MG Road | 5.4 | 4.7 | 9.3 | 4.7 | 4 | 8 | 4.82 | **4** | 4.8 | 6.2 |
+| Hauz Khas to Qutub | 3.3 | 2.8 | 5.7 | 2.7 | 2.3 | 4.7 | 1.96 | **2.9** | 4.4 | 6 |
+| CP to T3 | 14.3 | 10 | 17.2 | 11.3 | 8.1 | 14.2 | 10.38 | **7.8** | 10.2 | 14 |
+| CP to Cyber City | 15.5 | 11 | 19.4 | 12.5 | 9.2 | 16.4 | 12.96 | **10.5** | 13.4 | 18.3 |
+| Nizamuddin to INA by the Barapullah | 5.3 | 3.2 | 5.3 | 4.5 | 2.7 | 4.5 | 4.71 | **3.5** | 4.3 | 5.5 |
+| Dhaula Kuan to CP by the Ridge | 8.7 | 6.6 | 11.6 | 6.8 | 5.4 | 9.7 | 6.73 | **5.4** | 7.3 | 10 |
+| Paharganj to Dhaula Kuan | 9.5 | 7.3 | 12.9 | 7.5 | 6 | 11 | 7.48 | **6.3** | 8.4 | 11.6 |
+| The Upper Ridge Road, statue to Sardar Patel Marg | 6.4 | 4.8 | 8.5 | 5.4 | 4 | 7.1 | 5.18 | **3.9** | 5.2 | 7 |
 
-Trips inside the built pilot do not change. That is the point: the pilot stays as built.
+Between the signed layout and the design, trips inside the built pilot do not change. That is the point: the pilot stays as built. On the final map they differ from both where one-way streets make the way longer.
 
 **How each target is met, tool by tool.**
 
 1. **A tighter ring from 3 to 8 km.** The signed rule kept everything within 8 km of India Gate at true scale. That put 7 km of real road between India Gate and Dhaula Kuan and 5.4 km to AIIMS, most of it colony fill. The new rule halves the distance past 3 km. It moves AIIMS, the Sarojini block, Hauz Khas, Dhaula Kuan, the Ridge and Laxmi Nagar. The far factor of 0.35 stays. A tighter far factor (0.2) was tested: it saves under a minute more and makes NH-48 too short to feel like a highway (2.7 km). Not worth it.
-2. **Corridor with no purpose is trimmed.** About 9 km goes: Aurobindo Marg from Lodhi Road to Hauz Khas (4.4 to 2.3 km), the south arc (6.1 to 4.4), Sardar Patel Marg (4.0 to 2.0), NH-48 to the border (5.3 to 4.2), MG Road (5.4 to 4.7), Vikas Marg east of the bridge (3.6 to 2.6). The Upper Ridge Road is kept: 5.4 km in the game.
+2. **Corridor with no purpose is trimmed.** About 9 km goes: Aurobindo Marg from Lodhi Road to Hauz Khas (4.4 to 2.3 km), the south arc (6.1 to 4.4), Sardar Patel Marg (4.0 to 2.0), NH-48 to the border (5.3 to 4.2), MG Road (5.4 to 4.7), Vikas Marg east of the bridge (3.6 to 2.6). The Upper Ridge Road is kept: 5.18 km on the final road map.
 3. **Real fast roads.** The Ring Road, the Barapullah, the bridges and the flyovers have no signals. The Pragati Maidan tunnel is a 1.3 km short cut from India Gate to the river. Sardar Patel Marg is a forest avenue. The router uses them, and a player learns them.
 4. **The Metro as fast travel.** 27 station gates. Any two are about 1 minute apart. Every district has one. The Ridge has only the gate at the statue, on purpose.
 5. **Auto missions stay local. Long trips use a car, a scooter, or a paid fare.** The mission table below shows it. Where the story needs the auto far from home, the mission starts there (M21 starts at the Mehmaanpur dhaba, not in Laxmi Nagar). Far fares, like the airport run, are special, rare and well paid, and can be skipped after the first time.
-6. **Mission starts moved.** M26's tail starts at AIIMS after a scene at Nawab Market (14 minutes becomes 3.3). M17 starts at the station road. M50 is two legs with a cut. M43 leaves the Barapullah at its mid ramp. M67 becomes a drive down the empty Chowk at dawn. M12's night drive starts at Vijay Chowk.
+6. **Mission starts moved.** M26's tail starts at AIIMS after a scene at Nawab Market (14 minutes becomes 3.4 on the final road map). M17 starts at the station road. M50 is two legs with a cut. M43 leaves the Barapullah at its mid ramp. M67 becomes a drive down the empty Chowk at dawn. M12's night drive starts at Vijay Chowk.
 
 **Bittu's daily loop, plainly.**
 
-- CP to ITO is 2.7 km of real, built city. An auto takes 4.6 minutes for that alone. Home is across a river beyond ITO. So an empty auto cannot get from Laxmi Nagar to CP in under 5 minutes unless the built centre is squeezed or the auto is made unrealistically fast. Neither is done.
+- CP to ITO is 2.87 km of real, built city. An auto takes 4.9 minutes for that alone. Home is across a river beyond ITO. So an empty auto cannot get from Laxmi Nagar to CP in under 5 minutes unless the built centre is squeezed or the auto is made unrealistically fast. Neither is done.
 - What was decided instead (decision 2), all of it true to Delhi:
-  1. **His morning stand is the ITO Metro gate.** 3.9 minutes from his door, over the bridge, no signals. ITO is the best fare maker in the map at 9 am: courts, offices, the press.
+  1. **His morning stand is the ITO Metro gate.** 4.9 minutes from his door, over the bridge, no signals. ITO is the best fare maker in the map at 9 am: courts, offices, the press.
   2. **The first fare of the day goes his way.** Office goers and students from Laxmi Nagar want ITO, Mandi House and CP. The drive to CP is paid, with a passenger talking. The last fare of the evening goes home: real drivers pick one "ghar ki taraf".
   3. **The Blue Line is his commute when he is on foot.** Laxmi Nagar to Connaught Place: walk in, ride, walk out, about 2 minutes. The auto waits at Rafiq's stand, which is what union stands are for.
   4. **Trip skip** on any route already driven once.
 - The literal target could only be met in two ways, and neither is taken. Compress the built pilot (CP to ITO down to about 1.4 km): it meets the target, and costs a rebuild of the pilot and the loss of CP's and the old city's real streets. Or move Bittu's home to the west bank: it breaks "across the river", which is the class line of the story.
 
-**Is the map the right size once the targets are met? Yes.** End to end is a GTA V drive. The walkable area is the size of Watch Dogs 2's land. The pilot alone is a complete city for the auto: most trips in it are 3 to 8 minutes and most fares are 2 to 4. The far blocks are each one fast leg from the next. The one place that still feels big is the old city to CP by auto (8 minutes round the walled city), and that is real Delhi: the Metro and the gali shortcuts are the answer the real city found too.
+**Is the map the right size once the targets are met? Yes.** End to end is a GTA V drive. The walkable area is the size of Watch Dogs 2's land. The pilot alone is a complete city for the auto: most trips in it are 3 to 8 minutes and most fares are 2 to 4. The far blocks are each one fast leg from the next. The one place that still feels big is the old city to CP by auto (8.3 minutes from CP to the Red Fort, round the walled city), and that is real Delhi: the Metro and the gali shortcuts are the answer the real city found too.
 
 ## 2. Travel rules (for every mission from now on)
 
@@ -104,72 +104,72 @@ Trips inside the built pilot do not change. That is the point: the pilot stays a
 
 ## 3. Every mission, placed
 
-Blocks are in `STAGE2_DISTRICTS.md`. Minutes are at average speed on the recommended layout.
+Blocks are in `STAGE2_DISTRICTS.md`. Each leg is measured on the final road map with the one-way sense, at average speed in traffic (`roads/FINAL_MAP.md` section 6). The design's number on the recommended layout is in brackets. The foot routes of M30, M47 and M48 are timed at a jog (3.8 m/s) and at the chase pace (sprint and jog, 19.7 km/h); the boat line of M52 at planning speeds for the boats (20 km/h, police boat 35 km/h), which P11-007 sets.
 
-| ID | Lead | Mission | Plays in (blocks) | Drives: start to end, vehicle, road km, minutes | Notes |
+| ID | Lead | Mission | Plays in (blocks) | On the final road map: each leg, vehicle, road km, minutes (the design in brackets) | Notes |
 |---|---|---|---|---|---|
-| M01 | driver | Train at 6:10 | PD-01, PD-10, PD-07, ST-01, CP-05 | to the hail: auto, 0.3 km, 0.6 min. the family to the station by the gali: auto, 2.3 km, 4.8 min. the second passenger toward CP: auto, 1.8 km, 3.4 min | Main road is Netaji Subhash Marg and Asaf Ali Road. Gali route is through Kagazi Bazaar. The 6:10 train stands at the platform as they arrive, and leaves. |
-| M02 | driver | Who wants the bag | CP-01, CP-03, CP-07 | laps of the circles: auto, 0.5 km, 0.9 min. Barakhamba Road, then the Hailey lanes: auto, 1 km, 2.1 min | The hide-out is the lane by the stepwell. |
-| M03 | cop | Barricade at ITO | IT-01, IT-03 | catch up: car, 1.2 km, 1 min. pursuit over the flyovers: car, 1.6 km, 1.4 min. barricade, then on foot into the ruins: car, 1.7 km, 2.4 min | The foot chase ends in the Kotla ruins. |
-| M04 | fixer | Chandni Chowk pickup | PD-02, PD-05, PD-06, PD-07 | getaway through the lanes: scooter, 0.7 km, 1.2 min. lose wanted 1: scooter, 1 km, 1.6 min | On foot first: the Chowk, Jhalar Bazaar, then the empty shop. |
-| M05 | cop | Lead to the Chowk | PD-10, PD-09, PD-05, PD-03 | patrol bike to the bazaar edge: scooter, 2.8 km, 3.4 min | Then on foot: witness, tail, takedown. |
+| M01 | driver | Train at 6:10 | PD-01, PD-10, PD-07, ST-01, CP-05 | to the hail: auto, 0.31 km, 0.5 min (design 0.3 km, 0.6 min). the family to the station by the gali: auto, 3.26 km, 5.6 min (design 2.3 km, 4.8 min). the second passenger toward CP: auto, 2.02 km, 3.6 min (design 1.8 km, 3.4 min) | Main road is Netaji Subhash Marg and Asaf Ali Road. Gali route is through Kagazi Bazaar. The 6:10 train stands at the platform as they arrive, and leaves. |
+| M02 | driver | Who wants the bag | CP-01, CP-03, CP-07 | laps of the circles: auto, 0.56 km, 1.1 min (design 0.5 km, 0.9 min). Barakhamba Road, then the Hailey lanes: auto, 1.11 km, 2.2 min (design 1 km, 2.1 min) | The hide-out is the lane by the stepwell. |
+| M03 | cop | Barricade at ITO | IT-01, IT-03 | catch up: car, 1.22 km, 1 min (design 1.2 km, 1 min). pursuit over the flyovers: car, 1.64 km, 1.4 min (design 1.6 km, 1.4 min). barricade, then on foot into the ruins: car, 0.8 km, 0.6 min (design 1.7 km, 2.4 min) | The foot chase ends in the Kotla ruins. |
+| M04 | fixer | Chandni Chowk pickup | PD-02, PD-05, PD-06, PD-07 | getaway through the lanes: scooter, 0.63 km, 1.5 min (design 0.7 km, 1.2 min). lose wanted 1: scooter, 0.97 km, 2.1 min (design 1 km, 1.6 min) | On foot first: the Chowk, Jhalar Bazaar, then the empty shop. |
+| M05 | cop | Lead to the Chowk | PD-10, PD-09, PD-05, PD-03 | patrol bike to the bazaar edge: scooter, 3.64 km, 4.3 min (design 2.8 km, 3.4 min) | Then on foot: witness, tail, takedown. |
 | M06 | fixer | First favour (flashback) | PD-02, PD-03, PD-06 | On foot or inside a set | On foot across the Chowk and over the roofs. |
-| M07 | fixer | Wrong auto | ST-01 | slip away over the station flyover: scooter, 1.6 km, 1.7 min | The first meeting of the three. |
-| M08 | driver | Nowhere to hide | ST-01, PD-07, PD-09 | the elder out through the galis: auto, 1.2 km, 2.4 min. to the food lanes: auto, 1.1 km, 2.4 min |  |
-| M09 | cop | Khanna says drop it | IT-02, PD-11, PD-01 | night tail, lights off: car, 2.6 km, 3 min | The tail starts at the chai stall on press row. |
-| M10 | all | Red Fort rush | PD-11, PD-10, PD-01 | Bittu runs with the bag: auto, 1.5 km, 2.6 min. Meera closes the chase: car, 1.3 km, 1.2 min. back to the fort: car, 0.8 km, 0.8 min | Danny fights in the underground car park. Meera's chase ends at the Yard Phatak with the gate down. |
-| M11 | driver | Ghar | JP-02, JP-01 | lanes to Vikas Marg: scooter, 0.3 km, 0.7 min. under the viaduct to the bridgehead: scooter, 0.4 km, 0.3 min |  |
-| M12 | cop | Paper trail | CP-06, CP-04, PD-11, GG-H2, GG-02 | to Patal Bazaar: car, 0.7 km, 0.7 min. to Ira Bose: car, 3.1 km, 2.7 min. the first night drive to Gurugram (Act 2 journey): car, 8.9 km, 5.9 min. the courier pursuit: car, 1.1 km, 0.9 min | Moved: the phone unlock is at Patal Bazaar, not Karol Bagh. The journey starts at Vijay Chowk after a cut. |
+| M07 | fixer | Wrong auto | ST-01 | slip away over the station flyover: scooter, 1.91 km, 3 min (design 1.6 km, 1.7 min) | The first meeting of the three. |
+| M08 | driver | Nowhere to hide | ST-01, PD-07, PD-09 | the elder out through the galis: auto, 1.83 km, 4.4 min (design 1.2 km, 2.4 min). to the food lanes: auto, 1.51 km, 4.4 min (design 1.1 km, 2.4 min) |  |
+| M09 | cop | Khanna says drop it | IT-02, PD-11, PD-01 | night tail, lights off: car, 2.29 km, 2 min (design 2.6 km, 3 min) | The tail starts at the chai stall on press row. |
+| M10 | all | Red Fort rush | PD-11, PD-10, PD-01 | Bittu runs with the bag: auto, 1.7 km, 2.9 min (design 1.5 km, 2.6 min). Meera closes the chase: car, 2.23 km, 1.9 min (design 1.3 km, 1.2 min). back to the fort: car, 0.81 km, 0.7 min (design 0.8 km, 0.8 min) | Danny fights in the underground car park. Meera's chase ends at the Yard Phatak with the gate down. |
+| M11 | driver | Ghar | JP-02, JP-01 | lanes to Vikas Marg: scooter, 0.44 km, 1.1 min (design 0.3 km, 0.7 min). under the viaduct to the bridgehead: scooter, 0.66 km, 0.6 min (design 0.4 km, 0.3 min) |  |
+| M12 | cop | Paper trail | CP-06, CP-04, PD-11, GG-H2, GG-02 | to Patal Bazaar: car, 1 km, 0.9 min (design 0.7 km, 0.7 min). to Ira Bose: car, 3 km, 2.9 min (design 3.1 km, 2.7 min). the first night drive to Gurugram (Act 2 journey): car, 8.96 km, 6.4 min (design 8.9 km, 5.9 min). the courier pursuit: car, 1.25 km, 1.4 min (design 1.1 km, 0.9 min) | Moved: the phone unlock is at Patal Bazaar, not Karol Bagh. The journey starts at Vijay Chowk after a cut. |
 | M13 | fixer | Madam | GG-01, GG-02 | On foot or inside a set | Rooftop bar, then a fight down the parking ramps. |
-| M14 | driver | Daryaganj Sunday | PD-11 | chase round the book stalls: auto, 0.2 km, 0.4 min |  |
-| M15 | cop | GB Road raid | ST-02 | to the raid: car, 3.8 km, 3.6 min |  |
+| M14 | driver | Daryaganj Sunday | PD-11 | chase round the book stalls: auto, 0.16 km, 0.3 min (design 0.2 km, 0.4 min) |  |
+| M15 | cop | GB Road raid | ST-02 | to the raid: car, 3.82 km, 3.4 min (design 3.8 km, 3.6 min) |  |
 | M16 | fixer | GB Road money | ST-02 | On foot or inside a set |  |
-| M17 | driver | Way out | ST-02, PD-04, KG-01 | Rani to the bus terminal: auto, 2.5 km, 4.4 min | Rani walks out through the Meethi Baoli crowd to the station road, where Bittu waits. The drive starts there. The ride home to Amma afterwards is a cut. |
-| M18 | fixer | Teen patti | KG-01, KG-03 | escape by the ghat road: scooter, 1.5 km, 1.5 min |  |
-| M19 | fixer | Gymkhana favour | RL-03, RL-S1 | arrive as Kabir's guest: car, 2.7 km, 2.1 min |  |
-| M20 | cop | Free surgery | SS-01, AR-H1, GG-H2 | chase the fake ambulance on the arc: car, 4.7 km, 3.4 min. NH-48 to the Border Naka: car, 4.2 km, 2.5 min | Three places to stop it: Moti Bagh flyover, the cloverleaf, the Mehmaanpur flyover. The Naka is the last. |
-| M21 | driver | Delivery partner | AR-03, GG-02 | Sonu's 2 am run from the Mehmaanpur dhaba: auto, 3 km, 3.8 min | Starts at the dhaba, not in Laxmi Nagar. |
+| M17 | driver | Way out | ST-02, PD-04, KG-01 | Rani to the bus terminal: auto, 2.32 km, 4 min (design 2.5 km, 4.4 min) | Rani walks out through the Meethi Baoli crowd to the station road, where Bittu waits. The drive starts there. The ride home to Amma afterwards is a cut. |
+| M18 | fixer | Teen patti | KG-01, KG-03 | escape by the ghat road: scooter, 1.97 km, 2.7 min (design 1.5 km, 1.5 min) |  |
+| M19 | fixer | Gymkhana favour | RL-03, RL-S1 | arrive as Kabir's guest: car, 3.03 km, 3.2 min (design 2.7 km, 2.1 min) |  |
+| M20 | cop | Free surgery | SS-01, AR-H1, GG-H2 | chase the fake ambulance on the arc: car, 4.67 km, 3.5 min (design 4.7 km, 3.4 min). NH-48 to the Border Naka: car, 3.98 km, 2.4 min (design 4.2 km, 2.5 min) | Three places to stop it: Moti Bagh flyover, the cloverleaf, the Mehmaanpur flyover. The Naka is the last. |
+| M21 | driver | Delivery partner | AR-03, GG-02 | Sonu's 2 am run from the Mehmaanpur dhaba: auto, 3.18 km, 4.6 min (design 3 km, 3.8 min) | Starts at the dhaba, not in Laxmi Nagar. |
 | M22 | cop | Charity gala | RL-S1 | On foot or inside a set | The gala is in the Gymkhana ballroom: one building for M19 and M22. |
-| M23 | fixer | Paani | GG-H1, GG-02 | steal the tanker: car, 0.8 km, 0.6 min. chase through the unfinished sector: car, 1.2 km, 1 min |  |
-| M24 | all | Tower heist | GG-02 | Bittu drives the tanker in: car, 1.1 km, 0.9 min |  |
-| M25 | driver | Chai pe charcha | CP-05, IT-01 | Khanna in the back seat: auto, 2.7 km, 4.6 min |  |
-| M26 | cop | Undercover ride | RL-03, SS-01, HM-01, HM-02 | the tail, from the AIIMS flyover: auto, 1.9 km, 3.3 min | Opens with a scene at Nawab Market. The player takes over at AIIMS. |
-| M27 | fixer | Farmhouse | HM-S1, HM-06 | in by the farmhouse lane: scooter, 1.3 km, 1.6 min | Out on foot through Sanjay Van. |
-| M28 | driver | Delivery killer | JP-02, JP-01 | after the police van: auto, 0.7 km, 1.5 min. on the bridge: he stops: auto, 1.2 km, 1.5 min |  |
-| M29 | fixer | Media trial | IT-02, SS-06 | out by the newspaper lots and the Ring Road: scooter, 3.1 km, 3.5 min. over the Nizamuddin flyovers: scooter, 3.2 km, 2.8 min | Two legs with a checkpoint at the tunnel mouth. |
-| M30 | cop | Platform 6 | SS-06 | to the station: car, 1.9 km, 1.6 min |  |
-| M31 | cop | Haunted night | RG-01 | alone, in fog: car, 1 km, 1.7 min |  |
-| M32 | cop | Encounter | HM-07 | in Rawat's convoy: car, 1.6 km, 1.4 min | The stop is on the dark stretch of MG Road past the wedding venue. |
-| M33 | cop | Inspector Rana / Wanted: Rana | CP-06, HM-04, HM-06 | hunted through Mehrauli (refuse path): car, 0.5 km, 1.4 min | Shoot path: police HQ. Refuse path: Mehrauli, then on foot along the Lal Kot walls. |
-| M34 | driver | Hadtaal | JP-02, JP-05 | Amma and Rani out to the basti: auto, 1.8 km, 4 min |  |
-| M35 | fixer | Kabir's run | RL-S1, AR-H1, AR-01 | Kabir in the back: car, 4 km, 2.9 min. NH-48 with the crew behind (Act 3 journey): car, 4.5 km, 2.7 min |  |
+| M23 | fixer | Paani | GG-H1, GG-02 | steal the tanker: car, 2.44 km, 2.8 min (design 0.8 km, 0.6 min). chase through the unfinished sector: car, 2.67 km, 2.6 min (design 1.2 km, 1 min) |  |
+| M24 | all | Tower heist | GG-02 | Bittu drives the tanker in: car, 1.25 km, 1.4 min (design 1.1 km, 0.9 min) |  |
+| M25 | driver | Chai pe charcha | CP-05, IT-01 | Khanna in the back seat: auto, 2.87 km, 4.9 min (design 2.7 km, 4.6 min) |  |
+| M26 | cop | Undercover ride | RL-03, SS-01, HM-01, HM-02 | the tail, from the AIIMS flyover: auto, 1.61 km, 3.4 min (design 1.9 km, 3.3 min) | Opens with a scene at Nawab Market. The player takes over at AIIMS. |
+| M27 | fixer | Farmhouse | HM-S1, HM-06 | in by the farmhouse lane: scooter, 1.58 km, 2.3 min (design 1.3 km, 1.6 min) | Out on foot through Sanjay Van. |
+| M28 | driver | Delivery killer | JP-02, JP-01 | after the police van: auto, 1.13 km, 2.4 min (design 0.7 km, 1.5 min). on the bridge: he stops: auto, 0.79 km, 0.9 min (design 1.2 km, 1.5 min) |  |
+| M29 | fixer | Media trial | IT-02, SS-06 | out by the newspaper lots and the Ring Road: scooter, 2.71 km, 2.9 min (design 3.1 km, 3.5 min). over the Nizamuddin flyovers: scooter, 3.81 km, 3.5 min (design 3.2 km, 2.8 min) | Two legs with a checkpoint at the tunnel mouth. |
+| M30 | cop | Platform 6 | SS-06 | to the station: car, 1.87 km, 2.7 min (design 1.9 km, 1.6 min). on foot, the foot chase over parked trains and across the yard: 0.63 km, 2.8 min at a jog (1.9 min at the chase pace) |  |
+| M31 | cop | Haunted night | RG-01 | alone, in fog: car, 3.58 km, 4.2 min (design 1 km, 1.7 min) |  |
+| M32 | cop | Encounter | HM-07 | in Rawat's convoy: car, 1.6 km, 1.1 min (design 1.6 km, 1.4 min) | The stop is on the dark stretch of MG Road past the wedding venue. |
+| M33 | cop | Inspector Rana / Wanted: Rana | CP-06, HM-04, HM-06 | hunted through Mehrauli (refuse path): car, 0.31 km, 0.2 min (design 0.5 km, 1.4 min) | Shoot path: police HQ. Refuse path: Mehrauli, then on foot along the Lal Kot walls. |
+| M34 | driver | Hadtaal | JP-02, JP-05 | Amma and Rani out to the basti: auto, 2.17 km, 4.4 min (design 1.8 km, 4 min) |  |
+| M35 | fixer | Kabir's run | RL-S1, AR-H1, AR-01 | Kabir in the back: car, 3.51 km, 2.7 min (design 4 km, 2.9 min). NH-48 with the crew behind (Act 3 journey): car, 4.22 km, 3 min (design 4.5 km, 2.7 min) |  |
 | M36 | fixer | Aerocity | AR-02 | On foot or inside a set | The hotel in Udaan City. |
-| M37 | cop | Ramphal | AR-H1 | Ramphal drives, then the barricade: car, 1.5 km, 1.1 min |  |
-| M38 | all | Runway | AR-01, AR-S1 | tug and perimeter road: car, 0.9 km, 0.8 min |  |
-| M39 | driver | Bela | JP-05, JP-01, JP-H2 | e-rickshaw run to the market: auto, 1.5 km, 3 min | Then the dirt track chase on the Khadar tracks. |
-| M40 | cop | Den | JP-04 | into the back lanes: car, 0.4 km, 1.3 min |  |
+| M37 | cop | Ramphal | AR-H1 | Ramphal drives, then the barricade: car, 2.18 km, 2 min (design 1.5 km, 1.1 min) |  |
+| M38 | all | Runway | AR-01, AR-S1 | tug and perimeter road: car, 1.33 km, 2.8 min (design 0.9 km, 0.8 min) |  |
+| M39 | driver | Bela | JP-05, JP-01, JP-H2 | e-rickshaw run to the market: auto, 1.9 km, 3.1 min (design 1.5 km, 3 min) | Then the dirt track chase on the Khadar tracks. |
+| M40 | cop | Den | JP-04 | into the back lanes: car, 0.47 km, 0.7 min (design 0.4 km, 1.3 min) |  |
 | M41 | fixer | Chacha | ST-04 | On foot or inside a set |  |
 | M42 | fixer | The fire night (flashback) | PD-06 | On foot or inside a set |  |
-| M43 | driver | Settlement | SS-01, SS-07 | over the AIIMS flyover: auto, 1 km, 1.8 min. Barapullah to the stadium ramp: auto, 2.1 km, 2.1 min. lose them in Rangrez Gali: auto, 1 km, 1.7 min | The chase leaves the Barapullah at its only mid ramp. Bittu beats the train at Chhota Phatak and the gate comes down behind him. |
-| M44 | driver | Malcha | RG-03, RG-H1, RG-01 | the fare down the forest road: auto, 3.6 km, 4.6 min. back to the Mahal: auto, 0.4 km, 1.5 min | She hails him at Purani Rangshala on the Upper Ridge Road, in fog, with no street lights. |
-| M45 | cop | Maa | IT-01 | home: car, 1.1 km, 1.6 min | Malti Rana lives in Babu Colony, government quarters ten minutes on foot from the station (decision 10). |
-| M46 | all | Bulldozers | IT-S1, JP-05 | Danny races the stay order on a borrowed motorcycle: car, 5.6 km, 5.4 min | A fast bike, timed at car speeds. Two routes: Mathura Road and ITO, or the tunnel. |
-| M47 | cop | Gullu ki Maa / The witness | JP-05, JP-01 | to the shelter (shoot path): car, 3.6 km, 3.5 min | Refuse path: on foot under the viaduct. |
-| M48 | fixer | Records | SS-01, SS-02 | the subway and the market lanes: scooter, 1 km, 1.2 min |  |
+| M43 | driver | Settlement | SS-01, SS-07 | over the AIIMS flyover: auto, 2.36 km, 3.5 min (design 1 km, 1.8 min). Barapullah to the stadium ramp: auto, 1.6 km, 2 min (design 2.1 km, 2.1 min). lose them in Rangrez Gali: auto, 1.62 km, 3.6 min (design 1 km, 1.7 min) | The chase leaves the Barapullah at its only mid ramp. Bittu beats the train at Chhota Phatak and the gate comes down behind him. |
+| M44 | driver | Malcha | RG-03, RG-H1, RG-01 | the fare down the forest road: auto, 1.79 km, 2.4 min (design 3.6 km, 4.6 min). back to the Mahal: auto, 0.5 km, 1.7 min (design 0.4 km, 1.5 min) | She hails him at Purani Rangshala on the Upper Ridge Road, in fog, with no street lights. |
+| M45 | cop | Maa | IT-01 | home: car, 1.04 km, 0.9 min (design 1.1 km, 1.6 min) | Malti Rana lives in Babu Colony, government quarters ten minutes on foot from the station (decision 10). |
+| M46 | all | Bulldozers | IT-S1, JP-05 | Danny races the stay order on a borrowed motorcycle: car, 5.39 km, 4.4 min (design 5.6 km, 5.4 min) | A fast bike, timed at car speeds. Two routes: Mathura Road and ITO, or the tunnel. |
+| M47 | cop | Gullu ki Maa / The witness | JP-05, JP-01 | to the shelter (shoot path): car, 3.57 km, 2.8 min (design 3.6 km, 3.5 min). on foot, out of the basti and under the line of pillars to Laxmi Nagar Metro: 1.78 km, 7.8 min at a jog (5.4 min at the chase pace) | Refuse path: on foot under the viaduct. |
+| M48 | fixer | Records | SS-01, SS-02 | the subway and the market lanes: scooter, 2.36 km, 2.6 min (design 1 km, 1.2 min). on foot, the getaway from hospital security: the subway and the market lanes: 0.85 km, 3.7 min at a jog (2.6 min at the chase pace) |  |
 | M49 | cop | Rawat | KG-S1 | On foot or inside a set |  |
-| M50 | driver | Loha Pul | ST-03, JP-H1 | leg 1: after Danny, out of Paharganj: auto, 1.8 km, 3.1 min. leg 2: up the Pushta to the old bridge: auto, 1.9 km, 3.3 min | Two legs with a cut between: the Act 4 journey. |
-| M51 | fixer | Jaggi's end | ST-04, ST-05, ST-03 | out by the station (if forgiven): auto, 1.4 km, 2.3 min |  |
-| M52 | all | Kaala Paani | JP-05, JP-H1, KG-03 | On foot or inside a set | By boat: 3.4 km of river from the basti to Kashti Ghat, under the old bridge. |
-| M53 | driver | Chakka jam | IT-05, IT-01 | through the jam into the sealed core: auto, 2 km, 3 min |  |
-| M54 | cop | Counting day | CP-06 | the jeep out through the gate: car, 0.7 km, 0.7 min |  |
-| M55 | fixer | Ira | PD-11, CP-01, CP-04 | to CP: scooter, 2.5 km, 3.1 min. scooter chase through the circles: scooter, 0.5 km, 0.6 min |  |
+| M50 | driver | Loha Pul | ST-03, JP-H1 | leg 1: after Danny, out of Paharganj: auto, 2.37 km, 4.6 min (design 1.8 km, 3.1 min). leg 2: up the Pushta to the old bridge: auto, 1.85 km, 3.2 min (design 1.9 km, 3.3 min) | Two legs with a cut between: the Act 4 journey. |
+| M51 | fixer | Jaggi's end | ST-04, ST-05, ST-03 | out by the station (if forgiven): auto, 1.45 km, 2.3 min (design 1.4 km, 2.3 min) |  |
+| M52 | all | Kaala Paani | JP-05, JP-H1, KG-03 | by boat, from Bela basti to Kashti Ghat, under the old bridge: 4.06 km, 12.2 min by the fisherman's boat (7 min by the police boat; design 3.4 km) | By boat: 3.4 km of river from the basti to Kashti Ghat, under the old bridge. |
+| M53 | driver | Chakka jam | IT-05, IT-01 | through the jam into the sealed core: auto, 2.02 km, 3 min (design 2 km, 3 min) |  |
+| M54 | cop | Counting day | CP-06 | the jeep out through the gate: car, 0.89 km, 0.8 min (design 0.7 km, 0.7 min) |  |
+| M55 | fixer | Ira | PD-11, CP-01, CP-04 | to CP: scooter, 2.65 km, 3.2 min (design 2.5 km, 3.1 min). scooter chase through the circles: scooter, 0.56 km, 0.7 min (design 0.5 km, 0.6 min) |  |
 | M56 | cop and fixer | Jantar Mantar | CP-06 | On foot or inside a set |  |
-| M57 | driver | 106.1 | PD-01, PD-02 | follow the signal up the main road: auto, 1.9 km, 3.2 min | Then on foot to the roof studio. |
+| M57 | driver | 106.1 | PD-01, PD-02 | follow the signal up the main road: auto, 1.87 km, 3.2 min (design 1.9 km, 3.2 min) | Then on foot to the roof studio. |
 | M58 | fixer | Tunnel | PD-07 | On foot or inside a set | Moved: Sethi's party office is in Kagazi Bazaar, not Sadar Bazar. |
 | M59 | fixer | Golf Club | RL-S2 | On foot or inside a set |  |
-| M60 | driver | Amma | RL-S3, RL-01 | out under the tree lines: auto, 2.5 km, 3.8 min |  |
-| M61 | cop | Kartavya Path | RL-02, RL-H1, RL-01 | down the axis: car, 1.8 km, 1.4 min |  |
-| M62 | all | Results | CP-01, CP-03 | the broadcast van to the roof: car, 0.5 km, 0.4 min |  |
+| M60 | driver | Amma | RL-S3, RL-01 | out under the tree lines: auto, 1.58 km, 2.7 min (design 2.5 km, 3.8 min) |  |
+| M61 | cop | Kartavya Path | RL-02, RL-H1, RL-01 | down the axis: car, 1.73 km, 1.5 min (design 1.8 km, 1.4 min) |  |
+| M62 | all | Results | CP-01, CP-03 | the broadcast van to the roof: car, 1.5 km, 1.3 min (design 0.5 km, 0.4 min) |  |
 | M63 | fixer, then driver | Chandni Chowk rooftops | PD-04, PD-03, PD-06 | On foot or inside a set | On the roofs: 700 m from Katra Girdhari to the fire building. |
 | M64 | driver | Darwaza | PD-06 | On foot or inside a set |  |
 | M65 | all | Rampart | PD-S1 | On foot or inside a set |  |
@@ -231,23 +231,23 @@ Blocks are in `STAGE2_DISTRICTS.md`. Minutes are at average speed on the recomme
 
 ## 5. Chase loops and shortcuts
 
-| Loop | Length | What it is for |
-|---|---|---|
-| CP Inner Circle | 0.8 km a lap, measured | Laps, the M55 scooter chase |
-| CP Outer Circle with 8 radials | 2.0 km a lap, measured | The M02 chase. Eight ways out |
-| India Gate hexagon | about 2.1 km | Night laps. Six ways out |
-| Station over and under | about 3.5 km | The flyover over the tracks, back through the Minto Bridge underpass |
-| ITO figure of eight | about 5 km | Two flyovers, the bridge approach and the tunnel |
-| Old city wall | about 7.4 km | Round the walled city. Four gates |
-| River loop, north | about 10 km | Vikas Marg bridge, Pushta Road, the Loha Pul, the Ring Road |
-| Airport loop | about 8 km | Dhaula Kuan, NH-48, the airport road and back |
-| The spine | about 23 km | Ring Road, Barapullah, the south arc, Sardar Patel Marg, the Central Vista |
-| The far loop | 19 or 24 km | Dhaula Kuan, (the airport), Cyber City, MG Road, Qutub, Hauz Khas, AIIMS |
-| **The Ridge run** | 5.4 km one way, about 11 km as a loop with Sardar Patel Marg, the Crescent and Panchkuian Road | The dark road. No post, no signal. Three ends to barricade. A night time trial |
+| Loop | Length in the design | On the final road map, by car | What it is for |
+|---|---|---|---|
+| CP Inner Circle | 0.8 km a lap, measured | 0.72 km, 0.9 min | Laps, the M55 scooter chase |
+| CP Outer Circle with 8 radials | 2.0 km a lap, measured | 1.85 km, 1.6 min | The M02 chase. Eight ways out |
+| India Gate hexagon | about 2.1 km | 2.42 km, 2.1 min | Night laps. Six ways out |
+| Station over and under | about 3.5 km | 5.06 km, 4.2 min | The flyover over the tracks, back through the Minto Bridge underpass |
+| ITO figure of eight | about 5 km | 7.91 km, 6.2 min | Two flyovers, the bridge approach and the tunnel |
+| Old city wall | about 7.4 km | 11.29 km, 11.4 min | Round the walled city. Four gates |
+| River loop, north | about 10 km | 11.24 km, 10.4 min | Vikas Marg bridge, Pushta Road, the Loha Pul, the Ring Road |
+| Airport loop | about 8 km | 9.51 km, 7.1 min | Dhaula Kuan, NH-48, the airport road and back |
+| The spine | about 23 km | 23.67 km, 18.8 min | Ring Road, Barapullah, the south arc, Sardar Patel Marg, the Central Vista |
+| The far loop | 19 or 24 km | without the airport: 22.75 km, 20.1 min; with the airport: 26.88 km, 23.7 min | Dhaula Kuan, (the airport), Cyber City, MG Road, Qutub, Hauz Khas, AIIMS |
+| **The Ridge run** | 5.4 km one way, about 11 km as a loop with Sardar Patel Marg, the Crescent and Panchkuian Road | one way: 5.18 km, 3.9 min; as a loop: 12.07 km, 10.1 min | The dark road. No post, no signal. Three ends to barricade. A night time trial |
 
 **Shortcuts.** Each is marked in the block sheet and kept open on purpose.
 
-1. The gali through Kagazi Bazaar: 2.3 km, 4.8 min by auto against 3.2 km, 5.5 min by the main road (M01).
+1. The gali through Kagazi Bazaar. On the final road map the auto's fastest way from the hail to the station is 3.26 km, 5.6 min, the same held to the main roads: an auto does 18 km/h in a lane, so the gali, about 1 km shorter, is not faster (FINAL_MAP.md section 6). The gali stays the way on foot and by scooter, and the grey test drives both (M01).
 2. The station flyover against the long way through the Minto Bridge underpass.
 3. The Pragati Maidan tunnel against the ITO crossing.
 4. The Hailey lanes between KG Marg and Barakhamba Road.
@@ -400,7 +400,7 @@ A dead stretch is a run of drive-through road with nothing to see, pass under, s
 | MG Road | 4.4 km | 5 | about 1.0 km | The viaduct joining, the wedding venue, farmhouse gates, the border shops, Mall Mile. The dark stretch after the wedding venue is empty on purpose (M32) |
 | Barapullah | 4.6 km | 3 | about 1.6 km | It is in the air, so the views are the beats. Add two: the Nizamuddin yard from above, the hospital towers ahead |
 | Sardar Patel Marg and the Crescent | 4.2 km | 3 | about 1.2 km | Forest is the point. Add: a monkey troop, a forest gate, a night barricade, milestones |
-| Upper Ridge Road | 5.4 km | 8 | about 0.9 km | Empty on purpose, but never blank: the park gate, the climb, the crest lookout, the polo fence, the ruined theatre and the cross link, the forest gate, the old reservoir, the ruined lodge. By day monkeys and walkers. By night one bulb in 5 km |
+| Upper Ridge Road | 5.18 km | 8 | about 0.9 km | Empty on purpose, but never blank: the park gate, the climb, the crest lookout, the polo fence, the ruined theatre and the cross link, the forest gate, the old reservoir, the ruined lodge. By day monkeys and walkers. By night one bulb in 5 km |
 | Aurobindo Marg | 3.8 km | 3 | about 0.9 km | Between the blocks it is short now. Safdarjung flyover, Green Park, the IIT wall |
 | **Pushta Road** | **8.1 km** | **2** | **about 3 km** | **The weakest road in the map.** North half (to the Loha Pul): bund farms, nurseries, the closed bridge and its works, fishing nets, the trusses ahead. South half (to the Nizamuddin bridge): the skyline temple, the Metro bridge overhead, sand trucks. Decision 8: the south half is built last and cut first |
 | Mathura Road, Ring Road by Raj Ghat (pilot) | 1.2 to 1.5 km each | 2 each | about 0.7 km | Long park and exhibition walls. Gates, hawkers, a bus stop crowd, the fort's river wall |

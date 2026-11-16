@@ -159,7 +159,7 @@ export const VIRTUAL = { MAH: ['dk', 'border', 0.55], WED: ['qutub', 'mallmile',
 // every road of the south-west again. Routes and drive times on the final map use playPos(). To reverse: empty PLAY.
 export const PLAY = {
   border: [-6.168, -5.14], tower9: [-6.578, -6.19], hub: [-6.716, -6.312], sector99: [-7.19, -6.99], mallmile: [-6.24, -6.672],
-  t3: [-7.262, -3.3], apron: [-7.5, -3.2], MAH: [-5.3, -3.765], WED: [-4.22, -6.268], farmhouse: [-3.4, -5.6], seva: [-1.3, -3.78], hkv: [-2.3, -4.49],
+  t3: [-7.262, -3.3], apron: [-7.5, -3.2], MAH: [-5.3, -3.765], WED: [-4.22, -6.268], farmhouse: [-3.4, -5.6], seva: [-1.3, -3.78], hkv: [-2.3, -4.49], hk_gate: [-1.837, -4.7] /* P2-215: where a car stops on the Hauz Khas road, at the village gate. The far loop is measured to it: with the Outer Ring Road in the map, the village chowk is as near to that road as to its own, across the park */,
   home: [3.43, 1.47], market_w: [3.627, 1.709], bela: [3.44, 2.56], gymkhana: [-2.3, -1.52], bungalow: [-1.118, -0.846], malcha: [-3.59, -0.32], ridge_mid: [-3.62, 1.38],
   // stitch pass 2 (2026-11-16): three anchors of leg ends, moved onto the road each leg ends at. No place moves.
   jln: [0.055, -3.262], // the north foot of the Bhishma Pitamah Marg flyover, where the slip from the elevated road lands (it was the south foot, which the slip cannot reach)

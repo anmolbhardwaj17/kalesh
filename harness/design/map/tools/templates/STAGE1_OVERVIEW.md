@@ -230,7 +230,7 @@ That is what makes the cop's barricade call work: nine crossings in 7 km. And it
 9. The Vikas Marg bridge faces Vikas Minar.
 10. The Barapullah looks at Humayun's dome.
 
-**Skyline only.** Akshardham, the Signature Bridge, the Ghazipur landfill, the East Delhi roofscape, Karol Bagh behind the statue, Civil Lines north of Kashmere Gate. Also on the skyline: the Lotus Temple seen from the Barapullah, the Chhatarpur temple spires south of MG Road, the Vasant Kunj mall lights on the ridge, and planes on final approach over NH-48. Noida is not in this map in any form.
+**Skyline only: beyond the edge, never inside it (owner, 2026-11-16).** The Signature Bridge, the Lotus Temple seen from the Barapullah, the Chhatarpur temple spires south of MG Road, the towers of Noida and Gurugram, and planes on final approach over NH-48. Inside the edge nothing is skyline only: the Ghazipur landfill is a garbage hill you can climb, the Vasant Kunj malls stand on Nelson Mandela Marg, and Akshardham stands behind its own wall at the end of its access road (P2-215, `roads/ground.json`). The East Delhi roofscape, Karol Bagh behind the statue and Civil Lines are backdrop city behind gates. Noida is not in this map in any form.
 
 **Dark places with stories.** Purani Rangshala and Bhuli Bhatiyari ka Mahal on the Upper Ridge Road. GB Road. Jantar Mantar's protest road. Agrasen ki Baoli. Khooni Darwaza. The Feroz Shah Kotla ruins. Malcha Mahal at its real place on Bistdari Road. The Lal Kot walls in Sanjay Van. The stepwell in the Mehrauli Archaeological Park. The Patri Wali Basti by the rail yard. The Bela basti on the floodplain. The Sunday flea market.
 
@@ -365,7 +365,9 @@ To design:
 
 Map: `map_overview_gaps.png`. What is in the areas between the districts, and how the map ends.
 
-**The rule.** Inside the map edge there is no empty ground. Every piece is one of eight things: a playable block, district ground with drive-through roads, backdrop city (buildings and lights you see and never reach), forest, army or embassy land, an airfield, a farm belt, or river land. Beyond the edge nothing is drawn, and nothing beyond it is ever in reach: the player meets a wall, a gate, a works barricade, the river or the forest first.
+**The rule.** Inside the map edge there is no empty ground. Every piece is one of eight things: a playable block, district ground with drive-through roads, backdrop city (buildings behind gates), forest, army or embassy land, an airfield, a farm belt, or river land. Beyond the edge nothing is drawn, and nothing beyond it is ever in reach.
+
+**Everything inside the edge is reachable (owner, 2026-11-16; P2-215).** Forest, scrub and river land are open nature: a player walks, rides and drives over them off-road, with tracks, ruins and a few places here and there. Only a wall, a fence, a building or water stops a player, and each is visible. No road ends without a visible reason. The record is `roads/ground.json` (every piece of ground with what it is and what bounds it), `roads/reach_check.json` (a 25 m grid: every cell is reached or lies behind a named barrier) and `roads/road_ends.json`. The rules are `roads/ROAD_RULES.md` section 22. Pictures: `roads/reach_before.png` and `roads/reach_after.png`. The table below says what each gap is now.
 
 **Every gap.**
 
@@ -381,14 +383,14 @@ Map: `map_overview_gaps.png`. What is in the areas between the districts, and ho
 
 | Idea | Verdict |
 |---|---|
-| A link road from Mehrauli to the airport through the JNU ridge | No. It would cut the far loop into two small loops and add about 4 km with no story use. The forest stays whole |
+| A link road from Mehrauli to the airport through the JNU ridge | Round 1 said no. Reversed by the owner on 2026-11-16: the Outer Ring Road and Nelson Mandela Marg now cross the south from Aurobindo Marg to NH-48, with Rao Tula Ram Marg up to the Ring Road, and the forest is open (P2-215) |
 | Lajpat Nagar, Nehru Place, Okhla as places | No. You dropped them on 15 Nov and nothing in the story needs them |
 | The Lotus Temple | Yes, as a skyline shape only, seen from the Barapullah. It gives the south-east a compass landmark for almost no cost |
-| Vasant Kunj | Yes, as mall lights on the ridge at night. No road |
+| Vasant Kunj | Yes. Since P2-215 the malls are a place on Nelson Mandela Marg, not a skyline |
 | Chhatarpur | Yes, as temple spires on the skyline south of MG Road. No road |
 | Planes on final approach over NH-48 | Yes. A plane crossing low over the road every few minutes is the best sign that the airport is near |
 | A bus stand at Sarai Kale Khan | Yes, folded into the Nizamuddin station block. It adds arrival fares for nothing |
-| Embassy row, the cantonment, JNU, Gandhi Nagar market | No. Each is a wall that explains why you cannot go there, which is its job |
+| Embassy row, the cantonment, JNU, Gandhi Nagar market | The cantonment and Gandhi Nagar: no, each is a wall that explains why you cannot go there. Embassy row: Shanti Path runs through it since P2-215, the compounds stay behind their walls. JNU: its ridge is open forest since P2-215 |
 
 None of the three lives is missing a place. The gaps are honest backdrop.
 

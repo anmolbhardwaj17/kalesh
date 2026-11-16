@@ -12,14 +12,14 @@ const S = 100;
 const PAD = { l: 20, t: 78, r: 20, b: 24 };
 
 const LM_OFF = {
-  'Lotus Temple (skyline)': [9, 4], 'Chhatarpur temple spires (skyline)': [9, 4], 'Vasant Kunj mall lights (skyline)': [0, 16, 'middle'], 'Purani Rangshala': [-9, 4, 'end'], 'Bhuli Bhatiyari ka Mahal': [-9, -6, 'end'],
+  'Lotus Temple (skyline)': [9, 4], 'Chhatarpur temple spires (skyline)': [9, 4], 'Vasant Kunj malls': [0, 16, 'middle'], 'Purani Rangshala': [-9, 4, 'end'], 'Bhuli Bhatiyari ka Mahal': [-9, -6, 'end'],
   'India Gate': [9, 14], 'Rashtrapati Bhavan': [-8, -8, 'end'], 'Red Fort': [10, -4], 'Jama Masjid': [-8, 14, 'end'], 'CP Central Park flag': [-9, -8, 'end'],
   'Jantar Mantar': [-8, 12, 'end'], 'Agrasen ki Baoli': [6, 14], 'Vikas Minar': [8, -5], 'Khooni Darwaza': [-7, -5, 'end'], 'Feroz Shah Kotla ruins': [8, 12], 'Raj Ghat': [9, 4],
   'Purana Qila': [9, 4], 'Fatehpuri Masjid': [-8, -9, 'end'], 'Kashmere Gate': [-8, 4, 'end'], 'Old Delhi station': [-8, 12, 'end'], 'New Delhi station': [-8, 12, 'end'],
   'Civic Centre tower': [7, 13], 'Barakhamba towers': [7, -6], 'Safdarjung\'s Tomb': [-8, -6, 'end'], 'Lodhi tombs': [8, 4], 'Humayun\'s Tomb': [9, -6], 'Nizamuddin Dargah': [-4, 15, 'end'],
   'AIIMS': [9, 12], 'Hauz Khas madrasa and lake': [-9, -5, 'end'], 'Qutub Minar': [10, 4], 'Lal Kot walls': [-8, -6, 'end'], 'Malcha Mahal': [-9, 4, 'end'], 'Hanuman statue': [-9, -4, 'end'],
   'Dhaula Kuan': [-9, -6, 'end'], 'Shiv Murti': [9, 4], 'Terminal 3 and the control tower': [-10, -10, 'end'], 'Cyber City towers': [-10, -8, 'end'], 'Loha Pul': [8, -7],
-  'Akshardham (skyline)': [9, 4], 'Signature Bridge (skyline)': [9, 4], 'Ghazipur landfill (skyline)': [-4, -9, 'middle'],
+  'Akshardham (skyline)': [9, 4], 'Signature Bridge (skyline)': [9, 4], 'Ghazipur landfill': [-4, -9, 'middle'],
 };
 const ROADNAMES = [
   ['Ring Road', 2.13, 4.05, 80], ['Ring Road south arc', -3.3, -2.5, 35], ['NH-48', -5.02, -2.95, -70], ['Airport road', -6.55, -3.55, 0], ['MG Road', -4.75, -6.5, 8],

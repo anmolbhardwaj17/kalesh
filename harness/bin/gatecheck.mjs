@@ -46,6 +46,8 @@ export function failedItems(rep) {
   for (const [name, c] of Object.entries(rep.checks || {})) if (c && c.ran && !c.ok) items.set(`check:${name}`, `${name} failed`);
   if (rep.boot && !rep.boot.ok) blockers.push(`boot failed: ${rep.boot.reason || 'see report'}`);
   for (const [name, r] of Object.entries(rep.scenarios || {})) if (r && !r.ok) items.set(`scenario:${name}`, String(r.errors?.[0] || r.reason || 'failed').slice(0, 200));
+  // P2-108: a perf scenario measured outside a quiet window was not judged: the gate reruns it
+  for (const [name, r] of Object.entries(rep.scenarios || {})) if (r && r.ok && r.perfWindow && r.perfWindow.clean === false) items.set(`scenario:${name}`, `perf not judged: not a quiet window (${String(r.perfWindow.notJudged?.[0] || 'busy').slice(0, 160)})`);
   for (const [id, r] of Object.entries(rep.milestones || {})) if (r && !r.ok) items.set(`milestone:${id}`, String(r.reason || 'failed').slice(0, 200));
   for (const [shot, v] of Object.entries(rep.visibility || {})) {
     if (!v || !['FAIL', 'ERROR'].includes(v.verdict) || !v.from) continue;
@@ -63,6 +65,8 @@ export function fullRunReasons(rep, { srcCommitMs = 0, milestoneReasonsFn = () =
   if (!rep) return ['No full verify report for this phase: run node harness/bin/verify.mjs --all'];
   if (rep.mode !== 'all') reasons.push(`The report is mode "${rep.mode}", the gate needs a full run (verify.mjs --all)`);
   if (!rep.ok) reasons.push(`The full run is not ok: ${rep.failReason || 'see the report'}`);
+  const busy = Object.entries(rep.scenarios || {}).filter(([, r]) => r && r.ok && r.perfWindow && r.perfWindow.clean === false).map(([n]) => n);
+  if (busy.length) reasons.push(`${busy.length} perf scenario(s) not judged, not a quiet window: ${busy.join(', ')} (rerun them in a quiet window: gateretry)`);
   if ((rep.consoleErrors || []).length) reasons.push(`${rep.consoleErrors.length} console error(s) in the full run`);
   if (srcCommitMs && t(rep) < srcCommitMs) reasons.push('The full run is older than the last commit touching src/: re-run verify.mjs --all, or use the retry path');
   reasons.push(...milestoneReasonsFn(rep.milestones || {}));
