@@ -172,7 +172,7 @@ export const TABLES_2C = {
     no: 7, batch: '2c', net: true, name: 'Jamna paar', view: [1.5, -1.8, 5.4, 6.7], px: 560, font: 22, title: 'The river, the bund road, Laxmi Nagar, the basti, the Khadar tracks and the east loop',
     extend: [[3.4, -1.7, 5.35, 1.2]],
     names: [[/^Nizamuddin bridge$/, 'NH-9', 'real', null, null, null, [3.78, -1.0, 5.4, 0.7]]],
-    idNames: [[/^R0400$|^R1783$/, 'Loha Pul', 'real', 'bridge deck', 'JP-H1', 'open']],
+    idNames: [[/^w77617246$|^w1305188982$/, 'Loha Pul', 'real', 'bridge deck', 'JP-H1', 'open']], // by map data way: the R ids of the main network move when it is built again (batch 2d)
     boxPatterns: [[[3.55, 1.38, 3.76, 1.76], /^(living_street|service|residential|unclassified)$/, 'lane']], // the real lanes south of Vikas Marg carry autos: the mohalla hangs on them
     paths: [
       { name: 'Topper Gali', kind: 'invented', pattern: 'lane', block: 'JP-03', via: [[3.78, 1.74], [3.84, 1.62]], why: 'The coaching street of the design, on a lane of the real coaching quarter: centres stacked on photocopy shops and hostels, the wall of toppers' },
