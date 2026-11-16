@@ -22,6 +22,7 @@ import { makeGame, makeWindow, evaluateIn } from './godotshim.mjs';
 import { waitWithBudget } from './budgetwait.mjs';
 import { waitForPredicate, waitForError } from './waitpredicate.mjs';
 import { LOAD_PER_CORE_MAX } from './perfgate.mjs';
+import { judgeCost, pairStats, pairText, perfWindowConfig, readLoad, refKey, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
 import { ROOT, config } from './lib.mjs';
 
 export const kind = 'godot';
@@ -319,6 +320,24 @@ function scriptGlobals(ctx) {
       const cores = os.cpus().length;
       return { avg1: Math.round(avg1 * 100) / 100, cores, perCore: Math.round((avg1 / cores) * 100) / 100, loaded: avg1 / cores > LOAD_PER_CORE_MAX };
     },
+    // P2-108: the perf window for page scripts that measure a cost (harness/bin/perfwindow.mjs): the quiet limit, a wait for
+    // it, the load now, the same-run reference value for this driver, the pair median and the clean verdict.
+    __perfWindow: (() => {
+      const cfg = perfWindowConfig();
+      const key = refKey(page.client?.hello?.renderer?.driver);
+      const quietRefMs = cfg.reference.quietFrameMs[key] ?? null;
+      return {
+        config: { quietLoad: cfg.quietLoad, scriptWaitMs: cfg.scriptWaitMs, maxRefRatio: cfg.maxRefRatio, pairs: cfg.pairs, dropLargest: cfg.dropLargest, refBallastN: cfg.reference.ballastN, refKey: key, quietRefMs },
+        load: () => readLoad(),
+        // marks the script's progress while it waits, so the step budget does not read the wait as a stall
+        waitQuiet: (o = {}) => waitQuiet({ limit: cfg.quietLoad, waitMs: o.maxMs ?? cfg.scriptWaitMs, pollMs: Math.min(cfg.pollMs, 5000), onWait: (l, ms) => { const prev = page.win.__scriptProgress; page.win.__scriptProgress = { n: (prev?.n || 0) + 1, at: Date.now(), label: `waiting for a quiet window: load ${l} (limit ${cfg.quietLoad}), ${Math.round(ms / 1000)} s` }; } }),
+        pairStats: (pairs) => pairStats(pairs, { drop: cfg.dropLargest }),
+        pairText,
+        verdict: (o = {}) => windowVerdict({ limit: cfg.quietLoad, maxRefRatio: cfg.maxRefRatio, quietRefMs, ...o }),
+        judge: judgeCost,
+        text: windowText,
+      };
+    })(),
     __pageCpu: async () => null,
     __probeNoDebug: (opts) => probeNoDebug({ ...(opts || {}), binary: page.binary }),
     __recStart: async () => { throw new Error('screen recording needs the web target (screencast.mjs)'); },
