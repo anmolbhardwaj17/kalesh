@@ -160,7 +160,11 @@ export const VIRTUAL = { MAH: ['dk', 'border', 0.55], WED: ['qutub', 'mallmile',
 export const PLAY = {
   border: [-6.168, -5.14], tower9: [-6.578, -6.19], hub: [-6.716, -6.312], sector99: [-7.19, -6.99], mallmile: [-6.24, -6.672],
   t3: [-7.262, -3.3], apron: [-7.5, -3.2], MAH: [-5.3, -3.765], WED: [-4.22, -6.268], farmhouse: [-3.4, -5.6], seva: [-1.3, -3.78], hkv: [-2.3, -4.49],
-  home: [3.43, 1.47], market_w: [3.627, 1.709], bela: [3.44, 2.56], jln: [0.08, -3.567], gymkhana: [-2.3, -1.52], bungalow: [-1.118, -0.846], malcha: [-3.59, -0.32], ridge_mid: [-3.62, 1.38],
+  home: [3.43, 1.47], market_w: [3.627, 1.709], bela: [3.44, 2.56], gymkhana: [-2.3, -1.52], bungalow: [-1.118, -0.846], malcha: [-3.59, -0.32], ridge_mid: [-3.62, 1.38],
+  // stitch pass 2 (2026-11-16): three anchors of leg ends, moved onto the road each leg ends at. No place moves.
+  jln: [0.055, -3.262], // the north foot of the Bhishma Pitamah Marg flyover, where the slip from the elevated road lands (it was the south foot, which the slip cannot reach)
+  ina: [-1.52, -3.28], // the west end of the elevated road, between its two carriageways (the sketch anchor lay 60 m beyond, on the eastbound start only)
+  malcha_x: [-4.084, -0.329], // the mouth of the forest track on the Upper Ridge Road: leg 1 of M44 ends there, the track is leg 2
 };
 export function playPos(id) { return PLAY[id] || vpos(id, 'new'); }
 export function vpos(id, layout = 'new') {

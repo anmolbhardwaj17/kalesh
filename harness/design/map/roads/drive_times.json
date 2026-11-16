@@ -1,7 +1,7 @@
 {
  "_doc": "Drive times on the final road map (P2-186 step 3). Made by tools/roads_times.mjs from roads/final_network.json. One-way sense is used. Access is by vehicle (final_network.json access). Speeds: the average speeds of STAGE3_PLAY.md by road kind. design: the same leg on the signed sketch by tools/route.mjs (one-way ignored). snapM: how far the start and the end of the leg are from the road used, in metres. A mission may use its own set.",
  "made": "2026-11-16",
- "draft": "20",
+ "draft": "21",
  "speedsKmh": {
   "lane": {
    "auto": 18,
@@ -40,14 +40,14 @@
    "kashmereGateToCyberCity": {
     "designKm": 18.8,
     "designMin": 14.6,
-    "km": 19.49,
+    "km": 19.45,
     "min": 15.9
    },
    "laxmiNagarToCyberCity": {
     "designKm": 16.9,
     "designMin": 13.1,
-    "km": 17.75,
-    "min": 14.4
+    "km": 17.71,
+    "min": 14.3
    },
    "met": false
   },
@@ -55,799 +55,362 @@
    "target": "5 min or less",
    "legs": 28,
    "longest": {
-    "mission": "M34",
-    "title": "Hadtaal",
+    "mission": "M01",
+    "title": "Train at 6:10",
     "lead": "driver",
-    "leg": 1,
-    "what": "Amma and Rani out to the basti",
-    "from": "home",
-    "to": "bela",
+    "leg": 2,
+    "what": "the family to the station by the gali",
+    "from": "jm_turn",
+    "to": "ndls",
     "vehicle": "auto",
-    "designKm": 1.8,
-    "designMin": 4,
-    "km": 5.09,
-    "min": 7.6,
+    "kindsKm": {
+     "city": 3.16,
+     "lane": 0,
+     "street": 0.1
+    },
+    "designKm": 2.3,
+    "designMin": 4.8,
+    "km": 3.26,
+    "min": 5.6,
     "snapM": [
-     18,
-     0
+     125,
+     24
     ],
     "via": [
-     "Kiran Mohalla",
-     "Vikas Marg",
-     "IP Marg",
-     "Vikas Marg",
-     "Pushta Road"
+     "Netaji Subhash Marg",
+     "Bahadur Shah Zafar Marg",
+     "JLN Marg",
+     "Ramrakha Bahl Chowk",
+     "JLN Marg",
+     "Bhavbhuti Marg"
     ],
     "note": "",
     "line": [
      [
-      3.433,
-      1.452
+      0.823,
+      4.29
      ],
      [
-      3.48,
-      1.459
+      0.862,
+      4.233
      ],
      [
-      3.53,
-      1.467
+      0.919,
+      4.143
      ],
      [
-      3.58,
-      1.488
+      0.945,
+      4.103
      ],
      [
-      3.6,
-      1.5
+      0.955,
+      4.088
      ],
      [
-      3.627,
-      1.53
+      1.038,
+      3.964
      ],
      [
-      3.625,
-      1.534
+      1.052,
+      3.924
      ],
      [
-      3.613,
-      1.551
+      1.054,
+      3.907
      ],
      [
-      3.614,
-      1.555
+      1.054,
+      3.907
      ],
      [
-      3.654,
-      1.585
+      1.061,
+      3.78
      ],
      [
-      3.64,
-      1.606
+      1.064,
+      3.714
      ],
      [
-      3.63,
-      1.622
+      1.068,
+      3.645
      ],
      [
-      3.63,
-      1.625
+      1.073,
+      3.564
      ],
      [
-      3.632,
-      1.626
+      1.075,
+      3.526
      ],
      [
-      3.662,
-      1.644
+      1.077,
+      3.489
      ],
      [
-      3.652,
-      1.662
+      1.078,
+      3.475
      ],
      [
-      3.653,
-      1.663
+      1.081,
+      3.406
      ],
      [
-      3.658,
-      1.667
+      1.089,
+      3.251
      ],
      [
-      3.647,
-      1.684
+      1.092,
+      3.187
      ],
      [
-      3.639,
-      1.695
+      1.094,
+      3.164
      ],
      [
-      3.627,
-      1.709
+      1.102,
+      3.137
      ],
      [
-      3.608,
-      1.731
+      1.105,
+      3.124
      ],
      [
-      3.604,
-      1.736
+      1.115,
+      3.086
      ],
      [
-      3.595,
-      1.746
+      1.128,
+      3.033
      ],
      [
-      3.544,
-      1.709
+      1.132,
+      3.011
      ],
      [
-      3.505,
-      1.681
+      1.108,
+      3.009
      ],
      [
-      3.494,
-      1.673
+      1.076,
+      3.004
      ],
      [
-      3.46,
-      1.645
+      1.043,
+      3
      ],
      [
-      3.412,
-      1.624
+      1.016,
+      2.998
      ],
      [
-      3.399,
-      1.62
+      1.013,
+      2.998
      ],
      [
-      3.362,
-      1.61
+      0.991,
+      2.999
      ],
      [
-      3.326,
-      1.604
+      0.932,
+      3.003
      ],
      [
-      3.32,
-      1.604
+      0.904,
+      3.003
      ],
      [
-      3.308,
-      1.603
+      0.797,
+      3.006
      ],
      [
-      3.267,
-      1.598
+      0.771,
+      3.006
      ],
      [
-      3.246,
-      1.596
+      0.768,
+      3.006
      ],
      [
-      3.218,
-      1.596
+      0.729,
+      3.009
      ],
      [
-      3.215,
-      1.596
+      0.707,
+      3.01
      ],
      [
-      3.203,
-      1.596
+      0.632,
+      3.015
      ],
      [
-      3.181,
-      1.598
+      0.6,
+      3.018
      ],
      [
-      3.172,
-      1.599
+      0.485,
+      3.026
      ],
      [
-      3.142,
-      1.604
+      0.471,
+      3.027
      ],
      [
-      3.131,
-      1.605
+      0.43,
+      3.029
      ],
      [
-      3.09,
-      1.611
+      0.422,
+      3.029
      ],
      [
-      3.049,
-      1.617
+      0.309,
+      3.037
      ],
      [
-      3.022,
-      1.621
+      0.277,
+      3.04
      ],
      [
-      3.009,
-      1.623
+      0.225,
+      3.043
      ],
      [
-      2.968,
-      1.628
+      0.207,
+      3.045
      ],
      [
-      2.928,
-      1.634
+      0.195,
+      3.048
      ],
      [
-      2.888,
-      1.64
+      0.148,
+      3.065
      ],
      [
-      2.848,
-      1.645
+      0.127,
+      3.074
      ],
      [
-      2.808,
-      1.65
+      0.117,
+      3.079
      ],
      [
-      2.768,
-      1.654
+      0.062,
+      3.111
      ],
      [
-      2.762,
-      1.655
+      0.058,
+      3.114
      ],
      [
-      2.738,
-      1.658
+      -0.015,
+      3.157
      ],
      [
-      2.69,
-      1.661
+      -0.04,
+      3.172
      ],
      [
-      2.641,
-      1.66
+      -0.079,
+      3.195
      ],
      [
-      2.593,
-      1.661
+      -0.138,
+      3.23
      ],
      [
-      2.569,
-      1.665
+      -0.173,
+      3.25
      ],
      [
-      2.554,
-      1.665
+      -0.21,
+      3.269
      ],
      [
-      2.538,
-      1.665
+      -0.221,
+      3.273
      ],
      [
-      2.523,
-      1.665
+      -0.23,
+      3.276
      ],
      [
-      2.507,
-      1.665
+      -0.241,
+      3.274
      ],
      [
-      2.492,
-      1.665
+      -0.25,
+      3.277
      ],
      [
-      2.477,
-      1.665
+      -0.255,
+      3.279
      ],
      [
-      2.461,
-      1.665
+      -0.258,
+      3.282
      ],
      [
-      2.446,
-      1.666
+      -0.264,
+      3.29
      ],
      [
-      2.43,
-      1.666
+      -0.266,
+      3.3
      ],
      [
-      2.415,
-      1.666
+      -0.266,
+      3.304
      ],
      [
-      2.399,
-      1.666
+      -0.413,
+      3.39
      ],
      [
-      2.384,
-      1.666
+      -0.5,
+      3.44
      ],
      [
-      2.368,
-      1.666
+      -0.509,
+      3.441
      ],
      [
-      2.352,
-      1.666
+      -0.527,
+      3.439
      ],
      [
-      2.337,
-      1.665
+      -0.543,
+      3.429
      ],
      [
-      2.322,
-      1.665
+      -0.549,
+      3.423
      ],
      [
-      2.309,
-      1.666
+      -0.552,
+      3.418
      ],
      [
-      2.295,
-      1.666
+      -0.557,
+      3.393
      ],
      [
-      2.281,
-      1.668
+      -0.558,
+      3.381
      ],
      [
-      2.267,
-      1.67
+      -0.561,
+      3.345
      ],
      [
-      2.253,
-      1.673
-     ],
-     [
-      2.239,
-      1.675
-     ],
-     [
-      2.225,
-      1.676
-     ],
-     [
-      2.212,
-      1.677
-     ],
-     [
-      2.199,
-      1.678
-     ],
-     [
-      2.187,
-      1.679
-     ],
-     [
-      2.174,
-      1.679
-     ],
-     [
-      2.161,
-      1.678
-     ],
-     [
-      2.148,
-      1.678
-     ],
-     [
-      2.135,
-      1.678
-     ],
-     [
-      2.122,
-      1.678
-     ],
-     [
-      2.108,
-      1.678
-     ],
-     [
-      2.093,
-      1.678
-     ],
-     [
-      2.077,
-      1.678
-     ],
-     [
-      2.062,
-      1.678
-     ],
-     [
-      2.046,
-      1.679
-     ],
-     [
-      2.031,
-      1.68
-     ],
-     [
-      2.016,
-      1.681
-     ],
-     [
-      2.001,
-      1.682
-     ],
-     [
-      1.988,
-      1.684
-     ],
-     [
-      1.976,
-      1.685
-     ],
-     [
-      1.972,
-      1.686
-     ],
-     [
-      1.965,
-      1.686
-     ],
-     [
-      1.958,
-      1.687
-     ],
-     [
-      1.951,
-      1.687
-     ],
-     [
-      1.944,
-      1.688
-     ],
-     [
-      1.937,
-      1.688
-     ],
-     [
-      1.937,
-      1.688
-     ],
-     [
-      1.93,
-      1.688
-     ],
-     [
-      1.923,
-      1.688
-     ],
-     [
-      1.917,
-      1.688
-     ],
-     [
-      1.913,
-      1.688
-     ],
-     [
-      1.784,
-      1.689
-     ],
-     [
-      1.743,
-      1.687
-     ],
-     [
-      1.743,
-      1.687
-     ],
-     [
-      1.725,
-      1.686
-     ],
-     [
-      1.687,
-      1.685
-     ],
-     [
-      1.688,
-      1.699
-     ],
-     [
-      1.725,
-      1.701
-     ],
-     [
-      1.793,
-      1.702
-     ],
-     [
-      1.797,
-      1.702
-     ],
-     [
-      1.805,
-      1.702
-     ],
-     [
-      1.813,
-      1.702
-     ],
-     [
-      1.821,
-      1.702
-     ],
-     [
-      1.829,
-      1.702
-     ],
-     [
-      1.836,
-      1.702
-     ],
-     [
-      1.844,
-      1.702
-     ],
-     [
-      1.852,
-      1.702
-     ],
-     [
-      1.86,
-      1.701
-     ],
-     [
-      1.868,
-      1.701
-     ],
-     [
-      1.875,
-      1.701
-     ],
-     [
-      1.883,
-      1.7
-     ],
-     [
-      1.891,
-      1.7
-     ],
-     [
-      1.899,
-      1.7
-     ],
-     [
-      1.906,
-      1.699
-     ],
-     [
-      1.913,
-      1.699
-     ],
-     [
-      1.914,
-      1.699
-     ],
-     [
-      1.922,
-      1.699
-     ],
-     [
-      1.93,
-      1.699
-     ],
-     [
-      1.937,
-      1.698
-     ],
-     [
-      1.944,
-      1.698
-     ],
-     [
-      1.958,
-      1.697
-     ],
-     [
-      1.972,
-      1.696
-     ],
-     [
-      1.979,
-      1.695
-     ],
-     [
-      2.062,
-      1.697
-     ],
-     [
-      2.166,
-      1.697
-     ],
-     [
-      2.322,
-      1.699
-     ],
-     [
-      2.569,
-      1.691
-     ],
-     [
-      2.765,
-      1.676
-     ],
-     [
-      2.785,
-      1.673
-     ],
-     [
-      2.825,
-      1.666
-     ],
-     [
-      2.864,
-      1.659
-     ],
-     [
-      2.904,
-      1.653
-     ],
-     [
-      2.944,
-      1.648
-     ],
-     [
-      2.984,
-      1.642
-     ],
-     [
-      3.024,
-      1.637
-     ],
-     [
-      3.044,
-      1.634
-     ],
-     [
-      3.084,
-      1.629
-     ],
-     [
-      3.124,
-      1.624
-     ],
-     [
-      3.144,
-      1.621
-     ],
-     [
-      3.156,
-      1.659
-     ],
-     [
-      3.168,
-      1.697
-     ],
-     [
-      3.181,
-      1.734
-     ],
-     [
-      3.194,
-      1.771
-     ],
-     [
-      3.209,
-      1.808
-     ],
-     [
-      3.224,
-      1.843
-     ],
-     [
-      3.242,
-      1.878
-     ],
-     [
-      3.26,
-      1.912
-     ],
-     [
-      3.268,
-      1.924
-     ],
-     [
-      3.281,
-      1.945
-     ],
-     [
-      3.284,
-      1.95
-     ],
-     [
-      3.302,
-      1.977
-     ],
-     [
-      3.325,
-      2.008
-     ],
-     [
-      3.347,
-      2.039
-     ],
-     [
-      3.37,
-      2.07
-     ],
-     [
-      3.391,
-      2.101
-     ],
-     [
-      3.411,
-      2.133
-     ],
-     [
-      3.429,
-      2.166
-     ],
-     [
-      3.445,
-      2.201
-     ],
-     [
-      3.458,
-      2.236
-     ],
-     [
-      3.469,
-      2.273
-     ],
-     [
-      3.477,
-      2.305
-     ],
-     [
-      3.478,
-      2.31
-     ],
-     [
-      3.485,
-      2.348
-     ],
-     [
-      3.491,
-      2.387
-     ],
-     [
-      3.496,
-      2.426
-     ],
-     [
-      3.5,
-      2.466
-     ],
-     [
-      3.503,
-      2.505
-     ],
-     [
-      3.506,
-      2.545
-     ],
-     [
-      3.509,
-      2.585
-     ],
-     [
-      3.44,
-      2.56
+      -0.563,
+      3.317
      ]
     ]
    },
    "over": [
     "M01 leg 2 5.6 min",
-    "M26 leg 1 6 min",
-    "M34 leg 1 7.6 min",
-    "M43 leg 2 5.5 min",
-    "M44 leg 1 5.2 min"
+    "M21 leg 1 5.1 min"
    ],
    "met": false
   },
@@ -861,11 +424,9 @@
    },
    "met": true
   },
-  "otherLegsOver6Min": [
-   "M29 leg 2 scooter 8.9 min"
-  ],
+  "otherLegsOver6Min": [],
   "legsNotFound": [],
-  "legsThatDifferFromTheDesignByMoreThanAFifth": 35
+  "legsThatDifferFromTheDesignByMoreThanAFifth": 32
  },
  "trips": [
   {
@@ -875,8 +436,16 @@
    "car": {
     "designKm": 18.8,
     "designMin": 14.6,
-    "km": 19.49,
+    "km": 19.45,
     "min": 15.9
+   },
+   "kindsKm": {
+    "fast": 2.7,
+    "lane": 0.13,
+    "city": 8.41,
+    "avenue": 2.97,
+    "express": 3.59,
+    "street": 1.65
    },
    "via": [
     "Lothian Road",
@@ -895,14 +464,14 @@
    "scooter": {
     "designKm": 18.4,
     "designMin": 19.1,
-    "km": 20.97,
+    "km": 20.22,
     "min": 20.8
    },
    "auto": {
     "designKm": 18.4,
     "designMin": 26.5,
-    "km": 20.85,
-    "min": 28.6
+    "km": 20.09,
+    "min": 28.5
    }
   },
   {
@@ -912,8 +481,16 @@
    "car": {
     "designKm": 16.9,
     "designMin": 13.1,
-    "km": 17.75,
-    "min": 14.4
+    "km": 17.71,
+    "min": 14.3
+   },
+   "kindsKm": {
+    "fast": 2.98,
+    "lane": 0.13,
+    "city": 6.4,
+    "avenue": 2.97,
+    "express": 3.59,
+    "street": 1.65
    },
    "via": [
     "Vikas Marg",
@@ -932,14 +509,14 @@
    "scooter": {
     "designKm": 16.9,
     "designMin": 16.6,
-    "km": 17.56,
-    "min": 19.8
+    "km": 19.72,
+    "min": 19.6
    },
    "auto": {
     "designKm": 16.9,
     "designMin": 22.8,
-    "km": 18.28,
-    "min": 26.5
+    "km": 19.67,
+    "min": 25.4
    }
   },
   {
@@ -951,6 +528,10 @@
     "designMin": 2.6,
     "km": 2.28,
     "min": 1.7
+   },
+   "kindsKm": {
+    "fast": 1.64,
+    "city": 0.64
    },
    "via": [
     "Vikas Marg",
@@ -983,6 +564,10 @@
     "designMin": 4.9,
     "km": 4.94,
     "min": 4
+   },
+   "kindsKm": {
+    "fast": 1.64,
+    "city": 3.3
    },
    "via": [
     "Vikas Marg",
@@ -1021,6 +606,10 @@
     "km": 2.67,
     "min": 2.3
    },
+   "kindsKm": {
+    "city": 2.57,
+    "street": 0.1
+   },
    "via": [
     "Outer Circle",
     "Minto Road",
@@ -1054,6 +643,9 @@
     "designMin": 2.3,
     "km": 2.87,
     "min": 2.5
+   },
+   "kindsKm": {
+    "city": 2.87
    },
    "via": [
     "Janpath",
@@ -1091,6 +683,10 @@
     "km": 2.93,
     "min": 2.7
    },
+   "kindsKm": {
+    "city": 2.27,
+    "street": 0.66
+   },
    "via": [
     "Janpath",
     "Windsor Place",
@@ -1127,6 +723,10 @@
     "km": 5.32,
     "min": 4.3
    },
+   "kindsKm": {
+    "city": 3.92,
+    "fast": 1.4
+   },
    "via": [
     "Janpath",
     "Tolstoy Marg",
@@ -1143,7 +743,7 @@
    "scooter": {
     "designKm": 5,
     "designMin": 5.7,
-    "km": 5.35,
+    "km": 5.33,
     "min": 5.9
    },
    "auto": {
@@ -1162,6 +762,10 @@
     "designMin": 3.2,
     "km": 3.78,
     "min": 3.3
+   },
+   "kindsKm": {
+    "city": 3.68,
+    "street": 0.1
    },
    "via": [
     "Netaji Subhash Marg",
@@ -1195,18 +799,24 @@
    "car": {
     "designKm": 10.2,
     "designMin": 7.6,
-    "km": 13.17,
-    "min": 11.7
+    "km": 10.04,
+    "min": 8.1
+   },
+   "kindsKm": {
+    "fast": 5.37,
+    "lane": 0.12,
+    "city": 4.52,
+    "street": 0.04
    },
    "via": [
     "Lothian Road",
     "Kela Ghat Marg",
     "Tulsi Das Chowk",
     "Netaji Subhash Marg",
-    "Bahadur Shah Zafar Marg",
-    "Lala Ramcharan Aggarwal Chowk",
-    "Bahadur Shah Zafar Marg",
-    "Doctor Dineshnandini Dalmia Chowk"
+    "JLN Marg",
+    "Ring Road",
+    "ITO flyover",
+    "Ring Road"
    ],
    "snapM": [
     45,
@@ -1215,14 +825,14 @@
    "scooter": {
     "designKm": 10.2,
     "designMin": 9.7,
-    "km": 13.24,
-    "min": 15.6
+    "km": 10.11,
+    "min": 10.5
    },
    "auto": {
     "designKm": 10.2,
     "designMin": 12.9,
-    "km": 13.17,
-    "min": 21.6
+    "km": 10.04,
+    "min": 14.1
    }
   },
   {
@@ -1234,6 +844,10 @@
     "designMin": 5.4,
     "km": 6.1,
     "min": 5.1
+   },
+   "kindsKm": {
+    "city": 5.27,
+    "fast": 0.83
    },
    "via": [
     "Janpath",
@@ -1272,6 +886,11 @@
     "km": 4.27,
     "min": 4
    },
+   "kindsKm": {
+    "lane": 0.28,
+    "fast": 1.36,
+    "city": 2.63
+   },
    "via": [
     "Subramania Bharti Marg",
     "Rajesh Pilot Marg",
@@ -1287,14 +906,14 @@
    "scooter": {
     "designKm": 5.5,
     "designMin": 6.2,
-    "km": 7.77,
-    "min": 9.1
+    "km": 5.39,
+    "min": 7.1
    },
    "auto": {
     "designKm": 5.5,
     "designMin": 8.7,
-    "km": 7.77,
-    "min": 12.4
+    "km": 5.39,
+    "min": 9.8
    }
   },
   {
@@ -1306,6 +925,11 @@
     "designMin": 3.1,
     "km": 5.12,
     "min": 4.8
+   },
+   "kindsKm": {
+    "lane": 0.4,
+    "fast": 4.26,
+    "street": 0.46
    },
    "via": [
     "Ring Road",
@@ -1335,30 +959,36 @@
    "car": {
     "designKm": 4.5,
     "designMin": 2.7,
-    "km": 4.23,
-    "min": 3.4
+    "km": 4.22,
+    "min": 3
+   },
+   "kindsKm": {
+    "fast": 1.85,
+    "city": 0.71,
+    "express": 1.56,
+    "street": 0.09
    },
    "via": [
     "NH-48",
     "Abdul Gaffar Khan Marg",
     "Airport road",
-    "Departures ramp"
+    "Arrivals road"
    ],
    "snapM": [
     46,
-    37
+    25
    ],
    "scooter": {
     "designKm": 4.5,
     "designMin": 3.2,
-    "km": 4.23,
-    "min": 3.9
+    "km": 4.22,
+    "min": 3.7
    },
    "auto": {
     "designKm": 4.5,
     "designMin": 4.5,
-    "km": 4.23,
-    "min": 5.3
+    "km": 4.22,
+    "min": 5
    }
   },
   {
@@ -1368,8 +998,15 @@
    "car": {
     "designKm": 5.6,
     "designMin": 3.7,
-    "km": 6.72,
-    "min": 8.7
+    "km": 6.7,
+    "min": 6.3
+   },
+   "kindsKm": {
+    "city": 1.47,
+    "lane": 0.13,
+    "street": 2.55,
+    "fast": 0.93,
+    "express": 1.62
    },
    "via": [
     "Arrivals road",
@@ -1378,6 +1015,7 @@
     "Abdul Gaffar Khan Marg",
     "NH-48",
     "Cyber City road",
+    "MG Road",
     "DLF Tower 10th Road"
    ],
    "snapM": [
@@ -1387,14 +1025,14 @@
    "scooter": {
     "designKm": 5.6,
     "designMin": 4.6,
-    "km": 8.14,
-    "min": 9
+    "km": 8.15,
+    "min": 7.8
    },
    "auto": {
     "designKm": 5.6,
     "designMin": 6.6,
-    "km": 8.08,
-    "min": 12.3
+    "km": 8.1,
+    "min": 10.8
    }
   },
   {
@@ -1406,6 +1044,11 @@
     "designMin": 4,
     "km": 4.82,
     "min": 4
+   },
+   "kindsKm": {
+    "fast": 4.04,
+    "lane": 0.13,
+    "street": 0.65
    },
    "via": [
     "MG Road",
@@ -1438,6 +1081,10 @@
     "km": 2.13,
     "min": 3.1
    },
+   "kindsKm": {
+    "fast": 1.45,
+    "lane": 0.68
+   },
    "via": [
     "Aurobindo Marg"
    ],
@@ -1448,14 +1095,14 @@
    "scooter": {
     "designKm": 2.7,
     "designMin": 3.3,
-    "km": 7.14,
-    "min": 8.6
+    "km": 2.62,
+    "min": 4.4
    },
    "auto": {
     "designKm": 2.7,
     "designMin": 4.7,
-    "km": 7.14,
-    "min": 11.5
+    "km": 2.62,
+    "min": 6
    }
   },
   {
@@ -1465,8 +1112,15 @@
    "car": {
     "designKm": 11.3,
     "designMin": 8.1,
-    "km": 10.4,
-    "min": 8.3
+    "km": 10.38,
+    "min": 7.8
+   },
+   "kindsKm": {
+    "city": 3.13,
+    "avenue": 2.97,
+    "fast": 2.63,
+    "express": 1.56,
+    "street": 0.09
    },
    "via": [
     "Outer Circle",
@@ -1480,19 +1134,19 @@
    ],
    "snapM": [
     13,
-    37
+    25
    ],
    "scooter": {
     "designKm": 11.5,
     "designMin": 10.4,
-    "km": 10.4,
-    "min": 10.5
+    "km": 10.38,
+    "min": 10.2
    },
    "auto": {
     "designKm": 11.9,
     "designMin": 14.2,
-    "km": 10.4,
-    "min": 14.3
+    "km": 10.38,
+    "min": 14
    }
   },
   {
@@ -1502,8 +1156,16 @@
    "car": {
     "designKm": 12.5,
     "designMin": 9.2,
-    "km": 13,
-    "min": 10.6
+    "km": 12.96,
+    "min": 10.5
+   },
+   "kindsKm": {
+    "city": 3.29,
+    "lane": 0.13,
+    "avenue": 2.97,
+    "fast": 1.33,
+    "express": 3.59,
+    "street": 1.65
    },
    "via": [
     "Outer Circle",
@@ -1539,34 +1201,31 @@
    "car": {
     "designKm": 4.5,
     "designMin": 2.7,
-    "km": 8.38,
-    "min": 7.8
+    "km": 4.71,
+    "min": 3.5
+   },
+   "kindsKm": {
+    "street": 0.38,
+    "fast": 4.33
    },
    "via": [
-    "Ring Road",
-    "Bhogal road",
-    "Mathura Road",
-    "Sabz Burj Circle",
-    "Lodhi Road",
-    "Maharishi Raman Marg",
-    "Bhishma Pitamah Marg",
-    "Ring Road"
+    "Barapullah elevated road"
    ],
    "snapM": [
-    44,
-    25
+    52,
+    15
    ],
    "scooter": {
     "designKm": 4.5,
     "designMin": 3.2,
-    "km": 8.38,
-    "min": 9.9
+    "km": 4.71,
+    "min": 4.3
    },
    "auto": {
     "designKm": 4.5,
     "designMin": 4.5,
-    "km": 8.38,
-    "min": 13.7
+    "km": 4.71,
+    "min": 5.5
    }
   },
   {
@@ -1578,6 +1237,12 @@
     "designMin": 5.4,
     "km": 6.73,
     "min": 5.4
+   },
+   "kindsKm": {
+    "fast": 0.73,
+    "city": 3.14,
+    "avenue": 2.82,
+    "street": 0.03
    },
    "via": [
     "NH-48",
@@ -1616,6 +1281,12 @@
     "km": 7.48,
     "min": 6.3
    },
+   "kindsKm": {
+    "city": 2.81,
+    "fast": 0.78,
+    "street": 0.92,
+    "avenue": 2.97
+   },
    "via": [
     "Chelmsford Road",
     "Outer Circle",
@@ -1653,6 +1324,10 @@
     "km": 5.18,
     "min": 3.9
    },
+   "kindsKm": {
+    "city": 0.25,
+    "avenue": 4.93
+   },
    "via": [
     "Panchkuian Road",
     "Upper Ridge Road"
@@ -1679,12 +1354,12 @@
   {
    "label": "End to end: Kashmere Gate to Cyber City, the way back",
    "car": {
-    "km": 18.12,
-    "min": 14.5
+    "km": 16.98,
+    "min": 13.8
    },
    "auto": {
-    "km": 18.12,
-    "min": 27
+    "km": 16.98,
+    "min": 25
    }
   },
   {
@@ -1694,7 +1369,7 @@
     "min": 12.7
    },
    "auto": {
-    "km": 17.12,
+    "km": 17.11,
     "min": 25.3
    }
   },
@@ -1731,6 +1406,9 @@
    "from": "cc_stand",
    "to": "jm_turn",
    "vehicle": "auto",
+   "kindsKm": {
+    "city": 0.31
+   },
    "designKm": 0.3,
    "designMin": 0.6,
    "km": 0.31,
@@ -1753,6 +1431,11 @@
    "from": "jm_turn",
    "to": "ndls",
    "vehicle": "auto",
+   "kindsKm": {
+    "city": 3.16,
+    "lane": 0,
+    "street": 0.1
+   },
    "designKm": 2.3,
    "designMin": 4.8,
    "km": 3.26,
@@ -1780,6 +1463,11 @@
    "from": "ndls",
    "to": "cp_stand",
    "vehicle": "auto",
+   "kindsKm": {
+    "street": 0.34,
+    "lane": 0,
+    "city": 1.68
+   },
    "designKm": 1.8,
    "designMin": 3.4,
    "km": 2.02,
@@ -1805,6 +1493,10 @@
    "from": "cp",
    "to": "cp_e",
    "vehicle": "auto",
+   "kindsKm": {
+    "street": 0.23,
+    "city": 0.33
+   },
    "designKm": 0.5,
    "designMin": 0.9,
    "km": 0.56,
@@ -1828,6 +1520,10 @@
    "from": "cp_e",
    "to": "agrasen",
    "vehicle": "auto",
+   "kindsKm": {
+    "city": 0.91,
+    "lane": 0.2
+   },
    "designKm": 1,
    "designMin": 2.1,
    "km": 1.11,
@@ -1852,6 +1548,9 @@
    "from": "thana",
    "to": "mandi",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 1.22
+   },
    "designKm": 1.2,
    "designMin": 1,
    "km": 1.22,
@@ -1877,6 +1576,9 @@
    "from": "mandi",
    "to": "ip",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 1.64
+   },
    "designKm": 1.6,
    "designMin": 1.4,
    "km": 1.64,
@@ -1902,13 +1604,17 @@
    "from": "ip",
    "to": "kotla",
    "vehicle": "car",
+   "kindsKm": {
+    "fast": 0.48,
+    "city": 0.32
+   },
    "designKm": 1.7,
    "designMin": 2.4,
-   "km": 0.81,
+   "km": 0.8,
    "min": 0.6,
    "snapM": [
     5,
-    220
+    190
    ],
    "via": [
     "IP Marg",
@@ -1925,6 +1631,9 @@
    "from": "gulab",
    "to": "kagazi",
    "vehicle": "scooter",
+   "kindsKm": {
+    "lane": 0.63
+   },
    "designKm": 0.7,
    "designMin": 1.2,
    "km": 0.63,
@@ -1948,6 +1657,11 @@
    "from": "kagazi",
    "to": "ajmeri",
    "vehicle": "scooter",
+   "kindsKm": {
+    "lane": 0.8,
+    "city": 0.14,
+    "street": 0.03
+   },
    "designKm": 1,
    "designMin": 1.6,
    "km": 0.97,
@@ -1973,6 +1687,11 @@
    "from": "thana",
    "to": "jm_turn",
    "vehicle": "scooter",
+   "kindsKm": {
+    "lane": 0.09,
+    "city": 3.06,
+    "fast": 0.49
+   },
    "designKm": 2.8,
    "designMin": 3.4,
    "km": 3.64,
@@ -1998,6 +1717,12 @@
    "from": "ndls",
    "to": "pahar",
    "vehicle": "scooter",
+   "kindsKm": {
+    "street": 0,
+    "city": 0.32,
+    "lane": 0.8,
+    "fast": 0.79
+   },
    "designKm": 1.6,
    "designMin": 1.7,
    "km": 1.91,
@@ -2026,6 +1751,11 @@
    "from": "ndls",
    "to": "kagazi",
    "vehicle": "auto",
+   "kindsKm": {
+    "street": 0.48,
+    "lane": 0.69,
+    "city": 0.66
+   },
    "designKm": 1.2,
    "designMin": 2.4,
    "km": 1.83,
@@ -2054,6 +1784,11 @@
    "from": "kagazi",
    "to": "jm_turn",
    "vehicle": "auto",
+   "kindsKm": {
+    "lane": 1.07,
+    "city": 0.35,
+    "street": 0.1
+   },
    "designKm": 1.1,
    "designMin": 2.4,
    "km": 1.51,
@@ -2079,6 +1814,10 @@
    "from": "press",
    "to": "rf_parking",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 2.27,
+    "lane": 0.02
+   },
    "designKm": 2.6,
    "designMin": 3,
    "km": 2.29,
@@ -2102,6 +1841,10 @@
    "from": "daryaganj",
    "to": "rf_parking",
    "vehicle": "auto",
+   "kindsKm": {
+    "city": 1.68,
+    "lane": 0.02
+   },
    "designKm": 1.5,
    "designMin": 2.6,
    "km": 1.7,
@@ -2125,6 +1868,10 @@
    "from": "rf_parking",
    "to": "yard",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 2.01,
+    "fast": 0.22
+   },
    "designKm": 1.3,
    "designMin": 1.2,
    "km": 2.23,
@@ -2149,6 +1896,10 @@
    "from": "yard",
    "to": "redfort",
    "vehicle": "car",
+   "kindsKm": {
+    "street": 0.12,
+    "city": 0.69
+   },
    "designKm": 0.8,
    "designMin": 0.8,
    "km": 0.81,
@@ -2172,6 +1923,9 @@
    "from": "home",
    "to": "market_w",
    "vehicle": "scooter",
+   "kindsKm": {
+    "lane": 0.44
+   },
    "designKm": 0.3,
    "designMin": 0.7,
    "km": 0.44,
@@ -2194,6 +1948,10 @@
    "from": "market_w",
    "to": "bridge_e",
    "vehicle": "scooter",
+   "kindsKm": {
+    "lane": 0.05,
+    "fast": 0.62
+   },
    "designKm": 0.4,
    "designMin": 0.3,
    "km": 0.66,
@@ -2216,6 +1974,11 @@
    "from": "police_hq",
    "to": "patal",
    "vehicle": "car",
+   "kindsKm": {
+    "street": 0.17,
+    "lane": 0,
+    "city": 0.84
+   },
    "designKm": 0.7,
    "designMin": 0.7,
    "km": 1,
@@ -2241,6 +2004,12 @@
    "from": "patal",
    "to": "daryaganj",
    "vehicle": "car",
+   "kindsKm": {
+    "street": 0.08,
+    "city": 1.34,
+    "lane": 0.25,
+    "fast": 1.33
+   },
    "designKm": 3.1,
    "designMin": 2.7,
    "km": 3,
@@ -2269,22 +2038,29 @@
    "from": "vijay",
    "to": "border",
    "vehicle": "car",
+   "kindsKm": {
+    "street": 0.02,
+    "express": 3.47,
+    "city": 2.51,
+    "avenue": 1.68,
+    "fast": 1.3
+   },
    "designKm": 8.9,
    "designMin": 5.9,
-   "km": 12.52,
-   "min": 9.3,
+   "km": 8.96,
+   "min": 6.4,
    "snapM": [
     148,
     11
    ],
    "via": [
     "Vijay Chowk",
-    "Tu-Tu Marg",
-    "Prime Chowk",
-    "Kamaraj Marg",
-    "Rotary Number 34",
-    "Rafi Marg",
-    "Rotary Number 45"
+    "Rajaji Marg",
+    "Rotary Number 32",
+    "Rajaji Marg",
+    "Teen Murti Marg",
+    "Mother Teresa Crescent",
+    "Sardar Patel Marg"
    ],
    "note": ""
   },
@@ -2297,6 +2073,11 @@
    "from": "border",
    "to": "tower9",
    "vehicle": "car",
+   "kindsKm": {
+    "express": 0.11,
+    "street": 0.92,
+    "city": 0.23
+   },
    "designKm": 1.1,
    "designMin": 0.9,
    "km": 1.25,
@@ -2319,6 +2100,9 @@
    "from": "daryaganj",
    "to": "delhi_gate",
    "vehicle": "auto",
+   "kindsKm": {
+    "city": 0.16
+   },
    "designKm": 0.2,
    "designMin": 0.4,
    "km": 0.16,
@@ -2341,6 +2125,10 @@
    "from": "thana",
    "to": "gb",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 3.37,
+    "street": 0.45
+   },
    "designKm": 3.8,
    "designMin": 3.6,
    "km": 3.82,
@@ -2369,6 +2157,11 @@
    "from": "ods_x",
    "to": "isbt",
    "vehicle": "auto",
+   "kindsKm": {
+    "street": 0.02,
+    "city": 2.27,
+    "fast": 0.03
+   },
    "designKm": 2.5,
    "designMin": 4.4,
    "km": 2.32,
@@ -2394,6 +2187,12 @@
    "from": "isbt",
    "to": "kashti",
    "vehicle": "scooter",
+   "kindsKm": {
+    "lane": 0.2,
+    "city": 1.42,
+    "fast": 0.03,
+    "street": 0.32
+   },
    "designKm": 1.5,
    "designMin": 1.5,
    "km": 1.97,
@@ -2418,6 +2217,10 @@
    "from": "khan",
    "to": "gymkhana",
    "vehicle": "car",
+   "kindsKm": {
+    "lane": 0.28,
+    "city": 2.76
+   },
    "designKm": 2.7,
    "designMin": 2.1,
    "km": 3.03,
@@ -2446,6 +2249,10 @@
    "from": "seva",
    "to": "dk",
    "vehicle": "car",
+   "kindsKm": {
+    "fast": 4.21,
+    "street": 0.46
+   },
    "designKm": 4.7,
    "designMin": 3.4,
    "km": 4.67,
@@ -2469,6 +2276,10 @@
    "from": "dk",
    "to": "border",
    "vehicle": "car",
+   "kindsKm": {
+    "fast": 0.52,
+    "express": 3.47
+   },
    "designKm": 4.2,
    "designMin": 2.5,
    "km": 3.98,
@@ -2491,10 +2302,17 @@
    "from": "MAH",
    "to": "tower9",
    "vehicle": "auto",
+   "kindsKm": {
+    "lane": 0.18,
+    "street": 1.05,
+    "fast": 0.06,
+    "city": 0.3,
+    "express": 1.62
+   },
    "designKm": 3,
    "designMin": 3.8,
-   "km": 3.28,
-   "min": 4.9,
+   "km": 3.22,
+   "min": 5.1,
    "snapM": [
     3,
     14
@@ -2515,9 +2333,15 @@
    "from": "hub",
    "to": "sector99",
    "vehicle": "car",
+   "kindsKm": {
+    "lane": 0.26,
+    "street": 0.57,
+    "city": 1.05,
+    "fast": 0.56
+   },
    "designKm": 0.8,
    "designMin": 0.6,
-   "km": 2.48,
+   "km": 2.44,
    "min": 2.8,
    "snapM": [
     21,
@@ -2539,6 +2363,13 @@
    "from": "sector99",
    "to": "tower9",
    "vehicle": "car",
+   "kindsKm": {
+    "lane": 0.16,
+    "city": 1.09,
+    "street": 0.47,
+    "fast": 0.6,
+    "express": 0.36
+   },
    "designKm": 1.2,
    "designMin": 1,
    "km": 2.67,
@@ -2564,6 +2395,11 @@
    "from": "border",
    "to": "tower9",
    "vehicle": "car",
+   "kindsKm": {
+    "express": 0.11,
+    "street": 0.92,
+    "city": 0.23
+   },
    "designKm": 1.1,
    "designMin": 0.9,
    "km": 1.25,
@@ -2586,6 +2422,9 @@
    "from": "cp_stand",
    "to": "ito",
    "vehicle": "auto",
+   "kindsKm": {
+    "city": 2.87
+   },
    "designKm": 2.7,
    "designMin": 4.6,
    "km": 2.87,
@@ -2614,10 +2453,14 @@
    "from": "aiims",
    "to": "hkv",
    "vehicle": "auto",
+   "kindsKm": {
+    "fast": 0.88,
+    "lane": 0.73
+   },
    "designKm": 1.9,
    "designMin": 3.3,
-   "km": 3.99,
-   "min": 6,
+   "km": 1.61,
+   "min": 3.4,
    "snapM": [
     204,
     10
@@ -2637,6 +2480,10 @@
    "from": "WED",
    "to": "farmhouse",
    "vehicle": "scooter",
+   "kindsKm": {
+    "fast": 0.98,
+    "lane": 0.6
+   },
    "designKm": 1.3,
    "designMin": 1.6,
    "km": 1.58,
@@ -2660,6 +2507,10 @@
    "from": "home",
    "to": "bridge_e",
    "vehicle": "auto",
+   "kindsKm": {
+    "lane": 0.51,
+    "fast": 0.62
+   },
    "designKm": 0.7,
    "designMin": 1.5,
    "km": 1.13,
@@ -2683,6 +2534,9 @@
    "from": "bridge_e",
    "to": "bridge_w",
    "vehicle": "auto",
+   "kindsKm": {
+    "fast": 0.79
+   },
    "designKm": 1.2,
    "designMin": 1.5,
    "km": 0.79,
@@ -2705,18 +2559,23 @@
    "from": "press",
    "to": "ring_pm",
    "vehicle": "scooter",
+   "kindsKm": {
+    "city": 1.58,
+    "fast": 1.14
+   },
    "designKm": 3.1,
    "designMin": 3.5,
-   "km": 2.76,
-   "min": 2.8,
+   "km": 2.71,
+   "min": 2.9,
    "snapM": [
     28,
-    150
+    139
    ],
    "via": [
     "Bahadur Shah Zafar Marg",
-    "IP Marg",
-    "Ring Road"
+    "Lala Ramcharan Aggarwal Chowk",
+    "Bahadur Shah Zafar Marg",
+    "Pragati Maidan tunnel"
    ],
    "note": ""
   },
@@ -2729,22 +2588,24 @@
    "from": "ring_pm",
    "to": "skk",
    "vehicle": "scooter",
+   "kindsKm": {
+    "fast": 3.66,
+    "lane": 0.12,
+    "street": 0.04
+   },
    "designKm": 3.2,
    "designMin": 2.8,
-   "km": 8.02,
-   "min": 8.9,
+   "km": 3.81,
+   "min": 3.5,
    "snapM": [
-    124,
+    139,
     44
    ],
    "via": [
-    "Purana Qila Road",
-    "Zakir Hussain Marg",
-    "Oberoi Flyover",
-    "Mathura Road",
-    "Sabz Burj Circle",
-    "Mathura Road",
-    "Bhogal road"
+    "Pragati Maidan tunnel",
+    "Ring Road",
+    "Nizamuddin bridge",
+    "Ring Road"
    ],
    "note": ""
   },
@@ -2757,6 +2618,11 @@
    "from": "niz_x",
    "to": "niz_stn",
    "vehicle": "car",
+   "kindsKm": {
+    "fast": 0.6,
+    "lane": 0.43,
+    "street": 0.84
+   },
    "designKm": 1.9,
    "designMin": 1.6,
    "km": 1.87,
@@ -2781,10 +2647,17 @@
    "from": "gyarah",
    "to": "malcha",
    "vehicle": "car",
+   "kindsKm": {
+    "avenue": 1.9,
+    "lane": 0.5,
+    "fast": 0.33,
+    "city": 0.02,
+    "street": 0.83
+   },
    "designKm": 1,
    "designMin": 1.7,
-   "km": 2.36,
-   "min": 3,
+   "km": 3.58,
+   "min": 4.2,
    "snapM": [
     50,
     0
@@ -2792,8 +2665,9 @@
    "via": [
     "Sardar Patel Marg",
     "Dhaula Kuan Flyover",
-    "Sardar Patel Marg",
-    "Bistdari Road"
+    "Ring Road",
+    "Flyover",
+    "Upper Ridge Road"
    ],
    "note": ""
   },
@@ -2806,6 +2680,9 @@
    "from": "qutub",
    "to": "WED",
    "vehicle": "car",
+   "kindsKm": {
+    "fast": 1.6
+   },
    "designKm": 1.6,
    "designMin": 1.4,
    "km": 1.6,
@@ -2828,6 +2705,9 @@
    "from": "qutub",
    "to": "phool",
    "vehicle": "car",
+   "kindsKm": {
+    "fast": 0.31
+   },
    "designKm": 0.5,
    "designMin": 1.4,
    "km": 0.31,
@@ -2848,18 +2728,21 @@
    "from": "home",
    "to": "bela",
    "vehicle": "auto",
+   "kindsKm": {
+    "lane": 0.61,
+    "fast": 0.49,
+    "city": 1.07
+   },
    "designKm": 1.8,
    "designMin": 4,
-   "km": 5.09,
-   "min": 7.6,
+   "km": 2.17,
+   "min": 4.4,
    "snapM": [
     18,
     0
    ],
    "via": [
     "Kiran Mohalla",
-    "Vikas Marg",
-    "IP Marg",
     "Vikas Marg",
     "Pushta Road"
    ],
@@ -2874,18 +2757,26 @@
    "from": "gymkhana",
    "to": "dk",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 1.04,
+    "fast": 0.78,
+    "avenue": 1.68,
+    "street": 0.02
+   },
    "designKm": 4,
    "designMin": 2.9,
-   "km": 7.28,
-   "min": 6,
+   "km": 3.51,
+   "min": 2.7,
    "snapM": [
-    1,
+    26,
     46
    ],
    "via": [
     "Safdarjung Road",
-    "Aurobindo Marg",
-    "Ring Road",
+    "Teen Murti Marg",
+    "Mother Teresa Crescent",
+    "Sardar Patel Marg",
+    "Dhaula Kuan Flyover",
     "NH-48"
    ],
    "note": ""
@@ -2899,19 +2790,25 @@
    "from": "dk",
    "to": "t3",
    "vehicle": "car",
+   "kindsKm": {
+    "fast": 1.85,
+    "city": 0.71,
+    "express": 1.56,
+    "street": 0.09
+   },
    "designKm": 4.5,
    "designMin": 2.7,
-   "km": 4.23,
-   "min": 3.4,
+   "km": 4.22,
+   "min": 3,
    "snapM": [
     46,
-    37
+    25
    ],
    "via": [
     "NH-48",
     "Abdul Gaffar Khan Marg",
     "Airport road",
-    "Departures ramp"
+    "Arrivals road"
    ],
    "note": ""
   },
@@ -2924,17 +2821,21 @@
    "from": "malcha_x",
    "to": "dk",
    "vehicle": "car",
+   "kindsKm": {
+    "avenue": 0.83,
+    "fast": 0.39,
+    "street": 0.95
+   },
    "designKm": 1.5,
    "designMin": 1.1,
-   "km": 2.07,
-   "min": 1.9,
+   "km": 2.18,
+   "min": 2,
    "snapM": [
-    161,
+    0,
     46
    ],
    "via": [
-    "Sardar Patel Marg",
-    "Dhaula Kuan Flyover",
+    "Upper Ridge Road",
     "NH-48"
    ],
    "note": ""
@@ -2948,10 +2849,15 @@
    "from": "t3",
    "to": "apron",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 0.5,
+    "lane": 0.78,
+    "street": 0.04
+   },
    "designKm": 0.9,
    "designMin": 0.8,
    "km": 1.33,
-   "min": 4,
+   "min": 2.8,
    "snapM": [
     25,
     35
@@ -2971,6 +2877,12 @@
    "from": "bela",
    "to": "market_w",
    "vehicle": "auto",
+   "kindsKm": {
+    "lane": 0.13,
+    "city": 1.08,
+    "fast": 0.59,
+    "street": 0.1
+   },
    "designKm": 1.5,
    "designMin": 3,
    "km": 1.9,
@@ -2994,6 +2906,10 @@
    "from": "laxmi",
    "to": "den",
    "vehicle": "car",
+   "kindsKm": {
+    "fast": 0.33,
+    "lane": 0.14
+   },
    "designKm": 0.4,
    "designMin": 1.3,
    "km": 0.47,
@@ -3017,16 +2933,23 @@
    "from": "seva",
    "to": "ina",
    "vehicle": "auto",
+   "kindsKm": {
+    "fast": 1.05,
+    "city": 0.96,
+    "street": 0.35
+   },
    "designKm": 1,
    "designMin": 1.8,
-   "km": 0.9,
-   "min": 1.4,
+   "km": 2.36,
+   "min": 3.5,
    "snapM": [
     48,
-    25
+    14
    ],
    "via": [
     "Ring Road",
+    "Aurobindo Marg",
+    "Lodhi Road",
     "Aurobindo Marg"
    ],
    "note": ""
@@ -3040,20 +2963,20 @@
    "from": "ina",
    "to": "jln",
    "vehicle": "auto",
+   "kindsKm": {
+    "street": 0.26,
+    "fast": 1.33
+   },
    "designKm": 2.1,
    "designMin": 2.1,
-   "km": 3.44,
-   "min": 5.5,
+   "km": 1.6,
+   "min": 2,
    "snapM": [
-    40,
-    11
+    7,
+    1
    ],
    "via": [
-    "Aurobindo Marg",
-    "Lodhi Road",
-    "Fourth Avenue",
-    "Maharishi Raman Marg",
-    "Bhishma Pitamah Marg"
+    "Barapullah elevated road"
    ],
    "note": ""
   },
@@ -3066,10 +2989,15 @@
    "from": "jln",
    "to": "rangrez",
    "vehicle": "auto",
+   "kindsKm": {
+    "city": 0.59,
+    "lane": 0.34,
+    "street": 0.69
+   },
    "designKm": 1,
    "designMin": 1.7,
-   "km": 1.93,
-   "min": 4,
+   "km": 1.62,
+   "min": 3.6,
    "snapM": [
     0,
     15
@@ -3092,13 +3020,16 @@
    "from": "ridge_mid",
    "to": "malcha_x",
    "vehicle": "auto",
+   "kindsKm": {
+    "avenue": 1.79
+   },
    "designKm": 3.6,
    "designMin": 4.6,
-   "km": 2.64,
-   "min": 5.2,
+   "km": 1.79,
+   "min": 2.4,
    "snapM": [
     11,
-    161
+    0
    ],
    "via": [
     "Upper Ridge Road"
@@ -3114,12 +3045,16 @@
    "from": "malcha_x",
    "to": "malcha",
    "vehicle": "auto",
+   "kindsKm": {
+    "avenue": 0,
+    "lane": 0.5
+   },
    "designKm": 0.4,
    "designMin": 1.5,
-   "km": 0.35,
-   "min": 1.2,
+   "km": 0.5,
+   "min": 1.7,
    "snapM": [
-    161,
+    0,
     0
    ],
    "via": [],
@@ -3134,6 +3069,9 @@
    "from": "thana",
    "to": "babu",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 1.04
+   },
    "designKm": 1.1,
    "designMin": 1.6,
    "km": 1.04,
@@ -3159,6 +3097,10 @@
    "from": "highcourt",
    "to": "bela",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 3.97,
+    "fast": 1.42
+   },
    "designKm": 5.6,
    "designMin": 5.4,
    "km": 5.39,
@@ -3187,10 +3129,15 @@
    "from": "bela",
    "to": "shelter",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 1.66,
+    "lane": 0.02,
+    "fast": 1.89
+   },
    "designKm": 3.6,
    "designMin": 3.5,
-   "km": 4.32,
-   "min": 3.3,
+   "km": 3.57,
+   "min": 2.8,
    "snapM": [
     67,
     119
@@ -3212,16 +3159,23 @@
    "from": "seva",
    "to": "ina",
    "vehicle": "scooter",
+   "kindsKm": {
+    "fast": 1.05,
+    "city": 0.96,
+    "street": 0.35
+   },
    "designKm": 1,
    "designMin": 1.2,
-   "km": 0.9,
-   "min": 1,
+   "km": 2.36,
+   "min": 2.6,
    "snapM": [
     48,
-    25
+    14
    ],
    "via": [
     "Ring Road",
+    "Aurobindo Marg",
+    "Lodhi Road",
     "Aurobindo Marg"
    ],
    "note": ""
@@ -3235,6 +3189,12 @@
    "from": "musafir",
    "to": "ajmeri",
    "vehicle": "auto",
+   "kindsKm": {
+    "lane": 0.57,
+    "city": 0.76,
+    "street": 0.26,
+    "fast": 0.79
+   },
    "designKm": 1.8,
    "designMin": 3.1,
    "km": 2.37,
@@ -3263,6 +3223,9 @@
    "from": "geeta",
    "to": "loha_e",
    "vehicle": "auto",
+   "kindsKm": {
+    "city": 1.85
+   },
    "designKm": 1.9,
    "designMin": 3.3,
    "km": 1.85,
@@ -3285,10 +3248,16 @@
    "from": "sarai",
    "to": "ndls",
    "vehicle": "auto",
+   "kindsKm": {
+    "street": 0.18,
+    "lane": 0.16,
+    "city": 0.32,
+    "fast": 0.79
+   },
    "designKm": 1.4,
    "designMin": 2.3,
-   "km": 2.13,
-   "min": 3.5,
+   "km": 1.45,
+   "min": 2.3,
    "snapM": [
     10,
     24
@@ -3300,7 +3269,7 @@
     "DBG Road",
     "GB Road",
     "JLN Marg",
-    "Ramrakha Bahl Chowk"
+    "Bhavbhuti Marg"
    ],
    "note": ""
   },
@@ -3313,6 +3282,10 @@
    "from": "rajghat",
    "to": "ito",
    "vehicle": "auto",
+   "kindsKm": {
+    "city": 1.28,
+    "fast": 0.74
+   },
    "designKm": 2,
    "designMin": 3,
    "km": 2.02,
@@ -3337,6 +3310,10 @@
    "from": "police_hq",
    "to": "cp_s",
    "vehicle": "car",
+   "kindsKm": {
+    "street": 0.08,
+    "city": 0.81
+   },
    "designKm": 0.7,
    "designMin": 0.7,
    "km": 0.89,
@@ -3361,6 +3338,10 @@
    "from": "daryaganj",
    "to": "cp",
    "vehicle": "scooter",
+   "kindsKm": {
+    "city": 2.44,
+    "street": 0.21
+   },
    "designKm": 2.5,
    "designMin": 3.1,
    "km": 2.65,
@@ -3387,6 +3368,11 @@
    "from": "cp",
    "to": "cp_e",
    "vehicle": "scooter",
+   "kindsKm": {
+    "street": 0.23,
+    "lane": 0,
+    "city": 0.33
+   },
    "designKm": 0.5,
    "designMin": 0.6,
    "km": 0.56,
@@ -3410,6 +3396,9 @@
    "from": "delhi_gate",
    "to": "redfort",
    "vehicle": "auto",
+   "kindsKm": {
+    "city": 1.87
+   },
    "designKm": 1.9,
    "designMin": 3.2,
    "km": 1.87,
@@ -3432,6 +3421,10 @@
    "from": "bungalow",
    "to": "ig",
    "vehicle": "auto",
+   "kindsKm": {
+    "lane": 0,
+    "city": 1.58
+   },
    "designKm": 2.5,
    "designMin": 3.8,
    "km": 1.58,
@@ -3458,6 +3451,9 @@
    "from": "vijay",
    "to": "ig",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 1.73
+   },
    "designKm": 1.8,
    "designMin": 1.4,
    "km": 1.73,
@@ -3480,6 +3476,9 @@
    "from": "cp_s",
    "to": "cp_e",
    "vehicle": "car",
+   "kindsKm": {
+    "city": 1.5
+   },
    "designKm": 0.5,
    "designMin": 0.4,
    "km": 1.5,
@@ -3552,12 +3551,12 @@
    "name": "ITO figure of eight",
    "design": "about 5 km",
    "vehicle": "car",
-   "km": 7.72,
-   "min": 6.1,
+   "km": 7.91,
+   "min": 6.2,
    "legsMin": [
     0.5,
     0.3,
-    1.4,
+    1.5,
     0.8,
     2.1,
     1
@@ -3567,11 +3566,11 @@
    "name": "Old city wall",
    "design": "about 7.4 km",
    "vehicle": "car",
-   "km": 11.24,
+   "km": 11.29,
    "min": 11.4,
    "legsMin": [
     1.5,
-    4.2,
+    4.1,
     3.4,
     0.7,
     1.6
@@ -3581,57 +3580,57 @@
    "name": "River loop, north",
    "design": "about 10 km",
    "vehicle": "car",
-   "km": null,
-   "min": null,
+   "km": 11.24,
+   "min": 10.4,
    "legsMin": [
     0.6,
     0.9,
     1.5,
     1.6,
     1.3,
-    null,
-    3.6
+    2.8,
+    1.8
    ]
   },
   {
    "name": "Airport loop",
    "design": "about 8 km",
    "vehicle": "car",
-   "km": 23.16,
-   "min": 20.5,
+   "km": 17.66,
+   "min": 13.5,
    "legsMin": [
     1.7,
-    9.1,
-    4.7,
-    5
+    4.8,
+    2.2,
+    4.7
    ]
   },
   {
    "name": "The spine",
    "design": "about 23 km",
    "vehicle": "car",
-   "km": 32.96,
-   "min": 28.3,
+   "km": 23.67,
+   "min": 18.8,
    "legsMin": [
-    7.8,
-    5.3,
+    3.5,
+    4.1,
     1.4,
     2.5,
     2.5,
     1.8,
-    7.1
+    3
    ]
   },
   {
    "name": "The far loop",
    "design": "19 km",
    "vehicle": "car",
-   "km": 22.53,
-   "min": 20,
+   "km": 22.37,
+   "min": 19.8,
    "legsMin": [
     2.4,
-    3.3,
-    2.1,
+    3.2,
+    2,
     2.6,
     2.6,
     2.3,
@@ -3642,13 +3641,13 @@
    "name": "The far loop with the airport",
    "design": "24 km",
    "vehicle": "car",
-   "km": 26.66,
-   "min": 26.4,
+   "km": 26.5,
+   "min": 23.5,
    "legsMin": [
-    3.4,
-    5.5,
-    3.3,
-    2.1,
+    3,
+    3.1,
+    3.2,
+    2,
     2.6,
     2.6,
     2.3,
@@ -3683,14 +3682,14 @@
    "name": "East loop L1",
    "design": "4 km of new road",
    "vehicle": "car",
-   "km": null,
-   "min": null,
+   "km": 6.28,
+   "min": 4.5,
    "legsMin": [
     1.2,
     0.7,
-    1.4,
+    1.3,
     0.8,
-    null
+    0.5
    ]
   },
   {

@@ -372,8 +372,8 @@
   {
    "id": "arm_rani_jhansi_flyover_ramp",
    "name": "Closed arm: Rani Jhansi flyover ramp",
-   "x": -1358,
-   "z": -5494,
+   "x": -1395,
+   "z": -5533,
    "headingDeg": 0,
    "heightM": 120
   },
@@ -388,8 +388,8 @@
   {
    "id": "arm_geeta_colony_bridge",
    "name": "Closed arm: Geeta Colony bridge",
-   "x": 1938,
-   "z": -4374,
+   "x": 1823,
+   "z": -4250,
    "headingDeg": 0,
    "heightM": 120
   },
@@ -446,6 +446,22 @@
    "name": "Closed arm: Gurugram sector road",
    "x": -6582,
    "z": 6776,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_barrage_road_at_the_ip_flyover",
+   "name": "Closed arm: Barrage road at the IP flyover",
+   "x": 1731,
+   "z": -2427,
+   "headingDeg": 0,
+   "heightM": 120
+  },
+  {
+   "id": "arm_sham_nath_marg_at_the_civil_lines_wall",
+   "name": "Closed arm: Sham Nath Marg at the Civil Lines wall",
+   "x": -326,
+   "z": -6499,
    "headingDeg": 0,
    "heightM": 120
   },
@@ -554,38 +570,6 @@
    "heightM": 140
   },
   {
-   "id": "open_ring_road",
-   "name": "OPEN: the Ring Road at the south-east pilot outline",
-   "x": 2060,
-   "z": -190,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "open_barrage",
-   "name": "OPEN: the barrage road ends in mid-river",
-   "x": 2560,
-   "z": -2420,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "open_niz_bridge",
-   "name": "OPEN: the Nizamuddin bridge head",
-   "x": 2620,
-   "z": 1860,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "open_dbg_road",
-   "name": "OPEN: DBG Road ends at the Station line",
-   "x": -2080,
-   "z": -3670,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
    "id": "edge_civil_lines",
    "name": "Edge: the Subzi Mandi rail cutting and the Rani Jhansi Road bridge",
    "x": -1900,
@@ -654,6 +638,190 @@
    "name": "Pushta Road on the bund at Laxmi Nagar",
    "x": 3250,
    "z": -1950,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t01",
+   "name": "Repair T01: Ring Road southbound, the bridge head to Sarai Kale Khan",
+   "x": 2710,
+   "z": 2110,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t02",
+   "name": "Repair T02: The Barapullah elevated road, its east end to Sarai Kale Khan",
+   "x": 2200,
+   "z": 2820,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t03",
+   "name": "Repair T03: Nizamuddin bridge head: the turn from the bridge onto the Ring Road north",
+   "x": 2560,
+   "z": 1610,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t04",
+   "name": "Repair T04: Teen Murti roundabout: its missing arc",
+   "x": -3010,
+   "z": 930,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t05",
+   "name": "Repair T05: Mehmaanpur: the flyover lifted off the junction, and its four slips",
+   "x": -5430,
+   "z": 3620,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t06",
+   "name": "Repair T06: The barrage road (IP flyover): the twelfth closed arm",
+   "x": 1800,
+   "z": -2435,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t07",
+   "name": "Repair T07: Lala Lajpat Rai Path south of the Barapullah ramp: one road down to its turning loop",
+   "x": 1090,
+   "z": 3210,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t08",
+   "name": "Repair T08: MG Road at Mehrauli: one copy",
+   "x": -3190,
+   "z": 6110,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t09",
+   "name": "Repair T09: Panchkuian Road at the pilot outline: a 1 m stub of the bake",
+   "x": -2114,
+   "z": -2957,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t10",
+   "name": "Repair T10: M01: the right turn into the Ajmeri Gate station forecourt",
+   "x": -497,
+   "z": -3445,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t11",
+   "name": "Repair T11: M26: a median crossing on Aurobindo Marg at the Hauz Khas road",
+   "x": -1663,
+   "z": 4785,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t12",
+   "name": "Repair T12: M34: the Pushta Road junction on Vikas Marg",
+   "x": 3143,
+   "z": -1612,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t13",
+   "name": "Repair T13: M43: the slip from the Barapullah to Bhishma Pitamah Marg",
+   "x": 30,
+   "z": 3288,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t14",
+   "name": "Repair T14: Kashmere Gate: Sham Nath Marg closed at the Yamuna Marg junction",
+   "x": -322,
+   "z": -6500,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t15",
+   "name": "Repair T15: Kashmere Gate: Gujrati Samaj Marg shut at its mouth on Nityanand Marg",
+   "x": -545,
+   "z": -6136,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t16",
+   "name": "Repair T16: Geeta Colony bridge: the closed arm starts at the foot of its ramp",
+   "x": 1823,
+   "z": -4245,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t17",
+   "name": "Repair T17: North Avenue ends at the gate of the President's Estate",
+   "x": -2905,
+   "z": -599,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t18",
+   "name": "Repair T18: The river street below the old bridge, shut at its mouth",
+   "x": 1519,
+   "z": -5343,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t19",
+   "name": "Repair T19: Dr Rajendra Prasad Road: its eastbound carriageway outside the pilot",
+   "x": -810,
+   "z": -410,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t20",
+   "name": "Repair T20: Mother Dairy Road junction: the way onto NH-9 westbound, and the stubs of the roads that left the map there",
+   "x": 5200,
+   "z": -450,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t21",
+   "name": "Repair T21: Udaan City: a knot at the mouth of the hotel street",
+   "x": -5511,
+   "z": 3223,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t22",
+   "name": "Repair T22: Pragati Maidan tunnel: the service passage meets the tunnel at a door",
+   "x": 1072,
+   "z": -726,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t23",
+   "name": "Repair T23: Terminal 3: the approach road and the arrivals road are streets",
+   "x": -7000,
+   "z": 3400,
    "headingDeg": 0,
    "heightM": 140
   },
