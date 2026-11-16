@@ -1319,3 +1319,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 13:02 [P2-200] deps now: P2-193, P2-189, P2-108
 - 2026-11-16 13:02 [P2-204] deps now: P2-195
 - 2026-11-16 13:02 [P2-206] deps now: P2-200, P2-204
+- 2026-11-16 13:02 [P2-192] edited: accept+

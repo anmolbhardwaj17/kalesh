@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T07:32:00.994Z",
+  "updated": "2026-11-16T07:32:16.070Z",
   "phases": [
     {
       "id": "P0",
@@ -8767,7 +8767,8 @@
         "Scenario grey_structures drives every flyover, tunnel and underpass of the frame both ways (names from the pieces with level not 0) and the at-grade route beside each flyover: 0 blocked (list printed)",
         "The auto holds 30 km/h or more up every ramp (list with the slowest five)",
         "The 15 tight curves and the lane mouths on the four drawn ramp feet (FINAL_MAP.md section 8, items 4 and 6) are each fixed, or listed as accepted with the measured radius",
-        "typecheck, npm test and quick green"
+        "typecheck, npm test and quick green",
+        "Terrain: the ground of the whole frame has no step or seam over 0.3 m between 25 m cells except at real banks and walls; the open off-road ground and its tracks are driven by an off-road car and walked across the Southern Ridge, the floodplain and the landfill without getting stuck"
       ],
       "deps": [
         "P2-191",
@@ -8778,7 +8779,9 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-16: the grey test's main goal is terrain by altitude, how the roads sit on it, and travel times. Include the terrain itself: the one ground across the whole frame (the Ridge, Raisina Hill, the floodplain and bunds, the Aravalli rise) with no steps or seams, the open off-road ground of P2-215 drivable by off-road car and walkable, and slopes on tracks within limits; a few drives across open ground."
+      ],
       "created": "2026-11-16T04:26:16.995Z",
       "model": "opus",
       "order": 50
