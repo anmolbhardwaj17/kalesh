@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T22:07:06.353Z",
+  "updated": "2026-11-16T22:07:16.154Z",
   "phases": [
     {
       "id": "P0",
@@ -10264,7 +10264,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-16: roads only. Run only the checks of the road network (heights, slopes, clearances, tunnels and flyovers, closures and edge, reach, drive times, mission legs, no holes); drop the checks that needed blocks, landmarks, water, rail, Metro or traffic.",
-        "Orchestrator 2026-11-17 (owner asked to cut what adds delay without losing quality): the grey test is roads only, so the Trains, Level crossings with trains, Compass landmarks, Sightlines and landmark Placement rows are dropped from the 19 checks (listed as deferred in DEFERRED.md with the real-build tasks); keep Ground, slopes, auto on ramps, clear height, joins, tunnels, flyovers, map edge, bridges, water, reach, travel budget, dead stretches and the photo sweep of risky road spots."
+        "Orchestrator 2026-11-17 (owner asked to cut what adds delay without losing quality): the grey test is roads only, so the Trains, Level crossings with trains, Compass landmarks, Sightlines and landmark Placement rows are dropped from the 19 checks (listed as deferred in DEFERRED.md with the real-build tasks); keep Ground, slopes, auto on ramps, clear height, joins, tunnels, flyovers, map edge, bridges, water, reach, travel budget, dead stretches and the photo sweep of risky road spots.",
+        "Orchestrator 2026-11-17: P2-195 was merged into P2-194, so this task waits on P2-194 (start it only after P2-194 is done)."
       ],
       "created": "2026-11-16T04:26:16.996Z",
       "model": "opus",
