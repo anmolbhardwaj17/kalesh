@@ -956,3 +956,6 @@ By: builder, P2-108.
 
 ## 2026-11-16: The grey test is roads only (owner)
 - Kept: the core (P2-191), heights and clearances (P2-192), closures and edge (P2-193), timed drives and all mission legs (P2-194, P2-195), fly mode on the grey map (P2-200), the road checks in one command (P2-204), the play copy and page (P2-206), the sign-off (P2-207), plus the follow-ups P2-189 and P2-190. Skipped: building boxes, landmarks and water, trains, Metro, the drives menu, the chase test, traffic (they come with the real build; listed in DEFERRED.md).
+
+## 2026-11-16: M52 boat chase kept long; Windows build later (owner)
+- M52's boat chase keeps its full river run if it is built properly; it is judged by playtest when built (note on P11-007), not cut now. The Windows test build is deferred (DEFERRED.md).
