@@ -1005,3 +1005,10 @@ By: builder, P2-124.
 - Task status comes from the freshest backlog of all checkouts (newest `updated`), not the main checkout's: each checkout carries its own branch's backlog, and on 2026-11-16 the main checkout still showed a done task as todo.
 - Why: system audit S20 (machine overloaded by forgotten runs; nobody could say what was running).
 By: builder, P2-142.
+
+## 2026-11-16: task state is written in one state worktree and lands on main (P2-114)
+- Decision: backlog.json, state.json, journal.md, inbox files, notices.jsonl, milestones_status.json and agents.json are read and written in `<git common dir>/harness-state` (sparse worktree, created on demand). Every state writer locks it, syncs to origin/main, commits `state: ...` and pushes to main. Task branches carry code and docs only. `.gitattributes` unions the append-only files as a second layer. Local mode (scratch roots, HARNESS_STATE=local, no origin) keeps the old per root files.
+- Why: every task branch edited the state files, so every merge conflicted and the orchestrator re-applied state by hand in .worktrees/state2, risking a lost status or note. Other options: per task state fragments merged by a script (more moving parts, readers must merge); a state branch instead of main (extra branch to land). Writing straight to main keeps one history and the `playcopy` and gate logic unchanged.
+- Cost: one fetch and push per state command (about a second on a good link). decisions.md stays a branch file (builders append; union merge).
+By: builder, P2-114.
+
