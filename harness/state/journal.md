@@ -1427,3 +1427,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 23:37 [P2-224] done: Overview compact status strip with chips, live shots as one wide row per lane; first shot row on the first screen at 1000x1100 and 1900x2100; 34 tests. Orchestrator read the 1000 px shot and restarted 4488.
 - 2026-11-16 23:38 [P2-225] added: Overview strip follow-up: 8 shots per lane again, processes visible, larger strip text (type tooling)
 - 2026-11-16 23:38 [P2-225] start (attempt 1): Overview strip follow-up: 8 shots per lane again, processes visible, larger strip text
+- 2026-11-16 23:38 mentor message mmwjkum7j handled: P2-225: 8 shots per lane again, processes as visible lines, strip text one size bigger.
