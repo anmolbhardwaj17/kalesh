@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T18:02:36.887Z",
+  "updated": "2026-11-16T18:07:31.058Z",
   "phases": [
     {
       "id": "P0",
@@ -11148,13 +11148,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-16T18:02:25.201Z",
       "model": "sonnet",
       "type": "tooling",
-      "started": "2026-11-16T18:02:36.887Z"
+      "started": "2026-11-16T18:02:36.887Z",
+      "done": "2026-11-16T18:07:31.038Z",
+      "summary": "Overview compact status strip with chips, live shots as one wide row per lane; first shot row on the first screen at 1000x1100 and 1900x2100; 34 tests. Orchestrator read the 1000 px shot and restarted 4488.",
+      "commit": "b746a1f4"
     }
   ]
 }
