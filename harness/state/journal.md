@@ -1357,3 +1357,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 17:27 [P2-189] done: Fly jumps under 3 s: the tunnel kit scans on grids (byte identical output), every pilot jump under 3 s on a quiet window (Pragati Maidan 1.8 s), 3 s limit restored, grey jumps 71 to 132 ms. Orchestrator read the grey ITO fly shot. A boot flake (game not ready after a Godot import) logged as P2 bug.
 - 2026-11-16 17:27 [P2-216] added: Boot flake: the game sometimes never says ready right after a Godot import or test step
 - 2026-11-16 17:27 [P2-216] start (attempt 1): Boot flake: the game sometimes never says ready right after a Godot import or test step
+- 2026-11-16 17:58 [P2-124] done: Rule registry: 266 rules (91 enforced, 76 pending, 99 not enforced) with checks, coverage of the eight rule files 0 unmapped, validate clean, Rules tab with not-enforced in red. Orchestrator read the tab.
