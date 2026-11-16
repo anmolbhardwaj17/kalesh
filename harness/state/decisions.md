@@ -1012,3 +1012,10 @@ By: builder, P2-142.
 - Cost: one fetch and push per state command (about a second on a good link). decisions.md stays a branch file (builders append; union merge).
 By: builder, P2-114.
 
+
+## 2026-11-16: Partial is a task state; one counted partial per lane; gates fail on open partials (P2-129)
+- Decision: `task.mjs partial <id> --reason "..." --followup <id>` sets status `partial` (record `t.partial`: at, reason, followup, lane, legacy, forced). `done` on it closes it; finishing the follow-up only prints a reminder, because the bar is judged, not assumed. A partial satisfies dependencies (its code is merged and its follow-up usually depends on it) but not gates: `gate <P>`, `gate --final` and `phase-done` fail while one is open. status, `status --json` and the dashboard count partials apart from done; the dashboard overview shows a Debt list with each follow-up chain.
+- Lanes are main, map and reel. A task's lane and whether it is look, area or prop work come from its `lane` and `look` fields (`task.mjs tag`), else from its title (partials.mjs, tested on real titles). While a lane has a counted open partial, `next` holds that lane's look work except the partial's follow-up chain, and puts that follow-up first within its priority. A second counted partial in a lane is refused unless it continues the first one's chain (the follow-up itself merged below the bar), or `--force`, which is recorded on the task.
+- Legacy partials (`--legacy`: the 13 of the 2026-11-15 audit) show as debt and gate the phase but do not count against a lane, because their follow-ups wait for the golden street gate (decision "Audit plan").
+- Why: system audit S5 (13 of 51 done tasks were partial by their own summary; "a partial is never left behind" was prose). Other options: a `partial` flag on done tasks (done counts would still overstate); auto-closing a partial when its follow-up is done (closes debt on "tests green" without a bar check).
+By: builder, P2-129.

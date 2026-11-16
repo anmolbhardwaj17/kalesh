@@ -70,6 +70,13 @@
   .chip.ok, .chip.ready, .chip.done, .chip.playable, .chip.polished { color: var(--cyan); border-color: rgba(126,226,168,.3); background: rgba(126,226,168,.05); }
   .review { margin-top: 8px; font-size: 13px; }
   .chip.fail, .chip.redo, .chip.blocked { color: var(--lantern); border-color: rgba(255,95,86,.35); background: rgba(255,95,86,.06); }
+  .chip.partial { color: var(--lantern); border-color: rgba(255,95,86,.35); background: rgba(255,95,86,.06); border-style: dashed; }
+  .debt { border: 1px solid rgba(255,95,86,.35); border-radius: 10px; padding: 10px 14px; margin: 18px 0 14px; }
+  .debt summary { cursor: pointer; padding: 2px 0 6px; }
+  .debt table { width: 100%; border-collapse: collapse; }
+  .debt td { padding: 6px 8px 6px 0; vertical-align: top; border-top: 1px solid rgba(255,255,255,.06); }
+  .debt td:first-child { white-space: nowrap; font-family: var(--mono, monospace); }
+  .debt .chain { white-space: nowrap; }
   .chip.doing, .chip.received, .chip.building, .chip.active { color: var(--sodium); border-color: rgba(242,163,58,.35); background: rgba(242,163,58,.06); }
   .signoffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
   .signoff { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--night); }
@@ -374,7 +381,7 @@ function renderSide() {
   const tile = (n, total, label) => `<div class="count"><strong>${n}<span class="muted small"> / ${total}</span></strong><span class="small muted">${label}</span><div class="bar"><i style="width:${(100 * n / Math.max(1, total)).toFixed(1)}%"></i></div></div>`;
   $('#counts').innerHTML = tile(core.playable, core.total, `${W}s playable`)
     + tile(side.playable, side.total, `optional ${W}s playable`)
-    + `<div class="count" style="grid-column:1/-1"><strong>${p.tasksDone}<span class="muted small"> / ${p.tasksTotal}</span></strong><span class="small muted">planned tasks done or skipped (${p.tasksTotal - p.tasksDone} open)</span><div class="bar"><i style="width:${(100 * p.tasksDone / Math.max(1, p.tasksTotal)).toFixed(1)}%"></i></div></div>`;
+    + `<div class="count" style="grid-column:1/-1"><strong>${p.tasksDone}<span class="muted small"> / ${p.tasksTotal}</span></strong><span class="small muted">planned tasks done or skipped (${p.tasksTotal - p.tasksDone} open${p.tasksPartial ? `, of them <b style="color:var(--lantern)">${p.tasksPartial} partial</b>: debt, not done` : ''})</span><div class="bar"><i style="width:${(100 * p.tasksDone / Math.max(1, p.tasksTotal)).toFixed(1)}%"></i></div></div>`;
   $('#lanterns').innerHTML = S.phases.map((ph) => `<li class="${esc(ph.status)}"><span class="orb"></span>${esc(ph.id)} ${esc(ph.name)}</li>`).join('');
   // The game is Godot: no page to open. The play command launches the stable copy of a verified commit (playcopy.mjs); Refresh builds the newest verified one.
   const pl = S.play || {};
@@ -495,6 +502,17 @@ function processesBlock() {
   return `<h2>Processes</h2><div class="agents" id="processesNow">${rows || '<div class="none">Nothing running</div>'}${P.error ? `<div class="none">${esc(P.error)}</div>` : ''}</div>`;
 }
 
+// Debt (P2-129): tasks merged below their bar. Not progress: they are out of the done count, and the phase gate fails
+// while any is open. Each row shows the follow-up chain that brings it to the bar.
+function debtBlock() {
+  const d = S.debt || [];
+  if (!d.length) return '';
+  const legacy = d.filter((x) => x.legacy).length;
+  const rows = d.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.title)}<div class="small muted">${esc(x.reason)}</div></td><td class="chain">${x.chain.map((c) => `${esc(c.id)} ${chip(c.status)}`).join(' <span class="muted">then</span> ') || '<span class="muted">no follow-up</span>'}</td><td class="small muted">${x.legacy ? 'legacy' : `lane ${esc(x.lane)}`}</td></tr>`).join('');
+  const open = !openDetails.has('closed-debt');
+  return `<details class="debt" id="debtList" data-key="debt"${open ? ' open' : ''}><summary><strong style="color:var(--lantern)">Debt: ${d.length} partial task${d.length === 1 ? '' : 's'}</strong> <span class="small muted">merged below the bar, follow-ups listed</span></summary><p class="small muted" style="margin:0 0 6px">Merged below the bar. Not counted as done; the phase gate fails until each one's follow-up brings it to the bar.${legacy ? ` ${legacy} are legacy (from the 15 Nov audit): their follow-ups wait for the golden street gate, so they do not hold new work.` : ''} New look work in a lane waits while that lane has a partial of its own.</p><table><thead><tr><td class="small muted">Task</td><td class="small muted">What</td><td class="small muted">Follow-up</td><td class="small muted">Counts</td></tr></thead><tbody>${rows}</tbody></table></details>`;
+}
+
 function renderOverview() {
   const rep = S.report;
   let v = '<div class="verify">No verification run yet. Claude runs it during Phase 0, right after the hook contract.</div>';
@@ -507,6 +525,7 @@ function renderOverview() {
   const shots = S.shots.slice(0, 12).map((s) => `<figure data-src="/shots/${encodeURIComponent(s.name)}?t=${s.t}" data-name="${esc(s.name)}"><img loading="lazy" src="/shots/${encodeURIComponent(s.name)}?t=${s.t}" alt="${esc(s.name)}"><figcaption>${esc(s.name.replace(/\.png$/, ''))} <span class="muted">new ${ago(s.first || s.t)}</span></figcaption></figure>`).join('');
   const pt = S.phases.filter((p) => p.status === 'done' && p.playtest && p.playtest.length).slice(-1)[0];
   return `${pt ? `<div class="playtest"><strong>${esc(pt.id)} is ready for you to play.</strong> <span class="muted">Open "Play latest build", then check the list in Needs you.</span></div>` : ''}
+    ${debtBlock()}
     ${signoffBlock()}
     ${agentsBlock()}
     ${processesBlock()}
@@ -618,11 +637,12 @@ function renderTasks() {
   return S.phases.map((p) => {
     const list = S.tasks.filter((t) => t.phase === p.id);
     const done = list.filter((t) => t.status === 'done' || t.status === 'skipped').length;
+    const partial = list.filter((t) => t.status === 'partial').length;
     const key = `ph-${p.id}`; const open = openDetails.has(key) || (p.status === 'active' && !openDetails.has('closed-' + key));
-    return `<details class="phase" data-key="${key}" ${open ? 'open' : ''}><summary>${esc(p.id)} ${esc(p.name)} ${chip(p.status)} <span class="muted small">${list.length ? `${done}/${list.length} done` : 'planned when it starts'}</span></summary>
+    return `<details class="phase" data-key="${key}" ${open ? 'open' : ''}><summary>${esc(p.id)} ${esc(p.name)} ${chip(p.status)} <span class="muted small">${list.length ? `${done}/${list.length} done${partial ? `, ${partial} partial` : ''}` : 'planned when it starts'}</span></summary>
       <div class="muted small" style="padding:0 14px 10px">${esc(p.goal)}</div>
       ${list.map((t) => { const k = `t-${t.id}`; return `<div class="task"><details data-key="${k}" ${openDetails.has(k) ? 'open' : ''}><summary><span class="tid">${esc(t.id)}</span><span style="flex:1">${esc(t.title)}</span>${chip(t.status)}</summary>
-        <div class="detail"><div class="muted small">${esc(t.agent || 'builder')}, attempts ${t.attempts || 0}${t.commit ? `, commit ${esc(t.commit)}` : ''}</div><p>${esc(t.desc)}</p>${t.accept?.length ? `<ol>${t.accept.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}${t.summary ? `<p><strong>Result:</strong> ${esc(t.summary)}</p>` : ''}${t.notes?.length ? `<p class="muted small">${t.notes.map(esc).join('<br>')}</p>` : ''}</div></details></div>`; }).join('')}
+        <div class="detail"><div class="muted small">${esc(t.agent || 'builder')}, attempts ${t.attempts || 0}${t.commit ? `, commit ${esc(t.commit)}` : ''}</div><p>${esc(t.desc)}</p>${t.accept?.length ? `<ol>${t.accept.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}${t.summary ? `<p><strong>Result:</strong> ${esc(t.summary)}</p>` : ''}${t.partial && !t.partial.closedAt ? `<p style="color:var(--lantern)"><strong>Partial (debt):</strong> ${esc(t.partial.reason)}. Follow-up ${esc(t.partial.followup || '?')}.</p>` : ''}${t.notes?.length ? `<p class="muted small">${t.notes.map(esc).join('<br>')}</p>` : ''}</div></details></div>`; }).join('')}
     </details>`;
   }).join('');
 }
@@ -657,7 +677,7 @@ function renderRules() {
 function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
 
 const panels = {
-  overview: [() => ({ so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
+  overview: [() => ({ debt: S.debt, so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
   needs: [() => ({ r: S.requests, f: needsFilter, k: needsKind, p: S.phases.map((p) => p.playtest), n: S.notices }), renderNeeds, '#p-needs'],
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases }), renderTasks, '#p-tasks'],

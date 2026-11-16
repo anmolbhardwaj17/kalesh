@@ -158,7 +158,7 @@ export function taskStatuses(root = MAIN) {
 
 // Only these count as finished. `todo` does not: a stale backlog shows a running task as todo, and a failed task goes back to
 // todo while its builder may still be cleaning up.
-const FINISHED = new Set(['done', 'skipped', 'blocked']);
+const FINISHED = new Set(['done', 'skipped', 'blocked', 'partial']); // partial (P2-129): merged, its builder is gone
 
 const under = (p, root) => { const a = String(p || '').toLowerCase(); const r = root.toLowerCase().replace(/\/$/, ''); return a === r || a.startsWith(r + '/'); };
 
