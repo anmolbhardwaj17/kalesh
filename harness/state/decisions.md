@@ -935,3 +935,9 @@ By: builder P2-084.
 
 ## 2026-11-16: Up to 3 builders (owner)
 - Usage saver is off; up to 3 builders run at once on tasks that touch different files and systems, in separate worktrees; heavy checks share the heavy lock; MAP DESIGN FIRST still decides which tasks run. Beside the grey core now: P2-205 (map leftovers, design files only) and P2-108 (perf window tool; its dep on P2-191 removed). P2-190 and P2-189 stay behind the core because they touch the same heights and streaming code.
+
+## 2026-11-16: Everything inside the edge is reachable (owner)
+- Open world rule: every piece of ground inside the playable edge can be reached on foot, by bike and by car off-road; no invisible walls; empty ground is open nature with some things here and there; only visible walls, buildings, fences and water stop a player. The southern gap between NH-48 and Aurobindo Marg gets one or two real roads across it and the Southern Ridge forest as an open off-road area (P2-215, Fable after the 02:30 reset), and the rule is applied to the whole map with a reachability check. The grey test's closures, drives and blocks tasks wait for it so the grey world includes it; the grey core continues meanwhile.
+
+## 2026-11-16: P2-205 notes
+- Boat speeds for planning: 20 km/h for the fisherman's boat, 35 km/h for the police boat (P11-007 sets the real ones). M52's boat chase runs 12.2 min unbroken: parked as an owner question (a mission), default: cut it at the old bridge like M50.

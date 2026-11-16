@@ -1296,3 +1296,14 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 10:07 [P2-184] done: Every map audit finding M1 to M14 mapped in AUDIT_PLAN.md ('Map audit map') to tasks, edits or decisions, using the final map's answers (planner, 2026-11-16).
 - 2026-11-16 10:07 [P2-191] start (attempt 1): Grey test 1 (core): the whole frame's roads baked into one drivable grey world
 - 2026-11-16 10:33 [P2-108] deps now: -
+- 2026-11-16 10:34 [P2-108] start (attempt 1): Perf window: perf only on a quiet machine, same-run reference, median of more pairs
+- 2026-11-16 10:34 [P2-205] start (attempt 1): Final map leftovers before the sign-off: stale district sheets, foot routes, the boat line, stage leg times
+- 2026-11-16 10:37 [P2-215] added: Open nature and a road through the south: every ground inside the edge reachable
+- 2026-11-16 10:37 [P2-193] deps now: P2-191, P2-215
+- 2026-11-16 10:37 [P2-194] deps now: P2-192, P2-193, P2-215
+- 2026-11-16 10:37 [P2-196] deps now: P2-191, P2-215
+- 2026-11-16 10:46 [P2-215] edited: desc+
+- 2026-11-16 10:46 [P2-215] edited: accept+
+- 2026-11-16 10:49 [P2-206] edited: accept+
+- 2026-11-16 10:58 [P2-205] done: District sheets and insets redrawn from final_network.json (seven differences gone), foot routes M30, M47, M48 and the M52 boat line timed, STAGE2 and STAGE3 show the final leg times (0 differences), east loop side closures recorded; final_network.json unchanged. Orchestrator read the South spine sheet.
+- 2026-11-16 10:58 [P2-215] start (attempt 1): Open nature and a road through the south: every ground inside the edge reachable
