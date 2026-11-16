@@ -26,8 +26,8 @@ import { pointInRing } from './geom.ts';
 import type { Box2, P2 } from './geom.ts';
 import { parseArgs } from './cli.ts';
 import type { BakeArgs, Step } from './cli.ts';
-import { groundInvariants, outlineInvariants, sourceInvariants } from './invariants.ts';
-import { pickGround } from './heights.ts';
+import { groundInvariants, groundNoiseInvariants, outlineInvariants, sourceInvariants } from './invariants.ts';
+import { groundNoise, LANDFORM_SIGMA_M, noisePoints } from './groundnoise.ts';
 import { checkLayout, layoutRecord, pairRows } from './layout/gate.ts';
 import type { BlockOutline, LayoutInput, Place } from './layout/gate.ts';
 import { readOutline } from './layout/outline.ts';
@@ -41,7 +41,6 @@ import { issuesRemovedByUnderground } from './report/underground.ts';
 import type { HealthReport } from './report/health.ts';
 import { buildBlockGraph } from './graph/build.ts';
 import type { BlockGraph, GraphInput } from './graph/build.ts';
-import type { HeightGrid } from './ground.ts';
 import type { GroundModel } from './heights.ts';
 import { outlineRing } from './layout/outline.ts';
 import { blockFrame } from './layout/placement.ts';
@@ -84,7 +83,8 @@ import type { LandmarkGround } from './terrain/collect.ts';
 import type { Ground } from './terrain/build.ts';
 import { writeElevation } from './sources/elevationio.ts';
 import { writeLanes } from './sources/lanesio.ts';
-import { readGedtmFile, readGlo30File } from './sources/ground.ts';
+import { readStageGround } from './sources/ground.ts';
+import type { GloReader } from './sources/ground.ts';
 import { readGraphInput, writeGraph, writePicture } from './sources/graphinput.ts';
 import { OfflineError, realNet } from './sources/net.ts';
 import type { Net } from './sources/net.ts';
@@ -176,6 +176,8 @@ export interface BakeOptions {
   benchDir?: string;
   /** The layout instead of harness/data/districts.json (a test bakes a mirrored block). */
   districts?: DistrictsWithStages & LayoutFile;
+  /** Reads the GLO-30 window of the ground step instead of the pinned tile file (a test passes a small grid). */
+  readGlo30?: GloReader;
   /** Faults a test puts in on purpose, to show the invariants stop the bake (a broken lane). */
   faults?: { lanes?: (b: LaneBuild) => void };
   /** Called after the terrain step with the inputs of the mesh and the ground (a dev script keeps them to rebuild those two steps alone). */
@@ -232,7 +234,6 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
   const sourcesFile = path.join(opts.root, 'data', 'SOURCES.json');
   let results: SourceResult[] = [];
   let groundModel: GroundModel | null = null;
-  let heightSource: HeightGrid | null = null;
   let graphInput: GraphInput | null = null;
   /** The lane model the repair step's feedback built last, on the repaired graph. */
   let laneBuild: LaneBuild | null = null;
@@ -273,22 +274,16 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       report.sources = results.map((r) => ({ id: r.id, kind: r.kind, action: r.action, file: r.file, sha256: r.sha256, licence: pins.files[r.id]?.licence ?? null, credit: pins.files[r.id]?.credit ?? null }));
       check(sourceInvariants(plan, results, pins));
     } else if (step === 'ground') {
-      const pins = loadSources(sourcesFile);
-      const fileOf = (kind: string): string | null => {
-        const s = plan.sources.find((x) => x.kind === kind);
-        const p = s ? pins.files[s.id] : undefined;
-        return p ? path.resolve(opts.root, p.file) : null;
-      };
-      const gedtmFile = fileOf('gedtm30');
-      const gloFile = fileOf('glo30');
-      const gedtm30 = gedtmFile ? readGedtmFile(gedtmFile) : null;
-      const glo30 = gedtm30 ? null : gloFile ? await readGlo30File(gloFile, plan.box) : null;
+      // one ground for every stage (P2-188): the GLO-30 tile through the one ground rule. The GEDTM30 window is no
+      // longer read by the bake (tools/bake/report/groundnoise.mjs reads it to compare).
       const t0 = Date.now();
-      const g = pickGround({ gedtm30, glo30 }, projector(plan.origin), boxMetres(plan));
+      const g = await readStageGround(opts.root, sourcesFile, plan, boxMetres(plan), blockFrame(districts, plan.def.block).offset, opts.readGlo30);
       groundModel = g;
-      heightSource = gedtm30 ?? glo30;
-      report.ground = { source: g.source, method: g.method, cols: g.cols, rows: g.rows, cell: g.cell, minM: round(g.stats.min), maxM: round(g.stats.max), meanM: round(g.stats.mean), samples: g.stats.samples, holes: g.stats.holes };
-      opts.log(`[ground] ${g.method}: ${g.cols} x ${g.rows} values, ${round(g.stats.min)} to ${round(g.stats.max)} m, ${g.stats.holes} holes (${Date.now() - t0} ms)`);
+      const noise = groundNoise((x, z) => g.at(x, z), noisePoints(outlineRing(plan.outline.coords, plan.origin)));
+      report.ground = { source: g.source, method: g.method, cols: g.cols, rows: g.rows, cell: g.cell, minM: round(g.stats.min), maxM: round(g.stats.max), meanM: round(g.stats.mean), samples: g.stats.samples, dropped: g.stats.dropped, holes: g.stats.holes, noise };
+      opts.log(`[ground] ${g.method}: ${g.cols} x ${g.rows} values, ${round(g.stats.min)} to ${round(g.stats.max)} m, ${g.stats.dropped} cells left out, ${g.stats.holes} holes (${Date.now() - t0} ms)`);
+      opts.log(`[ground] noise inside the outline (landform over ${LANDFORM_SIGMA_M} m removed, ${noise.n} points): ${noise.step25} m in 25 m, ${noise.step100} m in 100 m, bumps ${noise.bump} m`);
+      check(groundNoiseInvariants(noise));
       check(groundInvariants(g));
     } else if (step === 'graph') {
       const input = readGraphInput(opts.root, plan);
@@ -333,7 +328,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       const env = buildRuleEnv({
         proj, offset,
         focus: layout.input.outlines.filter((o) => focusIds.has(o.id)).map((o) => ({ id: o.id, ring: outlineRing(o.coords, plan.origin) })),
-        ground: ground ? (x, z) => ground.at(x, z) : null, heightSource, heroSpecs: extra.heroSpecs, heroList: extra.heroList,
+        ground: ground ? (x, z) => ground.at(x, z) : null, heightSource: null, heroSpecs: extra.heroSpecs, heroList: extra.heroList,
         places: extra.places.filter((p) => p.block === plan.def.block), elements: graphInput.elements, graph, mapEdge: 'stage', roadWidths: extra.roadWidths,
       });
       // every rule once on the raw graph, timed; then the repair itself, and a second run on its result

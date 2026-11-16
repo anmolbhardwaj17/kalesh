@@ -9,8 +9,8 @@ const D = S.D;
 const params = window.__scriptParams || {};
 const BUDGET = params.budgetMs ?? 0.5;
 const poses = params.poses || [
-  { id: 'india_gate_and_cp', pos: [725.5, 245.0, 692.4], target: [-330.4, 225.0, -1739.7], heroes: ['india_gate', 'cp_circle'] },
-  { id: 'red_fort_and_jama_masjid', pos: [1600.0, 245.0, -3750.0], target: [1271.0, 225.0, -4010.0], heroes: ['red_fort', 'jama_masjid'], points: [[1528.7, 230.0, -4298.7], [1013.9, 240.0, -3721.0]] },
+  { id: 'india_gate_and_cp', pos: [725.5, 244.7, 692.4], target: [-330.4, 225.0, -1739.7], heroes: ['india_gate', 'cp_circle'] },
+  { id: 'red_fort_and_jama_masjid', pos: [1600.0, 244.3, -3750.0], target: [1271.0, 225.2, -4010.0], heroes: ['red_fort', 'jama_masjid'], points: [[1528.7, 227.7, -4298.7], [1013.9, 240.0, -3721.0]] },
 ];
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
 let kit = await D.city('kit');

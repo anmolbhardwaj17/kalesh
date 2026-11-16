@@ -78,7 +78,8 @@ export interface HealthReport {
   /** Steps that ran, in order. */
   steps: string[];
   sources: HealthSource[];
-  ground: { source: string; method: string; cols: number; rows: number; cell: number; minM: number; maxM: number; meanM: number; samples: number; holes: number } | null;
+  /** The ground model; `noise` is the map design's measure inside the stage outline (tools/bake/groundnoise.ts, P2-188). */
+  ground: { source: string; method: string; cols: number; rows: number; cell: number; minM: number; maxM: number; meanM: number; samples: number; dropped?: number; holes: number; noise?: { step25: number; step100: number; bump: number; n: number } } | null;
   /** Filled by the repair step; zero until it runs in the production bake. */
   issues: { total: number; byRule: Record<string, number>; open: number };
   repairs: { auto: number; byRule: Record<string, number> };

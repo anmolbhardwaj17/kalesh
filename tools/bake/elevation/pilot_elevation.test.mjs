@@ -10,14 +10,14 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { projector } from '../../geo/projection.ts';
 import { stagePlan } from '../layout/stages.ts';
-import { logLines, sharedBake } from '../../testkit/sharedbake.mjs';
+import { logLines, pilotMissing, sharedBake } from '../../testkit/sharedbake.mjs';
 import { blockFrame } from '../layout/placement.ts';
 import { DECK_DEPTH, HEADROOM, maxGrade, RAIL_DECK_DEPTH_M, WATER_CLEARANCE_M } from './limits.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const districts = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/data/districts.json'), 'utf8'));
 const plan = stagePlan(districts, 'pilot', fs.readFileSync(path.join(ROOT, 'harness/data/districts/pilot_centre.geojson'), 'utf8'));
-const missing = ['osm.json', 'overture_buildings.json', 'gedtm30_window.json'].filter((f) => !fs.existsSync(path.join(ROOT, plan.def.dataDir, f)));
+const { missing } = pilotMissing();
 const reason = missing.length ? `pilot data missing (${missing.join(', ')} in ${plan.def.dataDir}): run npm run bake -- pilot --stage sources` : '';
 const PHASE0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/data/fixtures/ito_phase0_profile.json'), 'utf8'));
 
@@ -160,8 +160,10 @@ describe.skipIf(missing.length > 0)(`pilot centre elevation${reason ? ` (skipped
     for (const r of rows) console.log(`[elevation] ITO against Phase 0: ${r.id}${r.deck ? ' (all deck)' : ''}: ${r.matched} of ${r.points} points, mean ${r.meanM} m, worst ${r.worstM} m (ground models differ by ${r.groundDiffM} m at most)`);
     console.log(`[elevation] ITO against Phase 0: ${all.length} points, median ${median.toFixed(2)} m, 90 percent within ${p90.toFixed(2)} m, worst ${all[all.length - 1].toFixed(2)} m`);
     expect(all.length).toBeGreaterThan(440);
-    // the two ground models are the same source read two ways
-    for (const r of rows) expect(r.groundDiffM).toBeLessThan(0.05);
+    // Phase 0 solved on the ground the bake had before P2-188 (GEDTM30 smoothed over 60 m); the bake now reads the
+    // one ground model, which stands up to 0.76 m off it at ITO (measured 2026-11-16). The decks are held by their
+    // clearances, so they still come out where Phase 0 put them (worst 0.18 m).
+    for (const r of rows) expect(r.groundDiffM).toBeLessThan(1);
     // the decks (every strip that is deck from end to end) are within 0.3 m of the Phase 0 heights
     const decks = rows.filter((r) => r.deck);
     expect(decks.length).toBeGreaterThanOrEqual(3);
@@ -279,12 +281,17 @@ describe.skipIf(missing.length > 0)(`pilot centre elevation${reason ? ` (skipped
     expect(o.footMinClearanceM).toBeGreaterThanOrEqual(HEADROOM - 0.02);
   }, T);
 
-  it('roads under flyovers are lowered 1 m or less; no raised end hangs in the air (P1-035, Kashmere Gate since P1-042)', async () => {
+  it('roads under flyovers are lowered 1 m or less (1.2 m beside the Kashmere Gate railway dips); no raised end hangs in the air (P1-035, P1-042, P2-188)', async () => {
     const { el } = await baked();
     const sunk = el.structures.filter((s) => (s.kind === 'deck' || s.kind === 'fill') && s.sunk > 1);
     console.log(`[elevation] raised structures over a lowered road: ${el.structures.filter((s) => (s.kind === 'deck' || s.kind === 'fill') && s.sunk > 0.05).map((s) => `${s.name || s.id} ${s.sunk} m`).join(', ')}`);
-    // the Kashmere Gate cluster's centre was 1.72 m down, held by its tunnel arm cut 157 m out, until the cluster was split (P1-042)
-    expect(sunk.map((s) => s.name)).toEqual([]);
+    // the Kashmere Gate cluster's centre was 1.72 m down, held by its tunnel arm cut 157 m out, until the cluster was split (P1-042).
+    // On the one ground model (P2-188) the old rail embankment is no longer in the ground there, so the Ring Road dips
+    // 2.3 to 2.5 m under the railway bridges beside the Hanuman Mandir Flyover (cuts that cross "railway"); the road
+    // under the flyover lies in the run-out of that dip, 1.07 m under the ground. Every other flyover stays at 1 m or less.
+    expect(sunk.map((s) => s.name)).toEqual(['Hanuman Mandir Flyover, Mahatma Gandhi Marg, Ring Road']);
+    expect(sunk[0].sunk).toBeLessThanOrEqual(1.2);
+    expect(el.structures.filter((s) => s.kind === 'cut' && s.crosses.includes('railway') && Math.hypot(s.x - sunk[0].x, s.z - sunk[0].z) < 600).length).toBeGreaterThanOrEqual(2);
     const geeta = el.structures.find((s) => /Geeta Colony/.test(s.name));
     expect(geeta.sunk).toBeLessThanOrEqual(1);
     // its slip goes on past the stage edge raised, and says why

@@ -458,7 +458,35 @@ func test_rooms_neighbouring_shops_differ_and_bazaars_vary() -> void:
 	print("    rooms: %d shops, %d neighbour pairs, %d alike, %d kinds in all, best 60 m bazaar stretch %d kinds (%s)" % [shops, pairs, same, kinds_seen.size(), best_kinds, best_at])
 	t.ok(shops > 20 and pairs > 10, "the test tiles have shops side by side (%d shops, %d pairs)" % [shops, pairs])
 	t.ok(same == 0, "no two neighbouring shops show the same room (%d of %d pairs alike)" % [same, pairs])
-	t.ok(best_kinds >= 6, "at least 6 room kinds in a 60 m bazaar stretch (%d)" % best_kinds)
+	# The 60 m rule is checked on a bazaar street built here, not on the test tiles: a room is drawn from the bay's
+	# position, its height included, so a rebake that moves the ground draws again, and the two test tiles hold only a
+	# few bazaar shops in any 60 m box (6 kinds before the one ground model, 5 after it, P2-188). A real bazaar street
+	# has shops on both sides: 2 rows of 20 bays of 3 m, 8 m apart, at 12 places and heights.
+	var least := 99
+	for k in 12:
+		var ox := -4000.0 + 733.0 * float(k)
+		var oz := 2500.0 - 517.0 * float(k)
+		var oy := 198.0 + 3.7 * float(k)
+		var street := []
+		for b in 20:
+			street.append({"x": ox + 3.0 * float(b), "y": oy, "z": oz, "nx": 0.0, "nz": 1.0, "w": 3.0, "kit": "bazaar", "cls": Rooms.SHOP})
+			street.append({"x": ox + 3.0 * float(b), "y": oy, "z": oz + 8.0, "nx": 0.0, "nz": -1.0, "w": 3.0, "kit": "bazaar", "cls": Rooms.SHOP})
+		var codes := Rooms.assign(street)
+		var kinds := {}
+		for c: int in codes:
+			kinds[c] = true
+		least = mini(least, kinds.size())
+		var sgrid := {}
+		for i in street.size():
+			var key := Vector2i(floori(float(street[i].x) / 6.0), floori(float(street[i].z) / 6.0))
+			if not sgrid.has(key):
+				sgrid[key] = []
+			(sgrid[key] as Array).append(i)
+		for i in street.size():
+			for j: int in Rooms.neighbours(street, sgrid, i):
+				t.ok(codes[j] != codes[i], "no two neighbouring shops of the built street show the same room")
+	print("    rooms: a 60 m bazaar street of 40 shops built at 12 places shows %d kinds or more" % least)
+	t.ok(least >= 6, "at least 6 room kinds in a 60 m bazaar street (%d)" % least)
 
 
 func test_rooms_goods_follow_the_trade_and_data_round_trips() -> void:

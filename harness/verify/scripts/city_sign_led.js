@@ -6,7 +6,7 @@ const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
 // [name, origin x, y, z, wall normal x, z, out, back, look, eye height]
-const V = P.view || ['signs_led_seq', -726.0, 225.1, -2704.8, 0.98, -0.18, 4.5, 7, 3];
+const V = P.view || ['signs_led_seq', -726.0, 224.8, -2704.8, 0.98, -0.18, 4.5, 7, 3];
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
 const [name, x, y, z, nx, nz, o, back, look, h = 1.7] = V;
 const tx = nz;

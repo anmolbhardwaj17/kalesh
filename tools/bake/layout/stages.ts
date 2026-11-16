@@ -19,7 +19,8 @@ export interface StageDef {
   /** Folder the tile step writes (repo-relative, gitignored); default game/world/tiles, the folder the game reads. */
   tiles?: string;
   sources: string[];
-  ground: { primary: string; smoothM: number; fallback: string };
+  /** A record of the ground rule (the bake's numbers are heights.ts ONE_GROUND; this entry is not read by code). */
+  ground: { primary: string; smoothM: number; fallback?: string; rule?: string; openingM?: number; gridM?: number; shiftM?: number; comparison?: string };
 }
 
 export interface DistrictsWithStages {
