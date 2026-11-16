@@ -1395,3 +1395,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:17 [P2-219] added: Dashboard: Rules tab and Debt and Promises blocks cleaner
 - 2026-11-16 21:17 [P2-219] start (attempt 1): Dashboard: Rules tab and Debt and Promises blocks cleaner
 - 2026-11-16 21:17 mentor message mmwjft4s9 handled: Agreed. Task P2-219: Debt and Promises fold to one line on the Overview, and the Rules tab gets filter chips, a search box and one line per rule grouped by class.
+- 2026-11-16 21:22 [P2-219] done: Debt, Promises and overrides fold to one line; Rules tab with filter chips, search, one line per rule by class. 25 tests; orchestrator read the desktop shots and restarted the dashboard.
