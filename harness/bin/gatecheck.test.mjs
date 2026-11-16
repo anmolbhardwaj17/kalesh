@@ -107,6 +107,15 @@ describe('gate retry path (P4-101)', () => {
     expect(fullRunReasons(null)[0]).toContain('verify.mjs --all');
   });
 
+  it('a perf scenario measured outside a quiet window is a gate item and a full run reason (P2-108)', () => {
+    const busy = { ok: true, errors: [], perfWindow: { clean: false, notJudged: ['busiest_40m: not a quiet window'] } };
+    const a = { ...all(), ok: true, failReason: null, scenarios: { city_buildings_busiest: busy, calm: { ok: true, errors: [], perfWindow: { clean: true } } } };
+    const ids = failedItems(a).items.map((i) => i.id);
+    expect(ids).toContain('scenario:city_buildings_busiest');
+    expect(ids).not.toContain('scenario:calm');
+    expect(fullRunReasons(a).join(' ')).toContain('not judged, not a quiet window: city_buildings_busiest');
+  });
+
   it('matches folders and files, not name prefixes', () => {
     expect(matchesShared('src/physics/world.ts', SHARED)).toBe(true);
     expect(matchesShared('src/actors/player/cameraRig.ts', SHARED)).toBe(true);

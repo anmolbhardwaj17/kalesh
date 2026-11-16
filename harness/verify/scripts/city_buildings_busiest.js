@@ -3,10 +3,18 @@
 // pilot views: the Chandni Chowk 40 m view of the city perf base (look view city_busiest_40m) and a street-eye view along
 // Chandni Chowk. The GPU is kept busy with the ballast (harness/bin/ballast.mjs method: under the 120 fps cap a light
 // frame reads no cost); the cost is the frame with the buildings shown minus the frame with them hidden (stream
-// layers: the shells and every module MultiMesh), the median of 4 alternating pairs. Fails over either line.
+// layers: the shells and every module MultiMesh). Fails over either line.
+// P2-108 perf window (harness/bin/perfwindow.mjs): before each pose it waits for a quiet machine (load at or under the
+// kit.config.json limit) and measures the reference (the ballast alone at a fixed size) before and after the pairs; the
+// cost is the median of 8 alternating pairs with the single largest dropped, printed with its spread, the load and the
+// reference ratio. A pose that is not clean (load over the limit, or the reference over its quiet value by more than the
+// allowed ratio) is printed and never passes or fails the budget; the draw call line is judged always.
 const S = window.__sim;
 const D = S.D;
 const params = window.__scriptParams || {};
+const PW = window.__perfWindow;
+if (!PW) return S.failed('the perf window (window.__perfWindow) needs the godot target harness (godotdriver.mjs)');
+const PAIRS = params.pairs ?? PW.config.pairs;
 const BUDGET = params.budgetMs ?? 2.0;
 const CALLS = params.drawCalls ?? 2500;
 // the stream layers the A/B hides (P2-048: ['buildings_*_p*'] measures the small pieces alone, the sign boards among them)
@@ -45,7 +53,20 @@ const median = (a) => {
   const s = a.slice().sort((x, y) => x - y);
   return s.length % 2 ? s[(s.length - 1) >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 };
-const out = { ballastN: n, poses: {} };
+// the same-run reference: the ballast alone (3D off) at the fixed reference size, frame p50
+const REF_N = PW.config.refBallastN;
+const measureRef = async () => {
+  await D.bench('blank', { on: true });
+  try {
+    await D.bench('ballast', { n: REF_N });
+    await D.perf(300);
+    return (await D.perf(1200)).frameMs?.p50 ?? null;
+  } finally {
+    await D.bench('ballast', { n: 0 });
+    await D.bench('blank', { on: false });
+  }
+};
+const out = { ballastN: n, pairsAsked: PAIRS, perfWindow: { limit: PW.config.quietLoad, refBallastN: REF_N, refKey: PW.config.refKey, quietRefMs: PW.config.quietRefMs, clean: true, poses: {} }, poses: {} };
 const problems = [];
 for (const p of poses) {
   await D.teleport(p.tp);
@@ -57,13 +78,18 @@ for (const p of poses) {
   await S.waitSim(2);
   const plain = await D.perf(1000);
   const b = D.state().world.buildings;
+  const quiet = await PW.waitQuiet();
+  S.log(`${p.id}: perf window ${PW.text(quiet)}`);
+  const loads = [quiet.load];
+  const refBefore = await measureRef();
   const on = [];
   const off = [];
   const gpuOn = [];
   const gpuOff = [];
   await D.bench('ballast', { n });
   try {
-    for (let r = 0; r < 4; r++) {
+    for (let r = 0; r < PAIRS; r++) {
+      loads.push(PW.load());
       for (const shown of r % 2 ? [false, true] : [true, false]) {
         if (LIBRARY) await D.city('materials', { detail: shown ? 1 : 0, only: 'detail' });
         else if (PARAM) await D.stream('layers', { param: { [PARAM.name]: shown ? PARAM.on : PARAM.off }, of: LAYERS });
@@ -79,17 +105,30 @@ for (const p of poses) {
     if (LIBRARY) await D.city('materials', { detail: 1, only: 'detail' });
     else if (!PARAM) await D.stream('layers', { show: LAYERS });
   }
+  loads.push(PW.load());
+  const refAfter = await measureRef();
   const pairs = on.map((v, i) => v - off[i]);
-  const cost = median(pairs);
-  const gpuCost = gpuOn.length === on.length ? median(gpuOn.map((v, i) => v - gpuOff[i])) : null;
+  const stats = PW.pairStats(pairs);
+  const gpuStats = gpuOn.length === on.length ? PW.pairStats(gpuOn.map((v, i) => v - gpuOff[i])) : null;
+  const cost = stats ? stats.ms : null;
+  const gpuCost = gpuStats ? gpuStats.ms : null;
   const ms = gpuCost ?? cost;
+  const refs = [refBefore, refAfter].filter((v) => v > 0);
+  const win = PW.verdict({ loads, refMs: refs.length ? Math.max(...refs) : null });
+  const winRec = { ...win, costMs: ms, budgetMs: BUDGET, spread: (gpuStats ?? stats)?.spread ?? null, loadStart: quiet.loadStart, waitedMs: quiet.waitedMs, forced: quiet.forced, refBefore, refAfter, costShareOfRef: ms != null && win.refMs ? Math.round((ms / win.refMs) * 10000) / 10000 : null };
+  out.perfWindow.poses[p.id] = winRec;
+  if (!win.clean) out.perfWindow.clean = false;
   const calls = plain.drawCalls ?? plain.draws ?? null;
-  out.poses[p.id] = { layers: LAYERS, costMs: Math.round(cost * 1000) / 1000, gpuCostMs: gpuCost === null ? null : Math.round(gpuCost * 1000) / 1000, pairs: pairs.map((v) => Math.round(v * 1000) / 1000), drawCalls: calls, triangles: plain.triangles ?? null, frameOnP50: median(on), frameOffP50: median(off), buildings: b };
+  out.poses[p.id] = { layers: LAYERS, costMs: cost, gpuCostMs: gpuCost, pairs: pairs.map((v) => Math.round(v * 1000) / 1000), pairStats: gpuStats ?? stats, drawCalls: calls, triangles: plain.triangles ?? null, frameOnP50: median(on), frameOffP50: median(off), window: winRec, buildings: b };
+  const verdict = PW.judge({ ms, budget: BUDGET, clean: win.clean, label: `${p.id}: GPU cost` });
+  out.poses[p.id].verdict = verdict.level;
+  S.log(`${p.id}: ${PW.pairText(gpuStats ?? stats)}; ${PW.text(win)}; cost / ref ${winRec.costShareOfRef ?? '-'}; ${verdict.level === 'not_judged' ? 'NOT JUDGED' : verdict.level}`);
   S.log(p.id, out.poses[p.id]);
   if (params.traffic) out.poses[p.id].traffic = { count: (await D.traffic('info')).count, models: (await D.traffic('info')).models };
   await S.shot(`${params.shotPrefix || 'city_buildings_busiest'}_${p.id}`);
   if (params.traffic) await D.traffic('stop');
-  if (!(ms <= BUDGET)) problems.push(`${p.id}: buildings GPU cost ${ms.toFixed(3)} ms, budget ${BUDGET} ms`);
+  if (verdict.level === 'fail') problems.push(`${p.id}: buildings GPU cost ${ms == null ? '-' : ms.toFixed(3)} ms (${PW.pairText(gpuStats ?? stats)}; ${PW.text(win)}), budget ${BUDGET} ms`);
+  if (verdict.level === 'not_judged') (out.notJudged ||= []).push(`${verdict.message} (${win.reasons.join('; ')})`);
   if (calls != null && calls > CALLS) problems.push(`${p.id}: ${calls} draw calls, budget ${CALLS}`);
 }
 await D.setCamera(null);

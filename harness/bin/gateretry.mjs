@@ -95,7 +95,9 @@ for (const it of items) {
     continue;
   }
   const r = kind === 'milestone' ? mis?.milestones?.[name] : only?.scenarios?.[name];
-  out[it.id] = { kind: 'run', ok: !!r?.ok, reason: r ? (r.ok ? null : String(r.reason || r.errors?.[0] || 'failed').slice(0, 200)) : 'did not run' };
+  // P2-108: a perf scenario that ran but not in a quiet window is not a pass either
+  const busy = r?.ok && r.perfWindow && r.perfWindow.clean === false;
+  out[it.id] = { kind: 'run', ok: !!r?.ok && !busy, reason: r ? (busy ? 'perf not judged again: not a quiet window' : r.ok ? null : String(r.reason || r.errors?.[0] || 'failed').slice(0, 200)) : 'did not run' };
 }
 // The light pass of a targeted run fails the whole report, not the scenario: a light FAIL on an item's shot fails the item.
 for (const rep of [only, mis]) for (const [shot, v] of Object.entries(rep?.visibility || {})) {
