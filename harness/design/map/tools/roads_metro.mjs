@@ -24,6 +24,7 @@ const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const lenOf = (p) => p.reduce((s, q, i) => (i ? s + dist(q, p[i - 1]) : 0), 0);
 
 /** The lines of the design. from, to: real km points the chain runs between (the node of the line nearest each). */
+const PORTAL_X = -2.9; // the Yellow Line comes out of its tunnel west of this x (game km)
 const LINES = [
   { id: 'Y', name: 'Yellow Line', color: '#e0a800', re: /Yellow Line/, from: [-0.75, 8.6], to: [-4.25, -9.6], tail: true, up: 11, down: -18, ends: ['runs on north under Civil Lines', 'runs on over Gurugram'] },
   { id: 'B', name: 'Blue Line', color: '#1e73be', re: /Blue Line/, from: [-9.0, 2.6], to: [7.9, 3.7], up: 10, down: -15, ends: ['runs on west over Karol Bagh', 'runs on east over Preet Vihar'] },
@@ -42,7 +43,12 @@ const lvl = (t) => (t.tunnel && t.tunnel !== 'no' ? 'underground' : t.bridge && 
 const ways = readLines((t) => t.railway === 'subway');
 function chain(L, gap = 0.06) {
   const W = ways.filter((w) => L.re.test(w.tags.name || ''));
-  if (L.all) return W.filter((w) => !w.tags.service).map((w) => w.p.map((p, i) => ({ real: p, level: lvl(w.tags) })));
+  if (L.all) { // step 3 (the stitch): ways of a loop that share an end node are ONE chain (rule M1). The Rapid Metro was three pieces whose ends met: the loop and the two tracks of its stem to the south
+    let cs = W.filter((w) => !w.tags.service).map((w) => ({ n: w.n.slice(), q: w.p.map((p) => ({ real: p, level: lvl(w.tags) })) }));
+    for (let again = true; again; ) { again = false; search: for (const a of cs) for (const b of cs) { if (a === b) continue; const al = a.n[a.n.length - 1];
+      if (al === b.n[0]) { a.n = a.n.concat(b.n.slice(1)); a.q = a.q.concat(b.q.slice(1)); } else if (al === b.n[b.n.length - 1]) { a.n = a.n.concat(b.n.slice().reverse().slice(1)); a.q = a.q.concat(b.q.slice().reverse().slice(1)); } else if (a.n[0] === b.n[0]) { a.n = b.n.slice().reverse().concat(a.n.slice(1)); a.q = b.q.slice().reverse().concat(a.q.slice(1)); } else continue;
+      cs = cs.filter((x) => x !== b); again = true; break search; } }
+    return cs.map((c) => c.q); }
   const adj = new Map(), pos = new Map(); const link = (a, b, d, level) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push([b, d, level]); };
   for (const w of W) { const pen = w.tags.service ? 3 : 1; for (let i = 0; i < w.n.length; i++) { pos.set(w.n[i], w.p[i]); if (i) { const d = dist(w.p[i], w.p[i - 1]) * pen; link(w.n[i - 1], w.n[i], d, lvl(w.tags)); link(w.n[i], w.n[i - 1], d, lvl(w.tags)); } } }
   // tracks that almost meet (a gap in the map data) are joined across up to 60 m
@@ -80,7 +86,9 @@ for (const L of LINES) {
       const y = METRO.find((m) => m.id === 'Y').segs.find((s2) => s2.s === 'e').p; const cut = pts.findIndex((q) => q.g[1] < -5.3); if (cut > 0) pts = pts.slice(0, cut + 1); const last = pts[pts.length - 1].g;
       let tail = [last, [-1.6, -5.52], ...y.slice(1), [-7.0, -7.1], [-7.5, -7.35], [-8.3, -7.9]];
       for (let it = 0; it < 3; it++) { const o = [tail[0]]; for (let i = 0; i < tail.length - 1; i++) o.push([0.75 * tail[i][0] + 0.25 * tail[i + 1][0], 0.75 * tail[i][1] + 0.25 * tail[i + 1][1]], [0.25 * tail[i][0] + 0.75 * tail[i + 1][0], 0.25 * tail[i][1] + 0.75 * tail[i + 1][1]]); o.push(tail[tail.length - 1]); tail = o; }
-      pts = pts.concat(tail.slice(1).map((g) => ({ g, level: g[0] > -1.95 ? 'underground' : 'elevated', hand: true }))); }
+      // step 3 (the stitch), parked default of batch 2d (question 1): the line stays in its tunnel past the Qutub complex. The portal is 900 m further west, at x -2.9, where the viaduct meets MG Road
+      // (it was at x -1.95, and the viaduct crossed the complex 60 m north of the minar). Qutub Minar station is underground: a gate. To reverse: put -1.95 back.
+      pts = pts.concat(tail.slice(1).map((g) => ({ g, level: g[0] > PORTAL_X ? 'underground' : 'elevated', hand: true }))); }
     // keep what lies inside the proposed edge (the longest run), and note how it leaves
     const ins = pts.map((q) => inside(q.g, edge.polygon)); const i0 = ins.indexOf(true), i1 = ins.lastIndexOf(true); if (i0 < 0 || i1 - i0 < 2) continue;
     const best = [i0, i1 + 1]; const run = pts.slice(i0, i1 + 1);

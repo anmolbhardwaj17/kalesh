@@ -11,6 +11,7 @@ import { BLOCKS, MISSIONS, TRIPS, NAMES } from './design_play.mjs';
 
 const ver = process.argv[2] || 'v1';
 const R = { old: buildRouter('old'), new: buildRouter('new') };
+const FINAL_LINES = fs.existsSync(path.join(mapDir, 'roads/drive_lines.json')) ? JSON.parse(fs.readFileSync(path.join(mapDir, 'roads/drive_lines.json'), 'utf8')).legs : null; // step 3: the legs measured on the final road map (tools/roads_times.mjs)
 const r1 = (v) => Math.round(v * 10) / 10;
 const trip = (a, b, lay) => Object.fromEntries(['auto', 'scooter', 'car'].map((v) => { const r = R[lay].route(a, b, v); return [v, r ? { km: r1(r.km), min: r1(r.min) } : null]; }));
 
@@ -60,7 +61,7 @@ async function missionMap(name, tag, view, s, title, sub, opts = {}) {
   for (const m of MISSIONS) {
     const col = leadCol(m.lead);
     m.legs.forEach(([a, b, v], i) => {
-      const r = R.new.route(a, b, v); if (!r || !c.anyIn(r.line, 0.3)) return;
+      let r = R.new.route(a, b, v); const fl = FINAL_LINES && FINAL_LINES[m.id + '.' + (i + 1)]; if (fl && fl.length > 1) r = { line: fl }; /* step 3: the leg as it runs on the final road map */ if (!r || !c.anyIn(r.line, 0.3)) return;
       c.line(r.line, { stroke: '#fff', strokeWidth: 5.2, strokeLinejoin: 'round', strokeLinecap: 'round', opacity: 0.8 });
       c.line(r.line, { stroke: col, strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round', strokeDasharray: v === 'auto' ? 'none' : v === 'scooter' ? '8 3' : '2 3', opacity: 0.95 });
       const e = r.line[r.line.length - 1], p = r.line[Math.max(0, r.line.length - 3)]; const ang = Math.atan2(-(e[1] - p[1]), e[0] - p[0]); const X = c.X(e[0]), Y = c.Y(e[1]);

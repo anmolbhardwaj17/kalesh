@@ -1,0 +1,3722 @@
+{
+ "_doc": "Drive times on the final road map (P2-186 step 3). Made by tools/roads_times.mjs from roads/final_network.json. One-way sense is used. Access is by vehicle (final_network.json access). Speeds: the average speeds of STAGE3_PLAY.md by road kind. design: the same leg on the signed sketch by tools/route.mjs (one-way ignored). snapM: how far the start and the end of the leg are from the road used, in metres. A mission may use its own set.",
+ "made": "2026-11-16",
+ "draft": "20",
+ "speedsKmh": {
+  "lane": {
+   "auto": 18,
+   "scooter": 25,
+   "car": 20
+  },
+  "street": {
+   "auto": 28,
+   "scooter": 40,
+   "car": 50
+  },
+  "city": {
+   "auto": 35,
+   "scooter": 50,
+   "car": 70
+  },
+  "avenue": {
+   "auto": 45,
+   "scooter": 60,
+   "car": 80
+  },
+  "fast": {
+   "auto": 55,
+   "scooter": 70,
+   "car": 85
+  },
+  "express": {
+   "auto": 60,
+   "scooter": 85,
+   "car": 100
+  }
+ },
+ "targets": {
+  "endToEndByCar": {
+   "target": "12 to 15 min",
+   "kashmereGateToCyberCity": {
+    "designKm": 18.8,
+    "designMin": 14.6,
+    "km": 19.49,
+    "min": 15.9
+   },
+   "laxmiNagarToCyberCity": {
+    "designKm": 16.9,
+    "designMin": 13.1,
+    "km": 17.75,
+    "min": 14.4
+   },
+   "met": false
+  },
+  "autoMissionLegs": {
+   "target": "5 min or less",
+   "legs": 28,
+   "longest": {
+    "mission": "M34",
+    "title": "Hadtaal",
+    "lead": "driver",
+    "leg": 1,
+    "what": "Amma and Rani out to the basti",
+    "from": "home",
+    "to": "bela",
+    "vehicle": "auto",
+    "designKm": 1.8,
+    "designMin": 4,
+    "km": 5.09,
+    "min": 7.6,
+    "snapM": [
+     18,
+     0
+    ],
+    "via": [
+     "Kiran Mohalla",
+     "Vikas Marg",
+     "IP Marg",
+     "Vikas Marg",
+     "Pushta Road"
+    ],
+    "note": "",
+    "line": [
+     [
+      3.433,
+      1.452
+     ],
+     [
+      3.48,
+      1.459
+     ],
+     [
+      3.53,
+      1.467
+     ],
+     [
+      3.58,
+      1.488
+     ],
+     [
+      3.6,
+      1.5
+     ],
+     [
+      3.627,
+      1.53
+     ],
+     [
+      3.625,
+      1.534
+     ],
+     [
+      3.613,
+      1.551
+     ],
+     [
+      3.614,
+      1.555
+     ],
+     [
+      3.654,
+      1.585
+     ],
+     [
+      3.64,
+      1.606
+     ],
+     [
+      3.63,
+      1.622
+     ],
+     [
+      3.63,
+      1.625
+     ],
+     [
+      3.632,
+      1.626
+     ],
+     [
+      3.662,
+      1.644
+     ],
+     [
+      3.652,
+      1.662
+     ],
+     [
+      3.653,
+      1.663
+     ],
+     [
+      3.658,
+      1.667
+     ],
+     [
+      3.647,
+      1.684
+     ],
+     [
+      3.639,
+      1.695
+     ],
+     [
+      3.627,
+      1.709
+     ],
+     [
+      3.608,
+      1.731
+     ],
+     [
+      3.604,
+      1.736
+     ],
+     [
+      3.595,
+      1.746
+     ],
+     [
+      3.544,
+      1.709
+     ],
+     [
+      3.505,
+      1.681
+     ],
+     [
+      3.494,
+      1.673
+     ],
+     [
+      3.46,
+      1.645
+     ],
+     [
+      3.412,
+      1.624
+     ],
+     [
+      3.399,
+      1.62
+     ],
+     [
+      3.362,
+      1.61
+     ],
+     [
+      3.326,
+      1.604
+     ],
+     [
+      3.32,
+      1.604
+     ],
+     [
+      3.308,
+      1.603
+     ],
+     [
+      3.267,
+      1.598
+     ],
+     [
+      3.246,
+      1.596
+     ],
+     [
+      3.218,
+      1.596
+     ],
+     [
+      3.215,
+      1.596
+     ],
+     [
+      3.203,
+      1.596
+     ],
+     [
+      3.181,
+      1.598
+     ],
+     [
+      3.172,
+      1.599
+     ],
+     [
+      3.142,
+      1.604
+     ],
+     [
+      3.131,
+      1.605
+     ],
+     [
+      3.09,
+      1.611
+     ],
+     [
+      3.049,
+      1.617
+     ],
+     [
+      3.022,
+      1.621
+     ],
+     [
+      3.009,
+      1.623
+     ],
+     [
+      2.968,
+      1.628
+     ],
+     [
+      2.928,
+      1.634
+     ],
+     [
+      2.888,
+      1.64
+     ],
+     [
+      2.848,
+      1.645
+     ],
+     [
+      2.808,
+      1.65
+     ],
+     [
+      2.768,
+      1.654
+     ],
+     [
+      2.762,
+      1.655
+     ],
+     [
+      2.738,
+      1.658
+     ],
+     [
+      2.69,
+      1.661
+     ],
+     [
+      2.641,
+      1.66
+     ],
+     [
+      2.593,
+      1.661
+     ],
+     [
+      2.569,
+      1.665
+     ],
+     [
+      2.554,
+      1.665
+     ],
+     [
+      2.538,
+      1.665
+     ],
+     [
+      2.523,
+      1.665
+     ],
+     [
+      2.507,
+      1.665
+     ],
+     [
+      2.492,
+      1.665
+     ],
+     [
+      2.477,
+      1.665
+     ],
+     [
+      2.461,
+      1.665
+     ],
+     [
+      2.446,
+      1.666
+     ],
+     [
+      2.43,
+      1.666
+     ],
+     [
+      2.415,
+      1.666
+     ],
+     [
+      2.399,
+      1.666
+     ],
+     [
+      2.384,
+      1.666
+     ],
+     [
+      2.368,
+      1.666
+     ],
+     [
+      2.352,
+      1.666
+     ],
+     [
+      2.337,
+      1.665
+     ],
+     [
+      2.322,
+      1.665
+     ],
+     [
+      2.309,
+      1.666
+     ],
+     [
+      2.295,
+      1.666
+     ],
+     [
+      2.281,
+      1.668
+     ],
+     [
+      2.267,
+      1.67
+     ],
+     [
+      2.253,
+      1.673
+     ],
+     [
+      2.239,
+      1.675
+     ],
+     [
+      2.225,
+      1.676
+     ],
+     [
+      2.212,
+      1.677
+     ],
+     [
+      2.199,
+      1.678
+     ],
+     [
+      2.187,
+      1.679
+     ],
+     [
+      2.174,
+      1.679
+     ],
+     [
+      2.161,
+      1.678
+     ],
+     [
+      2.148,
+      1.678
+     ],
+     [
+      2.135,
+      1.678
+     ],
+     [
+      2.122,
+      1.678
+     ],
+     [
+      2.108,
+      1.678
+     ],
+     [
+      2.093,
+      1.678
+     ],
+     [
+      2.077,
+      1.678
+     ],
+     [
+      2.062,
+      1.678
+     ],
+     [
+      2.046,
+      1.679
+     ],
+     [
+      2.031,
+      1.68
+     ],
+     [
+      2.016,
+      1.681
+     ],
+     [
+      2.001,
+      1.682
+     ],
+     [
+      1.988,
+      1.684
+     ],
+     [
+      1.976,
+      1.685
+     ],
+     [
+      1.972,
+      1.686
+     ],
+     [
+      1.965,
+      1.686
+     ],
+     [
+      1.958,
+      1.687
+     ],
+     [
+      1.951,
+      1.687
+     ],
+     [
+      1.944,
+      1.688
+     ],
+     [
+      1.937,
+      1.688
+     ],
+     [
+      1.937,
+      1.688
+     ],
+     [
+      1.93,
+      1.688
+     ],
+     [
+      1.923,
+      1.688
+     ],
+     [
+      1.917,
+      1.688
+     ],
+     [
+      1.913,
+      1.688
+     ],
+     [
+      1.784,
+      1.689
+     ],
+     [
+      1.743,
+      1.687
+     ],
+     [
+      1.743,
+      1.687
+     ],
+     [
+      1.725,
+      1.686
+     ],
+     [
+      1.687,
+      1.685
+     ],
+     [
+      1.688,
+      1.699
+     ],
+     [
+      1.725,
+      1.701
+     ],
+     [
+      1.793,
+      1.702
+     ],
+     [
+      1.797,
+      1.702
+     ],
+     [
+      1.805,
+      1.702
+     ],
+     [
+      1.813,
+      1.702
+     ],
+     [
+      1.821,
+      1.702
+     ],
+     [
+      1.829,
+      1.702
+     ],
+     [
+      1.836,
+      1.702
+     ],
+     [
+      1.844,
+      1.702
+     ],
+     [
+      1.852,
+      1.702
+     ],
+     [
+      1.86,
+      1.701
+     ],
+     [
+      1.868,
+      1.701
+     ],
+     [
+      1.875,
+      1.701
+     ],
+     [
+      1.883,
+      1.7
+     ],
+     [
+      1.891,
+      1.7
+     ],
+     [
+      1.899,
+      1.7
+     ],
+     [
+      1.906,
+      1.699
+     ],
+     [
+      1.913,
+      1.699
+     ],
+     [
+      1.914,
+      1.699
+     ],
+     [
+      1.922,
+      1.699
+     ],
+     [
+      1.93,
+      1.699
+     ],
+     [
+      1.937,
+      1.698
+     ],
+     [
+      1.944,
+      1.698
+     ],
+     [
+      1.958,
+      1.697
+     ],
+     [
+      1.972,
+      1.696
+     ],
+     [
+      1.979,
+      1.695
+     ],
+     [
+      2.062,
+      1.697
+     ],
+     [
+      2.166,
+      1.697
+     ],
+     [
+      2.322,
+      1.699
+     ],
+     [
+      2.569,
+      1.691
+     ],
+     [
+      2.765,
+      1.676
+     ],
+     [
+      2.785,
+      1.673
+     ],
+     [
+      2.825,
+      1.666
+     ],
+     [
+      2.864,
+      1.659
+     ],
+     [
+      2.904,
+      1.653
+     ],
+     [
+      2.944,
+      1.648
+     ],
+     [
+      2.984,
+      1.642
+     ],
+     [
+      3.024,
+      1.637
+     ],
+     [
+      3.044,
+      1.634
+     ],
+     [
+      3.084,
+      1.629
+     ],
+     [
+      3.124,
+      1.624
+     ],
+     [
+      3.144,
+      1.621
+     ],
+     [
+      3.156,
+      1.659
+     ],
+     [
+      3.168,
+      1.697
+     ],
+     [
+      3.181,
+      1.734
+     ],
+     [
+      3.194,
+      1.771
+     ],
+     [
+      3.209,
+      1.808
+     ],
+     [
+      3.224,
+      1.843
+     ],
+     [
+      3.242,
+      1.878
+     ],
+     [
+      3.26,
+      1.912
+     ],
+     [
+      3.268,
+      1.924
+     ],
+     [
+      3.281,
+      1.945
+     ],
+     [
+      3.284,
+      1.95
+     ],
+     [
+      3.302,
+      1.977
+     ],
+     [
+      3.325,
+      2.008
+     ],
+     [
+      3.347,
+      2.039
+     ],
+     [
+      3.37,
+      2.07
+     ],
+     [
+      3.391,
+      2.101
+     ],
+     [
+      3.411,
+      2.133
+     ],
+     [
+      3.429,
+      2.166
+     ],
+     [
+      3.445,
+      2.201
+     ],
+     [
+      3.458,
+      2.236
+     ],
+     [
+      3.469,
+      2.273
+     ],
+     [
+      3.477,
+      2.305
+     ],
+     [
+      3.478,
+      2.31
+     ],
+     [
+      3.485,
+      2.348
+     ],
+     [
+      3.491,
+      2.387
+     ],
+     [
+      3.496,
+      2.426
+     ],
+     [
+      3.5,
+      2.466
+     ],
+     [
+      3.503,
+      2.505
+     ],
+     [
+      3.506,
+      2.545
+     ],
+     [
+      3.509,
+      2.585
+     ],
+     [
+      3.44,
+      2.56
+     ]
+    ]
+   },
+   "over": [
+    "M01 leg 2 5.6 min",
+    "M26 leg 1 6 min",
+    "M34 leg 1 7.6 min",
+    "M43 leg 2 5.5 min",
+    "M44 leg 1 5.2 min"
+   ],
+   "met": false
+  },
+  "bittuMorning": {
+   "target": "under 5 min by auto",
+   "homeToItoStand": {
+    "designKm": 2.6,
+    "designMin": 3.9,
+    "km": 3.06,
+    "min": 4.9
+   },
+   "met": true
+  },
+  "otherLegsOver6Min": [
+   "M29 leg 2 scooter 8.9 min"
+  ],
+  "legsNotFound": [],
+  "legsThatDifferFromTheDesignByMoreThanAFifth": 35
+ },
+ "trips": [
+  {
+   "label": "End to end: Kashmere Gate to Cyber City",
+   "from": "isbt",
+   "to": "hub",
+   "car": {
+    "designKm": 18.8,
+    "designMin": 14.6,
+    "km": 19.49,
+    "min": 15.9
+   },
+   "via": [
+    "Lothian Road",
+    "Kela Ghat Marg",
+    "Tulsi Das Chowk",
+    "Netaji Subhash Marg",
+    "Bahadur Shah Zafar Marg",
+    "JLN Marg",
+    "Ranjit Singh flyover",
+    "Tolstoy Marg"
+   ],
+   "snapM": [
+    45,
+    61
+   ],
+   "scooter": {
+    "designKm": 18.4,
+    "designMin": 19.1,
+    "km": 20.97,
+    "min": 20.8
+   },
+   "auto": {
+    "designKm": 18.4,
+    "designMin": 26.5,
+    "km": 20.85,
+    "min": 28.6
+   }
+  },
+  {
+   "label": "End to end: Laxmi Nagar to Cyber City",
+   "from": "home",
+   "to": "hub",
+   "car": {
+    "designKm": 16.9,
+    "designMin": 13.1,
+    "km": 17.75,
+    "min": 14.4
+   },
+   "via": [
+    "Vikas Marg",
+    "IP Marg",
+    "Bahadur Shah Zafar Marg",
+    "Doctor Dineshnandini Dalmia Chowk",
+    "Sikandra Road",
+    "Mandi House",
+    "Barakhamba Road",
+    "Outer Circle"
+   ],
+   "snapM": [
+    156,
+    61
+   ],
+   "scooter": {
+    "designKm": 16.9,
+    "designMin": 16.6,
+    "km": 17.56,
+    "min": 19.8
+   },
+   "auto": {
+    "designKm": 16.9,
+    "designMin": 22.8,
+    "km": 18.28,
+    "min": 26.5
+   }
+  },
+  {
+   "label": "Bittu: home to the ITO stand",
+   "from": "home",
+   "to": "ito",
+   "car": {
+    "designKm": 2.6,
+    "designMin": 2.6,
+    "km": 2.28,
+    "min": 1.7
+   },
+   "via": [
+    "Vikas Marg",
+    "IP Marg",
+    "Lala Ramcharan Aggarwal Chowk"
+   ],
+   "snapM": [
+    156,
+    15
+   ],
+   "scooter": {
+    "designKm": 2.6,
+    "designMin": 2.9,
+    "km": 3.06,
+    "min": 3.6
+   },
+   "auto": {
+    "designKm": 2.6,
+    "designMin": 3.9,
+    "km": 3.06,
+    "min": 4.9
+   }
+  },
+  {
+   "label": "Bittu: home to the CP stand",
+   "from": "home",
+   "to": "cp_stand",
+   "car": {
+    "designKm": 5.2,
+    "designMin": 4.9,
+    "km": 4.94,
+    "min": 4
+   },
+   "via": [
+    "Vikas Marg",
+    "IP Marg",
+    "Bahadur Shah Zafar Marg",
+    "Doctor Dineshnandini Dalmia Chowk",
+    "Sikandra Road",
+    "Mandi House",
+    "Barakhamba Road",
+    "Outer Circle"
+   ],
+   "snapM": [
+    156,
+    16
+   ],
+   "scooter": {
+    "designKm": 5.2,
+    "designMin": 6,
+    "km": 5.72,
+    "min": 6.8
+   },
+   "auto": {
+    "designKm": 5.2,
+    "designMin": 8.4,
+    "km": 5.72,
+    "min": 9.4
+   }
+  },
+  {
+   "label": "CP to New Delhi station",
+   "from": "cp_stand",
+   "to": "ndls",
+   "car": {
+    "designKm": 1.8,
+    "designMin": 1.8,
+    "km": 2.67,
+    "min": 2.3
+   },
+   "via": [
+    "Outer Circle",
+    "Minto Road",
+    "Ramrakha Bahl Chowk",
+    "JLN Marg",
+    "Bhavbhuti Marg"
+   ],
+   "snapM": [
+    13,
+    24
+   ],
+   "scooter": {
+    "designKm": 1.8,
+    "designMin": 2.4,
+    "km": 2.67,
+    "min": 3.2
+   },
+   "auto": {
+    "designKm": 1.8,
+    "designMin": 3.4,
+    "km": 2.42,
+    "min": 4.6
+   }
+  },
+  {
+   "label": "CP to ITO",
+   "from": "cp_stand",
+   "to": "ito",
+   "car": {
+    "designKm": 2.7,
+    "designMin": 2.3,
+    "km": 2.87,
+    "min": 2.5
+   },
+   "via": [
+    "Janpath",
+    "Tolstoy Marg",
+    "Barakhamba Road",
+    "Mandi House",
+    "Sikandra Road",
+    "Bahadur Shah Zafar Marg",
+    "Lala Ramcharan Aggarwal Chowk"
+   ],
+   "snapM": [
+    9,
+    15
+   ],
+   "scooter": {
+    "designKm": 2.7,
+    "designMin": 3.2,
+    "km": 2.87,
+    "min": 3.4
+   },
+   "auto": {
+    "designKm": 2.7,
+    "designMin": 4.6,
+    "km": 2.87,
+    "min": 4.9
+   }
+  },
+  {
+   "label": "CP to India Gate",
+   "from": "cp_stand",
+   "to": "ig",
+   "car": {
+    "designKm": 2.4,
+    "designMin": 2.1,
+    "km": 2.93,
+    "min": 2.7
+   },
+   "via": [
+    "Janpath",
+    "Windsor Place",
+    "Ashoka Road",
+    "rotary no 4",
+    "Man Singh Road",
+    "rotary no 15",
+    "Akbar Road"
+   ],
+   "snapM": [
+    9,
+    174
+   ],
+   "scooter": {
+    "designKm": 2.6,
+    "designMin": 2.9,
+    "km": 2.86,
+    "min": 4
+   },
+   "auto": {
+    "designKm": 2.6,
+    "designMin": 4,
+    "km": 2.68,
+    "min": 5.2
+   }
+  },
+  {
+   "label": "CP to the Red Fort",
+   "from": "cp_stand",
+   "to": "redfort",
+   "car": {
+    "designKm": 5,
+    "designMin": 4.2,
+    "km": 5.32,
+    "min": 4.3
+   },
+   "via": [
+    "Janpath",
+    "Tolstoy Marg",
+    "Ranjit Singh flyover",
+    "JLN Marg",
+    "Chaman Lal Marg",
+    "Asaf Ali Road",
+    "Netaji Subhash Marg"
+   ],
+   "snapM": [
+    9,
+    56
+   ],
+   "scooter": {
+    "designKm": 5,
+    "designMin": 5.7,
+    "km": 5.35,
+    "min": 5.9
+   },
+   "auto": {
+    "designKm": 5,
+    "designMin": 8,
+    "km": 5.32,
+    "min": 8.3
+   }
+  },
+  {
+   "label": "Red Fort to New Delhi station",
+   "from": "redfort",
+   "to": "ndls",
+   "car": {
+    "designKm": 3.7,
+    "designMin": 3.2,
+    "km": 3.78,
+    "min": 3.3
+   },
+   "via": [
+    "Netaji Subhash Marg",
+    "Bahadur Shah Zafar Marg",
+    "JLN Marg",
+    "Ramrakha Bahl Chowk",
+    "JLN Marg",
+    "Bhavbhuti Marg"
+   ],
+   "snapM": [
+    44,
+    24
+   ],
+   "scooter": {
+    "designKm": 3.7,
+    "designMin": 4.5,
+    "km": 3.78,
+    "min": 4.6
+   },
+   "auto": {
+    "designKm": 3.7,
+    "designMin": 6.4,
+    "km": 3.78,
+    "min": 6.5
+   }
+  },
+  {
+   "label": "Kashmere Gate to Nizamuddin by the Ring Road",
+   "from": "isbt",
+   "to": "skk",
+   "car": {
+    "designKm": 10.2,
+    "designMin": 7.6,
+    "km": 13.17,
+    "min": 11.7
+   },
+   "via": [
+    "Lothian Road",
+    "Kela Ghat Marg",
+    "Tulsi Das Chowk",
+    "Netaji Subhash Marg",
+    "Bahadur Shah Zafar Marg",
+    "Lala Ramcharan Aggarwal Chowk",
+    "Bahadur Shah Zafar Marg",
+    "Doctor Dineshnandini Dalmia Chowk"
+   ],
+   "snapM": [
+    45,
+    44
+   ],
+   "scooter": {
+    "designKm": 10.2,
+    "designMin": 9.7,
+    "km": 13.24,
+    "min": 15.6
+   },
+   "auto": {
+    "designKm": 10.2,
+    "designMin": 12.9,
+    "km": 13.17,
+    "min": 21.6
+   }
+  },
+  {
+   "label": "CP to AIIMS",
+   "from": "cp_stand",
+   "to": "aiims",
+   "car": {
+    "designKm": 6.8,
+    "designMin": 5.4,
+    "km": 6.1,
+    "min": 5.1
+   },
+   "via": [
+    "Janpath",
+    "Windsor Place",
+    "Janpath",
+    "Motilal Nehru Place",
+    "Janpath",
+    "rotary no 11",
+    "Rajesh Pilot Marg",
+    "Prithviraj Road"
+   ],
+   "snapM": [
+    9,
+    205
+   ],
+   "scooter": {
+    "designKm": 6.8,
+    "designMin": 7.3,
+    "km": 6.1,
+    "min": 7
+   },
+   "auto": {
+    "designKm": 6.8,
+    "designMin": 10,
+    "km": 6.1,
+    "min": 9.9
+   }
+  },
+  {
+   "label": "Khan Market to Hauz Khas",
+   "from": "khan",
+   "to": "hkv",
+   "car": {
+    "designKm": 5.5,
+    "designMin": 4.5,
+    "km": 4.27,
+    "min": 4
+   },
+   "via": [
+    "Subramania Bharti Marg",
+    "Rajesh Pilot Marg",
+    "Rotary 14",
+    "Rajesh Pilot Marg",
+    "Prithviraj Road",
+    "Aurobindo Marg"
+   ],
+   "snapM": [
+    27,
+    622
+   ],
+   "scooter": {
+    "designKm": 5.5,
+    "designMin": 6.2,
+    "km": 7.77,
+    "min": 9.1
+   },
+   "auto": {
+    "designKm": 5.5,
+    "designMin": 8.7,
+    "km": 7.77,
+    "min": 12.4
+   }
+  },
+  {
+   "label": "AIIMS to Dhaula Kuan",
+   "from": "aiims",
+   "to": "dk",
+   "car": {
+    "designKm": 4.4,
+    "designMin": 3.1,
+    "km": 5.12,
+    "min": 4.8
+   },
+   "via": [
+    "Ring Road",
+    "NH-48"
+   ],
+   "snapM": [
+    208,
+    46
+   ],
+   "scooter": {
+    "designKm": 4.4,
+    "designMin": 3.8,
+    "km": 5.12,
+    "min": 5.3
+   },
+   "auto": {
+    "designKm": 4.4,
+    "designMin": 4.8,
+    "km": 5.12,
+    "min": 7
+   }
+  },
+  {
+   "label": "Dhaula Kuan to T3",
+   "from": "dk",
+   "to": "t3",
+   "car": {
+    "designKm": 4.5,
+    "designMin": 2.7,
+    "km": 4.23,
+    "min": 3.4
+   },
+   "via": [
+    "NH-48",
+    "Abdul Gaffar Khan Marg",
+    "Airport road",
+    "Departures ramp"
+   ],
+   "snapM": [
+    46,
+    37
+   ],
+   "scooter": {
+    "designKm": 4.5,
+    "designMin": 3.2,
+    "km": 4.23,
+    "min": 3.9
+   },
+   "auto": {
+    "designKm": 4.5,
+    "designMin": 4.5,
+    "km": 4.23,
+    "min": 5.3
+   }
+  },
+  {
+   "label": "T3 to Cyber City",
+   "from": "t3",
+   "to": "hub",
+   "car": {
+    "designKm": 5.6,
+    "designMin": 3.7,
+    "km": 6.72,
+    "min": 8.7
+   },
+   "via": [
+    "Arrivals road",
+    "Terminal 3 road",
+    "Airport road",
+    "Abdul Gaffar Khan Marg",
+    "NH-48",
+    "Cyber City road",
+    "DLF Tower 10th Road"
+   ],
+   "snapM": [
+    25,
+    61
+   ],
+   "scooter": {
+    "designKm": 5.6,
+    "designMin": 4.6,
+    "km": 8.14,
+    "min": 9
+   },
+   "auto": {
+    "designKm": 5.6,
+    "designMin": 6.6,
+    "km": 8.08,
+    "min": 12.3
+   }
+  },
+  {
+   "label": "Qutub to Cyber City by MG Road",
+   "from": "qutub",
+   "to": "hub",
+   "car": {
+    "designKm": 4.7,
+    "designMin": 4,
+    "km": 4.82,
+    "min": 4
+   },
+   "via": [
+    "MG Road",
+    "DLF Tower 10th Road"
+   ],
+   "snapM": [
+    122,
+    61
+   ],
+   "scooter": {
+    "designKm": 4.7,
+    "designMin": 5.6,
+    "km": 4.87,
+    "min": 4.8
+   },
+   "auto": {
+    "designKm": 4.7,
+    "designMin": 8,
+    "km": 4.82,
+    "min": 6.2
+   }
+  },
+  {
+   "label": "Hauz Khas to Qutub",
+   "from": "hkv",
+   "to": "qutub",
+   "car": {
+    "designKm": 2.7,
+    "designMin": 2.3,
+    "km": 2.13,
+    "min": 3.1
+   },
+   "via": [
+    "Aurobindo Marg"
+   ],
+   "snapM": [
+    640,
+    122
+   ],
+   "scooter": {
+    "designKm": 2.7,
+    "designMin": 3.3,
+    "km": 7.14,
+    "min": 8.6
+   },
+   "auto": {
+    "designKm": 2.7,
+    "designMin": 4.7,
+    "km": 7.14,
+    "min": 11.5
+   }
+  },
+  {
+   "label": "CP to T3",
+   "from": "cp_stand",
+   "to": "t3",
+   "car": {
+    "designKm": 11.3,
+    "designMin": 8.1,
+    "km": 10.4,
+    "min": 8.3
+   },
+   "via": [
+    "Outer Circle",
+    "Baba Kharak Singh Marg",
+    "Gol Dak Khana",
+    "Baba Kharak Singh Marg",
+    "Rotary Number 49",
+    "Mother Teresa Crescent",
+    "Sardar Patel Marg",
+    "Dhaula Kuan Flyover"
+   ],
+   "snapM": [
+    13,
+    37
+   ],
+   "scooter": {
+    "designKm": 11.5,
+    "designMin": 10.4,
+    "km": 10.4,
+    "min": 10.5
+   },
+   "auto": {
+    "designKm": 11.9,
+    "designMin": 14.2,
+    "km": 10.4,
+    "min": 14.3
+   }
+  },
+  {
+   "label": "CP to Cyber City",
+   "from": "cp_stand",
+   "to": "hub",
+   "car": {
+    "designKm": 12.5,
+    "designMin": 9.2,
+    "km": 13,
+    "min": 10.6
+   },
+   "via": [
+    "Outer Circle",
+    "Baba Kharak Singh Marg",
+    "Gol Dak Khana",
+    "Baba Kharak Singh Marg",
+    "Rotary Number 49",
+    "Mother Teresa Crescent",
+    "Sardar Patel Marg",
+    "Dhaula Kuan Flyover"
+   ],
+   "snapM": [
+    13,
+    61
+   ],
+   "scooter": {
+    "designKm": 12.7,
+    "designMin": 11.9,
+    "km": 14.41,
+    "min": 13.4
+   },
+   "auto": {
+    "designKm": 13.1,
+    "designMin": 16.4,
+    "km": 14.36,
+    "min": 18.3
+   }
+  },
+  {
+   "label": "Nizamuddin to INA by the Barapullah",
+   "from": "skk",
+   "to": "ina",
+   "car": {
+    "designKm": 4.5,
+    "designMin": 2.7,
+    "km": 8.38,
+    "min": 7.8
+   },
+   "via": [
+    "Ring Road",
+    "Bhogal road",
+    "Mathura Road",
+    "Sabz Burj Circle",
+    "Lodhi Road",
+    "Maharishi Raman Marg",
+    "Bhishma Pitamah Marg",
+    "Ring Road"
+   ],
+   "snapM": [
+    44,
+    25
+   ],
+   "scooter": {
+    "designKm": 4.5,
+    "designMin": 3.2,
+    "km": 8.38,
+    "min": 9.9
+   },
+   "auto": {
+    "designKm": 4.5,
+    "designMin": 4.5,
+    "km": 8.38,
+    "min": 13.7
+   }
+  },
+  {
+   "label": "Dhaula Kuan to CP by the Ridge",
+   "from": "dk",
+   "to": "cp_stand",
+   "car": {
+    "designKm": 6.8,
+    "designMin": 5.4,
+    "km": 6.73,
+    "min": 5.4
+   },
+   "via": [
+    "NH-48",
+    "Dhaula Kuan Flyover",
+    "Sardar Patel Marg",
+    "Mother Teresa Crescent",
+    "Bangabandhu Sheikh Mujib Road",
+    "Rotary Number 49",
+    "Baba Kharak Singh Marg",
+    "Gol Dak Khana"
+   ],
+   "snapM": [
+    84,
+    1
+   ],
+   "scooter": {
+    "designKm": 7,
+    "designMin": 7.2,
+    "km": 6.73,
+    "min": 7.3
+   },
+   "auto": {
+    "designKm": 7.4,
+    "designMin": 9.7,
+    "km": 6.73,
+    "min": 10
+   }
+  },
+  {
+   "label": "Paharganj to Dhaula Kuan",
+   "from": "pahar",
+   "to": "dk",
+   "car": {
+    "designKm": 7.5,
+    "designMin": 6,
+    "km": 7.48,
+    "min": 6.3
+   },
+   "via": [
+    "Chelmsford Road",
+    "Outer Circle",
+    "Radial Road",
+    "Inner Circle",
+    "Radial Road",
+    "Baba Kharak Singh Marg",
+    "Gol Dak Khana",
+    "Baba Kharak Singh Marg"
+   ],
+   "snapM": [
+    5,
+    46
+   ],
+   "scooter": {
+    "designKm": 7.7,
+    "designMin": 8,
+    "km": 7.48,
+    "min": 8.4
+   },
+   "auto": {
+    "designKm": 7.7,
+    "designMin": 11,
+    "km": 7.48,
+    "min": 11.6
+   }
+  },
+  {
+   "label": "The Upper Ridge Road, statue to Sardar Patel Marg",
+   "from": "statue",
+   "to": "ridge_s",
+   "car": {
+    "designKm": 5.4,
+    "designMin": 4,
+    "km": 5.18,
+    "min": 3.9
+   },
+   "via": [
+    "Panchkuian Road",
+    "Upper Ridge Road"
+   ],
+   "snapM": [
+    7,
+    13
+   ],
+   "scooter": {
+    "designKm": 5.4,
+    "designMin": 5.4,
+    "km": 5.14,
+    "min": 5.2
+   },
+   "auto": {
+    "designKm": 5.4,
+    "designMin": 7.1,
+    "km": 5.14,
+    "min": 7
+   }
+  }
+ ],
+ "tripsTheWayBack": [
+  {
+   "label": "End to end: Kashmere Gate to Cyber City, the way back",
+   "car": {
+    "km": 18.12,
+    "min": 14.5
+   },
+   "auto": {
+    "km": 18.12,
+    "min": 27
+   }
+  },
+  {
+   "label": "End to end: Laxmi Nagar to Cyber City, the way back",
+   "car": {
+    "km": 16.15,
+    "min": 12.7
+   },
+   "auto": {
+    "km": 17.12,
+    "min": 25.3
+   }
+  },
+  {
+   "label": "Bittu: home to the ITO stand, the way back",
+   "car": {
+    "km": 2.24,
+    "min": 1.7
+   },
+   "auto": {
+    "km": 3.21,
+    "min": 5.1
+   }
+  },
+  {
+   "label": "Bittu: home to the CP stand, the way back",
+   "car": {
+    "km": 5.06,
+    "min": 4.1
+   },
+   "auto": {
+    "km": 6.03,
+    "min": 9.9
+   }
+  }
+ ],
+ "missionLegs": [
+  {
+   "mission": "M01",
+   "title": "Train at 6:10",
+   "lead": "driver",
+   "leg": 1,
+   "what": "to the hail",
+   "from": "cc_stand",
+   "to": "jm_turn",
+   "vehicle": "auto",
+   "designKm": 0.3,
+   "designMin": 0.6,
+   "km": 0.31,
+   "min": 0.5,
+   "snapM": [
+    23,
+    126
+   ],
+   "via": [
+    "Netaji Subhash Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M01",
+   "title": "Train at 6:10",
+   "lead": "driver",
+   "leg": 2,
+   "what": "the family to the station by the gali",
+   "from": "jm_turn",
+   "to": "ndls",
+   "vehicle": "auto",
+   "designKm": 2.3,
+   "designMin": 4.8,
+   "km": 3.26,
+   "min": 5.6,
+   "snapM": [
+    125,
+    24
+   ],
+   "via": [
+    "Netaji Subhash Marg",
+    "Bahadur Shah Zafar Marg",
+    "JLN Marg",
+    "Ramrakha Bahl Chowk",
+    "JLN Marg",
+    "Bhavbhuti Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M01",
+   "title": "Train at 6:10",
+   "lead": "driver",
+   "leg": 3,
+   "what": "the second passenger toward CP",
+   "from": "ndls",
+   "to": "cp_stand",
+   "vehicle": "auto",
+   "designKm": 1.8,
+   "designMin": 3.4,
+   "km": 2.02,
+   "min": 3.6,
+   "snapM": [
+    16,
+    16
+   ],
+   "via": [
+    "Bhavbhuti Marg",
+    "Minto Road",
+    "Outer Circle",
+    "Janpath"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M02",
+   "title": "Who wants the bag",
+   "lead": "driver",
+   "leg": 1,
+   "what": "laps of the circles",
+   "from": "cp",
+   "to": "cp_e",
+   "vehicle": "auto",
+   "designKm": 0.5,
+   "designMin": 0.9,
+   "km": 0.56,
+   "min": 1.1,
+   "snapM": [
+    119,
+    35
+   ],
+   "via": [
+    "Radial Road",
+    "Outer Circle"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M02",
+   "title": "Who wants the bag",
+   "lead": "driver",
+   "leg": 2,
+   "what": "Barakhamba Road, then the Hailey lanes",
+   "from": "cp_e",
+   "to": "agrasen",
+   "vehicle": "auto",
+   "designKm": 1,
+   "designMin": 2.1,
+   "km": 1.11,
+   "min": 2.2,
+   "snapM": [
+    55,
+    17
+   ],
+   "via": [
+    "Outer Circle",
+    "KG Marg",
+    "Hailey Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M03",
+   "title": "Barricade at ITO",
+   "lead": "cop",
+   "leg": 1,
+   "what": "catch up",
+   "from": "thana",
+   "to": "mandi",
+   "vehicle": "car",
+   "designKm": 1.2,
+   "designMin": 1,
+   "km": 1.22,
+   "min": 1,
+   "snapM": [
+    125,
+    45
+   ],
+   "via": [
+    "IP Marg",
+    "Bahadur Shah Zafar Marg",
+    "Doctor Dineshnandini Dalmia Chowk",
+    "Sikandra Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M03",
+   "title": "Barricade at ITO",
+   "lead": "cop",
+   "leg": 2,
+   "what": "pursuit over the flyovers",
+   "from": "mandi",
+   "to": "ip",
+   "vehicle": "car",
+   "designKm": 1.6,
+   "designMin": 1.4,
+   "km": 1.64,
+   "min": 1.4,
+   "snapM": [
+    44,
+    1
+   ],
+   "via": [
+    "Sikandra Road",
+    "Bahadur Shah Zafar Marg",
+    "Lala Ramcharan Aggarwal Chowk",
+    "IP Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M03",
+   "title": "Barricade at ITO",
+   "lead": "cop",
+   "leg": 3,
+   "what": "barricade, then on foot into the ruins",
+   "from": "ip",
+   "to": "kotla",
+   "vehicle": "car",
+   "designKm": 1.7,
+   "designMin": 2.4,
+   "km": 0.81,
+   "min": 0.6,
+   "snapM": [
+    5,
+    220
+   ],
+   "via": [
+    "IP Marg",
+    "Ring Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M04",
+   "title": "Chandni Chowk pickup",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "getaway through the lanes",
+   "from": "gulab",
+   "to": "kagazi",
+   "vehicle": "scooter",
+   "designKm": 0.7,
+   "designMin": 1.2,
+   "km": 0.63,
+   "min": 1.5,
+   "snapM": [
+    14,
+    31
+   ],
+   "via": [
+    "Kucha Gulab Rai",
+    "Kucha Shayar"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M04",
+   "title": "Chandni Chowk pickup",
+   "lead": "fixer",
+   "leg": 2,
+   "what": "lose wanted 1",
+   "from": "kagazi",
+   "to": "ajmeri",
+   "vehicle": "scooter",
+   "designKm": 1,
+   "designMin": 1.6,
+   "km": 0.97,
+   "min": 2.1,
+   "snapM": [
+    51,
+    29
+   ],
+   "via": [
+    "Kagazi Bazaar",
+    "Hauz Kazi Chowk",
+    "Kagazi Bazaar",
+    "Asaf Ali Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M05",
+   "title": "Lead to the Chowk",
+   "lead": "cop",
+   "leg": 1,
+   "what": "patrol bike to the bazaar edge",
+   "from": "thana",
+   "to": "jm_turn",
+   "vehicle": "scooter",
+   "designKm": 2.8,
+   "designMin": 3.4,
+   "km": 3.64,
+   "min": 4.3,
+   "snapM": [
+    48,
+    103
+   ],
+   "via": [
+    "IP Marg",
+    "Ring Road",
+    "JLN Marg",
+    "Netaji Subhash Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M07",
+   "title": "Wrong auto",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "slip away over the station flyover",
+   "from": "ndls",
+   "to": "pahar",
+   "vehicle": "scooter",
+   "designKm": 1.6,
+   "designMin": 1.7,
+   "km": 1.91,
+   "min": 3,
+   "snapM": [
+    24,
+    13
+   ],
+   "via": [
+    "Barron Road",
+    "JLN Marg",
+    "Station flyover",
+    "DBG Road",
+    "Tilak Gali",
+    "Gali Imli Wali",
+    "Tilak Gali"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M08",
+   "title": "Nowhere to hide",
+   "lead": "driver",
+   "leg": 1,
+   "what": "the elder out through the galis",
+   "from": "ndls",
+   "to": "kagazi",
+   "vehicle": "auto",
+   "designKm": 1.2,
+   "designMin": 2.4,
+   "km": 1.83,
+   "min": 4.4,
+   "snapM": [
+    16,
+    61
+   ],
+   "via": [
+    "Bhavbhuti Marg",
+    "Minto Road",
+    "Ramrakha Bahl Chowk",
+    "JLN Marg",
+    "GB Road",
+    "Kagazi Bazaar",
+    "Hauz Kazi Chowk"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M08",
+   "title": "Nowhere to hide",
+   "lead": "driver",
+   "leg": 2,
+   "what": "to the food lanes",
+   "from": "kagazi",
+   "to": "jm_turn",
+   "vehicle": "auto",
+   "designKm": 1.1,
+   "designMin": 2.4,
+   "km": 1.51,
+   "min": 4.4,
+   "snapM": [
+    31,
+    123
+   ],
+   "via": [
+    "Kagazi Bazaar",
+    "Jama Masjid Road",
+    "Bazaar Dastarkhwan",
+    "Netaji Subhash Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M09",
+   "title": "Khanna says drop it",
+   "lead": "cop",
+   "leg": 1,
+   "what": "night tail, lights off",
+   "from": "press",
+   "to": "rf_parking",
+   "vehicle": "car",
+   "designKm": 2.6,
+   "designMin": 3,
+   "km": 2.29,
+   "min": 2,
+   "snapM": [
+    12,
+    176
+   ],
+   "via": [
+    "Bahadur Shah Zafar Marg",
+    "Netaji Subhash Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M10",
+   "title": "Red Fort rush",
+   "lead": "all",
+   "leg": 1,
+   "what": "Bittu runs with the bag",
+   "from": "daryaganj",
+   "to": "rf_parking",
+   "vehicle": "auto",
+   "designKm": 1.5,
+   "designMin": 2.6,
+   "km": 1.7,
+   "min": 2.9,
+   "snapM": [
+    49,
+    176
+   ],
+   "via": [
+    "Asaf Ali Road",
+    "Netaji Subhash Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M10",
+   "title": "Red Fort rush",
+   "lead": "all",
+   "leg": 2,
+   "what": "Meera closes the chase",
+   "from": "rf_parking",
+   "to": "yard",
+   "vehicle": "car",
+   "designKm": 1.3,
+   "designMin": 1.2,
+   "km": 2.23,
+   "min": 1.9,
+   "snapM": [
+    188,
+    39
+   ],
+   "via": [
+    "Netaji Subhash Marg",
+    "Nishadraj Marg",
+    "Ring Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M10",
+   "title": "Red Fort rush",
+   "lead": "all",
+   "leg": 3,
+   "what": "back to the fort",
+   "from": "yard",
+   "to": "redfort",
+   "vehicle": "car",
+   "designKm": 0.8,
+   "designMin": 0.8,
+   "km": 0.81,
+   "min": 0.7,
+   "snapM": [
+    47,
+    35
+   ],
+   "via": [
+    "SPM Marg",
+    "Netaji Subhash Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M11",
+   "title": "Ghar",
+   "lead": "driver",
+   "leg": 1,
+   "what": "lanes to Vikas Marg",
+   "from": "home",
+   "to": "market_w",
+   "vehicle": "scooter",
+   "designKm": 0.3,
+   "designMin": 0.7,
+   "km": 0.44,
+   "min": 1.1,
+   "snapM": [
+    18,
+    18
+   ],
+   "via": [
+    "Kiran Mohalla"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M11",
+   "title": "Ghar",
+   "lead": "driver",
+   "leg": 2,
+   "what": "under the viaduct to the bridgehead",
+   "from": "market_w",
+   "to": "bridge_e",
+   "vehicle": "scooter",
+   "designKm": 0.4,
+   "designMin": 0.3,
+   "km": 0.66,
+   "min": 0.6,
+   "snapM": [
+    0,
+    85
+   ],
+   "via": [
+    "Vikas Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M12",
+   "title": "Paper trail",
+   "lead": "cop",
+   "leg": 1,
+   "what": "to Patal Bazaar",
+   "from": "police_hq",
+   "to": "patal",
+   "vehicle": "car",
+   "designKm": 0.7,
+   "designMin": 0.7,
+   "km": 1,
+   "min": 0.9,
+   "snapM": [
+    37,
+    58
+   ],
+   "via": [
+    "Jai Singh Road",
+    "Tolstoy Marg",
+    "Janpath",
+    "Radial Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M12",
+   "title": "Paper trail",
+   "lead": "cop",
+   "leg": 2,
+   "what": "to Ira Bose",
+   "from": "patal",
+   "to": "daryaganj",
+   "vehicle": "car",
+   "designKm": 3.1,
+   "designMin": 2.7,
+   "km": 3,
+   "min": 2.9,
+   "snapM": [
+    58,
+    32
+   ],
+   "via": [
+    "Middle Circle",
+    "Radial Road",
+    "Barakhamba Road",
+    "Ranjit Singh flyover",
+    "JLN Marg",
+    "Chaman Lal Marg",
+    "Asaf Ali Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M12",
+   "title": "Paper trail",
+   "lead": "cop",
+   "leg": 3,
+   "what": "the first night drive to Gurugram (Act 2 journey)",
+   "from": "vijay",
+   "to": "border",
+   "vehicle": "car",
+   "designKm": 8.9,
+   "designMin": 5.9,
+   "km": 12.52,
+   "min": 9.3,
+   "snapM": [
+    148,
+    11
+   ],
+   "via": [
+    "Vijay Chowk",
+    "Tu-Tu Marg",
+    "Prime Chowk",
+    "Kamaraj Marg",
+    "Rotary Number 34",
+    "Rafi Marg",
+    "Rotary Number 45"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M12",
+   "title": "Paper trail",
+   "lead": "cop",
+   "leg": 4,
+   "what": "the courier pursuit",
+   "from": "border",
+   "to": "tower9",
+   "vehicle": "car",
+   "designKm": 1.1,
+   "designMin": 0.9,
+   "km": 1.25,
+   "min": 1.4,
+   "snapM": [
+    13,
+    14
+   ],
+   "via": [
+    "NH-48"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M14",
+   "title": "Daryaganj Sunday",
+   "lead": "driver",
+   "leg": 1,
+   "what": "chase round the book stalls",
+   "from": "daryaganj",
+   "to": "delhi_gate",
+   "vehicle": "auto",
+   "designKm": 0.2,
+   "designMin": 0.4,
+   "km": 0.16,
+   "min": 0.3,
+   "snapM": [
+    49,
+    27
+   ],
+   "via": [
+    "Asaf Ali Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M15",
+   "title": "GB Road raid",
+   "lead": "cop",
+   "leg": 1,
+   "what": "to the raid",
+   "from": "thana",
+   "to": "gb",
+   "vehicle": "car",
+   "designKm": 3.8,
+   "designMin": 3.6,
+   "km": 3.82,
+   "min": 3.4,
+   "snapM": [
+    125,
+    33
+   ],
+   "via": [
+    "IP Marg",
+    "Lala Ramcharan Aggarwal Chowk",
+    "IP Marg",
+    "DDU Marg",
+    "Bhavbhuti Marg",
+    "Minto Road",
+    "Ramrakha Bahl Chowk"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M17",
+   "title": "Way out",
+   "lead": "driver",
+   "leg": 1,
+   "what": "Rani to the bus terminal",
+   "from": "ods_x",
+   "to": "isbt",
+   "vehicle": "auto",
+   "designKm": 2.5,
+   "designMin": 4.4,
+   "km": 2.32,
+   "min": 4,
+   "snapM": [
+    50,
+    56
+   ],
+   "via": [
+    "Church Mission Road",
+    "SPM Marg",
+    "Kela Ghat Marg",
+    "Lothian Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M18",
+   "title": "Teen patti",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "escape by the ghat road",
+   "from": "isbt",
+   "to": "kashti",
+   "vehicle": "scooter",
+   "designKm": 1.5,
+   "designMin": 1.5,
+   "km": 1.97,
+   "min": 2.7,
+   "snapM": [
+    22,
+    50
+   ],
+   "via": [
+    "Lothian Road",
+    "Kela Ghat Marg",
+    "SPM Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M19",
+   "title": "Gymkhana favour",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "arrive as Kabir's guest",
+   "from": "khan",
+   "to": "gymkhana",
+   "vehicle": "car",
+   "designKm": 2.7,
+   "designMin": 2.1,
+   "km": 3.03,
+   "min": 3.2,
+   "snapM": [
+    27,
+    1
+   ],
+   "via": [
+    "Subramania Bharti Marg",
+    "Rajesh Pilot Marg",
+    "Rotary 14",
+    "Rajesh Pilot Marg",
+    "rotary no 11",
+    "Dr APJ Abdul Kalam Road",
+    "rotary no 10"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M20",
+   "title": "Free surgery",
+   "lead": "cop",
+   "leg": 1,
+   "what": "chase the fake ambulance on the arc",
+   "from": "seva",
+   "to": "dk",
+   "vehicle": "car",
+   "designKm": 4.7,
+   "designMin": 3.4,
+   "km": 4.67,
+   "min": 3.5,
+   "snapM": [
+    48,
+    46
+   ],
+   "via": [
+    "Ring Road",
+    "NH-48"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M20",
+   "title": "Free surgery",
+   "lead": "cop",
+   "leg": 2,
+   "what": "NH-48 to the Border Naka",
+   "from": "dk",
+   "to": "border",
+   "vehicle": "car",
+   "designKm": 4.2,
+   "designMin": 2.5,
+   "km": 3.98,
+   "min": 2.4,
+   "snapM": [
+    46,
+    11
+   ],
+   "via": [
+    "NH-48"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M21",
+   "title": "Delivery partner",
+   "lead": "driver",
+   "leg": 1,
+   "what": "Sonu's 2 am run from the Mehmaanpur dhaba",
+   "from": "MAH",
+   "to": "tower9",
+   "vehicle": "auto",
+   "designKm": 3,
+   "designMin": 3.8,
+   "km": 3.28,
+   "min": 4.9,
+   "snapM": [
+    3,
+    14
+   ],
+   "via": [
+    "Mehmaanpur",
+    "Abdul Gaffar Khan Marg",
+    "NH-48"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M23",
+   "title": "Paani",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "steal the tanker",
+   "from": "hub",
+   "to": "sector99",
+   "vehicle": "car",
+   "designKm": 0.8,
+   "designMin": 0.6,
+   "km": 2.48,
+   "min": 2.8,
+   "snapM": [
+    21,
+    16
+   ],
+   "via": [
+    "Cyber City road",
+    "MG Road",
+    "Sector 99A"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M23",
+   "title": "Paani",
+   "lead": "fixer",
+   "leg": 2,
+   "what": "chase through the unfinished sector",
+   "from": "sector99",
+   "to": "tower9",
+   "vehicle": "car",
+   "designKm": 1.2,
+   "designMin": 1,
+   "km": 2.67,
+   "min": 2.6,
+   "snapM": [
+    16,
+    9
+   ],
+   "via": [
+    "Sector 99A",
+    "MG Road",
+    "NH-48",
+    "Cyber City road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M24",
+   "title": "Tower heist",
+   "lead": "all",
+   "leg": 1,
+   "what": "Bittu drives the tanker in",
+   "from": "border",
+   "to": "tower9",
+   "vehicle": "car",
+   "designKm": 1.1,
+   "designMin": 0.9,
+   "km": 1.25,
+   "min": 1.4,
+   "snapM": [
+    13,
+    14
+   ],
+   "via": [
+    "NH-48"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M25",
+   "title": "Chai pe charcha",
+   "lead": "driver",
+   "leg": 1,
+   "what": "Khanna in the back seat",
+   "from": "cp_stand",
+   "to": "ito",
+   "vehicle": "auto",
+   "designKm": 2.7,
+   "designMin": 4.6,
+   "km": 2.87,
+   "min": 4.9,
+   "snapM": [
+    9,
+    15
+   ],
+   "via": [
+    "Janpath",
+    "Tolstoy Marg",
+    "Barakhamba Road",
+    "Mandi House",
+    "Sikandra Road",
+    "Bahadur Shah Zafar Marg",
+    "Lala Ramcharan Aggarwal Chowk"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M26",
+   "title": "Undercover ride",
+   "lead": "cop",
+   "leg": 1,
+   "what": "the tail, from the AIIMS flyover",
+   "from": "aiims",
+   "to": "hkv",
+   "vehicle": "auto",
+   "designKm": 1.9,
+   "designMin": 3.3,
+   "km": 3.99,
+   "min": 6,
+   "snapM": [
+    204,
+    10
+   ],
+   "via": [
+    "Aurobindo Marg",
+    "Hauz Khas road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M27",
+   "title": "Farmhouse",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "in by the farmhouse lane",
+   "from": "WED",
+   "to": "farmhouse",
+   "vehicle": "scooter",
+   "designKm": 1.3,
+   "designMin": 1.6,
+   "km": 1.58,
+   "min": 2.3,
+   "snapM": [
+    4,
+    22
+   ],
+   "via": [
+    "MG Road",
+    "Amrai Lane"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M28",
+   "title": "Delivery killer",
+   "lead": "driver",
+   "leg": 1,
+   "what": "after the police van",
+   "from": "home",
+   "to": "bridge_e",
+   "vehicle": "auto",
+   "designKm": 0.7,
+   "designMin": 1.5,
+   "km": 1.13,
+   "min": 2.4,
+   "snapM": [
+    18,
+    85
+   ],
+   "via": [
+    "Kiran Mohalla",
+    "Vikas Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M28",
+   "title": "Delivery killer",
+   "lead": "driver",
+   "leg": 2,
+   "what": "on the bridge: he stops",
+   "from": "bridge_e",
+   "to": "bridge_w",
+   "vehicle": "auto",
+   "designKm": 1.2,
+   "designMin": 1.5,
+   "km": 0.79,
+   "min": 0.9,
+   "snapM": [
+    74,
+    12
+   ],
+   "via": [
+    "Vikas Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M29",
+   "title": "Media trial",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "out by the newspaper lots and the Ring Road",
+   "from": "press",
+   "to": "ring_pm",
+   "vehicle": "scooter",
+   "designKm": 3.1,
+   "designMin": 3.5,
+   "km": 2.76,
+   "min": 2.8,
+   "snapM": [
+    28,
+    150
+   ],
+   "via": [
+    "Bahadur Shah Zafar Marg",
+    "IP Marg",
+    "Ring Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M29",
+   "title": "Media trial",
+   "lead": "fixer",
+   "leg": 2,
+   "what": "over the Nizamuddin flyovers",
+   "from": "ring_pm",
+   "to": "skk",
+   "vehicle": "scooter",
+   "designKm": 3.2,
+   "designMin": 2.8,
+   "km": 8.02,
+   "min": 8.9,
+   "snapM": [
+    124,
+    44
+   ],
+   "via": [
+    "Purana Qila Road",
+    "Zakir Hussain Marg",
+    "Oberoi Flyover",
+    "Mathura Road",
+    "Sabz Burj Circle",
+    "Mathura Road",
+    "Bhogal road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M30",
+   "title": "Platform 6",
+   "lead": "cop",
+   "leg": 1,
+   "what": "to the station",
+   "from": "niz_x",
+   "to": "niz_stn",
+   "vehicle": "car",
+   "designKm": 1.9,
+   "designMin": 1.6,
+   "km": 1.87,
+   "min": 2.7,
+   "snapM": [
+    25,
+    28
+   ],
+   "via": [
+    "Mathura Road",
+    "Bhogal road",
+    "Jathedar Harbans Singh Bhogal Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M31",
+   "title": "Haunted night",
+   "lead": "cop",
+   "leg": 1,
+   "what": "alone, in fog",
+   "from": "gyarah",
+   "to": "malcha",
+   "vehicle": "car",
+   "designKm": 1,
+   "designMin": 1.7,
+   "km": 2.36,
+   "min": 3,
+   "snapM": [
+    50,
+    0
+   ],
+   "via": [
+    "Sardar Patel Marg",
+    "Dhaula Kuan Flyover",
+    "Sardar Patel Marg",
+    "Bistdari Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M32",
+   "title": "Encounter",
+   "lead": "cop",
+   "leg": 1,
+   "what": "in Rawat's convoy",
+   "from": "qutub",
+   "to": "WED",
+   "vehicle": "car",
+   "designKm": 1.6,
+   "designMin": 1.4,
+   "km": 1.6,
+   "min": 1.1,
+   "snapM": [
+    122,
+    4
+   ],
+   "via": [
+    "MG Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M33",
+   "title": "Inspector Rana / Wanted: Rana",
+   "lead": "cop",
+   "leg": 1,
+   "what": "hunted through Mehrauli (refuse path)",
+   "from": "qutub",
+   "to": "phool",
+   "vehicle": "car",
+   "designKm": 0.5,
+   "designMin": 1.4,
+   "km": 0.31,
+   "min": 0.2,
+   "snapM": [
+    122,
+    53
+   ],
+   "via": [],
+   "note": ""
+  },
+  {
+   "mission": "M34",
+   "title": "Hadtaal",
+   "lead": "driver",
+   "leg": 1,
+   "what": "Amma and Rani out to the basti",
+   "from": "home",
+   "to": "bela",
+   "vehicle": "auto",
+   "designKm": 1.8,
+   "designMin": 4,
+   "km": 5.09,
+   "min": 7.6,
+   "snapM": [
+    18,
+    0
+   ],
+   "via": [
+    "Kiran Mohalla",
+    "Vikas Marg",
+    "IP Marg",
+    "Vikas Marg",
+    "Pushta Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M35",
+   "title": "Kabir's run",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "Kabir in the back",
+   "from": "gymkhana",
+   "to": "dk",
+   "vehicle": "car",
+   "designKm": 4,
+   "designMin": 2.9,
+   "km": 7.28,
+   "min": 6,
+   "snapM": [
+    1,
+    46
+   ],
+   "via": [
+    "Safdarjung Road",
+    "Aurobindo Marg",
+    "Ring Road",
+    "NH-48"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M35",
+   "title": "Kabir's run",
+   "lead": "fixer",
+   "leg": 2,
+   "what": "NH-48 with the crew behind (Act 3 journey)",
+   "from": "dk",
+   "to": "t3",
+   "vehicle": "car",
+   "designKm": 4.5,
+   "designMin": 2.7,
+   "km": 4.23,
+   "min": 3.4,
+   "snapM": [
+    46,
+    37
+   ],
+   "via": [
+    "NH-48",
+    "Abdul Gaffar Khan Marg",
+    "Airport road",
+    "Departures ramp"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M37",
+   "title": "Ramphal",
+   "lead": "cop",
+   "leg": 1,
+   "what": "Ramphal drives, then the barricade",
+   "from": "malcha_x",
+   "to": "dk",
+   "vehicle": "car",
+   "designKm": 1.5,
+   "designMin": 1.1,
+   "km": 2.07,
+   "min": 1.9,
+   "snapM": [
+    161,
+    46
+   ],
+   "via": [
+    "Sardar Patel Marg",
+    "Dhaula Kuan Flyover",
+    "NH-48"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M38",
+   "title": "Runway",
+   "lead": "all",
+   "leg": 1,
+   "what": "tug and perimeter road",
+   "from": "t3",
+   "to": "apron",
+   "vehicle": "car",
+   "designKm": 0.9,
+   "designMin": 0.8,
+   "km": 1.33,
+   "min": 4,
+   "snapM": [
+    25,
+    35
+   ],
+   "via": [
+    "Arrivals road",
+    "Terminal 3 road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M39",
+   "title": "Bela",
+   "lead": "driver",
+   "leg": 1,
+   "what": "e-rickshaw run to the market",
+   "from": "bela",
+   "to": "market_w",
+   "vehicle": "auto",
+   "designKm": 1.5,
+   "designMin": 3,
+   "km": 1.9,
+   "min": 3.1,
+   "snapM": [
+    0,
+    0
+   ],
+   "via": [
+    "Pushta Road",
+    "Vikas Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M40",
+   "title": "Den",
+   "lead": "cop",
+   "leg": 1,
+   "what": "into the back lanes",
+   "from": "laxmi",
+   "to": "den",
+   "vehicle": "car",
+   "designKm": 0.4,
+   "designMin": 1.3,
+   "km": 0.47,
+   "min": 0.7,
+   "snapM": [
+    4,
+    27
+   ],
+   "via": [
+    "Vikas Marg",
+    "Vijay Chowk Road"
+   ],
+   "note": "the car uses lanes of 3 m and more on this leg (a mission rule, not free roam)"
+  },
+  {
+   "mission": "M43",
+   "title": "Settlement",
+   "lead": "driver",
+   "leg": 1,
+   "what": "over the AIIMS flyover",
+   "from": "seva",
+   "to": "ina",
+   "vehicle": "auto",
+   "designKm": 1,
+   "designMin": 1.8,
+   "km": 0.9,
+   "min": 1.4,
+   "snapM": [
+    48,
+    25
+   ],
+   "via": [
+    "Ring Road",
+    "Aurobindo Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M43",
+   "title": "Settlement",
+   "lead": "driver",
+   "leg": 2,
+   "what": "Barapullah to the stadium ramp",
+   "from": "ina",
+   "to": "jln",
+   "vehicle": "auto",
+   "designKm": 2.1,
+   "designMin": 2.1,
+   "km": 3.44,
+   "min": 5.5,
+   "snapM": [
+    40,
+    11
+   ],
+   "via": [
+    "Aurobindo Marg",
+    "Lodhi Road",
+    "Fourth Avenue",
+    "Maharishi Raman Marg",
+    "Bhishma Pitamah Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M43",
+   "title": "Settlement",
+   "lead": "driver",
+   "leg": 3,
+   "what": "lose them in Rangrez Gali",
+   "from": "jln",
+   "to": "rangrez",
+   "vehicle": "auto",
+   "designKm": 1,
+   "designMin": 1.7,
+   "km": 1.93,
+   "min": 4,
+   "snapM": [
+    0,
+    15
+   ],
+   "via": [
+    "Bhishma Pitamah Marg",
+    "Maharishi Raman Marg",
+    "Vardhman Marg",
+    "Fifth Avenue",
+    "Jor Bagh Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M44",
+   "title": "Malcha",
+   "lead": "driver",
+   "leg": 1,
+   "what": "the fare down the forest road",
+   "from": "ridge_mid",
+   "to": "malcha_x",
+   "vehicle": "auto",
+   "designKm": 3.6,
+   "designMin": 4.6,
+   "km": 2.64,
+   "min": 5.2,
+   "snapM": [
+    11,
+    161
+   ],
+   "via": [
+    "Upper Ridge Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M44",
+   "title": "Malcha",
+   "lead": "driver",
+   "leg": 2,
+   "what": "back to the Mahal",
+   "from": "malcha_x",
+   "to": "malcha",
+   "vehicle": "auto",
+   "designKm": 0.4,
+   "designMin": 1.5,
+   "km": 0.35,
+   "min": 1.2,
+   "snapM": [
+    161,
+    0
+   ],
+   "via": [],
+   "note": ""
+  },
+  {
+   "mission": "M45",
+   "title": "Maa",
+   "lead": "cop",
+   "leg": 1,
+   "what": "home",
+   "from": "thana",
+   "to": "babu",
+   "vehicle": "car",
+   "designKm": 1.1,
+   "designMin": 1.6,
+   "km": 1.04,
+   "min": 0.9,
+   "snapM": [
+    125,
+    98
+   ],
+   "via": [
+    "IP Marg",
+    "Lala Ramcharan Aggarwal Chowk",
+    "IP Marg",
+    "DDU Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M46",
+   "title": "Bulldozers",
+   "lead": "all",
+   "leg": 1,
+   "what": "Danny races the stay order on a borrowed motorcycle",
+   "from": "highcourt",
+   "to": "bela",
+   "vehicle": "car",
+   "designKm": 5.6,
+   "designMin": 5.4,
+   "km": 5.39,
+   "min": 4.4,
+   "snapM": [
+    65,
+    67
+   ],
+   "via": [
+    "Sher Shah Road",
+    "Doctor Dineshnandini Dalmia Chowk",
+    "Tilak Marg",
+    "Bahadur Shah Zafar Marg",
+    "Lala Ramcharan Aggarwal Chowk",
+    "IP Marg",
+    "Vikas Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M47",
+   "title": "Gullu ki Maa / The witness",
+   "lead": "cop",
+   "leg": 1,
+   "what": "to the shelter (shoot path)",
+   "from": "bela",
+   "to": "shelter",
+   "vehicle": "car",
+   "designKm": 3.6,
+   "designMin": 3.5,
+   "km": 4.32,
+   "min": 3.3,
+   "snapM": [
+    67,
+    119
+   ],
+   "via": [
+    "Pushta Road",
+    "Vikas Marg",
+    "IP Marg",
+    "Ring Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M48",
+   "title": "Records",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "the subway and the market lanes",
+   "from": "seva",
+   "to": "ina",
+   "vehicle": "scooter",
+   "designKm": 1,
+   "designMin": 1.2,
+   "km": 0.9,
+   "min": 1,
+   "snapM": [
+    48,
+    25
+   ],
+   "via": [
+    "Ring Road",
+    "Aurobindo Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M50",
+   "title": "Loha Pul",
+   "lead": "driver",
+   "leg": 1,
+   "what": "leg 1: after Danny, out of Paharganj",
+   "from": "musafir",
+   "to": "ajmeri",
+   "vehicle": "auto",
+   "designKm": 1.8,
+   "designMin": 3.1,
+   "km": 2.37,
+   "min": 4.6,
+   "snapM": [
+    23,
+    29
+   ],
+   "via": [
+    "Musafir Bazaar",
+    "Chelmsford Road",
+    "Sarai Road",
+    "DBG Road",
+    "Station flyover",
+    "DBG Road",
+    "Asaf Ali Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M50",
+   "title": "Loha Pul",
+   "lead": "driver",
+   "leg": 2,
+   "what": "leg 2: up the Pushta to the old bridge",
+   "from": "geeta",
+   "to": "loha_e",
+   "vehicle": "auto",
+   "designKm": 1.9,
+   "designMin": 3.3,
+   "km": 1.85,
+   "min": 3.2,
+   "snapM": [
+    15,
+    77
+   ],
+   "via": [
+    "Pushta Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M51",
+   "title": "Jaggi's end",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "out by the station (if forgiven)",
+   "from": "sarai",
+   "to": "ndls",
+   "vehicle": "auto",
+   "designKm": 1.4,
+   "designMin": 2.3,
+   "km": 2.13,
+   "min": 3.5,
+   "snapM": [
+    10,
+    24
+   ],
+   "via": [
+    "Sarai Road",
+    "DBG Road",
+    "Station flyover",
+    "DBG Road",
+    "GB Road",
+    "JLN Marg",
+    "Ramrakha Bahl Chowk"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M53",
+   "title": "Chakka jam",
+   "lead": "driver",
+   "leg": 1,
+   "what": "through the jam into the sealed core",
+   "from": "rajghat",
+   "to": "ito",
+   "vehicle": "auto",
+   "designKm": 2,
+   "designMin": 3,
+   "km": 2.02,
+   "min": 3,
+   "snapM": [
+    189,
+    15
+   ],
+   "via": [
+    "Ring Road",
+    "IP Marg",
+    "Lala Ramcharan Aggarwal Chowk"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M54",
+   "title": "Counting day",
+   "lead": "cop",
+   "leg": 1,
+   "what": "the jeep out through the gate",
+   "from": "police_hq",
+   "to": "cp_s",
+   "vehicle": "car",
+   "designKm": 0.7,
+   "designMin": 0.7,
+   "km": 0.89,
+   "min": 0.8,
+   "snapM": [
+    37,
+    4
+   ],
+   "via": [
+    "Jai Singh Road",
+    "Tolstoy Marg",
+    "Janpath"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M55",
+   "title": "Ira",
+   "lead": "fixer",
+   "leg": 1,
+   "what": "to CP",
+   "from": "daryaganj",
+   "to": "cp",
+   "vehicle": "scooter",
+   "designKm": 2.5,
+   "designMin": 3.1,
+   "km": 2.65,
+   "min": 3.2,
+   "snapM": [
+    49,
+    120
+   ],
+   "via": [
+    "Asaf Ali Road",
+    "JLN Marg",
+    "Minto Road",
+    "Outer Circle",
+    "Radial Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M55",
+   "title": "Ira",
+   "lead": "fixer",
+   "leg": 2,
+   "what": "scooter chase through the circles",
+   "from": "cp",
+   "to": "cp_e",
+   "vehicle": "scooter",
+   "designKm": 0.5,
+   "designMin": 0.6,
+   "km": 0.56,
+   "min": 0.7,
+   "snapM": [
+    119,
+    35
+   ],
+   "via": [
+    "Radial Road",
+    "Outer Circle"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M57",
+   "title": "106.1",
+   "lead": "driver",
+   "leg": 1,
+   "what": "follow the signal up the main road",
+   "from": "delhi_gate",
+   "to": "redfort",
+   "vehicle": "auto",
+   "designKm": 1.9,
+   "designMin": 3.2,
+   "km": 1.87,
+   "min": 3.2,
+   "snapM": [
+    29,
+    56
+   ],
+   "via": [
+    "Netaji Subhash Marg"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M60",
+   "title": "Amma",
+   "lead": "driver",
+   "leg": 1,
+   "what": "out under the tree lines",
+   "from": "bungalow",
+   "to": "ig",
+   "vehicle": "auto",
+   "designKm": 2.5,
+   "designMin": 3.8,
+   "km": 1.58,
+   "min": 2.7,
+   "snapM": [
+    15,
+    174
+   ],
+   "via": [
+    "Janpath",
+    "Motilal Nehru Place",
+    "Akbar Road",
+    "rotary no 15",
+    "Akbar Road"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M61",
+   "title": "Kartavya Path",
+   "lead": "cop",
+   "leg": 1,
+   "what": "down the axis",
+   "from": "vijay",
+   "to": "ig",
+   "vehicle": "car",
+   "designKm": 1.8,
+   "designMin": 1.4,
+   "km": 1.73,
+   "min": 1.5,
+   "snapM": [
+    13,
+    175
+   ],
+   "via": [
+    "Kartavya Path"
+   ],
+   "note": ""
+  },
+  {
+   "mission": "M62",
+   "title": "Results",
+   "lead": "all",
+   "leg": 1,
+   "what": "the broadcast van to the roof",
+   "from": "cp_s",
+   "to": "cp_e",
+   "vehicle": "car",
+   "designKm": 0.5,
+   "designMin": 0.4,
+   "km": 1.5,
+   "min": 1.3,
+   "snapM": [
+    25,
+    35
+   ],
+   "via": [
+    "Outer Circle"
+   ],
+   "note": ""
+  }
+ ],
+ "loops": [
+  {
+   "name": "CP Inner Circle, one lap",
+   "design": "0.8 km",
+   "vehicle": "car",
+   "km": 0.72,
+   "min": 0.9,
+   "legsMin": [
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ]
+  },
+  {
+   "name": "CP Outer Circle, one lap",
+   "design": "2.0 km",
+   "vehicle": "car",
+   "km": 1.85,
+   "min": 1.6,
+   "legsMin": [
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "name": "India Gate hexagon, one lap",
+   "design": "about 2.1 km",
+   "vehicle": "car",
+   "km": 2.42,
+   "min": 2.1,
+   "legsMin": [
+    0.3,
+    0.6,
+    0.3,
+    0.2,
+    0.4,
+    0.2
+   ]
+  },
+  {
+   "name": "Station over and under",
+   "design": "about 3.5 km",
+   "vehicle": "car",
+   "km": 5.06,
+   "min": 4.2,
+   "legsMin": [
+    2.3,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "ITO figure of eight",
+   "design": "about 5 km",
+   "vehicle": "car",
+   "km": 7.72,
+   "min": 6.1,
+   "legsMin": [
+    0.5,
+    0.3,
+    1.4,
+    0.8,
+    2.1,
+    1
+   ]
+  },
+  {
+   "name": "Old city wall",
+   "design": "about 7.4 km",
+   "vehicle": "car",
+   "km": 11.24,
+   "min": 11.4,
+   "legsMin": [
+    1.5,
+    4.2,
+    3.4,
+    0.7,
+    1.6
+   ]
+  },
+  {
+   "name": "River loop, north",
+   "design": "about 10 km",
+   "vehicle": "car",
+   "km": null,
+   "min": null,
+   "legsMin": [
+    0.6,
+    0.9,
+    1.5,
+    1.6,
+    1.3,
+    null,
+    3.6
+   ]
+  },
+  {
+   "name": "Airport loop",
+   "design": "about 8 km",
+   "vehicle": "car",
+   "km": 23.16,
+   "min": 20.5,
+   "legsMin": [
+    1.7,
+    9.1,
+    4.7,
+    5
+   ]
+  },
+  {
+   "name": "The spine",
+   "design": "about 23 km",
+   "vehicle": "car",
+   "km": 32.96,
+   "min": 28.3,
+   "legsMin": [
+    7.8,
+    5.3,
+    1.4,
+    2.5,
+    2.5,
+    1.8,
+    7.1
+   ]
+  },
+  {
+   "name": "The far loop",
+   "design": "19 km",
+   "vehicle": "car",
+   "km": 22.53,
+   "min": 20,
+   "legsMin": [
+    2.4,
+    3.3,
+    2.1,
+    2.6,
+    2.6,
+    2.3,
+    4.8
+   ]
+  },
+  {
+   "name": "The far loop with the airport",
+   "design": "24 km",
+   "vehicle": "car",
+   "km": 26.66,
+   "min": 26.4,
+   "legsMin": [
+    3.4,
+    5.5,
+    3.3,
+    2.1,
+    2.6,
+    2.6,
+    2.3,
+    4.8
+   ]
+  },
+  {
+   "name": "The Ridge run, one way",
+   "design": "5.4 km",
+   "vehicle": "car",
+   "km": 5.18,
+   "min": 3.9,
+   "legsMin": [
+    3.9
+   ]
+  },
+  {
+   "name": "The Ridge run as a loop",
+   "design": "about 11 km",
+   "vehicle": "car",
+   "km": 12.07,
+   "min": 10.1,
+   "legsMin": [
+    3.9,
+    1.3,
+    1.5,
+    0.9,
+    2.5
+   ]
+  },
+  {
+   "name": "East loop L1",
+   "design": "4 km of new road",
+   "vehicle": "car",
+   "km": null,
+   "min": null,
+   "legsMin": [
+    1.2,
+    0.7,
+    1.4,
+    0.8,
+    null
+   ]
+  },
+  {
+   "name": "Bittu's day by auto: home, ITO, CP, the station, the Red Fort stand, India Gate, home",
+   "design": "about 20 km",
+   "vehicle": "auto",
+   "km": 23.58,
+   "min": 40.3,
+   "legsMin": [
+    4.9,
+    4.8,
+    4.6,
+    6.5,
+    10.5,
+    8.9
+   ]
+  }
+ ],
+ "m01": {
+  "gali": {
+   "km": 3.26,
+   "min": 5.6
+  },
+  "mainRoad": {
+   "km": 3.26,
+   "min": 5.6
+  }
+ }
+}

@@ -43,7 +43,7 @@
     "name": "Jamna paar",
     "listed": 29,
     "notReached": [],
-    "looseEnds": 0,
+    "looseEnds": 1,
     "oneNetwork": true
    },
    "KG": {
@@ -1352,7 +1352,7 @@
     "name": "Mathura Road",
     "cls": "primary",
     "source": "real",
-    "distM": 396,
+    "distM": 393,
     "joined": true
    },
    "in": "frame",
@@ -1432,11 +1432,11 @@
    "tier": "dark",
    "note": "",
    "road": {
-    "id": "R0141",
+    "id": "U003",
     "name": "Upper Ridge Road",
     "cls": "secondary",
     "source": "blended",
-    "distM": 9,
+    "distM": 13,
     "joined": true
    },
    "in": "frame",
@@ -1471,11 +1471,11 @@
    "tier": "dark",
    "note": "",
    "road": {
-    "id": "R1071",
+    "id": "U009",
     "name": "Upper Ridge Road",
     "cls": "secondary",
     "source": "blended",
-    "distM": 18,
+    "distM": 26,
     "joined": true
    },
    "in": "frame",
@@ -1484,7 +1484,7 @@
    "district": {
     "id": "RG",
     "reached": true,
-    "by": "Upper Ridge Road at 18 m"
+    "by": "Upper Ridge Road at 26 m"
    }
   },
   {
@@ -2226,7 +2226,7 @@
    "district": {
     "id": "CP",
     "reached": true,
-    "by": "46 open pieces inside"
+    "by": "45 open pieces inside"
    }
   },
   {
@@ -2643,7 +2643,7 @@
    "district": {
     "id": "RL",
     "reached": true,
-    "by": "66 open pieces inside"
+    "by": "64 open pieces inside"
    }
   },
   {
@@ -3112,7 +3112,7 @@
    "district": {
     "id": "JP",
     "reached": true,
-    "by": "207 open pieces inside"
+    "by": "198 open pieces inside"
    }
   },
   {
@@ -3306,7 +3306,7 @@
    "name": "Khadar tracks",
    "nameKind": "insp",
    "game": [
-    2.875,
+    3.125,
     3.125
    ],
    "limM": 150,
@@ -3314,7 +3314,7 @@
    "tier": "H",
    "rects": [
     [
-     2.75,
+     3,
      2.75,
      0.25,
      0.75
@@ -3325,7 +3325,7 @@
     "name": "Pushta Road",
     "cls": "secondary",
     "source": "blended",
-    "distM": 517,
+    "distM": 269,
     "joined": true
    },
    "in": "frame",
@@ -3334,9 +3334,9 @@
    "district": {
     "id": "JP",
     "reached": true,
-    "by": "1 open pieces inside"
+    "by": "3 open pieces inside"
    },
-   "reachedBy": "the streets of district JP: 1 open pieces inside"
+   "reachedBy": "the streets of district JP: 3 open pieces inside"
   },
   {
    "kind": "block",
@@ -4007,7 +4007,7 @@
    "district": {
     "id": "AR",
     "reached": true,
-    "by": "50 open pieces inside"
+    "by": "49 open pieces inside"
    }
   },
   {
@@ -4385,7 +4385,7 @@
     ]
    ],
    "road": {
-    "id": "R0141",
+    "id": "U003",
     "name": "Upper Ridge Road",
     "cls": "secondary",
     "source": "blended",
@@ -4407,7 +4407,7 @@
    "district": {
     "id": "RG",
     "reached": true,
-    "by": "8 open pieces inside"
+    "by": "5 open pieces inside"
    }
   },
   {
@@ -4431,7 +4431,7 @@
     ]
    ],
    "road": {
-    "id": "R0562",
+    "id": "U009",
     "name": "Upper Ridge Road",
     "cls": "secondary",
     "source": "blended",
@@ -4444,7 +4444,7 @@
    "district": {
     "id": "RG",
     "reached": true,
-    "by": "2 open pieces inside"
+    "by": "1 open pieces inside"
    }
   },
   {
@@ -4468,7 +4468,7 @@
     ]
    ],
    "road": {
-    "id": "R0426",
+    "id": "U004",
     "name": "Upper Ridge Road",
     "cls": "secondary",
     "source": "blended",
@@ -4481,7 +4481,7 @@
    "district": {
     "id": "RG",
     "reached": true,
-    "by": "5 open pieces inside"
+    "by": "4 open pieces inside"
    }
   },
   {
@@ -6044,7 +6044,7 @@
    "name": "Khadar tracks",
    "nameKind": "insp",
    "game": [
-    2.875,
+    3.125,
     3.125
    ],
    "limM": 150,
@@ -6054,7 +6054,7 @@
    "block": "JP-H2",
    "rects": [
     [
-     2.75,
+     3,
      2.75,
      0.25,
      0.75
@@ -6065,7 +6065,7 @@
     "name": "Pushta Road",
     "cls": "secondary",
     "source": "blended",
-    "distM": 517,
+    "distM": 269,
     "joined": true
    },
    "in": "frame",
@@ -6821,7 +6821,7 @@
     ]
    ],
    "road": {
-    "id": "R0141",
+    "id": "U003",
     "name": "Upper Ridge Road",
     "cls": "secondary",
     "source": "blended",
@@ -8586,11 +8586,11 @@
    "must": true,
    "how": "market road dug up for Metro pillars",
    "road": {
-    "id": "R1574",
-    "name": "Upper Ridge Road",
+    "id": "R0448",
+    "name": "Panchkuian Road",
     "cls": "secondary",
     "source": "blended",
-    "distM": 109,
+    "distM": 117,
     "joined": true
    },
    "in": "frame",

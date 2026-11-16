@@ -1,5 +1,7 @@
 # Kalesh map, Stage 2: districts and blocks
 
+**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** Block seats changed by the road map: the six Gurugram blocks beside NH-48, Udaan City, the apron, the Dhaula Kuan hero strip, the Khadar tracks one tile east. `block_sheet.json` is the record. The streets of each district are in `roads/districts/<ID>.json` and, as one network, in `roads/final_network.json`.
+
 Task P2-185. Final, signed off by the owner on 2026-11-15. Design only. Read `STAGE1_OVERVIEW.md` first. One map per district is in `districts/`. Every district map carries the one ground model as its ground colour, the rail layer, the Metro, the map edge with its closures, and the names of the gaps round it.
 
 ## How to read a block

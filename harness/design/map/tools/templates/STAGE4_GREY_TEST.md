@@ -1,5 +1,7 @@
 # Kalesh map, Stage 4: the grey drivable test (spec only)
 
+**2026-11-16: read `roads/GREY_TEST_BRIEF.md` first.** The roads of the grey test are the final road map (`roads/final_network.json`), not the sketch lines of `tools/design_geo.mjs`. The brief says what to read, the coordinates and levels, what each check below needs from the data, and where the places for fly mode are. There are 4 exits and 11 closed arms, not 14 closures. `roads/FINAL_MAP.md` section 8 lists what must be closed before task 1.
+
 Task P2-185. Final, signed off by the owner on 2026-11-15 (decision 12: the grey test is built next, beside the golden street, after the detailed road map). This is a spec for builder tasks. Nothing here is built by the map design.
 
 ## What it is

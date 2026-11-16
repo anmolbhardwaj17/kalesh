@@ -1,5 +1,7 @@
 # Kalesh map, Stage 1: the overview
 
+**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** The maps of this stage now draw its roads, its edge (52.5 km round, 108.6 km2, 4 exits and 11 closed arms), its Metro layer and the blocks where the road map seated them. The text below is the signed design; where a number of the road map differs, `roads/FINAL_MAP.md` holds.
+
 Task P2-185. Final, signed off by the owner on 2026-11-15. Design only: nothing here is built. Reading order: this file, then `STAGE2_DISTRICTS.md`, `STAGE3_PLAY.md`, `STAGE4_GREY_TEST.md`. The index, the decisions and the list of deferred work are in `MAP_DESIGN.md`.
 
 Maps for this stage:
@@ -18,7 +20,7 @@ Every number comes from a tool in `tools/` and is kept in `base/facts.json` and 
 
 ## Summary in 10 lines
 
-1. **One city, 12 districts, three tiers.** 9.63 km2 is dense and walkable (67 blocks). 1.00 km2 is mission sets. 1.56 km2 is hero strips. About 190 km of main road is drive-through. The rest is backdrop.
+1. **One city, 12 districts, three tiers.** 9.63 km2 is dense and walkable (67 blocks). 1.00 km2 is mission sets. 1.69 km2 is hero strips. About 190 km of main road is drive-through. The rest is backdrop.
 2. **The built pilot stays exactly as it is.** True scale, real streets. 31 of the 67 missions play entirely inside it.
 3. **Everything outside the pilot is pulled closer than first signed.** Real position within 3 km of India Gate. Then half the extra distance up to 8 km. Then 0.35 beyond. Bearings stay true. End to end by car drops from 16.5 to 14.6 minutes.
 4. **The spine is fast and signal free.** Ring Road by the river, the Barapullah, the south arc, Dhaula Kuan, NH-48. Sardar Patel Marg closes the loop on the west, and the Upper Ridge Road runs 5.4 km north from it through the forest to the statue.
@@ -52,7 +54,7 @@ Every number comes from a tool in `tools/` and is kept in `base/facts.json` and 
 
 **What it costs.** Nothing built. The far block outlines and the placement task (P7-005) are not started. The pilot's position tests stay valid. Players lose some real distances between the centre and the south: India Gate to AIIMS is 4.2 km, not 5.4. They keep every bearing, the order of places along each road, and every real street inside the pilot. The colonies that were going to fill the gaps (Lodhi Colony, Kidwai Nagar, RK Puram, Green Park, Safdarjung Enclave) shrink to one beat each. They had no story use.
 
-**What it gains.** See `STAGE3_PLAY.md` "Drive times: before and after". The short version: end to end by car 16.5 to 14.6 minutes, Laxmi Nagar to Cyber City 16 to 13.1, CP to the airport 9.7 to 7.9.
+**What it gains.** See `STAGE3_PLAY.md` "Drive times: before and after". The short version: end to end by car 16.5 to 14.6 minutes, Laxmi Nagar to Cyber City 16 to 13.1, CP to the airport 10 to 8.1.
 
 **Not done: compressing the built pilot.** It would make every trip shorter still. It also throws away the real street network of CP and the old city, which is the thing that makes this Delhi, and it means rebuilding 21.8 km2, the lane model, the heights and every position test. The grey test decides if this question comes back. See `STAGE4_GREY_TEST.md` "Decision points".
 
@@ -69,10 +71,10 @@ Every number comes from a tool in `tools/` and is kept in `base/facts.json` and 
 | 7 | **Jamna paar** | Bittu's home. The river as the class line. The basti and exile in Act 4. | 0.88 |  | 0.44 | 13.1 | Act 2 |
 | 8 | **South spine** | Hospitals and waiting. Nizamuddin. The fast road south and west. | 0.94 |  |  | 7.7 | Act 2 |
 | 9 | **Hauz Khas and Mehrauli** | Ruins, water, forest and nightlife. The rich at play. | 1.00 | 0.06 |  | 6 | Act 3 |
-| 10 | **Airport road** | The way out of the city. Dhaula Kuan, NH-48, hotels, smuggling, the runway. | 0.31 | 0.38 | 0.13 | 7.9 | Act 2 |
-| 11 | **Gurugram** | New money. Glass. The heist. | 0.56 |  | 0.31 | 4.6 | Act 2 |
+| 10 | **Airport road** | The way out of the city. Dhaula Kuan, NH-48, hotels, smuggling, the runway. | 0.31 | 0.38 | 0.25 | 7.7 | Act 2 |
+| 11 | **Gurugram** | New money. Glass. The heist. | 0.56 |  | 0.31 | 4.8 | Act 2 |
 | 12 | **The Ridge** | The dark edge of the city. A 5 km forest road over the crest, Malcha Mahal, two ruins, the giant statue. | 0.25 |  | 0.06 | 7.2 | Act 3 |
-| | **Total** | | **9.63** | **1.00** | **1.56** | **81.4** | |
+| | **Total** | | **9.63** | **1.00** | **1.69** | **81.4** | |
 
 "Frame" is the outline of the district on the map, backdrop included. The frames add up to less than the map box because the corridors between far blocks are thin.
 
@@ -93,9 +95,9 @@ Tier is a floor, not a ceiling. Your note of 16:44: more detail can be added to 
 |---|---|---|
 | Dense walkable | 9.63 km2 in 67 blocks | Sum of the block list |
 | Mission sets | 1.00 km2 in 8 blocks | Sum of the block list |
-| Hero strips | 1.56 km2 in 7 blocks | Sum of the block list |
-| Drive-through roads, inside the pilot | 106.6 km of main road, centreline. I expect about 80 km after curation closes streets that only serve backdrop | Measured from the pilot graph (trunk, primary, secondary, tertiary). The pilot has 468.3 km of street in all |
-| Drive-through roads, outside the pilot | 82.7 km, the Upper Ridge Road included | Sketch lines, times 1.06 |
+| Hero strips | 1.69 km2 in 7 blocks | Sum of the block list |
+| Drive-through roads, inside the pilot | 106.6 km of main road, centreline. I expect about 80 km after curation closes streets that only serve backdrop | Measured from the pilot graph (trunk, primary, secondary, tertiary). The pilot has 468.9 km of street in all |
+| Drive-through roads, outside the pilot | 81.8 km, the Upper Ridge Road included | Sketch lines, times 1.06 |
 | Backdrop | The rest of the district frames (81.4 km2 in all, river included), less the tiers and road corridors | Estimate |
 
 For comparison: Watch Dogs 2 has about 11 km2 of land. GTA IV's Liberty City is about 16 km2. Los Santos city is 20 to 25 km2. Kalesh has 9.63 km2 walkable inside a city you can drive across in 13 to 15 minutes.
@@ -159,7 +161,6 @@ Other roads that matter:
 | Aurobindo Marg | 3.8 |
 | Lodhi Road | 3.6 |
 | Mathura Road | 3.2 |
-| Airport road | 2.3 |
 | Zakir Hussain Marg | 2.2 |
 | Mother Teresa Crescent | 2.2 |
 | Akbar Road | 2.1 |
@@ -173,6 +174,7 @@ Other roads that matter:
 | Safdarjung Road | 1.4 |
 | Max Mueller Marg | 1.3 |
 | Subramania Bharti Marg | 1.3 |
+| Airport road | 1.3 |
 | Loha Pul | 1.3 |
 | Shahjahan Road | 1 |
 | Raisina Hill | 0.9 |
@@ -414,7 +416,7 @@ Acceptance for that task:
 | Ridge crest | 245 | one ground model |
 | Ridge, north end | 250 | one ground model |
 | Lal Kot ridge | 251 | one ground model |
-| Mehmaanpur | 254 | one ground model |
+| Mehmaanpur | 256 | one ground model |
 | Aravalli rise, MG Road | 271 | one ground model |
 
 What the real data shows: the Ridge is high along its whole length and highest at its north end. Its south end by Dhaula Kuan is as high as the forest crest. Mehmaanpur on NH-48 sits on rock at over 250 m. The Aravalli rise along MG Road is the highest ground in the game. The airport lies on a plain 20 to 30 m below the ridges round it.
@@ -429,7 +431,7 @@ The ground value is from the one ground model. The height above or below it is a
 | Barapullah elevated road | 208 | +8 to 12 m for 4 km, two ramps only* |
 | Moti Bagh flyover | 231 | +7 m* |
 | Dhaula Kuan interchange | 246 | 3 levels: road, loops +8 m, Metro +16 m* |
-| Mehmaanpur flyover | 251 | +8 m, NH-48 over the airport road* |
+| Mehmaanpur flyover | 254 | +8 m, NH-48 over the airport road* |
 | T3 departures ramp | 222 | +9 m* |
 | Cyber City underpasses | 237 | -6 m, three in a row* |
 | IIT flyover | 223 | +7 m* |

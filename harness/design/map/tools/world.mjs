@@ -153,6 +153,16 @@ export const EDGES = [
 // Virtual corridor nodes: MAH = Mahipalpur junction on NH-48, WED = the wedding venue on MG Road.
 // 2026-11-16 (owner): MAH moved from 0.45 to 0.55 of the way (about 400 m further out along the expressway), so NH-48 is squeezed evenly either side of it and bends gently.
 export const VIRTUAL = { MAH: ['dk', 'border', 0.55], WED: ['qutub', 'mallmile', 0.42] };
+// step 3 (the stitch, 2026-11-16): PLAY ANCHORS. Where a place of a mission leg or a timed trip stands on the final road map (game km), for the places the district
+// batches seated somewhere else than the signed sketch: the six Gurugram blocks beside NH-48, Terminal 3 and the apron of the designed airport, the dhaba, Shehnai Farms,
+// the Seva hospital, Bittu's home in Kiran Mohalla, the Bela basti. The anchors of A above are NOT changed: they also place the layout warp, and moving them would move
+// every road of the south-west again. Routes and drive times on the final map use playPos(). To reverse: empty PLAY.
+export const PLAY = {
+  border: [-6.168, -5.14], tower9: [-6.578, -6.19], hub: [-6.716, -6.312], sector99: [-7.19, -6.99], mallmile: [-6.24, -6.672],
+  t3: [-7.262, -3.3], apron: [-7.5, -3.2], MAH: [-5.3, -3.765], WED: [-4.22, -6.268], farmhouse: [-3.4, -5.6], seva: [-1.3, -3.78], hkv: [-2.3, -4.49],
+  home: [3.43, 1.47], market_w: [3.627, 1.709], bela: [3.44, 2.56], jln: [0.08, -3.567], gymkhana: [-2.3, -1.52], bungalow: [-1.118, -0.846], malcha: [-3.59, -0.32], ridge_mid: [-3.62, 1.38],
+};
+export function playPos(id) { return PLAY[id] || vpos(id, 'new'); }
 export function vpos(id, layout = 'new') {
   if (VIRTUAL[id]) { const [a, b, t] = VIRTUAL[id]; return along(a, b, t, layout); }
   return pos(id, layout);
