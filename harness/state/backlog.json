@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T22:06:41.371Z",
+  "updated": "2026-11-16T22:06:44.697Z",
   "phases": [
     {
       "id": "P0",
@@ -9949,7 +9949,8 @@
         "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
         "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
         "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward",
-        "73 legs driven, 0 not found; each with its vehicle and its design, road map and driven minutes"
+        "73 legs driven, 0 not found; each with its vehicle and its design, road map and driven minutes",
+        "Travel budget: the legs over the limit are printed; for M01 leg 2 and M21 leg 1 the alternative start is driven too and both numbers are shown"
       ],
       "deps": [
         "P2-192",

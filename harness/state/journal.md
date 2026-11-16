@@ -1452,3 +1452,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 03:33 promise PR-4 added (by P2-126): Long grey drives run once per task at the end; builders iterate with bake gates and short spot drives
 - 2026-11-17 03:33 mentor message mmwjt8m33 handled: Rule now: short spot checks while working, the long drives once at the end of each task. The heights builder was told; written in decisions and knowledge.
 - 2026-11-17 03:36 [P2-194] edited: accept+
+- 2026-11-17 03:36 [P2-194] edited: accept+
