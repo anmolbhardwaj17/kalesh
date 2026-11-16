@@ -2,7 +2,7 @@
 // F8 on; looking with the arrow keys alone and with cursor movement alone; W at the default, Shift and Ctrl speeds with a
 // frame time window while the tiles stream (no frame over 100 ms); the top view (T) at 50 m and 1500 m and back; the
 // place list (M) by a number key, by arrows plus Enter and by a click; then every listed place in turn: each jump has
-// its ring attached (no holes) within 3 s; F8 off at ITO drops the vehicle on a lane at grade, standing still.
+// its ring attached (no holes) within 3 s (judged in a quiet window, P2-189); F8 off at ITO drops the vehicle on a lane at grade, standing still.
 const S = window.__sim;
 const D = window.__game.debug;
 const problems = [];
@@ -11,11 +11,14 @@ const fly = () => D.state().fly;
 const key = (k, down) => D.fly('key', down === undefined ? { key: k } : { key: k, down });
 const wrap = (a) => { let v = a; while (v > Math.PI) v -= 2 * Math.PI; while (v < -Math.PI) v += 2 * Math.PI; return v; };
 const r1 = (v) => Math.round(v * 10) / 10;
-// Known slow place (P2-183 report): the Pragati Maidan ring takes 3.2 to 3.9 s alone and 4.7 s with a second game
-// page running, all of it in the worker side tile prepare of its tunnel tiles (about 835,000 infra kit triangles in
-// the ring); more parallel reads, high priority reads and a bigger attach burst did not change it. Its own follow-up
-// task brings it under 3 s; until then it has 8 s (every other place keeps 3 s).
-const SLOW_MS = { 'Pragati Maidan': 8000 };
+// Every jump has 3 s (P2-189: the Pragati Maidan ring was 3.3 s, its tunnel light pass is now 2x cheaper). A jump time
+// is a perf number, so it is judged only in a quiet window (P2-108, harness/bin/perfwindow.mjs): the 1 minute load is
+// read before and after each jump, and a jump over the limit while the load was over kit.config.json perfWindow
+// quietLoad is printed as not judged (another lane's bake or check shares the CPU), never failed.
+const LIMIT_MS = 3000;
+const PW = window.__perfWindow || null;
+const notJudged = [];
+let loadMax = 0;
 
 await S.frames(3);
 if (!D.state().world) return S.failed('no streamed city (this scenario needs the pilot tiles)');
@@ -80,14 +83,19 @@ async function jumpTo(i, label) {
   const page = Math.floor(i / 10);
   for (let k = 0; k < 4 && f.menu.page !== page; k++) f = await key(f.menu.page < page ? 'Right' : 'Left');
   if (f.menu.page !== page) { problems.push(`${label}: could not turn the list to page ${page + 1}`); return null; }
+  const load0 = PW ? PW.load() : null;
   await key(String((i % 10 + 1) % 10));
   try {
     await S.until(() => fly().lastJump?.name === names[i] && fly().loading === '', { sim: 15, label });
   } catch (e) { problems.push(e.message); return null; }
   const j = fly().lastJump;
-  const limit = SLOW_MS[names[i]] ?? 3000;
-  if (!(j.ready && j.ms <= limit)) problems.push(`${names[i]}: ring ready ${j.ready} after ${j.ms} ms (limit ${limit})`);
-  return j;
+  const load = PW ? Math.max(load0 ?? 0, PW.load()) : null;
+  if (load != null) loadMax = Math.max(loadMax, load);
+  const busy = PW && load > PW.config.quietLoad;
+  if (!j.ready) problems.push(`${names[i]}: ring not ready after ${j.ms} ms`);
+  else if (j.ms > LIMIT_MS && busy) notJudged.push(`${names[i]}: ${j.ms} ms at load ${load} (limit ${PW.config.quietLoad})`);
+  else if (j.ms > LIMIT_MS) problems.push(`${names[i]}: ring ready after ${j.ms} ms (limit ${LIMIT_MS}${load != null ? `, load ${load}` : ''})`);
+  return { ...j, load, burst: fly().world.lastBurst };
 }
 
 // ---- speeds over the middle of the map (north from Mandi House): W at the default, Shift and Ctrl, a frame time
@@ -152,13 +160,14 @@ for (const [h, tol, waitS] of [[50, 4, 10], [1500, 40, 60]]) {
   if (fly().menu.open) problems.push('the list stayed open after a jump');
 }
 
-// ---- every place: open the list, turn to its page, press its number
+// ---- every place: open the list, turn to its page, press its number (after a wait for a quiet window, at most 90 s)
 out.jumps = {};
+if (PW) out.window = await PW.waitQuiet();
 const shots = new Set(['India Gate', 'Red Fort', 'Chandni Chowk', 'ITO crossing and flyover']);
 for (let i = 0; i < names.length; i++) {
   const j = await jumpTo(i, `jump to ${names[i]}`);
   if (!j) continue;
-  out.jumps[names[i]] = { ms: j.ms, ready: j.ready, tiles: fly().world.tiles };
+  out.jumps[names[i]] = { ms: j.ms, ready: j.ready, tiles: fly().world.tiles, load: j.load, readMs: j.burst?.readMs != null ? Math.round(j.burst.readMs) : null, frames: j.burst?.frames ?? null };
   if (shots.has(names[i])) { await S.frames(5); await S.shot(`fly_place_${names[i].toLowerCase().replace(/[^a-z]+/g, '_').replace(/_$/, '')}`); }
 }
 
@@ -183,5 +192,11 @@ if (!(Math.abs(p?.speed ?? 99) < 1)) problems.push(`the vehicle moves at ${p?.sp
 if (!p?.grounded) problems.push('the vehicle is not on the ground after the drop');
 if (fly().current) problems.push('the fly camera is still the current camera');
 await S.shot('fly_dropped');
+{
+  const ms = Object.values(out.jumps).map((j) => j.ms).sort((a, b) => a - b);
+  out.jumpMs = { n: ms.length, max: ms[ms.length - 1] ?? null, median: ms[Math.floor(ms.length / 2)] ?? null, limit: LIMIT_MS, loadMax, notJudged };
+  S.log('jumps', JSON.stringify(out.jumpMs));
+  if (notJudged.length) S.log('NOT JUDGED (busy machine):', notJudged.join('; '));
+}
 S.log(JSON.stringify(out));
 return problems.length ? S.failed(problems.join('; '), out) : S.ok(out);

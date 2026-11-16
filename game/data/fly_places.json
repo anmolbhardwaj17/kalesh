@@ -33,6 +33,7 @@
     { "id": "hauz_khas", "name": "Hauz Khas", "lat": 28.5494, "lon": 77.2001 },
     { "id": "qutb_minar", "name": "Qutub Minar", "lat": 28.52442, "lon": 77.18545 },
     { "id": "karol_bagh", "name": "Karol Bagh", "lat": 28.64401, "lon": 77.18852 },
-    { "id": "kashmere_gate", "name": "Kashmere Gate", "lat": 28.66745, "lon": 77.22825 }
+    { "id": "kashmere_gate", "name": "Kashmere Gate", "lat": 28.66745, "lon": 77.22825 },
+    { "id": "cyber_city", "name": "Cyber City (grey frame)", "x": -6026.0, "z": 6654.0, "_note": "P2-189: a world point of the frame bake (the grey drivable test's Cyber City hub, the end of harness/data/fixtures/grey_routes.json); outside the pilot tiles, so only the grey world lists it. P2-200 writes the grey place list." }
   ]
 }

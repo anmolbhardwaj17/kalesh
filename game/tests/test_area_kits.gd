@@ -436,10 +436,11 @@ func test_rooms_neighbouring_shops_differ_and_bazaars_vary() -> void:
 			if not grid.has(key):
 				grid[key] = []
 			(grid[key] as Array).append(i)
+		var fl := Rooms.floors(bays)
 		for i in bays.size():
 			if int(bays[i].cls) != Rooms.SHOP:
 				continue
-			for j: int in Rooms.neighbours(bays, grid, i):
+			for j: int in Rooms.neighbours(bays, grid, i, fl):
 				pairs += 1
 				if int(bays[j].code) == int(bays[i].code):
 					same += 1
@@ -458,10 +459,9 @@ func test_rooms_neighbouring_shops_differ_and_bazaars_vary() -> void:
 	print("    rooms: %d shops, %d neighbour pairs, %d alike, %d kinds in all, best 60 m bazaar stretch %d kinds (%s)" % [shops, pairs, same, kinds_seen.size(), best_kinds, best_at])
 	t.ok(shops > 20 and pairs > 10, "the test tiles have shops side by side (%d shops, %d pairs)" % [shops, pairs])
 	t.ok(same == 0, "no two neighbouring shops show the same room (%d of %d pairs alike)" % [same, pairs])
-	# The 60 m rule is checked on a bazaar street built here, not on the test tiles: a room is drawn from the bay's
-	# position, its height included, so a rebake that moves the ground draws again, and the two test tiles hold only a
-	# few bazaar shops in any 60 m box (6 kinds before the one ground model, 5 after it, P2-188). A real bazaar street
-	# has shops on both sides: 2 rows of 20 bays of 3 m, 8 m apart, at 12 places and heights.
+	# The 60 m rule is checked on a bazaar street built here, not on the test tiles: the two test tiles hold only a few
+	# bazaar shops in any 60 m box. A real bazaar street has shops on both sides: 2 rows of 20 bays of 3 m, 8 m apart,
+	# at 12 places and heights.
 	var least := 99
 	for k in 12:
 		var ox := -4000.0 + 733.0 * float(k)
@@ -482,11 +482,50 @@ func test_rooms_neighbouring_shops_differ_and_bazaars_vary() -> void:
 			if not sgrid.has(key):
 				sgrid[key] = []
 			(sgrid[key] as Array).append(i)
+		var sfl := Rooms.floors(street)
 		for i in street.size():
-			for j: int in Rooms.neighbours(street, sgrid, i):
+			for j: int in Rooms.neighbours(street, sgrid, i, sfl):
 				t.ok(codes[j] != codes[i], "no two neighbouring shops of the built street show the same room")
 	print("    rooms: a 60 m bazaar street of 40 shops built at 12 places shows %d kinds or more" % least)
 	t.ok(least >= 6, "at least 6 room kinds in a 60 m bazaar street (%d)" % least)
+
+
+func test_rooms_keep_their_choice_when_only_the_ground_moves() -> void:
+	# P2-190 acceptance: a ground-only rebake changes no room choice. A ground change lifts or drops each building as a
+	# whole, so every bay of the test tiles is moved by a ground-like shift of its column (a few metres, varying over
+	# the map; the same for every floor of a column, as for one building), and once by one shift for all. Every room
+	# code stays; the floor index of every bay stays.
+	var lib := _lib()
+	var bays_n := 0
+	var floors_up := 0
+	for path: String in TEST_TILES:
+		var tile := _tile(path)
+		if not tile.ok:
+			continue
+		var bays := _room_bays(tile, lib)
+		var before := Rooms.assign(bays)
+		var fl0 := Rooms.floors(bays)
+		for shift: int in 2:
+			var moved := []
+			for b: Dictionary in bays:
+				var m := b.duplicate()
+				var x := float(b.x)
+				var z := float(b.z)
+				m.y = float(b.y) + (2.4 * sin(x / 37.0) + 1.7 * cos(z / 53.0) - 0.9 if shift == 0 else -3.15)
+				moved.append(m)
+			var after := Rooms.assign(moved)
+			var fl1 := Rooms.floors(moved)
+			var changed := 0
+			for i in bays.size():
+				if after[i] != before[i] or fl1[i] != fl0[i]:
+					changed += 1
+			t.ok(changed == 0, "%s: no room changes when the ground moves (%s; %d of %d bays changed)" % [path.get_file(), "by place" if shift == 0 else "all at once", changed, bays.size()])
+		bays_n += bays.size()
+		for f: int in fl0:
+			if f > 0:
+				floors_up += 1
+	print("    rooms: %d bays kept their rooms under a ground shift, %d of them above a column's lowest floor" % [bays_n, floors_up])
+	t.ok(bays_n > 100 and floors_up > 20, "the test tiles have bays on several floors (%d bays, %d above the first)" % [bays_n, floors_up])
 
 
 func test_rooms_goods_follow_the_trade_and_data_round_trips() -> void:

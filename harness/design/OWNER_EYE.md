@@ -46,7 +46,7 @@ Every builder brief for a look task, every verifier and every look audit reads t
 - Close range counts: every surface the player can walk up to (doors, shutters, gates, walls, signs) is judged at 1.5 to 3 m against dated photos and Watch Dogs 2; a kit that only looks fine from the road is not done (2026-11-15).
 - Close range counts for landmarks too (2026-11-15): every landmark and hero building is checked at 1 to 3 m and 10 m against close-up photos: carved lettering and inscriptions, mouldings, stone joints, weathering, steps and plaques. Flat panels on a monument fail.
 - Buildings fit their district (2026-11-15): no old-city or generic residential blocks in Lutyens Delhi or the Central Vista; each district uses its own building set, and districts blend over a transition belt, never a hard line or salt-and-pepper mix.
-- Owner screenshot notes of 2026-11-14 and 15 as rules (P2-084; each is a line of the benchmark board rule register, harness/data/benchmark_rules.json, so the board critic checks it on every view):
+- Owner screenshot notes of 2026-11-14 and 15 as rules (P2-084; each is a line of the benchmark board rule register, the rows with a `board` entry in the rule registry harness/data/rules.json, so the board critic checks it on every view):
   - Planting looks planted by people and grown by nature: hedges follow the walk or bed edge loosely, never straight or zigzag double rows; trees vary in species, size and colour; paving bands follow the walk; plants are rooted in their soil, never floating.
   - Water reflects what is above it and has depth and an edge; never a flat opaque plane.
   - Golden hour is warm light on a neutral scene, not an orange frame; a dry road at night is matte, never a glossy sheet.
@@ -63,3 +63,5 @@ Every builder brief for a look task, every verifier and every look audit reads t
   5. **A view passes only when it is Delhi enough and finished enough.** One high score never makes up for the other.
 - Everything inside the playable edge is reachable (owner 2026-11-16: "if it's open world, people can go there even if there's nothing to do; it can be just a forest"): on foot, by bike and by car off-road, with no invisible walls inside the edge. Empty ground is open nature (forest, scrub, fields, ruins here and there), not a no-go zone. Only real walls, buildings, fences and water may stop a player, and each must be visible.
 - No road ends without a visible reason at its end (a junction, a gate, a wall, a closed arm), and nothing inside the playable edge is "skyline only": skyline is only for things beyond the edge (owner 2026-11-16, Lok Kalyan Marg and the Ghazipur landfill).
+- No road face may lie below the ground by more than 5 cm; the ground is always cut and filled to the road, never over it (owner 2026-11-16, the Rani Jhansi ramp shot).
+- A road reads as one surface: smooth continuous edges, width changes tapered, no steps, notches or slivers (owner 2026-11-16, the Pusa Road shot).

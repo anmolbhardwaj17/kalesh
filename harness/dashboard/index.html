@@ -70,6 +70,13 @@
   .chip.ok, .chip.ready, .chip.done, .chip.playable, .chip.polished { color: var(--cyan); border-color: rgba(126,226,168,.3); background: rgba(126,226,168,.05); }
   .review { margin-top: 8px; font-size: 13px; }
   .chip.fail, .chip.redo, .chip.blocked { color: var(--lantern); border-color: rgba(255,95,86,.35); background: rgba(255,95,86,.06); }
+  .chip.partial { color: var(--lantern); border-color: rgba(255,95,86,.35); background: rgba(255,95,86,.06); border-style: dashed; }
+  .debt { border: 1px solid rgba(255,95,86,.35); border-radius: 10px; padding: 10px 14px; margin: 18px 0 14px; }
+  .debt summary { cursor: pointer; padding: 2px 0 6px; }
+  .debt table { width: 100%; border-collapse: collapse; }
+  .debt td { padding: 6px 8px 6px 0; vertical-align: top; border-top: 1px solid rgba(255,255,255,.06); }
+  .debt td:first-child { white-space: nowrap; font-family: var(--mono, monospace); }
+  .debt .chain { white-space: nowrap; }
   .chip.doing, .chip.received, .chip.building, .chip.active { color: var(--sodium); border-color: rgba(242,163,58,.35); background: rgba(242,163,58,.06); }
   .signoffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
   .signoff { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--night); }
@@ -154,6 +161,9 @@
   .perf tr:last-child td { border-bottom: none; }
   .perf th:first-child, .perf td:first-child { text-align: left; font-family: var(--sans); font-size: 13px; }
   .perf td.ms { color: var(--bone); }
+  .perf.rules th, .perf.rules td { text-align: left; white-space: normal; vertical-align: top; font-family: var(--sans); }
+  .perf.rules td:first-child { min-width: 260px; max-width: 640px; } .perf.rules td:first-child .small { margin-top: 3px; color: var(--bone); }
+  .perf.rules td:nth-child(3) { white-space: nowrap; }
   .perf td.ms b { font-weight: 500; color: var(--white); }
   .perf td.dim, .perf .sub { color: var(--dim); }
   .perf td.warn b { color: var(--sodium); } .perf td.fail b { color: var(--lantern); }
@@ -204,6 +214,7 @@
       <button data-tab="tasks">Tasks</button>
       <button data-tab="perf">Performance</button>
       <button data-tab="map">Map health</button>
+      <button data-tab="rules">Rules<span class="badge" id="rulesBadge" hidden></span></button>
       <button data-tab="messages">Messages<span class="badge" id="msgBadge" hidden></span></button>
       <button data-tab="journal">Journal</button>
     </nav>
@@ -214,6 +225,7 @@
     <section data-panel="tasks" id="p-tasks" hidden></section>
     <section data-panel="perf" id="p-perf" hidden></section>
     <section data-panel="map" id="p-map" hidden></section>
+    <section data-panel="rules" id="p-rules" hidden></section>
     <section data-panel="messages" hidden>
       <h2>Message Claude</h2>
       <p class="muted">Claude reads new messages before it starts its next task, then replies here. You can also type straight into the Claude Code terminal.</p>
@@ -369,7 +381,7 @@ function renderSide() {
   const tile = (n, total, label) => `<div class="count"><strong>${n}<span class="muted small"> / ${total}</span></strong><span class="small muted">${label}</span><div class="bar"><i style="width:${(100 * n / Math.max(1, total)).toFixed(1)}%"></i></div></div>`;
   $('#counts').innerHTML = tile(core.playable, core.total, `${W}s playable`)
     + tile(side.playable, side.total, `optional ${W}s playable`)
-    + `<div class="count" style="grid-column:1/-1"><strong>${p.tasksDone}<span class="muted small"> / ${p.tasksTotal}</span></strong><span class="small muted">planned tasks done or skipped (${p.tasksTotal - p.tasksDone} open)</span><div class="bar"><i style="width:${(100 * p.tasksDone / Math.max(1, p.tasksTotal)).toFixed(1)}%"></i></div></div>`;
+    + `<div class="count" style="grid-column:1/-1"><strong>${p.tasksDone}<span class="muted small"> / ${p.tasksTotal}</span></strong><span class="small muted">planned tasks done or skipped (${p.tasksTotal - p.tasksDone} open${p.tasksPartial ? `, of them <b style="color:var(--lantern)">${p.tasksPartial} partial</b>: debt, not done` : ''})</span><div class="bar"><i style="width:${(100 * p.tasksDone / Math.max(1, p.tasksTotal)).toFixed(1)}%"></i></div></div>`;
   $('#lanterns').innerHTML = S.phases.map((ph) => `<li class="${esc(ph.status)}"><span class="orb"></span>${esc(ph.id)} ${esc(ph.name)}</li>`).join('');
   // The game is Godot: no page to open. The play command launches the stable copy of a verified commit (playcopy.mjs); Refresh builds the newest verified one.
   const pl = S.play || {};
@@ -380,6 +392,9 @@ function renderSide() {
   $('#needsBadge').hidden = !need; $('#needsBadge').textContent = need;
   const unread = S.inbox.filter((m) => !m.ack).length;
   $('#msgBadge').hidden = !unread; $('#msgBadge').textContent = unread;
+  // P2-124: rules nothing enforces yet.
+  const notEnforced = (S.rules && S.rules.status && S.rules.status.not_enforced) || 0;
+  $('#rulesBadge').hidden = !notEnforced; $('#rulesBadge').textContent = notEnforced;
 }
 
 // Badge = every open card the owner can make right now (has a prompt, not uploaded yet, or asked for again), so it drops with each upload.
@@ -475,6 +490,47 @@ function agentsBlock() {
   return `<h2>Agents now</h2><div class="agents" id="agentsNow">${rows || '<div class="none">No agents running</div>'}</div>`;
 }
 
+// Processes (P2-142): what is running for this repo right now (harness/bin/procs.mjs): the agents above plus every registered
+// process with its purpose and age, and what the reaper would remove (left-overs of finished tasks).
+const ageWord = (s) => (s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min`);
+function processesBlock() {
+  const P = S.processes || { live: [], leftovers: [] };
+  const ag = (S.agents || []).map((a) => `<div class="ag" data-proc="agent-${esc(a.name)}"><b>${esc(ROLE_WORD[a.role] || a.role)}</b> &middot; ${esc(a.task || 'no task')} &middot; ${esc(a.what || 'working')} &middot; <span class="muted">${esc(LANE_WORD[a.lane] || a.lane)}, ${esc(spent(a.since))}</span></div>`);
+  const pr = (P.live || []).map((p) => `<div class="ag" data-proc="${p.pid}"><b>${esc(p.purpose)}</b> &middot; ${esc(p.task || 'no task')} &middot; <span class="muted">${esc(p.lane)} checkout, ${esc(ageWord(p.ageS))}, pid ${p.pid}${p.children.length ? `, running ${esc(p.children.join(', '))}` : ''}</span></div>`);
+  const lo = (P.leftovers || []).map((k) => `<div class="ag" data-proc-leftover="${k.pid}" style="color:var(--lantern)"><b>Left over</b> &middot; ${esc(k.name)}${k.children ? ` (+${k.children})` : ''} &middot; ${esc(k.reason)} <span class="muted">(procs.mjs reap --yes removes it)</span></div>`);
+  const rows = [...ag, ...pr, ...lo].join('');
+  return `<h2>Processes</h2><div class="agents" id="processesNow">${rows || '<div class="none">Nothing running</div>'}${P.error ? `<div class="none">${esc(P.error)}</div>` : ''}</div>`;
+}
+
+// Debt (P2-129): tasks merged below their bar. Not progress: they are out of the done count, and the phase gate fails
+// while any is open. Each row shows the follow-up chain that brings it to the bar.
+function debtBlock() {
+  const d = S.debt || [];
+  if (!d.length) return '';
+  const legacy = d.filter((x) => x.legacy).length;
+  const rows = d.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.title)}<div class="small muted">${esc(x.reason)}</div></td><td class="chain">${x.chain.map((c) => `${esc(c.id)} ${chip(c.status)}`).join(' <span class="muted">then</span> ') || '<span class="muted">no follow-up</span>'}</td><td class="small muted">${x.legacy ? 'legacy' : `lane ${esc(x.lane)}`}</td></tr>`).join('');
+  const open = !openDetails.has('closed-debt');
+  return `<details class="debt" id="debtList" data-key="debt"${open ? ' open' : ''}><summary><strong style="color:var(--lantern)">Debt: ${d.length} partial task${d.length === 1 ? '' : 's'}</strong> <span class="small muted">merged below the bar, follow-ups listed</span></summary><p class="small muted" style="margin:0 0 6px">Merged below the bar. Not counted as done; the phase gate fails until each one's follow-up brings it to the bar.${legacy ? ` ${legacy} are legacy (from the 15 Nov audit): their follow-ups wait for the golden street gate, so they do not hold new work.` : ''} New look work in a lane waits while that lane has a partial of its own.</p><table><thead><tr><td class="small muted">Task</td><td class="small muted">What</td><td class="small muted">Follow-up</td><td class="small muted">Counts</td></tr></thead><tbody>${rows}</tbody></table></details>`;
+}
+
+// Forced dependencies (P2-130): tasks that started or closed with --force-deps, with the reason given.
+function forcedDepsBlock() {
+  const f = S.forcedDeps || [];
+  if (!f.length) return '';
+  const rows = f.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.title)}<div class="small muted">${x.forced.map((r) => `${esc(r.cmd)} over ${esc(r.deps.join(', '))}: ${esc(r.reason)}`).join('; ')}</div></td><td class="small muted">${chip(x.status)}</td></tr>`).join('');
+  return `<details class="debt" id="forcedDeps" data-key="forced-deps"><summary><strong style="color:var(--lantern)">Dependencies overridden: ${f.length} task${f.length === 1 ? '' : 's'}</strong> <span class="small muted">started or closed with --force-deps</span></summary><table><tbody>${rows}</tbody></table></details>`;
+}
+
+// Promises (P2-132): things the replies promised ("from now on ...") that are not true yet, with age and the tasks that make
+// them true. Oldest first. An entry leaves the list only with `task.mjs promise kept`.
+function promisesBlock() {
+  const p = S.promises || [];
+  if (!p.length) return '';
+  const rows = p.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.text)}${x.msg ? `<div class="small muted">answer to message ${esc(x.msg)}</div>` : ''}</td><td class="chain">${x.tasks.map((t) => `${esc(t.id)} ${t.status === 'rule' ? '<span class="muted">rule</span>' : chip(t.status)}`).join(' ')}${x.ready ? '<div class="small" style="color:var(--lantern)">every task done: confirm it</div>' : ''}</td><td class="small muted" style="white-space:nowrap">${x.ageDays} d</td></tr>`).join('');
+  const open = !openDetails.has('closed-promises');
+  return `<details class="debt" id="promisesList" data-key="promises"${open ? ' open' : ''}><summary><strong style="color:var(--lantern)">Promises: ${p.length} not yet true</strong> <span class="small muted">oldest ${Math.max(...p.map((x) => x.ageDays))} d</span></summary><p class="small muted" style="margin:0 0 6px">Things the replies promised that stay on this list until they are true. Each is tied to the task or rule that makes it true.</p><table><thead><tr><td class="small muted">Id</td><td class="small muted">Promise</td><td class="small muted">Made true by</td><td class="small muted">Age</td></tr></thead><tbody>${rows}</tbody></table></details>`;
+}
+
 function renderOverview() {
   const rep = S.report;
   let v = '<div class="verify">No verification run yet. Claude runs it during Phase 0, right after the hook contract.</div>';
@@ -487,8 +543,12 @@ function renderOverview() {
   const shots = S.shots.slice(0, 12).map((s) => `<figure data-src="/shots/${encodeURIComponent(s.name)}?t=${s.t}" data-name="${esc(s.name)}"><img loading="lazy" src="/shots/${encodeURIComponent(s.name)}?t=${s.t}" alt="${esc(s.name)}"><figcaption>${esc(s.name.replace(/\.png$/, ''))} <span class="muted">new ${ago(s.first || s.t)}</span></figcaption></figure>`).join('');
   const pt = S.phases.filter((p) => p.status === 'done' && p.playtest && p.playtest.length).slice(-1)[0];
   return `${pt ? `<div class="playtest"><strong>${esc(pt.id)} is ready for you to play.</strong> <span class="muted">Open "Play latest build", then check the list in Needs you.</span></div>` : ''}
+    ${debtBlock()}
+    ${promisesBlock()}
+    ${forcedDepsBlock()}
     ${signoffBlock()}
     ${agentsBlock()}
+    ${processesBlock()}
     <h2>Verification</h2>${v}
     ${liveStrip()}
     <div class="cols"><div><h2>Recent work</h2><ul class="journal">${S.journal.slice(-10).reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Nothing yet</li>'}</ul></div>
@@ -597,11 +657,12 @@ function renderTasks() {
   return S.phases.map((p) => {
     const list = S.tasks.filter((t) => t.phase === p.id);
     const done = list.filter((t) => t.status === 'done' || t.status === 'skipped').length;
+    const partial = list.filter((t) => t.status === 'partial').length;
     const key = `ph-${p.id}`; const open = openDetails.has(key) || (p.status === 'active' && !openDetails.has('closed-' + key));
-    return `<details class="phase" data-key="${key}" ${open ? 'open' : ''}><summary>${esc(p.id)} ${esc(p.name)} ${chip(p.status)} <span class="muted small">${list.length ? `${done}/${list.length} done` : 'planned when it starts'}</span></summary>
+    return `<details class="phase" data-key="${key}" ${open ? 'open' : ''}><summary>${esc(p.id)} ${esc(p.name)} ${chip(p.status)} <span class="muted small">${list.length ? `${done}/${list.length} done${partial ? `, ${partial} partial` : ''}` : 'planned when it starts'}</span></summary>
       <div class="muted small" style="padding:0 14px 10px">${esc(p.goal)}</div>
       ${list.map((t) => { const k = `t-${t.id}`; return `<div class="task"><details data-key="${k}" ${openDetails.has(k) ? 'open' : ''}><summary><span class="tid">${esc(t.id)}</span><span style="flex:1">${esc(t.title)}</span>${chip(t.status)}</summary>
-        <div class="detail"><div class="muted small">${esc(t.agent || 'builder')}, attempts ${t.attempts || 0}${t.commit ? `, commit ${esc(t.commit)}` : ''}</div><p>${esc(t.desc)}</p>${t.accept?.length ? `<ol>${t.accept.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}${t.summary ? `<p><strong>Result:</strong> ${esc(t.summary)}</p>` : ''}${t.notes?.length ? `<p class="muted small">${t.notes.map(esc).join('<br>')}</p>` : ''}</div></details></div>`; }).join('')}
+        <div class="detail"><div class="muted small">${esc(t.agent || 'builder')}, attempts ${t.attempts || 0}${t.commit ? `, commit ${esc(t.commit)}` : ''}</div><p>${esc(t.desc)}</p>${t.accept?.length ? `<ol>${t.accept.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}${t.summary ? `<p><strong>Result:</strong> ${esc(t.summary)}</p>` : ''}${t.partial && !t.partial.closedAt ? `<p style="color:var(--lantern)"><strong>Partial (debt):</strong> ${esc(t.partial.reason)}. Follow-up ${esc(t.partial.followup || '?')}.</p>` : ''}${t.notes?.length ? `<p class="muted small">${t.notes.map(esc).join('<br>')}</p>` : ''}</div></details></div>`; }).join('')}
     </details>`;
   }).join('');
 }
@@ -611,15 +672,38 @@ function renderMessages() {
   return S.inbox.map((m) => `<div class="msg"><div class="muted small">${ago(m.ts)}, ${esc(m.source || 'dashboard')}</div><div style="white-space:pre-wrap">${esc(m.text)}</div>${m.ack ? `<div class="reply"><div class="muted small">Claude, ${ago(m.ack.ts)}</div>${esc(m.ack.reply)}${m.ack.tasks?.length ? `<div class="muted small">Tasks: ${esc(m.ack.tasks.join(', '))}</div>` : ''}</div>` : '<div class="muted small" style="margin-top:6px">Waiting for Claude to read it.</div>'}</div>`).join('');
 }
 
+// The rule registry (P2-124): every rule that nothing enforces yet, in red, and the rules a task will put a check on.
+// The list comes from /api/rules (loaded when the tab opens, then once a minute while it is open).
+let rulesData = null; let rulesAt = 0;
+async function loadRules() {
+  try { const r = await fetch('/api/rules', { cache: 'no-store' }); rulesData = await r.json(); rulesAt = Date.now(); if (tab === 'rules') render(true); } catch { /* the next state poll retries */ }
+}
+function renderRules() {
+  if (!rulesData || Date.now() - rulesAt > 60000) { if (!rulesData) { loadRules(); return '<h2>Rules</h2><div class="empty">Loading the rule registry.</div>'; } loadRules(); }
+  const d = rulesData;
+  if (d.error) return `<h2>Rules</h2><div class="empty">${esc(d.error)}</div>`;
+  const st = d.status || {};
+  const row = (r) => `<tr><td><code>${esc(r.id)}</code><div class="small">${esc(r.text)}</div></td><td class="small muted">${esc(r.class.replace(/_/g, ' '))}</td><td class="small muted">${esc(r.src)}</td><td>${r.status === 'pending' ? `<span class="chip doing">${esc(r.task)}</span>` : '<span class="chip fail">not enforced</span>'}${r.judgedBy ? `<div class="small muted">by eye: ${esc(r.judgedBy)}</div>` : ''}</td></tr>`;
+  const table = (list) => `<div class="perfwrap"><table class="perf rules"><thead><tr><th>Rule</th><th>Class</th><th>Source</th><th>Check</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`;
+  const not = d.open.filter((r) => r.status === 'not_enforced');
+  const pend = d.open.filter((r) => r.status === 'pending');
+  const tasks = Object.entries(d.pendingByTask || {}).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<span class="chip doing">${esc(t)} ${n}</span>`).join(' ');
+  return `<h2>Rules</h2><p class="small">Every rule of the rule files is a row of <code>harness/data/rules.json</code> with the check that enforces it. <b>${d.total}</b> rules: <span class="chip ok">${st.enforced || 0} enforced</span> <span class="chip doing">${st.pending || 0} pending a check</span> <span class="chip fail">${st.not_enforced || 0} not enforced</span></p>
+    <p class="muted small" style="margin:0 0 8px">Not enforced means no script, scenario, bake gate or critic question checks the rule: only someone reading by eye can catch a break. Pending means a task in the backlog builds its check. Run <code>node harness/bin/rules.mjs list --status not_enforced</code> for the same list.</p>
+    <h2 style="color:var(--lantern)">Not enforced (${not.length})</h2>${not.length ? table(not) : '<div class="empty">None. Every rule has a check or a task.</div>'}
+    <h2>Pending a check (${pend.length})</h2><p class="small">${tasks}</p>${pend.length ? table(pend) : '<div class="empty">None.</div>'}`;
+}
+
 function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
 
 const panels = {
-  overview: [() => ({ so: S.signoffs, ag: S.agents, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
+  overview: [() => ({ debt: S.debt, pr2: S.promises, so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
   needs: [() => ({ r: S.requests, f: needsFilter, k: needsKind, p: S.phases.map((p) => p.playtest), n: S.notices }), renderNeeds, '#p-needs'],
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases }), renderTasks, '#p-tasks'],
   perf: [() => S.perf, renderPerf, '#p-perf'],
   map: [() => S.mapHealth, renderMap, '#p-map'],
+  rules: [() => ({ r: S.rules, at: rulesAt }), renderRules, '#p-rules'],
   messages: [() => S.inbox, renderMessages, '#p-messages'],
   journal: [() => S.journal, renderJournal, '#p-journal'],
 };

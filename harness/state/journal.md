@@ -1331,4 +1331,62 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 13:02 [P2-204] deps now: P2-195
 - 2026-11-16 13:02 [P2-206] deps now: P2-200, P2-204
 - 2026-11-16 13:02 [P2-192] edited: accept+
-- 2026-11-16 16:16 mentor message mmwj5252t handled: Cloudflare quick tunnel running to the dashboard, guarded by the access key; the link was given in the terminal.
+- 2026-11-16 14:48 [P2-191] done: The whole map as one drivable grey world: frame bake stage from final_network.json, pilot untouched, 67 joins within 0.007 m, position tests, --grey; rules and gates MESH-06 (walls) and MESH-07 (stacked roads), level junctions only through ramps (26 known, may only shrink); grey_core_drive passes both ways three times. Three attempts: a Fable usage stop, underpass walls, then a Kashmere Gate level fault. Orchestrator read the Kashmere Gate before and after and the drive shots.
+- 2026-11-16 14:48 [P2-190] start (attempt 1): Ground model follow-ups: stable room hash, rail embankments as structures
+- 2026-11-16 14:48 [P2-193] start (attempt 1): Grey test 3: exits, closed arms, side closures and backdrop lanes; the map edge and reach checks
+- 2026-11-16 14:48 [P2-189] start (attempt 1): Fly mode: Pragati Maidan jump under 3 s, and restore the 3 s limit in the scenario
+- 2026-11-16 16:04 [P2-194] edited: accept+
+- 2026-11-16 16:05 [P2-127] deps now: -
+- 2026-11-16 16:05 [P2-129] deps now: -
+- 2026-11-16 16:05 [P2-130] deps now: P2-129
+- 2026-11-16 16:05 [P2-131] deps now: P2-130, P2-124
+- 2026-11-16 16:05 [P2-114] deps now: -
+- 2026-11-16 16:05 [P2-097] deps now: -
+- 2026-11-16 16:05 [P2-124] deps now: -
+- 2026-11-16 16:05 [P2-132] deps now: P2-130
+- 2026-11-16 16:05 [P2-142] deps now: -
+- 2026-11-16 16:06 [P2-192] edited: accept+
+- 2026-11-16 16:06 mentor message mmwj4ou9v handled: Right, the ground covers part of that closed ramp. Sent to the closures builder to fix now, plus a rule and a bake check that no road face is ever below the ground; the heights task must pass it too.
+- 2026-11-16 16:06 [P2-192] edited: accept+
+- 2026-11-16 16:06 mentor message mmwj4p8nn handled: Agreed: stepped edges and a stray line. Sent to the closures builder to fix where it comes from, with a rule and a bake check for edge steps and slivers across the whole map; the heights task must pass it too.
+- 2026-11-16 16:09 [P2-204] edited: accept+
+- 2026-11-16 16:09 mentor message mmwj4sgy4 handled: Photo sweep added to the all-checks task. Ready to drive most likely tomorrow morning, 17 November.
+- 2026-11-16 17:16 [P2-190] done: Rail embankments are structures (96 false road dips under rail bridges at grade, least headroom 5.52 m), rooms chosen by floor index never height (test), gedtm30 out of the pilot sources; pilot 0843e0b15ceb80, frame 00feb6e6da163e. Orchestrator read the Kashmere Gate before and after. Real designed underpasses (Minto Bridge, Tilak Bridge) to come back in P2-192.
+- 2026-11-16 17:16 [P2-192] edited: accept+
+- 2026-11-16 17:16 [P2-124] start (attempt 1): Rule registry: every rule a row with its check; rules nothing enforces are shown
+- 2026-11-16 17:27 [P2-189] done: Fly jumps under 3 s: the tunnel kit scans on grids (byte identical output), every pilot jump under 3 s on a quiet window (Pragati Maidan 1.8 s), 3 s limit restored, grey jumps 71 to 132 ms. Orchestrator read the grey ITO fly shot. A boot flake (game not ready after a Godot import) logged as P2 bug.
+- 2026-11-16 17:27 [P2-216] added: Boot flake: the game sometimes never says ready right after a Godot import or test step
+- 2026-11-16 17:27 [P2-216] start (attempt 1): Boot flake: the game sometimes never says ready right after a Godot import or test step
+- 2026-11-16 17:58 [P2-124] done: Rule registry: 266 rules (91 enforced, 76 pending, 99 not enforced) with checks, coverage of the eight rule files 0 unmapped, validate clean, Rules tab with not-enforced in red. Orchestrator read the tab.
+- 2026-11-16 17:58 [P2-097] start (attempt 1): task.mjs phase-edit: change a phase name, goal, exit lines and planned flag
+- 2026-11-16 18:09 [P2-097] done: task.mjs phase-edit (name, goal, exit lines, planned flag) with 6 tests; npm test, typecheck, quick 12/12; orchestrator reran the tests after merging main.
+- 2026-11-16 18:09 [P2-142] start (attempt 1): Process registry and reaper: every agent and shell registered with its task and purpose
+- 2026-11-16 18:38 [P2-142] done: Process registry, safe reaper (dry run by default, only proven leftovers of finished tasks), task.mjs done reaps, Processes view. 11 tests with fake processes; quick 12/12. Orchestrator read the Processes view and reran the tests after merging main. Polish: the Processes block repeats the Agents now lines.
+- 2026-11-16 18:38 [P2-114] start (attempt 1): Task state off task branches: no more backlog and journal merge conflicts
+- 2026-11-16 19:02 [P2-114] done: Task state in one shared state tree in the git common dir, pushed to main by every writer under a lock; task branches carry code and docs only. Test: three branches merged in a row with no state conflict and nothing lost. Orchestrator reran the test after merging main and switched the loop to it.
+- 2026-11-16 19:02 [P2-129] start (attempt 1): task.mjs partial state: one open partial per lane, gates fail on open partials
+- 2026-11-16 19:38 [P2-216] done: Boot deadlock (worker loading a parked vehicle model waited on the main thread) fixed by warming parked models on the main thread; verify reports, samples and retries a hung boot. 30 of 30 boot-heavy runs after test:godot ok; quick 22/22.
+- 2026-11-16 19:38 [P2-217] added: Audit worker paths that create renderer resources (interior images, plot and landmark builders); give shoot and lookproof the boot hang sample and retry
+- 2026-11-16 19:38 [P2-217] start (attempt 1): Audit worker paths that create renderer resources (interior images, plot and landmark builders); give shoot and lookproof the boot hang sample and retry
+- 2026-11-16 20:08 [P2-129] done: Partial task state, debt list, gates fail on open partials; 8 tests, quick 12/12; orchestrator reran tests after merging main and marked the 13 legacy partials.
+- 2026-11-16 20:08 [P2-021] partial (legacy): Area pass merged at about 7 after three rounds; gaps in P2-116 (follow-up P2-116, lane main)
+- 2026-11-16 20:08 [P2-035] partial (legacy): Road surfaces merged at about 7; footpaths, old city lanes, decal layer, speed breakers in P2-091 (follow-up P2-091, lane main)
+- 2026-11-16 20:08 [P2-037] partial (legacy): Vegetation merged at about 6.5 to 7; photo side by sides, balcony plants, grass, cost in P2-102 (follow-up P2-102, lane main)
+- 2026-11-16 20:08 [P2-038] partial (legacy): Plot edges merged at about 7; CP F band row, residential plots, lawns, asphalt wear in P2-094 (follow-up P2-094, lane main)
+- 2026-11-16 20:09 [P2-054] partial (legacy): 12 of 20 vehicle models at about 7; spacing, wear, LODs in P2-096 (follow-up P2-096, lane main)
+- 2026-11-16 20:09 [P2-056] partial (legacy): Shop interiors merged at about 7; grazing streaks, glass reflection, night exposure in P2-092 (follow-up P2-092, lane main)
+- 2026-11-16 20:09 [P2-075] partial (legacy): Street lights at about 7.4 after three attempts; light density and old city main street in P2-088 (follow-up P2-088, lane main)
+- 2026-11-16 20:09 [P2-082] partial (legacy): Doors at about 7.3; lamps, wall tiling, shell walls, grille in P2-095 (follow-up P2-095, lane main)
+- 2026-11-16 20:09 [P2-095] partial (legacy): Doors round 2 at about 7.5; facets, night windows, busiest street cost in P2-100 (follow-up P2-100, lane main)
+- 2026-11-16 20:09 [P2-096] partial (legacy): Vehicles round 2 at about 7; heavy vehicles, draw calls, paint, parking widths in P2-101 (follow-up P2-101, lane main)
+- 2026-11-16 20:09 [P2-100] partial (legacy): Doors round 3 at about 7.7; kit shading cost over budget and last door gaps in P2-103 (follow-up P2-103, lane main)
+- 2026-11-16 20:09 [P2-103] partial (legacy): Kit shading cost and doors at about 7.7; last cost cut and weed patches in P2-104 (follow-up P2-104, lane main)
+- 2026-11-16 20:09 [P2-106] partial (legacy): Far landmarks fixed for India Gate and Rashtrapati Bhavan; floating bases at 2.5 km, Red Fort saturation in P2-116 (follow-up P2-116, lane main)
+- 2026-11-16 20:09 [P2-130] start (attempt 1): task.mjs enforces dependencies, and a new approach after a failed round
+- 2026-11-16 20:18 [P2-130] done: Deps enforced at start and done with a journaled override, a new approach required after a failed look round, deps-report (P2-021, P2-052). 9 tests, quick 12/12; orchestrator reran tests after merging main.
+- 2026-11-16 20:19 [P2-132] start (attempt 1): Promises list: every 'from now on' reply is tracked until it is true
+- 2026-11-16 20:58 promise PR-1 added (by P2-136, P2-040): A look critic checks the pilot against current photos and the Watch Dogs 2 bar every few tasks and makes its own fix tasks
+- 2026-11-16 20:58 promise PR-2 added (by P2-137): Every builder, verifier and critic uses the reality scores (REALITY_MATCH.md): real photos, side by side, a score on 8 lines
+- 2026-11-16 20:58 promise PR-3 added (by P2-139): I own the look call to the written standard (score 8, the Watch Dogs 2 bar, the owner's checklist); partial work merges only when clearly better with every gap a named follow-up
+- 2026-11-16 20:58 [P2-132] done: Promises list with inbox-ack gate, dashboard block with age; 5 tests, quick 12/12; orchestrator read the block, reran tests after merging main and backfilled the three promises.
+- 2026-11-16 20:58 [P2-131] start (attempt 1): Acceptance templates by task type, attached by task.mjs; weak open tasks fixed

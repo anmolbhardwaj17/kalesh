@@ -58,9 +58,16 @@ function snap(x, z, heading, reach = 60, maxTurn = Math.PI / 3) {
 }
 
 const spawns = {};
+const TILE_IDS = new Set(JSON.parse(fs.readFileSync(path.join(TILES, 'index.json'), 'utf8')).tiles.map((t) => t.id));
 for (const [id, pin] of Object.entries(PINS.pins)) {
   const w = geoToWorld(pin.lat, pin.lon);
   const s = snap(w.x + offX, w.z + offZ, (pin.headingDeg * Math.PI) / 180);
+  // a pin outside this tile set (kashmere_gate_isbt, P2-191: only the frame tile set holds it) has no spawn here
+  const tileId = `${Math.floor((w.x + offX) / 250)}_${Math.floor((w.z + offZ) / 250)}`;
+  if (!s && !TILE_IDS.has(tileId)) {
+    console.log(`spawn pin ${id}: outside these tiles (${tileId}), left out`);
+    continue;
+  }
   if (!s) throw new Error(`spawn pin ${id}: no lane within 60 m in its direction`);
   spawns[id] = { lane: s.id, at: r3(s.at), heading: Math.round(s.heading * 1e4) / 1e4, offM: Math.round(s.d * 100) / 100, _s: s };
 }

@@ -117,6 +117,7 @@ export class GodotDebugClient {
     if (msg.type === 'snapshot') {
       this.snapshot = msg;
       this.snapshots += 1;
+      this.lastSnapshotAt = Date.now();
       for (const e of msg.events || []) this.events.push(e);
       if (this.events.length > 1000) this.events.splice(0, this.events.length - 1000);
       for (const f of this.listeners) f(msg);

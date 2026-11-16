@@ -109,6 +109,9 @@ func _init(parent: Node3D, dir: String, data: Dictionary, ground := {}) -> void:
 	materials["paint_lines"] = paint
 	PlotKit.warm()
 	models_on = not ("--vehicle-models=off" in OS.get_cmdline_user_args())
+	# the parked models load here on the main thread, never first on a tile worker (P2-216: that hung the boot)
+	if models_on:
+		VehicleSet.warm("parked")
 	for kind: String in PlotKit.VEHICLES:
 		var list := []
 		for v in int(PlotKit.VEHICLES[kind]):

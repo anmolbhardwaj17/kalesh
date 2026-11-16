@@ -21,13 +21,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { boardRules } from './rules_lib.mjs';
 import { jobOf, checkViews, checkRecord, rankGaps, changedViews, batches, replayMatch, taskDrafts, LINES, LINE_TEXT, hourOf, HOURS } from '../../tools/benchmark/board.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const FILES = {
   views: path.join(ROOT, 'harness', 'data', 'benchmark.json'),
   complaints: path.join(ROOT, 'harness', 'data', 'benchmark_complaints.json'),
-  rules: path.join(ROOT, 'harness', 'data', 'benchmark_rules.json'),
+  // the rule registry (P2-124); the critic's register is its rows with a `board` entry (rules_lib.mjs boardRules)
+  rules: path.join(ROOT, 'harness', 'data', 'rules.json'),
   jobs: path.join(ROOT, 'harness', 'data', 'benchmark_jobs.json'),
   realityJobs: path.join(ROOT, 'harness', 'data', 'reality_jobs.json'),
   realityRefs: path.join(ROOT, 'harness', 'data', 'reality_refs.json'),
@@ -146,7 +148,7 @@ function gitChanged(base) {
 }
 
 function criticBrief(run, n, keys, total) {
-  const rules = readJ(FILES.rules, { rules: [] }).rules || [];
+  const rules = boardRules(readJ(FILES.rules, { rules: [] }));
   const byLine = Object.fromEntries(LINES.map((l) => [l, rules.filter((r) => r.line === l && r.by !== 'not_board' && r.by !== 'view')]));
   const sheets = keys.map((k) => `- ${k.key}: ${rel(path.join(runDir(run), 'sheets', `${k.key}.jpg`))} (${k.view.class}, ${k.view.tier}, ${k.view.time || 'day'}: ${k.view.what})`);
   return `# Benchmark board critic, run ${run}, batch ${n} of ${total}

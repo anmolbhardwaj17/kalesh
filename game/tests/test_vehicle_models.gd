@@ -114,3 +114,20 @@ func test_traffic_footprint_overlap() -> void:
 	t.near(Traffic._box_overlap(a, touching, 0.0), 0.5, 1e-4, "a car 3.5 m behind overlaps by 0.5 m")
 	t.ok(Traffic._box_overlap(a, beside, 0.0) == 0.0, "a car in the next lane does not overlap")
 	t.ok(Traffic._box_overlap(a, crossing, 0.0) > 0.0, "a car across the nose overlaps")
+
+
+## P2-216: the parked models load on the main thread before a tile worker can ask (a load on a worker hung the boot).
+## warm() loads every delivered id of the parked table, and a pick afterwards is a cache hit (no load on the caller).
+func test_warm_loads_every_parked_model_on_this_thread() -> void:
+	var ids := VehicleSet.warm("parked")
+	var want := {}
+	for kind: String in (VehicleSet.data().parked as Dictionary):
+		for kit: String in (VehicleSet.data().parked[kind] as Dictionary):
+			for id: String in (VehicleSet.data().parked[kind][kit] as Dictionary):
+				if not id.begins_with("_") and not VehicleModels.model(id).is_empty():
+					want[id] = true
+	t.ok(ids.size() == want.size(), "warm loaded %d of the %d delivered parked models" % [ids.size(), want.size()])
+	for id: String in ids:
+		var t0 := Time.get_ticks_usec()
+		var m := VehicleModels.model(id)
+		t.ok(not m.is_empty() and Time.get_ticks_usec() - t0 < 5000, "%s is cached after warm" % id)

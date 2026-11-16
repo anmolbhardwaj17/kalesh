@@ -427,7 +427,7 @@ static func stripe_code(c: Color) -> float:
 ## A ceiling run (tceils): the soffit, a light row down the middle, and the variant's jet fans and message signs.
 ## `mouths`: the plan points of the Pragati Maidan tunnel's mouths (infra.gd gathers them from every tile's TUN-T1
 ## headwalls), for its inauguration garlands near them.
-static func ceiling(base: KitMesh, near: KitMesh, c: Dictionary, lines: Array = [], mouths := PackedVector2Array()) -> void:
+static func ceiling(base: KitMesh, near: KitMesh, c: Dictionary, lines: Array = [], mouths := PackedVector2Array(), line_index := {}) -> void:
 	var pts := K.points(c.p, 6)
 	var n := pts.size()
 	if n < 2:
@@ -464,7 +464,7 @@ static func ceiling(base: KitMesh, near: KitMesh, c: Dictionary, lines: Array = 
 				_shade(f.soffit, w0 * e0 / 4.0), _shade(f.soffit, w1 * e0 / 4.0), _shade(f.soffit, w1 * e1 / 4.0), _shade(f.soffit, w0 * e1 / 4.0), Vector3.DOWN)
 	base.use("main", "matte")
 	# the light grey concrete road under it (owner photos 02 and 03)
-	Paint.road(base, c, lines, mouths)
+	Paint.road(base, c, lines, mouths, line_index)
 	# two continuous LED strip lines along the soffit near each upper wall edge (every tunnel and underpass), mounted on
 	# it just past the curve (owner photos 02 and 03): 25 cm wide, 4 cm deep, in the tunnel's glow material (bright
 	# enough to bloom at any hour, fading into the tunnel's haze)

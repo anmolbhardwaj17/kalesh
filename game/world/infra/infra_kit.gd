@@ -77,8 +77,10 @@ static func build(recs: Dictionary, origin: Vector3) -> Dictionary:
 		Tunnel.wall(tun.base, tun.near, twalls[wi], med[wi])
 	TunnelNose.noses(tun.base, twalls)
 	var tlines: Array = recs.get("tlines", [])
+	# the lane lines' segments and their plan grid, once for every ceiling run of the tile (P2-189)
+	var line_index := TunnelPaint.line_index(tlines) if not tlines.is_empty() else {}
 	for c: Dictionary in recs.get("tceils", []):
-		Tunnel.ceiling(tun.base, tun.near, c, tlines, recs.get("tmouths", PackedVector2Array()))
+		Tunnel.ceiling(tun.base, tun.near, c, tlines, recs.get("tmouths", PackedVector2Array()), line_index)
 	var labels := []
 	for h: Dictionary in recs.get("theads", []):
 		TunnelMouth.head(tun.base, tun.near, h)

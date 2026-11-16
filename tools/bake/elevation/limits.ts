@@ -35,10 +35,13 @@ export const ROAD_OVER_RAIL_M = RAIL_HEADROOM_M + DECK_DEPTH;
 export const RAIL_DECK_DEPTH_M = 1.5;
 export const RAIL_OVER_ROAD_M = HEADROOM + RAIL_DECK_DEPTH_M;
 /**
- * A railway bridge over a road stands on an embankment: the rail is this far above the ground model there (the
- * 60 m smoothing flattens a 15 m wide embankment away). The road dips for the rest, as Minto Road does.
+ * A railway bridge over a road stands on an embankment, a structure on the one ground (P2-190, map design rule 7
+ * "structures are not ground"; the one ground has no embankments in it): the rail top is this far over the highest
+ * ground along the bridge (railbridge.ts railBridgeLevel), the road's headroom, the rail deck and 0.3 m to spare, so
+ * a road at grade under it keeps its clearance and never dips. Before P2-190 it was 4.5 m over the higher bank and
+ * the road dipped 2.3 to 2.6 m in a cut (Minto Road, Kashmere Gate).
  */
-export const RAIL_EMBANKMENT_M = 4.5;
+export const RAIL_EMBANKMENT_M = RAIL_OVER_ROAD_M + 0.3;
 /** Deck over water: the underside of a bridge stays this far above the water (flood level and a margin). */
 export const WATER_CLEARANCE_M = 2.5;
 export const DECK_OVER_WATER_M = WATER_CLEARANCE_M + DECK_DEPTH;
