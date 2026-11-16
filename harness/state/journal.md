@@ -1357,3 +1357,11 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 17:27 [P2-189] done: Fly jumps under 3 s: the tunnel kit scans on grids (byte identical output), every pilot jump under 3 s on a quiet window (Pragati Maidan 1.8 s), 3 s limit restored, grey jumps 71 to 132 ms. Orchestrator read the grey ITO fly shot. A boot flake (game not ready after a Godot import) logged as P2 bug.
 - 2026-11-16 17:27 [P2-216] added: Boot flake: the game sometimes never says ready right after a Godot import or test step
 - 2026-11-16 17:27 [P2-216] start (attempt 1): Boot flake: the game sometimes never says ready right after a Godot import or test step
+- 2026-11-16 17:58 [P2-124] done: Rule registry: 266 rules (91 enforced, 76 pending, 99 not enforced) with checks, coverage of the eight rule files 0 unmapped, validate clean, Rules tab with not-enforced in red. Orchestrator read the tab.
+- 2026-11-16 17:58 [P2-097] start (attempt 1): task.mjs phase-edit: change a phase name, goal, exit lines and planned flag
+- 2026-11-16 18:09 [P2-097] done: task.mjs phase-edit (name, goal, exit lines, planned flag) with 6 tests; npm test, typecheck, quick 12/12; orchestrator reran the tests after merging main.
+- 2026-11-16 18:09 [P2-142] start (attempt 1): Process registry and reaper: every agent and shell registered with its task and purpose
+- 2026-11-16 18:38 [P2-142] done: Process registry, safe reaper (dry run by default, only proven leftovers of finished tasks), task.mjs done reaps, Processes view. 11 tests with fake processes; quick 12/12. Orchestrator read the Processes view and reran the tests after merging main. Polish: the Processes block repeats the Agents now lines.
+- 2026-11-16 18:38 [P2-114] start (attempt 1): Task state off task branches: no more backlog and journal merge conflicts
+- 2026-11-16 19:02 [P2-114] done: Task state in one shared state tree in the git common dir, pushed to main by every writer under a lock; task branches carry code and docs only. Test: three branches merged in a row with no state conflict and nothing lost. Orchestrator reran the test after merging main and switched the loop to it.
+- 2026-11-16 19:02 [P2-129] start (attempt 1): task.mjs partial state: one open partial per lane, gates fail on open partials

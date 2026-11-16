@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { PATHS, ROOT, config, readJSON, writeJSON, readJSONL, appendJSONL, appendJournal, nowISO, git, parseArgs, splitList, treeHash } from './lib.mjs';
+import { PATHS, ROOT, config, readJSON, writeJSON, readJSONL, appendJSONL, appendJournal, nowISO, git, parseArgs, splitList, treeHash, beginStateWrite, endStateWrite } from './lib.mjs';
 import { loadMilestones, scriptIds, phaseRequired, requiredMilestones, milestoneReasons } from './milestoneset.mjs';
 import { PHASE_FLAGS, DESIGN_EXIT, signoffByCommand, statusLines as signoffStatusLines, phaseReasons as signoffPhaseReasons, finalReasons as signoffFinalReasons } from './signoffs.mjs';
 import { ensureAllCopy, fullRunReasons, decideRetry, failedItems, changedSince, loadSharedPaths, retryFile } from './gatecheck.mjs';
@@ -15,7 +15,7 @@ const HELP = `Harness task CLI
   status [--json]                 Compact state: phase, counts, next task, inbox, blocked
   next                            Print the next task to work on, or a sentinel:
                                     RESUME <id>                a task was left in progress
-                                    PHASE_NEEDS_PLANNING <P>   active phase has no tasks: spawn planner
+                                    PHASE_NEEDS_PLANNING <P>   active phase has no tasks, or its planned flag is false: spawn planner
                                     PHASE_GATE <P>             all tasks done: run the phase gate
                                     STUCK <P>                  only blocked/waiting tasks remain
                                     ALL_PHASES_DONE            run: task.mjs gate --final
@@ -37,6 +37,10 @@ const HELP = `Harness task CLI
       [--agent builder|planner|content-writer|art-director] [--priority 1-5] [--kind feature|bug|polish|mentor|art|content] [--model fable]
   add-json <file>                 Add many tasks: [{phase,title,desc,accept[],deps[],agent,priority,kind,model?}]
   phase-add --id P8 --name "..." --goal "..." [--exit "a|b"] [--milestones L05,L06] [--after P7]
+  phase-edit <P> [--name "..."] [--goal "..."] [--exit "a|b"] [--exit-add "a|b"] [--planned false|true]
+                                  Change a phase that is not done (planner REPLAN); journals the change. --exit replaces the
+                                  exit list, --exit-add appends; both may repeat. --planned false makes next print
+                                  PHASE_NEEDS_PLANNING for it once active, even with seed tasks, until task.mjs planned <P>
   phase-done <P>                  Close a phase (all tasks done/skipped) and activate the next
   playtest <P> "item|item|..."    Set the playtest checklist the owner sees for a phase
   inbox [--all]                   Unacknowledged mentor messages (all with --all)
@@ -55,8 +59,24 @@ const HELP = `Harness task CLI
   log "text"                      Append a line to the journal
 `;
 
-const args = parseArgs(process.argv.slice(2), { repeat: ['accept', 'accept-add'] });
+const args = parseArgs(process.argv.slice(2), { repeat: ['accept', 'accept-add', 'exit', 'exit-add'] });
 const cmd = args._[0];
+
+// P2-114: every command that writes state runs as one state write: lock the state tree, sync it to main, change the files
+// there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
+// the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
+const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate']);
+let stateOpen = false;
+function landState(ok = true) {
+  if (!stateOpen) return;
+  stateOpen = false;
+  const what = [cmd, args._[1]].filter((x) => x && x !== true).join(' ').replace(/[^\w .:+-]/g, '').slice(0, 60);
+  try { endStateWrite({ ok, message: `state: ${what}` }); } catch (e) { process.stderr.write(`state: ${e.message}\n`); }
+}
+if (!READ_ONLY.has(cmd)) {
+  beginStateWrite(); stateOpen = true;
+  process.on('exit', (code) => landState(code === 0));
+}
 
 function loadBacklog() { return readJSON(PATHS.backlog); }
 function saveBacklog(b) { b.updated = nowISO(); writeJSON(PATHS.backlog, b); }
@@ -264,7 +284,15 @@ switch (cmd) {
     const st = loadState();
     saveState({ currentTask: null, lastTaskDone: t.id, tasksDoneSinceArtPass: (t.agent === 'art-director' ? 0 : (st.tasksDoneSinceArtPass || 0) + 1) });
     appendJournal(`[${t.id}] done: ${t.summary}`);
-    print(`done ${t.id}`); break;
+    print(`done ${t.id}`);
+    landState();
+    // Process registry (P2-142): reap what this task left running (its registered processes and orphan Godot, ffmpeg,
+    // Remotion or Chromium runs of its checkout). Only proven leftovers of this task; --no-reap skips it.
+    if (!args['no-reap']) {
+      try { await (await import('./procs.mjs')).reap({ task: t.id, yes: true, quiet: false, statuses: { [t.id]: 'done' }, log: (l) => print(l) }); }
+      catch (e) { print(`reap skipped: ${e.message}`); }
+    }
+    break;
   }
 
   case 'fail': {
@@ -396,6 +424,27 @@ switch (cmd) {
     b.phases.splice(after + 1, 0, p); saveBacklog(b); appendJournal(`phase added: ${p.id} ${p.name}`); print(`phase ${p.id} added`); break;
   }
 
+  case 'phase-edit': {
+    // Planner REPLAN (P2-097): change a phase's name, goal, exit lines or planned flag without hand-editing backlog.json.
+    const b = loadBacklog(); const pid = args._[1]; const p = b.phases.find((x) => x.id === pid);
+    if (!p) { console.error(`No phase ${pid}`); process.exit(2); }
+    if (p.status === 'done') { console.error(`phase ${pid} is done; add a new phase instead`); process.exit(2); }
+    const str = (v) => (v && v !== true ? String(v) : null);
+    let planned = null;
+    if ('planned' in args) {
+      planned = args.planned === true ? undefined : { true: true, false: false }[String(args.planned)]; // a bare --planned is refused
+      if (planned === undefined) { console.error('phase-edit --planned needs false or true'); process.exit(2); }
+    }
+    const changed = [];
+    if (str(args.name)) { p.name = str(args.name); changed.push('name'); }
+    if (str(args.goal)) { p.goal = str(args.goal); changed.push('goal'); }
+    if (str(args.exit)) { p.exit = splitList(args.exit, /\|/); changed.push('exit'); }
+    if (str(args['exit-add'])) { p.exit = [...(p.exit || []), ...splitList(args['exit-add'], /\|/)]; changed.push('exit+'); }
+    if (planned !== null) { p.planned = planned; changed.push(`planned ${planned}`); }
+    if (!changed.length) { console.error('phase-edit needs --name, --goal, --exit, --exit-add or --planned'); process.exit(2); }
+    saveBacklog(b); appendJournal(`phase ${pid} edited: ${changed.join(', ')}`); print(`phase ${pid} edited: ${changed.join(', ')}`); break;
+  }
+
   case 'phase-done': {
     const b = loadBacklog(); const pid = args._[1]; const p = b.phases.find((x) => x.id === pid);
     if (!p) { console.error(`No phase ${pid}`); process.exit(2); }
@@ -455,8 +504,9 @@ switch (cmd) {
     const off = args._[3] === 'off';
     if (off) delete p[flag]; else p[flag] = true;
     // The design sign-off flag brings its exit line (once); --exit-add adds any other line for any flag.
-    const line = args['exit-add'] && args['exit-add'] !== true ? String(args['exit-add']) : (flag === 'designSignoff' && !off ? DESIGN_EXIT : null);
-    if (line && !(p.exit || []).includes(line)) p.exit = [...(p.exit || []), line];
+    // --exit-add repeats (joined with '|' by parseArgs), so it is split here; each line is added once.
+    const lines = args['exit-add'] && args['exit-add'] !== true ? splitList(args['exit-add'], /\|/) : (flag === 'designSignoff' && !off ? [DESIGN_EXIT] : []);
+    for (const line of lines) if (!(p.exit || []).includes(line)) p.exit = [...(p.exit || []), line];
     saveBacklog(b); appendJournal(`phase ${pid}: ${flag} ${off ? 'off' : 'on'}`); print(`phase ${pid} ${flag} ${off ? 'off' : 'on'}`); break;
   }
 

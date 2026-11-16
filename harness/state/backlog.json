@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T11:57:58.208Z",
+  "updated": "2026-11-16T13:32:32.211Z",
   "phases": [
     {
       "id": "P0",
@@ -6122,14 +6122,18 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [
         "After merge, run the phase edits in harness/state/plan_P2-090_phase_edits.md, then delete that file.",
         "REPLAN 2026-11-16: harness/state/plan_P2-090_phase_edits.md was rewritten for the final map (P7, P8, P10 and P11 re-pointed, Karol Bagh out of P9, planned false for P6, P7, P8, P10, P11 and P13). P2-209 runs it after this merges and the owner has signed the map."
       ],
       "created": "2026-11-15T03:12:00.066Z",
-      "order": 320
+      "order": 320,
+      "started": "2026-11-16T12:28:26.259Z",
+      "done": "2026-11-16T12:39:33.199Z",
+      "summary": "task.mjs phase-edit (name, goal, exit lines, planned flag) with 6 tests; npm test, typecheck, quick 12/12; orchestrator reran the tests after merging main.",
+      "commit": "42273461"
     },
     {
       "id": "P2-098",
@@ -6875,12 +6879,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-15T12:26:32.284Z",
       "model": "sonnet",
-      "order": 310
+      "order": 310,
+      "started": "2026-11-16T13:08:38.560Z",
+      "done": "2026-11-16T13:32:23.139Z",
+      "summary": "Task state in one shared state tree in the git common dir, pushed to main by every writer under a lock; task branches carry code and docs only. Test: three branches merged in a row with no state conflict and nothing lost. Orchestrator reran the test after merging main and switched the loop to it.",
+      "commit": "1c1bc1d2"
     },
     {
       "id": "P2-115",
@@ -7123,7 +7131,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "REPLAN 2026-11-16: dep on P2-084 removed. Step 1 of the benchmark board is merged and holds benchmark_rules.json, which this task extends; step 2 of P2-084 now waits for the core system tasks (owner 2026-11-16), so the old dep made a cycle and nothing could start."
@@ -7131,7 +7139,10 @@
       "created": "2026-11-15T16:18:06.440Z",
       "model": "sonnet",
       "order": 230,
-      "started": "2026-11-16T11:46:47.112Z"
+      "started": "2026-11-16T11:46:47.112Z",
+      "done": "2026-11-16T12:28:17.769Z",
+      "summary": "Rule registry: 266 rules (91 enforced, 76 pending, 99 not enforced) with checks, coverage of the eight rule files 0 unmapped, validate clean, Rules tab with not-enforced in red. Orchestrator read the tab.",
+      "commit": "41b962bb"
     },
     {
       "id": "P2-125",
@@ -7239,12 +7250,13 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.441Z",
       "model": "sonnet",
-      "order": 280
+      "order": 280,
+      "started": "2026-11-16T13:32:32.211Z"
     },
     {
       "id": "P2-130",
@@ -7554,12 +7566,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "sonnet",
-      "order": 370
+      "order": 370,
+      "started": "2026-11-16T12:39:42.152Z",
+      "done": "2026-11-16T13:08:38.296Z",
+      "summary": "Process registry, safe reaper (dry run by default, only proven leftovers of finished tasks), task.mjs done reaps, Processes view. 11 tests with fake processes; quick 12/12. Orchestrator read the Processes view and reran the tests after merging main. Polish: the Processes block repeats the Agents now lines.",
+      "commit": "d8a9532b"
     },
     {
       "id": "P2-143",

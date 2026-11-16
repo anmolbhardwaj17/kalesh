@@ -154,6 +154,9 @@
   .perf tr:last-child td { border-bottom: none; }
   .perf th:first-child, .perf td:first-child { text-align: left; font-family: var(--sans); font-size: 13px; }
   .perf td.ms { color: var(--bone); }
+  .perf.rules th, .perf.rules td { text-align: left; white-space: normal; vertical-align: top; font-family: var(--sans); }
+  .perf.rules td:first-child { min-width: 260px; max-width: 640px; } .perf.rules td:first-child .small { margin-top: 3px; color: var(--bone); }
+  .perf.rules td:nth-child(3) { white-space: nowrap; }
   .perf td.ms b { font-weight: 500; color: var(--white); }
   .perf td.dim, .perf .sub { color: var(--dim); }
   .perf td.warn b { color: var(--sodium); } .perf td.fail b { color: var(--lantern); }
@@ -204,6 +207,7 @@
       <button data-tab="tasks">Tasks</button>
       <button data-tab="perf">Performance</button>
       <button data-tab="map">Map health</button>
+      <button data-tab="rules">Rules<span class="badge" id="rulesBadge" hidden></span></button>
       <button data-tab="messages">Messages<span class="badge" id="msgBadge" hidden></span></button>
       <button data-tab="journal">Journal</button>
     </nav>
@@ -214,6 +218,7 @@
     <section data-panel="tasks" id="p-tasks" hidden></section>
     <section data-panel="perf" id="p-perf" hidden></section>
     <section data-panel="map" id="p-map" hidden></section>
+    <section data-panel="rules" id="p-rules" hidden></section>
     <section data-panel="messages" hidden>
       <h2>Message Claude</h2>
       <p class="muted">Claude reads new messages before it starts its next task, then replies here. You can also type straight into the Claude Code terminal.</p>
@@ -380,6 +385,9 @@ function renderSide() {
   $('#needsBadge').hidden = !need; $('#needsBadge').textContent = need;
   const unread = S.inbox.filter((m) => !m.ack).length;
   $('#msgBadge').hidden = !unread; $('#msgBadge').textContent = unread;
+  // P2-124: rules nothing enforces yet.
+  const notEnforced = (S.rules && S.rules.status && S.rules.status.not_enforced) || 0;
+  $('#rulesBadge').hidden = !notEnforced; $('#rulesBadge').textContent = notEnforced;
 }
 
 // Badge = every open card the owner can make right now (has a prompt, not uploaded yet, or asked for again), so it drops with each upload.
@@ -475,6 +483,18 @@ function agentsBlock() {
   return `<h2>Agents now</h2><div class="agents" id="agentsNow">${rows || '<div class="none">No agents running</div>'}</div>`;
 }
 
+// Processes (P2-142): what is running for this repo right now (harness/bin/procs.mjs): the agents above plus every registered
+// process with its purpose and age, and what the reaper would remove (left-overs of finished tasks).
+const ageWord = (s) => (s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min`);
+function processesBlock() {
+  const P = S.processes || { live: [], leftovers: [] };
+  const ag = (S.agents || []).map((a) => `<div class="ag" data-proc="agent-${esc(a.name)}"><b>${esc(ROLE_WORD[a.role] || a.role)}</b> &middot; ${esc(a.task || 'no task')} &middot; ${esc(a.what || 'working')} &middot; <span class="muted">${esc(LANE_WORD[a.lane] || a.lane)}, ${esc(spent(a.since))}</span></div>`);
+  const pr = (P.live || []).map((p) => `<div class="ag" data-proc="${p.pid}"><b>${esc(p.purpose)}</b> &middot; ${esc(p.task || 'no task')} &middot; <span class="muted">${esc(p.lane)} checkout, ${esc(ageWord(p.ageS))}, pid ${p.pid}${p.children.length ? `, running ${esc(p.children.join(', '))}` : ''}</span></div>`);
+  const lo = (P.leftovers || []).map((k) => `<div class="ag" data-proc-leftover="${k.pid}" style="color:var(--lantern)"><b>Left over</b> &middot; ${esc(k.name)}${k.children ? ` (+${k.children})` : ''} &middot; ${esc(k.reason)} <span class="muted">(procs.mjs reap --yes removes it)</span></div>`);
+  const rows = [...ag, ...pr, ...lo].join('');
+  return `<h2>Processes</h2><div class="agents" id="processesNow">${rows || '<div class="none">Nothing running</div>'}${P.error ? `<div class="none">${esc(P.error)}</div>` : ''}</div>`;
+}
+
 function renderOverview() {
   const rep = S.report;
   let v = '<div class="verify">No verification run yet. Claude runs it during Phase 0, right after the hook contract.</div>';
@@ -489,6 +509,7 @@ function renderOverview() {
   return `${pt ? `<div class="playtest"><strong>${esc(pt.id)} is ready for you to play.</strong> <span class="muted">Open "Play latest build", then check the list in Needs you.</span></div>` : ''}
     ${signoffBlock()}
     ${agentsBlock()}
+    ${processesBlock()}
     <h2>Verification</h2>${v}
     ${liveStrip()}
     <div class="cols"><div><h2>Recent work</h2><ul class="journal">${S.journal.slice(-10).reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Nothing yet</li>'}</ul></div>
@@ -611,15 +632,38 @@ function renderMessages() {
   return S.inbox.map((m) => `<div class="msg"><div class="muted small">${ago(m.ts)}, ${esc(m.source || 'dashboard')}</div><div style="white-space:pre-wrap">${esc(m.text)}</div>${m.ack ? `<div class="reply"><div class="muted small">Claude, ${ago(m.ack.ts)}</div>${esc(m.ack.reply)}${m.ack.tasks?.length ? `<div class="muted small">Tasks: ${esc(m.ack.tasks.join(', '))}</div>` : ''}</div>` : '<div class="muted small" style="margin-top:6px">Waiting for Claude to read it.</div>'}</div>`).join('');
 }
 
+// The rule registry (P2-124): every rule that nothing enforces yet, in red, and the rules a task will put a check on.
+// The list comes from /api/rules (loaded when the tab opens, then once a minute while it is open).
+let rulesData = null; let rulesAt = 0;
+async function loadRules() {
+  try { const r = await fetch('/api/rules', { cache: 'no-store' }); rulesData = await r.json(); rulesAt = Date.now(); if (tab === 'rules') render(true); } catch { /* the next state poll retries */ }
+}
+function renderRules() {
+  if (!rulesData || Date.now() - rulesAt > 60000) { if (!rulesData) { loadRules(); return '<h2>Rules</h2><div class="empty">Loading the rule registry.</div>'; } loadRules(); }
+  const d = rulesData;
+  if (d.error) return `<h2>Rules</h2><div class="empty">${esc(d.error)}</div>`;
+  const st = d.status || {};
+  const row = (r) => `<tr><td><code>${esc(r.id)}</code><div class="small">${esc(r.text)}</div></td><td class="small muted">${esc(r.class.replace(/_/g, ' '))}</td><td class="small muted">${esc(r.src)}</td><td>${r.status === 'pending' ? `<span class="chip doing">${esc(r.task)}</span>` : '<span class="chip fail">not enforced</span>'}${r.judgedBy ? `<div class="small muted">by eye: ${esc(r.judgedBy)}</div>` : ''}</td></tr>`;
+  const table = (list) => `<div class="perfwrap"><table class="perf rules"><thead><tr><th>Rule</th><th>Class</th><th>Source</th><th>Check</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`;
+  const not = d.open.filter((r) => r.status === 'not_enforced');
+  const pend = d.open.filter((r) => r.status === 'pending');
+  const tasks = Object.entries(d.pendingByTask || {}).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<span class="chip doing">${esc(t)} ${n}</span>`).join(' ');
+  return `<h2>Rules</h2><p class="small">Every rule of the rule files is a row of <code>harness/data/rules.json</code> with the check that enforces it. <b>${d.total}</b> rules: <span class="chip ok">${st.enforced || 0} enforced</span> <span class="chip doing">${st.pending || 0} pending a check</span> <span class="chip fail">${st.not_enforced || 0} not enforced</span></p>
+    <p class="muted small" style="margin:0 0 8px">Not enforced means no script, scenario, bake gate or critic question checks the rule: only someone reading by eye can catch a break. Pending means a task in the backlog builds its check. Run <code>node harness/bin/rules.mjs list --status not_enforced</code> for the same list.</p>
+    <h2 style="color:var(--lantern)">Not enforced (${not.length})</h2>${not.length ? table(not) : '<div class="empty">None. Every rule has a check or a task.</div>'}
+    <h2>Pending a check (${pend.length})</h2><p class="small">${tasks}</p>${pend.length ? table(pend) : '<div class="empty">None.</div>'}`;
+}
+
 function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
 
 const panels = {
-  overview: [() => ({ so: S.signoffs, ag: S.agents, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
+  overview: [() => ({ so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
   needs: [() => ({ r: S.requests, f: needsFilter, k: needsKind, p: S.phases.map((p) => p.playtest), n: S.notices }), renderNeeds, '#p-needs'],
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases }), renderTasks, '#p-tasks'],
   perf: [() => S.perf, renderPerf, '#p-perf'],
   map: [() => S.mapHealth, renderMap, '#p-map'],
+  rules: [() => ({ r: S.rules, at: rulesAt }), renderRules, '#p-rules'],
   messages: [() => S.inbox, renderMessages, '#p-messages'],
   journal: [() => S.journal, renderJournal, '#p-journal'],
 };

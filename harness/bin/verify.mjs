@@ -316,7 +316,7 @@ async function runMilestone(browser, base, id) {
 }
 
 async function main() {
-  await (await import('./heavylock.mjs')).acquire(`verify ${mode}`);
+  await (await import('./heavylock.mjs')).acquire(`verify ${mode}${mode === 'milestone' ? ' ' + args.milestone : ''}${mode === 'only' ? ' ' + onlyPats.join(',').slice(0, 60) : ''}`);
   fs.mkdirSync(shotsDir, { recursive: true });
   console.log(`verify ${mode}${mode === 'milestone' ? ' ' + args.milestone : ''}${mode === 'only' ? ' ' + onlyPats.join(',') : ''}`);
   const BASE_URL = typeof args['base-url'] === 'string' ? String(args['base-url']).replace(/\/?$/, '/') : null;
