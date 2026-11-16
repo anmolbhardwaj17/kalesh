@@ -1295,3 +1295,10 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 10:02 order set: P2-214, P2-099, P2-039
 - 2026-11-16 10:07 [P2-184] done: Every map audit finding M1 to M14 mapped in AUDIT_PLAN.md ('Map audit map') to tasks, edits or decisions, using the final map's answers (planner, 2026-11-16).
 - 2026-11-16 10:07 [P2-191] start (attempt 1): Grey test 1 (core): the whole frame's roads baked into one drivable grey world
+- 2026-11-16 10:31 mentor message mmwisqdzf handled: Continuing: the grey test core goes on with Opus from the saved working tree; Fable resets at 2:30 tonight.
+- 2026-11-16 10:34 mentor message mmwist5ap handled: Up to 3 builders now, recorded as a mode; Fable only for the core tasks the rules name, the rest on Opus. Running: grey core (Opus), map leftovers (Opus), perf window (Opus).
+- 2026-11-16 10:34 mentor message mmwistdv3 handled: Up to 3 builders now, recorded as a mode; Fable only for the core tasks the rules name, the rest on Opus. Running: grey core (Opus), map leftovers (Opus), perf window (Opus).
+- 2026-11-16 10:37 mentor message mmwisxqwp handled: Agreed and made a map-wide rule: everything inside the edge reachable by foot, bike and car off-road, no invisible walls. P2-215 adds a road through the south plus the open Ridge forest, and fixes every other unreachable patch; the grey test waits for it.
+- 2026-11-16 10:38 mentor message mmwiszjus handled: Will run P2-215 on Fable today, as soon as the map leftovers task finishes (both edit the same map files, and three builders are already running). If Fable is still blocked by its own weekly limit, it runs on Opus.
+- 2026-11-16 10:46 mentor message mmwit97v8 handled: Added to P2-215 with two rules: no road ends without a visible reason, and nothing inside the edge is skyline only; Lok Kalyan Marg's area and the Ghazipur landfill and Akshardham ground become real, reachable places.
+- 2026-11-16 10:49 mentor message mmwitdpgq handled: Continuing; the grey test page will list the 10 to 15 spots worth driving closely.
