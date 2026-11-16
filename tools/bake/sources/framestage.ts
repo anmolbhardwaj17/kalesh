@@ -61,6 +61,7 @@ import { TILE_MARGIN_M, bakeTiles, bytesHash } from '../tile/write.ts';
 import type { TileRecord } from '../tile/write.ts';
 import type { TileIndex } from '../tile/tilesout.ts';
 import { writeElevation } from './elevationio.ts';
+import { bakeFrameEdges } from './frameedges.ts';
 import { padGeoBox, readGlo30File, readStageGround } from './ground.ts';
 import { writeLanes } from './lanesio.ts';
 import { runMeshStep, runTerrainStep } from './meshstage.ts';
@@ -485,6 +486,11 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
     }
   }
   if (report.steps.length) stepMs[report.steps[report.steps.length - 1] as string] = Math.round(clock.now() - tStep);
+  // the edge layer (P2-193) belongs to the tiles just written: closures, exits, gates, backdrop strips, the map edge
+  if (report.steps.includes('tiles')) {
+    const e = bakeFrameEdges(root, log);
+    report['roadUnderGround'] = e.summary['roadUnderGround'];
+  }
   finish();
   log(`[frame] whole bake in ${((clock.now() - t0) / 1000).toFixed(1)} s (${Object.entries(stepMs).map(([k, v]) => `${k} ${(v / 1000).toFixed(1)}`).join(', ')} s); ${findings.length} open findings for the later grey test tasks; report ${path.relative(root, reportFile)}`);
   return report;

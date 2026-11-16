@@ -21,6 +21,9 @@
 ##                            (P2-083, game/debug/material_probe.gd): every visible material with its library id, its
 ##                            share of the frame and its measured near detail, and the problems (flat, unregistered,
 ##                            no_wear, no_contact, no_depth, hard_edge, flush) with material, mesh, node and position
+##   edges {kind, near: [x, z], limit, sets}  the grey world's edge layer (P2-193): {info, sites: [{id, kind (exit, arm,
+##                            closure, gate, edge), name, barrier, x, y, z, dir, w, set, at, distM}]}; `sets` true opens
+##                            every mission set (the debug key), false shuts them
 ##   surface {points: [[x, z]]}  for each point a ray down from above everything against the colliders, and the highest
 ##                            drawn surface there: [{x, z, hit, colliderY, drawn, drawnY, material, gapM}]
 ##   watch {on}               starts ({on: true}) or stops ({on: false}) a per-tick record of the player against the drawn
@@ -107,6 +110,14 @@ func hook(a: Array) -> Dictionary:
 				var w: Dictionary = city.frame.geo_to_world(float(p.lat), float(p.lon))
 				out.append({"id": str(p.get("id", "")), "x": w.x, "z": w.z})
 			return {"ok": true, "result": out}
+		"edges":
+			# the grey world's edge layer (P2-193, game/world/systems/grey_edges.gd)
+			var ge: Node = city.get("grey_edges")
+			if ge == null:
+				return {"ok": false, "error": "city(edges): no edge layer (the grey world only, --grey)"}
+			if o.has("sets"):
+				ge.open_sets(bool(o.sets))
+			return {"ok": true, "result": {"info": ge.info(), "sites": ge.find(str(o.get("kind", "")), o.get("near", null), int(o.get("limit", 0)))}}
 		"surface":
 			var res := []
 			var ds := _surface(city)
