@@ -66,35 +66,137 @@ class Batch:
 		return a
 
 
+## The unit primitives are built here on the CPU, never through BoxMesh, CylinderMesh or SphereMesh: a
+## PrimitiveMesh's get_mesh_arrays() reads its surface back from the RenderingServer, which on a worker thread waits
+## until the main thread flushes the renderer (P2-217: a tile worker held `_lock` through that wait, the shape of the
+## P2-216 boot hang). The builders follow the engine's own generators (scene/resources/3d/primitive_meshes.cpp: the
+## same vertices, order and triangles; test_standin.gd checks them against the engine on the main thread), with
+## positions, normals and indices only (all that Batch.add reads).
 static func unit_box() -> Array:
-	return _cached("box", func() -> Array:
-		var m := BoxMesh.new()
-		m.size = Vector3.ONE
-		return m.get_mesh_arrays())
+	return _cached("box", func() -> Array: return box_arrays(Vector3.ONE))
 
 
 ## Cylinder of radius 1 (bottom) and height 1, centred on the origin.
 static func unit_cyl(seg: int, taper := 1.0) -> Array:
 	var key := "cyl%d_%.3f" % [seg, taper]
-	return _cached(key, func() -> Array:
-		var m := CylinderMesh.new()
-		m.bottom_radius = 1.0
-		m.top_radius = taper
-		m.height = 1.0
-		m.radial_segments = seg
-		m.rings = 0
-		return m.get_mesh_arrays())
+	return _cached(key, func() -> Array: return cylinder_arrays(taper, 1.0, 1.0, seg, 0))
 
 
 static func unit_sphere(seg: int) -> Array:
 	var key := "sph%d" % seg
-	return _cached(key, func() -> Array:
-		var m := SphereMesh.new()
-		m.radius = 1.0
-		m.height = 2.0
-		m.radial_segments = seg
-		m.rings = maxi(4, seg / 2)
-		return m.get_mesh_arrays())
+	return _cached(key, func() -> Array: return sphere_arrays(1.0, 2.0, seg, maxi(4, seg / 2)))
+
+
+## BoxMesh (no subdivisions) of full size `size`, as the engine builds it: front and back, right and left, top and
+## bottom, two faces interleaved per pass.
+static func box_arrays(size: Vector3) -> Array:
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var ind := PackedInt32Array()
+	var st := size * -0.5
+	# [rows, cols, step of the row axis, step of the col axis, point and normal of the first face, of the second]
+	var passes := [
+		[func(a: float, b: float) -> Vector3: return Vector3(b, -a, -st.z), Vector3(0, 0, 1),
+			func(a: float, b: float) -> Vector3: return Vector3(-b, -a, st.z), Vector3(0, 0, -1), st.y, size.y, st.x, size.x],
+		[func(a: float, b: float) -> Vector3: return Vector3(-st.x, -a, -b), Vector3(1, 0, 0),
+			func(a: float, b: float) -> Vector3: return Vector3(st.x, -a, b), Vector3(-1, 0, 0), st.y, size.y, st.z, size.z],
+		[func(a: float, b: float) -> Vector3: return Vector3(-b, -st.y, -a), Vector3(0, 1, 0),
+			func(a: float, b: float) -> Vector3: return Vector3(b, st.y, -a), Vector3(0, -1, 0), st.z, size.z, st.x, size.x],
+	]
+	for ps: Array in passes:
+		var thisrow := v.size()
+		var prevrow := 0
+		var a: float = ps[4]
+		for j in 2:
+			var b: float = ps[6]
+			for i in 2:
+				v.append((ps[0] as Callable).call(a, b))
+				n.append(ps[1])
+				v.append((ps[2] as Callable).call(a, b))
+				n.append(ps[3])
+				if i > 0 and j > 0:
+					var i2 := i * 2
+					ind.append_array([prevrow + i2 - 2, prevrow + i2, thisrow + i2 - 2, prevrow + i2, thisrow + i2, thisrow + i2 - 2])
+					ind.append_array([prevrow + i2 - 1, prevrow + i2 + 1, thisrow + i2 - 1, prevrow + i2 + 1, thisrow + i2 + 1, thisrow + i2 - 1])
+				b += float(ps[7])
+			a += float(ps[5])
+			prevrow = thisrow
+			thisrow = v.size()
+	return _arrays(v, n, ind)
+
+
+## CylinderMesh with both caps, as the engine builds it: the side rings from the top down, the top cap, the bottom cap.
+static func cylinder_arrays(top_radius: float, bottom_radius: float, height: float, seg: int, rings: int) -> Array:
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var ind := PackedInt32Array()
+	var side_y := (bottom_radius - top_radius) / height
+	var thisrow := 0
+	var prevrow := 0
+	for j in rings + 2:
+		var t := float(j) / float(rings + 1)
+		var radius := top_radius + (bottom_radius - top_radius) * t
+		var y := height * 0.5 - height * t
+		for i in seg + 1:
+			var u := float(i) / float(seg)
+			var x := sin(u * TAU)
+			var z := cos(u * TAU)
+			v.append(Vector3(x * radius, y, z * radius))
+			n.append(Vector3(x, side_y, z).normalized())
+			if i > 0 and j > 0:
+				ind.append_array([prevrow + i - 1, prevrow + i, thisrow + i - 1, prevrow + i, thisrow + i, thisrow + i - 1])
+		prevrow = thisrow
+		thisrow = v.size()
+	for cap: float in [1.0, -1.0]:
+		var r := top_radius if cap > 0.0 else bottom_radius
+		if r <= 0.0:
+			continue
+		var y := height * 0.5 * cap
+		var centre := v.size()
+		v.append(Vector3(0, y, 0))
+		n.append(Vector3(0, cap, 0))
+		for i in seg + 1:
+			var u := float(i) / float(seg)
+			v.append(Vector3(sin(u * TAU) * r, y, cos(u * TAU) * r))
+			n.append(Vector3(0, cap, 0))
+			if i > 0:
+				var p := v.size()
+				ind.append_array([centre, p - 1, p - 2] if cap > 0.0 else [centre, p - 2, p - 1])
+	return _arrays(v, n, ind)
+
+
+## SphereMesh (full sphere) as the engine builds it: rows from the top pole down.
+static func sphere_arrays(radius: float, height: float, seg: int, rings: int) -> Array:
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var ind := PackedInt32Array()
+	var scale := height * 0.5
+	var thisrow := 0
+	var prevrow := 0
+	for j in rings + 2:
+		var t := float(j) / float(rings + 1)
+		var w := sin(PI * t)
+		var y := scale * cos(PI * t)
+		for i in seg + 1:
+			var u := float(i) / float(seg)
+			var x := sin(u * TAU)
+			var z := cos(u * TAU)
+			v.append(Vector3(x * radius * w, y, z * radius * w))
+			n.append(Vector3(x * w * scale, radius * (y / scale), z * w * scale).normalized())
+			if i > 0 and j > 0:
+				ind.append_array([prevrow + i - 1, prevrow + i, thisrow + i - 1, prevrow + i, thisrow + i, thisrow + i - 1])
+		prevrow = thisrow
+		thisrow = v.size()
+	return _arrays(v, n, ind)
+
+
+static func _arrays(v: PackedVector3Array, n: PackedVector3Array, ind: PackedInt32Array) -> Array:
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = v
+	a[Mesh.ARRAY_NORMAL] = n
+	a[Mesh.ARRAY_INDEX] = ind
+	return a
 
 
 ## Upper half of the unit sphere (y from 0 to 1), with a flat base cap.
