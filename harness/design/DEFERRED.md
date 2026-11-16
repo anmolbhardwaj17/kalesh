@@ -153,3 +153,5 @@ These come from the signed game design. They return after the first release or w
 ## Done since
 
 (none yet)
+
+| Grey test extras (building boxes, landmark stand-ins and water, grey trains, grey Metro and fast travel, the drives menu and stopwatch, a separate chase loop test, grey traffic) | Cut from the grey test | The grey test checks the road network only; these come with the real build | Owner, 2026-11-16: "right now we care about the road network, streets" | The normal build: P3-006 trains, P7-009 and P7-010 Metro, the golden street and district tasks, traffic in P3 | P2-196 to P2-199, P2-201 to P2-203 skipped |
