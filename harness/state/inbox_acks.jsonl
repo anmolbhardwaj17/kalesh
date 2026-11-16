@@ -526,3 +526,4 @@
 {"id":"mmwjlpkdd","ts":"2026-11-16T18:33:22.411Z","reply":"Reverted the carousel (PR 146); the Overview is back to the one-screen strip with the live shots below.","tasks":[],"noPromise":"a one-off revert"}
 {"id":"mmwjlqy3t","ts":"2026-11-16T18:34:03.716Z","reply":"P2-227: the one-screen stacked rows (grey test, builders with processes, debt) at body size, 8 shots per lane, no carousel.","tasks":["P2-227"],"noPromise":"a task"}
 {"id":"mmwjlvslk","ts":"2026-11-16T18:37:46.270Z","reply":"Live: the stacked rows (grey test, builders with processes, chips) and 8 shots in every builder lane (PRs 147 and 148).","tasks":[],"noPromise":"a one-off change"}
+{"id":"mmwjlwolx","ts":"2026-11-16T18:39:41.261Z","reply":"Back to separate sections (Grey test, Agents now, Processes, Verification, Open threads, Sign-offs) with 8 shots per builder lane in rows of 4 (PR 149).","tasks":[],"noPromise":"a one-off change"}

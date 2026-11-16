@@ -1439,3 +1439,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 00:04 mentor message mmwjlqy3t handled: P2-227: the one-screen stacked rows (grey test, builders with processes, debt) at body size, 8 shots per lane, no carousel.
 - 2026-11-17 00:06 [P2-227] done: Overview stacked rows at body size, processes visible, 8 shots per lane, no carousel. Orchestrator read the 1900 px shot and restarted 4488.
 - 2026-11-17 00:07 mentor message mmwjlvslk handled: Live: the stacked rows (grey test, builders with processes, chips) and 8 shots in every builder lane (PRs 147 and 148).
+- 2026-11-17 00:09 mentor message mmwjlwolx handled: Back to separate sections (Grey test, Agents now, Processes, Verification, Open threads, Sign-offs) with 8 shots per builder lane in rows of 4 (PR 149).
