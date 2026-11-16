@@ -1408,3 +1408,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:26 [P2-220] model: fable
 - 2026-11-16 21:26 mentor message mmwjg4ylb handled: P2-220 runs on Fable, after the grey test.
 - 2026-11-16 21:43 [P2-222] added: Dashboard redesign for the owner's productivity (11 review points), with the old dashboard kept one click away
+- 2026-11-16 21:43 [P2-222] start (attempt 1): Dashboard redesign for the owner's productivity (11 review points), with the old dashboard kept one click away
