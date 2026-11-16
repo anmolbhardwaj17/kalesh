@@ -31,6 +31,9 @@ const Vegetation := preload("res://world/systems/vegetation.gd")
 const AccessWatch := preload("res://world/access_watch.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const Gps := preload("res://ui/gps.gd")
+const FlyPlaces := preload("res://world/fly_places.gd")
+const LaneRouter := preload("res://ai/lane_router.gd")
+const RingPlan := preload("res://world/streaming/ring_plan.gd")
 ## The kit landmarks within this distance of the start are built before the game says ready (no hero pops in).
 const LANDMARK_READY_M := 1800.0
 const TileReader := preload("res://world/streaming/tile_reader.gd")
@@ -72,6 +75,10 @@ var spawn := {}
 var _t0 := 0
 ## Counts teleports: one that is overtaken by a later one while it waits for its ring gives up.
 var _teleports := 0
+## Fly mode (P2-183): the node the streaming focus follows instead of the player while flying, or null.
+var fly_node: Node3D = null
+var _fly_places := {}
+var _fly_landmarks := []
 
 
 ## Opens the folder and builds the core with its systems. False (with the reason printed) when the index is missing.
@@ -162,6 +169,7 @@ static func attach(scene: Node, dir: String) -> Node3D:
 	if not city.setup(dir):
 		city.free()
 		return null
+	city.add_to_group("fly_world")
 	for n: String in STAND_INS:
 		var stand_in := world.get_node_or_null(n) as Node3D
 		if stand_in != null:
@@ -262,7 +270,7 @@ func _process(_delta: float) -> void:
 		plots.tick()
 	if not booted:
 		return
-	var p := get_tree().get_first_node_in_group("player") as Node3D
+	var p := fly_node if fly_node != null and is_instance_valid(fly_node) else get_tree().get_first_node_in_group("player") as Node3D
 	if p != null and p != core.target:
 		core.target = p
 
@@ -372,3 +380,113 @@ func info() -> Dictionary:
 	out["landmarks"] = {"placed": index.landmarks.size(), "far": index.far_landmarks.size(), "fullDetailCap": LandmarkSlots.cap(index.landmark_limits)}
 	out["landmarks"].merge(landmarks.info())
 	return out
+
+
+# ---------------------------------------------------------------- fly world (P2-183)
+# The interface fly mode (game/camera/fly_mode.gd) talks to, found in the group "fly_world". Another world (the grey
+# drivable test) joins the group with the same methods to get fly mode with its own places and streaming:
+#   fly_follow(node)        the streaming focus follows `node` (null: back to the player, play ring and cap)
+#   fly_height(h)           the camera is h metres over the ground: the ring and cap for that height
+#   fly_jump(pos)           a jump: load the ring round pos in a burst (a load, nothing is playing)
+#   fly_ready() -> bool     the ring round the focus is attached (no holes)
+#   fly_ground(x, z)        the surface height there (the tile's base before it loads), NAN outside the world
+#   fly_places() -> {places: [{id, name, kind, x, z, heading, height}], outside: [names]}
+#   fly_name(x, z) -> String the place name for the corner readout
+#   fly_drop(player, x, z)  (await) the player on the nearest lane at grade under (x, z): {ok, lane, pos, heading, offM}
+#   fly_info() -> Dictionary what state().fly reports about the world side
+
+
+func fly_follow(node: Node3D) -> void:
+	fly_node = node
+	if node == null:
+		core.set_reach()
+
+
+func fly_height(h: float) -> void:
+	var d := RingPlan.new()
+	var want: Dictionary = RingPlan.fly_reach(h, float(d.radius[RingPlan.RING_FULL]), d.cap_tiles, d.hysteresis)
+	# change the plan only when the radius moved a tile's tenth: no replan every frame of a climb
+	if absf(float(want.radius) - float(core.plan.radius[RingPlan.RING_FULL])) >= 25.0 \
+			or (is_equal_approx(float(want.radius), float(d.radius[RingPlan.RING_FULL])) and core.plan.cap_tiles != int(want.cap_tiles)):
+		core.set_reach(want.radius, want.cap_tiles, want.cap_bytes)
+
+
+## A jump is a load (nothing plays while it loads): the ring there loads in a burst, like a teleport's.
+func fly_jump(pos: Vector3) -> void:
+	core.warp(pos)
+
+
+func fly_ready() -> bool:
+	return booted and core.ring_ready()
+
+
+func fly_ground(x: float, z: float) -> float:
+	var key := WorldFrame.tile_of(x, z)
+	if not index.has(key):
+		return NAN
+	if core.is_live(key):
+		var hit := ground_at(x, z, NAN, true)
+		if hit.hit:
+			return float(hit.y)
+	# not loaded yet: the tile's base height is near enough until it is
+	return float((index.tiles[key].origin as Vector3).y)
+
+
+func fly_places() -> Dictionary:
+	if _fly_places.is_empty():
+		var to_world := func(lat: float, lon: float) -> Dictionary: return frame.geo_to_world(lat, lon)
+		var inside := func(x: float, z: float) -> bool: return index.has(WorldFrame.tile_of(x, z))
+		_fly_places = FlyPlaces.for_frame(to_world, inside)
+	return _fly_places
+
+
+func fly_name(x: float, z: float) -> String:
+	if _fly_landmarks.is_empty():
+		for lm: Dictionary in index.landmarks:
+			var pos: Variant = lm.get("pos")
+			if pos is Array and (pos as Array).size() == 3:
+				_fly_landmarks.append({"name": str(lm.get("name", lm.get("id", ""))), "x": float(pos[0]), "z": float(pos[2])})
+	return FlyPlaces.name_at(x, z, fly_places().places, _fly_landmarks)
+
+
+## Leaving fly mode: loads the ring under (x, z) and stands the player on the nearest lane at grade (a road, not a
+## junction path or a deck), facing along it, within 60, 150 or 400 m. {ok, lane, pos, heading, offM}; ok false (the
+## player stays where it was) when no lane is that near.
+func fly_drop(player: Node3D, x: float, z: float) -> Dictionary:
+	# the ring follows a still point under the camera until the player stands there (the player is still far away,
+	# where fly mode found it: following it now would load the ring back there)
+	var hold := Node3D.new()
+	hold.name = "FlyDrop"
+	add_child(hold)
+	hold.global_position = Vector3(x, fly_ground(x, z) if not is_nan(fly_ground(x, z)) else 0.0, z)
+	fly_node = hold
+	core.set_reach()
+	core.warp(hold.global_position)
+	await _ring()
+	# a lane the player's mode may use (an auto is not dropped on a car-free street), else any lane at grade
+	var mode := LaneRouter.mode_of_player(player)
+	var at_grade := func(p: Dictionary) -> bool: return int(p.layer) == 0 and str(p.kind) == "lane" and (p.pts as PackedVector3Array).size() >= 2
+	var allowed := func(p: Dictionary) -> bool:
+		return at_grade.call(p) and (LaneRouter.walkable(p) if mode == "foot" else mode in (p.get("modes", Lanes.ALL_MODES) as Array))
+	var c := {}
+	for accept: Callable in [allowed, at_grade]:
+		for reach: float in [60.0, 150.0, 400.0]:
+			c = lanes.closest(x, 0.0, z, reach, accept)
+			if not c.is_empty():
+				break
+		if not c.is_empty():
+			break
+	if c.is_empty() or player == null:
+		fly_follow(null)
+		hold.queue_free()
+		return {"ok": false, "lane": "", "pos": [x, 0.0, z], "heading": 0.0, "offM": -1.0}
+	var pos: Vector3 = c.pos
+	var ok := await teleport(player, pos, float(c.heading))
+	fly_follow(null)
+	hold.queue_free()
+	return {"ok": ok, "lane": str(c.id), "pos": [pos.x, pos.y, pos.z], "heading": float(c.heading), "offM": float(c.d)}
+
+
+func fly_info() -> Dictionary:
+	return {"ready": fly_ready(), "radius": float(core.plan.radius[RingPlan.RING_FULL]), "capTiles": core.plan.cap_tiles,
+		"tiles": core.live_ids().size(), "held": core.tiles.size()}

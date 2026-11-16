@@ -17,6 +17,36 @@
   ],
   "areas": [
     {
+      "path": "game/camera/fly_",
+      "scenarios": [
+        "fly_mode"
+      ]
+    },
+    {
+      "path": "game/ui/fly_hud.gd",
+      "scenarios": [
+        "fly_mode"
+      ]
+    },
+    {
+      "path": "game/world/fly_places.gd",
+      "scenarios": [
+        "fly_mode"
+      ]
+    },
+    {
+      "path": "game/debug/fly_probe.gd",
+      "scenarios": [
+        "fly_mode"
+      ]
+    },
+    {
+      "path": "game/data/fly_places.json",
+      "scenarios": [
+        "fly_mode"
+      ]
+    },
+    {
       "path": "game/scenes/standin/",
       "scenarios": [
         "street_boot",

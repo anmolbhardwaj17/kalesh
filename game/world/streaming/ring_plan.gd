@@ -32,6 +32,27 @@ var cap_tiles := 40
 var cap_bytes := 96 * 1048576
 
 
+## Fly mode (P2-183): the full ring and the memory cap for a camera `height` metres over the ground. Low down it is
+## the play ring; higher up the ring grows (FLY_GROW metres of radius per metre of height over FLY_FROM_M, at most
+## FLY_MAX_M) so the city under a high camera is not a small disc, and the cap grows to hold it. Far tiles draw their
+## low detail by the systems' own distance ranges (modules, plants, plot dressing fade out), so a high view costs
+## mostly ground and shells. {radius, cap_tiles, cap_bytes}.
+const FLY_FROM_M := 120.0
+const FLY_GROW := 0.6
+const FLY_MAX_M := 800.0
+## Tile file bytes the cap allows per tile while flying (the pilot's largest tiles are about 2.5 MB).
+const FLY_TILE_BYTES := 3 * 1048576
+
+
+static func fly_reach(height: float, base_radius := 375.0, base_cap := 40, hysteresis_m := 125.0, cell := 250.0) -> Dictionary:
+	var r := clampf(base_radius + (height - FLY_FROM_M) * FLY_GROW, base_radius, maxf(base_radius, FLY_MAX_M))
+	var reach := r + hysteresis_m + cell
+	# every cell whose square comes within the hysteresis ring, with room for the lead point's cells
+	var cells := ceili(PI * reach * reach / (cell * cell)) + 8
+	var cap := maxi(base_cap, cells)
+	return {"radius": r, "cap_tiles": cap, "cap_bytes": cap * FLY_TILE_BYTES}
+
+
 ## The point the focus is heading for: [x, z].
 func lead_point(x: float, z: float, dir: Vector2, speed: float) -> Array:
 	var ahead := minf(maxf(speed, 0.0) * lead_s, lead_max)

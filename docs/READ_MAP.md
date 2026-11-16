@@ -40,6 +40,7 @@ Notes: `harness/state/knowledge/ui-and-input.md`
 - HUD: `harness/design/HUD.md` (components, layouts, motion, checkable rules; mockups in `harness/design/hud_mockups/`).
 - STYLE: "UI".
 - Source: the InputMap actions in `game/project.godot`, `game/vehicles/drive_input.gd` (input to the vehicle); the HUD under `game/ui/` once added.
+- Fly mode (P2-183): ARCH source map row "Fly mode (P2-183)"; `game/camera/fly_mode.gd`, `fly_camera.gd`, `game/ui/fly_hud.gd`, `game/world/fly_places.gd`, `game/data/fly_places.json`, the `fly_*` methods of `game/world/world_stream.gd`, hook `game/debug/fly_probe.gd` (HOOKS `fly`), tests `game/tests/test_fly.gd`, scenario script `harness/verify/scripts/fly_mode.js`.
 
 ## Assets and ingest
 Notes: `harness/state/knowledge/assets-and-ingest.md`
