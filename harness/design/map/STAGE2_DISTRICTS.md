@@ -1,6 +1,6 @@
 # Kalesh map, Stage 2: districts and blocks
 
-**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** Block seats changed by the road map: the six Gurugram blocks beside NH-48, Udaan City, the apron, the Dhaula Kuan hero strip, the Khadar tracks one tile east. `block_sheet.json` is the record. The streets of each district are in `roads/districts/<ID>.json` and, as one network, in `roads/final_network.json`.
+**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** Block seats changed by the road map: the six Gurugram blocks beside NH-48, Udaan City, the apron, the Dhaula Kuan hero strip, the Khadar tracks one tile east. `block_sheet.json` is the record. The streets of each district are in `roads/districts/<ID>.json` and, as one network, in `roads/final_network.json`. The drive times in this file are those of the final road map (`roads/FINAL_MAP.md` section 6, P2-205), and the twelve street sheets `districts/roads_<ID>.png` are drawn from `roads/final_network.json`.
 
 Task P2-185. Final, signed off by the owner on 2026-11-15. Design only. Read `STAGE1_OVERVIEW.md` first. One map per district is in `districts/`. Every district map carries the one ground model as its ground colour, the rail layer, the Metro, the map edge with its closures, and the names of the gaps round it.
 
@@ -368,7 +368,7 @@ The dark edge of the city: real forest on a rock ridge, between the white city a
 | RG-H1 | Upper Ridge Road: the crest lookout | Strip, 0.06 | ridge forest road | The top of the forest road. A lay-by on bare rock: the dome and the CP towers to the east, planes landing to the west. No street lights for 5 km. | The rock lay-by at the crest | Dawn: Mist, peacocks. Day: Monkeys, heat. Evening: Long shadows, jackals call. Late: No light at all. | None. | Ridge night run (a time trial in the dark). The fixer's quiet line from Paharganj to the airport road. Cop night pursuit. Photo spot. | 4 |
 | RG-02 | The Hanuman statue block | Walk, 0.06 | edge landmark | A giant statue with the Metro passing its shoulder. Flower sellers. The temple mouth is quiet ground. | The statue | Dawn: Shutters down, sweepers, chai. Day: Full crowd. Evening: Peak crowd, lights. Late: Shutters down, sleepers, dogs. | Hanuman Murti Metro gate. | First sight. Stamp. Metro race start. | 3 |
 
-**The Upper Ridge Road (decision 9: kept).** 5.4 km in the game from Sardar Patel Marg to the Hanuman statue. 4 minutes by car, 7.1 by auto. It may be built later than the rest, but it is designed now and it is in the block sheet and the drive times.
+**The Upper Ridge Road (decision 9: kept).** 5.18 km on the final road map from the Hanuman statue to Sardar Patel Marg. 3.9 minutes by car, 7 by auto. It may be built later than the rest, but it is designed now and it is in the block sheet and the drive times.
 
 | Along the road, south to north | What is there | Ground |
 |---|---|---|
@@ -385,7 +385,7 @@ The dark edge of the city: real forest on a rock ridge, between the white city a
 
 - **The forest.** Thorn scrub and keekar on red rock, both sides, for the whole length. Walkable for about 50 m from the road, then too thick to pass. No building is visible from the road except the two ruins and the watchman's hut.
 - **Night.** No street lights between the first lamp and the statue. Headlights only. In winter, fog from dusk. Jackals call. This is the darkest drive in the game, and it is meant to be.
-- **The ghost fares (chain 12).** On fog nights a woman hails Bittu at Purani Rangshala. Each fare starts on this road. M44 starts here too: she asks for Kucha Gulab Rai, he turns, she is gone, and he drives 4.6 minutes down the forest road to Malcha Mahal.
+- **The ghost fares (chain 12).** On fog nights a woman hails Bittu at Purani Rangshala. Each fare starts on this road. M44 starts here too: she asks for Kucha Gulab Rai, he turns, she is gone, and he drives 2.4 minutes down the forest road to the mouth of the forest track, and 1.7 more up the track to Malcha Mahal.
 - **A chase use, and it earns one.** The road has no police post, no signal and no camera. For the fixer it is the quiet line from Paharganj to the airport road: statue, forest, Sardar Patel Marg, Dhaula Kuan. For the cop it is the hardest pursuit in the game: one long dark road where the only way to stop a runner is a barricade at one of its three ends (the statue, the Mandir Marg turn, Sardar Patel Marg). It becomes chase loop 11, "the Ridge run", and a night time trial.
 - **Drive-through.** Sardar Patel Marg. Mother Teresa Crescent. Talkatora Road. The Mandir Marg link. Bistdari Road is one lane into the forest to Malcha Mahal.
 - **Backdrop.** The forest itself. The President's Estate wall. Gole Market. Karol Bagh behind the statue.
