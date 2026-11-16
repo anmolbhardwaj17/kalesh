@@ -29,6 +29,8 @@
   .kanji.logo { background: none; overflow: hidden; }
   .kanji.logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; display: block; }
   .mark small { color: var(--mute); font-size: 12px; line-height: 1.25; letter-spacing: .01em; }
+  .shots.live8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 700px) { .shots.live8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .mark .poster { display: none; }
   .mark.hasPoster { display: block; }
   .mark.hasPoster .poster { display: block; width: 100%; height: auto; border-radius: 10px; }
@@ -520,9 +522,9 @@ function liveStrip() {
   const fresh = (lane) => { const t0 = Date.parse(lane.since || ''); return isFinite(t0) ? (lane.items || []).filter((x) => x.t >= t0 - 1000) : []; };
   const part = (title, lanes) => {
     const rows = (lanes || []).map((lane) => {
-      const items = fresh(lane); if (!items.length) return '';
+      const fr = fresh(lane).sort((a, b) => b.t - a.t); const frSet = new Set(fr); const items = fr.concat((lane.items || []).filter((x) => !frSet.has(x)).sort((a, b) => b.t - a.t)).slice(0, 8); if (!fr.length && !lane.task) return ''; if (!items.length) return '';
       const head = `<div class="lanehead"><b>${esc(LANE_WORD[lane.lane] || lane.lane)}</b>${lane.task ? ' &middot; ' + esc(lane.task) : ''}${lane.what ? ' &middot; ' + esc(lane.what) : ''}${lane.since ? ` &middot; <span class="muted">${esc(spent(lane.since))}</span>` : ''}</div>`;
-      return head + `<div class="shots">${items.map((x) => card(lane, x)).join('')}</div>`;
+      return head + `<div class="shots live8">${items.map((x) => card(lane, x)).join('')}</div>`;
     }).join('');
     return rows ? `<h2>${title}</h2>${rows}` : '';
   };
