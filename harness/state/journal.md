@@ -1448,3 +1448,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 02:47 [P2-226] partial closed: Closed through P2-228: stalls fixed (window hider), labels decluttered, memory and burst handled in P2-228.
 - 2026-11-17 03:31 [P2-221] start (attempt 1): inbox-ack accepts an id that is not in the inbox
 - 2026-11-17 03:31 [P2-223] start (attempt 1): Dashboard: stage panels retire by themselves (grey test panel leaves Overview after the final map sign-off)
+- 2026-11-17 03:31 mentor message mmwjt5fmo handled: Started P2-221 and P2-223 on Sonnet in lane 2, light checks only.
