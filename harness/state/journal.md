@@ -1420,3 +1420,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 22:08 [P2-200] start (attempt 1): Grey test 10: fly mode with the 206 places, the map key, and no holes while driving and flying
 - 2026-11-16 23:05 [P2-223] added: Dashboard: stage panels retire by themselves (grey test panel leaves Overview after the final map sign-off) (type tooling)
 - 2026-11-16 23:05 mentor message mmwjjnwwv handled: Not yet: it always shows. Task P2-223 makes it leave Overview by itself after the final map sign-off, folded to one line in Map health.
+- 2026-11-16 23:07 mentor message mmwjjpafw handled: Removed the For you now box from Overview; the Needs you badge stays.
