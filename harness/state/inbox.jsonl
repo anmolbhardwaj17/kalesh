@@ -503,3 +503,8 @@
 {"id":"mmwjg4263","ts":"2026-11-16T15:56:05.499Z","text":"oh wait if u think its ok, then leave that fable run i asked for for this rules","source":"terminal"}
 {"id":"mmwjg4ylb","ts":"2026-11-16T15:56:47.519Z","text":"ok wait if u want to do it, then do in fable only","source":"terminal"}
 {"id":"mmwjgqf8j","ts":"2026-11-16T16:13:28.867Z","text":"ok i feel u should make all change and then I'll see, if i dont like it should be setup in a way that i can revert whenever i want","source":"terminal"}
+{"id":"mmwjjnwwv","ts":"2026-11-16T17:35:30.655Z","text":"also once this grey test is done will it be removed from this monitor dashboard on its own","source":"terminal"}
+{"id":"mmwjjpafw","ts":"2026-11-16T17:36:34.844Z","text":"also i dont need this for u now div tbh","source":"terminal"}
+{"id":"mmwjkmg90","ts":"2026-11-16T18:02:22.020Z","text":"greytest, agents, processes, verification, open threads and sign-offs can be shown in a compressed way; the live builder and verify screenshots are not visible at first glance on a half 4K screen (square window); fix it so I can see the live updates","source":"terminal"}
+{"id":"mmwjkum7j","ts":"2026-11-16T18:08:42.991Z","text":"why only top 4 shots per lane, show more like before; processes part looks removed, confused; the top strip is too small","source":"terminal"}
+{"id":"mmwjkvtkq","ts":"2026-11-16T18:09:39.194Z","text":"I don't like that small div on top which has everything; make it a carousel that rotates or I can choose: one grey test, next builders and processes with verification, next debt, promises, overrides and sign-offs","source":"terminal"}

@@ -24,7 +24,7 @@ import { boardHandler } from './boardapi.mjs';
 import { dashboardSummary } from './rules_lib.mjs';
 import { rulesPayload } from './rulesview.mjs';
 import { plan as reapPlan, liveProcesses } from './procs.mjs';
-import { greySummary, lastScenarioRuns, greyTasks, perfTrend, forYouItems, GREY_SCENARIOS } from './dashview.mjs';
+import { greySummary, lastScenarioRuns, greyTasks, perfTrend, forYouItems, statusStrip, GREY_SCENARIOS } from './dashview.mjs';
 
 const PORT = Number(process.env.HARNESS_DASHBOARD_PORT || config().dashboardPort || 4477);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf', '.webmanifest': 'application/manifest+json' };
@@ -227,6 +227,10 @@ function buildState() {
   const mc = milestoneCounts(milestones, mstatus, scripts);
   const cfg = config();
   const agents = readAgents(AGENTS_FILE);
+  const procInfo = processesInfo();
+  const debt = debtList(backlog);
+  const promises = openPromises(readJSON(PATHS.promises, emptyPromises()), backlog);
+  const forcedDeps = forcedList(backlog);
   const reqs = { images: req(PATHS.reqAssets, 'requests'), sfx: req(PATHS.reqSfx, 'requests'), music: req(PATHS.reqMusic, 'requests'), voices: voice.voices || [], lines: (voice.lines || []).map((l) => ({ ...l, status: statusOf(l.id, l, man), file: man.audio?.[l.id]?.path || null })) };
   return {
     now: nowISO(),
@@ -236,11 +240,11 @@ function buildState() {
     tasks,
     // core = required milestones, side = optional ones (back = optional with a play script), the shape the page reads.
     // P2-129: partials are debt, not progress: they are not in tasksDone, and the Debt list shows each with its follow-up.
-    debt: debtList(backlog),
+    debt,
     // P2-130: tasks started or closed with --force-deps (open dependencies overridden, with the reason).
-    forcedDeps: forcedList(backlog),
+    forcedDeps,
     // P2-132: promises made in replies that are not yet true, with age and the tasks that make them true.
-    promises: openPromises(readJSON(PATHS.promises, emptyPromises()), backlog),
+    promises,
     progress: { tasksDone: done, tasksPartial: tasks.filter((t) => t.status === PARTIAL).length, tasksTotal: tasks.length, milestones: mc, core: { total: mc.required.total, playable: mc.required.playable }, side: { total: mc.optional.total, playable: mc.optional.playable, back: mc.optional.scripted } },
     state: st,
     // The three Phase 0 sign-offs (style, architecture, game design) with their state and the owner's words.
@@ -268,7 +272,9 @@ function buildState() {
     notices: openNotices(readNotices()),
     // Agents now (P2-050): one line per running builder or verifier, from harness/state/agents.json.
     agents,
-    processes: processesInfo(),
+    processes: procInfo,
+    // P2-224: the Overview status strip (agents with their processes folded in, and the chips).
+    strip: statusStrip({ agents, processes: procInfo, report, debt, promises, forcedDeps, signoffs: signoffStates(st) }),
     journal: tail(PATHS.journal, 80),
     commits: git('log --oneline -12').split('\n').filter(Boolean),
     playCommand: PLAY_COMMAND,

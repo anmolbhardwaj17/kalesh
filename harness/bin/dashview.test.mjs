@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isParked, makeableNow, cardCounts, playtestsWaiting, greySummary, lastScenarioRuns, greyTasks, perfTrend, forYouItems, GREY_TASKS } from './dashview.mjs';
+import { isParked, makeableNow, cardCounts, playtestsWaiting, greySummary, lastScenarioRuns, greyTasks, perfTrend, forYouItems, statusStrip, freshShots, GREY_TASKS } from './dashview.mjs';
 
 const card = (id, extra = {}) => ({ id, prompt: 'make it', status: 'waiting', priority: 2, batch: 'B1', kind: 'texture', ...extra });
 
@@ -121,5 +121,56 @@ describe('for you now', () => {
   it('is empty when nothing needs the owner', () => {
     expect(forYouItems({}).items).toEqual([]);
     expect(forYouItems({}).badge).toBe(0);
+  });
+});
+
+describe('status strip', () => {
+  const now = Date.parse('2026-11-16T12:00:00Z');
+  const agents = [{ name: 'b-main', role: 'builder', lane: 'main', task: 'P2-1', what: 'x', since: '2026-11-16T10:00:00Z' }, { name: 'v', role: 'verifier', lane: 'verify', task: '', what: '', since: null }];
+  it('folds each process into the agent that runs its task and keeps the rest as orphans', () => {
+    const live = [{ pid: 1, purpose: 'verify', task: 'P2-1', lane: 'main', ageS: 5, children: ['Godot'] }, { pid: 2, purpose: 'bake', task: 'P2-9', lane: 'map', ageS: 9 }, { pid: 3, purpose: 'idle', task: '', lane: 'main', ageS: 1 }];
+    const r = statusStrip({ agents, processes: { live, leftovers: [{ pid: 4 }] }, now });
+    expect(r.agents[0].procs.map((p) => p.pid)).toEqual([1]);
+    expect(r.agents[1].procs).toEqual([]);
+    expect(r.orphans.map((p) => p.pid)).toEqual([2, 3]);
+    expect(r.leftovers).toBe(1);
+  });
+  it('is empty and quiet with no data at all', () => {
+    const r = statusStrip({});
+    expect(r.agents).toEqual([]);
+    expect(r.orphans).toEqual([]);
+    expect(r.chips.verify.tone).toBe('quiet');
+    expect(r.chips.debt).toMatchObject({ n: 0, oldestDays: 0, tone: 'quiet' });
+    expect(r.chips.signoffs).toMatchObject({ total: 0, tone: 'ok' });
+  });
+  it('tones the chips: failed verify bad, debt and promises warn, unsigned warn', () => {
+    const r = statusStrip({
+      report: { ok: false, mode: 'quick', finishedAt: 'x' },
+      debt: [{ at: '2026-11-14T12:00:00Z', legacy: true }, { at: '2026-11-16T00:00:00Z' }],
+      promises: [{ ageDays: 2 }, { ageDays: 5 }],
+      forcedDeps: [{}],
+      signoffs: [{ signed: true, label: 'Style' }, { signed: false, label: 'Design' }],
+      now,
+    });
+    expect(r.chips.verify).toMatchObject({ ok: false, tone: 'bad' });
+    expect(r.chips.debt).toMatchObject({ n: 2, oldestDays: 2, legacy: 1, tone: 'warn' });
+    expect(r.chips.promises).toMatchObject({ n: 2, oldestDays: 5, tone: 'warn' });
+    expect(r.chips.forced.tone).toBe('warn');
+    expect(r.chips.signoffs).toMatchObject({ signed: 1, total: 2, pending: ['Design'], tone: 'warn' });
+  });
+  it('tolerates a bad processes value and a bad date', () => {
+    expect(statusStrip({ agents, processes: { live: null }, debt: [{ at: 'nope' }], now }).chips.debt.oldestDays).toBe(0);
+  });
+});
+
+describe('fresh shots', () => {
+  const lane = { since: '2026-11-16T10:00:00Z', items: [1, 2, 3, 4, 5, 6].map((i) => ({ name: 's' + i, t: Date.parse('2026-11-16T10:00:00Z') + i * 1000 })) };
+  it('keeps the newest n, newest first', () => {
+    expect(freshShots(lane, 4).map((x) => x.name)).toEqual(['s6', 's5', 's4', 's3']);
+  });
+  it('drops pictures from before the task started, and handles no lane', () => {
+    expect(freshShots({ ...lane, since: '2026-11-16T10:00:05Z' }, 4).map((x) => x.name)).toEqual(['s6', 's5', 's4']);
+    expect(freshShots(null)).toEqual([]);
+    expect(freshShots(lane, 0)).toEqual([]);
   });
 });
