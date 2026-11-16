@@ -1457,3 +1457,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 03:36 [P2-194] edited: accept+
 - 2026-11-17 03:36 [P2-195] skipped: Merged into P2-194 (owner 2026-11-17: cut delay without losing quality); its four main acceptance lines moved to P2-194
 - 2026-11-17 03:37 [P2-204] deps now: P2-195
+- 2026-11-17 03:37 mentor message mmwjtc72h handled: Cut from the grey test only: trains, Metro and landmark checks and page items; P2-195 merged into P2-194; no side tasks until the grey test is done. Metro, trains and landmarks are built with the real city (P3 trains, P7 Metro gates, the golden street and district tasks for landmarks), listed in DEFERRED.md.
