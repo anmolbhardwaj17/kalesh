@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T05:28:59.024Z",
+  "updated": "2026-11-16T06:16:36.117Z",
   "phases": [
     {
       "id": "P0",
@@ -6726,7 +6726,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "REPLAN 2026-11-16: the grey drivable test is first in the queue (map work first). This perf window runs right after the grey core P2-191; the grey streaming and perf task P2-200 depends on it.",
@@ -6735,7 +6735,10 @@
       "created": "2026-11-15T11:38:43.906Z",
       "model": "sonnet",
       "order": 30,
-      "started": "2026-11-16T05:04:05.879Z"
+      "started": "2026-11-16T05:04:05.879Z",
+      "done": "2026-11-16T05:42:34.191Z",
+      "summary": "Perf window: perf scenarios wait for a quiet machine, a same-run reference scene, median of 8 pairs; runs above the load limit are NOT CLEAN and not judged; gates rerun them. Self-check: typecheck, 1316 vitest plus 223 Godot tests, flakecheck 5/5 clean on both perf scenarios, quick 14/14. Follow-ups: city_lamps_cost onto the window, lookproof --perf, the shown-window reference.",
+      "commit": "cfb5598b"
     },
     {
       "id": "P2-109",
@@ -8745,7 +8748,8 @@
       "status": "doing",
       "attempts": 1,
       "notes": [
-        "Fable hit its weekly limit mid-task (resets 02:30 IST 2026-11-17); the owner said continue, so the task carries on with Opus from the working tree (tools/bake/frame/, sources/framestage.ts, heights.ts, elevation/solve.ts)."
+        "Fable hit its weekly limit mid-task (resets 02:30 IST 2026-11-17); the owner said continue, so the task carries on with Opus from the working tree (tools/bake/frame/, sources/framestage.ts, heights.ts, elevation/solve.ts).",
+        "Attempt 1 (Fable then Opus): frame bake, joins (67, worst 0 m / 0.007 m), gates, position tests, --grey all done and committed on the branch; grey_core_drive failed at 18.56 of 19.31 km against an underpass cut wall in a road. Attempt 2 (Opus): walls never rise into another level's road face, a gate for it, the drive both ways."
       ],
       "created": "2026-11-16T04:26:16.995Z",
       "model": "fable",

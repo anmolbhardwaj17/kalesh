@@ -941,3 +941,11 @@ By: builder P2-084.
 
 ## 2026-11-16: P2-205 notes
 - Boat speeds for planning: 20 km/h for the fisherman's boat, 35 km/h for the police boat (P11-007 sets the real ones). M52's boat chase runs 12.2 min unbroken: parked as an owner question (a mission), default: cut it at the old bridge like M50.
+
+## 2026-11-16: Perf numbers only in a quiet window, with a same-run reference (P2-108)
+- Every perf scenario (`perf: true`) and every GPU cost script scenario (`perfWindow: true`, the 16 that run city_buildings_busiest.js) waits before it boots until the 1 minute load is at or under kit.config.json `perfWindow.quietLoad` (6 on this 12 core Mac), up to 15 min (1 min in `--quick`), and prints the load at start. The cost script waits again (up to 90 s) before each pose.
+- Same-run reference: the GPU ballast alone (3D off) at a fixed 1200 iterations, measured before and after each pose's pairs and after each frame window. Its ratio to the quiet value in perf_budgets.json `perfReference.quietFrameMs` (metal/parked 14.22 ms, measured at load 2.9) is printed, and every cost is also printed as a share of it.
+- Clean means every load read was at or under the limit and the reference ratio at or under 1.25. A number that is not clean never passes or fails a budget: the cost script and the frame gate (reason `not_clean`) print "not judged", verify prints NOT CLEAN and lists it in `report.perfNotClean`, and a phase gate treats it as an item to rerun (gatecheck, gateretry). The ratio judges whether a run is valid; the verdict on a clean run is the raw cost against the unchanged budget.
+- A/B costs: the median of 8 alternating pairs with the single largest dropped (kept only when 3 or more stay), printed with min, max and spread.
+- Why: P2-100, 103, 104, 108 and the P2-010 rerun chased costs measured while other lanes baked; one shared-GPU pair of 3.5 to 4.7 ms moved a 4 pair median over the 2 ms line. The ratio catches GPU sharing the load average misses (another Godot run uses little CPU).
+By: builder, P2-108.

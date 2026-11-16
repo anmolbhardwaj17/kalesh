@@ -195,3 +195,23 @@ describe('repeatList (P1-040)', () => {
     expect(repeatList(list, 0)).toBe(list);
   });
 });
+
+describe('perf window in the frame gate (P2-108)', () => {
+  const base = { cpuMs: { p50: 8, p95: 9, max: 12 }, gpuMs: null, p95FrameMs: 9, avgFps: 60, load: { avg1: 3, cores: 12 } };
+  it('a window that is not clean is not judged, whether it would pass or fail', () => {
+    const busy = { clean: false, limit: 6, loadMax: 9.5, ratio: 1.4, reasons: ['load 9.5 over the quiet limit 6'] };
+    const pass = frameTimeGate({ ...base, window: busy });
+    expect(pass).toMatchObject({ level: 'warn', reason: 'not_clean', downgraded: 'ok' });
+    expect(pass.message).toContain('not a quiet window');
+    const failing = frameTimeGate({ ...base, cpuMs: { p50: 25, p95: 30, max: 40 }, window: busy });
+    expect(failing).toMatchObject({ level: 'warn', reason: 'not_clean', downgraded: 'cpu' });
+    expect(gateLabel({ ...base, window: busy })).toBe('not judged (busy)');
+    expect(perfSummary({ ...base, window: busy }).window).toMatchObject({ clean: false, ratio: 1.4 });
+  });
+  it('a clean window is judged as before and the table prints the reference ratio', () => {
+    const clean = { clean: true, limit: 6, loadMax: 2, refMs: 19.8, ratio: 1.02, reasons: [] };
+    expect(frameTimeGate({ ...base, window: clean }).level).toBe('ok');
+    expect(frameTimeGate({ ...base, cpuMs: { p50: 25, p95: 30, max: 40 }, window: clean }).level).toBe('fail');
+    expect(perfTable([{ name: 'x', perf: { ...base, window: clean } }])[1]).toContain('ref x1.02, clean');
+  });
+});

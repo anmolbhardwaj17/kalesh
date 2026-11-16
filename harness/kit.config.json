@@ -32,5 +32,15 @@
       "tools/godot/",
       "/Applications/Godot.app/Contents/MacOS/Godot"
     ]
+  },
+  "perfWindow": {
+    "_doc": "P2-108 perf window (harness/bin/perfwindow.mjs). Perf scenarios and the GPU cost scripts measure only when the 1 minute load average is at or under quietLoad (6 on this 12 core Mac); they wait up to waitMs before the game boots (scriptWaitMs before each measured pose inside a script), polling every pollMs. A number taken above the limit, or with the same-run reference frame over maxRefRatio x its quiet value (perf_budgets.json perfReference), is not clean: it never passes or fails a budget. A/B costs are the median of `pairs` alternating pairs with the dropLargest largest dropped. Env HARNESS_QUIET_LOAD and HARNESS_QUIET_WAIT_MS override.",
+    "quietLoad": 6,
+    "waitMs": 900000,
+    "pollMs": 10000,
+    "scriptWaitMs": 90000,
+    "maxRefRatio": 1.25,
+    "pairs": 8,
+    "dropLargest": 1
   }
 }

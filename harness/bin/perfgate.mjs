@@ -40,7 +40,10 @@ export function machineLoad(perf, max = LOAD_PER_CORE_MAX) {
 /** "load 9.4 / 12 cores" for messages and tables. */
 export function loadText(perf) {
   const l = machineLoad(perf);
-  return l ? `load ${l.avg1.toFixed(1)} / ${l.cores} cores` : 'load n/a';
+  const w = perf?.window;
+  const ref = w && num(w.ratio) ? `, ref x${w.ratio.toFixed(2)}` : w && num(w.refMs) ? `, ref ${w.refMs.toFixed(1)} ms` : '';
+  const clean = w ? (w.clean === false ? ', NOT CLEAN' : ', clean') : '';
+  return l ? `load ${l.avg1.toFixed(1)} / ${l.cores} cores${ref}${clean}` : 'load n/a';
 }
 
 /**
@@ -80,6 +83,11 @@ export function frameTimeGate(perf, { warnMs = FRAME_MS_WARN, failMs = FRAME_MS_
   else if (p95 > warnMs) res = out('warn', 'budget', `${bound === 'gpu' && stable != null ? 'stable gpu cost' : 'p95 frame time'} ${f1(p95)} ms (${bound} bound) is over the ${warnMs} ms budget (60 fps)`);
   else res = out('ok', 'ok', `${bound === 'gpu' && stable != null ? 'frame time (stable gpu cost)' : 'p95 frame time'} ${f1(p95)} ms (${bound} bound)`);
 
+  // P2-108: a window that was not clean (perfwindow.mjs: load over the quiet limit, or the same-run reference too slow)
+  // never passes and never fails: it is not judged.
+  if (perf?.window && perf.window.clean === false && !perf?.slowFrameMs) {
+    return { ...res, level: 'warn', reason: 'not_clean', downgraded: res.reason, message: `not judged: not a quiet window (${(perf.window.reasons || []).join('; ') || 'busy'}); measured: ${res.message}` };
+  }
   const load = machineLoad(perf, loadMax);
   if (res.level === 'fail' && load?.loaded && !perf?.slowFrameMs) {
     return { ...res, level: 'warn', reason: 'loaded', downgraded: res.reason, message: `not judged: machine loaded (load ${load.avg1.toFixed(1)} on ${load.cores} cores, over ${loadMax} per core); would fail: ${res.message}` };
@@ -91,6 +99,7 @@ export function frameTimeGate(perf, { warnMs = FRAME_MS_WARN, failMs = FRAME_MS_
 export function gateLabel(perf, g = frameTimeGate(perf)) {
   if (perf?.judged === false) return 'not judged (software GL)';
   if (g.reason === 'loaded') return 'not judged (loaded)';
+  if (g.reason === 'not_clean') return 'not judged (busy)';
   if (g.reason === 'gpu_overlap') return 'warn (gpu overlap)';
   return g.level === 'fail' ? 'FAIL' : g.level;
 }
@@ -116,6 +125,7 @@ export function perfSummary(perf) {
     triangles: perf.triangles ?? null,
     gpuMB: perf.gpuMB ?? null,
     load: l ? { avg1: Math.round(l.avg1 * 100) / 100, cores: l.cores, loaded: l.loaded } : null,
+    window: perf.window ? { clean: perf.window.clean !== false, limit: perf.window.limit ?? null, loadMax: perf.window.loadMax ?? null, refMs: perf.window.refMs ?? null, ratio: perf.window.ratio ?? null, reasons: perf.window.reasons || [] } : null,
     strict: perf.strict === true,
     frameGate: g.level,
     gateReason: g.reason,
