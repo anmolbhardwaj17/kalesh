@@ -556,10 +556,10 @@ function renderNeeds() {
   const batches = {}; imgs.forEach((x) => (batches[bkey(x)] ||= []).push(x));
   const batchCount = (list) => { const left = list.filter(open).length; return needsFilter === 'todo' ? `${left} to make, ${list.length - left} done` : String(list.length); };
   const lines = r.lines.filter(keep); const bySpeaker = {}; lines.forEach((l) => (bySpeaker[l.speaker] ||= []).push(l));
-  const sounds = [...r.sfx.map((x) => ({ ...x, _t: 'sfx' })), ...r.music.map((x) => ({ ...x, _t: 'music' }))].filter(keep);
+  const sounds = [...r.sfx.map((x) => ({ ...x, _t: 'sfx' })), ...r.music.map((x) => ({ ...x, _t: 'music' }))].filter((x) => x.prompt || x.status === 'ready' || x.status === 'received').filter(keep);
   const pts = S.phases.filter((p) => p.playtest && p.playtest.length);
   const openN = (l) => l.filter(open).length;
-  const kinds = [['images', 'Images', openN(allPrompt.filter((x) => !isModel(x)))], ['models', '3D models', openN(allPrompt.filter(isModel))], ['voices', 'Voices', openN(r.lines)], ['sounds', 'Sounds and music', openN([...r.sfx, ...r.music])], ['notices', 'Notices', (S.notices || []).length], ['playtests', 'Playtests', pts.length]];
+  const kinds = [['images', 'Images', openN(allPrompt.filter((x) => !isModel(x)))], ['models', '3D models', openN(allPrompt.filter(isModel))], ['voices', 'Voices', openN(r.lines)], ['sounds', 'Sounds and music', openN([...r.sfx, ...r.music].filter((x) => x.prompt))], ['notices', 'Notices', (S.notices || []).length], ['playtests', 'Playtests', pts.length]];
   const kindTabs = kinds.map(([k, label, n]) => `<button data-needkind="${k}" class="${needsKind === k ? 'on' : ''}">${label}${n ? ` <span class="muted small">${n}</span>` : ''}</button>`).join('');
   const filters = ['todo', 'received', 'ready', 'all'].map((f) => `<button data-filter="${f}" class="${needsFilter === f ? 'on' : ''}">${{ todo: 'To make', received: 'Processing', ready: 'In the game', all: 'All' }[f]}</button>`).join('');
   const art = ['images', 'models', 'voices', 'sounds'].includes(needsKind);

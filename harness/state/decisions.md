@@ -964,3 +964,12 @@ By: builder, P2-108.
 ## 2026-11-16: P2-215 done (open nature)
 - Taken under the standing yes and listed for the owner: three roads through the south (Rao Tula Ram Marg as well, else RK Puram and Vasant Vihar are one gated block), Shanti Path and Kemal Ataturk Marg back as main roads, one name for Nelson Mandela Marg to NH-48, backdrop lanes shut to walkers by a real barrier at each mouth, the forest or sanctuary wall where open ground meets the edge, the landfill gate on Mother Dairy Road. The round 1 "no link road through the JNU ridge" is reversed by the owner's words.
 - Rules: the ground table (roads/ground.json) is the one place the ground is written; a closure spans its mouth; exits stand on road ends; car trips to Hauz Khas are measured to the village gate.
+
+## 2026-11-16: The grey test is roads only (owner)
+- Kept: the core (P2-191), heights and clearances (P2-192), closures and edge (P2-193), timed drives and all mission legs (P2-194, P2-195), fly mode on the grey map (P2-200), the road checks in one command (P2-204), the play copy and page (P2-206), the sign-off (P2-207), plus the follow-ups P2-189 and P2-190. Skipped: building boxes, landmarks and water, trains, Metro, the drives menu, the chase test, traffic (they come with the real build; listed in DEFERRED.md).
+
+## 2026-11-16: M52 boat chase kept long; Windows build later (owner)
+- M52's boat chase keeps its full river run if it is built properly; it is judged by playtest when built (note on P11-007), not cut now. The Windows test build is deferred (DEFERRED.md).
+
+## 2026-11-16: Needs you cleaned (owner asked)
+- Dropped 9 model cards already marked NOT NEEDED on 15 Nov (police barricade, park bench, lantern lamp, four trees, grass tufts, shrub set: built or generated in the game) and sfx_reel_horn_burst (owner: not needed). The 28 vehicle cards (19 to find, 8 redos, the PCR livery) moved to priority 3 in a "Later: vehicles" batch until the vehicle spec and asset library exist. Sound cards with no prompt are hidden on the dashboard like image cards. Kept: the three cart and seller models (likely golden street props).
