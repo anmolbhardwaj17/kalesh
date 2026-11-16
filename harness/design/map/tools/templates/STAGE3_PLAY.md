@@ -1,6 +1,6 @@
 # Kalesh map, Stage 3: play
 
-**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** The times below are the design's: measured on the signed sketch, with one-way rules ignored. Every leg, trip and loop is now measured on the final road map with the one-way sense: `roads/FINAL_MAP.md` section 6 and `roads/drive_times.json`. Where the two differ, the final map holds. Changed there by the parked defaults: M43's last leg starts on Bhishma Pitamah Marg (1.93 km), the three Gurugram legs of M12 and M23 are retimed (1.25, 2.48 and 2.67 km), the Khadar tracks block stands one tile east, the Yellow Line stays in its tunnel past Qutub. The maps of this stage draw the final roads, edge, blocks and Metro.
+**2026-11-16: the final road map is done (`roads/FINAL_MAP.md`).** The leg times, trips and loops below are those of the final road map, measured with the one-way sense: `roads/FINAL_MAP.md` section 6, from `roads/drive_times.json` (task P2-205; `tools/stage_times_check.mjs` checks that the two agree). The design's number, measured on the signed sketch with one-way rules ignored, stands beside each in brackets or in its own column. Where the two differ, the final map holds. Changed there by the parked defaults: M43's last leg starts on Bhishma Pitamah Marg (1.93 km), the three Gurugram legs of M12 and M23 are retimed (1.25, 2.48 and 2.67 km), the Khadar tracks block stands one tile east, the Yellow Line stays in its tunnel past Qutub. The maps of this stage draw the final roads, edge, blocks and Metro.
 
 Task P2-185. Final, signed off by the owner on 2026-11-15. Design only. Read Stages 1 and 2 first.
  Maps: `missions_map.png` (the whole map) and `missions_map_centre.png` (the centre). The story and the 67 missions are as signed. This stage places them, times them, and shows what the map gives each life between missions.
@@ -20,9 +20,9 @@ Top speeds in GAME.md are 65, 90 and 140.
 
 ## Summary in 10 lines
 
-1. **End to end by car is {{E2E_NEW_CAR}} minutes** (Kashmere Gate to Cyber City, {{E2E_NEW_KM}} km). It was {{E2E_OLD_CAR}} on the signed layout. GTA V is 10 to 15. Target met.
-2. **No auto mission leg is over 5 minutes.** There are {{AUTO_LEGS}} auto legs. The longest is {{AUTO_MAX}} minutes ({{AUTO_MAX_ID}}). Target met, by moving where six missions start and by the tighter layout.
-3. **Bittu's day: met by Metro and by a stand near home, not by driving to CP.** Home to the ITO stand is {{HOME_ITO_NEW_AUTO}} minutes by auto. Home to the CP stand by Metro is about 2 minutes. Driving the empty auto from home to CP is {{HOME_CP_NEW_AUTO}} minutes, and that cannot go under 5 while the built centre stays at true scale. I say why below.
+1. **End to end by car is {{F_E2E_CAR}} minutes** on the final road map (Kashmere Gate to Cyber City, {{F_E2E_KM}} km). The design made it {{E2E_NEW_CAR}}, and it was {{E2E_OLD_CAR}} on the signed layout. GTA V is 10 to 15. {{F_E2E_MET}}
+2. {{F_AUTO_SUMMARY}} The design got every auto leg under 5 minutes by moving where six missions start and by the tighter layout.
+3. **Bittu's day: met by Metro and by a stand near home, not by driving to CP.** Home to the ITO stand is {{F_HOME_ITO_AUTO}} minutes by auto. Home to the CP stand by Metro is about 2 minutes. Driving the empty auto from home to CP is {{F_HOME_CP_AUTO}} minutes, and that cannot go under 5 while the built centre stays at true scale. I say why below.
 4. **All 67 missions are placed.** {{CENTRE_MISSIONS}} touch the centre. {{PILOT_MISSIONS}} play entirely inside the built pilot.
 5. **Three missions moved place**, as the approved cuts need: M12 (Patal Bazaar), M58 (Kagazi Bazaar), M22 (the Gymkhana ballroom). Six changed where the drive starts.
 6. **Each life has a home turf.** The driver: CP, the stations, ITO, home across the bridge. The cop: ITO, CP, the fast roads. The fixer: the old city, Paharganj, the dark places.
@@ -35,38 +35,38 @@ Top speeds in GAME.md are 65, 90 and 140.
 
 **The owner's three targets.**
 
-| Target | Before (as signed) | After (this design) | Met? |
+| Target | Before (as signed) | On the final road map (FINAL_MAP.md section 6) | Met? |
 |---|---|---|---|
-| End to end by car, normal driving, 12 to 15 min | {{E2E_OLD_CAR}} min, {{E2E_OLD_KM}} km (Kashmere Gate to Cyber City). The map audit's simpler estimate was 18.6 | **{{E2E_NEW_CAR}} min, {{E2E_NEW_KM}} km**. Laxmi Nagar to Cyber City: **{{E2E2_NEW_CAR}} min** | Yes |
-| Any single mission leg by auto, 5 min or less | As first written: M21 37 min, M26 14 min, airport fares 25 min (map audit). With the starts moved but the signed layout, still over: {{AUTO_OVER_OLD}} | **Longest auto leg {{AUTO_MAX}} min** ({{AUTO_MAX_ID}}) | Yes |
-| Bittu's daily loop, home to work, under 5 min by auto | Home to CP stand {{HOME_CP_OLD_AUTO}} min. Home to ITO {{HOME_ITO_OLD_AUTO}} min | Home to ITO stand **{{HOME_ITO_NEW_AUTO}} min**. Home to CP stand by Metro **about 2 min**. Home to CP stand driven: {{HOME_CP_NEW_AUTO}} min | Yes to his first stand and by Metro. No for the empty drive to CP |
+| End to end by car, normal driving, 12 to 15 min | {{E2E_OLD_CAR}} min, {{E2E_OLD_KM}} km (Kashmere Gate to Cyber City). The map audit's simpler estimate was 18.6 | **{{F_E2E_CAR}} min, {{F_E2E_KM}} km** (the design: {{E2E_NEW_CAR}} min). Laxmi Nagar to Cyber City: **{{F_E2E2_CAR}} min** | {{F_E2E_CELL}} |
+| Any single mission leg by auto, 5 min or less | As first written: M21 37 min, M26 14 min, airport fares 25 min (map audit). With the starts moved but the signed layout, still over: {{AUTO_OVER_OLD}} | **Longest auto leg {{F_AUTO_MAX}} min** ({{F_AUTO_MAX_ID}}; the design: {{AUTO_MAX}} min, {{AUTO_MAX_ID}}) | {{F_AUTO_CELL}} |
+| Bittu's daily loop, home to work, under 5 min by auto | Home to CP stand {{HOME_CP_OLD_AUTO}} min. Home to ITO {{HOME_ITO_OLD_AUTO}} min | Home to ITO stand **{{F_HOME_ITO_AUTO}} min**. Home to CP stand by Metro **about 2 min**. Home to CP stand driven: {{F_HOME_CP_AUTO}} min | {{F_BITTU_CELL}} |
 
-**The table.** Before = the signed layout. After = the recommended layout. Same roads, same speeds, same tool. Minutes.
+**The table.** Signed = the signed layout. Design = the recommended layout. Both were timed by the design's route tool with one-way rules ignored. Final = the final road map with the one-way sense (`roads/FINAL_MAP.md` section 6), which holds. Minutes.
 
-{{TRIPS_TABLE}}
+{{F_TRIPS_TABLE}}
 
-Trips inside the built pilot do not change. That is the point: the pilot stays as built.
+Between the signed layout and the design, trips inside the built pilot do not change. That is the point: the pilot stays as built. On the final map they differ from both where one-way streets make the way longer.
 
 **How each target is met, tool by tool.**
 
 1. **A tighter ring from 3 to 8 km.** The signed rule kept everything within 8 km of India Gate at true scale. That put 7 km of real road between India Gate and Dhaula Kuan and 5.4 km to AIIMS, most of it colony fill. The new rule halves the distance past 3 km. It moves AIIMS, the Sarojini block, Hauz Khas, Dhaula Kuan, the Ridge and Laxmi Nagar. The far factor of 0.35 stays. A tighter far factor (0.2) was tested: it saves under a minute more and makes NH-48 too short to feel like a highway (2.7 km). Not worth it.
-2. **Corridor with no purpose is trimmed.** About 9 km goes: Aurobindo Marg from Lodhi Road to Hauz Khas (4.4 to 2.3 km), the south arc (6.1 to 4.4), Sardar Patel Marg (4.0 to 2.0), NH-48 to the border (5.3 to 4.2), MG Road (5.4 to 4.7), Vikas Marg east of the bridge (3.6 to 2.6). The Upper Ridge Road is kept: {{RIDGE_KM}} km in the game.
+2. **Corridor with no purpose is trimmed.** About 9 km goes: Aurobindo Marg from Lodhi Road to Hauz Khas (4.4 to 2.3 km), the south arc (6.1 to 4.4), Sardar Patel Marg (4.0 to 2.0), NH-48 to the border (5.3 to 4.2), MG Road (5.4 to 4.7), Vikas Marg east of the bridge (3.6 to 2.6). The Upper Ridge Road is kept: {{F_RIDGE_KM}} km on the final road map.
 3. **Real fast roads.** The Ring Road, the Barapullah, the bridges and the flyovers have no signals. The Pragati Maidan tunnel is a 1.3 km short cut from India Gate to the river. Sardar Patel Marg is a forest avenue. The router uses them, and a player learns them.
 4. **The Metro as fast travel.** {{METRO_NODES}} station gates. Any two are about 1 minute apart. Every district has one. The Ridge has only the gate at the statue, on purpose.
 5. **Auto missions stay local. Long trips use a car, a scooter, or a paid fare.** The mission table below shows it. Where the story needs the auto far from home, the mission starts there (M21 starts at the Mehmaanpur dhaba, not in Laxmi Nagar). Far fares, like the airport run, are special, rare and well paid, and can be skipped after the first time.
-6. **Mission starts moved.** M26's tail starts at AIIMS after a scene at Nawab Market (14 minutes becomes {{M26_MIN}}). M17 starts at the station road. M50 is two legs with a cut. M43 leaves the Barapullah at its mid ramp. M67 becomes a drive down the empty Chowk at dawn. M12's night drive starts at Vijay Chowk.
+6. **Mission starts moved.** M26's tail starts at AIIMS after a scene at Nawab Market (14 minutes becomes {{F_M26_MIN}} on the final road map). M17 starts at the station road. M50 is two legs with a cut. M43 leaves the Barapullah at its mid ramp. M67 becomes a drive down the empty Chowk at dawn. M12's night drive starts at Vijay Chowk.
 
 **Bittu's daily loop, plainly.**
 
-- CP to ITO is 2.7 km of real, built city. An auto takes 4.6 minutes for that alone. Home is across a river beyond ITO. So an empty auto cannot get from Laxmi Nagar to CP in under 5 minutes unless the built centre is squeezed or the auto is made unrealistically fast. Neither is done.
+- CP to ITO is {{F_CPITO_KM}} km of real, built city. An auto takes {{F_CPITO_AUTO}} minutes for that alone. Home is across a river beyond ITO. So an empty auto cannot get from Laxmi Nagar to CP in under 5 minutes unless the built centre is squeezed or the auto is made unrealistically fast. Neither is done.
 - What was decided instead (decision 2), all of it true to Delhi:
-  1. **His morning stand is the ITO Metro gate.** {{HOME_ITO_NEW_AUTO}} minutes from his door, over the bridge, no signals. ITO is the best fare maker in the map at 9 am: courts, offices, the press.
+  1. **His morning stand is the ITO Metro gate.** {{F_HOME_ITO_AUTO}} minutes from his door, over the bridge, no signals. ITO is the best fare maker in the map at 9 am: courts, offices, the press.
   2. **The first fare of the day goes his way.** Office goers and students from Laxmi Nagar want ITO, Mandi House and CP. The drive to CP is paid, with a passenger talking. The last fare of the evening goes home: real drivers pick one "ghar ki taraf".
   3. **The Blue Line is his commute when he is on foot.** Laxmi Nagar to Connaught Place: walk in, ride, walk out, about 2 minutes. The auto waits at Rafiq's stand, which is what union stands are for.
   4. **Trip skip** on any route already driven once.
 - The literal target could only be met in two ways, and neither is taken. Compress the built pilot (CP to ITO down to about 1.4 km): it meets the target, and costs a rebuild of the pilot and the loss of CP's and the old city's real streets. Or move Bittu's home to the west bank: it breaks "across the river", which is the class line of the story.
 
-**Is the map the right size once the targets are met? Yes.** End to end is a GTA V drive. The walkable area is the size of Watch Dogs 2's land. The pilot alone is a complete city for the auto: most trips in it are 3 to 8 minutes and most fares are 2 to 4. The far blocks are each one fast leg from the next. The one place that still feels big is the old city to CP by auto (8 minutes round the walled city), and that is real Delhi: the Metro and the gali shortcuts are the answer the real city found too.
+**Is the map the right size once the targets are met? Yes.** End to end is a GTA V drive. The walkable area is the size of Watch Dogs 2's land. The pilot alone is a complete city for the auto: most trips in it are 3 to 8 minutes and most fares are 2 to 4. The far blocks are each one fast leg from the next. The one place that still feels big is the old city to CP by auto ({{F_CP_REDFORT_AUTO}} minutes from CP to the Red Fort, round the walled city), and that is real Delhi: the Metro and the gali shortcuts are the answer the real city found too.
 
 ## 2. Travel rules (for every mission from now on)
 
@@ -80,9 +80,9 @@ Trips inside the built pilot do not change. That is the point: the pilot stays a
 
 ## 3. Every mission, placed
 
-Blocks are in `STAGE2_DISTRICTS.md`. Minutes are at average speed on the recommended layout.
+Blocks are in `STAGE2_DISTRICTS.md`. Each leg is measured on the final road map with the one-way sense, at average speed in traffic (`roads/FINAL_MAP.md` section 6). The design's number on the recommended layout is in brackets. The foot routes of M30, M47 and M48 are timed at a jog (3.8 m/s) and at the chase pace (sprint and jog, 19.7 km/h); the boat line of M52 at planning speeds for the boats (20 km/h, police boat 35 km/h), which P11-007 sets.
 
-{{MISSION_TABLE}}
+{{F_MISSION_TABLE}}
 
 **What moved, and why.**
 
@@ -139,23 +139,11 @@ Blocks are in `STAGE2_DISTRICTS.md`. Minutes are at average speed on the recomme
 
 ## 5. Chase loops and shortcuts
 
-| Loop | Length | What it is for |
-|---|---|---|
-| CP Inner Circle | 0.8 km a lap, measured | Laps, the M55 scooter chase |
-| CP Outer Circle with 8 radials | 2.0 km a lap, measured | The M02 chase. Eight ways out |
-| India Gate hexagon | about 2.1 km | Night laps. Six ways out |
-| Station over and under | about 3.5 km | The flyover over the tracks, back through the Minto Bridge underpass |
-| ITO figure of eight | about 5 km | Two flyovers, the bridge approach and the tunnel |
-| Old city wall | about 7.4 km | Round the walled city. Four gates |
-| River loop, north | about 10 km | Vikas Marg bridge, Pushta Road, the Loha Pul, the Ring Road |
-| Airport loop | about 8 km | Dhaula Kuan, NH-48, the airport road and back |
-| The spine | about 23 km | Ring Road, Barapullah, the south arc, Sardar Patel Marg, the Central Vista |
-| The far loop | 19 or 24 km | Dhaula Kuan, (the airport), Cyber City, MG Road, Qutub, Hauz Khas, AIIMS |
-| **The Ridge run** | {{RIDGE_KM}} km one way, about 11 km as a loop with Sardar Patel Marg, the Crescent and Panchkuian Road | The dark road. No post, no signal. Three ends to barricade. A night time trial |
+{{F_LOOP_TABLE}}
 
 **Shortcuts.** Each is marked in the block sheet and kept open on purpose.
 
-1. The gali through Kagazi Bazaar: {{M01_GALI}} by auto against {{M01_MAIN}} by the main road (M01).
+1. The gali through Kagazi Bazaar. {{F_M01_SHORTCUT}}.
 2. The station flyover against the long way through the Minto Bridge underpass.
 3. The Pragati Maidan tunnel against the ITO crossing.
 4. The Hailey lanes between KG Marg and Barakhamba Road.
@@ -308,7 +296,7 @@ A dead stretch is a run of drive-through road with nothing to see, pass under, s
 | MG Road | 4.4 km | 5 | about 1.0 km | The viaduct joining, the wedding venue, farmhouse gates, the border shops, Mall Mile. The dark stretch after the wedding venue is empty on purpose (M32) |
 | Barapullah | 4.6 km | 3 | about 1.6 km | It is in the air, so the views are the beats. Add two: the Nizamuddin yard from above, the hospital towers ahead |
 | Sardar Patel Marg and the Crescent | 4.2 km | 3 | about 1.2 km | Forest is the point. Add: a monkey troop, a forest gate, a night barricade, milestones |
-| Upper Ridge Road | {{RIDGE_KM}} km | 8 | about 0.9 km | Empty on purpose, but never blank: the park gate, the climb, the crest lookout, the polo fence, the ruined theatre and the cross link, the forest gate, the old reservoir, the ruined lodge. By day monkeys and walkers. By night one bulb in 5 km |
+| Upper Ridge Road | {{F_RIDGE_KM}} km | 8 | about 0.9 km | Empty on purpose, but never blank: the park gate, the climb, the crest lookout, the polo fence, the ruined theatre and the cross link, the forest gate, the old reservoir, the ruined lodge. By day monkeys and walkers. By night one bulb in 5 km |
 | Aurobindo Marg | 3.8 km | 3 | about 0.9 km | Between the blocks it is short now. Safdarjung flyover, Green Park, the IIT wall |
 | **Pushta Road** | **8.1 km** | **2** | **about 3 km** | **The weakest road in the map.** North half (to the Loha Pul): bund farms, nurseries, the closed bridge and its works, fishing nets, the trusses ahead. South half (to the Nizamuddin bridge): the skyline temple, the Metro bridge overhead, sand trucks. Decision 8: the south half is built last and cut first |
 | Mathura Road, Ring Road by Raj Ghat (pilot) | 1.2 to 1.5 km each | 2 each | about 0.7 km | Long park and exhibition walls. Gates, hawkers, a bus stop crowd, the fort's river wall |
