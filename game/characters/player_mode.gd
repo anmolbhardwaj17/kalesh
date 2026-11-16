@@ -287,6 +287,10 @@ func _hand_camera_to_foot(h: float) -> void:
 	foot_camera.snap_behind(h)
 
 
+## Staging this near the vehicle, or the walker itself (m), takes its height as the level to stand on.
+const NEAR_VEHICLE_M := 80.0
+
+
 ## Staging (probes, missions): the character on foot at x, z facing h at once, the vehicle left where it stands.
 func put_on_foot(x: float, z: float, h: float) -> void:
 	var v := driven()
@@ -299,7 +303,15 @@ func put_on_foot(x: float, z: float, h: float) -> void:
 	character.is_player = true
 	if not character.is_in_group("player"):
 		character.add_to_group("player")
-	character.place(x, z, h)
+	# near the vehicle (or where the walker stands already) the walker lands on that level: under a flyover the top
+	# surface is the deck
+	var hint := NAN
+	var ref: Node3D = v
+	if ref == null and mode == "foot":
+		ref = character
+	if ref != null and Vector2(ref.global_position.x - x, ref.global_position.z - z).length() < NEAR_VEHICLE_M:
+		hint = ref.global_position.y + 1.0
+	character.place(x, z, h, hint)
 	mode = "foot"
 	_hand_camera_to_foot(h)
 
