@@ -518,3 +518,4 @@
 {"id":"mmwjg4263","ts":"2026-11-16T15:56:14.650Z","reply":"P2-220 runs on Opus, not Fable: it needs good judgement, not a core system build; Fable stays for the map.","tasks":["P2-220"],"noPromise":"a task setting"}
 {"id":"mmwjg4ylb","ts":"2026-11-16T15:56:56.686Z","reply":"P2-220 runs on Fable, after the grey test.","tasks":["P2-220"],"noPromise":"a task setting"}
 {"id":"mmwjgqf8j","ts":"2026-11-16T16:13:48.866Z","reply":"Doing all 11 in P2-222. The old dashboard stays at /classic with a link both ways, and the change is one PR, so you can go back any time.","tasks":["P2-222"],"noPromise":"a task"}
+{"id":"mmwjjnwwv","ts":"2026-11-16T17:35:36.503Z","reply":"Not yet: it always shows. Task P2-223 makes it leave Overview by itself after the final map sign-off, folded to one line in Map health.","tasks":["P2-223"],"noPromise":"a task"}
