@@ -1446,3 +1446,16 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 02:31 mentor message mmwjr0xnt handled: P2-192 resumed on Fable from its saved work. Slower today: two pauses for your limit, the dashboard rounds, and long single checks (drives of 40 to 60 km) queuing for the one heavy-check lock.
 - 2026-11-17 02:46 [P2-228] done: Memory growth 10.8 to 1.7 percent (probe buffers freed); 0 frames over 33 ms on quiet runs; the burst named as GPU sharing under load. Only P2-192's crack keeps grey_no_holes failing.
 - 2026-11-17 02:47 [P2-226] partial closed: Closed through P2-228: stalls fixed (window hider), labels decluttered, memory and burst handled in P2-228.
+- 2026-11-17 03:31 [P2-221] start (attempt 1): inbox-ack accepts an id that is not in the inbox
+- 2026-11-17 03:31 [P2-223] start (attempt 1): Dashboard: stage panels retire by themselves (grey test panel leaves Overview after the final map sign-off)
+- 2026-11-17 03:31 mentor message mmwjt5fmo handled: Started P2-221 and P2-223 on Sonnet in lane 2, light checks only.
+- 2026-11-17 03:33 promise PR-4 added (by P2-126): Long grey drives run once per task at the end; builders iterate with bake gates and short spot drives
+- 2026-11-17 03:33 mentor message mmwjt8m33 handled: Rule now: short spot checks while working, the long drives once at the end of each task. The heights builder was told; written in decisions and knowledge.
+- 2026-11-17 03:36 [P2-194] edited: accept+
+- 2026-11-17 03:36 [P2-194] edited: accept+
+- 2026-11-17 03:36 [P2-194] edited: accept+
+- 2026-11-17 03:36 [P2-194] edited: accept+
+- 2026-11-17 03:36 [P2-195] skipped: Merged into P2-194 (owner 2026-11-17: cut delay without losing quality); its four main acceptance lines moved to P2-194
+- 2026-11-17 03:37 [P2-204] deps now: P2-195
+- 2026-11-17 03:37 mentor message mmwjtc72h handled: Cut from the grey test only: trains, Metro and landmark checks and page items; P2-195 merged into P2-194; no side tasks until the grey test is done. Metro, trains and landmarks are built with the real city (P3 trains, P7 Metro gates, the golden street and district tasks for landmarks), listed in DEFERRED.md.
+- 2026-11-17 03:37 mentor message mmwjtdgs7 handled: Cut from the grey test only: trains, Metro and landmark checks and page items; P2-195 merged into P2-194; no side tasks until the grey test is done. Metro, trains and landmarks are built with the real city (P3 trains, P7 Metro gates, the golden street and district tasks for landmarks), listed in DEFERRED.md.
