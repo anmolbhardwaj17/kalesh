@@ -1385,3 +1385,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 20:09 [P2-130] start (attempt 1): task.mjs enforces dependencies, and a new approach after a failed round
 - 2026-11-16 20:18 [P2-130] done: Deps enforced at start and done with a journaled override, a new approach required after a failed look round, deps-report (P2-021, P2-052). 9 tests, quick 12/12; orchestrator reran tests after merging main.
 - 2026-11-16 20:19 [P2-132] start (attempt 1): Promises list: every 'from now on' reply is tracked until it is true
+- 2026-11-16 20:58 promise PR-1 added (by P2-136, P2-040): A look critic checks the pilot against current photos and the Watch Dogs 2 bar every few tasks and makes its own fix tasks
