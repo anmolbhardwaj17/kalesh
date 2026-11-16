@@ -1389,3 +1389,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 20:58 promise PR-2 added (by P2-137): Every builder, verifier and critic uses the reality scores (REALITY_MATCH.md): real photos, side by side, a score on 8 lines
 - 2026-11-16 20:58 promise PR-3 added (by P2-139): I own the look call to the written standard (score 8, the Watch Dogs 2 bar, the owner's checklist); partial work merges only when clearly better with every gap a named follow-up
 - 2026-11-16 20:58 [P2-132] done: Promises list with inbox-ack gate, dashboard block with age; 5 tests, quick 12/12; orchestrator read the block, reran tests after merging main and backfilled the three promises.
+- 2026-11-16 20:58 [P2-131] start (attempt 1): Acceptance templates by task type, attached by task.mjs; weak open tasks fixed
