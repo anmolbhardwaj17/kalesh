@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T05:19:45.232Z",
+  "updated": "2026-11-16T05:28:59.024Z",
   "phases": [
     {
       "id": "P0",
@@ -8798,7 +8798,9 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-205: exit X2's marker in final_network.json sits 107 m off its listed spot, on the Bhogal road side instead of the Mathura Road booths; fix it with the exits."
+      ],
       "created": "2026-11-16T04:26:16.995Z",
       "model": "opus",
       "order": 60
@@ -9092,12 +9094,15 @@
       "agent": "planner",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-16T04:26:16.996Z",
       "order": 180,
-      "started": "2026-11-16T05:04:05.925Z"
+      "started": "2026-11-16T05:04:05.925Z",
+      "done": "2026-11-16T05:28:58.885Z",
+      "summary": "District sheets and insets redrawn from final_network.json (seven differences gone), foot routes M30, M47, M48 and the M52 boat line timed, STAGE2 and STAGE3 show the final leg times (0 differences), east loop side closures recorded; final_network.json unchanged. Orchestrator read the South spine sheet.",
+      "commit": "f2a05d7e"
     },
     {
       "id": "P2-206",
@@ -9623,11 +9628,12 @@
       "agent": "planner",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-16T05:07:20.613Z",
-      "model": "fable"
+      "model": "fable",
+      "started": "2026-11-16T05:28:59.024Z"
     }
   ]
 }

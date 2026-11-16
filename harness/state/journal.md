@@ -1305,3 +1305,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 10:46 [P2-215] edited: desc+
 - 2026-11-16 10:46 [P2-215] edited: accept+
 - 2026-11-16 10:49 [P2-206] edited: accept+
+- 2026-11-16 10:58 [P2-205] done: District sheets and insets redrawn from final_network.json (seven differences gone), foot routes M30, M47, M48 and the M52 boat line timed, STAGE2 and STAGE3 show the final leg times (0 differences), east loop side closures recorded; final_network.json unchanged. Orchestrator read the South spine sheet.
+- 2026-11-16 10:58 [P2-215] start (attempt 1): Open nature and a road through the south: every ground inside the edge reachable
