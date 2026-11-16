@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T14:38:50.549Z",
+  "updated": "2026-11-16T14:38:54.524Z",
   "phases": [
     {
       "id": "P0",
@@ -4231,7 +4231,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "done",
+      "status": "partial",
       "attempts": 1,
       "notes": [
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
@@ -4242,7 +4242,14 @@
       "started": "2026-11-15T07:39:42.794Z",
       "done": "2026-11-15T07:39:42.837Z",
       "summary": "Partial merge. Vegetation placement tool and committed planting data (34k trees, 96k bushes): species by area, avenue rows with lime-washed trunks, open mown lawns framed by rows at India Gate and Kartavya Path, clipped hedges, median shrubs and bougainvillea, flower beds, weeds and moss; old city bare. No plant on road, footpath or building (exact-triangle test). Verifier round 1 about 6.5 with India Gate over-forested; fix round opened the lawns (about a third canopy from 60 m) and cut cost to 0.73 ms (line 0.8 ms, city p95 7.4 ms). quick 14/14. 8 image cards registered. Gaps in P2-102.",
-      "commit": "27e91f2"
+      "commit": "27e91f2",
+      "partial": {
+        "at": "2026-11-16T14:38:54.524Z",
+        "reason": "Vegetation merged at about 6.5 to 7; photo side by sides, balcony plants, grass, cost in P2-102",
+        "followup": "P2-102",
+        "lane": "main",
+        "legacy": true
+      }
     },
     {
       "id": "P2-038",

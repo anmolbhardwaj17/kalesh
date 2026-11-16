@@ -1371,3 +1371,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 20:08 [P2-129] done: Partial task state, debt list, gates fail on open partials; 8 tests, quick 12/12; orchestrator reran tests after merging main and marked the 13 legacy partials.
 - 2026-11-16 20:08 [P2-021] partial (legacy): Area pass merged at about 7 after three rounds; gaps in P2-116 (follow-up P2-116, lane main)
 - 2026-11-16 20:08 [P2-035] partial (legacy): Road surfaces merged at about 7; footpaths, old city lanes, decal layer, speed breakers in P2-091 (follow-up P2-091, lane main)
+- 2026-11-16 20:08 [P2-037] partial (legacy): Vegetation merged at about 6.5 to 7; photo side by sides, balcony plants, grass, cost in P2-102 (follow-up P2-102, lane main)
