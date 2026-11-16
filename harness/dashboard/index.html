@@ -513,6 +513,14 @@ function debtBlock() {
   return `<details class="debt" id="debtList" data-key="debt"${open ? ' open' : ''}><summary><strong style="color:var(--lantern)">Debt: ${d.length} partial task${d.length === 1 ? '' : 's'}</strong> <span class="small muted">merged below the bar, follow-ups listed</span></summary><p class="small muted" style="margin:0 0 6px">Merged below the bar. Not counted as done; the phase gate fails until each one's follow-up brings it to the bar.${legacy ? ` ${legacy} are legacy (from the 15 Nov audit): their follow-ups wait for the golden street gate, so they do not hold new work.` : ''} New look work in a lane waits while that lane has a partial of its own.</p><table><thead><tr><td class="small muted">Task</td><td class="small muted">What</td><td class="small muted">Follow-up</td><td class="small muted">Counts</td></tr></thead><tbody>${rows}</tbody></table></details>`;
 }
 
+// Forced dependencies (P2-130): tasks that started or closed with --force-deps, with the reason given.
+function forcedDepsBlock() {
+  const f = S.forcedDeps || [];
+  if (!f.length) return '';
+  const rows = f.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.title)}<div class="small muted">${x.forced.map((r) => `${esc(r.cmd)} over ${esc(r.deps.join(', '))}: ${esc(r.reason)}`).join('; ')}</div></td><td class="small muted">${chip(x.status)}</td></tr>`).join('');
+  return `<details class="debt" id="forcedDeps" data-key="forced-deps"><summary><strong style="color:var(--lantern)">Dependencies overridden: ${f.length} task${f.length === 1 ? '' : 's'}</strong> <span class="small muted">started or closed with --force-deps</span></summary><table><tbody>${rows}</tbody></table></details>`;
+}
+
 function renderOverview() {
   const rep = S.report;
   let v = '<div class="verify">No verification run yet. Claude runs it during Phase 0, right after the hook contract.</div>';
@@ -526,6 +534,7 @@ function renderOverview() {
   const pt = S.phases.filter((p) => p.status === 'done' && p.playtest && p.playtest.length).slice(-1)[0];
   return `${pt ? `<div class="playtest"><strong>${esc(pt.id)} is ready for you to play.</strong> <span class="muted">Open "Play latest build", then check the list in Needs you.</span></div>` : ''}
     ${debtBlock()}
+    ${forcedDepsBlock()}
     ${signoffBlock()}
     ${agentsBlock()}
     ${processesBlock()}

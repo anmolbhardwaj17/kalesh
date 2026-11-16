@@ -9,6 +9,7 @@ import { PATHS, ROOT, config, readJSON, writeJSON, readJSONL, appendJSONL, appen
 import { loadMilestones, scriptIds, phaseRequired, requiredMilestones, milestoneReasons } from './milestoneset.mjs';
 import { PHASE_FLAGS, DESIGN_EXIT, signoffByCommand, statusLines as signoffStatusLines, phaseReasons as signoffPhaseReasons, finalReasons as signoffFinalReasons } from './signoffs.mjs';
 import { ensureAllCopy, fullRunReasons, decideRetry, failedItems, changedSince, loadSharedPaths, retryFile } from './gatecheck.mjs';
+import { depsRefusal, forceRecord, approachCheck, doneWithOpenDeps, forcedList } from './deps.mjs';
 import { PARTIAL, LANES, DEP_OK, laneOf, isLookWork, holdReason, isCountedFollowup, checkMark, partialsWaitingOn, debtList, debtLine, gateReason as partialGateReason } from './partials.mjs';
 
 const HELP = `Harness task CLI
@@ -21,8 +22,14 @@ const HELP = `Harness task CLI
                                     STUCK <P>                  only blocked/waiting tasks remain
                                     ALL_PHASES_DONE            run: task.mjs gate --final
   show <id>                       Full task JSON
-  start <id>                      Mark doing (attempts += 1)
-  done <id> --summary "..."       Mark done, journal it (on a partial task: closes the partial)
+  start <id> [--approach "..."] [--force-deps "reason"]
+                                  Mark doing (attempts += 1). Refused while a dependency is not done, skipped or partial
+                                  (P2-130); --force-deps "reason" overrides it (journaled, shown on the dashboard). After a
+                                  failed round on a look, area or prop task, --approach "..." is required and must name a
+                                  different asset source or technique from the earlier rounds (tooling tasks are not held to it)
+  done <id> --summary "..." [--force-deps "reason"]
+                                  Mark done, journal it (on a partial task: closes the partial). Same dependency rule as start
+  deps-report                     Tasks closed (done or partial) while a dependency was still open, and tasks forced with --force-deps
   partial <id> --reason "..." --followup <id> [--summary "..."] [--lane main|map|reel] [--legacy] [--force]
                                   A task merged below its bar (P2-129): status partial, not done. One counted partial per
                                   lane: while a lane has one, next holds new look, area and prop work of that lane (the
@@ -75,7 +82,7 @@ const cmd = args._[0];
 // P2-114: every command that writes state runs as one state write: lock the state tree, sync it to main, change the files
 // there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
 // the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
-const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials']);
+const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials', 'deps-report']);
 let stateOpen = false;
 function landState(ok = true) {
   if (!stateOpen) return;
@@ -103,6 +110,19 @@ function taskById(b, id) {
 }
 // A partial (merged below its bar) satisfies a dependency: its code is in main and its follow-up usually depends on it.
 function depsDone(b, t) { return (t.deps || []).every((d) => { const x = b.tasks.find((y) => y.id === d); return x && DEP_OK.has(x.status); }); }
+// P2-130: start and done refuse open dependencies. --force-deps "reason" overrides: recorded on the task, journaled by the caller,
+// shown on the dashboard. Returns the record when forced, else null; exits 1 when refused.
+function checkDeps(b, t, verb) {
+  const why = depsRefusal(b, t, verb);
+  if (!why) return null;
+  if (args['force-deps'] === true) { console.error(`--force-deps needs a reason: --force-deps "why this task may ${verb} with open dependencies"`); process.exit(2); }
+  const reason = args['force-deps'] ? String(args['force-deps']) : null;
+  if (!reason) { console.error(why); process.exit(1); }
+  const rec = forceRecord(b, t, verb, reason, nowISO());
+  t.forcedDeps = [...(t.forcedDeps || []), rec];
+  t.notes = [...(t.notes || []), `${verb} forced over open deps ${rec.deps.join(', ')}: ${reason}`];
+  return rec;
+}
 function nextId(b, phase) {
   // Match by id prefix, not phase: a task moved to another phase keeps its id, so a phase filter reused ids (P7-097 twice, 2026-10-16).
   const nums = b.tasks.filter((t) => t.id.startsWith(phase + '-')).map((t) => parseInt(t.id.slice(phase.length + 1), 10)).filter((n) => !isNaN(n));
@@ -296,15 +316,21 @@ switch (cmd) {
 
   case 'start': {
     const b = loadBacklog(); const t = taskById(b, args._[1]);
+    const forced = checkDeps(b, t, 'start');
+    // P2-130: after a failed round on look, area or prop work the next start names a different approach.
+    const ap = approachCheck(t, args.approach);
+    if (ap.error) { console.error(ap.error); process.exit(1); }
     t.status = 'doing'; t.attempts = (t.attempts || 0) + 1; t.started = nowISO();
+    if (ap.approach) t.approaches = [...(t.approaches || []), { attempt: t.attempts, approach: ap.approach, at: nowISO() }];
     saveBacklog(b); saveState({ currentTask: t.id });
-    appendJournal(`[${t.id}] start (attempt ${t.attempts}): ${t.title}`);
-    print(`started ${t.id} (attempt ${t.attempts})`); break;
+    appendJournal(`[${t.id}] start (attempt ${t.attempts}): ${t.title}${ap.approach ? ` [approach: ${ap.approach}]` : ''}${forced ? ` [FORCED over open deps ${forced.deps.join(', ')}: ${forced.reason}]` : ''}`);
+    print(`started ${t.id} (attempt ${t.attempts})${ap.approach ? `, approach: ${ap.approach}` : ''}${forced ? ` (FORCED over open deps: ${forced.deps.join(', ')})` : ''}`); break;
   }
 
   case 'done': {
     const b = loadBacklog(); const t = taskById(b, args._[1]);
     if (!args.summary || args.summary === true) { console.error('done needs --summary "what changed and how it was verified"'); process.exit(2); }
+    const forced = checkDeps(b, t, 'done');
     const wasPartial = t.status === PARTIAL || (t.partial && !t.partial.closedAt);
     if (wasPartial) { t.partial = { ...t.partial, closedAt: nowISO(), closeSummary: String(args.summary) }; t.closed = nowISO(); }
     else { t.done = nowISO(); t.summary = String(args.summary); t.commit = git('rev-parse --short HEAD') || null; }
@@ -312,7 +338,7 @@ switch (cmd) {
     saveBacklog(b);
     const st = loadState();
     saveState({ currentTask: null, lastTaskDone: t.id, tasksDoneSinceArtPass: (t.agent === 'art-director' ? 0 : (st.tasksDoneSinceArtPass || 0) + 1) });
-    appendJournal(wasPartial ? `[${t.id}] partial closed: ${args.summary}` : `[${t.id}] done: ${t.summary}`);
+    appendJournal(`${wasPartial ? `[${t.id}] partial closed: ${args.summary}` : `[${t.id}] done: ${t.summary}`}${forced ? ` [FORCED over open deps ${forced.deps.join(', ')}: ${forced.reason}]` : ''}`);
     print(wasPartial ? `done ${t.id} (partial closed)` : `done ${t.id}`);
     // P2-129: a finished follow-up does not close its partial by itself; the bar is judged, then the partial is closed.
     for (const pid of partialsWaitingOn(b, t.id)) print(`partial ${pid} waits on ${t.id}: if ${t.id} brought it to its bar, run task.mjs done ${pid} --summary "..."; else task.mjs partial ${pid} --reason "..." --followup <new id>`);
@@ -370,6 +396,16 @@ switch (cmd) {
     if (loadState().currentTask === t.id) saveState({ currentTask: null });
     appendJournal(`[${t.id}] partial${args.legacy ? ' (legacy)' : ''}: ${reason} (follow-up ${t.partial.followup}, lane ${chk.lane})`);
     print(`${t.id} partial, follow-up ${t.partial.followup}, lane ${chk.lane}${args.legacy ? ', legacy (shown as debt, gates the phase, not counted against the lane)' : chk.chainOf.length ? `, continues the chain of ${chk.chainOf.join(', ')}` : ''}${chk.overLimit.length ? ' (FORCED over the lane limit)' : ''}`);
+    break;
+  }
+
+  case 'deps-report': {
+    // P2-130: tasks closed while a dependency was open (the P2-021 problem), and tasks forced with --force-deps.
+    const b = loadBacklog();
+    const rows = doneWithOpenDeps(b);
+    print(rows.length ? `Closed with open dependencies: ${rows.length}\n${rows.map((r) => `  ${r.id} [${r.status}${r.closed ? ' ' + r.closed : ''}]${r.forced ? ' FORCED' : ''} ${r.title}\n      open then: ${r.open.map((o) => `${o.id} (${o.why})`).join(', ')}`).join('\n')}` : 'No task was closed with open dependencies.');
+    const fl = forcedList(b);
+    if (fl.length) print(`Forced with --force-deps: ${fl.length}\n${fl.map((f) => `  ${f.id} ${f.forced.map((x) => `${x.cmd} ${x.at.slice(0, 10)} over ${x.deps.join(', ')}: ${x.reason}`).join('; ')}`).join('\n')}`);
     break;
   }
 
