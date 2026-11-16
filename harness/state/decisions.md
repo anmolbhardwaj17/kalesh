@@ -1033,3 +1033,8 @@ By: builder, P2-130.
 - Decision: promises live in `harness/state/promises.json` (state tree file), ids PR-n, each with its `--by` task or rule ids. `inbox-ack` matches the reply against standing-promise phrases (promises.mjs) and refuses without `--promise <id>` or `--no-promise "why"`. `promise kept` needs every `--by` task done or skipped unless `--force`. Status counts open promises; the dashboard overview lists them with age.
 - Why: audit S12: three replies (messages mmwg63tcx, mmwggblcc, mmwgu504p) promised standing behaviour and nothing tracked them. A phrase check cannot catch every wording, so the reply gate is a floor; the list is the real record. `--no-promise` is the visible way out of a false hit and is stored on the ack.
 By: builder, P2-132.
+
+## 2026-11-16: dashboard redesign with the old page one click away (P2-222)
+- Decision: the new owner view replaces harness/dashboard/index.html; the page before it is kept as classic.html at /classic, with links both ways. Pure view logic (parked cards, badge, For you now, grey summary, perf trend) lives in harness/bin/dashview.mjs with tests. Red marks only owner actions; Rules and Messages badges are grey; Debt and Promises dots are grey.
+- Why: the owner asked for all 11 review points at once and an easy way back (message mmwjgqf8j). Going back is one click (/classic) or one revert of the task's merge commit.
+By: builder, P2-222.
