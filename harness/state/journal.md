@@ -1361,3 +1361,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 17:58 [P2-097] start (attempt 1): task.mjs phase-edit: change a phase name, goal, exit lines and planned flag
 - 2026-11-16 18:09 [P2-097] done: task.mjs phase-edit (name, goal, exit lines, planned flag) with 6 tests; npm test, typecheck, quick 12/12; orchestrator reran the tests after merging main.
 - 2026-11-16 18:09 [P2-142] start (attempt 1): Process registry and reaper: every agent and shell registered with its task and purpose
+- 2026-11-16 18:38 [P2-142] done: Process registry, safe reaper (dry run by default, only proven leftovers of finished tasks), task.mjs done reaps, Processes view. 11 tests with fake processes; quick 12/12. Orchestrator read the Processes view and reran the tests after merging main. Polish: the Processes block repeats the Agents now lines.
+- 2026-11-16 18:38 [P2-114] start (attempt 1): Task state off task branches: no more backlog and journal merge conflicts
