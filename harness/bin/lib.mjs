@@ -25,6 +25,8 @@ export const PATHS = {
   get inboxAcks() { return SP('inbox_acks.jsonl'); },
   // P2B-106: dashboard notices (push failures and similar), managed with harness/bin/notice.mjs.
   get notices() { return SP('notices.jsonl'); },
+  // P2-132: promises the replies made, tracked until true (harness/bin/promises.mjs).
+  get promises() { return SP('promises.json'); },
   // Agents now (P2-050): who is working, one line each, managed with harness/bin/agents.mjs. Live file, not committed.
   get agents() { return SP('agents.json'); },
   // Milestones: the playable end-to-end units of the game (levels, missions, stages, quests). Word and files in kit.config.json.

@@ -1028,3 +1028,8 @@ By: builder, P2-129.
 - Decision: `start` and `done` refuse open deps (not done, skipped or partial; DEP_OK from partials.mjs). Override only with `--force-deps "reason"`, which is journaled, recorded on the task and shown on the dashboard. After a failed round on look, area or prop work (isLookWork) the next `start` needs `--approach "..."`, and the same approach twice (equal, contained or 80% word overlap) is refused. `task.mjs deps-report` lists tasks closed with open deps.
 - Why: audit S5 and S22: P2-021 was finished while P2-014 and P2-016 were todo, and look tasks were retried with the same technique. Other options: enforce only in `next` (does not stop a hand start or done); one global approach rule for all tasks (tooling retries rarely change technique, so it would only add noise).
 By: builder, P2-130.
+
+## 2026-11-16: promises list; inbox-ack refuses an unbacked standing promise (P2-132)
+- Decision: promises live in `harness/state/promises.json` (state tree file), ids PR-n, each with its `--by` task or rule ids. `inbox-ack` matches the reply against standing-promise phrases (promises.mjs) and refuses without `--promise <id>` or `--no-promise "why"`. `promise kept` needs every `--by` task done or skipped unless `--force`. Status counts open promises; the dashboard overview lists them with age.
+- Why: audit S12: three replies (messages mmwg63tcx, mmwggblcc, mmwgu504p) promised standing behaviour and nothing tracked them. A phrase check cannot catch every wording, so the reply gate is a floor; the list is the real record. `--no-promise` is the visible way out of a false hit and is stored on the ack.
+By: builder, P2-132.
