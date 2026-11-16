@@ -1423,3 +1423,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 23:07 mentor message mmwjjpafw handled: Removed the For you now box from Overview; the Needs you badge stays.
 - 2026-11-16 23:32 [P2-224] added: Dashboard Overview: compact status strip so the live shots show at first glance (type tooling)
 - 2026-11-16 23:32 [P2-224] start (attempt 1): Dashboard Overview: compact status strip so the live shots show at first glance
+- 2026-11-16 23:32 mentor message mmwjkmg90 handled: P2-224: one compact status area on top, then the live shots as one wide row per lane, checked at a half 4K window so they show without scrolling.

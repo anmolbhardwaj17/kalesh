@@ -520,3 +520,4 @@
 {"id":"mmwjgqf8j","ts":"2026-11-16T16:13:48.866Z","reply":"Doing all 11 in P2-222. The old dashboard stays at /classic with a link both ways, and the change is one PR, so you can go back any time.","tasks":["P2-222"],"noPromise":"a task"}
 {"id":"mmwjjnwwv","ts":"2026-11-16T17:35:36.503Z","reply":"Not yet: it always shows. Task P2-223 makes it leave Overview by itself after the final map sign-off, folded to one line in Map health.","tasks":["P2-223"],"noPromise":"a task"}
 {"id":"mmwjjpafw","ts":"2026-11-16T17:37:17.544Z","reply":"Removed the For you now box from Overview; the Needs you badge stays.","tasks":[],"noPromise":"a one-off change"}
+{"id":"mmwjkmg90","ts":"2026-11-16T18:02:40.194Z","reply":"P2-224: one compact status area on top, then the live shots as one wide row per lane, checked at a half 4K window so they show without scrolling.","tasks":["P2-224"],"noPromise":"a task"}
