@@ -949,3 +949,7 @@ By: builder P2-084.
 - A/B costs: the median of 8 alternating pairs with the single largest dropped (kept only when 3 or more stay), printed with min, max and spread.
 - Why: P2-100, 103, 104, 108 and the P2-010 rerun chased costs measured while other lanes baked; one shared-GPU pair of 3.5 to 4.7 ms moved a 4 pair median over the 2 ms line. The ratio catches GPU sharing the load average misses (another Godot run uses little CPU).
 By: builder, P2-108.
+
+## 2026-11-16: P2-215 done (open nature)
+- Taken under the standing yes and listed for the owner: three roads through the south (Rao Tula Ram Marg as well, else RK Puram and Vasant Vihar are one gated block), Shanti Path and Kemal Ataturk Marg back as main roads, one name for Nelson Mandela Marg to NH-48, backdrop lanes shut to walkers by a real barrier at each mouth, the forest or sanctuary wall where open ground meets the edge, the landfill gate on Mother Dairy Road. The round 1 "no link road through the JNU ridge" is reversed by the owner's words.
+- Rules: the ground table (roads/ground.json) is the one place the ground is written; a closure spans its mouth; exits stand on road ends; car trips to Hauz Khas are measured to the village gate.
