@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T14:39:29.168Z",
+  "updated": "2026-11-16T14:39:32.542Z",
   "phases": [
     {
       "id": "P0",
@@ -6161,14 +6161,21 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "done",
+      "status": "partial",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T03:10:29.952Z",
       "started": "2026-11-15T07:18:11.464Z",
       "done": "2026-11-15T07:18:11.508Z",
       "summary": "Partial merge. Traffic spacing across modes (0 overlaps at CP and Chandni Chowk, scenario fails on any overlap), wear in the vehicle shader, LOD back faces fixed, atlases compressed (0.67 MB), procedural DTC bus, truck and loader, parked plot cars use the owner's models at real size in 4 distance bands (GPU 0.46 vs 0.90 ms for stand-ins), taxis as white models, logo and plate painted out. Verifier: clearly better on traffic, wear and parking, about 6.9 to 7, no line under 6; fix round removed the stretched taxi stand-ins. typecheck, test:godot 195, quick 23/23. Gaps in P2-101.",
-      "commit": "8aab1d1"
+      "commit": "8aab1d1",
+      "partial": {
+        "at": "2026-11-16T14:39:32.542Z",
+        "reason": "Vehicles round 2 at about 7; heavy vehicles, draw calls, paint, parking widths in P2-101",
+        "followup": "P2-101",
+        "lane": "main",
+        "legacy": true
+      }
     },
     {
       "id": "P2-097",
