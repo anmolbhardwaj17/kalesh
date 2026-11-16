@@ -8,6 +8,7 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { debtList, PARTIAL } from './partials.mjs';
 import { forcedList } from './deps.mjs';
+import { openList as openPromises, emptyList as emptyPromises } from './promises.mjs';
 import { PATHS, ROOT, R, H, config, readJSON, readJSONL, appendJSONL, nowISO, git, manifest, manifestEntry, statusOf, stateWrite } from './lib.mjs';
 import { perfSummary } from './perfgate.mjs';
 import { readNotices, openNotices } from './notice.mjs';
@@ -187,6 +188,8 @@ function buildState() {
     debt: debtList(backlog),
     // P2-130: tasks started or closed with --force-deps (open dependencies overridden, with the reason).
     forcedDeps: forcedList(backlog),
+    // P2-132: promises made in replies that are not yet true, with age and the tasks that make them true.
+    promises: openPromises(readJSON(PATHS.promises, emptyPromises()), backlog),
     progress: { tasksDone: done, tasksPartial: tasks.filter((t) => t.status === PARTIAL).length, tasksTotal: tasks.length, milestones: mc, core: { total: mc.required.total, playable: mc.required.playable }, side: { total: mc.optional.total, playable: mc.optional.playable, back: mc.optional.scripted } },
     state: st,
     // The three Phase 0 sign-offs (style, architecture, game design) with their state and the owner's words.

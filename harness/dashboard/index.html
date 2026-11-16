@@ -521,6 +521,16 @@ function forcedDepsBlock() {
   return `<details class="debt" id="forcedDeps" data-key="forced-deps"><summary><strong style="color:var(--lantern)">Dependencies overridden: ${f.length} task${f.length === 1 ? '' : 's'}</strong> <span class="small muted">started or closed with --force-deps</span></summary><table><tbody>${rows}</tbody></table></details>`;
 }
 
+// Promises (P2-132): things the replies promised ("from now on ...") that are not true yet, with age and the tasks that make
+// them true. Oldest first. An entry leaves the list only with `task.mjs promise kept`.
+function promisesBlock() {
+  const p = S.promises || [];
+  if (!p.length) return '';
+  const rows = p.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.text)}${x.msg ? `<div class="small muted">answer to message ${esc(x.msg)}</div>` : ''}</td><td class="chain">${x.tasks.map((t) => `${esc(t.id)} ${t.status === 'rule' ? '<span class="muted">rule</span>' : chip(t.status)}`).join(' ')}${x.ready ? '<div class="small" style="color:var(--lantern)">every task done: confirm it</div>' : ''}</td><td class="small muted" style="white-space:nowrap">${x.ageDays} d</td></tr>`).join('');
+  const open = !openDetails.has('closed-promises');
+  return `<details class="debt" id="promisesList" data-key="promises"${open ? ' open' : ''}><summary><strong style="color:var(--lantern)">Promises: ${p.length} not yet true</strong> <span class="small muted">oldest ${Math.max(...p.map((x) => x.ageDays))} d</span></summary><p class="small muted" style="margin:0 0 6px">Things the replies promised that stay on this list until they are true. Each is tied to the task or rule that makes it true.</p><table><thead><tr><td class="small muted">Id</td><td class="small muted">Promise</td><td class="small muted">Made true by</td><td class="small muted">Age</td></tr></thead><tbody>${rows}</tbody></table></details>`;
+}
+
 function renderOverview() {
   const rep = S.report;
   let v = '<div class="verify">No verification run yet. Claude runs it during Phase 0, right after the hook contract.</div>';
@@ -534,6 +544,7 @@ function renderOverview() {
   const pt = S.phases.filter((p) => p.status === 'done' && p.playtest && p.playtest.length).slice(-1)[0];
   return `${pt ? `<div class="playtest"><strong>${esc(pt.id)} is ready for you to play.</strong> <span class="muted">Open "Play latest build", then check the list in Needs you.</span></div>` : ''}
     ${debtBlock()}
+    ${promisesBlock()}
     ${forcedDepsBlock()}
     ${signoffBlock()}
     ${agentsBlock()}
@@ -686,7 +697,7 @@ function renderRules() {
 function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
 
 const panels = {
-  overview: [() => ({ debt: S.debt, so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
+  overview: [() => ({ debt: S.debt, pr2: S.promises, so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, s: S.shots.slice(0, 12), lv: S.live, j: S.journal.slice(-10), c: S.commits, p: S.phases.map((p) => p.status) }), renderOverview, '#p-overview'],
   needs: [() => ({ r: S.requests, f: needsFilter, k: needsKind, p: S.phases.map((p) => p.playtest), n: S.notices }), renderNeeds, '#p-needs'],
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases }), renderTasks, '#p-tasks'],

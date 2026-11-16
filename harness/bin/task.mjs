@@ -10,6 +10,7 @@ import { loadMilestones, scriptIds, phaseRequired, requiredMilestones, milestone
 import { PHASE_FLAGS, DESIGN_EXIT, signoffByCommand, statusLines as signoffStatusLines, phaseReasons as signoffPhaseReasons, finalReasons as signoffFinalReasons } from './signoffs.mjs';
 import { ensureAllCopy, fullRunReasons, decideRetry, failedItems, changedSince, loadSharedPaths, retryFile } from './gatecheck.mjs';
 import { depsRefusal, forceRecord, approachCheck, doneWithOpenDeps, forcedList } from './deps.mjs';
+import { addPromise, keepPromise, openList as openPromises, statusLine as promiseStatusLine, ackRefusal, promisesOf, emptyList, splitBy } from './promises.mjs';
 import { PARTIAL, LANES, DEP_OK, laneOf, isLookWork, holdReason, isCountedFollowup, checkMark, partialsWaitingOn, debtList, debtLine, gateReason as partialGateReason } from './partials.mjs';
 
 const HELP = `Harness task CLI
@@ -62,7 +63,12 @@ const HELP = `Harness task CLI
   playtest <P> "item|item|..."    Set the playtest checklist the owner sees for a phase
   inbox [--all]                   Unacknowledged mentor messages (all with --all)
   inbox-add "text" [--source terminal]   Record a mentor message typed in the terminal
-  inbox-ack <id> --reply "..." [--tasks P2-010,P2-011]
+  inbox-ack <id> --reply "..." [--tasks P2-010,P2-011] [--promise PR-1,PR-2 | --no-promise "why"]
+                                  A reply that promises a standing behaviour ('from now on', 'every builder', 'always', 'will check')
+                                  is refused unless --promise names entries of the promises list (P2-132), or --no-promise gives a reason
+  promise add "text" --by <rule id or task id,...> [--msg <inbox id>] [--at <date made>]   Track a promise made to the owner until it is true (id PR-n)
+  promise list [--all]            Promises not yet true, with age and the tasks that make them true (--all adds kept ones)
+  promise kept <id> [--note "..."] [--force]   Mark a promise true; refused while a task in --by is still open unless --force
   milestone <ID> <planned|building|playable|polished> [--note "..."]   (alias: mission)
   signoff "<the owner's exact words>"   Phase 0: record the owner's style sign-off (needed by gate P0)
   archsignoff "<the owner's exact words>"   Phase 0: record the owner's architecture sign-off (needed by gate P0)
@@ -83,6 +89,7 @@ const cmd = args._[0];
 // there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
 // the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
 const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials', 'deps-report']);
+const readOnlyCmd = () => READ_ONLY.has(cmd) || (cmd === 'promise' && (args._[1] === undefined || args._[1] === 'list'));
 let stateOpen = false;
 function landState(ok = true) {
   if (!stateOpen) return;
@@ -90,13 +97,15 @@ function landState(ok = true) {
   const what = [cmd, args._[1]].filter((x) => x && x !== true).join(' ').replace(/[^\w .:+-]/g, '').slice(0, 60);
   try { endStateWrite({ ok, message: `state: ${what}` }); } catch (e) { process.stderr.write(`state: ${e.message}\n`); }
 }
-if (!READ_ONLY.has(cmd)) {
+if (!readOnlyCmd()) {
   beginStateWrite(); stateOpen = true;
   process.on('exit', (code) => landState(code === 0));
 }
 
 function loadBacklog() { return readJSON(PATHS.backlog); }
 function saveBacklog(b) { b.updated = nowISO(); writeJSON(PATHS.backlog, b); }
+function loadPromises() { return readJSON(PATHS.promises, emptyList()); }
+function savePromises(d) { writeJSON(PATHS.promises, d); }
 function loadState() { return readJSON(PATHS.state, {}); }
 function saveState(patch) { const s = { ...loadState(), ...patch, updated: nowISO() }; writeJSON(PATHS.state, s); return s; }
 
@@ -271,6 +280,7 @@ switch (cmd) {
       tasks: { todo: count('todo'), doing: count('doing'), done: count('done'), partial: count(PARTIAL), blocked: count('blocked'), skipped: count('skipped') },
       debt: debtList(b).map((d) => ({ id: d.id, followup: d.followup, chain: d.chain.map((c) => `${c.id}:${c.status}`), lane: d.lane, legacy: d.legacy })),
       next: nx.sentinel ? `${nx.sentinel}${nx.phase ? ' ' + nx.phase.id : ''}${nx.task ? ' ' + nx.task.id : ''}` : `${nx.task.id} ${nx.task.title}`,
+      promises_open: openPromises(loadPromises(), b).map((p) => ({ id: p.id, ageDays: p.ageDays, by: p.by, ready: p.ready, text: p.text })),
       inbox_unacked: inbox.length,
       blocked: blocked.map((t) => `${t.id} ${t.title}`),
       last_verify: rep ? `${rep.mode} ${rep.ok ? 'OK' : 'FAIL'} at ${rep.finishedAt}` : 'none',
@@ -286,6 +296,7 @@ switch (cmd) {
       `tasks: ${out.tasks.done} done, ${out.tasks.partial} partial, ${out.tasks.todo} todo, ${out.tasks.doing} doing, ${out.tasks.blocked} blocked, ${out.tasks.skipped} skipped`,
       `debt: ${out.debt.length ? `${out.debt.length} open partial(s), ${out.debt.filter((d) => !d.legacy).length} counted against a lane  -> run: node harness/bin/task.mjs partials` : 'none'}`,
       `next: ${out.next}`,
+      promiseStatusLine(openPromises(loadPromises(), b)),
       `inbox: ${out.inbox_unacked} unacknowledged mentor message(s)${out.inbox_unacked ? '  -> run: node harness/bin/task.mjs inbox' : ''}`,
       `blocked: ${out.blocked.length ? out.blocked.join('; ') : 'none'}`,
       `last verify: ${out.last_verify}`,
@@ -604,10 +615,44 @@ switch (cmd) {
     print(`recorded ${id}`); break;
   }
 
+  case 'promise': {
+    // P2-132: promises made in replies, tracked until true.
+    const sub = args._[1] || 'list';
+    const data = loadPromises();
+    if (sub === 'add') {
+      const r = addPromise(data, { text: args._.slice(2).join(' '), by: args.by, msg: args.msg, since: args.at, at: nowISO() });
+      if (r.error) { console.error(r.error); process.exit(2); }
+      savePromises(r.data);
+      appendJournal(`promise ${r.promise.id} added (by ${r.promise.by.join(', ')}): ${r.promise.text}`);
+      print(`${r.promise.id} added, made true by ${r.promise.by.join(', ')}`);
+    } else if (sub === 'kept') {
+      const id = args._[2];
+      if (!id) { console.error('promise kept <id> [--note "..."] [--force]'); process.exit(2); }
+      const r = keepPromise(data, loadBacklog(), id, { note: args.note, at: nowISO(), force: !!args.force });
+      if (r.error) { console.error(r.error); process.exit(1); }
+      savePromises(r.data);
+      appendJournal(`promise ${id} kept${r.promise.kept.forced ? ' (FORCED while tasks were open)' : ''}${r.promise.kept.note ? `: ${r.promise.kept.note}` : ''}`);
+      print(`${id} kept`);
+    } else if (sub === 'list') {
+      const b = loadBacklog();
+      const open = openPromises(data, b);
+      print(open.length ? `Promises not yet true: ${open.length}\n${open.map((p) => `  ${p.id} (${p.ageDays} d) ${p.text}\n      made true by: ${p.tasks.map((t) => `${t.id} ${t.status}`).join(', ')}${p.ready ? '  (every task done: confirm with promise kept)' : ''}${p.msg ? `  [message ${p.msg}]` : ''}`).join('\n')}` : 'No open promises.');
+      if (args.all) {
+        const kept = promisesOf(data).filter((p) => p.kept);
+        print(kept.length ? `Kept:\n${kept.map((p) => `  ${p.id} kept ${p.kept.at.slice(0, 10)}: ${p.text}${p.kept.note ? ` (${p.kept.note})` : ''}`).join('\n')}` : 'None kept yet.');
+      }
+    } else { console.error(`promise: unknown subcommand ${sub} (add, list, kept)`); process.exit(2); }
+    break;
+  }
+
   case 'inbox-ack': {
     const id = args._[1];
-    if (!id || !args.reply || args.reply === true) { console.error('inbox-ack <id> --reply "..."'); process.exit(2); }
-    appendJSONL(PATHS.inboxAcks, { id, ts: nowISO(), reply: String(args.reply), tasks: splitList(args.tasks, /,/) });
+    if (!id || !args.reply || args.reply === true) { console.error('inbox-ack <id> --reply "..." [--promise PR-1 | --no-promise "why"]'); process.exit(2); }
+    // P2-132: a reply that promises a standing behaviour must be on the promises list.
+    const refusal = ackRefusal(loadPromises(), String(args.reply), { promise: args.promise, noPromise: args['no-promise'] });
+    if (refusal) { console.error(`inbox-ack ${id} refused: ${refusal}`); process.exit(1); }
+    const promises = args.promise && args.promise !== true ? splitBy(args.promise) : [];
+    appendJSONL(PATHS.inboxAcks, { id, ts: nowISO(), reply: String(args.reply), tasks: splitList(args.tasks, /,/), ...(promises.length ? { promises } : {}), ...(args['no-promise'] && args['no-promise'] !== true ? { noPromise: String(args['no-promise']) } : {}) });
     appendJournal(`mentor message ${id} handled: ${args.reply}`); print(`acknowledged ${id}`); break;
   }
 
