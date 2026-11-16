@@ -46,7 +46,7 @@ Every builder brief for a look task, every verifier and every look audit reads t
 - Close range counts: every surface the player can walk up to (doors, shutters, gates, walls, signs) is judged at 1.5 to 3 m against dated photos and Watch Dogs 2; a kit that only looks fine from the road is not done (2026-11-15).
 - Close range counts for landmarks too (2026-11-15): every landmark and hero building is checked at 1 to 3 m and 10 m against close-up photos: carved lettering and inscriptions, mouldings, stone joints, weathering, steps and plaques. Flat panels on a monument fail.
 - Buildings fit their district (2026-11-15): no old-city or generic residential blocks in Lutyens Delhi or the Central Vista; each district uses its own building set, and districts blend over a transition belt, never a hard line or salt-and-pepper mix.
-- Owner screenshot notes of 2026-11-14 and 15 as rules (P2-084; each is a line of the benchmark board rule register, harness/data/benchmark_rules.json, so the board critic checks it on every view):
+- Owner screenshot notes of 2026-11-14 and 15 as rules (P2-084; each is a line of the benchmark board rule register, the rows with a `board` entry in the rule registry harness/data/rules.json, so the board critic checks it on every view):
   - Planting looks planted by people and grown by nature: hedges follow the walk or bed edge loosely, never straight or zigzag double rows; trees vary in species, size and colour; paving bands follow the walk; plants are rooted in their soil, never floating.
   - Water reflects what is above it and has depth and an edge; never a flat opaque plane.
   - Golden hour is warm light on a neutral scene, not an orange frame; a dry road at night is matte, never a glossy sheet.

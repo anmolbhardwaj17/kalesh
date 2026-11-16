@@ -4,6 +4,7 @@ import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { LINES, jobOf, checkViews, checkScores, judge, checkRecord, rankGaps, changedViews, batches, replayMatch, taskDrafts, hourOf } from './board.mjs';
 import { LINES as REALITY_LINES } from '../reality/scores.mjs';
+import { boardRules } from '../../harness/bin/rules_lib.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -112,7 +113,7 @@ describe('replay match', () => {
 describe('the data files', () => {
   const data = read('harness/data/benchmark.json');
   const c = read('harness/data/benchmark_complaints.json');
-  const rules = read('harness/data/benchmark_rules.json');
+  const rules = { rules: boardRules(read('harness/data/rules.json')) };
   it('every view is valid and has a pose', () => {
     expect(checkViews(data)).toEqual([]);
     const rj = read('harness/data/reality_jobs.json');
