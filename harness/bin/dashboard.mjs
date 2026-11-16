@@ -22,6 +22,7 @@ import { inspectorHandler } from '../../tools/inspector/server.mjs';
 import { propsHandler } from './propsapi.mjs';
 import { boardHandler } from './boardapi.mjs';
 import { dashboardSummary } from './rules_lib.mjs';
+import { rulesPayload } from './rulesview.mjs';
 import { plan as reapPlan, liveProcesses } from './procs.mjs';
 
 const PORT = Number(process.env.HARNESS_DASHBOARD_PORT || config().dashboardPort || 4477);
@@ -233,7 +234,7 @@ function rulesInfo() {
   const at = mtime(RULES_FILE);
   if (at !== rulesCache.at) {
     let data = null;
-    try { data = dashboardSummary(JSON.parse(fs.readFileSync(RULES_FILE, 'utf8'))); } catch (e) { data = { error: `harness/data/rules.json: ${e.message}` }; }
+    try { const reg = JSON.parse(fs.readFileSync(RULES_FILE, 'utf8')); data = rulesPayload(dashboardSummary(reg), reg); } catch (e) { data = { error: `harness/data/rules.json: ${e.message}` }; }
     rulesCache = { at, data };
   }
   return rulesCache.data;
