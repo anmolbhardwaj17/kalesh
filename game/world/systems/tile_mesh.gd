@@ -40,6 +40,25 @@ static func stand_ins() -> Dictionary:
 	return out
 
 
+## The grey drivable test (P2-191, --grey): one flat grey for every road surface and one for everything else (ground,
+## walls, decks, the pilot's building shells as plain boxes), by the same names, so the systems need no change.
+const GREY_ROAD := Color(0.34, 0.34, 0.35)
+const GREY_GROUND := Color(0.6, 0.6, 0.58)
+const GREY_ROAD_NAMES := ["road", "marking", "joint", "gore", "parking"]
+
+
+static func grey_stand_ins() -> Dictionary:
+	var road := _flat(GREY_ROAD)
+	road.set_meta(TILE_META, "road")
+	var ground := _flat(GREY_GROUND)
+	ground.set_meta(TILE_META, "ground")
+	var out := {}
+	for name: String in COLORS:
+		out[name] = road if name in GREY_ROAD_NAMES else ground
+	out[OTHER] = ground
+	return out
+
+
 static func _flat(color: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = color

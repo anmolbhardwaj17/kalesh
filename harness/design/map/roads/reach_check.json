@@ -1,31 +1,31 @@
 {
  "_doc": "The reach check of the Kalesh road map (P2-215; rules: roads/ROAD_RULES.md section 22). A grid of 25 m cells inside the map edge. reached: a road and its frontage, or open ground joined to a road. The rest lies behind water, a wall or a fence, or buildings: exceptions lists each such piece of ground with its barrier. failures must be empty. Game km, x east, y north. Made by tools/roads_reach.mjs.",
  "made": "2026-11-16",
- "draft": "23",
+ "draft": "24",
  "cellM": 25,
  "cellsInsideTheEdge": 173854,
  "km2InsideTheEdge": 108.659,
  "modes": {
   "foot": {
    "cells": 173854,
-   "reached": 64631,
-   "reachedKm2": 40.394,
+   "reached": 64632,
+   "reachedKm2": 40.395,
    "behindWater": 5187,
    "behindAWallOrFence": 34743,
-   "behindBuildings": 69293,
+   "behindBuildings": 69292,
    "openGroundShutToThisMode": 0,
    "notReached": 0,
    "exceptions": [
     {
      "area": "buildings",
      "name": "buildings",
-     "cells": 24024,
+     "cells": 24023,
      "at": [
       -7.838,
       -7.613
      ],
      "barrier": "buildings: the inside of a city block, between its streets",
-     "km2": 15.015
+     "km2": 15.014
     },
     {
      "area": "AR:Z-AIR",
@@ -1132,18 +1132,18 @@
   },
   "bike": {
    "cells": 173854,
-   "reached": 59164,
+   "reached": 59165,
    "reachedKm2": 36.978,
    "behindWater": 5188,
    "behindAWallOrFence": 34744,
-   "behindBuildings": 69514,
+   "behindBuildings": 69513,
    "openGroundShutToThisMode": 5244,
    "notReached": 0,
    "exceptions": [
     {
      "area": "buildings",
      "name": "buildings",
-     "cells": 24133,
+     "cells": 24132,
      "at": [
       -7.838,
       -7.613
@@ -2366,24 +2366,24 @@
   },
   "car": {
    "cells": 173854,
-   "reached": 54378,
-   "reachedKm2": 33.986,
+   "reached": 54379,
+   "reachedKm2": 33.987,
    "behindWater": 5189,
    "behindAWallOrFence": 34892,
-   "behindBuildings": 73992,
+   "behindBuildings": 73991,
    "openGroundShutToThisMode": 5403,
    "notReached": 0,
    "exceptions": [
     {
      "area": "buildings",
      "name": "buildings",
-     "cells": 27692,
+     "cells": 27691,
      "at": [
       -7.838,
       -7.613
      ],
      "barrier": "buildings: the inside of a city block, between its streets",
-     "km2": 17.308
+     "km2": 17.307
     },
     {
      "area": "AR:Z-AIR",
@@ -3600,13 +3600,13 @@
   }
  },
  "roadEnds": {
-  "all": 2341,
-  "withAVisibleReason": 2341,
+  "all": 2343,
+  "withAVisibleReason": 2343,
   "withNone": 0,
   "byKind": {
    "dead end: door, court or forecourt": 295,
    "a shut piece at a junction: gate": 4,
-   "a shut piece at a junction: closure": 2000,
+   "a shut piece at a junction: closure": 2002,
    "dead end: gate": 7,
    "dead end: forecourt and works wall": 1,
    "dead end: closure": 20,

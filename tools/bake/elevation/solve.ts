@@ -41,6 +41,17 @@ export interface ElevationInput {
   ground: (x: number, z: number) => number;
   /** Strip ends where the road goes on outside the map: tied to the ground model. */
   ties?: readonly { strip: number; end: StripEnd }[];
+  /**
+   * Heights of tied ends that another bake solved (P2-191: a frame road starts on the pilot's road end), by
+   * "<strip index>:<end>": the end is tied to that height in place of the ground model.
+   */
+  tieHeights?: ReadonlyMap<string, number>;
+  /**
+   * Design heights (P2-191, the final road map): per strip and station the height above the ground model (under it when
+   * negative) a structure is asked to stand at; NaN or absent: none. A target is cost, like the ground: grades, curves
+   * and clearances still hold, so the ramps of a deck start where its target can be reached.
+   */
+  targets?: readonly (ArrayLike<number> | undefined)[];
   /** Per strip and station: 1 a tunnel under the ground, 2 a passage through a building (crossings.ts TunnelKind). */
   tunnels?: readonly (ArrayLike<number> | undefined)[];
   rails?: readonly RailLine[];
@@ -65,7 +76,7 @@ export interface Tie {
   end: StripEnd;
   /** What the end is tied to: the ground model, or the height a deck or a tunnel has there. */
   target: number;
-  kind: 'ground' | 'deck' | 'water' | 'tunnel';
+  kind: 'ground' | 'deck' | 'water' | 'tunnel' | 'join';
   /** The road stands over something within a ramp's length of the edge: the tie is soft, the ramp may go on outside. */
   ramp?: boolean;
   /** The height the end got. */
@@ -150,6 +161,8 @@ const MAX_ROUNDS = 240;
 const INNER_ROUNDS = 40;
 /** A tunnel follows the ground at its cover depth, loosely: without this a dead end tunnel has nothing to stop it going down. */
 const W_TUNNEL = 0.25;
+/** A structure with a design height is pulled to it as hard as a road at grade is pulled to the ground. */
+const W_TARGET = 1;
 const KINDS: readonly LimitKind[] = ['grade', 'curve', 'junction', 'clearance', 'rail', 'water', 'cover', 'crossfall', 'ceiling'];
 /** A deck may stand this far above the highest place a clearance needs it (m). */
 const CEILING_SLACK_M = 0.05;
@@ -181,6 +194,10 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
   const { strips, joints, junctions } = input;
   const tunnels = input.tunnels ?? [];
   const tun = (si: number, i: number): number => tunnels[si]?.[i] ?? 0;
+  const targetOf = (si: number, i: number): number => {
+    const v = input.targets?.[si]?.[i];
+    return v === undefined ? NaN : v;
+  };
   let stations = 0;
   for (const s of strips) {
     stations += s.st.length;
@@ -197,6 +214,8 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
     const i = t.end === 'start' ? 0 : s.st.length - 1;
     const st = s.st[i] as Station;
     const level = wet.get(t.strip * 1e6 + i);
+    const given = input.tieHeights?.get(`${t.strip}:${t.end}`);
+    if (given !== undefined) return { ...t, target: given, kind: 'join' as const, h: 0 };
     if (tun(t.strip, i) === 1) return { ...t, target: st.g - TUNNEL_COVER_M, kind: 'tunnel' as const, h: 0 };
     if (level !== undefined) return { ...t, target: level + DECK_OVER_WATER_M, kind: 'water' as const, h: 0 };
     if (st.bridge) return { ...t, target: st.g + ROAD_OVER_ROAD_CENTRE_M, kind: 'deck' as const, h: 0 };
@@ -223,8 +242,13 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
   strips.forEach((s, si) => {
     const pos = P.pos[si] as Float64Array;
     s.st.forEach((st, i) => {
-      if (st.bridge) return;
       const trib = ((i > 0 ? (pos[i] as number) - (pos[i - 1] as number) : 0) + (i + 1 < pos.length ? (pos[i + 1] as number) - (pos[i] as number) : 0)) / 2;
+      const design = targetOf(si, i);
+      if (Number.isFinite(design)) {
+        term(P.station(si, i), st.g + design, W_TARGET * trib);
+        return;
+      }
+      if (st.bridge) return;
       if (tun(si, i) === 1) term(P.station(si, i), st.g - TUNNEL_COVER_M, W_TUNNEL * trib);
       else term(P.station(si, i), st.g, W_GROUND * trib);
     });
@@ -257,7 +281,8 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
       const pos = P.pos[p.strip] as Float64Array;
       for (let k = 0; k < s.st.length; k++) {
         const i = p.reversed ? s.st.length - 1 - k : k;
-        if (!(s.st[i] as Station).bridge) {
+        // a deck with a design height stands at it: no chord and no ceiling
+        if (!(s.st[i] as Station).bridge || Number.isFinite(targetOf(p.strip, i))) {
           flush();
           continue;
         }

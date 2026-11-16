@@ -45,7 +45,7 @@ export const inFace = (fs: FaceSet, f: number, x: number, z: number): boolean =>
 };
 
 /** Top height of a face at a plan point: its corners weighted by distance (a junction surface can be hundreds of metres across). */
-const heightAt = (fs: FaceSet, f: number, x: number, z: number): number => {
+export const heightAt = (fs: FaceSet, f: number, x: number, z: number): number => {
   const s = fs.start[f] as number;
   let w = 0;
   let y = 0;

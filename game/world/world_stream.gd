@@ -69,6 +69,8 @@ var traffic: Node3D = null
 ## The route line (game/ui/gps.gd, P2-045), drawn while a target is set.
 var gps: Node3D = null
 var booted := false
+## The grey drivable test (--grey, P2-191): plain grey tiles, no dressing systems (buildings, plots, vegetation stay null).
+var grey := false
 var load_ms := 0
 ## The start: {pin, name, lane, pos: [x, y, z], heading, offM} (pin "" when the old start near India Gate was used).
 var spawn := {}
@@ -92,6 +94,11 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	core = StreamCore.new()
 	core.name = "Stream"
 	core.setup(index)
+	var ga: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("GameArgs")
+	grey = ga != null and bool(ga.get("grey"))
+	if grey:
+		_setup_grey()
+		return true
 	var stand_ins := TileMesh.stand_ins()
 	# the ground between the kerb and the buildings (P2-038): what it is made of per area, from the folder's plots
 	var ground := {}
@@ -125,7 +132,6 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		systems.append(plots)
 	# trees, shrubs and hedges (P2-037) from the committed planting of this bake
 	# `--style-off=vegetation` leaves it out (the cost A/B)
-	var ga: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("GameArgs")
 	var off := str(ga.get("style_off")) if ga != null else ""
 	if not Vegetation.load_index().is_empty() and index.count() > 50 and not "vegetation" in off.split(","):
 		vegetation = Vegetation.new(self, index.bake_hash)
@@ -140,7 +146,29 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	add_child(landmarks)
 	if infra != null and build_landmarks:
 		Infra.skyline(self, index.infra_skyline, landmarks.haze)
-	# P2-045: the systems that read the lane graph and its access modes
+	_lane_systems(dir)
+	return true
+
+
+## The grey drivable test (--grey, P2-191): every tile mesh in one flat grey road or one flat grey ground material
+## (building shells of the pilot too, as plain grey boxes: their colliders are in the tiles), the tile colliders and
+## the lane graph. No kits, plots, vegetation, landmarks, facade modules or rooms.
+func _setup_grey() -> void:
+	ground_roads = GroundRoads.new(self, TileMesh.grey_stand_ins())
+	ground_roads.skip = []
+	colliders = Colliders.new(self)
+	lanes = Lanes.new()
+	for sys: Object in [ground_roads, colliders, lanes]:
+		core.register(sys)
+	add_child(core)
+	landmarks = Landmarks.new()
+	landmarks.setup(index, false)
+	add_child(landmarks)
+	_lane_systems(index.folder)
+
+
+## P2-045: the systems that read the lane graph and its access modes.
+func _lane_systems(dir: String) -> void:
 	access = AccessWatch.new()
 	access.name = "Access"
 	access.setup(lanes, dir)
@@ -153,7 +181,6 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	gps.name = "Gps"
 	gps.setup(lanes)
 	add_child(gps)
-	return true
 
 
 ## Puts the streamed city into a scene that has the scaffold's World node and car. Returns the node, or null when
@@ -215,7 +242,7 @@ func boot(car: Node3D) -> void:
 	# the shop and window room images (P2-056) and the surface images (P2-082) load on the worker pool from boot: wait
 	# for them (8 s at most)
 	var rw := Time.get_ticks_msec()
-	while buildings.rooms_pending() and Time.get_ticks_msec() - rw < 8000:
+	while buildings != null and buildings.rooms_pending() and Time.get_ticks_msec() - rw < 8000:
 		await get_tree().process_frame
 	if buildings != null:
 		buildings.tick()
@@ -365,10 +392,11 @@ func info() -> Dictionary:
 	out["indexTiles"] = index.count()
 	out["booted"] = booted
 	out["loadMs"] = load_ms
-	out["triangles"] = int(ground_roads.triangles) + int(buildings.triangles) + (int(infra.triangles) if infra != null else 0)
+	out["triangles"] = int(ground_roads.triangles) + (int(buildings.triangles) if buildings != null else 0) + (int(infra.triangles) if infra != null else 0)
+	out["grey"] = grey
 	out["infra"] = infra.info() if infra != null else {"tiles": 0, "triangles": 0, "nodes": 0}
 	# the area kits (P2-010): live tiles, shell triangles, module instances and MultiMesh nodes
-	out["buildings"] = buildings.info()
+	out["buildings"] = buildings.info() if buildings != null else {"tiles": 0, "triangles": 0}
 	# the plot edges (P2-038): live tiles, triangles, parked vehicles and wall runs
 	out["plots"] = plots.info() if plots != null else {"tiles": 0, "triangles": 0, "vehicles": 0, "walls": 0, "nodes": 0}
 	out["vegetation"] = vegetation.info() if vegetation != null else {"tiles": 0, "trees": 0, "plants": 0, "nodes": 0, "bakeHash": ""}

@@ -100,6 +100,13 @@ func test_the_tiles_arg_parses_and_names_a_folder() -> void:
 	t.ok(GameArgs.parse(PackedStringArray(["--tiles"])).unknown == ["--tiles"], "--tiles with no value is unknown, never an error")
 	t.ok(TileIndex.folder_of("test") == TEST_TILES and TileIndex.folder_of("full") == "res://world/tiles/", "test and full name their folders")
 	t.ok(TileIndex.folder_of("res://x") == "res://x/" and TileIndex.folder_of("nope") == "", "a res:// folder is taken as it is, an unknown name has none")
+	# P2-191: --grey streams the frame tile set with no style, unless --tiles or --style are given beside it
+	var g := GameArgs.parse(PackedStringArray(["--grey"]))
+	t.ok(g.grey and g.tiles == "grey" and g.style == "none", "--grey takes the frame tile set and no style")
+	t.ok(TileIndex.folder_of("grey") == "res://world/tiles_frame/", "grey names the frame tile folder")
+	var g2 := GameArgs.parse(PackedStringArray(["--grey", "--tiles=test", "--style=stylised_b"]))
+	t.ok(g2.tiles == "test" and g2.style == "stylised_b", "--tiles and --style beside --grey win")
+	t.ok(not GameArgs.parse(PackedStringArray()).grey, "no --grey by default")
 	var missing: RefCounted = TileIndex.open("res://world/not_a_folder/")
 	t.ok(missing.error != "" and missing.count() == 0, "a missing folder is an error value, not a crash")
 

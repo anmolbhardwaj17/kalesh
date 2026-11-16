@@ -10,9 +10,13 @@ const TileReader := preload("res://world/streaming/tile_reader.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
 const NOT_GROUND := ["marking", "water", "underside", "ceiling"]
 const CELL := 8.0
+## A contact this close in plan to a drawn face is on it (m, P2-191): an upright face (a kerb face) has no area in plan,
+## and a point on the shared edge of two triangles is inside neither by rounding. A hole wider than twice this is a hole.
+const EDGE_M := 0.02
 
 var index: RefCounted = null
-## Tile key -> {tris: PackedVector3Array (3 a triangle), mats: PackedStringArray, grid: {Vector2i: Array[int]}}.
+## Tile key -> {tris: PackedVector3Array (3 a triangle), mats: PackedStringArray, grid: {Vector2i: Array[int]}, and the
+## upright triangles the same way: walls, wall_mats, wall_grid}.
 var _tiles := {}
 var _overhang := {}
 var read_ms := 0.0
@@ -54,26 +58,75 @@ func top(x: float, z: float, limit := INF) -> Dictionary:
 
 
 ## The drawn surface nearest in height to a point on it (a wheel contact, a foot): {y, material, gap} or {}.
+## A point with no up-facing triangle over it is read by rule (P2-191, the grey drive: a wheel on a kerb face lies on the
+## line between the road and the footpath): first against the upright faces within EDGE_M of it in plan, at its height;
+## then against the surface EDGE_M to each side. What is still on nothing stands where nothing is drawn.
 func nearest(x: float, z: float, y: float) -> Dictionary:
+	var best := _nearest_of(heights(x, z), y)
+	if not best.is_empty():
+		return best
+	best = _upright(x, z, y)
+	if not best.is_empty():
+		return best
+	for d: Vector2 in [Vector2(EDGE_M, 0.0), Vector2(-EDGE_M, 0.0), Vector2(0.0, EDGE_M), Vector2(0.0, -EDGE_M)]:
+		var h := _nearest_of(heights(x + d.x, z + d.y), y)
+		if not h.is_empty() and (best.is_empty() or float(h.gap) < float(best.gap)):
+			best = h
+	return best
+
+
+static func _nearest_of(list: Array, y: float) -> Dictionary:
 	var best := {}
-	for h: Array in heights(x, z):
+	for h: Array in list:
 		var gap := absf(float(h[0]) - y)
 		if best.is_empty() or gap < float(best.gap):
 			best = {"y": float(h[0]), "material": str(h[1]), "gap": gap}
 	return best
 
 
+## The upright drawn face a point touches: within EDGE_M of its line in plan and inside its height range. {y, material,
+## gap} (gap 0: the point is on the face) or {}.
+func _upright(x: float, z: float, y: float) -> Dictionary:
+	var key := WorldFrame.tile_of(x, z)
+	var cell := Vector2i(floori(x / CELL), floori(z / CELL))
+	var p := Vector2(x, z)
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			var k := key + Vector2i(dx, dz)
+			if not index.has(k) or (k != key and WorldFrame.tile_distance(k, x, z) > float(_overhang.get(k, 0.0)) + 0.5):
+				continue
+			var t := _tile(k)
+			var list: Array = t.wall_grid.get(cell, [])
+			var walls: PackedVector3Array = t.walls
+			for i: int in list:
+				var a := walls[i * 3]
+				var b := walls[i * 3 + 1]
+				var c := walls[i * 3 + 2]
+				if y < minf(a.y, minf(b.y, c.y)) - EDGE_M or y > maxf(a.y, maxf(b.y, c.y)) + EDGE_M:
+					continue
+				var a2 := Vector2(a.x, a.z)
+				var b2 := Vector2(b.x, b.z)
+				var c2 := Vector2(c.x, c.z)
+				var d := minf(p.distance_to(Geometry2D.get_closest_point_to_segment(p, a2, b2)), minf(p.distance_to(Geometry2D.get_closest_point_to_segment(p, b2, c2)), p.distance_to(Geometry2D.get_closest_point_to_segment(p, c2, a2))))
+				if d <= EDGE_M:
+					return {"y": y, "material": str(t.wall_mats[i]), "gap": 0.0}
+	return {}
+
+
 func _tile(key: Vector2i) -> Dictionary:
 	if _tiles.has(key):
 		return _tiles[key]
 	var t0 := Time.get_ticks_usec()
-	var out := {"tris": PackedVector3Array(), "mats": PackedStringArray(), "grid": {}}
+	var out := {"tris": PackedVector3Array(), "mats": PackedStringArray(), "grid": {}, "walls": PackedVector3Array(), "wall_mats": PackedStringArray(), "wall_grid": {}}
 	var tile: Dictionary = TileReader.read(index.path(key))
 	if tile.ok:
 		var origin: Vector3 = tile.origin
 		var tris: PackedVector3Array = out.tris
 		var mats: PackedStringArray = out.mats
 		var grid: Dictionary = out.grid
+		var walls: PackedVector3Array = out.walls
+		var wall_mats: PackedStringArray = out.wall_mats
+		var wall_grid: Dictionary = out.wall_grid
 		for m: Dictionary in tile.header.meshes:
 			var mat := str(m.material)
 			if mat in NOT_GROUND:
@@ -85,28 +138,45 @@ func _tile(key: Vector2i) -> Dictionary:
 				var b := pos[idx[i + 1]] + origin
 				var c := pos[idx[i + 2]] + origin
 				# up-facing only: front faces wind clockwise, so (b - a) x (c - a) points down for one
-				if (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z) <= 1e-9:
+				var det := (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z)
+				if absf(det) <= 1e-9:
+					# an upright face (a kerb face, a wall): kept apart, for a contact that touches it (nearest)
+					var wn := wall_mats.size()
+					walls.append(a)
+					walls.append(b)
+					walls.append(c)
+					wall_mats.append(mat)
+					_bin(wall_grid, wn, a, b, c)
+					continue
+				if det <= 1e-9:
 					continue
 				var n := mats.size()
 				tris.append(a)
 				tris.append(b)
 				tris.append(c)
 				mats.append(mat)
-				var x0 := floori(minf(a.x, minf(b.x, c.x)) / CELL)
-				var x1 := floori(maxf(a.x, maxf(b.x, c.x)) / CELL)
-				var z0 := floori(minf(a.z, minf(b.z, c.z)) / CELL)
-				var z1 := floori(maxf(a.z, maxf(b.z, c.z)) / CELL)
-				for cz in range(z0, z1 + 1):
-					for cx in range(x0, x1 + 1):
-						var cell := Vector2i(cx, cz)
-						if not grid.has(cell):
-							grid[cell] = []
-						grid[cell].append(n)
+				_bin(grid, n, a, b, c)
 		out.tris = tris
 		out.mats = mats
+		out.walls = walls
+		out.wall_mats = wall_mats
 	_tiles[key] = out
 	read_ms += float(Time.get_ticks_usec() - t0) / 1000.0
 	return out
+
+
+## Lists triangle `n` in every cell its box touches (one cell more for an upright one: a contact may lie EDGE_M off it).
+static func _bin(grid: Dictionary, n: int, a: Vector3, b: Vector3, c: Vector3) -> void:
+	var x0 := floori((minf(a.x, minf(b.x, c.x)) - EDGE_M) / CELL)
+	var x1 := floori((maxf(a.x, maxf(b.x, c.x)) + EDGE_M) / CELL)
+	var z0 := floori((minf(a.z, minf(b.z, c.z)) - EDGE_M) / CELL)
+	var z1 := floori((maxf(a.z, maxf(b.z, c.z)) + EDGE_M) / CELL)
+	for cz in range(z0, z1 + 1):
+		for cx in range(x0, x1 + 1):
+			var cell := Vector2i(cx, cz)
+			if not grid.has(cell):
+				grid[cell] = []
+			grid[cell].append(n)
 
 
 ## The height of triangle abc over (x, z), or NAN when the point is outside it (stream_probe.gd _top_under's maths).

@@ -3,11 +3,13 @@
 // not close, edges used twice, T joints left), strip ends that join nothing, raised ends in the air, parapets away
 // from a structure, piers standing in a lane of another level, kerb heights, the lane UV, the stop lines, the length
 // of connecting lane path that lies on no road face. Pure.
+import { LANE_KINDS } from './faces.ts';
+import { checkStackedRoads, checkWallsClear } from './wallclear.ts';
+import type { StackedRoads, WallCheck } from './wallclear.ts';
 import type { LaneDef, Station, Strip } from '../roads/model.ts';
 import type { RoadMesh } from './build.ts';
 import { sharedArea } from './clip.ts';
 import { edgeKey } from './conform.ts';
-import { LANE_KINDS } from './faces.ts';
 import type { MeshInput } from './input.ts';
 import { arrivingLanes, sectionAt } from './paint.ts';
 import { inFace } from './portal.ts';
@@ -82,6 +84,10 @@ export interface MeshChecks {
     ok: boolean;
   };
   stopLines: { armsThatStop: number; lines: number; missing: number; crossings: number; list: { junction: string; arm: number; why: string }[] };
+  /** Walls clear of other roads (P2-191, wallclear.ts): wall segments that stand in the face of another piece (its surface between their foot and top). */
+  walls: WallCheck;
+  /** Road faces of two pieces stacked 0.5 to 4 m apart over one point (wallclear.ts checkStackedRoads). */
+  stacked: StackedRoads;
   /** Connecting lane paths of the junctions, sampled every metre: the length that lies on no road face at all (P1-042), and the junctions with the most. */
   paths: { junctions: number; totalM: number; offFaceM: number; worst: { junction: string; offM: number }[] };
 }
@@ -344,5 +350,7 @@ export function checkRoadMesh(input: MeshInput, mesh: RoadMesh): MeshChecks {
       doubledAt: edges.doubledAt, unclosedAt: b.unclosedAt, zeroAt: b.zeroAt, tJointsAt: mesh.conform.tJointsAt,
     },
     ends, railings, piers, kerbs: mesh.steps.kerbs, uv, stopLines, paths,
+    walls: checkWallsClear(fs, mesh.grid, mesh.structures.kit.walls, mesh.structures.kit.edges),
+    stacked: checkStackedRoads(fs, mesh.grid, new Set((['drive', 'parking', 'gore', 'junction'] as const).map((k) => LANE_KINDS.indexOf(k)))),
   };
 }

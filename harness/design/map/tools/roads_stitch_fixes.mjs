@@ -91,4 +91,44 @@ export const FIXES = [
   { id: 'T27', what: 'Bhogal road: the street from the flyover foot meets the hand-drawn road at one junction', where: [2.309, -3.32],
     why: 'The street that comes down from the Bhogal flyover (R0566) and the hand-drawn Bhogal road (H006) crossed at ground level 2 m from a node of each, so each had its own node and the two never met: the crossing check passes over a crossing within 3 m of an end. The two nodes are one junction',
     ops: [{ junction: [2.309, -3.32] }] },
+  // ---- found by the frame bake of the grey test core, attempt 3 (P2-191, 2026-11-16): road surfaces stacked 0.5 to 4 m over each other (ROAD_RULES.md 21.23 and 21.24)
+  { id: 'T28', what: 'Kashmere Gate: the ISBT flyover comes down to Nityanand Marg on two ramps', where: [-0.121, 6.238],
+    why: 'The two carriageways of the flyover toward the ISBT bridge were one piece each at level 1, 543 and 551 m long, and each ended at a ground junction of Nityanand Marg (the fork at (-0.124, 6.244), the median crossing MX011 and the node at (-0.118, 6.232)). A level 1 piece that ends at a ground junction has no ramp: the bake lifted both junctions 2.4 and 1.7 m over the road beside them, and a car on Nityanand Marg drove into the lifted surface. The first 120 m of each carriageway from the junction are its ramp: level 0, on fill, with nothing passing under (the first road under the deck is 297 m on). The deck begins where the ramp ends. Both carriageways are 13 m apart, so each is three lanes (10.2 m), not 14 m',
+    ops: [{ junction: [-0.009, 6.279], lvl: [1], only: (e) => e.id === 'f77617224.0' }, { junction: [-0.003, 6.266], lvl: [1], only: (e) => e.id === 'f70214108.0' },
+      { set: { id: 'f77617224.0', near: [-0.067, 6.261], r: 0.003 }, to: { lvl: 0, w: 10.2, pattern: 'ramp', rampOf: 'the ISBT flyover, eastbound: 120 m of ramp on fill (T28)' } }, { set: { id: 'f77617224.0', near: [0.163, 6.332], r: 0.003 }, to: { w: 10.2 } },
+      { set: { id: 'f70214108.0', near: [-0.061, 6.249], r: 0.003 }, to: { lvl: 0, w: 10.2, pattern: 'ramp', rampOf: 'the ISBT flyover, westbound: 120 m of ramp on fill (T28)' } }, { set: { id: 'f70214108.0', near: [0.15, 6.312], r: 0.003 }, to: { w: 10.2 } }] },
+  { id: 'T29', what: 'Terminal 3: the departures ramp starts at its own foot, beside the arrivals road', where: [-6.81, -3.548],
+    why: 'The district drew the fork AR-F1 to the foot of the departures ramp at (-6.81, -3.548), 13 m south of the arrivals road. The ramp of the map data starts on the arrivals road itself, so the fork was snapped onto that node: 70 m of double road, and a ramp that left the arrivals road at 1.6 degrees and lay over it for 250 m while it climbed to the deck. The ramp and the fork both end at the foot the district drew: the ramp runs beside the arrivals road, 11 to 13 m south of it, to the departures deck',
+    ops: [{ moveEnd: { id: 'f188128802.0', from: [-6.807, -3.535], to: [-6.81, -3.548], snap: { free: true }, replace: true } }, { moveEnd: { id: 'AR-F1', from: [-6.807, -3.535], to: [-6.81, -3.548], snap: { free: true }, replace: true } }] },
+  { id: 'T30', what: 'Exit X4: the flyover ramp beside the Ring Road is a two-lane ramp', where: [0.122, 6.625],
+    why: 'North of the ISBT the ramp to the flyover beyond the edge leaves the Ring Road and climbs beside it, 12 to 14 m from its centre line. Both were 14 m wide by class default, so the ramp lay 1.6 m over the Ring Road while it was 3 m above it. The ramp is two lanes (7 m), as built',
+    ops: [{ set: { id: /^(f1272950578\.0|f36807195\.0)$/ }, to: { w: 7 } }] },
+  { id: 'T31', what: 'AIIMS: the slip to Aurobindo Marg leaves the Ring Road clear of the flyover approach', where: [-1.39, -3.735],
+    why: 'The westbound Ring Road forks at (-1.333, -3.731): the carriageway climbs to the AIIMS flyover, the slip stays on the ground. The slip ran 6.9 m from the centre line of the carriageway for 200 m, inside its width, while the carriageway was already 2.7 m up on its approach. The slip leaves at 20 degrees and runs 12 m south of the approach, then closes to its old end',
+    ops: [{ set: { id: 'R1242' }, to: { p: [[-1.333, -3.731], [-1.352, -3.737], [-1.372, -3.741], [-1.44, -3.737], [-1.577, -3.723]] } }] },
+  { id: 'T32', what: 'AIIMS: the ramp down from the flyover stands clear of Aurobindo Marg', where: [-1.578, -3.402],
+    why: 'The ramp from the flyover (R1501) comes down beside the northbound carriageway of Aurobindo Marg and reaches the ground along R1502. The carriageway is four lanes wide there (the merge of the Ring Road slip), and the ramp, still 3.9 m up, lay 1 m over its edge. The joint of the ramp moves 3 m west and the ramp keeps that distance until it is down',
+    ops: [{ moveEnd: { id: 'R1501', from: [-1.576, -3.402], to: [-1.579, -3.402], snap: { free: true }, replace: true } }, { set: { id: 'R1502', near: [-1.572, -3.369], r: 0.004 }, to: { p: [[-1.579, -3.402], [-1.572, -3.35], [-1.568, -3.336]] } }] },
+  { id: 'T33', what: 'Mother Dairy Road junction: no slip up to the bridge end; the service road is the way onto NH-9 westbound', where: [5.218, 0.429],
+    why: 'T20 drew a slip of 14 m (SX20) from the junction box to the node where the westbound bridge of NH-9 ends. That bridge is 40 m long and stands 5 m over the junction: the node is in the air, and the bake made one junction surface of the box on the ground and the carriageway above it. The way onto NH-9 westbound is the service road that leaves the same box (R0334, R1215) and joins the carriageway on the ground 250 m west. The slip goes; the 245 m of carriageway from the bridge to that merge are the landing of the bridge (a ramp: no median crossing is made onto it) and carry only the traffic of the border, like the rest of exit X3',
+    ops: [{ drop: { id: 'SX20' } }, { set: { id: /^(R0707|R1764)$/, name: /NH-9/ }, to: { pattern: 'ramp', rampOf: 'the landing of the NH-9 bridge over the Mother Dairy Road junction, down to the merge with the service road (T33)' } }] },
+];
+
+/** Rule 21.23 (P2-191): a piece of another level may not start or end at a junction of ground pieces. These are the junctions where it still does: a slip, a median
+ *  crossing or a street at the foot of a flyover or at the mouth of an underpass. None builds a stacked surface in the frame bake (gate MESH-07.stacked_roads), but
+ *  they are not all clean (lane paths off the junction surface at the Mehmaanpur deck ends, the Moti Bagh deck in the air): each still needs its ramp piece, as T28
+ *  gave the ISBT flyover. The stitch counts every such junction and lists the ones that are not here as new, which fails its check. The list may only shrink.
+ *  Positions in km. */
+export const LEVEL_JUNCTIONS_KNOWN = [
+  [-6.209, -5.269], [-6.811, -6.075], [-6.795, -6.085], // NH-48: the Shankar Chowk flyover, a street and the median crossing at its feet
+  [-6.576, -6.698], // Cyber City: the mouth of the underpass R0747
+  [1.823, 4.25], [0.988, 5.433], // the pilot: the foot of the Geeta Colony bridge ramp (closed), the Salimgarh underpass mouth, each with a median crossing
+  [-1.356, 5.6], [-1.349, 5.644], // Rani Jhansi Road: a bridge of 45 m over the railway, a street at each end
+  [-0.011, 6.115], [-0.039, 6.2], // Kashmere Gate: the two mouths of the ISBT underpass lane
+  [-3.665, -2.564], // Moti Bagh: the south-east deck starts where the slip leaves (floating end, listed in gate_explanations.json: the slip lies under the deck for 84 m)
+  [1.828, -2.929], [0.055, -3.263], [-1.685, -3.704], [-2.204, -3.675], [-4.43, -1.176], [-4.313, -1.013], // a slip or a street at the foot of a flyover: Sarai Kale Khan, Bhishma Pitamah Marg, AIIMS, Raj Nagar, Dhaula Kuan
+  [2.623, -1.906], // Nizamuddin bridge head: two bridge decks and the deck above them
+  [5.226, 0.467], [5.238, 0.454], // exit X3: the median crossing between the two bridge ends of NH-9, both on fill
+  [2.247, 5.791], [2.243, 5.799], // Shastri Park: the median crossing at the feet of the two flyovers
+  [-5.538, -3.798], [-5.367, -3.438], [-5.346, -3.447], [-5.516, -3.809], // Mehmaanpur: the four slips at the ends of the two decks (T05)
 ];

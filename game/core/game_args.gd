@@ -24,6 +24,10 @@
 ##   --fps=<on|off>       the FPS counter (game/ui/fps_counter.gd): `on` shows it even under --verify (harness runs start it off),
 ##                        `off` hides it; without the arg it follows the build (on in development play, off in a release)
 ##   --mute               master bus muted
+##   --grey               the grey drivable test (P2-191): the city scene streams the frame tile set (`npm run bake --
+##                        frame`, game/world/tiles_frame/) with one flat grey road and one flat grey ground material, no
+##                        style, kits, props, plots, vegetation or landmarks; the start is the default spawn pin (the
+##                        auto at Rafiq's stand on Janpath, block CP-05). --tiles and --style still win when given
 ## Resolution is an engine arg (`--resolution WxH`, before `--`), handled by Godot itself.
 ## Without --debug no port opens and no debug node exists: the debug script is not even loaded.
 extends Node
@@ -49,6 +53,8 @@ const SCENES := {
 const CITY_SCENE := "city"
 const CITY_TILES := "full"
 const CITY_TILES_FALLBACK := "test"
+## The tile set of the grey test (--grey): the frame bake's folder (game/world/streaming/tile_index.gd FOLDERS).
+const GREY_TILES := "grey"
 
 ## Architecture bench scenes (game/bench/<name>/, ARCH_OPTIONS.md "Bench tasks"), started with --arch=<name>[:setup].
 ## Loaded by path only when --arch is given; the default game never loads them.
@@ -75,6 +81,8 @@ var spawn := ""
 var fps := ""
 var lockstep := false
 var mute := false
+## The grey drivable test (--grey): world_stream.gd draws the tiles plain grey and builds no dressing.
+var grey := false
 ## False from the start of a --tiles load until the ring round the player is attached with its colliders (the debug
 ## `ready` waits for it); true with no tiles, and when the tiles could not load.
 var world_ready := true
@@ -87,9 +95,9 @@ var _style_runner: RefCounted = null
 static func parse(args: PackedStringArray) -> Dictionary:
 	var out := {
 		"debug": false, "debug_port": DEFAULT_DEBUG_PORT, "verify": false, "quality": "medium", "style": "", "light": "", "time": "", "style_off": "",
-		"scene": "", "arch": "", "tiles": "", "spawn": "", "fps": "", "lockstep": false, "mute": false, "unknown": [] as Array[String],
+		"scene": "", "arch": "", "tiles": "", "spawn": "", "fps": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
 	}
-	var flags := ["debug", "verify", "lockstep", "mute"]
+	var flags := ["debug", "verify", "lockstep", "mute", "grey"]
 	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "fps"]
 	var i := 0
 	while i < args.size():
@@ -124,6 +132,12 @@ static func parse(args: PackedStringArray) -> Dictionary:
 				out[key.replace("-", "_")] = val
 		else:
 			out.unknown.append(a)
+	# the grey test streams the frame tile set with no look (--tiles and --style given beside it win)
+	if out.grey:
+		if out.tiles == "":
+			out.tiles = GREY_TILES
+		if out.style == "":
+			out.style = NO_STYLE
 	return out
 
 
@@ -248,6 +262,7 @@ func apply(p: Dictionary) -> void:
 	fps = p.fps
 	lockstep = p.lockstep
 	mute = p.mute
+	grey = p.get("grey", false)
 	unknown = p.unknown
 
 
@@ -292,5 +307,5 @@ func current_scene_id() -> String:
 func as_dict() -> Dictionary:
 	return {
 		"debug": debug, "debugPort": debug_port, "verify": verify, "quality": quality, "style": style, "light": light, "time": time, "styleOff": style_off,
-		"scene": scene, "arch": arch, "tiles": tiles, "spawn": spawn, "fps": fps, "lockstep": lockstep, "mute": mute, "unknown": unknown,
+		"scene": scene, "arch": arch, "tiles": tiles, "spawn": spawn, "fps": fps, "lockstep": lockstep, "mute": mute, "grey": grey, "unknown": unknown,
 	}

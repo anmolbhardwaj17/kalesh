@@ -7,6 +7,9 @@
 // with no bake at all. `memo(name, extra, produce)` is the same for a test's own special bake (no overrides, a pick
 // from the inspector) or a slow pure computation.
 //
+// A special bake writes its own stage files into data/pilot_centre/ like any bake: when it ends, the whole bake's
+// copies are put back (`restoreStage`), so the folder always holds the whole bake the tiles came from.
+//
 // The cache key is a hash of everything the bake reads: the bake code (tools/bake, tools/geo, this folder, test files
 // left out so a test edit keeps the cache), harness/data (districts, overrides, hero roads, the gate list; the
 // milestones file is not a bake input), the pins of the pilot source files, and the node version. Any change to one
@@ -153,10 +156,38 @@ async function once(key, name, extra, produce) {
       fs.writeFileSync(`${doneFile}.tmp`, JSON.stringify({ ...value, measured }));
       fs.renameSync(`${doneFile}.tmp`, doneFile);
     } finally {
+      if (name !== 'full') restoreStage(base);
       clearInterval(beat);
       fs.rmSync(lock, { recursive: true, force: true });
     }
   }
+}
+
+/**
+ * Puts the whole bake's stage files back into data/pilot_centre/ after a special bake (P2-191). Every bake of the
+ * tests writes its stage files into the real stage folder, and a special one (no overrides, a pick from the
+ * inspector) left its own graph_repaired.json there: 6,739 edges for the whole bake's 6,751, beside the whole bake's
+ * lane model and tiles. The road map's stitch, the frame bake and the inspector tools read that folder. The copies
+ * the whole bake of this key kept (`full/stage/`) go back; with no whole bake in the cache nothing is touched.
+ * Returns the names it put back.
+ */
+export function restoreStage(base, stageDir = path.join(ROOT, pilotPlan().def.dataDir)) {
+  const kept = path.join(base, 'full', 'stage');
+  const back = [];
+  if (!fs.existsSync(path.join(base, 'full', 'done.json')) || !fs.existsSync(kept)) return back;
+  for (const n of fs.readdirSync(kept).sort()) {
+    const from = path.join(kept, n);
+    const to = path.join(stageDir, n);
+    try {
+      if (fs.existsSync(to) && fs.statSync(to).size === fs.statSync(from).size && fs.readFileSync(to).equals(fs.readFileSync(from))) continue;
+      fs.copyFileSync(from, `${to}.tmp`);
+      fs.renameSync(`${to}.tmp`, to);
+      back.push(n);
+    } catch {
+      // another bake is writing the folder at this moment: its own end puts the files back
+    }
+  }
+  return back;
 }
 
 /** Was the machine busy while this slot was built? Then wall clock limits only warn (a build is 2 to 3 times slower under load). */

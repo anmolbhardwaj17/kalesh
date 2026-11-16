@@ -57,7 +57,7 @@ Top speeds in GAME.md are 65, 90 and 140.
 | Kashmere Gate to Nizamuddin by the Ring Road | 10.2 | 7.6 | 12.9 | 10.2 | 7.6 | 12.9 | 10.04 | **8.1** | 10.5 | 14.1 |
 | CP to AIIMS | 7.9 | 6.3 | 11.9 | 6.8 | 5.4 | 10 | 6.1 | **5.1** | 7 | 9.9 |
 | Khan Market to Hauz Khas | 7.9 | 6.5 | 12.7 | 5.5 | 4.5 | 8.7 | 4.59 | **4.3** | 7.1 | 9.8 |
-| AIIMS to Dhaula Kuan | 6.1 | 4.3 | 6.6 | 4.4 | 3.1 | 4.8 | 5.12 | **4.8** | 5.3 | 7 |
+| AIIMS to Dhaula Kuan | 6.1 | 4.3 | 6.6 | 4.4 | 3.1 | 4.8 | 6.28 | **4.8** | 5.9 | 7.7 |
 | Dhaula Kuan to T3 | 5.6 | 3.4 | 5.6 | 4.5 | 2.7 | 4.5 | 4.22 | **3** | 3.7 | 5 |
 | T3 to Cyber City | 6.5 | 4.3 | 7.6 | 5.6 | 3.7 | 6.6 | 6.7 | **6.3** | 7.8 | 10.8 |
 | Qutub to Cyber City by MG Road | 5.4 | 4.7 | 9.3 | 4.7 | 4 | 8 | 4.82 | **4** | 4.8 | 6.2 |
@@ -242,7 +242,7 @@ Blocks are in `STAGE2_DISTRICTS.md`. Each leg is measured on the final road map 
 | River loop, north | about 10 km | 11.24 km, 10.4 min | Vikas Marg bridge, Pushta Road, the Loha Pul, the Ring Road |
 | Airport loop | about 8 km | 9.51 km, 7.1 min | Dhaula Kuan, NH-48, the airport road and back |
 | The spine | about 23 km | 23.67 km, 18.8 min | Ring Road, Barapullah, the south arc, Sardar Patel Marg, the Central Vista |
-| The far loop | 19 or 24 km | without the airport: 22.75 km, 20.1 min; with the airport: 26.88 km, 23.7 min | Dhaula Kuan, (the airport), Cyber City, MG Road, Qutub, Hauz Khas, AIIMS |
+| The far loop | 19 or 24 km | without the airport: 23.91 km, 20.2 min; with the airport: 28.03 km, 23.8 min | Dhaula Kuan, (the airport), Cyber City, MG Road, Qutub, Hauz Khas, AIIMS |
 | **The Ridge run** | 5.4 km one way, about 11 km as a loop with Sardar Patel Marg, the Crescent and Panchkuian Road | one way: 5.18 km, 3.9 min; as a loop: 12.07 km, 10.1 min | The dark road. No post, no signal. Three ends to barricade. A night time trial |
 
 **Shortcuts.** Each is marked in the block sheet and kept open on purpose.

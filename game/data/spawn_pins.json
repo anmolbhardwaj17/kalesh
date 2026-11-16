@@ -9,6 +9,7 @@
     "rajpath_india_gate": { "name": "the road from the south-west into the India Gate hexagon, north-eastbound with India Gate ahead (P2-045: Kartavya Path is a promenade closed to cars; the pin stood on it until then)", "lat": 28.610641, "lon": 77.226026, "headingDeg": 63, "vehicle": "auto" },
     "chandni_bollards_nsm": { "name": "Netaji Subhash Marg southbound, 120 m short of the Red Fort end of Chandni Chowk (P2-042: the car meets the bollards)", "lat": 28.657261, "lon": 77.236915, "headingDeg": 183, "vehicle": "car" },
     "gali_scooter_entry": { "name": "a residential lane north of Chandni Chowk that runs on into a gali (P2-042: the scooter rides in)", "lat": 28.657608, "lon": 77.229239, "headingDeg": 171, "vehicle": "scooter" },
-    "gali_car_entry": { "name": "the same lane in a car (P2-045: the car drives into the gali, a violation with no bollards)", "lat": 28.657608, "lon": 77.229239, "headingDeg": 171, "vehicle": "car" }
+    "gali_car_entry": { "name": "the same lane in a car (P2-045: the car drives into the gali, a violation with no bollards)", "lat": 28.657608, "lon": 77.229239, "headingDeg": 171, "vehicle": "car" },
+    "kashmere_gate_isbt": { "name": "the road by the Kashmere Gate ISBT, south-east toward Lothian Road, in a car (P2-191, the grey drive's start; outside the pilot, so only the frame tile set holds it: the point is the game position written in the projection's degrees, the layout warp moved the real place)", "lat": 28.667681, "lon": 77.229136, "headingDeg": 142, "vehicle": "car" }
   }
 }

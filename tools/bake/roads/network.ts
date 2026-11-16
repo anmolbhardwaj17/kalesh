@@ -119,7 +119,7 @@ export function buildLaneModel(input: LaneModelInput): LaneBuild {
   build.ms['edges'] = Date.now() - te;
   // a free end (a dead end, the stage edge) that runs into another road's surface stops where that surface begins
   const tc = Date.now();
-  build.endClips = clipEnds(build.strips, build.joints, build.ends);
+  build.endClips = clipEnds(build.strips, build.joints, input.fixedEnds?.size ? build.ends.filter((e) => !input.fixedEnds?.has(e.node)) : build.ends);
   build.ms['clips'] = Date.now() - tc;
   build.ms['total'] = Date.now() - t0;
   roundModel(build);
