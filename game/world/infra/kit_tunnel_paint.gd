@@ -121,21 +121,20 @@ static func pillar(m: KitMesh, foot: Vector3, top: float, inw: Vector3, d: Vecto
 ## the lane lines of the tile (tlines: the road at its stations, level across). Where an edge line runs over 0.5 m off
 ## a wall there is a raised walkway (the bake's footpath and kerb, 0.15 m): it gets the same finish on its top and a
 ## black and white striped kerb. Lit by the strips like the walls.
-static func road(m: KitMesh, c: Dictionary, lines: Array, mouths := PackedVector2Array()) -> void:
+## `index` is line_index(lines), made once per tile by the caller (empty: made here).
+static func road(m: KitMesh, c: Dictionary, lines: Array, mouths := PackedVector2Array(), index := {}) -> void:
 	var pts := K.points(c.p, 6)
 	var n := pts.size()
 	if n < 2 or lines.is_empty():
 		return
 	var petals: bool = T.finish(str(c.v)).get("marigold", false)
-	var segs := []
-	var edges := []
-	for l: Dictionary in lines:
-		var q := K.points(l.p, 3)
-		for i in q.size() - 1:
-			var sg := [Vector3(float(q[i][0]), float(q[i][1]), float(q[i][2])), Vector3(float(q[i + 1][0]), float(q[i + 1][1]), float(q[i + 1][2]))]
-			segs.append(sg)
-			if int(l.get("m", 0)) == 3:
-				edges.append(sg)
+	if index.is_empty():
+		index = line_index(lines)
+	var segs: Array = index.segs
+	var edges: Array = index.edges
+	var sgrid: Dictionary = index.sgrid
+	var egrid: Dictionary = index.egrid
+	var none := PackedInt32Array()
 	var L: Array[Vector3] = []
 	var R: Array[Vector3] = []
 	var WL := PackedFloat32Array()
@@ -147,10 +146,10 @@ static func road(m: KitMesh, c: Dictionary, lines: Array, mouths := PackedVector
 		var l := Vector3(float(q[0]), float(q[1]), float(q[2]))
 		var r := Vector3(float(q[3]), float(q[4]), float(q[5]))
 		var inset := (r - l).normalized() * 0.02
-		L.append(Vector3(l.x + inset.x, _road_y(segs, l.x, l.z, l.y), l.z + inset.z))
-		R.append(Vector3(r.x - inset.x, _road_y(segs, r.x, r.z, r.y), r.z - inset.z))
-		WL.append(_walkway(edges, l, l.y))
-		WR.append(_walkway(edges, r, r.y))
+		L.append(Vector3(l.x + inset.x, _road_y(segs, l.x, l.z, l.y, sgrid.get(_cell(l.x, l.z), none)), l.z + inset.z))
+		R.append(Vector3(r.x - inset.x, _road_y(segs, r.x, r.z, r.y, sgrid.get(_cell(r.x, r.z), none)), r.z - inset.z))
+		WL.append(_walkway(edges, l, l.y, egrid.get(_cell(l.x, l.z), none)))
+		WR.append(_walkway(edges, r, r.y, egrid.get(_cell(r.x, r.z), none)))
 		if i > 0:
 			s += Vector2((L[i] + R[i]).x - (L[i - 1] + R[i - 1]).x, (L[i] + R[i]).z - (L[i - 1] + R[i - 1]).z).length() * 0.5
 		S.append(s)
@@ -239,11 +238,60 @@ static func _kerb(m: KitMesh, k0: Vector3, k1: Vector3, e0: Vector3, e1: Vector3
 		_oquad_uv(m, f0.lerp(f1, u0), f0.lerp(f1, u1), e0.lerp(e1, u1), e0.lerp(e1, u0), Vector2(s0, -1.0), Vector2(s1, -1.0), Vector2(s1, -1.0 - kh), Vector2(s0, -1.0 - kh), col, col, col, col, -want)
 
 
+## Plan cell of line_index's grids (m), and how far they reach: _road_y looks 12 m, _walkway 4 m.
+const LINE_CELL := 8.0
+const ROAD_REACH_M := 12.0
+const WALK_REACH_M := 4.0
+
+
+## The lane line segments of a tile's tlines, made once per tile (P2-189: road() made them again for every ceiling run
+## and looked through all of them for every corner): {segs, edges (the edge lines, m 3), sgrid and egrid (plan cell ->
+## indices of the segments that may come within ROAD_REACH_M and WALK_REACH_M of a point of the cell, in order)}.
+static func line_index(lines: Array) -> Dictionary:
+	var segs := []
+	var edges := []
+	for l: Dictionary in lines:
+		var q := K.points(l.p, 3)
+		for i in q.size() - 1:
+			var sg := [Vector3(float(q[i][0]), float(q[i][1]), float(q[i][2])), Vector3(float(q[i + 1][0]), float(q[i + 1][1]), float(q[i + 1][2]))]
+			segs.append(sg)
+			if int(l.get("m", 0)) == 3:
+				edges.append(sg)
+	return {"segs": segs, "edges": edges, "sgrid": _seg_grid(segs, ROAD_REACH_M), "egrid": _seg_grid(edges, WALK_REACH_M)}
+
+
+static func _seg_grid(segs: Array, reach: float) -> Dictionary:
+	var out := {}
+	for k in segs.size():
+		var a: Vector3 = segs[k][0]
+		var b: Vector3 = segs[k][1]
+		# a point within `reach` of the segment in plan lies inside its box grown by `reach`
+		var x0 := floori((minf(a.x, b.x) - reach) / LINE_CELL)
+		var x1 := floori((maxf(a.x, b.x) + reach) / LINE_CELL)
+		var z0 := floori((minf(a.z, b.z) - reach) / LINE_CELL)
+		var z1 := floori((maxf(a.z, b.z) + reach) / LINE_CELL)
+		for cz in range(z0, z1 + 1):
+			for cx in range(x0, x1 + 1):
+				var key := Vector2i(cx, cz)
+				if not out.has(key):
+					out[key] = PackedInt32Array()
+				var lst: PackedInt32Array = out[key]
+				lst.append(k)
+				out[key] = lst
+	return out
+
+
+static func _cell(x: float, z: float) -> Vector2i:
+	return Vector2i(floori(x / LINE_CELL), floori(z / LINE_CELL))
+
+
 ## The width of a walkway or kerb beside a wall corner p (plan metres to the nearest edge line, the kerb's road side),
 ## or NAN when the edge line runs within 0.15 m of the wall (no kerb) or none is within 4 m at the road's level.
-static func _walkway(edges: Array, p: Vector3, ceil_y: float) -> float:
+## `cand` are the indices of `edges` that may lie within 4 m of p (line_index's egrid), in order.
+static func _walkway(edges: Array, p: Vector3, ceil_y: float, cand: PackedInt32Array) -> float:
 	var best := INF
-	for sg: Array in edges:
+	for e in cand:
+		var sg: Array = edges[e]
 		var a: Vector3 = sg[0]
 		var b: Vector3 = sg[1]
 		var dx := b.x - a.x
@@ -259,10 +307,12 @@ static func _walkway(edges: Array, p: Vector3, ceil_y: float) -> float:
 
 ## The road under a ceiling corner: the nearest lane line in plan between 3.5 and 9 m under the ceiling, read where
 ## the corner projects on it; NAN when there is none within 12 m.
-static func _road_y(segs: Array, x: float, z: float, ceil_y: float) -> float:
+## `cand` are the indices of `segs` that may lie within 12 m of (x, z) (line_index's sgrid), in order.
+static func _road_y(segs: Array, x: float, z: float, ceil_y: float, cand: PackedInt32Array) -> float:
 	var best := INF
 	var y := NAN
-	for sg: Array in segs:
+	for e in cand:
+		var sg: Array = segs[e]
 		var a: Vector3 = sg[0]
 		var b: Vector3 = sg[1]
 		var dx := b.x - a.x

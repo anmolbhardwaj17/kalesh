@@ -60,6 +60,10 @@ var focus := Vector3.ZERO
 var heading := Vector2.ZERO
 var speed := 0.0
 var burst := false
+## The last burst (P2-189, what a jump or teleport waited for): {ms (wall ms until the ring was live), readMs (until the
+## last read of it was prepared), frames (frames it took), jobMsMax (the longest tile job: read and every system's
+## prepare), jobWorst: {tile, systems: {system id: prepare usec}} of that job}; {} before the first.
+var last_burst := {}
 ## False reads tiles on the calling thread. setup() turns it off in a headless run: the dummy renderer's mesh storage
 ## is not thread safe (meshes made on two threads at once end as "wrong RID" errors; the real renderer's is, measured
 ## over 540 threaded reads), so headless runs and unit tests read on the main thread.
@@ -79,6 +83,11 @@ var _anchor_usec := 0
 var _sky_cells: Array = []
 var _ids: Array = []
 var _ids_dirty := true
+var _burst_usec := 0
+var _burst_read_ms := -1.0
+var _burst_frames := 0
+var _burst_job_ms := 0.0
+var _burst_job_worst := {}
 
 
 func setup(tile_index: RefCounted) -> void:
@@ -156,6 +165,11 @@ func warp(pos: Vector3) -> void:
 	_anchor_usec = Time.get_ticks_usec()
 	burst = true
 	_ready_dirty = true
+	_burst_usec = Time.get_ticks_usec()
+	_burst_read_ms = -1.0
+	_burst_frames = 0
+	_burst_job_ms = 0.0
+	_burst_job_worst = {}
 
 
 ## One frame of the core: finished reads, the plan when the focus moved, new reads, then the queue under its cap.
@@ -169,8 +183,13 @@ func step() -> void:
 	_start_reads()
 	for job in queue.run(burst):
 		_job_done(job)
+	if burst:
+		_burst_frames += 1
+		if _burst_read_ms < 0.0 and _reading.is_empty() and _to_read.is_empty():
+			_burst_read_ms = float(Time.get_ticks_usec() - _burst_usec) / 1000.0
 	if burst and ring_ready():
 		burst = false
+		last_burst = {"ms": float(Time.get_ticks_usec() - _burst_usec) / 1000.0, "readMs": maxf(_burst_read_ms, 0.0), "frames": _burst_frames, "jobMsMax": _burst_job_ms, "jobWorst": _burst_job_worst}
 	frame_ms = float(Time.get_ticks_usec() - t0) / 1000.0
 
 
@@ -221,7 +240,7 @@ func info() -> Dictionary:
 		"tiles": live_ids().size(), "loaded": live_ids(), "held": tiles.size(), "heldBytes": bytes,
 		"queue": {"reading": _reading.size(), "waiting": _to_read.size(), "attach": queue.pending("attach"), "dispose": queue.pending("dispose")},
 		"ready": ring_ready(), "burst": burst, "cap": {"tiles": plan.cap_tiles, "bytes": plan.cap_bytes},
-		"errors": errors, "bad": bad.size(), "totals": totals,
+		"errors": errors, "bad": bad.size(), "totals": totals, "lastBurst": last_burst,
 	}
 
 
@@ -301,20 +320,25 @@ func _start_reads() -> void:
 
 ## On a worker thread: reads the file and lets every system prepare its part. Writes only into `job`.
 func _read_job(job: Dictionary) -> void:
+	var t0 := Time.get_ticks_usec()
 	var tile: Dictionary = TileReader.read(job.path)
 	if tile.ok and tile.key != job.key:
 		tile = {"ok": false, "error": "%s holds tile %d_%d" % [job.path, tile.key.x, tile.key.y]}
 	if tile.ok:
 		var parts := {}
+		var sys_us := {}
 		for sys: Object in job.systems:
+			var s0 := Time.get_ticks_usec()
 			var part: Variant = sys.prepare(tile)
+			sys_us[sys.id] = Time.get_ticks_usec() - s0
 			if typeof(part) == TYPE_DICTIONARY and (part as Dictionary).has("error"):
 				tile = {"ok": false, "error": "%s: %s" % [job.path, part.error]}
 				break
 			parts[sys.id] = part
 		if tile.ok:
 			# the systems hold what they need: the file's bytes and header go
-			tile = {"ok": true, "origin": tile.origin, "pins": tile.pins, "parts": parts, "thread_us": tile.thread_us}
+			tile = {"ok": true, "origin": tile.origin, "pins": tile.pins, "parts": parts, "thread_us": tile.thread_us, "sys_us": sys_us}
+	tile["job_us"] = Time.get_ticks_usec() - t0
 	job.out = tile
 
 
@@ -339,6 +363,9 @@ func _collect() -> void:
 			tile_bad.emit(key, str(out.error))
 			continue
 		var ms := float(out.thread_us) / 1000.0
+		if burst and float(out.get("job_us", 0)) / 1000.0 > _burst_job_ms:
+			_burst_job_ms = float(out.get("job_us", 0)) / 1000.0
+			_burst_job_worst = {"tile": e.id, "systems": out.get("sys_us", {})}
 		totals.readMsMax = maxf(totals.readMsMax, ms)
 		totals.readMsSum += ms
 		if e.cancelled:
