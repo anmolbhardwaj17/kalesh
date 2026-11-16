@@ -71,12 +71,72 @@
   .review { margin-top: 8px; font-size: 13px; }
   .chip.fail, .chip.redo, .chip.blocked { color: var(--lantern); border-color: rgba(255,95,86,.35); background: rgba(255,95,86,.06); }
   .chip.partial { color: var(--lantern); border-color: rgba(255,95,86,.35); background: rgba(255,95,86,.06); border-style: dashed; }
-  .debt { border: 1px solid rgba(255,95,86,.35); border-radius: 10px; padding: 10px 14px; margin: 18px 0 14px; }
-  .debt summary { cursor: pointer; padding: 2px 0 6px; }
-  .debt table { width: 100%; border-collapse: collapse; }
-  .debt td { padding: 6px 8px 6px 0; vertical-align: top; border-top: 1px solid rgba(255,255,255,.06); }
-  .debt td:first-child { white-space: nowrap; font-family: var(--mono, monospace); }
-  .debt .chain { white-space: nowrap; }
+  /* Folds (P2-219): Debt, Promises and overridden dependencies are one line each, closed by default; the open list is one compact row per item. */
+  .fold { border: 1px solid var(--line); border-radius: 10px; background: var(--night); margin: 0 0 8px; }
+  .fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; padding: 9px 14px; font-size: 13px; }
+  .fold > summary::-webkit-details-marker, .frow > summary::-webkit-details-marker { display: none; }
+  .fold > summary b { color: var(--white); font-weight: 600; }
+  .fold > summary .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lantern); flex: none; }
+  .fold > summary:after { content: 'Open list'; margin-left: auto; color: var(--dim); font-size: 12px; }
+  .fold[open] > summary:after { content: 'Hide'; }
+  .fold > summary:hover:after { color: var(--bone); }
+  .fold .fnote { margin: 0; padding: 0 14px 8px; color: var(--mute); font-size: 12.5px; }
+  .frows { border-top: 1px solid var(--line); }
+  .frow + .frow { border-top: 1px solid var(--line); }
+  .frow > summary { cursor: pointer; list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 10px; padding: 6px 14px; font-size: 13px; }
+  .frow > summary:hover { background: #151515; }
+  .frow .rid { font-family: var(--mono); font-size: 12px; color: var(--mute); flex: none; min-width: 58px; }
+  .frow .rtitle { flex: 1 1 220px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone); }
+  .frow .rchips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: flex-end; }
+  .frow .rchips .chip { font-size: 11px; padding: 0 6px; }
+  .frow .rage { font-size: 12px; color: var(--dim); white-space: nowrap; min-width: 30px; text-align: right; }
+  .frow .rmore { padding: 2px 14px 10px 14px; font-size: 12.5px; color: var(--mute); overflow-wrap: anywhere; }
+  .frow .rmore p { margin: 0 0 4px; }
+  /* Rules tab (P2-219): filter chips, search, groups by class, one line per rule, details on click. */
+  .rtools { padding: 0 0 6px; margin-bottom: 6px; }
+  .rtools .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .fchip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; }
+  .fchip .n { font-family: var(--mono); color: var(--dim); margin-left: 5px; font-size: 11.5px; }
+  .fchip.on { border-color: var(--white); color: var(--white); }
+  .fchip.zero { opacity: .45; }
+  .rtools input[type=search] { font: inherit; font-size: 13px; color: var(--bone); background: var(--night); border: 1px solid var(--line-2); border-radius: 7px; padding: 6px 10px; width: 100%; max-width: 360px; min-width: 0; }
+  .rtools input[type=search]:focus { outline: none; border-color: #4a4a4a; }
+  details.rclassbox > summary { cursor: pointer; list-style: none; font-size: 12.5px; color: var(--mute); padding: 2px 0 6px; }
+  details.rclassbox > summary::-webkit-details-marker { display: none; }
+  details.rclassbox > summary:before { content: '\203A'; display: inline-block; width: 12px; transition: transform .12s; }
+  details.rclassbox[open] > summary:before { transform: rotate(90deg); }
+  .rtools .row.classes .fchip { font-size: 12px; padding: 1px 8px; }
+  details.rgroup { border: 1px solid var(--line); border-radius: 10px; background: var(--night); margin-bottom: 8px; }
+  details.rgroup > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 10px; padding: 9px 14px; font-weight: 600; color: var(--white); font-size: 13.5px; }
+  details.rgroup > summary::-webkit-details-marker { display: none; }
+  details.rgroup > summary:before { content: '\203A'; color: var(--dim); display: inline-block; width: 8px; transition: transform .12s; }
+  details.rgroup[open] > summary:before { transform: rotate(90deg); }
+  details.rgroup > summary .n { font-family: var(--mono); font-weight: 400; color: var(--mute); font-size: 12px; }
+  details.rgroup > summary .parts { margin-left: auto; display: flex; gap: 4px; }
+  details.rgroup .rlist { border-top: 1px solid var(--line); }
+  .rrule { border-top: 1px solid var(--line); }
+  .rrule:first-child { border-top: none; }
+  .rrule > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 190px minmax(0, 1fr) 86px minmax(0, 130px); gap: 10px; align-items: center; padding: 5px 14px; font-size: 13px; }
+  .rrule > summary::-webkit-details-marker { display: none; }
+  .rrule > summary:hover { background: #151515; }
+  .rrule .id { font-family: var(--mono); font-size: 12px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rrule .tx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone); }
+  .rrule .ck { font-family: var(--mono); font-size: 11.5px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rrule .chip { justify-self: start; font-size: 11px; padding: 0 6px; }
+  .rrule dl { margin: 0; padding: 2px 14px 10px 14px; display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 3px 12px; font-size: 12.5px; }
+  .rrule dt { color: var(--dim); }
+  .rrule dd { margin: 0; color: var(--bone); overflow-wrap: anywhere; }
+  .rrule dd code { color: var(--bone); }
+  .rempty { color: var(--mute); padding: 14px; border: 1px dashed var(--line-2); border-radius: 10px; }
+  @media (max-width: 640px) {
+    .rrule > summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'id st' 'tx tx' 'ck ck'; gap: 2px 8px; padding: 7px 12px; }
+    .rrule .id { grid-area: id; } .rrule .chip { grid-area: st; justify-self: end; } .rrule .tx { grid-area: tx; } .rrule .ck { grid-area: ck; }
+    .rrule dl { grid-template-columns: 70px minmax(0, 1fr); }
+    .frow .rtitle { flex-basis: 100%; order: 3; }
+    .frow .rchips { justify-content: flex-start; order: 4; }
+    .frow .rage { order: 2; margin-left: auto; }
+    details.rgroup > summary .parts { display: none; }
+  }
   .chip.doing, .chip.received, .chip.building, .chip.active { color: var(--sodium); border-color: rgba(242,163,58,.35); background: rgba(242,163,58,.06); }
   .signoffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
   .signoff { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--night); }
@@ -161,9 +221,6 @@
   .perf tr:last-child td { border-bottom: none; }
   .perf th:first-child, .perf td:first-child { text-align: left; font-family: var(--sans); font-size: 13px; }
   .perf td.ms { color: var(--bone); }
-  .perf.rules th, .perf.rules td { text-align: left; white-space: normal; vertical-align: top; font-family: var(--sans); }
-  .perf.rules td:first-child { min-width: 260px; max-width: 640px; } .perf.rules td:first-child .small { margin-top: 3px; color: var(--bone); }
-  .perf.rules td:nth-child(3) { white-space: nowrap; }
   .perf td.ms b { font-weight: 500; color: var(--white); }
   .perf td.dim, .perf .sub { color: var(--dim); }
   .perf td.warn b { color: var(--sodium); } .perf td.fail b { color: var(--lantern); }
@@ -502,23 +559,30 @@ function processesBlock() {
   return `<h2>Processes</h2><div class="agents" id="processesNow">${rows || '<div class="none">Nothing running</div>'}${P.error ? `<div class="none">${esc(P.error)}</div>` : ''}</div>`;
 }
 
-// Debt (P2-129): tasks merged below their bar. Not progress: they are out of the done count, and the phase gate fails
-// while any is open. Each row shows the follow-up chain that brings it to the bar.
+// Folds (P2-219): one summary line each, closed by default (the toggle handler remembers what the owner opened). The open list
+// is one compact row per item (id, one-line title, chips); the reason or text shows when a row is clicked.
+const dayWord = (n) => (n < 1 ? 'today' : `${n} d`);
+const chainChip = (c) => `<span class="chip ${c.status === 'rule' ? '' : esc(c.status)}">${esc(c.id)}${c.status === 'rule' ? ' rule' : ' &middot; ' + esc(String(c.status).replace(/_/g, ' '))}</span>`;
+const frow = (key, id, title, chips, age, more) => `<details class="frow" data-key="${esc(key)}"${openDetails.has(key) ? ' open' : ''}><summary><span class="rid">${esc(id)}</span><span class="rtitle" title="${esc(title)}">${esc(title)}</span><span class="rchips">${chips}</span><span class="rage">${esc(age)}</span></summary><div class="rmore">${more}</div></details>`;
 function debtBlock() {
   const d = S.debt || [];
   if (!d.length) return '';
   const legacy = d.filter((x) => x.legacy).length;
-  const rows = d.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.title)}<div class="small muted">${esc(x.reason)}</div></td><td class="chain">${x.chain.map((c) => `${esc(c.id)} ${chip(c.status)}`).join(' <span class="muted">then</span> ') || '<span class="muted">no follow-up</span>'}</td><td class="small muted">${x.legacy ? 'legacy' : `lane ${esc(x.lane)}`}</td></tr>`).join('');
-  const open = !openDetails.has('closed-debt');
-  return `<details class="debt" id="debtList" data-key="debt"${open ? ' open' : ''}><summary><strong style="color:var(--lantern)">Debt: ${d.length} partial task${d.length === 1 ? '' : 's'}</strong> <span class="small muted">merged below the bar, follow-ups listed</span></summary><p class="small muted" style="margin:0 0 6px">Merged below the bar. Not counted as done; the phase gate fails until each one's follow-up brings it to the bar.${legacy ? ` ${legacy} are legacy (from the 15 Nov audit): their follow-ups wait for the golden street gate, so they do not hold new work.` : ''} New look work in a lane waits while that lane has a partial of its own.</p><table><thead><tr><td class="small muted">Task</td><td class="small muted">What</td><td class="small muted">Follow-up</td><td class="small muted">Counts</td></tr></thead><tbody>${rows}</tbody></table></details>`;
+  const days = (x) => Math.max(0, Math.floor((Date.now() - Date.parse(x.at || 0)) / 86400000));
+  const oldest = Math.max(...d.map((x) => (x.at ? days(x) : 0)));
+  const rows = d.map((x) => frow(`debt-${x.id}`, x.id, x.title,
+    (x.chain.map(chainChip).join('') || '<span class="chip">no follow-up</span>') + (x.legacy ? '<span class="chip">legacy</span>' : `<span class="chip">lane ${esc(x.lane)}</span>`),
+    x.at ? dayWord(days(x)) : '',
+    `<p>${esc(x.reason)}</p>${x.followup ? `<p>Follow-up: ${esc(x.followup)}</p>` : ''}`)).join('');
+  return `<details class="fold" id="debtList" data-key="debt"${openDetails.has('debt') ? ' open' : ''}><summary><span class="dot"></span><b>Debt: ${d.length} partial task${d.length === 1 ? '' : 's'}</b> <span class="muted small">oldest ${oldest ? oldest + ' d' : 'today'}${legacy ? `, ${legacy} legacy` : ''}</span></summary><p class="fnote">Merged below the bar and not counted as done. The phase gate fails until each follow-up brings it to the bar. Legacy ones wait for the golden street gate.</p><div class="frows">${rows}</div></details>`;
 }
 
 // Forced dependencies (P2-130): tasks that started or closed with --force-deps, with the reason given.
 function forcedDepsBlock() {
   const f = S.forcedDeps || [];
   if (!f.length) return '';
-  const rows = f.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.title)}<div class="small muted">${x.forced.map((r) => `${esc(r.cmd)} over ${esc(r.deps.join(', '))}: ${esc(r.reason)}`).join('; ')}</div></td><td class="small muted">${chip(x.status)}</td></tr>`).join('');
-  return `<details class="debt" id="forcedDeps" data-key="forced-deps"><summary><strong style="color:var(--lantern)">Dependencies overridden: ${f.length} task${f.length === 1 ? '' : 's'}</strong> <span class="small muted">started or closed with --force-deps</span></summary><table><tbody>${rows}</tbody></table></details>`;
+  const rows = f.map((x) => frow(`forced-${x.id}`, x.id, x.title, chip(x.status), '', x.forced.map((r) => `<p>${esc(r.cmd)} over ${esc(r.deps.join(', '))}: ${esc(r.reason)}</p>`).join(''))).join('');
+  return `<details class="fold" id="forcedDeps" data-key="forced-deps"${openDetails.has('forced-deps') ? ' open' : ''}><summary><span class="dot"></span><b>Dependencies overridden: ${f.length} task${f.length === 1 ? '' : 's'}</b> <span class="muted small">started or closed with --force-deps</span></summary><div class="frows">${rows}</div></details>`;
 }
 
 // Promises (P2-132): things the replies promised ("from now on ...") that are not true yet, with age and the tasks that make
@@ -526,9 +590,11 @@ function forcedDepsBlock() {
 function promisesBlock() {
   const p = S.promises || [];
   if (!p.length) return '';
-  const rows = p.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.text)}${x.msg ? `<div class="small muted">answer to message ${esc(x.msg)}</div>` : ''}</td><td class="chain">${x.tasks.map((t) => `${esc(t.id)} ${t.status === 'rule' ? '<span class="muted">rule</span>' : chip(t.status)}`).join(' ')}${x.ready ? '<div class="small" style="color:var(--lantern)">every task done: confirm it</div>' : ''}</td><td class="small muted" style="white-space:nowrap">${x.ageDays} d</td></tr>`).join('');
-  const open = !openDetails.has('closed-promises');
-  return `<details class="debt" id="promisesList" data-key="promises"${open ? ' open' : ''}><summary><strong style="color:var(--lantern)">Promises: ${p.length} not yet true</strong> <span class="small muted">oldest ${Math.max(...p.map((x) => x.ageDays))} d</span></summary><p class="small muted" style="margin:0 0 6px">Things the replies promised that stay on this list until they are true. Each is tied to the task or rule that makes it true.</p><table><thead><tr><td class="small muted">Id</td><td class="small muted">Promise</td><td class="small muted">Made true by</td><td class="small muted">Age</td></tr></thead><tbody>${rows}</tbody></table></details>`;
+  const rows = p.map((x) => frow(`promise-${x.id}`, x.id, x.text,
+    x.tasks.map(chainChip).join('') + (x.ready ? '<span class="chip doing">confirm</span>' : ''),
+    dayWord(x.ageDays),
+    `<p>${esc(x.text)}</p>${x.msg ? `<p>Answer to message ${esc(x.msg)}.</p>` : ''}${x.ready ? '<p style="color:var(--lantern)">Every task is done: confirm it with task.mjs promise kept.</p>' : ''}`)).join('');
+  return `<details class="fold" id="promisesList" data-key="promises"${openDetails.has('promises') ? ' open' : ''}><summary><span class="dot"></span><b>Promises: ${p.length} not yet true</b> <span class="muted small">oldest ${dayWord(Math.max(...p.map((x) => x.ageDays)))}</span></summary><p class="fnote">Things the replies promised stay here until they are true. Each is tied to the task or rule that makes it true.</p><div class="frows">${rows}</div></details>`;
 }
 
 function renderOverview() {
@@ -672,27 +738,70 @@ function renderMessages() {
   return S.inbox.map((m) => `<div class="msg"><div class="muted small">${ago(m.ts)}, ${esc(m.source || 'dashboard')}</div><div style="white-space:pre-wrap">${esc(m.text)}</div>${m.ack ? `<div class="reply"><div class="muted small">Claude, ${ago(m.ack.ts)}</div>${esc(m.ack.reply)}${m.ack.tasks?.length ? `<div class="muted small">Tasks: ${esc(m.ack.tasks.join(', '))}</div>` : ''}</div>` : '<div class="muted small" style="margin-top:6px">Waiting for Claude to read it.</div>'}</div>`).join('');
 }
 
-// The rule registry (P2-124): every rule that nothing enforces yet, in red, and the rules a task will put a check on.
-// The list comes from /api/rules (loaded when the tab opens, then once a minute while it is open).
-let rulesData = null; let rulesAt = 0;
+// The rule registry (P2-124, Rules tab cleaned in P2-219): every rule of harness/data/rules.json from /api/rules, filtered here by
+// status chips, class chips and a search box (all on the page, no reload), one line per rule grouped by class, details on click.
+// The list loads when the tab opens, then once a minute while it is open; the tab only redraws if the list changed.
+let rulesData = null; let rulesAt = 0; let rulesSig = '';
+const RF = { status: 'not_enforced', cls: '', q: '' };
 async function loadRules() {
-  try { const r = await fetch('/api/rules', { cache: 'no-store' }); rulesData = await r.json(); rulesAt = Date.now(); if (tab === 'rules') render(true); } catch { /* the next state poll retries */ }
+  try {
+    const r = await fetch('/api/rules', { cache: 'no-store' }); const j = await r.json(); rulesAt = Date.now();
+    const sg = JSON.stringify(j); const changed = sg !== rulesSig; rulesSig = sg; rulesData = j;
+    if (changed && tab === 'rules') render(true);
+  } catch { /* the next state poll retries */ }
+}
+const clsWord = (c) => String(c).replace(/_/g, ' ');
+const stWord = { enforced: 'enforced', pending: 'pending', not_enforced: 'not enforced' };
+function ruleLine(r) {
+  const chipCls = r.status === 'enforced' ? 'ok' : r.status === 'pending' ? 'doing' : 'fail';
+  const ck = r.status === 'enforced' ? (r.checks[0] || '') + (r.checks.length > 1 ? ` +${r.checks.length - 1}` : '') : r.status === 'pending' ? (r.task || '') : (r.judgedBy ? `eye: ${r.judgedBy}` : '');
+  const q = [r.id, r.text, r.class, clsWord(r.class), r.task || '', r.judgedBy || '', r.note || '', r.checks.join(' '), r.src.join(' ')].join(' ').toLowerCase();
+  const dl = [['Rule', esc(r.text)], ['Source', r.src.length ? esc(r.src.join(', ')) : '-'],
+    ['Check', r.checks.length ? r.checks.map((c) => `<code>${esc(c)}</code>`).join(', ') : r.status === 'pending' ? `built by <code>${esc(r.task || '?')}</code>` : 'none: nothing checks this rule'],
+    ...(r.judgedBy ? [['Judged by', esc(r.judgedBy) + ' (by eye, not a check)']] : []), ...(r.lastCaught ? [['Last caught', esc(r.lastCaught)]] : []), ...(r.note ? [['Note', esc(r.note)]] : [])];
+  return `<details class="rrule" data-key="rule-${esc(r.id)}" data-st="${esc(r.status)}" data-cl="${esc(r.class)}" data-q="${esc(q)}"${openDetails.has('rule-' + r.id) ? ' open' : ''}><summary><span class="id" title="${esc(r.id)}">${esc(r.id)}</span><span class="tx">${esc(r.text)}</span><span class="chip ${chipCls}">${esc(stWord[r.status] || r.status)}</span><span class="ck" title="${esc(ck)}">${esc(ck)}</span></summary><dl>${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></details>`;
 }
 function renderRules() {
   if (!rulesData || Date.now() - rulesAt > 60000) { if (!rulesData) { loadRules(); return '<h2>Rules</h2><div class="empty">Loading the rule registry.</div>'; } loadRules(); }
   const d = rulesData;
   if (d.error) return `<h2>Rules</h2><div class="empty">${esc(d.error)}</div>`;
-  const st = d.status || {};
-  const row = (r) => `<tr><td><code>${esc(r.id)}</code><div class="small">${esc(r.text)}</div></td><td class="small muted">${esc(r.class.replace(/_/g, ' '))}</td><td class="small muted">${esc(r.src)}</td><td>${r.status === 'pending' ? `<span class="chip doing">${esc(r.task)}</span>` : '<span class="chip fail">not enforced</span>'}${r.judgedBy ? `<div class="small muted">by eye: ${esc(r.judgedBy)}</div>` : ''}</td></tr>`;
-  const table = (list) => `<div class="perfwrap"><table class="perf rules"><thead><tr><th>Rule</th><th>Class</th><th>Source</th><th>Check</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`;
-  const not = d.open.filter((r) => r.status === 'not_enforced');
-  const pend = d.open.filter((r) => r.status === 'pending');
-  const tasks = Object.entries(d.pendingByTask || {}).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<span class="chip doing">${esc(t)} ${n}</span>`).join(' ');
-  return `<h2>Rules</h2><p class="small">Every rule of the rule files is a row of <code>harness/data/rules.json</code> with the check that enforces it. <b>${d.total}</b> rules: <span class="chip ok">${st.enforced || 0} enforced</span> <span class="chip doing">${st.pending || 0} pending a check</span> <span class="chip fail">${st.not_enforced || 0} not enforced</span></p>
-    <p class="muted small" style="margin:0 0 8px">Not enforced means no script, scenario, bake gate or critic question checks the rule: only someone reading by eye can catch a break. Pending means a task in the backlog builds its check. Run <code>node harness/bin/rules.mjs list --status not_enforced</code> for the same list.</p>
-    <h2 style="color:var(--lantern)">Not enforced (${not.length})</h2>${not.length ? table(not) : '<div class="empty">None. Every rule has a check or a task.</div>'}
-    <h2>Pending a check (${pend.length})</h2><p class="small">${tasks}</p>${pend.length ? table(pend) : '<div class="empty">None.</div>'}`;
+  const all = d.all || [];
+  const classes = [...new Set(all.map((r) => r.class))].sort((a, b) => all.filter((r) => r.class === b).length - all.filter((r) => r.class === a).length || a.localeCompare(b));
+  const stChips = [['', 'All'], ['not_enforced', 'Not enforced'], ['pending', 'Pending a check'], ['enforced', 'Enforced']].map(([k, w]) => `<button type="button" class="fchip" data-rstatus="${k}">${w}<span class="n"></span></button>`).join('');
+  const clChips = `<button type="button" class="fchip" data-rclass="">All classes<span class="n"></span></button>` + classes.map((c) => `<button type="button" class="fchip" data-rclass="${esc(c)}" title="${esc((d.classes || {})[c] || '')}">${esc(clsWord(c))}<span class="n"></span></button>`).join('');
+  const groups = classes.map((c) => `<details class="rgroup" data-key="rg-${esc(c)}" data-group="${esc(c)}"${openDetails.has('rg-' + c) ? ' open' : ''}><summary>${esc(clsWord(c))} <span class="n"></span><span class="parts"></span></summary><div class="rlist">${all.filter((r) => r.class === c).map(ruleLine).join('')}</div></details>`).join('');
+  return `<h2>Rules</h2><p class="small muted" style="margin:0 0 10px"><b style="color:var(--white)">${d.total}</b> rules. Enforced means a script, scenario, bake gate or critic question checks it. Pending means a backlog task builds the check. Not enforced means only a person reading by eye can catch a break.</p>
+    <div class="rtools"><div class="row" id="rStatus">${stChips}</div><div class="row"><input type="search" id="rulesQ" placeholder="Search rules (id, words, check, task)" value="${esc(RF.q)}" autocomplete="off"><button type="button" id="rExpand" class="fchip">Expand all</button><button type="button" id="rCollapse" class="fchip">Collapse all</button></div><details class="rclassbox" data-key="rclasses"${(openDetails.has('rclasses') || (innerWidth > 640 && !openDetails.has('closed-rclasses'))) ? ' open' : ''}><summary>By class <span class="muted small">${classes.length}</span></summary><div class="row classes" id="rClass">${clChips}</div></details></div>
+    <div id="rGroups">${groups}</div><div class="rempty" id="rEmpty" hidden>No rule matches. Clear the search or pick another chip.</div>`;
 }
+// Apply the chips and the search to the drawn list: hide rows, set counts, open groups that have matches while searching.
+function applyRules() {
+  const root = $('#p-rules'); if (!root || !$('#rGroups')) return;
+  const q = RF.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const rows = [...root.querySelectorAll('.rrule')];
+  const match = (el, st, cl) => (!st || el.dataset.st === st) && (!cl || el.dataset.cl === cl) && q.every((w) => el.dataset.q.includes(w));
+  let shown = 0;
+  rows.forEach((el) => { const ok = match(el, RF.status, RF.cls); el.hidden = !ok; if (ok) shown++; });
+  const cnt = (n) => `<span class="n">${n}</span>`;
+  root.querySelectorAll('[data-rstatus]').forEach((b) => { const k = b.dataset.rstatus; const n = rows.filter((el) => match(el, k, RF.cls)).length; b.classList.toggle('on', k === RF.status); b.classList.toggle('zero', n === 0 && k !== RF.status); b.querySelector('.n').textContent = n; });
+  root.querySelectorAll('[data-rclass]').forEach((b) => { const k = b.dataset.rclass; const n = rows.filter((el) => match(el, RF.status, k)).length; b.classList.toggle('on', k === RF.cls); b.classList.toggle('zero', n === 0 && k !== RF.cls); b.querySelector('.n').textContent = n; });
+  root.querySelectorAll('.rgroup').forEach((g) => {
+    const mine = [...g.querySelectorAll('.rrule')]; const vis = mine.filter((el) => !el.hidden);
+    g.hidden = vis.length === 0;
+    g.querySelector('summary > .n').textContent = vis.length === mine.length ? `${mine.length}` : `${vis.length} of ${mine.length}`;
+    const part = (st, cls) => { const n = vis.filter((el) => el.dataset.st === st).length; return n ? `<span class="chip ${cls}">${n}</span>` : ''; };
+    g.querySelector('.parts').innerHTML = part('not_enforced', 'fail') + part('pending', 'doing') + part('enforced', 'ok');
+    if (q.length && vis.length && !g.open) g.open = true;
+  });
+  $('#rEmpty').hidden = shown > 0;
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'rulesQ') { RF.q = e.target.value; applyRules(); } });
+document.addEventListener('click', (e) => {
+  const st = e.target.closest('[data-rstatus]'); if (st) { RF.status = st.dataset.rstatus; applyRules(); return; }
+  const cl = e.target.closest('[data-rclass]'); if (cl) { RF.cls = RF.cls === cl.dataset.rclass ? '' : cl.dataset.rclass; applyRules(); return; }
+  if (e.target.closest('#rExpand')) { document.querySelectorAll('#rGroups .rgroup:not([hidden])').forEach((g) => (g.open = true)); return; }
+  if (e.target.closest('#rCollapse')) { document.querySelectorAll('#rGroups .rgroup').forEach((g) => (g.open = false)); }
+});
 
 function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
 
@@ -703,7 +812,7 @@ const panels = {
   tasks: [() => ({ t: S.tasks, p: S.phases }), renderTasks, '#p-tasks'],
   perf: [() => S.perf, renderPerf, '#p-perf'],
   map: [() => S.mapHealth, renderMap, '#p-map'],
-  rules: [() => ({ r: S.rules, at: rulesAt }), renderRules, '#p-rules'],
+  rules: [() => ({ r: S.rules, l: rulesSig.length }), renderRules, '#p-rules'],
   messages: [() => S.inbox, renderMessages, '#p-messages'],
   journal: [() => S.journal, renderJournal, '#p-journal'],
 };
@@ -718,6 +827,7 @@ function render(force) {
   if (tab === 'needs' && !force && document.activeElement && document.activeElement.closest('#p-needs textarea')) return;
   sigs[tab] = s;
   const el = $(sel); el.innerHTML = fn();
+  if (tab === 'rules') applyRules();
 }
 
 async function load() {
