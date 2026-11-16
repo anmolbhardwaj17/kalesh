@@ -1411,3 +1411,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:43 [P2-222] start (attempt 1): Dashboard redesign for the owner's productivity (11 review points), with the old dashboard kept one click away
 - 2026-11-16 21:43 mentor message mmwjgqf8j handled: Doing all 11 in P2-222. The old dashboard stays at /classic with a link both ways, and the change is one PR, so you can go back any time.
 - 2026-11-16 21:53 acceptance templates applied to 191 open tasks (P2-131)
+- 2026-11-16 21:53 [P2-131] done: Acceptance templates by type, attached by task.mjs; applied to the open backlog (0 offenders after); travel budget check; 9 rules enforced. 23 tests, quick 12/12; orchestrator reran tests after merging main and ran the apply.
