@@ -823,7 +823,7 @@ function renderOverview() {
   const folds = debtBlock() + promisesBlock() + forcedDepsBlock();
   const jl = S.journal.slice(-8).reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Nothing yet</li>';
   const cl = S.commits.slice(0, 8).map((c) => `<li>${esc(c)}</li>`).join('') || '<li class="muted">No commits yet</li>';
-  return `${forYouBlock()}
+  return `
     ${greyBlock(false)}
     ${agentsBlock()}
     ${processesBlock()}
