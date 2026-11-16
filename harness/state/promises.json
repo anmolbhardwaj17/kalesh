@@ -10,6 +10,16 @@
       "msg": "mmwg63tcx",
       "added": "2026-11-14T08:52:39.000Z",
       "kept": null
+    },
+    {
+      "id": "PR-2",
+      "text": "Every builder, verifier and critic uses the reality scores (REALITY_MATCH.md): real photos, side by side, a score on 8 lines",
+      "by": [
+        "P2-137"
+      ],
+      "msg": "mmwggblcc",
+      "added": "2026-11-14T13:38:39.000Z",
+      "kept": null
     }
   ]
 }
