@@ -1461,3 +1461,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 03:37 mentor message mmwjtdgs7 handled: Cut from the grey test only: trains, Metro and landmark checks and page items; P2-195 merged into P2-194; no side tasks until the grey test is done. Metro, trains and landmarks are built with the real city (P3 trains, P7 Metro gates, the golden street and district tasks for landmarks), listed in DEFERRED.md.
 - 2026-11-17 03:55 [P2-221] done: inbox-ack refuses an id that is not an open message; 3 tests.
 - 2026-11-17 03:55 [P2-223] done: Stage panels retire by themselves after their sign-off (stages.json, task.mjs stagesignoff); 17 tests and a Chromium test of four states. Dashboard restarted.
+- 2026-11-17 04:21 [P2-126] start (attempt 1): task.mjs brief: generated briefs with a one-page rule digest, and a launch check
