@@ -1465,3 +1465,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 04:21 mentor message mmwjuydj3 handled: Yes: P2-126 (task.mjs brief with a rule digest) on Sonnet in lane 2, light checks; its hook and project-rules edit wait for your OK because idle-slot work does not touch .claude or CLAUDE.md.
 - 2026-11-17 04:27 [P2-126] model: opus
 - 2026-11-17 04:28 [P2-229] added: Opus review of the acceptance templates (P2-131, built on Sonnet) (type tooling)
+- 2026-11-17 04:28 mentor message mmwjv71p8 handled: Agreed: P2-126 restarted on Opus. Rule now: Opus by default, Sonnet only for small mechanical work and verifiers. Added an Opus review of the Sonnet-built acceptance templates.
