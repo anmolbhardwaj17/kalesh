@@ -7,6 +7,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { debtList, PARTIAL } from './partials.mjs';
+import { forcedList } from './deps.mjs';
 import { PATHS, ROOT, R, H, config, readJSON, readJSONL, appendJSONL, nowISO, git, manifest, manifestEntry, statusOf, stateWrite } from './lib.mjs';
 import { perfSummary } from './perfgate.mjs';
 import { readNotices, openNotices } from './notice.mjs';
@@ -184,6 +185,8 @@ function buildState() {
     // core = required milestones, side = optional ones (back = optional with a play script), the shape the page reads.
     // P2-129: partials are debt, not progress: they are not in tasksDone, and the Debt list shows each with its follow-up.
     debt: debtList(backlog),
+    // P2-130: tasks started or closed with --force-deps (open dependencies overridden, with the reason).
+    forcedDeps: forcedList(backlog),
     progress: { tasksDone: done, tasksPartial: tasks.filter((t) => t.status === PARTIAL).length, tasksTotal: tasks.length, milestones: mc, core: { total: mc.required.total, playable: mc.required.playable }, side: { total: mc.optional.total, playable: mc.optional.playable, back: mc.optional.scripted } },
     state: st,
     // The three Phase 0 sign-offs (style, architecture, game design) with their state and the owner's words.

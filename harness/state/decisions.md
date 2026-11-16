@@ -1023,3 +1023,8 @@ By: builder, P2-114.
 - Legacy partials (`--legacy`: the 13 of the 2026-11-15 audit) show as debt and gate the phase but do not count against a lane, because their follow-ups wait for the golden street gate (decision "Audit plan").
 - Why: system audit S5 (13 of 51 done tasks were partial by their own summary; "a partial is never left behind" was prose). Other options: a `partial` flag on done tasks (done counts would still overstate); auto-closing a partial when its follow-up is done (closes debt on "tests green" without a bar check).
 By: builder, P2-129.
+
+## 2026-11-16: task.mjs enforces dependencies and a new approach after a failed round (P2-130)
+- Decision: `start` and `done` refuse open deps (not done, skipped or partial; DEP_OK from partials.mjs). Override only with `--force-deps "reason"`, which is journaled, recorded on the task and shown on the dashboard. After a failed round on look, area or prop work (isLookWork) the next `start` needs `--approach "..."`, and the same approach twice (equal, contained or 80% word overlap) is refused. `task.mjs deps-report` lists tasks closed with open deps.
+- Why: audit S5 and S22: P2-021 was finished while P2-014 and P2-016 were todo, and look tasks were retried with the same technique. Other options: enforce only in `next` (does not stop a hand start or done); one global approach rule for all tasks (tooling retries rarely change technique, so it would only add noise).
+By: builder, P2-130.
