@@ -9,12 +9,12 @@ import { parseArgs } from '../cli.ts';
 import { stagePlan } from '../layout/stages.ts';
 import { bake, offlineNet } from '../main.ts';
 import { startInspector } from '../../inspector/serve.mjs';
-import { memo, repairBaseline } from '../../testkit/sharedbake.mjs';
+import { memo, pilotMissing, repairBaseline } from '../../testkit/sharedbake.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const districts = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/data/districts.json'), 'utf8'));
 const plan = stagePlan(districts, 'pilot', fs.readFileSync(path.join(ROOT, 'harness/data/districts/pilot_centre.geojson'), 'utf8'));
-const missing = ['osm.json', 'overture_buildings.json', 'gedtm30_window.json'].filter((f) => !fs.existsSync(path.join(ROOT, plan.def.dataDir, f)));
+const { missing } = pilotMissing();
 const reason = missing.length ? `pilot data missing (${missing.join(', ')} in ${plan.def.dataDir}): run npm run bake -- pilot --stage sources` : '';
 
 describe.skipIf(missing.length > 0)(`pilot centre repair, an owner pick${reason ? ` (skipped: ${reason})` : ''}`, () => {

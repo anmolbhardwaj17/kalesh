@@ -57,7 +57,7 @@
     {"id": "laxmi_nagar", "name": "Laxmi Nagar", "stage": "release", "block": "centre", "focus": true, "group": "east", "area": "laxmi_nagar", "origin": {"lat": 28.6304, "lon": 77.2777}, "outline": "districts/laxmi_nagar.geojson", "note": "focus district on the east bank, inside the centre block across the real river; 'origin' is a real point inside it (a label and camera target, not a frame); 'area' is its Phase 0 data bench download (harness/bench/pilot_areas.json)"}
   ],
   "stages": {
-    "_doc": "Bake stages (P1-007, TECH.md 'World layout' Stages): `npm run bake -- <stage>`. A stage is one continuous outline inside a block. Every source is fetched once for the outline's box plus the margin (one continuous extract) into dataDir (gitignored) and pinned in data/SOURCES.json. ground: GEDTM30 smoothed over smoothM metres, filtered Copernicus GLO-30 as the fallback; FABDEM is never read.",
+    "_doc": "Bake stages (P1-007, TECH.md 'World layout' Stages): `npm run bake -- <stage>`. A stage is one continuous outline inside a block. Every source is fetched once for the outline's box plus the margin (one continuous extract) into dataDir (gitignored) and pinned in data/SOURCES.json. ground (P2-188): the one ground rule of the map design on Copernicus GLO-30, the same for every stage (bare-earth opening over openingM, one Gaussian of smoothM fitted four times, a gridM grid, one level shift; the numbers live in tools/bake/heights.ts ONE_GROUND and this entry records them). The GEDTM30 window stays pinned for comparison only (tools/bake/report/groundnoise.mjs); FABDEM is never read.",
     "pilot": {
       "name": "Pilot centre",
       "block": "centre",
@@ -73,9 +73,13 @@
         "wikidata"
       ],
       "ground": {
-        "primary": "gedtm30",
-        "smoothM": 60,
-        "fallback": "glo30"
+        "primary": "glo30",
+        "rule": "one_ground",
+        "openingM": 150,
+        "smoothM": 90,
+        "gridM": 25,
+        "shiftM": 0.6,
+        "comparison": "gedtm30"
       }
     }
   },

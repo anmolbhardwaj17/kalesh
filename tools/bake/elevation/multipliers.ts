@@ -36,6 +36,8 @@ export interface LoopOptions {
   tol: number;
   maxRounds: number;
   innerRounds: number;
+  /** Called once a round with the largest multiplier step, the limit that made it and the phase (a dev script prints it). */
+  trace?: (round: number, moved: number, limit: Limit | null, phase: number) => void;
 }
 
 export interface LoopResult {
@@ -131,12 +133,18 @@ export function solveWithLimits<K extends string>(n: number, terms: readonly Ter
   for (; rounds < opts.maxRounds; rounds++) {
     // the multipliers move by what is still broken; a capped one stops at its cap
     let moved = 0;
+    let mover: Limit<K> | null = null;
     for (const l of limits) {
       if (!l.enabled) continue;
       const lam = Math.min(l.cap, Math.max(0, l.lam + l.mu * (l.bound - dot(l, x))));
-      moved = Math.max(moved, Math.abs(lam - l.lam) / l.mu);
+      const step = Math.abs(lam - l.lam) / l.mu;
+      if (step > moved) {
+        moved = step;
+        mover = l;
+      }
       l.lam = lam;
     }
+    opts.trace?.(rounds, moved, mover, phase);
     if (moved < opts.tol) {
       if (phase === 1 || secondPhase(x) === 0) {
         converged = true;

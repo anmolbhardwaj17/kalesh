@@ -8,14 +8,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { repairBaseline, sharedBake } from '../../testkit/sharedbake.mjs';
+import { pilotMissing, repairBaseline, sharedBake } from '../../testkit/sharedbake.mjs';
 import { CATALOGUE } from '../rules/catalogue.ts';
 import { stagePlan } from '../layout/stages.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const districts = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/data/districts.json'), 'utf8'));
 const plan = stagePlan(districts, 'pilot', fs.readFileSync(path.join(ROOT, 'harness/data/districts/pilot_centre.geojson'), 'utf8'));
-const missing = ['osm.json', 'overture_buildings.json', 'gedtm30_window.json'].filter((f) => !fs.existsSync(path.join(ROOT, plan.def.dataDir, f)));
+const { missing } = pilotMissing();
 const reason = missing.length ? `pilot data missing (${missing.join(', ')} in ${plan.def.dataDir}): run npm run bake -- pilot --stage sources` : '';
 
 /** What P1-010 asked for; since P1-030 (auto-repair everything basic) the pilot centre gives about 98 percent. */

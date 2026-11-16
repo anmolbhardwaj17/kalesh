@@ -21,6 +21,7 @@ import { bake } from '../main';
 import { BakeStop } from '../report/health';
 import type { HealthReport } from '../report/health';
 import type { Net, NetResponse, TiffWindow } from './net';
+import type { GloReader } from './ground';
 import { loadSources } from './pinfile';
 import { OVERPASS_MIRRORS } from './readers';
 
@@ -205,11 +206,21 @@ describe('bake step "sources" with a fake fetcher', () => {
     expect((await run(fakeNet(), ['pilot', '--stage', 'sources'])).error).toBeNull();
   });
 
-  it('the ground step reads the pinned GEDTM30 window and stops on heights outside Delhi', async () => {
-    // the fake window holds 215 m: the ground step passes the range check
-    const r = await run(fakeNet(), ['pilot', '--stage', 'ground']);
-    expect(r.error).toBeNull();
-    expect(r.report?.ground?.source).toBe('gedtm30');
-    expect(r.report?.ground?.minM).toBeCloseTo(215.1, 0);
+  it('the ground step reads the pinned GLO-30 tile through the one ground rule and stops on heights outside Delhi', async () => {
+    // a flat tile at 215 m: the one ground adds its 0.6 m level shift, measures no noise and passes the range check
+    const flat = (h: number): GloReader => async (_file, box) => {
+      const width = Math.ceil((box.east - box.west) * 3600) + 2;
+      const height = Math.ceil((box.north - box.south) * 3600) + 2;
+      return { west: box.west - 1 / 3600, north: box.north + 1 / 3600, dLon: 1 / 3600, dLat: -1 / 3600, width, height, data: new Float32Array(width * height).fill(h), cellCentre: true };
+    };
+    const lines: string[] = [];
+    const report = await bake(parseArgs(['pilot', '--stage', 'ground']), { root, net: fakeNet(), today: '2026-11-11', log: (l) => lines.push(l), readGlo30: flat(215) });
+    expect(report.ground?.source).toBe('glo30');
+    expect(report.ground?.cell).toBe(25);
+    expect(report.ground?.minM).toBeCloseTo(215.6, 3);
+    expect(report.ground?.noise?.step25).toBe(0);
+    expect(report.invariants.find((i) => i.id === 'ground.noise')?.ok).toBe(true);
+    // a unit fault (decimetres read as metres) stops the bake at the range check
+    await expect(bake(parseArgs(['pilot', '--stage', 'ground']), { root, net: fakeNet(), today: '2026-11-11', log: () => undefined, readGlo30: flat(2150) })).rejects.toBeInstanceOf(BakeStop);
   });
 });

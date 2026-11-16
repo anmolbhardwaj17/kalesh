@@ -5,24 +5,24 @@
  "block": "centre",
  "size": 250,
  "margin": 250,
- "bakeHash": "11cb61685cd50f",
+ "bakeHash": "0419f834fb275d",
  "offset": [
   621.6,
   467.2
  ],
  "bytes": {
-  "total": 12407693,
-  "average": 1378633,
+  "total": 12407489,
+  "average": 1378610,
   "largest": {
    "id": "-3_-6",
-   "bytes": 2146992
+   "bytes": 2146400
   }
  },
  "blocks": [
   {
    "id": "centre",
    "tiles": 9,
-   "bytes": 12407693
+   "bytes": 12407489
   }
  ],
  "tiles": [
@@ -31,8 +31,8 @@
    "x": -4,
    "z": -8,
    "file": "-4_-8.ktl",
-   "bytes": 1002604,
-   "hash": "9a979f19abaf0366",
+   "bytes": 1002564,
+   "hash": "045907811d8efbc8",
    "origin": [
     -1000,
     216,
@@ -52,7 +52,7 @@
     "building",
     "landmark"
    ],
-   "vertices": 15521,
+   "vertices": 15520,
    "triangles": 7653,
    "colliderTriangles": 7619,
    "chunks": 23,
@@ -70,7 +70,7 @@
    "z": -8,
    "file": "-3_-8.ktl",
    "bytes": 1097644,
-   "hash": "4c675e1815d53261",
+   "hash": "3b76d9fe19f840e7",
    "origin": [
     -750,
     215,
@@ -112,11 +112,11 @@
    "x": -4,
    "z": -7,
    "file": "-4_-7.ktl",
-   "bytes": 1295088,
-   "hash": "a8d9407d52840f8f",
+   "bytes": 1295348,
+   "hash": "bb707c8e4d8f14c9",
    "origin": [
     -1000,
-    215,
+    216,
     -1750
    ],
    "meshes": 12,
@@ -134,9 +134,9 @@
     "landmark",
     "bollard"
    ],
-   "vertices": 15822,
-   "triangles": 8287,
-   "colliderTriangles": 8287,
+   "vertices": 15826,
+   "triangles": 8289,
+   "colliderTriangles": 8289,
    "chunks": 27,
    "largestChunk": 488,
    "buildings": 63,
@@ -151,8 +151,8 @@
    "x": -3,
    "z": -7,
    "file": "-3_-7.ktl",
-   "bytes": 1503097,
-   "hash": "4710ed78a2b19939",
+   "bytes": 1502797,
+   "hash": "df560ac856b73660",
    "origin": [
     -750,
     215,
@@ -175,9 +175,9 @@
     "building",
     "landmark"
    ],
-   "vertices": 21612,
-   "triangles": 10636,
-   "colliderTriangles": 10376,
+   "vertices": 21607,
+   "triangles": 10634,
+   "colliderTriangles": 10374,
    "chunks": 30,
    "largestChunk": 499,
    "buildings": 18,
@@ -192,8 +192,8 @@
    "x": -3,
    "z": -6,
    "file": "-3_-6.ktl",
-   "bytes": 2146992,
-   "hash": "fed56570421479fd",
+   "bytes": 2146400,
+   "hash": "48856af3ef5415f1",
    "origin": [
     -750,
     215,
@@ -217,9 +217,9 @@
     "landmark",
     "bollard"
    ],
-   "vertices": 27304,
-   "triangles": 13074,
-   "colliderTriangles": 13006,
+   "vertices": 27294,
+   "triangles": 13070,
+   "colliderTriangles": 13002,
    "chunks": 36,
    "largestChunk": 458,
    "buildings": 33,
@@ -234,8 +234,8 @@
    "x": 8,
    "z": -6,
    "file": "8_-6.ktl",
-   "bytes": 863524,
-   "hash": "209e4b80bf98fcbb",
+   "bytes": 863032,
+   "hash": "c3afc4ad3d9317a6",
    "origin": [
     2000,
     206,
@@ -254,7 +254,7 @@
     "building",
     "landmark"
    ],
-   "vertices": 10137,
+   "vertices": 10125,
    "triangles": 5397,
    "colliderTriangles": 5397,
    "chunks": 20,
@@ -271,8 +271,8 @@
    "x": 9,
    "z": -6,
    "file": "9_-6.ktl",
-   "bytes": 1474176,
-   "hash": "fce4fa72e40c135c",
+   "bytes": 1475136,
+   "hash": "0fdf2c72b3f62c4b",
    "origin": [
     2250,
     203,
@@ -303,11 +303,11 @@
     "building",
     "landmark"
    ],
-   "vertices": 23542,
-   "triangles": 11447,
-   "colliderTriangles": 11090,
+   "vertices": 23558,
+   "triangles": 11459,
+   "colliderTriangles": 11102,
    "chunks": 31,
-   "largestChunk": 477,
+   "largestChunk": 474,
    "buildings": 1,
    "lanes": 81,
    "pins": 0,
@@ -321,7 +321,7 @@
    "z": -5,
    "file": "8_-5.ktl",
    "bytes": 1389748,
-   "hash": "4d103caf1448b53b",
+   "hash": "95a0f0c3b62c808a",
    "origin": [
     2000,
     206,
@@ -365,7 +365,7 @@
    "z": -5,
    "file": "9_-5.ktl",
    "bytes": 1634820,
-   "hash": "8b6c132893fc2bc2",
+   "hash": "f7bb6e73a3dd6732",
    "origin": [
     2250,
     206,

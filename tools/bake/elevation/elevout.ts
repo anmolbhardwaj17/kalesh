@@ -40,7 +40,7 @@ const r2 = (v: number): number => Math.round(v * 100) / 100 + 0;
 
 export function elevationFile(strips: readonly Strip[], junctionIds: readonly string[], res: ElevationResult, st: StructureResult, rails: readonly RailLine[], block: string, stage: string, lanesHash: string, over?: OverheadResult): ElevationFile {
   return {
-    _doc: 'Heights of one bake stage (tools/bake/elevation/solve.ts): one solve over the whole lane model. Block metres above the geoid (the ground model is GEDTM30 smoothed over 60 m). strips follow lanes.json strip for strip and station for station: h the carriageway height, g the ground model, k the station kind (index into kinds). A deck stands on piers, a fill between walls, a cut between walls under the ground, a tunnel under a roof.',
+    _doc: 'Heights of one bake stage (tools/bake/elevation/solve.ts): one solve over the whole lane model. Block metres above the geoid (the ground model is the one ground rule on Copernicus GLO-30, tools/bake/heights.ts). strips follow lanes.json strip for strip and station for station: h the carriageway height, g the ground model, k the station kind (index into kinds). A deck stands on piers, a fill between walls, a cut between walls under the ground, a tunnel under a roof.',
     format: ELEVATION_FORMAT, block, stage, lanes: lanesHash, kinds: STATION_KINDS,
     strips: strips.map((s, si) => ({ id: s.id, h: s.st.map((p) => r3(p.h)), g: s.st.map((p) => r3(p.g)), k: Array.from(st.kinds[si] as Uint8Array) })),
     junctions: junctionIds.map((id, i) => ({ id, h: r3(res.junctionHeights[i] as number) })),

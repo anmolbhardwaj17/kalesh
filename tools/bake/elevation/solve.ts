@@ -3,7 +3,7 @@
 // its roads floated over or sank into the ground).
 //
 // The unknowns are the knot heights of every chain of strips (profile.ts) and one height per junction centre. The
-// cost is the prototype's (roads/elevation.ts): stay near the ground model (GEDTM30 smoothed over 60 m), stay
+// cost is the prototype's (roads/elevation.ts): stay near the ground model (the one ground rule, heights.ts), stay
 // smooth, keep the two carriageways of a street level, keep a junction on one gentle surface. A bridge tag only
 // frees a stretch from the ground (a tunnel is pulled, loosely, to its cover depth). The limits are never traded
 // against the cost:
@@ -46,6 +46,8 @@ export interface ElevationInput {
   rails?: readonly RailLine[];
   water?: readonly WaterArea[];
   knotSpacing?: number;
+  /** A line per solver round: the largest multiplier step and the limit that made it (a dev script prints it). */
+  trace?: (line: string) => void;
 }
 
 export type LimitKind = 'grade' | 'curve' | 'junction' | 'clearance' | 'rail' | 'water' | 'cover' | 'crossfall' | 'ceiling';
@@ -139,7 +141,12 @@ const MU = 1e5;
 /** The multiplier of a clearance stops here (the pull of a spring one metre short): grades and curves come first. */
 const CAP = MU;
 const TOL = 1e-6;
-const MAX_ROUNDS = 60;
+/**
+ * The round cap. The pilot on the ground it had before P2-188 took 32 rounds; on the one ground model one clearance
+ * multiplier (a slip road at the grade limit near Kashmere Gate) closes by 6 percent a round, so the first phase alone
+ * takes 62. The cap only catches a solve that does not settle at all; ELEV-04 stops the bake when it is reached.
+ */
+const MAX_ROUNDS = 240;
 const INNER_ROUNDS = 40;
 /** A tunnel follows the ground at its cover depth, loosely: without this a dead end tunnel has nothing to stop it going down. */
 const W_TUNNEL = 0.25;
@@ -480,7 +487,16 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
     }
     return on;
   };
-  const loop = solveWithLimits(n, terms, limits, secondPhase, { tol: TOL, maxRounds: MAX_ROUNDS, innerRounds: INNER_ROUNDS });
+  const trace = input.trace;
+  const loop = solveWithLimits(n, terms, limits, secondPhase, {
+    tol: TOL, maxRounds: MAX_ROUNDS, innerRounds: INNER_ROUNDS,
+    ...(trace ? { trace: (round: number, moved: number, at: LoopLimit | null, phase: number) => {
+      const l = at as Limit | null;
+      const strip = l ? (strips[l.strip] as Strip) : null;
+      const st = l && strip ? (strip.st[l.station] as Station) : null;
+      trace(`round ${round} phase ${phase}: largest multiplier step ${moved.toExponential(2)}${l && strip && st ? ` (${l.kind} on ${strip.id} at ${st.x.toFixed(0)}, ${st.z.toFixed(0)}, lam ${l.lam.toExponential(2)}${l.lam >= l.cap ? ', at its cap' : ''})` : ''}`);
+    } } : {}),
+  });
   const x = loop.x;
   ms['order'] = loop.orderMs;
   lap('solve');

@@ -13,9 +13,9 @@ const FULL = { lights: 99, decals: true, halos: true, glow: true };
 const OFF = { lights: 0, decals: false, halos: false, glow: true };
 const NOLIGHTS = { lights: 0, decals: true, halos: true, glow: true };
 const poses = params.poses || [
-  { id: 'ito_junction', tp: [1773.4, 208.7, -1234.9], pos: [1803, 238, -1195], target: [1773, 209, -1235] },
-  { id: 'cp_street_eye', tp: [-351.9, 214.5, -1616.7], pos: [-392.2, 215.7, -1634.8], target: [-440, 217.2, -1670] },
-  { id: 'chandni_street', tp: [1143.4, 220, -4161], pos: [1143.1, 221.9, -4192], target: [1143.0, 221.5, -4240] },
+  { id: 'ito_junction', tp: [1773.4, 209.8, -1234.9], pos: [1803, 238, -1195], target: [1773, 209, -1235] },
+  { id: 'cp_street_eye', tp: [-351.9, 214.6, -1616.7], pos: [-392.2, 216.3, -1634.8], target: [-440, 218.0, -1670] },
+  { id: 'chandni_street', tp: [1143.4, 220, -4161], pos: [1143.1, 222.7, -4192], target: [1143.0, 222.2, -4240] },
 ];
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
 const next = (n, f) => {

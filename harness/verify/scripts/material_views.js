@@ -58,13 +58,13 @@ async function wallView(name, x, y, z, nx, nz, o, back, look, h = 1.7, opts = {}
 }
 
 // 1. doors in a gali off Chandni Chowk, 1.5 m off the wall, and the same wall square on from 2.2 m
-await wallView('mv_doors_gali', 87.8, 225.9, -4276.4, 1.0, 0.08, 1.5, 3, 14);
-await D.setCamera({ pos: [87.8 + 2.2, 225.9 + 1.6, -4276.4 + 0.18 - 3.0], target: [87.8, 225.9 + 1.2, -4276.4 - 3.0] });
+await wallView('mv_doors_gali', 87.8, 225.8, -4276.4, 1.0, 0.08, 1.5, 3, 14);
+await D.setCamera({ pos: [87.8 + 2.2, 225.8 + 1.6, -4276.4 + 0.18 - 3.0], target: [87.8, 225.8 + 1.2, -4276.4 - 3.0] });
 await S.waitSim(1);
 await view('mv_doors_gali_close');
 
 // 2. the CP colonnade by day (the night view is last)
-await wallView('mv_cp_colonnade', -0.6, 217.1, -1630.4, -0.27, 0.96, 7, 12, 8);
+await wallView('mv_cp_colonnade', -0.6, 216.7, -1630.4, -0.27, 0.96, 7, 12, 8);
 
 // 3. a kerb at CP (Janpath, footpath side) from 2 m
 {
@@ -111,7 +111,7 @@ await wallView('mv_cp_colonnade', -0.6, 217.1, -1630.4, -0.27, 0.96, 7, 12, 8);
 
 // 5. inside the Pragati Maidan tunnel at the driver's eye, from a point of the tunnel route (params.tunnel: [[x, y, z], [x, y, z]])
 {
-  const t = P.tunnel || [[1693.88, 199.84, 53.27], [1722.08, 200.449, 66.19]];
+  const t = P.tunnel || [[1693.88, 199.96, 53.27], [1722.08, 200.150, 66.19]];
   const [a, b] = t;
   await D.teleport([a[0], a[1] + 0.5, a[2]]);
   await ready('the tunnel tiles');
@@ -128,14 +128,14 @@ await wallView('mv_cp_colonnade', -0.6, 217.1, -1630.4, -0.27, 0.96, 7, 12, 8);
 
 // coverage views of the audit: the CP inner circle and Chandni Chowk at street eye (the look proof poses)
 if (P.audit) {
-  await D.teleport([-351.9, 214.5, -1616.7]);
+  await D.teleport([-351.9, 214.6, -1616.7]);
   await ready('cp_street_eye');
-  await D.setCamera({ pos: [-392.2, 215.7, -1634.8], target: [-440, 217.2, -1670] });
+  await D.setCamera({ pos: [-392.2, 216.3, -1634.8], target: [-440, 218.0, -1670] });
   await S.waitSim(1.5);
   await view('ma_cp_street_eye');
-  await D.teleport([1113.5, 222.1, -4316.2]);
+  await D.teleport([1113.5, 222.3, -4316.2]);
   await ready('chandni');
-  await D.setCamera({ pos: [1093.5, 223.8, -4316.2], target: [1060, 223.6, -4318] });
+  await D.setCamera({ pos: [1093.5, 223.9, -4316.2], target: [1060, 223.6, -4318] });
   await S.waitSim(1.5);
   await view('ma_chandni_street_eye');
 }
@@ -143,9 +143,9 @@ if (P.audit) {
 // 6. the CP colonnade at night (the owner's shot: "too clean and sharp")
 if (P.night !== false && !P.audit) {
   await D.timeOfDay({ hour: 21.5, pin: true });
-  await wallView('mv_cp_colonnade_night', -0.6, 217.1, -1630.4, -0.27, 0.96, 7, 12, 8, 1.7, { audit: false });
+  await wallView('mv_cp_colonnade_night', -0.6, 216.7, -1630.4, -0.27, 0.96, 7, 12, 8, 1.7, { audit: false });
   // closer, under the colonnade: floor, pillar feet, the shop fronts
-  await D.setCamera({ pos: [-0.6 - 0.27 * 3.4 - 0.96 * 7, 217.1 + 1.6, -1630.4 + 0.96 * 3.4 - 0.27 * 7], target: [-0.6 - 0.27 * 1.2 + 0.96 * 6, 217.1 + 0.9, -1630.4 + 0.96 * 1.2 + 0.27 * 6] });
+  await D.setCamera({ pos: [-0.6 - 0.27 * 3.4 - 0.96 * 7, 216.7 + 1.6, -1630.4 + 0.96 * 3.4 - 0.27 * 7], target: [-0.6 - 0.27 * 1.2 + 0.96 * 6, 216.7 + 0.9, -1630.4 + 0.96 * 1.2 + 0.27 * 6] });
   await S.waitSim(1.5);
   await view('mv_cp_colonnade_night_in', { audit: false });
 }

@@ -3,6 +3,8 @@
 // steps add theirs here: open ports, floating ends, overlapping road faces, lane breaks. The layout invariants (no
 // mirror, translation only, the centre pair gate, far blocks, block gaps, the map extent) are rule R-STITCH in
 // tools/bake/layout/gate.ts, run by the driver before the first step.
+import { NOISE_LIMITS } from './groundnoise.ts';
+import type { GroundNoise } from './groundnoise.ts';
 import type { GroundModel } from './heights.ts';
 import { ringProblems } from './layout/outline.ts';
 import type { StagePlan } from './layout/stages.ts';
@@ -43,7 +45,7 @@ export function sourceInvariants(plan: StagePlan, states: readonly SourceState[]
   for (const kind of ['osm', 'overture_buildings']) {
     if (plan.def.sources.includes(kind)) out.push(have(kind) ? ok(`sources.${kind}`, 'pinned') : fail(`sources.${kind}`, `${kind} is not there (${by.get(kind)?.action ?? 'not run'})`));
   }
-  out.push(have('gedtm30') || have('glo30') ? ok('sources.ground', have('gedtm30') ? 'GEDTM30 window' : 'GLO-30 fallback') : fail('sources.ground', 'neither GEDTM30 nor GLO-30 is there'));
+  out.push(have('glo30') ? ok('sources.ground', 'GLO-30 tile (the one ground rule)') : fail('sources.ground', 'the GLO-30 tile is not there'));
   const stagePins: SourcesFile = { files: {}, unreachable: {} };
   for (const s of plan.sources) {
     const p = pins.files[s.id];
@@ -52,6 +54,13 @@ export function sourceInvariants(plan: StagePlan, states: readonly SourceState[]
   const problems = pinProblems(stagePins);
   out.push(problems.length ? fail('sources.pins', problems.join('; ')) : ok('sources.pins', 'every file has its hash, licence and credit line'));
   return out;
+}
+
+/** R-GROUND-NOISE (P2-188): the ground carries no block-sized bumps (the map design's measure, groundnoise.ts). */
+export function groundNoiseInvariants(n: GroundNoise): InvariantResult[] {
+  const good = n.n > 0 && n.step25 <= NOISE_LIMITS.step25 && n.step100 <= NOISE_LIMITS.step100;
+  const detail = `${n.step25} m in 25 m, ${n.step100} m in 100 m over ${n.n} points (limits ${NOISE_LIMITS.step25} and ${NOISE_LIMITS.step100} m)`;
+  return [good ? ok('ground.noise', detail) : fail('ground.noise', `the ground is too rough: ${detail}`)];
 }
 
 /** Heights of Delhi's plain are about 200 to 240 m (EGM2008); anything far outside is a unit or a reading fault. */
