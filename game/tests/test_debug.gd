@@ -164,6 +164,32 @@ func test_perf_stats() -> void:
 	t.near(Stats.mean([1.0, 2.0, 3.0]), 2.0, 1e-9, "mean")
 
 
+## P2-228: a frame recording's per frame buffers count in the game's static memory, so stopping a recording frees them
+## (a 200 s fly pass held 19 MB until the next start, and the grey drive's memory check read that as the game's growth).
+func test_stream_probe_record_clear_frees_its_buffers() -> void:
+	var probe: Node = load("res://debug/stream_probe.gd").new()
+	var lists: Array = [probe._frame, probe._sim, probe._core, probe._attach, probe._calls, probe._proc, probe._render, probe._phys,
+		probe._tail, probe._between, probe._logic, probe._draw, probe._gpu]
+	var m0: int = OS.get_static_memory_usage()
+	for list: Array in lists:
+		for i in 20000:
+			list.append(float(i))
+	for list: Array in [probe._steps, probe._gone, probe._procs, probe._forced, probe._real, probe._pipes]:
+		for i in 20000:
+			list.append(i)
+	probe._vmem_long[5] = {"videoMB": 1.0}
+	var m1: int = OS.get_static_memory_usage()
+	t.ok(m1 - m0 > 19 * 20000 * 16, "20000 frames of 19 buffers hold static memory (%d bytes)" % (m1 - m0))
+	probe._record_clear()
+	var m2: int = OS.get_static_memory_usage()
+	var empty: bool = probe._vmem_long.is_empty()
+	for list: Array in lists + [probe._steps, probe._gone, probe._procs, probe._forced, probe._real, probe._pipes]:
+		empty = empty and list.is_empty()
+	t.ok(empty, "every buffer is empty after _record_clear")
+	t.ok(m2 - m0 < (m1 - m0) / 20, "the memory is given back (%d of %d bytes left)" % [m2 - m0, m1 - m0])
+	probe.free()
+
+
 ## P1-040: the out queue of a debug client. Snapshots stop queueing while the client is behind; responses never do.
 func test_debug_peer_skips_snapshots_while_behind() -> void:
 	var c := DebugPeer.new()

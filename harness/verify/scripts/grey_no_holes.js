@@ -35,6 +35,12 @@ async function memAtStart(start) {
   return { staticMB: Math.round(m.staticMB * 10) / 10, rssMB: m.rssMB != null ? Math.round(m.rssMB) : null, objects: m.objects, resources: m.resources, held: m.held };
 }
 
+/** P2-228: static memory where a part ends (no teleport), after the recording has freed its buffers, to see where it grows. */
+async function memNow() {
+  const m = await D.stream('mem');
+  return { staticMB: Math.round(m.staticMB * 10) / 10, objects: m.objects, nodes: m.nodes, resources: m.resources, held: m.held, colliderChunks: m.colliderChunks, lanePieces: m.lanePieces };
+}
+
 async function drive(name, pts) {
   const a = pts[0];
   const b = pts[Math.min(3, pts.length - 1)];
@@ -55,13 +61,13 @@ async function drive(name, pts) {
   }
   const rec = await D.stream('record', { on: false });
   const holes = await D.stream('holes', { on: false });
-  return judge(name, rec, holes, load0, { lengthM: Math.round(p.lengthM) });
+  return judge(name, rec, holes, load0, { lengthM: Math.round(p.lengthM), mem: await memNow() });
 }
 
 function judge(name, rec, holes, load0, extra) {
   const load = PW ? Math.max(load0 ?? 0, PW.load()) : null;
   const busy = PW && load > PW.config.quietLoad;
-  const part = { name, ...extra, frames: rec.frames, frameMs: rec.frameMs, over33: rec.over33, over33List: rec.over33List.slice(0, 5), heldMax: rec.heldMax, liveMax: rec.liveMax,
+  const part = { name, ...extra, frames: rec.frames, frameMs: rec.frameMs, over33: rec.over33, over33List: rec.over33List.slice(0, 5), worstList: (rec.worstList || []).slice(0, 3), pipelineCompiles: rec.pipelineCompiles, heldMax: rec.heldMax, liveMax: rec.liveMax,
     tilesRead: rec.tilesRead, worstStepMs: rec.worstStepMs, load, holes: { samples: holes.samples, undrawn: holes.undrawn, noCollider: holes.noCollider, outside: holes.outside, outsideEdge: holes.outsideEdge, ringGapFrames: holes.ringGapFrames, misses: holes.misses.slice(0, 5) } };
   G.parts.push(part);
   if (holes.samples < 100) G.problems.push(`${name}: only ${holes.samples} hole samples`);
@@ -155,7 +161,7 @@ await key('Shift', { down: false });
 const flyMs = Date.now() - t0;
 const rec = await D.stream('record', { on: false });
 const holes = await D.stream('holes', { on: false });
-judge('fly pass along the edge', rec, holes, load0, { lengthM: Math.round(lengthM), wallS: Math.round(flyMs / 1000), topSpeedMs: Math.round(topSpeed), reached: `${next} of ${edge.length}` });
+judge('fly pass along the edge', rec, holes, load0, { mem: await memNow(), lengthM: Math.round(lengthM), wallS: Math.round(flyMs / 1000), topSpeedMs: Math.round(topSpeed), reached: `${next} of ${edge.length}` });
 if (next < edge.length) G.problems.push(`the fly pass reached edge point ${next} of ${edge.length} in ${Math.round(flyMs / 1000)} s`);
 if (topSpeed < FLY_MS * 0.9) G.problems.push(`the fly pass never reached ${FLY_MS} m/s (top ${topSpeed.toFixed(0)})`);
 await S.shot('grey_holes_fly_edge');
