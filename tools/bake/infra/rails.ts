@@ -2,16 +2,19 @@
 // rail bridges at their deck level, the approaches on an embankment, level crossings flush with the road, and the
 // overhead line masts where they stand clear of every other track and every road. Pure.
 //   Heights: a line at grade lies on the final ground (ballast 0.3 m on it); a bridge line at the level the elevation
-//   step gave it (the higher bank plus RAIL_EMBANKMENT_M); the at-grade lines joined to a bridge climb to it at 1.2
+//   step gave it (the highest ground along it plus RAIL_EMBANKMENT_M, elevation/railbridge.ts); the at-grade lines joined to a bridge climb to it at 1.2
 //   percent along the track (the embankment the Delhi rail bridges stand on), so no line steps up to its bridge.
 //   Where the ground is a road (no ground triangle), the track is a level crossing: rails in the road surface.
 import { Grid, pointSegment, polylineLength, resample } from '../geom.ts';
 import type { P2 } from '../geom.ts';
+import { railBridgeLevel } from '../elevation/railbridge.ts';
 
 /** Rail top over the sleeper base: the sleeper (0.17 m above the base) and the rail (0.16 m) (m). */
 export const RAIL_OVER_SLEEPER_BASE_M = 0.33;
 /** Ballast depth under the sleeper base (m). */
 export const BALLAST_M = 0.3;
+/** Least height of a track's sleeper base over a road that passes under it (the headroom and the rail deck). */
+export const ROAD_UNDER_TRACK_M = 7;
 /** Grade of a rail embankment approach. */
 export const RAIL_APPROACH_GRADE = 0.012;
 export const RAIL_SAMPLE_M = 5;
@@ -73,11 +76,11 @@ export interface RailInput {
 
 const key = (p: P2): string => `${Math.round(p.x * 2)},${Math.round(p.z * 2)}`;
 
-export function buildTracks(input: RailInput): { tracks: Track[]; masts: Mast[]; stats: { lines: number; km: number; crossings: number; embankmentM: number; bridges: number; masts: number } } {
+export function buildTracks(input: RailInput): { tracks: Track[]; masts: Mast[]; stats: { lines: number; km: number; crossings: number; embankmentM: number; blockedRoad: number; bridges: number; masts: number } } {
   const lines = input.lines.filter((l) => !l.tunnel && l.pts.length >= 2);
-  // bridge decks: the level of crossings.ts, the higher bank plus the embankment
+  // bridge decks: the level of crossings.ts (railbridge.ts: the highest ground along the bridge plus the embankment)
   // (the sleeper base: the rail top of crossings.ts less the rail and sleeper, RAIL_OVER_SLEEPER_BASE_M)
-  const deck = lines.map((l) => (l.bridge ? Math.max(input.groundModel((l.pts[0] as P2).x, (l.pts[0] as P2).z), input.groundModel((l.pts[l.pts.length - 1] as P2).x, (l.pts[l.pts.length - 1] as P2).z)) + input.railEmbankment - RAIL_OVER_SLEEPER_BASE_M : NaN));
+  const deck = lines.map((l) => (l.bridge ? railBridgeLevel(l.pts, input.groundModel, input.railEmbankment) - RAIL_OVER_SLEEPER_BASE_M : NaN));
   // the end nodes and the height each must reach: from every bridge end, along the at-grade lines, falling at the grade
   const nodeOf = new Map<string, number>();
   const node = (p: P2): number => {
@@ -115,6 +118,9 @@ export function buildTracks(input: RailInput): { tracks: Track[]; masts: Mast[];
   }
   let crossings = 0;
   let embankmentM = 0;
+  // samples where an approach embankment stands on a road too low to pass under it (P2-190): the track would be a
+  // wall across the road. A road under a track needs the headroom and the deck (RAIL_OVER_ROAD_M less the ballast).
+  let blockedRoad = 0;
   const tracks: Track[] = lines.map((l, li) => {
     const pts = resample(l.pts, RAIL_SAMPLE_M);
     const [a, b] = ends[li] as [number, number];
@@ -139,6 +145,7 @@ export function buildTracks(input: RailInput): { tracks: Track[]; masts: Mast[];
           crossings++;
           continue;
         }
+        if (Number.isFinite(road) && req - road < ROAD_UNDER_TRACK_M) blockedRoad++;
       }
       const base = Number.isFinite(g) ? g : gm;
       const y = Math.max(base + BALLAST_M, req);
@@ -188,5 +195,5 @@ export function buildTracks(input: RailInput): { tracks: Track[]; masts: Mast[];
     }
   });
   const km = lens.reduce((s, l) => s + l, 0) / 1000;
-  return { tracks, masts, stats: { lines: tracks.length, km: Math.round(km * 10) / 10, crossings, embankmentM, bridges: tracks.filter((t) => t.bridge).length, masts: masts.length } };
+  return { tracks, masts, stats: { lines: tracks.length, km: Math.round(km * 10) / 10, crossings, embankmentM, blockedRoad, bridges: tracks.filter((t) => t.bridge).length, masts: masts.length } };
 }

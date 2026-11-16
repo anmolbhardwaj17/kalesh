@@ -108,7 +108,7 @@ describe('bake step "sources" with a fake fetcher', () => {
     expect(health.invariants.filter((i) => !i.ok).map((i) => i.id)).toContain('sources.osm');
     const pins = loadSources(path.join(root, 'data', 'SOURCES.json'));
     expect(Object.keys(pins.files)).toEqual([]);
-    expect(Object.keys(pins.unreachable).sort()).toEqual(['glo30', 'pilot_gedtm30', 'pilot_osm', 'pilot_osm_turns', 'pilot_overture_buildings', 'pilot_wikidata']);
+    expect(Object.keys(pins.unreachable).sort()).toEqual(['glo30', 'pilot_osm', 'pilot_osm_turns', 'pilot_overture_buildings', 'pilot_wikidata']);
   });
 
   it('the first run fetches and pins every file and prints its hash', async () => {
@@ -117,7 +117,7 @@ describe('bake step "sources" with a fake fetcher', () => {
     expect(r.error).toBeNull();
     expect(net.calls.length).toBeGreaterThanOrEqual(5);
     const pins = loadSources(path.join(root, 'data', 'SOURCES.json'));
-    expect(Object.keys(pins.files).sort()).toEqual(['glo30', 'pilot_gedtm30', 'pilot_osm', 'pilot_osm_turns', 'pilot_overture_buildings', 'pilot_wikidata']);
+    expect(Object.keys(pins.files).sort()).toEqual(['glo30', 'pilot_osm', 'pilot_osm_turns', 'pilot_overture_buildings', 'pilot_wikidata']);
     expect(pins.unreachable).toEqual({});
     for (const [id, p] of Object.entries(pins.files)) {
       expect(p.sha256, id).toMatch(/^[0-9a-f]{64}$/);

@@ -6,6 +6,7 @@
 import { Grid, pointInRing } from '../geom.ts';
 import type { Box2, P2 } from '../geom.ts';
 import { segCross } from '../roads/curve.ts';
+import { railBridgeLevel } from './railbridge.ts';
 import type { Joint, Station, Strip, StripEnd } from '../roads/model.ts';
 
 export interface ElevationJunction {
@@ -108,7 +109,7 @@ export interface CrossingInput {
   rails?: readonly RailLine[];
   water?: readonly WaterArea[];
   ground: (x: number, z: number) => number;
-  /** Height of a railway bridge above the ground model where it crosses a road. */
+  /** Height of a railway bridge's rail above the highest ground model along it (railbridge.ts). */
   railEmbankment: number;
 }
 
@@ -250,10 +251,8 @@ export function findCrossings(input: CrossingInput): Crossings {
   (input.rails ?? []).forEach((line, ri) => {
     if (line.tunnel || line.pts.length < 2) return;
     const rl = line.layer * 2 + (line.bridge ? 1 : 0);
-    const first = line.pts[0] as P2;
-    const last = line.pts[line.pts.length - 1] as P2;
-    // a railway bridge spans from bank to bank: the higher of its two ends, on its embankment
-    const bridgeH = Math.max(input.ground(first.x, first.z), input.ground(last.x, last.z)) + input.railEmbankment;
+    // a railway bridge on its embankment (a structure, P2-190): over the highest ground along it
+    const bridgeH = line.bridge ? railBridgeLevel(line.pts, input.ground, input.railEmbankment) : NaN;
     for (let k = 0; k + 1 < line.pts.length; k++) {
       const p = line.pts[k] as P2;
       const q = line.pts[k + 1] as P2;
