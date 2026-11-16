@@ -932,3 +932,6 @@ By: builder P2-084.
 - New tasks for what the final map needs and nothing covered: the Metro layer, fast travel and the three built stations (P7-009 to P7-011, P13-001), trains and level crossings (P3-006 rewritten, P11-009), the backdrop ring (P2-039 rewritten, P8-009), the exits, closed arms and edge stretches (P2-214, P7-012, P8-009), the monsoon state (P7-013, P11-010), the airport (P8-008), the names registry (P2-211), the block data, facts report and place registry test (P2-210, P2-212), the interior kit (P3-014), trip skip (P6-002), the NH-48 bench (P8-007), docs in line with the signed map (P2-208).
 - Model tags: Fable only for the grey core P2-191 and the game's bake on the final road map P2-213 (map bake pipeline). The backdrop ring stays on Opus.
 - The map audit (M1 to M14) is mapped in harness/design/audits/AUDIT_PLAN.md "Map audit map"; P2-184 is ready to be marked done.
+
+## 2026-11-16: Up to 3 builders (owner)
+- Usage saver is off; up to 3 builders run at once on tasks that touch different files and systems, in separate worktrees; heavy checks share the heavy lock; MAP DESIGN FIRST still decides which tasks run. Beside the grey core now: P2-205 (map leftovers, design files only) and P2-108 (perf window tool; its dep on P2-191 removed). P2-190 and P2-189 stay behind the core because they touch the same heights and streaming code.

@@ -1295,3 +1295,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 10:02 order set: P2-214, P2-099, P2-039
 - 2026-11-16 10:07 [P2-184] done: Every map audit finding M1 to M14 mapped in AUDIT_PLAN.md ('Map audit map') to tasks, edits or decisions, using the final map's answers (planner, 2026-11-16).
 - 2026-11-16 10:07 [P2-191] start (attempt 1): Grey test 1 (core): the whole frame's roads baked into one drivable grey world
+- 2026-11-16 10:33 [P2-108] deps now: -

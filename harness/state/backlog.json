@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T05:01:37.324Z",
+  "updated": "2026-11-16T05:03:46.095Z",
   "phases": [
     {
       "id": "P0",
@@ -6722,16 +6722,15 @@
         "A same-run reference scene is measured and its ratio printed in perf reports",
         "typecheck, npm test and quick green"
       ],
-      "deps": [
-        "P2-191"
-      ],
+      "deps": [],
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "REPLAN 2026-11-16: the grey drivable test is first in the queue (map work first). This perf window runs right after the grey core P2-191; the grey streaming and perf task P2-200 depends on it."
+        "REPLAN 2026-11-16: the grey drivable test is first in the queue (map work first). This perf window runs right after the grey core P2-191; the grey streaming and perf task P2-200 depends on it.",
+        "2026-11-16: dep on P2-191 removed so it runs beside the grey core (the perf window tool touches no bake or world file); its grey-tile use comes with P2-200."
       ],
       "created": "2026-11-15T11:38:43.906Z",
       "model": "sonnet",
