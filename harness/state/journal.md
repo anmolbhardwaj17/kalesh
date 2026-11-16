@@ -1369,3 +1369,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 19:38 [P2-217] added: Audit worker paths that create renderer resources (interior images, plot and landmark builders); give shoot and lookproof the boot hang sample and retry
 - 2026-11-16 19:38 [P2-217] start (attempt 1): Audit worker paths that create renderer resources (interior images, plot and landmark builders); give shoot and lookproof the boot hang sample and retry
 - 2026-11-16 20:08 [P2-129] done: Partial task state, debt list, gates fail on open partials; 8 tests, quick 12/12; orchestrator reran tests after merging main and marked the 13 legacy partials.
+- 2026-11-16 20:08 [P2-021] partial (legacy): Area pass merged at about 7 after three rounds; gaps in P2-116 (follow-up P2-116, lane main)

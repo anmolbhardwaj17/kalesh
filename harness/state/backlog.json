@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T14:38:35.640Z",
+  "updated": "2026-11-16T14:38:46.779Z",
   "phases": [
     {
       "id": "P0",
@@ -2842,7 +2842,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "done",
+      "status": "partial",
       "attempts": 1,
       "notes": [
         "Anmol 2026-11-13: write this area's blueprint (harness/data/blueprints/) from photos; the area must read in its own style (for CP: the uniform two storey white colonnade ring, towers behind the outer circle), not as raw OSM shapes. Acceptance: side by side of a reference photo and the same view in game.",
@@ -2856,7 +2856,14 @@
       "started": "2026-11-15T12:30:56.198Z",
       "done": "2026-11-15T12:30:56.287Z",
       "summary": "Partial merge after three rounds. Lawns cleared by blueprint clear rings (61 footprints, AREA-08 check), precinct restyle to Lutyens bungalows and low admin blocks (the owner's shop-kit toilet block gone), arch in pale stone with joints, ceremonial road paint, open axis with tree rows set back, canal coping, lantern lamps, pale War Memorial with tablets, crude props removed, hedges and marigold beds as foliage. Verifier: about 7.0 (from 5.7), no line under 6; area scenarios ok. Gaps in P2-116.",
-      "commit": "d6b853a"
+      "commit": "d6b853a",
+      "partial": {
+        "at": "2026-11-16T14:38:46.779Z",
+        "reason": "Area pass merged at about 7 after three rounds; gaps in P2-116",
+        "followup": "P2-116",
+        "lane": "main",
+        "legacy": true
+      }
     },
     {
       "id": "P2-022",
