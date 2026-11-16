@@ -1463,3 +1463,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 03:55 [P2-223] done: Stage panels retire by themselves after their sign-off (stages.json, task.mjs stagesignoff); 17 tests and a Chromium test of four states. Dashboard restarted.
 - 2026-11-17 04:21 [P2-126] start (attempt 1): task.mjs brief: generated briefs with a one-page rule digest, and a launch check
 - 2026-11-17 04:21 mentor message mmwjuydj3 handled: Yes: P2-126 (task.mjs brief with a rule digest) on Sonnet in lane 2, light checks; its hook and project-rules edit wait for your OK because idle-slot work does not touch .claude or CLAUDE.md.
+- 2026-11-17 04:27 [P2-126] model: opus
