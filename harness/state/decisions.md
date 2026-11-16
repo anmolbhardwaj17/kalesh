@@ -1085,3 +1085,6 @@ By: builder, P2-226.
 - The 1.3 m ground crack in tile -24_19 (2 or 3 samples with no collider on the fly pass) belongs to P2-192 and still fails the scenario.
 - `layers` moved to game/debug/stream_layers.gd to keep stream_probe.gd under the 600 line limit.
 By: builder, P2-228.
+
+## 2026-11-17: stage panels retire by themselves (P2-223)
+Decision: harness/data/stages.json lists the dashboard stages (grey test, golden street). A stage leaves Overview when all its tasks are done or skipped and its sign-off key is in state.json; it folds to one line in Map health and the next open stage takes its place. The sign-off is recorded with a generic `task.mjs stagesignoff <stage id> "<words>"` (grey = the final map), not a new row in signoffs.mjs, so it does not add a Phase 0 status line or a red badge before it is due. Why: the owner asked that the grey test leave the dashboard on its own, and later stages must need only a data row. P2-221: inbox-ack now refuses ids that are not open inbox messages.

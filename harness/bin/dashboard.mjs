@@ -15,6 +15,7 @@ import { readNotices, openNotices } from './notice.mjs';
 import { readAgents } from './agents.mjs';
 import { mainRootOf, liveLanes, resolveLaneFile } from './livelanes.mjs';
 import { signoffStates } from './signoffs.mjs';
+import { loadStages, stagePanels } from './stages.mjs';
 import { scriptIds, milestoneCounts, isRequired, loadMilestones } from './milestoneset.mjs';
 import { readCopies, COPY_ROOT, PLAY_COMMAND } from './playcopy.mjs';
 import { HEALTH_FILE, mapHealth } from './maphealth.mjs';
@@ -127,12 +128,16 @@ function reportFiles(withLanes) {
   }
   return [...new Set(files)];
 }
-function greyInfo(tasks) {
+// P2-223: the stages (harness/data/stages.json) decide which panel Overview shows and which fold into Map health.
+const STAGES_FILE = H('data', 'stages.json');
+function stagesInfo(tasks, st) { return stagePanels(loadStages(STAGES_FILE), tasks, st); }
+function greyInfo(tasks, stages) {
   const frameFile = path.join(GREY_DIR, 'frame_bake.json'), edgeFile = path.join(GREY_DIR, 'edge_reach.json');
   const iso = (t) => (t ? new Date(t).toISOString() : null);
   const summary = greySummary(cachedJSON(frameFile), cachedJSON(edgeFile), { frameAt: iso(mtime(frameFile)), edgesAt: iso(mtime(edgeFile)) });
   const reports = reportFiles(true).map((f) => cachedJSON(f, reduceReport)).filter(Boolean);
-  return { summary, runs: lastScenarioRuns(reports, GREY_SCENARIOS), tasks: greyTasks(tasks) };
+  const grey = stages?.all?.find((x) => x.id === 'grey');
+  return { summary, runs: lastScenarioRuns(reports, GREY_SCENARIOS), tasks: grey ? grey.tasks : greyTasks(tasks) };
 }
 function perfTrendInfo() {
   const reports = reportFiles(false).map((f) => cachedJSON(f, reduceReport)).filter(Boolean);
@@ -222,6 +227,7 @@ function buildState() {
   const req = (file, key) => (readJSON(file, { [key]: [] })[key] || []).map((r) => ({ ...r, status: statusOf(r.id, r, man), file: manifestEntry(man, r.id)?.path || null, ingestedAt: manifestEntry(man, r.id)?.ingestedAt || null, info: man.models?.[r.id] ? { triangles: man.models[r.id].triangles ?? '?', materials: man.models[r.id].materials ?? '?', warnings: man.models[r.id].warnings || [] } : undefined }));
   const voice = readJSON(PATHS.reqVoice, { voices: [], lines: [] });
   const tasks = backlog.tasks || [];
+  const stages = stagesInfo(tasks, st);
   const done = tasks.filter((t) => t.status === 'done' || t.status === 'skipped').length;
   const scripts = scriptIds();
   const mc = milestoneCounts(milestones, mstatus, scripts);
@@ -274,7 +280,8 @@ function buildState() {
     playCommand: PLAY_COMMAND,
     play: playInfo(),
     // P2-222: the grey test panel, the perf trend and "For you now" (dashview.mjs).
-    grey: greyInfo(tasks),
+    stages,
+    grey: greyInfo(tasks, stages),
     perfTrend: perfTrendInfo(),
     forYou: forYouItems({ notices: openNotices(readNotices()), phases: backlog.phases || [], inbox, requests: reqs, signoffs: signoffStates(st), play: playInfo() }),
   };
