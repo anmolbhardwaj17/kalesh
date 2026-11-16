@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T14:49:07.780Z",
+  "updated": "2026-11-16T15:28:12.125Z",
   "phases": [
     {
       "id": "P0",
@@ -7424,13 +7424,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.441Z",
       "model": "sonnet",
       "order": 340,
-      "started": "2026-11-16T14:49:07.780Z"
+      "started": "2026-11-16T14:49:07.780Z",
+      "done": "2026-11-16T15:28:12.108Z",
+      "summary": "Promises list with inbox-ack gate, dashboard block with age; 5 tests, quick 12/12; orchestrator read the block, reran tests after merging main and backfilled the three promises.",
+      "commit": "2871bfc7"
     },
     {
       "id": "P2-133",
