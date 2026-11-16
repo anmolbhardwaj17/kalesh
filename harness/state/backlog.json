@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T16:33:43.758Z",
+  "updated": "2026-11-16T16:33:47.084Z",
   "phases": [
     {
       "id": "P0",
@@ -9880,8 +9880,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Owner 2026-11-16: the grey test's main goal is terrain by altitude, how the roads sit on it, and travel times. Include the terrain itself: the one ground across the whole frame (the Ridge, Raisina Hill, the floodplain and bunds, the Aravalli rise) with no steps or seams, the open off-road ground of P2-215 drivable by off-road car and walkable, and slopes on tracks within limits; a few drives across open ground.",
         "From P2-191: 26 junctions where a level 1 or -1 piece still ends at a ground junction (LEVEL_JUNCTIONS_KNOWN in roads_stitch_fixes.mjs) each need a ramp piece like T28; the worst are the Mehmaanpur deck ends and the Moti Bagh deck R0262 (still starts in the air). Also junction paths within a wheel's width of corner kerbs (Mori Gate roundabout, the Qutab Road hairpin jf4887) and lane paths on no road face (926 m, jf10287 428 m). Close them with the heights work.",
@@ -9890,7 +9890,8 @@
       "created": "2026-11-16T04:26:16.995Z",
       "model": "fable",
       "order": 50,
-      "type": "map"
+      "type": "map",
+      "started": "2026-11-16T16:33:47.084Z"
     },
     {
       "id": "P2-193",

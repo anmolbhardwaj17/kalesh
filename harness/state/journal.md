@@ -1414,3 +1414,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:53 [P2-131] done: Acceptance templates by type, attached by task.mjs; applied to the open backlog (0 offenders after); travel budget check; 9 rules enforced. 23 tests, quick 12/12; orchestrator reran tests after merging main and ran the apply.
 - 2026-11-16 22:03 [P2-193] partial: Edges and barriers built and holding, lane joins fixed by rule, 0 bare stubs, grey drive ok; reach not yet equal to the design (car 27 pieces, auto 136, two-wheeler 49), auto-passable posts, A01 step and 34 unplaced closures left (follow-up P2-218, lane map)
 - 2026-11-16 22:03 [P2-192] model: fable
+- 2026-11-16 22:03 [P2-192] start (attempt 1): Grey test 2: road heights right on the frame (slopes, clear heights, joins, tunnels and flyovers)
