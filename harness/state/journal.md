@@ -1400,3 +1400,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:24 mentor message mmwjg2agt handled: Not too many for this game; the cost is in unenforced rules and duplicates. Added P2-220 (Sonnet, after the grey test): merge duplicates to about 200, then real checks for the 20 most-raised rules.
 - 2026-11-16 21:25 [P2-220] model: fable
 - 2026-11-16 21:25 mentor message mmwjg3x0n handled: P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.
+- 2026-11-16 21:25 mentor message mmwjg33ru handled: P2-220 now runs on Fable; the Fable agent works out the merges and the top 20 itself.
