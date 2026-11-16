@@ -1430,3 +1430,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 23:38 mentor message mmwjkum7j handled: P2-225: 8 shots per lane again, processes as visible lines, strip text one size bigger.
 - 2026-11-16 23:39 mentor message mmwjkvtkq handled: Added to P2-225: a carousel of three bigger cards (grey test; builders, processes and verification; debt, promises, overrides and sign-offs), rotating on its own, pick by clicking, pauses on hover.
 - 2026-11-16 23:47 [P2-225] done: Overview carousel of three cards with arrows, keys, swipe, tabs and auto-rotation; processes visible; 8 shots per lane; body-size text. Orchestrator read two slides at 1900 px and restarted 4488.
+- 2026-11-16 23:48 [P2-226] added: Grey drive stalls of 35 to 54 ms outside the game's own work; place labels pile up at the horizon (type tooling)
