@@ -1407,3 +1407,8 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:26 mentor message mmwjg4263 handled: P2-220 runs on Opus, not Fable: it needs good judgement, not a core system build; Fable stays for the map.
 - 2026-11-16 21:26 [P2-220] model: fable
 - 2026-11-16 21:26 mentor message mmwjg4ylb handled: P2-220 runs on Fable, after the grey test.
+- 2026-11-16 21:43 [P2-222] added: Dashboard redesign for the owner's productivity (11 review points), with the old dashboard kept one click away
+- 2026-11-16 21:43 [P2-222] start (attempt 1): Dashboard redesign for the owner's productivity (11 review points), with the old dashboard kept one click away
+- 2026-11-16 21:43 mentor message mmwjgqf8j handled: Doing all 11 in P2-222. The old dashboard stays at /classic with a link both ways, and the change is one PR, so you can go back any time.
+- 2026-11-16 21:53 acceptance templates applied to 191 open tasks (P2-131)
+- 2026-11-16 21:53 [P2-131] done: Acceptance templates by type, attached by task.mjs; applied to the open backlog (0 offenders after); travel budget check; 9 rules enforced. 23 tests, quick 12/12; orchestrator reran tests after merging main and ran the apply.
