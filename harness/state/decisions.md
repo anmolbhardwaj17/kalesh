@@ -973,3 +973,6 @@ By: builder, P2-108.
 
 ## 2026-11-16: Needs you cleaned (owner asked)
 - Dropped 9 model cards already marked NOT NEEDED on 15 Nov (police barricade, park bench, lantern lamp, four trees, grass tufts, shrub set: built or generated in the game) and sfx_reel_horn_burst (owner: not needed). The 28 vehicle cards (19 to find, 8 redos, the PCR livery) moved to priority 3 in a "Later: vehicles" batch until the vehicle spec and asset library exist. Sound cards with no prompt are hidden on the dashboard like image cards. Kept: the three cart and seller models (likely golden street props).
+
+## 2026-11-16: Idle builder slots run the system fixes (owner)
+- While the grey test runs one task after another, idle slots take the audit's system fixes that touch neither the game, the map, CLAUDE.md nor .claude/: P2-127 (memory files), P2-129 (partial state), P2-130 (enforced deps), P2-131 (acceptance templates), P2-114 (task state off branches), P2-097 (phase edit), P2-124 (rule registry), P2-132 (promises list), P2-142 (process registry). Their dependency on the map sign-off is removed. Those touching CLAUDE.md or .claude/ (P2-125, P2-126, P2-128, P2-134) still wait for the owner, since they need his approval prompts. Map work keeps priority; task.mjs changes run one at a time.

@@ -1335,3 +1335,19 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 14:48 [P2-190] start (attempt 1): Ground model follow-ups: stable room hash, rail embankments as structures
 - 2026-11-16 14:48 [P2-193] start (attempt 1): Grey test 3: exits, closed arms, side closures and backdrop lanes; the map edge and reach checks
 - 2026-11-16 14:48 [P2-189] start (attempt 1): Fly mode: Pragati Maidan jump under 3 s, and restore the 3 s limit in the scenario
+- 2026-11-16 16:04 [P2-194] edited: accept+
+- 2026-11-16 16:05 [P2-127] deps now: -
+- 2026-11-16 16:05 [P2-129] deps now: -
+- 2026-11-16 16:05 [P2-130] deps now: P2-129
+- 2026-11-16 16:05 [P2-131] deps now: P2-130, P2-124
+- 2026-11-16 16:05 [P2-114] deps now: -
+- 2026-11-16 16:05 [P2-097] deps now: -
+- 2026-11-16 16:05 [P2-124] deps now: -
+- 2026-11-16 16:05 [P2-132] deps now: P2-130
+- 2026-11-16 16:05 [P2-142] deps now: -
+- 2026-11-16 16:06 [P2-192] edited: accept+
+- 2026-11-16 16:06 mentor message mmwj4ou9v handled: Right, the ground covers part of that closed ramp. Sent to the closures builder to fix now, plus a rule and a bake check that no road face is ever below the ground; the heights task must pass it too.
+- 2026-11-16 16:06 [P2-192] edited: accept+
+- 2026-11-16 16:06 mentor message mmwj4p8nn handled: Agreed: stepped edges and a stray line. Sent to the closures builder to fix where it comes from, with a rule and a bake check for edge steps and slivers across the whole map; the heights task must pass it too.
+- 2026-11-16 16:09 [P2-204] edited: accept+
+- 2026-11-16 16:09 mentor message mmwj4sgy4 handled: Photo sweep added to the all-checks task. Ready to drive most likely tomorrow morning, 17 November.
