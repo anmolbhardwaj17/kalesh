@@ -1455,3 +1455,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 03:36 [P2-194] edited: accept+
 - 2026-11-17 03:36 [P2-194] edited: accept+
 - 2026-11-17 03:36 [P2-194] edited: accept+
+- 2026-11-17 03:36 [P2-195] skipped: Merged into P2-194 (owner 2026-11-17: cut delay without losing quality); its four main acceptance lines moved to P2-194
