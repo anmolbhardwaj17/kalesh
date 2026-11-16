@@ -9,11 +9,12 @@ import { PATHS, ROOT, config, readJSON, writeJSON, readJSONL, appendJSONL, appen
 import { loadMilestones, scriptIds, phaseRequired, requiredMilestones, milestoneReasons } from './milestoneset.mjs';
 import { PHASE_FLAGS, DESIGN_EXIT, signoffByCommand, statusLines as signoffStatusLines, phaseReasons as signoffPhaseReasons, finalReasons as signoffFinalReasons } from './signoffs.mjs';
 import { ensureAllCopy, fullRunReasons, decideRetry, failedItems, changedSince, loadSharedPaths, retryFile } from './gatecheck.mjs';
+import { PARTIAL, LANES, DEP_OK, laneOf, isLookWork, holdReason, isCountedFollowup, checkMark, partialsWaitingOn, debtList, debtLine, gateReason as partialGateReason } from './partials.mjs';
 
 const HELP = `Harness task CLI
 
   status [--json]                 Compact state: phase, counts, next task, inbox, blocked
-  next                            Print the next task to work on, or a sentinel:
+  next [--lane main|map|reel]     Print the next task to work on (of one lane with --lane), or a sentinel:
                                     RESUME <id>                a task was left in progress
                                     PHASE_NEEDS_PLANNING <P>   active phase has no tasks, or its planned flag is false: spawn planner
                                     PHASE_GATE <P>             all tasks done: run the phase gate
@@ -21,7 +22,16 @@ const HELP = `Harness task CLI
                                     ALL_PHASES_DONE            run: task.mjs gate --final
   show <id>                       Full task JSON
   start <id>                      Mark doing (attempts += 1)
-  done <id> --summary "..."       Mark done, journal it
+  done <id> --summary "..."       Mark done, journal it (on a partial task: closes the partial)
+  partial <id> --reason "..." --followup <id> [--summary "..."] [--lane main|map|reel] [--legacy] [--force]
+                                  A task merged below its bar (P2-129): status partial, not done. One counted partial per
+                                  lane: while a lane has one, next holds new look, area and prop work of that lane (the
+                                  follow-up and non-look tasks still go out). Gates fail while a partial is open. --legacy
+                                  (the audit's 13) shows as debt and gates, but does not count against the lane limit.
+                                  A second counted partial in a lane is refused unless it continues the first one's
+                                  follow-up chain, or --force (recorded)
+  partials [--all]                Open partials (debt) with their follow-up chains; --all adds closed ones
+  tag <id> [--lane main|map|reel|auto] [--look yes|no|auto]   Set a task's lane or look-work flag (else inferred from the title)
   fail <id> --reason "..."        Back to todo with the reason (3rd failure => blocked)
   block <id> --reason "..."       Mark blocked
   unblock <id> [--note "..."]     Back to todo, attempts reset
@@ -59,13 +69,13 @@ const HELP = `Harness task CLI
   log "text"                      Append a line to the journal
 `;
 
-const args = parseArgs(process.argv.slice(2), { repeat: ['accept', 'accept-add', 'exit', 'exit-add'] });
+const args = parseArgs(process.argv.slice(2), { repeat: ['accept', 'accept-add', 'exit', 'exit-add'], booleans: ['legacy', 'force'] });
 const cmd = args._[0];
 
 // P2-114: every command that writes state runs as one state write: lock the state tree, sync it to main, change the files
 // there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
 // the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
-const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate']);
+const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials']);
 let stateOpen = false;
 function landState(ok = true) {
   if (!stateOpen) return;
@@ -91,34 +101,40 @@ function taskById(b, id) {
   if (!t) { console.error(`No task ${id}`); process.exit(2); }
   return t;
 }
-function depsDone(b, t) { return (t.deps || []).every((d) => { const x = b.tasks.find((y) => y.id === d); return x && DONEISH.has(x.status); }); }
+// A partial (merged below its bar) satisfies a dependency: its code is in main and its follow-up usually depends on it.
+function depsDone(b, t) { return (t.deps || []).every((d) => { const x = b.tasks.find((y) => y.id === d); return x && DEP_OK.has(x.status); }); }
 function nextId(b, phase) {
   // Match by id prefix, not phase: a task moved to another phase keeps its id, so a phase filter reused ids (P7-097 twice, 2026-10-16).
   const nums = b.tasks.filter((t) => t.id.startsWith(phase + '-')).map((t) => parseInt(t.id.slice(phase.length + 1), 10)).filter((n) => !isNaN(n));
   return `${phase}-${String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, '0')}`;
 }
 
-function computeNext(b) {
-  const doing = b.tasks.find((t) => t.status === 'doing');
+function computeNext(b, lane = null) {
+  const doing = b.tasks.find((t) => t.status === 'doing' && (!lane || laneOf(t) === lane));
   if (doing) return { sentinel: 'RESUME', task: doing };
   const ap = activePhase(b);
   if (!ap) return { sentinel: 'ALL_PHASES_DONE' };
   const apIdx = phaseIndex(b, ap.id);
-  const eligible = b.tasks.filter((t) => t.status === 'todo' && phaseIndex(b, t.phase) <= apIdx && depsDone(b, t));
+  const ready = b.tasks.filter((t) => t.status === 'todo' && phaseIndex(b, t.phase) <= apIdx && depsDone(b, t) && (!lane || laneOf(t) === lane));
+  // P2-129: look, area and prop work waits while its lane has an open partial (only its follow-up and non-look work go out).
+  const held = ready.map((t) => ({ t, why: holdReason(b, t) })).filter((h) => h.why);
+  const eligible = ready.filter((t) => !held.some((h) => h.t === t));
   // Bugs go before features of the same priority (owner, 2026-10-10); an explicit order field breaks ties before the id.
+  // The follow-up of an open partial goes first among tasks of its priority (P2-129: clear the debt before new work).
   const bugFirst = (t) => (t.kind === 'bug' ? 0 : 1);
-  eligible.sort((x, y) => (phaseIndex(b, x.phase) - phaseIndex(b, y.phase)) || ((x.priority ?? 3) - (y.priority ?? 3)) || (bugFirst(x) - bugFirst(y)) || ((x.order ?? 1e9) - (y.order ?? 1e9)) || x.id.localeCompare(y.id));
+  const debtFirst = (t) => (isCountedFollowup(b, t) ? 0 : 1);
+  eligible.sort((x, y) => (phaseIndex(b, x.phase) - phaseIndex(b, y.phase)) || ((x.priority ?? 3) - (y.priority ?? 3)) || (debtFirst(x) - debtFirst(y)) || (bugFirst(x) - bugFirst(y)) || ((x.order ?? 1e9) - (y.order ?? 1e9)) || x.id.localeCompare(y.id));
   // A phase is planned once the planner marks it (task.mjs planned <P>); carry-over tasks moved into a later phase do not count as its plan.
   if (ap.planned === false) return { sentinel: 'PHASE_NEEDS_PLANNING', phase: ap };
-  if (eligible.length) return { sentinel: null, task: eligible[0] };
+  if (eligible.length) return { sentinel: null, task: eligible[0], held };
   const phaseTasks = b.tasks.filter((t) => t.phase === ap.id && t.status !== 'skipped'); // skipped tasks (moved elsewhere) do not count as a plan
   if (phaseTasks.length === 0) return { sentinel: 'PHASE_NEEDS_PLANNING', phase: ap };
   const open = b.tasks.filter((t) => phaseIndex(b, t.phase) <= apIdx && !DONEISH.has(t.status));
   if (open.length === 0) return { sentinel: 'PHASE_GATE', phase: ap };
-  return { sentinel: 'STUCK', phase: ap, open };
+  return { sentinel: 'STUCK', phase: ap, open, held };
 }
 
-function fmtTask(t) {
+function fmtTask(t, b = null) {
   const lines = [
     `TASK ${t.id}  [${t.phase}] ${t.title}`,
     `agent: ${t.agent || 'builder'}   kind: ${t.kind || 'feature'}   priority: ${t.priority ?? 3}   attempts: ${t.attempts || 0}   status: ${t.status}${t.model ? `   MODEL ${t.model}` : ''}`,
@@ -128,6 +144,11 @@ function fmtTask(t) {
     ...(t.accept || []).map((a, i) => `  ${i + 1}. ${a}`),
   ];
   if (t.notes?.length) lines.push('', 'Notes / previous attempts:', ...t.notes.slice(-6).map((n) => `  - ${n}`));
+  if (b) {
+    const waiting = partialsWaitingOn(b, t.id);
+    if (waiting.length) lines.push('', `Follow-up of partial ${waiting.join(', ')} (merged below the bar): this task brings it to its bar.`);
+  }
+  if (t.partial && !t.partial.closedAt) lines.push('', `PARTIAL: ${t.partial.reason || ''} (follow-up ${t.partial.followup || '?'}, lane ${t.partial.lane || laneOf(t)}${t.partial.legacy ? ', legacy' : ''})`);
   return lines.join('\n');
 }
 
@@ -226,7 +247,9 @@ switch (cmd) {
     const unreviewed = assets.filter((a) => { const m = man.images?.[a.id]; return m && (!a.review?.ingestedAt || Date.parse(a.review.ingestedAt) < Date.parse(m.ingestedAt || 0)); }).length;
     const out = {
       phase: ap ? `${ap.id} ${ap.name}` : 'ALL DONE',
-      tasks: { todo: count('todo'), doing: count('doing'), done: count('done'), blocked: count('blocked'), skipped: count('skipped') },
+      // P2-129: partial is its own count, never part of done.
+      tasks: { todo: count('todo'), doing: count('doing'), done: count('done'), partial: count(PARTIAL), blocked: count('blocked'), skipped: count('skipped') },
+      debt: debtList(b).map((d) => ({ id: d.id, followup: d.followup, chain: d.chain.map((c) => `${c.id}:${c.status}`), lane: d.lane, legacy: d.legacy })),
       next: nx.sentinel ? `${nx.sentinel}${nx.phase ? ' ' + nx.phase.id : ''}${nx.task ? ' ' + nx.task.id : ''}` : `${nx.task.id} ${nx.task.title}`,
       inbox_unacked: inbox.length,
       blocked: blocked.map((t) => `${t.id} ${t.title}`),
@@ -240,7 +263,8 @@ switch (cmd) {
     if (args.json) print(JSON.stringify(out, null, 2));
     else print([
       `${config().game} status  |  phase: ${out.phase}`,
-      `tasks: ${out.tasks.done} done, ${out.tasks.todo} todo, ${out.tasks.doing} doing, ${out.tasks.blocked} blocked, ${out.tasks.skipped} skipped`,
+      `tasks: ${out.tasks.done} done, ${out.tasks.partial} partial, ${out.tasks.todo} todo, ${out.tasks.doing} doing, ${out.tasks.blocked} blocked, ${out.tasks.skipped} skipped`,
+      `debt: ${out.debt.length ? `${out.debt.length} open partial(s), ${out.debt.filter((d) => !d.legacy).length} counted against a lane  -> run: node harness/bin/task.mjs partials` : 'none'}`,
       `next: ${out.next}`,
       `inbox: ${out.inbox_unacked} unacknowledged mentor message(s)${out.inbox_unacked ? '  -> run: node harness/bin/task.mjs inbox' : ''}`,
       `blocked: ${out.blocked.length ? out.blocked.join('; ') : 'none'}`,
@@ -255,17 +279,20 @@ switch (cmd) {
 
   case 'next': {
     const b = loadBacklog();
-    const nx = computeNext(b);
-    if (nx.sentinel === 'RESUME') print(`RESUME ${nx.task.id}\n(This task was in progress when the last session stopped. Check git status, then continue or restart it.)\n\n${fmtTask(nx.task)}`);
+    const lane = args.lane && args.lane !== true ? String(args.lane) : null;
+    if (lane && !LANES.includes(lane)) { console.error(`next --lane <${LANES.join('|')}>`); process.exit(2); }
+    const nx = computeNext(b, lane);
+    const heldNote = nx.held?.length ? `\n\nHeld by an open partial (P2-129): ${nx.held.map((h) => h.t.id).join(', ')}\n  ${[...new Set(nx.held.map((h) => h.why))].join('\n  ')}` : '';
+    if (nx.sentinel === 'RESUME') print(`RESUME ${nx.task.id}\n(This task was in progress when the last session stopped. Check git status, then continue or restart it.)\n\n${fmtTask(nx.task, b)}`);
     else if (nx.sentinel === 'PHASE_NEEDS_PLANNING') print(`PHASE_NEEDS_PLANNING ${nx.phase.id}\nPhase: ${nx.phase.name}\nGoal: ${nx.phase.goal}\nExit: ${(nx.phase.exit || []).join(' | ')}\nMilestones: ${(nx.phase.milestones || []).join(', ') || '-'}\n-> Spawn the planner agent for this phase.`);
     else if (nx.sentinel === 'PHASE_GATE') print(`PHASE_GATE ${nx.phase.id}\nAll tasks of ${nx.phase.id} are done. Run: node harness/bin/verify.mjs --all, then node harness/bin/task.mjs gate ${nx.phase.id}\nAfter a failed gate whose fix touches no shared code: node harness/bin/gateretry.mjs ${nx.phase.id} (--dry shows if it applies), then task.mjs gate ${nx.phase.id}`);
-    else if (nx.sentinel === 'STUCK') print(`STUCK ${nx.phase.id}\nOnly blocked or waiting tasks remain:\n${nx.open.map((t) => `  ${t.id} [${t.status}] ${t.title} deps: ${(t.deps || []).join(',') || '-'}`).join('\n')}\n-> Re-plan: add tasks that unblock these, or unblock with a new approach. Never wait for the owner (except Phase 0 interviews).`);
+    else if (nx.sentinel === 'STUCK') print(`STUCK ${nx.phase.id}\nOnly blocked, waiting or partial tasks remain:\n${nx.open.map((t) => `  ${t.id} [${t.status}] ${t.title} deps: ${(t.deps || []).join(',') || '-'}${t.status === PARTIAL ? ` follow-up: ${t.partial?.followup || '?'}` : ''}`).join('\n')}\n-> Re-plan: add tasks that unblock these, or unblock with a new approach. A partial closes with task.mjs done <id> once its follow-up brought it to the bar. Never wait for the owner (except Phase 0 interviews).${heldNote}`);
     else if (nx.sentinel === 'ALL_PHASES_DONE') print('ALL_PHASES_DONE\nRun: node harness/bin/verify.mjs --all, then node harness/bin/task.mjs gate --final');
-    else print(fmtTask(nx.task));
+    else print(fmtTask(nx.task, b) + heldNote);
     break;
   }
 
-  case 'show': { const b = loadBacklog(); print(JSON.stringify(taskById(b, args._[1]), null, 2)); break; }
+  case 'show': { const b = loadBacklog(); const t = taskById(b, args._[1]); print(JSON.stringify({ ...t, lane: t.lane ?? `${laneOf(t)} (inferred)`, look: t.look ?? `${isLookWork(t)} (inferred)` }, null, 2)); break; }
 
   case 'start': {
     const b = loadBacklog(); const t = taskById(b, args._[1]);
@@ -278,13 +305,17 @@ switch (cmd) {
   case 'done': {
     const b = loadBacklog(); const t = taskById(b, args._[1]);
     if (!args.summary || args.summary === true) { console.error('done needs --summary "what changed and how it was verified"'); process.exit(2); }
-    t.status = 'done'; t.done = nowISO(); t.summary = String(args.summary);
-    t.commit = git('rev-parse --short HEAD') || null;
+    const wasPartial = t.status === PARTIAL || (t.partial && !t.partial.closedAt);
+    if (wasPartial) { t.partial = { ...t.partial, closedAt: nowISO(), closeSummary: String(args.summary) }; t.closed = nowISO(); }
+    else { t.done = nowISO(); t.summary = String(args.summary); t.commit = git('rev-parse --short HEAD') || null; }
+    t.status = 'done';
     saveBacklog(b);
     const st = loadState();
     saveState({ currentTask: null, lastTaskDone: t.id, tasksDoneSinceArtPass: (t.agent === 'art-director' ? 0 : (st.tasksDoneSinceArtPass || 0) + 1) });
-    appendJournal(`[${t.id}] done: ${t.summary}`);
-    print(`done ${t.id}`);
+    appendJournal(wasPartial ? `[${t.id}] partial closed: ${args.summary}` : `[${t.id}] done: ${t.summary}`);
+    print(wasPartial ? `done ${t.id} (partial closed)` : `done ${t.id}`);
+    // P2-129: a finished follow-up does not close its partial by itself; the bar is judged, then the partial is closed.
+    for (const pid of partialsWaitingOn(b, t.id)) print(`partial ${pid} waits on ${t.id}: if ${t.id} brought it to its bar, run task.mjs done ${pid} --summary "..."; else task.mjs partial ${pid} --reason "..." --followup <new id>`);
     landState();
     // Process registry (P2-142): reap what this task left running (its registered processes and orphan Godot, ffmpeg,
     // Remotion or Chromium runs of its checkout). Only proven leftovers of this task; --no-reap skips it.
@@ -299,10 +330,11 @@ switch (cmd) {
     const b = loadBacklog(); const t = taskById(b, args._[1]);
     const reason = args.reason && args.reason !== true ? String(args.reason) : 'no reason given';
     t.notes = [...(t.notes || []), `attempt ${t.attempts || 1} failed: ${reason}`];
-    t.status = (t.attempts || 1) >= 3 ? 'blocked' : 'todo';
+    // A partial that was restarted and failed again goes back to partial: its merged work and its debt stay (P2-129).
+    t.status = t.partial && !t.partial.closedAt ? PARTIAL : (t.attempts || 1) >= 3 ? 'blocked' : 'todo';
     saveBacklog(b); saveState({ currentTask: null });
     appendJournal(`[${t.id}] ${t.status === 'blocked' ? 'BLOCKED after 3 attempts' : 'failed attempt ' + t.attempts}: ${reason}`);
-    print(t.status === 'blocked' ? `${t.id} is now BLOCKED. Add a follow-up task that takes a different approach, then move on.` : `${t.id} back to todo`);
+    print(t.status === 'blocked' ? `${t.id} is now BLOCKED. Add a follow-up task that takes a different approach, then move on.` : `${t.id} back to ${t.status}`);
     break;
   }
 
@@ -313,6 +345,64 @@ switch (cmd) {
     t.notes = [...(t.notes || []), `${t.status}: ${reason}`];
     saveBacklog(b); if (loadState().currentTask === t.id) saveState({ currentTask: null });
     appendJournal(`[${t.id}] ${t.status}: ${reason}`); print(`${t.id} ${t.status}`); break;
+  }
+
+  case 'partial': {
+    // P2-129: a task merged below its bar. Status partial, with its reason and the follow-up that brings it to the bar.
+    const b = loadBacklog(); const t = taskById(b, args._[1]);
+    const str = (v) => (v && v !== true ? String(v) : null);
+    const reason = str(args.reason);
+    if (!reason) { console.error('partial <id> --reason "what is below the bar" --followup <id>'); process.exit(2); }
+    const lane = str(args.lane);
+    const chk = checkMark(b, t, { followup: str(args.followup), lane, legacy: !!args.legacy });
+    if (chk.error) { console.error(chk.error); process.exit(2); }
+    if (chk.overLimit.length && !args.force) {
+      console.error(`lane ${chk.lane} already has an open partial: ${chk.overLimit.join(', ')}. One per lane: finish its follow-up first. A second one needs --force (recorded on the task).`);
+      process.exit(1);
+    }
+    const was = t.status;
+    t.status = PARTIAL;
+    t.partial = { at: t.partial?.at && !t.partial.closedAt ? t.partial.at : nowISO(), reason, followup: str(args.followup), lane: chk.lane, ...(args.legacy ? { legacy: true } : {}), ...(chk.overLimit.length ? { forced: true } : {}) };
+    if (str(args.summary)) t.summary = str(args.summary);
+    if (was === 'doing') { t.done = nowISO(); t.commit = git('rev-parse --short HEAD') || null; }
+    if (chk.overLimit.length) t.notes = [...(t.notes || []), `partial over the lane limit (--force), lane ${chk.lane} already had ${chk.overLimit.join(', ')}`];
+    saveBacklog(b);
+    if (loadState().currentTask === t.id) saveState({ currentTask: null });
+    appendJournal(`[${t.id}] partial${args.legacy ? ' (legacy)' : ''}: ${reason} (follow-up ${t.partial.followup}, lane ${chk.lane})`);
+    print(`${t.id} partial, follow-up ${t.partial.followup}, lane ${chk.lane}${args.legacy ? ', legacy (shown as debt, gates the phase, not counted against the lane)' : chk.chainOf.length ? `, continues the chain of ${chk.chainOf.join(', ')}` : ''}${chk.overLimit.length ? ' (FORCED over the lane limit)' : ''}`);
+    break;
+  }
+
+  case 'partials': {
+    const b = loadBacklog();
+    const debt = debtList(b);
+    print(debt.length ? `Debt: ${debt.length} open partial(s)\n${debt.map((d) => `  ${debtLine(d)}\n      ${d.title}\n      why: ${d.reason}`).join('\n')}` : 'No open partials.');
+    if (args.all) {
+      const closed = b.tasks.filter((t) => t.partial?.closedAt);
+      print(closed.length ? `Closed partials:\n${closed.map((t) => `  ${t.id} closed ${t.partial.closedAt.slice(0, 10)}: ${t.partial.closeSummary || ''}`).join('\n')}` : 'No closed partials.');
+    }
+    break;
+  }
+
+  case 'tag': {
+    // Lane and look-work flags for the partial limit (P2-129); without them both are inferred from the title (partials.mjs).
+    const b = loadBacklog(); const t = taskById(b, args._[1]);
+    const str = (v) => (v && v !== true ? String(v) : null);
+    const lane = str(args.lane); const look = str(args.look);
+    if (!lane && !look) { console.error('tag <id> [--lane main|map|reel|auto] [--look yes|no|auto]'); process.exit(2); }
+    if (lane) {
+      if (lane === 'auto') delete t.lane; else if (LANES.includes(lane)) t.lane = lane;
+      else { console.error(`unknown lane ${lane} (lanes: ${LANES.join(', ')}, auto)`); process.exit(2); }
+    }
+    if (look) {
+      const v = { yes: true, no: false, auto: null }[look];
+      if (v === undefined) { console.error('--look yes|no|auto'); process.exit(2); }
+      if (v === null) delete t.look; else t.look = v;
+    }
+    saveBacklog(b);
+    appendJournal(`[${t.id}] tagged: lane ${t.lane ?? 'auto'}, look ${t.look ?? 'auto'}`);
+    print(`${t.id}: lane ${laneOf(t)}${t.lane ? '' : ' (inferred)'}, look work ${isLookWork(t) ? 'yes' : 'no'}${typeof t.look === 'boolean' ? '' : ' (inferred)'}`);
+    break;
   }
 
   case 'unblock': {
@@ -449,7 +539,7 @@ switch (cmd) {
     const b = loadBacklog(); const pid = args._[1]; const p = b.phases.find((x) => x.id === pid);
     if (!p) { console.error(`No phase ${pid}`); process.exit(2); }
     const open = b.tasks.filter((t) => t.phase === pid && !DONEISH.has(t.status));
-    if (open.length) { console.error(`Phase ${pid} still has open tasks: ${open.map((t) => t.id).join(', ')}`); process.exit(1); }
+    if (open.length) { console.error(`Phase ${pid} still has open tasks: ${open.map((t) => `${t.id}${t.status === PARTIAL ? ' (partial)' : ''}`).join(', ')}`); process.exit(1); }
     p.status = 'done'; p.doneAt = nowISO();
     const nxt = b.phases.find((x) => x.status !== 'done'); if (nxt) nxt.status = 'active';
     saveBacklog(b); appendJournal(`PHASE ${pid} DONE: ${p.name}${nxt ? '. Next: ' + nxt.id + ' ' + nxt.name : ''}`);
@@ -527,8 +617,9 @@ switch (cmd) {
       if (notDone.length) reasons.push(`Phases not done: ${notDone.map((p) => p.id).join(', ')}`);
       const blocked = b.tasks.filter((t) => t.status === 'blocked');
       if (blocked.length) reasons.push(`Blocked tasks: ${blocked.map((t) => t.id).join(', ')}`);
-      const open = b.tasks.filter((t) => !DONEISH.has(t.status));
+      const open = b.tasks.filter((t) => !DONEISH.has(t.status) && t.status !== PARTIAL);
       if (open.length) reasons.push(`Open tasks: ${open.length}`);
+      const pr = partialGateReason(b, b.tasks); if (pr) reasons.push(pr);
       reasons.push(...checkReport(requiredMilestones(loadMilestones(), scriptIds()), 'Final'));
       reasons.push(...signoffFinalReasons(b.phases, loadState()));
       if (reasons.length) { print('GATE NOT PASSED (final)\n' + reasons.map((r) => `  - ${r}`).join('\n')); process.exitCode = 1; }
@@ -538,8 +629,11 @@ switch (cmd) {
     const pid = args._[1]; const p = b.phases.find((x) => x.id === pid);
     if (!p) { console.error('gate <P> or gate --final'); process.exit(2); }
     const reasons = [];
-    const open = b.tasks.filter((t) => phaseIndex(b, t.phase) <= phaseIndex(b, pid) && !DONEISH.has(t.status));
+    const upTo = b.tasks.filter((t) => phaseIndex(b, t.phase) <= phaseIndex(b, pid));
+    const open = upTo.filter((t) => !DONEISH.has(t.status) && t.status !== PARTIAL);
     if (open.length) reasons.push(`Open tasks: ${open.map((t) => `${t.id}[${t.status}]`).join(', ')}`);
+    // P2-129: a partial is open debt; the gate fails until each is closed.
+    const pr = partialGateReason(b, upTo); if (pr) reasons.push(pr);
     reasons.push(...signoffPhaseReasons(p, loadState()));
     const g = gatePath(pid, milestoneIdsInPhase(b, p));
     reasons.push(...g.reasons);
