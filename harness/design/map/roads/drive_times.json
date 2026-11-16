@@ -1,7 +1,7 @@
 {
  "_doc": "Drive times on the final road map (P2-186 step 3). Made by tools/roads_times.mjs from roads/final_network.json. One-way sense is used. Access is by vehicle (final_network.json access). Speeds: the average speeds of STAGE3_PLAY.md by road kind. design: the same leg on the signed sketch by tools/route.mjs (one-way ignored). snapM: how far the start and the end of the leg are from the road used, in metres. A mission may use its own set.",
  "made": "2026-11-16",
- "draft": "22",
+ "draft": "23",
  "speedsKmh": {
   "lane": {
    "auto": 18,
@@ -409,8 +409,7 @@
     ]
    },
    "over": [
-    "M01 leg 2 5.6 min",
-    "M21 leg 1 5.1 min"
+    "M01 leg 2 5.6 min"
    ],
    "met": false
   },
@@ -883,12 +882,12 @@
    "car": {
     "designKm": 5.5,
     "designMin": 4.5,
-    "km": 4.27,
-    "min": 4
+    "km": 4.59,
+    "min": 4.3
    },
    "kindsKm": {
     "lane": 0.28,
-    "fast": 1.36,
+    "fast": 1.68,
     "city": 2.63
    },
    "via": [
@@ -901,7 +900,7 @@
    ],
    "snapM": [
     27,
-    622
+    185
    ],
    "scooter": {
     "designKm": 5.5,
@@ -1078,18 +1077,18 @@
    "car": {
     "designKm": 2.7,
     "designMin": 2.3,
-    "km": 2.13,
-    "min": 3.1
+    "km": 1.96,
+    "min": 2.9
    },
    "kindsKm": {
-    "fast": 1.45,
+    "fast": 1.28,
     "lane": 0.68
    },
    "via": [
     "Aurobindo Marg"
    ],
    "snapM": [
-    640,
+    186,
     122
    ],
    "scooter": {
@@ -2303,22 +2302,20 @@
    "to": "tower9",
    "vehicle": "auto",
    "kindsKm": {
-    "lane": 0.18,
+    "fast": 0.2,
     "street": 1.05,
-    "fast": 0.06,
     "city": 0.3,
     "express": 1.62
    },
    "designKm": 3,
    "designMin": 3.8,
-   "km": 3.22,
-   "min": 5.1,
+   "km": 3.18,
+   "min": 4.6,
    "snapM": [
-    3,
+    20,
     14
    ],
    "via": [
-    "Mehmaanpur",
     "Abdul Gaffar Khan Marg",
     "NH-48"
    ],
@@ -3596,13 +3593,13 @@
    "name": "Airport loop",
    "design": "about 8 km",
    "vehicle": "car",
-   "km": 17.66,
-   "min": 13.5,
+   "km": 9.51,
+   "min": 7.1,
    "legsMin": [
-    1.7,
-    4.8,
-    2.2,
-    4.7
+    1.6,
+    1.6,
+    2.1,
+    1.7
    ]
   },
   {
@@ -3625,15 +3622,15 @@
    "name": "The far loop",
    "design": "19 km",
    "vehicle": "car",
-   "km": 22.37,
-   "min": 19.8,
+   "km": 22.75,
+   "min": 20.1,
    "legsMin": [
     2.4,
     3.2,
     2,
     2.6,
+    2.5,
     2.6,
-    2.3,
     4.8
    ]
   },
@@ -3641,16 +3638,16 @@
    "name": "The far loop with the airport",
    "design": "24 km",
    "vehicle": "car",
-   "km": 26.5,
-   "min": 23.5,
+   "km": 26.88,
+   "min": 23.7,
    "legsMin": [
     3,
     3.1,
     3.2,
     2,
     2.6,
+    2.5,
     2.6,
-    2.3,
     4.8
    ]
   },
@@ -3723,10 +3720,10 @@
   "pieces": 66,
   "km": 6.56,
   "junctions": 69,
-  "sidePieces": 37,
+  "sidePieces": 38,
   "byStatus": {
    "open": 10,
-   "drive": 27,
+   "drive": 28,
    "backdrop": 0,
    "set": 0,
    "closed": 0
@@ -3900,6 +3897,19 @@
     "mouth": [
      3.764,
      1.705
+    ],
+    "closureAtTheMouthM": null
+   },
+   {
+    "id": "GT06",
+    "name": "",
+    "pattern": "u-turn gap",
+    "status": "drive",
+    "km": 0.008,
+    "level": 0,
+    "mouth": [
+     4.82,
+     0.885
     ],
     "closureAtTheMouthM": null
    },

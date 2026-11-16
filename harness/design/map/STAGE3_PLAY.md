@@ -21,7 +21,7 @@ Top speeds in GAME.md are 65, 90 and 140.
 ## Summary in 10 lines
 
 1. **End to end by car is 15.9 minutes** on the final road map (Kashmere Gate to Cyber City, 19.45 km). The design made it 14.6, and it was 16.5 on the signed layout. GTA V is 10 to 15. Over the target by 0.9 min one way; the way back is 13.8 min. Not a missing road: FINAL_MAP.md sections 6 and 9 (question 4) say why, and the grey test drives it.
-2. **2 of 28 auto mission legs are over 5 minutes on the final road map: M01 leg 2 5.6 min, M21 leg 1 5.1 min.** The longest is 5.6 minutes (M01). Neither is a road defect: FINAL_MAP.md section 6 gives each its cause, and section 9 (questions 2 and 3) its owner choice. The design got every auto leg under 5 minutes by moving where six missions start and by the tighter layout.
+2. **1 of 28 auto mission legs are over 5 minutes on the final road map: M01 leg 2 5.6 min.** The longest is 5.6 minutes (M01). Neither is a road defect: FINAL_MAP.md section 6 gives each its cause, and section 9 (questions 2 and 3) its owner choice. The design got every auto leg under 5 minutes by moving where six missions start and by the tighter layout.
 3. **Bittu's day: met by Metro and by a stand near home, not by driving to CP.** Home to the ITO stand is 4.9 minutes by auto. Home to the CP stand by Metro is about 2 minutes. Driving the empty auto from home to CP is 9.4 minutes, and that cannot go under 5 while the built centre stays at true scale. I say why below.
 4. **All 67 missions are placed.** 47 touch the centre. 31 play entirely inside the built pilot.
 5. **Three missions moved place**, as the approved cuts need: M12 (Patal Bazaar), M58 (Kagazi Bazaar), M22 (the Gymkhana ballroom). Six changed where the drive starts.
@@ -38,7 +38,7 @@ Top speeds in GAME.md are 65, 90 and 140.
 | Target | Before (as signed) | On the final road map (FINAL_MAP.md section 6) | Met? |
 |---|---|---|---|
 | End to end by car, normal driving, 12 to 15 min | 16.5 min, 21.8 km (Kashmere Gate to Cyber City). The map audit's simpler estimate was 18.6 | **15.9 min, 19.45 km** (the design: 14.6 min). Laxmi Nagar to Cyber City: **14.3 min** | No, by 0.9 min one way (the way back is 13.8) |
-| Any single mission leg by auto, 5 min or less | As first written: M21 37 min, M26 14 min, airport fares 25 min (map audit). With the starts moved but the signed layout, still over: M44 (5.9), M26 (5.3) | **Longest auto leg 5.6 min** (M01 leg 2; the design: 4.8 min, M01) | No: M01 leg 2 5.6 min, M21 leg 1 5.1 min |
+| Any single mission leg by auto, 5 min or less | As first written: M21 37 min, M26 14 min, airport fares 25 min (map audit). With the starts moved but the signed layout, still over: M44 (5.9), M26 (5.3) | **Longest auto leg 5.6 min** (M01 leg 2; the design: 4.8 min, M01) | No: M01 leg 2 5.6 min |
 | Bittu's daily loop, home to work, under 5 min by auto | Home to CP stand 9.4 min. Home to ITO 5 min | Home to ITO stand **4.9 min**. Home to CP stand by Metro **about 2 min**. Home to CP stand driven: 9.4 min | Yes to his first stand and by Metro. No for the empty drive to CP |
 
 **The table.** Signed = the signed layout. Design = the recommended layout. Both were timed by the design's route tool with one-way rules ignored. Final = the final road map with the one-way sense (`roads/FINAL_MAP.md` section 6), which holds. Minutes.
@@ -56,12 +56,12 @@ Top speeds in GAME.md are 65, 90 and 140.
 | Red Fort to New Delhi station | 3.7 | 3.2 | 6.4 | 3.7 | 3.2 | 6.4 | 3.78 | **3.3** | 4.6 | 6.5 |
 | Kashmere Gate to Nizamuddin by the Ring Road | 10.2 | 7.6 | 12.9 | 10.2 | 7.6 | 12.9 | 10.04 | **8.1** | 10.5 | 14.1 |
 | CP to AIIMS | 7.9 | 6.3 | 11.9 | 6.8 | 5.4 | 10 | 6.1 | **5.1** | 7 | 9.9 |
-| Khan Market to Hauz Khas | 7.9 | 6.5 | 12.7 | 5.5 | 4.5 | 8.7 | 4.27 | **4** | 7.1 | 9.8 |
+| Khan Market to Hauz Khas | 7.9 | 6.5 | 12.7 | 5.5 | 4.5 | 8.7 | 4.59 | **4.3** | 7.1 | 9.8 |
 | AIIMS to Dhaula Kuan | 6.1 | 4.3 | 6.6 | 4.4 | 3.1 | 4.8 | 5.12 | **4.8** | 5.3 | 7 |
 | Dhaula Kuan to T3 | 5.6 | 3.4 | 5.6 | 4.5 | 2.7 | 4.5 | 4.22 | **3** | 3.7 | 5 |
 | T3 to Cyber City | 6.5 | 4.3 | 7.6 | 5.6 | 3.7 | 6.6 | 6.7 | **6.3** | 7.8 | 10.8 |
 | Qutub to Cyber City by MG Road | 5.4 | 4.7 | 9.3 | 4.7 | 4 | 8 | 4.82 | **4** | 4.8 | 6.2 |
-| Hauz Khas to Qutub | 3.3 | 2.8 | 5.7 | 2.7 | 2.3 | 4.7 | 2.13 | **3.1** | 4.4 | 6 |
+| Hauz Khas to Qutub | 3.3 | 2.8 | 5.7 | 2.7 | 2.3 | 4.7 | 1.96 | **2.9** | 4.4 | 6 |
 | CP to T3 | 14.3 | 10 | 17.2 | 11.3 | 8.1 | 14.2 | 10.38 | **7.8** | 10.2 | 14 |
 | CP to Cyber City | 15.5 | 11 | 19.4 | 12.5 | 9.2 | 16.4 | 12.96 | **10.5** | 13.4 | 18.3 |
 | Nizamuddin to INA by the Barapullah | 5.3 | 3.2 | 5.3 | 4.5 | 2.7 | 4.5 | 4.71 | **3.5** | 4.3 | 5.5 |
@@ -128,7 +128,7 @@ Blocks are in `STAGE2_DISTRICTS.md`. Each leg is measured on the final road map 
 | M18 | fixer | Teen patti | KG-01, KG-03 | escape by the ghat road: scooter, 1.97 km, 2.7 min (design 1.5 km, 1.5 min) |  |
 | M19 | fixer | Gymkhana favour | RL-03, RL-S1 | arrive as Kabir's guest: car, 3.03 km, 3.2 min (design 2.7 km, 2.1 min) |  |
 | M20 | cop | Free surgery | SS-01, AR-H1, GG-H2 | chase the fake ambulance on the arc: car, 4.67 km, 3.5 min (design 4.7 km, 3.4 min). NH-48 to the Border Naka: car, 3.98 km, 2.4 min (design 4.2 km, 2.5 min) | Three places to stop it: Moti Bagh flyover, the cloverleaf, the Mehmaanpur flyover. The Naka is the last. |
-| M21 | driver | Delivery partner | AR-03, GG-02 | Sonu's 2 am run from the Mehmaanpur dhaba: auto, 3.22 km, 5.1 min (design 3 km, 3.8 min) | Starts at the dhaba, not in Laxmi Nagar. |
+| M21 | driver | Delivery partner | AR-03, GG-02 | Sonu's 2 am run from the Mehmaanpur dhaba: auto, 3.18 km, 4.6 min (design 3 km, 3.8 min) | Starts at the dhaba, not in Laxmi Nagar. |
 | M22 | cop | Charity gala | RL-S1 | On foot or inside a set | The gala is in the Gymkhana ballroom: one building for M19 and M22. |
 | M23 | fixer | Paani | GG-H1, GG-02 | steal the tanker: car, 2.44 km, 2.8 min (design 0.8 km, 0.6 min). chase through the unfinished sector: car, 2.67 km, 2.6 min (design 1.2 km, 1 min) |  |
 | M24 | all | Tower heist | GG-02 | Bittu drives the tanker in: car, 1.25 km, 1.4 min (design 1.1 km, 0.9 min) |  |
@@ -240,9 +240,9 @@ Blocks are in `STAGE2_DISTRICTS.md`. Each leg is measured on the final road map 
 | ITO figure of eight | about 5 km | 7.91 km, 6.2 min | Two flyovers, the bridge approach and the tunnel |
 | Old city wall | about 7.4 km | 11.29 km, 11.4 min | Round the walled city. Four gates |
 | River loop, north | about 10 km | 11.24 km, 10.4 min | Vikas Marg bridge, Pushta Road, the Loha Pul, the Ring Road |
-| Airport loop | about 8 km | 17.66 km, 13.5 min | Dhaula Kuan, NH-48, the airport road and back |
+| Airport loop | about 8 km | 9.51 km, 7.1 min | Dhaula Kuan, NH-48, the airport road and back |
 | The spine | about 23 km | 23.67 km, 18.8 min | Ring Road, Barapullah, the south arc, Sardar Patel Marg, the Central Vista |
-| The far loop | 19 or 24 km | without the airport: 22.37 km, 19.8 min; with the airport: 26.5 km, 23.5 min | Dhaula Kuan, (the airport), Cyber City, MG Road, Qutub, Hauz Khas, AIIMS |
+| The far loop | 19 or 24 km | without the airport: 22.75 km, 20.1 min; with the airport: 26.88 km, 23.7 min | Dhaula Kuan, (the airport), Cyber City, MG Road, Qutub, Hauz Khas, AIIMS |
 | **The Ridge run** | 5.4 km one way, about 11 km as a loop with Sardar Patel Marg, the Crescent and Panchkuian Road | one way: 5.18 km, 3.9 min; as a loop: 12.07 km, 10.1 min | The dark road. No post, no signal. Three ends to barricade. A night time trial |
 
 **Shortcuts.** Each is marked in the block sheet and kept open on purpose.

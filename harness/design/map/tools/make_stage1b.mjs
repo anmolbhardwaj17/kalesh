@@ -138,8 +138,8 @@ async function gapsMap() {
   const sw = (fill, t, d) => { c.rectPx(lx + 14, y - 10, 16, 12, { fill, stroke: '#666', strokeWidth: 0.6 }); c.textPx(lx + 38, y, t, { size: 12.5, weight: 600, halo: false }); y += 15; c.textPx(lx + 38, y, d, { size: 11, fill: '#555', halo: false }); y += 19; };
   sw('#e4572e', 'Playable block', 'Walk, set or hero strip. Listed in Stage 2.');
   sw('#c9a227', 'District ground with its roads', 'Drive-through roads with finished frontage. Backdrop behind.');
-  sw(L.GAPCOLOR.city, 'Backdrop city', 'Buildings and lights you see and never reach.');
-  sw(L.GAPCOLOR.forest, 'Forest and Ridge', 'Real forest. Walkable a little way from a road, then thorn scrub.');
+  sw(L.GAPCOLOR.city, 'Backdrop city', 'Buildings behind walls and shut gates.');
+  sw(L.GAPCOLOR.forest, 'Forest and Ridge', 'Open forest: walk, ride and drive it off-road (P2-215).');
   sw(L.GAPCOLOR.defence, 'Army land, embassies', 'Walls, sentry posts, flags.');
   sw(L.GAPCOLOR.airfield, 'Airfield', 'Fenced flat land with lights and aircraft.');
   sw(L.GAPCOLOR.farm, 'Farm belt', 'High walls and gates.');

@@ -167,6 +167,8 @@ Map: `districts/district_05_RL.png`.
 
 Power, in trees. Mostly walls and hedges, which is true to life and cheap to build. The avenues are the fastest city roads in the game.
 
+**Since P2-215 (2026-11-16).** Lok Kalyan Marg ends at the crash gates of the guard force, as the real road does. Kemal Ataturk Marg no longer stops as a stub at Safdarjung Road: it runs on along the north wall of the Race Course to Shanti Path. Road sheet: `districts/roads_RL.png`. Ground: `roads/ground.json`.
+
 {{BLOCKS_RL}}
 
 - **Drive-through.** Akbar Road, Janpath, Shahjahan Road, Prithviraj Road, Safdarjung Road, Teen Murti Marg, South Avenue, Lodhi Road, Zakir Hussain Marg. Roundabouts every 400 to 600 m.
@@ -197,6 +199,8 @@ Map: `districts/district_07_JP.png`.
 
 Across the river. Bittu's home, and the class line the story is about. Kept small: 0.9 km2 walkable.
 
+**Since P2-215 (2026-11-16).** The river land is open ground on both banks: walk it, ride it, drive it off-road. The old bund track runs from the last lane of Laxmi Nagar south to the temple wall. The Ghazipur landfill is a real place: a garbage hill with a haul road from the weighbridge gate on Mother Dairy Road to its top. Akshardham stands behind its own wall at the end of its access road. Road sheet: `districts/roads_JP.png`. Close sheet: `roads/reach_east.png`.
+
 {{BLOCKS_JP}}
 
 - **Drive-through.** Vikas Marg under the Blue Line. Pushta Road on the bund, north to the Loha Pul and south to the Nizamuddin bridge.
@@ -211,6 +215,8 @@ Across the river. Bittu's home, and the class line the story is about. Kept smal
 Map: `districts/district_08_SS.png`.
 
 A band of fast road with five stops on it: Nizamuddin, the mural street, INA, AIIMS and the Sarojini block.
+
+**Since P2-215 (2026-11-16).** The Moti Bagh flyover has its cross road: Shanti Path arrives from the embassies, Rao Tula Ram Marg leaves for Munirka between the walls of RK Puram and Vasant Vihar. Road sheet: `districts/roads_SS.png`. Close sheets: `roads/reach_south.png`, `roads/reach_southwest_lutyens.png`.
 
 {{BLOCKS_SS}}
 
@@ -229,6 +235,8 @@ Map: `districts/district_09_HM.png`.
 
 Ruins, water, forest and nightlife. Two real places 4 km apart, 1.3 km apart in the game, and one district.
 
+**Since P2-215 (2026-11-16).** The Outer Ring Road leaves Aurobindo Marg at the IIT crossing and runs west past the Rose Garden and the institute wall to Munirka, where Nelson Mandela Marg takes over through the ridge to NH-48. North of Sanjay Van the Southern Ridge is open forest: the ridge track crosses it, and the rocks track runs down to the pond where the Sanjay Van track ended, so the two forests are one. The Vasant Kunj malls are a place on Nelson Mandela Marg. The Deer Park and the Rose Garden are open on foot. Road sheet: `districts/roads_HM.png`. Close sheet: `roads/reach_south.png`.
+
 {{BLOCKS_HM}}
 
 - **Drive-through.** Aurobindo Marg. The Hauz Khas road along the Deer Park wall. MG Road with the Metro viaduct. The farmhouse lane.
@@ -242,6 +250,8 @@ Ruins, water, forest and nightlife. Two real places 4 km apart, 1.3 km apart in 
 Map: `districts/district_10_AR.png`.
 
 The way out of the city. One interchange, one expressway, two hotel strips and a terminal.
+
+**Since P2-215 (2026-11-16).** The junction under the Mehmaanpur flyover has an east arm: Nelson Mandela Marg, from Munirka and the Outer Ring Road. Rangpuri hill east of NH-48 is open scrub, with the pylon track south through the forest to MG Road. The strip between the expressway and the airport wall is the approach lights field behind its fence. Road sheet: `districts/roads_AR.png`.
 
 {{BLOCKS_AR}}
 
@@ -271,6 +281,8 @@ Glass, new money and the heist.
 Map: `districts/district_12_RG.png`.
 
 The dark edge of the city: real forest on a rock ridge, between the white city and the cantonment. Two roads cross it. Sardar Patel Marg is the fast one. The Upper Ridge Road is the one this district is about.
+
+**Since P2-215 (2026-11-16).** The forest is open ground from the road to the boundary wall at the edge: on foot, by two-wheeler and off-road. It was walkable for 50 m from the road.
 
 {{BLOCKS_RG}}
 

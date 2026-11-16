@@ -1,0 +1,3674 @@
+{
+ "_doc": "The reach check of the Kalesh road map (P2-215; rules: roads/ROAD_RULES.md section 22). A grid of 25 m cells inside the map edge. reached: a road and its frontage, or open ground joined to a road. The rest lies behind water, a wall or a fence, or buildings: exceptions lists each such piece of ground with its barrier. failures must be empty. Game km, x east, y north. Made by tools/roads_reach.mjs.",
+ "made": "2026-11-16",
+ "draft": "23",
+ "cellM": 25,
+ "cellsInsideTheEdge": 173854,
+ "km2InsideTheEdge": 108.659,
+ "modes": {
+  "foot": {
+   "cells": 173854,
+   "reached": 64631,
+   "reachedKm2": 40.394,
+   "behindWater": 5187,
+   "behindAWallOrFence": 34743,
+   "behindBuildings": 69293,
+   "openGroundShutToThisMode": 0,
+   "notReached": 0,
+   "exceptions": [
+    {
+     "area": "buildings",
+     "name": "buildings",
+     "cells": 24024,
+     "at": [
+      -7.838,
+      -7.613
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 15.015
+    },
+    {
+     "area": "AR:Z-AIR",
+     "name": "Airside",
+     "cells": 12408,
+     "at": [
+      -9.288,
+      -4.437
+     ],
+     "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
+     "km2": 7.755
+    },
+    {
+     "area": "RL:Z-BUNG",
+     "name": "Lutyens bungalows, behind the hedges",
+     "cells": 6175,
+     "at": [
+      -1.888,
+      -2.338
+     ],
+     "barrier": "bungalow walls and hedges; a security post with a shut gate stands in every lane mouth",
+     "km2": 3.859
+    },
+    {
+     "area": "water",
+     "name": "the river, ponds and tanks",
+     "cells": 5187,
+     "at": [
+      -3.413,
+      -7.187
+     ],
+     "barrier": "water",
+     "km2": 3.242
+    },
+    {
+     "area": "G17",
+     "name": "Sadar Bazar and Idgah hill",
+     "cells": 2450,
+     "at": [
+      -2.063,
+      3.688
+     ],
+     "barrier": "the rail yard wall and the bazaar fronts; lanes gated",
+     "km2": 1.531
+    },
+    {
+     "area": "RG:Z-QTR",
+     "name": "Quarters and hospital blocks",
+     "cells": 2239,
+     "at": [
+      -2.088,
+      1.113
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 1.399
+    },
+    {
+     "area": "IT:Z-MANDI",
+     "name": "Babu Colony, theatres and colleges",
+     "cells": 2219,
+     "at": [
+      0.338,
+      1.363
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 1.387
+    },
+    {
+     "area": "G5",
+     "name": "Chhatarpur farm belt",
+     "cells": 2138,
+     "at": [
+      -5.587,
+      -6.538
+     ],
+     "barrier": "farmhouse walls, 3 m, with locked gates and name boards",
+     "km2": 1.336
+    },
+    {
+     "area": "G1-RKP",
+     "name": "RK Puram and Munirka",
+     "cells": 1942,
+     "at": [
+      -1.863,
+      -5.087
+     ],
+     "barrier": "sector walls with shut gates along Rao Tula Ram Marg, the Outer Ring Road and the Ring Road: government flats behind them",
+     "km2": 1.214
+    },
+    {
+     "area": "RL:Z-NORTH",
+     "name": "Hotels and institutes",
+     "cells": 1674,
+     "at": [
+      -0.138,
+      0.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 1.046
+    },
+    {
+     "area": "G11",
+     "name": "The diplomatic enclave",
+     "cells": 1479,
+     "at": [
+      -3.088,
+      -2.537
+     ],
+     "barrier": "embassy compound walls, 3 m, with a police post at every gate",
+     "km2": 0.924
+    },
+    {
+     "area": "SS:Z-SEXT",
+     "name": "South Extension, behind walls",
+     "cells": 1470,
+     "at": [
+      -1.013,
+      -4.287
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.919
+    },
+    {
+     "area": "JP:Z-EAST",
+     "name": "Roofs below the bund",
+     "cells": 1384,
+     "at": [
+      3.588,
+      2.338
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.865
+    },
+    {
+     "area": "SHANKAR",
+     "name": "Shankar Vihar",
+     "cells": 1378,
+     "at": [
+      -4.988,
+      -4.337
+     ],
+     "barrier": "the white wall of the army quarters, with a sentry gate on NH-48",
+     "km2": 0.861
+    },
+    {
+     "area": "G1-VV",
+     "name": "Vasant Vihar",
+     "cells": 1358,
+     "at": [
+      -3.788,
+      -3.762
+     ],
+     "barrier": "colony gates with guard huts, shut; plotted houses behind their own walls",
+     "km2": 0.849
+    },
+    {
+     "area": "HM:Z-MEHV",
+     "name": "Mehrauli village lanes",
+     "cells": 1350,
+     "at": [
+      -3.288,
+      -7.087
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.844
+    },
+    {
+     "area": "GG:Z-UDYOG",
+     "name": "Sheds and office blocks across the expressway",
+     "cells": 1248,
+     "at": [
+      -7.888,
+      -6.937
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.78
+    },
+    {
+     "area": "RL:Z-SEC",
+     "name": "The Secretariat blocks",
+     "cells": 1237,
+     "at": [
+      -2.388,
+      -0.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.773
+    },
+    {
+     "area": "ST:Z-YARD",
+     "name": "New Delhi station and the yards",
+     "cells": 1227,
+     "at": [
+      -1.038,
+      2.613
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.767
+    },
+    {
+     "area": "AR:Z-CANTT",
+     "name": "Cantonment, behind its white wall",
+     "cells": 1196,
+     "at": [
+      -5.363,
+      -3.163
+     ],
+     "barrier": "a white army wall with sentry posts: \"Army area, no entry\"",
+     "km2": 0.748
+    },
+    {
+     "area": "RL:Z-GOLF",
+     "name": "The golf course",
+     "cells": 1192,
+     "at": [
+      0.512,
+      -2.237
+     ],
+     "barrier": "the golf course wall, with one guarded gate",
+     "km2": 0.745
+    },
+    {
+     "area": "RL:Z-EST",
+     "name": "The President's Estate",
+     "cells": 1192,
+     "at": [
+      -3.213,
+      -0.487
+     ],
+     "barrier": "the Estate wall and its guarded gates",
+     "km2": 0.745
+    },
+    {
+     "area": "G12",
+     "name": "Delhi Cantonment",
+     "cells": 1153,
+     "at": [
+      -5.837,
+      -3.413
+     ],
+     "barrier": "white-painted army walls with sentry posts: \"Army area, no entry\"",
+     "km2": 0.721
+    },
+    {
+     "area": "HM:Z-LADO",
+     "name": "Colony houses and the golf course wall",
+     "cells": 1135,
+     "at": [
+      -2.088,
+      -6.488
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.709
+    },
+    {
+     "area": "IT:Z-EXPO",
+     "name": "The exhibition grounds",
+     "cells": 1085,
+     "at": [
+      1.737,
+      -0.037
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.678
+    },
+    {
+     "area": "PD:Z-SOUTH",
+     "name": "The lanes south of Kagazi Bazaar",
+     "cells": 1058,
+     "at": [
+      0.287,
+      3.138
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.661
+    },
+    {
+     "area": "RL:Z-INST",
+     "name": "Lodhi Estate and the institutes",
+     "cells": 1046,
+     "at": [
+      -0.538,
+      -2.437
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.654
+    },
+    {
+     "area": "AR:Z-RANG",
+     "name": "Approach lights field, behind its fence",
+     "cells": 1041,
+     "at": [
+      -6.438,
+      -5.187
+     ],
+     "barrier": "the steel mesh fence of the airport approach land, 2.4 m, on the airport side, and the noise wall of the expressway on the other: the approach lights stand inside",
+     "km2": 0.651
+    },
+    {
+     "area": "G7",
+     "name": "South Delhi colonies",
+     "cells": 975,
+     "at": [
+      -1.088,
+      -4.363
+     ],
+     "barrier": "the railway embankment, the nallah wall and colony gates",
+     "km2": 0.609
+    },
+    {
+     "area": "JP:Z-PPG",
+     "name": "Colony flats along the loop",
+     "cells": 957,
+     "at": [
+      5.188,
+      0.537
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.598
+    },
+    {
+     "area": "SS:Z-LODC",
+     "name": "The colony of flats",
+     "cells": 884,
+     "at": [
+      -0.113,
+      -3.237
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.553
+    },
+    {
+     "area": "IT:Z-FORT",
+     "name": "Purana Qila and the zoo",
+     "cells": 846,
+     "at": [
+      1.262,
+      -0.937
+     ],
+     "barrier": "the fort wall and its dry moat: the gates are sets or ticket gates",
+     "km2": 0.529
+    },
+    {
+     "area": "GG:Z-GOLF",
+     "name": "Golf course greens",
+     "cells": 844,
+     "at": [
+      -6.738,
+      -7.288
+     ],
+     "barrier": "the golf course wall, with one guarded gate",
+     "km2": 0.528
+    },
+    {
+     "area": "IT:Z-COURT",
+     "name": "The courts and Tilak Marg",
+     "cells": 844,
+     "at": [
+      0.588,
+      -0.237
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.528
+    },
+    {
+     "area": "RL:Z-PRINCE",
+     "name": "The princely houses",
+     "cells": 807,
+     "at": [
+      -0.437,
+      -0.487
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.504
+    },
+    {
+     "area": "HM:Z-FARM",
+     "name": "Farmhouses behind high walls",
+     "cells": 805,
+     "at": [
+      -3.738,
+      -7.038
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.503
+    },
+    {
+     "area": "KG:Z-CIVIL",
+     "name": "College and church compounds",
+     "cells": 779,
+     "at": [
+      -0.437,
+      5.588
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.487
+    },
+    {
+     "area": "AR:Z-MAH",
+     "name": "Village lanes behind the strip",
+     "cells": 760,
+     "at": [
+      -5.613,
+      -5.162
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.475
+    },
+    {
+     "area": "SS:Z-ARC",
+     "name": "Flats and office towers along the arc",
+     "cells": 742,
+     "at": [
+      -2.463,
+      -3.637
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.464
+    },
+    {
+     "area": "CP:Z-S",
+     "name": "Hotels and institutes",
+     "cells": 729,
+     "at": [
+      -0.988,
+      0.938
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.456
+    },
+    {
+     "area": "CP:Z-E",
+     "name": "Barakhamba towers",
+     "cells": 706,
+     "at": [
+      -0.238,
+      1.512
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.441
+    },
+    {
+     "area": "SS:Z-STAD",
+     "name": "Rajdhani Stadium",
+     "cells": 625,
+     "at": [
+      0.137,
+      -3.288
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.391
+    },
+    {
+     "area": "AR:Z-EAST",
+     "name": "Army quarters east of the expressway",
+     "cells": 622,
+     "at": [
+      -5.213,
+      -3.362
+     ],
+     "barrier": "the white wall of the army quarters east of NH-48 (Shankar Vihar, Subroto Park)",
+     "km2": 0.389
+    },
+    {
+     "area": "SS:Z-JANG",
+     "name": "Colony houses",
+     "cells": 615,
+     "at": [
+      1.887,
+      -3.288
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.384
+    },
+    {
+     "area": "RL:Z-PAND",
+     "name": "Pandara Road and the colony by the golf course",
+     "cells": 581,
+     "at": [
+      0.313,
+      -1.237
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.363
+    },
+    {
+     "area": "HM:Z-GREEN",
+     "name": "Colony houses and shops",
+     "cells": 574,
+     "at": [
+      -1.163,
+      -4.988
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.359
+    },
+    {
+     "area": "JP:Z-TEMPLE",
+     "name": "The temple grounds",
+     "cells": 564,
+     "at": [
+      4.237,
+      -0.437
+     ],
+     "barrier": "the temple wall: red sandstone, 3 m, one gate at the end of its access road, with security sheds and a car park",
+     "km2": 0.353
+    },
+    {
+     "area": "PD:Z-DARYA",
+     "name": "Daryaganj grid",
+     "cells": 544,
+     "at": [
+      0.762,
+      3.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.34
+    },
+    {
+     "area": "SS:Z-AIRF",
+     "name": "The airfield",
+     "cells": 524,
+     "at": [
+      -1.688,
+      -2.937
+     ],
+     "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
+     "km2": 0.328
+    },
+    {
+     "area": "SS:Z-KID",
+     "name": "Government flats",
+     "cells": 495,
+     "at": [
+      -2.238,
+      -3.637
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.309
+    },
+    {
+     "area": "ST:Z-PAH",
+     "name": "Paharganj lanes",
+     "cells": 490,
+     "at": [
+      -2.038,
+      2.963
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.306
+    },
+    {
+     "area": "HM:Z-IIT",
+     "name": "The institute, behind its wall",
+     "cells": 485,
+     "at": [
+      -2.063,
+      -5.462
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.303
+    },
+    {
+     "area": "SS:Z-SAFD",
+     "name": "Hospital back blocks",
+     "cells": 475,
+     "at": [
+      -2.238,
+      -4.287
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.297
+    },
+    {
+     "area": "G16",
+     "name": "Karol Bagh behind the statue",
+     "cells": 431,
+     "at": [
+      -2.788,
+      3.613
+     ],
+     "barrier": "market fronts; the side lanes are gated; Pusa Road is dug up at the statue (a closed arm)",
+     "km2": 0.269
+    },
+    {
+     "area": "SS:Z-NIZE",
+     "name": "The colony by the station",
+     "cells": 422,
+     "at": [
+      1.862,
+      -2.887
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.264
+    },
+    {
+     "area": "PD:Z-FORT",
+     "name": "Red Fort and its lawns",
+     "cells": 410,
+     "at": [
+      1.012,
+      4.288
+     ],
+     "barrier": "the fort wall and its dry moat: the gates are sets or ticket gates",
+     "km2": 0.256
+    },
+    {
+     "area": "KG:Z-STN",
+     "name": "Old Delhi station and its yard",
+     "cells": 384,
+     "at": [
+      -0.812,
+      5.263
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.24
+    },
+    {
+     "area": "GG:Z-AMB",
+     "name": "Border malls and hotels",
+     "cells": 371,
+     "at": [
+      -5.863,
+      -5.738
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.232
+    },
+    {
+     "area": "RL:Z-RACE",
+     "name": "The racecourse",
+     "cells": 371,
+     "at": [
+      -2.063,
+      -2.487
+     ],
+     "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
+     "km2": 0.232
+    },
+    {
+     "area": "KG:Z-MORI",
+     "name": "Mori Gate",
+     "cells": 323,
+     "at": [
+      -1.288,
+      5.238
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.202
+    },
+    {
+     "area": "GG:Z-DLF3",
+     "name": "Colony houses",
+     "cells": 321,
+     "at": [
+      -5.988,
+      -6.488
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.201
+    },
+    {
+     "area": "ST:Z-RLY",
+     "name": "Railway colonies",
+     "cells": 320,
+     "at": [
+      -1.413,
+      2.613
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.2
+    },
+    {
+     "area": "SAFD",
+     "name": "Safdarjung airfield",
+     "cells": 311,
+     "at": [
+      -1.638,
+      -2.887
+     ],
+     "barrier": "the airfield wall along Aurobindo Marg, with a guarded gate",
+     "km2": 0.194
+    },
+    {
+     "area": "RG:Z-KAROL",
+     "name": "Market streets behind the statue",
+     "cells": 290,
+     "at": [
+      -2.163,
+      2.963
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.181
+    },
+    {
+     "area": "IT:Z-STAD",
+     "name": "Kotla Stadium and the Ring Road front",
+     "cells": 280,
+     "at": [
+      1.262,
+      2.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.175
+    },
+    {
+     "area": "pockets of green",
+     "name": "pockets of green under 10 ha with walls, buildings or water all round (a colony park, a back garden, a strip behind a farm wall)",
+     "cells": 261,
+     "at": [
+      -3.563,
+      -7.012
+     ],
+     "barrier": "the walls and buildings round it: the green lies inside a block",
+     "km2": 0.163
+    },
+    {
+     "area": "SS:Z-RAIL",
+     "name": "rail_land: the station yard",
+     "cells": 260,
+     "at": [
+      2.313,
+      -3.387
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.163
+    },
+    {
+     "area": "PD:Z-CIVIC",
+     "name": "Town Hall, the gardens and the bank row",
+     "cells": 254,
+     "at": [
+      -0.488,
+      5.013
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.159
+    },
+    {
+     "area": "G20",
+     "name": "Shakarpur and Preet Vihar",
+     "cells": 244,
+     "at": [
+      5.213,
+      0.537
+     ],
+     "barrier": "colony walls behind Mother Dairy Road; lanes gated",
+     "km2": 0.153
+    },
+    {
+     "area": "GG:Z-TOLL",
+     "name": "Toll plaza yards",
+     "cells": 241,
+     "at": [
+      -7.713,
+      -7.488
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.151
+    },
+    {
+     "area": "RG:Z-CANT",
+     "name": "army land behind white walls (backdrop)",
+     "cells": 236,
+     "at": [
+      -4.363,
+      -1.213
+     ],
+     "barrier": "a white army wall with sentry posts: \"Army area, no entry\"",
+     "km2": 0.148
+    },
+    {
+     "area": "closed land of the map data",
+     "name": "army, air force and airport compounds that no area names",
+     "cells": 235,
+     "at": [
+      -5.738,
+      -5.212
+     ],
+     "barrier": "the boundary wall of the compound (army, air force or airport land in the map data)",
+     "km2": 0.147
+    },
+    {
+     "area": "GG:Z-PH2",
+     "name": "Colony houses",
+     "cells": 214,
+     "at": [
+      -6.763,
+      -6.738
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.134
+    },
+    {
+     "area": "golf greens of the map data",
+     "name": "golf greens that no area names",
+     "cells": 209,
+     "at": [
+      -5.587,
+      -6.262
+     ],
+     "barrier": "the golf course wall",
+     "km2": 0.131
+    },
+    {
+     "area": "PD:PD-S1",
+     "name": "Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+     "cells": 200,
+     "at": [
+      1.012,
+      4.513
+     ],
+     "barrier": "the fort wall and its dry moat: the gates are sets or ticket gates",
+     "km2": 0.125
+    },
+    {
+     "area": "JP:Z-SHAK",
+     "name": "Back lanes behind the den",
+     "cells": 186,
+     "at": [
+      4.413,
+      2.063
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.116
+    },
+    {
+     "area": "PD:Z-STN",
+     "name": "SPM Marg and the Old Delhi station wall",
+     "cells": 184,
+     "at": [
+      -1.038,
+      5.163
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.115
+    },
+    {
+     "area": "IT:Z-IP",
+     "name": "IP Estate offices",
+     "cells": 171,
+     "at": [
+      1.512,
+      1.512
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.107
+    },
+    {
+     "area": "SS:Z-SKK",
+     "name": "The bus terminal",
+     "cells": 166,
+     "at": [
+      2.612,
+      -2.937
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.104
+    },
+    {
+     "area": "ST:Z-MINTO",
+     "name": "Minto Road quarters",
+     "cells": 152,
+     "at": [
+      -0.513,
+      2.713
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.095
+    },
+    {
+     "area": "CP:Z-N",
+     "name": "North of the Outer Circle",
+     "cells": 147,
+     "at": [
+      -1.488,
+      2.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.092
+    },
+    {
+     "area": "KG:Z-LOTH",
+     "name": "Lothian Road fronts",
+     "cells": 124,
+     "at": [
+      0.563,
+      5.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.078
+    },
+    {
+     "area": "LKM7",
+     "name": "The house on Lok Kalyan Marg",
+     "cells": 122,
+     "at": [
+      -2.513,
+      -1.737
+     ],
+     "barrier": "a 4 m wall with wire and watch towers; steel crash gates of the guard force across Lok Kalyan Marg",
+     "km2": 0.076
+    },
+    {
+     "area": "ST:Z-WALL",
+     "name": "The wall line behind GB Road",
+     "cells": 122,
+     "at": [
+      -0.613,
+      4.037
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.076
+    },
+    {
+     "area": "CP:Z-MID",
+     "name": "Offices behind the circle",
+     "cells": 121,
+     "at": [
+      -0.738,
+      1.512
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.076
+    },
+    {
+     "area": "PD:Z-WEST",
+     "name": "The wholesale lanes west and north of Meethi Baoli",
+     "cells": 121,
+     "at": [
+      -1.013,
+      4.938
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.076
+    },
+    {
+     "area": "ST:Z-NABI",
+     "name": "Nabi Karim",
+     "cells": 119,
+     "at": [
+      -1.488,
+      3.763
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.074
+    },
+    {
+     "area": "ST:Z-NABI2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 115,
+     "at": [
+      -1.413,
+      4.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.072
+    },
+    {
+     "area": "CP:Z-W",
+     "name": "West of the circle",
+     "cells": 110,
+     "at": [
+      -1.513,
+      1.762
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.069
+    },
+    {
+     "area": "PD:Z-MID",
+     "name": "The lanes between the Chowk and Kagazi Bazaar",
+     "cells": 110,
+     "at": [
+      -0.388,
+      4.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.069
+    },
+    {
+     "area": "PD:Z-WALL",
+     "name": "Asaf Ali Road front (the south wall line)",
+     "cells": 102,
+     "at": [
+      0.662,
+      3.037
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.064
+    },
+    {
+     "area": "GG:Z-BACK",
+     "name": "Behind the towers",
+     "cells": 82,
+     "at": [
+      -6.238,
+      -6.488
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.051
+    },
+    {
+     "area": "PD:Z-MID2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 76,
+     "at": [
+      0.063,
+      4.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.048
+    },
+    {
+     "area": "CHHAT",
+     "name": "Chhatarpur farms, the south tip",
+     "cells": 72,
+     "at": [
+      -3.363,
+      -7.212
+     ],
+     "barrier": "farm walls with locked gates; the temple spires stand beyond the edge",
+     "km2": 0.045
+    },
+    {
+     "area": "IT:IT-S1",
+     "name": "The High Court on Sher Shah Road",
+     "cells": 69,
+     "at": [
+      0.512,
+      -0.487
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.043
+    },
+    {
+     "area": "slivers",
+     "name": "slivers of open ground under 0.4 ha cut off on the 25 m grid by a wall line or water",
+     "cells": 61,
+     "at": [
+      -3.613,
+      -6.913
+     ],
+     "barrier": "the wall or the water beside it",
+     "km2": 0.038
+    },
+    {
+     "area": "KG:KG-S1",
+     "name": "Purana Yard",
+     "cells": 48,
+     "at": [
+      1.237,
+      5.313
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.03
+    },
+    {
+     "area": "VKMALLS",
+     "name": "Vasant Kunj malls",
+     "cells": 40,
+     "at": [
+      -4.462,
+      -4.687
+     ],
+     "barrier": "the mall buildings. Their forecourt lane, drop-off bays and plaza are open",
+     "km2": 0.025
+    },
+    {
+     "area": "CP:Z-SW",
+     "name": "institutional_offices (backdrop)",
+     "cells": 36,
+     "at": [
+      -1.513,
+      1.412
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.023
+    },
+    {
+     "area": "G19",
+     "name": "East Delhi roofs",
+     "cells": 20,
+     "at": [
+      3.912,
+      3.662
+     ],
+     "barrier": "the bund: the colonies stand 4 m below the road behind a retaining wall; every lane down is gated",
+     "km2": 0.013
+    },
+    {
+     "area": "RL:RL-S2",
+     "name": "Rajdhani Golf Club",
+     "cells": 2,
+     "at": [
+      1.063,
+      -1.787
+     ],
+     "barrier": "the golf course wall, with one guarded gate",
+     "km2": 0.001
+    }
+   ],
+   "failures": []
+  },
+  "bike": {
+   "cells": 173854,
+   "reached": 59164,
+   "reachedKm2": 36.978,
+   "behindWater": 5188,
+   "behindAWallOrFence": 34744,
+   "behindBuildings": 69514,
+   "openGroundShutToThisMode": 5244,
+   "notReached": 0,
+   "exceptions": [
+    {
+     "area": "buildings",
+     "name": "buildings",
+     "cells": 24133,
+     "at": [
+      -7.838,
+      -7.613
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 15.083
+    },
+    {
+     "area": "AR:Z-AIR",
+     "name": "Airside",
+     "cells": 12408,
+     "at": [
+      -9.288,
+      -4.437
+     ],
+     "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
+     "km2": 7.755
+    },
+    {
+     "area": "RL:Z-BUNG",
+     "name": "Lutyens bungalows, behind the hedges",
+     "cells": 6175,
+     "at": [
+      -1.888,
+      -2.338
+     ],
+     "barrier": "bungalow walls and hedges; a security post with a shut gate stands in every lane mouth",
+     "km2": 3.859
+    },
+    {
+     "area": "water",
+     "name": "the river, ponds and tanks",
+     "cells": 5188,
+     "at": [
+      -3.413,
+      -7.187
+     ],
+     "barrier": "water",
+     "km2": 3.243
+    },
+    {
+     "area": "G17",
+     "name": "Sadar Bazar and Idgah hill",
+     "cells": 2450,
+     "at": [
+      -2.063,
+      3.688
+     ],
+     "barrier": "the rail yard wall and the bazaar fronts; lanes gated",
+     "km2": 1.531
+    },
+    {
+     "area": "RG:Z-QTR",
+     "name": "Quarters and hospital blocks",
+     "cells": 2239,
+     "at": [
+      -2.088,
+      1.113
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 1.399
+    },
+    {
+     "area": "IT:Z-MANDI",
+     "name": "Babu Colony, theatres and colleges",
+     "cells": 2219,
+     "at": [
+      0.338,
+      1.363
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 1.387
+    },
+    {
+     "area": "G5",
+     "name": "Chhatarpur farm belt",
+     "cells": 2138,
+     "at": [
+      -5.587,
+      -6.538
+     ],
+     "barrier": "farmhouse walls, 3 m, with locked gates and name boards",
+     "km2": 1.336
+    },
+    {
+     "area": "G1-RKP",
+     "name": "RK Puram and Munirka",
+     "cells": 1952,
+     "at": [
+      -1.863,
+      -5.087
+     ],
+     "barrier": "sector walls with shut gates along Rao Tula Ram Marg, the Outer Ring Road and the Ring Road: government flats behind them",
+     "km2": 1.22
+    },
+    {
+     "area": "park green of the map data",
+     "name": "small parks, gardens and lawns that no area names",
+     "cells": 1832,
+     "at": [
+      -2.663,
+      -5.212
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 1.145
+    },
+    {
+     "area": "RL:Z-NORTH",
+     "name": "Hotels and institutes",
+     "cells": 1674,
+     "at": [
+      -0.138,
+      0.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 1.046
+    },
+    {
+     "area": "G11",
+     "name": "The diplomatic enclave",
+     "cells": 1479,
+     "at": [
+      -3.088,
+      -2.537
+     ],
+     "barrier": "embassy compound walls, 3 m, with a police post at every gate",
+     "km2": 0.924
+    },
+    {
+     "area": "SS:Z-SEXT",
+     "name": "South Extension, behind walls",
+     "cells": 1470,
+     "at": [
+      -1.013,
+      -4.287
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.919
+    },
+    {
+     "area": "JP:Z-EAST",
+     "name": "Roofs below the bund",
+     "cells": 1384,
+     "at": [
+      3.588,
+      2.338
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.865
+    },
+    {
+     "area": "SHANKAR",
+     "name": "Shankar Vihar",
+     "cells": 1378,
+     "at": [
+      -4.988,
+      -4.337
+     ],
+     "barrier": "the white wall of the army quarters, with a sentry gate on NH-48",
+     "km2": 0.861
+    },
+    {
+     "area": "G1-VV",
+     "name": "Vasant Vihar",
+     "cells": 1358,
+     "at": [
+      -3.788,
+      -3.762
+     ],
+     "barrier": "colony gates with guard huts, shut; plotted houses behind their own walls",
+     "km2": 0.849
+    },
+    {
+     "area": "HM:Z-MEHV",
+     "name": "Mehrauli village lanes",
+     "cells": 1351,
+     "at": [
+      -3.288,
+      -7.087
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.844
+    },
+    {
+     "area": "RL:Z-SEC",
+     "name": "The Secretariat blocks",
+     "cells": 1306,
+     "at": [
+      -2.388,
+      -0.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.816
+    },
+    {
+     "area": "GG:Z-UDYOG",
+     "name": "Sheds and office blocks across the expressway",
+     "cells": 1248,
+     "at": [
+      -7.888,
+      -6.937
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.78
+    },
+    {
+     "area": "ST:Z-YARD",
+     "name": "New Delhi station and the yards",
+     "cells": 1228,
+     "at": [
+      -1.038,
+      2.613
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.768
+    },
+    {
+     "area": "AR:Z-CANTT",
+     "name": "Cantonment, behind its white wall",
+     "cells": 1196,
+     "at": [
+      -5.363,
+      -3.163
+     ],
+     "barrier": "a white army wall with sentry posts: \"Army area, no entry\"",
+     "km2": 0.748
+    },
+    {
+     "area": "RL:Z-GOLF",
+     "name": "The golf course",
+     "cells": 1192,
+     "at": [
+      0.512,
+      -2.237
+     ],
+     "barrier": "the golf course wall, with one guarded gate",
+     "km2": 0.745
+    },
+    {
+     "area": "RL:Z-EST",
+     "name": "The President's Estate",
+     "cells": 1192,
+     "at": [
+      -3.213,
+      -0.487
+     ],
+     "barrier": "the Estate wall and its guarded gates",
+     "km2": 0.745
+    },
+    {
+     "area": "G12",
+     "name": "Delhi Cantonment",
+     "cells": 1153,
+     "at": [
+      -5.837,
+      -3.413
+     ],
+     "barrier": "white-painted army walls with sentry posts: \"Army area, no entry\"",
+     "km2": 0.721
+    },
+    {
+     "area": "HM:Z-LADO",
+     "name": "Colony houses and the golf course wall",
+     "cells": 1135,
+     "at": [
+      -2.088,
+      -6.488
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.709
+    },
+    {
+     "area": "IT:Z-EXPO",
+     "name": "The exhibition grounds",
+     "cells": 1085,
+     "at": [
+      1.737,
+      -0.037
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.678
+    },
+    {
+     "area": "PD:Z-SOUTH",
+     "name": "The lanes south of Kagazi Bazaar",
+     "cells": 1058,
+     "at": [
+      0.287,
+      3.138
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.661
+    },
+    {
+     "area": "RL:Z-INST",
+     "name": "Lodhi Estate and the institutes",
+     "cells": 1046,
+     "at": [
+      -0.538,
+      -2.437
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.654
+    },
+    {
+     "area": "AR:Z-RANG",
+     "name": "Approach lights field, behind its fence",
+     "cells": 1041,
+     "at": [
+      -6.438,
+      -5.187
+     ],
+     "barrier": "the steel mesh fence of the airport approach land, 2.4 m, on the airport side, and the noise wall of the expressway on the other: the approach lights stand inside",
+     "km2": 0.651
+    },
+    {
+     "area": "G7",
+     "name": "South Delhi colonies",
+     "cells": 975,
+     "at": [
+      -1.088,
+      -4.363
+     ],
+     "barrier": "the railway embankment, the nallah wall and colony gates",
+     "km2": 0.609
+    },
+    {
+     "area": "JP:Z-PPG",
+     "name": "Colony flats along the loop",
+     "cells": 957,
+     "at": [
+      5.188,
+      0.537
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.598
+    },
+    {
+     "area": "SS:Z-LODC",
+     "name": "The colony of flats",
+     "cells": 884,
+     "at": [
+      -0.113,
+      -3.237
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.553
+    },
+    {
+     "area": "DEER",
+     "name": "Deer Park and the Rose Garden",
+     "cells": 875,
+     "at": [
+      -2.288,
+      -6.212
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.547
+    },
+    {
+     "area": "RAJGHAT",
+     "name": "The memorial lawns",
+     "cells": 874,
+     "at": [
+      2.287,
+      2.888
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.546
+    },
+    {
+     "area": "IT:Z-FORT",
+     "name": "Purana Qila and the zoo",
+     "cells": 846,
+     "at": [
+      1.262,
+      -0.937
+     ],
+     "barrier": "the fort wall and its dry moat: the gates are sets or ticket gates",
+     "km2": 0.529
+    },
+    {
+     "area": "GG:Z-GOLF",
+     "name": "Golf course greens",
+     "cells": 844,
+     "at": [
+      -6.738,
+      -7.288
+     ],
+     "barrier": "the golf course wall, with one guarded gate",
+     "km2": 0.528
+    },
+    {
+     "area": "IT:Z-COURT",
+     "name": "The courts and Tilak Marg",
+     "cells": 844,
+     "at": [
+      0.588,
+      -0.237
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.528
+    },
+    {
+     "area": "RL:Z-PRINCE",
+     "name": "The princely houses",
+     "cells": 825,
+     "at": [
+      -0.437,
+      -0.487
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.516
+    },
+    {
+     "area": "HM:Z-FARM",
+     "name": "Farmhouses behind high walls",
+     "cells": 805,
+     "at": [
+      -3.738,
+      -7.038
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.503
+    },
+    {
+     "area": "KG:Z-CIVIL",
+     "name": "College and church compounds",
+     "cells": 779,
+     "at": [
+      -0.437,
+      5.588
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.487
+    },
+    {
+     "area": "AR:Z-MAH",
+     "name": "Village lanes behind the strip",
+     "cells": 760,
+     "at": [
+      -5.613,
+      -5.162
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.475
+    },
+    {
+     "area": "SS:Z-ARC",
+     "name": "Flats and office towers along the arc",
+     "cells": 742,
+     "at": [
+      -2.463,
+      -3.637
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.464
+    },
+    {
+     "area": "CP:Z-S",
+     "name": "Hotels and institutes",
+     "cells": 729,
+     "at": [
+      -0.988,
+      0.938
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.456
+    },
+    {
+     "area": "CP:Z-E",
+     "name": "Barakhamba towers",
+     "cells": 706,
+     "at": [
+      -0.238,
+      1.512
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.441
+    },
+    {
+     "area": "SS:Z-STAD",
+     "name": "Rajdhani Stadium",
+     "cells": 625,
+     "at": [
+      0.137,
+      -3.288
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.391
+    },
+    {
+     "area": "AR:Z-EAST",
+     "name": "Army quarters east of the expressway",
+     "cells": 622,
+     "at": [
+      -5.213,
+      -3.362
+     ],
+     "barrier": "the white wall of the army quarters east of NH-48 (Shankar Vihar, Subroto Park)",
+     "km2": 0.389
+    },
+    {
+     "area": "SS:Z-JANG",
+     "name": "Colony houses",
+     "cells": 615,
+     "at": [
+      1.887,
+      -3.288
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.384
+    },
+    {
+     "area": "RL:Z-PAND",
+     "name": "Pandara Road and the colony by the golf course",
+     "cells": 581,
+     "at": [
+      0.313,
+      -1.237
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.363
+    },
+    {
+     "area": "HM:Z-GREEN",
+     "name": "Colony houses and shops",
+     "cells": 574,
+     "at": [
+      -1.163,
+      -4.988
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.359
+    },
+    {
+     "area": "JP:Z-TEMPLE",
+     "name": "The temple grounds",
+     "cells": 564,
+     "at": [
+      4.237,
+      -0.437
+     ],
+     "barrier": "the temple wall: red sandstone, 3 m, one gate at the end of its access road, with security sheds and a car park",
+     "km2": 0.353
+    },
+    {
+     "area": "PD:Z-DARYA",
+     "name": "Daryaganj grid",
+     "cells": 544,
+     "at": [
+      0.762,
+      3.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.34
+    },
+    {
+     "area": "SS:Z-AIRF",
+     "name": "The airfield",
+     "cells": 524,
+     "at": [
+      -1.688,
+      -2.937
+     ],
+     "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
+     "km2": 0.328
+    },
+    {
+     "area": "SS:Z-KID",
+     "name": "Government flats",
+     "cells": 495,
+     "at": [
+      -2.238,
+      -3.637
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.309
+    },
+    {
+     "area": "ST:Z-PAH",
+     "name": "Paharganj lanes",
+     "cells": 490,
+     "at": [
+      -2.038,
+      2.963
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.306
+    },
+    {
+     "area": "HM:Z-IIT",
+     "name": "The institute, behind its wall",
+     "cells": 485,
+     "at": [
+      -2.063,
+      -5.462
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.303
+    },
+    {
+     "area": "SS:Z-SAFD",
+     "name": "Hospital back blocks",
+     "cells": 475,
+     "at": [
+      -2.238,
+      -4.287
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.297
+    },
+    {
+     "area": "G16",
+     "name": "Karol Bagh behind the statue",
+     "cells": 431,
+     "at": [
+      -2.788,
+      3.613
+     ],
+     "barrier": "market fronts; the side lanes are gated; Pusa Road is dug up at the statue (a closed arm)",
+     "km2": 0.269
+    },
+    {
+     "area": "SS:Z-NIZE",
+     "name": "The colony by the station",
+     "cells": 422,
+     "at": [
+      1.862,
+      -2.887
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.264
+    },
+    {
+     "area": "PD:Z-FORT",
+     "name": "Red Fort and its lawns",
+     "cells": 410,
+     "at": [
+      1.012,
+      4.288
+     ],
+     "barrier": "the fort wall and its dry moat: the gates are sets or ticket gates",
+     "km2": 0.256
+    },
+    {
+     "area": "SS:Z-TOMB",
+     "name": "The tomb gardens",
+     "cells": 389,
+     "at": [
+      1.512,
+      -2.287
+     ],
+     "barrier": "a ticket gate in the monument wall, and steps: on foot inside",
+     "km2": 0.243
+    },
+    {
+     "area": "RL:Z-LODHI",
+     "name": "Lodhi Garden",
+     "cells": 387,
+     "at": [
+      -0.638,
+      -2.437
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.242
+    },
+    {
+     "area": "KG:Z-STN",
+     "name": "Old Delhi station and its yard",
+     "cells": 384,
+     "at": [
+      -0.812,
+      5.263
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.24
+    },
+    {
+     "area": "GG:Z-AMB",
+     "name": "Border malls and hotels",
+     "cells": 371,
+     "at": [
+      -5.863,
+      -5.738
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.232
+    },
+    {
+     "area": "RL:Z-RACE",
+     "name": "The racecourse",
+     "cells": 371,
+     "at": [
+      -2.063,
+      -2.487
+     ],
+     "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
+     "km2": 0.232
+    },
+    {
+     "area": "KG:Z-MORI",
+     "name": "Mori Gate",
+     "cells": 323,
+     "at": [
+      -1.288,
+      5.238
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.202
+    },
+    {
+     "area": "GG:Z-DLF3",
+     "name": "Colony houses",
+     "cells": 321,
+     "at": [
+      -5.988,
+      -6.488
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.201
+    },
+    {
+     "area": "ST:Z-RLY",
+     "name": "Railway colonies",
+     "cells": 320,
+     "at": [
+      -1.413,
+      2.613
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.2
+    },
+    {
+     "area": "SAFD",
+     "name": "Safdarjung airfield",
+     "cells": 311,
+     "at": [
+      -1.638,
+      -2.887
+     ],
+     "barrier": "the airfield wall along Aurobindo Marg, with a guarded gate",
+     "km2": 0.194
+    },
+    {
+     "area": "RG:Z-KAROL",
+     "name": "Market streets behind the statue",
+     "cells": 290,
+     "at": [
+      -2.163,
+      2.963
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.181
+    },
+    {
+     "area": "IT:Z-STAD",
+     "name": "Kotla Stadium and the Ring Road front",
+     "cells": 280,
+     "at": [
+      1.262,
+      2.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.175
+    },
+    {
+     "area": "PD:Z-CIVIC",
+     "name": "Town Hall, the gardens and the bank row",
+     "cells": 268,
+     "at": [
+      -0.488,
+      5.013
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.168
+    },
+    {
+     "area": "pockets of green",
+     "name": "pockets of green under 10 ha with walls, buildings or water all round (a colony park, a back garden, a strip behind a farm wall)",
+     "cells": 261,
+     "at": [
+      -3.563,
+      -7.012
+     ],
+     "barrier": "the walls and buildings round it: the green lies inside a block",
+     "km2": 0.163
+    },
+    {
+     "area": "SS:Z-RAIL",
+     "name": "rail_land: the station yard",
+     "cells": 260,
+     "at": [
+      2.313,
+      -3.387
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.163
+    },
+    {
+     "area": "KG:Z-QUD",
+     "name": "Qudsia Bagh and the stack",
+     "cells": 257,
+     "at": [
+      -0.163,
+      6.263
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.161
+    },
+    {
+     "area": "G20",
+     "name": "Shakarpur and Preet Vihar",
+     "cells": 244,
+     "at": [
+      5.213,
+      0.537
+     ],
+     "barrier": "colony walls behind Mother Dairy Road; lanes gated",
+     "km2": 0.153
+    },
+    {
+     "area": "GG:Z-TOLL",
+     "name": "Toll plaza yards",
+     "cells": 241,
+     "at": [
+      -7.713,
+      -7.488
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.151
+    },
+    {
+     "area": "RG:Z-CANT",
+     "name": "army land behind white walls (backdrop)",
+     "cells": 236,
+     "at": [
+      -4.363,
+      -1.213
+     ],
+     "barrier": "a white army wall with sentry posts: \"Army area, no entry\"",
+     "km2": 0.148
+    },
+    {
+     "area": "closed land of the map data",
+     "name": "army, air force and airport compounds that no area names",
+     "cells": 235,
+     "at": [
+      -5.738,
+      -5.212
+     ],
+     "barrier": "the boundary wall of the compound (army, air force or airport land in the map data)",
+     "km2": 0.147
+    },
+    {
+     "area": "GG:Z-PH2",
+     "name": "Colony houses",
+     "cells": 214,
+     "at": [
+      -6.763,
+      -6.738
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.134
+    },
+    {
+     "area": "golf greens of the map data",
+     "name": "golf greens that no area names",
+     "cells": 209,
+     "at": [
+      -5.587,
+      -6.262
+     ],
+     "barrier": "the golf course wall",
+     "km2": 0.131
+    },
+    {
+     "area": "PD:PD-S1",
+     "name": "Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+     "cells": 200,
+     "at": [
+      1.012,
+      4.513
+     ],
+     "barrier": "the fort wall and its dry moat: the gates are sets or ticket gates",
+     "km2": 0.125
+    },
+    {
+     "area": "RG:Z-POLO",
+     "name": "The garden and the polo ground",
+     "cells": 197,
+     "at": [
+      -3.813,
+      0.762
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.123
+    },
+    {
+     "area": "NEHRU",
+     "name": "Nehru Park",
+     "cells": 192,
+     "at": [
+      -3.063,
+      -2.287
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.12
+    },
+    {
+     "area": "JP:Z-SHAK",
+     "name": "Back lanes behind the den",
+     "cells": 186,
+     "at": [
+      4.413,
+      2.063
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.116
+    },
+    {
+     "area": "PD:Z-STN",
+     "name": "SPM Marg and the Old Delhi station wall",
+     "cells": 184,
+     "at": [
+      -1.038,
+      5.163
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.115
+    },
+    {
+     "area": "IT:Z-IP",
+     "name": "IP Estate offices",
+     "cells": 171,
+     "at": [
+      1.512,
+      1.512
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.107
+    },
+    {
+     "area": "SS:Z-SKK",
+     "name": "The bus terminal",
+     "cells": 166,
+     "at": [
+      2.612,
+      -2.937
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.104
+    },
+    {
+     "area": "ST:Z-MINTO",
+     "name": "Minto Road quarters",
+     "cells": 152,
+     "at": [
+      -0.513,
+      2.713
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.095
+    },
+    {
+     "area": "CP:Z-N",
+     "name": "North of the Outer Circle",
+     "cells": 147,
+     "at": [
+      -1.488,
+      2.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.092
+    },
+    {
+     "area": "HM:Z-DEER",
+     "name": "Deer Park and the Rose Garden",
+     "cells": 126,
+     "at": [
+      -2.063,
+      -4.762
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.079
+    },
+    {
+     "area": "KG:Z-LOTH",
+     "name": "Lothian Road fronts",
+     "cells": 124,
+     "at": [
+      0.563,
+      5.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.078
+    },
+    {
+     "area": "LKM7",
+     "name": "The house on Lok Kalyan Marg",
+     "cells": 122,
+     "at": [
+      -2.513,
+      -1.737
+     ],
+     "barrier": "a 4 m wall with wire and watch towers; steel crash gates of the guard force across Lok Kalyan Marg",
+     "km2": 0.076
+    },
+    {
+     "area": "ST:Z-WALL",
+     "name": "The wall line behind GB Road",
+     "cells": 122,
+     "at": [
+      -0.613,
+      4.037
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.076
+    },
+    {
+     "area": "CP:Z-MID",
+     "name": "Offices behind the circle",
+     "cells": 121,
+     "at": [
+      -0.738,
+      1.512
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.076
+    },
+    {
+     "area": "PD:Z-WEST",
+     "name": "The wholesale lanes west and north of Meethi Baoli",
+     "cells": 121,
+     "at": [
+      -1.013,
+      4.938
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.076
+    },
+    {
+     "area": "ST:Z-NABI",
+     "name": "Nabi Karim",
+     "cells": 119,
+     "at": [
+      -1.488,
+      3.763
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.074
+    },
+    {
+     "area": "RG:Z-TALK",
+     "name": "Talkatora gardens",
+     "cells": 115,
+     "at": [
+      -3.288,
+      1.213
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.072
+    },
+    {
+     "area": "ST:Z-NABI2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 115,
+     "at": [
+      -1.413,
+      4.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.072
+    },
+    {
+     "area": "CP:Z-W",
+     "name": "West of the circle",
+     "cells": 110,
+     "at": [
+      -1.513,
+      1.762
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.069
+    },
+    {
+     "area": "PD:Z-MID",
+     "name": "The lanes between the Chowk and Kagazi Bazaar",
+     "cells": 110,
+     "at": [
+      -0.388,
+      4.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.069
+    },
+    {
+     "area": "PD:Z-WALL",
+     "name": "Asaf Ali Road front (the south wall line)",
+     "cells": 102,
+     "at": [
+      0.662,
+      3.037
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.064
+    },
+    {
+     "area": "GG:Z-BACK",
+     "name": "Behind the towers",
+     "cells": 82,
+     "at": [
+      -6.238,
+      -6.488
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.051
+    },
+    {
+     "area": "PD:Z-MID2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 76,
+     "at": [
+      0.063,
+      4.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.048
+    },
+    {
+     "area": "CHHAT",
+     "name": "Chhatarpur farms, the south tip",
+     "cells": 72,
+     "at": [
+      -3.363,
+      -7.212
+     ],
+     "barrier": "farm walls with locked gates; the temple spires stand beyond the edge",
+     "km2": 0.045
+    },
+    {
+     "area": "IT:IT-S1",
+     "name": "The High Court on Sher Shah Road",
+     "cells": 69,
+     "at": [
+      0.512,
+      -0.487
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.043
+    },
+    {
+     "area": "slivers",
+     "name": "slivers of open ground under 0.4 ha cut off on the 25 m grid by a wall line or water",
+     "cells": 61,
+     "at": [
+      -3.613,
+      -6.913
+     ],
+     "barrier": "the wall or the water beside it",
+     "km2": 0.038
+    },
+    {
+     "area": "KG:KG-S1",
+     "name": "Purana Yard",
+     "cells": 48,
+     "at": [
+      1.237,
+      5.313
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.03
+    },
+    {
+     "area": "VKMALLS",
+     "name": "Vasant Kunj malls",
+     "cells": 40,
+     "at": [
+      -4.462,
+      -4.687
+     ],
+     "barrier": "the mall buildings. Their forecourt lane, drop-off bays and plaza are open",
+     "km2": 0.025
+    },
+    {
+     "area": "CP:Z-SW",
+     "name": "institutional_offices (backdrop)",
+     "cells": 36,
+     "at": [
+      -1.513,
+      1.412
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.023
+    },
+    {
+     "area": "G19",
+     "name": "East Delhi roofs",
+     "cells": 20,
+     "at": [
+      3.912,
+      3.662
+     ],
+     "barrier": "the bund: the colonies stand 4 m below the road behind a retaining wall; every lane down is gated",
+     "km2": 0.013
+    },
+    {
+     "area": "RL:RL-S2",
+     "name": "Rajdhani Golf Club",
+     "cells": 2,
+     "at": [
+      1.063,
+      -1.787
+     ],
+     "barrier": "the golf course wall, with one guarded gate",
+     "km2": 0.001
+    }
+   ],
+   "failures": []
+  },
+  "car": {
+   "cells": 173854,
+   "reached": 54378,
+   "reachedKm2": 33.986,
+   "behindWater": 5189,
+   "behindAWallOrFence": 34892,
+   "behindBuildings": 73992,
+   "openGroundShutToThisMode": 5403,
+   "notReached": 0,
+   "exceptions": [
+    {
+     "area": "buildings",
+     "name": "buildings",
+     "cells": 27692,
+     "at": [
+      -7.838,
+      -7.613
+     ],
+     "barrier": "buildings: the inside of a city block, between its streets",
+     "km2": 17.308
+    },
+    {
+     "area": "AR:Z-AIR",
+     "name": "Airside",
+     "cells": 12408,
+     "at": [
+      -9.288,
+      -4.437
+     ],
+     "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
+     "km2": 7.755
+    },
+    {
+     "area": "RL:Z-BUNG",
+     "name": "Lutyens bungalows, behind the hedges",
+     "cells": 6176,
+     "at": [
+      -1.888,
+      -2.338
+     ],
+     "barrier": "bungalow walls and hedges; a security post with a shut gate stands in every lane mouth",
+     "km2": 3.86
+    },
+    {
+     "area": "water",
+     "name": "the river, ponds and tanks",
+     "cells": 5189,
+     "at": [
+      -3.413,
+      -7.187
+     ],
+     "barrier": "water",
+     "km2": 3.243
+    },
+    {
+     "area": "G17",
+     "name": "Sadar Bazar and Idgah hill",
+     "cells": 2456,
+     "at": [
+      -2.063,
+      3.688
+     ],
+     "barrier": "the rail yard wall and the bazaar fronts; lanes gated",
+     "km2": 1.535
+    },
+    {
+     "area": "IT:Z-MANDI",
+     "name": "Babu Colony, theatres and colleges",
+     "cells": 2300,
+     "at": [
+      0.338,
+      1.363
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 1.438
+    },
+    {
+     "area": "RG:Z-QTR",
+     "name": "Quarters and hospital blocks",
+     "cells": 2239,
+     "at": [
+      -2.088,
+      1.113
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 1.399
+    },
+    {
+     "area": "G5",
+     "name": "Chhatarpur farm belt",
+     "cells": 2138,
+     "at": [
+      -5.587,
+      -6.538
+     ],
+     "barrier": "farmhouse walls, 3 m, with locked gates and name boards",
+     "km2": 1.336
+    },
+    {
+     "area": "G1-RKP",
+     "name": "RK Puram and Munirka",
+     "cells": 1978,
+     "at": [
+      -1.863,
+      -5.087
+     ],
+     "barrier": "sector walls with shut gates along Rao Tula Ram Marg, the Outer Ring Road and the Ring Road: government flats behind them",
+     "km2": 1.236
+    },
+    {
+     "area": "park green of the map data",
+     "name": "small parks, gardens and lawns that no area names",
+     "cells": 1885,
+     "at": [
+      -2.663,
+      -5.212
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 1.178
+    },
+    {
+     "area": "RL:Z-NORTH",
+     "name": "Hotels and institutes",
+     "cells": 1676,
+     "at": [
+      -0.187,
+      0.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 1.048
+    },
+    {
+     "area": "SS:Z-SEXT",
+     "name": "South Extension, behind walls",
+     "cells": 1489,
+     "at": [
+      -1.013,
+      -4.287
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.931
+    },
+    {
+     "area": "G11",
+     "name": "The diplomatic enclave",
+     "cells": 1479,
+     "at": [
+      -3.088,
+      -2.537
+     ],
+     "barrier": "embassy compound walls, 3 m, with a police post at every gate",
+     "km2": 0.924
+    },
+    {
+     "area": "JP:Z-EAST",
+     "name": "Roofs below the bund",
+     "cells": 1384,
+     "at": [
+      3.588,
+      2.338
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.865
+    },
+    {
+     "area": "SHANKAR",
+     "name": "Shankar Vihar",
+     "cells": 1378,
+     "at": [
+      -4.988,
+      -4.337
+     ],
+     "barrier": "the white wall of the army quarters, with a sentry gate on NH-48",
+     "km2": 0.861
+    },
+    {
+     "area": "HM:Z-MEHV",
+     "name": "Mehrauli village lanes",
+     "cells": 1370,
+     "at": [
+      -3.288,
+      -7.087
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.856
+    },
+    {
+     "area": "G1-VV",
+     "name": "Vasant Vihar",
+     "cells": 1358,
+     "at": [
+      -3.788,
+      -3.762
+     ],
+     "barrier": "colony gates with guard huts, shut; plotted houses behind their own walls",
+     "km2": 0.849
+    },
+    {
+     "area": "ST:Z-YARD",
+     "name": "New Delhi station and the yards",
+     "cells": 1349,
+     "at": [
+      -1.038,
+      2.613
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.843
+    },
+    {
+     "area": "RL:Z-SEC",
+     "name": "The Secretariat blocks",
+     "cells": 1306,
+     "at": [
+      -2.388,
+      -0.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.816
+    },
+    {
+     "area": "GG:Z-UDYOG",
+     "name": "Sheds and office blocks across the expressway",
+     "cells": 1248,
+     "at": [
+      -7.888,
+      -6.937
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.78
+    },
+    {
+     "area": "AR:Z-CANTT",
+     "name": "Cantonment, behind its white wall",
+     "cells": 1196,
+     "at": [
+      -5.363,
+      -3.163
+     ],
+     "barrier": "a white army wall with sentry posts: \"Army area, no entry\"",
+     "km2": 0.748
+    },
+    {
+     "area": "RL:Z-GOLF",
+     "name": "The golf course",
+     "cells": 1192,
+     "at": [
+      0.512,
+      -2.237
+     ],
+     "barrier": "the golf course wall, with one guarded gate",
+     "km2": 0.745
+    },
+    {
+     "area": "RL:Z-EST",
+     "name": "The President's Estate",
+     "cells": 1192,
+     "at": [
+      -3.213,
+      -0.487
+     ],
+     "barrier": "the Estate wall and its guarded gates",
+     "km2": 0.745
+    },
+    {
+     "area": "G12",
+     "name": "Delhi Cantonment",
+     "cells": 1153,
+     "at": [
+      -5.837,
+      -3.413
+     ],
+     "barrier": "white-painted army walls with sentry posts: \"Army area, no entry\"",
+     "km2": 0.721
+    },
+    {
+     "area": "HM:Z-LADO",
+     "name": "Colony houses and the golf course wall",
+     "cells": 1135,
+     "at": [
+      -2.088,
+      -6.488
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.709
+    },
+    {
+     "area": "PD:Z-SOUTH",
+     "name": "The lanes south of Kagazi Bazaar",
+     "cells": 1098,
+     "at": [
+      0.287,
+      3.138
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.686
+    },
+    {
+     "area": "IT:Z-EXPO",
+     "name": "The exhibition grounds",
+     "cells": 1085,
+     "at": [
+      1.737,
+      -0.037
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.678
+    },
+    {
+     "area": "RL:Z-INST",
+     "name": "Lodhi Estate and the institutes",
+     "cells": 1046,
+     "at": [
+      -0.538,
+      -2.437
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.654
+    },
+    {
+     "area": "AR:Z-RANG",
+     "name": "Approach lights field, behind its fence",
+     "cells": 1041,
+     "at": [
+      -6.438,
+      -5.187
+     ],
+     "barrier": "the steel mesh fence of the airport approach land, 2.4 m, on the airport side, and the noise wall of the expressway on the other: the approach lights stand inside",
+     "km2": 0.651
+    },
+    {
+     "area": "G7",
+     "name": "South Delhi colonies",
+     "cells": 991,
+     "at": [
+      -1.088,
+      -4.363
+     ],
+     "barrier": "the railway embankment, the nallah wall and colony gates",
+     "km2": 0.619
+    },
+    {
+     "area": "RL:Z-PRINCE",
+     "name": "The princely houses",
+     "cells": 980,
+     "at": [
+      -0.437,
+      -0.487
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.613
+    },
+    {
+     "area": "JP:Z-PPG",
+     "name": "Colony flats along the loop",
+     "cells": 957,
+     "at": [
+      5.188,
+      0.537
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.598
+    },
+    {
+     "area": "RAJGHAT",
+     "name": "The memorial lawns",
+     "cells": 945,
+     "at": [
+      2.287,
+      2.888
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.591
+    },
+    {
+     "area": "DEER",
+     "name": "Deer Park and the Rose Garden",
+     "cells": 898,
+     "at": [
+      -2.288,
+      -6.212
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.561
+    },
+    {
+     "area": "SS:Z-LODC",
+     "name": "The colony of flats",
+     "cells": 884,
+     "at": [
+      -0.113,
+      -3.237
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.553
+    },
+    {
+     "area": "IT:Z-FORT",
+     "name": "Purana Qila and the zoo",
+     "cells": 846,
+     "at": [
+      1.262,
+      -0.937
+     ],
+     "barrier": "the fort wall and its dry moat: the gates are sets or ticket gates",
+     "km2": 0.529
+    },
+    {
+     "area": "GG:Z-GOLF",
+     "name": "Golf course greens",
+     "cells": 844,
+     "at": [
+      -6.738,
+      -7.288
+     ],
+     "barrier": "the golf course wall, with one guarded gate",
+     "km2": 0.528
+    },
+    {
+     "area": "IT:Z-COURT",
+     "name": "The courts and Tilak Marg",
+     "cells": 844,
+     "at": [
+      0.588,
+      -0.237
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.528
+    },
+    {
+     "area": "HM:Z-FARM",
+     "name": "Farmhouses behind high walls",
+     "cells": 805,
+     "at": [
+      -3.738,
+      -7.038
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.503
+    },
+    {
+     "area": "KG:Z-CIVIL",
+     "name": "College and church compounds",
+     "cells": 788,
+     "at": [
+      -0.437,
+      5.588
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.493
+    },
+    {
+     "area": "CP:Z-E",
+     "name": "Barakhamba towers",
+     "cells": 773,
+     "at": [
+      -0.238,
+      1.512
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.483
+    },
+    {
+     "area": "AR:Z-MAH",
+     "name": "Village lanes behind the strip",
+     "cells": 760,
+     "at": [
+      -5.613,
+      -5.162
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.475
+    },
+    {
+     "area": "CP:Z-S",
+     "name": "Hotels and institutes",
+     "cells": 754,
+     "at": [
+      -0.988,
+      0.938
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.471
+    },
+    {
+     "area": "SS:Z-ARC",
+     "name": "Flats and office towers along the arc",
+     "cells": 742,
+     "at": [
+      -2.463,
+      -3.637
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.464
+    },
+    {
+     "area": "SS:Z-STAD",
+     "name": "Rajdhani Stadium",
+     "cells": 625,
+     "at": [
+      0.137,
+      -3.288
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.391
+    },
+    {
+     "area": "AR:Z-EAST",
+     "name": "Army quarters east of the expressway",
+     "cells": 622,
+     "at": [
+      -5.213,
+      -3.362
+     ],
+     "barrier": "the white wall of the army quarters east of NH-48 (Shankar Vihar, Subroto Park)",
+     "km2": 0.389
+    },
+    {
+     "area": "SS:Z-JANG",
+     "name": "Colony houses",
+     "cells": 615,
+     "at": [
+      1.887,
+      -3.288
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.384
+    },
+    {
+     "area": "HM:Z-GREEN",
+     "name": "Colony houses and shops",
+     "cells": 592,
+     "at": [
+      -1.163,
+      -4.988
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.37
+    },
+    {
+     "area": "RL:Z-PAND",
+     "name": "Pandara Road and the colony by the golf course",
+     "cells": 581,
+     "at": [
+      0.313,
+      -1.237
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.363
+    },
+    {
+     "area": "JP:Z-TEMPLE",
+     "name": "The temple grounds",
+     "cells": 564,
+     "at": [
+      4.237,
+      -0.437
+     ],
+     "barrier": "the temple wall: red sandstone, 3 m, one gate at the end of its access road, with security sheds and a car park",
+     "km2": 0.353
+    },
+    {
+     "area": "PD:Z-DARYA",
+     "name": "Daryaganj grid",
+     "cells": 557,
+     "at": [
+      0.762,
+      3.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.348
+    },
+    {
+     "area": "ST:Z-PAH",
+     "name": "Paharganj lanes",
+     "cells": 543,
+     "at": [
+      -2.038,
+      2.963
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.339
+    },
+    {
+     "area": "SS:Z-AIRF",
+     "name": "The airfield",
+     "cells": 524,
+     "at": [
+      -1.688,
+      -2.937
+     ],
+     "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
+     "km2": 0.328
+    },
+    {
+     "area": "SS:Z-KID",
+     "name": "Government flats",
+     "cells": 506,
+     "at": [
+      -2.238,
+      -3.637
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.316
+    },
+    {
+     "area": "HM:Z-IIT",
+     "name": "The institute, behind its wall",
+     "cells": 485,
+     "at": [
+      -2.063,
+      -5.462
+     ],
+     "barrier": "a boundary wall with shut gates",
+     "km2": 0.303
+    },
+    {
+     "area": "SS:Z-SAFD",
+     "name": "Hospital back blocks",
+     "cells": 475,
+     "at": [
+      -2.238,
+      -4.287
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.297
+    },
+    {
+     "area": "G16",
+     "name": "Karol Bagh behind the statue",
+     "cells": 431,
+     "at": [
+      -2.788,
+      3.613
+     ],
+     "barrier": "market fronts; the side lanes are gated; Pusa Road is dug up at the statue (a closed arm)",
+     "km2": 0.269
+    },
+    {
+     "area": "SS:Z-NIZE",
+     "name": "The colony by the station",
+     "cells": 424,
+     "at": [
+      1.862,
+      -2.887
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.265
+    },
+    {
+     "area": "PD:Z-FORT",
+     "name": "Red Fort and its lawns",
+     "cells": 410,
+     "at": [
+      1.012,
+      4.288
+     ],
+     "barrier": "the fort wall and its dry moat: the gates are sets or ticket gates",
+     "km2": 0.256
+    },
+    {
+     "area": "SS:Z-TOMB",
+     "name": "The tomb gardens",
+     "cells": 389,
+     "at": [
+      1.512,
+      -2.287
+     ],
+     "barrier": "a ticket gate in the monument wall, and steps: on foot inside",
+     "km2": 0.243
+    },
+    {
+     "area": "RL:Z-LODHI",
+     "name": "Lodhi Garden",
+     "cells": 387,
+     "at": [
+      -0.638,
+      -2.437
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.242
+    },
+    {
+     "area": "KG:Z-STN",
+     "name": "Old Delhi station and its yard",
+     "cells": 386,
+     "at": [
+      -0.812,
+      5.263
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.241
+    },
+    {
+     "area": "GG:Z-AMB",
+     "name": "Border malls and hotels",
+     "cells": 371,
+     "at": [
+      -5.863,
+      -5.738
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.232
+    },
+    {
+     "area": "RL:Z-RACE",
+     "name": "The racecourse",
+     "cells": 371,
+     "at": [
+      -2.063,
+      -2.487
+     ],
+     "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
+     "km2": 0.232
+    },
+    {
+     "area": "ST:Z-RLY",
+     "name": "Railway colonies",
+     "cells": 340,
+     "at": [
+      -1.413,
+      2.613
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.213
+    },
+    {
+     "area": "KG:Z-MORI",
+     "name": "Mori Gate",
+     "cells": 323,
+     "at": [
+      -1.288,
+      5.238
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.202
+    },
+    {
+     "area": "GG:Z-DLF3",
+     "name": "Colony houses",
+     "cells": 321,
+     "at": [
+      -5.988,
+      -6.488
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.201
+    },
+    {
+     "area": "PD:Z-CIVIC",
+     "name": "Town Hall, the gardens and the bank row",
+     "cells": 318,
+     "at": [
+      -0.488,
+      5.013
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.199
+    },
+    {
+     "area": "G20",
+     "name": "Shakarpur and Preet Vihar",
+     "cells": 312,
+     "at": [
+      5.213,
+      0.537
+     ],
+     "barrier": "colony walls behind Mother Dairy Road; lanes gated",
+     "km2": 0.195
+    },
+    {
+     "area": "SAFD",
+     "name": "Safdarjung airfield",
+     "cells": 311,
+     "at": [
+      -1.638,
+      -2.887
+     ],
+     "barrier": "the airfield wall along Aurobindo Marg, with a guarded gate",
+     "km2": 0.194
+    },
+    {
+     "area": "RG:Z-KAROL",
+     "name": "Market streets behind the statue",
+     "cells": 290,
+     "at": [
+      -2.163,
+      2.963
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.181
+    },
+    {
+     "area": "IT:Z-STAD",
+     "name": "Kotla Stadium and the Ring Road front",
+     "cells": 280,
+     "at": [
+      1.262,
+      2.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.175
+    },
+    {
+     "area": "pockets of green",
+     "name": "pockets of green under 10 ha with walls, buildings or water all round (a colony park, a back garden, a strip behind a farm wall)",
+     "cells": 261,
+     "at": [
+      -3.563,
+      -7.012
+     ],
+     "barrier": "the walls and buildings round it: the green lies inside a block",
+     "km2": 0.163
+    },
+    {
+     "area": "KG:Z-QUD",
+     "name": "Qudsia Bagh and the stack",
+     "cells": 261,
+     "at": [
+      -0.163,
+      6.263
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.163
+    },
+    {
+     "area": "SS:Z-RAIL",
+     "name": "rail_land: the station yard",
+     "cells": 260,
+     "at": [
+      2.313,
+      -3.387
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.163
+    },
+    {
+     "area": "GG:Z-TOLL",
+     "name": "Toll plaza yards",
+     "cells": 241,
+     "at": [
+      -7.713,
+      -7.488
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.151
+    },
+    {
+     "area": "RG:Z-CANT",
+     "name": "army land behind white walls (backdrop)",
+     "cells": 236,
+     "at": [
+      -4.363,
+      -1.213
+     ],
+     "barrier": "a white army wall with sentry posts: \"Army area, no entry\"",
+     "km2": 0.148
+    },
+    {
+     "area": "closed land of the map data",
+     "name": "army, air force and airport compounds that no area names",
+     "cells": 235,
+     "at": [
+      -5.738,
+      -5.212
+     ],
+     "barrier": "the boundary wall of the compound (army, air force or airport land in the map data)",
+     "km2": 0.147
+    },
+    {
+     "area": "GG:Z-PH2",
+     "name": "Colony houses",
+     "cells": 214,
+     "at": [
+      -6.763,
+      -6.738
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.134
+    },
+    {
+     "area": "golf greens of the map data",
+     "name": "golf greens that no area names",
+     "cells": 209,
+     "at": [
+      -5.587,
+      -6.262
+     ],
+     "barrier": "the golf course wall",
+     "km2": 0.131
+    },
+    {
+     "area": "PD:PD-S1",
+     "name": "Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+     "cells": 200,
+     "at": [
+      1.012,
+      4.513
+     ],
+     "barrier": "the fort wall and its dry moat: the gates are sets or ticket gates",
+     "km2": 0.125
+    },
+    {
+     "area": "RG:Z-POLO",
+     "name": "The garden and the polo ground",
+     "cells": 197,
+     "at": [
+      -3.813,
+      0.762
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.123
+    },
+    {
+     "area": "NEHRU",
+     "name": "Nehru Park",
+     "cells": 192,
+     "at": [
+      -3.063,
+      -2.287
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.12
+    },
+    {
+     "area": "IT:Z-IP",
+     "name": "IP Estate offices",
+     "cells": 190,
+     "at": [
+      1.512,
+      1.512
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.119
+    },
+    {
+     "area": "PD:Z-STN",
+     "name": "SPM Marg and the Old Delhi station wall",
+     "cells": 190,
+     "at": [
+      -1.038,
+      5.163
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.119
+    },
+    {
+     "area": "JP:Z-SHAK",
+     "name": "Back lanes behind the den",
+     "cells": 189,
+     "at": [
+      4.413,
+      2.063
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.118
+    },
+    {
+     "area": "CP:Z-N",
+     "name": "North of the Outer Circle",
+     "cells": 170,
+     "at": [
+      -1.488,
+      2.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.106
+    },
+    {
+     "area": "SS:Z-SKK",
+     "name": "The bus terminal",
+     "cells": 166,
+     "at": [
+      2.612,
+      -2.937
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.104
+    },
+    {
+     "area": "ST:Z-WALL",
+     "name": "The wall line behind GB Road",
+     "cells": 165,
+     "at": [
+      -0.687,
+      4.013
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.103
+    },
+    {
+     "area": "ST:Z-MINTO",
+     "name": "Minto Road quarters",
+     "cells": 159,
+     "at": [
+      -0.513,
+      2.713
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.099
+    },
+    {
+     "area": "ST:Z-NABI",
+     "name": "Nabi Karim",
+     "cells": 144,
+     "at": [
+      -1.488,
+      3.763
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.09
+    },
+    {
+     "area": "PD:Z-MID",
+     "name": "The lanes between the Chowk and Kagazi Bazaar",
+     "cells": 144,
+     "at": [
+      -0.513,
+      4.113
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.09
+    },
+    {
+     "area": "CP:Z-MID",
+     "name": "Offices behind the circle",
+     "cells": 139,
+     "at": [
+      -0.738,
+      1.512
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.087
+    },
+    {
+     "area": "CP:Z-W",
+     "name": "West of the circle",
+     "cells": 137,
+     "at": [
+      -1.513,
+      1.762
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.086
+    },
+    {
+     "area": "HM:Z-DEER",
+     "name": "Deer Park and the Rose Garden",
+     "cells": 134,
+     "at": [
+      -2.063,
+      -4.762
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.084
+    },
+    {
+     "area": "KG:Z-LOTH",
+     "name": "Lothian Road fronts",
+     "cells": 126,
+     "at": [
+      0.563,
+      5.513
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.079
+    },
+    {
+     "area": "LKM7",
+     "name": "The house on Lok Kalyan Marg",
+     "cells": 122,
+     "at": [
+      -2.513,
+      -1.737
+     ],
+     "barrier": "a 4 m wall with wire and watch towers; steel crash gates of the guard force across Lok Kalyan Marg",
+     "km2": 0.076
+    },
+    {
+     "area": "PD:Z-WEST",
+     "name": "The wholesale lanes west and north of Meethi Baoli",
+     "cells": 122,
+     "at": [
+      -1.013,
+      4.913
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.076
+    },
+    {
+     "area": "ST:Z-NABI2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 116,
+     "at": [
+      -1.413,
+      4.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.073
+    },
+    {
+     "area": "RG:Z-TALK",
+     "name": "Talkatora gardens",
+     "cells": 115,
+     "at": [
+      -3.288,
+      1.213
+     ],
+     "barrier": "a park railing with turnstile gates: a walker goes in, a two-wheeler and a car do not",
+     "km2": 0.072
+    },
+    {
+     "area": "PD:Z-WALL",
+     "name": "Asaf Ali Road front (the south wall line)",
+     "cells": 104,
+     "at": [
+      0.662,
+      3.037
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.065
+    },
+    {
+     "area": "PD:Z-MID2",
+     "name": "old_city_lanes (backdrop)",
+     "cells": 100,
+     "at": [
+      0.012,
+      4.263
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.063
+    },
+    {
+     "area": "GG:Z-BACK",
+     "name": "Behind the towers",
+     "cells": 82,
+     "at": [
+      -6.238,
+      -6.488
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.051
+    },
+    {
+     "area": "CHHAT",
+     "name": "Chhatarpur farms, the south tip",
+     "cells": 72,
+     "at": [
+      -3.363,
+      -7.212
+     ],
+     "barrier": "farm walls with locked gates; the temple spires stand beyond the edge",
+     "km2": 0.045
+    },
+    {
+     "area": "IT:IT-S1",
+     "name": "The High Court on Sher Shah Road",
+     "cells": 69,
+     "at": [
+      0.512,
+      -0.487
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.043
+    },
+    {
+     "area": "slivers",
+     "name": "slivers of open ground under 0.4 ha cut off on the 25 m grid by a wall line or water",
+     "cells": 61,
+     "at": [
+      -3.613,
+      -6.913
+     ],
+     "barrier": "the wall or the water beside it",
+     "km2": 0.038
+    },
+    {
+     "area": "KG:KG-S1",
+     "name": "Purana Yard",
+     "cells": 48,
+     "at": [
+      1.237,
+      5.313
+     ],
+     "barrier": "the railway wall: the yard and its tracks lie behind it",
+     "km2": 0.03
+    },
+    {
+     "area": "CP:Z-SW",
+     "name": "institutional_offices (backdrop)",
+     "cells": 44,
+     "at": [
+      -1.513,
+      1.412
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.028
+    },
+    {
+     "area": "VKMALLS",
+     "name": "Vasant Kunj malls",
+     "cells": 40,
+     "at": [
+      -4.462,
+      -4.687
+     ],
+     "barrier": "the mall buildings. Their forecourt lane, drop-off bays and plaza are open",
+     "km2": 0.025
+    },
+    {
+     "area": "G19",
+     "name": "East Delhi roofs",
+     "cells": 20,
+     "at": [
+      3.912,
+      3.662
+     ],
+     "barrier": "the bund: the colonies stand 4 m below the road behind a retaining wall; every lane down is gated",
+     "km2": 0.013
+    },
+    {
+     "area": "RL:RL-S2",
+     "name": "Rajdhani Golf Club",
+     "cells": 2,
+     "at": [
+      1.063,
+      -1.787
+     ],
+     "barrier": "the golf course wall, with one guarded gate",
+     "km2": 0.001
+    }
+   ],
+   "failures": []
+  }
+ },
+ "roadEnds": {
+  "all": 2341,
+  "withAVisibleReason": 2341,
+  "withNone": 0,
+  "byKind": {
+   "dead end: door, court or forecourt": 295,
+   "a shut piece at a junction: gate": 4,
+   "a shut piece at a junction: closure": 2000,
+   "dead end: gate": 7,
+   "dead end: forecourt and works wall": 1,
+   "dead end: closure": 20,
+   "a shut piece at a junction: closed arm": 4,
+   "dead end: exit": 6,
+   "dead end: closed arm": 2,
+   "a turn-back: the two carriageways meet and the road stops: security gate": 1,
+   "a turn-back: the two carriageways meet and the road stops: forecourt": 1
+  },
+  "none": []
+ },
+ "closuresThatDoNotStopAWalker": 0,
+ "skyline": {
+  "itemsInsideTheEdge": 0,
+  "stillSkylineOnly": 0,
+  "madeIntoPlaces": [
+   {
+    "was": "Vasant Kunj mall lights (skyline)",
+    "now": "Vasant Kunj malls",
+    "at": [
+     -4.42,
+     -4.56
+    ]
+   },
+   {
+    "was": "Ghazipur landfill (skyline)",
+    "now": "Ghazipur landfill, the top",
+    "at": [
+     4.52,
+     0.6
+    ]
+   }
+  ],
+  "list": [
+   {
+    "name": "Lotus Temple (skyline)",
+    "at": [
+     2.2,
+     -3.95
+    ],
+    "insideTheEdge": false,
+    "now": null
+   },
+   {
+    "name": "Chhatarpur temple spires (skyline)",
+    "at": [
+     -3.9,
+     -7.25
+    ],
+    "insideTheEdge": false,
+    "now": null
+   },
+   {
+    "name": "Signature Bridge (skyline)",
+    "at": [
+     1.75,
+     7
+    ],
+    "insideTheEdge": false,
+    "now": null
+   }
+  ]
+ },
+ "pass": true
+}
