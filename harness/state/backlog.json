@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T18:18:06.684Z",
+  "updated": "2026-11-16T18:18:09.647Z",
   "phases": [
     {
       "id": "P0",
@@ -5988,7 +5988,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-200 precision probe (camera 6 m away, 1080 px): Cyber City 6.5 km out 32-bit step 0.49 mm, view error 0.82 mm, jitter 1.12 mm (0.14 px); T3 7 km jitter 0.70 mm; India Gate 0.14 mm."
+      ],
       "created": "2026-11-14T19:42:08.003Z",
       "model": "opus",
       "type": "map"
