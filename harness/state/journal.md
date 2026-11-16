@@ -1375,3 +1375,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 20:08 [P2-038] partial (legacy): Plot edges merged at about 7; CP F band row, residential plots, lawns, asphalt wear in P2-094 (follow-up P2-094, lane main)
 - 2026-11-16 20:09 [P2-054] partial (legacy): 12 of 20 vehicle models at about 7; spacing, wear, LODs in P2-096 (follow-up P2-096, lane main)
 - 2026-11-16 20:09 [P2-056] partial (legacy): Shop interiors merged at about 7; grazing streaks, glass reflection, night exposure in P2-092 (follow-up P2-092, lane main)
+- 2026-11-16 20:09 [P2-075] partial (legacy): Street lights at about 7.4 after three attempts; light density and old city main street in P2-088 (follow-up P2-088, lane main)
