@@ -221,3 +221,66 @@ func test_garlands_hang_in_loops_and_service_exit_signs_are_small() -> void:
 				w = maxf(w, absf(p.x))
 		sizes.append(w * 2.0)
 	t.ok(sizes[1] < 0.5 and sizes[0] > 0.7, "a service tunnel's exit sign is %.2f m long, a road tunnel's %.2f m" % [sizes[1], sizes[0]])
+
+
+## P2-189: the plan grids that made the tunnel passes cheap give the same answers as looking through every segment:
+## the road height and walkway width under a ceiling corner (kit_tunnel_paint.gd line_index) and the two strip lines
+## that light a point (kit_tunnel_light.gd pick_cells), for random lines and points.
+func test_the_tunnel_grids_answer_like_a_full_search() -> void:
+	const Paint := preload("res://world/infra/kit_tunnel_paint.gd")
+	const Light := preload("res://world/infra/kit_tunnel_light.gd")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 189
+	var lines := []
+	for l in 12:
+		var p := []
+		var at := Vector3(rng.randf_range(0, 120), rng.randf_range(0, 3), rng.randf_range(0, 120))
+		for k in 8:
+			p.append_array([at.x, at.y, at.z])
+			at += Vector3(rng.randf_range(-9, 9), rng.randf_range(-0.3, 0.3), rng.randf_range(-9, 9))
+		lines.append({"p": p, "m": 3 if l % 3 == 0 else 1})
+	var idx := Paint.line_index(lines)
+	var all_s := PackedInt32Array(range(idx.segs.size()))
+	var all_e := PackedInt32Array(range(idx.edges.size()))
+	var same := 0
+	var hits := 0
+	for n in 400:
+		var q := Vector3(rng.randf_range(-20, 140), rng.randf_range(4, 12), rng.randf_range(-20, 140))
+		var y1 := Paint._road_y(idx.segs, q.x, q.z, q.y, all_s)
+		var y2 := Paint._road_y(idx.segs, q.x, q.z, q.y, idx.sgrid.get(Paint._cell(q.x, q.z), PackedInt32Array()))
+		var w1 := Paint._walkway(idx.edges, q, q.y, all_e)
+		var w2 := Paint._walkway(idx.edges, q, q.y, idx.egrid.get(Paint._cell(q.x, q.z), PackedInt32Array()))
+		if (y1 == y2 or (is_nan(y1) and is_nan(y2))) and (w1 == w2 or (is_nan(w1) and is_nan(w2))):
+			same += 1
+		if not is_nan(y1):
+			hits += 1
+	t.ok(same == 400 and hits > 40, "road height and walkway by the grid match the full search at %d of 400 points (%d over a road)" % [same, hits])
+	# strip segments: two lines per run, picked for random points and facings
+	var A := PackedVector3Array()
+	var D := PackedVector3Array()
+	var L2 := PackedFloat32Array()
+	var LINE := PackedInt32Array()
+	for l in 6:
+		var at := Vector3(rng.randf_range(0, 60), 6.0, rng.randf_range(0, 60))
+		for k in 10:
+			var d := Vector3(rng.randf_range(-6, 6), rng.randf_range(-0.2, 0.2), rng.randf_range(-6, 6))
+			A.append(at)
+			D.append(d)
+			L2.append(d.length_squared())
+			LINE.append(l)
+			at += d
+	var cells := Light.pick_cells(A, D)
+	var all_k := PackedInt32Array(range(A.size()))
+	var buf := Light._pick_buffers(6)
+	var agree := 0
+	var lit := 0
+	for n in 400:
+		var p := Vector3(rng.randf_range(-20, 80), rng.randf_range(0, 6), rng.randf_range(-20, 80))
+		var nrm := Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)).normalized()
+		var full := Light._pick(p, nrm, all_k, A, D, L2, LINE, buf)
+		var grid := Light._pick(p, nrm, cells.get(Vector2i(floori(p.x / Light.PICK_CELL), floori(p.z / Light.PICK_CELL)), PackedInt32Array()), A, D, L2, LINE, buf)
+		if full == grid:
+			agree += 1
+		if full[0] >= 0:
+			lit += 1
+	t.ok(agree == 400 and lit > 100, "the strip lines picked by the grid match the full search at %d of 400 points (%d lit)" % [agree, lit])

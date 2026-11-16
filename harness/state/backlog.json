@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T11:46:47.113Z",
+  "updated": "2026-11-16T11:57:58.208Z",
   "phases": [
     {
       "id": "P0",
@@ -8693,12 +8693,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-16T00:26:42.179Z",
       "order": 40,
-      "started": "2026-11-16T09:18:42.991Z"
+      "started": "2026-11-16T09:18:42.991Z",
+      "done": "2026-11-16T11:57:50.990Z",
+      "summary": "Fly jumps under 3 s: the tunnel kit scans on grids (byte identical output), every pilot jump under 3 s on a quiet window (Pragati Maidan 1.8 s), 3 s limit restored, grey jumps 71 to 132 ms. Orchestrator read the grey ITO fly shot. A boot flake (game not ready after a Godot import) logged as P2 bug.",
+      "commit": "f618f8a3"
     },
     {
       "id": "P2-190",
@@ -8997,7 +9000,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Owner 2026-11-16: roads only; fly mode over the road network with the place list as labels, no blocks."
+        "Owner 2026-11-16: roads only; fly mode over the road network with the place list as labels, no blocks.",
+        "Orchestrator 2026-11-16: in --grey the pilot's own baked buildings still show as grey boxes (see fly_grey_ito_crossing_and_flyover.png). The owner wants the grey test about roads and terrain: add a key to hide or show those pilot buildings, hidden by default in the grey test, and say so on the page."
       ],
       "created": "2026-11-16T04:26:16.995Z",
       "model": "opus",
@@ -9668,6 +9672,24 @@
       "done": "2026-11-16T06:43:00.275Z",
       "summary": "Five real roads through the south and south-west of Lutyens; open nature with tracks and 18 places on the Ridges, Aravalli, Sanjay Van and the floodplain; Lok Kalyan Marg ends at guard gates; the landfill and Akshardham real. Reach check 0 failures on foot, two-wheeler and off-road car over 108.7 km2; 2,341 of 2,341 road ends with a reason; no skyline inside the edge; stitch checks green; three bake data faults fixed. Orchestrator read the south reach sheet and the NW quarter.",
       "commit": "1f786a43"
+    },
+    {
+      "id": "P2-216",
+      "phase": "P2",
+      "title": "Boot flake: the game sometimes never says ready right after a Godot import or test step",
+      "desc": "Seen twice on 2026-11-16: fly_mode (2 of 4 runs, 'no snapshot said ready' after 46.8 s) and city_india_gate (47 s load) failed right after a Godot import or test step and passed alone with no code change. Find the cause (import cache, shader cache, the heavy lock, the debug server start) and fix it so quick never fails on boot.",
+      "accept": [
+        "The cause is found and fixed by rule; 10 runs of verify --quick in a row with a Godot test step before each have no boot failure"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-16T11:57:51.050Z",
+      "started": "2026-11-16T11:57:58.208Z"
     }
   ]
 }

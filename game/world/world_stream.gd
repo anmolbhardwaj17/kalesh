@@ -517,4 +517,4 @@ func fly_drop(player: Node3D, x: float, z: float) -> Dictionary:
 
 func fly_info() -> Dictionary:
 	return {"ready": fly_ready(), "radius": float(core.plan.radius[RingPlan.RING_FULL]), "capTiles": core.plan.cap_tiles,
-		"tiles": core.live_ids().size(), "held": core.tiles.size()}
+		"tiles": core.live_ids().size(), "held": core.tiles.size(), "lastBurst": core.last_burst}
