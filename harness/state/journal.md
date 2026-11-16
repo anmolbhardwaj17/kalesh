@@ -1394,3 +1394,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:16 mentor message mmwjfrxle handled: Stopped the leftover wait loops and the Cloudflare tunnel; the tunnel link no longer works.
 - 2026-11-16 21:17 [P2-219] added: Dashboard: Rules tab and Debt and Promises blocks cleaner
 - 2026-11-16 21:17 [P2-219] start (attempt 1): Dashboard: Rules tab and Debt and Promises blocks cleaner
+- 2026-11-16 21:17 mentor message mmwjft4s9 handled: Agreed. Task P2-219: Debt and Promises fold to one line on the Overview, and the Rules tab gets filter chips, a search box and one line per rule grouped by class.

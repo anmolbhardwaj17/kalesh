@@ -510,3 +510,4 @@
 {"id":"mmwj4p8nn","ts":"2026-11-16T10:36:40.523Z","reply":"Agreed: stepped edges and a stray line. Sent to the closures builder to fix where it comes from, with a rule and a bake check for edge steps and slivers across the whole map; the heights task must pass it too.","tasks":["P2-193","P2-192"]}
 {"id":"mmwj4sgy4","ts":"2026-11-16T10:39:09.038Z","reply":"Photo sweep added to the all-checks task. Ready to drive most likely tomorrow morning, 17 November.","tasks":["P2-204"]}
 {"id":"mmwjfrxle","ts":"2026-11-16T15:46:47.383Z","reply":"Stopped the leftover wait loops and the Cloudflare tunnel; the tunnel link no longer works.","tasks":[]}
+{"id":"mmwjft4s9","ts":"2026-11-16T15:47:55.367Z","reply":"Agreed. Task P2-219: Debt and Promises fold to one line on the Overview, and the Rules tab gets filter chips, a search box and one line per rule grouped by class.","tasks":["P2-219"]}
