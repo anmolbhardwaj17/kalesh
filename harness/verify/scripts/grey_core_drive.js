@@ -44,11 +44,11 @@ try {
     const mats = w.materials || {};
     const onRoad = Object.entries(mats).filter(([m]) => ROAD.has(m)).reduce((n, [, c]) => n + c, 0);
     const off = w.samples - onRoad - w.undrawn;
-    legs[name] = { lengthM: r.lengthM, s: Math.round(res.s), simS: Math.round(res.simS), maxOffM: Math.round(res.maxOffM * 10) / 10, samples: w.samples, over: w.over, maxGapM: w.maxGapM, worst: w.worst, undrawn: w.undrawn, fallTicks: w.fallTicks, fall: w.fall, offRoad: off, materials: mats, bodyTicks: w.bodyTicks, airFramesMax: airMax };
+    legs[name] = { lengthM: r.lengthM, s: Math.round(res.s), simS: Math.round(res.simS), maxOffM: Math.round(res.maxOffM * 10) / 10, samples: w.samples, over: w.over, maxGapM: w.maxGapM, worst: w.worst, undrawn: w.undrawn, undrawnAt: w.undrawnAt, fallTicks: w.fallTicks, fall: w.fall, offRoad: off, materials: mats, bodyTicks: w.bodyTicks, airFramesMax: airMax };
     S.log(name, legs[name]);
     if (!(w.samples > 1000)) problems.push(`${name}: only ${w.samples} wheel contacts watched`);
     if (w.fallTicks > 0) problems.push(`${name}: under the drawn surface for ${w.fallTicks} ticks (first ${JSON.stringify(w.fall)})`);
-    if (w.undrawn > 0) problems.push(`${name}: ${w.undrawn} wheel contacts where nothing is drawn`);
+    if (w.undrawn > 0) problems.push(`${name}: ${w.undrawn} wheel contacts where nothing is drawn (first ${JSON.stringify(w.undrawnAt)})`);
     if (w.over > 0.005 * w.samples) problems.push(`${name}: ${w.over} of ${w.samples} contacts over 0.05 m off the drawn surface (worst ${w.maxGapM.toFixed(3)} m at ${JSON.stringify(w.worst)})`);
     if (off > 0.005 * w.samples) problems.push(`${name}: ${off} of ${w.samples} contacts off the road (${JSON.stringify(mats)})`);
   }

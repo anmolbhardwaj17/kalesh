@@ -434,8 +434,12 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       if (!build || !elevated) throw new Error('the mesh step needs the lanes and the elevation step before it');
       const m = await runMeshStep(ctx, build, elevated);
       meshed = m;
-      report['mesh'] = { hash: m.rec.hash, counts: m.rec.counts, gates: m.rec.gates, overlap: m.checks.overlap, watertight: m.checks.watertight, ends: { stripEnds: m.checks.ends.stripEnds, joined: m.checks.ends.joined, explained: m.checks.ends.explained, unjoined: m.checks.ends.unjoined, floating: m.checks.ends.floating } };
-      const hard = new Set(['MESH-05.same_twice']);
+      report['mesh'] = { hash: m.rec.hash, counts: m.rec.counts, gates: m.rec.gates, overlap: m.checks.overlap, watertight: m.checks.watertight, ends: { stripEnds: m.checks.ends.stripEnds, joined: m.checks.ends.joined, explained: m.checks.ends.explained, unjoined: m.checks.ends.unjoined, floating: m.checks.ends.floating }, walls: { _doc: 'Walls clear of other roads (tools/bake/mesh/wallclear.ts): wall segments of the frame mesh (cut and tunnel side walls, deck and fill edges) that stand in, or hang within 2 m over, the face of another road; a gate, must be 0. capped: wall segments the rule stopped at a road surface or left out.', conflicts: m.checks.walls.conflicts, tested: m.checks.walls.tested, capped: m.mesh.structures.wallsCapped, list: m.checks.walls.list } };
+      const hard = new Set(['MESH-05.same_twice', 'MESH-06.walls_clear']);
+      const st = m.checks.stacked;
+      const pieceName = (k: number): string => (build!.strips[k] as { id: string } | undefined)?.id ?? `junction ${(build!.junctions[k - build!.strips.length] as { id: string } | undefined)?.id ?? k}`;
+      (report['mesh'] as Record<string, unknown>)['stacked'] = { _doc: 'Road faces of two pieces stacked 0.5 to 4 m over each other at one point (tools/bake/mesh/wallclear.ts checkStackedRoads): the upper one hangs in a car on the lower. World metres.', pairs: st.pairs, list: st.list.map((p) => ({ a: pieceName(p.a), b: pieceName(p.b), x: Math.round((p.x + offset.x) * 10) / 10, z: Math.round((p.z + offset.z) * 10) / 10, lowY: p.lowY, highY: p.highY })) };
+      note('mesh.stacked_roads', st.pairs === 0, `${st.pairs} pairs of pieces with road faces 0.5 to 4 m over each other`, 'grey test checks (data faults of the final map go to the map design)');
       check(m.invariants.filter((r) => hard.has(r.id)).map((r) => ({ ...r, id: `FRAME-10.${r.id}` })));
       for (const r of m.invariants.filter((x) => !hard.has(x.id))) note(r.id, r.ok, r.detail, 'grey test checks');
     } else if (step === 'terrain') {

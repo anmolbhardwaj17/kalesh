@@ -144,7 +144,7 @@ func hook(a: Array) -> Dictionary:
 			if o.has("on"):
 				if bool(o.on):
 					_on = true
-					_w = {"ticks": 0, "samples": 0, "over": 0, "maxGapM": 0.0, "worst": {}, "undrawn": 0, "airTicks": 0, "fallTicks": 0,
+					_w = {"ticks": 0, "samples": 0, "over": 0, "maxGapM": 0.0, "worst": {}, "undrawn": 0, "undrawnAt": {}, "airTicks": 0, "fallTicks": 0,
 						"fall": {}, "foot": 0, "vehicle": 0, "bodyTicks": 0, "body": {}, "groundTicks": 0, "materials": {}}
 					_surface(city)
 					return {"ok": true, "result": {"watching": true}}
@@ -191,6 +191,8 @@ func _tick(_dt: float) -> void:
 		_w.samples += 1
 		if n.is_empty():
 			_w.undrawn += 1
+			if (_w.undrawnAt as Dictionary).is_empty():
+				_w.undrawnAt = {"x": q.x, "y": q.y, "z": q.z, "tick": _w.ticks}
 			continue
 		# what each contact stands on (P2-191: the grey drive counts contacts off the road surfaces)
 		_w.materials[str(n.material)] = int(_w.materials.get(str(n.material), 0)) + 1

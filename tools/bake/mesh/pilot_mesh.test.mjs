@@ -26,7 +26,7 @@ describe.skipIf(missing.length > 0)(`pilot centre road mesh${reason ? ` (skipped
     expect(report.steps.slice(0, 7)).toEqual(['sources', 'ground', 'graph', 'repair', 'lanes', 'elevation', 'mesh']);
     expect(report.stoppedBeforeTiles).toBe(false);
     const inv = Object.fromEntries(health.invariants.filter((i) => i.id.startsWith('MESH-')).map((i) => [i.id, i.ok]));
-    expect(inv).toEqual({ 'MESH-01.no_overlap_at_junctions': true, 'MESH-02.watertight': true, 'MESH-03.structures': true, 'MESH-04.kerbs_uv_stop_lines': true, 'MESH-05.same_twice': true });
+    expect(inv).toEqual({ 'MESH-01.no_overlap_at_junctions': true, 'MESH-02.watertight': true, 'MESH-03.structures': true, 'MESH-04.kerbs_uv_stop_lines': true, 'MESH-05.same_twice': true, 'MESH-06.walls_clear': true });
     console.log(`[mesh] build time ${mesh.buildMs} ms (${JSON.stringify(mesh.ms)}), checks ${mesh.checksMs} ms`);
     expect(mesh.counts.triangles).toBeGreaterThan(1000000);
     expect(mesh.counts.laneQuads).toBeGreaterThan(300000);

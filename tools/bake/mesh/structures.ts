@@ -19,6 +19,7 @@ import { K_CUT, K_DECK, K_FILL, K_GRADE, K_TUNNEL } from './stripfaces.ts';
 import type { Borders } from './stripfaces.ts';
 import { sharedArea } from './clip.ts';
 import { PORTAL_AFTER_M, emitPortal, findPortal } from './portal.ts';
+import { edgeOffsets, ruleTops, surfacesInSpan } from './wallclear.ts';
 import { VARIANTS } from '../infra/variants.ts';
 import type { PierShape } from '../infra/variants.ts';
 
@@ -158,6 +159,8 @@ export interface StructureReport {
   abutmentWalls: number;
   /** Tunnel portals (P1-037): where an open ramp meets its roofed part, the wall from the roof up to the parapet. */
   headwalls: Headwall[];
+  /** Wall segments stopped at the surface of another road they would have risen into, or left out, and deck or fill edges left out where they touch another road (wallclear.ts). */
+  wallsCapped: number;
   /** Inputs of the infrastructure kits (P2-034). */
   kit: KitRecords;
 }
@@ -257,7 +260,7 @@ function pointInFace(fs: FaceSet, f: number, x: number, z: number): boolean {
 const structureOf = (kp: number, kq: number): EdgeKind | null => (kp === K_DECK || kq === K_DECK ? 'deck' : kp === K_FILL || kq === K_FILL ? 'fill' : kp === K_TUNNEL || kq === K_TUNNEL ? 'tunnel' : kp === K_CUT || kq === K_CUT ? 'cut' : null);
 
 export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, grid: FaceGrid, sink: Sink, borders: Borders, sheetOfStation: (strip: number, station: number) => number): StructureReport {
-  const out: StructureReport = { segments: [], parapets: 0, byKind: {}, sharedSides: 0, piers: [], piersMoved: 0, maxSpanM: 0, portals: 0, longSpans: [], joints: 0, undersides: 0, roofs: 0, abutmentWalls: 0, headwalls: [], kit: { edges: [], soffits: [], beams: [], faces: [], walls: [], ceilings: [] } };
+  const out: StructureReport = { segments: [], parapets: 0, byKind: {}, sharedSides: 0, piers: [], piersMoved: 0, maxSpanM: 0, portals: 0, longSpans: [], joints: 0, undersides: 0, roofs: 0, abutmentWalls: 0, headwalls: [], wallsCapped: 0, kit: { edges: [], soffits: [], beams: [], faces: [], walls: [], ceilings: [] } };
   input.strips.forEach((s: Strip, si: number) => {
     const kind = input.kinds[si] as ArrayLike<number>;
     let any = false;
@@ -308,6 +311,14 @@ export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, g
         if (sc === 'deck' || sc === 'fill') {
           const t0 = p.h + Math.max(raise, grow(p));
           const t1 = q.h + Math.max(raise, grow(q));
+          const bottom = (st: Station, k: number): number => (k === K_DECK ? st.h - DECK_DEPTH : st.g - 0.6);
+          const f0 = Math.min(bottom(p, kp), t0);
+          const f1 = Math.min(bottom(q, kq), t1);
+          // P2-191 (wallclear.ts): an edge that stands in the face of another road is left out, the two roads touch there
+          if (surfacesInSpan(fs, grid, { piece: si, a: [X(i, kb), Z(i, kb)], b: [X(i + 1, kb), Z(i + 1, kb)], out: [outward[0], outward[2]], lo: [f0, f1], hi: [t0, t1] }, edgeOffsets()).length) {
+            out.wallsCapped++;
+            continue;
+          }
           // P2-034: the crash barrier and the deck's side face (or a ramp's retaining wall) keep their plain shapes as
           // colliders under their own materials; the game draws the variant's kit on the same lines
           if (t0 - lt0 > 0.02 || t1 - lt1 > 0.02) {
@@ -315,9 +326,6 @@ export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, g
             sink.quad('barrier', P(p, i, lt0, -PARAPET_WIDTH_M), P(q, i + 1, lt1, -PARAPET_WIDTH_M), P(q, i + 1, t1, -PARAPET_WIDTH_M), P(p, i, t0, -PARAPET_WIDTH_M), inward);
             sink.quad('barrier', P(p, i, t0, -PARAPET_WIDTH_M), P(q, i + 1, t1, -PARAPET_WIDTH_M), P(q, i + 1, t1), P(p, i, t0), [0, 1, 0]);
           }
-          const bottom = (st: Station, k: number): number => (k === K_DECK ? st.h - DECK_DEPTH : st.g - 0.6);
-          const f0 = Math.min(bottom(p, kp), t0);
-          const f1 = Math.min(bottom(q, kq), t1);
           sink.quad(sc === 'deck' ? 'fascia' : 'retaining', P(p, i, t0), P(q, i + 1, t1), P(q, i + 1, f1), P(p, i, f0), outward);
           out.kit.edges.push({ strip: si, station: i, side, kind: sc, a: P(p, i, lt0), b: P(q, i + 1, lt1), top: [t0, t1], foot: [f0, f1], out: [outward[0], outward[2]] });
         } else {
@@ -326,11 +334,18 @@ export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, g
           // headwall across the mouth closes the face from the roof up to it, P1-037)
           const roof = segRoofed(i);
           const top = (st: Station, lt: number): number => (roof ? st.h + HEADROOM : openTop(st, lt));
-          const t0 = top(p, lt0);
-          const t1 = top(q, lt1);
+          let t0 = top(p, lt0);
+          let t1 = top(q, lt1);
+          // P2-191 (wallclear.ts): a lowered wall never rises into the face of another road beside or over it; it
+          // stops at that road's surface (no parapet there), or is not built where that surface is at its foot
+          const capped = ruleTops(fs, grid, { piece: si, a: [X(i, kb), Z(i, kb)], b: [X(i + 1, kb), Z(i + 1, kb)], out: [outward[0], outward[2]], lo: [lt0, lt1], hi: [t0, t1] });
+          if (capped) {
+            [t0, t1] = capped;
+            out.wallsCapped++;
+          }
           if (t0 - lt0 < 0.02 && t1 - lt1 < 0.02) continue;
           sink.quad('wall', P(p, i, lt0), P(q, i + 1, lt1), P(q, i + 1, t1), P(p, i, t0), inward);
-          if (!roof) {
+          if (!roof && !capped) {
             parapet = t0 - p.g > 0.05 || t1 - q.g > 0.05;
             sink.quad(parapet ? 'parapet' : 'wall', P(p, i, t0), P(q, i + 1, t1), P(q, i + 1, t1, PARAPET_WIDTH_M), P(p, i, t0, PARAPET_WIDTH_M), [0, 1, 0]);
             if (parapet) sink.quad('parapet', P(p, i, t0, PARAPET_WIDTH_M), P(q, i + 1, t1, PARAPET_WIDTH_M), P(q, i + 1, Math.min(q.g, t1), PARAPET_WIDTH_M), P(p, i, Math.min(p.g, t0), PARAPET_WIDTH_M), outward);
