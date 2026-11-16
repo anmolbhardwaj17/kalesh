@@ -1445,3 +1445,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 01:22 [P2-228] start (attempt 1): Grey drive: one GPU-side 3-frame burst on the end-to-end drive, and memory growth of 10.8 percent
 - 2026-11-17 02:31 mentor message mmwjr0xnt handled: P2-192 resumed on Fable from its saved work. Slower today: two pauses for your limit, the dashboard rounds, and long single checks (drives of 40 to 60 km) queuing for the one heavy-check lock.
 - 2026-11-17 02:46 [P2-228] done: Memory growth 10.8 to 1.7 percent (probe buffers freed); 0 frames over 33 ms on quiet runs; the burst named as GPU sharing under load. Only P2-192's crack keeps grey_no_holes failing.
+- 2026-11-17 02:47 [P2-226] partial closed: Closed through P2-228: stalls fixed (window hider), labels decluttered, memory and burst handled in P2-228.
