@@ -1,0 +1,350 @@
+[
+  {
+    "phase": "P2",
+    "title": "Design docs in line with the signed final map: GAME.md, DELHI_WORLD.md, TECH.md, milestones.json",
+    "desc": "Planner, right after the owner signs the final map (first apply any change his grey test answers made). GAME.md: 'Districts and reasons to visit' becomes the 12 districts and points at the block data as the record of blocks; the capability list moves Metro fast travel to RELEASE with Act 2 (map decision 6), adds trip skip, the travel rules of STAGE3_PLAY.md section 2, the interior budget (a shopfront kit, 12 hubs then 5 more, 22 mission sets) and the monsoon state (Act 2 and Act 4); every dropped place goes (Karol Bagh as a district, Sadar Bazar as a place, Vasant Kunj, Shahdara, Noida) and so do the half distance and 8 km rules. DELHI_WORLD.md section 0.5 and TECH.md 'World layout': the layout warp (true scale inside the pilot and to 3 km, half the extra distance to 8 km, 0.35 beyond), the frame stage that reads final_network.json, the edge with 4 exits and 13 closed arms, the backdrop ring, and the map box and the farthest playable point from the origin as the grey test measured them. milestones.json: the place of each mission equals STAGE3_PLAY.md section 3, with the invented names of MAP_DESIGN.md. docs/READ_MAP.md gets a 'Final map' area that points at harness/design/map. DEFERRED.md rows are brought up to date. No em dashes.",
+    "accept": [
+      "grep over GAME.md, DELHI_WORLD.md, TECH.md and milestones.json for Vasant Kunj, Shahdara, Noida, Karol Bagh, Sadar Bazar, Gaffar, 'half' distance and '8 km +' finds only lines that say the item was dropped or replaced",
+      "GAME.md lists the 12 districts and names the block data as the record of blocks; Metro fast travel is tagged RELEASE (Act 2), with a decisions.md entry for the tag change",
+      "Every mission's place in milestones.json matches STAGE3_PLAY.md section 3 (a script prints 0 mismatches) and the file parses",
+      "TECH.md states the measured map box, the farthest playable point from the origin and the inputs of the frame bake, quoting harness/reports/greytest"
+    ],
+    "deps": [
+      "P2-207"
+    ],
+    "agent": "planner",
+    "priority": 1,
+    "kind": "mentor"
+  },
+  {
+    "phase": "P2",
+    "title": "Run the pending phase edits: far phase names, goals and exit lines on the final map",
+    "desc": "Yours, orchestrator, once task.mjs phase-edit exists (P2-097) and the owner has signed the map. Run the commands of harness/state/plan_P2-090_phase_edits.md (rewritten 2026-11-16 for the final map) in order in the checkout that commits state, then delete the file. They rename and re-point P7, P8, P10 and P11 to the ground each act needs on the final network, fix the place names in the goals of P9 and P12, and set planned false on P6, P7, P8, P10, P11 and P13 so their seed tasks do not run before a PLAN_PHASE. If his grey test answers changed the layout or cut a road, the planner corrects the file first.",
+    "accept": [
+      "The backlog shows P7, P8, P9, P10, P11 and P12 with the names, goals and exit lines of the file; a grep of every phase goal and exit line for Vasant Kunj, Shahdara, Noida, Karol Bagh, 'about 5 minutes' and '0.5 of real' finds nothing",
+      "P6, P7, P8, P10, P11 and P13 have planned false (task.mjs next prints PHASE_NEEDS_PLANNING for each when it becomes active: checked on a copy of the backlog)",
+      "The plan file is deleted and the changes are in the journal"
+    ],
+    "deps": [
+      "P2-097",
+      "P2-207"
+    ],
+    "agent": "orchestrator",
+    "priority": 1,
+    "kind": "mentor"
+  },
+  {
+    "phase": "P2",
+    "title": "Map data in the pipeline: blocks, tiers, district zones, flood points, beats and schedules as checked data",
+    "desc": "Map audit M2, M11, M12 and M13 (the block sheet is the play layer), system audit S14. The final map's design files live under harness/design/map. The bake, the zone states (P2-138), the zoning task (P2-121), the judge and the city life table (P6-001) need them as data with schema tests, made by one export command so they never drift from the design: harness/data/map/blocks.json (the 82 blocks: id, district, name and name kind, tier, tiles, building type, purpose, anchor, schedule type, interiors, uses, first act from MAP_DESIGN.md 'Build order by act', state), the zones and blend belts of each district (roads/districts/<ID>.json), the monsoon flood points and the danger mark (tools/design_geo.mjs HYDRO), the corridor beats (BEATS), the compass landmarks and the ten sightlines, and the 15 schedule types with their four slots plus election night and monsoon. Checks in npm test: a walkable block without a purpose, an anchor, a schedule or a use fails; a tile claimed by two blocks fails; every block's tiles lie inside the edge of roads/edge.json; two market blocks with the same trade, prop and activity are listed (M11); a district with fewer than three uses is listed (M12). Self-check tier.",
+    "accept": [
+      "One export command rebuilds harness/data/map/ from harness/design/map with no hand edits; run twice it writes identical files",
+      "Schema tests for blocks, zones, flood points, beats and schedules pass; fixture tests prove that a block with no anchor and a tile claimed twice fail",
+      "Counts printed: 82 blocks, 12 districts, the flood points and the danger mark, 15 schedule types",
+      "typecheck and npm test green"
+    ],
+    "deps": [
+      "P2-207"
+    ],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "model": "sonnet"
+  },
+  {
+    "phase": "P2",
+    "title": "Names registry: the 67 invented names and the kept real ones, checked against map data",
+    "desc": "MAP_DESIGN.md 'Names' (owner rule 2026-11-15, map decisions 4 and 5). harness/data/map/names.json: every invented name with what it is inspired by, its kind and its block; every real name the game keeps (landmarks, districts, main roads, bridges); the plain names for places named after modern politicians (Connaught Place station, Dilli International, Kotla Stadium); and the game names of the 27 Metro gates. A check against the pinned map data of the whole frame: an invented name must not be the real name of another street or place in the frame (the design checked from memory only). List any clash with a replacement in the same form (Kucha, Katra, Gali ... Wali, Bazaar, Market, Mohalla, Nagar, Ghat, pur). A test that game text (game/data/names, the sign atlases, fly places, map labels, milestones.json, dialogue files) uses no real everyday-place name the list replaces (the 'inspired by' column: Khari Baoli, Chawri Bazar, Palika Bazaar, Khan Market, INA Market, Sarojini Nagar, Aerocity and the rest), apart from the files that record the mapping. Self-check tier.",
+    "accept": [
+      "names.json holds the 67 invented names with block ids that exist in the block data, and the kept real names (schema test)",
+      "The clash check against the frame's map data prints 0 clashes, or each clash with its proposed replacement is in one Needs-you notice",
+      "The game text test lists every use of a replaced real name with file and line; data strings under game/ are fixed here, and anything left is a note on the task that owns the file",
+      "npm test green"
+    ],
+    "deps": [
+      "#3"
+    ],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "model": "sonnet"
+  },
+  {
+    "phase": "P2",
+    "title": "Map facts report and the place registry test",
+    "desc": "Map audit M14 and M10: nobody quotes an estimate again. (1) `node harness/bin/mapfacts.mjs` writes harness/reports/map/facts.json and a dashboard section, made by a tool and never by hand: area by tier; street km by status and speed kind from final_network.json; blocks by district and by first act; things to do per block against the targets (walkable 25 to 40 per km2, drive-through 3 to 4 beats per km, corridors one beat per 500 m), counted from the uses, interiors and anchors of the block data; the drive time table by vehicle (drive_times.json and the grey test's driven numbers); dead stretches; compass landmark coverage; interiors by kind (shopfront blocks, hubs, mission sets: M7). (2) The place registry test: every place named in GAME.md, STORY_OUTLINE.md, milestones.json, the block data and the names registry exists in harness/data/districts/places.json with coordinates checked against the map data; Malcha Mahal sits at 28.6096 N on Bistdari Road with its longitude confirmed from map data; a doc that names a place the registry lacks fails the test. Self-check tier.",
+    "accept": [
+      "facts.json and the dashboard section exist; every number is computed (a test changes a fixture and sees the number move)",
+      "Place registry test: 0 places named in the listed files that the registry lacks; Malcha Mahal within 50 m of its map data position",
+      "Things to do per km2 printed for every walkable block, with the blocks under target listed",
+      "npm test and quick green"
+    ],
+    "deps": [
+      "#3"
+    ],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "model": "sonnet"
+  },
+  {
+    "phase": "P2",
+    "title": "The game's bake reads the final road map: the frame stage becomes the map, tiers and closures from data, the old layout rule retired",
+    "desc": "Map audit M1 and M4 (reach tiers as data, checked by the bake), STAGE4 'It is not thrown away', and the lesson of the stitch (every road check runs on final_network.json). Core system task (map bake pipeline). (1) The frame stage of the grey test becomes the stage the city scene streams: the pilot's lane model inside, the final network outside, one ground, with real road materials in place of flat grey. (2) Tiers as bake data: each piece's status and access from final_network.json decide what can be driven; every backdrop lane is shut at its mouth by the closure of `closures` (plain stand-in objects until the closure kit exists); a set is shut by a wall or a gate the mission system can open; closed decks are never drivable; parking aisles and driveways inside compounds are not built. The bake fails on a usable road that leads into backdrop with no closure, and on a bare stub. (3) The old layout is retired: the half distance and 8 km rules, the far block frames and corridor joins of harness/data/districts.json, the vasant_kunj block and outline, and the far gates of R-STITCH go. Placement is the warp (roads/warp.json), tested by the landmark position tests at warp positions. The world origin and the tile grid of the pilot do not move. (4) One command runs the stitch and its checks again when the pilot's 2D graph changes (roads_stitch.mjs, roads_times.mjs, roads_check_places.mjs), and fails loudly when a baked id that final_network.json names is gone. (5) The 19 checks of the grey test run as tests of this stage, and the walkable blocks of the block data are checked by the bake.",
+    "accept": [
+      "The city scene streams the frame stage; the bake run twice writes identical hashes; the pilot lane graph is unchanged; `node harness/bin/greytest.mjs --checks` passes on it",
+      "Tier check: 0 usable pieces lead into backdrop without a closure, 0 bare stubs, 0 backdrop or closed pieces reached by the scripted car, auto or two-wheeler",
+      "districts.json has no vasant_kunj, no far block frames, no corridor joins and no far factor; the layout tests place every landmark at its warp position within its tier limit",
+      "A 2D change in the pilot (fixture: one edge moved) makes the pipeline run the stitch again and stop when a named baked id is gone (test)",
+      "typecheck, npm test and quick green; frame time on the pilot camera paths within 0.3 ms of before (quiet window, load quoted)"
+    ],
+    "deps": [
+      "#3",
+      "P2-165"
+    ],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "model": "fable"
+  },
+  {
+    "phase": "P2",
+    "title": "Closure kit in the pilot: every shut lane mouth closed the way Delhi closes it",
+    "desc": "Map audit M1 ('side lanes are closed the way Delhi closes them'), ROAD_RULES.md section 10, and the side closures, gates and closed arms of final_network.json that lie inside the pilot. Replace the stand-in closure objects of the bake with a kit chosen by `kind` and district: colony gates, compound walls with a board, a parked tempo, a water board trench with its barriers, police barricades, bollards for lanes a car may not use. From the asset library only. Works closures on six arms at most over the whole map and never two within sight of each other; a closure never blocks a footpath a walker may use. Pillar: the city opens up (never an invisible wall).",
+    "accept": [
+      "Every closure of final_network.json inside the pilot has a kit object of its kind (report by kind and district, 0 stand-ins left)",
+      "Walk shots at 12 closures in four districts pass the cheap checks, and the clone and pattern check shows 0 flags",
+      "A scripted car cannot pass any closure; a walker passes where the data says on foot (40 sampled)",
+      "Perf inside budget (printed); quick green"
+    ],
+    "deps": [
+      "#6",
+      "P2-156"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "model": "opus"
+  },
+  {
+    "phase": "P3",
+    "title": "Interior kit: stairwell, corridor, room, godown, basement and roof, and one-room shopfronts you can enter",
+    "desc": "Map audit M7 (interiors are a hidden scope) and STAGE3_PLAY.md section 9: a shopfront kit of 8 to 10 shop types for the walkable market blocks, 12 hubs first and 5 later, 22 mission sets, each tied to a block in the block data. This seed builds the kit and proves it on two places of the golden route: the Radio Market phone stalls (PD-01, shopfronts) and the Parade Ground car park two levels below ground (PD-01, the fight of M10). Doors, light change at the threshold, colliders that match, streaming of interiors with their tile. The P3 plan sizes the hubs and sets from the block data. Pillar: three lives, one city (the fixer's game is indoors and on roofs).",
+    "accept": [
+      "The kit builds the six pieces and three shop types from data; an input-only walk goes from the street into a Radio Market stall and down both levels of the car park and back",
+      "Collider against drawn surface within 0.05 m on stairs and ramps; no hole or light leak at the threshold in six player-height shots",
+      "The block data lists each built interior under its block, and the map facts report counts them",
+      "Perf inside budget; typecheck, npm test and quick green"
+    ],
+    "deps": [
+      "P3-001"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "model": "opus"
+  },
+  {
+    "phase": "P6",
+    "title": "Trip skip: skip a route as a passenger, or once you have driven it",
+    "desc": "Map audit M3 and map decision 2 (Bittu's day): as a passenger, or after the first time a lead has driven a route between two stands or gates, holding a key skips to the end with a short fade; the clock moves on by the route's time from the drive times table; never during a mission leg that is timed or chased. Pillar: three lives, one city.",
+    "accept": [
+      "Scenario: drive home to the ITO stand once, then skip it; the lead arrives at the stand, the clock has moved by the table's time within 10%, and the save holds the driven route",
+      "Skip is refused with a stated reason during a timed or chased leg (test)",
+      "npm test and quick green"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature"
+  },
+  {
+    "phase": "P7",
+    "title": "Metro layer from metro.json: viaducts, numbered pillars, station shells and gates",
+    "desc": "Map audit M8 and M9, STAGE1_OVERVIEW.md section 4, ROAD_RULES.md section 18, roads/metro.json (one chain per line, the level of each stretch, portals, stations with gate and built flags). Built wherever a line runs above ground: the Blue Line from the statue to RK Ashram Marg and from Mandi House across the river to Laxmi Nagar, the Airport Express over Dhaula Kuan and beside NH-48, the Yellow Line beside MG Road, the Rapid Metro loop. One viaduct kit through the lane model's structure rules with pillars clear of every lane; pillars carry numbers (people give directions by pillar number); raised stations as shells seen from the street; every gate as a stair mouth, a sign and a ticket barrier from one gate kit, named from the names registry in two scripts. Underground stretches need no track. This replaces the pilot-only Metro tasks P2-019 and P2-029 where P2-166 has not already rewritten them. Pillar: the city opens up.",
+    "accept": [
+      "One chain per line as in metro.json; 0 pillars inside a lane polygon; 5.5 m clear over every road; the viaduct is continuous across tile seams (gate counts 0 or explained)",
+      "Pillar numbers read at 30 m by day and night; gate names match the names registry (test)",
+      "Shots of the Blue Line over the river, a gate at CP and the viaduct beside NH-48 read against dated photos; perf inside budget; quick green"
+    ],
+    "deps": [
+      "#6"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "model": "opus"
+  },
+  {
+    "phase": "P7",
+    "title": "Metro fast travel: 20 gates, the line map, the ride scene and the fare",
+    "desc": "Map decision 6 and STAGE3_PLAY.md section 7: Metro fast travel is RELEASE with Act 2 (20 gates; seven wait: Hanuman Murti, Delhi Gate, Jama Masjid, Central Secretariat, Nalini Nagar, Mandi House, Dhaula Kuan). Walk to the stair mouth, pick a station from a line map, a short ride scene (the lead standing in a full coach, the next station announced), walk out of the other gate; a few rupees and about a minute of game time. The lead's vehicle stays behind; stands and parking by each gate hold a vehicle for each lead as the story unlocks them. A gate the story has not opened is shut for a story reason. Pillar: the city opens up, and three lives, one city.",
+    "accept": [
+      "Scenario: travel between three pairs of gates; the lead walks out at the right gate, the fare is taken, the clock moves by about a minute, and the vehicle is where it was left",
+      "A gate in an unopened district is shown shut with its reason (test); the save holds opened gates",
+      "The four fun criteria do not apply (a system); typecheck, npm test and quick green"
+    ],
+    "deps": [
+      "#10"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature"
+  },
+  {
+    "phase": "P7",
+    "title": "Built Metro station: Laxmi Nagar, raised over the market (the kit for every raised station)",
+    "desc": "Map decision 13. Bittu's own station: one raised platform with stairs both sides and a train that stops. The chase of M11 runs under it, the refuse path of M47 runs between its pillars, the Metro race starts here; from the platform the player sees his lanes and the river. Its shell is the kit for every other raised station. Layout study and blueprint first (the start gate of P2-147). Pillar: three lives, one city.",
+    "accept": [
+      "An input-only walk goes from the footpath up either stair to the platform and down the other side; colliders match within 0.05 m",
+      "Player-height shots of the stair mouth, the platform and the view to the river read against dated photos of the real station",
+      "Perf inside budget on the Vikas Marg path; quick green"
+    ],
+    "deps": [
+      "#10"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "model": "opus"
+  },
+  {
+    "phase": "P7",
+    "title": "The near edge: exits X2, X3 and X4 as manned borders, the closed arms and the edge stretches of the centre, north and east",
+    "desc": "ROAD_RULES.md section 17, roads/edge.json, final_network.json `exits` and `closedArms`. The Badarpur border post (X2), the Ghazipur border naka (X3, with its turn-back at the Mother Dairy Road junction) and the GT Road naka (X4) as real places: booths, staff, through traffic that flows on, and the player turned back by a rule that fits his life (the border is the fail line of a chase). The closed arms of this half of the map as believable closures with their reasons (the ISBT bridge to Shastri Park, the Geeta Colony bridge closed by works, Vikas Marg at the east end of Laxmi Nagar, the Ring Road south of the bus terminal, the Ring Road east of the South Extension junction, the barrage road at the IP flyover, Sham Nath Marg at the Civil Lines wall, Pusa Road at the statue, the Rani Jhansi flyover ramp). Each edge stretch here built as the real thing that forms it (the river banks, the Civil Lines walls and the rail cutting, Rani Jhansi Road and Idgah hill, the ring railway embankment, the NH-9 embankment, the colony walls, the east bund with roofs below the road). Built with the district each belongs to; no walkable block is added. Pillar: the city opens up (never an invisible wall).",
+    "accept": [
+      "Each exit and closed arm listed stands at its place in the data, with its reason readable at player height (shots read)",
+      "A scripted car, auto, two-wheeler and walker cannot pass any of them; through traffic passes the three exits",
+      "A far-view shot from each edge stretch at eye height and from the nearest flyover shows no end of the world",
+      "Perf inside budget; quick green"
+    ],
+    "deps": [
+      "#6",
+      "#7"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "model": "opus"
+  },
+  {
+    "phase": "P7",
+    "title": "Monsoon state 1: the flooded underpasses and the routes they close",
+    "desc": "Map decision 11 and STAGE1_OVERVIEW.md section 9: one more schedule state on the block data, like election night. With Act 2: the Minto Bridge underpass (to bus roof height), the Tilak Bridge underpass, the ITO crossing (knee deep), the Pragati Maidan tunnel mouths (pumps fail, tunnel closed), the AIIMS subway, the Dhaula Kuan underpass and the Cyber City underpasses fill to their flood levels from the flood point data; a flooded underpass is closed, traffic and route lines take the flyover or the long way round, autos stall in deep water, people wade. The main line becomes a wall with three ways over. Pillar: filmi, never cheap, and the city opens up.",
+    "accept": [
+      "With the state on, each flagged place fills to its level and is closed to vehicles; the route line and traffic avoid it (scenario at Minto Bridge and the tunnel)",
+      "With the state off, 0 road points are under water (bake check)",
+      "Shots of Minto Bridge dry and flooded read against dated photos; perf inside budget; quick green"
+    ],
+    "deps": [
+      "#3",
+      "P2-030"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature"
+  },
+  {
+    "phase": "P8",
+    "title": "NH-48 frontage bench: 1 km at drive-through quality, judged at driving speed",
+    "desc": "Map audit M6 ('test before trusting'). Before the far frame is dressed, build 1 km of NH-48 south of Dhaula Kuan at drive-through quality: the frontage finished for driving speed and for the footpath, side lanes shut by the closure kit, two of its named beats (STAGE3_PLAY.md section 11), the Airport Express viaduct beside it. Judge it from the car at 100 and 140 km/h and from the footpath, and record what a kilometre of drive-through road costs in builder runs and frame time. The result sizes every other drive-through road. Pillar: the city opens up.",
+    "accept": [
+      "A sheet of shots every 100 m from the car at 100 km/h and four footpath shots, read by the look-judge against the target frames for a drive-through road",
+      "Frame time p95 at 140 km/h inside budget and no frame over 33 ms while streaming (quiet window, load quoted)",
+      "The cost per km (builder runs, hours, ms) is written into GOLDEN_STREET.md or the honest page, and noted on the far-phase planning task"
+    ],
+    "deps": [
+      "#6"
+    ],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "model": "opus"
+  },
+  {
+    "phase": "P8",
+    "title": "The airport as designed: the wall, four runways, the apron seen from the road, the perimeter road and the Terminal 3 roads",
+    "desc": "Owner 2026-11-16 (a reference, not a copy of the real airport; room to climb out for a future flying mission), ROAD_RULES.md section 17 point 4, roads/edge.json `airport`. A simple clean boundary of four long straight sides and one bend, a 3 m wall with a light every 50 m and a watch tower every 500 m, four runways on the real headings pointing west, a perimeter road 90 m inside the wall shut by crash gates, the landside with the Terminal 3 approach road and arrivals road as streets and only the kerb lanes as forecourt, the departures deck at +9 m. The apron is seen, not entered (it opens as the set AR-S1 in M38, with its act). Dilli International is its name. Pillar: the city opens up.",
+    "accept": [
+      "Wall, towers, lights, runways and the perimeter road match edge.json within 2 m (report); the crash gates stop a scripted car",
+      "T3 to Cyber City by the scripted car is within 10% of drive_times.json; the departures deck clears the road below by 5.5 m",
+      "Far-view shots from NH-48 and the Terminal 3 deck show runway lights and fields, no end of the world, by day and night",
+      "Perf inside budget; quick green"
+    ],
+    "deps": [
+      "#6"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "model": "opus"
+  },
+  {
+    "phase": "P8",
+    "title": "The far edge: exit X1 the Gurugram toll plaza, the far closed arms, and the far edge stretches with their backdrop",
+    "desc": "ROAD_RULES.md sections 17 and 19, roads/edge.json. The Gurugram toll plaza (X1) as a real place with its U-turn line GG-U1 88 m before the booths, through traffic and the turn-back rule (the border is the fail line of the M12 and M20 chases). The far closed arms (August Kranti Marg, the Mehrauli Badarpur Road at Lado Sarai, the Chhatarpur road south of Mehrauli, the Gurugram sector road). The far edge stretches built as what forms them: the Central Ridge forest, the cantonment walls, the airport wall, Rangpuri hill and the expressway wall, the Aravalli scrub and farm walls, the golf course, Siri forest and colony gates. The backdrop ring beyond them, 5 km wide beyond the toll, with the highway running on as moving light sprites. Pillar: the city opens up.",
+    "accept": [
+      "The exit and each closed arm stand at their places in the data with their reasons; a scripted car, auto, two-wheeler and walker cannot pass; through traffic passes the toll",
+      "A far-view shot from each far edge stretch at eye height and from the nearest flyover shows no end of the world, by day and night",
+      "Perf inside budget at 140 km/h on NH-48 toward the toll; quick green"
+    ],
+    "deps": [
+      "P2-039",
+      "#7"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "model": "opus"
+  },
+  {
+    "phase": "P11",
+    "title": "Level crossings: Chhota Phatak on Rangrez Gali and the Yard Phatak below the old bridge",
+    "desc": "Map decision 14, STAGE1_OVERVIEW.md section 5, final_network.json `levelCrossings`. Chhota Phatak (SS-07): gates, a bell, the gateman's hut, scooters ducking under the boom, a slow goods train every few minutes on the ring railway; in a chase the runner beats the train, ducks a two-wheeler under, or goes round by the flyover (M43 ends here). The Yard Phatak (KG-S1): a hand-swung gate and a man with a flag, guarding the way into Purana Yard (M49). Trains come from the timetable of P3-006. Pillar: filmi, never cheap (the oldest chase beat in Hindi film).",
+    "accept": [
+      "At each crossing the gates close before a train and open after it; a scripted vehicle is never trapped between the booms; a two-wheeler passes under, a car does not (scenario)",
+      "A train takes about 40 s to pass Chhota Phatak (measured), and the route round by the flyover is open",
+      "Player-height shots of both crossings read against dated photos of the real crossing that inspired Chhota Phatak; quick green"
+    ],
+    "deps": [
+      "P3-006"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature"
+  },
+  {
+    "phase": "P11",
+    "title": "Monsoon state 2: the Bela basti flood, the Khadar tracks under water and the Loha Pul danger mark",
+    "desc": "Map decision 11: the basti flood comes with Act 4. On the monsoon state of the block data: the river rises over the Khadar tracks (JP-H2) and under the bridges, the Bela basti (JP-05) floods with boats moving between the huts, the Laxmi Nagar lanes below the bund hold water, and the Loha Pul closes to trains when the river crosses the danger mark (205.3 m). Shown with the respect rule: people cope, nobody is a spectacle. Pillar: filmi, never cheap.",
+    "accept": [
+      "With the state on: the basti lanes hold water to the data's level, a boat route through the basti is driven by inputs, and no train crosses the Loha Pul (scenario)",
+      "Every open bridge deck stays above the monsoon water level (bake check)",
+      "Player-height shots of three basti lanes flooded, read beside the reference board with the respect rule notes; perf inside budget; quick green"
+    ],
+    "deps": [
+      "#14",
+      "P11-003"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature"
+  },
+  {
+    "phase": "P13",
+    "title": "Built Metro stations underground: Connaught Place (two levels) and Kagazi Bazaar (the deep one)",
+    "desc": "Map decision 13. Connaught Place: two concourse rings and two platforms with trains that stop, eight exits to the colonnades, joined to Patal Bazaar and the foot subways, so CP has a whole floor below the street; the crowd chase of M55 and the relay of M62 pass through it. Kagazi Bazaar: one long escalator shaft down into the old city's rock, one platform, the works tunnel and the boring machine platform (mission set 19); M58 starts here. Built from the interior kit and the gate kit, with the missions that use them. Layout studies first. Pillar: three lives, one city, and filmi, never cheap.",
+    "accept": [
+      "An input-only walk goes from a colonnade exit down both levels of Connaught Place to a platform and out of a different exit, and from the Kagazi Bazaar gate down the escalators to the platform and into the works tunnel",
+      "Colliders match within 0.05 m; a crowd of the size M55 needs holds frame time inside budget in the concourse",
+      "Player-height shots of each space read against dated photos of the real stations; quick green"
+    ],
+    "deps": [
+      "#10"
+    ],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "feature",
+    "model": "opus"
+  }
+]

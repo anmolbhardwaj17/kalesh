@@ -39,9 +39,9 @@ Status words: **Cut** = not in the game, for good unless the owner reopens it. *
 | The second river rail bridge | Waiting | Not in the pilot data | Decision 16 | Map data confirming it | none |
 | Compressing the built pilot | Not done | It would cost the real streets of CP and the old city and a rebuild | Decision 1 | The grey test, if the centre measures too big for the auto | Stage 4 "Decision points" |
 | Walkable detail on drive-through streets | Later | Tier is a floor, not a ceiling | Owner, 15 Nov: "a bit later if needed we can add good details in those streets" | Any block can move from drive-through to walkable in the block sheet | block sheet |
-| Seven Metro gates (Hanuman Murti, Delhi Gate, Jama Masjid, Central Secretariat, Nalini Nagar, Mandi House, Dhaula Kuan) | Later | 20 gates are enough for Act 2 | Decision 6 | Acts 3 to 5 | none |
+| Seven Metro gates (Hanuman Murti, Delhi Gate, Jama Masjid, Central Secretariat, Nalini Nagar, Mandi House, Dhaula Kuan) | Later | 20 gates are enough for Act 2 | Decision 6 | Acts 3 to 5: planned with P10 and P13 | none yet (the 20 are P7-010) |
 | Five hubs (a cafe, a terrace bar, a bar, the Mehmaanpur dhaba, the basti hut) | Later inside the plan | Not needed before their acts | Map design | Acts 2 to 4 | none |
-| Phases P7, P8, P11 as map-only phases | To be folded into the act phases | Map built before its missions gets rebuilt | Map audit M5, approved | The replan after the golden street | P2-166 |
+| Phases P7, P8, P11 as map-only phases | Being folded into the act phases | Map built before its missions gets rebuilt | Map audit M5, approved. Replan of 16 Nov: their tasks now hold only the ground Act 2 (P7, P8) and Act 4 (P11) need; Act 3 ground moved to P10 | The phase names and goals change when task.mjs can edit a phase; the full fold comes with the replan after the golden street | P2-097, P2-209, P2-166 |
 
 ### Game systems and features
 
@@ -55,7 +55,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 | Swimming | Later | Deep water is a fail with a stated reason until then | Owner, 13 Nov: "if thats planned for later tis ok" | After the first release | none |
 | Grapples and throws, pistol whip and disarm, 10 or more weapons with a wheel and attachments, aiming from bikes | Later | Lean combat first | Owner, 10 Nov: "lean and then grow" | After the first release | none |
 | Free boating on the Yamuna | Later | Boats are built for Act 4 only (M52) | P2-090, 15 Nov | After the first release | P11-007 for the Act 4 boats |
-| Metro as a ride | Was Later. Now Act 2 as fast travel through gates | It solves the auto's long trips | Map design decision 6 | Act 2. A rideable coach interior stays Later | none yet. GAME.md needs the edit |
+| Metro as a ride | Was Later. Now Act 2 as fast travel through gates | It solves the auto's long trips | Map design decision 6 | Act 2. A rideable coach interior stays Later | P7-009, P7-010; in grey P2-199. The GAME.md edit is P2-208 |
 | Vehicle repair and customising | Later | Not core | GAME.md | After the first release | none |
 | Police search grids and dogs | Later | Not core | GAME.md | After the first release | none |
 | Crowds of 150 and more | Later | Performance | GAME.md | After the first release, or M53 planning if 500 autos need it | none |
@@ -71,7 +71,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 | Selling the game | Later, kept possible | Release is free. Open sources only, so a sale stays possible | Owner, 10 and 11 Nov | The owner | none |
 | A Hindi language option | Later | Hinglish first | Owner, 10 Nov: "Hinglish, Hindi option later" | After the first release | none |
 | Lip sync | Later | Simple cutscene faces first | Owner, 11 Nov: "Simple now, lip sync later" | After the slice | P3-010 covers faces |
-| The full monsoon event | Later inside the plan | One more state on the block data | Decision 11 | Flags now, underpasses Act 2, the basti flood Act 4 | none yet |
+| The full monsoon event | Later inside the plan | One more state on the block data | Decision 11 | A toggle in the grey test, flood points as data, underpasses Act 2, the basti flood Act 4 | P2-197, P2-210, P7-013, P11-010 |
 | Mission beats, fails and checks for Acts 2 to 5 (M11 to M67) | Waiting | Written when each act's phase is planned | Planner rule | Each act's planning | P9 to P13 |
 | Story and cast sections of STORY.md | Waiting | Still a template beyond the approved seed | Content writer | Before dialogue work | P4-002 and later |
 
@@ -96,7 +96,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 | All sound, music and voice | Waiting | No audio is in the game yet. Placeholders by rule | Rule 2. Names stay changeable until voice work starts | Requests through the dashboard, from the slice on | P3-004 and the audio requests |
 | Key art and the wordmark | Done | The dark crime-series poster, the wide banner, the cut-out pieces and the wordmark are uploaded (15 Nov) | Owner, 15 Nov | Used in reels by the reel tasks | P2-167 to P2-182 |
 | Quality presets from the M2 up to a gaming PC | Not started | After the look is proven | Plan | The golden street | P2-070 |
-| Moving trains and Metro trains | Not started | Planned for P3 | Plan. Now specified in Stage 1 sections 4 and 5 | P3 | P3-006 |
+| Moving trains and Metro trains | Not started | Planned for P3 | Plan. Now specified in Stage 1 sections 4 and 5. Grey box trains come first in the grey test | P3; the level crossings with Act 4 | P2-198, P3-006, P11-009 |
 | Traffic, people, police, combat, missions | Not started | P3 and P4 have not begun. Only the free drive plays | Plan | The map sign-off, then P3 and P4 | P3-001 to P3-013, P4-001 to P4-006 |
 | Stranger missions, activities, city life | Not started | After the slice | Plan | P6 | P6-001 |
 
@@ -104,7 +104,11 @@ From the capability list in `GAME.md`. LATER there means after the first release
 
 | Item | Status | Why | Who and when | What brings it back | Task |
 |---|---|---|---|---|---|
-| All building | Held | "Map design first": no builder runs until the map is signed | Owner, 15 Nov | This sign-off, then the detailed road map (owner, 16 Nov) | P2-185 |
+| All building but map work | Held | "Map design first": no builder runs on anything but the map until the map is signed | Owner, 15 Nov. Replan of 16 Nov: every open task of the phase that is not the grey test depends on the sign-off task | The owner drives the grey test and signs the final map in his own words | P2-207 |
+| The phase names and goals of P7, P8, P10 and P11 | Waiting for a tool | task.mjs cannot edit a phase yet. The new texts, on the final map, are ready in harness/state/plan_P2-090_phase_edits.md | Planner, 16 Nov | task.mjs phase-edit, then the orchestrator runs the file | P2-097, P2-209 |
+| Road width and median changes inside the pilot | Held | They change the 2D graph that final_network.json names by baked id; the stitch must run again in the same pipeline | Planner, 16 Nov | The game's bake on the final road map | P2-099 and P2-079 wait for P2-213 |
+| Seed tasks for the Act 3 ground not yet listed (the Lodhi Garden corner RL-04, the Bela basti JP-05, Nizamuddin SS-04 to SS-06, Qutub and Mehrauli HM-03 to HM-05 and HM-07, the airport blocks AR-01, AR-02 and the apron, the Ridge RG-01, RG-02, RG-04) and the Act 5 sets | Later inside the plan | No block is planned before its act; the block sheet holds them | Planner, 16 Nov | PLAN_PHASE of P10 and P13 | none yet (P7-006, P8-002, P8-004 and P13-001 are the seeds there) |
+| Drive-through quality on MG Road, Aurobindo Marg south of Hauz Khas and Sardar Patel Marg | Later inside the plan | Act 3 roads; priced first by the NH-48 bench | Planner, 16 Nov | PLAN_PHASE of P10 | P8-007 gives the cost |
 | The look-judge exam and its first runs, and the reel critic exam | Waiting for the weekly reset | Usage saver | Owner, 15 Nov, at 91 percent | The reset | P2-136, P2-139, P2-178 |
 | Size checks on memory files and modes in one settings file | Takes effect at the reset | Usage saver | Audit plan | The reset | P2-128 |
 | New Fable runs outside what the owner approves | Held | Usage saver | Owner, 15 Nov | The reset | none |

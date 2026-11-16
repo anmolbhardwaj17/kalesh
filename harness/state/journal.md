@@ -1207,3 +1207,89 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 07:12 [P2-188] done: One ground model ported into the bake: pilot noise 0.31/1.13 m to 0.16/0.62 m per 25/100 m, matching the design ground; heights only (lane graph and centre lines identical); whole bake, typecheck, tests and quick green. Orchestrator read the ground before/after and the six street views: smooth, flush. Noted: four structures moved over 0.3 m relative to the reshaped ground; roads dip 2.3 to 2.5 m under rail bridges at Kashmere Gate; rooms reshuffled (follow-up P2-190). Main checkout tiles need a pilot rebake (after the road map batch finishes).
 - 2026-11-16 07:12 [P2-190] added: Ground model follow-ups: stable room hash, rail embankments as structures
 - 2026-11-16 09:41 [P2-186] done: Detailed road map of the whole frame, final: whole-frame OSM pinned, road rules, layout warp, edge with four manned exits and a backdrop ring, a simple airport, interchanges 22 of 22, Metro layer, twelve districts with streets, zones and insets, stitched into one network (final_network.json). Checks re-run by the orchestrator: 0 loose road ends, 0 same-level crossings, 0 one-way traps (6.2 km by design), 0 district gaps, every place reached, one network per vehicle. Drive times: end to end 15.9 min one way, 26 of 28 auto legs under 5 min; misses recorded in FINAL_MAP.md. Parked owner defaults applied and listed for reversal.
+- 2026-11-16 09:56 added 17 tasks: P2-191, P2-192, P2-193, P2-194, P2-195, P2-196, P2-197, P2-198, P2-199, P2-200, P2-201, P2-202, P2-203, P2-204, P2-205, P2-206, P2-207
+- 2026-11-16 09:58 added 20 tasks: P2-208, P2-209, P2-210, P2-211, P2-212, P2-213, P2-214, P3-014, P6-002, P7-009, P7-010, P7-011, P7-012, P7-013, P8-007, P8-008, P8-009, P11-009, P11-010, P13-001
+- 2026-11-16 10:00 [P2-124] deps now: -
+- 2026-11-16 10:00 [P2-133] deps now: P2-124
+- 2026-11-16 10:00 [P2-108] deps now: P2-191
+- 2026-11-16 10:00 [P2-189] moved P2 -> P2, priority 1
+- 2026-11-16 10:00 [P2-189] deps now: P2-191
+- 2026-11-16 10:00 [P2-189] edited: desc+, accept+
+- 2026-11-16 10:00 [P2-190] moved P2 -> P2, priority 1
+- 2026-11-16 10:00 [P2-190] deps now: P2-191
+- 2026-11-16 10:00 [P2-190] edited: desc+
+- 2026-11-16 10:00 [P7-005] skipped: Superseded by the final map (2026-11-16). The 8 km + 0.35 block rule was replaced by the layout warp of the signed map design (true scale in the pilot and to 3 km, half the extra to 8 km, 0.35 beyond; roads/warp.json), and there are no far block frames or corridors any more. The frame bake is P2-191 (grey core) and P2-213 (the game bake reads final_network.json, retires the old rule and removes vasant_kunj).
+- 2026-11-16 10:00 [P7-004] skipped: Superseded by the final map (2026-11-16). Karol Bagh is cut as a district and Sadar Bazar is merged into the old city (map audit, owner approved). The kept places are blocks or sets of block_sheet.json built with the act that first needs them: Meethi Baoli PD-04, Daryaganj PD-11, Purana Qila lake and the zoo gate IT-04, Raj Ghat IT-05, the High Court IT-S1, press row IT-02, Vijay Chowk RL-02, the Hanuman statue block RG-02. M12 moved to Patal Bazaar, M58 to Kagazi Bazaar.
+- 2026-11-16 10:00 [P2-080] skipped: Superseded by the final road map (2026-11-16). final_network.json carries the curation of every piece in the whole frame, the pilot included: open, drive-through, backdrop shut at its mouth, set or closed, with 2098 side closures and 95 gates, checked by the stitch. The game side is P2-213 (tiers and closures from data in the bake) and P2-214 (the closure kit). No coloured review map is needed: the owner reviews the final map sheets and the grey test.
+- 2026-11-16 10:00 [P2-146] edited: title, desc, accept
+- 2026-11-16 10:00 [P2-158] edited: desc
+- 2026-11-16 10:00 [P2-143] edited: desc+
+- 2026-11-16 10:00 [P2-144] edited: desc+
+- 2026-11-16 10:00 [P2-154] edited: desc+
+- 2026-11-16 10:00 [P2-159] edited: desc+
+- 2026-11-16 10:00 [P2-160] edited: desc+
+- 2026-11-16 10:00 [P2-161] edited: desc+
+- 2026-11-16 10:00 [P2-162] edited: desc+
+- 2026-11-16 10:00 [P2-164] edited: desc+
+- 2026-11-16 10:00 [P2-165] edited: desc+
+- 2026-11-16 10:00 [P2-166] edited: desc+, accept+
+- 2026-11-16 10:00 [P2-121] edited: desc+, accept+
+- 2026-11-16 10:00 [P2-138] edited: desc+
+- 2026-11-16 10:00 [P2-131] edited: desc+, accept+
+- 2026-11-16 10:00 [P2-113] edited: desc+
+- 2026-11-16 10:00 [P2-099] deps now: P2-213
+- 2026-11-16 10:00 [P2-079] deps now: P2-213
+- 2026-11-16 10:00 [P2-039] edited: title, desc, accept
+- 2026-11-16 10:00 [P2-098] edited: desc+, accept+
+- 2026-11-16 10:00 [P2-098] deps now: P2-208
+- 2026-11-16 10:00 [P6-001] edited: desc+, accept+
+- 2026-11-16 10:00 [P3-006] edited: title, desc, accept
+- 2026-11-16 10:01 [P7-001] edited: desc+
+- 2026-11-16 10:01 [P7-002] edited: desc+, accept+
+- 2026-11-16 10:01 [P7-003] edited: title, desc, accept
+- 2026-11-16 10:01 [P7-007] edited: title, desc, accept
+- 2026-11-16 10:01 [P7-007] deps now: P6-001, P7-003, P7-004
+- 2026-11-16 10:01 [P7-008] edited: desc+
+- 2026-11-16 10:01 [P7-006] moved P7 -> P10, priority 2
+- 2026-11-16 10:01 [P7-006] edited: title, desc, accept
+- 2026-11-16 10:01 [P8-002] moved P8 -> P10, priority 2
+- 2026-11-16 10:01 [P8-002] edited: desc+
+- 2026-11-16 10:01 [P8-004] moved P8 -> P10, priority 3
+- 2026-11-16 10:01 [P8-004] edited: desc+
+- 2026-11-16 10:01 [P8-001] edited: desc+
+- 2026-11-16 10:01 [P8-003] edited: title, desc, accept
+- 2026-11-16 10:01 [P8-003] deps now: P7-005, P7-002, P8-007, P2-214
+- 2026-11-16 10:01 [P8-005] edited: title, desc, accept
+- 2026-11-16 10:01 [P8-005] deps now: P6-001
+- 2026-11-16 10:01 [P8-006] edited: desc+
+- 2026-11-16 10:01 [P11-001] edited: desc+
+- 2026-11-16 10:01 [P11-002] edited: desc+
+- 2026-11-16 10:01 [P11-003] edited: desc+
+- 2026-11-16 10:01 [P11-004] edited: desc+
+- 2026-11-16 10:01 [P11-005] edited: title, desc, accept
+- 2026-11-16 10:01 [P11-006] edited: desc+
+- 2026-11-16 10:01 [P11-007] edited: desc+
+- 2026-11-16 10:01 [P11-008] edited: desc+
+- 2026-11-16 10:01 [P2-012] deps now: P2-010, P2-207
+- 2026-11-16 10:01 [P2-018] deps now: P2-005, P2-009, P2-207
+- 2026-11-16 10:01 [P2-028] deps now: P1-007, P2-207
+- 2026-11-16 10:01 [P2-039] deps now: P2-207
+- 2026-11-16 10:01 [P2-064] deps now: P2-207
+- 2026-11-16 10:01 [P2-070] deps now: P2-207
+- 2026-11-16 10:01 [P2-076] deps now: P2-207
+- 2026-11-16 10:01 [P2-077] deps now: P2-207
+- 2026-11-16 10:01 [P2-097] deps now: P2-207
+- 2026-11-16 10:01 [P2-109] deps now: P2-207
+- 2026-11-16 10:01 [P2-113] deps now: P2-207
+- 2026-11-16 10:01 [P2-114] deps now: P2-207
+- 2026-11-16 10:01 [P2-117] deps now: P2-207
+- 2026-11-16 10:01 [P2-121] deps now: P2-207
+- 2026-11-16 10:01 [P2-124] deps now: P2-207
+- 2026-11-16 10:01 [P2-125] deps now: P2-207
+- 2026-11-16 10:01 [P2-127] deps now: P2-207
+- 2026-11-16 10:01 [P2-129] deps now: P2-207
+- 2026-11-16 10:01 [P2-142] deps now: P2-207
+- 2026-11-16 10:01 [P2-146] deps now: P2-207
+- 2026-11-16 10:01 [P2-187] deps now: P2-207
+- 2026-11-16 10:02 order set: P2-191, P2-190, P2-108, P2-189, P2-192, P2-193, P2-194, P2-195, P2-196, P2-197, P2-198, P2-199, P2-200, P2-201, P2-202, P2-203, P2-204, P2-205, P2-206, P2-207, P2-184, P2-208, P2-124, P2-125, P2-126, P2-127, P2-128, P2-129, P2-130, P2-131, P2-114, P2-097, P2-209, P2-132, P2-133, P2-134, P2-142, P2-210, P2-211, P2-212, P2-084, P2-083, P2-135, P2-136, P2-137, P2-138, P2-139, P2-140, P2-141, P2-143, P2-144, P2-145, P2-187, P2-146, P2-147, P2-148, P2-149, P2-150, P2-151, P2-152, P2-153, P2-115, P2-154, P2-155, P2-156, P2-064, P2-076, P2-121, P2-013, P2-157, P2-158, P2-159, P2-160, P2-161, P2-162, P2-163, P2-164, P2-165, P2-166, P2-213, P2-167, P2-168, P2-169, P2-170, P2-171, P2-172, P2-173, P2-174, P2-175, P2-176, P2-177, P2-178, P2-179, P2-180, P2-181, P2-182, P2-113, P2-079, P2-116, P2-112, P2-020, P2-111, P2-102, P2-101, P2-088, P2-087, P2-047, P2-040, P2-118
+- 2026-11-16 10:02 order set: P2-214, P2-099, P2-039
