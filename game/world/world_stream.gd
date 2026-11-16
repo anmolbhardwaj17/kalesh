@@ -29,6 +29,11 @@ const Infra := preload("res://world/systems/infra.gd")
 const PlotDress := preload("res://world/systems/plot_dress.gd")
 const Vegetation := preload("res://world/systems/vegetation.gd")
 const GreyEdges := preload("res://world/systems/grey_edges.gd")
+const GreyBuildings := preload("res://world/systems/grey_buildings.gd")
+const GreyPlaces := preload("res://world/systems/grey_places.gd")
+const GreyHud := preload("res://ui/grey_hud.gd")
+## The place list of the grey drivable test (P2-200, tools/fixtures/gen_grey_fly.mjs): x z world points.
+const GREY_PLACES := "res://data/grey_fly_places.json"
 const AccessWatch := preload("res://world/access_watch.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const Gps := preload("res://ui/gps.gd")
@@ -74,6 +79,11 @@ var booted := false
 var grey := false
 ## The grey world's edges (P2-193, game/world/systems/grey_edges.gd): exits, closures, gates, backdrop strips, the map edge.
 var grey_edges: Node3D = null
+## The grey test's pilot buildings behind the building key (P2-200, game/world/systems/grey_buildings.gd), its place
+## labels while flying (grey_places.gd) and its key help and map key (game/ui/grey_hud.gd).
+var grey_buildings: RefCounted = null
+var grey_places: Node3D = null
+var grey_hud: CanvasLayer = null
 var load_ms := 0
 ## The start: {pin, name, lane, pos: [x, y, z], heading, offM} (pin "" when the old start near India Gate was used).
 var spawn := {}
@@ -157,13 +167,20 @@ func setup(dir: String, build_landmarks := true) -> bool:
 ## (building shells of the pilot too, as plain grey boxes: their colliders are in the tiles), the tile colliders and
 ## the lane graph. No kits, plots, vegetation, landmarks, facade modules or rooms.
 func _setup_grey() -> void:
-	ground_roads = GroundRoads.new(self, TileMesh.grey_stand_ins())
-	ground_roads.skip = []
+	var grey_mats := TileMesh.grey_stand_ins()
+	ground_roads = GroundRoads.new(self, grey_mats)
+	ground_roads.skip = [GreyBuildings.MATERIAL]
+	# P2-200: the pilot's own buildings behind the building key, hidden at the start (the grey test is roads and
+	# terrain); their collider faces leave the physics space with them, so a hidden building is no invisible wall
+	grey_buildings = GreyBuildings.new(grey_mats, false)
 	colliders = Colliders.new(self)
+	colliders.split_material = GreyBuildings.MATERIAL
+	colliders.split_on = false
 	lanes = Lanes.new()
-	for sys: Object in [ground_roads, colliders, lanes]:
+	for sys: Object in [ground_roads, grey_buildings, colliders, lanes]:
 		core.register(sys)
 	add_child(core)
+	add_child(grey_buildings.root)
 	landmarks = Landmarks.new()
 	landmarks.setup(index, false)
 	add_child(landmarks)
@@ -171,6 +188,37 @@ func _setup_grey() -> void:
 	grey_edges.setup(index.folder, index.bake_hash)
 	add_child(grey_edges)
 	_lane_systems(index.folder)
+	grey_places = GreyPlaces.new()
+	grey_places.setup(self, fly_places().places)
+	add_child(grey_places)
+	grey_hud = GreyHud.new()
+	grey_hud.name = "GreyHud"
+	grey_hud.setup(self)
+	add_child(grey_hud)
+
+
+## The building key (P2-200): the pilot's own buildings drawn and solid (on), or neither.
+func grey_set_buildings(on: bool) -> void:
+	if grey_buildings == null:
+		return
+	grey_buildings.set_shown(on)
+	colliders.set_split(on)
+
+
+func grey_buildings_shown() -> bool:
+	return grey_buildings != null and grey_buildings.shown()
+
+
+## What state().grey reports (null outside the grey world): the building key, the place labels and the map key.
+func grey_info() -> Variant:
+	if not grey:
+		return null
+	return {"pivot": index.raw.get("offset", [0.0, 0.0]), "buildings": grey_buildings.info() if grey_buildings != null else null, "buildingColliders": colliders.split_info(),
+		"places": grey_places.info() if grey_places != null else null, "hud": grey_hud.info() if grey_hud != null else null}
+
+
+func tile_key(x: float, z: float) -> Vector2i:
+	return WorldFrame.tile_of(x, z)
 
 
 ## P2-045: the systems that read the lane graph and its access modes.
@@ -468,6 +516,10 @@ func fly_ground(x: float, z: float) -> float:
 
 
 func fly_places() -> Dictionary:
+	if _fly_places.is_empty() and grey:
+		# P2-200: the grey test's own list (x z world points from the final road map), no spawn pins
+		var inside_grey := func(x: float, z: float) -> bool: return index.has(WorldFrame.tile_of(x, z))
+		_fly_places = FlyPlaces.resolve(FlyPlaces.load_file(GREY_PLACES), {}, Callable(), inside_grey)
 	if _fly_places.is_empty():
 		var to_world := func(lat: float, lon: float) -> Dictionary: return frame.geo_to_world(lat, lon)
 		var inside := func(x: float, z: float) -> bool: return index.has(WorldFrame.tile_of(x, z))
