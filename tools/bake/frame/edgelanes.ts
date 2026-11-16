@@ -5,6 +5,11 @@
 export interface BuiltLane {
   id: string;
   kind: 'lane' | 'path';
+  /** The lane or junction path this piece is a part of, and its number along it. */
+  of: string;
+  part: number;
+  /** A lane both ways (the one lane of a narrow street): `back` lists what follows at its near end. */
+  both: boolean;
   cls: string;
   widthM: number;
   layer: number;
@@ -126,13 +131,13 @@ export class LaneGrid {
 }
 
 /** The lanes of decoded tiles in world metres (tile lane points are metres from the tile origin). */
-export function worldLanes(tiles: Iterable<{ origin: [number, number, number]; lanes?: { id: string; kind: 'lane' | 'path'; cls: string; widthM: number; layer: number; modes?: string[]; next: string[]; back?: string[]; pts: number[] }[] }>): BuiltLane[] {
+export function worldLanes(tiles: Iterable<{ origin: [number, number, number]; lanes?: { id: string; kind: 'lane' | 'path'; of?: string; part?: number; cls: string; widthM: number; layer: number; modes?: string[]; next: string[]; back?: string[]; pts: number[] }[] }>): BuiltLane[] {
   const out: BuiltLane[] = [];
   for (const t of tiles) {
     const [ox, oy, oz] = t.origin;
     for (const l of t.lanes ?? []) {
       const pts = l.pts.map((v, i) => Math.round((v + (i % 3 === 0 ? ox : i % 3 === 1 ? oy : oz)) * 1000) / 1000);
-      out.push({ id: l.id, kind: l.kind, cls: l.cls, widthM: l.widthM, layer: l.layer, modes: l.modes ?? ['car', 'auto', 'two_wheeler', 'cycle', 'foot'], next: l.next, back: l.back ?? [], pts });
+      out.push({ id: l.id, kind: l.kind, of: l.of ?? l.id, part: l.part ?? 0, both: l.back !== undefined, cls: l.cls, widthM: l.widthM, layer: l.layer, modes: l.modes ?? ['car', 'auto', 'two_wheeler', 'cycle', 'foot'], next: l.next, back: l.back ?? [], pts });
     }
   }
   return out;

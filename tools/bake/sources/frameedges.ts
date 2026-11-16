@@ -7,7 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { P2 } from '../geom.ts';
-import { edgeCheck, reachCheck } from '../frame/edgechecks.ts';
+import { framePieceKeys, lanePieceIndex, splitAtStatusCuts } from '../frame/designreach.ts';
+import type { DesignPiece } from '../frame/designreach.ts';
+import { edgeCheck, openMouths, reachCheck } from '../frame/edgechecks.ts';
 import { LaneGrid, worldLanes } from '../frame/edgelanes.ts';
 import { EDGE_MATS, STRIP_MATS, buildEdgeLayer } from '../frame/edges.ts';
 import type { EdgeFile, EdgeLayer, EdgeNetwork } from '../frame/edges.ts';
@@ -103,7 +105,8 @@ export interface EdgeBakeResult {
   summary: Record<string, unknown>;
 }
 
-export function bakeFrameEdges(root: string, log: (line: string) => void = (l) => console.log(l)): EdgeBakeResult {
+/** `dry`: build and check, write nothing (`node tools/bake/sources/frameedges.ts --dry`: the numbers of a rule being tried). */
+export function bakeFrameEdges(root: string, log: (line: string) => void = (l) => console.log(l), dry = false): EdgeBakeResult {
   const t0 = performance.now();
   const districts = readJson<{ stages: Record<string, { tiles: string; network: string; design: string }> }>(path.join(root, 'harness', 'data', 'districts.json'));
   const def = districts.stages['frame'];
@@ -128,9 +131,20 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     // only the lanes are kept
     decoded.push({ ...c, meshes: [], colliders: [], placements: [] });
   }
-  const lanes = worldLanes(decoded);
+  // the design piece of every built lane piece: the strips of the two lane models and the frame's repaired graph
+  const stage = (name: string, file: string): string => path.join(root, (districts.stages[name] as unknown as { dataDir: string }).dataDir, file);
+  const pilotStage = (def as unknown as { joins: string }).joins;
+  const stripEdges = (file: string): string[] => (fs.existsSync(file) ? readJson<{ strips: { edge: string }[] }>(file).strips.map((s) => s.edge) : []);
+  const frameGraph = stage('frame', 'graph_repaired.json');
+  const frameEdges = new Map((fs.existsSync(frameGraph) ? readJson<{ edges: { id: string; pieces: { way: string }[] }[] }>(frameGraph).edges : []).map((e) => [e.id, e.pieces.map((p) => p.way.replace(/^frame\//, ''))]));
+  const pieces = (net as unknown as { pieces: DesignPiece[] }).pieces;
+  const offset0: P2 = offset;
+  const laneSrc = { pilotStrips: stripEdges(stage(pilotStage, 'lanes.json')), frameStrips: stripEdges(stage('frame', 'lanes.json')), frameEdges, offset: offset0 };
+  // a lane piece that runs from an open piece of its road into a shut one is cut there
+  const tileLanes = worldLanes(decoded);
+  const lanes = splitAtStatusCuts(tileLanes, pieces, laneSrc);
   const grid = new LaneGrid(lanes);
-  log(`[edges] ${index.tiles.length} tiles read in ${Math.round(performance.now() - t0)} ms: ${lanes.length} lane pieces`);
+  log(`[edges] ${index.tiles.length} tiles read in ${Math.round(performance.now() - t0)} ms: ${tileLanes.length} lane pieces, ${lanes.length - tileLanes.length} cuts where a road passes from an open piece to a shut one`);
   const groundY = (x: number, z: number): number => {
     const tx = Math.floor(x / TILE);
     const tz = Math.floor(z / TILE);
@@ -154,15 +168,58 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     });
     return ws > 0 ? s / ws : NaN;
   };
-  const layer = buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, pilotSrc: 'baked pilot' });
   const ring = edge.polygon.map((q) => ({ x: q[0] * 1000 + offset.x, z: -q[1] * 1000 + offset.z }));
   const blocks = readJson<{ blocks: { id: string; tiles: string[] }[] }>(path.join(root, 'harness', 'design', 'map', 'block_sheet.json')).blocks;
   const ends = readJson<{ ends: { at: [number, number] }[] }>(path.join(root, def.design, 'road_ends.json')).ends.map((e) => ({ x: e.at[0] * 1000 + offset.x, z: -e.at[1] * 1000 + offset.z }));
-  const reach = reachCheck({ layer, grid, ring, offset, blocks, roadEnds: ends });
+  const pieceOf = lanePieceIndex(lanes, pieces, laneSrc);
+  const design = { nodes: (net as unknown as { nodes: unknown[] }).nodes, pieces, pieceOf, pieceIndex: (ls: Parameters<typeof lanePieceIndex>[0]) => lanePieceIndex(ls, pieces, laneSrc) };
+  // a lane of an open road, or a lane with no road of its own (the strip inside a split or a merge joins the roads
+  // round it: a closure across it shut the main road at the Tilak Marg merge)
+  const openRoad = (i: number): boolean => {
+    const p = pieces[pieceOf[i] as number];
+    return p === undefined ? (lanes[i] as { kind: string }).kind === 'lane' : p.status === 'open' || p.status === 'drive';
+  };
+  // a junction path is open when it leads from a lane of an open road onto one: a turn of the roads that meet there
+  // (a path into a shut arm is what a closure may stand across)
+  const laneAt = new Map(lanes.map((l, i) => [l.id, i]));
+  const openMove = new Uint8Array(lanes.length);
+  lanes.forEach((l, i) => {
+    if (l.kind !== 'lane' || !openRoad(i)) return;
+    for (const n of [...l.next, ...l.back]) {
+      let j = laneAt.get(n);
+      const chain: number[] = [];
+      for (let guard = 0; guard < 64 && j !== undefined && (lanes[j] as { kind: string }).kind === 'path'; guard++) {
+        chain.push(j);
+        j = (lanes[j] as { next: string[] }).next.map((x) => laneAt.get(x)).find((x) => x !== undefined);
+      }
+      if (j !== undefined && chain.length && openRoad(j)) for (const c of chain) openMove[c] = 1;
+    }
+  });
+  const openLane = (i: number): boolean => ((lanes[i] as { kind: string }).kind === 'path' ? openMove[i] === 1 : openRoad(i));
+  // road ends listed by hand with their reason (roads/grey_repairs.json): what stands there in the built world that
+  // the design's own list of road ends does not hold
+  const repairsFile = path.join(root, def.design, 'grey_repairs.json');
+  const listedEnds = (fs.existsSync(repairsFile) ? (readJson<{ roadEnds?: { at: [number, number]; reason: string }[] }>(repairsFile).roadEnds ?? []) : []).map((e) => ({ x: e.at[0], z: e.at[1], reason: e.reason }));
+  // a design piece the frame bake could not build because it lies inside the pilot (a U-turn gap, an added lane, a
+  // join piece: frame_bake.json pieces.notBuilt) leaves the roads it joins cut at its two ends: listed there by rule
+  {
+    const builtKeys = new Set<string>();
+    for (const ks of frameEdges.values()) for (const k of ks) builtKeys.add(k);
+    if (builtKeys.size) for (const [k, pi] of framePieceKeys(pieces)) {
+      const p = pieces[pi] as DesignPiece;
+      if (builtKeys.has(k) || (p.status !== 'open' && p.status !== 'drive')) continue;
+      for (const q of [p.pts[0], p.pts[p.pts.length - 1]] as [number, number][]) listedEnds.push({ x: q[0] * 1000 + offset.x, z: -q[1] * 1000 + offset.z, reason: `the design's ${p.src} ${k} lies inside the pilot and is not built (the pilot is not rebuilt in the grey test): the roads it joins are cut here` });
+    }
+  }
+  // the layer as the data gives it, then a gate at every mouth of a shut road that it leaves open (rule 22.6)
+  const first = buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, pilotSrc: 'baked pilot', openLane });
+  const mouthGates = openMouths({ layer: first, grid, ring, offset, blocks, roadEnds: ends, design, roads: 'built' });
+  const layer = mouthGates.length ? buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, pilotSrc: 'baked pilot', openLane, mouthGates }) : first;
+  log(`[edges] ${mouthGates.length} mouths of shut roads had no barrier across them: a gate at each`);
+  const reach = reachCheck({ layer, grid, ring, offset, blocks, roadEnds: ends, design, roads: 'built', listedEnds });
   const edgeRes = edgeCheck(layer);
-  // the same walk with no barrier at all: what the lane graph of the tiles gives by itself
-  const bare = reachCheck({ layer: { ...layer, sites: [] }, grid, ring, offset, blocks, roadEnds: ends });
-  const lean = (r: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(r['modes'] as Record<string, Record<string, unknown>>).map(([m, v]) => [m, { parts: v['parts'], main: v['main'], outsideMainKm: (v['outsideMain'] as { km: unknown }).km, blocks: (v['blocks'] as { reached: number }).reached }]));
+  // the same walk on the roads the design leaves open, with no barrier read: the lane graph of the tiles against the design
+  const bare = reachCheck({ layer, grid, ring, offset, blocks, roadEnds: ends, design, roads: 'design', listedEnds });
   const count = (k: string): number => layer.sites.filter((s) => s.kind === k).length;
   const sites = layer.sites;
   const worst = (k: string): number => Math.max(0, ...sites.filter((s) => s.kind === k).map((s) => s.offM));
@@ -170,6 +227,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   const summary = {
     counts: {
       exits: { built: count('exit'), data: net.exits.length }, closedArms: { built: count('arm'), data: net.closedArms.length, withReasonText: layer.labels.filter((l) => sites[l.site]?.kind === 'arm').length },
+      mouthGates: { built: count('mouth'), _doc: 'Gates the bake adds by rule 22.6 where a lane of an open road leads onto a lane of a shut road (backdrop, set, closed) and no closure of the data stands across that mouth.', byStatus: tally(sites.filter((s) => s.kind === 'mouth').map((s) => s.status ?? '')) },
       closures: { built: count('closure'), data: net.closures.length, byBarrier: tally(sites.filter((s) => s.kind === 'closure').map((s) => s.barrier)), sets: sites.filter((s) => s.set).length }, gates: { built: count('gate'), data: net.gates.length },
       edgeCrossings: count('edge'), boxes: layer.boxes.length, colliders: layer.boxes.filter((b) => b.collide).length, strips: tally(layer.strips.map((s) => s.mat)), labels: layer.labels.length, noHeight: layer.noHeight, noHeightAt: layer.noHeightAt,
     },
@@ -179,26 +237,26 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
       over2m: sites.filter((s) => s.kind !== 'edge' && s.offM > 2).map((s) => ({ id: s.id, kind: s.kind, offM: s.offM, why: s.kind === 'closure' || s.kind === 'arm' ? 'slid into its arm, off the road it meets' : s.kind === 'exit' ? 'the booth row is centred on the carriageways' : 'the gateway stands on the road beside its spot' })).slice(0, 200),
       over2mCount: sites.filter((s) => s.kind !== 'edge' && s.offM > 2).length,
     },
-    acrossARoad: { _doc: 'Barriers still across a lane of another road on their level after sliding 24 m into their arm (must be 0).', count: notClear.length, list: notClear.map((s) => ({ id: s.id, kind: s.kind, x: s.x, z: s.z, arm: s.arm, status: s.status })) },
+    acrossARoad: { _doc: 'Side closures that found no place on their arm (44 m in from the junction) clear of the lanes and turns of open roads. They are not built where the data lists them, since a barrier there would shut a road the design leaves open; where the arm has built lanes its mouth gets a gate of rule 22.6 (counts.mouthGates). Must be 0: each is a closure whose arm is too short or squeezed between open roads, for the map data to mend.', count: notClear.length, list: notClear.map((s) => ({ id: s.id, kind: s.kind, x: s.x, z: s.z, arm: s.arm, status: s.status })) },
   };
   const report = {
     _doc: 'The grey test\'s edges (P2-193, tools/bake/sources/frameedges.ts): the edge layer built from roads/final_network.json and roads/edge.json on the frame tile folder, and its checks. World metres (x east, z south). The push test of the game (scenario grey_edges_push) adds what a scripted car, auto, two-wheeler and walker do at the exits, closed arms and sampled closures.',
     made: new Date().toISOString().slice(0, 10), bakeHash: index.bakeHash, network: { file: def.network, draft: net.draft },
-    ...summary, roadUnderGround: underRec(under), edge: edgeRes, reach, reachWithNoBarriers: { _doc: 'The same reach walk on the tiles\' lanes with no barrier: the lane graph\'s own parts, to tell what the barriers shut from what the lane graph splits by itself.', modes: lean(bare) },
-    byDesign: { _doc: 'One-way pieces the design lists as by design at the exits and closed arms (final_network.json checks.networks).', car: (net as unknown as { checks: { networks: Record<string, { oneWayTrapKmByDesign: number }> } }).checks.networks['car']?.oneWayTrapKmByDesign ?? null, auto: (net as unknown as { checks: { networks: Record<string, { oneWayTrapKmByDesign: number }> } }).checks.networks['auto']?.oneWayTrapKmByDesign ?? null, scooter: (net as unknown as { checks: { networks: Record<string, { oneWayTrapKmByDesign: number }> } }).checks.networks['scooter']?.oneWayTrapKmByDesign ?? null },
+    ...summary, roadUnderGround: underRec(under), edge: edgeRes, laneGraph: bare, reach,
     sites,
   };
   const file = path.join(dir, 'edges.json');
+  if (dry) return { file, report: '', layer, summary: { ...summary, roadUnderGround: underRec(under), laneGraph: bare, reach } };
   const mats = (k: readonly string[]): Map<string, number> => new Map(k.map((m, i) => [m, i]));
   const bm = mats(EDGE_MATS);
   const sm = mats(STRIP_MATS);
   fs.writeFileSync(file, JSON.stringify({
-    _doc: 'The edge layer of the grey world (P2-193, tools/bake/sources/frameedges.ts; game/world/systems/grey_edges.gd). World metres. boxes: [x, y (foot), z, yaw, w, h, d, mat, flags (1 collides, 2 opens with the sets), site]; local +X runs along (cos yaw, -sin yaw). strips: flat bands on the ground {mat, w, pts: [x, y, z, ...]}. labels: floating text. sites: what each group is.',
+    _doc: 'The edge layer of the grey world (P2-193, tools/bake/sources/frameedges.ts; game/world/systems/grey_edges.gd). World metres. boxes: [x, y (foot), z, yaw, w, h, d, mat, flags (1 collides, 2 opens with the sets), site]; local +X runs along (cos yaw, -sin yaw). strips: flat bands on the ground {mat, w, pts: [x, y, z, ...], ws: the width at every point where it tapers}. labels: floating text. sites: what each group is (stops false: nothing is built that stops anyone, a gateway or a closure that found no place clear of open roads).',
     version: 1, bakeHash: index.bakeHash, mats: EDGE_MATS, stripMats: STRIP_MATS,
     boxes: layer.boxes.map((b) => [b.x, b.y, b.z, b.yaw, b.w, b.h, b.d, bm.get(b.mat) ?? 0, (b.collide ? 1 : 0) | (b.site >= 0 && sites[b.site]?.set ? 2 : 0), b.site]),
-    strips: layer.strips.map((s) => ({ mat: sm.get(s.mat) ?? 0, w: s.widthM, site: s.site, pts: s.pts })),
+    strips: layer.strips.map((s) => ({ mat: sm.get(s.mat) ?? 0, w: s.widthM, site: s.site, pts: s.pts, ...(s.ws ? { ws: s.ws } : {}) })),
     labels: layer.labels,
-    sites: sites.map((s) => ({ id: s.id, kind: s.kind, name: s.name, barrier: s.barrier, x: s.x, y: s.y, z: s.z, dir: s.dir, w: s.widthM, set: s.set, at: s.at ?? '' })),
+    sites: sites.map((s) => ({ id: s.id, kind: s.kind, name: s.name, barrier: s.barrier, x: s.x, y: s.y, z: s.z, dir: s.dir, w: s.widthM, set: s.set, stops: s.stops, at: s.at ?? '' })),
   }));
   const reportFile = path.join(root, 'harness', 'reports', 'greytest', 'edge_reach.json');
   fs.mkdirSync(path.dirname(reportFile), { recursive: true });
@@ -214,7 +272,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   }
   log(`[edges] road faces under the ground: ${under.points} points in ${under.tiles.length} tiles`);
   log(`[edges] ${layer.boxes.length} boxes, ${layer.strips.length} strips, ${layer.labels.length} labels, ${sites.length} sites in ${Math.round(performance.now() - t0)} ms; ${path.relative(root, file)} and ${path.relative(root, reportFile)}`);
-  return { file, report: reportFile, layer, summary: { ...summary, roadUnderGround: underRec(under) } };
+  return { file, report: reportFile, layer, summary: { ...summary, roadUnderGround: underRec(under), laneGraph: bare, reach } };
 }
 
 function underRec(u: { points: number; tiles: { tile: string; points: number; first: unknown[] }[] }): Record<string, unknown> {
@@ -232,6 +290,20 @@ function tally(list: readonly string[]): Record<string, number> {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-  const r = bakeFrameEdges(root);
-  console.log(JSON.stringify(r.summary, null, 1).slice(0, 4000));
+  // --push <verify report>: the results of scenario grey_edges_push into edge_reach.json `push`, nothing else done
+  const pushAt = process.argv.indexOf('--push');
+  if (pushAt > 0) {
+    const src = readJson<{ commit?: string; scenarios: Record<string, { ok: boolean; summary?: { tally: Record<string, number>; results: unknown[] } }> }>(path.resolve(process.argv[pushAt + 1] as string));
+    const sc = src.scenarios['grey_edges_push'];
+    if (!sc?.summary) throw new Error('the verify report holds no grey_edges_push summary');
+    const file = path.join(root, 'harness', 'reports', 'greytest', 'edge_reach.json');
+    const rep = readJson<Record<string, unknown>>(file);
+    rep['push'] = { _doc: `Scenario grey_edges_push (harness/verify/scripts/grey_edges_push.js), ${new Date().toISOString().slice(0, 10)}, on bake ${String(rep['bakeHash'])}: car, auto, scooter and walker pushed with real inputs at the exits, closed arms, 40 sampled closures and the edge wall points. held: stopped at the barrier; short: never came within 5 m of it (stopped first by a kerb, a median or a pillar); passed through: more than 0.5 m past the line.`, ok: sc.ok, tally: sc.summary.tally, results: sc.summary.results };
+    fs.writeFileSync(file, JSON.stringify(rep, null, 1) + '\n');
+    console.log(`push results written: ${JSON.stringify(sc.summary.tally)}`);
+    process.exit(0);
+  }
+  const r = bakeFrameEdges(root, undefined, process.argv.includes('--dry'));
+  const s = r.summary as unknown as { counts: unknown; acrossARoad: { count: number; list: { id: string }[] }; reach: { bareStubs: { count: number }; modes: Record<string, { main: { km: number }; designMain: { notReached: { pieces: number; pieceKm: number; laneKm: number; byWhy: unknown } }; shutInTheDesign: { reachedKm: number }; blocks: { reached: number } }> }; laneGraph: { modes: Record<string, { designMain: { notReached: { pieces: number; pieceKm: number; laneKm: number } } }> } };
+  console.log(JSON.stringify({ acrossARoad: [s.acrossARoad.count, s.acrossARoad.list.map((x) => x.id).join(' ')], bareStubs: s.reach.bareStubs.count, laneGraph: Object.fromEntries(Object.entries(s.laneGraph.modes).map(([m, v]) => [m, [v.designMain.notReached.pieces, v.designMain.notReached.pieceKm, v.designMain.notReached.laneKm]])), withBarriers: Object.fromEntries(Object.entries(s.reach.modes).map(([m, v]) => [m, { mainKm: v.main.km, notReached: [v.designMain.notReached.pieces, v.designMain.notReached.pieceKm, v.designMain.notReached.laneKm], shutInTheDesignReachedKm: v.shutInTheDesign.reachedKm, blocks: v.blocks.reached }])), byWhyCar: s.reach.modes['car']?.designMain.notReached.byWhy }, null, 1).slice(0, 6000));
 }

@@ -18,7 +18,9 @@ const all = (await D.city('edges', {})).sites;
 const exits = all.filter((s) => s.kind === 'exit');
 const arms = all.filter((s) => s.kind === 'arm');
 const walls = all.filter((s) => s.kind === 'wall');
-const closures = all.filter((s) => s.kind === 'closure' && !s.set).filter((_, i) => i % 55 === 0).slice(0, 40);
+// only closures that are built to stop (stops false: the closure found no place clear of open roads and is listed in
+// edge_reach.json acrossARoad; its mouth has a rule 22.6 gate instead)
+const closures = all.filter((s) => s.kind === 'closure' && !s.set && s.stops !== false).filter((_, i) => i % 55 === 0).slice(0, 40);
 const heading = (d) => Math.atan2(d[0], -d[1]);
 const ready = async (label) => {
   await S.until(() => { const w = D.state().world; return w.ready && w.queue.attach === 0 && w.queue.reading === 0; }, { sim: 40, label });
@@ -47,7 +49,8 @@ try {
       const back = mode === 'foot' ? 6 : 14;
       const start = [s.x - s.dir[0] * back, s.y + 1, s.z - s.dir[1] * back];
       if (mode === 'foot') {
-        await D.teleport([start[0], start[1], start[2], heading(s.dir)]);
+        // the car waits 12 m behind the walker's start, on the same road: the walker is staged on the car's level
+        await D.teleport([start[0] - s.dir[0] * 12, start[1], start[2] - s.dir[1] * 12, heading(s.dir)]);
         await ready(`${s.id}: tiles`);
         const st = await D.foot('stage', { x: start[0], z: start[2], h: (heading(s.dir) * 180) / Math.PI });
         if (!st || D.state().player.mode !== 'foot') { problems.push(`${s.id}: the walker could not be staged (${JSON.stringify(st).slice(0, 120)})`); continue; }

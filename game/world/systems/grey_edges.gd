@@ -154,6 +154,8 @@ func _build_strips(mats: Array, list: Array) -> void:
 			per[key] = {"mat": mat, "v": PackedVector3Array()}
 		var v: PackedVector3Array = per[key].v
 		var hw := float(st.w) * 0.5
+		# a strip that tapers (a closed arm's mouth starting on the built road's own edges) gives its width per point
+		var ws: Array = st.get("ws", [])
 		# one ribbon: each point's two edge vertices are shared by the segments either side (a mitre, capped at
 		# twice the half width in a sharp bend), so the edges run on without notches
 		var c: Array[Vector3] = []
@@ -171,9 +173,10 @@ func _build_strips(mats: Array, list: Array) -> void:
 				t = d1 if d1.length() > 0.01 else d0
 			t = t.normalized()
 			var nrm := Vector3(-t.z, 0.0, t.x)
-			var k := hw
+			var h := float(ws[i]) * 0.5 if ws.size() == n else hw
+			var k := h
 			if i > 0 and i < n - 1 and d1.length() > 0.01:
-				k = minf(hw * 2.0, hw / maxf(0.5, nrm.dot(Vector3(-d1.normalized().z, 0.0, d1.normalized().x))))
+				k = minf(h * 2.0, h / maxf(0.5, nrm.dot(Vector3(-d1.normalized().z, 0.0, d1.normalized().x))))
 			left.append(c[i] - nrm * k)
 			right.append(c[i] + nrm * k)
 		for i in n - 1:
@@ -253,7 +256,7 @@ func info() -> Dictionary:
 	return {"file": file, "bakeHash": bake_hash, "error": error, "boxes": boxes, "colliders": colliders, "strips": strips, "labels": labels, "sites": kinds, "setsOpen": sets_open}
 
 
-## Sites of one kind (or all), nearest `near` first when given: [{id, kind, name, barrier, x, y, z, dir, w, set, at, distM}].
+## Sites of one kind (or all), nearest `near` first when given: [{id, kind, name, barrier, x, y, z, dir, w, set, stops, at, distM}].
 func find(kind: String, near: Variant, limit: int) -> Array:
 	var out := []
 	for s: Variant in sites:
