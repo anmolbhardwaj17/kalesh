@@ -1404,3 +1404,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 21:25 mentor message mmwj4noc9 handled: Done: idle slots ran the system fixes (P2-124, P2-097, P2-142, P2-114, P2-129, P2-130, P2-132; P2-131 running).
 - 2026-11-16 21:25 [P2-221] added: inbox-ack accepts an id that is not in the inbox
 - 2026-11-16 21:26 [P2-220] model: opus
+- 2026-11-16 21:26 mentor message mmwjg4263 handled: P2-220 runs on Opus, not Fable: it needs good judgement, not a core system build; Fable stays for the map.
