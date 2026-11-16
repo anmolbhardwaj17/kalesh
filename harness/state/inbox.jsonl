@@ -492,3 +492,4 @@
 {"id":"mmwiy44dz","ts":"2026-11-16T07:32:15.287Z","text":"So the grey test should test the terrain based on altitude, how roads are set up, is everything okay, time taken from one end to the other. That was the main goal of the grey test for us.","source":"interview"}
 {"id":"mmwiy840d","ts":"2026-11-16T07:35:21.421Z","text":"A boat chase scene can be nice if it is built properly, that's my opinion; we can test it on that basis. The Windows test build: later, not right now.","source":"interview"}
 {"id":"mmwiz4nls","ts":"2026-11-16T08:00:39.809Z","text":"Go through the images, 3D models, voices and other tabs in Needs you; remove what we don't need, what's old or not necessary, or needs updating.","source":"terminal"}
+{"id":"mmwj4noc9","ts":"2026-11-16T10:35:25.305Z","text":"Yes, start them: use the idle builder slots for the audit's system fixes (tool and rule changes only) while I'm out.","source":"interview"}

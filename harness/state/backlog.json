@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-16T10:34:50.906Z",
+  "updated": "2026-11-16T10:35:25.708Z",
   "phases": [
     {
       "id": "P0",
@@ -6118,9 +6118,7 @@
         "the change is journaled; task.mjs help lists phase-edit",
         "npm test and verify --quick green"
       ],
-      "deps": [
-        "P2-207"
-      ],
+      "deps": [],
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
@@ -6873,9 +6871,7 @@
       "accept": [
         "Three task branches merged in a row with no state file conflicts; no status or note lost (test)"
       ],
-      "deps": [
-        "P2-207"
-      ],
+      "deps": [],
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
@@ -7123,9 +7119,7 @@
         "The dashboard lists not-enforced and pending rules with their task ids",
         "npm test and verify --quick green"
       ],
-      "deps": [
-        "P2-207"
-      ],
+      "deps": [],
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
@@ -7195,9 +7189,7 @@
         "No two current decisions contradict; the summary lists each pair resolved and which line won",
         "The honest ceiling sentence is in current decisions.md with its date"
       ],
-      "deps": [
-        "P2-207"
-      ],
+      "deps": [],
       "agent": "planner",
       "priority": 1,
       "kind": "feature",
@@ -7242,9 +7234,7 @@
         "The dashboard shows a Debt list with the 13 and their follow-ups",
         "npm test and quick green"
       ],
-      "deps": [
-        "P2-207"
-      ],
+      "deps": [],
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
@@ -7559,9 +7549,7 @@
         "The dashboard Processes view shows purpose and age for each entry",
         "task.mjs done runs the reaper; npm test and quick green"
       ],
-      "deps": [
-        "P2-207"
-      ],
+      "deps": [],
       "agent": "builder",
       "priority": 1,
       "kind": "feature",

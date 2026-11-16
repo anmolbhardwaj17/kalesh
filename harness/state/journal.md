@@ -1336,3 +1336,12 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 14:48 [P2-193] start (attempt 1): Grey test 3: exits, closed arms, side closures and backdrop lanes; the map edge and reach checks
 - 2026-11-16 14:48 [P2-189] start (attempt 1): Fly mode: Pragati Maidan jump under 3 s, and restore the 3 s limit in the scenario
 - 2026-11-16 16:04 [P2-194] edited: accept+
+- 2026-11-16 16:05 [P2-127] deps now: -
+- 2026-11-16 16:05 [P2-129] deps now: -
+- 2026-11-16 16:05 [P2-130] deps now: P2-129
+- 2026-11-16 16:05 [P2-131] deps now: P2-130, P2-124
+- 2026-11-16 16:05 [P2-114] deps now: -
+- 2026-11-16 16:05 [P2-097] deps now: -
+- 2026-11-16 16:05 [P2-124] deps now: -
+- 2026-11-16 16:05 [P2-132] deps now: P2-130
+- 2026-11-16 16:05 [P2-142] deps now: -
