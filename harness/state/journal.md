@@ -1435,3 +1435,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-16 23:48 [P2-226] start (attempt 1): Grey drive stalls of 35 to 54 ms outside the game's own work; place labels pile up at the horizon
 - 2026-11-17 00:03 mentor message mmwjlpkdd handled: Reverted the carousel (PR 146); the Overview is back to the one-screen strip with the live shots below.
 - 2026-11-17 00:03 [P2-227] added: Overview: grey test, builders with processes, and debt as stacked rows at body size; 8 shots per lane; no carousel (type tooling)
+- 2026-11-17 00:04 [P2-227] start (attempt 1): Overview: grey test, builders with processes, and debt as stacked rows at body size; 8 shots per lane; no carousel
