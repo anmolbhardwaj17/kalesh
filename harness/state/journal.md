@@ -1767,3 +1767,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:56 mentor message mmwkjrd9j handled: Agreed: the river bed gets a smooth slope into the ground in the one bake; raised road sides wait for the real road build (P2-240 parked); Tilak, CP ramp and Kashmere Gate fixed by hand in P2-234.
 - 2026-11-17 15:56 mentor message mmwkjrr4r handled: Yes: the bend the map rule is in MAP_REPAIR.md and decisions.md, the list is BENT_MAP.md, and P2-239 builds its check.
 - 2026-11-17 15:56 mentor message mmwkjsiic handled: Your instinct is right: one ground everything sits in, shared edges welded, and a short skirt under edges as a safety net. Added to P2-243.
+- 2026-11-17 15:58 mentor message mmwkju1mv handled: About 22 hours of work, so ready around Thursday morning 19 Nov (IST): P2-218 3 h, one bake 8 to 10 h with the Mehmaanpur redraw beside it, height zero points 2 to 3 h, final run 4 to 6 h, handover 1 h.
