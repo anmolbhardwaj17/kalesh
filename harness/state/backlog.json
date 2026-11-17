@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T19:36:50.371Z",
+  "updated": "2026-11-17T19:36:53.517Z",
   "phases": [
     {
       "id": "P0",
@@ -11593,15 +11593,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Run after P2-218 (edge finish and the Loha Pul rail rebake): the drives and checks must run on the final bake.",
         "From P2-238: (1) re-drive S047 Aurobindo Marg (stuck 5 drives on the old frame, not re-driven since); (2) end to end trip01 and trip02 stuck at Mehmaanpur on the old frame: if they stick there on the final bake, that is a known spot with fix task P2-239 (cap of 2026-11-17), not a repair here; (3) drives.json of P2-194 sits only in .worktrees/lane2, write the new one to the main checkout's harness/reports/greytest."
       ],
       "created": "2026-11-17T05:36:01.754Z",
       "type": "map",
-      "model": "opus"
+      "model": "opus",
+      "started": "2026-11-17T19:36:53.517Z"
     },
     {
       "id": "P2-233",
