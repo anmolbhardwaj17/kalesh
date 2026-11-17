@@ -1823,3 +1823,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 22:22 mentor message mmwkxks0m handled: Plan listed in the terminal.
 - 2026-11-17 22:54 mentor message mmwkypkou handled: Yes, a fair amount: each update wakes me and resends this long conversation. Offered to cut the watch to results only (pass or fail, new bake).
 - 2026-11-17 22:55 mentor message mmwkyq7yv handled: Discussed in the terminal: this terminal runs on Opus, not Fable; the Fable spend is the builders (P2-218 round 2, P2-243 runs 1 and 2). Proposed: let P2-243 finish (mostly waiting on checks now), then no new Fable run without your OK. Nothing changed.
+- 2026-11-17 22:55 mentor message mmwkyqgqr handled: Watch removed. Updates only when you ask or when a builder reports.
