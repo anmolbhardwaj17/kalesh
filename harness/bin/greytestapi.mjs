@@ -207,6 +207,24 @@ export function playCopy(root) {
   return { sha: cur.sha, subject: entry.subject || cur.subject || '', builtAt: entry.builtAt || cur.builtAt || null, frame: entry.frame || cur.frame || null, dir };
 }
 
+/**
+ * The known spots of the grey test (P2-232, owner 2026-11-17 cap): a place the final run found wrong and left for its
+ * fix task, from greytest_page.json `known` ({name, x, z, what, task, from}). Each gets the nearest place of the fly
+ * list within KNOWN_NEAR_M as its jump, so the owner can fly there and look. Sorted by task, then name.
+ */
+export const KNOWN_NEAR_M = 800;
+export function knownSpots(list, places, jump) {
+  return (list || []).map((k) => {
+    let near = null;
+    for (const p of places) {
+      const m = Math.hypot(p.x - k.x, p.z - k.z);
+      if (m <= KNOWN_NEAR_M && (!near || m < near.m)) near = { id: p.id, name: p.name || p.id, m: Math.round(m) };
+    }
+    const j = near ? jump(near.id) : null;
+    return { name: k.name, x: Math.round(k.x), z: Math.round(k.z), what: k.what || '', task: k.task || 'P2-234', from: k.from || '', kind: k.kind || '', near: near && j ? { ...near, jump: j } : null };
+  }).sort((a, b) => a.task.localeCompare(b.task) || a.name.localeCompare(b.name));
+}
+
 /** Everything the page shows. `inboxFile`: where the answers are read from. */
 export function greytestData(root, { inboxFile = null } = {}) {
   const roots = reportRoots(root, REPORTS);
@@ -232,6 +250,7 @@ export function greytestData(root, { inboxFile = null } = {}) {
   const target = page.chase?.targetS || [60, 120];
   const chase = (page.chase?.ids || []).map((id) => byId.get(id)).filter(Boolean).map((r) => ({ ...r, lapS: r.driven?.s ?? null, inTarget: r.driven?.s != null ? r.driven.s >= target[0] && r.driven.s <= target[1] : null }));
   const spots = (page.spots || []).map((s) => { const p = places.find((x) => x.id === s.id); return { ...s, name: p?.name || s.id, x: p ? Math.round(p.x) : null, z: p ? Math.round(p.z) : null, jump: jump(s.id) }; });
+  const known = knownSpots(page.known, places, jump);
   const steps = (page.steps || []).map((s) => ({ ...s, text: String(s.text).replace(/\{jump:([a-z0-9_]+)\}/g, (_, id) => { const j = jump(id); return j ? j.text : id; }) }));
   const checks = normalChecks(checksRaw);
   const answers = inboxFile ? readAnswers(inboxFile) : [];
@@ -244,7 +263,7 @@ export function greytestData(root, { inboxFile = null } = {}) {
     chase: { targetS: target, rows: chase, note: page.chase?._doc || '' },
     checks: { ...checks, expected: stage4Checks(text(path.join(root, STAGE4))) },
     questionsOpen: openQuestions(text(path.join(root, FINAL_MAP))),
-    walls, spots,
+    walls, spots, known,
     questions: page.questions || [], answers,
   };
 }

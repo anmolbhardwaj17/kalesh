@@ -69,7 +69,7 @@
 <header>
   <h1>Grey test</h1>
   <div class="sub" id="sub">Loading...</div>
-  <nav class="jump"><a href="#play">How to play</a><a href="#drives">Drives</a><a href="#chase">Chase loops</a><a href="#checks">Checks</a><a href="#walls">Walls</a><a href="#spots">Spots to look at</a><a href="#open">Open questions</a><a href="#answers">Your answers</a><a href="/">Dashboard</a></nav>
+  <nav class="jump"><a href="#play">How to play</a><a href="#drives">Drives</a><a href="#chase">Chase loops</a><a href="#checks">Checks</a><a href="#walls">Walls</a><a href="#spots">Spots to look at</a><a href="#known">Known spots</a><a href="#open">Open questions</a><a href="#answers">Your answers</a><a href="/">Dashboard</a></nav>
 </header>
 <main>
   <section id="play"></section>
@@ -78,6 +78,7 @@
   <section id="checks"></section>
   <section id="walls"></section>
   <section id="spots"></section>
+  <section id="known"></section>
   <section id="open"></section>
   <section id="answers">
     <h2>Your answers</h2>
@@ -181,6 +182,15 @@ function spotsHtml(d) {
   return h + '</table></div>';
 }
 
+function knownHtml(d) {
+  const k = d.known || [];
+  let h = `<h2>Known spots (${k.length})</h2><p class="sub">What the final grey run found and left for its fix task (owner 2026-11-17: one run, no repair round). Fly to the nearest place, then drive to the x, z given. Finish work (closures, small steps, road sides, rails, see-only cracks) is listed, not fixed, in the skeleton.</p>`;
+  if (!k.length) return h + '<p class="sub">None listed.</p>';
+  h += '<div class="scroll"><table class="wide"><tr><th>Place</th><th>Kind</th><th>Fix task</th><th class="num">x, z</th><th>Nearest fly jump</th></tr>';
+  for (const s of k) h += `<tr><td style="min-width:32ch;max-width:60ch">${esc(s.name)}<div class="why">${esc(s.what)}${s.from ? ` <span class="sub">(${esc(s.from)})</span>` : ''}</div></td><td>${s.kind ? `<span class="pill">${esc(s.kind)}</span>` : ''}</td><td class="key">${esc(s.task)}</td><td class="num">${s.x}, ${s.z}</td><td class="key" style="white-space:normal;max-width:36ch">${s.near ? `${esc(s.near.name)}, ${s.near.m} m: ${esc(s.near.jump.text)}` : '<span class="sub">fly by the map (N)</span>'}</td></tr>`;
+  return h + '</table></div>';
+}
+
 function openHtml(d) {
   let h = `<h2>Open questions of the final road map (${d.questionsOpen.length})</h2><p class="sub">FINAL_MAP.md section 9. Drive these and say if you disagree with the recommendation.</p>`;
   h += '<div class="scroll"><table class="wide"><tr><th>#</th><th>Question</th><th>Recommendation</th></tr>' + d.questionsOpen.map((q) => `<tr><td class="num">${q.n}</td><td style="max-width:60ch">${md(q.question)}</td><td class="why" style="max-width:50ch">${md(q.recommendation)}</td></tr>`).join('') + '</table></div>';
@@ -207,6 +217,7 @@ function render(d) {
   document.getElementById('checks').innerHTML = checksHtml(d);
   document.getElementById('walls').innerHTML = wallsHtml(d);
   document.getElementById('spots').innerHTML = spotsHtml(d);
+  document.getElementById('known').innerHTML = knownHtml(d);
   document.getElementById('open').innerHTML = openHtml(d);
   document.getElementById('said').innerHTML = saidHtml(d);
   const form = document.getElementById('form');
