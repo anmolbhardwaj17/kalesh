@@ -1,13 +1,14 @@
 {
-  "_doc": "Acceptance templates by task type (P2-131, system audit S6). task.mjs add, add-json and edit --type append the lines of the type to a task's acceptance; harness/bin/apply_templates.mjs does the same for every open task; harness/bin/accept_check.mjs lists the open tasks that miss a type, three lines or a template line. A line is { id, text, covers?, rule?, task?, when? }: text is the criterion ({id} is the task id); covers is a regex, and an existing acceptance line that matches it counts as the line (nothing is duplicated, nothing is weakened); when is a regex over the task title and desc that switches the line on (conditional lines: camera, perf); rule is a row of harness/data/rules.json and task is the task that builds the check. A line whose check is not built is written with the suffix ' (pending: <task id>)': the task comes from the rule row (status pending) or from the line's task field while that task is not done. When the registry marks the rule enforced (or the task is done) the suffix goes (apply_templates.mjs --harden). Lines without a rule or a task are judged by a reader of the named shots. Types: look, area, landmark, prop, vehicle, map, tooling, reel, bug, content, planner (the eleven of the audit), and mission, art, system, audit, owner for the rest of the backlog. kind bug adds the bug lines to any type. Writing style: no em dashes.",
+  "_doc": "Acceptance templates by task type (P2-131, system audit S6; reviewed P2-229). task.mjs add, add-json and edit --type append the lines of the type to a task's acceptance; harness/bin/apply_templates.mjs does the same for every open task; harness/bin/accept_check.mjs lists the open tasks that miss a type, three lines or a template line. A line is { id, text, covers?, rule?, task?, when?, unless?, in?, types?, notTypes? }: text is the criterion ({id} is the task id); covers is a regex, and an existing acceptance line that matches it counts as the line (nothing is duplicated, nothing is weakened), so keep it narrow: a word that also means something else (gate, usage, budget, ask, scenario) makes a human line count as the template line; when is a regex over the task title and desc that switches the line on, unless one that switches it off, and in: \"title\" reads the title only (a desc often names a camera or a perf scenario in passing); types and notTypes switch a common line on or off by task type. rule is a row of harness/data/rules.json and task is the task that builds the check. A line whose check is not built is written with the suffix ' (pending: <task id>)': the task comes from the rule row (status pending) or from the line's task field while that task is not done (a skipped task built nothing: accept_check flags the line so it is re-pointed). A line pending on the task itself is hard: the task that builds a check passes it. When the registry marks the rule enforced (or the task is done) the suffix goes (apply_templates.mjs --harden). Lines without a rule or a task are judged by a reader of the named shots. Types: look, area, landmark, prop, vehicle, map, tooling, reel, bug, content, planner (the eleven of the audit), and mission, art, system, audit, owner for the rest of the backlog; a planner task whose title does not plan (agent files, a rulebook, design docs) takes the doc_* lines instead of the plan_* lines. kind bug adds the bug lines to any type. Owner rules carried here: timing of the grey drives is a report, not a blocker, except the end to end time and the auto 20 percent point (2026-11-17); long drives run once at the end (2026-11-17); every note becomes a rule (2026-11-15); the look rulebooks OWNER_EYE.md, WORLD_LOGIC.md, REALITY_MATCH.md. Writing style: no em dashes.",
   "types": ["look", "area", "landmark", "prop", "vehicle", "map", "tooling", "reel", "bug", "content", "planner", "mission", "art", "system", "audit", "owner"],
   "strict": ["look", "area", "landmark", "prop"],
   "minLines": 3,
   "common": [
-    { "id": "green", "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)", "covers": "typecheck|npm test|test:godot|\\bquick\\b|vitest" },
+    { "id": "green", "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)", "covers": "typecheck|npm test|test:godot|\\bquick\\b|vitest", "notTypes": ["content", "art", "owner", "audit", "planner"] },
     { "id": "checkable", "text": "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence", "covers": "names? the (scenario|test|view|shot)|answers? (them )?one by one", "rule": "ve_accept_checkable" },
-    { "id": "camera", "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)", "covers": "flakecheck|every actor", "when": "\\b(camera|framing|orbit|free look|recentre)\\b", "rule": "ve_accept_camera" },
-    { "id": "perf", "text": "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed", "covers": "perf|frame time|budget|p95|draw calls", "when": "\\b(perf|performance|frame time|draw calls?|lod|streaming|anti-aliasing|bake cost|render budget)\\b", "rule": "ve_accept_perf" }
+    { "id": "camera", "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)", "covers": "flakecheck|every actor", "when": "\\b(camera|framing|orbit|free look|recentre|mouse look)\\b(?! paths?)", "rule": "ve_accept_camera", "in": "title", "notTypes": ["reel", "audit", "planner", "content", "art", "owner"] },
+    { "id": "perf", "text": "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed", "covers": "\\bperf\\b|perf_budgets|frame time|p95|draw calls|signed budget", "when": "\\b(perf|performance|frame time|draw calls?|lod|streaming|anti-aliasing|bake cost|render budget)\\b", "rule": "ve_accept_perf", "notTypes": ["content", "art", "owner", "planner", "tooling"] },
+    { "id": "owner_eye", "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot", "covers": "OWNER_EYE", "types": ["look", "area", "landmark", "prop", "vehicle"] }
   ],
   "lines": {
     "look": [
@@ -37,7 +38,7 @@
       { "id": "prop_one", "text": "The kind has one shared definition: no copy of the mesh or the numbers in another file", "covers": "shared definition|one definition", "rule": "rm_one_definition" },
       { "id": "prop_budget", "text": "Texel density and triangle count are inside the spec of its kind (the intake report is pasted)", "covers": "texel|triangle", "rule": "fb_texel_budget" },
       { "id": "prop_close", "text": "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)", "covers": "close (range )?shots?|material_audit|1 to 3 ?m" },
-      { "id": "prop_scale", "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk", "covers": "real scale|reference figure|floating", "rule": "wl_vehicles_on_wheels" }
+      { "id": "prop_scale", "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk", "covers": "real scale|reference figure|floating", "rule": "scale" }
     ],
     "vehicle": [
       { "id": "veh_spec", "text": "The vehicle meets the parts spec and passes the intake check (wheels, body, glass, lights, wheelbase and size against the reference)", "covers": "parts spec|intake", "task": "P2-115" },
@@ -47,17 +48,20 @@
       { "id": "veh_look", "text": "Every object in view has a passing library score from a critic or judge, not a builder self-score", "covers": "library score|independent judge", "rule": "rm_builder_scores" }
     ],
     "map": [
-      { "id": "map_repro", "text": "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)", "covers": "repeatab|twice|same hash|tiles\\.hash" },
-      { "id": "map_health", "text": "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)", "covers": "maphealth|bake gates?|gate" },
-      { "id": "map_coord", "text": "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)", "covers": "coordinate|north is up|projected" },
-      { "id": "map_shot", "text": "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward", "covers": "before and after|render of a fixed|keepshot" }
+      { "id": "map_repro", "text": "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)", "covers": "repeatab|twice|same hash|tiles\\.hash", "unless": "\\b(page|play copy|dashboard)\\b", "in": "title" },
+      { "id": "map_health", "text": "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)", "covers": "maphealth|bake gates?", "unless": "\\b(page|play copy|dashboard)\\b", "in": "title" },
+      { "id": "map_coord", "text": "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)", "covers": "coordinate|north is up|projected", "unless": "\\b(page|play copy|dashboard)\\b", "in": "title" },
+      { "id": "map_shot", "text": "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward", "covers": "before and after|render of a fixed|keepshot" },
+      { "id": "map_long", "text": "The long grey drive scenarios run once, at the end, on the final bake; fixes in between are checked with the bake gates and the spot drives (grey_spot), and a failed long run reruns only that scenario, once", "covers": "once, at the end|run once|spot drives?", "when": "\\b(grey|drives?|road map repair)\\b", "in": "title" },
+      { "id": "map_timing", "text": "Drive timing is a report, not a blocker (owner 2026-11-17): every timed trip, loop and leg is written to drives.json against drive_times.json and a miss is a note with its cause; only the end to end time by car and the auto 20 percent decision point can fail the task", "covers": "is a note|not a blocker|not a fail", "when": "\\b(timed|timing|drive_times|drive times|travel budget)\\b" }
     ],
     "tooling": [
-      { "id": "tool_tests", "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state", "covers": "unit tests?|vitest|test \\(|scratch" },
+      { "id": "tool_tests", "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state", "covers": "unit tests?|vitest|test \\(|scratch" },
       { "id": "tool_docs", "text": "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md", "covers": "ARCHITECTURE|READ_MAP|knowledge/" },
-      { "id": "tool_cli", "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero", "covers": "--help|usage" }
+      { "id": "tool_cli", "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero", "covers": "--help|usage line|prints (the|its) usage", "when": "\\.mjs\\b|\\bcommands?\\b|\\bcli\\b|\\bflags?\\b|\\s--[a-z]" }
     ],
     "reel": [
+      { "id": "reel_sample", "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)", "covers": "sample cut|contact sheet" },
       { "id": "reel_pre", "text": "The reel preflight (length, rhythm, first frame, vertical safe area, dead shots, text) passes on the cut", "covers": "preflight", "rule": "ci_vertical_safe" },
       { "id": "reel_critic", "text": "The reel critic reads the cut and its frames: motive, depth and relevance of every shot pass", "covers": "reel critic|critic", "rule": "ci_motive" },
       { "id": "reel_sound", "text": "The sound bed, the spot effects and the mix are present and the cuts land on the beat map", "covers": "sound bed|beat map|audio layers", "rule": "ci_sound_bed" },
@@ -70,9 +74,12 @@
       { "id": "con_respect", "text": "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes", "covers": "respect rule|respect", "rule": "ve_respect_accept" }
     ],
     "planner": [
-      { "id": "plan_tasks", "text": "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)", "covers": "accept_check|offenders" },
-      { "id": "plan_pillars", "text": "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in", "covers": "pillars?|DEFERRED", "rule": "ve_pillars" },
-      { "id": "plan_state", "text": "The state is changed only through task.mjs and the journal and decisions.md carry the reason for each change", "covers": "task\\.mjs|decisions\\.md" }
+      { "id": "plan_tasks", "text": "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)", "covers": "accept_check|offenders", "when": "\\b(plan|replan|phase|backlog)\\b", "in": "title" },
+      { "id": "plan_pillars", "text": "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in", "covers": "pillars?|DEFERRED", "rule": "ve_pillars", "when": "\\b(plan|replan|phase|backlog)\\b", "in": "title" },
+      { "id": "plan_state", "text": "The state is changed only through task.mjs and the journal and decisions.md carry the reason for each change", "covers": "task\\.mjs|decisions\\.md" },
+      { "id": "doc_owner", "text": "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows", "covers": "owner rule|where it lives now|owner words", "unless": "\\b(plan|replan|phase|backlog)\\b", "in": "title" },
+      { "id": "doc_one", "text": "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)", "covers": "stale copy|one place|grep for the old", "unless": "\\b(plan|replan|phase|backlog)\\b", "in": "title" },
+      { "id": "doc_size", "text": "Every changed file is inside its size limit (sizes printed before and after) and keeps the writing style: plain English, short sentences, no em dashes (grep count 0)", "covers": "size limit|em dash", "unless": "\\b(plan|replan|phase|backlog)\\b", "in": "title" }
     ],
     "mission": [
       { "id": "mis_milestone", "text": "The mission matches its milestones.json entry beat by beat, `verify --milestone <ID>` passes, the shots pass the rubric, and `task.mjs milestone <ID> playable` is run", "covers": "milestones?\\.json|--milestone|beat by beat", "rule": "ve_accept_milestone" },
@@ -83,8 +90,8 @@
       { "id": "mis_drive", "text": "Driving stays central: the play script logs the time on foot and in a vehicle, on foot is about 40% of the mission or less, and at least one objective is a drive", "covers": "driving stays central|on foot (is|stays)|time on foot", "rule": "ve_driving_central" },
       { "id": "mis_respect", "text": "Respect rule (GAME.md): the mission text and the named shots are read for it", "covers": "respect rule|respect", "rule": "ve_respect_accept" },
       { "id": "mis_travel", "text": "Travel budget: every leg of the mission is in roads/drive_times.json (missionLegs) and inside the budget: a normal leg 3 min or less at the lead's average speed, an auto leg never over 5, any other leg never over 6, one journey of up to 10 per act (node harness/bin/travel_budget.mjs <ID> prints 0 problems)", "covers": "travel budget|drive_times", "rule": "ve_travel_budget" },
-      { "id": "mis_timed", "text": "Each leg is timed on the lane graph by the scripted driver of the grey test and matches drive_times.json within 10%", "covers": "scripted driver|lane graph", "task": "P2-195" },
-      { "id": "mis_long", "text": "Every long leg (over 3 min) has written dialogue in the mission script", "covers": "long leg|written dialogue", "task": "P2-195" }
+      { "id": "mis_timed", "text": "Each leg is driven on the lane graph by the scripted driver of the grey test (grey_drives_* scenarios) and its time is in drives.json next to drive_times.json; a miss over 10 percent is a note with its cause, not a fail (owner 2026-11-17)", "covers": "scripted driver|lane graph|drives\\.json" },
+      { "id": "mis_long", "text": "Every long leg (over 3 min) has written dialogue in the mission script", "covers": "long leg|written dialogue" }
     ],
     "art": [
       { "id": "art_prompt", "text": "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md", "covers": "STYLE_BIBLE|asset contract|prompt" },
@@ -92,7 +99,7 @@
       { "id": "art_sitting", "text": "The cards are ordered so the owner makes the most useful ones first, in sittings inside the weekly cap, and nothing in the code waits for them", "covers": "sitting|ordered|weekly cap|nothing .* waits", "task": "P2-153" }
     ],
     "system": [
-      { "id": "sys_drive", "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report", "covers": "scenario|play script|real inputs" },
+      { "id": "sys_drive", "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report", "covers": "real inputs|play script" },
       { "id": "sys_hooks", "text": "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error", "covers": "GAME_HOOKS|console error|__game\\.debug" },
       { "id": "sys_unit", "text": "Unit tests cover the pure logic (state machines, maths, data validation) and pass", "covers": "unit tests?|vitest|test \\(" }
     ],
@@ -102,7 +109,7 @@
       { "id": "aud_tasks", "text": "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task", "covers": "becomes? a task|polish" }
     ],
     "owner": [
-      { "id": "own_ask", "text": "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default", "covers": "ask|request|dashboard" },
+      { "id": "own_ask", "text": "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default", "covers": "\\bask(s|ed)?\\b|needs-you|notice" },
       { "id": "own_record", "text": "The owner's words are recorded verbatim (task.mjs inbox-add) and acknowledged, and the decision is written to decisions.md with the date", "covers": "verbatim|inbox-add|decisions\\.md" },
       { "id": "own_never", "text": "No other task waits for the answer: work goes on with the default and the answer is applied when it arrives", "covers": "never wait|no other task|default" }
     ]
@@ -110,7 +117,8 @@
   "bug_lines": [
     { "id": "bug_repro", "text": "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report", "covers": "fails before|before and after the fix|repro" },
     { "id": "bug_view", "text": "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)", "covers": "re-shot|original view|permanent test view|complaint view", "task": "P2-133" },
-    { "id": "bug_flake", "text": "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed", "covers": "flakecheck|regressed" }
+    { "id": "bug_flake", "text": "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)", "covers": "flakecheck|regressed" },
+    { "id": "bug_rule", "text": "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back", "covers": "rules\\.json|rule row|rulebook|becomes a rule|class of the bug" }
   ],
   "travel_budget": {
     "_doc": "The travel budget of the final map (harness/design/map/roads/FINAL_MAP.md section 6, STAGE3_PLAY.md section 2, map audit M3; decisions.md 2026-11-16). Minutes of one mission leg at the lead's average speed. harness/bin/travel_budget.mjs checks a mission against roads/drive_times.json.",
@@ -119,11 +127,19 @@
     "otherMaxMin": 6,
     "journeyMaxMin": 10,
     "journeysPerAct": 1,
-    "journeys": { "M12": 2, "M35": 3, "M50": 4 },
+    "journeys": {
+      "M12": 2,
+      "M35": 3,
+      "M50": 4
+    },
     "driveTimes": "harness/design/map/roads/drive_times.json"
   },
   "pillars": {
     "_doc": "GAME.md Pillars. A task names its pillar in its desc as `Pillar: <name>` (VERIFY.md Writing acceptance criteria). accept_check.mjs warns for open tasks without it; it does not guess one.",
-    "names": ["Three lives, one city", "Filmi, never cheap", "The city opens up"]
+    "names": [
+      "Three lives, one city",
+      "Filmi, never cheap",
+      "The city opens up"
+    ]
   }
 }

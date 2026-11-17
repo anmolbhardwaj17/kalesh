@@ -12,6 +12,7 @@ coverage/
 # verification output (the dashboard reads it from disk)
 harness/reports/*
 !harness/reports/.gitkeep
+!harness/reports/accept_review/
 # raw uploads from the owner (processed copies live in public/assets/ and are committed)
 assets_inbox/*
 !assets_inbox/.gitkeep

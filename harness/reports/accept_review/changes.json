@@ -1,0 +1,3569 @@
+{
+ "_doc": "P2-229 review of the acceptance templates (P2-131). One entry per open task whose acceptance changes: type (from, to, why), remove (exact lines now in the task, each with the template line id or null for a human line, and why), add (lines to append, each with why). Applied by node harness/bin/apply_accept_review.mjs (--dry first), through task.mjs edit. Generated 2026-11-17 from the backlog of that morning; a line that is no longer there is skipped and reported, never guessed.",
+ "generated": "2026-11-17T06:22:33.976Z",
+ "templateChanges": [
+  {
+   "where": "accept_templates.json common green",
+   "change": "notTypes content, art, owner, audit, planner",
+   "why": "These tasks change no code: CLAUDE.md checks content and art by their files parsing, the planner and the orchestrator by the state; a verifier audit reads, it builds nothing. 27 lines asked them for typecheck, npm test and quick."
+  },
+  {
+   "where": "common camera",
+   "change": "when reads the title only, adds mouse look, skips 'camera paths'; notTypes reel, audit, planner, content, art, owner",
+   "why": "The desc regex fired on words in passing ('re-shot at the same camera', 'camera paths', 'physics and camera stable'): 14 open tasks (a shimmer check, walk shots, floating origin, faces, AA, landmarks, four reel tools, an audit) carried the 5-run framing flakecheck. Kept on P14-004, P3-005, P3-009 whose titles are about a camera."
+  },
+  {
+   "where": "common perf",
+   "change": "covers narrowed to perf, perf_budgets, frame time, p95, draw calls, signed budget; notTypes content, art, owner, planner, tooling",
+   "why": "'budget' matched 'travel budget' and 'triangle budget', so a human line counted as the perf line; a tool has no perf scenario of its own."
+  },
+  {
+   "where": "common owner_eye (new, look area landmark prop vehicle)",
+   "change": "The named shots are read against OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, each rule that applies answered pass or fail",
+   "why": "Missing owner rule: OWNER_EYE.md says every look builder, verifier and critic checks against these files; no template line named them."
+  },
+  {
+   "where": "prop prop_scale",
+   "change": "rule wl_vehicles_on_wheels to scale",
+   "why": "Wrong rule: a prop standing at real scale is the scale rule (enforced, critic:scale), not vehicles on their wheels; the line was pending on P2-064 for no reason."
+  },
+  {
+   "where": "map map_repro, map_health, map_coord",
+   "change": "unless the title names a page, play copy or dashboard",
+   "why": "Brief: a map task that only builds a page or play copy (P2-206) has no bake hash to repeat and no bake gate to report."
+  },
+  {
+   "where": "map map_health",
+   "change": "covers maphealth or bake gates (dropped bare 'gate')",
+   "why": "'gate' matched any gate (Kashmere Gate, the start gate), so 5 map tasks counted as having the maphealth line without it."
+  },
+  {
+   "where": "map map_long (new, title grey, drives or road map repair)",
+   "change": "long grey drives run once, at the end, on the final bake; spot drives in between",
+   "why": "Owner 2026-11-17 'why we need long drive each and every time?' (decisions.md 'Long drives once per task')."
+  },
+  {
+   "where": "map map_timing (new, when timed, timing, drive_times, drive times, travel budget)",
+   "change": "drive timing is a report, not a blocker, except the end to end time and the auto 20 percent point",
+   "why": "Owner 2026-11-17 grey test trim (inbox mmwk9vi2u, P2-204 desc)."
+  },
+  {
+   "where": "mission mis_timed",
+   "change": "reworded: the leg time is in drives.json next to drive_times.json, a miss over 10 percent is a note; task P2-195 dropped",
+   "why": "It read 'matches drive_times.json within 10%' as a blocker, against the owner's trim; P2-195 was skipped (merged into P2-194, which built the driver)."
+  },
+  {
+   "where": "mission mis_long",
+   "change": "task P2-195 dropped",
+   "why": "P2-195 was skipped and builds no dialogue check; the line is a reader's check of the mission script."
+  },
+  {
+   "where": "tooling tool_tests",
+   "change": "reworded: a test that touches harness state runs on a scratch HARNESS_ROOT copy",
+   "why": "Every test of a bake or inspector tool cannot run on a scratch HARNESS_ROOT; the rule is about the state."
+  },
+  {
+   "where": "tooling tool_cli",
+   "change": "when the task names a .mjs, a command, a cli or a flag; covers narrowed",
+   "why": "Pages, data files and game code have no --help; 'usage' matched 'low usage mode'."
+  },
+  {
+   "where": "reel reel_sample (new)",
+   "change": "unit tests of the changed reel code and a sample cut read frame by frame",
+   "why": "The 14 reel tasks build the reel system; the preflight, critic and sound lines were pending on other tasks and none said how this task's own change is proven."
+  },
+  {
+   "where": "planner plan_tasks, plan_pillars",
+   "change": "only when the title plans (plan, replan, phase, backlog)",
+   "why": "Agent files, consolidation, the STYLE_BIBLE cut, the reels rulebook, the golden street definition and the design docs were asked for accept_check offenders and pillars of tasks they do not add."
+  },
+  {
+   "where": "planner doc_owner, doc_one, doc_size (new, unless the title plans)",
+   "change": "no owner rule lost (each listed with where it lives now), one rule one place (grep for the old wording), size limit and writing style",
+   "why": "Doc tasks had only plan_state as their own line; the real risks of a rewrite or consolidation are a lost owner rule, a stale second copy and an overgrown file (project rules 5 and 6)."
+  },
+  {
+   "where": "owner own_ask",
+   "change": "covers narrowed (ask as a word, needs-you, notice)",
+   "why": "'ask' matched 'task', so own_ask counted as present on owner tasks that never ask."
+  },
+  {
+   "where": "system sys_drive",
+   "change": "covers real inputs or play script (dropped bare 'scenario')",
+   "why": "Any line naming a scenario counted as 'drives the feature with real inputs only'; 16 system tasks lacked the real-inputs rule."
+  },
+  {
+   "where": "bug_lines bug_flake",
+   "change": "reworded: no quick neighbour regressed; a 3-run flakecheck only for a scenario that failed once, never a long grey drive",
+   "why": "LOW USAGE MODE (no flakecheck unless a scenario fails) and the owner's long drives once; it asked for 3 runs of every bug scenario."
+  },
+  {
+   "where": "bug_lines bug_rule (new)",
+   "change": "the class of the bug is a rules.json row or rulebook line with its check or check task",
+   "why": "Owner 2026-11-15: every note becomes a rule the checks enforce, not only a task (project rules, loop step 2)."
+  },
+  {
+   "where": "accept_lib.mjs lineOn",
+   "change": "types, notTypes, when, unless, in: title",
+   "why": "The switches above."
+  },
+  {
+   "where": "accept_lib.mjs lineStateFor, taskState",
+   "change": "a line pending on the task itself is hard; only a done task hardens a line (skipped no longer does) and accept_check flags a line waiting on a skipped task",
+   "why": "P2-174 carried 'reel preflight passes (pending: P2-174)' on itself; four mission tasks were 'ready to harden' because P2-195 was skipped, not built."
+  },
+  {
+   "where": "accept_lib.mjs guessType",
+   "change": "perf titles to system; style switches, floating origin, moving trains, credits to system; parts spec and intake, 'Asset library:', 'Rules:', a page or play copy to tooling; national flag to prop; road surfaces, ground and parking, tunnel polish, road medians, small motion to look",
+   "why": "The same retypes as the 15 open tasks below, so a new task of that kind is typed right."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "P2-001",
+   "title": "Fold the old style switches into stylised B, and one approved reference per light",
+   "status": "todo",
+   "type": {
+    "from": "tooling",
+    "to": "system",
+    "why": "Folds the render style switches into stylised_b.gd: game render code proven by lookproof sets and test_style.gd, not a harness command, so the CLI and scratch-root lines do not apply"
+   },
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+     "line": "tool_docs",
+     "why": "the tool_docs line is not a system line"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    },
+    {
+     "text": "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+     "line": "sys_hooks",
+     "why": "a system line (task retyped)"
+    },
+    {
+     "text": "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+     "line": "sys_unit",
+     "why": "a system line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-008",
+   "title": "Art cards: the pilot hero landmarks",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this art task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P2-011",
+   "title": "Art cards: area kit textures, sign boards, vehicles, people and trees",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this art task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P2-012",
+   "title": "LOD rings: block shells, the skyline and mesh LODs",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    }
+   ]
+  },
+  {
+   "id": "P2-013",
+   "title": "Street dressing and life points from the area profiles",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-014",
+   "title": "Stylised B on the streamed city, in four lights",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-015",
+   "title": "Hero roads 1: the Connaught Place circles and radials",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-016",
+   "title": "Hero roads 2: Janpath, Kartavya Path and the India Gate hexagon",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-017",
+   "title": "Map inspector step 3: hero roads, focus outlines and map edges",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-018",
+   "title": "Map inspector step 4: the area view and the landmark view",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-019",
+   "title": "The Blue Line viaduct, its stations and the foot over bridges",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-020",
+   "title": "Area pass: Connaught Place circles, Janpath and Jantar Mantar",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-022",
+   "title": "Area pass: ITO with Pragati Maidan",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-023",
+   "title": "Area pass: Chandni Chowk main road, the galis and the Red Fort surroundings",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-024",
+   "title": "Area pass: Paharganj, the New Delhi station forecourt and GB Road",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-025",
+   "title": "Pilot verification: landmark positions and the area difference metric",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-026",
+   "title": "Pilot verification: side by side sheets against the reference photos",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-027",
+   "title": "Pilot verification: perf on the pilot camera paths",
+   "status": "todo",
+   "type": {
+    "from": "tooling",
+    "to": "system",
+    "why": "Perf measured on in-game camera paths against perf_budgets.json: system work (the perf line applies); it frames no actor, so the camera framing line does not apply, and it is not a command"
+   },
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    },
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+     "line": "tool_docs",
+     "why": "the tool_docs line is not a system line"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    },
+    {
+     "text": "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+     "line": "sys_hooks",
+     "why": "a system line (task retyped)"
+    },
+    {
+     "text": "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+     "line": "sys_unit",
+     "why": "a system line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-028",
+   "title": "Credits: OSM attribution and every source credit in the game",
+   "status": "todo",
+   "type": {
+    "from": "tooling",
+    "to": "system",
+    "why": "An in-game credits screen read through debug.hud: game UI, not a harness tool"
+   },
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+     "line": "tool_docs",
+     "why": "the tool_docs line is not a system line"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    },
+    {
+     "text": "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+     "line": "sys_unit",
+     "why": "a system line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P3-001",
+   "title": "Plan phase P3: life and action systems",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P3-002",
+   "title": "HUD build: the slice components",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    }
+   ]
+  },
+  {
+   "id": "P3-003",
+   "title": "Cutscene runtime: data-file scenes, one player, skip to a declared end state",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    }
+   ]
+  },
+  {
+   "id": "P3-004",
+   "title": "Dialogue line player, Hinglish and English subtitles, and the jaw",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    }
+   ]
+  },
+  {
+   "id": "P4-001",
+   "title": "Plan phase P4: the first playable slice",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P4-002",
+   "title": "Slice script: lines, scenes and passenger talk for M01 to M04",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this content task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P4-003",
+   "title": "M01: Train at 6:10 (Driver)",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Each leg is timed on the lane graph by the scripted driver of the grey test and matches drive_times.json within 10% (pending: P2-195)",
+     "line": "mis_timed",
+     "why": "reworded to the owner timing trim (2026-11-17): a leg time miss is a note, not a fail; P2-195 was skipped (merged into P2-194, which built the driver)"
+    },
+    {
+     "text": "Every long leg (over 3 min) has written dialogue in the mission script (pending: P2-195)",
+     "line": "mis_long",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "Each leg is driven on the lane graph by the scripted driver of the grey test (grey_drives_* scenarios) and its time is in drives.json next to drive_times.json; a miss over 10 percent is a note with its cause, not a fail (owner 2026-11-17)",
+     "line": "mis_timed",
+     "why": "reworded to the owner timing trim (2026-11-17)"
+    },
+    {
+     "text": "Every long leg (over 3 min) has written dialogue in the mission script",
+     "line": "mis_long",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P4-004",
+   "title": "M02: Who wants the bag (Driver)",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Each leg is timed on the lane graph by the scripted driver of the grey test and matches drive_times.json within 10% (pending: P2-195)",
+     "line": "mis_timed",
+     "why": "reworded to the owner timing trim (2026-11-17): a leg time miss is a note, not a fail; P2-195 was skipped (merged into P2-194, which built the driver)"
+    },
+    {
+     "text": "Every long leg (over 3 min) has written dialogue in the mission script (pending: P2-195)",
+     "line": "mis_long",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "Each leg is driven on the lane graph by the scripted driver of the grey test (grey_drives_* scenarios) and its time is in drives.json next to drive_times.json; a miss over 10 percent is a note with its cause, not a fail (owner 2026-11-17)",
+     "line": "mis_timed",
+     "why": "reworded to the owner timing trim (2026-11-17)"
+    },
+    {
+     "text": "Every long leg (over 3 min) has written dialogue in the mission script",
+     "line": "mis_long",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P4-005",
+   "title": "M03: Barricade at ITO (Cop)",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Each leg is timed on the lane graph by the scripted driver of the grey test and matches drive_times.json within 10% (pending: P2-195)",
+     "line": "mis_timed",
+     "why": "reworded to the owner timing trim (2026-11-17): a leg time miss is a note, not a fail; P2-195 was skipped (merged into P2-194, which built the driver)"
+    },
+    {
+     "text": "Every long leg (over 3 min) has written dialogue in the mission script (pending: P2-195)",
+     "line": "mis_long",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "Each leg is driven on the lane graph by the scripted driver of the grey test (grey_drives_* scenarios) and its time is in drives.json next to drive_times.json; a miss over 10 percent is a note with its cause, not a fail (owner 2026-11-17)",
+     "line": "mis_timed",
+     "why": "reworded to the owner timing trim (2026-11-17)"
+    },
+    {
+     "text": "Every long leg (over 3 min) has written dialogue in the mission script",
+     "line": "mis_long",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P4-006",
+   "title": "M04: Chandni Chowk pickup (Fixer)",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Each leg is timed on the lane graph by the scripted driver of the grey test and matches drive_times.json within 10% (pending: P2-195)",
+     "line": "mis_timed",
+     "why": "reworded to the owner timing trim (2026-11-17): a leg time miss is a note, not a fail; P2-195 was skipped (merged into P2-194, which built the driver)"
+    },
+    {
+     "text": "Every long leg (over 3 min) has written dialogue in the mission script (pending: P2-195)",
+     "line": "mis_long",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "Each leg is driven on the lane graph by the scripted driver of the grey test (grey_drives_* scenarios) and its time is in drives.json next to drive_times.json; a miss over 10 percent is a note with its cause, not a fail (owner 2026-11-17)",
+     "line": "mis_timed",
+     "why": "reworded to the owner timing trim (2026-11-17)"
+    },
+    {
+     "text": "Every long leg (over 3 min) has written dialogue in the mission script",
+     "line": "mis_long",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P14-001",
+   "title": "Plan phase P14: polish and first release",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P14-002",
+   "title": "Polish: rendering and look (night lamps, night asphalt, painted boards)",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-029",
+   "title": "The Yellow Line through the centre: Rajiv Chowk, Chandni Chowk and the station entrances",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-030",
+   "title": "Water network: the Yamuna, canals, drains and ponds, right by height and flowing",
+   "status": "todo",
+   "add": [
+    {
+     "text": "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+     "line": "map_health",
+     "why": "the old covers regex \"gate\" matched any gate (the start gate, Kashmere Gate); narrowed to maphealth and the bake gates"
+    }
+   ]
+  },
+  {
+   "id": "P2-031",
+   "title": "Pedestrian subways: a curated set with their own look and life; car tunnels kept",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-036",
+   "title": "Asset library batch 2: the rest of the prop redo list, street furniture and signage as rea",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P2-039",
+   "title": "Backdrop ring: the band beyond the map edge all round, so the city never shows an end",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P3-006",
+   "title": "Moving trains on the final rail layer: eight train sets on a timetable, Metro trains on th",
+   "status": "todo",
+   "type": {
+    "from": "map",
+    "to": "system",
+    "why": "Moving trains on a timetable are runtime game code over the baked rail layer; the bake does not change"
+   },
+   "remove": [
+    {
+     "text": "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+     "line": "map_repro",
+     "why": "the task changes no bake or pipeline output, so there is no hash to repeat"
+    },
+    {
+     "text": "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+     "line": "map_health",
+     "why": "the task changes no bake, so maphealth and the bake gates have nothing new to report"
+    },
+    {
+     "text": "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
+     "line": "map_coord",
+     "why": "the task changes no map data or projection"
+    },
+    {
+     "text": "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward",
+     "line": "map_shot",
+     "why": "not a map task any more"
+    }
+   ],
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    },
+    {
+     "text": "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+     "line": "sys_hooks",
+     "why": "a system line (task retyped)"
+    },
+    {
+     "text": "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+     "line": "sys_unit",
+     "why": "a system line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P3-007",
+   "title": "Night city look: streetlight pools, shop glow, lit windows, signboards, headlights",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-040",
+   "title": "Pilot look audit: final look critic before the P2 gate (Watch Dogs 2 bar)",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this audit task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    },
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    }
+   ]
+  },
+  {
+   "id": "P14-006",
+   "title": "Builds: app icon, a Windows console build for error reports",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P14-007",
+   "title": "Landmark polish from the P2-007 verifier",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-044",
+   "title": "Car-free streets look like pedestrian streets; striped bollards",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-047",
+   "title": "Chandni Chowk as it looks today: current photo board, sandstone street and its furniture",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-055",
+   "title": "Street life before P3: parked vehicles, autos at stands and people at life points",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-057",
+   "title": "Image quality: anti-aliasing for wires, railings and grilles, measured and chosen",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    }
+   ]
+  },
+  {
+   "id": "P2-058",
+   "title": "Small motion: wind on trees, tarps, flags, laundry and wires; birds and stall steam",
+   "status": "todo",
+   "type": {
+    "from": "prop",
+    "to": "look",
+    "why": "One shared wind shader for trees, tarps, flags, laundry and wires plus particles: a look system across many kinds, no new prop kind"
+   },
+   "remove": [
+    {
+     "text": "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed (pending: P2-150)",
+     "line": "prop_entry",
+     "why": "the prop_entry line is not a look line"
+    },
+    {
+     "text": "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
+     "line": "prop_one",
+     "why": "the prop_one line is not a look line"
+    },
+    {
+     "text": "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
+     "line": "prop_budget",
+     "why": "the prop_budget line is not a look line"
+    },
+    {
+     "text": "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+     "line": "prop_close",
+     "why": "the prop_close line is not a look line"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "the prop_scale line is not a look line"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-058, then --compare P2-058; the sheets are read)",
+     "line": "look_target",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
+     "line": "look_library",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+     "line": "look_walk",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
+     "line": "look_close",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+     "line": "look_complaint",
+     "why": "a look line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P7-001",
+   "title": "Watch Dogs 2 bar for the new centre areas: layers by data and recurring look critics",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this audit task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P8-001",
+   "title": "Watch Dogs 2 bar for the far south and the corridors: layers by data, speed, and look crit",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this audit task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P11-001",
+   "title": "Watch Dogs 2 bar for the Act 4 places: the floodplain, the Bela basti, the Loha Pul and th",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this audit task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P14-008",
+   "title": "Final look critic: the whole first release map against the Watch Dogs 2 bar",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this audit task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P3-010",
+   "title": "Faces for the three leads: talking mouth, blinks, eye and brow expressions on any delivere",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    }
+   ]
+  },
+  {
+   "id": "P2-064",
+   "title": "World logic checks: automatic plausibility checks for light, support, scale, water, signs ",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-071",
+   "title": "Wire the owner's sign board photos into the kit sign atlases",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P2-076",
+   "title": "No z-fighting or flicker anywhere: automatic shimmer check",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    },
+    {
+     "text": "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+     "line": "perf",
+     "why": "the perf line is not a tooling line"
+    },
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P7-002",
+   "title": "Large-world precision before the far blocks: floating origin",
+   "status": "todo",
+   "type": {
+    "from": "map",
+    "to": "system",
+    "why": "Floating origin is engine code (world shift, physics, camera); no bake output changes, so the repeatable bake, maphealth and map render lines do not apply"
+   },
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    },
+    {
+     "text": "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+     "line": "map_repro",
+     "why": "the task changes no bake or pipeline output, so there is no hash to repeat"
+    },
+    {
+     "text": "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+     "line": "map_health",
+     "why": "the task changes no bake, so maphealth and the bake gates have nothing new to report"
+    },
+    {
+     "text": "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
+     "line": "map_coord",
+     "why": "the task changes no map data or projection"
+    },
+    {
+     "text": "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward",
+     "line": "map_shot",
+     "why": "not a map task any more"
+    }
+   ],
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    },
+    {
+     "text": "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+     "line": "sys_hooks",
+     "why": "a system line (task retyped)"
+    },
+    {
+     "text": "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+     "line": "sys_unit",
+     "why": "a system line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-077",
+   "title": "Danny's planted feet at walk and sprint; root-motion starts and turns",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed",
+     "line": "bug_flake",
+     "why": "reworded: a 3-run flakecheck only for a scenario that failed once (LOW USAGE MODE), never a long grey drive (owner 2026-11-17: long drives run once)"
+    }
+   ],
+   "add": [
+    {
+     "text": "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
+     "line": "bug_flake",
+     "why": "reworded (LOW USAGE MODE and long drives once)"
+    },
+    {
+     "text": "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back",
+     "line": "bug_rule",
+     "why": "owner 2026-11-15 \"a proper rule-based system\": every bug note becomes a rule the checks enforce, not only a fix"
+    }
+   ]
+  },
+  {
+   "id": "P2-079",
+   "title": "Road medians to Delhi standard",
+   "status": "todo",
+   "type": {
+    "from": "area",
+    "to": "look",
+    "why": "Median shape, kerb stone, material and planting along roads that exist: a look fix of one road element, not a new area (no layout study or zone fit to make)"
+   },
+   "remove": [
+    {
+     "text": "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
+     "line": "area_layout",
+     "why": "the area_layout line is not a look line"
+    },
+    {
+     "text": "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
+     "line": "area_zonefit",
+     "why": "the area_zonefit line is not a look line"
+    },
+    {
+     "text": "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+     "line": "area_side",
+     "why": "the area_side line is not a look line"
+    },
+    {
+     "text": "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
+     "line": "area_respect",
+     "why": "the area_respect line is not a look line"
+    },
+    {
+     "text": "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+     "line": "area_look",
+     "why": "the area_look line is not a look line"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-079, then --compare P2-079; the sheets are read)",
+     "line": "look_target",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
+     "line": "look_library",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+     "line": "look_walk",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
+     "line": "look_close",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+     "line": "look_complaint",
+     "why": "a look line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-083",
+   "title": "Material library and the no-flat-colour check",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-084",
+   "title": "Benchmark board: reference pairs, auto shots, one critic, ranked gap tasks",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    },
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-085",
+   "title": "Tunnel polish: decal edges, mural repeat, kerb chips, lit facet",
+   "status": "todo",
+   "type": {
+    "from": "area",
+    "to": "look",
+    "why": "Polish of tunnel decals, mural repeat and kerb paint: look polish, not a new area"
+   },
+   "remove": [
+    {
+     "text": "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
+     "line": "area_layout",
+     "why": "the area_layout line is not a look line"
+    },
+    {
+     "text": "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
+     "line": "area_zonefit",
+     "why": "the area_zonefit line is not a look line"
+    },
+    {
+     "text": "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+     "line": "area_side",
+     "why": "the area_side line is not a look line"
+    },
+    {
+     "text": "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
+     "line": "area_respect",
+     "why": "the area_respect line is not a look line"
+    },
+    {
+     "text": "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+     "line": "area_look",
+     "why": "the area_look line is not a look line"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-085, then --compare P2-085; the sheets are read)",
+     "line": "look_target",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
+     "line": "look_library",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+     "line": "look_walk",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+     "line": "look_complaint",
+     "why": "a look line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-086",
+   "title": "Institutions in every area: schools, colleges, hospitals, places of worship, police statio",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-087",
+   "title": "Recognisable buildings the GTA way: Statesman House, Palika Kendra and the area's famous e",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P7-003",
+   "title": "South spine for Act 2: AIIMS gates with the Sethi Seva hospital (SS-01), Fauji Market and ",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-088",
+   "title": "Night street light follow-up: density of light sources and the old city main street",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P8-002",
+   "title": "Sanjay Van (D25) in the Mehrauli block: the forest, the Lal Kot walls and ruins",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-091",
+   "title": "Road surfaces follow-up: old city, footpaths by area, markings and edges",
+   "status": "todo",
+   "type": {
+    "from": "area",
+    "to": "look",
+    "why": "Follow-up of road surface materials (footpaths, setts, markings): look, not a new area"
+   },
+   "remove": [
+    {
+     "text": "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
+     "line": "area_layout",
+     "why": "the area_layout line is not a look line"
+    },
+    {
+     "text": "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
+     "line": "area_zonefit",
+     "why": "the area_zonefit line is not a look line"
+    },
+    {
+     "text": "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+     "line": "area_side",
+     "why": "the area_side line is not a look line"
+    },
+    {
+     "text": "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
+     "line": "area_respect",
+     "why": "the area_respect line is not a look line"
+    },
+    {
+     "text": "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+     "line": "area_look",
+     "why": "the area_look line is not a look line"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-091, then --compare P2-091; the sheets are read)",
+     "line": "look_target",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
+     "line": "look_library",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+     "line": "look_walk",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
+     "line": "look_close",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+     "line": "look_complaint",
+     "why": "a look line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-092",
+   "title": "Shop interiors follow-up: grazing-angle streaks, glass reflection, night exposure, mid-hei",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-093",
+   "title": "Billboards and advertising: hoardings, wall ads, banners with parody films, the story's pa",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P2-094",
+   "title": "Ground and parking follow-up: CP F band row, residential plots, lawns, asphalt wear, plots",
+   "status": "todo",
+   "type": {
+    "from": "area",
+    "to": "look",
+    "why": "Follow-up of ground, lawn and asphalt materials and the parking rows: look, not a new area"
+   },
+   "remove": [
+    {
+     "text": "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
+     "line": "area_layout",
+     "why": "the area_layout line is not a look line"
+    },
+    {
+     "text": "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
+     "line": "area_zonefit",
+     "why": "the area_zonefit line is not a look line"
+    },
+    {
+     "text": "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+     "line": "area_side",
+     "why": "the area_side line is not a look line"
+    },
+    {
+     "text": "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
+     "line": "area_respect",
+     "why": "the area_respect line is not a look line"
+    },
+    {
+     "text": "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+     "line": "area_look",
+     "why": "the area_look line is not a look line"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-094, then --compare P2-094; the sheets are read)",
+     "line": "look_target",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
+     "line": "look_library",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+     "line": "look_walk",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
+     "line": "look_close",
+     "why": "a look line (task retyped)"
+    },
+    {
+     "text": "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+     "line": "look_complaint",
+     "why": "a look line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-098",
+   "title": "Re-home the dropped places in STORY_OUTLINE.md and STORY_SEED.md; sketch side chains 13 to",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this content task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P6-001",
+   "title": "City life district table: fares, patrol calls, jobs, activity anchors and discovery spots ",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    }
+   ]
+  },
+  {
+   "id": "P7-006",
+   "title": "Hauz Khas for Act 3: Talaab Wali Gali (HM-01) and the tank with the madrasa ruins (HM-02)",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P7-007",
+   "title": "City life rows and local activities for the near districts of Act 2: Kashmere Gate, Jamna ",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    }
+   ]
+  },
+  {
+   "id": "P7-008",
+   "title": "Side chains 13 Bahar wale and 15 Chidiyaghar, and city life barks for AIIMS, Karol Bagh an",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this content task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P8-003",
+   "title": "Drive-through roads of the far west for Act 2: the south arc to Dhaula Kuan, NH-48 to the ",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "CP to Cyber City and Dhaula Kuan to Terminal 3 by the scripted car are within 10% of drive_times.json",
+     "line": null,
+     "why": "human line, reworded to the owner timing trim (2026-11-17): a timing miss is a note, not a fail"
+    }
+   ],
+   "add": [
+    {
+     "text": "CP to Cyber City and Dhaula Kuan to Terminal 3 by the scripted car are CP to Cyber City and Dhaula Kuan to Terminal 3 by the scripted car are timed and written to drives.json next to drive_times.json; a miss over 10 percent is a note with its cause, not a fail (owner 2026-11-17)",
+     "line": null,
+     "why": "the same check as a report (owner 2026-11-17 trim)"
+    },
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P8-004",
+   "title": "Khanna's farmhouse on the Mehrauli edge of Sanjay Van (the M27 set)",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P8-005",
+   "title": "City life rows and local activities for the far places of Act 2: Dhaula Kuan, Mehmaanpur a",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    }
+   ]
+  },
+  {
+   "id": "P8-006",
+   "title": "Side chain 14 Raat ka chowkidar, and city life barks for the far south",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this content task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P11-002",
+   "title": "Layout study and reference boards: the east-bank floodplain, the Bela basti, the Loha Pul ",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this art task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P11-003",
+   "title": "The Bela basti on the floodplain, with its before and after demolition states",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P11-004",
+   "title": "Floodplain life: farms, nurseries, dirt tracks on the river bed and the Pushta Road embank",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P11-005",
+   "title": "The Loha Pul: trains above, the narrow road below, joined to Pushta Road on the east bank",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P11-006",
+   "title": "The Old Delhi rail yard below the Loha Pul approach: sidings and wagons to climb and fight",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P11-007",
+   "title": "Boats on the Yamuna: a fisherman's boat and a police boat on the flowing river",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P11-008",
+   "title": "The Shakarpur den in the Laxmi Nagar back lanes: stairs and rooftops (M40)",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-099",
+   "title": "Road widths follow-up: lane defaults for main roads, Lutyens widths from photos",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed",
+     "line": "bug_flake",
+     "why": "reworded: a 3-run flakecheck only for a scenario that failed once (LOW USAGE MODE), never a long grey drive (owner 2026-11-17: long drives run once)"
+    }
+   ],
+   "add": [
+    {
+     "text": "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
+     "line": "bug_flake",
+     "why": "reworded (LOW USAGE MODE and long drives once)"
+    },
+    {
+     "text": "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back",
+     "line": "bug_rule",
+     "why": "owner 2026-11-15 \"a proper rule-based system\": every bug note becomes a rule the checks enforce, not only a fix"
+    }
+   ]
+  },
+  {
+   "id": "P2-101",
+   "title": "Vehicles round 3: heavy vehicles detail, draw calls, paint, parking slot widths",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed",
+     "line": "bug_flake",
+     "why": "reworded: a 3-run flakecheck only for a scenario that failed once (LOW USAGE MODE), never a long grey drive (owner 2026-11-17: long drives run once)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
+     "line": "bug_flake",
+     "why": "reworded (LOW USAGE MODE and long drives once)"
+    },
+    {
+     "text": "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back",
+     "line": "bug_rule",
+     "why": "owner 2026-11-15 \"a proper rule-based system\": every bug note becomes a rule the checks enforce, not only a fix"
+    }
+   ]
+  },
+  {
+   "id": "P2-102",
+   "title": "Vegetation round 2: photo side by sides, balcony plants, grass tufts, ridge scrub, cost",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P2-109",
+   "title": "Ask the owner: game-made night shop interiors from the day images",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this owner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P3-013",
+   "title": "Breakable and pushable props, explosions and hit marks",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    }
+   ]
+  },
+  {
+   "id": "P2-111",
+   "title": "CP Central Park: remove stray railings, real park layout",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-112",
+   "title": "Real Indian national flag that waves in the wind (CP Central Park and every flag)",
+   "status": "todo",
+   "type": {
+    "from": "area",
+    "to": "prop",
+    "why": "One object kind (the national flag: cloth mesh and wind shader) used wherever a flag stands: a prop, not an area"
+   },
+   "remove": [
+    {
+     "text": "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
+     "line": "area_layout",
+     "why": "the area_layout line is not a prop line"
+    },
+    {
+     "text": "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
+     "line": "area_zonefit",
+     "why": "the area_zonefit line is not a prop line"
+    },
+    {
+     "text": "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+     "line": "area_side",
+     "why": "the area_side line is not a prop line"
+    },
+    {
+     "text": "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
+     "line": "area_respect",
+     "why": "the area_respect line is not a prop line"
+    },
+    {
+     "text": "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+     "line": "area_look",
+     "why": "the area_look line is not a prop line"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed (pending: P2-150)",
+     "line": "prop_entry",
+     "why": "a prop line (task retyped)"
+    },
+    {
+     "text": "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
+     "line": "prop_one",
+     "why": "a prop line (task retyped)"
+    },
+    {
+     "text": "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
+     "line": "prop_budget",
+     "why": "a prop line (task retyped)"
+    },
+    {
+     "text": "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+     "line": "prop_close",
+     "why": "a prop line (task retyped)"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "a prop line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-115",
+   "title": "Vehicle parts spec and intake check",
+   "status": "todo",
+   "type": {
+    "from": "vehicle",
+    "to": "tooling",
+    "why": "Writes the vehicle spec and builds the intake check that every vehicle task then passes: a tool, not a vehicle"
+   },
+   "remove": [
+    {
+     "text": "All wheels rest on the ground and the body sits at real scale in a driving shot and a parked shot (support check) (pending: P2-064)",
+     "line": "veh_wheels",
+     "why": "the veh_wheels line is not a tooling line"
+    },
+    {
+     "text": "Close shots (1 to 3 m) from the front, the side and the rear read as the real vehicle: paint, glass, lamps, number plate, wear (sheet read)",
+     "line": "veh_close",
+     "why": "the veh_close line is not a tooling line"
+    },
+    {
+     "text": "Draw calls and triangles of a traffic scene with this vehicle stay inside the vehicle budget (perf scenario named in the report)",
+     "line": "veh_cost",
+     "why": "the veh_cost line is not a tooling line"
+    },
+    {
+     "text": "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
+     "line": "look_library",
+     "why": "the look_library line is not a tooling line"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    },
+    {
+     "text": "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+     "line": "tool_docs",
+     "why": "a tooling line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-116",
+   "title": "India Gate and far landmarks: last gaps",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-118",
+   "title": "Mouse look while driving (free look with auto recentre)",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    },
+    {
+     "text": "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back",
+     "line": "bug_rule",
+     "why": "owner 2026-11-15 \"a proper rule-based system\": every bug note becomes a rule the checks enforce, not only a fix"
+    }
+   ]
+  },
+  {
+   "id": "P2-121",
+   "title": "District zoning map: which buildings belong where, with transitions (the style heat map)",
+   "status": "todo",
+   "add": [
+    {
+     "text": "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+     "line": "map_health",
+     "why": "the old covers regex \"gate\" matched any gate (the start gate, Kashmere Gate); narrowed to maphealth and the bake gates"
+    }
+   ]
+  },
+  {
+   "id": "P2-125",
+   "title": "Agent files rewritten for Kalesh: Godot, the look files, the Props page, one severity rule",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    },
+    {
+     "text": "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
+     "line": "plan_tasks",
+     "why": "the task writes docs, not a plan: the doc lines (owner rules kept, one place, size limit) replace the plan lines"
+    },
+    {
+     "text": "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in",
+     "line": "plan_pillars",
+     "why": "the task writes docs, not a plan: the doc lines replace the plan lines"
+    }
+   ],
+   "add": [
+    {
+     "text": "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows",
+     "line": "doc_owner",
+     "why": "doc task (agent files, rulebook, consolidation, design docs): no owner rule may be lost"
+    },
+    {
+     "text": "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)",
+     "line": "doc_one",
+     "why": "doc task: one rule in one place, no stale copy"
+    },
+    {
+     "text": "Every changed file is inside its size limit (sizes printed before and after) and keeps the writing style: plain English, short sentences, no em dashes (grep count 0)",
+     "line": "doc_size",
+     "why": "doc task: size limits and the writing style"
+    }
+   ]
+  },
+  {
+   "id": "P2-127",
+   "title": "Consolidate decisions, journal and knowledge files to their size limits",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    },
+    {
+     "text": "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
+     "line": "plan_tasks",
+     "why": "the task writes docs, not a plan: the doc lines (owner rules kept, one place, size limit) replace the plan lines"
+    },
+    {
+     "text": "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in",
+     "line": "plan_pillars",
+     "why": "the task writes docs, not a plan: the doc lines replace the plan lines"
+    }
+   ],
+   "add": [
+    {
+     "text": "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows",
+     "line": "doc_owner",
+     "why": "doc task (agent files, rulebook, consolidation, design docs): no owner rule may be lost"
+    },
+    {
+     "text": "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)",
+     "line": "doc_one",
+     "why": "doc task: one rule in one place, no stale copy"
+    },
+    {
+     "text": "Every changed file is inside its size limit (sizes printed before and after) and keeps the writing style: plain English, short sentences, no em dashes (grep count 0)",
+     "line": "doc_size",
+     "why": "doc task: size limits and the writing style"
+    }
+   ]
+  },
+  {
+   "id": "P2-128",
+   "title": "Size checks hold new work when memory files overgrow; modes in one settings file",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-133",
+   "title": "Complaint ledger: classes, permanent test views and a repeat counter",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-134",
+   "title": "Inbox triage: broken, known class, new class or direction, shown to the owner",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-135",
+   "title": "Walk shots: scripted shots every few metres of a zone, plus a clone and pattern check",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    },
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-136",
+   "title": "Independent art director: the look-judge agent and its blind review packet",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-137",
+   "title": "Reality scores only from independent judges; builder self-scores marked unverified",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-138",
+   "title": "Zone states: blockout or final for every place, final only through the judge",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-139",
+   "title": "The judge's entrance exam: the owner's past complaints mixed with good frames",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-140",
+   "title": "Two feeds on the dashboard: work in progress, and ready for your eye",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-141",
+   "title": "Standing pages: the honest ceiling, promises, and Audits and Answers",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-143",
+   "title": "Target board: the single picture target per district and light, signed frame by frame",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-144",
+   "title": "Candidate target frames for the owner to pick: Watch Dogs 2 and GTA V streets, dated Delhi",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-145",
+   "title": "STYLE_BIBLE.md cut to what the target board cannot say; FIDELITY_BAR.md reconciled",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    },
+    {
+     "text": "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
+     "line": "plan_tasks",
+     "why": "the task writes docs, not a plan: the doc lines (owner rules kept, one place, size limit) replace the plan lines"
+    },
+    {
+     "text": "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in",
+     "line": "plan_pillars",
+     "why": "the task writes docs, not a plan: the doc lines replace the plan lines"
+    }
+   ],
+   "add": [
+    {
+     "text": "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows",
+     "line": "doc_owner",
+     "why": "doc task (agent files, rulebook, consolidation, design docs): no owner rule may be lost"
+    },
+    {
+     "text": "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)",
+     "line": "doc_one",
+     "why": "doc task: one rule in one place, no stale copy"
+    },
+    {
+     "text": "Every changed file is inside its size limit (sizes printed before and after) and keeps the writing style: plain English, short sentences, no em dashes (grep count 0)",
+     "line": "doc_size",
+     "why": "doc task: size limits and the writing style"
+    }
+   ]
+  },
+  {
+   "id": "P2-146",
+   "title": "Golden street: the Red Fort crossing (PD-01), its 150 m, photos and the definition of done",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    },
+    {
+     "text": "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
+     "line": "plan_tasks",
+     "why": "the task writes docs, not a plan: the doc lines (owner rules kept, one place, size limit) replace the plan lines"
+    },
+    {
+     "text": "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in",
+     "line": "plan_pillars",
+     "why": "the task writes docs, not a plan: the doc lines replace the plan lines"
+    }
+   ],
+   "add": [
+    {
+     "text": "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows",
+     "line": "doc_owner",
+     "why": "doc task (agent files, rulebook, consolidation, design docs): no owner rule may be lost"
+    },
+    {
+     "text": "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)",
+     "line": "doc_one",
+     "why": "doc task: one rule in one place, no stale copy"
+    },
+    {
+     "text": "Every changed file is inside its size limit (sizes printed before and after) and keeps the writing style: plain English, short sentences, no em dashes (grep count 0)",
+     "line": "doc_size",
+     "why": "doc task: size limits and the writing style"
+    }
+   ]
+  },
+  {
+   "id": "P2-147",
+   "title": "Area and landmark tasks cannot start without a layout study, blueprint and target frames",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-148",
+   "title": "Asset library: one entry per visible object kind, with source, licence, spec and state",
+   "status": "todo",
+   "type": {
+    "from": "prop",
+    "to": "tooling",
+    "why": "Builds harness/data/asset_library.json and its schema: data tooling, not one prop kind"
+   },
+   "remove": [
+    {
+     "text": "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+     "line": "perf",
+     "why": "the perf line is not a tooling line"
+    },
+    {
+     "text": "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed (pending: P2-150)",
+     "line": "prop_entry",
+     "why": "the prop_entry line is not a tooling line"
+    },
+    {
+     "text": "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
+     "line": "prop_one",
+     "why": "the prop_one line is not a tooling line"
+    },
+    {
+     "text": "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
+     "line": "prop_budget",
+     "why": "the prop_budget line is not a tooling line"
+    },
+    {
+     "text": "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+     "line": "prop_close",
+     "why": "the prop_close line is not a tooling line"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "the prop_scale line is not a tooling line"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    },
+    {
+     "text": "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+     "line": "tool_docs",
+     "why": "a tooling line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-149",
+   "title": "One shared definition per prop kind (lamps in 9 files, railings in 7, cars in 6)",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
+     "line": "prop_one",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The kind has one shared definition: no copy of the mesh or the numbers in another file",
+     "line": "prop_one",
+     "why": "the pending suffix now matches the state of the check"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P2-150",
+   "title": "Asset intake gate: nothing enters the game without passing its spec",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-151",
+   "title": "The bake refuses placeholder assets inside a final zone",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-152",
+   "title": "Asset contract per kind: one sample through the whole path before any card reaches the own",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-153",
+   "title": "Uploads checked on arrival, pass or redo in minutes; sittings with a weekly cap",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-154",
+   "title": "Golden street props: the 30 kinds, their sources and licences checked",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P2-155",
+   "title": "Golden street props 1 to 15 as real meshes through intake",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P2-156",
+   "title": "Golden street props 16 to 30 as real meshes through intake",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P2-157",
+   "title": "Cheap checks on every bake and task: support, scale, flat colour, shimmer, clones, zone fi",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-158",
+   "title": "Golden street layout study, blueprint and checkable facts",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-159",
+   "title": "Golden street build: buildings, ground, kerbs and materials to the target frames",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-160",
+   "title": "Golden street props placed by recipe from the asset library",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)",
+     "line": "prop_scale",
+     "why": "pending suffix out of date (the check is built, or the line waits on the task itself)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    },
+    {
+     "text": "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
+     "line": "prop_scale",
+     "why": "the pending suffix now matches the state of the check"
+    }
+   ]
+  },
+  {
+   "id": "P2-161",
+   "title": "Golden street life 1: parked vehicles and moving traffic on the lane model",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-162",
+   "title": "Golden street life 2: people standing and walking, and the ambient sound bed",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-164",
+   "title": "Golden street in day, dusk and night to the target frames",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-165",
+   "title": "Golden street gate: the look-judge, the owner's sign-off request, and the measured cost",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this owner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ],
+   "add": [
+    {
+     "text": "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default",
+     "line": "own_ask",
+     "why": "the old covers regex \"ask\" matched \"task\"; narrowed"
+    }
+   ]
+  },
+  {
+   "id": "P2-166",
+   "title": "Plan the map from the measured cost of one street",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P2-167",
+   "title": "Reels: one current rulebook and matching director and editor briefs",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    },
+    {
+     "text": "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
+     "line": "plan_tasks",
+     "why": "the task writes docs, not a plan: the doc lines (owner rules kept, one place, size limit) replace the plan lines"
+    },
+    {
+     "text": "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in",
+     "line": "plan_pillars",
+     "why": "the task writes docs, not a plan: the doc lines replace the plan lines"
+    }
+   ],
+   "add": [
+    {
+     "text": "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows",
+     "line": "doc_owner",
+     "why": "doc task (agent files, rulebook, consolidation, design docs): no owner rule may be lost"
+    },
+    {
+     "text": "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)",
+     "line": "doc_one",
+     "why": "doc task: one rule in one place, no stale copy"
+    },
+    {
+     "text": "Every changed file is inside its size limit (sizes printed before and after) and keeps the writing style: plain English, short sentences, no em dashes (grep count 0)",
+     "line": "doc_size",
+     "why": "doc task: size limits and the writing style"
+    }
+   ]
+  },
+  {
+   "id": "P2-168",
+   "title": "Reel engine cleanup: no border, no default shadow, no slow playback or scale creep; reel.m",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-169",
+   "title": "Reel audio layers: ambience, spot effects, J and L cuts in edit.json",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-170",
+   "title": "Reel brief.json, tracked reel sources, cover, caption and the wordmark end card",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-171",
+   "title": "Reel scout with numbers: stills at every key, subject size, margins, motion, world edge",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-172",
+   "title": "Reel plates with motion blur at 30 fps delivery",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-173",
+   "title": "Beat map from the owner's track, sync notes, and the music folder",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-174",
+   "title": "Reel preflight 1: rhythm, angles, dead shots, stills, cadence, first frame, safe area, len",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-175",
+   "title": "Reel-ready places, lights and angles, and the ban list",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-176",
+   "title": "Reel preflight 2: relevance, sticker edges, text lint, sound, framing, world edge, samenes",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-177",
+   "title": "Reel reference board: candidate frames and clips for the owner to approve once",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-178",
+   "title": "Reel critic agent with an exam of the rejected reels",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-179",
+   "title": "Reel gates in order: preflight, critic, owner; drafts stamped and kept off the live strip",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-180",
+   "title": "First reel through the full chain: satellite to street in one continuous move",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this owner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P2-181",
+   "title": "Reels ledger, weekly slate and a three a week cadence",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-182",
+   "title": "Reel rig follow mode: camera keys relative to a vehicle or person",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+     "line": "camera",
+     "why": "the camera framing line (every actor, 5-run flakecheck) is for tasks whose title is about a gameplay or cutscene camera; here \"camera\" was only in the desc or the type is a reel, audit or doc task"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+     "line": "reel_sample",
+     "why": "the reel tasks build the reel system: a sample cut made with the change is the proof the critic and preflight lines rely on"
+    }
+   ]
+  },
+  {
+   "id": "P2-187",
+   "title": "Photos wanted: reference photo requests on the dashboard",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: the scratch HARNESS_ROOT applies to tests that touch harness state, not to every test"
+    },
+    {
+     "text": "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+     "line": "tool_cli",
+     "why": "the task makes no command (a page, a data file or game code), so a --help line has nothing to attach to"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    }
+   ]
+  },
+  {
+   "id": "P2-204",
+   "title": "Grey test 14: all 19 automatic checks in one command, with dead stretches and the block sh",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The long grey drive scenarios run once, at the end, on the final bake; fixes in between are checked with the bake gates and the spot drives (grey_spot), and a failed long run reruns only that scenario, once",
+     "line": "map_long",
+     "why": "owner 2026-11-17 \"why we need long drive each and every time?\": long grey drives run once, at the end"
+    },
+    {
+     "text": "Drive timing is a report, not a blocker (owner 2026-11-17): every timed trip, loop and leg is written to drives.json against drive_times.json and a miss is a note with its cause; only the end to end time by car and the auto 20 percent decision point can fail the task",
+     "line": "map_timing",
+     "why": "owner 2026-11-17 grey test trim: drive timing is a report, not a blocker, except end to end and the auto 20 percent point"
+    }
+   ]
+  },
+  {
+   "id": "P2-207",
+   "title": "Ask Anmol to drive the grey test and sign the final map",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this owner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    }
+   ]
+  },
+  {
+   "id": "P2-208",
+   "title": "Design docs in line with the signed final map: GAME.md, DELHI_WORLD.md, TECH.md, milestone",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    },
+    {
+     "text": "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
+     "line": "plan_tasks",
+     "why": "the task writes docs, not a plan: the doc lines (owner rules kept, one place, size limit) replace the plan lines"
+    },
+    {
+     "text": "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in",
+     "line": "plan_pillars",
+     "why": "the task writes docs, not a plan: the doc lines replace the plan lines"
+    }
+   ],
+   "add": [
+    {
+     "text": "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows",
+     "line": "doc_owner",
+     "why": "doc task (agent files, rulebook, consolidation, design docs): no owner rule may be lost"
+    },
+    {
+     "text": "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)",
+     "line": "doc_one",
+     "why": "doc task: one rule in one place, no stale copy"
+    },
+    {
+     "text": "Every changed file is inside its size limit (sizes printed before and after) and keeps the writing style: plain English, short sentences, no em dashes (grep count 0)",
+     "line": "doc_size",
+     "why": "doc task: size limits and the writing style"
+    }
+   ]
+  },
+  {
+   "id": "P2-209",
+   "title": "Run the pending phase edits: far phase names, goals and exit lines on the final map",
+   "status": "todo",
+   "type": {
+    "from": "owner",
+    "to": "planner",
+    "why": "Runs phase edits through task.mjs: a state change of the plan (plan_state, plan_pillars), not a question to the owner"
+   },
+   "remove": [
+    {
+     "text": "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+     "line": "green",
+     "why": "typecheck, npm test and quick are not this planner task's proof (no code changes; CLAUDE.md: content and art are checked by their files, the planner and the orchestrator by the state)"
+    },
+    {
+     "text": "The owner's words are recorded verbatim (task.mjs inbox-add) and acknowledged, and the decision is written to decisions.md with the date",
+     "line": "own_record",
+     "why": "the own_record line is not a planner line"
+    },
+    {
+     "text": "No other task waits for the answer: work goes on with the default and the answer is applied when it arrives",
+     "line": "own_never",
+     "why": "the own_never line is not a planner line"
+    }
+   ],
+   "add": [
+    {
+     "text": "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
+     "line": "plan_tasks",
+     "why": "a planner line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-212",
+   "title": "Map facts report and the place registry test",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Drive timing is a report, not a blocker (owner 2026-11-17): every timed trip, loop and leg is written to drives.json against drive_times.json and a miss is a note with its cause; only the end to end time by car and the auto 20 percent decision point can fail the task",
+     "line": "map_timing",
+     "why": "owner 2026-11-17 grey test trim: drive timing is a report, not a blocker, except end to end and the auto 20 percent point"
+    }
+   ]
+  },
+  {
+   "id": "P3-014",
+   "title": "Interior kit: stairwell, corridor, room, godown, basement and roof, and one-room shopfront",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P6-002",
+   "title": "Trip skip: skip a route as a passenger, or once you have driven it",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    }
+   ]
+  },
+  {
+   "id": "P7-009",
+   "title": "Metro layer from metro.json: viaducts, numbered pillars, station shells and gates",
+   "status": "todo",
+   "add": [
+    {
+     "text": "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+     "line": "map_health",
+     "why": "the old covers regex \"gate\" matched any gate (the start gate, Kashmere Gate); narrowed to maphealth and the bake gates"
+    }
+   ]
+  },
+  {
+   "id": "P7-010",
+   "title": "Metro fast travel: 20 gates, the line map, the ride scene and the fare",
+   "status": "todo",
+   "add": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the old covers regex took any line naming a scenario as \"drives the feature with real inputs only\"; narrowed to real inputs or a play script"
+    }
+   ]
+  },
+  {
+   "id": "P7-011",
+   "title": "Built Metro station: Laxmi Nagar, raised over the market (the kit for every raised station",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P7-013",
+   "title": "Monsoon state 1: the flooded underpasses and the routes they close",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P8-007",
+   "title": "NH-48 frontage bench: 1 km at drive-through quality, judged at driving speed",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P8-008",
+   "title": "The airport as designed: the wall, four runways, the apron seen from the road, the perimet",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "T3 to Cyber City by the scripted car is within 10% of drive_times.json; the departures deck clears the road below by 5.5 m",
+     "line": null,
+     "why": "human line, reworded to the owner timing trim (2026-11-17): a timing miss is a note, not a fail"
+    }
+   ],
+   "add": [
+    {
+     "text": "T3 to Cyber City by the scripted car is timed against drive_times.json (a miss over 10 percent is a note with its cause, not a fail; owner 2026-11-17); the departures deck clears the road below by 5.5 m",
+     "line": null,
+     "why": "the same check as a report (owner 2026-11-17 trim)"
+    },
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P11-009",
+   "title": "Level crossings: Chhota Phatak on Rangrez Gali and the Yard Phatak below the old bridge",
+   "status": "todo",
+   "add": [
+    {
+     "text": "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+     "line": "map_health",
+     "why": "the old covers regex \"gate\" matched any gate (the start gate, Kashmere Gate); narrowed to maphealth and the bake gates"
+    }
+   ]
+  },
+  {
+   "id": "P11-010",
+   "title": "Monsoon state 2: the Bela basti flood, the Khadar tracks under water and the Loha Pul dang",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P13-001",
+   "title": "Built Metro stations underground: Connaught Place (two levels) and Kagazi Bazaar (the deep",
+   "status": "todo",
+   "add": [
+    {
+     "text": "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+     "line": "owner_eye",
+     "why": "owner rulebooks: OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md are what every look verifier checks (project rules \"Every note becomes a rule\"); no template line named them"
+    }
+   ]
+  },
+  {
+   "id": "P2-218",
+   "title": "Grey edges finish: shut-road reach, auto-passable posts, openMouths stub fix, A01 junction",
+   "status": "todo",
+   "remove": [
+    {
+     "text": "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed",
+     "line": "bug_flake",
+     "why": "reworded: a 3-run flakecheck only for a scenario that failed once (LOW USAGE MODE), never a long grey drive (owner 2026-11-17: long drives run once)"
+    }
+   ],
+   "add": [
+    {
+     "text": "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
+     "line": "bug_flake",
+     "why": "reworded (LOW USAGE MODE and long drives once)"
+    },
+    {
+     "text": "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back",
+     "line": "bug_rule",
+     "why": "owner 2026-11-15 \"a proper rule-based system\": every bug note becomes a rule the checks enforce, not only a fix"
+    }
+   ]
+  },
+  {
+   "id": "P2-220",
+   "title": "Rules: merge duplicates, then give the 20 most-hit not-enforced rules a real check",
+   "status": "todo",
+   "type": {
+    "from": "system",
+    "to": "tooling",
+    "why": "Merges rows of harness/data/rules.json and gives rules a real check: harness tooling"
+   },
+   "remove": [
+    {
+     "text": "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+     "line": "sys_drive",
+     "why": "the sys_drive line is not a tooling line"
+    },
+    {
+     "text": "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+     "line": "sys_hooks",
+     "why": "the sys_hooks line is not a tooling line"
+    },
+    {
+     "text": "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+     "line": "sys_unit",
+     "why": "the sys_unit line is not a tooling line"
+    }
+   ],
+   "add": [
+    {
+     "text": "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+     "line": "tool_tests",
+     "why": "reworded: scratch HARNESS_ROOT for tests that touch harness state"
+    },
+    {
+     "text": "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+     "line": "tool_docs",
+     "why": "a tooling line (task retyped)"
+    }
+   ]
+  },
+  {
+   "id": "P2-232",
+   "title": "Grey timed drives 2: rerun on the repaired bake, 0 violations, every trip within 10 percen",
+   "status": "todo",
+   "add": [
+    {
+     "text": "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+     "line": "checkable",
+     "why": "template line checkable was missing"
+    },
+    {
+     "text": "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+     "line": "map_repro",
+     "why": "template line map_repro was missing"
+    },
+    {
+     "text": "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+     "line": "map_health",
+     "why": "the old covers regex \"gate\" matched any gate (the start gate, Kashmere Gate); narrowed to maphealth and the bake gates"
+    },
+    {
+     "text": "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
+     "line": "map_coord",
+     "why": "template line map_coord was missing"
+    },
+    {
+     "text": "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward",
+     "line": "map_shot",
+     "why": "template line map_shot was missing"
+    },
+    {
+     "text": "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+     "line": "bug_repro",
+     "why": "template line bug_repro was missing"
+    },
+    {
+     "text": "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+     "line": "bug_view",
+     "why": "template line bug_view was missing"
+    },
+    {
+     "text": "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
+     "line": "bug_flake",
+     "why": "reworded (LOW USAGE MODE and long drives once)"
+    },
+    {
+     "text": "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back",
+     "line": "bug_rule",
+     "why": "owner 2026-11-15 \"a proper rule-based system\": every bug note becomes a rule the checks enforce, not only a fix"
+    }
+   ]
+  }
+ ]
+}
