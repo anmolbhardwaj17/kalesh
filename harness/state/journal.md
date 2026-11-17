@@ -1704,3 +1704,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 13:29 mentor message mmwkeirf2 handled: Loha Pul: proceeding with the upper deck, notice N24 resolved. Fresh session: I start nothing new; when the repair is merged and the ledger and zone states report (about 45 to 90 min) I say 'safe to clear now'. The full goal is in harness/state/NEXT_GOAL.md.
 - 2026-11-17 13:30 mentor message mmwkekcsd handled: Pushed: harness/state/NEXT_GOAL.md is on GitHub on the P2-231 branch now and lands on main with that merge in the next hour.
 - 2026-11-17 13:31 mentor message mmwkem2h8 handled: No: the goal text is 4,463 characters, under the 6,000 limit.
+- 2026-11-17 14:09 [P2-138] done: zones.json with the 82 blocks, all blockout; zones.mjs final refuses until the judge P2-136 and exam P2-139 exist; Map health map colours zones; 16 tests; npm test; quick 11/12 with a city_mirror load-time flake that passed on rerun (noted).
