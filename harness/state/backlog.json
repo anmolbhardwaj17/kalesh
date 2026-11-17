@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T05:36:09.445Z",
+  "updated": "2026-11-17T05:36:32.813Z",
   "phases": [
     {
       "id": "P0",
@@ -10350,16 +10350,28 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Owner 2026-11-16: roads only. The page covers driving and flying the road network, the timed drives, and the 10 to 15 close-look spots; no buildings.",
-        "Orchestrator 2026-11-17: the page and play copy cover only what the roads-only grey test has: the keys (F8 fly, M places, N map, B buildings, T top view), measured drives against the design, the chase loop result, the checks table, and the six open questions with recommendations. No drives menu, colour modes, monsoon toggle or Metro fast travel (cut on 2026-11-16)."
+        "Orchestrator 2026-11-17: the page and play copy cover only what the roads-only grey test has: the keys (F8 fly, M places, N map, B buildings, T top view), measured drives against the design, the chase loop result, the checks table, and the six open questions with recommendations. No drives menu, colour modes, monsoon toggle or Metro fast travel (cut on 2026-11-16).",
+        "start forced over open deps P2-204:todo: the page and play copy read report files; P2-204 fills the checks table later, the page shows whatever checks.json holds"
       ],
       "created": "2026-11-16T04:26:16.996Z",
       "model": "opus",
       "order": 190,
-      "type": "map"
+      "type": "map",
+      "forcedDeps": [
+        {
+          "at": "2026-11-17T05:36:32.812Z",
+          "cmd": "start",
+          "reason": "the page and play copy read report files; P2-204 fills the checks table later, the page shows whatever checks.json holds",
+          "deps": [
+            "P2-204:todo"
+          ]
+        }
+      ],
+      "started": "2026-11-17T05:36:32.813Z"
     },
     {
       "id": "P2-207",
