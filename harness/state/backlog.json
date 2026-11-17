@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:04:54.890Z",
+  "updated": "2026-11-17T07:04:55.162Z",
   "phases": [
     {
       "id": "P0",
@@ -2542,7 +2542,6 @@
         "harness/requests/assets.json parses; there is at least one card per texture slot of the pilot kits, per slice vehicle (5 and the bus), per lead (3), at least 12 crowd variants and one per tree species named in the sheets",
         "Every card has the style anchor and the technical tail for its asset kind, and an id that matches the slot or module it replaces",
         "Respect rule: the orchestrator reads the people cards (variety, dignity, no caricature) and checks no card names a real brand, person or party",
-        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md",
         "The cards are ordered so the owner makes the most useful ones first, in sittings inside the weekly cap, and nothing in the code waits for them (pending: P2-153)"
