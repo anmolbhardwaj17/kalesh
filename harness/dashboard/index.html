@@ -322,6 +322,13 @@
   .msg .reply { border-left: 2px solid var(--line-2); color: var(--bone); background: #121212; border-radius: 0 7px 7px 0; padding: 7px 12px; }
   .msg .reply .rt { white-space: pre-wrap; overflow-wrap: anywhere; }
   .msg .reply.clamp .rt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* P2-134: where each note landed (triage kind, task, class or replan item) and when it will be worked. Never red: red is for owner actions. */
+  .msg .land { margin-top: 7px; font-size: 12.5px; color: var(--bone); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; overflow-wrap: anywhere; }
+  .msg .land .when { color: var(--mute); }
+  .chip.tri-broken { color: var(--sodium); border-color: rgba(242,163,58,.35); background: rgba(242,163,58,.06); }
+  .chip.tri-newclass { color: var(--cyan); border-color: rgba(126,226,168,.3); background: rgba(126,226,168,.05); }
+  .chip.tri-known, .chip.tri-direction { color: var(--bone); }
+  .chip.tri-before, .chip.tri-answer, .chip.tri-waiting { color: var(--dim); }
   .msg .rtoggle { background: none; border: none; padding: 2px 0 0; color: var(--mute); font-size: 12px; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
   .msg .rtoggle:hover { color: var(--white); background: none; }
   .msg .mt { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--white); }
@@ -1098,7 +1105,7 @@ function renderMessages() {
   const all = S.inbox || [];
   if (!all.length) { $('#msgCount').textContent = ''; return '<div class="empty" style="margin-top:18px">No messages yet.</div>'; }
   const q = words(MF.q);
-  const hits = q.length ? all.filter((m) => q.every((w) => `${m.text} ${m.ack ? m.ack.reply + ' ' + (m.ack.tasks || []).join(' ') : ''}`.toLowerCase().includes(w))) : all;
+  const hits = q.length ? all.filter((m) => q.every((w) => `${m.text} ${m.ack ? m.ack.reply + ' ' + (m.ack.tasks || []).join(' ') : ''} ${m.landing ? `${m.landing.label} ${m.landing.where} ${m.landing.when}` : ''}`.toLowerCase().includes(w))) : all;
   const shown = hits.slice(0, MF.limit);
   $('#msgCount').textContent = q.length ? `${hits.length} of ${all.length} match` : `newest ${shown.length} of ${all.length}`;
   const row = (m) => {
@@ -1106,7 +1113,9 @@ function renderMessages() {
     // button where nothing was cut.
     const r = m.ack; const folded = !MF.full && !MF.open.has(m.id);
     const reply = r ? `<div class="reply${folded ? ' clamp' : ''}"><div class="muted small">Claude, ${ago(r.ts)}${r.tasks?.length ? ` &middot; ${esc(r.tasks.join(', '))}` : ''}</div><div class="rt">${esc(r.reply)}</div></div>` : '<div class="muted small" style="margin-top:6px">Waiting for Claude to read it.</div>';
-    return `<div class="msg" data-msg="${esc(m.id)}"><div class="muted small">${ago(m.ts)}, ${esc(m.source || 'dashboard')}</div><div class="mt${folded ? ' clamp' : ''}">${esc(m.text)}</div>${reply}${MF.full ? '' : `<button type="button" class="rtoggle" data-rtoggle="${esc(m.id)}">${folded ? 'Show all' : 'Show less'}</button>`}</div>`;
+    const ld = m.landing;
+    const land = ld && m.ack ? `<div class="land" data-landing="${esc(ld.kind || 'waiting')}"><span class="chip tri-${esc(ld.kind || 'waiting')}">${esc(ld.label)}</span><span>${esc(ld.where)}</span>${ld.when ? `<span class="when">${esc(ld.when)}</span>` : ''}</div>` : '';
+    return `<div class="msg" data-msg="${esc(m.id)}"><div class="muted small">${ago(m.ts)}, ${esc(m.source || 'dashboard')}</div><div class="mt${folded ? ' clamp' : ''}">${esc(m.text)}</div>${reply}${land}${MF.full ? '' : `<button type="button" class="rtoggle" data-rtoggle="${esc(m.id)}">${folded ? 'Show all' : 'Show less'}</button>`}</div>`;
   };
   return (shown.map(row).join('') || '<div class="empty">No message matches.</div>') + (hits.length > shown.length ? `<button type="button" class="more" data-msgmore="1">Show ${Math.min(20, hits.length - shown.length)} older (${hits.length - shown.length} left)</button>` : '');
 }

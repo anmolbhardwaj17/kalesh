@@ -27,6 +27,8 @@ export const PATHS = {
   get notices() { return SP('notices.jsonl'); },
   // P2-132: promises the replies made, tracked until true (harness/bin/promises.mjs).
   get promises() { return SP('promises.json'); },
+  // P2-134: replan items, owner notes triaged as direction (harness/bin/triage.mjs); open ones make `next` print REPLAN.
+  get replan() { return SP('replan.json'); },
   // Agents now (P2-050): who is working, one line each, managed with harness/bin/agents.mjs. Live file, not committed.
   get agents() { return SP('agents.json'); },
   // Milestones: the playable end-to-end units of the game (levels, missions, stages, quests). Word and files in kit.config.json.

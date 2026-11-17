@@ -70,6 +70,17 @@ export function checkLedger(ledger, { board, rules } = {}) {
     if (!(kind in TRIAGE_KINDS)) out.push(`triage ${id}: kind ${kind} is not one of ${Object.keys(TRIAGE_KINDS).join(', ')}`);
   }
   const ids = new Set((ledger.complaints || []).map((c) => c.id));
+  // P2-134: owner notes triaged `known` (task.mjs inbox-ack --triage known): evidence on a class the ledger already has.
+  const evSeen = new Set();
+  (ledger.evidence || []).forEach((e, i) => {
+    const at = `evidence ${e.inbox || `#${i + 1}`}`;
+    if (!inboxIds(e.inbox).length) out.push(`${at}: no inbox id`);
+    if (evSeen.has(e.inbox)) out.push(`${at}: duplicate inbox id`);
+    evSeen.add(e.inbox);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(e.date || ''))) out.push(`${at}: date must be YYYY-MM-DD`);
+    if (!LEDGER_CLASSES.includes(e.class)) out.push(`${at}: class ${e.class} is not a ledger class`);
+    if (e.complaint && !ids.has(e.complaint)) out.push(`${at}: complaint ${e.complaint} is not in the ledger`);
+  });
   for (const [task, h] of Object.entries(ledger.held || {})) {
     if (task.startsWith('_')) continue;
     if (!(h.items || []).length) out.push(`held ${task}: no items`);
@@ -93,6 +104,7 @@ export function coverage({ inbox, ledger }) {
   const inRange = (inbox || []).filter((m) => { const d = localDate(m.ts, off); return d >= r.from && d <= r.to; });
   const asComplaint = new Set();
   for (const c of ledger.complaints || []) for (const id of [...inboxIds(c.inbox), ...(c.also || [])]) asComplaint.add(id);
+  for (const e of ledger.evidence || []) for (const id of inboxIds(e.inbox)) asComplaint.add(id);
   const asNotView = new Set((ledger.notViews || []).flatMap((n) => inboxIds(n.inbox)));
   const triaged = new Set(Object.keys(ledger.triage || {}));
   const byKind = {};
@@ -109,9 +121,11 @@ export function coverage({ inbox, ledger }) {
 }
 
 /** Repeats per class per week. A complaint is a repeat when an earlier complaint (by date, then ledger order) is in the
- * same class: the class came back. The first ever complaint of a class is not a repeat. */
-export function repeats(complaints) {
-  const order = (complaints || []).map((c, i) => ({ c, i })).sort((a, b) => String(a.c.date).localeCompare(String(b.c.date)) || a.i - b.i);
+ * same class: the class came back. The first ever complaint of a class is not a repeat. `evidence` (P2-134: notes triaged
+ * known, { inbox, date, class }) counts like complaints, after the complaints of its day. */
+export function repeats(complaints, evidence = []) {
+  const ev = (evidence || []).map((e) => ({ id: e.inbox, date: e.date, class: e.class }));
+  const order = [...(complaints || []), ...ev].map((c, i) => ({ c, i })).sort((a, b) => String(a.c.date).localeCompare(String(b.c.date)) || a.i - b.i);
   const seen = new Set();
   const table = {};
   const weeks = new Set();
@@ -232,7 +246,8 @@ export function ledgerSummary({ ledger, rules, inbox = null }) {
     b[s]++;
     if (enforcedChecks(c, rules).length) b.enforced = true;
   }
-  const rep = repeats(cs);
+  for (const e of ledger.evidence || []) { const b = byClass[e.class]; if (b) b.evidence = (b.evidence || 0) + 1; }
+  const rep = repeats(cs, ledger.evidence);
   const held = Object.entries(ledger.held || {}).filter(([k]) => !k.startsWith('_')).map(([task, h]) => ({ task, classes: [...new Set((h.items || []).map((i) => i.class))], items: (h.items || []).length }));
-  return { complaints: cs.length, states, byClass, repeats: rep, held, coverage: inbox ? coverage({ inbox, ledger }) : null, target: 'zero repeats per class per week' };
+  return { complaints: cs.length, evidence: (ledger.evidence || []).length, states, byClass, repeats: rep, held, coverage: inbox ? coverage({ inbox, ledger }) : null, target: 'zero repeats per class per week' };
 }

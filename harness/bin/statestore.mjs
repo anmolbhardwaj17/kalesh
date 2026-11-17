@@ -15,6 +15,7 @@ import { execFileSync } from 'node:child_process';
 export const STATE_FILES = [
   'harness/state/backlog.json', 'harness/state/state.json', 'harness/state/journal.md', 'harness/state/inbox.jsonl',
   'harness/state/inbox_acks.jsonl', 'harness/state/notices.jsonl', 'harness/state/milestones_status.json', 'harness/state/promises.json',
+  'harness/state/replan.json',
 ];
 const TREE_NAME = 'harness-state';
 const LOCK_NAME = 'harness-state.lock';

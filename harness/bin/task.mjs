@@ -14,7 +14,10 @@ import { depsRefusal, forceRecord, approachCheck, doneWithOpenDeps, forcedList }
 import { addPromise, keepPromise, openList as openPromises, statusLine as promiseStatusLine, ackRefusal, promisesOf, emptyList, splitBy } from './promises.mjs';
 import { loadTemplates, loadRules, typeForNewTask, appendTemplate } from './accept_lib.mjs';
 import { buildBrief, loadContext, ROLES as BRIEF_ROLES } from './brief_lib.mjs';
-import { PARTIAL, LANES, DEP_OK, laneOf, isLookWork, holdReason, isCountedFollowup, checkMark, partialsWaitingOn, debtList, debtLine, gateReason as partialGateReason } from './partials.mjs';
+import { PARTIAL, LANES, laneOf, isLookWork, checkMark, partialsWaitingOn, debtList, debtLine, gateReason as partialGateReason } from './partials.mjs';
+import { phaseIndex, activePhase, computeNext } from './queue.mjs';
+import { TRIAGE, KINDS as TRIAGE_KINDS, TRIAGE_FROM, ACK_USAGE, unknownAckFlags, triageRequired, planTriage, emptyReplan, openReplan, closeReplan } from './triage.mjs';
+import { stringifyRegistry } from './rules_lib.mjs';
 
 const HELP = `Harness task CLI
 
@@ -75,9 +78,16 @@ const HELP = `Harness task CLI
   playtest <P> "item|item|..."    Set the playtest checklist the owner sees for a phase
   inbox [--all]                   Unacknowledged mentor messages (all with --all)
   inbox-add "text" [--source terminal]   Record a mentor message typed in the terminal
-  inbox-ack <id> --reply "..." [--tasks P2-010,P2-011] [--promise PR-1,PR-2 | --no-promise "why"]
-                                  A reply that promises a standing behaviour ('from now on', 'every builder', 'always', 'will check')
+  inbox-ack <id> --reply "..." --triage broken|known|newclass|direction|answer [kind flags] [--tasks P2-010,P2-011]
+            [--promise PR-1,PR-2 | --no-promise "why"]
+                                  P2-134: where the note lands (inbox-ack --help lists each kind's flags): broken = a priority 1 bug
+                                  task; known = evidence on its complaint ledger class, no task; newclass = a pending rule row and a
+                                  check task, then the fix with a dep on the check; direction = a replan item (REPLAN at the next
+                                  task boundary); answer = the reply only. Refused without --triage for notes from inboxTriageFrom
+                                  (kit.config.json) on. A reply that promises a standing behaviour ('from now on', 'always')
                                   is refused unless --promise names entries of the promises list (P2-132), or --no-promise gives a reason
+  replan [list [--all]] | replan done <RP-n> --note "..." [--tasks ids]
+                                  Replan items from notes triaged direction; the planner closes each one (P2-134)
   promise add "text" --by <rule id or task id,...> [--msg <inbox id>] [--at <date made>]   Track a promise made to the owner until it is true (id PR-n)
   promise list [--all]            Promises not yet true, with age and the tasks that make them true (--all adds kept ones)
   promise kept <id> [--note "..."] [--force]   Mark a promise true; refused while a task in --by is still open unless --force
@@ -103,7 +113,7 @@ const cmd = args._[0];
 // there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
 // the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
 const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials', 'deps-report', 'stages', 'brief']);
-const readOnlyCmd = () => READ_ONLY.has(cmd) || (cmd === 'promise' && (args._[1] === undefined || args._[1] === 'list'));
+const readOnlyCmd = () => READ_ONLY.has(cmd) || ((cmd === 'promise' || cmd === 'replan') && (args._[1] === undefined || args._[1] === 'list')) || (cmd === 'inbox-ack' && (args.help === true || args._[1] === '--help' || unknownAckFlags(args).length > 0));
 let stateOpen = false;
 function landState(ok = true) {
   if (!stateOpen) return;
@@ -120,19 +130,16 @@ function loadBacklog() { return readJSON(PATHS.backlog); }
 function saveBacklog(b) { b.updated = nowISO(); writeJSON(PATHS.backlog, b); }
 function loadPromises() { return readJSON(PATHS.promises, emptyList()); }
 function savePromises(d) { writeJSON(PATHS.promises, d); }
+function loadReplan() { return readJSON(PATHS.replan, emptyReplan()); }
 function loadState() { return readJSON(PATHS.state, {}); }
 function saveState(patch) { const s = { ...loadState(), ...patch, updated: nowISO() }; writeJSON(PATHS.state, s); return s; }
 
 const DONEISH = new Set(['done', 'skipped']);
-function phaseIndex(b, pid) { return b.phases.findIndex((p) => p.id === pid); }
-function activePhase(b) { return b.phases.find((p) => p.status !== 'done') || null; }
 function taskById(b, id) {
   const t = b.tasks.find((x) => x.id === id);
   if (!t) { console.error(`No task ${id}`); process.exit(2); }
   return t;
 }
-// A partial (merged below its bar) satisfies a dependency: its code is in main and its follow-up usually depends on it.
-function depsDone(b, t) { return (t.deps || []).every((d) => { const x = b.tasks.find((y) => y.id === d); return x && DEP_OK.has(x.status); }); }
 // P2-130: start and done refuse open dependencies. --force-deps "reason" overrides: recorded on the task, journaled by the caller,
 // shown on the dashboard. Returns the record when forced, else null; exits 1 when refused.
 function checkDeps(b, t, verb) {
@@ -152,29 +159,18 @@ function nextId(b, phase) {
   return `${phase}-${String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, '0')}`;
 }
 
-function computeNext(b, lane = null) {
-  const doing = b.tasks.find((t) => t.status === 'doing' && (!lane || laneOf(t) === lane));
-  if (doing) return { sentinel: 'RESUME', task: doing };
-  const ap = activePhase(b);
-  if (!ap) return { sentinel: 'ALL_PHASES_DONE' };
-  const apIdx = phaseIndex(b, ap.id);
-  const ready = b.tasks.filter((t) => t.status === 'todo' && phaseIndex(b, t.phase) <= apIdx && depsDone(b, t) && (!lane || laneOf(t) === lane));
-  // P2-129: look, area and prop work waits while its lane has an open partial (only its follow-up and non-look work go out).
-  const held = ready.map((t) => ({ t, why: holdReason(b, t) })).filter((h) => h.why);
-  const eligible = ready.filter((t) => !held.some((h) => h.t === t));
-  // Bugs go before features of the same priority (owner, 2026-10-10); an explicit order field breaks ties before the id.
-  // The follow-up of an open partial goes first among tasks of its priority (P2-129: clear the debt before new work).
-  const bugFirst = (t) => (t.kind === 'bug' ? 0 : 1);
-  const debtFirst = (t) => (isCountedFollowup(b, t) ? 0 : 1);
-  eligible.sort((x, y) => (phaseIndex(b, x.phase) - phaseIndex(b, y.phase)) || ((x.priority ?? 3) - (y.priority ?? 3)) || (debtFirst(x) - debtFirst(y)) || (bugFirst(x) - bugFirst(y)) || ((x.order ?? 1e9) - (y.order ?? 1e9)) || x.id.localeCompare(y.id));
-  // A phase is planned once the planner marks it (task.mjs planned <P>); carry-over tasks moved into a later phase do not count as its plan.
-  if (ap.planned === false) return { sentinel: 'PHASE_NEEDS_PLANNING', phase: ap };
-  if (eligible.length) return { sentinel: null, task: eligible[0], held };
-  const phaseTasks = b.tasks.filter((t) => t.phase === ap.id && t.status !== 'skipped'); // skipped tasks (moved elsewhere) do not count as a plan
-  if (phaseTasks.length === 0) return { sentinel: 'PHASE_NEEDS_PLANNING', phase: ap };
-  const open = b.tasks.filter((t) => phaseIndex(b, t.phase) <= apIdx && !DONEISH.has(t.status));
-  if (open.length === 0) return { sentinel: 'PHASE_GATE', phase: ap };
-  return { sentinel: 'STUCK', phase: ap, open, held };
+// computeNext, the queue order and whenWorked live in harness/bin/queue.mjs (P2-134).
+
+/** One new todo task with its type's acceptance lines (P2-131), pushed onto b.tasks: { t, added } or { error } (nothing pushed). */
+function makeTask(b, f, typeArg, tpl = loadTemplates(), rules = loadRules()) {
+  const t = { id: nextId(b, f.phase), phase: f.phase, title: f.title, desc: f.desc || '', accept: f.accept || [], deps: f.deps || [], agent: f.agent || 'builder', priority: f.priority ?? 3, kind: f.kind || 'feature', status: 'todo', attempts: 0, notes: [], created: nowISO(), ...(f.model ? { model: String(f.model) } : {}) };
+  const ty = typeForNewTask(tpl, t, typeArg);
+  if (ty.error) return { error: ty.error };
+  t.type = ty.type;
+  const ap = appendTemplate(tpl, t.type, t, { rules, backlog: b });
+  t.accept = ap.accept;
+  b.tasks.push(t);
+  return { t, added: ap.added };
 }
 
 function fmtTask(t, b = null) {
@@ -277,7 +273,7 @@ switch (cmd) {
     const b = loadBacklog();
     const ap = activePhase(b);
     const count = (st) => b.tasks.filter((t) => t.status === st).length;
-    const nx = computeNext(b);
+    const nx = computeNext(b, null, { replan: openReplan(loadReplan()) });
     const inbox = unackedInbox();
     const blocked = b.tasks.filter((t) => t.status === 'blocked');
     const st = loadState();
@@ -293,7 +289,8 @@ switch (cmd) {
       // P2-129: partial is its own count, never part of done.
       tasks: { todo: count('todo'), doing: count('doing'), done: count('done'), partial: count(PARTIAL), blocked: count('blocked'), skipped: count('skipped') },
       debt: debtList(b).map((d) => ({ id: d.id, followup: d.followup, chain: d.chain.map((c) => `${c.id}:${c.status}`), lane: d.lane, legacy: d.legacy })),
-      next: nx.sentinel ? `${nx.sentinel}${nx.phase ? ' ' + nx.phase.id : ''}${nx.task ? ' ' + nx.task.id : ''}` : `${nx.task.id} ${nx.task.title}`,
+      next: nx.sentinel ? `${nx.sentinel}${nx.phase ? ' ' + nx.phase.id : ''}${nx.task ? ' ' + nx.task.id : ''}${nx.items ? ' ' + nx.items.map((i) => i.id).join(',') : ''}` : `${nx.task.id} ${nx.task.title}`,
+      replan_open: openReplan(loadReplan()).map((i) => i.id),
       promises_open: openPromises(loadPromises(), b).map((p) => ({ id: p.id, ageDays: p.ageDays, by: p.by, ready: p.ready, text: p.text })),
       inbox_unacked: inbox.length,
       blocked: blocked.map((t) => `${t.id} ${t.title}`),
@@ -312,6 +309,7 @@ switch (cmd) {
       `next: ${out.next}`,
       promiseStatusLine(openPromises(loadPromises(), b)),
       `inbox: ${out.inbox_unacked} unacknowledged mentor message(s)${out.inbox_unacked ? '  -> run: node harness/bin/task.mjs inbox' : ''}`,
+      `replan: ${out.replan_open.length ? `${out.replan_open.length} open item(s) ${out.replan_open.join(', ')}  -> the planner takes them at the next task boundary (task.mjs replan)` : 'none'}`,
       `blocked: ${out.blocked.length ? out.blocked.join('; ') : 'none'}`,
       `last verify: ${out.last_verify}`,
       `art pass due: ${out.art_pass_due ? 'YES (' + intents + ' intents waiting for prompts)' : 'no'}`,
@@ -326,9 +324,10 @@ switch (cmd) {
     const b = loadBacklog();
     const lane = args.lane && args.lane !== true ? String(args.lane) : null;
     if (lane && !LANES.includes(lane)) { console.error(`next --lane <${LANES.join('|')}>`); process.exit(2); }
-    const nx = computeNext(b, lane);
+    const nx = computeNext(b, lane, { replan: openReplan(loadReplan()) });
     const heldNote = nx.held?.length ? `\n\nHeld by an open partial (P2-129): ${nx.held.map((h) => h.t.id).join(', ')}\n  ${[...new Set(nx.held.map((h) => h.why))].join('\n  ')}` : '';
     if (nx.sentinel === 'RESUME') print(`RESUME ${nx.task.id}\n(This task was in progress when the last session stopped. Check git status, then continue or restart it.)\n\n${fmtTask(nx.task, b)}`);
+    else if (nx.sentinel === 'REPLAN') print(`REPLAN ${nx.items.map((i) => i.id).join(',')}\nOwner notes triaged as direction (P2-134), taken at this task boundary:\n${nx.items.map((i) => `  ${i.id} [note ${i.msg}, ${String(i.at).slice(0, 10)}] ${i.text}`).join('\n')}\n-> Spawn the planner with REPLAN and these items; it closes each with: task.mjs replan done <id> --note "what the plan changed" [--tasks ids]`);
     else if (nx.sentinel === 'PHASE_NEEDS_PLANNING') print(`PHASE_NEEDS_PLANNING ${nx.phase.id}\nPhase: ${nx.phase.name}\nGoal: ${nx.phase.goal}\nExit: ${(nx.phase.exit || []).join(' | ')}\nMilestones: ${(nx.phase.milestones || []).join(', ') || '-'}\n-> Spawn the planner agent for this phase.`);
     else if (nx.sentinel === 'PHASE_GATE') print(`PHASE_GATE ${nx.phase.id}\nAll tasks of ${nx.phase.id} are done. Run: node harness/bin/verify.mjs --all, then node harness/bin/task.mjs gate ${nx.phase.id}\nAfter a failed gate whose fix touches no shared code: node harness/bin/gateretry.mjs ${nx.phase.id} (--dry shows if it applies), then task.mjs gate ${nx.phase.id}`);
     else if (nx.sentinel === 'STUCK') print(`STUCK ${nx.phase.id}\nOnly blocked, waiting or partial tasks remain:\n${nx.open.map((t) => `  ${t.id} [${t.status}] ${t.title} deps: ${(t.deps || []).join(',') || '-'}${t.status === PARTIAL ? ` follow-up: ${t.partial?.followup || '?'}` : ''}`).join('\n')}\n-> Re-plan: add tasks that unblock these, or unblock with a new approach. A partial closes with task.mjs done <id> once its follow-up brought it to the bar. Never wait for the owner (except Phase 0 interviews).${heldNote}`);
@@ -571,19 +570,15 @@ switch (cmd) {
     const phase = args.phase && args.phase !== true ? String(args.phase) : activePhase(b)?.id;
     if (!phase || phaseIndex(b, phase) < 0) { console.error(`Unknown phase ${phase}`); process.exit(2); }
     if (!args.title || args.title === true) { console.error('add needs --title'); process.exit(2); }
-    const t = {
-      id: nextId(b, phase), phase, title: String(args.title), desc: args.desc && args.desc !== true ? String(args.desc) : '',
+    const r = makeTask(b, {
+      phase, title: String(args.title), desc: args.desc && args.desc !== true ? String(args.desc) : '',
       accept: splitList(args.accept, /\|/), deps: splitList(args.deps, /,/), agent: args.agent && args.agent !== true ? String(args.agent) : 'builder',
       priority: args.priority ? parseInt(args.priority, 10) : 3, kind: args.kind && args.kind !== true ? String(args.kind) : 'feature',
-      status: 'todo', attempts: 0, notes: [], created: nowISO(), ...(args.model && args.model !== true ? { model: String(args.model) } : {}),
-    };
-    const tpl = loadTemplates(); const rules = loadRules();
-    const ty = typeForNewTask(tpl, t, args.type);
-    if (ty.error) { console.error(ty.error); process.exit(2); }
-    t.type = ty.type;
-    const ap = appendTemplate(tpl, t.type, t, { rules, backlog: b });
-    t.accept = ap.accept;
-    b.tasks.push(t); saveBacklog(b); appendJournal(`[${t.id}] added: ${t.title} (type ${t.type})`); print(`added ${t.id} (type ${t.type}, ${ap.added.length} template lines)`); break;
+      model: args.model && args.model !== true ? String(args.model) : null,
+    }, args.type);
+    if (r.error) { console.error(r.error); process.exit(2); }
+    const t = r.t;
+    saveBacklog(b); appendJournal(`[${t.id}] added: ${t.title} (type ${t.type})`); print(`added ${t.id} (type ${t.type}, ${r.added.length} template lines)`); break;
   }
 
   case 'add-json': {
@@ -596,15 +591,10 @@ switch (cmd) {
     items.forEach((it, i) => {
       const phase = it.phase || activePhase(b)?.id;
       if (phaseIndex(b, phase) < 0) { console.error(`Unknown phase ${phase} in item ${i + 1}`); process.exit(2); }
-      const id = nextId(b, phase);
-      localIds[`#${i + 1}`] = id;
       const deps = (it.deps || []).map((d) => localIds[d] || d);
-      const t = { id, phase, title: it.title, desc: it.desc || '', accept: it.accept || [], deps, agent: it.agent || 'builder', priority: it.priority ?? 3, kind: it.kind || 'feature', status: 'todo', attempts: 0, notes: [], created: nowISO(), ...(it.model ? { model: String(it.model) } : {}) };
-      const ty = typeForNewTask(tpl, t, it.type);
-      if (ty.error) { console.error(`item ${i + 1} (${it.title}): ${ty.error}`); process.exit(2); }
-      t.type = ty.type;
-      t.accept = appendTemplate(tpl, t.type, t, { rules, backlog: b }).accept;
-      b.tasks.push(t); added.push(id);
+      const r = makeTask(b, { phase, title: it.title, desc: it.desc, accept: it.accept, deps, agent: it.agent, priority: it.priority, kind: it.kind, model: it.model }, it.type, tpl, rules);
+      if (r.error) { console.error(`item ${i + 1} (${it.title}): ${r.error}`); process.exit(2); }
+      localIds[`#${i + 1}`] = r.t.id; added.push(r.t.id);
     });
     saveBacklog(b); appendJournal(`added ${added.length} tasks: ${added.join(', ')}`); print(`added ${added.length}: ${added.join(', ')}`); break;
   }
@@ -659,7 +649,7 @@ switch (cmd) {
     const msgs = args.all ? readJSONL(PATHS.inbox) : unackedInbox();
     if (!msgs.length) { print('No unacknowledged mentor messages.'); break; }
     print(msgs.map((m) => `[${m.id}] ${m.ts} (${m.source || 'dashboard'})\n${m.text}`).join('\n\n'));
-    print('\nFor each: decide (new task / reprioritize / design change / answer), act, then: task.mjs inbox-ack <id> --reply "one line"');
+    print(`\nFor each: triage it (${TRIAGE_KINDS.join(', ')}), act, then: task.mjs inbox-ack <id> --reply "one line" --triage <kind> [kind flags] (task.mjs inbox-ack --help)`);
     break;
   }
 
@@ -702,17 +692,74 @@ switch (cmd) {
   }
 
   case 'inbox-ack': {
+    // P2-134: every note from inboxTriageFrom on is triaged (harness/bin/triage.mjs): broken, known, newclass, direction or
+    // answer. Everything is checked first; the backlog, rules.json, the ledger and replan.json are written only when it passes.
     const id = args._[1];
-    if (!id || !args.reply || args.reply === true) { console.error('inbox-ack <id> --reply "..." [--promise PR-1 | --no-promise "why"]'); process.exit(2); }
+    if (args.help === true || id === '--help') { print(ACK_USAGE); break; }
+    const unknown = unknownAckFlags(args);
+    if (unknown.length || args._.length > 2) { console.error(`inbox-ack: unknown ${[...unknown, ...args._.slice(2).map(String)].join(' ')}\n${ACK_USAGE}`); process.exit(2); }
+    if (!id || !args.reply || args.reply === true) { console.error(ACK_USAGE); process.exit(2); }
     // P2-221: only an open inbox message can be acknowledged (a typo or an already acked id writes nothing).
-    const openIds = unackedInbox().map((m) => m.id);
+    const open = unackedInbox(); const openIds = open.map((m) => m.id);
     if (!openIds.includes(id)) { console.error(`inbox-ack ${id} refused: not an open inbox message. Open ids: ${openIds.length ? openIds.join(', ') : '(none)'}`); process.exit(1); }
+    const msg = open.find((m) => m.id === id);
     // P2-132: a reply that promises a standing behaviour must be on the promises list.
     const refusal = ackRefusal(loadPromises(), String(args.reply), { promise: args.promise, noPromise: args['no-promise'] });
     if (refusal) { console.error(`inbox-ack ${id} refused: ${refusal}`); process.exit(1); }
+    const b = loadBacklog();
+    const ledgerFile = H('data', 'benchmark_complaints.json'); const rulesFile = H('data', 'rules.json');
+    const ledger = readJSON(ledgerFile, { complaints: [] }); const rules = readJSON(rulesFile, { rules: [], classes: {} }); const replan = loadReplan();
+    const from = config().inboxTriageFrom || TRIAGE_FROM;
+    // tools/ may be missing in a scratch copy of harness/bin; only `known` needs the ledger classes.
+    const classes = await import('../../tools/benchmark/ledger.mjs').then((m) => m.LEDGER_CLASSES, () => []);
+    const plan = planTriage({ kind: args.triage, args, msg, backlog: b, ledger, rules, replan, classes, now: nowISO(), phase: activePhase(b)?.id || 'P2', required: triageRequired(msg, from), from });
+    if (plan.error) { console.error(`inbox-ack ${id} refused: ${plan.error}`); process.exit(1); }
+    const made = {};
+    for (const d of plan.tasks) {
+      const r = makeTask(b, { ...d.fields, deps: d.depKeys.map((k) => made[k].id) }, d.type);
+      if (r.error) { console.error(`inbox-ack ${id} refused: ${d.key} task: ${r.error}${d.key === 'fix' ? ' (pass --fix-type)' : d.key === 'bug' ? ' (pass --type)' : ''}`); process.exit(1); }
+      made[d.key] = r.t;
+    }
+    const newIds = plan.tasks.map((d) => made[d.key].id);
+    const out = [];
+    if (newIds.length) { saveBacklog(b); for (const k of Object.keys(made)) { appendJournal(`[${made[k].id}] added from note ${id} (triage ${plan.kind}): ${made[k].title}`); out.push(`added ${made[k].id} (${k}, priority ${made[k].priority}${made[k].deps.length ? `, after ${made[k].deps.join(', ')}` : ''}): ${made[k].title}`); } }
+    if (plan.rule) {
+      plan.rule.task = made.check.id;
+      if (plan.newClass) rules.classes = { ...(rules.classes || {}), [plan.newClass.id]: plan.newClass.text };
+      rules.rules.push(plan.rule); rules.updated = nowISO().slice(0, 10);
+      fs.writeFileSync(rulesFile, stringifyRegistry(rules));
+      out.push(`rule ${plan.rule.id} (pending ${made.check.id}${plan.newClass ? `, new class ${plan.newClass.id}` : ''}) written to harness/data/rules.json: commit it`);
+    }
+    if (plan.evidence) {
+      ledger.evidence = [...(ledger.evidence || []), plan.evidence];
+      writeJSON(ledgerFile, ledger);
+      out.push(`evidence on ledger class ${plan.evidence.class} written to harness/data/benchmark_complaints.json: commit it`);
+    }
+    if (plan.replan) {
+      replan.items = [...(replan.items || []), plan.replan]; writeJSON(PATHS.replan, replan);
+      appendJournal(`replan ${plan.replan.id} from note ${id}: ${plan.replan.status === 'open' ? 'open' : `applied: ${plan.replan.done.note}`}`);
+      out.push(plan.replan.status === 'open' ? `replan ${plan.replan.id} open: next prints REPLAN at the next task boundary` : `replan ${plan.replan.id} applied at once`);
+    }
     const promises = args.promise && args.promise !== true ? splitBy(args.promise) : [];
-    appendJSONL(PATHS.inboxAcks, { id, ts: nowISO(), reply: String(args.reply), tasks: splitList(args.tasks, /,/), ...(promises.length ? { promises } : {}), ...(args['no-promise'] && args['no-promise'] !== true ? { noPromise: String(args['no-promise']) } : {}) });
-    appendJournal(`mentor message ${id} handled: ${args.reply}`); print(`acknowledged ${id}`); break;
+    const triage = plan.record ? { ...plan.record, ...(newIds.length ? { tasks: newIds } : {}) } : null;
+    appendJSONL(PATHS.inboxAcks, { id, ts: nowISO(), reply: String(args.reply), tasks: [...new Set([...splitList(args.tasks, /,/), ...newIds])], ...(triage ? { triage } : {}), ...(promises.length ? { promises } : {}), ...(args['no-promise'] && args['no-promise'] !== true ? { noPromise: String(args['no-promise']) } : {}) });
+    appendJournal(`mentor message ${id} handled${triage ? ` (triage ${triage.kind})` : ' (before triage)'}: ${args.reply}`);
+    print([`acknowledged ${id}${triage ? ` as ${triage.kind}: ${TRIAGE[triage.kind]}` : ' (a note from before triage)'}`, ...out].join('\n')); break;
+  }
+
+  case 'replan': {
+    // P2-134: replan items, owner notes triaged as direction. The planner closes each one at the task boundary.
+    const sub = args._[1] || 'list';
+    const data = loadReplan();
+    if (sub === 'list') {
+      const items = args.all ? data.items || [] : openReplan(data);
+      print(items.length ? items.map((i) => `${i.id} [${i.status}] note ${i.msg}, ${String(i.at).slice(0, 10)}: ${i.text}${i.done ? `\n    ${i.done.by} ${String(i.done.at).slice(0, 10)}: ${i.done.note}${i.done.tasks ? ` (${i.done.tasks.join(', ')})` : ''}` : ''}`).join('\n') : (args.all ? 'No replan items.' : 'No open replan items.'));
+    } else if (sub === 'done') {
+      const r = closeReplan(data, args._[2], { note: args.note && args.note !== true ? String(args.note) : null, tasks: splitList(args.tasks, /,/), at: nowISO() });
+      if (r.error) { console.error(r.error); process.exit(r.error.startsWith('no replan') ? 2 : 1); }
+      writeJSON(PATHS.replan, r.data); appendJournal(`replan ${r.item.id} done: ${r.item.done.note}`); print(`${r.item.id} done`);
+    } else { console.error('replan [list [--all]] | replan done <RP-n> --note "what the plan changed" [--tasks ids]'); process.exit(2); }
+    break;
   }
 
   case 'signoff': case 'archsignoff': case 'designsignoff': {
