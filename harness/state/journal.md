@@ -1889,3 +1889,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 05:07 replan RP-1 from note mmwlc0vix: open
 - 2026-11-18 05:07 mentor message mmwlc0vix handled (triage direction): Fixed: vertical poster removed; the horizontal key art is on top, then the KALESH title, the tagline and the open world line, then the rest (PR 179 merged).
 - 2026-11-18 05:07 replan RP-1 done: Not a plan change: a README layout fix, already done and merged (PR 179). Mislabelled as direction by the orchestrator.
+- 2026-11-18 05:09 mentor message mmwlc2ylx handled (triage answer): Done: the KALESH heading is removed (the poster shows the name), the tagline and open world line are left aligned, and the AI poster note is gone (PR 180 merged).
