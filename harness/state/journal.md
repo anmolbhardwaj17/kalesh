@@ -1804,3 +1804,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 19:01 [P2-232] edited: desc+, accept
 - 2026-11-17 19:01 [P2-244] added: Grey timed trips report after the handover: mission legs, loops and the auto 20 percent decision (type map)
 - 2026-11-17 19:01 mentor message mmwkqe4f6 handled: Done: P2-232 is skeleton only (about 2 to 2.5 h); the other timed trips and the auto 20 percent decision moved to their own report task after the handover. Handover now about 09:00 to 11:00 Wednesday.
+- 2026-11-17 19:01 mentor message mmwkqehk4 handled: Change made. Updated ETA table in the terminal: handover about 09:00 to 11:00 Wednesday.
