@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T10:10:56.303Z",
+  "updated": "2026-11-17T10:11:00.068Z",
   "phases": [
     {
       "id": "P0",
@@ -11753,12 +11753,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-17T09:51:37.946Z",
       "type": "audit",
-      "started": "2026-11-17T09:57:48.426Z"
+      "started": "2026-11-17T09:57:48.426Z",
+      "done": "2026-11-17T10:11:00.021Z",
+      "summary": "GREY_ROOT_CAUSE.md: every carried grey fault by origin and rounds; join real but not main (53 percent of seams, most reach faults); longest-lived from design data, shared mesh rules and wrong checks; recommendation keep cap, fix at origin, one bake via P2-213 after the drive; follow-ups P2-239 to P2-242; read by orchestrator; PR 169 merged.",
+      "commit": "0fd48dbc"
     },
     {
       "id": "P2-239",
