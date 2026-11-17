@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T21:23:51.501Z",
+  "updated": "2026-11-17T21:28:30.840Z",
   "phases": [
     {
       "id": "P0",
@@ -10470,14 +10470,18 @@
       "agent": "orchestrator",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [
         "Owner 2026-11-16 cleared the map notices. At the sign-off, show him one short list of every choice taken under his standing yes or applied as a default (from decisions.md 2026-11-16: batches 2b to 2d, the stitch, P2-215), each reversible, so he can reverse any before signing."
       ],
       "created": "2026-11-16T04:26:16.996Z",
       "order": 200,
-      "type": "owner"
+      "type": "owner",
+      "started": "2026-11-17T21:27:46.410Z",
+      "done": "2026-11-17T21:27:49.612Z",
+      "summary": "Notice N29 posted: drive the grey test (Play the grey test button or npm run play -- --grey), the six questions on the Grey test page, sign the final map in his own words; terminal told 2026-11-18. Sign-off not recorded: when he signs, task.mjs stagesignoff grey with his words.",
+      "commit": "536b6d1b"
     },
     {
       "id": "P2-208",
@@ -11969,7 +11973,9 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "The 20 percent decision is recorded (decisions.md 2026-11-18): retime design legs to driven routes, never a faster auto; this task re-measures once on the final bake and records the new median."
+      ],
       "created": "2026-11-17T13:31:43.582Z",
       "type": "map"
     },
