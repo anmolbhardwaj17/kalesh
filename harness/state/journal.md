@@ -1806,3 +1806,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 19:01 mentor message mmwkqe4f6 handled: Done: P2-232 is skeleton only (about 2 to 2.5 h); the other timed trips and the auto 20 percent decision moved to their own report task after the handover. Handover now about 09:00 to 11:00 Wednesday.
 - 2026-11-17 19:01 mentor message mmwkqehk4 handled: Change made. Updated ETA table in the terminal: handover about 09:00 to 11:00 Wednesday.
 - 2026-11-17 19:02 mentor message mmwkqeq3l handled: After the bake: one builder at a time (P2-241 then P2-232 run in order), no verifier needed for map tasks (self-checked). After the handover: one builder plus one verifier, your rule.
+- 2026-11-17 19:03 mentor message mmwkqg3zd handled: Yes: Sonnet is enough here, the check is mostly numbers (height diff) plus side by side shots of three places. It runs on a snapshot after the one bake reports; merge only on its pass.
