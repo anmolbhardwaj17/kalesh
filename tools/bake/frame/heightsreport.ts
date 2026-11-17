@@ -224,6 +224,8 @@ export interface HeightsReport {
   curves: { violations: number; explained: number; open: number; list: (Finding & { exception?: string })[] };
   climbs: { count: number; steepestMeanPct: number; list: Climb[] };
   clearance: ElevationChecks['clearance'] & { short: Listed<Finding> };
+  /** Junction arms whose cuts lie edge to edge (elevation/besidearms.ts): the cuts held to one height, the most any stands off beyond its step, the cuts left out by a `beside` row, and the ones still apart (open: they keep the report red). */
+  besideArms: { held: number; overM: number; listed: number; apart: Finding[] };
   joins: { count: number; limitM: number; worstM: number; over: number };
   ok: boolean;
 }
@@ -241,6 +243,7 @@ export function heightsReport(input: HeightsInput): HeightsReport {
   const classGrades = listed(checks.findings.filter((f) => f.kind === 'grade').map(world), 'classGrade', (f) => f.strip, exceptions);
   const curves = listed(checks.findings.filter((f) => f.kind === 'curve').map(world), 'curve', (f) => f.strip, exceptions);
   const short = listed(checks.findings.filter((f) => f.kind === 'clearance').map(world), 'clearance', (f) => f.strip, exceptions);
+  const apart = checks.findings.filter((f) => f.kind === 'junction' && f.why.startsWith('two arms of the junction lie edge to edge')).map(world);
   const cl = climbs(strips, offset).sort((a, b) => b.meanPct - a.meanPct);
   const worstJoin = Math.max(0, ...input.joins.map((j) => j.heightM ?? 0));
   const joinsOver = input.joins.filter((j) => (j.heightM ?? Infinity) > HEIGHT_LIMITS.joinStepM).length;
@@ -252,8 +255,9 @@ export function heightsReport(input: HeightsInput): HeightsReport {
     curves: { violations: checks.curves.violations, explained: curves.explained, open: curves.open, list: curves.list.slice(0, 40) },
     climbs: { count: cl.length, steepestMeanPct: cl[0]?.meanPct ?? 0, list: cl },
     clearance: { ...checks.clearance, short },
+    besideArms: { held: checks.steps.besideArms, overM: checks.steps.besideOverM, listed: checks.steps.besideListed, apart },
     joins: { count: input.joins.length, limitM: HEIGHT_LIMITS.joinStepM, worstM: worstJoin, over: joinsOver },
-    ok: over.open === 0 && short.open === 0 && joinsOver === 0,
+    ok: over.open === 0 && short.open === 0 && joinsOver === 0 && apart.length === 0,
   };
 }
 

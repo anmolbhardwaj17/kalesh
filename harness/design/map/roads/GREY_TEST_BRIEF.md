@@ -1,6 +1,6 @@
 # Brief: the grey drivable test on the final road map
 
-For the builder of the grey test (STAGE4_GREY_TEST.md, tasks 1 to 4). Written 2026-11-16 by the stitch of the road map (P2-186 step 3). It says what to read, in what coordinates, and what each check of Stage 4 needs from the data. It does not change Stage 4: where Stage 4 says "the roads of design_geo.mjs and world.mjs", read "the roads of roads/final_network.json".
+For the builder of the grey test (STAGE4_GREY_TEST.md, tasks 1 to 4). Written 2026-11-17 by the stitch of the road map (P2-186 step 3). It says what to read, in what coordinates, and what each check of Stage 4 needs from the data. It does not change Stage 4: where Stage 4 says "the roads of design_geo.mjs and world.mjs", read "the roads of roads/final_network.json".
 
 **Before task 1.** Nothing. The second stitch pass closed every item of the first: the Ring Road, the Barapullah and the Nizamuddin bridge head run through, and every row of the check table of `FINAL_MAP.md` passes. Read its section 8 for what is by design.
 
@@ -10,11 +10,11 @@ For the builder of the grey test (STAGE4_GREY_TEST.md, tasks 1 to 4). Written 20
 
 | File | What it gives |
 | --- | --- |
-| `harness/design/map/roads/final_network.json` | The roads. `nodes[n]` is a junction [x, y] in km. `pieces[]`: `a`, `b` node numbers; `pts` the centre line in km; `oneway` (travel runs a to b); `level` (0, 1, 2, -1); `structure` (kind, heightM: a design height until the solve); `widthM` wall to wall; `cls`; `pattern`; `kind` (speed class); `status` (open, drive, backdrop, set, closed); `access` (car, auto, scooter, foot); `src`; `d` district. 14535 pieces |
+| `harness/design/map/roads/final_network.json` | The roads. `nodes[n]` is a junction [x, y] in km. `pieces[]`: `a`, `b` node numbers; `pts` the centre line in km; `oneway` (travel runs a to b); `level` (0, 1, 2, -1); `structure` (kind, heightM: a design height until the solve); `widthM` wall to wall; `cls`; `pattern`; `kind` (speed class); `status` (open, drive, backdrop, set, closed); `access` (car, auto, scooter, foot); `src`; `d` district. 14538 pieces |
 | same file, `exits`, `closedArms`, `closures`, `gates`, `uturnGaps`, `levelCrossings` | Every closure object: 4 exits (with the U-turn line where there is one), 13 closed arms (junction, a mouth of 30 m, the reason to print), 2201 side closures (at, kind, what it leads into; the ones the stitch added carry `by`), 96 gates, 2 level crossings |
 | same file, `addPatches`, `footLayers`, `repairs` | What is not in any bake: drawn streets and ramps, added lanes, U-turn gaps, foot layers. `repairs.medianCrossingsMade` lists the 34 crossings of a median |
 | `roads/ground.json` (P2-215) | The ground between the roads. `areas`: 25 named pieces with `kind` (open, walled, city), `rings`, `modes` (who may enter open ground), `barrier` or `modeBarrier` (what stops the others), `under` (laid under the district zones). `zoneRules`, `zones`: what each ground zone of a district file is. `tracks`, `places`, `endReasons`, `edgeWalker` (what a walker meets at each of the 18 edge stretches) |
-| `roads/reach_check.json`, `roads/road_ends.json` (P2-215) | The reach check on a 25 m grid (per mode: reached, exceptions with their barrier, failures: none) and every road end with what stands at it (2343). The grey test repeats both in the built world |
+| `roads/reach_check.json`, `roads/road_ends.json` (P2-215) | The reach check on a 25 m grid (per mode: reached, exceptions with their barrier, failures: none) and every road end with what stands at it (2345). The grey test repeats both in the built world |
 | `roads/edge.json` | The edge polygon, the stretches with what forms each, the airport (wall, runways, apron, landside), the backdrop ring |
 | `roads/metro.json` | One chain per line with the level of each stretch, portals, stations (gate, built). Viaducts as decks on pillars; underground stretches are not built, only their gates |
 | `roads/main_network.json` `rail`, `centreLines` | Rail outside the pilot. The centre line of each divided road in squeezed ground, with its half spacing, for the lane model |
@@ -22,12 +22,12 @@ For the builder of the grey test (STAGE4_GREY_TEST.md, tasks 1 to 4). Written 20
 | `roads/warp.json` | Where a real point lands. The ground of the frame must be made through it (one ground model, `tools/bake/heights.ts oneGround`) |
 | `block_sheet.json`, `roads/districts/<ID>.json` `zones`, `belts`, `places` | Blocks as slabs by tier. Building zones and blend belts for the boxes. Named places for the floating text |
 | `roads/drive_times.json` | The legs, trips and loops with the numbers the design expects: the drives menu and the travel budget check compare against it |
-| `roads/grey_fly_places.json` | 256 places for fly mode, x and z in metres |
+| `roads/grey_fly_places.json` | 260 places for fly mode, x and z in metres |
 
 ## 2. Coordinates and levels
 
 - Every file: km from India Gate, x east, y north. Game metres: X = x times 1000, Z = minus y times 1000, Y up. No mirroring, no flips.
-- Inside the pilot the baked lane model is the road. `final_network.json` holds the same pieces (`src: "baked pilot"`, ids are the bake's edge ids) with the design's status and access on top. Do not rebuild them. Bake hash this was checked against: 05c52eb0ac566f.
+- Inside the pilot the baked lane model is the road. `final_network.json` holds the same pieces (`src: "baked pilot"`, ids are the bake's edge ids) with the design's status and access on top. Do not rebuild them. Bake hash this was checked against: 14b2ae000ff4d5.
 - Outside the pilot build the lane model from `pts`. A divided road is two one-way pieces; pair them with `centreLines`. Width: `widthM` (class defaults outside the pilot: expressway 14 m a carriageway, fast 10.5, avenue and main road 7, street 7, lane 3.5 to 6).
 - **Heights are not in the data.** Every road takes its height from the one ground model at its game position, then the elevation solve. `level` says which road is above. `structure.heightM` is a design value: flyover +7, second level +14, the Barapullah +10, a river bridge +9, an underpass -6, the Terminal 3 departures deck +9 (the data says +7 by class default: use 9).
 - Limits (Stage 1): grade 6% on main roads, 8% on ramps, 12% in lanes. Clear height 5.5 m over a road, 6.5 over rail, 5 in a tunnel. No step over 0.15 m where a frame road meets a pilot road.
@@ -78,4 +78,4 @@ The owner, 2026-11-16: everything inside the edge is reachable; no invisible wal
 
 ## 6. Places for fly mode
 
-`roads/grey_fly_places.json`, 256 places: the 41 landmarks, the 4 exits, the closed arms, 12 interchanges, the hand repairs of the second stitch pass (prefixed Repair), the edge stretches that moved, the 21 drive anchors, the 82 blocks, and since P2-215 the places, the track groups and the named areas of the ground table (prefixed place, Ground, Open ground, Behind a wall, Backdrop). Copy it to `game/data/` under the name the grey world loads; the format is the one of `game/data/fly_places.json` (x, z in metres, headingDeg, heightM).
+`roads/grey_fly_places.json`, 260 places: the 41 landmarks, the 4 exits, the closed arms, 12 interchanges, the hand repairs of the second stitch pass (prefixed Repair), the edge stretches that moved, the 21 drive anchors, the 82 blocks, and since P2-215 the places, the track groups and the named areas of the ground table (prefixed place, Ground, Open ground, Behind a wall, Backdrop). Copy it to `game/data/` under the name the grey world loads; the format is the one of `game/data/fly_places.json` (x, z in metres, headingDeg, heightM).

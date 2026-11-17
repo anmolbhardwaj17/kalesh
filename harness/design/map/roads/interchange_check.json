@@ -1,6 +1,6 @@
 {
  "_doc": "The interchange check of the road map (ROAD_RULES.md section 16). One row per interchange found in roads/main_network.json. fails: I1 not whole in true-scale ground, I2 a slip road with a loose end, I3 a re-drawn ramp tighter than 16 m or a loop re-drawn in squeezed ground (a real ramp in true-scale ground is taken as it is; rampKmGame and rampKmReal are for reading only), I4 two roads cross at one level with no junction, I6 an arm that ends as a stub. Reads only. Made by tools/roads_check_interchanges.mjs.",
- "made": "2026-11-16",
+ "made": "2026-11-17",
  "summary": {
   "interchanges": 22,
   "pass": 22,

@@ -1,6 +1,6 @@
 {
  "_doc": "The reach check of the Kalesh road map (P2-215; rules: roads/ROAD_RULES.md section 22). A grid of 25 m cells inside the map edge. reached: a road and its frontage, or open ground joined to a road. The rest lies behind water, a wall or a fence, or buildings: exceptions lists each such piece of ground with its barrier. failures must be empty. Game km, x east, y north. Made by tools/roads_reach.mjs.",
- "made": "2026-11-16",
+ "made": "2026-11-17",
  "draft": "24",
  "cellM": 25,
  "cellsInsideTheEdge": 173854,
@@ -8,24 +8,24 @@
  "modes": {
   "foot": {
    "cells": 173854,
-   "reached": 64632,
-   "reachedKm2": 40.395,
+   "reached": 64636,
+   "reachedKm2": 40.398,
    "behindWater": 5187,
    "behindAWallOrFence": 34743,
-   "behindBuildings": 69292,
+   "behindBuildings": 69288,
    "openGroundShutToThisMode": 0,
    "notReached": 0,
    "exceptions": [
     {
      "area": "buildings",
      "name": "buildings",
-     "cells": 24023,
+     "cells": 24021,
      "at": [
       -7.838,
       -7.613
      ],
      "barrier": "buildings: the inside of a city block, between its streets",
-     "km2": 15.014
+     "km2": 15.013
     },
     {
      "area": "AR:Z-AIR",
@@ -644,17 +644,6 @@
      "km2": 0.24
     },
     {
-     "area": "GG:Z-AMB",
-     "name": "Border malls and hotels",
-     "cells": 371,
-     "at": [
-      -5.863,
-      -5.738
-     ],
-     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
-     "km2": 0.232
-    },
-    {
      "area": "RL:Z-RACE",
      "name": "The racecourse",
      "cells": 371,
@@ -664,6 +653,17 @@
      ],
      "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
      "km2": 0.232
+    },
+    {
+     "area": "GG:Z-AMB",
+     "name": "Border malls and hotels",
+     "cells": 369,
+     "at": [
+      -5.863,
+      -5.738
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.231
     },
     {
      "area": "KG:Z-MORI",
@@ -1132,24 +1132,24 @@
   },
   "bike": {
    "cells": 173854,
-   "reached": 59165,
-   "reachedKm2": 36.978,
+   "reached": 59169,
+   "reachedKm2": 36.981,
    "behindWater": 5188,
    "behindAWallOrFence": 34744,
-   "behindBuildings": 69513,
+   "behindBuildings": 69509,
    "openGroundShutToThisMode": 5244,
    "notReached": 0,
    "exceptions": [
     {
      "area": "buildings",
      "name": "buildings",
-     "cells": 24132,
+     "cells": 24130,
      "at": [
       -7.838,
       -7.613
      ],
      "barrier": "buildings: the inside of a city block, between its streets",
-     "km2": 15.083
+     "km2": 15.081
     },
     {
      "area": "AR:Z-AIR",
@@ -1823,17 +1823,6 @@
      "km2": 0.24
     },
     {
-     "area": "GG:Z-AMB",
-     "name": "Border malls and hotels",
-     "cells": 371,
-     "at": [
-      -5.863,
-      -5.738
-     ],
-     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
-     "km2": 0.232
-    },
-    {
      "area": "RL:Z-RACE",
      "name": "The racecourse",
      "cells": 371,
@@ -1843,6 +1832,17 @@
      ],
      "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
      "km2": 0.232
+    },
+    {
+     "area": "GG:Z-AMB",
+     "name": "Border malls and hotels",
+     "cells": 369,
+     "at": [
+      -5.863,
+      -5.738
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.231
     },
     {
      "area": "KG:Z-MORI",
@@ -2366,24 +2366,24 @@
   },
   "car": {
    "cells": 173854,
-   "reached": 54379,
-   "reachedKm2": 33.987,
+   "reached": 54383,
+   "reachedKm2": 33.989,
    "behindWater": 5189,
    "behindAWallOrFence": 34892,
-   "behindBuildings": 73991,
+   "behindBuildings": 73987,
    "openGroundShutToThisMode": 5403,
    "notReached": 0,
    "exceptions": [
     {
      "area": "buildings",
      "name": "buildings",
-     "cells": 27691,
+     "cells": 27689,
      "at": [
       -7.838,
       -7.613
      ],
      "barrier": "buildings: the inside of a city block, between its streets",
-     "km2": 17.307
+     "km2": 17.306
     },
     {
      "area": "AR:Z-AIR",
@@ -3057,17 +3057,6 @@
      "km2": 0.241
     },
     {
-     "area": "GG:Z-AMB",
-     "name": "Border malls and hotels",
-     "cells": 371,
-     "at": [
-      -5.863,
-      -5.738
-     ],
-     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
-     "km2": 0.232
-    },
-    {
      "area": "RL:Z-RACE",
      "name": "The racecourse",
      "cells": 371,
@@ -3077,6 +3066,17 @@
      ],
      "barrier": "the airport wall: 3 m, a light every 50 m, a watch tower every 500 m, a double fence inside",
      "km2": 0.232
+    },
+    {
+     "area": "GG:Z-AMB",
+     "name": "Border malls and hotels",
+     "cells": 369,
+     "at": [
+      -5.863,
+      -5.738
+     ],
+     "barrier": "buildings and compound walls; every lane mouth is shut by a gate (final_network.json closures)",
+     "km2": 0.231
     },
     {
      "area": "ST:Z-RLY",
@@ -3600,13 +3600,13 @@
   }
  },
  "roadEnds": {
-  "all": 2343,
-  "withAVisibleReason": 2343,
+  "all": 2345,
+  "withAVisibleReason": 2345,
   "withNone": 0,
   "byKind": {
    "dead end: door, court or forecourt": 295,
    "a shut piece at a junction: gate": 4,
-   "a shut piece at a junction: closure": 2002,
+   "a shut piece at a junction: closure": 2004,
    "dead end: gate": 7,
    "dead end: forecourt and works wall": 1,
    "dead end: closure": 20,
