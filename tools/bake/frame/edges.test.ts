@@ -1,9 +1,9 @@
 // P2-193: the edge layer of the grey world (edges.ts, edgelanes.ts, edgechecks.ts) on a small made-up map.
 import { describe, expect, it } from 'vitest';
-import { cutAtBarriers, openMouths, reachCheck, shutLanes, strongParts } from './edgechecks.ts';
+import { cutAtBarriers, openMouths, passesOf, reachCheck, shutLanes, strongParts } from './edgechecks.ts';
 import { LaneGrid } from './edgelanes.ts';
 import type { BuiltLane } from './edgelanes.ts';
-import { barrierKind, buildEdgeLayer, outwardAt } from './edges.ts';
+import { AUTO_GAP_M, POST_M, TWO_WHEELER_GAP_M, barrierKind, buildEdgeLayer, outwardAt, postStations } from './edges.ts';
 import type { EdgeFile, EdgeNetwork } from './edges.ts';
 import { mendLinks, patchLaneLinks } from './lanelinks.ts';
 import { buildWalk, reachOf } from './lanewalk.ts';
@@ -250,6 +250,50 @@ describe('mouths of shut roads', () => {
     const gated = buildEdgeLayer({ net: { exits: [], closedArms: [], gates: [], closures: [], pieces: [] }, edge: { polygon: [[-0.3, 0.3], [0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]], stretches: [] }, offset: { x: 0, z: 0 }, lanes: g, groundY: () => 10, pilotSrc: 'baked pilot', mouthGates: mouths });
     expect(gated.sites.filter((s) => s.kind === 'mouth')).toHaveLength(1);
     expect(openMouths({ ...inp, layer: gated })).toHaveLength(0);
+  });
+});
+
+describe('access posts (P2-218)', () => {
+  it('leave no gap wider than asked: an auto passes 1.6 m, a car (1.9 m) never; a two-wheeler passes 1.0 m', () => {
+    for (const w of [3.2, 4.7, 7.9, 11.3]) {
+      for (const gap of [AUTO_GAP_M, TWO_WHEELER_GAP_M]) {
+        const t = postStations(w, gap);
+        const edges = [-w / 2, ...t.flatMap((v) => [v - POST_M / 2, v + POST_M / 2]), w / 2];
+        const gaps: number[] = [];
+        for (let k = 0; k + 1 < edges.length; k += 2) gaps.push((edges[k + 1] as number) - (edges[k] as number));
+        expect(Math.max(...gaps)).toBeLessThanOrEqual(gap + 1e-6);
+        // the middle gaps are the full gap: an auto (1.4 m) gets through the auto posts
+        if (t.length > 2 && gap === AUTO_GAP_M) expect(Math.max(...gaps)).toBeGreaterThan(1.45);
+      }
+    }
+  });
+  it('a road the design leaves open but shuts to the car gets posts an auto and a two-wheeler pass; the car is held, the auto gets in', () => {
+    const ls: BuiltLane[] = [
+      piece('s30.1:0', [[-100, 2], [100, 2]], ['j8.0:0']),
+      piece('s30.2:0', [[100, -2], [-100, -2]], ['s30.1:0']),
+      lane('j8.0:0', [[100, 2], [104, 6], [104, 10]], ['s31.1:0'], { kind: 'path', of: 'j8.0' }),
+      piece('s31.1:0', [[104, 10], [104, 90]], [], { both: true, back: ['s30.2:0'] }),
+    ];
+    const pieces = [
+      { id: 'open', src: 'frame map data', status: 'open', oneway: false, a: 0, b: 1, km: 0.2, access: { car: true, auto: true, scooter: true }, pts: [[-0.1, 0], [0.1, 0]] as [number, number][] },
+      { id: 'gali', src: 'frame map data', status: 'open', oneway: false, a: 1, b: 2, km: 0.08, access: { car: false, auto: true, scooter: true }, pts: [[0.104, -0.01], [0.104, -0.09]] as [number, number][] },
+    ];
+    expect(passesOf(pieces[1] as never)).toEqual(['auto', 'two_wheeler']);
+    const g = new LaneGrid(ls);
+    const ring = [{ x: -300, z: -300 }, { x: 300, z: -300 }, { x: 300, z: 300 }, { x: -300, z: 300 }];
+    const design = { nodes: [0, 1, 2], pieces, pieceOf: Int32Array.from([0, 0, -1, 1]) };
+    const bare = { net: { exits: [], closedArms: [], gates: [], closures: [], pieces: [] }, edge: { polygon: [[-0.3, 0.3], [0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]] as [number, number][], stretches: [] }, offset: { x: 0, z: 0 }, lanes: g, groundY: () => 10, pilotSrc: 'baked pilot' };
+    const empty = buildEdgeLayer(bare);
+    const inp = { layer: empty, grid: g, ring, offset: { x: 0, z: 0 }, blocks: [], roadEnds: [], design, roads: 'built' as const };
+    const mouths = openMouths(inp);
+    expect(mouths.map((m) => [m.piece, m.passes])).toEqual([['gali', ['auto', 'two_wheeler']]]);
+    const posted = buildEdgeLayer({ ...bare, mouthGates: mouths });
+    const site = posted.sites.find((x) => x.kind === 'mouth');
+    expect(site?.barrier).toBe('posts');
+    expect(posted.boxes.filter((b) => b.mat === 'post').length).toBeGreaterThan(2);
+    const reach = reachCheck({ ...inp, layer: posted }) as { modes: Record<string, { shutInTheDesign: { reachedLanes: number }; main: { lanes: number } }> };
+    expect(reach.modes['car']?.shutInTheDesign.reachedLanes).toBe(0);
+    expect(openMouths({ ...inp, layer: posted })).toHaveLength(0);
   });
 });
 

@@ -135,6 +135,12 @@ export interface OpenMouth {
   piece: string;
   status: string;
   lane: string;
+  /**
+   * The vehicles the barrier lets through (P2-218): access posts at the mouth of a road the design leaves open but
+   * shuts to the vehicle that would get in (the posts' gap lets the vehicles the road allows through). Empty or
+   * missing: a shut gate.
+   */
+  passes?: string[];
 }
 
 /** The part of a shut lane between its mouth and its barrier is at most this long (m); a longer part has its barrier at its far end. */
@@ -150,32 +156,50 @@ export const MOUTH_IN_M = 3;
  */
 export function openMouths(inp: ReachInput): OpenMouth[] {
   // a gate at one mouth can leave the road behind it reached through its next mouth: gates are added round by round
-  // until a round finds none (a shut network has as many rounds as it has rings of mouths)
+  // until a round finds none (a shut network has as many rounds as it has rings of mouths). First the roads the design
+  // shuts (backdrop, set, closed) with the two-wheeler, the vehicle that may go furthest; then the roads it leaves open
+  // but shuts to the car, then to the auto (P2-218): access posts there, whose gap lets the vehicles the road allows
   const all: OpenMouth[] = [];
-  for (let round = 0; round < 12; round++) {
-    const gates = all.map((m, k) => ({ id: `M${k}`, kind: 'mouth', name: '', barrier: 'gate', x: m.x, y: m.y, z: m.z, dir: m.dir, widthM: m.widthM, listed: [m.x, m.z], offM: 0, set: false, stops: true, clear: true }) as EdgeSite);
-    const found = mouthRound(inp, [...inp.layer.sites, ...gates]);
-    if (!found.length) break;
-    all.push(...found);
+  for (const [mode, byAccess] of [['two_wheeler', false], ['car', true], ['auto', true], ['two_wheeler', true]] as [ReachMode, boolean][]) {
+    for (let round = 0; round < 12; round++) {
+      const gates = all.map((m, k) => ({ id: `M${k}`, kind: 'mouth', name: '', barrier: m.passes?.length ? 'posts' : 'gate', x: m.x, y: m.y, z: m.z, dir: m.dir, widthM: m.widthM, listed: [m.x, m.z], offM: 0, set: false, stops: true, clear: true, ...(m.passes?.length ? { passes: m.passes } : {}) }) as EdgeSite);
+      const found = mouthRound(inp, [...inp.layer.sites, ...gates], mode, byAccess);
+      if (!found.length) break;
+      all.push(...found);
+    }
   }
   return all;
 }
 
-function mouthRound(inp: ReachInput, sites: readonly EdgeSite[]): OpenMouth[] {
+/** The vehicles a piece lets in (posts never let a car through: they stand where a road is shut to it). */
+export function passesOf(p: DesignPiece): string[] {
+  if (p.status !== 'open' && p.status !== 'drive') return [];
+  const ok = REACH_MODES.filter((m) => m !== 'car' && designUsable(p, DESIGN_MODE[m] as string));
+  // posts an auto passes let a two-wheeler through too
+  return ok.includes('auto') && !ok.includes('two_wheeler') ? [...ok, 'two_wheeler'] : ok;
+}
+
+function mouthRound(inp: ReachInput, sites: readonly EdgeSite[], mode: ReachMode = 'two_wheeler', byAccess = false): OpenMouth[] {
   const d = inp.design;
   if (!d) return [];
-  const mode: ReachMode = 'two_wheeler';
+  const dm = DESIGN_MODE[mode] as string;
   const cut = cutAtBarriers(inp.grid.lanes, inp.grid, sites.filter((s) => !(s.passes ?? []).includes(mode)));
   const lanes = cut.lanes;
   const walk = buildWalk(lanes);
   const len = lanes.map(lenOf);
   const outside = lanes.map((l) => !pointInRing(endOf(l), inp.ring) && !pointInRing(startOf(l), inp.ring));
-  const r = reachOf(walk, (i) => (lanes[i] as BuiltLane).modes.includes(mode) && !outside[i], (i) => len[i] as number);
+  // what a vehicle can drive where nothing is built: a car goes wherever an auto goes (a line of the bake's bollards
+  // stops both; a lane the tiles give the auto and not the car has nothing standing in it), so the car's mouths are
+  // found on the lanes of either (P2-218: the auto let through a line of bollards the bake took out)
+  const drives = (l: BuiltLane): boolean => l.modes.includes(mode) || (mode === 'car' && byAccess && l.modes.includes('auto'));
+  const r = reachOf(walk, (i) => drives(lanes[i] as BuiltLane) && !outside[i], (i) => len[i] as number);
   const mapped = d.pieceIndex ? d.pieceIndex(lanes) : null;
   const pieceOf = (i: number): number => (mapped ? (mapped[i] as number) : d.pieceOf[cut.src[i] as number] ?? -1);
+  // the roads the design shuts; with byAccess, the roads it leaves open but not to this vehicle
   const shut = (i: number): boolean => {
     const p = d.pieces[pieceOf(i)];
-    return p !== undefined && p.status !== 'open' && p.status !== 'drive';
+    if (p === undefined) return false;
+    return byAccess ? !designUsable(p, dm) : p.status !== 'open' && p.status !== 'drive';
   };
   // the stub of a shut lane in front of its own barrier: a part of a cut lane no longer than STUB_M
   const isCut = (i: number): boolean => (cut.src[i - 1] === cut.src[i] || cut.src[i + 1] === cut.src[i]) && (len[i] as number) <= STUB_M;
@@ -183,8 +207,10 @@ function mouthRound(inp: ReachInput, sites: readonly EdgeSite[]): OpenMouth[] {
   const out: OpenMouth[] = [];
   const seen = new Set<string>();
   lanes.forEach((l, i) => {
-    // from any lane that is not of a shut road (an open road, a road open to another vehicle, a strip inside a split)
-    if (l.kind !== 'lane' || !r.inMain[i] || shut(i)) return;
+    // from any lane that is not of a shut road (an open road, a road open to another vehicle, a strip inside a split),
+    // and from the stub of a shut lane in front of its own barrier (P2-218): a vehicle that turns round there can
+    // leave it through the junction at its mouth into the next shut arm
+    if (l.kind !== 'lane' || !r.inMain[i] || (shut(i) && !isCut(i))) return;
     for (const v of l.both ? [2 * i, 2 * i + 1] : [2 * i]) {
       for (let w of walk.links[v] as number[]) {
         // through the junction path to the lane it ends on
@@ -233,7 +259,9 @@ function mouthRound(inp: ReachInput, sites: readonly EdgeSite[]): OpenMouth[] {
         if (seen.has(key)) continue;
         seen.add(key);
         const piece = d.pieces[pieceOf(j)] as DesignPiece;
-        out.push({ x: r3(p[0] + ax * c), y: r3(p[1]), z: r3(p[2] + az * c), dir: [r3(dir[0]), r3(dir[1])], widthM: r1(hi - lo + 1.2), piece: piece.id, status: piece.status, lane: (inp.grid.lanes[cut.src[j] as number] as BuiltLane).id });
+        // a road shut to the two-wheeler gets a gate; one shut to the auto lets only a two-wheeler through
+        const passes = byAccess && mode !== 'two_wheeler' ? passesOf(piece).filter((m) => m !== mode && (mode !== 'auto' || m === 'two_wheeler')) : [];
+        out.push({ x: r3(p[0] + ax * c), y: r3(p[1]), z: r3(p[2] + az * c), dir: [r3(dir[0]), r3(dir[1])], widthM: r1(hi - lo + 1.2), piece: piece.id, status: byAccess ? `${piece.status}, not for the ${mode}` : piece.status, lane: (inp.grid.lanes[cut.src[j] as number] as BuiltLane).id, ...(passes.length ? { passes } : {}) });
       }
     }
   });
@@ -503,18 +531,19 @@ export function reachCheck(inp: ReachInput): Record<string, unknown> {
   let cut: CutLanes = whole;
   let lanes: readonly BuiltLane[] = whole.lanes;
   interface Cut { cut: CutLanes; walk: Walk; grid: LaneGrid }
-  let others: Cut | null = null;
+  const made = new Map<string, Cut>();
   const make = (mode: ReachMode): Cut => {
+    // one cut per set of barriers: the modes that pass the same sites share it (access posts let some through)
+    const key = inp.roads === 'design' ? 'design' : layer.sites.map((s, k) => ((s.passes ?? []).includes(mode) ? k : -1)).filter((k) => k >= 0).join(',');
+    const had = made.get(key);
+    if (had) return had;
     const c0 = cutFor(mode);
-    return { cut: c0, walk: buildWalk(c0.lanes), grid: inp.roads === 'design' ? inp.grid : new LaneGrid(c0.lanes) };
+    const cur = { cut: c0, walk: buildWalk(c0.lanes), grid: inp.roads === 'design' ? inp.grid : new LaneGrid(c0.lanes) };
+    made.set(key, cur);
+    return cur;
   };
   for (const mode of REACH_MODES) {
-    let cur: Cut;
-    if (mode === 'car') cur = make(mode);
-    else {
-      if (!others) others = make(mode);
-      cur = others;
-    }
+    const cur: Cut = make(mode);
     const c: CutLanes = cur.cut;
     const g: LaneGrid = cur.grid;
     const walk: Walk = cur.walk;

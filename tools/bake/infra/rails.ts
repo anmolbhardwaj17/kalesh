@@ -7,7 +7,7 @@
 //   Where the ground is a road (no ground triangle), the track is a level crossing: rails in the road surface.
 import { Grid, pointSegment, polylineLength, resample } from '../geom.ts';
 import type { P2 } from '../geom.ts';
-import { railBridgeLevel } from '../elevation/railbridge.ts';
+import { railBridgeLevel, underpassOf } from '../elevation/railbridge.ts';
 import type { DesignedUnderpass } from '../elevation/railbridge.ts';
 
 /** Rail top over the sleeper base: the sleeper (0.17 m above the base) and the rail (0.16 m) (m). */
@@ -83,7 +83,10 @@ export function buildTracks(input: RailInput): { tracks: Track[]; masts: Mast[];
   const lines = input.lines.filter((l) => !l.tunnel && l.pts.length >= 2);
   // bridge decks: the level of crossings.ts (railbridge.ts: the highest ground along the bridge plus the embankment)
   // (the sleeper base: the rail top of crossings.ts less the rail and sleeper, RAIL_OVER_SLEEPER_BASE_M)
-  const deck = lines.map((l) => (l.bridge ? railBridgeLevel(l.pts, input.groundModel, input.railEmbankment, input.underpasses ?? []) - RAIL_OVER_SLEEPER_BASE_M : NaN));
+  // every line of a double-deck bridge's place runs on the upper deck (P2-231, Loha Pul): the short lines between
+  // its bridge pieces too. As an embankment 14 m high their side slopes lay across the road deck under them.
+  const decked = lines.map((l) => l.bridge || underpassOf(l.pts, input.underpasses ?? [])?.upperDeckM !== undefined);
+  const deck = lines.map((l, li) => (decked[li] ? railBridgeLevel(l.pts, input.groundModel, input.railEmbankment, input.underpasses ?? []) - RAIL_OVER_SLEEPER_BASE_M : NaN));
   // the end nodes and the height each must reach: from every bridge end, along the at-grade lines, falling at the grade
   const nodeOf = new Map<string, number>();
   const node = (p: P2): number => {
@@ -96,9 +99,9 @@ export function buildTracks(input: RailInput): { tracks: Track[]; masts: Mast[];
   const lens = lines.map((l) => polylineLength(l.pts));
   const need = new Float64Array(nodeOf.size).fill(-Infinity);
   const adj: [number, number][][] = Array.from({ length: nodeOf.size }, () => []);
-  lines.forEach((l, li) => {
+  lines.forEach((_l, li) => {
     const [a, b] = ends[li] as [number, number];
-    if (l.bridge) {
+    if (decked[li]) {
       need[a] = Math.max(need[a] as number, deck[li] as number);
       need[b] = Math.max(need[b] as number, deck[li] as number);
     } else {
@@ -134,7 +137,7 @@ export function buildTracks(input: RailInput): { tracks: Track[]; masts: Mast[];
       const p = pts[k] as P2;
       if (k > 0) s += Math.hypot(p.x - (pts[k - 1] as P2).x, p.z - (pts[k - 1] as P2).z);
       const gm = input.groundModel(p.x, p.z);
-      if (l.bridge) {
+      if (decked[li]) {
         out.push({ x: p.x, z: p.z, y: deck[li] as number, g: Number.isFinite(input.ground(p.x, p.z)) ? input.ground(p.x, p.z) : gm, f: F_BRIDGE });
         continue;
       }
@@ -155,7 +158,7 @@ export function buildTracks(input: RailInput): { tracks: Track[]; masts: Mast[];
       if (req > base + BALLAST_M + 0.05) embankmentM += RAIL_SAMPLE_M;
       out.push({ x: p.x, z: p.z, y, g: base, f: F_BALLAST });
     }
-    return { id: l.id, variant: l.variant, bridge: l.bridge, pts: out };
+    return { id: l.id, variant: l.variant, bridge: decked[li] as boolean, pts: out };
   });
   // masts: every MAST_SPACING_M on the left of each track, where no other track, road or mast is
   const segs = new Grid<[P2, P2]>(40);

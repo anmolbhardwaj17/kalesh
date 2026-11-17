@@ -291,7 +291,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   const first = buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, pilotSrc: 'baked pilot', openLane });
   const mouthGates = openMouths({ layer: first, grid, ring, offset, blocks, roadEnds: ends, design, roads: 'built' });
   const layer = mouthGates.length ? buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, pilotSrc: 'baked pilot', openLane, mouthGates }) : first;
-  log(`[edges] ${mouthGates.length} mouths of shut roads had no barrier across them: a gate at each`);
+  log(`[edges] ${mouthGates.length} mouths of shut roads had no barrier across them: a gate at each (access posts at ${mouthGates.filter((m) => m.passes?.length).length} of them: open roads shut to the car or the auto)`);
   const reach = reachCheck({ layer, grid, ring, offset, blocks, roadEnds: ends, design, roads: 'built', listedEnds });
   const edgeRes = edgeCheck(layer);
   // the same walk on the roads the design leaves open, with no barrier read: the lane graph of the tiles against the design
@@ -303,7 +303,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   const summary = {
     counts: {
       exits: { built: count('exit'), data: net.exits.length }, closedArms: { built: count('arm'), data: net.closedArms.length, withReasonText: layer.labels.filter((l) => sites[l.site]?.kind === 'arm').length },
-      mouthGates: { built: count('mouth'), _doc: 'Gates the bake adds by rule 22.6 where a lane of an open road leads onto a lane of a shut road (backdrop, set, closed) and no closure of the data stands across that mouth.', byStatus: tally(sites.filter((s) => s.kind === 'mouth').map((s) => s.status ?? '')) },
+      mouthGates: { built: count('mouth'), _doc: 'Gates the bake adds by rule 22.6 where a lane of an open road leads onto a lane of a shut road (backdrop, set, closed) and no closure of the data stands across that mouth; access posts (barrier posts, P2-218) where it leads onto a road the design leaves open but shuts to the car or the auto: the gap lets the vehicles the road allows through (passes).', byStatus: tally(sites.filter((s) => s.kind === 'mouth').map((s) => s.status ?? '')), posts: tally(sites.filter((s) => s.kind === 'mouth' && s.barrier === 'posts').map((s) => (s.passes ?? []).join(' and '))) },
       closures: { built: count('closure'), data: net.closures.length, byBarrier: tally(sites.filter((s) => s.kind === 'closure').map((s) => s.barrier)), sets: sites.filter((s) => s.set).length }, gates: { built: count('gate'), data: net.gates.length },
       edgeCrossings: count('edge'), boxes: layer.boxes.length, colliders: layer.boxes.filter((b) => b.collide).length, strips: tally(layer.strips.map((s) => s.mat)), labels: layer.labels.length, noHeight: layer.noHeight, noHeightAt: layer.noHeightAt,
     },
@@ -332,7 +332,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     boxes: layer.boxes.map((b) => [b.x, b.y, b.z, b.yaw, b.w, b.h, b.d, bm.get(b.mat) ?? 0, (b.collide ? 1 : 0) | (b.site >= 0 && sites[b.site]?.set ? 2 : 0), b.site]),
     strips: layer.strips.map((s) => ({ mat: sm.get(s.mat) ?? 0, w: s.widthM, site: s.site, pts: s.pts, ...(s.ws ? { ws: s.ws } : {}) })),
     labels: layer.labels,
-    sites: sites.map((s) => ({ id: s.id, kind: s.kind, name: s.name, barrier: s.barrier, x: s.x, y: s.y, z: s.z, dir: s.dir, w: s.widthM, set: s.set, stops: s.stops, at: s.at ?? '' })),
+    sites: sites.map((s) => ({ id: s.id, kind: s.kind, name: s.name, barrier: s.barrier, x: s.x, y: s.y, z: s.z, dir: s.dir, w: s.widthM, set: s.set, stops: s.stops, at: s.at ?? '', ...(s.passes?.length ? { passes: s.passes } : {}) })),
   }));
   const reportFile = path.join(root, 'harness', 'reports', 'greytest', 'edge_reach.json');
   fs.mkdirSync(path.dirname(reportFile), { recursive: true });

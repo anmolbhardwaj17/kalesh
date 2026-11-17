@@ -56,7 +56,7 @@ export interface EdgeSite {
   id: string;
   kind: SiteKind;
   name: string;
-  barrier: BarrierKind | 'booths' | 'gateway' | 'edge' | 'wall' | 'fence' | 'rail';
+  barrier: BarrierKind | 'posts' | 'booths' | 'gateway' | 'edge' | 'wall' | 'fence' | 'rail';
   /** The middle of what was built, world metres. */
   x: number;
   y: number;
@@ -131,7 +131,7 @@ export interface EdgeInput {
    * Mouths of shut roads with no closure listed (edgechecks.ts openMouths, found on a first build of the layer): a
    * plain shut gate across each (ROAD_RULES.md 22.6: something stands at every road end).
    */
-  mouthGates?: readonly { x: number; y: number; z: number; dir: [number, number]; widthM: number; piece: string; status: string }[];
+  mouthGates?: readonly { x: number; y: number; z: number; dir: [number, number]; widthM: number; piece: string; status: string; passes?: readonly string[] }[];
 }
 
 /** A barrier's kind from the words of `barrier` (final_network.json closures). */
@@ -144,6 +144,23 @@ export function barrierKind(text: string): BarrierKind {
   if (/steel door/.test(t)) return 'door';
   if (/the wall itself/.test(t)) return 'wall';
   return 'gate';
+}
+
+/** Access posts (P2-218): the post's side, and the clear gap between two posts that lets an auto (1.4 m wide) but not a car (1.9 m) through, and a two-wheeler (0.6 m) but not an auto (m). */
+export const POST_M = 0.24;
+export const AUTO_GAP_M = 1.6;
+export const TWO_WHEELER_GAP_M = 1.0;
+
+/** Where the posts of a row stand across a mouth w wide (offsets from its middle): centred, `gap` clear between two, one at each end. */
+export function postStations(w: number, gap: number): number[] {
+  const step = gap + POST_M;
+  const n = Math.max(1, Math.floor((w - POST_M) / step) + 1);
+  const span = (n - 1) * step;
+  const out: number[] = [];
+  for (let k = 0; k < n; k++) out.push(-span / 2 + k * step);
+  // the end gaps: a post at each wall end when the gap left there is wider than a post
+  if ((w - span) / 2 > POST_M + 0.05) out.unshift(-w / 2 + POST_M / 2), out.push(w / 2 - POST_M / 2);
+  return out.map((t) => Math.round(t * 1000) / 1000);
 }
 
 /** A barrier this tall stops a walker (the on-foot vault takes walls up to 1.3 m, game/characters/vault.gd). */
@@ -163,6 +180,10 @@ const ALONG_DOT = 0.6;
 const EDGE_MEET_M = 0.3;
 const WALL_H: Record<string, number> = { fence: 3, wall: 2.2, rail: 2.2, works: 2.4, toll: 2.4, scrub: 2.2, forest: 2.2, bund: 2.2 };
 const SEG_M = 20;
+/** A side closure with no clear place on its arm stands at a mouth gate of rule 22.6 this near its spot (m). */
+const PLACE_AT_MOUTH_M = 60;
+/** A closed arm's mouth strip runs this far under the built road's surface where it lies on it (m). */
+const UNDER_ROAD_M = 0.05;
 /** Strips lie this far over the highest ground under them (m). */
 export const STRIP_LIFT_M = 0.06;
 /** A closure reaches this far past its arm's width on each side (m): an auto got round a 3.9 m gate on a 3.5 m gali. */
@@ -207,8 +228,6 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     const ys = [inp.groundY(q.x, q.z), inp.groundY(q.x + (ax * w) / 2, q.z + (az * w) / 2), inp.groundY(q.x - (ax * w) / 2, q.z - (az * w) / 2)].filter((v) => Number.isFinite(v));
     return ys.length ? Math.max(...ys) + STRIP_LIFT_M : NaN;
   };
-  /** A strip of width w at q would lie on a built road on its level. */
-  const onBuiltRoad = (q: P2, y: number, w: number): boolean => lanes.near(q.x, q.z, 12).some((h) => Math.abs(h.y - y) < 3 && h.d < (lanes.lanes[h.lane]?.widthM ?? 3) / 2 + w / 2 + 0.6);
   const byId = new Map<string, NetPiece[]>();
   for (const p of net.pieces) {
     const k = p.id.replace(/~\d+$/, '');
@@ -351,6 +370,22 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     posts((kind === 'door' ? 3 : STOP_H) + 0.4, 'pillar');
   };
 
+  /**
+   * A row of access posts across a mouth (P2-218): posts POST_M square every `gap` plus a post, centred, with a post at
+   * each wall end, so no gap is wider than `gap` (a car is 1.9 m wide, an auto 1.4 m, a two-wheeler 0.6 m), and a
+   * pillar at each end. A walker passes.
+   */
+  const accessPosts = (c: P2, y: number, dir: [number, number], w: number, gap: number, site: number): void => {
+    const ax = -dir[1];
+    const az = dir[0];
+    const yaw = yawOf(ax, az);
+    const yl = Math.min(y, groundAt(c.x - (ax * w) / 2, c.z - (az * w) / 2), groundAt(c.x + (ax * w) / 2, c.z + (az * w) / 2));
+    const foot = Math.min(y, Number.isFinite(yl) ? Math.max(yl, y - 1.5) : y) - 0.2;
+    const lift = y - foot;
+    for (const t of postStations(w, gap)) box({ x: c.x + ax * t, y: foot, z: c.z + az * t, yaw, w: POST_M, h: 0.95 + lift, d: POST_M, mat: 'post', collide: true, site });
+    for (const t of [-w / 2 - 0.3, w / 2 + 0.3]) box({ x: c.x + ax * t, y: foot, z: c.z + az * t, yaw, w: 0.4, h: 1.4 + lift, d: 0.4, mat: 'pillar', collide: true, site });
+  };
+
   // -- side closures
   for (const [i, cl] of net.closures.entries()) {
     const p = W(cl.at);
@@ -425,9 +460,27 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     barrier(kind, s.c, s.y, dir, w, site);
   }
 
-  // -- mouths of shut roads the data lists no closure for: a plain shut gate across the shut lane, by rule 22.6
+  // -- mouths of shut roads the data lists no closure for: a plain shut gate across the shut lane, by rule 22.6; at
+  // the mouth of a road the design leaves open but shuts to the car (or the auto), a row of access posts whose gap
+  // lets the vehicles the road allows through (P2-218, rule 22.6)
   for (const [i, m] of (inp.mouthGates ?? []).entries()) {
     const c = { x: m.x, z: m.z };
+    const passes = [...(m.passes ?? [])];
+    if (passes.length) {
+      const site = addSite({ id: `M${String(i + 1).padStart(4, '0')}`, kind: 'mouth', name: `access posts at the mouth of a road ${m.status}: ${passes.includes('auto') ? 'an auto and a two-wheeler pass' : 'a two-wheeler passes'} (rule 22.6)`, barrier: 'posts', ...c, y: m.y, dir: m.dir, widthM: m.widthM, listed: [m.x, m.z], set: false, stops: true, clear: true, passes, arm: m.piece, status: m.status });
+      accessPosts(c, m.y, m.dir, m.widthM, passes.includes('auto') ? AUTO_GAP_M : TWO_WHEELER_GAP_M, site);
+      continue;
+    }
+    // a side closure of the data that found no place on its arm clear of the open roads (acrossARoad) stands here
+    // when this is the mouth of its arm, or the mouth nearest its spot (P2-218): its own barrier, at the place the
+    // rule found, so the data's closure is built and the mouth is shut by it
+    const unplaced = out.sites.findIndex((x) => x.kind === 'closure' && !x.clear && !x.note?.startsWith('placed') && (x.arm === m.piece.replace(/~\d+$/, '') || Math.hypot(x.listed[0] - m.x, x.listed[1] - m.z) < PLACE_AT_MOUTH_M));
+    if (unplaced >= 0) {
+      const cs = out.sites[unplaced] as EdgeSite;
+      out.sites[unplaced] = { ...cs, x: r2(m.x), y: r2(m.y), z: r2(m.z), dir: [r3(m.dir[0]), r3(m.dir[1])], widthM: r2(m.widthM), offM: r2(Math.hypot(cs.listed[0] - m.x, cs.listed[1] - m.z)), stops: true, clear: true, note: `placed at the mouth of ${m.piece} that rule 22.6 found (no place on its arm was clear of the open roads)` };
+      barrier(cs.barrier as BarrierKind, c, m.y, m.dir, m.widthM, unplaced);
+      continue;
+    }
     const site = addSite({ id: `M${String(i + 1).padStart(4, '0')}`, kind: 'mouth', name: `a shut gate at the mouth of a ${m.status} road with no closure listed (rule 22.6)`, barrier: 'gate', ...c, y: m.y, dir: m.dir, widthM: m.widthM, listed: [m.x, m.z], set: m.status === 'set', stops: true, clear: true, arm: m.piece, status: m.status });
     barrier('gate', c, m.y, m.dir, m.widthM, site);
   }
@@ -447,18 +500,22 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     const s = slide(ray(m, dir), w);
     const site = addSite({ id: `A${String(i + 1).padStart(2, '0')}`, kind: 'arm', name: a.name, barrier: 'barricade', ...s.c, y: s.y, dir, widthM: w, listed: [m.x, m.z], set: false, stops: true, clear: s.clear, note: a.how });
     barrier('barricade', s.c, s.y, dir, w, site);
-    // the mouth as a strip on the ground: from where it leaves the built road (clear of every lane by the lane's half
-    // width, its own half width and 0.6 m, like the backdrop strips) to the barricade, never under the ground
+    // the mouth as a strip on the ground from the junction to the barricade, one surface with the built road (P2-218,
+    // A01 Pusa Road: a strip that began only where it was clear of every lane left a band of grass between the
+    // junction's kerb and the mouth, and the player saw the road stop and start again). Where it lies on the built
+    // junction it runs just under the road's own surface (the road draws over it), and it comes up to the ground
+    // past the kerb; never under the ground
     const stub: number[] = [];
     for (let t = 0; t <= 30 + s.off + 0.3; t += 2) {
       const q = { x: j.x + dir[0] * t, z: j.z + dir[1] * t };
       const sy = stripY(q, dir, w - 1);
-      if (!Number.isFinite(sy) || onBuiltRoad(q, sy, w - 1)) {
+      if (!Number.isFinite(sy)) {
         if (stub.length >= 6) break;
         stub.length = 0;
         continue;
       }
-      stub.push(r3(q.x), r3(sy), r3(q.z));
+      const road = lanes.near(q.x, q.z, 12).filter((h) => Math.abs(h.y - sy) < 3 && h.d < (lanes.lanes[h.lane]?.widthM ?? 3) / 2 + 0.2).map((h) => h.y);
+      stub.push(r3(q.x), r3(road.length ? Math.min(sy, Math.min(...road) - UNDER_ROAD_M) : sy), r3(q.z));
     }
     if (stub.length >= 6) {
       // one surface with the built road it goes on from (ROAD_RULES.md 21.26): the mouth starts on the built

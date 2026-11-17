@@ -5,7 +5,7 @@
 // seam the owner sees in the game. It needs no game window and no heavy lock, and it reads any tile folder, so the
 // same pose can be drawn on the tiles before a fix and after it.
 //
-//   node tools/bake/report/eyeview.mjs <x> <y> <z> <tx> <ty> <tz> <out.png> [--tiles game/world/tiles] [--fov 62] [--size 960x540] [--far 180] [--title text]
+//   node tools/bake/report/eyeview.mjs <x> <y> <z> <tx> <ty> <tz> <out.png> [--tiles game/world/tiles] [--fov 62] [--size 960x540] [--far 180] [--title text] [--edges]
 //
 // World metres (x east, y up, z south). Colours by material, a plain sun, a light haze with distance. Not the game's
 // look: shapes and gaps only.
@@ -120,6 +120,51 @@ for (let gx = Math.floor((cx - FAR) / TILE); gx <= Math.floor((cx + FAR) / TILE)
         const cam = w.map((p) => { const q = sub(p, C); return [dot(q, R), dot(q, U), dot(q, F)]; });
         clipDraw(cam, [base[0] * light, base[1] * light, base[2] * light]);
       }
+    }
+  }
+}
+// the edge layer of the grey world (edges.json beside the tiles: frame/edges.ts) with --edges: its strips (backdrop
+// mouths, U-turn lines, water) and its boxes (barriers, posts, booths, walls), both sides drawn
+if (args.includes('--edges') && fs.existsSync(path.join(dir, 'edges.json'))) {
+  const e = JSON.parse(fs.readFileSync(path.join(dir, 'edges.json'), 'utf8'));
+  const SCOL = { backdrop: [104, 104, 112], uturn: [236, 236, 228], water: [70, 110, 150] };
+  const BCOL = { gate: [196, 150, 60], grille: [120, 120, 130], boom: [220, 200, 60], bar: [220, 60, 60], booth: [200, 190, 170], barricade: [230, 120, 40], wall: [150, 104, 76], fence: [120, 130, 120], rail: [90, 92, 96], post: [50, 50, 54], pillar: [154, 150, 143], marker: [184, 184, 180] };
+  const draw = (w, col) => {
+    const n = norm(cross(sub(w[1], w[0]), sub(w[2], w[0])));
+    const light = 0.5 + 0.5 * Math.abs(dot(n, SUN));
+    const cam = w.map((p) => { const q = sub(p, C); return [dot(q, R), dot(q, U), dot(q, F)]; });
+    clipDraw(cam, [col[0] * light, col[1] * light, col[2] * light]);
+  };
+  for (const st of e.strips) {
+    const col = SCOL[e.stripMats[st.mat]] ?? [200, 60, 200];
+    const P = st.pts;
+    if (Math.hypot(P[0] - cx, P[2] - cz) > FAR + 400) continue;
+    const n = P.length / 3;
+    const side = (k) => {
+      const a = Math.max(0, k - 1), b = Math.min(n - 1, k + 1);
+      const ux = P[b * 3] - P[a * 3], uz = P[b * 3 + 2] - P[a * 3 + 2];
+      const l = Math.hypot(ux, uz) || 1;
+      const w = (st.ws ? st.ws[k] : st.w) / 2;
+      return [(-uz / l) * w, (ux / l) * w];
+    };
+    for (let k = 0; k + 1 < n; k++) {
+      const [ax, az] = side(k);
+      const [bx, bz] = side(k + 1);
+      const p0 = [P[k * 3] + ax, P[k * 3 + 1], P[k * 3 + 2] + az], p1 = [P[k * 3] - ax, P[k * 3 + 1], P[k * 3 + 2] - az];
+      const q0 = [P[k * 3 + 3] + bx, P[k * 3 + 4], P[k * 3 + 5] + bz], q1 = [P[k * 3 + 3] - bx, P[k * 3 + 4], P[k * 3 + 5] - bz];
+      for (const t of [[p0, p1, q1], [p0, q1, q0]]) { draw(t, col); draw([t[0], t[2], t[1]], col); }
+    }
+  }
+  for (const b of e.boxes) {
+    const [x, y, z, yaw, w, h, d, mi] = b;
+    if (Math.hypot(x - cx, z - cz) > FAR) continue;
+    const col = BCOL[e.mats[mi]] ?? [200, 60, 200];
+    const ux = Math.cos(yaw), uz = -Math.sin(yaw);
+    const corner = (sx, sy, sz) => [x + ux * (sx * w) / 2 - uz * (sz * d) / 2, y + (sy > 0 ? h : 0), z + uz * (sx * w) / 2 + ux * (sz * d) / 2];
+    const faces = [[[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1]], [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]], [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]], [[1, -1, -1], [1, -1, 1], [1, 1, 1], [1, 1, -1]], [[-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]]];
+    for (const f of faces) {
+      const q = f.map((c) => corner(...c));
+      for (const t of [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]) { draw(t, col); draw([t[0], t[2], t[1]], col); }
     }
   }
 }
