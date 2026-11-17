@@ -1781,3 +1781,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 17:34 [P2-243] edited: accept
 - 2026-11-17 17:34 [P2-241] edited: title, desc, accept
 - 2026-11-17 17:34 [P2-232] edited: desc+
+- 2026-11-17 17:34 mentor message mmwkn8yd2 handled: Applied: skeleton rules in STAGE4_GREY_TEST.md, finish items in DEFERRED.md, P2-218, P2-243, P2-241, P2-232 and P2-234 re-scoped. ETA in the terminal.
