@@ -13,6 +13,7 @@ import { edgeCheck, openMouths, reachCheck } from '../frame/edgechecks.ts';
 import { LaneGrid, worldLanes } from '../frame/edgelanes.ts';
 import { EDGE_MATS, STRIP_MATS, buildEdgeLayer } from '../frame/edges.ts';
 import { GapRaster } from '../frame/groundgaps.ts';
+import { senseCheck } from '../frame/lanesense.ts';
 import type { GapResult } from '../frame/groundgaps.ts';
 import type { EdgeFile, EdgeLayer, EdgeNetwork } from '../frame/edges.ts';
 import { decodeContent } from '../tile/codec.ts';
@@ -291,9 +292,12 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   const first = buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, pilotSrc: 'baked pilot', openLane });
   const mouthGates = openMouths({ layer: first, grid, ring, offset, blocks, roadEnds: ends, design, roads: 'built' });
   const layer = mouthGates.length ? buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, pilotSrc: 'baked pilot', openLane, mouthGates }) : first;
-  log(`[edges] ${mouthGates.length} mouths of shut roads had no barrier across them: a gate at each`);
+  log(`[edges] ${mouthGates.length} mouths of shut roads had no barrier across them: a gate at each (access posts at ${mouthGates.filter((m) => m.passes?.length).length} of them: open roads shut to the car or the auto)`);
   const reach = reachCheck({ layer, grid, ring, offset, blocks, roadEnds: ends, design, roads: 'built', listedEnds });
   const edgeRes = edgeCheck(layer);
+  // built lane direction against the design (rule 21.5, P2-218): must be 0
+  const sense = senseCheck(lanes, pieces, pieceOf, offset, (x, z, r) => grid.near(x, z, r));
+  log(`[edges] lane direction against the design: ${sense.differ} of ${sense.pieces} pieces differ (${sense.differLaneM} m of lane), ${sense.carriagewayOfAPair} two-way pieces built as a carriageway of a pair`);
   // the same walk on the roads the design leaves open, with no barrier read: the lane graph of the tiles against the design
   const bare = reachCheck({ layer, grid, ring, offset, blocks, roadEnds: ends, design, roads: 'design', listedEnds });
   const count = (k: string): number => layer.sites.filter((s) => s.kind === k).length;
@@ -303,7 +307,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   const summary = {
     counts: {
       exits: { built: count('exit'), data: net.exits.length }, closedArms: { built: count('arm'), data: net.closedArms.length, withReasonText: layer.labels.filter((l) => sites[l.site]?.kind === 'arm').length },
-      mouthGates: { built: count('mouth'), _doc: 'Gates the bake adds by rule 22.6 where a lane of an open road leads onto a lane of a shut road (backdrop, set, closed) and no closure of the data stands across that mouth.', byStatus: tally(sites.filter((s) => s.kind === 'mouth').map((s) => s.status ?? '')) },
+      mouthGates: { built: count('mouth'), _doc: 'Gates the bake adds by rule 22.6 where a lane of an open road leads onto a lane of a shut road (backdrop, set, closed) and no closure of the data stands across that mouth; access posts (barrier posts, P2-218) where it leads onto a road the design leaves open but shuts to the car or the auto: the gap lets the vehicles the road allows through (passes).', byStatus: tally(sites.filter((s) => s.kind === 'mouth').map((s) => s.status ?? '')), posts: tally(sites.filter((s) => s.kind === 'mouth' && s.barrier === 'posts').map((s) => (s.passes ?? []).join(' and '))) },
       closures: { built: count('closure'), data: net.closures.length, byBarrier: tally(sites.filter((s) => s.kind === 'closure').map((s) => s.barrier)), sets: sites.filter((s) => s.set).length }, gates: { built: count('gate'), data: net.gates.length },
       edgeCrossings: count('edge'), boxes: layer.boxes.length, colliders: layer.boxes.filter((b) => b.collide).length, strips: tally(layer.strips.map((s) => s.mat)), labels: layer.labels.length, noHeight: layer.noHeight, noHeightAt: layer.noHeightAt,
     },
@@ -318,11 +322,11 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   const report = {
     _doc: 'The grey test\'s edges (P2-193, tools/bake/sources/frameedges.ts): the edge layer built from roads/final_network.json and roads/edge.json on the frame tile folder, and its checks. World metres (x east, z south). The push test of the game (scenario grey_edges_push) adds what a scripted car, auto, two-wheeler and walker do at the exits, closed arms and sampled closures.',
     made: new Date().toISOString().slice(0, 10), bakeHash: index.bakeHash, network: { file: def.network, draft: net.draft },
-    ...summary, roadUnderGround: underRec(under), groundGaps: gaps, seams, edge: edgeRes, laneGraph: bare, reach,
+    ...summary, roadUnderGround: underRec(under), groundGaps: gaps, seams, edge: edgeRes, laneGraph: bare, reach, direction: sense,
     sites,
   };
   const file = path.join(dir, 'edges.json');
-  if (dry) return { file, report: '', layer, summary: { ...summary, roadUnderGround: underRec(under), groundGaps: gaps, seams, laneGraph: bare, reach } };
+  if (dry) return { file, report: '', layer, summary: { ...summary, roadUnderGround: underRec(under), groundGaps: gaps, seams, laneGraph: bare, reach, direction: sense } };
   const mats = (k: readonly string[]): Map<string, number> => new Map(k.map((m, i) => [m, i]));
   const bm = mats(EDGE_MATS);
   const sm = mats(STRIP_MATS);
@@ -332,7 +336,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     boxes: layer.boxes.map((b) => [b.x, b.y, b.z, b.yaw, b.w, b.h, b.d, bm.get(b.mat) ?? 0, (b.collide ? 1 : 0) | (b.site >= 0 && sites[b.site]?.set ? 2 : 0), b.site]),
     strips: layer.strips.map((s) => ({ mat: sm.get(s.mat) ?? 0, w: s.widthM, site: s.site, pts: s.pts, ...(s.ws ? { ws: s.ws } : {}) })),
     labels: layer.labels,
-    sites: sites.map((s) => ({ id: s.id, kind: s.kind, name: s.name, barrier: s.barrier, x: s.x, y: s.y, z: s.z, dir: s.dir, w: s.widthM, set: s.set, stops: s.stops, at: s.at ?? '' })),
+    sites: sites.map((s) => ({ id: s.id, kind: s.kind, name: s.name, barrier: s.barrier, x: s.x, y: s.y, z: s.z, dir: s.dir, w: s.widthM, set: s.set, stops: s.stops, at: s.at ?? '', ...(s.passes?.length ? { passes: s.passes } : {}) })),
   }));
   const reportFile = path.join(root, 'harness', 'reports', 'greytest', 'edge_reach.json');
   fs.mkdirSync(path.dirname(reportFile), { recursive: true });
@@ -352,7 +356,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   log(`[edges] see-through seams: ${seams.pairs} pairs in ${seams.siteCount} places (${Object.entries(seams.bySize).map(([k, v]) => `${k} ${v}`).join(', ')})`);
   log(`[edges] ground gaps inside the map edge: ${gaps.points} grid points in ${gaps.siteCount} sites (${gaps.areaM2} m2), ${gaps.missingTiles.length} tile squares with no tile`);
   log(`[edges] ${layer.boxes.length} boxes, ${layer.strips.length} strips, ${layer.labels.length} labels, ${sites.length} sites in ${Math.round(performance.now() - t0)} ms; ${path.relative(root, file)} and ${path.relative(root, reportFile)}`);
-  return { file, report: reportFile, layer, summary: { ...summary, roadUnderGround: underRec(under), groundGaps: gaps, seams, laneGraph: bare, reach } };
+  return { file, report: reportFile, layer, summary: { ...summary, roadUnderGround: underRec(under), groundGaps: gaps, seams, laneGraph: bare, reach, direction: sense } };
 }
 
 function gapRec(g: GapResult): GapResult & { _doc: string } {
@@ -385,12 +389,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (!sc?.summary) throw new Error('the verify report holds no grey_edges_push summary');
     const file = path.join(root, 'harness', 'reports', 'greytest', 'edge_reach.json');
     const rep = readJson<Record<string, unknown>>(file);
-    rep['push'] = { _doc: `Scenario grey_edges_push (harness/verify/scripts/grey_edges_push.js), ${new Date().toISOString().slice(0, 10)}, on bake ${String(rep['bakeHash'])}: car, auto, scooter and walker pushed with real inputs at the exits, closed arms, 40 sampled closures and the edge wall points. held: stopped at the barrier; short: never came within 5 m of it (stopped first by a kerb, a median or a pillar); passed through: more than 0.5 m past the line.`, ok: sc.ok, tally: sc.summary.tally, results: sc.summary.results };
+    rep['push'] = { _doc: `Scenario grey_edges_push (harness/verify/scripts/grey_edges_push.js), ${new Date().toISOString().slice(0, 10)}, on bake ${String(rep['bakeHash'])}: car, auto, scooter and walker pushed with real inputs at the exits, closed arms, 40 sampled closures and the edge wall points. held: stopped at the barrier; short: never came within 5 m of it (stopped first by a kerb, a median or a pillar); passed through: more than 0.5 m past the line; other level: never within 3 m of the barrier's own height (a door in a tunnel under the road the mover was staged on).`, ok: sc.ok, tally: sc.summary.tally, results: sc.summary.results };
     fs.writeFileSync(file, JSON.stringify(rep, null, 1) + '\n');
     console.log(`push results written: ${JSON.stringify(sc.summary.tally)}`);
     process.exit(0);
   }
   const r = bakeFrameEdges(root, undefined, process.argv.includes('--dry'));
+  // --out <file> with --dry: the whole summary of the dry run (the fault lists of a rule being tried)
+  const outAt = process.argv.indexOf('--out');
+  if (outAt > 0) fs.writeFileSync(path.resolve(process.argv[outAt + 1] as string), JSON.stringify({ ...r.summary, sites: r.layer.sites }, null, 1) + '\n');
+  console.log(JSON.stringify({ direction: { ...(r.summary['direction'] as Record<string, unknown>), _doc: undefined, list: ((r.summary['direction'] as { list: unknown[] }).list).slice(0, 12), pairList: undefined } }));
   {
     const g = r.summary['groundGaps'] as GapResult;
     const u = r.summary['roadUnderGround'] as { points: number };

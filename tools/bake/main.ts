@@ -67,6 +67,7 @@ import { NOT_TWICE, defaultBenchDir, infraSkyline, readInfraRules, readMedianRef
 import { laneGraph, laneModelFile, laneModelHash, lanesLayer, lanesRecord } from './roads/laneout.ts';
 import { lanesSvg } from './roads/lanerender.ts';
 import { buildLaneModel, giveWaySolved } from './roads/network.ts';
+import { walkingPaceSense } from './roads/sense.mjs';
 import type { LaneBuild, LaneModelInput } from './roads/network.ts';
 import { LANE_VIEWS, PROFILE_VIEWS, laneInputs } from './sites.ts';
 import { checkElevation } from './elevation/checks.ts';
@@ -343,7 +344,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       const pins = loadSources(sourcesFile);
       const warm = warmKey(opts.root, [plan.id, graphHash(graph), entries.map((e) => e.patch), extra, lin.medianRefs ?? [], plan.sources.map((x) => pins.files[x.id]?.sha256 ?? null)]);
       const seed = quick ? readWarm(conflictsFile, warm) : [];
-      const fb = repairWithLanes(graph, env, { overrides: { entries, project: toBlock } }, (g) => ({ nodes: g.nodes, edges: g.edges, marks: g.marks, ...lin }), seed.length ? 0 : undefined, seed);
+      const fb = repairWithLanes(graph, env, { overrides: { entries, project: toBlock } }, (g) => ({ nodes: g.nodes, edges: walkingPaceSense(g.edges), marks: g.marks, ...lin }), seed.length ? 0 : undefined, seed);
       if (seed.length) opts.log(`[repair] partial bake: the lane feedback starts from the ${seed.length} conflicts of a whole bake with the same inputs (${path.relative(opts.root, conflictsFile)}), one round`);
       else if (quick) opts.log(`[repair] partial bake: no whole bake with the same inputs left its lane conflicts (${path.relative(opts.root, conflictsFile)}): the whole lane feedback runs`);
       else writeWarm(conflictsFile, warm, fb.conflicts);
@@ -392,7 +393,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       const proj = projector(plan.origin);
       const offset = blockFrame(districts, plan.def.block).offset;
       const heroes = readRepairInput(opts.root).heroSpecs;
-      const input: LaneModelInput = { nodes: repaired.nodes, edges: repaired.edges, marks: repaired.marks, ...laneInputs(graphInput, plan, heroes, readMedianRefs(opts.root, (lat, lon) => proj.toWorld(lat, lon))) };
+      const input: LaneModelInput = { nodes: repaired.nodes, edges: walkingPaceSense(repaired.edges), marks: repaired.marks, ...laneInputs(graphInput, plan, heroes, readMedianRefs(opts.root, (lat, lon) => proj.toWorld(lat, lon))) };
       const t0 = clock.now();
       // the repair step's last lane model is this model (the same graph and inputs); built again for the hash check
       const build: LaneBuild = laneBuild ?? buildLaneModel(input);

@@ -5,24 +5,24 @@
  "block": "centre",
  "size": 250,
  "margin": 250,
- "bakeHash": "0fb95807617574",
+ "bakeHash": "18ceff729843c7",
  "offset": [
   621.6,
   467.2
  ],
  "bytes": {
-  "total": 12407649,
-  "average": 1378628,
+  "total": 12413865,
+  "average": 1379318,
   "largest": {
    "id": "-3_-6",
-   "bytes": 2146440
+   "bytes": 2147180
   }
  },
  "blocks": [
   {
    "id": "centre",
    "tiles": 9,
-   "bytes": 12407649
+   "bytes": 12413865
   }
  ],
  "tiles": [
@@ -32,7 +32,7 @@
    "z": -8,
    "file": "-4_-8.ktl",
    "bytes": 1002564,
-   "hash": "045907811d8efbc8",
+   "hash": "c79628102349946f",
    "origin": [
     -1000,
     216,
@@ -69,8 +69,8 @@
    "x": -3,
    "z": -8,
    "file": "-3_-8.ktl",
-   "bytes": 1097644,
-   "hash": "2dc96a77aec321ab",
+   "bytes": 1099300,
+   "hash": "9ecaeb20f2d3954f",
    "origin": [
     -750,
     215,
@@ -95,13 +95,13 @@
     "landmark",
     "bollard"
    ],
-   "vertices": 17404,
-   "triangles": 8251,
-   "colliderTriangles": 8071,
+   "vertices": 17416,
+   "triangles": 8269,
+   "colliderTriangles": 8069,
    "chunks": 23,
-   "largestChunk": 499,
+   "largestChunk": 498,
    "buildings": 3,
-   "lanes": 102,
+   "lanes": 106,
    "pins": 3,
    "overhangM": 14.32,
    "placements": 221,
@@ -113,7 +113,7 @@
    "z": -7,
    "file": "-4_-7.ktl",
    "bytes": 1295348,
-   "hash": "a570e2afcb13ed9d",
+   "hash": "8c3c683f1b42910f",
    "origin": [
     -1000,
     216,
@@ -151,8 +151,8 @@
    "x": -3,
    "z": -7,
    "file": "-3_-7.ktl",
-   "bytes": 1502797,
-   "hash": "7cfd7861c7ea08a7",
+   "bytes": 1502845,
+   "hash": "76b779afcd2b9d8b",
    "origin": [
     -750,
     215,
@@ -192,8 +192,8 @@
    "x": -3,
    "z": -6,
    "file": "-3_-6.ktl",
-   "bytes": 2146440,
-   "hash": "9ab132919e954884",
+   "bytes": 2147180,
+   "hash": "bee363b7ac1be964",
    "origin": [
     -750,
     215,
@@ -223,7 +223,7 @@
    "chunks": 36,
    "largestChunk": 458,
    "buildings": 33,
-   "lanes": 256,
+   "lanes": 258,
    "pins": 1,
    "overhangM": 49.85,
    "placements": 7423,
@@ -235,7 +235,7 @@
    "z": -6,
    "file": "8_-6.ktl",
    "bytes": 863032,
-   "hash": "b6112e8162fd3843",
+   "hash": "472ab36dffc99c61",
    "origin": [
     2000,
     206,
@@ -272,7 +272,7 @@
    "z": -6,
    "file": "9_-6.ktl",
    "bytes": 1475256,
-   "hash": "219b26e5d3ef1bac",
+   "hash": "b7a7c5f766cb8da2",
    "origin": [
     2250,
     203,
@@ -320,8 +320,8 @@
    "x": 8,
    "z": -5,
    "file": "8_-5.ktl",
-   "bytes": 1389748,
-   "hash": "0bab71a472f06077",
+   "bytes": 1393520,
+   "hash": "994b0a0d94a25cef",
    "origin": [
     2000,
     206,
@@ -353,7 +353,7 @@
    "chunks": 25,
    "largestChunk": 485,
    "buildings": 13,
-   "lanes": 99,
+   "lanes": 108,
    "pins": 0,
    "overhangM": 62.64,
    "placements": 5107,
@@ -365,7 +365,7 @@
    "z": -5,
    "file": "9_-5.ktl",
    "bytes": 1634820,
-   "hash": "398eae14af7e8ce2",
+   "hash": "14d891125518b572",
    "origin": [
     2250,
     206,

@@ -204,8 +204,9 @@ describe.skipIf(missing.length > 0)(`pilot centre lane model${reason ? ` (skippe
     // P1-042), turns that may no longer ask an arm for a cut over 30 m, and paths that keep to the roads of a junction
     // of several nodes (routes.ts): 15 pairs in P1-042, 74 since P1-043, where a path along an old city lane's own
     // corners took the place of an arc that ran off the road (10.5 km of path off every road face down to 0.2 km).
-    // Each is listed with its reason
-    expect(lanes.paths.pairsBelowRadius).toBeLessThanOrEqual(80);
+    // Each is listed with its reason. P2-218: 78 to 87, the lanes rule 21.5 makes two-way now turn both ways at the
+    // junctions where a one-way lane left or joined a carriageway at a sharp angle (a turn at walking pace)
+    expect(lanes.paths.pairsBelowRadius).toBeLessThanOrEqual(90);
     expect(lanes.paths.tight).toHaveLength(lanes.paths.pathsBelowRadius);
     for (const t of lanes.paths.tight) expect(t.why.length).toBeGreaterThan(20);
     let below = 0;

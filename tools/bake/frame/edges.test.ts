@@ -1,9 +1,9 @@
 // P2-193: the edge layer of the grey world (edges.ts, edgelanes.ts, edgechecks.ts) on a small made-up map.
 import { describe, expect, it } from 'vitest';
-import { cutAtBarriers, openMouths, reachCheck, shutLanes, strongParts } from './edgechecks.ts';
+import { cutAtBarriers, openMouths, passesOf, reachCheck, shutLanes, strongParts } from './edgechecks.ts';
 import { LaneGrid } from './edgelanes.ts';
 import type { BuiltLane } from './edgelanes.ts';
-import { barrierKind, buildEdgeLayer, outwardAt } from './edges.ts';
+import { AUTO_GAP_M, POST_M, TWO_WHEELER_GAP_M, barrierKind, buildEdgeLayer, outwardAt, postStations } from './edges.ts';
 import type { EdgeFile, EdgeNetwork } from './edges.ts';
 import { mendLinks, patchLaneLinks } from './lanelinks.ts';
 import { buildWalk, reachOf } from './lanewalk.ts';
@@ -153,6 +153,45 @@ describe('the lane walk', () => {
     expect([...r.inMain]).toEqual([1, 1, 1, 1]);
     expect(r.reversed).toEqual([4]);
   });
+  // P2-218, Loha Pul (2063, -4858): a service lane (s1: lane 1 north, lane 2 south) between two junctions whose other
+  // roads are a gated carriageway that arrives (g1, at the north end) and one that leaves (g2, at the south end)
+  it('a junction path out of a lane that is shut leads nothing in: the lane it ends on is turned onto', () => {
+    const lanes3: BuiltLane[] = [
+      piece('s1.1:0', [[2, 0], [2, 100]], ['m1.1:0']),
+      piece('s1.2:0', [[-2, 100], [-2, 0]], ['m2.1:0']),
+      piece('m1.1:0', [[2, 100], [60, 130]], ['m2.1:0']),
+      piece('m2.1:0', [[-2, 0], [2, 0]], ['s1.1:0']),
+      // the gated carriageway arrives at the north junction and its path leads onto the southbound lane
+      piece('g1.1:0', [[-80, 110], [-20, 110]], ['jx.0:0']),
+      piece('jx.0:0', [[-20, 110], [-2, 100]], ['s1.2:0'], { kind: 'path' }),
+    ];
+    const shut = (i: number): boolean => lanes3[i]?.id !== 'g1.1:0';
+    const r = reachOf(buildWalk(lanes3), shut, () => 100);
+    // nothing in use leads onto the southbound lane: the vehicle turns round from the northbound lane's end
+    expect(r.turns.map((t) => [lanes3[t.from]?.id, lanes3[t.to]?.id, t.why])).toContainEqual(['s1.1:0', 's1.2:0', 'noWayIn']);
+    expect(r.inMain[1]).toBe(1);
+    // the same with the last metres of the gated carriageway in use behind its barrier: a lane nothing can enter
+    const tail: BuiltLane[] = lanes3.map((l) => (l.id === 'g1.1:0' ? piece('g1.1:0', [[-24, 110], [-20, 110]], ['jx.0:0']) : l));
+    const r2 = reachOf(buildWalk(tail), () => true, () => 100);
+    expect(r2.turns.map((t) => [tail[t.from]?.id, tail[t.to]?.id, t.why])).toContainEqual(['s1.1:0', 's1.2:0', 'noWayIn']);
+    expect(r2.inMain[1]).toBe(1);
+  });
+  it('a way on that leads only into the stub of a gated one-way road is no way on: the vehicle turns round', () => {
+    const lanes4: BuiltLane[] = [
+      piece('s1.1:0', [[0, 2], [100, 2]], ['jy.0:0']),
+      piece('s1.2:0', [[100, -2], [0, -2]], ['s1.1:0']),
+      piece('jy.0:0', [[100, 2], [110, 10]], ['g2.1:0'], { kind: 'path' }),
+      // 5 m of the gated carriageway between the junction and its barrier
+      piece('g2.1:0', [[110, 10], [115, 10]], []),
+      // the main road that arrives at the junction leads onto the lane back
+      piece('m0.1:0', [[160, -40], [104, -6]], ['s1.2:0']),
+    ];
+    const ends = (r: ReturnType<typeof reachOf>): unknown[] => r.turns.filter((t) => t.why === 'ends').map((t) => [lanes4[t.from]?.id, lanes4[t.to]?.id]);
+    expect(ends(reachOf(buildWalk(lanes4), () => true, () => 100))).toEqual([]);
+    expect(ends(reachOf(buildWalk(lanes4), () => true, () => 100, [], (i) => lanes4[i]?.id === 'g2.1:0'))).toEqual([['s1.1:0', 's1.2:0']]);
+    // only for a lane of an open road: the caller names the lane the vehicle comes from
+    expect(ends(reachOf(buildWalk(lanes4), () => true, () => 100, [], (i, from) => lanes4[i]?.id === 'g2.1:0' && lanes4[from]?.id !== 's1.1:0'))).toEqual([]);
+  });
   it('refuses a link onto a one-way lane that arrives there', () => {
     const wrong: BuiltLane[] = [
       piece('s5.1:0', [[0, 0], [50, 0]], ['s6.2:0'], { both: true, back: [] }),
@@ -250,6 +289,50 @@ describe('mouths of shut roads', () => {
     const gated = buildEdgeLayer({ net: { exits: [], closedArms: [], gates: [], closures: [], pieces: [] }, edge: { polygon: [[-0.3, 0.3], [0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]], stretches: [] }, offset: { x: 0, z: 0 }, lanes: g, groundY: () => 10, pilotSrc: 'baked pilot', mouthGates: mouths });
     expect(gated.sites.filter((s) => s.kind === 'mouth')).toHaveLength(1);
     expect(openMouths({ ...inp, layer: gated })).toHaveLength(0);
+  });
+});
+
+describe('access posts (P2-218)', () => {
+  it('leave no gap wider than asked: an auto passes 1.6 m, a car (1.9 m) never; a two-wheeler passes 1.0 m', () => {
+    for (const w of [3.2, 4.7, 7.9, 11.3]) {
+      for (const gap of [AUTO_GAP_M, TWO_WHEELER_GAP_M]) {
+        const t = postStations(w, gap);
+        const edges = [-w / 2, ...t.flatMap((v) => [v - POST_M / 2, v + POST_M / 2]), w / 2];
+        const gaps: number[] = [];
+        for (let k = 0; k + 1 < edges.length; k += 2) gaps.push((edges[k + 1] as number) - (edges[k] as number));
+        expect(Math.max(...gaps)).toBeLessThanOrEqual(gap + 1e-6);
+        // the middle gaps are the full gap: an auto (1.4 m) gets through the auto posts
+        if (t.length > 2 && gap === AUTO_GAP_M) expect(Math.max(...gaps)).toBeGreaterThan(1.45);
+      }
+    }
+  });
+  it('a road the design leaves open but shuts to the car gets posts an auto and a two-wheeler pass; the car is held, the auto gets in', () => {
+    const ls: BuiltLane[] = [
+      piece('s30.1:0', [[-100, 2], [100, 2]], ['j8.0:0']),
+      piece('s30.2:0', [[100, -2], [-100, -2]], ['s30.1:0']),
+      lane('j8.0:0', [[100, 2], [104, 6], [104, 10]], ['s31.1:0'], { kind: 'path', of: 'j8.0' }),
+      piece('s31.1:0', [[104, 10], [104, 90]], [], { both: true, back: ['s30.2:0'] }),
+    ];
+    const pieces = [
+      { id: 'open', src: 'frame map data', status: 'open', oneway: false, a: 0, b: 1, km: 0.2, access: { car: true, auto: true, scooter: true }, pts: [[-0.1, 0], [0.1, 0]] as [number, number][] },
+      { id: 'gali', src: 'frame map data', status: 'open', oneway: false, a: 1, b: 2, km: 0.08, access: { car: false, auto: true, scooter: true }, pts: [[0.104, -0.01], [0.104, -0.09]] as [number, number][] },
+    ];
+    expect(passesOf(pieces[1] as never)).toEqual(['auto', 'two_wheeler']);
+    const g = new LaneGrid(ls);
+    const ring = [{ x: -300, z: -300 }, { x: 300, z: -300 }, { x: 300, z: 300 }, { x: -300, z: 300 }];
+    const design = { nodes: [0, 1, 2], pieces, pieceOf: Int32Array.from([0, 0, -1, 1]) };
+    const bare = { net: { exits: [], closedArms: [], gates: [], closures: [], pieces: [] }, edge: { polygon: [[-0.3, 0.3], [0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]] as [number, number][], stretches: [] }, offset: { x: 0, z: 0 }, lanes: g, groundY: () => 10, pilotSrc: 'baked pilot' };
+    const empty = buildEdgeLayer(bare);
+    const inp = { layer: empty, grid: g, ring, offset: { x: 0, z: 0 }, blocks: [], roadEnds: [], design, roads: 'built' as const };
+    const mouths = openMouths(inp);
+    expect(mouths.map((m) => [m.piece, m.passes])).toEqual([['gali', ['auto', 'two_wheeler']]]);
+    const posted = buildEdgeLayer({ ...bare, mouthGates: mouths });
+    const site = posted.sites.find((x) => x.kind === 'mouth');
+    expect(site?.barrier).toBe('posts');
+    expect(posted.boxes.filter((b) => b.mat === 'post').length).toBeGreaterThan(2);
+    const reach = reachCheck({ ...inp, layer: posted }) as { modes: Record<string, { shutInTheDesign: { reachedLanes: number }; main: { lanes: number } }> };
+    expect(reach.modes['car']?.shutInTheDesign.reachedLanes).toBe(0);
+    expect(openMouths({ ...inp, layer: posted })).toHaveLength(0);
   });
 });
 

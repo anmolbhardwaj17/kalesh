@@ -10,8 +10,10 @@
 import type { P2 } from '../geom.ts';
 import { alongLine, ray } from './edgetrack.ts';
 import type { Track } from './edgetrack.ts';
-import { pointInRing } from '../geom.ts';
 import type { LaneGrid, LaneHit } from './edgelanes.ts';
+import { backdropStrips, edgeLine, outwardAt } from './edgeline.ts';
+
+export { WALL_SAMPLE_M, outwardAt } from './edgeline.ts';
 
 export type EdgeMat = 'gate' | 'grille' | 'boom' | 'bar' | 'booth' | 'barricade' | 'wall' | 'fence' | 'rail' | 'post' | 'pillar' | 'marker';
 export const EDGE_MATS: readonly EdgeMat[] = ['gate', 'grille', 'boom', 'bar', 'booth', 'barricade', 'wall', 'fence', 'rail', 'post', 'pillar', 'marker'];
@@ -56,7 +58,7 @@ export interface EdgeSite {
   id: string;
   kind: SiteKind;
   name: string;
-  barrier: BarrierKind | 'booths' | 'gateway' | 'edge' | 'wall' | 'fence' | 'rail';
+  barrier: BarrierKind | 'posts' | 'booths' | 'gateway' | 'edge' | 'wall' | 'fence' | 'rail';
   /** The middle of what was built, world metres. */
   x: number;
   y: number;
@@ -131,7 +133,7 @@ export interface EdgeInput {
    * Mouths of shut roads with no closure listed (edgechecks.ts openMouths, found on a first build of the layer): a
    * plain shut gate across each (ROAD_RULES.md 22.6: something stands at every road end).
    */
-  mouthGates?: readonly { x: number; y: number; z: number; dir: [number, number]; widthM: number; piece: string; status: string }[];
+  mouthGates?: readonly { x: number; y: number; z: number; dir: [number, number]; widthM: number; piece: string; status: string; passes?: readonly string[] }[];
 }
 
 /** A barrier's kind from the words of `barrier` (final_network.json closures). */
@@ -146,6 +148,23 @@ export function barrierKind(text: string): BarrierKind {
   return 'gate';
 }
 
+/** Access posts (P2-218): the post's side, and the clear gap between two posts that lets an auto (1.4 m wide) but not a car (1.9 m) through, and a two-wheeler (0.6 m) but not an auto (m). */
+export const POST_M = 0.24;
+export const AUTO_GAP_M = 1.6;
+export const TWO_WHEELER_GAP_M = 1.0;
+
+/** Where the posts of a row stand across a mouth w wide (offsets from its middle): centred, `gap` clear between two, one at each end. */
+export function postStations(w: number, gap: number): number[] {
+  const step = gap + POST_M;
+  const n = Math.max(1, Math.floor((w - POST_M) / step) + 1);
+  const span = (n - 1) * step;
+  const out: number[] = [];
+  for (let k = 0; k < n; k++) out.push(-span / 2 + k * step);
+  // the end gaps: a post at each wall end when the gap left there is wider than a post
+  if ((w - span) / 2 > POST_M + 0.05) out.unshift(-w / 2 + POST_M / 2), out.push(w / 2 - POST_M / 2);
+  return out.map((t) => Math.round(t * 1000) / 1000);
+}
+
 /** A barrier this tall stops a walker (the on-foot vault takes walls up to 1.3 m, game/characters/vault.gd). */
 export const STOP_H = 2.2;
 /** A closure stands this far into its arm at most when the data's spot is across another road (m). */
@@ -156,13 +175,15 @@ const FRONT_M = 1.2;
 export const CLOSURE_SLIDE_M = 44;
 const SLIDE_STEP_M = 2;
 /** Lanes this near (m) in height to a barrier are on its level. */
-const SAME_LEVEL_M = 2.5;
+export const SAME_LEVEL_M = 2.5;
 /** A lane whose direction is this close to the way in runs into the arm (the arm's own lanes); others cross it. */
 const ALONG_DOT = 0.6;
 /** A mouth strip whose edges lie within this of the built road's edges starts at its own width (m). */
 const EDGE_MEET_M = 0.3;
-const WALL_H: Record<string, number> = { fence: 3, wall: 2.2, rail: 2.2, works: 2.4, toll: 2.4, scrub: 2.2, forest: 2.2, bund: 2.2 };
-const SEG_M = 20;
+/** A side closure with no clear place on its arm stands at a mouth gate of rule 22.6 this near its spot (m). */
+const PLACE_AT_MOUTH_M = 60;
+/** A closed arm's mouth strip runs this far under the built road's surface where it lies on it (m). */
+const UNDER_ROAD_M = 0.05;
 /** Strips lie this far over the highest ground under them (m). */
 export const STRIP_LIFT_M = 0.06;
 /** A closure reaches this far past its arm's width on each side (m): an auto got round a 3.9 m gate on a 3.5 m gali. */
@@ -207,8 +228,6 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     const ys = [inp.groundY(q.x, q.z), inp.groundY(q.x + (ax * w) / 2, q.z + (az * w) / 2), inp.groundY(q.x - (ax * w) / 2, q.z - (az * w) / 2)].filter((v) => Number.isFinite(v));
     return ys.length ? Math.max(...ys) + STRIP_LIFT_M : NaN;
   };
-  /** A strip of width w at q would lie on a built road on its level. */
-  const onBuiltRoad = (q: P2, y: number, w: number): boolean => lanes.near(q.x, q.z, 12).some((h) => Math.abs(h.y - y) < 3 && h.d < (lanes.lanes[h.lane]?.widthM ?? 3) / 2 + w / 2 + 0.6);
   const byId = new Map<string, NetPiece[]>();
   for (const p of net.pieces) {
     const k = p.id.replace(/~\d+$/, '');
@@ -351,6 +370,77 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     posts((kind === 'door' ? 3 : STOP_H) + 0.4, 'pillar');
   };
 
+  /**
+   * A row of access posts across a mouth (P2-218): posts POST_M square every `gap` plus a post, centred, with a post at
+   * each wall end, so no gap is wider than `gap` (a car is 1.9 m wide, an auto 1.4 m, a two-wheeler 0.6 m), and a
+   * pillar at each end. A walker passes.
+   */
+  const accessPosts = (c: P2, y: number, dir: [number, number], w: number, gap: number, site: number): void => {
+    const ax = -dir[1];
+    const az = dir[0];
+    const yaw = yawOf(ax, az);
+    const yl = Math.min(y, groundAt(c.x - (ax * w) / 2, c.z - (az * w) / 2), groundAt(c.x + (ax * w) / 2, c.z + (az * w) / 2));
+    const foot = Math.min(y, Number.isFinite(yl) ? Math.max(yl, y - 1.5) : y) - 0.2;
+    const lift = y - foot;
+    for (const t of postStations(w, gap)) box({ x: c.x + ax * t, y: foot, z: c.z + az * t, yaw, w: POST_M, h: 0.95 + lift, d: POST_M, mat: 'post', collide: true, site });
+    for (const t of [-w / 2 - 0.3, w / 2 + 0.3]) box({ x: c.x + ax * t, y: foot, z: c.z + az * t, yaw, w: 0.4, h: 1.4 + lift, d: 0.4, mat: 'pillar', collide: true, site });
+  };
+
+  // the shut pieces of the network by their end points (P2-218): a closure that finds no clear place on its own line
+  // follows the shut road it closes on from there (a short mouth piece, a median gap: straight on ran across the
+  // open road beyond), or, on an arm the design leaves open, the shut road that meets it at the closure's end
+  const keyOf = (q: P2): string => `${Math.round(q.x * 2)}_${Math.round(q.z * 2)}`;
+  const shutAt = new Map<string, P2[][]>();
+  for (const q of net.pieces) {
+    if (q.status === 'open' || q.status === 'drive' || q.pts.length < 2) continue;
+    const pts = q.pts.map(W);
+    for (const line of [pts, [...pts].reverse()]) {
+      const k = keyOf(line[0] as P2);
+      const list = shutAt.get(k) ?? [];
+      list.push(line);
+      shutAt.set(k, list);
+    }
+  }
+  /** The line on from its last point along the shut pieces that go on most nearly straight, to at least `need` m. */
+  const shutChain = (line: readonly P2[], need: number): P2[] => {
+    const out = [...line];
+    let len = 0;
+    for (let k = 0; k + 1 < out.length; k++) len += Math.hypot((out[k + 1] as P2).x - (out[k] as P2).x, (out[k + 1] as P2).z - (out[k] as P2).z);
+    for (let guard = 0; guard < 12 && len < need && out.length >= 2; guard++) {
+      const e = out[out.length - 1] as P2;
+      const pv = out[out.length - 2] as P2;
+      const d0 = unit(e.x - pv.x, e.z - pv.z);
+      const back = out.length >= 2 ? (out[out.length - 2] as P2) : null;
+      let best: P2[] | null = null;
+      let bestDot = -2;
+      for (const cand of shutAt.get(keyOf(e)) ?? []) {
+        const n1 = cand[1] as P2;
+        if (back && Math.hypot(n1.x - back.x, n1.z - back.z) < 0.5) continue;
+        const d1 = unit(n1.x - e.x, n1.z - e.z);
+        const dot = d0[0] * d1[0] + d0[1] * d1[1];
+        if (dot > bestDot) {
+          bestDot = dot;
+          best = cand;
+        }
+      }
+      if (!best || bestDot < -0.2) break;
+      for (let k = 1; k < best.length; k++) {
+        len += Math.hypot((best[k] as P2).x - (out[out.length - 1] as P2).x, (best[k] as P2).z - (out[out.length - 1] as P2).z);
+        out.push(best[k] as P2);
+      }
+    }
+    return out;
+  };
+  /** The shut roads that leave the point q (within 1 m of a piece end), each as its line from there. */
+  const shutFrom = (q: P2): P2[][] => {
+    const found: P2[][] = [];
+    for (const [k, lines] of shutAt) {
+      const [kx, kz] = k.split('_').map(Number) as [number, number];
+      if (Math.abs(kx / 2 - q.x) < 1.5 && Math.abs(kz / 2 - q.z) < 1.5) found.push(...lines);
+    }
+    return found;
+  };
+
   // -- side closures
   for (const [i, cl] of net.closures.entries()) {
     const p = W(cl.at);
@@ -386,7 +476,27 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     const w0 = Math.max(cl.widthM ?? 0, best?.piece.widthM ?? 0, 3);
     // never across a lane of a road the design leaves open (ROAD_RULES.md 22.5: the closure spans its own mouth)
     // it follows its arm's own line from the junction (the listed spot), up to CLOSURE_SLIDE_M in
-    const s = slide(best && !armOpen && best.d < 5 ? alongLine(best.line) : ray(p, dir0), w0 + 2 * CLOSURE_PAST_M, 2, w0 + 0.6, CLOSURE_SLIDE_M);
+    let s = slide(best && !armOpen && best.d < 5 ? alongLine(best.line) : ray(p, dir0), w0 + 2 * CLOSURE_PAST_M, 2, w0 + 0.6, CLOSURE_SLIDE_M);
+    // no clear place (P2-218): along the shut road it closes, on from its arm's line (a mouth piece of 8 m, a median
+    // gap), or on an open arm the shut road that leaves the arm's end at the closure; the first clear place wins
+    if (!s.clear && best) {
+      const near = best.line[0] as P2;
+      const tracks = armOpen ? [...shutFrom(Math.hypot(near.x - p.x, near.z - p.z) < 1.5 ? near : p), ...shutFrom(best.line[best.line.length - 1] as P2)].map((l) => shutChain(l, CLOSURE_SLIDE_M + 20)) : best.d < 5 ? [shutChain(best.line, CLOSURE_SLIDE_M + 20)] : [];
+      for (const line of tracks) {
+        const t = slide(alongLine(line), w0 + 2 * CLOSURE_PAST_M, 2, w0 + 0.6, CLOSURE_SLIDE_M);
+        if (t.clear) {
+          s = t;
+          break;
+        }
+      }
+    }
+    // the way in points from the open road into the shut arm (P2-218: the steel door of the tunnel service passage,
+    // C2074, had its way in pointing out of the passage, and the push test stood behind it): where lanes of open
+    // roads lie only ahead of the barrier and none behind it, the way in is turned round
+    if (s.clear) {
+      const openAt = (sg: number): boolean => [5, 9, 13].some((k) => lanes.near(s.c.x + s.dir[0] * k * sg, s.c.z + s.dir[1] * k * sg, 5).some((h) => Math.abs(h.y - s.y) < SAME_LEVEL_M && inp.openLane?.(h.lane) === true));
+      if (openAt(1) && !openAt(-1)) s.dir = [-s.dir[0], -s.dir[1]];
+    }
     const dir = s.dir;
     // wall to wall on the built arm: the line is moved and widened to span every lane of the arm's strip there (the
     // design's line can lie a lane's width off the built strip: a barrier centred on it left one lane open beside it)
@@ -425,9 +535,27 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     barrier(kind, s.c, s.y, dir, w, site);
   }
 
-  // -- mouths of shut roads the data lists no closure for: a plain shut gate across the shut lane, by rule 22.6
+  // -- mouths of shut roads the data lists no closure for: a plain shut gate across the shut lane, by rule 22.6; at
+  // the mouth of a road the design leaves open but shuts to the car (or the auto), a row of access posts whose gap
+  // lets the vehicles the road allows through (P2-218, rule 22.6)
   for (const [i, m] of (inp.mouthGates ?? []).entries()) {
     const c = { x: m.x, z: m.z };
+    const passes = [...(m.passes ?? [])];
+    if (passes.length) {
+      const site = addSite({ id: `M${String(i + 1).padStart(4, '0')}`, kind: 'mouth', name: `access posts at the mouth of a road ${m.status}: ${passes.includes('auto') ? 'an auto and a two-wheeler pass' : 'a two-wheeler passes'} (rule 22.6)`, barrier: 'posts', ...c, y: m.y, dir: m.dir, widthM: m.widthM, listed: [m.x, m.z], set: false, stops: true, clear: true, passes, arm: m.piece, status: m.status });
+      accessPosts(c, m.y, m.dir, m.widthM, passes.includes('auto') ? AUTO_GAP_M : TWO_WHEELER_GAP_M, site);
+      continue;
+    }
+    // a side closure of the data that found no place on its arm clear of the open roads (acrossARoad) stands here
+    // when this is the mouth of its arm, or the mouth nearest its spot (P2-218): its own barrier, at the place the
+    // rule found, so the data's closure is built and the mouth is shut by it
+    const unplaced = out.sites.findIndex((x) => x.kind === 'closure' && !x.clear && !x.note?.startsWith('placed') && (x.arm === m.piece.replace(/~\d+$/, '') || Math.hypot(x.listed[0] - m.x, x.listed[1] - m.z) < PLACE_AT_MOUTH_M));
+    if (unplaced >= 0) {
+      const cs = out.sites[unplaced] as EdgeSite;
+      out.sites[unplaced] = { ...cs, x: r2(m.x), y: r2(m.y), z: r2(m.z), dir: [r3(m.dir[0]), r3(m.dir[1])], widthM: r2(m.widthM), offM: r2(Math.hypot(cs.listed[0] - m.x, cs.listed[1] - m.z)), stops: true, clear: true, note: `placed at the mouth of ${m.piece} that rule 22.6 found (no place on its arm was clear of the open roads)` };
+      barrier(cs.barrier as BarrierKind, c, m.y, m.dir, m.widthM, unplaced);
+      continue;
+    }
     const site = addSite({ id: `M${String(i + 1).padStart(4, '0')}`, kind: 'mouth', name: `a shut gate at the mouth of a ${m.status} road with no closure listed (rule 22.6)`, barrier: 'gate', ...c, y: m.y, dir: m.dir, widthM: m.widthM, listed: [m.x, m.z], set: m.status === 'set', stops: true, clear: true, arm: m.piece, status: m.status });
     barrier('gate', c, m.y, m.dir, m.widthM, site);
   }
@@ -447,18 +575,37 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     const s = slide(ray(m, dir), w);
     const site = addSite({ id: `A${String(i + 1).padStart(2, '0')}`, kind: 'arm', name: a.name, barrier: 'barricade', ...s.c, y: s.y, dir, widthM: w, listed: [m.x, m.z], set: false, stops: true, clear: s.clear, note: a.how });
     barrier('barricade', s.c, s.y, dir, w, site);
-    // the mouth as a strip on the ground: from where it leaves the built road (clear of every lane by the lane's half
-    // width, its own half width and 0.6 m, like the backdrop strips) to the barricade, never under the ground
+    // the mouth as a strip on the ground from the junction to the barricade, one surface with the built road (P2-218,
+    // A01 Pusa Road: a strip that began only where it was clear of every lane left a band of grass between the
+    // junction's kerb and the mouth, and the player saw the road stop and start again). Where it lies on the built
+    // junction it runs just under the road's own surface (the road draws over it), and it comes up to the ground
+    // past the kerb; never under the ground
     const stub: number[] = [];
-    for (let t = 0; t <= 30 + s.off + 0.3; t += 2) {
+    // A02 Rani Jhansi (P2-218): the junction node lay 8 m off the built road, behind its footpath, and a band of
+    // grass was left between them: where the node is on no built lane the mouth starts on the carriageway behind it
+    const onRoad = (q: P2, y: number): boolean => lanes.near(q.x, q.z, 12).some((h) => Math.abs(h.y - y) < 3 && h.d < (lanes.lanes[h.lane]?.widthM ?? 3) / 2 + 0.2);
+    let t0 = 0;
+    const y0 = stripY(j, dir, w - 1);
+    if (Number.isFinite(y0) && !onRoad(j, y0)) {
+      for (let t = -2; t >= -24; t -= 2) {
+        const q = { x: j.x + dir[0] * t, z: j.z + dir[1] * t };
+        const y = stripY(q, dir, w - 1);
+        if (Number.isFinite(y) && onRoad(q, y)) {
+          t0 = t;
+          break;
+        }
+      }
+    }
+    for (let t = t0; t <= 30 + s.off + 0.3; t += 2) {
       const q = { x: j.x + dir[0] * t, z: j.z + dir[1] * t };
       const sy = stripY(q, dir, w - 1);
-      if (!Number.isFinite(sy) || onBuiltRoad(q, sy, w - 1)) {
+      if (!Number.isFinite(sy)) {
         if (stub.length >= 6) break;
         stub.length = 0;
         continue;
       }
-      stub.push(r3(q.x), r3(sy), r3(q.z));
+      const road = lanes.near(q.x, q.z, 12).filter((h) => Math.abs(h.y - sy) < 3 && h.d < (lanes.lanes[h.lane]?.widthM ?? 3) / 2 + 0.2).map((h) => h.y);
+      stub.push(r3(q.x), r3(road.length ? Math.min(sy, Math.min(...road) - UNDER_ROAD_M) : sy), r3(q.z));
     }
     if (stub.length >= 6) {
       // one surface with the built road it goes on from (ROAD_RULES.md 21.26): the mouth starts on the built
@@ -481,7 +628,13 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
       if (Number.isFinite(lo) && hi - lo > 2 && (Math.abs(lo + half) > EDGE_MEET_M || Math.abs(hi - half) > EDGE_MEET_M)) {
         const ws: number[] = [];
         const pts: number[] = [];
-        const toward = (from: number, to: number, t: number): number => (Math.abs(to - from) <= t / 10 ? to : from + (Math.sign(to - from) * t) / 10);
+        // at 1 in 10, or as fast as it takes to be the mouth's own width 4 m before the barricade (CA07, P2-218: the
+        // strip was 4.5 m wide and 1.2 m off the middle where the 8 m barricade stood, a third of it on open ground)
+        const run = Math.max(10, Math.hypot((stub[stub.length - 3] as number) - (stub[0] as number), (stub[stub.length - 1] as number) - (stub[2] as number)) - 4);
+        const toward = (from: number, to: number, t: number): number => {
+          const rate = Math.max(0.1, Math.abs(to - from) / run);
+          return Math.abs(to - from) <= t * rate ? to : from + Math.sign(to - from) * t * rate;
+        };
         for (let k = 0; k < stub.length; k += 3) {
           const t = Math.hypot((stub[k] as number) - (stub[0] as number), (stub[k + 2] as number) - (stub[2] as number));
           const a = toward(lo, -half, t);
@@ -600,196 +753,4 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
   edgeLine(inp, ring, W, out, groundAt, box, addSite);
   backdropStrips(inp, ring, W, out, groundAt);
   return out;
-}
-
-/** The outward normal of the edge ring at its stretch nearest p. */
-export function outwardAt(ring: readonly P2[], p: P2): [number, number] {
-  let area = 0;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i] as P2;
-    const b = ring[(i + 1) % ring.length] as P2;
-    area += a.x * b.z - b.x * a.z;
-  }
-  const sgn = area > 0 ? -1 : 1;
-  let best: [number, number] = [1, 0];
-  let bd = Infinity;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i] as P2;
-    const b = ring[(i + 1) % ring.length] as P2;
-    const vx = b.x - a.x;
-    const vz = b.z - a.z;
-    const L2 = vx * vx + vz * vz;
-    if (L2 < 1e-6) continue;
-    const t = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.z - a.z) * vz) / L2));
-    const d = Math.hypot(p.x - a.x - vx * t, p.z - a.z - vz * t);
-    if (d < bd) {
-      bd = d;
-      const L = Math.sqrt(L2);
-      best = [(-vz / L) * sgn, (vx / L) * sgn];
-    }
-  }
-  return best;
-}
-
-type AddSite = (s: Omit<EdgeSite, 'x' | 'y' | 'z' | 'offM' | 'widthM'> & { x: number; y: number; z: number; widthM: number }) => number;
-
-/** Push points on the edge wall for the game's push test: one every this many metres of the edge line, away from a gap. */
-export const WALL_SAMPLE_M = 4000;
-
-/** The map edge: a wall, fence or railing on the edge line with a gap only where a built road crosses it, a barrier across that road at the line. */
-function edgeLine(inp: EdgeInput, ring: P2[], W: (q: readonly [number, number]) => P2, out: EdgeLayer, groundAt: (x: number, z: number) => number, box: (b: EdgeBox) => void, addSite: AddSite): void {
-  const { lanes, edge, net } = inp;
-  const stretch = edge.stretches.map((s) => ({ ...s, w: s.p.map(W) }));
-  let area = 0;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i] as P2;
-    const b = ring[(i + 1) % ring.length] as P2;
-    area += a.x * b.z - b.x * a.z;
-  }
-  const outSign = area > 0 ? -1 : 1;
-  const whatAt = (q: P2): { what: string; name: string } => {
-    let best = { what: 'wall', name: '', d: Infinity };
-    for (const s of stretch) for (const v of s.w) {
-      const d = Math.hypot(v.x - q.x, v.z - q.z);
-      if (d < best.d) best = { what: s.what, name: s.name, d };
-    }
-    return best;
-  };
-  const exits = net.exits.map((x) => ({ id: x.id, p: W(x.at) }));
-  const arms = net.closedArms.map((a) => ({ name: a.name, p: W(a.mouth[1]) }));
-  let water: number[] = [];
-  let run = WALL_SAMPLE_M / 2;
-  const flushWater = (): void => {
-    if (water.length >= 6) out.strips.push({ site: -1, mat: 'water', widthM: 40, pts: water });
-    water = [];
-  };
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i] as P2;
-    const b = ring[(i + 1) % ring.length] as P2;
-    const L = Math.hypot(b.x - a.x, b.z - a.z);
-    if (L < 0.01) continue;
-    const ux = (b.x - a.x) / L;
-    const uz = (b.z - a.z) / L;
-    const nx = -uz * outSign;
-    const nz = ux * outSign;
-    const kind = whatAt({ x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 });
-    const h = WALL_H[kind.what] ?? 2.2;
-    const mat: EdgeMat = kind.what === 'river' ? 'rail' : kind.what === 'fence' ? 'fence' : 'wall';
-    // where built roads cross this line: gaps in the wall on the ground's level, a barrier across every crossing road
-    const gaps: [number, number][] = [];
-    const hits = lanes.crossings(a.x, a.z, b.x, b.z);
-    const groups: LaneHit[][] = [];
-    for (const hgt of hits) {
-      const g = groups[groups.length - 1];
-      const last = g?.[g.length - 1];
-      if (g && last && hgt.d - last.d < 6 && Math.abs(hgt.y - last.y) < SAME_LEVEL_M) g.push(hgt);
-      else groups.push([hgt]);
-    }
-    for (const g of groups) {
-      const s0 = Math.max(0, (g[0] as LaneHit).d - 3.2);
-      const s1 = Math.min(L, (g[g.length - 1] as LaneHit).d + 3.2);
-      const y = g.reduce((m, hgt) => m + hgt.y, 0) / g.length;
-      const cx = a.x + ux * (s0 + s1) / 2;
-      const cz = a.z + uz * (s0 + s1) / 2;
-      const gy = groundAt(cx, cz);
-      const onGround = !Number.isFinite(gy) || Math.abs(y - gy) < 3;
-      if (onGround) gaps.push([s0, s1]);
-      const ex = exits.find((x) => Math.hypot(x.p.x - cx, x.p.z - cz) < 400);
-      const arm = arms.find((x) => Math.hypot(x.p.x - cx, x.p.z - cz) < 120);
-      const at = ex ? ex.id : arm ? arm.name : 'leak';
-      const site = addSite({ id: `E${String(out.sites.filter((s) => s.kind === 'edge').length + 1).padStart(3, '0')}`, kind: 'edge', name: kind.name, barrier: 'edge', x: cx, y, z: cz, dir: [nx, nz], widthM: s1 - s0, listed: [cx, cz], set: false, stops: true, clear: true, at, note: `${g.length} lane crossings of the edge line${onGround ? '' : ' on a deck'}` });
-      const yaw = yawOf(ux, uz);
-      box({ x: cx, y: y - 0.2, z: cz, yaw, w: s1 - s0 + 0.4, h: STOP_H + 0.2, d: 0.15, mat: 'grille', collide: true, site });
-      box({ x: cx - nx * 0.8, y: y + 1.0, z: cz - nz * 0.8, yaw, w: s1 - s0, h: 0.12, d: 0.12, mat: 'bar', collide: false, site });
-    }
-    gaps.sort((p, q) => p[0] - q[0]);
-    let s = 0;
-    const runs: [number, number][] = [];
-    for (const [g0, g1] of gaps) {
-      if (g0 > s) runs.push([s, g0]);
-      s = Math.max(s, g1);
-    }
-    if (s < L) runs.push([s, L]);
-    for (const [r0, r1] of runs) {
-      const n = Math.max(1, Math.ceil((r1 - r0) / SEG_M));
-      for (let k = 0; k < n; k++) {
-        const t0 = r0 + ((r1 - r0) * k) / n;
-        const t1 = r0 + ((r1 - r0) * (k + 1)) / n;
-        const g0 = groundAt(a.x + ux * t0, a.z + uz * t0);
-        const g1 = groundAt(a.x + ux * t1, a.z + uz * t1);
-        if (!Number.isFinite(g0) && !Number.isFinite(g1)) continue;
-        const y0 = Number.isFinite(g0) ? g0 : g1;
-        const y1 = Number.isFinite(g1) ? g1 : g0;
-        const lo = Math.min(y0, y1) - 0.4;
-        const hiY = Math.max(y0, y1);
-        // the wall ends 0.25 m past its run so corners close; not into a gap
-        const e0 = r0 === 0 || k > 0 ? 0.25 : 0;
-        const e1 = r1 === L || k < n - 1 ? 0.25 : 0;
-        const c = (t0 - e0 + t1 + e1) / 2;
-        box({ x: a.x + ux * c, y: lo, z: a.z + uz * c, yaw: yawOf(ux, uz), w: t1 - t0 + e0 + e1, h: hiY - lo + h, d: mat === 'rail' ? 0.2 : 0.4, mat, collide: true, site: -1 });
-      }
-    }
-    // a push point in the middle of a run of wall, at most one per stretch of WALL_SAMPLE_M
-    run += L;
-    const longest = runs.reduce<[number, number] | null>((m, r) => (!m || r[1] - r[0] > m[1] - m[0] ? r : m), null);
-    const tMid = longest ? (longest[0] + longest[1]) / 2 : 0;
-    const qMid = { x: a.x + ux * tMid, z: a.z + uz * tMid };
-    if (run >= WALL_SAMPLE_M && longest && longest[1] - longest[0] > 30 && Number.isFinite(groundAt(qMid.x, qMid.z))) {
-      run = 0;
-      const q = qMid;
-      addSite({ id: `W${String(out.sites.filter((x) => x.kind === 'wall').length + 1).padStart(2, '0')}`, kind: 'wall', name: kind.name, barrier: mat === 'rail' ? 'rail' : mat === 'fence' ? 'fence' : 'wall', x: q.x, y: groundAt(q.x, q.z), z: q.z, dir: [nx, nz], widthM: 20, listed: [q.x, q.z], set: false, stops: true, clear: true, note: kind.what });
-    }
-    if (kind.what === 'river') {
-      for (const t of [0, L]) {
-        const q = { x: a.x + ux * t + nx * 22, z: a.z + uz * t + nz * 22 };
-        const gq = groundAt(q.x, q.z);
-        if (Number.isFinite(gq)) water.push(r3(q.x), r3(gq + 0.05), r3(q.z));
-      }
-    } else flushWater();
-  }
-  flushWater();
-}
-
-/** The backdrop pieces outside the pilot as flat grey strips on the ground, cut back where they meet a built road. */
-function backdropStrips(inp: EdgeInput, ring: P2[], W: (q: readonly [number, number]) => P2, out: EdgeLayer, groundAt: (x: number, z: number) => number): void {
-  const { lanes, net } = inp;
-  for (const piece of net.pieces) {
-    if (piece.status !== 'backdrop' || piece.src === inp.pilotSrc) continue;
-    const pts = piece.pts.map(W);
-    const dense: P2[] = [];
-    for (let k = 0; k + 1 < pts.length; k++) {
-      const a = pts[k] as P2;
-      const b = pts[k + 1] as P2;
-      const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 8));
-      for (let j = 0; j < n; j++) dense.push({ x: a.x + ((b.x - a.x) * j) / n, z: a.z + ((b.z - a.z) * j) / n });
-    }
-    dense.push(pts[pts.length - 1] as P2);
-    let run: number[] = [];
-    const flush = (): void => {
-      if (run.length >= 6) out.strips.push({ site: -1, mat: 'backdrop', widthM: sw, pts: run });
-      run = [];
-    };
-    const sw = Math.max(2.5, Math.min(14, piece.widthM));
-    dense.forEach((q, k) => {
-      const a = dense[Math.max(0, k - 1)] as P2;
-      const b = dense[Math.min(dense.length - 1, k + 1)] as P2;
-      const along = unit(b.x - a.x, b.z - a.z);
-      const ax = -along[1];
-      const az = along[0];
-      const ys = [groundAt(q.x, q.z), groundAt(q.x + (ax * sw) / 2, q.z + (az * sw) / 2), groundAt(q.x - (ax * sw) / 2, q.z - (az * sw) / 2)].filter((v) => Number.isFinite(v));
-      if (!ys.length) {
-        flush();
-        return;
-      }
-      const gy = Math.max(...ys) + STRIP_LIFT_M;
-      // on a built road, or outside the edge: no strip there
-      const onRoad = lanes.near(q.x, q.z, 12).some((h) => Math.abs(h.y - gy) < 3 && h.d < (lanes.lanes[h.lane]?.widthM ?? 3) / 2 + sw / 2 + 0.6);
-      if (onRoad || !pointInRing(q, ring)) {
-        flush();
-        return;
-      }
-      run.push(r3(q.x), r3(gy), r3(q.z));
-    });
-    flush();
-  }
 }

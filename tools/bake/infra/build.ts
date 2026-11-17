@@ -291,10 +291,11 @@ export function buildInfra(input: InfraInput): { file: unknown; meshes: SourceMe
         // deck of the same bridge, and the wall from the rail down to the ground stood across both carriageways)
         let onRoad = false;
         for (let k = -4; k <= 4 && !onRoad; k++) onRoad = input.blocked(p.x + nx * 0.8 * k, p.z + nz * 0.8 * k, 0.4, p.y);
-        // nor where no other track goes on from this end: the line is cut there (the stage outline), the bridge
-        // itself goes on in the next bake and a wall would stand across whatever lies under it
-        const goesOn = rail.tracks.some((u) => u !== t && [u.pts[0], u.pts[u.pts.length - 1]].some((q) => q !== undefined && Math.hypot(q.x - p.x, q.z - p.z) < 1.5));
-        if (onRoad || !goesOn) {
+        // nor where no embankment begins at this end: the line is cut there (the stage outline: the bridge goes on
+        // in the next bake), or the next piece is a bridge too (one deck in several pieces). An end wall is the
+        // abutment where a bridge meets its embankment
+        const abuts = rail.tracks.some((u) => u !== t && !u.bridge && [u.pts[0], u.pts[u.pts.length - 1]].some((q) => q !== undefined && Math.hypot(q.x - p.x, q.z - p.z) < 1.5));
+        if (onRoad || !abuts) {
           record.railEndWallsLeftOut = (record.railEndWallsLeftOut ?? 0) + 1;
           continue;
         }

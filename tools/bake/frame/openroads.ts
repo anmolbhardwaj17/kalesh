@@ -6,10 +6,10 @@
 //   1. a lane of a piece the design leaves open to a vehicle carries that vehicle;
 //   2. a junction path between two such lanes carries it too;
 //   3. the line of bollards that shut such a path to cars or autos is taken out (its posts and bars, drawn and solid).
-// A line of bollards stops a car and an auto alike (gaps under 1.3 m), so the auto is let in only where the design
-// lets the car in too: on a road the design gives the auto and not the car the posts stay (taking them out would let
-// cars in) and the auto stays shut out, listed by the reach check until posts an auto passes are built. The
-// two-wheeler passes any line of posts and follows the design everywhere.
+// A line of bollards stops a car and an auto alike (gaps under 1.3 m). On a road the design gives the auto and not the
+// car the line is taken out too (P2-218): the edge layer stands access posts in that mouth whose gap lets an auto and
+// a two-wheeler through and stops a car (edgechecks.ts openMouths: a car goes wherever an auto goes where nothing is
+// built). The two-wheeler passes any line of posts and follows the design everywhere.
 // The other way round (the design shuts a road to a vehicle that the tiles let in) nothing is changed here: that
 // needs something built (posts), and is listed by the reach check. The pilot's own tile folder is never changed. Pure.
 import type { TileContent } from '../tile/codec.ts';
@@ -46,7 +46,7 @@ export function accessFix(lanes: readonly LinkLane[], usable: (i: number, design
     if (l.kind !== 'lane' || !l.modes) return;
     let any = false;
     for (const [m, dm] of ACCESS_MODES) {
-      if ((cur[i] as string[]).includes(m) || usable(i, dm) !== true || (m === 'auto' && usable(i, 'car') !== true)) continue;
+      if ((cur[i] as string[]).includes(m) || usable(i, dm) !== true) continue;
       (cur[i] as string[]).push(m);
       bump(m);
       any = true;
@@ -88,7 +88,7 @@ export function accessFix(lanes: readonly LinkLane[], usable: (i: number, design
     for (const [m, dm] of ACCESS_MODES) {
       if ((cur[g[0] as number] as string[]).includes(m)) continue;
       // both lanes carry the vehicle, and the design does not shut either to it
-      const shut = (i: number): boolean => usable(i, dm) === false || (m === 'auto' && usable(i, 'car') === false);
+      const shut = (i: number): boolean => usable(i, dm) === false;
       const f = from.filter((i) => (cur[i] as string[]).includes(m) && !shut(i));
       if (!f.length || !(cur[to] as string[]).includes(m) || shut(to)) continue;
       for (const i of g) {

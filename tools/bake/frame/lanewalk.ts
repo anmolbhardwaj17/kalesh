@@ -269,7 +269,7 @@ export interface Reach {
 }
 
 /** The walk over the lanes in use: turn-rounds for those lanes, strong parts, the main part and what lies outside it. */
-export function reachOf(walk: Walk, use: (lane: number) => boolean, lengthOf: (lane: number) => number, extra: readonly [number, number][] = []): Reach {
+export function reachOf(walk: Walk, use: (lane: number) => boolean, lengthOf: (lane: number) => number, extra: readonly [number, number][] = [], stub: (lane: number, from: number) => boolean = () => false): Reach {
   const { lanes, links, changes, strips, pathTo } = walk;
   const n = lanes.length * 2;
   // a junction path is a way only onto a lane in use: a path into a shut lane leads nowhere
@@ -278,9 +278,89 @@ export function reachOf(walk: Walk, use: (lane: number) => boolean, lengthOf: (l
   const succ: number[][] = links.map((l, v) => (us(v) ? [...l.filter(us), ...(changes[v] as number[]).filter(us)] : []));
   // moves the caller knows of (the turn-back at an exit's booth row)
   for (const [a, b] of extra) if (us(a) && us(b) && !(succ[a] as number[]).includes(b)) (succ[a] as number[]).push(b);
-  const hasOn = (v: number): boolean => (links[v] as number[]).some(us);
+  // a way on into the stub of a shut one-way road in front of its barrier is no way on (P2-218: at Loha Pul the only
+  // ways on from a service lane led into the 5 m of a gated carriageway; the vehicle turns round at the junction)
+  // (`stub(lane, from)`: the caller says so for a lane `from` of an open road only; from the last metres of a shut
+  // road in front of its own barrier the rule would turn the vehicle onto the part behind the barrier)
+  const intoStub = (w: number, from: number): boolean => {
+    const j = w >> 1;
+    const t = (lanes[j] as BuiltLane).kind === 'path' ? (pathTo[j] as number) : j;
+    return t >= 0 && stub(t, from);
+  };
+  const hasOn = (v: number): boolean => (links[v] as number[]).some((w) => us(w) && !intoStub(w, v >> 1));
+  // what leads into a state: a link from a lane in use, or from a junction path that a lane in use leads onto. A
+  // path whose own lane is shut or cut off leads nothing in (P2-218: the path out of a gated carriageway kept the
+  // lane it ends on from being turned onto, and that lane was never reached)
   const hasIn = new Uint8Array(n);
-  for (let v = 0; v < n; v++) if (us(v)) for (const w of links[v] as number[]) if (us(w)) hasIn[w] = 1;
+  const isLane = (v: number): boolean => (lanes[v >> 1] as BuiltLane).kind === 'lane';
+  const feed = (dead: Uint8Array | null): void => {
+    hasIn.fill(0);
+    const fed = new Uint8Array(n);
+    const queue: number[] = [];
+    for (let v = 0; v < n; v++) {
+      if (!us(v) || !isLane(v) || (dead && dead[v])) continue;
+      for (const w of links[v] as number[]) {
+        if (!us(w)) continue;
+        hasIn[w] = 1;
+        if (!isLane(w) && !fed[w]) {
+          fed[w] = 1;
+          queue.push(w);
+        }
+      }
+    }
+    while (queue.length) {
+      for (const w of links[queue.pop() as number] as number[]) {
+        if (!us(w)) continue;
+        hasIn[w] = 1;
+        if (!isLane(w) && !fed[w]) {
+          fed[w] = 1;
+          queue.push(w);
+        }
+      }
+    }
+  };
+  feed(null);
+  // a one-way lane that nothing leads into, that no lane of its strip can turn onto (rule ii below) and that no lane
+  // with a way in changes onto is never entered (the last metres of a shut carriageway between its barrier and the
+  // junction): what it links to is not led into by it
+  {
+    const turnOnto = (a: number): boolean => {
+      const A = lanes[a] as BuiltLane;
+      const st = stripOf(A);
+      if (!st) return false;
+      const s0 = startOf(A);
+      const ds = nearOn(s0, A).dir;
+      for (const q of strips.get(st) ?? []) {
+        const Q = lanes[q] as BuiltLane;
+        if (Q.both || !live(q) || Q.of === A.of) continue;
+        const b = besideEnd(s0, ds, Q);
+        if (b && b.sense < -0.5) return true;
+      }
+      return false;
+    };
+    const dead = new Uint8Array(n);
+    let any = false;
+    for (let v = 0; v < n; v += 2) {
+      const i = v >> 1;
+      if (!us(v) || !isLane(v) || (lanes[i] as BuiltLane).both || hasIn[v] || turnOnto(i)) continue;
+      dead[v] = 1;
+      any = true;
+    }
+    if (any) {
+      // a lane change from a lane that has a way in brings it to life, round by round
+      for (let again = true; again;) {
+        again = false;
+        for (let v = 0; v < n; v += 2) {
+          if (dead[v] || !us(v)) continue;
+          for (const w of changes[v] as number[]) if (dead[w]) {
+            dead[w] = 0;
+            again = true;
+          }
+        }
+      }
+      if (dead.some((d) => d === 1)) feed(dead);
+    }
+  }
   const turns: TurnRound[] = [];
   const reversed: number[] = [];
   for (const list of strips.values()) {
