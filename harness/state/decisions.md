@@ -1329,3 +1329,6 @@ See harness/data/stages.json (stage grey).
 ## 2026-11-18: The final map is signed; MAP DESIGN FIRST off
 Decision: Anmol drove the grey test ("grey test feels great no issues man") and signed: "I sign the final map." Recorded with task.mjs stagesignoff grey. MAP DESIGN FIRST is off; the map geometry is now locked (bend rule: any move goes to the owner first). Next work follows the one builder plus one verifier mode; the slice first replan and the auto passenger weight feel task are offered and wait for his yes.
 By: orchestrator, owner's words.
+## 2026-11-18: Fable only for P2-083 and P2-121; no Fable fallback
+Decision: Fable runs only for P2-083 (material library) and P2-121 (district zoning map). A task that fails twice on Opus gets the root cause check and stays on Opus; it never moves to Fable. fable_budget.json limit set to used + 2. Replaces the "failed twice on Opus" Fable rule of 2026-11-17. Anmol: "I feel Fable should not run even after two fails of Opus because I don't have much limit left for that."
+By: orchestrator, owner's words.
