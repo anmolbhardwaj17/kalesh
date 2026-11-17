@@ -1,5 +1,5 @@
 {
-  "_doc": "Milestones: the playable end-to-end units of this game (kit.config.json milestoneWord names them: level, mission, stage, quest, run). Each phase in backlog.json lists its milestones ids. A milestone is playable by the harness once harness/verify/milestones/<ID>.js plays it start to finish through window.__game.debug (no position writes, real inputs only). required: false marks an optional one, counted once it has a play script. budgetMs is the play script's time budget. 'act' and 'order' give the story position (STORY_SEED.md, GAME.md 'Structure' and 'Act 1: Sawari'); 'slice': true marks the first playable slice, M01 to M04 (four SOLO missions, no merge, GAME.md 'First playable slice'). M05 to M10 are the rest of Act 1 (phase P5), not required until their phase is planned. M11 to M67 are the planned missions of Acts 2 to 5 from STORY_OUTLINE.md (phases P9, P10, P12 and P13): optional entries with a short summary; the planner of each act's phase writes their beats and sets required true. Phases and their milestones are in harness/state/backlog.json (game plan P0-023). Story details (names, lines) come from the content writer and may change, the beats and checks stay. Places re-homed after the map scope trim (2026-11-15, P2-090): no mission is set in a dropped place (Shahdara, Noida and Film City, Vasant Kunj, Lotus Temple and Nehru Place, Lajpat, Sarojini, Chhatarpur, Saket, Tughlaqabad, Okhla); GAME.md 'Districts and reasons to visit' lists every mission's district.",
+  "_doc": "Milestones: the playable end-to-end units of this game (kit.config.json milestoneWord names them: level, mission, stage, quest, run). Each phase in backlog.json lists its milestones ids. A milestone is playable by the harness once harness/verify/milestones/<ID>.js plays it start to finish through window.__game.debug (no position writes, real inputs only). required: false marks an optional one, counted once it has a play script. budgetMs is the play script's time budget. 'act' and 'order' give the story position (STORY_SEED.md, GAME.md 'Structure' and 'Act 1: Sawari'); 'slice': true marks the first playable slice, M01 to M04 (four SOLO missions, no merge, GAME.md 'First playable slice'). M05 to M10 are the rest of Act 1 (phase P5), not required until their phase is planned. M11 to M67 are the planned missions of Acts 2 to 5 from STORY_OUTLINE.md (phases P9, P10, P12 and P13): optional entries with a short summary; the planner of each act's phase writes their beats and sets required true. Phases and their milestones are in harness/state/backlog.json (game plan P0-023). Story details (names, lines) come from the content writer and may change, the beats and checks stay. Places (P2-208, final map signed by the owner 2026-11-18): 'blocks' lists the blocks each mission plays in, exactly as STAGE3_PLAY.md section 3 (block ids of harness/design/map/block_sheet.json, the record of blocks), and 'districts' names their districts (the 12 of STAGE2_DISTRICTS.md); summaries use the invented names of MAP_DESIGN.md 'Names'. Check: node harness/design/map/tools/milestones_places_check.mjs (0 mismatches). No mission is set in a dropped place; the dropped and replaced places are listed in harness/design/DEFERRED.md 'Places and districts'.",
   "milestones": [
     {
       "id": "FD0",
@@ -18,12 +18,19 @@
       "order": 1,
       "lead": "driver",
       "slice": true,
-      "districts": [
-        "D09",
-        "D07 (New Delhi station forecourt, Ajmeri Gate side: pilot gap, see GAME.md)",
-        "D01"
+      "blocks": [
+        "PD-01",
+        "PD-10",
+        "PD-07",
+        "ST-01",
+        "CP-05"
       ],
-      "summary": "First mission of the game; the auto driver leads. 1. Start at an auto stand near Chandni Chowk in a hot hazy afternoon; goal line 'Pick up the family' and a marker within 5 s. 2. Drive to the hail and stop beside the family; they board with luggage (passenger lines). 3. Goal 'New Delhi station before 6:10' with a timer; the main road is jammed, a gali shortcut is marked as the second route. 4. Drive with gap weaving and the horn through traffic to the station drop-off; no on-foot part. 5. Drop off: the family leave; a second passenger, a nervous man with no luggage, hails, rides toward CP and gets out in a hurry, leaving a bag in the auto: cash and a diary (a short story beat, STORY_SEED.md hook). 6. Completion screen: fare money, time against the best, the bag and the diary as the hook. Fails: timer runs out ('The train left'), the auto is wrecked, the family is thrown out by a crash; each shows its reason and retries from the last checkpoint. Must show: the gali shortcut and the main road both drivable, near misses, horn reaction."
+      "districts": [
+        "Purani Dilli",
+        "Station",
+        "Connaught Place"
+      ],
+      "summary": "First mission of the game; the auto driver leads. 1. Start at the auto stand at the Red Fort crossing (PD-01) in a hot hazy afternoon; goal line 'Pick up the family' and a marker within 5 s. 2. Drive to the hail and stop beside the family; they board with luggage (passenger lines). 3. Goal 'New Delhi station before 6:10' with a timer; the main road is jammed, a gali shortcut through Kagazi Bazaar is marked as the second route. 4. Drive with gap weaving and the horn through traffic to the station drop-off at the Ajmeri Gate forecourt; no on-foot part. 5. Drop off: the family leave; a second passenger, a nervous man with no luggage, hails, rides toward CP and gets out in a hurry at Pahadi Market on Janpath, leaving a bag in the auto: cash and a diary (a short story beat, STORY_SEED.md hook). 6. Completion screen: fare money, time against the best, the bag and the diary as the hook. Fails: timer runs out ('The train left'), the auto is wrecked, the family is thrown out by a crash; each shows its reason and retries from the last checkpoint. Must show: the gali shortcut and the main road both drivable, near misses, horn reaction."
     },
     {
       "id": "M02",
@@ -34,11 +41,15 @@
       "order": 2,
       "lead": "driver",
       "slice": true,
-      "districts": [
-        "D01",
-        "D04"
+      "blocks": [
+        "CP-01",
+        "CP-03",
+        "CP-07"
       ],
-      "summary": "The driver's second mission, same night as M01. Cameo: the cop. 1. Start in the auto at CP with the bag under the seat; goal line 'Get away from the men following you' within 5 s. A dark car of two men chases (they want the bag; the first passenger is already dead, told by the radio or a crowd). 2. Chase through the CP circles and out toward Barakhamba Road: gap weaving and the horn, two routes (the main road, or the service lane behind the blocks). 3. A police jeep joins from a side road; SI Meera Rana is at the wheel for a few seconds (cameo, she is introduced here, not playable). She notes the auto number and gives chase half-heartedly; the driver loses both in the galis near Connaught Place or Janpath. 4. Hide-out: stop in a quiet lane, look in the bag (the diary, torn pages, three missing), goal 'Hide the bag'. 5. Completion screen: fare money, time against the best, the dead passenger and the cop jeep as the hook. Fails: caught by the dark car for 8 s ('They got you'), the auto is wrecked, the police pin the auto ('The police stopped you'); each with its reason and a checkpoint retry. Must show: the two routes, near misses, the jeep cameo framed so Meera is recognisable later."
+      "districts": [
+        "Connaught Place"
+      ],
+      "summary": "The driver's second mission, same night as M01. Cameo: the cop. 1. Start in the auto at CP with the bag under the seat; goal line 'Get away from the men following you' within 5 s. A dark car of two men chases (they want the bag; the first passenger is already dead, told by the radio or a crowd). 2. Chase through the CP circles and out toward Barakhamba Road: gap weaving and the horn, two routes (the main road, or the service lane behind the blocks). 3. A police jeep joins from a side road; SI Meera Rana is at the wheel for a few seconds (cameo, she is introduced here, not playable). She notes the auto number and gives chase half-heartedly; the driver loses both in the galis near Connaught Place or Janpath. 4. Hide-out: stop in the quiet lane by Agrasen ki Baoli, look in the bag (the diary, torn pages, three missing), goal 'Hide the bag'. 5. Completion screen: fare money, time against the best, the dead passenger and the cop jeep as the hook. Fails: caught by the dark car for 8 s ('They got you'), the auto is wrecked, the police pin the auto ('The police stopped you'); each with its reason and a checkpoint retry. Must show: the two routes, near misses, the jeep cameo framed so Meera is recognisable later."
     },
     {
       "id": "M03",
@@ -49,11 +60,14 @@
       "order": 3,
       "lead": "cop",
       "slice": true,
-      "districts": [
-        "D04",
-        "D01"
+      "blocks": [
+        "IT-01",
+        "IT-03"
       ],
-      "summary": "The cop's first mission. 1. Start at the police station near ITO; this is Meera's first mission and the dead passenger from M02 is her case; a radio call: the dark getaway car (stolen) is fleeing from CP; goal line 'Stop the stolen car' and a marker within 5 s. 2. Get in the patrol car and catch up with the suspect on the road from CP toward ITO. 3. Pursuit over the ITO flyovers: the suspect weaves through traffic; the goal prompts 'Call a barricade' and the player calls one at the next junction ahead (B). 4. The suspect crashes at the barricade and fires from behind the car: a short standoff and exchange of fire with the pistol (soft lock-on), then he runs on foot. 5. Foot chase a short way; melee hits stagger the suspect, a takedown downs him, the player holds the arrest. 6. A clue in the car points at the bag's auto (she has its number from the jeep) and at a fixer's name in Chandni Chowk (story hook). Meera meets ACP Khanna on the radio, a warm voice (he is later in the diary). Completion screen: case reward, pursuit time against the best. Fails: the suspect gets away (distance over 300 m for 10 s: 'He got away'), a civilian is killed, the patrol car is wrecked; each with its reason and a checkpoint retry. Must show: the flyover split, the barricade at a real junction, the standoff, the takedown."
+      "districts": [
+        "ITO and the riverfront"
+      ],
+      "summary": "The cop's first mission. 1. Start at the police station near ITO; this is Meera's first mission and the dead passenger from M02 is her case; a radio call: the dark getaway car (stolen) is fleeing from CP; goal line 'Stop the stolen car' and a marker within 5 s. 2. Get in the patrol car and catch up with the suspect on the road from CP toward ITO. 3. Pursuit over the ITO flyovers: the suspect weaves through traffic; the goal prompts 'Call a barricade' and the player calls one at the next junction ahead (B). 4. The suspect crashes at the barricade and fires from behind the car: a short standoff and exchange of fire with the pistol (soft lock-on), then he runs on foot. 5. Foot chase a short way into the Feroz Shah Kotla ruins; melee hits stagger the suspect, a takedown downs him, the player holds the arrest. 6. A clue in the car points at the bag's auto (she has its number from the jeep) and at a fixer's name in Chandni Chowk (story hook). Meera meets ACP Khanna on the radio, a warm voice (he is later in the diary). Completion screen: case reward, pursuit time against the best. Fails: the suspect gets away (distance over 300 m for 10 s: 'He got away'), a civilian is killed, the patrol car is wrecked; each with its reason and a checkpoint retry. Must show: the flyover split, the barricade at a real junction, the standoff, the takedown."
     },
     {
       "id": "M04",
@@ -64,8 +78,14 @@
       "order": 6,
       "lead": "fixer",
       "slice": true,
+      "blocks": [
+        "PD-02",
+        "PD-05",
+        "PD-06",
+        "PD-07"
+      ],
       "districts": [
-        "D09"
+        "Purani Dilli"
       ],
       "summary": "The fixer's first playable mission in the slice; Danny is introduced here (he is named in M03's clue); hired by a client to get the bag back. 1. Start on foot in a Chandni Chowk lane; goal line 'Collect the package' and a marker within 5 s. 2. Walk through the bazaar crowd (30 to 60 people) to the contact's shop; the courier who was to hand over the bag is dead and the bag is missing (ties to M01 and M02); the shopkeeper gives him one lead, an auto number. 3. A rival crew jumps the fixer in the lane: a fistfight with 3 melee thugs (combo, block, dodge, one takedown). 4. Police whistles: wanted level 1 starts. 5. Get on the scooter and escape through the galis or the main road (two routes) and lose the wanted level (leave the search circle, stay unseen 15 s). 6. Completion screen: payment, escape time against the best, the auto number and the hunt for the bag as the hook. Fails: the fixer is downed ('You were beaten'), busted ('The police got you'); each with its reason and a checkpoint retry. Must show: dense crowd that parts and flees, the fight, wanted 1 and its escape."
     },
@@ -78,9 +98,14 @@
       "order": 4,
       "lead": "cop",
       "slice": false,
+      "blocks": [
+        "PD-10",
+        "PD-09",
+        "PD-05",
+        "PD-03"
+      ],
       "districts": [
-        "D09",
-        "D01"
+        "Purani Dilli"
       ],
       "summary": "Meera follows the M03 clue into Chandni Chowk. 1. Patrol bike from ITO to the bazaar edge, then on foot in the crowd. 2. Find the witness at a shop (talk, no combat). 3. A man tails her; a tail chase through the galis, then a short foot chase and takedown. 4. She hears the name Danny from a frightened shopkeeper (the fixer is now on her map). Completion: case progress, the name, a warning from Khanna. Fails: the witness is lost, the tail escapes, a civilian is hurt."
     },
@@ -93,8 +118,13 @@
       "order": 5,
       "lead": "fixer",
       "slice": false,
+      "blocks": [
+        "PD-02",
+        "PD-03",
+        "PD-06"
+      ],
       "districts": [
-        "D09"
+        "Purani Dilli"
       ],
       "summary": "A short playable flashback of Danny years ago, shown with a graded look (sepia and warm grain). He is young and takes his first job for a boss: carry a sealed package across the Chowk and never ask what is inside. Reuses built places (lanes, the Old Delhi roofs). Teaches the fixer verbs in a safe setting (crowd slipping, a tail, one fight). Plants Danny's rule 'never ask what is inside'. No reveal of the fire; that is Act 4. About 6 to 8 minutes. Fails: dropped package, caught by the boss's rival."
     },
@@ -107,9 +137,11 @@
       "order": 7,
       "lead": "fixer",
       "slice": false,
+      "blocks": [
+        "ST-01"
+      ],
       "districts": [
-        "D07 (New Delhi station forecourt)",
-        "D01"
+        "Station"
       ],
       "summary": "The crossing and first meeting of the three. 1. Danny, with the auto number from M04, searches the station stands and finds Bittu. 2. A tense talk by the auto; Bittu denies it. 3. Meera arrives in a patrol car (she traced the number too). A stand-off in the forecourt: Danny talks his way out, Bittu is questioned, none of them says what they know. 4. Danny slips away on foot or scooter through the station crowd; the cop and the driver both see his face. Completion: the three now know of each other. Fails: Danny is caught, a bystander is hurt, Bittu bolts too early."
     },
@@ -122,9 +154,14 @@
       "order": 8,
       "lead": "driver",
       "slice": false,
+      "blocks": [
+        "ST-01",
+        "PD-07",
+        "PD-09"
+      ],
       "districts": [
-        "D09",
-        "D07 (station forecourt)"
+        "Station",
+        "Purani Dilli"
       ],
       "summary": "The driver's fallout. Bittu takes the bag to an elder at the auto stand for advice; the crew follows. The elder is shoved around and Bittu drives him out through the galis and back streets (two routes). A first taste of the story: he cannot stay out of it, and a torn page is found. Completion: the first missing page clue and the first step in his arc. Fails: the elder is hurt in a crash, the auto is wrecked, the crew boxes him in."
     },
@@ -137,10 +174,14 @@
       "order": 9,
       "lead": "cop",
       "slice": false,
+      "blocks": [
+        "IT-02",
+        "PD-11",
+        "PD-01"
+      ],
       "districts": [
-        "D04",
-        "D01",
-        "D09"
+        "ITO and the riverfront",
+        "Purani Dilli"
       ],
       "summary": "The cop's fallout. ACP Khanna, warm and fatherly, warns Meera off the case at a chai stall near ITO. She does not drop it. 1. A night tail of the crew's car from ITO toward Old Delhi in a patrol car, lights off. 2. A short foot approach. 3. She overhears the crew's meeting spot: Red Fort parking. Completion: the setup for the finale and a first doubt that she keeps to herself. Fails: spotted too early, the tail is lost, a civilian is hurt."
     },
@@ -153,11 +194,15 @@
       "order": 10,
       "lead": "all",
       "slice": false,
-      "districts": [
-        "D09",
-        "D04"
+      "blocks": [
+        "PD-11",
+        "PD-10",
+        "PD-01"
       ],
-      "summary": "The Act 1 finale and the first merged mission: the first use of switching. 1. Start as Bittu near Red Fort with the bag; a crew car chases. 2. Driver getaway through Netaji Subhas Marg traffic toward the Red Fort parking. 3. Switch at the beat (T) to Danny, who arrives in the parking lot: a pistol fight against 3 or 4 thugs with soft lock-on. 4. Switch at the beat to Meera, who tailed the crew: the leader flees by car; a chase ending in a barricade or a ram and an arrest. 5. The three meet and stand off at Red Fort; a call comes: 'Gurugram mein milte hain.' Completion: rewards for all three, the story turn. Fails: any lead downed or busted, the leader escapes, the bag is lost; each with its reason and a checkpoint retry. Must show: two switches under 2 s each, a pistol fight, Red Fort in a first-sight shot."
+      "districts": [
+        "Purani Dilli"
+      ],
+      "summary": "The Act 1 finale and the first merged mission: the first use of switching. 1. Start as Bittu near Red Fort with the bag; a crew car chases. 2. Driver getaway through Netaji Subhas Marg traffic toward the Parade Ground car park by the Red Fort. 3. Switch at the beat (T) to Danny, who arrives in the parking lot: a pistol fight against 3 or 4 thugs with soft lock-on. 4. Switch at the beat to Meera, who tailed the crew: the leader flees by car; a chase ending at the Yard Phatak with the gate down, in a barricade or a ram and an arrest. 5. The three meet and stand off at Red Fort; a call comes: 'Gurugram mein milte hain.' Completion: rewards for all three, the story turn. Fails: any lead downed or busted, the leader escapes, the bag is lost; each with its reason and a checkpoint retry. Must show: two switches under 2 s each, a pistol fight, Red Fort in a first-sight shot."
     },
     {
       "id": "M11",
@@ -168,6 +213,13 @@
       "order": 1,
       "lead": "driver",
       "slice": false,
+      "blocks": [
+        "JP-02",
+        "JP-01"
+      ],
+      "districts": [
+        "Jamna paar"
+      ],
       "summary": "Laxmi Nagar. Amma, Sonu, dinner, a TV serial. Bhola's men are at the Metro pillar. A chase under the Blue Line with Sonu riding pillion. Back home, Amma's hospital card: Sethi Seva Trust. Bittu looks at \"H.S.\" in the ledger. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -179,7 +231,19 @@
       "order": 2,
       "lead": "cop",
       "slice": false,
-      "summary": "Khanna puts Meera on desk duty. A Gaffar Market repair stall in Karol Bagh unlocks the munshi's phone for cash and no questions; she takes it to Ira Bose, who traces the last call to a Gurugram tower. First drive to Gurugram at night: the glass city opens up. A courier on a bike sees her and runs: pursuit on the expressway. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "CP-06",
+        "CP-04",
+        "PD-11",
+        "GG-H2",
+        "GG-02"
+      ],
+      "districts": [
+        "Connaught Place",
+        "Purani Dilli",
+        "Gurugram"
+      ],
+      "summary": "Khanna puts Meera on desk duty. A phone stall in Patal Bazaar under CP unlocks the munshi's phone for cash and no questions; she takes it to Ira Bose, who traces the last call to a Gurugram tower. First drive to Gurugram at night, from Vijay Chowk after a cut: the glass city opens up. A courier on a bike sees her and runs: pursuit on the expressway to the Border Naka. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M13",
@@ -190,6 +254,13 @@
       "order": 3,
       "lead": "fixer",
       "slice": false,
+      "blocks": [
+        "GG-01",
+        "GG-02"
+      ],
+      "districts": [
+        "Gurugram"
+      ],
       "summary": "A Cyber City rooftop bar. Danny's client hands over through Kabir Sethi, all charm and nerves. Madam on the phone: double the fee for the ledger. Bhola's men are in the bar too. A fight down the parking ramps. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -201,7 +272,13 @@
       "order": 4,
       "lead": "driver",
       "slice": false,
-      "summary": "The book market. Bittu searches stalls with Rafiq's hint while Bhola's men search too. A chase through the stalls and Daryaganj lanes. The mission ends with the stall owner saying, \"Ek panna? Haan, kisi ne bechne ko diya tha.\" The page itself is optional (Page 1 hunt, section 9). Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "PD-11"
+      ],
+      "districts": [
+        "Purani Dilli"
+      ],
+      "summary": "The book market. Bittu searches stalls with Rafiq's hint while Bhola's men search too. A chase round the stalls of Itwari Kitab Bazaar and through the Daryaganj lanes. The mission ends with the stall owner saying, \"Ek panna? Haan, kisi ne bechne ko diya tha.\" The page itself is optional (Page 1 hunt, section 9). Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M15",
@@ -212,6 +289,12 @@
       "order": 5,
       "lead": "cop",
       "slice": false,
+      "blocks": [
+        "ST-02"
+      ],
+      "districts": [
+        "Station"
+      ],
       "summary": "Meera raids traffickers above the hardware shops, chasing the munshi's last night. She clears the stairs, gets the people held there out safe, and finds Rani, who knew him. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -223,6 +306,12 @@
       "order": 6,
       "lead": "fixer",
       "slice": false,
+      "blocks": [
+        "ST-02"
+      ],
+      "districts": [
+        "Station"
+      ],
       "summary": "Danny deals with the money men who run the street. Their ledger shows a cut going to Bhola every month and donations to the Seva Trust. He takes the ledger page by charm, then by a fight. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -234,7 +323,17 @@
       "order": 7,
       "lead": "driver",
       "slice": false,
-      "summary": "Rani wants out of the city. Bittu drives her toward ISBT Kashmere Gate with the kotha's men on his tail. At the bus bay she freezes: they are waiting. He takes her home to Amma instead. In the auto she shows him the munshi's two tickets: 6:10 morning train. \"Babu kehta tha, kitaab radio wale ko deni hai.\" Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "ST-02",
+        "PD-04",
+        "KG-01"
+      ],
+      "districts": [
+        "Station",
+        "Purani Dilli",
+        "Kashmere Gate"
+      ],
+      "summary": "Rani wants out of the city. She walks out through the Meethi Baoli crowd to the station road, where Bittu waits; he drives her toward ISBT Kashmere Gate with the kotha's men on his tail. At the bus bay she freezes: they are waiting. He takes her home to Amma instead (the ride home is a cut). In the auto she shows him the munshi's two tickets: 6:10 morning train. \"Babu kehta tha, kitaab radio wale ko deni hai.\" Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M18",
@@ -245,7 +344,14 @@
       "order": 8,
       "lead": "fixer",
       "slice": false,
-      "summary": "Danny calls a meeting at the ISBT at midnight. Bittu, Meera, Danny, each with one piece: the ledger, the phone, the cash. A forced alliance. Bhola ambushes them in the bus bays; a crossing escape where the other two act as NPCs. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "KG-01",
+        "KG-03"
+      ],
+      "districts": [
+        "Kashmere Gate"
+      ],
+      "summary": "Danny calls a meeting at the ISBT at midnight. Bittu, Meera, Danny, each with one piece: the ledger, the phone, the cash. A forced alliance. Bhola ambushes them in the bus bays; a crossing escape by the ghat road past Kashti Ghat, where the other two act as NPCs. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M19",
@@ -256,7 +362,14 @@
       "order": 9,
       "lead": "fixer",
       "slice": false,
-      "summary": "Danny gets into Delhi Gymkhana as Kabir's guest. He plants a recorder in Sethi's lounge and hears Sethi call someone \"M-sahab\". A rich member wants a favour done quietly; Danny does it and learns who funds the gala. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "RL-03",
+        "RL-S1"
+      ],
+      "districts": [
+        "Raisina and Lutyens"
+      ],
+      "summary": "Danny gets into the Rajdhani Gymkhana as Kabir's guest. He plants a recorder in Sethi's lounge and hears Sethi call someone \"M-sahab\". A rich member wants a favour done quietly; Danny does it and learns who funds the gala. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M20",
@@ -267,7 +380,17 @@
       "order": 10,
       "lead": "cop",
       "slice": false,
-      "summary": "Meera meets Tara at the Sethi Seva hospital, the trust hospital beside AIIMS on the Ring Road. The billing: one surgery, three government claims. Rawat appears for the first time and warns her off. A fake ambulance moving cash leaves the back gate; chase over the AIIMS flyover, down the Ring Road arc and NH-48 to the Gurugram toll. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "SS-01",
+        "AR-H1",
+        "GG-H2"
+      ],
+      "districts": [
+        "South spine",
+        "Airport road",
+        "Gurugram"
+      ],
+      "summary": "Meera meets Tara at the Sethi Seva hospital, the trust hospital beside AIIMS on the Ring Road. The billing: one surgery, three government claims. Rawat appears for the first time and warns her off. A fake ambulance moving cash leaves the back gate; chase over the AIIMS flyover, down the Ring Road arc and NH-48 to the Border Naka. Three places to stop it: the Moti Bagh flyover, the cloverleaf, the Mehmaanpur flyover; the Naka is the last. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M21",
@@ -278,7 +401,15 @@
       "order": 11,
       "lead": "driver",
       "slice": false,
-      "summary": "Sonu knows Tower 9 at Cyber Hub: he delivers biryani to the basement guards at 2 am. Bittu drives Sonu's route in his auto, a yellow-green speck on the expressway. Recon of the basement ramps and the water tanker bay. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "AR-03",
+        "GG-02"
+      ],
+      "districts": [
+        "Airport road",
+        "Gurugram"
+      ],
+      "summary": "Sonu knows Tower 9 in Cyber City: he delivers biryani to the basement guards at 2 am. Bittu drives Sonu's 2 am route in his auto from the Mehmaanpur dhaba, a yellow-green speck on the expressway. Recon of the basement ramps and the water tanker bay. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M22",
@@ -289,7 +420,13 @@
       "order": 12,
       "lead": "cop",
       "slice": false,
-      "summary": "Meera works security at Sethi's gala under Khanna's eye. Sethi announces Dilli 2040 and his run for CM. He meets Meera and says, \"Tumhare papa achhe aadmi the.\" She did not know he knew him. Danny is inside as Kabir's guest; they exchange one look. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "RL-S1"
+      ],
+      "districts": [
+        "Raisina and Lutyens"
+      ],
+      "summary": "Meera works security at Sethi's gala in the Rajdhani Gymkhana ballroom (the building of M19) under Khanna's eye. Sethi announces Dilli 2040 and his run for CM. He meets Meera and says, \"Tumhare papa achhe aadmi the.\" She did not know he knew him. Danny is inside as Kabir's guest; they exchange one look. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M23",
@@ -300,7 +437,14 @@
       "order": 13,
       "lead": "fixer",
       "slice": false,
-      "summary": "Danny steals a water tanker from the tanker mafia that supplies the towers: the only truck the tower never searches. A chase through Gurugram's unfinished sectors. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "GG-H1",
+        "GG-02"
+      ],
+      "districts": [
+        "Gurugram"
+      ],
+      "summary": "Danny steals a water tanker from the tanker mafia that supplies the towers: the only truck the tower never searches. A chase through Sector 99A, Gurugram's unfinished sector. Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M24",
@@ -311,6 +455,12 @@
       "order": 14,
       "lead": "all",
       "slice": false,
+      "blocks": [
+        "GG-02"
+      ],
+      "districts": [
+        "Gurugram"
+      ],
       "summary": "Bittu drives the tanker into the basement. Danny cuts into the counting room. Meera walks into the control room with a fake inspection order. They take the hard drive and the cash. In the vault: Kabir, waiting. \"I hired the munshi. I wanted my father finished. Then I talked too much.\" Planned from STORY_OUTLINE.md (Act 2); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -322,6 +472,14 @@
       "order": 1,
       "lead": "driver",
       "slice": false,
+      "blocks": [
+        "CP-05",
+        "IT-01"
+      ],
+      "districts": [
+        "Connaught Place",
+        "ITO and the riverfront"
+      ],
       "summary": "Khanna offers a deal: return the ledger, keep the cash, family safe. Bittu says yes. He drives Khanna back to ITO in his auto. Khanna talks about Bittu's father by name, fondly. Bittu never told him the name. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -333,7 +491,18 @@
       "order": 2,
       "lead": "cop",
       "slice": false,
-      "summary": "Meera rides in the back of Bittu's auto under a dupatta, tailing Khanna from Khan Market down Aurobindo Marg past AIIMS to Hauz Khas Village. By the lake, Khanna gets into Bhola's car. Betrayal, seen with her own eyes. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "RL-03",
+        "SS-01",
+        "HM-01",
+        "HM-02"
+      ],
+      "districts": [
+        "Raisina and Lutyens",
+        "South spine",
+        "Hauz Khas and Mehrauli"
+      ],
+      "summary": "It opens with a scene at Nawab Market. Then Meera rides in the back of Bittu's auto under a dupatta, tailing Khanna from the AIIMS flyover down Aurobindo Marg to Hauz Khas. By the lake, Khanna gets into Bhola's car. Betrayal, seen with her own eyes. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M27",
@@ -344,7 +513,14 @@
       "order": 3,
       "lead": "fixer",
       "slice": false,
-      "summary": "Madam sends Danny into Khanna's farmhouse on the Mehrauli edge of Sanjay Van for his copy of the fire file. Dogs, guards, a pool party. He finds the file on HC Balwant Rana: dismissed for a planted bribe. And an old photo: Jaggi, Khanna and young Bhola outside a godown. Danny pockets both and gets out through the Sanjay Van forest at night. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "HM-S1",
+        "HM-06"
+      ],
+      "districts": [
+        "Hauz Khas and Mehrauli"
+      ],
+      "summary": "Madam sends Danny into Khanna's farmhouse on Amrai Lane, on the Mehrauli edge of Sanjay Van for his copy of the fire file. Dogs, guards, a pool party. He finds the file on HC Balwant Rana: dismissed for a planted bribe. And an old photo: Jaggi, Khanna and young Bhola outside a godown. Danny pockets both and gets out through the Sanjay Van forest at night. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M28",
@@ -355,6 +531,13 @@
       "order": 4,
       "lead": "driver",
       "slice": false,
+      "blocks": [
+        "JP-02",
+        "JP-01"
+      ],
+      "districts": [
+        "Jamna paar"
+      ],
       "summary": "Sonu is arrested live on NewsTez 24. Rocky Sabharwal calls him the \"delivery killer\". Bittu chases the police van across the Yamuna bridge. Sonu calls from the van: \"Bhaiya, mat karo. Amma.\" The mission cannot be won. It ends with Bittu stopping. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -366,6 +549,14 @@
       "order": 5,
       "lead": "fixer",
       "slice": false,
+      "blocks": [
+        "IT-02",
+        "SS-06"
+      ],
+      "districts": [
+        "ITO and the riverfront",
+        "South spine"
+      ],
       "summary": "Danny gets into the NewsTez studio on press row, Bahadur Shah Zafar Marg by ITO. The \"confession\" is a stitched edit. He steals the raw file. Chase out through the newspaper lots, down the Ring Road and over the Nizamuddin flyovers. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -377,6 +568,12 @@
       "order": 6,
       "lead": "cop",
       "slice": false,
+      "blocks": [
+        "SS-06"
+      ],
+      "districts": [
+        "South spine"
+      ],
       "summary": "At Nizamuddin railway station Meera finds the CCTV from the murder night: Gullu, not Sonu. Rawat's team arrives first. Foot chase over parked trains and across the yard. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -388,6 +585,12 @@
       "order": 7,
       "lead": "cop",
       "slice": false,
+      "blocks": [
+        "RG-01"
+      ],
+      "districts": [
+        "The Ridge"
+      ],
       "summary": "Gullu is hiding at Malcha Mahal. Winter fog. Meera goes alone. A woman in an old shawl is sitting on the steps. She says, \"Tera baap darwaza kholna chahta tha.\" Then she is gone. Meera finds Gullu inside, shaking. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -399,7 +602,13 @@
       "order": 8,
       "lead": "cop",
       "slice": false,
-      "summary": "Khanna's \"last test\". Meera joins Rawat's team to bring Gullu in. 3 am, a dark stretch of the Mehrauli-Gurgaon road. Gullu is cuffed. Rawat hands her the pistol: \"Bhaaga tha. Goli chalani padi.\" The truth: Gullu really did kill the munshi. If he dies \"in an encounter\", the case closes and Sonu walks free. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "HM-07"
+      ],
+      "districts": [
+        "Hauz Khas and Mehrauli"
+      ],
+      "summary": "Khanna's \"last test\". Meera joins Rawat's team to bring Gullu in. 3 am, a dark stretch of MG Road past Shehnai Farms, the wedding venue. Gullu is cuffed. Rawat hands her the pistol: \"Bhaaga tha. Goli chalani padi.\" The truth: Gullu really did kill the munshi. If he dies \"in an encounter\", the case closes and Sonu walks free. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M33",
@@ -410,6 +619,15 @@
       "order": 9,
       "lead": "cop",
       "slice": false,
+      "blocks": [
+        "CP-06",
+        "HM-04",
+        "HM-06"
+      ],
+      "districts": [
+        "Connaught Place",
+        "Hauz Khas and Mehrauli"
+      ],
       "summary": "Shoot: a promotion ceremony at police HQ, flashbulbs, Khanna's hand on her shoulder. Then her first job in his circle: clear an evidence room. She uses it to copy the fire file index. Refuse: Rawat's team hunts her through Mehrauli at dawn. The player drives a police car with police stars against her. She escapes on foot into the Sanjay Van ruins, along the old walls of Lal Kot. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -421,6 +639,13 @@
       "order": 10,
       "lead": "driver",
       "slice": false,
+      "blocks": [
+        "JP-02",
+        "JP-05"
+      ],
+      "districts": [
+        "Jamna paar"
+      ],
       "summary": "Sethi's money turns the auto union against Bittu. Drivers strike, a stand closes him out. Rafiq stands by him. Sethi's men seal Amma's house. Bittu drives Amma and Rani out of Laxmi Nagar to Rafiq's cousin's place in the Yamuna floodplain. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -432,6 +657,15 @@
       "order": 11,
       "lead": "fixer",
       "slice": false,
+      "blocks": [
+        "RL-S1",
+        "AR-H1",
+        "AR-01"
+      ],
+      "districts": [
+        "Raisina and Lutyens",
+        "Airport road"
+      ],
       "summary": "Kabir wants out to London with a copy of the hard drive. Danny drives him down NH-48 to the airport, Bhola's crew on them. Kabir tells him: his father never ordered the munshi's death. Khanna did. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -443,7 +677,13 @@
       "order": 12,
       "lead": "fixer",
       "slice": false,
-      "summary": "Madam pays Danny with a Dubai ticket and a hotel key in Aerocity. The room is a trap: Bhola's men. A hotel fight down the service stairs. Danny keeps the ticket anyway. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "AR-02"
+      ],
+      "districts": [
+        "Airport road"
+      ],
+      "summary": "Madam pays Danny with a Dubai ticket and a hotel key in Udaan City. The room is a trap: Bhola's men. A hotel fight down the service stairs. Danny keeps the ticket anyway. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M37",
@@ -454,6 +694,12 @@
       "order": 13,
       "lead": "cop",
       "slice": false,
+      "blocks": [
+        "AR-H1"
+      ],
+      "districts": [
+        "Airport road"
+      ],
       "summary": "Ramphal drives Meera toward the airport and confesses: he has been telling Khanna everything. He did it for his daughter's posting. Rawat's cars appear. Forgive or report him (section 7). Either way he drives through the barricade at the Dhaula Kuan cloverleaf for her. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -465,6 +711,13 @@
       "order": 14,
       "lead": "all",
       "slice": false,
+      "blocks": [
+        "AR-01",
+        "AR-S1"
+      ],
+      "districts": [
+        "Airport road"
+      ],
       "summary": "Danny is on the Dubai plane. Bittu drives an airport tug across the apron to stop Bhola's men from reaching the stairs. Meera chases Rawat down the perimeter road. Kabir's flight leaves. Danny's door closes, and he walks off the plane before it moves: someone gets on a plane, someone does not. Planned from STORY_OUTLINE.md (Act 3); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -476,6 +729,14 @@
       "order": 1,
       "lead": "driver",
       "slice": false,
+      "blocks": [
+        "JP-05",
+        "JP-01",
+        "JP-H2"
+      ],
+      "districts": [
+        "Jamna paar"
+      ],
       "summary": "Life in the basti. Rafiq's cousin, kids flying kites, a vegetable farmer on the floodplain. Bittu runs an e-rickshaw for basti families to the Laxmi Nagar market on Vikas Marg and back. Demolition notices go up; a dirt-track chase on the river bed against Sethi's survey jeep. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -487,7 +748,13 @@
       "order": 2,
       "lead": "cop",
       "slice": false,
-      "summary": "Meera (Inspector or suspended) raids a den in the Shakarpur back lanes behind Laxmi Nagar where Bhola stashes the munshi's laptop. Shootout on the stairs and rooftops. The den is shown honestly: sick young men, nobody glamorous. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "JP-04"
+      ],
+      "districts": [
+        "Jamna paar"
+      ],
+      "summary": "Meera (Inspector or suspended) raids a den in Gali Kabadi Wali, the back lanes behind Laxmi Nagar, where Bhola stashes the munshi's laptop. Shootout on the stairs and rooftops. The den is shown honestly: sick young men, nobody glamorous. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M41",
@@ -498,6 +765,12 @@
       "order": 3,
       "lead": "fixer",
       "slice": false,
+      "blocks": [
+        "ST-04"
+      ],
+      "districts": [
+        "Station"
+      ],
       "summary": "Danny visits Jaggi on oxygen in Paharganj. Jaggi wanders between now and then: \"Darwaza band kiya tha na? Shabaash.\" In his room, Danny takes the dented tiffin off the shelf and turns it over. It says \"Ramesh\". He sits down. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -509,6 +782,12 @@
       "order": 4,
       "lead": "fixer",
       "slice": false,
+      "blocks": [
+        "PD-06"
+      ],
+      "districts": [
+        "Purani Dilli"
+      ],
       "summary": "Sepia again. 5 October, night. The second half of M06. Bhola sends the chowkidar away. He gives boy Danny the padlock: \"Andar maal hai. Band kar.\" The player has to lock the door to go on. Knocking from inside. The player walks away; the knocking follows. Smoke. Boy Danny runs into the morning crowd. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -520,7 +799,14 @@
       "order": 5,
       "lead": "driver",
       "slice": false,
-      "summary": "Amma's dialysis at the Sethi Seva hospital beside AIIMS. Tara is her nurse. A chase over the AIIMS flyover and along the Barapullah elevated road when Rawat's men spot the auto. In the hospital bed, Amma tells him: she signed. ₹2 lakh and a promise of care, for no case. \"Tum do bachche the. Main kya karti?\" Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "SS-01",
+        "SS-07"
+      ],
+      "districts": [
+        "South spine"
+      ],
+      "summary": "Amma's dialysis at the Sethi Seva hospital beside AIIMS. Tara is her nurse. A chase over the AIIMS flyover and along the Barapullah elevated road when Rawat's men spot the auto: it leaves the Barapullah at its only mid ramp by the stadium and loses them in Rangrez Gali, and Bittu beats the train at Chhota Phatak as the gate comes down behind him. In the hospital bed, Amma tells him: she signed. ₹2 lakh and a promise of care, for no case. \"Tum do bachche the. Main kya karti?\" Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M44",
@@ -531,7 +817,15 @@
       "order": 6,
       "lead": "driver",
       "slice": false,
-      "summary": "A night fare: a woman in a shawl hails him on the ridge road and asks for \"Kucha Gulab Rai\". He turns, she is gone; old banknotes on the seat, from fifteen years ago. He drives back to Malcha Mahal. She is on the steps and calls him \"Bittu\", the name only family used. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "RG-03",
+        "RG-H1",
+        "RG-01"
+      ],
+      "districts": [
+        "The Ridge"
+      ],
+      "summary": "A night fare: a woman in a shawl hails him at Purani Rangshala on the Upper Ridge Road, in fog with no street lights, and asks for \"Kucha Gulab Rai\". He turns, she is gone; old banknotes on the seat, from fifteen years ago. He drives back to Malcha Mahal. She is on the steps and calls him \"Bittu\", the name only family used. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M45",
@@ -542,7 +836,13 @@
       "order": 7,
       "lead": "cop",
       "slice": false,
-      "summary": "Meera goes home. Malti Rana's trunk: her father's original fire report, in his handwriting. \"Darwaza bahar se band tha. Ek ladka bhaaga, terah saal ka, Jaggi ka ladka.\" Malti: \"Maine stamp lagaya tha. Main woh nahi hoon jo tum dhoondh rahi ho.\" She will not say more. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "IT-01"
+      ],
+      "districts": [
+        "ITO and the riverfront"
+      ],
+      "summary": "Meera goes home to Babu Colony, the government quarters ten minutes on foot from her station. Malti Rana's trunk: her father's original fire report, in his handwriting. \"Darwaza bahar se band tha. Ek ladka bhaaga, terah saal ka, Jaggi ka ladka.\" Malti: \"Maine stamp lagaya tha. Main woh nahi hoon jo tum dhoondh rahi ho.\" She will not say more. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M46",
@@ -553,7 +853,15 @@
       "order": 8,
       "lead": "all",
       "slice": false,
-      "summary": "Dawn. Sethi's bulldozers and police at the Bela basti. Meera is on the police line (Inspector) or hiding in the crowd (suspended), the report in her pocket. Bittu drives families and their things out of the bulldozers' path. Danny forges a court stay at the High Court on Sher Shah Road by Purana Qila and races it through Mathura Road and ITO traffic and over the Vikas Marg bridge. The stay arrives for half the basti. Half falls. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "IT-S1",
+        "JP-05"
+      ],
+      "districts": [
+        "ITO and the riverfront",
+        "Jamna paar"
+      ],
+      "summary": "Dawn. Sethi's bulldozers and police at the Bela basti. Meera is on the police line (Inspector) or hiding in the crowd (suspended), the report in her pocket. Bittu drives families and their things out of the bulldozers' path. Danny forges a court stay at the High Court on Sher Shah Road by Purana Qila and races it through Mathura Road and ITO traffic (or through the tunnel) and over the Vikas Marg bridge. The stay arrives for half the basti. Half falls. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M47",
@@ -564,6 +872,13 @@
       "order": 9,
       "lead": "cop",
       "slice": false,
+      "blocks": [
+        "JP-05",
+        "JP-01"
+      ],
+      "districts": [
+        "Jamna paar"
+      ],
       "summary": "Shoot path: Gullu's mother lives in the basti. Her house was one that fell. Meera drives her to a shelter. She does not know who Meera is. She talks about her son the whole way. Refuse path: Gullu, alive, hiding in the basti, is Rawat's target. Meera moves him through the Laxmi Nagar lanes under the Blue Line viaduct, under fire. He agrees to testify. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -575,7 +890,14 @@
       "order": 10,
       "lead": "fixer",
       "slice": false,
-      "summary": "Danny and Tara steal the Seva hospital's real billing records at the Seva hospital beside AIIMS. Tara has to choose between her scholarship and the truth; she chooses the truth and loses her job on the spot. A getaway from hospital security through the AIIMS underpass and the INA Market lanes. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "SS-01",
+        "SS-02"
+      ],
+      "districts": [
+        "South spine"
+      ],
+      "summary": "Danny and Tara steal the Seva hospital's real billing records at the Seva hospital beside AIIMS. Tara has to choose between her scholarship and the truth; she chooses the truth and loses her job on the spot. A getaway from hospital security through the AIIMS subway and the Fauji Market lanes. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M49",
@@ -586,7 +908,13 @@
       "order": 11,
       "lead": "cop",
       "slice": false,
-      "summary": "Rawat corners Meera in the Old Delhi rail yard below the Loha Pul approach. A boss fight across wagons. Rawat ends arrested (Refuse path, Gullu's testimony makes it stick) or dead (Shoot path, he draws first and she is faster now). Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "KG-S1"
+      ],
+      "districts": [
+        "Kashmere Gate"
+      ],
+      "summary": "Rawat corners Meera in Purana Yard, the Old Delhi rail yard below the Loha Pul approach. A boss fight across wagons. Rawat ends arrested (Refuse path, Gullu's testimony makes it stick) or dead (Shoot path, he draws first and she is faster now). Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M50",
@@ -597,7 +925,15 @@
       "order": 12,
       "lead": "driver",
       "slice": false,
-      "summary": "Meera tells Bittu what her father's report says. Bittu finds Danny in Paharganj and chases him across the Yamuna bridges. Danny does not fight back. They end on the Old Iron bridge at night, a train going over them. Danny gives him the tiffin. The quiet scene: forgive or not (section 7). Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "ST-03",
+        "JP-H1"
+      ],
+      "districts": [
+        "Station",
+        "Jamna paar"
+      ],
+      "summary": "Meera tells Bittu what her father's report says. Bittu finds Danny in Paharganj and chases him out of Paharganj and, after a cut, up the Pushta to the old bridge (two legs: the Act 4 journey). Danny does not fight back. They end on the Old Iron bridge at night, a train going over them. Danny gives him the tiffin. The quiet scene: forgive or not (section 7). Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M51",
@@ -608,6 +944,14 @@
       "order": 13,
       "lead": "fixer",
       "slice": false,
+      "blocks": [
+        "ST-04",
+        "ST-05",
+        "ST-03"
+      ],
+      "districts": [
+        "Station"
+      ],
       "summary": "Danny goes back to Jaggi. On his last breath Jaggi says: \"Sethi ne paisa diya. Khanna ne case band kiya. Aur upar se haan aayi thi.\" Who said yes? \"M.\" Jaggi dies. Bhola's men come; a fight through the Paharganj lanes. If forgiven, Bittu's auto arrives to get him out; if not, Danny escapes alone on foot. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -619,7 +963,16 @@
       "order": 14,
       "lead": "all",
       "slice": false,
-      "summary": "Core Delhi is being sealed for election day. The three must cross the Yamuna back into it at night. Bittu on a fisherman's boat, Danny on the Old Iron bridge rail track, Meera down the river road in a stolen police boat. A river chase under the bridges. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "JP-05",
+        "JP-H1",
+        "KG-03"
+      ],
+      "districts": [
+        "Jamna paar",
+        "Kashmere Gate"
+      ],
+      "summary": "Core Delhi is being sealed for election day. The three must cross the Yamuna back into it at night. Bittu on a fisherman's boat, Danny on the Old Iron bridge rail track, Meera down the river road in a stolen police boat. A river chase under the bridges, from the Bela basti to Kashti Ghat under the old bridge. Planned from STORY_OUTLINE.md (Act 4); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M53",
@@ -630,6 +983,13 @@
       "order": 1,
       "lead": "driver",
       "slice": false,
+      "blocks": [
+        "IT-05",
+        "IT-01"
+      ],
+      "districts": [
+        "ITO and the riverfront"
+      ],
       "summary": "Rafiq calls every auto in the city. 500 autos jam the barricades at once, from the Ring Road by Raj Ghat to Mathura Road,, and Bittu slips into the sealed core under the cover. The biggest crowd drive in the game. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -641,6 +1001,12 @@
       "order": 2,
       "lead": "cop",
       "slice": false,
+      "blocks": [
+        "CP-06"
+      ],
+      "districts": [
+        "Connaught Place"
+      ],
       "summary": "Meera gets into police HQ for the original fire case file. Inspector path: she walks in with her badge and has to bluff. Suspended path: she goes through the old records basement. Ramphal (if forgiven) drives the jeep out through the gate. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -652,6 +1018,15 @@
       "order": 3,
       "lead": "fixer",
       "slice": false,
+      "blocks": [
+        "PD-11",
+        "CP-01",
+        "CP-04"
+      ],
+      "districts": [
+        "Purani Dilli",
+        "Connaught Place"
+      ],
       "summary": "Danny brings Ira Bose the hard drive, the records and the edit. Ira admits she is in the ledger. Danny works the CP crowds to get her a broadcast van; pickpocketing a key, a scooter chase through the circles. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -663,6 +1038,12 @@
       "order": 4,
       "lead": "cop and fixer",
       "slice": false,
+      "blocks": [
+        "CP-06"
+      ],
+      "districts": [
+        "Connaught Place"
+      ],
       "summary": "The basti families protest at Jantar Mantar, led by Rani and Gullu's mother. Sethi's men try to start trouble. Meera keeps the line calm; Danny pulls the provocateurs out of the crowd one by one. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -674,6 +1055,13 @@
       "order": 5,
       "lead": "driver",
       "slice": false,
+      "blocks": [
+        "PD-01",
+        "PD-02"
+      ],
+      "districts": [
+        "Purani Dilli"
+      ],
       "summary": "Bittu follows RJ Munna's signal on his auto radio, the dial getting stronger street by street, to a Chandni Chowk rooftop. The studio is empty. A cassette deck plays the show on a loop. On the wall: a photo of the factory workers, fifteen years ago, fourteen faces, one scratched out. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -685,7 +1073,13 @@
       "order": 6,
       "lead": "fixer",
       "slice": false,
-      "summary": "Bhola runs from Sethi's party office in Sadar Bazar through a Metro construction tunnel under the old city. Danny follows him into the dark. Boss fight on the tunnel boring machine platform. Bhola goes down. His last words: \"Taala tune lagaya tha, Danny.\" Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "PD-07"
+      ],
+      "districts": [
+        "Purani Dilli"
+      ],
+      "summary": "Bhola runs from Sethi's party office in Kagazi Bazaar through the Metro works tunnel under the old city, by the deepest Metro station. Danny follows him into the dark. Boss fight on the tunnel boring machine platform. Bhola goes down. His last words: \"Taala tune lagaya tha, Danny.\" Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M59",
@@ -696,7 +1090,13 @@
       "order": 7,
       "lead": "fixer",
       "slice": false,
-      "summary": "Madam's envoy meets Danny at the Golf Club at night: the Sell offer, crores, a new name. Danny walks the course with him; the envoy talks about M as if about weather. Danny does not say yes or no. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "RL-S2"
+      ],
+      "districts": [
+        "Raisina and Lutyens"
+      ],
+      "summary": "Madam's envoy meets Danny at the Rajdhani Golf Club at night: the Sell offer, crores, a new name. Danny walks the course with him; the envoy talks about M as if about weather. Danny does not say yes or no. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M60",
@@ -707,7 +1107,14 @@
       "order": 8,
       "lead": "driver",
       "slice": false,
-      "summary": "Khanna's men take Amma and Sonu from the shelter to a Lutyens bungalow. Bittu gets in through the sealed avenues and drives them out under the tree lines, the bungalow's guards behind him. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "RL-S3",
+        "RL-01"
+      ],
+      "districts": [
+        "Raisina and Lutyens"
+      ],
+      "summary": "Khanna's men take Amma and Sonu from the shelter to the bungalow on Amaltas Lane. Bittu gets in through the sealed avenues and drives them out under the tree lines, the bungalow's guards behind him. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M61",
@@ -718,6 +1125,14 @@
       "order": 9,
       "lead": "cop",
       "slice": false,
+      "blocks": [
+        "RL-02",
+        "RL-H1",
+        "RL-01"
+      ],
+      "districts": [
+        "Raisina and Lutyens"
+      ],
       "summary": "Khanna runs. A chase from Vijay Chowk below Rashtrapati Bhavan, down Kartavya Path past India Gate, the avenue lit for counting night. Khanna crashes at a barricade. He says, \"Main bhi bas ek panna tha, beta.\" Arrest or kill (section 7). Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -729,6 +1144,13 @@
       "order": 10,
       "lead": "all",
       "slice": false,
+      "blocks": [
+        "CP-01",
+        "CP-03"
+      ],
+      "districts": [
+        "Connaught Place"
+      ],
       "summary": "Sethi wins. CP erupts with his supporters. Ira's broadcast van needs to reach a rooftop with line of sight to the city's towers before Sethi's victory speech. Bittu drives the van, Danny holds the stairs, Meera holds the street. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -740,7 +1162,15 @@
       "order": 11,
       "lead": "fixer, then driver",
       "slice": false,
-      "summary": "The ledger is with Bittu; Sethi's last men chase it across the old city's rooftops, from the Gadodia Market roof above Khari Baoli east along the Chowk: pigeons, water tanks, kite strings, the pigeon flyer's routes (stranger chain 7). The chase ends on the roof of the fire building, Kucha Gulab Rai. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "PD-04",
+        "PD-03",
+        "PD-06"
+      ],
+      "districts": [
+        "Purani Dilli"
+      ],
+      "summary": "The ledger is with Bittu; Sethi's last men chase it across the old city's rooftops, from the Katra Girdhari roof above Meethi Baoli east along the Chowk (700 m on the roofs): pigeons, water tanks, kite strings, the pigeon flyer's routes (stranger chain 7). The chase ends on the roof of the fire building, Kucha Gulab Rai. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
       "id": "M64",
@@ -751,6 +1181,12 @@
       "order": 12,
       "lead": "driver",
       "slice": false,
+      "blocks": [
+        "PD-06"
+      ],
+      "districts": [
+        "Purani Dilli"
+      ],
       "summary": "A quiet mission. Bittu goes down into the old godown. The door is still there, scorched. He opens it. Inside, someone has painted thirteen names on the wall, and a fourteenth line left blank. He writes his father's name in chalk beside the first one. 4:50 am. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -762,6 +1198,12 @@
       "order": 13,
       "lead": "all",
       "slice": false,
+      "blocks": [
+        "PD-S1"
+      ],
+      "districts": [
+        "Purani Dilli"
+      ],
       "summary": "Dawn at the Red Fort. Sethi has come too, to meet M as the munshi meant to. A climb and fight up the ramparts against Sethi's last guards, switching between the three. Sethi alone on the wall with the city below: \"Main Dilli ka maalik nahi hoon. Kiraayedar hoon.\" He asks for the ledger. He does not threaten. He asks. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -773,6 +1215,12 @@
       "order": 14,
       "lead": "all",
       "slice": false,
+      "blocks": [
+        "PD-S1"
+      ],
+      "districts": [
+        "Purani Dilli"
+      ],
       "summary": "The clock reaches 6:10. The munshi's phone rings. The player chooses who holds the ledger: Meera (Expose), Danny (Sell), Bittu (Burn). If all three missing pages were found and Danny was forgiven, a fourth option appears: the three hold it together (Aakhri Panna). Section 8. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     },
     {
@@ -784,7 +1232,15 @@
       "order": 15,
       "lead": "all",
       "slice": false,
-      "summary": "The last mission is a drive, like the first. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
+      "blocks": [
+        "PD-01",
+        "PD-02",
+        "PD-03"
+      ],
+      "districts": [
+        "Purani Dilli"
+      ],
+      "summary": "The last mission is a drive, like the first. At dawn the walking street is open to vehicles: Bittu drives the empty Chandni Chowk once, from the Red Fort to the mosque at its end. The street he could never drive. Planned from STORY_OUTLINE.md (Act 5); the beats, fails and checks are written when the act's phase is planned, and the entry becomes required then."
     }
   ]
 }
