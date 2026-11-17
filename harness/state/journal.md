@@ -1803,3 +1803,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 19:00 mentor message mmwkqc28j handled: Yes, about 4 to 5 h: roughly 3 h of the Mac driving 149 trips and about 90 structure drives, then the photo sweep and checks, then reading results and writing known spots. Offered a skeleton-only version of about 2 to 2.5 h.
 - 2026-11-17 19:01 [P2-232] edited: desc+, accept
 - 2026-11-17 19:01 [P2-244] added: Grey timed trips report after the handover: mission legs, loops and the auto 20 percent decision (type map)
+- 2026-11-17 19:01 mentor message mmwkqe4f6 handled: Done: P2-232 is skeleton only (about 2 to 2.5 h); the other timed trips and the auto 20 percent decision moved to their own report task after the handover. Handover now about 09:00 to 11:00 Wednesday.

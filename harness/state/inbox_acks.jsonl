@@ -622,3 +622,4 @@
 {"id":"mmwkq4cck","ts":"2026-11-17T13:24:05.602Z","reply":"Listed in the terminal: the two-letter codes are districts, the number is the zone in it.","tasks":[],"noPromise":"list in terminal"}
 {"id":"mmwkq9vc5","ts":"2026-11-17T13:28:22.769Z","reply":"Table in the terminal.","tasks":[],"noPromise":"status only"}
 {"id":"mmwkqc28j","ts":"2026-11-17T13:30:04.896Z","reply":"Yes, about 4 to 5 h: roughly 3 h of the Mac driving 149 trips and about 90 structure drives, then the photo sweep and checks, then reading results and writing known spots. Offered a skeleton-only version of about 2 to 2.5 h.","tasks":[],"noPromise":"explanation only"}
+{"id":"mmwkqe4f6","ts":"2026-11-17T13:31:46.686Z","reply":"Done: P2-232 is skeleton only (about 2 to 2.5 h); the other timed trips and the auto 20 percent decision moved to their own report task after the handover. Handover now about 09:00 to 11:00 Wednesday.","tasks":[],"noPromise":"applied"}
