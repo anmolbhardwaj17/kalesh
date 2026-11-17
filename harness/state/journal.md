@@ -1874,3 +1874,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 04:23 [P2-208] done: GAME.md 12 districts and block data, Metro and trip skip RELEASE Act 2, travel rules, interiors, monsoon, dropped places removed; DELHI_WORLD and TECH layout warp, one bake inputs, edge, map box 14.58 x 14.38 km, farthest point 10.88 km; milestones places 0 mismatches of 67 (check script); READ_MAP Final map; DEFERRED updated. Self-checked. PR 176 merged.
 - 2026-11-18 04:23 [P2-247] added: World origin recentred so no playable point passes 8,192 m on an axis (type map)
 - 2026-11-18 04:23 [P2-248] added: Clean-ups after the final map: districts.json rows, frame stage doc, MAP_DESIGN cut order (type map)
+- 2026-11-18 04:23 [P2-125] model: opus
