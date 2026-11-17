@@ -148,6 +148,8 @@ function decide(c: NetCtx, v: View, junctions: readonly Pairing[], out: WidthOut
     const s = { edge: arm.edge };
     const e = indexOf.get(s.edge);
     if (e === undefined || isHero(e)) return no(s.edge, 'hero');
+    // a road another build settled keeps its lanes (P2-243): the road it meets takes the fix
+    if (c.frozen.has(s.edge)) return no(s.edge, 'settled by another build');
     const p = v.plans[e] as EdgePlan;
     const atStart = arm.end === 'start';
     const att = atStart ? p.startAttach : p.endAttach;
@@ -348,7 +350,7 @@ export function planWidthFixes(c: NetCtx, b: LaneBuild, force = false): WidthOut
     const p = b.plans[e] as EdgePlan;
     const src = source[e] as GraphEdge;
     const id = src.id;
-    if (isHero(e)) continue;
+    if (isHero(e) || c.frozen.has(id)) continue;
     for (const [att, k, end] of [[p.startAttach, bi.first, 'start'], [p.endAttach, bi.last, 'end']] as const) {
       const s = b.strips[k] as Strip;
       if (!att?.own || !att.target || s.kind !== 'taper' || !s.taper) continue;
@@ -390,7 +392,7 @@ export function planWidthFixes(c: NetCtx, b: LaneBuild, force = false): WidthOut
       }
       return { x0, z0, x1, z1 };
     });
-    const mine = b.strips.map((s) => touched.has(s.edge));
+    const mine = b.strips.map((s) => touched.has(s.edge) && !c.frozen.has(s.edge));
     const near = new Set<number>();
     const cell = (v: number): number => Math.floor(v / 50);
     const grid = new Map<string, number[]>();

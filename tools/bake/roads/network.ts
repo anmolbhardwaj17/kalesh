@@ -41,6 +41,8 @@ import type { Strip } from './model.ts';
 export { CLUSTER_GAP_M } from './netctx.ts';
 export type { EndKind, ExplainedEnd, LaneArm, LaneBuild, LaneJunction, LaneModelInput, LanePath } from './netctx.ts';
 
+const NO_EDGES: ReadonlySet<string> = new Set();
+
 interface Attempt {
   build: LaneBuild;
   ctx: NetCtx;
@@ -60,6 +62,20 @@ export function buildLaneModel(input: LaneModelInput): LaneBuild {
   const widthBlocked = new Set<string>();
   const widthSettles = new Map<string, number>();
   const clusterMemo = new Map<string, ClusterMemo>();
+  // lanes another build settled (P2-243): the rounds start from that build's own state
+  const seed = input.settled;
+  if (seed) {
+    for (const [k, v] of seed.fixed) fixed.set(k, v);
+    const nodeIndex = new Map(road.nodeId.map((id, i) => [id, i]));
+    for (const id of seed.noZone) {
+      const i = nodeIndex.get(id);
+      if (i !== undefined) noZone.add(i);
+    }
+    for (const [k, v] of seed.widthFixed) widthFixed.set(k, v);
+    for (const [k, v] of seed.widthTapers) widthTapers.set(k, v);
+    for (const k of seed.widthBlocked) widthBlocked.add(k);
+    for (const [k, v] of seed.widthSettles) widthSettles.set(k, v);
+  }
   let last: Attempt | null = null;
   let rounds = 0;
   let retries = 0;
@@ -73,6 +89,8 @@ export function buildLaneModel(input: LaneModelInput): LaneBuild {
     rounds++;
     const pairsOf = pairStrips(probe);
     for (const [edge, n] of dividerLanes(probe.strips, (si) => pairsOf(probe.strips[si] as Strip), input.medianRefs, new Map(probe.road.source.map((e) => [e.id, e])))) {
+      // (a road another build settled keeps the count that build read on its own first round)
+      if (seed?.edges.has(edge)) continue;
       fixed.set(edge, n);
       dividerCounts++;
     }
@@ -99,6 +117,12 @@ export function buildLaneModel(input: LaneModelInput): LaneBuild {
     tapers: [...widthTapers.keys()].sort().map((k) => widthTapers.get(k) as WidthTaper),
     whole: [...widthFixed.keys()].sort().map((k) => ({ edge: k, ...(widthFixed.get(k) as WidthFixed) })),
     rounds: widthRounds, left,
+  };
+  const own = new Set(road.source.map((e) => e.id));
+  build.settled = {
+    edges: own, fixed: [...fixed].sort((a, b) => (a[0] < b[0] ? -1 : 1)), noZone: [...noZone].map((i) => road.nodeId[i] as string).sort(),
+    widthFixed: [...widthFixed].sort((a, b) => (a[0] < b[0] ? -1 : 1)), widthTapers: [...widthTapers].sort((a, b) => (a[0] < b[0] ? -1 : 1)), widthBlocked: [...widthBlocked].sort(), widthSettles: [...widthSettles].sort((a, b) => (a[0] < b[0] ? -1 : 1)),
+    streets: [...build.streets.byEdge].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([id, { street: _street, ...r }]) => [id, r]),
   };
   build.ms['graph'] = graphMs;
   build.ms['total'] = Date.now() - t0;
@@ -224,7 +248,7 @@ function context(input: LaneModelInput, road: RoadGraph, fixed: Map<string, numb
   return {
     turnRules: turns.list, turnReport: turns.report,
     input, road, graph: road.graph, source: road.source, nodeId: road.nodeId, nodeKind: road.nodeKind, heroes, heroBy, isHero: (i) => heroBy[i] !== null,
-    indexOf: new Map(road.source.map((e, i) => [e.id, i])), fixed, noZone, widthFixed, widthTapers, widthBlocked, widthSettles, problems: [], step: input.step ?? 4,
+    indexOf: new Map(road.source.map((e, i) => [e.id, i])), fixed, noZone, widthFixed, widthTapers, widthBlocked, widthSettles, frozen: input.settled?.edges ?? NO_EDGES, problems: [], step: input.step ?? 4,
   };
 }
 

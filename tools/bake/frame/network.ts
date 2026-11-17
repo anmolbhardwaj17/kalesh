@@ -79,11 +79,9 @@ export interface FrameJoin {
   /** The frame edge that goes on from the pilot road, and the design piece it starts with. */
   edge: string;
   piece: string;
-  /** Where the frame road starts: the pilot's road end (frame/heights.ts PilotAnchor), block metres. */
+  /** Where the frame road starts: the pilot's map edge node, block metres (a joint of the one graph, onegraph.ts). */
   x: number;
   z: number;
-  /** Which kind of pilot end it starts on: strip, junction, outline (node: no anchor was given). */
-  anchor: string;
   /** How far the design's own (rounded) point was from the pilot's road end. */
   designGapM: number;
 }
@@ -119,8 +117,6 @@ export interface PilotSide {
   outline: readonly P2[];
   nodes: readonly GraphNode[];
   edges: readonly GraphEdge[];
-  /** Where the pilot's road really ends at each map edge node (frame/heights.ts pilotAnchors); absent: the node itself. */
-  anchors?: ReadonlyMap<string, { x: number; z: number; out?: P2; kind: string }>;
 }
 
 const r3 = (v: number): number => Math.round(v * 1000) / 1000 + 0;
@@ -264,10 +260,8 @@ export function buildFrameGraph(input: FrameGraphInput): FrameGraph {
   // the pilot's road ends at its outline, each with the edge that ends there and the direction of travel out of the pilot
   const pilotEnds = pilot.nodes.filter((n) => n.kind === 'map_edge').map((n) => {
     const e = pilot.edges.find((x) => x.a === n.id || x.b === n.id) as GraphEdge;
-    const anchor = pilot.anchors?.get(n.id);
-    const out = anchor?.out ?? (e.b === n.id ? e.tb : { x: -e.ta.x, z: -e.ta.z });
-    const at: P2 = anchor ? { x: anchor.x, z: anchor.z } : { x: n.x, z: n.z };
-    return { node: n, edge: e, out, at, kind: anchor?.kind ?? 'node', way: (/^m(\d+)\./.exec(n.id) ?? [])[1] ?? '' };
+    const out = e.b === n.id ? e.tb : { x: -e.ta.x, z: -e.ta.z };
+    return { node: n, edge: e, out, at: { x: n.x, z: n.z } as P2, way: (/^m(\d+)\./.exec(n.id) ?? [])[1] ?? '' };
   });
   const pilotNodes = new Set<number>();
   for (const p of network.pieces) if (p.src === PILOT_SRC) pilotNodes.add(p.a).add(p.b);
@@ -309,8 +303,8 @@ export function buildFrameGraph(input: FrameGraphInput): FrameGraph {
     const insideA = !joinA && (deep[0] === true || (pilotNodes.has(piece.a) && pointInRing(first, ring as P2[])));
     const insideB = !joinB && (deep[deep.length - 1] === true || (pilotNodes.has(piece.b) && pointInRing(lastP, ring as P2[])));
     const anyOutside = pts.some((p, i) => !deep[i] && !pointInRing(p, ring as P2[]) && ringDistance(p, ring) > INSIDE_M);
-    if ((insideA || joinA) && (insideB || joinB) && !anyOutside) return drop('inside the pilot outline: it lies on a baked pilot road or needs a new junction in the baked lane model, and the pilot is not rebuilt in this task');
-    if (!anyOutside && deep.some((d) => d)) return drop('inside the pilot outline: it needs a new junction in the baked lane model, and the pilot is not rebuilt in this task');
+    if ((insideA || joinA) && (insideB || joinB) && !anyOutside) return drop('inside the pilot outline: it lies on a pilot road or needs a new junction in the pilot\'s 2D graph, which the one bake takes as the pilot stage made it (P2-243)');
+    if (!anyOutside && deep.some((d) => d)) return drop('inside the pilot outline: it needs a new junction in the pilot\'s 2D graph, which the one bake takes as the pilot stage made it (P2-243)');
     let cutA: P2 | null = null;
     let cutB: P2 | null = null;
     if (insideA) {
@@ -555,7 +549,7 @@ export function buildFrameGraph(input: FrameGraphInput): FrameGraph {
       const end = list[0] as { e: GraphEdge; atStart: boolean };
       if (end.atStart) end.e.ta = { x: j.end.out.x, z: j.end.out.z };
       else end.e.tb = { x: -j.end.out.x, z: -j.end.out.z };
-      joins.push({ node: id, pilotNode: j.end.node.id, pilotEdge: j.end.edge.id, edge: end.e.id, piece: j.draft.key, x: j.end.at.x, z: j.end.at.z, anchor: j.end.kind, designGapM: Math.round(j.gap * 100) / 100 });
+      joins.push({ node: id, pilotNode: j.end.node.id, pilotEdge: j.end.edge.id, edge: end.e.id, piece: j.draft.key, x: j.end.at.x, z: j.end.at.z, designGapM: Math.round(j.gap * 100) / 100 });
       continue;
     }
     if (list.length < 2) continue;

@@ -94,10 +94,9 @@ export function framePieceKeys(pieces: readonly DesignPiece[]): Map<string, numb
 }
 
 export interface LaneSources {
-  /** The edge of every strip of the pilot lane model and of the frame lane model (lanes.json `strips[].edge`). */
-  pilotStrips: readonly string[];
-  frameStrips: readonly string[];
-  /** The design piece keys of every edge of the frame's repaired graph (its `pieces[].way` without "frame/"). */
+  /** The edge of every strip of the one lane model (the frame stage's lanes.json `strips[].edge`; P2-243: one model for the whole map). */
+  strips: readonly string[];
+  /** The design piece keys of every edge built from the final road map (its `pieces[].way` without "frame/"); a strip of an edge that is not here is a pilot road. */
   frameEdges: ReadonlyMap<string, readonly string[]>;
   /** World metres of the design's origin. */
   offset: { x: number; z: number };
@@ -161,26 +160,20 @@ export function lanePieceIndex(lanes: readonly BuiltLane[], pieces: readonly Des
   };
   lanes.forEach((l, i) => {
     if (l.kind !== 'lane') return;
-    const m = /^(f?)s(\d+)\./.exec(l.id);
+    const m = /^s(\d+)\./.exec(l.id);
     if (!m) return;
-    const strip = Number(m[2]);
-    let cands: number[];
-    if (m[1]) {
-      const edge = src.frameStrips[strip];
-      if (edge === undefined) return;
-      cands = (src.frameEdges.get(edge) ?? [edge]).map((k) => keys.get(k)).filter((x): x is number => x !== undefined);
-    } else {
-      const edge = src.pilotStrips[strip];
-      if (edge === undefined) return;
-      cands = pilot.get(edge) ?? [];
-    }
+    const edge = src.strips[Number(m[1])];
+    if (edge === undefined) return;
+    // a road of the final road map, or a road of the pilot's map data (a "baked pilot" piece of the design)
+    const framed = src.frameEdges.get(edge);
+    const cands = framed ? framed.map((k) => keys.get(k)).filter((x): x is number => x !== undefined) : pilot.get(edge) ?? [];
     if (!cands.length) {
-      if (!m[1]) overlay(l, i);
+      if (!framed) overlay(l, i);
       return;
     }
     if (cands.length === 1) {
       out[i] = cands[0] as number;
-      if (!m[1]) overlay(l, i);
+      if (!framed) overlay(l, i);
       return;
     }
     const k = Math.floor(l.pts.length / 6) * 3;
@@ -196,7 +189,7 @@ export function lanePieceIndex(lanes: readonly BuiltLane[], pieces: readonly Des
       }
     }
     out[i] = best;
-    if (!m[1]) overlay(l, i);
+    if (!framed) overlay(l, i);
   });
   return out;
 }
@@ -239,9 +232,10 @@ export function splitAtStatusCuts(lanes: readonly BuiltLane[], pieces: readonly 
   };
   const out: BuiltLane[] = [];
   for (const l of lanes) {
-    const m = l.kind === 'lane' ? /^(f?)s(\d+)\./.exec(l.id) : null;
-    const edge = m ? (m[1] ? src.frameStrips[Number(m[2])] : src.pilotStrips[Number(m[2])]) : undefined;
-    const cands = edge === undefined ? [] : m?.[1] ? (src.frameEdges.get(edge) ?? [edge]).map((k) => keys.get(k)).filter((x): x is number => x !== undefined) : pilot.get(edge) ?? [];
+    const m = l.kind === 'lane' ? /^s(\d+)\./.exec(l.id) : null;
+    const edge = m ? src.strips[Number(m[1])] : undefined;
+    const framed = edge === undefined ? undefined : src.frameEdges.get(edge);
+    const cands = edge === undefined ? [] : framed ? framed.map((k) => keys.get(k)).filter((x): x is number => x !== undefined) : pilot.get(edge) ?? [];
     const cuts = cands.length > 1 && edge !== undefined ? cutsFor(edge, cands) : [];
     // the cut points this lane piece passes (within 8 m, away from its own ends), as [segment, t]
     const at: { seg: number; t: number; x: number; y: number; z: number }[] = [];

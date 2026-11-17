@@ -194,15 +194,15 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
       under.tiles.push({ tile: `${t.tx}_${t.tz}`, points: u.points, first: u.list });
     }
   }
-  // the design piece of every built lane piece: the strips of the two lane models and the frame's repaired graph
+  // the design piece of every built lane piece: the strips of the one lane model and the one graph (P2-243); an edge
+  // with a way of the final road map ("frame/<piece>") is a road of the design, every other a road of the pilot's map data
   const stage = (name: string, file: string): string => path.join(root, (districts.stages[name] as unknown as { dataDir: string }).dataDir, file);
-  const pilotStage = (def as unknown as { joins: string }).joins;
   const stripEdges = (file: string): string[] => (fs.existsSync(file) ? readJson<{ strips: { edge: string }[] }>(file).strips.map((s) => s.edge) : []);
-  const frameGraph = stage('frame', 'graph_repaired.json');
-  const frameEdges = new Map((fs.existsSync(frameGraph) ? readJson<{ edges: { id: string; pieces: { way: string }[] }[] }>(frameGraph).edges : []).map((e) => [e.id, e.pieces.map((p) => p.way.replace(/^frame\//, ''))]));
+  const frameEdgeFile = stage('frame', 'frame_edges.json');
+  const frameEdges = new Map<string, string[]>(fs.existsSync(frameEdgeFile) ? Object.entries(readJson<{ edges: Record<string, string[]> }>(frameEdgeFile).edges) : []);
   const pieces = (net as unknown as { pieces: DesignPiece[] }).pieces;
   const offset0: P2 = offset;
-  const laneSrc = { pilotStrips: stripEdges(stage(pilotStage, 'lanes.json')), frameStrips: stripEdges(stage('frame', 'lanes.json')), frameEdges, offset: offset0 };
+  const laneSrc = { strips: stripEdges(stage('frame', 'lanes.json')), frameEdges, offset: offset0 };
   // a lane piece that runs from an open piece of its road into a shut one is cut there
   const tileLanes = worldLanes(decoded);
   const lanes = splitAtStatusCuts(tileLanes, pieces, laneSrc);
@@ -243,7 +243,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     c.pairs += q.pairs;
   }
   const seams: SeamResult & { _doc: string; byClass: typeof byClass } = {
-    _doc: `See-through seams of the whole tile set, frame and pilot (tools/bake/tile/seams.ts; one place alone: node tools/bake/report/seams.mjs <x> <z>; the whole set: node tools/bake/report/seamscan.mjs). pairs: neighbouring points of a ${seamAll.cellM} m grid of the lowest surface that looks up, ${seamAll.minM} m or more apart in height (under a roof: up to the roof), with no face between them: a player sees under the ground or into a slot there. sites: the pairs joined into places (world metres), the largest first. byClass: the places by their two surfaces (low | high) and the step. Gate FRAME-20.seams holds the count at harness/data/seam_baseline.json; the target is 0.`,
+    _doc: `See-through seams of the whole tile set (tools/bake/tile/seams.ts; one place alone: node tools/bake/report/seams.mjs <x> <z>; the whole set: node tools/bake/report/seamscan.mjs). pairs: neighbouring points of a ${seamAll.cellM} m grid of the lowest surface that looks up, ${seamAll.minM} m or more apart in height (under a roof: up to the roof), with no face between them: a player sees under the ground or into a slot there. sites: the pairs joined into places (world metres), the largest first. byClass: the places by their two surfaces (low | high) and the step. Gate FRAME-20.seams holds the count at harness/data/seam_baseline.json; the target is 0.`,
     ...seamAll, all: undefined, byClass,
   };
   const blocks = readJson<{ blocks: { id: string; tiles: string[] }[] }>(path.join(root, 'harness', 'design', 'map', 'block_sheet.json')).blocks;
@@ -285,7 +285,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     if (builtKeys.size) for (const [k, pi] of framePieceKeys(pieces)) {
       const p = pieces[pi] as DesignPiece;
       if (builtKeys.has(k) || (p.status !== 'open' && p.status !== 'drive')) continue;
-      for (const q of [p.pts[0], p.pts[p.pts.length - 1]] as [number, number][]) listedEnds.push({ x: q[0] * 1000 + offset.x, z: -q[1] * 1000 + offset.z, reason: `the design's ${p.src} ${k} lies inside the pilot and is not built (the pilot is not rebuilt in the grey test): the roads it joins are cut here` });
+      for (const q of [p.pts[0], p.pts[p.pts.length - 1]] as [number, number][]) listedEnds.push({ x: q[0] * 1000 + offset.x, z: -q[1] * 1000 + offset.z, reason: `the design's ${p.src} ${k} lies inside the pilot and is not built (the one bake takes the pilot's 2D graph as the pilot stage made it): the roads it joins are cut here` });
     }
   }
   // the layer as the data gives it, then a gate at every mouth of a shut road that it leaves open (rule 22.6)
@@ -361,14 +361,14 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
 
 function gapRec(g: GapResult): GapResult & { _doc: string } {
   return {
-    _doc: `Ground gaps inside the map edge (tools/bake/frame/groundgaps.ts): points of a ${g.cellM} m grid of the whole tile set (frame and pilot), inside the edge of roads/edge.json, with no drawn face or no collider face that looks up within ${g.tolM} m of them in plan: a hole to fall through or to see through. sites: the points joined into places (world metres), the largest first. missingTiles: tile squares that reach inside the edge and have no tile. Must be 0 (gate FRAME-19.ground_gaps).`,
+    _doc: `Ground gaps inside the map edge (tools/bake/frame/groundgaps.ts): points of a ${g.cellM} m grid of the whole tile set, inside the edge of roads/edge.json, with no drawn face or no collider face that looks up within ${g.tolM} m of them in plan: a hole to fall through or to see through. sites: the points joined into places (world metres), the largest first. missingTiles: tile squares that reach inside the edge and have no tile. Must be 0 (gate FRAME-19.ground_gaps).`,
     ...g,
   };
 }
 
 function underRec(u: { points: number; tiles: { tile: string; points: number; first: unknown[] }[] }): Record<string, unknown> {
   return {
-    _doc: `Road faces (road, joint, gore, parking) more than ${ROAD_UNDER_GROUND_M} m under the ground face at the same point, with no ceiling or deck underside over them, on a ${CELL} m grid of every tile (frame and pilot): the ground was not cut or filled to the road. Must be 0.`,
+    _doc: `Road faces (road, joint, gore, parking) more than ${ROAD_UNDER_GROUND_M} m under the ground face at the same point, with no ceiling or deck underside over them, on a ${CELL} m grid of every tile: the ground was not cut or filled to the road. Must be 0.`,
     points: u.points, tiles: u.tiles.length, list: u.tiles.sort((a, b) => b.points - a.points).slice(0, 40),
   };
 }

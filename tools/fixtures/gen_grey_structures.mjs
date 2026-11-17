@@ -71,7 +71,15 @@ function barrierOn(pts) {
   return null;
 }
 
-const isFrame = (p) => /^(fs|jf)/.test(p.id);
+// the one lane model (P2-243): a lane "s<strip>.<lane>:<stretch>" is a road of the final road map when its strip's
+// edge is one (data/frame/frame_edges.json), else a road of the pilot's map data; "jf..." is a junction of the design
+const frameEdgeIds = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'frame', 'frame_edges.json'), 'utf8')).edges));
+const frameStrip = (id) => {
+  const m = /^s(\d+)\./.exec(id);
+  const s = m ? lanesFile.strips[Number(m[1])] : null;
+  return s && frameEdgeIds.has(s.edge) ? s : null;
+};
+const isFrame = (p) => /^jf/.test(p.id) || frameStrip(p.id) !== null;
 const usable = (p) => p && p.pts.length >= 2 && allows(p, MODE);
 const prev = new Map();
 for (const p of pieces.values()) for (const n of p.next) {
@@ -79,16 +87,13 @@ for (const p of pieces.values()) for (const n of p.next) {
   if (list) list.push(p.id);
   else prev.set(n, [p.id]);
 }
-/** The strip of a frame lane piece ("fs<strip>.<lane>:<stretch>"), or null for a junction path. */
-const stripOf = (id) => {
-  const m = /^fs(\d+)\./.exec(id);
-  return m ? lanesFile.strips[Number(m[1])] ?? null : null;
-};
-/** The lanes at ground level beside a lane piece: the pieces of the same strip and stretch ("fs<strip>.<lane>:<stretch>"), itself too. */
+/** The strip of a lane piece of the final road map ("s<strip>.<lane>:<stretch>"), or null for a junction path or a pilot road. */
+const stripOf = (id) => frameStrip(id);
+/** The lanes at ground level beside a lane piece: the pieces of the same strip and stretch ("s<strip>.<lane>:<stretch>") of a road of the final road map, itself too. */
 const byStretch = new Map();
 for (const p of pieces.values()) {
-  const m = /^(fs\d+)\.\d+(:\d+)$/.exec(p.id);
-  if (!m || p.kind !== 'lane' || p.layer !== 0 || p.pts.length < 2 || !allows(p, MODE)) continue;
+  const m = /^(s\d+)\.\d+(:\d+)$/.exec(p.id);
+  if (!m || !frameStrip(p.id) || p.kind !== 'lane' || p.layer !== 0 || p.pts.length < 2 || !allows(p, MODE)) continue;
   const key = m[1] + m[2];
   const list = byStretch.get(key);
   if (list) list.push(p.id);
@@ -132,7 +137,7 @@ const nearLanes = (id) => {
   return [...out].sort();
 };
 const siblings = (id) => {
-  const m = /^(fs\d+)\.\d+(:\d+)$/.exec(id);
+  const m = /^(s\d+)\.\d+(:\d+)$/.exec(id);
   return m ? byStretch.get(m[1] + m[2]) ?? [] : [];
 };
 /** The design piece of a strip: its edge id is the piece id, or a chain "<first>~<n>". */

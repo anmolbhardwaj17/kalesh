@@ -21,6 +21,8 @@ import { heightMapSvg, profileSvg } from './render';
 import { solveBlockElevation } from './solve';
 import type { ElevationInput, ElevationResult } from './solve';
 import { SparseSpd } from './sparse';
+import { solveWithLimits } from './multipliers';
+import type { Limit } from './multipliers';
 import { readStructures } from './structures';
 import type { StructureResult } from './structures';
 
@@ -547,5 +549,50 @@ describe('one solve: no steps, no kinks, the same twice', () => {
     const side = profileSvg(b.strips, (strip) => strip.name === 'Flyover', 'Flyover');
     expect(side).toContain('<polyline');
     expect(profileSvg(b.strips, () => false, 'none')).toContain('no road found');
+  });
+});
+
+describe('the first phase round cap (P2-243)', () => {
+  // x0 is pulled to 0 and held by two limits that cannot both hold (x0 >= 1 and x0 <= 0): its multipliers never
+  // settle. x1 is pulled to 10; the second phase caps it at 4.
+  const limits = (): Limit[] => [
+    { kind: 'up', idx: [0], c: [1], bound: 1, mu: 1e5, cap: Infinity, lam: 0, enabled: true },
+    { kind: 'down', idx: [0], c: [-1], bound: 0, mu: 1e5, cap: Infinity, lam: 0, enabled: true },
+    { kind: 'ceiling', idx: [1], c: [-1], bound: -4, mu: 1e5, cap: Infinity, lam: 0, enabled: false },
+  ];
+  const terms = [{ idx: [0], c: [1], target: 0, w: 1 }, { idx: [1], c: [1], target: 10, w: 1 }];
+  const second = (list: Limit[]) => (): number => {
+    (list[2] as Limit).enabled = true;
+    return 1;
+  };
+
+  it('without it two limits that cannot both hold keep the second phase from ever starting', () => {
+    const l = limits();
+    const r = solveWithLimits(2, terms, l, second(l), { tol: 1e-6, maxRounds: 60, innerRounds: 40 });
+    expect(r.converged).toBe(false);
+    expect(l[2]?.enabled).toBe(false);
+    expect(r.x[1]).toBeCloseTo(10, 6);
+  });
+
+  it('with it the second phase starts from the answer so far: the ceiling holds', () => {
+    const l = limits();
+    const r = solveWithLimits(2, terms, l, second(l), { tol: 1e-6, maxRounds: 60, innerRounds: 40, firstPhaseRounds: 20 });
+    expect(l[2]?.enabled).toBe(true);
+    expect(r.x[1]).toBeCloseTo(4, 4);
+    expect(r.converged).toBe(false);
+    // the same answer twice
+    const l2 = limits();
+    const r2 = solveWithLimits(2, terms, l2, second(l2), { tol: 1e-6, maxRounds: 60, innerRounds: 40, firstPhaseRounds: 20 });
+    expect(Array.from(r2.x)).toEqual(Array.from(r.x));
+  });
+
+  it('a solve that settles in its first phase is not changed by the cap', () => {
+    const one = (cap?: number): number[] => {
+      const l = [limits()[2] as Limit];
+      const r = solveWithLimits(2, terms, l, () => { (l[0] as Limit).enabled = true; return 1; }, { tol: 1e-6, maxRounds: 60, innerRounds: 40, ...(cap ? { firstPhaseRounds: cap } : {}) });
+      expect(r.converged).toBe(true);
+      return Array.from(r.x);
+    };
+    expect(one(20)).toEqual(one());
   });
 });

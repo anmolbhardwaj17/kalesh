@@ -36,6 +36,12 @@ export interface LoopOptions {
   tol: number;
   maxRounds: number;
   innerRounds: number;
+  /**
+   * The first phase ends after this many rounds even when a multiplier still moves (default: never, the first phase
+   * runs to maxRounds). A whole map has limits that never settle (two limits that cannot both hold: a ramp the design
+   * draws too short); without this the second phase never starts and no deck gets its ceiling (P2-243).
+   */
+  firstPhaseRounds?: number;
   /** Called once a round with the largest multiplier step, the limit that made it and the phase (a dev script prints it). */
   trace?: (round: number, moved: number, limit: Limit | null, phase: number) => void;
 }
@@ -150,6 +156,10 @@ export function solveWithLimits<K extends string>(n: number, terms: readonly Ter
         converged = true;
         break;
       }
+      phase = 1;
+    } else if (phase === 0 && opts.firstPhaseRounds !== undefined && rounds + 1 >= opts.firstPhaseRounds) {
+      // the first phase did not settle in its rounds: the second phase starts from the answer so far
+      secondPhase(x);
       phase = 1;
     }
     x = settle(x);

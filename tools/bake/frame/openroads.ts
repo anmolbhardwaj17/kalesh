@@ -150,3 +150,21 @@ export function dropBollards(t: TileContent, points: readonly [number, number][]
   }
   return n;
 }
+
+/**
+ * The same rule on the bollard mesh before it is cut into tiles (P2-243: one bake, so the lines are taken out at
+ * the source and no tile is written twice). `pos` and `idx` are a triangle list in block metres; `points` the lane
+ * ends in block metres. Returns the mesh without the triangles of the lines at those points and how many went.
+ */
+export function withoutBollardLines<T extends { pos: number[]; nrm: number[]; idx: number[] }>(mesh: T, points: readonly [number, number][]): { mesh: T; triangles: number } {
+  if (!points.length) return { mesh, triangles: 0 };
+  const hit = (v: number): boolean => points.some((p) => Math.hypot(p[0] - (mesh.pos[v * 3] as number), p[1] - (mesh.pos[v * 3 + 2] as number)) < LINE_REACH_M);
+  const idx: number[] = [];
+  let n = 0;
+  for (let k = 0; k + 2 < mesh.idx.length; k += 3) {
+    const tri = [mesh.idx[k] as number, mesh.idx[k + 1] as number, mesh.idx[k + 2] as number];
+    if (tri.some(hit)) n++;
+    else idx.push(...tri);
+  }
+  return n ? { mesh: { ...mesh, idx }, triangles: n } : { mesh, triangles: 0 };
+}
