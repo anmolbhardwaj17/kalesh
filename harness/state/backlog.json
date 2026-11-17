@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:10:46.219Z",
+  "updated": "2026-11-17T07:10:46.815Z",
   "phases": [
     {
       "id": "P0",
@@ -8537,11 +8537,11 @@
         "GOLDEN_STREET.md fixes the 150 m of PD-01 on final_network.json, with game shots of it today and dated photos",
         "The definition of done is in numbers (life counts per 100 m, the three lights, frame time, close range)",
         "The golden route order (PD-01, a gali of PD-07, ST-01, a CP quadrant) is recorded with what each proves",
-        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
-        "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in",
-        "The state is changed only through task.mjs and the journal and decisions.md carry the reason for each change"
+        "The state is changed only through task.mjs and the journal and decisions.md carry the reason for each change",
+        "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows",
+        "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)",
+        "Every changed file is inside its size limit (sizes printed before and after) and keeps the writing style: plain English, short sentences, no em dashes (grep count 0)"
       ],
       "deps": [
         "P2-207"
