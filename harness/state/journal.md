@@ -1666,3 +1666,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 12:41 [P2-187] edited: accept
 - 2026-11-17 12:41 [P2-207] edited: accept
 - 2026-11-17 12:41 [P2-208] edited: accept
+- 2026-11-17 12:41 [P2-209] edited: accept, type planner (+0 lines)
