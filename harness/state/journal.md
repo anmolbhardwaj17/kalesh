@@ -1516,3 +1516,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 12:28 mentor message mmwkccd2l handled: As soon as the template review (P2-229) reports, about 12:45: P2-133 first, then P2-138, then P2-148, one after another in that slot, about 2 h each; all three done by about 19:00.
 - 2026-11-17 12:32 mentor message mmwkchset handled: 7 days: started 2026-11-10 evening; today 2026-11-17. 1319 commits, 160 merged PRs, 161 tasks done.
 - 2026-11-17 12:34 [P2-001] edited: accept, type system (+0 lines)
+- 2026-11-17 12:34 [P2-008] edited: accept
