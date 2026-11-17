@@ -1471,3 +1471,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 05:50 [P2-126] done: task.mjs brief with a curated rule digest under 6 KB and a stamp; briefcheck launch check; 22 tests; quick 12/12. Owner approved the hook.
 - 2026-11-17 06:26 [P2-230] added: Road map repair: 14 blocked flyover and underpass drives, slow climbs and the last seams (type map)
 - 2026-11-17 06:26 [P2-192] partial: Crack filled with a gap gate, underpasses walled, no holes, drive and edges pass; grey_structures has 14 drives blocked by road map faults and 18 slow climbs (P2-230) (follow-up P2-230, lane map)
+- 2026-11-17 06:26 [P2-200] partial closed: Closed: places, map key, buildings key, precision passed; grey_no_holes now ok (0 holes) after P2-192 filled the crack and P2-226/P2-228 fixed stalls and memory.
