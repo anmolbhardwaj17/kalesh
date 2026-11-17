@@ -1821,3 +1821,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 22:07 mentor message mmwkx0lye handled: Misunderstanding from my wording: 'blocked' means the test car could not get through a flyover or ramp, not barrier blocks. Barriers are already placed after the bake by road, as you describe.
 - 2026-11-17 22:09 mentor message mmwkx3571 handled: Not fully known yet: the builder changed the world loading code and regenerated the drive routes, and moved on to the hole check; its own diagnosis comes in its report.
 - 2026-11-17 22:22 mentor message mmwkxks0m handled: Plan listed in the terminal.
+- 2026-11-17 22:54 mentor message mmwkypkou handled: Yes, a fair amount: each update wakes me and resends this long conversation. Offered to cut the watch to results only (pass or fail, new bake).

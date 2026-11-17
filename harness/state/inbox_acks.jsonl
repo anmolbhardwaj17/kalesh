@@ -639,3 +639,4 @@
 {"id":"mmwkx0lye","ts":"2026-11-17T16:37:07.278Z","reply":"Misunderstanding from my wording: 'blocked' means the test car could not get through a flyover or ramp, not barrier blocks. Barriers are already placed after the bake by road, as you describe.","tasks":[],"noPromise":"explanation only"}
 {"id":"mmwkx3571","ts":"2026-11-17T16:39:10.919Z","reply":"Not fully known yet: the builder changed the world loading code and regenerated the drive routes, and moved on to the hole check; its own diagnosis comes in its report.","tasks":[],"noPromise":"status only"}
 {"id":"mmwkxks0m","ts":"2026-11-17T16:52:49.377Z","reply":"Plan listed in the terminal.","tasks":[],"noPromise":"status only"}
+{"id":"mmwkypkou","ts":"2026-11-17T17:24:32.056Z","reply":"Yes, a fair amount: each update wakes me and resends this long conversation. Offered to cut the watch to results only (pass or fail, new bake).","tasks":[],"noPromise":"explanation only"}
