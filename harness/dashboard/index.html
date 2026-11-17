@@ -107,6 +107,10 @@
   .fchip .n { font-family: var(--mono); color: var(--dim); margin-left: 5px; font-size: 11.5px; }
   .fchip.on { border-color: var(--white); color: var(--white); }
   .fchip.zero { opacity: .45; }
+  .ledger > summary { padding: 10px 13px; cursor: pointer; } .ledger p { padding: 0 13px 10px; margin: 6px 0 0; }
+  .ltab-wrap { overflow-x: auto; padding: 0 13px; } table.ltab { border-collapse: collapse; font-size: 12.5px; min-width: 100%; }
+  table.ltab th, table.ltab td { text-align: left; padding: 4px 10px 4px 0; border-top: 1px solid var(--line); white-space: nowrap; font-weight: 400; }
+  table.ltab thead th { color: var(--mute); border-top: 0; } table.ltab td.bad { color: #e8836b; } table.ltab tr.tot th { color: var(--mute); }
   .rtools input[type=search] { font: inherit; font-size: 13px; color: var(--bone); background: var(--night); border: 1px solid var(--line-2); border-radius: 7px; padding: 6px 10px; width: 100%; max-width: 360px; min-width: 0; }
   .rtools input[type=search]:focus { outline: none; border-color: #4a4a4a; }
   details.rclassbox > summary { cursor: pointer; list-style: none; font-size: 12.5px; color: var(--mute); padding: 2px 0 6px; }
@@ -1113,6 +1117,7 @@ const RF = { status: 'not_enforced', cls: '', q: '' };
 async function loadRules() {
   try {
     const r = await fetch('/api/rules', { cache: 'no-store' }); const j = await r.json(); rulesAt = Date.now();
+    try { const l = await fetch('/api/ledger', { cache: 'no-store' }); j.ledger = await l.json(); } catch { j.ledger = null; }
     const sg = JSON.stringify(j); const changed = sg !== rulesSig; rulesSig = sg; rulesData = j;
     if (changed && tab === 'rules') render(true);
   } catch { /* the next state poll retries */ }
@@ -1139,7 +1144,24 @@ function renderRules() {
   const groups = classes.map((c) => `<details class="rgroup" data-key="rg-${esc(c)}" data-group="${esc(c)}"${openDetails.has('rg-' + c) ? ' open' : ''}><summary>${esc(clsWord(c))} <span class="n"></span><span class="parts"></span></summary><div class="rlist">${all.filter((r) => r.class === c).map(ruleLine).join('')}</div></details>`).join('');
   return `<h2>Rules <span class="muted small" style="font-weight:400">${d.total}</span></h2>${howto('rules', 'What the states mean', 'Enforced means a script, scenario, bake gate or critic question checks it. Pending means a backlog task builds the check. Not enforced means only a person reading by eye can catch a break. None of this is a job for you: the grey count on the tab is for Claude.')}
     <div class="rtools"><div class="row" id="rStatus">${stChips}</div><div class="row"><input type="search" id="rulesQ" placeholder="Search rules (id, words, check, task)" value="${esc(RF.q)}" autocomplete="off"><button type="button" id="rExpand" class="fchip">Expand all</button><button type="button" id="rCollapse" class="fchip">Collapse all</button></div><details class="rclassbox" data-key="rclasses"${(openDetails.has('rclasses') || (innerWidth > 640 && !openDetails.has('closed-rclasses'))) ? ' open' : ''}><summary>By class <span class="muted small">${classes.length}</span></summary><div class="row classes" id="rClass">${clChips}</div></details></div>
+    ${ledgerBlock(d.ledger)}
     <div id="rGroups">${groups}</div><div class="rempty" id="rEmpty" hidden>No rule matches. Clear the search or pick another chip.</div>`;
+}
+// The complaint ledger (P2-133): your look complaints by class, how often a class came back each week (target zero),
+// and whether its check caught it on the old build. A repeat in a class with an enforced check opens a bug on the check.
+function ledgerBlock(L) {
+  if (!L) return '';
+  if (L.error) return `<div class="empty">${esc(L.error)}</div>`;
+  const weeks = L.repeats.weeks || [];
+  const rows = Object.entries(L.byClass).sort((a, b) => b[1].complaints - a[1].complaints || a[0].localeCompare(b[0])).map(([c, b]) => {
+    const cells = weeks.map((w) => { const x = (L.repeats.classes[c] || {})[w]; return `<td class="${x && x.repeats ? 'bad' : ''}" title="${x ? esc(x.ids.join(', ')) : ''}">${x ? `${x.repeats}<span class="muted"> of ${x.complaints}</span>` : '<span class="muted">-</span>'}</td>`; }).join('');
+    return `<tr><th>${esc(clsWord(c))}</th>${cells}<td>${b.caught}<span class="muted"> of ${b.complaints}</span></td><td>${b.enforced ? '<span class="chip ok">yes</span>' : '<span class="chip fail">no</span>'}</td></tr>`;
+  }).join('');
+  const tot = weeks.map((w) => `<td class="${L.repeats.total[w] ? 'bad' : ''}"><b>${L.repeats.total[w] || 0}</b></td>`).join('');
+  const st = L.states || {};
+  return `<details class="fold ledger" data-key="ledger"${openDetails.has('closed-ledger') ? '' : ' open'}><summary>Your complaints: repeats per class per week <span class="muted small">${L.complaints} complaints; caught ${st.caught || 0}, missed ${st.missed || 0}, not replayed ${st['not replayed'] || 0}; target zero repeats</span></summary>
+    <div class="ltab-wrap"><table class="ltab"><thead><tr><th>Class</th>${weeks.map((w) => `<th>${esc(w)}</th>`).join('')}<th>Caught</th><th>Check</th></tr></thead><tbody>${rows}<tr class="tot"><th>All classes</th>${tot}<td></td><td></td></tr></tbody></table></div>
+    <p class="muted small">A repeat is a complaint in a class that already had one. Caught means the class's check flagged the build you saw, in the replay. A new complaint in a class with a check opens a priority 1 bug on that check (node harness/bin/ledger.mjs add). The ${L.held.length} tasks held behind the golden street keep their complaints here too.</p></details>`;
 }
 // Apply the chips and the search to the drawn list: hide rows, set counts, open groups that have matches while searching.
 function applyRules() {

@@ -1,49 +1,3142 @@
 {
-  "_doc": "Every owner screenshot complaint about the look of the game, 2026-11-13 to 15 (harness/state/inbox.jsonl, decisions 2026-11-15), as board views (harness/data/benchmark.json). The safeguard replay (node harness/bin/benchmark.mjs replay) shoots each complaint's views on `build`, the newest kept build before its fix (harness/reports/benchmark/builds/<sha>/game, made by benchmark.mjs build <sha>), the critic scores them without this file, and tools/benchmark/board.mjs replayMatch says which view caught it: an auto check named in `auto` failed, or the critic put a line of `lines` under 8 and wrote a finding that matches `match`. `fixed`: the task that fixed it, `fixMerged`: whether that fix is already in `build` (then the replay judges the fixed state; noted in the report). The critic never sees this file. Reel, poster, card and map-inspector notes are not look-of-the-game views (see `notViews`).",
-  "builds": ["1323a11", "a455147", "fcb3c79", "9c96c4d", "90163a9", "346cb17", "2a7fc67"],
+  "_doc": "The complaint ledger (P2-133) over the benchmark board complaints (P2-084). Every owner look complaint of 13 to 15 Nov 2026 (harness/state/inbox.jsonl) with its class (rules.json classes marked [ledger], plus urban_logic, people and look_style), the owner words and screenshot description (the pasted image itself was not kept; the replay shot of the same view in `build` stands for it), its permanent board views (harness/data/benchmark.json: each view has its pose; reel complaints are judged on the rendered cut instead), its rule registry row and the check that should have caught it (`check`, default the row enforced_by). `also`: later messages about the same instance (not repeats). A complaint counts as caught only when its check flagged the old build in the safeguard replay (`replay`, from benchmark.mjs replay or ledger.mjs replay-sync). The replay fields (build, lines, match, auto, fixed, note) are as in P2-084: benchmark.mjs replay shoots each complaint's views on `build`, the critic scores them without this file, and replayMatch says which view caught it. `triage`: every other inbox message of the range with its kind (map, process, cards, request, question, general, reel_plan, bug). `held`: the owner items of the 32 tasks held behind P2-165. Reel, poster and card notes that are not complaints: `notViews` and triage.",
+  "ledger": {
+    "_doc": "The complaint ledger (P2-133, system audit S11): node harness/bin/ledger.mjs (coverage, repeats, held, check, add, replay-sync, cost). range: the owner days whose inbox must be fully covered (IST dates). quick: the permanent views a task re-shoots inside its one verify --quick (the board views named by any complaint or held item that the changed files touch, benchmark.json globs), skip: files that never re-shoot (map data and tooling: the bake gates and the grey test judge them), maxSec: the cap the owner set (5 min), trimmed views are printed; msPerView and bootMs: measured on run cur1 (53 views, 195.6 s, boot 4.4 s, 2026-11-15).",
+    "range": {
+      "from": "2026-11-13",
+      "to": "2026-11-15",
+      "utcOffsetMin": 330
+    },
+    "weekStart": "monday",
+    "quick": {
+      "maxSec": 300,
+      "msPerView": 3690,
+      "bootMs": 4400,
+      "measured": "cur1 2026-11-15: 53 views in 195.6 s, boot 4.4 s",
+      "skip": [
+        "tools/bake/**",
+        "tools/inspector/**",
+        "tools/fixtures/**",
+        "tools/benchmark/**",
+        "game/world/tiles/**",
+        "game/world/test_tiles/**",
+        "game/world/tiles.hash",
+        "game/data/vegetation/**",
+        "data/**",
+        "harness/**",
+        "docs/**",
+        "**/*.test.*",
+        "**/*.md"
+      ]
+    }
+  },
+  "builds": [
+    "1323a11",
+    "a455147",
+    "fcb3c79",
+    "9c96c4d",
+    "90163a9",
+    "346cb17",
+    "2a7fc67"
+  ],
   "complaints": [
-    { "id": "c_tunnel_bars", "note": "a455147 is the first commit of the tunnel attempt the owner saw (about 1.5 hours after his screenshot).", "date": "2026-11-14", "inbox": "mmwg9fjb8", "said": "in tunnel this top tubelight looks off (angled white bars floating under the ceiling)", "views": ["tunnel_inside_d15", "tunnel_deep_d15"], "lines": ["light", "mounting", "game"], "match": "float|angled|tube|fitting|bracket|attach|mount|bar", "build": "a455147", "fixed": "P2-032" },
-    { "id": "c_tunnel_variety", "note": "a455147, the tunnel attempt the owner saw.", "date": "2026-11-14", "inbox": "mmwgaaiq2", "said": "not all tunnels have these flowing vertical lights, some still have old dingy tunnel lights (new LED strips and marigold strings everywhere, blocky mural patches)", "views": ["tunnel_side_d15", "tunnel_deep_d15"], "lines": ["game", "consistency", "wear", "mounting", "light"], "match": "same|identical|uniform|every|generic|variety|dingy|old|new|LED|strip|blocky|patch|mural|marigold|garland", "build": "a455147", "fixed": "P2-074" },
-    { "id": "c_tunnel_pools", "note": "a455147, the tunnel attempt the owner saw.", "date": "2026-11-14", "inbox": "mmwgb2z56", "said": "if it has continuous light then why does the wall glow at intervals, logic problem (blue ceiling)", "views": ["tunnel_inside_d15", "tunnel_deep_d15"], "lines": ["light"], "match": "pool|patch|interval|spaced|uneven|blue|sky|glow|ceiling|band", "build": "a455147", "fixed": "P2-074" },
-    { "id": "c_marigolds", "date": "2026-11-15", "inbox": "decision 2026-11-15 P2-074", "said": "the marigold garlands are a leftover of the inauguration, only near the main tunnel's mouths and a little faded", "views": ["tunnel_deep_d15", "tunnel_inside_d15"], "lines": ["mounting", "game", "wear", "consistency"], "match": "marigold|garland|flower|decor|orange string|repeat", "build": "fcb3c79", "fixed": "P2-074" },
-    { "id": "c_lane_glow", "date": "2026-11-14", "inbox": "mmwgfqfa2", "said": "these lines glow a lot at night, too bright and too sharp (white lane and kerb lines near the tunnel mouth)", "views": ["tunnel_mouth_night_d15", "lamps_cp_night_d15"], "lines": ["light", "material", "wear"], "match": "glow|bright|emissive|sharp|crisp|line|marking|paint|stripe", "build": "a455147", "fixed": "P2-035" },
-    { "id": "c_dusk_flat", "date": "2026-11-14", "inbox": "mmwgf653e", "said": "real light system or fake light (dusk shot: flat blue city, black windows)", "views": ["dusk_cp_d60"], "lines": ["light", "game"], "match": "blue|flat|black|dark window|unlit|no light|lifeless|fake", "build": "1323a11", "fixed": "P2-052" },
-    { "id": "c_signs_ai", "date": "2026-11-14", "inbox": "mmwgo03l0", "said": "decal signs feel so AI; realistic fonts, texture, colours; not all three scripts on every board", "views": ["signs_bazaar_d15", "signs_gbroad_d15"], "lines": ["material", "detail", "game", "wear"], "match": "\\bAI\\b|generated|font|graphic|script|language|lettering|vector|sticker|clip.?art|(board|sign)s? (look|read|are) (clean|plain|fake|generic)", "build": "1323a11", "fixed": "P2-048" },
-    { "id": "c_lamp_bloom", "date": "2026-11-14", "inbox": "mmwgshy5y", "said": "streetlights bloom and spread looks so fake and low quality", "views": ["lamps_ito_night_d60"], "lines": ["light", "game"], "match": "bloom|glow|halo|flare|haze|blob|spread|ellipse|disc|smear|pool", "build": "fcb3c79", "fixed": "P2-075" },
-    { "id": "c_median", "date": "2026-11-14", "inbox": "mmwgugg0c", "said": "these dividers look so wrong (flat green median slab with stepped jagged edges)", "views": ["median_ito_d15", "road_ito_d60"], "lines": ["shape", "material", "detail"], "match": "median|divider|slab|jagged|stepped|green|kerb", "build": "fcb3c79", "fixed": "P2-035" },
-    { "id": "c_yellow_night", "note": "9c96c4d is the street lights attempt the owner screenshotted.", "date": "2026-11-14", "inbox": "mmwgugyma", "said": "don't you think it's too yellow? (whole night scene amber)", "views": ["lamps_cp_night_d15", "lamps_chandni_night_d15", "gali_street_night_d15"], "lines": ["light"], "match": "yellow|amber|orange|sodium|warm|cast|tint|monochrom|one colour", "auto": ["cast"], "build": "9c96c4d", "fixed": "P2-075" },
-    { "id": "c_danny_shoulder", "date": "2026-11-14", "inbox": "mmwgv9bko", "said": "Danny's jacket has this shoulder issue (waving: the shoulder bulges into a hump, the arm hangs from it)", "views": ["danny_back_d2"], "lines": ["shape", "game"], "match": "shoulder|hump|bulge|jacket|arm|deform|lump|pinch", "build": "fcb3c79", "fixed": "P2-081" },
-    { "id": "c_bittu_shoulders", "date": "2026-11-14", "inbox": "mmwgbck9q", "said": "player shoulders feel weird in game, the overall body structure", "views": ["bittu_back_d2"], "lines": ["shape", "game"], "match": "shoulder|body|proportion|posture|hunch|stiff|torso|neck|arm", "build": "fcb3c79", "fixed": "P2-072" },
-    { "id": "c_interior_shelf", "date": "2026-11-14", "inbox": "mmwgvorya", "said": "if I have created those shop inside images why are they not here (a medical store showing a generic shelf of donuts)", "views": ["shop_gali_night_d2", "gali_street_night_d15"], "lines": ["detail", "game", "mounting", "consistency"], "match": "shelf|donut|interior|inside|room|generic|repeat|goods|same|cartoon|flat", "build": "fcb3c79", "fixed": "P2-056" },
-    { "id": "c_doors", "date": "2026-11-14", "inbox": "mmwgvq9lv", "said": "doors look trash and low quality (flat brown door panels with yellow dots, flat pink tiled wall)", "views": ["door_gali_d2", "door_bazaar_d2", "shutter_gali_d2", "gali_street_d15"], "lines": ["material", "detail", "wear", "game"], "match": "flat|door|panel|dot|plain|pink|tile|texture|low.?res|blurry|cheap|untextured", "auto": ["flat"], "build": "fcb3c79", "fixed": "P2-082" },
-    { "id": "c_zfight", "note": "The wall painting and poster cards were on a doors branch shot; fcb3c79 is the nearest main build before the doors and fittings work.", "date": "2026-11-14", "inbox": "mmwgy1xmi", "said": "see z index issues (wall painting overlapping a window with a jagged flickering edge; posters with visible grey backing)", "views": ["walls_ito_d15", "windows_ito_d15"], "lines": ["consistency", "material", "mounting"], "match": "z.?fight|flicker|overlap|clip|backing|card|intersect|jagged|poke|through|coplanar", "auto": ["flicker"], "build": "fcb3c79", "fixed": "P2-095" },
-    { "id": "c_kerb_speckle", "note": "The speckled kerb existed only on the P2-035 branch before its first commit; the nearest kept state (fcb3c79) has the plain kerb from before the road surfaces.", "date": "2026-11-14", "inbox": "mmwgybkzy", "said": "what is wrong with this kerb top, looks like a glitch (black and yellow kerb top covered in per-pixel speckle)", "views": ["kerb_cp_d2", "road_cp_radial_d15"], "lines": ["material", "wear"], "match": "speckle|noise|grain|dither|glitch|pixel|sparkle|shimmer|kerb", "auto": ["speckle"], "build": "fcb3c79", "fixed": "P2-035" },
-    { "id": "c_stairs", "date": "2026-11-14", "inbox": "mmwgycdn5", "said": "logic issue: how can someone go up if this shade covers the stairs (outside staircase running into an awning and a board)", "views": ["stairs_houses_d15", "gali_street_d15"], "lines": ["mounting", "shape"], "match": "stair|awning|blocked|cover|logic|clash|into|reach|access", "build": "fcb3c79", "fixed": null },
-    { "id": "c_pavement", "date": "2026-11-14", "inbox": "mmwgyybj2", "said": "pavement and road merging logic (paver area flush with the road, parking lines on pavers, car shadows with no cars)", "views": ["parking_cp_d15"], "lines": ["mounting", "shape", "light"], "match": "flush|level|paver|parking|bay|line|shadow|no car|merge|edge|kerb", "build": "fcb3c79", "fixed": "P2-038" },
-    { "id": "c_shops_fake", "date": "2026-11-14", "inbox": "mmwh1w7pj", "said": "Janpath and gali shop fronts look so fake", "views": ["shop_janpath_d2", "shop_cp_d2", "shop_chandni_d15"], "lines": ["game", "material", "detail", "consistency"], "match": "fake|flat|plain|printed|cheap|basic|repeat|cardboard|placeholder|shop|interior|photo", "build": "fcb3c79", "fixed": "P2-056" },
-    { "id": "c_precinct_buildings", "date": "2026-11-15", "inbox": "mmwh4j7e5", "said": "buildings inside the India Gate area, which is not allowed; the Lutyens transition should be smooth, not abrupt", "views": ["ig_precinct_d60", "lutyens_d60"], "lines": ["mounting", "game", "consistency"], "match": "building|district|out of place|transition|abrupt|residential|commercial|bazaar|old.?city|tower|apartment", "build": "2a7fc67", "fixed": "P2-021" },
-    { "id": "c_far_blob", "date": "2026-11-15", "inbox": "mmwhoipvm", "said": "main buildings too far, one looks off (Rashtrapati Bhavan a tiny dark blob on the horizon)", "views": ["kp_far_golden_d60"], "lines": ["light", "detail", "game"], "match": "dark|blob|silhouette|haze|horizon|tiny|black|far|distant|end of|vanish", "build": "346cb17", "fixed": "P2-106" },
-    { "id": "c_toy_props", "note": "346cb17 is the India Gate branch commit the owner screenshotted.", "date": "2026-11-15", "inbox": "mmwhomy1p", "said": "what are these fake cycle and all (toy-like tea cycle with octagon wheels, box hedges, a crude barricade and balloons)", "views": ["ig_hexagon_d15"], "lines": ["shape", "detail", "game"], "match": "toy|crude|octag|low.?poly|box|blocky|simple|primitive|cycle|cart|barricade|balloon|placeholder", "build": "346cb17", "fixed": null },
-    { "id": "c_orange_golden", "date": "2026-11-15", "inbox": "mmwhopbn4", "said": "is this sky too orange, colour seems too strong (whole frame orange: sky, arch, paving)", "views": ["ig_walk_golden_d60", "kp_far_golden_d60"], "lines": ["light"], "match": "orange|saturat|strong|grade|tint|cast|monochrom|warm|amber|heavy", "auto": ["cast"], "build": "346cb17", "fixed": "P2-105" },
-    { "id": "c_dotted_shadow", "date": "2026-11-15", "inbox": "mmwhpyfr1", "said": "what is this dotted effect on edges (a tree shadow edge on paving shows a regular dotted halftone pattern)", "views": ["ig_shadow_d15"], "lines": ["light", "material"], "match": "dot|dither|halftone|stipple|pattern|noise|grain|shadow edge|checker|speckle", "auto": ["speckle"], "build": "90163a9", "fixed": "P2-104" },
-    { "id": "c_shiny_road", "date": "2026-11-15", "inbox": "mmwhq5sew", "said": "why is the road too shiny like this at night (glossy asphalt, a big bright glossy pool ahead)", "views": ["road_cp_night_d15", "lamps_cp_night_d15", "tunnel_mouth_night_d15"], "lines": ["material", "light"], "match": "shin|gloss|wet|sheen|reflect|mirror|specular|bright pool|plastic", "auto": ["sheen"], "build": "2a7fc67", "fixed": "P2-105" },
-    { "id": "c_cube_hedges", "note": "346cb17 is the India Gate branch commit the owner screenshotted.", "date": "2026-11-15", "inbox": "mmwhqhnfe", "said": "these bushes will be fixed right (cube hedges, lime-green dots on the paving); an old-city shop building at the edge of the India Gate lawns is wrong for that complex", "views": ["ig_lawns_d15", "ig_precinct_d60", "ig_hexagon_d15"], "lines": ["shape", "game", "mounting"], "match": "cube|box|blocky|lime|dot|hedge|bush|building|old.?city|shop|out of place", "build": "346cb17", "fixed": "P2-021" },
-    { "id": "c_cp_park", "date": "2026-11-15", "inbox": "mmwhsp30v", "said": "why are these random barricades or boundary in the CP park centre (stray black railing segments across the lawn, a blank tan box, almost no trees)", "views": ["cp_park_d15"], "lines": ["mounting", "game", "detail"], "match": "railing|fence|segment|scatter|random|stray|box|blank|empty|bare|tree|barrier", "build": "2a7fc67", "fixed": "P2-111" },
-    { "id": "c_flag", "date": "2026-11-15", "inbox": "mmwhspxdk", "said": "there should be a real flag here and it should blow with the wind, not this flat look (stiff rectangle, Ashoka Chakra a plain blue dot)", "views": ["cp_flag_d60"], "lines": ["shape", "detail", "game"], "match": "flag|stiff|flat|cloth|wind|chakra|rectangle|card|rigid", "build": "2a7fc67", "fixed": "P2-112" },
-    { "id": "c_cp_shops", "date": "2026-11-15", "inbox": "mmwhss416", "said": "proper shop fronts, proper ads on the CP building, the roofline trim; it does not feel clean enough", "views": ["shop_cp_d2", "colonnade_cp_d15", "colonnade_cp_c1"], "lines": ["detail", "game", "material"], "match": "shop|ad|sign|cornice|parapet|roof|trim|plain|bare|empty|flat|clean|blank", "build": "2a7fc67", "fixed": "P2-020" },
-    { "id": "c_board_glow", "date": "2026-11-15", "inbox": "mmwhszu7n", "said": "this board bloom looks weird (a big soft white oval glow on the shop front; the same newspaper board three times on one corner)", "views": ["signs_bazaar_night_d15", "gali_street_night_d15", "signs_paharganj_night_d15"], "lines": ["light", "consistency", "detail"], "match": "oval|bloom|blob|halo|repeat|duplicate|identical|copy|same board|glow (patch|disc|spot)", "build": "2a7fc67", "fixed": "P2-113" },
-    { "id": "c_cars", "date": "2026-11-15", "inbox": "mmwhs4frc", "said": "the cars we have look pathetic, compressed from a good one, broken down; bad at night and by day", "views": ["parked_car_night_d2", "parked_auto_d2"], "lines": ["shape", "detail", "material", "game"], "match": "low.?poly|broken|blocky|crude|compress|artefact|artifact|facet|melt|smear|toy|lump", "build": "2a7fc67", "fixed": null },
-    { "id": "c_tree_tops", "date": "2026-11-15", "inbox": "mmwhskz2t", "said": "the tree should have proper colour, the top looks a little weird; everything should feel put together", "views": ["tree_neem_d15", "kp_walk_d15"], "lines": ["shape", "material", "consistency"], "match": "crown|canopy|top|leaf|leaves|foliage|colour|color|blob|card|flat|clump", "build": "2a7fc67", "fixed": "P2-102" },
-    { "id": "c_water", "date": "2026-11-15", "inbox": "mmwhyquca", "said": "this water looks very fake (flat grey-green plane, flat tan edge strip, no reflections)", "views": ["kp_canal_d15"], "lines": ["material", "light", "game"], "match": "water|reflect|plane|canal|grey|green|flat|opaque|still|mirror", "build": "2a7fc67", "fixed": "P2-116" },
-    { "id": "c_hedges_linear", "date": "2026-11-15", "inbox": "mmwhysvzx", "said": "bushes too straight, two rows, too systematic, zigzag; the line in the paving goes the other way, not following the road; all the trees look exactly the same", "views": ["kp_walk_d15", "ig_lawns_d15"], "lines": ["shape", "mounting", "consistency", "game"], "match": "\\brows?\\b|zigzag|linear|straight|systematic|regular|grid|identical|clone|repeat|band|stripe", "build": "2a7fc67", "fixed": "P2-102" },
-    { "id": "c_floating_bushes", "date": "2026-11-15", "inbox": "mmwhz6d6x", "said": "bushes seem to be floating (median shrubs in the air beside and above the median, not rooted in its soil)", "views": ["median_shrubs_d2", "kp_walk_d15", "median_ito_d15"], "lines": ["mounting"], "match": "float|hover|air|root|gap|detach|above the|levitat|not ground", "build": "2a7fc67", "fixed": "P2-102" },
-    { "id": "c_roads_wd2", "date": "2026-11-14", "inbox": "mmwgkactb", "said": "roads look a little weird, check against Watch Dogs 2", "views": ["road_cp_radial_d15", "road_ito_d60"], "lines": ["material", "wear", "detail"], "match": "asphalt|road|surface|uniform|clean|plain|flat|texture|marking|tarmac", "build": "fcb3c79", "fixed": "P2-035" },
-    { "id": "c_paint_crisp", "date": "2026-11-15", "inbox": "decision 2026-11-15 OWNER_EYE", "said": "nothing painted on a road is crisp: zebras, lane lines and kerb stripes are chipped, faded, uneven; road edges gather dirt", "views": ["road_ito_d60", "road_cp_radial_d15", "tunnel_mouth_night_d15"], "lines": ["wear", "material"], "match": "crisp|clean|perfect|sharp|fresh|new|pristine|zebra|marking|line|stripe|paint|dirt|edge", "build": "fcb3c79", "fixed": "P2-035" },
-    { "id": "c_landmark_close", "date": "2026-11-15", "inbox": "mmwi (owner question on India Gate close up, decision P2-084 close-detail tier)", "said": "if I come close to India Gate, how good does it look? do we have checks for the small things?", "views": ["ig_front_c10", "ig_base_c1"], "lines": ["detail", "material", "wear"], "match": "inscription|letter|carv|flat|panel|joint|plain|smooth|plinth|step|moulding|cornice|detail|texture", "build": "2a7fc67", "fixed": "P2-087" }
+    {
+      "id": "c_tunnel_bars",
+      "note": "a455147 is the first commit of the tunnel attempt the owner saw (about 1.5 hours after his screenshot).",
+      "date": "2026-11-14",
+      "inbox": "mmwg9fjb8",
+      "said": "in tunnel this top tubelight looks off (angled white bars floating under the ceiling)",
+      "views": [
+        "tunnel_inside_d15",
+        "tunnel_deep_d15"
+      ],
+      "lines": [
+        "light",
+        "mounting",
+        "game"
+      ],
+      "match": "float|angled|tube|fitting|bracket|attach|mount|bar",
+      "build": "a455147",
+      "fixed": "P2-032",
+      "class": "floating",
+      "rule": "fittings",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic mounting 5.5",
+          "critic mounting 4"
+        ],
+        "views": [
+          "tunnel_inside_d15__a455147",
+          "tunnel_deep_d15__a455147"
+        ]
+      }
+    },
+    {
+      "id": "c_tunnel_variety",
+      "note": "a455147, the tunnel attempt the owner saw.",
+      "date": "2026-11-14",
+      "inbox": "mmwgaaiq2",
+      "said": "not all tunnels have these flowing vertical lights, some still have old dingy tunnel lights (new LED strips and marigold strings everywhere, blocky mural patches)",
+      "views": [
+        "tunnel_side_d15",
+        "tunnel_deep_d15"
+      ],
+      "lines": [
+        "game",
+        "consistency",
+        "wear",
+        "mounting",
+        "light"
+      ],
+      "match": "same|identical|uniform|every|generic|variety|dingy|old|new|LED|strip|blocky|patch|mural|marigold|garland",
+      "build": "a455147",
+      "fixed": "P2-074",
+      "class": "not_from_photos",
+      "rule": "sb_structure_varieties",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic mounting 5",
+          "critic consistency 3"
+        ],
+        "views": [
+          "tunnel_side_d15__a455147",
+          "tunnel_deep_d15__a455147"
+        ]
+      }
+    },
+    {
+      "id": "c_tunnel_pools",
+      "note": "a455147, the tunnel attempt the owner saw.",
+      "date": "2026-11-14",
+      "inbox": "mmwgb2z56",
+      "said": "if it has continuous light then why does the wall glow at intervals, logic problem (blue ceiling)",
+      "views": [
+        "tunnel_inside_d15",
+        "tunnel_deep_d15"
+      ],
+      "lines": [
+        "light"
+      ],
+      "match": "pool|patch|interval|spaced|uneven|blue|sky|glow|ceiling|band",
+      "build": "a455147",
+      "fixed": "P2-074",
+      "class": "light_logic",
+      "rule": "light_source",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic light 5",
+          "critic light 3"
+        ],
+        "views": [
+          "tunnel_inside_d15__a455147",
+          "tunnel_deep_d15__a455147"
+        ]
+      }
+    },
+    {
+      "id": "c_marigolds",
+      "date": "2026-11-15",
+      "inbox": "mmwgv3c0w",
+      "said": "the marigold garlands are a leftover of the inauguration, only near the main tunnel's mouths and a little faded",
+      "views": [
+        "tunnel_deep_d15",
+        "tunnel_inside_d15"
+      ],
+      "lines": [
+        "mounting",
+        "game",
+        "wear",
+        "consistency"
+      ],
+      "match": "marigold|garland|flower|decor|orange string|repeat",
+      "build": "fcb3c79",
+      "fixed": "P2-074",
+      "class": "urban_logic",
+      "rule": "decor_reason",
+      "note": "inbox was \"decision 2026-11-15 P2-074\"; the owner's own message is mmwgv3c0w (P2-133)",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic mounting 7"
+        ],
+        "views": [
+          "tunnel_inside_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_lane_glow",
+      "date": "2026-11-14",
+      "inbox": "mmwgfqfa2",
+      "said": "these lines glow a lot at night, too bright and too sharp (white lane and kerb lines near the tunnel mouth)",
+      "views": [
+        "tunnel_mouth_night_d15",
+        "lamps_cp_night_d15"
+      ],
+      "lines": [
+        "light",
+        "material",
+        "wear"
+      ],
+      "match": "glow|bright|emissive|sharp|crisp|line|marking|paint|stripe",
+      "build": "a455147",
+      "fixed": "P2-035",
+      "class": "light_logic",
+      "rule": "glow_natural",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic wear 2",
+          "critic light 1.5"
+        ],
+        "views": [
+          "tunnel_mouth_night_d15__a455147",
+          "lamps_cp_night_d15__a455147"
+        ]
+      }
+    },
+    {
+      "id": "c_dusk_flat",
+      "date": "2026-11-14",
+      "inbox": "mmwgf653e",
+      "said": "real light system or fake light (dusk shot: flat blue city, black windows)",
+      "views": [
+        "dusk_cp_d60"
+      ],
+      "lines": [
+        "light",
+        "game"
+      ],
+      "match": "blue|flat|black|dark window|unlit|no light|lifeless|fake",
+      "build": "1323a11",
+      "fixed": "P2-052",
+      "class": "light_logic",
+      "rule": "dusk_life",
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_signs_ai",
+      "date": "2026-11-14",
+      "inbox": "mmwgo03l0",
+      "said": "decal signs feel so AI; realistic fonts, texture, colours; not all three scripts on every board",
+      "views": [
+        "signs_bazaar_d15",
+        "signs_gbroad_d15"
+      ],
+      "lines": [
+        "material",
+        "detail",
+        "game",
+        "wear"
+      ],
+      "match": "\\bAI\\b|generated|font|graphic|script|language|lettering|vector|sticker|clip.?art|(board|sign)s? (look|read|are) (clean|plain|fake|generic)",
+      "build": "1323a11",
+      "fixed": "P2-048",
+      "class": "not_from_photos",
+      "rule": "boards",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic detail 5"
+        ],
+        "views": [
+          "signs_bazaar_d15__1323a11"
+        ]
+      }
+    },
+    {
+      "id": "c_lamp_bloom",
+      "date": "2026-11-14",
+      "inbox": "mmwgshy5y",
+      "said": "streetlights bloom and spread looks so fake and low quality",
+      "views": [
+        "lamps_ito_night_d60"
+      ],
+      "lines": [
+        "light",
+        "game"
+      ],
+      "match": "bloom|glow|halo|flare|haze|blob|spread|ellipse|disc|smear|pool",
+      "build": "fcb3c79",
+      "fixed": "P2-075",
+      "class": "light_logic",
+      "rule": "glow_natural",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic light 5.5"
+        ],
+        "views": [
+          "lamps_ito_night_d60__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_median",
+      "date": "2026-11-14",
+      "inbox": "mmwgugg0c",
+      "said": "these dividers look so wrong (flat green median slab with stepped jagged edges)",
+      "views": [
+        "median_ito_d15",
+        "road_ito_d60"
+      ],
+      "lines": [
+        "shape",
+        "material",
+        "detail"
+      ],
+      "match": "median|divider|slab|jagged|stepped|green|kerb",
+      "build": "fcb3c79",
+      "fixed": "P2-035",
+      "class": "not_from_photos",
+      "rule": "photo_match",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 4.5",
+          "critic shape 6"
+        ],
+        "views": [
+          "median_ito_d15__fcb3c79",
+          "road_ito_d60__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_yellow_night",
+      "note": "9c96c4d is the street lights attempt the owner screenshotted.",
+      "date": "2026-11-14",
+      "inbox": "mmwgugyma",
+      "said": "don't you think it's too yellow? (whole night scene amber)",
+      "views": [
+        "lamps_cp_night_d15",
+        "lamps_chandni_night_d15",
+        "gali_street_night_d15"
+      ],
+      "lines": [
+        "light"
+      ],
+      "match": "yellow|amber|orange|sodium|warm|cast|tint|monochrom|one colour",
+      "auto": [
+        "cast"
+      ],
+      "build": "9c96c4d",
+      "fixed": "P2-075",
+      "class": "light_logic",
+      "rule": "night_colour",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic light 5.5",
+          "auto cast",
+          "critic light 5.5",
+          "auto cast",
+          "critic light 6.5"
+        ],
+        "views": [
+          "lamps_cp_night_d15__9c96c4d",
+          "lamps_chandni_night_d15__9c96c4d",
+          "gali_street_night_d15__9c96c4d"
+        ]
+      }
+    },
+    {
+      "id": "c_danny_shoulder",
+      "date": "2026-11-14",
+      "inbox": "mmwgv9bko",
+      "said": "Danny's jacket has this shoulder issue (waving: the shoulder bulges into a hump, the arm hangs from it)",
+      "views": [
+        "danny_back_d2"
+      ],
+      "lines": [
+        "shape",
+        "game"
+      ],
+      "match": "shoulder|hump|bulge|jacket|arm|deform|lump|pinch",
+      "build": "fcb3c79",
+      "fixed": "P2-081",
+      "class": "people",
+      "rule": "body",
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_bittu_shoulders",
+      "date": "2026-11-14",
+      "inbox": "mmwgbck9q",
+      "said": "player shoulders feel weird in game, the overall body structure",
+      "views": [
+        "bittu_back_d2"
+      ],
+      "lines": [
+        "shape",
+        "game"
+      ],
+      "match": "shoulder|body|proportion|posture|hunch|stiff|torso|neck|arm",
+      "build": "fcb3c79",
+      "fixed": "P2-072",
+      "class": "people",
+      "rule": "body",
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_interior_shelf",
+      "date": "2026-11-14",
+      "inbox": "mmwgvorya",
+      "said": "if I have created those shop inside images why are they not here (a medical store showing a generic shelf of donuts)",
+      "views": [
+        "shop_gali_night_d2",
+        "gali_street_night_d15"
+      ],
+      "lines": [
+        "detail",
+        "game",
+        "mounting",
+        "consistency"
+      ],
+      "match": "shelf|donut|interior|inside|room|generic|repeat|goods|same|cartoon|flat",
+      "build": "fcb3c79",
+      "fixed": "P2-056",
+      "class": "not_from_photos",
+      "rule": "layout",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic detail 6.5",
+          "critic game 7"
+        ],
+        "views": [
+          "shop_gali_night_d2__fcb3c79",
+          "gali_street_night_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_doors",
+      "date": "2026-11-14",
+      "inbox": "mmwgvq9lv",
+      "said": "doors look trash and low quality (flat brown door panels with yellow dots, flat pink tiled wall)",
+      "views": [
+        "door_gali_d2",
+        "door_bazaar_d2",
+        "shutter_gali_d2",
+        "gali_street_d15"
+      ],
+      "lines": [
+        "material",
+        "detail",
+        "wear",
+        "game"
+      ],
+      "match": "flat|door|panel|dot|plain|pink|tile|texture|low.?res|blurry|cheap|untextured",
+      "auto": [
+        "flat"
+      ],
+      "build": "fcb3c79",
+      "fixed": "P2-082",
+      "class": "flat_surface",
+      "rule": "flat_colour",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "auto flat",
+          "critic material 5",
+          "auto flat",
+          "critic material 5",
+          "auto flat",
+          "critic material 5",
+          "critic material 6"
+        ],
+        "views": [
+          "door_gali_d2__fcb3c79",
+          "door_bazaar_d2__fcb3c79",
+          "shutter_gali_d2__fcb3c79",
+          "gali_street_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_zfight",
+      "note": "The wall painting and poster cards were on a doors branch shot; fcb3c79 is the nearest main build before the doors and fittings work.",
+      "date": "2026-11-14",
+      "inbox": "mmwgy1xmi",
+      "said": "see z index issues (wall painting overlapping a window with a jagged flickering edge; posters with visible grey backing)",
+      "views": [
+        "walls_ito_d15",
+        "windows_ito_d15"
+      ],
+      "lines": [
+        "consistency",
+        "material",
+        "mounting"
+      ],
+      "match": "z.?fight|flicker|overlap|clip|backing|card|intersect|jagged|poke|through|coplanar",
+      "auto": [
+        "flicker"
+      ],
+      "build": "fcb3c79",
+      "fixed": "P2-095",
+      "also": [
+        "mmwgyauyd"
+      ],
+      "class": "z_fighting",
+      "rule": "zfight",
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_kerb_speckle",
+      "note": "The speckled kerb existed only on the P2-035 branch before its first commit; the nearest kept state (fcb3c79) has the plain kerb from before the road surfaces.",
+      "date": "2026-11-14",
+      "inbox": "mmwgybkzy",
+      "said": "what is wrong with this kerb top, looks like a glitch (black and yellow kerb top covered in per-pixel speckle)",
+      "views": [
+        "kerb_cp_d2",
+        "road_cp_radial_d15"
+      ],
+      "lines": [
+        "material",
+        "wear"
+      ],
+      "match": "speckle|noise|grain|dither|glitch|pixel|sparkle|shimmer|kerb",
+      "auto": [
+        "speckle"
+      ],
+      "build": "fcb3c79",
+      "fixed": "P2-035",
+      "class": "look_style",
+      "rule": "noise",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 5",
+          "critic material 5.5"
+        ],
+        "views": [
+          "kerb_cp_d2__fcb3c79",
+          "road_cp_radial_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_stairs",
+      "date": "2026-11-14",
+      "inbox": "mmwgycdn5",
+      "said": "logic issue: how can someone go up if this shade covers the stairs (outside staircase running into an awning and a board)",
+      "views": [
+        "stairs_houses_d15",
+        "gali_street_d15"
+      ],
+      "lines": [
+        "mounting",
+        "shape"
+      ],
+      "match": "stair|awning|blocked|cover|logic|clash|into|reach|access",
+      "build": "fcb3c79",
+      "fixed": null,
+      "class": "urban_logic",
+      "rule": "layout",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 6",
+          "critic shape 6"
+        ],
+        "views": [
+          "stairs_houses_d15__fcb3c79",
+          "gali_street_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_pavement",
+      "date": "2026-11-14",
+      "inbox": "mmwgyybj2",
+      "said": "pavement and road merging logic (paver area flush with the road, parking lines on pavers, car shadows with no cars)",
+      "views": [
+        "parking_cp_d15"
+      ],
+      "lines": [
+        "mounting",
+        "shape",
+        "light"
+      ],
+      "match": "flush|level|paver|parking|bay|line|shadow|no car|merge|edge|kerb",
+      "build": "fcb3c79",
+      "fixed": "P2-038",
+      "class": "urban_logic",
+      "rule": "layout",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic mounting 5.5"
+        ],
+        "views": [
+          "parking_cp_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_shops_fake",
+      "date": "2026-11-14",
+      "inbox": "mmwh1w7pj",
+      "said": "Janpath and gali shop fronts look so fake",
+      "views": [
+        "shop_janpath_d2",
+        "shop_cp_d2",
+        "shop_chandni_d15"
+      ],
+      "lines": [
+        "game",
+        "material",
+        "detail",
+        "consistency"
+      ],
+      "match": "fake|flat|plain|printed|cheap|basic|repeat|cardboard|placeholder|shop|interior|photo",
+      "build": "fcb3c79",
+      "fixed": "P2-056",
+      "class": "not_from_photos",
+      "rule": "photo_match",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 4.5",
+          "critic material 5",
+          "critic material 6.5"
+        ],
+        "views": [
+          "shop_janpath_d2__fcb3c79",
+          "shop_cp_d2__fcb3c79",
+          "shop_chandni_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_precinct_buildings",
+      "date": "2026-11-15",
+      "inbox": "mmwh4j7e5",
+      "said": "buildings inside the India Gate area, which is not allowed; the Lutyens transition should be smooth, not abrupt",
+      "views": [
+        "ig_precinct_d60",
+        "lutyens_d60"
+      ],
+      "lines": [
+        "mounting",
+        "game",
+        "consistency"
+      ],
+      "match": "building|district|out of place|transition|abrupt|residential|commercial|bazaar|old.?city|tower|apartment",
+      "build": "2a7fc67",
+      "fixed": "P2-021",
+      "class": "wrong_district",
+      "rule": "district",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic mounting 3"
+        ],
+        "views": [
+          "lutyens_d60__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_far_blob",
+      "date": "2026-11-15",
+      "inbox": "mmwhoipvm",
+      "said": "main buildings too far, one looks off (Rashtrapati Bhavan a tiny dark blob on the horizon)",
+      "views": [
+        "kp_far_golden_d60"
+      ],
+      "lines": [
+        "light",
+        "detail",
+        "game"
+      ],
+      "match": "dark|blob|silhouette|haze|horizon|tiny|black|far|distant|end of|vanish",
+      "build": "346cb17",
+      "fixed": "P2-106",
+      "also": [
+        "mmwhp89ek"
+      ],
+      "class": "light_logic",
+      "rule": "far_haze",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic light 3.5"
+        ],
+        "views": [
+          "kp_far_golden_d60__346cb17"
+        ]
+      }
+    },
+    {
+      "id": "c_toy_props",
+      "note": "346cb17 is the India Gate branch commit the owner screenshotted.",
+      "date": "2026-11-15",
+      "inbox": "mmwhomy1p",
+      "said": "what are these fake cycle and all (toy-like tea cycle with octagon wheels, box hedges, a crude barricade and balloons)",
+      "views": [
+        "ig_hexagon_d15"
+      ],
+      "lines": [
+        "shape",
+        "detail",
+        "game"
+      ],
+      "match": "toy|crude|octag|low.?poly|box|blocky|simple|primitive|cycle|cart|barricade|balloon|placeholder",
+      "build": "346cb17",
+      "fixed": null,
+      "class": "toy_prop",
+      "rule": "toy",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 5"
+        ],
+        "views": [
+          "ig_hexagon_d15__346cb17"
+        ]
+      }
+    },
+    {
+      "id": "c_orange_golden",
+      "date": "2026-11-15",
+      "inbox": "mmwhopbn4",
+      "said": "is this sky too orange, colour seems too strong (whole frame orange: sky, arch, paving)",
+      "views": [
+        "ig_walk_golden_d60",
+        "kp_far_golden_d60"
+      ],
+      "lines": [
+        "light"
+      ],
+      "match": "orange|saturat|strong|grade|tint|cast|monochrom|warm|amber|heavy",
+      "auto": [
+        "cast"
+      ],
+      "build": "346cb17",
+      "fixed": "P2-105",
+      "class": "light_logic",
+      "rule": "golden",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "auto cast",
+          "critic light 7",
+          "auto cast",
+          "critic light 3.5"
+        ],
+        "views": [
+          "ig_walk_golden_d60__346cb17",
+          "kp_far_golden_d60__346cb17"
+        ]
+      }
+    },
+    {
+      "id": "c_dotted_shadow",
+      "date": "2026-11-15",
+      "inbox": "mmwhpyfr1",
+      "said": "what is this dotted effect on edges (a tree shadow edge on paving shows a regular dotted halftone pattern)",
+      "views": [
+        "ig_shadow_d15"
+      ],
+      "lines": [
+        "light",
+        "material"
+      ],
+      "match": "dot|dither|halftone|stipple|pattern|noise|grain|shadow edge|checker|speckle",
+      "auto": [
+        "speckle"
+      ],
+      "build": "90163a9",
+      "fixed": "P2-104",
+      "class": "look_style",
+      "rule": "noise",
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_shiny_road",
+      "date": "2026-11-15",
+      "inbox": "mmwhq5sew",
+      "said": "why is the road too shiny like this at night (glossy asphalt, a big bright glossy pool ahead)",
+      "views": [
+        "road_cp_night_d15",
+        "lamps_cp_night_d15",
+        "tunnel_mouth_night_d15"
+      ],
+      "lines": [
+        "material",
+        "light"
+      ],
+      "match": "shin|gloss|wet|sheen|reflect|mirror|specular|bright pool|plastic",
+      "auto": [
+        "sheen"
+      ],
+      "build": "2a7fc67",
+      "fixed": "P2-105",
+      "also": [
+        "mmwhto791"
+      ],
+      "class": "light_logic",
+      "rule": "road_matte",
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_cube_hedges",
+      "note": "346cb17 is the India Gate branch commit the owner screenshotted.",
+      "date": "2026-11-15",
+      "inbox": "mmwhqhnfe",
+      "said": "these bushes will be fixed right (cube hedges, lime-green dots on the paving); an old-city shop building at the edge of the India Gate lawns is wrong for that complex",
+      "views": [
+        "ig_lawns_d15",
+        "ig_precinct_d60",
+        "ig_hexagon_d15"
+      ],
+      "lines": [
+        "shape",
+        "game",
+        "mounting"
+      ],
+      "match": "cube|box|blocky|lime|dot|hedge|bush|building|old.?city|shop|out of place",
+      "build": "346cb17",
+      "fixed": "P2-021",
+      "class": "toy_prop",
+      "rule": "toy",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 6.5",
+          "critic shape 5"
+        ],
+        "views": [
+          "ig_lawns_d15__346cb17",
+          "ig_hexagon_d15__346cb17"
+        ]
+      }
+    },
+    {
+      "id": "c_cp_park",
+      "date": "2026-11-15",
+      "inbox": "mmwhsp30v",
+      "said": "why are these random barricades or boundary in the CP park centre (stray black railing segments across the lawn, a blank tan box, almost no trees)",
+      "views": [
+        "cp_park_d15"
+      ],
+      "lines": [
+        "mounting",
+        "game",
+        "detail"
+      ],
+      "match": "railing|fence|segment|scatter|random|stray|box|blank|empty|bare|tree|barrier",
+      "build": "2a7fc67",
+      "fixed": "P2-111",
+      "class": "urban_logic",
+      "rule": "layout",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic detail 3"
+        ],
+        "views": [
+          "cp_park_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_flag",
+      "date": "2026-11-15",
+      "inbox": "mmwhspxdk",
+      "said": "there should be a real flag here and it should blow with the wind, not this flat look (stiff rectangle, Ashoka Chakra a plain blue dot)",
+      "views": [
+        "cp_flag_d60"
+      ],
+      "lines": [
+        "shape",
+        "detail",
+        "game"
+      ],
+      "match": "flag|stiff|flat|cloth|wind|chakra|rectangle|card|rigid",
+      "build": "2a7fc67",
+      "fixed": "P2-112",
+      "class": "toy_prop",
+      "rule": "motion",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 5.5"
+        ],
+        "views": [
+          "cp_flag_d60__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_cp_shops",
+      "date": "2026-11-15",
+      "inbox": "mmwhss416",
+      "said": "proper shop fronts, proper ads on the CP building, the roofline trim; it does not feel clean enough",
+      "views": [
+        "shop_cp_d2",
+        "colonnade_cp_d15",
+        "colonnade_cp_c1"
+      ],
+      "lines": [
+        "detail",
+        "game",
+        "material"
+      ],
+      "match": "shop|ad|sign|cornice|parapet|roof|trim|plain|bare|empty|flat|clean|blank",
+      "build": "2a7fc67",
+      "fixed": "P2-020",
+      "class": "half_done",
+      "rule": "finished",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 4.5",
+          "critic material 5.5",
+          "critic material 4.5"
+        ],
+        "views": [
+          "shop_cp_d2__2a7fc67",
+          "colonnade_cp_d15__2a7fc67",
+          "colonnade_cp_c1__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_board_glow",
+      "date": "2026-11-15",
+      "inbox": "mmwhszu7n",
+      "said": "this board bloom looks weird (a big soft white oval glow on the shop front; the same newspaper board three times on one corner)",
+      "views": [
+        "signs_bazaar_night_d15",
+        "gali_street_night_d15",
+        "signs_paharganj_night_d15"
+      ],
+      "lines": [
+        "light",
+        "consistency",
+        "detail"
+      ],
+      "match": "oval|bloom|blob|halo|repeat|duplicate|identical|copy|same board|glow (patch|disc|spot)",
+      "build": "2a7fc67",
+      "fixed": "P2-113",
+      "class": "light_logic",
+      "rule": "glow_natural",
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_cars",
+      "date": "2026-11-15",
+      "inbox": "mmwhs4frc",
+      "said": "the cars we have look pathetic, compressed from a good one, broken down; bad at night and by day",
+      "views": [
+        "parked_car_night_d2",
+        "parked_auto_d2"
+      ],
+      "lines": [
+        "shape",
+        "detail",
+        "material",
+        "game"
+      ],
+      "match": "low.?poly|broken|blocky|crude|compress|artefact|artifact|facet|melt|smear|toy|lump",
+      "build": "2a7fc67",
+      "fixed": null,
+      "class": "toy_prop",
+      "rule": "toy",
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_tree_tops",
+      "date": "2026-11-15",
+      "inbox": "mmwhskz2t",
+      "said": "the tree should have proper colour, the top looks a little weird; everything should feel put together",
+      "views": [
+        "tree_neem_d15",
+        "kp_walk_d15"
+      ],
+      "lines": [
+        "shape",
+        "material",
+        "consistency"
+      ],
+      "match": "crown|canopy|top|leaf|leaves|foliage|colour|color|blob|card|flat|clump",
+      "build": "2a7fc67",
+      "fixed": "P2-102",
+      "class": "not_from_photos",
+      "rule": "photo_match",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 6.5",
+          "critic material 6.5"
+        ],
+        "views": [
+          "tree_neem_d15__2a7fc67",
+          "kp_walk_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_water",
+      "date": "2026-11-15",
+      "inbox": "mmwhyquca",
+      "said": "this water looks very fake (flat grey-green plane, flat tan edge strip, no reflections)",
+      "views": [
+        "kp_canal_d15"
+      ],
+      "lines": [
+        "material",
+        "light",
+        "game"
+      ],
+      "match": "water|reflect|plane|canal|grey|green|flat|opaque|still|mirror",
+      "build": "2a7fc67",
+      "fixed": "P2-116",
+      "class": "flat_surface",
+      "rule": "water",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 3.5"
+        ],
+        "views": [
+          "kp_canal_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_hedges_linear",
+      "date": "2026-11-15",
+      "inbox": "mmwhysvzx",
+      "said": "bushes too straight, two rows, too systematic, zigzag; the line in the paving goes the other way, not following the road; all the trees look exactly the same",
+      "views": [
+        "kp_walk_d15",
+        "ig_lawns_d15"
+      ],
+      "lines": [
+        "shape",
+        "mounting",
+        "consistency",
+        "game"
+      ],
+      "match": "\\brows?\\b|zigzag|linear|straight|systematic|regular|grid|identical|clone|repeat|band|stripe",
+      "build": "2a7fc67",
+      "fixed": "P2-102",
+      "class": "clone_pattern",
+      "rule": "planting",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 7",
+          "critic mounting 7"
+        ],
+        "views": [
+          "kp_walk_d15__2a7fc67",
+          "ig_lawns_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_floating_bushes",
+      "date": "2026-11-15",
+      "inbox": "mmwhz6d6x",
+      "said": "bushes seem to be floating (median shrubs in the air beside and above the median, not rooted in its soil)",
+      "views": [
+        "median_shrubs_d2",
+        "kp_walk_d15",
+        "median_ito_d15"
+      ],
+      "lines": [
+        "mounting"
+      ],
+      "match": "float|hover|air|root|gap|detach|above the|levitat|not ground",
+      "build": "2a7fc67",
+      "fixed": "P2-102",
+      "class": "floating",
+      "rule": "fittings",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic mounting 5",
+          "critic mounting 4.5"
+        ],
+        "views": [
+          "median_shrubs_d2__2a7fc67",
+          "median_ito_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_roads_wd2",
+      "date": "2026-11-14",
+      "inbox": "mmwgkactb",
+      "said": "roads look a little weird, check against Watch Dogs 2",
+      "views": [
+        "road_cp_radial_d15",
+        "road_ito_d60"
+      ],
+      "lines": [
+        "material",
+        "wear",
+        "detail"
+      ],
+      "match": "asphalt|road|surface|uniform|clean|plain|flat|texture|marking|tarmac",
+      "build": "fcb3c79",
+      "fixed": "P2-035",
+      "class": "too_clean",
+      "rule": "wear_soft",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 5.5",
+          "critic material 5.5"
+        ],
+        "views": [
+          "road_cp_radial_d15__fcb3c79",
+          "road_ito_d60__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_paint_crisp",
+      "date": "2026-11-15",
+      "inbox": "mmwgubt0d",
+      "said": "nothing painted on a road is crisp: zebras, lane lines and kerb stripes are chipped, faded, uneven; road edges gather dirt",
+      "views": [
+        "road_ito_d60",
+        "road_cp_radial_d15",
+        "tunnel_mouth_night_d15"
+      ],
+      "lines": [
+        "wear",
+        "material"
+      ],
+      "match": "crisp|clean|perfect|sharp|fresh|new|pristine|zebra|marking|line|stripe|paint|dirt|edge",
+      "build": "fcb3c79",
+      "fixed": "P2-035",
+      "class": "too_clean",
+      "rule": "paint_worn",
+      "note": "inbox was \"decision 2026-11-15 OWNER_EYE\"; the owner's own message is mmwgubt0d (P2-133)",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic wear 5",
+          "critic wear 5",
+          "critic wear 5.5"
+        ],
+        "views": [
+          "road_ito_d60__fcb3c79",
+          "road_cp_radial_d15__fcb3c79",
+          "tunnel_mouth_night_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_landmark_close",
+      "date": "2026-11-15",
+      "inbox": "mmwhzkg9i",
+      "said": "if I come close to India Gate, how good does it look? do we have checks for the small things?",
+      "views": [
+        "ig_front_c10",
+        "ig_base_c1"
+      ],
+      "lines": [
+        "detail",
+        "material",
+        "wear"
+      ],
+      "match": "inscription|letter|carv|flat|panel|joint|plain|smooth|plinth|step|moulding|cornice|detail|texture",
+      "build": "2a7fc67",
+      "fixed": "P2-087",
+      "class": "close_detail",
+      "rule": "close_landmark",
+      "note": "inbox was \"mmwi (owner question on India Gate close up, decision P2-084 close-detail tier)\"; the owner's own message is mmwhzkg9i (P2-133)",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic detail 2",
+          "critic detail 1.5"
+        ],
+        "views": [
+          "ig_front_c10__2a7fc67",
+          "ig_base_c1__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_run_cartoon",
+      "date": "2026-11-14",
+      "inbox": "mmwfdy3cl",
+      "said": "when the player runs it feels cartoonish, not like a real game",
+      "class": "people",
+      "rule": "sb_animation_style",
+      "views": [
+        "bittu_back_d2"
+      ],
+      "lines": [
+        "shape",
+        "game"
+      ],
+      "match": "cartoon|bouncy|stiff|run|stride|gait|animation|toy|floaty",
+      "build": "fcb3c79",
+      "fixed": null,
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_buildings_colourful",
+      "date": "2026-11-14",
+      "inbox": "mmwg42x01",
+      "said": "you are making a lot of colourful buildings; see real images of Chandni Chowk and compare how it really looks (road colour, tiled road)",
+      "class": "not_from_photos",
+      "rule": "wall_colour",
+      "views": [
+        "shop_chandni_d15",
+        "day_chandni_d60"
+      ],
+      "lines": [
+        "material",
+        "game",
+        "consistency"
+      ],
+      "match": "colou?r|bright|saturat|paint|pastel|candy|rainbow|sandstone|asphalt|tile",
+      "build": "fcb3c79",
+      "fixed": null,
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 6.5"
+        ],
+        "views": [
+          "shop_chandni_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_signboards_ai",
+      "date": "2026-11-14",
+      "inbox": "mmwg4h49a",
+      "said": "the shop front signboards look so AI, not realistic; see how real Indian boards look, Hindi and English",
+      "class": "not_from_photos",
+      "rule": "boards",
+      "views": [
+        "signs_bazaar_d15",
+        "signs_gbroad_d15"
+      ],
+      "lines": [
+        "material",
+        "detail",
+        "game"
+      ],
+      "match": "\\bAI\\b|generated|font|lettering|vector|clip.?art|clean|plain|fake|generic",
+      "build": "1323a11",
+      "fixed": "P2-048",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic detail 5"
+        ],
+        "views": [
+          "signs_bazaar_d15__1323a11"
+        ]
+      }
+    },
+    {
+      "id": "c_boards_wear",
+      "date": "2026-11-14",
+      "inbox": "mmwg4k1hj",
+      "said": "boards have wear and tear: rusted, bent, broken, colour coming off",
+      "class": "too_clean",
+      "rule": "wear_soft",
+      "views": [
+        "signs_gbroad_d15",
+        "signs_bazaar_d15"
+      ],
+      "lines": [
+        "wear",
+        "material"
+      ],
+      "match": "clean|new|pristine|wear|rust|fade|bent|weather|crisp|fresh",
+      "build": "1323a11",
+      "fixed": "P2-048",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic wear 4.5",
+          "critic wear 3.5"
+        ],
+        "views": [
+          "signs_gbroad_d15__1323a11",
+          "signs_bazaar_d15__1323a11"
+        ]
+      }
+    },
+    {
+      "id": "c_tunnel_pragati",
+      "date": "2026-11-14",
+      "inbox": "mmwg4z4hn",
+      "said": "from these tunnel walls I have no idea; the Pragati Maidan tunnel is famous and has its own style, take it as the reference",
+      "class": "not_from_photos",
+      "rule": "famous",
+      "views": [
+        "tunnel_inside_d15",
+        "tunnel_side_d15"
+      ],
+      "lines": [
+        "game",
+        "material",
+        "detail"
+      ],
+      "match": "generic|plain|mural|art|style|pragati|famous|bare|reference",
+      "build": "a455147",
+      "note": "The owner saw a wall test before a455147; a455147 is the first kept tunnel build.",
+      "fixed": "P2-074",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic detail 6",
+          "critic detail 6"
+        ],
+        "views": [
+          "tunnel_inside_d15__a455147",
+          "tunnel_side_d15__a455147"
+        ]
+      }
+    },
+    {
+      "id": "c_tunnel_flat",
+      "date": "2026-11-14",
+      "inbox": "mmwgcs5k0",
+      "said": "agreed it is still not right: flat vector murals, flat washed-out plain tunnels, the box auto",
+      "class": "flat_surface",
+      "rule": "flat_colour",
+      "views": [
+        "tunnel_side_d15",
+        "tunnel_deep_d15"
+      ],
+      "lines": [
+        "material",
+        "detail",
+        "game"
+      ],
+      "match": "flat|vector|washed|plain|mural|untextured|box|bare",
+      "build": "a455147",
+      "fixed": "P2-074",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 5",
+          "critic material 3"
+        ],
+        "views": [
+          "tunnel_side_d15__a455147",
+          "tunnel_deep_d15__a455147"
+        ]
+      }
+    },
+    {
+      "id": "c_tunnel_placeholder",
+      "date": "2026-11-14",
+      "inbox": "mmwgfh1j9",
+      "said": "something is wrong here, a test without shading? (tunnel: flat shading, huge grey jet fans hanging low, big red cubes, flat road)",
+      "class": "half_done",
+      "rule": "finished",
+      "views": [
+        "tunnel_inside_d15",
+        "tunnel_deep_d15"
+      ],
+      "lines": [
+        "game",
+        "shape",
+        "material",
+        "mounting"
+      ],
+      "match": "cube|box|placeholder|fan|flat|unshaded|crude|red|block|primitive",
+      "build": "a455147",
+      "fixed": "P2-074",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 6",
+          "critic shape 4"
+        ],
+        "views": [
+          "tunnel_inside_d15__a455147",
+          "tunnel_deep_d15__a455147"
+        ]
+      }
+    },
+    {
+      "id": "c_shop_boxes",
+      "date": "2026-11-14",
+      "inbox": "mmwgfo44t",
+      "also": [
+        "mmwgl2xf3"
+      ],
+      "said": "shop fronts show bright boxes inside, not a little of the inside you would see from outside",
+      "class": "half_done",
+      "rule": "fb_interiors",
+      "views": [
+        "shop_gali_night_d2",
+        "gali_street_night_d15"
+      ],
+      "lines": [
+        "detail",
+        "game",
+        "light"
+      ],
+      "match": "box|bright|glow|interior|inside|room|flat|empty|blank",
+      "build": "fcb3c79",
+      "fixed": "P2-056",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic detail 6.5",
+          "critic light 6"
+        ],
+        "views": [
+          "shop_gali_night_d2__fcb3c79",
+          "gali_street_night_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_leads_anatomy",
+      "date": "2026-11-14",
+      "inbox": "mmwgg4hgm",
+      "also": [
+        "mmwgg72tc"
+      ],
+      "said": "shoulders are wrong on all three leads in game (Danny from behind: shoulders bulged, arms pinned), fine in Mixamo",
+      "class": "people",
+      "rule": "body",
+      "views": [
+        "danny_back_d2",
+        "bittu_back_d2"
+      ],
+      "lines": [
+        "shape",
+        "game"
+      ],
+      "match": "shoulder|hump|bulge|arm|pinch|deform|lump|torso",
+      "build": "fcb3c79",
+      "fixed": "P2-072",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic summary"
+        ],
+        "views": [
+          "bittu_back_d2__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_boards_night",
+      "date": "2026-11-14",
+      "inbox": "mmwgh8doa",
+      "said": "see the boards at night, they look off (signs_paharganj_night)",
+      "class": "light_logic",
+      "rule": "glow_natural",
+      "views": [
+        "signs_paharganj_night_d15",
+        "signs_bazaar_night_d15"
+      ],
+      "lines": [
+        "light",
+        "game"
+      ],
+      "match": "glow|bloom|bright|halo|flat|dark|unlit|blob|oval|emissive",
+      "build": "2a7fc67",
+      "note": "No kept build of the evening of 14 Nov shows the Paharganj boards; 2a7fc67 is the one the replay shot.",
+      "fixed": "P2-075",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic light 7.5",
+          "critic light 7"
+        ],
+        "views": [
+          "signs_paharganj_night_d15__2a7fc67",
+          "signs_bazaar_night_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_boards_basic",
+      "date": "2026-11-14",
+      "inbox": "mmwghefn3",
+      "said": "many boards still look AI-like and basic: hotels have vertical neon ones that flicker; nobody has these plain red boards with text unless branded",
+      "class": "not_from_photos",
+      "rule": "boards",
+      "views": [
+        "signs_paharganj_night_d15",
+        "signs_bazaar_d15"
+      ],
+      "lines": [
+        "detail",
+        "material",
+        "game"
+      ],
+      "match": "plain|basic|simple|\\bAI\\b|generic|red|vertical|neon|text only|flat",
+      "build": "2a7fc67",
+      "fixed": "P2-048",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 7"
+        ],
+        "views": [
+          "signs_paharganj_night_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_tunnel_murals",
+      "date": "2026-11-14",
+      "inbox": "mmwgi9goi",
+      "said": "the left one has murals but the game vibe is so fake: no light, no proper texture, shading or atmosphere",
+      "class": "flat_surface",
+      "rule": "flat_colour",
+      "views": [
+        "tunnel_side_d15",
+        "tunnel_inside_d15"
+      ],
+      "lines": [
+        "material",
+        "light",
+        "game"
+      ],
+      "match": "flat|fake|mural|texture|shading|unlit|vector|plain|sticker",
+      "build": "a455147",
+      "fixed": "P2-074",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 5",
+          "critic material 5"
+        ],
+        "views": [
+          "tunnel_side_d15__a455147",
+          "tunnel_inside_d15__a455147"
+        ]
+      }
+    },
+    {
+      "id": "c_imperfect_streets",
+      "date": "2026-11-15",
+      "inbox": "mmwgv7h2x",
+      "said": "I asked for imperfections in railings, curves, road edges, lines and dust; I only see it in the tunnel, not in the night street view",
+      "class": "too_clean",
+      "rule": "paint_worn",
+      "views": [
+        "road_cp_night_d15",
+        "lamps_cp_night_d15"
+      ],
+      "lines": [
+        "wear",
+        "material"
+      ],
+      "match": "clean|crisp|perfect|sharp|new|dust|dirt|wear|edge|line|paint",
+      "build": "2a7fc67",
+      "fixed": "P2-035",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic wear 4.5",
+          "critic wear 4.5"
+        ],
+        "views": [
+          "road_cp_night_d15__2a7fc67",
+          "lamps_cp_night_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_cp_layout",
+      "date": "2026-11-15",
+      "inbox": "mmwgthwus",
+      "said": "CP has shops on ground and first floor in the game, but in the photos I do not see them, nor the parking: build it from satellite and area photos",
+      "class": "not_from_photos",
+      "rule": "layout",
+      "views": [
+        "colonnade_cp_d15",
+        "parking_cp_d15"
+      ],
+      "lines": [
+        "game",
+        "mounting",
+        "detail"
+      ],
+      "match": "shop|parking|floor|layout|upper|empty|missing|plan",
+      "build": "fcb3c79",
+      "fixed": "P2-078",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic game 4.5"
+        ],
+        "views": [
+          "parking_cp_d15__fcb3c79"
+        ]
+      }
+    },
+    {
+      "id": "c_cp_middle",
+      "date": "2026-11-15",
+      "inbox": "mmwgxirgd",
+      "also": [
+        "mmwgyglgr"
+      ],
+      "said": "the CP Middle Circle side has no pillars (it is the back of the blocks); its roads are too thin (cp_middle_top)",
+      "class": "not_from_photos",
+      "rule": "layout",
+      "views": [
+        "colonnade_cp_d15"
+      ],
+      "fit": "place",
+      "lines": [
+        "game",
+        "shape",
+        "mounting"
+      ],
+      "match": "pillar|colonnade|column|back|middle|narrow|thin",
+      "build": "2a7fc67",
+      "note": "No board view frames the Middle Circle yet; colonnade_cp_d15 shows the colonnade rule. Follow-up: a Middle Circle view.",
+      "fixed": null,
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 5.5"
+        ],
+        "views": [
+          "colonnade_cp_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_colonnade_sharp",
+      "date": "2026-11-15",
+      "inbox": "mmwh1s89r",
+      "said": "CP colonnade at night: so clean and sharp, the sharp ends do not feel real; blend, some dust, like the roads",
+      "class": "too_clean",
+      "rule": "fb_softening",
+      "views": [
+        "colonnade_cp_d15",
+        "colonnade_cp_c1"
+      ],
+      "lines": [
+        "wear",
+        "material",
+        "shape"
+      ],
+      "match": "sharp|clean|crisp|edge|corner|dust|new|pristine|hard",
+      "build": "2a7fc67",
+      "fixed": null,
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic wear 4.5"
+        ],
+        "views": [
+          "colonnade_cp_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_colonnade_narrow",
+      "date": "2026-11-15",
+      "inbox": "mmwh1s89r",
+      "said": "the spacing between the CP pillars is less and the corridor is abrupt (it reads too narrow; the study gives 4 to 5 m deep)",
+      "class": "wrong_scale",
+      "rule": "scale",
+      "views": [
+        "colonnade_cp_d15",
+        "shop_cp_d2"
+      ],
+      "lines": [
+        "size",
+        "shape"
+      ],
+      "match": "narrow|spacing|tight|depth|cramped|close|scale|rhythm",
+      "build": "2a7fc67",
+      "fixed": null,
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic size 7"
+        ],
+        "views": [
+          "shop_cp_d2__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_trees_half",
+      "date": "2026-11-15",
+      "inbox": "mmwhp89ek",
+      "said": "why are we doing this half stuff: we built half of the tree part, not proper",
+      "class": "half_done",
+      "rule": "finished",
+      "views": [
+        "tree_neem_d15",
+        "kp_walk_d15"
+      ],
+      "lines": [
+        "game",
+        "detail",
+        "shape"
+      ],
+      "match": "half|unfinished|basic|simple|card|blob|sparse|placeholder",
+      "build": "2a7fc67",
+      "fixed": "P2-102",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 6.5"
+        ],
+        "views": [
+          "tree_neem_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_props_cheap",
+      "date": "2026-11-15",
+      "inbox": "mmwhsvfq4",
+      "said": "dustbins are just rectangle boxes, the parking booth box looks pathetic; every prop should be validated against its real life version",
+      "class": "toy_prop",
+      "rule": "toy",
+      "views": [
+        "parking_cp_d15",
+        "ig_hexagon_d15"
+      ],
+      "lines": [
+        "shape",
+        "detail",
+        "game"
+      ],
+      "match": "box|bin|booth|crude|primitive|blocky|toy|simple|cheap",
+      "build": "2a7fc67",
+      "fixed": "P2-036",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic shape 5"
+        ],
+        "views": [
+          "ig_hexagon_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_veg_sparse",
+      "date": "2026-11-15",
+      "inbox": "mmwhtnszp",
+      "said": "bushes and trees should be more; the game feels empty and not real; both have low density",
+      "class": "empty",
+      "rule": "empty",
+      "views": [
+        "kp_walk_d15",
+        "ig_lawns_d15",
+        "cp_park_d15"
+      ],
+      "lines": [
+        "detail",
+        "game"
+      ],
+      "match": "sparse|empty|bare|few|density|thin|open|lacks?|no trees",
+      "build": "2a7fc67",
+      "fixed": "P2-102",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic detail 6.5",
+          "critic detail 5",
+          "critic detail 3"
+        ],
+        "views": [
+          "kp_walk_d15__2a7fc67",
+          "ig_lawns_d15__2a7fc67",
+          "cp_park_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_flowers",
+      "date": "2026-11-15",
+      "inbox": "mmwhtnszp",
+      "said": "only some bushes have flowers and only pink; there should be other flower colours",
+      "class": "clone_pattern",
+      "rule": "planting",
+      "views": [
+        "median_shrubs_d2",
+        "ig_lawns_d15"
+      ],
+      "lines": [
+        "material",
+        "consistency"
+      ],
+      "match": "pink|flower|colou?r|same|uniform|one colour|magenta|repeat",
+      "build": "2a7fc67",
+      "fixed": "P2-102",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 4.5"
+        ],
+        "views": [
+          "median_shrubs_d2__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_board_repeat",
+      "date": "2026-11-15",
+      "inbox": "mmwhszu7n",
+      "said": "the same newspaper board appears three times on one corner",
+      "class": "clone_pattern",
+      "rule": "repeat",
+      "views": [
+        "signs_bazaar_night_d15",
+        "gali_street_night_d15"
+      ],
+      "lines": [
+        "consistency",
+        "detail"
+      ],
+      "match": "repeat|duplicate|identical|same board|copy|three|twice|clone",
+      "build": "2a7fc67",
+      "fixed": null,
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_rb_floating",
+      "date": "2026-11-15",
+      "inbox": "mmwhvum7h",
+      "said": "here it seems floating, that is wrong (Rashtrapati Bhavan floats above the horizon at the end of Kartavya Path, a reel frame)",
+      "class": "floating",
+      "rule": "ve_r6_zfight_float_scale",
+      "views": [
+        "kp_far_golden_d60"
+      ],
+      "lines": [
+        "mounting",
+        "light",
+        "game"
+      ],
+      "match": "float|hover|horizon|sky under|gap|base|ground|detach",
+      "build": "2a7fc67",
+      "fixed": "P2-116",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic light 4"
+        ],
+        "views": [
+          "kp_far_golden_d60__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_trees_identical",
+      "date": "2026-11-15",
+      "inbox": "mmwhysvzx",
+      "said": "all the trees look the same, exactly the same",
+      "class": "clone_pattern",
+      "rule": "repeat",
+      "views": [
+        "kp_walk_d15",
+        "tree_neem_d15"
+      ],
+      "lines": [
+        "consistency",
+        "shape"
+      ],
+      "match": "identical|same|clone|repeat|copy|uniform|every tree",
+      "build": "2a7fc67",
+      "fixed": "P2-102",
+      "replay": {
+        "run": "replay1",
+        "caught": false,
+        "by": [],
+        "views": []
+      }
+    },
+    {
+      "id": "c_paving_direction",
+      "date": "2026-11-15",
+      "inbox": "mmwhysvzx",
+      "said": "where I stand the line in the paving looks fake: it goes the other way, not following the road",
+      "class": "urban_logic",
+      "rule": "planting",
+      "views": [
+        "kp_walk_d15"
+      ],
+      "lines": [
+        "mounting",
+        "material"
+      ],
+      "match": "band|stripe|line|paving|across|direction|follow|perpendicular|cream",
+      "build": "2a7fc67",
+      "fixed": "P2-116",
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic material 6.5"
+        ],
+        "views": [
+          "kp_walk_d15__2a7fc67"
+        ]
+      }
+    },
+    {
+      "id": "c_lutyens_buildings",
+      "date": "2026-11-15",
+      "inbox": "mmwhznj8m",
+      "said": "near India Gate, a big area of government buildings, I see old school buildings like near CP or Paharganj; I want the Jaipur House, Hyderabad House look there",
+      "class": "wrong_district",
+      "rule": "district",
+      "views": [
+        "lutyens_d60",
+        "ig_precinct_d60"
+      ],
+      "lines": [
+        "game",
+        "consistency",
+        "mounting"
+      ],
+      "match": "district|old.?city|bazaar|residential|out of place|generic|lutyens|transition|block",
+      "build": "2a7fc67",
+      "fixed": null,
+      "replay": {
+        "run": "replay1",
+        "caught": true,
+        "by": [
+          "critic mounting 3",
+          "critic consistency 6.5"
+        ],
+        "views": [
+          "lutyens_d60__2a7fc67",
+          "ig_precinct_d60__2a7fc67"
+        ]
+      }
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_reel_framing",
+      "date": "2026-11-15",
+      "inbox": "mmwhv10ev",
+      "said": "shorts are too zoomed in, too many transitions; the indicator is crammed, should be a wider frame; the satellite shot is too blurry",
+      "rule": "ci_frame_wider",
+      "reel": "the first sample shorts (2026-11-15)",
+      "class": "reel"
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_reel_text_ai",
+      "date": "2026-11-15",
+      "inbox": "mmwhv1jt7",
+      "said": "the text you have shown looks very AI like",
+      "rule": "ci_little_text",
+      "reel": "the first sample shorts",
+      "class": "reel"
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_reel_captions",
+      "date": "2026-11-15",
+      "inbox": "mmwhvl9gs",
+      "also": [
+        "mmwhvmubi",
+        "mmwhwjb67"
+      ],
+      "said": "looks too cartoony, kiddish colours; captions too rounded, not a modern way to show subtitles",
+      "rule": "ci_type_rejected",
+      "reel": "typo_2, typo_3, typo_4 samples",
+      "class": "reel"
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_reel_title_patch",
+      "date": "2026-11-15",
+      "inbox": "mmwhvu1rx",
+      "said": "font can be smaller, caption is too high, and the darkish patch behind the title looks like a problem",
+      "rule": "ci_text_sizes",
+      "reel": "the thriller title draft",
+      "class": "reel"
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_reel_title_shadow",
+      "date": "2026-11-15",
+      "inbox": "mmwhvw64h",
+      "said": "this text looks weird with this black shadow",
+      "rule": "ci_text_sizes",
+      "reel": "the top-right title with a hard drop shadow",
+      "class": "reel"
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_reel_lowres",
+      "date": "2026-11-15",
+      "inbox": "mmwhvwox0",
+      "said": "the video feels low quality; India Gate looks pixelated and chopped",
+      "rule": "ci_sharp_images",
+      "reel": "the sample frame of India Gate",
+      "class": "reel"
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_reel_wordmark",
+      "date": "2026-11-15",
+      "inbox": "mmwhw0oen",
+      "said": "I do not like that big KALESH text, it can be better",
+      "rule": "ci_fonts",
+      "reel": "the KALESH title draft",
+      "class": "reel"
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_reel_slideshow",
+      "date": "2026-11-15",
+      "inbox": "mmwhw2h5p",
+      "also": [
+        "mmwhwec2l",
+        "mmwhwkika"
+      ],
+      "said": "no need to type the location word by word; the animation is like an image slideshow, four slides left and right",
+      "rule": "ci_titles_cut_in",
+      "reel": "the motion draft",
+      "class": "reel"
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_reel_graphics",
+      "date": "2026-11-15",
+      "inbox": "mmwhwhnz7",
+      "said": "what you have made looks pathetic: the font looks bad, things look bad",
+      "rule": "ci_why_this_layer",
+      "reel": "the Indian retro graphic drafts",
+      "class": "reel"
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_poster_bright",
+      "date": "2026-11-15",
+      "inbox": "mmwhwsec8",
+      "said": "the title poster is too bright for a game with murder and shooting; I want a Mirzapur kind of vibe",
+      "rule": "re_mood_variety",
+      "reel": "the KALESH poster cards",
+      "class": "reel"
+    },
+    {
+      "views": [],
+      "lines": [],
+      "id": "r_reel_cutouts",
+      "date": "2026-11-15",
+      "inbox": "mmwhzbw45",
+      "said": "if you put cutouts like this better not at all: lead cutouts on an India Gate reel, white background and outline",
+      "rule": "ci_no_sticker",
+      "reel": "the motion sample contact sheet",
+      "class": "reel"
+    }
   ],
   "notViews": [
-    { "id": "n_map_widths", "date": "2026-11-13", "inbox": "mmweug9vp", "said": "road thick then immediately thin near India Gate (map)", "checkedBy": "map repair road width continuity rule (P1-046) and the map inspector, not a board view" },
-    { "id": "n_reels", "date": "2026-11-15", "inbox": "mmwhv10ev, mmwhvl9gs, mmwhzbw45 and others", "said": "reel framing, typography, cutouts, slideshow feel", "checkedBy": "reel review (director and editor agents, REELS.md), not the game look" },
-    { "id": "n_cards", "date": "2026-11-13", "inbox": "mmwfbw26s, mmwfcd8ad, mmwgo03l0 (prompt part)", "said": "asset card tools and prompts", "checkedBy": "art director and art reviewer" }
-  ]
+    {
+      "id": "n_map_widths",
+      "date": "2026-11-13",
+      "inbox": "mmweug9vp",
+      "said": "road thick then immediately thin near India Gate (map)",
+      "checkedBy": "map repair road width continuity rule (P1-046) and the map inspector, not a board view"
+    },
+    {
+      "id": "n_reels",
+      "date": "2026-11-15",
+      "inbox": "mmwhv10ev, mmwhvl9gs, mmwhzbw45 and others",
+      "said": "reel framing, typography, cutouts, slideshow feel",
+      "checkedBy": "the reel complaints are ledger entries of class reel (r_*), judged by the reel review (director and editor agents, REELS.md); the rest of the reel talk is triaged reel_plan"
+    },
+    {
+      "id": "n_cards",
+      "date": "2026-11-13",
+      "inbox": "mmwfbw26s, mmwfcd8ad, mmwgo03l0 (prompt part)",
+      "said": "asset card tools and prompts",
+      "checkedBy": "art director and art reviewer"
+    }
+  ],
+  "triage": {
+    "mmwe15kfj": "map",
+    "mmwe1qaz0": "map",
+    "mmwe1qzgh": "map",
+    "mmwe1r98e": "map",
+    "mmwe1rfqq": "map",
+    "mmwe1rsoe": "map",
+    "mmwe1s5ot": "map",
+    "mmwe1sdek": "map",
+    "mmwe1soe4": "map",
+    "mmwe35g93": "map",
+    "mmweueb5z": "map",
+    "mmwfl9tcm": "map",
+    "mmwflag1b": "map",
+    "mmwflbfdw": "map",
+    "mmwg4oz6n": "map: owner remark \"this is map work not done yet\" on a shot of unfinished map work",
+    "mmwgux18j": "map",
+    "mmwgv2d75": "map",
+    "mmwgv4sm0": "map",
+    "mmwgyep8m": "map",
+    "mmwgyk4rk": "map",
+    "mmwgyrqqk": "map",
+    "mmwgyscut": "map",
+    "mmwi13gkr": "map",
+    "mmwi1428a": "map",
+    "mmwi16c34": "map",
+    "mmwi24b6c": "map",
+    "mmwi28rkc": "map",
+    "mmwi2etth": "map",
+    "mmwi2gb4r": "map",
+    "mmwi2jwce": "map",
+    "mmwi2lqnz": "map",
+    "mmwi2nl2v": "map",
+    "mmwi2un7d": "map",
+    "mmwi2wb3x": "map",
+    "mmwi2xt5w": "map",
+    "mmwi4xj0a": "map",
+    "mmwi54czx": "map",
+    "mmwi60gjg": "map",
+    "mmwi61gc6": "map: elevation detail of the map design artifact, not a game frame",
+    "mmwi62xcn": "map",
+    "mmwi63uxg": "map",
+    "mmwe13u5b": "process",
+    "mmwe1nkgl": "process",
+    "mmwe39ix4": "process",
+    "mmwesp2e3": "process",
+    "mmwewut4t": "process",
+    "mmwf3x2zf": "process",
+    "mmwfcg9rd": "process",
+    "mmwfdr9vi": "process",
+    "mmwfdsqwh": "process",
+    "mmwfdv3me": "process",
+    "mmwfgr2xt": "process",
+    "mmwg4w892": "process",
+    "mmwg5cz8m": "process",
+    "mmwg65f13": "process",
+    "mmwgc3dg7": "process",
+    "mmwgd09jj": "process",
+    "mmwgh7myk": "process",
+    "mmwgoktu5": "process",
+    "mmwgtrfc9": "process",
+    "mmwgu504p": "process",
+    "mmwgvwaw3": "process",
+    "mmwhqnt74": "process",
+    "mmwht99sx": "process",
+    "mmwhtlwof": "process",
+    "mmwhtt1pk": "process",
+    "mmwhuyn0i": "process",
+    "mmwhw42sy": "process",
+    "mmwhww2c8": "process",
+    "mmwhwwhxw": "process",
+    "mmwhx0u3x": "process",
+    "mmwhxl6wc": "process",
+    "mmwhxpltb": "process",
+    "mmwhy9etr": "process",
+    "mmwhyuoqt": "process",
+    "mmwhyxd83": "process",
+    "mmwhz8eof": "process",
+    "mmwhzt2om": "process",
+    "mmwhztusm": "process",
+    "mmwhzu9g7": "process",
+    "mmwhzxyby": "process",
+    "mmwi02ncd": "process",
+    "mmwi05c24": "process",
+    "mmwi0ysfi": "process",
+    "mmwi10zkq": "process",
+    "mmwi2ialu": "process",
+    "mmwi2iwm7": "process",
+    "mmwi4d6vz": "process",
+    "mmwi5xfys": "process",
+    "mmwi5y1v2": "process",
+    "mmwepldtx": "cards",
+    "mmwfbuhlq": "cards",
+    "mmwfbyq73": "cards",
+    "mmwg7jwa6": "cards",
+    "mmwg87v8t": "cards",
+    "mmwg8lop4": "cards",
+    "mmwg90jbk": "cards",
+    "mmwg91dx6": "cards",
+    "mmwgb8aym": "cards",
+    "mmwgd7kus": "cards",
+    "mmwgd8etq": "cards",
+    "mmwgde4l8": "cards",
+    "mmwgdkxwu": "cards",
+    "mmwgdopbi": "cards",
+    "mmwgdrdyx": "cards",
+    "mmwge8990": "cards",
+    "mmwgeq2u7": "cards",
+    "mmwgeyjai": "cards",
+    "mmwgf124x": "cards",
+    "mmwgf49fp": "cards",
+    "mmwgfbt9o": "cards",
+    "mmwgfyjfj": "cards",
+    "mmwgh2641": "cards",
+    "mmwgl07b8": "cards",
+    "mmwgl8vq9": "cards",
+    "mmwgxx46r": "cards",
+    "mmwgzxrma": "cards",
+    "mmwh01b5k": "cards",
+    "mmwh1ua42": "cards",
+    "mmwh22tdz": "cards",
+    "mmwhpcqn9": "cards",
+    "mmwhrttn5": "cards",
+    "mmwhrvt3x": "cards",
+    "mmwhrzjhj": "cards",
+    "mmwhs9she": "cards",
+    "mmwhx4ml9": "cards",
+    "mmwhx7z9p": "cards",
+    "mmwhxhber": "cards",
+    "mmwhxhfzh": "cards",
+    "mmwhxjdwq": "cards",
+    "mmwhxje36": "cards",
+    "mmwhxjmx6": "cards",
+    "mmweo8n9b": "request",
+    "mmweot7xu": "request",
+    "mmweukp1n": "request",
+    "mmweuwg9k": "request",
+    "mmwev0b02": "request",
+    "mmweyhk6w": "request",
+    "mmwfdyt5a": "request",
+    "mmwfea7mi": "request",
+    "mmwfelboy": "request",
+    "mmwfldrzw": "request",
+    "mmwgd3bg6": "request",
+    "mmwgy02hs": "request: schools; held item of P2-086",
+    "mmwgy4jmk": "request: recognisable buildings; held item of P2-087",
+    "mmwgykgir": "request",
+    "mmwh420aa": "request: billboards; held item of P2-093",
+    "mmwhp9vcp": "request: building wraps; held item of P2-093",
+    "mmwhsiedr": "request",
+    "mmwht4ecj": "request",
+    "mmwhyexk0": "request",
+    "mmwhyi9mr": "request",
+    "mmwhyjqkb": "request",
+    "mmwi1i5q3": "request",
+    "mmwi1kal4": "request",
+    "mmwg4oluj": "question",
+    "mmwg7upuw": "question",
+    "mmwg8lods": "question",
+    "mmwgdia86": "question",
+    "mmwglbjpn": "question",
+    "mmwgwk7c0": "question",
+    "mmwh18025": "question",
+    "mmwhp8wyl": "question",
+    "mmwhse13t": "question",
+    "mmwhsmpo8": "question",
+    "mmwht6fpa": "question",
+    "mmwht9ng3": "question",
+    "mmwhtcsxq": "question",
+    "mmwhtxc6n": "question",
+    "mmwhyjut1": "question",
+    "mmwhz3nwb": "question",
+    "mmwesq2kl": "general",
+    "mmwesqt61": "general",
+    "mmwessg2d": "general",
+    "mmwex0hnn": "general",
+    "mmwex3jhw": "general",
+    "mmwex4ysd": "general",
+    "mmwfir4cy": "general",
+    "mmwg4rnl5": "general: a standing quality demand (\"where are you leaving things like this\") with no named frame; the half_done rule row",
+    "mmwg4t8mv": "general",
+    "mmwg63tcx": "general",
+    "mmwgb4k2t": "general",
+    "mmwggblcc": "general",
+    "mmwgldug4": "general",
+    "mmwgt77sp": "general",
+    "mmwgtb16z": "general: a worry before any frame (z-fighting); c_zfight is the complaint",
+    "mmwgwp55s": "general",
+    "mmwgxhld7": "general",
+    "mmwgxjrao": "general: boundary walls rule; held item of P2-111 (c_cp_park)",
+    "mmwh1zd0x": "general",
+    "mmwhz4diq": "general",
+    "mmwhphukv": "reel_plan",
+    "mmwhpwj3a": "reel_plan",
+    "mmwhpzja5": "reel_plan",
+    "mmwhq0z1g": "reel_plan",
+    "mmwhq3bwd": "reel_plan",
+    "mmwhq6nyh": "reel_plan",
+    "mmwhqtuk4": "reel_plan",
+    "mmwhtdy66": "reel_plan",
+    "mmwhtf8m1": "reel_plan",
+    "mmwhtgele": "reel_plan",
+    "mmwhth0mz": "reel_plan",
+    "mmwhuxzdk": "reel_plan",
+    "mmwhuyr4x": "reel_plan",
+    "mmwhv3af5": "reel_plan",
+    "mmwhv400f": "reel_plan",
+    "mmwhv7v6k": "reel_plan",
+    "mmwhvf4f4": "reel_plan",
+    "mmwhvnerz": "reel_plan",
+    "mmwhvo3rc": "reel_plan",
+    "mmwhvowhl": "reel_plan",
+    "mmwhvpvrz": "reel_plan",
+    "mmwhvqglp": "reel_plan",
+    "mmwhvr7j4": "reel_plan",
+    "mmwhvrqdf": "reel_plan",
+    "mmwhvwg2o": "reel_plan",
+    "mmwhvx2hs": "reel_plan",
+    "mmwhw1r9e": "reel_plan",
+    "mmwhwmvki": "reel_plan",
+    "mmwhwnmwg": "reel_plan",
+    "mmwhx3q3u": "reel_plan",
+    "mmwhxmtie": "reel_plan",
+    "mmwhxo0w2": "reel_plan",
+    "mmwhze4xp": "reel_plan",
+    "mmwhzfca7": "reel_plan",
+    "mmwi1pwuh": "reel_plan",
+    "mmwi1vqbv": "reel_plan",
+    "mmwhtr76k": "bug: camera does not follow the mouse while driving (a function bug), plus a time of day switch request"
+  },
+  "held": {
+    "_doc": "Every owner complaint and request inside the 32 tasks held behind the golden street gate P2-165 (owner 2026-11-16: none is lost when P2-166 rewrites them). Item: said (the owner words or the task line), by (owner, or check when the task has no owner item: a verifier or critic finding), class (a ledger class), views (board views that show it; fit place = the view frames the place where the item must appear, so its absence shows), complaint (the ledger complaint it is, when it is one), rule (the registry row), inbox (the source message).",
+    "P2-001": {
+      "items": [
+        {
+          "said": "approve the four stylised B sets Anmol already signed; one approved reference per light",
+          "class": "look_style",
+          "views": [
+            "dusk_cp_d60",
+            "day_chandni_d60",
+            "ig_walk_golden_d60",
+            "lamps_cp_night_d15"
+          ],
+          "by": "owner",
+          "rule": "ve_r8_palette_reference"
+        }
+      ]
+    },
+    "P2-014": {
+      "items": [
+        {
+          "said": "city golden: facing the sun the street is washed out by haze and bloom (P1-026 check)",
+          "class": "light_logic",
+          "views": [
+            "ig_walk_golden_d60",
+            "dusk_cp_d60"
+          ],
+          "by": "check",
+          "complaint": "c_orange_golden",
+          "rule": "golden"
+        }
+      ]
+    },
+    "P2-015": {
+      "items": [
+        {
+          "said": "some roads must be realistic: CP circles and radials from photos, peak quality, never empty (Anmol 2026-11-13, 14)",
+          "class": "not_from_photos",
+          "views": [
+            "road_cp_radial_d15",
+            "kerb_cp_d2",
+            "parking_cp_d15"
+          ],
+          "by": "owner",
+          "rule": "photo_match"
+        }
+      ]
+    },
+    "P2-016": {
+      "items": [
+        {
+          "said": "the India Gate hexagon and Kartavya Path read as open lawns with walks, benches and canals",
+          "class": "not_from_photos",
+          "views": [
+            "ig_lawns_d15",
+            "kp_walk_d15",
+            "kp_canal_d15"
+          ],
+          "by": "owner",
+          "rule": "layout"
+        },
+        {
+          "said": "the road near India Gate is thick then immediately thin (map)",
+          "class": "not_from_photos",
+          "views": [
+            "ig_precinct_d60"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "inbox": "mmweug9vp",
+          "rule": "photo_match"
+        }
+      ]
+    },
+    "P2-019": {
+      "items": [
+        {
+          "said": "the Blue Line viaduct and stations from reference variants and kits; no plain box (Anmol 2026-11-13)",
+          "class": "half_done",
+          "views": [
+            "road_ito_d60",
+            "lamps_ito_night_d60"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "rule": "sb_structures_have_kits"
+        }
+      ]
+    },
+    "P2-020": {
+      "items": [
+        {
+          "said": "proper shop fronts and ads on the CP buildings, the ridge line top trim; not clean enough",
+          "class": "half_done",
+          "views": [
+            "shop_cp_d2",
+            "colonnade_cp_d15",
+            "colonnade_cp_c1"
+          ],
+          "by": "owner",
+          "complaint": "c_cp_shops",
+          "rule": "finished"
+        },
+        {
+          "said": "no colonnade on the Middle Circle faces",
+          "class": "not_from_photos",
+          "views": [
+            "colonnade_cp_d15"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "complaint": "c_cp_middle",
+          "rule": "layout"
+        },
+        {
+          "said": "the CP colonnade corridor reads too narrow",
+          "class": "wrong_scale",
+          "views": [
+            "colonnade_cp_d15",
+            "shop_cp_d2"
+          ],
+          "by": "owner",
+          "complaint": "c_colonnade_narrow",
+          "rule": "scale"
+        },
+        {
+          "said": "CP shops and parking as in the photos and satellite",
+          "class": "not_from_photos",
+          "views": [
+            "colonnade_cp_d15",
+            "parking_cp_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_cp_layout",
+          "rule": "layout"
+        },
+        {
+          "said": "the CP area pass includes its institutions (Modern School on Barakhamba Road)",
+          "class": "empty",
+          "views": [
+            "dusk_cp_d60"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "inbox": "mmwgy02hs",
+          "rule": "layout"
+        }
+      ]
+    },
+    "P2-022": {
+      "items": [
+        {
+          "said": "ITO crossing and the W-Point skywalk from the owner photos (white tube arches, fabric roof, piers with black and yellow bases)",
+          "class": "not_from_photos",
+          "views": [
+            "road_ito_d60",
+            "walls_ito_d15"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "rule": "famous"
+        }
+      ]
+    },
+    "P2-023": {
+      "items": [
+        {
+          "said": "compare with how Chandni Chowk looks today, not only its map; facade colours from photos",
+          "class": "not_from_photos",
+          "views": [
+            "day_chandni_d60",
+            "shop_chandni_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_buildings_colourful",
+          "rule": "wall_colour"
+        }
+      ]
+    },
+    "P2-024": {
+      "items": [
+        {
+          "said": "GB Road from the owner photos: dense faded hardware flex boards, jali balconies, wires",
+          "class": "not_from_photos",
+          "views": [
+            "signs_gbroad_d15",
+            "gate_hardware_d2"
+          ],
+          "by": "owner",
+          "rule": "boards"
+        }
+      ]
+    },
+    "P2-029": {
+      "items": [
+        {
+          "said": "a proper metro with at least 2 lines: the Yellow Line station entrances on the footpaths (Rajiv Chowk exits in Central Park)",
+          "class": "half_done",
+          "views": [
+            "cp_park_d15"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "rule": "sb_structures_have_kits"
+        }
+      ]
+    },
+    "P2-030": {
+      "items": [
+        {
+          "said": "a proper flowing water system, hydrologically right by height (the Kartavya Path canals first)",
+          "class": "flat_surface",
+          "views": [
+            "kp_canal_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_water",
+          "rule": "water"
+        }
+      ]
+    },
+    "P2-031": {
+      "items": [
+        {
+          "said": "keep some pedestrian underpasses with their own look and life; no plain box",
+          "class": "half_done",
+          "views": [
+            "road_cp_radial_d15"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "rule": "sb_structures_have_kits"
+        }
+      ]
+    },
+    "P2-036": {
+      "items": [
+        {
+          "said": "dustbins are rectangle boxes, the parking booth looks pathetic; every prop validated against its real version",
+          "class": "toy_prop",
+          "views": [
+            "parking_cp_d15",
+            "ig_hexagon_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_props_cheap",
+          "rule": "toy"
+        },
+        {
+          "said": "toy-like tea cycle, crude barricade (India Gate hexagon)",
+          "class": "toy_prop",
+          "views": [
+            "ig_hexagon_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_toy_props",
+          "rule": "toy"
+        }
+      ]
+    },
+    "P2-040": {
+      "items": [
+        {
+          "said": "there would be something I am missing: find it; emptiness is a blocker",
+          "class": "empty",
+          "views": [
+            "gali_street_d15",
+            "road_cp_radial_d15",
+            "cp_park_d15"
+          ],
+          "by": "owner",
+          "rule": "empty"
+        }
+      ]
+    },
+    "P2-044": {
+      "items": [
+        {
+          "said": "the pedestrian surface comes from photos of each street today (Chandni Chowk: red sandstone wall to wall)",
+          "class": "not_from_photos",
+          "views": [
+            "day_chandni_d60",
+            "shop_chandni_d15"
+          ],
+          "by": "owner",
+          "rule": "photo_match"
+        }
+      ]
+    },
+    "P2-047": {
+      "items": [
+        {
+          "said": "Chandni Chowk as it looks today: sandstone street, carved bollards, planters, heritage lamps",
+          "class": "not_from_photos",
+          "views": [
+            "day_chandni_d60",
+            "lamps_chandni_night_d15"
+          ],
+          "by": "owner",
+          "rule": "photo_match"
+        }
+      ]
+    },
+    "P2-055": {
+      "items": [
+        {
+          "said": "shops feel alive inside: a shopkeeper at the counter, fans, a tube light, a TV glow",
+          "class": "empty",
+          "views": [
+            "shop_gali_night_d2",
+            "gali_street_night_d15"
+          ],
+          "by": "owner",
+          "rule": "fb_interiors"
+        },
+        {
+          "said": "streets are never empty: parked vehicles and people at life points",
+          "class": "empty",
+          "views": [
+            "gali_street_d15",
+            "road_cp_radial_d15"
+          ],
+          "by": "owner",
+          "rule": "empty"
+        }
+      ]
+    },
+    "P2-058": {
+      "items": [
+        {
+          "said": "the flag, trees and cloth move with one wind (a still city reads as a set)",
+          "class": "look_style",
+          "views": [
+            "cp_flag_d60",
+            "tree_neem_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_flag",
+          "rule": "motion"
+        }
+      ]
+    },
+    "P2-085": {
+      "items": [
+        {
+          "said": "tunnel polish: decal patch edges, the repeating mural motif, kerb chips, a lit facet (P2-074 verifier)",
+          "class": "clone_pattern",
+          "views": [
+            "tunnel_side_d15",
+            "tunnel_deep_d15"
+          ],
+          "by": "check",
+          "rule": "repeat"
+        }
+      ]
+    },
+    "P2-086": {
+      "items": [
+        {
+          "said": "do not forget schools (Modern School on Barakhamba Road) and the institutions every area has",
+          "class": "empty",
+          "views": [
+            "dusk_cp_d60"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "inbox": "mmwgy02hs",
+          "rule": "layout"
+        }
+      ]
+    },
+    "P2-087": {
+      "items": [
+        {
+          "said": "recognisable buildings the GTA way: Statesman House, Palika Kendra",
+          "class": "not_from_photos",
+          "views": [
+            "dusk_cp_d60"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "inbox": "mmwgy4jmk",
+          "rule": "famous"
+        },
+        {
+          "said": "landmarks hold up close: India Gate flat panels, no carving or inscriptions",
+          "class": "close_detail",
+          "views": [
+            "ig_front_c10",
+            "ig_base_c1"
+          ],
+          "by": "owner",
+          "complaint": "c_landmark_close",
+          "rule": "close_landmark"
+        },
+        {
+          "said": "Rashtrapati Bhavan a tiny dark blob; North and South Block framing it",
+          "class": "light_logic",
+          "views": [
+            "kp_far_golden_d60"
+          ],
+          "by": "owner",
+          "complaint": "c_far_blob",
+          "rule": "far_haze"
+        }
+      ]
+    },
+    "P2-088": {
+      "items": [
+        {
+          "said": "the board glow is a big soft white oval stamped on the shop front",
+          "class": "light_logic",
+          "views": [
+            "signs_bazaar_night_d15",
+            "gali_street_night_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_board_glow",
+          "rule": "glow_natural"
+        },
+        {
+          "said": "real Delhi nights are full of light sources; the streets read dark and empty between lamps",
+          "class": "light_logic",
+          "views": [
+            "lamps_chandni_night_d15",
+            "lamps_cp_night_d15"
+          ],
+          "by": "owner",
+          "rule": "street_lights"
+        }
+      ]
+    },
+    "P2-091": {
+      "items": [
+        {
+          "said": "nothing painted on a road is crisp; road edges gather dirt",
+          "class": "too_clean",
+          "views": [
+            "road_ito_d60",
+            "road_cp_radial_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_paint_crisp",
+          "rule": "paint_worn"
+        },
+        {
+          "said": "the tunnel grit hash (a row of dots) and the chalky jagged median edge line (P2-035 check)",
+          "class": "look_style",
+          "views": [
+            "tunnel_mouth_night_d15",
+            "median_ito_d15"
+          ],
+          "by": "check",
+          "rule": "noise"
+        }
+      ]
+    },
+    "P2-092": {
+      "items": [
+        {
+          "said": "if I made those shop inside images why are they not here (a medical store with a donut shelf)",
+          "class": "not_from_photos",
+          "views": [
+            "shop_gali_night_d2"
+          ],
+          "by": "owner",
+          "complaint": "c_interior_shelf",
+          "rule": "layout"
+        },
+        {
+          "said": "shop fronts show bright boxes inside",
+          "class": "half_done",
+          "views": [
+            "shop_gali_night_d2",
+            "gali_street_night_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_shop_boxes",
+          "rule": "fb_interiors"
+        }
+      ]
+    },
+    "P2-093": {
+      "items": [
+        {
+          "said": "big billboards: parody films, political parties, invented brands",
+          "class": "empty",
+          "views": [
+            "dusk_cp_d60",
+            "road_ito_d60"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "inbox": "mmwh420aa",
+          "rule": "empty"
+        },
+        {
+          "said": "building wraps: long flex sheets from the terrace on big buildings near main roads, rare",
+          "class": "empty",
+          "views": [
+            "dusk_cp_d60"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "inbox": "mmwhp9vcp",
+          "rule": "empty"
+        }
+      ]
+    },
+    "P2-094": {
+      "items": [
+        {
+          "said": "pavement and road merging logic; CP lawns flat colour, the F band row sparse (P2-038)",
+          "class": "urban_logic",
+          "views": [
+            "parking_cp_d15",
+            "cp_park_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_pavement",
+          "rule": "layout"
+        }
+      ]
+    },
+    "P2-101": {
+      "items": [
+        {
+          "said": "the cars look pathetic, compressed from a good one, broken down, bad at night and by day",
+          "class": "toy_prop",
+          "views": [
+            "parked_car_night_d2",
+            "parked_auto_d2"
+          ],
+          "by": "owner",
+          "complaint": "c_cars",
+          "rule": "toy"
+        },
+        {
+          "said": "cars clash with buildings and parking slots; a parked car can drive out",
+          "class": "urban_logic",
+          "views": [
+            "parking_cp_d15"
+          ],
+          "by": "owner",
+          "inbox": "mmwgxhld7",
+          "rule": "wl_parked"
+        }
+      ]
+    },
+    "P2-102": {
+      "items": [
+        {
+          "said": "bushes and trees should be more; low density",
+          "class": "empty",
+          "views": [
+            "kp_walk_d15",
+            "ig_lawns_d15",
+            "cp_park_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_veg_sparse",
+          "rule": "empty"
+        },
+        {
+          "said": "only some bushes have flowers and only pink",
+          "class": "clone_pattern",
+          "views": [
+            "median_shrubs_d2",
+            "ig_lawns_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_flowers",
+          "rule": "planting"
+        },
+        {
+          "said": "hedges in two zigzag rows, too linear and systematic",
+          "class": "clone_pattern",
+          "views": [
+            "kp_walk_d15",
+            "ig_lawns_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_hedges_linear",
+          "rule": "planting"
+        },
+        {
+          "said": "all the trees look exactly the same",
+          "class": "clone_pattern",
+          "views": [
+            "kp_walk_d15",
+            "tree_neem_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_trees_identical",
+          "rule": "repeat"
+        },
+        {
+          "said": "plants float above the ground (median shrubs)",
+          "class": "floating",
+          "views": [
+            "median_shrubs_d2",
+            "median_ito_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_floating_bushes",
+          "rule": "fittings"
+        },
+        {
+          "said": "the tree should have proper colour, the top looks weird",
+          "class": "not_from_photos",
+          "views": [
+            "tree_neem_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_tree_tops",
+          "rule": "photo_match"
+        }
+      ]
+    },
+    "P2-111": {
+      "items": [
+        {
+          "said": "random barricades or boundary in the CP park centre, a blank box, almost no trees",
+          "class": "urban_logic",
+          "views": [
+            "cp_park_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_cp_park",
+          "rule": "layout"
+        },
+        {
+          "said": "boundary walls proper: combine small walls, no bits of wall standing alone",
+          "class": "urban_logic",
+          "views": [
+            "cp_park_d15",
+            "ig_lawns_d15"
+          ],
+          "by": "owner",
+          "inbox": "mmwgxjrao",
+          "rule": "layout"
+        }
+      ]
+    },
+    "P2-112": {
+      "items": [
+        {
+          "said": "a real Indian flag that blows with the wind, not this flat look; soft from far, clear up close",
+          "class": "toy_prop",
+          "views": [
+            "cp_flag_d60"
+          ],
+          "by": "owner",
+          "complaint": "c_flag",
+          "rule": "motion"
+        }
+      ]
+    },
+    "P2-116": {
+      "items": [
+        {
+          "said": "this water looks very fake",
+          "class": "flat_surface",
+          "views": [
+            "kp_canal_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_water",
+          "rule": "water"
+        },
+        {
+          "said": "the cream band in the paving runs across the walk, not following the road",
+          "class": "urban_logic",
+          "views": [
+            "kp_walk_d15"
+          ],
+          "by": "owner",
+          "complaint": "c_paving_direction",
+          "rule": "planting"
+        },
+        {
+          "said": "Rashtrapati Bhavan seems floating",
+          "class": "floating",
+          "views": [
+            "kp_far_golden_d60"
+          ],
+          "by": "owner",
+          "complaint": "c_rb_floating",
+          "rule": "ve_r6_zfight_float_scale"
+        },
+        {
+          "said": "North and South Block as far landmarks; far landmarks fade, never a dark spot",
+          "class": "light_logic",
+          "views": [
+            "kp_far_golden_d60"
+          ],
+          "by": "owner",
+          "complaint": "c_far_blob",
+          "rule": "far_haze"
+        },
+        {
+          "said": "buildings inside the India Gate precinct, which is not allowed",
+          "class": "wrong_district",
+          "views": [
+            "ig_precinct_d60"
+          ],
+          "by": "owner",
+          "complaint": "c_precinct_buildings",
+          "rule": "district"
+        }
+      ]
+    },
+    "P2-166": {
+      "items": [
+        {
+          "said": "keep the goals of the held tasks: write them as zone tasks, drop none (the replan reads this list)",
+          "class": "half_done",
+          "views": [
+            "gali_street_d15"
+          ],
+          "by": "owner",
+          "fit": "place",
+          "rule": "finished"
+        }
+      ]
+    }
+  }
 }

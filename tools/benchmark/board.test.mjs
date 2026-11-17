@@ -122,7 +122,8 @@ describe('the data files', () => {
   });
   it('every owner complaint names board views, lines, a build and a pattern', () => {
     const ids = new Set(data.views.map((v) => v.id));
-    for (const x of c.complaints) {
+    // reel complaints (class reel, P2-133) are judged on the rendered cut, not on board views
+    for (const x of c.complaints.filter((y) => y.class !== 'reel')) {
       expect(x.views.length, x.id).toBeGreaterThan(0);
       for (const v of x.views) expect(ids.has(v), `${x.id}: ${v}`).toBe(true);
       for (const l of x.lines) expect(LINES).toContain(l);
