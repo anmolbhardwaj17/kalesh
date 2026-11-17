@@ -663,6 +663,9 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
     // 22.6: a gate, or access posts that let the vehicles it allows through)
     const open = Object.entries(built.modes).filter(([, v]) => (v.shutInTheDesign.openMouths?.count ?? 0) > 0);
     check([{ id: 'FRAME-21.shut_mouths', ok: open.length === 0, detail: open.length === 0 ? 'every mouth where a car, an auto or a two-wheeler passes onto a road the design shuts to it has a gate or access posts across it' : `mouths with nothing across them: ${mouthsOf('car')}, ${mouthsOf('auto')}, ${mouthsOf('two_wheeler')}` }]);
+    // the built lanes run the way the design says (P2-218, ROAD_RULES.md 21.5: one rule, tools/bake/roads/sense.mjs)
+    const sense = e.summary['direction'] as { differ: number; pieces: number; carriagewayOfAPair: number; list: { id: string; built: string; design: string }[] };
+    check([{ id: 'FRAME-22.built_sense', ok: sense.differ === 0, detail: sense.differ === 0 ? `the lanes of all ${sense.pieces} drivable pieces of the design run the way the design says (${sense.carriagewayOfAPair} two-way pieces are one carriageway of a pair)` : `${sense.differ} of ${sense.pieces} drivable pieces have lanes that differ from the design's direction: ${sense.list.slice(0, 6).map((q) => `${q.id} ${q.design}, built ${q.built}`).join('; ')}` }]);
   }
   if (heightsOk) {
     const t = report['terrain'] as { gates?: { seamMismatches?: number; groundAboveRoad?: number; groundGapMaxM?: number } } | undefined;

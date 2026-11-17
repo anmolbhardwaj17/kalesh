@@ -153,6 +153,45 @@ describe('the lane walk', () => {
     expect([...r.inMain]).toEqual([1, 1, 1, 1]);
     expect(r.reversed).toEqual([4]);
   });
+  // P2-218, Loha Pul (2063, -4858): a service lane (s1: lane 1 north, lane 2 south) between two junctions whose other
+  // roads are a gated carriageway that arrives (g1, at the north end) and one that leaves (g2, at the south end)
+  it('a junction path out of a lane that is shut leads nothing in: the lane it ends on is turned onto', () => {
+    const lanes3: BuiltLane[] = [
+      piece('s1.1:0', [[2, 0], [2, 100]], ['m1.1:0']),
+      piece('s1.2:0', [[-2, 100], [-2, 0]], ['m2.1:0']),
+      piece('m1.1:0', [[2, 100], [60, 130]], ['m2.1:0']),
+      piece('m2.1:0', [[-2, 0], [2, 0]], ['s1.1:0']),
+      // the gated carriageway arrives at the north junction and its path leads onto the southbound lane
+      piece('g1.1:0', [[-80, 110], [-20, 110]], ['jx.0:0']),
+      piece('jx.0:0', [[-20, 110], [-2, 100]], ['s1.2:0'], { kind: 'path' }),
+    ];
+    const shut = (i: number): boolean => lanes3[i]?.id !== 'g1.1:0';
+    const r = reachOf(buildWalk(lanes3), shut, () => 100);
+    // nothing in use leads onto the southbound lane: the vehicle turns round from the northbound lane's end
+    expect(r.turns.map((t) => [lanes3[t.from]?.id, lanes3[t.to]?.id, t.why])).toContainEqual(['s1.1:0', 's1.2:0', 'noWayIn']);
+    expect(r.inMain[1]).toBe(1);
+    // the same with the last metres of the gated carriageway in use behind its barrier: a lane nothing can enter
+    const tail: BuiltLane[] = lanes3.map((l) => (l.id === 'g1.1:0' ? piece('g1.1:0', [[-24, 110], [-20, 110]], ['jx.0:0']) : l));
+    const r2 = reachOf(buildWalk(tail), () => true, () => 100);
+    expect(r2.turns.map((t) => [tail[t.from]?.id, tail[t.to]?.id, t.why])).toContainEqual(['s1.1:0', 's1.2:0', 'noWayIn']);
+    expect(r2.inMain[1]).toBe(1);
+  });
+  it('a way on that leads only into the stub of a gated one-way road is no way on: the vehicle turns round', () => {
+    const lanes4: BuiltLane[] = [
+      piece('s1.1:0', [[0, 2], [100, 2]], ['jy.0:0']),
+      piece('s1.2:0', [[100, -2], [0, -2]], ['s1.1:0']),
+      piece('jy.0:0', [[100, 2], [110, 10]], ['g2.1:0'], { kind: 'path' }),
+      // 5 m of the gated carriageway between the junction and its barrier
+      piece('g2.1:0', [[110, 10], [115, 10]], []),
+      // the main road that arrives at the junction leads onto the lane back
+      piece('m0.1:0', [[160, -40], [104, -6]], ['s1.2:0']),
+    ];
+    const ends = (r: ReturnType<typeof reachOf>): unknown[] => r.turns.filter((t) => t.why === 'ends').map((t) => [lanes4[t.from]?.id, lanes4[t.to]?.id]);
+    expect(ends(reachOf(buildWalk(lanes4), () => true, () => 100))).toEqual([]);
+    expect(ends(reachOf(buildWalk(lanes4), () => true, () => 100, [], (i) => lanes4[i]?.id === 'g2.1:0'))).toEqual([['s1.1:0', 's1.2:0']]);
+    // only for a lane of an open road: the caller names the lane the vehicle comes from
+    expect(ends(reachOf(buildWalk(lanes4), () => true, () => 100, [], (i, from) => lanes4[i]?.id === 'g2.1:0' && lanes4[from]?.id !== 's1.1:0'))).toEqual([]);
+  });
   it('refuses a link onto a one-way lane that arrives there', () => {
     const wrong: BuiltLane[] = [
       piece('s5.1:0', [[0, 0], [50, 0]], ['s6.2:0'], { both: true, back: [] }),

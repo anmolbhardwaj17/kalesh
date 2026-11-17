@@ -1,6 +1,6 @@
 {
  "_doc": "The photo sweep of the grey test (P2-204, harness/bin/greysweep.mjs --sites): one record per site with the eye level camera (1.6 m over the road, 30 m back, looking at the spot) and the camera from above (70 m up). World metres. Made from grey_structures.json, final_network.json closedArms and the big junctions (8 arms or more, the 40 biggest) of the lane models.",
- "structuresBake": "15b3da885c4f28",
+ "structuresBake": "1135eb92d83ad3",
  "offset": [
   621.6,
   467.2
@@ -10,7 +10,7 @@
   "flyover_end": 60,
   "tunnel_mouth": 24,
   "closed_arm": 12,
-  "big_junction": 38
+  "big_junction": 37
  },
  "sites": [
   {
@@ -1976,7 +1976,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U01a",
-   "label": "U01 Minto Bridge underpass (Vivekanand Marg), carriageway 1 (s4214.3:0), way in",
+   "label": "U01 Minto Bridge underpass (Vivekanand Marg), carriageway 1 (s4207.3:0), way in",
    "at": [
     -81.3,
     213.4,
@@ -1990,7 +1990,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U01b",
-   "label": "U01 Minto Bridge underpass (Vivekanand Marg), carriageway 1 (s4214.3:0), way out",
+   "label": "U01 Minto Bridge underpass (Vivekanand Marg), carriageway 1 (s4207.3:0), way out",
    "at": [
     -11.8,
     215.3,
@@ -2004,7 +2004,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U03a",
-   "label": "U03 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 1 (s4151.1:0), way in",
+   "label": "U03 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 1 (s4144.1:0), way in",
    "at": [
     1700.5,
     209,
@@ -2018,7 +2018,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U04b",
-   "label": "U04 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 2 (s2122.2:0), way out",
+   "label": "U04 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 2 (s2118.2:0), way out",
    "at": [
     1741.6,
     208.3,
@@ -2032,7 +2032,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U05b",
-   "label": "U05 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 3 (s5608.2:2), way out",
+   "label": "U05 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 3 (s5598.2:2), way out",
    "at": [
     1699.6,
     209.9,
@@ -2046,7 +2046,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U07a",
-   "label": "U07 Shyama Prasad Mukherji Marg underpasses, carriageway 1 (s2993.2:0), way in",
+   "label": "U07 Shyama Prasad Mukherji Marg underpasses, carriageway 1 (s2988.2:0), way in",
    "at": [
     1473.4,
     210.6,
@@ -2060,7 +2060,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U07b",
-   "label": "U07 Shyama Prasad Mukherji Marg underpasses, carriageway 1 (s2993.2:0), way out",
+   "label": "U07 Shyama Prasad Mukherji Marg underpasses, carriageway 1 (s2988.2:0), way out",
    "at": [
     1481.6,
     210.7,
@@ -2297,20 +2297,6 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10254996215",
-   "label": "pilot_jn10254996215, 12 arms",
-   "at": [
-    -376.6,
-    215.2,
-    -1018.2
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
    "id": "pilot_jn12145877138",
    "label": "pilot_jn12145877138, 12 arms",
    "at": [
@@ -2325,12 +2311,12 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10255323278",
-   "label": "pilot_jn10255323278, 11 arms",
+   "id": "pilot_jn10254996215",
+   "label": "pilot_jn10254996215, 12 arms",
    "at": [
-    889.1,
-    216.7,
-    -1352.5
+    -376.6,
+    215.2,
+    -1018.2
    ],
    "look": [
     0.6,
@@ -2437,12 +2423,12 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn1863525196",
-   "label": "pilot_jn1863525196, 10 arms",
+   "id": "pilot_jn10254888535",
+   "label": "pilot_jn10254888535, 10 arms",
    "at": [
-    1593.7,
-    209.1,
-    -4979.5
+    240,
+    216.7,
+    -1202.4
    ],
    "look": [
     0.6,
@@ -2451,12 +2437,12 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10254888535",
-   "label": "pilot_jn10254888535, 10 arms",
+   "id": "pilot_jn1863525196",
+   "label": "pilot_jn1863525196, 10 arms",
    "at": [
-    240,
-    216.7,
-    -1202.4
+    1593.7,
+    209.1,
+    -4979.5
    ],
    "look": [
     0.6,
@@ -2479,54 +2465,12 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10255208984",
-   "label": "pilot_jn10255208984, 9 arms",
+   "id": "pilot_jn10255323280",
+   "label": "pilot_jn10255323280, 9 arms",
    "at": [
-    574,
-    214.8,
-    102.2
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "jf10521",
-   "label": "jf10521, 9 arms",
-   "at": [
-    -4810.3,
-    251.6,
-    4090.6
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn10255329802",
-   "label": "pilot_jn10255329802, 9 arms",
-   "at": [
-    844,
-    215.4,
-    -503.5
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn11840767026",
-   "label": "pilot_jn11840767026, 9 arms",
-   "at": [
-    2125.6,
-    209.7,
-    -3728.8
+    889.8,
+    216.7,
+    -1364.5
    ],
    "look": [
     0.6,
@@ -2549,12 +2493,82 @@
   },
   {
    "kind": "big_junction",
+   "id": "pilot_jn10255208984",
+   "label": "pilot_jn10255208984, 9 arms",
+   "at": [
+    574,
+    214.8,
+    102.2
+   ],
+   "look": [
+    0.6,
+    -0.8
+   ]
+  },
+  {
+   "kind": "big_junction",
+   "id": "pilot_jn10255329802",
+   "label": "pilot_jn10255329802, 9 arms",
+   "at": [
+    844,
+    215.4,
+    -503.5
+   ],
+   "look": [
+    0.6,
+    -0.8
+   ]
+  },
+  {
+   "kind": "big_junction",
+   "id": "jf10521",
+   "label": "jf10521, 9 arms",
+   "at": [
+    -4810.3,
+    251.6,
+    4090.6
+   ],
+   "look": [
+    0.6,
+    -0.8
+   ]
+  },
+  {
+   "kind": "big_junction",
+   "id": "pilot_jn11840767026",
+   "label": "pilot_jn11840767026, 9 arms",
+   "at": [
+    2125.6,
+    209.7,
+    -3728.8
+   ],
+   "look": [
+    0.6,
+    -0.8
+   ]
+  },
+  {
+   "kind": "big_junction",
    "id": "pilot_jn12640121735",
    "label": "pilot_jn12640121735, 9 arms",
    "at": [
     1787.7,
     210.3,
     -1173.5
+   ],
+   "look": [
+    0.6,
+    -0.8
+   ]
+  },
+  {
+   "kind": "big_junction",
+   "id": "pilot_jn10254888543",
+   "label": "pilot_jn10254888543, 8 arms",
+   "at": [
+    253.5,
+    215.2,
+    -1326.7
    ],
    "look": [
     0.6,
@@ -2591,40 +2605,40 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn13472808653",
-   "label": "pilot_jn13472808653, 8 arms",
-   "at": [
-    1200.2,
-    218.3,
-    -4018.8
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn10254888543",
-   "label": "pilot_jn10254888543, 8 arms",
-   "at": [
-    253.5,
-    215.2,
-    -1326.7
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
    "id": "pilot_jn10255259267",
    "label": "pilot_jn10255259267, 8 arms",
    "at": [
     833.4,
     215.7,
     -660.6
+   ],
+   "look": [
+    0.6,
+    -0.8
+   ]
+  },
+  {
+   "kind": "big_junction",
+   "id": "pilot_jn12839187380",
+   "label": "pilot_jn12839187380, 8 arms",
+   "at": [
+    -433.8,
+    218.8,
+    -2786.1
+   ],
+   "look": [
+    0.6,
+    -0.8
+   ]
+  },
+  {
+   "kind": "big_junction",
+   "id": "pilot_jn13472808653",
+   "label": "pilot_jn13472808653, 8 arms",
+   "at": [
+    1200.2,
+    218.3,
+    -4018.8
    ],
    "look": [
     0.6,
@@ -2647,54 +2661,26 @@
   },
   {
    "kind": "big_junction",
+   "id": "pilot_jn6979337476",
+   "label": "pilot_jn6979337476, 8 arms",
+   "at": [
+    -424.1,
+    218.5,
+    -2922.8
+   ],
+   "look": [
+    0.6,
+    -0.8
+   ]
+  },
+  {
+   "kind": "big_junction",
    "id": "pilot_jn10248624599",
    "label": "pilot_jn10248624599, 8 arms",
    "at": [
     -651,
     216,
     -1273.3
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn10255292065",
-   "label": "pilot_jn10255292065, 8 arms",
-   "at": [
-    130.8,
-    216.9,
-    -852.4
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn10989266909",
-   "label": "pilot_jn10989266909, 8 arms",
-   "at": [
-    1473.5,
-    211.1,
-    -378.9
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn12865950983",
-   "label": "pilot_jn12865950983, 8 arms",
-   "at": [
-    6.6,
-    215.2,
-    -2275.4
    ],
    "look": [
     0.6,
@@ -2717,6 +2703,20 @@
   },
   {
    "kind": "big_junction",
+   "id": "pilot_jn10255292065",
+   "label": "pilot_jn10255292065, 8 arms",
+   "at": [
+    130.8,
+    216.9,
+    -852.4
+   ],
+   "look": [
+    0.6,
+    -0.8
+   ]
+  },
+  {
+   "kind": "big_junction",
    "id": "pilot_jn3648521280",
    "label": "pilot_jn3648521280, 8 arms",
    "at": [
@@ -2731,12 +2731,12 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn291542988",
-   "label": "pilot_jn291542988, 8 arms",
+   "id": "pilot_jn10989266909",
+   "label": "pilot_jn10989266909, 8 arms",
    "at": [
-    -1313.4,
-    226.2,
-    -3179.4
+    1473.5,
+    211.1,
+    -378.9
    ],
    "look": [
     0.6,
@@ -2745,26 +2745,12 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn2714430457",
-   "label": "pilot_jn2714430457, 8 arms",
+   "id": "pilot_jn11601587787",
+   "label": "pilot_jn11601587787, 8 arms",
    "at": [
-    925.7,
-    218.1,
-    -2766.1
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn13683334003",
-   "label": "pilot_jn13683334003, 8 arms",
-   "at": [
-    -453.2,
-    219.3,
-    -2761.8
+    1698.6,
+    208.7,
+    -293.4
    ],
    "look": [
     0.6,

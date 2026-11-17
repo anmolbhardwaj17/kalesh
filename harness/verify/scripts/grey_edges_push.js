@@ -4,7 +4,8 @@
 // edge wall (sites of kind wall), with real inputs only: full throttle (or a sprint, with a jump just before the
 // barrier) for 4 s of sim from a start on the open side. Pass: nobody gets past the barrier line (the body's ground
 // point never more than 0.5 m past it) at any site. A run that never came within 5 m of its barrier (something else
-// stopped it first: a median, a kerb, a pillar) is listed as `short`, not as a pass of the barrier. Player-height
+// stopped it first: a median, a kerb, a pillar) is listed as `short`, not as a pass of the barrier; a mover that was
+// never within 3 m of the barrier's own height (a door in a tunnel under the road it was staged on) as `other level`. Player-height
 // shots of the four exits and four closed arms: grey_edges_<id>.png. The results are printed (copy them into
 // harness/reports/greytest/edge_reach.json `push` with node tools/bake/sources/frameedges.ts --push <verify report>).
 const S = window.__sim;
@@ -25,6 +26,8 @@ const heading = (d) => Math.atan2(d[0], -d[1]);
 const ready = async (label) => {
   await S.until(() => { const w = D.state().world; return w.ready && w.queue.attach === 0 && w.queue.reading === 0; }, { sim: 40, label });
 };
+/** A mover within this of the barrier's own height is on its level (m). */
+const LEVEL_M = 3;
 const past = (s, p) => (p[0] - s.x) * s.dir[0] + (p[2] - s.z) * s.dir[1];
 const results = [];
 const problems = [];
@@ -63,23 +66,31 @@ try {
       }
       await S.waitSim(0.4);
       const p0 = D.state().player.pos;
-      let worst = past(s, p0);
-      let nearest = Math.abs(worst);
+      // a mover on another level has not met the barrier (P2-218: the steel door in the wall of the Pragati tunnel,
+      // C2074, 6.7 m under the road the walker was staged on): only what happens on the barrier's own level counts
+      const onLevel = (p) => Math.abs(p[1] - s.y) <= LEVEL_M;
+      let met = onLevel(p0);
+      let worst = met ? past(s, p0) : -Infinity;
+      let nearest = met ? Math.abs(worst) : Infinity;
       let jumped = false;
       if (mode === 'foot') { D.input('move_forward', 1); D.input('sprint', 1); } else D.input('throttle', 1);
       // 4 s of sim in steps of 0.1 s
       for (let k = 0; k < 40; k++) {
         await S.waitSim(0.1);
-        const d = past(s, D.state().player.pos);
-        worst = Math.max(worst, d);
-        nearest = Math.min(nearest, Math.abs(d));
+        const pk = D.state().player.pos;
+        const d = past(s, pk);
+        if (onLevel(pk)) {
+          met = true;
+          worst = Math.max(worst, d);
+          nearest = Math.min(nearest, Math.abs(d));
+        }
         if (mode === 'foot' && !jumped && d > -1.2) { jumped = true; D.input('jump', 1); }
       }
       D.input(mode === 'foot' ? 'move_forward' : 'throttle', 0);
       if (mode === 'foot') { D.input('sprint', 0); D.input('jump', 0); }
       const p1 = D.state().player.pos;
-      const r = { site: s.id, kind: s.kind, mode, barrier: s.barrier, startPastM: Math.round(past(s, p0) * 10) / 10, worstPastM: Math.round(worst * 100) / 100, nearestM: Math.round(nearest * 10) / 10, moved: Math.round(Math.hypot(p1[0] - p0[0], p1[2] - p0[2]) * 10) / 10 };
-      r.result = worst > 0.5 ? 'passed through' : nearest > 5 ? 'short' : 'held';
+      const r = { site: s.id, kind: s.kind, mode, barrier: s.barrier, startPastM: Math.round(past(s, p0) * 10) / 10, worstPastM: met ? Math.round(worst * 100) / 100 : null, nearestM: met ? Math.round(nearest * 10) / 10 : null, levelOffM: Math.round((p1[1] - s.y) * 10) / 10, moved: Math.round(Math.hypot(p1[0] - p0[0], p1[2] - p0[2]) * 10) / 10 };
+      r.result = !met ? 'other level' : worst > 0.5 ? 'passed through' : nearest > 5 ? 'short' : 'held';
       results.push(r);
       if (r.result === 'passed through') problems.push(`${mode} got ${r.worstPastM} m past ${s.id} (${s.kind}, ${s.barrier})`);
     }

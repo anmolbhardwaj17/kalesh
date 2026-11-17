@@ -159,6 +159,8 @@ export interface OpenMouth {
 
 /** The part of a shut lane between its mouth and its barrier is at most this long (m); a longer part has its barrier at its far end. */
 export const STUB_M = 50;
+/** A one-way part of a shut road this short between a junction and the barrier across it is a dead end: a way on that leads only into it is no way on (m). */
+export const DEAD_STUB_M = 30;
 /** A gate stands this far inside the shut lane from the end it is entered at (m). */
 export const MOUTH_IN_M = 3;
 
@@ -294,7 +296,7 @@ interface ModeResult {
   open: (i: number) => boolean;
 }
 
-function modeReach(inp: ReachInput, walk: Walk, mode: ReachMode, len: readonly number[], cutEnd: (lane: number) => string | null, outside: readonly boolean[], turnBacks: readonly [number, number][] = []): ModeResult {
+function modeReach(inp: ReachInput, walk: Walk, mode: ReachMode, len: readonly number[], cutEnd: (lane: number) => string | null, outside: readonly boolean[], turnBacks: readonly [number, number][] = [], farCut: readonly boolean[] = []): ModeResult {
   const lanes = walk.lanes;
   const dm = DESIGN_MODE[mode] as string;
   const d = inp.design;
@@ -304,7 +306,11 @@ function modeReach(inp: ReachInput, walk: Walk, mode: ReachMode, len: readonly n
   const use = inp.roads === 'design'
     ? (i: number): boolean => (lanes[i] as BuiltLane).modes.includes(mode) && open(i)
     : (i: number): boolean => (lanes[i] as BuiltLane).modes.includes(mode) && !outside[i];
-  const r = reachOf(walk, use, (i) => len[i] as number, turnBacks);
+  // the stub of a shut one-way road between a junction and its barrier is a dead end: no way on leads into it
+  // (for a vehicle on a lane of a road the design leaves open to it: the last metres of a shut road in front of its
+  // own barrier keep their way on, or the walk would turn onto the part behind the barrier)
+  const stub = (i: number, from: number): boolean => farCut[i] === true && (lanes[i] as BuiltLane).kind === 'lane' && !(lanes[i] as BuiltLane).both && (len[i] as number) <= DEAD_STUB_M && !open(i) && open(from) && pieceOf !== undefined && (pieceOf[from] as number) >= 0;
+  const r = reachOf(walk, use, (i) => len[i] as number, turnBacks, stub);
   const km = (list: number[]): number => r1(list.reduce((n, i) => n + (len[i] as number), 0) / 1000);
   const used = lanes.map((_, i) => i).filter((i) => r.live(i));
   const inMain = used.filter((i) => r.inMain[i]);
@@ -623,13 +629,16 @@ export function reachCheck(inp: ReachInput): Record<string, unknown> {
     const design = inp.design ? { ...inp.design, pieceOf: inp.roads !== 'design' && inp.design.pieceIndex ? inp.design.pieceIndex(c.lanes) : Int32Array.from(c.src, (s) => inp.design?.pieceOf[s] ?? -1) } : undefined;
     // the far end of a lane part that a barrier cut: the site that stands there
     const cutSite = new Map<number, string>();
+    const farCut: boolean[] = c.lanes.map(() => false);
     if (inp.roads !== 'design') c.lanes.forEach((l, i) => {
       // a part of a cut lane: the site at its far end, else at its near end
       if (!(c.src[i - 1] === c.src[i] || c.src[i + 1] === c.src[i])) return;
       const e = endOf(l);
       const s = startOf(l);
-      const q = c.cuts.find((x) => Math.abs(x.x - e.x) < 0.01 && Math.abs(x.z - e.z) < 0.01) ?? c.cuts.find((x) => Math.abs(x.x - s.x) < 0.01 && Math.abs(x.z - s.z) < 0.01);
+      const far = c.cuts.find((x) => Math.abs(x.x - e.x) < 0.01 && Math.abs(x.z - e.z) < 0.01);
+      const q = far ?? c.cuts.find((x) => Math.abs(x.x - s.x) < 0.01 && Math.abs(x.z - s.z) < 0.01);
       if (q) cutSite.set(i, q.site);
+      farCut[i] = far !== undefined;
     });
     const outside = c.lanes.map((l) => !pointInRing(endOf(l), ring) && !pointInRing(startOf(l), ring));
     // at an exit the player is turned back: from every lane the booth row stops onto every lane that leaves the row
@@ -649,7 +658,7 @@ export function reachCheck(inp: ReachInput): Record<string, unknown> {
       });
       for (const a of arrive) for (const b of leave) turnBacks.push([2 * a, 2 * b]);
     }
-    const m = modeReach({ ...inp, grid: g, ...(design ? { design } : {}) }, walk, mode, c.lanes.map(lenOf), (i) => cutSite.get(i) ?? null, outside, turnBacks);
+    const m = modeReach({ ...inp, grid: g, ...(design ? { design } : {}) }, walk, mode, c.lanes.map(lenOf), (i) => cutSite.get(i) ?? null, outside, turnBacks, farCut);
     if (mode === 'car') res['turnBacksAtExits'] = turnBacks.length;
     modes[mode] = m.rec;
     if (mode === 'car') {
