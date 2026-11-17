@@ -1812,3 +1812,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 19:32 mentor message mmwkrhwpc handled: Update table in the terminal.
 - 2026-11-17 19:47 [P2-239] done: Mehmaanpur slips 60 m north with 140 m ramps at four deck ends (T05, T39), NH-48 far foot 145 m ramps (T40); two-level junctions 25 to 19; grey_spot 32/32, grey_drives_spot 4/4; bake twice same hash 07b2daa7d49292; seams 12716 to 10822; bend rule check bentmap.mjs with BENT_MAP B001-B006 read; asset library re-synced to catalog 222; PR 171 merged.
 - 2026-11-17 20:08 mentor message mmwksr88j handled: Cleared N26 (blocks reached by design), N27 (Fable run of P2-243) and N28 (Mehmaanpur slips 60 m north); all three defaults stand.
+- 2026-11-17 20:13 mentor message mmwksyna2 handled: Your words today: at most 2 builders until the grey handover, then 1 builder plus 1 verifier at a time. Right now only 1 builder runs (P2-243).
