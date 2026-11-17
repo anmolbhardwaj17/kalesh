@@ -1827,3 +1827,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 22:57 mentor message mmwkyto8g handled: Done: no asking. P2-243 finishes on Fable; after that Opus by default, Fable only for a core map task that failed twice on Opus, at most 2 more runs this week, with a dashboard notice, never a question.
 - 2026-11-17 22:59 mentor message mmwkyw4cr handled: Listed the Fable-tagged tasks; none of them is on the grey path before the handover, so the grey test quality is not affected. Later core systems run on Opus first, with 2 Fable runs kept as a safety valve.
 - 2026-11-17 23:02 mentor message mmwkyzih6 handled: Done: P2-121 and P2-083 run on Fable from the start; noted on both tasks and in decisions.md.
+- 2026-11-17 23:03 mentor message mmwkz0hlp handled: Done: up to 4 more Fable runs this week (52 of 56), the last as a buffer, spent only where quality depends on it.
