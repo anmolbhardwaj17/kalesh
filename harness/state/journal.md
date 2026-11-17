@@ -1715,3 +1715,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 14:47 [P2-148] start (attempt 1): Asset library: one entry per visible object kind, with source, licence, spec and state
 - 2026-11-17 14:50 mentor message mmwkhezjy handled: Grey test in your hands in about 10 to 13 h (P2-218 4-6 h, P2-232 4-6 h, handover 1 h), likely early 18 Nov; your drive about 45-60 min. Then P2-234 from your notes, sign-off, slice-first replan offer, M01-M04 build.
 - 2026-11-17 14:51 mentor message mmwkhfx1r handled: Done: up to 3 builders until the grey test is in your hands, then one builder plus one verifier at a time (Modes and decisions.md updated).
+- 2026-11-17 14:53 mentor message mmwkhibwd handled: Only 2 builders run now (P2-218 grey edges, P2-148 asset library), so nothing to stop. Capped at 2 until the grey handover, then 1 builder plus 1 verifier.
