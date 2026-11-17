@@ -1747,3 +1747,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:40 [P2-239] deps now: P2-232
 - 2026-11-17 15:40 [P2-240] deps now: P2-232
 - 2026-11-17 15:40 [P2-241] deps now: P2-232
+- 2026-11-17 15:40 [P2-213] edited: desc+
