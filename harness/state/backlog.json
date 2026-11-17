@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T23:27:06.016Z",
+  "updated": "2026-11-17T23:50:30.526Z",
   "phases": [
     {
       "id": "P0",
@@ -8217,14 +8217,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 360,
       "type": "tooling",
-      "started": "2026-11-17T23:27:06.016Z"
+      "started": "2026-11-17T23:27:06.016Z",
+      "done": "2026-11-17T23:50:30.509Z",
+      "summary": "inbox-ack --triage broken|known|newclass|direction|answer for new notes only; replan items and REPLAN sentinel; dashboard shows kind, landing and queue place; loop step 2 rewritten; triage tests 20/20, npm test 1728, godot 242, quick 12/12. PR 181 merged.",
+      "commit": "d9645e11"
     },
     {
       "id": "P2-135",

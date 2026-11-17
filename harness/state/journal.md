@@ -1891,3 +1891,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 05:07 replan RP-1 done: Not a plan change: a README layout fix, already done and merged (PR 179). Mislabelled as direction by the orchestrator.
 - 2026-11-18 05:09 mentor message mmwlc2ylx handled (triage answer): Done: the KALESH heading is removed (the poster shows the name), the tagline and open world line are left aligned, and the AI poster note is gone (PR 180 merged).
 - 2026-11-18 05:11 mentor message mmwlc5umf handled (triage answer): P2-134 inbox triage; status in the terminal.
+- 2026-11-18 05:20 [P2-134] done: inbox-ack --triage broken|known|newclass|direction|answer for new notes only; replan items and REPLAN sentinel; dashboard shows kind, landing and queue place; loop step 2 rewritten; triage tests 20/20, npm test 1728, godot 242, quick 12/12. PR 181 merged.
