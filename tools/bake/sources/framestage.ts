@@ -577,6 +577,7 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
     report['roadUnderGround'] = e.summary['roadUnderGround'];
     report['groundGaps'] = e.summary['groundGaps'];
     report['seams'] = e.summary['seams'];
+    report['edgeLeaks'] = e.summary['edgeLeaks'];
     // FINAL_MAP.md section 8 item 4: where a drawn ramp at ground level meets a small road (a lane mouth on a ramp foot):
     // a lane the design shuts has its closure there, an open one its junction
     {
@@ -682,6 +683,13 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
     const n = sm?.pairs ?? -1;
     const ok = n >= 0 && n <= base.pairs && (sm?.siteCount ?? 0) <= base.places;
     check([{ id: 'FRAME-20.seams', ok, detail: ok ? (n === 0 ? 'no see-through seam in the tile set (0.25 m grid of the lowest surface of every tile; steps of 0.3 m or more need a face between)' : `${n} seam pairs in ${sm?.siteCount} places, not over the recorded ${base.pairs} pairs in ${base.places} places (harness/data/seam_baseline.json; the target is 0)`) : `${n} seam pairs in ${sm?.siteCount ?? '?'} places, over the recorded ${base.pairs} pairs in ${base.places} places (${(sm?.sites ?? []).slice(0, 6).map((q) => `${q.at[0]}, ${q.at[1]}: ${q.pairs} pairs ${q.low} | ${q.high} ${q.stepM} m`).join('; ')}): a step of the surface has no face between its two sides` }]);
+  }
+  // no way off the world (P2-241, frame/edgewall.ts): every point of the map edge line a car stands on has a wall or
+  // a barrier of the edge layer across it
+  if (report.steps.includes('tiles')) {
+    const l = report['edgeLeaks'] as { open: number; drivable: number; openM: number; placeCount: number; places: { from: [number, number]; lenM: number }[] } | undefined;
+    const n = l?.open ?? -1;
+    check([{ id: 'FRAME-23.edge_leaks', ok: n === 0, detail: n === 0 ? `every one of the ${l?.drivable ?? 0} drivable points of the map edge line (2 m apart) has a wall or a barrier across it` : `${n} drivable points of the map edge line (${l?.openM ?? '?'} m in ${l?.placeCount ?? '?'} places: ${(l?.places ?? []).slice(0, 6).map((p) => `${p.from[0]}, ${p.from[1]} ${p.lenM} m`).join('; ')}) have no wall or barrier across them: a car drives off the world there` }]);
   }
   finish();
   log(`[frame] whole bake in ${((clock.now() - t0) / 1000).toFixed(1)} s (${Object.entries(stepMs).map(([k, v]) => `${k} ${(v / 1000).toFixed(1)}`).join(', ')} s); ${findings.length} open findings for the later grey test tasks; report ${path.relative(root, reportFile)}`);
