@@ -1731,3 +1731,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:15 mentor message mmwki8p62 handled: Done: the Grey test tab has a red Play the grey test button (opens the grey map in a game window). Do not drive yet: it still opens the older play copy until the handover rebuilds it.
 - 2026-11-17 15:16 [P2-218] edited: accept
 - 2026-11-17 15:16 [P2-218] model: fable
+- 2026-11-17 15:18 mentor message mmwkieno4 handled: Opus fixed shut-road reach and 12 closures; left: one-way pilot roads, 22 closures, A01 step, Loha Pul rebake, drives. Round 1 numbers are graph checks, not drives. Repeat carry-overs come from the old pilot bake meeting the new frame; anything left after round 2 goes on the known spots list, not another round.
