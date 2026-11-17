@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:05:01.502Z",
+  "updated": "2026-11-17T07:05:01.845Z",
   "phases": [
     {
       "id": "P0",
@@ -3233,7 +3233,8 @@
         "HUD frame cost is 0.1 ms GPU or less in the perf scenario (perf_budgets.json systems), or the measured number is recorded with a reason",
         "The verifier reads 4 shots (driving, on foot, combat with wanted, mission passed) against HUD.md and Anmol's answers; npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report"
       ],
       "deps": [
         "P3-001",
