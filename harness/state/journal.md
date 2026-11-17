@@ -1697,3 +1697,10 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 13:23 [P2-232] edited: desc+, accept+
 - 2026-11-17 13:23 [P2-218] edited: desc+
 - 2026-11-17 13:23 [P2-204] partial: Command, rows, dead stretch report and sweep built and proven; the rows' final pass waits for the final bake (follow-up P2-232, lane map)
+- 2026-11-17 13:23 [P2-138] start (attempt 1): Zone states: blockout or final for every place, final only through the judge
+- 2026-11-17 13:28 [P2-218] edited: desc+, accept+
+- 2026-11-17 13:28 [P2-234] added: Road map repair 3 (after the owner drives): kerb wedges at forks, Mehmaanpur slips, Tilak island and nose seams, river bed seams, R1511 junction step (type map)
+- 2026-11-17 13:28 mentor message mmwkehgb7 handled: Yes, safe to make it private. Pushes and PRs use your own GitHub login, there are no Actions, no Pages and no branch protection, so nothing we do changes. I will not change visibility myself (project rule).
+- 2026-11-17 13:29 mentor message mmwkeirf2 handled: Loha Pul: proceeding with the upper deck, notice N24 resolved. Fresh session: I start nothing new; when the repair is merged and the ledger and zone states report (about 45 to 90 min) I say 'safe to clear now'. The full goal is in harness/state/NEXT_GOAL.md.
+- 2026-11-17 13:30 mentor message mmwkekcsd handled: Pushed: harness/state/NEXT_GOAL.md is on GitHub on the P2-231 branch now and lands on main with that merge in the next hour.
+- 2026-11-17 13:31 mentor message mmwkem2h8 handled: No: the goal text is 4,463 characters, under the 6,000 limit.

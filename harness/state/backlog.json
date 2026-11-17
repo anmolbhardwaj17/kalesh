@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:53:26.725Z",
+  "updated": "2026-11-17T07:58:08.753Z",
   "phases": [
     {
       "id": "P0",
@@ -8320,13 +8320,14 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 460,
-      "type": "tooling"
+      "type": "tooling",
+      "started": "2026-11-17T07:53:40.522Z"
     },
     {
       "id": "P2-139",
@@ -11117,7 +11118,7 @@
       "id": "P2-218",
       "phase": "P2",
       "title": "Grey edges finish: shut-road reach, auto-passable posts, openMouths stub fix, A01 junction step, 34 unplaced closures, all 82 blocks reached",
-      "desc": "Left by P2-193 attempt 2 (lists in harness/reports/greytest/edge_reach.json reach.modes.<mode>.outsideMainByCause and blocks.missed): (1) the one-line openMouths fix (treat a barrier stub as a from-side) so a vehicle cannot turn back in one backdrop arm and drive into another; (2) access posts that stop cars but let autos and two-wheelers through at the 187 car and 160 two-wheeler open mouths of roads open but not for the car, and for the 9 auto groups behind bollards; (3) the 3 car fault groups (w80418129.2 at -85,-2815; w175804052.0 and w77617151.1 at 2063,-4858; w463710712.0, w80418111.0/.1 at 44,-2856) and the 11 two-wheeler groups, by listed joins or listed ends in harness/design/map/roads/grey_repairs.json; (4) the Pusa Road A01 step: put the pilot junction outline into the edge layer or build the mouth as a real strip, and re-shoot A01; (5) a place for the 34 closures that are not built, or a stitch repair; (6) every block reached per mode (82 of 82) and reach equal to the by-design figures. Taper length by width difference stays with the lane model task.  From the P2-204 sweep: at CA07 (Ring Road east of the South Extension junction) and CA10 (Chhatarpur road south of Mehrauli) the closure stands on open ground off its arm's strip.",
+      "desc": "Left by P2-193 attempt 2 (lists in harness/reports/greytest/edge_reach.json reach.modes.<mode>.outsideMainByCause and blocks.missed): (1) the one-line openMouths fix (treat a barrier stub as a from-side) so a vehicle cannot turn back in one backdrop arm and drive into another; (2) access posts that stop cars but let autos and two-wheelers through at the 187 car and 160 two-wheeler open mouths of roads open but not for the car, and for the 9 auto groups behind bollards; (3) the 3 car fault groups (w80418129.2 at -85,-2815; w175804052.0 and w77617151.1 at 2063,-4858; w463710712.0, w80418111.0/.1 at 44,-2856) and the 11 two-wheeler groups, by listed joins or listed ends in harness/design/map/roads/grey_repairs.json; (4) the Pusa Road A01 step: put the pilot junction outline into the edge layer or build the mouth as a real strip, and re-shoot A01; (5) a place for the 34 closures that are not built, or a stitch repair; (6) every block reached per mode (82 of 82) and reach equal to the by-design figures. Taper length by width difference stays with the lane model task.  From the P2-204 sweep: at CA07 (Ring Road east of the South Extension junction) and CA10 (Chhatarpur road south of Mehrauli) the closure stands on open ground off its arm's strip.  From P2-231 (frame 13cf5b0cca0705, pilot 09cf6cb5301cec): apply harness/reports/greytest/p2231_rails_deck_and_abutments.patch (the two short at-grade rail lines between the Loha Pul bridge pieces became a 14 m embankment whose slope lies on the road; S018 sticks at 2129,-4966) with the one pilot rebake this task makes, then the chain; prove S017 and S018 with grey_spot.",
       "accept": [
         "Car, auto and two-wheeler: 1 main part, reach equal to the design's by-design figures, 82 of 82 blocks reached, 0 bare stubs, 0 shut roads reached",
         "A01 Pusa Road and A02 Rani Jhansi re-shot at player height and read: smooth edges, no step",
@@ -11126,7 +11127,8 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
         "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
-        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
+        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back",
+        "Loha Pul S017 and S018 driven both ways in grey_spot after the rail patch"
       ],
       "deps": [],
       "agent": "builder",
@@ -11592,6 +11594,35 @@
         "skipped: Owner 2026-11-17: he was asking, not asking for a change; the ramps (2.6 to 4.6 percent) are fine, the slow climbs are a measurement question checked in P2-231"
       ],
       "created": "2026-11-17T07:47:13.164Z",
+      "type": "map"
+    },
+    {
+      "id": "P2-234",
+      "phase": "P2",
+      "title": "Road map repair 3 (after the owner drives): kerb wedges at forks, Mehmaanpur slips, Tilak island and nose seams, river bed seams, R1511 junction step",
+      "desc": "Left by P2-231, listed as known spots on the Grey test page until fixed: (1) a kerb wedge across the lane where a fork became a junction: Lala Lajpat Rai Path (1698,2420), AIIMS start (-1032,4011), 0.2 to 0.45 m (lane model plus stitch); (2) Mehmaanpur slips moved 50 m north (T37); (3) seams not fixed: Tilak island (1727,-938) 33 pairs, island nose (1702,-957) 7, CP ramp (-55,-2845) 15, the river bed at the pilot outline (about half of all 12,875 pairs), median slots at Kashmere Gate; the FRAME-20 seam gate holds the count, target 0; (4) a 0.25 m road step in the junction bend at (-6497,6999) on S020 R1511. Never pin the ground to the road where no wall is built (it sank CP by 3.8 m with every gate green: diff the ground before and after).",
+      "accept": [
+        "Each listed site fixed and shown at eye level before and after (eyeview.mjs), or recorded with a reason",
+        "seam_baseline.json count lowered to the new count; grey_spot over the sites green",
+        "typecheck, npm test and verify --quick green",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed"
+      ],
+      "deps": [
+        "P2-218"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T07:58:08.750Z",
       "type": "map"
     }
   ]
