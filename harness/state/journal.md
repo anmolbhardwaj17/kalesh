@@ -1697,3 +1697,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 13:23 [P2-232] edited: desc+, accept+
 - 2026-11-17 13:23 [P2-218] edited: desc+
 - 2026-11-17 13:23 [P2-204] partial: Command, rows, dead stretch report and sweep built and proven; the rows' final pass waits for the final bake (follow-up P2-232, lane map)
+- 2026-11-17 13:23 [P2-138] start (attempt 1): Zone states: blockout or final for every place, final only through the judge
