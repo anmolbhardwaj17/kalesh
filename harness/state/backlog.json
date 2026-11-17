@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T17:32:18.557Z",
+  "updated": "2026-11-17T18:25:06.486Z",
   "phases": [
     {
       "id": "P0",
@@ -11916,7 +11916,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Bend rule (MAP_REPAIR.md, 2026-11-17): for the closures with no spot on their arm, shift the closure or trim the short side road it sits across in the design, and list each in BENT_MAP.md.",
@@ -11930,7 +11930,10 @@
       "created": "2026-11-17T10:15:07.320Z",
       "model": "fable",
       "type": "map",
-      "started": "2026-11-17T12:32:25.430Z"
+      "started": "2026-11-17T12:32:25.430Z",
+      "done": "2026-11-17T18:25:06.471Z",
+      "summary": "One bake for the whole map: frame 19585404ef3331, 2000 tiles, 0 merged; twice same hash (737 s, 724 s); bed|ground seams 6774 to 0, all seams 12716 to 3748; grey_no_holes ok; grey_spot 33/33 incl. Loha Pul both ways; grey_core_drive ok; pilot heights mean 0.001 m, 43 over 0.5 m at 2 joins; reach 0/0/0; quick 15/15. Sonnet verifier PASS on snapshot. PR 172 merged.",
+      "commit": "8487a313"
     },
     {
       "id": "P2-244",
