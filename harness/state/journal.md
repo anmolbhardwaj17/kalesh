@@ -1729,3 +1729,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:14 [P2-237] start (attempt 1): Grey test tab: a Play the grey test button
 - 2026-11-17 15:15 [P2-237] done: Play the grey test button on the Grey test tab posts /api/play?grey=1 (playcopy --play --grey); screenshot read, 0 page errors; dashview and greytestapi 19/19; dashboard restarted; PR 167 merged
 - 2026-11-17 15:15 mentor message mmwki8p62 handled: Done: the Grey test tab has a red Play the grey test button (opens the grey map in a game window). Do not drive yet: it still opens the older play copy until the handover rebuilds it.
+- 2026-11-17 15:16 [P2-218] edited: accept
