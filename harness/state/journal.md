@@ -1461,3 +1461,10 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 03:37 mentor message mmwjtdgs7 handled: Cut from the grey test only: trains, Metro and landmark checks and page items; P2-195 merged into P2-194; no side tasks until the grey test is done. Metro, trains and landmarks are built with the real city (P3 trains, P7 Metro gates, the golden street and district tasks for landmarks), listed in DEFERRED.md.
 - 2026-11-17 03:55 [P2-221] done: inbox-ack refuses an id that is not an open message; 3 tests.
 - 2026-11-17 03:55 [P2-223] done: Stage panels retire by themselves after their sign-off (stages.json, task.mjs stagesignoff); 17 tests and a Chromium test of four states. Dashboard restarted.
+- 2026-11-17 04:21 [P2-126] start (attempt 1): task.mjs brief: generated briefs with a one-page rule digest, and a launch check
+- 2026-11-17 04:21 mentor message mmwjuydj3 handled: Yes: P2-126 (task.mjs brief with a rule digest) on Sonnet in lane 2, light checks; its hook and project-rules edit wait for your OK because idle-slot work does not touch .claude or CLAUDE.md.
+- 2026-11-17 04:27 [P2-126] model: opus
+- 2026-11-17 04:28 [P2-229] added: Opus review of the acceptance templates (P2-131, built on Sonnet) (type tooling)
+- 2026-11-17 04:28 mentor message mmwjv71p8 handled: Agreed: P2-126 restarted on Opus. Rule now: Opus by default, Sonnet only for small mechanical work and verifiers. Added an Opus review of the Sonnet-built acceptance templates.
+- 2026-11-17 05:23 mentor message mmwjx57jf handled: Notice N23 added and shown in red at the top of Overview, above the grey test.
+- 2026-11-17 05:23 mentor message mmwjx6gmb handled: Continuing overnight: merge P2-192 after reading its shots, switch on the brief hook, then the edge finish and timed drives, then the checks and photo sweep.
