@@ -1834,3 +1834,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 00:14 mentor message mmwl1k6z5 handled: No: my 09:00 to 11:00 was stale. P2-241 about 1 h, final run 2 to 2.5 h, handover 1 h: about 04:30 to 06:00.
 - 2026-11-18 00:50 mentor message mmwl2ujf8 handled: The verifier agent itself uses almost no CPU; the checks it runs (the game in Godot for drives and shots) use one game window's worth of CPU and GPU, and the heavy lock keeps only one such check on the machine at a time. Bakes and the full test suite are the heavy ones.
 - 2026-11-18 00:52 [P2-245] added: Issue map legend: show issues fixed by a hand override as fixed, not queued (type tooling)
+- 2026-11-18 00:52 mentor message mmwl2w9xx handled: The picture is misleading, not open problems: the issue map draws the 53 issues fixed by hand overrides as 'queued'. The current report says 0 left open and 0 high impact open. Task P2-245 fixes the legend.
