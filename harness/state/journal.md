@@ -1850,3 +1850,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 02:57 promise PR-5 kept: Told in the terminal 2026-11-18 03:10; red notice N29 on the dashboard
 - 2026-11-18 02:57 mentor message mmwl41ehr handled: Answered in the terminal: the final run was the hole check, every structure by auto, the core drives, 27 car trips including end to end Kashmere Gate to Cyber City, and the photo sweep.
 - 2026-11-18 02:57 [P2-207] start (attempt 1): Ask Anmol to drive the grey test and sign the final map
+- 2026-11-18 02:57 [P2-207] done: Notice N29 posted: drive the grey test (Play the grey test button or npm run play -- --grey), the six questions on the Grey test page, sign the final map in his own words; terminal told 2026-11-18. Sign-off not recorded: when he signs, task.mjs stagesignoff grey with his words.
