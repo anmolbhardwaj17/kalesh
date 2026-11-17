@@ -19,6 +19,7 @@ import { loadStages, stagePanels } from './stages.mjs';
 import { scriptIds, milestoneCounts, isRequired, loadMilestones } from './milestoneset.mjs';
 import { readCopies, COPY_ROOT, PLAY_COMMAND } from './playcopy.mjs';
 import { HEALTH_FILE, mapHealth } from './maphealth.mjs';
+import { dashboardZones } from './zones.mjs';
 import { inspectorHandler } from '../../tools/inspector/server.mjs';
 import { propsHandler } from './propsapi.mjs';
 import { boardHandler } from './boardapi.mjs';
@@ -267,6 +268,8 @@ function buildState() {
     perf: lastPerf(),
     // The map health of the last bake (P1-011), the same numbers as harness/reports/map/health.json.
     mapHealth: mapHealth(),
+    // P2-138: the zone states (harness/data/zones.json) drawn on the Map health map, final and blockout in two colours.
+    zones: dashboardZones(),
     // The rule registry counts (P2-124); the list itself is /api/rules.
     rules: (() => { const r = rulesInfo(); return r && !r.error ? { total: r.total, status: r.status, pendingByTask: r.pendingByTask } : r; })(),
     shots: shotsList(),

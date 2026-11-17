@@ -651,13 +651,49 @@ function renderPerf() {
     ${howto('perf', 'How the gate judges', 'Judged against harness/verify/perf_budgets.json. CPU p95 over the fail budget fails. Over the warn budget warns. When the machine is loaded (more than 1 load per core) a fail is not judged. fps is capped at 60 by the display, so it is shown last.')}`;
 }
 
+// Zone states (P2-138): every block of the final map, final or blockout, drawn north up on its 250 m tiles inside the map
+// edge. Only the look judge makes a zone final (node harness/bin/zones.mjs final <zone>).
+function zonesMapBlock() {
+  const Z = S.zones;
+  if (!Z || !Array.isArray(Z.zones)) return '';
+  const T = Z.tileM || 250;
+  const pts = [];
+  for (const z of Z.zones) for (const t of z.tiles) { const [x, y] = t.split('_').map(Number); pts.push([x * T, y * T], [(x + 1) * T, (y + 1) * T]); }
+  const edge = (Z.edge || []).map(([x, y]) => [x * 1000, -y * 1000]);
+  const all = edge.length ? edge : pts;
+  if (!all.length) return '';
+  const pad = 300;
+  const x0 = Math.min(...all.map((p) => p[0])) - pad, x1 = Math.max(...all.map((p) => p[0])) + pad;
+  const y0 = Math.min(...all.map((p) => p[1])) - pad, y1 = Math.max(...all.map((p) => p[1])) + pad;
+  const dash = { walkable: '', set: ' stroke-dasharray="60 40"', strip: ' stroke-dasharray="15 30"' };
+  const tierWord = { walkable: 'walkable block', set: 'mission set', strip: 'drive-through strip' };
+  const groups = Z.zones.map((z) => {
+    const fin = z.state === 'final';
+    const tip = `${z.id} ${z.name}: ${fin ? `final since ${shortDate(z.date)}` : 'blockout'} (${tierWord[z.tier] || z.tier})`;
+    const rects = z.tiles.map((t) => { const [x, y] = t.split('_').map(Number); return `<rect x="${x * T}" y="${y * T}" width="${T}" height="${T}"/>`; }).join('');
+    return `<g data-zone="${esc(z.id)}" data-zone-state="${fin ? 'final' : 'blockout'}" fill="${fin ? 'var(--moss)' : '#4a4a4a'}" fill-opacity="${fin ? 0.85 : 0.7}" stroke="${fin ? 'var(--moss)' : 'var(--mute)'}" stroke-width="18"${dash[z.tier] || ''}><title>${esc(tip)}</title>${rects}</g>`;
+  }).join('');
+  // one label per district, at the middle of its tiles
+  const byD = {};
+  for (const z of Z.zones) for (const t of z.tiles) { const [x, y] = t.split('_').map(Number); (byD[z.district] = byD[z.district] || []).push([x * T + T / 2, y * T + T / 2]); }
+  const labels = Object.entries(byD).map(([d, ps]) => { const cx = ps.reduce((a, p) => a + p[0], 0) / ps.length, cy = ps.reduce((a, p) => a + p[1], 0) / ps.length; return `<text x="${cx.toFixed(0)}" y="${(cy - 330).toFixed(0)}" text-anchor="middle" font-size="300" font-weight="600" fill="var(--bone)" stroke="var(--ink)" stroke-width="60" paint-order="stroke">${esc(d)}</text>`; }).join('');
+  const outline = edge.length ? `<polygon points="${edge.map((p) => p.map((v) => v.toFixed(0)).join(',')).join(' ')}" fill="#151515" stroke="var(--line-2)" stroke-width="30"/>` : '';
+  const c = Z.counts;
+  const tierLine = ['walkable', 'set', 'strip'].map((t) => `${c.byTier[t].final} of ${c.byTier[t].final + c.byTier[t].blockout} ${tierWord[t]}s`).join(', ');
+  const key = (fill, stroke, d, label) => `<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><svg width="16" height="12"><rect x="1" y="1" width="14" height="10" fill="${fill}" stroke="${stroke}" stroke-width="1.5"${d ? ` stroke-dasharray="${d}"` : ''}/></svg>${label}</span>`;
+  const legend = `<p class="small" style="margin:6px 0 0">${key('var(--moss)', 'var(--moss)', '', 'final')}${key('#4a4a4a', 'var(--mute)', '', 'blockout')}${key('none', 'var(--mute)', '4 3', 'mission set')}${key('none', 'var(--mute)', '1.5 2.5', 'drive-through strip')}</p>`;
+  return `<h2 id="zonesHead">Zones: ${c.final} of ${c.total} final</h2>
+    <p class="muted small" style="margin:0 0 8px">Every block of the final map is blockout until the look judge passes it (${esc(tierLine)} are final). Ground outside a block is drive-through or backdrop and is never a zone. North is up; hover a block for its name.</p>
+    <div id="zonesMap" data-final="${c.final}" data-blockout="${c.blockout}" style="max-width:760px"><svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" style="width:100%;height:auto;display:block;background:var(--night);border:1px solid var(--line);border-radius:8px" role="img" aria-label="Zone states: ${c.final} final, ${c.blockout} blockout">${outline}${groups}${labels}</svg>${legend}</div>`;
+}
+
 // Map health (P1-011): the numbers of harness/reports/map/health.json from the last bake, in plain words, with a link to
 // the map inspector where the owner's picks change the map.
 function renderMap() {
   const m = S.mapHealth;
   const link = '<a class="play" href="/inspector/" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin:0 0 14px">Open the map inspector</a>';
   // P2-222 (3): the grey test (the whole frame map) first; the numbers below are the pilot block, the old centre.
-  const grey = stageMapBlock();
+  const grey = stageMapBlock() + zonesMapBlock();
   if (!m) return `${grey}<h2>Pilot block (the old centre)</h2>${link}<div class="empty">No map report yet. Run <code>npm run bake -- pilot --stage repair --offline</code> in the project folder and this page fills in.</div>`;
   if (m.error) return `${grey}<h2>Pilot block (the old centre)</h2>${link}<div class="empty">${esc(m.error)}</div>`;
   const n = (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : '-');
@@ -1164,7 +1200,7 @@ const panels = {
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases, f: TF }), renderTasks, '#p-tasks'],
   perf: [() => ({ p: S.perf, t: S.perfTrend }), renderPerf, '#p-perf'],
-  map: [() => ({ m: S.mapHealth, g: S.grey, stg: S.stages }), renderMap, '#p-map'],
+  map: [() => ({ m: S.mapHealth, g: S.grey, stg: S.stages, z: S.zones }), renderMap, '#p-map'],
   rules: [() => ({ r: S.rules, l: rulesSig.length }), renderRules, '#p-rules'],
   messages: [() => ({ i: S.inbox, q: MF.q, l: MF.limit, f: MF.full, o: [...MF.open] }), renderMessages, '#p-messages'],
   journal: [() => S.journal, renderJournal, '#p-journal'],
