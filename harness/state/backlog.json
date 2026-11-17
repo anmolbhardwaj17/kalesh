@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T19:22:21.361Z",
+  "updated": "2026-11-17T19:23:51.525Z",
   "phases": [
     {
       "id": "P0",
@@ -11971,14 +11971,15 @@
       "id": "P2-245",
       "phase": "P2",
       "title": "Issue map legend: show issues fixed by a hand override as fixed, not queued",
-      "desc": "Owner 2026-11-17 saw the pilot issue map (harness/reports/map/issues_pilot.png, tools/bake/repair/render.ts) with 'queued: 48, queued high impact: 6' while health.json says leftOpen 0 and highImpactOpen 0. render.ts draws every issue that is not auto_repaired or explained as queued, so the 53 fixed by overrides show as open (orange and red). Add a 'fixed by hand (override)' class with its own colour, and draw 'queued' only for issues still open; the legend counts must equal health.json counts.",
+      "desc": "Owner 2026-11-17 saw the pilot issue map (harness/reports/map/issues_pilot.png, tools/bake/repair/render.ts) with 'queued: 48, queued high impact: 6' while health.json says leftOpen 0 and highImpactOpen 0. render.ts draws every issue that is not auto_repaired or explained as queued, so the 53 fixed by overrides show as open (orange and red). Add a 'fixed by hand (override)' class with its own colour, and draw 'queued' only for issues still open; the legend counts must equal health.json counts.  Also (owner 2026-11-18, asked why 106 are 'explained'): the 63 R-STITCH-07 issues say a pilot road 'leaves the map with no connector ... goes on when the stage grows'; since the one bake (P2-243) these roads continue into the frame, so re-check each on the one bake and close the ones now joined; list any still open as a known spot. Check that the 37 R-ROAD-04 one-way roads match the final road map's direction (rule 21.5).",
       "accept": [
         "issues_pilot.png legend counts equal health.json counts (repairedAuto, fixedByOverrides, explained, leftOpen, highImpactOpen) for the current bake",
         "A unit test of render.ts with one issue of each status fails before and passes after",
         "The new picture is read and shows 0 queued while leftOpen is 0",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "R-STITCH-07: each of the 63 re-checked on the one bake; joined ones closed, the rest listed with place and reason"
       ],
       "deps": [],
       "agent": "builder",
