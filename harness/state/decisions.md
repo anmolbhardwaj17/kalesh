@@ -1248,3 +1248,7 @@ By: orchestrator, owner's choice.
 Decision: P2-243 runs without a time cap until it meets its acceptance. The two-round rule still applies: a fault that survives two fix rounds gets a root cause check before a third. Anmol: "I don't want a cap. If the bake is the most important thing for the core of the game, and the skeleton, it should be done properly."
 Why: the one bake is the skeleton the rest of the game stands on.
 By: orchestrator, owner's words.
+## 2026-11-17: grey_edges_push judges a mover only on the barrier's own level (P2-218)
+Decision: accepted the builder's test change: a mover more than 3 m above or below a barrier's height is counted "other level", not "passed through" (the Pragati tunnel steel door C2074 had every mover standing on the road 6.7 m above it). Three closures (C0268, C0401, C2074) had their way in turned round. Chandni Chowk stays shut to two-wheelers in the pilot while the design lets them through: finish work, parked.
+Why: a barrier can only stop what is on its level; the old judgement failed on a road passing over a tunnel wall.
+By: orchestrator from builder P2-218.
