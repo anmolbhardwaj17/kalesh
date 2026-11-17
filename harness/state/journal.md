@@ -1711,3 +1711,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 14:19 [P2-218] start (attempt 1): Grey edges finish: shut-road reach, auto-passable posts, openMouths stub fix, A01 junction step, 34 unplaced closures, all 82 blocks reached
 - 2026-11-17 14:42 mentor message mmwkh4t4x handled: You can clear now: stopped the edge finish a few minutes in, nothing changed in the tree, nothing running. The new session starts it fresh.
 - 2026-11-17 14:43 mentor message mmwkh5uk3 handled: https://github.com/anmolbhardwaj17/kalesh/blob/main/harness/state/NEXT_GOAL.md
+- 2026-11-17 14:47 [P2-148] deps now: -
