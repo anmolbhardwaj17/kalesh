@@ -1882,3 +1882,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 04:56 [P2-023] edited: desc
 - 2026-11-18 04:56 [P2-024] edited: desc
 - 2026-11-18 04:56 [P2-125] done: Eight agent files rewritten for Kalesh and Godot (each under 6 KB, pointing at the brief digest); one severity rule (close range flaw in a reachable view is a blocker) across VERIFY, OWNER_EYE, rules.json, digest and project rules, held by agentfiles.test; planner playable-at-phase-end and honest ceiling steps; Phase 0 and vehicle examples moved to templates. Tests 29/29, quick 12/12. PR 177 merged.
+- 2026-11-18 04:57 [P2-134] model: opus
