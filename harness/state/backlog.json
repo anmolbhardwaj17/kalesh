@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T00:56:33.508Z",
+  "updated": "2026-11-17T04:02:42.340Z",
   "phases": [
     {
       "id": "P0",
@@ -11395,6 +11395,34 @@
       "model": "fable",
       "type": "map",
       "started": "2026-11-17T00:56:29.632Z"
+    },
+    {
+      "id": "P2-231",
+      "phase": "P2",
+      "title": "Road map repair 2: pilot rebake for Loha Pul, the last seams and the seam gate, Terminal 3 spot proof, the LLR corner kerb, slow climbs",
+      "desc": "Left by P2-230 (frame batch merged, frame 15b3da885c4f28). One pilot rebake: (1) Loha Pul at Kashmere Gate (2152,-4997): the rail bed is 0.7 m over the road deck and the rail bridge end wall blocks S017 and S018; default (notice N24, owner may change it): rail on an upper deck 7 m over the road; (2) the four seams: dead ends in a cut get an end wall in freewalls.ts, island nose at 1702,-957, Tilak island about 1770,-1020, Minto rail bed pairs, CP basement ramp -19,-2877; then the seam check becomes a bake gate reading 0; (3) the side by side rule (besidearms.ts) turned on in the pilot (19 of 300 cuts move, up to 1.65 m at 994,-5441); (4) the corner kerb 0.45 m across the lane at Lala Lajpat Rai Path (1698,2420, roads/junction.ts) blocking S016 beside; (5) Mehmaanpur slips moved 50 m north (T37 taken out in P2-230); (6) prove the six Terminal 3 drives with grey_spot (generator mended in P2-230); (7) slow climbs: 12 of 14 read 20.8 to 24.4 km/h on clean 2.6 to 4.6 percent ramps; check the auto's own hill speed on a plain test ramp first, fix the vehicle or the road by what that shows. Iterate with grey_spot; grey_structures once at the end.",
+      "accept": [
+        "grey_structures: every drive driven both ways, 0 blocked; the auto holds 30 km/h or more up every ramp, or the vehicle check shows the auto's own limit and that is recorded with numbers",
+        "Seam check is a bake gate reading 0; stitch chain green (0 loose ends, 0 same-level crossings)",
+        "Before and after shots of Loha Pul and two seams read by the orchestrator",
+        "pilot bake twice the same hash; coordinate tests green",
+        "typecheck, npm test and verify --quick green (commands and summary lines in the report)",
+        "Each criterion answered one by one with its scenario, test or shot and number",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T04:02:42.336Z",
+      "model": "fable",
+      "type": "map"
     }
   ]
 }
