@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:47:13.168Z",
+  "updated": "2026-11-17T07:47:51.253Z",
   "phases": [
     {
       "id": "P0",
@@ -11574,9 +11574,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: Owner 2026-11-17: he was asking, not asking for a change; the ramps (2.6 to 4.6 percent) are fine, the slow climbs are a measurement question checked in P2-231"
+      ],
       "created": "2026-11-17T07:47:13.164Z",
       "type": "map"
     }
