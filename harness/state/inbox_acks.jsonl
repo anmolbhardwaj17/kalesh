@@ -570,3 +570,4 @@
 {"id":"mmwkekcsd","ts":"2026-11-17T08:00:44.567Z","reply":"Pushed: harness/state/NEXT_GOAL.md is on GitHub on the P2-231 branch now and lands on main with that merge in the next hour.","tasks":[]}
 {"id":"mmwkem2h8","ts":"2026-11-17T08:01:58.790Z","reply":"No: the goal text is 4,463 characters, under the 6,000 limit.","tasks":[]}
 {"id":"mmwkh4t4x","ts":"2026-11-17T09:12:44.869Z","reply":"You can clear now: stopped the edge finish a few minutes in, nothing changed in the tree, nothing running. The new session starts it fresh.","tasks":[]}
+{"id":"mmwkh5uk3","ts":"2026-11-17T09:13:23.482Z","reply":"https://github.com/anmolbhardwaj17/kalesh/blob/main/harness/state/NEXT_GOAL.md","tasks":[]}
