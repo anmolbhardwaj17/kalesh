@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T09:35:02.450Z",
+  "updated": "2026-11-17T09:44:30.316Z",
   "phases": [
     {
       "id": "P0",
@@ -11696,6 +11696,31 @@
       "done": "2026-11-17T09:35:02.403Z",
       "summary": "Grey test tab in the main dashboard embeds /greytest; screenshot read, 0 page errors; dashview tests 11/11; PR 166 merged",
       "commit": "53a3fc00"
+    },
+    {
+      "id": "P2-237",
+      "phase": "P2",
+      "title": "Grey test tab: a Play the grey test button",
+      "desc": "Owner 2026-11-17: the Grey test tab showed only the command; give it a button like Play the latest build. The button posts /api/play?grey=1, which runs playcopy.mjs --play --grey (npm run play -- --grey); the command stays below for the terminal.",
+      "accept": [
+        "Button shown on the Grey test tab (screenshot read, 0 page errors)",
+        "/api/play?grey=1 launches playcopy.mjs --play --grey",
+        "dashview and greytestapi tests green",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T09:44:30.313Z",
+      "type": "tooling"
     }
   ]
 }

@@ -1725,3 +1725,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:03 [P2-236] start (attempt 1): Dashboard: Grey test tab inside the main dashboard
 - 2026-11-17 15:05 [P2-236] done: Grey test tab in the main dashboard embeds /greytest; screenshot read, 0 page errors; dashview tests 11/11; PR 166 merged
 - 2026-11-17 15:05 mentor message mmwkhtab1 handled: Done: a Grey test tab in the main dashboard shows the grey test page (PR 166 merged).
+- 2026-11-17 15:14 [P2-237] added: Grey test tab: a Play the grey test button (type tooling)
