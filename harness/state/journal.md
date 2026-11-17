@@ -1861,3 +1861,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 03:55 mentor message mmwl9fx11 handled: Recorded: grey stage sign-off with your words, MAP DESIGN FIRST off, map geometry now locked.
 - 2026-11-18 04:02 mentor message mmwl9q6oz handled: Noted: both offers declined (in DEFERRED.md). Starting P2-208 now.
 - 2026-11-18 04:03 [P2-208] model: opus
+- 2026-11-18 04:03 [P2-208] start (attempt 1): Design docs in line with the signed final map: GAME.md, DELHI_WORLD.md, TECH.md, milestones.json
