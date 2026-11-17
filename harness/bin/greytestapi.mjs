@@ -108,7 +108,7 @@ export function normalChecks(j) {
     const st = c.status ? String(c.status).toLowerCase() : null;
     const ok = c.ok ?? c.pass ?? c.passed ?? (st ? ['ok', 'pass', 'passed', 'green'].includes(st) : null);
     const fails = Array.isArray(c.fails) ? c.fails.length : Array.isArray(c.list) ? c.list.length : (c.count ?? null);
-    return { name: String(c.name || c.check || c.title || c.id || '?'), id: c.id ?? null, ok: ok == null ? null : !!ok, detail: String(c.detail || c.note || c.summary || c.reason || (fails != null ? `${fails} listed` : '')) };
+    return { name: String(c.name || c.check || c.title || c.id || '?'), id: c.id ?? null, ok: ok == null ? null : !!ok, result: c.result ? String(c.result) : null, detail: String(c.detail || c.note || c.summary || c.reason || (fails != null ? `${fails} listed` : '')) };
   });
   return { present: true, ran: j.made || j.at || j.ran || null, ok: j.ok ?? (rows.length ? rows.every((r) => r.ok) : null), rows };
 }

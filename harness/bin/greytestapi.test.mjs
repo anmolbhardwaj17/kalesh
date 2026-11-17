@@ -75,7 +75,9 @@ describe('grey test page data (P2-206)', () => {
     const a = normalChecks({ made: 't', checks: [{ name: 'Ground', ok: true, detail: '0 cells' }, { id: 'slope', status: 'FAIL', fails: [1, 2] }] });
     expect(a.present).toBe(true);
     expect(a.ok).toBe(false);
-    expect(a.rows).toEqual([{ name: 'Ground', id: null, ok: true, detail: '0 cells' }, { name: 'slope', id: 'slope', ok: false, detail: '2 listed' }]);
+    expect(a.rows).toEqual([{ name: 'Ground', id: null, ok: true, result: null, detail: '0 cells' }, { name: 'slope', id: 'slope', ok: false, result: null, detail: '2 listed' }]);
+    // greytest.mjs --checks rows (P2-204): a deferred or report-only row keeps its result word and ok null
+    expect(normalChecks({ ok: true, checks: [{ name: 'Trains', result: 'deferred', ok: null, detail: 'roads only' }] }).rows[0]).toMatchObject({ ok: null, result: 'deferred' });
     expect(normalChecks({ checks: { reach: { pass: true } } }).rows[0]).toMatchObject({ name: 'reach', ok: true });
   });
 
