@@ -1751,3 +1751,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:40 [P2-213] model: fable
 - 2026-11-17 15:41 [P2-238] done: GREY_ROOT_CAUSE.md: every carried grey fault by origin and rounds; join real but not main (53 percent of seams, most reach faults); longest-lived from design data, shared mesh rules and wrong checks; recommendation keep cap, fix at origin, one bake via P2-213 after the drive; follow-ups P2-239 to P2-242; read by orchestrator; PR 169 merged.
 - 2026-11-17 15:45 [P2-243] added: One bake for the whole map: the pilot goes through the frame stage, no tile written by two bakes (type map)
+- 2026-11-17 15:45 [P2-243] deps now: P2-218
