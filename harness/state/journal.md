@@ -1854,3 +1854,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 03:01 [P2-246] added: Car speed on fast roads and expressways in the grey world, and end to end re-timed once (type map)
 - 2026-11-18 03:01 [P2-246] start (attempt 1): Car speed on fast roads and expressways in the grey world, and end to end re-timed once
 - 2026-11-18 03:23 [P2-246] done: Car fast 95 and express 110 tried: end to end 15.33 and 15.16 min (was 15.69 and 15.44), still over 15; speed change reverted (two speed tables would disagree); end to end stays a known spot with the owner's levers; quick 12/12, typecheck ok.
+- 2026-11-18 03:50 mentor message mmwl99wxa handled: Done: end to end target is now 12 to 16 min for the whole Kashmere Gate to Cyber City drive; 15.4 to 15.7 accepted. The shorter-route option was only a lever, not a problem.
