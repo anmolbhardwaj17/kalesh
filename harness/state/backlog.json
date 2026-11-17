@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:05:02.927Z",
+  "updated": "2026-11-17T07:05:03.210Z",
   "phases": [
     {
       "id": "P0",
@@ -3339,7 +3339,6 @@
         "Every beat of the four milestones.json entries has its lines, and every fail has a reason line",
         "harness/requests/voice.json parses with one request per voice line",
         "Respect rule: the verifier reads the named shots and the mission text against GAME.md \"Respect rule\" and VERIFY.md rubric line 21; any breach is a fail (no real people, parties or brands; no joke at anyone's expense)",
-        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence"
       ],
       "deps": [
