@@ -1468,3 +1468,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 04:28 mentor message mmwjv71p8 handled: Agreed: P2-126 restarted on Opus. Rule now: Opus by default, Sonnet only for small mechanical work and verifiers. Added an Opus review of the Sonnet-built acceptance templates.
 - 2026-11-17 05:23 mentor message mmwjx57jf handled: Notice N23 added and shown in red at the top of Overview, above the grey test.
 - 2026-11-17 05:23 mentor message mmwjx6gmb handled: Continuing overnight: merge P2-192 after reading its shots, switch on the brief hook, then the edge finish and timed drives, then the checks and photo sweep.
+- 2026-11-17 05:50 [P2-126] done: task.mjs brief with a curated rule digest under 6 KB and a stamp; briefcheck launch check; 22 tests; quick 12/12. Owner approved the hook.
