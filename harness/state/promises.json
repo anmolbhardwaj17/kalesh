@@ -49,7 +49,11 @@
       ],
       "msg": null,
       "added": "2026-11-17T06:40:47.480Z",
-      "kept": null
+      "kept": {
+        "at": "2026-11-17T21:27:23.026Z",
+        "note": "Told in the terminal 2026-11-18 03:10; red notice N29 on the dashboard",
+        "forced": false
+      }
     },
     {
       "id": "PR-6",
