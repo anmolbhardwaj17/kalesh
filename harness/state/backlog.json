@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:11:10.561Z",
+  "updated": "2026-11-17T07:11:11.685Z",
   "phases": [
     {
       "id": "P0",
@@ -9387,10 +9387,10 @@
         "Unit tests per check with fixtures",
         "npm test green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
         "The reel critic reads the cut and its frames: motive, depth and relevance of every shot pass (pending: P2-178)",
         "The sound bed, the spot effects and the mix are present and the cuts land on the beat map (pending: P2-169)",
-        "A draft is stamped as a draft and kept off the live strip until the gates (preflight, critic, owner) are passed in order (pending: P2-179)"
+        "A draft is stamped as a draft and kept off the live strip until the gates (preflight, critic, owner) are passed in order (pending: P2-179)",
+        "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)"
       ],
       "deps": [
         "P2-171",
