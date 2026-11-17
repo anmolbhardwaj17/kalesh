@@ -1,6 +1,6 @@
 {
  "_doc": "Landmark and named-place check of the road map (P2-186). One row per place of the map design. road: the nearest open or drive-through road (to the block rectangle for a block), its distance and whether it is joined to the built pilot. reached: within limM and joined. osm: the nearest OpenStreetMap feature of that name and how far the design position is from it, in real metres. Made by tools/roads_check_places.mjs.",
- "made": "2026-11-16",
+ "made": "2026-11-17",
  "summary": {
   "places": 262,
   "districts": {

@@ -173,6 +173,7 @@ EL1. One height per node, solved on the whole graph, so two roads can never disa
 - Ground roads stay close to the ground model (weighted, so noise in the model is smoothed along the road).
 - Grades and vertical curves stay inside limits per road class.
 - Where one road crosses over another, the solver keeps the clearance. Tags (`layer`, `bridge`, `tunnel`) only say which road is above; they never set a height.
+- Arms of one junction that end side by side share a height there (P2-230, `elevation/besidearms.ts`): the cut of an arm stands within 0.1 m, plus 5 percent of the gap, of the point beside it on another arm of the same junction when their edges are 3 m or less apart, both of one level. A ramp that joins a carriageway at a small angle used to reach the junction metres under it (2.8 m at the Nizamuddin bridge head) with each arm inside the 5 percent junction rule. The limit yields to every clearance (its multiplier stops at a twentieth of theirs). A pair that cannot be held because the road map is at fault has a row of kind `beside` in `harness/data/height_exceptions.json` and is left out. On in the frame bake; the pilot bake takes it at its next rebake (19 of its 300 such cuts would move).
 - Bridges and flyovers are smooth profiles between abutments. The solver places the abutments, so a ramp gets the length its climb needs.
 - Connectors are ordinary roads between ports with fixed end heights.
 - Output: a height for every lane-edge vertex, plus supports: abutments, piers and embankments.

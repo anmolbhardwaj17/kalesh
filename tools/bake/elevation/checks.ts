@@ -6,6 +6,7 @@
 // CLEARANCE_TOL_M. Pure.
 import type { Joint, Station, Strip } from '../roads/model.ts';
 import type { ElevationJunction } from './crossings.ts';
+import { findBesideArms } from './besidearms.ts';
 import { AT_GRADE_M, CROSSFALL_MAX, DECK_DEPTH, HEADROOM, JUNCTION_SLOPE_MAX, maxGrade, minCurveRadius, RAIL_DECK_DEPTH_M, RAIL_HEADROOM_M, TUNNEL_COVER_M, tunnelGradeCaps, WATER_CLEARANCE_M } from './limits.ts';
 import type { ElevationResult } from './solve.ts';
 
@@ -25,7 +26,8 @@ export interface Finding {
 }
 
 export interface ElevationChecks {
-  steps: { joints: number; maxMismatchM: number; junctionArms: number; steepestJunctionPct: number };
+  /** besideArms: stations of junction arms that lie edge to edge with another arm (besidearms.ts); besideOverM: the most any of them stands off the arm beside it beyond the step it may keep. */
+  steps: { joints: number; maxMismatchM: number; junctionArms: number; steepestJunctionPct: number; besideArms: number; besideOverM: number; besideListed: number };
   grade: { segments: number; violations: number; steepestPct: number; steepest: { strip: string; gradePct: number; limitPct: number } | null };
   curves: { measured: number; violations: number; tightestRadiusM: number | null; tightest: { strip: string; radiusM: number; limitM: number } | null };
   clearance: {
@@ -89,6 +91,20 @@ export function checkElevation(strips: readonly Strip[], joints: readonly Joint[
       if (slope > JUNCTION_SLOPE_MAX + GRADE_TOL) find('junction', strips[arm.strip] as Strip, st, slope, JUNCTION_SLOPE_MAX, 'the junction surface is steeper than its limit from this arm to the centre');
     }
   });
+  // arms of one junction edge to edge: one height (besidearms.ts), where the solve held them
+  const beside = res.beside ? findBesideArms(strips, junctions, res.beside.skip) : [];
+  // the cuts left out as listed faults of the road map (height_exceptions.json kind beside)
+  const besideListedCount = res.beside?.skip.length ? findBesideArms(strips, junctions).length - beside.length : 0;
+  let besideOver = 0;
+  for (const b of beside) {
+    const s = strips[b.strip] as Strip;
+    const o = strips[b.other] as Strip;
+    const st = s.st[b.station] as Station;
+    const h = (o.st[b.otherStation] as Station).h * (1 - b.t) + (o.st[b.otherStation + 1] as Station).h * b.t;
+    const over = Math.abs(st.h - h) - b.stepM;
+    besideOver = Math.max(besideOver, over);
+    if (over > 0.02) find('junction', s, st, Math.abs(st.h - h), b.stepM, `two arms of the junction lie edge to edge (${r(b.gapM, 1)} m apart) and differ in height: ${o.id} beside it`);
+  }
   // grades and vertical curves, station by station
   const grade: ElevationChecks['grade'] = { segments: 0, violations: 0, steepestPct: 0, steepest: null };
   const curves: ElevationChecks['curves'] = { measured: 0, violations: 0, tightestRadiusM: null, tightest: null };
@@ -206,7 +222,7 @@ export function checkElevation(strips: readonly Strip[], joints: readonly Joint[
   const off = res.ties.map((t) => Math.abs(t.h - t.target));
   const ties = { ends: res.ties.length, moved: off.filter((d) => d > 0.05).length, maxOffM: r(Math.max(0, ...off)) };
   return {
-    steps: { joints: joints.length, maxMismatchM: r(maxStep, 6), junctionArms: arms, steepestJunctionPct: r(steepJunction * 100) }, grade, curves, clearance: c, crossfall, ties, findings,
+    steps: { joints: joints.length, maxMismatchM: r(maxStep, 6), junctionArms: arms, steepestJunctionPct: r(steepJunction * 100), besideArms: beside.length, besideOverM: r(Math.max(0, besideOver)), besideListed: besideListedCount }, grade, curves, clearance: c, crossfall, ties, findings,
     ok: findings.length === 0,
   };
 }

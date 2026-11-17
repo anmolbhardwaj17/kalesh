@@ -466,6 +466,9 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
         else tieHeights.set(`${e.strip}:${e.end}`, h);
       }
       input.tieHeights = tieHeights;
+      // junction cuts that cannot share a height until the road map is mended (height_exceptions.json, kind beside)
+      const exFile0 = path.join(root, 'harness', 'data', 'height_exceptions.json');
+      input.beside = { skip: (fs.existsSync(exFile0) ? readJson<{ exceptions: HeightException[] }>(exFile0).exceptions : []).filter((x) => x.kind === 'beside').flatMap((x) => x.strips) };
       const first = solveBlockElevation(input);
       const before = build.strips.map((s) => s.st.map((st) => st.h));
       const res = solveBlockElevation(input);
