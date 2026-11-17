@@ -1735,3 +1735,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:20 [P2-232] edited: desc+
 - 2026-11-17 15:21 mentor message mmwkih9sr handled: Your choice, cap and hand over: Fable round 2 is the last repair round (about 4 h), then one final run, leftovers become known spots, you drive it; after that only what M01 to M04 need.
 - 2026-11-17 15:21 [P2-238] added: Grey root cause review: why the same map faults come back round after round (type audit)
+- 2026-11-17 15:21 mentor message mmwkij4wo handled: Yes, I think you are right: the faults keep coming back at the join between the old pilot bake and the new frame. P2-238 is a read-only root cause review that runs beside the capped round; a fault that survives two rounds now gets a root cause check, not a third fix.
