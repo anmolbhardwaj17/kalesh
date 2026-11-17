@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T13:33:13.295Z",
+  "updated": "2026-11-17T14:17:30.646Z",
   "phases": [
     {
       "id": "P0",
@@ -11797,12 +11797,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-17T10:10:02.530Z",
       "type": "map",
-      "started": "2026-11-17T12:32:28.666Z"
+      "started": "2026-11-17T12:32:28.666Z",
+      "done": "2026-11-17T14:17:30.613Z",
+      "summary": "Mehmaanpur slips 60 m north with 140 m ramps at four deck ends (T05, T39), NH-48 far foot 145 m ramps (T40); two-level junctions 25 to 19; grey_spot 32/32, grey_drives_spot 4/4; bake twice same hash 07b2daa7d49292; seams 12716 to 10822; bend rule check bentmap.mjs with BENT_MAP B001-B006 read; asset library re-synced to catalog 222; PR 171 merged.",
+      "commit": "c4b8a3f2"
     },
     {
       "id": "P2-240",
