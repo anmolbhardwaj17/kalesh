@@ -122,7 +122,7 @@
       {
         "gate": "overlappingRoadFaces",
         "items": [
-          "R0578_0|zone_diverge_*",
+          "R0578~1_0|zone_diverge_*",
           "H006~12_0|R1017_0",
           "f1182837172.0_0|f235103621.9_0",
           "R0523_0|R0624_0"
