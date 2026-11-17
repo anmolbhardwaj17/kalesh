@@ -1774,3 +1774,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 16:03 mentor message mmwkk0ddu handled: Noted.
 - 2026-11-17 16:17 mentor message mmwkkjimo handled: Yes: after P2-218, P2-243 (one bake, 8 to 10 h of work, each bake about 16 min) with P2-239 beside it, then P2-241, then the final run P2-232 and the handover.
 - 2026-11-17 17:30 mentor message mmwkn4eki handled: Mostly agree; proposed in the terminal a skeleton-only bar for the grey test and what to cut. Waiting for your call before changing anything.
+- 2026-11-17 17:31 mentor message mmwkn6c3g handled: Agreed: flyovers empty from below and the look of their side rails are finish work; for the skeleton they only need a rail so the car cannot drive off. Waiting for your go on the skeleton split.
