@@ -139,7 +139,11 @@ describe('mission template and the travel budget', () => {
     expect(lines).toMatch(/Fun 1, clear goal/); expect(lines).toMatch(/Fun 2, fair fail/); expect(lines).toMatch(/Fun 3, a reason to retry/); expect(lines).toMatch(/Fun 4, a reward that matters/);
     expect(lines).toMatch(/Driving stays central/); expect(lines).toMatch(/Respect rule/);
     expect(lines).toMatch(/a normal leg 3 min or less/); expect(lines).toMatch(/auto leg never over 5/); expect(lines).toMatch(/any other leg never over 6/); expect(lines).toMatch(/one journey of up to 10 per act/);
-    expect(lines).toMatch(/drive_times\.json/); expect(lines).toMatch(/scripted driver of the grey test and matches drive_times\.json within 10% \(pending: P2-195\)/);
+    expect(lines).toMatch(/drive_times\.json/);
+    // owner 2026-11-17 timing trim: a leg time miss is a note, not a fail (P2-229); no pending task (the driver exists)
+    expect(lines).toMatch(/scripted driver of the grey test .* a miss over 10 percent is a note with its cause, not a fail/);
+    expect(lines).not.toMatch(/within 10%/);
+    expect(lines).not.toMatch(/pending: P2-195/);
     expect(budgetOf(tpl)).toMatchObject({ normalLegMin: 3, autoMaxMin: 5, otherMaxMin: 6, journeyMaxMin: 10 });
   });
 
