@@ -1474,3 +1474,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 06:26 [P2-200] partial closed: Closed: places, map key, buildings key, precision passed; grey_no_holes now ok (0 holes) after P2-192 filled the crack and P2-226/P2-228 fixed stalls and memory.
 - 2026-11-17 06:26 [P2-230] start (attempt 1): Road map repair: 14 blocked flyover and underpass drives, slow climbs and the last seams
 - 2026-11-17 06:26 [P2-194] start (attempt 1): Grey test 4: the scripted driver, and every trip and loop timed against drive_times.json
+- 2026-11-17 08:02 mentor message mmwjx2js4 handled: Brief hook is on (PR 156): builders, verifiers, directors and editors launch with the generated brief.
