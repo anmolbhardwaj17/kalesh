@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T10:11:00.068Z",
+  "updated": "2026-11-17T10:15:07.328Z",
   "phases": [
     {
       "id": "P0",
@@ -11885,6 +11885,37 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-17T10:10:02.535Z",
+      "type": "map"
+    },
+    {
+      "id": "P2-243",
+      "phase": "P2",
+      "title": "One bake for the whole map: the pilot goes through the frame stage, no tile written by two bakes",
+      "desc": "From P2-238 (GREY_ROOT_CAUSE.md) and the owner 2026-11-17 ('Let's fix these things ... I can drive later'). The pilot's 2D graph goes into the frame stage, so the whole map is baked by one pipeline and the join between the two bakes is gone (53 percent of seam pairs, most reach faults, Loha Pul, the A01 step). Keep the pilot direction rule, the edge layer and the rail deck work of P2-218. Split out of P2-213, which also waits for the golden street gate; this part does not. About a working day, about 16 min a bake.",
+      "accept": [
+        "0 merged tiles (no tile written by two bakes)",
+        "bed",
+        "ground seam class at 0 and groundYield at 0",
+        "A01 and A02 eye view with no step (shots read)",
+        "S017 and S018 driven both ways in grey_spot on the rail the one bake builds",
+        "A height diff of the pilot against the signed bake printed, every change over 0.5 m explained, and the pilot re-shot at CP, ITO and Chandni Chowk and read",
+        "Bake twice gives the same hash, with the bake time printed",
+        "Edge reach equal to the design per mode, 0 shut roads reached, 0 lanes against the design direction",
+        "typecheck, npm test and verify --quick green",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
+        "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T10:15:07.320Z",
+      "model": "fable",
       "type": "map"
     }
   ]
