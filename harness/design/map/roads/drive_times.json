@@ -1,6 +1,6 @@
 {
  "_doc": "Drive times on the final road map (P2-186 step 3). Made by tools/roads_times.mjs from roads/final_network.json. One-way sense is used. Access is by vehicle (final_network.json access). Speeds: the average speeds of STAGE3_PLAY.md by road kind. design: the same leg on the signed sketch by tools/route.mjs (one-way ignored). snapM: how far the start and the end of the leg are from the road used, in metres. A mission may use its own set.",
- "made": "2026-11-16",
+ "made": "2026-11-17",
  "draft": "24",
  "speedsKmh": {
   "lane": {
@@ -46,7 +46,7 @@
    "laxmiNagarToCyberCity": {
     "designKm": 16.9,
     "designMin": 13.1,
-    "km": 17.71,
+    "km": 17.72,
     "min": 14.3
    },
    "met": false
@@ -480,7 +480,7 @@
    "car": {
     "designKm": 16.9,
     "designMin": 13.1,
-    "km": 17.71,
+    "km": 17.72,
     "min": 14.3
    },
    "kindsKm": {
@@ -2080,7 +2080,7 @@
    },
    "designKm": 1.1,
    "designMin": 0.9,
-   "km": 1.25,
+   "km": 1.26,
    "min": 1.4,
    "snapM": [
     13,
@@ -2304,7 +2304,7 @@
    "vehicle": "auto",
    "kindsKm": {
     "fast": 0.2,
-    "street": 1.05,
+    "street": 1.06,
     "city": 0.3,
     "express": 1.62
    },
@@ -2400,7 +2400,7 @@
    },
    "designKm": 1.1,
    "designMin": 0.9,
-   "km": 1.25,
+   "km": 1.26,
    "min": 1.4,
    "snapM": [
     13,

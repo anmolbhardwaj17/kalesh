@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { allows, readLaneGraph, thin, lengthOf } from './lanegraph.mjs';
+import { allows, dirOf, readLaneGraph, thin, lengthOf } from './lanegraph.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TILES = path.join(ROOT, 'game', 'world', 'tiles_frame');
@@ -141,13 +141,26 @@ const designOf = (strip) => (strip ? designById.get(String(strip.edge).split('~'
 // runs: chains of frame pieces off level 0, from a lane no such piece leads into
 const raised = (p) => usable(p) && isFrame(p) && p.layer !== 0;
 const starts = [...pieces.values()].filter((p) => raised(p) && p.kind === 'lane' && !(prev.get(p.id) ?? []).some((id) => raised(pieces.get(id)))).sort((a, b) => (a.id < b.id ? -1 : 1));
+/** Is the step from lane piece `a` onto `b` a turn-back (the link at a dead end onto the lane that comes the other way: the headings differ by more than 120 degrees)? An auto cannot turn round in a 3.5 m lane, so a run-up never passes one (P2-230: S038 began on a dead-end service lane and stuck at its end). */
+const turnsBack = (a, b) => {
+  const pa = a.pts, pb = b.pts;
+  if (pa.length < 2 || pb.length < 2) return false;
+  const d1 = dirOf(pa[pa.length - 2], pa[pa.length - 1]);
+  // a link path starts along the lane it leaves and turns within its own length: it is read at its end
+  const link = b.kind === 'path' || b.len < 20;
+  const d2 = link ? dirOf(pb[pb.length - 2], pb[pb.length - 1]) : dirOf(pb[0], pb[1]);
+  return d1[0] * d2[0] + d1[1] * d2[1] < -0.5;
+};
 const best = (list, from) => list.slice().sort((a, b) => {
   // the lane that goes straight on, then the widest, then by id
   const dir = (p, q) => {
     const e = p.pts[p.pts.length - 1];
     const d = p.pts[p.pts.length - 2];
-    const s = q.pts[0];
-    const t = q.pts[1];
+    // a junction path starts along the lane it leaves, whatever it turns to: it is judged by where it ends (P2-230:
+    // a run-out took a turn of 140 degrees at a forecourt junction of Terminal 3 and the auto ran 8 m off it)
+    const path = q.kind === 'path' && q.pts.length >= 2;
+    const s = path ? q.pts[q.pts.length - 2] : q.pts[0];
+    const t = path ? q.pts[q.pts.length - 1] : q.pts[1];
     const l1 = Math.hypot(e[0] - d[0], e[2] - d[2]) || 1;
     const l2 = Math.hypot(t[0] - s[0], t[2] - s[2]) || 1;
     return ((e[0] - d[0]) * (t[0] - s[0]) + (e[2] - d[2]) * (t[2] - s[2])) / (l1 * l2);
@@ -160,7 +173,8 @@ for (const s of starts) {
   const seen = new Set(ids);
   let p = s;
   for (;;) {
-    const nexts = p.next.map((id) => pieces.get(id)).filter((q) => raised(q) && !seen.has(q.id));
+    // (a run ends at a turn-back: the lane that comes the other way is the other carriageway's run)
+    const nexts = p.next.map((id) => pieces.get(id)).filter((q) => raised(q) && !seen.has(q.id) && !turnsBack(p, q));
     if (!nexts.length) break;
     p = best(nexts, p);
     ids.push(p.id);
@@ -187,7 +201,10 @@ function approach(id, m) {
   let got = 0;
   const seen = new Set([id]);
   while (got < m) {
-    const cands = (prev.get(p.id) ?? []).map((x) => pieces.get(x)).filter((q) => usable(q) && !seen.has(q.id));
+    // (a lane that both ways share is also named by the path that arrives at its far end, to be driven backwards:
+    // only a piece that ends where this one starts leads into it. P2-230: the Terminal 3 underpass ramps were
+    // entered at the wrong end, driven as one straight jump to their start, and turned round there)
+    const cands = (prev.get(p.id) ?? []).map((x) => pieces.get(x)).filter((q) => usable(q) && !seen.has(q.id) && !turnsBack(q, p) && Math.hypot(q.pts[q.pts.length - 1][0] - p.pts[0][0], q.pts[q.pts.length - 1][2] - p.pts[0][2]) < 3);
     if (!cands.length) break;
     // the lane this one goes straight on from, wide enough where there is a choice
     const q = cands.sort((a, b) => (b.widthM >= LANE_M || b.kind !== 'lane') - (a.widthM >= LANE_M || a.kind !== 'lane') || (b.layer === 0) - (a.layer === 0) || b.len - a.len || (a.id < b.id ? -1 : 1))[0];
@@ -204,7 +221,7 @@ function runOut(id, m) {
   let got = 0;
   const seen = new Set([id]);
   while (got < m) {
-    const cands = p.next.map((x) => pieces.get(x)).filter((q) => usable(q) && !seen.has(q.id));
+    const cands = p.next.map((x) => pieces.get(x)).filter((q) => usable(q) && !seen.has(q.id) && !turnsBack(p, q));
     if (!cands.length) break;
     p = best(cands, p);
     out.push(p.id);
@@ -276,13 +293,34 @@ function routeOn(a, goal, accept, maxM) {
   return ids;
 }
 
+/** How much of a drive's start is left out when it begins on a lane that is born there (m): the length of a lane taper. */
+const BORN_LANE_SKIP_M = 45;
+/** The point list without its first `m` metres (unchanged when it is not at least four times as long). */
+function skipStart(pts, m) {
+  if (lengthOf(pts) < 4 * m) return pts;
+  let s = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]);
+    if (s + l >= m) {
+      const t = l ? (m - s) / l : 0;
+      const p = pts[i - 1].map((v, k) => Math.round((v + (pts[i][k] - v) * t) * 1000) / 1000);
+      return [p, ...pts.slice(i)];
+    }
+    s += l;
+  }
+  return pts;
+}
 const NO_GROUND_ROUTE = new Set(['bridge', 'viaduct', 'rail bridge']);
 const structures = [];
 for (const r of kept) {
   const before = approach(r.ids[0], RUN_UP_M);
   const after = runOut(r.ids[r.ids.length - 1], RUN_OUT_M);
   const ids = [...before, ...r.ids, ...after];
-  const pts = pointsOf(ids);
+  // a drive that begins on a lane no lane leads into begins where that lane is born: a taper that opens from nothing
+  // at the edge of the carriageway, with the barrier on its centre line (P2-230: the second ramp of the ISBT stack).
+  // It starts BORN_LANE_SKIP_M further on, where the lane has its width
+  const born = !before.length && !(prev.get(r.ids[0]) ?? []).some((x) => usable(pieces.get(x)));
+  const pts = born ? skipStart(pointsOf(ids), BORN_LANE_SKIP_M) : pointsOf(ids);
   const strips = [...new Set(r.ids.map((id) => stripOf(id)).filter(Boolean))];
   const designs = strips.map((s) => designOf(s)).filter(Boolean);
   const named = designs.find((d) => d.structure?.name) ?? designs.find((d) => d.structure) ?? designs[0] ?? null;
@@ -398,8 +436,15 @@ fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
 // the spot drives (scenario grey_spot, minutes not an hour): only the sites a heights fix touches, a few hundred metres
 // each: the designed underpasses, a flyover's ramp feet, the U-turn underpasses of Mathura Road (the deepest junctions
 // under the ground), and a car and a walker across the place of the ground crack by NH-48 (P2-192, world -5999, 4911)
-const SPOT_SITES = [{ name: 'AIIMS flyover ramp feet', x: -839, z: 4189, r: 60, layer: 1 }, { name: 'Mathura Road U-turn underpasses', x: 1705, z: 1680, r: 150, layer: -1 }];
-const spotStructures = structures.filter((s2) => s2.designed || SPOT_SITES.some((t) => Math.sign(s2.layer) === t.layer && s2.lengthM < 1000 && s2.points.some((q) => Math.hypot(q[0] - t.x, q[2] - t.z) < t.r)));
+// P2-230: the sites the stitch repairs T34 and T35 mended (the NH-48 slip at Shankar Chowk, the Moti Bagh deck start)
+const SPOT_SITES = [{ name: 'AIIMS flyover ramp feet', x: -839, z: 4189, r: 60, layer: 1 }, { name: 'Mathura Road U-turn underpasses', x: 1705, z: 1680, r: 150, layer: -1 },
+  { name: 'NH-48 slip at Shankar Chowk (T34)', x: -5637, z: 5862, r: 15, layer: 1, maxM: 1400 }, { name: 'Moti Bagh flyover (T35)', x: -3030, z: 3075, r: 40, layer: 1 },
+  { name: 'ISBT stack, the split of the two ramps (T38)', x: 993, z: -5622, r: 12, layer: 1, maxM: 1200 },
+  // the junction arms held to one height (elevation/besidearms.ts): the Nizamuddin bridge head, Lala Lajpat Rai Path at the Oberoi flyover, the AIIMS flyover start, the flyover R1511
+  { name: 'Nizamuddin bridge head', x: 3521, z: 1924, r: 20, layer: 1 }, { name: 'Lala Lajpat Rai Path', x: 1698, z: 2420, r: 12, layer: 1 }, { name: 'AIIMS flyover start', x: -1031, z: 4011, r: 12, layer: 1 }, { name: 'Flyover R1511', x: -6497, z: 6999, r: 12, layer: 1 },
+  // the drives the generator mended: no turn-back in a run-up (R0636), straight on through a junction (the Terminal 3 underpass loops)
+  { name: 'R0636 underpass', x: -6214, z: 6687, r: 20, layer: -1 }, { name: 'Terminal 3 underpass loops', x: -6440, z: 3850, r: 60, layer: -1 }, { name: 'Terminal 3 forecourt underpass', x: -6410, z: 3990, r: 25, layer: -1, maxM: 1600 }];
+const spotStructures = structures.filter((s2) => s2.designed || SPOT_SITES.some((t) => Math.sign(s2.layer) === t.layer && s2.lengthM < (t.maxM ?? 1000) && s2.points.some((q) => Math.hypot(q[0] - t.x, q[2] - t.z) < t.r)));
 const crack = { id: 'CRACK', name: 'The ground by NH-48 where the crack was (world -5999, 4911)', lengthM: 80, car: [-6040, -6020, -6000, -5980, -5960].map((x) => [x, 0, 4905]), walk: [-6040, -6020, -6000, -5980].map((x) => [x, 0, 4905]) };
 const SPOT = path.join(ROOT, 'harness', 'data', 'fixtures', 'grey_spot.json');
 fs.writeFileSync(SPOT, JSON.stringify({

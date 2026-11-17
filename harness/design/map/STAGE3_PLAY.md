@@ -46,7 +46,7 @@ Top speeds in GAME.md are 65, 90 and 140.
 | Trip | Signed: km | Signed: car | Signed: auto | Design: km | Design: car | Design: auto | **Final: km** | **Final: car** | **Final: scooter** | **Final: auto** |
 |---|---|---|---|---|---|---|---|---|---|---|
 | End to end: Kashmere Gate to Cyber City | 21.8 | 16.5 | 29.7 | 18.8 | 14.6 | 26.5 | 19.45 | **15.9** | 20.8 | 28.5 |
-| End to end: Laxmi Nagar to Cyber City | 21.2 | 16 | 27.4 | 16.9 | 13.1 | 22.8 | 17.71 | **14.3** | 19.6 | 25.4 |
+| End to end: Laxmi Nagar to Cyber City | 21.2 | 16 | 27.4 | 16.9 | 13.1 | 22.8 | 17.72 | **14.3** | 19.6 | 25.4 |
 | Bittu: home to the ITO stand | 3.6 | 3.3 | 5 | 2.6 | 2.6 | 3.9 | 2.28 | **1.7** | 3.6 | 4.9 |
 | Bittu: home to the CP stand | 6.2 | 5.6 | 9.4 | 5.2 | 4.9 | 8.4 | 4.94 | **4** | 6.8 | 9.4 |
 | CP to New Delhi station | 1.8 | 1.8 | 3.4 | 1.8 | 1.8 | 3.4 | 2.67 | **2.3** | 3.2 | 4.6 |
@@ -119,7 +119,7 @@ Blocks are in `STAGE2_DISTRICTS.md`. Each leg is measured on the final road map 
 | M09 | cop | Khanna says drop it | IT-02, PD-11, PD-01 | night tail, lights off: car, 2.29 km, 2 min (design 2.6 km, 3 min) | The tail starts at the chai stall on press row. |
 | M10 | all | Red Fort rush | PD-11, PD-10, PD-01 | Bittu runs with the bag: auto, 1.7 km, 2.9 min (design 1.5 km, 2.6 min). Meera closes the chase: car, 2.23 km, 1.9 min (design 1.3 km, 1.2 min). back to the fort: car, 0.81 km, 0.7 min (design 0.8 km, 0.8 min) | Danny fights in the underground car park. Meera's chase ends at the Yard Phatak with the gate down. |
 | M11 | driver | Ghar | JP-02, JP-01 | lanes to Vikas Marg: scooter, 0.44 km, 1.1 min (design 0.3 km, 0.7 min). under the viaduct to the bridgehead: scooter, 0.66 km, 0.6 min (design 0.4 km, 0.3 min) |  |
-| M12 | cop | Paper trail | CP-06, CP-04, PD-11, GG-H2, GG-02 | to Patal Bazaar: car, 1 km, 0.9 min (design 0.7 km, 0.7 min). to Ira Bose: car, 3 km, 2.9 min (design 3.1 km, 2.7 min). the first night drive to Gurugram (Act 2 journey): car, 8.96 km, 6.4 min (design 8.9 km, 5.9 min). the courier pursuit: car, 1.25 km, 1.4 min (design 1.1 km, 0.9 min) | Moved: the phone unlock is at Patal Bazaar, not Karol Bagh. The journey starts at Vijay Chowk after a cut. |
+| M12 | cop | Paper trail | CP-06, CP-04, PD-11, GG-H2, GG-02 | to Patal Bazaar: car, 1 km, 0.9 min (design 0.7 km, 0.7 min). to Ira Bose: car, 3 km, 2.9 min (design 3.1 km, 2.7 min). the first night drive to Gurugram (Act 2 journey): car, 8.96 km, 6.4 min (design 8.9 km, 5.9 min). the courier pursuit: car, 1.26 km, 1.4 min (design 1.1 km, 0.9 min) | Moved: the phone unlock is at Patal Bazaar, not Karol Bagh. The journey starts at Vijay Chowk after a cut. |
 | M13 | fixer | Madam | GG-01, GG-02 | On foot or inside a set | Rooftop bar, then a fight down the parking ramps. |
 | M14 | driver | Daryaganj Sunday | PD-11 | chase round the book stalls: auto, 0.16 km, 0.3 min (design 0.2 km, 0.4 min) |  |
 | M15 | cop | GB Road raid | ST-02 | to the raid: car, 3.82 km, 3.4 min (design 3.8 km, 3.6 min) |  |
@@ -131,7 +131,7 @@ Blocks are in `STAGE2_DISTRICTS.md`. Each leg is measured on the final road map 
 | M21 | driver | Delivery partner | AR-03, GG-02 | Sonu's 2 am run from the Mehmaanpur dhaba: auto, 3.18 km, 4.6 min (design 3 km, 3.8 min) | Starts at the dhaba, not in Laxmi Nagar. |
 | M22 | cop | Charity gala | RL-S1 | On foot or inside a set | The gala is in the Gymkhana ballroom: one building for M19 and M22. |
 | M23 | fixer | Paani | GG-H1, GG-02 | steal the tanker: car, 2.44 km, 2.8 min (design 0.8 km, 0.6 min). chase through the unfinished sector: car, 2.67 km, 2.6 min (design 1.2 km, 1 min) |  |
-| M24 | all | Tower heist | GG-02 | Bittu drives the tanker in: car, 1.25 km, 1.4 min (design 1.1 km, 0.9 min) |  |
+| M24 | all | Tower heist | GG-02 | Bittu drives the tanker in: car, 1.26 km, 1.4 min (design 1.1 km, 0.9 min) |  |
 | M25 | driver | Chai pe charcha | CP-05, IT-01 | Khanna in the back seat: auto, 2.87 km, 4.9 min (design 2.7 km, 4.6 min) |  |
 | M26 | cop | Undercover ride | RL-03, SS-01, HM-01, HM-02 | the tail, from the AIIMS flyover: auto, 1.61 km, 3.4 min (design 1.9 km, 3.3 min) | Opens with a scene at Nawab Market. The player takes over at AIIMS. |
 | M27 | fixer | Farmhouse | HM-S1, HM-06 | in by the farmhouse lane: scooter, 1.58 km, 2.3 min (design 1.3 km, 1.6 min) | Out on foot through Sanjay Van. |

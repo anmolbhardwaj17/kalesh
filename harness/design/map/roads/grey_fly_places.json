@@ -906,6 +906,38 @@
    "heightM": 140
   },
   {
+   "id": "fix_t34",
+   "name": "Repair T34: NH-48 at Shankar Chowk: the slip to the junction leaves the carriageway clear of the flyover approach",
+   "x": -6200,
+   "z": 5300,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t35",
+   "name": "Repair T35: Moti Bagh flyover: the south-east deck comes off the ground on a ramp, and the slip runs beside it",
+   "x": -3645,
+   "z": 2610,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t36",
+   "name": "Repair T36: Nizamuddin bridge head: the ramp from the Ring Road stands clear of the flyover landing",
+   "x": 2860,
+   "z": 1470,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t38",
+   "name": "Repair T38: ISBT stack: the two ramps down from the bridge deck are two lanes each",
+   "x": 357,
+   "z": -6103,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
    "id": "ground_g01",
    "name": "Ground G01: The Southern Ridge: the ridge track and the rocks track",
    "x": -3700,

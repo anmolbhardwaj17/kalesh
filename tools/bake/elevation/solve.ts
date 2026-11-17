@@ -24,6 +24,7 @@
 // too short the solver starts it earlier, then lowers the road under it (both are only cost), and gives up clearance
 // last. What it gave up is listed (unmet), never hidden. Pure, and the same bits every run.
 import type { Joint, Station, Strip, StripEnd } from '../roads/model.ts';
+import { findBesideArms } from './besidearms.ts';
 import { findCrossings, levelOf } from './crossings.ts';
 import type { Crossings, ElevationJunction, RailLine, WaterArea } from './crossings.ts';
 import type { DesignedUnderpass } from './railbridge.ts';
@@ -60,6 +61,12 @@ export interface ElevationInput {
   railEmbankment?: number;
   /** Underpasses the design keeps under railway bridges (P2-192, railbridge.ts): the road dips there. */
   underpasses?: readonly DesignedUnderpass[];
+  /**
+   * Hold the cut of a junction arm to the arm beside it (besidearms.ts, P2-230). Off when left out: the pilot's
+   * heights are baked without it (19 of its 300 such cuts would move, up to 1.65 m at the Kashmere Gate underpass
+   * mouth; it comes on with the next pilot rebake). `skip`: strip ids left out, listed faults of the road map.
+   */
+  beside?: { skip: readonly string[] };
   water?: readonly WaterArea[];
   knotSpacing?: number;
   /** A line per solver round: the largest multiplier step and the limit that made it (a dev script prints it). */
@@ -132,6 +139,8 @@ export interface ElevationResult {
   tunnels: readonly (ArrayLike<number> | undefined)[];
   /** Limits the solve could not meet (a clearance given up for a grade): empty on a sound map. */
   unmet: Unmet[];
+  /** The input's `beside`: null when the cuts of junction arms were not held to the arm beside them. */
+  beside: { skip: readonly string[] } | null;
   report: SolveReport;
 }
 
@@ -162,6 +171,8 @@ const THROUGH_COS = Math.cos((30 * Math.PI) / 180);
 const MU = 1e5;
 /** The multiplier of a clearance stops here (the pull of a spring one metre short): grades and curves come first. */
 const CAP = MU;
+/** Arms of a junction side by side (besidearms.ts) yield to every clearance: their multipliers stop well under the clearances' cap, far over any soft cost. */
+const BESIDE_CAP = CAP / 20;
 const TOL = 1e-6;
 /**
  * The round cap. The pilot on the ground it had before P2-188 took 32 rounds; on the one ground model one clearance
@@ -392,6 +403,13 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
       limit('curve', neg(bend), -most, p.arm.strip, p.i);
     }
   });
+  // arms of one junction that lie edge to edge share one height there (besidearms.ts, P2-230)
+  for (const b of input.beside ? findBesideArms(strips, junctions, input.beside.skip) : []) {
+    const other = combine([{ e: P.station(b.other, b.otherStation), s: 1 - b.t }, { e: P.station(b.other, b.otherStation + 1), s: b.t }]);
+    const diff = minus(P.station(b.strip, b.station), other);
+    limit('junction', diff, -b.stepM, b.strip, b.station, BESIDE_CAP);
+    limit('junction', neg(diff), -b.stepM, b.strip, b.station, BESIDE_CAP);
+  }
   // the two carriageways of one street stay level with each other
   const pairSamples: PairSample[] = [];
   for (const pair of input.pairs) {
@@ -559,7 +577,7 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
   lap('heights');
   ms['total'] = Math.round(clock.now() - t0);
   return {
-    junctionHeights: junctions.map((_, ji) => x[P.free + ji] as number), crossings, pairSamples, ties, tunnels, unmet,
+    junctionHeights: junctions.map((_, ji) => x[P.free + ji] as number), crossings, pairSamples, ties, tunnels, unmet, beside: input.beside ?? null,
     report: {
       strips: strips.length, stations, chains: P.chains.length, knots: P.counts.knots, unknowns: n, ties: ties.length, branches: P.counts.branches, loops: P.counts.loops,
       matrix: loop.matrix, factor: loop.factor, rounds: loop.rounds, factorisations: loop.factorisations, converged: loop.converged, limits: count((l) => l.enabled), active: count((l) => l.enabled && l.lam > 0),

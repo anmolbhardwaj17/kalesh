@@ -100,8 +100,13 @@ export function findPortal(fs: FaceSet, grid: FaceGrid, st: Station, sheet: numb
   for (let lat = right; lat <= left; lat += 0.5) {
     for (const along of [-BEAM_ALONG_M / 2, BEAM_ALONG_M / 2]) {
       const [x, z] = P(lat, along);
+      // under the deck's own width a face of its sheet is the deck itself. Beside it, a face of the same sheet is
+      // another road of that level (the other carriageway of a flyover, lower where the two come down apart): the
+      // beam may not pass through it or low over it either (P2-230: a beam of 38 m lay across the second
+      // carriageway of the Lala Lajpat Rai Path flyover, 1.45 m high on its road)
+      const own = lat <= (st.b[0] as number) + 0.05 && lat >= (st.b[L] as number) - 0.05;
       for (const f of grid.near(x - 0.1, z - 0.1, x + 0.1, z + 0.1)) {
-        if (fs.sheet[f] === sheet || !inFace(fs, f, x, z)) continue;
+        if ((own && fs.sheet[f] === sheet) || !inFace(fs, f, x, z)) continue;
         const topY = heightAt(fs, f, x, z);
         if (topY < deckBottom) lowest = Math.min(lowest, deckBottom - topY);
       }

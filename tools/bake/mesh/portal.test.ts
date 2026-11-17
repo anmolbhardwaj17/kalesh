@@ -37,6 +37,27 @@ describe('portal piers', () => {
   });
 });
 
+describe('a portal beam and the other carriageway of the same level (P2-230)', () => {
+  // the deck (7 m wide, at 216.4) over a junction 20 m across; beside it, from 6 to 16 m to one side, the second
+  // carriageway of the same flyover: the same sheet, 2.6 m lower where the two come down apart
+  const build = (otherY: number): string | object => {
+    const fs = new FaceSet();
+    fs.add(square(10, 208), { piece: 0, kind: 'junction', cut: CUT_EDGE, raise: 0, sheet: 0 });
+    fs.add([{ x: -10, z: -16, y: otherY }, { x: 10, z: -16, y: otherY }, { x: 10, z: -6, y: otherY }, { x: -10, z: -6, y: otherY }], { piece: 1, kind: 'drive', cut: CUT_EDGE, raise: 0, sheet: 1043 });
+    return findPortal(fs, new FaceGrid(fs), station(0, 216.4, 208), 1043);
+  };
+
+  it('does not lay its beam through a road of its own sheet that lies lower beside the deck', () => {
+    expect(build(213.8)).toMatch(/beam would leave/);
+  });
+
+  it('still passes under a neighbour that is level with the deck', () => {
+    // the leg on that side stands past the neighbour (it is a road face), the beam lies inside the two deck slabs
+    const p = build(216.4);
+    expect(typeof p).not.toBe('string');
+  });
+});
+
 describe('overlap levels of the lane model', () => {
   const strip = (st: Station[]): Strip => ({ id: 's', edge: 'e', kind: 'road', cls: 'secondary', link: false, name: '', ways: [], lanes: [{ type: 'drive', dir: 1, raise: 0 }], st } as unknown as Strip);
 

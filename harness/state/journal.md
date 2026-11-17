@@ -1473,3 +1473,10 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 06:26 [P2-192] partial: Crack filled with a gap gate, underpasses walled, no holes, drive and edges pass; grey_structures has 14 drives blocked by road map faults and 18 slow climbs (P2-230) (follow-up P2-230, lane map)
 - 2026-11-17 06:26 [P2-200] partial closed: Closed: places, map key, buildings key, precision passed; grey_no_holes now ok (0 holes) after P2-192 filled the crack and P2-226/P2-228 fixed stalls and memory.
 - 2026-11-17 06:26 [P2-230] start (attempt 1): Road map repair: 14 blocked flyover and underpass drives, slow climbs and the last seams
+- 2026-11-17 06:26 [P2-194] start (attempt 1): Grey test 4: the scripted driver, and every trip and loop timed against drive_times.json
+- 2026-11-17 08:02 mentor message mmwjx2js4 handled: Brief hook is on (PR 156): builders, verifiers, directors and editors launch with the generated brief.
+- 2026-11-17 09:32 [P2-231] added: Road map repair 2: pilot rebake for Loha Pul, the last seams and the seam gate, Terminal 3 spot proof, the LLR corner kerb, slow climbs (type map)
+- 2026-11-17 10:20 [P2-230] partial: Frame batch done: 82 of 91 driven, 8 blocked (Loha Pul rail level, Terminal 3 drives awaiting spot proof), seams and seam gate need a pilot rebake (follow-up P2-231, lane map)
+- 2026-11-17 10:20 [P2-231] start (attempt 1): Road map repair 2: pilot rebake for Loha Pul, the last seams and the seam gate, Terminal 3 spot proof, the LLR corner kerb, slow climbs
+- 2026-11-17 11:02 mentor message mmwk99f5c handled: Not yet. Running: road map repair 2 (P2-231) and timed drives (P2-194). Left after them: edge finish (P2-218), checks and photo sweep (P2-204), play copy and page (P2-206). About 4 to 6 hours.
+- 2026-11-17 11:03 mentor message mmwk9b6cq handled: Walls are in the grey test plan: closures from wall to wall, walled ground, edge walls, block slabs and city boxes. Edge finish P2-218 places the 34 missing closures; the photo sweep P2-204 checks every district. Ground cracks: gaps in the ground surface beside a road, where you could see through the world.

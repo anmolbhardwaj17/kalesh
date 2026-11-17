@@ -92,22 +92,6 @@
         "why": "the roads of exit X4 (GT Road naka, the Ring Road ramps north of ISBT) and exit X3 (Ghazipur border naka, NH-9) run past the exit's booths to the map edge and end there, as FINAL_MAP.md section 3 says (3 pieces pass the line at X4). The exit object (booths, the turn-back line) that closes them is P2-193. Since repair T33 of the final road map (P2-191 attempt 3) the local westbound carriageway of NH-9 (R0329, R0328) has no slip tied to its bridge end, and arrives from the border on its approach fill, 4.9 m up at the edge line."
       },
       {
-        "gate": "floatingEnds",
-        "items": [
-          "R0262_0 start"
-        ],
-        "owner": "final road map: Moti Bagh flyover (P2-192)",
-        "why": "the final road map gives the whole Moti Bagh flyover piece R0262 level 1 and starts it at a node in the middle of the service road R0104 at grade, with no ramp piece: the lane model does not join a deck to a road at grade at a junction, so the deck starts in the air. The data needs a ramp piece (or the level change inside R0262); the heights task P2-192 owns the frame's ramps and joins."
-      },
-      {
-        "gate": "unjoinedEnds",
-        "items": [
-          "R0262_0 start"
-        ],
-        "owner": "final road map: Moti Bagh flyover (P2-192)",
-        "why": "the same deck start as the floating end R0262_0: no ramp piece in the data."
-      },
-      {
         "gate": "overlappingRoadFaces",
         "items": [
           "f395885043.0_1|f395885044.0_0",
