@@ -30,11 +30,24 @@ import { fileURLToPath } from 'node:url';
 import { ROOT, R, PATHS, readJSON } from './lib.mjs';
 import { resolveGodot, errorLines, stripAnsi, windowArgs, windowEnv, startWindowHider, startFocusGuard } from './godot.mjs';
 import { provideTiles, checkSet, expectedTiles, haveTiles, SETS } from './tileset.mjs';
+import { zoneCounts } from './zones.mjs';
 
 export const COPY_ROOT = R('harness', 'reports', 'play');
 export const CURRENT = path.join(COPY_ROOT, 'current.json');
 const LOCK = path.join(COPY_ROOT, '.lock');
 const SETTLED = new Set(['done', 'skipped', 'blocked', 'partial']); // partial (P2-129): merged below the bar, its verifier passed it as mergeable
+
+/**
+ * P2-138: the zone states the copy was built with (harness/data/zones.json at that commit): { final, total, finalIds }, or
+ * null when the commit has no zone file. The play copy says which places are final and which are still blockout.
+ */
+export function copyZones(sha, root = ROOT) {
+  try {
+    const text = execFileSync('git', ['show', `${sha}:harness/data/zones.json`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 16 << 20 });
+    const c = zoneCounts(JSON.parse(text));
+    return { final: c.final, total: c.total, finalIds: c.finalIds };
+  } catch { return null; }
+}
 
 /** Task ids named in a commit subject: `[P4-073][P4-051] ...`. */
 export function taskIds(subject) {
@@ -239,7 +252,7 @@ async function main() {
   const opt = (f, d) => { const i = argv.indexOf(f); if (i >= 0) { const v = argv[i + 1]; argv.splice(i, 2); return v; } return d; };
   if (flag('--status')) {
     const c = readCopies();
-    console.log(c.length ? c.map((x, i) => `${i ? 'older  ' : 'CURRENT'} ${x.sha} ${x.builtAt} ${x.subject}`).join('\n') : `No play copy yet: run "node harness/bin/playcopy.mjs --verified", or ${PLAY_COMMAND} builds one.`);
+    console.log(c.length ? c.map((x, i) => `${i ? 'older  ' : 'CURRENT'} ${x.sha} ${x.builtAt} ${x.subject}${x.zones ? ` (zones: ${x.zones.final} of ${x.zones.total} final)` : ''}`).join('\n') : `No play copy yet: run "node harness/bin/playcopy.mjs --verified", or ${PLAY_COMMAND} builds one.`);
     return;
   }
   if (flag('--check-grey')) {
@@ -299,15 +312,16 @@ async function main() {
       fr = r.ok ? r : frameState(dest);
     }
     const frame = frameRecord(fr, staleFrame);
-    const entry = { sha, subject, builtAt: new Date().toISOString(), frame };
-    const list = [entry, ...copies.filter((c) => c.sha !== sha).map(({ sha: s, subject: sub, builtAt, frame: f }) => ({ sha: s, subject: sub, builtAt, ...(f ? { frame: f } : {}) }))];
+    const zones = copyZones(sha);
+    const entry = { sha, subject, builtAt: new Date().toISOString(), frame, ...(zones ? { zones } : {}) };
+    const list = [entry, ...copies.filter((c) => c.sha !== sha).map(({ sha: s, subject: sub, builtAt, frame: f, zones: z }) => ({ sha: s, subject: sub, builtAt, ...(f ? { frame: f } : {}), ...(z ? { zones: z } : {}) }))];
     const kept = list.slice(0, keep);
     const tmpJson = `${CURRENT}.tmp`;
-    fs.writeFileSync(tmpJson, JSON.stringify({ sha, subject, builtAt: entry.builtAt, frame, copies: kept }, null, 1) + '\n');
+    fs.writeFileSync(tmpJson, JSON.stringify({ sha, subject, builtAt: entry.builtAt, frame, ...(zones ? { zones } : {}), copies: kept }, null, 1) + '\n');
     fs.renameSync(tmpJson, CURRENT);
     for (const c of list.slice(keep)) fs.rmSync(path.join(COPY_ROOT, c.sha), { recursive: true, force: true });
     for (const f of fs.readdirSync(COPY_ROOT)) if (f.startsWith('.tmp-') && !f.endsWith(`-${process.pid}`) && !f.includes(`-${process.pid}.`)) fs.rmSync(path.join(COPY_ROOT, f), { recursive: true, force: true });
-    console.log(`PLAYCOPY ${sha} current (${subject}); frame tiles ${frame.status}${frame.bakeHash ? ` (${frame.bakeHash}${frame.expected && frame.expected !== frame.bakeHash ? `, the commit names ${frame.expected}` : ''})` : ''}; keeping ${kept.map((c) => c.sha).join(', ')}`);
+    console.log(`PLAYCOPY ${sha} current (${subject}); frame tiles ${frame.status}${frame.bakeHash ? ` (${frame.bakeHash}${frame.expected && frame.expected !== frame.bakeHash ? `, the commit names ${frame.expected}` : ''})` : ''}; zones ${zones ? `${zones.final} of ${zones.total} final${zones.final ? '' : ' (every place is blockout)'}` : 'none at this commit'}; keeping ${kept.map((c) => c.sha).join(', ')}`);
   } finally {
     try { fs.unlinkSync(LOCK); } catch { /* gone */ }
   }

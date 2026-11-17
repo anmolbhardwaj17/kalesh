@@ -7,6 +7,7 @@ import { PATHS, R, parseArgs, config } from './lib.mjs';
 import { npmRun } from './browser.mjs';
 import { loadDriver } from './driver.mjs';
 import { bootWithRetry } from './bootretry.mjs';
+import { readZones, zoneLine } from './zones.mjs';
 
 const HELP = `shoot.mjs: screenshots of the game (target godot: the pinned Godot, windowed, with -- --debug --verify;
 target web: serves the build folder, public/ first for new assets)
@@ -29,6 +30,8 @@ target web: serves the build folder, public/ first for new assets)
   --frames 4 --every 500  a sequence of shots (animation checks)
   --out name              file name (default shot_<time>) -> harness/reports/shots/<name>.png
   --size 1280x720 | --headed | --dpr 2     (--headed and --dpr: web only)
+  --zone PD-01            the zone the shot shows (harness/data/zones.json, P2-138): its state, blockout or final, is
+                          printed with the shots; an id that is not a zone stops before the boot
 Order: --load, --teleport, --keys, --camera, --hud, --script, --eval, --wait, --input, shots.
 Prints the screenshot paths, console errors and debug.state(). Hook contract: docs/GAME_HOOKS.md.`;
 
@@ -38,6 +41,9 @@ const CFG = config();
 const DRV = await loadDriver(CFG);
 const GODOT = DRV.kind === 'godot';
 const str = (v) => (v === undefined || v === true ? undefined : String(v));
+// P2-138: the zone the shot shows, checked before the game boots.
+const ZONE = str(args.zone) ? zoneLine(readZones(), str(args.zone)) : null;
+if (str(args.zone) && !ZONE) { console.log(`--zone ${args.zone} is not a zone of harness/data/zones.json (node harness/bin/zones.mjs list)`); process.exit(2); }
 
 async function main() {
   await (await import('./heavylock.mjs')).acquire('shoot');
@@ -91,6 +97,7 @@ async function main() {
     await page.close(); // a Godot run's last output lines (errors at quit) reach the log on close
     console.log(`${GODOT ? 'driver: godot,' : 'webgl:'} ${gl.renderer}${gl.software ? ' (software)' : ''}`);
     console.log(`screenshots:\n${ctx.shots.map((s) => '  ' + s).join('\n')}`);
+    if (ZONE) console.log(`zone: ${ZONE}`);
     console.log(`state: ${st.ok ? JSON.stringify(st.value) : st.error}`);
     if (bootRetry) console.log(`boot retried once: ${bootRetry.reason}${bootRetry.sample ? ` (main thread sample ${bootRetry.sample}: ${bootRetry.mainThread || '?'})` : ''}`);
     console.log(`console errors: ${log.errors.length}${log.errors.length ? '\n' + log.errors.slice(0, 10).map((e) => '  ' + e.text).join('\n') : ''}`);
