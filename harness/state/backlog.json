@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T05:36:01.758Z",
+  "updated": "2026-11-17T05:36:09.445Z",
   "phases": [
     {
       "id": "P0",
@@ -9976,16 +9976,27 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
       "notes": [
-        "Orchestrator 2026-11-17: P2-195 (every mission leg timed, the travel budget check) is merged into this task so one set of drives measures both; run the long drives once at the end."
+        "Orchestrator 2026-11-17: P2-195 (every mission leg timed, the travel budget check) is merged into this task so one set of drives measures both; run the long drives once at the end.",
+        "partial over the lane limit (--force), lane map already had P2-192, P2-193"
       ],
       "created": "2026-11-16T04:26:16.995Z",
       "model": "opus",
       "order": 70,
       "type": "map",
-      "started": "2026-11-17T00:56:33.508Z"
+      "started": "2026-11-17T00:56:33.508Z",
+      "partial": {
+        "at": "2026-11-17T05:36:09.423Z",
+        "reason": "Driver, 149 routes and report done; on the old frame 33 drives stuck or fell (structures under repair), 26 with violations, auto pilot legs +30 percent",
+        "followup": "P2-232",
+        "lane": "map",
+        "forced": true
+      },
+      "summary": "Scripted lane driver, 149 drives (trips, loops, 73 legs, chase loop both ways), drives.json and map; 0 not found, 116 driven to the end; hashes repeat; quick 12/12.",
+      "done": "2026-11-17T05:36:09.423Z",
+      "commit": "a49c8a92"
     },
     {
       "id": "P2-195",
