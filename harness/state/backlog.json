@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T05:49:26.498Z",
+  "updated": "2026-11-17T05:49:29.495Z",
   "phases": [
     {
       "id": "P0",
@@ -9952,7 +9952,7 @@
       "id": "P2-194",
       "phase": "P2",
       "title": "Grey test 4: the scripted driver, and every trip and loop timed against drive_times.json",
-      "desc": "Map work. STAGE4 'Timed drives' and GREY_TEST_BRIEF section 3. A scripted driver (inputs only, through the hooks) that follows a route on the lane graph of the grey world at the design's average speeds by road kind (roads/drive_times.json speedsKmh), obeying the one-way sense and what each vehicle may use. It drives every trip of `trips` and `tripsTheWayBack` by car and by auto (start and end from harness/design/map/tools/world.mjs playPos), the 15 `loops`, Bittu's morning (home to the ITO stand, and on to the CP stand) and the M01 pair (by the gali of Kagazi Bazaar, and held to the main road). Results go to harness/reports/greytest/drives.json beside the design's numbers and the road map's numbers (FINAL_MAP.md section 6), with km, minutes and the difference. These numbers come first because a miss here is a data change (STAGE4 decision points: the far factor, a corridor length) that would send the bake round again. Self-check tier.",
+      "desc": "Map work. STAGE4 'Timed drives' and GREY_TEST_BRIEF section 3. A scripted driver (inputs only, through the hooks) that follows a route on the lane graph of the grey world at the design's average speeds by road kind (roads/drive_times.json speedsKmh), obeying the one-way sense and what each vehicle may use. It drives every trip of `trips` and `tripsTheWayBack` by car and by auto (start and end from harness/design/map/tools/world.mjs playPos), the 15 `loops`, Bittu's morning (home to the ITO stand, and on to the CP stand) and the M01 pair (by the gali of Kagazi Bazaar, and held to the main road). Results go to harness/reports/greytest/drives.json beside the design's numbers and the road map's numbers (FINAL_MAP.md section 6), with km, minutes and the difference. These numbers come first because a miss here is a data change (STAGE4 decision points: the far factor, a corridor length) that would send the bake round again. Self-check tier.  Owner 2026-11-17: timing is a report, not a blocker, except end to end and the auto 20 percent point.",
       "accept": [
         "drives.json has every trip (23 and their ways back), every loop (15), Bittu's morning and the M01 pair, each with design, road map and driven minutes; 0 not found",
         "End to end by car (Kashmere Gate to Cyber City and back; Laxmi Nagar to Cyber City and back) is printed against the 12 to 15 minute target; every trip's driven time is within 10% of its road map time, or the trip is listed with the reason",
