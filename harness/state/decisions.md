@@ -1287,3 +1287,4 @@ Decision: P2-243 finishes its current Fable run. After that every builder runs o
 Why: 57 percent of the weekly Fable limit used on the first day; asking would stall the unattended loop.
 By: orchestrator, owner's words.
 Amended the same day: P2-121 (district zoning map) and P2-083 (material library) run on Fable from their first run, not only after two Opus failures (Anmol: "it's okay to use Fable in P2121 and P2083"). Before the weekly reset they use the remaining week's runs; when none is left, Opus with a note.
+Amended again: up to 4 more Fable runs this week (fable_budget.json limit = used + 4), the last kept as a buffer. Spend one only where it is a deal breaker for quality: P2-121 and P2-083 when they start, or a core map task failed twice on Opus. Anmol: "maybe we can do 4. Just to keep one buffer, but obviously try not to use it until unless necessary and the deal breaker for a good quality game."
