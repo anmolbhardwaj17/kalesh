@@ -1212,3 +1212,7 @@ By: orchestrator, owner's choice.
 Decision: when a fault or fault class appears in the leftovers of two tasks in a row, the next step is a read-only root cause check (where does it start, is it a symptom of something upstream), not a third fix round. The first one is P2-238, the grey root cause review, run after P2-148 frees its builder slot, beside the capped P2-218 round; it does not delay the handover. Anmol: "What if you're trying to fix something where the issue is something else."
 Why: the grey faults keep returning at the pilot and frame join (seams, heights, lane direction, closures), which points at the two bake pipelines being stitched, not at each spot.
 By: orchestrator.
+## 2026-11-17: Asset library sources and derived state (P2-148)
+Decision: sources are code_parametric, code_model, cc0_library, ai_3d, owner_upload and none; "placeholder" is a state, never a source (code_model follows the owner's rule that the source follows the bar). State is derived from evidence: placeholder (no source, unmeasured or over its spec, or any failing score), candidate (meets its spec), approved (meets its spec and has a verified passing score). All existing scores are stored verified:false until P2-137. Budgets from FIDELITY_BAR row 2 (tree and shrub tiers marked estimates). Break plans are drafts for P3 in 8 families; vehicles get theirs from P2-115.
+Why: placeholder must mean below the bar, not made in code; no builder self score may approve a kind.
+By: builder, P2-148.
