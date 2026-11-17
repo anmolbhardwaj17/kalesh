@@ -1844,3 +1844,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 01:06 [P2-232] start (attempt 1): Grey timed drives 2: rerun on the repaired bake, 0 violations, every trip within 10 percent or explained
 - 2026-11-18 01:11 mentor message mmwl3lo2b handled: Pending list in the terminal: the final run, then known spots, the road map page, the red notice and the message here.
 - 2026-11-18 01:12 mentor message mmwl3mu6p handled: Yes: the builder restarts the final run with the game window shown (HARNESS_SHOW_WINDOW=1). It drives sped up and jumps between drives, and it may grab focus when it starts.
+- 2026-11-18 01:39 mentor message mmwl4lcqh handled: It is the hole check's own drives: the end to end drive (done 01:18), the far loop (done 01:28), and now the river loop; then the structure drives start.
