@@ -965,8 +965,8 @@
    "kindsKm": {
     "fast": 1.85,
     "city": 0.71,
-    "express": 1.56,
-    "street": 0.09
+    "express": 1.5,
+    "street": 0.15
    },
    "via": [
     "NH-48",
@@ -988,7 +988,7 @@
     "designKm": 4.5,
     "designMin": 4.5,
     "km": 4.22,
-    "min": 5
+    "min": 5.1
    }
   },
   {
@@ -1025,7 +1025,7 @@
    "scooter": {
     "designKm": 5.6,
     "designMin": 4.6,
-    "km": 8.15,
+    "km": 8.16,
     "min": 7.8
    },
    "auto": {
@@ -1113,14 +1113,14 @@
     "designKm": 11.3,
     "designMin": 8.1,
     "km": 10.38,
-    "min": 7.8
+    "min": 7.9
    },
    "kindsKm": {
     "city": 3.13,
     "avenue": 2.97,
     "fast": 2.63,
-    "express": 1.56,
-    "street": 0.09
+    "express": 1.5,
+    "street": 0.15
    },
    "via": [
     "Outer Circle",
@@ -1140,7 +1140,7 @@
     "designKm": 11.5,
     "designMin": 10.4,
     "km": 10.38,
-    "min": 10.2
+    "min": 10.3
    },
    "auto": {
     "designKm": 11.9,
@@ -2310,7 +2310,7 @@
    },
    "designKm": 3,
    "designMin": 3.8,
-   "km": 3.18,
+   "km": 3.19,
    "min": 4.6,
    "snapM": [
     20,
@@ -2791,8 +2791,8 @@
    "kindsKm": {
     "fast": 1.85,
     "city": 0.71,
-    "express": 1.56,
-    "street": 0.09
+    "express": 1.5,
+    "street": 0.15
    },
    "designKm": 4.5,
    "designMin": 2.7,
@@ -3595,12 +3595,12 @@
    "design": "about 8 km",
    "vehicle": "car",
    "km": 9.51,
-   "min": 7.1,
+   "min": 7.2,
    "legsMin": [
-    1.6,
+    1.7,
     1.6,
     2.1,
-    1.7
+    1.8
    ]
   },
   {
@@ -3639,8 +3639,8 @@
    "name": "The far loop with the airport",
    "design": "24 km",
    "vehicle": "car",
-   "km": 28.03,
-   "min": 23.8,
+   "km": 28.04,
+   "min": 23.9,
    "legsMin": [
     3,
     3.1,

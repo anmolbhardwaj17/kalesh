@@ -8,24 +8,24 @@
  "modes": {
   "foot": {
    "cells": 173854,
-   "reached": 64636,
-   "reachedKm2": 40.398,
+   "reached": 64641,
+   "reachedKm2": 40.401,
    "behindWater": 5187,
    "behindAWallOrFence": 34743,
-   "behindBuildings": 69288,
+   "behindBuildings": 69283,
    "openGroundShutToThisMode": 0,
    "notReached": 0,
    "exceptions": [
     {
      "area": "buildings",
      "name": "buildings",
-     "cells": 24021,
+     "cells": 24016,
      "at": [
       -7.838,
       -7.613
      ],
      "barrier": "buildings: the inside of a city block, between its streets",
-     "km2": 15.013
+     "km2": 15.01
     },
     {
      "area": "AR:Z-AIR",
@@ -1132,24 +1132,24 @@
   },
   "bike": {
    "cells": 173854,
-   "reached": 59169,
-   "reachedKm2": 36.981,
+   "reached": 59174,
+   "reachedKm2": 36.984,
    "behindWater": 5188,
    "behindAWallOrFence": 34744,
-   "behindBuildings": 69509,
+   "behindBuildings": 69504,
    "openGroundShutToThisMode": 5244,
    "notReached": 0,
    "exceptions": [
     {
      "area": "buildings",
      "name": "buildings",
-     "cells": 24130,
+     "cells": 24125,
      "at": [
       -7.838,
       -7.613
      ],
      "barrier": "buildings: the inside of a city block, between its streets",
-     "km2": 15.081
+     "km2": 15.078
     },
     {
      "area": "AR:Z-AIR",
@@ -2366,24 +2366,24 @@
   },
   "car": {
    "cells": 173854,
-   "reached": 54383,
-   "reachedKm2": 33.989,
+   "reached": 54388,
+   "reachedKm2": 33.993,
    "behindWater": 5189,
    "behindAWallOrFence": 34892,
-   "behindBuildings": 73987,
+   "behindBuildings": 73982,
    "openGroundShutToThisMode": 5403,
    "notReached": 0,
    "exceptions": [
     {
      "area": "buildings",
      "name": "buildings",
-     "cells": 27689,
+     "cells": 27684,
      "at": [
       -7.838,
       -7.613
      ],
      "barrier": "buildings: the inside of a city block, between its streets",
-     "km2": 17.306
+     "km2": 17.303
     },
     {
      "area": "AR:Z-AIR",
@@ -3600,13 +3600,13 @@
   }
  },
  "roadEnds": {
-  "all": 2345,
-  "withAVisibleReason": 2345,
+  "all": 2341,
+  "withAVisibleReason": 2341,
   "withNone": 0,
   "byKind": {
    "dead end: door, court or forecourt": 295,
    "a shut piece at a junction: gate": 4,
-   "a shut piece at a junction: closure": 2004,
+   "a shut piece at a junction: closure": 2000,
    "dead end: gate": 7,
    "dead end: forecourt and works wall": 1,
    "dead end: closure": 20,

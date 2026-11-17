@@ -1,0 +1,13 @@
+{
+  "_doc": "The famous places of the bend rule (harness/design/MAP_REPAIR.md 'Bend the map where real geometry fights the game', owner 2026-11-17; ROAD_RULES.md 21.28): a move of the road map design for the game (a `bend` of the repair table, harness/design/map/tools/roads_stitch_fixes.mjs) may not stand inside one of these outlines without the owner's words on the bend (`owner`). Read by harness/bin/bentmap.mjs. Positions are game km from India Gate, x east, y north. named: the places the rule names, as circles (at, rKm; centreOf takes the centre from a landmark of harness/data/landmarks) or lines (pts, halfKm): rough outlines that err on the large side. landmarks: every landmark of harness/data/landmarks that is not far, by its footprint ring or, without one, a circle of pointRadiusKm round its position (real positions through the layout warp, roads/warp.json). structures: every piece of the final road map whose structure carries a real name (the named flyovers and the river bridges), its line widened by half its width and padM.",
+  "named": [
+    { "id": "india_gate_hexagon", "name": "India Gate and its hexagon", "centreOf": "india_gate", "rKm": 0.45 },
+    { "id": "cp_circles", "name": "Connaught Place: the circles and the start of the radials", "centreOf": "cp_circle", "rKm": 0.5 },
+    { "id": "ito", "name": "ITO crossing", "at": [1.3, 1.7], "rKm": 0.3 },
+    { "id": "kashmere_gate", "name": "Kashmere Gate and the ISBT", "at": [0.0, 6.05], "rKm": 0.45 },
+    { "id": "chandni_chowk", "name": "Chandni Chowk, Fatehpuri to the Red Fort", "pts": [[-0.62, 4.86], [0.85, 4.8]], "halfKm": 0.06 },
+    { "id": "red_fort", "name": "Red Fort", "centreOf": "red_fort", "rKm": 0.5 }
+  ],
+  "landmarks": { "dir": "harness/data/landmarks", "pointRadiusKm": 0.06, "skipFar": true },
+  "structures": { "network": "harness/design/map/roads/final_network.json", "kinds": ["flyover", "bridge", "viaduct", "ramp", "rail bridge"], "genericNames": ["", "Flyover", "Underpass", "Bridge"], "padM": 2 }
+}
