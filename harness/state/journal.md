@@ -1745,3 +1745,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:38 mentor message mmwkj49xb handled: Yes: FIDELITY_BAR sets a Watch Dogs 2 or GTA V frame as the bar with triangle budgets per prop class and LOD distances, held to the signed M2 Pro budgets (60 fps, p95 10 to 12 ms, draw calls under 2,500 to 3,500); the asset library carries each prop's budget. A gaming laptop is the Windows build, tested on your PC from the first playable.
 - 2026-11-17 15:40 added 4 tasks: P2-239, P2-240, P2-241, P2-242
 - 2026-11-17 15:40 [P2-239] deps now: P2-232
+- 2026-11-17 15:40 [P2-240] deps now: P2-232
