@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T00:56:29.632Z",
+  "updated": "2026-11-17T00:56:33.508Z",
   "phases": [
     {
       "id": "P0",
@@ -9976,15 +9976,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Orchestrator 2026-11-17: P2-195 (every mission leg timed, the travel budget check) is merged into this task so one set of drives measures both; run the long drives once at the end."
       ],
       "created": "2026-11-16T04:26:16.995Z",
       "model": "opus",
       "order": 70,
-      "type": "map"
+      "type": "map",
+      "started": "2026-11-17T00:56:33.508Z"
     },
     {
       "id": "P2-195",
