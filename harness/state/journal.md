@@ -1869,3 +1869,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 04:15 [P2-163] model: opus
 - 2026-11-18 04:15 mentor message mmwla613i handled: 34 open tasks to the golden street gate including P2-208; next P2-245 and P2-244, then the foundations and the judge chain; roughly 4 to 6 days of steady work.
 - 2026-11-18 04:15 mentor message mmwla6uv7 handled: Two planned Fable tasks (P2-083, P2-121); up to 2 more only if a core task fails twice on Opus; 52 of 56 used this week.
+- 2026-11-18 04:17 mentor message mmwla8p3e handled: Done: Fable only for P2-083 and P2-121, no fallback (budget 52 of 54). Walk shots and the look-judge come from the 15 Nov system audit you approved; explained in the terminal.
