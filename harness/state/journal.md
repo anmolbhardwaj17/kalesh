@@ -1703,3 +1703,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 13:28 mentor message mmwkehgb7 handled: Yes, safe to make it private. Pushes and PRs use your own GitHub login, there are no Actions, no Pages and no branch protection, so nothing we do changes. I will not change visibility myself (project rule).
 - 2026-11-17 13:29 mentor message mmwkeirf2 handled: Loha Pul: proceeding with the upper deck, notice N24 resolved. Fresh session: I start nothing new; when the repair is merged and the ledger and zone states report (about 45 to 90 min) I say 'safe to clear now'. The full goal is in harness/state/NEXT_GOAL.md.
 - 2026-11-17 13:30 mentor message mmwkekcsd handled: Pushed: harness/state/NEXT_GOAL.md is on GitHub on the P2-231 branch now and lands on main with that merge in the next hour.
+- 2026-11-17 13:31 mentor message mmwkem2h8 handled: No: the goal text is 4,463 characters, under the 6,000 limit.
