@@ -1696,3 +1696,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 13:22 mentor message mmwke9cnr handled: No. Kalesh runs Godot, node and git directly on the Mac with git worktrees for the lanes. Docker Desktop is running on the machine but nothing of ours uses it.
 - 2026-11-17 13:23 [P2-232] edited: desc+, accept+
 - 2026-11-17 13:23 [P2-218] edited: desc+
+- 2026-11-17 13:23 [P2-204] partial: Command, rows, dead stretch report and sweep built and proven; the rows' final pass waits for the final bake (follow-up P2-232, lane map)
