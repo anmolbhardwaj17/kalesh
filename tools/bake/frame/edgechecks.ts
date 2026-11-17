@@ -112,6 +112,17 @@ export function cutAtBarriers(lanes: readonly BuiltLane[], grid: LaneGrid, sites
     let head: number[] = [];
     hs.forEach((h, k) => {
       const pts = [...head, ...l.pts.slice(from * 3, (h.seg + 1) * 3), h.x, h.y, h.z];
+      // the sliver between two barriers a few metres apart (a closure and a gate at one mouth) is left out (P2-218):
+      // the walk turned round on it onto the far side's lanes (a turn-round takes a lane that starts up to
+      // lanewalk.ts SAME_END_M ahead), and no vehicle stands between two barriers
+      let partM = 0;
+      for (let q = 3; q + 2 < pts.length; q += 3) partM += Math.hypot((pts[q] as number) - (pts[q - 3] as number), (pts[q + 2] as number) - (pts[q - 1] as number));
+      if (k > 0 && partM < SLIVER_M) {
+        cuts.push({ x: h.x, z: h.z, site: h.site });
+        head = [h.x, h.y, h.z];
+        from = h.seg + 1;
+        return;
+      }
       out.push({ ...l, id: k === 0 ? l.id : `${l.id}|${k}`, part: l.part + k / 100, next: [], back: k === 0 ? l.back : [], pts });
       src.push(i);
       cuts.push({ x: h.x, z: h.z, site: h.site });
@@ -123,6 +134,9 @@ export function cutAtBarriers(lanes: readonly BuiltLane[], grid: LaneGrid, sites
   });
   return { lanes: out, src, cuts };
 }
+
+/** A part of a lane between two barriers shorter than this is left out (m; lanewalk.ts SAME_END_M). */
+export const SLIVER_M = 8;
 
 /** A mouth of a shut road that no barrier stands across: where a gate goes (ROAD_RULES.md 22.6). */
 export interface OpenMouth {
@@ -410,11 +424,50 @@ function modeReach(inp: ReachInput, walk: Walk, mode: ReachMode, len: readonly n
       }
     });
     const mouthList = [...mouths.values()];
+    // where the walk got onto each listed shut lane (P2-218): the shortest way from a lane of a road that is not shut,
+    // over the main part, back to the first shut lane on it (the open lane before it is the leak)
+    const shutLane = (i: number): boolean => (lanes[i] as BuiltLane).kind === 'lane' && (pieceOf[i] as number) >= 0 && (dr.state[pieceOf[i] as number] as number) === 0;
+    const pred = new Int32Array(2 * lanes.length).fill(-2);
+    const queue: number[] = [];
+    lanes.forEach((l, i) => {
+      if (!r.inMain[i] || l.kind !== 'lane' || shutLane(i)) return;
+      for (const v of [2 * i, 2 * i + 1]) {
+        pred[v] = -1;
+        queue.push(v);
+      }
+    });
+    for (let q = 0; q < queue.length; q++) {
+      const v = queue[q] as number;
+      for (const w of (r.succ[v] ?? []) as number[]) {
+        if ((pred[w] as number) !== -2 || !r.inMain[w >> 1]) continue;
+        pred[w] = v;
+        queue.push(w);
+      }
+    }
+    const leakOf = (i: number): { from: string; into: string; at: [number, number]; way: string[] } | null => {
+      let v = (pred[2 * i] as number) !== -2 ? 2 * i : 2 * i + 1;
+      if ((pred[v] as number) === -2) return null;
+      let first = v;
+      const way: number[] = [v];
+      for (let guard = 0; guard < 100000 && (pred[v] as number) >= 0; guard++) {
+        const u = pred[v] as number;
+        way.push(u);
+        if (shutLane(v >> 1)) first = v;
+        if (!shutLane(u >> 1) && (lanes[u >> 1] as BuiltLane).kind === 'lane') {
+          const L = lanes[first >> 1] as BuiltLane;
+          // the way from the open lane on, a few states: lane id, way (+ along, - back), length
+          const tail = way.reverse().slice(0, 8).map((x) => `${(lanes[x >> 1] as BuiltLane).id}${x & 1 ? '-' : '+'}${Math.round(len[x >> 1] as number)}`);
+          return { from: (lanes[u >> 1] as BuiltLane).id, into: L.id, at: [r1(startOf(L).x), r1(startOf(L).z)], way: tail };
+        }
+        v = u;
+      }
+      return null;
+    };
     const byStatus: Record<string, number> = {};
     for (const m of mouthList) byStatus[m.status] = (byStatus[m.status] ?? 0) + 1;
     rec['shutInTheDesign'] = {
       reachedLanes: shutReached.length, reachedKm: km(shutReached), openMouths: { _doc: 'Where the walk goes from a lane of an open road onto a lane of a road the design shuts, with the barriers as built: no barrier stands across that mouth (a closure the data lacks, a closure that found no place in its arm, or a road the design shuts to this vehicle with nothing built to stop it).', count: mouthList.length, byStatus, list: mouthList.slice(0, 400) },
-      list: shutReached.sort((a, b) => (len[b] as number) - (len[a] as number)).slice(0, 40).map((i) => ({ lane: (lanes[i] as BuiltLane).id, piece: (d.pieces[pieceOf[i] as number] as DesignPiece).id, status: (d.pieces[pieceOf[i] as number] as DesignPiece).status, at: [r1(startOf(lanes[i] as BuiltLane).x), r1(startOf(lanes[i] as BuiltLane).z)], m: r1(len[i] as number) })),
+      list: shutReached.sort((a, b) => (len[b] as number) - (len[a] as number)).slice(0, 40).map((i) => ({ lane: (lanes[i] as BuiltLane).id, piece: (d.pieces[pieceOf[i] as number] as DesignPiece).id, status: (d.pieces[pieceOf[i] as number] as DesignPiece).status, at: [r1(startOf(lanes[i] as BuiltLane).x), r1(startOf(lanes[i] as BuiltLane).z)], m: r1(len[i] as number), leak: leakOf(i) })),
     };
   }
   // every lane part outside the main part, in groups that hang together, each with its cause: by design (a one-way
@@ -515,7 +568,25 @@ function modeReach(inp: ReachInput, walk: Walk, mode: ReachMode, len: readonly n
     for (let k = 0; k < l.pts.length; k += 3) tilesInMain.add(`${Math.floor(((l.pts[k] as number) - inp.offset.x) / TILE)}_${Math.floor(((l.pts[k + 2] as number) - inp.offset.z) / TILE)}`);
   }
   const missed = inp.blocks.filter((b) => !b.tiles.some((t) => tilesInMain.has(t))).map((b) => b.id);
-  rec['blocks'] = { all: inp.blocks.length, reached: inp.blocks.length - missed.length, missed };
+  // the design's own figure (P2-218): a block the design's main part for this vehicle runs through (its pieces, km
+  // from India Gate, y north); a walk-only block (old city galis, Raj Ghat lawns), a mission set or a golf course has
+  // no road this vehicle may use, and is reached on foot
+  let byDesign: { reached: number; missed: string[] } | null = null;
+  if (d && dr) {
+    const designTiles = new Set<string>();
+    d.pieces.forEach((p, pi) => {
+      if ((dr.state[pi] as number) !== 1) return;
+      for (let k = 0; k + 1 < p.pts.length; k++) {
+        const a = p.pts[k] as [number, number];
+        const b = p.pts[k + 1] as [number, number];
+        const n = Math.max(1, Math.ceil((Math.hypot(b[0] - a[0], b[1] - a[1]) * 1000) / 20));
+        for (let t = 0; t <= n; t++) designTiles.add(`${Math.floor(((a[0] + ((b[0] - a[0]) * t) / n) * 1000) / TILE)}_${Math.floor((-(a[1] + ((b[1] - a[1]) * t) / n) * 1000) / TILE)}`);
+      }
+    });
+    const dMissed = inp.blocks.filter((b) => !b.tiles.some((t) => designTiles.has(t))).map((b) => b.id);
+    byDesign = { reached: inp.blocks.length - dMissed.length, missed: dMissed };
+  }
+  rec['blocks'] = { all: inp.blocks.length, reached: inp.blocks.length - missed.length, missed, ...(byDesign ? { byDesign, missedNotByDesign: missed.filter((b) => !byDesign.missed.includes(b)) } : {}) };
   return { rec, reach: r, use, fate, open };
 }
 

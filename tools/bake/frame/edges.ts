@@ -386,6 +386,61 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     for (const t of [-w / 2 - 0.3, w / 2 + 0.3]) box({ x: c.x + ax * t, y: foot, z: c.z + az * t, yaw, w: 0.4, h: 1.4 + lift, d: 0.4, mat: 'pillar', collide: true, site });
   };
 
+  // the shut pieces of the network by their end points (P2-218): a closure that finds no clear place on its own line
+  // follows the shut road it closes on from there (a short mouth piece, a median gap: straight on ran across the
+  // open road beyond), or, on an arm the design leaves open, the shut road that meets it at the closure's end
+  const keyOf = (q: P2): string => `${Math.round(q.x * 2)}_${Math.round(q.z * 2)}`;
+  const shutAt = new Map<string, P2[][]>();
+  for (const q of net.pieces) {
+    if (q.status === 'open' || q.status === 'drive' || q.pts.length < 2) continue;
+    const pts = q.pts.map(W);
+    for (const line of [pts, [...pts].reverse()]) {
+      const k = keyOf(line[0] as P2);
+      const list = shutAt.get(k) ?? [];
+      list.push(line);
+      shutAt.set(k, list);
+    }
+  }
+  /** The line on from its last point along the shut pieces that go on most nearly straight, to at least `need` m. */
+  const shutChain = (line: readonly P2[], need: number): P2[] => {
+    const out = [...line];
+    let len = 0;
+    for (let k = 0; k + 1 < out.length; k++) len += Math.hypot((out[k + 1] as P2).x - (out[k] as P2).x, (out[k + 1] as P2).z - (out[k] as P2).z);
+    for (let guard = 0; guard < 12 && len < need && out.length >= 2; guard++) {
+      const e = out[out.length - 1] as P2;
+      const pv = out[out.length - 2] as P2;
+      const d0 = unit(e.x - pv.x, e.z - pv.z);
+      const back = out.length >= 2 ? (out[out.length - 2] as P2) : null;
+      let best: P2[] | null = null;
+      let bestDot = -2;
+      for (const cand of shutAt.get(keyOf(e)) ?? []) {
+        const n1 = cand[1] as P2;
+        if (back && Math.hypot(n1.x - back.x, n1.z - back.z) < 0.5) continue;
+        const d1 = unit(n1.x - e.x, n1.z - e.z);
+        const dot = d0[0] * d1[0] + d0[1] * d1[1];
+        if (dot > bestDot) {
+          bestDot = dot;
+          best = cand;
+        }
+      }
+      if (!best || bestDot < -0.2) break;
+      for (let k = 1; k < best.length; k++) {
+        len += Math.hypot((best[k] as P2).x - (out[out.length - 1] as P2).x, (best[k] as P2).z - (out[out.length - 1] as P2).z);
+        out.push(best[k] as P2);
+      }
+    }
+    return out;
+  };
+  /** The shut roads that leave the point q (within 1 m of a piece end), each as its line from there. */
+  const shutFrom = (q: P2): P2[][] => {
+    const found: P2[][] = [];
+    for (const [k, lines] of shutAt) {
+      const [kx, kz] = k.split('_').map(Number) as [number, number];
+      if (Math.abs(kx / 2 - q.x) < 1.5 && Math.abs(kz / 2 - q.z) < 1.5) found.push(...lines);
+    }
+    return found;
+  };
+
   // -- side closures
   for (const [i, cl] of net.closures.entries()) {
     const p = W(cl.at);
@@ -421,7 +476,20 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     const w0 = Math.max(cl.widthM ?? 0, best?.piece.widthM ?? 0, 3);
     // never across a lane of a road the design leaves open (ROAD_RULES.md 22.5: the closure spans its own mouth)
     // it follows its arm's own line from the junction (the listed spot), up to CLOSURE_SLIDE_M in
-    const s = slide(best && !armOpen && best.d < 5 ? alongLine(best.line) : ray(p, dir0), w0 + 2 * CLOSURE_PAST_M, 2, w0 + 0.6, CLOSURE_SLIDE_M);
+    let s = slide(best && !armOpen && best.d < 5 ? alongLine(best.line) : ray(p, dir0), w0 + 2 * CLOSURE_PAST_M, 2, w0 + 0.6, CLOSURE_SLIDE_M);
+    // no clear place (P2-218): along the shut road it closes, on from its arm's line (a mouth piece of 8 m, a median
+    // gap), or on an open arm the shut road that leaves the arm's end at the closure; the first clear place wins
+    if (!s.clear && best) {
+      const near = best.line[0] as P2;
+      const tracks = armOpen ? [...shutFrom(Math.hypot(near.x - p.x, near.z - p.z) < 1.5 ? near : p), ...shutFrom(best.line[best.line.length - 1] as P2)].map((l) => shutChain(l, CLOSURE_SLIDE_M + 20)) : best.d < 5 ? [shutChain(best.line, CLOSURE_SLIDE_M + 20)] : [];
+      for (const line of tracks) {
+        const t = slide(alongLine(line), w0 + 2 * CLOSURE_PAST_M, 2, w0 + 0.6, CLOSURE_SLIDE_M);
+        if (t.clear) {
+          s = t;
+          break;
+        }
+      }
+    }
     const dir = s.dir;
     // wall to wall on the built arm: the line is moved and widened to span every lane of the arm's strip there (the
     // design's line can lie a lane's width off the built strip: a barrier centred on it left one lane open beside it)
