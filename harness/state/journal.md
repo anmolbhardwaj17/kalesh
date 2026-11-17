@@ -1620,3 +1620,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 12:39 [P2-136] edited: accept
 - 2026-11-17 12:39 [P2-137] edited: accept
 - 2026-11-17 12:40 mentor message mmwkcjt8u handled: Honest estimate: P2 about 8 to 10 days, P3 about 5 to 7 (after planning it will grow to about 50 tasks), P4 about 3 to 4 plus your playtests: about 3 weeks, so around 5 to 10 December. Offered a slice-first replan after the map sign-off that could bring it to about 2 weeks.
+- 2026-11-17 12:40 [P2-138] edited: accept
