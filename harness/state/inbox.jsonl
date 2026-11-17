@@ -558,3 +558,4 @@
 {"id":"mmwkh5uk3","ts":"2026-11-17T09:13:14.739Z","text":"give me link where proper next goral prompt is","source":"terminal"}
 {"id":"mmwkhezjy","ts":"2026-11-17T09:20:21.118Z","text":"You can now tell me how much time will this grey test will take and what's our pipeline for next 2 days?","source":"terminal"}
 {"id":"mmwkhfx1r","ts":"2026-11-17T09:21:04.527Z","text":"Okay, I'm just waiting for the grey test part to finish. Once the grey test part is ready, after that I want to switch to one builder and verifier at a time. Okay.","source":"terminal"}
+{"id":"mmwkhibwd","ts":"2026-11-17T09:22:57.085Z","text":"Maybe we can do this thing, let grey test part finish. And right now 3 builders are there, right? Let's finish one of the builders' work. Once that is finished, after that we will be sticking to only 2 builders at a time until grey test is ready. After that we'll switch to 1 builder and verifier at a time.","source":"terminal"}
