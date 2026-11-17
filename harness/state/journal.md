@@ -1831,3 +1831,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 23:55 [P2-243] done: One bake for the whole map: frame 19585404ef3331, 2000 tiles, 0 merged; twice same hash (737 s, 724 s); bed|ground seams 6774 to 0, all seams 12716 to 3748; grey_no_holes ok; grey_spot 33/33 incl. Loha Pul both ways; grey_core_drive ok; pilot heights mean 0.001 m, 43 over 0.5 m at 2 joins; reach 0/0/0; quick 15/15. Sonnet verifier PASS on snapshot. PR 172 merged.
 - 2026-11-17 23:55 [P2-241] model: opus
 - 2026-11-17 23:55 [P2-241] start (attempt 1): Missing wall check: no place where a car can leave the world (from the 2,109 edge points at height 0)
+- 2026-11-18 00:14 mentor message mmwl1k6z5 handled: No: my 09:00 to 11:00 was stale. P2-241 about 1 h, final run 2 to 2.5 h, handover 1 h: about 04:30 to 06:00.

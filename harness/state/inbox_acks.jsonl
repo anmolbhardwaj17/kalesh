@@ -646,3 +646,4 @@
 {"id":"mmwkyw4cr","ts":"2026-11-17T17:29:37.125Z","reply":"Listed the Fable-tagged tasks; none of them is on the grey path before the handover, so the grey test quality is not affected. Later core systems run on Opus first, with 2 Fable runs kept as a safety valve.","tasks":[],"noPromise":"explanation only"}
 {"id":"mmwkyzih6","ts":"2026-11-17T17:32:21.692Z","reply":"Done: P2-121 and P2-083 run on Fable from the start; noted on both tasks and in decisions.md.","tasks":[],"noPromise":"noted on both tasks and in decisions.md"}
 {"id":"mmwkz0hlp","ts":"2026-11-17T17:33:01.241Z","reply":"Done: up to 4 more Fable runs this week (52 of 56), the last as a buffer, spent only where quality depends on it.","tasks":[],"noPromise":"budget file and decisions.md updated"}
+{"id":"mmwl1k6z5","ts":"2026-11-17T18:44:19.636Z","reply":"No: my 09:00 to 11:00 was stale. P2-241 about 1 h, final run 2 to 2.5 h, handover 1 h: about 04:30 to 06:00.","tasks":[],"noPromise":"ETA corrected"}
