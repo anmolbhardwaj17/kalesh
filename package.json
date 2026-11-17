@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "play": "node harness/bin/playcopy.mjs --play",
-    "bake": "node tools/bake/main.ts",
+    "bake": "node --max-old-space-size=8192 tools/bake/main.ts",
     "landmarks": "node tools/bake/landmarks/build.mjs",
     "plots": "node tools/plots/build.mjs",
     "vegetation": "node tools/vegetation/build.mjs",

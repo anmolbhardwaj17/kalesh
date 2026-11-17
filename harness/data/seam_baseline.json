@@ -1,6 +1,6 @@
 {
  "_doc": "The recorded count of see-through seams of the frame tile set (P2-231; tools/bake/tile/seams.ts, gate FRAME-20.seams of npm run bake -- frame). The gate fails when the bake has more seam pairs or more places than this. The target is 0: after every mend, lower the two numbers to what the bake prints (harness/reports/greytest/frame_bake.json, seams). The places by class and what each needs are in harness/state/knowledge/world-and-map.md (P2-231) and DEFERRED.md.",
- "bake": "1135eb92d83ad3",
- "pairs": 12716,
- "places": 107
+ "bake": "19585404ef3331",
+ "pairs": 3748,
+ "places": 83
 }

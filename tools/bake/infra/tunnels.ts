@@ -318,14 +318,25 @@ export function buildTunnels(input: TunnelInput): TunnelOut {
   return out;
 }
 
-/** The invariant of the bake: every roofed stretch has 5.0 m of headroom over the drawn road and a cover over it. */
-export function tunnelInvariant(rec: TunnelRecord): { id: string; ok: boolean; detail: string } {
-  const ok = rec.lowHeadroom.length === 0 && rec.noCover.length === 0 && rec.noRoad === 0;
+/**
+ * The invariant of the bake: every roofed stretch has 5.0 m of headroom over the drawn road and a cover over it.
+ * `excused`: strips with a listed clearance exception (harness/data/height_exceptions.json, the whole map's bake): a
+ * ramp the road map draws under a road before it has reached its depth has no room for a cover over its ceiling; its
+ * samples are counted and named, and do not fail.
+ */
+export function tunnelInvariant(rec: TunnelRecord, excused: (strip: string) => boolean = () => false): { id: string; ok: boolean; detail: string } {
+  const low = rec.lowHeadroom.filter((q) => !excused(q.strip));
+  const bare = rec.noCover.filter((q) => !excused(q.strip));
+  const listed = rec.lowHeadroom.length - low.length + rec.noCover.length - bare.length;
+  const ok = low.length === 0 && bare.length === 0 && rec.noRoad === 0;
+  const strips = [...new Set([...rec.lowHeadroom, ...rec.noCover].filter((q) => excused(q.strip)).map((q) => q.strip))];
+  const note = listed ? `; ${listed} samples short of headroom or cover on ${strips.join(', ')}, a listed clearance exception of harness/data/height_exceptions.json` : '';
+  const least = bare.length === rec.noCover.length ? rec.minCoverM : Math.min(MIN_COVER_M, ...rec.noCover.filter((q) => !excused(q.strip)).map((q) => q.coverM));
   return {
     id: 'TUN-01.depth_headroom_cover',
     ok,
     detail: ok
-      ? `${rec.segments} roofed segments (${rec.roofedM} m of tunnel): least headroom ${rec.minHeadroomM.toFixed(2)} m (limit ${MIN_HEADROOM_M}), least cover ${rec.minCoverM.toFixed(2)} m (limit ${MIN_COVER_M}), ${rec.portals.length} mouths`
-      : `${rec.lowHeadroomCount} samples under ${MIN_HEADROOM_M} m of headroom (${JSON.stringify(rec.lowHeadroom.slice(0, 3))}), ${rec.noCoverCount} with no cover (${JSON.stringify(rec.noCover.slice(0, 3))}), ${rec.noRoad} with no road under the ceiling`,
+      ? `${rec.segments} roofed segments (${rec.roofedM} m of tunnel): least headroom ${rec.minHeadroomM.toFixed(2)} m (limit ${MIN_HEADROOM_M}), ${listed ? `a cover of ${MIN_COVER_M} m or more over every other sample` : `least cover ${least.toFixed(2)} m (limit ${MIN_COVER_M})`}, ${rec.portals.length} mouths${note}`
+      : `${low.length} samples under ${MIN_HEADROOM_M} m of headroom (${JSON.stringify(low.slice(0, 3))}), ${bare.length} with no cover (${JSON.stringify(bare.slice(0, 3))}), ${rec.noRoad} with no road under the ceiling${note}`,
   };
 }

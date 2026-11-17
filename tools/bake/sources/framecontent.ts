@@ -186,7 +186,10 @@ export async function runContentBuild(city: CitySide, stage: string, meshed: Mes
     const tr = ir.tunnels;
     log(`[tunnels] ${Object.entries(tr.variants).map(([k, v]) => `${k} ${v}`).join(', ')} strips; ${tr.roofedM} m roofed, ${tr.openWallM} m of open wall; ${tr.segments} roofed segments: least headroom ${tr.minHeadroomM.toFixed(2)} m, least cover ${tr.minCoverM.toFixed(2)} m; ${tr.portals.length} mouths, ${tr.drains} drains`);
     fs.writeFileSync(path.join(city.reportDir, 'portals.json'), JSON.stringify({ _doc: 'Every tunnel mouth of the one bake (P2-032, tools/bake/infra/tunnels.ts): name, kit variant, strip, the middle of the mouth at the road (world metres), the compass bearing it faces (out to the ramp), its width, and whether a road at grade lies over it.', stage, portals: tr.portals }, null, 1));
-    invariants.push(tunnelInvariant(tr));
+    // a ramp the road map draws under a road before it has reached its depth (a listed clearance exception) has no room for a cover
+    const exFile = path.join(root, 'harness', 'data', 'height_exceptions.json');
+    const listed = fs.existsSync(exFile) ? (JSON.parse(fs.readFileSync(exFile, 'utf8')) as { exceptions: { kind: string; strips: string[] }[] }).exceptions.filter((x) => x.kind === 'clearance').flatMap((x) => x.strips) : [];
+    invariants.push(tunnelInvariant(tr, (strip) => listed.some((p) => (p.endsWith('*') ? strip.startsWith(p.slice(0, -1)) : p === strip))));
   }
   invariants.push({ id: 'INFRA-01.every_structure_has_a_kit', ok: ir.withoutKit.length === 0, detail: ir.withoutKit.length === 0 ? `every flyover, bridge, viaduct, rail stretch and foot bridge is built from a variant kit (${Object.keys(ir.variants).length} variants)` : `${ir.withoutKit.length} structure strips have no variant: ${ir.withoutKit.slice(0, 5).join(', ')}` });
   let generated: ContentBuild['generated'];

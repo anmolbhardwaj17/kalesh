@@ -34,6 +34,7 @@ import type { CentreLine, FinalNetwork, FrameGraph } from '../frame/network.ts';
 import { HEIGHT_LIMITS, heightsReport, minPlanRadius } from '../frame/heightsreport.ts';
 import type { HeightException, HeightsReport } from '../frame/heightsreport.ts';
 import { pointInRing } from '../geom.ts';
+import { JOIN_REACH_M, fitJoins } from '../frame/joinfit.ts';
 import { pilotView, uniteGraphs } from '../frame/onegraph.ts';
 import type { OneGraph } from '../frame/onegraph.ts';
 import { pilotHeightDiff, pilotLaneDiff } from '../frame/pilotdiff.ts';
@@ -235,6 +236,8 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
   let cityGraph: RepairedGraph | null = null;
   let frameEdgeKeys = new Map<string, string[]>();
   let build: LaneBuild | null = null;
+  /** The pilot's own lane model (its graph alone): its strips and what its rounds settled; let go after the lanes step. */
+  let alone: Pick<LaneBuild, 'strips' | 'settled'> | null = null;
   let lanesHash = '';
   let laneInput: LaneModelInput | null = null;
   let osmBarriers: Awaited<ReturnType<typeof oneAccess>>['barriers'] = [];
@@ -315,23 +318,34 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       // which the design draws on level 1 too)
       const decks = readDesignedUnderpasses(root, def.block);
       rails = rails.map((r) => (r.bridge && underpassOf(r.pts, decks)?.upperDeckM !== undefined ? { ...r, layer: Math.max(r.layer, 2) } : r));
-      one = uniteGraphs(pilotGraph, repaired, fg.joins, rails.map((r) => ({ id: r.id, name: r.name ?? '', pts: r.pts, layer: r.layer, bridge: r.bridge, tunnel: r.tunnel })));
+      const united = uniteGraphs(pilotGraph, repaired, fg.joins, rails.map((r) => ({ id: r.id, name: r.name ?? '', pts: r.pts, layer: r.layer, bridge: r.bridge, tunnel: r.tunnel })));
+      // the joins fitted (frame/joinfit.ts): what neither repair could move while the road ends at the pilot outline
+      // were held. The pilot's own lane model (its graph alone, the signed model) seeds every build of the one model.
+      const pilotAlone = buildLaneModel(oneLaneInput(root, city, pilotGraph, united.pilotEdges));
+      const seed = pilotAlone.settled;
+      alone = { strips: pilotAlone.strips, ...(seed ? { settled: seed } : {}) };
+      const fit = fitJoins(united, (g) => buildLaneModel({ ...oneLaneInput(root, city, g, united.pilotEdges), ...(seed ? { settled: seed } : {}) }));
+      one = fit.one;
+      for (const m of fit.record.stubs) log(`[joins] the pilot road ${m.stub} at the join ${m.join} is a stub of ${m.lenM} m, shorter than a lane model edge: taken out, the road of the final road map ends on ${m.onto} (${m.arms} roads) at ${m.x}, ${m.z}`);
+      for (const m of fit.record.merged) log(`[joins] ${m.kept} and ${m.gone} stood ${m.gapM} m apart: one junction node of ${m.arms} roads at ${m.x}, ${m.z}`);
+      log(`[joins] lane surfaces on each other within ${JOIN_REACH_M} m of a join: ${fit.record.rounds.map((r, i) => `round ${i} ${r.overlapM2} m2 in ${r.pairs} pairs, ${r.moved} pairs moved apart`).join('; ')}; largest move of a centre line ${fit.record.maxShiftM} m, of a join ${fit.record.maxJoinMoveM} m; ${fit.record.edgesMoved.pilot} pilot roads and ${fit.record.edgesMoved.frame} roads of the final road map moved; ${fit.record.left.length} pairs left`);
       cityGraph = pilotView(one);
       frameEdgeKeys = new Map(repaired.edges.map((e) => [e.id, e.pieces.map((p) => p.way.replace(/^frame\//, ''))]));
       fs.writeFileSync(path.join(root, def.dataDir, 'graph_repaired.json'), JSON.stringify(one.graph));
       // which edges of the one graph are roads of the final road map, with their design pieces (the edge layer and the fixture generators read it)
       fs.writeFileSync(path.join(root, def.dataDir, 'frame_edges.json'), JSON.stringify({ _doc: 'The edges of the one graph that are roads of the final road map (tools/bake/sources/framestage.ts, P2-243), each with the keys of its design pieces ("<id>" or "<id>~<n>"); every other edge of data/frame/graph_repaired.json is a road of the pilot stage\'s map data. joined: the pilot road ends a road of the design goes on from.', edges: Object.fromEntries(frameEdgeKeys), joined: one.joined }) + '\n');
-      report['oneGraph'] = { _doc: 'The one graph of the whole map (tools/bake/frame/onegraph.ts): the pilot stage\'s repaired 2D graph and the roads of the final road map outside it. joined: pilot road ends at the pilot outline that a road of the final road map goes on from, each a plain joint now. openPilotEnds: pilot road ends at the pilot outline that no road of the design goes on from (roads the design keeps as backdrop): dead ends, shut by the edge layer.', nodes: one.graph.nodes.length, edges: one.graph.edges.length, pilotEdges: one.pilotEdges.size, frameEdges: one.frameEdges.size, joined: one.joined.length, openPilotEnds: one.openPilotEnds, railLines: one.graph.features.rail.length, joins: one.joined };
+      report['oneGraph'] = { _doc: 'The one graph of the whole map (tools/bake/frame/onegraph.ts): the pilot stage\'s repaired 2D graph and the roads of the final road map outside it. joined: pilot road ends at the pilot outline that a road of the final road map goes on from, each a plain joint now. openPilotEnds: pilot road ends at the pilot outline that no road of the design goes on from (roads the design keeps as backdrop): dead ends, shut by the edge layer. joinFit: the joins fitted (frame/joinfit.ts).', nodes: one.graph.nodes.length, edges: one.graph.edges.length, pilotEdges: one.pilotEdges.size, frameEdges: one.frameEdges.size, joined: one.joined.length, openPilotEnds: one.openPilotEnds, railLines: one.graph.features.rail.length, joinFit: fit.record, joins: one.joined };
       log(`[graph] one graph: ${one.graph.nodes.length} nodes, ${one.graph.edges.length} edges (${one.pilotEdges.size} of the pilot's map data, ${one.frameEdges.size} of the final road map), ${one.joined.length} pilot road ends are joints now, ${one.openPilotEnds} pilot road ends at the pilot outline have no road of the design after them; ${one.graph.features.rail.length} rail lines (${rails.length} of the design outside the pilot)`);
     } else if (step === 'lanes') {
       if (!fg || !one || !cityGraph) throw new Error('the lanes step needs the repair step before it');
-      // the pilot's own lane model first (its graph alone, the signed model): its rounds' settled state seeds the one
-      // model, so a pilot road keeps its lanes and only the roads of the final road map meet them at the joins
-      const alone = buildLaneModel(oneLaneInput(root, city, pilotGraph, one.pilotEdges));
+      // the pilot's own lane model (its graph alone, the signed model, built in the repair step): its rounds' settled
+      // state seeds the one model, so a pilot road keeps its lanes and only the roads at the joins meet the design's
+      if (!alone) throw new Error('the lanes step needs the repair step before it');
       laneInput = { ...oneLaneInput(root, city, one.graph, one.pilotEdges), ...(alone.settled ? { settled: alone.settled } : {}) };
       const b: LaneBuild = buildLaneModel(laneInput);
       build = b;
       const kept = pilotLaneDiff(alone.strips, b.strips, one.pilotEdges, one.joined, offset);
+      alone = null;
       // who may use each road: the map data's rules inside the pilot, the final road map outside
       const acc = oneAccess(root, city, cityGraph, one.pilotEdges, frameAccess(one.graph.edges.filter((e) => (one as OneGraph).frameEdges.has(e.id)), fg));
       b.access = acc.access;
@@ -398,15 +412,7 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       // the whole map has limits that never settle (a ramp the design draws too short): the first phase ends after
       // FIRST_PHASE_ROUNDS whether it settled or not, so every deck gets its ceiling and every divided road its crossfall
       input.firstPhaseRounds = FIRST_PHASE_ROUNDS;
-      const roundsEnv = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['KALESH_SOLVE_ROUNDS'];
-      if (roundsEnv) input.maxRounds = Number(roundsEnv);
-      const firstEnv = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['KALESH_SOLVE_FIRST_PHASE'];
-      if (firstEnv) input.firstPhaseRounds = Number(firstEnv);
-      // KALESH_SOLVE_TRACE=<file>: every round of the first solve with its largest multiplier step (a dev aid)
-      const traceFile = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['KALESH_SOLVE_TRACE'];
-      const traceLines: string[] = [];
-      const first = solveBlockElevation(traceFile ? { ...input, trace: (l) => traceLines.push(l) } : input);
-      if (traceFile) fs.writeFileSync(traceFile, traceLines.join('\n') + '\n');
+      const first = solveBlockElevation(input);
       const before = b.strips.map((s) => s.st.map((st) => st.h));
       const res = solveBlockElevation(input);
       let twoRuns = 0;

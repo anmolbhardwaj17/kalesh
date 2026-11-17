@@ -110,6 +110,10 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	var ga: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("GameArgs")
 	grey = ga != null and bool(ga.get("grey"))
 	if grey:
+		# the grey world draws no landmarks: the folder of the one bake holds a landmark file (P2-243), and with it the
+		# landmark kits, models and far silhouettes would load here (22 s of load against 2 s without)
+		index.landmarks = []
+		index.far_landmarks = []
 		_setup_grey()
 		return true
 	var stand_ins := TileMesh.stand_ins()
