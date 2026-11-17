@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:06:20.917Z",
+  "updated": "2026-11-17T07:06:29.667Z",
   "phases": [
     {
       "id": "P0",
@@ -6859,14 +6859,15 @@
         "Every road here passes the grade, radius and clearance rules on the frame stage, and the dead stretch check finds no run over 900 m on an expressway or 600 m in the city without a beat",
         "A drive at 140 km/h along each shows no visible border where the layout is squeezed: a sheet of shots every 300 m read by the verifier, with the joins AIIMS to Dhaula Kuan and Dhaula Kuan to the airport not reading as a jump",
         "Streaming at 200 km/h on NH-48 has no frame over 33 ms",
-        "CP to Cyber City and Dhaula Kuan to Terminal 3 by the scripted car are within 10% of drive_times.json",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
         "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)"
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "CP to Cyber City and Dhaula Kuan to Terminal 3 by the scripted car are CP to Cyber City and Dhaula Kuan to Terminal 3 by the scripted car are timed and written to drives.json next to drive_times.json; a miss over 10 percent is a note with its cause, not a fail (owner 2026-11-17)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
         "P7-005",
