@@ -1682,3 +1682,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 12:41 [P2-218] edited: accept
 - 2026-11-17 12:41 [P2-220] edited: accept, type tooling (+0 lines)
 - 2026-11-17 12:41 [P2-232] edited: accept
+- 2026-11-17 12:42 [P2-229] done: Templates reviewed on Opus: owner rules as lines (long drives once, timing a report, bug note becomes a rule, look rulebooks), wrong-type lines out, covers fixed, 15 retyped; apply_accept_review.mjs applied 166 task edits (P2-148 kept as rewritten); accept_check 0 offenders over 185 open tasks; samples P2-232 and P4-003 read; quick 12/12.
