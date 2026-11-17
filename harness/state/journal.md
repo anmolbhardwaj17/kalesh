@@ -1491,3 +1491,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 11:19 mentor message mmwk9vi2u handled: Trim applied to P2-204, P2-232 and the P2-194 note; decisions.md entry. ETA given in the terminal.
 - 2026-11-17 11:24 [P2-232] model: opus
 - 2026-11-17 11:24 mentor message mmwka2d8q handled: Only the running road map repair (P2-231) is on Fable. Edge finish, checks, the page and the final drives run on Opus; Fable only if one fails twice.
+- 2026-11-17 11:25 mentor message mmwka3b4x handled: Two builders run: P2-231 (Fable, main) and P2-206 (Opus, lane2). The third line was a stale panel entry, cleared. Shells: two belong to P2-231's bake; one stale poller stopped.
