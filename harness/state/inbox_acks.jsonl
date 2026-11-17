@@ -631,3 +631,4 @@
 {"id":"mmwkrhwpc","ts":"2026-11-17T14:02:37.012Z","reply":"Update table in the terminal.","tasks":[],"noPromise":"status only"}
 {"id":"mmwksr88j","ts":"2026-11-17T14:38:08.446Z","reply":"Cleared N26 (blocks reached by design), N27 (Fable run of P2-243) and N28 (Mehmaanpur slips 60 m north); all three defaults stand.","tasks":[],"noPromise":"notices resolved, decision recorded"}
 {"id":"mmwksyna2","ts":"2026-11-17T14:43:38.981Z","reply":"Your words today: at most 2 builders until the grey handover, then 1 builder plus 1 verifier at a time. Right now only 1 builder runs (P2-243).","tasks":[],"noPromise":"explanation only"}
+{"id":"mmwkt0xtp","ts":"2026-11-17T14:45:25.843Z","reply":"Yes: one builder plus one verifier from now on, for every task after this; recorded in the Modes and decisions.md.","tasks":[],"noPromise":"mode updated in CLAUDE.md and decisions.md"}
