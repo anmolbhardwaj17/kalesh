@@ -317,7 +317,9 @@ async function main() {
       return;
     }
     case 'replay': {
-      const c = readJ(FILES.complaints, { complaints: [] });
+      const c0 = readJ(FILES.complaints, { complaints: [] });
+      // reel complaints and complaints with no kept build are not board replays (the complaint ledger, P2-133)
+      const c = { ...c0, complaints: (c0.complaints || []).filter((x) => x.build && (x.views || []).length) };
       if (o.shoot || o.plan) {
         // per build, the views its complaints name; a view named by complaints of two builds is shot in both
         const plan = {};

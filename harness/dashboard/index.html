@@ -107,6 +107,10 @@
   .fchip .n { font-family: var(--mono); color: var(--dim); margin-left: 5px; font-size: 11.5px; }
   .fchip.on { border-color: var(--white); color: var(--white); }
   .fchip.zero { opacity: .45; }
+  .ledger > summary { padding: 10px 13px; cursor: pointer; } .ledger p { padding: 0 13px 10px; margin: 6px 0 0; }
+  .ltab-wrap { overflow-x: auto; padding: 0 13px; } table.ltab { border-collapse: collapse; font-size: 12.5px; min-width: 100%; }
+  table.ltab th, table.ltab td { text-align: left; padding: 4px 10px 4px 0; border-top: 1px solid var(--line); white-space: nowrap; font-weight: 400; }
+  table.ltab thead th { color: var(--mute); border-top: 0; } table.ltab td.bad { color: #e8836b; } table.ltab tr.tot th { color: var(--mute); }
   .rtools input[type=search] { font: inherit; font-size: 13px; color: var(--bone); background: var(--night); border: 1px solid var(--line-2); border-radius: 7px; padding: 6px 10px; width: 100%; max-width: 360px; min-width: 0; }
   .rtools input[type=search]:focus { outline: none; border-color: #4a4a4a; }
   details.rclassbox > summary { cursor: pointer; list-style: none; font-size: 12.5px; color: var(--mute); padding: 2px 0 6px; }
@@ -647,13 +651,49 @@ function renderPerf() {
     ${howto('perf', 'How the gate judges', 'Judged against harness/verify/perf_budgets.json. CPU p95 over the fail budget fails. Over the warn budget warns. When the machine is loaded (more than 1 load per core) a fail is not judged. fps is capped at 60 by the display, so it is shown last.')}`;
 }
 
+// Zone states (P2-138): every block of the final map, final or blockout, drawn north up on its 250 m tiles inside the map
+// edge. Only the look judge makes a zone final (node harness/bin/zones.mjs final <zone>).
+function zonesMapBlock() {
+  const Z = S.zones;
+  if (!Z || !Array.isArray(Z.zones)) return '';
+  const T = Z.tileM || 250;
+  const pts = [];
+  for (const z of Z.zones) for (const t of z.tiles) { const [x, y] = t.split('_').map(Number); pts.push([x * T, y * T], [(x + 1) * T, (y + 1) * T]); }
+  const edge = (Z.edge || []).map(([x, y]) => [x * 1000, -y * 1000]);
+  const all = edge.length ? edge : pts;
+  if (!all.length) return '';
+  const pad = 300;
+  const x0 = Math.min(...all.map((p) => p[0])) - pad, x1 = Math.max(...all.map((p) => p[0])) + pad;
+  const y0 = Math.min(...all.map((p) => p[1])) - pad, y1 = Math.max(...all.map((p) => p[1])) + pad;
+  const dash = { walkable: '', set: ' stroke-dasharray="60 40"', strip: ' stroke-dasharray="15 30"' };
+  const tierWord = { walkable: 'walkable block', set: 'mission set', strip: 'drive-through strip' };
+  const groups = Z.zones.map((z) => {
+    const fin = z.state === 'final';
+    const tip = `${z.id} ${z.name}: ${fin ? `final since ${shortDate(z.date)}` : 'blockout'} (${tierWord[z.tier] || z.tier})`;
+    const rects = z.tiles.map((t) => { const [x, y] = t.split('_').map(Number); return `<rect x="${x * T}" y="${y * T}" width="${T}" height="${T}"/>`; }).join('');
+    return `<g data-zone="${esc(z.id)}" data-zone-state="${fin ? 'final' : 'blockout'}" fill="${fin ? 'var(--moss)' : '#4a4a4a'}" fill-opacity="${fin ? 0.85 : 0.7}" stroke="${fin ? 'var(--moss)' : 'var(--mute)'}" stroke-width="18"${dash[z.tier] || ''}><title>${esc(tip)}</title>${rects}</g>`;
+  }).join('');
+  // one label per district, at the middle of its tiles
+  const byD = {};
+  for (const z of Z.zones) for (const t of z.tiles) { const [x, y] = t.split('_').map(Number); (byD[z.district] = byD[z.district] || []).push([x * T + T / 2, y * T + T / 2]); }
+  const labels = Object.entries(byD).map(([d, ps]) => { const cx = ps.reduce((a, p) => a + p[0], 0) / ps.length, cy = ps.reduce((a, p) => a + p[1], 0) / ps.length; return `<text x="${cx.toFixed(0)}" y="${(cy - 330).toFixed(0)}" text-anchor="middle" font-size="300" font-weight="600" fill="var(--bone)" stroke="var(--ink)" stroke-width="60" paint-order="stroke">${esc(d)}</text>`; }).join('');
+  const outline = edge.length ? `<polygon points="${edge.map((p) => p.map((v) => v.toFixed(0)).join(',')).join(' ')}" fill="#151515" stroke="var(--line-2)" stroke-width="30"/>` : '';
+  const c = Z.counts;
+  const tierLine = ['walkable', 'set', 'strip'].map((t) => `${c.byTier[t].final} of ${c.byTier[t].final + c.byTier[t].blockout} ${tierWord[t]}s`).join(', ');
+  const key = (fill, stroke, d, label) => `<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><svg width="16" height="12"><rect x="1" y="1" width="14" height="10" fill="${fill}" stroke="${stroke}" stroke-width="1.5"${d ? ` stroke-dasharray="${d}"` : ''}/></svg>${label}</span>`;
+  const legend = `<p class="small" style="margin:6px 0 0">${key('var(--moss)', 'var(--moss)', '', 'final')}${key('#4a4a4a', 'var(--mute)', '', 'blockout')}${key('none', 'var(--mute)', '4 3', 'mission set')}${key('none', 'var(--mute)', '1.5 2.5', 'drive-through strip')}</p>`;
+  return `<h2 id="zonesHead">Zones: ${c.final} of ${c.total} final</h2>
+    <p class="muted small" style="margin:0 0 8px">Every block of the final map is blockout until the look judge passes it (${esc(tierLine)} are final). Ground outside a block is drive-through or backdrop and is never a zone. North is up; hover a block for its name.</p>
+    <div id="zonesMap" data-final="${c.final}" data-blockout="${c.blockout}" style="max-width:760px"><svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" style="width:100%;height:auto;display:block;background:var(--night);border:1px solid var(--line);border-radius:8px" role="img" aria-label="Zone states: ${c.final} final, ${c.blockout} blockout">${outline}${groups}${labels}</svg>${legend}</div>`;
+}
+
 // Map health (P1-011): the numbers of harness/reports/map/health.json from the last bake, in plain words, with a link to
 // the map inspector where the owner's picks change the map.
 function renderMap() {
   const m = S.mapHealth;
   const link = '<a class="play" href="/inspector/" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin:0 0 14px">Open the map inspector</a>';
   // P2-222 (3): the grey test (the whole frame map) first; the numbers below are the pilot block, the old centre.
-  const grey = stageMapBlock();
+  const grey = stageMapBlock() + zonesMapBlock();
   if (!m) return `${grey}<h2>Pilot block (the old centre)</h2>${link}<div class="empty">No map report yet. Run <code>npm run bake -- pilot --stage repair --offline</code> in the project folder and this page fills in.</div>`;
   if (m.error) return `${grey}<h2>Pilot block (the old centre)</h2>${link}<div class="empty">${esc(m.error)}</div>`;
   const n = (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : '-');
@@ -1077,6 +1117,7 @@ const RF = { status: 'not_enforced', cls: '', q: '' };
 async function loadRules() {
   try {
     const r = await fetch('/api/rules', { cache: 'no-store' }); const j = await r.json(); rulesAt = Date.now();
+    try { const l = await fetch('/api/ledger', { cache: 'no-store' }); j.ledger = await l.json(); } catch { j.ledger = null; }
     const sg = JSON.stringify(j); const changed = sg !== rulesSig; rulesSig = sg; rulesData = j;
     if (changed && tab === 'rules') render(true);
   } catch { /* the next state poll retries */ }
@@ -1103,7 +1144,24 @@ function renderRules() {
   const groups = classes.map((c) => `<details class="rgroup" data-key="rg-${esc(c)}" data-group="${esc(c)}"${openDetails.has('rg-' + c) ? ' open' : ''}><summary>${esc(clsWord(c))} <span class="n"></span><span class="parts"></span></summary><div class="rlist">${all.filter((r) => r.class === c).map(ruleLine).join('')}</div></details>`).join('');
   return `<h2>Rules <span class="muted small" style="font-weight:400">${d.total}</span></h2>${howto('rules', 'What the states mean', 'Enforced means a script, scenario, bake gate or critic question checks it. Pending means a backlog task builds the check. Not enforced means only a person reading by eye can catch a break. None of this is a job for you: the grey count on the tab is for Claude.')}
     <div class="rtools"><div class="row" id="rStatus">${stChips}</div><div class="row"><input type="search" id="rulesQ" placeholder="Search rules (id, words, check, task)" value="${esc(RF.q)}" autocomplete="off"><button type="button" id="rExpand" class="fchip">Expand all</button><button type="button" id="rCollapse" class="fchip">Collapse all</button></div><details class="rclassbox" data-key="rclasses"${(openDetails.has('rclasses') || (innerWidth > 640 && !openDetails.has('closed-rclasses'))) ? ' open' : ''}><summary>By class <span class="muted small">${classes.length}</span></summary><div class="row classes" id="rClass">${clChips}</div></details></div>
+    ${ledgerBlock(d.ledger)}
     <div id="rGroups">${groups}</div><div class="rempty" id="rEmpty" hidden>No rule matches. Clear the search or pick another chip.</div>`;
+}
+// The complaint ledger (P2-133): your look complaints by class, how often a class came back each week (target zero),
+// and whether its check caught it on the old build. A repeat in a class with an enforced check opens a bug on the check.
+function ledgerBlock(L) {
+  if (!L) return '';
+  if (L.error) return `<div class="empty">${esc(L.error)}</div>`;
+  const weeks = L.repeats.weeks || [];
+  const rows = Object.entries(L.byClass).sort((a, b) => b[1].complaints - a[1].complaints || a[0].localeCompare(b[0])).map(([c, b]) => {
+    const cells = weeks.map((w) => { const x = (L.repeats.classes[c] || {})[w]; return `<td class="${x && x.repeats ? 'bad' : ''}" title="${x ? esc(x.ids.join(', ')) : ''}">${x ? `${x.repeats}<span class="muted"> of ${x.complaints}</span>` : '<span class="muted">-</span>'}</td>`; }).join('');
+    return `<tr><th>${esc(clsWord(c))}</th>${cells}<td>${b.caught}<span class="muted"> of ${b.complaints}</span></td><td>${b.enforced ? '<span class="chip ok">yes</span>' : '<span class="chip fail">no</span>'}</td></tr>`;
+  }).join('');
+  const tot = weeks.map((w) => `<td class="${L.repeats.total[w] ? 'bad' : ''}"><b>${L.repeats.total[w] || 0}</b></td>`).join('');
+  const st = L.states || {};
+  return `<details class="fold ledger" data-key="ledger"${openDetails.has('closed-ledger') ? '' : ' open'}><summary>Your complaints: repeats per class per week <span class="muted small">${L.complaints} complaints; caught ${st.caught || 0}, missed ${st.missed || 0}, not replayed ${st['not replayed'] || 0}; target zero repeats</span></summary>
+    <div class="ltab-wrap"><table class="ltab"><thead><tr><th>Class</th>${weeks.map((w) => `<th>${esc(w)}</th>`).join('')}<th>Caught</th><th>Check</th></tr></thead><tbody>${rows}<tr class="tot"><th>All classes</th>${tot}<td></td><td></td></tr></tbody></table></div>
+    <p class="muted small">A repeat is a complaint in a class that already had one. Caught means the class's check flagged the build you saw, in the replay. A new complaint in a class with a check opens a priority 1 bug on that check (node harness/bin/ledger.mjs add). The ${L.held.length} tasks held behind the golden street keep their complaints here too.</p></details>`;
 }
 // Apply the chips and the search to the drawn list: hide rows, set counts, open groups that have matches while searching.
 function applyRules() {
@@ -1142,7 +1200,7 @@ const panels = {
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases, f: TF }), renderTasks, '#p-tasks'],
   perf: [() => ({ p: S.perf, t: S.perfTrend }), renderPerf, '#p-perf'],
-  map: [() => ({ m: S.mapHealth, g: S.grey, stg: S.stages }), renderMap, '#p-map'],
+  map: [() => ({ m: S.mapHealth, g: S.grey, stg: S.stages, z: S.zones }), renderMap, '#p-map'],
   rules: [() => ({ r: S.rules, l: rulesSig.length }), renderRules, '#p-rules'],
   messages: [() => ({ i: S.inbox, q: MF.q, l: MF.limit, f: MF.full, o: [...MF.open] }), renderMessages, '#p-messages'],
   journal: [() => S.journal, renderJournal, '#p-journal'],

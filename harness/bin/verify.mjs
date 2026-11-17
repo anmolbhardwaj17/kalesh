@@ -22,6 +22,7 @@ import { npmRun } from './browser.mjs';
 import { loadDriver } from './driver.mjs';
 import { bootWithRetry } from './bootretry.mjs';
 import { pickQuick, describePick, changedScenarioNames, useCommitFiles } from './quickset.mjs';
+import { quickJobs, writeQuickJobs } from './ledger.mjs';
 import { frameTimeGate, loadText, perfSummary, perfTable, repeatList, runOrder } from './perfgate.mjs';
 import { checkVerifyArgs, scenarioNames, milestoneIds, VERIFY_BOOLEANS } from './cliguard.mjs';
 import { loadBudgets, judgeBudgets } from './perfbudget.mjs';
@@ -59,6 +60,7 @@ const fail = (why) => { if (!report.failReason) report.failReason = why; };
 
 const quickCandidate = (s) => !s.allOnly || s.quickMapped === true;
 
+let quickChanged = [];
 /** --quick: the core set plus the scenarios mapped to the changed files (harness/verify/quick.json, quickset.mjs). */
 function quickPick(all, list) {
   const q = readJSON(path.join(ROOT, 'harness', 'verify', 'quick.json'), { core: [], areas: [] });
@@ -83,6 +85,7 @@ function quickPick(all, list) {
       changedScenarios = changedScenarioNames(head, all);
     } catch { /* new file or no git */ }
   }
+  quickChanged = changed;
   const r = pickQuick({ quick: q, all, list, changed, changedScenarios, timings: readJSON(TIMINGS_FILE, {}), jobs: JOBS });
   report.quickSet = { core: r.core.length, changedFiles: changed.length, mappedFiles: r.mappedFiles, picked: r.picked.length, of: list.length, cap: r.cap, extras: r.extras, capped: r.capped, estSec: r.estSec, ...(simulated ? { simulated: true, changed } : {}) };
   for (const l of describePick(r, { of: list.length, changedCount: changed.length, jobs: JOBS })) console.log(l);
@@ -94,7 +97,23 @@ function pickScenarios() {
   const mapped = mode === 'quick' && !args.full;
   let list = all.filter((s) => (mode === 'all' || mode === 'only' || (mapped ? quickCandidate(s) : !s.allOnly)) && picked(s.name));
   if (mapped) list = quickPick(all, list);
+  if (mapped) { const lv = ledgerViews(all); if (lv) list = [...list, lv]; }
   return list;
+}
+
+// P2-133: the permanent views of the owner complaints (the complaint ledger) that the changed files touch are re-shot
+// inside this one quick run, as the ledger_views scenario, capped at the ledger's quick.maxSec (5 minutes).
+function ledgerViews(all) {
+  const sc = all.find((s) => s.name === 'ledger_views');
+  if (!sc) return null;
+  let r;
+  try { r = quickJobs(quickChanged); } catch (e) { console.log(`ledger views: skipped (${e.message})`); return null; }
+  const { pick, jobs } = r;
+  report.ledgerViews = { views: pick.views.length, estSec: pick.estSec, capSec: pick.capSec, trimmed: pick.trimmed, skippedFiles: pick.skipped, mappedFiles: pick.files };
+  if (!jobs.length) { console.log(`ledger views: 0 (${pick.files} of ${quickChanged.length} changed files can touch a permanent view; none does): 0 s added`); return null; }
+  console.log(`ledger views: ${jobs.length} permanent views, about ${pick.estSec} s added (cap ${pick.capSec} s)${pick.trimmed.length ? `; trimmed ${pick.trimmed.length}: ${pick.trimmed.join(', ')}` : ''}`);
+  if (!args.dry) writeQuickJobs(jobs);
+  return sc;
 }
 
 function milestoneList() {

@@ -39,6 +39,7 @@ import {
   FPS, validateStoryboard, planTimeline, shotGameArgs, findMarkers, contactTimes, pacing, textOf, textWindow, fitTextSize, soundPlan,
   audioGraph, videoGraph, resolveAudio, captionText, esc, isStill, shotPasses, injectReelHook,
 } from './reel_lib.mjs';
+import { readZones, zoneStates, zoneCounts } from './zones.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FFMPEG = fs.existsSync('/opt/homebrew/bin/ffmpeg') ? '/opt/homebrew/bin/ffmpeg' : 'ffmpeg';
@@ -253,7 +254,10 @@ async function main(argv) {
   if (!fs.existsSync(sbFile)) fail(`no storyboard at ${path.relative(ROOT, sbFile)}`);
   let sb;
   try { sb = JSON.parse(fs.readFileSync(sbFile, 'utf8')); } catch (e) { fail(`storyboard does not parse: ${e.message}`); }
-  const v = validateStoryboard(sb);
+  // P2-138: the reel reads the zone states; a shot of a blockout zone is logged as work in progress.
+  const zoneData = readZones(path.join(ROOT, 'harness', 'data', 'zones.json'));
+  const v = validateStoryboard(sb, { zones: zoneData ? zoneStates(zoneData) : null });
+  if (zoneData) { const zc = zoneCounts(zoneData); log(`zones: ${zc.final} of ${zc.total} final${zc.final ? ` (${zc.finalIds.join(', ')})` : ', every place is blockout'}`); }
   for (const wn of v.warnings) log(`warning: ${wn}`);
   if (v.errors.length) fail(`storyboard:\n  ${v.errors.join('\n  ')}`);
   const plan = planTimeline(sb);

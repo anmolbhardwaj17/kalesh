@@ -160,7 +160,7 @@ export function rankGaps({ views, scores = [], auto = {}, classes = {} }) {
   return out.sort((x, y) => y.weight - x.weight || (x.average ?? 10) - (y.average ?? 10));
 }
 
-const globToRe = (g) => new RegExp('^' + g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*\/?/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*') + '$');
+export const globToRe = (g) => new RegExp('^' + g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*\/?/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*') + '$');
 
 /** The views a set of changed files touches: a view is hit when a file matches one of its own `files` globs, its
  * class's globs or its area's globs (data.areas), or a shared glob (data.sharedFiles: every view). */

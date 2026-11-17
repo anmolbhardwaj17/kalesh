@@ -19,12 +19,14 @@ import { loadStages, stagePanels } from './stages.mjs';
 import { scriptIds, milestoneCounts, isRequired, loadMilestones } from './milestoneset.mjs';
 import { readCopies, COPY_ROOT, PLAY_COMMAND } from './playcopy.mjs';
 import { HEALTH_FILE, mapHealth } from './maphealth.mjs';
+import { dashboardZones } from './zones.mjs';
 import { inspectorHandler } from '../../tools/inspector/server.mjs';
 import { propsHandler } from './propsapi.mjs';
 import { boardHandler } from './boardapi.mjs';
 import { greytestHandler } from './greytestapi.mjs';
 import { dashboardSummary } from './rules_lib.mjs';
 import { rulesPayload } from './rulesview.mjs';
+import { ledgerSummary } from '../../tools/benchmark/ledger.mjs';
 import { plan as reapPlan, liveProcesses } from './procs.mjs';
 import { greySummary, lastScenarioRuns, greyTasks, perfTrend, forYouItems, GREY_SCENARIOS } from './dashview.mjs';
 
@@ -266,6 +268,8 @@ function buildState() {
     perf: lastPerf(),
     // The map health of the last bake (P1-011), the same numbers as harness/reports/map/health.json.
     mapHealth: mapHealth(),
+    // P2-138: the zone states (harness/data/zones.json) drawn on the Map health map, final and blockout in two colours.
+    zones: dashboardZones(),
     // The rule registry counts (P2-124); the list itself is /api/rules.
     rules: (() => { const r = rulesInfo(); return r && !r.error ? { total: r.total, status: r.status, pendingByTask: r.pendingByTask } : r; })(),
     shots: shotsList(),
@@ -300,6 +304,20 @@ function rulesInfo() {
     rulesCache = { at, data };
   }
   return rulesCache.data;
+}
+
+// The complaint ledger (P2-133): repeats per class per week, caught states and the held tasks, for the Rules tab.
+// Re-read only when the ledger or rules.json changes.
+const LEDGER_FILE = H('data', 'benchmark_complaints.json');
+let ledgerCache = { at: '', data: null };
+function ledgerInfo() {
+  const at = `${mtime(LEDGER_FILE)}:${mtime(RULES_FILE)}`;
+  if (at !== ledgerCache.at) {
+    let data = null;
+    try { data = ledgerSummary({ ledger: JSON.parse(fs.readFileSync(LEDGER_FILE, 'utf8')), rules: JSON.parse(fs.readFileSync(RULES_FILE, 'utf8')) }); } catch (e) { data = { error: `harness/data/benchmark_complaints.json: ${e.message}` }; }
+    ledgerCache = { at, data };
+  }
+  return ledgerCache.data;
 }
 
 function send(res, code, body, type = 'application/json') {
@@ -394,6 +412,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && p === '/api/ping') return send(res, 200, { ok: true });
     if (req.method === 'GET' && p === '/api/state') return send(res, 200, buildState());
     if (req.method === 'GET' && p === '/api/rules') return send(res, 200, rulesInfo() || { error: 'no rules.json' });
+    if (req.method === 'GET' && p === '/api/ledger') return send(res, 200, ledgerInfo() || { error: 'no ledger' });
     if (req.method === 'GET' && p.startsWith('/lshots/')) return serveFile(res, [LOOK_ROOT], p.slice(8)) || send(res, 404, 'no shot', 'text/plain');
     // Pictures from any lane (main checkout or .worktrees/<lane>): /lane/<lane>/<path under harness/reports>, images only (livelanes.mjs).
     if (req.method === 'GET' && p.startsWith('/lane/')) {

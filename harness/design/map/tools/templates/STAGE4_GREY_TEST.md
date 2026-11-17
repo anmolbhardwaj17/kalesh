@@ -93,10 +93,12 @@ For each of the loops in Stage 3: a grey "runner" car drives the loop at chase s
 | Reach | Every walkable block can be reached by road from every other. No drive-through road ends in a bare stub | Lists the block or stub |
 | Compass landmarks | From sample points every 100 m on every kept road, one or more compass landmarks are in view | Draws the blind stretches on the map |
 | Sightlines | The ten designed sightlines are clear of boxes from their start points | Lists the blocked one |
-| Dead stretches | No drive-through run over 600 m in the city or 900 m on an expressway without a beat | Lists the run |
+| Dead stretches | Reported, never fails: open places to drive fast are wanted (owner 2026-11-17). Every drive-through run over 600 m in the city or 900 m on an expressway without a beat goes in one of two lists: open fast runs by design (expressways, national highways, the Ring Road and Outer Ring Road, flyovers and elevated roads, tunnels, bridges, Pushta Road, the Lutyens avenues) or city street candidates (a district street with nothing on it: a note for the district build to dress, not a fault) | Draws both lists on the map |
 | Travel budget | No auto mission leg over 5 minutes, no other leg over 6, by the scripted drive | Lists the leg |
 | Block sheet | Every walkable block has a purpose, an anchor, a schedule and one or more uses | Lists the block |
 | Placement | Every landmark lands at its placed position. In the pilot the existing position tests still pass | Fails the bake |
+
+**Route rhythm (owner 2026-11-17).** Every route mixes three kinds of stretch: busy (markets, junction life), dressed (small roadside things every few hundred metres: a chai stall, a dhaba, a petrol pump, a bus stop, a billboard, a stall under a flyover) and open (fast roads, the ridge, the river: kept sparse on purpose, trees and the odd landmark only). The Dead stretches row feeds it: its city street candidates get dressed, its open fast runs stay open. The grey test is roads only, so none of this is built now (DEFERRED.md "Roadside dressing of long runs").
 
 ## How you play it
 

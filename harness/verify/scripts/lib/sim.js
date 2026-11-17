@@ -99,7 +99,8 @@
   /**
    * Drives the player's vehicle along `points` with real inputs only (steer and throttle through debug.input, once a
    * frame): pure pursuit on a look-ahead point, a speed hold that slows for bends, and a brake to a stop at the end.
-   * opts: {kmh (25), minKmh (12), lookM (6), bendLookM (off: the look-ahead in a tight bend), maxOffM (6), stuckS (8), sim (budget s), label, stop (true), onFrame(info)}.
+   * opts: {kmh (25), minKmh (12), lookM (6), bendLookM (off: the look-ahead in a tight bend), maxOffM (6), stuckS (8), sim (budget s), label, stop (true), onFrame(info),
+   * speedAt(s) (P2-194: the speed cap in m/s at distance s along the route, in place of kmh: a speed by road kind)}.
    * Resolves {s, length, maxOffM, simS, end} at the end; throws on leaving the route, getting stuck or the budget.
    */
   async function drive(points, opts = {}) {
@@ -148,7 +149,8 @@
         const err = wrapPi(want - p.heading);
         D.input('steer', Math.max(-1, Math.min(1, err * 2.2)));
         // slow for the bend ahead and for the stop at the end
-        let v = Math.max(vmin, vmax * (1 - bend / 1.3));
+        const vcap = opts.speedAt ? opts.speedAt(pr.s) : vmax;
+        let v = Math.max(Math.min(vmin, vcap), vcap * (1 - bend / 1.3));
         if (opts.stop !== false) v = Math.min(v, Math.sqrt(2 * 2.5 * Math.max(0, left - 1)));
         const e = v - p.speed;
         D.input('throttle', e > 0 ? Math.min(1, e * 0.9 + 0.15) : Math.max(-1, e * 0.8));
