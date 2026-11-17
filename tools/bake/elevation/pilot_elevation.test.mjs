@@ -2,7 +2,7 @@
 // (gitignored; the test skips with the reason when they are missing). It runs the bake driver through the elevation
 // step into a temp report folder and reads the health record and the heights file: no steps, grades and vertical
 // curves inside their class limits, every clearance, the ITO flyover against the Phase 0 site result
-// (harness/data/fixtures/ito_phase0_profile.json), the railway bridge over Minto Road (no dip since P2-190), every structure listed, the
+// (harness/data/fixtures/ito_phase0_profile.json), the railway bridge over Minto Road (a designed underpass again, P2-192), every structure listed, the
 // solve time and two runs that agree.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -177,10 +177,11 @@ describe.skipIf(missing.length > 0)(`pilot centre elevation${reason ? ` (skipped
     expect(all[all.length - 1]).toBeLessThan(1.7);
   }, T);
 
-  it('the railway bridge over Minto Road (Vivekanand Marg) keeps 5.5 m over the road at grade: rail embankments are structures (P2-190)', async () => {
+  it('the designed underpasses dip under their old railway bridges (Minto Bridge, Tilak Bridge, SPM Marg) with 5.5 m of headroom, and no other road dips under a railway (P2-190, P2-192)', async () => {
     const { el, heights, lanes } = await baked();
-    // no road dips in a cut under a railway anywhere in the pilot: the rail bridge stands on its embankment high enough
-    expect(el.structures.filter((s) => s.kind === 'cut' && s.crosses.includes('railway')).map((s) => s.name || s.id)).toEqual([]);
+    // a rail bridge stands on its embankment and the road under it stays at grade (P2-190), except at the underpasses the
+    // map design keeps (harness/data/designed_underpasses.json, P2-192): the road dips there in a cut with walls
+    expect(el.structures.filter((s) => s.kind === 'cut' && s.crosses.includes('railway')).map((s) => s.name || s.id).sort()).toEqual(['Bahadur Shah Zafar Marg', 'Shyama Prasad Mukherji Marg', 'Vivekanand Marg']);
     // the rails over Vivekanand Marg under Minto Bridge (block metres near world -72, -2152)
     const offset = blockFrame(districts, plan.def.block).offset;
     const at = { x: -72.3 - offset.x, z: -2151.7 - offset.z };
@@ -207,7 +208,9 @@ describe.skipIf(missing.length > 0)(`pilot centre elevation${reason ? ` (skipped
     }
     console.log(`[elevation] Minto Road rail bridge: least headroom ${least.toFixed(2)} m over the road at ${rails.length} rails; the road is at most ${(-deepest).toFixed(2)} m under the ground model there`);
     expect(least).toBeGreaterThanOrEqual(HEADROOM);
-    expect(deepest).toBeGreaterThan(-0.3);
+    // Minto Bridge: the design depth is 2.6 m under the highest ground along the bridge
+    expect(deepest).toBeLessThan(-2.2);
+    expect(deepest).toBeGreaterThan(-3.1);
   }, T);
 
   it('every structure is in health.json with its kind, sunk and structureM; the Pragati Maidan tunnel is a tunnel with its cuts', async () => {
@@ -291,7 +294,8 @@ describe.skipIf(missing.length > 0)(`pilot centre elevation${reason ? ` (skipped
     // bridges, no cut crosses a railway). Every other flyover stays at 1 m or less.
     expect(sunk.map((s) => s.name)).toEqual(['Hanuman Mandir Flyover, Mahatma Gandhi Marg, Ring Road']);
     expect(sunk[0].sunk).toBeLessThanOrEqual(1.2);
-    expect(el.structures.filter((s) => s.kind === 'cut' && s.crosses.includes('railway')).length).toBe(0);
+    // the three designed underpasses (P2-192) are the only cuts under a railway
+    expect(el.structures.filter((s) => s.kind === 'cut' && s.crosses.includes('railway')).length).toBe(3);
     const geeta = el.structures.find((s) => /Geeta Colony/.test(s.name));
     expect(geeta.sunk).toBeLessThanOrEqual(1);
     // its slip goes on past the stage edge raised, and says why

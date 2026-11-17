@@ -15,6 +15,7 @@ import { segCross } from '../roads/curve.ts';
 import type { Station, Strip } from '../roads/model.ts';
 import type { ElevationJunction, RailLine, WaterArea } from './crossings.ts';
 import { railBridgeLevel } from './railbridge.ts';
+import type { DesignedUnderpass } from './railbridge.ts';
 import { FOOT_BRIDGE_DEPTH_M, FOOT_BRIDGE_HALF_WIDTH_M, HEADROOM, METRO_DECK_DEPTH_M, METRO_MAX_GRADE, METRO_VIADUCT_M, RAIL_HEADROOM_M, STRUCTURE_M, WATER_CLEARANCE_M } from './limits.ts';
 
 export interface OverheadInput {
@@ -31,6 +32,8 @@ export interface OverheadInput {
   ground: (x: number, z: number) => number;
   /** Height of a railway bridge above the ground model (crossings.ts). */
   railEmbankment: number;
+  /** Underpasses the design keeps under railway bridges (railbridge.ts). */
+  underpasses?: readonly DesignedUnderpass[];
 }
 
 export type UnderKind = 'road' | 'junction' | 'railway' | 'water';
@@ -147,7 +150,7 @@ function underFinder(input: OverheadInput): UnderAt {
       railSegs.insert({ minX: Math.min(a.x, b.x), maxX: Math.max(a.x, b.x), minZ: Math.min(a.z, b.z), maxZ: Math.max(a.z, b.z) }, [ri, k]);
     }
   });
-  const railBridgeH = input.rails.map((r) => railBridgeLevel(r.pts, input.ground, input.railEmbankment));
+  const railBridgeH = input.rails.map((r) => railBridgeLevel(r.pts, input.ground, input.railEmbankment, input.underpasses ?? []));
   const nameOf = (s: Strip): string => s.name || `${s.cls} road`;
   return (p, dir, half, step, skip, low = false) => {
     const nx = -dir.z;

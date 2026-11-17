@@ -18,6 +18,10 @@ import type { Sink, V3 } from './solids.ts';
 import { K_CUT, K_DECK, K_FILL, K_GRADE, K_TUNNEL } from './stripfaces.ts';
 import type { Borders } from './stripfaces.ts';
 import { sharedArea } from './clip.ts';
+import { buildFreeWalls, emptyFreeWalls } from './freewalls.ts';
+import type { FreeWallReport } from './freewalls.ts';
+import { buildJunctionRoofs, roofedJunctions } from './junctionroofs.ts';
+import type { JunctionRoofReport } from './junctionroofs.ts';
 import { PORTAL_AFTER_M, emitPortal, findPortal } from './portal.ts';
 import { edgeOffsets, ruleTops, surfacesInSpan } from './wallclear.ts';
 import { VARIANTS } from '../infra/variants.ts';
@@ -161,6 +165,10 @@ export interface StructureReport {
   headwalls: Headwall[];
   /** Wall segments stopped at the surface of another road they would have risen into, or left out, and deck or fill edges left out where they touch another road (wallclear.ts). */
   wallsCapped: number;
+  /** Junctions under a tunnel roof (P2-192, junctionroofs.ts): their ceilings, walls on free edges and downstands. */
+  junctionRoofs: JunctionRoofReport;
+  /** Faces on the free edges the side walls passed over (P2-192, freewalls.ts). */
+  freeWalls: FreeWallReport;
   /** Inputs of the infrastructure kits (P2-034). */
   kit: KitRecords;
 }
@@ -260,7 +268,12 @@ function pointInFace(fs: FaceSet, f: number, x: number, z: number): boolean {
 const structureOf = (kp: number, kq: number): EdgeKind | null => (kp === K_DECK || kq === K_DECK ? 'deck' : kp === K_FILL || kq === K_FILL ? 'fill' : kp === K_TUNNEL || kq === K_TUNNEL ? 'tunnel' : kp === K_CUT || kq === K_CUT ? 'cut' : null);
 
 export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, grid: FaceGrid, sink: Sink, borders: Borders, sheetOfStation: (strip: number, station: number) => number): StructureReport {
-  const out: StructureReport = { segments: [], parapets: 0, byKind: {}, sharedSides: 0, piers: [], piersMoved: 0, maxSpanM: 0, portals: 0, longSpans: [], joints: 0, undersides: 0, roofs: 0, abutmentWalls: 0, headwalls: [], wallsCapped: 0, kit: { edges: [], soffits: [], beams: [], faces: [], walls: [], ceilings: [] } };
+  const out: StructureReport = { segments: [], parapets: 0, byKind: {}, sharedSides: 0, piers: [], piersMoved: 0, maxSpanM: 0, portals: 0, longSpans: [], joints: 0, undersides: 0, roofs: 0, abutmentWalls: 0, headwalls: [], wallsCapped: 0, freeWalls: emptyFreeWalls(), junctionRoofs: { junctions: 0, ceilings: 0, walls: 0, downstands: 0 }, kit: { edges: [], soffits: [], beams: [], faces: [], walls: [], ceilings: [] } };
+  // junctions under a tunnel roof (P2-192): the arms that reach one open to the sky get a headwall at their end
+  const jroofs = roofedJunctions(input, fs, ROOF_DEPTH_M);
+  const openMouths = new Map<string, number>();
+  for (const r of jroofs) for (const a of r.arms) if (!a.roofed) openMouths.set(`${a.strip}:${a.station}`, r.rise);
+  const sided = new Set<number>();
   input.strips.forEach((s: Strip, si: number) => {
     const kind = input.kinds[si] as ArrayLike<number>;
     let any = false;
@@ -299,6 +312,8 @@ export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, g
           out.sharedSides++;
           continue;
         }
+        // this side is the side walls' own from here on (built, capped or left out by their rules): freewalls.ts leaves it alone
+        sided.add(own);
         const sign = side === 'L' ? 1 : -1;
         const raise = (s.lanes[lane] as { raise: number }).raise;
         const P = (st: Station, i2: number, y: number, off = 0): V3 => [X(i2, kb) + st.nx * sign * off, y, Z(i2, kb) + st.nz * sign * off];
@@ -383,9 +398,9 @@ export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, g
     // underside up to the parapet top of the side walls, with a cap and a back face down into the slab, so the ground
     // above the roof never shows an open slit between itself and the roof. Inside a strip, and at a strip end whose
     // roofed segment runs on into an open one of the next strip (a cut that becomes a tunnel at a joint).
-    const headwall = (i: number, dx: number, dz: number): void => {
+    const headwall = (i: number, dx: number, dz: number, rise = HEADROOM): void => {
       const st = s.st[i] as Station;
-      const bottom = st.h + HEADROOM;
+      const bottom = st.h + rise;
       let top = openTop(st, st.h);
       const ax = X(i, 0);
       const az = Z(i, 0);
@@ -445,6 +460,13 @@ export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, g
         return !(roofed(os.st[j] as Station, ok[j] as number) && roofed(os.st[j + 1] as Station, ok[j + 1] as number));
       });
       if (open) headwall(e, dx, dz);
+    }
+    // an arm open to the sky that ends at a roofed junction (P2-192, junctionroofs.ts): the mouth is at its end
+    for (const [e, inner] of [[0, 1], [n - 1, n - 2]] as const) {
+      const rise = openMouths.get(`${si}:${e}`);
+      if (rise === undefined || n < 2 || (e === n - 1 && n === 1)) continue;
+      const [dx, dz] = towards(e, inner);
+      headwall(e, dx, dz, rise);
     }
     // piers and deck joints
     // the deck joint over a pier or a portal: a line across the carriageway, flush with it
@@ -518,6 +540,25 @@ export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, g
     }
   });
   out.maxSpanM = Math.round(out.maxSpanM * 10) / 10;
+  // every other free edge the ground meets like a wall (P2-192): a side the loop above passed over, an inner lane's edge
+  /** The two edge points of a strip's cross-section at a station. */
+  const widthAt = (si: number, i: number): [V3, V3] => {
+    const s = input.strips[si] as Strip;
+    const L = s.lanes.length;
+    const u = borders.of(si);
+    const st = s.st[i] as Station;
+    return [[u.x[i * (L + 1)] as number, st.h, u.z[i * (L + 1)] as number], [u.x[i * (L + 1) + L] as number, st.h, u.z[i * (L + 1) + L] as number]];
+  };
+  out.freeWalls = buildFreeWalls(input, fs, edges, sink, sided, {
+    roofDepth: ROOF_DEPTH_M,
+    parapetWidth: PARAPET_WIDTH_M,
+    ruleTops: (w) => ruleTops(fs, grid, w),
+    inRoad: (w) => surfacesInSpan(fs, grid, w, edgeOffsets()).length > 0,
+    width: widthAt,
+    // a junction under a tunnel roof has its own walls up to its ceiling
+    skipJunctions: new Set(jroofs.map((r) => r.junction)),
+  });
+  out.junctionRoofs = buildJunctionRoofs(input, fs, edges, sink, jroofs, widthAt);
   return out;
 }
 

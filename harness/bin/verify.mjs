@@ -131,7 +131,7 @@ function pageUrl(base, { quality, query = '', lockstep } = {}) {
 
 async function freshPage(browser, base, opts = {}) {
   // Godot: a fresh game run with the scenario's game args (godotdriver.mjs specArgs); web: the page URL with its params.
-  const target = GODOT ? { quality: opts.quality, query: opts.query, lockstep: opts.lockstep, headless: opts.headless } : pageUrl(base, opts);
+  const target = GODOT ? { quality: opts.quality, query: opts.query, lockstep: opts.lockstep, headless: opts.headless, quitAfter: opts.quitAfter } : pageUrl(base, opts);
   const open = () => openPage(browser, target, { dpr: opts.dpr || 1, width: opts.viewport?.[0], height: opts.viewport?.[1] });
   // P2-216: a boot whose main thread hangs (the snapshots stop before ready) is sampled and booted once more, with the
   // reason printed and kept on the result (bootRetry), so the flake stays visible and the scenario still runs.
@@ -186,7 +186,11 @@ async function runScenario(browser, base, sc, solo) {
     quiet = await waitQuiet({ limit: PERF_WINDOW.quietLoad, waitMs, pollMs: PERF_WINDOW.pollMs, onWait: (l, w) => { if (!told || w % 60000 < PERF_WINDOW.pollMs) console.log(`  perf window ${sc.name}: load ${l} over ${PERF_WINDOW.quietLoad}, waiting (${Math.round(w / 1000)} s of ${Math.round(waitMs / 1000)} s)`); told = true; } });
     console.log(`  perf window ${sc.name}: ${windowText(quiet)}`);
   }
-  const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, base, { label: sc.name, quality: sc.quality, query: sc.query, dpr: sc.dpr, viewport: sc.viewport, lockstep: sc.lockstep, headless: GODOT && sc.headless === true });
+  // the game quits on its own after a number of frames (godotdriver.mjs QUIT_AFTER, a safety net): a scenario whose steps
+  // may take longer than that cap gets a cap from its own step budgets, at 240 frames a second (P2-192: grey_structures
+  // ended at 25 minutes with 'not connected', 216000 frames at 145 fps)
+  const budgetS = (sc.steps || []).reduce((n, st) => n + (Number(st.timeout) || 0), 0) / 1000;
+  const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, base, { label: sc.name, quality: sc.quality, query: sc.query, dpr: sc.dpr, viewport: sc.viewport, lockstep: sc.lockstep, headless: GODOT && sc.headless === true, quitAfter: Math.ceil(budgetS * 240) });
   noteBootRetry(sc.name, bootRetry);
   const ctx = { page, shotsDir: sc.baseName ? path.join(shotsDir, `r${sc.name.split('#').pop()}`) : shotsDir, shots: [], perf: null };
   const res = { ok: true, shots: ctx.shots, errors: [], loadMs, ...(bootRetry ? { bootRetry } : {}) };

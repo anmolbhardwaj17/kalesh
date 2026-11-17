@@ -5,7 +5,7 @@
  "block": "centre",
  "size": 250,
  "margin": 250,
- "bakeHash": "0a7a0173dfd5c5",
+ "bakeHash": "15ecf611ada675",
  "offset": [
   621.6,
   467.2
@@ -32,7 +32,7 @@
    "z": -8,
    "file": "-4_-8.ktl",
    "bytes": 1002564,
-   "hash": "62d505f066c31d6c",
+   "hash": "4dd709c87c165997",
    "origin": [
     -1000,
     216,
@@ -70,7 +70,7 @@
    "z": -8,
    "file": "-3_-8.ktl",
    "bytes": 1097644,
-   "hash": "4b3bb8cca05b32bd",
+   "hash": "495af0ee387f3e9d",
    "origin": [
     -750,
     215,
@@ -113,7 +113,7 @@
    "z": -7,
    "file": "-4_-7.ktl",
    "bytes": 1295348,
-   "hash": "c8759efcd75a65b6",
+   "hash": "dd7971d1ed38a181",
    "origin": [
     -1000,
     216,
@@ -152,7 +152,7 @@
    "z": -7,
    "file": "-3_-7.ktl",
    "bytes": 1502797,
-   "hash": "9e412474b7f0c395",
+   "hash": "7aa6c0e0a54b6f23",
    "origin": [
     -750,
     215,
@@ -193,7 +193,7 @@
    "z": -6,
    "file": "-3_-6.ktl",
    "bytes": 2146400,
-   "hash": "c3ba4ac3cbac47af",
+   "hash": "1601a6cfdc2ff06e",
    "origin": [
     -750,
     215,
@@ -235,7 +235,7 @@
    "z": -6,
    "file": "8_-6.ktl",
    "bytes": 863032,
-   "hash": "66712bf428e97a9f",
+   "hash": "b6112e8162fd3843",
    "origin": [
     2000,
     206,
@@ -272,7 +272,7 @@
    "z": -6,
    "file": "9_-6.ktl",
    "bytes": 1475136,
-   "hash": "27796b87813a01fa",
+   "hash": "d5a826fdc4241076",
    "origin": [
     2250,
     203,
@@ -320,8 +320,8 @@
    "x": 8,
    "z": -5,
    "file": "8_-5.ktl",
-   "bytes": 1389668,
-   "hash": "7d1795c1f7fe3270",
+   "bytes": 1389748,
+   "hash": "a0c11ada05092282",
    "origin": [
     2000,
     206,
@@ -347,7 +347,7 @@
     "landmark",
     "bollard"
    ],
-   "vertices": 18126,
+   "vertices": 18128,
    "triangles": 8432,
    "colliderTriangles": 8324,
    "chunks": 25,
@@ -364,8 +364,8 @@
    "x": 9,
    "z": -5,
    "file": "9_-5.ktl",
-   "bytes": 1634900,
-   "hash": "42edf2e376d8bf7a",
+   "bytes": 1634820,
+   "hash": "efe1f2e864e85f23",
    "origin": [
     2250,
     206,
@@ -391,7 +391,7 @@
     "pier",
     "underside"
    ],
-   "vertices": 27205,
+   "vertices": 27203,
    "triangles": 12491,
    "colliderTriangles": 12168,
    "chunks": 33,

@@ -7,6 +7,7 @@ import { Grid, pointInRing } from '../geom.ts';
 import type { Box2, P2 } from '../geom.ts';
 import { segCross } from '../roads/curve.ts';
 import { railBridgeLevel } from './railbridge.ts';
+import type { DesignedUnderpass } from './railbridge.ts';
 import type { Joint, Station, Strip, StripEnd } from '../roads/model.ts';
 
 export interface ElevationJunction {
@@ -111,6 +112,8 @@ export interface CrossingInput {
   ground: (x: number, z: number) => number;
   /** Height of a railway bridge's rail above the highest ground model along it (railbridge.ts). */
   railEmbankment: number;
+  /** Underpasses the design keeps under railway bridges (railbridge.ts). */
+  underpasses?: readonly DesignedUnderpass[];
 }
 
 /** Twice the layer, a step up on a bridge, a step down in a tunnel; a passage through a building counts as the ground. */
@@ -252,7 +255,7 @@ export function findCrossings(input: CrossingInput): Crossings {
     if (line.tunnel || line.pts.length < 2) return;
     const rl = line.layer * 2 + (line.bridge ? 1 : 0);
     // a railway bridge on its embankment (a structure, P2-190): over the highest ground along it
-    const bridgeH = line.bridge ? railBridgeLevel(line.pts, input.ground, input.railEmbankment) : NaN;
+    const bridgeH = line.bridge ? railBridgeLevel(line.pts, input.ground, input.railEmbankment, input.underpasses ?? []) : NaN;
     for (let k = 0; k + 1 < line.pts.length; k++) {
       const p = line.pts[k] as P2;
       const q = line.pts[k + 1] as P2;

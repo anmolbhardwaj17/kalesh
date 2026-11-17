@@ -26,6 +26,7 @@
 import type { Joint, Station, Strip, StripEnd } from '../roads/model.ts';
 import { findCrossings, levelOf } from './crossings.ts';
 import type { Crossings, ElevationJunction, RailLine, WaterArea } from './crossings.ts';
+import type { DesignedUnderpass } from './railbridge.ts';
 import { AT_GRADE_M, CROSSFALL_MAX, minCurveRadius, DECK_OVER_WATER_M, JUNCTION_SLOPE_MAX, RAIL_EMBANKMENT_M, RAIL_OVER_ROAD_M, ROAD_OVER_RAIL_M, ROAD_OVER_ROAD_CENTRE_M, ROAD_OVER_ROAD_M, TUNNEL_COVER_M, tunnelGradeCaps } from './limits.ts';
 import { combine, Profiles } from './profile.ts';
 import type { Chain, Expr } from './profile.ts';
@@ -57,6 +58,8 @@ export interface ElevationInput {
   rails?: readonly RailLine[];
   /** Rail top of a railway bridge over the highest ground along it (default RAIL_EMBANKMENT_M, P2-190); lower only to model a low old bridge the road must dip under (a test). */
   railEmbankment?: number;
+  /** Underpasses the design keeps under railway bridges (P2-192, railbridge.ts): the road dips there. */
+  underpasses?: readonly DesignedUnderpass[];
   water?: readonly WaterArea[];
   knotSpacing?: number;
   /** A line per solver round: the largest multiplier step and the limit that made it (a dev script prints it). */
@@ -144,6 +147,12 @@ const W_TIE = 1e4;
  * stands 37 m inside the stage edge, could not rise and the service road under it went 4 m into the ground.
  */
 const W_TIE_RAMP = 50;
+/**
+ * The tie of a join (ElevationInput.tieHeights: the frame road that goes on from a built pilot road end, P2-192): the
+ * built road does not move, so the tie is stiffer than any capped clearance (CAP is the pull of 1e5; a dozen of them
+ * move this tie by about a centimetre). A clearance that cannot be met beside a join is given up and listed.
+ */
+const W_JOIN = 1e8;
 /** A ramp's length: 7 m of clearance at 5 percent and its two vertical curves. */
 const TIE_RAMP_M = 200;
 const W_DECK = 0.002;
@@ -205,7 +214,7 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
     stations += s.st.length;
     for (const st of s.st) st.g = input.ground(st.x, st.z);
   }
-  const crossings = findCrossings({ strips, joints, junctions, tunnels, rails: input.rails ?? [], water: input.water ?? [], ground: input.ground, railEmbankment: input.railEmbankment ?? RAIL_EMBANKMENT_M });
+  const crossings = findCrossings({ strips, joints, junctions, tunnels, rails: input.rails ?? [], water: input.water ?? [], ground: input.ground, railEmbankment: input.railEmbankment ?? RAIL_EMBANKMENT_M, underpasses: input.underpasses ?? [] });
   lap('crossings');
 
   // map edge ends: the ground model, or the height a deck or a tunnel has there
@@ -476,8 +485,9 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
   for (const t of ties) {
     const i = t.end === 'start' ? 0 : (strips[t.strip] as Strip).st.length - 1;
     const at = P.xOf(t.strip, i);
-    t.ramp = (lifted.get(at.chain) ?? []).some((x) => Math.abs(x - at.x) < TIE_RAMP_M);
-    term(P.station(t.strip, i), t.target, t.ramp ? W_TIE_RAMP : W_TIE);
+    // a join (a given height: the road goes on from a road that is built, P2-192) is never the soft end of a ramp
+    t.ramp = t.kind !== 'join' && (lifted.get(at.chain) ?? []).some((x) => Math.abs(x - at.x) < TIE_RAMP_M);
+    term(P.station(t.strip, i), t.target, t.kind === 'join' ? W_JOIN : t.ramp ? W_TIE_RAMP : W_TIE);
   }
   strips.forEach((s, si) => {
     s.st.forEach((st, i) => {

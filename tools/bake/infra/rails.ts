@@ -8,6 +8,7 @@
 import { Grid, pointSegment, polylineLength, resample } from '../geom.ts';
 import type { P2 } from '../geom.ts';
 import { railBridgeLevel } from '../elevation/railbridge.ts';
+import type { DesignedUnderpass } from '../elevation/railbridge.ts';
 
 /** Rail top over the sleeper base: the sleeper (0.17 m above the base) and the rail (0.16 m) (m). */
 export const RAIL_OVER_SLEEPER_BASE_M = 0.33;
@@ -72,6 +73,8 @@ export interface RailInput {
   /** A support at (x, z) of radius r up to `below` would stand on a road. */
   blocked: (x: number, z: number, r: number, below: number) => boolean;
   railEmbankment: number;
+  /** Underpasses the design keeps under railway bridges (elevation/railbridge.ts). */
+  underpasses?: readonly DesignedUnderpass[];
 }
 
 const key = (p: P2): string => `${Math.round(p.x * 2)},${Math.round(p.z * 2)}`;
@@ -80,7 +83,7 @@ export function buildTracks(input: RailInput): { tracks: Track[]; masts: Mast[];
   const lines = input.lines.filter((l) => !l.tunnel && l.pts.length >= 2);
   // bridge decks: the level of crossings.ts (railbridge.ts: the highest ground along the bridge plus the embankment)
   // (the sleeper base: the rail top of crossings.ts less the rail and sleeper, RAIL_OVER_SLEEPER_BASE_M)
-  const deck = lines.map((l) => (l.bridge ? railBridgeLevel(l.pts, input.groundModel, input.railEmbankment) - RAIL_OVER_SLEEPER_BASE_M : NaN));
+  const deck = lines.map((l) => (l.bridge ? railBridgeLevel(l.pts, input.groundModel, input.railEmbankment, input.underpasses ?? []) - RAIL_OVER_SLEEPER_BASE_M : NaN));
   // the end nodes and the height each must reach: from every bridge end, along the at-grade lines, falling at the grade
   const nodeOf = new Map<string, number>();
   const node = (p: P2): number => {

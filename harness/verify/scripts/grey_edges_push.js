@@ -53,6 +53,9 @@ try {
         await D.teleport([start[0] - s.dir[0] * 12, start[1], start[2] - s.dir[1] * 12, heading(s.dir)]);
         await ready(`${s.id}: tiles`);
         const st = await D.foot('stage', { x: start[0], z: start[2], h: (heading(s.dir) * 180) / Math.PI });
+        // state() is the newest snapshot the game pushed: it can be older than the answer of the stage call (P2-192: the
+        // first walker of a run read as not staged, 1 of 69 sites)
+        if (st) await S.until(() => D.state().player.mode === 'foot', { sim: 3, label: 'the walker is staged' }).catch(() => {});
         if (!st || D.state().player.mode !== 'foot') { problems.push(`${s.id}: the walker could not be staged (${JSON.stringify(st).slice(0, 120)})`); continue; }
       } else {
         await D.teleport([start[0], start[1], start[2], heading(s.dir)]);
