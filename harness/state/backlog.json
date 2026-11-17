@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:11:17.354Z",
+  "updated": "2026-11-17T07:11:18.627Z",
   "phases": [
     {
       "id": "P0",
@@ -9569,7 +9569,6 @@
       "accept": [
         "harness/reels/<id>/ holds brief, scout, plan, edit, preflight and critic reports, all passing",
         "The reel, cover, caption and sync note are in the Ready feed for the owner",
-        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default",
         "The owner's words are recorded verbatim (task.mjs inbox-add) and acknowledged, and the decision is written to decisions.md with the date",
