@@ -28,8 +28,12 @@ export const TITLE = { blackS: 0.25, holdS: 1.25, fadeS: 0.12 };
 /** Release (s) of a shot's spot sounds after its last frame when it has no L cut. */
 export const RELEASE_S = 0.12;
 
-/** Problems that stop a render (errors) and ones worth a log line (warnings). */
-export function validateStoryboard(sb) {
+/**
+ * Problems that stop a render (errors) and ones worth a log line (warnings). `zones` (P2-138, zones.mjs zoneStates) is
+ * { zone id: 'blockout' | 'final' }: a shot that names a `zone` is warned when that zone is still blockout (the reel shows
+ * work in progress, not the final look) or is not a zone at all.
+ */
+export function validateStoryboard(sb, { zones = null } = {}) {
   const errors = [];
   const warnings = [];
   if (!sb || typeof sb !== 'object') return { errors: ['storyboard is not an object'], warnings };
@@ -58,6 +62,10 @@ export function validateStoryboard(sb) {
     } else if (!s.image) errors.push(`shot ${id}: a still shot needs an image path`);
     for (const fx of s.sfx || []) {
       if (!fx?.id) errors.push(`shot ${id}: every sfx needs an id`);
+    }
+    if (zones && s.zone) {
+      if (!zones[s.zone]) warnings.push(`shot ${id}: zone ${s.zone} is not a zone of harness/data/zones.json`);
+      else if (zones[s.zone] !== 'final') warnings.push(`shot ${id}: zone ${s.zone} is blockout: the reel shows work in progress, not the final look`);
     }
   }
   if (sb.bpm !== undefined && sb.bpm !== null && !(Number(sb.bpm) >= 40 && Number(sb.bpm) <= 240)) errors.push('bpm must be 40 to 240');
