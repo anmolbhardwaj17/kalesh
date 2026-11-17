@@ -404,6 +404,7 @@
       <button data-tab="rules">Rules<span class="badge neutral" id="rulesBadge" hidden title="Rules nothing checks yet. Not a job for you."></span></button>
       <button data-tab="messages">Messages<span class="badge neutral" id="msgBadge" hidden title="Your messages Claude has not answered yet"></span></button>
       <button data-tab="journal">Journal</button>
+      <button data-tab="grey" title="The grey drivable test: how to play, keys, drives, spots and your sign-off form">Grey test</button>
       <a class="classic" href="/classic" title="The dashboard as it was before the redesign">Classic view</a>
     </nav>
 
@@ -414,6 +415,7 @@
     <section data-panel="perf" id="p-perf" hidden></section>
     <section data-panel="map" id="p-map" hidden></section>
     <section data-panel="rules" id="p-rules" hidden></section>
+    <section data-panel="grey" id="p-grey" hidden><p class="muted small" style="margin-top:0">The grey test page, also at <a href="/greytest" target="_blank" rel="noopener">/greytest</a> in its own tab.</p><iframe id="greyFrame" title="Grey test" style="width:100%;height:calc(100vh - 190px);min-height:560px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe></section>
     <section data-panel="messages" hidden>
       <h2>Message Claude</h2>
       <p class="muted small" style="margin-top:0">Claude reads new messages before its next task and replies here. You can also type in the Claude Code terminal.</p>
@@ -1209,6 +1211,8 @@ const panels = {
 function render(force) {
   if (!S) return;
   renderSide();
+  if (tab === 'grey') { const f = document.getElementById('greyFrame'); if (f && !f.getAttribute('src')) f.src = '/greytest'; }
+  if (!panels[tab]) return;
   const [sig, fn, sel] = panels[tab];
   const s = JSON.stringify(sig());
   if (!force && sigs[tab] === s) return;
