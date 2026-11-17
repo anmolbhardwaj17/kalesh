@@ -1837,3 +1837,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 00:52 mentor message mmwl2w9xx handled: The picture is misleading, not open problems: the issue map draws the 53 issues fixed by hand overrides as 'queued'. The current report says 0 left open and 0 high impact open. Task P2-245 fixes the legend.
 - 2026-11-18 00:53 [P2-245] edited: desc+, accept+
 - 2026-11-18 00:53 mentor message mmwl2ybgz handled: The 106 are 63 roads that leave the old centre outline (joined by the one bake now, to be re-checked), 37 one-way roads that are really one-way, and 6 hero roads waiting for the hero road pass. Re-check added to P2-245.
+- 2026-11-18 01:00 mentor message mmwl36yu9 handled: CPU heavy, not memory: the builder is in its final test and quick check, which start headless browser tests and the hidden game; load about 16 on 12 cores.
