@@ -1863,3 +1863,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 04:03 [P2-208] model: opus
 - 2026-11-18 04:03 [P2-208] start (attempt 1): Design docs in line with the signed final map: GAME.md, DELHI_WORLD.md, TECH.md, milestones.json
 - 2026-11-18 04:05 mentor message mmwl9tg18 handled: No: P2-208 is bringing docs in line with decisions already made; Opus is right for it, and a script checks the mission places.
+- 2026-11-18 04:11 mentor message mmwla1fyk handled: Recommended milestone goals (golden street now), with the whole-game plan staying in CLAUDE.md's loop: checkable, no endless stop-hook loops, a review point for you, easier on the weekly limits.
