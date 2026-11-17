@@ -1476,3 +1476,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 06:26 [P2-194] start (attempt 1): Grey test 4: the scripted driver, and every trip and loop timed against drive_times.json
 - 2026-11-17 08:02 mentor message mmwjx2js4 handled: Brief hook is on (PR 156): builders, verifiers, directors and editors launch with the generated brief.
 - 2026-11-17 09:32 [P2-231] added: Road map repair 2: pilot rebake for Loha Pul, the last seams and the seam gate, Terminal 3 spot proof, the LLR corner kerb, slow climbs (type map)
+- 2026-11-17 10:20 [P2-230] partial: Frame batch done: 82 of 91 driven, 8 blocked (Loha Pul rail level, Terminal 3 drives awaiting spot proof), seams and seam gate need a pilot rebake (follow-up P2-231, lane map)
