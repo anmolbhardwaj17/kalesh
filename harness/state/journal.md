@@ -1876,3 +1876,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 04:23 [P2-248] added: Clean-ups after the final map: districts.json rows, frame stage doc, MAP_DESIGN cut order (type map)
 - 2026-11-18 04:23 [P2-125] model: opus
 - 2026-11-18 04:24 [P2-125] start (attempt 1): Agent files rewritten for Kalesh: Godot, the look files, the Props page, one severity rule
+- 2026-11-18 04:56 [P2-020] edited: desc
