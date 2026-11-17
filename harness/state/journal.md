@@ -1814,3 +1814,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 20:08 mentor message mmwksr88j handled: Cleared N26 (blocks reached by design), N27 (Fable run of P2-243) and N28 (Mehmaanpur slips 60 m north); all three defaults stand.
 - 2026-11-17 20:13 mentor message mmwksyna2 handled: Your words today: at most 2 builders until the grey handover, then 1 builder plus 1 verifier at a time. Right now only 1 builder runs (P2-243).
 - 2026-11-17 20:15 mentor message mmwkt0xtp handled: Yes: one builder plus one verifier from now on, for every task after this; recorded in the Modes and decisions.md.
+- 2026-11-17 20:55 mentor message mmwkug1db handled: Update in the terminal.
