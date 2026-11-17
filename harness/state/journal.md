@@ -1816,3 +1816,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 20:15 mentor message mmwkt0xtp handled: Yes: one builder plus one verifier from now on, for every task after this; recorded in the Modes and decisions.md.
 - 2026-11-17 20:55 mentor message mmwkug1db handled: Update in the terminal.
 - 2026-11-17 21:36 mentor message mmwkvx1gw handled: Update in the terminal.
+- 2026-11-17 21:40 mentor message mmwkw2ds4 handled: Watching P2-243: I post a short update here whenever it makes a new bake, finishes a check or takes a shot.
