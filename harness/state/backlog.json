@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T21:31:16.502Z",
+  "updated": "2026-11-17T21:53:30.703Z",
   "phases": [
     {
       "id": "P0",
@@ -12029,13 +12029,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-17T21:31:05.081Z",
       "model": "sonnet",
       "type": "map",
-      "started": "2026-11-17T21:31:16.502Z"
+      "started": "2026-11-17T21:31:16.502Z",
+      "done": "2026-11-17T21:53:30.688Z",
+      "summary": "Car fast 95 and express 110 tried: end to end 15.33 and 15.16 min (was 15.69 and 15.44), still over 15; speed change reverted (two speed tables would disagree); end to end stays a known spot with the owner's levers; quick 12/12, typecheck ok.",
+      "commit": "87fee18e"
     }
   ]
 }
