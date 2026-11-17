@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T08:41:39.116Z",
+  "updated": "2026-11-17T08:41:42.600Z",
   "phases": [
     {
       "id": "P0",
@@ -11634,6 +11634,27 @@
       "notes": [],
       "created": "2026-11-17T07:58:08.750Z",
       "type": "map"
+    },
+    {
+      "id": "P2-235",
+      "phase": "P2",
+      "title": "Complaint ledger gaps: exact views, vegetation re-shoots, reel critic, saved owner screenshots",
+      "desc": "Left by P2-133: (1) views marked fit 'place' show where an item belongs, not the item (CP Middle Circle, metro entrances, pedestrian subways, institutions and billboards, the Blue Line viaduct, Statesman House): give each its exact view; (2) game/data/vegetation/** is on the quick skip list as map data, so a vegetation rebake re-shoots no vegetation view (floating bushes, hedges, identical trees): re-shoot those views when vegetation data changes, within the 5 minute cap; (3) reel complaints open no bug because no critic checks reel cuts: add a reel critic so they count; (4) the owner's pasted screenshots are not saved: save them with the inbox message and link them in the ledger.",
+      "accept": [
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T08:41:42.596Z",
+      "type": "tooling"
     }
   ]
 }
