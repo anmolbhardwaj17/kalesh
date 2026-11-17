@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:11:25.154Z",
+  "updated": "2026-11-17T07:11:26.645Z",
   "phases": [
     {
       "id": "P0",
@@ -10576,7 +10576,8 @@
         "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
         "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
         "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
-        "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward"
+        "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward",
+        "Drive timing is a report, not a blocker (owner 2026-11-17): every timed trip, loop and leg is written to drives.json against drive_times.json and a miss is a note with its cause; only the end to end time by car and the auto 20 percent decision point can fail the task"
       ],
       "deps": [
         "P2-210"
