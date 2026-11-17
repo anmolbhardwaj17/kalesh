@@ -1756,3 +1756,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:45 [P2-240] deps now: P2-243
 - 2026-11-17 15:45 [P2-241] deps now: P2-243
 - 2026-11-17 15:45 [P2-232] deps now: P2-231, P2-243, P2-239, P2-240, P2-241
+- 2026-11-17 15:45 mentor message mmwkjcypg handled: Agreed. Order: P2-218 finishes its capped round, then one bake for the whole map (P2-243, Fable) with the Mehmaanpur redraw (P2-239) beside it, then side faces (P2-240) and height zero points (P2-241), then one final run (P2-232) and the page; you drive whenever you like. About 2 days.
