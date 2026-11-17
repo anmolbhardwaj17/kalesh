@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T23:26:23.603Z",
+  "updated": "2026-11-17T23:26:50.974Z",
   "phases": [
     {
       "id": "P0",
@@ -7947,14 +7947,17 @@
       "agent": "planner",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.441Z",
       "order": 240,
       "type": "planner",
       "model": "opus",
-      "started": "2026-11-17T22:54:01.525Z"
+      "started": "2026-11-17T22:54:01.525Z",
+      "done": "2026-11-17T23:26:50.958Z",
+      "summary": "Eight agent files rewritten for Kalesh and Godot (each under 6 KB, pointing at the brief digest); one severity rule (close range flaw in a reachable view is a blocker) across VERIFY, OWNER_EYE, rules.json, digest and project rules, held by agentfiles.test; planner playable-at-phase-end and honest ceiling steps; Phase 0 and vehicle examples moved to templates. Tests 29/29, quick 12/12. PR 177 merged.",
+      "commit": "2bb25bdf"
     },
     {
       "id": "P2-126",
