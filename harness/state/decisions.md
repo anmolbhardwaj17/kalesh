@@ -1322,3 +1322,10 @@ Outcome the same night (P2-246): with car 95 and 110 the end to end drove 15.33 
 Decision: the grey test's end to end target (Kashmere Gate to Cyber City by car, the whole cross-map drive) becomes 12 to 16 min. The measured 15.69 and 15.44 min (final run, bake 19585404ef3331) are accepted; no route change. STAGE4_GREY_TEST.md question 1 updated. Anmol: "Okay, we can accept 15.2 to 15.7 minute. That's okay ... what do you mean by change the target from 12 to 15 minute to 12 to 16 minute? Is that about the whole route? Because if that's the case, I'm okay with it."
 Why: the road map's own design figure for the route is 15.9 min; the build matches it.
 By: orchestrator, owner's words.
+
+## 2026-11-17: Grey test signed off by Anmol
+Quote: "I sign the final map."
+See harness/data/stages.json (stage grey).
+## 2026-11-18: The final map is signed; MAP DESIGN FIRST off
+Decision: Anmol drove the grey test ("grey test feels great no issues man") and signed: "I sign the final map." Recorded with task.mjs stagesignoff grey. MAP DESIGN FIRST is off; the map geometry is now locked (bend rule: any move goes to the owner first). Next work follows the one builder plus one verifier mode; the slice first replan and the auto passenger weight feel task are offered and wait for his yes.
+By: orchestrator, owner's words.
