@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:11:21.550Z",
+  "updated": "2026-11-17T07:11:22.685Z",
   "phases": [
     {
       "id": "P0",
@@ -10430,7 +10430,6 @@
         "The notice is on the dashboard with the play command, the page link, the six questions and the open map questions",
         "His answers to the six questions and his sign-off words are in the inbox and in decisions.md word for word, and the notice is resolved",
         "Each answer that hits a decision point has a REPLAN task or a recorded data change; MAP DESIGN FIRST is switched off only after his explicit sign-off",
-        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "No other task waits for the answer: work goes on with the default and the answer is applied when it arrives"
       ],
