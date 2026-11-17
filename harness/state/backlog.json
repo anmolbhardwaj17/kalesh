@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T22:53:35.151Z",
+  "updated": "2026-11-17T22:53:38.503Z",
   "phases": [
     {
       "id": "P0",
@@ -12046,6 +12046,34 @@
       "done": "2026-11-17T21:53:30.688Z",
       "summary": "Car fast 95 and express 110 tried: end to end 15.33 and 15.16 min (was 15.69 and 15.44), still over 15; speed change reverted (two speed tables would disagree); end to end stays a known spot with the owner's levers; quick 12/12, typecheck ok.",
       "commit": "87fee18e"
+    },
+    {
+      "id": "P2-247",
+      "phase": "P2",
+      "title": "World origin recentred so no playable point passes 8,192 m on an axis",
+      "desc": "From P2-208: the final map breaks the float rule of 2026-11-13 (no position reaches 8,192 m on any axis): the airport fence is 8,678 m out on x because the world origin never moved. Recentre the origin by whole tiles, about (-2000, 1250), giving 8.62 km at the farthest point and 7.90 km on any axis; one coordinate system kept (no mirroring), landmark and position tests updated.",
+      "accept": [
+        "Every playable point within 8,192 m of the origin on each axis (printed from the edge line)",
+        "Coordinate tests green: a known place lands at its projected position, north is -Z, nothing mirrored",
+        "Frame bake twice the same hash after the move; grey_spot and grey_no_holes ok",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
+        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T22:53:38.501Z",
+      "type": "map"
     }
   ]
 }
