@@ -1737,3 +1737,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:21 [P2-238] added: Grey root cause review: why the same map faults come back round after round (type audit)
 - 2026-11-17 15:21 mentor message mmwkij4wo handled: Yes, I think you are right: the faults keep coming back at the join between the old pilot bake and the new frame. P2-238 is a read-only root cause review that runs beside the capped round; a fault that survives two rounds now gets a root cause check, not a third fix.
 - 2026-11-17 15:23 mentor message mmwkil6az handled: Going ahead: capped Fable round, one final run, handover with known spots; P2-238 root cause review starts when the asset library builder finishes.
+- 2026-11-17 15:24 mentor message mmwkima6h handled: Listed in the terminal: one-way roads, stuck groups, closures, Loha Pul, A01 step, seams, kerb wedges.
