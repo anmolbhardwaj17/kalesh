@@ -24,6 +24,12 @@ export interface DesignedUnderpass {
   radiusM: number;
   /** How far the road lies under the highest ground along the bridge (m). */
   depthM: number;
+  /**
+   * A double-deck bridge (P2-231, Loha Pul: the railway on the upper deck, the road on the lower one): the rail top of
+   * every bridge line of the place stands this far over the ground at the place's own point, so the road deck under
+   * it keeps RAIL_OVER_ROAD_M and the lines of the place share one level. Absent: an underpass.
+   */
+  upperDeckM?: number;
 }
 
 /** The designed underpass a bridge line passes (the nearest within its radius), or null. */
@@ -49,9 +55,11 @@ export function underpassOf(pts: readonly P2[], underpasses: readonly DesignedUn
 }
 
 /** Rail top of a railway bridge over the line `pts`: the highest ground along it (its ends, every vertex and every
- * RAIL_BRIDGE_SAMPLE_M between) plus `embankment`; at a designed underpass plus RAIL_OVER_ROAD_M less its depth. */
+ * RAIL_BRIDGE_SAMPLE_M between) plus `embankment`; at a designed underpass plus RAIL_OVER_ROAD_M less its depth; at
+ * a double-deck bridge the ground at the place plus its upper deck height. */
 export function railBridgeLevel(pts: readonly P2[], ground: (x: number, z: number) => number, embankment: number, underpasses: readonly DesignedUnderpass[] = []): number {
   const u = underpasses.length ? underpassOf(pts, underpasses) : null;
+  if (u && u.upperDeckM !== undefined) return ground(u.x, u.z) + u.upperDeckM;
   if (u) embankment = Math.min(embankment, RAIL_OVER_ROAD_M - u.depthM);
   let top = -Infinity;
   for (let k = 0; k < pts.length; k++) {

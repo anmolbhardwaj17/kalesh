@@ -161,6 +161,8 @@ export interface StructureReport {
   undersides: number;
   roofs: number;
   abutmentWalls: number;
+  /** Walls across the dead ends of roofed tunnels, from the road to the ceiling (P2-231). */
+  tunnelEndWalls: number;
   /** Tunnel portals (P1-037): where an open ramp meets its roofed part, the wall from the roof up to the parapet. */
   headwalls: Headwall[];
   /** Wall segments stopped at the surface of another road they would have risen into, or left out, and deck or fill edges left out where they touch another road (wallclear.ts). */
@@ -268,9 +270,10 @@ function pointInFace(fs: FaceSet, f: number, x: number, z: number): boolean {
 const structureOf = (kp: number, kq: number): EdgeKind | null => (kp === K_DECK || kq === K_DECK ? 'deck' : kp === K_FILL || kq === K_FILL ? 'fill' : kp === K_TUNNEL || kq === K_TUNNEL ? 'tunnel' : kp === K_CUT || kq === K_CUT ? 'cut' : null);
 
 export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, grid: FaceGrid, sink: Sink, borders: Borders, sheetOfStation: (strip: number, station: number) => number): StructureReport {
-  const out: StructureReport = { segments: [], parapets: 0, byKind: {}, sharedSides: 0, piers: [], piersMoved: 0, maxSpanM: 0, portals: 0, longSpans: [], joints: 0, undersides: 0, roofs: 0, abutmentWalls: 0, headwalls: [], wallsCapped: 0, freeWalls: emptyFreeWalls(), junctionRoofs: { junctions: 0, ceilings: 0, walls: 0, downstands: 0 }, kit: { edges: [], soffits: [], beams: [], faces: [], walls: [], ceilings: [] } };
+  const out: StructureReport = { segments: [], parapets: 0, byKind: {}, sharedSides: 0, piers: [], piersMoved: 0, maxSpanM: 0, portals: 0, longSpans: [], joints: 0, undersides: 0, roofs: 0, abutmentWalls: 0, tunnelEndWalls: 0, headwalls: [], wallsCapped: 0, freeWalls: emptyFreeWalls(), junctionRoofs: { junctions: 0, ceilings: 0, walls: 0, downstands: 0 }, kit: { edges: [], soffits: [], beams: [], faces: [], walls: [], ceilings: [] } };
   // junctions under a tunnel roof (P2-192): the arms that reach one open to the sky get a headwall at their end
   const jroofs = roofedJunctions(input, fs, ROOF_DEPTH_M);
+  const deadEnds = new Set((input.ends ?? []).filter((e) => e.kind === 'dead_end').map((e) => `${e.strip}:${e.end === 'start' ? 0 : (input.strips[e.strip] as Strip).st.length - 1}`));
   const openMouths = new Map<string, number>();
   for (const r of jroofs) for (const a of r.arms) if (!a.roofed) openMouths.set(`${a.strip}:${a.station}`, r.rise);
   const sided = new Set<number>();
@@ -467,6 +470,15 @@ export function buildStructures(input: MeshInput, fs: FaceSet, edges: EdgeMap, g
       if (rise === undefined || n < 2 || (e === n - 1 && n === 1)) continue;
       const [dx, dz] = towards(e, inner);
       headwall(e, dx, dz, rise);
+    }
+    // a roofed tunnel that the lane model closes as a dead end (P2-231): a wall across its end from the road up to
+    // the ceiling. The tunnel ended open to the void (two stubs of one tunnel 8 m apart under a plot by Bhairon Marg).
+    for (const [e, inner] of [[0, 1], [n - 1, n - 2]] as const) {
+      if (n < 2 || !segRoofed(Math.min(e, inner)) || !deadEnds.has(`${si}:${e}`)) continue;
+      const [dx, dz] = towards(e, inner);
+      const st = s.st[e] as Station;
+      sink.quad('wall', [X(e, 0), st.h, Z(e, 0)], [X(e, L), st.h, Z(e, L)], [X(e, L), st.h + HEADROOM, Z(e, L)], [X(e, 0), st.h + HEADROOM, Z(e, 0)], [dx, 0, dz]);
+      out.tunnelEndWalls++;
     }
     // piers and deck joints
     // the deck joint over a pier or a portal: a line across the carriageway, flush with it

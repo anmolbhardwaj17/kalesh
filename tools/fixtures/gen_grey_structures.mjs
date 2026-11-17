@@ -443,7 +443,9 @@ const SPOT_SITES = [{ name: 'AIIMS flyover ramp feet', x: -839, z: 4189, r: 60, 
   // the junction arms held to one height (elevation/besidearms.ts): the Nizamuddin bridge head, Lala Lajpat Rai Path at the Oberoi flyover, the AIIMS flyover start, the flyover R1511
   { name: 'Nizamuddin bridge head', x: 3521, z: 1924, r: 20, layer: 1 }, { name: 'Lala Lajpat Rai Path', x: 1698, z: 2420, r: 12, layer: 1 }, { name: 'AIIMS flyover start', x: -1031, z: 4011, r: 12, layer: 1 }, { name: 'Flyover R1511', x: -6497, z: 6999, r: 12, layer: 1 },
   // the drives the generator mended: no turn-back in a run-up (R0636), straight on through a junction (the Terminal 3 underpass loops)
-  { name: 'R0636 underpass', x: -6214, z: 6687, r: 20, layer: -1 }, { name: 'Terminal 3 underpass loops', x: -6440, z: 3850, r: 60, layer: -1 }, { name: 'Terminal 3 forecourt underpass', x: -6410, z: 3990, r: 25, layer: -1, maxM: 1600 }];
+  { name: 'R0636 underpass', x: -6214, z: 6687, r: 20, layer: -1 }, { name: 'Terminal 3 underpass loops', x: -6440, z: 3850, r: 60, layer: -1 }, { name: 'Terminal 3 forecourt underpass', x: -6410, z: 3990, r: 25, layer: -1, maxM: 1600 },
+  // P2-231: Loha Pul, the road deck under the rail's upper deck (the pilot's rail bridge end wall stood across it)
+  { name: 'Loha Pul at Kashmere Gate', x: 2152, z: -4997, r: 25, layer: 1 }];
 const spotStructures = structures.filter((s2) => s2.designed || SPOT_SITES.some((t) => Math.sign(s2.layer) === t.layer && s2.lengthM < (t.maxM ?? 1000) && s2.points.some((q) => Math.hypot(q[0] - t.x, q[2] - t.z) < t.r)));
 const crack = { id: 'CRACK', name: 'The ground by NH-48 where the crack was (world -5999, 4911)', lengthM: 80, car: [-6040, -6020, -6000, -5980, -5960].map((x) => [x, 0, 4905]), walk: [-6040, -6020, -6000, -5980].map((x) => [x, 0, 4905]) };
 const SPOT = path.join(ROOT, 'harness', 'data', 'fixtures', 'grey_spot.json');

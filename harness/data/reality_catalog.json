@@ -1,7 +1,7 @@
 {
   "_doc": "Reality match catalog (P2-069, tools/reality/catalog.mjs; do not edit by hand, run node harness/bin/reality.mjs catalog). Every visible object kind the game draws, found from the code and the baked data: id, name, kind, status (present, or missing: the owner asked for it and the game does not draw it yet), defs (file, line, symbol), usage (instances in the pilot, by area, tiles; estimated for kit pieces from the module placements and the kit shares; runtime for things placed while playing), visibility (a rough rank), sweep (in the shot sweep list), refs (dated reference photos, harness/data/reality_refs.json). Scores: harness/data/reality_scores.json. outside_areas: in the pilot but outside the 11 area outlines.",
-  "generated": "2026-11-16",
-  "bakeHash": "14b2ae000ff4d5",
+  "generated": "2026-11-17",
+  "bakeHash": "09cf6cb5301cec",
   "tiles": 389,
   "count": 221,
   "kinds": {
@@ -1057,9 +1057,9 @@
         }
       ],
       "usage": {
-        "count": 12878,
+        "count": 12876,
         "areas": {
-          "outside_areas": 12273,
+          "outside_areas": 12271,
           "ito": 495,
           "cp_outer_circle": 51,
           "janpath": 31,
@@ -1077,7 +1077,7 @@
           -1494.3
         ]
       },
-      "visibility": 77268,
+      "visibility": 77256,
       "sweep": true,
       "refs": [
         {
@@ -1474,9 +1474,9 @@
         }
       ],
       "usage": {
-        "count": 4330,
+        "count": 4329,
         "areas": {
-          "outside_areas": 3658,
+          "outside_areas": 3657,
           "cp_outer_circle": 206,
           "janpath": 132,
           "cp_inner_circle": 124,
@@ -1493,7 +1493,7 @@
           -2765.8
         ]
       },
-      "visibility": 25980,
+      "visibility": 25974,
       "sweep": true,
       "refs": [
         {
@@ -6563,9 +6563,9 @@
         }
       ],
       "usage": {
-        "count": 116,
+        "count": 114,
         "areas": {
-          "outside_areas": 112,
+          "outside_areas": 110,
           "gb_road_ajmeri_gate": 4
         },
         "tiles": 13,
@@ -6574,7 +6574,7 @@
           -2760.9
         ]
       },
-      "visibility": 2320,
+      "visibility": 2280,
       "sweep": false,
       "refs": []
     },
@@ -6672,9 +6672,9 @@
         }
       ],
       "usage": {
-        "count": 120,
+        "count": 125,
         "areas": {
-          "outside_areas": 112,
+          "outside_areas": 117,
           "red_fort_surroundings": 8
         },
         "tiles": 10,
@@ -6683,7 +6683,7 @@
           -4799.7
         ]
       },
-      "visibility": 2400,
+      "visibility": 2500,
       "sweep": false,
       "refs": []
     },
@@ -6703,9 +6703,9 @@
         }
       ],
       "usage": {
-        "count": 102,
+        "count": 106,
         "areas": {
-          "outside_areas": 98,
+          "outside_areas": 102,
           "red_fort_surroundings": 4
         },
         "tiles": 10,
@@ -6714,7 +6714,7 @@
           -4798.8
         ]
       },
-      "visibility": 2040,
+      "visibility": 2120,
       "sweep": false,
       "refs": []
     },
@@ -7080,9 +7080,9 @@
         }
       ],
       "usage": {
-        "count": 2874,
+        "count": 2873,
         "areas": {
-          "outside_areas": 2763,
+          "outside_areas": 2762,
           "india_gate_kartavya_path": 92,
           "gb_road_ajmeri_gate": 6,
           "cp_outer_circle": 5,
@@ -7344,9 +7344,9 @@
         }
       ],
       "usage": {
-        "count": 12803,
+        "count": 12802,
         "areas": {
-          "outside_areas": 11553,
+          "outside_areas": 11552,
           "ito": 340,
           "janpath": 253,
           "chandni_chowk_galis": 227,
@@ -7365,7 +7365,7 @@
           -3903.5
         ]
       },
-      "visibility": 7682,
+      "visibility": 7681,
       "sweep": true,
       "refs": [
         {

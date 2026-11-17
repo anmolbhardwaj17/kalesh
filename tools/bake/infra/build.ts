@@ -80,6 +80,8 @@ export interface InfraRecord {
   /** Track samples on an approach embankment over a road too low to pass under it (P2-190; should be 0). */
   blockedRoadSamples: number;
   railBridges: number;
+  /** End walls of rail bridges not built: a road lies in them, or the line is cut there and no track goes on (P2-231). */
+  railEndWallsLeftOut?: number;
   masts: number;
   platforms: number;
   platformsSkipped: number;
@@ -285,6 +287,17 @@ export function buildInfra(input: InfraInput): { file: unknown; meshes: SourceMe
         const nx = -(p.z - o.z) / len;
         const nz = (p.x - o.x) / len;
         const A = (side: number, y: number): V3 => [p.x + nx * 3.2 * side, y, p.z + nz * 3.2 * side];
+        // no end wall where a road lies in it (P2-231, Loha Pul: the line is cut at the stage outline over the road
+        // deck of the same bridge, and the wall from the rail down to the ground stood across both carriageways)
+        let onRoad = false;
+        for (let k = -4; k <= 4 && !onRoad; k++) onRoad = input.blocked(p.x + nx * 0.8 * k, p.z + nz * 0.8 * k, 0.4, p.y);
+        // nor where no other track goes on from this end: the line is cut there (the stage outline), the bridge
+        // itself goes on in the next bake and a wall would stand across whatever lies under it
+        const goesOn = rail.tracks.some((u) => u !== t && [u.pts[0], u.pts[u.pts.length - 1]].some((q) => q !== undefined && Math.hypot(q.x - p.x, q.z - p.z) < 1.5));
+        if (onRoad || !goesOn) {
+          record.railEndWallsLeftOut = (record.railEndWallsLeftOut ?? 0) + 1;
+          continue;
+        }
         sink.quad('abutment', A(1, p.y), A(-1, p.y), A(-1, p.g - 0.5), A(1, p.g - 0.5), [(p.x - o.x) / len, 0, (p.z - o.z) / len]);
       }
     }

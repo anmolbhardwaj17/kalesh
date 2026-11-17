@@ -473,6 +473,8 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       const input = elevationInput(build, repaired, (x, z) => ground.at(x, z));
       // the underpasses the design keeps under railway bridges (P2-192): the road dips there, elsewhere it stays at grade
       input.underpasses = readDesignedUnderpasses(opts.root, plan.def.block);
+      // junction arms that end side by side share one height (elevation/besidearms.ts; on in the pilot since P2-231)
+      input.beside = { skip: [] };
       const first = solveBlockElevation(input);
       const before = build.strips.map((s) => s.st.map((st) => st.h));
       const res = quick ? first : solveBlockElevation(input);

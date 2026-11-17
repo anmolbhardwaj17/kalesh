@@ -224,7 +224,8 @@
         "auto_tip",
         "auto_kerb",
         "auto_gali_corner",
-        "chase_cam_auto"
+        "chase_cam_auto",
+        "auto_hill_speed"
       ]
     },
     {

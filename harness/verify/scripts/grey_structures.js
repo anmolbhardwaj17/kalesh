@@ -27,6 +27,8 @@ const ready = async (label) => {
 };
 const r1 = (v) => Math.round(v * 10) / 10;
 const MIN_KMH = 30;
+/** A climb is judged from this far into its drive: before it the auto is pulling away from rest (scenario auto_hill_speed). */
+const START_RUN_M = 40;
 const driven = [];
 const blocked = [];
 const closed = [];
@@ -40,20 +42,39 @@ async function run(label, points, climbList, minKmh) {
   await ready(`${label}: tiles`);
   await S.waitSim(0.3);
   const least = climbList.map(() => Infinity);
+  // per climb: the speed where the judged stretch begins (the entry), where the least speed was read, and the
+  // bend the driver saw there (heading change over the next 25 m, rad): a slow entry or a bend is the route or the
+  // driver, only an auto that enters at 40 km/h or more and still drops under 30 is the ramp (P2-231)
+  const entry = climbList.map(() => null);
+  const leastAt = climbList.map(() => null);
+  let path = null;
+  try { path = S.pathOf(points); } catch (_) { /* a note only */ }
+  const bendAt = (s) => (path && S.wrapPi && S.pointAt ? Math.abs(S.wrapPi(S.pointAt(path, s + 25)[2] - S.pointAt(path, s + 2)[2])) : 0);
   try {
     const res = await S.drive(points, {
       kmh: 45, minKmh, bendLookM: 3, label, maxOffM: 8, stuckS: 10, stop: false, sim: 40 + points.length + S.pathOf(points).length / 5,
       onFrame: (f) => {
         for (let i = 0; i < climbList.length; i++) {
           const c = climbList[i];
-          // the first 10 m of a climb are the sag at its foot
-          if (f.s >= c.fromM + 10 && f.s <= c.toM) least[i] = Math.min(least[i], f.speed * 3.6);
+          // the first 10 m of a climb are the sag at its foot; the first START_RUN_M of a drive are the standing
+          // start (P2-231: 17 of 58 climbs begin within 40 m of the drive's start, and the least speed read 10 m
+          // into them, 20.8 to 24.4 km/h, was the auto still pulling away: on the plain 6 percent ramp of the
+          // course it holds 63.8 km/h, and from rest it passes 30 km/h after 16 m and 37.9 after 30 m)
+          if (f.s >= Math.max(c.fromM + 10, START_RUN_M) && f.s <= c.toM) {
+            const lower = f.speed * 3.6 < least[i];
+            if (lower) least[i] = f.speed * 3.6;
+            // the notes never stop a drive
+            try {
+              if (entry[i] === null) entry[i] = { kmh: r1(f.speed * 3.6), atM: Math.round(f.s) };
+              if (lower) leastAt[i] = { atM: Math.round(f.s), bendRad: Math.round(bendAt(f.s) * 100) / 100, pos: f.pos.map((v) => Math.round(v)) };
+            } catch (_) { /* a note only */ }
+          }
         }
       },
     });
-    return { ok: true, s: res.s, simS: res.simS, least };
+    return { ok: true, s: res.s, simS: res.simS, least, entry, leastAt };
   } catch (e) {
-    return { ok: false, reason: String(e.message || e), least };
+    return { ok: false, reason: String(e.message || e), least, entry, leastAt };
   }
 }
 // open ground first: an off-road car across the Southern Ridge, the floodplain and the landfill (the walker goes last:
@@ -103,7 +124,7 @@ try {
     if (!res.ok) { blocked.push(`${s.id} ${s.label} [${s.kind}]: ${res.reason}`); continue; }
     driven.push({ id: s.id, label: s.label, kind: s.kind, layer: s.layer, lengthM: s.lengthM, simS: r1(res.simS), bend });
     s.climbs.forEach((c, i) => {
-      if (Number.isFinite(res.least[i])) climbs.push({ id: s.id, label: s.label, riseM: c.riseM, meanPct: c.meanPct, lengthM: c.toM - c.fromM, leastKmh: r1(res.least[i]), bend });
+      if (Number.isFinite(res.least[i])) climbs.push({ id: s.id, label: s.label, riseM: c.riseM, meanPct: c.meanPct, lengthM: c.toM - c.fromM, footM: Math.round(c.fromM), leastKmh: r1(res.least[i]), entryKmh: res.entry[i]?.kmh ?? null, entryAtM: res.entry[i]?.atM ?? null, leastAtM: res.leastAt[i]?.atM ?? null, leastBendRad: res.leastAt[i]?.bendRad ?? null, leastPos: res.leastAt[i]?.pos ?? null, bend });
     });
     if ((s.layer > 0 && !shots.above) || (s.layer < 0 && !shots.below)) {
       // a look back along the structure from where the drive ended
