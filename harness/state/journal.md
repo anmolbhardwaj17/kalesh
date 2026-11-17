@@ -1486,3 +1486,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 11:06 [P2-206] model: opus
 - 2026-11-17 11:15 mentor message mmwk9qysn handled: Mostly right; the structure is the cheap place to find road faults. Recommended trim: timing misses become notes not blockers, drives rerun once at the end, photo sweep only at ramps, flyover ends, tunnels and big junctions. Waiting for his yes.
 - 2026-11-17 11:19 [P2-232] edited: accept
+- 2026-11-17 11:19 [P2-204] edited: desc+
