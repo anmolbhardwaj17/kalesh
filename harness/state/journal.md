@@ -1760,3 +1760,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:48 mentor message mmwkjh7n8 handled: Discussed in the terminal: the one-way issue is a label, not space; bending the map helps for Mehmaanpur, ramps and closures, not for cracks. Proposed rule waits for your yes.
 - 2026-11-17 15:50 mentor message mmwkjkhv0 handled: Yes, the four fixes get quicker this way. On timing I suggest the rule applies now while the map is being fixed, and after the map is signed any geometry move goes to you first. Asked you to confirm.
 - 2026-11-17 15:52 [P2-239] edited: desc+, accept+
+- 2026-11-17 15:52 mentor message mmwkjm93d handled: Done: the bend rule is in MAP_REPAIR.md and decisions.md, with the list in BENT_MAP.md; P2-239, P2-243 and P2-234 use it, and P2-239 builds the check.
