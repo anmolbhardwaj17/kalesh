@@ -440,7 +440,9 @@ const server = http.createServer(async (req, res) => {
       if (req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for']) return send(res, 403, { error: 'Play opens a window on the Mac, so it only works from this machine.' });
       fs.mkdirSync(PATHS.shots, { recursive: true });
       const log = fs.openSync(path.join(PATHS.shots, '..', 'play.log'), 'a');
-      const child = spawn(process.execPath, [H('bin', 'playcopy.mjs'), '--play'], { cwd: ROOT, stdio: ['ignore', log, log], detached: true });
+      // ?grey=1 (the Grey test page button, P2-237): the same copy on the grey map (npm run play -- --grey).
+      const grey = new URL(req.url, 'http://x').searchParams.get('grey') === '1';
+      const child = spawn(process.execPath, [H('bin', 'playcopy.mjs'), '--play', ...(grey ? ['--grey'] : [])], { cwd: ROOT, stdio: ['ignore', log, log], detached: true });
       child.unref();
       return send(res, 200, { ok: true });
     }
