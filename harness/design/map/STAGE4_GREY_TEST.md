@@ -125,6 +125,27 @@ Your answers are recorded with the stage review. The measured drives sit next to
 - **If auto legs inside the pilot measure 20% or more over the design's numbers, or you answer "the centre is too big for the auto":** the question of compressing the built centre comes back, with real numbers. It is the costly option, so it should be decided on a drive, not on paper.
 - **If Pushta Road is the boring one:** cut its south half and the Nizamuddin bridge from the first release (decision 8).
 
+## Skeleton now, finish later (Anmol 2026-11-17)
+
+Anmol: "Right now our main concern should be that the whole map is big, things are connected together, roads and all are connected together, all those things are correct, slope and all is correct, baking is correct, like the river part and all, tunnels look okay and all ... bare bone skeleton is okay." And: "It's okay if it's empty from below, of course, it's just a skeleton."
+
+**Strict now (the skeleton; a failure here is fixed before the handover):**
+- The whole map connected: every place reachable, no part cut off.
+- Ramps, flyovers, bridges and tunnels drivable both ways, at the right height and slope.
+- No holes you fall through: gaps in the road or ground you drive or walk on (mid road, junctions, where two road pieces meet, the ground).
+- The river and the ground baked right; one bake for the whole map, no join.
+- End to end by car in 12 to 15 minutes.
+
+**Finish, later (when each road or area is built properly; each item is in DEFERRED.md):**
+- Road surface: lane markings, crossings, dust, cracks, patches, wear, kerb paint.
+- Road sides: side skirts of raised roads, embankments, retaining walls, footpath edges.
+- Flyovers and bridges: undersides, pillars, real railings and crash barriers. The plain rails and map edge walls already built stay as they are.
+- Closures and barriers: the exact spot of each closure on its arm and their look; access posts that stop a car but let an auto or two-wheeler through.
+- Small steps and kerb bumps a car drives over, and cracks you can only see, not fall through.
+- Side boundaries are not worked on. A missing one that lets a car leave the world goes on the known spots list, not into a repair round.
+
+A finish item moves to the skeleton list only if it stops a car or lets it fall through.
+
 ## What the grey test is not
 
 - It is not the golden street. That is one finished place. This is the whole map unfinished. They run side by side.
