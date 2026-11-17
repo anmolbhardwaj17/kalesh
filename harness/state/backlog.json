@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T22:53:38.503Z",
+  "updated": "2026-11-17T22:53:47.452Z",
   "phases": [
     {
       "id": "P0",
@@ -12073,6 +12073,36 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-17T22:53:38.501Z",
+      "type": "map"
+    },
+    {
+      "id": "P2-248",
+      "phase": "P2",
+      "title": "Clean-ups after the final map: districts.json rows, frame stage doc, MAP_DESIGN cut order",
+      "desc": "From P2-208: drop the vasant_kunj and noida rows of harness/data/districts.json and mark the far blocks at 0.5 as replaced by the warp; fix the frame stage _doc that still says pilot tiles are copied or merged; MAP_DESIGN.md cut order (Pushta Road south first) and its done 'What comes next' item 4.",
+      "accept": [
+        "grep finds no live vasant_kunj or noida row and no 'copied or merged' in the frame stage doc",
+        "MAP_DESIGN.md cut order matches the edge plan",
+        "typecheck and the affected tests green",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
+        "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
+        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T22:53:47.450Z",
+      "model": "sonnet",
       "type": "map"
     }
   ]
