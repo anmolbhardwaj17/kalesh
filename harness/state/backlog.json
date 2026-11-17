@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T12:04:26.186Z",
+  "updated": "2026-11-17T12:12:52.668Z",
   "phases": [
     {
       "id": "P0",
@@ -11913,7 +11913,8 @@
       "notes": [
         "Bend rule (MAP_REPAIR.md, 2026-11-17): for the closures with no spot on their arm, shift the closure or trim the short side road it sits across in the design, and list each in BENT_MAP.md.",
         "Owner 2026-11-17: blend the river bed into the ground with a smooth slope wherever their heights differ (one ground).",
-        "Joining surfaces (owner 2026-11-17, discussed): one ground that every road sits in; shared edges welded so neighbours use the same points; a short skirt (a strip that hangs about 1 m below an edge) as the safety net where two surfaces still meet at different heights."
+        "Joining surfaces (owner 2026-11-17, discussed): one ground that every road sits in; shared edges welded so neighbours use the same points; a short skirt (a strip that hangs about 1 m below an edge) as the safety net where two surfaces still meet at different heights.",
+        "Owner 2026-11-17: no time cap; do it properly. The two-round rule still applies (root cause check before a third fix round)."
       ],
       "created": "2026-11-17T10:15:07.320Z",
       "model": "fable",
