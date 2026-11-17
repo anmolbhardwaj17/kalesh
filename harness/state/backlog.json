@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:05:02.163Z",
+  "updated": "2026-11-17T07:05:02.526Z",
   "phases": [
     {
       "id": "P0",
@@ -3289,7 +3289,8 @@
         "The jaw moves while a line of its speaker shows and is still otherwise (hook reads the jaw value over a line with and without a voice file)",
         "Ducking test on the audio buses: Music and Ambience drop while the Dialogue bus plays; npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report"
       ],
       "deps": [
         "P3-001"
