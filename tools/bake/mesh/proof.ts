@@ -241,6 +241,6 @@ function stripPairs(strips: readonly Strip[], index: StripIndex, joints: readonl
   const list = [...pairs].filter(([, v]) => v.area > PAIR_LIMIT_M2).sort((p, q) => q[1].area - p[1].area);
   return {
     pairs: list.length, areaM2: r4([...pairs.values()].reduce((s, v) => s + v.area, 0)),
-    worst: list.slice(0, 12).map(([k, v]) => ({ a: nameOf(Math.floor(k / N)), b: nameOf(k % N), areaM2: r4(v.area), x: Math.round(v.x * 10) / 10, z: Math.round(v.z * 10) / 10 })),
+    worst: list.slice(0, 40).map(([k, v]) => ({ a: nameOf(Math.floor(k / N)), b: nameOf(k % N), areaM2: r4(v.area), x: Math.round(v.x * 10) / 10, z: Math.round(v.z * 10) / 10 })),
   };
 }

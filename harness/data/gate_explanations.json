@@ -94,12 +94,10 @@
       {
         "gate": "overlappingRoadFaces",
         "items": [
-          "f395885043.0_1|f395885044.0_0",
-          "zone_merge_*|zone_diverge_*",
-          "f395885044.0_0|zone_diverge_*"
+          "zone_merge_*|zone_diverge_*"
         ],
         "owner": "closed decks (P2-193)",
-        "why": "the two closed carriageways of the ISBT bridge come from the frame map data on top of each other where they split (812 m2): closed decks are seen and never driven, and one grey material shows no fight. P2-193 decides the closed decks with their closures."
+        "why": "the two closed carriageways of the ISBT bridge touch where they split (0.02 m2 between their two zones; the 812 m2 an earlier bake had there are gone): closed decks are seen and never driven, and one grey material shows no fight. P2-193 decides the closed decks with their closures."
       },
       {
         "gate": "overlappingRoadFaces",
@@ -108,16 +106,6 @@
         ],
         "owner": "exit X3 (P2-193)",
         "why": "the express and the local westbound carriageway of NH-9 start side by side on the edge line at the Ghazipur border naka, and the corners of their first metres touch (0.4 m2): the exit's own layout is P2-193. (The 46 m2 of the slip SX20 went with repair T33.)"
-      },
-      {
-        "gate": "overlappingRoadFaces",
-        "items": [
-          "f1472553262.0_0|f1472553264.0_0",
-          "f1324343885.0_1|f1324343886.0_0",
-          "f706609567.0_0|f80940711.0_0"
-        ],
-        "owner": "explained (frame joins): held on the pilot road ends",
-        "why": "two frame roads leave neighbouring pilot road ends (Lothian Road, the Ring Road by ISBT, SPM Marg) and lie on each other for their first metres, where the pilot's own lanes merge: the pilot gave way on its side, and the frame ends are held on the pilot ends (lane model fixedEnds) so every join stays within 0.05 m. One grey material: nothing shows. The game's bake on the final map (P2-213) rebuilds both sides in one pipeline."
       },
       {
         "gate": "overlappingRoadFaces",

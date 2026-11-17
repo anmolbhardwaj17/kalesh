@@ -20,6 +20,9 @@ export const LEG_ALONG_M = 1.0;
 /** The cross beam: its width along the deck, and how deep it may hang under the deck when the headroom allows (m). */
 export const BEAM_ALONG_M = 1.0;
 export const BEAM_DROP_M = 0.6;
+/** The beam keeps this far under the surface of a road it passes beside the deck, and is at least this deep (m). */
+export const BEAM_UNDER_M = 0.15;
+export const BEAM_MIN_M = 0.3;
 
 export interface Portal {
   legs: [number, number][][];
@@ -97,6 +100,10 @@ export function findPortal(fs: FaceSet, grid: FaceGrid, st: Station, sheet: numb
   // the headroom under the beam: every face below the deck's own level that the beam line passes over
   const deckBottom = st.h - DECK_DEPTH;
   let lowest = Infinity;
+  // a road beside the deck whose surface lies between the deck's underside and the beam's top (the other carriageway
+  // of a flyover, a few decimetres lower): the beam stays under that surface too (P2-243: at Mehmaanpur the beam of
+  // the higher deck stood 0.27 m out of the road of the lower one, right across it, and stopped the auto)
+  let beside = Infinity;
   for (let lat = right; lat <= left; lat += 0.5) {
     for (const along of [-BEAM_ALONG_M / 2, BEAM_ALONG_M / 2]) {
       const [x, z] = P(lat, along);
@@ -109,12 +116,15 @@ export function findPortal(fs: FaceSet, grid: FaceGrid, st: Station, sheet: numb
         if ((own && fs.sheet[f] === sheet) || !inFace(fs, f, x, z)) continue;
         const topY = heightAt(fs, f, x, z);
         if (topY < deckBottom) lowest = Math.min(lowest, deckBottom - topY);
+        else if (topY < st.h - BEAM_UNDER_M) beside = Math.min(beside, topY);
       }
     }
   }
   if (lowest < HEADROOM) return `the beam would leave ${Math.round(lowest * 100) / 100} m over a road`;
   const drop = Math.min(BEAM_DROP_M, lowest === Infinity ? BEAM_DROP_M : lowest - HEADROOM);
-  return { legs: [legRing(left), legRing(right)], at: [left, right], beamBottom: deckBottom - drop, top: st.h - 0.15, bottom: st.g - 1 };
+  const top = Math.min(st.h, beside) - BEAM_UNDER_M;
+  if (top - (deckBottom - drop) < BEAM_MIN_M) return `the beam would stand in a road beside the deck (its surface ${Math.round((st.h - beside) * 100) / 100} m under the deck's)`;
+  return { legs: [legRing(left), legRing(right)], at: [left, right], beamBottom: deckBottom - drop, top, bottom: st.g - 1 };
 }
 
 /** The four sides of a vertical box over a plan ring, normals out. */

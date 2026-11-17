@@ -84,7 +84,8 @@ const structures = latestScenario('grey_structures', verifySources);
 function stagesStations() {
   const out = [];
   let used = [];
-  for (const dir of ['frame', 'pilot_centre']) {
+  // one bake for the whole map (P2-243): the frame stage's files hold every road, the pilot's too
+  for (const dir of ['frame']) {
     const el = readJson(path.join(ROOT, 'data', dir, 'elevation.json'));
     const ln = readJson(path.join(ROOT, 'data', dir, 'lanes.json'));
     if (!el || !ln) continue;

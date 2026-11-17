@@ -50,7 +50,7 @@ function addMark(marks: Marks, id: string, values: Params): void {
 const withList = (v: unknown, add: string): string => [...new Set([...String(v ?? '').split(',').filter(Boolean), add])].sort().join(',');
 
 /** Moves a node by v; every road at it except `own` follows, fading over its blend length. */
-function moveNode(g: BlockGraph, id: string, v: P2, own: ReadonlySet<GraphEdge>): string[] {
+export function moveNode(g: BlockGraph, id: string, v: P2, own: ReadonlySet<GraphEdge>): string[] {
   const node = g.nodes.find((n) => n.id === id) as GraphNode | undefined;
   if (!node) return [];
   node.x = r3(node.x + v.x);

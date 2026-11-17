@@ -45,7 +45,18 @@ const shiftOf = (rows: readonly Row[], a: CrossSection, b: CrossSection): number
 export function planZones(c: NetCtx): ZonePhase {
   const { input, graph, source, nodeId, heroes, heroBy, isHero, indexOf, fixed, noZone } = c;
   const marks = input.marks ? { marks: input.marks } : {};
-  let streets = inferStreets({ nodes: input.nodes, edges: source, ...marks }, input.wayLanes, heroes, fixed, c.widthFixed);
+  // lanes another build settled (P2-243): its edges keep the counts its own last round read, whatever the street
+  // they lie on carries outside that build's graph
+  const settledLanes = new Map(input.settled?.streets ?? []);
+  const keepSettled = (s: ReturnType<typeof inferStreets>): ReturnType<typeof inferStreets> => {
+    if (!settledLanes.size) return s;
+    for (const [id, r] of s.byEdge) {
+      const old = settledLanes.get(id);
+      if (old) s.byEdge.set(id, { ...old, street: r.street });
+    }
+    return s;
+  };
+  let streets = keepSettled(inferStreets({ nodes: input.nodes, edges: source, ...marks }, input.wayLanes, heroes, fixed, c.widthFixed));
   let plans: EdgePlan[] = [];
   let nominal: CrossSection[] = [];
   let zones: Zone[] = [];
@@ -86,7 +97,7 @@ export function planZones(c: NetCtx): ZonePhase {
     return true;
   };
   const settle = (): void => {
-    streets = inferStreets({ nodes: input.nodes, edges: source, ...marks }, input.wayLanes, heroes, fixed, c.widthFixed);
+    streets = keepSettled(inferStreets({ nodes: input.nodes, edges: source, ...marks }, input.wayLanes, heroes, fixed, c.widthFixed));
   };
   // a split zone carries the lanes of both branches side by side: a branch whose count is only a default carries what
   // the road before the split can feed (or the road after a merge can take), one lane at least

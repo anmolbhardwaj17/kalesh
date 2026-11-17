@@ -44,8 +44,9 @@ export interface ElevationInput {
   /** Strip ends where the road goes on outside the map: tied to the ground model. */
   ties?: readonly { strip: number; end: StripEnd }[];
   /**
-   * Heights of tied ends that another bake solved (P2-191: a frame road starts on the pilot's road end), by
-   * "<strip index>:<end>": the end is tied to that height in place of the ground model.
+   * Heights of tied ends that are given, by "<strip index>:<end>": the end is tied to that height in place of the
+   * ground model (P2-243: a bridge head or a tunnel mouth where a pilot road goes on as a road of the final road map
+   * stands at its structure's height; until then: the pilot bake's solved height of a road end a frame road started on).
    */
   tieHeights?: ReadonlyMap<string, number>;
   /**
@@ -54,6 +55,10 @@ export interface ElevationInput {
    * and clearances still hold, so the ramps of a deck start where its target can be reached.
    */
   targets?: readonly (ArrayLike<number> | undefined)[];
+  /** The round cap of this solve (default MAX_ROUNDS): the whole map has more limits that close slowly than one stage (P2-243). */
+  maxRounds?: number;
+  /** The first phase ends after this many rounds whether it settled or not (multipliers.ts firstPhaseRounds; default: it runs to the round cap). */
+  firstPhaseRounds?: number;
   /** Per strip and station: 1 a tunnel under the ground, 2 a passage through a building (crossings.ts TunnelKind). */
   tunnels?: readonly (ArrayLike<number> | undefined)[];
   rails?: readonly RailLine[];
@@ -157,8 +162,8 @@ const W_TIE = 1e4;
  */
 const W_TIE_RAMP = 50;
 /**
- * The tie of a join (ElevationInput.tieHeights: the frame road that goes on from a built pilot road end, P2-192): the
- * built road does not move, so the tie is stiffer than any capped clearance (CAP is the pull of 1e5; a dozen of them
+ * The tie of a given height (ElevationInput.tieHeights: a structure's height at a join, P2-243; a built pilot road
+ * end before that, P2-192): it does not move, so the tie is stiffer than any capped clearance (CAP is the pull of 1e5; a dozen of them
  * move this tie by about a centimetre). A clearance that cannot be met beside a join is given up and listed.
  */
 const W_JOIN = 1e8;
@@ -544,7 +549,7 @@ export function solveBlockElevation(input: ElevationInput): ElevationResult {
   };
   const trace = input.trace;
   const loop = solveWithLimits(n, terms, limits, secondPhase, {
-    tol: TOL, maxRounds: MAX_ROUNDS, innerRounds: INNER_ROUNDS,
+    tol: TOL, maxRounds: input.maxRounds ?? MAX_ROUNDS, innerRounds: INNER_ROUNDS, ...(input.firstPhaseRounds !== undefined ? { firstPhaseRounds: input.firstPhaseRounds } : {}),
     ...(trace ? { trace: (round: number, moved: number, at: LoopLimit | null, phase: number) => {
       const l = at as Limit | null;
       const strip = l ? (strips[l.strip] as Strip) : null;

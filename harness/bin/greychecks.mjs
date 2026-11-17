@@ -406,7 +406,12 @@ export function checkRows(expected, r) {
     },
     'No step at a join': () => {
       if (!H || !F) return missingRow('No step at a join', 'heights.json or frame_bake.json');
-      const parts = [part('joins', (H.joins?.over ?? 1) === 0, `${H.joins?.count} joins with the pilot, worst ${H.joins?.worstM} m (limit ${H.joins?.limitM} m)`), fromInv(F, 'FRAME-07.joins'), fromInv(F, 'FRAME-08.no_steps')];
+      // one bake for the whole map (P2-243): a pilot road and the design road that goes on from it are strips of one
+      // lane model, joined like any two strips; the old report had a join list of two bakes (FRAME-07.joins)
+      const oneBake = (F.invariants || []).some((i) => i.id === 'FRAME-13.one_bake');
+      const parts = oneBake
+        ? [fromInv(F, 'FRAME-13.one_bake'), fromInv(F, 'FRAME-08.no_steps'), fromInv(F, 'FRAME-07.pilot_heights')]
+        : [part('joins', (H.joins?.over ?? 1) === 0, `${H.joins?.count} joins with the pilot, worst ${H.joins?.worstM} m (limit ${H.joins?.limitM} m)`), fromInv(F, 'FRAME-07.joins'), fromInv(F, 'FRAME-08.no_steps')];
       return row('No step at a join', allOk(parts), parts.map((p) => p.detail).join('; '), { parts, items: (H.joins?.list || []).filter((j) => j.ok === false), sources: ['heights.json', 'frame_bake.json'] });
     },
     'Tunnel routes': () => {

@@ -1,92 +1,22 @@
 {
  "_doc": "The photo sweep of the grey test (P2-204, harness/bin/greysweep.mjs --sites): one record per site with the eye level camera (1.6 m over the road, 30 m back, looking at the spot) and the camera from above (70 m up). World metres. Made from grey_structures.json, final_network.json closedArms and the big junctions (8 arms or more, the 40 biggest) of the lane models.",
- "structuresBake": "1135eb92d83ad3",
+ "structuresBake": "19585404ef3331",
  "offset": [
   621.6,
   467.2
  ],
  "counts": {
-  "ramp": 63,
-  "flyover_end": 60,
+  "ramp": 68,
+  "flyover_end": 68,
   "tunnel_mouth": 24,
   "closed_arm": 12,
-  "big_junction": 37
+  "big_junction": 22
  },
  "sites": [
   {
    "kind": "ramp",
    "id": "S001",
-   "label": "S001 Baba Banda Singh Bahadur Setu (R0520 to SX03)",
-   "at": [
-    1404.7,
-    227,
-    3748.5
-   ],
-   "look": [
-    0.988,
-    -0.155
-   ]
-  },
-  {
-   "kind": "flyover_end",
-   "id": "S001",
-   "label": "S001 Baba Banda Singh Bahadur Setu (R0520 to SX03)",
-   "at": [
-    3478.1,
-    205.3,
-    3117.6
-   ],
-   "look": [
-    -0.961,
-    0.278
-   ]
-  },
-  {
-   "kind": "ramp",
-   "id": "S002",
-   "label": "S002 Barapullah elevated road (R0594 to SX03)",
-   "at": [
-    1667.3,
-    212.4,
-    2899.4
-   ],
-   "look": [
-    0.196,
-    0.981
-   ]
-  },
-  {
-   "kind": "ramp",
-   "id": "S003",
-   "label": "S003 Barapullah Road Flyover Ramp (R1413 to R0624)",
-   "at": [
-    -999.8,
-    225.7,
-    3928.6
-   ],
-   "look": [
-    0.234,
-    -0.972
-   ]
-  },
-  {
-   "kind": "flyover_end",
-   "id": "S003",
-   "label": "S003 Barapullah Road Flyover Ramp (R1413 to R0624)",
-   "at": [
-    558.7,
-    216.5,
-    3771.5
-   ],
-   "look": [
-    -0.996,
-    -0.086
-   ]
-  },
-  {
-   "kind": "ramp",
-   "id": "S004",
-   "label": "S004 Barapullah elevated road (SX05 to node/1200)",
+   "label": "S001 Barapullah elevated road (SX05 to SX07)",
    "at": [
     3348.1,
     211.2,
@@ -99,36 +29,50 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S004",
-   "label": "S004 Barapullah elevated road (SX05 to node/1200)",
+   "id": "S001",
+   "label": "S001 Barapullah elevated road (SX05 to SX07)",
    "at": [
-    1973.5,
-    225.7,
+    2022,
+    223.9,
+    3330.7
+   ],
+   "look": [
+    0.998,
+    -0.07
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S002",
+   "label": "S002 Barapullah elevated road (SX02 to SX03)",
+   "at": [
+    2137.2,
+    223,
     3341.3
    ],
    "look": [
-    0.933,
-    -0.359
+    0.964,
+    0.267
    ]
   },
   {
-   "kind": "ramp",
-   "id": "S005",
-   "label": "S005 Barapullah Road Flyover (R1121 to R0624)",
+   "kind": "flyover_end",
+   "id": "S002",
+   "label": "S002 Barapullah elevated road (SX02 to SX03)",
    "at": [
-    -780.3,
-    224.7,
-    3730.8
+    3478.7,
+    205.3,
+    3117.4
    ],
    "look": [
-    1,
-    0.01
+    -0.961,
+    0.278
    ]
   },
   {
    "kind": "ramp",
-   "id": "S006",
-   "label": "S006 Mother Dairy Road (R0335)",
+   "id": "S003",
+   "label": "S003 Mother Dairy Road (R0335)",
    "at": [
     5269.8,
     214.6,
@@ -141,8 +85,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S006",
-   "label": "S006 Mother Dairy Road (R0335)",
+   "id": "S003",
+   "label": "S003 Mother Dairy Road (R0335)",
    "at": [
     4399.4,
     211,
@@ -155,8 +99,36 @@
   },
   {
    "kind": "ramp",
-   "id": "S007",
-   "label": "S007 Nizamuddin bridge (R0316)",
+   "id": "S004",
+   "label": "S004 Barapullah Road Flyover (R0624 to R0624)",
+   "at": [
+    -698.4,
+    225.1,
+    3728.9
+   ],
+   "look": [
+    1,
+    -0.023
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S004",
+   "label": "S004 Barapullah Road Flyover (R0624 to R0624)",
+   "at": [
+    560.4,
+    216.5,
+    3764.9
+   ],
+   "look": [
+    -0.996,
+    -0.086
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S005",
+   "label": "S005 Nizamuddin bridge (R0316)",
    "at": [
     4243.3,
     204.4,
@@ -169,8 +141,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S007",
-   "label": "S007 Nizamuddin bridge (R0316)",
+   "id": "S005",
+   "label": "S005 Nizamuddin bridge (R0316)",
    "at": [
     3205.4,
     207.5,
@@ -179,6 +151,62 @@
    "look": [
     0.993,
     0.121
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S006",
+   "label": "S006 NH-48 (R0109)",
+   "at": [
+    -5584.2,
+    244.1,
+    5791.3
+   ],
+   "look": [
+    -0.574,
+    0.819
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S006",
+   "label": "S006 NH-48 (R0109)",
+   "at": [
+    -6270.3,
+    239.6,
+    6675.7
+   ],
+   "look": [
+    0.643,
+    -0.766
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S007",
+   "label": "S007 NH-48 (R0106~1)",
+   "at": [
+    -6278.7,
+    240,
+    6640
+   ],
+   "look": [
+    0.649,
+    -0.761
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S007",
+   "label": "S007 NH-48 (R0106~1)",
+   "at": [
+    -5598.2,
+    243.2,
+    5746.7
+   ],
+   "look": [
+    -0.451,
+    0.893
    ]
   },
   {
@@ -212,35 +240,7 @@
   {
    "kind": "ramp",
    "id": "S009",
-   "label": "S009 ISBT bridge (node/440 to f70214082.0)",
-   "at": [
-    991.4,
-    213.8,
-    -5902.9
-   ],
-   "look": [
-    -0.83,
-    0.558
-   ]
-  },
-  {
-   "kind": "flyover_end",
-   "id": "S009",
-   "label": "S009 ISBT bridge (node/440 to f70214082.0)",
-   "at": [
-    873.8,
-    210.2,
-    -5762.3
-   ],
-   "look": [
-    0.304,
-    0.953
-   ]
-  },
-  {
-   "kind": "ramp",
-   "id": "S010",
-   "label": "S010 Departures ramp (f188128802.0 to R0491)",
+   "label": "S009 Departures ramp (f188128802.0 to R0491)",
    "at": [
     -6303.5,
     230.1,
@@ -253,8 +253,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S010",
-   "label": "S010 Departures ramp (f188128802.0 to R0491)",
+   "id": "S009",
+   "label": "S009 Departures ramp (f188128802.0 to R0491)",
    "at": [
     -6546.6,
     226.5,
@@ -267,64 +267,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S011",
-   "label": "S011 NH-48 (R0579)",
-   "at": [
-    -6189.6,
-    246.3,
-    6539.8
-   ],
-   "look": [
-    0.649,
-    -0.761
-   ]
-  },
-  {
-   "kind": "flyover_end",
-   "id": "S011",
-   "label": "S011 NH-48 (R0579)",
-   "at": [
-    -5597.5,
-    243.2,
-    5746.2
-   ],
-   "look": [
-    -0.462,
-    0.887
-   ]
-  },
-  {
-   "kind": "ramp",
-   "id": "S012",
-   "label": "S012 NH-48 (R0109)",
-   "at": [
-    -5585.9,
-    244.1,
-    5793.8
-   ],
-   "look": [
-    -0.548,
-    0.837
-   ]
-  },
-  {
-   "kind": "flyover_end",
-   "id": "S012",
-   "label": "S012 NH-48 (R0109)",
-   "at": [
-    -6172,
-    245.6,
-    6558.4
-   ],
-   "look": [
-    0.643,
-    -0.766
-   ]
-  },
-  {
-   "kind": "ramp",
-   "id": "S013",
-   "label": "S013 Mother Dairy Road (R0336 to R0336)",
+   "id": "S010",
+   "label": "S010 Mother Dairy Road (R0336 to R0336)",
    "at": [
     4842.5,
     216.7,
@@ -337,8 +281,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S013",
-   "label": "S013 Mother Dairy Road (R0336 to R0336)",
+   "id": "S010",
+   "label": "S010 Mother Dairy Road (R0336 to R0336)",
    "at": [
     5444.6,
     207.6,
@@ -351,8 +295,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S014",
-   "label": "S014 Nizamuddin Road Flyover (R1195 to R1125)",
+   "id": "S011",
+   "label": "S011 Nizamuddin Road Flyover (R1195 to R1125)",
    "at": [
     3301.3,
     216.4,
@@ -365,8 +309,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S014",
-   "label": "S014 Nizamuddin Road Flyover (R1195 to R1125)",
+   "id": "S011",
+   "label": "S011 Nizamuddin Road Flyover (R1195 to R1125)",
    "at": [
     3507.7,
     213.6,
@@ -379,8 +323,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S015a",
-   "label": "S015 R0733 (R0733), way in",
+   "id": "S012a",
+   "label": "S012 R0733 (R0733), way in",
    "at": [
     -5884,
     241.3,
@@ -393,8 +337,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S015b",
-   "label": "S015 R0733 (R0733), way out",
+   "id": "S012b",
+   "label": "S012 R0733 (R0733), way out",
    "at": [
     -6415,
     237.9,
@@ -407,8 +351,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S016",
-   "label": "S016 Oberoi Flyover (R0355)",
+   "id": "S013",
+   "label": "S013 Oberoi Flyover (R0355)",
    "at": [
     1982.8,
     213,
@@ -421,8 +365,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S016",
-   "label": "S016 Oberoi Flyover (R0355)",
+   "id": "S013",
+   "label": "S013 Oberoi Flyover (R0355)",
    "at": [
     1535.7,
     215.3,
@@ -435,26 +379,26 @@
   },
   {
    "kind": "ramp",
-   "id": "S017",
-   "label": "S017 Loha Pul (f1305188982.0 to R1785)",
+   "id": "S014",
+   "label": "S014 Loha Pul (f1305188982.0 to R1785)",
    "at": [
-    2149.9,
-    212.5,
-    -4996.1
+    2150.8,
+    212.4,
+    -4996.6
    ],
    "look": [
-    0.905,
-    -0.425
+    0.907,
+    -0.421
    ]
   },
   {
    "kind": "flyover_end",
-   "id": "S017",
-   "label": "S017 Loha Pul (f1305188982.0 to R1785)",
+   "id": "S014",
+   "label": "S014 Loha Pul (f1305188982.0 to R1785)",
    "at": [
     2885.8,
-    210.4,
-    -5324.5
+    209.4,
+    -5324.4
    ],
    "look": [
     -0.808,
@@ -463,36 +407,64 @@
   },
   {
    "kind": "ramp",
-   "id": "S018",
-   "label": "S018 Loha Pul (R0400)",
+   "id": "S015",
+   "label": "S015 Loha Pul (R0400)",
    "at": [
     2867.5,
-    211.6,
+    210.6,
     -5323.3
    ],
    "look": [
-    -0.909,
-    0.416
+    -0.91,
+    0.415
    ]
   },
   {
    "kind": "flyover_end",
-   "id": "S018",
-   "label": "S018 Loha Pul (R0400)",
+   "id": "S015",
+   "label": "S015 Loha Pul (R0400)",
    "at": [
-    2155.6,
-    212.6,
-    -4992.7
+    2160,
+    213,
+    -4994.9
    ],
    "look": [
-    -0.433,
-    -0.902
+    0.908,
+    -0.418
    ]
   },
   {
    "kind": "ramp",
-   "id": "S019",
-   "label": "S019 Oberoi Flyover (R1698 to R0372)",
+   "id": "S016",
+   "label": "S016 Flyover (R1511)",
+   "at": [
+    -6543.2,
+    243.6,
+    7046.6
+   ],
+   "look": [
+    -0.661,
+    0.751
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S016",
+   "label": "S016 Flyover (R1511)",
+   "at": [
+    -6584.2,
+    237.9,
+    6974.1
+   ],
+   "look": [
+    -0.82,
+    0.573
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S017",
+   "label": "S017 Oberoi Flyover (R1698 to R0372)",
    "at": [
     1546.5,
     215.5,
@@ -505,8 +477,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S019",
-   "label": "S019 Oberoi Flyover (R1698 to R0372)",
+   "id": "S017",
+   "label": "S017 Oberoi Flyover (R1698 to R0372)",
    "at": [
     1911.8,
     215.5,
@@ -519,64 +491,64 @@
   },
   {
    "kind": "ramp",
-   "id": "S020",
-   "label": "S020 Flyover (R1511)",
+   "id": "S018",
+   "label": "S018 Baba Banda Singh Bahadur Setu (R0521)",
    "at": [
-    -6543.2,
-    243.6,
-    7046.6
+    1537.1,
+    225.6,
+    3701.7
    ],
    "look": [
-    -0.661,
-    0.75
+    0.746,
+    -0.666
    ]
   },
   {
    "kind": "flyover_end",
-   "id": "S020",
-   "label": "S020 Flyover (R1511)",
+   "id": "S018",
+   "label": "S018 Baba Banda Singh Bahadur Setu (R0521)",
    "at": [
-    -6588.3,
-    238,
-    6977
+    2090.8,
+    224.9,
+    3321.7
    ],
    "look": [
-    -0.819,
-    0.574
+    -0.969,
+    -0.247
    ]
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S021a",
-   "label": "S021 Pragati Maidan tunnel (R1519), way in",
+   "id": "S019a",
+   "label": "S019 Pragati Maidan tunnel (R1519), way in",
    "at": [
-    2512.8,
+    2514.6,
     207.1,
-    527.6
+    526.9
    ],
    "look": [
-    0.938,
-    -0.347
+    0.94,
+    -0.341
    ]
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S021b",
-   "label": "S021 Pragati Maidan tunnel (R1519), way out",
+   "id": "S019b",
+   "label": "S019 Pragati Maidan tunnel (R1519), way out",
    "at": [
-    2779.9,
+    2779.8,
     208.3,
-    605.4
+    606.3
    ],
    "look": [
-    0.414,
-    -0.91
+    0.048,
+    -0.999
    ]
   },
   {
    "kind": "ramp",
-   "id": "S022",
-   "label": "S022 Nizamuddin Railway Station Flyover (R0592)",
+   "id": "S020",
+   "label": "S020 Nizamuddin Railway Station Flyover (R0592)",
    "at": [
     3375.3,
     208.2,
@@ -589,8 +561,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S022",
-   "label": "S022 Nizamuddin Railway Station Flyover (R0592)",
+   "id": "S020",
+   "label": "S020 Nizamuddin Railway Station Flyover (R0592)",
    "at": [
     3558.6,
     207.9,
@@ -603,11 +575,11 @@
   },
   {
    "kind": "ramp",
-   "id": "S023",
-   "label": "S023 Nizamuddin bridge (R0721)",
+   "id": "S021",
+   "label": "S021 Nizamuddin bridge (R0721)",
    "at": [
     3104.4,
-    210.7,
+    210.6,
     1777.9
    ],
    "look": [
@@ -617,8 +589,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S023",
-   "label": "S023 Nizamuddin bridge (R0721)",
+   "id": "S021",
+   "label": "S021 Nizamuddin bridge (R0721)",
    "at": [
     3284.5,
     209,
@@ -631,8 +603,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S024a",
-   "label": "S024 Underpass (R1838 to R1624), way in",
+   "id": "S022a",
+   "label": "S022 Underpass (R1838 to R1624), way in",
    "at": [
     1689.4,
     214.2,
@@ -645,8 +617,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S024b",
-   "label": "S024 Underpass (R1838 to R1624), way out",
+   "id": "S022b",
+   "label": "S022 Underpass (R1838 to R1624), way out",
    "at": [
     1730,
     213.3,
@@ -659,8 +631,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S025",
-   "label": "S025 Nizamuddin bridge (R2066)",
+   "id": "S023",
+   "label": "S023 Nizamuddin bridge (R2066)",
    "at": [
     4455.8,
     210.1,
@@ -673,8 +645,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S025",
-   "label": "S025 Nizamuddin bridge (R2066)",
+   "id": "S023",
+   "label": "S023 Nizamuddin bridge (R2066)",
    "at": [
     4966,
     205.8,
@@ -686,9 +658,23 @@
    ]
   },
   {
+   "kind": "ramp",
+   "id": "S024",
+   "label": "S024 Lala Lajpat Rai Path (R0376)",
+   "at": [
+    1633.2,
+    220.4,
+    2916.6
+   ],
+   "look": [
+    0.022,
+    -1
+   ]
+  },
+  {
    "kind": "flyover_end",
-   "id": "S026",
-   "label": "S026 Lala Lajpat Rai Path (R0376)",
+   "id": "S024",
+   "label": "S024 Lala Lajpat Rai Path (R0376)",
    "at": [
     1691,
     216.5,
@@ -701,8 +687,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S027a",
-   "label": "S027 f461791842.0 (f461791842.0), way in",
+   "id": "S025a",
+   "label": "S025 f461791842.0 (f461791842.0), way in",
    "at": [
     -6817.3,
     221.1,
@@ -715,8 +701,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S027b",
-   "label": "S027 f461791842.0 (f461791842.0), way out",
+   "id": "S025b",
+   "label": "S025 f461791842.0 (f461791842.0), way out",
    "at": [
     -6406.3,
     222.9,
@@ -729,8 +715,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S028",
-   "label": "S028 Lala Lajpat Rai Path (R0011)",
+   "id": "S027",
+   "label": "S027 Lala Lajpat Rai Path (R0011)",
    "at": [
     1683.9,
     221.4,
@@ -743,8 +729,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S028",
-   "label": "S028 Lala Lajpat Rai Path (R0011)",
+   "id": "S027",
+   "label": "S027 Lala Lajpat Rai Path (R0011)",
    "at": [
     1653.1,
     212.6,
@@ -757,8 +743,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S030",
-   "label": "S030 Bhishma Pitamah Marg (R0571)",
+   "id": "S029",
+   "label": "S029 Bhishma Pitamah Marg (R0571)",
    "at": [
     663.4,
     209.6,
@@ -771,8 +757,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S030",
-   "label": "S030 Bhishma Pitamah Marg (R0571)",
+   "id": "S029",
+   "label": "S029 Bhishma Pitamah Marg (R0571)",
    "at": [
     709,
     216.5,
@@ -785,36 +771,36 @@
   },
   {
    "kind": "ramp",
-   "id": "S031",
-   "label": "S031 f77617224.0 (f77617224.0 to node/421)",
+   "id": "S030",
+   "label": "S030 f70214082.0 (f70214082.0)",
    "at": [
-    762.5,
-    218.1,
-    -5858.3
+    1085,
+    215.6,
+    -5546.7
    ],
    "look": [
-    0.958,
-    -0.287
+    0.766,
+    0.642
    ]
   },
   {
    "kind": "flyover_end",
-   "id": "S031",
-   "label": "S031 f77617224.0 (f77617224.0 to node/421)",
+   "id": "S030",
+   "label": "S030 f70214082.0 (f70214082.0)",
    "at": [
-    1017.8,
-    212.6,
-    -5935.2
+    878.9,
+    210.5,
+    -5719.2
    ],
    "look": [
-    -0.953,
-    0.304
+    -0.619,
+    0.786
    ]
   },
   {
    "kind": "ramp",
-   "id": "S032",
-   "label": "S032 Nizamuddin Railway Station Flyover (R0314 to R0666)",
+   "id": "S031",
+   "label": "S031 Nizamuddin Railway Station Flyover (R0314 to R0666)",
    "at": [
     3523.3,
     211.9,
@@ -827,8 +813,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S032",
-   "label": "S032 Nizamuddin Railway Station Flyover (R0314 to R0666)",
+   "id": "S031",
+   "label": "S031 Nizamuddin Railway Station Flyover (R0314 to R0666)",
    "at": [
     3379.5,
     210,
@@ -841,8 +827,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S033",
-   "label": "S033 Ring Road (R0173)",
+   "id": "S032",
+   "label": "S032 Ring Road (R0173)",
    "at": [
     -961.7,
     216.1,
@@ -855,8 +841,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S033",
-   "label": "S033 Ring Road (R0173)",
+   "id": "S032",
+   "label": "S032 Ring Road (R0173)",
    "at": [
     -1148.6,
     218.1,
@@ -869,8 +855,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S034",
-   "label": "S034 Ring Road (R0247)",
+   "id": "S033",
+   "label": "S033 Ring Road (R0247)",
    "at": [
     -1080.7,
     219.1,
@@ -883,8 +869,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S034",
-   "label": "S034 Ring Road (R0247)",
+   "id": "S033",
+   "label": "S033 Ring Road (R0247)",
    "at": [
     -774.7,
     217.8,
@@ -897,8 +883,64 @@
   },
   {
    "kind": "ramp",
+   "id": "S034",
+   "label": "S034 f70214108.0 (f70214108.0)",
+   "at": [
+    970,
+    214.5,
+    -5896.2
+   ],
+   "look": [
+    -0.948,
+    0.317
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S034",
+   "label": "S034 f70214108.0 (f70214108.0)",
+   "at": [
+    492.9,
+    210.5,
+    -5754.1
+   ],
+   "look": [
+    0.986,
+    -0.169
+   ]
+  },
+  {
+   "kind": "ramp",
    "id": "S035",
-   "label": "S035 f1272950577.0 (f1272950577.0 to node/421)",
+   "label": "S035 f77617224.0 (f77617224.0)",
+   "at": [
+    761.1,
+    218.1,
+    -5865
+   ],
+   "look": [
+    0.958,
+    -0.287
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S035",
+   "label": "S035 f77617224.0 (f77617224.0)",
+   "at": [
+    961.1,
+    214.3,
+    -5925.4
+   ],
+   "look": [
+    -0.953,
+    0.303
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S036",
+   "label": "S036 f1272950577.0 (f1272950577.0 to f36807199.0)",
    "at": [
     770.2,
     216.9,
@@ -910,37 +952,9 @@
    ]
   },
   {
-   "kind": "ramp",
-   "id": "S037",
-   "label": "S037 Mehmaanpur flyover (R0608b)",
-   "at": [
-    -4741,
-    250.4,
-    3965.8
-   ],
-   "look": [
-    -0.396,
-    0.918
-   ]
-  },
-  {
-   "kind": "flyover_end",
-   "id": "S037",
-   "label": "S037 Mehmaanpur flyover (R0608b)",
-   "at": [
-    -4929.7,
-    243.8,
-    4336.7
-   ],
-   "look": [
-    0.606,
-    -0.796
-   ]
-  },
-  {
    "kind": "tunnel_mouth",
-   "id": "S038a",
-   "label": "S038 R0636 (R0636), way in",
+   "id": "S037a",
+   "label": "S037 R0636 (R0636), way in",
    "at": [
     -6252.2,
     239.6,
@@ -953,8 +967,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S038b",
-   "label": "S038 R0636 (R0636), way out",
+   "id": "S037b",
+   "label": "S037 R0636 (R0636), way out",
    "at": [
     -5942.2,
     240.3,
@@ -1013,7 +1027,7 @@
    "label": "S040 Bhishma Pitamah Marg (R0573)",
    "at": [
     679.6,
-    215.4,
+    215.5,
     3727.2
    ],
    "look": [
@@ -1024,35 +1038,7 @@
   {
    "kind": "ramp",
    "id": "S042",
-   "label": "S042 Mehmaanpur flyover (R0236b)",
-   "at": [
-    -4828.1,
-    250.9,
-    4105.4
-   ],
-   "look": [
-    0.382,
-    -0.924
-   ]
-  },
-  {
-   "kind": "flyover_end",
-   "id": "S042",
-   "label": "S042 Mehmaanpur flyover (R0236b)",
-   "at": [
-    -4719.4,
-    244.9,
-    3858.3
-   ],
-   "look": [
-    -0.411,
-    0.912
-   ]
-  },
-  {
-   "kind": "ramp",
-   "id": "S043",
-   "label": "S043 NH-48 (R0102 to R0723)",
+   "label": "S042 NH-48 (R0102 to R0723)",
    "at": [
     -4717.1,
     248.6,
@@ -1065,8 +1051,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S043",
-   "label": "S043 NH-48 (R0102 to R0723)",
+   "id": "S042",
+   "label": "S042 NH-48 (R0102 to R0723)",
    "at": [
     -4731.4,
     246.3,
@@ -1079,8 +1065,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S044",
-   "label": "S044 Moti Bagh Flyover (R0262)",
+   "id": "S043",
+   "label": "S043 Moti Bagh Flyover (R0262)",
    "at": [
     -2907.5,
     239.4,
@@ -1093,8 +1079,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S044",
-   "label": "S044 Moti Bagh Flyover (R0262)",
+   "id": "S043",
+   "label": "S043 Moti Bagh Flyover (R0262)",
    "at": [
     -2868,
     235.7,
@@ -1107,36 +1093,120 @@
   },
   {
    "kind": "ramp",
-   "id": "S045",
-   "label": "S045 f70214088.0 (f70214088.0 to f70220653.0)",
+   "id": "S044",
+   "label": "S044 NH-48 (R0608~1)",
    "at": [
-    948.9,
-    217.4,
-    -5683.8
+    -4719.8,
+    246.8,
+    3916.7
    ],
    "look": [
-    0.687,
-    0.727
+    -0.396,
+    0.918
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S044",
+   "label": "S044 NH-48 (R0608~1)",
+   "at": [
+    -4858.6,
+    244.7,
+    4226.9
+   ],
+   "look": [
+    0.449,
+    -0.894
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S045",
+   "label": "S045 Mehmaanpur flyover (R0236b)",
+   "at": [
+    -4854.7,
+    248.5,
+    4139.7
+   ],
+   "look": [
+    0.463,
+    -0.887
    ]
   },
   {
    "kind": "flyover_end",
    "id": "S045",
-   "label": "S045 f70214088.0 (f70214088.0 to f70220653.0)",
+   "label": "S045 Mehmaanpur flyover (R0236b)",
    "at": [
-    1197.6,
-    209,
-    -5466.1
+    -4750.6,
+    245.5,
+    3903.7
    ],
    "look": [
-    -0.406,
-    -0.914
+    -0.465,
+    0.885
    ]
   },
   {
    "kind": "ramp",
    "id": "S046",
-   "label": "S046 Moti Bagh Flyover (R0261)",
+   "label": "S046 R0595 (R0595)",
+   "at": [
+    1978.1,
+    225.7,
+    3351.8
+   ],
+   "look": [
+    -0.874,
+    0.487
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S046",
+   "label": "S046 R0595 (R0595)",
+   "at": [
+    1756.7,
+    213.3,
+    3594.8
+   ],
+   "look": [
+    0.396,
+    -0.918
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S047",
+   "label": "S047 Barapullah Road Flyover Ramp (R1413)",
+   "at": [
+    -999.8,
+    225.7,
+    3928.6
+   ],
+   "look": [
+    0.234,
+    -0.972
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S047",
+   "label": "S047 Barapullah Road Flyover Ramp (R1413)",
+   "at": [
+    -838.3,
+    222.1,
+    3741.8
+   ],
+   "look": [
+    -1,
+    0.014
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S048",
+   "label": "S048 Moti Bagh Flyover (R0261)",
    "at": [
     -2890.9,
     235.6,
@@ -1149,8 +1219,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S046",
-   "label": "S046 Moti Bagh Flyover (R0261)",
+   "id": "S048",
+   "label": "S048 Moti Bagh Flyover (R0261)",
    "at": [
     -3042.9,
     239.4,
@@ -1163,8 +1233,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S047",
-   "label": "S047 Ring Road (R2047)",
+   "id": "S049",
+   "label": "S049 Ring Road (R2047)",
    "at": [
     -1711.5,
     226.9,
@@ -1177,8 +1247,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S047",
-   "label": "S047 Ring Road (R2047)",
+   "id": "S049",
+   "label": "S049 Ring Road (R2047)",
    "at": [
     -1610.6,
     222.1,
@@ -1190,9 +1260,37 @@
    ]
   },
   {
+   "kind": "flyover_end",
+   "id": "S050",
+   "label": "S050 f70214088.0 (f70214088.0 to f70214088.0)",
+   "at": [
+    974.5,
+    217.4,
+    -5632.7
+   ],
+   "look": [
+    -0.643,
+    -0.766
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S051",
+   "label": "S051 R0715 (R0715)",
+   "at": [
+    1731.1,
+    212,
+    3497.1
+   ],
+   "look": [
+    -0.004,
+    1
+   ]
+  },
+  {
    "kind": "ramp",
-   "id": "S048",
-   "label": "S048 Aurobindo Marg rail bridge (R0927 to R0186)",
+   "id": "S052",
+   "label": "S052 Aurobindo Marg rail bridge (R0927 to R0186)",
    "at": [
     -868.2,
     224.9,
@@ -1205,8 +1303,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S048",
-   "label": "S048 Aurobindo Marg rail bridge (R0927 to R0186)",
+   "id": "S052",
+   "label": "S052 Aurobindo Marg rail bridge (R0927 to R0186)",
    "at": [
     -881.9,
     221.8,
@@ -1219,8 +1317,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S049",
-   "label": "S049 Dhaula Kuan Flyover (R0433 to R0433)",
+   "id": "S053",
+   "label": "S053 Dhaula Kuan Flyover (R0433 to R0433)",
    "at": [
     -3535.4,
     251,
@@ -1233,8 +1331,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S049",
-   "label": "S049 Dhaula Kuan Flyover (R0433 to R0433)",
+   "id": "S053",
+   "label": "S053 Dhaula Kuan Flyover (R0433 to R0433)",
    "at": [
     -3743.2,
     250.1,
@@ -1247,8 +1345,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S050a",
-   "label": "S050 Underpass (R1626 to R1624), way in",
+   "id": "S054a",
+   "label": "S054 Underpass (R1626 to R1624), way in",
    "at": [
     1719.8,
     208.5,
@@ -1261,8 +1359,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S051",
-   "label": "S051 AIIMS Flyover (R0251 to R0251)",
+   "id": "S055",
+   "label": "S055 AIIMS Flyover (R0251 to R0251)",
    "at": [
     -899.8,
     223.1,
@@ -1275,8 +1373,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S051",
-   "label": "S051 AIIMS Flyover (R0251 to R0251)",
+   "id": "S055",
+   "label": "S055 AIIMS Flyover (R0251 to R0251)",
    "at": [
     -1063.1,
     221.1,
@@ -1288,37 +1386,9 @@
    ]
   },
   {
-   "kind": "ramp",
-   "id": "S052",
-   "label": "S052 Dhaula Kuan Flyover (R0198 to R0194)",
-   "at": [
-    -3745.8,
-    250.2,
-    1887.4
-   ],
-   "look": [
-    0.875,
-    -0.484
-   ]
-  },
-  {
    "kind": "flyover_end",
-   "id": "S052",
-   "label": "S052 Dhaula Kuan Flyover (R0198 to R0194)",
-   "at": [
-    -3545.5,
-    251.5,
-    1772.4
-   ],
-   "look": [
-    -0.866,
-    0.501
-   ]
-  },
-  {
-   "kind": "flyover_end",
-   "id": "S053",
-   "label": "S053 R0258 (R0258)",
+   "id": "S056",
+   "label": "S056 R0258 (R0258)",
    "at": [
     -946.1,
     216.1,
@@ -1331,8 +1401,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S054",
-   "label": "S054 Bhogal road (R0564)",
+   "id": "S057",
+   "label": "S057 Bhogal road (R0564)",
    "at": [
     2932.7,
     209,
@@ -1345,8 +1415,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S054",
-   "label": "S054 Bhogal road (R0564)",
+   "id": "S057",
+   "label": "S057 Bhogal road (R0564)",
    "at": [
     2929.6,
     208.8,
@@ -1359,36 +1429,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S055",
-   "label": "S055 Vikas Marg (JN001)",
-   "at": [
-    3190.3,
-    208.2,
-    -1227.3
-   ],
-   "look": [
-    0.998,
-    0.069
-   ]
-  },
-  {
-   "kind": "flyover_end",
-   "id": "S055",
-   "label": "S055 Vikas Marg (JN001)",
-   "at": [
-    3388.7,
-    206.6,
-    -1212
-   ],
-   "look": [
-    -0.988,
-    -0.154
-   ]
-  },
-  {
-   "kind": "ramp",
-   "id": "S056",
-   "label": "S056 Aurobindo Marg rail bridge (R0156 to R1480)",
+   "id": "S058",
+   "label": "S058 Aurobindo Marg rail bridge (R0156 to R1480)",
    "at": [
     -888,
     223,
@@ -1401,8 +1443,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S056",
-   "label": "S056 Aurobindo Marg rail bridge (R0156 to R1480)",
+   "id": "S058",
+   "label": "S058 Aurobindo Marg rail bridge (R0156 to R1480)",
    "at": [
     -929.1,
     218.6,
@@ -1415,8 +1457,36 @@
   },
   {
    "kind": "ramp",
-   "id": "S057",
-   "label": "S057 Vikas Marg (R1268 to R1268)",
+   "id": "S059",
+   "label": "S059 Vikas Marg (JN001 to JN001)",
+   "at": [
+    3192.5,
+    208.3,
+    -1223.7
+   ],
+   "look": [
+    1,
+    -0.015
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S059",
+   "label": "S059 Vikas Marg (JN001 to JN001)",
+   "at": [
+    3387.6,
+    206.6,
+    -1205.1
+   ],
+   "look": [
+    -0.996,
+    -0.09
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S060",
+   "label": "S060 Vikas Marg (R1268 to R1268)",
    "at": [
     3382,
     206.8,
@@ -1429,22 +1499,22 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S057",
-   "label": "S057 Vikas Marg (R1268 to R1268)",
+   "id": "S060",
+   "label": "S060 Vikas Marg (R1268 to R1268)",
    "at": [
-    3189.5,
-    208.2,
-    -1197.9
+    3192.5,
+    208.3,
+    -1197.8
    ],
    "look": [
-    0.999,
-    0.051
+    0.985,
+    0.17
    ]
   },
   {
    "kind": "ramp",
-   "id": "S058",
-   "label": "S058 R0431 (R0431)",
+   "id": "S061",
+   "label": "S061 R0431 (R0431)",
    "at": [
     -3465.9,
     249.9,
@@ -1457,8 +1527,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S058",
-   "label": "S058 R0431 (R0431)",
+   "id": "S061",
+   "label": "S061 R0431 (R0431)",
    "at": [
     -3600.3,
     248.6,
@@ -1471,8 +1541,36 @@
   },
   {
    "kind": "ramp",
-   "id": "S060",
-   "label": "S060 AIIMS Flyover (R0256)",
+   "id": "S063",
+   "label": "S063 Dhaula Kuan Flyover (R0198)",
+   "at": [
+    -3745.8,
+    250.2,
+    1887.4
+   ],
+   "look": [
+    0.875,
+    -0.484
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S063",
+   "label": "S063 Dhaula Kuan Flyover (R0198)",
+   "at": [
+    -3595.7,
+    254.3,
+    1801.4
+   ],
+   "look": [
+    -0.866,
+    0.499
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S064",
+   "label": "S064 AIIMS Flyover (R0256)",
    "at": [
     -968.8,
     223.1,
@@ -1485,8 +1583,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S060",
-   "label": "S060 AIIMS Flyover (R0256)",
+   "id": "S064",
+   "label": "S064 AIIMS Flyover (R0256)",
    "at": [
     -880.9,
     219,
@@ -1499,8 +1597,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S061a",
-   "label": "S061 f1182837172.0 (f1182837172.0), way in",
+   "id": "S065a",
+   "label": "S065 f1182837172.0 (f1182837172.0), way in",
    "at": [
     -6463.8,
     221.4,
@@ -1513,8 +1611,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S061b",
-   "label": "S061 f1182837172.0 (f1182837172.0), way out",
+   "id": "S065b",
+   "label": "S065 f1182837172.0 (f1182837172.0), way out",
    "at": [
     -6394.4,
     221.5,
@@ -1527,8 +1625,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S062a",
-   "label": "S062 f1182837170.0 (f1182837170.0), way in",
+   "id": "S066a",
+   "label": "S066 f1182837170.0 (f1182837170.0), way in",
    "at": [
     -6378.6,
     222.1,
@@ -1541,8 +1639,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S062b",
-   "label": "S062 f1182837170.0 (f1182837170.0), way out",
+   "id": "S066b",
+   "label": "S066 f1182837170.0 (f1182837170.0), way out",
    "at": [
     -6319.6,
     222,
@@ -1555,22 +1653,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S063",
-   "label": "S063 Dhaula Kuan Flyover Ramp (R0421 to R0194)",
-   "at": [
-    -3591.2,
-    254.1,
-    1794.4
-   ],
-   "look": [
-    0.867,
-    -0.498
-   ]
-  },
-  {
-   "kind": "ramp",
-   "id": "S065",
-   "label": "S065 R0363 (R0363)",
+   "id": "S068",
+   "label": "S068 R0363 (R0363)",
    "at": [
     1659.4,
     214.9,
@@ -1583,8 +1667,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S066a",
-   "label": "S066 f1182837173.0 (f1182837173.0), way in",
+   "id": "S069a",
+   "label": "S069 f1182837173.0 (f1182837173.0), way in",
    "at": [
     -6512.8,
     221.2,
@@ -1597,8 +1681,8 @@
   },
   {
    "kind": "tunnel_mouth",
-   "id": "S066b",
-   "label": "S066 f1182837173.0 (f1182837173.0), way out",
+   "id": "S069b",
+   "label": "S069 f1182837173.0 (f1182837173.0), way out",
    "at": [
     -6464,
     221.2,
@@ -1611,8 +1695,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S067",
-   "label": "S067 R0019 (R0019)",
+   "id": "S070",
+   "label": "S070 R0019 (R0019)",
    "at": [
     1627,
     210.1,
@@ -1625,8 +1709,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S069",
-   "label": "S069 Bhogal road (R0563)",
+   "id": "S072",
+   "label": "S072 Bhogal road (R0563)",
    "at": [
     2947.9,
     211,
@@ -1639,8 +1723,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S069",
-   "label": "S069 Bhogal road (R0563)",
+   "id": "S072",
+   "label": "S072 Bhogal road (R0563)",
    "at": [
     2958.7,
     209.1,
@@ -1653,8 +1737,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S070",
-   "label": "S070 f36807195.0 (f36807195.0)",
+   "id": "S073",
+   "label": "S073 f36807195.0 (f36807195.0)",
    "at": [
     747.3,
     213.6,
@@ -1667,8 +1751,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S070",
-   "label": "S070 f36807195.0 (f36807195.0)",
+   "id": "S073",
+   "label": "S073 f36807195.0 (f36807195.0)",
    "at": [
     719.9,
     219.1,
@@ -1681,8 +1765,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S071",
-   "label": "S071 Nizamuddin bridge (R1125)",
+   "id": "S074",
+   "label": "S074 Nizamuddin bridge (R1125)",
    "at": [
     3451.8,
     216.7,
@@ -1695,8 +1779,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S072",
-   "label": "S072 Lala Lajpat Rai Path (R0519 to R0519)",
+   "id": "S075",
+   "label": "S075 Lala Lajpat Rai Path (R0519 to R0519)",
    "at": [
     1735.8,
     214.7,
@@ -1708,23 +1792,65 @@
    ]
   },
   {
-   "kind": "flyover_end",
-   "id": "S072",
-   "label": "S072 Lala Lajpat Rai Path (R0519 to R0519)",
+   "kind": "ramp",
+   "id": "S076",
+   "label": "S076 f70214088.0 (f70214088.0)",
    "at": [
-    1737.9,
-    212.7,
-    3507.5
+    948.9,
+    217.4,
+    -5683.8
    ],
    "look": [
-    -0.042,
-    0.999
+    0.687,
+    0.727
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S076",
+   "label": "S076 f70214088.0 (f70214088.0)",
+   "at": [
+    1022.7,
+    217.1,
+    -5615.2
+   ],
+   "look": [
+    -0.781,
+    -0.625
    ]
   },
   {
    "kind": "ramp",
-   "id": "S073",
-   "label": "S073 Flyover (R0422 to node/1657)",
+   "id": "S077",
+   "label": "S077 Dhaula Kuan Flyover Ramp (R0421)",
+   "at": [
+    -3591.2,
+    254.1,
+    1794.4
+   ],
+   "look": [
+    0.867,
+    -0.498
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S078",
+   "label": "S078 f70220653.0 (f70220653.0)",
+   "at": [
+    1167.5,
+    211.2,
+    -5500.4
+   ],
+   "look": [
+    -0.632,
+    -0.775
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S079",
+   "label": "S079 Flyover (R0422 to R0422)",
    "at": [
     -3817.8,
     252.6,
@@ -1737,22 +1863,50 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S073",
-   "label": "S073 Flyover (R0422 to node/1657)",
+   "id": "S079",
+   "label": "S079 Flyover (R0422 to R0422)",
    "at": [
-    -3783.2,
-    252.8,
-    1543.5
+    -3798.2,
+    253.2,
+    1558.1
    ],
    "look": [
-    -0.808,
-    0.59
+    -0.704,
+    0.71
    ]
   },
   {
    "kind": "ramp",
-   "id": "S074",
-   "label": "S074 Sardar Patel Marg (R0914)",
+   "id": "S080",
+   "label": "S080 Baba Banda Singh Bahadur Setu (R0520)",
+   "at": [
+    1404.7,
+    227,
+    3748.5
+   ],
+   "look": [
+    0.988,
+    -0.155
+   ]
+  },
+  {
+   "kind": "flyover_end",
+   "id": "S080",
+   "label": "S080 Baba Banda Singh Bahadur Setu (R0520)",
+   "at": [
+    1472,
+    226.7,
+    3738.6
+   ],
+   "look": [
+    -0.983,
+    0.185
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S081",
+   "label": "S081 Sardar Patel Marg (R0914)",
    "at": [
     -3415.4,
     251.7,
@@ -1765,8 +1919,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S074",
-   "label": "S074 Sardar Patel Marg (R0914)",
+   "id": "S081",
+   "label": "S081 Sardar Patel Marg (R0914)",
    "at": [
     -3468.5,
     252.8,
@@ -1779,8 +1933,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S075",
-   "label": "S075 Upper Ridge Road (R0443)",
+   "id": "S082",
+   "label": "S082 Upper Ridge Road (R0443)",
    "at": [
     -3743.8,
     254.9,
@@ -1793,8 +1947,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S075",
-   "label": "S075 Upper Ridge Road (R0443)",
+   "id": "S082",
+   "label": "S082 Upper Ridge Road (R0443)",
    "at": [
     -3692.4,
     254.6,
@@ -1807,8 +1961,22 @@
   },
   {
    "kind": "ramp",
-   "id": "S076",
-   "label": "S076 NH-9 (R0602)",
+   "id": "S083",
+   "label": "S083 Barapullah Road Flyover (R1121)",
+   "at": [
+    -770.3,
+    224.9,
+    3737.3
+   ],
+   "look": [
+    1,
+    -0.023
+   ]
+  },
+  {
+   "kind": "ramp",
+   "id": "S084",
+   "label": "S084 NH-9 (R0602)",
    "at": [
     4756.3,
     210.2,
@@ -1821,8 +1989,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S076",
-   "label": "S076 NH-9 (R0602)",
+   "id": "S084",
+   "label": "S084 NH-9 (R0602)",
    "at": [
     4760.4,
     209.9,
@@ -1835,8 +2003,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S077",
-   "label": "S077 NH-48 (R0611)",
+   "id": "S085",
+   "label": "S085 NH-48 (R0611)",
    "at": [
     -4377.3,
     248.5,
@@ -1849,8 +2017,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S077",
-   "label": "S077 NH-48 (R0611)",
+   "id": "S085",
+   "label": "S085 NH-48 (R0611)",
    "at": [
     -4336.3,
     251,
@@ -1863,8 +2031,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S078",
-   "label": "S078 Upper Ridge Road (R0429 to R0429)",
+   "id": "S086",
+   "label": "S086 Upper Ridge Road (R0429 to R0429)",
    "at": [
     -3635.9,
     256,
@@ -1877,8 +2045,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S078",
-   "label": "S078 Upper Ridge Road (R0429 to R0429)",
+   "id": "S086",
+   "label": "S086 Upper Ridge Road (R0429 to R0429)",
    "at": [
     -3643.8,
     255.3,
@@ -1890,12 +2058,26 @@
    ]
   },
   {
+   "kind": "flyover_end",
+   "id": "S087",
+   "label": "S087 Sardar Patel Marg (R0194)",
+   "at": [
+    -3543.6,
+    251.5,
+    1775.3
+   ],
+   "look": [
+    -0.865,
+    0.501
+   ]
+  },
+  {
    "kind": "ramp",
-   "id": "S079",
-   "label": "S079 f77595114.0 (f77595114.0 to f77595114.0)",
+   "id": "S088",
+   "label": "S088 f77595114.0 (f77595114.0 to f77595114.0)",
    "at": [
     -731.8,
-    227.3,
+    229,
     -5134.3
    ],
    "look": [
@@ -1905,22 +2087,22 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S079",
-   "label": "S079 f77595114.0 (f77595114.0 to f77595114.0)",
+   "id": "S088",
+   "label": "S088 f77595114.0 (f77595114.0 to f77595114.0)",
    "at": [
-    -722,
-    230,
+    -721.9,
+    229.2,
     -5177.1
    ],
    "look": [
-    -0.061,
-    0.998
+    -0.007,
+    1
    ]
   },
   {
    "kind": "ramp",
-   "id": "S080",
-   "label": "S080 Mathura Road (R0350)",
+   "id": "S089",
+   "label": "S089 Mathura Road (R0350)",
    "at": [
     2351.5,
     209,
@@ -1933,8 +2115,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S080",
-   "label": "S080 Mathura Road (R0350)",
+   "id": "S089",
+   "label": "S089 Mathura Road (R0350)",
    "at": [
     2417.2,
     211.7,
@@ -1947,8 +2129,8 @@
   },
   {
    "kind": "ramp",
-   "id": "S081",
-   "label": "S081 Vikas Marg (R0482)",
+   "id": "S090",
+   "label": "S090 Vikas Marg (R0482)",
    "at": [
     3826,
     208.7,
@@ -1961,8 +2143,8 @@
   },
   {
    "kind": "flyover_end",
-   "id": "S081",
-   "label": "S081 Vikas Marg (R0482)",
+   "id": "S090",
+   "label": "S090 Vikas Marg (R0482)",
    "at": [
     3864,
     209,
@@ -1976,7 +2158,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U01a",
-   "label": "U01 Minto Bridge underpass (Vivekanand Marg), carriageway 1 (s4207.3:0), way in",
+   "label": "U01 Minto Bridge underpass (Vivekanand Marg), carriageway 1 (s6450.3:0), way in",
    "at": [
     -81.3,
     213.4,
@@ -1990,7 +2172,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U01b",
-   "label": "U01 Minto Bridge underpass (Vivekanand Marg), carriageway 1 (s4207.3:0), way out",
+   "label": "U01 Minto Bridge underpass (Vivekanand Marg), carriageway 1 (s6450.3:0), way out",
    "at": [
     -11.8,
     215.3,
@@ -2004,7 +2186,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U03a",
-   "label": "U03 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 1 (s4144.1:0), way in",
+   "label": "U03 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 1 (s6387.1:0), way in",
    "at": [
     1700.5,
     209,
@@ -2018,7 +2200,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U04b",
-   "label": "U04 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 2 (s2118.2:0), way out",
+   "label": "U04 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 2 (s4363.2:0), way out",
    "at": [
     1741.6,
     208.3,
@@ -2032,7 +2214,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U05b",
-   "label": "U05 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 3 (s5598.2:2), way out",
+   "label": "U05 Tilak Bridge underpass (Tilak Marg and Bahadur Shah Zafar Marg), carriageway 3 (s7838.2:2), way out",
    "at": [
     1699.6,
     209.9,
@@ -2046,7 +2228,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U07a",
-   "label": "U07 Shyama Prasad Mukherji Marg underpasses, carriageway 1 (s2988.2:0), way in",
+   "label": "U07 Shyama Prasad Mukherji Marg underpasses, carriageway 1 (s5233.2:0), way in",
    "at": [
     1473.4,
     210.6,
@@ -2060,7 +2242,7 @@
   {
    "kind": "tunnel_mouth",
    "id": "U07b",
-   "label": "U07 Shyama Prasad Mukherji Marg underpasses, carriageway 1 (s2988.2:0), way out",
+   "label": "U07 Shyama Prasad Mukherji Marg underpasses, carriageway 1 (s5233.2:0), way out",
    "at": [
     1481.6,
     210.7,
@@ -2091,7 +2273,7 @@
    "label": "Rani Jhansi flyover ramp",
    "at": [
     -802.8,
-    223.2,
+    224.2,
     -5059.7
    ],
    "look": [
@@ -2241,8 +2423,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn1802518224",
-   "label": "pilot_jn1802518224, 14 arms",
+   "id": "jn1802518224",
+   "label": "jn1802518224, 14 arms",
    "at": [
     -964.3,
     226.9,
@@ -2255,8 +2437,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn616567655",
-   "label": "pilot_jn616567655, 14 arms",
+   "id": "jn616567655",
+   "label": "jn616567655, 14 arms",
    "at": [
     1189.2,
     221.2,
@@ -2269,8 +2451,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn1802518221",
-   "label": "pilot_jn1802518221, 12 arms",
+   "id": "jn1802518221",
+   "label": "jn1802518221, 12 arms",
    "at": [
     -960.7,
     227.5,
@@ -2283,8 +2465,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn616567656",
-   "label": "pilot_jn616567656, 12 arms",
+   "id": "jn616567656",
+   "label": "jn616567656, 12 arms",
    "at": [
     1268.6,
     218.8,
@@ -2297,8 +2479,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn12145877138",
-   "label": "pilot_jn12145877138, 12 arms",
+   "id": "jn12145877138",
+   "label": "jn12145877138, 12 arms",
    "at": [
     340,
     216.2,
@@ -2311,8 +2493,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10254996215",
-   "label": "pilot_jn10254996215, 12 arms",
+   "id": "jn10254996215",
+   "label": "jn10254996215, 12 arms",
    "at": [
     -376.6,
     215.2,
@@ -2325,8 +2507,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10255351896",
-   "label": "pilot_jn10255351896, 11 arms",
+   "id": "jn10255351896",
+   "label": "jn10255351896, 11 arms",
    "at": [
     860.2,
     215.5,
@@ -2339,8 +2521,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn14208371891",
-   "label": "pilot_jn14208371891, 11 arms",
+   "id": "jn14208371891",
+   "label": "jn14208371891, 11 arms",
    "at": [
     -467.9,
     217.1,
@@ -2367,8 +2549,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10264334421",
-   "label": "pilot_jn10264334421, 11 arms",
+   "id": "jn10264334421",
+   "label": "jn10264334421, 11 arms",
    "at": [
     -774,
     215.9,
@@ -2409,8 +2591,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn13564369596",
-   "label": "pilot_jn13564369596, 10 arms",
+   "id": "jn13564369596",
+   "label": "jn13564369596, 10 arms",
    "at": [
     -455.7,
     218.2,
@@ -2423,8 +2605,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10254888535",
-   "label": "pilot_jn10254888535, 10 arms",
+   "id": "jn10254888535",
+   "label": "jn10254888535, 10 arms",
    "at": [
     240,
     216.7,
@@ -2437,8 +2619,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn1863525196",
-   "label": "pilot_jn1863525196, 10 arms",
+   "id": "jn1863525196",
+   "label": "jn1863525196, 10 arms",
    "at": [
     1593.7,
     209.1,
@@ -2451,8 +2633,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn616567650",
-   "label": "pilot_jn616567650, 10 arms",
+   "id": "jn616567650",
+   "label": "jn616567650, 10 arms",
    "at": [
     1301.1,
     217.1,
@@ -2465,8 +2647,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10255323280",
-   "label": "pilot_jn10255323280, 9 arms",
+   "id": "jn10255323280",
+   "label": "jn10255323280, 9 arms",
    "at": [
     889.8,
     216.7,
@@ -2479,8 +2661,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn11601893579",
-   "label": "pilot_jn11601893579, 9 arms",
+   "id": "jn11601893579",
+   "label": "jn11601893579, 9 arms",
    "at": [
     1765.8,
     200.4,
@@ -2493,8 +2675,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10255208984",
-   "label": "pilot_jn10255208984, 9 arms",
+   "id": "jn10255208984",
+   "label": "jn10255208984, 9 arms",
    "at": [
     574,
     214.8,
@@ -2507,8 +2689,8 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn10255329802",
-   "label": "pilot_jn10255329802, 9 arms",
+   "id": "jn10255329802",
+   "label": "jn10255329802, 9 arms",
    "at": [
     844,
     215.4,
@@ -2521,11 +2703,11 @@
   },
   {
    "kind": "big_junction",
-   "id": "jf10521",
-   "label": "jf10521, 9 arms",
+   "id": "jf10523",
+   "label": "jf10523, 9 arms",
    "at": [
     -4810.3,
-    251.6,
+    251.3,
     4090.6
    ],
    "look": [
@@ -2535,222 +2717,12 @@
   },
   {
    "kind": "big_junction",
-   "id": "pilot_jn11840767026",
-   "label": "pilot_jn11840767026, 9 arms",
+   "id": "jn11840767026",
+   "label": "jn11840767026, 9 arms",
    "at": [
     2125.6,
     209.7,
     -3728.8
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn12640121735",
-   "label": "pilot_jn12640121735, 9 arms",
-   "at": [
-    1787.7,
-    210.3,
-    -1173.5
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn10254888543",
-   "label": "pilot_jn10254888543, 8 arms",
-   "at": [
-    253.5,
-    215.2,
-    -1326.7
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn6642442157",
-   "label": "pilot_jn6642442157, 8 arms",
-   "at": [
-    1087.9,
-    216.3,
-    -1158.7
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "jf10296",
-   "label": "jf10296, 8 arms",
-   "at": [
-    -6820.2,
-    221.1,
-    3479.5
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn10255259267",
-   "label": "pilot_jn10255259267, 8 arms",
-   "at": [
-    833.4,
-    215.7,
-    -660.6
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn12839187380",
-   "label": "pilot_jn12839187380, 8 arms",
-   "at": [
-    -433.8,
-    218.8,
-    -2786.1
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn13472808653",
-   "label": "pilot_jn13472808653, 8 arms",
-   "at": [
-    1200.2,
-    218.3,
-    -4018.8
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn616566319",
-   "label": "pilot_jn616566319, 8 arms",
-   "at": [
-    1169.1,
-    220.7,
-    -4572
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn6979337476",
-   "label": "pilot_jn6979337476, 8 arms",
-   "at": [
-    -424.1,
-    218.5,
-    -2922.8
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn10248624599",
-   "label": "pilot_jn10248624599, 8 arms",
-   "at": [
-    -651,
-    216,
-    -1273.3
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn1753807073",
-   "label": "pilot_jn1753807073, 8 arms",
-   "at": [
-    2576.9,
-    207.6,
-    -2443.6
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn10255292065",
-   "label": "pilot_jn10255292065, 8 arms",
-   "at": [
-    130.8,
-    216.9,
-    -852.4
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn3648521280",
-   "label": "pilot_jn3648521280, 8 arms",
-   "at": [
-    822.8,
-    218.5,
-    -4777.2
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn10989266909",
-   "label": "pilot_jn10989266909, 8 arms",
-   "at": [
-    1473.5,
-    211.1,
-    -378.9
-   ],
-   "look": [
-    0.6,
-    -0.8
-   ]
-  },
-  {
-   "kind": "big_junction",
-   "id": "pilot_jn11601587787",
-   "label": "pilot_jn11601587787, 8 arms",
-   "at": [
-    1698.6,
-    208.7,
-    -293.4
    ],
    "look": [
     0.6,

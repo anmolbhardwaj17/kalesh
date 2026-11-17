@@ -20,6 +20,7 @@ import { CHECK_TILES, DECK_ROADS } from '../sites.ts';
 import type { Ground } from '../terrain/build.ts';
 import { colliderVsDrawn, deckRays, deckTiles, withNeighbours } from '../tile/checks.ts';
 import { lanePieces } from '../tile/lanes.ts';
+import type { LanePiece } from '../tile/lanes.ts';
 import { GroundHeights, shellOf } from '../tile/shells.ts';
 import type { Shell } from '../tile/shells.ts';
 import type { SourceMesh } from '../tile/cutter.ts';
@@ -55,6 +56,8 @@ export interface TileStepInput {
   infra?: { meshes: readonly SourceMesh[]; file: unknown };
   /** The area generator's buildings (P2-009): its shells stand in for the plain ones, and the facade placements by tile id. */
   generated?: { shells: readonly Shell[]; placements: ReadonlyMap<string, readonly { module: string; xforms: readonly number[]; data: readonly number[] }[]>; lines: number };
+  /** The lane pieces as another step mended them (the one bake, P2-243: links by rule, the design's access), in place of the lane graph's own. */
+  lanePieces?: readonly LanePiece[];
   log: (line: string) => void;
 }
 
@@ -110,7 +113,7 @@ export function runTileStep(s: TileStepInput): { record: TilesRecord; invariants
     pins.push({ id: p.id, name: p.name, kind: 'place', x: at.x + s.offset.x, y, z: at.z + s.offset.z });
   }
   if (s.landmarks) pins.push(...s.landmarks.pins);
-  const lanes = lanePieces(laneGraph(s.lanes, s.block, s.offset), s.meshed.input.strips, s.offset);
+  const lanes = s.lanePieces ? [...s.lanePieces] : lanePieces(laneGraph(s.lanes, s.block, s.offset), s.meshed.input.strips, s.offset);
 
   // the tiles the checks read back: the five named tiles with their neighbours, and the tiles under the ITO deck
   const keep = new Set<string>();

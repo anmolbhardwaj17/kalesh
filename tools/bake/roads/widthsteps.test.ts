@@ -180,3 +180,49 @@ describe('sections for a width', () => {
     expect(kb[kb.length - 1]).toBeCloseTo(ob[ob.length - 1]!, 9);
   });
 });
+
+describe('lanes another build settled (P2-243)', () => {
+  // the first map: a road with no lanes tag from the west to a junction with a side street. The second: the same
+  // map with the road going on east as a tagged six-lane road of the same street (the same way ids for the first ways).
+  const maps = (): { alone: Sketch; whole: Sketch; w: number; e: number } => {
+    const make = (east: boolean): { s: Sketch; w: number; e: number } => {
+      const s = new Sketch();
+      const a = s.node(-300, 0);
+      const j = s.node(0, 0);
+      const w = s.way([a, j], { highway: 'secondary', name: 'Main Marg' });
+      s.way([j, [0, 150]], { highway: 'residential' });
+      const e = east ? s.way([j, s.node(400, 0)], { highway: 'secondary', name: 'Main Marg', lanes: '6' }) : -1;
+      return { s, w, e };
+    };
+    const one = make(false);
+    const two = make(true);
+    return { alone: one.s, whole: two.s, w: one.w, e: two.e };
+  };
+  const lanesOf = (b: LaneBuild, way: number): string[] => stripsOf(b, way).filter((st) => st.kind === 'road').map((st) => st.lanes.map((l) => `${l.type}${l.width}`).join(' '));
+
+  it('without it the street that goes on changes the lanes of the road that was there', () => {
+    const { alone, whole, w } = maps();
+    const a = build(alone);
+    const b = build(whole);
+    expect(a.streets.byEdge.get(`w${w}.0`)).toMatchObject({ lanes: 4, from: 'class' });
+    expect(b.streets.byEdge.get(`w${w}.0`)?.lanes).toBe(6);
+  });
+
+  it('with it the road keeps its lanes up to a taper at the junction where the new road begins', () => {
+    const { alone, whole, w, e } = maps();
+    const a = build(alone);
+    expect(a.settled?.edges.has(`w${w}.0`)).toBe(true);
+    const b = build(whole, { settled: a.settled! });
+    expect(b.streets.byEdge.get(`w${w}.0`)).toMatchObject({ lanes: 4, from: 'class' });
+    expect(lanesOf(b, w)).toEqual(lanesOf(a, w));
+    // the two meet with no width step left
+    expect(steps(b)).toBe(0);
+    // (its own widening before the junction, netzones.ts planWidenings: the last metres of the road taper to the six lanes)
+    expect(b.strips.filter((st) => st.kind === 'taper').map((st) => st.edge)).toEqual([`w${w}.0`]);
+    expect(stripsOf(b, e).every((st) => drive(st) === 6)).toBe(true);
+    expect(b.widthFixes.whole.filter((x) => x.edge === `w${w}.0`)).toEqual([]);
+    // the same model twice
+    const c = build(whole, { settled: a.settled! });
+    expect(JSON.stringify(c.strips)).toBe(JSON.stringify(b.strips));
+  });
+});

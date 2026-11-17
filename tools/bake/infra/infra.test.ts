@@ -191,6 +191,12 @@ describe('tunnels (P2-032)', () => {
     const wet = buildTunnels({ ...base, ground: (x) => (x > 40 ? 105.2 : 107), roadAt: () => 100 });
     expect(wet.record.noCoverCount).toBeGreaterThan(0);
     expect(tunnelInvariant(wet.record).ok).toBe(false);
+    // the same samples on a strip with a listed clearance exception are named, and do not fail (P2-243)
+    const strip = wet.record.noCover[0]?.strip as string;
+    const named = tunnelInvariant(wet.record, (id) => id === strip);
+    expect(named.ok).toBe(true);
+    expect(named.detail).toContain(`on ${strip}, a listed clearance exception`);
+    expect(tunnelInvariant(wet.record, (id) => id === 'another').ok).toBe(false);
     const low = buildTunnels({ ...base, ground: () => 107, roadAt: () => 100.8 });
     expect(low.record.lowHeadroomCount).toBe(15);
     expect(tunnelInvariant(low.record).ok).toBe(false);

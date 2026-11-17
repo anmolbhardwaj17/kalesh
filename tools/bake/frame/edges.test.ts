@@ -5,7 +5,7 @@ import { LaneGrid } from './edgelanes.ts';
 import type { BuiltLane } from './edgelanes.ts';
 import { AUTO_GAP_M, POST_M, TWO_WHEELER_GAP_M, barrierKind, buildEdgeLayer, outwardAt, postStations } from './edges.ts';
 import type { EdgeFile, EdgeNetwork } from './edges.ts';
-import { mendLinks, patchLaneLinks } from './lanelinks.ts';
+import { mendLinks } from './lanelinks.ts';
 import { buildWalk, reachOf } from './lanewalk.ts';
 
 const lane = (id: string, pts: [number, number][], next: string[] = [], extra: Partial<BuiltLane> = {}): BuiltLane => ({
@@ -199,50 +199,36 @@ describe('the lane walk', () => {
       piece('s6.2:0', [[100, -1.5], [50, -1.5]], ['s5.1:0']),
     ];
     expect(buildWalk(wrong).wrongWay).toEqual([['s5.1:0', 's6.2:0', 50]]);
-    const m = mendLinks(wrong.map((l) => ({ ...l, ...(l.both ? {} : { back: undefined }) })), () => 'pilot');
+    const m = mendLinks(wrong.map((l) => ({ ...l, ...(l.both ? {} : { back: undefined }) })));
     expect(m.turned).toEqual([['s5.1:0', 's6.2:0', 's6.1:0']]);
     expect(m.changed.get('s5.1:0')?.next).toEqual(['s6.1:0']);
   });
 });
 
-describe('lane links across the outline', () => {
-  it('joins a two-lane pilot road to a one-lane frame road and patches a tile header only', () => {
+describe('lane links mended by rule', () => {
+  it('one lane model: lanes that stop beside each other with no link are left as they are (no join of two bakes, P2-243)', () => {
     const lanes3 = [
       { id: 's7.1:0', of: 's7.1', part: 0, kind: 'lane' as const, next: [], pts: [0, 5, 1.7, 50, 5, 1.7] },
       { id: 's7.2:0', of: 's7.2', part: 0, kind: 'lane' as const, next: [], pts: [0, 5, -1.7, 50, 5, -1.7] },
-      { id: 'fs1.1:0', of: 'fs1.1', part: 0, kind: 'lane' as const, next: [], pts: [50, 5, 0, 100, 5, 0] },
+      { id: 's8.1:0', of: 's8.1', part: 0, kind: 'lane' as const, next: [], pts: [50, 5, 0, 100, 5, 0] },
     ];
-    const m = mendLinks(lanes3, (l) => (l.id.startsWith('fs') ? 'frame' : 'pilot'));
-    expect(m.joined.map((j) => [j[0], j[1]])).toEqual([['s7.1:0', 'fs1.1:0'], ['s7.2:0', 'fs1.1:0']]);
-    const header = JSON.stringify({ format: 'KTL1', lanes: { points: 0, pts: 0, list: [{ id: 's7.1:0', next: [] }] } });
-    const head = header + ' '.repeat((4 - (header.length % 4)) % 4);
-    const bytes = new Uint8Array(12 + head.length + 8);
-    new DataView(bytes.buffer).setUint32(8, head.length, true);
-    for (let i = 0; i < head.length; i++) bytes[12 + i] = head.charCodeAt(i);
-    bytes.set([1, 2, 3, 4, 5, 6, 7, 8], 12 + head.length);
-    const out = patchLaneLinks(bytes, m.changed) as Uint8Array;
-    const n = new DataView(out.buffer).getUint32(8, true);
-    expect(JSON.parse(String.fromCharCode(...out.subarray(12, 12 + n))).lanes.list[0].next).toEqual(['fs1.1:0']);
-    expect([...out.subarray(12 + n)]).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-    expect(patchLaneLinks(bytes, new Map())).toBeNull();
+    const m = mendLinks(lanes3);
+    expect(m.changed.size).toBe(0);
+    expect(m.bridges).toHaveLength(0);
   });
-  it('draws link paths where a frame road starts on a pilot junction box', () => {
-    // the pilot junction jm1: lane in from the west, lane out to the north; the frame road arrives from the south
+  it('draws a link path for a join listed by hand, and says when a listed join finds no lane', () => {
     const lanes4 = [
-      { id: 's8.1:0', of: 's8.1', part: 0, kind: 'lane' as const, next: ['jm1.0:0'], pts: [-40, 5, 0, -8, 5, 0], modes: ['car'] },
-      { id: 'jm1.0:0', of: 'jm1.0', part: 0, kind: 'path' as const, junction: 'jm1', next: ['s9.1:0'], pts: [-8, 5, 0, 0, 5, -8] },
+      { id: 's8.1:0', of: 's8.1', part: 0, kind: 'lane' as const, next: [], pts: [-40, 5, 0, -8, 5, 0], modes: ['car', 'auto'] },
       { id: 's9.1:0', of: 's9.1', part: 0, kind: 'lane' as const, next: [], pts: [0, 5, -8, 0, 5, -40], modes: ['car'] },
-      { id: 'fs2.1:0', of: 'fs2.1', part: 0, kind: 'lane' as const, next: [], pts: [2, 5, 40, 2, 5, 8], modes: ['car', 'auto'] },
-      { id: 'fs2.2:0', of: 'fs2.2', part: 0, kind: 'lane' as const, next: [], pts: [-2, 5, 8, -2, 5, 40], modes: ['car'] },
     ];
-    const m = mendLinks(lanes4, (l) => (l.id.startsWith('fs') ? 'frame' : 'pilot'), [{ x: 0, z: 8, junction: 'jm1' }]);
-    expect(m.bridges.map((b) => [b.from, b.to, b.modes])).toEqual([['fs2.1:0', 's9.1:0', ['car']], ['s8.1:0', 'fs2.2:0', ['car']]]);
-    expect(m.changed.get('fs2.1:0')?.next).toEqual([m.bridges[0]?.id]);
-    expect(m.changed.get('s8.1:0')?.next).toEqual(['jm1.0:0', m.bridges[1]?.id]);
+    const m = mendLinks(lanes4, null, [{ from: [-8, 0], to: [0, -8], reason: 'a test' }]);
+    expect(m.bridges.map((b) => [b.from, b.to, b.modes])).toEqual([['s8.1:0', 's9.1:0', ['car']]]);
+    expect(m.changed.get('s8.1:0')?.next).toEqual([m.bridges[0]?.id]);
     // the path starts on the lane end and ends on the lane start
     const b = m.bridges[0];
-    expect(b?.pts.slice(0, 3)).toEqual([2, 5, 8]);
+    expect(b?.pts.slice(0, 3)).toEqual([-8, 5, 0]);
     expect(b?.pts.slice(-3)).toEqual([0, 5, -8]);
+    expect(mendLinks(lanes4, null, [{ from: [500, 0], to: [0, -8], reason: 'a test' }]).listedNotFound).toHaveLength(1);
   });
   it('draws a turn-back where a divided road stops at a junction, and not through a line of bollards', () => {
     // junction j9: the east carriageway arrives (s10), its only path leads into a shut street (s12); the west
@@ -255,13 +241,13 @@ describe('lane links across the outline', () => {
       { id: 's11.1:0', of: 's11.1', part: 0, kind: 'lane' as const, next: [], pts: [-10, 5, -3, -60, 5, -3], modes: ['car'] },
     ];
     const open = (id: string): boolean => !id.startsWith('s12.');
-    const m = mendLinks(mk(['car']), () => 'pilot', [], open);
+    const m = mendLinks(mk(['car']), open);
     expect(m.bridges.map((b) => [b.from, b.to, b.junction])).toEqual([['s10.1:0', 's11.1:0', 'j9']]);
     expect(m.changed.get('s10.1:0')?.next).toEqual(['j9.0:0', m.bridges[0]?.id]);
     // the same junction with the street open: the carriageway has its way on, nothing is drawn
-    expect(mendLinks(mk(['car']), () => 'pilot', [], () => true).bridges).toHaveLength(0);
+    expect(mendLinks(mk(['car']), () => true).bridges).toHaveLength(0);
     // a path shut to the car between two lanes a car may use is a line of bollards: no turn-back through it
-    expect(mendLinks(mk(['cycle']), () => 'pilot', [], () => true).bridges).toHaveLength(0);
+    expect(mendLinks(mk(['cycle']), () => true).bridges).toHaveLength(0);
   });
 });
 

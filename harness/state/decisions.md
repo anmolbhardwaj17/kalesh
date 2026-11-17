@@ -1248,3 +1248,43 @@ By: orchestrator, owner's choice.
 Decision: P2-243 runs without a time cap until it meets its acceptance. The two-round rule still applies: a fault that survives two fix rounds gets a root cause check before a third. Anmol: "I don't want a cap. If the bake is the most important thing for the core of the game, and the skeleton, it should be done properly."
 Why: the one bake is the skeleton the rest of the game stands on.
 By: orchestrator, owner's words.
+## 2026-11-17: grey_edges_push judges a mover only on the barrier's own level (P2-218)
+Decision: accepted the builder's test change: a mover more than 3 m above or below a barrier's height is counted "other level", not "passed through" (the Pragati tunnel steel door C2074 had every mover standing on the road 6.7 m above it). Three closures (C0268, C0401, C2074) had their way in turned round. Chandni Chowk stays shut to two-wheelers in the pilot while the design lets them through: finish work, parked.
+Why: a barrier can only stop what is on its level; the old judgement failed on a road passing over a tunnel wall.
+By: orchestrator from builder P2-218.
+## 2026-11-17: The final grey run is skeleton only; the timed trips follow as a report
+Decision: P2-232 runs every structure drive, end to end both ways, the chase loops both ways, the checks and the photo sweep (about 2 to 2.5 h). The other timed trips and the auto 20 percent decision run after the handover in their own task as a report. Anmol: "we can go with the faster option."
+Why: under the skeleton bar only end to end and the structure drives can fail; the other trips are a report.
+By: orchestrator, owner's choice.
+## 2026-11-17: Mehmaanpur slips moved 60 m; a bend is declared on its repair entry (P2-239)
+Decision: the Mehmaanpur (Mahipalpur) north slips leave and join 60 m further north, not 50, so the ramps get 140 m before the first road under the deck. A bend is declared by a `bend` field on its repair table entry; entries from T39 on that redraw a line must say `bend` or `notBend`, and bentmap.mjs fails a bend with no BENT_MAP row or inside a famous place outline (harness/data/famous_places.json). The owner is asked through a notice whether the moved slips are acceptable; default keep.
+Why: a 50 m move left ramps too short to clear the road under the deck.
+By: orchestrator from builder P2-239.
+## 2026-11-17: Owner accepts the open defaults (notices N26, N27, N28)
+Decision: Anmol cleared the three notices: "I guess we can clear those, right? I'm okay with them." Accepted: vehicles judged on the blocks the design gives them a road to (N26); the Fable run of P2-243 (N27); Mehmaanpur slips 60 m north of the real ones (N28, bend rule).
+By: orchestrator, owner's words.
+## 2026-11-17: One builder plus one verifier from now
+Decision: the one builder plus one verifier mode starts now, not at the grey handover (only P2-243 runs; the rest of the grey path is sequential anyway). Anmol: "it's just one builder and one verifier from now onwards ... after that, all the flow is like that."
+By: orchestrator, owner's words.
+## 2026-11-17: One bake: the pilot stage is the 2D source, the frame stage bakes every tile (P2-243)
+Decision: `npm run bake -- frame` reads the pilot stage's repaired 2D graph and map data and bakes the whole map itself: one graph, one lane model, one height solve, one road mesh, one ground, one tile writer; no tile is copied from the pilot bake or merged from two. The pilot stage keeps its own bake as the test fixture and as the game's default tile folder until P2-213 moves the game onto the one bake. The pilot's lanes are kept by seeding the one lane model with what the pilot's own model settled, and its heights are held against the signed bake 04c7b6d34127ff by a gate (every change over 0.5 m needs its cause).
+Why: the join between two bakes was the origin of 53 percent of the seam pairs, most reach faults, Loha Pul and the A01 step (GREY_ROOT_CAUSE.md). A seed keeps 5,952 of 6,028 pilot strips identical without copying a lane model that cannot know the roads outside.
+By: builder, P2-243.
+## 2026-11-17: Joins are fitted in the one graph, by a move, not by a gate entry (P2-243)
+Decision: where lanes lay on each other at the pilot outline (four places, 42.7 m2) the one graph is mended in the repair step (tools/bake/frame/joinfit.ts): a pilot stub under 0.5 m at a join is taken out, join nodes under 3 m apart become one junction node, and strips on each other within 150 m of a join are moved apart with rule R-LANE-06's move, the join node with them (largest move 1.08 m). Nothing farther from a join is touched. These are auto-repairs inside the repair bounds, not bends of the road map: no line is redrawn by hand and no BENT_MAP row is due. The gate entry "explained (frame joins)" is removed.
+Why: the entry explained a fault of the two-bake join; with one pipeline the cause can be mended, and a kerb line across the lanes of the Ring Road at ISBT is not something to explain away.
+By: builder, P2-243.
+## 2026-11-17: The lane funnel before the SPM Marg rail overbridge stays a known spot (P2-243)
+Decision: the merge at world -735, -5120 (junction jf4817: four junction paths end on one 4.5 m lane, 15 m of fill edge with no wall) is not mended in P2-243. Its cause is a rule of the shared lane model (the width step lets a deck meet the one-lane road when two one-way roads enter one arm side by side). The mend changes the pilot stage's own bake, so it comes with the next pilot rebake and stitch check; the missing side wall is road side work (DEFERRED.md, P2-240 and P2-241).
+Why: a rule change in the shared lane model inside this task would move the signed pilot bake, which the task must hold still to prove the one bake against it.
+By: builder, P2-243.
+## 2026-11-17: `npm run bake` runs node with an 8 GB heap (P2-243)
+Decision: the bake script is `node --max-old-space-size=8192 tools/bake/main.ts`. The whole map in one lane model, mesh and ground reaches node's default 4 GB in the mesh step.
+Why: the first whole bake with the join fit died there; the limit is a ceiling, not an allocation, and the pilot stage bake is unchanged by it.
+By: builder, P2-243.
+## 2026-11-17: Fable rationed for the rest of the week, without asking the owner
+Decision: P2-243 finishes its current Fable run. After that every builder runs on Opus by default (P2-241, P2-232 and the rest; verifiers on Sonnet). Fable is used only when a core map task has failed twice on Opus, and at most 2 more Fable runs this week (fable_budget.json limit set to used + 2). Such a run is not a question to the owner: it starts on its own and puts a dashboard notice up saying which task and why. When the budget is spent, the task runs on Opus with a note. This replaces the same day's "grey quality first, budget later" Fable rule. Anmol: "my fable for this week has gone to 57% ... I don't think you should ask me as well, because if you ask me, the goal will be paused. What if I'm not here?"
+Why: 57 percent of the weekly Fable limit used on the first day; asking would stall the unattended loop.
+By: orchestrator, owner's words.
+Amended the same day: P2-121 (district zoning map) and P2-083 (material library) run on Fable from their first run, not only after two Opus failures (Anmol: "it's okay to use Fable in P2121 and P2083"). Before the weekly reset they use the remaining week's runs; when none is left, Opus with a note.
+Amended again: up to 4 more Fable runs this week (fable_budget.json limit = used + 4), the last kept as a buffer. Spend one only where it is a deal breaker for quality: P2-121 and P2-083 when they start, or a core map task failed twice on Opus. Anmol: "maybe we can do 4. Just to keep one buffer, but obviously try not to use it until unless necessary and the deal breaker for a good quality game."

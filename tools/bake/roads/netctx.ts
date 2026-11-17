@@ -16,7 +16,7 @@ import type { JunctionPlan } from './junction.ts';
 import type { EdgePlan, Zone } from './lanes.ts';
 import { MIN_TURN_RADIUS_M } from './model.ts';
 import type { Joint, Station, Strip, StripEnd } from './model.ts';
-import type { StreetResult, WidthFixed } from './street.ts';
+import type { EdgeLanes, StreetResult, WidthFixed } from './street.ts';
 import type { MappedRestriction, RestrictionReport, TurnInputs } from './turns.ts';
 import type { MidCrossingReport } from './crossings.ts';
 import type { GEnd } from './graph.ts';
@@ -46,6 +46,31 @@ export interface LaneModelInput {
    * from a pilot road end must start on that end; the pilot side is the one that may have given way).
    */
   fixedEnds?: ReadonlySet<string>;
+  /**
+   * Lanes another build of the lane model settled (P2-243: the pilot's roads in the one bake of the whole map): the
+   * rounds start from that build's own state and the width step never changes one of its edges again, so the roads
+   * keep the lane counts and widths that build gave them and only the roads that are new meet them (a taper, or a
+   * whole section, on their own side).
+   */
+  settled?: SettledLanes;
+}
+
+/** What a build of the lane model settled over its rounds (LaneBuild.settled), in ids that hold in another graph too. */
+export interface SettledLanes {
+  /** The edges of that build. */
+  edges: ReadonlySet<string>;
+  fixed: readonly [string, number][];
+  /** Split nodes built as junctions, by node id. */
+  noZone: readonly string[];
+  widthFixed: readonly [string, WidthFixed][];
+  widthTapers: readonly [string, WidthTaper][];
+  widthBlocked: readonly string[];
+  widthSettles: readonly [string, number][];
+  /**
+   * The lane count of every edge as that build's last round read it (street.ts inferStreets on its own graph): a
+   * street that goes on outside that graph does not change the count of its edges inside it.
+   */
+  streets: readonly [string, Omit<EdgeLanes, 'street'>][];
 }
 
 export interface LaneArm {
@@ -119,6 +144,8 @@ export interface LaneBuild {
   widenings: { edge: string; end: StripEnd; from: number; to: number }[];
   /** What the width step settled (P1-046): tapers at junction ends and whole edges, with the rounds it took. */
   widthFixes: { tapers: WidthTaper[]; whole: (WidthFixed & { edge: string })[]; rounds: number; left: number };
+  /** What the rounds of this build settled (LaneModelInput.settled of a later build on a larger graph, P2-243). */
+  settled?: SettledLanes;
   /** Roads that took the lane count they would have tapered to (too short for the taper). */
   fitted: { edge: string; lanes: number }[];
   /** U-turns and other turns the rules or the radius left out, and turns kept under the radius because a lane has no other way on. */
@@ -235,6 +262,8 @@ export interface NetCtx {
   widthBlocked: Set<string>;
   /** How often the width step settled each edge whole (kept over rounds). */
   widthSettles: Map<string, number>;
+  /** Edges another build settled (LaneModelInput.settled): the width step leaves them as they are. */
+  frozen: ReadonlySet<string>;
   /** Turn restrictions on graph edges (turns.ts mapRestrictions), the same every round. */
   turnRules: readonly MappedRestriction[];
   turnReport: RestrictionReport;

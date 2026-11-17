@@ -1,28 +1,21 @@
-// Lane links of the frame tile set, mended by rule (P2-193). The lane graph of a bake names what follows each lane
-// (`next` at the far end, `back` at the near end of a lane both ways). Two kinds of link were missing or wrong in
-// the tiles, and the lanes behind them were cut off from the rest:
+// Lane links of the tile set, mended by rule (P2-193) before the tiles are cut. The lane graph of a bake names what
+// follows each lane (`next` at the far end, `back` at the near end of a lane both ways). Links that are missing or
+// wrong cut the lanes behind them off from the rest:
 //   1. a link the wrong way: where the one lane of a narrow street meets a two-lane section, the lane graph named
 //      the lane that arrives there, not the lane that leaves (roads/laneout.ts `follow` pairs the joint's lanes
 //      without their sense). Rule: a link names a lane that starts where the link stands; a link onto a one-way lane
 //      that ends there moves to the lanes of the same strip that start there.
-//   2. a join with other lane counts: where a pilot road goes on as a frame road with more or fewer lanes, lane
-//      ends lie up to a lane width apart and the 1.2 m link of merge.ts found nothing. Rule: at the pilot outline
-//      every lane that ends with nothing after it names the nearest lane of the other bake that starts beside it and
-//      runs the same way, and every lane that starts there with nothing before it is named by the nearest lane that
-//      ends beside it.
-//   3. a join on a junction box: where the pilot's road end was swallowed into a junction of the pilot bake (or its
-//      lanes start some metres inside the outline), the frame lanes stop at the box and no junction path leads on.
-//      Rule: a link path is drawn from every such frame lane to every lane that leaves that junction, and from every
-//      lane that enters it to every frame lane that starts there (never back along the road it came on); with no
-//      junction, to the lane that starts straight ahead within 35 m.
-//   4. a turn-back where a divided road stops: where a carriageway arrives at a junction and every path on leads into
+//   2. a turn-back where a divided road stops: where a carriageway arrives at a junction and every path on leads into
 //      a road the design shuts (or it has none), and the other carriageway of the road leaves that junction, the
 //      design turns back there (ROAD_RULES.md 22.6: "a turn-back where the two carriageways of a divided road meet
 //      and the road stops"; its network has a turn at every node). Rule: a link path through the junction from each
 //      such lane to the lanes that leave it the other way within 45 m, and into a leaving lane nothing open leads
 //      into, from the lanes that arrive the other way. Needs `open` (which lanes the design leaves open to a car).
-// The pilot's own files are never changed: in the frame tile folder a pilot tile whose lanes got a link is written
-// with a new header only (every array byte for byte). Pure.
+//   3. a join listed by hand (roads/grey_repairs.json `joins`): one link path each.
+// Until P2-243 the tile set was made of two bakes, and two more rules joined the lanes of the pilot bake and the
+// frame bake across the pilot outline (other lane counts at a join, a frame road that started on a pilot junction
+// box). The whole map is one lane model now: a pilot road and the road of the design that goes on from it are strips
+// that meet at a joint, linked by the lane model itself. Pure.
 
 export interface LinkLane {
   id: string;
@@ -40,20 +33,13 @@ export interface LinkLane {
   modes?: string[];
 }
 
-/** A place where a frame road starts on a pilot road end (world metres), with the pilot junction that swallowed the end, if one did. */
-export interface JoinSpot {
-  x: number;
-  z: number;
-  junction: string | null;
-}
-
-/** A link path the bake adds across a join: a junction path of its own, filed with the frame lane it serves. */
+/** A link path the rules add: a junction path of its own, filed with the lane it serves. */
 export interface BridgePath {
   id: string;
   of: string;
   from: string;
   to: string;
-  /** The frame lane piece whose tile holds the path. */
+  /** The lane piece whose tile holds the path. */
   with: string;
   junction: string;
   cls: string;
@@ -75,31 +61,20 @@ export interface LinkMend {
   changed: Map<string, LinkChange>;
   /** Links moved off a lane that arrives onto the lanes that leave: [lane, wrong, right...]. */
   turned: string[][];
-  /** Links made across the pilot outline: [from, to, metres apart]. */
-  joined: [string, string, number][];
   /** Wrong-way links with no lane of that strip leaving there (dropped). */
   dropped: [string, string][];
-  /** Link paths added at joins on a junction box or across a gap. */
+  /** Link paths added: turn-backs (jt...) and the joins listed by hand (jr...). */
   bridges: BridgePath[];
   /** Joins listed by hand that found no lane at one of their ends (must be empty). */
   listedNotFound: string[];
 }
 
-/** A frame lane end this near a join spot belongs to that join; a link path reaches this far (m). */
-const SPOT_M = 15;
-const BRIDGE_M = 35;
-/** Through a junction box of the pilot a link path reaches this far (m): a box that swallowed a short road is long. */
-const BOX_M = 60;
 /** The two carriageways of a divided road meet at a junction within this (m). */
 const TURN_BACK_M = 45;
 /** A lane end this near (m) is the end the link stands at. */
 const AT_M = 3;
 /** Lanes of one strip start within this of a link's place (m). */
 const STRIP_START_M = 6;
-/** Across a join: lane ends beside each other within this along the road and across it, and in height (m). */
-const JOIN_ALONG_M = 2.5;
-const JOIN_ACROSS_M = 7;
-const JOIN_HEIGHT_M = 0.5;
 
 type P = [number, number];
 const startOf = (l: LinkLane): P => [l.pts[0] as number, l.pts[2] as number];
@@ -120,10 +95,6 @@ const stripName = (l: LinkLane): string | null => {
   return m ? (m[1] as string) : null;
 };
 
-/**
- * The links to change. `side` tells the two bakes apart (the pilot's lanes and the frame's): a join is only made
- * between lanes of different sides. The lanes are not changed; apply `changed` to the tiles.
- */
 /** A join listed by hand (roads/grey_repairs.json `joins`): a link path from the lane that ends nearest `from` to the lane that starts nearest `to`, world x and z. */
 export interface ListedJoin {
   from: [number, number];
@@ -134,7 +105,8 @@ export interface ListedJoin {
 /** A listed join finds its lane ends within this (m). */
 const LISTED_M = 10;
 
-export function mendLinks(lanes: readonly LinkLane[], side: (l: LinkLane) => string, spots: readonly JoinSpot[] = [], open: ((id: string) => boolean) | null = null, listed: readonly ListedJoin[] = []): LinkMend {
+/** The links to change. The lanes are not changed; apply `changed` to them before the tiles are cut. */
+export function mendLinks(lanes: readonly LinkLane[], open: ((id: string) => boolean) | null = null, listed: readonly ListedJoin[] = []): LinkMend {
   const work = lanes.map((l) => ({ ...l, next: l.next.slice(), ...(l.back ? { back: l.back.slice() } : {}) }));
   const ids = new Map<string, number>();
   work.forEach((l, i) => ids.set(l.id, i));
@@ -180,27 +152,8 @@ export function mendLinks(lanes: readonly LinkLane[], side: (l: LinkLane) => str
     fix(l.next, endOf(l));
     if (l.back) fix(l.back, startOf(l));
   });
-  // 2. joins across the outline
-  const joined: [string, string, number][] = [];
-  const CELL = 20;
-  const cells = new Map<string, number[]>();
+  // where a vehicle leaves and enters every lane piece
   const lanesOnly = work.map((_, i) => i).filter((i) => (work[i] as LinkLane).kind === 'lane');
-  for (const i of lanesOnly) {
-    for (const p of [startOf(work[i] as LinkLane), endOf(work[i] as LinkLane)]) {
-      const k = `${Math.floor(p[0] / CELL)},${Math.floor(p[1] / CELL)}`;
-      const c = cells.get(k);
-      if (c) {
-        if (!c.includes(i)) c.push(i);
-      } else cells.set(k, [i]);
-    }
-  }
-  const nearIdx = (p: P): number[] => {
-    const out = new Set<number>();
-    const cx = Math.floor(p[0] / CELL);
-    const cz = Math.floor(p[1] / CELL);
-    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const i of cells.get(`${cx + a},${cz + b}`) ?? []) out.add(i);
-    return [...out].sort((a, b) => a - b);
-  };
   interface End { at: P; y: number; dir: P; list: string[] | null; lane: number }
   /** Where a vehicle leaves a lane piece: its far end, and the near end of a lane both ways. */
   const leaves = (i: number): End[] => {
@@ -226,68 +179,8 @@ export function mendLinks(lanes: readonly LinkLane[], side: (l: LinkLane) => str
     }
     return out;
   };
-  const gap = (dep: End, arr: End): number => {
-    const vx = arr.at[0] - dep.at[0];
-    const vz = arr.at[1] - dep.at[1];
-    const along = Math.abs(vx * dep.dir[0] + vz * dep.dir[1]);
-    const across = Math.abs(-vx * dep.dir[1] + vz * dep.dir[0]);
-    if (along > JOIN_ALONG_M || across > JOIN_ACROSS_M || Math.abs(arr.y - dep.y) > JOIN_HEIGHT_M) return Infinity;
-    if (dep.dir[0] * arr.dir[0] + dep.dir[1] * arr.dir[1] < 0.7) return Infinity;
-    return along + across;
-  };
   const firstId = (i: number): string => (work[(groups.get((work[i] as LinkLane).of) as number[])[0] as number] as LinkLane).id;
-  for (const i of lanesOnly) {
-    const l = work[i] as LinkLane;
-    for (const dep of leaves(i)) {
-      if (!dep.list || dep.list.length) continue;
-      let best = -1;
-      let bd = Infinity;
-      for (const j of nearIdx(dep.at)) {
-        if (side(work[j] as LinkLane) === side(l)) continue;
-        for (const arr of enters(j)) {
-          const d = gap(dep, arr);
-          if (d < bd) {
-            bd = d;
-            best = j;
-          }
-        }
-      }
-      if (best < 0) continue;
-      dep.list.push(firstId(best));
-      touched.add(i);
-      joined.push([l.id, (work[best] as LinkLane).id, Math.round(bd * 100) / 100]);
-    }
-  }
-  // a lane that starts at a join with nothing before it: the nearest lane of the other bake that ends beside it
-  const named = new Set<string>();
-  for (const l of work) {
-    for (const n of l.next) named.add(n);
-    for (const n of l.back ?? []) named.add(n);
-  }
-  for (const i of lanesOnly) {
-    const l = work[i] as LinkLane;
-    if (l.back || l.part !== 0 || named.has(l.id)) continue;
-    const arr = enters(i)[0];
-    if (!arr) continue;
-    let best: End | null = null;
-    let bd = Infinity;
-    for (const j of nearIdx(arr.at)) {
-      if (side(work[j] as LinkLane) === side(l)) continue;
-      for (const dep of leaves(j)) {
-        const d = gap(dep, arr);
-        if (d < bd) {
-          bd = d;
-          best = dep;
-        }
-      }
-    }
-    if (!best || !best.list || best.list.includes(l.id)) continue;
-    best.list.push(l.id);
-    touched.add(best.lane);
-    named.add(l.id);
-    joined.push([(work[best.lane] as LinkLane).id, l.id, Math.round(bd * 100) / 100]);
-  }
-  // 3. link paths at joins on a junction box or across a gap
+  // link paths: a curve from the end of one lane to the start of another
   const bridges: BridgePath[] = [];
   const curve = (a: End, b: End): number[] => {
     const L = dist(a.at, b.at);
@@ -303,79 +196,7 @@ export function mendLinks(lanes: readonly LinkLane[], side: (l: LinkLane) => str
     }
     return out;
   };
-  spots.forEach((spot, si) => {
-    const at: P = [spot.x, spot.z];
-    const near = nearIdx(at).filter((i) => side(work[i] as LinkLane) === 'frame');
-    // the frame lanes that stop here with nothing after them, and the ones that start here with nothing before
-    const stops: End[] = [];
-    const starts: End[] = [];
-    for (const i of near) {
-      for (const dep of leaves(i)) if (dep.list && dep.list.length === 0 && dist(dep.at, at) < SPOT_M) stops.push(dep);
-      const l = work[i] as LinkLane;
-      if (!l.back && l.part === 0 && !named.has(l.id)) for (const arr of enters(i)) if (dist(arr.at, at) < SPOT_M) starts.push(arr);
-    }
-    if (!stops.length && !starts.length) return;
-    // the other bake's lanes that leave from here and that arrive here
-    let outs: End[] = [];
-    let ins: End[] = [];
-    if (spot.junction) {
-      const paths = work.map((_, i) => i).filter((i) => (work[i] as LinkLane).kind === 'path' && (work[i] as LinkLane).junction === spot.junction);
-      const pathIds = new Set(paths.map((i) => (work[i] as LinkLane).id));
-      const outSet = new Set<number>();
-      for (const i of paths) for (const nx of (work[i] as LinkLane).next) {
-        const j = ids.get(nx);
-        if (j !== undefined && (work[j] as LinkLane).kind === 'lane') outSet.add(j);
-      }
-      outs = [...outSet].sort((a, b) => a - b).flatMap((j) => enters(j).slice(0, 1));
-      work.forEach((l, i) => {
-        if (l.kind !== 'lane') return;
-        if (l.next.some((x) => pathIds.has(x))) ins.push(...leaves(i).filter((d) => d.list === l.next));
-        else if (l.back?.some((x) => pathIds.has(x))) ins.push(...leaves(i).filter((d) => d.list === l.back));
-      });
-    } else {
-      const cx = Math.floor(at[0] / CELL);
-      const cz = Math.floor(at[1] / CELL);
-      const around = new Set<number>();
-      for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (const i of cells.get(`${cx + a},${cz + b}`) ?? []) if (side(work[i] as LinkLane) !== 'frame') around.add(i);
-      const list = [...around].sort((a, b) => a - b);
-      outs = list.flatMap((j) => enters(j));
-      ins = list.flatMap((j) => leaves(j));
-    }
-    const ok = (dep: End, arr: End): boolean => {
-      const vx = arr.at[0] - dep.at[0];
-      const vz = arr.at[1] - dep.at[1];
-      const d = Math.hypot(vx, vz);
-      if (d < 0.5 || d > (spot.junction ? BOX_M : BRIDGE_M) || Math.abs(arr.y - dep.y) > 1.5) return false;
-      const dot = dep.dir[0] * arr.dir[0] + dep.dir[1] * arr.dir[1];
-      // never back along the road it came on; with no junction only straight ahead
-      if (spot.junction) return dot > -0.7 && vx * dep.dir[0] + vz * dep.dir[1] > -2;
-      return dot > 0.7 && vx * dep.dir[0] + vz * dep.dir[1] > 0 && Math.abs(-vx * dep.dir[1] + vz * dep.dir[0]) < JOIN_ACROSS_M;
-    };
-    let n = 0;
-    const add = (dep: End, arr: End, frameLane: number): void => {
-      const from = work[dep.lane] as LinkLane;
-      const to = work[arr.lane] as LinkLane;
-      if (!dep.list) return;
-      const of = `jx${si}.${n++}`;
-      const id = `${of}:0`;
-      const modes = (from.modes ?? []).filter((m) => (to.modes ?? []).includes(m));
-      bridges.push({ id, of, from: from.id, to: firstId(arr.lane), with: (work[frameLane] as LinkLane).id, junction: spot.junction ?? `join${si}`, cls: from.cls ?? '', widthM: from.widthM ?? 3.5, layer: from.layer ?? 0, modes, pts: curve(dep, arr) });
-      dep.list.push(id);
-      touched.add(dep.lane);
-      named.add(to.id);
-    };
-    for (const dep of stops) {
-      const cands = outs.filter((arr) => ok(dep, arr));
-      if (spot.junction) for (const arr of cands) add(dep, arr, dep.lane);
-      else if (cands.length) add(dep, cands.sort((a, b) => dist(dep.at, a.at) - dist(dep.at, b.at))[0] as End, dep.lane);
-    }
-    for (const arr of starts) {
-      const cands = ins.filter((dep) => ok(dep, arr));
-      if (spot.junction) for (const dep of cands) add(dep, arr, arr.lane);
-      else if (cands.length) add(cands.sort((a, b) => dist(a.at, arr.at) - dist(b.at, arr.at))[0] as End, arr, arr.lane);
-    }
-  });
-  // 4. turn-backs where a divided road stops at a junction
+  // 2. turn-backs where a divided road stops at a junction
   if (open) {
     const byJunction = new Map<string, number[]>();
     work.forEach((l, i) => {
@@ -451,7 +272,7 @@ export function mendLinks(lanes: readonly LinkLane[], side: (l: LinkLane) => str
       }
     }
   }
-  // 5. joins listed by hand: one link path each, from every lane that ends at `from` to every lane that starts at `to`
+  // 3. joins listed by hand: one link path each, from every lane that ends at `from` to every lane that starts at `to`
   const notFound: string[] = [];
   listed.forEach((j, k) => {
     const deps = lanesOnly.flatMap((i) => leaves(i)).filter((d) => dist(d.at, j.from) < LISTED_M);
@@ -477,55 +298,5 @@ export function mendLinks(lanes: readonly LinkLane[], side: (l: LinkLane) => str
     const l = work[i] as LinkLane;
     changed.set(l.id, { next: l.next, ...(l.back ? { back: l.back } : {}) });
   }
-  return { changed, turned, joined, dropped, bridges, listedNotFound: notFound };
-}
-
-/**
- * A KTL1 tile with the links of some of its lanes replaced: only the header is written again (the arrays after it
- * are addressed from the header's end and stay byte for byte). Returns null when no lane of the tile is in `changed`.
- */
-export function patchLaneLinks(bytes: Uint8Array, changed: ReadonlyMap<string, LinkChange>): Uint8Array | null {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const headLen = view.getUint32(8, true);
-  let text = '';
-  for (let i = 0; i < headLen; i++) text += String.fromCharCode(bytes[12 + i] as number);
-  const header = JSON.parse(text) as { lanes?: { list?: { id: string; next: string[]; back?: string[]; modes?: string[] }[] } };
-  let n = 0;
-  for (const l of header.lanes?.list ?? []) {
-    const c = changed.get(l.id);
-    if (!c) continue;
-    l.next = c.next;
-    if (c.back !== undefined && l.back !== undefined) l.back = c.back;
-    if (c.modes) l.modes = c.modes;
-    n++;
-  }
-  if (n === 0) return null;
-  // the codec's own header text: no character past ASCII, padded to four bytes
-  let json = JSON.stringify(header).replace(/[\u0080-\uffff]/g, (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, '0')}`);
-  while (json.length % 4 !== 0) json += ' ';
-  const out = new Uint8Array(12 + json.length + (bytes.length - 12 - headLen));
-  out.set(bytes.subarray(0, 8), 0);
-  new DataView(out.buffer).setUint32(8, json.length, true);
-  for (let i = 0; i < json.length; i++) out[12 + i] = json.charCodeAt(i) & 0xff;
-  out.set(bytes.subarray(12 + headLen), 12 + json.length);
-  return out;
-}
-
-/** The lanes of a KTL1 tile in world metres, read from its header and lane points only (no mesh is decoded). */
-export function readTileLanes(bytes: Uint8Array): LinkLane[] {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const headLen = view.getUint32(8, true);
-  let text = '';
-  for (let i = 0; i < headLen; i += 8192) text += String.fromCharCode(...bytes.subarray(12 + i, 12 + Math.min(headLen, i + 8192)));
-  const header = JSON.parse(text) as { origin: [number, number, number]; lanes?: { pts: number; list?: (Omit<LinkLane, 'pts'> & { start: number; count: number })[] } };
-  const base = 12 + headLen + (header.lanes?.pts ?? 0);
-  const [ox, oy, oz] = header.origin;
-  return (header.lanes?.list ?? []).map((l) => {
-    const pts: number[] = [];
-    for (let i = 0; i < l.count; i++) {
-      const at = base + (l.start + i) * 12;
-      pts.push(Math.round((ox + view.getFloat32(at, true)) * 1000) / 1000, Math.round((oy + view.getFloat32(at + 4, true)) * 1000) / 1000, Math.round((oz + view.getFloat32(at + 8, true)) * 1000) / 1000);
-    }
-    return { id: l.id, of: l.of, part: l.part, kind: l.kind, next: l.next, ...(l.back ? { back: l.back } : {}), pts, ...(l.junction ? { junction: l.junction } : {}), ...(l.cls !== undefined ? { cls: l.cls } : {}), ...(l.widthM !== undefined ? { widthM: l.widthM } : {}), ...(l.layer !== undefined ? { layer: l.layer } : {}), ...(l.modes ? { modes: l.modes } : {}) };
-  });
+  return { changed, turned, dropped, bridges, listedNotFound: notFound };
 }
