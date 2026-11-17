@@ -610,3 +610,4 @@
 {"id":"mmwkqe4f6","ts":"2026-11-17T13:31:37.314Z","text":"I can we can go with the faster option.","source":"terminal"}
 {"id":"mmwkqehk4","ts":"2026-11-17T13:31:54.340Z","text":"Make this change and now tell me the updated ETA in a table.","source":"terminal"}
 {"id":"mmwkqeq3l","ts":"2026-11-17T13:32:05.409Z","text":"Also, I feel after the bake, what's our plan of number of builders and verifier?","source":"terminal"}
+{"id":"mmwkqg3zd","ts":"2026-11-17T13:33:10.057Z","text":"Yes, we can run that Sonnet verifier. If you think Sonnet can get the job done.","source":"terminal"}
