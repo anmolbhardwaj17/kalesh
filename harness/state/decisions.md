@@ -1244,3 +1244,7 @@ By: builder, P2-218.
 Decision: the grey test's strict bar is the skeleton (STAGE4_GREY_TEST.md "Skeleton now, finish later"): the map connected, ramps, flyovers, bridges and tunnels drivable at the right height and slope, no holes in the road or ground you drive or walk on, the river and ground baked right in one bake, end to end 12 to 15 min. Finish work (road surface, road sides, flyover undersides and pillars, real rails, closure placement and look, access posts, small steps and kerb bumps, see-only cracks, side boundaries) is parked in DEFERRED.md. Changes: P2-218 wraps up with what it has; P2-243 keeps the bake, the river, the join and one ground, drops A01 and A02 step shots; P2-241 becomes a quick check that no wall is missing where a car could leave the world; P2-232 passes on the skeleton bar and lists the rest as known spots; P2-234 is finish work after the handover. Anmol: "Okay, let's continue and apply these things properly."
 Why: rounds went into closure placement, barriers and small steps, which are finish work for a skeleton.
 By: orchestrator, owner's choice.
+## 2026-11-17: No time cap on the one bake (P2-243)
+Decision: P2-243 runs without a time cap until it meets its acceptance. The two-round rule still applies: a fault that survives two fix rounds gets a root cause check before a third. Anmol: "I don't want a cap. If the bake is the most important thing for the core of the game, and the skeleton, it should be done properly."
+Why: the one bake is the skeleton the rest of the game stands on.
+By: orchestrator, owner's words.
