@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:12:19.136Z",
+  "updated": "2026-11-17T07:12:26.178Z",
   "phases": [
     {
       "id": "P0",
@@ -8172,8 +8172,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Owner 2026-11-16: when building the ledger, extract every owner complaint and request inside the 32 tasks held behind P2-165 (India Gate fake water and paving direction, the waving flag, CP shop fronts, ads and roofline, CP stray railings, floating bushes, zigzag and double-row hedges, identical trees, flower colours, the far landmarks, North and South Block, vehicles, interiors, and the rest) into ledger classes with permanent test views, so none is lost when P2-166 rewrites those tasks.",
         "REPLAN 2026-11-16: dep on P2-084 removed for the same reason as P2-124 (a cycle with step 2 of the board). The ledger builds on benchmark_complaints.json from step 1, which is merged."
@@ -8181,7 +8181,8 @@
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 350,
-      "type": "tooling"
+      "type": "tooling",
+      "started": "2026-11-17T07:12:26.178Z"
     },
     {
       "id": "P2-134",
