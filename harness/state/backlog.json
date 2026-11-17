@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:12:26.178Z",
+  "updated": "2026-11-17T07:47:13.168Z",
   "phases": [
     {
       "id": "P0",
@@ -11553,6 +11553,32 @@
       "created": "2026-11-17T05:36:01.754Z",
       "type": "map",
       "model": "opus"
+    },
+    {
+      "id": "P2-233",
+      "phase": "P2",
+      "title": "Structure ramps no steeper than real Delhi: 4 percent on flyover, bridge and underpass approaches",
+      "desc": "Owner 2026-11-17 ('too steep, based on real life also'): real Delhi flyover approaches are about 3 to 4 percent (Indian urban flyover practice: 1 in 30 desirable, 1 in 25 at most). ROAD_RULES.md allows 5 to 8 percent and the least-length rule for structures in blended ground builds each ramp at the class's largest grade, so compressed structures come out steeper than real. Rule change: any approach of a flyover, bridge, underpass or tunnel is at most 4 percent (4.5 percent only where the warp leaves no room, each listed with its reason); the least length of a structure uses 4 percent. Apply in ROAD_RULES.md, the elevation solve limits and the bake gate, rerun the stitch chain and the frame bake, and list every approach with its largest local grade before and after.",
+      "accept": [
+        "Every structure approach: largest local grade (over 20 m) at most 4 percent, or at most 4.5 with a listed reason; the before and after lists printed",
+        "ROAD_RULES.md and the solver limit say 4 percent for structure approaches; a bake gate fails over the limit (test)",
+        "grey_structures driven once at the end with 0 blocked; stitch chain green",
+        "typecheck, npm test and verify --quick green",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [
+        "P2-231"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T07:47:13.164Z",
+      "type": "map"
     }
   ]
 }
