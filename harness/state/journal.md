@@ -1789,3 +1789,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 18:02 [P2-243] start (attempt 1): One bake for the whole map: the pilot goes through the frame stage, no tile written by two bakes
 - 2026-11-17 18:02 [P2-239] start (attempt 1): Mehmaanpur deck ends and the NH-48 far foot (S012) redrawn in the road map
 - 2026-11-17 18:18 mentor message mmwkou02g handled: P2-218 is finished and merged; its first round ran on Opus, the second on Fable, so anything still showing it as running is stale. The grey test is grey for the new roads; the centre keeps its signed look, and the shots are taken in the real game engine.
+- 2026-11-17 18:27 mentor message mmwkp5oec handled: Yes: the centre's current look is a stand-in. All 82 zones are blockout today; each is rebuilt zone by zone and only becomes final through the independent judge. Pieces that pass may be kept, the rest is replaced.
