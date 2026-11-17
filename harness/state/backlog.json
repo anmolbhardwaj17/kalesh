@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T09:57:36.514Z",
+  "updated": "2026-11-17T09:57:39.614Z",
   "phases": [
     {
       "id": "P0",
@@ -11152,7 +11152,8 @@
       "notes": [
         "Stopped by the orchestrator a few minutes in so the owner could clear the session; nothing changed in the tree. Start it fresh with a new brief.",
         "Correction: the stopped run had made progress (auto unreached pieces 132 to 27; edge layer strip and closure placement changes, tiles and fixtures touched). Saved as a WIP commit on task/P2-218-grey-edges-finish. Next step it was on: rerun the edge layer with the strip and closure-placement changes. RESUME from that commit.",
-        "Round 1 (Opus, commit 696d2cea): shut roads reached 40 to 0 lanes in every mode (2 m sliver between closure and mouth gate; cutAtBarriers drops parts under SLIVER_M 8 m); unplaced closures 34 to 22; blocks car 71, auto 78, two-wheeler 79, equal to byDesign; 0 bare stubs. Left: fault groups car 4, auto 9, two-wheeler 11 caused by 100 pilot strips baked one-way where the design is two-way (decisions.md 2026-11-17: move rule 21.5 into one shared function used by stitch and pilot graph; no live read of final_network.json). Then one pilot rebake with the P2-231 rail patch, frame bake twice, edge layer, 22 unplaced closures, A01/A02, CA07/CA10, grey_spot S017/S018, grey_core_drive and grey_edges_push. No bake made yet: tiles_frame index 1657614b827777 is not final."
+        "Round 1 (Opus, commit 696d2cea): shut roads reached 40 to 0 lanes in every mode (2 m sliver between closure and mouth gate; cutAtBarriers drops parts under SLIVER_M 8 m); unplaced closures 34 to 22; blocks car 71, auto 78, two-wheeler 79, equal to byDesign; 0 bare stubs. Left: fault groups car 4, auto 9, two-wheeler 11 caused by 100 pilot strips baked one-way where the design is two-way (decisions.md 2026-11-17: move rule 21.5 into one shared function used by stitch and pilot graph; no live read of final_network.json). Then one pilot rebake with the P2-231 rail patch, frame bake twice, edge layer, 22 unplaced closures, A01/A02, CA07/CA10, grey_spot S017/S018, grey_core_drive and grey_edges_push. No bake made yet: tiles_frame index 1657614b827777 is not final.",
+        "From P2-148: tools/bake/report/pilot_timing.test.mjs fails on a cached 645.9 s pilot bake timing (600 s budget) taken under load from other lanes; the pilot rebake here rewrites it: run it with the machine as quiet as possible, and say the timing in the report."
       ],
       "created": "2026-11-16T15:42:03.601Z",
       "model": "fable",
