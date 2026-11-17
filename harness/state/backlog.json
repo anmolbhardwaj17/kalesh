@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T21:27:49.627Z",
+  "updated": "2026-11-17T21:28:30.840Z",
   "phases": [
     {
       "id": "P0",
@@ -11973,7 +11973,9 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "The 20 percent decision is recorded (decisions.md 2026-11-18): retime design legs to driven routes, never a faster auto; this task re-measures once on the final bake and records the new median."
+      ],
       "created": "2026-11-17T13:31:43.582Z",
       "type": "map"
     },
