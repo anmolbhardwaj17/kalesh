@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T00:20:35.584Z",
+  "updated": "2026-11-17T04:02:42.340Z",
   "phases": [
     {
       "id": "P0",
@@ -9886,20 +9886,30 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-16: the grey test's main goal is terrain by altitude, how the roads sit on it, and travel times. Include the terrain itself: the one ground across the whole frame (the Ridge, Raisina Hill, the floodplain and bunds, the Aravalli rise) with no steps or seams, the open off-road ground of P2-215 drivable by off-road car and walkable, and slopes on tracks within limits; a few drives across open ground.",
         "From P2-191: 26 junctions where a level 1 or -1 piece still ends at a ground junction (LEVEL_JUNCTIONS_KNOWN in roads_stitch_fixes.mjs) each need a ramp piece like T28; the worst are the Mehmaanpur deck ends and the Moti Bagh deck R0262 (still starts in the air). Also junction paths within a wheel's width of corner kerbs (Mori Gate roundabout, the Qutab Road hairpin jf4887) and lane paths on no road face (926 m, jf10287 428 m). Close them with the heights work.",
         "From P2-190: the rail fix removed every road dip under rail bridges, including the real ones the design keeps: the Minto Bridge underpass and the Tilak Bridge underpass (STAGE1 flood points, monsoon state) and any other underpass in final_network.json or the design. Bring each designed underpass back as a proper underpass (walls, drainage, clearance), while undesigned dips stay gone. Also from P2-190: feed rail lines to the frame's elevation solve through railBridgeLevel; one unnamed deck at Kashmere Gate (2155, -4993) now at 7.0 m. From P2-193: the roadUnderGround check found 53 points (5 to 7 m deep at world 1676..1720,1572..1790; -62..-50,-2856..-2848; 2000..2382,160..250; 5 to 11 cm at pilot edges near -960..-884,-1034..-888 and -118..-82,-122..-82).",
         "Paused by the owner 2026-11-16 23:15 (Fable limit near). Work is uncommitted in the main checkout on task/P2-192-heights-terrain; it was adding a test for the designed underpass rule to the rail bridge tests and waiting on grey_structures bake tests. Resume the same agent with 'continue' after the reset.",
-        "From P2-200: a real ground crack about 1.3 m wide between two ground surfaces runs diagonally through world (-5999, 4911), tile -24_19 by NH-48, with no face and no collider. Fix it and add a bake gate for ground gaps inside the edge. The frame ground also visibly ends past the edge from the air (backdrop ring not built yet)."
+        "From P2-200: a real ground crack about 1.3 m wide between two ground surfaces runs diagonally through world (-5999, 4911), tile -24_19 by NH-48, with no face and no collider. Fix it and add a bake gate for ground gaps inside the edge. The frame ground also visibly ends past the edge from the air (backdrop ring not built yet).",
+        "partial over the lane limit (--force), lane map already had P2-193, P2-200"
       ],
       "created": "2026-11-16T04:26:16.995Z",
       "model": "fable",
       "order": 50,
       "type": "map",
-      "started": "2026-11-16T16:33:47.084Z"
+      "started": "2026-11-16T16:33:47.084Z",
+      "partial": {
+        "at": "2026-11-17T00:56:12.871Z",
+        "reason": "Crack filled with a gap gate, underpasses walled, no holes, drive and edges pass; grey_structures has 14 drives blocked by road map faults and 18 slow climbs (P2-230)",
+        "followup": "P2-230",
+        "lane": "map",
+        "forced": true
+      },
+      "done": "2026-11-17T00:56:12.871Z",
+      "commit": "971fbf47"
     },
     {
       "id": "P2-193",
@@ -9966,15 +9976,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Orchestrator 2026-11-17: P2-195 (every mission leg timed, the travel budget check) is merged into this task so one set of drives measures both; run the long drives once at the end."
       ],
       "created": "2026-11-16T04:26:16.995Z",
       "model": "opus",
       "order": 70,
-      "type": "map"
+      "type": "map",
+      "started": "2026-11-17T00:56:33.508Z"
     },
     {
       "id": "P2-195",
@@ -10139,7 +10150,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "partial",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-16: roads only; fly mode over the road network with the place list as labels, no blocks.",
@@ -10157,10 +10168,13 @@
         "reason": "Places, map key, buildings key and precision pass; grey_no_holes fails on a 1.3 m ground crack (tile -24_19, to P2-192) and 4 long frames (P2-226)",
         "followup": "P2-226",
         "lane": "map",
-        "forced": true
+        "forced": true,
+        "closedAt": "2026-11-17T00:56:15.851Z",
+        "closeSummary": "Closed: places, map key, buildings key, precision passed; grey_no_holes now ok (0 holes) after P2-192 filled the crack and P2-226/P2-228 fixed stalls and memory."
       },
       "done": "2026-11-16T18:18:18.972Z",
-      "commit": "660bc3ee"
+      "commit": "660bc3ee",
+      "closed": "2026-11-17T00:56:15.851Z"
     },
     {
       "id": "P2-201",
@@ -11352,6 +11366,63 @@
       "created": "2026-11-16T22:58:22.038Z",
       "model": "opus",
       "type": "tooling"
+    },
+    {
+      "id": "P2-230",
+      "phase": "P2",
+      "title": "Road map repair: 14 blocked flyover and underpass drives, slow climbs and the last seams",
+      "desc": "From P2-192 grey_structures (72 of 89 driven): ramp pieces where a level piece ends at a ground junction block 14 drives: S008 ISBT, S013 NH-48 R0109, S017 and S018 Loha Pul at Kashmere Gate, S027 and S071 Lala Lajpat Rai Path, S041 Nizamuddin bridge, S044 and S046 Moti Bagh, S059 AIIMS R0256, S016 beside the Oberoi flyover (branches 1 to 3 m apart side by side); S038 R0636 (road ends, lane goes on); S060, S063, S065 Terminal 3 underpass loops (tight turns). Repair in the stitch (harness/design/map/tools/roads_stitch_fixes.mjs), rerun the stitch chain and its checks, rebake. 18 climbs under 30 km/h on 2.6 to 5.2 percent ramps (worst S037, S020): find the cause (height steps at merges) and fix by rule. Last seams: the island south of the Tilak junction (about 1770,-1020), the rail bed at Minto Bridge (244 pairs 0.3 to 0.6 m), the CP basement ramp (-19,-2877), the corner at 1702,-957; then make the seam check a bake gate. Iterate with grey_spot; run grey_structures once at the end.",
+      "accept": [
+        "grey_structures: 89 of 89 driven both ways, 0 blocked; the auto holds 30 km/h or more up every ramp (slowest five listed)",
+        "Seam check is a bake gate reading 0; the stitch chain checks stay green (0 loose ends, 0 same-level crossings)",
+        "Before and after shots of three repaired sites read by the orchestrator",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-17T00:56:09.723Z",
+      "model": "fable",
+      "type": "map",
+      "started": "2026-11-17T00:56:29.632Z"
+    },
+    {
+      "id": "P2-231",
+      "phase": "P2",
+      "title": "Road map repair 2: pilot rebake for Loha Pul, the last seams and the seam gate, Terminal 3 spot proof, the LLR corner kerb, slow climbs",
+      "desc": "Left by P2-230 (frame batch merged, frame 15b3da885c4f28). One pilot rebake: (1) Loha Pul at Kashmere Gate (2152,-4997): the rail bed is 0.7 m over the road deck and the rail bridge end wall blocks S017 and S018; default (notice N24, owner may change it): rail on an upper deck 7 m over the road; (2) the four seams: dead ends in a cut get an end wall in freewalls.ts, island nose at 1702,-957, Tilak island about 1770,-1020, Minto rail bed pairs, CP basement ramp -19,-2877; then the seam check becomes a bake gate reading 0; (3) the side by side rule (besidearms.ts) turned on in the pilot (19 of 300 cuts move, up to 1.65 m at 994,-5441); (4) the corner kerb 0.45 m across the lane at Lala Lajpat Rai Path (1698,2420, roads/junction.ts) blocking S016 beside; (5) Mehmaanpur slips moved 50 m north (T37 taken out in P2-230); (6) prove the six Terminal 3 drives with grey_spot (generator mended in P2-230); (7) slow climbs: 12 of 14 read 20.8 to 24.4 km/h on clean 2.6 to 4.6 percent ramps; check the auto's own hill speed on a plain test ramp first, fix the vehicle or the road by what that shows. Iterate with grey_spot; grey_structures once at the end.",
+      "accept": [
+        "grey_structures: every drive driven both ways, 0 blocked; the auto holds 30 km/h or more up every ramp, or the vehicle check shows the auto's own limit and that is recorded with numbers",
+        "Seam check is a bake gate reading 0; stitch chain green (0 loose ends, 0 same-level crossings)",
+        "Before and after shots of Loha Pul and two seams read by the orchestrator",
+        "pilot bake twice the same hash; coordinate tests green",
+        "typecheck, npm test and verify --quick green (commands and summary lines in the report)",
+        "Each criterion answered one by one with its scenario, test or shot and number",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T04:02:42.336Z",
+      "model": "fable",
+      "type": "map"
     }
   ]
 }
