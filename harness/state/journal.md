@@ -1484,3 +1484,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 11:06 [P2-194] partial: Driver, 149 routes and report done; on the old frame 33 drives stuck or fell (structures under repair), 26 with violations, auto pilot legs +30 percent (follow-up P2-232, lane map)
 - 2026-11-17 11:06 [P2-206] start (attempt 1): Grey test 15: the play copy with the grey map, and the owner's grey test page with the six questions [FORCED over open deps P2-204:todo: the page and play copy read report files; P2-204 fills the checks table later, the page shows whatever checks.json holds]
 - 2026-11-17 11:06 [P2-206] model: opus
+- 2026-11-17 11:15 mentor message mmwk9qysn handled: Mostly right; the structure is the cheap place to find road faults. Recommended trim: timing misses become notes not blockers, drives rerun once at the end, photo sweep only at ramps, flyover ends, tunnels and big junctions. Waiting for his yes.
