@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T06:10:15.312Z",
+  "updated": "2026-11-17T06:28:18.083Z",
   "phases": [
     {
       "id": "P0",
@@ -10350,12 +10350,13 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-16: roads only. The page covers driving and flying the road network, the timed drives, and the 10 to 15 close-look spots; no buildings.",
         "Orchestrator 2026-11-17: the page and play copy cover only what the roads-only grey test has: the keys (F8 fly, M places, N map, B buildings, T top view), measured drives against the design, the chase loop result, the checks table, and the six open questions with recommendations. No drives menu, colour modes, monsoon toggle or Metro fast travel (cut on 2026-11-16).",
-        "start forced over open deps P2-204:todo: the page and play copy read report files; P2-204 fills the checks table later, the page shows whatever checks.json holds"
+        "start forced over open deps P2-204:todo: the page and play copy read report files; P2-204 fills the checks table later, the page shows whatever checks.json holds",
+        "done forced over open deps P2-204:todo: the page reads checks.json when P2-204 writes it; nothing in P2-206 waits on it"
       ],
       "created": "2026-11-16T04:26:16.996Z",
       "model": "opus",
@@ -10369,9 +10370,20 @@
           "deps": [
             "P2-204:todo"
           ]
+        },
+        {
+          "at": "2026-11-17T06:28:18.057Z",
+          "cmd": "done",
+          "reason": "the page reads checks.json when P2-204 writes it; nothing in P2-206 waits on it",
+          "deps": [
+            "P2-204:todo"
+          ]
         }
       ],
-      "started": "2026-11-17T05:36:32.813Z"
+      "started": "2026-11-17T05:36:32.813Z",
+      "done": "2026-11-17T06:28:18.058Z",
+      "summary": "Play copy runs the grey map (--grey, --check-grey); /greytest page with how to play, keys, drives, chase, checks, walls, 15 spots with fly jumps, open questions and the six-question form to the inbox. vitest 1554, Godot 242, quick 13/13; shots read. Play copy rebuilt on the final bake at the end.",
+      "commit": "177add0a"
     },
     {
       "id": "P2-207",
