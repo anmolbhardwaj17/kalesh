@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T12:04:23.073Z",
+  "updated": "2026-11-17T12:04:26.186Z",
   "phases": [
     {
       "id": "P0",
@@ -11656,7 +11656,8 @@
       "notes": [
         "From P2-238: mend Tilak island and nose and the CP ramp by rule (thin-nose wall, dead-end wall) with fixture tests, not by spot; do the M02 and M03 sites first. Kashmere Gate median slots: 733 pairs, in medianfaces.",
         "Bend rule (MAP_REPAIR.md, 2026-11-17): kerb wedges where a fork became a junction and the Mehmaanpur slips can be straightened or moved in the design rather than fixed in the mesh; list each move in BENT_MAP.md.",
-        "Owner 2026-11-17 (replaces the earlier 'by rule' note): fix Tilak island and nose, the CP ramp and the Kashmere Gate median slots by hand at their listed spots; no new rule needed for one-off spots."
+        "Owner 2026-11-17 (replaces the earlier 'by rule' note): fix Tilak island and nose, the CP ramp and the Kashmere Gate median slots by hand at their listed spots; no new rule needed for one-off spots.",
+        "Owner 2026-11-17: this is finish work after the handover (STAGE4 'Skeleton now, finish later'); only items that stop a car or let it fall through come before."
       ],
       "created": "2026-11-17T07:58:08.750Z",
       "type": "map"
