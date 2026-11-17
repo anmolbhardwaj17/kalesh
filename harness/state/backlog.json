@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T22:45:23.943Z",
+  "updated": "2026-11-17T22:53:35.151Z",
   "phases": [
     {
       "id": "P0",
@@ -10506,14 +10506,17 @@
       "agent": "planner",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-16T04:28:11.635Z",
       "order": 220,
       "type": "planner",
       "model": "opus",
-      "started": "2026-11-17T22:33:07.267Z"
+      "started": "2026-11-17T22:33:07.267Z",
+      "done": "2026-11-17T22:53:35.134Z",
+      "summary": "GAME.md 12 districts and block data, Metro and trip skip RELEASE Act 2, travel rules, interiors, monsoon, dropped places removed; DELHI_WORLD and TECH layout warp, one bake inputs, edge, map box 14.58 x 14.38 km, farthest point 10.88 km; milestones places 0 mismatches of 67 (check script); READ_MAP Final map; DEFERRED updated. Self-checked. PR 176 merged.",
+      "commit": "1fba8cc5"
     },
     {
       "id": "P2-209",
