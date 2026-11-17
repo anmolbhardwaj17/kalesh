@@ -1263,3 +1263,6 @@ By: orchestrator from builder P2-239.
 ## 2026-11-17: Owner accepts the open defaults (notices N26, N27, N28)
 Decision: Anmol cleared the three notices: "I guess we can clear those, right? I'm okay with them." Accepted: vehicles judged on the blocks the design gives them a road to (N26); the Fable run of P2-243 (N27); Mehmaanpur slips 60 m north of the real ones (N28, bend rule).
 By: orchestrator, owner's words.
+## 2026-11-17: One builder plus one verifier from now
+Decision: the one builder plus one verifier mode starts now, not at the grey handover (only P2-243 runs; the rest of the grey path is sequential anyway). Anmol: "it's just one builder and one verifier from now onwards ... after that, all the flow is like that."
+By: orchestrator, owner's words.
