@@ -1252,3 +1252,7 @@ By: orchestrator, owner's words.
 Decision: accepted the builder's test change: a mover more than 3 m above or below a barrier's height is counted "other level", not "passed through" (the Pragati tunnel steel door C2074 had every mover standing on the road 6.7 m above it). Three closures (C0268, C0401, C2074) had their way in turned round. Chandni Chowk stays shut to two-wheelers in the pilot while the design lets them through: finish work, parked.
 Why: a barrier can only stop what is on its level; the old judgement failed on a road passing over a tunnel wall.
 By: orchestrator from builder P2-218.
+## 2026-11-17: The final grey run is skeleton only; the timed trips follow as a report
+Decision: P2-232 runs every structure drive, end to end both ways, the chase loops both ways, the checks and the photo sweep (about 2 to 2.5 h). The other timed trips and the auto 20 percent decision run after the handover in their own task as a report. Anmol: "we can go with the faster option."
+Why: under the skeleton bar only end to end and the structure drives can fail; the other trips are a report.
+By: orchestrator, owner's choice.
