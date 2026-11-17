@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T06:45:51.233Z",
+  "updated": "2026-11-17T06:52:51.300Z",
   "phases": [
     {
       "id": "P0",
@@ -8150,7 +8150,7 @@
         "REPLAN 2026-11-16: dep on P2-084 removed for the same reason as P2-124 (a cycle with step 2 of the board). The ledger builds on benchmark_complaints.json from step 1, which is merged."
       ],
       "created": "2026-11-15T16:18:06.442Z",
-      "model": "sonnet",
+      "model": "opus",
       "order": 350,
       "type": "tooling"
     },

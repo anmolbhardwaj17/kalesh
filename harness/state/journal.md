@@ -1505,3 +1505,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 12:18 mentor message mmwkbyvcm handled: Yes. Rule 'route rhythm': busy, dressed (chai stall, dhaba, petrol pump, bus stop every few hundred metres) and open (fast roads kept sparse on purpose). Grey test stays roads only; filling comes with the district builds (DEFERRED row).
 - 2026-11-17 12:19 mentor message mmwkc0ick handled: Stopped 3 duplicate waiters of the road map repair. The other 5 are live work: the repair's rebuild, its shots and one waiter, the photo sweep, and the checklist review's quick check.
 - 2026-11-17 12:20 mentor message mmwkc21fi handled: Golden street prep (P2-146) can start right after his map sign-off; the build itself (P2-159) waits on about 18 quality-system tasks: about 2 to 3 days after sign-off, honestly maybe 4. Offered to start the ones with no grey dependency now.
+- 2026-11-17 12:22 [P2-133] model: opus
