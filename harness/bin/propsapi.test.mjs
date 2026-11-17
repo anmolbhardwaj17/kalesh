@@ -31,6 +31,20 @@ describe('props page data', () => {
     expect(d.coverage).toMatchObject({ total: 2, redo: 1, missing: 1 });
   });
 
+  it('P2-148: rows carry the asset library line (source, state, licence); a kind only in the library still shows', () => {
+    const root = tmpRoot();
+    const d0 = propsData(root);
+    expect(d0.library).toBe(null);
+    expect(d0.rows[0].lib).toBe(null);
+    const kind = (id, extra) => ({ id, name: id, class: 'hard_surface', source: 'code_model', licence: 'own code (project)', sourceUrl: null, files: ['game/world/plots/plot_kit.gd'], spec: { budget: 'small_prop', tris: [400, 160, 40] }, breakable: true, score: { scorer: 'builder (self score)', verified: false }, state: 'placeholder', stateReason: ['below its spec: not measured against its spec yet'], ...extra });
+    fs.writeFileSync(path.join(root, 'harness', 'data', 'asset_library.json'), JSON.stringify({ generated: '2026-11-17', kinds: [kind('plot_bins'), kind('bus_stop', { source: 'none', licence: null, files: [] }), kind('jersey_barrier', { source: 'none', origin: 'added', inGame: false, catalogKind: 'street_prop' })] }));
+    const d = propsData(root);
+    expect(d.library).toEqual({ count: 3, generated: '2026-11-17', state: { placeholder: 3, candidate: 0, approved: 0 } });
+    expect(d.rows.find((r) => r.id === 'plot_bins').lib).toMatchObject({ source: 'code_model', state: 'placeholder', licence: 'own code (project)', class: 'hard_surface', breakable: true, verified: false });
+    expect(d.rows.find((r) => r.id === 'bus_stop').lib).toMatchObject({ source: 'none', licence: null });
+    expect(d.rows.find((r) => r.id === 'jersey_barrier')).toMatchObject({ status: 'missing', lib: { state: 'placeholder' } });
+  });
+
   it('a redo mark with a note becomes a line of the redo file', async () => {
     const root = tmpRoot();
     const h = propsHandler(root, path.join(root, 'harness', 'dashboard'));
