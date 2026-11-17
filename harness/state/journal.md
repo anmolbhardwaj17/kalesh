@@ -1763,3 +1763,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:52 mentor message mmwkjm93d handled: Done: the bend rule is in MAP_REPAIR.md and decisions.md, with the list in BENT_MAP.md; P2-239, P2-243 and P2-234 use it, and P2-239 builds the check.
 - 2026-11-17 15:53 mentor message mmwkjnciz handled: Explained in the terminal: cracks are gaps where two surfaces at different heights have no wall between them; two bakes are history (the centre was built first), and one bake for everything is P2-243; wrong checks were the climb speed, Terminal 3 drives, stalls and the reach walk.
 - 2026-11-17 15:56 [P2-240] skipped: Owner 2026-11-17: raised roads get their sides and underside when the real road structures are built; not needed for the grey test (DEFERRED.md)
+- 2026-11-17 15:56 [P2-232] deps now: P2-231, P2-243, P2-239, P2-241
