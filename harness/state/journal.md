@@ -1856,3 +1856,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 03:23 [P2-246] done: Car fast 95 and express 110 tried: end to end 15.33 and 15.16 min (was 15.69 and 15.44), still over 15; speed change reverted (two speed tables would disagree); end to end stays a known spot with the owner's levers; quick 12/12, typecheck ok.
 - 2026-11-18 03:50 mentor message mmwl99wxa handled: Done: end to end target is now 12 to 16 min for the whole Kashmere Gate to Cyber City drive; 15.4 to 15.7 accepted. The shorter-route option was only a lever, not a problem.
 - 2026-11-18 03:52 mentor message mmwl9cdef handled: Agreed: no shortening. The end to end stays as built (15.4 to 15.7 min) under the 12 to 16 target, already recorded.
+- 2026-11-18 03:54 mentor message mmwl9err3 handled: Great to hear. Asked you to confirm in your own words that you sign the final map, so it can be recorded.
