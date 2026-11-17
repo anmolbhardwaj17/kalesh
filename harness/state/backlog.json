@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T07:10:52.204Z",
+  "updated": "2026-11-17T07:10:52.911Z",
   "phases": [
     {
       "id": "P0",
@@ -8835,7 +8835,8 @@
         "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
         "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
-        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)"
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
       ],
       "deps": [
         "P2-155"
