@@ -93,6 +93,10 @@ export interface EdgeLayer {
   /** Points that took no height from a lane or the ground (0 is used), and the first of them. */
   noHeight: number;
   noHeightAt: [number, number][];
+  /** Every such point (world x, z) with the part of the layer that asked (closure, mouth, arm, exit, gate, edge, backdrop). */
+  noHeightAll?: { x: number; z: number; part: string }[];
+  /** Stretches of the edge line with no wall because neither end took a height. */
+  wallSkipped?: { x0: number; z0: number; x1: number; z1: number }[];
 }
 
 interface NetPiece {
@@ -125,6 +129,12 @@ export interface EdgeInput {
   lanes: LaneGrid;
   /** Height of the ground at a world point (the tiles' ground surfaces), or NaN where none is drawn. */
   groundY: (x: number, z: number) => number;
+  /**
+   * The highest drawn face a car or a walker stands on that is not a road's, at a world point on the map edge line, NaN where none (P2-241:
+   * a railbed on an embankment stands 2 m over the ground, and an edge wall as high as the ground's own let a walker
+   * step off the world from it). The edge wall stands its full height over such a face too.
+   */
+  standY?: (x: number, z: number) => number;
   /** Source of the backdrop pieces that are not built (the pilot builds its own). */
   pilotSrc: string;
   /** True for a built lane of a piece the design leaves open (status open or drive): no closure stands across it. */
@@ -204,7 +214,8 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
   const { net, edge, offset, lanes } = inp;
   const W = (q: readonly [number, number]): P2 => ({ x: q[0] * 1000 + offset.x, z: -q[1] * 1000 + offset.z });
   const ring = edge.polygon.map((q) => W(q));
-  const out: EdgeLayer = { boxes: [], strips: [], labels: [], sites: [], noHeight: 0, noHeightAt: [] };
+  const out: EdgeLayer = { boxes: [], strips: [], labels: [], sites: [], noHeight: 0, noHeightAt: [], noHeightAll: [] };
+  let part = 'closure';
   const groundAt = (x: number, z: number): number => {
     const g = inp.groundY(x, z);
     if (Number.isFinite(g)) return g;
@@ -212,6 +223,7 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     if (l) return l.y;
     out.noHeight++;
     if (out.noHeightAt.length < 12) out.noHeightAt.push([r2(x), r2(z)]);
+    out.noHeightAll?.push({ x: r2(x), z: r2(z), part });
     return NaN;
   };
   /** The height at a point on the level of `near` lanes (layer 0 unless a level is given). */
@@ -442,6 +454,7 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
   };
 
   // -- side closures
+  part = 'closure';
   for (const [i, cl] of net.closures.entries()) {
     const p = W(cl.at);
     const arms = byId.get(cl.arm) ?? [];
@@ -538,6 +551,7 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
   // -- mouths of shut roads the data lists no closure for: a plain shut gate across the shut lane, by rule 22.6; at
   // the mouth of a road the design leaves open but shuts to the car (or the auto), a row of access posts whose gap
   // lets the vehicles the road allows through (P2-218, rule 22.6)
+  part = 'mouth';
   for (const [i, m] of (inp.mouthGates ?? []).entries()) {
     const c = { x: m.x, z: m.z };
     const passes = [...(m.passes ?? [])];
@@ -561,6 +575,7 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
   }
 
   // -- closed arms: a barricade in the 30 m mouth, the mouth as a shut stub, the reason above it
+  part = 'arm';
   for (const [i, a] of net.closedArms.entries()) {
     const j = W(a.junction);
     const m = W(a.mouth[1]);
@@ -650,6 +665,7 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
   }
 
   // -- the exits: a row of booths with shut barrier gates across every carriageway at the exit, on each level
+  part = 'exit';
   for (const x of net.exits) {
     const p = W(x.at);
     const near = lanes.near(p.x, p.z, 60).filter((h) => (lanes.lanes[h.lane]?.kind ?? 'lane') === 'lane');
@@ -714,6 +730,7 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
 
   // -- the gates: an open gateway (two pillars beside the road, a lintel over it) and the name
   const shutSites = out.sites.filter((s) => s.kind === 'exit' || s.kind === 'arm');
+  part = 'gate';
   for (const [i, g] of net.gates.entries()) {
     const p = W(g.at);
     // a gate that is an exit or a closed arm (the list names them too) is that barrier: no gateway of its own
@@ -750,7 +767,9 @@ export function buildEdgeLayer(inp: EdgeInput): EdgeLayer {
     out.labels.push({ site, text: g.name, x: r2(mid.x), y: r2(y + 8), z: r2(mid.z) });
   }
 
+  part = 'edge';
   edgeLine(inp, ring, W, out, groundAt, box, addSite);
+  part = 'backdrop';
   backdropStrips(inp, ring, W, out, groundAt);
   return out;
 }

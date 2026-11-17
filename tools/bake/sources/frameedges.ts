@@ -12,6 +12,8 @@ import type { DesignPiece } from '../frame/designreach.ts';
 import { edgeCheck, openMouths, reachCheck } from '../frame/edgechecks.ts';
 import { LaneGrid, worldLanes } from '../frame/edgelanes.ts';
 import { EDGE_MATS, STRIP_MATS, buildEdgeLayer } from '../frame/edges.ts';
+import { INSIDE_M, LineFaces, ROAD_MATS, STAND_MATS, STOP_OVER_M, WALL_STEP_M, edgeLeaks } from '../frame/edgewall.ts';
+import type { EdgeLeakResult } from '../frame/edgewall.ts';
 import { GapRaster } from '../frame/groundgaps.ts';
 import { senseCheck } from '../frame/lanesense.ts';
 import type { GapResult } from '../frame/groundgaps.ts';
@@ -25,7 +27,13 @@ const readJson = <T>(file: string): T => JSON.parse(fs.readFileSync(file, 'utf8'
 /** Ground raster cell (m). */
 const CELL = 4;
 const TILE = 250;
-const N = TILE / CELL + 1;
+// whole points per side, one past the tile's far edge (P2-241): 250 / 4 is 62.5, and a grid of 63.5 points a side
+// wrote only every other row (a typed array drops a fractional index) and read nothing in the last 6 m of the east and
+// south side of every tile, so 2,109 points of the edge layer found no ground there
+const N = Math.ceil(TILE / CELL) + 1;
+export const RASTER_N = N;
+export const RASTER_CELL_M = CELL;
+export const RASTER_TILE_M = TILE;
 /** The materials a walker stands on beside the roads; `ground` first. */
 const GROUND_LIKE = new Set(['lawn', 'walkway', 'footpath', 'forecourt', 'plot', 'pad', 'bed', 'planter']);
 
@@ -152,6 +160,9 @@ export interface EdgeBakeResult {
   report: string;
   layer: EdgeLayer;
   summary: Record<string, unknown>;
+  /** The heights a car stands on at a world point (the drawn ground, every built road there): the edge leak check's read. */
+  surfaces: (x: number, z: number) => number[];
+  ring: P2[];
 }
 
 /** `dry`: build and check, write nothing (`node tools/bake/sources/frameedges.ts --dry`: the numbers of a rule being tried). */
@@ -176,9 +187,22 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     const [gx, gz] = t.id.split('_').map(Number) as [number, number];
     gapRaster.addTile(gx, gz);
   }
+  // the faces a car stands on along the map edge line, read exactly for the leak check (P2-241)
+  const lineFaces = new LineFaces(edge.polygon.map((q) => ({ x: q[0] * 1000 + offset.x, z: -q[1] * 1000 + offset.z })));
   for (const t of index.tiles) {
     const c = decodeContent(new Uint8Array(fs.readFileSync(path.join(dir, t.file))));
     for (const m of c.meshes) gapRaster.addMesh('drawn', m.pos, m.idx, c.origin);
+    if (lineFaces.touches(c.tx * TILE - 20, c.tz * TILE - 20, (c.tx + 1) * TILE + 20, (c.tz + 1) * TILE + 20)) {
+      const [ox, oy, oz] = c.origin;
+      for (const m of c.meshes) {
+        if (!STAND_MATS.has(m.material)) continue;
+        const P = m.pos;
+        for (let k = 0; k + 2 < m.idx.length; k += 3) {
+          const i0 = (m.idx[k] as number) * 3, i1 = (m.idx[k + 1] as number) * 3, i2 = (m.idx[k + 2] as number) * 3;
+          lineFaces.add((P[i0] as number) + ox, (P[i0 + 1] as number) + oy, (P[i0 + 2] as number) + oz, (P[i1] as number) + ox, (P[i1 + 1] as number) + oy, (P[i1 + 2] as number) + oz, (P[i2] as number) + ox, (P[i2 + 1] as number) + oy, (P[i2 + 2] as number) + oz, ROAD_MATS.has(m.material));
+        }
+      }
+    }
     for (const ch of c.colliders) gapRaster.addColliderFaces(ch.faces, c.origin);
     const g = rasterFaces(c, GROUND);
     rasters.set(`${c.tx}_${c.tz}`, rasterGround(c, g));
@@ -289,12 +313,26 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     }
   }
   // the layer as the data gives it, then a gate at every mouth of a shut road that it leaves open (rule 22.6)
-  const first = buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, pilotSrc: 'baked pilot', openLane });
+  // the faces under the edge wall that are not a road's (a railbed on an embankment, a footpath, a kerb)
+  const standY = (x: number, z: number): number => {
+    const h = lineFaces.heights(x, z, false);
+    return h.length ? Math.max(...h) : NaN;
+  };
+  const first = buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, standY, pilotSrc: 'baked pilot', openLane });
   const mouthGates = openMouths({ layer: first, grid, ring, offset, blocks, roadEnds: ends, design, roads: 'built' });
-  const layer = mouthGates.length ? buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, pilotSrc: 'baked pilot', openLane, mouthGates }) : first;
+  const layer = mouthGates.length ? buildEdgeLayer({ net, edge, offset, lanes: grid, groundY, standY, pilotSrc: 'baked pilot', openLane, mouthGates }) : first;
   log(`[edges] ${mouthGates.length} mouths of shut roads had no barrier across them: a gate at each (access posts at ${mouthGates.filter((m) => m.passes?.length).length} of them: open roads shut to the car or the auto)`);
   const reach = reachCheck({ layer, grid, ring, offset, blocks, roadEnds: ends, design, roads: 'built', listedEnds });
   const edgeRes = edgeCheck(layer);
+  // no way off the world (P2-241): every point of the edge line a car stands on has a wall or a barrier across it
+  // (the drawn faces themselves, not the layer's ground raster or the lane lines: the check reads the tiles another way)
+  const surfaces = (x: number, z: number): number[] => {
+    const ys: number[] = [];
+    for (const y of lineFaces.heights(x, z).sort((a, b) => a - b)) if (!ys.length || y - (ys[ys.length - 1] as number) > 0.5) ys.push(y);
+    return ys;
+  };
+  const leaks = leakRec(edgeLeaks(ring, layer.boxes, surfaces));
+  log(`[edges] ways off the world: ${leaks.open} of ${leaks.drivable} drivable points of the edge line have no wall or barrier across them (${leaks.openM} m in ${leaks.placeCount} places); ${layer.noHeight} points of the layer found no height`);
   // built lane direction against the design (rule 21.5, P2-218): must be 0
   const sense = senseCheck(lanes, pieces, pieceOf, offset, (x, z, r) => grid.near(x, z, r));
   log(`[edges] lane direction against the design: ${sense.differ} of ${sense.pieces} pieces differ (${sense.differLaneM} m of lane), ${sense.carriagewayOfAPair} two-way pieces built as a carriageway of a pair`);
@@ -309,7 +347,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
       exits: { built: count('exit'), data: net.exits.length }, closedArms: { built: count('arm'), data: net.closedArms.length, withReasonText: layer.labels.filter((l) => sites[l.site]?.kind === 'arm').length },
       mouthGates: { built: count('mouth'), _doc: 'Gates the bake adds by rule 22.6 where a lane of an open road leads onto a lane of a shut road (backdrop, set, closed) and no closure of the data stands across that mouth; access posts (barrier posts, P2-218) where it leads onto a road the design leaves open but shuts to the car or the auto: the gap lets the vehicles the road allows through (passes).', byStatus: tally(sites.filter((s) => s.kind === 'mouth').map((s) => s.status ?? '')), posts: tally(sites.filter((s) => s.kind === 'mouth' && s.barrier === 'posts').map((s) => (s.passes ?? []).join(' and '))) },
       closures: { built: count('closure'), data: net.closures.length, byBarrier: tally(sites.filter((s) => s.kind === 'closure').map((s) => s.barrier)), sets: sites.filter((s) => s.set).length }, gates: { built: count('gate'), data: net.gates.length },
-      edgeCrossings: count('edge'), boxes: layer.boxes.length, colliders: layer.boxes.filter((b) => b.collide).length, strips: tally(layer.strips.map((s) => s.mat)), labels: layer.labels.length, noHeight: layer.noHeight, noHeightAt: layer.noHeightAt,
+      edgeCrossings: count('edge'), boxes: layer.boxes.length, colliders: layer.boxes.filter((b) => b.collide).length, strips: tally(layer.strips.map((s) => s.mat)), labels: layer.labels.length, noHeight: layer.noHeight, noHeightAt: layer.noHeightAt, noHeightByPart: tally((layer.noHeightAll ?? []).map((p) => p.part)), wallSkipped: layer.wallSkipped ?? [],
     },
     place: {
       _doc: 'offM: how far the built middle stands from the place the data gives. A closure slides into its arm (up to 24 m) when its spot lies across another road; an exit row is centred on the carriageways at its spot; a gateway on the road beside its spot.',
@@ -317,6 +355,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
       over2m: sites.filter((s) => s.kind !== 'edge' && s.offM > 2).map((s) => ({ id: s.id, kind: s.kind, offM: s.offM, why: s.kind === 'closure' || s.kind === 'arm' ? 'slid into its arm, off the road it meets' : s.kind === 'exit' ? 'the booth row is centred on the carriageways' : 'the gateway stands on the road beside its spot' })).slice(0, 200),
       over2mCount: sites.filter((s) => s.kind !== 'edge' && s.offM > 2).length,
     },
+    edgeLeaks: leaks,
     acrossARoad: { _doc: 'Side closures that found no place on their arm (44 m in from the junction) clear of the lanes and turns of open roads. They are not built where the data lists them, since a barrier there would shut a road the design leaves open; where the arm has built lanes its mouth gets a gate of rule 22.6 (counts.mouthGates). Must be 0: each is a closure whose arm is too short or squeezed between open roads, for the map data to mend.', count: notClear.length, list: notClear.map((s) => ({ id: s.id, kind: s.kind, x: s.x, z: s.z, arm: s.arm, status: s.status })) },
   };
   const report = {
@@ -326,7 +365,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     sites,
   };
   const file = path.join(dir, 'edges.json');
-  if (dry) return { file, report: '', layer, summary: { ...summary, roadUnderGround: underRec(under), groundGaps: gaps, seams, laneGraph: bare, reach, direction: sense } };
+  if (dry) return { file, report: '', layer, summary: { ...summary, roadUnderGround: underRec(under), groundGaps: gaps, seams, laneGraph: bare, reach, direction: sense }, surfaces, ring };
   const mats = (k: readonly string[]): Map<string, number> => new Map(k.map((m, i) => [m, i]));
   const bm = mats(EDGE_MATS);
   const sm = mats(STRIP_MATS);
@@ -350,13 +389,21 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     fr['roadUnderGround'] = underRec(under);
     fr['groundGaps'] = gaps;
     fr['seams'] = seams;
+    fr['edgeLeaks'] = leaks;
     fs.writeFileSync(frameReport, JSON.stringify(fr, null, 1) + '\n');
   }
   log(`[edges] road faces under the ground: ${under.points} points in ${under.tiles.length} tiles`);
   log(`[edges] see-through seams: ${seams.pairs} pairs in ${seams.siteCount} places (${Object.entries(seams.bySize).map(([k, v]) => `${k} ${v}`).join(', ')})`);
   log(`[edges] ground gaps inside the map edge: ${gaps.points} grid points in ${gaps.siteCount} sites (${gaps.areaM2} m2), ${gaps.missingTiles.length} tile squares with no tile`);
   log(`[edges] ${layer.boxes.length} boxes, ${layer.strips.length} strips, ${layer.labels.length} labels, ${sites.length} sites in ${Math.round(performance.now() - t0)} ms; ${path.relative(root, file)} and ${path.relative(root, reportFile)}`);
-  return { file, report: reportFile, layer, summary: { ...summary, roadUnderGround: underRec(under), groundGaps: gaps, seams, laneGraph: bare, reach, direction: sense } };
+  return { file, report: reportFile, layer, summary: { ...summary, roadUnderGround: underRec(under), groundGaps: gaps, seams, laneGraph: bare, reach, direction: sense }, surfaces, ring };
+}
+
+function leakRec(r: EdgeLeakResult): EdgeLeakResult & { _doc: string; placeCount: number } {
+  return {
+    _doc: `Ways off the world (P2-241, tools/bake/frame/edgewall.ts, rule rr_no_way_off_the_world): the map edge line sampled every ${WALL_STEP_M} m; drivable: samples with a surface a car stands on (the drawn ground, or a built road) on the line (where it has none, ${INSIDE_M} m inside it), read from the drawn faces (${[...STAND_MATS].join(', ')}); open: of those, the samples with no colliding wall or barrier of the edge layer across them from under the surface to ${STOP_OVER_M} m over it. places: the open samples joined along the line, the longest first. Must be 0 (gate FRAME-23.edge_leaks).`,
+    ...r, placeCount: r.places.length, places: r.places.slice(0, 40),
+  };
 }
 
 function gapRec(g: GapResult): GapResult & { _doc: string } {

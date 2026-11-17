@@ -16,6 +16,10 @@ const unit = (x: number, z: number): [number, number] => {
 const yawOf = (ax: number, az: number): number => Math.atan2(-az, ax);
 const WALL_H: Record<string, number> = { fence: 3, wall: 2.2, rail: 2.2, works: 2.4, toll: 2.4, scrub: 2.2, forest: 2.2, bund: 2.2 };
 const SEG_M = 20;
+/** The faces under a stretch of the edge wall are read this far apart (m)... */
+const STAND_STEP_M = 1;
+/** ...and up to this far over the ground (m): higher is a deck, shut by its own barrier where it crosses the line. */
+const STAND_MAX_OVER_M = 3;
 
 /** The outward normal of the edge ring at its stretch nearest p. */
 export function outwardAt(ring: readonly P2[], p: P2): [number, number] {
@@ -132,11 +136,22 @@ export function edgeLine(inp: EdgeInput, ring: P2[], W: (q: readonly [number, nu
         const t1 = r0 + ((r1 - r0) * (k + 1)) / n;
         const g0 = groundAt(a.x + ux * t0, a.z + uz * t0);
         const g1 = groundAt(a.x + ux * t1, a.z + uz * t1);
-        if (!Number.isFinite(g0) && !Number.isFinite(g1)) continue;
+        if (!Number.isFinite(g0) && !Number.isFinite(g1)) {
+          (out.wallSkipped ??= []).push({ x0: r3(a.x + ux * t0), z0: r3(a.z + uz * t0), x1: r3(a.x + ux * t1), z1: r3(a.z + uz * t1) });
+          continue;
+        }
         const y0 = Number.isFinite(g0) ? g0 : g1;
         const y1 = Number.isFinite(g1) ? g1 : g0;
         const lo = Math.min(y0, y1) - 0.4;
-        const hiY = Math.max(y0, y1);
+        // over the highest face a car or a walker stands on along the stretch (a railbed on an embankment, a kerb; not
+        // a road: one that crosses the line has its own barrier), up to 3 m over the ground (higher is a deck)
+        let hiY = Math.max(y0, y1);
+        if (inp.standY) {
+          for (let t = t0; t <= t1 + 1e-6; t += STAND_STEP_M) {
+            const sy = inp.standY(a.x + ux * t, a.z + uz * t);
+            if (Number.isFinite(sy) && sy > hiY && sy <= Math.min(y0, y1) + STAND_MAX_OVER_M) hiY = sy;
+          }
+        }
         // the wall ends 0.25 m past its run so corners close; not into a gap
         const e0 = r0 === 0 || k > 0 ? 0.25 : 0;
         const e1 = r1 === L || k < n - 1 ? 0.25 : 0;

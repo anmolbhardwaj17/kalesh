@@ -433,12 +433,13 @@ export function checkRows(expected, r) {
       const short = push ? (push.results || []).filter((x) => x && (x.ok === false || /short/.test(String(x.result || x.status || '')))) : [];
       const parts = [
         part('leaks', (E.edge?.leaks ?? 1) === 0, `${E.edge?.crossings} roads cross the edge, ${E.edge?.leaks} leaks`),
+        E.edgeLeaks ? part('wall_gaps', E.edgeLeaks.open === 0, `${E.edgeLeaks.open} of ${E.edgeLeaks.drivable} drivable points of the edge line with no wall or barrier (${E.edgeLeaks.openM} m in ${E.edgeLeaks.placeCount} places, FRAME-23.edge_leaks)`) : part('wall_gaps', null, 'not measured by this bake (edge_reach.json has no edgeLeaks)'),
         part('exits', c.exits ? c.exits.built === c.exits.data : false, `exits ${c.exits?.built} built of ${c.exits?.data}`),
         part('closed_arms', c.closedArms ? c.closedArms.built === c.closedArms.data : false, `closed arms ${c.closedArms?.built} built of ${c.closedArms?.data}`),
         part('closures', c.closures ? c.closures.built === c.closures.data : false, `closures ${c.closures?.built} built of ${c.closures?.data}`),
         push ? part('push', !!push.ok, `grey_edges_push: ${Object.entries(push.tally || {}).map(([k, v]) => `${k} ${v}`).join(', ')}`) : part('push', null, 'grey_edges_push not merged into edge_reach.json (frameedges.ts --push)'),
       ];
-      return row('Map edge', allOk(parts), parts.map((p) => p.detail).join('; '), { parts, items: [...(E.edge?.leakList || []), ...short.slice(0, 20)], sources: ['edge_reach.json'] });
+      return row('Map edge', allOk(parts), parts.map((p) => p.detail).join('; '), { parts, items: [...(E.edge?.leakList || []), ...(E.edgeLeaks?.places || []).slice(0, 20).map((p) => ({ what: 'edge wall gap', ...p })), ...short.slice(0, 20)], sources: ['edge_reach.json'] });
     },
     Bridges: () => {
       if (!S) return missingRow('Bridges', 'grey_structures run');

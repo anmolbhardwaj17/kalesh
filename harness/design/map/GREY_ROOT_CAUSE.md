@@ -41,7 +41,7 @@ The two-bake join is real, but it is not the main problem. It explains about hal
 | Grey drive stalls and memory growth | harness window hider and probe buffers | 3 (P2-200, 226, 228) | fixed | Yes |
 | Reach walk read 170 to 350 km "outside", 463 stubs, sliver jumps | the walk's own rules | 2 (P2-193, 218) | fixed | Yes |
 | Auto pilot legs +30% over the design | lane km 1.11x the design sketch; start, stop and turns add 1.16x | 1 (P2-194) | open | Design numbers and driver timing, not the join |
-| 2,109 edge-layer points with no ground and no lane within 40 m get height 0 | edge layer | 0 (never looked at) | unexplained | Unknown |
+| 2,109 edge-layer points with no ground and no lane within 40 m get height 0 | edge layer (a 63.5-point raster in frameedges.ts dropped every other row and the last 6 m of each tile) | 1 (P2-241) | mended: 688 left, all backdrop strips outside the edge; gate FRAME-23.edge_leaks 0 | Yes, in frameedges.ts |
 
 Per origin: A 4 classes, up to 4 rounds, 53% of seam pairs. B 2 classes, nearly all reach faults. C 4 classes, most blocked drives (26 of the 33 failed timed drives were on frame structures from design data), and the longest survivor (5 rounds). D 6 classes, up to 4 rounds. E 4 classes, up to 4 rounds. F 6 classes, 3-round survivors that were never road faults.
 
