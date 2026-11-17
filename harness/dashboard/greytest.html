@@ -157,7 +157,7 @@ function checksHtml(d) {
   }
   const pass = c.rows.filter((r) => r.ok === true).length;
   h += `<p class="sub">${pass} of ${c.rows.length} pass${c.ran ? `, run ${esc(when(c.ran) || c.ran)}` : ''} (${esc(d.files['checks.json']?.from || '')}, ${esc(when(d.files['checks.json']?.at))}).</p>`;
-  h += '<div class="scroll"><table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>' + c.rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="${r.ok == null ? 'warn' : r.ok ? 'ok' : 'bad'}">${r.ok == null ? 'no result' : r.ok ? 'pass' : 'fail'}</td><td class="why">${esc(r.detail)}</td></tr>`).join('') + '</table></div>';
+  h += '<div class="scroll"><table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>' + c.rows.map((r) => `<tr><td>${esc(r.name)}</td><td class="${r.ok == null ? 'warn' : r.ok ? 'ok' : 'bad'}">${r.result ? esc(r.result) : r.ok == null ? 'no result' : r.ok ? 'pass' : 'fail'}</td><td class="why">${esc(r.detail)}</td></tr>`).join('') + '</table></div>';
   return h;
 }
 
