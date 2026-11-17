@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T00:20:35.584Z",
+  "updated": "2026-11-17T00:56:09.725Z",
   "phases": [
     {
       "id": "P0",
@@ -11352,6 +11352,34 @@
       "created": "2026-11-16T22:58:22.038Z",
       "model": "opus",
       "type": "tooling"
+    },
+    {
+      "id": "P2-230",
+      "phase": "P2",
+      "title": "Road map repair: 14 blocked flyover and underpass drives, slow climbs and the last seams",
+      "desc": "From P2-192 grey_structures (72 of 89 driven): ramp pieces where a level piece ends at a ground junction block 14 drives: S008 ISBT, S013 NH-48 R0109, S017 and S018 Loha Pul at Kashmere Gate, S027 and S071 Lala Lajpat Rai Path, S041 Nizamuddin bridge, S044 and S046 Moti Bagh, S059 AIIMS R0256, S016 beside the Oberoi flyover (branches 1 to 3 m apart side by side); S038 R0636 (road ends, lane goes on); S060, S063, S065 Terminal 3 underpass loops (tight turns). Repair in the stitch (harness/design/map/tools/roads_stitch_fixes.mjs), rerun the stitch chain and its checks, rebake. 18 climbs under 30 km/h on 2.6 to 5.2 percent ramps (worst S037, S020): find the cause (height steps at merges) and fix by rule. Last seams: the island south of the Tilak junction (about 1770,-1020), the rail bed at Minto Bridge (244 pairs 0.3 to 0.6 m), the CP basement ramp (-19,-2877), the corner at 1702,-957; then make the seam check a bake gate. Iterate with grey_spot; run grey_structures once at the end.",
+      "accept": [
+        "grey_structures: 89 of 89 driven both ways, 0 blocked; the auto holds 30 km/h or more up every ramp (slowest five listed)",
+        "Seam check is a bake gate reading 0; the stitch chain checks stay green (0 loose ends, 0 same-level crossings)",
+        "Before and after shots of three repaired sites read by the orchestrator",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T00:56:09.723Z",
+      "model": "fable",
+      "type": "map"
     }
   ]
 }
