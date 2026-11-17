@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T09:51:37.952Z",
+  "updated": "2026-11-17T09:57:36.514Z",
   "phases": [
     {
       "id": "P0",
@@ -8617,14 +8617,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 560,
       "type": "tooling",
-      "started": "2026-11-17T09:17:54.956Z"
+      "started": "2026-11-17T09:17:54.956Z",
+      "done": "2026-11-17T09:57:36.496Z",
+      "summary": "asset_library.json 221 of 221 catalog kinds with source, licence, spec, derived state; asset_library.mjs add/sync/check (wrong flag exits 2); source table by class; Props page shows state, source, licence (shot read). Tests 29/29 asset_library and propsapi; typecheck ok. npm test 1658/1659: pilot_timing reads a 645.9 s bake timing cached under load (not this change, refreshed by the P2-218 pilot rebake); quick 11/12 with perf_baseline load time under load, passed alone. PR 168 merged.",
+      "commit": "083a7417"
     },
     {
       "id": "P2-149",
