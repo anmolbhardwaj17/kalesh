@@ -604,6 +604,7 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
     const e = bakeFrameEdges(root, log);
     report['roadUnderGround'] = e.summary['roadUnderGround'];
     report['groundGaps'] = e.summary['groundGaps'];
+    report['seams'] = e.summary['seams'];
     // FINAL_MAP.md section 8 item 4: where a drawn ramp at ground level meets a small road (a lane mouth on a ramp foot):
     // a lane the design shuts has its closure there, an open one its junction
     {
@@ -692,6 +693,16 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
     const g = report['groundGaps'] as { points: number; siteCount: number; areaM2: number; missingTiles: string[]; sites: { at: [number, number]; points: number; missing: string }[] } | undefined;
     const n = g ? g.points + g.missingTiles.length : -1;
     check([{ id: 'FRAME-19.ground_gaps', ok: n === 0, detail: n === 0 ? 'every point inside the map edge has a drawn face and a collider face under it (0.5 m grid of every tile, frame and pilot; faces within 0.05 m count)' : `${g?.points ?? '?'} grid points inside the map edge have no drawn face or no collider under them, in ${g?.siteCount ?? '?'} sites (${g?.areaM2 ?? '?'} m2; ${(g?.sites ?? []).slice(0, 6).map((s) => `${s.at[0]}, ${s.at[1]}: ${s.points} points, ${s.missing}`).join('; ')}), ${g?.missingTiles.length ?? '?'} tile squares with no tile` }]);
+  }
+  // see-through seams (P2-231, tile/seams.ts): the count over the written tiles may not pass the recorded count
+  // (harness/data/seam_baseline.json; the target is 0, each mend lowers the file's number)
+  if (report.steps.includes('tiles')) {
+    const sm = report['seams'] as { pairs: number; siteCount: number; sites: { at: [number, number]; pairs: number; low: string; high: string; stepM: number }[] } | undefined;
+    const baseFile = path.join(root, 'harness', 'data', 'seam_baseline.json');
+    const base = fs.existsSync(baseFile) ? readJson<{ pairs: number; places: number }>(baseFile) : { pairs: 0, places: 0 };
+    const n = sm?.pairs ?? -1;
+    const ok = n >= 0 && n <= base.pairs && (sm?.siteCount ?? 0) <= base.places;
+    check([{ id: 'FRAME-20.seams', ok, detail: ok ? (n === 0 ? 'no see-through seam in the tile set (0.25 m grid of the lowest surface of every tile, frame and pilot; steps of 0.3 m or more need a face between)' : `${n} seam pairs in ${sm?.siteCount} places, not over the recorded ${base.pairs} pairs in ${base.places} places (harness/data/seam_baseline.json; the target is 0)`) : `${n} seam pairs in ${sm?.siteCount ?? '?'} places, over the recorded ${base.pairs} pairs in ${base.places} places (${(sm?.sites ?? []).slice(0, 6).map((q) => `${q.at[0]}, ${q.at[1]}: ${q.pairs} pairs ${q.low} | ${q.high} ${q.stepM} m`).join('; ')}): a step of the surface has no face between its two sides` }]);
   }
   finish();
   log(`[frame] whole bake in ${((clock.now() - t0) / 1000).toFixed(1)} s (${Object.entries(stepMs).map(([k, v]) => `${k} ${(v / 1000).toFixed(1)}`).join(', ')} s); ${findings.length} open findings for the later grey test tasks; report ${path.relative(root, reportFile)}`);

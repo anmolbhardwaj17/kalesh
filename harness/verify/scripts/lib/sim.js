@@ -225,5 +225,5 @@
   /** Standard script result. */
   const ok = (summary) => ({ ok: true, log: logLines.slice(-40), summary });
   const failed = (reason, summary) => ({ ok: false, reason: String(reason), log: logLines.slice(-40), summary });
-  return { D, clock, frames, progress, log, until, waitSim, press, shot, ok, failed, drive, walk, pathOf, project };
+  return { D, clock, frames, progress, log, until, waitSim, press, shot, ok, failed, drive, walk, pathOf, project, pointAt, wrapPi };
 })()

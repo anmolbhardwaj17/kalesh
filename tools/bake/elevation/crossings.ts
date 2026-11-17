@@ -6,7 +6,7 @@
 import { Grid, pointInRing } from '../geom.ts';
 import type { Box2, P2 } from '../geom.ts';
 import { segCross } from '../roads/curve.ts';
-import { railBridgeLevel } from './railbridge.ts';
+import { railBridgeLevel, underpassOf } from './railbridge.ts';
 import type { DesignedUnderpass } from './railbridge.ts';
 import type { Joint, Station, Strip, StripEnd } from '../roads/model.ts';
 
@@ -119,6 +119,8 @@ export interface CrossingInput {
 /** Twice the layer, a step up on a bridge, a step down in a tunnel; a passage through a building counts as the ground. */
 export const levelOf = (st: Station, tunnel: number): number => (tunnel === 2 ? 0 : st.layer * 2 + (st.bridge ? 1 : 0) - (tunnel === 1 ? 1 : 0));
 /** Two surfaces lie on each other when a cross-section has this much of its width on the other road (or half the narrower road). */
+/** A road station this near the line of a double-deck bridge's rail lies under its upper deck (m). */
+export const UPPER_DECK_HALF_M = 6;
 const OVERLAP_MIN_M = 1.5;
 const OVERLAP_STEP_M = 0.75;
 /** A strip is only checked against itself this many stations away (a loop ramp over its own road). */
@@ -271,6 +273,30 @@ export function findCrossings(input: CrossingInput): Crossings {
           continue;
         }
         rails.push({ strip: si, station: i, t: x.t, rail: ri, railH: line.bridge ? bridgeH : input.ground(x.x, x.z), roadAbove: l > rl, x: x.x, z: x.z });
+      }
+    }
+    // a double-deck bridge (railbridge.ts upperDeckM): the road deck runs along under the rail and never crosses
+    // it in plan. Every road station of a lower level under the upper deck keeps the clear height under it.
+    if (line.bridge && underpassOf(line.pts, input.underpasses ?? [])?.upperDeckM !== undefined) {
+      const seen = new Set<number>();
+      for (let k = 0; k + 1 < line.pts.length; k++) {
+        const p = line.pts[k] as P2;
+        const q = line.pts[k + 1] as P2;
+        const b = segBox(p, q);
+        const box = { minX: b.minX - UPPER_DECK_HALF_M, maxX: b.maxX + UPPER_DECK_HALF_M, minZ: b.minZ - UPPER_DECK_HALF_M, maxZ: b.maxZ + UPPER_DECK_HALF_M };
+        for (const r of grid.query(box).sort((a, c) => a - c)) {
+          const si = segStrip[r] as number;
+          const i = segAt[r] as number;
+          if (seen.has(si * 65536 + i) || lvl(si, i) >= rl) continue;
+          const st = (strips[si] as Strip).st[i] as Station;
+          const dx = q.x - p.x;
+          const dz = q.z - p.z;
+          const l2 = dx * dx + dz * dz;
+          const t = l2 > 0 ? Math.max(0, Math.min(1, ((st.x - p.x) * dx + (st.z - p.z) * dz) / l2)) : 0;
+          if (Math.hypot(p.x + dx * t - st.x, p.z + dz * t - st.z) > UPPER_DECK_HALF_M) continue;
+          seen.add(si * 65536 + i);
+          rails.push({ strip: si, station: i, t: 0, rail: ri, railH: bridgeH, roadAbove: false, x: st.x, z: st.z });
+        }
       }
     }
   });

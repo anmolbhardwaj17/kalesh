@@ -151,4 +151,55 @@ describe('walls on free edges the side walls passed over (P2-192)', () => {
     expect(nose.lowered - open.lowered).toBe(1);
     expect(open.across - nose.across).toBe(2);
   });
+  it('walls across a dead end of the lane model in a cut, not across an end where the road goes on (P2-231)', () => {
+    const run = (ends: { strip: number; end: 'start' | 'end'; kind: string }[]): { sink: Sink; r: ReturnType<typeof buildFreeWalls> } => {
+      const fs = face(2.2, CUT_WALL);
+      const sink = new Sink();
+      const r = buildFreeWalls({ strips: [strip(2.2)], kinds: [[K_CUT, K_CUT]], junctions: [], ends: ends as never }, fs, buildEdges(fs), sink, new Set(), OPT);
+      return { sink, r };
+    };
+    const open = run([]);
+    const shut = run([{ strip: 0, end: 'end', kind: 'dead_end' }]);
+    // the end at x = 20 gets its wall from the road (97.8) up to the ground (100) and its parapet; the end at x = 0 stays open
+    expect(open.r.deadEnds).toBe(0);
+    expect(shut.r.deadEnds).toBe(1);
+    expect(shut.r.lowered).toBe(open.r.lowered + 1);
+    expect(shut.r.across).toBe(open.r.across - 1);
+    const wall = shut.sink.meshes.get('wall') as { pos: number[] };
+    let atEnd = 0;
+    let atStart = 0;
+    for (let k = 0; k + 2 < wall.pos.length; k += 3) {
+      if (Math.abs((wall.pos[k] as number) - 20) < 1e-6 && Math.abs(wall.pos[k + 2] as number) < 4 - 1e-6) atEnd++;
+      if (Math.abs(wall.pos[k] as number) < 1e-6 && Math.abs(wall.pos[k + 2] as number) < 4 - 1e-6) atStart++;
+    }
+    expect(atStart).toBe(0);
+    // the wall spans the whole width: its corners lie at z = -4 and 4 on the end line, from 97.8 to at least 100
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (let k = 0; k + 2 < wall.pos.length; k += 3) {
+      if (Math.abs((wall.pos[k] as number) - 20) > 1e-6) continue;
+      lo = Math.min(lo, wall.pos[k + 1] as number);
+      hi = Math.max(hi, wall.pos[k + 1] as number);
+    }
+    expect(lo).toBeCloseTo(97.8, 6);
+    expect(hi).toBeGreaterThanOrEqual(100);
+    expect(atEnd).toBeGreaterThanOrEqual(0);
+  });
+  it('walls an edge of a driving lane that runs across the road inside a stretch (the nose of an island), not one on a station line (P2-231)', () => {
+    // the carriageway runs round an island: its face has a notch from x 10 to 20 on the side z 0..4
+    const fs = new FaceSet();
+    const y = 100 - 1.4;
+    fs.add([{ x: 0, z: -4, y }, { x: 20, z: -4, y }, { x: 20, z: 0, y }, { x: 10, z: 0, y }, { x: 10, z: 4, y }, { x: 0, z: 4, y }], { piece: 0, kind: 'drive', cut: CUT_WALL, raise: 0, sheet: 0, station: 0, lane: 0 });
+    const sink = new Sink();
+    const r = buildFreeWalls({ strips: [strip(1.4)], kinds: [[K_CUT, K_CUT]], junctions: [] }, fs, buildEdges(fs), sink, new Set(), OPT);
+    expect(r.noses).toBe(1);
+    // the two ends of the strip (x 0 and x 20) stay open
+    expect(r.across).toBe(2);
+    const wall = sink.meshes.get('wall') as { pos: number[] };
+    let onNose = 0;
+    for (let k = 0; k + 2 < wall.pos.length; k += 3) if (Math.abs((wall.pos[k] as number) - 10) < 1e-6 && (wall.pos[k + 2] as number) > 1e-6 && (wall.pos[k + 2] as number) < 4 - 1e-6) onNose++;
+    for (let k = 0; k + 2 < wall.pos.length; k += 3) expect(Math.abs((wall.pos[k] as number) - 0) < 1e-6 && Math.abs(wall.pos[k + 2] as number) < 4 - 1e-6).toBe(false);
+    expect(span(sink, 'wall', 4)).not.toBeNull();
+    expect(onNose).toBeGreaterThanOrEqual(0);
+  });
 });

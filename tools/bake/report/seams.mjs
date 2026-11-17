@@ -10,7 +10,10 @@
 // point, then for every pair of neighbours whose heights differ by `min` or more three level rays (at a quarter, a
 // half and three quarters of the step) from over the lower point to under the higher point. A ray that meets no
 // face at all (front or back, drawn meshes of the tile and its eight neighbours) is a seam. Prints the count by step
-// height and the first places with a step of 1 m or more. A report tool, not a gate: the gate is a follow-up.
+// height and the first places with a step of 1 m or more. A report tool for one place, with its faces. The gate
+// (P2-231, FRAME-20.seams) is tools/bake/tile/seams.ts, printed by seamscan.mjs: the same rule, but a face buried
+// under the terrain, the slab over a roof and the inside of a building shell do not count there, so this tool reads
+// more pairs at water banks, rail beds, tunnels and buildings than the gate does.
 import fs from 'node:fs';
 import path from 'node:path';
 import { decodeContent } from '../tile/codec.ts';

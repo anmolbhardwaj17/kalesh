@@ -1,5 +1,5 @@
 {
- "_doc": "Underpasses the map design keeps under railway bridges (P2-192; harness/design/map/STAGE1_OVERVIEW.md 'the line as a wall' and 'where water collects'). Every other road under a railway bridge stays at grade and the rail stands on its embankment (P2-190). Here the old bridge is low and the road dips under it in a cut with walls: the rail top stands the road headroom and the rail deck (7 m) less depthM over the highest ground along the bridge (tools/bake/elevation/railbridge.ts), so the road lies depthM under that ground. at: km from the block origin (India Gate for centre), x east, y north (game metres = km x 1000, z = -y). radiusM: railway bridge lines with a point this close are the underpass's bridge. flood: the monsoon state closes it (STAGE1). Adding a place here is a design decision: add it to STAGE1 and decisions.md too.",
+ "_doc": "Underpasses the map design keeps under railway bridges (P2-192; harness/design/map/STAGE1_OVERVIEW.md 'the line as a wall' and 'where water collects'). Every other road under a railway bridge stays at grade and the rail stands on its embankment (P2-190). Here the old bridge is low and the road dips under it in a cut with walls: the rail top stands the road headroom and the rail deck (7 m) less depthM over the highest ground along the bridge (tools/bake/elevation/railbridge.ts), so the road lies depthM under that ground. at: km from the block origin (India Gate for centre), x east, y north (game metres = km x 1000, z = -y). radiusM: railway bridge lines with a point this close are the underpass's bridge. flood: the monsoon state closes it (STAGE1). Adding a place here is a design decision: add it to STAGE1 and decisions.md too. upperDecks (P2-231): double-deck railway bridges, the railway on the upper deck and the road on the lower one (Loha Pul, the Old Yamuna Bridge). Every railway bridge line with a point within radiusM stands upperDeckM over the ground at the place's own point (one level for all of them), the road deck under it keeps 7 m to the rail top, and the lines on both sides climb to it on the embankment (1.2 percent). The owner may change the default (notice N24).",
  "underpasses": [
   {
    "id": "minto_bridge",
@@ -36,6 +36,19 @@
    "radiusM": 50,
    "depthM": 2.5,
    "flood": false
+  }
+ ],
+ "upperDecks": [
+  {
+   "id": "loha_pul",
+   "name": "Loha Pul (Old Yamuna Bridge): the railway on the upper deck, the road on the lower deck",
+   "block": "centre",
+   "at": [
+    1.518,
+    5.452
+   ],
+   "radiusM": 125,
+   "upperDeckM": 14.5
   }
  ],
  "notKept": [

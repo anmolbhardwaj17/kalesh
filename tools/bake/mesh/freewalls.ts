@@ -9,7 +9,7 @@
 // Bridge, Tilak Bridge and SPM Marg underpasses. Rule: every free edge the ground meets like a wall gets a face: up
 // to the ground and its parapet where the road is lowered, down to under the ground where it is raised. An edge the
 // side walls already looked at is left to them, an edge across the end of a strip where a driving lane ends free
-// (the road goes on there) is never walled. Pure.
+// (the road goes on there) is never walled, except at a dead end of the lane model (nothing goes on: its end wall). Pure.
 import { smoothstep } from '../roads/curve.ts';
 import { PARAPET_RAISE } from '../roads/model.ts';
 import type { Station, Strip } from '../roads/model.ts';
@@ -27,6 +27,8 @@ export const FREE_WALL_MIN_M = 0.02;
 export const FREE_WALL_FOOT_M = 0.6;
 /** A junction edge this near the cut line of one of its arms, and along it, is that arm's mouth (m). */
 export const MOUTH_NEAR_M = 0.5;
+/** An edge across a strip this near a station's cross-section, along the strip, lies on it (m). */
+export const SECTION_NEAR_M = 0.3;
 const KEY = 4194304;
 /** Face kinds a vehicle drives on (faces.ts LANE_KINDS: drive, parking). */
 const DRIVEN: ReadonlySet<number> = new Set([LANE_KINDS.indexOf('drive'), LANE_KINDS.indexOf('parking')]);
@@ -41,6 +43,10 @@ export interface FreeWallReport {
   level: number;
   /** Edges that run across the end of a strip, or along the mouth of a junction's arm: never walled here. */
   across: number;
+  /** Edges across a dead end of the lane model: walled like any free edge (P2-231). */
+  deadEnds: number;
+  /** Edges of a driving lane that run across the road inside a stretch (the nose of an island): walled like any free edge (P2-231). */
+  noses: number;
   /** Faces added by this rule: walls up to the ground (lowered) and faces down under it (raised), with their length. */
   lowered: number;
   raised: number;
@@ -55,7 +61,7 @@ export interface FreeWallReport {
   list: { x: number; z: number; strip: number; station: number; stepM: number }[];
 }
 
-export const emptyFreeWalls = (): FreeWallReport => ({ wallEdges: 0, junctionEdges: 0, fromSides: 0, level: 0, across: 0, lowered: 0, raised: 0, onJunctions: 0, addedM: 0, capped: 0, leftOut: 0, maxStepM: 0, list: [] });
+export const emptyFreeWalls = (): FreeWallReport => ({ wallEdges: 0, junctionEdges: 0, fromSides: 0, level: 0, across: 0, deadEnds: 0, noses: 0, lowered: 0, raised: 0, onJunctions: 0, addedM: 0, capped: 0, leftOut: 0, maxStepM: 0, list: [] });
 
 interface Span {
   piece: number;
@@ -85,7 +91,7 @@ export interface FreeWallOptions {
  * Builds the missing faces. `sided`: the directed edges (conform.ts edgeKey, in the face's own direction) that the
  * side walls of structures.ts took care of.
  */
-export function buildFreeWalls(input: Pick<MeshInput, 'strips' | 'kinds' | 'junctions'>, fs: FaceSet, edges: EdgeMap, sink: Sink, sided: ReadonlySet<number>, opt: FreeWallOptions): FreeWallReport {
+export function buildFreeWalls(input: Pick<MeshInput, 'strips' | 'kinds' | 'junctions'> & Partial<Pick<MeshInput, 'ends'>>, fs: FaceSet, edges: EdgeMap, sink: Sink, sided: ReadonlySet<number>, opt: FreeWallOptions): FreeWallReport {
   const out = emptyFreeWalls();
   const strips = input.strips.length;
   const roofed = (st: Station, k: number): boolean => k === K_TUNNEL && st.g - st.h >= opt.roofDepth;
@@ -131,7 +137,20 @@ export function buildFreeWalls(input: Pick<MeshInput, 'strips' | 'kinds' | 'junc
     const len = Math.hypot(ex, ez);
     if (!(l2 > 0) || len < 1e-6 || Math.abs(ex * dx + ez * dz) >= 0.5 * len * Math.sqrt(l2)) continue;
     const t = (((fs.vx[a] as number) + (fs.vx[b] as number)) / 2 - p.x) * dx + (((fs.vz[a] as number) + (fs.vz[b] as number)) / 2 - p.z) * dz;
+    // on a station's cross-section only: an edge across the road inside a stretch is an island's nose, no end
+    const sl = Math.sqrt(l2);
+    const tt = Math.max(0, Math.min(1, t / l2));
+    if (tt * sl >= SECTION_NEAR_M && (1 - tt) * sl >= SECTION_NEAR_M) continue;
     openEnds.add(si * 65536 + (t / l2 < 0.5 ? i : i + 1));
+  }
+  // the cross-sections where the lane model closes a road as a dead end (P2-231): nothing goes on there, so a
+  // lowered or raised dead end gets its end wall (the basement ramps at Connaught Place ended in a cut 2 m deep
+  // with the ground standing open over the last metre of road)
+  const deadEnds = new Set<number>();
+  for (const e of input.ends ?? []) {
+    if (e.kind !== 'dead_end') continue;
+    const s = input.strips[e.strip] as Strip | undefined;
+    if (s) deadEnds.add(e.strip * 65536 + (e.end === 'start' ? 0 : s.st.length - 1));
   }
   for (const key of keys) {
     const c = edges.at.get(key) as number;
@@ -188,10 +207,17 @@ export function buildFreeWalls(input: Pick<MeshInput, 'strips' | 'kinds' | 'junc
       // Where every driving lane goes on, the free end of a gore, a median, a kerb or a footpath is a real edge (the
       // nose of a split: the ground begins between the two branches) and gets its wall.
       if (l2 > 0 && Math.abs(ex * dx + ez * dz) < 0.5 * len * Math.sqrt(l2)) {
-        if (DRIVEN.has(fs.kind[f] as number) || openEnds.has(si * 65536 + (ta + tb < 1 ? i : i + 1))) {
+        const at = si * 65536 + (ta + tb < 1 ? i : i + 1);
+        // on the cross-section of a station (the end of the strip, or past it), not inside the stretch between two:
+        // an edge across the road inside a stretch is the nose of an island the carriageway runs round (P2-231, the
+        // island south of the Tilak Bridge junction: its tip had no wall)
+        const sl = Math.sqrt(l2);
+        const onSection = (ta * sl < SECTION_NEAR_M && tb * sl < SECTION_NEAR_M) || ((1 - ta) * sl < SECTION_NEAR_M && (1 - tb) * sl < SECTION_NEAR_M);
+        if (deadEnds.has(at)) out.deadEnds++;
+        else if (onSection && (DRIVEN.has(fs.kind[f] as number) || openEnds.has(at))) {
           out.across++;
           continue;
-        }
+        } else if (DRIVEN.has(fs.kind[f] as number)) out.noses++;
       }
       ga = p.g + (q.g - p.g) * ta;
       gb = p.g + (q.g - p.g) * tb;

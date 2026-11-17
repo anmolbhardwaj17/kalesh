@@ -26,4 +26,16 @@ describe('railway bridge level (P2-190)', () => {
     expect(underpassOf(line, [minto])?.id).toBe('minto_bridge');
     expect(underpassOf(line, [{ ...minto, x: 500 }])).toBeNull();
   });
+  it('a double-deck bridge stands its upper deck height over the ground at the place, one level for every line of it (P2-231, Loha Pul)', () => {
+    const ground = (x: number): number => 205 + x * 0.01;
+    const loha = { id: 'loha_pul', name: 'Loha Pul', x: 20, z: 0, radiusM: 125, depthM: 0, upperDeckM: 14.5 };
+    const a = railBridgeLevel([{ x: 0, z: 0 }, { x: 40, z: 0 }], ground, RAIL_EMBANKMENT_M, [loha]);
+    const b = railBridgeLevel([{ x: -100, z: 5 }, { x: -60, z: 5 }], ground, RAIL_EMBANKMENT_M, [loha]);
+    expect(a).toBeCloseTo(205.2 + 14.5, 9);
+    expect(b).toBeCloseTo(a, 9);
+    // a road deck 7 m over the ground under it keeps the rail clearance
+    expect(a - RAIL_OVER_ROAD_M).toBeGreaterThan(205.2 + 7);
+    // a bridge out of its radius stands on its own embankment
+    expect(railBridgeLevel([{ x: 400, z: 0 }, { x: 440, z: 0 }], ground, RAIL_EMBANKMENT_M, [loha])).toBeCloseTo(209.4 + RAIL_EMBANKMENT_M, 9);
+  });
 });

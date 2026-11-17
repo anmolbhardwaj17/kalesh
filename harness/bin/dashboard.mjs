@@ -22,6 +22,7 @@ import { HEALTH_FILE, mapHealth } from './maphealth.mjs';
 import { inspectorHandler } from '../../tools/inspector/server.mjs';
 import { propsHandler } from './propsapi.mjs';
 import { boardHandler } from './boardapi.mjs';
+import { greytestHandler } from './greytestapi.mjs';
 import { dashboardSummary } from './rules_lib.mjs';
 import { rulesPayload } from './rulesview.mjs';
 import { plan as reapPlan, liveProcesses } from './procs.mjs';
@@ -368,6 +369,13 @@ const inspector = inspectorHandler();
 const props = propsHandler(ROOT, H('dashboard'));
 // The Board page (P2-084): the latest benchmark board run, ranked gaps and the safeguard replay (boardapi.mjs).
 const boardPage = boardHandler(ROOT, H('dashboard'));
+// The Grey test page (P2-206): how to play the grey map, the drives, checks and walls, and the six questions. The answers
+// go to the inbox (source greytest); KALESH_GREYTEST_INBOX=<file> sends them to a scratch file instead (harness tests).
+const greyInbox = () => process.env.KALESH_GREYTEST_INBOX || PATHS.inbox;
+const greyPage = greytestHandler(ROOT, H('dashboard'), {
+  inbox: greyInbox,
+  append: (lines) => (process.env.KALESH_GREYTEST_INBOX ? lines.forEach((l) => appendJSONL(greyInbox(), l)) : stateWrite('state: grey test answers', () => lines.forEach((l) => appendJSONL(PATHS.inbox, l)))),
+});
 
 const server = http.createServer(async (req, res) => {
   try {
@@ -377,6 +385,7 @@ const server = http.createServer(async (req, res) => {
     if (await inspector(req, res, url)) return;
     if (await props(req, res, url)) return;
     if (await boardPage(req, res, url)) return;
+    if (await greyPage(req, res, url)) return;
     if (req.method === 'GET' && (p === '/' || p === '/index.html')) return serveFile(res, [H('dashboard')], 'index.html') || send(res, 404, 'missing dashboard', 'text/plain');
     // P2-222: the dashboard as it was before the redesign, one click away (links both ways).
     if (req.method === 'GET' && (p === '/classic' || p === '/classic/' || p === '/classic.html')) return serveFile(res, [H('dashboard')], 'classic.html') || send(res, 404, 'missing classic dashboard', 'text/plain');

@@ -526,6 +526,17 @@
       "_note": "P1-021. chase_cam_floor (P1-020) with the auto (vehicle('use')): the reverse into the wall, the 6 percent ramp, the crest and the deck; every drawn frame the camera is 0.5 m or more above the vehicle, not inside geometry and not behind a wall; six named shots auto_cam_start, _reverse, _wall, _ramp, _crest, _deck. Default look. Lockstep."
     },
     {
+      "name": "auto_hill_speed",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/auto_hill_speed.js",
+          "timeout": 240000
+        }
+      ],
+      "_note": "P2-231. The auto's own hill speed on a plain test ramp: full throttle up the straight 6 percent ramp of the course scene's flyover lane, once arriving at speed and once from a standstill 40 m before the foot. Passes when the auto holds 30 km/h or more from 10 m past the foot to the crest when it arrives at speed (the rule of grey_structures for its climbs). The log gives the speed every 10 m of both runs. A slower climb in the grey world on a gentler ramp is then the road's fault, not the vehicle's. Lockstep."
+    },
+    {
       "name": "chase_cam_scooter",
       "lockstep": true,
       "steps": [
