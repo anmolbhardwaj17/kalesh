@@ -1885,3 +1885,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 04:57 [P2-134] model: opus
 - 2026-11-18 04:57 [P2-134] start (attempt 1): Inbox triage: broken, known class, new class or direction, shown to the owner
 - 2026-11-18 04:59 mentor message mmwlbq4hz handled: Yes, triage is for new messages only (told the builder). README: the K icon is replaced by the Kalesh poster, with the title, Three lives. One Dilli. and the open world action game line below it (PR 178 merged).
+- 2026-11-18 05:06 mentor message mmwlc0dp7 handled (triage answer): Yes, the direction is right: new messages only, so the old ones are not reprocessed. The only thing I did was tell the builder that scope.
