@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T12:12:52.668Z",
+  "updated": "2026-11-17T12:32:08.509Z",
   "phases": [
     {
       "id": "P0",
@@ -11145,7 +11145,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
       "notes": [
         "Stopped by the orchestrator a few minutes in so the owner could clear the session; nothing changed in the tree. Start it fresh with a new brief.",
@@ -11156,7 +11156,16 @@
       "created": "2026-11-16T15:42:03.601Z",
       "model": "fable",
       "type": "bug",
-      "started": "2026-11-17T08:49:35.671Z"
+      "started": "2026-11-17T08:49:35.671Z",
+      "partial": {
+        "at": "2026-11-17T12:32:08.488Z",
+        "reason": "Skeleton parts done (lane direction 100 to 0, reach fault groups 4/9/11 to 0/0/0, Loha Pul S017 and S018 driven, edges push OK, frame bake 1135eb92d83ad3 twice same hash, quick 20/20); grey_core_drive failed twice at two different places on a loaded machine",
+        "followup": "P2-243",
+        "lane": "main"
+      },
+      "summary": "PR 170 merged. Open for the one bake: grey_core_drive, the merge zone at (-737,-5110) with 5 m lane shift in 9 m and 15 m open edge, a possible floor hole in the Pragati tunnel at (1664,-239)",
+      "done": "2026-11-17T12:32:08.488Z",
+      "commit": "ba2a91a0"
     },
     {
       "id": "P2-219",
