@@ -1753,3 +1753,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:45 [P2-243] added: One bake for the whole map: the pilot goes through the frame stage, no tile written by two bakes (type map)
 - 2026-11-17 15:45 [P2-243] deps now: P2-218
 - 2026-11-17 15:45 [P2-239] deps now: P2-218
+- 2026-11-17 15:45 [P2-240] deps now: P2-243
