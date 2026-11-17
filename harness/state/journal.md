@@ -1499,3 +1499,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 11:58 [P2-204] start (attempt 1): Grey test 14: all 19 automatic checks in one command, with dead stretches and the block sheet check
 - 2026-11-17 12:10 mentor message mmwkbp1uh handled: Yes: chosen shots go to progress/ (committed, about 1600 px JPEG, keepshot.mjs), 90 so far; map tasks keep a before and after of a fixed site. Will tell you when the grey test is ready.
 - 2026-11-17 12:10 promise PR-5 added (by P2-232): Tell Anmol in the terminal the moment the grey test is ready to drive
+- 2026-11-17 12:15 [P2-204] edited: desc+
