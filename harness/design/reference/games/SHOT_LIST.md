@@ -35,6 +35,24 @@ How to take them: HUD off, highest settings you can run, full screen. Name files
 | 23 | City from above | 150 to 300 m up | night | same |
 | 24 | Wet road at night with reflections (if the game has rain) | street level | night | anywhere |
 
+## Part D: added for the golden street, the Red Fort crossing (2026-11-18)
+
+The golden street is the big crossing in front of the Red Fort's Lahori Gate, where Netaji Subhash Marg meets the head of Chandni Chowk. Shoot these from Watch Dogs 2 and GTA V, same naming (`31_junction_day_gta.png`).
+
+| # | What to shoot | Distance | Light | Where |
+|---|---|---|---|---|
+| 31 | A big busy road junction: traffic lights, islands, zebra crossings, cars and people crossing | 20 to 40 m | day | GTA: Legion Square, Alta Street junctions. WD2: Market Street, Union Square |
+| 32 | The same kind of junction at night: headlights, signal lights, shop glow | 20 to 40 m | night | same |
+| 33 | Traffic signal pole, road markings and a zebra crossing up close: paint wear, tyre marks, kerb ramp | 1 to 3 m | day | any downtown junction |
+| 34 | A long old stone or brick wall beside a busy road (stands in for the fort wall): joints, stains, plants in cracks | 5 to 20 m | day | GTA: Del Perro or Vinewood retaining walls. WD2: Fort Mason, the Presidio walls |
+| 35 | A wide forecourt or plaza in front of a big landmark, with people and vendors | 30 to 60 m | day | GTA: Kortz Center steps, Rockford Plaza. WD2: Palace of Fine Arts, Civic Center |
+| 36 | Street vendors or food carts on a footpath, close | 2 to 5 m | day | GTA: Vespucci Beach, Del Perro Pier. WD2: Pier 39, Chinatown |
+| 37 | Bus stop or shelter with people waiting | 5 to 10 m | day | anywhere downtown |
+
+**For the golden street, shoot these first:** 01, 03, 05, 06, 07, 08, 10, 11, 12, 20, 31 to 37. The rest can follow later.
+
+**Real Delhi photos of the same place (the most useful of all):** the Lahori Gate and the fort wall from the road, the crossing in front of it from the Chandni Chowk side, the Netaji Subhash Marg footpaths with their vendors, the rickshaw and auto stands, the Digambar Jain Mandir corner, the junction at night. Dated, street level, day and night. Put them in `harness/design/reference/reality/PD-01/` (they stay on this machine).
+
 ## Part B: games closer to us (only the game named)
 
 | # | What | Where | Used for |
