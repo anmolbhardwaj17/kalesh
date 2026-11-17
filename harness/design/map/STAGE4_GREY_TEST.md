@@ -14,7 +14,7 @@ It answers one question before any art is spent: **is this map the right size an
 
 | # | Question | Pass |
 |---|---|---|
-| 1 | End to end by car in normal driving | 12 to 15 minutes, Kashmere Gate to Cyber City, driven by you |
+| 1 | End to end by car in normal driving | 12 to 16 minutes (owner 2026-11-18, was 12 to 15), Kashmere Gate to Cyber City, driven by you |
 | 2 | Every auto mission leg | 5 minutes or less, timed on the route |
 | 3 | Bittu's morning: home to the ITO stand | Under 5 minutes by auto |
 | 4 | The far blocks feel like the same city, not islands | You say so after driving each corridor once |
