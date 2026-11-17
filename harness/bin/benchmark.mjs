@@ -164,7 +164,7 @@ ${LINES.map((l) => `- ${l} (${LINE_TEXT[l]}):\n${byLine[l].map((r) => `  - ${r.t
 
 For every line under 8 write at least one finding: what exactly is wrong, where in the frame, in plain words (name the
 thing: "the bushes hover 20 cm over the median soil", not "placement could improve"). Severity: blocker (emptiness,
-anything broken or illogical, anything the rules above name), gap (clearly under the bar), polish (close-up only).
+anything broken or illogical, anything the rules above name), gap (clearly under the bar), polish (only in a view the player cannot reach, VERIFY.md "Severity rule").
 
 Views (${keys.length}):
 ${sheets.join('\n')}
