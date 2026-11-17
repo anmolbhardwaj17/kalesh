@@ -1256,3 +1256,7 @@ By: orchestrator from builder P2-218.
 Decision: P2-232 runs every structure drive, end to end both ways, the chase loops both ways, the checks and the photo sweep (about 2 to 2.5 h). The other timed trips and the auto 20 percent decision run after the handover in their own task as a report. Anmol: "we can go with the faster option."
 Why: under the skeleton bar only end to end and the structure drives can fail; the other trips are a report.
 By: orchestrator, owner's choice.
+## 2026-11-17: Mehmaanpur slips moved 60 m; a bend is declared on its repair entry (P2-239)
+Decision: the Mehmaanpur (Mahipalpur) north slips leave and join 60 m further north, not 50, so the ramps get 140 m before the first road under the deck. A bend is declared by a `bend` field on its repair table entry; entries from T39 on that redraw a line must say `bend` or `notBend`, and bentmap.mjs fails a bend with no BENT_MAP row or inside a famous place outline (harness/data/famous_places.json). The owner is asked through a notice whether the moved slips are acceptable; default keep.
+Why: a 50 m move left ramps too short to clear the road under the deck.
+By: orchestrator from builder P2-239.
