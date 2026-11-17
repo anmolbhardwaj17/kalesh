@@ -23,21 +23,21 @@ Status words: **Cut** = not in the game, for good unless the owner reopens it. *
 | Noida (Sector 18, Film City) | Cut | Was "DLC later" on 15 Nov. Then removed entirely | Owner, 15 Nov: no Noida in the map design, not even as a future district | Only the owner | none |
 | Lotus Temple, Kalkaji, Nehru Place | Cut as a place | With Noida gone it linked nothing | Owner and orchestrator, 15 Nov scope trim | The Lotus Temple is kept as a skyline shape (decision 15) | none |
 | Shahdara and Seelampur | Cut | Nothing no other place gives | Owner, 14 Nov: "fine to drop" | Backdrop only: East Delhi roofs | none |
-| Vasant Kunj | Cut | Gurugram has the malls | Owner, 14 Nov: "Vasant Kunj mall can be dropped" | Mall lights on the skyline only. Its rich set moved to Hauz Khas and the Mehrauli farmhouses | none |
+| Vasant Kunj as a block | Cut | Gurugram has the malls | Owner, 14 Nov: "Vasant Kunj mall can be dropped" | Its malls stand on Nelson Mandela Marg as a drive-past place since P2-215 (owner, 16 Nov: nothing inside the edge is skyline only). Its rich set moved to Hauz Khas and the Mehrauli farmhouses | P2-215 |
 | Chhatarpur, Saket, Tughlaqabad | Cut | Nothing no other place gives | Owner, 14 Nov: "fine to drop" | Chhatarpur spires on the skyline only | none |
-| Lajpat Nagar | Cut | Same kind of market as others | Scope trim, 15 Nov | Backdrop only | none |
+| Lajpat Nagar, Okhla | Cut | Same kind of market as others; nothing in the story needs them | Scope trim, 15 Nov | Backdrop only (gaps G7 and G21 of Stage 1) | none |
 | Sarojini Nagar as a district | Cut as a district, back as one block | The south arc passes it anyway | Map audit, approved by the owner 15 Nov | Built as *Nalini Nagar Market* (SS-03), Act 2 | block sheet |
 | Karol Bagh as a district | Cut | One story beat, a fourth dense market | Map audit. Owner, 15 Nov: "I 100% agree, remove those" | The statue edge block stays (RG-02). M12 moved to Patal Bazaar | none |
 | Sadar Bazar as its own place | Cut, merged into the old city | Same kit as the spice market | Same | M58 moved to Kagazi Bazaar | none |
 | Lutyens as a walkable carpet | Cut back to avenues and three sets | It is walls and trees. Real life closes it too | Same | A block can be raised to walkable later, one at a time | block sheet |
 | Purana Qila and the zoo inside, the Golf Club, the President's Estate, Parliament, the Red Fort inside, the airport airside | Closed in free roam | Each is used by one mission | Map audit, approved 15 Nov | Open inside their missions as sets | block sheet |
-| Akshardham, the Signature Bridge, the Ghazipur landfill | Skyline only | Landmarks without play | Owner 13 to 15 Nov, P2-039 | none | P2-039 |
+| Akshardham and the Ghazipur landfill as play places; the Signature Bridge | Akshardham: inside the edge behind its own wall, no play. The landfill: a hill you can climb. The Signature Bridge: skyline beyond the edge | Landmarks without play | Owner 13 to 15 Nov, P2-039; owner 16 Nov (P2-215): nothing inside the edge is skyline only | none | P2-039, P2-215 |
 | The Geeta Colony bridge | Closed by works | Its stub is in the pilot. A fourth bridge is not needed | Decision 7 | Could open in Act 4 if the basti needs it | none |
-| Pushta Road south and the Nizamuddin bridge | Later, first to cut | The weakest road in the map | Decision 8 | Built last, if the grey test and the cost allow | none |
+| Pushta Road, the south half | Cut for good. The Nizamuddin bridge is now needed: the east loop comes back over it | The weakest road in the map; the east loop does its job on real road | Decision 8, changed by the edge plan the owner approved on 16 Nov (EDGE_PLAN.md) | Only the owner. The new first cut is the whole east loop | none |
 | The Upper Ridge Road | Later inside the plan | Kept and designed. "May be built later" | Owner, 15 Nov round 1 | Act 3, with the Ridge | block sheet RG-H1, RG-03, RG-04 |
-| A link road from Mehrauli to the airport | Cut | It would split the far loop for no story use | Map design round 1 | Only if the grey test shows the far loop is too long | none |
+| A link road from Mehrauli to the airport | Cut | It would split the far loop for no story use | Map design round 1 | Only the owner: he drove and signed the grey test with the far loop as built (18 Nov) | none |
 | The second river rail bridge | Waiting | Not in the pilot data | Decision 16 | Map data confirming it | none |
-| Compressing the built pilot | Not done | It would cost the real streets of CP and the old city and a rebuild | Decision 1 | The grey test, if the centre measures too big for the auto | Stage 4 "Decision points" |
+| Compressing the built pilot | Not done | It would cost the real streets of CP and the old city and a rebuild | Decision 1 | Only the owner: he signed the final map with the pilot at true scale (18 Nov: "grey test feels great no issues man") | none |
 | Walkable detail on drive-through streets | Later | Tier is a floor, not a ceiling | Owner, 15 Nov: "a bit later if needed we can add good details in those streets" | Any block can move from drive-through to walkable in the block sheet | block sheet |
 | Seven Metro gates (Hanuman Murti, Delhi Gate, Jama Masjid, Central Secretariat, Nalini Nagar, Mandi House, Dhaula Kuan) | Later | 20 gates are enough for Act 2 | Decision 6 | Acts 3 to 5: planned with P10 and P13 | none yet (the 20 are P7-010) |
 | Five hubs (a cafe, a terrace bar, a bar, the Mehmaanpur dhaba, the basti hut) | Later inside the plan | Not needed before their acts | Map design | Acts 2 to 4 | none |
@@ -55,7 +55,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 | Swimming | Later | Deep water is a fail with a stated reason until then | Owner, 13 Nov: "if thats planned for later tis ok" | After the first release | none |
 | Grapples and throws, pistol whip and disarm, 10 or more weapons with a wheel and attachments, aiming from bikes | Later | Lean combat first | Owner, 10 Nov: "lean and then grow" | After the first release | none |
 | Free boating on the Yamuna | Later | Boats are built for Act 4 only (M52) | P2-090, 15 Nov | After the first release | P11-007 for the Act 4 boats |
-| Metro as a ride | Was Later. Now Act 2 as fast travel through gates | It solves the auto's long trips | Map design decision 6 | Act 2. A rideable coach interior stays Later | P7-009, P7-010; in grey P2-199. The GAME.md edit is P2-208 |
+| Metro as a ride | Was Later. Now RELEASE (Act 2) as fast travel through gates | It solves the auto's long trips | Map design decision 6; GAME.md tag changed in P2-208 (decisions.md 18 Nov) | Act 2. A rideable coach interior stays Later | P7-009, P7-010 (the grey Metro, P2-199, was cut from the grey test) |
 | Vehicle repair and customising | Later | Not core | GAME.md | After the first release | none |
 | Police search grids and dogs | Later | Not core | GAME.md | After the first release | none |
 | Crowds of 150 and more | Later | Performance | GAME.md | After the first release, or M53 planning if 500 autos need it | none |
@@ -71,7 +71,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 | Selling the game | Later, kept possible | Release is free. Open sources only, so a sale stays possible | Owner, 10 and 11 Nov | The owner | none |
 | A Hindi language option | Later | Hinglish first | Owner, 10 Nov: "Hinglish, Hindi option later" | After the first release | none |
 | Lip sync | Later | Simple cutscene faces first | Owner, 11 Nov: "Simple now, lip sync later" | After the slice | P3-010 covers faces |
-| The full monsoon event | Later inside the plan | One more state on the block data | Decision 11 | A toggle in the grey test, flood points as data, underpasses Act 2, the basti flood Act 4 | P2-197, P2-210, P7-013, P11-010 |
+| The full monsoon event | Later inside the plan (GAME.md: monsoon state RELEASE, Act 2 and Act 4) | One more state on the block data | Decision 11 | Flood points as data, the flooded underpasses with Act 2, the basti flood with Act 4. The grey test toggle was cut (P2-197 skipped) | P2-210, P7-013, P11-010 |
 | Mission beats, fails and checks for Acts 2 to 5 (M11 to M67) | Waiting | Written when each act's phase is planned | Planner rule | Each act's planning | P9 to P13 |
 | Story and cast sections of STORY.md | Waiting | Still a template beyond the approved seed | Content writer | Before dialogue work | P4-002 and later |
 
@@ -104,8 +104,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 
 | Item | Status | Why | Who and when | What brings it back | Task |
 |---|---|---|---|---|---|
-| All building but map work | Held | "Map design first": no builder runs on anything but the map until the map is signed | Owner, 15 Nov. Replan of 16 Nov: every open task of the phase that is not the grey test depends on the sign-off task | The owner drives the grey test and signs the final map in his own words | P2-207 |
-| The phase names and goals of P7, P8, P10 and P11 | Waiting for a tool | task.mjs cannot edit a phase yet. The new texts, on the final map, are ready in harness/state/plan_P2-090_phase_edits.md | Planner, 16 Nov | task.mjs phase-edit, then the orchestrator runs the file | P2-097, P2-209 |
+| The phase names and goals of P7, P8, P10 and P11 | Waiting for a run | The tool is built (task.mjs phase-edit, P2-097). The new texts, on the final map, are ready in harness/state/plan_P2-090_phase_edits.md | Planner, 16 Nov | The orchestrator runs the file | P2-209 |
 | Road width and median changes inside the pilot | Held | They change the 2D graph that final_network.json names by baked id; the stitch must run again in the same pipeline | Planner, 16 Nov | The game's bake on the final road map | P2-099 and P2-079 wait for P2-213 |
 | Seed tasks for the Act 3 ground not yet listed (the Lodhi Garden corner RL-04, the Bela basti JP-05, Nizamuddin SS-04 to SS-06, Qutub and Mehrauli HM-03 to HM-05 and HM-07, the airport blocks AR-01, AR-02 and the apron, the Ridge RG-01, RG-02, RG-04) and the Act 5 sets | Later inside the plan | No block is planned before its act; the block sheet holds them | Planner, 16 Nov | PLAN_PHASE of P10 and P13 | none yet (P7-006, P8-002, P8-004 and P13-001 are the seeds there) |
 | Drive-through quality on MG Road, Aurobindo Marg south of Hauz Khas and Sardar Patel Marg | Later inside the plan | Act 3 roads; priced first by the NH-48 bench | Planner, 16 Nov | PLAN_PHASE of P10 | P8-007 gives the cost |
@@ -136,7 +135,6 @@ These come from the signed game design. They return after the first release or w
 | Weapons in melee (pistol whip, disarm) |  |
 | 10 or more weapons, weapon wheel with attachments |  |
 | Aim from bikes and scooters |  |
-| Metro as a ride (fast travel between stations) | The Metro train runs on its track as scenery from RELEASE |
 | Vehicle repair and customising | Puncture shops, auto paint |
 | Search grids, dogs |  |
 | Cop's flipped "internal pressure" meter | Option, see the cop |
@@ -147,11 +145,13 @@ These come from the signed game design. They return after the first release or w
 | Events (fog run, Holi, Diwali, monsoon, baraat) | One or two may land in RELEASE as story missions |
 | Photo spots |  |
 | Weather: winter fog, monsoon rain |  |
-| DLC later (North Campus, Kamla Nagar and Majnu ka Tilla; Noida with the Lotus Temple) | Dropped from the plan 2026-11-15: Shahdara, Vasant Kunj, Lajpat and Sarojini, Chhatarpur, Saket and Tughlaqabad. Akshardham and the Noida towers are skyline only |
+| DLC later (North Campus, Kamla Nagar and Majnu ka Tilla) | Noida is dropped in every form; every dropped place is in "Places and districts" above |
 | Photo mode |  |
 
 ## Done since
 
+- Map design first (all building but map work held): done 2026-11-18. The owner drove the grey test and signed the final map ("I sign the final map.", P2-207); MAP DESIGN FIRST is off and the map geometry is locked (bend rule).
+- The design docs in line with the signed final map (GAME.md, DELHI_WORLD.md section 0.5, TECH.md "World layout", milestones.json, READ_MAP "Final map"): done 2026-11-18 in P2-208. The Metro tag change is in decisions.md.
 - Mehmaanpur flyover ramps (the slips further north, then ramps for both decks; follow-up of P2-231): done in P2-239, 2026-11-17. Repair T39: the north slips leave and join 60 m further north, ramps of 140 to 142 m at all four deck ends, every move in harness/design/map/BENT_MAP.md. The far foot of the NH-48 flyover at Cyber City got its ramps in the same task (T40).
 
 | Grey test extras (building boxes, landmark stand-ins and water, grey trains, grey Metro and fast travel, the drives menu and stopwatch, a separate chase loop test, grey traffic) | Cut from the grey test | The grey test checks the road network only; these come with the real build | Owner, 2026-11-16: "right now we care about the road network, streets" | The normal build: P3-006 trains, P7-009 and P7-010 Metro, the golden street and district tasks, traffic in P3 | P2-196 to P2-199, P2-201 to P2-203 skipped |
@@ -173,3 +173,4 @@ These come from the signed game design. They return after the first release or w
 | The lane funnel before the rail overbridge north of the SPM Marg joins (world -735, -5120, junction jf4817): four junction paths end on one 4.5 m lane, 15 m of fill edge with no wall | Later | Its cause is a rule of the shared lane model (two one-way roads entering one arm side by side are not one side in the width step); the mend moves the signed pilot bake | Builder P2-243, 17 Nov | The next pilot rebake with its stitch check; the side wall with the road side work | none yet (follow-up of P2-243) |
 | The Yamuna outside the pilot's map data: the water sheet and bed end at the pilot outline, the river east of it is ground at floodplain height | Later | The frame has no water features; the one bake blends the bed into the ground with a slope and leaves no seam | Builder P2-243, 17 Nov | Water features of the final road map's ground (ground.json) in the frame graph | none yet (follow-up of P2-243) |
 | 18 short design pieces inside the pilot outline (0.67 km: PD-U1, PD-A1, PD-A2, PD-A3, ST-A2, KG-A1, f77619354.0, f48532698.0, f77619368.0, SX15, JN003, MX010, MX017, MX025, MX026, MX027, MX030, MX031) not built: each lies on a pilot road or needs a new junction in the pilot's 2D graph | Later | The one bake reads the pilot's graph as it is | Builder P2-243, 17 Nov | The game's bake on the final road map | P2-213 |
+| The slice first replan (only what M01 to M04 need first) and the auto passenger weight feel task | Declined | Offered after the grey handover | Owner, 18 Nov: "don't think I need both" | The owner's word | none |
