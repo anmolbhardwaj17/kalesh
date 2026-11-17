@@ -1709,3 +1709,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 14:11 [P2-235] added: Complaint ledger gaps: exact views, vegetation re-shoots, reel critic, saved owner screenshots (type tooling)
 - 2026-11-17 14:18 [P2-231] partial: Loha Pul deck, seam gate, CP ramp, climbs done; S018 needs the rail patch rebake (in P2-218); kerb wedges, Mehmaanpur, Tilak island and nose to P2-234 (follow-up P2-218, lane map)
 - 2026-11-17 14:19 [P2-218] start (attempt 1): Grey edges finish: shut-road reach, auto-passable posts, openMouths stub fix, A01 junction step, 34 unplaced closures, all 82 blocks reached
+- 2026-11-17 14:42 mentor message mmwkh4t4x handled: You can clear now: stopped the edge finish a few minutes in, nothing changed in the tree, nothing running. The new session starts it fresh.
