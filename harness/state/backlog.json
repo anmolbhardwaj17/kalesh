@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T22:45:20.675Z",
+  "updated": "2026-11-17T22:45:23.943Z",
   "phases": [
     {
       "id": "P0",
@@ -9090,7 +9090,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner Fable ration 2026-11-17: runs on Opus; Fable only if it fails twice on Opus."
+      ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 760,
