@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T09:50:55.752Z",
+  "updated": "2026-11-17T09:51:37.952Z",
   "phases": [
     {
       "id": "P0",
@@ -11727,6 +11727,30 @@
       "done": "2026-11-17T09:45:07.589Z",
       "summary": "Play the grey test button on the Grey test tab posts /api/play?grey=1 (playcopy --play --grey); screenshot read, 0 page errors; dashview and greytestapi 19/19; dashboard restarted; PR 167 merged",
       "commit": "53a3fc00"
+    },
+    {
+      "id": "P2-238",
+      "phase": "P2",
+      "title": "Grey root cause review: why the same map faults come back round after round",
+      "desc": "Owner 2026-11-17: 'What if you're trying to fix something where the issue is something else.' Read-only diagnosis, no fixes. Take every fault carried over between grey tasks P2-191 to P2-232 (journal partial lines, task notes, edge_reach.json, seam_baseline, drives reports) and sort each by where it starts: the pilot and frame join (two bake pipelines stitched), OSM source data, the stitch rules, the edge layer, elevation, or the driver and checks themselves. For each origin: how many faults, how many rounds they survived, and whether a fix at the origin would remove the class. Answer plainly: is the real problem the two-pipeline join (pilot baked by the older path, frame by the new stage), and would baking the pilot through the frame pipeline end it; what that costs; what M01 to M04 need from it. Output harness/design/map/GREY_ROOT_CAUSE.md, one page, plain English, with a recommendation for the owner.",
+      "accept": [
+        "GREY_ROOT_CAUSE.md lists every carried fault with its origin and rounds survived, numbers checked against the reports",
+        "A plain recommendation with cost and what M01 to M04 need",
+        "No code or data changed",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Scores are written only by an independent judge; a builder self-score stays marked unverified (pending: P2-137)",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-17T09:51:37.946Z",
+      "type": "audit"
     }
   ]
 }
