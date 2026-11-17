@@ -1493,3 +1493,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 11:24 mentor message mmwka2d8q handled: Only the running road map repair (P2-231) is on Fable. Edge finish, checks, the page and the final drives run on Opus; Fable only if one fails twice.
 - 2026-11-17 11:25 mentor message mmwka3b4x handled: Two builders run: P2-231 (Fable, main) and P2-206 (Opus, lane2). The third line was a stale panel entry, cleared. Shells: two belong to P2-231's bake; one stale poller stopped.
 - 2026-11-17 11:40 [P2-229] start (attempt 1): Opus review of the acceptance templates (P2-131, built on Sonnet)
+- 2026-11-17 11:40 mentor message mmwkam0ud handled: Started P2-229 (Opus review of the acceptance templates) as a third builder. P2-204 checks goes in lane 2 when the grey page finishes. P2-127 and P2-220 wait until after the grey test (they touch files builders are writing).
