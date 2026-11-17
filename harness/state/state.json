@@ -1,6 +1,6 @@
 {
   "currentTask": null,
-  "updated": "2026-11-17T21:53:30.706Z",
+  "updated": "2026-11-17T22:24:56.880Z",
   "lastTaskDone": "P2-246",
   "tasksDoneSinceArtPass": 103,
   "designSignoff": {
@@ -14,5 +14,9 @@
   "archSignoff": {
     "at": "2026-11-11T11:36:21.296Z",
     "quote": "Yes, I sign off on the architecture."
+  },
+  "mapSignoff": {
+    "at": "2026-11-17T22:24:56.880Z",
+    "quote": "I sign the final map."
   }
 }
