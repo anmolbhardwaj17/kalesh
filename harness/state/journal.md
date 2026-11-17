@@ -1722,3 +1722,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 14:59 mentor message mmwkhqkqr handled: Clear: quality first. Grey stays on Opus while Opus handles it; if it falls short, the next grey run goes to Fable straight away, budget settled later. A notice shows each Fable run.
 - 2026-11-17 15:02 [P2-236] added: Dashboard: Grey test tab inside the main dashboard (type tooling)
 - 2026-11-17 15:02 mentor message mmwkhur3d handled: Removed: the fresh-session notice N23 is resolved and off the dashboard.
+- 2026-11-17 15:03 [P2-236] start (attempt 1): Dashboard: Grey test tab inside the main dashboard
