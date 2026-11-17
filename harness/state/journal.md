@@ -1700,3 +1700,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 13:23 [P2-138] start (attempt 1): Zone states: blockout or final for every place, final only through the judge
 - 2026-11-17 13:28 [P2-218] edited: desc+, accept+
 - 2026-11-17 13:28 [P2-234] added: Road map repair 3 (after the owner drives): kerb wedges at forks, Mehmaanpur slips, Tilak island and nose seams, river bed seams, R1511 junction step (type map)
+- 2026-11-17 13:28 mentor message mmwkehgb7 handled: Yes, safe to make it private. Pushes and PRs use your own GitHub login, there are no Actions, no Pages and no branch protection, so nothing we do changes. I will not change visibility myself (project rule).
