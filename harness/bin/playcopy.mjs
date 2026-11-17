@@ -12,16 +12,24 @@
 //   node harness/bin/playcopy.mjs --play [engine args]   launch the pinned Godot on the current copy (npm run play); any
 //                                                 further args go to the engine (for example --quit-after 120)
 //   node harness/bin/playcopy.mjs --status        print the current copy
-// Options: --force (rebuild a commit that already has a copy), --keep N (copies kept, default 3).
+//   npm run play -- --grey                        the grey drivable test (P2-206): the copy's frame tile set
+//                                                 (game/world/tiles_frame/, cloned like the pilot set when its bake hash is
+//                                                 the one the commit's tiles_frame.hash names), the game started with --grey
+//                                                 and no India Gate pin, so it opens at Rafiq's stand in the auto
+//   node harness/bin/playcopy.mjs --check-grey [--shot <png>]   boots the current copy with --grey off screen (debug on)
+//                                                 and prints the start, the vehicle, the tiles and any error line
+// Options: --force (rebuild a commit that already has a copy), --keep N (copies kept, default 3), --stale-frame (a complete
+// frame set whose bake hash the commit does not name yet is cloned anyway and marked STALE, for a play before the next
+// merge; never for verification). KALESH_PLAY_PARK=1 keeps the --play window off screen (harness proofs only).
 // Writes harness/reports/play/current.json. Older copies stay (newest N). The browser build (vite, dist/) is retired:
 // harness/bin/browser.mjs stays for a later web demo.
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, R, PATHS, readJSON } from './lib.mjs';
-import { resolveGodot, errorLines, stripAnsi } from './godot.mjs';
-import { provideTiles } from './tileset.mjs';
+import { resolveGodot, errorLines, stripAnsi, windowArgs, windowEnv, startWindowHider, startFocusGuard } from './godot.mjs';
+import { provideTiles, checkSet, expectedTiles, haveTiles, SETS } from './tileset.mjs';
 
 export const COPY_ROOT = R('harness', 'reports', 'play');
 export const CURRENT = path.join(COPY_ROOT, 'current.json');
@@ -57,6 +65,40 @@ export function readCopies(root = COPY_ROOT) {
 
 /** The command that plays the current copy, for the dashboard and docs. */
 export const PLAY_COMMAND = 'npm run play';
+/** The command that plays the grey drivable test on the current copy (P2-206). */
+export const GREY_COMMAND = 'npm run play -- --grey';
+/** Game (user) args that may be given before `--` on the play command line: they go after it. */
+const GAME_FLAGS = new Set(['--grey', '--debug', '--verify', '--lockstep', '--mute']);
+const GAME_KEYS = ['--spawn=', '--tiles=', '--style=', '--quality=', '--light=', '--time=', '--scene=', '--fps=', '--debug-port='];
+
+/**
+ * The Godot command line of a play run from the args given after `npm run play --`: engine args (for example
+ * --quit-after 600, --resolution) stay before `--`, game args (--grey, --spawn=<pin> and the rest of game_args.gd, or
+ * anything after a `--`) go after it. Without --grey and without --spawn the owner's start is India Gate (owner
+ * 2026-11-15); the grey test keeps the game's own start, Rafiq's stand in the auto (spawn_pins.json default).
+ * Pure: {engine, game, grey}.
+ */
+export function playArgs(extra, defaultSpawn = 'rajpath_india_gate') {
+  const engine = [], game = [];
+  const sep = extra.indexOf('--');
+  const before = sep < 0 ? extra : extra.slice(0, sep);
+  if (sep >= 0) game.push(...extra.slice(sep + 1));
+  for (const a of before) (GAME_FLAGS.has(a) || GAME_KEYS.some((k) => a.startsWith(k)) ? game : engine).push(a);
+  const grey = game.includes('--grey');
+  if (!grey && !game.some((a) => a.startsWith('--spawn='))) game.push(`--spawn=${defaultSpawn}`);
+  return { engine, game, grey };
+}
+
+/** The frame tile set of a copy for the grey test: {ok, status, reason, bakeHash, expected}. */
+export function frameState(copyDir) {
+  const want = expectedTiles(copyDir, SETS.frame);
+  if (!want) return { ok: false, status: 'none', reason: `this commit has no ${SETS.frame.hash}: it predates the grey test` };
+  const c = checkSet(copyDir, want, SETS.frame);
+  const have = haveTiles(copyDir, SETS.frame);
+  if (c.ok) return { ok: true, status: 'kept', bakeHash: have.bakeHash, expected: want.bakeHash, reason: c.reason };
+  if (c.hashOnly) return { ok: false, status: 'stale', bakeHash: have?.bakeHash ?? null, expected: want.bakeHash, reason: c.reason };
+  return { ok: false, status: 'missing', bakeHash: have?.bakeHash ?? null, expected: want.bakeHash, reason: c.reason };
+}
 
 function alive(pid) { try { process.kill(pid, 0); return true; } catch { return false; } }
 
@@ -66,7 +108,7 @@ function gitLog(n) {
 }
 
 /** Unpacks the game/ folder of a commit into dest and imports it once (headless), so a window run starts at once. */
-async function buildCopy(sha, dest) {
+async function buildCopy(sha, dest, { staleFrame = false } = {}) {
   const tar = path.join(COPY_ROOT, `.tmp-${sha}-${process.pid}.tar`);
   const tmp = path.join(COPY_ROOT, `.tmp-${sha}-${process.pid}`);
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -79,6 +121,9 @@ async function buildCopy(sha, dest) {
     const tiles = provideTiles(tmp, ROOT);
     if (!tiles.ok) throw new Error(tiles.reason);
     if (tiles.status !== 'none') console.log(`tiles: ${tiles.status} (${tiles.reason})`);
+    // P2-206: the grey test's frame set, cloned the same way. A copy without it still plays the city; --grey refuses.
+    const frame = provideTiles(tmp, ROOT, SETS.frame, { allowStale: staleFrame });
+    if (frame.status !== 'none') console.log(`frame tiles: ${frame.status} (${frame.reason})`);
     const g = await resolveGodot({ allowDownload: true });
     const r = spawnSync(g.path, ['--headless', '--path', path.join(tmp, 'game'), '--import'], { encoding: 'utf8', timeout: 300_000, maxBuffer: 64 * 1024 * 1024 });
     const out = stripAnsi(`${r.stdout || ''}${r.stderr || ''}`);
@@ -98,12 +143,94 @@ async function buildCopy(sha, dest) {
 /** Opens the pinned Godot on the current copy; resolves with its exit code. */
 async function play(copy, extra = []) {
   const g = await resolveGodot({ allowDownload: true });
-  console.log(`PLAY ${copy.sha} (${copy.subject}) with Godot ${g.cfg.version}`);
-  // The owner's play session starts at India Gate (owner 2026-11-15) unless a --spawn=<pin> is given; tests keep the game default.
-  const args = [...extra];
-  if (!args.some((a) => a.startsWith('--spawn='))) { if (!args.includes('--')) args.push('--'); args.push(`--spawn=${process.env.KALESH_PLAY_SPAWN || 'rajpath_india_gate'}`); }
-  const r = spawnSync(g.path, ['--path', copy.project, ...args], { stdio: 'inherit' });
-  return r.status ?? 1;
+  // The owner's play session starts at India Gate (owner 2026-11-15) unless a --spawn=<pin> is given; the grey test
+  // starts at Rafiq's stand (playArgs).
+  const { engine, game, grey } = playArgs(extra, process.env.KALESH_PLAY_SPAWN || 'rajpath_india_gate');
+  if (grey) {
+    const f = frameState(copy.dir);
+    if (!f.ok && !(f.status === 'stale' && copyFrame(copy.sha)?.status === 'stale')) {
+      console.log(`PLAY GREY refused: the copy ${copy.sha} has no usable frame tiles: ${f.reason}`);
+      return 1;
+    }
+    console.log(`PLAY GREY ${copy.sha}: frame tiles ${f.ok ? 'ok' : `STALE: bake ${f.bakeHash}, the commit names ${f.expected} (built with --stale-frame)`}`);
+  }
+  console.log(`PLAY ${copy.sha} (${copy.subject}) with Godot ${g.cfg.version}: ${[...engine, '--', ...game].join(' ')}`);
+  const park = process.env.KALESH_PLAY_PARK === '1';
+  const args = ['--path', copy.project, ...engine, ...(park ? windowArgs(process.env, engine) : []), '--', ...game];
+  const proc = spawn(g.path, args, { stdio: 'inherit', env: park ? windowEnv() : process.env });
+  if (park) { startWindowHider(proc); startFocusGuard(proc); }
+  return new Promise((resolve) => proc.on('exit', (code, signal) => resolve(code ?? (signal ? 1 : 0))));
+}
+
+/** What current.json records of a copy's frame set: status ok, stale (played with --stale-frame), mismatch, missing or none. */
+export function frameRecord(fr, staleFrame = false) {
+  let status = fr.ok ? (fr.status === 'stale' ? 'stale' : 'ok') : fr.status;
+  if (!fr.ok && fr.status === 'stale') status = staleFrame ? 'stale' : 'mismatch';
+  return { status, bakeHash: fr.bakeHash ?? null, expected: fr.expected ?? null };
+}
+
+/** Gives an existing copy the frame tiles when it lacks them (a copy made before P2-206, or after a frame bake). */
+function ensureFrame(copy, staleFrame) {
+  const f = frameState(copy.dir);
+  if (f.ok) return f;
+  const r = provideTiles(copy.dir, ROOT, SETS.frame, { allowStale: staleFrame });
+  if (r.ok) { markFrame(copy.sha, frameRecord(r, staleFrame)); console.log(`frame tiles: ${r.status} (${r.reason})`); return r; }
+  // the copy keeps the stale set it was built with (--stale-frame) until a bake the commit names is there
+  if (f.status === 'stale' && copyFrame(copy.sha)?.status === 'stale') return { ...f, ok: true };
+  console.log(`frame tiles: ${r.status} (${r.reason})`);
+  return r;
+}
+
+/** The frame record current.json keeps for a copy, or null. */
+function copyFrame(sha) { return (readJSON(CURRENT, {}).copies || []).find((c) => c.sha === sha)?.frame || null; }
+
+/** Records the frame tile state of a copy in current.json. */
+function markFrame(sha, frame) {
+  const cur = readJSON(CURRENT, null);
+  if (!cur || !Array.isArray(cur.copies)) return;
+  for (const c of cur.copies) if (c.sha === sha) c.frame = frame;
+  if (cur.sha === sha) cur.frame = frame;
+  const tmpJson = `${CURRENT}.tmp`;
+  fs.writeFileSync(tmpJson, JSON.stringify(cur, null, 1) + '\n');
+  fs.renameSync(tmpJson, CURRENT);
+}
+
+/** Boots the current copy with --grey off screen and reports the start (P2-206 proof; takes the heavy lock). */
+async function checkGrey(copy, { shot = null, quitAfter = 6000 } = {}) {
+  const f = frameState(copy.dir);
+  if (!f.ok && !(f.status === 'stale' && copyFrame(copy.sha)?.status === 'stale')) { console.log(`CHECK GREY FAIL: ${f.reason}`); return 1; }
+  const release = await (await import('./heavylock.mjs')).acquire('playcopy --check-grey');
+  const { launchGame } = await import('./godotclient.mjs');
+  const run = await launchGame({ projectDir: copy.project, extra: ['--grey'], quitAfter, connectTimeoutMs: 120000 });
+  let code = 1;
+  try {
+    const t0 = Date.now();
+    let st = null;
+    while (Date.now() - t0 < 240000) {
+      st = await run.client.call('state');
+      if (st?.world?.booted) break;
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+    const w = st?.world || {};
+    const v = await run.client.call('vehicle', 'info').catch(() => null);
+    const hello = { copy: copy.sha, frame: f.ok ? 'ok' : 'STALE', folder: w.folder, bakeHash: w.bakeHash, booted: !!w.booted, ready: !!w.ready, tiles: w.tiles, indexTiles: w.indexTiles,
+      errors: (w.errors || []).length, loadMs: w.loadMs, spawn: w.spawn, vehicle: v?.tune?.id ?? null, player: st?.player?.pos, style: st?.style, grey: !!st?.grey };
+    if (shot) { await run.client.call('hud', true).catch(() => null); await new Promise((r) => setTimeout(r, 1500)); const s = await run.client.call('shot', path.resolve(shot)); hello.shot = s?.path || null; }
+    await run.client.call('quit').catch(() => null);
+    await Promise.race([run.exited, new Promise((r) => setTimeout(r, 15000))]);
+    const errs = errorLines(run.log.join('\n'));
+    hello.engineErrors = errs.length;
+    console.log(`CHECK GREY ${JSON.stringify(hello)}`);
+    if (errs.length) console.log(errs.slice(0, 12).join('\n'));
+    const tilesLine = run.log.find((l) => l.startsWith('tiles: '));
+    if (tilesLine) console.log(tilesLine);
+    code = hello.booted && hello.spawn?.pin && hello.vehicle === 'auto' && !errs.length && !hello.errors ? 0 : 1;
+  } finally {
+    try { run.client?.close(); } catch { /* closed */ }
+    try { run.proc.kill(); } catch { /* gone */ }
+    release();
+  }
+  return code;
 }
 
 async function main() {
@@ -115,11 +242,23 @@ async function main() {
     console.log(c.length ? c.map((x, i) => `${i ? 'older  ' : 'CURRENT'} ${x.sha} ${x.builtAt} ${x.subject}`).join('\n') : `No play copy yet: run "node harness/bin/playcopy.mjs --verified", or ${PLAY_COMMAND} builds one.`);
     return;
   }
+  if (flag('--check-grey')) {
+    const shot = opt('--shot', null);
+    const c = readCopies()[0];
+    if (!c) { console.log('CHECK GREY FAIL: no play copy yet'); process.exit(1); }
+    process.exit(await checkGrey(c, { shot }));
+  }
   const wantPlay = flag('--play');
   const force = flag('--force');
+  const staleFrame = flag('--stale-frame');
   const keep = Math.max(2, Number(opt('--keep', 3)) || 3);
   const extra = wantPlay ? argv.splice(0) : [];
-  if (wantPlay && readCopies()[0]) process.exit(await play(readCopies()[0], extra));
+  const wantGrey = wantPlay ? playArgs(extra).grey : flag('--grey');
+  if (wantPlay && readCopies()[0]) {
+    const c = readCopies()[0];
+    if (wantGrey) ensureFrame(c, staleFrame);
+    process.exit(await play(c, extra));
+  }
   let target;
   if (flag('--verified') || wantPlay) {
     const tasks = readJSON(PATHS.backlog, { tasks: [] }).tasks || [];
@@ -132,7 +271,11 @@ async function main() {
   const subject = execFileSync('git', ['log', '-1', '--format=%s', sha], { cwd: ROOT, encoding: 'utf8' }).trim();
   fs.mkdirSync(COPY_ROOT, { recursive: true });
   const copies = readCopies();
-  if (!force && copies[0]?.sha === sha) { console.log(`PLAYCOPY ${sha} is already current`); return; }
+  if (!force && copies[0]?.sha === sha) {
+    console.log(`PLAYCOPY ${sha} is already current`);
+    if (wantGrey) { const r = ensureFrame(copies[0], staleFrame); console.log(`frame tiles of ${sha}: ${r.ok ? r.status : 'NOT USABLE'} (${r.reason})`); }
+    return;
+  }
 
   if (fs.existsSync(LOCK)) {
     const pid = Number(fs.readFileSync(LOCK, 'utf8'));
@@ -144,19 +287,27 @@ async function main() {
     const dest = path.join(COPY_ROOT, sha);
     const have = !force && fs.existsSync(path.join(dest, 'game', 'project.godot'));
     if (!have) {
-      await buildCopy(sha, dest);
+      await buildCopy(sha, dest, { staleFrame });
       console.log(`built ${sha} in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
     }
     // Current first, then the older ones; drop copies past `keep`.
-    const entry = { sha, subject, builtAt: new Date().toISOString() };
-    const list = [entry, ...copies.filter((c) => c.sha !== sha).map(({ sha: s, subject: sub, builtAt }) => ({ sha: s, subject: sub, builtAt }))];
+    // P2-206: the frame set of the copy (grey test). A kept copy that lacks it gets it now.
+    let fr = frameState(dest);
+    if (!fr.ok && fr.status !== 'none' && !(fr.status === 'stale' && staleFrame)) {
+      const r = provideTiles(dest, ROOT, SETS.frame, { allowStale: staleFrame });
+      if (!r.ok) console.log(`frame tiles: ${r.status} (${r.reason})`);
+      fr = r.ok ? r : frameState(dest);
+    }
+    const frame = frameRecord(fr, staleFrame);
+    const entry = { sha, subject, builtAt: new Date().toISOString(), frame };
+    const list = [entry, ...copies.filter((c) => c.sha !== sha).map(({ sha: s, subject: sub, builtAt, frame: f }) => ({ sha: s, subject: sub, builtAt, ...(f ? { frame: f } : {}) }))];
     const kept = list.slice(0, keep);
     const tmpJson = `${CURRENT}.tmp`;
-    fs.writeFileSync(tmpJson, JSON.stringify({ sha, subject, builtAt: entry.builtAt, copies: kept }, null, 1) + '\n');
+    fs.writeFileSync(tmpJson, JSON.stringify({ sha, subject, builtAt: entry.builtAt, frame, copies: kept }, null, 1) + '\n');
     fs.renameSync(tmpJson, CURRENT);
     for (const c of list.slice(keep)) fs.rmSync(path.join(COPY_ROOT, c.sha), { recursive: true, force: true });
     for (const f of fs.readdirSync(COPY_ROOT)) if (f.startsWith('.tmp-') && !f.endsWith(`-${process.pid}`) && !f.includes(`-${process.pid}.`)) fs.rmSync(path.join(COPY_ROOT, f), { recursive: true, force: true });
-    console.log(`PLAYCOPY ${sha} current (${subject}); keeping ${kept.map((c) => c.sha).join(', ')}`);
+    console.log(`PLAYCOPY ${sha} current (${subject}); frame tiles ${frame.status}${frame.bakeHash ? ` (${frame.bakeHash}${frame.expected && frame.expected !== frame.bakeHash ? `, the commit names ${frame.expected}` : ''})` : ''}; keeping ${kept.map((c) => c.sha).join(', ')}`);
   } finally {
     try { fs.unlinkSync(LOCK); } catch { /* gone */ }
   }

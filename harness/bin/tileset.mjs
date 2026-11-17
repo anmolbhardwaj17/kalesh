@@ -17,18 +17,24 @@ import { ROOT } from './lib.mjs';
 export const TILES_DIR = path.join('game', 'world', 'tiles');
 export const HASH_FILE = path.join('game', 'world', 'tiles.hash');
 export const REBAKE = 'rebake: npm run bake -- pilot';
+// P2-206: the gitignored tile sets a copy may need. `pilot` is the city's full set; `frame` the grey test's (--grey,
+// game/world/tiles_frame/, `npm run bake -- frame`). Every function below takes one (default: pilot).
+export const SETS = {
+  pilot: { name: 'pilot', dir: TILES_DIR, hash: HASH_FILE, rebake: REBAKE },
+  frame: { name: 'frame', dir: path.join('game', 'world', 'tiles_frame'), hash: path.join('game', 'world', 'tiles_frame.hash'), rebake: 'rebake: npm run bake -- frame' },
+};
 
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 
 /** The hash a checkout expects: {bakeHash, tiles, bytes, stage}, or null when it has no tiles.hash (it expects no full set). */
-export function expectedTiles(checkout) {
-  const j = readJson(path.join(checkout, HASH_FILE));
+export function expectedTiles(checkout, set = SETS.pilot) {
+  const j = readJson(path.join(checkout, set.hash));
   return j && typeof j.bakeHash === 'string' ? j : null;
 }
 
 /** The tiles a checkout holds: {bakeHash, tiles} from index.json, or null. */
-export function haveTiles(checkout) {
-  const j = readJson(path.join(checkout, TILES_DIR, 'index.json'));
+export function haveTiles(checkout, set = SETS.pilot) {
+  const j = readJson(path.join(checkout, set.dir, 'index.json'));
   return j && typeof j.bakeHash === 'string' ? { bakeHash: j.bakeHash, tiles: Array.isArray(j.tiles) ? j.tiles : [] } : null;
 }
 
@@ -37,19 +43,26 @@ export function haveTiles(checkout) {
  * that every listed tile file is there with the size the index gives (a half copied or cut folder fails).
  * Returns {ok, reason}; the reason names both hashes and ends with the rebake command.
  */
-export function checkSet(from, want) {
-  const have = haveTiles(from);
-  if (!have) return { ok: false, reason: `no tiles in ${path.join(from, TILES_DIR)}; ${REBAKE}` };
-  if (have.bakeHash !== want.bakeHash) {
-    return { ok: false, reason: `the tiles in ${path.join(from, TILES_DIR)} have bake hash ${have.bakeHash}, but ${HASH_FILE} expects ${want.bakeHash}; ${REBAKE}` };
+export function checkSet(from, want, set = SETS.pilot, { anyHash = false } = {}) {
+  const have = haveTiles(from, set);
+  if (!have) return { ok: false, reason: `no tiles in ${path.join(from, set.dir)}; ${set.rebake}` };
+  if (have.bakeHash !== want.bakeHash && !anyHash) {
+    return { ok: false, hashOnly: completeReason(from, have, set) === null, reason: `the tiles in ${path.join(from, set.dir)} have bake hash ${have.bakeHash}, but ${set.hash} expects ${want.bakeHash}; ${set.rebake}` };
   }
-  const dir = path.join(from, TILES_DIR);
+  const bad = completeReason(from, have, set);
+  if (bad) return { ok: false, reason: bad };
+  return { ok: true, reason: `${have.tiles.length} tiles, bake hash ${have.bakeHash}` };
+}
+
+/** Null when every tile the index lists is there with its size, else the reason. */
+function completeReason(from, have, set) {
+  const dir = path.join(from, set.dir);
   for (const t of have.tiles) {
     let size = -1;
     try { size = fs.statSync(path.join(dir, t.file)).size; } catch { /* missing */ }
-    if (size !== t.bytes) return { ok: false, reason: `tile ${t.file} in ${dir} is ${size < 0 ? 'missing' : `${size} bytes (index: ${t.bytes})`}; ${REBAKE}` };
+    if (size !== t.bytes) return `tile ${t.file} in ${dir} is ${size < 0 ? 'missing' : `${size} bytes (index: ${t.bytes})`}; ${set.rebake}`;
   }
-  return { ok: true, reason: `${have.tiles.length} tiles, bake hash ${have.bakeHash}` };
+  return null;
 }
 
 function cloneDir(src, dest) {
@@ -64,23 +77,33 @@ function cloneDir(src, dest) {
 }
 
 /**
- * Gives the checkout `dest` (a snapshot worktree or an unpacked play copy) the full tile set from `source` (the main
- * checkout). dest's own tiles.hash says which set it needs; none means it expects no tiles (an older commit) and nothing
- * happens. Returns {ok, status: 'none' | 'kept' | 'copied' | 'mismatch', reason}.
+ * Gives the checkout `dest` (a snapshot worktree or an unpacked play copy) a full tile set (`set`, default the pilot's)
+ * from `source` (the main checkout). dest's own hash file says which bake it needs; none means it expects no tiles (an
+ * older commit) and nothing happens. Returns {ok, status: 'none' | 'kept' | 'copied' | 'stale' | 'mismatch', reason,
+ * bakeHash, expected}. `allowStale` (P2-206, play copies only, never verify): a complete set whose bake hash is not the
+ * one dest expects is still copied, as status 'stale', so the owner can play a bake the commit does not name yet.
  */
-export function provideTiles(dest, source = ROOT) {
-  const want = expectedTiles(dest);
-  if (!want) return { ok: true, status: 'none', reason: `${HASH_FILE} is not in this commit: no full tile set expected` };
-  const target = path.join(dest, TILES_DIR);
-  if (checkSet(dest, want).ok) return { ok: true, status: 'kept', reason: `tiles already there (bake hash ${want.bakeHash})` };
-  if (path.resolve(source) === path.resolve(dest)) return { ok: false, status: 'mismatch', reason: checkSet(dest, want).reason };
-  const c = checkSet(source, want);
-  if (!c.ok) return { ok: false, status: 'mismatch', reason: c.reason };
-  fs.rmSync(target, { recursive: true, force: true });
-  cloneDir(path.join(source, TILES_DIR), target);
-  const after = checkSet(dest, want);
-  if (!after.ok) return { ok: false, status: 'mismatch', reason: `after the copy: ${after.reason}` };
-  return { ok: true, status: 'copied', reason: c.reason };
+export function provideTiles(dest, source = ROOT, set = SETS.pilot, { allowStale = false } = {}) {
+  const want = expectedTiles(dest, set);
+  if (!want) return { ok: true, status: 'none', reason: `${set.hash} is not in this commit: no full tile set expected` };
+  const target = path.join(dest, set.dir);
+  const base = { expected: want.bakeHash };
+  const here = checkSet(dest, want, set);
+  if (here.ok) return { ...base, ok: true, status: 'kept', bakeHash: want.bakeHash, reason: `tiles already there (bake hash ${want.bakeHash})` };
+  const sameDir = path.resolve(source) === path.resolve(dest);
+  let c = sameDir ? here : checkSet(source, want, set);
+  let stale = false;
+  if (!c.ok && allowStale && c.hashOnly) { c = checkSet(sameDir ? dest : source, want, set, { anyHash: true }); stale = c.ok; }
+  if (!c.ok) return { ...base, ok: false, status: 'mismatch', bakeHash: haveTiles(source, set)?.bakeHash ?? null, reason: c.reason };
+  const got = haveTiles(sameDir ? dest : source, set).bakeHash;
+  if (!sameDir) {
+    fs.rmSync(target, { recursive: true, force: true });
+    cloneDir(path.join(source, set.dir), target);
+    const after = checkSet(dest, want, set, { anyHash: stale });
+    if (!after.ok) return { ...base, ok: false, status: 'mismatch', bakeHash: got, reason: `after the copy: ${after.reason}` };
+  }
+  if (stale) return { ...base, ok: true, status: 'stale', bakeHash: got, reason: `STALE: ${haveTiles(dest, set).tiles.length} tiles of bake ${got}, but ${set.hash} names ${want.bakeHash} (played anyway: --stale-frame)` };
+  return { ...base, ok: true, status: 'copied', bakeHash: got, reason: c.reason };
 }
 
 /** Route fixtures read from the baked tiles, each with its generator: a bake that changes tiles.hash makes them stale. */
