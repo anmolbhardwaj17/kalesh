@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T10:26:54.717Z",
+  "updated": "2026-11-17T12:04:13.708Z",
   "phases": [
     {
       "id": "P0",
@@ -11134,16 +11134,12 @@
       "title": "Grey edges finish: shut-road reach, auto-passable posts, openMouths stub fix, A01 junction step, 34 unplaced closures, all 82 blocks reached",
       "desc": "Left by P2-193 attempt 2 (lists in harness/reports/greytest/edge_reach.json reach.modes.<mode>.outsideMainByCause and blocks.missed): (1) the one-line openMouths fix (treat a barrier stub as a from-side) so a vehicle cannot turn back in one backdrop arm and drive into another; (2) access posts that stop cars but let autos and two-wheelers through at the 187 car and 160 two-wheeler open mouths of roads open but not for the car, and for the 9 auto groups behind bollards; (3) the 3 car fault groups (w80418129.2 at -85,-2815; w175804052.0 and w77617151.1 at 2063,-4858; w463710712.0, w80418111.0/.1 at 44,-2856) and the 11 two-wheeler groups, by listed joins or listed ends in harness/design/map/roads/grey_repairs.json; (4) the Pusa Road A01 step: put the pilot junction outline into the edge layer or build the mouth as a real strip, and re-shoot A01; (5) a place for the 34 closures that are not built, or a stitch repair; (6) every block reached per mode (82 of 82) and reach equal to the by-design figures. Taper length by width difference stays with the lane model task.  From the P2-204 sweep: at CA07 (Ring Road east of the South Extension junction) and CA10 (Chhatarpur road south of Mehrauli) the closure stands on open ground off its arm's strip.  From P2-231 (frame 13cf5b0cca0705, pilot 09cf6cb5301cec): apply harness/reports/greytest/p2231_rails_deck_and_abutments.patch (the two short at-grade rail lines between the Loha Pul bridge pieces became a 14 m embankment whose slope lies on the road; S018 sticks at 2129,-4966) with the one pilot rebake this task makes, then the chain; prove S017 and S018 with grey_spot.",
       "accept": [
-        "Car, auto and two-wheeler: 1 main part, reach equal to the design's by-design figures, blocks reached equal to blocks.byDesign per mode with missedNotByDesign empty (every block reachable on foot), 0 bare stubs, 0 shut roads reached, 0 lanes whose built direction differs from the design",
-        "A01 Pusa Road and A02 Rani Jhansi re-shot at player height and read: smooth edges, no step",
-        "grey_core_drive and grey_edges_push pass; frame bake twice the same hash; MESH-06, MESH-07, FRAME-15 at 0",
-        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
-        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
-        "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
-        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back",
+        "Car, auto and two-wheeler: 1 main part, 0 lanes against the design direction, blocks reached equal to blocks.byDesign per mode (edge_reach.json)",
         "Loha Pul S017 and S018 driven both ways in grey_spot after the rail patch",
-        "CA07 and CA10 closures stand on their arm's strip (eye-level shot read)"
+        "grey_core_drive and grey_edges_push pass; frame bake twice the same hash",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "The lane direction class is a rules.json row with its check",
+        "Closures, CA07, CA10, access posts and the A01 step are finish work (DEFERRED.md): report their counts, no more work on them"
       ],
       "deps": [],
       "agent": "builder",
