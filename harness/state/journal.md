@@ -1840,3 +1840,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 01:00 mentor message mmwl36yu9 handled: CPU heavy, not memory: the builder is in its final test and quick check, which start headless browser tests and the hidden game; load about 16 on 12 cores.
 - 2026-11-18 01:06 [P2-241] done: Height 0 cause: ground grid 63.5 points a side (RASTER_N 64); 2109 to 688 points, all outside the map edge; new check FRAME-23 found 25 open points in 7 places, all walled, 0 of 26385 open; edges.json twice same sha; tiles unchanged; tests ok; quick load-time fails under another project's load, passed alone. PR 173 merged.
 - 2026-11-18 01:06 [P2-232] deps now: P2-243, P2-239, P2-241
+- 2026-11-18 01:06 [P2-232] model: opus
