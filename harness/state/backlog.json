@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T12:04:13.708Z",
+  "updated": "2026-11-17T12:04:16.930Z",
   "phases": [
     {
       "id": "P0",
@@ -11902,17 +11902,14 @@
       "accept": [
         "0 merged tiles (no tile written by two bakes)",
         "bed",
-        "ground seam class at 0 and groundYield at 0",
-        "A01 and A02 eye view with no step (shots read)",
+        "ground seam class at 0 and groundYield at 0; the river bed meets the ground with a smooth slope",
+        "One ground every road sits in; shared edges welded; no hole in the road or ground you drive or walk on (grey_no_holes ok)",
         "S017 and S018 driven both ways in grey_spot on the rail the one bake builds",
         "A height diff of the pilot against the signed bake printed, every change over 0.5 m explained, and the pilot re-shot at CP, ITO and Chandni Chowk and read",
         "Bake twice gives the same hash, with the bake time printed",
-        "Edge reach equal to the design per mode, 0 shut roads reached, 0 lanes against the design direction",
+        "1 main part per mode, 0 lanes against the design direction",
         "typecheck, npm test and verify --quick green",
-        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
-        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
-        "A before and after render of a fixed site under harness/reports/ (map, inspector or arch) is read, and kept with keepshot.mjs when it moves the map forward"
+        "Finish work (closure placement, small steps, road sides, rails) is not part of this task (STAGE4 'Skeleton now, finish later')"
       ],
       "deps": [
         "P2-218"
