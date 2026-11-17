@@ -15,6 +15,7 @@ function scratch() {
     steps: [{ title: 'Fly', text: 'pick B ({jump:b})' }], keys: [{ key: 'N', does: 'map' }],
     chase: { targetS: [60, 120], ids: ['loop01', 'loop02'] },
     spots: [{ id: 'b', kind: 'big junction', why: 'look' }],
+    known: [{ name: 'Far wall', x: 5000, z: 5000, what: 'stuck', task: 'P2-235' }, { name: 'Ramp foot', x: 290.4, z: 20, what: 'fell', kind: 'fell' }],
     questions: ['Q1?', 'Q2?', 'Q3?', 'Q4?', 'Q5?', 'Q6?'],
   });
   put(root, 'game/data/grey_fly_places.json', { places: [{ id: 'a', name: 'A', x: 10, z: 10 }, { id: 'b', name: 'B', x: 300, z: -10 }] });
@@ -92,6 +93,8 @@ describe('grey test page data (P2-206)', () => {
     expect(d.play.steps[0].text).toBe('pick B (F8, M, then 2)');
     expect(d.spots[0]).toMatchObject({ id: 'b', name: 'B', jump: { key: '2' } });
     expect(d.drives.rows.map((r) => r.id)).toEqual(['loop01', 'loop02']);
+    // known spots (P2-232): the fix task defaults to P2-234, the nearest fly place within 800 m is the jump
+    expect(d.known.map((k) => [k.name, k.task, k.x, k.near?.id ?? null, k.near?.jump.key ?? null])).toEqual([['Ramp foot', 'P2-234', 290, 'b', '2'], ['Far wall', 'P2-235', 5000, null, null]]);
     expect(d.drives.rows[0].owner).toBeNull();
     expect(d.chase.rows.map((r) => [r.id, r.lapS, r.inTarget])).toEqual([['loop01', 90, true], ['loop02', null, null]]);
     expect(d.checks.present).toBe(false);
