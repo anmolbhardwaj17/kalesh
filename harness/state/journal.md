@@ -1482,3 +1482,16 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 11:03 mentor message mmwk9b6cq handled: Walls are in the grey test plan: closures from wall to wall, walled ground, edge walls, block slabs and city boxes. Edge finish P2-218 places the 34 missing closures; the photo sweep P2-204 checks every district. Ground cracks: gaps in the ground surface beside a road, where you could see through the world.
 - 2026-11-17 11:06 [P2-232] added: Grey timed drives 2: rerun on the repaired bake, 0 violations, every trip within 10 percent or explained (type map)
 - 2026-11-17 11:06 [P2-194] partial: Driver, 149 routes and report done; on the old frame 33 drives stuck or fell (structures under repair), 26 with violations, auto pilot legs +30 percent (follow-up P2-232, lane map)
+- 2026-11-17 11:06 [P2-206] start (attempt 1): Grey test 15: the play copy with the grey map, and the owner's grey test page with the six questions [FORCED over open deps P2-204:todo: the page and play copy read report files; P2-204 fills the checks table later, the page shows whatever checks.json holds]
+- 2026-11-17 11:06 [P2-206] model: opus
+- 2026-11-17 11:15 mentor message mmwk9qysn handled: Mostly right; the structure is the cheap place to find road faults. Recommended trim: timing misses become notes not blockers, drives rerun once at the end, photo sweep only at ramps, flyover ends, tunnels and big junctions. Waiting for his yes.
+- 2026-11-17 11:19 [P2-232] edited: accept
+- 2026-11-17 11:19 [P2-204] edited: desc+
+- 2026-11-17 11:19 [P2-194] edited: desc+
+- 2026-11-17 11:19 mentor message mmwk9vi2u handled: Trim applied to P2-204, P2-232 and the P2-194 note; decisions.md entry. ETA given in the terminal.
+- 2026-11-17 11:24 [P2-232] model: opus
+- 2026-11-17 11:24 mentor message mmwka2d8q handled: Only the running road map repair (P2-231) is on Fable. Edge finish, checks, the page and the final drives run on Opus; Fable only if one fails twice.
+- 2026-11-17 11:25 mentor message mmwka3b4x handled: Two builders run: P2-231 (Fable, main) and P2-206 (Opus, lane2). The third line was a stale panel entry, cleared. Shells: two belong to P2-231's bake; one stale poller stopped.
+- 2026-11-17 11:40 [P2-229] start (attempt 1): Opus review of the acceptance templates (P2-131, built on Sonnet)
+- 2026-11-17 11:40 mentor message mmwkam0ud handled: Started P2-229 (Opus review of the acceptance templates) as a third builder. P2-204 checks goes in lane 2 when the grey page finishes. P2-127 and P2-220 wait until after the grey test (they touch files builders are writing).
+- 2026-11-17 11:42 mentor message mmwkap0b6 handled: Fair. Estimates assumed each repair round was the last. Now: no more open-ended rounds; after P2-231 and P2-218, one final run and the grey test is yours tonight with any remaining faults listed as known spots.
