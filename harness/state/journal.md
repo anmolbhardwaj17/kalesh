@@ -1852,3 +1852,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 02:57 [P2-207] start (attempt 1): Ask Anmol to drive the grey test and sign the final map
 - 2026-11-18 02:57 [P2-207] done: Notice N29 posted: drive the grey test (Play the grey test button or npm run play -- --grey), the six questions on the Grey test page, sign the final map in his own words; terminal told 2026-11-18. Sign-off not recorded: when he signs, task.mjs stagesignoff grey with his words.
 - 2026-11-18 03:01 [P2-246] added: Car speed on fast roads and expressways in the grey world, and end to end re-timed once (type map)
+- 2026-11-18 03:01 [P2-246] start (attempt 1): Car speed on fast roads and expressways in the grey world, and end to end re-timed once
