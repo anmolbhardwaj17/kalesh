@@ -1,0 +1,12 @@
+{
+  "_doc": "Replan items (P2-134): owner notes triaged as direction. Open items make task.mjs next print REPLAN at the next task boundary; the planner closes each with task.mjs replan done <id> --note \"...\".",
+  "items": [
+    {
+      "id": "RP-1",
+      "msg": "mmwlc0vix",
+      "text": "for the GitMe, you have fucked things up. On top, you added the Kalesh poster. I don't want any poster on top this vertical one. We have this horizontal poster, right? Below the text, an open world action game. That should be on top. Below that, the Kalesh title should be there. And then everythi...",
+      "at": "2026-11-17T23:37:39.434Z",
+      "status": "open"
+    }
+  ]
+}
