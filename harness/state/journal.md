@@ -1800,3 +1800,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 18:47 mentor message mmwkpv939 handled: The judge came from the Fable system audit of 15 Nov, which you approved; today's blending checks are your additions. Building it is tagged Sonnet, which I think is too weak; recommended Opus to build it and asked your call. It runs once per zone asking to be final, at phase gates and for the golden street.
 - 2026-11-17 18:54 mentor message mmwkq4cck handled: Listed in the terminal: the two-letter codes are districts, the number is the zone in it.
 - 2026-11-17 18:58 mentor message mmwkq9vc5 handled: Table in the terminal.
+- 2026-11-17 19:00 mentor message mmwkqc28j handled: Yes, about 4 to 5 h: roughly 3 h of the Mac driving 149 trips and about 90 structure drives, then the photo sweep and checks, then reading results and writing known spots. Offered a skeleton-only version of about 2 to 2.5 h.
