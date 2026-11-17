@@ -1818,3 +1818,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 21:36 mentor message mmwkvx1gw handled: Update in the terminal.
 - 2026-11-17 21:40 mentor message mmwkw2ds4 handled: Watching P2-243: I post a short update here whenever it makes a new bake, finishes a check or takes a shot.
 - 2026-11-17 22:06 mentor message mmwkwzspm handled: The runs (bake, drives, tests) run on your Mac and cost no tokens. Tokens go when the agent thinks: writing code, reading results and errors, deciding fixes, and a little on each check-in while waiting.
+- 2026-11-17 22:07 mentor message mmwkx0lye handled: Misunderstanding from my wording: 'blocked' means the test car could not get through a flyover or ramp, not barrier blocks. Barriers are already placed after the bake by road, as you describe.
