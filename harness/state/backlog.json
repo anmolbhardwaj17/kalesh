@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T12:32:28.666Z",
+  "updated": "2026-11-17T13:15:15.707Z",
   "phases": [
     {
       "id": "P0",
@@ -8249,7 +8249,7 @@
       "id": "P2-136",
       "phase": "P2",
       "title": "Independent art director: the look-judge agent and its blind review packet",
-      "desc": "System audit S8, S24 and target system 7 (first change 3). New agent .claude/agents/look-judge.md (strong model, Opus; used rarely: once per zone that asks to become final, at phase gates, and for the golden street). It never sees a builder's shots or summary. harness/bin/judge.mjs <zone> builds a blind packet: walk shots, board views of the zone, the target board frames and dated photos, the last accepted state of the zone, and the rule digest, with builds unlabelled. The judge writes harness/data/judge/<zone>/<date>.json: per view a comparison (closer to the target than the last accepted state: yes or no, and where it is weakest), findings by ledger class, every WORLD_LOGIC.md heading answered, catalog objects in view rescored worst first (REALITY_MATCH.md), a verdict (final or not) and reasons. Scores are comparisons, not absolute numbers. Its verdict is the only way a zone becomes final. Replaces the per-task Sonnet look critics P2-051, P2-059, P2-060 and P2-061 (skipped).",
+      "desc": "System audit S8, S24 and target system 7 (first change 3). New agent .claude/agents/look-judge.md (strong model, Opus; used rarely: once per zone that asks to become final, at phase gates, and for the golden street). It never sees a builder's shots or summary. harness/bin/judge.mjs <zone> builds a blind packet: walk shots, board views of the zone, the target board frames and dated photos, the last accepted state of the zone, and the rule digest, with builds unlabelled. The judge writes harness/data/judge/<zone>/<date>.json: per view a comparison (closer to the target than the last accepted state: yes or no, and where it is weakest), findings by ledger class, every WORLD_LOGIC.md heading answered, catalog objects in view rescored worst first (REALITY_MATCH.md), a verdict (final or not) and reasons. Scores are comparisons, not absolute numbers. Its verdict is the only way a zone becomes final. Replaces the per-task Sonnet look critics P2-051, P2-059, P2-060 and P2-061 (skipped).  Owner 2026-11-17 (blending): the packet also holds (1) views across each zone's boundary with its neighbours, judged against the one fidelity level per view rule (no finished zone beside an unfinished one in a view, no change of kit, palette or wear at the boundary line); (2) a drive across every district transition belt it touches (STAGE2_DISTRICTS.md 'Transitions between districts'), as a moving camera at play speed, judged on: no line where the district ends, the 100 to 250 m blend, the landmark that marks the change present, one city feel. A zone cannot become final while a boundary view or a transition drive it touches fails.",
       "accept": [
         "look-judge.md exists; judge.mjs builds a packet with no builder shot or summary in it (test checks the file sources)",
         "The orchestrator runs the judge once on the India Gate packet and a report with a comparison per view and a verdict is saved (after the weekly reset)",
@@ -8257,7 +8257,9 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
         "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
-        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state"
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "The blind packet holds boundary views with each neighbouring zone and the drive across every transition belt the zone touches; the verdict answers both",
+        "A zone with a failing boundary view or transition drive cannot be marked final (test)"
       ],
       "deps": [
         "P2-135",
