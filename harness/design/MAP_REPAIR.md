@@ -277,4 +277,4 @@ Anmol: "It should look like Delhi. It doesn't have to be pitch perfect ... If we
 - **Every move is listed** in harness/design/map/BENT_MAP.md: place, coordinates, what moved and by how much, why, the task, and a before and after eye level shot (eyeview.mjs). A move not in the list is a fault.
 - **Anything a Delhi person would likely notice goes to the owner first** as a dashboard notice with a recommended default: a well-known junction, a market entrance, a metro station's road. Small, unknown spots go ahead.
 - **After the final map sign-off the geometry is locked:** any move goes to the owner first.
-- The check that holds this (every bend patch has a BENT_MAP row with both shots; no bend inside a famous place outline) is built by P2-239, which adds the rules.json row.
+- The check that holds this (every bend patch has a BENT_MAP row with both shots; no bend inside a famous place outline) is `node harness/bin/bentmap.mjs`, with its test in `npm test` (P2-239; ROAD_RULES.md 21.28, rules.json `rr_bent_map_listed`). A bend is declared on its repair table entry (`bend`); the famous outlines are in `harness/data/famous_places.json`.

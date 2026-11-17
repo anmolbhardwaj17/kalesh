@@ -445,7 +445,9 @@ const SPOT_SITES = [{ name: 'AIIMS flyover ramp feet', x: -839, z: 4189, r: 60, 
   // the drives the generator mended: no turn-back in a run-up (R0636), straight on through a junction (the Terminal 3 underpass loops)
   { name: 'R0636 underpass', x: -6214, z: 6687, r: 20, layer: -1 }, { name: 'Terminal 3 underpass loops', x: -6440, z: 3850, r: 60, layer: -1 }, { name: 'Terminal 3 forecourt underpass', x: -6410, z: 3990, r: 25, layer: -1, maxM: 1600 },
   // P2-231: Loha Pul, the road deck under the rail's upper deck (the pilot's rail bridge end wall stood across it)
-  { name: 'Loha Pul at Kashmere Gate', x: 2152, z: -4997, r: 25, layer: 1, maxM: 1200 }]; // P2-218: both carriageways (S017 is 1036 m with its run-up, over the 1000 m of the other sites)
+  { name: 'Loha Pul at Kashmere Gate', x: 2152, z: -4997, r: 25, layer: 1, maxM: 1200 }, // P2-218: both carriageways (S017 is 1036 m with its run-up, over the 1000 m of the other sites)
+  // P2-239: the Mehmaanpur decks with their ramps and slips moved (repair T39), both carriageways; the far foot of the NH-48 flyover over Shankar Chowk (T40), both carriageways
+  { name: 'Mehmaanpur flyover (T39)', x: -4810, z: 4086, r: 40, layer: 1 }, { name: 'NH-48 far foot at Cyber City (T40)', x: -6181, z: 6547, r: 30, layer: 1, maxM: 1600 }];
 const spotStructures = structures.filter((s2) => s2.designed || SPOT_SITES.some((t) => Math.sign(s2.layer) === t.layer && s2.lengthM < (t.maxM ?? 1000) && s2.points.some((q) => Math.hypot(q[0] - t.x, q[2] - t.z) < t.r)));
 const crack = { id: 'CRACK', name: 'The ground by NH-48 where the crack was (world -5999, 4911)', lengthM: 80, car: [-6040, -6020, -6000, -5980, -5960].map((x) => [x, 0, 4905]), walk: [-6040, -6020, -6000, -5980].map((x) => [x, 0, 4905]) };
 const SPOT = path.join(ROOT, 'harness', 'data', 'fixtures', 'grey_spot.json');

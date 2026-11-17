@@ -938,6 +938,22 @@
    "heightM": 140
   },
   {
+   "id": "fix_t39",
+   "name": "Repair T39: Mehmaanpur: both decks come off the ground on ramps, and the four slips stand clear of them",
+   "x": -5430,
+   "z": 3620,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t40",
+   "name": "Repair T40: NH-48 at Cyber City: the far foot of the Shankar Chowk flyover comes down on ramps, and the median crossing moves to the bottom",
+   "x": -6800,
+   "z": 6080,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
    "id": "ground_g01",
    "name": "Ground G01: The Southern Ridge: the ridge track and the rocks track",
    "x": -3700,
