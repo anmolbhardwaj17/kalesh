@@ -27,6 +27,8 @@ import { greytestHandler } from './greytestapi.mjs';
 import { dashboardSummary } from './rules_lib.mjs';
 import { rulesPayload } from './rulesview.mjs';
 import { ledgerSummary } from '../../tools/benchmark/ledger.mjs';
+import { landing, emptyReplan } from './triage.mjs';
+import { queueOrder } from './queue.mjs';
 import { plan as reapPlan, liveProcesses } from './procs.mjs';
 import { greySummary, lastScenarioRuns, greyTasks, perfTrend, forYouItems, GREY_SCENARIOS } from './dashview.mjs';
 
@@ -217,6 +219,14 @@ function processesInfo() {
   return v;
 }
 
+// The raw complaint ledger (P2-134: notes triaged known land on its classes), re-read only when the file changes.
+let ledgerRawCache = { at: -1, data: null };
+function ledgerRaw() {
+  const f = H('data', 'benchmark_complaints.json'); const at = mtime(f);
+  if (at !== ledgerRawCache.at) ledgerRawCache = { at, data: readJSON(f, null) };
+  return ledgerRawCache.data;
+}
+
 function buildState() {
   const backlog = readJSON(PATHS.backlog, { phases: [], tasks: [] });
   const st = readJSON(PATHS.state, {});
@@ -226,7 +236,9 @@ function buildState() {
   const man = manifest();
   const acks = readJSONL(PATHS.inboxAcks);
   const ackById = Object.fromEntries(acks.map((a) => [a.id, a]));
-  const inbox = readJSONL(PATHS.inbox).map((m) => ({ ...m, ack: ackById[m.id] || null })).reverse();
+  // P2-134: each note with where it landed (triage kind, task, class or replan item) and when it will be worked.
+  const landCtx = { backlog, order: queueOrder(backlog), replan: readJSON(PATHS.replan, emptyReplan()), ledger: ledgerRaw() };
+  const inbox = readJSONL(PATHS.inbox).map((m) => { const x = { ...m, ack: ackById[m.id] || null }; return { ...x, landing: landing(x, landCtx) }; }).reverse();
   const req = (file, key) => (readJSON(file, { [key]: [] })[key] || []).map((r) => ({ ...r, status: statusOf(r.id, r, man), file: manifestEntry(man, r.id)?.path || null, ingestedAt: manifestEntry(man, r.id)?.ingestedAt || null, info: man.models?.[r.id] ? { triangles: man.models[r.id].triangles ?? '?', materials: man.models[r.id].materials ?? '?', warnings: man.models[r.id].warnings || [] } : undefined }));
   const voice = readJSON(PATHS.reqVoice, { voices: [], lines: [] });
   const tasks = backlog.tasks || [];

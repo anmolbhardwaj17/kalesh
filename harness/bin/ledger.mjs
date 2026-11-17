@@ -145,7 +145,7 @@ export function run(argv) {
       return { code: c.missing.length || !c.messages ? 1 : 0, out };
     }
     case 'repeats': {
-      const r = repeats(data.ledger.complaints);
+      const r = repeats(data.ledger.complaints, data.ledger.evidence);
       const out = [`repeats per class per week (target zero; a repeat = a complaint in a class that already had one): ${r.weeks.join(', ')}`];
       for (const [cls, row] of Object.entries(r.classes).sort()) out.push(`  ${cls.padEnd(16)} ${r.weeks.map((w) => `${w} ${row[w] ? `${row[w].repeats} of ${row[w].complaints}` : '-'}`).join('  ')}`);
       out.push(`  ${'total'.padEnd(16)} ${r.weeks.map((w) => `${w} ${r.total[w] || 0}`).join('  ')}`);
