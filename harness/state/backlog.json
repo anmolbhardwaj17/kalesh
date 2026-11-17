@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T06:52:57.594Z",
+  "updated": "2026-11-17T06:54:06.662Z",
   "phases": [
     {
       "id": "P0",
@@ -8135,7 +8135,8 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "Unit tests (vitest) cover the logic including the refusal and edge cases, and run on a scratch HARNESS_ROOT copy, never on the real state",
         "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
-        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero",
+        "Time cost: the complaint views re-shoot only for the files a task changed (benchmark.mjs --changed), batched into the one verify --quick at the end; measured on 3 sample tasks and printed: 0 added for tooling and map-data tasks, at most 5 minutes added for a look task, else the views are trimmed until it fits"
       ],
       "deps": [
         "P2-124"
