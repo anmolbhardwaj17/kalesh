@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T19:36:53.517Z",
+  "updated": "2026-11-17T21:23:51.501Z",
   "phases": [
     {
       "id": "P0",
@@ -11593,7 +11593,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Run after P2-218 (edge finish and the Loha Pul rail rebake): the drives and checks must run on the final bake.",
@@ -11602,7 +11602,10 @@
       "created": "2026-11-17T05:36:01.754Z",
       "type": "map",
       "model": "opus",
-      "started": "2026-11-17T19:36:53.517Z"
+      "started": "2026-11-17T19:36:53.517Z",
+      "done": "2026-11-17T21:23:51.486Z",
+      "summary": "One final skeleton run on bake 19585404ef3331: 101 structures 0 blocked 0 fell; end to end 15.69/15.44 min (target 12-15, design 15.9) accepted by decision with owner notice, Laxmi Nagar 14.27/14.35; chase 116.5 s cw, ccw detour known; no holes; checks and sweep 194 sites, every fail a known spot or decision; 23 known spots on the Grey test page (P2-234); tests ok. PR 174 merged.",
+      "commit": "e001d28d"
     },
     {
       "id": "P2-233",
