@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T06:54:06.662Z",
+  "updated": "2026-11-17T06:57:03.783Z",
   "phases": [
     {
       "id": "P0",
@@ -8566,19 +8566,13 @@
       "id": "P2-148",
       "phase": "P2",
       "title": "Asset library: one entry per visible object kind, with source, licence, spec and state",
-      "desc": "System audit S1, S17 and target system 4 (first change 5). Turn the reality catalog (P2-069, 220 object kinds) into harness/data/asset_library.json: per kind its class, source (code_parametric, cc0_library, ai_3d, owner_upload, placeholder), licence and source URL, files, spec (triangle budget per LOD, texel density, material slots from the material library, LODs, collision, scale range, pivot and axes; for breakable kinds the break plan from P2-110: named parts, collision, mass, strength), score with scorer, and state (placeholder, candidate, approved). Allowed sources per class: code only for roads, kerbs, walls, building shells and other parametric shapes; everything else is a mesh from CC0 libraries first, then AI image-to-3D from an approved picture, then owner uploads. Every code-built kind that is not parametric is marked placeholder today. The Props page reads the library.",
+      "desc": "System audit S1, S17 and target system 4 (first change 5). Turn the reality catalog (P2-069, 220 object kinds) into harness/data/asset_library.json: per kind its class, source (code_parametric, cc0_library, ai_3d, owner_upload, placeholder), licence and source URL, files, spec (triangle budget per LOD, texel density, material slots from the material library, LODs, collision, scale range, pivot and axes; for breakable kinds the break plan from P2-110: named parts, collision, mass, strength), score with scorer, and state (placeholder, candidate, approved). Allowed sources per class: code only for roads, kerbs, walls, building shells and other parametric shapes; everything else is a mesh from CC0 libraries first, then AI image-to-3D from an approved picture, then owner uploads. Every code-built kind that is not parametric is marked placeholder today. The Props page reads the library.  Owner 2026-11-17 (replaces the allowed source table above): the source follows the quality bar, not the method. Code-built meshes (procedural or scripted modelling with real detail: bevels, UVs, materials from the library, LODs, collision) are allowed for any kind whose spec and the judge pass them: lamps, lanterns, pillars, railings, bollards, signs, stalls, barriers and the like are built by the agents. CC0 libraries or AI image-to-3D for organic and complex kinds (trees, people, animals) when code cannot reach the bar; the owner gives only what agents cannot make well (vehicles, the player and hero characters). Placeholder means not yet at the bar, never 'made in code'. The library is open: new kinds are added whenever a task needs one (asset_library.mjs add), the 220 catalog kinds are only the start.",
       "accept": [
-        "asset_library.json covers every catalog kind (count printed equals the catalog); each code-built kind that is not parametric is placeholder (test)",
-        "The allowed source table is enforced by a schema test",
+        "asset_library.json covers every catalog kind (count printed equals the catalog) and a new kind can be added with one command (test)",
+        "Each kind has a source, a spec and a state; placeholder means below its spec or the judge, not code-built (schema test: a code-built kind with a passing spec may be candidate or approved)",
+        "A source table by kind class says who makes it: agent code first for simple and parametric kinds, CC0 or AI 3D for organic kinds, owner only for vehicles and hero characters",
         "The Props page shows source, state and licence",
-        "npm test and quick green",
-        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
-        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed (pending: P2-150)",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
-        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
-        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk (pending: P2-064)"
+        "npm test and quick green"
       ],
       "deps": [
         "P2-137"

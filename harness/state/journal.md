@@ -1511,3 +1511,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 12:23 mentor message mmwkc58r8 handled: Will do: P2-133, P2-138 and P2-148 (harness tooling only, no map or game files) run in the free builder slot one at a time, starting when the template review finishes. Opus.
 - 2026-11-17 12:24 [P2-133] edited: accept+
 - 2026-11-17 12:24 mentor message mmwkc6ouo handled: Ledger views re-shoot only for what a task changed, once at the end: about 0 for tooling and map tasks, a few minutes for look tasks; added a hard cap of 5 minutes to P2-133. Zone states: blockout or final per place, final only through the judge. Asset library: one entry per object kind with source, licence, spec and state.
+- 2026-11-17 12:27 [P2-148] edited: desc+, accept
