@@ -1496,3 +1496,201 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 11:40 mentor message mmwkam0ud handled: Started P2-229 (Opus review of the acceptance templates) as a third builder. P2-204 checks goes in lane 2 when the grey page finishes. P2-127 and P2-220 wait until after the grey test (they touch files builders are writing).
 - 2026-11-17 11:42 mentor message mmwkap0b6 handled: Fair. Estimates assumed each repair round was the last. Now: no more open-ended rounds; after P2-231 and P2-218, one final run and the grey test is yours tonight with any remaining faults listed as known spots.
 - 2026-11-17 11:58 [P2-206] done: Play copy runs the grey map (--grey, --check-grey); /greytest page with how to play, keys, drives, chase, checks, walls, 15 spots with fly jumps, open questions and the six-question form to the inbox. vitest 1554, Godot 242, quick 13/13; shots read. Play copy rebuilt on the final bake at the end. [FORCED over open deps P2-204:todo: the page reads checks.json when P2-204 writes it; nothing in P2-206 waits on it]
+- 2026-11-17 11:58 [P2-204] start (attempt 1): Grey test 14: all 19 automatic checks in one command, with dead stretches and the block sheet check
+- 2026-11-17 12:10 mentor message mmwkbp1uh handled: Yes: chosen shots go to progress/ (committed, about 1600 px JPEG, keepshot.mjs), 90 so far; map tasks keep a before and after of a fixed site. Will tell you when the grey test is ready.
+- 2026-11-17 12:10 promise PR-5 added (by P2-232): Tell Anmol in the terminal the moment the grey test is ready to drive
+- 2026-11-17 12:15 [P2-204] edited: desc+
+- 2026-11-17 12:16 mentor message mmwkbvu3g handled: Agreed. Dead stretches become a report: expressways, NH, Ring Roads, flyovers, tunnels, bridges and Pushta are open fast runs by design; only empty district streets are listed for the district build. P2-204 is redrawing the map and the rule.
+- 2026-11-17 12:16 mentor message mmwkbw7yw handled: Agreed. Dead stretches become a report: expressways, NH, Ring Roads, flyovers, tunnels, bridges and Pushta are open fast runs by design; only empty district streets are listed for the district build. P2-204 is redrawing the map and the rule.
+- 2026-11-17 12:18 mentor message mmwkbyvcm handled: Yes. Rule 'route rhythm': busy, dressed (chai stall, dhaba, petrol pump, bus stop every few hundred metres) and open (fast roads kept sparse on purpose). Grey test stays roads only; filling comes with the district builds (DEFERRED row).
+- 2026-11-17 12:19 mentor message mmwkc0ick handled: Stopped 3 duplicate waiters of the road map repair. The other 5 are live work: the repair's rebuild, its shots and one waiter, the photo sweep, and the checklist review's quick check.
+- 2026-11-17 12:20 mentor message mmwkc21fi handled: Golden street prep (P2-146) can start right after his map sign-off; the build itself (P2-159) waits on about 18 quality-system tasks: about 2 to 3 days after sign-off, honestly maybe 4. Offered to start the ones with no grey dependency now.
+- 2026-11-17 12:22 [P2-133] model: opus
+- 2026-11-17 12:22 [P2-138] model: opus
+- 2026-11-17 12:22 [P2-148] model: opus
+- 2026-11-17 12:23 mentor message mmwkc58r8 handled: Will do: P2-133, P2-138 and P2-148 (harness tooling only, no map or game files) run in the free builder slot one at a time, starting when the template review finishes. Opus.
+- 2026-11-17 12:24 [P2-133] edited: accept+
+- 2026-11-17 12:24 mentor message mmwkc6ouo handled: Ledger views re-shoot only for what a task changed, once at the end: about 0 for tooling and map tasks, a few minutes for look tasks; added a hard cap of 5 minutes to P2-133. Zone states: blockout or final per place, final only through the judge. Asset library: one entry per object kind with source, licence, spec and state.
+- 2026-11-17 12:27 [P2-148] edited: desc+, accept
+- 2026-11-17 12:27 mentor message mmwkcanja handled: Yes to both. Agents build simple and medium props in code as proper meshes; you only give vehicles, the player and hero characters; organic things from CC0 or AI 3D. Placeholder means below the bar, not made in code. The library is open; 220 is the start. P2-148 rewritten, decisions.md entry.
+- 2026-11-17 12:28 mentor message mmwkccd2l handled: As soon as the template review (P2-229) reports, about 12:45: P2-133 first, then P2-138, then P2-148, one after another in that slot, about 2 h each; all three done by about 19:00.
+- 2026-11-17 12:32 mentor message mmwkchset handled: 7 days: started 2026-11-10 evening; today 2026-11-17. 1319 commits, 160 merged PRs, 161 tasks done.
+- 2026-11-17 12:34 [P2-001] edited: accept, type system (+0 lines)
+- 2026-11-17 12:34 [P2-008] edited: accept
+- 2026-11-17 12:34 [P2-011] edited: accept
+- 2026-11-17 12:34 [P2-012] edited: accept
+- 2026-11-17 12:34 [P2-013] edited: accept
+- 2026-11-17 12:34 [P2-014] edited: accept
+- 2026-11-17 12:34 [P2-015] edited: accept
+- 2026-11-17 12:34 [P2-016] edited: accept
+- 2026-11-17 12:34 [P2-017] edited: accept
+- 2026-11-17 12:34 [P2-018] edited: accept
+- 2026-11-17 12:34 [P2-019] edited: accept
+- 2026-11-17 12:34 [P2-020] edited: accept
+- 2026-11-17 12:34 [P2-022] edited: accept
+- 2026-11-17 12:34 [P2-023] edited: accept
+- 2026-11-17 12:34 [P2-024] edited: accept
+- 2026-11-17 12:34 [P2-025] edited: accept
+- 2026-11-17 12:35 [P2-026] edited: accept
+- 2026-11-17 12:35 [P2-027] edited: accept, type system (+0 lines)
+- 2026-11-17 12:35 [P2-028] edited: accept, type system (+0 lines)
+- 2026-11-17 12:35 [P3-001] edited: accept
+- 2026-11-17 12:35 [P3-002] edited: accept
+- 2026-11-17 12:35 [P3-003] edited: accept
+- 2026-11-17 12:35 [P3-004] edited: accept
+- 2026-11-17 12:35 [P4-001] edited: accept
+- 2026-11-17 12:35 [P4-002] edited: accept
+- 2026-11-17 12:35 [P4-003] edited: accept
+- 2026-11-17 12:35 [P4-004] edited: accept
+- 2026-11-17 12:35 [P4-005] edited: accept
+- 2026-11-17 12:35 [P4-006] edited: accept
+- 2026-11-17 12:35 [P14-001] edited: accept
+- 2026-11-17 12:35 [P14-002] edited: accept
+- 2026-11-17 12:35 [P2-029] edited: accept
+- 2026-11-17 12:35 [P2-030] edited: accept
+- 2026-11-17 12:35 [P2-031] edited: accept
+- 2026-11-17 12:35 [P2-036] edited: accept
+- 2026-11-17 12:35 [P2-039] edited: accept
+- 2026-11-17 12:35 [P3-006] edited: accept, type system (+0 lines)
+- 2026-11-17 12:35 [P3-007] edited: accept
+- 2026-11-17 12:35 [P2-040] edited: accept
+- 2026-11-17 12:35 [P14-006] edited: accept
+- 2026-11-17 12:35 [P14-007] edited: accept
+- 2026-11-17 12:35 [P2-044] edited: accept
+- 2026-11-17 12:35 [P2-047] edited: accept
+- 2026-11-17 12:35 [P2-055] edited: accept
+- 2026-11-17 12:35 [P2-057] edited: accept
+- 2026-11-17 12:35 [P2-058] edited: accept, type look (+0 lines)
+- 2026-11-17 12:35 [P7-001] edited: accept
+- 2026-11-17 12:35 [P8-001] edited: accept
+- 2026-11-17 12:35 [P11-001] edited: accept
+- 2026-11-17 12:35 [P14-008] edited: accept
+- 2026-11-17 12:35 [P3-010] edited: accept
+- 2026-11-17 12:35 [P2-064] edited: accept
+- 2026-11-17 12:35 [P2-071] edited: accept
+- 2026-11-17 12:35 [P2-076] edited: accept
+- 2026-11-17 12:35 [P7-002] edited: accept, type system (+0 lines)
+- 2026-11-17 12:35 [P2-077] edited: accept
+- 2026-11-17 12:35 [P2-079] edited: accept, type look (+0 lines)
+- 2026-11-17 12:35 [P2-083] edited: accept
+- 2026-11-17 12:35 [P2-084] edited: accept
+- 2026-11-17 12:35 [P2-085] edited: accept, type look (+0 lines)
+- 2026-11-17 12:35 [P2-086] edited: accept
+- 2026-11-17 12:35 [P2-087] edited: accept
+- 2026-11-17 12:35 [P7-003] edited: accept
+- 2026-11-17 12:35 [P2-088] edited: accept
+- 2026-11-17 12:35 [P8-002] edited: accept
+- 2026-11-17 12:35 [P2-091] edited: accept, type look (+0 lines)
+- 2026-11-17 12:35 [P2-092] edited: accept
+- 2026-11-17 12:35 [P2-093] edited: accept
+- 2026-11-17 12:35 [P2-094] edited: accept, type look (+0 lines)
+- 2026-11-17 12:35 [P2-098] edited: accept
+- 2026-11-17 12:36 [P6-001] edited: accept
+- 2026-11-17 12:36 [P7-006] edited: accept
+- 2026-11-17 12:36 [P7-007] edited: accept
+- 2026-11-17 12:36 [P7-008] edited: accept
+- 2026-11-17 12:36 [P8-003] edited: accept
+- 2026-11-17 12:36 [P8-004] edited: accept
+- 2026-11-17 12:36 [P8-005] edited: accept
+- 2026-11-17 12:36 [P8-006] edited: accept
+- 2026-11-17 12:36 [P11-002] edited: accept
+- 2026-11-17 12:37 [P11-003] edited: accept
+- 2026-11-17 12:37 [P11-004] edited: accept
+- 2026-11-17 12:37 [P11-005] edited: accept
+- 2026-11-17 12:37 [P11-006] edited: accept
+- 2026-11-17 12:37 [P11-007] edited: accept
+- 2026-11-17 12:37 [P11-008] edited: accept
+- 2026-11-17 12:37 [P2-099] edited: accept
+- 2026-11-17 12:37 [P2-101] edited: accept
+- 2026-11-17 12:37 [P2-102] edited: accept
+- 2026-11-17 12:37 [P2-109] edited: accept
+- 2026-11-17 12:38 [P3-013] edited: accept
+- 2026-11-17 12:38 [P2-111] edited: accept
+- 2026-11-17 12:38 [P2-112] edited: accept, type prop (+0 lines)
+- 2026-11-17 12:38 [P2-115] edited: accept, type tooling (+0 lines)
+- 2026-11-17 12:38 [P2-116] edited: accept
+- 2026-11-17 12:38 [P2-118] edited: accept
+- 2026-11-17 12:38 [P2-121] edited: accept
+- 2026-11-17 12:38 [P2-125] edited: accept
+- 2026-11-17 12:38 [P2-127] edited: accept
+- 2026-11-17 12:39 [P2-128] edited: accept
+- 2026-11-17 12:39 [P2-133] edited: accept
+- 2026-11-17 12:39 [P2-134] edited: accept
+- 2026-11-17 12:39 [P2-135] edited: accept
+- 2026-11-17 12:39 [P2-136] edited: accept
+- 2026-11-17 12:39 [P2-137] edited: accept
+- 2026-11-17 12:40 mentor message mmwkcjt8u handled: Honest estimate: P2 about 8 to 10 days, P3 about 5 to 7 (after planning it will grow to about 50 tasks), P4 about 3 to 4 plus your playtests: about 3 weeks, so around 5 to 10 December. Offered a slice-first replan after the map sign-off that could bring it to about 2 weeks.
+- 2026-11-17 12:40 [P2-138] edited: accept
+- 2026-11-17 12:40 [P2-139] edited: accept
+- 2026-11-17 12:40 [P2-140] edited: accept
+- 2026-11-17 12:40 [P2-141] edited: accept
+- 2026-11-17 12:40 [P2-143] edited: accept
+- 2026-11-17 12:40 [P2-144] edited: accept
+- 2026-11-17 12:40 [P2-145] edited: accept
+- 2026-11-17 12:40 [P2-146] edited: accept
+- 2026-11-17 12:40 [P2-147] edited: accept
+- 2026-11-17 12:40 [P2-148] edited: accept, type tooling (+2 lines)
+- 2026-11-17 12:40 [P2-149] edited: accept
+- 2026-11-17 12:40 [P2-150] edited: accept
+- 2026-11-17 12:40 [P2-151] edited: accept
+- 2026-11-17 12:40 [P2-152] edited: accept
+- 2026-11-17 12:40 [P2-153] edited: accept
+- 2026-11-17 12:40 [P2-154] edited: accept
+- 2026-11-17 12:40 [P2-155] edited: accept
+- 2026-11-17 12:40 [P2-156] edited: accept
+- 2026-11-17 12:40 [P2-157] edited: accept
+- 2026-11-17 12:40 [P2-158] edited: accept
+- 2026-11-17 12:40 [P2-159] edited: accept
+- 2026-11-17 12:40 [P2-160] edited: accept
+- 2026-11-17 12:40 [P2-161] edited: accept
+- 2026-11-17 12:41 [P2-162] edited: accept
+- 2026-11-17 12:41 [P2-164] edited: accept
+- 2026-11-17 12:41 [P2-165] edited: accept
+- 2026-11-17 12:41 [P2-166] edited: accept
+- 2026-11-17 12:41 [P2-167] edited: accept
+- 2026-11-17 12:41 [P2-168] edited: accept
+- 2026-11-17 12:41 [P2-169] edited: accept
+- 2026-11-17 12:41 [P2-170] edited: accept
+- 2026-11-17 12:41 [P2-171] edited: accept
+- 2026-11-17 12:41 [P2-172] edited: accept
+- 2026-11-17 12:41 [P2-173] edited: accept
+- 2026-11-17 12:41 [P2-174] edited: accept
+- 2026-11-17 12:41 [P2-175] edited: accept
+- 2026-11-17 12:41 [P2-176] edited: accept
+- 2026-11-17 12:41 [P2-177] edited: accept
+- 2026-11-17 12:41 [P2-178] edited: accept
+- 2026-11-17 12:41 [P2-179] edited: accept
+- 2026-11-17 12:41 [P2-180] edited: accept
+- 2026-11-17 12:41 [P2-181] edited: accept
+- 2026-11-17 12:41 [P2-182] edited: accept
+- 2026-11-17 12:41 [P2-187] edited: accept
+- 2026-11-17 12:41 [P2-207] edited: accept
+- 2026-11-17 12:41 [P2-208] edited: accept
+- 2026-11-17 12:41 [P2-209] edited: accept, type planner (+0 lines)
+- 2026-11-17 12:41 [P2-212] edited: accept
+- 2026-11-17 12:41 [P3-014] edited: accept
+- 2026-11-17 12:41 [P6-002] edited: accept
+- 2026-11-17 12:41 [P7-009] edited: accept
+- 2026-11-17 12:41 [P7-010] edited: accept
+- 2026-11-17 12:41 [P7-011] edited: accept
+- 2026-11-17 12:41 [P7-013] edited: accept
+- 2026-11-17 12:41 [P8-007] edited: accept
+- 2026-11-17 12:41 [P8-008] edited: accept
+- 2026-11-17 12:41 [P11-009] edited: accept
+- 2026-11-17 12:41 [P11-010] edited: accept
+- 2026-11-17 12:41 [P13-001] edited: accept
+- 2026-11-17 12:41 [P2-218] edited: accept
+- 2026-11-17 12:41 [P2-220] edited: accept, type tooling (+0 lines)
+- 2026-11-17 12:41 [P2-232] edited: accept
+- 2026-11-17 12:42 [P2-229] done: Templates reviewed on Opus: owner rules as lines (long drives once, timing a report, bug note becomes a rule, look rulebooks), wrong-type lines out, covers fixed, 15 retyped; apply_accept_review.mjs applied 166 task edits (P2-148 kept as rewritten); accept_check 0 offenders over 185 open tasks; samples P2-232 and P4-003 read; quick 12/12.
+- 2026-11-17 12:42 [P2-133] start (attempt 1): Complaint ledger: classes, permanent test views and a repeat counter
+- 2026-11-17 12:59 mentor message mmwkdgaiy handled: Loha Pul is fixed in the new shots (rail raised from 213 to 220 m, 7 m over the road deck). The CP ramp fix is an end wall, which a top view cannot show, so its sheet looks unchanged; asked the builder for eye-level before and after shots with seam counts. The repair is in its last chain step.
+- 2026-11-17 13:04 mentor message mmwkdmhc5 handled: Yes, tunnels stay: the Pragati Maidan tunnel and the 20 tunnel and underpass routes are in the grey test, and a rule keeps known underpasses (Minto, Tilak, SPM Marg) with their dip, walls and clearance. The no-holes rule is about gaps in the ground, not roads that go under it.
+- 2026-11-17 13:11 mentor message mmwkdvw4k handled: Slow ramps: on 14 flyover ramps the auto drops under 30 km/h climbing. Test on a plain 5 percent ramp: the auto holds 64 km/h at speed and 45 from a near stop, so the auto is fine; the fault is the ramps (steps at merges, tight turns at the foot). Being fixed in P2-231.
+- 2026-11-17 13:14 mentor message mmwkdzess handled: Yes for an empty auto: on a 5 percent ramp gravity pulls about 214 N, top gear gives about 290 N, so it holds about 64 km/h, close to a real 8 hp auto empty. It does not get heavier with passengers yet; a loaded real auto slows to about 35 to 45 on a flyover. Offered a feel task for passenger weight after the grey test.
+- 2026-11-17 13:16 mentor message mmwke182s handled: Short and gentle: 66 to 321 m long, 2 to 12 m rise, 2.6 to 4.6 percent. Too gentle to slow a working auto, so the measurement is suspect (slow entry after a turn, or the scripted driver's own target speed). Asked the repair builder to check entry and target speed before touching any ramp.
+- 2026-11-17 13:17 [P2-233] added: Structure ramps no steeper than real Delhi: 4 percent on flyover, bridge and underpass approaches (type map)
+- 2026-11-17 13:17 mentor message mmwke2sfs handled: Agreed. Real Delhi flyover approaches are about 3 to 4 percent; our rules allow 5 to 8 and compressed structures use the maximum. New rule and task P2-233: structure approaches at most 4 percent (4.5 only with a listed reason), after the current repair; the repair now lists each ramp's steepest point.
+- 2026-11-17 13:17 [P2-233] skipped: Owner 2026-11-17: he was asking, not asking for a change; the ramps (2.6 to 4.6 percent) are fine, the slow climbs are a measurement question checked in P2-231
+- 2026-11-17 13:17 mentor message mmwke3uns handled: Agreed, the ramps are fine (2.6 to 4.6 percent, real Delhi range). P2-233 skipped. The slow climbs look like a measurement issue (slow entry after a turn or the test driver's own target speed); the repair builder is checking that before touching any ramp.
+- 2026-11-17 13:22 mentor message mmwke9cnr handled: No. Kalesh runs Godot, node and git directly on the Mac with git worktrees for the lanes. Docker Desktop is running on the machine but nothing of ours uses it.
