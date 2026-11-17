@@ -1832,3 +1832,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 23:55 [P2-241] model: opus
 - 2026-11-17 23:55 [P2-241] start (attempt 1): Missing wall check: no place where a car can leave the world (from the 2,109 edge points at height 0)
 - 2026-11-18 00:14 mentor message mmwl1k6z5 handled: No: my 09:00 to 11:00 was stale. P2-241 about 1 h, final run 2 to 2.5 h, handover 1 h: about 04:30 to 06:00.
+- 2026-11-18 00:50 mentor message mmwl2ujf8 handled: The verifier agent itself uses almost no CPU; the checks it runs (the game in Godot for drives and shots) use one game window's worth of CPU and GPU, and the heavy lock keeps only one such check on the machine at a time. Bakes and the full test suite are the heavy ones.
