@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T10:15:40.859Z",
+  "updated": "2026-11-17T10:22:27.543Z",
   "phases": [
     {
       "id": "P0",
@@ -11773,7 +11773,7 @@
       "id": "P2-239",
       "phase": "P2",
       "title": "Mehmaanpur deck ends and the NH-48 far foot (S012) redrawn in the road map",
-      "desc": "From P2-238 (GREY_ROOT_CAUSE.md, class C): the longest-lived grey fault (5 rounds) is design data, not the bake. Redraw the Mehmaanpur slips 50 m north and give the deck ends and the NH-48 far foot (S012) ramps in the road map design, so LEVEL_JUNCTIONS_KNOWN shrinks. On the old frame this stuck 11 of 33 timed drives, among them end to end trip01 and trip02. After the owner's grey drive (cap of 2026-11-17).",
+      "desc": "From P2-238 (GREY_ROOT_CAUSE.md, class C): the longest-lived grey fault (5 rounds) is design data, not the bake. Redraw the Mehmaanpur slips 50 m north and give the deck ends and the NH-48 far foot (S012) ramps in the road map design, so LEVEL_JUNCTIONS_KNOWN shrinks. On the old frame this stuck 11 of 33 timed drives, among them end to end trip01 and trip02. After the owner's grey drive (cap of 2026-11-17).  Use the bend rule (MAP_REPAIR.md, 2026-11-17): move or simplify in the design, list every move in BENT_MAP.md with eye level before and after shots. Also build the check for the rule (every bend patch has a BENT_MAP row with both shots; no bend inside a famous place outline) and its rules.json row, and apply the rule to the other raised roads that end at a level junction (LEVEL_JUNCTIONS_KNOWN).",
       "accept": [
         "LEVEL_JUNCTIONS_KNOWN shrinks by the Mehmaanpur ends and the NH-48 far foot",
         "grey_spot drives S042, S037 and S012 both ways",
@@ -11788,7 +11788,9 @@
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
         "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
         "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
-        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
+        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back",
+        "The bend rule has a rules.json row and a check that fails a bend patch with no BENT_MAP row or inside a famous place outline (test fails before, passes after)",
+        "Every move of this task is in BENT_MAP.md with both shots read"
       ],
       "deps": [
         "P2-218"

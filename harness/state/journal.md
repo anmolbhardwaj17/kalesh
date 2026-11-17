@@ -1759,3 +1759,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:45 mentor message mmwkjcypg handled: Agreed. Order: P2-218 finishes its capped round, then one bake for the whole map (P2-243, Fable) with the Mehmaanpur redraw (P2-239) beside it, then side faces (P2-240) and height zero points (P2-241), then one final run (P2-232) and the page; you drive whenever you like. About 2 days.
 - 2026-11-17 15:48 mentor message mmwkjh7n8 handled: Discussed in the terminal: the one-way issue is a label, not space; bending the map helps for Mehmaanpur, ramps and closures, not for cracks. Proposed rule waits for your yes.
 - 2026-11-17 15:50 mentor message mmwkjkhv0 handled: Yes, the four fixes get quicker this way. On timing I suggest the rule applies now while the map is being fixed, and after the map is signed any geometry move goes to you first. Asked you to confirm.
+- 2026-11-17 15:52 [P2-239] edited: desc+, accept+
