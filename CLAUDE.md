@@ -143,6 +143,9 @@ Subagents run in the background. After spawning one, do other independent work o
 
 ### Brief template for builder and content-writer
 
+Builders, verifiers, directors and editors get the output of `node harness/bin/task.mjs brief <id>` (add `--role verifier|director|editor`; a phase gate: `brief --gate <P>`; `--report <file>` adds the previous verifier report), pasted unchanged; extra lines such as the worktree go before or after it, never inside the digest. The template below is for the content-writer only (Anmol approved the brief hook, 2026-11-17).
+
+
 ```
 TASK <id>
 <paste the full output of `task.mjs next` or `task.mjs show <id>`>
