@@ -1799,3 +1799,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 18:45 mentor message mmwkpsyqf handled: Noted on P2-136 (judge): boundary views with neighbouring zones and a drive across every district transition belt; a zone cannot become final while either fails.
 - 2026-11-17 18:47 mentor message mmwkpv939 handled: The judge came from the Fable system audit of 15 Nov, which you approved; today's blending checks are your additions. Building it is tagged Sonnet, which I think is too weak; recommended Opus to build it and asked your call. It runs once per zone asking to be final, at phase gates and for the golden street.
 - 2026-11-17 18:54 mentor message mmwkq4cck handled: Listed in the terminal: the two-letter codes are districts, the number is the zone in it.
+- 2026-11-17 18:58 mentor message mmwkq9vc5 handled: Table in the terminal.
