@@ -164,7 +164,8 @@ export async function resolveGodot({ allowDownload = true } = {}) {
 //   2. HARNESS_PARK_WINDOW=1 in the game's environment: game/debug/debug_server.gd makes the window borderless (macOS does
 //      not clamp a borderless window) and moves it to 30000,30000, far outside every display, as soon as it starts;
 //   3. startWindowHider: hides the Godot app (NSRunningApplication.hide, no Accessibility permission needed) from the
-//      moment it is launched, so even the first second before step 2 never shows a window.
+//      moment it is launched, so even the first second before step 2 never shows a window (P2-226: it hides only when
+//      the app is not hidden, see HIDE_SCRIPT).
 // A parked, hidden window counts as occluded: Godot stops drawing it and the debug server force-draws (P1-047), so frames,
 // shots and perf keep working. HARNESS_SHOW_WINDOW=1 switches all three off (window where the OS puts it, for debugging).
 export const OFFSCREEN_POSITION = '30000,30000';
@@ -186,16 +187,37 @@ export function windowEnv(env = process.env, platform = process.platform) {
   return parkWindows(env, platform) ? { ...env, HARNESS_PARK_WINDOW: '1' } : env;
 }
 
-const HIDE_SCRIPT = `ObjC.import('AppKit');
+// P2-226: hide() only when the app is not hidden already. Each hide() is a message the game handles on its main thread
+// between two frames, and some took 20 to 45 ms: a hide every 30 ms for the whole run gave the grey drive frames over
+// 33 ms with no game work in them. Reading \`hidden\` does not reach the app. Stopping the hider once the window was
+// parked was tried and was worse: something activates the app later in a run (verify), the parked window then counts as
+// drawable now and then, and real draws mixed with forced ones gave hundreds of 33 ms frames. The loop ends when the app
+// is gone (orphan hiders of dead runs had looped for a day on a pid that no longer existed).
+export const HIDE_SCRIPT = `ObjC.import('AppKit');
 function run(argv) {
   const pid = Number(argv[0]);
-  while (true) {
-    try { const a = $.NSRunningApplication.runningApplicationWithProcessIdentifier(pid); a.hide(); } catch (e) {}
+  const t0 = Date.now();
+  let seen = false;
+  let goneSince = 0;
+  for (;;) {
+    let gone = true;
+    try {
+      const a = $.NSRunningApplication.runningApplicationWithProcessIdentifier(pid);
+      gone = !a || a.isNil() || a.terminated === true;
+      // (a zero argument ObjC method runs on property access in JXA: \`a.hide\` is the call)
+      if (!gone && a.hidden !== true) a.hide;
+    } catch (e) { gone = false; }
+    if (!gone) { seen = true; goneSince = 0; }
+    else if (!goneSince) goneSince = Date.now();
+    // (an app that has not finished launching is not listed yet: the loop ends only after 2 s of a listed app being
+    // gone, or 30 s of never seeing it)
+    if (goneSince && ((seen && Date.now() - goneSince > 2000) || (!seen && Date.now() - t0 > 30000))) return;
     delay(0.03);
   }
 }`;
 
-/** Keeps the launched Godot app hidden for as long as it lives (macOS), so no window shows before the game parks it. */
+/** Keeps the launched Godot app hidden for as long as it lives (macOS), so no window shows before the game parks it and
+ * the parked window never counts as drawable (HIDE_SCRIPT). Answers the osascript child, or null when no hider runs. */
 export function startWindowHider(proc, env = process.env, platform = process.platform) {
   if (!parkWindows(env, platform) || !proc?.pid) return null;
   const h = spawn('osascript', ['-l', 'JavaScript', '-e', HIDE_SCRIPT, String(proc.pid)], { stdio: 'ignore' });

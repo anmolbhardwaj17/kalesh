@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import net from 'node:net';
-import { windowEnv, parkWindows } from './godot.mjs';
+import { windowEnv, parkWindows, startWindowHider, HIDE_SCRIPT } from './godot.mjs';
 import { lineSplitter, gameArgs, freePort, portOpen, GodotDebugClient } from './godotclient.mjs';
 
 describe('godotclient', () => {
@@ -38,6 +38,19 @@ describe('godotclient', () => {
     expect(windowEnv({}, 'darwin').HARNESS_PARK_WINDOW).toBe('1');
     expect(windowEnv({ HARNESS_SHOW_WINDOW: '1' }, 'darwin').HARNESS_PARK_WINDOW).toBeUndefined();
     expect(parkWindows({}, 'linux')).toBe(false);
+  });
+
+  // P2-226: the hider hides only an app that is not hidden, and ends when the app is gone
+  it('starts no window hider when windows are shown, off macOS or with no pid', () => {
+    expect(startWindowHider({ pid: 4242 }, { HARNESS_SHOW_WINDOW: '1' }, 'darwin')).toBeNull();
+    expect(startWindowHider({ pid: 4242 }, {}, 'linux')).toBeNull();
+    expect(startWindowHider({}, {}, 'darwin')).toBeNull();
+  });
+
+  it('hides only when the app is not hidden, and the loop ends with the app', () => {
+    expect(HIDE_SCRIPT).toMatch(/a\.hidden !== true\) a\.hide;/);
+    expect(HIDE_SCRIPT).toMatch(/a\.terminated/);
+    expect(HIDE_SCRIPT).toMatch(/seen && Date\.now\(\) - goneSince > 2000/);
   });
 
   it('answers requests by id and keeps the latest snapshot (fake game server)', async () => {

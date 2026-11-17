@@ -1439,3 +1439,33 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 00:04 mentor message mmwjlqy3t handled: P2-227: the one-screen stacked rows (grey test, builders with processes, debt) at body size, 8 shots per lane, no carousel.
 - 2026-11-17 00:06 [P2-227] done: Overview stacked rows at body size, processes visible, 8 shots per lane, no carousel. Orchestrator read the 1900 px shot and restarted 4488.
 - 2026-11-17 00:07 mentor message mmwjlvslk handled: Live: the stacked rows (grey test, builders with processes, chips) and 8 shots in every builder lane (PRs 147 and 148).
+- 2026-11-17 00:09 mentor message mmwjlwolx handled: Back to separate sections (Grey test, Agents now, Processes, Verification, Open threads, Sign-offs) with 8 shots per builder lane in rows of 4 (PR 149).
+- 2026-11-17 01:21 [P2-228] added: Grey drive: one GPU-side 3-frame burst on the end-to-end drive, and memory growth of 10.8 percent (type tooling)
+- 2026-11-17 01:21 [P2-226] partial: Stalls from the harness window hider fixed (0 over 33 ms standing, river, far loop and fly pass), labels decluttered; one GPU-side 3-frame burst on the end-to-end drive and 10.8 percent memory growth left (follow-up P2-228, lane main)
+- 2026-11-17 01:22 [P2-228] start (attempt 1): Grey drive: one GPU-side 3-frame burst on the end-to-end drive, and memory growth of 10.8 percent
+- 2026-11-17 02:31 mentor message mmwjr0xnt handled: P2-192 resumed on Fable from its saved work. Slower today: two pauses for your limit, the dashboard rounds, and long single checks (drives of 40 to 60 km) queuing for the one heavy-check lock.
+- 2026-11-17 02:46 [P2-228] done: Memory growth 10.8 to 1.7 percent (probe buffers freed); 0 frames over 33 ms on quiet runs; the burst named as GPU sharing under load. Only P2-192's crack keeps grey_no_holes failing.
+- 2026-11-17 02:47 [P2-226] partial closed: Closed through P2-228: stalls fixed (window hider), labels decluttered, memory and burst handled in P2-228.
+- 2026-11-17 03:31 [P2-221] start (attempt 1): inbox-ack accepts an id that is not in the inbox
+- 2026-11-17 03:31 [P2-223] start (attempt 1): Dashboard: stage panels retire by themselves (grey test panel leaves Overview after the final map sign-off)
+- 2026-11-17 03:31 mentor message mmwjt5fmo handled: Started P2-221 and P2-223 on Sonnet in lane 2, light checks only.
+- 2026-11-17 03:33 promise PR-4 added (by P2-126): Long grey drives run once per task at the end; builders iterate with bake gates and short spot drives
+- 2026-11-17 03:33 mentor message mmwjt8m33 handled: Rule now: short spot checks while working, the long drives once at the end of each task. The heights builder was told; written in decisions and knowledge.
+- 2026-11-17 03:36 [P2-194] edited: accept+
+- 2026-11-17 03:36 [P2-194] edited: accept+
+- 2026-11-17 03:36 [P2-194] edited: accept+
+- 2026-11-17 03:36 [P2-194] edited: accept+
+- 2026-11-17 03:36 [P2-195] skipped: Merged into P2-194 (owner 2026-11-17: cut delay without losing quality); its four main acceptance lines moved to P2-194
+- 2026-11-17 03:37 [P2-204] deps now: P2-195
+- 2026-11-17 03:37 mentor message mmwjtc72h handled: Cut from the grey test only: trains, Metro and landmark checks and page items; P2-195 merged into P2-194; no side tasks until the grey test is done. Metro, trains and landmarks are built with the real city (P3 trains, P7 Metro gates, the golden street and district tasks for landmarks), listed in DEFERRED.md.
+- 2026-11-17 03:37 mentor message mmwjtdgs7 handled: Cut from the grey test only: trains, Metro and landmark checks and page items; P2-195 merged into P2-194; no side tasks until the grey test is done. Metro, trains and landmarks are built with the real city (P3 trains, P7 Metro gates, the golden street and district tasks for landmarks), listed in DEFERRED.md.
+- 2026-11-17 03:55 [P2-221] done: inbox-ack refuses an id that is not an open message; 3 tests.
+- 2026-11-17 03:55 [P2-223] done: Stage panels retire by themselves after their sign-off (stages.json, task.mjs stagesignoff); 17 tests and a Chromium test of four states. Dashboard restarted.
+- 2026-11-17 04:21 [P2-126] start (attempt 1): task.mjs brief: generated briefs with a one-page rule digest, and a launch check
+- 2026-11-17 04:21 mentor message mmwjuydj3 handled: Yes: P2-126 (task.mjs brief with a rule digest) on Sonnet in lane 2, light checks; its hook and project-rules edit wait for your OK because idle-slot work does not touch .claude or CLAUDE.md.
+- 2026-11-17 04:27 [P2-126] model: opus
+- 2026-11-17 04:28 [P2-229] added: Opus review of the acceptance templates (P2-131, built on Sonnet) (type tooling)
+- 2026-11-17 04:28 mentor message mmwjv71p8 handled: Agreed: P2-126 restarted on Opus. Rule now: Opus by default, Sonnet only for small mechanical work and verifiers. Added an Opus review of the Sonnet-built acceptance templates.
+- 2026-11-17 05:23 mentor message mmwjx57jf handled: Notice N23 added and shown in red at the top of Overview, above the grey test.
+- 2026-11-17 05:23 mentor message mmwjx6gmb handled: Continuing overnight: merge P2-192 after reading its shots, switch on the brief hook, then the edge finish and timed drives, then the checks and photo sweep.
+- 2026-11-17 05:50 [P2-126] done: task.mjs brief with a curated rule digest under 6 KB and a stamp; briefcheck launch check; 22 tests; quick 12/12. Owner approved the hook.

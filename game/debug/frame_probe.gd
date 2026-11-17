@@ -15,6 +15,9 @@ var partner: Node = null
 var frame_start_us := 0
 var in_frame := false
 var logic_ms := 0.0
+## P2-226: the tick (usec) when the last frame's END probe ran, so a frame recording can split a frame into before the
+## logic (OS events, frame pacing), the logic, and after it (deferred calls, frees, the render server's sync and draw).
+var logic_end_us := 0
 
 
 func setup(start: bool, other: Node) -> void:
@@ -38,7 +41,9 @@ func _process(_delta: float) -> void:
 	if is_start:
 		_mark_start()
 	elif partner != null:
-		partner.logic_ms = (Time.get_ticks_usec() - partner.frame_start_us) / 1000.0
+		var now := Time.get_ticks_usec()
+		partner.logic_ms = (now - partner.frame_start_us) / 1000.0
+		partner.logic_end_us = now
 		partner.in_frame = false
 
 

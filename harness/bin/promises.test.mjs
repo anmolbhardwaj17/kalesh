@@ -76,6 +76,8 @@ describe('task.mjs promise commands and the inbox-ack gate', () => {
     fs.writeFileSync(file('data', 'milestones.json'), JSON.stringify({ milestones: [] }));
     fs.writeFileSync(file('state', 'state.json'), '{}');
     fs.writeFileSync(file('state', 'journal.md'), '');
+    // inbox-ack only accepts open inbox messages (P2-221), so the acks below need their messages.
+    fs.writeFileSync(file('state', 'inbox.jsonl'), ['m1', 'm2', 'm3'].map((id) => JSON.stringify({ id, ts: '2026-11-16T00:00:00Z', text: 'x' })).join('\n') + '\n');
     fs.writeFileSync(file('state', 'backlog.json'), JSON.stringify({
       phases: [{ id: 'P2', name: 'P2', goal: '', exit: [], milestones: [], status: 'active', planned: true, playtest: [] }],
       tasks: [task('P2-136'), task('P2-137', 'done')],

@@ -435,10 +435,15 @@ func _make_overlay(verify: bool) -> void:
 ## occlusion state), so frame_post_draw, frames_drawn, shots and perf windows stop while the game logic keeps running
 ## (P1-047). A harness run must not depend on whether the owner's terminal is in front: when no frame was drawn for
 ## OCCLUDED_AFTER process frames, draw one by hand (RenderingServer.force_draw, no buffer swap) every process frame.
-const OCCLUDED_AFTER := 3
+## P2-226: 1, not 3. A parked window that flickers between drawable and not made the server wait 3 process frames (each
+## with Godot's idle sleep) after every real draw before drawing again: frames of 33 ms and more. One frame with no draw
+## is enough to know; a window that draws itself is never forced (the check sees its draw first).
+const OCCLUDED_AFTER := 1
 var _seen_drawn := -1
 var _idle_frames := 0
 var forced_draws := 0
+## P2-226: the tick (usec) just before the last forced draw, so a frame recording can tell the draw from the logic.
+var force_start_us := 0
 
 
 func _keep_drawing(delta: float) -> void:
@@ -456,6 +461,7 @@ func _keep_drawing(delta: float) -> void:
 	_idle_frames += 1
 	if _idle_frames >= OCCLUDED_AFTER:
 		forced_draws += 1
+		force_start_us = Time.get_ticks_usec()
 		# (with the frame's step: a forced draw with no step freezes shader TIME, so nothing a shader animates moves in
 		# the shots of a covered or parked window: the running sign borders of P2-048 stood still)
 		RenderingServer.force_draw(false, delta)

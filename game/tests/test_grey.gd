@@ -7,6 +7,7 @@ const GreyMap := preload("res://ui/grey_map.gd")
 const GreyHud := preload("res://ui/grey_hud.gd")
 const Colliders := preload("res://world/systems/colliders.gd")
 const PrecisionProbe := preload("res://debug/precision_probe.gd")
+const LabelDeclutter := preload("res://world/systems/label_declutter.gd")
 
 var t
 var tree: SceneTree
@@ -84,3 +85,40 @@ func test_building_faces_split_off() -> void:
 func test_precision_numbers() -> void:
 	t.near(PrecisionProbe._ulp(7000.0), pow(2.0, -11.0), 1e-12, "32 bit floats are 0.49 mm apart at 7 km")
 	t.near(PrecisionProbe._ulp(500.0), pow(2.0, -15.0), 1e-12, "and 0.03 mm at 500 m")
+
+
+## P2-226: the place labels shrink and fade with distance, never overlap on screen, and stop at the cap.
+func test_label_declutter() -> void:
+	var o := LabelDeclutter.DEFAULTS
+	t.near(LabelDeclutter.scale_at(100.0), 1.0, 1e-6, "full size near the camera")
+	t.near(LabelDeclutter.scale_at(float(o.far_m) + 500.0), float(o.min_scale), 1e-6, "smallest past far_m")
+	var mid := (float(o.near_m) + float(o.far_m)) * 0.5
+	t.ok(LabelDeclutter.scale_at(mid) < 1.0 and LabelDeclutter.scale_at(mid) > float(o.min_scale), "in between it shrinks")
+	t.near(LabelDeclutter.alpha_at(100.0), 1.0, 1e-6, "opaque near the camera")
+	t.near(LabelDeclutter.alpha_at(float(o.far_m)), 0.0, 1e-6, "gone at far_m")
+	t.ok(LabelDeclutter.alpha_at(float(o.far_m) * 0.9) > 0.0 and LabelDeclutter.alpha_at(float(o.far_m) * 0.9) < 1.0, "fading near far_m")
+	t.ok(LabelDeclutter.plan([]).is_empty(), "no labels, none shown")
+	# a horizon band: 60 far labels side by side on one screen row, each 100 px wide, 10 px apart
+	var band: Array = []
+	for i in 60:
+		band.append({"i": i, "dist": 1500.0 + i, "screen": Vector2(20.0 + i * 10.0, 300.0), "size": Vector2(100, 20)})
+	var shown := LabelDeclutter.plan(band)
+	t.ok(shown.size() >= 1 and shown.size() <= 12, "the band shows a few labels, not all 60 (%d)" % shown.size())
+	t.ok(int(shown[0].i) == 0, "the nearest label is kept first")
+	var boxes: Array[Rect2] = []
+	for c: Dictionary in shown:
+		var b: Dictionary = band[int(c.i)]
+		var sz: Vector2 = (b.size as Vector2) * float(c.scale)
+		boxes.append(Rect2((b.screen as Vector2) - sz * 0.5, sz))
+	var overlap := false
+	for a in boxes.size():
+		for b in range(a + 1, boxes.size()):
+			overlap = overlap or boxes[a].intersects(boxes[b])
+	t.ok(not overlap, "no two shown labels overlap on screen")
+	# spread labels never overlap, so only the cap stops them
+	var grid: Array = []
+	for i in 100:
+		grid.append({"i": i, "dist": 200.0 + i, "screen": Vector2((i % 10) * 200.0, floorf(i / 10.0) * 60.0), "size": Vector2(80, 20)})
+	t.ok(LabelDeclutter.plan(grid).size() == int(o.cap), "at most cap labels show (%d)" % LabelDeclutter.plan(grid).size())
+	# a label past far_m is never shown, whatever the room
+	t.ok(LabelDeclutter.plan([{"i": 0, "dist": float(o.far_m) + 1.0, "screen": Vector2(10, 10), "size": Vector2(10, 10)}]).is_empty(), "past far_m none show")
