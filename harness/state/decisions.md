@@ -1260,3 +1260,6 @@ By: orchestrator, owner's choice.
 Decision: the Mehmaanpur (Mahipalpur) north slips leave and join 60 m further north, not 50, so the ramps get 140 m before the first road under the deck. A bend is declared by a `bend` field on its repair table entry; entries from T39 on that redraw a line must say `bend` or `notBend`, and bentmap.mjs fails a bend with no BENT_MAP row or inside a famous place outline (harness/data/famous_places.json). The owner is asked through a notice whether the moved slips are acceptable; default keep.
 Why: a 50 m move left ramps too short to clear the road under the deck.
 By: orchestrator from builder P2-239.
+## 2026-11-17: Owner accepts the open defaults (notices N26, N27, N28)
+Decision: Anmol cleared the three notices: "I guess we can clear those, right? I'm okay with them." Accepted: vehicles judged on the blocks the design gives them a road to (N26); the Fable run of P2-243 (N27); Mehmaanpur slips 60 m north of the real ones (N28, bend rule).
+By: orchestrator, owner's words.
