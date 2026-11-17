@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T14:17:30.646Z",
+  "updated": "2026-11-17T14:25:57.028Z",
   "phases": [
     {
       "id": "P0",
@@ -11921,7 +11921,8 @@
         "Joining surfaces (owner 2026-11-17, discussed): one ground that every road sits in; shared edges welded so neighbours use the same points; a short skirt (a strip that hangs about 1 m below an edge) as the safety net where two surfaces still meet at different heights.",
         "Owner 2026-11-17: no time cap; do it properly. The two-round rule still applies (root cause check before a third fix round).",
         "From P2-218 (final bakes pilot 04c7b6d34127ff, frame 1135eb92d83ad3): (1) grey_core_drive failed twice on a loaded machine: back leg 10 m off route at (-721,224,-5134); there leg stuck at (-5971,240,6695) on a plain straight. Run it once on the one bake, machine as quiet as possible. (2) Merge zone at (-735..-739,-5107..-5120): all lanes shift 5 m in 9 m just before a raised junction with about 15 m of open east edge: a longer taper and a side wall, in the rebake. (3) Possible floor hole in the Pragati tunnel at (1664,202.7,-239): an auto ended 23.4 m below the door level; check for a hole (skeleton). (4) grey_spot still fails on S012's at-grade route stuck at (-6183,246,6550) (P2-239 redraws NH-48) and three climbs under 30 km/h (S020 22, S027 28.9, S017 29.6).",
-        "Owner 2026-11-17: after the builder reports, a Sonnet verifier checks the centre on a snapshot: the pilot height diff against the signed bake (every change over 0.5 m explained), the CP, ITO and Chandni Chowk shots against the signed ones, grey_no_holes, and the river slope at the bank sites. Merge only on its pass."
+        "Owner 2026-11-17: after the builder reports, a Sonnet verifier checks the centre on a snapshot: the pilot height diff against the signed bake (every change over 0.5 m explained), the CP, ITO and Chandni Chowk shots against the signed ones, grey_no_holes, and the river slope at the bank sites. Merge only on its pass.",
+        "Run 1 (Fable) stopped at the safe point for the P2-239 merge (WIP efe5d0d1, merge afbe9ee7, pilotBake 04c7b6d34127ff unchanged, no conflicts). One pipeline runs ground to terrain; stops at FRAME-12.gates (8 overlapping road faces at 4 places on the pilot outline: R0061_1|R0062_0 at -1669,-1850; two at ISBT 650,-5600; Lothian Road 275,-5597; Qutab Road -1335,-5441). Pilot lanes 5953 of 6028 identical, 75 near joins; heights mean 0.001 m, 43 over 0.5 m at two joins; terrain one ground, 0 seam mismatches. Next: (a) gates: mend in the road map with the bend rule or an honest gate_explanations entry plus known spots, render each with topmap first; (b) full bake on the merged design, bed|ground seams 0, lower seam_baseline, hard check; (c) grey fixtures, grey_spot S017 S018, grey_no_holes, grey_core_drive once, bake twice for hash and time, CP ITO Chandni Chowk re-shots, typecheck, npm test, quick; (d) knowledge, decisions, keepshot."
       ],
       "created": "2026-11-17T10:15:07.320Z",
       "model": "fable",
