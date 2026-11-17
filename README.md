@@ -2,11 +2,8 @@
   <img src="progress/2026-11-15_kalesh-key-art-banner.jpg" width="100%" alt="Kalesh key art: Bittu with a bag of cash, Meera, Danny, ACP Khanna and Harish Sethi over a red Delhi skyline" />
 </p>
 
-<h1 align="center">KALESH</h1>
-
-<p align="center"><b>Three lives. One Dilli.</b><br>
-An open world action game set in a real, data-built Delhi. Godot 4.7, Jolt physics, a custom map pipeline.<br>
-<sub>Key art above is an AI-made poster. Everything else on this page is from the running game or its build tools.</sub></p>
+**Three lives. One Dilli.**<br>
+An open world action game set in a real, data-built Delhi. Godot 4.7, Jolt physics, a custom map pipeline.
 
 An auto driver who knows every gali. A cop who is honest enough to be in the way. A fixer who can get you anything, for a price. Three people with their own money, their own trouble and their own day, until their stories run into each other: chases over the ITO flyovers, fights in Chandni Chowk, a wanted level that brings the whole force down on you, and the city humming in between.
 
