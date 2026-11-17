@@ -6,7 +6,12 @@
       "msg": "mmwlc0vix",
       "text": "for the GitMe, you have fucked things up. On top, you added the Kalesh poster. I don't want any poster on top this vertical one. We have this horizontal poster, right? Below the text, an open world action game. That should be on top. Below that, the Kalesh title should be there. And then everythi...",
       "at": "2026-11-17T23:37:39.434Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-11-17T23:37:49.355Z",
+        "by": "planner",
+        "note": "Not a plan change: a README layout fix, already done and merged (PR 179). Mislabelled as direction by the orchestrator."
+      }
     }
   ]
 }

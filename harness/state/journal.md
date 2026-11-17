@@ -1888,3 +1888,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 05:06 mentor message mmwlc0dp7 handled (triage answer): Yes, the direction is right: new messages only, so the old ones are not reprocessed. The only thing I did was tell the builder that scope.
 - 2026-11-18 05:07 replan RP-1 from note mmwlc0vix: open
 - 2026-11-18 05:07 mentor message mmwlc0vix handled (triage direction): Fixed: vertical poster removed; the horizontal key art is on top, then the KALESH title, the tagline and the open world line, then the rest (PR 179 merged).
+- 2026-11-18 05:07 replan RP-1 done: Not a plan change: a README layout fix, already done and merged (PR 179). Mislabelled as direction by the orchestrator.
