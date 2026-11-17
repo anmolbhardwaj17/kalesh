@@ -1,0 +1,57 @@
+{
+ "_doc": "The dashboard's Grey test page (P2-206, harness/bin/greytestapi.mjs, harness/dashboard/greytest.html): how to play the roads-only grey test, the keys, the chase loops, the spots worth driving closely (ids of game/data/grey_fly_places.json; the page works out each one's fly mode jump from the list order; `{jump:<id>}` in a step's text becomes that place's keys) and the six questions of STAGE4_GREY_TEST.md 'How you play it'. Roads only (owner 2026-11-16): no drives menu, colour modes, monsoon toggle or Metro (cut 2026-11-16, harness/design/DEFERRED.md).",
+ "steps": [
+  {"title": "Open the grey map", "text": "In a terminal in the project folder run `npm run play -- --grey`. The grey map opens at Rafiq's stand on Janpath (block CP-05), in the auto."},
+  {"title": "Drive anywhere", "text": "W or Up to drive, S or Down to brake, A and D to steer. Press N for the design map with you on it (orange arrow). Press B to show or hide the pilot's own buildings: the test is about roads, so they start hidden."},
+  {"title": "Drive end to end", "text": "Kashmere Gate to Cyber City, by car if you can, else in the auto. Fly there first: F8, then M, pick Kashmere Gate ({jump:lm_kashmere_gate}), then F8 again and your vehicle lands on the road below. Time it on your phone: the design says 12 to 15 minutes. Then Bittu's morning by auto: Laxmi Nagar ({jump:anchor_home}) to the ITO stand, on to the CP stand."},
+  {"title": "Cross the structures", "text": "Take the Pragati Maidan tunnel once. Cross the river bridges: the Loha Pul at Kashmere Gate, the ITO bridge on Vikas Marg, and the Nizamuddin bridge. Climb one flyover and come down its ramp."},
+  {"title": "Drive the far loop", "text": "Dhaula Kuan, the airport, Cyber City, MG Road, Qutub, Hauz Khas, AIIMS. Watch the joins where the map is squeezed: AIIMS to Hauz Khas, Lodhi Road to INA, Dhaula Kuan to the airport."},
+  {"title": "Drive the chase loops and the close-look spots", "text": "One lap of the CP Outer Circle and of the ITO figure of eight, the loops a chase will use. Then the spots in the list below, slowly: each has its fly mode jump."},
+  {"title": "Answer the six questions", "text": "At the bottom of this page, one line each. Your words go to the inbox as you wrote them, next to the measured drives."}
+ ],
+ "keys": [
+  {"key": "W / Up", "does": "Drive forward"},
+  {"key": "S / Down", "does": "Brake, then reverse"},
+  {"key": "A D / Left Right", "does": "Steer"},
+  {"key": "Space", "does": "Handbrake"},
+  {"key": "V", "does": "Camera view"},
+  {"key": "C", "does": "Look back"},
+  {"key": "F", "does": "Get out and walk, or get back in"},
+  {"key": "N", "does": "The map: the design map with your position (orange) and the fly camera (blue)"},
+  {"key": "B", "does": "Show or hide the pilot's own buildings (hidden at the start)"},
+  {"key": "F8", "does": "Fly mode on. F8 again leaves it and drops your vehicle on the road below the camera"},
+  {"key": "M (in fly mode)", "does": "The place list: 1 to 9 and 0 pick a row, Left and Right turn the page, Up Down and Enter also work, Esc closes it"},
+  {"key": "WASD, Q E (in fly mode)", "does": "Fly about, down and up. Shift fast, Ctrl slow, arrows or the trackpad to look"},
+  {"key": "T (in fly mode)", "does": "Top view, straight down, and back"}
+ ],
+ "chase": {
+  "_doc": "The chase loops of STAGE4 'The chase loop test' and their scripted laps in drives.json. The runner and chaser cars (P2-202) were cut on 2026-11-16, so the lap of the scripted driver stands in: one lap in 60 to 120 s means a chase can hold on it.",
+  "targetS": [60, 120],
+  "ids": ["loop01", "loop02", "chase_cp_outer_cw", "chase_cp_outer_ccw", "loop05", "loop04", "loop06"]
+ },
+ "spots": [
+  {"id": "block_it_01", "kind": "big junction", "why": "ITO crossing: the busiest junction of the pilot, the figure of eight chase loop and the bridge approach that is one way"},
+  {"id": "ix_aiims", "kind": "big junction", "why": "AIIMS loops: flyover, slips and the Ring Road at three levels (repairs T31, T32)"},
+  {"id": "ix_dhaula_kuan", "kind": "big junction", "why": "Dhaula Kuan cloverleaf: four loops and the road to the airport"},
+  {"id": "ix_mehmaanpur", "kind": "big junction", "why": "Mehmaanpur flyover and the Airport road: the scripted car got stuck here (S042); look at the slips"},
+  {"id": "ix_cyber_city", "kind": "big junction", "why": "Cyber City junction and underpass: the end of the end to end drive"},
+  {"id": "fix_t28", "kind": "big junction", "why": "Kashmere Gate: the ISBT flyover comes down to Nityanand Marg on two ramps; the start of the end to end drive"},
+  {"id": "fix_t02", "kind": "invented road", "why": "The Barapullah east end: 1.37 km of deck at 10 m over Mathura Road and the Nizamuddin yard. Invented past the first 450 m (open question 1)"},
+  {"id": "place_moti_bagh", "kind": "invented road", "why": "Rao Tula Ram Marg meets the Ring Road under the Moti Bagh flyover (open question 7)"},
+  {"id": "place_race_gate", "kind": "invented road", "why": "Shanti Path and Kemal Ataturk Marg along the Race Course wall (open question 8)"},
+  {"id": "place_iit_x", "kind": "invented road", "why": "The IIT crossing: the Outer Ring Road, the road across the south (open question 9)"},
+  {"id": "anchor_hkv", "kind": "squeezed ground", "why": "AIIMS to Hauz Khas: a compressed join. Does the city go on, or does it jump?"},
+  {"id": "block_ss_02", "kind": "squeezed ground", "why": "Lodhi Road to INA: the second compressed join, at Fauji Market and Rajdhani Haat"},
+  {"id": "area_g12", "kind": "squeezed ground", "why": "Delhi Cantonment, walled ground squeezed between Dhaula Kuan and the airport: the third join"},
+  {"id": "area_sridge", "kind": "open nature", "why": "The Southern Ridge: forest and rocks up to the edge, with the ridge tracks"},
+  {"id": "area_khadar", "kind": "open nature", "why": "The Yamuna khadar: open river land and the tracks to the water"}
+ ],
+ "questions": [
+  "Did end to end feel right, too long or too short?",
+  "Did any join between places feel like a jump?",
+  "Which road was boring?",
+  "Did you ever not know where you were?",
+  "Is the centre too big for the auto?",
+  "Anything missing or in the wrong place?"
+ ]
+}

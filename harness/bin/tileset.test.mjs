@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { checkSet, expectedTiles, provideTiles, staleFixtures, writeExpected, TILES_DIR, HASH_FILE } from './tileset.mjs';
+import { checkSet, expectedTiles, provideTiles, staleFixtures, writeExpected, TILES_DIR, HASH_FILE, SETS } from './tileset.mjs';
+import { playArgs, frameState, frameRecord } from './playcopy.mjs';
 import { treeHash } from './lib.mjs';
 
 // P1-018: a snapshot worktree or play copy gets the gitignored full tile set from the main checkout only when its bake
@@ -116,5 +117,54 @@ describe('treeHash with tiles (P1-018)', () => {
     expect(treeHash(main)).toBe(before);
     put(main, 'game/world/test_tiles/0_0.ktl', 'other block');
     expect(treeHash(main)).not.toBe(before);
+  });
+});
+
+// P2-206: the grey test's frame set goes into a play copy the same way, and --stale-frame lets a complete set of another
+// bake through, marked as stale.
+describe('the frame tile set of the grey test (P2-206)', () => {
+  const frameBake = (root, hash, names = ['0_0', '-1_2']) => {
+    const dir = SETS.frame.dir;
+    fs.rmSync(path.join(root, dir), { recursive: true, force: true });
+    for (const n of names) put(root, `${dir}/${n}.ktl`, `f-${n}`.padEnd(12, '.'));
+    put(root, `${dir}/index.json`, JSON.stringify({ stage: 'frame', bakeHash: hash, tiles: names.map((n) => ({ id: n, file: `${n}.ktl`, bytes: 12 })) }));
+  };
+  const want = (root, hash) => put(root, SETS.frame.hash, JSON.stringify({ stage: 'frame', bakeHash: hash }));
+
+  it('clones the frame set when its bake hash is the one the commit names', () => {
+    frameBake(main, 'f1'); want(dest, 'f1');
+    expect(provideTiles(dest, main, SETS.frame)).toMatchObject({ ok: true, status: 'copied', bakeHash: 'f1', expected: 'f1' });
+    expect(fs.readFileSync(path.join(dest, SETS.frame.dir, '-1_2.ktl'), 'utf8')).toMatch(/^f--1_2/);
+    expect(frameState(dest)).toMatchObject({ ok: true, status: 'kept' });
+    // the pilot set is not touched
+    expect(fs.existsSync(path.join(dest, TILES_DIR))).toBe(false);
+  });
+
+  it('refuses another bake, unless --stale-frame, and then says STALE', () => {
+    frameBake(main, 'f2'); want(dest, 'f1');
+    const r = provideTiles(dest, main, SETS.frame);
+    expect(r).toMatchObject({ ok: false, status: 'mismatch' });
+    expect(r.reason).toMatch(/npm run bake -- frame/);
+    const s = provideTiles(dest, main, SETS.frame, { allowStale: true });
+    expect(s).toMatchObject({ ok: true, status: 'stale', bakeHash: 'f2', expected: 'f1' });
+    expect(s.reason).toMatch(/^STALE/);
+    expect(frameState(dest)).toMatchObject({ ok: false, status: 'stale', bakeHash: 'f2' });
+    expect(frameRecord(frameState(dest), true)).toEqual({ status: 'stale', bakeHash: 'f2', expected: 'f1' });
+    expect(frameRecord(frameState(dest), false).status).toBe('mismatch');
+    // a cut set is never let through, stale or not
+    fs.writeFileSync(path.join(main, SETS.frame.dir, '0_0.ktl'), 'x');
+    expect(provideTiles(dest, main, SETS.frame, { allowStale: true })).toMatchObject({ ok: false, status: 'mismatch' });
+  });
+
+  it('a commit with no frame hash expects no frame set', () => {
+    expect(provideTiles(dest, main, SETS.frame)).toMatchObject({ ok: true, status: 'none' });
+    expect(frameState(dest)).toMatchObject({ ok: false, status: 'none' });
+  });
+
+  it('sends --grey and the game args after the separator, and keeps the India Gate start only without --grey', () => {
+    expect(playArgs(['--grey', '--quit-after', '600'])).toEqual({ engine: ['--quit-after', '600'], game: ['--grey'], grey: true });
+    expect(playArgs([])).toEqual({ engine: [], game: ['--spawn=rajpath_india_gate'], grey: false });
+    expect(playArgs(['--resolution', '1280x720', '--spawn=cp_inner_circle'])).toEqual({ engine: ['--resolution', '1280x720'], game: ['--spawn=cp_inner_circle'], grey: false });
+    expect(playArgs(['--quit-after', '60', '--', '--grey', '--mute'])).toEqual({ engine: ['--quit-after', '60'], game: ['--grey', '--mute'], grey: true });
   });
 });

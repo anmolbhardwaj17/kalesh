@@ -1,9 +1,9 @@
 {
  "_doc": "Where a world point lands on game/ui/maps/grey_map.png (the design map roads_final_overview.png scaled), made by tools/fixtures/gen_grey_fly.mjs. km from India Gate: xKm = (worldX - pivot[0]) / 1000, yKm = -(worldZ - pivot[1]) / 1000; pixel u = padL + (xKm - view[0]) * pxPerKmX, v = padT + (view[3] - yKm) * pxPerKmY.",
  "image": "res://ui/maps/grey_map.png",
- "imageSha": "2387f62525ff0b",
+ "imageSha": "0351f459061124",
  "source": "harness/design/map/roads/roads_final_overview.png",
- "sourceSha": "7bd81539abba68",
+ "sourceSha": "edd00ea0ef3d34",
  "width": 1900,
  "height": 2040,
  "view": [

@@ -1,10 +1,130 @@
 {
- "_doc": "Places of fly mode in the grey drivable test (P2-200, key M), made by tools/fixtures/gen_grey_fly.mjs from harness/design/map/roads/grey_fly_places.json: x, z in game world metres (the design's metres from India Gate plus the pilot's pivot 621.6, 467.2), headingDeg (0 north), heightM above the ground. The grey world (--grey) lists these instead of game/data/fly_places.json and shows them as labels while flying.",
+ "_doc": "Places of fly mode in the grey drivable test (P2-200, key M), made by tools/fixtures/gen_grey_fly.mjs from harness/design/map/roads/grey_fly_places.json: x, z in game world metres (the design's metres from India Gate plus the pilot's pivot 621.6, 467.2), headingDeg (0 north), heightM above the ground. The grey world (--grey) lists these instead of game/data/fly_places.json and shows them as labels while flying. The close look spots of harness/data/greytest_page.json come first (P2-206).",
  "pivot": [
   621.6,
   467.2
  ],
  "places": [
+  {
+   "id": "block_it_01",
+   "name": "IT-01 ITO crossing",
+   "x": 1871.6,
+   "z": -1282.8,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "ix_aiims",
+   "name": "AIIMS loops",
+   "x": -978.4,
+   "z": 4067.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_dhaula_kuan",
+   "name": "Dhaula Kuan cloverleaf",
+   "x": -3618.4,
+   "z": 1807.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_mehmaanpur",
+   "name": "Mehmaanpur flyover and the Airport road junction",
+   "x": -4808.4,
+   "z": 4087.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "ix_cyber_city",
+   "name": "Cyber City junction and underpass",
+   "x": -6118.4,
+   "z": 6517.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t28",
+   "name": "Repair T28: Kashmere Gate: the ISBT flyover comes down to Nityanand Marg on two ramps",
+   "x": 500.6,
+   "z": -5770.8,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t02",
+   "name": "Repair T02: The Barapullah elevated road, its east end to Sarai Kale Khan",
+   "x": 2821.6,
+   "z": 3287.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "place_moti_bagh",
+   "name": "Moti Bagh crossing (P2-215)",
+   "x": -3004.4,
+   "z": 3153.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "place_race_gate",
+   "name": "The Race Course gate (P2-215)",
+   "x": -1998.4,
+   "z": 2257.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "place_iit_x",
+   "name": "The IIT crossing (P2-215)",
+   "x": -1122.4,
+   "z": 5612.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "anchor_hkv",
+   "name": "Drive anchor: hkv",
+   "x": -1678.4,
+   "z": 4957.2,
+   "headingDeg": 0,
+   "heightM": 100
+  },
+  {
+   "id": "block_ss_02",
+   "name": "SS-02 Fauji Market and Rajdhani Haat",
+   "x": -878.4,
+   "z": 3842.2,
+   "headingDeg": 0,
+   "heightM": 220
+  },
+  {
+   "id": "area_g12",
+   "name": "Behind a wall: Delhi Cantonment",
+   "x": -4828.4,
+   "z": 2367.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "area_sridge",
+   "name": "Open ground: The Southern Ridge",
+   "x": -3128.4,
+   "z": 4867.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "area_khadar",
+   "name": "Open ground: Yamuna khadar",
+   "x": 3071.6,
+   "z": -3632.8,
+   "headingDeg": 0,
+   "heightM": 140
+  },
   {
    "id": "lm_india_gate",
    "name": "India Gate (hero landmark)",
@@ -470,38 +590,6 @@
    "heightM": 120
   },
   {
-   "id": "ix_aiims",
-   "name": "AIIMS loops",
-   "x": -978.4,
-   "z": 4067.2,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "ix_dhaula_kuan",
-   "name": "Dhaula Kuan cloverleaf",
-   "x": -3618.4,
-   "z": 1807.2,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "ix_mehmaanpur",
-   "name": "Mehmaanpur flyover and the Airport road junction",
-   "x": -4808.4,
-   "z": 4087.2,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "ix_cyber_city",
-   "name": "Cyber City junction and underpass",
-   "x": -6118.4,
-   "z": 6517.2,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
    "id": "ix_iffco",
    "name": "IFFCO Chowk",
    "x": -6898.4,
@@ -650,14 +738,6 @@
    "name": "Repair T01: Ring Road southbound, the bridge head to Sarai Kale Khan",
    "x": 3331.6,
    "z": 2577.2,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "fix_t02",
-   "name": "Repair T02: The Barapullah elevated road, its east end to Sarai Kale Khan",
-   "x": 2821.6,
-   "z": 3287.2,
    "headingDeg": 0,
    "heightM": 140
   },
@@ -862,14 +942,6 @@
    "heightM": 140
   },
   {
-   "id": "fix_t28",
-   "name": "Repair T28: Kashmere Gate: the ISBT flyover comes down to Nityanand Marg on two ramps",
-   "x": 500.6,
-   "z": -5770.8,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
    "id": "fix_t29",
    "name": "Repair T29: Terminal 3: the departures ramp starts at its own foot, beside the arrivals road",
    "x": -6188.4,
@@ -906,6 +978,38 @@
    "name": "Repair T33: Mother Dairy Road junction: no slip up to the bridge end; the service road is the way onto NH-9 westbound",
    "x": 5839.6,
    "z": 38.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t34",
+   "name": "Repair T34: NH-48 at Shankar Chowk: the slip to the junction leaves the carriageway clear of the flyover approach",
+   "x": -5578.4,
+   "z": 5767.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t35",
+   "name": "Repair T35: Moti Bagh flyover: the south-east deck comes off the ground on a ramp, and the slip runs beside it",
+   "x": -3023.4,
+   "z": 3077.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t36",
+   "name": "Repair T36: Nizamuddin bridge head: the ramp from the Ring Road stands clear of the flyover landing",
+   "x": 3481.6,
+   "z": 1937.2,
+   "headingDeg": 0,
+   "heightM": 140
+  },
+  {
+   "id": "fix_t38",
+   "name": "Repair T38: ISBT stack: the two ramps down from the bridge deck are two lanes each",
+   "x": 978.6,
+   "z": -5635.8,
    "headingDeg": 0,
    "heightM": 140
   },
@@ -1070,34 +1174,10 @@
    "heightM": 140
   },
   {
-   "id": "place_moti_bagh",
-   "name": "Moti Bagh crossing (P2-215)",
-   "x": -3004.4,
-   "z": 3153.2,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
    "id": "place_nehru_park",
    "name": "Nehru Park (P2-215)",
    "x": -2478.4,
    "z": 2487.2,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "place_race_gate",
-   "name": "The Race Course gate (P2-215)",
-   "x": -1998.4,
-   "z": 2257.2,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "place_iit_x",
-   "name": "The IIT crossing (P2-215)",
-   "x": -1122.4,
-   "z": 5612.2,
    "headingDeg": 0,
    "heightM": 140
   },
@@ -1126,14 +1206,6 @@
    "heightM": 140
   },
   {
-   "id": "area_g12",
-   "name": "Behind a wall: Delhi Cantonment",
-   "x": -4828.4,
-   "z": 2367.2,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
    "id": "area_g5",
    "name": "Behind a wall: Chhatarpur farm belt",
    "x": -4128.4,
@@ -1146,22 +1218,6 @@
    "name": "Open ground: Aravalli scrub",
    "x": -3978.4,
    "z": 7417.2,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "area_khadar",
-   "name": "Open ground: Yamuna khadar",
-   "x": 3071.6,
-   "z": -3632.8,
-   "headingDeg": 0,
-   "heightM": 140
-  },
-  {
-   "id": "area_sridge",
-   "name": "Open ground: The Southern Ridge",
-   "x": -3128.4,
-   "z": 4867.2,
    "headingDeg": 0,
    "heightM": 140
   },
@@ -1298,14 +1354,6 @@
    "name": "Drive anchor: qutub",
    "x": -1967.4,
    "z": 6373.2,
-   "headingDeg": 0,
-   "heightM": 100
-  },
-  {
-   "id": "anchor_hkv",
-   "name": "Drive anchor: hkv",
-   "x": -1678.4,
-   "z": 4957.2,
    "headingDeg": 0,
    "heightM": 100
   },
@@ -1598,14 +1646,6 @@
    "heightM": 220
   },
   {
-   "id": "block_it_01",
-   "name": "IT-01 ITO crossing",
-   "x": 1871.6,
-   "z": -1282.8,
-   "headingDeg": 0,
-   "heightM": 220
-  },
-  {
    "id": "block_it_02",
    "name": "IT-02 Press row, Bahadur Shah Zafar Marg",
    "x": 1746.6,
@@ -1810,14 +1850,6 @@
    "name": "SS-01 AIIMS gates and the Seva hospital",
    "x": -878.4,
    "z": 4467.2,
-   "headingDeg": 0,
-   "heightM": 220
-  },
-  {
-   "id": "block_ss_02",
-   "name": "SS-02 Fauji Market and Rajdhani Haat",
-   "x": -878.4,
-   "z": 3842.2,
    "headingDeg": 0,
    "heightM": 220
   },

@@ -2,7 +2,9 @@
 // Writes the grey drivable test's fly mode data (P2-200, GREY_TEST_BRIEF.md section 6) from the design files:
 //   game/data/grey_fly_places.json  harness/design/map/roads/grey_fly_places.json (x, z in metres from India Gate)
 //                                   shifted by the pilot's pivot (the centre block's offset of harness/data/districts.json,
-//                                   the frame tiles' index offset), in the format of game/data/fly_places.json
+//                                   the frame tiles' index offset), in the format of game/data/fly_places.json. The close
+//                                   look spots of the dashboard's Grey test page (harness/data/greytest_page.json `spots`,
+//                                   P2-206) come first, in their order, so each is a jump from the first two pages of M
 //   game/ui/maps/grey_map.png       the design map harness/design/map/roads/roads_final_overview.png, scaled to MAP_W
 //   game/data/grey_map.json         where a world point lands on that image (the overview's own frame from
 //                                   harness/design/map/tools/roads_final_draw.mjs: view, scale and pads), for the map key
@@ -46,6 +48,13 @@ export function shiftPlaces(design, offset) {
   return design.places.map((p) => ({ id: p.id, name: p.name, x: r1(p.x + offset.x), z: r1(p.z + offset.z), headingDeg: p.headingDeg ?? 0, heightM: p.heightM ?? 120 }));
 }
 
+/** The places with the ids of `first` moved to the front in that order, the rest in their own order (P2-206). */
+export function spotsFirst(places, first = []) {
+  const at = new Map(first.map((id, i) => [id, i]));
+  const front = places.filter((p) => at.has(p.id)).sort((a, b) => at.get(a.id) - at.get(b.id));
+  return [...front, ...places.filter((p) => !at.has(p.id))];
+}
+
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 14);
 
 async function main() {
@@ -54,14 +63,18 @@ async function main() {
   const centre = districts.blocks.find((b) => b.id === 'centre');
   if (!centre) throw new Error('harness/data/districts.json has no centre block');
   const offset = centre.offset;
-  const places = shiftPlaces(design, offset);
+  const page = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness', 'data', 'greytest_page.json'), 'utf8'));
+  const spots = (page.spots || []).map((s) => s.id);
+  const places = spotsFirst(shiftPlaces(design, offset), spots);
+  const missing = spots.filter((id) => !places.some((p) => p.id === id));
+  if (missing.length) throw new Error(`harness/data/greytest_page.json spots not in the design places: ${missing.join(', ')}`);
   const ids = new Set();
   for (const p of places) {
     if (ids.has(p.id)) throw new Error(`duplicate place id ${p.id}`);
     ids.add(p.id);
   }
   const placesOut = {
-    _doc: `Places of fly mode in the grey drivable test (P2-200, key M), made by tools/fixtures/gen_grey_fly.mjs from harness/design/map/roads/grey_fly_places.json: x, z in game world metres (the design's metres from India Gate plus the pilot's pivot ${offset.x}, ${offset.z}), headingDeg (0 north), heightM above the ground. The grey world (--grey) lists these instead of game/data/fly_places.json and shows them as labels while flying.`,
+    _doc: `Places of fly mode in the grey drivable test (P2-200, key M), made by tools/fixtures/gen_grey_fly.mjs from harness/design/map/roads/grey_fly_places.json: x, z in game world metres (the design's metres from India Gate plus the pilot's pivot ${offset.x}, ${offset.z}), headingDeg (0 north), heightM above the ground. The grey world (--grey) lists these instead of game/data/fly_places.json and shows them as labels while flying. The close look spots of harness/data/greytest_page.json come first (P2-206).`,
     pivot: [offset.x, offset.z],
     places,
   };
