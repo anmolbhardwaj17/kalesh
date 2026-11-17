@@ -1,7 +1,7 @@
 {
   "_doc": "Reality match catalog (P2-069, tools/reality/catalog.mjs; do not edit by hand, run node harness/bin/reality.mjs catalog). Every visible object kind the game draws, found from the code and the baked data: id, name, kind, status (present, or missing: the owner asked for it and the game does not draw it yet), defs (file, line, symbol), usage (instances in the pilot, by area, tiles; estimated for kit pieces from the module placements and the kit shares; runtime for things placed while playing), visibility (a rough rank), sweep (in the shot sweep list), refs (dated reference photos, harness/data/reality_refs.json). Scores: harness/data/reality_scores.json. outside_areas: in the pilot but outside the 11 area outlines.",
   "generated": "2026-11-16",
-  "bakeHash": "047b8517becb08",
+  "bakeHash": "14b2ae000ff4d5",
   "tiles": 389,
   "count": 221,
   "kinds": {

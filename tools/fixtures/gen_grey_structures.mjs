@@ -321,6 +321,40 @@ for (const r of kept) {
   structures.push(rec);
 }
 
+// the underpasses the design keeps under railway bridges (harness/data/designed_underpasses.json: Minto Bridge, Tilak
+// Bridge, SPM Marg): dips of the pilot's roads on level 0, so no run above finds them. One drive per carriageway that
+// passes within the underpass's radius, in its widest lane, from 150 m before the bridge.
+const designedFile = path.join(ROOT, 'harness', 'data', 'designed_underpasses.json');
+const designed = fs.existsSync(designedFile) ? JSON.parse(fs.readFileSync(designedFile, 'utf8')).underpasses : [];
+const designedDrives = [];
+for (const u of designed) {
+  const ux = u.at[0] * 1000 + offX;
+  const uz = -u.at[1] * 1000 + offZ;
+  // the lane pieces under the bridge, the widest first, then the nearest
+  const under = [...pieces.values()].filter((q) => q.kind === 'lane' && q.layer === 0 && usable(q) && q.widthM >= LANE_M).map((q) => ({ q, d: Math.min(...q.pts.map((t) => Math.hypot(t[0] - ux, t[2] - uz))) })).filter((x) => x.d <= u.radiusM / 2).sort((a, b) => b.q.widthM - a.q.widthM || a.d - b.d || (a.q.id < b.q.id ? -1 : 1));
+  const taken = new Set();
+  let n = 0;
+  for (const { q } of under) {
+    // one drive per carriageway: a piece of a strip and stretch another drive passed (any of its lanes) is that carriageway again
+    const lanesOfStretch = (id) => [id, ...(/^(s\d+)\.\d+(:\d+)$/.test(id) ? [...pieces.keys()].filter((k) => k.replace(/\.\d+:/, '.:') === id.replace(/\.\d+:/, '.:')) : [])];
+    if (lanesOfStretch(q.id).some((id) => taken.has(id))) continue;
+    const before = approach(q.id, RUN_UP_M);
+    const after = runOut(q.id, RUN_UP_M);
+    const ids = [...before, q.id, ...after];
+    for (const id of ids) for (const k of lanesOfStretch(id)) taken.add(k);
+    const pts = pointsOf(ids);
+    n++;
+    const rec = {
+      id: `U${String(designedDrives.length + 1).padStart(2, '0')}`, label: `${u.name}, carriageway ${n} (${q.id})`, kind: 'underpass', layer: -1, designed: u.id, status: 'open', barrier: barrierOn(pts), strips: [q.id.split('.')[0]], lanes: ids.length,
+      structureM: Math.round(q.len), lengthM: Math.round(lengthOf(pts)), runUpM: Math.round(before.reduce((m, id) => m + pieces.get(id).len, 0)), yRange: [Math.min(...pts.map((t) => t[1])), Math.max(...pts.map((t) => t[1]))].map((v) => Math.round(v * 100) / 100),
+      climbs: climbsOf(pts), points: pts, beside: null, besideWhy: '',
+    };
+    designedDrives.push(rec);
+  }
+  if (!n) console.log(`  designed underpass ${u.id}: no lane of ${LANE_M} m or more within ${u.radiusM / 2} m of its place`);
+}
+structures.push(...designedDrives);
+
 // open ground: a line of 240 m through the label point of each area, turned until it stays inside the area's outline
 const inRing = (p, ring) => {
   let inside = false;
@@ -354,13 +388,27 @@ for (const id of ['SRIDGE', 'KHADAR', 'LANDFILL']) {
 }
 
 const out = {
-  _doc: 'Drives of scenario grey_structures (P2-192), made by tools/fixtures/gen_grey_structures.mjs from the lane graph of the frame tile set. World metres [x, y, z]. structures: every run of frame lanes off level 0, one per carriageway, with the at-grade route beside each one above the ground and the climbs of the drive. offroad: lines across the open ground of the Southern Ridge, the floodplain and the landfill.',
+  _doc: 'Drives of scenario grey_structures (P2-192), made by tools/fixtures/gen_grey_structures.mjs from the lane graph of the frame tile set. World metres [x, y, z]. structures: every run of frame lanes off level 0, one per carriageway, with the at-grade route beside each one above the ground and the climbs of the drive. Records with `designed` are the drives through the underpasses the design keeps under railway bridges (harness/data/designed_underpasses.json), one per carriageway. offroad: lines across the open ground of the Southern Ridge, the floodplain and the landfill.',
   bakeHash: index.bakeHash, mode: MODE, runUpM: RUN_UP_M,
-  counts: { runs: runs.length, structures: structures.length, above: structures.filter((s) => s.layer > 0).length, below: structures.filter((s) => s.layer < 0).length, withBeside: structures.filter((s) => s.beside).length, climbs: structures.reduce((n, s) => n + s.climbs.length, 0), driveM: structures.reduce((n, s) => n + s.lengthM + (s.beside?.lengthM ?? 0), 0) },
+  counts: { runs: runs.length, structures: structures.length, designedUnderpassDrives: designedDrives.length, above: structures.filter((s) => s.layer > 0).length, below: structures.filter((s) => s.layer < 0).length, withBeside: structures.filter((s) => s.beside).length, climbs: structures.reduce((n, s) => n + s.climbs.length, 0), driveM: structures.reduce((n, s) => n + s.lengthM + (s.beside?.lengthM ?? 0), 0) },
   structures, offroad,
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
+// the spot drives (scenario grey_spot, minutes not an hour): only the sites a heights fix touches, a few hundred metres
+// each: the designed underpasses, a flyover's ramp feet, the U-turn underpasses of Mathura Road (the deepest junctions
+// under the ground), and a car and a walker across the place of the ground crack by NH-48 (P2-192, world -5999, 4911)
+const SPOT_SITES = [{ name: 'AIIMS flyover ramp feet', x: -839, z: 4189, r: 60, layer: 1 }, { name: 'Mathura Road U-turn underpasses', x: 1705, z: 1680, r: 150, layer: -1 }];
+const spotStructures = structures.filter((s2) => s2.designed || SPOT_SITES.some((t) => Math.sign(s2.layer) === t.layer && s2.lengthM < 1000 && s2.points.some((q) => Math.hypot(q[0] - t.x, q[2] - t.z) < t.r)));
+const crack = { id: 'CRACK', name: 'The ground by NH-48 where the crack was (world -5999, 4911)', lengthM: 80, car: [-6040, -6020, -6000, -5980, -5960].map((x) => [x, 0, 4905]), walk: [-6040, -6020, -6000, -5980].map((x) => [x, 0, 4905]) };
+const SPOT = path.join(ROOT, 'harness', 'data', 'fixtures', 'grey_spot.json');
+fs.writeFileSync(SPOT, JSON.stringify({
+  _doc: 'Spot drives of scenario grey_spot (P2-192): the records of grey_structures.json at the sites a heights fix touches (the designed underpasses, the AIIMS flyover ramp feet, the U-turn underpasses of Mathura Road) and a line across the place of the ground crack by NH-48. Made by tools/fixtures/gen_grey_structures.mjs with the full list.',
+  bakeHash: index.bakeHash, mode: MODE, runUpM: RUN_UP_M,
+  counts: { structures: spotStructures.length, driveM: spotStructures.reduce((n, s2) => n + s2.lengthM + (s2.beside?.lengthM ?? 0), 0) },
+  structures: spotStructures, offroad: [crack],
+}) + '\n');
+console.log(`${path.relative(ROOT, SPOT)}: ${spotStructures.length} spot drives (${spotStructures.map((s2) => s2.id).join(' ')}), ${(spotStructures.reduce((n, s2) => n + s2.lengthM + (s2.beside?.lengthM ?? 0), 0) / 1000).toFixed(1)} km, and the crack site`);
 for (const s of structures.filter((x) => x.barrier || x.status === 'closed')) console.log(`  ends at a barrier, not driven: ${s.id} ${s.label}: ${s.barrier ?? 'status closed in the design'}`);
 console.log(`${path.relative(ROOT, OUT)}: bake ${index.bakeHash}; ${structures.length} structure drives (${out.counts.above} above the ground, ${out.counts.below} below) of ${runs.length} lane runs, ${out.counts.withBeside} with an at-grade route beside, ${out.counts.climbs} climbs, ${(out.counts.driveM / 1000).toFixed(1)} km to drive; open ground: ${offroad.map((o) => `${o.id} ${o.error ?? `${o.lengthM} m`}`).join(', ')}`);
 for (const s of structures.filter((x) => x.layer > 0 && !x.beside)) console.log(`  no at-grade route: ${s.id} ${s.label} [${s.kind}]: ${s.besideWhy}`);

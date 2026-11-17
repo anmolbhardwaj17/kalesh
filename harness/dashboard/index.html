@@ -31,6 +31,8 @@
   .mark small { color: var(--mute); font-size: 12px; line-height: 1.25; letter-spacing: .01em; }
   .shots.live8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 700px) { .shots.live8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .topnote { border: 1px solid #c0392b; background: rgba(192,57,43,.14); color: #ffd6d0; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-size: 15px; line-height: 1.45; }
+  .topnote b { color: #ff6b5b; margin-right: 6px; }
   .mark .poster { display: none; }
   .mark.hasPoster { display: block; }
   .mark.hasPoster .poster { display: block; width: 100%; height: auto; border-radius: 10px; }
@@ -258,6 +260,12 @@
   .fyi .tx { flex: 1; min-width: 0; color: var(--bone); }
   .fyi button { flex: none; padding: 4px 10px; font-size: 12.5px; }
   .grey { border: 1px solid var(--line); border-radius: 12px; background: var(--night); padding: 12px 16px 14px; margin-bottom: 14px; }
+  /* P2-223: a finished stage folds to one line in Map health; its results open on click. */
+  .stagefold { border: 1px solid var(--line); border-radius: 12px; background: var(--night); padding: 8px 16px; margin-bottom: 14px; }
+  .stagefold > summary { cursor: pointer; color: var(--white); font-size: 14px; }
+  .stagefold .quote { margin: 8px 0 10px; color: var(--mute); font-size: 13px; border-left: 1px solid var(--line-2); padding-left: 10px; white-space: pre-wrap; }
+  .stagefold .grey { margin: 8px 0 0; }
+  .stagequeued { margin: 0 0 14px; }
   .grey .ghead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
   .grey .ghead b { color: var(--white); font-size: 15px; font-weight: 600; }
   .gstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
@@ -522,7 +530,7 @@ function liveStrip() {
   const fresh = (lane) => { const t0 = Date.parse(lane.since || ''); return isFinite(t0) ? (lane.items || []).filter((x) => x.t >= t0 - 1000) : []; };
   const part = (title, lanes) => {
     const rows = (lanes || []).map((lane) => {
-      const fr = fresh(lane).sort((a, b) => b.t - a.t); const frSet = new Set(fr); const items = fr.concat((lane.items || []).filter((x) => !frSet.has(x)).sort((a, b) => b.t - a.t)).slice(0, 8); if (!fr.length && !lane.task) return ''; if (!items.length) return '';
+      const game = (x) => (/^shots\//.test(x.name || '') || /^shots\//.test((x.url || '').replace(/^\/[a-z]+\//, '')) ? 0 : 1); const byGame = (a, b) => (game(a) - game(b)) || (b.t - a.t); const fr = fresh(lane).sort(byGame); const frSet = new Set(fr); const items = fr.concat((lane.items || []).filter((x) => !frSet.has(x)).sort(byGame)).slice(0, 8).sort(byGame); if (!fr.length && !lane.task) return ''; if (!items.length) return '';
       const head = `<div class="lanehead"><b>${esc(LANE_WORD[lane.lane] || lane.lane)}</b>${lane.task ? ' &middot; ' + esc(lane.task) : ''}${lane.what ? ' &middot; ' + esc(lane.what) : ''}${lane.since ? ` &middot; <span class="muted">${esc(spent(lane.since))}</span>` : ''}</div>`;
       return head + `<div class="shots live8">${items.map((x) => card(lane, x)).join('')}</div>`;
     }).join('');
@@ -644,7 +652,7 @@ function renderMap() {
   const m = S.mapHealth;
   const link = '<a class="play" href="/inspector/" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin:0 0 14px">Open the map inspector</a>';
   // P2-222 (3): the grey test (the whole frame map) first; the numbers below are the pilot block, the old centre.
-  const grey = greyBlock(true);
+  const grey = stageMapBlock();
   if (!m) return `${grey}<h2>Pilot block (the old centre)</h2>${link}<div class="empty">No map report yet. Run <code>npm run bake -- pilot --stage repair --offline</code> in the project folder and this page fills in.</div>`;
   if (m.error) return `${grey}<h2>Pilot block (the old centre)</h2>${link}<div class="empty">${esc(m.error)}</div>`;
   const n = (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : '-');
@@ -813,6 +821,28 @@ function greyBlock(full) {
     <div class="gtasks">${tchips}</div></div>`;
 }
 
+// Stage panels (P2-223): harness/data/stages.json decides which stage shows on Overview (the first one not retired), which
+// wait their turn and which folded into one line in Map health. A stage retires when all its tasks are done or skipped and
+// its sign-off is recorded (task.mjs stagesignoff). Without stage data (an old server) the grey panel shows as before.
+function stageTaskPanel(c) {
+  const chips = (c.tasks || []).map((t) => `<span class="chip ${esc(t.status)}" title="${esc(t.title)}">${esc(t.id)} ${esc(String(t.status).replace(/_/g, ' '))}</span>`).join('');
+  return `<div class="grey" id="stagePanel" data-stage="${esc(c.id)}"><div class="ghead"><b>${esc(c.label)}</b><span class="muted small">${esc(c.blurb)} ${c.open} of ${c.total} task${c.total === 1 ? '' : 's'} open.</span></div><div class="gtasks">${chips}</div></div>`;
+}
+function stageBody(c, full) { return c.panel === 'grey' ? greyBlock(full) : stageTaskPanel(c); }
+function stageWait(c) { return c.state === 'awaiting_signoff' ? `<p class="muted small" data-stage-wait="${esc(c.id)}" style="margin:0 0 8px">${esc(c.label)}: every task is done. Waiting for your sign-off on ${esc(c.signoffWords)}.</p>` : ''; }
+function stageOverview() {
+  const sp = S.stages;
+  if (!sp) return greyBlock(false);
+  return sp.current ? stageWait(sp.current) + stageBody(sp.current, false) : '';
+}
+function stageMapBlock() {
+  const sp = S.stages;
+  if (!sp) return greyBlock(true);
+  const retired = (sp.retired || []).map((c) => `<details class="stagefold" data-stage-retired="${esc(c.id)}"><summary>${esc(c.line)}</summary>${c.quote ? `<div class="quote">${esc(c.quote)}</div>` : ''}${stageBody(c, true)}</details>`).join('');
+  const queued = (sp.queued || []).map((c) => `<div class="muted small stagequeued" data-stage-queued="${esc(c.id)}">${esc(c.label)}: next, ${c.open} of ${c.total} tasks open.</div>`).join('');
+  return retired + (sp.current ? stageWait(sp.current) + stageBody(sp.current, true) : '') + queued;
+}
+
 function renderOverview() {
   const rep = S.report;
   let v = '<div class="verify">No verification run yet.</div>';
@@ -825,8 +855,10 @@ function renderOverview() {
   const folds = debtBlock() + promisesBlock() + forcedDepsBlock();
   const jl = S.journal.slice(-8).reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Nothing yet</li>';
   const cl = S.commits.slice(0, 8).map((c) => `<li>${esc(c)}</li>`).join('') || '<li class="muted">No commits yet</li>';
+  const topNotes = (S.notices || []).map((n) => `<div class="topnote"><b>Notice</b> ${esc(n.text)} <span class="muted small">${esc(n.id)} &middot; ${ago(n.ts)}</span></div>`).join('');
   return `
-    ${greyBlock(false)}
+    ${topNotes}
+    ${stageOverview()}
     ${agentsBlock()}
     ${processesBlock()}
     <h2>Verification</h2>${v}
@@ -1104,12 +1136,12 @@ document.addEventListener('click', (e) => {
 function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
 
 const panels = {
-  overview: [() => ({ fy: S.forYou, g: S.grey, debt: S.debt, pr2: S.promises, fd: S.forcedDeps, so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, lv: S.live, j: S.journal.slice(-8), c: S.commits }), renderOverview, '#p-overview'],
+  overview: [() => ({ nt: S.notices, fy: S.forYou, g: S.grey, stg: S.stages, debt: S.debt, pr2: S.promises, fd: S.forcedDeps, so: S.signoffs, ag: S.agents, pr: S.processes, min: Math.floor(Date.now() / 60000), r: S.report, lv: S.live, j: S.journal.slice(-8), c: S.commits }), renderOverview, '#p-overview'],
   needs: [() => ({ r: S.requests, f: needsFilter, k: needsKind, p: S.phases.map((p) => p.playtest), n: S.notices, o: [...openDetails].filter((k) => k.startsWith('parked-')) }), renderNeeds, '#p-needs'],
   missions: [() => ({ m: S.missions, s: S.shots.filter((x) => /_(start|end)\.png$/.test(x.name)) }), renderMissions, '#p-missions'],
   tasks: [() => ({ t: S.tasks, p: S.phases, f: TF }), renderTasks, '#p-tasks'],
   perf: [() => ({ p: S.perf, t: S.perfTrend }), renderPerf, '#p-perf'],
-  map: [() => ({ m: S.mapHealth, g: S.grey }), renderMap, '#p-map'],
+  map: [() => ({ m: S.mapHealth, g: S.grey, stg: S.stages }), renderMap, '#p-map'],
   rules: [() => ({ r: S.rules, l: rulesSig.length }), renderRules, '#p-rules'],
   messages: [() => ({ i: S.inbox, q: MF.q, l: MF.limit, f: MF.full, o: [...MF.open] }), renderMessages, '#p-messages'],
   journal: [() => S.journal, renderJournal, '#p-journal'],

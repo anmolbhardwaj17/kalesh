@@ -211,10 +211,10 @@ export interface Listed<T> {
 
 function listed<T>(items: readonly T[], kind: string, stripOf: (t: T) => string, exceptions: readonly HeightException[]): Listed<T> {
   let explained = 0;
-  const list = items.map((t) => {
+  const list = items.map((t): T & { exception?: string } => {
     const e = exceptions.find((x) => matches(x, kind, stripOf(t)));
     if (e) explained++;
-    return e ? { ...t, exception: e.why } : { ...t };
+    return (e ? { ...t, exception: e.why } : { ...t }) as T & { exception?: string };
   });
   return { count: items.length, explained, open: items.length - explained, list };
 }

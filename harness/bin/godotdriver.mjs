@@ -33,7 +33,7 @@ export { npmRun } from './browser.mjs';
 export const AUTO_PROGRESS_MIN_MS = 150000;
 const ERROR_LINE = /^\s*(ERROR|SCRIPT ERROR|USER ERROR|USER SCRIPT ERROR)\b/;
 const WARNING_LINE = /^\s*(WARNING|USER WARNING|SCRIPT WARNING)\b/;
-/** Frames before Godot quits on its own: a safety net only, close() ends every run. About an hour at 60 fps. */
+/** Frames before Godot quits on its own: a safety net only, close() ends every run. About an hour at 60 fps, 25 minutes at the 145 fps a windowed run draws. */
 const QUIT_AFTER = 216000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -110,7 +110,8 @@ export async function openPage(browser, spec = {}, { width = 1280, height = 720 
   };
   try {
     page.run = await launchGame({
-      debug: true, verify: true, headless, resolution: `${width}x${height}`, quitAfter: QUIT_AFTER, binary: browser?.binary,
+      // spec.quitAfter: a longer cap for a scenario whose step budgets need it (verify.mjs), never a shorter one
+      debug: true, verify: true, headless, resolution: `${width}x${height}`, quitAfter: Math.max(QUIT_AFTER, Math.round(Number(spec.quitAfter) || 0)), binary: browser?.binary,
       extra: [...specArgs(spec), ...(spec.args || [])], engineExtra: engineArgs(), onLog,
       // HARNESS_GODOT_PROJECT=<folder with project.godot> runs the scenarios on another copy of the game (benchmark.mjs
       // --build <sha>: an old build for the safeguard replay); unset, the main checkout's game/

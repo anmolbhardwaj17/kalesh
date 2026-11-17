@@ -12,6 +12,8 @@ import type { DesignPiece } from '../frame/designreach.ts';
 import { edgeCheck, openMouths, reachCheck } from '../frame/edgechecks.ts';
 import { LaneGrid, worldLanes } from '../frame/edgelanes.ts';
 import { EDGE_MATS, STRIP_MATS, buildEdgeLayer } from '../frame/edges.ts';
+import { GapRaster } from '../frame/groundgaps.ts';
+import type { GapResult } from '../frame/groundgaps.ts';
 import type { EdgeFile, EdgeLayer, EdgeNetwork } from '../frame/edges.ts';
 import { decodeContent } from '../tile/codec.ts';
 import type { TileContent } from '../tile/codec.ts';
@@ -165,8 +167,16 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   const roofs = new Map<string, Float32Array>();
   const pending: { tx: number; tz: number; road: Float32Array; ground: Float32Array }[] = [];
   const under = { points: 0, tiles: [] as { tile: string; points: number; first: { x: number; z: number; roadY: number; groundY: number }[] }[] };
+  // ground gaps inside the map edge (P2-192): every tile's grid first, a face marks every tile it reaches
+  const gapRaster = new GapRaster(TILE);
+  for (const t of index.tiles) {
+    const [gx, gz] = t.id.split('_').map(Number) as [number, number];
+    gapRaster.addTile(gx, gz);
+  }
   for (const t of index.tiles) {
     const c = decodeContent(new Uint8Array(fs.readFileSync(path.join(dir, t.file))));
+    for (const m of c.meshes) gapRaster.addMesh('drawn', m.pos, m.idx, c.origin);
+    for (const ch of c.colliders) gapRaster.addColliderFaces(ch.faces, c.origin);
     const g = rasterFaces(c, GROUND);
     rasters.set(`${c.tx}_${c.tz}`, rasterGround(c, g));
     pending.push({ tx: c.tx, tz: c.tz, road: rasterFaces(c, ROAD, true), ground: g });
@@ -219,6 +229,7 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
     return ws > 0 ? s / ws : NaN;
   };
   const ring = edge.polygon.map((q) => ({ x: q[0] * 1000 + offset.x, z: -q[1] * 1000 + offset.z }));
+  const gaps = gapRec(gapRaster.gaps(ring));
   const blocks = readJson<{ blocks: { id: string; tiles: string[] }[] }>(path.join(root, 'harness', 'design', 'map', 'block_sheet.json')).blocks;
   const ends = readJson<{ ends: { at: [number, number] }[] }>(path.join(root, def.design, 'road_ends.json')).ends.map((e) => ({ x: e.at[0] * 1000 + offset.x, z: -e.at[1] * 1000 + offset.z }));
   const pieceOf = lanePieceIndex(lanes, pieces, laneSrc);
@@ -292,11 +303,11 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   const report = {
     _doc: 'The grey test\'s edges (P2-193, tools/bake/sources/frameedges.ts): the edge layer built from roads/final_network.json and roads/edge.json on the frame tile folder, and its checks. World metres (x east, z south). The push test of the game (scenario grey_edges_push) adds what a scripted car, auto, two-wheeler and walker do at the exits, closed arms and sampled closures.',
     made: new Date().toISOString().slice(0, 10), bakeHash: index.bakeHash, network: { file: def.network, draft: net.draft },
-    ...summary, roadUnderGround: underRec(under), edge: edgeRes, laneGraph: bare, reach,
+    ...summary, roadUnderGround: underRec(under), groundGaps: gaps, edge: edgeRes, laneGraph: bare, reach,
     sites,
   };
   const file = path.join(dir, 'edges.json');
-  if (dry) return { file, report: '', layer, summary: { ...summary, roadUnderGround: underRec(under), laneGraph: bare, reach } };
+  if (dry) return { file, report: '', layer, summary: { ...summary, roadUnderGround: underRec(under), groundGaps: gaps, laneGraph: bare, reach } };
   const mats = (k: readonly string[]): Map<string, number> => new Map(k.map((m, i) => [m, i]));
   const bm = mats(EDGE_MATS);
   const sm = mats(STRIP_MATS);
@@ -318,11 +329,20 @@ export function bakeFrameEdges(root: string, log: (line: string) => void = (l) =
   if (fs.existsSync(frameReport)) {
     const fr = readJson<Record<string, unknown>>(frameReport);
     fr['roadUnderGround'] = underRec(under);
+    fr['groundGaps'] = gaps;
     fs.writeFileSync(frameReport, JSON.stringify(fr, null, 1) + '\n');
   }
   log(`[edges] road faces under the ground: ${under.points} points in ${under.tiles.length} tiles`);
+  log(`[edges] ground gaps inside the map edge: ${gaps.points} grid points in ${gaps.siteCount} sites (${gaps.areaM2} m2), ${gaps.missingTiles.length} tile squares with no tile`);
   log(`[edges] ${layer.boxes.length} boxes, ${layer.strips.length} strips, ${layer.labels.length} labels, ${sites.length} sites in ${Math.round(performance.now() - t0)} ms; ${path.relative(root, file)} and ${path.relative(root, reportFile)}`);
-  return { file, report: reportFile, layer, summary: { ...summary, roadUnderGround: underRec(under), laneGraph: bare, reach } };
+  return { file, report: reportFile, layer, summary: { ...summary, roadUnderGround: underRec(under), groundGaps: gaps, laneGraph: bare, reach } };
+}
+
+function gapRec(g: GapResult): GapResult & { _doc: string } {
+  return {
+    _doc: `Ground gaps inside the map edge (tools/bake/frame/groundgaps.ts): points of a ${g.cellM} m grid of the whole tile set (frame and pilot), inside the edge of roads/edge.json, with no drawn face or no collider face that looks up within ${g.tolM} m of them in plan: a hole to fall through or to see through. sites: the points joined into places (world metres), the largest first. missingTiles: tile squares that reach inside the edge and have no tile. Must be 0 (gate FRAME-19.ground_gaps).`,
+    ...g,
+  };
 }
 
 function underRec(u: { points: number; tiles: { tile: string; points: number; first: unknown[] }[] }): Record<string, unknown> {
@@ -354,6 +374,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(0);
   }
   const r = bakeFrameEdges(root, undefined, process.argv.includes('--dry'));
+  {
+    const g = r.summary['groundGaps'] as GapResult;
+    const u = r.summary['roadUnderGround'] as { points: number };
+    console.log(JSON.stringify({ roadUnderGround: u.points, groundGaps: { points: g.points, sites: g.siteCount, areaM2: g.areaM2, noCollider: g.noCollider, noDrawn: g.noDrawn, missingTiles: g.missingTiles, first: g.sites.slice(0, 12).map((x) => `${x.at[0]}, ${x.at[1]}: ${x.points} ${x.missing}`) } }));
+  }
   const s = r.summary as unknown as { counts: unknown; acrossARoad: { count: number; list: { id: string }[] }; reach: { bareStubs: { count: number }; modes: Record<string, { main: { km: number }; designMain: { notReached: { pieces: number; pieceKm: number; laneKm: number; byWhy: unknown } }; shutInTheDesign: { reachedKm: number }; blocks: { reached: number } }> }; laneGraph: { modes: Record<string, { designMain: { notReached: { pieces: number; pieceKm: number; laneKm: number } } }> } };
   console.log(JSON.stringify({ acrossARoad: [s.acrossARoad.count, s.acrossARoad.list.map((x) => x.id).join(' ')], bareStubs: s.reach.bareStubs.count, laneGraph: Object.fromEntries(Object.entries(s.laneGraph.modes).map(([m, v]) => [m, [v.designMain.notReached.pieces, v.designMain.notReached.pieceKm, v.designMain.notReached.laneKm]])), withBarriers: Object.fromEntries(Object.entries(s.reach.modes).map(([m, v]) => [m, { mainKm: v.main.km, notReached: [v.designMain.notReached.pieces, v.designMain.notReached.pieceKm, v.designMain.notReached.laneKm], shutInTheDesignReachedKm: v.shutInTheDesign.reachedKm, blocks: v.blocks.reached }])), byWhyCar: s.reach.modes['car']?.designMain.notReached.byWhy }, null, 1).slice(0, 6000));
 }

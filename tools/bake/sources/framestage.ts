@@ -29,6 +29,7 @@ import type { PilotLaneData } from '../frame/heights.ts';
 import type { DesignPiece } from '../frame/designreach.ts';
 import type { JoinSpot } from '../frame/lanelinks.ts';
 import { buildFrameGraph } from '../frame/network.ts';
+import { growRing, ringNecks } from '../frame/outline.ts';
 import type { CentreLine, FinalNetwork, FrameGraph } from '../frame/network.ts';
 import { HEIGHT_LIMITS, cellSteps, heightsReport, minPlanRadius } from '../frame/heightsreport.ts';
 import type { HeightException, HeightsReport } from '../frame/heightsreport.ts';
@@ -98,6 +99,8 @@ export interface FrameBakeOptions {
 const FRAME_RULES = /^R-LANE-(03|05|06|FIT-01|FIT-02)$/;
 /** The ground reaches this far past the map edge (m): the exits and the closed arms stand on ground. */
 const EDGE_MARGIN_M = 150;
+/** The frame outline keeps this far from itself (m): a narrower neck is a crack in the ground. */
+const OUTLINE_NECK_M = 10;
 /** The frame ground and the pilot ground may differ by this much where they meet (m). */
 const SEAM_TOL_M = 0.02;
 
@@ -106,26 +109,6 @@ const readJson = <T>(file: string): T => JSON.parse(fs.readFileSync(file, 'utf8'
 const sha = (file: string): string => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const r2 = (v: number): number => Math.round(v * 100) / 100;
 
-/** A ring grown outward by `d` metres: every vertex moves along the mean of its two edge normals (the map edge is a smooth ring). */
-export function growRing(ring: readonly P2[], d: number): P2[] {
-  let area = 0;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i] as P2;
-    const b = ring[(i + 1) % ring.length] as P2;
-    area += a.x * b.z - b.x * a.z;
-  }
-  const sign = area > 0 ? 1 : -1;
-  return ring.map((p, i) => {
-    const a = ring[(i + ring.length - 1) % ring.length] as P2;
-    const b = ring[(i + 1) % ring.length] as P2;
-    const n1 = norm(p.z - a.z, -(p.x - a.x));
-    const n2 = norm(b.z - p.z, -(b.x - p.x));
-    const m = norm(n1.x + n2.x, n1.z + n2.z);
-    // a sharp corner would shoot out: the move is capped at twice the margin
-    const k = Math.min(2, 1 / Math.max(0.5, m.x * n1.x + m.z * n1.z));
-    return { x: Math.round((p.x + sign * m.x * d * k) * 1000) / 1000, z: Math.round((p.z + sign * m.z * d * k) * 1000) / 1000 };
-  });
-}
 /** A stage box in block metres: its geo box's four corners projected round the block origin (main.ts boxMetres). */
 function planBox(plan: StagePlan): { minX: number; maxX: number; minZ: number; maxZ: number } {
   const proj = projector(plan.origin);
@@ -134,10 +117,6 @@ function planBox(plan: StagePlan): { minX: number; maxX: number; minZ: number; m
   return { minX: Math.min(...pts.map((p) => p.x)), maxX: Math.max(...pts.map((p) => p.x)), minZ: Math.min(...pts.map((p) => p.z)), maxZ: Math.max(...pts.map((p) => p.z)) };
 }
 
-const norm = (x: number, z: number): P2 => {
-  const l = Math.hypot(x, z) || 1;
-  return { x: x / l, z: z / l };
-};
 
 /** The gate entries of the frame: harness/data/gate_explanations.json `frame`. */
 export function readFrameGateFile(root: string): GateFile {
@@ -284,6 +263,11 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
   const edge = readJson<{ polygon: [number, number][] }>(design('edge.json'));
   const mapEdge = edge.polygon.map((q) => ({ x: q[0] * 1000, z: -q[1] * 1000 }));
   const outline = growRing(mapEdge, EDGE_MARGIN_M);
+  {
+    // the ground is cut along this ring: where it doubles back on itself the ground has a crack (P2-192)
+    const necks = ringNecks(outline, OUTLINE_NECK_M);
+    check([{ id: 'FRAME-01.outline_simple', ok: necks.length === 0, detail: necks.length === 0 ? `the frame outline (the map edge grown by ${EDGE_MARGIN_M} m, ${outline.length} points) never crosses itself or comes within ${OUTLINE_NECK_M} m of itself` : `the frame outline crosses itself or comes within ${OUTLINE_NECK_M} m of itself at ${necks.length} places (block metres ${necks.slice(0, 5).map((k) => `${k.x}, ${k.z}: ${k.gapM} m`).join('; ')}): the ground would have a crack there` }]);
+  }
   const box = { minX: Math.min(...outline.map((p) => p.x)), maxX: Math.max(...outline.map((p) => p.x)), minZ: Math.min(...outline.map((p) => p.z)), maxZ: Math.max(...outline.map((p) => p.z)) };
   const coords = [...outline, outline[0] as P2].map((p) => {
     const g = proj.toGeo(p.x, p.z);
@@ -568,6 +552,7 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
       const st = m.checks.stacked;
       const pieceName = (k: number): string => (build!.strips[k] as { id: string } | undefined)?.id ?? `junction ${(build!.junctions[k - build!.strips.length] as { id: string } | undefined)?.id ?? k}`;
       (report['mesh'] as Record<string, unknown>)['junctionRoofs'] = m.mesh.structures.junctionRoofs;
+      (report['mesh'] as Record<string, unknown>)['freeWalls'] = { _doc: 'Faces on the free edges of lowered and raised strips that the side walls passed over (tools/bake/mesh/freewalls.ts, P2-192): the ground stands at its own height beside such an edge, so without a face the player sees under the ground. Block metres in list.', ...m.mesh.structures.freeWalls };
       (report['mesh'] as Record<string, unknown>)['stacked'] = { _doc: 'Road faces of two pieces stacked 0.5 to 4 m over each other at one point (tools/bake/mesh/wallclear.ts checkStackedRoads): the upper one hangs in a car on the lower. A gate, must be 0 (MESH-07.stacked_roads; ROAD_RULES.md 21.24): a pair is a fault of the road map, mended in its repair table. World metres.', pairs: st.pairs, list: st.list.map((p) => ({ a: pieceName(p.a), b: pieceName(p.b), x: Math.round((p.x + offset.x) * 10) / 10, z: Math.round((p.z + offset.z) * 10) / 10, lowY: p.lowY, highY: p.highY })) };
       check(m.invariants.filter((r) => hard.has(r.id)).map((r) => ({ ...r, id: `FRAME-10.${r.id}` })));
       for (const r of m.invariants.filter((x) => !hard.has(x.id))) note(r.id, r.ok, r.detail, 'grey test checks');
@@ -615,6 +600,7 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
   if (report.steps.includes('tiles')) {
     const e = bakeFrameEdges(root, log);
     report['roadUnderGround'] = e.summary['roadUnderGround'];
+    report['groundGaps'] = e.summary['groundGaps'];
     // FINAL_MAP.md section 8 item 4: where a drawn ramp at ground level meets a small road (a lane mouth on a ramp foot):
     // a lane the design shuts has its closure there, an open one its junction
     {
@@ -673,18 +659,19 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
   if (heightsOk) {
     const t = report['terrain'] as { gates?: { seamMismatches?: number; groundAboveRoad?: number; groundGapMaxM?: number } } | undefined;
     const tiles = report['tiles'] as { bakeHash?: string; groundYield?: unknown } | undefined;
-    const m = report['mesh'] as { junctionRoofs?: unknown; walls?: { conflicts?: number }; stacked?: { pairs?: number } } | undefined;
+    const m = report['mesh'] as { junctionRoofs?: unknown; freeWalls?: { lowered?: number; raised?: number; onJunctions?: number; addedM?: number; maxStepM?: number; wallEdges?: number; fromSides?: number }; walls?: { conflicts?: number }; stacked?: { pairs?: number } } | undefined;
     const under = report['roadUnderGround'] as { points?: number } | undefined;
+    const gapsRec = report['groundGaps'] as { points?: number; siteCount?: number; areaM2?: number; missingTiles?: string[]; cellM?: number; inside?: number } | undefined;
     const lanesRec = report['lanes'] as { edgeSteps?: { steps: number; slivers: number; worstStepM: number } } | undefined;
     const out = {
       _doc: 'Heights of the grey test (P2-192, tools/bake/frame/heightsreport.ts, written by npm run bake -- frame): every stretch of the frame lane model against the brief\'s grade limits (main roads 6 percent, ramps 8, lanes 12), every climb of 2 m or more, the crossings of two levels (5.5 m over a road, 6.5 over rail, 5 in a tunnel), the joins with the pilot (0.15 m), the ground (0.22 m in 25 m, 0.8 m in 100 m, no step over 0.3 m between cells), and the gates that read the built tiles: roads under the ground, walls in roads, stacked roads, tile seams. An item with `exception` is explained in harness/data/height_exceptions.json; ok is false while one is open. World metres.',
       bake: { frame: tiles?.bakeHash ?? null, pilot: network.pilotBake, draft: network.draft }, limits: HEIGHT_LIMITS,
-      ok: heightsOk.ok && (under?.points ?? 1) === 0,
+      ok: heightsOk.ok && (under?.points ?? 1) === 0 && (gapsRec?.points ?? 1) === 0 && (gapsRec?.missingTiles?.length ?? 1) === 0,
       ...heightsRec,
       built: {
         _doc: 'Read from the built tiles and meshes. roadUnderGround: road faces over 5 cm under the ground with no roof (frame and pilot tiles, 4 m grid). tileSeams: ground seams between tiles. groundYield: ground lowered under the other bake\'s roads along the pilot outline. junctionRoofs: junctions under a tunnel roof. edgeSteps: road edge steps over 0.3 m outside a 1 in 10 taper.',
-        roadUnderGround: under ?? null, tileSeams: t?.gates?.seamMismatches ?? null, groundAboveRoad: t?.gates?.groundAboveRoad ?? null, groundGapMaxM: t?.gates?.groundGapMaxM ?? null,
-        groundYield: tiles?.groundYield ?? null, junctionRoofs: m?.junctionRoofs ?? null, wallsInRoads: m?.walls?.conflicts ?? null, stackedRoads: m?.stacked?.pairs ?? null, edgeSteps: lanesRec?.edgeSteps ? { steps: lanesRec.edgeSteps.steps, slivers: lanesRec.edgeSteps.slivers, worstStepM: lanesRec.edgeSteps.worstStepM } : null,
+        roadUnderGround: under ?? null, groundGaps: gapsRec ? { _doc: 'Points of a 0.5 m grid inside the map edge with no drawn face or no collider face under them (tools/bake/frame/groundgaps.ts; gate FRAME-19.ground_gaps, must be 0).', points: gapsRec.points ?? null, sites: gapsRec.siteCount ?? null, areaM2: gapsRec.areaM2 ?? null, tileSquaresWithNoTile: gapsRec.missingTiles?.length ?? null, gridPointsInside: gapsRec.inside ?? null } : null, tileSeams: t?.gates?.seamMismatches ?? null, groundAboveRoad: t?.gates?.groundAboveRoad ?? null, groundGapMaxM: t?.gates?.groundGapMaxM ?? null,
+        groundYield: tiles?.groundYield ?? null, junctionRoofs: m?.junctionRoofs ?? null, freeWalls: m?.freeWalls ? { wallEdges: m.freeWalls.wallEdges ?? null, fromSideWalls: m.freeWalls.fromSides ?? null, wallsAdded: m.freeWalls.lowered ?? null, fillFacesAdded: m.freeWalls.raised ?? null, onJunctions: m.freeWalls.onJunctions ?? null, addedM: m.freeWalls.addedM ?? null, highestStepM: m.freeWalls.maxStepM ?? null } : null, wallsInRoads: m?.walls?.conflicts ?? null, stackedRoads: m?.stacked?.pairs ?? null, edgeSteps: lanesRec?.edgeSteps ? { steps: lanesRec.edgeSteps.steps, slivers: lanesRec.edgeSteps.slivers, worstStepM: lanesRec.edgeSteps.worstStepM } : null,
       },
     };
     fs.mkdirSync(reportDir, { recursive: true });
@@ -696,6 +683,12 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
     const u = report['roadUnderGround'] as { points: number; tiles: number; list: { tile: string; points: number }[] } | undefined;
     const n = u?.points ?? -1;
     check([{ id: 'FRAME-18.road_under_ground', ok: n === 0, detail: n === 0 ? 'no road face of the tile set lies more than 0.05 m under the ground with no roof over it (4 m grid of every tile, frame and pilot)' : `${n} road points lie more than 0.05 m under the ground with no roof over them, in ${u?.tiles ?? 0} tiles (${(u?.list ?? []).slice(0, 6).map((t) => `${t.tile} ${t.points}`).join(', ')}): the ground was not cut or filled to the road` }]);
+  }
+  // no ground gap inside the map edge (P2-192, found by the fly pass of P2-200): the same read of the written tiles
+  if (report.steps.includes('tiles')) {
+    const g = report['groundGaps'] as { points: number; siteCount: number; areaM2: number; missingTiles: string[]; sites: { at: [number, number]; points: number; missing: string }[] } | undefined;
+    const n = g ? g.points + g.missingTiles.length : -1;
+    check([{ id: 'FRAME-19.ground_gaps', ok: n === 0, detail: n === 0 ? 'every point inside the map edge has a drawn face and a collider face under it (0.5 m grid of every tile, frame and pilot; faces within 0.05 m count)' : `${g?.points ?? '?'} grid points inside the map edge have no drawn face or no collider under them, in ${g?.siteCount ?? '?'} sites (${g?.areaM2 ?? '?'} m2; ${(g?.sites ?? []).slice(0, 6).map((s) => `${s.at[0]}, ${s.at[1]}: ${s.points} points, ${s.missing}`).join('; ')}), ${g?.missingTiles.length ?? '?'} tile squares with no tile` }]);
   }
   finish();
   log(`[frame] whole bake in ${((clock.now() - t0) / 1000).toFixed(1)} s (${Object.entries(stepMs).map(([k, v]) => `${k} ${(v / 1000).toFixed(1)}`).join(', ')} s); ${findings.length} open findings for the later grey test tasks; report ${path.relative(root, reportFile)}`);

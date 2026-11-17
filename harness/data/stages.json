@@ -1,0 +1,24 @@
+{
+  "_doc": "P2-223: the stages whose panel the dashboard shows on Overview, one at a time (harness/bin/stages.mjs). A stage is open until every one of its tasks is done or skipped AND its sign-off is recorded; then its panel leaves Overview and folds to one line in Map health, and the next open stage in this list takes its place. Fields: id, label, panel ('grey' = the grey test panel with the frame bake and scenario runs, 'tasks' = a plain task panel), tasks (task ids), openTitle (optional regex: open tasks whose title matches also join the stage), signoff (the state.json key the sign-off is recorded under; omit it for a stage with no sign-off), signoffWords (what the owner signs, for the panel text), blurb. Record a sign-off with: node harness/bin/task.mjs stagesignoff <id> \"<the owner's exact words>\". Adding a stage is one row here.",
+  "stages": [
+    {
+      "id": "grey",
+      "label": "Grey test",
+      "panel": "grey",
+      "blurb": "The whole grey map (the frame), driven and pushed by scripts.",
+      "tasks": ["P2-192", "P2-193", "P2-218", "P2-194", "P2-195", "P2-200", "P2-204", "P2-206"],
+      "openTitle": "^grey (test|edges)\\b",
+      "signoff": "mapSignoff",
+      "signoffWords": "the final map"
+    },
+    {
+      "id": "golden",
+      "label": "Golden street",
+      "panel": "tasks",
+      "blurb": "One street built to the target frames: buildings, props, life, light.",
+      "tasks": ["P2-146", "P2-154", "P2-155", "P2-156", "P2-158", "P2-159", "P2-160", "P2-161", "P2-162", "P2-163", "P2-164", "P2-165"],
+      "signoff": "goldenStreetSignoff",
+      "signoffWords": "the golden street"
+    }
+  ]
+}

@@ -38,6 +38,19 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/harness/bin/briefcheck.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
       }
     ]
   },

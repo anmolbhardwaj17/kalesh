@@ -5,13 +5,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { PATHS, ROOT, config, readJSON, writeJSON, readJSONL, appendJSONL, appendJournal, nowISO, git, parseArgs, splitList, treeHash, beginStateWrite, endStateWrite } from './lib.mjs';
+import { PATHS, ROOT, H, config, readJSON, writeJSON, readJSONL, appendJSONL, appendJournal, nowISO, git, parseArgs, splitList, treeHash, beginStateWrite, endStateWrite } from './lib.mjs';
 import { loadMilestones, scriptIds, phaseRequired, requiredMilestones, milestoneReasons } from './milestoneset.mjs';
+import { loadStages, stagePanels } from './stages.mjs';
 import { PHASE_FLAGS, DESIGN_EXIT, signoffByCommand, statusLines as signoffStatusLines, phaseReasons as signoffPhaseReasons, finalReasons as signoffFinalReasons } from './signoffs.mjs';
 import { ensureAllCopy, fullRunReasons, decideRetry, failedItems, changedSince, loadSharedPaths, retryFile } from './gatecheck.mjs';
 import { depsRefusal, forceRecord, approachCheck, doneWithOpenDeps, forcedList } from './deps.mjs';
 import { addPromise, keepPromise, openList as openPromises, statusLine as promiseStatusLine, ackRefusal, promisesOf, emptyList, splitBy } from './promises.mjs';
 import { loadTemplates, loadRules, typeForNewTask, appendTemplate } from './accept_lib.mjs';
+import { buildBrief, loadContext, ROLES as BRIEF_ROLES } from './brief_lib.mjs';
 import { PARTIAL, LANES, DEP_OK, laneOf, isLookWork, holdReason, isCountedFollowup, checkMark, partialsWaitingOn, debtList, debtLine, gateReason as partialGateReason } from './partials.mjs';
 
 const HELP = `Harness task CLI
@@ -24,6 +26,12 @@ const HELP = `Harness task CLI
                                     STUCK <P>                  only blocked/waiting tasks remain
                                     ALL_PHASES_DONE            run: task.mjs gate --final
   show <id>                       Full task JSON
+  brief <id> [--role builder|verifier|director|editor] [--area "<READ_MAP heading>"] [--report <file>]
+  brief --gate <P> [--report <file>]
+                                  Print the whole agent brief (P2-126): the task, the rule digest of its type and role
+                                  (harness/data/brief_digest.json over rules.json, hard cap), the acceptance template lines it
+                                  lacks, target frames, READ_MAP and knowledge lines of its area, the mode lines, and a stamp
+                                  line. Paste it unchanged as the agent prompt (harness/bin/briefcheck.mjs checks the stamp)
   start <id> [--approach "..."] [--force-deps "reason"]
                                   Mark doing (attempts += 1). Refused while a dependency is not done, skipped or partial
                                   (P2-130); --force-deps "reason" overrides it (journaled, shown on the dashboard). After a
@@ -77,6 +85,8 @@ const HELP = `Harness task CLI
   signoff "<the owner's exact words>"   Phase 0: record the owner's style sign-off (needed by gate P0)
   archsignoff "<the owner's exact words>"   Phase 0: record the owner's architecture sign-off (needed by gate P0)
   designsignoff "<the owner's exact words>"   Phase 0: record the owner's game design sign-off (needed by gate P0 and the final gate)
+  stagesignoff <stage id> "<the owner's exact words>"   Record the sign-off of a stage in harness/data/stages.json (grey = the final map). A stage panel leaves Overview once its tasks are done and this is recorded
+  stages                          Each dashboard stage (harness/data/stages.json): open, awaiting sign-off or retired, with open task counts
   phase-flag <P> <signoff|archSignoff|designSignoff> [off] [--exit-add "text"]   Ask a phase for a sign-off (the gate then needs it); --exit-add appends an exit line once
   gate <P>                        Check a phase gate (tasks + the phase's full verify report, or a retry of what it failed:
                                     harness/bin/gatecheck.mjs, gateretry.mjs). Milestones counted: the required ones
@@ -92,7 +102,7 @@ const cmd = args._[0];
 // P2-114: every command that writes state runs as one state write: lock the state tree, sync it to main, change the files
 // there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
 // the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
-const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials', 'deps-report']);
+const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials', 'deps-report', 'stages', 'brief']);
 const readOnlyCmd = () => READ_ONLY.has(cmd) || (cmd === 'promise' && (args._[1] === undefined || args._[1] === 'list'));
 let stateOpen = false;
 function landState(ok = true) {
@@ -324,6 +334,30 @@ switch (cmd) {
     else if (nx.sentinel === 'STUCK') print(`STUCK ${nx.phase.id}\nOnly blocked, waiting or partial tasks remain:\n${nx.open.map((t) => `  ${t.id} [${t.status}] ${t.title} deps: ${(t.deps || []).join(',') || '-'}${t.status === PARTIAL ? ` follow-up: ${t.partial?.followup || '?'}` : ''}`).join('\n')}\n-> Re-plan: add tasks that unblock these, or unblock with a new approach. A partial closes with task.mjs done <id> once its follow-up brought it to the bar. Never wait for the owner (except Phase 0 interviews).${heldNote}`);
     else if (nx.sentinel === 'ALL_PHASES_DONE') print('ALL_PHASES_DONE\nRun: node harness/bin/verify.mjs --all, then node harness/bin/task.mjs gate --final');
     else print(fmtTask(nx.task, b) + heldNote);
+    break;
+  }
+
+  case 'brief': {
+    const usage = 'usage: task.mjs brief <id> [--role builder|verifier|director|editor] [--area "<READ_MAP heading>"] [--report <file>] | brief --gate <P> [--report <file>]';
+    const unknown = Object.keys(args).filter((k) => k !== '_' && !['role', 'area', 'report', 'gate', 'help'].includes(k));
+    const gate = args.gate && args.gate !== true ? String(args.gate) : null;
+    if (args.help) { print(usage); break; }
+    if (unknown.length || args._.length > (gate ? 1 : 2) || (!gate && !args._[1]) || args.gate === true) { console.error(`${unknown.length ? `unknown ${unknown.map((k) => `--${k}`).join(' ')}\n` : ''}${usage}`); process.exit(2); }
+    if (args.role !== undefined && !BRIEF_ROLES.includes(String(args.role))) { console.error(`--role must be one of ${BRIEF_ROLES.join(', ')}\n${usage}`); process.exit(2); }
+    let report = null;
+    if (args.report !== undefined) { try { report = fs.readFileSync(String(args.report), 'utf8'); } catch { console.error(`brief: cannot read --report ${args.report}`); process.exit(2); } }
+    const b = loadBacklog();
+    let t, text;
+    if (gate) {
+      const ph = b.phases.find((p) => p.id === gate);
+      if (!ph) { console.error(`No phase ${gate}`); process.exit(2); }
+      t = { id: `GATE-${gate}`, title: `Phase gate ${gate}`, type: 'audit', agent: 'verifier' };
+      text = `GATE ${gate}  ${ph.name}\nGoal: ${ph.goal || '-'}\nExit: ${(ph.exit || []).join(' | ') || '-'}\nMilestones: ${(ph.milestones || []).join(', ') || '-'}\nRun: node harness/bin/verify.mjs --all, then node harness/bin/task.mjs gate ${gate} (retry path: harness/bin/gateretry.mjs ${gate} --dry).`;
+    } else { t = taskById(b, args._[1]); text = fmtTask(t, b); }
+    const ctx = { ...loadContext(ROOT), backlog: b };
+    const r = buildBrief(ctx, t, text, { role: args.role ? String(args.role) : (gate ? 'verifier' : undefined), area: args.area, report });
+    if (r.error) { console.error(`brief ${t.id} refused: ${r.error}`); process.exit(1); }
+    print(r.text);
     break;
   }
 
@@ -670,6 +704,9 @@ switch (cmd) {
   case 'inbox-ack': {
     const id = args._[1];
     if (!id || !args.reply || args.reply === true) { console.error('inbox-ack <id> --reply "..." [--promise PR-1 | --no-promise "why"]'); process.exit(2); }
+    // P2-221: only an open inbox message can be acknowledged (a typo or an already acked id writes nothing).
+    const openIds = unackedInbox().map((m) => m.id);
+    if (!openIds.includes(id)) { console.error(`inbox-ack ${id} refused: not an open inbox message. Open ids: ${openIds.length ? openIds.join(', ') : '(none)'}`); process.exit(1); }
     // P2-132: a reply that promises a standing behaviour must be on the promises list.
     const refusal = ackRefusal(loadPromises(), String(args.reply), { promise: args.promise, noPromise: args['no-promise'] });
     if (refusal) { console.error(`inbox-ack ${id} refused: ${refusal}`); process.exit(1); }
@@ -686,6 +723,26 @@ switch (cmd) {
     saveState({ [so.stateKey]: { at: nowISO(), quote } });
     fs.appendFileSync(PATHS.decisions, `\n## ${nowISO().slice(0, 10)}: ${so.record} by ${config().owner}\nQuote: "${quote}"\nSee ${so.see}\n`);
     appendJournal(`${so.label.toLowerCase()} sign-off recorded: ${quote}`); print(`${so.label.toLowerCase()} sign-off recorded`); break;
+  }
+
+  case 'stages': {
+    const sp = stagePanels(loadStages(H('data', 'stages.json')), loadBacklog().tasks || [], loadState());
+    if (!sp.all.length) { print('No stages (harness/data/stages.json).'); break; }
+    for (const s of sp.all) print(`${s.id}: ${s.state}${s === sp.current ? ' (Overview panel)' : ''}, ${s.open} of ${s.total} tasks open${s.missing.length ? `, missing ${s.missing.join(' ')}` : ''}${s.needsSignoff ? `, sign-off ${s.signed ? `recorded ${String(s.signedAt).slice(0, 10)}` : 'not yet'}` : ''}`);
+    break;
+  }
+
+  case 'stagesignoff': {
+    // The owner's sign-off of a stage (P2-223): the grey test is signed with the final map. Recorded under the stage's `signoff` key in state.json.
+    const stages = loadStages(H('data', 'stages.json'));
+    const id = args._[1]; const quote = args._.slice(2).join(' ').trim();
+    const usage = `stagesignoff <stage id: ${stages.filter((s) => s.signoff).map((s) => s.id).join(' | ') || 'none'}> "<the owner's exact words>"`;
+    const stage = stages.find((s) => s.id === id);
+    if (!id || !quote) { console.error(usage); process.exit(2); }
+    if (!stage || !stage.signoff) { console.error(`stagesignoff: ${stage ? `stage ${id} has no sign-off key` : `no stage ${id}`}\n${usage}`); process.exit(2); }
+    saveState({ [stage.signoff]: { at: nowISO(), quote } });
+    fs.appendFileSync(PATHS.decisions, `\n## ${nowISO().slice(0, 10)}: ${stage.label} signed off by ${config().owner}\nQuote: "${quote}"\nSee harness/data/stages.json (stage ${id}).\n`);
+    appendJournal(`${stage.label.toLowerCase()} sign-off recorded: ${quote}`); print(`${stage.label.toLowerCase()} sign-off recorded`); break;
   }
 
   case 'phase-flag': {

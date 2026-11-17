@@ -3,6 +3,8 @@
 // with real inputs only (S.drive: throttle and steer through debug.input), on the routes of
 // harness/data/fixtures/grey_structures.json (tools/fixtures/gen_grey_structures.mjs, from the frame lane graph).
 // Each drive starts 150 m before the structure, so the auto meets the ramp at speed.
+// The underpasses the design keeps under railway bridges (Minto Bridge, Tilak Bridge, SPM Marg: dips of the pilot's
+// roads on level 0) are in the list too, one drive per carriageway (records with `designed`).
 // Pass: 0 blocked (a drive that leaves its route, sticks for 10 s or runs out of time; the list is printed); the auto
 // holds 30 km/h or more on every climb of 2 m or more (the slowest five are printed; the driver asks for 32 km/h or
 // more everywhere, so a lower speed is the ramp, not a bend; a drive that fails at that speed is tried once more
@@ -106,9 +108,12 @@ try {
     if ((s.layer > 0 && !shots.above) || (s.layer < 0 && !shots.below)) {
       // a look back along the structure from where the drive ended
       shots[s.layer > 0 ? 'above' : 'below'] = true;
-      const mid = s.points[Math.floor(s.points.length / 2)];
-      const prev = s.points[Math.max(0, Math.floor(s.points.length / 2) - 3)];
-      await D.setCamera({ pos: [prev[0], prev[1] + 1.7, prev[2]], target: [mid[0], mid[1] + 1.2, mid[2]], fov: 70 });
+      // from 12 m behind the auto where the drive ended (the tiles round it are live; a camera at the middle of a
+      // 2.5 km viaduct showed far tiles with no ground), looking back 70 m along the route
+      const back = (from, m) => { let i = from; let d = 0; while (i > 0 && d < m) { d += Math.hypot(s.points[i][0] - s.points[i - 1][0], s.points[i][2] - s.points[i - 1][2]); i--; } return i; };
+      const near = back(s.points.length - 1, 12);
+      const far = back(near, 70);
+      await D.setCamera({ pos: [s.points[near][0], s.points[near][1] + 1.7, s.points[near][2]], target: [s.points[far][0], s.points[far][1] + 1.2, s.points[far][2]], fov: 70 });
       await S.waitSim(0.3);
       await S.shot(`grey_structures_${s.layer > 0 ? 'above' : 'below'}_${s.id}`);
       await D.setCamera(null);
@@ -136,6 +141,9 @@ try {
     await D.teleport([w[0][0], 300, w[0][2], heading(w[0], w[1])]);
     await ready(`${o.id}: tiles for the walk`);
     const st = await D.foot('stage', { x: w[0][0], z: w[0][2], h: (heading(w[0], w[1]) * 180) / Math.PI });
+    // state() is the newest snapshot the game pushed: it can be older than the answer of the stage call (P2-192: the
+    // first walker of a run read as not staged, 1 of 69 sites)
+    if (st) await S.until(() => D.state().player.mode === 'foot', { sim: 3, label: 'the walker is staged' }).catch(() => {});
     if (!st || D.state().player.mode !== 'foot') { rec.walk = `the walker could not be staged (${JSON.stringify(st).slice(0, 100)})`; continue; }
     try {
       const res = await S.walk(w, { gait: 'sprint', label: `${o.id} walk`, maxOffM: 5, stuckS: 6 });

@@ -159,7 +159,8 @@ describe('the real registry (harness/data/rules.json)', () => {
     expect(by('rr_own_level').enforced_by[0]).toMatch(/roads_stitch\.mjs#levelJunctionsNew$/);
     expect(by('reach_open_world').enforced_by[0]).toMatch(/roads_reach\.mjs#failures$/);
     expect(by('road_end_reason').enforced_by[0]).toMatch(/roads_reach\.mjs#noReason$/);
-    expect(by('frame_road_under_ground')).toMatchObject({ status: 'pending', task: 'P2-193' });
+    // P2-192: the count is a hard gate of the frame bake now
+    expect(by('frame_road_under_ground')).toMatchObject({ status: 'enforced', enforced_by: ['gate:FRAME-18.road_under_ground'] });
   });
   it('keeps the board critic register of P2-084', () => {
     const b = boardRules(reg);
