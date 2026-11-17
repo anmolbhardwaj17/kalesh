@@ -1492,3 +1492,26 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 11:24 [P2-232] model: opus
 - 2026-11-17 11:24 mentor message mmwka2d8q handled: Only the running road map repair (P2-231) is on Fable. Edge finish, checks, the page and the final drives run on Opus; Fable only if one fails twice.
 - 2026-11-17 11:25 mentor message mmwka3b4x handled: Two builders run: P2-231 (Fable, main) and P2-206 (Opus, lane2). The third line was a stale panel entry, cleared. Shells: two belong to P2-231's bake; one stale poller stopped.
+- 2026-11-17 11:40 [P2-229] start (attempt 1): Opus review of the acceptance templates (P2-131, built on Sonnet)
+- 2026-11-17 11:40 mentor message mmwkam0ud handled: Started P2-229 (Opus review of the acceptance templates) as a third builder. P2-204 checks goes in lane 2 when the grey page finishes. P2-127 and P2-220 wait until after the grey test (they touch files builders are writing).
+- 2026-11-17 11:42 mentor message mmwkap0b6 handled: Fair. Estimates assumed each repair round was the last. Now: no more open-ended rounds; after P2-231 and P2-218, one final run and the grey test is yours tonight with any remaining faults listed as known spots.
+- 2026-11-17 11:58 [P2-206] done: Play copy runs the grey map (--grey, --check-grey); /greytest page with how to play, keys, drives, chase, checks, walls, 15 spots with fly jumps, open questions and the six-question form to the inbox. vitest 1554, Godot 242, quick 13/13; shots read. Play copy rebuilt on the final bake at the end. [FORCED over open deps P2-204:todo: the page reads checks.json when P2-204 writes it; nothing in P2-206 waits on it]
+- 2026-11-17 11:58 [P2-204] start (attempt 1): Grey test 14: all 19 automatic checks in one command, with dead stretches and the block sheet check
+- 2026-11-17 12:10 mentor message mmwkbp1uh handled: Yes: chosen shots go to progress/ (committed, about 1600 px JPEG, keepshot.mjs), 90 so far; map tasks keep a before and after of a fixed site. Will tell you when the grey test is ready.
+- 2026-11-17 12:10 promise PR-5 added (by P2-232): Tell Anmol in the terminal the moment the grey test is ready to drive
+- 2026-11-17 12:15 [P2-204] edited: desc+
+- 2026-11-17 12:16 mentor message mmwkbvu3g handled: Agreed. Dead stretches become a report: expressways, NH, Ring Roads, flyovers, tunnels, bridges and Pushta are open fast runs by design; only empty district streets are listed for the district build. P2-204 is redrawing the map and the rule.
+- 2026-11-17 12:16 mentor message mmwkbw7yw handled: Agreed. Dead stretches become a report: expressways, NH, Ring Roads, flyovers, tunnels, bridges and Pushta are open fast runs by design; only empty district streets are listed for the district build. P2-204 is redrawing the map and the rule.
+- 2026-11-17 12:18 mentor message mmwkbyvcm handled: Yes. Rule 'route rhythm': busy, dressed (chai stall, dhaba, petrol pump, bus stop every few hundred metres) and open (fast roads kept sparse on purpose). Grey test stays roads only; filling comes with the district builds (DEFERRED row).
+- 2026-11-17 12:19 mentor message mmwkc0ick handled: Stopped 3 duplicate waiters of the road map repair. The other 5 are live work: the repair's rebuild, its shots and one waiter, the photo sweep, and the checklist review's quick check.
+- 2026-11-17 12:20 mentor message mmwkc21fi handled: Golden street prep (P2-146) can start right after his map sign-off; the build itself (P2-159) waits on about 18 quality-system tasks: about 2 to 3 days after sign-off, honestly maybe 4. Offered to start the ones with no grey dependency now.
+- 2026-11-17 12:22 [P2-133] model: opus
+- 2026-11-17 12:22 [P2-138] model: opus
+- 2026-11-17 12:22 [P2-148] model: opus
+- 2026-11-17 12:23 mentor message mmwkc58r8 handled: Will do: P2-133, P2-138 and P2-148 (harness tooling only, no map or game files) run in the free builder slot one at a time, starting when the template review finishes. Opus.
+- 2026-11-17 12:24 [P2-133] edited: accept+
+- 2026-11-17 12:24 mentor message mmwkc6ouo handled: Ledger views re-shoot only for what a task changed, once at the end: about 0 for tooling and map tasks, a few minutes for look tasks; added a hard cap of 5 minutes to P2-133. Zone states: blockout or final per place, final only through the judge. Asset library: one entry per object kind with source, licence, spec and state.
+- 2026-11-17 12:27 [P2-148] edited: desc+, accept
+- 2026-11-17 12:27 mentor message mmwkcanja handled: Yes to both. Agents build simple and medium props in code as proper meshes; you only give vehicles, the player and hero characters; organic things from CC0 or AI 3D. Placeholder means below the bar, not made in code. The library is open; 220 is the start. P2-148 rewritten, decisions.md entry.
+- 2026-11-17 12:28 mentor message mmwkccd2l handled: As soon as the template review (P2-229) reports, about 12:45: P2-133 first, then P2-138, then P2-148, one after another in that slot, about 2 h each; all three done by about 19:00.
+- 2026-11-17 12:32 mentor message mmwkchset handled: 7 days: started 2026-11-10 evening; today 2026-11-17. 1319 commits, 160 merged PRs, 161 tasks done.

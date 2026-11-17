@@ -384,6 +384,7 @@
     <a class="play" id="inspectorLink" href="/inspector/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Map inspector</a>
     <a class="play" id="propsLink" href="/props" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Props: real vs game</a>
     <a class="play" id="boardLink" href="/board" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Benchmark board</a>
+    <a class="play" id="greyLink" href="/greytest" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Grey test: how to play, drives, your answers</a>
     </div>
     <a class="classicLink" href="/classic" id="classicSide">Classic view (the dashboard before the redesign)</a>
     </details>
@@ -815,7 +816,7 @@ function greyBlock(full) {
     + stat('Bare stubs', nfmt(g.bareStubs), 'road ends with no barrier or turn', 'stubs')
     + stat('Road under ground', rug ? nfmt(rug.points) : '-', rug ? `points in ${nfmt(rug.tiles)} tiles` : 'not measured', 'rug');
   const extra = full ? `<p class="muted small" style="margin:10px 0 0">${g.km ? `${nfmt(g.km)} km of road built in ${nfmt(g.tiles)} tiles. ` : ''}${g.findings ? `${g.findings} known findings, each with an owner in frame_bake.json. ` : ''}${g.push ? `The bake's own push test ${g.push.ok ? 'held' : '<span style="color:var(--lantern)">failed</span>'}${g.push.short ? ` (${g.push.short} pushes stopped short of the barrier)` : ''}. ` : ''}${(g.invariantsFailed || []).length ? `Failed checks: ${esc(g.invariantsFailed.join(', '))}.` : ''}</p>` : '';
-  return `<div class="grey" id="greyPanel"><div class="ghead"><b>Grey test</b><span class="muted small">The whole grey map (the frame), driven and pushed by scripts. ${open.length} grey task${open.length === 1 ? '' : 's'} open.</span></div>
+  return `<div class="grey" id="greyPanel"><div class="ghead"><b>Grey test</b><span class="muted small">The whole grey map (the frame), driven and pushed by scripts. ${open.length} grey task${open.length === 1 ? '' : 's'} open. <a href="/greytest" target="_blank" rel="noopener">How to play it, and your six questions</a></span></div>
     <div class="gstats">${stats}</div>${extra}
     <div class="gruns">${runLine('grey_core_drive', 'Kashmere Gate to Cyber City and back')}${runLine('grey_edges_push', 'exits, closed arms and closures pushed')}</div>
     <div class="gtasks">${tchips}</div></div>`;
