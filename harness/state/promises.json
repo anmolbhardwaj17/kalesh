@@ -50,6 +50,16 @@
       "msg": null,
       "added": "2026-11-17T06:40:47.480Z",
       "kept": null
+    },
+    {
+      "id": "PR-6",
+      "text": "Fable only for a stuck core map build (third attempt or blocked twice), with a dashboard notice naming the task and why before each run",
+      "by": [
+        "decisions"
+      ],
+      "msg": null,
+      "added": "2026-11-17T09:26:12.522Z",
+      "kept": null
     }
   ]
 }

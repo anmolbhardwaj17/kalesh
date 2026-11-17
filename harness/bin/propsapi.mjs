@@ -1,5 +1,6 @@
 // The dashboard's Props page (P2-069, harness/design/REALITY_MATCH.md "Where it lives"): every object kind of the reality
 // catalog once, with its dated real photos, game shots, score, usage and status, and the owner's redo and note box.
+// P2-148: each row also carries `lib` from the asset library (class, source, licence, state and its reasons).
 //   GET  /props                  the page (harness/dashboard/props.html)
 //   GET  /api/props              catalog + scores + open requests + coverage, one row per object kind
 //   POST /api/props/redo         {id, note}: the owner marks an object for a redo; one line in harness/state/props_redo.jsonl
@@ -60,6 +61,13 @@ export function propsData(root) {
   const repRoots = reportRoots(root, path.join('harness', 'reports', 'reality'));
   const byId = new Map((catalog.entries || []).map((e) => [e.id, e]));
   const recs = new Map((scores.objects || []).map((o) => [o.id, o]));
+  // P2-148: the asset library gives each kind its class, source, licence and state (harness/data/asset_library.json)
+  const library = readJ(path.join(root, 'harness', 'data', 'asset_library.json'), null);
+  const libById = new Map((library?.kinds || []).map((k) => [k.id, k]));
+  const libOf = (id) => {
+    const k = libById.get(id);
+    return k ? { class: k.class, source: k.source, licence: k.licence || null, sourceUrl: k.sourceUrl || null, files: k.files || [], state: k.state, stateReason: k.stateReason || [], budget: k.spec?.budget || null, tris: k.spec?.tris || null, breakable: !!k.breakable, scorer: k.score?.scorer || null, verified: !!k.score?.verified } : null;
+  };
   const has = (rel) => !!findIn(repRoots, rel);
   const list = rows(catalog, scores, open).map((r) => {
     const e = byId.get(r.id) || {};
@@ -82,9 +90,17 @@ export function propsData(root) {
       sheet, otherSheet, shots, photos,
       requests: all.filter((q) => q.id === r.id).slice(-5),
       open: open.filter((q) => q.id === r.id).length,
+      lib: libOf(r.id),
     };
   });
-  return { generated: catalog.generated || null, coverage: coverage(catalog, scores, open), open: open.length, kinds: catalog.kinds || {}, rows: list };
+  // kinds added to the library by hand (not in the catalog) still show
+  const shown = new Set(list.map((r) => r.id));
+  for (const k of library?.kinds || []) {
+    if (shown.has(k.id)) continue;
+    list.push({ id: k.id, name: k.name || k.id, kind: k.catalogKind || k.class, status: k.inGame ? 'not_scored' : 'missing', average: null, min: null, usage: null, visibility: 0, note: k.note || '', sheet: null, areas: [], estimated: false, runtime: null, defs: [], catalogNote: 'Added to the asset library (not in the reality catalog yet).', score: null, otherSheet: null, shots: [], photos: [], requests: [], open: 0, lib: libOf(k.id) });
+  }
+  const libState = library ? (library.kinds || []).reduce((a, k) => ((a[k.state] = (a[k.state] || 0) + 1), a), { placeholder: 0, candidate: 0, approved: 0 }) : null;
+  return { generated: catalog.generated || null, coverage: coverage(catalog, scores, open), library: library ? { count: library.kinds.length, generated: library.generated || null, state: libState } : null, open: open.length, kinds: catalog.kinds || {}, rows: list };
 }
 
 /** A request handler for the dashboard server: answers true when it handled the request. */
@@ -116,7 +132,8 @@ export function propsHandler(root, dashDir) {
       let b;
       try { b = JSON.parse((await body(req)) || '{}'); } catch { send(res, 400, { error: 'bad json' }); return true; }
       const id = String(b.id || '');
-      const known = (readJ(path.join(root, 'harness', 'data', 'reality_catalog.json'), { entries: [] }).entries || []).some((e) => e.id === id) || (readJ(path.join(root, 'harness', 'data', 'reality_scores.json'), { objects: [] }).objects || []).some((o) => o.id === id);
+      const known = (readJ(path.join(root, 'harness', 'data', 'reality_catalog.json'), { entries: [] }).entries || []).some((e) => e.id === id) || (readJ(path.join(root, 'harness', 'data', 'reality_scores.json'), { objects: [] }).objects || []).some((o) => o.id === id)
+        || (readJ(path.join(root, 'harness', 'data', 'asset_library.json'), { kinds: [] }).kinds || []).some((k) => k.id === id);
       if (!known) { send(res, 400, { error: `unknown object ${id}` }); return true; }
       const note = String(b.note || '').trim().slice(0, 2000);
       if (p.endsWith('/note') && !note) { send(res, 400, { error: 'empty note' }); return true; }

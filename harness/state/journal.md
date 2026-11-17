@@ -1708,3 +1708,80 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 14:11 [P2-133] done: Ledger of 75 complaints with classes, views and rule rows; inbox 13-15 Nov 310 messages 0 missing; 32 held tasks mapped; repeats per class per week on the Rules tab; missed-check bug creation tested on a scratch root; time cost: 0 s tooling and map data, 197.8 s worst look task (cap 5 min); 43 tests; npm test; quick 11/12 (city_mirror load flake noted).
 - 2026-11-17 14:11 [P2-235] added: Complaint ledger gaps: exact views, vegetation re-shoots, reel critic, saved owner screenshots (type tooling)
 - 2026-11-17 14:18 [P2-231] partial: Loha Pul deck, seam gate, CP ramp, climbs done; S018 needs the rail patch rebake (in P2-218); kerb wedges, Mehmaanpur, Tilak island and nose to P2-234 (follow-up P2-218, lane map)
+- 2026-11-17 14:19 [P2-218] start (attempt 1): Grey edges finish: shut-road reach, auto-passable posts, openMouths stub fix, A01 junction step, 34 unplaced closures, all 82 blocks reached
+- 2026-11-17 14:42 mentor message mmwkh4t4x handled: You can clear now: stopped the edge finish a few minutes in, nothing changed in the tree, nothing running. The new session starts it fresh.
+- 2026-11-17 14:43 mentor message mmwkh5uk3 handled: https://github.com/anmolbhardwaj17/kalesh/blob/main/harness/state/NEXT_GOAL.md
+- 2026-11-17 14:47 [P2-148] deps now: -
+- 2026-11-17 14:47 [P2-148] start (attempt 1): Asset library: one entry per visible object kind, with source, licence, spec and state
+- 2026-11-17 14:50 mentor message mmwkhezjy handled: Grey test in your hands in about 10 to 13 h (P2-218 4-6 h, P2-232 4-6 h, handover 1 h), likely early 18 Nov; your drive about 45-60 min. Then P2-234 from your notes, sign-off, slice-first replan offer, M01-M04 build.
+- 2026-11-17 14:51 mentor message mmwkhfx1r handled: Done: up to 3 builders until the grey test is in your hands, then one builder plus one verifier at a time (Modes and decisions.md updated).
+- 2026-11-17 14:53 mentor message mmwkhibwd handled: Only 2 builders run now (P2-218 grey edges, P2-148 asset library), so nothing to stop. Capped at 2 until the grey handover, then 1 builder plus 1 verifier.
+- 2026-11-17 14:54 mentor message mmwkhjmlk handled: Reel engine: 15 open tasks P2-167 to P2-182, all held by MAP DESIGN FIRST. They can start after you sign the grey map; with one builder they compete with the M01-M04 slice, so you choose the order then. About 2 to 4 builder days to the first reel P2-180.
+- 2026-11-17 14:56 promise PR-6 added (by decisions): Fable only for a stuck core map build (third attempt or blocked twice), with a dashboard notice naming the task and why before each run
+- 2026-11-17 14:56 mentor message mmwkhm75n handled: Nothing runs on Fable now: P2-218 and P2-148 are on Opus. The 25 percent came from P2-192 (resume), P2-230 and P2-231 since last night. P2-232 and the handover stay on Opus; Fable only for a stuck core map build, with a dashboard notice each time (PR-6).
+- 2026-11-17 14:59 mentor message mmwkhqkqr handled: Clear: quality first. Grey stays on Opus while Opus handles it; if it falls short, the next grey run goes to Fable straight away, budget settled later. A notice shows each Fable run.
+- 2026-11-17 15:02 [P2-236] added: Dashboard: Grey test tab inside the main dashboard (type tooling)
+- 2026-11-17 15:02 mentor message mmwkhur3d handled: Removed: the fresh-session notice N23 is resolved and off the dashboard.
+- 2026-11-17 15:03 [P2-236] start (attempt 1): Dashboard: Grey test tab inside the main dashboard
+- 2026-11-17 15:05 [P2-236] done: Grey test tab in the main dashboard embeds /greytest; screenshot read, 0 page errors; dashview tests 11/11; PR 166 merged
+- 2026-11-17 15:05 mentor message mmwkhtab1 handled: Done: a Grey test tab in the main dashboard shows the grey test page (PR 166 merged).
+- 2026-11-17 15:14 [P2-237] added: Grey test tab: a Play the grey test button (type tooling)
+- 2026-11-17 15:14 [P2-237] start (attempt 1): Grey test tab: a Play the grey test button
+- 2026-11-17 15:15 [P2-237] done: Play the grey test button on the Grey test tab posts /api/play?grey=1 (playcopy --play --grey); screenshot read, 0 page errors; dashview and greytestapi 19/19; dashboard restarted; PR 167 merged
+- 2026-11-17 15:15 mentor message mmwki8p62 handled: Done: the Grey test tab has a red Play the grey test button (opens the grey map in a game window). Do not drive yet: it still opens the older play copy until the handover rebuilds it.
+- 2026-11-17 15:16 [P2-218] edited: accept
+- 2026-11-17 15:16 [P2-218] model: fable
+- 2026-11-17 15:18 mentor message mmwkieno4 handled: Opus fixed shut-road reach and 12 closures; left: one-way pilot roads, 22 closures, A01 step, Loha Pul rebake, drives. Round 1 numbers are graph checks, not drives. Repeat carry-overs come from the old pilot bake meeting the new frame; anything left after round 2 goes on the known spots list, not another round.
+- 2026-11-17 15:20 [P2-232] edited: desc+
+- 2026-11-17 15:21 mentor message mmwkih9sr handled: Your choice, cap and hand over: Fable round 2 is the last repair round (about 4 h), then one final run, leftovers become known spots, you drive it; after that only what M01 to M04 need.
+- 2026-11-17 15:21 [P2-238] added: Grey root cause review: why the same map faults come back round after round (type audit)
+- 2026-11-17 15:21 mentor message mmwkij4wo handled: Yes, I think you are right: the faults keep coming back at the join between the old pilot bake and the new frame. P2-238 is a read-only root cause review that runs beside the capped round; a fault that survives two rounds now gets a root cause check, not a third fix.
+- 2026-11-17 15:23 mentor message mmwkil6az handled: Going ahead: capped Fable round, one final run, handover with known spots; P2-238 root cause review starts when the asset library builder finishes.
+- 2026-11-17 15:24 mentor message mmwkima6h handled: Listed in the terminal: one-way roads, stuck groups, closures, Loha Pul, A01 step, seams, kerb wedges.
+- 2026-11-17 15:27 [P2-148] done: asset_library.json 221 of 221 catalog kinds with source, licence, spec, derived state; asset_library.mjs add/sync/check (wrong flag exits 2); source table by class; Props page shows state, source, licence (shot read). Tests 29/29 asset_library and propsapi; typecheck ok. npm test 1658/1659: pilot_timing reads a 645.9 s bake timing cached under load (not this change, refreshed by the P2-218 pilot rebake); quick 11/12 with perf_baseline load time under load, passed alone. PR 168 merged.
+- 2026-11-17 15:27 [P2-238] start (attempt 1): Grey root cause review: why the same map faults come back round after round
+- 2026-11-17 15:28 mentor message mmwkis367 handled: About 1 to 1.5 hours (capped at 1.5 h); it only reads reports and writes one page.
+- 2026-11-17 15:30 mentor message mmwkiurdv handled: Props page: the Props: real vs game button in the dashboard sidebar (http://localhost:4488/props). The library columns show there once P2-218 merges and the main checkout is back on main, later today.
+- 2026-11-17 15:38 mentor message mmwkj49xb handled: Yes: FIDELITY_BAR sets a Watch Dogs 2 or GTA V frame as the bar with triangle budgets per prop class and LOD distances, held to the signed M2 Pro budgets (60 fps, p95 10 to 12 ms, draw calls under 2,500 to 3,500); the asset library carries each prop's budget. A gaming laptop is the Windows build, tested on your PC from the first playable.
+- 2026-11-17 15:40 added 4 tasks: P2-239, P2-240, P2-241, P2-242
+- 2026-11-17 15:40 [P2-239] deps now: P2-232
+- 2026-11-17 15:40 [P2-240] deps now: P2-232
+- 2026-11-17 15:40 [P2-241] deps now: P2-232
+- 2026-11-17 15:40 [P2-213] edited: desc+
+- 2026-11-17 15:40 [P2-213] model: fable
+- 2026-11-17 15:41 [P2-238] done: GREY_ROOT_CAUSE.md: every carried grey fault by origin and rounds; join real but not main (53 percent of seams, most reach faults); longest-lived from design data, shared mesh rules and wrong checks; recommendation keep cap, fix at origin, one bake via P2-213 after the drive; follow-ups P2-239 to P2-242; read by orchestrator; PR 169 merged.
+- 2026-11-17 15:45 [P2-243] added: One bake for the whole map: the pilot goes through the frame stage, no tile written by two bakes (type map)
+- 2026-11-17 15:45 [P2-243] deps now: P2-218
+- 2026-11-17 15:45 [P2-239] deps now: P2-218
+- 2026-11-17 15:45 [P2-240] deps now: P2-243
+- 2026-11-17 15:45 [P2-241] deps now: P2-243
+- 2026-11-17 15:45 [P2-232] deps now: P2-231, P2-243, P2-239, P2-240, P2-241
+- 2026-11-17 15:45 mentor message mmwkjcypg handled: Agreed. Order: P2-218 finishes its capped round, then one bake for the whole map (P2-243, Fable) with the Mehmaanpur redraw (P2-239) beside it, then side faces (P2-240) and height zero points (P2-241), then one final run (P2-232) and the page; you drive whenever you like. About 2 days.
+- 2026-11-17 15:48 mentor message mmwkjh7n8 handled: Discussed in the terminal: the one-way issue is a label, not space; bending the map helps for Mehmaanpur, ramps and closures, not for cracks. Proposed rule waits for your yes.
+- 2026-11-17 15:50 mentor message mmwkjkhv0 handled: Yes, the four fixes get quicker this way. On timing I suggest the rule applies now while the map is being fixed, and after the map is signed any geometry move goes to you first. Asked you to confirm.
+- 2026-11-17 15:52 [P2-239] edited: desc+, accept+
+- 2026-11-17 15:52 mentor message mmwkjm93d handled: Done: the bend rule is in MAP_REPAIR.md and decisions.md, with the list in BENT_MAP.md; P2-239, P2-243 and P2-234 use it, and P2-239 builds the check.
+- 2026-11-17 15:53 mentor message mmwkjnciz handled: Explained in the terminal: cracks are gaps where two surfaces at different heights have no wall between them; two bakes are history (the centre was built first), and one bake for everything is P2-243; wrong checks were the climb speed, Terminal 3 drives, stalls and the reach walk.
+- 2026-11-17 15:56 [P2-240] skipped: Owner 2026-11-17: raised roads get their sides and underside when the real road structures are built; not needed for the grey test (DEFERRED.md)
+- 2026-11-17 15:56 [P2-232] deps now: P2-231, P2-243, P2-239, P2-241
+- 2026-11-17 15:56 mentor message mmwkjrd9j handled: Agreed: the river bed gets a smooth slope into the ground in the one bake; raised road sides wait for the real road build (P2-240 parked); Tilak, CP ramp and Kashmere Gate fixed by hand in P2-234.
+- 2026-11-17 15:56 mentor message mmwkjrr4r handled: Yes: the bend the map rule is in MAP_REPAIR.md and decisions.md, the list is BENT_MAP.md, and P2-239 builds its check.
+- 2026-11-17 15:56 mentor message mmwkjsiic handled: Your instinct is right: one ground everything sits in, shared edges welded, and a short skirt under edges as a safety net. Added to P2-243.
+- 2026-11-17 15:58 mentor message mmwkju1mv handled: About 22 hours of work, so ready around Thursday morning 19 Nov (IST): P2-218 3 h, one bake 8 to 10 h with the Mehmaanpur redraw beside it, height zero points 2 to 3 h, final run 4 to 6 h, handover 1 h.
+- 2026-11-17 15:59 mentor message mmwkjw1yi handled: P2-241: 2,109 points of walls and closures get height 0 because their ground lookup finds nothing; Delhi ground is about 205 to 220 m, so they sit about 200 m under the world. Find why, put them at the right height, add a check.
+- 2026-11-17 16:00 mentor message mmwkjxk37 handled: The bake is a program on your Mac (about 16 min a run); Fable is the builder that changes its code, runs it, reads results and fixes. Guess from today: a 4 h Fable run cost about 8 to 12 percent of the weekly Fable limit, so P2-243 maybe 15 to 25 percent. An estimate, I cannot see the meter.
+- 2026-11-17 16:02 mentor message mmwkjzfhw handled: Mostly right: a third to a half of the time is your Mac baking or driving while Fable waits cheaply; the rest is real work (reading code, changing it, reading results and shots), which is where the tokens go.
+- 2026-11-17 16:03 mentor message mmwkk0ddu handled: Noted.
+- 2026-11-17 16:17 mentor message mmwkkjimo handled: Yes: after P2-218, P2-243 (one bake, 8 to 10 h of work, each bake about 16 min) with P2-239 beside it, then P2-241, then the final run P2-232 and the handover.
+- 2026-11-17 17:30 mentor message mmwkn4eki handled: Mostly agree; proposed in the terminal a skeleton-only bar for the grey test and what to cut. Waiting for your call before changing anything.
+- 2026-11-17 17:31 mentor message mmwkn6c3g handled: Agreed: flyovers empty from below and the look of their side rails are finish work; for the skeleton they only need a rail so the car cannot drive off. Waiting for your go on the skeleton split.
+- 2026-11-17 17:32 mentor message mmwkn71ns handled: Listed in the terminal: everything about how roads look and are dressed, done when each road is built properly; nothing is dropped, it is parked in DEFERRED.md with its task.
+- 2026-11-17 17:33 mentor message mmwkn8ck7 handled: Right: holes means gaps in the road or ground you drive or walk on. Side boundaries are not worked on; the flyover rails and map edge walls already built just stay as they are.
+- 2026-11-17 17:34 [P2-218] edited: accept
+- 2026-11-17 17:34 [P2-243] edited: accept
+- 2026-11-17 17:34 [P2-241] edited: title, desc, accept
+- 2026-11-17 17:34 [P2-232] edited: desc+
+- 2026-11-17 17:34 mentor message mmwkn8yd2 handled: Applied: skeleton rules in STAGE4_GREY_TEST.md, finish items in DEFERRED.md, P2-218, P2-243, P2-241, P2-232 and P2-234 re-scoped. ETA in the terminal.
+- 2026-11-17 17:38 mentor message mmwknety1 handled: System is fine. Most of the time is the one bake (new work, 7 to 9 h) and the final run (4 to 5 h of machine driving). The cut saved about a day. Option: hand over on the current bake tonight and do the one bake after.
+- 2026-11-17 17:38 mentor message mmwknfs24 handled: The cut took about an hour off P2-243 (8-10 h to 7-9 h): closures and step shots. The rest is the skeleton itself, merging the two bake pipelines, which the cut keeps on purpose. The estimate is a guess from the review; offered a 6 h cap.
+- 2026-11-17 17:42 mentor message mmwknkrth handled: Agreed: no cap on P2-243, it runs until done properly; the two-round root cause rule still guards against loops.
