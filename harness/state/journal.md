@@ -1765,3 +1765,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-17 15:56 [P2-240] skipped: Owner 2026-11-17: raised roads get their sides and underside when the real road structures are built; not needed for the grey test (DEFERRED.md)
 - 2026-11-17 15:56 [P2-232] deps now: P2-231, P2-243, P2-239, P2-241
 - 2026-11-17 15:56 mentor message mmwkjrd9j handled: Agreed: the river bed gets a smooth slope into the ground in the one bake; raised road sides wait for the real road build (P2-240 parked); Tilak, CP ramp and Kashmere Gate fixed by hand in P2-234.
+- 2026-11-17 15:56 mentor message mmwkjrr4r handled: Yes: the bend the map rule is in MAP_REPAIR.md and decisions.md, the list is BENT_MAP.md, and P2-239 builds its check.
