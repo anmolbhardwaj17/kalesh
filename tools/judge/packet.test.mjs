@@ -233,3 +233,30 @@ describe('the judge answers and the report', () => {
     expect(lone.views.every((v) => v.closer === null && v.compare === null)).toBe(true);
   });
 });
+
+describe('scope (owner 2026-11-18: judge against what is being built now)', () => {
+  const tasks = [
+    { id: 'P2-159', title: 'Golden street build: PD-01 buildings and ground', accept: ['the facades of PD-01'], status: 'doing', agent: 'builder' },
+    { id: 'P2-162', title: 'Golden street life 2', desc: 'people on PD-01', status: 'todo', agent: 'builder' },
+    { id: 'P2-160', title: 'props', accept: ['PD-01 props by recipe'], status: 'todo' },
+    { id: 'P2-150', title: 'old', desc: 'PD-01', status: 'done', agent: 'builder' },
+    { id: 'P2-165', title: 'PD-01 gate', status: 'todo', agent: 'orchestrator' },
+    { id: 'P2-170', title: 'PD-012 elsewhere', status: 'todo', agent: 'builder' },
+  ];
+  it('lists the reviewed task and the open builder tasks that name the zone, in id order', () => {
+    const s = P.scopeOf({ zone: { id: 'PD-01', state: 'blockout', tier: 'walkable' }, tasks, review: 'P2-159' });
+    expect(s).toMatchObject({ stage: 'blockout walkable', review: { id: 'P2-159', accept: ['the facades of PD-01'] }, later: [{ id: 'P2-160', title: 'props' }, { id: 'P2-162', title: 'Golden street life 2' }] });
+    expect(s.rule).toMatch(/severity later/);
+    expect(P.scopeOf({ zone: { id: 'PD-01' }, tasks }).review).toBe(null);
+  });
+  it('a later finding needs a later task, and final is refused while one stands', () => {
+    expect(P.JUDGE_SEVERITIES).toEqual(['blocker', 'gap', 'polish', 'later']);
+    const packet = { views: [{ id: 'v01' }], scope: { later: [{ id: 'P2-162' }] }, headings: [] };
+    const j = (f, verdict = 'not_final') => ({ views: [{ id: 'v01', bar: true, weakest: 'x' }], findings: [f], verdict, reasons: ['people come later'] });
+    expect(P.checkJudgement(j({ view: 'v01', class: 'empty', severity: 'later', task: 'P2-162', note: 'no people yet' }), packet)).toEqual([]);
+    expect(P.checkJudgement(j({ view: 'v01', class: 'empty', severity: 'later', note: 'no people yet' }), packet).join('\n')).toMatch(/names the later task/);
+    expect(P.checkJudgement(j({ view: 'v01', class: 'empty', severity: 'later', task: 'P2-162', note: 'no people yet' }, 'final'), packet).join('\n')).toMatch(/verdict final with a later finding/);
+    expect(P.checkJudgement(j({ view: 'v01', class: 'empty', severity: 'later', task: 'P2-162', note: 'x y' }), { ...packet, scope: { later: [] } }).join('\n')).toMatch(/none planned for this zone/);
+  });
+});
+

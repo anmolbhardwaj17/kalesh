@@ -3,7 +3,7 @@
 // (.claude/agents/look-judge.md), reveals its second half after the blind comparison, and records the judge's answers as
 // the zone's report harness/data/judge/<zone>/<date>.json, the only way a zone becomes final (zones.mjs final).
 // usage: node harness/bin/judge.mjs <command>   (--help prints this; a wrong command, flag or zone exits 2)
-//   <zone> [--shoot [--parts walk,board,edges]] [--seed N] [--walk-views N] [--walk-run <name>] [--board-run <name>]
+//   <zone> [--shoot [--parts walk,board,edges]] [--task <id>] [--seed N] [--walk-views N] [--walk-run <name>] [--board-run <name>]
 //                      build the packet in harness/reports/judge/<zone>/<date>_<n>/ from walk shots, the zone's board
 //                      views, the target board, dated photos, catalog objects, boundary views with every neighbour, the
 //                      drive across every transition belt it touches and the last accepted state; --shoot shoots them
@@ -11,6 +11,7 @@
 //                      newest runs are used and whatever is not shot is listed as missing
 //   reveal <packet>    after the judge wrote compare.json (the blind pairs): opens the second half of the packet
 //   record <packet> [--check]   checks compare.json and judgement.json and writes the report (--check: check only)
+//   exam [...]         the judge's entrance exam (P2-139): the calibration packet, --check, --grade, --status (exam --help)
 // Never in a packet: a builder's shots (harness/reports/shots, look), summaries, notes, journal, state, scores, critic
 // records, build or task names (SOURCES below; tested in judge.test.mjs). Formats: BENCHMARK.md "Look judge".
 import fs from 'node:fs';
@@ -30,10 +31,10 @@ import { framesByShot, resolveGameRef } from '../../tools/benchmark/refs.mjs';
 import * as P from '../../tools/judge/packet.mjs';
 import { importJudge } from './reality.mjs';
 
-export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(4, 15).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(4, 16).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
 /** What --shoot shoots (all by default; --parts walk,board,edges picks). */
 export const PARTS = ['walk', 'board', 'edges'];
-export const FLAGS = { zone: ['shoot', 'parts', 'seed', 'walk-views', 'walk-run', 'board-run'], reveal: [], record: ['check'] };
+export const FLAGS = { zone: ['shoot', 'parts', 'seed', 'walk-views', 'walk-run', 'board-run', 'task'], reveal: [], record: ['check'] };
 
 /** Where every file copied or read into a packet may come from (repo paths), and what may never feed one. */
 export const SOURCES = {
@@ -42,11 +43,11 @@ export const SOURCES = {
     /^harness\/reports\/benchmark\/[^/]+\/shots\/[\w.-]+\.png$/, /^harness\/reports\/benchmark\/[^/]+\/auto\.json$/,
     /^harness\/reports\/judge\/[^/]+\/edges\/(plan\.json|shots\/[\w.-]+\.png)$/,
     /^harness\/design\/areas\/[\w-]+_(board|layout_top)\.jpg$/, /^harness\/design\/areas\/current_photos\.json$/,
-    /^harness\/design\/reference\/.+\.(jpe?g|png|webp)$/i,
+    /^harness\/design\/reference\/.+\.(jpe?g|png|webp|avif)$/i,
     /^harness\/design\/target\/[\w-]+\/[\w.-]+\.(jpe?g|png|webp)$/,
     /^harness\/design\/(WORLD_LOGIC|BENCHMARK)\.md$/, /^harness\/design\/map\/STAGE2_DISTRICTS\.md$/, /^harness\/design\/map\/block_sheet\.json$/, /^harness\/data\/map\/blocks\.json$/,
     /^harness\/data\/(zones|rules|brief_digest|reality_catalog|reality_refs|benchmark)\.json$/, /^harness\/data\/areas\/areas\.geojson$/,
-    /^harness\/data\/judge\/[\w-]+\/[\w.-]+\.json$/, /^game\/world\/tiles\/[\w./-]+$/, /^\.claude\/agents\/look-judge\.md$/,
+    /^harness\/data\/judge\/[\w-]+\/[\w.-]+\.json$/, /^game\/world\/tiles\/[\w./-]+$/, /^harness\/look_proof\/(approved|style_stylised_b_[a-z]+)\/[\w.-]+\.png$/, /^harness\/reports\/areaphotos\/[\w-]+\/w1280\/[0-9a-f]{16}\.jpg$/, /^\.claude\/agents\/look-judge\.md$/,
   ],
   deny: [/^harness\/state\//, /^harness\/reports\/(shots|look|verify|gate|sweep|frames|play)\//, /(^|\/)scores\.json$/, /critic_\d+/, /reality_scores\.json$/, /backlog/, /journal/, /^progress\//, /summary/i, /^harness\/reports\/latest\.json$/],
 };
@@ -65,6 +66,7 @@ const git = (...a) => { const r = spawnSync('git', a, { cwd: ROOT, encoding: 'ut
 
 /** The command line: {exit, text} to stop, or {exit: null, cmd, o}. zones: the zone list of zones.json. */
 export function checkArgs(argv, zones) {
+  if (argv[0] === 'exam') return { exit: null, cmd: 'exam', o: { argv: argv.slice(1) } };
   const a = parseArgs(argv, { booleans: ['shoot', 'check', 'help'] });
   if (a.help || a.h) return { exit: 0, text: usage() };
   const first = a._.shift();
@@ -84,7 +86,11 @@ export function checkArgs(argv, zones) {
   }
   const parts = a.parts === undefined ? PARTS : String(a.parts).split(',').filter(Boolean);
   if (a.parts !== undefined && (!a.shoot || !parts.length || parts.some((p) => !PARTS.includes(p)))) return { exit: 2, text: `judge: --parts goes with --shoot and lists ${PARTS.join(', ')}\n\n${usage()}` };
-  const o = { zone: z, shoot: !!a.shoot, parts, seed: null, walkViews: P.WALK_VIEWS, walkRun: null, boardRun: null };
+  const o = { zone: z, shoot: !!a.shoot, parts, seed: null, walkViews: P.WALK_VIEWS, walkRun: null, boardRun: null, task: null };
+  if (a.task !== undefined) {
+    if (a.task === true || !/^P\d+-\d+$/.test(String(a.task))) return { exit: 2, text: `judge: --task wants the id of the task under review (P2-159)\n\n${usage()}` };
+    o.task = String(a.task);
+  }
   for (const [k, key, min] of [['seed', 'seed', 1], ['walk-views', 'walkViews', 1]]) {
     if (a[k] === undefined) continue;
     const v = Number(a[k]);
@@ -390,12 +396,17 @@ export async function buildPacket(o, { now = new Date() } = {}) {
 
   const zoneInfo = { id: zone.id, name: zone.name, tier: zone.tier, district: zone.district, anchor: block?.anchor || null, type: block?.type || null, purpose: block?.purpose || null, areas: areaRefs };
   const phaseB = {
-    views: viewsB, sheets: [], boundaries, transitions, objects, headings, ledgerClasses: LEDGER_CLASSES, lines: LINES, severities: SEVERITIES,
+    views: viewsB, sheets: [], boundaries, transitions, objects, headings, ledgerClasses: LEDGER_CLASSES, lines: LINES, severities: P.JUDGE_SEVERITIES,
     shotKeys: [...boundaries.flatMap((b) => b.images.map((x) => x.key)), ...transitions.flatMap((t) => t.images.map((x) => x.key))],
   };
+  // the scope (owner 2026-11-18): the task under review and the open builder tasks that bring more to this zone. Read
+  // from the backlog read-only and never listed as a source: only ids, titles and the reviewed task's acceptance get in
+  const backlog = readJ(H('state', 'backlog.json'), { tasks: [] });
+  if (o.task && !(backlog.tasks || []).some((t) => t.id === o.task)) throw new Error(`no task ${o.task} in the backlog`);
+  const scope = P.scopeOf({ zone: { ...zone, state: zonesData.zones?.find((x) => x.id === zone.id)?.state }, tasks: backlog.tasks || [], review: o.task });
   const packet = {
     _doc: 'Look judge packet (P2-136). Read BRIEF.md first. Every picture here was shot by script; no builder chose one.',
-    packet: pid, zone: zoneInfo, phase: pairs.length ? 'compare' : 'judge', revealed: !pairs.length, target, pairs,
+    packet: pid, zone: zoneInfo, scope, phase: pairs.length ? 'compare' : 'judge', revealed: !pairs.length, target, pairs,
     far: belts.far, missing, answer: { compare: 'compare.json', judgement: 'judgement.json', reveal: `node harness/bin/judge.mjs reveal ${rel(dir)}`, record: `node harness/bin/judge.mjs record ${rel(dir)}` },
   };
   const key = {
@@ -446,6 +457,14 @@ function briefText({ packet, phaseB, digest, register, dir }) {
   L.push(`# Look judge packet ${packet.packet}: ${z.id} ${z.name}`, '');
   L.push(`Zone ${z.id} (${z.tier}, district ${z.district})${z.anchor ? `, anchor: ${z.anchor}` : ''}. ${z.type ? `Type: ${z.type}. ` : ''}${z.purpose || ''}`, '');
   L.push('Every picture was shot by script (a seeded walk every 10 m, the fixed board views, views across each boundary, a drive across each district transition). No builder chose a shot, and no build, task or author is named anywhere. Judge only what is here.', '');
+  const sc = packet.scope;
+  if (sc) {
+    L.push('## Scope (what is judged now)', '');
+    L.push(`Stage: ${sc.stage}. Under review: ${sc.review ? `${sc.review.id} ${sc.review.title}` : 'no single task (the whole zone as built)'}.`);
+    if (sc.review?.accept?.length) L.push('It must deliver:', ...sc.review.accept.map((x) => `- ${x}`));
+    L.push(`Planned later (a missing thing one of these brings is severity later, with its id): ${sc.later.length ? '' : 'nothing: everything is in scope.'}`, ...sc.later.map((t) => `- ${t.id} ${t.title}`));
+    L.push('', sc.rule, '');
+  }
   L.push('## Steps', '');
   if (packet.pairs.length) {
     L.push(`1. Blind comparison (${packet.pairs.length} pairs in compare/). Each pair shows the same view in two builds, a and b, in random order. Compare both with the target board (target, refs/) and the dated photos. Write compare.json from compare.template.json: per pair closer (a, b or same: which is closer to the target) and weakest.a, weakest.b (where each is weakest, in plain words).`);
@@ -453,7 +472,7 @@ function briefText({ packet, phaseB, digest, register, dir }) {
   } else L.push('1. No blind pairs: this zone has no accepted state yet (see missing). The packet is open: views/, boundaries/, drives/ and judgement.template.json are here.');
   L.push(`${packet.pairs.length ? 3 : 2}. Read every picture at about 1600 px (they are already that size). Write judgement.json from judgement.template.json:`);
   L.push('   - views: per view bar (true only when it meets the final bar: D 8 and C 8, BENCHMARK.md "How a checker scores a pair", no import flag) and weakest (where it is weakest). No numbers: a view is a comparison with the target and the photos, not a score.');
-  L.push(`   - findings: {view (a view, boundary shot or frame key, or b01 or t01), class (${phaseB.ledgerClasses.join(', ')}), rule (optional, a rule id below), severity (${phaseB.severities.join(', ')}), note (what and where)}.`);
+  L.push(`   - findings: {view (a view, boundary shot or frame key, or b01 or t01), class (${phaseB.ledgerClasses.join(', ')}), rule (optional, a rule id below), severity (${phaseB.severities.join(', ')}), task (with severity later: the later task that brings it), note (what and where)}.`);
   L.push('   - logic: every WORLD_LOGIC.md heading below with ok and an answer that names the views it rests on.');
   L.push(`   - objects: the catalog objects you can see, rescored worst first per REALITY_MATCH.md: {id, view, scores: {line: 0 to 10 in halves} on ${phaseB.lines.join(', ')}, note}.`);
   L.push('   - boundaries: per boundary oneLevel (one fidelity level in each view: no finished zone beside an unfinished one), kitChange (a change of kit, palette or wear at the line), pass (oneLevel and no kitChange), note.');
@@ -507,7 +526,7 @@ export function record(dir, { check = false, now = new Date() } = {}) {
   const lock = readJ(path.join(dir, 'compare.lock.json'));
   if (!lock || lock.sha256 !== sha256(path.join(dir, 'compare.json'))) throw new Error('compare.json changed after the packet was opened: the blind comparison cannot be redone with the builds in view');
   const j = readJ(path.join(dir, 'judgement.json'));
-  const errs = [...P.checkCompare(compare, packet.pairs), ...P.checkJudgement(j, { ...packet, boundaries: packet.boundaries, transitions: packet.transitions })];
+  const errs = [...P.checkCompare(compare, packet.pairs), ...P.checkJudgement(j, { ...packet, boundaries: packet.boundaries, transitions: packet.transitions, scope: packet.scope })];
   if (errs.length) throw new Error(`judgement refused (${errs.length}):\n  ${errs.join('\n  ')}`);
   const at = now.toISOString();
   const report = P.makeReport({ key, compare, judgement: j, at });
@@ -528,6 +547,7 @@ async function main(argv) {
   const zones = readJ(H('data', 'zones.json'), { zones: [] }).zones || [];
   const ca = checkArgs(argv, zones);
   if (ca.exit !== null) { console.log(ca.text); return ca.exit; }
+  if (ca.cmd === 'exam') return (await import('./judge_exam.mjs')).main(ca.o.argv);
   if (ca.cmd === 'reveal') { reveal(ca.o.packet); return 0; }
   if (ca.cmd === 'record') {
     const r = record(ca.o.packet, { check: ca.o.check });

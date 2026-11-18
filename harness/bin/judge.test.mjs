@@ -203,6 +203,53 @@ describe('judge.mjs CLI on a scratch root', () => {
     expect(rep.counts).toMatchObject({ compared: 4, closer: 4, underBar: 4 });
     expect(rep.baseline.build).toBe(BUILD);
   });
+
+  it('the packet carries the scope: the task under review and the later tasks; later findings name one and block final', () => {
+    // a scratch backlog (read-only for the tool): the reviewed task, an open later builder task, a done one, a planner one
+    put('harness/state/backlog.json', { tasks: [
+      { id: 'P2-901', title: 'RL-01 buildings and ground', desc: 'Build RL-01 to the target frames.', accept: ['Every facade of RL-01 matches the photos'], status: 'doing', agent: 'builder', notes: ['DECOY builder note'] },
+      { id: 'P2-902', title: 'RL-01 people', desc: 'Crowds on RL-01.', accept: [], status: 'todo', agent: 'builder', summary: 'DECOY summary' },
+      { id: 'P2-903', title: 'RL-01 lamps', desc: 'x', accept: [], status: 'done', agent: 'builder' },
+      { id: 'P2-904', title: 'RL-01 gate', desc: 'x', accept: [], status: 'todo', agent: 'orchestrator' },
+      { id: 'P2-905', title: 'RL-012 other zone', desc: 'not this zone', accept: [], status: 'todo', agent: 'builder' },
+    ] });
+    expect(run('RL-01', '--task', 'nope').status).toBe(2);
+    expect(run('RL-01', '--task', 'P2-999').stdout).toMatch(/no task P2-999 in the backlog/);
+    const r = run('RL-01', '--task', 'P2-901', '--seed', '7');
+    expect(r.status, r.stdout).toBe(0);
+    const P = /packet (harness\/reports\/judge\/RL-01\/[\w-]+)/.exec(r.stdout)[1];
+    const pk = J(`${P}/packet.json`);
+    expect(pk.scope).toMatchObject({ stage: 'blockout walkable', review: { id: 'P2-901', title: 'RL-01 buildings and ground', accept: ['Every facade of RL-01 matches the photos'] }, later: [{ id: 'P2-902', title: 'RL-01 people' }] });
+    const brief = fs.readFileSync(f(P, 'BRIEF.md'), 'utf8');
+    expect(brief).toMatch(/## Scope \(what is judged now\)[\s\S]*Under review: P2-901[\s\S]*- P2-902 RL-01 people[\s\S]*severity later/);
+    expect(brief + JSON.stringify(pk)).not.toContain('DECOY');
+    // blind pairs first (an accepted state exists), then the judgement
+    const key = J(`harness/reports/judge/RL-01/.sealed/${path.basename(P)}/key.json`);
+    expect(key.sources.some((x) => /backlog/.test(x))).toBe(false);
+    put(`${P}/compare.json`, { pairs: pk.pairs.map((p) => ({ id: p.id, closer: 'same', weakest: { a: 'flat lawn', b: 'clean kerb' } })) });
+    expect(run('reveal', P).status).toBe(0);
+    const t = J(`${P}/judgement.template.json`);
+    t.views.forEach((v) => { v.bar = true; v.weakest = 'no people yet'; });
+    t.logic.forEach((l) => { l.ok = true; l.answer = 'holds'; });
+    t.verdict = 'not_final';
+    t.reasons = ['people come later'];
+    t.findings = [{ view: 'v01', class: 'empty', severity: 'later', task: 'P2-903', note: 'no people on the lawns yet' }];
+    put(`${P}/judgement.json`, t);
+    expect(run('record', P, '--check').stdout).toMatch(/a later finding names the later task that brings it \(task: P2-902\)/);
+    t.findings[0].task = 'P2-902';
+    t.verdict = 'final';
+    put(`${P}/judgement.json`, t);
+    const fin = run('record', P);
+    expect(fin.status).toBe(1);
+    expect(fin.stdout).toMatch(/verdict final with a later finding/);
+    t.verdict = 'not_final';
+    put(`${P}/judgement.json`, t);
+    const ok = run('record', P);
+    expect(ok.status, ok.stdout).toBe(0);
+    const rep = J(/report (harness\/data\/judge\/RL-01\/[\w.-]+\.json)/.exec(ok.stdout)[1]);
+    expect(rep.findings).toEqual([expect.objectContaining({ severity: 'later', task: 'P2-902' })]);
+    fs.rmSync(f('harness/state/backlog.json'));
+  });
 });
 
 describe('the agent file', () => {

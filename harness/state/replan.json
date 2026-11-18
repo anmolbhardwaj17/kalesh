@@ -24,6 +24,78 @@
         "by": "orchestrator",
         "note": "Task P2-249 added and started in parallel with P2-084 by the owner's word: an agent finds the Watch Dogs 2, GTA V and other game frames of SHOT_LIST.md and a References tab shows them for review"
       }
+    },
+    {
+      "id": "RP-3",
+      "msg": "mmwm2j16t",
+      "text": "I don't think it should consider my old screenshot, because in the old screenshot I was looking at just one thing, not everything. I understand cars are boxy, hedges were boxy, empty roads, of course, I was looking at other things. So I guess we can ignore old screenshots.",
+      "at": "2026-11-18T11:59:16.862Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T11:59:16.862Z",
+        "by": "orchestrator",
+        "note": "Judge exam (P2-139): old approved game frames are not good frames; pass on complaint reasons plus 80 percent of real photos"
+      }
+    },
+    {
+      "id": "RP-4",
+      "msg": "mmwm47h1p",
+      "text": "Yeah, the judge verdict seems to be too strict.",
+      "at": "2026-11-18T12:46:19.119Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T12:46:19.119Z",
+        "by": "orchestrator",
+        "note": "Judge exam (P2-139) graded by meaning: right problem in any words and class counts; real misses still fail"
+      }
+    },
+    {
+      "id": "RP-5",
+      "msg": "mmwm4anjw",
+      "text": "But I hope it should be handled in a way that judge does not just reject everything. It should know what we are building right now and reject based on that. Because, for example, it makes the whole street, but there are no people. It will reject it. There's no point because we have not created th...",
+      "at": "2026-11-18T12:48:45.560Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T12:48:45.560Z",
+        "by": "orchestrator",
+        "note": "Look-judge judges against the scope of the current stage; later things are listed, not failed"
+      }
+    },
+    {
+      "id": "RP-6",
+      "msg": "mmwm5bup7",
+      "text": "I hope we have not made it super strict for this judge pass, because still it's missing those things. Obviously, so there will be some meaning miss. It should know what we have built in that area till now. So obviously how some things would be missing. And obviously some things, if it feels okay ...",
+      "at": "2026-11-18T13:17:42.635Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T13:17:42.635Z",
+        "by": "orchestrator",
+        "note": "Judge exam pass bar: 85 percent caught by meaning, 80 percent photos, every miss listed with a fix"
+      }
+    },
+    {
+      "id": "RP-7",
+      "msg": "mmwm6s8sd",
+      "text": "If that's the case, then why are we building them in detail here itself? Just put a landmark there, and when we are working on that zone, we know, okay, this landmark is supposed to be there, and we'll build it. Otherwise, it's double work, right? Or actually triple work.",
+      "at": "2026-11-18T13:58:19.365Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T13:58:19.365Z",
+        "by": "orchestrator",
+        "note": "Landmarks outside their zone task get only a shared stand-in of their kind; detail once, in the zone task"
+      }
+    },
+    {
+      "id": "RP-8",
+      "msg": "mmwm6sr8i",
+      "text": "because I can see that the scoring has also happened and all of them are in redo stage. I don't want those redo to happen right now. I was thinking when we were zone by zone, then only we'll start improving the details and all.",
+      "at": "2026-11-18T13:58:50.827Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T13:58:50.827Z",
+        "by": "orchestrator",
+        "note": "Redo scores create no task; each zone pass fixes its own redo objects"
+      }
     }
   ]
 }

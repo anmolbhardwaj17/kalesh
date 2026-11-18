@@ -64,6 +64,16 @@
       "msg": null,
       "added": "2026-11-17T09:26:12.522Z",
       "kept": null
+    },
+    {
+      "id": "PR-7",
+      "text": "Before a zone becomes final, the look-judge rescores every catalog object in view against dated photos (princely houses included), and a weak one blocks final",
+      "by": [
+        "P2-139"
+      ],
+      "msg": null,
+      "added": "2026-11-18T13:55:30.977Z",
+      "kept": null
     }
   ]
 }
