@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T00:49:49.760Z",
+  "updated": "2026-11-18T00:49:52.922Z",
   "phases": [
     {
       "id": "P0",
@@ -12177,6 +12177,34 @@
       "notes": [],
       "created": "2026-11-18T00:49:49.758Z",
       "type": "look"
+    },
+    {
+      "id": "P2-251",
+      "phase": "P2",
+      "title": "Board view for c_board_repeat (one newspaper board repeated three times on a corner)",
+      "desc": "From P2-084: the only ledger complaint the board replay still misses; no kept view frames the corner. Find the corner from the complaint's screenshot or inbox note and add the view so the replay catches it.",
+      "accept": [
+        "benchmark.mjs replay --report catches 64 of 64",
+        "the new view's sheet read",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
+        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-18T00:49:52.921Z",
+      "model": "sonnet",
+      "type": "tooling"
     }
   ]
 }
