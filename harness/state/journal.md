@@ -2064,3 +2064,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 04:22 [P3-015] added: Red Fort pedestrian subway under Netaji Subhash Marg: walkable underground crossing (type area)
 - 2026-11-19 04:22 replan RP-19 from note mmwmpv32d: applied: P3-015 added: Red Fort pedestrian subway, later
 - 2026-11-19 04:22 mentor message mmwmpv32d handled (triage direction): Made P3-015 for the walkable Red Fort subway, in the next phase, with no date; the deferred list points to it.
+- 2026-11-19 04:22 grey test sign-off recorded: yes, sign off the grey stage: I sign the final map
