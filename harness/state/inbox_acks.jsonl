@@ -685,3 +685,4 @@
 {"id":"mmwm1qjr7","ts":"2026-11-18T11:37:09.053Z","reply":"8 done since 6 AM (P2-084, P2-249, P2-135, P2-136, P2-083, P2-245, P2-244, P2-137); 24 left to the golden street sign-off, listed in the terminal.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwm2huuo","ts":"2026-11-18T11:58:19.811Z","reply":"Explained the judge exam choice in simple words in the terminal.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwm2j16t","ts":"2026-11-18T11:59:16.863Z","reply":"Done: the old 10 Nov screenshots are out of the exam; the judge passes by naming your reason on each complaint and passing real photos. Recorded in decisions.md.","tasks":[],"triage":{"kind":"direction","replan":"RP-3"}}
+{"id":"mmwm47h1p","ts":"2026-11-18T12:46:19.120Z","reply":"Applied option 1: the exam now counts a complaint as caught when the judge names the right problem in any words; real misses still fail. Recorded in decisions.md.","tasks":[],"triage":{"kind":"direction","replan":"RP-4"}}

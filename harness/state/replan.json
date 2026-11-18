@@ -36,6 +36,18 @@
         "by": "orchestrator",
         "note": "Judge exam (P2-139): old approved game frames are not good frames; pass on complaint reasons plus 80 percent of real photos"
       }
+    },
+    {
+      "id": "RP-4",
+      "msg": "mmwm47h1p",
+      "text": "Yeah, the judge verdict seems to be too strict.",
+      "at": "2026-11-18T12:46:19.119Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T12:46:19.119Z",
+        "by": "orchestrator",
+        "note": "Judge exam (P2-139) graded by meaning: right problem in any words and class counts; real misses still fail"
+      }
     }
   ]
 }
