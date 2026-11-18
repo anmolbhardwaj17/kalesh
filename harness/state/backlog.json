@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T20:26:25.095Z",
+  "updated": "2026-11-18T20:26:59.219Z",
   "phases": [
     {
       "id": "P0",
@@ -8929,8 +8929,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "From P2-154: add a terracotta material to the library; reset road_bollard spec materials to steel; the two Poly Haven scans need heavy decimation (76,914 and 47,813 triangles); plan in asset_library.mjs plans PD-01.",
         "attempt 1 failed: Critic (Sonnet verifier) on cff2f30b: 0 of 15 at the reality bar (best road_sign 7.8, sapling 7.6, shrub 7.5); wear and age under 6 on 12 of 15 (too clean: no dust, rust, chips, grime with a cause); flat detail on railing, fence, barricade. Wrong shape: cc_median_fence (one leaning panel, should be a posted mesh run round the bed, owner photos 03 and 06), wall_railing (flat red bars, smooth base, floating smudges: rusted dark iron with flange on a stone plinth with relief, SV 02 and 06), barricade_water_red (squat box: tall arched barrier with long slots and chevrons, SV 03), lamp_street_pole (plain square pole: octagonal tapered pole, curved arm, LED head, base box, SV 01). Kiosk stains are blobs, shutter flat. Sheets of lamp_street_pole, plot_barricade, wall_railing show stale old scores. Score table: harness/reports/critic/P2-155_round1_cff2f30b.md (per-kind next source). Rest met: intake 15/15, perf 0.05 to 0.08 ms of 0.3, scale and grounding."
@@ -8939,7 +8939,14 @@
       "model": "opus",
       "order": 640,
       "type": "prop",
-      "started": "2026-11-18T18:07:17.739Z"
+      "started": "2026-11-18T20:26:59.219Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Round 2 from the critic's table (harness/reports/critic/P2-155_round1_cff2f30b.md): a shared wear layer with causes on all 15 (dust in recesses, chips on edges, rust at bolts and feet, grime at the base, faded paint), soft not blocky; rebuild the median fence as a posted mesh run round the bed, the railing as rusted dark iron with a flange on a carved stone plinth, the water barrier as the tall arched slotted barrier, the lamp pole as an octagonal tapered pole with curved arm and LED head and base box; kiosk stains as streaks; sheets rebuilt without stale scores",
+          "at": "2026-11-18T20:26:59.219Z"
+        }
+      ]
     },
     {
       "id": "P2-156",
