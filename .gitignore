@@ -60,3 +60,5 @@ harness/design/areas/*_layout_top.jpg
 harness/design/reference/games/**/*.png
 harness/design/reference/games/**/*.jp*g
 harness/design/reference/games/**/*.webp
+# P2-249: the index of those local frames (sources, why, confidence) stays local with them
+harness/design/reference/games/frames.json
