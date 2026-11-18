@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T07:42:17.589Z",
+  "updated": "2026-11-18T07:53:29.986Z",
   "phases": [
     {
       "id": "P0",
@@ -6181,7 +6181,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 3,
       "notes": [
         "Audit plan 2026-11-15: the acceptance lines added today (bake and quick gate, perf, close shots) apply to step 2.",
@@ -6210,7 +6210,10 @@
           "approach": "Near-range lawn detail on the CP central lawn only: blade and soil noise with patchy tone from the existing library grass or lawn kind, fading in within 15 m; nothing else changed (the five accepted fixes stay as they are)",
           "at": "2026-11-18T07:06:19.006Z"
         }
-      ]
+      ],
+      "done": "2026-11-18T07:53:26.577Z",
+      "summary": "Material library step 2: kits, infra and landmarks on library kinds; material_audit in quick and bake; India Gate coursing by the library shader, dusty pink-red plinth; Kartavya paving filtered by distance; soft gali damp; soft kerb paint; colonnade soffit; CP lawn near turf. Sonnet verifier PASS on 1c93f8bf after 3 rounds: cp_park_d15 flat 0.2115/0.25, colonnade 0.1886, Kartavya speckle 0.040/0.07; busiest 1.323 ms, chandni 1.847 ms of 2; quick 20/20. Criterion 7 carried by P2-137 (judge scores). PR 186 merged.",
+      "commit": "26d76da7"
     },
     {
       "id": "P2-084",
@@ -12204,7 +12207,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Also road_ito_d60 speckle 0.086 against 0.07, steady across three runs before and after P2-083 (tree foliage); judge it with the dither class."
+      ],
       "created": "2026-11-18T00:49:49.758Z",
       "type": "look"
     },
