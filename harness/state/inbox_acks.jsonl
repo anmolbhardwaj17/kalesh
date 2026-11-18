@@ -692,3 +692,4 @@
 {"id":"mmwm66kuk","ts":"2026-11-18T13:41:35.972Z","reply":"Fable P2-121 is in its last stage: the frame rebake, then checks and shots. The shells: that bake, the exam builder's quick check, and two wait loops.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwm68cjw","ts":"2026-11-18T13:42:51.235Z","reply":"Answered: Fable uses tokens only when it wakes to act; during the bake it mostly waits.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwm6c0k5","ts":"2026-11-18T13:45:42.460Z","reply":"Answered: it does not reread the files; each step resends its conversation so far, mostly from cache.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmwm6mfeo","ts":"2026-11-18T13:53:48.222Z","reply":"Answered: P2-121 decides which building kind goes where and adds the new kinds (bungalows, princely houses, government blocks) at today's detail; the finished look per zone comes later (golden street P2-159, then each area).","tasks":[],"triage":{"kind":"answer"}}
