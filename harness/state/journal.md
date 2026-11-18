@@ -1901,3 +1901,11 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 05:53 [P2-249] start (attempt 1): Reference frames found for the owner: Watch Dogs 2 and GTA V shots of SHOT_LIST.md, and a References tab to review them
 - 2026-11-18 05:56 mentor message mmwldsngd handled (triage answer): P2-084 benchmark board; status in the terminal.
 - 2026-11-18 05:58 mentor message mmwldv6yx handled (triage answer): Step by step ETA in the terminal.
+- 2026-11-18 06:19 [P2-084] done: Replay catches 38/38 listed owner complaints (63/64 of the grown ledger; c_board_repeat follow-up); 62 views with shot list numbers and owner frame slots; formats and replay documented with schema tests; 43 rules with by; critic briefs only board shots; verifier look step benchmark changed --shoot; tests 69/69, quick 12/12. PR 182 merged.
+- 2026-11-18 06:19 [P2-250] added: Dithered shadow edges and awning stripe aliasing in the current build (type look)
+- 2026-11-18 06:19 [P2-251] added: Board view for c_board_repeat (one newspaper board repeated three times on a corner) (type tooling)
+- 2026-11-18 06:20 [P2-083] start (attempt 1): Material library and the no-flat-colour check
+- 2026-11-18 06:35 [P2-249] done: 62 of 72 reference frames found and checked by eye (GTA V 31/33, WD2 26/33 for Parts A and D, Part B 5/6), 10 not found with reasons; local only; References tab on the dashboard (shot read); tests 24/24. PR 183 merged.
+- 2026-11-18 09:21 [P2-135] model: opus
+- 2026-11-18 09:21 [P2-135] start (attempt 1): Walk shots: scripted shots every few metres of a zone, plus a clone and pattern check
+- 2026-11-18 09:33 [P2-083] failed attempt 1: Verifier FAIL on snapshot 63b86d79: India Gate has no stone coursing (flat orange base at 2 m, flat vault and panels at 10 m); new Kartavya paving speckle 0.12 to 0.14 against 0.07; gali ground green polka dots and red squares; painted median and tunnel kerb chips square and pixel-stepped; colonnade_cp_c1 flat 0.2526 against 0.25. Report: scratchpad v083_report.md copied to the task note.
