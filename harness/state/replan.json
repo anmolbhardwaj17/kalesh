@@ -168,6 +168,18 @@
         "by": "orchestrator",
         "note": "Street View references saved; references not a copy list; orchestrator signs the PD-01 board for the owner"
       }
+    },
+    {
+      "id": "RP-15",
+      "msg": "mmwmds4fi",
+      "text": "And obviously these are just references. Of course, we can put something on our own there as well to fill up things and show the condition and all. But these are just references for you only.",
+      "at": "2026-11-18T17:14:19.590Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T17:14:19.590Z",
+        "by": "orchestrator",
+        "note": "Street View references saved; references not a copy list; orchestrator signs the PD-01 board for the owner"
+      }
     }
   ]
 }
