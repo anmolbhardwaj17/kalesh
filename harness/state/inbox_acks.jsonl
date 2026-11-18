@@ -680,3 +680,4 @@
 {"id":"mmwldv6yx","ts":"2026-11-18T00:28:49.431Z","reply":"Step by step ETA in the terminal.","tasks":[],"triage":{"kind":"answer"},"noPromise":"estimate only"}
 {"id":"mmwm0ijzg","ts":"2026-11-18T11:02:54.157Z","reply":"Now: P2-137 (only judge scores count). Then P2-139, P2-121, then the golden street chain.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwm0jvsf","ts":"2026-11-18T11:04:11.848Z","reply":"It was built and merged (PR 183); the 4488 dashboard was an old process from 17 Nov. Restarted it, the References tab works now.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmwm11g8k","ts":"2026-11-18T11:17:35.306Z","reply":"Right now: P2-137 final checks, so only judge, critic or owner scores count. Then P2-139, P2-121 and the golden street.","tasks":[],"triage":{"kind":"answer"}}
