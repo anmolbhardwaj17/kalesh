@@ -6,6 +6,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { text, cell } from '../reality/sheet.mjs';
 import { LINES, LINE_TEXT, judge } from './board.mjs';
+import { WAITING } from './refs.mjs';
 
 const W = 1600;
 const GAME_W = 1040;
@@ -19,17 +20,17 @@ function wrap(s, n) {
   return lines.filter(Boolean);
 }
 
-async function photo(file, w, h, cap, sub, bg) {
+async function photo(file, w, h, cap, sub, bg, missing = null) {
   const capH = 34;
   const img = file && fs.existsSync(file)
     ? await sharp(file).resize(w, h - capH, { fit: 'cover' }).toBuffer()
-    : await sharp({ create: { width: w, height: h - capH, channels: 3, background: '#2a2a2a' } }).composite([{ input: text(w, 40, [{ t: 'missing on this machine', color: '#f88' }, { t: String(file || '').slice(-70), size: 10, color: '#999' }], { bg: '#2a2a2a' }), top: 8, left: 0 }]).png().toBuffer();
+    : await sharp({ create: { width: w, height: h - capH, channels: 3, background: '#2a2a2a' } }).composite([{ input: text(w, 40, missing || [{ t: 'missing on this machine', color: '#f88' }, { t: String(file || '').slice(-70), size: 10, color: '#999' }], { bg: '#2a2a2a' }), top: 8, left: 0 }]).png().toBuffer();
   return [{ input: img, top: 0, left: 0 }, { input: text(w, capH, [{ t: cap.slice(0, 90), size: 11 }, { t: sub.slice(0, 100), size: 10, color: '#aaa' }], { bg, size: 10 }), top: h - capH, left: 0 }];
 }
 
-/** One view's sheet. view: the board view; shot: the game png; rec: the critic record or null; checks: auto checks;
- * meta: {run, build, root}. */
-export async function viewSheet({ view, shot, rec = null, checks = [], meta, out }) {
+/** One view's sheet. view: the board view; ref: its reference frames (refs.mjs resolveGameRef, with `path` from the
+ * root); shot: the game png; rec: the critic record or null; checks: auto checks; meta: {run, build, root}. */
+export async function viewSheet({ view, ref = null, shot, rec = null, checks = [], meta, out }) {
   const comps = [];
   const head = `${view.id}   ${view.class} / ${view.tier}${view.area ? ` / ${view.area}` : ''} / ${view.time || 'day'}`;
   comps.push({ input: text(W, 46, [{ t: head, size: 19, bold: true }, { t: `${view.what || ''}   run ${meta.run}${meta.build ? `, build ${meta.build}` : ', current build'}`.slice(0, 220), size: 12, color: '#aaa' }], { bg: '#0d0d0d' }), top: 0, left: 0 });
@@ -41,14 +42,19 @@ export async function viewSheet({ view, shot, rec = null, checks = [], meta, out
   const rf = real ? (path.isAbsolute(real.file) ? real.file : path.join(meta.root, real.file)) : null;
   for (const c of await photo(rf, SIDE_W, half, `real: ${real?.title || 'no photo'}`, `${real?.date || 'date ?'}, ${real?.source || ''}`, '#1d2a1d')) comps.push({ ...c, top: top + c.top, left: GAME_W + c.left });
   const g = view.gameRef || {};
-  const gf = g.file ? path.join(meta.root, g.file) : null;
-  // the game reference frame when it is on this machine; else the second real photo, with the wanted frame named
+  const fr = ref?.frames?.[0] || null;
+  const gf = fr?.path ? path.join(meta.root, fr.path) : null;
+  const shots = (ref?.shots || []).join(', ') || '?';
+  const waitText = `${WAITING}: shot ${shots} of SHOT_LIST.md`;
+  // the owner's reference frame when it is on this machine; else the second real photo, with the frame it waits for
   const real2 = (view.real || [])[1];
   const rf2 = real2?.file ? (path.isAbsolute(real2.file) ? real2.file : path.join(meta.root, real2.file)) : null;
   const useReal2 = !(gf && fs.existsSync(gf)) && rf2 && fs.existsSync(rf2);
   const bottom = useReal2
-    ? await photo(rf2, SIDE_W, gh - half, `real: ${real2.title || ''}`, `${real2.date || 'date ?'}, ${real2.source || ''}; ${g.game || 'WD2 / GTA V'} frame wanted: ${g.want || ''}`, '#1d2a1d')
-    : await photo(gf, SIDE_W, gh - half, `reference: ${g.game || 'Watch Dogs 2 / GTA V'}: ${g.want || ''}`, g.file ? g.file : 'frame not on disk yet (local, gitignored)', '#1d1d2a');
+    ? await photo(rf2, SIDE_W, gh - half, `real: ${real2.title || ''}`, `${real2.date || 'date ?'}, ${real2.source || ''}; ${g.game || 'WD2 / GTA V'} frame ${waitText}`, '#1d2a1d')
+    : gf && fs.existsSync(gf)
+      ? await photo(gf, SIDE_W, gh - half, `reference: ${fr.game}, shot ${fr.num}: ${g.want || ''}`, `${fr.path} (owner frame, local)`, '#1d1d2a')
+      : await photo(null, SIDE_W, gh - half, `reference: ${g.game || 'Watch Dogs 2 / GTA V'}: ${g.want || ''}`, `${waitText} (not a blocker)`, '#1d1d2a', [{ t: WAITING, color: '#d8b23a' }, { t: `shot ${shots}, harness/design/reference/games/SHOT_LIST.md`, size: 10, color: '#999' }]);
   for (const c of bottom) comps.push({ ...c, top: top + half + c.top, left: GAME_W + c.left });
   // checks and scores
   const sy = top + gh;

@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { reportRoots } from './propsapi.mjs';
+import { parseShotList, framesByShot, refsReport } from '../../tools/benchmark/refs.mjs';
 
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png' };
@@ -22,7 +23,19 @@ function newestRoot(roots) {
   return best?.r || roots[0];
 }
 
-/** The page data: the latest run (or ?run=<name>), its gaps and sheets, and the newest replay. */
+/** The owner's reference frames of the shot list: how many shots the views name, how many frames are on disk and
+ * how many views still wait for the owner's frame. null when the shot list or the views file is missing. */
+export function refsSummary(root) {
+  try {
+    const games = path.join(root, 'harness', 'design', 'reference', 'games');
+    const rows = parseShotList(fs.readFileSync(path.join(games, 'SHOT_LIST.md'), 'utf8'));
+    const views = JSON.parse(fs.readFileSync(path.join(root, 'harness', 'data', 'benchmark.json'), 'utf8')).views || [];
+    const r = refsReport(views, rows, framesByShot(fs.readdirSync(games)));
+    return { shots: rows.length, named: r.named, onDisk: r.onDisk, views: views.length, waiting: r.viewsWaiting.length };
+  } catch { return null; }
+}
+
+/** The page data: the latest run (or ?run=<name>), its gaps and sheets, the newest replay and the reference frames. */
 export function boardData(root, run = null) {
   const base = newestRoot(reportRoots(root, path.join('harness', 'reports', 'benchmark')));
   const latest = readJ(path.join(base, 'latest.json'), null);
@@ -34,7 +47,7 @@ export function boardData(root, run = null) {
   const replayRun = latest?.replay?.run || null;
   const replay = replayRun ? readJ(path.join(base, replayRun, 'replay.json'), null) : null;
   const runs = fs.readdirSync(base).filter((d) => fs.existsSync(path.join(base, d, 'run.json'))).sort().reverse().slice(0, 12);
-  return { latest, run: name, board: fs.existsSync(path.join(dir, 'board.jpg')) ? `/bfile/${name}/board.jpg` : null, gaps: gaps.slice(0, 40), sheets: sheets.map((f) => ({ key: f.replace(/\.jpg$/, ''), src: `/bfile/${name}/sheets/${f}` })), replay, runs, meta: readJ(path.join(dir, 'run.json'), null) };
+  return { latest, run: name, refs: refsSummary(root), board: fs.existsSync(path.join(dir, 'board.jpg')) ? `/bfile/${name}/board.jpg` : null, gaps: gaps.slice(0, 40), sheets: sheets.map((f) => ({ key: f.replace(/\.jpg$/, ''), src: `/bfile/${name}/sheets/${f}` })), replay, runs, meta: readJ(path.join(dir, 'run.json'), null) };
 }
 
 /** A request handler for the dashboard server: answers true when it handled the request. */
