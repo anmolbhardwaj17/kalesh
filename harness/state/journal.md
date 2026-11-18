@@ -1957,3 +1957,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 19:12 mentor message mmwm68cjw handled (triage answer): Answered: Fable uses tokens only when it wakes to act; during the bake it mostly waits.
 - 2026-11-18 19:15 mentor message mmwm6c0k5 handled (triage answer): Answered: it does not reread the files; each step resends its conversation so far, mostly from cache.
 - 2026-11-18 19:23 mentor message mmwm6mfeo handled (triage answer): Answered: P2-121 decides which building kind goes where and adds the new kinds (bungalows, princely houses, government blocks) at today's detail; the finished look per zone comes later (golden street P2-159, then each area).
+- 2026-11-18 19:25 promise PR-7 added (by P2-139): Before a zone becomes final, the look-judge rescores every catalog object in view against dated photos (princely houses included), and a weak one blocks final
