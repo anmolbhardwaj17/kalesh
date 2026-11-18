@@ -1927,3 +1927,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 14:00 [P2-256] added: Test bakes still write graph, elevation, lane and mesh pictures into the real reports/map (type tooling)
 - 2026-11-18 14:01 [P2-244] model: opus
 - 2026-11-18 14:01 [P2-244] start (attempt 1): Grey timed trips report after the handover: mission legs, loops and the auto 20 percent decision
+- 2026-11-18 16:14 [P2-257] added: Grey drive blocks 1: closures and gates on route lines (C1702, C1767, bar_182, G95) (type map)
