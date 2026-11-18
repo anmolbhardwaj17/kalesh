@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T17:06:39.962Z",
+  "updated": "2026-11-18T17:06:43.417Z",
   "phases": [
     {
       "id": "P0",
@@ -9191,7 +9191,7 @@
       "id": "P2-164",
       "phase": "P2",
       "title": "Golden street in day, dusk and night to the target frames",
-      "desc": "System audit S3 and S16. Light the street by day, dusk and night with the winners of the render A/B: lamp pools from real fixtures, shop glow, lit windows, headlights of the moving traffic, a matte night road with no broad sheen (owner, night road), no light without a source (WORLD_LOGIC.md). Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01); the fort wall is lit as the real one is, and the haze turns it soft.",
+      "desc": "System audit S3 and S16. Light the street by day, dusk and night with the winners of the render A/B: lamp pools from real fixtures, shop glow, lit windows, headlights of the moving traffic, a matte night road with no broad sheen (owner, night road), no light without a source (WORLD_LOGIC.md). Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01); the fort wall is lit as the real one is, and the haze turns it soft. P2-146: lights are --time=15, 19 and 22 (GOLDEN_STREET.md section 5); fort wall floodlit, no lamp cone shafts in clear air (seen today in pd01_stand_night).",
       "accept": [
         "Board views and walk shots in the three lights beside the target frames; light-has-source and sheen checks report 0 flags",
         "Perf in budget in all three lights (printed); quick green",
