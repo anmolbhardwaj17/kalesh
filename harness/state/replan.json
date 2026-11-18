@@ -216,6 +216,18 @@
         "by": "orchestrator",
         "note": "Red Fort subway entry built shut; walkable subway deferred"
       }
+    },
+    {
+      "id": "RP-19",
+      "msg": "mmwmpv32d",
+      "text": "Please make a ticket for that subway thing. It will come later on, but just keep it there. I don't know when it will come, but we should have a record.",
+      "at": "2026-11-18T22:52:32.937Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T22:52:32.937Z",
+        "by": "orchestrator",
+        "note": "P3-015 added: Red Fort pedestrian subway, later"
+      }
     }
   ]
 }
