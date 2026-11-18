@@ -15,6 +15,20 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 export const text = (w, h, lines, { bg = '#161616', size = 14, color = '#e8e6e1' } = {}) => Buffer.from(
   `<svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="${bg}"/>${lines.map((l, i) => `<text x="8" y="${size + 4 + i * (size + 5)}" font-family="Helvetica, Arial" font-size="${l.size || size}" fill="${l.color || color}" font-weight="${l.bold ? 700 : 400}">${esc(l.t ?? l)}</text>`).join('')}</svg>`);
 
+/** The local day (YYYY-MM-DD) of a time. */
+const dayOf = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+/** Whether a score record is older than the object's definition (P2-155 round 2: a sheet never shows the score of an
+ * old build). `changedAt` is when the object's defining files last changed (an ISO time; null: unknown, never stale).
+ * A record with a time (its source report's `at`, or `at`) is stale when the change came after it; a record with a day
+ * only when the change came on a later day (a change on the same day is taken as scored). Pure. */
+export function staleScore(rec, changedAt) {
+  if (!rec?.scores || !changedAt || Number.isNaN(Date.parse(changedAt))) return false;
+  const at = rec.source?.at || rec.at || null;
+  if (at && !Number.isNaN(Date.parse(at))) return Date.parse(changedAt) > Date.parse(at);
+  return typeof rec.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rec.date) ? dayOf(changedAt) > rec.date : false;
+}
+
 export async function cell(file, w, h, label) {
   const lab = text(w, 20, [{ t: label, size: 13 }], { bg: '#222' });
   const img = file && fs.existsSync(file)
@@ -25,7 +39,8 @@ export async function cell(file, w, h, label) {
 
 /** Writes the sheet of one object. entry: the catalog entry; rec: its score record or null; refs: [{file, url, date,
  * author, lic, title}]; shots: the shot folder (<id>__<view>.png, night <id>__<view>_night.png). */
-export async function makeSheet({ entry, rec, refs = [], shots, out, root }) {
+export async function makeSheet({ entry, rec, refs = [], shots, out, root, changedAt = null }) {
+  const stale = staleScore(rec, changedAt);
   const comps = [];
   // header
   const areas = Object.entries(entry.usage?.areas || {}).filter(([a]) => a !== 'outside_areas').slice(0, 4).map(([a, n]) => `${a} ${n}`).join(', ');
@@ -75,7 +90,11 @@ export async function makeSheet({ entry, rec, refs = [], shots, out, root }) {
   const sy = top + gameH;
   const SH = 120;
   let svg = `<svg width="${W}" height="${SH}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#0d0d0d"/>`;
-  if (rec?.scores) {
+  if (rec?.scores && stale) {
+    // the score is of an older build: the sheet shows the new shots unscored, and names the old score as history only
+    svg += `<text x="10" y="30" font-family="Helvetica" font-size="18" fill="#d8b23a">${esc(`Not scored since the build changed (${dayOf(changedAt)}): waiting for a critic or the judge.`)}</text>`;
+    svg += `<text x="10" y="56" font-family="Helvetica" font-size="12" fill="#888">${esc(`The last score (${Number(rec.average).toFixed(1)}, scorer ${scorerOf(rec)}, ${rec.by || ''} ${rec.date || ''}) was of the old build and is not shown.`)}</text>`;
+  } else if (rec?.scores) {
     const j = judge(rec.scores);
     LINES.forEach((l, i) => {
       const x = 10 + (i % 4) * 300;

@@ -44,6 +44,11 @@ uniform int contact_mode = 0;
 uniform float use_color = 0.0;
 // the A/B of the audit and the cost probe: 0 draws the plain tone (the flat stand-in this material replaced)
 uniform float detail = 1.0;
+// a street prop's age (P2-155 round 2; 0: off, every other surface): x the scale of its wear marks (a prop's chips and
+// spots are centimetres, the library's are a hand across: 3 to 5 on a prop), y the height in metres of the road dust
+// and dried splash from the ground (contact_mode 1), z runs from its ledges, bolts and joints (rust on iron, grey on
+// stone and plastic), w the city's grime film (low down, in patches) and the sun's fade on paint and plastic tops
+uniform vec4 age = vec4(0.0);
 uniform sampler2D cover_field : filter_linear, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 
@@ -82,6 +87,8 @@ void fragment() {
 	vec2 pz = brick ? vec2(0.23, 0.075) : piece;
 	float jw = brick ? 0.011 : joint;
 	vec2 p = lib_frame(v_w, n, v_l, v_nl, v_seed);
+	// the frame of the wear marks (chips, spots, rust, stains): finer on a prop (age.x), the library's own elsewhere
+	vec2 pa = p * max(age.x, 1.0);
 	float dist = length(VERTEX);
 	// the pixel's footprint in metres along the frame (P2-083 fix round: every per-piece term is filtered by it). Taken
 	// here, outside any branch; capped by the world footprint where the frame jumps (round a post, between faces).
@@ -199,18 +206,18 @@ void fragment() {
 			col = mix(col, base2, patchy * 0.6);
 			float hair = (1.0 - smoothstep(0.004, 0.02, abs(lib_fbm(p * 0.9 + 11.0) - 0.5))) * smoothstep(0.45, 0.7, big) * near * (0.4 + wear);
 			col *= 1.0 - hair * 0.4;
-			chip = smoothstep(0.72, 0.78, lib_fbm(p * 1.7 + 53.0)) * smoothstep(0.5, 0.9, wear + fine * 0.4) * near;
+			chip = smoothstep(0.72, 0.78, lib_fbm(pa * 1.7 + 53.0)) * smoothstep(0.5, 0.9, wear + fine * 0.4) * near;
 			col = mix(col, base2 * 0.8 + 0.02, chip * 0.7);
 			h = (mid - 0.5) * 0.004 - hair * 0.002 - chip * 0.002;
 		} else if (kd == 4 || kd == 9) {
 			// painted metal, plastic and rubber: an even coat, chips down to the primer or the steel (tone2) where it is
 			// worn, scuffs, rust running down from the chips
 			col = base * (0.95 + (mid - 0.5) * 0.1);
-			chip = smoothstep(0.7 - wear * 0.12, 0.76 - wear * 0.12, lib_fbm(p * 3.1 + 71.0)) * smoothstep(0.3, 0.6, lib_vn(p * 11.0)) * near;
-			float scuff = (1.0 - smoothstep(0.0, 0.03, abs(lib_fbm(vec2(p.x * 1.3 + p.y * 0.4, p.y * 9.0)) - 0.5))) * close * wear;
+			chip = smoothstep(0.7 - wear * 0.12, 0.76 - wear * 0.12, lib_fbm(pa * 3.1 + 71.0)) * smoothstep(0.3, 0.6, lib_vn(pa * 11.0)) * near;
+			float scuff = (1.0 - smoothstep(0.0, 0.03, abs(lib_fbm(vec2(pa.x * 1.3 + pa.y * 0.4, pa.y * 9.0)) - 0.5))) * close * wear;
 			col = mix(col, col * 1.25 + 0.01, scuff * 0.35);
 			if (kd == 4) {
-				float run = chip > 0.0 ? 0.0 : smoothstep(0.62, 0.7, lib_fbm(vec2(p.x * 3.1 + 71.0, p.y * 0.9 + 73.0))) * wear * near * float(wall);
+				float run = chip > 0.0 ? 0.0 : smoothstep(0.62, 0.7, lib_fbm(vec2(pa.x * 3.1 + 71.0, pa.y * 0.9 + 73.0))) * wear * near * float(wall);
 				col = mix(col, base2, chip * 0.85);
 				col = mix(col, col * vec3(0.8, 0.62, 0.45), run * 0.35);
 				r = mix(r, 0.85, chip);
@@ -225,9 +232,9 @@ void fragment() {
 			float sp = lib_vn(p * vec2(27.0, 11.0) + 3.0);
 			float drawn = lib_vn(vec2(p.x * 61.0, p.y * 1.7));
 			col = base * (0.92 + (sp - 0.5) * 0.28 * close + (drawn - 0.5) * 0.22 * near + (mid - 0.5) * 0.14);
-			float bloom = smoothstep(0.55, 0.75, lib_fbm(p * 0.8 + 37.0)) * wear;
+			float bloom = smoothstep(0.55, 0.75, lib_fbm(pa * 0.8 + 37.0)) * wear;
 			col = mix(col, col * 1.12 + 0.01, bloom * 0.5);
-			float rust = smoothstep(0.68, 0.76, lib_fbm(p * 1.9 + 91.0)) * wear * near;
+			float rust = smoothstep(0.68, 0.76, lib_fbm(pa * 1.9 + 91.0)) * wear * near;
 			col = mix(col, base2 * (0.8 + grain * 0.4), rust);
 			r = mix(r + bloom * 0.15, 0.9, rust);
 			m = mix(m, 0.0, rust);
@@ -302,12 +309,12 @@ void fragment() {
 			// Every mask is read outside the branches on the normal (texture derivatives)
 			float fw = float(wall);
 			float ft = float(top);
-			float streak = lib_streak(p) * (0.35 + wear * 0.65) * near * fw;
+			float streak = lib_streak(age.x > 0.0 ? vec2(pa.x, p.y * age.x * 2.0) : p) * (0.35 + wear * 0.65) * near * fw;
 			col *= 1.0 - streak * (kd == 4 || kd == 5 || kd == 9 ? 0.16 : 0.28);
 			float dusty = smoothstep(0.35, 0.75, big) * (0.3 + wear * 0.5) * ft;
 			col = mix(col, col * 0.85 + LIB_DUST * 0.22, dusty * (kd <= 2 ? 0.5 : 0.8));
 			if (kd <= 2) {
-				float stain = smoothstep(0.6, 0.75, lib_fbm(p * 0.33 + 13.0)) * ft;
+				float stain = smoothstep(0.6, 0.75, lib_fbm(pa * 0.33 + 13.0)) * ft;
 				col *= 1.0 - stain * (0.12 + wear * 0.2);
 				vec2 sc = floor(p / 0.23);
 				vec2 sf = fract(p / 0.23) - 0.5 + (vec2(lib_hash(sc + 1.0), lib_hash(sc + 2.0)) - 0.5) * 0.4;
@@ -316,12 +323,49 @@ void fragment() {
 				r = mix(r, 0.6, spot * 0.5);
 			}
 			// exposed corners: paint and plaster chip, stone and concrete polish lighter
-			float edge = lib_edge(n, dist) * (0.4 + wear * 0.6) * (0.55 + 0.45 * lib_vn(p * 6.0 + 1.0));
+			float edge = lib_edge(n, dist) * (0.4 + wear * 0.6) * (0.55 + 0.45 * lib_vn(pa * 6.0 + 1.0));
 			if (kd == 4) {
 				col = mix(col, base2 * 1.1, edge * 0.8);
 				r = mix(r, 0.75, edge);
 			} else {
 				col = mix(col, col * 1.3 + 0.012, edge * 0.55);
+			}
+			if (age.x > 0.0) {
+				// a street prop's age, every mark from its cause (P2-155 round 2): the mesh's own height is the height
+				// over the ground (its origin stands on it)
+				float hgt = max(v_l.y, 0.0);
+				if (age.y > 0.0 && contact_mode == 1) {
+					// road dust and dried splash up to age.y, its top ragged and dribbling down, mud specks low down
+					float rag = lib_fbm(vec2(pa.x * 1.3, 2.0) + 7.0);
+					float drip = smoothstep(0.55, 0.75, lib_vn(vec2(pa.x * 9.0, 1.0))) * 0.6;
+					float topy = age.y * (0.5 + rag * 0.9 + drip);
+					float band = (1.0 - smoothstep(topy * 0.4, topy, hgt)) * (0.55 + 0.45 * lib_fbm(pa * 2.3 + 3.0));
+					vec3 dust = mix(LIB_DUST * 1.75, vec3(lib_luma(col)) * 0.9, 0.2);
+					col = mix(col, dust, band * 0.45);
+					float speck = smoothstep(0.66, 0.72, lib_vn(pa * 27.0 + 9.0)) * (1.0 - smoothstep(0.0, topy, hgt)) * close;
+					col = mix(col, col * 0.55 + LIB_GRIME, speck * 0.4);
+					r = mix(r, 0.95, band * 0.8);
+					m = mix(m, 0.0, band);
+				}
+				if (age.z > 0.0) {
+					// runs: water that sat on a ledge, a bolt or a joint and ran down the face, each its own length
+					float lane = lib_vn(vec2(pa.x * 7.0, 5.0));
+					float len = lib_fbm(vec2(pa.x * 3.0, p.y * 1.5 * age.x) + lane * 3.0);
+					float run = smoothstep(0.54, 0.68, len) * smoothstep(0.45, 0.62, lane) * fw * near;
+					vec3 rc = (kd == 4 || kd == 5) ? base2 * 0.85 : col * 0.6;
+					col = mix(col, rc, run * age.z * 0.6);
+					r = mix(r, 0.85, run * age.z * 0.5);
+				}
+				if (age.w > 0.0) {
+					// the city's grime film, in patches and heavier low down; paint and plastic faded by the sun on top
+					float film = smoothstep(0.3, 0.8, lib_fbm(pa * 0.9 + 23.0)) * (0.5 + 0.5 * (1.0 - smoothstep(0.0, 1.5, hgt)));
+					col = mix(col, col * 0.68 + LIB_DUST * 0.16, film * age.w * 0.6);
+					if (kd == 4 || kd == 9) {
+						float sun = clamp(n.y * 0.5 + 0.5, 0.0, 1.0);
+						col = mix(col, vec3(lib_luma(col)) * vec3(1.1, 1.03, 0.96) + 0.012, age.w * 0.3 * sun * (0.6 + 0.4 * big));
+					}
+					r = mix(r, 0.9, film * age.w * 0.4);
+				}
 			}
 			r = clamp(r + contact * 0.06 + jm * 0.05, 0.05, 1.0);
 		}

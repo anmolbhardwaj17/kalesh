@@ -422,9 +422,9 @@ func tube(pts: PackedVector3Array, r: float, sides := 8, caps := true, rr := Pac
 			_xf = keep
 
 
-## A flat outline (2D points in x, y, counter-clockwise, simple) extruded from z0 to z1 in the frame, with a bevel `e`
-## round the front (z1) and back (z0) faces. Triangulated with Geometry2D (any simple outline, concave too).
-func slab(outline: PackedVector2Array, z0: float, z1: float, e := 0.0, back := true, front := true) -> void:
+## A flat outline (2D points in x, y, counter-clockwise, simple, concave too) extruded from z0 to z1 in the frame, a
+## bevel `e` round both faces; `k0`, `k1` lean the back and front faces (z0 + k0 * y, z1 + k1 * y: a moulded barrier).
+func slab(outline: PackedVector2Array, z0: float, z1: float, e := 0.0, back := true, front := true, k0 := 0.0, k1 := 0.0) -> void:
 	if outline.size() < 3:
 		return
 	var inner := outline
@@ -442,10 +442,11 @@ func slab(outline: PackedVector2Array, z0: float, z1: float, e := 0.0, back := t
 		sides_drawn.append(0)
 	for side: int in sides_drawn:
 		var z: float = z1 if side == 1 else z0
-		var nrm := Vector3(0, 0, 1 if side == 1 else -1)
+		var k: float = k1 if side == 1 else k0
+		var nrm := Vector3(0, -k, 1).normalized() if side == 1 else Vector3(0, k, -1).normalized()
 		var ix := PackedInt32Array()
 		for p: Vector2 in inner:
-			ix.append(vert(Vector3(p.x, p.y, z), nrm, Vector2(p.x, -p.y)))
+			ix.append(vert(Vector3(p.x, p.y, z + k * p.y), nrm, Vector2(p.x, -p.y)))
 		for t in range(0, tri.size(), 3):
 			tri_i(ix[tri[t]], ix[tri[t + 1]], ix[tri[t + 2]])
 	# the sides (and the bevel bands from the outline to the set-in faces)
@@ -471,15 +472,15 @@ func slab(outline: PackedVector2Array, z0: float, z1: float, e := 0.0, back := t
 			var ib := inner[near[(k + 1) % m]]
 			var dd := (b - a).normalized()
 			var o := Vector3(dd.y, -dd.x, 0.0)
-			face([Vector3(a.x, a.y, zi1), Vector3(b.x, b.y, zi1), Vector3(ib.x, ib.y, z1), Vector3(ia.x, ia.y, z1)], (o + Vector3(0, 0, 1)).normalized())
+			face([Vector3(a.x, a.y, zi1 + k1 * a.y), Vector3(b.x, b.y, zi1 + k1 * b.y), Vector3(ib.x, ib.y, z1 + k1 * ib.y), Vector3(ia.x, ia.y, z1 + k1 * ia.y)], (o + Vector3(0, -k1, 1)).normalized())
 			if back:
-				face([Vector3(a.x, a.y, zi0), Vector3(b.x, b.y, zi0), Vector3(ib.x, ib.y, z0), Vector3(ia.x, ia.y, z0)], (o + Vector3(0, 0, -1)).normalized())
+				face([Vector3(a.x, a.y, zi0 + k0 * a.y), Vector3(b.x, b.y, zi0 + k0 * b.y), Vector3(ib.x, ib.y, z0 + k0 * ib.y), Vector3(ia.x, ia.y, z0 + k0 * ia.y)], (o + Vector3(0, k0, -1)).normalized())
 	for k in m:
 		var a := outline[k]
 		var b := outline[(k + 1) % m]
 		var d := (b - a).normalized()
 		var nrm := Vector3(d.y, -d.x, 0.0)
-		face([Vector3(a.x, a.y, zi0), Vector3(b.x, b.y, zi0), Vector3(b.x, b.y, zi1), Vector3(a.x, a.y, zi1)], nrm)
+		face([Vector3(a.x, a.y, zi0 + k0 * a.y), Vector3(b.x, b.y, zi0 + k0 * b.y), Vector3(b.x, b.y, zi1 + k1 * b.y), Vector3(a.x, a.y, zi1 + k1 * a.y)], nrm)
 
 
 ## A plate of thickness `t` (z0 to z0 + t, in the frame) with real holes: `cells` is a grid of cols x rows cells of

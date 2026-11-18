@@ -10,7 +10,7 @@ const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [14.0, 40.0, 110.0]
 const SHADOW := [true, true, false]
-const OPTS := {"kit_stone": {"piece": [3.0, 3.0], "wear": 0.45, "contact": 1}}
+const OPTS := {"kit_stone": {"piece": [3.0, 3.0], "wear": 0.55, "contact": 1, "age": [3.0, 0.28, 0.55, 0.6]}}
 const COLLISION := {"shape": "capsule", "radius": 0.17, "height": 0.75}
 ## The Chowk's sandstone (sRGB, as drawn) and the carved line.
 const STONE := Color("#a96752")

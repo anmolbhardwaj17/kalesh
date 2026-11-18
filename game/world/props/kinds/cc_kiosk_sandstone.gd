@@ -3,14 +3,19 @@
 ## a chhajja (the sloping stone eave of old Delhi) on small brackets all round at 2.3 m, a flat roof slab with a
 ## cornice. The front (-Z) is a steel rolling shutter between its guide channels under the shutter box, closed and
 ## locked at the foot, with a stone counter ledge in front of it at 0.9 m. Kiosk owners paint the shutter; this one is
-## the grey green of the photos, chipped and dusty (the library's painted metal).
+## the grey green of the photos: its ribs rolled 18 mm deep, the paint chipped to rust in small flakes, dust in the
+## valleys, splash up from the paving; the stone dirty at its foot and streaked under the eave where the rain drips
+## (the library's painted metal and stone with their age).
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [30.0, 80.0, 200.0]
 const SHADOW := [true, true, true]
-const OPTS := {"kit_stone": {"piece": [0.6, 0.3], "joint": 0.004, "wear": 0.5, "contact": 1}, "metal_painted": {"wear": 0.65}}
+const OPTS := {
+	"kit_stone": {"piece": [0.6, 0.3], "joint": 0.004, "wear": 0.55, "contact": 1, "age": [3.0, 0.35, 0.65, 0.6]},
+	"metal_painted": {"wear": 0.75, "contact": 1, "age": [5.0, 0.3, 0.6, 0.7]},
+}
 const COLLISION := {"shape": "box", "size": [2.0, 2.6, 1.5], "centre": [0.0, 1.3, 0.0]}
 const STONE := Color("#a96752")
 const SHUTTER := Color("#6f7a6c")
@@ -60,11 +65,21 @@ static func build(lod: int) -> PM:
 	var sx1 := W - 0.22
 	var z := -D + 0.04
 	if lod == 0:
+		# the slats: 76 mm ribs, each a flat valley, a slope out, a flat crest 18 mm proud and a slope back (the rolled
+		# profile of a shutter slat, deep enough to cast its own shade line under the crest)
 		var y := 0.24
 		var rib := 0.076
+		var prof := [[0.0, 0.0], [0.012, 0.0], [0.024, 0.018], [0.05, 0.018], [0.062, 0.0], [rib, 0.0]]
 		while y + rib <= 1.9:
-			m.face([Vector3(sx0, y, z), Vector3(sx1, y, z), Vector3(sx1, y + rib * 0.5, z - 0.012), Vector3(sx0, y + rib * 0.5, z - 0.012)], Vector3(0, -0.6, -0.8).normalized())
-			m.face([Vector3(sx0, y + rib * 0.5, z - 0.012), Vector3(sx1, y + rib * 0.5, z - 0.012), Vector3(sx1, y + rib, z), Vector3(sx0, y + rib, z)], Vector3(0, 0.6, -0.8).normalized())
+			for k in prof.size() - 1:
+				var a: Array = prof[k]
+				var b: Array = prof[k + 1]
+				var ya := y + float(a[0])
+				var yb := y + float(b[0])
+				var za := z - float(a[1])
+				var zb := z - float(b[1])
+				var nrm := Vector3(0, zb - za, -(yb - ya)).normalized()
+				m.face([Vector3(sx0, ya, za), Vector3(sx1, ya, za), Vector3(sx1, yb, zb), Vector3(sx0, yb, zb)], nrm)
 			y += rib
 		m.box(Vector3(sx0, 0.2, z - 0.03), Vector3(sx1, 0.25, z), 0.006)
 		for lx in [-0.45, 0.45]:

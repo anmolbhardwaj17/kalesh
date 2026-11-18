@@ -8,7 +8,10 @@ const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [14.0, 40.0, 110.0]
 const SHADOW := [true, true, false]
-const OPTS := {"kit_paint": {"wear": 0.65, "contact": 1}, "concrete_precast": {"piece": [3.0, 3.0], "wear": 0.7, "contact": 1}}
+const OPTS := {
+	"kit_paint": {"wear": 0.75, "contact": 1, "age": [5.0, 0.3, 0.55, 0.75]},
+	"concrete_precast": {"piece": [3.0, 3.0], "wear": 0.75, "contact": 1, "age": [4.0, 0.32, 0.6, 0.7]},
+}
 const COLLISION := {"shape": "capsule", "radius": 0.11, "height": 0.75}
 const WHITE := Color("#d9d6cc")
 const RED := Color("#a3322a")

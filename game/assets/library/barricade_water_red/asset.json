@@ -10,22 +10,21 @@
   "files": [
     "game/assets/library/barricade_water_red/barricade_water_red.glb"
   ],
-  "sha256": "8999b9e3caeeee5f0ae939cf5e40af4da61fb1e1a1c33017f53ffd5c6e39062b",
+  "sha256": "7f83a8d925353ee035e29bfb8066280a06511d69ee15a3448baec643a3b22b22",
   "measured": {
     "tris": [
-      570,
-      268,
-      86
+      1370,
+      338,
+      44
     ],
-    "texelDensity": 1098,
+    "texelDensity": 2678,
     "materials": [
       "plastic_moulded",
-      "print_sign",
-      "kit_paint"
+      "print_sign"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-18T19:14:21.745Z",
+  "date": "2026-11-18T23:19:03.984Z",
   "report": "harness/reports/intake/barricade_water_red.json"
 }

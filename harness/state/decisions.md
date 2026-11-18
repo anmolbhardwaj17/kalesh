@@ -1498,3 +1498,20 @@ By: builder P2-155.
 Decision: a verifier or critic score enters as a report file recorded by the orchestrator (`reality.mjs critic <file>`, scorer critic), never through `reality.mjs score`. The guards are what the repo can check: role verifier or critic, a task in the backlog, a snapshot commit that holds a `[<task>]` commit, no future date, a why per line, no repeat; the report is kept in `harness/data/critic/`. The owner score is a form on the Props page, taken only from a same-origin browser fetch (Sec-Fetch-Site and Origin).
 Why: the verifier's `score --by verifier` landed as builder and never counted, and the owner had no way to score. The guards cannot stop a determined forger on a local machine, so they stop the honest mistakes (a builder role, a wrong task or commit, a report recorded twice) and leave an audit trail; the rule row `rm_counting_paths` forbids the rest.
 By: builder P2-260.
+
+## 2026-11-19: Red Fort pedestrian subway: entry built, shut for now (owner)
+Owner: "in default we can keep it shut right now, but later on we will build this pedestrian subway, but that will come later, not anytime soon."
+Decision: the golden street builds the subway entry and its signs, shut; the walkable underground level is deferred (DEFERRED.md row).
+
+## 2026-11-18: Grey test signed off by Anmol
+Quote: "yes, sign off the grey stage: I sign the final map"
+See harness/data/stages.json (stage grey).
+
+## 2026-11-19: Grey stage signed off (owner)
+Owner: "yes, sign off the grey stage: I sign the final map"
+Decision: the grey stage sign-off is recorded (task.mjs stagesignoff grey). Its five partial tasks (P2-192, P2-193, P2-218, P2-194, P2-204) leave the stage panel; their leftovers are carried by P2-234 (finish later, owner 2026-11-17). The Overview shows the golden street panel next.
+
+## 2026-11-19: A street prop's wear is its own `age` layer of the library surface (P2-155 round 2)
+Decision: lib_surface.gdshader takes `age` (vec4, 0 off): x scales the wear marks finer (3 to 5 on a prop), y the road dust and splash band from the ground, z runs from ledges and joints, w the grime film and the sun's fade on paint and plastic. Each kind sets it in its OPTS. Sheets hide a score made before the object's defining files last changed.
+Why: the critic scored wear under 6 on 12 of 15 props: the library's marks are sized for walls and read as blobs and floating smudges on a bollard or a bar. Other surfaces keep age 0, so nothing else changes.
+By: builder P2-155.

@@ -10,7 +10,7 @@ const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [30.0, 90.0, 260.0]
 const SHADOW := [true, true, false]
-const OPTS := {"metal_painted_dark": {"wear": 0.3}}
+const OPTS := {"metal_painted_dark": {"wear": 0.6, "contact": 1, "age": [5.0, 0.35, 0.6, 0.6]}}
 const COLLISION := {"shape": "capsule", "radius": 0.17, "height": 4.5}
 ## Where the lanterns hang (the globes' centres): the night lights of a scene, and their energy and reach.
 const LIGHTS := [Vector3(-0.82, 3.62, 0.0), Vector3(0.82, 3.62, 0.0)]

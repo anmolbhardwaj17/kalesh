@@ -15,7 +15,8 @@ export const LAYOUT = path.join(ROOT, 'game', 'data', 'props_street.json');
 export const JOBS = path.join(ROOT, 'harness', 'data', 'props_street_jobs.json');
 
 /** The jobs of a layout (pure). Tall kinds look at their foot and the lower shaft in the close view (what a walker
- * sees at 1.5 to 3 m), the rest at their middle; an item's `closeLook` looks up at what it holds overhead instead. */
+ * sees at 1.5 to 3 m), the rest at their middle; an item's `closeLook` looks up at what it holds overhead instead,
+ * its `close` sets the close view's distance from its middle. */
 export function buildJobs(layout) {
   const top = layout.walk.top;
   const jobs = layout.items.map((it) => {
@@ -24,6 +25,8 @@ export function buildJobs(layout) {
     const o = { at: [it.at[0], top, it.at[1]], facing, size: [w, h], look: Math.min(h * 0.5, 1.6) };
     if (h > 2.4) Object.assign(o, { closeLook: 0.9, closeEye: 1.6 });
     if (typeof it.closeLook === 'number') Object.assign(o, { closeLook: it.closeLook, closeEye: 1.6 });
+    // a wide item (the fence ring round its bed) names its close distance from its middle
+    if (typeof it.close === 'number') o.close = it.close;
     const v = views(o);
     return { id: it.id, at: o.at, views: v.views };
   });

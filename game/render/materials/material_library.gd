@@ -5,7 +5,7 @@
 ##   Lib.surface(id, opts)   a material of the general library shader (lib_surface.gdshader: concrete, pavers, stone,
 ##                           plaster, painted and bare metal, earth, water, wood, plastic), shared per id and options.
 ##                           For props and kits: `Lib.surface("metal_painted")` tints by vertex colour;
-##                           opts {tone: Color (sRGB, as drawn), tone2, wear, contact, piece: Vector2, cull: false}.
+##                           opts {tone: Color (sRGB, as drawn), tone2, wear, contact, piece: Vector2, cull: false, age: [scale, splash m, runs, grime]}.
 ##   Lib.tile(name, cover)   the id of a bake tile material (road, footpath, wall, ...): the look gives the tile
 ##                           stand-in that material (stylised_b.gd material_for).
 ##   Lib.tag(material, id)   marks a material some other shader family made (roads, facades, tunnels) with its id;
@@ -124,6 +124,9 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	var cr: Variant = opts.get("courses", s.get("courses", [0.0, 0.0, 0.0, 0.0]))
 	m.set_shader_parameter("courses", cr if cr is Vector4 else Vector4(float(cr[0]), float(cr[1]), float(cr[2]), float(cr[3])))
 	m.set_shader_parameter("course_yaw", float(opts.get("course_yaw", 0.0)))
+	# a street prop's age (lib_surface.gdshader `age`: wear scale, splash height, runs, grime; P2-155 round 2)
+	var ag: Variant = opts.get("age", s.get("age", [0.0, 0.0, 0.0, 0.0]))
+	m.set_shader_parameter("age", ag if ag is Vector4 else Vector4(float(ag[0]), float(ag[1]), float(ag[2]), float(ag[3])))
 	m.set_shader_parameter("detail", _detail)
 	_apply_cover(m)
 	_cache[key] = m

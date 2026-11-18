@@ -10,7 +10,10 @@ const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [25.0, 70.0, 160.0]
 const SHADOW := [true, true, false]
-const OPTS := {"metal_painted": {"wear": 0.75, "contact": 1}, "print_sign": {"wear": 0.7, "fade": 0.45, "tone2": Color("#6b5a48")}}
+const OPTS := {
+	"metal_painted": {"wear": 0.85, "contact": 1, "age": [5.0, 0.3, 0.6, 0.75]},
+	"print_sign": {"wear": 0.7, "fade": 0.45, "tone2": Color("#6b5a48")},
+}
 const COLLISION := {"shape": "box", "size": [2.0, 1.1, 0.7], "centre": [0.0, 0.55, 0.0]}
 ## The printed sheet's picture (tools/assets/prop_faces.mjs writes it; the exporter puts it in the model).
 const IMAGES := {"print_sign": "plot_barricade_panel.png"}

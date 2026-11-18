@@ -46,6 +46,18 @@ export const FLAGS = {
   list: ['all', 'kind', 'status', 'scorer'], coverage: [], status: ['note'], redo: ['note', 'by'], requests: ['ack', 'task'],
   dupes: ['json'], 'refs-find': ['max'], 'refs-pick': ['from', 'append'], 'refs-add': [],
 };
+/** When the files that define an object last changed (P2-155 round 2, the sheet's stale score check): now (the newest
+ * file time) when one has changes not committed, else the last commit that touched them; null when git cannot say. */
+function defsChangedAt(entry) {
+  const files = [...new Set((entry.defs || []).map((d) => d.file).filter(Boolean))].filter((f) => fs.existsSync(path.join(ROOT, f)));
+  if (!files.length) return null;
+  const st = spawnSync('git', ['status', '--porcelain', '--', ...files], { cwd: ROOT, encoding: 'utf8' });
+  if (st.status !== 0) return null;
+  if (st.stdout.trim()) return new Date(Math.max(...files.map((f) => fs.statSync(path.join(ROOT, f)).mtimeMs))).toISOString();
+  const lg = spawnSync('git', ['log', '-1', '--format=%cI', '--', ...files], { cwd: ROOT, encoding: 'utf8' });
+  return lg.status === 0 && lg.stdout.trim() ? lg.stdout.trim() : null;
+}
+
 const WORDS = { catalog: 0, jobs: 0, shoot: 0, sheet: Infinity, score: 1, judge: 1, critic: 1, scorers: 0, list: 0, coverage: 0, status: 2, redo: 1, requests: 0, dupes: 0, 'refs-find': Infinity, 'refs-pick': 2, 'refs-add': Infinity };
 const BOOLEANS = ['all', 'night', 'day', 'check', 'write', 'json', 'append'];
 
@@ -142,7 +154,7 @@ async function main(argv) {
         if (!entry) { console.log(`sheet: ${id} is not in the catalog`); continue; }
         const rec = (data.objects || []).find((x) => x.id === id) || null;
         const refs = (readJ(FILES.refs, { refs: {} }).refs || {})[id] || entry.refs || [];
-        const out = await makeSheet({ entry, rec, refs, shots: o.shots ? path.resolve(o.shots) : path.join(FILES.reports, 'shots'), out: path.join(FILES.reports, `${id}.jpg`), root: ROOT });
+        const out = await makeSheet({ entry, rec, refs, shots: o.shots ? path.resolve(o.shots) : path.join(FILES.reports, 'shots'), out: path.join(FILES.reports, `${id}.jpg`), root: ROOT, changedAt: defsChangedAt(entry) });
         console.log(path.relative(ROOT, out));
       }
       return;

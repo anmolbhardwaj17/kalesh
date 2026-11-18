@@ -1,9 +1,10 @@
-## Green welded mesh fence of the planted median garden (P2-155, plan PD-01 no. 5; owner photos 03 and 06,
-## 2026-11-14 and 18): a parametric kind. The game lays it along a bed edge bay by bay (`BAY_M` along +X from the
-## origin, the next bay starting where this one ends, so a curve is a chain of bays); this script builds one bay: a
-## thin green pipe post at its start (1.0 m), the diamond mesh panel 0.9 m tall (the plot fence shader's welded mesh,
-## cut out per pixel: real holes, light through), sagging 2 cm at mid bay and bulging a little, with a tension wire
-## along its top and foot. Dust and rust at the feet (the fence shader and the library's painted metal).
+## Green mesh fence of the planted median garden (P2-155, plan PD-01 no. 5; owner photos 03 and 06, 2026-11-14 and
+## 18): a parametric kind. The game lays it round a bed bay by bay (`BAY_M` along +X, centred on its origin, the next
+## bay starting where this one ends, so the ring round a bed is a chain of bays: `RUN`); this script builds one bay: a
+## thin green pipe post at its start (1.0 m, capped), the diamond mesh 0.9 m tall (the plot fence shader's welded
+## mesh, cut out per pixel: real holes, light through), sagging 2 cm at mid bay and bellied out a little where the
+## plants push it, with a tension wire along its top and foot. Green paint faded and chipped, rust at the post feet,
+## dust and soil splashed up the mesh from the bed (the fence shader and the library's painted metal with its age).
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
@@ -11,7 +12,10 @@ const SOURCE := "code_parametric"
 const BAY_M := 1.5
 const LOD_M := [20.0, 55.0, 120.0]
 const SHADOW := [true, false, false]
-const OPTS := {"metal_painted": {"wear": 0.95, "contact": 1}, "plot_fence": {"kind": 3, "panel_h": 0.9}}
+const OPTS := {"metal_painted": {"wear": 0.95, "contact": 1, "tone2": Color("#5a3a26"), "age": [5.0, 0.22, 0.6, 0.75]}, "plot_fence": {"kind": 3, "panel_h": 0.9}}
+## How the test street and the city lay it: round a planted bed (a stadium `size` metres over its sandstone kerb, the
+## fence `inset` metres inside the kerb's outer edge), the bed planted with `plant` at `per_m2`.
+const RUN := {"shape": "stadium", "size": [4.4, 2.2], "inset": 0.3, "kerb": [0.24, 0.18], "plant": "veg_median_shrub", "per_m2": 2.4}
 const COLLISION := {"shape": "box", "size": [1.5, 1.0, 0.06], "centre": [0.0, 0.5, 0.0]}
 const GREEN := Color("#2f6b3c")
 const PANEL_H := 0.9

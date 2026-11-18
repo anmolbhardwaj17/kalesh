@@ -60,6 +60,12 @@ void fragment() {
 		float inside = clamp(1.0 - length(v_l.xz) / 0.9, 0.0, 1.0) * 0.35 + (1.0 - smoothstep(0.6, 2.0, v_l.y)) * 0.2;
 		col = mix(col, vec3(lib_luma(col)), 0.16) * (1.0 - inside) * 0.92;
 		col = mix(col, col * 0.85 + LIB_DUST * 0.15, smoothstep(0.55, 0.8, lib_fbm(v_w.xz * 3.0 + v_w.y)) * 0.4);
+		// (P2-155 round 2) a few leaves dried yellow and brown, in patches a leaf or two across, and the road's dust
+		// greying the low leaves (a median shrub by the traffic is pale with it)
+		float dry = smoothstep(0.66, 0.74, lib_fbm(v_w.xz * 9.0 + v_w.y * 7.0 + 31.0));
+		col = mix(col, vec3(lib_luma(col)) * vec3(1.3, 1.05, 0.5), dry * 0.35);
+		float low = 1.0 - smoothstep(0.3, 2.5, v_l.y);
+		col = mix(col, LIB_DUST * 1.9, low * 0.12 * (0.5 + 0.5 * lib_fbm(v_w.xz * 2.0 + 5.0)));
 		BACKLIGHT = col * 0.35;
 		rough = 0.7;
 		spec = 0.3;

@@ -10,7 +10,10 @@ const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [40.0, 120.0, 300.0]
 const SHADOW := [true, true, false]
-const OPTS := {"metal_galvanised": {"wear": 0.5}, "print_sign": {"wear": 0.55, "fade": 0.35, "sheen": 1.0, "tone2": Color("#8d8f8c")}}
+const OPTS := {
+	"metal_galvanised": {"wear": 0.65, "contact": 1, "age": [4.0, 0.35, 0.65, 0.6]},
+	"print_sign": {"wear": 0.55, "fade": 0.35, "sheen": 1.0, "tone2": Color("#8d8f8c")},
+}
 const COLLISION := {"shape": "convex"}
 const IMAGES := {"print_sign": "road_sign_face.png"}
 ## The board outline in its own frame (x to the reader's right, y up, metres from the board's centre): the point on

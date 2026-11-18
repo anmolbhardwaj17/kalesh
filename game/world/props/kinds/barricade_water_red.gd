@@ -1,87 +1,155 @@
-## Red water-filled road barrier (P2-155, plan PD-01 no. 12; Street View 03 of Netaji Subhash Marg, 2025-10): a
-## roto-moulded plastic barrier 1.0 m long and 0.8 m tall: a hollow base 0.45 m deep sloping in to 0.32 m (filled
-## with water through a cap on top), its long faces moulded with double chevrons and the maker's line (the print of
-## prop_faces.mjs, with the grime of the road at the foot), an upper frame 0.16 m deep with four
-## upright hand holes cut right through, a rounded top rail with white reflective tape, and the lugs at the ends that
-## lock one barrier to the next. Sun-faded red plastic, scuffed and dusty at the foot (library moulded plastic).
+## Red water-filled road barrier of the Delhi Traffic Police (P2-155, plan PD-01 no. 12; Street View 03 of Netaji
+## Subhash Marg, 2025-10, the two barriers at the kerb): a roto-moulded plastic barrier 1.0 m long and 1.15 m tall.
+## The base (0.5 m) is the water tank: 0.46 m deep at the foot leaning in to 0.3 m at its top, standing on four feet
+## with shallow arches between them, a raised label panel in the middle of each long face with two moulded chevrons
+## either side pointing the traffic on, a filler cap on its shoulder. Over it the frame, 0.13 m deep leaning in to
+## 0.09 m: two side posts and an arched crown (taller in the middle) round five long slots with rounded ends between
+## four bars, a white reflective band round every bar at 0.85 m, the force's white sticker on the crown, and the lugs
+## at the ends that lock one barrier to the next. Sun-faded red plastic, dusty and splashed from the road at the foot,
+## scuffed and grimy where hands and bumpers meet it (library moulded plastic with its age).
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [25.0, 70.0, 160.0]
 const SHADOW := [true, true, false]
-const OPTS := {"plastic_moulded": {"wear": 0.7, "tone2": Color("#b6584a"), "contact": 1}, "kit_paint": {"wear": 0.45}, "print_sign": {"wear": 0.6, "fade": 0.35, "tone2": Color("#9a4a3e")}}
+const OPTS := {
+	"plastic_moulded": {"wear": 0.75, "tone2": Color("#b6584a"), "contact": 1, "age": [4.0, 0.32, 0.5, 0.8]},
+	"print_sign": {"wear": 0.6, "fade": 0.35, "tone2": Color("#9a4a3e")},
+}
 const IMAGES := {"print_sign": "water_barrier_face.png"}
-const COLLISION := {"shape": "box", "size": [1.08, 0.8, 0.45], "centre": [0.0, 0.4, 0.0]}
+const COLLISION := {"shape": "box", "size": [1.04, 1.15, 0.46], "centre": [0.0, 0.575, 0.0]}
 const RED := Color("#c4372a")
 const TAPE := Color("#e8e4da")
 const L := 0.5
+## The base: its top, the half depth at the foot and how it leans in (metres of half depth per metre up).
+const BASE_Y := 0.5
+const BASE_Z := 0.23
+const BASE_K := -0.16
+## The frame: half depth where it would meet the ground and its lean.
+const FRAME_Z := 0.0958
+const FRAME_K := -0.0615
+const SIDE_W := 0.09
+const BAR_W := 0.06
 
 
-## The frame that maps an outline in (z, y) and an extrusion along -X... +X: local x is world +Z, local z is world -X.
-const SIDE := Transform3D(Basis(Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(-1, 0, 0)), Vector3.ZERO)
+## The crown's top at x (an arch, 1.15 m in the middle, 1.056 m at the ends) and the slots' tops under it.
+static func crown_top(x: float) -> float:
+	return 1.04 + 0.11 * cos(PI * x / 1.1)
+
+
+static func slot_top(x: float) -> float:
+	return crown_top(x) - 0.085
 
 
 static func build(lod: int) -> PM:
 	var m := PM.new()
 	m.use("plastic_moulded", RED)
-	var e := 0.025 if lod == 0 else (0.012 if lod == 1 else 0.0)
-	# the base: a trapezoid section extruded along x
-	m.push(SIDE)
-	# (the long edges rounded off in the section; the ends bevelled by the slab)
-	m.slab(PackedVector2Array([Vector2(-0.205, 0.0), Vector2(0.205, 0.0), Vector2(0.222, 0.02), Vector2(0.1745, 0.33), Vector2(0.14, 0.36),
-		Vector2(-0.14, 0.36), Vector2(-0.1745, 0.33), Vector2(-0.222, 0.02)]), -L, L, e)
-	m.pop()
-	# the upper frame: end uprights, a rounded top rail, the pierced middle
-	var y0 := 0.36
-	var y1 := 0.72
-	m.box(Vector3(-L, y0, -0.08), Vector3(-L + 0.1, y1, 0.08), e * 0.5)
-	m.box(Vector3(L - 0.1, y0, -0.08), Vector3(L, y1, 0.08), e * 0.5)
-	m.push(SIDE)
-	m.slab(PackedVector2Array([Vector2(-0.085, y1), Vector2(0.085, y1), Vector2(0.085, y1 + 0.05), Vector2(0.06, y1 + 0.08), Vector2(-0.06, y1 + 0.08), Vector2(-0.085, y1 + 0.05)]), -L, L, e * 0.4)
-	m.pop()
-	var cell := Vector2((2.0 * L - 0.2) / 4.0, y1 - y0)
-	if lod < 2:
-		var slot := func(i: int, _j: int) -> PackedVector2Array:
-			var c := Vector2(-L + 0.1 + (i + 0.5) * cell.x, y0 + cell.y * 0.5)
-			var out := PackedVector2Array()
-			var hw := cell.x * 0.19
-			var hh := cell.y * 0.4
-			# a stadium (round ends top and bottom) of 12 points; a diamond at level 1
-			if lod == 1:
-				for k in 4:
-					var a := TAU * float(k) / 4.0
-					out.append(c + Vector2(cos(a) * hw, sin(a) * hh))
-				return out
-			for k in 12:
-				var a := TAU * float(k) / 12.0
-				var q := Vector2(cos(a) * hw, sin(a) * hw)
-				q.y += signf(sin(a)) * (hh - hw) if absf(sin(a)) > 0.01 else 0.0
-				out.append(c + q)
-			return out
-		m.pierced(Vector2(-L + 0.1, y0), cell, 4, 1, -0.08, 0.16, slot)
-	else:
-		m.box(Vector3(-L + 0.1, y0, -0.06), Vector3(L - 0.1, y1, 0.06))
+	var e := 0.02 if lod == 0 else (0.01 if lod == 1 else 0.0)
+	# the base: the front outline (four feet and the arches between them) leaning in on both long faces
+	var base := PackedVector2Array([Vector2(-L, 0.0)])
 	if lod == 0:
-		# the lugs: a male pin at +X, a female socket ring at -X
-		m.push(Transform3D(Basis(Vector3(0, -1, 0), Vector3(1, 0, 0), Vector3(0, 0, 1)), Vector3(L, 0.2, 0.0)))
-		m.prism(8, 0.045, 0.045, 0.0, 0.06, 0.01, true)
+		for a: Vector2 in [Vector2(-0.42, -0.16), Vector2(-0.12, 0.12), Vector2(0.16, 0.42)]:
+			for k in 7:
+				var t := float(k) / 6.0
+				base.append(Vector2(lerpf(a.x, a.y, t), sin(PI * t) * 0.062))
+	base.append_array(PackedVector2Array([Vector2(L, 0.0), Vector2(L, BASE_Y - 0.03), Vector2(L - 0.03, BASE_Y), Vector2(-L + 0.03, BASE_Y), Vector2(-L, BASE_Y - 0.03)]))
+	m.slab(base, -BASE_Z, BASE_Z, e, true, true, -BASE_K, BASE_K)
+	# the frame: two side posts and the arched crown as one outline round the slot field, then the bars
+	var n := 12 if lod == 0 else 6
+	var x_in := L - SIDE_W
+	if lod < 2:
+		var u := PackedVector2Array([Vector2(-L, BASE_Y - 0.02), Vector2(-x_in, BASE_Y - 0.02)])
+		for k in n + 1:
+			var x := lerpf(-x_in, x_in, float(k) / n)
+			u.append(Vector2(x, slot_top(x)))
+		u.append_array(PackedVector2Array([Vector2(x_in, BASE_Y - 0.02), Vector2(L, BASE_Y - 0.02)]))
+		for k in n + 1:
+			var x := lerpf(L, -L, float(k) / n)
+			u.append(Vector2(x, crown_top(x) - (0.012 if absf(x) > L - 0.02 else 0.0)))
+		m.slab(_ccw(u), -FRAME_Z, FRAME_Z, e * 0.5, true, true, -FRAME_K, FRAME_K)
+		# the four bars, their ends flared into the base and the crown (the slots' rounded ends)
+		var slot := (2.0 * x_in - 4.0 * BAR_W) / 5.0
+		for b in 4:
+			var cx := -x_in + slot * (b + 1) + BAR_W * (b + 0.5)
+			var top := slot_top(cx) + 0.01
+			var hw := BAR_W * 0.5
+			var f := slot * 0.3 if lod == 0 else 0.0
+			var bar := PackedVector2Array([Vector2(cx - hw - f, BASE_Y - 0.02), Vector2(cx + hw + f, BASE_Y - 0.02)])
+			if lod == 0:
+				bar.append_array(PackedVector2Array([Vector2(cx + hw + f * 0.35, BASE_Y + f * 0.25), Vector2(cx + hw + f * 0.08, BASE_Y + f * 0.7)]))
+				bar.append_array(PackedVector2Array([Vector2(cx + hw + f * 0.08, top - f * 0.7), Vector2(cx + hw + f * 0.35, top - f * 0.25), Vector2(cx + hw + f, top), Vector2(cx - hw - f, top)]))
+				bar.append_array(PackedVector2Array([Vector2(cx - hw - f * 0.35, top - f * 0.25), Vector2(cx - hw - f * 0.08, top - f * 0.7)]))
+				bar.append_array(PackedVector2Array([Vector2(cx - hw - f * 0.08, BASE_Y + f * 0.7), Vector2(cx - hw - f * 0.35, BASE_Y + f * 0.25)]))
+			else:
+				bar.append_array(PackedVector2Array([Vector2(cx + hw, top), Vector2(cx - hw, top)]))
+			# (a hair inside the frame's faces, so the two never fight where they overlap)
+			m.slab(bar, -FRAME_Z + 0.002, FRAME_Z - 0.002, e * 0.4, true, true, -FRAME_K, FRAME_K)
+	else:
+		var plate := PackedVector2Array([Vector2(-L, BASE_Y - 0.02), Vector2(L, BASE_Y - 0.02)])
+		for k in 5:
+			var x := lerpf(L, -L, float(k) / 4.0)
+			plate.append(Vector2(x, crown_top(x)))
+		m.slab(plate, -FRAME_Z, FRAME_Z, 0.0, true, true, -FRAME_K, FRAME_K)
+	if lod == 0:
+		for sz: float in [-1.0, 1.0]:
+			# each long face seen from outside: x to the reader's right, the face leaning back
+			m.push(Transform3D(Basis(Vector3.UP, 0.0 if sz > 0.0 else PI), Vector3.ZERO))
+			# the raised label panel and the chevrons, 6 mm proud of the leaning face
+			m.slab(PackedVector2Array([Vector2(-0.13, 0.15), Vector2(0.13, 0.15), Vector2(0.13, 0.39), Vector2(-0.13, 0.39)]), BASE_Z - 0.003, BASE_Z + 0.005, 0.004, false, true, BASE_K, BASE_K)
+			for cx: float in [-0.36, -0.24, 0.24, 0.36]:
+				m.slab(_chevron(cx, 0.27, 0.085, 0.1, 0.035), BASE_Z - 0.003, BASE_Z + 0.006, 0.004, false, true, BASE_K, BASE_K)
+			m.pop()
+		# the lugs: a male pin at +X, a female socket ring at -X, both at the base and under the crown
+		for y: float in [0.25, 0.9]:
+			m.push(Transform3D(Basis(Vector3(0, -1, 0), Vector3(1, 0, 0), Vector3(0, 0, 1)), Vector3(L, y, 0.0)))
+			m.prism(8, 0.035, 0.03, 0.0, 0.05, 0.008, true)
+			m.pop()
+			m.push(Transform3D(Basis(Vector3(0, 1, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1)), Vector3(-L, y, 0.0)))
+			m.prism(8, 0.045, 0.045, 0.0, 0.03, 0.008, true)
+			m.pop()
+		# the filler cap on the base's shoulder (front left)
+		m.push(Transform3D(Basis.IDENTITY, Vector3(-0.32, BASE_Y, 0.11)))
+		m.lathe(PackedVector2Array([Vector2(0.032, -0.005), Vector2(0.032, 0.014), Vector2(0.026, 0.02), Vector2(0.0, 0.021)]), 10, true)
 		m.pop()
-		m.push(Transform3D(Basis(Vector3(0, 1, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1)), Vector3(-L, 0.55, 0.0)))
-		m.prism(8, 0.05, 0.05, 0.0, 0.04, 0.008, true)
-		m.pop()
-		# the filler cap on the base top
-		m.lathe(PackedVector2Array([Vector2(0.05, 0.355), Vector2(0.05, 0.375), Vector2(0.0, 0.38)]), 10, true)
-	# the moulded long faces of the base: the print 1 mm over each sloping face (chevrons, the maker's line, grime)
-	m.use("print_sign")
-	for sz: float in [-1.0, 1.0]:
-		var lo := Vector3(0, 0.025, sz * (0.2215 + 0.001))
-		var hi := Vector3(0, 0.325, sz * (0.1755 + 0.001))
-		# seen from +Z the reader's right is +X; from -Z it is -X
-		var r := L - 0.03 if sz > 0.0 else -(L - 0.03)
-		m.picture(Vector3(-r, lo.y, lo.z), Vector3(r, lo.y, lo.z), Vector3(r, hi.y, hi.z), Vector3(-r, hi.y, hi.z), Vector3(0, 0.153, sz).normalized())
-	# white reflective tape round the top rail
-	m.use("kit_paint", TAPE)
-	for sz in [-1.0, 1.0]:
-		m.face([Vector3(-L + 0.1, y1 + 0.012, sz * 0.0865), Vector3(L - 0.1, y1 + 0.012, sz * 0.0865), Vector3(L - 0.1, y1 + 0.042, sz * 0.0865), Vector3(-L + 0.1, y1 + 0.042, sz * 0.0865)], Vector3(0, 0, sz))
+	if lod < 2:
+		# the force's sticker on the crown, both faces
+		m.use("print_sign")
+		for sz: float in [-1.0, 1.0]:
+			var y0 := 1.076
+			var y1 := 1.106
+			var z0 := FRAME_Z + FRAME_K * y0 + 0.0012
+			var z1 := FRAME_Z + FRAME_K * y1 + 0.0012
+			var r := 0.19 * sz
+			m.picture(Vector3(-r, y0, sz * z0), Vector3(r, y0, sz * z0), Vector3(r, y1, sz * z1), Vector3(-r, y1, sz * z1), Vector3(0, -FRAME_K, sz).normalized())
+		# white reflective bands round the posts and the bars at 0.85 m, both faces
+		# (white moulded-in reflective strips: the barrier's own plastic, tinted white, so they age with it)
+		m.use("plastic_moulded", TAPE)
+		var slot2 := (2.0 * x_in - 4.0 * BAR_W) / 5.0
+		# (x from, x to, how far the face is set in: the bars stand 2 mm behind the frame's faces)
+		var xs: Array[Vector3] = [Vector3(-L + 0.012, -x_in - 0.004, 0.0), Vector3(x_in + 0.004, L - 0.012, 0.0)]
+		for b in 4:
+			var cx := -x_in + slot2 * (b + 1) + BAR_W * (b + 0.5)
+			xs.append(Vector3(cx - BAR_W * 0.5 + 0.004, cx + BAR_W * 0.5 - 0.004, 0.002))
+		for sz: float in [-1.0, 1.0]:
+			for x: Vector3 in xs:
+				var ya := 0.82
+				var yb := 0.88
+				var za := sz * (FRAME_Z - x.z + FRAME_K * ya + 0.0015)
+				var zb := sz * (FRAME_Z - x.z + FRAME_K * yb + 0.0015)
+				m.face([Vector3(x.x, ya, za), Vector3(x.y, ya, za), Vector3(x.y, yb, zb), Vector3(x.x, yb, zb)], Vector3(0, -FRAME_K, sz).normalized())
 	return m
+
+
+## A chevron pointing +X (a '>' of arm width `w` and height `h`, `t` thick across its arms) centred on (cx, cy).
+static func _chevron(cx: float, cy: float, w: float, h: float, t: float) -> PackedVector2Array:
+	var hw := w * 0.5
+	var hh := h * 0.5
+	return _ccw(PackedVector2Array([Vector2(cx - hw, cy - hh), Vector2(cx - hw + t, cy - hh), Vector2(cx + hw, cy), Vector2(cx - hw + t, cy + hh), Vector2(cx - hw, cy + hh), Vector2(cx + hw - t, cy)]))
+
+
+## The outline counter-clockwise (the slab's winding).
+static func _ccw(p: PackedVector2Array) -> PackedVector2Array:
+	if Geometry2D.is_polygon_clockwise(p):
+		p.reverse()
+	return p

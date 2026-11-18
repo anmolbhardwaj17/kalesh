@@ -10,10 +10,10 @@
   "files": [
     "game/assets/library/cc_kiosk_sandstone/cc_kiosk_sandstone.glb"
   ],
-  "sha256": "78e11852d5ad53553aad156d865ee5af9361b135ebd8c3902be89854efeee902",
+  "sha256": "4891393d95e19d3ecd529e2a27738e22c580712ce3a7cba12f57a17b75a1cae5",
   "measured": {
     "tris": [
-      1020,
+      1146,
       156,
       116
     ],
@@ -25,6 +25,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-18T19:14:20.632Z",
+  "date": "2026-11-18T22:51:39.213Z",
   "report": "harness/reports/intake/cc_kiosk_sandstone.json"
 }

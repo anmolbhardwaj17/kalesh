@@ -10,7 +10,10 @@ const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [22.0, 60.0, 150.0]
 const SHADOW := [true, true, false]
-const OPTS := {"kit_stone": {"piece": [3.0, 3.0], "wear": 0.5, "contact": 1}}
+const OPTS := {
+	"kit_stone": {"piece": [3.0, 3.0], "wear": 0.6, "contact": 1, "age": [3.0, 0.14, 0.5, 0.6]},
+	"terracotta": {"wear": 0.7, "contact": 1, "age": [3.0, 0.0, 0.7, 0.6]},
+}
 const COLLISION := {"shape": "convex"}
 const STONE := Color("#a96752")
 ## The soil's height inside the bowl (the sapling's foot).

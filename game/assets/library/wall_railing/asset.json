@@ -10,12 +10,12 @@
   "files": [
     "game/assets/library/wall_railing/wall_railing.glb"
   ],
-  "sha256": "84dd1a091a481ec5c184359c72bade1b51f0586044623d76a660726e14767127",
+  "sha256": "288537d163068c348e3c8351bc2d78716ee131e3ec0abaa99a6e5ebfde15624e",
   "measured": {
     "tris": [
-      322,
-      42,
-      22
+      492,
+      52,
+      12
     ],
     "texelDensity": "procedural",
     "materials": [
@@ -26,6 +26,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-18T19:14:22.303Z",
+  "date": "2026-11-18T23:11:21.128Z",
   "report": "harness/reports/intake/wall_railing.json"
 }

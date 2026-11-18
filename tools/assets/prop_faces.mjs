@@ -8,8 +8,7 @@
 //                            Urdu lines in white
 //   plot_barricade_panel.png 1024 x 240: the Delhi Police barricade sheet, yellow with black hazard stripes at the
 //                            ends, "दिल्ली पुलिस" in red over "DELHI POLICE" in black
-//   water_barrier_face.png   1024 x 336: the moulded long face of the red water barrier (chevrons, the maker's line,
-//                            the white strip, scuffs, grime from the foot)
+//   water_barrier_face.png   1024 x 80: the white sticker on the red water barrier's crown, DELHI TRAFFIC POLICE
 //   shrub_leaves.png         1024 x 512 RGBA: the median shrub's leaf (one photographed CC0 leaf of Poly Haven
 //                            shrub_02, cut out) and a cluster of them for its far cards
 // Size: 512 px per metre or more on each (FIDELITY_BAR row 1, the intake's texel check).
@@ -63,25 +62,17 @@ export function barricadeSvg({ w = 1024, h = 240 } = {}) {
     + top.svg + bottom.svg + '</svg>';
 }
 
-/** The moulded face of the red water barrier's base: 1024 by 336 px over 1.0 by 0.33 m (the sloping long face).
- * Sun-faded red plastic, the double chevrons and the maker's moulded line raised in it (a lighter top edge, a darker
- * foot), a white reflective strip, scuffs, and the road's grime rising from the foot. */
-export function waterBarrierSvg({ w = 1024, h = 336 } = {}) {
-  const chev = (x) => {
-    const p = (dx, dy) => `${x + dx},${dy}`;
-    const shape = [p(0, 70), p(64, 70), p(150, 168), p(64, 266), p(0, 266), p(86, 168)].join(' ');
-    return `<polygon points="${shape}" fill="#d2584a"/><polyline points="${[p(0, 70), p(64, 70), p(150, 168)].join(' ')}" fill="none" stroke="#e2786a" stroke-width="5"/>`
-      + `<polyline points="${[p(150, 168), p(64, 266), p(0, 266)].join(' ')}" fill="none" stroke="#8e2c23" stroke-width="6"/>`;
-  };
-  const text = fitLine('anton', 'DELHI TRAFFIC POLICE', { x: w / 2, y: 312, maxW: 420, size: 30, attrs: 'fill="#a7392e"', track: 3 });
-  const scuffs = [[180, 120, 70, 6, -8], [610, 200, 110, 5, 4], [760, 90, 60, 4, -3], [300, 230, 90, 5, 12], [880, 250, 70, 6, -10]]
-    .map(([x, y, l, t, a]) => `<rect x="${x}" y="${y}" width="${l}" height="${t}" rx="3" fill="#e9a397" opacity="0.55" transform="rotate(${a} ${x} ${y})"/>`).join('');
+/** The force's sticker on the red water barrier's crown: 1024 by 80 px over 0.38 by 0.03 m (P2-155 round 2: the
+ * chevrons and the label panel are moulded in the plastic now). A white reflective strip, "DELHI TRAFFIC POLICE" in
+ * red, sun-yellowed and scuffed, dirt in its edges. */
+export function waterBarrierSvg({ w = 1024, h = 80 } = {}) {
+  const text = fitLine('anton', 'DELHI TRAFFIC POLICE', { x: w / 2, y: 62, maxW: 900, size: 54, attrs: 'fill="#b8352b"', track: 6 });
+  const scuffs = [[120, 20, 90, 5, -6], [520, 50, 140, 4, 3], [800, 14, 70, 4, -2], [300, 60, 60, 5, 9]]
+    .map(([x, y, l, t, a]) => `<rect x="${x}" y="${y}" width="${l}" height="${t}" rx="2" fill="#a59c8a" opacity="0.45" transform="rotate(${a} ${x} ${y})"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`
-    + `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf5a4b"/><stop offset="0.55" stop-color="#c2443a"/><stop offset="1" stop-color="#a53a30"/></linearGradient>`
-    + `<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#6e5a48" stop-opacity="0"/><stop offset="1" stop-color="#6e5a48" stop-opacity="0.75"/></linearGradient></defs>`
-    + `<rect width="${w}" height="${h}" fill="url(#g)"/>`
-    + `<rect x="0" y="16" width="${w}" height="26" fill="#e8e4da"/><rect x="0" y="40" width="${w}" height="3" fill="#8e2c23" opacity="0.5"/>`
-    + chev(250) + chev(420) + chev(590) + text.svg + scuffs
+    + '<defs><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6a52" stop-opacity="0.35"/><stop offset="0.25" stop-color="#7a6a52" stop-opacity="0"/>'
+    + '<stop offset="0.75" stop-color="#7a6a52" stop-opacity="0"/><stop offset="1" stop-color="#7a6a52" stop-opacity="0.45"/></linearGradient></defs>'
+    + `<rect width="${w}" height="${h}" fill="#e6e0cf"/>` + text.svg + scuffs
     + `<rect width="${w}" height="${h}" fill="url(#d)"/></svg>`;
 }
 
