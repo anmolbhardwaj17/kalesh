@@ -8,6 +8,7 @@ const KitBuild := preload("res://world/landmarks/kit_build.gd")
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const LandmarkModel := preload("res://world/landmarks/landmark_model.gd")
+const PrincelyHouse := preload("res://world/landmarks/recipes/princely_house.gd")
 
 var t
 var tree: SceneTree
@@ -79,6 +80,41 @@ static func _wound_right(parts: Dictionary) -> float:
 				if geo.dot(n[idx[i]] + n[idx[i + 1]] + n[idx[i + 2]]) > 0.0:
 					good += 1
 	return float(good) / maxf(1.0, all)
+
+
+## P2-121 verifier round 1: Baroda House's portico stood off its narrow, slanted front bay (a beam on two free
+## columns) and its dome's drum hung over the parapet. Both now fit the plan: the portico's back corners lie on the
+## wall it stands on, its front corners outside the plan, and the drum with its lip stays 0.5 m inside every wall.
+func test_a_princely_portico_and_dome_stand_on_the_house() -> void:
+	# the real Baroda House plan (OSM way/351794375 as the bake gives it) and the butterfly fixture of cases()
+	var plans := [
+		{"id": "baroda", "ring": [[23.02, -29.06], [22.84, -15.48], [27.72, -15.18], [27.57, -9.45], [23.18, -9.6], [21.97, 5.17], [16.51, 5.47], [13.02, 8.34], [11.05, 11.96], [11.05, 17.84], [-1.08, 25.69], [-0.02, 29.6], [-5.48, 32.63], [-7.14, 28.25], [-19, 32.17], [-31.39, 8.05], [-23.21, 5.47], [-10.33, -2.22], [-9.11, -11.11], [-8.51, -22.72], [-8.81, -29.96]],
+			"hall": Vector2(6.59, -7.55), "hallR": 16.05, "frontDeg": 194.0, "frontM": 40.05},
+		{"id": "butterfly", "ring": [[-10, -12], [10, -12], [12, 0], [34, 14], [28, 24], [8, 12], [0, 16], [-8, 12], [-28, 24], [-34, 14], [-12, 0]],
+			"hall": Vector2(0, -2), "hallR": 10.0, "frontDeg": 180.0, "frontM": 18.0},
+	]
+	for pl: Dictionary in plans:
+		var ring := PackedVector2Array()
+		for q in pl.ring:
+			ring.append(Vector2(float(q[0]), float(q[1])))
+		var a := deg_to_rad(float(pl.frontDeg))
+		var f := Vector2(sin(a), -cos(a))
+		var po := PrincelyHouse.portico_frame(ring, pl.hall, f, pl.hallR, pl.frontM, 4.2)
+		var worst := 0.0
+		for b: Vector2 in po.back:
+			worst = maxf(worst, absf(PrincelyHouse._clearance(ring, b)))
+		t.ok(worst < 0.05, "%s: the portico's back corners lie on its wall (%.2f m off)" % [pl.id, worst])
+		var nrm: Vector2 = po.n
+		var side := Vector2(nrm.y, -nrm.x)
+		var out_ok := true
+		for sx in [-0.5, 0.5]:
+			var fc: Vector2 = po.c + nrm * 2.1 + side * float(po.w) * float(sx)
+			out_ok = out_ok and not Geometry2D.is_point_in_polygon(fc, ring)
+		t.ok(out_ok, "%s: the portico's front corners stand outside the plan" % pl.id)
+		t.ok(float(po.w) >= 3.0 and float(po.w) <= 15.0, "%s: portico %.1f m wide" % [pl.id, po.w])
+		var dome := PrincelyHouse.dome_spot(ring, pl.hall, f, pl.hallR, pl.frontM)
+		var clear := PrincelyHouse._clearance(ring, dome.c)
+		t.ok(clear >= float(dome.r) * 1.06 + 0.49, "%s: the drum (r %.1f m, lip %.1f) is %.1f m inside the walls" % [pl.id, dome.r, float(dome.r) * 1.06, clear])
 
 
 func test_parts_keep_their_outline_and_wind_right() -> void:

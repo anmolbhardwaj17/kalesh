@@ -196,9 +196,9 @@
             "arjun",
             "peepal",
             "amaltas",
-            "ashoka"
+            "gulmohar"
           ],
-          "note": "Lawns to the road, big trees on the plot line, ashoka rows at the gates."
+          "note": "Lawns to the road, big trees on the plot line, broad avenue crowns on the road."
         },
         "props": {
           "never": [
@@ -241,8 +241,7 @@
           "species": [
             "jamun",
             "neem",
-            "arjun",
-            "ashoka"
+            "arjun"
           ],
           "note": "Avenue trees on the road, lawns and clipped hedges inside the walls."
         },
@@ -290,7 +289,8 @@
             "arjun",
             "peepal",
             "rain_tree",
-            "ashoka"
+            "amaltas",
+            "gulmohar"
           ],
           "note": "Old avenue trees on the road, lawns behind the walls."
         },
@@ -323,8 +323,7 @@
             "arjun",
             "peepal",
             "amaltas",
-            "gulmohar",
-            "ashoka"
+            "gulmohar"
           ],
           "note": "One species to an avenue, a tree tunnel over the road, hedges on every plot line."
         },
@@ -379,7 +378,6 @@
             "arjun",
             "amaltas",
             "gulmohar",
-            "ashoka",
             "rain_tree"
           ],
           "note": "Tall trees inside the wall, bougainvillea over it."
@@ -414,7 +412,6 @@
             "peepal",
             "gulmohar",
             "jamun",
-            "ashoka",
             "amaltas",
             "rain_tree",
             "arjun"
@@ -454,7 +451,6 @@
             "peepal",
             "gulmohar",
             "jamun",
-            "ashoka",
             "amaltas",
             "rain_tree",
             "arjun"
@@ -491,7 +487,6 @@
             "rain_tree",
             "peepal",
             "jamun",
-            "ashoka",
             "gulmohar",
             "amaltas",
             "arjun"
@@ -527,7 +522,6 @@
             "jamun",
             "gulmohar",
             "amaltas",
-            "ashoka",
             "arjun",
             "rain_tree"
           ],
@@ -765,8 +759,7 @@
             "jamun",
             "amaltas",
             "arjun",
-            "gulmohar",
-            "ashoka"
+            "gulmohar"
           ],
           "note": "Old trees on lawn, scrub at the edges."
         },
@@ -875,8 +868,7 @@
           "species": [
             "neem",
             "peepal",
-            "gulmohar",
-            "ashoka"
+            "gulmohar"
           ],
           "note": "A tree where a lane widens."
         },
@@ -906,8 +898,7 @@
           "species": [
             "neem",
             "peepal",
-            "jamun",
-            "ashoka"
+            "jamun"
           ],
           "note": "Big shade trees over the waiting pavement."
         },
@@ -979,7 +970,6 @@
             "arjun",
             "amaltas",
             "gulmohar",
-            "ashoka",
             "rain_tree"
           ],
           "note": "Grouped trees on lawn."
@@ -1108,8 +1098,7 @@
             "jamun",
             "arjun",
             "gulmohar",
-            "amaltas",
-            "ashoka"
+            "amaltas"
           ],
           "note": "Grass, scrub and a few trees along the wall."
         },

@@ -38,6 +38,7 @@
     { "match": "^lm_jama_masjid$", "height": [35, 50], "footprint": [60, 120], "note": "40 m minarets" },
     { "match": "^lm_war_memorial$", "height": [12, 20], "footprint": [5, 250], "note": "15.5 m obelisk inside the circles" },
     { "match": "^lm_cp_circle$", "height": [8, 30], "footprint": [100, 700] },
+    { "match": "^lm_(hyderabad|baroda|patiala|jaipur|bikaner)_house$", "height": [10, 30], "footprint": [30, 140], "note": "P2-121 princely houses: two tall storeys, 12 to 15 m to the parapet, the dome over it; plans 45 m (Baroda) to 130 m (Hyderabad) across" },
     { "match": "^char_", "height": [1.45, 2], "footprint": [0.3, 2], "note": "leads in T or A pose" }
   ],
   "classes": {

@@ -84,13 +84,16 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 	if lod <= 1:
 		_windows(m, ring, plinth, storey, y1, lod, base)
 	# the dome on its drum over the hall: a low hemisphere, seen over the parapet from the road
+	var a := deg_to_rad(front_deg)
+	var f := Vector2(sin(a), -cos(a))
 	if has_dome:
-		var r := clampf(hall_r * 0.55, 4.0, 9.0)
-		var drum := r * 0.38
 		# over the entrance hall: a little behind the front wall (the photos: the dome stands over the centre of the
-		# entrance front, not over the middle of the plan, which in a butterfly plan is a court)
-		var a0 := deg_to_rad(front_deg)
-		var dc := hall + Vector2(sin(a0), -cos(a0)) * maxf(0.0, front_m - r - 4.0)
+		# entrance front, not over the middle of the plan, which in a butterfly plan is a court), its drum and lip
+		# inside the walls (a drum past the parapet hangs over the street, P2-121 verifier round 1)
+		var spot := dome_spot(ring, hall, f, hall_r, front_m)
+		var r: float = spot.r
+		var drum := r * 0.38
+		var dc: Vector2 = spot.c
 		var c := Vector3(dc.x, wall_h, dc.y)
 		m.cyl(c, r, drum, Parts.seg(lod, 28), st.dome_col.darkened(0.06), 1.0, false)
 		if lod <= 1:
@@ -98,18 +101,21 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 		Parts.shallow_dome(m, c + Vector3(0, drum + (0.3 if lod <= 1 else 0.0), 0), r * 0.98, r * 0.72, lod, st.dome_col)
 		if lod == 0:
 			m.cyl(c + Vector3(0, drum + 0.3 + r * 0.72 - 0.05, 0), 0.22, 1.1, 8, base.lightened(0.1), 0.4, true)
-	# the portico on the entrance front: columns, an entablature, steps
-	var a := deg_to_rad(front_deg)
-	var f := Vector2(sin(a), -cos(a))
-	var pw := clampf(hall_r * 1.1, 8.0, 15.0)
+	# the portico on the entrance front: columns, an entablature, steps. It stands square on the wall the front
+	# bearing meets and no wider than that wall, its back let into it, so no beam or column stands free of the house
 	var pd := 4.2
 	var ph := y1 + storey * 0.45
-	var pc := hall + f * (front_m + pd * 0.5 - 0.2)
-	m.push(Transform3D(Basis(Vector3.UP, atan2(f.x, f.y)), Vector3(pc.x, 0.0, pc.y)))
+	var po := portico_frame(ring, hall, f, hall_r, front_m, pd)
+	var pw: float = po.w
+	var pn: Vector2 = po.n
+	var pc: Vector2 = po.c
+	m.push(Transform3D(Basis(Vector3.UP, atan2(pn.x, pn.y)), Vector3(pc.x, 0.0, pc.y)))
 	if lod >= 2:
 		m.box(Vector3(0, ph * 0.5, 0), Vector3(pw, ph, pd), wall, 0.0, false, false)
 	else:
-		var n: int = st.columns
+		# columns 2 m apart or more, an even count so the door stands between two
+		var n: int = mini(int(st.columns), int((pw - 1.4) / 2.0) + 1)
+		n = maxi(2, n - n % 2)
 		m.box(Vector3(0, plinth * 0.5, 0), Vector3(pw + 0.6, plinth, pd + 0.6), base)
 		for i in (3 if lod == 0 else 1):
 			m.box(Vector3(0, plinth * (2 - i) / 6.0, pd * 0.5 + 0.3 + (i + 0.5) * 0.4), Vector3(pw * 0.7, plinth * (2 - i) / 3.0 + 0.02, 0.4), base.lightened(0.06), 0.0, false, false)
@@ -127,6 +133,62 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 	m.solid(Vector3(0, plinth * 0.5, 0), Vector3(pw + 0.6, plinth, pd + 0.6))
 	m.pop()
 	return {"heightM": wall_h, "heightPart": "the parapet (the dome rises over it)" if has_dome else "the parapet"}
+
+
+## Where the portico stands: square on the wall of `ring` that the ray from the hall along the front bearing `f`
+## leaves the plan through, centred on that ray as far as the wall allows, at most as wide as the wall less 0.3 m a side
+## (and 15 m), its back face 0.3 m into the wall. `c` is the middle of its plan, `n` the way it faces (out of the wall),
+## `w` its width, `back` the two back corners on the wall line. A plan the ray does not leave: the old front distance.
+static func portico_frame(ring: PackedVector2Array, hall: Vector2, f: Vector2, hall_r: float, front_m: float, pd: float) -> Dictionary:
+	var want := clampf(hall_r * 1.1, 8.0, 15.0)
+	var best_t := INF
+	var ea := Vector2.ZERO
+	var eb := Vector2.ZERO
+	var nn := ring.size()
+	for k in nn:
+		var p := ring[k]
+		var q := ring[(k + 1) % nn]
+		var hit: Variant = Geometry2D.segment_intersects_segment(hall, hall + f * 1000.0, p, q)
+		if hit is Vector2:
+			var t := ((hit as Vector2) - hall).length()
+			if t > 0.01 and t < best_t:
+				best_t = t
+				ea = p
+				eb = q
+	if best_t == INF:
+		var w0 := want
+		return {"c": hall + f * (front_m + pd * 0.5 - 0.3), "n": f, "w": w0, "back": [hall + f * front_m - Vector2(f.y, -f.x) * w0 * 0.5, hall + f * front_m + Vector2(f.y, -f.x) * w0 * 0.5]}
+	var e := eb - ea
+	var len := e.length()
+	var ed := e / len
+	var n := Vector2(ed.y, -ed.x)
+	if n.dot(f) < 0.0:
+		n = -n
+	var w := clampf(minf(want, len - 0.6), minf(3.0, len), 15.0)
+	var u := (hall + f * best_t - ea).dot(ed)
+	u = clampf(u, w * 0.5 + 0.3, len - w * 0.5 - 0.3) if len - w - 0.6 >= 0.0 else len * 0.5
+	var mid := ea + ed * u
+	return {"c": mid + n * (pd * 0.5 - 0.3), "n": n, "w": w, "back": [mid - ed * w * 0.5, mid + ed * w * 0.5]}
+
+
+## Where the dome stands: its radius (55 percent of the hall's, 4 to 9 m, less than the hall's) and its middle on the
+## front bearing from the hall, as near the front as leaves the drum and its lip 0.5 m inside every wall.
+static func dome_spot(ring: PackedVector2Array, hall: Vector2, f: Vector2, hall_r: float, front_m: float) -> Dictionary:
+	var r := minf(clampf(hall_r * 0.55, 4.0, 9.0), maxf(1.0, (hall_r - 0.5) / 1.06))
+	var t := maxf(0.0, front_m - r - 4.0)
+	while t > 0.0 and _clearance(ring, hall + f * t) < r * 1.06 + 0.5:
+		t = maxf(0.0, t - 0.5)
+	return {"c": hall + f * t, "r": r}
+
+
+## How far a point stands inside a ring: the distance to its outline, negative outside.
+static func _clearance(ring: PackedVector2Array, c: Vector2) -> float:
+	var d := INF
+	var nn := ring.size()
+	for k in nn:
+		var q := Geometry2D.get_closest_point_to_segment(c, ring[k], ring[(k + 1) % nn])
+		d = minf(d, c.distance_to(q))
+	return d if Geometry2D.is_point_in_polygon(c, ring) else -d
 
 
 ## The footprint as the recipe builds it: the body off the roads, else the registry footprint (m from the foot, x east, z south).
