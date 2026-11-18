@@ -31,6 +31,25 @@ describe('props page data', () => {
     expect(d.coverage).toMatchObject({ total: 2, redo: 1, missing: 1 });
   });
 
+  it('P2-137: every score shows its scorer; a builder score is unverified and never a pass, a judge score counts', () => {
+    const root = tmpRoot();
+    const all = (v) => ({ shape: v, size: v, material: v, wear: v, detail: v, mounting: v, light: v, game: v });
+    fs.writeFileSync(path.join(root, 'harness', 'data', 'reality_scores.json'), JSON.stringify({ objects: [
+      { id: 'plot_bins', scores: all(9), average: 9, pass: true, by: 'builder (self score)', date: '2026-11-15' },
+      { id: 'tunnel_wall', scores: all(8.5), average: 8.5, pass: true, by: 'builder', date: '2026-11-15' },
+    ] }));
+    const d = propsData(root);
+    const bins = d.rows.find((r) => r.id === 'plot_bins');
+    expect(bins).toMatchObject({ status: 'unverified', scorer: 'builder', verified: false, score: { scorer: 'builder', verified: false, meets: true, pass: false } });
+    expect(d.rows.find((r) => r.id === 'tunnel_wall')).toMatchObject({ scorer: 'builder', verified: false, score: { pass: false } });
+    expect(d.rows.find((r) => r.id === 'bus_stop')).toMatchObject({ scorer: null, verified: false, score: null });
+    expect(d.coverage).toMatchObject({ ok: 0, unverified: 1, byScorer: { builder: 2, judge: 0 }, verifiedScores: 0, unverifiedScores: 2 });
+    fs.writeFileSync(path.join(root, 'harness', 'data', 'reality_scores.json'), JSON.stringify({ objects: [{ id: 'plot_bins', scorer: 'judge', scores: all(9), average: 9, pass: true, by: 'look judge RL-01 2026-11-18', date: '2026-11-18' }] }));
+    const j = propsData(root);
+    expect(j.rows.find((r) => r.id === 'plot_bins')).toMatchObject({ status: 'ok', scorer: 'judge', verified: true, score: { pass: true } });
+    expect(j.coverage).toMatchObject({ ok: 1, byScorer: { judge: 1 }, verifiedScores: 1 });
+  });
+
   it('P2-148: rows carry the asset library line (source, state, licence); a kind only in the library still shows', () => {
     const root = tmpRoot();
     const d0 = propsData(root);

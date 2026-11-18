@@ -1,6 +1,7 @@
 // The dashboard's Props page (P2-069, harness/design/REALITY_MATCH.md "Where it lives"): every object kind of the reality
 // catalog once, with its dated real photos, game shots, score, usage and status, and the owner's redo and note box.
 // P2-148: each row also carries `lib` from the asset library (class, source, licence, state and its reasons).
+// P2-137: each row carries `scorer` (builder, critic, judge, owner) and `verified`; coverage counts the scores per scorer.
 //   GET  /props                  the page (harness/dashboard/props.html)
 //   GET  /api/props              catalog + scores + open requests + coverage, one row per object kind
 //   POST /api/props/redo         {id, note}: the owner marks an object for a redo; one line in harness/state/props_redo.jsonl
@@ -12,7 +13,7 @@
 //                                or harness/reports only
 import fs from 'node:fs';
 import path from 'node:path';
-import { rows, coverage, redoRequest, openRequests, allRequests, readJSONL, appendJSONL } from '../../tools/reality/scores.mjs';
+import { rows, coverage, redoRequest, openRequests, allRequests, readJSONL, appendJSONL, countedPass, meetsBar, scorerOf, counts } from '../../tools/reality/scores.mjs';
 import { DAY_VIEWS, NIGHT_VIEWS } from '../../tools/reality/jobs.mjs';
 
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
@@ -69,6 +70,7 @@ export function propsData(root) {
     return k ? { class: k.class, source: k.source, licence: k.licence || null, sourceUrl: k.sourceUrl || null, files: k.files || [], state: k.state, stateReason: k.stateReason || [], budget: k.spec?.budget || null, tris: k.spec?.tris || null, breakable: !!k.breakable, scorer: k.score?.scorer || null, verified: !!k.score?.verified } : null;
   };
   const has = (rel) => !!findIn(repRoots, rel);
+  const allRoots = reportRoots(root, '.');
   const list = rows(catalog, scores, open).map((r) => {
     const e = byId.get(r.id) || {};
     const rec = recs.get(r.id) || null;
@@ -78,7 +80,8 @@ export function propsData(root) {
     const photos = (refs[r.id] || e.refs || []).map((p) => ({ ...p, src: src(p.file) }));
     // a score from before the catalog (tunnels, roads) names its refs and sheet as plain paths
     if (!photos.length && rec?.refs?.length) for (const f of rec.refs) if (typeof f === 'string') photos.push({ file: f, src: src(f), date: null, title: f.split('/').pop() });
-    const otherSheet = !sheet && rec?.sheet && /^harness\/reports\//.test(rec.sheet) ? `/propfile/${rec.sheet}` : null;
+    // a picture a score names (a tunnel sheet, the judge's packet view), only when it is on disk in some checkout
+    const otherSheet = !sheet && rec?.sheet && /^harness\/reports\//.test(rec.sheet) && findIn(allRoots, rec.sheet) ? `/propfile/${rec.sheet}` : null;
     return {
       ...r,
       areas: Object.entries(e.usage?.areas || {}).slice(0, 5),
@@ -86,7 +89,8 @@ export function propsData(root) {
       runtime: e.usage?.runtime || null,
       defs: e.defs || [],
       catalogNote: e.note || null,
-      score: rec?.scores ? { scores: rec.scores, average: rec.average, pass: rec.pass, by: rec.by, date: rec.date, notes: rec.notes, round: rec.round || 1 } : null,
+      // P2-137: who scored it; only a critic, judge or owner score counts (verified), a builder score shows unverified
+      score: rec?.scores ? { scores: rec.scores, average: rec.average, pass: countedPass(rec), meets: meetsBar(rec), scorer: scorerOf(rec), verified: counts(rec), by: rec.by, date: rec.date, notes: rec.notes, round: rec.round || 1, extra: rec.extra || null } : null,
       sheet, otherSheet, shots, photos,
       requests: all.filter((q) => q.id === r.id).slice(-5),
       open: open.filter((q) => q.id === r.id).length,

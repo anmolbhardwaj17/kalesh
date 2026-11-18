@@ -136,9 +136,19 @@ describe('judge.mjs CLI on a scratch root', () => {
     t.reasons = ['boundaries and the drive are not shot', 'no target board yet'];
     t.findings = [{ view: 'v01', class: 'clone_pattern', severity: 'gap', note: 'the hedge rows repeat' }];
     put(`${P}/judgement.json`, t);
+    // P2-137: the judge's object scores land in reality_scores.json as scorer judge (the decoy file is replaced by a
+    // real one with a builder self score first, so the import has a list to write to)
+    t.objects = [{ id: 'plot_bench', view: 'v01', scores: { shape: 5, size: 6, material: 5, wear: 5, detail: 4.5, mounting: 6, light: 6, game: 5, consistency: 6 }, note: 'slats are one block' }];
+    put(`${P}/judgement.json`, t);
+    const decoy = fs.readFileSync(f('harness/data/reality_scores.json'), 'utf8');
+    put('harness/data/reality_scores.json', { objects: [{ id: 'plot_bench', by: 'builder (self score)', date: '2026-11-15', scores: { shape: 9, size: 9, material: 9, wear: 9, detail: 9, mounting: 9, light: 9, game: 9 }, average: 9, pass: true }] });
     expect(run('record', P, '--check').stdout).toContain('check only, nothing written');
+    expect(J('harness/data/reality_scores.json').objects[0].by).toBe('builder (self score)');
     const ok = run('record', P);
     expect(ok.status, ok.stdout).toBe(0);
+    expect(ok.stdout).toContain('reality scores: 1 objects recorded as scorer judge');
+    expect(J('harness/data/reality_scores.json').objects[0]).toMatchObject({ id: 'plot_bench', scorer: 'judge', verified: true, pass: false, average: 5.31, extra: { consistency: 6 }, history: [{ scorer: 'builder', pass: false }] });
+    fs.writeFileSync(f('harness/data/reality_scores.json'), decoy);
     const file = /report (harness\/data\/judge\/RL-01\/[\w.-]+\.json)/.exec(ok.stdout)[1];
     const rep = J(file);
     expect(rep).toMatchObject({ zone: 'RL-01', verdict: 'not_final', counts: { views: 4, compared: 0 } });

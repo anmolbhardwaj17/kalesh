@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { describe, expect, it, vi } from 'vitest';
 import {
   CLASSES, SOURCES, BUDGETS, AXES, CODE_LICENCE, buildLibrary, validateLibrary, kindProblems, specCheck, deriveState, withState,
-  addKind, setKind, measureKind, classify, makeSpec, breakPlan, formatLibrary, summary,
+  addKind, setKind, measureKind, classify, makeSpec, breakPlan, formatLibrary, summary, scoreOf,
 } from './asset_library_lib.mjs';
 
 vi.setConfig({ testTimeout: 30000 });
@@ -52,10 +52,12 @@ describe('library from the real catalog', () => {
     expect(committed.count).toBe(CATALOG.entries.length);
     expect(validateLibrary(committed, { catalog: CATALOG, materialIds: MATS })).toEqual([]);
   });
-  it('every existing score is unverified, so nothing is approved before the independent judge', () => {
+  it('a builder score is never verified and never a pass (P2-137); only judge, critic or owner scores are verified', () => {
     const scored = lib.kinds.filter((k) => k.score);
     expect(scored.length).toBeGreaterThan(30);
-    expect(scored.every((k) => k.score.verified === false && k.score.scorer)).toBe(true);
+    expect(scored.filter((k) => k.score.scorer === 'builder').every((k) => k.score.verified === false && k.score.pass === false)).toBe(true);
+    expect(scored.filter((k) => k.score.verified).every((k) => ['critic', 'judge', 'owner'].includes(k.score.scorer))).toBe(true);
+    // nothing passes a verified score yet, so nothing is approved
     expect(lib.kinds.filter((k) => k.state === 'approved')).toEqual([]);
   });
   it('no placeholder is explained by its source: every reason is a spec, a judge or a missing source', () => {
@@ -114,6 +116,17 @@ describe('state rule', () => {
     expect(low.state).toBe('placeholder');
     expect(low.stateReason[0]).toMatch(/^below the judge: 5.1/);
   });
+  it('P2-137: a builder score from reality_scores.json that meets the bar keeps a candidate; a judge pass approves', () => {
+    const rec = (scorer, v) => ({ id: 'plot_bins', by: scorer === 'builder' ? 'builder (self score)' : 'look judge RL-01 2026-11-18', scorer, date: '2026-11-18', scores: { shape: v, size: v, material: v, wear: v, detail: v, mounting: v, light: v, game: v }, average: v, pass: true });
+    const self = scoreOf(rec('builder', 9));
+    expect(self).toMatchObject({ scorer: 'builder', verified: false, meets: true, pass: false });
+    expect(codeProp({ score: self }).state).toBe('candidate');
+    expect(scoreOf({ ...rec('builder', 9), scorer: undefined })).toMatchObject({ scorer: 'builder', verified: false, pass: false });
+    const j = scoreOf(rec('judge', 9));
+    expect(j).toMatchObject({ scorer: 'judge', verified: true, pass: true });
+    expect(codeProp({ score: j }).state).toBe('approved');
+    expect(codeProp({ score: scoreOf(rec('judge', 5)) }).state).toBe('placeholder');
+  });
   it('unmeasured, over budget, too few LODs, low texel density, unknown or too many materials, no collision: placeholder', () => {
     const bad = (m) => deriveState(codeProp({ measured: { ...codeProp().measured, ...m } }), MATS);
     expect(deriveState(codeProp({ measured: null }), MATS)).toMatchObject({ state: 'placeholder', reasons: ['below its spec: not measured against its spec yet'] });
@@ -160,6 +173,8 @@ describe('refusals', () => {
     expect(probs({ breakPlan: null })).toMatch(/breakable without a break plan/);
     expect(probs({ breakPlan: { parts: [{ name: 'pole', collision: 'none', massKg: 0, strength: 1 }] } })).toMatch(/break part pole/);
     expect(probs({ score: { average: 9, pass: true, scorer: 'builder (self score)', verified: true } })).toMatch(/self score cannot be verified/);
+    expect(probs({ score: { average: 9, pass: true, scorer: 'builder', verified: true } })).toMatch(/self score cannot be verified/);
+    expect(probs({ score: { average: 9, pass: true, scorer: 'builder', verified: false } })).toMatch(/an unverified score cannot pass/);
     expect(probs({ id: 'Bad-Id' })).toMatch(/id must be/);
   });
   it('duplicates and catalog kinds missing from the library', () => {

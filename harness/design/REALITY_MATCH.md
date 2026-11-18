@@ -26,6 +26,7 @@ Every visible object class the game draws is in the catalog: kit modules (walls,
 
 ## Who runs it
 - Every builder that adds or changes a visible object scores it before reporting (self-score, honest, with the sheet).
+- Scorer (P2-137, system audit S8 and S17): every score records who gave it, `builder`, `critic`, `judge` or `owner`. Only critic, judge and owner scores count for pass and for placement (the asset library's approved state). A builder score is a self score: it shows on the Props page as unverified, its status is `unverified` when the numbers meet the bar, and it never passes an object. `reality.mjs score` writes builder scores only and refuses `--scorer critic|judge|owner`; judge scores come from the look judge's report (`judge.mjs record`, or `reality.mjs judge <report>`). A verifier rescore counts as a critic score once a critic record path exists (not built yet). Scores written before P2-137 read as builder.
 - Verifiers rescore the objects a task touched; a verifier score below pass fails the task, the same as a missing feature.
 - The look critics (P2-051 and later) sweep the whole catalog, worst first, and the orchestrator turns failures into fix tasks without asking Anmol.
 

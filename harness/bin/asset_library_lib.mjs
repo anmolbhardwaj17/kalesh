@@ -9,6 +9,7 @@
 //   candidate    passes its spec; no passing score from the independent judge yet.
 //   approved     passes its spec and holds a passing score that is verified (independent judge, P2-137). Until P2-137
 //                lands every score is unverified, so nothing is approved.
+import { countedPass, meetsBar, scorerOf, counts } from '../../tools/reality/scores.mjs';
 
 export const SOURCES = ['code_parametric', 'code_model', 'cc0_library', 'ai_3d', 'owner_upload', 'none'];
 export const SOURCE_TEXT = {
@@ -228,11 +229,11 @@ export function currentSource(e, cls, { vehicleSet = null, manifest = null } = {
   return { source: defFiles.length ? code : 'none', licence: defFiles.length ? CODE_LICENCE : null, sourceUrl: null, files: defFiles };
 }
 
-/** The score of a kind from harness/data/reality_scores.json. Every score is unverified until the independent judge
- * (P2-137) gives it: builders self score, so no score counts toward approved yet. */
+/** The score of a kind from harness/data/reality_scores.json (P2-137): verified only when its scorer is independent
+ * (critic, judge, owner); pass is the counted pass, so a builder self score that meets the bar is never a pass. */
 export function scoreOf(rec) {
   if (!rec || rec.average == null) return null;
-  return { average: rec.average, pass: !!rec.pass, scorer: rec.by || 'unknown', date: rec.date || null, task: rec.task || null, verified: false, from: 'harness/data/reality_scores.json' };
+  return { average: rec.average, pass: countedPass(rec), meets: meetsBar(rec), scorer: scorerOf(rec), by: rec.by || null, date: rec.date || null, task: rec.task || null, verified: counts(rec), from: 'harness/data/reality_scores.json' };
 }
 
 /** Does a kind's measured mesh meet its spec? { ok, problems }. Unmeasured is not ok. */
@@ -266,7 +267,8 @@ export function deriveState(kind, materialIds = null) {
   const sc = specCheck(kind, materialIds);
   if (!sc.ok) why.push(`below its spec: ${sc.problems.join('; ')}`);
   const s = kind.score;
-  if (s && s.pass === false) why.push(`below the judge: ${s.average} by ${s.scorer}${s.verified ? '' : ' (unverified)'}`);
+  // a score below the bar of any scorer holds a kind back; a self score that meets it does not lift it (P2-137)
+  if (s && (typeof s.meets === 'boolean' ? !s.meets : s.pass === false)) why.push(`below the judge: ${s.average} by ${s.scorer}${s.verified ? '' : ' (unverified)'}`);
   if (why.length) return { state: 'placeholder', reasons: why };
   if (s && s.pass && s.verified) return { state: 'approved', reasons: [`passes its spec and the judge (${s.average} by ${s.scorer})`] };
   return { state: 'candidate', reasons: [s ? `passes its spec; its passing score is not verified yet (independent judge, P2-137)` : 'passes its spec; not judged yet'] };
@@ -376,7 +378,8 @@ export function kindProblems(k, { materialIds = null } = {}) {
   }
   if (k.score) {
     if (typeof k.score.average !== 'number' || typeof k.score.pass !== 'boolean' || !k.score.scorer) at('score needs average, pass and scorer');
-    if (k.score.verified && /self/i.test(k.score.scorer)) at('a self score cannot be verified');
+    if (k.score.verified && (/self/i.test(k.score.scorer) || k.score.scorer === 'builder')) at('a self score cannot be verified');
+    if (k.score.pass && !k.score.verified) at('an unverified score cannot pass');
   }
   if (STATES.includes(k.state)) {
     const d = deriveState(k, materialIds);
