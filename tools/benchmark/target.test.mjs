@@ -32,7 +32,9 @@ describe('the board check', () => {
     for (const l of T.LIGHTS) {
       const f = b.districts[0].lights[l].frames;
       expect(f.filter((x) => x.kind === 'game').length, l).toBeGreaterThanOrEqual(2);
-      expect(f.filter((x) => x.kind === 'photo').length, l).toBeGreaterThanOrEqual(2);
+      // P2-146: content frames show Netaji Subhash Marg; Chandni Chowk frames only for the one view down the Chowk
+      expect(f.filter((x) => x.kind === 'photo' || x.kind === 'owner').length, l).toBeGreaterThanOrEqual(1);
+      expect(f.filter((x) => x.view === 'chowk_from_crossing').length, l).toBeLessThanOrEqual(1);
     }
     expect(T.allFrames(b).every((x) => x.frame.signed === null)).toBe(true);
     // the photos are committed and dated
@@ -57,8 +59,24 @@ describe('the board check', () => {
     expect(p).toContain('zone XX-99 is not in harness/data/zones.json');
     expect(p).toContain('entry pd01 day: 4 game frames, wants 2 to 3');
     expect(p).toContain('entry pd01 night: 1 game frames, wants 2 to 3');
-    expect(p).toContain('entry pd01 night: 0 photo frames, wants 2 to 3');
+    expect(p).toContain('entry pd01 night: no content frame (a dated photo or an owner photo)');
     expect(p).toContain('frame id used twice');
+  });
+  it('wants 2 content frames a light, or 1 with a wanted line; one frame per light per named view (P2-146)', () => {
+    const b = board();
+    b.districts[0].lights.dusk.frames = b.districts[0].lights.dusk.frames.filter((f) => f.id !== 'k_p2');
+    expect(T.checkBoard(b).join()).toContain('entry pd01 dusk: 1 content frame; 2 or more, or a wanted line naming the missing photo');
+    b.districts[0].lights.dusk.wanted = 'a dated dusk photo of the main road';
+    expect(T.checkBoard(b)).toEqual([]);
+    expect(T.boardPage(b).districts[0].lights[1].wanted).toBe('a dated dusk photo of the main road');
+    const [, , p1, p2] = b.districts[0].lights.day.frames;
+    p1.view = 'chowk_from_crossing';
+    expect(T.checkBoard(b)).toEqual([]);
+    expect(T.boardPage(b).districts[0].lights[0].frames[2].view).toBe('chowk_from_crossing');
+    p2.view = 'chowk_from_crossing';
+    expect(T.checkBoard(b).join()).toContain('entry pd01 day: 2 frames for the view chowk_from_crossing, at most 1');
+    p2.view = 'Bad View';
+    expect(T.checkBoard(b).join()).toContain('frame d_p2: view must be a view name');
   });
   it('lets a light stay empty only with an open reason; refuses an unknown light', () => {
     const b = board();
@@ -90,7 +108,27 @@ describe('the board check', () => {
     expect(p).toContain('frame d_p1: a photo needs its source page');
     expect(p).toContain('frame d_p2: a photo needs its author and licence');
     expect(p).toContain('frame d_p2: the why line is empty');
-    expect(p).toContain('frame k_g1: kind must be game, photo, ours');
+    expect(p).toContain('frame k_g1: kind must be game, photo, owner, ours');
+  });
+  it('takes up to 4 owner photos a light from the gitignored owner folder, with his date and by owner (P2-146)', () => {
+    const owner = (id, extra = {}) => ({ id, kind: 'owner', file: `harness/design/reference/owner/chandni_chowk_main/${id}.jpg`, title: id, date: '2026-11-18', by: 'owner', why: 'content now', signed: null, ...extra });
+    const b = board();
+    b.districts[0].lights.day.frames.push(owner('d_o1'), owner('d_o2'));
+    expect(T.checkBoard(b)).toEqual([]);
+    const t = T.targetOf(T.entriesOfZone(b, 'PD-01'), 'day');
+    expect(t.owner.map((f) => [f.id, f.judgedFor, f.status])).toEqual([['d_o1', 'content', 'default'], ['d_o2', 'content', 'default']]);
+    // an owner photo in a tracked folder, without his date, not by him, or a fifth in one light is refused
+    b.districts[0].lights.day.frames.push(owner('d_o3', { file: 'harness/design/target/PD-01/owner/x.jpg' }), owner('d_o4', { date: '2026' }), owner('d_o5', { by: 'builder' }));
+    const p = T.checkBoard(b).join('\n');
+    expect(p).toContain('frame d_o3: file "harness/design/target/PD-01/owner/x.jpg" is not where a owner frame lives');
+    expect(p).toContain('frame d_o4: an owner photo needs its date');
+    expect(p).toContain('frame d_o5: an owner photo is by: owner (his upload), not builder');
+    for (let i = 6; i <= 9; i++) b.districts[0].lights.day.frames.push(owner(`d_o${i}`));
+    expect(T.checkBoard(b).join('\n')).toContain('entry pd01 day: 9 owner frames, wants 0 to 8');
+    // a capture month is a date too
+    expect(T.checkBoard({ districts: [{ ...board().districts[0], lights: { ...board().districts[0].lights, day: { frames: [...light('d').frames, owner('d_o1', { date: '2025-10' })] } } }] })).toEqual([]);
+    // the owner signs his own photo like any frame
+    expect(T.signFrame(board(), 'd_p1', SIGN).sign.by).toBe('owner');
   });
   it('refuses a sign that is not the owner\'s: no words, no date, a builder or a relay without the inbox message', () => {
     const b = board();
