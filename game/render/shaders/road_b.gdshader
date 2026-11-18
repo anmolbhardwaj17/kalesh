@@ -124,7 +124,7 @@ float chips(vec2 p, float cell, float density, float fp) {
 	vec2 g = p / cell;
 	vec2 id = floor(g);
 	vec2 f = fract(g);
-	float aa = fp / cell + 0.02;
+	float aa = fp / cell + 0.045;
 	float cov = 0.0;
 	for (int j = -1; j <= 1; j++) {
 		for (int i = -1; i <= 1; i++) {
@@ -134,7 +134,9 @@ float chips(vec2 p, float cell, float density, float fp) {
 				vec2 ctr = o + 0.25 + 0.5 * vec2(h2(cid + 1.1), h2(cid + 2.3));
 				float r = 0.2 + 0.25 * h2(cid + 3.7);
 				vec2 d = (f - ctr) * vec2(1.0, 0.6 + 0.8 * h2(cid + 5.1));
-				float dd = length(d) - r + 0.26 * (n2(g * 3.1) - 0.5) + 0.12 * (n2(g * 7.3 + 4.0) - 0.5);
+				// (P2-083 fix round: the noise texel is a unit of `g * 3.1`, a third of a cell, so its bilinear steps drew
+				// square chips at 2 m; a smoother, larger wobble keeps them round and irregular)
+				float dd = length(d) - r + 0.18 * (n2(g * 1.3 + cid * 0.37) - 0.5) + 0.07 * (n2(g * 2.9 + 4.0) - 0.5);
 				cov = max(cov, smoothstep(aa, -aa, dd));
 			}
 		}
@@ -623,25 +625,37 @@ void fragment() {
 		float joint = smoothstep(0.006 + fp, 0.0, 0.45 - jt);
 		float zone = face ? 0.06 + 0.95 * smoothstep(0.035, 0.0, arris) + 0.6 * smoothstep(0.05, 0.0, hk) : 0.06 + 0.95 * smoothstep(0.05, 0.0, arris);
 		float dens = clamp(zone * (0.3 + 0.6 * wear), 0.0, 0.8);
-		float chip = max(chips(sp, 0.045, dens, fp), chips(sp + 3.7, 0.11, dens * 0.5, fp));
+		// (P2-083 fix round: chips of a 4.5 cm cell were 2 to 5 pixels at 2 m and read as pixel squares along the arris;
+		// fewer, larger flakes with a soft rim read as broken concrete)
+		float chip = max(chips(sp, 0.07, dens * 0.8, fp), chips(sp + 3.7, 0.16, dens * 0.3, fp));
 		// the cast concrete's own surface (P2-083 step 2: the audit read the kerb as one flat tone between the chips):
 		// sand grains and pores, a few blowholes from the mould, a broad stain; in the kerb's own frame, mipped
 		float pore = n2(sp * 61.0) - 0.5;
 		float sand = n2(sp * 173.0) - 0.5;
 		float hole = chips(sp + 9.1, 0.014, 0.07, fp);
-		base *= 1.0 + (pore * 0.26 + sand * 0.16) * near;
+		base *= 1.0 + (pore * 0.32 + sand * 0.2) * near;
 		base *= 1.0 - 0.45 * hole;
 		if (painted) {
-			float kj = floor((ks + 0.03 * (h2(vec2(stone, 1.0)) - 0.5)) / 0.9);
-			bool dark = mod(kj, 2.0) < 0.5;
+			// (P2-083 fix round, the ITO median and the tunnel: a stone either black or light with a step at the joint read
+			// as crisp, stair-stepped bands.) The paint's edge is a brushed line: it wanders a centimetre or two along the
+			// stone and up the face, and blends over its own feather or the pixel, whichever is wider. The dark share is
+			// the filtered square wave of the stones (lib_lines over two stones), each stripe's tone from its own centre
+			float pw = 0.022 * (n2(vec2(ks * 1.7, sp.y * 11.0)) - 0.5) + 0.008 * (n2(vec2(ks * 9.0, sp.y * 47.0)) - 0.5);
+			float py = (ks + pw) / 1.8;
+			float wd = lib_lines(py - 0.25, 0.5, fwidth(ks) / 1.8, 0.012 / 1.8);
+			float kjd = 2.0 * floor(py - 0.25 + 0.5);
+			float kjl = 2.0 * floor(py - 0.75 + 0.5) + 1.0;
 			vec3 lightc = kerb_kind > 1.5 ? PAINT_WHITE * 1.05 : vec3(0.6, 0.41, 0.035);
-			vec3 pc = dark ? PAINT_BLACK : lightc;
 			// each stone its own coat: a repainted one a shade off, the rest faded unevenly (low frequency only)
-			float freshk = step(0.85, h2(vec2(kj, 4.0)));
-			pc *= 0.86 + 0.2 * h2(vec2(kj, 6.0)) + 0.08 * freshk;
+			float freshd = step(0.85, h2(vec2(kjd, 4.0)));
+			float freshl = step(0.85, h2(vec2(kjl, 4.0)));
+			vec3 pcd = PAINT_BLACK * (0.86 + 0.2 * h2(vec2(kjd, 6.0)) + 0.08 * freshd);
+			vec3 pcl = lightc * (0.86 + 0.2 * h2(vec2(kjl, 6.0)) + 0.08 * freshl);
+			float freshk = mix(freshl, freshd, wd);
+			vec3 pc = mix(pcl, pcd, wd);
 			float lum = dot(pc, vec3(0.3, 0.6, 0.1));
 			float fade = (0.12 + 0.3 * fbm(vec2(ks * 0.8, v_w.y * 2.0 + 5.0)) + 0.25 * wear) * (1.0 - 0.7 * freshk);
-			pc = mix(pc, mix(DUST * 1.3, base, 0.5), fade * (lum > 0.2 ? 0.55 : 0.4));
+			pc = mix(pc, mix(DUST * 1.3, base, 0.5), fade * mix(0.55, 0.4, wd));
 			// enamel over rough concrete: the pores show through the coat, brush drag along the stone, flecks of
 			// dust and grit caught in it (they carry the detail on the black stones, where tone alone cannot)
 			pc *= 1.0 + (pore * 0.2 + sand * 0.1 + (n2(vec2(ks * 9.0, sp.y * 140.0)) - 0.5) * 0.14) * near;
@@ -656,14 +670,19 @@ void fragment() {
 		// the arris is never a razor (P2-083 step 2, owner: "too clean and sharp"): a cast kerb has a 2 cm round, so
 		// the normal turns from the top to the face across it and the edge catches a line of light; feet and tyres
 		// rub the round pale. The geometry stays square (the bake's mesh): the round is in the shading.
-		float round_k = smoothstep(0.022, 0.0, arris) * 0.5 * (1.0 - 0.6 * chip);
+		// (filtered: the round and its pale rub are a couple of centimetres; past a pixel or so they spread over the
+		// footprint at the same mean, so the arris does not stair-step at 15 m)
+		float ar_w = 0.022 + 1.5 * fp;
+		float ar_k = 0.022 / ar_w;
+		float round_k = smoothstep(ar_w, 0.0, arris) * 0.5 * ar_k * (1.0 - 0.6 * chip);
 		if (face) {
 			kerb_n = normalize(mix(wn, vec3(0.0, 1.0, 0.0), round_k));
 		} else if (frame && (UV2.x > 2.5 || UV2.y > 2.5)) {
 			vec2 to_road = normalize(UV2.x > 2.5 ? -gu : gu);
 			kerb_n = normalize(mix(vec3(0.0, 1.0, 0.0), vec3(to_road.x, 0.0, to_road.y), round_k));
 		}
-		c = mix(c, c * 1.22 + 0.008, smoothstep(0.016, 0.0, arris) * (0.25 + 0.35 * wear) * (1.0 - chip));
+		float rub_w = 0.016 + 1.5 * fp;
+		c = mix(c, c * 1.22 + 0.008, smoothstep(rub_w, 0.0, arris) * (0.016 / rub_w) * (0.25 + 0.35 * wear) * (1.0 - chip));
 		// chips break 3 mm into the stone, joints are open, the surface is sand rough
 		hgt = -0.004 * chip - 0.006 * joint - 0.002 * hole + 0.0014 * (n2h(sp * 61.0) - 0.5) + 0.0006 * (n2h(sp * 173.0) - 0.5);
 		if (face) {

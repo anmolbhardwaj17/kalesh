@@ -75,6 +75,21 @@ func test_surface_materials() -> void:
 	t.ok(Lib.describe(Lib.tag(StandardMaterial3D.new(), "wood_plank")).id == "wood_plank", "a tag names it")
 
 
+## A monument's coursing comes from the library shader, one grid (P2-083 fix round): the India Gate stone carries its
+## courses and its yaw, the kit's plain stone none.
+func test_monument_courses() -> void:
+	Lib.reset()
+	var opts: Dictionary = (Lib.LANDMARK_STONE_OPTS["india_gate"] as Dictionary).duplicate()
+	opts["course_yaw"] = 1.25
+	var m := Lib.surface("kit_stone", opts)
+	var c: Vector4 = m.get_shader_parameter("courses")
+	t.ok(c.is_equal_approx(Vector4(0.95, 1.9, 0.014, 1.5)), "India Gate courses 0.95 m by 1.9 m blocks from 1.5 m: %s" % c)
+	t.near(float(m.get_shader_parameter("course_yaw")), 1.25, 1e-6, "turned with the recipe's yaw")
+	var plain: Vector4 = Lib.surface("kit_stone").get_shader_parameter("courses")
+	t.ok(plain.x == 0.0, "the kit's plain stone draws pieces, no courses")
+	Lib.reset()
+
+
 func test_the_look_gives_tile_stand_ins_library_materials() -> void:
 	Lib.reset()
 	var st: RefCounted = _style("stylised_b", "afternoon")

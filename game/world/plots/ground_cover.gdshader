@@ -61,54 +61,52 @@ vec4 layer(vec2 uv, float tile, int l) {
 	return texture(tiles, vec3(uv / tile, float(l)));
 }
 
-// a grid of flags w x h metres in running bond: x the joint mask (1 on a joint), y a draw per flag
-vec2 flags(vec2 p, vec2 size, float joint) {
-	vec2 q = p / size;
-	q.x += step(1.0, mod(floor(q.y), 2.0)) * 0.5;
-	vec2 f = fract(q);
-	vec2 cell = floor(q);
-	vec2 d = min(f, 1.0 - f) * size;
-	float j = 1.0 - smoothstep(joint * 0.5, joint, min(d.x, d.y));
-	return vec2(j, h12(cell + 17.0));
+// a grid of flags w x h metres in running bond: x the joint cover (1 on a joint), y a draw per flag. The joints are
+// filtered by the pixel's footprint `fw` (metres; P2-083 fix round: a 1 cm joint drawn as a step aliased into dotted
+// lines on the Kartavya Path walks at 5 to 20 m, speckle 0.12 to 0.14): soft up close, their mean cover far off
+vec2 flags(vec2 p, vec2 size, float joint, vec2 fw) {
+	vec4 pc = lib_pieces_f(p, size, joint, 0.5, fw);
+	return vec2(pc.x, h12(pc.zw + 17.0));
 }
 
-// stone or concrete flags: base colour, per-flag tone, joints, the texture grain
-vec3 flagged(vec2 p, vec2 size, vec3 a, vec3 b, vec3 jcol, float grain_tile, out float jm) {
-	vec2 fl = flags(p, size, 0.012);
+// stone or concrete flags: base colour, per-flag tone (its mean once a flag is a few pixels), joints, the texture grain
+vec3 flagged(vec2 p, vec2 size, vec3 a, vec3 b, vec3 jcol, float grain_tile, vec2 fw, out float jm) {
+	vec2 fl = flags(p, size, 0.012, fw);
 	jm = fl.x;
-	vec3 c = mix(a, b, fl.y);
+	float pf = lib_piece_fade(size, fw);
+	vec3 c = mix(a, b, mix(0.5 + (fb(p * 0.9 / size.x + 3.0) - 0.5) * 0.8, fl.y, pf));
 	vec4 t = layer(p, grain_tile, L_CONCRETE);
 	c *= 0.82 + t.r * 0.36;
 	return mix(c, jcol, fl.x * 0.8);
 }
 
-// small interlocking pavers in running bond (0.22 x 0.11 m): x the joint mask, y a draw per stone
-vec2 pavers(vec2 p) {
-	vec2 size = vec2(0.22, 0.11);
-	vec2 q = p / size;
-	q.x += step(1.0, mod(floor(q.y), 2.0)) * 0.5;
-	vec2 f = fract(q);
-	vec2 d = min(f, 1.0 - f) * size;
-	float j = 1.0 - smoothstep(0.004, 0.009, min(d.x, d.y));
-	return vec2(j, h12(floor(q) + 3.0));
+// small interlocking pavers in running bond (0.22 x 0.11 m): x the joint cover, y a draw per stone (filtered as flags)
+vec2 pavers(vec2 p, vec2 fw) {
+	vec4 pc = lib_pieces_f(p, vec2(0.22, 0.11), 0.009, 0.5, fw);
+	return vec2(pc.x, h12(pc.zw + 3.0));
 }
 
 // grey concrete pavers, or red and pink ones (`red` 0..1), each stone a little different, dark joints, fading to one
-// even tone far away (the joints alias into noise otherwise)
-vec3 paver_col(vec2 p, float red, float near, out float jm) {
-	vec2 pv = pavers(p);
-	jm = pv.x * near;
+// even tone where a stone is a few pixels (the per-stone draw dithers otherwise)
+vec3 paver_col(vec2 p, float red, float near, vec2 fw, out float jm) {
+	vec2 pv = pavers(p, fw);
+	jm = pv.x;
+	float pf = lib_piece_fade(vec2(0.22, 0.11), fw);
 	vec3 grey = mix(lin(vec3(0.6, 0.59, 0.56)), lin(vec3(0.5, 0.49, 0.47)), pv.y);
 	vec3 rd = mix(lin(vec3(0.6, 0.45, 0.4)), lin(vec3(0.52, 0.37, 0.33)), pv.y);
 	vec3 c = mix(grey, rd, red);
 	vec3 even = mix(lin(vec3(0.55, 0.54, 0.51)), lin(vec3(0.56, 0.41, 0.36)), red);
-	c = mix(even, c, near);
+	c = mix(even, c, near * pf);
+	// where the stones blur together the eye still reads an uneven lay: a soft mottle a few stones across (mipped noise)
+	c *= 1.0 + ((fb(p * 2.3 + 5.0) - 0.5) * 0.1 + (fb(p * 0.6 + 9.0) - 0.5) * 0.12) * (1.0 - pf);
 	return mix(c, c * 0.55, jm * 0.8);
 }
 
 void fragment() {
 	vec2 xz = wpos.xz;
 	float dist = length(VERTEX);
+	// the pixel's footprint on the ground (metres), outside any branch: the joints and per-piece draws are filtered by it
+	vec2 gfw = fwidth(xz);
 	float near = 1.0 - smoothstep(60.0, 160.0, dist);
 	int code = 0;
 	float road_d = 25.5;
@@ -140,7 +138,7 @@ void fragment() {
 	}
 	vec3 earth = lin(vec3(0.56, 0.49, 0.39)) * (0.8 + big * 0.35 + (mid - 0.5) * 0.25);
 	vec3 dry_grass = lin(vec3(0.47, 0.47, 0.3)) * (0.75 + mid * 0.45);
-	vec3 concrete_tiles = flagged(xz, vec2(0.6, 0.6), lin(vec3(0.62, 0.61, 0.58)), lin(vec3(0.55, 0.54, 0.52)), lin(vec3(0.42, 0.41, 0.39)), 2.4, jm);
+	vec3 concrete_tiles = flagged(xz, vec2(0.6, 0.6), lin(vec3(0.62, 0.61, 0.58)), lin(vec3(0.55, 0.54, 0.52)), lin(vec3(0.42, 0.41, 0.39)), 2.4, gfw, jm);
 	float grass_mask = 0.0;
 	if (kind == 1) {
 		// Connaught Place: the parking band is asphalt at road level, old and dusty, patched with concrete here and there
@@ -159,11 +157,11 @@ void fragment() {
 		// interlocking pavers: a red and pink band at the kerb, grey further in; under and by the colonnades of the CP
 		// outer ring, the grey stone flags of the inner circle
 		float band = 1.0 - step(1.4 + (n1 - 0.5) * 0.15, road_d);
-		col = paver_col(xz, band, near, jm);
+		col = paver_col(xz, band, near, gfw, jm);
 		col *= 0.88 + mid * 0.24;
 		if (surface != 2) {
 			float jf = 0.0;
-			vec3 fl = flagged(xz, vec2(1.2, 0.6), lin(vec3(0.66, 0.65, 0.62)), lin(vec3(0.58, 0.57, 0.55)), lin(vec3(0.74, 0.72, 0.68)), 3.0, jf);
+			vec3 fl = flagged(xz, vec2(1.2, 0.6), lin(vec3(0.66, 0.65, 0.62)), lin(vec3(0.58, 0.57, 0.55)), lin(vec3(0.74, 0.72, 0.68)), 3.0, gfw, jf);
 			float by = 1.0 - smoothstep(5.0, 6.0, build_d + (n1 - 0.5) * 0.4);
 			col = mix(col, fl, by);
 			jm = mix(jm, jf, by);
@@ -174,16 +172,20 @@ void fragment() {
 		col = lin(vec3(0.58, 0.56, 0.52)) * (0.7 + t.r * 0.6);
 		float broken = smoothstep(0.55, 0.62, fb(xz * 0.21 + 3.0));
 		float jp = 0.0;
-		vec3 pv = paver_col(xz, 0.25, near, jp) * lin(vec3(1.0, 0.97, 0.92));
+		vec3 pv = paver_col(xz, 0.25, near, gfw, jp) * lin(vec3(1.0, 0.97, 0.92));
 		// stones missing here and there
-		pv = mix(pv, earth * 0.85, step(0.8, h12(floor(xz / vec2(0.22, 0.11)) + 7.0)) * near);
+		pv = mix(pv, earth * 0.85, step(0.8, h12(floor(xz / vec2(0.22, 0.11)) + 7.0)) * near * lib_piece_fade(vec2(0.22, 0.11), gfw));
 		col = mix(col, pv, broken);
 		jm = jp * broken;
 		float worn = smoothstep(0.58, 0.7, fb(xz * 0.13 + 11.0));
 		col = mix(col, earth * 0.9, worn);
 		// patches of newer concrete poured over the old
-		float patch = step(0.88, h12(floor(xz / 2.7) + 3.0)) * (1.0 - worn);
-		col = mix(col, lin(vec3(0.66, 0.65, 0.62)), patch * 0.7);
+		// (P2-083 fix round: a square cell with a step edge read as a pasted rectangle with a pixel-stepped border; now a
+		// pour of its own ragged shape, its edge as soft as a few pixels or a couple of centimetres, whichever is more)
+		float pour = fb(xz * 0.31 + 17.0) + (vn(xz * 3.7) - 0.5) * 0.06;
+		float paa = max(fwidth(pour), 0.012);
+		float patch = smoothstep(0.69 - paa, 0.69 + paa, pour) * (1.0 - worn);
+		col = mix(col, lin(vec3(0.66, 0.65, 0.62)), patch * 0.6);
 	} else if (kind == 4) {
 		// offices: a tiled strip along the road, then the compound yard: concrete paving with patches of dusty lawn,
 		// concrete round the buildings
@@ -198,7 +200,7 @@ void fragment() {
 		jm *= max(strip, apron);
 	} else if (kind == 5) {
 		// India Gate: red-pink sandstone walks with cream bands every 6 m
-		col = flagged(xz, vec2(0.9, 0.6), lin(vec3(0.66, 0.47, 0.42)), lin(vec3(0.6, 0.42, 0.38)), lin(vec3(0.5, 0.36, 0.32)), 3.0, jm);
+		col = flagged(xz, vec2(0.9, 0.6), lin(vec3(0.66, 0.47, 0.42)), lin(vec3(0.6, 0.42, 0.38)), lin(vec3(0.5, 0.36, 0.32)), 3.0, gfw, jm);
 		vec2 bq = abs(fract(xz / 6.0) - 0.5) * 6.0;
 		float band = 1.0 - smoothstep(0.24, 0.27, min(bq.x, bq.y));
 		col = mix(col, lin(vec3(0.82, 0.77, 0.66)) * (0.85 + mid * 0.25), band);
@@ -206,7 +208,7 @@ void fragment() {
 		// the Red Fort: sandstone flags near the walls, a grey stone strip at the road, worn grass and earth between
 		float stone = 1.0 - smoothstep(5.0, 6.0, build_d + (n1 - 0.5));
 		float strip = 1.0 - smoothstep(2.6, 3.0, road_d + (n1 - 0.5) * 0.3);
-		vec3 red = flagged(xz, vec2(0.9, 0.6), lin(vec3(0.62, 0.36, 0.28)), lin(vec3(0.55, 0.32, 0.25)), lin(vec3(0.45, 0.27, 0.22)), 3.0, jm);
+		vec3 red = flagged(xz, vec2(0.9, 0.6), lin(vec3(0.62, 0.36, 0.28)), lin(vec3(0.55, 0.32, 0.25)), lin(vec3(0.45, 0.27, 0.22)), 3.0, gfw, jm);
 		float bare = smoothstep(0.45, 0.62, fb(xz * 0.15 + 9.0));
 		vec3 ground = mix(mix(lin(vec3(0.36, 0.42, 0.22)) * (0.7 + mid * 0.5), dry_grass, 0.5), earth, bare);
 		grass_mask = (1.0 - max(stone, strip)) * (1.0 - bare);
@@ -223,7 +225,7 @@ void fragment() {
 		col = mix(col, rcol, rubble * 0.7);
 	} else if (kind == 8) {
 		// a pump forecourt: cast concrete slabs with dark oil stains
-		col = flagged(xz, vec2(4.0, 4.0), lin(vec3(0.6, 0.59, 0.56)), lin(vec3(0.55, 0.54, 0.52)), lin(vec3(0.3, 0.3, 0.29)), 2.4, jm);
+		col = flagged(xz, vec2(4.0, 4.0), lin(vec3(0.6, 0.59, 0.56)), lin(vec3(0.55, 0.54, 0.52)), lin(vec3(0.3, 0.3, 0.29)), 2.4, gfw, jm);
 		float oil = smoothstep(0.62, 0.7, fb(xz * 0.5 + 21.0));
 		col *= 1.0 - oil * 0.55;
 	} else {
@@ -272,20 +274,32 @@ void fragment() {
 	// the foot of the walls, more where the ground is worn, never lighter than the ground they grow from; a few low clumps
 	// a hand or two across where the zone is strongest; a faint grey-green damp in the wall band; near only
 	float weed_zone = max(kerb_band * 0.8, wall_band) * (0.4 + wear) + jm * 0.6 * wear;
-	vec2 wc = floor(xz / 0.15);
-	vec2 wf = fract(xz / 0.15) - 0.5 + (vec2(h12(wc + 1.0), h12(wc + 3.0)) - 0.5) * 0.3;
-	float weed = step(1.0 - clamp(weed_zone * 0.22, 0.0, 0.3), h12(wc + 31.0)) * near * (1.0 - lot);
-	weed *= 1.0 - smoothstep(0.1, 0.34, length(wf) + (vn(xz * 31.0) - 0.5) * 0.22);
-	vec2 wc2 = floor(xz / 0.5);
-	vec2 wf2 = fract(xz / 0.5) - 0.5 + (vec2(h12(wc2 + 5.0), h12(wc2 + 6.0)) - 0.5) * 0.35;
-	float clump = step(1.0 - clamp((weed_zone - 0.3) * 0.2, 0.0, 0.16), h12(wc2 + 61.0)) * (1.0 - lot);
-	clump *= 1.0 - smoothstep(0.07 + 0.06 * h12(wc2 + 9.0), 0.23, length(wf2) + (vn(xz * 9.0) - 0.5) * 0.16);
+	// (P2-083 fix round, the gali wall base: one tuft per 15 cm cell, nudged a little, read as evenly spaced polka dots.)
+	// Tufts now grow in colonies: a patch mask a metre or two across (where water stands and nobody sweeps) decides where
+	// any grow; inside it the tufts sit on a jittered grid turned off the street axes (blue-noise like: no two touch, no
+	// rows), each its own size and a ragged, feathered edge; outside the colonies the ground is bare
+	float colony = smoothstep(0.52, 0.7, fb(xz * 0.55 + 41.0) + (vn(xz * 2.3 + 7.0) - 0.5) * 0.25);
+	vec2 rq = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * xz;
+	vec2 wc = floor(rq / 0.13);
+	vec2 wf = fract(rq / 0.13) - 0.5 - (vec2(h12(wc + 1.0), h12(wc + 3.0)) - 0.5) * 0.36;
+	float wsz = 0.1 + 0.12 * h12(wc + 4.0);
+	float wfp = max(fwidth(rq.x), fwidth(rq.y)) / 0.13;
+	float weed = step(1.0 - clamp(weed_zone * colony * 0.7, 0.0, 0.55), h12(wc + 31.0)) * near * (1.0 - lot);
+	weed *= 1.0 - smoothstep(wsz * 0.35 - wfp, wsz + wfp, length(wf * vec2(1.0, 0.7 + 0.6 * h12(wc + 5.0))) + (vn(xz * 31.0) - 0.5) * 0.18);
+	// (a tuft under about two pixels is gone: its mean is a faint tint of the colony, below)
+	weed *= 1.0 - smoothstep(0.25, 0.5, wfp);
+	vec2 wc2 = floor(rq / 0.5 + 0.37);
+	vec2 wf2 = fract(rq / 0.5 + 0.37) - 0.5 - (vec2(h12(wc2 + 5.0), h12(wc2 + 6.0)) - 0.5) * 0.3;
+	float clump = step(1.0 - clamp((weed_zone * colony - 0.3) * 0.25, 0.0, 0.14), h12(wc2 + 61.0)) * (1.0 - lot);
+	clump *= 1.0 - smoothstep(0.07 + 0.06 * h12(wc2 + 9.0), 0.25, length(wf2) + (vn(xz * 9.0) - 0.5) * 0.2);
 	weed = max(weed, clump * (1.0 - smoothstep(50.0, 110.0, dist)));
-	vec3 weed_col = mix(lin(vec3(0.3, 0.36, 0.17)), lin(vec3(0.42, 0.4, 0.22)), h12(wc + 8.0)) * (0.75 + 0.3 * vn(xz * 19.0));
+	vec3 weed_col = mix(lin(vec3(0.33, 0.35, 0.22)), lin(vec3(0.42, 0.4, 0.27)), h12(wc + 8.0)) * (0.75 + 0.3 * vn(xz * 19.0));
+	// the colony's ground: damp, a little darker and greener, so the tufts grow out of something
+	col = mix(col, col * lin(vec3(0.86, 0.9, 0.82)), colony * weed_zone * 0.35 * (1.0 - lot));
 	weed_col *= min(1.0, luma(col) / max(luma(weed_col), 1e-3));
 	// blades: lit tips and dark gaps a few centimetres across, so a tuft reads as a plant and not a stain (close only)
 	weed_col *= 1.0 + (vn(xz * 55.0) - 0.5) * 0.9 * (1.0 - smoothstep(4.0, 14.0, dist));
-	col = mix(col, weed_col, weed * 0.8);
+	col = mix(col, weed_col, weed * 0.7);
 	col = mix(col, col * lin(vec3(0.84, 0.88, 0.78)), wall_band * (0.3 + wear) * 0.45 * smoothstep(0.35, 0.65, vn(xz * 0.8 + 5.0)));
 	// wear: big dusty and dark stains, chewing gum and paan spots, scraps of litter; heavier in the old city
 	float stain = smoothstep(0.6, 0.75, fb(xz * 0.33 + 13.0));
@@ -293,24 +307,36 @@ void fragment() {
 	float paved_dark = (kind == 1 ? 1.0 : 0.0) + (kind == 7 ? 0.0 : lot);
 	col *= 1.0 - stain * (0.18 + wear * 0.22) * (1.0 - 0.75 * clamp(paved_dark, 0.0, 1.0));
 	col = mix(col, col * lin(vec3(1.05, 1.0, 0.9)) + dust * 0.08, smoothstep(0.35, 0.75, big) * wear * 0.6);
+	// gum and paan (P2-083 fix round: a round disc of pure red read as paint): a stain a few centimetres across with a
+	// ragged, splashed edge, soaked into the ground, the paan a dull brick brown-red, never brighter than the ground
 	vec2 sc = floor(xz / 0.23);
+	vec2 sf = fract(xz / 0.23) - 0.5 - (vec2(h12(sc + 1.0), h12(sc + 2.0)) - 0.5) * 0.4;
+	float sfp = max(fwidth(xz.x), fwidth(xz.y)) / 0.23;
 	float spot = step(1.0 - 0.012 * (0.5 + wear), h12(sc + 9.0)) * near * (1.0 - grass_mask);
-	vec2 sf = fract(xz / 0.23) - 0.5;
-	spot *= 1.0 - smoothstep(0.12, 0.3, length(sf));
-	vec3 spot_col = h12(sc + 4.0) < 0.5 ? lin(vec3(0.2, 0.19, 0.18)) : lin(vec3(0.42, 0.12, 0.08));
-	if (kind != 3 && kind != 0) {
-		spot_col = lin(vec3(0.24, 0.23, 0.22));
-	}
-	col = mix(col, spot_col, spot * 0.75);
+	float sr = length(sf) + (vn(xz * 41.0) - 0.5) * 0.16 + (vn(xz * 97.0) - 0.5) * 0.06;
+	spot *= 1.0 - smoothstep(0.1 - sfp, 0.24 + sfp, sr);
+	spot *= 1.0 - smoothstep(0.25, 0.5, sfp);
+	bool paan = h12(sc + 4.0) >= 0.5 && (kind == 3 || kind == 0);
+	vec3 spot_col = paan ? col * lin(vec3(0.72, 0.42, 0.36)) : col * 0.62;
+	col = mix(col, spot_col, spot * (paan ? 0.85 : 0.7));
 	// litter collects at the kerb and the walls: small bright scraps of plastic and paper
 	float edge = max(kerb_band, wall_band * 0.8);
+	// (P2-083 fix round: axis-aligned rectangles of pure red read as debug squares) a scrap is turned its own way,
+	// crumpled at the edge and soft over a pixel or two, dusty, its colour faded in the sun
 	vec2 lc = floor(xz / 0.31);
 	float lit = step(1.0 - (0.015 + 0.05 * wear) * edge, h12(lc + 77.0)) * near;
-	vec2 lf = fract(xz / 0.31) - 0.5;
-	lit *= step(abs(lf.x), 0.18) * step(abs(lf.y), 0.11 + h12(lc) * 0.1);
+	float la = h12(lc + 13.0) * 3.1416;
+	vec2 lf = mat2(vec2(cos(la), sin(la)), vec2(-sin(la), cos(la))) * ((fract(xz / 0.31) - 0.5) * 0.31);
+	vec2 lext = vec2(0.045, 0.025 + h12(lc) * 0.025) + (vn(xz * 61.0) - 0.5) * 0.012;
+	float lfp = max(fwidth(xz.x), fwidth(xz.y));
+	vec2 lq = abs(lf) - lext;
+	float lsd = length(max(lq, 0.0)) + min(max(lq.x, lq.y), 0.0) - 0.006;
+	lit *= 1.0 - smoothstep(-lfp - 0.003, lfp + 0.003, lsd);
+	lit *= 1.0 - smoothstep(0.03, 0.08, lfp);
 	float lh = h12(lc + 5.0);
-	vec3 lcol = lh < 0.3 ? lin(vec3(0.85, 0.84, 0.8)) : (lh < 0.5 ? lin(vec3(0.72, 0.2, 0.15)) : (lh < 0.7 ? lin(vec3(0.2, 0.38, 0.6)) : lin(vec3(0.55, 0.48, 0.3))));
-	col = mix(col, lcol, lit);
+	vec3 lcol = lh < 0.35 ? lin(vec3(0.7, 0.68, 0.63)) : (lh < 0.5 ? lin(vec3(0.5, 0.3, 0.27)) : (lh < 0.7 ? lin(vec3(0.32, 0.4, 0.5)) : lin(vec3(0.5, 0.44, 0.31))));
+	lcol = mix(lcol, col * 1.4, 0.3);
+	col = mix(col, lcol, lit * 0.85);
 	// tooth (P2-083: the audit measured slabs and worn concrete as one flat tone up close): every ground surface has
 	// grit a centimetre and a few centimetres across; the noise is mip mapped, so it fades to its mean with distance
 	// (`lib_layers` 0 leaves the grit and the depth out: the cost A/B, scenario city_ground_depth_cost)
@@ -320,6 +346,14 @@ void fragment() {
 		tooth = vn(xz * 19.0);
 		grit = fb(xz * 37.0 + 11.0);
 		col *= 1.0 + (tooth - 0.5) * 0.18 + (grit - 0.5) * 0.5;
+		// worn concrete and broken paving of the old city (and the default verge) up close: exposed aggregate and pits a
+		// few millimetres to a centimetre across, the detail the polka-dot tufts used to carry (P2-083 fix round; the
+		// noise is mipped, so it fades to its mean by 20 m)
+		if (kind == 3 || kind == 0) {
+			float agg = vn(xz * 53.0 + 7.0) - 0.5;
+			float pit = fb(xz * 29.0 + 3.0) - 0.5;
+			col *= 1.0 + (agg * 0.3 + pit * 0.22) * (1.0 - smoothstep(4.0, 20.0, dist)) * (1.0 - grass_mask);
+		}
 	}
 	// the look's exposure: plain light colours read near white unless they sit at about half (stylised.gd FLAT_GAIN)
 	ALBEDO = col * 0.55;

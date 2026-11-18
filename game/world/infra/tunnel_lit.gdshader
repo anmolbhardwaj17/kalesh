@@ -100,6 +100,40 @@ vec2 t_rot(vec2 p, float a) {
 	return vec2(c * p.x + s * p.y, -s * p.x + c * p.y);
 }
 
+// The lean and wander of a painted kerb stripe's edge at joint `b` and height `h` (metres): shared by the two stripes
+// that meet there (P2-083 fix round).
+float t_jag(float b, float h) {
+	return (t_h2(vec2(b, 1.0)) - 0.5) * 0.05 + (t_n2(vec2(h * 14.0, b * 3.1)) - 0.5) * 0.03 + h * (t_h2(vec2(b, 2.0)) - 0.5) * 0.1;
+}
+
+// Round, irregular chips in a cell grid (`cell` metres, a share `density` of the cells holding one), anti-aliased by the
+// footprint `fp` (metres a pixel) and faded to their mean cover once a chip is under about two pixels (as road_b chips)
+float t_chips(vec2 p, float cell, float density, float fp) {
+	float lod = smoothstep(0.2, 0.5, fp / cell);
+	if (lod > 0.999) {
+		return density * 0.3;
+	}
+	vec2 g = p / cell;
+	vec2 id = floor(g);
+	vec2 f = fract(g);
+	float aa = fp / cell + 0.03;
+	float cov = 0.0;
+	for (int j = -1; j <= 1; j++) {
+		for (int i = -1; i <= 1; i++) {
+			vec2 o = vec2(float(i), float(j));
+			vec2 cid = id + o;
+			if (t_h2(cid + 0.37) < density) {
+				vec2 ctr = o + 0.25 + 0.5 * vec2(t_h2(cid + 1.1), t_h2(cid + 2.3));
+				float r = 0.18 + 0.22 * t_h2(cid + 3.7);
+				vec2 d = (f - ctr) * vec2(1.0, 0.6 + 0.8 * t_h2(cid + 5.1));
+				float dd = length(d) - r + 0.14 * (t_n2(g * 1.7 + cid * 0.37) - 0.5) + 0.05 * (t_n2(g * 3.3 + 4.0) - 0.5);
+				cov = max(cov, smoothstep(aa, -aa, dd));
+			}
+		}
+	}
+	return mix(cov, density * 0.3, lod);
+}
+
 void fragment() {
 	TUNNEL_DIRS
 	vec3 base = lin(COLOR.rgb);
@@ -280,22 +314,31 @@ void fragment() {
 		float s = UV.x;
 		float h = -UV.y - 1.0;
 		float k = floor(s / 0.5);
-		// each stripe its own width and a slight lean, its edges ragged: past them the neighbour's paint
-		float jag = (t_h2(vec2(k, 1.0)) - 0.5) * 0.06 + (t_n2(vec2(h * 18.0, k * 3.1)) - 0.5) * 0.035 + (t_n2(vec2(h * 90.0, k * 7.3)) - 0.5) * 0.012 + h * (t_h2(vec2(k, 2.0)) - 0.5) * 0.1;
-		float kj = floor((s + jag) / 0.5);
-		vec3 other = COLOR.a < 0.25 ? vec3(0.012, 0.012, 0.014) : (COLOR.a < 0.62 ? vec3(0.86, 0.85, 0.81) : vec3(0.89, 0.53, 0.026));
-		vec3 paint = kj != k ? other : base;
+		// (P2-083 fix round: the stripe was one colour or the other with a hard step, and its fine wobble came from a
+		// value noise a centimetre a cell: crisp black and white bands with stair steps at 2 m.) Each painted edge belongs
+		// to its joint (`b`, shared by the stripes either side, so the two meet), wanders and leans a little, and blends
+		// over a 6 mm feather or the pixel, whichever is wider
+		float sl = k * 0.5 - t_jag(k, h);
+		float sr = (k + 1.0) * 0.5 - t_jag(k + 1.0, h);
+		float dl = s - sl;
+		float dr = sr - s;
+		float aa = max(fwidth(s) * 0.7, 0.006);
+		float own = smoothstep(-aa, aa, min(dl, dr));
+		float kn = dl < dr ? k - 1.0 : k + 1.0;
+		vec3 other = COLOR.a < 0.25 ? vec3(0.03, 0.03, 0.032) : (COLOR.a < 0.62 ? vec3(0.8, 0.79, 0.75) : vec3(0.85, 0.52, 0.03));
+		vec3 bc = dot(base, vec3(0.3, 0.6, 0.1)) < 0.05 ? max(base, vec3(0.03, 0.03, 0.032)) : base;
+		vec3 paint = mix(other, bc, own);
 		// a repainted stripe now and then, a little fresher and off in tone; the rest faded unevenly
-		float k2 = kj != k ? kj : k;
-		float fresh = step(0.86, t_h2(vec2(k2, 4.0)));
+		float fresh = mix(step(0.86, t_h2(vec2(kn, 4.0))), step(0.86, t_h2(vec2(k, 4.0))), own);
 		float lum = dot(paint, vec3(0.3, 0.6, 0.1));
 		float fade = (0.12 + 0.3 * t_n2(vec2(s * 0.7, h * 2.0 + 5.0))) * (1.0 - 0.7 * fresh);
 		c = mix(paint, mix(DUST * 1.6, vec3(lum), 0.4), fade * (lum > 0.3 ? 0.55 : 0.35));
-		c *= 0.94 + 0.12 * t_h2(vec2(k2, 6.0)) + 0.06 * fresh;
-		// chips through to the concrete, most at the top edge and low down where tyres and shoes hit
-		float chip_n = t_n2(vec2(s * 14.0, h * 30.0)) * 0.6 + t_n2(vec2(s * 41.0, h * 70.0)) * 0.4;
+		c *= 0.94 + 0.12 * mix(t_h2(vec2(kn, 6.0)), t_h2(vec2(k, 6.0)), own) + 0.06 * fresh;
+		// chips through to the concrete, most at the top edge and low down where tyres and shoes hit: round, irregular
+		// flakes a centimetre to a few across, soft over the pixel and their mean once under two pixels (t_chips)
 		float chip_zone = 0.15 + 0.6 * smoothstep(0.1, 0.0, h) + 0.5 * smoothstep(0.8, 0.95, fract(h / 0.3 + 0.5) * step(0.0, h)) ;
-		float chip = smoothstep(0.8 - 0.16 * chip_zone, 0.84 - 0.16 * chip_zone, chip_n) * (0.4 + 0.6 * near);
+		float cfp = max(max(fwidth(s), fwidth(h)), 1e-4);
+		float chip = max(t_chips(vec2(s, h), 0.05, 0.04 + 0.2 * chip_zone, cfp), t_chips(vec2(s, h) + 3.7, 0.12, 0.02 + 0.08 * chip_zone, cfp)) * (0.4 + 0.6 * near);
 		// the concrete under the paint: mid grey, a touch dirtier on a dark stripe
 		c = mix(c, CONCRETE * (lum > 0.3 ? 1.1 : 0.85), chip * 0.8);
 		// grime run down from the top, dirt thrown up from the road in an uneven band, tyre scuffs low down

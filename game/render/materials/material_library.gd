@@ -121,6 +121,9 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("joint", float(opts.get("joint", s.get("joint", 0.008))))
 	m.set_shader_parameter("contact_mode", int(opts.get("contact", s.get("contact", 0))))
 	m.set_shader_parameter("use_color", float(opts.get("use_color", s.get("use_color", 0.0))))
+	var cr: Variant = opts.get("courses", s.get("courses", [0.0, 0.0, 0.0, 0.0]))
+	m.set_shader_parameter("courses", cr if cr is Vector4 else Vector4(float(cr[0]), float(cr[1]), float(cr[2]), float(cr[3])))
+	m.set_shader_parameter("course_yaw", float(opts.get("course_yaw", 0.0)))
 	m.set_shader_parameter("detail", _detail)
 	_apply_cover(m)
 	_cache[key] = m
@@ -153,14 +156,13 @@ const INFRA_KEYS := {"matte": "kit_structure", "road": "kit_ballast", "metal": "
 ## (LANDMARK_PLASTER recipes) is lime plaster.
 const LANDMARK_KEYS := {"matte": "kit_stone", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin"}
 const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
-## A landmark whose recipe lays its own block courses and joints (india_gate.gd: blocks tinted light and dark, JOINT
-## strips between them) takes the stone without the shader's 0.9 by 0.38 m pieces: two joint grids that never lined up
-## read as a double grid of lines at 1 m (P2-083 step 2, ig_base_c1). One piece the size of the monument keeps the
-## stone's bedding, mottle, streaks and edge wear and leaves the coursing to the recipe; kept clean, as the recipe says
-## (wear 0.15). Tried and dropped: pieces of the recipe's block size with a hairline joint (a 0.5 mm joint aliases into
-## dotted lines, and a tone per block reads as a patchwork on the vault). The faces the recipe leaves without joints
-## (vault, panels, red base) are a recipe follow-up.
-const LANDMARK_STONE_OPTS := {"india_gate": {"piece": [97.0, 97.0], "joint": 0.004, "wear": 0.15}}
+## A landmark whose stone is coursed ashlar (P2-083 fix round, India Gate): the shader draws the courses from the
+## mesh's own frame (`courses`: course height, block length, joint, height of the first bed joint, in metres), one
+## grid over every face of the recipe (piers, vault, panels, attic and the red plinth at its step height), filtered by
+## the pixel's footprint so the lines are soft up close and their mean far off. The recipe draws no joints of its own
+## (two grids never lined up: a double grid at 1 m, P2-083 step 2), and the shader's own stone pieces are off. India
+## Gate: 0.95 m courses of blocks 1.9 m long (area sheet, board photos C11 to C20), kept clean (wear 0.15).
+const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15}}
 ## The same for the boundary walls, posts and site props of the plots (plot_dress.gd): their painted masonry too
 ## (a coloured wall had no texture at all in the stand-in shader), and their iron.
 const PLOT_KEYS := {"matte": "kit_masonry", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin", "glass": "kit_glass"}

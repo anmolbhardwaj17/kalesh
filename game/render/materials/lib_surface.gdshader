@@ -31,6 +31,14 @@ uniform float wear = 0.5;
 // a piece (paver, flag, panel, plank) in metres and its joint
 uniform vec2 piece = vec2(0.3, 0.3);
 uniform float joint = 0.008;
+// a monument's coursed ashlar drawn here instead of pieces (P2-083 fix round, India Gate): x the course height, y the
+// length of a block along its course, z the joint, w the height of the first bed joint in the mesh's frame (metres);
+// x 0: none. One grid only: the recipe draws no joints of its own. Walls course by the mesh's height, tops and soffits
+// by its ground plane; a red tint (the plinth of red stone) courses at its step height. Every line is filtered by the
+// pixel's footprint (lib_lines), so it is soft at 1 m and its mean at 200 m.
+uniform vec4 courses = vec4(0.0);
+// the turn of the recipe's frame in the mesh (its yaw, radians): tops and soffits course along the monument, not the map
+uniform float course_yaw = 0.0;
 uniform int contact_mode = 0;
 // 1: the vertex colour (sRGB) tints the tone
 uniform float use_color = 0.0;
@@ -75,6 +83,16 @@ void fragment() {
 	float jw = brick ? 0.011 : joint;
 	vec2 p = lib_frame(v_w, n, v_l, v_nl, v_seed);
 	float dist = length(VERTEX);
+	// the pixel's footprint in metres along the frame (P2-083 fix round: every per-piece term is filtered by it). Taken
+	// here, outside any branch; capped by the world footprint where the frame jumps (round a post, between faces).
+	float fwm = length(fwidth(v_w));
+	vec2 fwp = min(fwidth(p), vec2(fwm));
+	float fp = max(fwp.x, fwp.y);
+	// the coursing frame (along, up) of a monument and its footprint
+	bool cflat = abs(v_nl.y) > 0.7;
+	vec2 gl = vec2(v_l.x * cos(course_yaw) + v_l.z * sin(course_yaw), v_l.z * cos(course_yaw) - v_l.x * sin(course_yaw));
+	vec2 cf = cflat ? gl.yx : vec2(p.x, v_l.y - courses.w);
+	vec2 cfw = min(fwidth(cf), vec2(fwm));
 	float near = 1.0 - smoothstep(22.0, 55.0, dist);
 	float close = 1.0 - smoothstep(6.0, 18.0, dist);
 	bool top = n.y > 0.7;
@@ -100,46 +118,79 @@ void fragment() {
 	if (detail > 0.5) {
 		if (kd == 0) {
 			// cast concrete: panels with shutter joints, pour bands, pores, a few rust-brown tie stains
-			vec4 pc = lib_pieces(p, pz, jw, 0.0);
-			jm = pc.x * near;
-			col = mix(base, base2, pc.y * 0.6) * (0.86 + grain * 0.2 * near + (mid - 0.5) * 0.22);
-			float pore = step(0.9, lib_hash(floor(p / 0.045) + 5.0)) * close * smoothstep(0.55, 0.8, lib_vn(p * 9.0));
+			vec4 pc = lib_pieces_f(p, pz, jw, 0.0, fwp);
+			float pf = lib_piece_fade(pz, fwp);
+			jm = pc.x;
+			col = mix(base, base2, pc.y * 0.6 * pf + 0.3 * (1.0 - pf)) * (0.86 + grain * 0.2 * near + (mid - 0.5) * 0.22);
+			// (a pore is a cell 4.5 cm across: gone before it is a pixel)
+			float pore = step(0.9, lib_hash(floor(p / 0.045) + 5.0)) * close * smoothstep(0.55, 0.8, lib_vn(p * 9.0)) * (1.0 - smoothstep(0.005, 0.012, fp));
 			col *= 1.0 - pore * 0.35;
 			col = mix(col, col * 0.6, jm * 0.7);
 			h = -(jm * 0.004 + pore * 0.002) + (grain - 0.5) * 0.0015 * near;
 		} else if (kd == 1 || kd == 2) {
 			// pavers, tiles and dressed stone: every piece its own tone, a few replaced (clean, lighter) and a few cracked,
-			// joints packed with dirt; stone has bedding bands and chipped arrises
+			// joints packed with dirt; stone has bedding bands and chipped arrises. Every per-piece draw fades to its mean
+			// with the pixel's footprint (`pf`) and the joints are filtered (lib_pieces_f): small pavers and bricks at 15 to
+			// 60 m were a dither of one tone per piece (P2-083 fix round, Kartavya Path speckle 0.12 to 0.14)
+			bool coursed = courses.x > 0.0 && !brick;
 			float bond = abs(pz.x - pz.y) > 0.01 ? 0.5 : 0.0;
 			vec2 pp = p + (kd == 2 ? (vec2(mid, fine) - 0.5) * 0.004 : vec2(0.0));
-			vec4 pc = lib_pieces(pp, pz, jw * (kd == 2 ? 1.0 + fine : 1.0), bond);
-			jm = pc.x * near;
+			vec4 pc;
+			float pf;
+			float rim;
+			float halo = 0.0;
+			if (coursed) {
+				// coursed ashlar: bed joints every course, each course's blocks set off by their own amount; the red
+				// plinth courses at its step height (its bed joints are the steps' own edges)
+				bool red = v_c.r > v_c.g * 1.4;
+				vec2 cs = red ? vec2(1.4, 0.5) : courses.yx;
+				vec2 q = cf / cs;
+				float row = floor(q.y);
+				q.x += lib_hash(vec2(row, 3.0));
+				vec2 jq = courses.z / cs;
+				vec2 fq = cfw / cs;
+				float jy = lib_lines(q.y, jq.y, fq.y, jq.y * 0.6);
+				float jx = lib_lines(q.x, jq.x, fq.x, jq.x * 0.6);
+				pc = vec4(1.0 - (1.0 - jx) * (1.0 - jy), lib_hash(vec2(floor(q.x), row) + 17.0), floor(q.x), row);
+				pf = lib_piece_fade(cs, cfw);
+				// worn arrises a finger wide either side of the joint, and the dirt the rain leaves in a joint, a hand wide
+				vec2 rq = jq * 4.0;
+				rim = (1.0 - (1.0 - lib_lines(q.x, rq.x, fq.x, rq.x * 0.4)) * (1.0 - lib_lines(q.y, rq.y, fq.y, rq.y * 0.4))) - pc.x;
+				vec2 hq = 0.09 / cs;
+				halo = lib_lines(q.y, hq.y, fq.y, hq.y * 0.5) * (0.6 + 0.4 * lib_vn(cf * vec2(1.3, 4.0)));
+			} else {
+				pc = lib_pieces_f(pp, pz, jw * (kd == 2 ? 1.0 + fine : 1.0), bond, fwp);
+				pf = lib_piece_fade(pz, fwp);
+				rim = lib_pieces_f(pp, pz, jw * 4.0, bond, fwp).x - pc.x;
+			}
+			jm = pc.x;
 			float d2 = lib_hash(pc.zw + 41.0);
-			col = mix(base, base2, pc.y);
+			// (a monument's blocks differ by a few percent only: a tone per block read as a patchwork, P2-083 step 2)
+			col = mix(base, base2, coursed ? 0.5 + (pc.y - 0.5) * 0.35 * pf : mix(0.5, pc.y, pf));
 			col *= 0.9 + (lib_vn(p * 7.0) - 0.5) * 0.16 * near + (mid - 0.5) * 0.14;
 			if (kd == 2) {
-				col *= 0.94 + 0.12 * lib_fbm(vec2(p.x * 0.8, p.y * 6.0) + pc.y * 9.0);
+				col *= 0.94 + 0.12 * lib_fbm(vec2(p.x * 0.8, p.y * 6.0) + mix(4.5, pc.y * 9.0, pf));
 			}
 			// worn arrises: a lighter, polished rim just inside each joint
-			float rim = (lib_pieces(pp, pz, jw * 4.0, bond).x - pc.x) * near;
-			col = mix(col, col * 1.16 + 0.004, rim * (0.25 + wear * 0.35));
-			float fresh = step(0.94, d2);
+			col = mix(col, col * 1.16 + 0.004, rim * (0.25 + wear * 0.35) * near);
+			float fresh = step(0.94, d2) * pf * (coursed ? 0.0 : 1.0);
 			col = mix(col, base * 1.18, fresh * 0.6 * near);
 			// a crack across a piece: a thin dark line along one of its diagonals
 			vec2 f = fract(pp / pz + vec2(step(1.0, mod(floor(pp.y / pz.y), 2.0)) * bond, 0.0)) - 0.5;
 			// (P2-083 step 2: a ruler-straight diagonal on one stone in twenty read as drawn at 1 m; now fewer where the
 			// surface is kept, and the line wanders; never on a piece bigger than a slab, where it would cross a monument)
 			float wob = (lib_vn(p * 14.0 + pc.y * 7.0) - 0.5) * 0.09;
-			float crack = step(d2, 0.02 + wear * 0.07) * step(max(pz.x, pz.y), 4.0) * (1.0 - smoothstep(0.0, 0.035, abs(f.x - f.y * (d2 * 30.0 - 1.0) + wob) - 0.005)) * close;
+			float crack = step(d2, 0.02 + wear * 0.07) * step(max(pz.x, pz.y), 4.0) * (1.0 - smoothstep(0.0, 0.035, abs(f.x - f.y * (d2 * 30.0 - 1.0) + wob) - 0.005)) * close * pf * (coursed ? 0.0 : 1.0);
 			if (brick) {
 				// fired brick: each its own burn, a few dark headers, grey cement mortar raked back and dirty
-				col *= 0.82 + 0.36 * lib_hash(pc.zw + 23.0);
-				col = mix(col, col * vec3(0.6, 0.5, 0.5), step(0.9, lib_hash(pc.zw + 61.0)));
+				col *= 1.0 + (lib_hash(pc.zw + 23.0) - 0.5) * 0.36 * pf;
+				col = mix(col, col * vec3(0.6, 0.5, 0.5), step(0.9, lib_hash(pc.zw + 61.0)) * pf);
 				col = mix(col, vec3(0.19, 0.18, 0.165) * (0.75 + 0.5 * fine), jm * 0.9);
-				h = -jm * 0.006 + (pc.y - 0.5) * 0.003 * near + (grain - 0.5) * 0.0016 * near;
+				h = -jm * 0.006 + (pc.y - 0.5) * 0.003 * near * pf + (grain - 0.5) * 0.0016 * near;
 			} else {
 				col = mix(col, col * 0.45, max(jm * (0.55 + wear * 0.3), crack * 0.7));
-				h = -(jm * 0.005 + crack * 0.003) + (pc.y - 0.5) * 0.002 * near + (grain - 0.5) * 0.001 * near;
+				col *= 1.0 - halo * 0.1;
+				h = -(jm * 0.005 + crack * 0.003) + (pc.y - 0.5) * 0.002 * near * pf + (grain - 0.5) * 0.001 * near;
 			}
 		} else if (kd == 3) {
 			// plaster and painted masonry: trowel undulation, hairline cracks, patches of newer paint, flaking at wear
@@ -186,7 +237,7 @@ void fragment() {
 			col = mix(base, base2, smoothstep(0.35, 0.65, mid)) * (0.82 + big * 0.3 + (grain - 0.5) * 0.25 * near);
 			vec2 pc = floor(p / 0.12);
 			vec2 pf = fract(p / 0.12) - 0.5 + (vec2(lib_hash(pc + 1.0), lib_hash(pc + 2.0)) - 0.5) * 0.5;
-			float peb = step(0.86, lib_hash(pc + 9.0)) * (1.0 - smoothstep(0.1, 0.22, length(pf))) * near;
+			float peb = step(0.86, lib_hash(pc + 9.0)) * (1.0 - smoothstep(0.1, 0.22, length(pf))) * near * (1.0 - smoothstep(0.012, 0.035, fp));
 			col = mix(col, vec3(0.2, 0.19, 0.17) * (0.7 + lib_hash(pc + 4.0) * 0.6), peb * 0.7);
 			h = peb * 0.006 + (grain - 0.5) * 0.004 * near;
 		} else if (kd == 7) {
@@ -199,13 +250,19 @@ void fragment() {
 			r = mix(0.12, 0.6, scum);
 		} else {
 			// wood: planks with grain along them, each its own tone, grey where the weather has had it
-			vec4 pc = lib_pieces(p, pz, jw, 0.5);
-			jm = pc.x * near;
+			vec4 pc = lib_pieces_f(p, pz, jw, 0.5, fwp);
+			jm = pc.x;
 			float g = lib_fbm(vec2(p.x * 1.1 + pc.y * 13.0, p.y * 14.0));
 			col = mix(base, base2, pc.y * 0.7) * (0.8 + g * 0.4);
 			col = mix(col, vec3(lib_luma(col)) * vec3(1.0, 0.98, 0.94), wear * 0.45 * smoothstep(0.3, 0.7, big));
 			col = mix(col, col * 0.4, jm * 0.8);
 			h = -jm * 0.004 + (g - 0.5) * 0.0015 * near;
+		}
+		// where the pieces blur into their mean (lib_piece_fade) the eye still reads an uneven lay: a soft mottle a few
+		// pieces across, from the mipped noise, so a far floor or panel wall is never one flat tone
+		if (kd <= 2) {
+			float lay = 1.0 - lib_piece_fade(brick ? vec2(0.23, 0.075) : pz, fwp);
+			col *= 1.0 + ((lib_fbm(p * vec2(0.5, 1.2) / max(pz.x, 0.1) + 5.0) - 0.5) * 0.3 + (lib_fbm(p * 0.35 + 9.0) - 0.5) * 0.18) * lay;
 		}
 		// variation across the whole surface, a few percent, so no two stretches match, and grit up close (less on a
 		// smooth coat or water)
@@ -254,7 +311,7 @@ void fragment() {
 				col *= 1.0 - stain * (0.12 + wear * 0.2);
 				vec2 sc = floor(p / 0.23);
 				vec2 sf = fract(p / 0.23) - 0.5 + (vec2(lib_hash(sc + 1.0), lib_hash(sc + 2.0)) - 0.5) * 0.4;
-				float spot = step(1.0 - 0.02 * (0.4 + wear), lib_hash(sc + 9.0)) * near * (1.0 - smoothstep(0.08, 0.22, length(sf))) * ft;
+				float spot = step(1.0 - 0.02 * (0.4 + wear), lib_hash(sc + 9.0)) * near * (1.0 - smoothstep(0.012, 0.035, fp)) * (1.0 - smoothstep(0.08, 0.22, length(sf))) * ft;
 				col = mix(col, lib_hash(sc + 4.0) < 0.6 ? vec3(0.03, 0.028, 0.026) : vec3(0.14, 0.014, 0.008), spot * 0.7);
 				r = mix(r, 0.6, spot * 0.5);
 			}
