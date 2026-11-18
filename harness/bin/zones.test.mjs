@@ -8,7 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import {
-  tierOf, zonesFromBlocks, syncZones, checkZones, examStatus, newestReport, finalRefusal, markFinal, markBlockout, zoneStates,
+  tierOf, zonesFromBlocks, syncZones, checkZones, examStatus, newestReport, finalRefusal, blendRefusal, markFinal, markBlockout, zoneStates,
   zoneCounts, zoneLine, zonesView, readBlocks, dashboardZones, JUDGE_AGENT_REL,
 } from './zones.mjs';
 import { validateStoryboard } from './reel_lib.mjs';
@@ -25,7 +25,8 @@ const BLOCKS = [block('PD-01', 'A', ['2_-19', '2_-20']), block('PD-S1', 'S', ['3
 const AGENT_SHA = 'a'.repeat(64);
 const hashes = (map) => (p) => (p in map ? map[p] : null);
 const passExam = (at = '2026-11-20T10:00:00Z', inputs = { [JUDGE_AGENT_REL]: AGENT_SHA }) => ({ at, passed: true, inputs });
-const report = (zone, verdict, at = '2026-11-21T10:00:00Z', file = `harness/data/judge/${zone}/2026-11-21.json`) => ({ file, data: { zone, at, verdict, reasons: verdict === 'final' ? [] : ['the shopfronts are flat boxes'] } });
+const PASSING = { boundaries: [{ id: 'b01', neighbour: 'PD-S1', pass: true }], transitions: [{ id: 't01', from: 'Purani Dilli', to: 'Station', pass: true }] };
+const report = (zone, verdict, at = '2026-11-21T10:00:00Z', file = `harness/data/judge/${zone}/2026-11-21.json`, extra = PASSING) => ({ file, data: { zone, at, verdict, reasons: verdict === 'final' ? [] : ['the shopfronts are flat boxes'], ...extra } });
 
 describe('zones.mjs pure logic', () => {
   it('tiers come from the block data: tier when given, else reach A, S, H', () => {
@@ -130,6 +131,22 @@ describe('zones.mjs pure logic', () => {
     expect(finalRefusal({ ...ok, data: fin })).toContain('already final');
   });
 
+  it('P2-136 blending rule: a final report with a failing boundary view or transition drive cannot make its zone final', () => {
+    const data = syncZones(null, BLOCKS).data;
+    const ok = { data, id: 'PD-01', judge: { agent: true, tool: true }, exam: passExam(), hashOf: hashes({ [JUDGE_AGENT_REL]: AGENT_SHA }) };
+    const with_ = (extra) => finalRefusal({ ...ok, reports: [report('PD-01', 'final', undefined, undefined, extra)] });
+    expect(with_(PASSING)).toBeNull();
+    expect(with_({ boundaries: [], transitions: [] })).toBeNull(); // a zone with no neighbour and no belt
+    expect(with_({})).toContain('has no boundary views or transition drives');
+    expect(with_({ boundaries: [] })).toContain('has no boundary views or transition drives');
+    const b = with_({ ...PASSING, boundaries: [{ id: 'b01', neighbour: 'PD-S1', pass: true }, { id: 'b02', neighbour: 'PD-02', pass: false, note: 'finished fronts beside grey boxes' }] });
+    expect(b).toBe('Refused: the newest judge report harness/data/judge/PD-01/2026-11-21.json has a failing boundary view: b02 with PD-02 (finished fronts beside grey boxes). PD-01 stays blockout.');
+    expect(with_({ ...PASSING, boundaries: [{ id: 'b01', neighbour: 'PD-S1', pass: null, note: 'not shot' }] })).toContain('failing boundary view: b01 with PD-S1 (not shot)');
+    const t = with_({ ...PASSING, transitions: [{ id: 't01', from: 'Purani Dilli', to: 'Station', pass: false, note: 'a hard line at Ajmeri Gate' }] });
+    expect(t).toContain('has a failing transition drive: t01 Purani Dilli to Station (a hard line at Ajmeri Gate)');
+    expect(blendRefusal({ boundaries: [{ pass: true }], transitions: [{ pass: 'yes' }] })).toContain('failing transition drive');
+  });
+
   it('final, blockout, counts, lines and the dashboard view', () => {
     const data = syncZones(null, BLOCKS).data;
     const fin = markFinal(data, 'PD-S1', { report: 'harness/data/judge/PD-S1/x.json', exam: '2026-11-20T10:00:00Z', at: '2026-11-21T12:00:00Z' });
@@ -220,7 +237,9 @@ describe('zones.mjs CLI on a scratch root', () => {
     no(/no judge report for PD-01/);
     put('harness/data/judge/PD-01/2026-11-21.json', { zone: 'PD-01', at: '2026-11-21T10:00:00Z', verdict: 'not_final', reasons: ['the stalls are boxes'] });
     no(/says not_final, not final: the stalls are boxes/);
-    put('harness/data/judge/PD-01/2026-11-22.json', { zone: 'PD-01', at: '2026-11-22T10:00:00Z', verdict: 'final', reasons: [] });
+    put('harness/data/judge/PD-01/2026-11-22.json', { zone: 'PD-01', at: '2026-11-22T10:00:00Z', verdict: 'final', reasons: [], boundaries: [{ id: 'b01', neighbour: 'PD-S1', pass: false, note: 'a change of kit at the line' }], transitions: [] });
+    no(/has a failing boundary view: b01 with PD-S1 \(a change of kit at the line\)/);
+    put('harness/data/judge/PD-01/2026-11-22.json', { zone: 'PD-01', at: '2026-11-22T10:00:00Z', verdict: 'final', reasons: [], boundaries: [{ id: 'b01', neighbour: 'PD-S1', pass: true }], transitions: [] });
     put('.claude/agents/look-judge.md', '# look judge v2, edited after the exam\n');
     no(/changed since the last exam .* the exam reruns whenever look-judge\.md or the rule digest changes/);
     put('.claude/agents/look-judge.md', '# look judge v1\n');
