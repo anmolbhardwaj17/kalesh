@@ -132,6 +132,18 @@
         "by": "orchestrator",
         "note": "Owner photos of the redeveloped car-free sandstone Chandni Chowk added to PD-01 references; P2-146 told to use them"
       }
+    },
+    {
+      "id": "RP-12",
+      "msg": "mmwmd9jts",
+      "text": "Okay, so I hope you get the idea now, and we'll follow this for Chandni Chowk Street at least, which will come later.",
+      "at": "2026-11-18T16:59:57.448Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T16:59:57.448Z",
+        "by": "orchestrator",
+        "note": "Owner's Chandni Chowk photos and rules added to P2-047 and P2-023"
+      }
     }
   ]
 }
