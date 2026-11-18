@@ -144,6 +144,18 @@
         "by": "orchestrator",
         "note": "Owner's Chandni Chowk photos and rules added to P2-047 and P2-023"
       }
+    },
+    {
+      "id": "RP-13",
+      "msg": "mmwmdr00v",
+      "text": "Rather than me going through these, I have taken some street view images of Netaji Subhash Mark from Google. You can take reference from these. This is on, most of the images are showing the other side of Red Fort. Red Fort is on the other side. [6 Google Street View images, Oct 2025]",
+      "at": "2026-11-18T17:14:11.474Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T17:14:11.474Z",
+        "by": "orchestrator",
+        "note": "Street View references saved; references not a copy list; orchestrator signs the PD-01 board for the owner"
+      }
     }
   ]
 }

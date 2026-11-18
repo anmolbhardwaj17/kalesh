@@ -2021,3 +2021,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 22:38 mentor message mmwmdl16x handled (triage answer): Connected, not the same: the golden street is 150 m of Netaji Subhash Marg; the Chowk only starts at its crossing, so only its mouth and the view down it are in the golden street. The full Chowk is later (P2-047, P2-023).
 - 2026-11-18 22:40 [P2-161] edited: desc
 - 2026-11-18 22:41 [P2-162] edited: desc
+- 2026-11-18 22:44 replan RP-13 from note mmwmdr00v: applied: Street View references saved; references not a copy list; orchestrator signs the PD-01 board for the owner
+- 2026-11-18 22:44 mentor message mmwmdr00v handled (triage direction): Saved your 6 Street View images as Netaji Subhash Marg references; they guide, we fill the rest ourselves; I will sign the board for you once it shows Netaji Subhash Marg.
