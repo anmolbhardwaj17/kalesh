@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T16:12:20.483Z",
+  "updated": "2026-11-18T16:12:40.335Z",
   "phases": [
     {
       "id": "P0",
@@ -7869,8 +7869,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
-      "attempts": 2,
+      "status": "doing",
+      "attempts": 3,
       "notes": [
         "Owner 2026-11-17: runs on Fable from its first run (exception to the Opus-first ration). If it starts before the weekly reset it uses one of the week's remaining Fable runs (fable_budget.json); when none is left it runs on Opus with a note.",
         "attempt 1 failed: Verifier FAIL on 6330fe5a (two blockers, rest holds: heat map, five houses as stand-ins, painted kerbs, quick 13/13, perf unchanged). 1) KG Marg avenue trees regressed: ashoka (column tree) is in planting.species of lutyens_bungalow, lutyens_government, central_vista_offices, princely_houses, institutional_offices and commercial sets (districts.json bible, zone_map sets); ashoka 25 to 2510 over the pilot, amaltas and gulmohar gone in the KG Marg box. Fix: remove ashoka from Lutyens and avenue lists or cap it (a few percent, never an avenue row), rebake vegetation, reshoot KG Marg, Ashoka Road, Tilak Marg with broad crowns back. 2) Baroda House portico: beam on two free columns with a drooping triangle canopy that touches nothing (p2121_baroda_house_15): fix in the princely_house recipe so nothing floats, reshoot from an oblique street angle. Rebake only vegetation and landmarks; road lock stays.",
@@ -7882,12 +7882,17 @@
       "model": "fable",
       "order": 680,
       "type": "map",
-      "started": "2026-11-18T15:05:44.625Z",
+      "started": "2026-11-18T16:12:40.335Z",
       "approaches": [
         {
           "attempt": 2,
           "approach": "Opus fix round: ashoka removed from the Lutyens and avenue planting lists (or capped to a few percent, never an avenue row) so broad-crowned avenue trees and amaltas and gulmohar return; Baroda portico beam and canopy seated on the house body or standing columns in the princely_house recipe; rebake only vegetation and landmarks, road lock kept",
           "at": "2026-11-18T15:05:44.625Z"
+        },
+        {
+          "attempt": 3,
+          "approach": "Third attempt, scope cut after the root cause check: no free-standing portico at all in the shared princely_house stand-in (removed for all five houses), dome kept pulled back inside the walls; a Godot test that fails any stand-in part outside the house body or not resting on it; gate leaf fixed only if this task's recipe made it",
+          "at": "2026-11-18T16:12:40.335Z"
         }
       ]
     },
