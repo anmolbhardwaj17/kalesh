@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T17:06:30.419Z",
+  "updated": "2026-11-18T17:06:33.580Z",
   "phases": [
     {
       "id": "P0",
@@ -9030,7 +9030,7 @@
       "id": "P2-159",
       "phase": "P2",
       "title": "Golden street build: buildings, ground, kerbs and materials to the target frames",
-      "desc": "System audit S3 (first change 4). Take the golden street from blockout to final geometry and materials: buildings from its district kit (P2-121) with the blueprint's variants, real kerbs and level changes, footpath and road surfaces from the material library (P2-083) with wear and contact grime, signage per the facts, no placeholder outside parametric kinds. Close range counts: every surface the player can touch passes at 1 to 3 m. Day light in this task; dusk and night come later. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01): the old city bazaar front kit on one side and the fort wall, moat edge and Lahori Gate on the other; roads and lane mouths as final_network.json has them.",
+      "desc": "System audit S3 (first change 4). Take the golden street from blockout to final geometry and materials: buildings from its district kit (P2-121) with the blueprint's variants, real kerbs and level changes, footpath and road surfaces from the material library (P2-083) with wear and contact grime, signage per the facts, no placeholder outside parametric kinds. Close range counts: every surface the player can touch passes at 1 to 3 m. Day light in this task; dusk and night come later. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01): the old city bazaar front kit on one side and the fort wall, moat edge and Lahori Gate on the other; roads and lane mouths as final_network.json has them. P2-146: the Chowk inside PD-01 is the redeveloped car-free street: red sandstone from wall to wall, no carriageway kerbs, the planted median, never asphalt (owner 2026-11-18, photos 06 to 09; GOLDEN_STREET.md sections 1 and 6 row 17). The ground style runs the length of the Chowk in view from the crossing (a street style belongs to the street); fronts west of PD-01 stay blockout until P2-047. Road lines and access values stay as signed. This changes the shared road and ground builder: replay the milestones that use it.",
       "accept": [
         "Walk shots of the street pass the cheap checks with 0 flags (flat colour, shimmer, support, zone fit)",
         "Board views at 2, 15 and 60 m beside the target frames (signed or default) and dated photos; the task verifier reads them with the rule digest",
