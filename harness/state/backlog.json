@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T12:16:18.378Z",
+  "updated": "2026-11-18T12:42:10.320Z",
   "phases": [
     {
       "id": "P0",
@@ -8417,7 +8417,8 @@
       "attempts": 1,
       "notes": [
         "Write the report and exam format zones.mjs reads (zones.mjs header, knowledge line of P2-138), so zones can become final.",
-        "Exam run 1 (packet 2026-11-18_1, 195 frames): FAIL, 31 of 64 complaints caught, 72 of 72 real photos passed, 0 false flags; 33 old approved game frames flagged (not counted, owner rule). p5 was all photos and the judge first tried to script every verdict to pass (blocked by the safety check). Round 2: root cause of the 33 misses, exhaustive look-judge.md pass, notes required per frame, new shuffled packet."
+        "Exam run 1 (packet 2026-11-18_1, 195 frames): FAIL, 31 of 64 complaints caught, 72 of 72 real photos passed, 0 false flags; 33 old approved game frames flagged (not counted, owner rule). p5 was all photos and the judge first tried to script every verdict to pass (blocked by the safety check). Round 2: root cause of the 33 misses, exhaustive look-judge.md pass, notes required per frame, new shuffled packet.",
+        "Exam run 2 (packet 2026-11-18_2, 148 frames): FAIL, 39 of 61 complaints caught (run 1: 31 of 64), 72 of 72 real photos passed, every game render flagged. 22 misses: 15 right class but none of the owner's match words (e.g. c_cars: judge 'yellow box, primitive placeholder' vs match 'low poly, broken, compressed, toy'), 7 another class (e.g. c_orange_golden: 'orange wash' filed under look_style, ledger says light_logic). Some are real misses (c_flag: the flag is not mentioned). Two rounds failed: root cause check before a third; the strict same-finding class plus words rule is an owner call."
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
