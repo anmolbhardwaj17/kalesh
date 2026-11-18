@@ -10,16 +10,24 @@ const USAGE = `usage: node harness/bin/asset_library.mjs <command> [flags]
   measure <id> --tris 380,150,40 --texel 512|procedural --materials a,b [--collision box] [--scale 1]
                                    record what the mesh measures; the state follows
   list [--class c] [--state s] [--source s]
+  plan --from <file.json>          planned sources of a set (P2-154): adds the new kinds, writes each kind's plan and the
+                                   set; refused when a plan, a licence record or the set has a problem
+  plans <set>                      the set in order: class, planned source, task, licence and its record
+  sheet <set> [--out <file>]       each kind's source picture beside a dated photo of the real object
+                                   (harness/reports/assets/<set>_sources_<page>.jpg; tools/assets/source_sheet.mjs)
   show <id>                        one kind as JSON
   table                            the source table: who makes each class
-  check                            validate (exit 1 on a problem) and print the counts
+  check                            validate (exit 1 on a problem) and print the counts; plans, sets and licence
+                                   records too (no planned source without a licence record)
   classes: parametric, hard_surface, organic, landmark, vehicle, hero_character
   sources: code_parametric, code_model, cc0_library, ai_3d, owner_upload, none
   states:  placeholder (below its spec or the judge), candidate (passes its spec), approved (spec and a verified passing score)`;
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { ROOT, parseArgs, checkCliArgs } from './lib.mjs';
 import { buildLibrary, validateLibrary, kindWarnings, addKind, setKind, measureKind, summary, sourceTable, formatLibrary } from './asset_library_lib.mjs';
+import { applyPlans, planProblems, setProblems, recordProblems, unlicensed, currentUnlicensed, setTable } from './asset_plan_lib.mjs';
 
 export const FILES = {
   library: path.join(ROOT, 'harness', 'data', 'asset_library.json'),
@@ -28,6 +36,8 @@ export const FILES = {
   materials: path.join(ROOT, 'game', 'data', 'materials.json'),
   vehicleSet: path.join(ROOT, 'game', 'data', 'vehicles', 'vehicle_set.json'),
   manifest: path.join(ROOT, 'public', 'assets', 'manifest.json'),
+  records: path.join(ROOT, 'harness', 'data', 'licence_records.json'),
+  requests: path.join(ROOT, 'harness', 'requests', 'assets.json'),
 };
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const list = (v) => (v === undefined || v === true ? undefined : String(v).split(',').map((s) => s.trim()).filter(Boolean));
@@ -38,9 +48,10 @@ const FLAGS = {
   set: ['class', 'source', 'licence', 'url', 'files', 'note'],
   measure: ['tris', 'texel', 'materials', 'collision', 'scale', 'by'],
   list: ['class', 'state', 'source'],
+  plan: ['from', 'by'], plans: [], sheet: ['out'],
   show: [], table: [], check: [],
 };
-const POSITIONAL = { add: 1, set: 1, measure: 1, show: 1 };
+const POSITIONAL = { add: 1, set: 1, measure: 1, show: 1, plans: 1, sheet: 1 };
 
 function fail(msg, code = 1) { console.log(msg); process.exit(code); }
 function materialIds() { return new Set(Object.keys(readJ(FILES.materials, { materials: {} }).materials || {})); }
@@ -49,6 +60,25 @@ function loadLib() {
   if (!lib) fail(`no library at ${path.relative(ROOT, FILES.library)}: run node harness/bin/asset_library.mjs sync`);
   return lib;
 }
+/** Licence records by id (harness/data/licence_records.json), with problems of the records and their saved copies. */
+function loadRecords() {
+  const j = readJ(FILES.records, { records: [] });
+  const map = new Map((j.records || []).map((r) => [r.id, r]));
+  const probs = (j.records || []).flatMap(recordProblems);
+  for (const r of j.records || []) {
+    const f = path.join(ROOT, r.saved || '');
+    if (!r.saved || !fs.existsSync(f)) { probs.push(`licence record ${r.id}: saved copy ${r.saved} is missing`); continue; }
+    const sha = crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+    if (sha !== r.sha256) probs.push(`licence record ${r.id}: saved copy ${r.saved} changed (sha256 ${sha.slice(0, 12)}, record ${String(r.sha256).slice(0, 12)})`);
+  }
+  return { map, probs };
+}
+function cardIds() { return new Set((readJ(FILES.requests, { requests: [] }).requests || []).map((r) => r.id)); }
+function planCheck(lib, records) {
+  const cards = cardIds();
+  return [...records.probs, ...lib.kinds.flatMap((k) => planProblems(k, { records: records.map, cards })), ...setProblems(lib)];
+}
+
 function save(lib) { lib.count = lib.kinds.length; fs.writeFileSync(FILES.library, formatLibrary(lib)); }
 function countLine(lib) {
   const s = summary(lib);
@@ -56,7 +86,7 @@ function countLine(lib) {
   return `${s.total} kinds (catalog ${s.catalog}); ${st}`;
 }
 
-function main(argv) {
+async function main(argv) {
   const cmd = argv[0];
   if (!cmd || cmd === '--help' || cmd === '-h' || cmd === 'help') { console.log(USAGE); process.exit(cmd ? 0 : 2); }
   if (!FLAGS[cmd]) fail(`unknown command ${cmd}\n\n${USAGE}`, 2);
@@ -103,6 +133,26 @@ function main(argv) {
       const rows = lib.kinds.filter((k) => (!args.class || k.class === args.class) && (!args.state || k.state === args.state) && (!args.source || k.source === args.source));
       for (const k of rows) console.log(`${k.id.padEnd(30)} ${k.class.padEnd(15)} ${k.source.padEnd(16)} ${k.state.padEnd(12)} ${k.stateReason[0] || ''}`);
       console.log(`${rows.length} of ${lib.kinds.length}`);
+    } else if (cmd === 'plan') {
+      if (!args.from || args.from === true) fail(`plan needs --from <file.json>\n\n${USAGE}`, 2);
+      const input = readJ(path.resolve(String(args.from)), null);
+      if (!input) fail(`cannot read ${args.from}`);
+      const records = loadRecords();
+      if (records.probs.length) fail(`refused: ${records.probs.join('\n')}`);
+      const next = applyPlans(lib, input, { addKind, records: records.map, cards: cardIds(), materialIds: mats, by: args.by && args.by !== true ? String(args.by) : null });
+      save(next);
+      const bad = unlicensed(next, input.set, { records: records.map });
+      console.log(`set ${input.set}: ${next.sets[input.set].size} kinds planned; ${bad.length} planned sources without a licence record; ${countLine(next)}`);
+    } else if (cmd === 'plans') {
+      if (!lib.sets?.[pos[0]]) fail(`no set ${pos[0]} (sets: ${Object.keys(lib.sets || {}).join(', ') || 'none'})`);
+      console.log(setTable(lib, pos[0]).join('\n'));
+      const by = lib.sets[pos[0]].kinds.reduce((a, id) => { const s = lib.kinds.find((k) => k.id === id).plan.source; a[s] = (a[s] || 0) + 1; return a; }, {});
+      console.log(`${lib.sets[pos[0]].size} kinds: ${Object.entries(by).map(([k, v]) => `${v} ${k}`).join(', ')}`);
+    } else if (cmd === 'sheet') {
+      if (!lib.sets?.[pos[0]]) fail(`no set ${pos[0]}`);
+      const { sourceSheets } = await import('../../tools/assets/source_sheet.mjs');
+      const outs = await sourceSheets(lib, pos[0], { root: ROOT, out: args.out && args.out !== true ? path.resolve(String(args.out)) : null, records: loadRecords().map });
+      for (const o of outs) console.log(`wrote ${path.relative(ROOT, o.file)} (${o.kinds.join(', ')})`);
     } else if (cmd === 'show') {
       console.log(JSON.stringify(pick(pos[0]), null, 2));
     } else if (cmd === 'check') {
@@ -112,6 +162,14 @@ function main(argv) {
       console.log(countLine(lib));
       if (catalog) console.log(`catalog kinds ${catalog.entries.length}, covered ${catalog.entries.filter((e) => lib.kinds.some((k) => k.id === e.id)).length}`);
       if (warns.length) console.log(`${warns.length} warnings (first 5):\n${warns.slice(0, 5).join('\n')}`);
+      const records = loadRecords();
+      probs.push(...planCheck(lib, records));
+      for (const set of Object.keys(lib.sets || {})) {
+        const bad = unlicensed(lib, set, { records: records.map });
+        const cur = currentUnlicensed(lib, set);
+        console.log(`set ${set}: ${lib.sets[set].size} kinds, ${bad.length} planned sources without a licence record${cur.length ? `; current owner files with no licence yet (intake, P2-150): ${cur.map((c) => c.id).join(', ')}` : ''}`);
+        for (const b of bad) probs.push(`set ${set}: ${b.id}: ${b.why}`);
+      }
       if (probs.length) fail(`${probs.length} problems:\n${probs.join('\n')}`);
       console.log('ok');
     }
@@ -120,4 +178,4 @@ function main(argv) {
   }
 }
 
-main(process.argv.slice(2));
+await main(process.argv.slice(2));

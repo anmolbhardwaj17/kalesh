@@ -27,7 +27,7 @@ describe('the board check', () => {
     const b = JSON.parse(fs.readFileSync(path.join(REPO, 'harness/data/target_board.json'), 'utf8'));
     const zones = JSON.parse(fs.readFileSync(path.join(REPO, 'harness/data/zones.json'), 'utf8')).zones;
     expect(T.checkBoard(b, { zones })).toEqual([]);
-    // the first entry is the golden street PD-01 in day, dusk and night, every frame unsigned (only the owner signs)
+    // the first entry is the golden street PD-01 in day, dusk and night (only the owner signs, or the orchestrator with his words)
     expect(b.districts[0]).toMatchObject({ district: 'PD', zones: ['PD-01'] });
     for (const l of T.LIGHTS) {
       const f = b.districts[0].lights[l].frames;
@@ -36,7 +36,16 @@ describe('the board check', () => {
       expect(f.filter((x) => x.kind === 'photo' || x.kind === 'owner').length, l).toBeGreaterThanOrEqual(1);
       expect(f.filter((x) => x.view === 'chowk_from_crossing').length, l).toBeLessThanOrEqual(1);
     }
-    expect(T.allFrames(b).every((x) => x.frame.signed === null)).toBe(true);
+    // a frame is unsigned, or signed by the owner (his click) or by the orchestrator with his relayed words and the inbox
+    // message they came in (PD-01 was signed so on 2026-11-18, commit c3a4dc5d)
+    for (const x of T.allFrames(b)) {
+      const sg = x.frame.signed;
+      if (sg === null) continue;
+      expect(['owner', 'orchestrator'], x.frame.id).toContain(sg.by);
+      expect(sg.words, x.frame.id).toBeTruthy();
+      expect(sg.sha256, x.frame.id).toMatch(/^[0-9a-f]{64}$/);
+      if (sg.by === 'orchestrator') expect(sg.inbox, x.frame.id).toBeTruthy();
+    }
     // the photos are committed and dated
     for (const x of T.allFrames(b).filter((y) => y.frame.kind === 'photo')) expect(fs.existsSync(path.join(REPO, x.frame.file)), x.frame.file).toBe(true);
   });

@@ -58,6 +58,15 @@ export const QUERIES = {
   lm_jaipur_house: { cats: ['National Gallery of Modern Art, New Delhi', 'Jaipur House'], q: ['Jaipur House New Delhi', 'National Gallery of Modern Art New Delhi building'], must: 'jaipur house|gallery of modern art|ngma' },
   lm_bikaner_house: { cats: ['Bikaner House'], q: ['Bikaner House New Delhi'], must: 'bikaner house' },
   infra_sub_s4_theads: { cats: ['Underpasses in India'], q: ['pedestrian subway Delhi', 'India Gate subway'], must: 'subway|underpass|tunnel' },
+  // P2-154: the golden street kinds (PD-01) that the owner's photos and Street View frames do not show up close
+  traffic_signal: { cats: ['Traffic lights in Delhi', 'Traffic lights in India'], q: ['traffic signal Delhi', 'traffic light junction Delhi'], must: 'signal|traffic light|traffic lights' },
+  electric_box: { cats: [], q: ['electric feeder pillar Delhi', 'electric distribution box street India', 'electricity meter box street Delhi'], must: 'box|pillar|panel|meter|transformer|electric' },
+  police_booth: { cats: ['Police booths in India'], q: ['police booth Delhi', 'traffic police booth Delhi', 'police post Delhi'], must: 'police' },
+  tea_stall: { cats: ['Tea stalls in India', 'Tea stalls in Delhi'], q: ['chai stall Delhi', 'tea stall Delhi street'], must: 'tea|chai' },
+  dustbin_street: { cats: [], q: ['dustbin Delhi street', 'twin bin Delhi', 'MCD dustbin'], must: 'bin|dust|waste|garbage' },
+  bus_stop: { cats: ['Bus stops in Delhi'], q: ['DTC bus stop Delhi', 'bus shelter Delhi'], must: '' },
+  road_bollard: { cats: ['Bollards in India'], q: ['bollards Delhi', 'steel bollards India', 'Chandni Chowk bollards'], must: 'bollard' },
+  handcart: { cats: ['Handcarts in India', 'Pushcarts in India'], q: ['handcart Delhi', 'vegetable cart Delhi', 'thela Delhi'], must: 'cart|thela|vendor|hawker' },
 };
 
 const strip = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
