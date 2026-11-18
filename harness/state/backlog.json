@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T16:53:29.991Z",
+  "updated": "2026-11-18T16:53:33.104Z",
   "phases": [
     {
       "id": "P0",
@@ -10750,7 +10750,7 @@
         "The one-bake part moved to P2-243 (2026-11-17); this task keeps the rest after the golden street gate."
       ],
       "created": "2026-11-16T04:28:11.636Z",
-      "model": "fable",
+      "model": "opus",
       "order": 800,
       "type": "map"
     },
