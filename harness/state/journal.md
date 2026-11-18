@@ -2000,3 +2000,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 22:23 [P2-230] model: opus
 - 2026-11-18 22:23 [P2-231] model: opus
 - 2026-11-18 22:23 mentor message mmwmd10kj handled (triage answer): Board page is http://localhost:4488/board; P2-121 is done; the Fable notice is resolved; no Fable tasks are planned (old tags moved to Opus).
+- 2026-11-18 22:23 mentor message mmwmd18fb handled (triage answer): Board page is http://localhost:4488/board; P2-121 is done; the Fable notice is resolved; no Fable tasks are planned (old tags moved to Opus).
