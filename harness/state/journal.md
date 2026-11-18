@@ -1895,3 +1895,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 05:20 [P2-084] start (attempt 1): Benchmark board: reference pairs, auto shots, one critic, ranked gap tasks
 - 2026-11-18 05:25 mentor message mmwlco4jv handled (triage answer): That is fine: nothing waits for them. Each board view shows 'waiting for the owner's frame' and fills in when you drop the file in harness/design/reference/games/.
 - 2026-11-18 05:52 [P2-249] added: Reference frames found for the owner: Watch Dogs 2 and GTA V shots of SHOT_LIST.md, and a References tab to review them (type tooling)
+- 2026-11-18 05:53 [P2-249] model: opus
