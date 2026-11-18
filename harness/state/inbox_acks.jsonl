@@ -726,3 +726,4 @@
 {"id":"mmwmi6fzr","ts":"2026-11-18T19:17:17.512Z","reply":"http://localhost:4488 (Overview, the live builder strip); each picture is also at http://localhost:4488/lane/main/<path>.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwmi7s9j","ts":"2026-11-18T19:18:20.124Z","reply":"Thanks.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwmixzv5","ts":"2026-11-18T19:38:56.626Z","reply":"Nothing wrong with the props: those map pictures are written by the test suite's test bakes (a known bug, P2-256, now raised to priority 1), and they push the props shots out of the strip.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmwmkahr5","ts":"2026-11-18T20:16:29.434Z","reply":"Yes: the builder already working on the Props page (P2-260) adds a 'Latest changed' sort as the default, newest changed props on top, with the time on each card.","tasks":[],"triage":{"kind":"direction","replan":"RP-16"}}
