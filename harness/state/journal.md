@@ -1960,3 +1960,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 19:25 promise PR-7 added (by P2-139): Before a zone becomes final, the look-judge rescores every catalog object in view against dated photos (princely houses included), and a weak one blocks final
 - 2026-11-18 19:25 mentor message mmwm6og4j handled (triage answer): Yes: the judge reviews every object in a zone against photos before the zone can be final; the princely houses are now named in the India Gate zone task P2-252.
 - 2026-11-18 19:26 mentor message mmwm6pbgc handled (triage answer): Mostly right: P2-121 places the five houses at their real footprints with one shared first-version recipe; each gets built properly in the zone pass (P2-252).
+- 2026-11-18 19:27 mentor message mmwm6qpsn handled (triage answer): Yes: the detail of each house happens in its zone work (P2-252 for India Gate), with the judge checking it against photos.
