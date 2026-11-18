@@ -1,0 +1,1174 @@
+{
+ "_doc": "Look judge report (P2-136; format in harness/design/BENCHMARK.md \"Look judge\"). Written only by node harness/bin/judge.mjs record from the judge's compare.json and judgement.json. zones.mjs final reads zone, at, verdict, reasons, boundaries and transitions.",
+ "zone": "RL-01",
+ "name": "India Gate and the hexagon",
+ "at": "2026-11-18T07:12:14.332Z",
+ "verdict": "not_final",
+ "reasons": [
+  "Missing input, needed for final: the target board frames of the zone (P2-143) do not exist yet, so no view can be judged against its target.",
+  "The canal water is an opaque plane that takes shadows and reflects nothing (v30), and the canals by the walks are dry basins (v19, v09, v15, v21).",
+  "India Gate fails close range: flat panels where the names and INDIA lettering are carved, marble veins on sandstone, a floating panel with a dithered shadow (v33, v34, v25).",
+  "Empty: no people, vendors or ice cream carts anywhere in the evening fare hub (v27 and all 24 walk views).",
+  "Night is broken: the zone's lamps are dark and light nothing, while the gate glows from no source with bright seams on its edges (v04, v16, v10, v11, v22).",
+  "Not from the photos: a steel fence on a brick base rings the gate where the photos show an open stone plaza with chains and beds (v08, v01, v07).",
+  "Planting is cloned: one hedge model in straight and zigzag rows and one tree model in rows in every view (v28, v27, v14).",
+  "Toy bollards and a misaligned, z-fighting railing at close range (v13, v07); a flat white underpass wall (v31) and a flat arch recess (v01).",
+  "Boundary b01 fails: granite cuts into bare dirt, the lamp kit changes, a car is parked on dirt.",
+  "Boundary b02 fails: the edge toward the Kartavya Path lawns is bare dirt with a generic street, hoardings and a shop building.",
+  "Drive t01 fails: a hard line at about 300 m, no blend, no Supreme Court marker, and old city shophouses and apartment slabs along Tilak Marg.",
+  "No view meets the D 8 and C 8 bar; the four character views come closest, but the world behind them is at a lower level.",
+  "No last accepted state exists yet, so there was no blind comparison; that does not block final but means this is a first baseline."
+ ],
+ "packet": "harness/reports/judge/RL-01/2026-11-18_1",
+ "build": "796a79704d67993f93275984414a7a6f8f43df8a",
+ "buildDirty": false,
+ "judge": {
+  ".claude/agents/look-judge.md": "4f8bfe7d657ddc4958efefa2c7b1cb0e1864921bb4ba23067f6abaca1c851d04",
+  "digest": "2c09baf6705b"
+ },
+ "baseline": null,
+ "counts": {
+  "views": 38,
+  "compared": 0,
+  "closer": 0,
+  "notCloser": 0,
+  "underBar": 38,
+  "findings": 37
+ },
+ "views": [
+  {
+   "id": "v01",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w00_d2_day",
+   "light": "day",
+   "d": 2,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The arch recess at 2 m is one flat dark brown face with a small dark rectangle stuck on it; the plinth is brick behind a black steel railing where the dated photos (C11 2024-06-06, C14 2025-05-30) show stone steps, a low chain and flower beds; no person on a footpath that is crowded in every dated photo."
+  },
+  {
+   "id": "v02",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w00_d15_day",
+   "light": "day",
+   "d": 15,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Flat brown arch recess and flat pier panels next to the walk; primary colour confetti specks on the paving; a narrow single lane hugging the plinth; nobody there."
+  },
+  {
+   "id": "v03",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w00_d60_day",
+   "light": "day",
+   "d": 60,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The attic has no INDIA inscription or carved panels; grey box towers stand on the horizon where the photos show only a tree line; every tree is the same jamun."
+  },
+  {
+   "id": "v04",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w01_d2_night",
+   "light": "night",
+   "d": 2,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night with the lantern lamps dark: no pool, no glow, the whole frame one purple cast; the bollard at 1.5 m is a lumpy blob with a smeared texture."
+  },
+  {
+   "id": "v05",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w01_d15_night",
+   "light": "night",
+   "d": 15,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Lamps barely glow and light nothing; the canal reads as an empty dark basin; nobody on the evening fare hub."
+  },
+  {
+   "id": "v06",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w01_d60_night",
+   "light": "night",
+   "d": 60,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The camera is inside a tree crown (right half is leaves); the gate is lit evenly from no fixture; a polygonal black fence rings the plinth instead of the chain and beds in the photos."
+  },
+  {
+   "id": "v07",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w03_d2_day",
+   "light": "day",
+   "d": 2,
+   "flags": [
+    "flicker",
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Close railing: the top rail steps out of line at a joint, brown smudge patches float on the bars (flicker check 0.41 percent), and brick plinth steps with tall risers where the photos show sandstone."
+  },
+  {
+   "id": "v08",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w03_d15_day",
+   "light": "day",
+   "d": 15,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Black steel fence ring and brick base round the gate where C11 (2024-06-06) and C14 (2025-05-30) show an open stone plaza with low chains and flower beds; crisp painted road edge; no visitors."
+  },
+  {
+   "id": "v09",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w03_d60_day",
+   "light": "day",
+   "d": 60,
+   "flags": [
+    "speckle",
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The canal by the walk is a dry beige basin; clone trees and zigzag hedge rows (flagged 40 in a zigzag); speckle on 7.6 percent of the frame; empty lawns."
+  },
+  {
+   "id": "v10",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w04_d2_night",
+   "light": "night",
+   "d": 2,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The inner arch face glows as one flat colour with no light source while the outer face is grey; thin bright seams run down the pier edges; plinth steps maroon brick."
+  },
+  {
+   "id": "v11",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w04_d15_night",
+   "light": "night",
+   "d": 15,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Bright seams on the pier edges, flat emissive arch face, fence ring with marble crack texture on its base, confetti specks on the paving."
+  },
+  {
+   "id": "v12",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w04_d60_night",
+   "light": "night",
+   "d": 60,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Dark lawns with unlit lamps; a lit glass office tower on the horizon that the dated photos do not show; empty precinct."
+  },
+  {
+   "id": "v13",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w06_d2_day",
+   "light": "day",
+   "d": 2,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The bollard at 1.5 m is a toy lump with a stretched texture; a railing segment stops in the air on its kerb; one straight hedge row and one tree model repeated."
+  },
+  {
+   "id": "v14",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w06_d15_day",
+   "light": "day",
+   "d": 15,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Clone trees in a row and a single straight clipped hedge ring; empty paved plaza with nothing at player height."
+  },
+  {
+   "id": "v15",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w06_d60_day",
+   "light": "day",
+   "d": 60,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "A dry beige canal basin in the foreground; plain grey box towers and a small orange box floating in the sky; the Netaji canopy reads as a gold dome."
+  },
+  {
+   "id": "v16",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w07_d2_night",
+   "light": "night",
+   "d": 2,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Night: lamps dark, no pools; the chain kinks through the top of a bollard; lumpy bollard at 1.5 m."
+  },
+  {
+   "id": "v17",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w07_d15_night",
+   "light": "night",
+   "d": 15,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Unlit lamps, purple single colour night, fence ring round the gate; empty."
+  },
+  {
+   "id": "v18",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w07_d60_night",
+   "light": "night",
+   "d": 60,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Gate lit from no visible source; generic lit office slabs on the horizon; dark lawns with no lamp pools."
+  },
+  {
+   "id": "v19",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w09_d2_day",
+   "light": "day",
+   "d": 2,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The canal beyond the bollards has no water (beige floor inside its coping); clone hedge rows (parallel rows flagged); nobody on the walk."
+  },
+  {
+   "id": "v20",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w09_d15_day",
+   "light": "day",
+   "d": 15,
+   "flags": [
+    "speckle",
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Flat brown arch recess at 15 m, confetti specks on the paving, a tree trunk against the camera at the left edge; empty plaza; speckle 7.9 percent."
+  },
+  {
+   "id": "v21",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w09_d60_day",
+   "light": "day",
+   "d": 60,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "A skyline of grey box towers round India Gate where C15 (2025-06-01) and C18 (2025-11-22) show trees only; dry canal; foreground crowns block the lower frame."
+  },
+  {
+   "id": "v22",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w10_d2_night",
+   "light": "night",
+   "d": 2,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Gate face lit flat with bright edge seams, arch a black hole; lamps dark; empty road."
+  },
+  {
+   "id": "v23",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w10_d15_night",
+   "light": "night",
+   "d": 15,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "One railing panel at the right is a different gold colour from the rest; gate lit with no fixture; no lamp pools on the walk."
+  },
+  {
+   "id": "v24",
+   "kind": "walk",
+   "source": "walk judge_RL-01_2026-11-18_1_s18 w10_d60_night",
+   "light": "night",
+   "d": 60,
+   "flags": [
+    "clone",
+    "pattern"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Unlit lantern lamps along the walk; even floodlight with no source; lawns black."
+  },
+  {
+   "id": "v25",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 ig_walk_golden_d60",
+   "light": "golden",
+   "d": "d60",
+   "flags": [
+    "speckle"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The hero view: India Gate bleached near white and flat (no INDIA lettering, no carving) against the buff pink sandstone of C17 (2025-09-14); not golden hour light; nobody on the approach that C12 (2024-10-31) shows full of people; speckle 13.8 percent."
+  },
+  {
+   "id": "v26",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 kp_far_golden_d60",
+   "light": "golden",
+   "d": "d60",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Sun glare blows out the top half; Rashtrapati Bhavan is a tiny flat grey card with no North and South Blocks; crisp zebra and lane paint; empty avenue."
+  },
+  {
+   "id": "v27",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 ig_hexagon_d15",
+   "light": "day",
+   "d": "d15",
+   "flags": [
+    "speckle"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The pick-up spot has no carts, no cycles, no barricades, no vendors and no people: the purpose of the view is absent; one straight ridged clone hedge in front."
+  },
+  {
+   "id": "v28",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 ig_lawns_d15",
+   "light": "day",
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Straight continuous hedge along the walk; crisp lane paint; empty lawns and avenue where the dated photos show strollers and guards."
+  },
+  {
+   "id": "v29",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 ig_precinct_d60",
+   "light": "day",
+   "d": "d60",
+   "flags": [
+    "speckle"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Empty precinct; confetti specks on the paving; speckle 14.3 percent; gate flat and pale."
+  },
+  {
+   "id": "v30",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 kp_canal_d15",
+   "light": "day",
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The canal water is an opaque flat plane that takes tree shadows like a floor, reflects nothing, sits level with its bank, and the far bank is a sand strip; C10 (2022-09-12) shows clear turquoise water below a red sandstone coping."
+  },
+  {
+   "id": "v31",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 kp_walk_d15",
+   "light": "day",
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "The underpass ramp wall is one flat white concrete colour with no joints, stains or relief; clone trees; nobody."
+  },
+  {
+   "id": "v32",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 ig_shadow_d15",
+   "light": "day",
+   "d": "d15",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Clone trees and a straight hedge; tree shadows on the paving are weak; empty multi-lane avenue with crisp lane paint."
+  },
+  {
+   "id": "v33",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 ig_front_c10",
+   "light": "day",
+   "d": "c10",
+   "flags": [
+    "flat"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "India Gate at 10 m: flat recessed panels where the soldiers' names are carved, painted line joints, plain arch soffit, no keystone or mouldings (flat check 32 percent)."
+  },
+  {
+   "id": "v34",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 ig_base_c1",
+   "light": "day",
+   "d": "c1",
+   "flags": [
+    "flat",
+    "speckle"
+   ],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "India Gate base at 2 m: veined marble texture on buff sandstone, a panel slab standing off the wall with a dithered shadow band (125 blocks), saturated orange plinth, no carved names."
+  },
+  {
+   "id": "v35",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 danny_back_d2",
+   "light": "day",
+   "d": "d2",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Danny is close to the bar, but the street around him is not (flat lawn and hedge, white rail fence, empty road); jacket crimson rather than the maroon of the turnaround."
+  },
+  {
+   "id": "v36",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 bittu_back_d2",
+   "light": "day",
+   "d": "d2",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Bittu reads well; the world behind him is far below his detail level (fidelity across the view), empty avenue."
+  },
+  {
+   "id": "v37",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 danny_wave_c2",
+   "light": "day",
+   "d": "d2",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Jacket saturated crimson with an orange sleeve badge the turnaround (owner art 2026-11-14) does not have; no sunglasses on the head; boxy shoulders under the jacket."
+  },
+  {
+   "id": "v38",
+   "kind": "board",
+   "source": "board judge_RL-01_2026-11-18_2 bittu_walk_c2",
+   "light": "day",
+   "d": "d2",
+   "flags": [],
+   "closer": null,
+   "same": null,
+   "compare": null,
+   "bar": false,
+   "weakest": "Side walk pose stoops forward with bent knees and a stiff hanging arm; the gamchha is wrapped round the neck where the turnaround hangs it over one shoulder."
+  }
+ ],
+ "findings": [
+  {
+   "view": "v30",
+   "class": "flat_surface",
+   "rule": "water",
+   "severity": "blocker",
+   "note": "Canal water is an opaque flat plane: tree shadows land on it like on a floor, no reflection of trees or sky, no depth, water level with the bank top, far bank a sand strip. Content: C10 Central Vista eremodeled (2022-09-12) shows clear turquoise water well below a red sandstone coping. Craft: 15_golden-gate-park-lake_wd2, lines materials and light."
+  },
+  {
+   "view": "v19",
+   "class": "half_done",
+   "rule": "water",
+   "severity": "blocker",
+   "note": "The Kartavya Path canals seen from the walks hold no water: a beige floor inside the coping (also v09, v15, v21). Layout study pin 6 and C10 (2022-09-12) show water channels both sides."
+  },
+  {
+   "view": "v33",
+   "class": "close_detail",
+   "rule": "close_landmark",
+   "severity": "blocker",
+   "note": "India Gate at 10 m has flat recessed panels where the names are carved, joints painted as lines, plain soffit, no INDIA lettering on the attic (also v03, v25). Content: C11 IND gate (2024-06-06), C17 India Gate Front Area (2025-09-14). Craft: 11_kortz-stone-close_gta, lines detail density and materials."
+  },
+  {
+   "view": "v34",
+   "class": "close_detail",
+   "rule": "close_landmark",
+   "severity": "blocker",
+   "note": "At 2 m the gate is a veined marble procedural texture on what is buff sandstone, the plinth a saturated orange, a wall panel slab stands off the face with a gap, and nothing is carved. Content: C14 Delhi India Gate (2025-05-30). Craft: 11_coit-tower-door-close_wd2, line materials."
+  },
+  {
+   "view": "v34",
+   "class": "look_style",
+   "rule": "noise",
+   "severity": "blocker",
+   "note": "A dotted dither band (125 blocks, limit 16) under the standing panel: a dithered shadow edge at touching distance."
+  },
+  {
+   "view": "v27",
+   "class": "empty",
+   "rule": "empty",
+   "severity": "blocker",
+   "note": "The hexagon pick-up spot, the evening fare hub, has no carts, cycles, barricades, vendors or people. Content: layout study pin 11 (ice-cream carts, balloon and toy sellers on the hexagon lawns), C12 INDIA GATE 2024 (2024-10-31) and C15 INDIA GATE DELHI (2025-06-01) show crowds round the gate. Craft: 36_vespucci-vendors_gta, line detail density."
+  },
+  {
+   "view": "v25",
+   "class": "empty",
+   "rule": "empty",
+   "severity": "blocker",
+   "note": "No person in any of the 24 walk views or the walk board views (v25, v28, v29, v32). Content: wall_chain photo Kartavya Path 2 (2023-08-13) and lamp_lantern photo 03 show many strollers on the walks; C1 to C6 (2022-09-12) show walkers and guards on the avenue."
+  },
+  {
+   "view": "v04",
+   "class": "light_logic",
+   "rule": "street_lights",
+   "severity": "blocker",
+   "note": "At night the lantern lamps of the zone are dark or barely lit and light no road, walk or kerb (also v05, v16, v17, v24); the frame is one purple cast. The neighbour edges (b01_out_night, b02_out_night) have lit lamps with pools, so the zone is darker than its surroundings. Content: C13 India Gate 2024 (2024-12-07) shows a lit precinct."
+  },
+  {
+   "view": "v10",
+   "class": "light_logic",
+   "rule": "light_source",
+   "severity": "blocker",
+   "note": "At night the inner arch face glows as one even flat colour from no fixture while the outer faces stay grey (also v11, v18, v22, v24). C13 (2024-12-07) shows floodlight from the base with a gradient up the arch."
+  },
+  {
+   "view": "v10",
+   "class": "z_fighting",
+   "rule": "zfight",
+   "severity": "blocker",
+   "note": "Thin bright lines run down every pier edge at night (also v11, v22, v23): faces that do not meet or overlap, visible at 2 m."
+  },
+  {
+   "view": "v08",
+   "class": "not_from_photos",
+   "rule": "photo_match",
+   "severity": "blocker",
+   "note": "A black steel fence on a brick and concrete base rings the plinth, and the plinth steps are brick (also v01, v06, v07, v11). C11 IND gate (2024-06-06) and C14 (2025-05-30) show a raised stone plaza with low chains and flower beds; layout study pin 1: chains and bollards round it."
+  },
+  {
+   "view": "v07",
+   "class": "z_fighting",
+   "rule": "zfight",
+   "severity": "blocker",
+   "note": "The railing top rail steps out of line at a joint and brown smudge patches sit on the bars; the flicker check finds 0.41 percent of the frame flipping 1 cm apart. Craft: 11_kortz-stone-close_gta, line polish."
+  },
+  {
+   "view": "v13",
+   "class": "toy_prop",
+   "rule": "toy",
+   "severity": "blocker",
+   "note": "The chain bollard at 1.5 m is a lumpy blob with a stretched procedural texture (also v04, v16). Content: wall_chain photo Kartavya Path 2 (2023-08-13) shows dressed red sandstone posts with a black chain."
+  },
+  {
+   "view": "v28",
+   "class": "clone_pattern",
+   "rule": "planting",
+   "severity": "blocker",
+   "note": "Hedges are one shrub model repeated (every walk view: 100 percent of shrubs have an identical twin) in straight continuous ridged rows and zigzags of 13 to 40 bushes at 1 m (also v27, v32, v09, v03). Craft: 13_mission-dolores-park_wd2, line polish (repeat)."
+  },
+  {
+   "view": "v14",
+   "class": "clone_pattern",
+   "rule": "repeat",
+   "severity": "gap",
+   "note": "Trees are one jamun model in rows (36 of 43 identical in v03, 44 of 47 in v09); same height and crown in a line. Rows of jamun are real on Kartavya Path (layout pin 7) but size, crown and lean vary."
+  },
+  {
+   "view": "v01",
+   "class": "flat_surface",
+   "rule": "flat_colour",
+   "severity": "blocker",
+   "note": "The arch recess face is a single flat dark brown with a small dark rectangle stuck on it, at 2 m (also v02, v20)."
+  },
+  {
+   "view": "v31",
+   "class": "flat_surface",
+   "rule": "flat_colour",
+   "severity": "blocker",
+   "note": "The walk underpass ramp wall is one flat white concrete colour with no panel joints, stains or relief, at walking distance. Craft: 11_kortz-stone-close_gta, line materials."
+  },
+  {
+   "view": "v25",
+   "class": "not_from_photos",
+   "rule": "famous",
+   "severity": "blocker",
+   "note": "The hero view of India Gate reads pale cream and flat, no INDIA inscription, no carved attic; C17 (2025-09-14) and C11 (2024-06-06) show buff pink sandstone with deep cornices and lettering. Golden hour reads as plain daylight."
+  },
+  {
+   "view": "v26",
+   "class": "light_logic",
+   "rule": "far_haze",
+   "severity": "gap",
+   "note": "Rashtrapati Bhavan is a tiny flat grey card at the end of the axis with no North or South Block, and sun glare blows out the top half of the frame. C4 Kartavya Path in the evening 05 (2022-09-12) shows the low sun down the avenue with the lamps and trees still readable."
+  },
+  {
+   "view": "v26",
+   "class": "too_clean",
+   "rule": "paint_worn",
+   "severity": "gap",
+   "note": "Zebra and lane lines are crisp and even (also v28, v32, b02_out_day); C1 and C5 (2022-09-12) show worn lines."
+  },
+  {
+   "view": "v02",
+   "class": "look_style",
+   "rule": "noise",
+   "severity": "gap",
+   "note": "Red and blue primary colour specks are scattered over the granite paving like confetti (also v11, v20, v29); they read as noise, not litter."
+  },
+  {
+   "view": "v29",
+   "class": "look_style",
+   "rule": "noise",
+   "severity": "gap",
+   "note": "Speckle flag on 14.3 percent of blocks (v25 13.8, v27 12.2, v09 7.6, v20 7.9); foliage edges and paving read grainy."
+  },
+  {
+   "view": "v21",
+   "class": "wrong_district",
+   "rule": "district",
+   "severity": "gap",
+   "note": "Plain grey box towers form a skyline round India Gate (also v03, v15, v12, v18). C15 (2025-06-01) and C18 India Gate and Statue of Subhas Chandra Bose (2025-11-22) show only a tree line and low buildings."
+  },
+  {
+   "view": "v15",
+   "class": "floating",
+   "rule": "fittings",
+   "severity": "gap",
+   "note": "A small orange box hangs in the sky above the trees, left of the towers."
+  },
+  {
+   "view": "v15",
+   "class": "not_from_photos",
+   "rule": "famous",
+   "severity": "gap",
+   "note": "The Netaji canopy reads as a bright gold dome; C18 (2025-11-22) shows a sandstone chhatri with the statue."
+  },
+  {
+   "view": "v16",
+   "class": "floating",
+   "rule": "fittings",
+   "severity": "gap",
+   "note": "The chain kinks through the top of a bollard instead of hanging from its ring."
+  },
+  {
+   "view": "v07",
+   "class": "wrong_scale",
+   "rule": "scale",
+   "severity": "gap",
+   "note": "The plinth step risers read about 35 cm against the 1.1 m railing (also v10); steps should be 15 to 18 cm."
+  },
+  {
+   "view": "v23",
+   "class": "look_style",
+   "rule": "fidelity",
+   "severity": "gap",
+   "note": "One railing panel at the right is a different gold colour from the black run beside it."
+  },
+  {
+   "view": "v37",
+   "class": "people",
+   "rule": "body",
+   "severity": "gap",
+   "note": "Danny's jacket is a saturated crimson with an orange sleeve badge and no sunglasses on the head; the turnaround (owner art 2026-11-14) is a dull maroon bomber with no badge. Shoulders read boxy."
+  },
+  {
+   "view": "v38",
+   "class": "people",
+   "rule": "body",
+   "severity": "gap",
+   "note": "Bittu's walk pose stoops forward with bent knees and a stiff arm; the gamchha wraps the neck where the turnaround (owner art 2026-11-14) hangs it over one shoulder."
+  },
+  {
+   "view": "v35",
+   "class": "look_style",
+   "rule": "fidelity",
+   "severity": "gap",
+   "note": "The characters are far more detailed than the lawn, hedge and road behind them (also v36, v37, v38): the view has two levels of finish."
+  },
+  {
+   "view": "v06",
+   "class": "look_style",
+   "rule": "wd2_bar",
+   "severity": "gap",
+   "note": "The camera sits inside a tree crown (also v21, v03 foreground crowns): a shot problem, but it also shows crowns with no clear space under them at walk positions."
+  },
+  {
+   "view": "b01",
+   "class": "half_done",
+   "rule": "finished",
+   "severity": "blocker",
+   "note": "The red granite paving stops at a hard cut into bare dirt; beyond it a car is parked on dirt, a plain tan wall block and grey slab offices (b01_out_day); from the other side bare dirt runs up to a stained yellow wall (b01_in_day)."
+  },
+  {
+   "view": "b01_out_day",
+   "class": "urban_logic",
+   "rule": "layout",
+   "severity": "gap",
+   "note": "A hatchback is parked on bare earth inside the plot, not at a kerb or a parking strip."
+  },
+  {
+   "view": "b02",
+   "class": "wrong_district",
+   "rule": "district",
+   "severity": "blocker",
+   "note": "Toward the Kartavya Path lawns the zone edge is bare dirt, a generic two lane street with cobra lamps, blue corrugated hoardings and a shop building with coloured windows (b02_out_day, b02_in_day). Layout study pins 6 and 7 show lawn panels, canals and tree rows there."
+  },
+  {
+   "view": "t01",
+   "class": "wrong_district",
+   "rule": "district",
+   "severity": "blocker",
+   "note": "At t01_f27 to f29 the granite and lawns end in one step into bare dirt and blank tan boxes; from f48 to f79 ten storey apartment slabs and old city shophouses with Hindi boards line the road (t01_f62, f73, f79), with no Supreme Court and no princely houses."
+  },
+  {
+   "view": "t01_f40",
+   "class": "half_done",
+   "rule": "finished",
+   "severity": "blocker",
+   "note": "The red paving ends at a straight seam into plain grey asphalt; tan boxes with no windows stand along the road (t01_f26, f28)."
+  }
+ ],
+ "logic": [
+  {
+   "heading": "1. Light and shadow",
+   "ok": false,
+   "answer": "Fails. By day sun shadows agree (v03, v09, v14). At night the zone's lantern lamps light nothing and the frame is one purple cast (v04, v05, v16, v17, v24), while the neighbours' lamps are lit (b01_out_night, b02_out_night). The gate glows as a flat emissive face with no fixture (v10, v11, v22). The canal takes tree shadows like a floor (v30). v26 is blown out by glare.",
+   "views": [
+    "v04",
+    "v05",
+    "v16",
+    "v10",
+    "v11",
+    "v22",
+    "v30",
+    "v26",
+    "b01_out_night"
+   ]
+  },
+  {
+   "heading": "2. Gravity and support",
+   "ok": false,
+   "answer": "Fails. The chain kinks through a bollard top (v16), a panel slab stands off the gate wall (v34), an orange box floats in the sky (v15), and the canal water sits level with its bank top (v30). Lamps, trees and the parked car stand on the ground (v19, b01_out_day).",
+   "views": [
+    "v16",
+    "v34",
+    "v15",
+    "v30",
+    "v19",
+    "b01_out_day"
+   ]
+  },
+  {
+   "heading": "3. Scale and proportion",
+   "ok": false,
+   "answer": "Mostly right: bollards about 0.9 m, lamps, people at 1.7 m (v35 to v38), lanes 3 to 3.5 m (v28). But the plinth step risers read about 35 cm against the railing (v07, v10), and the far Rashtrapati Bhavan is far too small at the end of the axis (v26).",
+   "views": [
+    "v07",
+    "v10",
+    "v26",
+    "v28",
+    "v35"
+   ]
+  },
+  {
+   "heading": "4. Cause and effect in wear and weather",
+   "ok": false,
+   "answer": "Lutyens wants near zero wear, and the granite is clean as it should be. But road paint is crisp everywhere (v26, v28, v32), there is no dust band at kerbs, the confetti specks have no cause (v02, v20, v29), and brown smudges on the railing do not follow rust logic (v07). The weather is consistent: dry everywhere.",
+   "views": [
+    "v26",
+    "v28",
+    "v02",
+    "v20",
+    "v07"
+   ]
+  },
+  {
+   "heading": "5. Urban logic",
+   "ok": false,
+   "answer": "Fails. The evening fare hub has no carts, vendors or people (v27, v25, all walk views). A steel fence rings the gate where the photos show an open plaza (v08). A car is parked on dirt (b01_out_day). Shophouses and apartment slabs line Tilak Marg by the Supreme Court (t01_f62, t01_f73). Lamps do stand on the walks and kerbs (v19, v28).",
+   "views": [
+    "v27",
+    "v25",
+    "v08",
+    "b01_out_day",
+    "t01_f62",
+    "t01_f73",
+    "v19"
+   ]
+  },
+  {
+   "heading": "6. Physics in motion",
+   "ok": false,
+   "answer": "From stills: vehicles sit on their wheels (b01_out_day, t01_f47), but the canal water reflects nothing above it (v30), which this heading asks for. Wind and flags cannot be judged from these frames.",
+   "views": [
+    "v30",
+    "b01_out_day",
+    "t01_f47"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "plot_lamp_lantern",
+   "view": "v16",
+   "scores": {
+    "shape": 6.5,
+    "size": 7,
+    "material": 6,
+    "wear": 6,
+    "detail": 5.5,
+    "mounting": 7,
+    "light": 2,
+    "game": 5.5,
+    "consistency": 6
+   },
+   "note": "Shape matches the black lantern posts of the lamp_lantern photos; at night it is dark and lights nothing (v04, v16, v24).",
+   "worst": "light",
+   "min": 2
+  },
+  {
+   "id": "wall_canal_edge",
+   "view": "v30",
+   "scores": {
+    "shape": 4,
+    "size": 5,
+    "material": 3,
+    "wear": 3,
+    "detail": 3,
+    "mounting": 4,
+    "light": 2,
+    "game": 3,
+    "consistency": 4
+   },
+   "note": "Water is an opaque plane taking shadows, level with the bank; near coping has a wood grain swirl texture; far bank a sand strip; dry basins elsewhere (v19, v15). C10 (2022-09-12) shows red sandstone coping with clear water below it.",
+   "worst": "light",
+   "min": 2
+  },
+  {
+   "id": "veg_bush_hedge",
+   "view": "v28",
+   "scores": {
+    "shape": 4,
+    "size": 6,
+    "material": 5,
+    "wear": 5,
+    "detail": 4,
+    "mounting": 5,
+    "light": 5,
+    "game": 4,
+    "consistency": 4
+   },
+   "note": "One model, straight ridged rows and zigzags; the hedge photos show clipped hedges following the path edge with soft, varied faces.",
+   "worst": "consistency",
+   "min": 4
+  },
+  {
+   "id": "veg_tree_jamun",
+   "view": "v13",
+   "scores": {
+    "shape": 6,
+    "size": 7,
+    "material": 6,
+    "wear": 6,
+    "detail": 6,
+    "mounting": 7,
+    "light": 6,
+    "game": 6,
+    "consistency": 4
+   },
+   "note": "A good single tree with whitewashed trunk, but one model repeated in rows across every view.",
+   "worst": "consistency",
+   "min": 4
+  },
+  {
+   "id": "wall_chain",
+   "view": "v13",
+   "scores": {
+    "shape": 4,
+    "size": 6,
+    "material": 4,
+    "wear": 4,
+    "detail": 4,
+    "mounting": 5,
+    "light": 6,
+    "game": 4,
+    "consistency": 5
+   },
+   "note": "Bollards are lumpy blobs with a stretched texture at 1.5 m; white plaster where wall_chain Kartavya Path 2 (2023-08-13) shows dressed red sandstone posts; chain kinks through a post top (v16).",
+   "worst": "detail",
+   "min": 4
+  },
+  {
+   "id": "wall_railing",
+   "view": "v07",
+   "scores": {
+    "shape": 5,
+    "size": 6,
+    "material": 5,
+    "wear": 4,
+    "detail": 5,
+    "mounting": 4.5,
+    "light": 6,
+    "game": 5,
+    "consistency": 5
+   },
+   "note": "Top rail steps at joints, brown smudges float on the bars, one gold panel (v23); placed as a ring round India Gate where the photos show none.",
+   "worst": "wear",
+   "min": 4
+  },
+  {
+   "id": "parked_hatch",
+   "view": "b01_out_day",
+   "scores": {
+    "shape": 6,
+    "size": 6.5,
+    "material": 6,
+    "wear": 5,
+    "detail": 5,
+    "mounting": 4.5,
+    "light": 6,
+    "game": 5.5,
+    "consistency": 6
+   },
+   "note": "A clean white hatch parked on bare dirt inside a plot; parked_hatch photos show worn bodies at kerbs and stands.",
+   "worst": "mounting",
+   "min": 4.5
+  },
+  {
+   "id": "plot_bench",
+   "view": "v15",
+   "scores": {
+    "shape": 5,
+    "size": 6,
+    "material": 5,
+    "wear": 5,
+    "detail": 4.5,
+    "mounting": 6,
+    "light": 6,
+    "game": 5,
+    "consistency": 6
+   },
+   "note": "Seen only from 60 m (v09, v15): plain slabs; not shot close, so detail cannot pass.",
+   "worst": "detail",
+   "min": 4.5
+  },
+  {
+   "id": "veg_bush_bougainvillea",
+   "view": "t01_f48",
+   "scores": {
+    "shape": 6,
+    "size": 6,
+    "material": 6,
+    "wear": 6,
+    "detail": 5,
+    "mounting": 6,
+    "light": 6,
+    "game": 5.5,
+    "consistency": 6
+   },
+   "note": "Reads as a pink blob with card leaves at speed; colour is in range of bougainvillea photo 03.",
+   "worst": "detail",
+   "min": 5
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "b01",
+   "neighbour": "IT-S1",
+   "name": "The High Court on Sher Shah Road",
+   "shots": 4,
+   "oneLevel": false,
+   "kitChange": true,
+   "pass": false,
+   "note": "Finished red granite paving and lawns cut hard into bare dirt, a parked car on dirt, a plain tan wall block and grey slab offices (b01_out_day); the other way, bare dirt to a stained yellow wall (b01_in_day). Lamps change kit at the line from black lanterns to cobra heads, and only the neighbour's lamps are lit at night (b01_out_night, b01_in_night)."
+  },
+  {
+   "id": "b02",
+   "neighbour": "RL-H1",
+   "name": "Kartavya Path lawns",
+   "shots": 4,
+   "oneLevel": false,
+   "kitChange": true,
+   "pass": false,
+   "note": "Toward the Kartavya Path lawns the edge is bare dirt, a generic two lane street with crisp zebra and cobra lamps, blue corrugated hoardings and a shop building with coloured windows (b02_out_day, b02_in_day): a different kit and palette from the granite, lawns and lanterns of the zone core, and red brick footpath beside bare dirt in one view."
+  }
+ ],
+ "transitions": [
+  {
+   "id": "t01",
+   "from": "ITO",
+   "to": "Raisina and Lutyens",
+   "crosses": "Tilak Marg past the Supreme Court",
+   "other": "IT-S1",
+   "frames": 80,
+   "line": true,
+   "blend": false,
+   "marker": false,
+   "oneCity": false,
+   "pass": false,
+   "note": "A line at t01_f27 to f29 (about 300 m): granite and lawns stop and bare dirt and windowless tan boxes start; a second seam at f40 where red paving meets plain asphalt. No 100 to 250 m blend: from f48 ten storey apartment slabs, then old city shophouses with Hindi boards (f62, f73, f79). No Supreme Court or any landmark marks Tilak Marg, and no princely houses appear. It reads as two different games, not one city."
+  }
+ ],
+ "missing": [
+  {
+   "what": "the last accepted state of the zone",
+   "why": "no report has made this zone final yet: every view is judged against the target and the photos only",
+   "blocksFinal": false
+  },
+  {
+   "what": "the target board frames of the zone",
+   "why": "the target board (P2-143) has no frames for this zone yet; a zone cannot become final without them",
+   "blocksFinal": true
+  }
+ ]
+}
