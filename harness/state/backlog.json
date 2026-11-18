@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T15:05:27.959Z",
+  "updated": "2026-11-18T15:05:31.665Z",
   "phases": [
     {
       "id": "P0",
@@ -7684,7 +7684,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-150: the owner's vehicle GLBs fail intake today (no LODs to spec, unmapped veh_body and veh_glass, no collision, texel about 90 px/m): plan a conversion pass; fill VEHICLE_RULES in tools/assets/intake_lib.mjs; wiring game/assets/library/<kind>/ into the game is not built yet."
+      ],
       "created": "2026-11-15T12:28:32.129Z",
       "model": "sonnet",
       "order": 620,
