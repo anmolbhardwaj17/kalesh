@@ -2017,3 +2017,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 22:36 [P2-164] edited: desc+
 - 2026-11-18 22:36 [P2-047] edited: desc+
 - 2026-11-18 22:37 mentor message mmwmdjj9q handled (triage answer): It needs one thing from you: sign the target pictures you agree with on the Board page, or tell me to sign them for you in your words. Nothing is blocked meanwhile.
+- 2026-11-18 22:37 [P2-146] planner: GOLDEN_STREET.md written (150 m on final_network.json, stand on the east kerb, Radio Market seen not entered, Chowk sandstone per owner mmwmd7lcv, definition of done in numbers); owner photos 06 to 09 added to the PD-01 target board as kind owner (new kind in target.mjs and judge.mjs); P2-047, 154, 158, 159, 161, 162, 164 edited to point at it (reason: one place for the numbers and the fixed views); Radio Market entry added to DEFERRED.md (P3-014); decisions.md entry of 2026-11-18.
