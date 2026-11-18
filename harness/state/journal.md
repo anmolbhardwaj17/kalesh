@@ -2003,3 +2003,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 22:23 mentor message mmwmd18fb handled (triage answer): Board page is http://localhost:4488/board; P2-121 is done; the Fable notice is resolved; no Fable tasks are planned (old tags moved to Opus).
 - 2026-11-18 22:25 replan RP-10 from note mmwmd4cc4: applied: Princely zone notice resolved with the default (signed design kept)
 - 2026-11-18 22:25 mentor message mmwmd4cc4 handled (triage direction): Retagged to follow your Fable rule (budget), not because each is easy; Opus already did most of that road work. Removed the princely notice (default kept); the Board sign notice stays since it needs you.
+- 2026-11-18 22:28 replan RP-11 from note mmwmd7lcv: applied: Owner photos of the redeveloped car-free sandstone Chandni Chowk added to PD-01 references; P2-146 told to use them
+- 2026-11-18 22:28 mentor message mmwmd7lcv handled (triage direction): Thanks: saved your 4 photos as PD-01 owner references; Chandni Chowk and Netaji Subhash Marg are two roads meeting at the crossing; the golden street brief now requires the car-free red sandstone Chowk.

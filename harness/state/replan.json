@@ -120,6 +120,18 @@
         "by": "orchestrator",
         "note": "Princely zone notice resolved with the default (signed design kept)"
       }
+    },
+    {
+      "id": "RP-11",
+      "msg": "mmwmd7lcv",
+      "text": "Okay, now what is this benchmark board? And here I don't see the Chandni Chowk streets and all, because the streets here are different now. They are sandstone based streets, vehicles are not allowed, rickshaws, bikes can still go, it's mostly walkable. Here's some sample photo. [4 photos] It's be...",
+      "at": "2026-11-18T16:58:31.565Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T16:58:31.565Z",
+        "by": "orchestrator",
+        "note": "Owner photos of the redeveloped car-free sandstone Chandni Chowk added to PD-01 references; P2-146 told to use them"
+      }
     }
   ]
 }
