@@ -6,17 +6,45 @@
       "label": "Grey test",
       "panel": "grey",
       "blurb": "The whole grey map (the frame), driven and pushed by scripts.",
-      "tasks": ["P2-192", "P2-193", "P2-218", "P2-194", "P2-195", "P2-200", "P2-204", "P2-206"],
+      "tasks": [
+        "P2-195",
+        "P2-200",
+        "P2-206"
+      ],
       "openTitle": "^grey (test|edges)\\b",
       "signoff": "mapSignoff",
-      "signoffWords": "the final map"
+      "signoffWords": "the final map",
+      "carried": {
+        "tasks": [
+          "P2-192",
+          "P2-193",
+          "P2-218",
+          "P2-194",
+          "P2-204"
+        ],
+        "by": "P2-234",
+        "why": "Owner 2026-11-17: skeleton now, finish later; owner 2026-11-19: \"yes, sign off the grey stage: I sign the final map\". The partials leftovers are carried by P2-234."
+      }
     },
     {
       "id": "golden",
       "label": "Golden street",
       "panel": "tasks",
       "blurb": "One street built to the target frames: buildings, props, life, light.",
-      "tasks": ["P2-146", "P2-154", "P2-155", "P2-156", "P2-158", "P2-159", "P2-160", "P2-161", "P2-162", "P2-163", "P2-164", "P2-165"],
+      "tasks": [
+        "P2-146",
+        "P2-154",
+        "P2-155",
+        "P2-156",
+        "P2-158",
+        "P2-159",
+        "P2-160",
+        "P2-161",
+        "P2-162",
+        "P2-163",
+        "P2-164",
+        "P2-165"
+      ],
       "signoff": "goldenStreetSignoff",
       "signoffWords": "the golden street"
     }
