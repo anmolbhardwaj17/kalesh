@@ -1963,3 +1963,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 19:27 mentor message mmwm6qpsn handled (triage answer): Yes: the detail of each house happens in its zone work (P2-252 for India Gate), with the judge checking it against photos.
 - 2026-11-18 19:28 replan RP-7 from note mmwm6s8sd: applied: Landmarks outside their zone task get only a shared stand-in of their kind; detail once, in the zone task
 - 2026-11-18 19:28 mentor message mmwm6s8sd handled (triage direction): Agreed, and it is what is happening: one shared stand-in recipe for all five houses, no per-house detail. Recorded as a rule: detail only in the zone task.
+- 2026-11-18 19:28 replan RP-8 from note mmwm6sr8i: applied: Redo scores create no task; each zone pass fixes its own redo objects
+- 2026-11-18 19:28 mentor message mmwm6sr8i handled (triage direction): Nothing runs from those redo scores: they are a record for the zone pass. Recorded as a rule: redo scores wait for their zone.

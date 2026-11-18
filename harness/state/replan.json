@@ -84,6 +84,18 @@
         "by": "orchestrator",
         "note": "Landmarks outside their zone task get only a shared stand-in of their kind; detail once, in the zone task"
       }
+    },
+    {
+      "id": "RP-8",
+      "msg": "mmwm6sr8i",
+      "text": "because I can see that the scoring has also happened and all of them are in redo stage. I don't want those redo to happen right now. I was thinking when we were zone by zone, then only we'll start improving the details and all.",
+      "at": "2026-11-18T13:58:50.827Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T13:58:50.827Z",
+        "by": "orchestrator",
+        "note": "Redo scores create no task; each zone pass fixes its own redo objects"
+      }
     }
   ]
 }
