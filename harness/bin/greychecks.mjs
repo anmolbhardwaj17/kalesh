@@ -474,10 +474,12 @@ export function checkRows(expected, r) {
       const runs = s.endToEndByCar?.runs || [];
       const e2e = runs.filter((x) => x.driven);
       const offTarget = e2e.filter((x) => x.inTarget === false);
-      const med = s.autoLegsInThePilot?.medianPct;
+      // judged on the retimed legs (road map minutes) when the report has them, else on the sketch (decisions.md 2026-11-18)
+      const med = s.autoLegsInThePilot?.medianPctRoadMap ?? s.autoLegsInThePilot?.medianPct;
+      const sketch = s.autoLegsInThePilot?.medianPct;
       const parts = [
         part('end_to_end', e2e.length ? offTarget.length === 0 : false, e2e.length ? `end to end by car: ${e2e.map((x) => `${x.id} ${x.driven.min} min`).join(', ')} (target ${s.endToEndByCar.target}); ${runs.length - e2e.length} not driven` : 'no end to end run driven'),
-        part('auto_20pct', med == null ? false : med < 20, `auto legs inside the pilot: median ${med}% over the design (decision point 20%)`),
+        part('auto_20pct', med == null ? false : med < 20, `auto legs inside the pilot: median ${med}% over the ${s.autoLegsInThePilot?.medianPctRoadMap != null ? `retimed legs (${sketch}% over the sketch)` : 'design'} (decision point 20%)`),
         part('legs_over_budget', null, `${(s.travelBudget?.over || []).length} legs over the budget (${s.travelBudget?.rule}): reported, not failed (owner 2026-11-17)`),
       ];
       return row('Travel budget', allOk(parts), parts.map((p) => p.detail).join('; '), { parts, items: [...offTarget.map((x) => ({ what: 'end to end', ...x })), ...(s.travelBudget?.over || []).map((x) => ({ what: 'leg over budget', ...x }))], sources: ['drives.json'] });
