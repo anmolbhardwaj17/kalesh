@@ -1965,3 +1965,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 19:28 mentor message mmwm6s8sd handled (triage direction): Agreed, and it is what is happening: one shared stand-in recipe for all five houses, no per-house detail. Recorded as a rule: detail only in the zone task.
 - 2026-11-18 19:28 replan RP-8 from note mmwm6sr8i: applied: Redo scores create no task; each zone pass fixes its own redo objects
 - 2026-11-18 19:28 mentor message mmwm6sr8i handled (triage direction): Nothing runs from those redo scores: they are a record for the zone pass. Recorded as a rule: redo scores wait for their zone.
+- 2026-11-18 19:30 mentor message mmwm6uqlh handled (triage answer): Rebake done at 19:21; it is on npm test now, then quick and its report: about 30 to 60 min if nothing fails.
