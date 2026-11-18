@@ -153,6 +153,14 @@ const INFRA_KEYS := {"matte": "kit_structure", "road": "kit_ballast", "metal": "
 ## (LANDMARK_PLASTER recipes) is lime plaster.
 const LANDMARK_KEYS := {"matte": "kit_stone", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin"}
 const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
+## A landmark whose recipe lays its own block courses and joints (india_gate.gd: blocks tinted light and dark, JOINT
+## strips between them) takes the stone without the shader's 0.9 by 0.38 m pieces: two joint grids that never lined up
+## read as a double grid of lines at 1 m (P2-083 step 2, ig_base_c1). One piece the size of the monument keeps the
+## stone's bedding, mottle, streaks and edge wear and leaves the coursing to the recipe; kept clean, as the recipe says
+## (wear 0.15). Tried and dropped: pieces of the recipe's block size with a hairline joint (a 0.5 mm joint aliases into
+## dotted lines, and a tone per block reads as a patchwork on the vault). The faces the recipe leaves without joints
+## (vault, panels, red base) are a recipe follow-up.
+const LANDMARK_STONE_OPTS := {"india_gate": {"piece": [97.0, 97.0], "joint": 0.004, "wear": 0.15}}
 ## The same for the boundary walls, posts and site props of the plots (plot_dress.gd): their painted masonry too
 ## (a coloured wall had no texture at all in the stand-in shader), and their iron.
 const PLOT_KEYS := {"matte": "kit_masonry", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin", "glass": "kit_glass"}

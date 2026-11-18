@@ -518,8 +518,9 @@ static func _colonnade(m: M, o: Dictionary) -> void:
 	# box at 0.78 clipped to a white sheet in the afternoon sun, and still did at 0.63: a sunlit top needs about half a
 	# wall's albedo)
 	m.paint(M.STONE, M.OWN, Color(0.34, 0.32, 0.28))
-	m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(1.5, 0.12, z + 0.35), 0.018, 0.0, false, false, false)
-	_walk_top(m, -1.5 + 0.018, 1.5 - 0.018, 0.0, z + 0.35 - 0.018, 0.12, z, 0.24 * 1.35)
+	# (square ends: the bays lie end to end and chamfered ends met in a groove that read as a black crack at 2 m)
+	m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(1.5, 0.12, z + 0.35), 0.018, 0.0, false, false, false, false)
+	_walk_top(m, -1.5, 1.5, 0.0, z + 0.35 - 0.018, 0.12, z, 0.24 * 1.35)
 	if o.get("fence", false):
 		P._fence(m, false)
 

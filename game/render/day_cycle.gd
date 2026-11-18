@@ -16,9 +16,17 @@ const PRESET_HOURS := {"dawn": 6.3, "afternoon": 15.0, "golden": 17.75, "night":
 static var _cache := {}
 
 
+## A key preset. The first call loads every key at once: a preset read from disk costs about 3 ms, and a running clock
+## that met one for the first time at 17:45 or 19:00 spent it inside a live relight frame (relight_live_street, P2-083
+## step 2 root cause); the first call is the style build at a scene load, where the frame is not live.
 static func key(id: String) -> Resource:
 	if not _cache.has(id):
-		_cache[id] = load(DIR + "light_" + id + ".tres")
+		for k: Array in KEYS:
+			var kid: String = k[1]
+			if not _cache.has(kid):
+				_cache[kid] = load(DIR + "light_" + kid + ".tres")
+		if not _cache.has(id):
+			_cache[id] = load(DIR + "light_" + id + ".tres")
 	return _cache[id]
 
 

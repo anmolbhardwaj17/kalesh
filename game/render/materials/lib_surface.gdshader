@@ -127,7 +127,10 @@ void fragment() {
 			col = mix(col, base * 1.18, fresh * 0.6 * near);
 			// a crack across a piece: a thin dark line along one of its diagonals
 			vec2 f = fract(pp / pz + vec2(step(1.0, mod(floor(pp.y / pz.y), 2.0)) * bond, 0.0)) - 0.5;
-			float crack = step(d2, 0.05 + wear * 0.05) * (1.0 - smoothstep(0.0, 0.035, abs(f.x - f.y * (d2 * 30.0 - 1.0)) - 0.005)) * close;
+			// (P2-083 step 2: a ruler-straight diagonal on one stone in twenty read as drawn at 1 m; now fewer where the
+			// surface is kept, and the line wanders; never on a piece bigger than a slab, where it would cross a monument)
+			float wob = (lib_vn(p * 14.0 + pc.y * 7.0) - 0.5) * 0.09;
+			float crack = step(d2, 0.02 + wear * 0.07) * step(max(pz.x, pz.y), 4.0) * (1.0 - smoothstep(0.0, 0.035, abs(f.x - f.y * (d2 * 30.0 - 1.0) + wob) - 0.005)) * close;
 			if (brick) {
 				// fired brick: each its own burn, a few dark headers, grey cement mortar raked back and dirty
 				col *= 0.82 + 0.36 * lib_hash(pc.zw + 23.0);

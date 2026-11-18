@@ -1175,6 +1175,106 @@
       "status": "redo",
       "round": 1,
       "history": []
+    },
+    {
+      "id": "lm_india_gate",
+      "task": "P2-083",
+      "date": "2026-11-18",
+      "by": "builder",
+      "commit": "84d99d18",
+      "sheet": "harness/reports/reality/lm_india_gate.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 8,
+        "material": 7,
+        "wear": 6,
+        "detail": 5,
+        "mounting": 8,
+        "light": 6,
+        "game": 6
+      },
+      "average": 6.63,
+      "pass": false,
+      "notes": "P2-083 step 2 Opus: stone retoned to pinkish pale buff (dated photos 2024-2025: hue 24-27, sat 0.13-0.19; render hue 40 to 33); double joint grid removed at 1 m; vault, panels and red base have no coursing (recipe follow-up); dithered shadow band under the overhang at 1 m",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_colonnade",
+      "task": "P2-083",
+      "date": "2026-11-18",
+      "by": "builder",
+      "commit": "84d99d18",
+      "sheet": "harness/reports/reality/kit_colonnade.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 8,
+        "light": 6,
+        "game": 6
+      },
+      "average": 6.5,
+      "pass": false,
+      "notes": "P2-083 step 2 Opus: walk joins bay to bay without the black V groove; walk dirt round the plinths measured (10.5k px 27 levels darker) but reads as a soft smudge; plinth feet clean; soffit 25 percent flat (colonnade_cp_c1)",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "road_kerb",
+      "task": "P2-083",
+      "date": "2026-11-18",
+      "by": "builder",
+      "commit": "84d99d18",
+      "sheet": "harness/reports/reality/road_kerb.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6,
+        "size": 6,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 8,
+        "light": 7,
+        "game": 6
+      },
+      "average": 6.38,
+      "pass": false,
+      "notes": "P2-083 step 2 Opus: kerb bump now from a coarser height read (no speckle, kerb_cp_d2 0); painted median kerb chips read square and the arris steps in pixels at 2 m",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "road_median",
+      "task": "P2-083",
+      "date": "2026-11-18",
+      "by": "builder",
+      "commit": "84d99d18",
+      "sheet": "harness/reports/reality/road_median.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6
+      },
+      "average": 6.38,
+      "pass": false,
+      "notes": "P2-083 step 2 Opus: median top and asphalt depth layer at about 4 px minimum (median_shrubs_d2 speckle 0.043, merge base 0.045)",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

@@ -66,6 +66,10 @@ func setup(tile_index: RefCounted, build := true) -> void:
 		var set := materials.duplicate()
 		set["matte"] = lib.tag((materials["matte"] as Material).duplicate(), str(lib.LANDMARK_PLASTER[recipe]))
 		_recipe_mats[recipe] = set
+	for recipe: String in lib.LANDMARK_STONE_OPTS:
+		var set := materials.duplicate()
+		set["matte"] = lib.tag((materials["matte"] as Material).duplicate(), "kit_stone", lib.LANDMARK_STONE_OPTS[recipe])
+		_recipe_mats[recipe] = set
 	haze = ShaderMaterial.new()
 	haze.shader = HAZE_SHADER
 	haze.resource_name = "landmark_haze"

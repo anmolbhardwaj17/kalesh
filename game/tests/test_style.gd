@@ -107,6 +107,15 @@ func test_day_cycle_keys_are_the_presets() -> void:
 		t.near(at.exposure, p.exposure, 1e-4, "--time at the %s hour is the %s preset (exposure)" % [id, id])
 
 
+## P2-083 step 2: a preset read from disk inside a live relight frame cost about 3 ms (relight_live_street); the first
+## key() call loads every key preset, so the running clock never meets an unloaded one.
+func test_day_cycle_first_key_loads_every_preset() -> void:
+	DayCycle._cache.clear()
+	DayCycle.key("afternoon")
+	for k: Array in DayCycle.KEYS:
+		t.ok(DayCycle._cache.has(str(k[1])), "the %s preset is loaded with the first key" % k[1])
+
+
 func test_day_cycle_is_continuous_and_wraps() -> void:
 	var worst := 0.0
 	var prev: Resource = DayCycle.at(0.0)

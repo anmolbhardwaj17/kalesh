@@ -91,6 +91,18 @@ float n2(vec2 p) {
 	return texture(noise_tex, (p + 0.5) * (1.0 / 256.0)).r;
 }
 
+// The same noise for the depth layer only (P2-083 step 2, the board's speckle check on median_shrubs_d2): read two mips
+// coarser than the albedo's, so a bump is never narrower than about 4 pixels. A height that changes from pixel to
+// pixel bends the normal from pixel to pixel, and the light turns that into speckle; the albedo keeps the fine read.
+float n2h(vec2 p) {
+	// (the depth layer off, the cost A/B city_ground_depth_cost: no reads)
+	if (lib_layers < 0.5) {
+		return 0.5;
+	}
+	vec2 u = (p + 0.5) * (1.0 / 256.0);
+	return textureGrad(noise_tex, u, dFdx(u) * 4.0, dFdy(u) * 4.0).r;
+}
+
 float fbm(vec2 p) {
 	return 0.5 * n2(p) + 0.3 * n2(p * 2.03 + 7.1) + 0.2 * n2(p * 4.11 + 3.7);
 }
@@ -131,10 +143,11 @@ float chips(vec2 p, float cell, float density, float fp) {
 }
 
 // an image tile without a visible repeat (after Inigo Quilez's texture variation, as tunnel_lit.gdshader)
-vec3 notile(vec2 x) {
+// `gk` scales the read's footprint: 1 for the albedo, 4 for the depth layer (two mips coarser, see n2h)
+vec3 notile(vec2 x, float gk) {
 	float k = n2(x * 0.9 + 5.0) * 8.0;
-	vec2 dx = dFdx(x);
-	vec2 dy = dFdy(x);
+	vec2 dx = dFdx(x) * gk;
+	vec2 dy = dFdy(x) * gk;
 	float ia = floor(k);
 	vec3 a = textureGrad(tex_asphalt, x + sin(vec2(3.0, 7.0) * ia), dx, dy).rgb;
 	vec3 b = textureGrad(tex_asphalt, x + sin(vec2(3.0, 7.0) * (ia + 1.0)), dx, dy).rgb;
@@ -171,14 +184,18 @@ vec3 asphalt(vec2 w, float near, float wear, out float grain) {
 	c = mix(c, c * vec3(1.18, 1.16, 1.12), wear * 0.5 * smoothstep(0.3, 0.7, fbm(w * 0.045 + 11.0)));
 	c *= 1.0 - 0.25 * fresh;
 	if (use_asphalt > 0.5) {
-		vec3 det = notile(w / 4.0) / ASPHALT_MEAN;
+		vec3 det = notile(w / 4.0, 1.0) / ASPHALT_MEAN;
 		det = mix(vec3(dot(det, vec3(0.3, 0.6, 0.1))), det, 0.45);
 		c *= mix(vec3(1.0), det, 0.55 * (0.35 + 0.65 * near));
-		grain = clamp(dot(det, vec3(0.3333)) - 1.0, -0.5, 0.5) + 0.35 * (n2(w * 55.0) - 0.5);
+		grain = 0.0;
+		if (lib_layers > 0.5) {
+			vec3 deth = notile(w / 4.0, 4.0) / ASPHALT_MEAN;
+			grain = clamp(dot(deth, vec3(0.3333)) - 1.0, -0.5, 0.5) + 0.35 * (n2h(w * 55.0) - 0.5);
+		}
 	} else {
 		float g = n2(w * 55.0) - 0.5;
 		c *= 1.0 + g * 0.22 * near + (n2(w * 13.0) - 0.5) * 0.1 * near;
-		grain = g + 0.4 * (n2(w * 13.0) - 0.5);
+		grain = (n2h(w * 55.0) - 0.5) + 0.4 * (n2h(w * 13.0) - 0.5);
 	}
 	return c;
 }
@@ -404,7 +421,7 @@ void fragment() {
 				c = mix(c, dcol, in_ch);
 				drain = in_ch * open;
 				// the slabs lie a little proud of the road, their joints open, a missing one is a hole
-				hgt = mix(hgt, 0.012 - 0.01 * joint + 0.002 * (n2(w * 40.0) - 0.5), in_ch) - drain * 0.08;
+				hgt = mix(hgt, 0.012 - 0.01 * joint + 0.002 * (n2h(w * 40.0) - 0.5), in_ch) - drain * 0.08;
 				e = max(e - dw, 0.0);
 			}
 		}
@@ -517,7 +534,7 @@ void fragment() {
 		c = mix(c, DUST, 0.3 * n2(w * 7.0));
 		// the ribs stand 4 mm over the gaps, grit lying in them
 		c *= 1.0 + (n2(w * 90.0) - 0.5) * 0.25 * near;
-		hgt = 0.004 * smoothstep(0.4, 0.5, rx) * smoothstep(1.0, 0.9, rx) + 0.0015 * (n2(w * 90.0) - 0.5);
+		hgt = 0.004 * smoothstep(0.4, 0.5, rx) * smoothstep(1.0, 0.9, rx) + 0.0015 * (n2h(w * 90.0) - 0.5);
 		rough = 0.55;
 		spec = 0.5;
 	} else if (surface == 4) {
@@ -573,7 +590,7 @@ void fragment() {
 		float leaf = chips(w + 21.3, 0.09, 0.07, fpm);
 		c = mix(c, vec3(0.16, 0.1, 0.035) * (0.7 + 0.6 * n2(w * 9.0)), leaf * 0.75 * near);
 		// clods and stones stand out of the soil, tufts out of the grass
-		hgt = 0.014 * (n2(w * 9.0) - 0.5) + 0.006 * crumb + 0.002 * fine + 0.006 * stone + 0.002 * leaf + grass * (0.012 * (n2(w * 23.0) - 0.5) + 0.03 * clump);
+		hgt = 0.014 * (n2h(w * 9.0) - 0.5) + 0.006 * (n2h(w * 37.0) - 0.5) + 0.002 * (n2h(w * 113.0) - 0.5) + 0.006 * stone + 0.002 * leaf + grass * (0.012 * (n2h(w * 23.0) - 0.5) + 0.03 * clump);
 		rough = 0.95;
 		spec = 0.25;
 	} else {
@@ -648,7 +665,7 @@ void fragment() {
 		}
 		c = mix(c, c * 1.22 + 0.008, smoothstep(0.016, 0.0, arris) * (0.25 + 0.35 * wear) * (1.0 - chip));
 		// chips break 3 mm into the stone, joints are open, the surface is sand rough
-		hgt = -0.004 * chip - 0.006 * joint - 0.002 * hole + 0.0014 * pore + 0.0006 * sand;
+		hgt = -0.004 * chip - 0.006 * joint - 0.002 * hole + 0.0014 * (n2h(sp * 61.0) - 0.5) + 0.0006 * (n2h(sp * 173.0) - 0.5);
 		if (face) {
 			// splash dirt from the road in an uneven band low down, and black tyre scuffs along the foot
 			float band = 0.03 + 0.07 * fbm(vec2(ks * 0.35, 3.0)) + 0.03 * n2(vec2(ks * 2.0, 9.0));

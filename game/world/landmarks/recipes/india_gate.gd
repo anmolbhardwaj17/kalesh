@@ -10,10 +10,13 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 
 
-const STONE := Color("#c6bca6")
-const STONE_LIGHT := Color("#d3cbb8")
-const STONE_DARK := Color("#a49a87")
-const JOINT := Color("#8f8676")
+## Pale buff Bharatpur sandstone with a pinkish cast (P2-083 step 2): dated photos 2024 to 2025 (area board C11, C15,
+## C18) read hue 24 to 27, saturation 0.13 to 0.19 at midday; the old #c6bca6 family (hue 41) rendered yellow-orange
+## and clipped in the afternoon sun at 1 m.
+const STONE := Color("#bdafa6")
+const STONE_LIGHT := Color("#c9bbb3")
+const STONE_DARK := Color("#9e9089")
+const JOINT := Color("#877a73")
 ## Courses of the masonry (m) and the length of a block along a course.
 const COURSE_M := 0.95
 const BLOCK_M := 1.9
