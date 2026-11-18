@@ -1904,3 +1904,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 06:19 [P2-084] done: Replay catches 38/38 listed owner complaints (63/64 of the grown ledger; c_board_repeat follow-up); 62 views with shot list numbers and owner frame slots; formats and replay documented with schema tests; 43 rules with by; critic briefs only board shots; verifier look step benchmark changed --shoot; tests 69/69, quick 12/12. PR 182 merged.
 - 2026-11-18 06:19 [P2-250] added: Dithered shadow edges and awning stripe aliasing in the current build (type look)
 - 2026-11-18 06:19 [P2-251] added: Board view for c_board_repeat (one newspaper board repeated three times on a corner) (type tooling)
+- 2026-11-18 06:20 [P2-083] start (attempt 1): Material library and the no-flat-colour check
