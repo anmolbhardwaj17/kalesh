@@ -36,6 +36,10 @@
   .lib { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 13px 8px; font-size: 11.5px; color: var(--mute); }
   .lib .chip { font-size: 11px; }
   .l-placeholder { color: var(--prog); } .l-candidate { color: #8cc8ff; } .l-approved { color: var(--ok); }
+  .scorer { font-size: 11.5px; padding: 1px 7px; border-radius: 5px; background: #1c1c1c; color: var(--mute); white-space: nowrap; font-family: var(--mono); }
+  .scorer.v { color: var(--ok); background: #142218; }
+  .scorer.u { color: var(--prog); background: #241c10; }
+  .s-unverified { color: var(--prog); }
   .s-ok { color: var(--ok); } .s-redo { color: var(--redo); } .s-in_progress { color: var(--prog); } .s-not_scored { color: var(--none); } .s-missing { color: var(--miss); }
   .meta { padding: 0 13px 8px; color: var(--mute); font-size: 12px; }
   .meta code { font-family: var(--mono); font-size: 11.5px; color: #b9b9b9; }
@@ -64,10 +68,11 @@
 <body>
 <header>
   <h1>Props: real vs game</h1>
-  <div class="sub">Every object the game draws, next to dated photos of the real thing, with its score (8 lines, pass at 8 average and no line under 6). Mark redo with a note and a builder task follows. Each card also shows the asset library line: where the mesh comes from, its licence and its state (placeholder: below its spec or the judge; candidate: meets its spec; approved: spec and an independent passing score).</div>
+  <div class="sub">Every object the game draws, next to dated photos of the real thing, with its score (8 lines, pass at 8 average and no line under 6) and who gave it. Only a critic, the look judge or Anmol can pass an object; a builder's self score shows as unverified and never counts. Mark redo with a note and a builder task follows. Each card also shows the asset library line: where the mesh comes from, its licence and its state (placeholder: below its spec or the judge; candidate: meets its spec; approved: spec and an independent passing score).</div>
   <div class="cov" id="cov"></div>
   <div class="bar">
-    <select id="fStatus"><option value="">All statuses</option><option value="redo">Redo</option><option value="in_progress">In progress</option><option value="not_scored">Not scored</option><option value="ok">OK</option><option value="missing">Missing in game</option></select>
+    <select id="fStatus"><option value="">All statuses</option><option value="redo">Redo</option><option value="unverified">Unverified (self score meets the bar)</option><option value="in_progress">In progress</option><option value="not_scored">Not scored</option><option value="ok">OK</option><option value="missing">Missing in game</option></select>
+    <select id="fScorer"><option value="">All scorers</option><option value="builder">Builder (unverified)</option><option value="critic">Critic</option><option value="judge">Look judge</option><option value="owner">Owner</option><option value="none">Not scored</option></select>
     <select id="fLib"><option value="">All library states</option><option value="placeholder">Placeholder</option><option value="candidate">Candidate</option><option value="approved">Approved</option></select>
     <select id="fKind"><option value="">All kinds</option></select>
     <select id="fSort"><option value="worst">Worst first</option><option value="used">Most used</option><option value="name">Name</option></select>
@@ -80,7 +85,12 @@
 <div class="zoom" id="zoom"><img alt=""></div>
 <script>
 const LINE_TEXT = { shape: 'Shape and proportion', size: 'Real size', material: 'Material and colour', wear: 'Wear and age', detail: 'Detail at play distance', mounting: 'Mounting and context', light: 'Light response', game: 'Game language' };
-const STATUS_TEXT = { ok: 'OK', redo: 'Redo', in_progress: 'In progress', not_scored: 'Not scored', missing: 'Missing in game' };
+const SCORER_TEXT = { builder: 'builder', critic: 'critic', judge: 'look judge', owner: 'owner' };
+function scorerCell(x) {
+  if (!x.scorer) return '<span class="scorer">not scored</span>';
+  return `<span class="scorer ${x.verified ? 'v' : 'u'}" title="${x.verified ? 'An independent score: it counts for pass and placement' : 'A self score: it never counts for pass or placement'}">${esc(SCORER_TEXT[x.scorer] || x.scorer)}${x.verified ? '' : ', unverified'}</span>`;
+}
+const STATUS_TEXT = { ok: 'OK', unverified: 'Unverified', redo: 'Redo', in_progress: 'In progress', not_scored: 'Not scored', missing: 'Missing in game' };
 const SOURCE_TEXT = { code_parametric: 'code, parametric', code_model: 'code model', cc0_library: 'CC0 library', ai_3d: 'AI 3D', owner_upload: 'owner upload', none: 'no source yet' };
 const CLASS_TEXT = { parametric: 'parametric', hard_surface: 'hard surface', organic: 'organic', landmark: 'landmark', vehicle: 'vehicle', hero_character: 'hero character' };
 const LIB_TEXT = { placeholder: 'Placeholder', candidate: 'Candidate', approved: 'Approved' };
@@ -105,7 +115,8 @@ async function load() {
   const sel = $('fKind');
   if (sel.options.length === 1) for (const k of kinds) sel.add(new Option(KIND_TEXT[k] || k, k));
   const c = data.coverage;
-  $('cov').innerHTML = `<span><b>${c.total}</b> object kinds</span><span class="s-ok"><b>${c.ok}</b> OK</span><span class="s-redo"><b>${c.redo}</b> redo</span><span class="s-in_progress"><b>${c.in_progress}</b> in progress</span><span class="s-not_scored"><b>${c.not_scored}</b> not scored</span><span class="s-missing"><b>${c.missing}</b> missing in game</span><span class="sub">${c.scoredShare}% of drawn kinds scored. ${data.open} open redo requests. Catalog ${esc(data.generated || '')}.</span>`;
+  const bs = c.byScorer || {};
+  $('cov').innerHTML = `<span><b>${c.total}</b> object kinds</span><span class="s-ok"><b>${c.ok}</b> OK</span><span class="s-unverified"><b>${c.unverified || 0}</b> unverified</span><span class="s-redo"><b>${c.redo}</b> redo</span><span class="s-in_progress"><b>${c.in_progress}</b> in progress</span><span class="s-not_scored"><b>${c.not_scored}</b> not scored</span><span class="s-missing"><b>${c.missing}</b> missing in game</span><span class="sub">${c.scoredShare}% of drawn kinds scored. ${data.open} open redo requests. Catalog ${esc(data.generated || '')}.</span><span class="sub">Scores by scorer: builder ${bs.builder || 0} (unverified), critic ${bs.critic || 0}, look judge ${bs.judge || 0}, owner ${bs.owner || 0}. <b>${c.verifiedScores || 0}</b> count, <b>${c.unverifiedScores || 0}</b> unverified.</span>`;
   if (data.library) { const s = data.library.state; $('cov').insertAdjacentHTML('beforeend', `<span class="sub">Asset library: <b>${data.library.count}</b> kinds, <span class="l-placeholder">${s.placeholder} placeholder</span>, <span class="l-candidate">${s.candidate} candidate</span>, <span class="l-approved">${s.approved} approved</span></span>`); }
   render();
 }
@@ -124,9 +135,9 @@ function card(x) {
   const areas = x.areas.filter(([a]) => a !== 'outside_areas').map(([a, n]) => `${a.replace(/_/g, ' ')} ${n}`).join(', ');
   let html = `<div class="card${open ? ' open' : ''}" data-id="${esc(x.id)}">
     <div class="head"><span class="name" title="${esc(x.name)}">${esc(x.name)}</span>${avg}<span class="chip s-${x.status}">${STATUS_TEXT[x.status] || x.status}</span></div>
-    <div class="meta"><code>${esc(x.id)}</code> · ${esc(KIND_TEXT[x.kind] || x.kind)} · ${esc(used)}${areas ? ` · ${esc(areas)}` : ''}</div>
+    <div class="meta">${scorerCell(x)} <code>${esc(x.id)}</code> · ${esc(KIND_TEXT[x.kind] || x.kind)} · ${esc(used)}${areas ? ` · ${esc(areas)}` : ''}</div>
     ${libLine(x)}
-    <div class="pics">${picCell(photo?.src, photo ? `real: ${photo.date || 'date ?'}` : 'no real photo yet', true)}${g1 ? picCell(`/reality/${g1}`, 'game: ' + VIEW(g1)) : x.otherSheet ? picCell(x.otherSheet, 'sheet: real vs game') : picCell(null, x.status === 'missing' ? 'not in the game yet' : 'no game shot yet')}${picCell(g2 && `/reality/${g2}`, g2 ? 'game: ' + VIEW(g2) : '')}</div>
+    <div class="pics">${picCell(photo?.src, photo ? `real: ${photo.date || 'date ?'}` : 'no real photo yet', true)}${g1 ? picCell(`/reality/${g1}`, 'game: ' + VIEW(g1)) : x.otherSheet ? picCell(x.otherSheet, /\/reports\/judge\//.test(x.otherSheet) ? "game: the look judge's view" : 'sheet: real vs game') : picCell(null, x.status === 'missing' ? 'not in the game yet' : 'no game shot yet')}${picCell(g2 && `/reality/${g2}`, g2 ? 'game: ' + VIEW(g2) : '')}</div>
     <div class="foot"><span class="grow sub">${esc((x.score?.notes || x.catalogNote || x.note || '').slice(0, 150))}</span>${x.open ? `<span class="chip s-redo">${x.open} redo asked</span>` : ''}<button data-act="toggle">${open ? 'Close' : 'Details'}</button></div>`;
   if (open) {
     const lines = x.score ? Object.entries(x.score.scores).map(([k, v]) => `<span>${LINE_TEXT[k] || k}</span><span class="meter"><i style="width:${v * 10}%;background:${v >= 8 ? 'var(--ok)' : v >= 6 ? 'var(--prog)' : 'var(--redo)'}"></i></span><b>${v}</b>`).join('') : '<span class="sub">Not scored yet.</span>';
@@ -135,7 +146,7 @@ function card(x) {
     const reqs = x.requests.map((q) => `<div class="req">${esc(q.ts.slice(0, 16).replace('T', ' '))} ${q.kind === 'note' ? 'note' : q.done ? 'redo (closed' + (q.task ? ', ' + esc(q.task) : '') + ')' : 'redo asked'}: ${esc(q.note || '(no note)')}</div>`).join('');
     html += `<div class="detail"><div>
       <div class="lines">${lines}</div>
-      ${x.score ? `<div class="note">${esc(x.score.notes || '')}</div><div class="sub">${esc(x.score.by || '')}, ${esc(x.score.date || '')}, round ${x.score.round}</div>` : ''}
+      ${x.score ? `<div class="note">${esc(x.score.notes || '')}</div><div class="sub">Scorer: ${esc(SCORER_TEXT[x.score.scorer] || x.score.scorer || '')}${x.score.verified ? ' (counts)' : ' (unverified self score: it never passes the object)'}. ${esc(x.score.by || '')}, ${esc(x.score.date || '')}, round ${x.score.round}${x.score.extra ? `. Also: ${Object.entries(x.score.extra).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(', ')}` : ''}</div>` : ''}
       ${x.sheet ? `<p><a href="/reality/${esc(x.sheet)}" target="_blank" rel="noopener">Open the full sheet</a></p>` : x.otherSheet ? `<p><a href="${esc(x.otherSheet)}" target="_blank" rel="noopener">Open the full sheet</a></p>` : ''}
       ${x.lib ? `<p class="sub">Asset library: ${esc(LIB_TEXT[x.lib.state] || x.lib.state)} because ${esc(x.lib.stateReason.join('; '))}. Budget ${esc(x.lib.budget || '')}${x.lib.tris ? ` (${x.lib.tris.join(' / ')} triangles by LOD)` : ''}${x.lib.breakable ? ', breakable (draft break plan)' : ''}${x.lib.files.length ? `. Files: ${x.lib.files.map((f) => `<code>${esc(f)}</code>`).join(', ')}` : ''}.</p>` : ''}
       <p class="sub">Defined in ${x.defs.map((d) => `<code>${esc(d.file)}:${d.line}</code>`).join(', ') || 'nothing yet'}</p>
@@ -150,8 +161,8 @@ function card(x) {
   return html + '</div>';
 }
 function render() {
-  const lb = $('fLib').value, st = $('fStatus').value, kd = $('fKind').value, so = $('fSort').value, tx = $('fText').value.trim().toLowerCase(), withShots = $('fShots').checked;
-  let rows = data.rows.filter((x) => (!st || x.status === st) && (!kd || x.kind === kd) && (!tx || (x.id + ' ' + x.name).toLowerCase().includes(tx)) && (!withShots || x.shots.length) && (!lb || x.lib?.state === lb));
+  const sc = $('fScorer').value, lb = $('fLib').value, st = $('fStatus').value, kd = $('fKind').value, so = $('fSort').value, tx = $('fText').value.trim().toLowerCase(), withShots = $('fShots').checked;
+  let rows = data.rows.filter((x) => (!st || x.status === st) && (!kd || x.kind === kd) && (!tx || (x.id + ' ' + x.name).toLowerCase().includes(tx)) && (!withShots || x.shots.length) && (!lb || x.lib?.state === lb) && (!sc || (sc === 'none' ? !x.scorer : x.scorer === sc)));
   if (so === 'used') rows = rows.slice().sort((a, b) => (b.usage ?? -1) - (a.usage ?? -1));
   if (so === 'name') rows = rows.slice().sort((a, b) => a.name.localeCompare(b.name));
   $('grid').innerHTML = rows.length ? rows.map(card).join('') : '<div class="sub">Nothing matches.</div>';
@@ -173,7 +184,7 @@ $('grid').addEventListener('click', async (ev) => {
   await load();
 });
 $('zoom').addEventListener('click', () => ($('zoom').style.display = 'none'));
-for (const id of ['fLib', 'fStatus', 'fKind', 'fSort', 'fShots']) $(id).addEventListener('change', render);
+for (const id of ['fScorer', 'fLib', 'fStatus', 'fKind', 'fSort', 'fShots']) $(id).addEventListener('change', render);
 $('fText').addEventListener('input', render);
 load().catch((e) => { $('grid').innerHTML = `<div class="sub">Could not load: ${esc(e.message)}</div>`; });
 </script>

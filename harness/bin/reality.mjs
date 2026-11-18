@@ -1,30 +1,59 @@
 #!/usr/bin/env node
 // Reality match (P2-069, harness/design/REALITY_MATCH.md): the object catalog, the shot jobs, the sheets, the scores and
 // the owner's redo requests. Never touches the backlog: the orchestrator reads `requests` and turns them into tasks.
-//   node harness/bin/reality.mjs catalog                      list every visible object kind -> harness/data/reality_catalog.json
-//   node harness/bin/reality.mjs jobs                         sweep list -> shot jobs harness/data/reality_jobs.json
-//   node harness/bin/reality.mjs shoot [--night] [--ids a,b]  render the jobs (verify --only reality_shots[_night], off screen)
-//   node harness/bin/reality.mjs sheet <id ...> | --all       sheets harness/reports/reality/<id>.jpg
-//   node harness/bin/reality.mjs score <id> --shape 7 --size 8 --material 6 --wear 5 --detail 6 --mounting 7 --light 7
-//                                --game 6 --note "..." [--task P2-069] [--by "verifier"]
-//   node harness/bin/reality.mjs list [--all] [--kind street_prop] [--status redo]   worst first
-//   node harness/bin/reality.mjs coverage                     scored, ok, redo, not scored, missing
-//   node harness/bin/reality.mjs status <id> in_progress|redo|ok [--note "..."]
-//   node harness/bin/reality.mjs redo <id> --note "..."       a redo request (as the dashboard Props page writes it)
-//   node harness/bin/reality.mjs requests [--ack <rid> --task <id>]   open redo requests (for the orchestrator)
-//   node harness/bin/reality.mjs dupes [--json]               near-duplicate prop definitions in game code (registry rule)
-//   node harness/bin/reality.mjs refs-find <id ...> | refs-pick <id> 1,4,6 [--from <id>] [--append] | refs-add <id> <Commons file title>
-//                                                             reference photos (tools/reality/refs.mjs)
+// usage: node harness/bin/reality.mjs <command> [flags]   (--help prints this; a wrong command or flag exits 2)
+//   catalog                      list every visible object kind -> harness/data/reality_catalog.json
+//   jobs                         sweep list -> shot jobs harness/data/reality_jobs.json
+//   shoot [--night|--day] [--ids a,b]   render the jobs (verify --only reality_shots[_night], off screen)
+//   sheet <id ...> | --all [--shots <dir>]   sheets harness/reports/reality/<id>.jpg
+//   score <id> --shape 7 --size 8 --material 6 --wear 5 --detail 6 --mounting 7 --light 7 --game 6 --note "..."
+//         [--task P2-069] [--by "label"] [--sheet no]   a builder self score: recorded as scorer builder, shown
+//         unverified, never a pass (P2-137). --scorer critic|judge|owner is refused: those come from their own records
+//   judge <harness/data/judge/<zone>/<date>.json> [--check]   records the report's object scores as scorer judge (the
+//         only counting path today; judge.mjs record runs it on every new report)
+//   scorers [--write]            scores per scorer and how many count; --write fills scorer, verified and meets on old rows
+//   list [--all] [--kind street_prop] [--status redo] [--scorer builder]   worst first, with the scorer column
+//   coverage                     scored, ok, unverified, redo, not scored, missing; scores per scorer
+//   status <id> in_progress|redo|ok [--note "..."]
+//   redo <id> --note "..." [--by cli]   a redo request (as the dashboard Props page writes it)
+//   requests [--ack <rid> --task <id>]   open redo requests (for the orchestrator)
+//   dupes [--json]               near-duplicate prop definitions in game code (registry rule)
+//   refs-find <id ...> [--max 12] | refs-pick <id> 1,4,6 [--from <id>] [--append] | refs-add <id> <Commons file title>
+//                                reference photos (tools/reality/refs.mjs)
+// HARNESS_ROOT=<scratch copy> points every file at a copy (tests).
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildCatalog, visibility } from '../../tools/reality/catalog.mjs';
-import { LINES, applyScore, setStatus, rows, coverage, redoRequest, openRequests, readJSONL, appendJSONL } from '../../tools/reality/scores.mjs';
+import { LINES, SCORERS, applyScore, setStatus, rows, coverage, redoRequest, openRequests, readJSONL, appendJSONL, recordJudgeScores, normalizeRecord, scorerOf, counts } from '../../tools/reality/scores.mjs';
 import { buildJobs, DAY_VIEWS, NIGHT_VIEWS } from '../../tools/reality/jobs.mjs';
 import { scanGame } from '../../tools/reality/dupes.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+import { ROOT, parseArgs, checkCliArgs } from './lib.mjs';
+
+export const usage = () => { const L = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n'); const end = L.findIndex((l, i) => i > 3 && !l.startsWith('//')); return L.slice(3, end).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'); };
+/** The flags each command reads (P2-137: a wrong flag prints the usage and exits 2) and how many words it takes. */
+export const FLAGS = {
+  catalog: [], jobs: [], shoot: ['night', 'day', 'ids'], sheet: ['all', 'shots'],
+  score: [...LINES, 'note', 'task', 'by', 'sheet', 'scorer'], judge: ['check'], scorers: ['write'],
+  list: ['all', 'kind', 'status', 'scorer'], coverage: [], status: ['note'], redo: ['note', 'by'], requests: ['ack', 'task'],
+  dupes: ['json'], 'refs-find': ['max'], 'refs-pick': ['from', 'append'], 'refs-add': [],
+};
+const WORDS = { catalog: 0, jobs: 0, shoot: 0, sheet: Infinity, score: 1, judge: 1, scorers: 0, list: 0, coverage: 0, status: 2, redo: 1, requests: 0, dupes: 0, 'refs-find': Infinity, 'refs-pick': 2, 'refs-add': Infinity };
+const BOOLEANS = ['all', 'night', 'day', 'check', 'write', 'json', 'append'];
+
+/** Parses and checks a command line: {exit: null, cmd, o} to go on, or {exit, text}. */
+export function checkArgs(argv) {
+  const [cmd, ...rest] = argv;
+  if (!cmd || cmd === '--help' || cmd === '-h' || cmd === 'help') return { exit: cmd ? 0 : 2, text: usage() };
+  if (!FLAGS[cmd]) return { exit: 2, text: `unknown command ${cmd}\n\n${usage()}` };
+  const o = parseArgs(rest, { booleans: BOOLEANS });
+  const n = WORDS[cmd];
+  const r = checkCliArgs({ ...o, _: o._.slice(n) }, FLAGS[cmd], usage());
+  if (r.exit !== null) return r;
+  return { exit: null, cmd, o };
+}
 export const FILES = {
   catalog: path.join(ROOT, 'harness', 'data', 'reality_catalog.json'),
   scores: path.join(ROOT, 'harness', 'data', 'reality_scores.json'),
@@ -36,15 +65,6 @@ export const FILES = {
 };
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const writeJ = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n');
-
-function opts(argv) {
-  const o = { _: [] };
-  for (let i = 0; i < argv.length; i++) {
-    const a = argv[i];
-    if (a.startsWith('--')) { const k = a.slice(2); const v = argv[i + 1]; if (v === undefined || v.startsWith('--')) o[k] = true; else { o[k] = v; i++; } } else o._.push(a);
-  }
-  return o;
-}
 
 export function writeCatalog() {
   const c = buildCatalog(ROOT);
@@ -70,12 +90,14 @@ const requests = () => readJSONL(FILES.redo);
 
 function fmtRow(r) {
   const s = r.average == null ? '  -  ' : r.average.toFixed(2);
-  return `${s.padStart(5)}  ${r.status.padEnd(11)} ${r.id.padEnd(30)} ${String(r.usage ?? '').padStart(7)}  ${r.name}${r.note ? `  (${r.note.slice(0, 80)})` : ''}`;
+  const who = r.scorer ? `${r.scorer}${r.verified ? '' : ' unverified'}` : '-';
+  return `${s.padStart(5)}  ${r.status.padEnd(11)} ${who.padEnd(16)} ${r.id.padEnd(30)} ${String(r.usage ?? '').padStart(7)}  ${r.name}${r.note ? `  (${r.note.slice(0, 80)})` : ''}`;
 }
 
-async function main() {
-  const [cmd, ...rest] = process.argv.slice(2);
-  const o = opts(rest);
+async function main(argv) {
+  const ca = checkArgs(argv);
+  if (ca.exit !== null) { console.log(ca.text); return ca.exit; }
+  const { cmd, o } = ca;
   switch (cmd) {
     case 'catalog': {
       const c = writeCatalog();
@@ -102,8 +124,7 @@ async function main() {
       try {
         r = spawnSync(process.execPath, [path.join(ROOT, 'harness', 'bin', 'verify.mjs'), '--only', names.join(','), '--no-build', '--no-checks', '--jobs', '1', '--shots', shots, '--report', path.join(FILES.reports, 'shoot_report.json')], { cwd: ROOT, stdio: 'inherit' });
       } finally { if (o.ids) writeJ(FILES.jobs, jobsData); }
-      process.exit(r.status ?? 1);
-      return;
+      return r.status ?? 1;
     }
     case 'sheet': {
       const { makeSheet } = await import('../../tools/reality/sheet.mjs');
@@ -122,30 +143,58 @@ async function main() {
     }
     case 'score': {
       const id = o._[0];
-      if (!id) throw new Error('score <id> --shape n ... (lines: ' + LINES.join(', ') + ')');
-      const s = Object.fromEntries(LINES.map((l) => [l, o[l] === undefined ? undefined : Number(o[l])]));
+      if (!id) { console.log(`score <id> --shape n ... (lines: ${LINES.join(', ')})\n\n${usage()}`); return 2; }
+      if (o.scorer !== undefined && o.scorer !== 'builder') {
+        const how = { judge: 'node harness/bin/reality.mjs judge <harness/data/judge/<zone>/<date>.json> (judge.mjs record runs it)', critic: 'the critic\'s own record (no reality critic import yet)', owner: 'the owner\'s own words on the Props page (not built yet)' }[o.scorer];
+        console.log(`score refused: this command writes builder self scores only (scorer builder, unverified). ${SCORERS.includes(o.scorer) ? `A ${o.scorer} score comes from ${how}.` : `scorer ${o.scorer} is not one of ${SCORERS.join(', ')}.`}`);
+        return 2;
+      }
+      const s = Object.fromEntries(LINES.map((l) => [l, o[l] === undefined || o[l] === true ? undefined : Number(o[l])]));
       const data = scores();
       const refs = ((readJ(FILES.refs, { refs: {} }).refs || {})[id] || []).map((r) => r.file);
-      const commit = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-      const rec = applyScore(data, id, s, { task: o.task || null, by: o.by || 'builder (self score)', note: o.note || '', commit, refs: refs.length ? refs : undefined });
+      const commit = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout?.trim();
+      const rec = applyScore(data, id, s, { scorer: 'builder', ...(o.task ? { task: String(o.task) } : {}), by: typeof o.by === 'string' ? o.by : 'builder (self score)', note: typeof o.note === 'string' ? o.note : '', commit: commit || undefined, refs: refs.length ? refs : undefined });
       writeJ(FILES.scores, data);
-      console.log(`${id}: average ${rec.average} ${rec.pass ? 'PASS' : 'REDO'} (round ${rec.round})`);
+      console.log(`${id}: average ${rec.average} ${rec.meets ? 'meets the bar, UNVERIFIED (builder self score: an independent judge must pass it)' : 'REDO'} (round ${rec.round})`);
       if (o.sheet !== 'no') { const { makeSheet } = await import('../../tools/reality/sheet.mjs'); const entry = catalog().entries.find((e) => e.id === id); if (entry) await makeSheet({ entry, rec, refs: (readJ(FILES.refs, { refs: {} }).refs || {})[id] || [], shots: path.join(FILES.reports, 'shots'), out: path.join(FILES.reports, `${id}.jpg`), root: ROOT }); }
-      return;
+      return 0;
+    }
+    case 'judge': {
+      if (!o._[0]) { console.log(`judge <harness/data/judge/<zone>/<date>.json>\n\n${usage()}`); return 2; }
+      // a repo path (from the root), else from the current folder; the check runs on the real repo path
+      const a = String(o._[0]);
+      const file = path.isAbsolute(a) ? a : fs.existsSync(path.join(ROOT, a)) ? path.join(ROOT, a) : path.resolve(a);
+      if (!fs.existsSync(file)) throw new Error(`judge: no file ${a}`);
+      const relFile = path.relative(fs.realpathSync(ROOT), fs.realpathSync(file));
+      const report = readJ(file, null);
+      const { written, skipped } = importJudge(report, relFile, { check: !!o.check });
+      console.log(`${o.check ? 'would record' : 'recorded'} ${written.length} judge scores from ${relFile}${o.check ? '' : ` -> ${path.relative(ROOT, FILES.scores)}`}${written.length ? `: ${written.map((r) => `${r.id} ${r.average}${r.pass ? ' PASS' : ' REDO'}`).join(', ')}` : ''}`);
+      for (const k of skipped) console.log(`  skipped ${k.id}: ${k.why}`);
+      return 0;
+    }
+    case 'scorers': {
+      const data = scores();
+      const recs = (data.objects || []).filter((r) => r.average != null);
+      if (o.write) { for (const r of data.objects || []) normalizeRecord(r); writeJ(FILES.scores, data); }
+      const by = Object.fromEntries(SCORERS.map((s) => [s, recs.filter((r) => scorerOf(r) === s).length]));
+      console.log(`reality scores: ${recs.length} scored entries; ${SCORERS.map((s) => `${s} ${by[s]}`).join(', ')}; counting (critic, judge, owner) ${recs.filter(counts).length}, unverified ${recs.filter((r) => !counts(r)).length}${o.write ? ` -> ${path.relative(ROOT, FILES.scores)} (scorer, verified, meets filled)` : ''}`);
+      return 0;
     }
     case 'list': {
       let r = rows(catalog(), scores(), requests());
       if (o.kind) r = r.filter((x) => x.kind === o.kind);
       if (o.status) r = r.filter((x) => x.status === o.status);
-      if (!o.all && !o.kind && !o.status) r = r.filter((x) => x.average != null || x.status === 'redo' || x.status === 'in_progress');
-      console.log('  avg  status      id                               usage  name');
+      if (o.scorer) r = r.filter((x) => x.scorer === o.scorer);
+      if (!o.all && !o.kind && !o.status && !o.scorer) r = r.filter((x) => x.average != null || x.status === 'redo' || x.status === 'in_progress');
+      console.log('  avg  status      scorer           id                               usage  name');
       for (const x of r) console.log(fmtRow(x));
       if (!o.all) console.log('(scored and open items; --all for every catalog entry)');
       return;
     }
     case 'coverage': {
       const c = coverage(catalog(), scores(), requests());
-      console.log(`reality coverage: ${c.total} kinds; scored ${c.scored} (${c.scoredShare}% of the drawn ones), ok ${c.ok}, redo ${c.redo}, in progress ${c.in_progress}, not scored ${c.not_scored}, missing ${c.missing}`);
+      console.log(`reality coverage: ${c.total} kinds; scored ${c.scored} (${c.scoredShare}% of the drawn ones), ok ${c.ok}, unverified ${c.unverified}, redo ${c.redo}, in progress ${c.in_progress}, not scored ${c.not_scored}, missing ${c.missing}`);
+      console.log(`scores by scorer: ${SCORERS.map((s) => `${s} ${c.byScorer[s]}`).join(', ')}; ${c.verifiedScores} count, ${c.unverifiedScores} unverified`);
       return;
     }
     case 'status': {
@@ -205,9 +254,26 @@ async function main() {
       console.log(`${id}: ${list.length} kept -> harness/data/reality_refs.json`);
       return;
     }
-    default:
-      console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 18).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   }
+  return 0;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((e) => { console.log(`reality: ${e.message}`); process.exit(1); });
+/** Records the object scores of a judge report (rel: its repo path) into harness/data/reality_scores.json as scorer
+ * judge; check: nothing written. Used by `reality.mjs judge` and by judge.mjs record. Returns {written, skipped}. */
+export function importJudge(report, rel, { check = false } = {}) {
+  const data = scores();
+  const refs = readJ(FILES.refs, { refs: {} }).refs || {};
+  // the picture the judge scored an object on: views/v16.jpg, boundaries/b01_out_day.jpg or drives/t01_f48.jpg of the packet
+  const sheetOf = (view) => {
+    const sub = /^v\d+$/.test(view) ? 'views' : /^b\d+_/.test(view) ? 'boundaries' : /^t\d+_f\d+$/.test(view) ? 'drives' : null;
+    const f = sub && report?.packet ? `${report.packet}/${sub}/${view}.jpg` : null;
+    return f && fs.existsSync(path.join(ROOT, f)) ? f : null;
+  };
+  const r = recordJudgeScores(data, report, { rel: String(rel).split(path.sep).join('/'), refsOf: (id) => (refs[id] || []).map((x) => x.file), sheetOf });
+  if (!check && r.written.length) writeJ(FILES.scores, data);
+  return r;
+}
+
+if (process.argv[1] && fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url))) {
+  main(process.argv.slice(2)).then((c) => process.exit(c ?? 0), (e) => { console.log(`reality: ${e.message}`); process.exit(1); });
+}

@@ -28,6 +28,7 @@ import { HOURS, LINES, SEVERITIES } from '../../tools/benchmark/board.mjs';
 import { LEDGER_CLASSES } from '../../tools/benchmark/ledger.mjs';
 import { framesByShot, resolveGameRef } from '../../tools/benchmark/refs.mjs';
 import * as P from '../../tools/judge/packet.mjs';
+import { importJudge } from './reality.mjs';
 
 export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(4, 15).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
 /** What --shoot shoots (all by default; --parts walk,board,edges picks). */
@@ -516,7 +517,11 @@ export function record(dir, { check = false, now = new Date() } = {}) {
   let name = `${at.slice(0, 10)}.json`;
   for (let i = 2; fs.existsSync(path.join(out, name)); i++) name = `${at.slice(0, 10)}_${i}.json`;
   writeJ(path.join(out, name), report);
-  return { file: rel(path.join(out, name)), report };
+  // P2-137: the report's object scores go into harness/data/reality_scores.json as scorer judge (the only counting
+  // scores); a problem there never undoes the report
+  let reality;
+  try { reality = importJudge(report, rel(path.join(out, name))); } catch (e) { reality = { error: e.message }; }
+  return { file: rel(path.join(out, name)), report, reality };
 }
 
 async function main(argv) {
@@ -528,6 +533,7 @@ async function main(argv) {
     const r = record(ca.o.packet, { check: ca.o.check });
     const c = r.report.counts;
     console.log(`${r.file ? `report ${r.file}` : 'judgement ok (check only, nothing written)'}: ${r.report.zone} ${r.report.verdict}; ${c.views} views (${c.compared} compared, ${c.closer} closer to the target than the last accepted state), ${c.underBar} under the bar, ${c.findings} findings; boundaries ${r.report.boundaries.filter((b) => b.pass).length} of ${r.report.boundaries.length} pass, drives ${r.report.transitions.filter((t) => t.pass).length} of ${r.report.transitions.length} pass`);
+    if (r.reality) console.log(r.reality.error ? `reality scores not recorded: ${r.reality.error} (rerun: node harness/bin/reality.mjs judge ${r.file})` : `reality scores: ${r.reality.written.length} objects recorded as scorer judge${r.reality.skipped.length ? `, skipped ${r.reality.skipped.map((k) => `${k.id} (${k.why})`).join(', ')}` : ''}`);
     if (r.file && r.report.verdict === 'final') console.log(`next: node harness/bin/zones.mjs final ${r.report.zone}`);
     return 0;
   }

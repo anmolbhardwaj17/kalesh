@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { LINES, LINE_TEXT, judge } from './scores.mjs';
+import { LINES, LINE_TEXT, judge, counts, scorerOf } from './scores.mjs';
 import { DAY_VIEWS, NIGHT_VIEWS } from './jobs.mjs';
 
 const W = 1600;
@@ -75,14 +75,16 @@ export async function makeSheet({ entry, rec, refs = [], shots, out, root }) {
       const col = v >= 8 ? '#5fbf6a' : v >= 6 ? '#d8b23a' : '#e0553f';
       svg += `<text x="${x}" y="${y}" font-family="Helvetica" font-size="14" fill="#ddd">${esc(LINE_TEXT[l])}</text><rect x="${x + 175}" y="${y - 12}" width="${v * 9}" height="13" fill="${col}"/><text x="${x + 270}" y="${y}" font-family="Helvetica" font-size="14" fill="${col}" font-weight="700">${v}</text>`;
     });
-    svg += `<text x="1220" y="34" font-family="Helvetica" font-size="26" font-weight="700" fill="${j.pass ? '#5fbf6a' : '#e0553f'}">${j.average.toFixed(1)}  ${j.pass ? 'PASS' : 'REDO'}</text>`;
+    // P2-137: a self score that meets the bar is UNVERIFIED, never PASS (only a critic, judge or owner passes an object)
+    const word = !j.pass ? 'REDO' : counts(rec) ? 'PASS' : 'UNVERIFIED';
+    svg += `<text x="1220" y="34" font-family="Helvetica" font-size="26" font-weight="700" fill="${word === 'PASS' ? '#5fbf6a' : word === 'REDO' ? '#e0553f' : '#d8b23a'}">${j.average.toFixed(1)}  ${word}</text>`;
     svg += `<text x="1220" y="56" font-family="Helvetica" font-size="12" fill="#999">pass: average 8+, no line under 6</text>`;
     const note = String(rec.notes || '');
     const words = note.split(' ');
     const lines = [''];
     for (const w of words) { if ((lines.at(-1) + ' ' + w).length > 190) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) ? ' ' : '') + w; }
     lines.slice(0, 3).forEach((t, i) => { svg += `<text x="10" y="${80 + i * 15}" font-family="Helvetica" font-size="12" fill="#bbb">${esc(t)}</text>`; });
-    svg += `<text x="1220" y="${SH - 10}" font-family="Helvetica" font-size="11" fill="#777">${esc(`${rec.by || ''} ${rec.date || ''}`)}</text>`;
+    svg += `<text x="1220" y="${SH - 10}" font-family="Helvetica" font-size="11" fill="#777">${esc(`scorer ${scorerOf(rec)}${counts(rec) ? '' : ' (unverified)'}: ${rec.by || ''} ${rec.date || ''}`)}</text>`;
   } else svg += `<text x="10" y="30" font-family="Helvetica" font-size="18" fill="#d8b23a">Not scored yet: score with node harness/bin/reality.mjs score ${esc(entry.id)} --shape n ...</text>`;
   svg += '</svg>';
   comps.push({ input: Buffer.from(svg), top: sy, left: 0 });

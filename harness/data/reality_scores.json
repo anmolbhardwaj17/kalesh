@@ -24,7 +24,10 @@
       },
       "average": 7.9,
       "pass": false,
-      "notes": "Owner mural strips, asphalt with decals, ladder trays, cross channels with garlands, nose cap. Light is the weak line: the photo is brighter and whiter far down the tunnel, ours warmer and darker into its haze (the owner asked for the darker look in P2-032 attempt 3). The road is darker asphalt than the photo's pale surface (owner choice, P2-032)."
+      "notes": "Owner mural strips, asphalt with decals, ladder trays, cross channels with garlands, nose cap. Light is the weak line: the photo is brighter and whiter far down the tunnel, ours warmer and darker into its haze (the owner asked for the darker look in P2-032 attempt 3). The road is darker asphalt than the photo's pale surface (owner choice, P2-032).",
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "tunnel_pragati_ramp_wall",
@@ -46,8 +49,11 @@
         "game": 8
       },
       "average": 8.25,
-      "pass": true,
-      "notes": "The owner's strip hung from the coping, tiers under it on the portal's 8 m walls."
+      "pass": false,
+      "notes": "The owner's strip hung from the coping, tiers under it on the portal's 8 m walls.",
+      "scorer": "builder",
+      "verified": false,
+      "meets": true
     },
     {
       "task": "P2-035",
@@ -73,7 +79,10 @@
       },
       "average": 7.4,
       "pass": false,
-      "notes": "Owner asphalt with anti-tiling and a macro layer, tyre lanes, patches, oil, cracks, damp patches, manholes, kerb gratings, worn dashed, centre and edge lines with repaint stretches, dust band at the kerbs. Below the bar: no lane arrows, bus lanes or yellow boxes; no corner dust at junction kerbs (junction faces have no kerb distance); the photos' asphalt is a lighter grey in sun."
+      "notes": "Owner asphalt with anti-tiling and a macro layer, tyre lanes, patches, oil, cracks, damp patches, manholes, kerb gratings, worn dashed, centre and edge lines with repaint stretches, dust band at the kerbs. Below the bar: no lane arrows, bus lanes or yellow boxes; no corner dust at junction kerbs (junction faces have no kerb distance); the photos' asphalt is a lighter grey in sun.",
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "task": "P2-035",
@@ -98,7 +107,10 @@
       },
       "average": 7.5,
       "pass": false,
-      "notes": "Zebra bars and stop lines with ragged uneven edges, chips through to the asphalt, fade, tyre scuffs, off-colour repaints; lit paint at night, no glow. Paint still reads a little bright and creamy in full sun."
+      "notes": "Zebra bars and stop lines with ragged uneven edges, chips through to the asphalt, fade, tyre scuffs, off-colour repaints; lit paint at night, no glow. Paint still reads a little bright and creamy in full sun.",
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kerb_painted_black_yellow",
@@ -143,7 +155,10 @@
             "game": 7
           }
         }
-      ]
+      ],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "task": "P2-035",
@@ -168,7 +183,10 @@
       },
       "average": 6.4,
       "pass": false,
-      "notes": "No lane paint, heavier wear, wetter, open drains under slabs at the edge (drawn flat in the shader, no depth). Below the bar: the photos show patched concrete, setts and broken surfaces, not asphalt; the drain needs real geometry (follow-up)."
+      "notes": "No lane paint, heavier wear, wetter, open drains under slabs at the edge (drawn flat in the shader, no depth). Below the bar: the photos show patched concrete, setts and broken surfaces, not asphalt; the drain needs real geometry (follow-up).",
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "plot_bins",
@@ -197,7 +215,10 @@
       "notes": "Two plain painted boxes with a flat lid strip and a ball for a bag. Real municipal bins are moulded wheeled bins (domed hinged lid, wheels, handle, embossed maker text) or the twin dry and wet bins on a post; dirt, dents and litter round them. Needs a modelled bin pair, not boxes.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "plot_booth",
@@ -225,7 +246,10 @@
       "notes": "A blue box with a dark slab for a window. Real car park and guard booths have a framed sliding window, a door, a roof overhang, a sign board, a chair and fan inside, faded paint and rust streaks. Size is right. Night: no light inside or over the window; real booths have a tube light.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "plot_guard_hut",
@@ -253,7 +277,10 @@
       "notes": "A plain cream box at the gate. Real guard cabins: window with grille, door, roof slab or tin roof with overhang, stool, sign, wires; stained plaster. Found facing the wall in the data (yaw), the shot turns it. Night: no lamp at the hut or gate.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "plot_barricade",
@@ -281,65 +308,128 @@
       "notes": "Striped panels and a white block with a cone. The real Delhi Police barricade is a yellow steel frame on small wheels with a mesh panel and a red DELHI POLICE plate, chipped and dusty. Shape and lettering missing.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "plot_bench",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
-      "sheet": "harness/reports/reality/plot_bench.jpg",
+      "task": null,
+      "date": "2026-11-18",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge RL-01 2026-11-18",
+      "source": {
+        "report": "harness/data/judge/RL-01/2026-11-18.json",
+        "zone": "RL-01",
+        "at": "2026-11-18T07:12:14.332Z",
+        "view": "v15",
+        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+      },
+      "sheet": "harness/reports/judge/RL-01/2026-11-18_1/views/v15.jpg",
       "refs": [
         "harness/design/reference/reality/plot_bench/00.jpg",
         "harness/design/reference/reality/plot_bench/03.jpg",
         "harness/design/reference/reality/plot_bench/06.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 6,
-        "wear": 4,
-        "detail": 5,
-        "mounting": 7,
+        "shape": 5,
+        "size": 6,
+        "material": 5,
+        "wear": 5,
+        "detail": 4.5,
+        "mounting": 6,
         "light": 6,
-        "game": 6
+        "game": 5
       },
-      "average": 5.88,
+      "extra": {
+        "consistency": 6
+      },
+      "average": 5.31,
+      "meets": false,
       "pass": false,
-      "notes": "Red sandstone slab bench on two blocks, close to the Kartavya Path benches in form and colour. Too clean and sharp edged: no chipped arrises, stains or worn top; slab reads thin from 2 m.",
+      "notes": "Seen only from 60 m (v09, v15): plain slabs; not shot close, so detail cannot pass.",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 5.88,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 4,
+            "detail": 5,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
     },
     {
       "id": "plot_lamp_lantern",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
-      "sheet": "harness/reports/reality/plot_lamp_lantern.jpg",
+      "task": null,
+      "date": "2026-11-18",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge RL-01 2026-11-18",
+      "source": {
+        "report": "harness/data/judge/RL-01/2026-11-18.json",
+        "zone": "RL-01",
+        "at": "2026-11-18T07:12:14.332Z",
+        "view": "v16",
+        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+      },
+      "sheet": "harness/reports/judge/RL-01/2026-11-18_1/views/v16.jpg",
       "refs": [
         "harness/design/reference/reality/plot_lamp_lantern/03.jpg",
         "harness/design/reference/reality/plot_lamp_lantern/04.jpg",
         "harness/design/reference/reality/plot_lamp_lantern/07.jpg"
       ],
       "scores": {
-        "shape": 4,
-        "size": 6,
-        "material": 5,
-        "wear": 4,
-        "detail": 3,
-        "mounting": 6,
-        "light": 3,
-        "game": 4
+        "shape": 6.5,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 5.5,
+        "mounting": 7,
+        "light": 2,
+        "game": 5.5
       },
-      "average": 4.38,
+      "extra": {
+        "consistency": 6
+      },
+      "average": 5.69,
+      "meets": false,
       "pass": false,
-      "notes": "Reads as a thin black pole; the lantern head is small and plain. The Kartavya Path and Central Vista posts are tall black cast posts with a fluted shaft, base plinth and lantern heads. Night glow to check. Night: the lantern heads stay dark; the real posts are lit warm white.",
+      "notes": "Shape matches the black lantern posts of the lamp_lantern photos; at night it is dark and lights nothing (v04, v16, v24).",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 4.38,
+          "pass": false,
+          "scores": {
+            "shape": 4,
+            "size": 6,
+            "material": 5,
+            "wear": 4,
+            "detail": 3,
+            "mounting": 6,
+            "light": 3,
+            "game": 4
+          }
+        }
+      ]
     },
     {
       "id": "plot_generator",
@@ -367,7 +457,10 @@
       "notes": "Grey box with a black panel and a pipe up the wall. Real silent DG sets: louvred canopy, doors with handles, maker branding, control panel, oil stains under, exhaust with rain cap. Placement against the building back is right.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "plot_gate",
@@ -397,7 +490,10 @@
       "notes": "Masonry piers with a gate leaf; the leaf is plain and hard to read from the street. Real Delhi gates: MS sheet or bar gates in green, black or maroon with patterns, a wicket door, number plates on the piers, rust.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "plot_stand_sign",
@@ -426,7 +522,10 @@
       "notes": "A yellow panel with a black bar on a rod: no text, no frame. Real boards: blue or green MCD or parking boards with Hindi and English text, a steel frame on two posts, faded and stickered.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "plot_fuel_kiosk",
@@ -455,36 +554,69 @@
       "notes": "White box with a dark glass front and an orange band; canopy is a plain slab. Real pumps: branded canopy fascia (IOCL, HP, BPCL) with stripe and lights, dispensers with displays, price board, air pump, kerbs painted black and yellow. Night: canopy and kiosk unlit; real pumps are the brightest thing on the road.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "parked_hatch",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
-      "sheet": "harness/reports/reality/parked_hatch.jpg",
+      "task": null,
+      "date": "2026-11-18",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge RL-01 2026-11-18",
+      "source": {
+        "report": "harness/data/judge/RL-01/2026-11-18.json",
+        "zone": "RL-01",
+        "at": "2026-11-18T07:12:14.332Z",
+        "view": "b01_out_day",
+        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+      },
+      "sheet": "harness/reports/judge/RL-01/2026-11-18_1/boundaries/b01_out_day.jpg",
       "refs": [
         "harness/design/reference/reality/parked_hatch/03.jpg",
         "harness/design/reference/reality/parked_hatch/04.jpg",
         "harness/design/reference/reality/parked_hatch/00.jpg"
       ],
       "scores": {
-        "shape": 8,
-        "size": 8,
-        "material": 8,
-        "wear": 6,
-        "detail": 8,
-        "mounting": 7,
-        "light": 8,
-        "game": 8
+        "shape": 6,
+        "size": 6.5,
+        "material": 6,
+        "wear": 5,
+        "detail": 5,
+        "mounting": 4.5,
+        "light": 6,
+        "game": 5.5
       },
-      "average": 7.63,
+      "extra": {
+        "consistency": 6
+      },
+      "average": 5.56,
+      "meets": false,
       "pass": false,
-      "notes": "Delivered hatch models in Delhi colours, right size, good at 2 and 15 m. Wear is light for Delhi street parking (dust, bumper scuffs); parked tight rows read right.",
+      "notes": "A clean white hatch parked on bare dirt inside a plot; parked_hatch photos show worn bodies at kerbs and stands.",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 7.63,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 8,
+            "wear": 6,
+            "detail": 8,
+            "mounting": 7,
+            "light": 8,
+            "game": 8
+          }
+        }
+      ]
     },
     {
       "id": "parked_scooter",
@@ -512,7 +644,10 @@
       "notes": "Delivered scooter and bike models parked in gali rows: right. Paint is a little clean; real ones carry dust covers, helmets and stickers.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "parked_auto",
@@ -541,7 +676,10 @@
       "notes": "Delivered green and yellow CNG auto model, correct for Delhi. Parked out on the carriageway edge rather than at a stand or kerb line; little dust on the hood.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "parked_taxi",
@@ -569,7 +707,10 @@
       "notes": "Taxi kind keeps the stand-in parts (no model): a generic white car with no Delhi taxi signs (yellow plate, roof sign, black and yellow or white fleet livery).",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "parked_erick",
@@ -598,7 +739,10 @@
       "notes": "Stand-in e-rickshaw: a blue box with a canopy. Real e-rickshaws: open bench seats front and back, steel frame, coloured canopy with side flaps, three wheels, battery box, route stickers.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "wall_compound",
@@ -627,65 +771,128 @@
       "notes": "Plastered compound walls with grille tops and piers: right family. Plaster too even, no paint bands, no posters, no stains along the foot; some short runs read as lone pillars.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "wall_railing",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
-      "sheet": "harness/reports/reality/wall_railing.jpg",
+      "task": null,
+      "date": "2026-11-18",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge RL-01 2026-11-18",
+      "source": {
+        "report": "harness/data/judge/RL-01/2026-11-18.json",
+        "zone": "RL-01",
+        "at": "2026-11-18T07:12:14.332Z",
+        "view": "v07",
+        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+      },
+      "sheet": "harness/reports/judge/RL-01/2026-11-18_1/views/v07.jpg",
       "refs": [
         "harness/design/reference/reality/wall_railing/06.jpg",
         "harness/design/reference/reality/wall_railing/07.jpg",
         "harness/design/reference/reality/wall_railing/04.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 6,
+        "shape": 5,
+        "size": 6,
+        "material": 5,
         "wear": 4,
         "detail": 5,
-        "mounting": 6,
+        "mounting": 4.5,
         "light": 6,
-        "game": 6
+        "game": 5
       },
-      "average": 5.75,
+      "extra": {
+        "consistency": 5
+      },
+      "average": 5.06,
+      "meets": false,
       "pass": false,
-      "notes": "Black bar railing on a low base: right type for CP. Uniform and clean; real ones have bent bars, paint loss, rust at the foot.",
+      "notes": "Top rail steps at joints, brown smudges float on the bars, one gold panel (v23); placed as a ring round India Gate where the photos show none.",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 5.75,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 4,
+            "detail": 5,
+            "mounting": 6,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
     },
     {
       "id": "wall_chain",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
-      "sheet": "harness/reports/reality/wall_chain.jpg",
+      "task": null,
+      "date": "2026-11-18",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge RL-01 2026-11-18",
+      "source": {
+        "report": "harness/data/judge/RL-01/2026-11-18.json",
+        "zone": "RL-01",
+        "at": "2026-11-18T07:12:14.332Z",
+        "view": "v13",
+        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+      },
+      "sheet": "harness/reports/judge/RL-01/2026-11-18_1/views/v13.jpg",
       "refs": [
         "harness/design/reference/reality/wall_chain/03.jpg",
         "harness/design/reference/reality/wall_chain/04.jpg",
         "harness/design/reference/reality/wall_chain/kit_board_06.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 6,
-        "wear": 5,
-        "detail": 5,
-        "mounting": 7,
+        "shape": 4,
+        "size": 6,
+        "material": 4,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 5,
         "light": 6,
-        "game": 6
+        "game": 4
       },
-      "average": 6,
+      "extra": {
+        "consistency": 5
+      },
+      "average": 4.63,
+      "meets": false,
       "pass": false,
-      "notes": "Short posts with hanging chains along the Kartavya Path lawns: right kind and place. Posts plain; real ones are sandstone or cast iron with caps.",
+      "notes": "Bollards are lumpy blobs with a stretched texture at 1.5 m; white plaster where wall_chain Kartavya Path 2 (2023-08-13) shows dressed red sandstone posts; chain kinks through a post top (v16).",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 6,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 5,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
     },
     {
       "id": "veg_tree_neem",
@@ -714,64 +921,127 @@
       "notes": "Fair street trees with trunks and crowns; reads as a tree at 15 and 60 m. Crown too smooth and even for neem (fine pinnate leaves, open drooping crown), trunk without whitewash band seen on roadside trees.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "veg_bush_bougainvillea",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
-      "sheet": "harness/reports/reality/veg_bush_bougainvillea.jpg",
+      "task": null,
+      "date": "2026-11-18",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge RL-01 2026-11-18",
+      "source": {
+        "report": "harness/data/judge/RL-01/2026-11-18.json",
+        "zone": "RL-01",
+        "at": "2026-11-18T07:12:14.332Z",
+        "view": "t01_f48",
+        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+      },
+      "sheet": "harness/reports/judge/RL-01/2026-11-18_1/drives/t01_f48.jpg",
       "refs": [
         "harness/design/reference/reality/veg_bush_bougainvillea/03.jpg",
         "harness/design/reference/reality/veg_bush_bougainvillea/02.jpg"
       ],
       "scores": {
-        "shape": 5,
-        "size": 7,
-        "material": 5,
+        "shape": 6,
+        "size": 6,
+        "material": 6,
         "wear": 6,
         "detail": 5,
         "mounting": 6,
-        "light": 5,
-        "game": 5
+        "light": 6,
+        "game": 5.5
       },
-      "average": 5.5,
+      "extra": {
+        "consistency": 6
+      },
+      "average": 5.81,
+      "meets": false,
       "pass": false,
-      "notes": "Pink blobs on green: colour right, form too round and flat shaded. Real bougainvillea drapes over walls and medians in arching sprays with papery bracts and woody stems.",
+      "notes": "Reads as a pink blob with card leaves at speed; colour is in range of bougainvillea photo 03.",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 5.5,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 7,
+            "material": 5,
+            "wear": 6,
+            "detail": 5,
+            "mounting": 6,
+            "light": 5,
+            "game": 5
+          }
+        }
+      ]
     },
     {
       "id": "veg_bush_hedge",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
-      "sheet": "harness/reports/reality/veg_bush_hedge.jpg",
+      "task": null,
+      "date": "2026-11-18",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge RL-01 2026-11-18",
+      "source": {
+        "report": "harness/data/judge/RL-01/2026-11-18.json",
+        "zone": "RL-01",
+        "at": "2026-11-18T07:12:14.332Z",
+        "view": "v28",
+        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+      },
+      "sheet": "harness/reports/judge/RL-01/2026-11-18_1/views/v28.jpg",
       "refs": [
         "harness/design/reference/reality/veg_bush_hedge/00.jpg",
         "harness/design/reference/reality/veg_bush_hedge/07.jpg",
         "harness/design/reference/reality/veg_bush_hedge/01.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 6,
-        "wear": 6,
-        "detail": 5,
-        "mounting": 7,
-        "light": 6,
-        "game": 6
+        "shape": 4,
+        "size": 6,
+        "material": 5,
+        "wear": 5,
+        "detail": 4,
+        "mounting": 5,
+        "light": 5,
+        "game": 4
       },
-      "average": 6.13,
+      "extra": {
+        "consistency": 4
+      },
+      "average": 4.75,
+      "meets": false,
       "pass": false,
-      "notes": "Clipped hedges along the lawns: right form and place. Surface a little noisy close up and edges too soft for clipped box hedges.",
+      "notes": "One model, straight ridged rows and zigzags; the hedge photos show clipped hedges following the path edge with soft, varied faces.",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 6,
+            "detail": 5,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
     },
     {
       "id": "lamp_street_pole",
@@ -800,7 +1070,10 @@
       "notes": "The road lamp poles are thin and plain and hard to pick out in the frames. Real Delhi road lights: tall octagonal galvanised poles with a curved single or double arm and LED heads, base box, posters and cables.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_shop",
@@ -829,7 +1102,10 @@
       "notes": "Bazaar shop front: counters, glass, boards, door, shutter and goods. Close to the Chandni Chowk photos; boards and wires a bit sparse and the goods thin at 2 m.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_door",
@@ -858,7 +1134,10 @@
       "notes": "Owner door image on a timber frame: wear and colour match the gali photos. Frame depth and the step are a little shallow; hardware is flat.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_shutpaint",
@@ -886,7 +1165,10 @@
       "notes": "Rolling shutter with the owner image, half raised with the shop inside: reads right. Lock and handle detail flat; bottom bar clean.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_awning",
@@ -914,7 +1196,10 @@
       "notes": "Striped cloth awning over a stall: right idea. Cloth reads stiff and new; real Janpath awnings sag, are faded and patched, and have tarpaulin extensions and hanging goods.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_board",
@@ -942,7 +1227,10 @@
       "notes": "Shop boards with Hindi lettering on a brick facade: busy and plausible. Lettering scale and layout repeat; flex boards lack the curl and tears of the photos.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_vboard",
@@ -970,7 +1258,10 @@
       "notes": "Paharganj hotel verticals and boards: right type. Fewer and smaller than the real stacks of LED and glow boards; night to judge the LED lettering.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_balcony",
@@ -998,7 +1289,10 @@
       "notes": "Balcony slabs with green bar railings and window grilles: right family. Railings repeat the same pattern and colour across the facade; real ones mix patterns, add clothes, plants and covers.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_ac",
@@ -1026,7 +1320,10 @@
       "notes": "Outdoor AC units are small and hard to find in the frames; where seen they are plain boxes. Real units: grille fan face, side fins, brackets, drip pipe and a stain under.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_stair",
@@ -1054,7 +1351,10 @@
       "notes": "Outside stair with green railing on the facade: present and readable. Steps thin and the stair floats a little off the wall; real ones are concrete with MS railings, stained and stacked with pots.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_tank",
@@ -1082,7 +1382,10 @@
       "notes": "Roof tanks are only visible from above and read as plain black cylinders. Real roofs: black or blue plastic tanks with ribs and lids on brick stands, pipes, several per roof.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "infra_fly_t1_piers",
@@ -1110,7 +1413,10 @@
       "notes": "Concrete piers and deck underside: right mass and placement at ITO. Concrete too clean and uniform; real T beam flyover piers carry posters, paan stains, cable runs, pigeon marks and painted bands. Night: the underside is dark with no lamps under the deck.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "infra_fob_b4_fobs",
@@ -1138,7 +1444,10 @@
       "notes": "PWD steel FOB with blue members, roof sheets and stairs: right type. Members thin and clean; real ones carry ads, rust and patched roof sheets, and lifts at the ends. Night: no lights on the deck or stairs.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "infra_fob_b3_fobs",
@@ -1166,7 +1475,10 @@
       "notes": "ITO skywalk drawn as a thin white slab on posts. The real skywalk has an arched steel roof with polycarbonate sheets, glazed sides and big stair towers. Night: the skywalk is dark.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "infra_sub_s4_theads",
@@ -1194,7 +1506,10 @@
       "notes": "Subway mouth with ramp walls and railing: right layout. Clean white walls with no tiles, posters, stains or lights at the mouth; real Delhi subways are tiled and grimy. Night: the white walls glow flat; no lamps at the mouth.",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "lm_india_gate",
@@ -1236,7 +1551,10 @@
             "game": 6
           }
         }
-      ]
+      ],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "kit_colonnade",
@@ -1261,7 +1579,10 @@
       "notes": "P2-083 step 2 Opus: walk joins bay to bay without the black V groove; walk dirt round the plinths measured (10.5k px 27 levels darker) but reads as a soft smudge; plinth feet clean; soffit 25 percent flat (colonnade_cp_c1)",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "road_kerb",
@@ -1286,7 +1607,10 @@
       "notes": "P2-083 step 2 Opus: kerb bump now from a coarser height read (no speckle, kerb_cp_d2 0); painted median kerb chips read square and the arris steps in pixels at 2 m",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
     },
     {
       "id": "road_median",
@@ -1309,6 +1633,83 @@
       "average": 6.38,
       "pass": false,
       "notes": "P2-083 step 2 Opus: median top and asphalt depth layer at about 4 px minimum (median_shrubs_d2 speckle 0.043, merge base 0.045)",
+      "status": "redo",
+      "round": 1,
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
+    },
+    {
+      "id": "wall_canal_edge",
+      "task": null,
+      "date": "2026-11-18",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge RL-01 2026-11-18",
+      "source": {
+        "report": "harness/data/judge/RL-01/2026-11-18.json",
+        "zone": "RL-01",
+        "at": "2026-11-18T07:12:14.332Z",
+        "view": "v30",
+        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+      },
+      "sheet": "harness/reports/judge/RL-01/2026-11-18_1/views/v30.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 4,
+        "size": 5,
+        "material": 3,
+        "wear": 3,
+        "detail": 3,
+        "mounting": 4,
+        "light": 2,
+        "game": 3
+      },
+      "extra": {
+        "consistency": 4
+      },
+      "average": 3.38,
+      "meets": false,
+      "pass": false,
+      "notes": "Water is an opaque plane taking shadows, level with the bank; near coping has a wood grain swirl texture; far bank a sand strip; dry basins elsewhere (v19, v15). C10 (2022-09-12) shows red sandstone coping with clear water below it.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "veg_tree_jamun",
+      "task": null,
+      "date": "2026-11-18",
+      "scorer": "judge",
+      "verified": true,
+      "by": "look judge RL-01 2026-11-18",
+      "source": {
+        "report": "harness/data/judge/RL-01/2026-11-18.json",
+        "zone": "RL-01",
+        "at": "2026-11-18T07:12:14.332Z",
+        "view": "v13",
+        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+      },
+      "sheet": "harness/reports/judge/RL-01/2026-11-18_1/views/v13.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "extra": {
+        "consistency": 4
+      },
+      "average": 6.25,
+      "meets": false,
+      "pass": false,
+      "notes": "A good single tree with whitewashed trunk, but one model repeated in rows across every view.",
       "status": "redo",
       "round": 1,
       "history": []
