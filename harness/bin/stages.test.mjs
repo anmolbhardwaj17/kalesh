@@ -85,7 +85,9 @@ describe('harness/data/stages.json', () => {
     const rows = loadStages(REAL_STAGES);
     expect(rows.map((r) => r.id)).toEqual(['grey', 'golden']);
     expect(rows[0]).toMatchObject({ label: 'Grey test', panel: 'grey', signoff: 'mapSignoff' });
-    expect(rows[0].tasks).toEqual(expect.arrayContaining(['P2-192', 'P2-218', 'P2-206']));
+    // P2-263: the grey partials are carried by P2-234, not listed (owner signed the grey stage off 2026-11-19).
+    expect(rows[0].tasks).toEqual(expect.arrayContaining(['P2-206']));
+    expect(rows[0].carried).toMatchObject({ by: 'P2-234', tasks: expect.arrayContaining(['P2-192', 'P2-218']) });
     expect(rows[1]).toMatchObject({ label: 'Golden street', signoff: 'goldenStreetSignoff' });
     expect(rows[1].tasks).toEqual(expect.arrayContaining(['P2-158', 'P2-165']));
   });
@@ -202,4 +204,23 @@ describe('dashboard: the grey panel leaves Overview after the final map sign-off
     expect(errors).toEqual([]);
     await page.close();
   }, 60000);
+});
+
+describe('P2-263: carried tasks', () => {
+  it('a carried id is not in the stage even when it matches openTitle', () => {
+    const stage = { id: 'grey', tasks: ['A-1'], openTitle: '^grey test', carried: { tasks: ['A-2'], by: 'A-9' } };
+    const tasks = [
+      { id: 'A-1', title: 'Grey test 1', status: 'done' },
+      { id: 'A-2', title: 'Grey test 2', status: 'partial' },
+      { id: 'A-3', title: 'Grey test 3', status: 'todo' },
+    ];
+    const ids = stageTasks(stage, tasks).list.map((t) => t.id);
+    expect(ids).toEqual(['A-1', 'A-3']);
+  });
+  it('the real grey stage retires once signed, with its partials carried', () => {
+    const real = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'harness/data/stages.json'), 'utf8')).stages.find((s) => s.id === 'grey');
+    const tasks = [...real.tasks.map((id) => ({ id, title: 'x', status: 'done' })), ...real.carried.tasks.map((id) => ({ id, title: 'Grey test n', status: 'partial' }))];
+    const st = stageState(real, tasks, { [real.signoff]: { at: '2026-11-19', words: 'I sign the final map' } });
+    expect(st.state).toBe('retired');
+  });
 });
