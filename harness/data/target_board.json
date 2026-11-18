@@ -1,0 +1,204 @@
+{
+ "_doc": "Target board (P2-143, harness/design/BENCHMARK.md 'Target board'; tools/benchmark/target.mjs). The single picture target per district, street type and light (day, dusk, night). Per light: 2 or 3 Watch Dogs 2 or GTA V frames (kind game, judged for craft only: the bar of finish, light, density and wear; local and gitignored under harness/design/reference/games/, the main checkout holds them), 2 or 3 dated real Delhi photos (kind photo, judged for content: what is in the street, its signs, clutter, colours and scale; committed under harness/design/target/<zone>/) and later the approved frame of our own street (kind ours, from P2-165). A frame: id, kind, file, why (what to take from it), game and shot (game), title, date, author, lic, source (photo), signed (null, or {words, date, by: owner | orchestrator, sha256, inbox for a relay}) and history (earlier signs). Only the owner signs: his click on the Board page (/board) or his words relayed by the orchestrator with the inbox message they came in (node harness/bin/targetboard.mjs sign). An unsigned frame is the default target and shows as 'default, not signed'. The board critic (benchmark.mjs sheet and critic, by a view's area and light) and the look judge (judge.mjs, by zone) read their reference frames here.",
+ "version": 1,
+ "lights": [
+  "day",
+  "dusk",
+  "night"
+ ],
+ "districts": [
+  {
+   "id": "pd01_market_front",
+   "district": "PD",
+   "name": "Red Fort crossing, Netaji Subhash Marg",
+   "street": "Old city market front beside the fort wall (the golden street)",
+   "zones": [
+    "PD-01"
+   ],
+   "areas": [
+    "red_fort_surroundings",
+    "chandni_chowk_main"
+   ],
+   "note": "The first district and street type on the board (final map 2026-11-16, golden street P2-146). The fort wall on one side, the old city market front on the other, the busy crossing at the mouth of Chandni Chowk. No game has a fort wall beside a market street: the game frames set the craft bar of a dense shopping street and a big junction; the photos say what this place holds.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "pd01_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/01_simmet-alley-market_gta.jpg",
+       "game": "GTA V",
+       "shot": "01",
+       "why": "A dense market street at street level by day: stacked shop signs, banners over the street, worn footpath and kerb. The bar for sign density, wear and how a busy front reads.",
+       "signed": null
+      },
+      {
+       "id": "pd01_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/01_chinatown-lantern-street_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "01",
+       "why": "A sign heavy street from a low vantage: vertical signs, lanterns, shop fronts, trees and street dressing in warm light. The bar for layered fronts and dressing at walking height.",
+       "signed": null
+      },
+      {
+       "id": "pd01_day_g3",
+       "kind": "game",
+       "file": "harness/design/reference/games/31_occupation-ave-junction_gta.jpg",
+       "game": "GTA V",
+       "shot": "31",
+       "why": "A big junction by day at 20 to 40 m: lane markings, crossings, signals, kerbs and traffic. The bar for the crossing itself.",
+       "signed": null
+      },
+      {
+       "id": "pd01_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-01/day_p1_lal-qila-from-chandni-chowk.jpg",
+       "title": "Lal qila from chandni chowk.jpg",
+       "date": "2024-11-06",
+       "author": "Krishnav25",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Lal_qila_from_chandni_chowk.jpg",
+       "why": "The fort wall over the trees seen from the Chandni Chowk side: parking and road signs, tall lamp masts, wires, the haze of a Delhi day.",
+       "signed": null
+      },
+      {
+       "id": "pd01_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-01/day_p2_lahori-gate-forecourt.jpg",
+       "title": "PXL 20231129 074104045.LONG EXPOSURE-01.COVER Red Fort Lal Qila, Chandni Chowk, New Delhi, Delhi, 110006 01.jpg",
+       "date": "2023-11-29",
+       "author": "Sourabh.biswas003",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:PXL_20231129_074104045.LONG_EXPOSURE-01.COVER_Red_Fort_Lal_Qila,_Chandni_Chowk,_New_Delhi,_Delhi,_110006_01.jpg",
+       "why": "The Lahori Gate forecourt from the road: the red wall across the whole frame, the crowd on the paving, lamp masts, the scale of the fort against people.",
+       "signed": null
+      },
+      {
+       "id": "pd01_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/PD-01/day_p3_chandni-chowk-fronts.jpg",
+       "title": "32 - Old Delhi Chandni Chowk.jpg",
+       "date": "2026-02-16",
+       "author": "Misa.stefanovic.07",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:32_-_Old_Delhi_Chandni_Chowk.jpg",
+       "why": "The old city market front: three and four storey fronts with added floors, balconies, AC units, washing, painted shop boards and a bare tree.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "pd01_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk from street level: pink sky over fronts, cars with lights on, shop and street lights coming on. The bar for the sky to street balance at dusk.",
+       "signed": null
+      },
+      {
+       "id": "pd01_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense shopping street at dusk from a first floor height: lanterns over the street, signs lit, warm pools on the road. The bar for many small lights in a dense street.",
+       "signed": null
+      },
+      {
+       "id": "pd01_dusk_g3",
+       "kind": "game",
+       "file": "harness/design/reference/games/35_union-square-plaza_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "35",
+       "why": "A wide plaza in front of big buildings in low warm light from 40 to 60 m: paving, steps, palms, long shadows. The bar for the forecourt in the last light.",
+       "signed": null
+      },
+      {
+       "id": "pd01_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-01/dusk_p1_chandni-chowk-haze.jpg",
+       "title": "Gurudwara Sisganj Sahib Chandni Chowk 01.jpg",
+       "date": "2025-12-01",
+       "author": "Goutam1962",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_01.jpg",
+       "why": "Chandni Chowk half an hour before sunset in winter: orange grey haze, the steel frames over the road, wires, cycle rickshaws, fronts fading into the haze.",
+       "signed": null
+      },
+      {
+       "id": "pd01_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-01/dusk_p2_chandni-chowk-shops-lit.jpg",
+       "title": "Gurudwara Sisganj Sahib Chandni Chowk 09.jpg",
+       "date": "2025-12-01",
+       "author": "Goutam1962",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_09.jpg",
+       "why": "Just after sunset: shop lights on under a grey sky, lit boards, rickshaws and people on the road, the fronts still readable.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "pd01_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "Shop fronts at night at street level: lit signs, shop glow spilling on the footpath and kerb, dark sky. The bar for light pools and glow that stays natural.",
+       "signed": null
+      },
+      {
+       "id": "pd01_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A street at night from a little above: a big lit sign, shop lights along the street, street lights in rhythm. The bar for a readable street at night.",
+       "signed": null
+      },
+      {
+       "id": "pd01_night_g3",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-junction-traffic_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "32",
+       "why": "A junction at night with queued cars, headlights and street lights. Take the headlights, signals and glow; not the rain or the wet road (Delhi is dry most nights).",
+       "signed": null
+      },
+      {
+       "id": "pd01_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-01/night_p1_red-fort-wall-night.jpg",
+       "title": "DSC02639 (2).jpg",
+       "date": "2023-05-08",
+       "author": "Arjunfotografer",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:DSC02639_(2).jpg",
+       "why": "The fort wall at night from the Netaji Subhash Marg forecourt: the wall washed in warm orange from below, the gate lit, a black sky, the dark paving in front.",
+       "signed": null
+      },
+      {
+       "id": "pd01_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-01/night_p2_shaheedi-sthal-chowk-night.jpg",
+       "title": "शहीदी स्थल, चांदनी चौक 2.jpg",
+       "date": "2024-03-12",
+       "author": "कृष्ण कान्त शर्मा",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A4%B9%E0%A5%80%E0%A4%A6%E0%A5%80_%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%B2,_%E0%A4%9A%E0%A4%BE%E0%A4%82%E0%A4%A6%E0%A4%A8%E0%A5%80_%E0%A4%9A%E0%A5%8C%E0%A4%95_2.jpg",
+       "why": "A Chandni Chowk chowk at night from above: lit shop boards and hoardings on old fronts, white street lights, parked cars, the lit memorial island.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -263,7 +263,15 @@ export const sheetPath = (run, key) => `harness/reports/benchmark/${run}/sheets/
  */
 export function criticBrief({ run, n, total, keys, rules }) {
   const byLine = Object.fromEntries(LINES.map((l) => [l, rules.filter((r) => r.line === l && r.by !== 'not_board' && r.by !== 'view')]));
-  const refLine = (k) => (k.ref?.frames?.length ? `reference frame: shot ${k.ref.frames[0].num}, ${k.ref.frames[0].game}` : `reference: ${k.ref?.status || 'none'}${k.ref?.shots?.length ? ` (shot ${k.ref.shots.join(', ')})` : ''}, judge on the game shot and the real photo`);
+  const refLine = (k) => {
+    const f = k.ref?.frames?.[0];
+    // the target board (P2-143) frame of the view's district and light, when it has one: the bar for craft only
+    const t = k.ref?.target?.frames?.[0];
+    const tLine = t ? `target board frame ${t.id} (${k.ref.target.entry}, ${t.light}, ${t.text}): ${t.game}, shot ${t.num}; judge craft against it and content against the real photo` : null;
+    if (f?.target) return tLine;
+    const own = f ? `reference frame: shot ${f.num}, ${f.game}` : `reference: ${k.ref?.status || 'none'}${k.ref?.shots?.length ? ` (shot ${k.ref.shots.join(', ')})` : ''}, judge on the game shot and the real photo`;
+    return t ? `${own} (the close bar, on the sheet); the street bar of its district is target board frame ${t.id} (${k.ref.target.entry}, ${t.light}, ${t.text})` : own;
+  };
   const sheets = keys.map((k) => `- ${k.key}: ${sheetPath(run, k.key)} (${k.view.class}, ${k.view.tier}, ${k.view.time || 'day'}: ${k.view.what}; ${refLine(k)})`);
   const out = `harness/reports/benchmark/${run}/critic_${n}.json`;
   return `# Benchmark board critic, run ${run}, batch ${n} of ${total}

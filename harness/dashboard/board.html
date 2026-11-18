@@ -30,6 +30,19 @@
   .grid a img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
   .grid .k { font-family: var(--mono); font-size: 12px; color: var(--mute); margin: 4px 0 0; }
   .empty { color: var(--mute); padding: 40px 0; }
+  .tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .tf { border: 1px solid var(--line); border-radius: 10px; background: var(--night); overflow: hidden; display: flex; flex-direction: column; }
+  .tf img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--asphalt); }
+  .tf .nofile { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; color: var(--redo); background: var(--asphalt); font-size: 12.5px; padding: 0 12px; text-align: center; }
+  .tf .body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .tf .why { font-size: 12.5px; color: var(--bone); }
+  .tf .st { font-size: 12.5px; font-weight: 600; }
+  .tf .st.default { color: var(--prog); } .tf .st.signed { color: var(--ok); } .tf .st.changed { color: var(--redo); }
+  .tf form { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .tf input { flex: 1; min-width: 0; font: inherit; font-size: 13px; color: var(--bone); background: var(--asphalt); border: 1px solid var(--line-2); border-radius: 7px; padding: 5px 8px; }
+  .tf button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--bone); border: 0; border-radius: 7px; padding: 5px 12px; cursor: pointer; }
+  .tf button:disabled { opacity: .4; cursor: default; }
+  .light { font-size: 13px; font-weight: 600; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 8px; }
   @media (max-width: 600px) { header, main { padding-left: 16px; padding-right: 16px; } .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -41,17 +54,56 @@
 <main id="main"></main>
 <script>
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// The target board (P2-143): the picture target per district and light. Each frame has a Sign button: your words and
+// today's date go into harness/data/target_board.json. Only your click signs; an unsigned frame is the default target.
+function targetHtml(t) {
+  if (!t) return '';
+  let h = `<h2>Target board: ${t.counts.signed} of ${t.counts.frames} frames signed</h2>`
+    + `<p class="sub">The picture each district and light is judged against. Game frames set the bar for craft only; the dated Delhi photos say what the street holds. Unsigned frames are the default target until you sign them. Write a few words (for example "yes, this is the bar") and press Sign.</p>`;
+  if (t.problems?.length) h += `<p class="bad">${t.problems.map(esc).join('<br>')}</p>`;
+  for (const e of t.districts) {
+    h += `<h2>${esc(e.name || e.id)}: ${esc(e.street)}</h2><p class="sub">District ${esc(e.district)}, zones ${esc(e.zones.join(', '))}. ${esc(e.note || '')}</p>`;
+    for (const l of e.lights) {
+      h += `<div class="light">${esc(l.light)}</div>`;
+      if (!l.frames.length) { h += `<p class="sub">${esc(l.open || 'No frames yet.')}</p>`; continue; }
+      h += '<div class="tgrid">';
+      for (const f of l.frames) {
+        const what = f.kind === 'game' ? `${esc(f.game)}, shot ${esc(f.shot)} (judged for craft)` : f.kind === 'photo' ? `Photo ${esc(f.date)}, ${esc(f.author)}, ${esc(f.lic)} (judged for content)` : 'Our street (craft and content)';
+        const signed = f.signed ? `<div class="sub">"${esc(f.signed.words)}"</div>` : '';
+        h += `<div class="tf" id="f-${esc(f.id)}">${f.onDisk ? `<a href="${f.src}" target="_blank" rel="noopener"><img loading="lazy" src="${f.src}" alt="${esc(f.id)}"></a>` : `<div class="nofile">Not on this machine: ${esc(f.file)}</div>`}`
+          + `<div class="body"><div class="k sub">${esc(f.id)}: ${what}</div><div class="why">${esc(f.why)}</div><div class="st ${esc(f.status)}">${esc(f.statusText)}</div>${signed}`
+          + `<form data-frame="${esc(f.id)}"><input name="words" placeholder="Your words" maxlength="2000" ${f.onDisk ? '' : 'disabled'}><button ${f.onDisk ? '' : 'disabled'}>Sign</button></form></div></div>`;
+      }
+      h += '</div>';
+    }
+  }
+  return h;
+}
+function bindSign() {
+  for (const form of document.querySelectorAll('.tf form')) form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const words = form.words.value.trim();
+    if (!words) { form.words.focus(); return; }
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    const r = await fetch('/api/board/target/sign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ frame: form.dataset.frame, words }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { alert(d.error || 'Could not sign.'); btn.disabled = false; return; }
+    load(document.getElementById('runs')?.value);
+  };
+}
 async function load(run) {
   const r = await fetch('/api/board' + (run ? '?run=' + encodeURIComponent(run) : ''));
   const d = await r.json();
   const main = document.getElementById('main');
-  if (!d.run) { document.getElementById('sub').textContent = 'No board run yet.'; main.innerHTML = '<p class="empty">Run node harness/bin/benchmark.mjs shoot, then auto and sheet.</p>'; return; }
+  if (!d.run) { document.getElementById('sub').textContent = 'No board run yet.'; main.innerHTML = targetHtml(d.target) + '<h2>Board runs</h2><p class="empty">Run node harness/bin/benchmark.mjs shoot, then auto and sheet.</p>'; bindSign(); return; }
   const m = d.meta || {};
   const builds = Object.entries(m.builds || {}).map(([b, v]) => `${b} (${v.length})`).join(', ');
   document.getElementById('sub').innerHTML = `Run <b>${esc(d.run)}</b>, commit ${esc(m.commit || '?')}, builds ${esc(builds)}. ${d.latest?.updated ? 'Updated ' + esc(d.latest.updated.slice(0, 16).replace('T', ' ')) + ' UTC.' : ''} `
     + `<select id="runs">${(d.runs || []).map((x) => `<option ${x === d.run ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
   document.getElementById('runs').onchange = (e) => load(e.target.value);
-  let h = d.board ? `<a href="${d.board}" target="_blank" rel="noopener"><img class="board" src="${d.board}" alt="contact board"></a>` : '';
+  let h = targetHtml(d.target) + '<h2>Latest board run</h2>';
+  h += d.board ? `<a href="${d.board}" target="_blank" rel="noopener"><img class="board" src="${d.board}" alt="contact board"></a>` : '';
   if (d.refs) h += `<p class="sub">Reference frames (Watch Dogs 2 and GTA V, your shot list): ${d.refs.onDisk} of the ${d.refs.named} shot numbers the views use are on disk; ${d.refs.waiting} of ${d.refs.views} views are waiting for your frame. Drop a frame named like 05_footpath_close_gta.png into harness/design/reference/games/ and the next sheet run picks it up.</p>`;
   if (d.replay) {
     h += `<h2>Safeguard replay: ${d.replay.caught} of ${d.replay.complaints} owner complaints flagged without being told (run ${esc(d.replay.run)})</h2><table><tr><th>Complaint</th><th>Build</th><th>Caught by</th></tr>`;
@@ -66,6 +118,7 @@ async function load(run) {
   } else h += '<p class="sub">No gaps written for this run yet (benchmark.mjs gaps).</p>';
   h += `<h2>Every view (${d.sheets.length})</h2><div class="grid">${d.sheets.map((s) => `<div><a href="${s.src}" target="_blank" rel="noopener"><img loading="lazy" src="${s.src}" alt="${esc(s.key)}"></a><p class="k">${esc(s.key)}</p></div>`).join('')}</div>`;
   main.innerHTML = h;
+  bindSign();
 }
 load().catch((e) => { document.getElementById('sub').textContent = 'Could not load: ' + e.message; });
 </script>
