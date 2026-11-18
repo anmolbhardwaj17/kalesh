@@ -96,6 +96,18 @@
         "by": "orchestrator",
         "note": "Redo scores create no task; each zone pass fixes its own redo objects"
       }
+    },
+    {
+      "id": "RP-9",
+      "msg": "mmwmalmpy",
+      "text": "doubt how footpaths are created if the road has footpaths or not, or any pedestrian walk or cycle track or bus stands and all. Those also will be handled right in the zoning thing. Because each zone has different kind of footpaths and all. Some don't even have, some have footpaths broken. Some pl...",
+      "at": "2026-11-18T15:45:50.530Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T15:45:50.530Z",
+        "by": "orchestrator",
+        "note": "Added P2-261: district street sections (footpaths, cycle tracks, bus stops, footpath state) drive the bake"
+      }
     }
   ]
 }

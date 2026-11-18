@@ -1979,3 +1979,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 21:11 [P2-143] model: opus
 - 2026-11-18 21:11 [P2-143] start (attempt 1): Target board: the single picture target per district and light, signed frame by frame
 - 2026-11-18 21:15 [P2-261] added: District street sections drive the bake: footpaths, cycle tracks, bus stops and footpath state per zone (type area)
+- 2026-11-18 21:15 replan RP-9 from note mmwmalmpy: applied: Added P2-261: district street sections (footpaths, cycle tracks, bus stops, footpath state) drive the bake
+- 2026-11-18 21:15 mentor message mmwmalmpy handled (triage direction): Good catch: today footpaths follow only the road class; zoning holds a text street section. Added P2-261 so each zone's footpath, cycle track, bus stops and footpath state drive the bake; the golden street's own ground and kerbs are built in P2-159.
