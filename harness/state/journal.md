@@ -2056,3 +2056,16 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 01:58 mentor message mmwmkpiv7 handled (triage answer): Paused at a safe point; the goal prompt and where it stopped are in harness/state/GOAL_PROMPT.md, pushed to GitHub.
 - 2026-11-19 01:58 mentor message mmwmkpl54 handled (triage answer): Paused at a safe point; the goal prompt and where it stopped are in harness/state/GOAL_PROMPT.md, pushed to GitHub.
 - 2026-11-19 02:01 mentor message mmwmktzsz handled (triage answer): It was 4,262; shortened to under 4,000 and pushed.
+- 2026-11-19 04:10 mentor message mmwmpfpjn handled (triage answer): The dashboard is running at http://localhost:4488 (restarted at the pause, with the latest Props page).
+- 2026-11-19 04:15 replan RP-17 from note mmwmpkv33: applied: Red Fort subway entry built shut; walkable subway deferred
+- 2026-11-19 04:15 mentor message mmwmpkv33 handled (triage direction): Subway: kept shut by default, the walkable subway is deferred (DEFERRED.md). Grey card: needs your go-ahead, asked in the terminal.
+- 2026-11-19 04:15 replan RP-18 from note mmwmpm1ml: applied: Red Fort subway entry built shut; walkable subway deferred
+- 2026-11-19 04:15 mentor message mmwmpm1ml handled (triage direction): Subway: kept shut by default, the walkable subway is deferred (DEFERRED.md). Grey card: needs your go-ahead, asked in the terminal.
+- 2026-11-19 04:22 [P3-015] added: Red Fort pedestrian subway under Netaji Subhash Marg: walkable underground crossing (type area)
+- 2026-11-19 04:22 replan RP-19 from note mmwmpv32d: applied: P3-015 added: Red Fort pedestrian subway, later
+- 2026-11-19 04:22 mentor message mmwmpv32d handled (triage direction): Made P3-015 for the walkable Red Fort subway, in the next phase, with no date; the deferred list points to it.
+- 2026-11-19 04:22 grey test sign-off recorded: yes, sign off the grey stage: I sign the final map
+- 2026-11-19 04:23 replan RP-20 from note mmwmpvjrb: applied: Grey stage signed off; partials carried by P2-234
+- 2026-11-19 04:23 mentor message mmwmpvjrb handled (triage direction): Grey stage signed off in your words; the five partials' leftovers stay on P2-234; the grey card leaves Overview.
+- 2026-11-19 04:23 [P2-263] added: Stage panel: tasks carried to another task leave the stage (grey stage retires) (type tooling)
+- 2026-11-19 04:25 [P2-263] done: stages.mjs skips a stage's carried ids; grey carries its five partials to P2-234; owner signed the grey stage off 2026-11-19; stages tests 19 of 19. PR 197.

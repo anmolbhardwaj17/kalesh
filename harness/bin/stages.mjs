@@ -18,8 +18,10 @@ export function loadStages(file) {
 /** The tasks of a stage: the listed ids (any status) plus open tasks whose title matches openTitle, in id order. Ids that are not in the backlog come back as `missing`. */
 export function stageTasks(stage, tasks) {
   const want = new Set(stage.tasks || []);
+  // P2-263: ids the owner moved to another task (stage.carried.tasks, carried by stage.carried.by) never count for the stage.
+  const carried = new Set(stage.carried?.tasks || []);
   const re = stage.openTitle ? new RegExp(stage.openTitle, 'i') : null;
-  const list = (tasks || []).filter((t) => want.has(t.id) || (re && !CLOSED.has(t.status) && re.test(t.title || '')))
+  const list = (tasks || []).filter((t) => !carried.has(t.id) && (want.has(t.id) || (re && !CLOSED.has(t.status) && re.test(t.title || ''))))
     .map((t) => ({ id: t.id, title: t.title, status: t.status, priority: t.priority ?? null }))
     .sort((a, b) => byNum(a.id).localeCompare(byNum(b.id)));
   const have = new Set(list.map((t) => t.id));

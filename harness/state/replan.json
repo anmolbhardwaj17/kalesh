@@ -192,6 +192,54 @@
         "by": "orchestrator",
         "note": "P2-260 acceptance: Props page sorts by latest change by default"
       }
+    },
+    {
+      "id": "RP-17",
+      "msg": "mmwmpkv33",
+      "text": "greatest work is done, do we need that huge card regarding greatest in overview page?",
+      "at": "2026-11-18T22:45:52.377Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T22:45:52.377Z",
+        "by": "orchestrator",
+        "note": "Red Fort subway entry built shut; walkable subway deferred"
+      }
+    },
+    {
+      "id": "RP-18",
+      "msg": "mmwmpm1ml",
+      "text": "Regarding the notice you gave me 5 hours back regarding the golden street, yes, in default we can keep it shut right now, but later on we will build this pedestrian subway, but that will come later, not anytime soon.",
+      "at": "2026-11-18T22:45:55.778Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T22:45:55.778Z",
+        "by": "orchestrator",
+        "note": "Red Fort subway entry built shut; walkable subway deferred"
+      }
+    },
+    {
+      "id": "RP-19",
+      "msg": "mmwmpv32d",
+      "text": "Please make a ticket for that subway thing. It will come later on, but just keep it there. I don't know when it will come, but we should have a record.",
+      "at": "2026-11-18T22:52:32.937Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T22:52:32.937Z",
+        "by": "orchestrator",
+        "note": "P3-015 added: Red Fort pedestrian subway, later"
+      }
+    },
+    {
+      "id": "RP-20",
+      "msg": "mmwmpvjrb",
+      "text": "yes, sign off the grey stage: I sign the final map",
+      "at": "2026-11-18T22:53:08.091Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T22:53:08.091Z",
+        "by": "orchestrator",
+        "note": "Grey stage signed off; partials carried by P2-234"
+      }
     }
   ]
 }
