@@ -2041,3 +2041,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 00:48 mentor message mmwmi7s9j handled (triage answer): Thanks.
 - 2026-11-19 01:08 mentor message mmwmixzv5 handled (triage answer): Nothing wrong with the props: those map pictures are written by the test suite's test bakes (a known bug, P2-256, now raised to priority 1), and they push the props shots out of the strip.
 - 2026-11-19 01:26 [P2-260] model: opus
+- 2026-11-19 01:26 [P2-260] start (attempt 1): Write paths for verifier, critic and owner rescores
