@@ -1919,3 +1919,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 12:43 [P2-252] added: India Gate zone (RL-01) to the judge's bar: water, carved stone, plaza from photos, life, night lamps, edges (type area)
 - 2026-11-18 12:43 [P2-253] added: Judge packet fixes: cameras in tree crowns, 60 m walk height, b02 edge site, light labels, drive frames through trunks (type tooling)
 - 2026-11-18 13:12 [P2-254] added: Benchmark flat check counts a warm hazy sky as ground (type tooling)
+- 2026-11-18 13:12 [P2-255] added: Lawn mowing stripes end in a hard diagonal seam (type area)
