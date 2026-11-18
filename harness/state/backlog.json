@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T17:00:49.735Z",
+  "updated": "2026-11-18T17:06:26.793Z",
   "phases": [
     {
       "id": "P0",
@@ -8999,7 +8999,7 @@
       "id": "P2-158",
       "phase": "P2",
       "title": "Golden street layout study, blueprint and checkable facts",
-      "desc": "System audit S3 and S15. For the Red Fort crossing, block PD-01 (map decision 3; GOLDEN_STREET.md): satellite and dated street photos, plot by plot what is there on the market side (building kinds, frontage, levels, arcades, signage in three scripts, encroachment, wires, parking pattern, trees, furniture with positions) and on the fort side (the wall, the moat edge, Lahori Gate and the flag above it, the Parade Ground car park mouth), the auto stand of M01, the street section (carriageway, parking, kerb and footpath widths from photos, checked against the lane model and final_network.json), a blueprint in harness/data/blueprints/ and the facts file for the zone-fit check. The view down Chandni Chowk and the first sight of the fort are kept clear (sightlines of the map design).",
+      "desc": "System audit S3 and S15. For the Red Fort crossing, block PD-01 (map decision 3; GOLDEN_STREET.md): satellite and dated street photos, plot by plot what is there on the market side (building kinds, frontage, levels, arcades, signage in three scripts, encroachment, wires, parking pattern, trees, furniture with positions) and on the fort side (the wall, the moat edge, Lahori Gate and the flag above it, the Parade Ground car park mouth), the auto stand of M01, the street section (carriageway, parking, kerb and footpath widths from photos, checked against the lane model and final_network.json), a blueprint in harness/data/blueprints/ and the facts file for the zone-fit check. The view down Chandni Chowk and the first sight of the fort are kept clear (sightlines of the map design). P2-146 (GOLDEN_STREET.md, 2026-11-18): the 150 m is fixed in section 2 (pieces, nodes, lane mouths); record the built auto stand of section 5 (east kerb of the southbound carriageway, y 4.640 to 4.675) as the M01 start; add the ten fixed views of section 7 (harness/verify/scripts/golden_pd01_views.js) as board views of zone PD-01 in day, dusk and night so every golden task and the judge use the same frames; the blueprint holds prop counts per 100 m, the life numbers stay in GOLDEN_STREET.md section 6 (one place, no copy). The Chowk mouth is the car-free sandstone street of owner photos 06 to 09 (harness/design/reference/owner/chandni_chowk_main/).",
       "accept": [
         "Blueprint and facts file exist; the start gate accepts the golden street tasks",
         "A plan sheet with satellite, blueprint and photos side by side",
