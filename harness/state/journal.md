@@ -1961,3 +1961,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 19:25 mentor message mmwm6og4j handled (triage answer): Yes: the judge reviews every object in a zone against photos before the zone can be final; the princely houses are now named in the India Gate zone task P2-252.
 - 2026-11-18 19:26 mentor message mmwm6pbgc handled (triage answer): Mostly right: P2-121 places the five houses at their real footprints with one shared first-version recipe; each gets built properly in the zone pass (P2-252).
 - 2026-11-18 19:27 mentor message mmwm6qpsn handled (triage answer): Yes: the detail of each house happens in its zone work (P2-252 for India Gate), with the judge checking it against photos.
+- 2026-11-18 19:28 replan RP-7 from note mmwm6s8sd: applied: Landmarks outside their zone task get only a shared stand-in of their kind; detail once, in the zone task
+- 2026-11-18 19:28 mentor message mmwm6s8sd handled (triage direction): Agreed, and it is what is happening: one shared stand-in recipe for all five houses, no per-house detail. Recorded as a rule: detail only in the zone task.
