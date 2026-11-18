@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T01:05:04.592Z",
+  "updated": "2026-11-18T02:57:16.934Z",
   "phases": [
     {
       "id": "P0",
@@ -6186,7 +6186,8 @@
       "notes": [
         "Audit plan 2026-11-15: the acceptance lines added today (bake and quick gate, perf, close shots) apply to step 2.",
         "Step 1 merged as PR 105. The task stays open for step 2: gali doors, ITO median, night colonnade, tunnel depth, infra and landmark matte to library kinds, audit views into the benchmark board.",
-        "Owner 2026-11-17: runs on Fable from its first run (exception to the Opus-first ration). If it starts before the weekly reset it uses one of the week's remaining Fable runs (fable_budget.json); when none is left it runs on Opus with a note."
+        "Owner 2026-11-17: runs on Fable from its first run (exception to the Opus-first ration). If it starts before the weekly reset it uses one of the week's remaining Fable runs (fable_budget.json); when none is left it runs on Opus with a note.",
+        "Fable run (WIP commit on task/P2-083-material-library): material_audit in quick and the bake (MAT-01), fixture fails flat colour and no wear; perf lines in budget (buildings +0.09 and +0.02 ms, library 0.03 to 0.05 ms, p95 5.6 ms). Open for the Opus continuation: (a) relight_live_street 3.8 to 4.7 ms against 4 (HEAD 2.9 to 3.3): bisect the seam data and chamfers with 10 runs a side; (b) colonnade walk dirt not visible, measure with a mask; (c) pillar walk dirt; (d) contact seams for tile walls, piers, landmark massing, bollards, foot bridges, plot masonry; (e) plot box hedges still on surface_b; (f) a cheap chamfer for landmark boxes inside the 25,000 triangle hero rule; (g) lookproof --set P2-083 reshot at golden hour against the 13 Nov reference; (h) criterion 9 rule by rule against OWNER_EYE, WORLD_LOGIC, REALITY_MATCH; (i) India Gate stone tone (orange to pale buff) checked against dated photos; (j) median speckle 0.102 against 0.07; (k) read the 67 board sheets of run p2083_step2."
       ],
       "created": "2026-11-14T20:54:41.573Z",
       "model": "fable",
