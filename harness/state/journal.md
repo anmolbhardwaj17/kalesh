@@ -1940,3 +1940,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 16:51 [P2-260] added: Write paths for verifier, critic and owner rescores (type tooling)
 - 2026-11-18 16:51 [P2-139] model: opus
 - 2026-11-18 16:51 [P2-139] start (attempt 1): The judge's entrance exam: the owner's past complaints mixed with good frames
+- 2026-11-18 16:55 mentor message mmwm1bsjg handled (triage answer): Per-object judge scores: Props page /props, scorer filter Look judge. The full India Gate verdict is only a file for now (harness/data/judge/RL-01/2026-11-18.json); no dashboard view yet.
