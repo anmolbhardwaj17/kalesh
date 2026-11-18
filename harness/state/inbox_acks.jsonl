@@ -725,3 +725,4 @@
 {"id":"mmwmi15lt","ts":"2026-11-18T19:13:33.357Z","reply":"Already there: the builder strip on the dashboard shows the 8 newest pictures from harness/reports, reality shots included, newest first (now: road sign, railing, lamp, barricade sheets).","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwmi6fzr","ts":"2026-11-18T19:17:17.512Z","reply":"http://localhost:4488 (Overview, the live builder strip); each picture is also at http://localhost:4488/lane/main/<path>.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwmi7s9j","ts":"2026-11-18T19:18:20.124Z","reply":"Thanks.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmwmixzv5","ts":"2026-11-18T19:38:56.626Z","reply":"Nothing wrong with the props: those map pictures are written by the test suite's test bakes (a known bug, P2-256, now raised to priority 1), and they push the props shots out of the strip.","tasks":[],"triage":{"kind":"answer"}}
