@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T17:06:33.580Z",
+  "updated": "2026-11-18T17:06:36.764Z",
   "phases": [
     {
       "id": "P0",
@@ -9098,7 +9098,7 @@
       "id": "P2-161",
       "phase": "P2",
       "title": "Golden street life 1: parked vehicles and moving traffic on the lane model",
-      "desc": "System audit S4. Parked cars, two-wheelers and autos by the blueprint's parking pattern; a simple lane follower that drives a few vehicles along the lane model through the street (speed by lane, stop at the signal, no overlap), using library vehicles under the P2-115 parts spec. This is the seed of the P3 traffic system, built to be extended, not thrown away. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01): the auto stand where M01 starts, parked two-wheelers and handcarts, and traffic on Netaji Subhash Marg with its U-turn gap. The lane follower builds on the grey box traffic of P2-203.",
+      "desc": "System audit S4. Parked cars, two-wheelers and autos by the blueprint's parking pattern; a simple lane follower that drives a few vehicles along the lane model through the street (speed by lane, stop at the signal, no overlap), using library vehicles under the P2-115 parts spec. This is the seed of the P3 traffic system, built to be extended, not thrown away. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01): the auto stand where M01 starts, parked two-wheelers and handcarts, and traffic on Netaji Subhash Marg with its U-turn gap. The lane follower builds on the grey box traffic of P2-203. P2-146: numbers in GOLDEN_STREET.md section 6 rows 4 to 9 (two-wheelers 18 to 30 per 100 m, 0 parked cars on any piece, 6 to 8 autos at the stand, moving vehicles in view day 8 to 20, dusk 10 to 24, night 2 to 8). Access check: 0 cars, autos or e-rickshaws on any Chandni Chowk piece in a 2 minute run; cycle rickshaws as a slow agent (10 km per hour or less) and two-wheelers only; no car turns at the crossing.",
       "accept": [
         "Parked vehicles per 100 m and moving vehicles in view meet the GOLDEN_STREET.md numbers (metric printed)",
         "Test: 0 vehicles inside each other or off their lane over a 2 minute run; vehicles stop at the red signal",
