@@ -180,6 +180,18 @@
         "by": "orchestrator",
         "note": "Street View references saved; references not a copy list; orchestrator signs the PD-01 board for the owner"
       }
+    },
+    {
+      "id": "RP-16",
+      "msg": "mmwmkahr5",
+      "text": "We're in props page. Can we set them up in a way that the latest one are on top? Whichever has gotten the change or anything.",
+      "at": "2026-11-18T20:16:29.431Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T20:16:29.431Z",
+        "by": "orchestrator",
+        "note": "P2-260 acceptance: Props page sorts by latest change by default"
+      }
     }
   ]
 }
