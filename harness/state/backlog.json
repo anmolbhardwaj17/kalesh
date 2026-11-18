@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T22:53:47.486Z",
+  "updated": "2026-11-18T22:55:06.588Z",
   "phases": [
     {
       "id": "P0",
@@ -12707,11 +12707,14 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
+      "status": "done",
       "attempts": 0,
       "notes": [],
       "created": "2026-11-18T22:53:47.485Z",
-      "type": "tooling"
+      "type": "tooling",
+      "done": "2026-11-18T22:55:06.565Z",
+      "summary": "stages.mjs skips a stage's carried ids; grey carries its five partials to P2-234; owner signed the grey stage off 2026-11-19; stages tests 19 of 19. PR 197.",
+      "commit": "da0b0349"
     }
   ]
 }
