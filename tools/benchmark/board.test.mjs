@@ -1,5 +1,6 @@
 // P2-084: benchmark board views, poses, scorecard, ranked gaps, changed views, replay match and the data files.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { LINES, jobOf, checkViews, checkScores, judge, checkRecord, rankGaps, changedViews, batches, replayMatch, taskDrafts, hourOf, criticBrief, sheetPath, RIDE_DIRS } from './board.mjs';
@@ -174,6 +175,38 @@ describe('critic brief (the safeguard: only scripted board shots, never builder 
     expect(b).not.toMatch(/benchmark_complaints|builder|self-score|reality\.mjs score|harness\/reports\/(?!benchmark\/r2\/sheets\/)[\w/]+\.(png|jpe?g)/);
     for (const c of led.complaints) if (String(c.said || '').length > 25) expect(b, c.id).not.toContain(c.said.slice(0, 25));
     expect((b.match(/\.jpg/g) || []).length).toBe(data.views.length);
+  });
+});
+
+describe('critic brief: the reference frames come from the target board (P2-143)', () => {
+  // a scratch root with two game frames of the target board on disk; the views are in its area at day and night
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'critic-target-'));
+  const gameF = (id, n, g, extra = {}) => ({ id, kind: 'game', file: `harness/design/reference/games/${n}_street_${g}.jpg`, game: g === 'gta' ? 'GTA V' : 'Watch Dogs 2', shot: n, why: 'w', signed: null, ...extra });
+  const tb = { districts: [{ id: 'pd01', district: 'PD', street: 's', zones: ['PD-01'], areas: ['chandni_chowk_main'], lights: {
+    day: { frames: [gameF('d_g1', '01', 'gta'), gameF('d_g2', '01', 'wd2', { signed: { words: 'yes', date: '2026-11-18', by: 'owner' } })] },
+    dusk: { frames: [] }, night: { frames: [gameF('n_g1', '03', 'gta')] } } }] };
+  for (const f of ['01_street_gta.jpg', '01_street_wd2.jpg']) { fs.mkdirSync(path.join(root, 'harness/design/reference/games'), { recursive: true }); fs.writeFileSync(path.join(root, 'harness/design/reference/games', f), 'x'); }
+  const view = (id, extra) => ({ id, class: 'shopfronts', tier: 'd15', area: 'chandni_chowk_main', time: 'day', what: `view ${id}`, gameRef: { shot: ['21'], game: 'GTA V' }, ...extra });
+  const own = { 21: [{ num: '21', game: 'GTA V', file: '21_shop_gta.jpg' }] };
+  it('a street view takes the target frame first, signed first, with its status; files not on disk are left out', async () => {
+    const { refOf } = await import('../../harness/bin/benchmark.mjs');
+    const r = refOf(view('a'), own, tb, root);
+    expect(r.status).toBe('target board');
+    expect(r.frames.map((f) => f.target?.id || f.file)).toEqual(['d_g2', 'd_g1', '21_shop_gta.jpg']);
+    expect(r.frames[0]).toMatchObject({ path: 'harness/design/reference/games/01_street_wd2.jpg', abs: path.join(root, 'harness/design/reference/games/01_street_wd2.jpg') });
+    expect(r.target.frames.map((t) => [t.id, t.status])).toEqual([['d_g2', 'signed'], ['d_g1', 'default']]);
+    // night frames are not on disk: the view falls back to its own shot frames
+    expect(refOf(view('n', { time: 'night' }), own, tb, root)).toMatchObject({ status: 'on disk', target: null });
+    // a close view keeps its close frame on the sheet and still carries the target
+    const c = refOf(view('c', { tier: 'd2' }), own, tb, root);
+    expect(c.frames.map((f) => f.target?.id || f.file)).toEqual(['21_shop_gta.jpg', 'd_g2', 'd_g1']);
+    const brief = criticBrief({ run: 'r3', n: 1, total: 1, rules: [], keys: [{ key: 'a', view: view('a'), ref: r }, { key: 'c', view: view('c', { tier: 'd2' }), ref: c }, { key: 'j', view: view('j', { area: 'janpath' }), ref: refOf(view('j', { area: 'janpath' }), own, tb, root) }] });
+    expect(brief).toMatch(/- a: .*target board frame d_g2 \(pd01, day, signed by the owner 2026-11-18\): Watch Dogs 2, shot 01; judge craft against it and content against the real photo/);
+    expect(brief).toMatch(/- c: .*reference frame: shot 21, GTA V \(the close bar, on the sheet\); the street bar of its district is target board frame d_g2/);
+    expect(brief).toMatch(/- j: .*reference frame: shot 21, GTA V\)$/m);
+    // still no image but the sheets
+    expect((brief.match(/[\w./-]+\.(png|jpe?g|webp)/gi) || []).every((im) => im.startsWith('harness/reports/benchmark/r3/sheets/'))).toBe(true);
+    fs.rmSync(root, { recursive: true, force: true });
   });
 });
 

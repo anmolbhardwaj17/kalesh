@@ -27,6 +27,8 @@ import { fileURLToPath } from 'node:url';
 import { boardRules } from './rules_lib.mjs';
 import { jobOf, checkViews, checkRecord, rankGaps, changedViews, batches, replayMatch, taskDrafts, criticBrief, hourOf, HOURS } from '../../tools/benchmark/board.mjs';
 import { parseShotList, framesByShot, resolveGameRef, checkShots, refsReport, WAITING } from '../../tools/benchmark/refs.mjs';
+import { viewTargetFrames } from '../../tools/benchmark/target.mjs';
+import { fileOn, shaOn } from './targetboard.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const FILES = {
@@ -41,6 +43,8 @@ export const FILES = {
   // the owner's Watch Dogs 2 and GTA V frames (local, gitignored) and the shot list that numbers them
   games: path.join(ROOT, 'harness', 'design', 'reference', 'games'),
   shotList: path.join(ROOT, 'harness', 'design', 'reference', 'games', 'SHOT_LIST.md'),
+  // the target board (P2-143): the signed (or default) frames per district and light, read first for a view's reference
+  targetBoard: path.join(ROOT, 'harness', 'data', 'target_board.json'),
   reports: path.join(ROOT, 'harness', 'reports', 'benchmark'),
   builds: path.join(ROOT, 'harness', 'reports', 'benchmark', 'builds'),
 };
@@ -90,8 +94,19 @@ const board = () => readJ(FILES.views, { views: [], classes: {} });
 const shotRows = () => { try { return parseShotList(fs.readFileSync(FILES.shotList, 'utf8')); } catch { return []; } };
 /** The owner's frames on disk now, by shot number (re-read on every call: a frame dropped in is picked up at once). */
 const frames = () => { try { return framesByShot(fs.readdirSync(FILES.games)); } catch { return {}; } };
-/** A view's reference frames with paths from the repo root. */
-const refOf = (view, fr = frames()) => { const r = resolveGameRef(view, fr); return { ...r, frames: r.frames.map((f) => ({ ...f, path: rel(path.join(FILES.games, f.file)) })) }; };
+/** A view's reference frames with paths from the repo root: the target board's game frames of the view's area and light
+ * first (signed ones first; P2-143), then the shot list frames of the view (refs.mjs). `abs` is where the file is on
+ * this machine (game frames are local to the main checkout). */
+export function refOf(view, fr = frames(), tb = readJ(FILES.targetBoard, null), root = ROOT) {
+  const r = resolveGameRef(view, fr);
+  const t = tb ? viewTargetFrames(view, tb, { exists: (f) => !!fileOn(root, f), shaOf: (f) => shaOn(root, f) }) : [];
+  const own = r.frames.map((f) => ({ ...f, path: rel(path.join(FILES.games, f.file)) })).filter((f) => !t.some((x) => x.path === f.path));
+  // a close view (d2, c1) keeps its own close shot frame in the sheet's reference slot: a street frame is no bar for a
+  // door at 2 m; the target frame still comes with it (the brief names both)
+  const close = ['d2', 'c1'].includes(view.tier) && own.length;
+  const all = (close ? [...own, ...t] : [...t, ...own]).map((f) => ({ ...f, abs: fileOn(root, f.path) }));
+  return { ...r, frames: all, target: t.length ? { entry: t[0].target.entry, light: t[0].target.light, frames: t.map((x) => ({ ...x.target, game: x.game, num: x.num })) } : null, status: t.length ? 'target board' : r.status };
+}
 const runDir = (run) => path.join(FILES.reports, run);
 const stamp = () => new Date().toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '_');
 const latest = () => readJ(path.join(FILES.reports, 'latest.json'), null);

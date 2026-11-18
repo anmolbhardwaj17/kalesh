@@ -28,6 +28,8 @@ import { zoneRect } from '../../tools/walk/walk.mjs';
 import { HOURS, LINES, SEVERITIES } from '../../tools/benchmark/board.mjs';
 import { LEDGER_CLASSES } from '../../tools/benchmark/ledger.mjs';
 import { framesByShot, resolveGameRef } from '../../tools/benchmark/refs.mjs';
+import { entriesOfZone, targetOf, LIGHTS } from '../../tools/benchmark/target.mjs';
+import { loadBoard as loadTargetBoard, fileOn, shaOn, BOARD_REL } from './targetboard.mjs';
 import * as P from '../../tools/judge/packet.mjs';
 import { importJudge } from './reality.mjs';
 
@@ -46,7 +48,7 @@ export const SOURCES = {
     /^harness\/design\/reference\/.+\.(jpe?g|png|webp|avif)$/i,
     /^harness\/design\/target\/[\w-]+\/[\w.-]+\.(jpe?g|png|webp)$/,
     /^harness\/design\/(WORLD_LOGIC|BENCHMARK)\.md$/, /^harness\/design\/map\/STAGE2_DISTRICTS\.md$/, /^harness\/design\/map\/block_sheet\.json$/, /^harness\/data\/map\/blocks\.json$/,
-    /^harness\/data\/(zones|rules|brief_digest|reality_catalog|reality_refs|benchmark)\.json$/, /^harness\/data\/areas\/areas\.geojson$/,
+    /^harness\/data\/(zones|rules|brief_digest|reality_catalog|reality_refs|benchmark|target_board)\.json$/, /^harness\/data\/areas\/areas\.geojson$/,
     /^harness\/data\/judge\/[\w-]+\/[\w.-]+\.json$/, /^game\/world\/tiles\/[\w./-]+$/, /^harness\/look_proof\/(approved|style_stylised_b_[a-z]+)\/[\w.-]+\.png$/, /^harness\/reports\/areaphotos\/[\w-]+\/w1280\/[0-9a-f]{16}\.jpg$/, /^\.claude\/agents\/look-judge\.md$/,
   ],
   deny: [/^harness\/state\//, /^harness\/reports\/(shots|look|verify|gate|sweep|frames|play)\//, /(^|\/)scores\.json$/, /critic_\d+/, /reality_scores\.json$/, /backlog/, /journal/, /^progress\//, /summary/i, /^harness\/reports\/latest\.json$/],
@@ -299,7 +301,8 @@ export async function buildPacket(o, { now = new Date() } = {}) {
   const gamesDir = H('design', 'reference', 'games');
   const frames = framesByShot(fs.existsSync(gamesDir) ? fs.readdirSync(gamesDir) : []);
   const refCopy = (file, phase = 'a') => {
-    if (!file || !fs.existsSync(R(file))) return null;
+    // a frame of the target board may live only in the main checkout (game frames are local and gitignored)
+    if (!file || !fileOn(ROOT, file)) return null;
     const to = `refs/${file.replace(/^harness\/design\//, '').replace(/[/]/g, '__').replace(/\.(png|webp|jpeg)$/i, '.jpg')}`;
     if (!copies.some((c) => c.to === to)) copies.push({ from: file, to, phase });
     return to;
@@ -329,10 +332,27 @@ export async function buildPacket(o, { now = new Date() } = {}) {
   }
   if (waiting.size) miss(`the owner's game frames for shot numbers ${[...waiting].sort().join(', ')}`, "waiting for the owner's frame: judged on the photos and the game shot", false);
 
-  // the target board and the zone's references
-  const tdir = H('design', 'target', zone.id);
-  const target = fs.existsSync(tdir) ? fs.readdirSync(tdir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort().map((f) => refCopy(`harness/design/target/${zone.id}/${f}`)) : [];
-  if (!target.length) miss('the target board frames of the zone', 'the target board (P2-143) has no frames for this zone yet; a zone cannot become final without them', true);
+  // the target board (P2-143, harness/data/target_board.json): the zone's frames per light, game frames for craft and
+  // dated photos for content, each with the owner's sign or 'default, not signed'
+  const tb = loadTargetBoard(ROOT);
+  if (tb) sources.add(BOARD_REL);
+  const tEntries = tb ? entriesOfZone(tb, zone.id) : [];
+  const target = [];
+  const unsignedLights = [], emptyLights = [];
+  for (const light of LIGHTS) {
+    const t = targetOf(tEntries, light, (f) => shaOn(ROOT, f));
+    const frames = [...t.game, ...t.photo, ...t.ours];
+    if (!frames.length) emptyLights.push(light);
+    for (const f of frames) {
+      const image = refCopy(f.file);
+      if (!image) { miss(`target frame ${f.id} (${light}, ${f.kind})`, `${f.file} is not on this machine`, false); continue; }
+      target.push({ light, kind: f.kind, judgedFor: f.judgedFor, image, why: f.why, ...(f.kind === 'game' ? { game: f.game, shot: f.shot } : {}), ...(f.kind === 'photo' ? { date: f.date, title: f.title } : {}), signed: f.status === 'signed', status: f.statusText });
+    }
+    if (frames.length && !frames.some((f) => f.status === 'signed')) unsignedLights.push(light);
+  }
+  if (!target.length) miss('the target board frames of the zone', `${BOARD_REL} has no frames for this zone yet (P2-143); a zone cannot become final without them`, true);
+  else if (emptyLights.length) miss(`the target board frames for ${emptyLights.join(', ')}`, `${BOARD_REL} has no frames for this zone in that light yet; views in it are judged on the photos alone and the zone cannot become final`, true);
+  if (target.length && unsignedLights.length) miss(`the owner's sign on the target frames for ${unsignedLights.join(', ')}`, 'those frames are the default target, not signed by the owner yet (the Board page Sign button); judge against them, but the zone cannot become final until he signs a frame of every light', true);
   const areaRefs = areas.map((a) => {
     const list = photos[a.id] || [];
     const dated = list.filter((p) => p.date || p.year);
@@ -423,7 +443,7 @@ export async function buildPacket(o, { now = new Date() } = {}) {
   // write: phase a into the packet, phase b sealed until reveal
   fs.mkdirSync(dir, { recursive: true });
   fs.mkdirSync(sealed, { recursive: true });
-  for (const c of copies) await toJpeg(R(c.from), path.join(c.phase === 'a' ? dir : path.join(sealed, 'open'), c.to));
+  for (const c of copies) await toJpeg(fileOn(ROOT, c.from) || R(c.from), path.join(c.phase === 'a' ? dir : path.join(sealed, 'open'), c.to));
   const { contactBoard } = await import('../../tools/benchmark/sheet.mjs');
   for (const t of transitions.filter((x) => x.images.length)) {
     await contactBoard({ views: t.images.map((x) => ({ id: x.key })), shotOf: (k) => path.join(sealed, 'open', 'drives', `${k}.jpg`), scoreOf: () => null, checksOf: () => [], title: `Drive ${t.id}: ${t.from} to ${t.to} across ${t.crosses}, ${t.kmh} km/h, a frame every ${t.everyS} s`, out: path.join(sealed, 'open', t.strip) });
@@ -484,7 +504,8 @@ function briefText({ packet, phaseB, digest, register, dir }) {
   if (!packet.missing.length) L.push('None.');
   for (const m of packet.missing) L.push(`- ${m.what}: ${m.why}${m.blocksFinal ? ' (needed for final)' : ''}`);
   L.push('', '## What is in the packet', '');
-  L.push(`- target board: ${packet.target.length ? packet.target.join(', ') : 'none yet'}`);
+  L.push(`- target board: ${packet.target.length ? `${packet.target.length} frames (packet.json target; game frames are the bar for craft only, dated photos say what the street holds)` : 'none yet'}`);
+  for (const t of packet.target) L.push(`  - ${t.light} ${t.kind} ${t.image}: ${t.kind === 'game' ? `${t.game}, shot ${t.shot}` : t.kind === 'photo' ? `photo ${t.date}` : 'our street'}, ${t.status}. ${t.why || ''}`);
   for (const a of z.areas) L.push(`- area ${a.id} (${Math.round(a.share * 100)} percent of the zone): photo board ${a.board || 'none'}, layout ${a.layout || 'none'}, ${a.photos.length} dated photos (packet.json zone.areas)`);
   L.push(`- views: ${phaseB.views.length} (${phaseB.views.filter((v) => v.kind === 'walk').length} walk, ${phaseB.views.filter((v) => v.kind === 'board').length} board; flags are scripted checks that point at a picture, they never pass one)`);
   for (const b of phaseB.boundaries) L.push(`- boundary ${b.id} with ${b.neighbour} ${b.name} (${b.tier}): ${b.shots} shots (out: from this zone looking into it; in: the other way; day and night)`);

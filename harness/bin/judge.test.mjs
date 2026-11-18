@@ -250,6 +250,54 @@ describe('judge.mjs CLI on a scratch root', () => {
     expect(rep.findings).toEqual([expect.objectContaining({ severity: 'later', task: 'P2-902' })]);
     fs.rmSync(f('harness/state/backlog.json'));
   });
+
+  it('P2-143: the target frames come from target_board.json per light, with the owner\'s sign; unsigned lights block final', async () => {
+    const g = (id, n, s, extra = {}) => ({ id, kind: 'game', file: `harness/design/reference/games/${n}_street_${s}.jpg`, game: s === 'gta' ? 'GTA V' : 'Watch Dogs 2', shot: n, why: `why ${id}`, signed: null, ...extra });
+    const ph = (id, extra = {}) => ({ id, kind: 'photo', file: `harness/design/target/RL-01/${id}.jpg`, title: `${id}.jpg`, date: '2025-02-01', author: 'A', lic: 'CC0', source: 'https://example.org/p', why: `why ${id}`, signed: null, ...extra });
+    const signed = { words: 'yes, the bar', date: '2026-11-18', by: 'owner' };
+    put('harness/data/target_board.json', { districts: [
+      { id: 'rl01', district: 'RL', street: 'lawns', zones: ['RL-01'], lights: {
+        day: { frames: [g('d_g1', '09', 'gta', { signed }), g('d_g2', '09', 'wd2'), ph('d_p1'), ph('d_p2')] },
+        dusk: { frames: [g('k_g1', '02', 'gta'), ph('k_p1')] },
+        night: { open: 'no night photo yet' } } },
+      { id: 'other', district: 'IT', street: 'court', zones: ['IT-S1'], lights: { day: { frames: [g('o_g1', '12', 'gta')] }, dusk: { open: 'x' }, night: { open: 'x' } } },
+    ] });
+    for (const x of ['harness/design/reference/games/09_street_gta.jpg', 'harness/design/reference/games/02_street_gta.jpg', 'harness/design/reference/games/12_street_gta.jpg', 'harness/design/target/RL-01/d_p1.jpg', 'harness/design/target/RL-01/k_p1.jpg']) put(x, await sharp({ create: { width: 64, height: 36, channels: 3, background: '#335577' } }).jpeg().toBuffer());
+    const r = run('RL-01', '--seed', '9');
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    expect(r.stdout).toContain('4 target frames');
+    const P = /packet (harness\/reports\/judge\/RL-01\/[\w-]+)/.exec(r.stdout)[1];
+    const pk = J(`${P}/packet.json`);
+    expect(pk.target.map((t) => [t.light, t.kind, t.signed, t.status])).toEqual([
+      ['day', 'game', true, 'signed by the owner 2026-11-18'], ['day', 'photo', false, 'default, not signed'],
+      ['dusk', 'game', false, 'default, not signed'], ['dusk', 'photo', false, 'default, not signed'],
+    ]);
+    expect(pk.target[0]).toMatchObject({ judgedFor: 'craft', game: 'GTA V', shot: '09', why: 'why d_g1' });
+    expect(pk.target[1]).toMatchObject({ judgedFor: 'content', date: '2025-02-01' });
+    for (const t of pk.target) expect(fs.existsSync(f(P, t.image)), t.image).toBe(true);
+    // the other zone's frame never gets in; frames not on this machine are listed, not blocking
+    expect(JSON.stringify(pk.target)).not.toContain('12_street');
+    const miss = pk.missing.map((m) => `${m.what}|${m.blocksFinal}`).join('\n');
+    expect(miss).toContain('target frame d_g2 (day, game)|false');
+    expect(miss).toContain('target frame d_p2 (day, photo)|false');
+    expect(miss).toContain("the owner's sign on the target frames for dusk|true");
+    expect(miss).toContain('the target board frames for night|true');
+    expect(miss).not.toContain('the target board frames of the zone');
+    const key = J(`harness/reports/judge/RL-01/.sealed/${path.basename(P)}/key.json`);
+    expect(key.sources).toContain('harness/data/target_board.json');
+    expect(key.sources).toContain('harness/design/reference/games/09_street_gta.jpg');
+    expect(checkSources(key.sources)).toEqual([]);
+    const brief = fs.readFileSync(f(P, 'BRIEF.md'), 'utf8');
+    expect(brief).toMatch(/- target board: 4 frames/);
+    expect(brief).toMatch(/  - day game refs\/[\w.-]+\.jpg: GTA V, shot 09, signed by the owner 2026-11-18\. why d_g1/);
+    // an empty entry for the zone still says the target board is missing (blocks final)
+    put('harness/data/target_board.json', { districts: [] });
+    const r2 = run('RL-01', '--seed', '10');
+    const pk2 = J(`${/packet (harness\/reports\/judge\/RL-01\/[\w-]+)/.exec(r2.stdout)[1]}/packet.json`);
+    expect(pk2.target).toEqual([]);
+    expect(pk2.missing.map((m) => `${m.what}|${m.blocksFinal}`).join('\n')).toContain('the target board frames of the zone|true');
+    fs.rmSync(f('harness/data/target_board.json'));
+  });
 });
 
 describe('the agent file', () => {
