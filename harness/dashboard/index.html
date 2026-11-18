@@ -377,6 +377,26 @@
     .req { grid-template-columns: 1fr; }
     .req .thumb { width: 100%; height: 120px; }
   }
+  /* References tab (P2-249): game frames found for the shot list */
+  .refsum { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; margin: 0 0 12px; color: var(--mute); font-size: 13px; }
+  .refsum b { font-family: var(--mono); color: var(--white); font-weight: 500; }
+  .refmiss { margin: 0 0 18px; padding: 0; list-style: none; border: 1px dashed var(--line-2); border-radius: 10px; }
+  .refmiss li { padding: 7px 12px; border-top: 1px solid var(--line); font-size: 13px; display: grid; grid-template-columns: 44px 110px minmax(0, 1fr); gap: 2px 10px; }
+  .refmiss li:first-child { border-top: none; }
+  .refmiss .n { font-family: var(--mono); color: var(--white); } .refmiss .g { color: var(--bone); } .refmiss .r { color: var(--mute); }
+  .refrow { border-top: 1px solid var(--line); padding: 16px 0 6px; }
+  .refrow h3 { font-size: 14.5px; font-weight: 500; margin: 0 0 3px; color: var(--white); }
+  .refrow h3 .n { font-family: var(--mono); color: var(--mute); margin-right: 8px; }
+  .refrow .meta { color: var(--mute); font-size: 12.5px; }
+  .refgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 10px; }
+  .refcard { border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: var(--asphalt); min-width: 0; }
+  .refcard img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; cursor: zoom-in; background: #000; }
+  .refcard .rb { padding: 8px 10px 10px; font-size: 12.5px; display: grid; gap: 4px; }
+  .refcard .fn { font-family: var(--mono); font-size: 12px; color: var(--white); word-break: break-all; }
+  .refcard .why { color: var(--bone); }
+  .refcard .src { color: var(--mute); } .refcard .src a { color: var(--mute); }
+  .refcard.miss { border-style: dashed; background: none; } .refcard.miss .rb { color: var(--mute); }
+  @media (max-width: 640px) { .refmiss li { grid-template-columns: 40px minmax(0, 1fr); } .refmiss .r { grid-column: 1 / -1; } }
 </style>
 
 </head>
@@ -412,6 +432,7 @@
       <button data-tab="messages">Messages<span class="badge neutral" id="msgBadge" hidden title="Your messages Claude has not answered yet"></span></button>
       <button data-tab="journal">Journal</button>
       <button data-tab="grey" title="The grey drivable test: how to play, keys, drives, spots and your sign-off form">Grey test</button>
+      <button data-tab="refs" title="Game frames found on the web for your shot list: say a file name to redo it">References<span class="badge neutral" id="refsBadge" hidden title="Shots of the list with no frame yet"></span></button>
       <a class="classic" href="/classic" title="The dashboard as it was before the redesign">Classic view</a>
     </nav>
 
@@ -432,6 +453,7 @@
       <div id="p-messages"></div>
     </section>
     <section data-panel="journal" id="p-journal" hidden></section>
+    <section data-panel="refs" id="p-refs" hidden></section>
   </main>
 </div>
 <div class="lightbox" id="lightbox"><button class="lb-nav lb-prev" aria-label="Previous screenshot" title="Previous (left arrow)">&#8249;</button><img alt=""><span class="muted small"></span><button class="lb-nav lb-next" aria-label="Next screenshot" title="Next (right arrow)">&#8250;</button></div>
@@ -1203,6 +1225,58 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('#rCollapse')) { document.querySelectorAll('#rGroups .rgroup').forEach((g) => (g.open = false)); }
 });
 
+// References (P2-249): the GTA V, Watch Dogs 2 and Part B frames an agent found on the web for the shot list
+// (harness/design/reference/games/SHOT_LIST.md), from /api/references (frames.json checked against the folder). Each frame
+// shows its file name, so the owner can say which to redo. Loaded when the tab opens, then once a minute while open.
+let refsData = null; let refsAt = 0; let refsSig = '';
+const RFF = { g: '' };
+const REF_GAME = { gta: 'GTA V', wd2: 'Watch Dogs 2', game: 'Named game' };
+async function loadRefs() {
+  try {
+    const r = await fetch('/api/references', { cache: 'no-store' }); const j = await r.json(); refsAt = Date.now();
+    const sg = JSON.stringify(j); const changed = sg !== refsSig; refsSig = sg; refsData = j;
+    const b = $('#refsBadge'); if (b) { b.hidden = !j.missing?.length; b.textContent = j.missing?.length || ''; }
+    if (changed && tab === 'refs') render(true);
+  } catch { /* the next open retries */ }
+}
+function refCard(row, t) {
+  const who = t.game === 'game' ? (t.gameName || 'Named game') : REF_GAME[t.game];
+  if (t.state !== 'found') {
+    const why = t.state === 'open' ? 'Not searched yet.' : t.state === 'problem' ? `Listed but refused: ${t.problems.join('; ')}` : `Not found: ${t.reason || ''}`;
+    return `<div class="refcard miss" data-g="${esc(t.game)}"><div class="rb"><span><b>${esc(who)}</b> <span class="chip fail">${esc(t.state)}</span></span><span>${esc(why)}</span></div></div>`;
+  }
+  const url = '/refimg/' + encodeURIComponent(t.file);
+  const conf = t.confidence === 'high' ? 'ok' : t.confidence === 'medium' ? 'doing' : 'fail';
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'link'; } };
+  return `<div class="refcard" data-g="${esc(t.game)}"><img loading="lazy" src="${url}" data-src="${url}" data-name="${esc(t.file + ': ' + row.what)}" alt="${esc(t.file)}">
+    <div class="rb"><span class="fn">${esc(t.file)}</span><span><b>${esc(who)}</b> <span class="chip ${conf}">${esc(t.confidence)} match</span> <span class="muted">${esc(t.resolution || '')}</span></span>
+    <span class="why">${esc(t.why || '')}</span><span class="src">Source: <a href="${esc(t.sourcePage)}" target="_blank" rel="noopener noreferrer">${esc(host(t.sourcePage))}</a> · <a href="${esc(t.imageUrl)}" target="_blank" rel="noopener noreferrer">image</a></span></div></div>`;
+}
+function renderRefs() {
+  if (!refsData || Date.now() - refsAt > 60000) { if (!refsData) { loadRefs(); return '<h2>References</h2><div class="empty">Loading the reference frames.</div>'; } loadRefs(); }
+  const d = refsData;
+  if (!d.rows) return `<h2>References</h2><div class="empty">${esc(d.error || 'No shot list found.')}</div>`;
+  const keep = (t) => !RFF.g || (RFF.g === 'low' ? t.state === 'found' && t.confidence === 'low' : t.game === RFF.g);
+  const chips = [['', 'All'], ['gta', 'GTA V'], ['wd2', 'Watch Dogs 2'], ['game', 'Part B games'], ['low', 'Low matches']].map(([k, w]) => `<button type="button" class="fchip${RFF.g === k ? ' on' : ''}" data-refg="${k}">${w}</button>`).join('');
+  const PART = { A: 'Part A: Watch Dogs 2 and GTA V', D: 'Part D: the golden street, the Red Fort crossing', B: 'Part B: games closer to us' };
+  const parts = ['A', 'D', 'B'].map((p) => {
+    const rows = d.rows.filter((r) => r.part === p).map((r) => {
+      const ts = r.targets.filter(keep); if (!ts.length) return '';
+      const meta = [r.distance, r.light, r.where, r.usedFor && `used for: ${r.usedFor}`].filter(Boolean).join(' · ');
+      return `<div class="refrow" data-shot="${esc(r.num)}"><h3><span class="n">${esc(r.num)}</span>${esc(r.what)}</h3><div class="meta">${esc(meta)}</div><div class="refgrid">${ts.map((t) => refCard(r, t)).join('')}</div></div>`;
+    }).join('');
+    return rows ? `<h2 style="margin-top:22px">${PART[p]}</h2>${rows}` : '';
+  }).join('');
+  const miss = d.missing.filter((m) => !RFF.g || RFF.g === m.game);
+  const missList = miss.length ? `<details class="fold" data-key="refmiss"${openDetails.has('closed-refmiss') ? '' : ' open'}><summary>Still missing <span class="muted small">${miss.length}</span></summary><ul class="refmiss">${miss.map((m) => `<li><span class="n">${esc(m.num)}</span><span class="g">${esc(REF_GAME[m.game])}</span><span class="r">${esc(m.what)}. ${esc(m.state === 'open' ? 'Not searched yet.' : m.reason)}</span></li>`).join('')}</ul></details>` : '<p class="muted small">Every shot of Parts A, B and D has a frame.</p>';
+  const cov = (k) => (d.adPct[k] == null ? '-' : d.adPct[k] + '%');
+  const probs = d.problems.length ? `<div class="empty" style="margin-bottom:12px">frames.json problems: ${d.problems.map(esc).join('; ')}</div>` : '';
+  return `<h2>References</h2>${howto('refs', 'What this is and how to ask for a redo', 'Frames from GTA V and Watch Dogs 2 (and the Part B games) that match the rows of your shot list, found on the web by an agent: wiki pages, NVIDIA guides, Steam shots and artist pages from the games. They stay on this machine. To redo one, write its file name in Messages, for example: redo 04_city-hall-covered-entry_gta.jpg, too far from an arcade. Low match means the frame is the best found but misses part of the row.')}
+    <div class="refsum"><span><b>${d.found}</b> of ${d.total} found</span><span>Parts A and D: GTA V <b>${cov('gta')}</b>, Watch Dogs 2 <b>${cov('wd2')}</b></span>${d.updated ? `<span>frames.json ${esc(d.updated)}</span>` : ''}${d.stray.length ? `<span>${d.stray.length} files not listed</span>` : ''}</div>
+    <div class="row" style="margin-bottom:12px">${chips}</div>${probs}${missList}${parts}`;
+}
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-refg]'); if (c) { RFF.g = c.dataset.refg; render(true); } });
+
 function renderJournal() { return `<h2>Journal</h2><ul class="journal">${S.journal.slice().reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Empty</li>'}</ul>`; }
 
 const panels = {
@@ -1215,6 +1289,7 @@ const panels = {
   rules: [() => ({ r: S.rules, l: rulesSig.length }), renderRules, '#p-rules'],
   messages: [() => ({ i: S.inbox, q: MF.q, l: MF.limit, f: MF.full, o: [...MF.open] }), renderMessages, '#p-messages'],
   journal: [() => S.journal, renderJournal, '#p-journal'],
+  refs: [() => ({ l: refsSig.length, g: RFF.g }), renderRefs, '#p-refs'],
 };
 
 function render(force) {
@@ -1242,7 +1317,7 @@ async function load() {
   catch { $('#now').innerHTML = '<span class="muted">Dashboard server is not responding. Run node harness/bin/dashboard.mjs</span>'; }
 }
 document.addEventListener('toggle', (e) => { if (e.target && e.target.id === 'soBar') soOpen = e.target.open; }, true);
-load(); setInterval(load, 5000);
+load(); setInterval(load, 5000); loadRefs();
 // Browsers slow timers in background tabs (Chrome to about once a minute), so refresh the moment the page is seen again.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 window.addEventListener('focus', load);
