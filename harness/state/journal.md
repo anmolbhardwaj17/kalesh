@@ -2036,3 +2036,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 23:37 [P2-155] model: opus
 - 2026-11-18 23:37 [P2-155] start (attempt 1): Golden street props 1 to 15 as real meshes through intake
 - 2026-11-19 00:21 mentor message mmwmh9av4 handled (triage answer): The props builder is shooting now (test street and close-ups under harness/reports/reality/shots); the dashboard's live strip only shows some report folders, so they may not appear there. Two shown in the terminal.
+- 2026-11-19 00:43 mentor message mmwmi15lt handled (triage answer): Already there: the builder strip on the dashboard shows the 8 newest pictures from harness/reports, reality shots included, newest first (now: road sign, railing, lamp, barricade sheets).
