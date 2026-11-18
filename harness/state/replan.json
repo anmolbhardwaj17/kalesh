@@ -60,6 +60,18 @@
         "by": "orchestrator",
         "note": "Look-judge judges against the scope of the current stage; later things are listed, not failed"
       }
+    },
+    {
+      "id": "RP-6",
+      "msg": "mmwm5bup7",
+      "text": "I hope we have not made it super strict for this judge pass, because still it's missing those things. Obviously, so there will be some meaning miss. It should know what we have built in that area till now. So obviously how some things would be missing. And obviously some things, if it feels okay ...",
+      "at": "2026-11-18T13:17:42.635Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T13:17:42.635Z",
+        "by": "orchestrator",
+        "note": "Judge exam pass bar: 85 percent caught by meaning, 80 percent photos, every miss listed with a fix"
+      }
     }
   ]
 }
