@@ -1928,3 +1928,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 14:01 [P2-244] model: opus
 - 2026-11-18 14:01 [P2-244] start (attempt 1): Grey timed trips report after the handover: mission legs, loops and the auto 20 percent decision
 - 2026-11-18 16:14 [P2-257] added: Grey drive blocks 1: closures and gates on route lines (C1702, C1767, bar_182, G95) (type map)
+- 2026-11-18 16:14 [P2-258] added: Grey drive blocks 2: U-turn over a median, rail piers in a deck, surface under the lane (jn11959535738, RBR-U1, jf10385, U10) (type map)
