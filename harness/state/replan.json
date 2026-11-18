@@ -12,6 +12,18 @@
         "by": "planner",
         "note": "Not a plan change: a README layout fix, already done and merged (PR 179). Mislabelled as direction by the orchestrator."
       }
+    },
+    {
+      "id": "RP-2",
+      "msg": "mmwldnccm",
+      "text": "Bro, let's do one thing. These target frames that you have asked me to take, right? Why don't you find all of them one by one? See which one is good. If you don't like it, find the other one and make a proper list of these. Because it's very hard for me to find these places the way you are saying...",
+      "at": "2026-11-18T00:23:05.597Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T00:23:05.597Z",
+        "by": "orchestrator",
+        "note": "Task P2-249 added and started in parallel with P2-084 by the owner's word: an agent finds the Watch Dogs 2, GTA V and other game frames of SHOT_LIST.md and a References tab shows them for review"
+      }
     }
   ]
 }
