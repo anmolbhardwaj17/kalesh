@@ -2038,3 +2038,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 00:21 mentor message mmwmh9av4 handled (triage answer): The props builder is shooting now (test street and close-ups under harness/reports/reality/shots); the dashboard's live strip only shows some report folders, so they may not appear there. Two shown in the terminal.
 - 2026-11-19 00:43 mentor message mmwmi15lt handled (triage answer): Already there: the builder strip on the dashboard shows the 8 newest pictures from harness/reports, reality shots included, newest first (now: road sign, railing, lamp, barricade sheets).
 - 2026-11-19 00:47 mentor message mmwmi6fzr handled (triage answer): http://localhost:4488 (Overview, the live builder strip); each picture is also at http://localhost:4488/lane/main/<path>.
+- 2026-11-19 00:48 mentor message mmwmi7s9j handled (triage answer): Thanks.
