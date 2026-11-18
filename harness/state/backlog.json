@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T16:53:36.257Z",
+  "updated": "2026-11-18T16:53:39.337Z",
   "phases": [
     {
       "id": "P0",
@@ -11321,7 +11321,7 @@
         "Owner 2026-11-16, final: if it runs, it runs on Fable only. Fable it is."
       ],
       "created": "2026-11-16T15:54:45.972Z",
-      "model": "fable",
+      "model": "opus",
       "type": "tooling"
     },
     {
