@@ -66,8 +66,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "low_density_compounds",
-    "archetype": "low_density_compounds"
+    "id": "institutional_offices",
+    "archetype": "institutional_offices"
   },
   "flags": [
     "fallback_name_match"

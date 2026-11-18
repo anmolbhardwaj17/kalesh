@@ -68,8 +68,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "ridge_and_parks",
-    "archetype": "ridge_and_parks"
+    "id": "open_land",
+    "archetype": "open_land"
   },
   "flags": [],
   "place": "ok",

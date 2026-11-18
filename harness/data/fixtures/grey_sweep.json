@@ -1,6 +1,6 @@
 {
  "_doc": "The photo sweep of the grey test (P2-204, harness/bin/greysweep.mjs --sites): one record per site with the eye level camera (1.6 m over the road, 30 m back, looking at the spot) and the camera from above (70 m up). World metres. Made from grey_structures.json, final_network.json closedArms and the big junctions (8 arms or more, the 40 biggest) of the lane models.",
- "structuresBake": "19585404ef3331",
+ "structuresBake": "19ae366e52f922",
  "offset": [
   621.6,
   467.2

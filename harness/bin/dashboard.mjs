@@ -24,6 +24,7 @@ import { inspectorHandler } from '../../tools/inspector/server.mjs';
 import { propsHandler } from './propsapi.mjs';
 import { boardHandler } from './boardapi.mjs';
 import { greytestHandler } from './greytestapi.mjs';
+import { zoningHandler } from './zoningapi.mjs';
 import { referencesHandler, refDir } from './references.mjs';
 import { dashboardSummary } from './rules_lib.mjs';
 import { rulesPayload } from './rulesview.mjs';
@@ -408,6 +409,9 @@ const greyPage = greytestHandler(ROOT, H('dashboard'), {
   append: (lines) => (process.env.KALESH_GREYTEST_INBOX ? lines.forEach((l) => appendJSONL(greyInbox(), l)) : stateWrite('state: grey test answers', () => lines.forEach((l) => appendJSONL(PATHS.inbox, l)))),
 });
 
+// The Zoning page (P2-121): the district heat map, the bible, every zone with its building set, the zone-fit check.
+const zoningPage = zoningHandler(ROOT, H('dashboard'));
+
 // The References tab (P2-249): the game frames an agent found for the owner's shot list, read from the main checkout's
 // harness/design/reference/games/ (gitignored pictures plus frames.json), at /api/references and /refimg/<file>.
 const refsPage = referencesHandler(refDir(MAIN));
@@ -421,6 +425,7 @@ const server = http.createServer(async (req, res) => {
     if (await props(req, res, url)) return;
     if (await boardPage(req, res, url)) return;
     if (await greyPage(req, res, url)) return;
+    if (await zoningPage(req, res, url)) return;
     if (await refsPage(req, res, url)) return;
     if (req.method === 'GET' && (p === '/' || p === '/index.html')) return serveFile(res, [H('dashboard')], 'index.html') || send(res, 404, 'missing dashboard', 'text/plain');
     // P2-222: the dashboard as it was before the redesign, one click away (links both ways).

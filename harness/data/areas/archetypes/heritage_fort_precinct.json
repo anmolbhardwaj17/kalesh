@@ -11,6 +11,20 @@
  },
  "evidence": {
   "greenery.lawns": "sheet red_fort_surroundings 'Trees and planting': the green moat lawn between wall and road, short grass",
-  "props.barricades": "sheet red_fort_surroundings 'Typical clutter and wear': plenty of barricades; 'Boundaries': police barricades, yellow barricades across vendor and visitor lines"
+  "props.barricades": "sheet red_fort_surroundings 'Typical clutter and wear': plenty of barricades; 'Boundaries': police barricades, yellow barricades across vendor and visitor lines",
+  "buildings": "sheet red_fort_surroundings 'Buildings': across the road plain white 3 to 4 storey police and administrative blocks; inside a fort precinct the monument comes from the landmark registry and what else stands there is low administrative blocks, ticket offices and sheds (P2-121: the heritage zones of the district map; the owner-signed map design STAGE2_DISTRICTS.md 'Building types': heritage_fort_precinct, red sandstone walls, open ground, a market at the foot). Shares and the low floors are an estimate"
+ },
+ "buildings": {
+  "mix": {
+   "admin_block": 0.6,
+   "shed": 0.25,
+   "low_row_market": 0.15
+  },
+  "floors": {
+   "p10": 1,
+   "p50": 2,
+   "p90": 4
+  },
+  "ground_floor": "offices, ticket windows and guard rooms, a row of stalls at the foot of the wall"
  }
 }

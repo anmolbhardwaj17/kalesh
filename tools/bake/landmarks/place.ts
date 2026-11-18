@@ -151,6 +151,8 @@ export interface Placement {
   yawDeg: number | null;
   yawSource: string;
   frontKnown: boolean;
+  /** The front bearing an edit read from evidence, before it is laid on the footprint's axis; null without one (P2-121). */
+  frontBearingDeg: number | null;
   heightM: number | null;
   /** The stand-in shape of a structure: a gate or an arch has its passage, anything else is a block. */
   shape: 'block' | 'gate';
@@ -697,7 +699,7 @@ export function placeLandmarks(input: PlaceInput): PlaceResult {
     const hasMassing = body.length > 0 || parts > 0 || walls.length > 0;
     placements.push({
       id: e.id, name: e.name.en, tier: e.tier, mode, lat: e.lat, lon: e.lon, x: r3(at.x), z: r3(at.z), wx: r3(at.x + offset.x), wz: r3(at.z + offset.z), y: r3(pad ? pad.level : input.ground(at.x, at.z)),
-      yawDeg: e.orientation_deg, yawSource: e.orientation.source, frontKnown: e.orientation.front_known, heightM: e.height_m, massingHeightM: r1(massH), massingHeightFrom: massFrom,
+      yawDeg: e.orientation_deg, yawSource: e.orientation.source, frontKnown: e.orientation.front_known, frontBearingDeg: e.orientation.front_known && typeof e.orientation.front_bearing_deg === 'number' ? e.orientation.front_bearing_deg : null, heightM: e.height_m, massingHeightM: r1(massH), massingHeightFrom: massFrom,
       shape: /\b(arch|gate|darwaza)\b/i.test(`${e.type} ${e.kind.replace(/[=_]/g, ' ')} ${e.name.en}`) ? 'gate' : 'block',
       material: /historic=(castle|fort)/.test(e.kind) || e.area?.archetype === 'heritage_fort_precinct' ? 'landmark_red' : 'landmark',
       underground: !!e.underground, worship: !!e.worship, area: e.area ? { id: e.area.id, archetype: e.area.archetype } : null, style,

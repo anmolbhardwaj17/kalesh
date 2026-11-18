@@ -8,7 +8,8 @@
 // scales it to the bay (x) and the floor (y); a roof parapet module is MODULE_W wide and PARAPET_H high.
 // Custom data per instance: the building's wall colour and its wear (grime), packed as 0xRRGGBBWW.
 // Which walls: a wall that looks on a road gets every floor; a wall that looks on open ground or a yard gets its upper
-// floors only (the first to go when a tile is over its placement budget); a party wall gets nothing. Pure.
+// floors only (the first to go when a tile is over its placement budget), and its ground floor too where the type
+// stands back behind a lawn (plan.ts TypeSpec.setBack: a bungalow, a government block); a party wall gets nothing. Pure.
 import { rngFor } from '../rand.ts';
 import type { Rand } from '../rand.ts';
 import type { BuildingPlan, TypeSpec } from './plan.ts';
@@ -83,13 +84,14 @@ export function facadeOf(shell: GenShell, plan: BuildingPlan, view: ProfileView 
       const col = cols[c] as { gf: string; up: string; rail: boolean };
       for (let k = w.floor0; k < w.floor0 + w.floors; k++) {
         if (k === 0) {
-          if (ex !== 'street') continue;
+          // a type that stands back behind a lawn shows its ground floor to the open ground too (the first to go over the budget)
+          if (ex !== 'street' && !spec.setBack) continue;
           let part = col.gf;
           if (!door && c === Math.floor(w.bays / 2) && part !== 'gf_colonnade' && part !== 'gf_arcade') {
             part = 'gf_door';
             door = true;
           }
-          put(part, c, shell.groundY, plan.groundM / MODULE_H, 0);
+          put(part, c, shell.groundY, plan.groundM / MODULE_H, ex === 'street' ? 0 : 2);
         } else put(col.up, c, shell.groundY + plan.groundM + (k - 1) * plan.floorM, plan.floorM / MODULE_H, ex === 'street' ? 1 : 2);
       }
       if (ex === 'street' && plan.parapetM > 0 && col.rail && w.floor0 + w.floors >= plan.floors - (plan.roof === 'setback' ? 1 : 0)) {

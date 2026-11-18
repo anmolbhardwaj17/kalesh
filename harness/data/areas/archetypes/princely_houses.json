@@ -1,0 +1,87 @@
+{
+ "id": "princely_houses",
+ "kind": "archetype",
+ "confidence": "medium",
+ "sheet": "harness/design/areas/india_gate_kartavya_path.md; harness/design/areas/india_gate_kartavya_path_layout.md; harness/design/map/STAGE2_DISTRICTS.md",
+ "notes": "The ring of princely houses round the hexagon (P2-121). The five houses themselves are named landmarks of the registry (Hyderabad, Baroda, Patiala, Jaipur, Bikaner), built by the landmark kit; this archetype is the other buildings on their plots and between them.",
+ "buildings": {
+  "mix": {
+   "vista_block": 0.55,
+   "bungalow": 0.3,
+   "vista_lodge": 0.15
+  },
+  "floors": {
+   "p10": 1,
+   "p50": 2,
+   "p90": 3
+  },
+  "setback_m": [
+   30,
+   60
+  ],
+  "frontage_m": [
+   60,
+   140
+  ],
+  "ground_floor": "porticoes, verandas and offices behind a lawn",
+  "colours": [
+   "buff_sandstone",
+   "cream",
+   "white_render",
+   "red_sandstone"
+  ],
+  "materials": [
+   "buff sandstone",
+   "red sandstone bands",
+   "lime plaster"
+  ],
+  "balconies": "none: verandas and stone sunshades",
+  "roof": {
+   "water_tanks": 0.05,
+   "dish": 0.05
+  },
+  "roofline": "flat parapets with a balustrade; the domes belong to the named houses",
+  "wires": "none",
+  "upkeep": "kept"
+ },
+ "boundaries": {
+  "kinds": [
+   "low wall with iron railings and white gate piers",
+   "clipped hedge"
+  ],
+  "height_m": [
+   1.2,
+   2
+  ]
+ },
+ "greenery": {
+  "street_trees": "very_high",
+  "species": [
+   "jamun",
+   "neem",
+   "arjun",
+   "peepal",
+   "amaltas"
+  ],
+  "lawns": "very_high"
+ },
+ "props": {
+  "hoardings": "none",
+  "poles_and_wires": "none",
+  "parking_bays": "low"
+ },
+ "signs": {
+  "density": "rare",
+  "boards": "a name board at the gate"
+ },
+ "wear": 0.05,
+ "evidence": {
+  "buildings": "the owner-signed map design STAGE2_DISTRICTS.md 'Building types': princely_houses, domed sandstone houses in big forecourts (Hyderabad, Baroda, Patiala, Jaipur, Bikaner); area sheet layout study india_gate_kartavya_path_layout.md 'Blocks and floors' (one to three storeys with lawns: the princely houses) and 'Setbacks and frontages' (every building stands 30 m or more behind a wall or railing and a lawn); owner 2026-11-15 (P2-121): near India Gate the real area is Lutyens and princely Delhi (the princely houses, the Central Vista offices, bungalows behind hedges). Shares are an estimate",
+  "buildings.floors": "area sheet layout study india_gate_kartavya_path_layout.md 'Blocks and floors': one to three storeys with lawns (the princely houses); zone footprints of the pilot bake (zone_map.json summary.princely_houses): 1 zones, 20 ha, 111 footprints, median 114.8 m2, p90 513 m2; OSM levels n=1, p10 6, median 6, p90 6",
+  "boundaries": "area sheet layout study india_gate_kartavya_path_layout.md 'Setbacks and frontages': behind a wall or railing and a lawn; the road edge is lawn, hedge, footpath; mismatch 7 (institution compounds need walls, gates and lawns of their own)",
+  "greenery": "area sheet layout study india_gate_kartavya_path_layout.md 'Open space and trees': lawns everywhere, rows of trees (jamun and others), big canopy on the hexagon's outer edge (satellite); sheet india_gate_kartavya_path 'Trees and planting' (jamun, neem, arjun)",
+  "props": "sheet india_gate_kartavya_path 'What makes this area unlike the others': no shops, no wires, no hoardings; area sheet layout study india_gate_kartavya_path_layout.md 'Parking': parking inside the institution compounds",
+  "signs": "area sheet layout study india_gate_kartavya_path_layout.md 'Signage and shopfront style': almost no shop boards, official signs only",
+  "wear": "sheet india_gate_kartavya_path 'Typical clutter and wear': very clean, wear 0.0 to 0.03"
+ }
+}

@@ -875,6 +875,88 @@
         "lic": "CC BY 3.0",
         "title": "Kendujhar, Odisha, India - panoramio (58).jpg"
       }
+    ],
+    "lm_hyderabad_house": [
+      {
+        "file": "harness/design/reference/reality/lm_hyderabad_house/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Hyderabad_house_in_delhi_india.jpg",
+        "date": "2022-06-03",
+        "basis": "exif",
+        "author": "Gunjan Raj Giri",
+        "lic": "CC BY-SA 4.0",
+        "title": "Hyderabad house in delhi india.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/lm_hyderabad_house/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%A6_%E0%A6%B9%E0%A6%BE%E0%A6%89%E0%A6%9C_%E0%A7%A8.jpg",
+        "date": "2023-08-13",
+        "basis": "exif",
+        "author": "শরদিন্দু ভট্টাচার্য্য",
+        "lic": "CC BY-SA 4.0",
+        "title": "হায়দ্রাবাদ হাউজ ২.jpg"
+      }
+    ],
+    "lm_jaipur_house": [
+      {
+        "file": "harness/design/reference/reality/lm_jaipur_house/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Jaipur_House_2019_(1).jpg",
+        "date": "2019-09-05",
+        "basis": "exif",
+        "author": "Gryffindor",
+        "lic": "CC0",
+        "title": "Jaipur House 2019 (1).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/lm_jaipur_house/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Jaipur_House_2019_(3).jpg",
+        "date": "2019-09-05",
+        "basis": "exif",
+        "author": "Gryffindor",
+        "lic": "CC0",
+        "title": "Jaipur House 2019 (3).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/lm_jaipur_house/06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Jaipur_House_2019_(2).jpg",
+        "date": "2019-09-05",
+        "basis": "exif",
+        "author": "Gryffindor",
+        "lic": "CC0",
+        "title": "Jaipur House 2019 (2).jpg"
+      }
+    ],
+    "lm_baroda_house": [
+      {
+        "file": "harness/design/reference/reality/lm_baroda_house/03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Baroda_House.jpg",
+        "date": "2016-06-02",
+        "basis": "exif",
+        "author": "Ramesh lalwani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Baroda House.jpg"
+      }
+    ],
+    "lm_bikaner_house": [
+      {
+        "file": "harness/design/reference/reality/lm_bikaner_house/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Bikaner_House_2019_(1).jpg",
+        "date": "2019-09-07",
+        "basis": "exif",
+        "author": "Gryffindor",
+        "lic": "CC0",
+        "title": "Bikaner House 2019 (1).jpg"
+      }
+    ],
+    "lm_patiala_house": [
+      {
+        "file": "harness/design/reference/reality/lm_patiala_house/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Patiala_House_Courts.jpg",
+        "date": "2022-08-27",
+        "basis": "exif",
+        "author": "Ramesh lalwani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Patiala House Courts.jpg"
+      }
     ]
   }
 }

@@ -1,8 +1,10 @@
 // Edge blending of the area profiles (P2-009, DELHI_WORLD.md 10 EB1): the weight of every profile at a point.
 //
-// - Inside a drawn area, away from its edge, the area's profile has weight 1. In the ground the rules cover, the
-//   weight is shared by the archetypes of the 100 m rule cells around the point (a tent of 200 m, so the rule map has
-//   no step at a cell line).
+// - Inside a drawn area, away from its edge, the area's profile has weight 1. The ground in no drawn area follows the
+//   district zone map (P2-121, zonemap.ts ZoneField): the archetype of the point's zone, and across a belt of the map
+//   design (100 to 250 m) the archetypes of the two zones with weights that shift in a straight line. A data set
+//   without a zone map shares the weight between the archetypes of the 100 m rule cells around the point (a tent of
+//   200 m, so the rule map has no step at a cell line).
 // - Across the edge of a drawn area the weight of its profile falls in a straight line from 1 (one band depth inside)
 //   through 0.5 (on the line) to 0 (one band depth outside); what it gives up goes to the profile on the other side.
 //   So the mix changes in one direction across the band and never jumps at the line.
@@ -16,6 +18,7 @@
 import type { P2 } from '../geom.ts';
 import { cellKey, cellOf } from './rules.ts';
 import type { AreaIndex } from './profiles.ts';
+import type { ZoneField } from './zonemap.ts';
 
 export const BLEND = {
   /** Smallest band depth on each side of an edge (m). */
@@ -82,6 +85,8 @@ export class AreaSampler {
   private readonly cellM: number;
   private readonly fallback: string;
   private readonly reach: number;
+  /** The district zones (P2-121), null without a zone map. */
+  readonly zones: ZoneField | null;
 
   /** `seams`: the centre lines of the roads and the rail lines that count as seams (block metres). */
   constructor(index: AreaIndex, seams: readonly (readonly P2[])[]) {
@@ -132,6 +137,7 @@ export class AreaSampler {
     this.cells = index.cells;
     this.cellM = index.cellM;
     this.fallback = index.fallback;
+    this.zones = index.zones;
     this.reach = Math.max(BLEND.sideMinM, ...this.areas.map((a) => a.blend * BLEND.plainFactor)) + 1;
   }
 
@@ -178,7 +184,12 @@ export class AreaSampler {
   }
 
   /** The archetypes of the rule cells round a point with their tent weights (sum 1), or empty where no cell is. */
-  ruleMix(x: number, z: number): Map<string, number> {
+  ruleMix(x: number, z: number, strays = false): Map<string, number> {
+    // the district zone map decides where it has a zone (P2-121)
+    if (this.zones) {
+      const mix = this.zones.archetypeMix(x, z, strays);
+      if (mix.size) return mix;
+    }
     const h = BLEND.ruleTentM;
     const c = this.cellM;
     const out = new Map<string, number>();
@@ -199,8 +210,11 @@ export class AreaSampler {
     return out;
   }
 
-  /** The weight of every profile at a point: sorted by key, summing to 1. */
-  weightsAt(x: number, z: number): Weight[] {
+  /**
+   * The weight of every profile at a point: sorted by key, summing to 1. `strays`: for a building the map already
+   * has (not for a lot to cut): a zone whose archetype generates nothing gives its weight to its strays archetype.
+   */
+  weightsAt(x: number, z: number, strays = false): Weight[] {
     const home = this.areaAt(x, z);
     const out = new Map<string, number>();
     let others = 0;
@@ -228,7 +242,7 @@ export class AreaSampler {
         others += share;
       }
     }
-    const rule = this.ruleMix(x, z);
+    const rule = this.ruleMix(x, z, strays);
     if (home !== null) {
       if (!rule.size) toRule = 0;
       const sum = others + toRule;
@@ -266,6 +280,8 @@ export interface TransectSample {
   weights: Weight[];
   /** The change from the sample before (0 to 1). */
   step: number;
+  /** A seam of the zone map lies between this sample and the one before, or beside them (a wall, a rail line: a hard line by design). */
+  seam?: boolean;
 }
 
 export interface Transect {
@@ -274,7 +290,11 @@ export interface Transect {
   /** The drawn area whose edge it crosses: its profile's weight must only fall along the transect. */
   area: string;
   samples: TransectSample[];
+  /** The largest step between two samples with no seam of the zone map at them. */
   maxStep: number;
+  /** Steps at a seam (not counted in maxStep) and the largest of them. */
+  seamSteps: number;
+  maxSeamStep: number;
   /** The largest rise of the area's own weight between two samples (0 when it only falls). */
   maxRise: number;
   /** The area's weight at the first and the last sample. */
@@ -289,6 +309,8 @@ export function transect(sampler: AreaSampler, id: string, name: string, area: s
   const samples: TransectSample[] = [];
   let maxStep = 0;
   let maxRise = 0;
+  let seamSteps = 0;
+  let maxSeamStep = 0;
   const own = (w: readonly Weight[]): number => w.find((v) => v.key === `area:${area}`)?.w ?? 0;
   for (let k = 0; k <= n; k++) {
     const x = a.x + ((b.x - a.x) * k * stepM) / len;
@@ -297,8 +319,12 @@ export function transect(sampler: AreaSampler, id: string, name: string, area: s
     const prev = samples[samples.length - 1];
     const step = prev ? mixStep(prev.weights, weights) : 0;
     if (prev) maxRise = Math.max(maxRise, own(weights) - own(prev.weights));
-    maxStep = Math.max(maxStep, step);
-    samples.push({ at: k * stepM, x, z, weights, step });
+    const seam = !!prev && !!sampler.zones && sampler.zones.seamBetween(prev.x, prev.z, x, z);
+    if (seam) {
+      seamSteps++;
+      maxSeamStep = Math.max(maxSeamStep, step);
+    } else maxStep = Math.max(maxStep, step);
+    samples.push({ at: k * stepM, x, z, weights, step, ...(seam ? { seam } : {}) });
   }
-  return { id, name, area, samples, maxStep, maxRise, from: own(samples[0]?.weights ?? []), to: own(samples[samples.length - 1]?.weights ?? []) };
+  return { id, name, area, samples, maxStep, seamSteps, maxSeamStep, maxRise, from: own(samples[0]?.weights ?? []), to: own(samples[samples.length - 1]?.weights ?? []) };
 }

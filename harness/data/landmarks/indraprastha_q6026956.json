@@ -39,8 +39,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "low_density_compounds",
-    "archetype": "low_density_compounds"
+    "id": "open_land",
+    "archetype": "open_land"
   },
   "flags": [],
   "place": "ok",

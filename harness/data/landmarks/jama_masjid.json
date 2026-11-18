@@ -70,8 +70,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "old_city_dense",
-    "archetype": "old_city_dense"
+    "id": "heritage_fort_precinct",
+    "archetype": "heritage_fort_precinct"
   },
   "flags": [
     "position_checked_by_hand"

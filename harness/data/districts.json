@@ -111,5 +111,1468 @@
     {"id": "shahdara", "name": "Shahdara and Seelampur", "stage": "later", "block": "centre", "focus": true, "origin": {"lat": 28.673, "lon": 77.289}},
     {"id": "akshardham", "name": "Akshardham and the Games Village edge", "stage": "later", "block": "centre", "focus": true, "origin": {"lat": 28.6127, "lon": 77.2773}},
     {"id": "noida", "name": "Noida Sector 18 and Film City", "stage": "later", "block": "noida", "focus": true, "origin": {"lat": 28.57, "lon": 77.323}, "note": "a far block at factor 0.5 on its real bearing from India Gate, added to 'blocks' when the stage is planned"}
-  ]
+  ],
+  "bible": {
+    "_doc": "The district bible (P2-121; audit plan 2026-11-15, S14 and S15): per district of the final map its building set, plot pattern, street section, planting, prop recipe and target frame ids, as data. `sets` are the building sets: each takes zone and block types of the map design (`match`: regular expressions on the type text of harness/design/map/block_sheet.json and of the zones in harness/design/map/roads/districts/<ID>.json; the first set in list order that matches wins), names the archetype the generator follows there (harness/data/areas/archetypes/), `strays` (the archetype a building the map already has follows where the set's own archetype generates nothing), the kits that may stand there (game/world/kits/kits.json), landmark kit recipes, the plot pattern, the tree species that may be planted (tools/vegetation/model.ts ids) and the plot piece kinds that never stand there (tools/plots kinds). `areas`: the drawn areas of harness/data/areas/areas.geojson are a hand-made refinement over the zones; each lists the kits its own sheet-backed profile may draw, allowed beside the zone's kits where that profile has a weight. `districts`: one row per district; `building_set` lists the sets its zones and blocks resolve to (written by `node tools/bake/areas/zonemap.mjs --write`); `target_frames` are ids <district>.<light>.<nn> of harness/data/target_board.json (P2-143: the ids are reserved here and checked against the board once it exists). `pilot`: the districts the bake builds today; the other six are data until their act. `zone_overrides`: hand curation, a zone whose design type names the wrong set, with the reason. `markets`: the identity of each market block (trade, prop, activity); no two share a trade, a prop or an activity. `belt_m` and `district_belt_m`: the belt width where the design lists none. The zone-fit check (tools/bake/areas/zonefit.ts) fails a building, a plot piece or a tree that does not belong to the set of its zone. Tests: tools/bake/areas/zonemap.test.ts.",
+    "pilot": [
+      "PD",
+      "ST",
+      "CP",
+      "IT",
+      "RL",
+      "KG"
+    ],
+    "belt_m": 100,
+    "district_belt_m": 150,
+    "min_zone_ha": 4,
+    "sets": [
+      {
+        "id": "ceremonial_avenue",
+        "name": "Ceremonial avenue (Kartavya Path, the hexagon)",
+        "archetype": "ceremonial_avenue",
+        "strays": "lutyens_government",
+        "kits": [
+          "lutyens"
+        ],
+        "match": [
+          "^ceremonial_avenue"
+        ],
+        "plot_pattern": "No plots: lawn panels, canals and red gravel walks. The only buildings are low guard rooms and toilet blocks in the vista style.",
+        "planting": {
+          "species": [
+            "jamun",
+            "neem",
+            "arjun"
+          ],
+          "note": "Rows of large avenue trees along the lawns, nothing else."
+        },
+        "props": {
+          "never": [
+            "scrap",
+            "generator",
+            "sand_heap",
+            "bricks",
+            "mixer",
+            "site_hut",
+            "pit",
+            "rebar",
+            "cement_bags",
+            "earth_heap",
+            "pipes",
+            "trench",
+            "site_gate",
+            "site_sheet",
+            "site_mesh",
+            "fuel_canopy",
+            "fuel_kiosk",
+            "bins",
+            "auto",
+            "erick",
+            "taxi",
+            "stand_sign"
+          ],
+          "note": "Benches, lantern lamp posts, chain bollards and canal edges only. No yards, no fuel pumps, no stands."
+        },
+        "colour": "#9ccc65"
+      },
+      {
+        "id": "princely_houses",
+        "name": "Princely houses round the hexagon",
+        "archetype": "princely_houses",
+        "landmarks": [
+          "princely_house"
+        ],
+        "kits": [
+          "lutyens"
+        ],
+        "match": [
+          "^princely_houses"
+        ],
+        "plot_pattern": "One house to a plot of 1 to 3 ha, 30 m or more behind a lawn, a low wall with railings and gate piers on the road.",
+        "planting": {
+          "species": [
+            "jamun",
+            "neem",
+            "arjun",
+            "peepal",
+            "amaltas",
+            "gulmohar"
+          ],
+          "note": "Lawns to the road, big trees on the plot line, broad avenue crowns on the road."
+        },
+        "props": {
+          "never": [
+            "scrap",
+            "generator",
+            "sand_heap",
+            "bricks",
+            "mixer",
+            "site_hut",
+            "pit",
+            "rebar",
+            "cement_bags",
+            "earth_heap",
+            "pipes",
+            "trench",
+            "site_gate",
+            "site_sheet",
+            "site_mesh",
+            "fuel_canopy",
+            "fuel_kiosk",
+            "bins",
+            "stand_sign"
+          ],
+          "note": "Gates, guard huts, compound walls and hedges. No yards, no fuel pumps."
+        },
+        "colour": "#d4a24c"
+      },
+      {
+        "id": "lutyens_government",
+        "name": "Lutyens government blocks (Raisina, the Secretariat)",
+        "archetype": "lutyens_government",
+        "kits": [
+          "lutyens"
+        ],
+        "match": [
+          "^lutyens_government"
+        ],
+        "plot_pattern": "Long symmetrical blocks on big walled plots, forecourts, guarded gates. Nothing opens on the street.",
+        "planting": {
+          "species": [
+            "jamun",
+            "neem",
+            "arjun"
+          ],
+          "note": "Avenue trees on the road, lawns and clipped hedges inside the walls."
+        },
+        "props": {
+          "never": [
+            "scrap",
+            "generator",
+            "sand_heap",
+            "bricks",
+            "mixer",
+            "site_hut",
+            "pit",
+            "rebar",
+            "cement_bags",
+            "earth_heap",
+            "pipes",
+            "trench",
+            "site_gate",
+            "site_sheet",
+            "site_mesh",
+            "fuel_canopy",
+            "fuel_kiosk",
+            "bins",
+            "stand_sign",
+            "auto",
+            "erick"
+          ],
+          "note": "Sandstone walls, railings, gates, guard huts, police barricades."
+        },
+        "colour": "#c97b4a"
+      },
+      {
+        "id": "central_vista_offices",
+        "name": "Central Vista offices and institutes",
+        "archetype": "central_vista_offices",
+        "kits": [
+          "lutyens"
+        ],
+        "match": [],
+        "plot_pattern": "Office blocks of 4 to 7 floors and older institutes on walled plots of 1 to 2 ha, a few bungalows left between them.",
+        "planting": {
+          "species": [
+            "neem",
+            "jamun",
+            "arjun",
+            "peepal",
+            "rain_tree",
+            "amaltas",
+            "gulmohar"
+          ],
+          "note": "Old avenue trees on the road, lawns behind the walls."
+        },
+        "props": {
+          "never": [
+            "fuel_canopy",
+            "fuel_kiosk",
+            "scrap",
+            "stand_sign"
+          ],
+          "note": "Compound walls, gates, guard huts. Works sites are allowed behind sheets."
+        },
+        "colour": "#e0b989"
+      },
+      {
+        "id": "lutyens_bungalow",
+        "name": "Lutyens bungalows behind hedges",
+        "archetype": "lutyens_bungalow",
+        "kits": [
+          "lutyens"
+        ],
+        "match": [
+          "^lutyens_bungalow"
+        ],
+        "plot_pattern": "One white bungalow to a plot of 0.5 to 1.5 ha, 15 to 40 m behind a hedge and a gate, staff quarters at the back.",
+        "planting": {
+          "species": [
+            "neem",
+            "jamun",
+            "arjun",
+            "peepal",
+            "amaltas",
+            "gulmohar"
+          ],
+          "note": "One species to an avenue, a tree tunnel over the road, hedges on every plot line."
+        },
+        "props": {
+          "never": [
+            "scrap",
+            "generator",
+            "sand_heap",
+            "bricks",
+            "mixer",
+            "site_hut",
+            "pit",
+            "rebar",
+            "cement_bags",
+            "earth_heap",
+            "pipes",
+            "trench",
+            "site_gate",
+            "site_sheet",
+            "site_mesh",
+            "fuel_canopy",
+            "fuel_kiosk",
+            "bins",
+            "stand_sign",
+            "auto",
+            "erick"
+          ],
+          "note": "Hedges, gates, guard huts, white walls. No yards, no stands, no fuel pumps."
+        },
+        "colour": "#7cb342"
+      },
+      {
+        "id": "walled_compounds",
+        "name": "Walled compounds (clubs, army land, farmhouses)",
+        "archetype": "low_density_compounds",
+        "kits": [
+          "lutyens",
+          "office",
+          "gali"
+        ],
+        "match": [
+          "^low_density_compounds",
+          "^army ",
+          "^farmhouse belt"
+        ],
+        "plot_pattern": "Low buildings well inside big walled plots. The player sees the wall, the gate and the tree tops.",
+        "planting": {
+          "species": [
+            "neem",
+            "jamun",
+            "peepal",
+            "arjun",
+            "amaltas",
+            "gulmohar",
+            "rain_tree"
+          ],
+          "note": "Tall trees inside the wall, bougainvillea over it."
+        },
+        "props": {
+          "never": [
+            "fuel_canopy",
+            "fuel_kiosk",
+            "scrap",
+            "stand_sign"
+          ],
+          "note": "Long walls, big gates, guard huts."
+        },
+        "colour": "#aed581"
+      },
+      {
+        "id": "colonial_cbd",
+        "name": "Colonial centre (Connaught Place)",
+        "archetype": "commercial_midrise",
+        "kits": [
+          "colonnade",
+          "office",
+          "bazaar"
+        ],
+        "match": [
+          "^colonial_cbd"
+        ],
+        "plot_pattern": "Curved two-storey colonnaded blocks with radial roads between them. The Middle Circle side is the back. Outside the circles the plots are office blocks.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal",
+            "gulmohar",
+            "jamun",
+            "amaltas",
+            "rain_tree",
+            "arjun"
+          ],
+          "note": "Trees in the park and on the Outer Circle. None under the colonnades."
+        },
+        "props": {
+          "never": [
+            "canal_edge"
+          ],
+          "note": "Parking bands, bins, generators at the back, railings round the park."
+        },
+        "colour": "#f5e6a8"
+      },
+      {
+        "id": "commercial_midrise",
+        "name": "Commercial mid-rise (Janpath, Daryaganj, Barakhamba Road)",
+        "archetype": "commercial_midrise",
+        "kits": [
+          "office",
+          "bazaar",
+          "market"
+        ],
+        "match": [
+          "^commercial_midrise",
+          "^stepwell between towers",
+          "^glass towers",
+          "^service lane behind towers",
+          "^malls and hotels",
+          "^unfinished sectors",
+          "^industrial sheds"
+        ],
+        "plot_pattern": "Blocks of 4 to 12 floors on plots of 600 to 3,000 m2, offices over shops, parking on the plot.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal",
+            "gulmohar",
+            "jamun",
+            "amaltas",
+            "rain_tree",
+            "arjun"
+          ],
+          "note": "Street trees in pits in the footpath, few and big."
+        },
+        "props": {
+          "never": [
+            "canal_edge",
+            "chain"
+          ],
+          "note": "Parked cars and two-wheelers, bins, generators, compound walls."
+        },
+        "colour": "#b0bec5"
+      },
+      {
+        "id": "institutional_offices",
+        "name": "Institutional offices (ITO, press row, the courts)",
+        "archetype": "institutional_offices",
+        "kits": [
+          "office",
+          "gali",
+          "hardware"
+        ],
+        "match": [
+          "^institutional",
+          "^hospital \\(backdrop\\)",
+          "^airport terminal front"
+        ],
+        "plot_pattern": "Big set-back blocks of 4 to 12 floors on walled plots of 1 ha or more, gates and guard huts, hawkers at the gate.",
+        "planting": {
+          "species": [
+            "neem",
+            "rain_tree",
+            "peepal",
+            "jamun",
+            "gulmohar",
+            "amaltas",
+            "arjun"
+          ],
+          "note": "Old rain trees and neem on the road, a continuous canopy."
+        },
+        "props": {
+          "never": [
+            "canal_edge",
+            "chain"
+          ],
+          "note": "Brick or sandstone walls with gates, guard huts, police barricades, parked cars."
+        },
+        "colour": "#90a4ae"
+      },
+      {
+        "id": "government_quarters",
+        "name": "Government quarters and colony houses",
+        "archetype": "government_quarters",
+        "kits": [
+          "gali",
+          "office"
+        ],
+        "match": [
+          "^government (quarters|flats)",
+          "^colony houses"
+        ],
+        "plot_pattern": "Rows of two to four storey flats and small houses on a colony grid, low walls, a park in the middle.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal",
+            "jamun",
+            "gulmohar",
+            "amaltas",
+            "arjun",
+            "rain_tree"
+          ],
+          "note": "A tree to every house front, a colony park."
+        },
+        "props": {
+          "never": [
+            "canal_edge",
+            "chain"
+          ],
+          "note": "Low walls with gates, parked two-wheelers, water tanks."
+        },
+        "colour": "#ffcc80"
+      },
+      {
+        "id": "old_city_bazaar",
+        "name": "Old city bazaar",
+        "archetype": "old_city_bazaar",
+        "kits": [
+          "bazaar",
+          "hardware",
+          "gali",
+          "hotel",
+          "office",
+          "colonnade",
+          "market"
+        ],
+        "match": [
+          "^old_city_bazaar",
+          "^old gate, parts market"
+        ],
+        "plot_pattern": "Plots 3 to 6 m wide and 15 to 30 m deep, wall to wall, 3 to 5 floors, a shop on every front. Katras and courts behind.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal"
+          ],
+          "note": "Almost no trees: one old peepal or neem at a chowk."
+        },
+        "props": {
+          "never": [
+            "bench",
+            "lamp_lantern",
+            "canal_edge",
+            "hedge"
+          ],
+          "note": "Parked two-wheelers and handcarts. Never lawn furniture, never a hedge."
+        },
+        "colour": "#e4572e"
+      },
+      {
+        "id": "old_city_lanes",
+        "name": "Old city lanes",
+        "archetype": "old_city_dense",
+        "kits": [
+          "gali",
+          "bazaar",
+          "hardware"
+        ],
+        "match": [
+          "^old_city_lanes"
+        ],
+        "plot_pattern": "Lanes 2 to 4 m wide, plots of 40 to 150 m2 wall to wall, havelis round courtyards, roofs that link.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal"
+          ],
+          "note": "A tree only in a courtyard or at a lane bend."
+        },
+        "props": {
+          "never": [
+            "bench",
+            "lamp_lantern",
+            "canal_edge",
+            "hedge"
+          ],
+          "note": "Parked two-wheelers. Never lawn furniture, never a hedge."
+        },
+        "colour": "#b5651d"
+      },
+      {
+        "id": "basti",
+        "name": "Basti",
+        "archetype": "old_city_dense",
+        "kits": [
+          "gali",
+          "bazaar",
+          "hardware"
+        ],
+        "match": [
+          "^basti"
+        ],
+        "plot_pattern": "One and two storey brick and tin rooms on plots of 15 to 40 m2 round shared courtyards and a hand pump. Stand-in until its own area pass.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal",
+            "babul"
+          ],
+          "note": "One big shade tree at the pump."
+        },
+        "props": {
+          "never": [
+            "bench",
+            "lamp_lantern",
+            "canal_edge",
+            "hedge"
+          ],
+          "note": "Hand pumps, cots, water drums. Stand-in props until its own pass."
+        },
+        "colour": "#8d6e63"
+      },
+      {
+        "id": "urban_village",
+        "name": "Urban village",
+        "archetype": "old_city_dense",
+        "kits": [
+          "gali",
+          "bazaar",
+          "hardware"
+        ],
+        "match": [
+          "^urban village(?! bazaar)"
+        ],
+        "plot_pattern": "Old village plots built up four floors, lanes of 2 to 3 m. Data only until its act.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal"
+          ],
+          "note": "A tree at the village chowk."
+        },
+        "props": {
+          "never": [
+            "bench",
+            "lamp_lantern",
+            "canal_edge",
+            "hedge"
+          ],
+          "note": "Parked two-wheelers. Data only until its act."
+        },
+        "colour": "#a1887f"
+      },
+      {
+        "id": "hotel_strip",
+        "name": "Hotel strip",
+        "archetype": "hotel_strip",
+        "kits": [
+          "hotel",
+          "bazaar",
+          "office"
+        ],
+        "match": [
+          "^hotel_strip",
+          "^hotel towers"
+        ],
+        "plot_pattern": "Hotels of 3 to 6 floors on plots 6 to 12 m wide, wall to wall, a shop or a travel desk below.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal"
+          ],
+          "note": "Few trees: one at a lane mouth."
+        },
+        "props": {
+          "never": [
+            "bench",
+            "lamp_lantern",
+            "canal_edge",
+            "hedge"
+          ],
+          "note": "Parked two-wheelers and autos, bins. No lawn furniture."
+        },
+        "colour": "#ec407a"
+      },
+      {
+        "id": "heritage_fort_precinct",
+        "name": "Heritage fort precinct",
+        "archetype": "heritage_fort_precinct",
+        "kits": [
+          "office",
+          "hardware",
+          "market"
+        ],
+        "match": [
+          "^heritage_fort_precinct",
+          "^heritage precinct"
+        ],
+        "plot_pattern": "Fort walls and open ground. The monument comes from the landmark registry. Around it only low administrative blocks and sheds.",
+        "planting": {
+          "species": [
+            "neem",
+            "gulmohar",
+            "babul",
+            "peepal",
+            "jamun"
+          ],
+          "note": "Lawns to the wall, trees on the road side."
+        },
+        "props": {
+          "never": [
+            "fuel_canopy",
+            "fuel_kiosk",
+            "scrap"
+          ],
+          "note": "Barricades, ticket booths, parked buses, benches."
+        },
+        "colour": "#a4533b"
+      },
+      {
+        "id": "ruins_park",
+        "name": "Ruins and heritage gardens",
+        "archetype": "ridge_and_parks",
+        "strays": "heritage_fort_precinct",
+        "kits": [
+          "office",
+          "hardware",
+          "market"
+        ],
+        "match": [
+          "^ruins",
+          "^heritage",
+          "^memorial lawns",
+          "^stepwell",
+          "^landmark:",
+          "^edge landmark"
+        ],
+        "plot_pattern": "No plots: stone ruins and monuments in lawn or scrub, behind a wall or railing with one gate.",
+        "planting": {
+          "species": [
+            "neem",
+            "babul",
+            "peepal",
+            "jamun",
+            "amaltas",
+            "arjun",
+            "gulmohar"
+          ],
+          "note": "Old trees on lawn, scrub at the edges."
+        },
+        "props": {
+          "never": [
+            "scrap",
+            "generator",
+            "sand_heap",
+            "bricks",
+            "mixer",
+            "site_hut",
+            "pit",
+            "rebar",
+            "cement_bags",
+            "earth_heap",
+            "pipes",
+            "trench",
+            "site_gate",
+            "site_sheet",
+            "site_mesh",
+            "fuel_canopy",
+            "fuel_kiosk"
+          ],
+          "note": "Railings, a ticket booth, benches. No yards."
+        },
+        "colour": "#bcaaa4"
+      },
+      {
+        "id": "transit",
+        "name": "Transit (stations, bus terminals, forecourts)",
+        "archetype": "rail_land",
+        "kits": [
+          "hardware",
+          "colonnade",
+          "gali",
+          "office"
+        ],
+        "match": [
+          "^transit",
+          "^station edge"
+        ],
+        "plot_pattern": "One big station building on a forecourt with ranks, canopies and parking. Walls along the tracks.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal"
+          ],
+          "note": "A few big trees on the forecourt."
+        },
+        "props": {
+          "never": [
+            "canal_edge",
+            "hedge"
+          ],
+          "note": "Taxi and auto ranks, stand signs, railings, bins, barricades."
+        },
+        "colour": "#7d6b91"
+      },
+      {
+        "id": "rail_land",
+        "name": "Rail land",
+        "archetype": "rail_land",
+        "kits": [
+          "hardware",
+          "colonnade",
+          "gali",
+          "office"
+        ],
+        "match": [
+          "^rail_land"
+        ],
+        "plot_pattern": "Tracks, sheds, yards and walls. No street frontage.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal",
+            "babul"
+          ],
+          "note": "Scrub and a few trees along the wall."
+        },
+        "props": {
+          "never": [
+            "bench",
+            "lamp_lantern",
+            "canal_edge",
+            "hedge"
+          ],
+          "note": "Walls, sheds, scrap, signal huts."
+        },
+        "colour": "#9e9e9e"
+      },
+      {
+        "id": "mixed_midrise",
+        "name": "Mixed mid-rise",
+        "archetype": "mixed_midrise",
+        "kits": [
+          "gali",
+          "office",
+          "bazaar"
+        ],
+        "match": [
+          "^mixed_midrise"
+        ],
+        "plot_pattern": "Plots of 50 to 200 m2, 4 to 6 floors one lane apart, shops on the main road fronts.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal",
+            "gulmohar"
+          ],
+          "note": "A tree where a lane widens."
+        },
+        "props": {
+          "never": [
+            "canal_edge",
+            "chain"
+          ],
+          "note": "Parked two-wheelers and cars, water tanks, bins."
+        },
+        "colour": "#2a9d8f"
+      },
+      {
+        "id": "hospital_campus",
+        "name": "Hospital campus",
+        "archetype": "institutional_offices",
+        "kits": [
+          "office",
+          "gali",
+          "hardware"
+        ],
+        "match": [
+          "^hospital campus"
+        ],
+        "plot_pattern": "Hospital blocks behind gates, a pavement of waiting families, medicine shops across the road. Data only until its act.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal",
+            "jamun"
+          ],
+          "note": "Big shade trees over the waiting pavement."
+        },
+        "props": {
+          "never": [
+            "canal_edge",
+            "chain"
+          ],
+          "note": "Gates, queues, bins. Data only until its act."
+        },
+        "colour": "#bc4749"
+      },
+      {
+        "id": "government_colony_market",
+        "name": "Market rows and malls",
+        "archetype": "commercial_midrise",
+        "kits": [
+          "market",
+          "office",
+          "bazaar"
+        ],
+        "match": [
+          "^covered market",
+          "^street market",
+          "^malls on",
+          "^low market court",
+          "^urban village bazaar"
+        ],
+        "plot_pattern": "Low market rows of one or two floors round a court or along a road, stalls under trees. Data only until its act.",
+        "planting": {
+          "species": [
+            "neem",
+            "peepal",
+            "jamun",
+            "gulmohar"
+          ],
+          "note": "Stalls under big trees."
+        },
+        "props": {
+          "never": [
+            "canal_edge",
+            "chain"
+          ],
+          "note": "Stalls, parked two-wheelers, bins. Data only until its act."
+        },
+        "colour": "#ffb74d"
+      },
+      {
+        "id": "parks_and_gardens",
+        "name": "Parks and gardens",
+        "archetype": "ridge_and_parks",
+        "strays": "low_density_compounds",
+        "kits": [
+          "lutyens",
+          "office",
+          "gali"
+        ],
+        "match": [
+          "^park",
+          "^golf",
+          "^underground market under a park"
+        ],
+        "plot_pattern": "No plots: lawn, paths and trees behind a railing or a wall.",
+        "planting": {
+          "species": [
+            "neem",
+            "jamun",
+            "peepal",
+            "arjun",
+            "amaltas",
+            "gulmohar",
+            "rain_tree"
+          ],
+          "note": "Grouped trees on lawn."
+        },
+        "props": {
+          "never": [
+            "scrap",
+            "generator",
+            "sand_heap",
+            "bricks",
+            "mixer",
+            "site_hut",
+            "pit",
+            "rebar",
+            "cement_bags",
+            "earth_heap",
+            "pipes",
+            "trench",
+            "site_gate",
+            "site_sheet",
+            "site_mesh",
+            "fuel_canopy",
+            "fuel_kiosk"
+          ],
+          "note": "Railings, benches, a gate. No yards."
+        },
+        "colour": "#66bb6a"
+      },
+      {
+        "id": "ridge_forest",
+        "name": "Ridge forest",
+        "archetype": "ridge_and_parks",
+        "strays": "low_density_compounds",
+        "kits": [
+          "lutyens",
+          "office",
+          "gali"
+        ],
+        "match": [
+          "^ridge"
+        ],
+        "plot_pattern": "No plots: thorn forest on red rock, one road, old walls.",
+        "planting": {
+          "species": [
+            "babul",
+            "neem",
+            "amaltas",
+            "peepal",
+            "jamun"
+          ],
+          "note": "Thorn scrub and keekar, no avenue trees."
+        },
+        "props": {
+          "never": [
+            "bench",
+            "lamp_lantern",
+            "chain",
+            "canal_edge",
+            "fuel_canopy",
+            "fuel_kiosk"
+          ],
+          "note": "A boundary wall, a gate, nothing else."
+        },
+        "colour": "#386641"
+      },
+      {
+        "id": "riverside",
+        "name": "Riverside",
+        "archetype": "open_land",
+        "strays": "low_density_compounds",
+        "kits": [
+          "lutyens",
+          "office",
+          "gali"
+        ],
+        "match": [
+          "^riverside"
+        ],
+        "plot_pattern": "No plots: fields, nurseries, the bund and its road, boats at the ghat.",
+        "planting": {
+          "species": [
+            "babul",
+            "neem",
+            "peepal",
+            "jamun",
+            "arjun"
+          ],
+          "note": "Scrub on the bund, a few big trees at a ghat."
+        },
+        "props": {
+          "never": [
+            "lamp_lantern",
+            "chain",
+            "canal_edge",
+            "hedge"
+          ],
+          "note": "Dirt tracks, pump huts, boats."
+        },
+        "colour": "#80cbc4"
+      },
+      {
+        "id": "open_ground",
+        "name": "Open ground (airfields, interchanges, the racecourse)",
+        "archetype": "open_land",
+        "strays": "low_density_compounds",
+        "kits": [
+          "lutyens",
+          "office",
+          "gali"
+        ],
+        "match": [
+          "^open_land",
+          "^airfield",
+          "^airport (airside|approach)",
+          "^interchange",
+          "^iron bridge",
+          "^highway strip",
+          "^state border post"
+        ],
+        "plot_pattern": "No plots: open ground behind a wall or a fence, with a few low buildings.",
+        "planting": {
+          "species": [
+            "neem",
+            "babul",
+            "peepal",
+            "jamun",
+            "arjun",
+            "gulmohar",
+            "amaltas"
+          ],
+          "note": "Grass, scrub and a few trees along the wall."
+        },
+        "props": {
+          "never": [
+            "canal_edge",
+            "lamp_lantern"
+          ],
+          "note": "Walls and fences."
+        },
+        "colour": "#cfd8dc"
+      }
+    ],
+    "districts": {
+      "PD": {
+        "name": "Purani Dilli",
+        "building_set": [
+          "commercial_midrise",
+          "institutional_offices",
+          "old_city_bazaar",
+          "old_city_lanes",
+          "heritage_fort_precinct",
+          "transit",
+          "riverside"
+        ],
+        "plot_pattern": "Narrow deep plots wall to wall: 3 to 6 m of front, 15 to 30 m deep, 3 to 5 floors. Katras and haveli courts behind the fronts. The fort and the mosque stand in open ground.",
+        "street_section": "Bazaar street 8 to 14 m from shutter to shutter with no kerb, lanes 2 to 4 m, galis under 2 m. Only Netaji Subhash Marg and the ring are wide roads with medians.",
+        "planting": "Almost none in the walled city: one old peepal or neem at a chowk. Lawns only at the fort moat and the gardens by the Town Hall.",
+        "prop_recipe": "Handcarts, sacks, parked two-wheelers, stacked boards, wires across the street, steel shutters, barricades at the fort.",
+        "target_frames": [
+          "PD.day.01",
+          "PD.evening.01",
+          "PD.night.01"
+        ]
+      },
+      "ST": {
+        "name": "Station",
+        "building_set": [
+          "government_quarters",
+          "old_city_bazaar",
+          "old_city_lanes",
+          "basti",
+          "hotel_strip",
+          "transit",
+          "rail_land"
+        ],
+        "plot_pattern": "Hotel and shop plots 6 to 12 m wide, wall to wall, 3 to 6 floors. Railway quarters in rows behind walls. The station on its forecourt.",
+        "street_section": "Bazaar street 9 to 12 m with hotel signs on both sides, lanes of 3 to 4 m, the forecourt with ranks, GB Road as a main road with shuttered fronts.",
+        "planting": "Few trees: a tamarind or a neem at a lane bend, old trees in the railway colonies.",
+        "prop_recipe": "Hotel signs, neon, autos and taxis in ranks, porters barrows, hardware goods on the pavement, parked two-wheelers.",
+        "target_frames": [
+          "ST.day.01",
+          "ST.night.01"
+        ]
+      },
+      "CP": {
+        "name": "Connaught Place",
+        "building_set": [
+          "colonial_cbd",
+          "commercial_midrise",
+          "institutional_offices",
+          "parks_and_gardens"
+        ],
+        "plot_pattern": "Curved colonnaded blocks in two rings with radial roads. Outside the circles: office towers and institutes on plots of 0.3 to 1 ha.",
+        "street_section": "Inner Circle with a parking band and a footpath strip under the colonnade, Outer Circle with four lanes each way, radials of 18 to 24 m, service lanes on the Middle Circle.",
+        "planting": "The park in the middle, big trees on the Outer Circle and the radials, none under the colonnades.",
+        "prop_recipe": "Parked cars in the bands, pavement stalls on Janpath, railings round the park, bins, generators at the back, Metro gates.",
+        "target_frames": [
+          "CP.day.01",
+          "CP.evening.01",
+          "CP.night.01"
+        ]
+      },
+      "IT": {
+        "name": "ITO and the riverfront",
+        "building_set": [
+          "central_vista_offices",
+          "institutional_offices",
+          "government_quarters",
+          "heritage_fort_precinct",
+          "ruins_park",
+          "riverside"
+        ],
+        "plot_pattern": "Big walled plots of 1 ha and more with set-back blocks of 4 to 12 floors. Courts, press buildings, stadiums and exhibition grounds. The bund and the memorials on the river side.",
+        "street_section": "Main roads of 30 to 45 m with medians and service lanes, flyovers at ITO, the Ring Road on the bund.",
+        "planting": "Old rain trees and neem in a continuous canopy on the main roads, lawns at the memorials.",
+        "prop_recipe": "Boundary walls with gates and guard huts, hawkers at the gates, police barricades, bus shelters, parked cars inside the plots.",
+        "target_frames": [
+          "IT.day.01",
+          "IT.evening.01"
+        ]
+      },
+      "RL": {
+        "name": "Raisina and Lutyens",
+        "building_set": [
+          "ceremonial_avenue",
+          "princely_houses",
+          "lutyens_government",
+          "central_vista_offices",
+          "lutyens_bungalow",
+          "walled_compounds",
+          "institutional_offices",
+          "government_colony_market",
+          "parks_and_gardens",
+          "ridge_forest",
+          "open_ground"
+        ],
+        "plot_pattern": "One building to a big plot. Bungalows on 0.5 to 1.5 ha behind hedges, princely houses on 1 to 3 ha behind lawns, government blocks on walled plots, the vista as lawn.",
+        "street_section": "Avenues of 25 to 35 m: two carriageways or one wide road, a footpath, a verge and a hedge or wall on each side. Roundabouts every 400 to 600 m. Kartavya Path is a walk between lawns and canals.",
+        "planting": "One species to an avenue as a tree tunnel (neem, jamun, arjun, peepal, amaltas). Lawns and hedges on every plot line. Rows of jamun along the vista.",
+        "prop_recipe": "Hedges, gates, guard huts, white walls, police barricades, chain bollards and lantern lamp posts on the vista. No shop boards, no hoardings, no wires, no stands.",
+        "target_frames": [
+          "RL.day.01",
+          "RL.evening.01",
+          "RL.night.01"
+        ]
+      },
+      "KG": {
+        "name": "Kashmere Gate",
+        "building_set": [
+          "commercial_midrise",
+          "institutional_offices",
+          "old_city_bazaar",
+          "transit",
+          "rail_land",
+          "parks_and_gardens",
+          "riverside"
+        ],
+        "plot_pattern": "The bus terminal and the old station on their forecourts, a parts market in old city plots, college and church compounds behind walls, the river side as open ground.",
+        "street_section": "Wide roads under the flyover stack, Lothian Road with colonial fronts, the Ring Road along the river.",
+        "planting": "Old trees in the college and church compounds and in Qudsia Bagh, scrub on the river side.",
+        "prop_recipe": "Bus bays, ranks, railings, parts stacked on the pavement, parked two-wheelers, boats at the ghat.",
+        "target_frames": [
+          "KG.day.01",
+          "KG.evening.01"
+        ]
+      },
+      "JP": {
+        "name": "Jamna paar",
+        "building_set": [
+          "basti",
+          "ruins_park",
+          "mixed_midrise",
+          "riverside",
+          "open_ground"
+        ],
+        "plot_pattern": "Plots of 50 to 200 m2 built 4 to 6 floors one lane apart, a market road under the Metro viaduct, fields and a basti on the floodplain. Data only until its act.",
+        "street_section": "Vikas Marg under the viaduct, lanes of 3 to 6 m, dirt tracks on the river bed.",
+        "planting": "A tree where a lane widens, big peepals on the floodplain, fields.",
+        "prop_recipe": "Coaching boards, water tanks, parked two-wheelers, vegetable carts, hand pumps in the basti.",
+        "target_frames": [
+          "JP.day.01",
+          "JP.evening.01"
+        ]
+      },
+      "SS": {
+        "name": "South spine",
+        "building_set": [
+          "institutional_offices",
+          "government_quarters",
+          "old_city_lanes",
+          "ruins_park",
+          "transit",
+          "rail_land",
+          "hospital_campus",
+          "government_colony_market",
+          "open_ground"
+        ],
+        "plot_pattern": "Hospital campuses behind gates, colonies of government flats with market rows, the tomb gardens, the station. Data only until its act.",
+        "street_section": "The Ring Road arc and Aurobindo Marg with service lanes, colony roads, the Barapullah deck.",
+        "planting": "Big shade trees over the hospital pavements, colony trees, the tomb gardens.",
+        "prop_recipe": "Queues and waiting families at the hospital gates, market stalls under trees, murals on flats.",
+        "target_frames": [
+          "SS.day.01",
+          "SS.night.01"
+        ]
+      },
+      "HM": {
+        "name": "Hauz Khas and Mehrauli",
+        "building_set": [
+          "walled_compounds",
+          "institutional_offices",
+          "government_quarters",
+          "urban_village",
+          "ruins_park",
+          "government_colony_market",
+          "parks_and_gardens",
+          "ridge_forest"
+        ],
+        "plot_pattern": "Urban villages built up four floors on old plots, ruins in parks, forest, farmhouses behind high walls. Data only until its act.",
+        "street_section": "Village lanes of 2 to 3 m, Aurobindo Marg and MG Road as main roads, forest tracks.",
+        "planting": "Forest and scrub, deer park trees, bougainvillea over the farmhouse walls.",
+        "prop_recipe": "Fairy lights and boards in the village lanes, flower stalls, wedding gates, forest gates.",
+        "target_frames": [
+          "HM.day.01",
+          "HM.night.01"
+        ]
+      },
+      "AR": {
+        "name": "Airport road",
+        "building_set": [
+          "walled_compounds",
+          "institutional_offices",
+          "urban_village",
+          "hotel_strip",
+          "open_ground"
+        ],
+        "plot_pattern": "The terminal on its forecourt, hotel blocks, a strip of budget hotels, army land behind white walls, the airfield behind its wall. Data only until its act.",
+        "street_section": "NH-48 with service roads, the cloverleaf, the terminal ramps.",
+        "planting": "Trees along the white walls, grass on the airfield, scrub on the approach land.",
+        "prop_recipe": "Neon hotel names, taxi ranks, crash barriers, white walls with gates.",
+        "target_frames": [
+          "AR.day.01",
+          "AR.night.01"
+        ]
+      },
+      "GG": {
+        "name": "Gurugram",
+        "building_set": [
+          "commercial_midrise",
+          "government_quarters",
+          "government_colony_market",
+          "parks_and_gardens",
+          "open_ground"
+        ],
+        "plot_pattern": "Glass towers on podiums with wide service roads, mall fronts in a row, half-built sectors, colony houses behind gates. Data only until its act.",
+        "street_section": "The expressway with service roads, the Metro over the mall road, dirt roads in the unfinished sectors.",
+        "planting": "Planted medians and palms at the towers, bare ground in the unfinished sectors.",
+        "prop_recipe": "Delivery bikes, guard booths, tanker yards, liquor shops at the border, tower cranes.",
+        "target_frames": [
+          "GG.day.01",
+          "GG.night.01"
+        ]
+      },
+      "RG": {
+        "name": "The Ridge",
+        "building_set": [
+          "walled_compounds",
+          "government_quarters",
+          "ruins_park",
+          "mixed_midrise",
+          "parks_and_gardens",
+          "ridge_forest"
+        ],
+        "plot_pattern": "No plots: thorn forest on rock, three ruins, a garden and a polo ground, quarters and a hospital at the east edge. Data only until its act.",
+        "street_section": "One forest road of two lanes with no street lights, lay-bys on rock.",
+        "planting": "Keekar and thorn scrub on red rock. No avenue trees.",
+        "prop_recipe": "A boundary wall, forest gates, a board at each ruin, nothing else.",
+        "target_frames": [
+          "RG.day.01",
+          "RG.night.01"
+        ]
+      }
+    },
+    "zone_overrides": {
+      "RL/Z-NORTH": {
+        "set": "central_vista_offices",
+        "why": "The design types it institutional (hotels, institutes and offices). North of Kartavya Path this ground holds the Central Vista office blocks and institutes (layout study india_gate_kartavya_path_layout.md pins 18 and 19, owner 2026-11-15: the Central Vista offices), so it takes the sandstone office set; the 250 m belts to Connaught Place carry the change to plain offices."
+      },
+      "IT/Z-COURT": {
+        "set": "central_vista_offices",
+        "why": "The design types it institutional_offices (courts). This ground is the east side of the hexagon: Patiala House, the stadium, the Supreme Court on Tilak Marg, all low sandstone and plaster government buildings in lawns. Plain office slabs of up to 12 floors stood over India Gate there (owner 2026-11-15: near India Gate only princely houses, government blocks and bungalows), so it takes the sandstone office set; the 150 m district belt carries the change to the ITO offices."
+      },
+      "RL/Z-PAND": {
+        "set": "lutyens_bungalow",
+        "why": "The design types it government quarters and colony houses. Pandara Road and the colony beside the hexagon are low white government houses in gardens behind hedges; the quarters set draws flats with the old city house kit, which is the look the owner rejected near India Gate (2026-11-15), so it takes the bungalow set."
+      }
+    },
+    "markets": {
+      "PD-01": {
+        "trade": "radios and phone repair",
+        "prop": "phone stall counters under the fort wall",
+        "activity": "the auto stand and the first sight of the fort"
+      },
+      "PD-02": {
+        "trade": "cloth and sweets",
+        "prop": "bolts of cloth and sweet shop trays",
+        "activity": "cycle rickshaw fares on the walking street"
+      },
+      "PD-03": {
+        "trade": "old banks and jewellers",
+        "prop": "bank boards and iron safes",
+        "activity": "the witness shop watch"
+      },
+      "PD-04": {
+        "trade": "spices, wholesale",
+        "prop": "sacks of spice and porters",
+        "activity": "collect the debt through the crowd"
+      },
+      "PD-05": {
+        "trade": "wedding trim and silver",
+        "prop": "tinsel garlands and jewellers scales",
+        "activity": "gali cricket and the band master chain"
+      },
+      "PD-07": {
+        "trade": "paper, wedding cards and brass",
+        "prop": "brass pots stacked to the first floor",
+        "activity": "the gali shortcut and the tunnel mouth"
+      },
+      "PD-09": {
+        "trade": "night food",
+        "prop": "tandoors and kebab grills",
+        "activity": "night fares after midnight"
+      },
+      "PD-10": {
+        "trade": "flea market stalls",
+        "prop": "stalls on the mosque steps",
+        "activity": "the Sunday market on the open ground"
+      },
+      "PD-11": {
+        "trade": "books and small presses",
+        "prop": "books laid out on the pavement",
+        "activity": "the Sunday book market and the cinema"
+      },
+      "ST-02": {
+        "trade": "hardware and pumps",
+        "prop": "pipes and motors on the pavement",
+        "activity": "none on purpose (respect rule)"
+      },
+      "ST-03": {
+        "trade": "backpacker lodging and money changers",
+        "prop": "the neon tangle and the gate arch",
+        "activity": "touts and travel desk jobs"
+      },
+      "CP-01": {
+        "trade": "showrooms under the colonnade",
+        "prop": "the big flag and the colonnade",
+        "activity": "laps of the circle"
+      },
+      "CP-02": {
+        "trade": "cinema and bangles",
+        "prop": "the cinema marquee",
+        "activity": "the foot subways under the road"
+      },
+      "CP-04": {
+        "trade": "phones and electronics",
+        "prop": "the sunken dome and stair mouths",
+        "activity": "the phone unlock and the car park chase"
+      },
+      "CP-05": {
+        "trade": "pavement clothes and handicraft stalls",
+        "prop": "stalls under the neem tree",
+        "activity": "the driver home stand"
+      },
+      "KG-02": {
+        "trade": "motor parts",
+        "prop": "engines and tyres stacked at the gate",
+        "activity": "the Metro interchange fares"
+      },
+      "RL-03": {
+        "trade": "cafes and bookshops",
+        "prop": "the U-shaped court and its car park",
+        "activity": "rich client jobs"
+      },
+      "SS-02": {
+        "trade": "craft and covered food market",
+        "prop": "the thatched gate of the haat",
+        "activity": "craft stall errands"
+      },
+      "SS-03": {
+        "trade": "street clothes",
+        "prop": "clothes hung from the banyan",
+        "activity": "haggling with college crowds"
+      },
+      "SS-04": {
+        "trade": "rose petals and attar",
+        "prop": "baskets of rose petals",
+        "activity": "Thursday night qawwali as atmosphere"
+      },
+      "HM-04": {
+        "trade": "flowers",
+        "prop": "flower stalls and the tomb on the mound",
+        "activity": "the bus stand fares"
+      },
+      "GG-03": {
+        "trade": "dark kitchens and tea",
+        "prop": "fifty parked delivery bikes",
+        "activity": "delivery runs"
+      },
+      "GG-04": {
+        "trade": "mall brands",
+        "prop": "mall fronts under the Metro",
+        "activity": "mall mile fares"
+      },
+      "RG-02": {
+        "trade": "temple flowers",
+        "prop": "flower stalls under the statue",
+        "activity": "the edge landmark stamp"
+      }
+    },
+    "areas": {
+      "chandni_chowk_galis": {
+        "kits": [
+          "gali",
+          "bazaar"
+        ],
+        "why": "sheet chandni_chowk_galis: havelis and shop houses of the galis"
+      },
+      "chandni_chowk_main": {
+        "kits": [
+          "bazaar",
+          "office",
+          "gali"
+        ],
+        "why": "sheet chandni_chowk_main: bazaar blocks, a few commercial blocks and havelis"
+      },
+      "cp_inner_circle": {
+        "kits": [
+          "colonnade",
+          "office"
+        ],
+        "why": "sheet cp_inner_circle: the white colonnaded blocks"
+      },
+      "cp_outer_circle": {
+        "kits": [
+          "colonnade",
+          "office"
+        ],
+        "why": "sheet cp_outer_circle: colonnaded blocks meeting office towers"
+      },
+      "gb_road_ajmeri_gate": {
+        "kits": [
+          "hardware",
+          "bazaar",
+          "office",
+          "colonnade"
+        ],
+        "why": "sheet gb_road_ajmeri_gate: trade rows, shop houses, the station colonnade"
+      },
+      "india_gate_kartavya_path": {
+        "kits": [
+          "lutyens"
+        ],
+        "why": "sheet india_gate_kartavya_path and the owner 2026-11-15: only the pale Lutyens and Central Vista style in the precinct"
+      },
+      "ito": {
+        "kits": [
+          "office",
+          "hardware"
+        ],
+        "why": "sheet ito: government and media slab blocks, sheds in the compounds"
+      },
+      "janpath": {
+        "kits": [
+          "market",
+          "office",
+          "bazaar"
+        ],
+        "why": "sheet janpath: low market rows under office blocks"
+      },
+      "jantar_mantar": {
+        "kits": [
+          "office"
+        ],
+        "why": "sheet jantar_mantar: government blocks and office towers"
+      },
+      "paharganj_station": {
+        "kits": [
+          "hotel",
+          "bazaar",
+          "office",
+          "colonnade",
+          "gali"
+        ],
+        "why": "sheet paharganj_station: hotel stacks over shops, the station concourse, haveli fragments"
+      },
+      "red_fort_surroundings": {
+        "kits": [
+          "office",
+          "bazaar",
+          "hardware"
+        ],
+        "why": "sheet red_fort_surroundings: administrative blocks and old shops across the road"
+      }
+    }
+  }
 }

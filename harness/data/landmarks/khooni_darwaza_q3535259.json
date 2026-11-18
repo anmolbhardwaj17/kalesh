@@ -50,8 +50,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "open_land",
-    "archetype": "open_land"
+    "id": "institutional_offices",
+    "archetype": "institutional_offices"
   },
   "flags": [],
   "place": "ok",

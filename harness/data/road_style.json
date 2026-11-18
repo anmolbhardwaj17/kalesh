@@ -13,7 +13,13 @@
     "commercial_midrise": { "wear": 0.55, "paint": 0.6, "kerb": "black_yellow", "kerb_share": 0.3 },
     "mixed_midrise": { "wear": 0.6, "paint": 0.5 },
     "industrial": { "wear": 0.75, "paint": 0.35 },
-    "rail_land": { "wear": 0.7, "paint": 0.3 }
+    "rail_land": { "wear": 0.7, "paint": 0.3 },
+    "lutyens_bungalow": { "wear": 0.2, "paint": 0.85, "kerb": "black_yellow", "kerb_share": 0.5 },
+    "lutyens_government": { "wear": 0.2, "paint": 0.9, "kerb": "black_yellow", "kerb_share": 0.5 },
+    "princely_houses": { "wear": 0.2, "paint": 0.9, "kerb": "black_yellow", "kerb_share": 0.5 },
+    "central_vista_offices": { "wear": 0.3, "paint": 0.8, "kerb": "black_yellow", "kerb_share": 0.5 },
+    "government_quarters": { "wear": 0.5, "paint": 0.5 },
+    "hotel_strip": { "wear": 0.8, "paint": 0.2, "drains": 0.5 }
   },
   "areas": {
     "ito": { "wear": 0.7, "paint": 0.8, "kerb": "black_yellow", "kerb_share": 0.9 },
@@ -40,6 +46,6 @@
     "chandni_chowk_galis": "sheet chandni_chowk_galis 'Road surface and markings': patched concrete, stone setts or asphalt, wet patches, no markings; a drainage channel runs down one side",
     "paharganj_station": "sheet paharganj_station 'Road surface and markings': Main Bazaar patched asphalt or concrete with no lane lines, DB Gupta Road painted dashes, faded lines under the flyover; low broken concrete kerbs, no markings",
     "gb_road_ajmeri_gate": "sheet gb_road_ajmeri_gate 'Road surface and markings': patched grey asphalt, few readable markings; raised stone kerb painted black and yellow in segments at the forecourt",
-    "archetypes": "estimates for ground in no drawn area, from the nearest sheet of the same archetype (old city from the Chandni Chowk sheets, colonial_cbd from CP, ceremonial_avenue from Kartavya Path, institutional_offices from ITO)"
+    "archetypes": "estimates for ground in no drawn area, from the nearest sheet of the same archetype (old city from the Chandni Chowk sheets, colonial_cbd from CP, ceremonial_avenue from Kartavya Path, institutional_offices from ITO). The zones of the district map (P2-121): the Lutyens, princely and Central Vista zones from the India Gate and Jantar Mantar sheets (good grey asphalt, clear lines, black and yellow kerbs on the avenues), the hotel strip from the Paharganj sheet, the quarters between the offices and the old city"
   }
 }

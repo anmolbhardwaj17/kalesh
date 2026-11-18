@@ -8,6 +8,7 @@ const KitBuild := preload("res://world/landmarks/kit_build.gd")
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const LandmarkModel := preload("res://world/landmarks/landmark_model.gd")
+const PrincelyHouse := preload("res://world/landmarks/recipes/princely_house.gd")
 
 var t
 var tree: SceneTree
@@ -33,6 +34,12 @@ static func cases() -> Array:
 		{"id": "cp_circle", "tier": "hero", "height": 11.5, "yaw": 0.0, "kit": {"recipe": "cp_circle", "sectors": [
 			{"r0": 140.0, "r1": 215.0, "a0": 10.0, "a1": 55.0, "base": 1.0, "band": "inner"},
 			{"r0": 250.0, "r1": 300.0, "a0": 200.0, "a1": 240.0, "base": 2.0, "band": "outer"}]}},
+		# P2-121: a princely house on a butterfly plan (two wings that meet at a hall), front to the south
+		{"id": "baroda_house", "tier": "signature", "height": 15.0, "yaw": 180.0, "kit": {"recipe": "princely_house",
+			"body": [[[-10, -12], [10, -12], [12, 0], [34, 14], [28, 24], [8, 12], [0, 16], [-8, 12], [-28, 24], [-34, 14], [-12, 0]]],
+			"house": {"hall": [0, -2], "hallR": 10.0, "frontDeg": 180.0, "frontM": 18.0}}},
+		{"id": "bikaner_house", "tier": "signature", "height": 12.0, "yaw": 0.0, "kit": {"recipe": "princely_house",
+			"body": [[[-20, -10], [20, -10], [20, 10], [-20, 10]]], "house": {"hall": [0, 0], "hallR": 10.0, "frontDeg": 0.0, "frontM": 10.0}}},
 	]
 
 
@@ -73,6 +80,61 @@ static func _wound_right(parts: Dictionary) -> float:
 				if geo.dot(n[idx[i]] + n[idx[i + 1]] + n[idx[i + 2]]) > 0.0:
 					good += 1
 	return float(good) / maxf(1.0, all)
+
+
+## P2-121 rounds 1 and 2: Baroda House's portico stood off its narrow, slanted front bay (a beam on two free columns,
+## a plank into the sky) and its dome's drum hung over the parapet; a test of the portico's frame alone passed while
+## the built beam floated. The stand-in now has no porch, and this test reads the built mesh of every level of the five
+## baked houses (and the fixtures): every vertex stands within 0.15 m of the house body's plan (wall panes are proud by
+## less), none below its foot, and over the parapet only the dome stack, within its lip, inside the walls by 0.5 m.
+func test_every_princely_part_stands_on_the_house_body() -> void:
+	var houses: Array = []
+	for lm: Dictionary in cases():
+		if str(lm.kit.recipe) == "princely_house":
+			houses.append(lm)
+	var baked := {}
+	for dir in ["res://world/tiles_frame/", "res://world/tiles/"]:
+		var txt := FileAccess.get_file_as_string(dir + "landmarks.json")
+		if txt == "":
+			continue
+		var doc: Variant = JSON.parse_string(txt)
+		if not doc is Dictionary:
+			continue
+		for lm: Dictionary in (doc as Dictionary).get("landmarks", []):
+			if lm.get("kit") is Dictionary and str(lm.kit.get("recipe", "")) == "princely_house" and not baked.has(lm.id):
+				baked[lm.id] = true
+				houses.append(lm)
+	t.ok(baked.size() == 5, "the five princely houses are in the baked landmark file (%s)" % ", ".join(baked.keys()))
+	for lm: Dictionary in houses:
+		var ring := PrincelyHouse._ring(lm.kit)
+		var house: Dictionary = lm.kit.get("house", {})
+		var hall_a: Array = house.get("hall", [0.0, 0.0])
+		var hall := Vector2(float(hall_a[0]), float(hall_a[1]))
+		var a := deg_to_rad(float(house.get("frontDeg", 180.0)))
+		var f := Vector2(sin(a), -cos(a))
+		var dome := PrincelyHouse.dome_spot(ring, hall, f, float(house.get("hallR", 6.0)), float(house.get("frontM", 6.0)))
+		var st: Dictionary = PrincelyHouse.STYLES.get(str(lm.id), PrincelyHouse.PLAIN)
+		var r := KitBuild.build(lm)
+		var wall_h := float(r.heightM)
+		var lip := float(dome.r) * 1.06
+		t.ok(PrincelyHouse._clearance(ring, dome.c) >= lip + 0.49, "%s: the dome's lip (%.1f m) is 0.5 m or more inside the walls" % [lm.id, lip])
+		for lod in (r.levels as Array).size():
+			var off_plan := 0.0
+			var low := 0.0
+			var over := 0.0
+			var n := 0
+			for part: String in r.levels[lod].parts:
+				for k: String in r.levels[lod].parts[part]:
+					for v: Vector3 in (r.levels[lod].parts[part][k][Mesh.ARRAY_VERTEX] as PackedVector3Array):
+						n += 1
+						var q := Vector2(v.x, v.z)
+						off_plan = maxf(off_plan, -PrincelyHouse._clearance(ring, q))
+						low = minf(low, v.y)
+						if v.y > wall_h + 0.01:
+							over = maxf(over, q.distance_to(dome.c) - lip if st.dome else 99.0)
+			t.ok(n > 0 and off_plan <= 0.15, "%s level %d: every part on the house body (farthest %.2f m out of the plan, 0.15 at most)" % [lm.id, lod, off_plan])
+			t.ok(low >= -0.01, "%s level %d: nothing under the foot (%.2f m)" % [lm.id, lod, low])
+			t.ok(over <= 0.05, "%s level %d: over the parapet only the dome stack (%.2f m past its lip)" % [lm.id, lod, over])
 
 
 func test_parts_keep_their_outline_and_wind_right() -> void:

@@ -29,7 +29,7 @@ import type { InfillResult } from './infill.ts';
 import { checkFootprints } from './oddshapes.ts';
 import type { OddResult } from './oddshapes.ts';
 import { FLOOR_M, TYPES, applyVariety, draftParcel, finishParcel, shareFloors, signature } from './plan.ts';
-import type { BuildingPlan, Draft, PlanFootprint } from './plan.ts';
+import type { BuildingPlan, BuildingType, Draft, PlanFootprint } from './plan.ts';
 import { buildIndex } from './profiles.ts';
 import type { AreaData } from './profiles.ts';
 import { buildShell } from './shellgen.ts';
@@ -69,6 +69,8 @@ export interface ParcelInput {
   outline: readonly P2[];
   /** Block metres to world metres. */
   offset: P2;
+  /** Building type to the kit that draws it (game/world/kits/kits.json `types`), for the zone map's kit rule (P2-121). */
+  kitOf?: Readonly<Record<string, string>>;
 }
 
 export interface ParcelLine {
@@ -275,8 +277,28 @@ export function generateCity(plan: ParcelPlan, ground: (x: number, z: number) =>
   // plans: the profile of each parcel, the floor draws shared out tile by tile, then the rest
   const draftsBy = new Map<string, { tx: number; tz: number; list: Draft[] }>();
   const drafts: Draft[] = [];
+  // the zone map's kit rule (P2-121): the building types whose kit may stand at a point, by the sets with a weight there
+  const zones = sampler.zones;
+  const kitOf = plan.input.kitOf;
+  const allowCache = new Map<string, ReadonlySet<BuildingType>>();
+  const allowAt = (x: number, z: number): ReadonlySet<BuildingType> | null => {
+    if (!zones || !kitOf) return null;
+    const sets = zones.setsAt(x, z);
+    if (!sets.length) return null;
+    const key = sets.join('|');
+    let a = allowCache.get(key);
+    if (!a) {
+      const kits = new Set(sets.flatMap((s) => zones.map.sets[s]?.kits ?? []));
+      allowCache.set(key, (a = new Set((Object.keys(TYPES) as BuildingType[]).filter((t) => kits.has(kitOf[t] ?? '')))));
+    }
+    return a;
+  };
   for (const p of parcels) {
-    const d = draftParcel(p, sampler.weightsAt(p.centre.x, p.centre.z), views, fallbackView);
+    // a building the map has where the zone generates nothing follows the zone's strays archetype, never a far profile
+    const stray = zones?.strayKey(p.centre.x, p.centre.z);
+    const own = zones?.zoneAt(p.centre.x, p.centre.z);
+    const home = (stray ? views.get(stray) : undefined) ?? (own ? views.get(`rule:${own.archetype}`) : undefined);
+    const d = draftParcel(p, sampler.weightsAt(p.centre.x, p.centre.z, true), views, home && home.mix.length ? home : fallbackView, allowAt(p.centre.x, p.centre.z));
     drafts.push(d);
     const id = tileId(p.tx, p.tz);
     let g = draftsBy.get(id);

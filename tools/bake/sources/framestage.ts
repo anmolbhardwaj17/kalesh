@@ -67,6 +67,8 @@ import { writeElevation } from './elevationio.ts';
 import { bakeFrameEdges } from './frameedges.ts';
 import { writeFrameTiles } from './frametiles.ts';
 import { oneAccess, oneLaneInput, readCitySide, runContentBuild, runContentGround, runContentMassing, runMeshExtras } from './framecontent.ts';
+import { roadLock } from '../frame/roadlock.ts';
+import type { RoadRecord } from '../frame/roadlock.ts';
 import type { ContentGround, MeshExtras } from './framecontent.ts';
 import { runFrameGround } from './frameground.ts';
 import { writeLanes } from './lanesio.ts';
@@ -193,7 +195,12 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
   const pilotShaBefore = Object.fromEntries(pilotFiles.map((f) => [path.basename(f), sha(f)]));
   const pilotGraph = readJson<RepairedGraph>(pilotFiles[0] as string);
   const pilotIndex = readJson<TileIndex>(path.join(pilotTiles, 'index.json'));
-  check([{ id: 'FRAME-01.pilot_bake', ok: pilotIndex.bakeHash === network.pilotBake, detail: pilotIndex.bakeHash === network.pilotBake ? `the ${def.joins} stage files are of bake ${pilotIndex.bakeHash}, the bake the final road map was checked against` : `the ${def.joins} stage is bake ${pilotIndex.bakeHash}; the final road map was checked against ${network.pilotBake}` }]);
+  // the roads must be the signed roads: the same tile bake, or (after a rebake of buildings, plots or planting,
+  // P2-121) road files that are byte for byte the signed bake's (harness/data/pilot_roads.json)
+  const roadFile = path.join(root, 'harness', 'data', 'pilot_roads.json');
+  const accessFile = path.join(pilotTiles, 'access.json');
+  const lock = roadLock(fs.existsSync(roadFile) ? readJson<RoadRecord>(roadFile) : null, network.pilotBake, pilotIndex.bakeHash, { ...pilotShaBefore, ...(fs.existsSync(accessFile) ? { 'access.json': sha(accessFile) } : {}) });
+  check([{ id: 'FRAME-01.pilot_bake', ok: lock.ok, detail: lock.detail }]);
   // the pilot's stage files must be one bake's: a repaired graph left by another run (a `--stage repair` bake with other
   // overrides, as the test kit made until P2-191) is another road map than the one the final road map's stitch read
   const signed: SignedPilot = { strips: readJson<{ strips: SignedPilot['strips'] }>(pilotFiles[1] as string).strips, heights: readJson<{ strips: SignedPilot['heights'] }>(pilotFiles[2] as string).strips };

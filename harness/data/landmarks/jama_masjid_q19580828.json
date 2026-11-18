@@ -49,8 +49,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "ridge_and_parks",
-    "archetype": "ridge_and_parks"
+    "id": "old_city_bazaar",
+    "archetype": "old_city_bazaar"
   },
   "flags": [],
   "place": "ok",

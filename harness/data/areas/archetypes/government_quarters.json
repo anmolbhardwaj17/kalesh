@@ -1,0 +1,73 @@
+{
+ "id": "government_quarters",
+ "kind": "archetype",
+ "confidence": "low",
+ "sheet": "harness/design/map/STAGE2_DISTRICTS.md",
+ "notes": "Railway and government quarters and colony houses (P2-121): rows of low flats and small houses behind low walls. No area sheet yet: values are from the map design and the footprints, and stay low confidence until an area pass.",
+ "buildings": {
+  "mix": {
+   "flats_block": 0.6,
+   "house": 0.3,
+   "admin_block": 0.1
+  },
+  "floors": {
+   "p10": 2,
+   "p50": 3,
+   "p90": 4
+  },
+  "setback_m": [
+   3,
+   10
+  ],
+  "frontage_m": [
+   10,
+   30
+  ],
+  "ground_floor": "flat doors and small front yards behind a low wall",
+  "colours": [
+   "cream_yellow",
+   "cream",
+   "white_render",
+   "faded_pink"
+  ],
+  "materials": [
+   "painted plaster",
+   "brick"
+  ],
+  "upkeep": "mixed"
+ },
+ "boundaries": {
+  "kinds": [
+   "low brick wall with a gate"
+  ],
+  "height_m": [
+   1,
+   1.5
+  ]
+ },
+ "greenery": {
+  "street_trees": "high",
+  "species": [
+   "neem",
+   "peepal",
+   "jamun",
+   "gulmohar"
+  ]
+ },
+ "props": {
+  "hoardings": "low"
+ },
+ "signs": {
+  "density": "low"
+ },
+ "wear": 0.35,
+ "evidence": {
+  "buildings": "the owner-signed map design: zone types \"government quarters (railway colonies)\", \"government quarters and presses\" and \"government quarters, theatres, colleges\" of the district files ST and IT, and STAGE2_DISTRICTS.md 'Building types' (a colony of flats). Shares, colours and setback are estimates until an area sheet",
+  "buildings.floors": "two to four storey flats (the owner-signed map design: a colony of flats); zone footprints of the pilot bake (zone_map.json summary.government_quarters): 3 zones, 232 ha, 2167 footprints, median 62.8 m2, p90 473 m2; OSM levels n=44, p10 2, median 5, p90 18; the tall OSM tags are the hospital and college towers inside the zones, not the quarters",
+  "boundaries": "the owner-signed transition table of STAGE2_DISTRICTS.md (CP to Station: white colonnades give way to railway quarters and walls); the wall height is an estimate",
+  "greenery": "OSM tree rows and parks inside the railway colonies of the pilot extract (natural=tree_row, leisure=park in zones ST/Z-RLY and ST/Z-MINTO); the species are the common colony trees, an estimate",
+  "props": "the owner-signed map design: a colony behind walls has few hoardings (an estimate until an area sheet)",
+  "signs": "the owner-signed map design: quarters carry block numbers, not shop boards (an estimate until an area sheet)",
+  "wear": "an estimate between the offices (0.1, sheet jantar_mantar) and the old city (0.8, archetype old_city_dense): owner rule that nothing is basic, so it is revisited in its area pass"
+ }
+}

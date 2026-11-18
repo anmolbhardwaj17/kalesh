@@ -39,8 +39,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "open_land",
-    "archetype": "open_land"
+    "id": "heritage_fort_precinct",
+    "archetype": "heritage_fort_precinct"
   },
   "flags": [
     "position_checked_by_hand",

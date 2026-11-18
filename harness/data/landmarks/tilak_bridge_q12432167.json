@@ -39,8 +39,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "mixed_midrise",
-    "archetype": "mixed_midrise"
+    "id": "government_quarters",
+    "archetype": "government_quarters"
   },
   "flags": [
     "position_checked_by_hand",

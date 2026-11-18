@@ -11,7 +11,18 @@
    "painted plaster"
   ],
   "wires": "very_high",
-  "upkeep": "worn"
+  "upkeep": "worn",
+  "mix": {
+   "bazaar_block": 0.45,
+   "shop_house": 0.3,
+   "trade_row": 0.15,
+   "haveli": 0.1
+  },
+  "floors": {
+   "p10": 3,
+   "p50": 4,
+   "p90": 5
+  }
  },
  "house_railings": {
   "gate_and_window_grilles": {
@@ -43,6 +54,8 @@
   "house_railings.gate_and_window_grilles": "sheet chandni_chowk_main 'Boundaries', paharganj_station 'Boundaries' (shutters in many colours, iron gates), gb_road_ajmeri_gate 'Boundaries' (rolled shutters on every ground floor)",
   "props": "sheet chandni_chowk_main 'Buildings' (hoardings), paharganj_station 'Street lamps' (lit roof hoardings) and 'Typical clutter and wear' (wires), gb_road_ajmeri_gate 'Typical clutter and wear' (hoardings, shop boards, cable bundles)",
   "signs.density": "sheet chandni_chowk_main 'Buildings' (signboard clusters), paharganj_station 'Buildings' (signs stacked on every floor), gb_road_ajmeri_gate 'Buildings' (painted boards on every shopfront)",
-  "greenery": "sheet chandni_chowk_main 'Trees and planting': few trees, a couple of large trees at the ends; paharganj_station 'Trees and planting': very little, a few peepal or neem at corners"
+  "greenery": "sheet chandni_chowk_main 'Trees and planting': few trees, a couple of large trees at the ends; paharganj_station 'Trees and planting': very little, a few peepal or neem at corners",
+  "buildings.mix": "sheet chandni_chowk_main 'Buildings' (continuous 3 to 5 storey bazaar blocks, shops on every frontage) and sheet gb_road_ajmeri_gate 'Buildings' (hardware and parts shops at street level, long runs of shuttered fronts), for the bazaar zones of the district map that no drawn area covers (P2-121); the owner-signed map design STAGE2_DISTRICTS.md 'Building types': old_city_bazaar, 3 to 4 storeys wall to wall, shops below. Shares are an estimate",
+  "buildings.floors": "sheet chandni_chowk_main 'Buildings': 3 to 5 storeys; sheet gb_road_ajmeri_gate 'Buildings': three to five storeys"
  }
 }

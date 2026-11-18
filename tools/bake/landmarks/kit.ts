@@ -16,7 +16,7 @@ import { mainAxis } from './orient.ts';
 import type { PlaceFootprint, Placement } from './place.ts';
 import { partHeight, simplifyRing } from './massing.ts';
 
-export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid' | 'war_memorial';
+export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid' | 'war_memorial' | 'princely_house';
 
 /** The landmarks the kit builds, by registry id (the pilot heroes, Jama Masjid as a signature, the India Gate canopy). */
 export const KIT_RECIPES: Readonly<Record<string, KitRecipe>> = {
@@ -27,6 +27,13 @@ export const KIT_RECIPES: Readonly<Record<string, KitRecipe>> = {
   jama_masjid: 'jama_masjid',
   // P2-021: the concentric rings of the National War Memorial in the C-Hexagon (layout study mismatch 5)
   national_war_memorial_q17747063: 'war_memorial',
+  // P2-121: the princely houses round the C-Hexagon, named by the owner (landmark_list.json): one recipe builds each
+  // on its own footprint (the butterfly plans of the map), with its dome over the hall and its portico on the front
+  hyderabad_house: 'princely_house',
+  baroda_house: 'princely_house',
+  patiala_house: 'princely_house',
+  jaipur_house: 'princely_house',
+  bikaner_house: 'princely_house',
 };
 /** A marker this close to the War Memorial's centre (the eternal flame of Amar Jawan Jyoti) is built by its kit (m). */
 const WAR_MEMORIAL_SHARED_M = 25;
@@ -80,6 +87,77 @@ export interface KitInput {
   /** A ring landmark (the War Memorial): the ground round its centre by radius, m from its foot (the median of 24
    * bearings, the lowest), so its rings sit on the ground the bake made. */
   rings?: { r: number; y: number; lo: number }[];
+  /**
+   * A princely house (P2-121): the middle of its hall (the point of the footprint farthest from its outline, where the
+   * dome stands) and the radius of the circle that fits there, the compass bearing its entrance front faces (the
+   * registry's front bearing, not snapped to the footprint's axis: a butterfly plan has no one axis) and how far the
+   * front wall stands from the hall's middle along that bearing (m).
+   */
+  house?: { hall: XZ; hallR: number; frontDeg: number; frontM: number };
+}
+
+/** The point inside a ring farthest from its outline (to `step` m) and its distance to the outline. */
+export function hallOf(ring: readonly P2[], step = 0.5): { x: number; z: number; r: number } {
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minZ = Infinity;
+  let maxZ = -Infinity;
+  for (const p of ring) {
+    minX = Math.min(minX, p.x);
+    maxX = Math.max(maxX, p.x);
+    minZ = Math.min(minZ, p.z);
+    maxZ = Math.max(maxZ, p.z);
+  }
+  const edgeDist = (x: number, z: number): number => {
+    let best = Infinity;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const a = ring[j] as P2;
+      const b = ring[i] as P2;
+      const dx = b.x - a.x;
+      const dz = b.z - a.z;
+      const l2 = dx * dx + dz * dz;
+      const t = l2 > 0 ? Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / l2)) : 0;
+      best = Math.min(best, Math.hypot(x - a.x - dx * t, z - a.z - dz * t));
+    }
+    return best;
+  };
+  let best = { x: (minX + maxX) / 2, z: (minZ + maxZ) / 2, r: -1 };
+  let cell = Math.max(step, Math.max(maxX - minX, maxZ - minZ) / 40);
+  let box = { minX, maxX, minZ, maxZ };
+  // a coarse grid, then finer grids round the best point
+  for (let pass = 0; pass < 6; pass++) {
+    for (let x = box.minX; x <= box.maxX + 1e-9; x += cell) {
+      for (let z = box.minZ; z <= box.maxZ + 1e-9; z += cell) {
+        if (!pointInRing({ x, z }, ring)) continue;
+        const r = edgeDist(x, z);
+        if (r > best.r + 1e-9) best = { x, z, r };
+      }
+    }
+    if (cell <= step) break;
+    box = { minX: best.x - cell, maxX: best.x + cell, minZ: best.z - cell, maxZ: best.z + cell };
+    cell = Math.max(step, cell / 4);
+  }
+  return best;
+}
+
+/** How far a ring's outline stands from a point inside it along a compass bearing (the first crossing: the wall of the hall itself, not a wing beyond a forecourt; m). */
+export function frontDistance(ring: readonly P2[], from: P2, bearingDeg: number): number {
+  const a = (bearingDeg * Math.PI) / 180;
+  const dx = Math.sin(a);
+  const dz = -Math.cos(a);
+  let near = Infinity;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const p = ring[j] as P2;
+    const q = ring[i] as P2;
+    const ex = q.x - p.x;
+    const ez = q.z - p.z;
+    const den = dx * ez - dz * ex;
+    if (Math.abs(den) < 1e-9) continue;
+    const t = ((p.x - from.x) * ez - (p.z - from.z) * ex) / den;
+    const u = ((p.x - from.x) * dz - (p.z - from.z) * dx) / den;
+    if (t > 0 && u >= 0 && u <= 1) near = Math.min(near, t);
+  }
+  return Number.isFinite(near) ? near : 0;
 }
 
 /** Radii the War Memorial's ground is read at (m): its rings, kerbs and walls (recipes/war_memorial.gd). */
@@ -138,6 +216,13 @@ export function outsideWall(c: P2, p: Pick<Placement, 'x' | 'z' | 'walls'>): boo
   return Math.hypot(c.x - p.x, c.z - p.z) > Math.hypot(foot.x - p.x, foot.z - p.z);
 }
 const WALL_PIECE_M = 20;
+
+/** The hall and the front of a princely house, m from the landmark's position. */
+function houseOf(ring: readonly P2[], p: Pick<Placement, 'x' | 'z' | 'yawDeg' | 'frontBearingDeg'>): NonNullable<KitInput['house']> {
+  const hall = hallOf(ring);
+  const frontDeg = p.frontBearingDeg ?? p.yawDeg ?? 180;
+  return { hall: [r2(hall.x - p.x), r2(hall.z - p.z)], hallR: r2(hall.r), frontDeg: r2(frontDeg), frontM: r2(frontDistance(ring, hall, frontDeg)) };
+}
 
 /** Compass bearing (0 north = -z, 90 east) of a point around an origin. */
 export const compassOf = (dx: number, dz: number): number => ((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360;
@@ -227,6 +312,7 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
       blocks,
       sectors,
       ...(recipe === 'war_memorial' ? { rings: groundRings(p.x, p.z, WAR_MEMORIAL_RADII, at, y0) } : {}),
+      ...(recipe === 'princely_house' && axisRing ? { house: houseOf(axisRing, p) } : {}),
     });
   }
   return { inputs, takenParts, builtBy };

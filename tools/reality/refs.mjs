@@ -51,6 +51,12 @@ export const QUERIES = {
   infra_fly_t1_piers: { cats: ['Road bridges in Delhi'], q: ['flyover Delhi', 'ITO flyover'], must: 'flyover|overpass|bridge' },
   infra_fob_b4_fobs: { cats: ['Footbridges in India', 'Footbridges in Delhi'], q: ['foot over bridge Delhi', 'foot overbridge India'], must: 'bridge|fob|skywalk|overbridge' },
   infra_fob_b3_fobs: { cats: ['Footbridges in India'], q: ['skywalk Delhi', 'ITO skywalk', 'foot over bridge Delhi'], must: 'bridge|fob|skywalk|overbridge' },
+  // P2-121: the princely houses round the C-Hexagon
+  lm_hyderabad_house: { cats: ['Hyderabad House, New Delhi', 'Hyderabad House'], q: ['Hyderabad House New Delhi'], must: 'hyderabad house' },
+  lm_baroda_house: { cats: ['Baroda House'], q: ['Baroda House New Delhi', 'Baroda House Northern Railway'], must: 'baroda house' },
+  lm_patiala_house: { cats: ['Patiala House', 'Patiala House Courts Complex'], q: ['Patiala House New Delhi', 'Patiala House Court'], must: 'patiala house' },
+  lm_jaipur_house: { cats: ['National Gallery of Modern Art, New Delhi', 'Jaipur House'], q: ['Jaipur House New Delhi', 'National Gallery of Modern Art New Delhi building'], must: 'jaipur house|gallery of modern art|ngma' },
+  lm_bikaner_house: { cats: ['Bikaner House'], q: ['Bikaner House New Delhi'], must: 'bikaner house' },
   infra_sub_s4_theads: { cats: ['Underpasses in India'], q: ['pedestrian subway Delhi', 'India Gate subway'], must: 'subway|underpass|tunnel' },
 };
 

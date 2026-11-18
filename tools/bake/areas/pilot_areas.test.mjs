@@ -32,6 +32,8 @@ describe.skipIf(missing.length > 0)(`pilot centre area generator${reason ? ` (sk
     const { sb, rec, dir } = await baked();
     const inv = Object.fromEntries(sb.health.invariants.filter((i) => i.id.startsWith('AREA-')).map((i) => [i.id, i.ok]));
     expect(inv).toEqual({ 'AREA-01.every_parcel': true, 'AREA-02.osm_tags': true, 'AREA-03.floors': true, 'AREA-04.blend': true, 'AREA-05.variety': true, 'AREA-06.off_the_road': true, 'AREA-07.placement_bytes': true, 'AREA-08.open_ground': true });
+    const zone = Object.fromEntries(sb.health.invariants.filter((i) => i.id.startsWith('ZONE-')).map((i) => [i.id, i.ok]));
+    expect(zone).toEqual({ 'ZONE-01.kit_fit': true, 'ZONE-02.layout_facts': true });
     // the India Gate lawns and the Kartavya Path axis (P2-021): stray machine outlines left them, nothing stands there
     expect(rec.openGround.rings).toBeGreaterThanOrEqual(2);
     expect(rec.openGround.cleared).toBeGreaterThan(30);
@@ -72,7 +74,7 @@ describe.skipIf(missing.length > 0)(`pilot centre area generator${reason ? ` (sk
     }
   }, T);
 
-  it('edge blend transects: the mix changes in one direction with no step over 20 percent between samples 25 m apart', async () => {
+  it('edge blend transects: the mix changes in one direction with no step over the limit between samples 25 m apart (0.3 since the 100 m belts of the zone map; a step at a seam is counted apart)', async () => {
     const { rec, dir } = await baked();
     expect(rec.transects.map((t) => t.id)).toEqual(['cp_to_paharganj', 'paharganj_to_cp', 'chandni_chowk_to_daryaganj']);
     const full = readJson(path.join(dir, 'generator.json')).transects;
@@ -98,6 +100,13 @@ describe.skipIf(missing.length > 0)(`pilot centre area generator${reason ? ` (sk
       expect(p.types.length, `${p.key} types`).toBeGreaterThanOrEqual(2);
     }
     expect(rec.offRoad).toEqual({ count: 0, areaM2: 0 });
+    // the zone-fit check (P2-121): every building's kit belongs to its zone, no layout study fact is broken
+    expect(rec.zoning.checked).toBeGreaterThan(30000);
+    expect(rec.zoning.failures).toBe(0);
+    expect(rec.zoning.facts.failures).toBe(0);
+    expect(rec.zoning.facts.checked).toBeGreaterThanOrEqual(3);
+    // near India Gate the ground follows the Lutyens sets
+    for (const set of ['ceremonial_avenue', 'princely_houses', 'central_vista_offices']) expect(rec.zoning.bySet[set], set).toBeGreaterThan(0);
     // the wall-to-wall profiles have no free frontage of 40 m left but for a stretch or two with no room for a lot
     expect(rec.infill.lots).toBeGreaterThan(500);
     expect(rec.infill.leftOver40).toBeLessThanOrEqual(3);

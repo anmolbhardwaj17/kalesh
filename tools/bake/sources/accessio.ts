@@ -108,7 +108,10 @@ export function readAreaLookup(root: string, project: (lat: number, lon: number)
     }
   };
   walk(dir);
-  const index = buildIndex(parseAreaFiles(files), (lon, lat) => project(lat, lon));
+  // the access model keeps the rule grid it was signed with (rule_cells.json, the OSM rule grid of P2-004), never the
+  // district zone map (P2-121): who may use a road is part of the signed road map, and a zone map that changed it
+  // closed 200 more lanes to cars
+  const index = buildIndex({ ...parseAreaFiles(files), zones: null }, (lon, lat) => project(lat, lon));
   return (x, z) => {
     const r = resolveAt(index, x, z);
     return r.kind === 'none' ? null : { id: r.kind === 'area' ? r.id : '', archetype: r.archetype };

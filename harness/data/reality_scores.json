@@ -1713,6 +1713,177 @@
       "status": "redo",
       "round": 1,
       "history": []
+    },
+    {
+      "id": "lm_hyderabad_house",
+      "task": "P2-121",
+      "date": "2026-11-18",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "4aa8648b",
+      "sheet": "harness/reports/reality/lm_hyderabad_house.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_hyderabad_house/04.jpg",
+        "harness/design/reference/reality/lm_hyderabad_house/03.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 5,
+        "detail": 3,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 5.63,
+      "meets": false,
+      "pass": false,
+      "notes": "Butterfly wings, entrance bay and dome stand at the real site. No arcades, arches, jalis or chhatris yet; walls are block stone, the real house is cream stucco with sandstone trim.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "lm_jaipur_house",
+      "task": "P2-121",
+      "date": "2026-11-18",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "4aa8648b",
+      "sheet": "harness/reports/reality/lm_jaipur_house.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_jaipur_house/04.jpg",
+        "harness/design/reference/reality/lm_jaipur_house/05.jpg",
+        "harness/design/reference/reality/lm_jaipur_house/06.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 3,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 5.75,
+      "meets": false,
+      "pass": false,
+      "notes": "Butterfly plan with the dome and red and buff bands. Bands run higher than on the real house; no balcony, round windows or cornice detail yet.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "lm_baroda_house",
+      "task": "P2-121",
+      "date": "2026-11-18",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "c75a41be",
+      "sheet": "harness/reports/reality/lm_baroda_house.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_baroda_house/03.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 7,
+        "material": 6,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 8,
+        "light": 7,
+        "game": 6
+      },
+      "average": 5.88,
+      "meets": false,
+      "pass": false,
+      "notes": "Round 3 stand-in: portico removed, flush door on the 6 m front bay, dome inside walls; nothing floats (test_landmark_kit). Real porch, colonnade and chhatris missing until P2-252.",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-18",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 5.63,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 3,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "lm_patiala_house",
+      "task": "P2-121",
+      "date": "2026-11-18",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "4aa8648b",
+      "sheet": "harness/reports/reality/lm_patiala_house.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_patiala_house/00.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 7,
+        "material": 5,
+        "wear": 5,
+        "detail": 3,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 5.5,
+      "meets": false,
+      "pass": false,
+      "notes": "White walls with red trim and a dome. Verandah arcades and the court gate are missing; one photo only.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "lm_bikaner_house",
+      "task": "P2-121",
+      "date": "2026-11-18",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "4aa8648b",
+      "sheet": "harness/reports/reality/lm_bikaner_house.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_bikaner_house/01.jpg"
+      ],
+      "scores": {
+        "shape": 4,
+        "size": 6,
+        "material": 5,
+        "wear": 5,
+        "detail": 3,
+        "mounting": 6,
+        "light": 6,
+        "game": 5
+      },
+      "average": 5,
+      "meets": false,
+      "pass": false,
+      "notes": "Plain plaster wings, no dome. Only a gate photo exists, so the shape is not checked against the real house; a tall narrow piece stands in the middle of the front.",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }
