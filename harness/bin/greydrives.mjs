@@ -7,7 +7,7 @@
 // stops) and the driven ones (sim minutes from rest to rest), the difference to the road map, and why a miss of
 // more than 10 percent is a miss. Every lane piece the vehicle met that is not on its route is judged here against
 // the lane graph: the wrong way (its direction more than 100 degrees off the vehicle's heading) or closed to the mode.
-// Prints the answers the task asks for: end to end by car against 12 to 15 minutes, the trips outside 10 percent, the
+// Prints the answers the task asks for: end to end by car against 12 to 16 minutes (owner 2026-11-18, was 12 to 15), the trips outside 10 percent, the
 // travel budget (auto legs over 5 minutes, others over 6), the alternative starts, the auto legs inside the pilot
 // against the design (median, the 20 percent decision point of STAGE4), the violations.
 //   node harness/bin/greydrives.mjs [--report <verify report.json> ...]
@@ -150,6 +150,8 @@ const over = legs.filter((d) => d.driven && d.driven.min > (d.vehicle === 'auto'
 const alts = by((d) => d.alternativeOf).map((a) => ({ alt: a, base: drives.find((d) => d.id === a.alternativeOf) }));
 const pilotAuto = legs.filter((d) => d.vehicle === 'auto' && (d.pilotShare || 0) >= 0.9 && d.driven && d.design && d.design.min);
 const ratio = pilotAuto.map((d) => d.driven.min / d.design.min);
+// the same legs against the road map's time (drive_times.json min: the lane route at the design speeds), the retimed design of decisions.md 2026-11-18
+const ratioRm = pilotAuto.filter((d) => d.roadMap && d.roadMap.min).map((d) => d.driven.min / d.roadMap.min);
 const violations = drives.filter((d) => d.violations && d.violations.length);
 const summary = {
   drives: drives.length,
@@ -158,12 +160,12 @@ const summary = {
   notFound: by((d) => d.status === 'not found').map((d) => d.id),
   notDriven: by((d) => d.status === 'not driven').map((d) => d.id),
   legs: { count: legs.length, driven: legs.filter((d) => d.driven).length },
-  endToEndByCar: { target: '12 to 15 min', runs: e2e.map((d) => ({ id: d.id, label: d.label, driven: d.driven, roadMap: d.roadMap, design: d.design, inTarget: d.driven ? d.driven.min >= 12 && d.driven.min <= 15 : null })) },
+  endToEndByCar: { target: '12 to 16 min', runs: e2e.map((d) => ({ id: d.id, label: d.label, driven: d.driven, roadMap: d.roadMap, design: d.design, inTarget: d.driven ? d.driven.min >= 12 && d.driven.min <= 16 : null })) },
   tripsOutside10pct: trips.filter((d) => d.within10 === false).map((d) => ({ id: d.id, label: d.label, vehicle: d.vehicle, driven: d.driven && d.driven.min, roadMap: d.roadMap && d.roadMap.min, pct: d.diff && d.diff.pct, why: d.why })),
   tripsWithin10pct: trips.filter((d) => d.within10).length,
   travelBudget: { rule: 'auto leg 5 min or less, any other 6', over: over.map((d) => ({ id: d.id, vehicle: d.vehicle, driven: d.driven.min, roadMap: d.roadMap && d.roadMap.min, design: d.design && d.design.min })) },
   alternativeStarts: alts.map(({ alt, base }) => ({ leg: alt.alternativeOf, start: base && base.driven ? base.driven.min : null, alternative: alt.driven ? alt.driven.min : null, alternativeLabel: alt.label, alternativeStatus: alt.status })),
-  autoLegsInThePilot: { legs: pilotAuto.map((d) => ({ id: d.id, driven: d.driven.min, design: d.design.min, pct: Math.round((d.driven.min / d.design.min - 1) * 100) })), medianPct: ratio.length ? Math.round((median(ratio) - 1) * 100) : null, decisionPoint: 'STAGE4: 20 percent or more over the design brings back the question of compressing the centre' },
+  autoLegsInThePilot: { legs: pilotAuto.map((d) => ({ id: d.id, driven: d.driven.min, design: d.design.min, roadMap: d.roadMap ? d.roadMap.min : null, pct: Math.round((d.driven.min / d.design.min - 1) * 100), pctRoadMap: d.roadMap && d.roadMap.min ? Math.round((d.driven.min / d.roadMap.min - 1) * 100) : null })), medianPct: ratio.length ? r1((median(ratio) - 1) * 100) : null, medianPctRoadMap: ratioRm.length ? r1((median(ratioRm) - 1) * 100) : null, judgedOn: 'medianPctRoadMap (decisions.md 2026-11-18: the design legs are retimed to the driven routes, so the decision point is judged on the road map legs; medianPct against the signed sketch is kept for comparison)', decisionPoint: 'STAGE4: 20 percent or more over the design brings back the question of compressing the centre' },
   passedOnlyOnTheRetry: by((d) => d.firstTry && d.status === 'driven').map((d) => ({ id: d.id, firstTry: d.firstTry })),
   violations: { drives: violations.length, list: violations.map((d) => ({ id: d.id, violations: d.violations })) },
 };
@@ -183,15 +185,15 @@ const hash = crypto.createHash('sha256').update(JSON.stringify(drives)).digest('
 const fmt = (v) => (v == null ? '-' : String(v));
 console.log(`${path.relative(ROOT, OUT)}: ${summary.drives} drives, ${summary.driven} driven, ${summary.failed.length} failed, ${summary.notFound.length} not found, ${summary.notDriven.length} not driven; drives hash ${hash}`);
 console.log(`runs: ${Object.entries(out.runs).map(([g, r]) => `${g} ${r.file} (scale ${r.scale})`).join('; ') || 'none'}`);
-console.log('end to end by car (target 12 to 15 min):');
+console.log('end to end by car (target 12 to 16 min):');
 for (const r of summary.endToEndByCar.runs) console.log(`  ${r.label}: driven ${fmt(r.driven && r.driven.min)} min (${fmt(r.driven && r.driven.km)} km), road map ${fmt(r.roadMap && r.roadMap.min)}, design ${fmt(r.design && r.design.min)}: ${r.inTarget == null ? 'not driven' : r.inTarget ? 'in the target' : 'outside the target'}`);
 console.log(`trips within 10 percent of the road map: ${summary.tripsWithin10pct} of ${trips.length}; outside:`);
 for (const t of summary.tripsOutside10pct) console.log(`  ${t.id} ${t.label} by ${t.vehicle}: ${t.driven} against ${t.roadMap} (${t.pct > 0 ? '+' : ''}${t.pct}%): ${t.why.join('; ')}`);
 console.log(`travel budget (${summary.travelBudget.rule}): ${over.length} over`);
 for (const o of summary.travelBudget.over) console.log(`  ${o.id} by ${o.vehicle}: ${o.driven} min (road map ${fmt(o.roadMap)}, design ${fmt(o.design)})`);
 for (const a of summary.alternativeStarts) console.log(`  alternative start ${a.leg}: ${fmt(a.start)} min as designed, ${fmt(a.alternative)} min ${a.alternativeLabel.replace(/^.*alternative start /, '')}`);
-console.log(`auto legs inside the pilot: ${pilotAuto.length}, median ${fmt(summary.autoLegsInThePilot.medianPct)}% against the design (decision point 20%)`);
-for (const l of summary.autoLegsInThePilot.legs) console.log(`  ${l.id}: ${l.driven} min, design ${l.design} (${l.pct > 0 ? '+' : ''}${l.pct}%)`);
+console.log(`auto legs inside the pilot: ${pilotAuto.length}, median ${fmt(summary.autoLegsInThePilot.medianPct)}% against the design sketch, ${fmt(summary.autoLegsInThePilot.medianPctRoadMap)}% against the road map's retimed legs (decision point 20%)`);
+for (const l of summary.autoLegsInThePilot.legs) console.log(`  ${l.id}: ${l.driven} min, design ${l.design} (${l.pct > 0 ? '+' : ''}${l.pct}%), road map ${fmt(l.roadMap)} (${l.pctRoadMap > 0 ? '+' : ''}${fmt(l.pctRoadMap)}%)`);
 console.log(`violations: ${violations.length} drives`);
 for (const v of summary.violations.list) console.log(`  ${v.id}: ${v.violations.join('; ')}`);
 for (const f of summary.passedOnlyOnTheRetry) console.log(`flake: ${f.id} failed at scale ${f.firstTry.scale} (${f.firstTry.reason}) and passed at 4`);
