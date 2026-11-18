@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T16:59:51.242Z",
+  "updated": "2026-11-18T16:59:54.275Z",
   "phases": [
     {
       "id": "P0",
@@ -3007,7 +3007,8 @@
         "Watch Dogs 2 bar (FIDELITY_BAR.md, OWNER_EYE.md): the side by side sheet is read beside dated current photos and the verifier answers per shot whether it would sit next to a Watch Dogs 2 street shot without looking cheap; any OWNER_EYE.md breach or empty frontage is a fail. Use the layers of P2-052 to P2-058 (grade, wear and normals, vehicles, street life, shop interiors, AA, motion) and tune them by data for this area; do not hand-build what a layer should do.",
         "Starts only from its area layout study (P2-078): satellite plus street-level layout, floor use, parking, open spaces; fixes every listed mismatch.",
         "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
-        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason.",
+        "Owner 2026-11-18 with 4 current photos (harness/design/target/PD-01/owner/owner_2026-11-18_chowk_156 to _159.jpg): Chandni Chowk today is red sandstone end to end, car free (cycle rickshaws, bikes and walkers only), planted central median, carved octagonal sandstone bollards, jaali screens, big terracotta planters, heritage lamp posts, lit heritage fronts at night. Build the Chowk from these, never asphalt. Netaji Subhash Marg is the separate road alongside the Red Fort."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus",
