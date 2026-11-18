@@ -708,3 +708,4 @@
 {"id":"mmwmcxrkv","ts":"2026-11-18T16:50:34.659Z","reply":"Yes, the zoning map is done and merged (PR 193). Round 3 was only the third check of its small fixes.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwmcydv1","ts":"2026-11-18T16:51:03.596Z","reply":"It runs on Opus. Fable is used up (54 of 54) and was only ever for P2-083 and P2-121.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwmcztn1","ts":"2026-11-18T16:52:10.950Z","reply":"Opus can handle it: P2-146 was never a Fable task; it is a planning document, Opus is its normal tier.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmwmd10kj","ts":"2026-11-18T16:53:48.860Z","reply":"Board page is http://localhost:4488/board; P2-121 is done; the Fable notice is resolved; no Fable tasks are planned (old tags moved to Opus).","tasks":[],"triage":{"kind":"answer"}}
