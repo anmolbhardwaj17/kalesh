@@ -1987,3 +1987,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 21:42 [P2-121] start (attempt 3): District zoning map: which buildings belong where, with transitions (the style heat map) [approach: Third attempt, scope cut after the root cause check: no free-standing portico at all in the shared princely_house stand-in (removed for all five houses), dome kept pulled back inside the walls; a Godot test that fails any stand-in part outside the house body or not resting on it; gate leaf fixed only if this task's recipe made it]
 - 2026-11-18 22:14 [P2-262] added: Plot gate leaves drawn at the tile origin: only rails show across gateways (type prop)
 - 2026-11-18 22:16 [P2-146] model: opus
+- 2026-11-18 22:16 [P2-146] start (attempt 1): Golden street: the Red Fort crossing (PD-01), its 150 m, photos and the definition of done
