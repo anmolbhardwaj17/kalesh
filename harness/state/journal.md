@@ -1992,3 +1992,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 22:20 mentor message mmwmcxrkv handled (triage answer): Yes, the zoning map is done and merged (PR 193). Round 3 was only the third check of its small fixes.
 - 2026-11-18 22:21 mentor message mmwmcydv1 handled (triage answer): It runs on Opus. Fable is used up (54 of 54) and was only ever for P2-083 and P2-121.
 - 2026-11-18 22:22 mentor message mmwmcztn1 handled (triage answer): Opus can handle it: P2-146 was never a Fable task; it is a planning document, Opus is its normal tier.
+- 2026-11-18 22:23 [P3-009] model: opus
