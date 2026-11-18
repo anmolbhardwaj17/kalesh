@@ -83,4 +83,77 @@ describe('props page data', () => {
       expect(propsData(root).rows[0].open).toBe(1);
     } finally { server.close(); }
   });
+  it('P2-260: the owner score from the page counts (scorer owner); a script without the page headers is refused', async () => {
+    const root = tmpRoot();
+    const h = propsHandler(root, path.join(root, 'harness', 'dashboard'));
+    const server = http.createServer(async (req, res) => { const url = new URL(req.url, 'http://x'); if (!(await h(req, res, url))) { res.writeHead(404); res.end(); } });
+    await new Promise((r) => server.listen(0, '127.0.0.1', r));
+    const port = server.address().port;
+    const base = `http://127.0.0.1:${port}`;
+    const page = { 'Content-Type': 'application/json', 'Sec-Fetch-Site': 'same-origin', Origin: base };
+    const all = (v) => ({ shape: v, size: v, material: v, wear: v, detail: v, mounting: v, light: v, game: v });
+    const post = (headers, b) => fetch(`${base}/api/props/score`, { method: 'POST', headers, body: JSON.stringify(b) });
+    const scoresFile = path.join(root, 'harness', 'data', 'reality_scores.json');
+    try {
+      const before = fs.readFileSync(scoresFile, 'utf8');
+      // a script (curl, node, an agent) sends no Sec-Fetch-Site, or a foreign Origin: refused, nothing written
+      for (const headers of [{ 'Content-Type': 'application/json' }, { ...page, 'Sec-Fetch-Site': 'cross-site' }, { ...page, Origin: 'http://evil.example' }, { 'Sec-Fetch-Site': 'same-origin' }]) {
+        const r = await post(headers, { id: 'plot_bins', scores: all(9) });
+        expect(r.status).toBe(403);
+        expect((await r.json()).error).toMatch(/owner score refused: not sent by the Props page/);
+      }
+      expect(fs.readFileSync(scoresFile, 'utf8')).toBe(before);
+      expect((await post(page, { id: 'nope', scores: all(9) })).status).toBe(400);
+      const half = await post(page, { id: 'plot_bins', scores: { ...all(9), wear: 7.3 } });
+      expect(half.status).toBe(400);
+      expect((await half.json()).error).toMatch(/wear: 7.3 is not 0 to 10 in halves/);
+      expect((await post(page, { id: 'plot_bins', scores: { shape: 9 } })).status).toBe(400);
+      expect(fs.readFileSync(scoresFile, 'utf8')).toBe(before);
+      const ok = await post(page, { id: 'plot_bins', scores: { ...all('8.5'), wear: 6 }, note: 'the twin bins read right now' });
+      expect(ok.status).toBe(200);
+      expect(await ok.json()).toMatchObject({ id: 'plot_bins', scorer: 'owner', average: 8.19, pass: true, status: 'ok' });
+      const rec = JSON.parse(fs.readFileSync(scoresFile, 'utf8')).objects.find((o) => o.id === 'plot_bins');
+      expect(rec).toMatchObject({ scorer: 'owner', verified: true, pass: true, by: 'owner (Props page)', notes: 'the twin bins read right now', history: [{ average: 3.5, scorer: 'builder' }] });
+      const d = propsData(root);
+      expect(d.rows.find((r) => r.id === 'plot_bins')).toMatchObject({ status: 'ok', scorer: 'owner', verified: true, open: 0, score: { pass: true, scorer: 'owner' } });
+      expect(d.coverage).toMatchObject({ ok: 1, byScorer: { owner: 1 }, verifiedScores: 1 });
+      const lines = fs.readFileSync(path.join(root, 'harness', 'state', 'props_redo.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+      expect(lines).toEqual([expect.objectContaining({ id: 'plot_bins', kind: 'score', done: true, by: 'owner', average: 8.19 })]);
+    } finally { server.close(); }
+  });
+  it('P2-260: latest changed first: score, shots, sheet, library entry, intake report and notes each move a kind up', () => {
+    const root = tmpRoot();
+    const H = (...p) => path.join(root, 'harness', ...p);
+    const all = (v) => ({ shape: v, size: v, material: v, wear: v, detail: v, mounting: v, light: v, game: v });
+    const ent = (id) => ({ id, name: id, kind: 'street_prop', usage: { count: 1 } });
+    fs.writeFileSync(H('data', 'reality_catalog.json'), JSON.stringify({ entries: ['k_score', 'k_shot', 'k_sheet', 'k_lib', 'k_intake', 'k_note', 'k_none'].map(ent) }));
+    fs.writeFileSync(H('data', 'reality_scores.json'), JSON.stringify({ objects: [
+      { id: 'k_score', scorer: 'owner', scores: all(9), average: 9, date: '2026-11-19', source: { page: 'props', at: '2026-11-19T09:00:00.000Z' } },
+      { id: 'k_shot', scores: all(3), average: 3, date: '2026-11-01' },
+    ] }));
+    const at = (f, iso) => { fs.mkdirSync(path.dirname(f), { recursive: true }); if (!fs.existsSync(f)) fs.writeFileSync(f, 'x'); const d = new Date(iso); fs.utimesSync(f, d, d); };
+    fs.rmSync(H('reports', 'reality', 'shots', 'plot_bins__q3.png'));
+    at(H('reports', 'reality', 'shots', 'k_shot__q3.png'), '2026-11-19T11:00:00Z');
+    at(H('reports', 'reality', 'k_sheet.jpg'), '2026-11-19T08:00:00Z');
+    fs.writeFileSync(H('data', 'asset_library.json'), JSON.stringify({ kinds: [{ id: 'k_lib', name: 'k_lib', state: 'placeholder', added: { date: '2026-11-18', task: 'P2-154' } }] }));
+    at(H('reports', 'intake', 'k_intake.json'), '2026-11-19T10:00:00Z');
+    fs.mkdirSync(H('state'), { recursive: true });
+    fs.writeFileSync(H('state', 'props_redo.jsonl'), JSON.stringify({ rid: 'r1', ts: '2026-11-19T07:00:00.000Z', id: 'k_note', note: 'looks thin', by: 'owner', done: true, kind: 'note' }) + '\n');
+    const d = propsData(root);
+    expect(d.order.latest).toEqual(['k_shot', 'k_intake', 'k_score', 'k_sheet', 'k_note', 'k_lib', 'k_none']);
+    const row = (id) => d.rows.find((r) => r.id === id);
+    expect(row('k_shot').changed).toEqual({ at: '2026-11-19T11:00:00.000Z', what: 'shots' });
+    expect(row('k_score').changed).toEqual({ at: '2026-11-19T09:00:00.000Z', what: 'score' });
+    expect(row('k_sheet').changed.what).toBe('sheet');
+    expect(row('k_lib').changed).toEqual({ at: '2026-11-18T00:00:00.000Z', what: 'library' });
+    expect(row('k_intake').changed.what).toBe('intake');
+    expect(row('k_note').changed.what).toBe('note');
+    expect(row('k_none').changed).toBe(null);
+    // the rows themselves stay worst first (the Worst first option)
+    expect(d.rows[0].id).toBe('k_shot');
+    expect(d.rows.map((r) => r.id).indexOf('k_score')).toBeGreaterThan(d.rows.map((r) => r.id).indexOf('k_shot'));
+    const page = fs.readFileSync(path.join(import.meta.dirname, '..', 'dashboard', 'props.html'), 'utf8');
+    expect(page).toMatch(/<option value="changed" selected>Latest changed<\/option><option value="worst">Worst first<\/option>/);
+    expect(page).toMatch(/changed \$\{esc\(ago\(x\.changed\.at\)\)\}/);
+  });
 });

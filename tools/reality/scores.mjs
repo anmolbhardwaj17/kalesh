@@ -71,7 +71,7 @@ export function judge(scores) {
 }
 
 /** Adds or replaces the score of one object in the scores file data ({objects: [...]}); the previous score goes to
- * `history`. meta: {scorer, task, by, date, commit, sheet, refs, note, extra, source}. scorer is one of SCORERS
+ * `history`. meta: {scorer, task, by, date, commit, sheet, refs, note, extra, source, why (a critic's why per line)}. scorer is one of SCORERS
  * (builder by default); `pass` is true only when the bar is met and the scorer counts, `meets` says the bar alone.
  * Returns the new record. */
 export function applyScore(data, id, scores, meta = {}) {
@@ -98,6 +98,7 @@ export function applyScore(data, id, scores, meta = {}) {
     refs: meta.refs ?? prev?.refs ?? [],
     scores: Object.fromEntries(LINES.map((l) => [l, Number(scores[l])])),
     ...(meta.extra ? { extra: meta.extra } : {}),
+    ...(meta.why ? { why: meta.why } : {}),
     average: j.average,
     meets: j.pass,
     pass: j.pass && verified,

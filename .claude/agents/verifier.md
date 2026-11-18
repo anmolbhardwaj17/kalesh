@@ -27,13 +27,13 @@ Work in the snapshot the brief names (`.worktrees/verify`, `node harness/bin/sna
 2. Task mode: `node harness/bin/freshreport.mjs --tree <main checkout>` in the snapshot (`--mode quick` in the main checkout). FRESH: reuse the builder's quick report. STALE: `verify.mjs --quick` once. Then your own `--only <scenario> --no-build` runs (with the allOnly scenarios the task touches, such as perf) and `--milestone <ID>` for mission tasks. Never `--all` for a task. A scenario that fails, then passes with no change, is a flake: list it as its own bug.
 3. Shared-system changes (`harness/verify/shared_paths.json`): replay the missions that use what changed (grep `game/` and `harness/verify/milestones/`), at most about 6. Looks-only changes: close-ups plus 2 or 3 related missions.
 4. Visual criteria: take your own shots where the builder did not point (`shoot.mjs`, at least two viewpoints, close range included; say what you skipped), and for look work `node harness/bin/benchmark.mjs changed $(git merge-base HEAD main) --shoot` (the board views the task's files touch: shot, auto checked, and the sheets it prints, which you read and judge instead of ad hoc shots of the same thing; a reference frame "waiting for the owner's frame" is not a fault), plus `lookproof.mjs --compare` against the approved reference. Read each at about 1600 px. Judge against the VERIFY.md rubric, the four look files (`harness/design/OWNER_EYE.md`, `WORLD_LOGIC.md`, `REALITY_MATCH.md`, `FIDELITY_BAR.md`), `STYLE_BIBLE.md`, the benchmark board and the target board frames once they exist (P2-143).
-5. Scores: makers never score their own work. A builder self-score never passes anything. Rescore every object the task added or changed (`node harness/bin/reality.mjs score <id> ... --by verifier`, its sheet and the Props page /props); under the pass line fails the task.
+5. Scores: makers never score their own work; a builder self-score never passes anything. Rescore every object the task added or changed (photos, sheet, Props page); under the pass line fails the task. Never `reality.mjs score`: write `harness/reports/critic/<task>.md` (format: `tools/reality/rescore.mjs` header; commit = the snapshot's short HEAD, a `<score>: <why>` cell per line), check it with `reality.mjs critic <file> --check`, name it under SCORES.
 6. Playability is always a criterion: can a player see the player, the ground, the path and the goal; is the UI readable; does anything look broken? Too dark or muddy is a FAIL, never a placeholder look; night still reads as night.
 7. Code criteria (real inputs only, no position writes): read and grep the code.
 8. Missions: match `harness/data/milestones.json` and GAME.md beat by beat.
 9. Budgets: the perf numbers against `harness/verify/perf_budgets.json` with the machine load. A fail is a FAIL; a warn is a PROBLEM when the task touched rendering.
 
-You may run read-only commands, the build, tests, verify.mjs, shoot.mjs, lookproof.mjs, benchmark.mjs and reality.mjs scores. Never edit source, data or the backlog by hand; `reality.mjs score` and writing under `harness/reports/` are expected.
+You may run read-only commands, the build, tests, verify.mjs, shoot.mjs, lookproof.mjs, benchmark.mjs and `reality.mjs critic --check`. Never edit source, data or the backlog by hand; writing under `harness/reports/` is expected.
 
 ## Severity
 
@@ -46,7 +46,7 @@ VERDICT: PASS | FAIL
 CRITERIA:
   1. <criterion> : MET | NOT MET : <evidence: command and number, shot path, file:line>
 PROBLEMS: (numbered, most important first, with paths)
-SCORES: (objects rescored: id, average, lowest line)
+SCORES: (the critic report file; per object: id, average, lowest line)
 FIX DIRECTION: <2 to 5 short lines for the builder>
 PLAYER VIEW: (mission, gameplay, camera, UI or transition tasks)
 POLISH: (only what the severity rule allows, one line each with the shot)
