@@ -48,6 +48,18 @@
         "by": "orchestrator",
         "note": "Judge exam (P2-139) graded by meaning: right problem in any words and class counts; real misses still fail"
       }
+    },
+    {
+      "id": "RP-5",
+      "msg": "mmwm4anjw",
+      "text": "But I hope it should be handled in a way that judge does not just reject everything. It should know what we are building right now and reject based on that. Because, for example, it makes the whole street, but there are no people. It will reject it. There's no point because we have not created th...",
+      "at": "2026-11-18T12:48:45.560Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T12:48:45.560Z",
+        "by": "orchestrator",
+        "note": "Look-judge judges against the scope of the current stage; later things are listed, not failed"
+      }
     }
   ]
 }

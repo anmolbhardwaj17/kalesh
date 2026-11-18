@@ -1948,3 +1948,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 17:29 mentor message mmwm2j16t handled (triage direction): Done: the old 10 Nov screenshots are out of the exam; the judge passes by naming your reason on each complaint and passing real photos. Recorded in decisions.md.
 - 2026-11-18 18:16 replan RP-4 from note mmwm47h1p: applied: Judge exam (P2-139) graded by meaning: right problem in any words and class counts; real misses still fail
 - 2026-11-18 18:16 mentor message mmwm47h1p handled (triage direction): Applied option 1: the exam now counts a complaint as caught when the judge names the right problem in any words; real misses still fail. Recorded in decisions.md.
+- 2026-11-18 18:18 replan RP-5 from note mmwm4anjw: applied: Look-judge judges against the scope of the current stage; later things are listed, not failed
+- 2026-11-18 18:18 mentor message mmwm4anjw handled (triage direction): Agreed and recorded: every judge packet will say what is in scope now and what comes later with its task; missing later things (like people before P2-162) are listed as later, never a fail.
