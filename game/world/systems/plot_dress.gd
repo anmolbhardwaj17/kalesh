@@ -194,6 +194,9 @@ func prepare(tile: Dictionary) -> Variant:
 		return part
 	var far := Geo.Sink.new()
 	var near := Geo.Sink.new()
+	# walls, posts, plinths and site props never meet at a bare right angle (P2-083 step 2)
+	far.soft = true
+	near.soft = true
 	var q_far := {}
 	var q_near := {}
 	var veh := {}

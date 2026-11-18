@@ -14,6 +14,10 @@
 //     and warmer, the strips fade with distance
 // The including shader puts TUNNEL_VERTEX in its vertex(), TUNNEL_DIRS at the top of its fragment(), calls
 // tunnel_shade() and then tunnel_out().
+// Depth (P2-083 step 2): the surfaces bend the world normal they hand to tunnel_shade() by their own height in metres
+// (panel seams, board lines, chips, patch edges, covers, grit) with the library's lib_bump on the world position
+// (v_wpos), on top of the fine grain of t_bend, so the strips light the relief; t_depth_fade() fades it with distance.
+#include "res://render/materials/material_lib.gdshaderinc"
 uniform float light_level = 1.0;
 uniform float exposure_comp = 1.0;
 
@@ -37,6 +41,11 @@ const float T_HAZE_DENSITY = 0.0058;
 // the top of the fragment() body of an including shader: the directions of the two strip lines at the pixel (t_d0,
 // t_d1), the unit vector to the camera (t_v) and the distance to it (t_dist)
 #define TUNNEL_DIRS mat3 t_iv = mat3(INV_VIEW_MATRIX); vec3 t_px = t_iv * dFdx(VERTEX); vec3 t_py = t_iv * dFdy(VERTEX); vec3 t_d0 = t_dir(v_s0.xyz, dFdx(v_s0.xyz) + t_px, dFdy(v_s0.xyz) + t_py); vec3 t_d1 = t_dir(v_s1.xyz, dFdx(v_s1.xyz) + t_px, dFdy(v_s1.xyz) + t_py); vec3 t_v = normalize(CAMERA_POSITION_WORLD - v_wpos); float t_dist = length(VERTEX);
+
+// the depth layer's share at `dist` metres (the library's bump range)
+float t_depth_fade(float dist) {
+	return 1.0 - smoothstep(18.0, 45.0, dist);
+}
 
 float t_h2(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);

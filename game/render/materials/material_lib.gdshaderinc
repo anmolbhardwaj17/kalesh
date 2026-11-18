@@ -13,6 +13,10 @@
 // cell and from integers; fine detail fades to its mean with distance (`near`); 8-bit noise thresholds are at least
 // 0.02 wide.
 
+// (guarded: a shader may reach this file through two includes)
+#ifndef MATERIAL_LIB_INC
+#define MATERIAL_LIB_INC
+
 uniform sampler2D lib_noise : filter_linear_mipmap, repeat_enable;
 // 0 by day, 1 at full night (stylised_b.gd light_environment)
 global uniform float kit_night;
@@ -116,3 +120,5 @@ vec3 lib_night(vec3 c) {
 	vec3 o = mix(c, vec3(l * 0.92, l, l * 1.12), 0.5 * k);
 	return o * mix(1.0, 0.76, k);
 }
+
+#endif

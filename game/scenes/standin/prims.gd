@@ -87,6 +87,55 @@ static func unit_sphere(seg: int) -> Array:
 	return _cached(key, func() -> Array: return sphere_arrays(1.0, 2.0, seg, maxi(4, seg / 2)))
 
 
+## A box of full size `size` about the origin with every edge chamfered by `e` metres and a triangle at each corner
+## (P2-083 step 2: a wall, a post or a plinth of the plots never meets at a bare right angle). Flat normals; positions,
+## normals and indices as Batch.add reads them (clockwise front faces).
+static func soft_box_arrays(size: Vector3, e: float) -> Array:
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var ind := PackedInt32Array()
+	var h := size * 0.5
+	var ax := [Vector3.RIGHT, Vector3.UP, Vector3.BACK]
+	var hv := [h.x, h.y, h.z]
+	var face := func(pts: Array, want: Vector3) -> void:
+		var base := v.size()
+		var nn := want.normalized()
+		for q: Vector3 in pts:
+			v.append(q)
+			n.append(nn)
+		var ccw: bool = ((pts[1] as Vector3) - (pts[0] as Vector3)).cross((pts[2] as Vector3) - (pts[0] as Vector3)).dot(want) > 0.0
+		for t in pts.size() - 2:
+			if ccw:
+				ind.append_array([base, base + t + 2, base + t + 1])
+			else:
+				ind.append_array([base, base + t + 1, base + t + 2])
+	for i in 3:
+		var j := (i + 1) % 3
+		var k := (i + 2) % 3
+		var u: Vector3 = ax[j] * (hv[j] - e)
+		var w: Vector3 = ax[k] * (hv[k] - e)
+		for sg: float in [1.0, -1.0]:
+			var o: Vector3 = ax[i] * sg * hv[i]
+			face.call([o - u - w, o + u - w, o + u + w, o - u + w], ax[i] * sg)
+		var l: Vector3 = ax[i] * (hv[i] - e)
+		for sj: float in [1.0, -1.0]:
+			for sk: float in [1.0, -1.0]:
+				var a: Vector3 = ax[j] * sj * hv[j] + ax[k] * sk * (hv[k] - e)
+				var d: Vector3 = ax[j] * sj * (hv[j] - e) + ax[k] * sk * hv[k]
+				face.call([a - l, a + l, d + l, d - l], ax[j] * sj + ax[k] * sk)
+	for sx: float in [1.0, -1.0]:
+		for sy: float in [1.0, -1.0]:
+			for sz: float in [1.0, -1.0]:
+				face.call([Vector3(sx * h.x, sy * (h.y - e), sz * (h.z - e)), Vector3(sx * (h.x - e), sy * h.y, sz * (h.z - e)),
+					Vector3(sx * (h.x - e), sy * (h.y - e), sz * h.z)], Vector3(sx, sy, sz))
+	var out := []
+	out.resize(Mesh.ARRAY_MAX)
+	out[Mesh.ARRAY_VERTEX] = v
+	out[Mesh.ARRAY_NORMAL] = n
+	out[Mesh.ARRAY_INDEX] = ind
+	return out
+
+
 ## BoxMesh (no subdivisions) of full size `size`, as the engine builds it: front and back, right and left, top and
 ## bottom, two faces interleaved per pass.
 static func box_arrays(size: Vector3) -> Array:

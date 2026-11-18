@@ -41,6 +41,8 @@ var index: RefCounted = null
 var entries := {}
 var far_nodes: Array = []
 var materials := {}
+## recipe -> its own material set, where a landmark's stone is not the kit's default (P2-083 step 2)
+var _recipe_mats := {}
 var shown := true
 var _mutex := Mutex.new()
 var _results := {}
@@ -56,8 +58,14 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	index = tile_index
 	name = "Landmarks"
 	materials = Kit.materials()
-	# railings, fittings and painted parts draw as library surfaces tinted by their vertex colour (P2-083)
-	load("res://render/materials/material_library.gd").tag_kit(materials)
+	# every part draws as a library surface tinted by its vertex colour (P2-083): railings, fittings and painted
+	# parts, and since step 2 the stone itself (dressed courses; lime plaster on a whitewashed landmark)
+	var lib: GDScript = load("res://render/materials/material_library.gd")
+	lib.tag_kit(materials, lib.LANDMARK_KEYS)
+	for recipe: String in lib.LANDMARK_PLASTER:
+		var set := materials.duplicate()
+		set["matte"] = lib.tag((materials["matte"] as Material).duplicate(), str(lib.LANDMARK_PLASTER[recipe]))
+		_recipe_mats[recipe] = set
 	haze = ShaderMaterial.new()
 	haze.shader = HAZE_SHADER
 	haze.resource_name = "landmark_haze"
@@ -150,6 +158,7 @@ func _attach(id: String) -> void:
 	add_child(root)
 	var ranges := _ranges(lm)
 	var levels: Array = r.get("levels", [])
+	var mats: Dictionary = _recipe_mats.get(str(r.get("recipe", "")), materials)
 	e.nodes = []
 	for lod in levels.size():
 		var row := []
@@ -160,7 +169,7 @@ func _attach(id: String) -> void:
 			keys.sort()
 			for k: String in keys:
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts[part][k])
-				mesh.surface_set_material(mesh.get_surface_count() - 1, materials.get(k, materials["matte"]) if lod == 0 or k == "glow" else haze)
+				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k == "glow" else haze)
 			var mi := MeshInstance3D.new()
 			if lod == 0 and part in LIT:
 				mi.name = "Landmark_%s_%s" % [id, part]

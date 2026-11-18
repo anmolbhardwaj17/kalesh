@@ -1,8 +1,1262 @@
 {
   "_doc": "Benchmark board shot jobs (written by node harness/bin/benchmark.mjs shoot from harness/data/benchmark.json; do not edit). Read by harness/verify/scripts/benchmark_shots.js.",
-  "run": "replay1",
-  "build": "fcb3c79",
+  "run": "p2083_step2",
+  "build": null,
   "jobs": [
+    {
+      "id": "door_gali_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": true,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        89.95,
+        227.4,
+        -4275.62
+      ],
+      "target": [
+        87.8,
+        227.1,
+        -4276.4
+      ],
+      "player": [
+        89.31,
+        225.8,
+        -4267.62
+      ],
+      "key": "door_gali_d2"
+    },
+    {
+      "id": "door_bazaar_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        980.34,
+        224.9,
+        -4319.81
+      ],
+      "target": [
+        979.5,
+        224.6,
+        -4317.7
+      ],
+      "player": [
+        988.26,
+        223.3,
+        -4318.93
+      ],
+      "key": "door_bazaar_d2"
+    },
+    {
+      "id": "shutter_gali_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        90.24,
+        227.4,
+        -4278.52
+      ],
+      "target": [
+        88.1,
+        227.3,
+        -4279.5
+      ],
+      "player": [
+        89.6,
+        225.8,
+        -4270.52
+      ],
+      "key": "shutter_gali_d2"
+    },
+    {
+      "id": "gate_hardware_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -13.67,
+        225.4,
+        -3453.13
+      ],
+      "target": [
+        -12.4,
+        225.1,
+        -3455.9
+      ],
+      "player": [
+        -21.43,
+        223.8,
+        -3454.97
+      ],
+      "key": "gate_hardware_d2"
+    },
+    {
+      "id": "gali_street_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        89.06,
+        227.5,
+        -4273.28
+      ],
+      "target": [
+        88.6,
+        228.2,
+        -4286.4
+      ],
+      "player": [
+        88.42,
+        225.8,
+        -4265.28
+      ],
+      "key": "gali_street_d15"
+    },
+    {
+      "id": "gali_street_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        89.06,
+        227.5,
+        -4273.28
+      ],
+      "target": [
+        88.6,
+        228.2,
+        -4286.4
+      ],
+      "player": [
+        88.42,
+        225.8,
+        -4265.28
+      ],
+      "key": "gali_street_night_d15"
+    },
+    {
+      "id": "shop_gali_night_d2",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        89.16,
+        227.5,
+        -4273.27
+      ],
+      "target": [
+        88.52,
+        227.4,
+        -4285.4
+      ],
+      "player": [
+        88.52,
+        225.8,
+        -4265.27
+      ],
+      "key": "shop_gali_night_d2"
+    },
+    {
+      "id": "shop_janpath_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -331.27,
+        216.8,
+        -973.64
+      ],
+      "target": [
+        -335.31,
+        216.5,
+        -977.6
+      ],
+      "player": [
+        -332.19,
+        215.1,
+        -965.63
+      ],
+      "key": "shop_janpath_d2"
+    },
+    {
+      "id": "shop_cp_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -3.91,
+        218.4,
+        -1629.67
+      ],
+      "target": [
+        0.36,
+        218.1,
+        -1630.13
+      ],
+      "player": [
+        -11.59,
+        216.7,
+        -1631.83
+      ],
+      "key": "shop_cp_d2"
+    },
+    {
+      "id": "shop_chandni_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        982.91,
+        225,
+        -4321.33
+      ],
+      "target": [
+        978.51,
+        224.7,
+        -4317.81
+      ],
+      "player": [
+        990.72,
+        223.3,
+        -4319.46
+      ],
+      "key": "shop_chandni_d15"
+    },
+    {
+      "id": "signs_bazaar_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        987.97,
+        225,
+        -4321.77
+      ],
+      "target": [
+        976.53,
+        225.7,
+        -4318.03
+      ],
+      "player": [
+        995.67,
+        223.3,
+        -4318.91
+      ],
+      "key": "signs_bazaar_d15"
+    },
+    {
+      "id": "signs_gbroad_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -18.08,
+        224.9,
+        -3453.15
+      ],
+      "target": [
+        -29.47,
+        225.6,
+        -3449.3
+      ],
+      "player": [
+        -10.36,
+        223.2,
+        -3450.37
+      ],
+      "key": "signs_gbroad_d15"
+    },
+    {
+      "id": "signs_paharganj_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -720.33,
+        226.5,
+        -2698.75
+      ],
+      "target": [
+        -726.54,
+        227.2,
+        -2707.74
+      ],
+      "player": [
+        -720.36,
+        224.8,
+        -2690.64
+      ],
+      "key": "signs_paharganj_night_d15"
+    },
+    {
+      "id": "signs_bazaar_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        987.97,
+        225,
+        -4321.77
+      ],
+      "target": [
+        976.53,
+        225.7,
+        -4318.03
+      ],
+      "player": [
+        995.67,
+        223.3,
+        -4318.91
+      ],
+      "key": "signs_bazaar_night_d15"
+    },
+    {
+      "id": "walls_ito_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": true,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1687.13,
+        213,
+        -1269.29
+      ],
+      "target": [
+        1694.52,
+        213.7,
+        -1256.5
+      ],
+      "player": [
+        1690.89,
+        211.3,
+        -1277.41
+      ],
+      "key": "walls_ito_d15"
+    },
+    {
+      "id": "windows_ito_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": true,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1684.1,
+        213,
+        -1270.2
+      ],
+      "target": [
+        1694.58,
+        218.3,
+        -1254.5
+      ],
+      "player": [
+        1690.86,
+        211.3,
+        -1278.41
+      ],
+      "key": "windows_ito_d15"
+    },
+    {
+      "id": "stairs_houses_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1164.34,
+        229.2,
+        -3198.9
+      ],
+      "target": [
+        1175.68,
+        229.25,
+        -3199.92
+      ],
+      "player": [
+        1159.78,
+        226.2,
+        -3206.58
+      ],
+      "key": "stairs_houses_d15"
+    },
+    {
+      "id": "kerb_cp_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.5,
+      "pos": [
+        -362.5,
+        0,
+        -1371
+      ],
+      "target": [
+        -367.5,
+        -1.45,
+        -1365
+      ],
+      "landmark": null,
+      "player": [
+        -353.54,
+        0,
+        -1381.76
+      ],
+      "key": "kerb_cp_d2"
+    },
+    {
+      "id": "road_cp_radial_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 2.6,
+      "pos": [
+        -356.8,
+        0,
+        -1370.7
+      ],
+      "target": [
+        -355.2,
+        -2.6,
+        -1400.7
+      ],
+      "landmark": null,
+      "player": [
+        -357.55,
+        0,
+        -1356.72
+      ],
+      "key": "road_cp_radial_d15"
+    },
+    {
+      "id": "road_ito_d60",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1803,
+        238,
+        -1195
+      ],
+      "target": [
+        1773,
+        209,
+        -1235
+      ],
+      "player": [
+        1810.2,
+        238,
+        -1185.4
+      ],
+      "key": "road_ito_d60"
+    },
+    {
+      "id": "road_cp_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -87.42,
+        217.28,
+        -1479.66
+      ],
+      "target": [
+        -90.94,
+        216.38,
+        -1496.39
+      ],
+      "player": [
+        -74.98,
+        216.08,
+        -1420.43
+      ],
+      "key": "road_cp_night_d15"
+    },
+    {
+      "id": "parking_cp_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -484.12,
+        217.01,
+        -1722.14
+      ],
+      "target": [
+        -477.36,
+        216.21,
+        -1737.03
+      ],
+      "player": [
+        -509.07,
+        215.81,
+        -1667.21
+      ],
+      "key": "parking_cp_d15"
+    },
+    {
+      "id": "median_ito_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1790,
+        211.5,
+        -1220
+      ],
+      "target": [
+        1773,
+        210.1,
+        -1235
+      ],
+      "player": [
+        1799,
+        211.5,
+        -1212.06
+      ],
+      "key": "median_ito_d15"
+    },
+    {
+      "id": "median_shrubs_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -404.41,
+        216.11,
+        -484.23
+      ],
+      "target": [
+        -401.5,
+        215.31,
+        -483.5
+      ],
+      "player": [
+        -475.47,
+        214.91,
+        -501.99
+      ],
+      "key": "median_shrubs_d2"
+    },
+    {
+      "id": "tunnel_inside_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        2186.6,
+        202.6,
+        271.35
+      ],
+      "target": [
+        2215.03,
+        201.9,
+        285.12
+      ],
+      "player": [
+        2175.8,
+        202.6,
+        266.12
+      ],
+      "key": "tunnel_inside_d15"
+    },
+    {
+      "id": "tunnel_deep_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        2530.28,
+        204.4,
+        153.39
+      ],
+      "target": [
+        2565.35,
+        203.9,
+        120.97
+      ],
+      "player": [
+        2521.47,
+        204.4,
+        161.54
+      ],
+      "key": "tunnel_deep_d15"
+    },
+    {
+      "id": "tunnel_side_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1700.88,
+        202.7,
+        -520.09
+      ],
+      "target": [
+        1714.39,
+        202.5,
+        -527.82
+      ],
+      "player": [
+        1690.46,
+        202.7,
+        -514.13
+      ],
+      "key": "tunnel_side_d15"
+    },
+    {
+      "id": "tunnel_mouth_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1701.72,
+        202.2,
+        54.45
+      ],
+      "target": [
+        1716.06,
+        200.3,
+        61.03
+      ],
+      "player": [
+        1690.81,
+        202.2,
+        49.45
+      ],
+      "key": "tunnel_mouth_night_d15"
+    },
+    {
+      "id": "lamps_ito_night_d60",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1803,
+        238,
+        -1195
+      ],
+      "target": [
+        1773,
+        209,
+        -1235
+      ],
+      "player": [
+        1810.2,
+        238,
+        -1185.4
+      ],
+      "key": "lamps_ito_night_d60"
+    },
+    {
+      "id": "lamps_cp_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -392.2,
+        216.3,
+        -1634.8
+      ],
+      "target": [
+        -440,
+        218,
+        -1670
+      ],
+      "player": [
+        -382.54,
+        216.3,
+        -1627.68
+      ],
+      "key": "lamps_cp_night_d15"
+    },
+    {
+      "id": "lamps_chandni_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1143.1,
+        222.7,
+        -4192
+      ],
+      "target": [
+        1143,
+        222.2,
+        -4240
+      ],
+      "player": [
+        1143.12,
+        222.7,
+        -4180
+      ],
+      "key": "lamps_chandni_night_d15"
+    },
+    {
+      "id": "ig_walk_golden_d60",
+      "hour": 17.75,
+      "fov": 50,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        511.6,
+        0,
+        456.2
+      ],
+      "target": [
+        626.2,
+        16,
+        463
+      ],
+      "landmark": null,
+      "player": [
+        497.62,
+        0,
+        455.37
+      ],
+      "key": "ig_walk_golden_d60"
+    },
+    {
+      "id": "kp_far_golden_d60",
+      "hour": 17.75,
+      "fov": 30,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        201.6,
+        0,
+        440.2
+      ],
+      "target": [
+        -2277.4,
+        18,
+        306.2
+      ],
+      "landmark": null,
+      "player": [
+        215.58,
+        0,
+        440.96
+      ],
+      "key": "kp_far_golden_d60"
+    },
+    {
+      "id": "ig_hexagon_d15",
+      "hour": 15,
+      "fov": 52,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        399.6,
+        0,
+        440.7
+      ],
+      "target": [
+        436.6,
+        0.5,
+        437.2
+      ],
+      "landmark": null,
+      "player": [
+        385.66,
+        0,
+        442.02
+      ],
+      "key": "ig_hexagon_d15"
+    },
+    {
+      "id": "ig_lawns_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        382.6,
+        214.4,
+        444.8
+      ],
+      "target": [
+        422.5,
+        214.3,
+        446.9
+      ],
+      "player": [
+        370.62,
+        214.4,
+        444.17
+      ],
+      "key": "ig_lawns_d15"
+    },
+    {
+      "id": "ig_precinct_d60",
+      "hour": 15,
+      "fov": 54,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        473.6,
+        0,
+        454.2
+      ],
+      "target": [
+        503.6,
+        0.6,
+        456.2
+      ],
+      "landmark": null,
+      "player": [
+        459.63,
+        0,
+        453.27
+      ],
+      "key": "ig_precinct_d60"
+    },
+    {
+      "id": "kp_canal_d15",
+      "hour": 15,
+      "fov": 46,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        423.6,
+        0,
+        371.2
+      ],
+      "target": [
+        201.6,
+        0.5,
+        355.2
+      ],
+      "landmark": null,
+      "player": [
+        437.56,
+        0,
+        372.21
+      ],
+      "key": "kp_canal_d15"
+    },
+    {
+      "id": "kp_walk_d15",
+      "hour": 15,
+      "fov": 54,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        431.6,
+        0,
+        399.2
+      ],
+      "target": [
+        381.6,
+        0.5,
+        403.2
+      ],
+      "landmark": null,
+      "player": [
+        445.56,
+        0,
+        398.08
+      ],
+      "key": "kp_walk_d15"
+    },
+    {
+      "id": "ig_shadow_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 2,
+      "pos": [
+        368.6,
+        0,
+        444.1
+      ],
+      "target": [
+        384.6,
+        -1.9,
+        446.1
+      ],
+      "landmark": null,
+      "player": [
+        354.71,
+        0,
+        442.36
+      ],
+      "key": "ig_shadow_d15"
+    },
+    {
+      "id": "ig_front_c10",
+      "hour": 15,
+      "fov": 58,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        610.2,
+        0,
+        458
+      ],
+      "target": [
+        626.2,
+        9,
+        463
+      ],
+      "landmark": null,
+      "player": [
+        596.84,
+        0,
+        453.82
+      ],
+      "key": "ig_front_c10"
+    },
+    {
+      "id": "ig_base_c1",
+      "hour": 15,
+      "fov": 58,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        617.5,
+        0,
+        451
+      ],
+      "target": [
+        620.5,
+        0.6,
+        453
+      ],
+      "landmark": null,
+      "player": [
+        605.85,
+        0,
+        443.23
+      ],
+      "key": "ig_base_c1"
+    },
+    {
+      "id": "colonnade_cp_c1",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -2.1,
+        218.3,
+        -1628.75
+      ],
+      "target": [
+        -0.6,
+        220.2,
+        -1630.4
+      ],
+      "player": [
+        -9.78,
+        216.7,
+        -1630.91
+      ],
+      "key": "colonnade_cp_c1"
+    },
+    {
+      "id": "cp_park_d15",
+      "hour": 15,
+      "fov": 60,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        -290.4,
+        0,
+        -1709.7
+      ],
+      "target": [
+        -330.4,
+        0.3,
+        -1739.7
+      ],
+      "landmark": null,
+      "player": [
+        -279.2,
+        0,
+        -1701.3
+      ],
+      "key": "cp_park_d15"
+    },
+    {
+      "id": "cp_flag_d60",
+      "hour": 15,
+      "fov": 50,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        -250.4,
+        0,
+        -1679.7
+      ],
+      "target": [
+        -330.4,
+        25,
+        -1739.7
+      ],
+      "landmark": null,
+      "player": [
+        -239.2,
+        0,
+        -1671.3
+      ],
+      "key": "cp_flag_d60"
+    },
+    {
+      "id": "colonnade_cp_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -14.01,
+        218.4,
+        -1626.92
+      ],
+      "target": [
+        7.08,
+        219.1,
+        -1628.24
+      ],
+      "player": [
+        -20.61,
+        216.7,
+        -1632.92
+      ],
+      "key": "colonnade_cp_d15"
+    },
+    {
+      "id": "lutyens_d60",
+      "hour": 15,
+      "fov": 55,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        268.9,
+        0,
+        -542.1
+      ],
+      "target": [
+        255.3,
+        1,
+        -568.8
+      ],
+      "landmark": null,
+      "player": [
+        275.25,
+        0,
+        -529.63
+      ],
+      "key": "lutyens_d60"
+    },
+    {
+      "id": "dusk_cp_d60",
+      "hour": 18.6,
+      "fov": 60,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.65,
+      "pos": [
+        50.5,
+        0,
+        -1482.4
+      ],
+      "target": [
+        25.3,
+        1,
+        -1498.7
+      ],
+      "landmark": null,
+      "player": [
+        62.26,
+        0,
+        -1474.8
+      ],
+      "key": "dusk_cp_d60"
+    },
+    {
+      "id": "day_chandni_d60",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1143.1,
+        222.7,
+        -4192
+      ],
+      "target": [
+        1143,
+        222.2,
+        -4240
+      ],
+      "player": [
+        1143.12,
+        222.7,
+        -4180
+      ],
+      "key": "day_chandni_d60"
+    },
+    {
+      "id": "parked_auto_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -478.75,
+        217.01,
+        -1733.98
+      ],
+      "target": [
+        -477.36,
+        216.21,
+        -1737.03
+      ],
+      "player": [
+        -509.07,
+        215.81,
+        -1667.21
+      ],
+      "key": "parked_auto_d2"
+    },
+    {
+      "id": "parked_car_night_d2",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -90.1,
+        217.28,
+        -1492.38
+      ],
+      "target": [
+        -90.94,
+        216.38,
+        -1496.39
+      ],
+      "player": [
+        -74.98,
+        216.08,
+        -1420.43
+      ],
+      "key": "parked_car_night_d2"
+    },
+    {
+      "id": "tree_neem_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -457.97,
+        216.07,
+        -448.74
+      ],
+      "target": [
+        -439.5,
+        218.37,
+        -442.5
+      ],
+      "player": [
+        -515.89,
+        214.87,
+        -468.3
+      ],
+      "key": "tree_neem_d15"
+    },
     {
       "id": "danny_back_d2",
       "hour": 15,
@@ -13,6 +1267,12 @@
       "lead": {
         "look": "danny",
         "upper": "wave",
+        "at": [
+          382.6,
+          444.8
+        ],
+        "h": 90,
+        "away": 3,
         "dir": "back3",
         "dist": 1.5,
         "y": 1.75,
@@ -22,7 +1282,7 @@
       "pos": null,
       "target": null,
       "player": null,
-      "key": "danny_back_d2__fcb3c79"
+      "key": "danny_back_d2"
     },
     {
       "id": "bittu_back_d2",
@@ -34,6 +1294,12 @@
       "lead": {
         "look": "bittu",
         "upper": "",
+        "at": [
+          382.6,
+          444.8
+        ],
+        "h": 90,
+        "away": 3,
         "dir": "back3",
         "dist": 1.6,
         "y": 1.7,
@@ -43,7 +1309,348 @@
       "pos": null,
       "target": null,
       "player": null,
-      "key": "bittu_back_d2__fcb3c79"
+      "key": "bittu_back_d2"
+    },
+    {
+      "id": "danny_wave_c2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "lead": {
+        "look": "danny",
+        "upper": "wave",
+        "at": [
+          382.6,
+          444.8
+        ],
+        "h": 90,
+        "away": 3,
+        "dir": "back3_l",
+        "dist": 1.3,
+        "y": 1.6,
+        "ty": 1.45,
+        "wait": 0.9
+      },
+      "pos": null,
+      "target": null,
+      "player": null,
+      "key": "danny_wave_c2"
+    },
+    {
+      "id": "bittu_walk_c2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "lead": {
+        "look": "bittu",
+        "upper": "",
+        "at": [
+          382.6,
+          444.8
+        ],
+        "h": 90,
+        "away": 3,
+        "dir": "side_l",
+        "dist": 1.8,
+        "y": 1.5,
+        "ty": 1.15,
+        "walk": 1.4
+      },
+      "pos": null,
+      "target": null,
+      "player": null,
+      "key": "bittu_walk_c2"
+    },
+    {
+      "id": "car_q3_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "ride": {
+        "heading": 3,
+        "use": "car",
+        "at": [
+          -356.8,
+          -1370.7
+        ],
+        "dir": "three",
+        "dist": 4.2,
+        "y": 1.4,
+        "ty": 0.7
+      },
+      "pos": null,
+      "target": null,
+      "player": null,
+      "key": "car_q3_d2"
+    },
+    {
+      "id": "car_chase_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "ride": {
+        "heading": 3,
+        "use": "car",
+        "at": [
+          -356.8,
+          -1370.7
+        ],
+        "chase": true
+      },
+      "pos": null,
+      "target": null,
+      "player": null,
+      "key": "car_chase_night_d15"
+    },
+    {
+      "id": "road_janpath_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        -356.8,
+        0,
+        -1370.7
+      ],
+      "target": [
+        -354.7,
+        0.5,
+        -1410.6
+      ],
+      "landmark": null,
+      "player": [
+        -357.54,
+        0,
+        -1356.72
+      ],
+      "key": "road_janpath_night_d15"
+    },
+    {
+      "id": "signs_glow_night_d2",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        986.08,
+        225,
+        -4320.98
+      ],
+      "target": [
+        985.64,
+        225.9,
+        -4317.02
+      ],
+      "player": [
+        993.89,
+        223.3,
+        -4319.11
+      ],
+      "key": "signs_glow_night_d2"
+    },
+    {
+      "id": "gali_paving_d15",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        89.6,
+        227.6,
+        -4261.16
+      ],
+      "target": [
+        87.8,
+        227.5,
+        -4276.4
+      ],
+      "player": [
+        88.96,
+        225.9,
+        -4253.16
+      ],
+      "key": "gali_paving_d15"
+    },
+    {
+      "id": "dusk_colonnade_d15",
+      "hour": 18.6,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -14.01,
+        218.4,
+        -1626.92
+      ],
+      "target": [
+        7.08,
+        219.1,
+        -1628.24
+      ],
+      "player": [
+        -20.61,
+        216.7,
+        -1632.92
+      ],
+      "key": "dusk_colonnade_d15"
+    },
+    {
+      "id": "walls_ito_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": true,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1690.78,
+        213,
+        -1264.39
+      ],
+      "target": [
+        1694.28,
+        214.1,
+        -1264.5
+      ],
+      "player": [
+        1691.04,
+        211.3,
+        -1272.41
+      ],
+      "key": "walls_ito_d2"
+    },
+    {
+      "id": "signs_ito_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1687.13,
+        213,
+        -1269.29
+      ],
+      "target": [
+        1694.52,
+        213.7,
+        -1256.5
+      ],
+      "player": [
+        1690.89,
+        211.3,
+        -1277.41
+      ],
+      "key": "signs_ito_night_d15"
+    },
+    {
+      "id": "wall_base_gali_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        89.4,
+        226.7,
+        -4275.07
+      ],
+      "target": [
+        87.8,
+        226.05,
+        -4277
+      ],
+      "player": [
+        97.06,
+        226.7,
+        -4265.83
+      ],
+      "key": "wall_base_gali_d2"
+    },
+    {
+      "id": "pillar_foot_cp_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -5.18,
+        217.7,
+        -1625.89
+      ],
+      "target": [
+        -3.14,
+        217.05,
+        -1627.28
+      ],
+      "player": [
+        -15.1,
+        217.7,
+        -1619.13
+      ],
+      "key": "pillar_foot_cp_d2"
+    },
+    {
+      "id": "tunnel_wall_d2",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        1701.15,
+        201.36,
+        56.6
+      ],
+      "target": [
+        1705.96,
+        200.56,
+        53.31
+      ],
+      "player": [
+        1691.25,
+        201.36,
+        63.37
+      ],
+      "key": "tunnel_wall_d2"
+    },
+    {
+      "id": "colonnade_cp_night_d15",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": false,
+      "pos": [
+        -14.01,
+        218.4,
+        -1626.92
+      ],
+      "target": [
+        7.08,
+        219.1,
+        -1628.24
+      ],
+      "player": [
+        -20.61,
+        216.7,
+        -1632.92
+      ],
+      "key": "colonnade_cp_night_d15"
     }
   ]
 }

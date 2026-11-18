@@ -62,10 +62,16 @@ func run(o: Dictionary) -> Dictionary:
 	# measured 2026-11-15 at the complaint views: flat colours and smooth paint read 0 to 0.009 (flat twins 0, kerb
 	# paint 0.006 to 0.007, a painted soffit 0.009), the faintest surfaces with real grain 0.012 and more
 	var flat_t := float(o.get("flat", FLAT))
+	var fixture: Node3D = null
+	if o.get("fixture", false):
+		fixture = _fixture(cam)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
 	# 1. the frame as drawn
 	await RenderingServer.frame_post_draw
 	var beauty := vp.get_texture().get_image()
 	if beauty == null or beauty.is_empty():
+		_end_fixture(fixture)
 		return {"ok": false, "error": "materials: the viewport gave no image (headless?)"}
 	beauty.convert(Image.FORMAT_RGB8)
 	var w := beauty.get_width()
@@ -107,6 +113,7 @@ func run(o: Dictionary) -> Dictionary:
 	_restore(swaps)
 	sub.queue_free()
 	if ids == null or ids.is_empty():
+		_end_fixture(fixture)
 		return {"ok": false, "error": "materials: the code view gave no image"}
 	ids.convert(Image.FORMAT_RGB8)
 	if o.has("idsPng"):
@@ -138,29 +145,10 @@ func run(o: Dictionary) -> Dictionary:
 			"plain": _plain(m),
 		}
 		out.append(rec)
-		if str(rec.exempt) != "":
-			continue
 		var where := {"material": rec.material, "id": rec.id, "mesh": rec.mesh, "node": rec.node, "pos": rec.pos, "share": rec.share}
-		var seen: bool = int(s.n) >= min_blocks
-		if near_vals.size() >= min_blocks and med < flat_t:
-			var dd: Dictionary = d.get("debt", {})
-			problems.append(_problem("flat", where, "near detail %.4f under %.3f over %d blocks%s" % [med, flat_t, near_vals.size(),
-				(": " + str(dd.detail)) if dd.has("detail") else ""], dd.has("detail")))
-		elif seen and bool(rec.plain) and str(d.id) == "":
-			problems.append(_problem("flat", where, "a plain StandardMaterial3D with no texture"))
-		if not seen:
-			continue
-		if str(d.id) == "":
-			problems.append(_problem("unregistered", where, "the material library does not know this material"))
-			continue
-		var debt: Dictionary = d.get("debt", {})
-		var wear: Array = d.get("wear", [])
-		if wear.is_empty():
-			problems.append(_problem("no_wear", where, str(debt.get("wear", "no wear mask")), debt.has("wear")))
-		if str(d.get("class", "")) in Lib.NEEDS_CONTACT and not "contact" in wear:
-			problems.append(_problem("no_contact", where, str(debt.get("contact", "no contact mask at its seams")), debt.has("contact")))
-		if str(d.get("depth", "none")) == "none":
-			problems.append(_problem("no_depth", where, str(debt.get("depth", "no depth layer")), debt.has("depth")))
+		for j: Dictionary in judge(d, bool(rec.plain), med, near_vals.size(), int(s.n) >= min_blocks, min_blocks, flat_t):
+			problems.append(_problem(str(j.kind), where, str(j.why), bool(j.debt)))
+	_end_fixture(fixture)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.share) > float(b.share))
 	if o.get("edges", true):
 		problems.append_array(_geo.hard_edges(uses, mats, float(o.get("edgeM", 8.0)), cam.global_position))
@@ -171,6 +159,77 @@ func run(o: Dictionary) -> Dictionary:
 		var k := str(p.kind) + ("_debt" if p.get("debt", false) else "")
 		counts[k] = int(counts.get(k, 0)) + 1
 	return {"ok": true, "result": {"size": [w, h], "blocks": total, "sky": stats.sky, "mixed": stats.mixed, "materials": out, "problems": problems, "counts": counts}}
+
+
+## What the audit finds wrong with one measured material: [{kind, why, debt}] (pure; the fixture test of
+## game/tests/test_materials.gd). `d` is what the library knows of it (Lib.describe), `plain` a StandardMaterial3D
+## with no texture, `med` the median detail of its `near` near blocks (-1 with none), `seen` whether it covers enough
+## of the frame to judge. A named exception (`exempt`) is never a problem; `debt` marks a gap the registry lists.
+static func judge(d: Dictionary, plain: bool, med: float, near: int, seen: bool, min_blocks: int, flat_t: float) -> Array:
+	var out := []
+	if str(d.get("exempt", "")) != "":
+		return out
+	var debt: Dictionary = d.get("debt", {})
+	if near >= min_blocks and med < flat_t:
+		out.append({"kind": "flat", "why": "near detail %.4f under %.3f over %d blocks%s" % [med, flat_t, near,
+			(": " + str(debt.detail)) if debt.has("detail") else ""], "debt": debt.has("detail")})
+	elif seen and plain and str(d.get("id", "")) == "":
+		out.append({"kind": "flat", "why": "a plain StandardMaterial3D with no texture", "debt": false})
+	if not seen:
+		return out
+	if str(d.get("id", "")) == "":
+		out.append({"kind": "unregistered", "why": "the material library does not know this material", "debt": false})
+		return out
+	var wear: Array = d.get("wear", [])
+	if wear.is_empty():
+		out.append({"kind": "no_wear", "why": str(debt.get("wear", "no wear mask")), "debt": debt.has("wear")})
+	if str(d.get("class", "")) in Lib.NEEDS_CONTACT and not "contact" in wear:
+		out.append({"kind": "no_contact", "why": str(debt.get("contact", "no contact mask at its seams")), "debt": debt.has("contact")})
+	if str(d.get("depth", "none")) == "none":
+		out.append({"kind": "no_depth", "why": str(debt.get("depth", "no depth layer")), "debt": debt.has("depth")})
+	return out
+
+
+## The audit's own fixture (option `fixture`, scenario material_audit: the audit proves it can fail before it is
+## trusted to pass): two 1.2 m boxes 3 m in front of the camera for one run, a flat colour (a plain
+## StandardMaterial3D, FIXTURE_FLAT) and a library surface whose registry entry has no wear layer (FIXTURE_ID on
+## FIXTURE_NO_WEAR). Both must come back as problems with no debt mark.
+const FIXTURE_ID := "fixture_no_wear"
+const FIXTURE_FLAT := "AuditFixtureFlat"
+const FIXTURE_NO_WEAR := "AuditFixtureNoWear"
+
+
+func _fixture(cam: Camera3D) -> Node3D:
+	(Lib.data().materials as Dictionary)[FIXTURE_ID] = {"class": "wall", "family": "lib_surface", "detail": "procedural", "depth": "bump", "rough": true, "wear": []}
+	var root := Node3D.new()
+	root.name = "AuditFixture"
+	var b := cam.global_transform.basis
+	var at := cam.global_position - b.z * 3.0 - b.y * 0.2
+	var flat := StandardMaterial3D.new()
+	flat.albedo_color = Color(0.55, 0.52, 0.48)
+	var worn: ShaderMaterial = (Lib.surface("concrete_precast") as ShaderMaterial).duplicate()
+	worn.set_meta(Lib.META, FIXTURE_ID)
+	var boxes := [[FIXTURE_FLAT, flat, -0.75], [FIXTURE_NO_WEAR, worn, 0.75]]
+	for e: Array in boxes:
+		var mi := MeshInstance3D.new()
+		mi.name = str(e[0])
+		var bm := BoxMesh.new()
+		bm.size = Vector3(1.2, 1.2, 1.2)
+		mi.mesh = bm
+		mi.material_override = e[1]
+		# (the look leaves a node marked styled alone: the flat colour must stay flat)
+		mi.set_meta("styled", true)
+		root.add_child(mi)
+		mi.position = at + b.x * float(e[2])
+	# (under the scene root: the probe leaves its own children out of the count)
+	get_tree().root.add_child(root)
+	return root
+
+
+func _end_fixture(fixture: Node3D) -> void:
+	if fixture != null:
+		fixture.queue_free()
+		(Lib.data().materials as Dictionary).erase(FIXTURE_ID)
 
 
 static func _problem(kind: String, where: Dictionary, why: String, debt := false) -> Dictionary:

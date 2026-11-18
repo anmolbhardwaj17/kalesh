@@ -1511,7 +1511,19 @@ void fragment() {
 	// contact grime (P2-082): baked into the vertex alpha where surfaces meet (the wall foot, the inner corner of a
 	// reveal against its door or shutter, under a counter or a step); module_mesh.gd `contact`
 	if (!kit_shell && code <= 9 && COLOR.a < 0.999) {
-		col *= mix(0.42, 1.0, COLOR.a);
+		// (P2-083 step 2, owner: "too clean and sharp") not an even shade: the dirt's edge is ragged (splash, damp and
+		// swept dust never stop at a level line), darkest in the corner itself, with dust settled in it; the noise is
+		// read with the planar gradients from outside the branch
+		// (the band is thinner where the area is kept: a colonnade's feet against the old city's)
+		float g = clamp((1.0 - COLOR.a) * (1.0 / 0.42), 0.0, 1.0) * (0.78 + 0.22 * clamp(wear * wear_scale * 2.0, 0.0, 1.0));
+		vec4 gn = textureGrad(kit_noise, uv * vec2(1.3, 0.7) * (1.0 / 64.0), tuv_dx * (1.3 / 64.0), tuv_dy * (1.3 / 64.0));
+		// the noise moves the band's edge by about half its reach; the corner itself is always in it
+		float gm = smoothstep(0.25, 0.75, g + (gn.r - 0.47) * 1.0) * (0.8 + 0.2 * gn.a);
+		// (seen through the display curve a surface must lose most of its light to read as dirty, and a floor in the
+		// sun sits at the top of the exposure: the dirt is mostly its own dark colour)
+		vec3 dirt = vertical ? col * 0.16 + vec3(0.012, 0.01, 0.008) : col * 0.08 + vec3(0.028, 0.024, 0.018);
+		col = mix(col, dirt, gm * 0.9);
+		col = mix(col, vec3(0.16, 0.13, 0.095), smoothstep(0.75, 1.0, g) * 0.25 * gn.a);
 	}
 #endif
 	ALBEDO = col;

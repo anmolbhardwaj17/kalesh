@@ -39,6 +39,11 @@ uniform vec2 style_cells = vec2(1.0, 1.0);
 uniform float night = 0.0;
 uniform float night_rough = 0.38;
 uniform float night_spec = 0.62;
+// the library's depth layer (P2-083 step 2): 1 bends the normal by the surface's height (aggregate, patch edges, cracks,
+// covers, paint thickness, grit, kerb chips and joints, soil clods); 0 leaves it out (the cost A/B, scenario
+// city_ground_depth_cost)
+uniform float lib_layers = 1.0;
+#include "res://render/materials/material_lib.gdshaderinc"
 
 const vec3 ASPHALT_MEAN = vec3(0.1242, 0.1037, 0.0837);
 const vec4 MK_RECT[13] = {
@@ -53,7 +58,7 @@ const vec3 DUST = vec3(0.26, 0.225, 0.17);
 const vec3 GRIME = vec3(0.05, 0.045, 0.04);
 const vec3 PAINT_WHITE = vec3(0.56, 0.55, 0.51);
 const vec3 PAINT_YELLOW = vec3(0.6, 0.38, 0.02);
-const vec3 PAINT_BLACK = vec3(0.022, 0.021, 0.02);
+const vec3 PAINT_BLACK = vec3(0.03, 0.029, 0.028);
 const vec3 CONCRETE = vec3(0.3, 0.285, 0.26);
 const float BIG = 99.0;
 
@@ -158,7 +163,8 @@ vec4 style_at(vec2 w) {
 }
 
 // the asphalt's own colour at w (shared by the road and the paint on it, so worn paint shows the same road)
-vec3 asphalt(vec2 w, float near, float wear) {
+// `grain`: the aggregate's height signal about 0 (-0.5 to 0.5), for the depth layer
+vec3 asphalt(vec2 w, float near, float wear, out float grain) {
 	vec3 c = tone * (0.82 + 0.3 * fbm(w * 0.07)) * (0.95 + 0.1 * n2(w * 1.3));
 	// older, greyer, more open asphalt where the area is worn; fresher, blacker strips here and there
 	float fresh = smoothstep(0.62, 0.7, fbm(w * 0.021 + 3.0)) * (1.0 - wear);
@@ -168,8 +174,11 @@ vec3 asphalt(vec2 w, float near, float wear) {
 		vec3 det = notile(w / 4.0) / ASPHALT_MEAN;
 		det = mix(vec3(dot(det, vec3(0.3, 0.6, 0.1))), det, 0.45);
 		c *= mix(vec3(1.0), det, 0.55 * (0.35 + 0.65 * near));
+		grain = clamp(dot(det, vec3(0.3333)) - 1.0, -0.5, 0.5) + 0.35 * (n2(w * 55.0) - 0.5);
 	} else {
-		c *= 1.0 + (n2(w * 55.0) - 0.5) * 0.22 * near + (n2(w * 13.0) - 0.5) * 0.1 * near;
+		float g = n2(w * 55.0) - 0.5;
+		c *= 1.0 + g * 0.22 * near + (n2(w * 13.0) - 0.5) * 0.1 * near;
+		grain = g + 0.4 * (n2(w * 13.0) - 0.5);
 	}
 	return c;
 }
@@ -228,9 +237,14 @@ void fragment() {
 	float rough = 0.9;
 	float spec = 0.35;
 	float ao = 1.0;
+	// the surface's height in metres (the depth layer)
+	float hgt = 0.0;
+	// a kerb's shading normal (world): rounded over its arris
+	vec3 kerb_n = wn;
 
 	if (surface == 0 || surface == 1 || surface == 2) {
-		c = asphalt(w, near, wear);
+		float grain;
+		c = asphalt(w, near, wear, grain);
 		float cl = lane ? floor(UV2.x + 0.5) : -1.0;
 		float cr = lane ? floor(UV2.y + 0.5) : -1.0;
 		float dl = lane ? UV.x * lane_w : BIG;
@@ -243,6 +257,8 @@ void fragment() {
 			track = smoothstep(0.42, 0.12, abs(abs(x) - 0.82)) * (0.55 + 0.45 * n2(vec2(s * 0.25, 1.0 + step(0.0, x))));
 			c *= 1.0 - 0.2 * track * (0.6 + 0.4 * wear);
 		}
+		// the aggregate stands 1 to 2 mm proud of the binder, less where tyres have polished it
+		hgt = grain * 0.0034 * (1.0 - 0.5 * track);
 		// edges: the kerb side of an edge lane (code 3) or of a gali (code 0)
 		float e = BIG;
 		if (lane) {
@@ -289,6 +305,8 @@ void fragment() {
 					c = mix(c, dc, a * (k == 11 ? 0.5 : 0.9));
 					oil = (k == 2 || k == 5) ? a : 0.0;
 					patchy = (k == 3 || k == 4) ? a : 0.0;
+					// a patch repair sits a few millimetres proud, a crack is a groove, gravel lies on top
+					hgt += patchy * 0.005 - ((k == 0 || k == 1) ? a * 0.004 : 0.0) + (k == 12 ? a * 0.004 * dot(d.rgb, vec3(1.5)) : 0.0);
 				}
 				// the wet sheet: a damp patch or a puddle in a 24 m cell now and then (wetter in the old city)
 				vec2 wid = floor(w / 24.0);
@@ -313,7 +331,10 @@ void fragment() {
 						cover = smoothstep(0.1, 0.55, dm.a);
 						c = mix(c, min(dm.rgb, vec3(0.3)) * 0.55, cover);
 						// the cover sits a little proud or sunk: a dark ring of tar round it
-						c *= 1.0 - 0.45 * smoothstep(0.05, 0.0, abs(length(w - mc) - 0.33));
+						float ring = smoothstep(0.05, 0.0, abs(length(w - mc) - 0.33));
+						c *= 1.0 - 0.45 * ring;
+						// sunk a centimetre in its frame, the cast pattern standing out of it
+						hgt += cover * (dot(dm.rgb, vec3(0.012)) - 0.01) - ring * 0.004;
 					}
 				}
 				// a drain grating at the kerb every 20 to 35 m of an edge lane (not on a gali: it drains to its channel)
@@ -329,6 +350,7 @@ void fragment() {
 						float ga = smoothstep(0.1, 0.55, dg.a);
 						c = mix(c, min(dg.rgb, vec3(0.3)) * 0.5, ga);
 						cover = max(cover, ga);
+						hgt += ga * (dot(dg.rgb, vec3(0.02)) - 0.012);
 					}
 				}
 			} else {
@@ -346,6 +368,7 @@ void fragment() {
 				c *= 1.0 - has * (0.15 * patchy + 0.3 * smoothstep(0.03, 0.0, abs(pd)));
 				float crack = (1.0 - smoothstep(0.0, 0.012, abs(n2(w * 0.45 + 3.0) - 0.5))) * smoothstep(0.55, 0.7, n2(w * 0.06 + 9.0)) * wear;
 				c *= 1.0 - 0.45 * crack * near;
+				hgt += has * smoothstep(0.03, -0.03, pd) * 0.005 - crack * 0.004;
 				damp = smoothstep(0.7, 0.76, fbm(w * 0.05 + 9.0)) * (0.4 + wear);
 				c *= 1.0 - 0.3 * damp;
 				if (lane && surface == 0) {
@@ -355,6 +378,7 @@ void fragment() {
 					cover = step(h2(mid + 7.0), 0.5) * smoothstep(0.32, 0.30, mr);
 					float ribs = step(0.5, fract(md.x * 9.0)) * step(0.5, fract(md.y * 9.0));
 					c = mix(c, vec3(0.04) * (1.0 + 0.7 * ribs * near), cover);
+					hgt += cover * (0.004 * ribs - 0.01);
 				}
 			}
 		}
@@ -379,6 +403,8 @@ void fragment() {
 				dcol = mix(dcol, CONCRETE * 0.6, lip * 0.7);
 				c = mix(c, dcol, in_ch);
 				drain = in_ch * open;
+				// the slabs lie a little proud of the road, their joints open, a missing one is a hole
+				hgt = mix(hgt, 0.012 - 0.01 * joint + 0.002 * (n2(w * 40.0) - 0.5), in_ch) - drain * 0.08;
 				e = max(e - dw, 0.0);
 			}
 		}
@@ -450,6 +476,8 @@ void fragment() {
 			paint_a = clamp(cov, 0.0, 1.0) * (1.0 - gone);
 			c = mix(c, col, paint_a);
 		}
+		// road paint is a film 2 mm thick that fills the aggregate under it
+		hgt = mix(hgt, hgt * 0.35 + 0.002, paint_a);
 		// dust, grit and a little litter swept to the kerbs: an uneven band, a few centimetres to most of a metre
 		// wide, thicker where the area is dirty; junctions take a thin film of dust all over
 		float reach = 0.06 + (0.25 + 0.5 * wear) * fbm(vec2(s * 0.09, 1.0)) * fbm(vec2(s * 0.31, 4.0) + 2.0) * 2.2;
@@ -465,6 +493,8 @@ void fragment() {
 		float gd = 0.02 + 0.3 * max(drift, film);
 		float grit = chips(w + 11.3, 0.022, gd, fpw);
 		c = mix(c, mix(vec3(0.03, 0.027, 0.024), DUST * 1.4, n2(w * 4.0 + 3.0)), grit * 0.45);
+		// the dust band lies over the aggregate, the stones on it
+		hgt = mix(hgt, hgt * 0.4, clamp(drift, 0.0, 1.0)) + grit * 0.004;
 		// litter in the band: a scrap of paper, plastic or a dry leaf now and then
 		vec2 lc = floor(w * 3.0);
 		vec2 lf = fract(w * 3.0) - 0.5;
@@ -472,6 +502,7 @@ void fragment() {
 		float lit = step(0.9 - 0.06 * wear, lh) * step(0.35, drift) * smoothstep(0.12, 0.07, max(abs(lf.x + lf.y * 0.4), abs(lf.y) * 1.6));
 		vec3 lcol = lh > 0.985 ? vec3(0.55, 0.53, 0.48) : (lh > 0.96 ? vec3(0.08, 0.14, 0.35) : vec3(0.22, 0.13, 0.05));
 		c = mix(c, lcol, lit * near * (1.0 - clamp(max(fw.x, fw.y) * 6.0, 0.0, 1.0)));
+		hgt += lit * 0.003;
 		// rough asphalt, a little smoother where tyres polish it, wet only on oil and damp patches
 		rough = min(rough, 0.92 - 0.12 * track - 0.55 * oil - 0.7 * damp * (0.5 + 0.5 * n2(w * 4.0)) - 0.25 * cover) + 0.05 * drift;
 		rough = mix(rough, 0.12, drain * 0.8);
@@ -480,9 +511,13 @@ void fragment() {
 	} else if (surface == 3) {
 		// a steel expansion joint: ribs across, rust and grit in the gaps
 		c = mix(vec3(0.05, 0.048, 0.045), vec3(0.11, 0.06, 0.03), n2(w * 3.0));
-		float rib = step(0.5, fract(dot(w, vec2(0.7, 0.7)) * 8.0));
+		float rx = fract(dot(w, vec2(0.7, 0.7)) * 8.0);
+		float rib = step(0.5, rx);
 		c *= 0.7 + 0.5 * rib;
 		c = mix(c, DUST, 0.3 * n2(w * 7.0));
+		// the ribs stand 4 mm over the gaps, grit lying in them
+		c *= 1.0 + (n2(w * 90.0) - 0.5) * 0.25 * near;
+		hgt = 0.004 * smoothstep(0.4, 0.5, rx) * smoothstep(1.0, 0.9, rx) + 0.0015 * (n2(w * 90.0) - 0.5);
 		rough = 0.55;
 		spec = 0.5;
 	} else if (surface == 4) {
@@ -496,7 +531,8 @@ void fragment() {
 		float rag = 0.022 * (n2(w * 6.5) - 0.5) + 0.012 * (n2(w * 27.0) - 0.5) + 0.018 * mark_id;
 		float aa = max(fwidth(inner), 0.003);
 		float cov = smoothstep(rag - aa, rag + aa, inner);
-		vec3 under = asphalt(w, near, wear);
+		float grain;
+		vec3 under = asphalt(w, near, wear, grain);
 		float fresh = step(0.86, mark_id) * smoothstep(0.7, 1.0, paint_lvl);
 		float gone;
 		vec3 col = worn_paint(PAINT_WHITE * (0.93 + 0.12 * mark_id), under, w, clamp(wear * 0.9 + (1.0 - paint_lvl) * 0.5, 0.0, 1.0), fresh, gone);
@@ -510,6 +546,7 @@ void fragment() {
 		}
 		c = mix(under * 0.9, col, smoothstep(0.5, 1.0, a));
 		rough = mix(0.88, 0.6, a);
+		hgt = grain * 0.0034 * (1.0 - 0.65 * a) + 0.002 * a;
 	} else if (surface == 6) {
 		// a median's top (P2-104, until P2-079 builds Delhi medians): packed dusty soil with patches of dry grass and a few
 		// low dark clumps, more and greener grass where the area is kept (low wear); never the flat pale green slab
@@ -524,6 +561,19 @@ void fragment() {
 		float clump = smoothstep(0.7, 0.8, n2(w * 1.6 + 3.0)) * grass;
 		c = mix(c, vec3(0.03, 0.042, 0.018), clump * 0.75);
 		c = mix(c, DUST, 0.25 * smoothstep(0.55, 0.85, fbm(w * 0.3 + 9.0)) * (0.4 + 0.6 * wear));
+		// up close (P2-083 step 2: the audit read the top as one flat tone): crumbs of soil, small stones and dry
+		// leaves on the bare ground, blades in the grass; each fades to its mean with distance
+		vec2 fwm = fwidth(w);
+		float fpm = max(fwm.x, fwm.y);
+		float crumb = n2(w * 37.0) - 0.5;
+		float fine = n2(w * 113.0) - 0.5;
+		c *= 1.0 + (crumb * 0.34 + fine * 0.22) * near * mix(1.0, 0.75, grass);
+		float stone = chips(w + 5.7, 0.045, 0.16 * (1.0 - grass), fpm);
+		c = mix(c, mix(vec3(0.2, 0.185, 0.16), vec3(0.055, 0.05, 0.045), step(0.5, h2(floor((w + 5.7) / 0.045) + 9.0))), stone * 0.7);
+		float leaf = chips(w + 21.3, 0.09, 0.07, fpm);
+		c = mix(c, vec3(0.16, 0.1, 0.035) * (0.7 + 0.6 * n2(w * 9.0)), leaf * 0.75 * near);
+		// clods and stones stand out of the soil, tufts out of the grass
+		hgt = 0.014 * (n2(w * 9.0) - 0.5) + 0.006 * crumb + 0.002 * fine + 0.006 * stone + 0.002 * leaf + grass * (0.012 * (n2(w * 23.0) - 0.5) + 0.03 * clump);
 		rough = 0.95;
 		spec = 0.25;
 	} else {
@@ -557,6 +607,13 @@ void fragment() {
 		float zone = face ? 0.06 + 0.95 * smoothstep(0.035, 0.0, arris) + 0.6 * smoothstep(0.05, 0.0, hk) : 0.06 + 0.95 * smoothstep(0.05, 0.0, arris);
 		float dens = clamp(zone * (0.3 + 0.6 * wear), 0.0, 0.8);
 		float chip = max(chips(sp, 0.045, dens, fp), chips(sp + 3.7, 0.11, dens * 0.5, fp));
+		// the cast concrete's own surface (P2-083 step 2: the audit read the kerb as one flat tone between the chips):
+		// sand grains and pores, a few blowholes from the mould, a broad stain; in the kerb's own frame, mipped
+		float pore = n2(sp * 61.0) - 0.5;
+		float sand = n2(sp * 173.0) - 0.5;
+		float hole = chips(sp + 9.1, 0.014, 0.07, fp);
+		base *= 1.0 + (pore * 0.26 + sand * 0.16) * near;
+		base *= 1.0 - 0.45 * hole;
 		if (painted) {
 			float kj = floor((ks + 0.03 * (h2(vec2(stone, 1.0)) - 0.5)) / 0.9);
 			bool dark = mod(kj, 2.0) < 0.5;
@@ -568,11 +625,30 @@ void fragment() {
 			float lum = dot(pc, vec3(0.3, 0.6, 0.1));
 			float fade = (0.12 + 0.3 * fbm(vec2(ks * 0.8, v_w.y * 2.0 + 5.0)) + 0.25 * wear) * (1.0 - 0.7 * freshk);
 			pc = mix(pc, mix(DUST * 1.3, base, 0.5), fade * (lum > 0.2 ? 0.55 : 0.4));
+			// enamel over rough concrete: the pores show through the coat, brush drag along the stone, flecks of
+			// dust and grit caught in it (they carry the detail on the black stones, where tone alone cannot)
+			pc *= 1.0 + (pore * 0.2 + sand * 0.1 + (n2(vec2(ks * 9.0, sp.y * 140.0)) - 0.5) * 0.14) * near;
+			pc *= 1.0 - 0.3 * hole;
+			float fleck = chips(sp + 31.7, 0.012, 0.1 + 0.12 * wear, fp);
+			pc = mix(pc, DUST * 0.9, fleck * 0.55);
 			c = mix(pc, base * 0.9, chip);
 		} else {
 			c = mix(base, base * 0.7, chip * 0.6);
 		}
 		c *= 1.0 - 0.5 * joint;
+		// the arris is never a razor (P2-083 step 2, owner: "too clean and sharp"): a cast kerb has a 2 cm round, so
+		// the normal turns from the top to the face across it and the edge catches a line of light; feet and tyres
+		// rub the round pale. The geometry stays square (the bake's mesh): the round is in the shading.
+		float round_k = smoothstep(0.022, 0.0, arris) * 0.5 * (1.0 - 0.6 * chip);
+		if (face) {
+			kerb_n = normalize(mix(wn, vec3(0.0, 1.0, 0.0), round_k));
+		} else if (frame && (UV2.x > 2.5 || UV2.y > 2.5)) {
+			vec2 to_road = normalize(UV2.x > 2.5 ? -gu : gu);
+			kerb_n = normalize(mix(vec3(0.0, 1.0, 0.0), vec3(to_road.x, 0.0, to_road.y), round_k));
+		}
+		c = mix(c, c * 1.22 + 0.008, smoothstep(0.016, 0.0, arris) * (0.25 + 0.35 * wear) * (1.0 - chip));
+		// chips break 3 mm into the stone, joints are open, the surface is sand rough
+		hgt = -0.004 * chip - 0.006 * joint - 0.002 * hole + 0.0014 * pore + 0.0006 * sand;
 		if (face) {
 			// splash dirt from the road in an uneven band low down, and black tyre scuffs along the foot
 			float band = 0.03 + 0.07 * fbm(vec2(ks * 0.35, 3.0)) + 0.03 * n2(vec2(ks * 2.0, 9.0));
@@ -598,6 +674,12 @@ void fragment() {
 		spec = mix(spec, night_spec, night * (1.0 - paint_a));
 	} else if (surface >= 5) {
 		spec = mix(spec, 0.0, night);
+	}
+	if (lib_layers > 0.5) {
+		if (surface == 5) {
+			NORMAL = normalize((VIEW_MATRIX * vec4(kerb_n, 0.0)).xyz);
+		}
+		NORMAL = lib_bump(NORMAL, VERTEX, hgt * (1.0 - smoothstep(18.0, 45.0, dist)));
 	}
 	ALBEDO = c;
 	ROUGHNESS = clamp(rough, 0.05, 1.0);

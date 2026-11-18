@@ -98,6 +98,113 @@ func test_the_look_gives_tile_stand_ins_library_materials() -> void:
 	Lib.reset()
 
 
+## The audit fails a flat colour or a surface with no wear outside the named exception list (P2-083 step 2,
+## criterion 2): the judge of game/debug/material_probe.gd on fixture materials. The same fixtures are measured on a
+## real frame by the scenario material_audit (the probe's `fixture` option).
+func test_audit_fails_flat_colour_and_no_wear_fixtures() -> void:
+	var Probe: GDScript = load("res://debug/material_probe.gd")
+	var kinds := func(list: Array, with_debt: bool) -> Array:
+		var out := []
+		for j: Dictionary in list:
+			if bool(j.debt) == with_debt:
+				out.append(str(j.kind))
+		return out
+	# a plain StandardMaterial3D the library does not know: a flat colour
+	var plain := StandardMaterial3D.new()
+	t.ok(Probe._plain(plain), "a StandardMaterial3D with no texture can only be a flat colour")
+	var found: Array = Probe.judge(Lib.describe(plain), true, 0.0, 400, true, 30, Probe.FLAT)
+	t.ok("flat" in kinds.call(found, false) and not "flat" in kinds.call(found, true), "a flat colour surface fails: %s" % [found])
+	# a library material that measures flat up close fails too, whatever the registry says it carries
+	var good := {"id": "x", "class": "wall", "detail": "procedural", "depth": "bump", "wear": ["contact", "streak"], "exempt": "", "debt": {}}
+	t.ok(Probe.judge(good, false, 0.03, 400, true, 30, Probe.FLAT).is_empty(), "a surface with detail, depth, wear and contact passes")
+	t.ok("flat" in kinds.call(Probe.judge(good, false, 0.004, 400, true, 30, Probe.FLAT), false), "the same surface measured flat fails")
+	# no wear layer
+	var bare := good.duplicate()
+	bare["wear"] = []
+	found = Probe.judge(bare, false, 0.03, 400, true, 30, Probe.FLAT)
+	t.ok("no_wear" in kinds.call(found, false), "a surface with no wear layer fails: %s" % [found])
+	# only the named list lets anything through: an exception, or a gap the registry lists as debt (reported, not failed)
+	var lamp := {"id": "emit", "class": "emitter", "exempt": "light emitter: a lamp's lens", "wear": [], "depth": "none", "debt": {}}
+	t.ok(Probe.judge(lamp, true, 0.0, 400, true, 30, Probe.FLAT).is_empty(), "a named exception is no problem")
+	var owed := bare.duplicate()
+	owed["debt"] = {"wear": "follow-up named"}
+	found = Probe.judge(owed, false, 0.03, 400, true, 30, Probe.FLAT)
+	t.ok("no_wear" in kinds.call(found, true) and not "no_wear" in kinds.call(found, false), "a listed debt is reported as debt")
+	t.ok("no_contact" in kinds.call(found, false), "and does not excuse another missing layer (the contact mask)")
+	# too little of the frame to judge: nothing
+	t.ok(Probe.judge(bare, false, -1.0, 0, false, 30, Probe.FLAT).is_empty(), "a material under the block count is not judged")
+	# the registry's own check: a library surface may not claim a contact mask it cannot draw
+	var claim := {"materials": {"w": {"class": "wall", "family": "lib_surface", "detail": "procedural", "depth": "bump", "wear": ["contact"], "surface": {"kind": 3, "contact": 0}}}}
+	t.ok(Lib.problems(claim).size() == 1, "a contact mask with no contact mode is a registry problem: %s" % ", ".join(Lib.problems(claim)))
+
+
+## Step 2: the kits' stand-ins are library kinds, tagged with their options.
+func test_kit_stand_ins_are_library_kinds() -> void:
+	Lib.reset()
+	for id: String in ["kit_structure", "kit_stone", "kit_limewash", "kit_ballast"]:
+		t.ok(Lib.surface(id) != null, "%s is a library surface" % id)
+	t.ok(int(Lib.surface("kit_structure").get_shader_parameter("kind")) == 10, "the structures' masonry is picked by the vertex colour")
+	t.ok(int(Lib.surface("kit_structure").get_shader_parameter("contact_mode")) == 4, "with the contact grime up from each piece's foot")
+	var st: RefCounted = _style("stylised_b", "afternoon")
+	var a := StandardMaterial3D.new()
+	Lib.tag(a, "kit_structure", {"wear": 0.75})
+	var b := StandardMaterial3D.new()
+	Lib.tag(b, "kit_structure", {"wear": 0.38})
+	var ma: ShaderMaterial = st.material_for(a)
+	var mb: ShaderMaterial = st.material_for(b)
+	t.ok(Lib.id_of(ma) == "kit_structure" and ma != mb, "a tagged stand-in gets its library material, one per set of options")
+	t.near(float(ma.get_shader_parameter("wear")), 0.75, 1e-6, "with the wear it was tagged with")
+	t.ok(Lib.describe(st.material_for(Lib.tag(StandardMaterial3D.new(), "kit_stone"))).depth == "bump", "landmark stone has its depth layer")
+	Lib.reset()
+
+
+## Step 2: a kit box is chamfered and its pieces carry their foot for the contact grime.
+func test_kit_mesh_soft_boxes_and_seams() -> void:
+	var KitMesh: GDScript = load("res://world/landmarks/kit_mesh.gd")
+	var hard: RefCounted = KitMesh.new()
+	hard.box(Vector3(0, 0.5, 0), Vector3(1, 1, 1), Color.WHITE)
+	var soft: RefCounted = KitMesh.new()
+	soft.soft = true
+	soft.seams = true
+	soft.push(Transform3D(Basis.IDENTITY, Vector3(0, 2.0, 0)))
+	soft.box(Vector3(0, 0.5, 0), Vector3(1, 1, 1), Color.WHITE)
+	soft.box(Vector3(3, 0.03, 0), Vector3(1, 0.06, 1), Color.WHITE)
+	soft.pop()
+	t.ok(int(hard.triangles) == 10 and int(soft.triangles) == 10 + 16 + 4 + 10, "a soft box adds its chamfers and corners (%d), a thin slab stays square" % soft.triangles)
+	var arr: Array = soft.arrays_of("main")["matte"]
+	var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	t.ok(uv.size() == v.size(), "every vertex carries its piece's foot")
+	var feet := {}
+	var lo := INF
+	var hi := -INF
+	for i in v.size():
+		feet[snappedf(uv[i].y, 0.001)] = true
+		lo = minf(lo, v[i].y)
+		hi = maxf(hi, v[i].y)
+		if uv[i].x < 0.5:
+			feet["none"] = true
+	t.ok(feet.size() == 1 and feet.has(2.0), "the foot of both boxes is the height they stand on: %s" % [feet.keys()])
+	t.near(lo, 2.0, 1e-5, "the soft box keeps its size (bottom)")
+	t.near(hi, 3.0, 1e-5, "and its top")
+	# the stand-in sink's soft box: closed, the same size, clockwise front faces
+	var Prims: GDScript = load("res://scenes/standin/prims.gd")
+	var sb: Array = Prims.soft_box_arrays(Vector3(2, 1, 0.3), 0.018)
+	var sv: PackedVector3Array = sb[Mesh.ARRAY_VERTEX]
+	var sn: PackedVector3Array = sb[Mesh.ARRAY_NORMAL]
+	var si: PackedInt32Array = sb[Mesh.ARRAY_INDEX]
+	var box := AABB(sv[0], Vector3.ZERO)
+	for p in sv:
+		box = box.expand(p)
+	t.ok(box.size.is_equal_approx(Vector3(2, 1, 0.3)), "the sink's soft box keeps its size: %s" % box.size)
+	var wrong := 0
+	for k in range(0, si.size(), 3):
+		var fn := (sv[si[k + 1]] - sv[si[k]]).cross(sv[si[k + 2]] - sv[si[k]])
+		if fn.dot(sn[si[k]]) >= 0.0:
+			wrong += 1
+	t.ok(si.size() / 3 == 12 + 24 + 8 and wrong == 0, "44 triangles, every one clockwise seen from outside (%d wrong)" % wrong)
+
+
 func _style(id: String, light: String) -> RefCounted:
 	return load(DIR + id + ".gd").new(load(DIR + id + ".tres"), load(DIR + "light_" + light + ".tres"))
 

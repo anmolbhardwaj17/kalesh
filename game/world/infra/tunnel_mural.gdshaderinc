@@ -16,6 +16,7 @@
 //           with the kit's green base
 //   kind 2  a pillar of the wide section: its colour (COLOR.rgb) with a mandala and borders (UV.x across the face,
 //           0 to 1.1 on the front; a side face has UV.x from 3)
+#include "res://render/materials/material_lib.gdshaderinc"
 uniform int kind = 0;
 uniform float roughness_base = 0.75;
 // The owner's mural strips (P2-074, public/assets by id, set by game/world/systems/infra.gd once loaded; use_* 0 keeps
@@ -145,6 +146,18 @@ float warli(vec2 q, float up) {
 	limbs = min(limbs, min(seg(q, vec2(-0.08, 0.39), vec2(-0.15, 0.31)), seg(q, vec2(-0.15, 0.31), hl)));
 	limbs = min(limbs, min(seg(q, vec2(0.08, 0.39), vec2(0.15, 0.31)), seg(q, vec2(0.15, 0.31), hr)));
 	return min(d, limbs - 0.013);
+}
+
+// The wall's relief in metres under the paint (P2-083 step 2, the library's depth layer): the panel joints of
+// concrete() as grooves, its chips as shallow breaks, the flecks of brushed() as pits, the drag of the brush as a
+// thin ridged coat. `joints` 0 for a pillar (no panel joints).
+float mural_relief(vec2 uv, float joints) {
+	float j = abs(mod(uv.x + 1.5, 3.0) - 1.5);
+	float groove = fill(j - 0.008) * joints;
+	float chip = smoothstep(0.86, 0.9, vnoise(uv * 26.0)) * smoothstep(0.16, 0.02, j) * smoothstep(2.4, 1.0, uv.y) * joints;
+	float fleck = smoothstep(0.86, 0.92, vnoise(uv * vec2(38.0, 52.0))) * smoothstep(0.6, 0.8, vnoise(uv * 0.7 + 11.0));
+	float drag = vnoise(vec2(uv.x * 24.0, uv.y * 1.4)) - 0.5;
+	return -0.006 * groove - 0.002 * chip - 0.001 * fleck + 0.0008 * drag + 0.0012 * (vnoise(uv * 70.0) - 0.5);
 }
 
 // brush streaks, a colour shift per motif cell and flecks of the concrete showing through
@@ -598,7 +611,7 @@ void fragment() {
 	TUNNEL_DIRS
 	float near = clamp(1.0 - t_dist / 45.0, 0.0, 1.0);
 	vec3 g = t_n2d(UV * 17.0);
-	vec3 nb = t_bend(v_wnrm, g.yz * 0.05 * near);
+	vec3 nb = lib_bump(t_bend(v_wnrm, g.yz * 0.05 * near), v_wpos, mural_relief(UV, kind == 2 ? 0.0 : 1.0) * t_depth_fade(t_dist));
 	// darker into the curve at the top of a wall and down to its foot; a pillar: up from its plinth
 	float ao = kind == 0 ? mix(0.72, 1.0, smoothstep(0.62, 1.5, left)) * mix(0.62, 1.0, smoothstep(0.6, 1.9, UV.y)) : mix(0.6, 1.0, smoothstep(0.7, 1.8, UV.y));
 	ALBEDO = tunnel_out(tunnel_shade(to_linear(c), nb, t_v, v_s0, v_s1, t_d0, t_d1, 30.0, 0.11, ao), t_dist);
@@ -606,5 +619,7 @@ void fragment() {
 #else
 	ALBEDO = to_linear(c);
 	ROUGHNESS = roughness_base;
+	float m_dist = length(VERTEX);
+	NORMAL = lib_bump(NORMAL, VERTEX, mural_relief(UV, kind == 2 ? 0.0 : 1.0) * (1.0 - smoothstep(18.0, 45.0, m_dist)));
 #endif
 }

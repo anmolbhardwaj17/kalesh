@@ -37,6 +37,14 @@ var collide := false
 ## Highest point drawn (landmark frame) and the triangle count.
 var top := -INF
 var triangles := 0
+## Softening (P2-083 step 2, FIDELITY_BAR.md "Budgets" row 8). `soft`: a box whose sides are all 12 cm or more gets
+## its arrises chamfered (1 to 2.5 cm), so an edge catches a line of light instead of meeting at a bare right angle.
+## `seams`: every vertex carries in its UV where the piece it belongs to stands (UV.x 1, UV.y the height of its foot in
+## the mesh's frame; UV.x 0: not a standing piece), so a library surface draws contact grime up from the foot
+## (lib_surface.gdshader contact_mode 4). A builder sets both for the level the player walks up to.
+var soft := false
+var seams := false
+var _foot := NAN
 
 
 func push(local: Transform3D) -> void:
@@ -76,7 +84,12 @@ func tri(a: Vector3, b: Vector3, c: Vector3, col: Color) -> void:
 	s.v.append_array([wa, wb, wc])
 	s.n.append_array([nrm, nrm, nrm])
 	s.c.append_array([col, col, col])
-	if not s.uv.is_empty():
+	if seams:
+		if s.uv.size() < base:
+			s.uv.resize(base)
+		var u := Vector2.ZERO if is_nan(_foot) else Vector2(1.0, _foot)
+		s.uv.append_array([u, u, u])
+	elif not s.uv.is_empty():
 		s.uv.append_array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 	s.i.append_array([base, base + 2, base + 1])
 	top = maxf(top, maxf(wa.y, maxf(wb.y, wc.y)))
@@ -98,7 +111,12 @@ func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, col: Color) -> void:
 	s.v.append_array([wa, wb, wc, wd])
 	s.n.append_array([nrm, nrm, nrm, nrm])
 	s.c.append_array([col, col, col, col])
-	if not s.uv.is_empty():
+	if seams:
+		if s.uv.size() < base:
+			s.uv.resize(base)
+		var u := Vector2.ZERO if is_nan(_foot) else Vector2(1.0, _foot)
+		s.uv.append_array([u, u, u, u])
+	elif not s.uv.is_empty():
 		s.uv.append_array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 	s.i.append_array([base, base + 2, base + 1, base, base + 3, base + 2])
 	top = maxf(top, maxf(maxf(wa.y, wb.y), maxf(wc.y, wd.y)))
@@ -155,18 +173,81 @@ func quad_n(a: Vector3, b: Vector3, c: Vector3, d: Vector3, na: Vector3, nb: Vec
 func box(c: Vector3, sz: Vector3, col: Color, yaw := 0.0, bottom := false, solid := true) -> void:
 	push(Transform3D(Basis(Vector3.UP, yaw), c))
 	var h := sz * 0.5
-	var p := [Vector3(-h.x, -h.y, -h.z), Vector3(h.x, -h.y, -h.z), Vector3(h.x, -h.y, h.z), Vector3(-h.x, -h.y, h.z),
-		Vector3(-h.x, h.y, -h.z), Vector3(h.x, h.y, -h.z), Vector3(h.x, h.y, h.z), Vector3(-h.x, h.y, h.z)]
-	quad(p[4], p[7], p[6], p[5], col) # top
-	quad(p[0], p[4], p[5], p[1], col) # -z
-	quad(p[2], p[6], p[7], p[3], col) # +z
-	quad(p[3], p[7], p[4], p[0], col) # -x
-	quad(p[1], p[5], p[6], p[2], col) # +x
-	if bottom:
-		quad(p[0], p[1], p[2], p[3], col)
+	var was := _foot
+	if is_nan(_foot):
+		_foot = (xf * Vector3(0, -h.y, 0)).y
+	var least := minf(sz.x, minf(sz.y, sz.z))
+	if soft and least >= SOFT_MIN_M:
+		_soft_box(h, clampf(least * 0.06, 0.008, 0.025), col, bottom)
+	else:
+		var p := [Vector3(-h.x, -h.y, -h.z), Vector3(h.x, -h.y, -h.z), Vector3(h.x, -h.y, h.z), Vector3(-h.x, -h.y, h.z),
+			Vector3(-h.x, h.y, -h.z), Vector3(h.x, h.y, -h.z), Vector3(h.x, h.y, h.z), Vector3(-h.x, h.y, h.z)]
+		quad(p[4], p[7], p[6], p[5], col) # top
+		quad(p[0], p[4], p[5], p[1], col) # -z
+		quad(p[2], p[6], p[7], p[3], col) # +z
+		quad(p[3], p[7], p[4], p[0], col) # -x
+		quad(p[1], p[5], p[6], p[2], col) # +x
+		if bottom:
+			quad(p[0], p[1], p[2], p[3], col)
+	_foot = was
 	if collide and solid:
 		colliders.append({"kind": "box", "xf": xf, "size": sz})
 	pop()
+
+
+## The least side of a box that `soft` chamfers.
+const SOFT_MIN_M := 0.12
+
+
+## The box of `box` (half size h about the frame's origin) with a chamfer `e` on every edge between two faces it
+## draws, and a triangle at each corner where three chamfers meet. The faces keep the box's size.
+func _soft_box(h: Vector3, e: float, col: Color, bottom: bool) -> void:
+	var ax := [Vector3.RIGHT, Vector3.UP, Vector3.BACK]
+	var hv := [h.x, h.y, h.z]
+	# is the face of axis i on side sg drawn (the underside only with `bottom`)
+	var drawn := func(i: int, sg: float) -> bool: return bottom or i != 1 or sg > 0.0
+	for i in 3:
+		var j := (i + 1) % 3
+		var k := (i + 2) % 3
+		for sg: float in [1.0, -1.0]:
+			if drawn.call(i, sg):
+				# the face, set in by the chamfer wherever its neighbour is drawn
+				var o: Vector3 = ax[i] * sg * hv[i]
+				var jp: Vector3 = ax[j] * (hv[j] - (e if drawn.call(j, 1.0) else 0.0))
+				var jn: Vector3 = ax[j] * (hv[j] - (e if drawn.call(j, -1.0) else 0.0))
+				var kp: Vector3 = ax[k] * (hv[k] - (e if drawn.call(k, 1.0) else 0.0))
+				var kn: Vector3 = ax[k] * (hv[k] - (e if drawn.call(k, -1.0) else 0.0))
+				_oquad(o - jn - kn, o + jp - kn, o + jp + kp, o - jn + kp, ax[i] * sg, col)
+		# the chamfers along axis i, between the faces of j and k
+		for sj: float in [1.0, -1.0]:
+			for sk: float in [1.0, -1.0]:
+				if not (drawn.call(j, sj) and drawn.call(k, sk)):
+					continue
+				var a: Vector3 = ax[j] * sj * hv[j] + ax[k] * sk * (hv[k] - e)
+				var d: Vector3 = ax[j] * sj * (hv[j] - e) + ax[k] * sk * hv[k]
+				var ip: Vector3 = ax[i] * (hv[i] - (e if drawn.call(i, 1.0) else 0.0))
+				var im: Vector3 = ax[i] * (hv[i] - (e if drawn.call(i, -1.0) else 0.0))
+				_oquad(a - im, a + ip, d + ip, d - im, ax[j] * sj + ax[k] * sk, col)
+	for sx: float in [1.0, -1.0]:
+		for sy: float in [1.0, -1.0]:
+			if sy < 0.0 and not bottom:
+				continue
+			for sz: float in [1.0, -1.0]:
+				var a := Vector3(sx * h.x, sy * (h.y - e), sz * (h.z - e))
+				var b := Vector3(sx * (h.x - e), sy * h.y, sz * (h.z - e))
+				var c := Vector3(sx * (h.x - e), sy * (h.y - e), sz * h.z)
+				if (b - a).cross(c - a).dot(Vector3(sx, sy, sz)) > 0.0:
+					tri(a, b, c, col)
+				else:
+					tri(a, c, b, col)
+
+
+## A flat quad facing `want` (the corners in either order round it).
+func _oquad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, want: Vector3, col: Color) -> void:
+	if (b - a).cross(c - a).dot(want) > 0.0:
+		quad(a, b, c, d, col)
+	else:
+		quad(a, d, c, b, col)
 
 
 ## A collision box only (nothing drawn): centre c, full size sz, turned yaw about Y, in the current frame.
@@ -181,6 +262,9 @@ func prism(poly: PackedVector2Array, y0: float, y1: float, col: Color, roof := C
 		return
 	var ccw := _area(poly) < 0.0 # in x, z with z south, a negative shoelace area runs counter-clockwise seen from above
 	var n := poly.size()
+	var was := _foot
+	if is_nan(_foot):
+		_foot = (xf * Vector3(poly[0].x, y0, poly[0].y)).y
 	for k in n:
 		var a := poly[k]
 		var b := poly[(k + 1) % n]
@@ -189,6 +273,7 @@ func prism(poly: PackedVector2Array, y0: float, y1: float, col: Color, roof := C
 		else:
 			quad(Vector3(b.x, y0, b.y), Vector3(a.x, y0, a.y), Vector3(a.x, y1, a.y), Vector3(b.x, y1, b.y), col)
 	cap(poly, y1, roof if roof.a > 0.0 else col, true)
+	_foot = was
 	if collide and solid:
 		var pts := PackedVector3Array()
 		for q in poly:
@@ -430,6 +515,9 @@ func arrays_of(part_name: String) -> Dictionary:
 		a[Mesh.ARRAY_VERTEX] = s.v
 		a[Mesh.ARRAY_NORMAL] = s.n
 		a[Mesh.ARRAY_COLOR] = s.c
+		if seams and not s.uv.is_empty() and s.uv.size() < s.v.size():
+			# the pieces drawn last carried no foot (a lathe, a rod): UV.x 0
+			s.uv.resize(s.v.size())
 		if not s.uv.is_empty() and s.uv.size() == s.v.size():
 			a[Mesh.ARRAY_TEX_UV] = s.uv
 		if s.cu0.size() == s.v.size() * 4 and s.cu1.size() == s.v.size() * 4:
