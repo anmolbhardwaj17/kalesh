@@ -706,3 +706,4 @@
 {"id":"mmwmalmpy","ts":"2026-11-18T15:45:50.531Z","reply":"Good catch: today footpaths follow only the road class; zoning holds a text street section. Added P2-261 so each zone's footpath, cycle track, bus stops and footpath state drive the bake; the golden street's own ground and kerbs are built in P2-159.","tasks":[],"triage":{"kind":"direction","replan":"RP-9"}}
 {"id":"mmwmb6rmn","ts":"2026-11-18T16:01:35.889Z","reply":"Only the P2-143 target board builder is running.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwmcxrkv","ts":"2026-11-18T16:50:34.659Z","reply":"Yes, the zoning map is done and merged (PR 193). Round 3 was only the third check of its small fixes.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmwmcydv1","ts":"2026-11-18T16:51:03.596Z","reply":"It runs on Opus. Fable is used up (54 of 54) and was only ever for P2-083 and P2-121.","tasks":[],"triage":{"kind":"answer"}}
