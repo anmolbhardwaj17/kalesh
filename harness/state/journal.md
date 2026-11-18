@@ -2059,3 +2059,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 04:10 mentor message mmwmpfpjn handled (triage answer): The dashboard is running at http://localhost:4488 (restarted at the pause, with the latest Props page).
 - 2026-11-19 04:15 replan RP-17 from note mmwmpkv33: applied: Red Fort subway entry built shut; walkable subway deferred
 - 2026-11-19 04:15 mentor message mmwmpkv33 handled (triage direction): Subway: kept shut by default, the walkable subway is deferred (DEFERRED.md). Grey card: needs your go-ahead, asked in the terminal.
+- 2026-11-19 04:15 replan RP-18 from note mmwmpm1ml: applied: Red Fort subway entry built shut; walkable subway deferred
+- 2026-11-19 04:15 mentor message mmwmpm1ml handled (triage direction): Subway: kept shut by default, the walkable subway is deferred (DEFERRED.md). Grey card: needs your go-ahead, asked in the terminal.
