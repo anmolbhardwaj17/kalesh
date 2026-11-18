@@ -1924,3 +1924,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 13:24 [P2-245] model: opus
 - 2026-11-18 13:24 [P2-245] start (attempt 1): Issue map legend: show issues fixed by a hand override as fixed, not queued
 - 2026-11-18 14:00 [P2-245] done: Issue map legend counts equal health.json (repaired 6328, by hand 53, switched off 3, explained 55, joined in one bake 51, open 0, high 0); test bakes no longer redraw the real picture; R-STITCH-07 51 of 63 joined and closed, 12 dead ends on backdrop or closed pieces listed; R-ROAD-04 37 roads all match. Tests fail before, pass after; npm test 1825, Godot 247, quick 13/13; picture read. PR 187.
+- 2026-11-18 14:00 [P2-256] added: Test bakes still write graph, elevation, lane and mesh pictures into the real reports/map (type tooling)
