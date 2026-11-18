@@ -1943,3 +1943,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 16:55 mentor message mmwm1bsjg handled (triage answer): Per-object judge scores: Props page /props, scorer filter Look judge. The full India Gate verdict is only a file for now (harness/data/judge/RL-01/2026-11-18.json); no dashboard view yet.
 - 2026-11-18 17:07 mentor message mmwm1qjr7 handled (triage answer): 8 done since 6 AM (P2-084, P2-249, P2-135, P2-136, P2-083, P2-245, P2-244, P2-137); 24 left to the golden street sign-off, listed in the terminal.
 - 2026-11-18 17:27 [P2-121] start (attempt 1): District zoning map: which buildings belong where, with transitions (the style heat map)
+- 2026-11-18 17:28 mentor message mmwm2huuo handled (triage answer): Explained the judge exam choice in simple words in the terminal.
