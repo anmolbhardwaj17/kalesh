@@ -43,7 +43,7 @@ export async function viewSheet({ view, ref = null, shot, rec = null, checks = [
   for (const c of await photo(rf, SIDE_W, half, `real: ${real?.title || 'no photo'}`, `${real?.date || 'date ?'}, ${real?.source || ''}`, '#1d2a1d')) comps.push({ ...c, top: top + c.top, left: GAME_W + c.left });
   const g = view.gameRef || {};
   const fr = ref?.frames?.[0] || null;
-  const gf = fr?.path ? path.join(meta.root, fr.path) : null;
+  const gf = fr?.abs || (fr?.path ? path.join(meta.root, fr.path) : null);
   const shots = (ref?.shots || []).join(', ') || '?';
   const waitText = `${WAITING}: shot ${shots} of SHOT_LIST.md`;
   // the owner's reference frame when it is on this machine; else the second real photo, with the frame it waits for
@@ -53,7 +53,7 @@ export async function viewSheet({ view, ref = null, shot, rec = null, checks = [
   const bottom = useReal2
     ? await photo(rf2, SIDE_W, gh - half, `real: ${real2.title || ''}`, `${real2.date || 'date ?'}, ${real2.source || ''}; ${g.game || 'WD2 / GTA V'} frame ${waitText}`, '#1d2a1d')
     : gf && fs.existsSync(gf)
-      ? await photo(gf, SIDE_W, gh - half, `reference: ${fr.game}, shot ${fr.num}: ${g.want || ''}`, `${fr.path} (owner frame, local)`, '#1d1d2a')
+      ? await photo(gf, SIDE_W, gh - half, fr.target ? `target board: ${fr.game}, shot ${fr.num} (craft only)` : `reference: ${fr.game}, shot ${fr.num}: ${g.want || ''}`, fr.target ? `${fr.target.id}, ${fr.target.light}: ${fr.target.text}` : `${fr.path} (owner frame, local)`, '#1d1d2a')
       : await photo(null, SIDE_W, gh - half, `reference: ${g.game || 'Watch Dogs 2 / GTA V'}: ${g.want || ''}`, `${waitText} (not a blocker)`, '#1d1d2a', [{ t: WAITING, color: '#d8b23a' }, { t: `shot ${shots}, harness/design/reference/games/SHOT_LIST.md`, size: 10, color: '#999' }]);
   for (const c of bottom) comps.push({ ...c, top: top + half + c.top, left: GAME_W + c.left });
   // checks and scores
