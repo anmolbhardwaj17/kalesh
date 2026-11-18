@@ -1,0 +1,136 @@
+#!/usr/bin/env node
+// Asset intake gate (P2-150, system audit S1): nothing enters the game without passing its spec. Imports a GLB, glTF or
+// FBX through Godot's own importers (tools/assets/intake.gd, headless, in an empty scratch project), judges it against
+// the kind's spec in the asset library (tools/assets/intake_lib.mjs) and writes the report to
+// harness/reports/intake/<kind>.json (the Props page shows it). A pass copies the model to
+// game/assets/library/<kind>/<kind>.glb with asset.json (state candidate) and records `intake` on the kind in
+// harness/data/asset_library.json; a fail prints each reason and exits 1. An asset becomes approved only after a critic
+// or the judge scores it in place (asset library state rule, P2-137).
+const USAGE = `usage: node tools/assets/intake.mjs <model.glb|.gltf|.fbx> --kind <library kind id> --licence <licence>
+         [--source cc0_library|ai_3d|owner_upload|code_model] [--url <source page>] [--author "..."]
+         [--map slot=library_material,...] [--dry] [--json]
+  --kind     the asset library kind (node harness/bin/asset_library.mjs list); parametric kinds are never imported
+  --licence  CC0-1.0, CC-BY-4.0, "owner, <tool> commercial use", ...; CC0-1.0 implies --source cc0_library
+  --url      the source page (needed for cc0_library and ai_3d)
+  --map      material slot names that are not library ids: "Stone=stone_sandstone_red,Metal=metal_painted"
+  --dry      judge and write the report, but copy nothing and leave the library alone
+  --json     print the report as JSON
+  exit 0 pass, 1 refused (each reason printed), 2 usage`;
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { ROOT, parseArgs, checkCliArgs } from '../../harness/bin/lib.mjs';
+import { resolveGodot } from '../../harness/bin/godot.mjs';
+import { formatLibrary } from '../../harness/bin/asset_library_lib.mjs';
+import { judgeIntake, parseMap, intakeRecord, recordIntake } from './intake_lib.mjs';
+
+// real path: Godot warns on a case mismatch when the shell's cwd spells the folder differently
+const HERE = fs.realpathSync.native(path.dirname(fileURLToPath(import.meta.url)));
+const FLAGS = ['kind', 'licence', 'source', 'url', 'author', 'map', 'dry', 'json'];
+const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+const rel = (f) => (path.resolve(f).startsWith(ROOT + path.sep) ? path.relative(ROOT, path.resolve(f)) : path.resolve(f));
+
+export const FILES = {
+  library: path.join(ROOT, 'harness', 'data', 'asset_library.json'),
+  sizes: path.join(ROOT, 'harness', 'data', 'asset_sizes.json'),
+  materials: path.join(ROOT, 'game', 'data', 'materials.json'),
+  reports: path.join(ROOT, 'harness', 'reports', 'intake'),
+  assets: path.join(ROOT, 'game', 'assets', 'library'),
+};
+
+/** Measures a model through Godot (headless, an empty scratch project so no game autoload runs). With `outGlb` it also
+ * writes the model as .glb. Returns the measurement; throws with a plain message when Godot cannot read it. */
+export async function measureModel(file, outGlb = '') {
+  const g = await resolveGodot({ allowDownload: true });
+  const proj = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-intake-'));
+  try {
+    fs.writeFileSync(path.join(proj, 'project.godot'), 'config_version=5\n\n[application]\nconfig/name="intake"\n');
+    const args = ['--headless', '--path', proj, '-s', path.join(HERE, 'intake.gd'), '--', path.resolve(file), ...(outGlb ? [path.resolve(outGlb)] : [])];
+    const r = spawnSync(g.path, args, { encoding: 'utf8', timeout: 240000, maxBuffer: 64 * 1024 * 1024 });
+    const out = `${r.stdout || ''}${r.stderr || ''}`;
+    const failed = /INTAKE_FAIL (.*)/.exec(out);
+    if (failed) throw new Error(failed[1].trim());
+    const line = out.split('\n').find((l) => l.startsWith('INTAKE_JSON '));
+    if (!line) throw new Error(r.error?.code === 'ETIMEDOUT' ? 'Godot took too long to import the model' : 'Godot gave no measurement');
+    return JSON.parse(line.slice('INTAKE_JSON '.length));
+  } finally {
+    fs.rmSync(proj, { recursive: true, force: true });
+  }
+}
+
+function out(msg) { console.log(msg); }
+
+export async function main(argv) {
+  const args = parseArgs(argv, { booleans: ['dry', 'json'] });
+  const file = args._[0];
+  const chk = checkCliArgs({ ...args, _: args._.slice(1) }, FLAGS, USAGE);
+  if (chk.exit !== null) { out(chk.text); return chk.exit; }
+  if (!file) { out(`no model file\n\n${USAGE}`); return 2; }
+  if (!args.kind || args.kind === true) { out(`--kind is required\n\n${USAGE}`); return 2; }
+  if (!fs.existsSync(file)) { out(`no such file ${file}`); return 2; }
+  const ext = path.extname(file).toLowerCase();
+  if (!['.glb', '.gltf', '.fbx'].includes(ext)) { out(`${file}: the intake takes .glb, .gltf or .fbx`); return 2; }
+  let map;
+  try { map = parseMap(args.map === true ? '' : args.map); } catch (e) { out(e.message); return 2; }
+
+  const lib = readJ(FILES.library, null);
+  if (!lib) { out(`no asset library at ${rel(FILES.library)}: run node harness/bin/asset_library.mjs sync`); return 1; }
+  const kind = lib.kinds.find((k) => k.id === args.kind);
+  if (!kind) { out(`${args.kind} is not in the asset library: add it with node harness/bin/asset_library.mjs add ${args.kind} --class <class>`); return 1; }
+  const materialIds = new Set(Object.keys(readJ(FILES.materials, { materials: {} }).materials || {}));
+  const sizes = readJ(FILES.sizes, null);
+  const meta = { licence: args.licence === true ? '' : args.licence, source: args.source === true ? null : args.source, url: args.url === true ? null : args.url, author: args.author === true ? null : args.author };
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-intake-out-'));
+  const converted = ext === '.glb' ? '' : path.join(tmp, `${kind.id}.glb`);
+  let measure;
+  try {
+    measure = await measureModel(file, converted);
+  } catch (e) {
+    fs.rmSync(tmp, { recursive: true, force: true });
+    out(`refused: Godot could not import ${file}: ${e.message}`);
+    return 1;
+  }
+  const verdict = judgeIntake(kind, measure, { meta, map, materialIds, sizes });
+  const sha256 = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  const date = new Date().toISOString();
+  const reportFile = path.join(FILES.reports, `${kind.id}.json`);
+  let wrote = null;
+  if (verdict.ok && !args.dry) {
+    const dir = path.join(FILES.assets, kind.id);
+    fs.mkdirSync(dir, { recursive: true });
+    const glb = path.join(dir, `${kind.id}.glb`);
+    fs.copyFileSync(converted || file, glb);
+    const metaFile = path.join(dir, 'asset.json');
+    const rec = intakeRecord({ verdict, meta, files: [rel(glb)], sha256, date, report: rel(reportFile) });
+    fs.writeFileSync(metaFile, `${JSON.stringify({ kind: kind.id, class: kind.class, original: path.basename(file), ...rec }, null, 2)}\n`);
+    recordIntake(lib, kind.id, { ...rec, files: [rel(glb), rel(metaFile)] });
+    lib.count = lib.kinds.length;
+    fs.writeFileSync(FILES.library, formatLibrary(lib));
+    wrote = [rel(glb), rel(metaFile), rel(FILES.library)];
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
+  const report = {
+    _doc: 'Asset intake report (P2-150, tools/assets/intake.mjs). ok: every check passed; reasons: what refused it; checks: one row per rule with the measured value and the limit.',
+    kind: kind.id, class: kind.class, file: rel(file), sha256, date, engine: measure.engine || null, ok: verdict.ok,
+    state: verdict.ok ? (args.dry ? 'would be candidate (dry run)' : 'candidate') : 'refused',
+    reasons: verdict.reasons, warnings: verdict.warnings, checks: verdict.checks, measured: verdict.measured, summary: verdict.summary,
+    licence: meta.licence || null, source: verdict.source, sourceUrl: meta.url || null, dry: !!args.dry, wrote,
+  };
+  fs.mkdirSync(FILES.reports, { recursive: true });
+  fs.writeFileSync(reportFile, `${JSON.stringify(report, null, 2)}\n`);
+  if (args.json) out(JSON.stringify(report, null, 2));
+  else {
+    for (const c of verdict.checks) out(`${c.ok ? 'ok  ' : 'FAIL'} ${c.check.padEnd(10)} ${JSON.stringify(c.value)}${c.why.length ? `\n       ${c.why.join('\n       ')}` : ''}`);
+    for (const w of verdict.warnings) out(`note ${w}`);
+    out(verdict.ok ? `PASS ${kind.id}: ${args.dry ? 'dry run, nothing copied' : `candidate, wrote ${wrote.join(', ')}`}; report ${rel(reportFile)}` : `REFUSED ${kind.id}: ${verdict.reasons.length} reason(s); report ${rel(reportFile)}`);
+  }
+  return verdict.ok ? 0 : 1;
+}
+
+if (process.argv[1] && fs.realpathSync.native(path.resolve(process.argv[1])) === fs.realpathSync.native(fileURLToPath(import.meta.url))) {
+  main(process.argv.slice(2)).then((code) => process.exit(code), (e) => { console.log(e.message); process.exit(1); });
+}

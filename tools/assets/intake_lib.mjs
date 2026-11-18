@@ -1,0 +1,260 @@
+// Asset intake gate (P2-150, system audit S1): the pure judgement of one model against its kind's spec in the asset
+// library (harness/data/asset_library.json, P2-148). tools/assets/intake.mjs measures the model through Godot
+// (tools/assets/intake.gd) and calls `judgeIntake` with what it measured; nothing here reads or writes files.
+//
+// The checks, one row each in the report: licence (and the source the class allows), triangles per LOD, LODs present,
+// texel density, material slots mapped to library materials, collision, real-world size against the kind's range
+// (harness/data/asset_sizes.json), pivot (base centre on the ground) and axes (+Y up, no mirroring, front -Z when a
+// `front` marker is present). Vehicle kinds get the parts spec of P2-115 when it lands (`VEHICLE_RULES`).
+import { CLASSES, COLLISIONS, specCheck } from '../../harness/bin/asset_library_lib.mjs';
+
+/** Collision mesh name hints: Godot's import hints (-col, -colonly, -convcol, -convcolonly) and the common UCX_/COL_
+ * prefixes. Returns the collision type, or null for a visible mesh. */
+export function collisionOfName(name) {
+  const s = String(name || '');
+  if (/-convcol(only)?$/i.test(s) || /^UCX_/i.test(s)) return 'convex';
+  if (/-col(only)?$/i.test(s) || /^COL_/i.test(s) || /_(col|collision)$/i.test(s)) return 'trimesh';
+  return null;
+}
+
+/** Godot collision shape class to a library collision type. */
+export const SHAPE_TYPES = { BoxShape3D: 'box', CapsuleShape3D: 'capsule', CylinderShape3D: 'capsule', SphereShape3D: 'convex', ConvexPolygonShape3D: 'convex', ConcavePolygonShape3D: 'trimesh' };
+
+/** The LOD level of a visible mesh node: <part>_LOD<n> gives n, `far` or <x>_far the level after the last numbered
+ * one (resolved in summarize), anything else null (an unleveled mesh, counted as level 0). */
+export function lodOfName(name) {
+  const s = String(name || '');
+  if (/^far$|_far$/i.test(s)) return 'far';
+  const m = /_lod(\d+)$/i.exec(s);
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * What the Godot measurement says, summed: triangles per LOD (visible meshes only), the LOD level names, collision
+ * types, the material names of level 0, the size and centre of level 0, texel density over level 0's textured
+ * surfaces, mirrored nodes and the front marker.
+ */
+export function summarize(m) {
+  const visible = [];
+  const collision = [];
+  for (const mesh of m.meshes || []) {
+    const c = collisionOfName(mesh.name);
+    if (c) collision.push({ name: mesh.name, type: c });
+    else visible.push({ ...mesh, lod: lodOfName(mesh.name) });
+  }
+  for (const s of m.shapes || []) collision.push({ name: s.name, type: SHAPE_TYPES[s.shape] || 'convex' });
+  const numbered = visible.filter((v) => typeof v.lod === 'number').map((v) => v.lod);
+  const farLevel = (numbered.length ? Math.max(...numbered) : 0) + 1;
+  const levelOf = (v) => (v.lod === 'far' ? farLevel : v.lod ?? 0);
+  const top = visible.length ? Math.max(...visible.map(levelOf)) : -1;
+  const tris = Array.from({ length: top + 1 }, () => 0);
+  const present = Array.from({ length: top + 1 }, () => false);
+  for (const v of visible) { tris[levelOf(v)] += v.tris; present[levelOf(v)] = true; }
+  const lod0 = visible.filter((v) => levelOf(v) === 0);
+  const lo = [Infinity, Infinity, Infinity];
+  const hi = [-Infinity, -Infinity, -Infinity];
+  for (const v of lod0) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], v.min[k]); hi[k] = Math.max(hi[k], v.max[k]); }
+  const has = lod0.length > 0;
+  const size = has ? hi.map((h, k) => +(h - lo[k]).toFixed(4)) : [0, 0, 0];
+  const surfaces = lod0.flatMap((v) => v.surfaces || []);
+  const materials = [...new Set(visible.flatMap((v) => (v.surfaces || []).map((s) => s.material)))];
+  const textured = surfaces.filter((s) => Array.isArray(s.tex) && s.tex.length === 2 && s.worldArea > 0);
+  let texel = 'procedural';
+  let texelMin = null;
+  if (textured.length) {
+    const px = textured.reduce((a, s) => a + s.uvArea * s.tex[0] * s.tex[1], 0);
+    const area = textured.reduce((a, s) => a + s.worldArea, 0);
+    texel = Math.round(Math.sqrt(px / area));
+    texelMin = Math.round(Math.min(...textured.map((s) => Math.sqrt((s.uvArea * s.tex[0] * s.tex[1]) / s.worldArea))));
+  }
+  const front = (m.markers || []).find((k) => /^front$|_front$/i.test(k.name)) || null;
+  return {
+    tris, present, lodNames: visible.map((v) => v.name), collision, materials,
+    size: { x: size[0], y: size[1], z: size[2], height: size[1], footprint: Math.max(size[0], size[2]) },
+    bounds: has ? { min: lo, max: hi } : null,
+    texelDensity: texel, texelMin, noUv: surfaces.filter((s) => s.hasUv === false).length,
+    mirrored: (m.meshes || []).filter((v) => v.det < 0).map((v) => v.name),
+    front: front ? front.pos : null,
+  };
+}
+
+/** The real-world size range of a kind: the first sizes row whose match hits its id, else its class row (loose). */
+export function sizeRangeFor(kind, sizes) {
+  for (const r of sizes?.rows || []) if (new RegExp(r.match).test(kind.id)) return { height: r.height, footprint: r.footprint || null, row: r.match, loose: false };
+  const c = sizes?.classes?.[kind.class];
+  return c ? { height: c.height, footprint: c.footprint || null, row: `class ${kind.class}`, loose: true } : null;
+}
+
+/** Parses --map "a=b,c=d" into {a: 'b', c: 'd'}. Throws on a malformed pair. */
+export function parseMap(text) {
+  const out = {};
+  if (!text) return out;
+  for (const pair of String(text).split(',').map((s) => s.trim()).filter(Boolean)) {
+    const m = /^([^=]+)=([a-z0-9_]+)$/.exec(pair);
+    if (!m) throw new Error(`--map needs slot=library_id pairs, got "${pair}"`);
+    out[m[1].trim()] = m[2];
+  }
+  return out;
+}
+
+/** The parts spec of vehicle kinds (P2-115). Empty until it lands; the intake then names it as not checked. */
+export const VEHICLE_RULES = null;
+
+const within = (v, [a, b]) => v >= a && v <= b;
+const fmt = (n) => (Math.round(n * 1000) / 1000).toString();
+
+/** Licence and source rules. Returns {source, problems}. */
+export function licenceCheck(kind, { licence, source, url }) {
+  const p = [];
+  const lic = licence ? String(licence).trim() : '';
+  const src = source || (lic === 'CC0-1.0' ? 'cc0_library' : null);
+  if (!lic) p.push('no licence recorded: pass --licence (CC0-1.0, CC-BY-4.0, "owner, <tool> commercial use", ...)');
+  if (!src) p.push(`no source: pass --source (${CLASSES[kind.class]?.makers.join(', ')})`);
+  else if (!CLASSES[kind.class]?.makers.includes(src)) p.push(`source ${src} is not allowed for class ${kind.class} (allowed: ${CLASSES[kind.class]?.makers.join(', ')})`);
+  if (src === 'cc0_library') {
+    if (lic && lic !== 'CC0-1.0') p.push(`a CC0 library mesh needs licence CC0-1.0, got "${lic}"`);
+    if (!/^https?:\/\//.test(String(url || ''))) p.push('a CC0 library mesh needs its source page: pass --url https://...');
+  }
+  if (src === 'ai_3d' && !url) p.push('an AI 3D mesh needs the approved picture or the tool page: pass --url');
+  return { source: src, problems: p };
+}
+
+/**
+ * Judges a measured model against a library kind. `measure` is the Godot measurement (intake.gd), `meta` {licence,
+ * source, url, author}, `map` {slot name: library id}, `materialIds` a Set of game/data/materials.json ids, `sizes`
+ * harness/data/asset_sizes.json. Returns {ok, reasons, warnings, checks: [{check, ok, value, limit, why}], measured,
+ * summary, source}. A reason starts with its check name.
+ */
+export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = null, sizes = null } = {}) {
+  const checks = [];
+  const warnings = [];
+  const row = (check, ok, value, limit, why = []) => checks.push({ check, ok, value, limit, why });
+  const spec = kind.spec || {};
+  if (kind.class === 'parametric') {
+    row('class', false, kind.class, 'not parametric', ['a parametric kind is built from the map data in code (asset_library.mjs table), never imported']);
+    return finish(kind, checks, warnings, null, null, null);
+  }
+  const s = summarize(measure);
+  const lic = licenceCheck(kind, meta);
+  row('licence', lic.problems.length === 0, { licence: meta.licence || null, source: lic.source, url: meta.url || null }, 'licence recorded; source allowed for the class', lic.problems);
+
+  // triangles and LODs
+  const want = Array.isArray(spec.tris) ? spec.tris : [];
+  const lodWhy = [];
+  if (!s.tris.length) lodWhy.push('no visible mesh');
+  if (s.tris.length < want.length) lodWhy.push(`${s.tris.length} LOD level${s.tris.length === 1 ? '' : 's'}, the spec wants ${want.length}: name the meshes <part>_LOD0 to <part>_LOD${want.length - 1}${want.length > 1 ? ' (the last may be `far`)' : ''}`);
+  s.present.forEach((p, i) => { if (!p) lodWhy.push(`level ${i} is missing between named levels`); });
+  for (let i = 1; i < s.tris.length; i++) if (s.tris[i] > s.tris[i - 1]) lodWhy.push(`LOD${i} (${s.tris[i]} triangles) is heavier than LOD${i - 1} (${s.tris[i - 1]})`);
+  row('lods', lodWhy.length === 0, s.tris.length, want.length, lodWhy);
+  const triWhy = [];
+  want.forEach((max, i) => { if (s.tris[i] != null && s.tris[i] > max) triWhy.push(`LOD${i} has ${s.tris[i]} triangles, the ${spec.budget} budget is ${max}`); });
+  if (s.tris.length > want.length && want.length) warnings.push(`triangles: ${s.tris.length - want.length} level(s) past the spec's ${want.length} (not budgeted)`);
+  row('triangles', triWhy.length === 0, s.tris, want, triWhy);
+
+  // texel density
+  const tWhy = [];
+  if (typeof s.texelDensity === 'number' && spec.texelDensity && s.texelDensity < spec.texelDensity * 0.9) tWhy.push(`texel density ${s.texelDensity} px/m over level 0, the spec wants ${spec.texelDensity} (at least ${Math.round(spec.texelDensity * 0.9)})`);
+  if (s.texelDensity === 'procedural') warnings.push('texel: no embedded texture; the library materials the slots map to decide the detail');
+  if (s.noUv) warnings.push(`texel: ${s.noUv} surface(s) of level 0 have no UVs (only world-projected library materials work on them)`);
+  row('texel', tWhy.length === 0, s.texelDensity, spec.texelDensity, tWhy);
+
+  // material slots
+  const mWhy = [];
+  const mapped = [];
+  for (const name of s.materials) {
+    const id = map[name] || name;
+    if (!name) mWhy.push('a surface has no material: give every slot a material named after a library material');
+    else if (materialIds && !materialIds.has(id)) mWhy.push(`material slot "${name}" maps to no library material${map[name] ? ` (--map gave ${id}, not in game/data/materials.json)` : ': rename it to a game/data/materials.json id or pass --map'}`);
+    else mapped.push(id);
+  }
+  const ids = [...new Set(mapped)];
+  if (Array.isArray(spec.materialSlots) && ids.length > spec.materialSlots.length) mWhy.push(`${ids.length} library materials, the spec allows ${spec.materialSlots.length}`);
+  for (const id of ids) if (Array.isArray(spec.materialSlots) && !spec.materialSlots.includes(id)) warnings.push(`materials: ${id} is not one of the kind's usual slots (${spec.materialSlots.join(', ')})`);
+  row('materials', mWhy.length === 0, s.materials.map((n) => (map[n] ? `${n}=${map[n]}` : n)), spec.materialSlots, mWhy);
+
+  // collision
+  const types = [...new Set(s.collision.map((c) => c.type))];
+  const col = types.length === 0 ? 'none' : types.length > 1 || s.collision.length > 1 ? 'compound' : types[0];
+  const cWhy = [];
+  // a lead's collision is the character body's capsule in the game, never a mesh in the file
+  const bodyCollision = kind.class === 'hero_character';
+  if (bodyCollision) warnings.push('collision: a lead collides through its character body capsule (game code), not a shape in the file');
+  else if (spec.collision && spec.collision !== 'none' && col === 'none') cWhy.push(`no collision shape, the spec wants ${spec.collision}: add a mesh named <name>-colonly (or -convcolonly) or a collision shape`);
+  if (!bodyCollision && spec.collision && spec.collision !== 'none' && col !== 'none' && col !== spec.collision) warnings.push(`collision: ${col}, the spec names ${spec.collision}`);
+  row('collision', cWhy.length === 0, col, spec.collision, cWhy);
+
+  // real-world size
+  const range = sizeRangeFor(kind, sizes);
+  const zWhy = [];
+  if (!range) zWhy.push(`no real-world size range for ${kind.id}: add a row to harness/data/asset_sizes.json`);
+  else {
+    if (range.loose) warnings.push(`size: no row for ${kind.id} in harness/data/asset_sizes.json, checked against the loose ${range.row} range`);
+    const h = s.size.height;
+    if (!within(h, range.height)) {
+      let hint = '';
+      if (within(h / 100, range.height)) hint = ': it looks authored in centimetres (100 times too big)';
+      else if (within(h * 100, range.height)) hint = ': it looks 100 times too small';
+      else if (within(s.size.z, range.height)) hint = ': its depth fits the height range, it looks +Z up (export with +Y up)';
+      zWhy.push(`height ${fmt(h)} m is outside ${range.height.join(' to ')} m${hint}`);
+    }
+    if (range.footprint && !within(s.size.footprint, range.footprint)) zWhy.push(`footprint ${fmt(s.size.footprint)} m is outside ${range.footprint.join(' to ')} m`);
+  }
+  row('scale', zWhy.length === 0, s.size, range, zWhy);
+
+  // pivot: base centre on the ground
+  const pWhy = [];
+  if (s.bounds) {
+    const h = s.size.height;
+    const tolY = Math.max(0.02, 0.02 * h);
+    const tolXZ = Math.max(0.05, 0.1 * s.size.footprint);
+    const cx = (s.bounds.min[0] + s.bounds.max[0]) / 2;
+    const cz = (s.bounds.min[2] + s.bounds.max[2]) / 2;
+    if (Math.abs(s.bounds.min[1]) > tolY) pWhy.push(`the base is at y ${fmt(s.bounds.min[1])} m, the pivot must sit on the ground (within ${fmt(tolY)} m)`);
+    if (Math.abs(cx) > tolXZ || Math.abs(cz) > tolXZ) pWhy.push(`the centre is at x ${fmt(cx)}, z ${fmt(cz)} m, the pivot must be the base centre (within ${fmt(tolXZ)} m)`);
+  }
+  row('pivot', pWhy.length === 0, s.bounds, spec.pivot, pWhy);
+
+  // axes
+  const aWhy = [];
+  if (s.mirrored.length) aWhy.push(`mirrored (negative scale) on ${s.mirrored.join(', ')}: no mirroring anywhere`);
+  if (s.front && !(s.front[2] < 0)) aWhy.push(`the front marker is at z ${fmt(s.front[2])}: the model's front faces -Z`);
+  if (!s.front) warnings.push('axes: no `front` marker node, so front -Z is not checked (add an empty named front)');
+  row('axes', aWhy.length === 0, { mirrored: s.mirrored, front: s.front }, spec.axes, aWhy);
+
+  if (kind.class === 'vehicle') {
+    if (VEHICLE_RULES) row('vehicle_parts', true, null, 'P2-115', []);
+    else warnings.push('vehicle: the parts spec (P2-115) has not landed, so wheels, doors and pivots are not checked');
+  }
+  if (kind.class === 'hero_character') warnings.push('character: the skeleton and skin are not checked by the intake');
+
+  const measured = { tris: s.tris, texelDensity: s.texelDensity, materials: ids, collision: bodyCollision ? spec.collision : col, scale: 1 };
+  // the library's own spec rule must agree (the same numbers move the kind's state later)
+  const lib = specCheck({ spec, measured }, materialIds);
+  if (checks.every((c) => c.ok) && !lib.ok) row('library_spec', false, lib.problems, 'asset_library_lib specCheck', lib.problems);
+  return finish(kind, checks, warnings, measured, s, lic.source);
+}
+
+function finish(kind, checks, warnings, measured, summary, source) {
+  const reasons = checks.filter((c) => !c.ok).flatMap((c) => c.why.map((w) => `${c.check}: ${w}`));
+  return { kind: kind.id, class: kind.class, ok: reasons.length === 0, reasons, warnings, checks, measured, summary, source };
+}
+
+/** The intake record kept on the kind in the asset library after a pass (state candidate until judged in place). */
+export function intakeRecord({ verdict, meta, files, sha256, date, report }) {
+  return {
+    state: 'candidate',
+    stateReason: 'passed the intake; an asset is approved only after a critic or the judge scores it in place',
+    source: verdict.source, licence: meta.licence, sourceUrl: meta.url || null, ...(meta.author ? { author: meta.author } : {}),
+    files, sha256, measured: verdict.measured, date, report,
+  };
+}
+
+/** Puts the intake record on the kind (refuses an unknown kind). Pure: returns the changed kind. */
+export function recordIntake(lib, id, rec) {
+  const i = (lib.kinds || []).findIndex((k) => k.id === id);
+  if (i < 0) throw new Error(`${id} is not in the asset library`);
+  lib.kinds[i] = { ...lib.kinds[i], intake: rec };
+  return lib.kinds[i];
+}
+
+export { COLLISIONS };
