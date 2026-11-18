@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T17:23:30.718Z",
+  "updated": "2026-11-18T18:06:58.374Z",
   "phases": [
     {
       "id": "P0",
@@ -8893,14 +8893,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 630,
       "type": "prop",
-      "started": "2026-11-18T17:23:30.718Z"
+      "started": "2026-11-18T17:23:30.718Z",
+      "done": "2026-11-18T18:06:58.357Z",
+      "summary": "Set PD-01 in the asset library: 30 prop kinds (24 code meshes, 3 parametric, 2 CC0 plants with saved licence pages, 1 owner vehicle card), licence records, 0 sources without a licence (test), reference sheet 30 of 30 beside dated photos. Criteria 5 to 8 and 10 are the build tasks P2-155 and P2-156. npm test and Godot ok, quick 13/13. PR 195.",
+      "commit": "9765dcd4"
     },
     {
       "id": "P2-155",
