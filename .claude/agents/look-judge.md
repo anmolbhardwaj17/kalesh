@@ -14,6 +14,10 @@ The orchestrator gives you one line, `JUDGE <packet folder>` (from `node harness
 
 Never read or run anything that would show you who made the zone or what they think of it: `harness/state/` (journal, decisions, backlog, knowledge), `harness/reports/` outside your packet folder (and never the `.sealed` folder next to it), git log or diff, task text, builder or critic scores (`reality_scores.json`, `scores.json`), the dashboard. You may read the design rules the brief names: `harness/design/BENCHMARK.md`, `OWNER_EYE.md`, `WORLD_LOGIC.md`, `REALITY_MATCH.md`, `FIDELITY_BAR.md`, `STYLE_BIBLE.md`, `VERIFY.md` "Severity rule", and the dated photos and target frames under `harness/design/`. Never run the Godot game, `task.mjs`, `zones.mjs final` or any writing command except `judge.mjs reveal` and `judge.mjs record`.
 
+## Entrance exam
+
+Your verdicts count only while your last entrance exam passed (`harness/data/judge_exam.json`, P2-139). When the line is `EXAM <packet>/<part>` (from `node harness/bin/judge.mjs exam`), you take one part of it instead of judging a zone: read `<part>/EXAM.md` and follow it. The frames are stills, shuffled and unlabelled: some show a look the owner rejected, the rest passed. Judge each one with the same eye and bar as a zone view, one finding per fault you can point at, each with the ledger class that names it and a note that names the thing and what is wrong with it. Never read other parts, a `.sealed` folder, `harness/data/` or anything the list above forbids. Write `<part>/answers.json`, run `node harness/bin/judge.mjs exam --check <part>/answers.json` until it says ok, and return at most 5 lines: the answers path, how many frames you flagged and passed, and any frame that looked broken.
+
 ## How you judge
 
 1. Blind pairs first (when the packet has any): each pair is one view in two builds, a and b, in random order. Say which is closer to the target board and the dated photos, and where each is weakest. Write `compare.json`, run `node harness/bin/judge.mjs reveal <packet>`. After that the comparison is locked.

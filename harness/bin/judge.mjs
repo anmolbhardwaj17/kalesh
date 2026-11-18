@@ -11,6 +11,7 @@
 //                      newest runs are used and whatever is not shot is listed as missing
 //   reveal <packet>    after the judge wrote compare.json (the blind pairs): opens the second half of the packet
 //   record <packet> [--check]   checks compare.json and judgement.json and writes the report (--check: check only)
+//   exam [...]         the judge's entrance exam (P2-139): the calibration packet, --check, --grade, --status (exam --help)
 // Never in a packet: a builder's shots (harness/reports/shots, look), summaries, notes, journal, state, scores, critic
 // records, build or task names (SOURCES below; tested in judge.test.mjs). Formats: BENCHMARK.md "Look judge".
 import fs from 'node:fs';
@@ -30,7 +31,7 @@ import { framesByShot, resolveGameRef } from '../../tools/benchmark/refs.mjs';
 import * as P from '../../tools/judge/packet.mjs';
 import { importJudge } from './reality.mjs';
 
-export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(4, 15).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(4, 16).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
 /** What --shoot shoots (all by default; --parts walk,board,edges picks). */
 export const PARTS = ['walk', 'board', 'edges'];
 export const FLAGS = { zone: ['shoot', 'parts', 'seed', 'walk-views', 'walk-run', 'board-run'], reveal: [], record: ['check'] };
@@ -42,11 +43,11 @@ export const SOURCES = {
     /^harness\/reports\/benchmark\/[^/]+\/shots\/[\w.-]+\.png$/, /^harness\/reports\/benchmark\/[^/]+\/auto\.json$/,
     /^harness\/reports\/judge\/[^/]+\/edges\/(plan\.json|shots\/[\w.-]+\.png)$/,
     /^harness\/design\/areas\/[\w-]+_(board|layout_top)\.jpg$/, /^harness\/design\/areas\/current_photos\.json$/,
-    /^harness\/design\/reference\/.+\.(jpe?g|png|webp)$/i,
+    /^harness\/design\/reference\/.+\.(jpe?g|png|webp|avif)$/i,
     /^harness\/design\/target\/[\w-]+\/[\w.-]+\.(jpe?g|png|webp)$/,
     /^harness\/design\/(WORLD_LOGIC|BENCHMARK)\.md$/, /^harness\/design\/map\/STAGE2_DISTRICTS\.md$/, /^harness\/design\/map\/block_sheet\.json$/, /^harness\/data\/map\/blocks\.json$/,
     /^harness\/data\/(zones|rules|brief_digest|reality_catalog|reality_refs|benchmark)\.json$/, /^harness\/data\/areas\/areas\.geojson$/,
-    /^harness\/data\/judge\/[\w-]+\/[\w.-]+\.json$/, /^game\/world\/tiles\/[\w./-]+$/, /^\.claude\/agents\/look-judge\.md$/,
+    /^harness\/data\/judge\/[\w-]+\/[\w.-]+\.json$/, /^game\/world\/tiles\/[\w./-]+$/, /^harness\/look_proof\/(approved|style_stylised_b_[a-z]+)\/[\w.-]+\.png$/, /^\.claude\/agents\/look-judge\.md$/,
   ],
   deny: [/^harness\/state\//, /^harness\/reports\/(shots|look|verify|gate|sweep|frames|play)\//, /(^|\/)scores\.json$/, /critic_\d+/, /reality_scores\.json$/, /backlog/, /journal/, /^progress\//, /summary/i, /^harness\/reports\/latest\.json$/],
 };
@@ -65,6 +66,7 @@ const git = (...a) => { const r = spawnSync('git', a, { cwd: ROOT, encoding: 'ut
 
 /** The command line: {exit, text} to stop, or {exit: null, cmd, o}. zones: the zone list of zones.json. */
 export function checkArgs(argv, zones) {
+  if (argv[0] === 'exam') return { exit: null, cmd: 'exam', o: { argv: argv.slice(1) } };
   const a = parseArgs(argv, { booleans: ['shoot', 'check', 'help'] });
   if (a.help || a.h) return { exit: 0, text: usage() };
   const first = a._.shift();
@@ -528,6 +530,7 @@ async function main(argv) {
   const zones = readJ(H('data', 'zones.json'), { zones: [] }).zones || [];
   const ca = checkArgs(argv, zones);
   if (ca.exit !== null) { console.log(ca.text); return ca.exit; }
+  if (ca.cmd === 'exam') return (await import('./judge_exam.mjs')).main(ca.o.argv);
   if (ca.cmd === 'reveal') { reveal(ca.o.packet); return 0; }
   if (ca.cmd === 'record') {
     const r = record(ca.o.packet, { check: ca.o.check });

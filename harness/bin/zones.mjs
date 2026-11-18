@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Zone states (P2-138, system audit S3, target system 2): every place of the map is blockout or final, and only the look
 // judge makes a place final. Pure logic plus a small CLI; the dashboard (Map health), shoot.mjs, reel.mjs and playcopy.mjs
-// read the states through zoneStates() and zonesView(). Node built-ins only.
+// read the states through zoneStates() and zonesView(). Node built-ins only (plus brief_lib.mjs for the rule digest).
 //
 // usage: node harness/bin/zones.mjs <command>
 //   list [--state blockout|final] [--tier walkable|set|strip]   every zone with its state
@@ -20,7 +20,8 @@
 //   .claude/agents/look-judge.md and harness/bin/judge.mjs   the judge exists (P2-136)
 //   harness/data/judge_exam.json   { at, passed, reason?, inputs: { "<repo path>": "<sha256>" } } or { runs: [that] }: the
 //                                  last run counts; it must have passed, and every file in inputs (look-judge.md at least)
-//                                  must still have that sha256, else the exam is stale and reruns (P2-139)
+//                                  must still have that sha256, else the exam is stale and reruns (P2-139). An input
+//                                  "digest:<type>:<role>" is the rule digest of that brief, rendered again (inputHash)
 //   harness/data/judge/<zone>/<date>.json   { zone, at, verdict: "final" | "not_final", reasons: [...], boundaries: [...],
 //                                  transitions: [...] }: the newest one counts; it must say final, name this zone, be dated
 //                                  at or after the passing exam, and every boundary view and transition drive in it must
@@ -31,6 +32,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { ROOT, H, R, readJSON, writeJSON, parseArgs } from './lib.mjs';
 import { closeMatches } from './cliguard.mjs';
+import { renderDigest } from './brief_lib.mjs';
 
 export const STATES = ['blockout', 'final'];
 export const TIERS = ['walkable', 'set', 'strip'];
@@ -290,6 +292,14 @@ const FLAGS = { list: ['state', 'tier'], show: [], check: [], sync: ['force'], f
 const ARGC = { list: 0, show: 1, check: 0, sync: 0, final: 1, blockout: 1 };
 
 const sha256 = (f) => { try { return crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'); } catch { return null; } };
+/** An exam input's hash now (P2-139): a repo file's sha256, or for "digest:<type>:<role>" the hash of that rule digest as
+ * the brief renders it from rules.json and brief_digest.json (the exam reruns when the digest changes, not on any new
+ * rule row elsewhere). null when missing. */
+export function inputHash(p) {
+  const m = /^digest:([\w-]+):([\w-]+)$/.exec(String(p));
+  if (!m) return sha256(R(p));
+  try { return renderDigest(readJSON(H('data', 'rules.json')), readJSON(H('data', 'brief_digest.json'), { lines: [] }), m[1], m[2]).hash; } catch { return null; }
+}
 
 function readReports(id) {
   const dir = reportDir(id);
@@ -352,10 +362,10 @@ function main(argv) {
     const judge = { agent: fs.existsSync(R(JUDGE_AGENT_REL)), tool: fs.existsSync(H('bin', 'judge.mjs')) };
     const exam = readJSON(examFile(), null);
     const reports = readReports(id);
-    const no = finalRefusal({ data, id, judge, exam, reports, hashOf: (p) => sha256(R(p)) });
+    const no = finalRefusal({ data, id, judge, exam, reports, hashOf: inputHash });
     if (no) return fail(no, 1);
     const report = newestReport(reports);
-    writeJSON(zonesFile(), markFinal(data, id, { report: report.file, exam: examStatus(exam, (p) => sha256(R(p))).at, at }));
+    writeJSON(zonesFile(), markFinal(data, id, { report: report.file, exam: examStatus(exam, inputHash).at, at }));
     console.log(`${id} is final: ${report.file}`);
     return 0;
   }
