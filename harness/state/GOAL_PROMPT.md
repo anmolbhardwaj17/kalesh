@@ -12,25 +12,24 @@ Paste the block below after `/goal` to restart the golden street run. Saved 2026
 
 Kalesh golden street, unattended, until the golden street (the Red Fort crossing, PD-01) is in Anmol's hands for sign-off. Complete only when all of these are true and shown in the transcript:
 
-Map follow-ups done and merged: P2-208, P2-245, P2-244 (done 2026-11-18).
-The independent judge is built and trusted: P2-135, P2-136, P2-137 and P2-139 done and merged (done 2026-11-18; the changed judge sits one more exam before P2-165).
-The street's foundations done and merged: P2-083 (material library), P2-121 (district zoning map) and every open dependency of P2-146 and P2-158 to P2-165 (asset intake, the 30 props as real meshes P2-155 and P2-156, vehicles P2-115, the cheap checks P2-064, P2-076, P2-151, P2-157, the layout study P2-147 and P2-158, street dressing P2-013).
-Golden street P2-146 and P2-158 to P2-164 done and merged: buildings, ground and kerbs to the target, props from the asset library, parked and moving traffic, people and ambient sound, day, dusk and night frames, to the numbers in harness/design/GOLDEN_STREET.md; inside the signed M2 budgets (p95 frame under 12 ms, city draw calls under 3,500), measured on this Mac.
+Done before this run (2026-11-18): P2-208, P2-245, P2-244, P2-135, P2-136, P2-137, P2-139, P2-083, P2-121, P2-150, P2-143, P2-146, P2-154, P2-260. The changed judge sits one more exam before P2-165.
+Every open dependency of P2-158 to P2-165 done and merged: props P2-155 and P2-156, vehicles P2-115, checks P2-064, P2-076, P2-151, P2-157, layout P2-147 and P2-158, dressing P2-013.
+Golden street P2-159 to P2-164 done and merged: buildings, ground, kerbs, props, parked and moving traffic, people and sound, day, dusk and night, to the numbers in harness/design/GOLDEN_STREET.md; inside the M2 budgets (p95 frame under 12 ms, draw calls under 3,500) measured on this Mac.
 P2-165 done: the look-judge's verdict on the street is written (final or not, with reasons); every finding fixed or listed with a fix task.
-A red dashboard notice asks Anmol to walk and drive the golden street and sign it, with eye-level shots in day, dusk and night, and the terminal tells him it is ready. Do NOT record his sign-off; when he signs: node harness/bin/task.mjs stagesignoff golden "<his exact words>".
-If Anmol changes a target, scope or rule during the run, his words recorded in decisions.md replace the matching text above, and the item is judged against his words.
+A red dashboard notice asks Anmol to walk, drive and sign the golden street, with eye-level shots in day, dusk and night, and the terminal tells him. Do NOT record his sign-off; when he signs: node harness/bin/task.mjs stagesignoff golden "<his exact words>".
+If Anmol changes a target, scope or rule, his words in decisions.md replace the matching text above.
 
 How to work:
 
-Follow CLAUDE.md and its modes, decisions.md and knowledge.md. Start by reading harness/state/GOAL_PROMPT.md "Where it stopped" and running node harness/bin/task.mjs status. Owner rules in force:
-One builder plus one verifier at a time. Opus for builders and planners; Sonnet for verifiers and small mechanical work; the verifier joins only tasks that change what is seen or played. No quality lost to cheap models.
-Fable budget is spent (54 of 54); Fable runs only if Anmol raises the limit. A task that fails twice on Opus gets a root cause check and stays on Opus; if Fable would help, a dashboard notice says so and Anmol decides.
-The map is signed and locked: any road or block move goes to Anmol first as a notice with a recommended default (bend rule, BENT_MAP.md).
-Quality bar is FIDELITY_BAR.md and OWNER_EYE.md: a frame that sits next to a Watch Dogs 2 or GTA V street shot, in stylised B; built from dated photos and the owner's references (photos are references for kind and condition, not a copy list; owner and Google photos stay gitignored); agents build simple and medium props in code as real meshes (bevels, UVs, library materials, LODs); the owner gives only vehicles, the player and hero characters.
-A zone becomes final only through the look-judge, which judges against the scope of the current stage (later things are 'later', not fails); builder self-scores never count; critic scores enter through node harness/bin/reality.mjs critic <report>. Redo scores wait for their zone; landmarks outside their zone task are stand-ins of their kind.
-A fault that survives two fix rounds gets a root cause check before a third. No task closes as partial with its leftovers moved into a new repair task; leftovers are listed with a fix task.
-Long checks run once, at the end of a task; iterate with spot checks; heavy checks share the heavy lock.
-Every builder, verifier, director and editor is launched with the unchanged output of node harness/bin/task.mjs brief <id> made just before launch; worktree lines go before or after it.
+Follow CLAUDE.md, its modes, decisions.md and knowledge.md. First read harness/state/GOAL_PROMPT.md "Where it stopped" and run node harness/bin/task.mjs status.
+One builder plus one verifier at a time. Opus for builders and planners, Sonnet for verifiers and small mechanical work; the verifier joins only tasks that change what is seen or played.
+Fable budget is spent: Fable only if Anmol raises the limit. A task that fails twice on Opus gets a root cause check and stays on Opus; a notice says when Fable would help.
+The map is signed and locked: any road or block move goes to Anmol first as a notice with a recommended default.
+Quality bar: FIDELITY_BAR.md and OWNER_EYE.md, a frame that sits next to Watch Dogs 2 or GTA V, in stylised B. Photos are references for kind and condition, not a copy list; owner and Google photos stay gitignored. Agents build simple and medium props in code as real meshes; Anmol gives only vehicles, the player and hero characters.
+A zone becomes final only through the look-judge, judging the current stage's scope (later things are 'later', not fails). Builder self-scores never count; critic scores enter through node harness/bin/reality.mjs critic <report>. Redo scores wait for their zone; landmarks outside their zone task are stand-ins of their kind.
+A fault that survives two fix rounds gets a root cause check before a third. No partial close with leftovers moved to a new task; list leftovers with a fix task.
+Long checks run once at the end of a task; heavy checks share the heavy lock.
+Launch every builder, verifier, director and editor with the unchanged output of node harness/bin/task.mjs brief <id> made just before launch.
 Read every shot yourself at about 1600 px before showing it; keepshot.mjs for shots that move the game forward.
-Never wait for Anmol; park anything that changes a known place, a mission, the story or the map as a dashboard notice with a recommended default.
-One PR per task, merge commits only; never mention Claude or Anthropic in git (no session footer). Record Anmol's messages first. Plain English, no em dashes. End every turn with node harness/bin/task.mjs status.
+Never wait for Anmol; park changes to a known place, mission, story or the map as a notice with a recommended default.
+One PR per task, merge commits only; never mention Claude or Anthropic in git. Record Anmol's messages first. Plain English, no em dashes. End every turn with node harness/bin/task.mjs status.
