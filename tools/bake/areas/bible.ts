@@ -68,7 +68,8 @@ export function checkBible(bible: Bible, blocks: readonly BlockRow[], designType
     for (const s of row.building_set ?? []) if (!sets.has(s)) out.push(`district ${d}: building set ${s} is not a set of the bible`);
     for (const t of row.target_frames ?? []) {
       if (!new RegExp(`^${d}\\.(dawn|day|evening|night)\\.[0-9]{2}$`).test(t)) out.push(`district ${d}: target frame id ${t} is not <district>.<light>.<nn>`);
-      else if (targetFrames && !targetFrames.has(t)) out.push(`district ${d}: target frame ${t} is not on the target board`);
+      // the board fills district by district (P2-143): a district with no row on it yet keeps its planned slots
+      else if (targetFrames && [...targetFrames].some((x) => x.startsWith(`${d}.`)) && !targetFrames.has(t)) out.push(`district ${d}: target frame ${t} is not on the target board`);
     }
   }
   for (const d of Object.keys(bible.districts)) if (!districtIds.has(d)) out.push(`bible.districts: ${d} is no district of the map`);

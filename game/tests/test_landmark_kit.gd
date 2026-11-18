@@ -82,39 +82,59 @@ static func _wound_right(parts: Dictionary) -> float:
 	return float(good) / maxf(1.0, all)
 
 
-## P2-121 verifier round 1: Baroda House's portico stood off its narrow, slanted front bay (a beam on two free
-## columns) and its dome's drum hung over the parapet. Both now fit the plan: the portico's back corners lie on the
-## wall it stands on, its front corners outside the plan, and the drum with its lip stays 0.5 m inside every wall.
-func test_a_princely_portico_and_dome_stand_on_the_house() -> void:
-	# the real Baroda House plan (OSM way/351794375 as the bake gives it) and the butterfly fixture of cases()
-	var plans := [
-		{"id": "baroda", "ring": [[23.02, -29.06], [22.84, -15.48], [27.72, -15.18], [27.57, -9.45], [23.18, -9.6], [21.97, 5.17], [16.51, 5.47], [13.02, 8.34], [11.05, 11.96], [11.05, 17.84], [-1.08, 25.69], [-0.02, 29.6], [-5.48, 32.63], [-7.14, 28.25], [-19, 32.17], [-31.39, 8.05], [-23.21, 5.47], [-10.33, -2.22], [-9.11, -11.11], [-8.51, -22.72], [-8.81, -29.96]],
-			"hall": Vector2(6.59, -7.55), "hallR": 16.05, "frontDeg": 194.0, "frontM": 40.05},
-		{"id": "butterfly", "ring": [[-10, -12], [10, -12], [12, 0], [34, 14], [28, 24], [8, 12], [0, 16], [-8, 12], [-28, 24], [-34, 14], [-12, 0]],
-			"hall": Vector2(0, -2), "hallR": 10.0, "frontDeg": 180.0, "frontM": 18.0},
-	]
-	for pl: Dictionary in plans:
-		var ring := PackedVector2Array()
-		for q in pl.ring:
-			ring.append(Vector2(float(q[0]), float(q[1])))
-		var a := deg_to_rad(float(pl.frontDeg))
+## P2-121 rounds 1 and 2: Baroda House's portico stood off its narrow, slanted front bay (a beam on two free columns,
+## a plank into the sky) and its dome's drum hung over the parapet; a test of the portico's frame alone passed while
+## the built beam floated. The stand-in now has no porch, and this test reads the built mesh of every level of the five
+## baked houses (and the fixtures): every vertex stands within 0.15 m of the house body's plan (wall panes are proud by
+## less), none below its foot, and over the parapet only the dome stack, within its lip, inside the walls by 0.5 m.
+func test_every_princely_part_stands_on_the_house_body() -> void:
+	var houses: Array = []
+	for lm: Dictionary in cases():
+		if str(lm.kit.recipe) == "princely_house":
+			houses.append(lm)
+	var baked := {}
+	for dir in ["res://world/tiles_frame/", "res://world/tiles/"]:
+		var txt := FileAccess.get_file_as_string(dir + "landmarks.json")
+		if txt == "":
+			continue
+		var doc: Variant = JSON.parse_string(txt)
+		if not doc is Dictionary:
+			continue
+		for lm: Dictionary in (doc as Dictionary).get("landmarks", []):
+			if lm.get("kit") is Dictionary and str(lm.kit.get("recipe", "")) == "princely_house" and not baked.has(lm.id):
+				baked[lm.id] = true
+				houses.append(lm)
+	t.ok(baked.size() == 5, "the five princely houses are in the baked landmark file (%s)" % ", ".join(baked.keys()))
+	for lm: Dictionary in houses:
+		var ring := PrincelyHouse._ring(lm.kit)
+		var house: Dictionary = lm.kit.get("house", {})
+		var hall_a: Array = house.get("hall", [0.0, 0.0])
+		var hall := Vector2(float(hall_a[0]), float(hall_a[1]))
+		var a := deg_to_rad(float(house.get("frontDeg", 180.0)))
 		var f := Vector2(sin(a), -cos(a))
-		var po := PrincelyHouse.portico_frame(ring, pl.hall, f, pl.hallR, pl.frontM, 4.2)
-		var worst := 0.0
-		for b: Vector2 in po.back:
-			worst = maxf(worst, absf(PrincelyHouse._clearance(ring, b)))
-		t.ok(worst < 0.05, "%s: the portico's back corners lie on its wall (%.2f m off)" % [pl.id, worst])
-		var nrm: Vector2 = po.n
-		var side := Vector2(nrm.y, -nrm.x)
-		var out_ok := true
-		for sx in [-0.5, 0.5]:
-			var fc: Vector2 = po.c + nrm * 2.1 + side * float(po.w) * float(sx)
-			out_ok = out_ok and not Geometry2D.is_point_in_polygon(fc, ring)
-		t.ok(out_ok, "%s: the portico's front corners stand outside the plan" % pl.id)
-		t.ok(float(po.w) >= 3.0 and float(po.w) <= 15.0, "%s: portico %.1f m wide" % [pl.id, po.w])
-		var dome := PrincelyHouse.dome_spot(ring, pl.hall, f, pl.hallR, pl.frontM)
-		var clear := PrincelyHouse._clearance(ring, dome.c)
-		t.ok(clear >= float(dome.r) * 1.06 + 0.49, "%s: the drum (r %.1f m, lip %.1f) is %.1f m inside the walls" % [pl.id, dome.r, float(dome.r) * 1.06, clear])
+		var dome := PrincelyHouse.dome_spot(ring, hall, f, float(house.get("hallR", 6.0)), float(house.get("frontM", 6.0)))
+		var st: Dictionary = PrincelyHouse.STYLES.get(str(lm.id), PrincelyHouse.PLAIN)
+		var r := KitBuild.build(lm)
+		var wall_h := float(r.heightM)
+		var lip := float(dome.r) * 1.06
+		t.ok(PrincelyHouse._clearance(ring, dome.c) >= lip + 0.49, "%s: the dome's lip (%.1f m) is 0.5 m or more inside the walls" % [lm.id, lip])
+		for lod in (r.levels as Array).size():
+			var off_plan := 0.0
+			var low := 0.0
+			var over := 0.0
+			var n := 0
+			for part: String in r.levels[lod].parts:
+				for k: String in r.levels[lod].parts[part]:
+					for v: Vector3 in (r.levels[lod].parts[part][k][Mesh.ARRAY_VERTEX] as PackedVector3Array):
+						n += 1
+						var q := Vector2(v.x, v.z)
+						off_plan = maxf(off_plan, -PrincelyHouse._clearance(ring, q))
+						low = minf(low, v.y)
+						if v.y > wall_h + 0.01:
+							over = maxf(over, q.distance_to(dome.c) - lip if st.dome else 99.0)
+			t.ok(n > 0 and off_plan <= 0.15, "%s level %d: every part on the house body (farthest %.2f m out of the plan, 0.15 at most)" % [lm.id, lod, off_plan])
+			t.ok(low >= -0.01, "%s level %d: nothing under the foot (%.2f m)" % [lm.id, lod, low])
+			t.ok(over <= 0.05, "%s level %d: over the parapet only the dome stack (%.2f m past its lip)" % [lm.id, lod, over])
 
 
 func test_parts_keep_their_outline_and_wind_right() -> void:

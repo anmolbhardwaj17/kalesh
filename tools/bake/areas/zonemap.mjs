@@ -57,8 +57,27 @@ export function readInputs() {
     return { id, name: d.name, poly: d.poly };
   });
   const boardFile = R('harness', 'data', 'target_board.json');
-  const frames = fs.existsSync(boardFile) ? new Set((readJson(boardFile).frames ?? []).map((f) => f.id)) : undefined;
+  const frames = fs.existsSync(boardFile) ? boardSlots(readJson(boardFile)) : undefined;
   return { bible, design, blocks, kits, archetypes, outlines, frames, districtsJson, areaKits };
+}
+
+/**
+ * The bible's target frame slots the target board holds (P2-143 shape: `districts[]` street rows, each with
+ * `lights.<day|dusk|night>.frames[]`). A slot `<district>.<light>.<nn>` is the nn-th street row of that district on the
+ * board with frames in that light; the board's dusk is the bible's evening. Exported for the test.
+ */
+export function boardSlots(board) {
+  const slots = new Set();
+  const seen = {};
+  for (const row of board.districts ?? []) {
+    const d = row.district;
+    seen[d] = (seen[d] ?? 0) + 1;
+    const nn = String(seen[d]).padStart(2, '0');
+    for (const [light, v] of Object.entries(row.lights ?? {})) {
+      if ((v?.frames ?? []).length) slots.add(`${d}.${light === 'dusk' ? 'evening' : light}.${nn}`);
+    }
+  }
+  return slots;
 }
 
 /** The building set list of every district: the sets its zones and blocks resolve to, in the bible's set order. */

@@ -1784,7 +1784,7 @@
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "4aa8648b",
+      "commit": "c75a41be",
       "sheet": "harness/reports/reality/lm_baroda_house.jpg",
       "refs": [
         "harness/design/reference/reality/lm_baroda_house/03.jpg"
@@ -1793,19 +1793,37 @@
         "shape": 5,
         "size": 7,
         "material": 6,
-        "wear": 5,
-        "detail": 3,
-        "mounting": 7,
-        "light": 6,
+        "wear": 4,
+        "detail": 4,
+        "mounting": 8,
+        "light": 7,
         "game": 6
       },
-      "average": 5.63,
+      "average": 5.88,
       "meets": false,
       "pass": false,
-      "notes": "Pink buff walls, columned front and dome. The dome is small against the photo; no urns, jali panels or drum mouldings yet.",
+      "notes": "Round 3 stand-in: portico removed, flush door on the 6 m front bay, dome inside walls; nothing floats (test_landmark_kit). Real porch, colonnade and chhatris missing until P2-252.",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-18",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 5.63,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 3,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
     },
     {
       "id": "lm_patiala_house",

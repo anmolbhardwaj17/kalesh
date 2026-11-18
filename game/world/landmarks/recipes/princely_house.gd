@@ -1,8 +1,9 @@
 ## A princely house of the C-Hexagon (P2-121): Hyderabad, Baroda, Patiala, Jaipur and Bikaner House, named by the
 ## owner as landmark-tier buildings at their real sites. One recipe builds each on its own footprint of the map (the
 ## butterfly plans: two wings that meet at a hall and open toward the hexagon): two tall storeys in bands of stone and
-## plaster, tall windows in stone surrounds, a low dome on a drum over the hall, a columned portico on the entrance
-## front. The colours and the dome of each house are in STYLES (read from the dated photos of the reference sheets,
+## plaster, tall windows in stone surrounds, a low dome on a drum over the hall kept inside the walls, a door in a stone
+## surround on the entrance front. No porch or portico: every part stands on the house body (test_landmark_kit); the
+## real porches come from the photos in the zone pass (P2-252). The colours and the dome of each house are in STYLES (read from the dated photos of the reference sheets,
 ## harness/reports/map/zoning/; a house with no entry takes the plain one). The height is the registry's where a
 ## source gives one (the parapet; the dome rises over it), else two tall storeys.
 ## A stand-in in the signed stylised look until a model arrives: real plan, real proportions, no ornament guessed.
@@ -16,7 +17,10 @@ const DEFAULT_HEIGHT_M := 11.5
 const CREAM := Color("#e6dcc3")
 const GLASS := Color("#2f3a3c")
 const SHUTTER := Color("#3f5a48")
-## id -> wall, base (plinth and bands), dome colour, dome (the house has one), columns of the portico
+## The entrance door in the shade of its surround (m).
+const DOOR_W := 2.2
+const DOOR_H := 3.4
+## id -> wall, base (plinth and bands), dome colour, dome (the house has one), columns of the porch (kept for P2-252)
 const STYLES := {
 	# 2022-06-03 photo: cream walls on a buff base, a pale dome with a small lantern, a round lawn in the forecourt
 	"hyderabad_house": {"wall": CREAM, "base": Parts.BUFF, "dome_col": Parts.PLASTER, "dome": true, "columns": 8, "stripes": false},
@@ -80,12 +84,12 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 		m.prism(ring, wall_h - 1.0, wall_h - 0.6, base.lightened(0.12), Color(0, 0, 0, 0), false)
 		m.prism(ring, wall_h - 0.6, wall_h, wall, roof, false)
 	_colliders(m, ring, wall_h)
-	# tall windows, bay by bay on every wall long enough to carry one
-	if lod <= 1:
-		_windows(m, ring, plinth, storey, y1, lod, base)
-	# the dome on its drum over the hall: a low hemisphere, seen over the parapet from the road
 	var a := deg_to_rad(front_deg)
 	var f := Vector2(sin(a), -cos(a))
+	# tall windows, bay by bay on every wall long enough to carry one (none behind the door)
+	if lod <= 1:
+		_windows(m, ring, plinth, storey, y1, lod, base, entry_frame(ring, hall, f, hall_r, front_m))
+	# the dome on its drum over the hall: a low hemisphere, seen over the parapet from the road
 	if has_dome:
 		# over the entrance hall: a little behind the front wall (the photos: the dome stands over the centre of the
 		# entrance front, not over the middle of the plan, which in a butterfly plan is a court), its drum and lip
@@ -101,74 +105,50 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 		Parts.shallow_dome(m, c + Vector3(0, drum + (0.3 if lod <= 1 else 0.0), 0), r * 0.98, r * 0.72, lod, st.dome_col)
 		if lod == 0:
 			m.cyl(c + Vector3(0, drum + 0.3 + r * 0.72 - 0.05, 0), 0.22, 1.1, 8, base.lightened(0.1), 0.4, true)
-	# the portico on the entrance front: columns, an entablature, steps. It stands square on the wall the front
-	# bearing meets and no wider than that wall, its back let into it, so no beam or column stands free of the house
-	var pd := 4.2
-	var ph := y1 + storey * 0.45
-	var po := portico_frame(ring, hall, f, hall_r, front_m, pd)
-	var pw: float = po.w
-	var pn: Vector2 = po.n
-	var pc: Vector2 = po.c
-	m.push(Transform3D(Basis(Vector3.UP, atan2(pn.x, pn.y)), Vector3(pc.x, 0.0, pc.y)))
-	if lod >= 2:
-		m.box(Vector3(0, ph * 0.5, 0), Vector3(pw, ph, pd), wall, 0.0, false, false)
-	else:
-		# columns 2 m apart or more, an even count so the door stands between two
-		var n: int = mini(int(st.columns), int((pw - 1.4) / 2.0) + 1)
-		n = maxi(2, n - n % 2)
-		m.box(Vector3(0, plinth * 0.5, 0), Vector3(pw + 0.6, plinth, pd + 0.6), base)
-		for i in (3 if lod == 0 else 1):
-			m.box(Vector3(0, plinth * (2 - i) / 6.0, pd * 0.5 + 0.3 + (i + 0.5) * 0.4), Vector3(pw * 0.7, plinth * (2 - i) / 3.0 + 0.02, 0.4), base.lightened(0.06), 0.0, false, false)
-		var col_h := ph - plinth - 0.9
-		for i in n:
-			var x := -pw * 0.5 + 0.7 + (pw - 1.4) * i / float(n - 1)
-			if lod == 0:
-				Parts.tuscan_column(m, Vector3(x, plinth, pd * 0.5 - 0.6), col_h, 0.34, lod, wall.lightened(0.1))
-			else:
-				m.box(Vector3(x, plinth + col_h * 0.5, pd * 0.5 - 0.6), Vector3(0.66, col_h, 0.66), wall.lightened(0.1), 0.0, false, false)
-		m.box(Vector3(0, ph - 0.45, 0), Vector3(pw + 0.4, 0.9, pd + 0.4), wall.lightened(0.05))
-		m.box(Vector3(0, ph + 0.14, 0), Vector3(pw + 0.9, 0.28, pd + 0.9), wall.lightened(0.14), 0.0, false, false)
-		# the door in the shade of the porch
-		m.box(Vector3(0, plinth + 1.6, -pd * 0.5 + 0.26), Vector3(2.2, 3.2, 0.12), SHUTTER.darkened(0.2), 0.0, false, false)
-	m.solid(Vector3(0, plinth * 0.5, 0), Vector3(pw + 0.6, plinth, pd + 0.6))
-	m.pop()
+	# the entrance: a door in a stone surround flat on the wall the front bearing meets. No portico: a generic porch
+	# does not fit each real plan (a beam on free columns at Baroda House, P2-121 rounds 1 and 2); the real porches
+	# come with the zone pass from the photos (P2-252), so nothing of the stand-in stands off the house
+	if lod <= 1:
+		var door: Dictionary = entry_frame(ring, hall, f, hall_r, front_m)
+		if not door.is_empty():
+			var dn: Vector2 = door.n
+			var dc2: Vector2 = door.c
+			m.push(Transform3D(Basis(Vector3.UP, atan2(dn.x, dn.y)), Vector3(dc2.x, 0.0, dc2.y)))
+			_pane(m, 0.0, 0.05, DOOR_W + 0.7, DOOR_H + 0.45, 0.05, base.lightened(0.18))
+			_pane(m, 0.0, 0.05, DOOR_W, DOOR_H, 0.09, SHUTTER.darkened(0.2))
+			m.pop()
 	return {"heightM": wall_h, "heightPart": "the parapet (the dome rises over it)" if has_dome else "the parapet"}
 
 
-## Where the portico stands: square on the wall of `ring` that the ray from the hall along the front bearing `f`
-## leaves the plan through, centred on that ray as far as the wall allows, at most as wide as the wall less 0.3 m a side
-## (and 15 m), its back face 0.3 m into the wall. `c` is the middle of its plan, `n` the way it faces (out of the wall),
-## `w` its width, `back` the two back corners on the wall line. A plan the ray does not leave: the old front distance.
-static func portico_frame(ring: PackedVector2Array, hall: Vector2, f: Vector2, hall_r: float, front_m: float, pd: float) -> Dictionary:
-	var want := clampf(hall_r * 1.1, 8.0, 15.0)
+## Where the door stands: on the wall of `ring` that the ray from the hall along the front bearing `f` leaves the
+## plan through, centred on that ray as far as the wall allows (its surround 0.3 m clear of each end). `c` is the foot
+## of the door on the wall line, `n` the way it faces (out of the wall), `k` the index of that wall. Empty when the ray
+## leaves through no wall wide enough for the door, so the house then has none rather than one off its walls.
+static func entry_frame(ring: PackedVector2Array, hall: Vector2, f: Vector2, _hall_r: float, _front_m: float) -> Dictionary:
 	var best_t := INF
-	var ea := Vector2.ZERO
-	var eb := Vector2.ZERO
+	var best_k := -1
 	var nn := ring.size()
 	for k in nn:
-		var p := ring[k]
-		var q := ring[(k + 1) % nn]
-		var hit: Variant = Geometry2D.segment_intersects_segment(hall, hall + f * 1000.0, p, q)
+		var hit: Variant = Geometry2D.segment_intersects_segment(hall, hall + f * 1000.0, ring[k], ring[(k + 1) % nn])
 		if hit is Vector2:
 			var t := ((hit as Vector2) - hall).length()
 			if t > 0.01 and t < best_t:
 				best_t = t
-				ea = p
-				eb = q
-	if best_t == INF:
-		var w0 := want
-		return {"c": hall + f * (front_m + pd * 0.5 - 0.3), "n": f, "w": w0, "back": [hall + f * front_m - Vector2(f.y, -f.x) * w0 * 0.5, hall + f * front_m + Vector2(f.y, -f.x) * w0 * 0.5]}
-	var e := eb - ea
+				best_k = k
+	if best_k < 0:
+		return {}
+	var ea := ring[best_k]
+	var e := ring[(best_k + 1) % nn] - ea
 	var len := e.length()
+	var half := (DOOR_W + 0.7) * 0.5 + 0.3
+	if len < half * 2.0:
+		return {}
 	var ed := e / len
 	var n := Vector2(ed.y, -ed.x)
-	if n.dot(f) < 0.0:
+	if Geometry2D.is_point_in_polygon(ea + ed * len * 0.5 + n * 0.4, ring):
 		n = -n
-	var w := clampf(minf(want, len - 0.6), minf(3.0, len), 15.0)
-	var u := (hall + f * best_t - ea).dot(ed)
-	u = clampf(u, w * 0.5 + 0.3, len - w * 0.5 - 0.3) if len - w - 0.6 >= 0.0 else len * 0.5
-	var mid := ea + ed * u
-	return {"c": mid + n * (pd * 0.5 - 0.3), "n": n, "w": w, "back": [mid - ed * w * 0.5, mid + ed * w * 0.5]}
+	var u := clampf((hall + f * best_t - ea).dot(ed), half, len - half)
+	return {"c": ea + ed * u, "n": n, "k": best_k}
 
 
 ## Where the dome stands: its radius (55 percent of the hall's, 4 to 9 m, less than the hall's) and its middle on the
@@ -222,7 +202,7 @@ static func _colliders(m: KitMesh, ring: PackedVector2Array, h: float) -> void:
 
 
 ## Windows on both storeys: a stone surround and a dark opening with shutters, on every wall of 3.4 m or more.
-static func _windows(m: KitMesh, ring: PackedVector2Array, plinth: float, storey: float, y1: float, lod: int, stone: Color) -> void:
+static func _windows(m: KitMesh, ring: PackedVector2Array, plinth: float, storey: float, y1: float, lod: int, stone: Color, door: Dictionary = {}) -> void:
 	var n := ring.size()
 	var win_h := minf(2.6, storey * 0.62)
 	var surround := stone.lightened(0.18)
@@ -246,7 +226,12 @@ static func _windows(m: KitMesh, ring: PackedVector2Array, plinth: float, storey
 		# in this frame +z looks out of the wall and +x runs to the right seen from outside
 		for i in bays:
 			var x := -len * 0.5 + (i + 0.5) * bw
+			# the bay's middle on the wall line: frame +x is (out.y, -out.x) in the plan
+			var at := mid + Vector2(out.y, -out.x) * x
+			var by_door := not door.is_empty() and int(door.k) == k and at.distance_to(door.c) < (DOOR_W + 0.7 + 1.7) * 0.5 + 0.2
 			for fl in 2:
+				if fl == 0 and by_door:
+					continue
 				var y0 := (plinth if fl == 0 else y1 + 0.2) + storey * 0.16
 				if lod == 0:
 					_pane(m, x, y0 - 0.18, 1.7, win_h + 0.36, 0.04, surround)

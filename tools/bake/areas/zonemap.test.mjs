@@ -11,7 +11,7 @@ import { ZoneField, buildZoneMap, diffAgainstDesign, resolveSet, smallPatches } 
 import { checkBible, marketProblems } from './bible.ts';
 import { buildingFit, checkFactsFile, factBreaches, plantFit, propFit } from './zonefit.ts';
 import { AreaSampler, transect } from './blend.ts';
-import { readInputs } from './zonemap.mjs';
+import { boardSlots, readInputs } from './zonemap.mjs';
 import { SPECIES } from '../../vegetation/model.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -185,6 +185,20 @@ describe('the bible checks (fixture)', () => {
     expect(check(b)).toContain('district AA: target frame id alpha-1 is not <district>.<light>.<nn>');
     delete b.districts.BB;
     expect(check(b)).toContain('district BB: no row in the bible');
+  });
+
+  it('target frame slots are checked against the target board (P2-143 shape) only for the districts it covers', () => {
+    const board = { districts: [{ id: 'aa01', district: 'AA', lights: { day: { frames: [{ id: 'aa01_day_g1' }] }, dusk: { frames: [] }, night: { frames: [{ id: 'aa01_night_p1' }] } } }] };
+    const slots = boardSlots(board);
+    expect([...slots].sort()).toEqual(['AA.day.01', 'AA.night.01']);
+    const withBoard = (b) => checkBible(b, blocks, types, arch, kits, ['neem', 'peepal', 'jamun'], slots);
+    expect(withBoard(bible())).toEqual([]);
+    const b = bible();
+    b.districts.AA.target_frames = ['AA.day.01', 'AA.evening.01'];
+    expect(withBoard(b)).toEqual(['district AA: target frame AA.evening.01 is not on the target board']);
+    b.districts.AA.target_frames = ['AA.day.01'];
+    b.districts.BB.target_frames = ['BB.night.07'];
+    expect(withBoard(b)).toEqual([]);
   });
 
   it('a block building type that resolves to no set, or to a set that is not its district\'s, is a problem', () => {
