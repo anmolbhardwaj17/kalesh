@@ -21,8 +21,10 @@
 //   harness/data/judge_exam.json   { at, passed, reason?, inputs: { "<repo path>": "<sha256>" } } or { runs: [that] }: the
 //                                  last run counts; it must have passed, and every file in inputs (look-judge.md at least)
 //                                  must still have that sha256, else the exam is stale and reruns (P2-139)
-//   harness/data/judge/<zone>/<date>.json   { zone, at, verdict: "final" | "not_final", reasons: [...] }: the newest one
-//                                  counts; it must say final, name this zone, and be dated at or after the passing exam
+//   harness/data/judge/<zone>/<date>.json   { zone, at, verdict: "final" | "not_final", reasons: [...], boundaries: [...],
+//                                  transitions: [...] }: the newest one counts; it must say final, name this zone, be dated
+//                                  at or after the passing exam, and every boundary view and transition drive in it must
+//                                  pass (blendRefusal; the full format is BENCHMARK.md "Look judge", judge.mjs record)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -161,6 +163,20 @@ export function newestReport(reports) {
 }
 
 /**
+ * Why a report cannot make its zone final for the blending rule (owner 2026-11-17), or null: it must hold the boundary
+ * views with every neighbour and the drives across every transition belt the zone touches (judge.mjs writes both lists,
+ * empty when there are none), and every one of them must pass. A view or drive that was not shot does not pass.
+ */
+export function blendRefusal(report) {
+  if (!Array.isArray(report?.boundaries) || !Array.isArray(report?.transitions)) return 'has no boundary views or transition drives (a report of judge.mjs record holds both lists)';
+  const b = report.boundaries.filter((x) => x?.pass !== true);
+  if (b.length) return `has a failing boundary view: ${b.map((x) => `${x.id ?? '?'} with ${x.neighbour ?? '?'}${x.note ? ` (${x.note})` : ''}`).join('; ')}`;
+  const t = report.transitions.filter((x) => x?.pass !== true);
+  if (t.length) return `has a failing transition drive: ${t.map((x) => `${x.id ?? '?'} ${x.from ?? '?'} to ${x.to ?? '?'}${x.note ? ` (${x.note})` : ''}`).join('; ')}`;
+  return null;
+}
+
+/**
  * Why `final <zone>` is refused, or null when it may go ahead. `ctx`: { data (zones.json), id, judge: { agent, tool }
  * (do the files exist), exam (judge_exam.json or null), reports ([{ file, data }] of the zone), hashOf }.
  */
@@ -182,6 +198,8 @@ export function finalRefusal({ data, id, judge, exam, reports, hashOf }) {
     const why = Array.isArray(r.data?.reasons) && r.data.reasons.length ? `: ${r.data.reasons.slice(0, 3).join('; ')}` : '';
     return `Refused: the newest judge report ${r.file} says ${r.data?.verdict ?? 'nothing'}, not final${why}. ${id} stays blockout.`;
   }
+  const blend = blendRefusal(r.data);
+  if (blend) return `Refused: the newest judge report ${r.file} ${blend}. ${id} stays blockout.`;
   const rAt = Date.parse(r.data?.at);
   if (!Number.isFinite(rAt)) return `Refused: the report ${r.file} has no date (at).`;
   if (rAt < Date.parse(ex.at)) return `Refused: the report ${r.file} (${r.data.at}) is older than the exam that passed (${ex.at}): it came from a judge that was not examined. Run the judge on ${id} again.`;
