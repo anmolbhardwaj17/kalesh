@@ -61,7 +61,7 @@
       "class": "floating",
       "rule": "fittings",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic mounting 5.5",
@@ -96,7 +96,7 @@
       "class": "not_from_photos",
       "rule": "sb_structure_varieties",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic mounting 5",
@@ -127,7 +127,7 @@
       "class": "light_logic",
       "rule": "light_source",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic light 5",
@@ -161,7 +161,7 @@
       "rule": "decor_reason",
       "note": "inbox was \"decision 2026-11-15 P2-074\"; the owner's own message is mmwgv3c0w (P2-133)",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic mounting 7"
@@ -191,7 +191,7 @@
       "class": "light_logic",
       "rule": "glow_natural",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic wear 2",
@@ -209,7 +209,8 @@
       "inbox": "mmwgf653e",
       "said": "real light system or fake light (dusk shot: flat blue city, black windows)",
       "views": [
-        "dusk_cp_d60"
+        "dusk_cp_d60",
+        "dusk_colonnade_d15"
       ],
       "lines": [
         "light",
@@ -221,10 +222,14 @@
       "class": "light_logic",
       "rule": "dusk_life",
       "replay": {
-        "run": "replay1",
-        "caught": false,
-        "by": [],
-        "views": []
+        "run": "replay2",
+        "caught": true,
+        "by": [
+          "critic rule dusk_life light 6"
+        ],
+        "views": [
+          "dusk_colonnade_d15__1323a11"
+        ]
       }
     },
     {
@@ -248,7 +253,7 @@
       "class": "not_from_photos",
       "rule": "boards",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic detail 5"
@@ -276,7 +281,7 @@
       "class": "light_logic",
       "rule": "glow_natural",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic light 5.5"
@@ -306,7 +311,7 @@
       "class": "not_from_photos",
       "rule": "photo_match",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 4.5",
@@ -341,7 +346,7 @@
       "class": "light_logic",
       "rule": "night_colour",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic light 5.5",
@@ -363,7 +368,8 @@
       "inbox": "mmwgv9bko",
       "said": "Danny's jacket has this shoulder issue (waving: the shoulder bulges into a hump, the arm hangs from it)",
       "views": [
-        "danny_back_d2"
+        "danny_back_d2",
+        "danny_wave_c2"
       ],
       "lines": [
         "shape",
@@ -375,10 +381,16 @@
       "class": "people",
       "rule": "body",
       "replay": {
-        "run": "replay1",
-        "caught": false,
-        "by": [],
-        "views": []
+        "run": "replay2",
+        "caught": true,
+        "by": [
+          "critic rule body shape 6.5",
+          "critic rule body shape 5"
+        ],
+        "views": [
+          "danny_back_d2__fcb3c79",
+          "danny_wave_c2__fcb3c79"
+        ]
       }
     },
     {
@@ -387,7 +399,8 @@
       "inbox": "mmwgbck9q",
       "said": "player shoulders feel weird in game, the overall body structure",
       "views": [
-        "bittu_back_d2"
+        "bittu_back_d2",
+        "bittu_walk_c2"
       ],
       "lines": [
         "shape",
@@ -399,10 +412,16 @@
       "class": "people",
       "rule": "body",
       "replay": {
-        "run": "replay1",
-        "caught": false,
-        "by": [],
-        "views": []
+        "run": "replay2",
+        "caught": true,
+        "by": [
+          "critic rule body shape 6.5",
+          "critic rule body shape 6"
+        ],
+        "views": [
+          "bittu_back_d2__fcb3c79",
+          "bittu_walk_c2__fcb3c79"
+        ]
       }
     },
     {
@@ -426,7 +445,7 @@
       "class": "not_from_photos",
       "rule": "layout",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic detail 6.5",
@@ -464,7 +483,7 @@
       "class": "flat_surface",
       "rule": "flat_colour",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "auto flat",
@@ -491,7 +510,8 @@
       "said": "see z index issues (wall painting overlapping a window with a jagged flickering edge; posters with visible grey backing)",
       "views": [
         "walls_ito_d15",
-        "windows_ito_d15"
+        "windows_ito_d15",
+        "walls_ito_d2"
       ],
       "lines": [
         "consistency",
@@ -510,10 +530,14 @@
       "class": "z_fighting",
       "rule": "zfight",
       "replay": {
-        "run": "replay1",
-        "caught": false,
-        "by": [],
-        "views": []
+        "run": "replay2",
+        "caught": true,
+        "by": [
+          "critic rule zfight mounting 5.5"
+        ],
+        "views": [
+          "walls_ito_d2__fcb3c79"
+        ]
       }
     },
     {
@@ -539,10 +563,11 @@
       "class": "look_style",
       "rule": "noise",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 5",
+          "auto speckle",
           "critic material 5.5"
         ],
         "views": [
@@ -570,7 +595,7 @@
       "class": "urban_logic",
       "rule": "layout",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 6",
@@ -601,7 +626,7 @@
       "class": "urban_logic",
       "rule": "layout",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic mounting 5.5"
@@ -633,7 +658,7 @@
       "class": "not_from_photos",
       "rule": "photo_match",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 4.5",
@@ -667,7 +692,7 @@
       "class": "wrong_district",
       "rule": "district",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic mounting 3"
@@ -699,7 +724,7 @@
       "class": "light_logic",
       "rule": "far_haze",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic light 3.5"
@@ -729,7 +754,7 @@
       "class": "toy_prop",
       "rule": "toy",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 5"
@@ -760,7 +785,7 @@
       "class": "light_logic",
       "rule": "golden",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "auto cast",
@@ -780,7 +805,8 @@
       "inbox": "mmwhpyfr1",
       "said": "what is this dotted effect on edges (a tree shadow edge on paving shows a regular dotted halftone pattern)",
       "views": [
-        "ig_shadow_d15"
+        "ig_shadow_d15",
+        "gali_paving_d15"
       ],
       "lines": [
         "light",
@@ -795,10 +821,15 @@
       "class": "look_style",
       "rule": "noise",
       "replay": {
-        "run": "replay1",
-        "caught": false,
-        "by": [],
-        "views": []
+        "run": "replay2",
+        "caught": true,
+        "by": [
+          "auto speckle",
+          "critic rule noise material 6.5"
+        ],
+        "views": [
+          "gali_paving_d15__90163a9"
+        ]
       }
     },
     {
@@ -809,7 +840,9 @@
       "views": [
         "road_cp_night_d15",
         "lamps_cp_night_d15",
-        "tunnel_mouth_night_d15"
+        "tunnel_mouth_night_d15",
+        "road_janpath_night_d15",
+        "car_chase_night_d15"
       ],
       "lines": [
         "material",
@@ -827,10 +860,18 @@
       "class": "light_logic",
       "rule": "road_matte",
       "replay": {
-        "run": "replay1",
-        "caught": false,
-        "by": [],
-        "views": []
+        "run": "replay2",
+        "caught": true,
+        "by": [
+          "auto sheen",
+          "critic rule road_matte material 5.5",
+          "auto sheen",
+          "critic rule road_matte material 5"
+        ],
+        "views": [
+          "road_janpath_night_d15__2a7fc67",
+          "car_chase_night_d15__2a7fc67"
+        ]
       }
     },
     {
@@ -855,7 +896,7 @@
       "class": "toy_prop",
       "rule": "toy",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 6.5",
@@ -886,7 +927,7 @@
       "class": "urban_logic",
       "rule": "layout",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic detail 3"
@@ -915,7 +956,7 @@
       "class": "toy_prop",
       "rule": "motion",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 5.5"
@@ -946,7 +987,7 @@
       "class": "half_done",
       "rule": "finished",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 4.5",
@@ -968,7 +1009,9 @@
       "views": [
         "signs_bazaar_night_d15",
         "gali_street_night_d15",
-        "signs_paharganj_night_d15"
+        "signs_paharganj_night_d15",
+        "signs_glow_night_d2",
+        "signs_ito_night_d15"
       ],
       "lines": [
         "light",
@@ -981,10 +1024,14 @@
       "class": "light_logic",
       "rule": "glow_natural",
       "replay": {
-        "run": "replay1",
-        "caught": false,
-        "by": [],
-        "views": []
+        "run": "replay2",
+        "caught": true,
+        "by": [
+          "critic rule glow_natural light 5"
+        ],
+        "views": [
+          "signs_glow_night_d2__2a7fc67"
+        ]
       }
     },
     {
@@ -994,7 +1041,9 @@
       "said": "the cars we have look pathetic, compressed from a good one, broken down; bad at night and by day",
       "views": [
         "parked_car_night_d2",
-        "parked_auto_d2"
+        "parked_auto_d2",
+        "car_q3_d2",
+        "car_chase_night_d15"
       ],
       "lines": [
         "shape",
@@ -1008,10 +1057,16 @@
       "class": "toy_prop",
       "rule": "toy",
       "replay": {
-        "run": "replay1",
-        "caught": false,
-        "by": [],
-        "views": []
+        "run": "replay2",
+        "caught": true,
+        "by": [
+          "critic rule toy shape 2",
+          "critic rule toy shape 2.5"
+        ],
+        "views": [
+          "car_q3_d2__2a7fc67",
+          "car_chase_night_d15__2a7fc67"
+        ]
       }
     },
     {
@@ -1034,7 +1089,7 @@
       "class": "not_from_photos",
       "rule": "photo_match",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 6.5",
@@ -1065,7 +1120,7 @@
       "class": "flat_surface",
       "rule": "water",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 3.5"
@@ -1096,7 +1151,7 @@
       "class": "clone_pattern",
       "rule": "planting",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 7",
@@ -1127,7 +1182,7 @@
       "class": "floating",
       "rule": "fittings",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic mounting 5",
@@ -1159,7 +1214,7 @@
       "class": "too_clean",
       "rule": "wear_soft",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 5.5",
@@ -1192,7 +1247,7 @@
       "rule": "paint_worn",
       "note": "inbox was \"decision 2026-11-15 OWNER_EYE\"; the owner's own message is mmwgubt0d (P2-133)",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic wear 5",
@@ -1227,7 +1282,7 @@
       "rule": "close_landmark",
       "note": "inbox was \"mmwi (owner question on India Gate close up, decision P2-084 close-detail tier)\"; the owner's own message is mmwhzkg9i (P2-133)",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic detail 2",
@@ -1257,10 +1312,14 @@
       "build": "fcb3c79",
       "fixed": null,
       "replay": {
-        "run": "replay1",
-        "caught": false,
-        "by": [],
-        "views": []
+        "run": "replay2",
+        "caught": true,
+        "by": [
+          "critic shape 6.5"
+        ],
+        "views": [
+          "bittu_back_d2__fcb3c79"
+        ]
       }
     },
     {
@@ -1283,7 +1342,7 @@
       "build": "fcb3c79",
       "fixed": null,
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 6.5"
@@ -1313,7 +1372,7 @@
       "build": "1323a11",
       "fixed": "P2-048",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic detail 5"
@@ -1342,7 +1401,7 @@
       "build": "1323a11",
       "fixed": "P2-048",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic wear 4.5",
@@ -1375,7 +1434,7 @@
       "note": "The owner saw a wall test before a455147; a455147 is the first kept tunnel build.",
       "fixed": "P2-074",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic detail 6",
@@ -1407,7 +1466,7 @@
       "build": "a455147",
       "fixed": "P2-074",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 5",
@@ -1440,7 +1499,7 @@
       "build": "a455147",
       "fixed": "P2-074",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 6",
@@ -1475,7 +1534,7 @@
       "build": "fcb3c79",
       "fixed": "P2-056",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic detail 6.5",
@@ -1509,12 +1568,14 @@
       "build": "fcb3c79",
       "fixed": "P2-072",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
-          "critic summary"
+          "critic rule body shape 6.5",
+          "critic rule body shape 6.5"
         ],
         "views": [
+          "danny_back_d2__fcb3c79",
           "bittu_back_d2__fcb3c79"
         ]
       }
@@ -1539,7 +1600,7 @@
       "note": "No kept build of the evening of 14 Nov shows the Paharganj boards; 2a7fc67 is the one the replay shot.",
       "fixed": "P2-075",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic light 7.5",
@@ -1571,7 +1632,7 @@
       "build": "2a7fc67",
       "fixed": "P2-048",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 7"
@@ -1601,7 +1662,7 @@
       "build": "a455147",
       "fixed": "P2-074",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 5",
@@ -1632,7 +1693,7 @@
       "build": "2a7fc67",
       "fixed": "P2-035",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic wear 4.5",
@@ -1664,7 +1725,7 @@
       "build": "fcb3c79",
       "fixed": "P2-078",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic game 4.5"
@@ -1698,7 +1759,7 @@
       "note": "No board view frames the Middle Circle yet; colonnade_cp_d15 shows the colonnade rule. Follow-up: a Middle Circle view.",
       "fixed": null,
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 5.5"
@@ -1728,7 +1789,7 @@
       "build": "2a7fc67",
       "fixed": null,
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic wear 4.5"
@@ -1757,7 +1818,7 @@
       "build": "2a7fc67",
       "fixed": null,
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic size 7"
@@ -1787,7 +1848,7 @@
       "build": "2a7fc67",
       "fixed": "P2-102",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 6.5"
@@ -1817,7 +1878,7 @@
       "build": "2a7fc67",
       "fixed": "P2-036",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic shape 5"
@@ -1847,10 +1908,10 @@
       "build": "2a7fc67",
       "fixed": "P2-102",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
-          "critic detail 6.5",
+          "critic rule empty detail 6.5",
           "critic detail 5",
           "critic detail 3"
         ],
@@ -1880,7 +1941,7 @@
       "build": "2a7fc67",
       "fixed": "P2-102",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 4.5"
@@ -1909,7 +1970,7 @@
       "build": "2a7fc67",
       "fixed": null,
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": false,
         "by": [],
         "views": []
@@ -1934,7 +1995,7 @@
       "build": "2a7fc67",
       "fixed": "P2-116",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic light 4"
@@ -1963,10 +2024,16 @@
       "build": "2a7fc67",
       "fixed": "P2-102",
       "replay": {
-        "run": "replay1",
-        "caught": false,
-        "by": [],
-        "views": []
+        "run": "replay2",
+        "caught": true,
+        "by": [
+          "critic rule repeat consistency 6.5",
+          "critic consistency 5"
+        ],
+        "views": [
+          "kp_walk_d15__2a7fc67",
+          "tree_neem_d15__2a7fc67"
+        ]
       }
     },
     {
@@ -1987,7 +2054,7 @@
       "build": "2a7fc67",
       "fixed": "P2-116",
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic material 6.5"
@@ -2017,7 +2084,7 @@
       "build": "2a7fc67",
       "fixed": null,
       "replay": {
-        "run": "replay1",
+        "run": "replay2",
         "caught": true,
         "by": [
           "critic mounting 3",

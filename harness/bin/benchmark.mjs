@@ -1,20 +1,23 @@
 #!/usr/bin/env node
 // Benchmark board (P2-084, harness/design/BENCHMARK.md): fixed views by asset class at 2, 15 and 60 m (and 1 to 3 m and
-// 10 m for landmarks), each beside a dated real photo and a Watch Dogs 2 or GTA V frame, shot by script (no AI), one
-// critic agent per batch on the single scorecard, ranked gaps, and the safeguard replay on the builds before the
-// owner's fixes. The view-level layer over the reality match (harness/bin/reality.mjs); shares its sheet code and lines.
-//   node harness/bin/benchmark.mjs views                         list and check the views (harness/data/benchmark.json)
-//   node harness/bin/benchmark.mjs shoot [--views a,b | --changed [<base>]] [--build <sha>] [--run <name>]
-//                                                                shoot (off screen, verify --only benchmark_shots)
-//   node harness/bin/benchmark.mjs auto [--run <name>]           the scripted image checks -> <run>/auto.json
-//   node harness/bin/benchmark.mjs sheet [--run <name>]          per view sheets and the contact board (the dashboard)
-//   node harness/bin/benchmark.mjs critic [--run <name>] [--size 15] [--builds a,b] [--tag x] [--unscored]   one brief per batch, one critic each
-//   node harness/bin/benchmark.mjs score --run <name> --file <json> [--check]   import a critic's records (--check: validate only)
-//   node harness/bin/benchmark.mjs gaps [--run <name>] [--tasks [--dry]] [--max 5]   ranked gaps; --tasks adds tasks
-//   node harness/bin/benchmark.mjs changed [<base>]              the views the changed files touch (default origin/main)
-//   node harness/bin/benchmark.mjs build <sha>                   an old build for the replay (current tiles cloned in)
-//   node harness/bin/benchmark.mjs replay --shoot [--run <name>] [--builds a,b] | --report --run <name>   the safeguard replay
-//   node harness/bin/benchmark.mjs status                        the latest run
+// 10 m for landmarks), each beside a dated real photo and a Watch Dogs 2 or GTA V frame of the owner's shot list, shot by
+// script (no AI), one critic agent per batch on the single scorecard, ranked gaps, and the safeguard replay on the builds
+// before the owner's fixes. The view-level layer over the reality match (harness/bin/reality.mjs); shares its sheet code.
+// usage: node harness/bin/benchmark.mjs <command> [flags]   (--help prints this; a wrong command or flag exits 2)
+//   views                                                 list and check the views (harness/data/benchmark.json)
+//   refs                                                  the shot list numbers: views per shot, frames on disk, waiting
+//   rules                                                 the rule register on the board: who checks each, not enforced
+//   shoot [--views a,b | --changed [<base>]] [--build <sha>] [--run <name>]   shoot (off screen, verify benchmark_shots)
+//   changed [<base>] [--shoot] [--run <name>]             the views the changed files touch (default origin/main);
+//                                                         --shoot shoots them, runs auto and sheet: the verifier's views
+//   auto [--run <name>]                                   the scripted image checks -> <run>/auto.json
+//   sheet [--run <name>]                                  per view sheets and the contact board (the dashboard)
+//   critic [--run <name>] [--size 15] [--builds a,b] [--skip a,b] [--tag x] [--unscored]   one brief per batch
+//   score --run <name> --file <json> [--check] [--by <who>]   import a critic's records (--check: validate only)
+//   gaps [--run <name>] [--tasks [--dry]] [--max 5] [--top 15] [--phase P2]   ranked gaps; --tasks adds tasks
+//   build <sha>                                           an old build for the replay (current tiles cloned in)
+//   replay --shoot|--plan [--run <name>] [--builds a,b] | --report --run <name>   the safeguard replay
+//   status                                                the latest run
 // Runs live in harness/reports/benchmark/<run>/ (shots/, sheets/, board.jpg, auto.json, scores.json, gaps.json,
 // replay.json); harness/reports/benchmark/latest.json points at the newest finished one.
 import fs from 'node:fs';
@@ -22,7 +25,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { boardRules } from './rules_lib.mjs';
-import { jobOf, checkViews, checkRecord, rankGaps, changedViews, batches, replayMatch, taskDrafts, LINES, LINE_TEXT, hourOf, HOURS } from '../../tools/benchmark/board.mjs';
+import { jobOf, checkViews, checkRecord, rankGaps, changedViews, batches, replayMatch, taskDrafts, criticBrief, hourOf, HOURS } from '../../tools/benchmark/board.mjs';
+import { parseShotList, framesByShot, resolveGameRef, checkShots, refsReport, WAITING } from '../../tools/benchmark/refs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const FILES = {
@@ -34,6 +38,9 @@ export const FILES = {
   realityJobs: path.join(ROOT, 'harness', 'data', 'reality_jobs.json'),
   realityRefs: path.join(ROOT, 'harness', 'data', 'reality_refs.json'),
   areaPhotos: path.join(ROOT, 'harness', 'design', 'areas', 'current_photos.json'),
+  // the owner's Watch Dogs 2 and GTA V frames (local, gitignored) and the shot list that numbers them
+  games: path.join(ROOT, 'harness', 'design', 'reference', 'games'),
+  shotList: path.join(ROOT, 'harness', 'design', 'reference', 'games', 'SHOT_LIST.md'),
   reports: path.join(ROOT, 'harness', 'reports', 'benchmark'),
   builds: path.join(ROOT, 'harness', 'reports', 'benchmark', 'builds'),
 };
@@ -45,12 +52,46 @@ function opts(argv) {
   const o = { _: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a.startsWith('--')) { const k = a.slice(2); const v = argv[i + 1]; if (v === undefined || v.startsWith('--')) o[k] = true; else { o[k] = v; i++; } } else o._.push(a);
+    if (a === '-h') o.help = true;
+    else if (a.startsWith('--')) { const k = a.slice(2); const v = argv[i + 1]; if (v === undefined || v.startsWith('--')) o[k] = true; else { o[k] = v; i++; } } else o._.push(a);
   }
   return o;
 }
 
+/** The flags of each command and how many plain words it takes (build <sha>, changed [<base>]). */
+export const COMMANDS = {
+  views: { flags: [], words: 0 }, refs: { flags: [], words: 0 }, rules: { flags: [], words: 0 },
+  shoot: { flags: ['views', 'changed', 'build', 'run'], words: 0 },
+  changed: { flags: ['shoot', 'run'], words: 1 },
+  auto: { flags: ['run'], words: 0 }, sheet: { flags: ['run'], words: 0 },
+  critic: { flags: ['run', 'size', 'builds', 'skip', 'tag', 'unscored'], words: 0 },
+  score: { flags: ['run', 'file', 'check', 'by'], words: 0 },
+  gaps: { flags: ['run', 'tasks', 'dry', 'max', 'top', 'phase'], words: 0 },
+  build: { flags: [], words: 1, need: 1 },
+  replay: { flags: ['shoot', 'plan', 'report', 'run', 'builds'], words: 0 },
+  status: { flags: [], words: 0 },
+};
+/** The usage: the header lines of this file. */
+export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 22).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+/** {exit, text} for a command line: 0 with the usage on --help or no command, 2 with the usage for an unknown command,
+ * an unknown flag or a stray word, null to go on. */
+export function checkArgs(cmd, o) {
+  if (!cmd || cmd === 'help' || cmd === '--help' || cmd === '-h' || o.help) return { exit: 0, text: usage() };
+  const c = COMMANDS[cmd];
+  if (!c) return { exit: 2, text: `benchmark: unknown command ${cmd}\n\n${usage()}` };
+  const bad = Object.keys(o).filter((k) => k !== '_' && !c.flags.includes(k)).map((k) => `--${k}`);
+  if (o._.length > c.words) bad.push(...o._.slice(c.words));
+  if (bad.length) return { exit: 2, text: `benchmark: unknown for ${cmd}: ${bad.join(' ')}\n\n${usage()}` };
+  if (c.need && o._.length < c.need) return { exit: 2, text: `benchmark: ${cmd} needs <sha>\n\n${usage()}` };
+  return { exit: null };
+}
+
 const board = () => readJ(FILES.views, { views: [], classes: {} });
+const shotRows = () => { try { return parseShotList(fs.readFileSync(FILES.shotList, 'utf8')); } catch { return []; } };
+/** The owner's frames on disk now, by shot number (re-read on every call: a frame dropped in is picked up at once). */
+const frames = () => { try { return framesByShot(fs.readdirSync(FILES.games)); } catch { return {}; } };
+/** A view's reference frames with paths from the repo root. */
+const refOf = (view, fr = frames()) => { const r = resolveGameRef(view, fr); return { ...r, frames: r.frames.map((f) => ({ ...f, path: rel(path.join(FILES.games, f.file)) })) }; };
 const runDir = (run) => path.join(FILES.reports, run);
 const stamp = () => new Date().toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '_');
 const latest = () => readJ(path.join(FILES.reports, 'latest.json'), null);
@@ -147,40 +188,11 @@ function gitChanged(base) {
   return [...new Set([...a.stdout.split('\n'), ...u.stdout.split('\n')].filter(Boolean))];
 }
 
-function criticBrief(run, n, keys, total) {
-  const rules = boardRules(readJ(FILES.rules, { rules: [] }));
-  const byLine = Object.fromEntries(LINES.map((l) => [l, rules.filter((r) => r.line === l && r.by !== 'not_board' && r.by !== 'view')]));
-  const sheets = keys.map((k) => `- ${k.key}: ${rel(path.join(runDir(run), 'sheets', `${k.key}.jpg`))} (${k.view.class}, ${k.view.tier}, ${k.view.time || 'day'}: ${k.view.what})`);
-  return `# Benchmark board critic, run ${run}, batch ${n} of ${total}
-
-You are the look critic of the benchmark board (harness/design/BENCHMARK.md). Judge each view below on its sheet: the
-game shot (left, large), the dated real photo of the place or object (top right) and, when present, a Watch Dogs 2 or
-GTA V frame (bottom right). Read each sheet (Read the jpg; each is about 1600 px). Judge only what you see. Be strict
-and specific: the bar is "would this frame sit next to a Watch Dogs 2 or GTA V frame of the same kind without looking
-cheap?", in the signed stylised look (simplified and warm, not photoreal), matched to the real place in the photo.
-
-Score each view 0 to 10 in halves on every line of the scorecard. 8 is the bar; under 6 is a fail.
-${LINES.map((l) => `- ${l} (${LINE_TEXT[l]}):\n${byLine[l].map((r) => `  - ${r.text}`).join('\n')}`).join('\n')}
-
-For every line under 8 write at least one finding: what exactly is wrong, where in the frame, in plain words (name the
-thing: "the bushes hover 20 cm over the median soil", not "placement could improve"). Severity: blocker (emptiness,
-anything broken or illogical, anything the rules above name), gap (clearly under the bar), polish (only in a view the player cannot reach, VERIFY.md "Severity rule").
-
-Views (${keys.length}):
-${sheets.join('\n')}
-
-Write your result as one JSON file, ${rel(path.join(runDir(run), `critic_${n}.json`))}: an array with one record per view:
-{"view": "<key as listed>", "scores": {${LINES.map((l) => `"${l}": n`).join(', ')}}, "findings": [{"line": "<line>", "severity": "blocker|gap|polish", "note": "..."}], "summary": "one line"}
-Then run: node harness/bin/benchmark.mjs score --run ${run} --check --file ${rel(path.join(runDir(run), `critic_${n}.json`))}
-and fix the file until that command prints no problems (the orchestrator imports it without --check). Do not read other files of the repo except the sheets listed
-here and harness/design/STYLE_BIBLE.md if you need the signed look. Reply with one line per view: key, average, the
-worst finding.
-`;
-}
-
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const o = opts(rest);
+  const ca = checkArgs(cmd, o);
+  if (ca.exit !== null) { console.log(ca.text); process.exit(ca.exit); }
   switch (cmd) {
     case 'views': {
       const data = board();
@@ -191,9 +203,36 @@ async function main() {
       for (const [c, t] of Object.entries(by)) console.log(`  ${c.padEnd(11)} ${Object.entries(t).map(([k, n]) => `${k} ${n}`).join(', ')}`);
       const rj = readJ(FILES.realityJobs, null);
       for (const v of data.views) { try { jobOf(v, rj); } catch (e) { bad.push(e.message); } }
-      const missing = data.views.filter((v) => !v.gameRef?.file || !fs.existsSync(path.join(ROOT, v.gameRef.file))).length;
-      console.log(`reference frames on disk: ${data.views.length - missing} of ${data.views.length} (local, gitignored: harness/design/reference/games/)`);
+      bad.push(...checkShots(data.views, shotRows()));
+      const fr = frames();
+      const waiting = data.views.filter((v) => resolveGameRef(v, fr).status === WAITING).length;
+      console.log(`reference frames: ${data.views.length - waiting} of ${data.views.length} views have an owner frame on disk; ${waiting} ${WAITING} (shot list numbers: benchmark.mjs refs)`);
       if (bad.length) { console.log(`problems:\n  ${bad.join('\n  ')}`); process.exit(1); }
+      return;
+    }
+    case 'refs': {
+      const data = board();
+      const rows = shotRows();
+      if (!rows.length) { console.log(`benchmark: no shot list at ${rel(FILES.shotList)}`); process.exit(1); }
+      const r = refsReport(data.views, rows, frames());
+      for (const x of r.shots) console.log(`${x.num.padEnd(4)}${x.part} ${(x.frames.length ? `${x.frames.length} frame${x.frames.length > 1 ? 's' : ''}` : WAITING).padEnd(30)} ${x.what.slice(0, 60).padEnd(60)} ${x.views.join(', ') || '(no view yet)'}`);
+      console.log(`shot list: ${rows.length} shots, ${r.named} named by a board view, ${r.onDisk} with a frame on disk (${rel(FILES.games)}); ${r.viewsWaiting.length} of ${data.views.length} views ${WAITING}`);
+      if (r.unused.length) console.log(`no board view yet for shots ${r.unused.join(', ')} (the target board, P2-143, adds them)`);
+      if (r.stray.length) console.log(`frames whose number is not on the shot list: ${r.stray.join(', ')}`);
+      return;
+    }
+    case 'rules': {
+      const rules = boardRules(readJ(FILES.rules, { rules: [] }));
+      const by = {};
+      for (const r of rules) by[r.by || 'missing'] = (by[r.by || 'missing'] || 0) + 1;
+      console.log(`board rules (harness/data/rules.json rows with a board entry): ${rules.length}`);
+      for (const [k, n] of Object.entries(by).sort((a, b) => b[1] - a[1])) console.log(`  ${k.padEnd(14)} ${n}`);
+      const no = rules.filter((r) => !r.by);
+      if (no.length) console.log(`problems: rules with no by field: ${no.map((r) => r.id).join(', ')}`);
+      const off = rules.filter((r) => r.by === 'not_board');
+      console.log(`not enforced on the board (no picture or script checks them): ${off.length}`);
+      for (const r of off) console.log(`  ${r.id.padEnd(20)} ${r.text.slice(0, 90)}  -> instead: ${r.instead || '?'}`);
+      if (no.length) process.exit(1);
       return;
     }
     case 'shoot': {
@@ -236,8 +275,9 @@ async function main() {
       const auto = readJ(path.join(dir, 'auto.json'), {});
       const scores = new Map((readJ(path.join(dir, 'scores.json'), { records: [] }).records || []).map((r) => [r.view, r]));
       const keys = runKeys(run);
+      const fr = frames();
       for (const k of keys) {
-        await viewSheet({ view: { ...k.view, real: resolveReal(k.view) }, shot: path.join(dir, 'shots', `${k.key}.png`), rec: scores.get(k.key) || null, checks: auto[k.key] || [], meta: { run, build: k.build, root: ROOT }, out: path.join(dir, 'sheets', `${k.key}.jpg`) });
+        await viewSheet({ view: { ...k.view, real: resolveReal(k.view) }, ref: refOf(k.view, fr), shot: path.join(dir, 'shots', `${k.key}.png`), rec: scores.get(k.key) || null, checks: auto[k.key] || [], meta: { run, build: k.build, root: ROOT }, out: path.join(dir, 'sheets', `${k.key}.jpg`) });
       }
       const boardFile = await contactBoard({ views: keys.map((k) => ({ id: k.key })), shotOf: (id) => path.join(dir, 'shots', `${id}.png`), scoreOf: (id) => scores.get(id), checksOf: (id) => auto[id], title: `Benchmark board ${run}: ${keys.length} views (average on the board scorecard; FLAG = an auto check)`, out: path.join(dir, 'board.jpg') });
       writeJ(path.join(FILES.reports, 'latest.json'), { ...(latest()?.replay ? { replay: latest().replay } : {}), run, board: rel(boardFile), sheets: rel(path.join(dir, 'sheets')), views: keys.length, scored: scores.size, updated: new Date().toISOString() });
@@ -254,9 +294,12 @@ async function main() {
       const keys = runKeys(run).filter((k) => (!onlyB || onlyB.includes(k.build || 'current')) && !skip.includes(k.key) && !skip.includes(k.view.id) && !scored.has(k.key));
       const tag = o.tag && o.tag !== true ? String(o.tag) : '';
       const groups = batches(keys.map((k) => k.key), keys.map((k) => ({ id: k.key, class: k.view.class })), Number(o.size || 15));
+      const rules = boardRules(readJ(FILES.rules, { rules: [] }));
+      const fr = frames();
       groups.forEach((g, i) => {
         const f = path.join(runDir(run), `critic_${tag}${i + 1}.md`);
-        fs.writeFileSync(f, criticBrief(run, `${tag}${i + 1}`, keys.filter((k) => g.includes(k.key)), groups.length));
+        const ks = keys.filter((k) => g.includes(k.key)).map((k) => ({ ...k, ref: refOf(k.view, fr) }));
+        fs.writeFileSync(f, criticBrief({ run, n: `${tag}${i + 1}`, total: groups.length, keys: ks, rules }));
         console.log(`batch ${i + 1}: ${g.length} views -> ${rel(f)}`);
       });
       console.log(`Spawn one critic agent (Sonnet) per batch with: "Read <brief> and do exactly what it says." Then: benchmark.mjs gaps --run ${run}`);
@@ -267,7 +310,8 @@ async function main() {
       if (!o.file) throw new Error('score --file <critic json>');
       const recs = JSON.parse(fs.readFileSync(path.resolve(ROOT, String(o.file)), 'utf8'));
       const keys = new Set(runKeys(run).map((k) => k.key));
-      const bad = (Array.isArray(recs) ? recs : []).flatMap((r) => checkRecord(r, keys));
+      const ruleIds = new Set(boardRules(readJ(FILES.rules, { rules: [] })).map((r) => r.id));
+      const bad = (Array.isArray(recs) ? recs : []).flatMap((r) => checkRecord(r, keys, ruleIds));
       if (!Array.isArray(recs)) bad.push('the file must hold an array of records');
       if (bad.length) { console.log(`problems:\n  ${bad.join('\n  ')}`); process.exit(1); }
       // --check: validate only (critics run in parallel; the orchestrator imports their files one after another)
@@ -307,7 +351,18 @@ async function main() {
       const hit = changedViews(board(), files);
       console.log(`${files.length} changed files touch ${hit.size} views`);
       for (const [v, why] of hit) console.log(`  ${v}: ${why}`);
-      if (hit.size) console.log(`shoot them: node harness/bin/benchmark.mjs shoot --views ${[...hit.keys()].join(',')}`);
+      if (!hit.size) return;
+      if (!o.shoot) { console.log(`shoot them, check them and make their sheets: node harness/bin/benchmark.mjs changed ${o._[0] || 'origin/main'} --shoot`); return; }
+      // the verifier's board views of a look task (BENCHMARK.md "Cadence"): shoot, auto checks, sheets, in one command
+      const run = o.run && o.run !== true ? String(o.run) : `changed_${stamp()}`;
+      const st = shoot(run, [...hit.keys()], null);
+      if (st) { console.log(`benchmark: the shoot failed (exit ${st}); see ${rel(path.join(runDir(run), 'shoot_current.json'))}`); process.exit(st); }
+      const self = fileURLToPath(import.meta.url);
+      for (const c of ['auto', 'sheet']) {
+        const r = spawnSync(process.execPath, [self, c, '--run', run], { cwd: ROOT, stdio: 'inherit' });
+        if (r.status) process.exit(r.status);
+      }
+      console.log(`read these board sheets (about 1600 px each):\n${[...hit.keys()].map((v) => `  ${rel(path.join(runDir(run), 'sheets', `${v}.jpg`))}`).join('\n')}`);
       return;
     }
     case 'build': {
@@ -359,9 +414,10 @@ async function main() {
       return;
     }
     default:
-      console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 19).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+      console.log(usage());
   }
 }
 
 export { HOURS };
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((e) => { console.log(`benchmark: ${e.message}`); process.exit(1); });
+// realpath: a copy under a symlinked folder (macOS /var is /private/var) still runs its main
+if (process.argv[1] && fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url))) main().catch((e) => { console.log(`benchmark: ${e.message}`); process.exit(1); });

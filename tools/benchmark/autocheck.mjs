@@ -3,7 +3,8 @@
 // builds before the owner's fixes, harness/reports/benchmark/); a check flags a picture, the critic says why.
 //   cast     night or golden frames that are one warm colour (owner: "too yellow", "too orange")
 //   flat     daylight blocks of a single flat colour below the sky (flat-colour surfaces, material library rule)
-//   speckle  per-pixel noise and dither: a regular dotted or speckled pattern (owner: kerb top speckle, dotted shadow)
+//   speckle  per-pixel noise and dither: a regular dotted or speckled pattern (owner: kerb top speckle, dotted shadow),
+//            over a share of the frame or as one connected band (a dithered shadow edge is thin: a share misses it)
 //   flicker  two shots 1 cm apart (pair views): patches that flip between them are z-fighting (owner: wall paint over
 //            a window, poster backing cards)
 //   sheen    night frames whose lower third (the road) is a broad bright glossy sheet (owner: "road too shiny")
@@ -18,8 +19,14 @@ export const LIMITS = {
   // (2026-11-15: the image-textured doors and walls 0.03 to 0.07, the flat pre-fix ones 0.27 to 0.36; lawns and close
   // stone of the current build 0.2 to 0.35 point the critic at them)
   speckle: 0.07, // share of 16 px blocks whose pixel-to-blur energy is over 9 levels while their blur is smooth
+  ditherRun: 16, // largest connected band of 8 px dither blocks (residual lag-1 correlation under -0.3, energy over 5)
+  // (2026-11-18: foliage, grass and distant detail at most 3 blocks; dithered shadow edges 16 to 285, read by eye: the
+  // owner's dotted shadow (P2-104 gali shot) 106, India Gate base 121 to 285, Janpath shop 84, the leads' feet 46 to 63)
   flicker: 0.0015, // share of pixels that change over 48 levels between the pair, after a 3 x 3 erosion
-  sheen: 0.18, // share of lower-third pixels at night brighter than 0.55 and near grey (glossy road)
+  sheen: 0.12, // share of lower-third pixels at night brighter than 0.5 and not a saturated lamp colour (glossy road)
+  // (2026-11-18: matte night roads of every build 0 to 0.09, the tunnel mouth's lit walls 0.10; the glossy road of
+  // 2a7fc67 before P2-105, the owner's "too shiny", 0.14 at eye height and 0.29 behind the car; until 2026-11-18 the
+  // check took near-grey pixels over 0.55 only, which missed the warm glossy pool of that build)
 };
 
 async function raw(file, width) {
@@ -112,6 +119,56 @@ export function speckleShare({ data, w, h, c }) {
   return n ? hits / n : 0;
 }
 
+/** Dither band: the largest 4-connected group of 8 px blocks below the top third whose residual against the 3 x 3 mean
+ * flips sign from pixel to pixel (lag-1 correlation under -0.3, the signature of ordered dither and halftone dots, not
+ * of foliage, grain or edges) with an energy over 5 levels. A dithered shadow edge is a long band of such blocks; noise
+ * in leaves gives single blocks. Returns {run, blocks}. */
+export function ditherRun({ data, w, h, c }) {
+  const L = new Float32Array(w * h);
+  for (let p = 0; p < w * h; p++) L[p] = lum(data, p * c) * 255;
+  const B = new Float32Array(w * h);
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    const p = y * w + x;
+    let m = 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) m += L[p + dy * w + dx];
+    B[p] = m / 9;
+  }
+  const size = 8;
+  const hit = new Set();
+  const y0 = Math.floor(h * 0.35);
+  for (let by = y0; by + size <= h - 2; by += size) {
+    for (let bx = 1; bx + size <= w - 2; bx += size) {
+      let e = 0, rr = 0, r1 = 0, mean = 0;
+      for (let y = by; y < by + size; y++) for (let x = bx; x < bx + size; x++) {
+        const p = y * w + x;
+        const r = L[p] - B[p];
+        e += Math.abs(r); rr += r * r; r1 += r * ((L[p + 1] - B[p + 1]) + (L[p + w] - B[p + w])) * 0.5; mean += L[p];
+      }
+      const n = size * size;
+      if (mean / n < 25) continue;
+      if (e / n > 5 && rr > 0 && r1 / rr < -0.3) hit.add(`${bx},${by}`);
+    }
+  }
+  let run = 0;
+  const seen = new Set();
+  for (const k of hit) {
+    if (seen.has(k)) continue;
+    seen.add(k);
+    const stack = [k];
+    let n = 0;
+    while (stack.length) {
+      const [x, y] = stack.pop().split(',').map(Number);
+      n++;
+      for (const [dx, dy] of [[size, 0], [-size, 0], [0, size], [0, -size]]) {
+        const kk = `${x + dx},${y + dy}`;
+        if (hit.has(kk) && !seen.has(kk)) { seen.add(kk); stack.push(kk); }
+      }
+    }
+    run = Math.max(run, n);
+  }
+  return { run, blocks: hit.size };
+}
+
 /** Flicker between a pair of shots: share of pixels that change by more than 48 levels, eroded 3 x 3 so thin edge
  * shimmer (sub-pixel moves of edges) drops out and only patches remain. */
 export function flickerShare(a, b) {
@@ -134,7 +191,8 @@ export function flickerShare(a, b) {
   return hits / (w * h);
 }
 
-/** Night sheen: share of the lower third that is bright (over 0.55) and near grey (a glossy sheet, not a lamp colour). */
+/** Night sheen: share of the lower third that is bright (over 0.5) and not a saturated colour (chroma under 0.5: a
+ * glossy sheet in white or warm lamp light, not a sodium orange lamp head or a yellow car body). */
 export function sheenShare({ data, w, h, c }) {
   let n = 0, hits = 0;
   for (let y = Math.floor(h * 0.67); y < h; y++) for (let x = 0; x < w; x++) {
@@ -142,7 +200,7 @@ export function sheenShare({ data, w, h, c }) {
     n++;
     const r = data[i], g = data[i + 1], b = data[i + 2];
     const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-    if (lum(data, i) > 0.55 && (mx - mn) / Math.max(1, mx) < 0.3) hits++;
+    if (lum(data, i) > 0.5 && (mx - mn) / Math.max(1, mx) < 0.5) hits++;
   }
   return n ? hits / n : 0;
 }
@@ -165,8 +223,11 @@ export async function runChecks(view, { shot, pairShot = null, night, golden }) 
       out.push({ check: 'flat', ok: v <= LIMITS.flatShare, value: r4(v), limit: LIMITS.flatShare, note: `${Math.round(v * 100)}% of the blocks below the sky are one flat colour` });
     } else if (k === 'speckle') {
       // full resolution: dither and per-pixel noise vanish when the shot is scaled down
-      const v = speckleShare(await raw(shot));
-      out.push({ check: 'speckle', ok: v <= LIMITS.speckle, value: r4(v), limit: LIMITS.speckle, note: `${Math.round(v * 1000) / 10}% of the blocks carry per-pixel speckle or dither` });
+      const full = await raw(shot);
+      const v = speckleShare(full);
+      const d = ditherRun(full);
+      const band = d.run >= LIMITS.ditherRun;
+      out.push({ check: 'speckle', ok: v <= LIMITS.speckle && !band, value: r4(v), limit: LIMITS.speckle, run: d.run, runLimit: LIMITS.ditherRun, note: `${Math.round(v * 1000) / 10}% of the blocks carry per-pixel speckle or dither; ${band ? `a dotted band of ${d.run} dither blocks (a dithered shadow edge or halftone, limit ${LIMITS.ditherRun})` : `largest dither band ${d.run} blocks`}` });
     } else if (k === 'flicker') {
       if (!pairShot || !fs.existsSync(pairShot)) { out.push({ check: 'flicker', ok: true, value: null, limit: LIMITS.flicker, note: 'no pair shot' }); continue; }
       const v = flickerShare(await raw(shot), await raw(pairShot));

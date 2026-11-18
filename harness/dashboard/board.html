@@ -52,6 +52,7 @@ async function load(run) {
     + `<select id="runs">${(d.runs || []).map((x) => `<option ${x === d.run ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
   document.getElementById('runs').onchange = (e) => load(e.target.value);
   let h = d.board ? `<a href="${d.board}" target="_blank" rel="noopener"><img class="board" src="${d.board}" alt="contact board"></a>` : '';
+  if (d.refs) h += `<p class="sub">Reference frames (Watch Dogs 2 and GTA V, your shot list): ${d.refs.onDisk} of the ${d.refs.named} shot numbers the views use are on disk; ${d.refs.waiting} of ${d.refs.views} views are waiting for your frame. Drop a frame named like 05_footpath_close_gta.png into harness/design/reference/games/ and the next sheet run picks it up.</p>`;
   if (d.replay) {
     h += `<h2>Safeguard replay: ${d.replay.caught} of ${d.replay.complaints} owner complaints flagged without being told (run ${esc(d.replay.run)})</h2><table><tr><th>Complaint</th><th>Build</th><th>Caught by</th></tr>`;
     for (const x of d.replay.results) h += `<tr><td>${esc(x.id)}<div class="sub">${esc(x.said)}</div></td><td class="num">${esc(x.build)}</td><td class="${x.caught ? 'ok' : 'bad'}">${x.caught ? x.hits.slice(0, 2).map((y) => `${esc(y.view)}: ${esc(y.by)}<div class="sub">${esc(String(y.note).slice(0, 160))}</div>`).join('') : 'MISSED' + (x.scoreOnly ? ` (score only: ${esc(x.scoreOnly.view)} ${esc(x.scoreOnly.lines.join(', '))})` : '')}</td></tr>`;

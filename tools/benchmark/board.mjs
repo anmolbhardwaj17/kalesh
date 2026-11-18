@@ -19,6 +19,9 @@ export const PASS_MIN = 6;
 export const TIERS = ['d2', 'd15', 'd60', 'c1', 'c10'];
 export const HOURS = { day: 15, afternoon: 15, golden: 17.75, dusk: 18.6, night: 22 };
 export const SEVERITIES = ['blocker', 'gap', 'polish'];
+/** Camera sides round a lead or a vehicle: front, back, side (its right), side_l, three (front right), three_l, back3
+ * (back right), back3_l. */
+export const RIDE_DIRS = ['front', 'back', 'side', 'side_l', 'three', 'three_l', 'back3', 'back3_l'];
 
 const r2 = (v) => Math.round(v * 100) / 100;
 
@@ -39,7 +42,12 @@ export function hourOf(v) {
  *    eye (negative looks down), resolved in game (ground: true);
  *  - pose.pos [x, y, z] + pose.target [x, y, z]: absolute;
  *  - pose.reality {id, view}: the pose of a reality match job (harness/data/reality_jobs.json), shared with the props;
- *  - pose.lead {look, upper, at [x, z], dir, dist, y, ty}: the player on foot dressed as a lead, camera round them.
+ *  - pose.lead {look, upper, at [x, z], h, away, dir, dist, y, ty}: the player on foot dressed as a lead, camera round
+ *    them; with `at` the vehicle is first put there (compass `h` degrees) and the lead gets out and walks `away` seconds
+ *    ahead (real inputs), so the vehicle stays out of the frame (the first lead job with `at` sets the spot);
+ *  - pose.ride {use, at [x, z], heading, dir, dist, y, ty | chase}: the player in vehicle `use` (car, auto, scooter) put
+ *    at `at` facing compass `heading` degrees, the camera round it (dir, dist, y and ty as for a lead) or, with
+ *    `chase: true`, the game's own chase camera (headlights and their pool on the road ahead at night).
  * `jobsData` is the reality jobs file (for reality poses).
  */
 export function jobOf(v, jobsData = null) {
@@ -64,6 +72,12 @@ export function jobOf(v, jobsData = null) {
     return { ...base, ground: false, pos: pose.pos, target: pose.target, player: j.player };
   }
   if (p.lead) return { ...base, ground: true, lead: p.lead, pos: null, target: null, player: null };
+  if (p.ride) {
+    const r = p.ride;
+    if (!Array.isArray(r.at) || r.at.length !== 2 || !r.use) throw new Error(`${v.id}: pose.ride needs use (a vehicle id) and at [x, z]`);
+    if (!r.chase && !RIDE_DIRS.includes(r.dir || 'three')) throw new Error(`${v.id}: pose.ride dir ${r.dir} is not one of ${RIDE_DIRS.join(', ')}`);
+    return { ...base, ground: true, ride: { heading: 0, ...r }, pos: null, target: null, player: null };
+  }
   if (p.eye) {
     const t = p.target;
     const lm = t && !Array.isArray(t) ? t : null;
@@ -79,7 +93,7 @@ export function jobOf(v, jobsData = null) {
     const dl = Math.hypot(d[0], d[1]) || 1;
     return { ...base, ground: false, pos: p.pos, target: p.target, player: p.player || [r2(p.pos[0] - (d[0] / dl) * 12), p.pos[1], r2(p.pos[2] - (d[1] / dl) * 12)] };
   }
-  throw new Error(`${v.id}: no pose (facade, eye, pos, reality or lead)`);
+  throw new Error(`${v.id}: no pose (facade, eye, pos, reality, lead or ride)`);
 }
 
 /** Problems in the views file: ids, classes, tiers, refs, owner complaint links. */
@@ -121,8 +135,9 @@ export function judge(scores) {
   return { average, min, low: LINES.filter((l) => scores[l] < PASS_MIN), under: LINES.filter((l) => scores[l] < PASS_AVG), pass: average >= PASS_AVG && min >= PASS_MIN };
 }
 
-/** Checks a critic's score record for one view: {view, scores, findings: [{line, rule, severity, note}], summary}. */
-export function checkRecord(rec, viewIds) {
+/** Checks a critic's score record for one view: {view, scores, findings: [{line, rule, severity, note}], summary}.
+ * `ruleIds` (optional): the rule register's ids; a finding's `rule`, when given, must be one of them. */
+export function checkRecord(rec, viewIds, ruleIds = null) {
   const bad = [];
   if (!viewIds.has(rec.view)) bad.push(`${rec.view}: not a board view`);
   bad.push(...checkScores(rec.scores).map((b) => `${rec.view}: ${b}`));
@@ -130,6 +145,7 @@ export function checkRecord(rec, viewIds) {
     if (!LINES.includes(f.line)) bad.push(`${rec.view}: finding line ${f.line} is not a scorecard line`);
     if (!SEVERITIES.includes(f.severity)) bad.push(`${rec.view}: finding severity ${f.severity}`);
     if (!String(f.note || '').trim()) bad.push(`${rec.view}: finding with no note`);
+    if (f.rule != null && ruleIds && !ruleIds.has(f.rule)) bad.push(`${rec.view}: finding rule ${f.rule} is not a rule of the register`);
   }
   return bad;
 }
@@ -191,8 +207,10 @@ export function batches(viewIds, views, size = 15) {
  * The safeguard replay (decision 2026-11-15 "Look quality system"): did the board flag every owner complaint without
  * being told? A complaint is caught by a view when that view is one of the complaint's views and (a) one of its auto
  * checks failed for a check the complaint names, or (b) the critic scored a line the complaint names under 8 AND wrote
- * a finding or summary on that view that matches the complaint's `match` pattern (case-insensitive). (a) or (b) is a
- * catch; a low score alone with no matching words is `score only` (not counted as caught).
+ * a finding or summary on that view that matches the complaint's `match` pattern (case-insensitive), or (c) the critic
+ * wrote a blocker or gap finding on that view tagged with the complaint's own rule of the register (`rule`, the critic
+ * names the rule a finding breaks; the brief lists the rules, never the complaints). (a), (b) or (c) is a catch; a low
+ * score alone with no matching words or rule is `score only` (not counted as caught).
  */
 export function replayMatch({ complaints, scores = [], auto = {} }) {
   const byView = new Map(scores.map((s) => [s.view, s]));
@@ -205,6 +223,8 @@ export function replayMatch({ complaints, scores = [], auto = {} }) {
       const a = (auto[vid] || []).filter((x) => !x.ok && (c.auto || []).includes(x.check));
       for (const x of a) hits.push({ view: vid, by: `auto ${x.check}`, note: x.note });
       if (!s) continue;
+      const tagged = c.rule ? (s.findings || []).find((f) => f.rule === c.rule && (f.severity === 'blocker' || f.severity === 'gap')) : null;
+      if (tagged) { hits.push({ view: vid, by: `critic rule ${c.rule} ${tagged.line} ${s.scores[tagged.line] ?? ''}`.trim(), note: tagged.note }); continue; }
       const under = (c.lines || LINES).filter((l) => s.scores[l] < PASS_AVG);
       if (!under.length) continue;
       // only findings on the complaint's own lines count (and the view summary): a word on an unrelated line is no catch
@@ -229,4 +249,51 @@ export function taskDrafts(gaps, { phase, run, max = 5, minWeight = 4 }) {
       accept: [`The board view ${g.view} scores 8 or more on average with no line under 6 (benchmark.mjs critic on that view)`, 'Its auto checks pass'],
     };
   });
+}
+
+/** Where a run's sheet of a key lives (relative to the repo): the only images a critic brief may name. */
+export const sheetPath = (run, key) => `harness/reports/benchmark/${run}/sheets/${key}.jpg`;
+
+/**
+ * One critic brief (benchmark.mjs critic): the scorecard with the rule register under its lines (each rule with its id,
+ * so a finding names the rule it breaks), and the run's scripted sheets, nothing else. Never a builder's shots, scores
+ * or notes and never the owner complaints (the safeguard: the board must find them without being told).
+ * keys: [{key, view, ref}] where ref is resolveGameRef's answer (frame on disk, or waiting for the owner's frame).
+ * rules: boardRules(registry). Returns the markdown.
+ */
+export function criticBrief({ run, n, total, keys, rules }) {
+  const byLine = Object.fromEntries(LINES.map((l) => [l, rules.filter((r) => r.line === l && r.by !== 'not_board' && r.by !== 'view')]));
+  const refLine = (k) => (k.ref?.frames?.length ? `reference frame: shot ${k.ref.frames[0].num}, ${k.ref.frames[0].game}` : `reference: ${k.ref?.status || 'none'}${k.ref?.shots?.length ? ` (shot ${k.ref.shots.join(', ')})` : ''}, judge on the game shot and the real photo`);
+  const sheets = keys.map((k) => `- ${k.key}: ${sheetPath(run, k.key)} (${k.view.class}, ${k.view.tier}, ${k.view.time || 'day'}: ${k.view.what}; ${refLine(k)})`);
+  const out = `harness/reports/benchmark/${run}/critic_${n}.json`;
+  return `# Benchmark board critic, run ${run}, batch ${n} of ${total}
+
+You are the look critic of the benchmark board (harness/design/BENCHMARK.md). Judge each view below on its sheet: the
+game shot (left, large), the dated real photo of the place or object (top right) and, when the owner has added it, a
+Watch Dogs 2 or GTA V frame of the same kind of shot (bottom right). A missing frame is not a fault of the view: judge
+it on the game shot and the real photo. Read each sheet (Read the jpg; each is about 1600 px). Judge only what you see.
+Be strict and specific: the bar is "would this frame sit next to a Watch Dogs 2 or GTA V frame of the same kind without
+looking cheap?", in the signed stylised look (simplified and warm, not photoreal), matched to the real place in the photo.
+
+Score each view 0 to 10 in halves on every line of the scorecard. 8 is the bar; under 6 is a fail. Under each line, the
+rules of the register it covers, each with its id in brackets:
+${LINES.map((l) => `- ${l} (${LINE_TEXT[l]}):\n${byLine[l].map((r) => `  - [${r.id}] ${r.text}`).join('\n')}`).join('\n')}
+
+For every line under 8 write at least one finding: what exactly is wrong, where in the frame, in plain words (name the
+thing: "the bushes hover 20 cm over the median soil", not "placement could improve"). When a finding breaks one of the
+rules above, put that rule's id in its "rule" field (one id; leave it out when no rule fits). Check every rule against
+every view, not only the most obvious problem of the frame: the subject named for the view first, then the rest. Severity: blocker
+(emptiness, anything broken or illogical, anything the rules above name), gap (clearly under the bar), polish (only in a
+view the player cannot reach, VERIFY.md "Severity rule").
+
+Views (${keys.length}):
+${sheets.join('\n')}
+
+Write your result as one JSON file, ${out}: an array with one record per view:
+{"view": "<key as listed>", "scores": {${LINES.map((l) => `"${l}": n`).join(', ')}}, "findings": [{"line": "<line>", "rule": "<rule id or leave out>", "severity": "blocker|gap|polish", "note": "..."}], "summary": "one line"}
+Then run: node harness/bin/benchmark.mjs score --run ${run} --check --file ${out}
+and fix the file until that command prints no problems (the orchestrator imports it without --check). Do not read other files of the repo except the sheets listed
+here and harness/design/STYLE_BIBLE.md if you need the signed look. Reply with one line per view: key, average, the
+worst finding.
+`;
 }
