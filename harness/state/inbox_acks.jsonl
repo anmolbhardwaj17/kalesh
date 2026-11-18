@@ -735,3 +735,4 @@
 {"id":"mmwmkpl54","ts":"2026-11-18T20:28:52.951Z","reply":"Paused at a safe point; the goal prompt and where it stopped are in harness/state/GOAL_PROMPT.md, pushed to GitHub.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwmktzsz","ts":"2026-11-18T20:31:36.072Z","reply":"It was 4,262; shortened to under 4,000 and pushed.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwmpfpjn","ts":"2026-11-18T22:40:32.929Z","reply":"The dashboard is running at http://localhost:4488 (restarted at the pause, with the latest Props page).","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmwmpkv33","ts":"2026-11-18T22:45:52.378Z","reply":"Subway: kept shut by default, the walkable subway is deferred (DEFERRED.md). Grey card: needs your go-ahead, asked in the terminal.","tasks":[],"triage":{"kind":"direction","replan":"RP-17"}}

@@ -2057,3 +2057,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 01:58 mentor message mmwmkpl54 handled (triage answer): Paused at a safe point; the goal prompt and where it stopped are in harness/state/GOAL_PROMPT.md, pushed to GitHub.
 - 2026-11-19 02:01 mentor message mmwmktzsz handled (triage answer): It was 4,262; shortened to under 4,000 and pushed.
 - 2026-11-19 04:10 mentor message mmwmpfpjn handled (triage answer): The dashboard is running at http://localhost:4488 (restarted at the pause, with the latest Props page).
+- 2026-11-19 04:15 replan RP-17 from note mmwmpkv33: applied: Red Fort subway entry built shut; walkable subway deferred
+- 2026-11-19 04:15 mentor message mmwmpkv33 handled (triage direction): Subway: kept shut by default, the walkable subway is deferred (DEFERRED.md). Grey card: needs your go-ahead, asked in the terminal.

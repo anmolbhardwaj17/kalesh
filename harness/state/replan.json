@@ -192,6 +192,18 @@
         "by": "orchestrator",
         "note": "P2-260 acceptance: Props page sorts by latest change by default"
       }
+    },
+    {
+      "id": "RP-17",
+      "msg": "mmwmpkv33",
+      "text": "greatest work is done, do we need that huge card regarding greatest in overview page?",
+      "at": "2026-11-18T22:45:52.377Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T22:45:52.377Z",
+        "by": "orchestrator",
+        "note": "Red Fort subway entry built shut; walkable subway deferred"
+      }
     }
   ]
 }
