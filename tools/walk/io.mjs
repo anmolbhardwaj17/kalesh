@@ -1,0 +1,89 @@
+// Walk shots (P2-135): the readers. A game folder (the checkout's game/ or an old build's copy under
+// harness/reports/benchmark/builds/<sha>/game) gives the tile meshes of a rectangle (KTL1, world/tiles/), the landmarks
+// with a kit, and the placement records the clone and pattern check reads: the trees and shrubs of
+// data/vegetation/<id>.json (that build's own planting) and the props of world/tiles/plots/<id>.json.
+import fs from 'node:fs';
+import path from 'node:path';
+import { MATERIAL_CLASS, tilesOver } from './walk.mjs';
+
+function f32(buf, at, n) { const out = new Float32Array(n); new Uint8Array(out.buffer).set(buf.subarray(at, at + n * 4)); return out; }
+function u32(buf, at, n) { const out = new Uint32Array(n); new Uint8Array(out.buffer).set(buf.subarray(at, at + n * 4)); return out; }
+
+/** A KTL1 tile: its origin and the meshes of the materials the walk raster reads. */
+export function readTile(buf) {
+  if (buf.length < 12 || buf.toString('ascii', 0, 4) !== 'KTL1') throw new Error('not a KTL1 tile');
+  const hl = buf.readUInt32LE(8);
+  const head = JSON.parse(buf.toString('utf8', 12, 12 + hl));
+  const base = 12 + hl;
+  const meshes = head.meshes.filter((m) => m.material in MATERIAL_CLASS)
+    .map((m) => ({ material: m.material, pos: f32(buf, base + m.pos, m.vertices * 3), idx: u32(buf, base + m.idx, m.indices) }));
+  return { origin: head.origin, meshes };
+}
+
+const VEHICLES = new Set(['hatch', 'sedan', 'suv', 'van', 'taxi', 'auto', 'erick', 'scooter', 'moto', 'bus', 'truck', 'tempo']);
+const readJ = (f, d = null) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+
+/** The tile index of a game folder ({size, offset, tiles}), or null when the tiles are not baked there. */
+export function tileIndex(gameDir) {
+  return readJ(path.join(gameDir, 'world', 'tiles', 'index.json'));
+}
+
+/** The tiles over a rectangle (grown by margin) with their origins, and the landmarks with a kit. */
+export function loadWorld(gameDir, rect, margin = 100) {
+  const idx = tileIndex(gameDir);
+  if (!idx) throw new Error(`no baked tiles in ${path.join(gameDir, 'world', 'tiles')} (npm run bake)`);
+  const size = idx.size ?? 250;
+  const files = new Map((idx.tiles || []).map((t) => [t.id, t.file]));
+  const tiles = [];
+  const origins = {};
+  for (const id of tilesOver(rect, size, margin)) {
+    const f = files.get(id);
+    if (!f) continue;
+    const t = readTile(fs.readFileSync(path.join(gameDir, 'world', 'tiles', f)));
+    origins[id] = t.origin;
+    tiles.push(t);
+  }
+  const lm = readJ(path.join(gameDir, 'world', 'tiles', 'landmarks.json'), { landmarks: [] });
+  return { size, offset: idx.offset ?? [0, 0], tiles, origins, landmarks: (lm.landmarks || []).filter((l) => l.kit) };
+}
+
+/** The placement records over a rectangle (grown by margin): trees and shrubs from the build's vegetation data, props
+ * from the plot files (p = [kind, x, y, z, yaw, draw]). A tree's mesh is its species plus its variant (t[7], once the planting has variants; the game
+ * draws every tree from one mesh deformed per species, vegetation.gd), a shrub's its kind plus variant, a prop's its
+ * kind (plus the model a parked vehicle draws). Props have a front, plants do not. y is world metres (tile origin y plus the record's). */
+export function loadPlacements(gameDir, rect, { origins = {}, size = 250, margin = 160 } = {}) {
+  const items = [];
+  const vIdx = readJ(path.join(gameDir, 'data', 'vegetation', 'index.json'), null);
+  const species = (vIdx?.species || []).map((s) => s.id);
+  const bushes = (vIdx?.bushes || []).map((b) => b.id);
+  const inside = (x, z) => x >= rect.x0 - margin && x < rect.x1 + margin && z >= rect.z0 - margin && z < rect.z1 + margin;
+  for (const id of tilesOver(rect, size, margin)) {
+    const [tx, tz] = id.split('_').map(Number);
+    const oy = origins[id]?.[1] ?? 0;
+    const ox = tx * size, oz = tz * size;
+    const veg = vIdx?.tiles?.[id] ? readJ(path.join(gameDir, 'data', 'vegetation', `${id}.json`), null) : null;
+    (veg?.t || []).forEach((t, k) => {
+      const x = ox + t[1], z = oz + t[3];
+      if (!inside(x, z)) return;
+      const sp = species[t[0]] ?? `sp${t[0]}`;
+      items.push({ id: `t:${id}:${k}`, cls: 'tree', kind: sp, mesh: `tree:${sp}:${t[7] ?? 0}`, x, y: oy + t[2], z, yaw: t[4], h: t[5], scale: t[5], spread: t[6] / t[5], front: false });
+    });
+    (veg?.b || []).forEach((b, k) => {
+      const x = ox + b[1], z = oz + b[3];
+      if (!inside(x, z)) return;
+      const kind = bushes[b[0]] ?? `bush${b[0]}`;
+      items.push({ id: `b:${id}:${k}`, cls: 'bush', kind, mesh: `bush:${kind}:${b[6] ?? 0}`, x, y: oy + b[2], z, yaw: b[4], h: b[5], scale: b[5], spread: null, front: false });
+    });
+    const plots = readJ(path.join(gameDir, 'world', 'tiles', 'plots', `${id}.json`), null);
+    (plots?.p || []).forEach((p, k) => {
+      const x = ox + p[1], z = oz + p[3];
+      if (!inside(x, z)) return;
+      // p[5] is a draw in [0, 1): a parked vehicle picks its model by it (plot_dress.gd, about four per kind), the other
+      // props are one mesh per kind
+      const kind = String(p[0]);
+      const variant = VEHICLES.has(kind) ? Math.floor(Number(p[5] || 0) * 4) : 0;
+      items.push({ id: `p:${id}:${k}`, cls: 'prop', kind, mesh: `prop:${kind}:${variant}`, x, y: oy + p[2], z, yaw: p[4], h: 1.2, scale: 1, spread: null, front: true });
+    });
+  }
+  return items;
+}
