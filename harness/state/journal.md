@@ -1933,3 +1933,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 16:16 [P2-244] done: Grey timed trips once on bake 19585404ef3331: 149 drives, 130 driven, 19 stuck or off route as known spots with fix tasks P2-257 to P2-259. End to end by car 14.3 to 15.7 min (target 12 to 16). Auto legs median 12 percent over retimed legs, 19.7 over the sketch, under 20; decision recorded. Report hash 87fd7731f95982 twice; maphealth and gates unchanged; projection test green; npm test 1825, Godot 247, quick 13/13. PR 188.
 - 2026-11-18 16:16 [P2-137] model: opus
 - 2026-11-18 16:16 [P2-137] start (attempt 1): Reality scores only from independent judges; builder self-scores marked unverified
+- 2026-11-18 16:32 mentor message mmwm0ijzg handled (triage answer): Now: P2-137 (only judge scores count). Then P2-139, P2-121, then the golden street chain.
