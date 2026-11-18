@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-17T23:50:40.055Z",
+  "updated": "2026-11-18T00:22:51.830Z",
   "phases": [
     {
       "id": "P0",
@@ -12116,6 +12116,31 @@
       "created": "2026-11-17T22:53:47.450Z",
       "model": "sonnet",
       "type": "map"
+    },
+    {
+      "id": "P2-249",
+      "phase": "P2",
+      "title": "Reference frames found for the owner: Watch Dogs 2 and GTA V shots of SHOT_LIST.md, and a References tab to review them",
+      "desc": "Owner 2026-11-18: finding the target frames himself is hard; an agent finds them. For every shot of harness/design/reference/games/SHOT_LIST.md Part A (01 to 24, both games), Part D (31 to 37, both games) and Part B (25 to 30, the game named): search the web for an in-game screenshot that matches the row (what, distance, light, place), look at it, keep the best match and try another source if it is weak (low resolution, HUD, watermark, wrong place, a mod or a photo-real ENB preset that changes the look). Save it locally as <nn>_<slug>_<gta|wd2|game>.<ext> in harness/design/reference/games/ (gitignored, never committed or published) with harness/design/reference/games/frames.json listing per file: shot number, game, source page URL, image URL, resolution, a one-line why it fits, and a confidence. A missing match is listed as not found. Add a References tab to the dashboard that shows every frame by name with its shot row text and source, so the owner can say by name which to redo; the tab also shows shots still missing.",
+      "accept": [
+        "frames.json lists every shot of Parts A, B and D: a file or 'not found' with the reason; at least 70 percent of Part A and D found for both games",
+        "Each kept frame was looked at: no HUD or watermark over the subject, at least 1280 px wide, matches the row's subject and light",
+        "Images stay local: git status shows no image added; .gitignore covers jpg, png and webp in the folder",
+        "Dashboard References tab shows each frame with its name, row text and source link, and the missing list (screenshot read, 0 console errors)",
+        "dashview tests and typecheck green",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-18T00:22:51.828Z",
+      "type": "tooling"
     }
   ]
 }
