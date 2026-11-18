@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T17:06:26.793Z",
+  "updated": "2026-11-18T17:06:30.419Z",
   "phases": [
     {
       "id": "P0",
@@ -8870,7 +8870,7 @@
       "id": "P2-154",
       "phase": "P2",
       "title": "Golden street props: the 30 kinds, their sources and licences checked",
-      "desc": "System audit S1 (first change 5; replaces P2-110 for the golden street). From GOLDEN_STREET.md and its dated photos, list the 30 prop kinds the street needs most (for example MCD bins, bollards, the area's lamp posts, benches, barricades, bus stop, police booth, electric pole and boxes, traffic signal, road signs, tea stall, planters, railings, AC units, roof tanks, parked two-wheelers, handcart). For each, find a source in this order: CC0 libraries (Poly Haven, ambientCG, Kenney, Quaternius and similar, licence page saved), then AI image-to-3D from an approved picture, then an owner card under its contract. Record every licence before use. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the 30 kinds are those of the Red Fort crossing (PD-01): the old city market front, the auto stand, the fort side railings and lamps, wires and boards.",
+      "desc": "System audit S1 (first change 5; replaces P2-110 for the golden street). From GOLDEN_STREET.md and its dated photos, list the 30 prop kinds the street needs most (for example MCD bins, bollards, the area's lamp posts, benches, barricades, bus stop, police booth, electric pole and boxes, traffic signal, road signs, tea stall, planters, railings, AC units, roof tanks, parked two-wheelers, handcart). For each, find a source in this order: CC0 libraries (Poly Haven, ambientCG, Kenney, Quaternius and similar, licence page saved), then AI image-to-3D from an approved picture, then an owner card under its contract. Record every licence before use. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the 30 kinds are those of the Red Fort crossing (PD-01): the old city market front, the auto stand, the fort side railings and lamps, wires and boards. P2-146: the kinds come from GOLDEN_STREET.md section 8, including the Chandni Chowk kit the owner showed on 2026-11-18 (owner photos 01 to 09 in harness/design/reference/owner/chandni_chowk_main/): octagonal carved sandstone bollards, red sandstone jaali screens, terracotta planters and urns, the median garden fence, heritage double-arm lamp posts with lantern heads, sandstone kiosks.",
       "accept": [
         "asset_library.json has the 30 kinds with source and licence URL; a test finds no source without a licence record",
         "A sheet of each kind's source picture beside a dated photo of the real object",

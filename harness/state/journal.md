@@ -2010,3 +2010,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 22:29 mentor message mmwmd9jts handled (triage direction): Yes: your photos and rules are now on the two Chandni Chowk tasks (P2-047 and P2-023), so the Chowk is built car free in sandstone when it comes.
 - 2026-11-18 22:30 mentor message mmwmda9uo handled (triage answer): Saved: your 4 photos are in the Chandni Chowk owner photo folder (06 to 09, with your 5 from 14 Nov), listed in OWNER_PHOTOS.md and named on P2-047 and P2-023; kept off the public repo.
 - 2026-11-18 22:36 [P2-158] edited: desc+
+- 2026-11-18 22:36 [P2-154] edited: desc+
