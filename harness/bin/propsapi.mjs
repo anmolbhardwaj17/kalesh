@@ -9,6 +9,7 @@
 //   POST /api/props/note         {id, note}: a note without a redo (same file, closed at once)
 //   GET  /reality/<file>         sheets and shots (harness/reports/reality of this checkout, the main one or any lane)
 //   GET  /realityref/<id>/<file> kept reference photos (harness/design/reference/reality)
+//   GET  /api/props/intake/<id> the asset intake report of a kind (P2-150, harness/reports/intake/<id>.json, newest checkout)
 //   GET  /propfile/<path>        another picture a score names (an area board, a tunnel sheet): images under harness/design
 //                                or harness/reports only
 import fs from 'node:fs';
@@ -49,6 +50,32 @@ function findIn(roots, rel) {
     if (!best || t > best.t) best = { f, t };
   }
   return best;
+}
+
+/** The newest intake report of a kind (P2-150, tools/assets/intake.mjs) across this checkout, the main one and the lanes. */
+export function intakeReport(root, id) {
+  if (!/^[a-z0-9_]+$/.test(String(id))) return null;
+  let best = null;
+  for (const r of reportRoots(root, path.join('harness', 'reports', 'intake'))) {
+    const f = path.join(r, `${id}.json`);
+    if (!fs.existsSync(f)) continue;
+    const t = fs.statSync(f).mtimeMs;
+    if (!best || t > best.t) best = { f, t };
+  }
+  return best ? readJ(best.f, null) : null;
+}
+
+/** What a Props row shows of the intake: the last report (pass or refusal) and the candidate the library keeps. */
+export function intakeOf(root, id, libKind) {
+  const rep = intakeReport(root, id);
+  const kept = libKind?.intake || null;
+  if (!rep && !kept) return null;
+  return {
+    ok: rep ? !!rep.ok : true, state: rep?.state || kept?.state || null, date: rep?.date || kept?.date || null, file: rep?.file || null,
+    reasons: rep?.reasons || [], warnings: rep?.warnings || [], checks: (rep?.checks || []).map((c) => ({ check: c.check, ok: c.ok })),
+    licence: rep?.licence || kept?.licence || null, source: rep?.source || kept?.source || null,
+    candidate: kept ? { files: kept.files || [], licence: kept.licence, source: kept.source, date: kept.date, measured: kept.measured || null } : null,
+  };
 }
 
 /** The page data: one row per catalog kind (worst first) with everything the page shows. */
@@ -95,16 +122,19 @@ export function propsData(root) {
       requests: all.filter((q) => q.id === r.id).slice(-5),
       open: open.filter((q) => q.id === r.id).length,
       lib: libOf(r.id),
+      intake: intakeOf(root, r.id, libById.get(r.id)),
     };
   });
   // kinds added to the library by hand (not in the catalog) still show
   const shown = new Set(list.map((r) => r.id));
   for (const k of library?.kinds || []) {
     if (shown.has(k.id)) continue;
-    list.push({ id: k.id, name: k.name || k.id, kind: k.catalogKind || k.class, status: k.inGame ? 'not_scored' : 'missing', average: null, min: null, usage: null, visibility: 0, note: k.note || '', sheet: null, areas: [], estimated: false, runtime: null, defs: [], catalogNote: 'Added to the asset library (not in the reality catalog yet).', score: null, otherSheet: null, shots: [], photos: [], requests: [], open: 0, lib: libOf(k.id) });
+    list.push({ id: k.id, name: k.name || k.id, kind: k.catalogKind || k.class, status: k.inGame ? 'not_scored' : 'missing', average: null, min: null, usage: null, visibility: 0, note: k.note || '', sheet: null, areas: [], estimated: false, runtime: null, defs: [], catalogNote: 'Added to the asset library (not in the reality catalog yet).', score: null, otherSheet: null, shots: [], photos: [], requests: [], open: 0, lib: libOf(k.id), intake: intakeOf(root, k.id, k) });
   }
   const libState = library ? (library.kinds || []).reduce((a, k) => ((a[k.state] = (a[k.state] || 0) + 1), a), { placeholder: 0, candidate: 0, approved: 0 }) : null;
-  return { generated: catalog.generated || null, coverage: coverage(catalog, scores, open), library: library ? { count: library.kinds.length, generated: library.generated || null, state: libState } : null, open: open.length, kinds: catalog.kinds || {}, rows: list };
+  const intakes = list.filter((r) => r.intake);
+  const intake = { reports: intakes.length, passed: intakes.filter((r) => r.intake.ok).length, refused: intakes.filter((r) => !r.intake.ok).length, candidates: intakes.filter((r) => r.intake.candidate).length };
+  return { generated: catalog.generated || null, coverage: coverage(catalog, scores, open), intake, library: library ? { count: library.kinds.length, generated: library.generated || null, state: libState } : null, open: open.length, kinds: catalog.kinds || {}, rows: list };
 }
 
 /** A request handler for the dashboard server: answers true when it handled the request. */
@@ -124,6 +154,11 @@ export function propsHandler(root, dashDir) {
       return true;
     }
     if (req.method === 'GET' && p === '/api/props') { send(res, 200, propsData(root)); return true; }
+    if (req.method === 'GET' && p.startsWith('/api/props/intake/')) {
+      const rep = intakeReport(root, decodeURIComponent(p.slice('/api/props/intake/'.length)));
+      send(res, rep ? 200 : 404, rep || { error: 'no intake report' });
+      return true;
+    }
     if (req.method === 'GET' && p.startsWith('/reality/')) { file(res, findIn(repRoots, p.slice(9))); return true; }
     if (req.method === 'GET' && p.startsWith('/realityref/')) { file(res, findIn(refRoots, p.slice(12))); return true; }
     if (req.method === 'GET' && p.startsWith('/propfile/')) {

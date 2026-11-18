@@ -305,6 +305,7 @@ export function entryFromCatalog(e, { scores = new Map(), vehicleSet = null, man
   };
   if (prev) {
     k.measured = prev.measured ?? null;
+    if (prev.intake) k.intake = prev.intake; // P2-150: the last passing intake (tools/assets/intake.mjs) survives a sync
     if (prev.manual) {
       for (const f of ['class', 'source', 'licence', 'sourceUrl', 'files', 'models', 'spec', 'breakable', 'breakPlan', 'note', 'manual']) if (prev[f] !== undefined) k[f] = prev[f];
     } else if (prev.note) k.note = prev.note;
@@ -324,7 +325,7 @@ export function buildLibrary(catalog, { scores = { objects: [] }, vehicleSet = n
     kinds.push(withState(kept, materialIds));
   }
   return {
-    _doc: 'Asset library (P2-148; harness/bin/asset_library.mjs, logic in asset_library_lib.mjs; do not edit by hand). One entry per visible object kind: class (the source table in `classes` says who makes it), source (where the mesh in the game comes from now), licence, sourceUrl, files, spec (triangles per LOD, texel density in px per metre, material slots from game/data/materials.json, LODs, collision, scale range, pivot, axes; budgets from FIDELITY_BAR.md "Budgets"), measured (filled by `measure` or the intake), breakPlan for breakable kinds (draft for P3), score (from reality_scores.json, unverified until the independent judge P2-137) and state: placeholder (below its spec or the judge, or no source), candidate (passes its spec, not approved by the judge), approved (spec and a verified passing score). The source never decides the state on its own.',
+    _doc: 'Asset library (P2-148; harness/bin/asset_library.mjs, logic in asset_library_lib.mjs; do not edit by hand). One entry per visible object kind: class (the source table in `classes` says who makes it), source (where the mesh in the game comes from now), licence, sourceUrl, files, spec (triangles per LOD, texel density in px per metre, material slots from game/data/materials.json, LODs, collision, scale range, pivot, axes; budgets from FIDELITY_BAR.md "Budgets"), measured (filled by `measure`: the mesh the game draws now), intake (the last model that passed tools/assets/intake.mjs, P2-150: its files under game/assets/library/<kind>/, licence, measurement and report; candidate until a critic or the judge scores it in place), breakPlan for breakable kinds (draft for P3), score (from reality_scores.json, unverified until the independent judge P2-137) and state: placeholder (below its spec or the judge, or no source), candidate (passes its spec, not approved by the judge), approved (spec and a verified passing score). The source never decides the state on its own.',
     version: 1,
     generated: today,
     catalog: { generated: catalog.generated || null, bakeHash: catalog.bakeHash || null, count: (catalog.entries || []).length },
@@ -380,6 +381,12 @@ export function kindProblems(k, { materialIds = null } = {}) {
     if (typeof k.score.average !== 'number' || typeof k.score.pass !== 'boolean' || !k.score.scorer) at('score needs average, pass and scorer');
     if (k.score.verified && (/self/i.test(k.score.scorer) || k.score.scorer === 'builder')) at('a self score cannot be verified');
     if (k.score.pass && !k.score.verified) at('an unverified score cannot pass');
+  }
+  if (k.intake) {
+    // P2-150: an intake record is a candidate (or approved once judged in place), with its licence and files
+    if (!['candidate', 'approved'].includes(k.intake.state)) at(`intake state ${k.intake.state}: an intake record is candidate or approved`);
+    if (!k.intake.licence) at('intake record with no licence');
+    if (!(k.intake.files || []).length) at('intake record with no files');
   }
   if (STATES.includes(k.state)) {
     const d = deriveState(k, materialIds);

@@ -99,7 +99,21 @@ function libLine(x) {
   if (!l) return '<div class="lib">Not in the asset library yet.</div>';
   const lic = l.licence ? esc(l.licence) : 'licence not recorded';
   const src = l.sourceUrl ? `<a href="${esc(l.sourceUrl)}" target="_blank" rel="noopener">${esc(SOURCE_TEXT[l.source] || l.source)}</a>` : esc(SOURCE_TEXT[l.source] || l.source);
-  return `<div class="lib"><span class="chip l-${esc(l.state)}" title="${esc(l.stateReason.join('; '))}">${LIB_TEXT[l.state] || esc(l.state)}</span><span>source: <b>${src}</b></span><span>licence: ${lic}</span><span>${esc(CLASS_TEXT[l.class] || l.class)}</span></div>`;
+  return `<div class="lib"><span class="chip l-${esc(l.state)}" title="${esc(l.stateReason.join('; '))}">${LIB_TEXT[l.state] || esc(l.state)}</span><span>source: <b>${src}</b></span><span>licence: ${lic}</span><span>${esc(CLASS_TEXT[l.class] || l.class)}</span>${intakeChip(x)}</div>`;
+}
+// P2-150: the asset intake (tools/assets/intake.mjs): the last report, pass or refusal, and the candidate the library keeps
+function intakeChip(x) {
+  const t = x.intake;
+  if (!t) return '';
+  const why = t.ok ? `passed ${t.date ? t.date.slice(0, 10) : ''}` : t.reasons.join('; ');
+  return `<span class="chip ${t.ok ? 'l-candidate' : 's-redo'}" title="${esc(why)}">intake: ${t.ok ? esc(t.state || 'passed') : `refused (${t.reasons.length})`}</span>`;
+}
+function intakeDetail(x) {
+  const t = x.intake;
+  if (!t) return '';
+  const checks = t.checks.map((c) => `<span class="${c.ok ? 's-ok' : 's-redo'}">${esc(c.check)} ${c.ok ? 'ok' : 'fail'}</span>`).join(', ');
+  const cand = t.candidate ? ` Candidate kept: ${t.candidate.files.map((f) => `<code>${esc(f)}</code>`).join(', ')} (${esc(t.candidate.source || '')}, ${esc(t.candidate.licence || '')}); approved only after a critic or the judge scores it in place.` : '';
+  return `<p class="sub">Asset intake ${esc((t.date || '').slice(0, 16).replace('T', ' '))}${t.file ? ` of <code>${esc(t.file)}</code>` : ''}: ${t.ok ? '<b class="s-ok">passed</b>' : '<b class="s-redo">refused</b>'}. ${checks}.${t.reasons.length ? ` Reasons: ${t.reasons.map(esc).join('; ')}.` : ''}${t.warnings.length ? ` Notes: ${t.warnings.map(esc).join('; ')}.` : ''}${cand} <a href="/api/props/intake/${esc(x.id)}" target="_blank" rel="noopener">Full report</a></p>`;
 }
 const KIND_TEXT = { street_prop: 'Street props', plot_edge: 'Walls and fences', vehicle: 'Vehicles', kit_module: 'Facade modules', kit_piece: 'Facade pieces', sign: 'Signs', goods: 'Shop goods', infra: 'Bridges, flyovers, tunnels', street_light: 'Street lights', road_furniture: 'Road furniture', vegetation: 'Trees and plants', landmark: 'Landmarks', character: 'Characters', surface: 'Surfaces' };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -118,6 +132,7 @@ async function load() {
   const bs = c.byScorer || {};
   $('cov').innerHTML = `<span><b>${c.total}</b> object kinds</span><span class="s-ok"><b>${c.ok}</b> OK</span><span class="s-unverified"><b>${c.unverified || 0}</b> unverified</span><span class="s-redo"><b>${c.redo}</b> redo</span><span class="s-in_progress"><b>${c.in_progress}</b> in progress</span><span class="s-not_scored"><b>${c.not_scored}</b> not scored</span><span class="s-missing"><b>${c.missing}</b> missing in game</span><span class="sub">${c.scoredShare}% of drawn kinds scored. ${data.open} open redo requests. Catalog ${esc(data.generated || '')}.</span><span class="sub">Scores by scorer: builder ${bs.builder || 0} (unverified), critic ${bs.critic || 0}, look judge ${bs.judge || 0}, owner ${bs.owner || 0}. <b>${c.verifiedScores || 0}</b> count, <b>${c.unverifiedScores || 0}</b> unverified.</span>`;
   if (data.library) { const s = data.library.state; $('cov').insertAdjacentHTML('beforeend', `<span class="sub">Asset library: <b>${data.library.count}</b> kinds, <span class="l-placeholder">${s.placeholder} placeholder</span>, <span class="l-candidate">${s.candidate} candidate</span>, <span class="l-approved">${s.approved} approved</span></span>`); }
+  if (data.intake && data.intake.reports) { const t = data.intake; $('cov').insertAdjacentHTML('beforeend', `<span class="sub">Asset intake: <b>${t.reports}</b> reports, <span class="s-ok">${t.passed} passed</span>, <span class="s-redo">${t.refused} refused</span>, <span class="l-candidate">${t.candidates} candidates kept</span></span>`); }
   render();
 }
 function picCell(src, label, real) {
@@ -149,6 +164,7 @@ function card(x) {
       ${x.score ? `<div class="note">${esc(x.score.notes || '')}</div><div class="sub">Scorer: ${esc(SCORER_TEXT[x.score.scorer] || x.score.scorer || '')}${x.score.verified ? ' (counts)' : ' (unverified self score: it never passes the object)'}. ${esc(x.score.by || '')}, ${esc(x.score.date || '')}, round ${x.score.round}${x.score.extra ? `. Also: ${Object.entries(x.score.extra).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(', ')}` : ''}</div>` : ''}
       ${x.sheet ? `<p><a href="/reality/${esc(x.sheet)}" target="_blank" rel="noopener">Open the full sheet</a></p>` : x.otherSheet ? `<p><a href="${esc(x.otherSheet)}" target="_blank" rel="noopener">Open the full sheet</a></p>` : ''}
       ${x.lib ? `<p class="sub">Asset library: ${esc(LIB_TEXT[x.lib.state] || x.lib.state)} because ${esc(x.lib.stateReason.join('; '))}. Budget ${esc(x.lib.budget || '')}${x.lib.tris ? ` (${x.lib.tris.join(' / ')} triangles by LOD)` : ''}${x.lib.breakable ? ', breakable (draft break plan)' : ''}${x.lib.files.length ? `. Files: ${x.lib.files.map((f) => `<code>${esc(f)}</code>`).join(', ')}` : ''}.</p>` : ''}
+      ${intakeDetail(x)}
       <p class="sub">Defined in ${x.defs.map((d) => `<code>${esc(d.file)}:${d.line}</code>`).join(', ') || 'nothing yet'}</p>
       ${reqs}
       <textarea id="note-${esc(x.id)}" placeholder="What is wrong, what the real one has (shape, colour, wear, where it stands)"></textarea>
