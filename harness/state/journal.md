@@ -1954,3 +1954,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 18:47 replan RP-6 from note mmwm5bup7: applied: Judge exam pass bar: 85 percent caught by meaning, 80 percent photos, every miss listed with a fix
 - 2026-11-18 18:47 mentor message mmwm5bup7 handled (triage direction): Agreed: the exam passes at 85 percent of complaints caught by meaning plus 80 percent of photos; the judge is at 53 of 60 (88 percent). The 7 misses are listed and folded into its instructions for the next exam.
 - 2026-11-18 19:11 mentor message mmwm66kuk handled (triage answer): Fable P2-121 is in its last stage: the frame rebake, then checks and shots. The shells: that bake, the exam builder's quick check, and two wait loops.
+- 2026-11-18 19:12 mentor message mmwm68cjw handled (triage answer): Answered: Fable uses tokens only when it wakes to act; during the bake it mostly waits.
