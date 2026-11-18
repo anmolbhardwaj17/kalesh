@@ -1908,3 +1908,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 06:35 [P2-249] done: 62 of 72 reference frames found and checked by eye (GTA V 31/33, WD2 26/33 for Parts A and D, Part B 5/6), 10 not found with reasons; local only; References tab on the dashboard (shot read); tests 24/24. PR 183 merged.
 - 2026-11-18 09:21 [P2-135] model: opus
 - 2026-11-18 09:21 [P2-135] start (attempt 1): Walk shots: scripted shots every few metres of a zone, plus a clone and pattern check
+- 2026-11-18 09:33 [P2-083] failed attempt 1: Verifier FAIL on snapshot 63b86d79: India Gate has no stone coursing (flat orange base at 2 m, flat vault and panels at 10 m); new Kartavya paving speckle 0.12 to 0.14 against 0.07; gali ground green polka dots and red squares; painted median and tunnel kerb chips square and pixel-stepped; colonnade_cp_c1 flat 0.2526 against 0.25. Report: scratchpad v083_report.md copied to the task note.
