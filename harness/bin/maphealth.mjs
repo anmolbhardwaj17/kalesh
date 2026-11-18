@@ -87,6 +87,8 @@ export function mapHealth(file = HEALTH_FILE) {
     leftOpen: c.leftOpen,
     highImpactOpen: c.highImpactOpen,
     explained: c.explained,
+    // road ends at the pilot outline the one bake joined: closed, not explained (P2-245, tools/bake/sources/pilotissues.ts)
+    joinedInOneBake: c.joinedInOneBake ?? 0,
     byRule,
     overrides: { patches: ov.patches ?? 0, files: ov.files ?? 0, byId: ov.byId ?? 0, byAnchor: ov.byAnchor ?? 0, outsideStage: ov.outsideStage ?? 0, stale: (ov.records ?? []).filter((r) => r.outcome === 'stale').map((r) => ({ id: r.id, file: r.file, note: r.note })) },
     gates,

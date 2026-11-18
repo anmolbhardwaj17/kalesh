@@ -49,6 +49,7 @@ import { repairWithLanes } from './repair/feedback.ts';
 import type { OverrideEntry } from './repair/overrides.ts';
 import { buildRuleEnv } from './repair/env.ts';
 import { issuesSvg } from './repair/render.ts';
+import { refreshPilotIssueMap } from './sources/pilotissues.ts';
 import { timeRules } from './rules/catalogue.ts';
 import { RuleContext } from './rules/context.ts';
 import type { Issue } from './rules/types.ts';
@@ -362,7 +363,8 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       const c = checkGraph(res.graph);
       const noProposal = res.issues.filter((i) => i.status === 'open' && !i.proposals.some((p) => p.confidence > 0 && p.reasoning.length > 0 && p.preview.length > 0)).length;
       const files = writeRepair(opts.root, plan, path.dirname(healthFile), res, `production bake, stage ${plan.id}, graph ${graphHash(graph)}`, { offset, outline: stageRing, places: extra.places, toBlock });
-      const pictures = await picture(`harness/reports/map/issues_${plan.id}.png`, () => issuesSvg(res.graph, res.issues), 2400);
+      // beside health.json and issues.json (P2-245): a test bake with its own report folder never redraws the real picture
+      const pictures = await picture(path.relative(opts.root, path.join(path.dirname(healthFile), `issues_${plan.id}.png`)), () => issuesSvg(res.graph, res.issues, { overrides: res.overrides }), 2400);
       const ctx = new RuleContext(res.graph, fb.env, res.graph.marks);
       report.repair = { files: { ...files, picture: pictures }, hash: graphHash(res.graph), rulesMs: timed.ms, rulesTotalMs: timed.totalMs, repairMs, summary: s, secondRunRepairs: again.repairs.length, queuedWithoutProposal: noProposal, heroEdges: res.graph.edges.filter((e) => ctx.heroOf(e)).length, laneFeedback: { rounds: fb.rounds, conflicts: fb.conflicts.length } };
       const byRule: Record<string, number> = {};
@@ -723,6 +725,9 @@ async function main(): Promise<void> {
     const def = stageDefs(districts)[args.target];
     if (isFrameStage(def)) {
       await bakeFrame(args, { root: ROOT, log: (l) => out.log(l) }, districts, def);
+      // the pilot's issue map on this bake (P2-245): R-STITCH-07 ends the one bake joined are closed, the rest listed
+      // (a report: it never fails the bake that wrote the tiles)
+      await refreshPilotIssueMap(ROOT, (l) => out.log(l)).catch((e: unknown) => out.log(`[issues] the pilot issue map was not redrawn: ${e instanceof Error ? e.message : String(e)}`));
       return;
     }
     await bake(args, { root: ROOT, net: args.offline ? offlineNet : realNet(), today: new Date().toISOString().slice(0, 10), log: (l) => out.log(l) });

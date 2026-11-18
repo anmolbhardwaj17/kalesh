@@ -33,7 +33,7 @@ afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
 describe('map health summary', () => {
   it('carries the counts of health.json as they are', () => {
     const m = mapHealth(file);
-    expect(m).toMatchObject({ stage: 'pilot', found: 6319, repairedAuto: 3374, fixedByOverrides: 2, repairsSwitchedOff: 1, staleOverrides: 1, leftOpen: 2841, highImpactOpen: 240, explained: 100 });
+    expect(m).toMatchObject({ stage: 'pilot', found: 6319, repairedAuto: 3374, fixedByOverrides: 2, repairsSwitchedOff: 1, staleOverrides: 1, leftOpen: 2841, highImpactOpen: 240, explained: 100, joinedInOneBake: 0 });
     expect(m.byRule[0]).toEqual({ rule: 'R-BLDG-01', found: 4916, auto: 2495 });
     expect(m.overrides.stale).toEqual([{ id: 'ov_x', file: '1_2.json', note: 'way/9 is not in this extract' }]);
     expect(m.gates).toHaveLength(Object.keys(GATE_NAMES).length);

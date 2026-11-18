@@ -370,7 +370,7 @@ describe('auto-repair bounds (AR1)', () => {
     }
     const svg = issuesSvg(a.graph, a.issues);
     expect(svg).toContain('repaired on its own: 1');
-    expect(svg).toContain('queued: 1');
+    expect(svg).toContain('queued, still open: 1');
   });
 
   it('the repair layer never changes a hero road with a spec: the guard rule reports a change made behind its back', () => {
