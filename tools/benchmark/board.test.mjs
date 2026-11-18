@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { LINES, jobOf, checkViews, checkScores, judge, checkRecord, rankGaps, changedViews, batches, replayMatch, taskDrafts, hourOf } from './board.mjs';
+import { LINES, jobOf, checkViews, checkScores, judge, checkRecord, rankGaps, changedViews, batches, replayMatch, taskDrafts, hourOf, criticBrief, sheetPath, RIDE_DIRS } from './board.mjs';
+import { WAITING } from './refs.mjs';
 import { LINES as REALITY_LINES } from '../reality/scores.mjs';
 import { boardRules } from '../../harness/bin/rules_lib.mjs';
 
@@ -28,6 +29,12 @@ describe('scorecard', () => {
     expect(checkRecord({ view: 'a', scores: all(7), findings: [{ line: 'wear', severity: 'gap', note: 'crisp paint' }] }, ids)).toEqual([]);
     expect(checkRecord({ view: 'b', scores: all(7), findings: [{ line: 'nope', severity: 'meh', note: '' }] }, ids).length).toBe(4);
   });
+  it('a finding may name the rule it breaks, only a rule of the register', () => {
+    const ids = new Set(['a']);
+    const rules = new Set(['body', 'zfight']);
+    expect(checkRecord({ view: 'a', scores: all(7), findings: [{ line: 'shape', rule: 'body', severity: 'gap', note: 'hump' }] }, ids, rules)).toEqual([]);
+    expect(checkRecord({ view: 'a', scores: all(7), findings: [{ line: 'shape', rule: 'made_up', severity: 'gap', note: 'x' }] }, ids, rules)[0]).toMatch(/not a rule of the register/);
+  });
 });
 
 describe('poses', () => {
@@ -48,6 +55,16 @@ describe('poses', () => {
     const rj = { jobs: [{ id: 'kit_door', player: [1, 2, 3], views: { d2: { pos: [0, 1, 0], target: [0, 1, 5] } } }] };
     expect(jobOf({ id: 'x', pose: { reality: { id: 'kit_door', view: 'd2' } } }, rj)).toMatchObject({ pos: [0, 1, 0], player: [1, 2, 3] });
     expect(() => jobOf({ id: 'x', pose: { reality: { id: 'nope', view: 'd2' } } }, rj)).toThrow(/no reality job/);
+  });
+  it('puts a vehicle at a spot with the camera round it or the game chase camera, and refuses a bad ride', () => {
+    const j = jobOf({ id: 'car', pose: { ride: { use: 'car', at: [1, 2], heading: 90, dir: 'three', dist: 4 } } });
+    expect(j.ride).toMatchObject({ use: 'car', at: [1, 2], heading: 90, dir: 'three' });
+    expect(j.ground).toBe(true);
+    expect(jobOf({ id: 'c', time: 'night', pose: { ride: { use: 'auto', at: [0, 0], chase: true } } }).ride.chase).toBe(true);
+    expect(() => jobOf({ id: 'x', pose: { ride: { at: [0, 0] } } })).toThrow(/use/);
+    expect(() => jobOf({ id: 'x', pose: { ride: { use: 'car', at: [0] } } })).toThrow(/at/);
+    expect(() => jobOf({ id: 'x', pose: { ride: { use: 'car', at: [0, 0], dir: 'above' } } })).toThrow(/dir above/);
+    expect(RIDE_DIRS).toContain('back3_l');
   });
   it('knows the hours', () => {
     expect(hourOf({ id: 'a', time: 'golden' })).toBe(17.75);
@@ -107,6 +124,56 @@ describe('replay match', () => {
     expect(r.map((x) => x.caught)).toEqual([true, true, false]);
     expect(r[0].hits[0].by).toBe('auto cast');
     expect(r[2].scoreOnly.view).toBe('v3');
+  });
+  it('catches by a blocker or gap finding tagged with the complaint rule; a polish tag or another rule is no catch', () => {
+    const cs = [{ id: 'c4', views: ['v4'], lines: ['shape'], match: 'hump', rule: 'body' }];
+    const tagged = (sev, rule) => [{ view: 'v4', scores: { ...all(8), shape: 6 }, findings: [{ line: 'shape', rule, severity: sev, note: 'the jacket bunches up over the shoulder' }] }];
+    const hit = replayMatch({ complaints: cs, scores: tagged('gap', 'body') })[0];
+    expect(hit.caught).toBe(true);
+    expect(hit.hits[0].by).toBe('critic rule body shape 6');
+    expect(replayMatch({ complaints: cs, scores: tagged('polish', 'body') })[0].caught).toBe(false);
+    expect(replayMatch({ complaints: cs, scores: tagged('gap', 'toy') })[0].caught).toBe(false);
+    // no rule on the complaint: only the words count
+    expect(replayMatch({ complaints: [{ ...cs[0], rule: undefined }], scores: tagged('gap', 'body') })[0].caught).toBe(false);
+  });
+});
+
+describe('critic brief (the safeguard: only scripted board shots, never builder shots, scores or the complaints)', () => {
+  const view = (id, extra = {}) => ({ id, class: 'people', tier: 'd2', time: 'day', what: `view ${id}`, ...extra });
+  const rules = [
+    { id: 'body', line: 'shape', by: 'critic', text: 'People have believable bodies.' },
+    { id: 'zfight', line: 'consistency', by: 'auto:flicker', text: 'No z-fighting.' },
+    { id: 'mission', line: 'game', by: 'not_board', text: 'Missions are fun.', instead: 'playtest' },
+  ];
+  const keys = [
+    { key: 'a', view: view('a'), ref: { shots: ['08'], frames: [], waiting: ['08'], status: WAITING } },
+    { key: 'b__fcb3c79', view: view('b'), ref: { shots: ['07'], frames: [{ num: '07', game: 'GTA V', file: '07_cars_gta.png' }], waiting: [], status: 'on disk' } },
+  ];
+  const brief = criticBrief({ run: 'r1', n: 1, total: 1, keys, rules });
+  it('names only the run sheets as images, one per key', () => {
+    const images = brief.match(/[\w./-]+\.(png|jpe?g|webp)/gi) || [];
+    expect(images.sort()).toEqual([sheetPath('r1', 'a'), sheetPath('r1', 'b__fcb3c79')].sort());
+    for (const im of images) expect(im).toMatch(/^harness\/reports\/benchmark\/r1\/sheets\//);
+  });
+  it('lists the board rules with their ids under their lines, not the ones no picture shows', () => {
+    expect(brief).toContain('[body] People have believable bodies.');
+    expect(brief).toContain('[zfight] No z-fighting.');
+    expect(brief).not.toContain('Missions are fun.');
+  });
+  it('says when a view waits for the owner frame and names a frame on disk by shot', () => {
+    expect(brief).toMatch(/a: .*waiting for the owner's frame \(shot 08\)/);
+    expect(brief).toMatch(/b__fcb3c79: .*reference frame: shot 07, GTA V/);
+  });
+  it('holds no builder scores or shots and no owner complaint, on the real register and ledger', () => {
+    const ROOTR = path.resolve(import.meta.dirname, '..', '..');
+    const reg = boardRules(JSON.parse(fs.readFileSync(path.join(ROOTR, 'harness/data/rules.json'), 'utf8')));
+    const led = JSON.parse(fs.readFileSync(path.join(ROOTR, 'harness/data/benchmark_complaints.json'), 'utf8'));
+    const data = JSON.parse(fs.readFileSync(path.join(ROOTR, 'harness/data/benchmark.json'), 'utf8'));
+    const ks = data.views.map((v) => ({ key: v.id, view: v, ref: { shots: v.gameRef.shot, frames: [], waiting: v.gameRef.shot, status: WAITING } }));
+    const b = criticBrief({ run: 'r2', n: 1, total: 1, keys: ks, rules: reg });
+    expect(b).not.toMatch(/benchmark_complaints|builder|self-score|reality\.mjs score|harness\/reports\/(?!benchmark\/r2\/sheets\/)[\w/]+\.(png|jpe?g)/);
+    for (const c of led.complaints) if (String(c.said || '').length > 25) expect(b, c.id).not.toContain(c.said.slice(0, 25));
+    expect((b.match(/\.jpg/g) || []).length).toBe(data.views.length);
   });
 });
 
