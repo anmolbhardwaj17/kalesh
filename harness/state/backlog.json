@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T17:11:01.370Z",
+  "updated": "2026-11-18T17:22:43.466Z",
   "phases": [
     {
       "id": "P0",
@@ -8649,14 +8649,17 @@
       "agent": "planner",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.442Z",
       "order": 540,
       "type": "planner",
       "model": "opus",
-      "started": "2026-11-18T16:46:15.815Z"
+      "started": "2026-11-18T16:46:15.815Z",
+      "done": "2026-11-18T17:22:43.451Z",
+      "summary": "GOLDEN_STREET.md: the exact 150 m of Netaji Subhash Marg at the Red Fort crossing, which road is which, owner photos and Street View references, today's shots in three lights, assets and risks, a 17-row definition of done in numbers, the golden route; PD-01 target board rebuilt around Netaji Subhash Marg (owner frame kind, Chowk only as the view from the crossing). Tests 93, board check ok, quick 13/13. PR 194.",
+      "commit": "f0829e74"
     },
     {
       "id": "P2-147",
