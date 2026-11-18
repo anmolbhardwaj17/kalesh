@@ -2065,3 +2065,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 04:22 replan RP-19 from note mmwmpv32d: applied: P3-015 added: Red Fort pedestrian subway, later
 - 2026-11-19 04:22 mentor message mmwmpv32d handled (triage direction): Made P3-015 for the walkable Red Fort subway, in the next phase, with no date; the deferred list points to it.
 - 2026-11-19 04:22 grey test sign-off recorded: yes, sign off the grey stage: I sign the final map
+- 2026-11-19 04:23 replan RP-20 from note mmwmpvjrb: applied: Grey stage signed off; partials carried by P2-234
+- 2026-11-19 04:23 mentor message mmwmpvjrb handled (triage direction): Grey stage signed off in your words; the five partials' leftovers stay on P2-234; the grey card leaves Overview.
