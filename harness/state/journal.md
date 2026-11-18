@@ -1898,3 +1898,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 05:53 [P2-249] model: opus
 - 2026-11-18 05:53 replan RP-2 from note mmwldnccm: applied: Task P2-249 added and started in parallel with P2-084 by the owner's word: an agent finds the Watch Dogs 2, GTA V and other game frames of SHOT_LIST.md and a References tab shows them for review
 - 2026-11-18 05:53 mentor message mmwldnccm handled (triage direction): Done: P2-249 finds every frame of Parts A, B and D, keeps the best, saves them locally only, and adds a References tab to the dashboard; you tell me names to redo.
+- 2026-11-18 05:53 [P2-249] start (attempt 1): Reference frames found for the owner: Watch Dogs 2 and GTA V shots of SHOT_LIST.md, and a References tab to review them
