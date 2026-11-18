@@ -1918,3 +1918,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 12:43 [P2-136] done: look-judge agent and judge.mjs blind packet (walk, board, boundary views, transition drive; no builder shots, test with decoys); record and zones final refuse a failing boundary or drive (tests 38/38); first verdict RL-01 India Gate not_final, 37 findings, report harness/data/judge/RL-01/2026-11-18.json. npm test 1814, quick 12/12. PR 185 merged.
 - 2026-11-18 12:43 [P2-252] added: India Gate zone (RL-01) to the judge's bar: water, carved stone, plaza from photos, life, night lamps, edges (type area)
 - 2026-11-18 12:43 [P2-253] added: Judge packet fixes: cameras in tree crowns, 60 m walk height, b02 edge site, light labels, drive frames through trunks (type tooling)
+- 2026-11-18 13:12 [P2-254] added: Benchmark flat check counts a warm hazy sky as ground (type tooling)
