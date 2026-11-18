@@ -1939,3 +1939,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 16:51 [P2-137] done: Scorer recorded per score; only critic, judge and owner count (tests: builder 9 is not a pass, judge 9 is); 46 builder entries now unverified, 9 RL-01 judge scores imported (all redo); Props page scorer chip, filter and counts (shot read); refusals exit 2; npm test 1840, Godot 247, quick 13/13. PR 189.
 - 2026-11-18 16:51 [P2-260] added: Write paths for verifier, critic and owner rescores (type tooling)
 - 2026-11-18 16:51 [P2-139] model: opus
+- 2026-11-18 16:51 [P2-139] start (attempt 1): The judge's entrance exam: the owner's past complaints mixed with good frames
