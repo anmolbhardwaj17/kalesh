@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T20:16:26.040Z",
+  "updated": "2026-11-18T20:17:48.510Z",
   "phases": [
     {
       "id": "P0",
@@ -12435,7 +12435,7 @@
     {
       "id": "P2-256",
       "phase": "P2",
-      "title": "Test bakes still write graph, elevation, lane and mesh pictures into the real reports/map",
+      "title": "Tests write map and inspector pictures into the real reports: the dashboard's live strip fills with them",
       "desc": "From P2-245: the fix that stopped test-kit bakes redrawing issues_pilot.png should apply to the other bake pictures (graph, elevation, lanes, mesh): write them next to the bake's own health.json.",
       "accept": [
         "npm test leaves every file under harness/reports/map unchanged (test)",
@@ -12445,7 +12445,8 @@
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
         "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
         "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
-        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
+        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back",
+        "npm test leaves every picture under harness/reports/map and harness/reports/inspector unchanged, in every checkout (test); the live builder strip never shows a picture a test wrote (owner 2026-11-18 saw inspector and map shots under P2-260 during its npm test)"
       ],
       "deps": [],
       "agent": "builder",
