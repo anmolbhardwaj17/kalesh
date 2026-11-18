@@ -1934,3 +1934,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 16:16 [P2-137] model: opus
 - 2026-11-18 16:16 [P2-137] start (attempt 1): Reality scores only from independent judges; builder self-scores marked unverified
 - 2026-11-18 16:32 mentor message mmwm0ijzg handled (triage answer): Now: P2-137 (only judge scores count). Then P2-139, P2-121, then the golden street chain.
+- 2026-11-18 16:34 mentor message mmwm0jvsf handled (triage answer): It was built and merged (PR 183); the 4488 dashboard was an old process from 17 Nov. Restarted it, the References tab works now.

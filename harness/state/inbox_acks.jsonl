@@ -679,3 +679,4 @@
 {"id":"mmwldsngd","ts":"2026-11-18T00:26:51.495Z","reply":"P2-084 benchmark board; status in the terminal.","tasks":[],"triage":{"kind":"answer"},"noPromise":"status only"}
 {"id":"mmwldv6yx","ts":"2026-11-18T00:28:49.431Z","reply":"Step by step ETA in the terminal.","tasks":[],"triage":{"kind":"answer"},"noPromise":"estimate only"}
 {"id":"mmwm0ijzg","ts":"2026-11-18T11:02:54.157Z","reply":"Now: P2-137 (only judge scores count). Then P2-139, P2-121, then the golden street chain.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmwm0jvsf","ts":"2026-11-18T11:04:11.848Z","reply":"It was built and merged (PR 183); the 4488 dashboard was an old process from 17 Nov. Restarted it, the References tab works now.","tasks":[],"triage":{"kind":"answer"}}
