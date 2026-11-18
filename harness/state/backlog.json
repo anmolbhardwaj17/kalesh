@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T04:45:56.553Z",
+  "updated": "2026-11-18T06:16:46.125Z",
   "phases": [
     {
       "id": "P0",
@@ -8307,7 +8307,7 @@
         "Write the report and exam format zones.mjs reads (zones.mjs header, knowledge line of P2-138), so zones can become final."
       ],
       "created": "2026-11-15T16:18:06.442Z",
-      "model": "sonnet",
+      "model": "opus",
       "order": 440,
       "type": "tooling"
     },
