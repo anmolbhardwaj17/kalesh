@@ -1944,3 +1944,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 17:07 mentor message mmwm1qjr7 handled (triage answer): 8 done since 6 AM (P2-084, P2-249, P2-135, P2-136, P2-083, P2-245, P2-244, P2-137); 24 left to the golden street sign-off, listed in the terminal.
 - 2026-11-18 17:27 [P2-121] start (attempt 1): District zoning map: which buildings belong where, with transitions (the style heat map)
 - 2026-11-18 17:28 mentor message mmwm2huuo handled (triage answer): Explained the judge exam choice in simple words in the terminal.
+- 2026-11-18 17:29 replan RP-3 from note mmwm2j16t: applied: Judge exam (P2-139): old approved game frames are not good frames; pass on complaint reasons plus 80 percent of real photos
+- 2026-11-18 17:29 mentor message mmwm2j16t handled (triage direction): Done: the old 10 Nov screenshots are out of the exam; the judge passes by naming your reason on each complaint and passing real photos. Recorded in decisions.md.

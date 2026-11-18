@@ -24,6 +24,18 @@
         "by": "orchestrator",
         "note": "Task P2-249 added and started in parallel with P2-084 by the owner's word: an agent finds the Watch Dogs 2, GTA V and other game frames of SHOT_LIST.md and a References tab shows them for review"
       }
+    },
+    {
+      "id": "RP-3",
+      "msg": "mmwm2j16t",
+      "text": "I don't think it should consider my old screenshot, because in the old screenshot I was looking at just one thing, not everything. I understand cars are boxy, hedges were boxy, empty roads, of course, I was looking at other things. So I guess we can ignore old screenshots.",
+      "at": "2026-11-18T11:59:16.862Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T11:59:16.862Z",
+        "by": "orchestrator",
+        "note": "Judge exam (P2-139): old approved game frames are not good frames; pass on complaint reasons plus 80 percent of real photos"
+      }
     }
   ]
 }
