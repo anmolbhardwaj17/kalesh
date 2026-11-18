@@ -66,12 +66,14 @@ function targetHtml(t) {
     for (const l of e.lights) {
       h += `<div class="light">${esc(l.light)}</div>`;
       if (!l.frames.length) { h += `<p class="sub">${esc(l.open || 'No frames yet.')}</p>`; continue; }
+      if (l.wanted) h += `<p class="sub">Photo wanted: ${esc(l.wanted)}</p>`;
       h += '<div class="tgrid">';
       for (const f of l.frames) {
-        const what = f.kind === 'game' ? `${esc(f.game)}, shot ${esc(f.shot)} (judged for craft)` : f.kind === 'photo' ? `Photo ${esc(f.date)}, ${esc(f.author)}, ${esc(f.lic)} (judged for content)` : 'Our street (craft and content)';
+        const what = f.kind === 'game' ? `${esc(f.game)}, shot ${esc(f.shot)} (judged for craft)` : f.kind === 'photo' ? `Photo ${esc(f.date)}, ${esc(f.author)}, ${esc(f.lic)} (judged for content)` : f.kind === 'owner' ? `Your photo ${esc(f.date)} (judged for content)` : 'Our street (craft and content)';
+        const only = f.view ? ` <b>Only for the view ${esc(f.view)}.</b>` : '';
         const signed = f.signed ? `<div class="sub">"${esc(f.signed.words)}"</div>` : '';
         h += `<div class="tf" id="f-${esc(f.id)}">${f.onDisk ? `<a href="${f.src}" target="_blank" rel="noopener"><img loading="lazy" src="${f.src}" alt="${esc(f.id)}"></a>` : `<div class="nofile">Not on this machine: ${esc(f.file)}</div>`}`
-          + `<div class="body"><div class="k sub">${esc(f.id)}: ${what}</div><div class="why">${esc(f.why)}</div><div class="st ${esc(f.status)}">${esc(f.statusText)}</div>${signed}`
+          + `<div class="body"><div class="k sub">${esc(f.id)}: ${what}${only}</div><div class="why">${esc(f.why)}</div><div class="st ${esc(f.status)}">${esc(f.statusText)}</div>${signed}`
           + `<form data-frame="${esc(f.id)}"><input name="words" placeholder="Your words" maxlength="2000" ${f.onDisk ? '' : 'disabled'}><button ${f.onDisk ? '' : 'disabled'}>Sign</button></form></div></div>`;
       }
       h += '</div>';

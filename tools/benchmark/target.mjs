@@ -1,17 +1,23 @@
 // The target board (P2-143, harness/design/BENCHMARK.md "Target board"): the single picture target per district, street
 // type and light (day, dusk, night) in harness/data/target_board.json. Each light holds 2 or 3 Watch Dogs 2 or GTA V
-// frames (judged for craft only, local and gitignored under harness/design/reference/games/), 2 or 3 dated real Delhi
+// frames (judged for craft only, local and gitignored under harness/design/reference/games/), up to 3 dated real Delhi
 // photos (judged for content, committed under harness/design/target/<zone>/) and later the approved frame of our own
-// street (kind `ours`). The owner signs frames, not text: his click on the Board page or his words relayed by the
+// street (kind `ours`). The owner's own current photos of the place (kind `owner`, P2-146) are content like the dated
+// photos, local and gitignored under harness/design/reference/owner/<area>/ (listed in OWNER_PHOTOS.md) with the date he
+// gave; never copied into a tracked folder (the repo is public). A light
+// holds 2 or more content frames (photo or owner), or 1 with a wanted line. The owner signs frames, not text: his click on the Board page or his words relayed by the
 // orchestrator with the inbox message they came in; nothing else signs. Unsigned frames are the default target.
 // The board critic (benchmark.mjs critic and sheet) and the look judge (judge.mjs) read their reference frames here.
 // Pure: no file system access (callers pass what is on disk).
 
 export const LIGHTS = ['day', 'dusk', 'night'];
 /** What a frame of each kind is judged for (owner 2026-11-15: game frames for craft only, content from dated Delhi photos). */
-export const KINDS = { game: 'craft', photo: 'content', ours: 'craft and content' };
+export const KINDS = { game: 'craft', photo: 'content', owner: 'content', ours: 'craft and content' };
 /** How many frames of each kind a light holds once it is filled. */
-export const COUNTS = { game: [2, 3], photo: [2, 3], ours: [0, 1] };
+export const COUNTS = { game: [2, 3], photo: [0, 3], owner: [0, 8], ours: [0, 1] };
+/** Content frames (photo and owner) a filled light holds: 2 or more, or 1 with a `wanted` line naming the missing photo
+ * (P2-146: the golden street's content must show its own street, and dusk has one photo of it so far). */
+export const CONTENT_MIN = 2;
 export const GAMES = ['GTA V', 'Watch Dogs 2'];
 /** Who may sign: the owner's click on the Board page, or his words relayed by the orchestrator (with the inbox id). */
 export const SIGNERS = ['owner', 'orchestrator'];
@@ -21,6 +27,7 @@ export const CHANGED = 'changed since it was signed, not signed';
 export const FILE_RULES = {
   game: /^harness\/design\/reference\/games\/\d{2}[a-z]?_[a-z0-9-]+(?:_[a-z0-9-]+)*_(gta|wd2)\.(png|jpe?g|webp)$/i,
   photo: /^harness\/design\/target\/[\w-]+\/[\w.-]+\.(jpe?g|png|webp)$/i,
+  owner: /^harness\/design\/reference\/owner\/[\w-]+\/[\w.-]+\.(jpe?g|png|webp)$/i,
   ours: /^(harness\/look_proof\/approved\/[\w.-]+\.png|harness\/design\/target\/[\w-]+\/[\w.-]+\.(jpe?g|png|webp))$/i,
 };
 const ID = /^[a-z0-9][a-z0-9_-]*$/;
@@ -59,7 +66,8 @@ export function frameStatus(frame, sha = null) {
 /**
  * Problems of the board, each one line. exists(file) answers whether a repo-relative file is on this machine (game frames
  * are local: pass a check that also looks in the main checkout); without it files are not checked. A light that is
- * `open` (a reason in words) may be empty; a filled light needs 2 or 3 game frames and 2 or 3 photos.
+ * `open` (a reason in words) may be empty; a filled light needs 2 or 3 game frames and 2 or more
+ * content frames (photo or owner), or 1 with a `wanted` line.
  */
 export function checkBoard(board, { exists = null, zones = null } = {}) {
   const out = [];
@@ -91,6 +99,13 @@ export function checkBoard(board, { exists = null, zones = null } = {}) {
         const n = frames.filter((f) => f.kind === kind).length;
         if (n < lo || n > hi) out.push(`${at} ${l}: ${n} ${kind} frames, wants ${lo} to ${hi}`);
       }
+      const content = frames.filter((f) => f.kind === 'photo' || f.kind === 'owner').length;
+      if (content < 1) out.push(`${at} ${l}: no content frame (a dated photo or an owner photo)`);
+      else if (content < CONTENT_MIN && !String(L.wanted || '').trim()) out.push(`${at} ${l}: ${content} content frame; ${CONTENT_MIN} or more, or a wanted line naming the missing photo`);
+      // a frame meant for one view only (view: <name>, the view down the Chowk) is one per light per view
+      const views = {};
+      for (const f of frames) if (f.view) views[f.view] = (views[f.view] || 0) + 1;
+      for (const [v, n] of Object.entries(views)) if (n > 1) out.push(`${at} ${l}: ${n} frames for the view ${v}, at most 1`);
       for (const f of frames) out.push(...frameProblems(f, `${at} ${l}`, ids, exists));
     }
   }
@@ -118,6 +133,11 @@ function frameProblems(f, at, ids, exists) {
     if (!/^https?:\/\//.test(String(f.source || ''))) out.push(`${here}: a photo needs its source page (http URL)`);
     if (!String(f.author || '').trim() || !String(f.lic || '').trim()) out.push(`${here}: a photo needs its author and licence`);
   }
+  if (f.kind === 'owner') {
+    if (!/^\d{4}-\d{2}(-\d{2})?$/.test(String(f.date || ''))) out.push(`${here}: an owner photo needs its date (the date he gave or the capture month: YYYY-MM or YYYY-MM-DD)`);
+    if (f.by !== 'owner') out.push(`${here}: an owner photo is by: owner (his upload), not ${f.by ?? 'nobody'}`);
+  }
+  if (f.view != null && !ID.test(String(f.view))) out.push(`${here}: view must be a view name (lower case letters, digits, _ or -)`);
   if (f.signed != null) {
     const s = f.signed;
     if (!String(s.words || '').trim()) out.push(`${here}: a sign without the owner's words`);
@@ -167,11 +187,11 @@ export const entriesOfZone = (board, zoneId) => (board?.districts || []).filter(
 export const entriesOfArea = (board, area) => (area ? (board?.districts || []).filter((e) => (e.areas || []).includes(area)) : []);
 
 /**
- * The target of one light of some entries: {light, entries, game: [frame], photo: [frame], ours: [frame]}, each frame
+ * The target of one light of some entries: {light, entries, game: [frame], photo: [frame], owner: [frame], ours: [frame]}, each frame
  * with its entry, light, status and status text. shaOf(file) gives the file's sha256 now (or null).
  */
 export function targetOf(entries, light, shaOf = () => null) {
-  const out = { light, entries: entries.map((e) => e.id), game: [], photo: [], ours: [] };
+  const out = { light, entries: entries.map((e) => e.id), game: [], photo: [], owner: [], ours: [] };
   for (const e of entries) for (const f of e.lights?.[light]?.frames || []) {
     const st = frameStatus(f, shaOf(f.file));
     (out[f.kind] ||= []).push({ ...f, entry: e.id, light, judgedFor: KINDS[f.kind], status: st.status, statusText: st.text });
@@ -201,10 +221,10 @@ export function boardPage(board, { shaOf = () => null, exists = () => true } = {
     lights: LIGHTS.map((l) => {
       const L = e.lights?.[l] || {};
       return {
-        light: l, open: L.open || null,
+        light: l, open: L.open || null, wanted: L.wanted || null,
         frames: (L.frames || []).map((f) => {
           const st = frameStatus(f, shaOf(f.file));
-          return { id: f.id, kind: f.kind, judgedFor: KINDS[f.kind], file: f.file, onDisk: exists(f.file), src: `/tfile/${encodeURIComponent(f.id)}`, game: f.game || null, shot: f.shot || null, title: f.title || null, date: f.date || null, author: f.author || null, lic: f.lic || null, source: f.source || null, why: f.why || '', status: st.status, statusText: st.text, signed: f.signed || null };
+          return { id: f.id, kind: f.kind, judgedFor: KINDS[f.kind], file: f.file, onDisk: exists(f.file), src: `/tfile/${encodeURIComponent(f.id)}`, game: f.game || null, shot: f.shot || null, title: f.title || null, date: f.date || null, author: f.author || null, lic: f.lic || null, source: f.source || null, view: f.view || null, why: f.why || '', status: st.status, statusText: st.text, signed: f.signed || null };
         }),
       };
     }),

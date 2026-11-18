@@ -341,12 +341,14 @@ export async function buildPacket(o, { now = new Date() } = {}) {
   const unsignedLights = [], emptyLights = [];
   for (const light of LIGHTS) {
     const t = targetOf(tEntries, light, (f) => shaOn(ROOT, f));
-    const frames = [...t.game, ...t.photo, ...t.ours];
+    const frames = [...t.game, ...t.photo, ...t.owner, ...t.ours];
     if (!frames.length) emptyLights.push(light);
+    const wanted = tEntries.map((e) => e.lights?.[light]?.wanted).filter(Boolean);
+    if (wanted.length) miss(`a content photo of the street for ${light}`, wanted.join('; '), false);
     for (const f of frames) {
       const image = refCopy(f.file);
       if (!image) { miss(`target frame ${f.id} (${light}, ${f.kind})`, `${f.file} is not on this machine`, false); continue; }
-      target.push({ light, kind: f.kind, judgedFor: f.judgedFor, image, why: f.why, ...(f.kind === 'game' ? { game: f.game, shot: f.shot } : {}), ...(f.kind === 'photo' ? { date: f.date, title: f.title } : {}), signed: f.status === 'signed', status: f.statusText });
+      target.push({ light, kind: f.kind, judgedFor: f.judgedFor, image, why: f.why, ...(f.view ? { view: f.view } : {}), ...(f.kind === 'game' ? { game: f.game, shot: f.shot } : {}), ...(f.kind === 'photo' || f.kind === 'owner' ? { date: f.date, title: f.title } : {}), signed: f.status === 'signed', status: f.statusText });
     }
     if (frames.length && !frames.some((f) => f.status === 'signed')) unsignedLights.push(light);
   }
@@ -505,7 +507,7 @@ function briefText({ packet, phaseB, digest, register, dir }) {
   for (const m of packet.missing) L.push(`- ${m.what}: ${m.why}${m.blocksFinal ? ' (needed for final)' : ''}`);
   L.push('', '## What is in the packet', '');
   L.push(`- target board: ${packet.target.length ? `${packet.target.length} frames (packet.json target; game frames are the bar for craft only, dated photos say what the street holds)` : 'none yet'}`);
-  for (const t of packet.target) L.push(`  - ${t.light} ${t.kind} ${t.image}: ${t.kind === 'game' ? `${t.game}, shot ${t.shot}` : t.kind === 'photo' ? `photo ${t.date}` : 'our street'}, ${t.status}. ${t.why || ''}`);
+  for (const t of packet.target) L.push(`  - ${t.light} ${t.kind} ${t.image}: ${t.kind === 'game' ? `${t.game}, shot ${t.shot}` : t.kind === 'photo' ? `photo ${t.date}` : t.kind === 'owner' ? `owner photo ${t.date}` : 'our street'}${t.view ? `, only for the view ${t.view}` : ''}, ${t.status}. ${t.why || ''}`);
   for (const a of z.areas) L.push(`- area ${a.id} (${Math.round(a.share * 100)} percent of the zone): photo board ${a.board || 'none'}, layout ${a.layout || 'none'}, ${a.photos.length} dated photos (packet.json zone.areas)`);
   L.push(`- views: ${phaseB.views.length} (${phaseB.views.filter((v) => v.kind === 'walk').length} walk, ${phaseB.views.filter((v) => v.kind === 'board').length} board; flags are scripted checks that point at a picture, they never pass one)`);
   for (const b of phaseB.boundaries) L.push(`- boundary ${b.id} with ${b.neighbour} ${b.name} (${b.tier}): ${b.shots} shots (out: from this zone looking into it; in: the other way; day and night)`);

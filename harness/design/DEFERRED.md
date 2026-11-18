@@ -80,6 +80,7 @@ From the capability list in `GAME.md`. LATER there means after the first release
 | Item | Status | Why | Who and when | What brings it back | Task |
 |---|---|---|---|---|---|
 | All finishing work outside the golden street (32 tasks) | Held behind the golden street gate | "Wide before deep": nothing was finished anywhere | System audit S3. Owner approved the audit plan, 15 Nov | The gate P2-165 passing | P2-001, 014, 015, 016, 019, 020, 022, 023, 024, 029, 030, 031, 036, 040, 044, 047, 055, 058, 085, 086, 087, 088, 091, 092, 093, 094, 101, 102, 111, 112, 116, 166 |
+| Entering the Radio Market stalls (PD-01) | Later: seen, not entered, in the golden street | The interior kit comes with P3; the golden street proves the street | Planner, P2-146, 2026-11-18 (GOLDEN_STREET.md section 5) | P3-014 opens one stall as a door on the front the golden street built | P3-014 |
 | The 13 legacy partial merges | Open debt | Merged as clear improvements, not at the bar | Owner rule, 15 Nov | Their follow-ups, most of them in the held list above | P2-021, 035, 037, 038, 054, 056, 075, 082, 095, 096, 100, 103, 106 |
 | Material library, step 2 (gali doors, the ITO median, the night colonnade, tunnel depth, infrastructure) | Open | Step 1 merged as PR 105 | Audit plan | Next in the queue once building resumes | P2-083 |
 | Benchmark board, step 2 (the complaint ledger and the judge's exam) | Open | Step 1 merged | Audit plan | P2-133 and P2-139 | P2-084 |

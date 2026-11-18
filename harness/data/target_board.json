@@ -1,5 +1,5 @@
 {
- "_doc": "Target board (P2-143, harness/design/BENCHMARK.md 'Target board'; tools/benchmark/target.mjs). The single picture target per district, street type and light (day, dusk, night). Per light: 2 or 3 Watch Dogs 2 or GTA V frames (kind game, judged for craft only: the bar of finish, light, density and wear; local and gitignored under harness/design/reference/games/, the main checkout holds them), 2 or 3 dated real Delhi photos (kind photo, judged for content: what is in the street, its signs, clutter, colours and scale; committed under harness/design/target/<zone>/) and later the approved frame of our own street (kind ours, from P2-165). A frame: id, kind, file, why (what to take from it), game and shot (game), title, date, author, lic, source (photo), signed (null, or {words, date, by: owner | orchestrator, sha256, inbox for a relay}) and history (earlier signs). Only the owner signs: his click on the Board page (/board) or his words relayed by the orchestrator with the inbox message they came in (node harness/bin/targetboard.mjs sign). An unsigned frame is the default target and shows as 'default, not signed'. The board critic (benchmark.mjs sheet and critic, by a view's area and light) and the look judge (judge.mjs, by zone) read their reference frames here.",
+ "_doc": "Target board (P2-143, harness/design/BENCHMARK.md 'Target board'; tools/benchmark/target.mjs). The single picture target per district, street type and light (day, dusk, night). Per light: 2 or 3 Watch Dogs 2 or GTA V frames (kind game, judged for craft only: the bar of finish, light, density and wear; local and gitignored under harness/design/reference/games/, the main checkout holds them), up to 3 dated real Delhi photos (kind photo, judged for content: what is in the street, its signs, clutter, colours and scale; committed under harness/design/target/<zone>/), up to 8 of the owner's own current photos (kind owner, content like a photo, by owner, the date he gave; local and gitignored under harness/design/reference/owner/<area>/, listed in OWNER_PHOTOS.md, never copied into a tracked folder; P2-146). A light holds 2 or more content frames (photo or owner), or 1 with a wanted line naming the missing photo; a frame with view <name> is meant for that one view only, one per light and later the approved frame of our own street (kind ours, from P2-165). A frame: id, kind, file, why (what to take from it), game and shot (game), title, date, author, lic, source (photo), signed (null, or {words, date, by: owner | orchestrator, sha256, inbox for a relay}) and history (earlier signs). Only the owner signs: his click on the Board page (/board) or his words relayed by the orchestrator with the inbox message they came in (node harness/bin/targetboard.mjs sign). An unsigned frame is the default target and shows as 'default, not signed'. The board critic (benchmark.mjs sheet and critic, by a view's area and light) and the look judge (judge.mjs, by zone) read their reference frames here.",
  "version": 1,
  "lights": [
   "day",
@@ -19,7 +19,7 @@
     "red_fort_surroundings",
     "chandni_chowk_main"
    ],
-   "note": "The first district and street type on the board (final map 2026-11-16, golden street P2-146). The fort wall on one side, the old city market front on the other, the busy crossing at the mouth of Chandni Chowk. No game has a fort wall beside a market street: the game frames set the craft bar of a dense shopping street and a big junction; the photos say what this place holds.",
+   "note": "The first district and street type on the board (final map 2026-11-16, golden street P2-146). The fort wall on one side, the old city market front on the other, the busy crossing at the mouth of Chandni Chowk. No game has a fort wall beside a market street: the game frames set the craft bar of a dense shopping street and a big junction; the photos say what this place holds. Content frames show Netaji Subhash Marg itself (P2-146, owner 2026-11-18); Chandni Chowk frames are on the board only for the one view down the Chowk from the crossing (view chowk_from_crossing), at most one per light.",
    "lights": {
     "day": {
      "frames": [
@@ -75,16 +75,82 @@
        "signed": null
       },
       {
-       "id": "pd01_day_p3",
-       "kind": "photo",
-       "file": "harness/design/target/PD-01/day_p3_chandni-chowk-fronts.jpg",
-       "title": "32 - Old Delhi Chandni Chowk.jpg",
-       "date": "2026-02-16",
-       "author": "Misa.stefanovic.07",
-       "lic": "CC BY-SA 4.0",
-       "source": "https://commons.wikimedia.org/wiki/File:32_-_Old_Delhi_Chandni_Chowk.jpg",
-       "why": "The old city market front: three and four storey fronts with added floors, balconies, AC units, washing, painted shop boards and a bare tree.",
+       "id": "pd01_day_sv1",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_160.jpg",
+       "title": "Netaji Subhash Marg south past the fort park (Street View, owner)",
+       "date": "2025-10",
+       "by": "owner",
+       "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). Down the road: the low red-painted wall with agave and palms on the fort side, a black and white kerb, tall twin-arm lamp masts; across, billboards on scaffolds, blue subway signs and the subway entry shed, carts and tents; green and yellow autos, scooters and cars on two lanes each way with dashed lines. The ferris wheel is a seasonal fair: event decor only.",
        "signed": null
+      },
+      {
+       "id": "pd01_day_sv2",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+       "title": "The Digambar Jain Lal Mandir behind its red railing (Street View, owner)",
+       "date": "2025-10",
+       "by": "owner",
+       "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). The temple at the Chowk corner: red shikhara spires over trees, a red iron railing on a red-painted plinth wall, a festival banner arch, the blue four-script Netaji Subhash Marg sign, cars and rickshaws parked behind the railing, wires overhead.",
+       "signed": null
+      },
+      {
+       "id": "pd01_day_sv3",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg",
+       "title": "Old Lajpat Rai Market from the road (Street View, owner)",
+       "date": "2025-10",
+       "by": "owner",
+       "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). The market front of the 150 m (Radio Market is inspired by it): low red-painted one and two storey blocks with AC units and dishes, a welcome board, red and white striped bollards on the footpath edge, motorbikes on the footpath, red plastic police barricades, cars and autos parked along the kerb, a loading zone sign, umbrellas over stalls.",
+       "signed": null
+      },
+      {
+       "id": "pd01_day_sv4",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg",
+       "title": "Stalls under blue tarps under a huge tree (Street View, owner)",
+       "date": "2025-10",
+       "by": "owner",
+       "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). The road with palms and a red-painted kerb wall on the fort side; on the other side a long line of stalls under blue tarps beneath a huge tree: clothes, steel goods on the ground, carts, red and white bollards; a mosque minaret far off.",
+       "signed": null
+      },
+      {
+       "id": "pd01_day_sv5",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+       "title": "Old market fronts with a green arched shrine front (Street View, owner)",
+       "date": "2025-10",
+       "by": "owner",
+       "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). A row of old fronts with peeling plaster and blue tarp awnings, a green and white arched front with Urdu script, an empty billboard frame, a telecom mast on a roof, cycle rickshaws and e-rickshaws, a car on the footpath, white and red bollards, a black and white kerb with litter at its foot.",
+       "signed": null
+      },
+      {
+       "id": "pd01_day_sv6",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg",
+       "title": "The central median and the fort side walk (Street View, owner)",
+       "date": "2025-10",
+       "by": "owner",
+       "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). From the median: dusty soil with litter, neem trees and a palm, a red-painted median wall with a black and white kerb; the fort side walk with traffic cones and a long iron fence. The fair behind the fence is seasonal event decor, not a fixed feature.",
+       "signed": null
+      },
+      {
+       "id": "pd01_day_o2",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg",
+       "title": "Cycle rickshaws at the Chowk mouth, the fort behind (owner)",
+       "date": "2026-11-18",
+       "by": "owner",
+       "source": "owner upload with inbox message mmwmd7lcv, 2026-11-18 (current per the owner; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "Chandni Chowk, only for the one view down the Chowk from the crossing (view chowk_from_crossing); not the content of Netaji Subhash Marg. Owner photo 07 (2026-11-18, current per the owner): the redeveloped Chandni Chowk as it is now, current per the owner. At eye height near the mouth: octagonal carved sandstone bollards with a star motif, red jaali screens, big terracotta urns with plants, cycle rickshaws with red seats, e-rickshaws and the fort wall behind the crossing.",
+       "signed": null,
+       "view": "chowk_from_crossing"
       }
      ]
     },
@@ -118,30 +184,19 @@
        "signed": null
       },
       {
-       "id": "pd01_dusk_p1",
-       "kind": "photo",
-       "file": "harness/design/target/PD-01/dusk_p1_chandni-chowk-haze.jpg",
-       "title": "Gurudwara Sisganj Sahib Chandni Chowk 01.jpg",
-       "date": "2025-12-01",
-       "author": "Goutam1962",
-       "lic": "CC BY-SA 4.0",
-       "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_01.jpg",
-       "why": "Chandni Chowk half an hour before sunset in winter: orange grey haze, the steel frames over the road, wires, cycle rickshaws, fronts fading into the haze.",
-       "signed": null
-      },
-      {
-       "id": "pd01_dusk_p2",
-       "kind": "photo",
-       "file": "harness/design/target/PD-01/dusk_p2_chandni-chowk-shops-lit.jpg",
-       "title": "Gurudwara Sisganj Sahib Chandni Chowk 09.jpg",
-       "date": "2025-12-01",
-       "author": "Goutam1962",
-       "lic": "CC BY-SA 4.0",
-       "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_09.jpg",
-       "why": "Just after sunset: shop lights on under a grey sky, lit boards, rickshaws and people on the road, the fronts still readable.",
-       "signed": null
+       "id": "pd01_dusk_o1",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/chandni_chowk_main/08_2026-11-18_158.jpg",
+       "title": "The Chowk lit in the evening after rain (owner)",
+       "date": "2026-11-18",
+       "by": "owner",
+       "source": "owner upload with inbox message mmwmd7lcv, 2026-11-18 (current per the owner; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "Chandni Chowk, only for the one view down the Chowk from the crossing (view chowk_from_crossing); not the content of Netaji Subhash Marg. Owner photo 08 (2026-11-18, current per the owner): the redeveloped Chandni Chowk as it is now, current per the owner. Evening light: lit heritage fronts, wet sandstone with reflections, the planted median, lamp posts lit, a dense crowd and cycle rickshaws. Filed under dusk: the sky still holds light.",
+       "signed": null,
+       "view": "chowk_from_crossing"
       }
-     ]
+     ],
+     "wanted": "A dated dusk photo of Netaji Subhash Marg at the crossing (the fort side and the market front with lights coming on). Until one exists, dusk content is the day photos of the street plus the Chowk view frame; requested from the owner through P2-187."
     },
     "night": {
      "frames": [
@@ -193,8 +248,9 @@
        "author": "कृष्ण कान्त शर्मा",
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A4%B9%E0%A5%80%E0%A4%A6%E0%A5%80_%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%B2,_%E0%A4%9A%E0%A4%BE%E0%A4%82%E0%A4%A6%E0%A4%A8%E0%A5%80_%E0%A4%9A%E0%A5%8C%E0%A4%95_2.jpg",
-       "why": "A Chandni Chowk chowk at night from above: lit shop boards and hoardings on old fronts, white street lights, parked cars, the lit memorial island.",
-       "signed": null
+       "why": "Chandni Chowk, only for the one view down the Chowk from the crossing (view chowk_from_crossing); not the content of Netaji Subhash Marg. A Chandni Chowk chowk at night from above: lit shop boards and hoardings on old fronts, white street lights, parked cars, the lit memorial island.",
+       "signed": null,
+       "view": "chowk_from_crossing"
       }
      ]
     }
