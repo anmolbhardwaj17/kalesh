@@ -9,8 +9,13 @@
 //   score <id> --shape 7 --size 8 --material 6 --wear 5 --detail 6 --mounting 7 --light 7 --game 6 --note "..."
 //         [--task P2-069] [--by "label"] [--sheet no]   a builder self score: recorded as scorer builder, shown
 //         unverified, never a pass (P2-137). --scorer critic|judge|owner is refused: those come from their own records
-//   judge <harness/data/judge/<zone>/<date>.json> [--check]   records the report's object scores as scorer judge (the
-//         only counting path today; judge.mjs record runs it on every new report)
+//   judge <harness/data/judge/<zone>/<date>.json> [--check]   records the report's object scores as scorer judge
+//         (judge.mjs record runs it on every new report)
+//   critic <report.md|report.json> [--check]   records a verifier or critic report as scorer critic (P2-260): role
+//         verifier|critic, task, snapshot commit (it must hold a "[<task>] ..." commit), date, and per kind the 8 lines
+//         each with a one-line why (format: tools/reality/rescore.mjs header). Refused: a builder role, an unknown task or
+//         commit, a future date, a report already recorded. Kept as harness/data/critic/<task>/<date>.json
+//   The owner's score comes from the Props page (POST /api/props/score, scorer owner); no command writes it.
 //   scorers [--write]            scores per scorer and how many count; --write fills scorer, verified and meets on old rows
 //   list [--all] [--kind street_prop] [--status redo] [--scorer builder]   worst first, with the scorer column
 //   coverage                     scored, ok, unverified, redo, not scored, missing; scores per scorer
@@ -29,18 +34,19 @@ import { buildCatalog, visibility } from '../../tools/reality/catalog.mjs';
 import { LINES, SCORERS, applyScore, setStatus, rows, coverage, redoRequest, openRequests, readJSONL, appendJSONL, recordJudgeScores, normalizeRecord, scorerOf, counts } from '../../tools/reality/scores.mjs';
 import { buildJobs, DAY_VIEWS, NIGHT_VIEWS } from '../../tools/reality/jobs.mjs';
 import { scanGame } from '../../tools/reality/dupes.mjs';
+import { normalizeCriticReport, checkCriticReport, recordCriticScores, reportHash } from '../../tools/reality/rescore.mjs';
 
-import { ROOT, parseArgs, checkCliArgs } from './lib.mjs';
+import { ROOT, PATHS, parseArgs, checkCliArgs } from './lib.mjs';
 
 export const usage = () => { const L = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n'); const end = L.findIndex((l, i) => i > 3 && !l.startsWith('//')); return L.slice(3, end).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'); };
 /** The flags each command reads (P2-137: a wrong flag prints the usage and exits 2) and how many words it takes. */
 export const FLAGS = {
   catalog: [], jobs: [], shoot: ['night', 'day', 'ids'], sheet: ['all', 'shots'],
-  score: [...LINES, 'note', 'task', 'by', 'sheet', 'scorer'], judge: ['check'], scorers: ['write'],
+  score: [...LINES, 'note', 'task', 'by', 'sheet', 'scorer'], judge: ['check'], critic: ['check'], scorers: ['write'],
   list: ['all', 'kind', 'status', 'scorer'], coverage: [], status: ['note'], redo: ['note', 'by'], requests: ['ack', 'task'],
   dupes: ['json'], 'refs-find': ['max'], 'refs-pick': ['from', 'append'], 'refs-add': [],
 };
-const WORDS = { catalog: 0, jobs: 0, shoot: 0, sheet: Infinity, score: 1, judge: 1, scorers: 0, list: 0, coverage: 0, status: 2, redo: 1, requests: 0, dupes: 0, 'refs-find': Infinity, 'refs-pick': 2, 'refs-add': Infinity };
+const WORDS = { catalog: 0, jobs: 0, shoot: 0, sheet: Infinity, score: 1, judge: 1, critic: 1, scorers: 0, list: 0, coverage: 0, status: 2, redo: 1, requests: 0, dupes: 0, 'refs-find': Infinity, 'refs-pick': 2, 'refs-add': Infinity };
 const BOOLEANS = ['all', 'night', 'day', 'check', 'write', 'json', 'append'];
 
 /** Parses and checks a command line: {exit: null, cmd, o} to go on, or {exit, text}. */
@@ -145,7 +151,7 @@ async function main(argv) {
       const id = o._[0];
       if (!id) { console.log(`score <id> --shape n ... (lines: ${LINES.join(', ')})\n\n${usage()}`); return 2; }
       if (o.scorer !== undefined && o.scorer !== 'builder') {
-        const how = { judge: 'node harness/bin/reality.mjs judge <harness/data/judge/<zone>/<date>.json> (judge.mjs record runs it)', critic: 'the critic\'s own record (no reality critic import yet)', owner: 'the owner\'s own words on the Props page (not built yet)' }[o.scorer];
+        const how = { judge: 'node harness/bin/reality.mjs judge <harness/data/judge/<zone>/<date>.json> (judge.mjs record runs it)', critic: 'a verifier or critic report file: node harness/bin/reality.mjs critic <report.md|report.json> (the orchestrator runs it)', owner: 'the owner on the Props page (/props, Score it)' }[o.scorer];
         console.log(`score refused: this command writes builder self scores only (scorer builder, unverified). ${SCORERS.includes(o.scorer) ? `A ${o.scorer} score comes from ${how}.` : `scorer ${o.scorer} is not one of ${SCORERS.join(', ')}.`}`);
         return 2;
       }
@@ -169,6 +175,20 @@ async function main(argv) {
       const report = readJ(file, null);
       const { written, skipped } = importJudge(report, relFile, { check: !!o.check });
       console.log(`${o.check ? 'would record' : 'recorded'} ${written.length} judge scores from ${relFile}${o.check ? '' : ` -> ${path.relative(ROOT, FILES.scores)}`}${written.length ? `: ${written.map((r) => `${r.id} ${r.average}${r.pass ? ' PASS' : ' REDO'}`).join(', ')}` : ''}`);
+      for (const k of skipped) console.log(`  skipped ${k.id}: ${k.why}`);
+      return 0;
+    }
+    case 'critic': {
+      if (!o._[0]) { console.log(`critic <report.md|report.json>\n\n${usage()}`); return 2; }
+      const a = String(o._[0]);
+      const file = path.isAbsolute(a) ? a : fs.existsSync(path.join(ROOT, a)) ? path.join(ROOT, a) : path.resolve(a);
+      if (!fs.existsSync(file)) throw new Error(`critic: no file ${a}`);
+      const relFile = path.relative(fs.realpathSync(ROOT), fs.realpathSync(file)).split(path.sep).join('/');
+      const text = fs.readFileSync(file, 'utf8');
+      let input = text;
+      if (/\.json$/i.test(file)) { try { input = JSON.parse(text); } catch { throw new Error(`critic: ${a} is not JSON`); } }
+      const { rep, rel, written, skipped } = importCritic(input, relFile, { check: !!o.check });
+      console.log(`${o.check ? 'would record' : 'recorded'} ${written.length} critic scores (${rep.role} ${rep.task} at ${rep.commit.slice(0, 7)}) from ${relFile}${written.length && !o.check ? ` -> ${path.relative(ROOT, FILES.scores)}, kept as ${rel}` : ''}${written.length ? `: ${written.map((r) => `${r.id} ${r.average}${r.pass ? ' PASS' : ' REDO'}`).join(', ')}` : ''}`);
       for (const k of skipped) console.log(`  skipped ${k.id}: ${k.why}`);
       return 0;
     }
@@ -272,6 +292,41 @@ export function importJudge(report, rel, { check = false } = {}) {
   const r = recordJudgeScores(data, report, { rel: String(rel).split(path.sep).join('/'), refsOf: (id) => (refs[id] || []).map((x) => x.file), sheetOf });
   if (!check && r.written.length) writeJ(FILES.scores, data);
   return r;
+}
+
+const git = (...a) => spawnSync('git', a, { cwd: ROOT, encoding: 'utf8' });
+
+/** Records a verifier or critic report (P2-260; input: the markdown text or the parsed JSON, from: its path) into
+ * harness/data/reality_scores.json as scorer critic, after the guards of checkCriticReport against this repo (the task
+ * in the backlog, the commit holding the task's work), and keeps the report as harness/data/critic/<task>/<date>.json.
+ * check: nothing written. Throws "critic report refused: ..." on a refused or repeated report. */
+export function importCritic(input, from, { check = false, today = new Date().toISOString().slice(0, 10) } = {}) {
+  const rep = normalizeCriticReport(input);
+  const tasks = readJ(PATHS.backlog, { tasks: [] }).tasks || [];
+  const commitOf = (c) => { const r = git('rev-parse', '--verify', '--quiet', `${c}^{commit}`); return r.status === 0 ? r.stdout.trim() : null; };
+  const holdsTask = (sha, task) => (git('log', '--format=%s', '-n', '2000', sha).stdout || '').split('\n').some((s) => s.startsWith(`[${task}]`));
+  const bad = checkCriticReport(rep, { taskExists: (id) => tasks.some((t) => t.id === id), commitOf, holdsTask, today });
+  if (bad.length) throw new Error(`critic report refused: ${bad.join('; ')}`);
+  const sha = commitOf(rep.commit);
+  const date = (rep.date || today).slice(0, 10);
+  const dir = path.join(ROOT, 'harness', 'data', 'critic', rep.task);
+  const hash = reportHash(rep);
+  const kept = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => n.endsWith('.json')).sort() : [];
+  const same = kept.find((n) => readJ(path.join(dir, n), {}).hash === hash);
+  if (same) throw new Error(`critic report refused: already recorded in harness/data/critic/${rep.task}/${same}`);
+  let name = `${date}.json`;
+  for (let n = 2; kept.includes(name); n++) name = `${date}_${n}.json`;
+  const rel = `harness/data/critic/${rep.task}/${name}`;
+  const data = scores();
+  const catalogIds = new Set([...(readJ(FILES.catalog, { entries: [] }).entries || []).map((e) => e.id), ...(data.objects || []).map((x) => x.id), ...(readJ(path.join(ROOT, 'harness', 'data', 'asset_library.json'), { kinds: [] }).kinds || []).map((k) => k.id)]);
+  const refs = readJ(FILES.refs, { refs: {} }).refs || {};
+  const r = recordCriticScores(data, { ...rep, date }, { rel, sha, known: (id) => catalogIds.has(id), refsOf: (id) => (refs[id] || []).map((x) => x.file), today });
+  if (!check && r.written.length) {
+    fs.mkdirSync(dir, { recursive: true });
+    writeJ(path.join(ROOT, rel), { _doc: 'Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.', role: rep.role, task: rep.task, commit: rep.commit, sha, date, hash, from, imported: new Date().toISOString(), recorded: r.written.map((x) => x.id), skipped: r.skipped, objects: rep.objects });
+    writeJ(FILES.scores, data);
+  }
+  return { rep, rel, ...r };
 }
 
 if (process.argv[1] && fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url))) {
