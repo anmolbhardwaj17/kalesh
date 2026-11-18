@@ -1936,3 +1936,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 16:32 mentor message mmwm0ijzg handled (triage answer): Now: P2-137 (only judge scores count). Then P2-139, P2-121, then the golden street chain.
 - 2026-11-18 16:34 mentor message mmwm0jvsf handled (triage answer): It was built and merged (PR 183); the 4488 dashboard was an old process from 17 Nov. Restarted it, the References tab works now.
 - 2026-11-18 16:47 mentor message mmwm11g8k handled (triage answer): Right now: P2-137 final checks, so only judge, critic or owner scores count. Then P2-139, P2-121 and the golden street.
+- 2026-11-18 16:51 [P2-137] done: Scorer recorded per score; only critic, judge and owner count (tests: builder 9 is not a pass, judge 9 is); 46 builder entries now unverified, 9 RL-01 judge scores imported (all redo); Props page scorer chip, filter and counts (shot read); refusals exit 2; npm test 1840, Godot 247, quick 13/13. PR 189.
