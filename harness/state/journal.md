@@ -1968,3 +1968,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 19:30 mentor message mmwm6uqlh handled (triage answer): Rebake done at 19:21; it is on npm test now, then quick and its report: about 30 to 60 min if nothing fails.
 - 2026-11-18 19:31 [P2-139] done: Entrance exam built and passed at the owner's bar (85 percent of complaints by meaning, 80 percent of photos, every miss listed): run 3 packet 2026-11-18_3, 53 of 60 caught (88 percent), 72 of 72 real Delhi photos passed; 7 misses listed and folded into look-judge.md, so the judge reruns the exam before P2-165 (zones.mjs final refuses until then). Owner rules: old frames out, grading by meaning, scope-aware later findings. Tests 87, npm test 1889, Godot 247, quick 13/13. PR 190.
 - 2026-11-18 20:08 [P2-150] model: opus
+- 2026-11-18 20:08 [P2-150] start (attempt 1): Asset intake gate: nothing enters the game without passing its spec
