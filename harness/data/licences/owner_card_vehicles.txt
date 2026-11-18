@@ -1,0 +1,12 @@
+Owner card contract for vehicle models (P2-154, licence record owner_card_vehicles).
+Terms file: harness/requests/assets.json (the dashboard cards; managed with node harness/bin/assets.mjs)
+Read: 2026-11-18
+Rule: owner 2026-11-17 (decisions.md "Asset sources follow the quality bar, not the method"): the owner gives only vehicles, the player and hero characters.
+
+What the contract says:
+1. The owner finds or makes the model as the card says and uploads it on its dashboard card.
+2. The card names the allowed origins: a Sketchfab download filtered to licence CC0 or CC-BY, the free section of CGTrader or TurboSquid (royalty free), or the owner's own AI image-to-3D output with commercial use.
+3. The file does not enter the game until tools/assets/intake.mjs (P2-150) passes it, and intake refuses a model with no licence: the exact licence of the file (and the author for CC-BY) is written into its intake record.
+
+Card text of model_veh_splendor (verbatim, 2026-11-14):
+Hero Splendor motorcycle. Where to find it: Sketchfab with the Downloadable filter and license CC0 or CC-BY; or CGTrader or TurboSquid free section; or AI image-to-3D from a clean side view and a three-quarter view image. Spec: GLB preferred (FBX fine). Real scale in metres. 10k to 25k triangles for traffic (heavier is fine, we simplify; skip anything above 2 million triangles or blobby scans). PBR textures. Separate wheels if possible. Logos are fine, we remove them.

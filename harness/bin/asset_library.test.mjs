@@ -49,7 +49,9 @@ describe('library from the real catalog', () => {
       expect(k.stateReason.length).toBeGreaterThan(0);
     }
     const committed = readJ(path.join(REPO, 'harness', 'data', 'asset_library.json'));
-    expect(committed.count).toBe(CATALOG.entries.length);
+    // the catalog kinds plus the kinds added by hand (P2-154 added the golden street kinds the game does not draw yet)
+    expect(committed.count).toBe(committed.kinds.length);
+    expect(committed.kinds.filter((k) => k.origin === 'catalog').length).toBe(CATALOG.entries.length);
     expect(validateLibrary(committed, { catalog: CATALOG, materialIds: MATS })).toEqual([]);
   });
   it('a builder score is never verified and never a pass (P2-137); only judge, critic or owner scores are verified', () => {

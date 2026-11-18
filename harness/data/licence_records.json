@@ -1,0 +1,30 @@
+{
+  "_doc": "Licence records (P2-154, system audit S1): one row per licence that a planned or current non-code asset source uses. id, library, licence (the exact string a plan or intake carries), url (the licence page, or the repo file that holds the terms), legal (the legal code), fetched (the date the page was read), saved (a copy of the page in the repo, harness/data/licences/), sha256 (of the saved copy; asset_library.mjs check refuses a changed copy), sources (the asset library sources it covers), note. A plan in harness/data/asset_library.json whose source is not our own code must name one of these (harness/bin/asset_plan_lib.mjs). Code made in this repo carries 'own code (project)' and needs no record.",
+  "version": 1,
+  "records": [
+    {
+      "id": "polyhaven_cc0",
+      "library": "Poly Haven (polyhaven.com)",
+      "licence": "CC0-1.0",
+      "url": "https://polyhaven.com/license",
+      "legal": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "fetched": "2026-11-18",
+      "saved": "harness/data/licences/polyhaven_license.txt",
+      "sha256": "345c87ad43ab9f23d96bdd8cd3d70243e68b3f066ebe1a86163385d5ec9e04e3",
+      "sources": ["cc0_library"],
+      "note": "Every asset on Poly Haven (HDRIs, textures, 3D models) is CC0: any use, commercial too, no credit needed. The asset page (https://polyhaven.com/a/<id>) and the API record (https://api.polyhaven.com/info/<id>) name the authors."
+    },
+    {
+      "id": "owner_card_vehicles",
+      "library": "Owner upload through a dashboard card",
+      "licence": "owner card contract: the file's own licence is written at intake (P2-150)",
+      "url": "harness/requests/assets.json",
+      "legal": null,
+      "fetched": "2026-11-18",
+      "saved": "harness/data/licences/owner_card_vehicles.txt",
+      "sha256": "61417df19b453d72cb2915f5ec80c495448fa5fd2051e55e10a24bddd92675d9",
+      "sources": ["owner_upload"],
+      "note": "Vehicles, the player and hero characters only (owner 2026-11-17). The card names the allowed origins (CC0 or CC-BY download, a royalty-free free section, or the owner's own AI image-to-3D output); tools/assets/intake.mjs refuses a model with no licence."
+    }
+  ]
+}
