@@ -1,0 +1,30 @@
+{
+  "kind": "cc_lamp_heritage",
+  "class": "hard_surface",
+  "original": "cc_lamp_heritage.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/cc_lamp_heritage/cc_lamp_heritage.glb"
+  ],
+  "sha256": "57a565e2b2e6a7248ab2cca16d45d943aaf5e58c2eca5800fc808b43f9fe4c28",
+  "measured": {
+    "tris": [
+      1722,
+      380,
+      152
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "metal_painted_dark",
+      "emit_lamp_head"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-11-18T19:14:20.352Z",
+  "report": "harness/reports/intake/cc_lamp_heritage.json"
+}

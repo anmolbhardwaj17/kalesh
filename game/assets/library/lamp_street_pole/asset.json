@@ -1,0 +1,30 @@
+{
+  "kind": "lamp_street_pole",
+  "class": "hard_surface",
+  "original": "lamp_street_pole.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/lamp_street_pole/lamp_street_pole.glb"
+  ],
+  "sha256": "c43cd25dae48ef0ca4bc8c7b79c786c1b63dd34c80f74fb6f4b20aa04be64266",
+  "measured": {
+    "tris": [
+      252,
+      110,
+      24
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "metal_galvanised",
+      "emit_lamp_head"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-11-18T19:14:22.022Z",
+  "report": "harness/reports/intake/lamp_street_pole.json"
+}

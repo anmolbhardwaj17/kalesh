@@ -61,6 +61,10 @@ func hard_edges(uses: Array, mats: Array, edge_m: float, cam_pos: Vector3) -> Ar
 		var mesh: Mesh = u.mesh
 		if seen.has(mesh) or not (mesh is ArrayMesh) or String(gi.name).begins_with("ground_roads_"):
 			continue
+		# a far level of a prop is not drawn this near (its visibility range starts further out, P2-155): its edges
+		# are not in the view
+		if gi.visibility_range_begin > 0.0 and float(u.dist) < gi.visibility_range_begin - gi.visibility_range_begin_margin:
+			continue
 		var m: Material = mats[u.surfaces[0]].material
 		var d := Lib.describe(m)
 		if str(d.get("exempt", "")) != "" or str(d.id) == "facade_shell" or str(d.get("class", "")) in ["foliage", "vehicle", "character", "glass", "overlay", "emitter", "paint", "grass", "water"]:

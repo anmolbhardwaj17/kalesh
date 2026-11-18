@@ -1,0 +1,30 @@
+{
+  "kind": "veg_median_shrub",
+  "class": "organic",
+  "original": "veg_median_shrub.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project); leaf and bark images CC0-1.0 (Poly Haven shrub_02 and pachira_aquatica_01)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/veg_median_shrub/veg_median_shrub.glb"
+  ],
+  "sha256": "9b3821a98351bce5b918d830fa29f1e51183aaf6c22a4869d81a7d3e89f36721",
+  "measured": {
+    "tris": [
+      1072,
+      256,
+      6
+    ],
+    "texelDensity": 2378,
+    "materials": [
+      "bark_scan",
+      "foliage_scan"
+    ],
+    "collision": "none",
+    "scale": 1
+  },
+  "date": "2026-11-18T19:14:20.068Z",
+  "report": "harness/reports/intake/veg_median_shrub.json"
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "plot_barricade",
+  "class": "hard_surface",
+  "original": "plot_barricade.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/plot_barricade/plot_barricade.glb"
+  ],
+  "sha256": "804d546a50d6f958856faa00b16f29b7406bd2f36598f3c429f8960eb706ee66",
+  "measured": {
+    "tris": [
+      350,
+      210,
+      84
+    ],
+    "texelDensity": 539,
+    "materials": [
+      "metal_painted",
+      "print_sign"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-18T19:14:21.469Z",
+  "report": "harness/reports/intake/plot_barricade.json"
+}

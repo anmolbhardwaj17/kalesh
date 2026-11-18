@@ -1,0 +1,30 @@
+{
+  "kind": "cc_median_fence",
+  "class": "parametric",
+  "original": "cc_median_fence.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_parametric",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/cc_median_fence/cc_median_fence.glb"
+  ],
+  "sha256": "e8b35e7acaa57eacb8ad0abab752926dcb483f03f78c8148835bc161e48eb255",
+  "measured": {
+    "tris": [
+      116,
+      18,
+      14
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "metal_painted",
+      "plot_fence"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-18T19:14:19.792Z",
+  "report": "harness/reports/intake/cc_median_fence.json"
+}

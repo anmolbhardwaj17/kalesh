@@ -28,7 +28,14 @@ const poses = params.poses || [
   { id: 'busiest_40m', tp: [1093.5, 222.2, -4316.2], pos: [1120, 262, -4280], target: [1090, 222, -4320] },
   { id: 'chandni_street', tp: [982.0, 223.3, -4321.0], pos: [992.2, 224.9, -4323.3], target: [939.9, 226.7, -4322.1] },
 ];
-await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
+// P2-155: params.scene runs the same A/B in a scene with no streamed city (the props test street, scene `props`):
+// it loads that scene and the poses need no teleport
+const SCENE = params.scene || null;
+if (SCENE) {
+  await D.load(SCENE);
+  await S.until(() => D.state().scene === SCENE, { sim: 20, label: `the ${SCENE} scene is loaded` });
+  await D.hud(false);
+} else await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
 const next = (n, f) => {
   if (!(f > 0)) return Math.round(n * 1.5);
   if (f < 12) return Math.round(n * Math.min(3, Math.max(1.5, 15 / f)));
@@ -69,15 +76,17 @@ const measureRef = async () => {
 const out = { ballastN: n, pairsAsked: PAIRS, perfWindow: { limit: PW.config.quietLoad, refBallastN: REF_N, refKey: PW.config.refKey, quietRefMs: PW.config.quietRefMs, clean: true, poses: {} }, poses: {} };
 const problems = [];
 for (const p of poses) {
-  await D.teleport(p.tp);
-  await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 20, label: `${p.id}: tiles attached` });
+  if (!SCENE) {
+    await D.teleport(p.tp);
+    await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 20, label: `${p.id}: tiles attached` });
+  }
   // P2-054: the vehicle cost runs this with traffic (params.traffic {count, radius, seed}) put down round the pose and
   // layers ['Agent*'] (the traffic bodies)
   if (params.traffic) await D.traffic('start', { ...params.traffic, at: [p.tp[0], p.tp[2]] });
   await D.setCamera({ pos: p.pos, target: p.target });
   await S.waitSim(2);
   const plain = await D.perf(1000);
-  const b = D.state().world.buildings;
+  const b = D.state().world ? D.state().world.buildings : null;
   const quiet = await PW.waitQuiet();
   S.log(`${p.id}: perf window ${PW.text(quiet)}`);
   const loads = [quiet.load];

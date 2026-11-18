@@ -130,10 +130,13 @@ export function judgeIntake(kind, measure, { meta = {}, map = {}, materialIds = 
   const warnings = [];
   const row = (check, ok, value, limit, why = []) => checks.push({ check, ok, value, limit, why });
   const spec = kind.spec || {};
-  if (kind.class === 'parametric') {
-    row('class', false, kind.class, 'not parametric', ['a parametric kind is built from the map data in code (asset_library.mjs table), never imported']);
+  // a parametric kind is built from its data in code (a bed outline, a plot edge); only its repeating module, one bay
+  // of `spec.bay.lengthM`, may come in as a model, and is judged like a prop with the bay's budget (P2-155)
+  if (kind.class === 'parametric' && !(spec.bay && Array.isArray(spec.tris))) {
+    row('class', false, kind.class, 'not parametric', ['a parametric kind is built from the map data in code (asset_library.mjs table), never imported; only its bay module (spec.bay with its triangle budget) may be']);
     return finish(kind, checks, warnings, null, null, null);
   }
+  if (kind.class === 'parametric') warnings.push(`parametric: judged as its bay module of ${spec.bay.lengthM} m; the game lays the bays along the kind's data`);
   const s = summarize(measure);
   const lic = licenceCheck(kind, meta);
   row('licence', lic.problems.length === 0, { licence: meta.licence || null, source: lic.source, url: meta.url || null }, 'licence recorded; source allowed for the class', lic.problems);

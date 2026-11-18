@@ -63,6 +63,30 @@
     ],
     "plot_barricade": [
       {
+        "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+        "date": "2026-11-14",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0,
+          0.4,
+          0.3,
+          0.65
+        ],
+        "task": "P2-155"
+      },
+      {
+        "file": "harness/design/reference/reality/plot_barricade/01.jpg",
+        "date": "2017-09-16",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Wikimedia Commons \"Delhi Police's Barricade\", CC BY-SA 3.0",
+        "task": "P2-155"
+      },
+      {
         "file": "harness/design/reference/reality/plot_barricade/00.jpg",
         "url": "https://commons.wikimedia.org/wiki/File:Graffiti_on_police_barricades_no_nrc_caa_road_blocked_for_protesters_who_have_been_sitting_for_over_three_weeks_in_background_New_Delhi_7_Jan_2020.jpg",
         "date": "2020-01-07",
@@ -70,15 +94,6 @@
         "author": "DiplomatTesterMan",
         "lic": "CC BY-SA 4.0",
         "title": "Graffiti on police barricades no nrc caa road blocked for protesters who have been sitting for over three weeks in background New Delhi 7 Jan 2020.jpg"
-      },
-      {
-        "file": "harness/design/reference/reality/plot_barricade/01.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Delhi_Police%27s_Barricade.jpeg",
-        "date": "2017-09-16",
-        "basis": "upload",
-        "author": "Sidheeq",
-        "lic": "CC BY-SA 3.0",
-        "title": "Delhi Police's Barricade.jpeg"
       }
     ],
     "plot_bench": [
@@ -413,6 +428,36 @@
     ],
     "wall_railing": [
       {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 02, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0,
+          0.4,
+          1,
+          0.72
+        ],
+        "task": "P2-155"
+      },
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 06, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.3,
+          0.5,
+          1,
+          0.75
+        ],
+        "task": "P2-155"
+      },
+      {
         "file": "harness/design/reference/reality/wall_railing/06.jpg",
         "url": "https://commons.wikimedia.org/wiki/File:The_ruins_of_Feroz_Shah_Kotla_at_Delhi_32.jpg",
         "date": "2017-09-11",
@@ -429,15 +474,6 @@
         "author": "Tarun Bhardwaj",
         "lic": "CC BY-SA 4.0",
         "title": "Qutub Minar Close View.jpg"
-      },
-      {
-        "file": "harness/design/reference/reality/wall_railing/04.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Delhi_Gate_Delhi.jpg",
-        "date": "2017-09-13",
-        "basis": "exif",
-        "author": "Bibek Raj Pandeya",
-        "lic": "CC BY-SA 4.0",
-        "title": "Delhi Gate Delhi.jpg"
       }
     ],
     "wall_chain": [
@@ -549,6 +585,36 @@
     ],
     "lamp_street_pole": [
       {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_160.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 01, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.3,
+          0,
+          0.5,
+          0.45
+        ],
+        "task": "P2-155"
+      },
+      {
+        "file": "harness/design/target/PD-01/day_p2_lahori-gate-forecourt.jpg",
+        "date": "2023-11-29",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "target board PD-01 \"Lahori Gate forecourt\", CC BY-SA 4.0",
+        "crop": [
+          0.82,
+          0.1,
+          1,
+          0.6
+        ],
+        "task": "P2-155"
+      },
+      {
         "file": "harness/design/reference/reality/lamp_street_pole/00.jpg",
         "url": "https://commons.wikimedia.org/wiki/File:Karaikudi_-_Madurai_Road.jpg",
         "date": "2026-10-14",
@@ -565,15 +631,6 @@
         "author": "HEadlot7",
         "lic": "CC BY-SA 4.0",
         "title": "Twilight over Coastal Bridge with Cloudscape and Streetlights.jpg"
-      },
-      {
-        "file": "harness/design/reference/reality/lamp_street_pole/06.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Street_Lamp_2.jpg",
-        "date": "2025-02-07",
-        "basis": "exif",
-        "author": "Ankurpandey2115",
-        "lic": "CC BY 4.0",
-        "title": "Street Lamp 2.jpg"
       }
     ],
     "kit_shop": [
@@ -1047,6 +1104,315 @@
         "author": "Oleg Yunakov",
         "lic": "CC BY-SA 4.0",
         "title": "Hyderabad Traffic Police booth.jpg"
+      }
+    ],
+    "cc_bollard_octagonal": [
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+        "date": "2026-11-14",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.62,
+          0.62,
+          0.92,
+          1
+        ],
+        "task": "P2-155"
+      },
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg",
+        "date": "2026-11-18",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 07, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0,
+          0.45,
+          0.5,
+          0.95
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "cc_jaali_screen": [
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+        "date": "2026-11-14",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.5,
+          0.45,
+          0.82,
+          0.75
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "cc_planter_terracotta": [
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/09_2026-11-18_159.jpg",
+        "date": "2026-11-18",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 09, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.25,
+          0.62,
+          0.95,
+          1
+        ],
+        "task": "P2-155"
+      },
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+        "date": "2026-11-14",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.7,
+          0.55,
+          0.92,
+          0.82
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "veg_planter_sapling": [
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/09_2026-11-18_159.jpg",
+        "date": "2026-11-18",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 09, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.3,
+          0.3,
+          0.9,
+          0.75
+        ],
+        "task": "P2-155"
+      },
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+        "date": "2026-11-14",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.78,
+          0.25,
+          1,
+          0.75
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "cc_median_fence": [
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+        "date": "2026-11-14",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 03, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.2,
+          0.6,
+          0.8,
+          1
+        ],
+        "task": "P2-155"
+      },
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg",
+        "date": "2026-11-18",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 06, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.35,
+          0.3,
+          0.75,
+          0.8
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "veg_median_shrub": [
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+        "date": "2026-11-14",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 03, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.2,
+          0.7,
+          0.75,
+          1
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "cc_lamp_heritage": [
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/01_sandstone_street_sisganj_day.jpg",
+        "date": "2026-11-14",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 01, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.1,
+          0.2,
+          0.34,
+          1
+        ],
+        "task": "P2-155"
+      },
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/02_night_lit_street.jpg",
+        "date": "2026-11-14",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 02, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.3,
+          0.6,
+          0.6,
+          1
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "cc_kiosk_sandstone": [
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+        "date": "2026-11-14",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 03, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.72,
+          0.35,
+          0.95,
+          0.7
+        ],
+        "task": "P2-155"
+      },
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg",
+        "date": "2026-11-18",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 07, Chandni Chowk (current per the owner; local only)",
+        "crop": [
+          0.55,
+          0.3,
+          1,
+          0.75
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "bollard_striped": [
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 03, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0,
+          0.5,
+          0.35,
+          0.75
+        ],
+        "task": "P2-155"
+      },
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 05, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.45,
+          0.55,
+          0.85,
+          0.78
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "road_bollard": [
+      {
+        "file": "harness/design/reference/reality/wall_chain/03.jpg",
+        "date": "2023-08-13",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Wikimedia Commons \"Kartavya Path 2\", CC BY-SA 4.0",
+        "crop": [
+          0,
+          0.45,
+          1,
+          1
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "barricade_water_red": [
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 03, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.4,
+          0.5,
+          0.75,
+          0.78
+        ],
+        "task": "P2-155"
+      }
+    ],
+    "road_sign": [
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 02, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.58,
+          0.3,
+          0.85,
+          0.58
+        ],
+        "task": "P2-155"
       }
     ]
   }

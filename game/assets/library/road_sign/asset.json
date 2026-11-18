@@ -1,0 +1,30 @@
+{
+  "kind": "road_sign",
+  "class": "hard_surface",
+  "original": "road_sign.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/road_sign/road_sign.glb"
+  ],
+  "sha256": "074262118de91f8f653904eae24331c2a200f6339fa0ddcac569f43ed55c19fc",
+  "measured": {
+    "tris": [
+      136,
+      72,
+      40
+    ],
+    "texelDensity": 569,
+    "materials": [
+      "metal_galvanised",
+      "print_sign"
+    ],
+    "collision": "convex",
+    "scale": 1
+  },
+  "date": "2026-11-18T19:14:22.586Z",
+  "report": "harness/reports/intake/road_sign.json"
+}

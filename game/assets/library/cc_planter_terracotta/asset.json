@@ -1,0 +1,31 @@
+{
+  "kind": "cc_planter_terracotta",
+  "class": "hard_surface",
+  "original": "cc_planter_terracotta.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/cc_planter_terracotta/cc_planter_terracotta.glb"
+  ],
+  "sha256": "4a075a5a494c3b69e17d28bd9ba4affd688d9d2538cb9fca41f41e272bd7e492",
+  "measured": {
+    "tris": [
+      1066,
+      314,
+      82
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "kit_stone",
+      "terracotta",
+      "ground_earth"
+    ],
+    "collision": "convex",
+    "scale": 1
+  },
+  "date": "2026-11-18T19:14:19.514Z",
+  "report": "harness/reports/intake/cc_planter_terracotta.json"
+}

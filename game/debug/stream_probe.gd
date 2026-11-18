@@ -117,10 +117,13 @@ func _exit_tree() -> void:
 ## The hook: {ok, result} or {ok = false, error}.
 func hook(a: Array) -> Dictionary:
 	var city := get_tree().get_first_node_in_group("world_stream")
-	if city == null:
-		return {"ok": false, "error": "stream: no streamed city in this scene (start the game with --tiles=test or --tiles=full)"}
 	var cmd := str(a[0]) if a.size() > 0 else "info"
 	var o: Dictionary = a[1] if a.size() > 1 and a[1] is Dictionary else {}
+	# P2-155: the layers A/B also works in a scene with no streamed city (the props test street): on the scene itself
+	if city == null and cmd == "layers" and get_tree().current_scene != null:
+		return {"ok": true, "result": StreamLayers.apply(get_tree().current_scene, o)}
+	if city == null:
+		return {"ok": false, "error": "stream: no streamed city in this scene (start the game with --tiles=test or --tiles=full)"}
 	match cmd:
 		"info":
 			var out: Dictionary = city.info()

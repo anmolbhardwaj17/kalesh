@@ -75,6 +75,11 @@
       "surface": {"kind": 6, "tone": "#ffffff", "tone2": "#cfc8bc", "rough": 0.97, "wear": 0.6, "contact": 0, "use_color": 1}},
     "kit_glass": {"class": "glass", "family": "lib_surface", "detail": "procedural", "depth": "bump", "rough": true, "wear": ["edge", "dust", "variation"],
       "surface": {"kind": 9, "tone": "#ffffff", "tone2": "#8f8c84", "rough": 0.12, "wear": 0.25, "contact": 0, "use_color": 1}},
+    "terracotta": {"class": "ceramic", "family": "lib_surface", "detail": "procedural", "depth": "bump", "rough": true, "wear": ["contact", "edge", "streak", "dust", "stain", "variation"],
+      "surface": {"kind": 3, "tone": "#8c4c36", "tone2": "#ad8370", "rough": 0.9, "wear": 0.55, "contact": 1}},
+    "foliage_scan": {"class": "foliage", "family": "foliage_scan", "detail": "both", "depth": "geometry", "rough": true, "wear": ["variation", "dust"]},
+    "bark_scan": {"class": "foliage", "family": "foliage_scan", "detail": "both", "depth": "geometry", "rough": true, "wear": ["variation", "dust", "contact"]},
+    "print_sign": {"class": "paint", "family": "lib_print", "detail": "both", "depth": "bump", "rough": true, "wear": ["edge", "streak", "dust", "stain", "variation"]},
 
     "facade_module": {"class": "facade", "family": "kit_b", "detail": "both", "depth": "geometry", "rough": true, "wear": ["contact", "streak", "dust", "stain", "variation"]},
     "facade_close": {"class": "fitting", "family": "kit_surf_b", "detail": "image", "depth": "bump", "rough": true, "wear": ["stain", "variation"]},
@@ -109,6 +114,8 @@
   },
   "shaders": {
     "res://render/materials/lib_surface.gdshader": {"meta": "lib_id"},
+    "res://render/materials/lib_print.gdshader": "print_sign",
+    "res://world/props/foliage_scan.gdshader": "foliage_scan",
     "res://render/shaders/road_b.gdshader": {"param": "surface", "ids": {"0": "road_asphalt", "1": "road_parking", "2": "road_gore", "3": "road_joint", "4": "road_marking", "5": "road_kerb", "6": "road_median_top"}},
     "res://world/plots/ground_cover.gdshader": {"param": "surface", "ids": {"0": "ground_open", "1": "ground_forecourt", "2": "ground_footway"}},
     "res://world/vegetation/lawn.gdshader": "ground_lawn",

@@ -1,0 +1,60 @@
+## Red sandstone jaali screen of the Chowk (P2-155, plan PD-01 no. 2; owner photo 05, 2026-11-14): a pierced stone
+## lattice 1.06 by 0.82 m and 7 cm thick between two posts with caps, a top rail with a small moulding, a bottom rail
+## and a plinth block; 1.3 m wide and 1.25 m tall in all. The lattice is cut as real holes at level 0 (a four point
+## star and an octagon in turn, the geometric jaali of the Chowk screens), diamonds at level 1, solid past 60 m. The
+## Chowk's sandstone as the bollards (kit_stone tinted), chamfered arrises, the library's edge wear and foot grime.
+extends RefCounted
+
+const PM := preload("res://world/props/prop_mesh.gd")
+const SOURCE := "code_model"
+const LOD_M := [22.0, 60.0, 150.0]
+const SHADOW := [true, true, false]
+const OPTS := {"kit_stone": {"piece": [3.0, 3.0], "wear": 0.45, "contact": 1}}
+const COLLISION := {"shape": "box", "size": [1.3, 1.25, 0.22], "centre": [0.0, 0.625, 0.0]}
+const STONE := Color("#a96752")
+const COLS := 6
+const ROWS := 4
+const X0 := -0.53
+const X1 := 0.53
+const Y0 := 0.24
+const Y1 := 1.06
+const T := 0.07
+
+
+static func build(lod: int) -> PM:
+	var m := PM.new()
+	m.use("kit_stone", STONE)
+	var e := 0.012 if lod == 0 else 0.0
+	# plinth, posts with caps, the rails and the moulding
+	m.box(Vector3(-0.65, 0.0, -0.11), Vector3(0.65, 0.18, 0.11), e)
+	for sx in [-1.0, 1.0]:
+		m.box(Vector3(sx * 0.59 - 0.06, 0.18, -0.06), Vector3(sx * 0.59 + 0.06, 1.2, 0.06), e * 0.8)
+		m.box(Vector3(sx * 0.59 - 0.075, 1.2, -0.075), Vector3(sx * 0.59 + 0.075, 1.25, 0.075), e * 0.8)
+	m.box(Vector3(X0, 0.18, -0.045), Vector3(X1, Y0, 0.045), e * 0.6)
+	m.box(Vector3(X0, Y1, -0.045), Vector3(X1, Y1 + 0.07, 0.045), e * 0.6)
+	if lod < 2:
+		m.box(Vector3(X0 - 0.005, Y1 + 0.07, -0.05), Vector3(X1 + 0.005, Y1 + 0.09, 0.05), e * 0.5)
+	var cell := Vector2((X1 - X0) / COLS, (Y1 - Y0) / ROWS)
+	if lod == 2:
+		m.box(Vector3(X0, Y0, -T * 0.5), Vector3(X1, Y1, T * 0.5))
+		return m
+	var hole := func(i: int, j: int) -> PackedVector2Array:
+		var c := Vector2(X0 + (i + 0.5) * cell.x, Y0 + (j + 0.5) * cell.y)
+		var out := PackedVector2Array()
+		if lod == 1:
+			for k in 4:
+				var a := PI * 0.5 * k
+				out.append(c + Vector2(cos(a) * cell.x * 0.36, sin(a) * cell.y * 0.36))
+			return out
+		# a four point star and an octagon in turn (both eight points, so every cell has the same ring)
+		var starry := (i + j) % 2 == 0
+		for k in 8:
+			var a := PI * 0.25 * k
+			var r := 0.4 if k % 2 == 0 else 0.2
+			if not starry:
+				a += PI / 8.0
+				r = 0.3
+			out.append(c + Vector2(cos(a) * cell.x * r, sin(a) * cell.y * r))
+		return out
+	m.pierced(Vector2(X0, Y0), cell, COLS, ROWS, -T * 0.5, T, hole)
+	return m

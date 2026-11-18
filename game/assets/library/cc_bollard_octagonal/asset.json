@@ -1,0 +1,29 @@
+{
+  "kind": "cc_bollard_octagonal",
+  "class": "hard_surface",
+  "original": "cc_bollard_octagonal.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/cc_bollard_octagonal/cc_bollard_octagonal.glb"
+  ],
+  "sha256": "fc8799955483825561415af1be9f145b01453893b19575379efd2e25e2aa4b14",
+  "measured": {
+    "tris": [
+      392,
+      124,
+      40
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "kit_stone"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-11-18T19:14:18.949Z",
+  "report": "harness/reports/intake/cc_bollard_octagonal.json"
+}

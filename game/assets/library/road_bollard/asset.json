@@ -1,0 +1,30 @@
+{
+  "kind": "road_bollard",
+  "class": "hard_surface",
+  "original": "road_bollard.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/road_bollard/road_bollard.glb"
+  ],
+  "sha256": "d51bcd1cbd5103c63e43b7f157118a6f33299034df3f69479741e91f70f7a801",
+  "measured": {
+    "tris": [
+      354,
+      98,
+      30
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "metal_galvanised",
+      "kit_paint"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-11-18T19:14:21.188Z",
+  "report": "harness/reports/intake/road_bollard.json"
+}

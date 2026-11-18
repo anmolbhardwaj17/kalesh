@@ -55,7 +55,16 @@ export async function makeSheet({ entry, rec, refs = [], shots, out, root }) {
       const rh = Math.floor(gameH / rows);
       const f = path.isAbsolute(r.file) ? r.file : path.join(root, r.file);
       const capH = 34;
-      const img = fs.existsSync(f) ? await sharp(f).resize(rw, rh - capH, { fit: 'cover' }).toBuffer() : await sharp({ create: { width: rw, height: rh - capH, channels: 3, background: '#333' } }).png().toBuffer();
+      // a reference row may name the part of its photo that shows the object (crop: x0, y0, x1, y1 in 0..1, P2-155)
+      let src = f;
+      if (fs.existsSync(f) && Array.isArray(r.crop) && r.crop.length === 4) {
+        const m = await sharp(f).metadata();
+        const [x0, y0, x1, y1] = r.crop;
+        const left = Math.round(x0 * m.width);
+        const topPx = Math.round(y0 * m.height);
+        src = await sharp(f).extract({ left, top: topPx, width: Math.max(1, Math.min(m.width - left, Math.round((x1 - x0) * m.width))), height: Math.max(1, Math.min(m.height - topPx, Math.round((y1 - y0) * m.height))) }).toBuffer();
+      }
+      const img = fs.existsSync(f) ? await sharp(src).resize(rw, rh - capH, { fit: 'cover' }).toBuffer() : await sharp({ create: { width: rw, height: rh - capH, channels: 3, background: '#333' } }).png().toBuffer();
       const cap = text(rw, capH, [{ t: `real: ${(r.title || '').slice(0, two ? 34 : 70)}`, size: 11 }, { t: `${r.date || 'date ?'}${r.basis === 'upload' ? ' (uploaded)' : ''}, ${r.author || ''}, ${r.lic || ''}`.slice(0, two ? 46 : 90), size: 10, color: '#aaa' }], { bg: '#1d2a1d', size: 10 });
       const x = col * rw;
       const y = top + row * rh;
