@@ -2067,3 +2067,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 04:22 grey test sign-off recorded: yes, sign off the grey stage: I sign the final map
 - 2026-11-19 04:23 replan RP-20 from note mmwmpvjrb: applied: Grey stage signed off; partials carried by P2-234
 - 2026-11-19 04:23 mentor message mmwmpvjrb handled (triage direction): Grey stage signed off in your words; the five partials' leftovers stay on P2-234; the grey card leaves Overview.
+- 2026-11-19 04:23 [P2-263] added: Stage panel: tasks carried to another task leave the stage (grey stage retires) (type tooling)
