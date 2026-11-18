@@ -2047,3 +2047,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 01:46 replan RP-16 from note mmwmkahr5: applied: P2-260 acceptance: Props page sorts by latest change by default
 - 2026-11-19 01:46 mentor message mmwmkahr5 handled (triage direction): Yes: the builder already working on the Props page (P2-260) adds a 'Latest changed' sort as the default, newest changed props on top, with the time on each card.
 - 2026-11-19 01:47 [P2-256] edited: title, accept+
+- 2026-11-19 01:47 mentor message mmwmkc9dj handled (triage answer): Nothing is wrong: those are pictures written by the test suite (inspector and map tests) while P2-260 runs npm test. The builder is on the Props page and scores. The bug that lets tests flood the strip is P2-256, now covering inspector pictures too; it runs right after the props round.
