@@ -94,6 +94,23 @@ static func lawn_material(ground: Dictionary) -> ShaderMaterial:
 	return m
 
 
+## The hero lawns that get the near turf layer (lawn.gdshader `hero_lawn`, P2-083): landmark id -> lawn radius in m
+## from the landmark's position. Only CP Central Park (the lawn inside the Inner Circle road, whose block faces stand
+## 116 m out): the board's cp_park_d15 read flat at the player's feet.
+const HERO_LAWNS := {"cp_circle": 105.0}
+
+
+## Turns the near turf layer of `m` (lawn_material) on for the first hero lawn among the folder's landmarks.
+static func set_hero_lawn(m: ShaderMaterial, landmarks: Array) -> void:
+	for lm: Variant in landmarks:
+		if typeof(lm) != TYPE_DICTIONARY or not HERO_LAWNS.has(str(lm.get("id", ""))):
+			continue
+		var pos: Array = lm.get("pos", [])
+		if pos.size() >= 3:
+			m.set_shader_parameter("hero_lawn", Vector4(float(pos[0]), float(pos[2]), float(HERO_LAWNS[str(lm.id)]), 1.0))
+			return
+
+
 static func _hex(s: String) -> Color:
 	return Color(s) if s.begins_with("#") else Color(0.3, 0.42, 0.2)
 

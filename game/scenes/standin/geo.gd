@@ -16,6 +16,9 @@ class Sink:
 	## vehicle, path). Pure data: no geometry, no rng. A style test that dresses the stand-ins (stylised_b) reads them
 	## from the committed block's metadata "anchors"; the default look ignores them.
 	var anchors: Array = []
+	## Softening (P2-083 step 2): boxes get chamfered edges. Off for the stand-in scenes (their approved shots), on
+	## for the city's plots (plot_dress.gd).
+	var soft := false
 
 	func push(xf: Transform3D) -> void:
 		stack.append(stack[-1] * xf)
@@ -32,8 +35,13 @@ class Sink:
 			batches[mat] = Batch.new()
 		batches[mat].add(arrays, stack[-1] * xf, col)
 
-	## Box centred at c with full size sz, turned rot_y radians about Y.
+	## Box centred at c with full size sz, turned rot_y radians about Y. With `soft`, a box whose sides are all 12 cm
+	## or more gets chamfered edges (1 to 2.5 cm).
 	func box(mat: String, col: Color, c: Vector3, sz: Vector3, rot_y := 0.0) -> void:
+		var least := minf(sz.x, minf(sz.y, sz.z))
+		if soft and least >= 0.12:
+			put(mat, P.soft_box_arrays(sz, clampf(least * 0.06, 0.008, 0.025)), Transform3D(Basis(Vector3.UP, rot_y), c), col)
+			return
 		put(mat, P.unit_box(), Transform3D(Basis(Vector3.UP, rot_y) * Basis.from_scale(sz), c), col)
 
 	## Upright cylinder centred at c (axis Y), radius r, height h; taper = top radius / bottom radius.

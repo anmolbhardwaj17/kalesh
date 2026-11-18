@@ -280,7 +280,9 @@ func outq(a: Vector3, b: Vector3, cc: Vector3, d: Vector3, ctr: Vector3, planar 
 ## A box from lo to hi with its three front edges (top, left, right, toward +z) and its two top side edges chamfered by
 ## `e` (P2-082: hard 90 degree edges read as cardboard up close; a chamfer catches a line of light). The back face is
 ## left out unless `back` (it stands against the wall), the bottom too unless `bottom`.
-func bevel_box(lo: Vector3, hi: Vector3, e: float, planar := 0.0, bottom := false, back := false) -> void:
+## `sides` false keeps the left and right edges square (a run of boxes laid end to end, a walk floor a bay at a time:
+## chamfered ends met in a V groove that read as a black crack at 2 m, P2-083 step 2).
+func bevel_box(lo: Vector3, hi: Vector3, e: float, planar := 0.0, bottom := false, back := false, top := true, sides := true) -> void:
 	e = minf(e, minf((hi.x - lo.x) * 0.45, minf((hi.y - lo.y) * 0.45, (hi.z - lo.z) * 0.45)))
 	var c := (lo + hi) * 0.5
 	var x0 := lo.x
@@ -289,9 +291,26 @@ func bevel_box(lo: Vector3, hi: Vector3, e: float, planar := 0.0, bottom := fals
 	var y1 := hi.y
 	var z0 := lo.z
 	var z1 := hi.z
+	if not sides:
+		# front, top (unless the caller lays it), the two ends square, and only the front top edge chamfered
+		outq(Vector3(x0, y0, z1), Vector3(x1, y0, z1), Vector3(x1, y1 - e, z1), Vector3(x0, y1 - e, z1), c, planar)
+		if top:
+			outq(Vector3(x0, y1, z0), Vector3(x1, y1, z0), Vector3(x1, y1, z1 - e), Vector3(x0, y1, z1 - e), c, planar)
+		outq(Vector3(x0, y0, z0), Vector3(x0, y0, z1), Vector3(x0, y1 - e, z1), Vector3(x0, y1, z0), c, planar)
+		outq(Vector3(x0, y1 - e, z1), Vector3(x0, y1, z1 - e), Vector3(x0, y1, z0), Vector3(x0, y1, z0), c, planar)
+		outq(Vector3(x1, y0, z0), Vector3(x1, y0, z1), Vector3(x1, y1 - e, z1), Vector3(x1, y1, z0), c, planar)
+		outq(Vector3(x1, y1 - e, z1), Vector3(x1, y1, z1 - e), Vector3(x1, y1, z0), Vector3(x1, y1, z0), c, planar)
+		outq(Vector3(x0, y1 - e, z1), Vector3(x1, y1 - e, z1), Vector3(x1, y1, z1 - e), Vector3(x0, y1, z1 - e), c, planar)
+		if bottom:
+			outq(Vector3(x0, y0, z0), Vector3(x1, y0, z0), Vector3(x1, y0, z1), Vector3(x0, y0, z1), c, planar)
+		if back:
+			outq(Vector3(x0, y0, z0), Vector3(x1, y0, z0), Vector3(x1, y1, z0), Vector3(x0, y1, z0), c, planar)
+		return
 	# front, top, sides
 	outq(Vector3(x0 + e, y0, z1), Vector3(x1 - e, y0, z1), Vector3(x1 - e, y1 - e, z1), Vector3(x0 + e, y1 - e, z1), c, planar)
-	outq(Vector3(x0 + e, y1, z0), Vector3(x1 - e, y1, z0), Vector3(x1 - e, y1, z1 - e), Vector3(x0 + e, y1, z1 - e), c, planar)
+	# (`top` false: the caller lays the top itself, a walk floor with its dirt, kit_modules.gd _walk_top)
+	if top:
+		outq(Vector3(x0 + e, y1, z0), Vector3(x1 - e, y1, z0), Vector3(x1 - e, y1, z1 - e), Vector3(x0 + e, y1, z1 - e), c, planar)
 	outq(Vector3(x0, y0, z0), Vector3(x0, y0, z1 - e), Vector3(x0, y1 - e, z1 - e), Vector3(x0, y1 - e, z0), c, planar)
 	outq(Vector3(x1, y0, z0), Vector3(x1, y0, z1 - e), Vector3(x1, y1 - e, z1 - e), Vector3(x1, y1 - e, z0), c, planar)
 	# chamfers: top front, left front, right front, top left, top right, and the two front top corners

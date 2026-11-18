@@ -13,6 +13,10 @@
 // cell and from integers; fine detail fades to its mean with distance (`near`); 8-bit noise thresholds are at least
 // 0.02 wide.
 
+// (guarded: a shader may reach this file through two includes)
+#ifndef MATERIAL_LIB_INC
+#define MATERIAL_LIB_INC
+
 uniform sampler2D lib_noise : filter_linear_mipmap, repeat_enable;
 // 0 by day, 1 at full night (stylised_b.gd light_environment)
 global uniform float kit_night;
@@ -69,6 +73,42 @@ vec4 lib_pieces(vec2 p, vec2 size, float joint, float bond) {
 	return vec4(j, lib_hash(cell + 17.0), cell);
 }
 
+// The share of a pixel that a train of lines covers (P2-083 fix round): lines `w` periods wide centred on every whole
+// `x` (x in periods), seen through a pixel `fx` periods wide. The box filter of the pulse train (the integral of the
+// train over the pixel, after Inigo Quilez "filterable procedurals"): a line sharper than a pixel is soft, never a
+// stair, and once the period is under a pixel the result is the line's mean cover `w`, so nothing aliases into
+// speckle. `soft` (periods) is the least filter width: a joint is never a razor up close.
+float lib_lines(float x, float w, float fx, float soft) {
+	float f = max(fx, soft);
+	float a = x + 0.5 * w - 0.5 * f;
+	float b = a + f;
+	float fa = floor(a) * w + min(fract(a), w);
+	float fb = floor(b) * w + min(fract(b), w);
+	return clamp((fb - fa) / f, 0.0, 1.0);
+}
+
+// lib_pieces with the joints filtered by the pixel's footprint `fw` (metres a pixel along each axis of `p`): x the
+// joint cover (its mean far away), y a draw per piece, zw the piece's cell id.
+vec4 lib_pieces_f(vec2 p, vec2 size, float joint, float bond, vec2 fw) {
+	vec2 q = p / size;
+	float row = floor(q.y);
+	q.x += step(1.0, mod(row, 2.0)) * bond;
+	vec2 jw = joint / size;
+	vec2 fq = fw / size;
+	float jx = lib_lines(q.x, jw.x, fq.x, jw.x * 0.6);
+	float jy = lib_lines(q.y, jw.y, fq.y, jw.y * 0.6);
+	vec2 cell = floor(q);
+	return vec4(1.0 - (1.0 - jx) * (1.0 - jy), lib_hash(cell + 17.0), cell);
+}
+
+// How much of a per-piece draw (a tone, a crack, a replaced piece) still shows for pieces `size` metres seen through a
+// pixel `fw` metres: 1 while a piece spans four pixels or more, 0 under about two (where one draw per piece turns into
+// a dither of pixels; a piece of three pixels still reads as a coursed wall at 150 m, cp_park_d15).
+float lib_piece_fade(vec2 size, vec2 fw) {
+	vec2 r = fw / size;
+	return 1.0 - smoothstep(0.25, 0.55, max(r.x, r.y));
+}
+
 // Contact grime: `d` metres from the seam (height over the ground for a wall, distance to the wall or kerb for a
 // floor), reaching `reach` metres with a ragged, uneven top; 0..1.
 float lib_contact(float d, float reach, vec2 p) {
@@ -116,3 +156,5 @@ vec3 lib_night(vec3 c) {
 	vec3 o = mix(c, vec3(l * 0.92, l, l * 1.12), 0.5 * k);
 	return o * mix(1.0, 0.76, k);
 }
+
+#endif

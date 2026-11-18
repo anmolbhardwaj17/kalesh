@@ -101,18 +101,18 @@
       "notes": "Zebra bars and stop lines with ragged uneven edges, chips through to the asphalt, fade, tyre scuffs, off-colour repaints; lit paint at night, no glow. Paint still reads a little bright and creamy in full sun."
     },
     {
-      "task": "P2-035",
-      "date": "2026-11-15",
-      "by": "builder (self score)",
-      "sheet": "harness/reports/roads/kerb_fix.jpg",
-      "ab": "harness/reports/roads/ab_images.jpg",
       "id": "kerb_painted_black_yellow",
+      "task": "P2-083",
+      "date": "2026-11-18",
+      "by": "builder",
+      "commit": "bb4f1f8b",
+      "sheet": "harness/reports/roads/kerb_fix.jpg",
       "refs": [
         "harness/design/areas/ito_board.jpg",
         "harness/design/areas/janpath_board.jpg"
       ],
       "scores": {
-        "shape": 6,
+        "shape": 7,
         "size": 8,
         "material": 7,
         "wear": 7,
@@ -121,9 +121,29 @@
         "light": 7,
         "game": 7
       },
-      "average": 7.1,
+      "average": 7.25,
       "pass": false,
-      "notes": "Stripes per kerb stone run on over top and face, chips on the arris and low on the face, splash dirt and tyre scuffs at the foot, faded and repainted stones; filtered so nothing shimmers between two frames 4 cm apart. Shape is the bake's sharp box kerb (no rounded arris, no broken or missing stones)."
+      "notes": "P2-083 fix round: brushed soft stripe edges, round soft chips, filtered arris; median_shrubs_d2, tunnel_wall_d2 run fixr1c",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "by": "builder (self score)",
+          "average": 7.1,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 8,
+            "light": 7,
+            "game": 7
+          }
+        }
+      ]
     },
     {
       "task": "P2-035",
@@ -1172,6 +1192,123 @@
       "average": 4.88,
       "pass": false,
       "notes": "Subway mouth with ramp walls and railing: right layout. Clean white walls with no tiles, posters, stains or lights at the mouth; real Delhi subways are tiled and grimy. Night: the white walls glow flat; no lamps at the mouth.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "lm_india_gate",
+      "task": "P2-083",
+      "date": "2026-11-18",
+      "by": "builder",
+      "commit": "bb4f1f8b",
+      "sheet": "harness/reports/reality/lm_india_gate.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 8,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7,
+        "game": 7
+      },
+      "average": 7.13,
+      "pass": false,
+      "notes": "P2-083 fix round: coursed ashlar on piers, vault, panels, attic from the library shader (one grid), plinth retoned #8a6b64 dusty red (C11, C14); ig_base_c1, ig_front_c10 run fixr1c",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-18",
+          "by": "builder",
+          "average": 6.63,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 7,
+            "wear": 6,
+            "detail": 5,
+            "mounting": 8,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_colonnade",
+      "task": "P2-083",
+      "date": "2026-11-18",
+      "by": "builder",
+      "commit": "84d99d18",
+      "sheet": "harness/reports/reality/kit_colonnade.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 8,
+        "light": 6,
+        "game": 6
+      },
+      "average": 6.5,
+      "pass": false,
+      "notes": "P2-083 step 2 Opus: walk joins bay to bay without the black V groove; walk dirt round the plinths measured (10.5k px 27 levels darker) but reads as a soft smudge; plinth feet clean; soffit 25 percent flat (colonnade_cp_c1)",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "road_kerb",
+      "task": "P2-083",
+      "date": "2026-11-18",
+      "by": "builder",
+      "commit": "84d99d18",
+      "sheet": "harness/reports/reality/road_kerb.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6,
+        "size": 6,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 8,
+        "light": 7,
+        "game": 6
+      },
+      "average": 6.38,
+      "pass": false,
+      "notes": "P2-083 step 2 Opus: kerb bump now from a coarser height read (no speckle, kerb_cp_d2 0); painted median kerb chips read square and the arris steps in pixels at 2 m",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "road_median",
+      "task": "P2-083",
+      "date": "2026-11-18",
+      "by": "builder",
+      "commit": "84d99d18",
+      "sheet": "harness/reports/reality/road_median.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6
+      },
+      "average": 6.38,
+      "pass": false,
+      "notes": "P2-083 step 2 Opus: median top and asphalt depth layer at about 4 px minimum (median_shrubs_d2 speckle 0.043, merge base 0.045)",
       "status": "redo",
       "round": 1,
       "history": []

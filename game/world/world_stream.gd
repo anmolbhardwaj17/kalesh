@@ -131,6 +131,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 			Lib.set_cover(gm.get_shader_parameter("cover_field"), gm.get_shader_parameter("cover_rect"))
 	# the lawns (P2-037): mown grass with worn edges instead of the flat green
 	var lawn := Vegetation.lawn_material(ground)
+	Vegetation.set_hero_lawn(lawn, index.landmarks)
 	stand_ins["lawn"] = lawn
 	stand_ins["moat"] = lawn
 	ground_roads = GroundRoads.new(self, stand_ins)

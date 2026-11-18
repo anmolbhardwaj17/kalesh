@@ -36,6 +36,10 @@ static func build(lm: Dictionary) -> Dictionary:
 	for lod in LEVELS:
 		var m := KitMesh.new()
 		m.collide = lod == 0
+		# the level the player walks up to carries each piece's foot for the contact grime (P2-083 step 2). Its boxes
+		# stay square: chamfers took a part of the Connaught Place circle to 32,408 triangles and one of the Red Fort to
+		# 25,369, over the 25,000 a hero part may have (landmark_heroes); the registry lists Landmark under edge_debt
+		m.seams = lod == 0
 		var r: Dictionary = script.call("build", m, lm.kit, lm, lod)
 		var parts := {}
 		var per := {}

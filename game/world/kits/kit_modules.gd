@@ -194,7 +194,8 @@ static func _column(m: M, x: float, z: float, y0: float, y1: float, r: float) ->
 	# the plinth: chamfered edges (P2-083: a hard box read as cardboard), in the dirt of the walk (contact grime)
 	var was := m.ground
 	m.ground = true
-	m.paint(M.STONE, M.OWN, Color(0.62, 0.6, 0.55))
+	# (0.62 clipped to a white block in the afternoon sun and hid the dirt at its foot: P2-083 step 2)
+	m.paint(M.STONE, M.OWN, Color(0.46, 0.44, 0.4))
 	m.bevel_box(Vector3(x - r * 1.35, y0, z - r * 1.35), Vector3(x + r * 1.35, y0 + 0.35, z + r * 1.35), 0.025, 0.0, false, true)
 	m.paint(M.RENDER, M.WALL, WHITE)
 	var n := 8
@@ -453,6 +454,36 @@ static func _gate(m: M, _o: Dictionary, _kit := "") -> void:
 	U._band(m, M.MODULE_H - 0.1, M.MODULE_H, 0.06)
 
 
+## The top of a walk under a colonnade (P2-083 step 2, owner at the CP colonnade: "everything looks too clean and
+## sharp"): feet keep the middle clean; dirt lies where nobody walks and no broom reaches, along the foot of the shop
+## fronts (z0) and round the plinth of each column (half a plinth at both ends of the bay, at depth `zc`, half size
+## `pr`). Laid as a grid whose corners carry the contact grime (the vertex alpha, 1 clean; the kit shader draws it
+## ragged), the cells under a plinth left out.
+static func _walk_top(m: M, x0: float, x1: float, z0: float, z1: float, y: float, zc: float, pr: float) -> void:
+	var reach := 0.45
+	var hw := M.MODULE_W * 0.5
+	var dirt := func(x: float, zz: float) -> float:
+		var a := lerpf(0.5, 1.0, clampf((zz - z0) / 0.4, 0.0, 1.0))
+		for cx: float in [-hw, hw]:
+			var away := Vector2(maxf(absf(x - cx) - pr, 0.0), maxf(absf(zz - zc) - pr, 0.0)).length()
+			a = minf(a, lerpf(0.5, 1.0, clampf(away / reach, 0.0, 1.0)))
+		return a
+	var xs := [x0, -hw + pr, -hw + pr + reach, hw - pr - reach, hw - pr, x1]
+	var zs := [z0, z0 + 0.4, zc - pr - reach, zc - pr, minf(zc + pr, z1), z1]
+	for i in xs.size() - 1:
+		for j in zs.size() - 1:
+			var xa: float = xs[i]
+			var xb: float = xs[i + 1]
+			var za: float = zs[j]
+			var zb: float = zs[j + 1]
+			if xb - xa < 1e-4 or zb - za < 1e-4:
+				continue
+			if za >= zc - pr - 1e-4 and zb <= zc + pr + 1e-4 and (xb <= -hw + pr + 1e-4 or xa >= hw - pr - 1e-4):
+				continue
+			m.quad(Vector3(xa, y, za), Vector3(xa, y, zb), Vector3(xb, y, zb), Vector3(xb, y, za), PackedVector2Array(),
+				PackedFloat32Array([dirt.call(xa, za), dirt.call(xa, zb), dirt.call(xb, zb), dirt.call(xb, za)]))
+
+
 static func _colonnade(m: M, o: Dictionary) -> void:
 	# Connaught Place: a walk under the upper floor between the shop fronts and a row of Tuscan columns
 	var z: float = o.get("z", 2.0)
@@ -486,8 +517,10 @@ static func _colonnade(m: M, o: Dictionary) -> void:
 	# the floor of the walk: worn cream stone, a slab a bay with a chamfered nose and joints (P2-083: the hard edged
 	# box at 0.78 clipped to a white sheet in the afternoon sun, and still did at 0.63: a sunlit top needs about half a
 	# wall's albedo)
-	m.paint(M.STONE, M.OWN, Color(0.5, 0.47, 0.42))
-	m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(1.5, 0.12, z + 0.35), 0.018)
+	m.paint(M.STONE, M.OWN, Color(0.34, 0.32, 0.28))
+	# (square ends: the bays lie end to end and chamfered ends met in a groove that read as a black crack at 2 m)
+	m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(1.5, 0.12, z + 0.35), 0.018, 0.0, false, false, false, false)
+	_walk_top(m, -1.5, 1.5, 0.0, z + 0.35 - 0.018, 0.12, z, 0.24 * 1.35)
 	if o.get("fence", false):
 		P._fence(m, false)
 

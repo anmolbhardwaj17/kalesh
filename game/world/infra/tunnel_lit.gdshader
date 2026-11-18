@@ -100,6 +100,40 @@ vec2 t_rot(vec2 p, float a) {
 	return vec2(c * p.x + s * p.y, -s * p.x + c * p.y);
 }
 
+// The lean and wander of a painted kerb stripe's edge at joint `b` and height `h` (metres): shared by the two stripes
+// that meet there (P2-083 fix round).
+float t_jag(float b, float h) {
+	return (t_h2(vec2(b, 1.0)) - 0.5) * 0.05 + (t_n2(vec2(h * 14.0, b * 3.1)) - 0.5) * 0.03 + h * (t_h2(vec2(b, 2.0)) - 0.5) * 0.1;
+}
+
+// Round, irregular chips in a cell grid (`cell` metres, a share `density` of the cells holding one), anti-aliased by the
+// footprint `fp` (metres a pixel) and faded to their mean cover once a chip is under about two pixels (as road_b chips)
+float t_chips(vec2 p, float cell, float density, float fp) {
+	float lod = smoothstep(0.2, 0.5, fp / cell);
+	if (lod > 0.999) {
+		return density * 0.3;
+	}
+	vec2 g = p / cell;
+	vec2 id = floor(g);
+	vec2 f = fract(g);
+	float aa = fp / cell + 0.03;
+	float cov = 0.0;
+	for (int j = -1; j <= 1; j++) {
+		for (int i = -1; i <= 1; i++) {
+			vec2 o = vec2(float(i), float(j));
+			vec2 cid = id + o;
+			if (t_h2(cid + 0.37) < density) {
+				vec2 ctr = o + 0.25 + 0.5 * vec2(t_h2(cid + 1.1), t_h2(cid + 2.3));
+				float r = 0.18 + 0.22 * t_h2(cid + 3.7);
+				vec2 d = (f - ctr) * vec2(1.0, 0.6 + 0.8 * t_h2(cid + 5.1));
+				float dd = length(d) - r + 0.14 * (t_n2(g * 1.7 + cid * 0.37) - 0.5) + 0.05 * (t_n2(g * 3.3 + 4.0) - 0.5);
+				cov = max(cov, smoothstep(aa, -aa, dd));
+			}
+		}
+	}
+	return mix(cov, density * 0.3, lod);
+}
+
 void fragment() {
 	TUNNEL_DIRS
 	vec3 base = lin(COLOR.rgb);
@@ -115,6 +149,8 @@ void fragment() {
 		vec2 uv = UV;
 		float edge = COLOR.a * 4.0;
 		vec3 grain = t_n2d(w * 60.0);
+		// the aggregate's height signal about 0 (the depth layer)
+		float agg = grain.x - 0.5;
 		// the road's own tone with a slow macro variation (patches of wear and binder over tens of metres)
 		c = base * (0.88 + 0.24 * t_fbm(w * 0.17)) * (0.96 + 0.08 * t_n2(w * 1.7));
 		if (use_asphalt > 0.5) {
@@ -123,6 +159,7 @@ void fragment() {
 			vec3 det = notile(tex_asphalt, w / 4.0) / ASPHALT_MEAN;
 			det = mix(vec3(dot(det, vec3(0.3, 0.6, 0.1))), det, 0.5);
 			c *= mix(vec3(1.0), det, 0.85 * (0.45 + 0.55 * near));
+			agg = clamp(dot(det, vec3(0.3333)) - 1.0, -0.5, 0.5) + 0.35 * agg;
 		} else {
 			c *= 1.0 + (grain.x - 0.5) * 0.16 * near;
 		}
@@ -131,6 +168,8 @@ void fragment() {
 		float track = smoothstep(0.55, 0.15, abs(abs(fract(lane / 3.5) - 0.5) * 3.5 - 0.88)) * (0.6 + 0.4 * t_n2(vec2(uv.x * 0.3, floor(lane / 1.75))));
 		track *= smoothstep(0.0, 0.4, edge);
 		c *= 1.0 - 0.26 * track;
+		// the aggregate stands a millimetre or two proud, less in the polished tyre lanes
+		float hgt = agg * 0.0034 * (1.0 - 0.5 * track);
 		float oil = 0.0;
 		float damp = 0.0;
 		float cover = 0.0;
@@ -170,6 +209,8 @@ void fragment() {
 				vec3 dc = (k == 2 || k == 5) ? d.rgb * 0.8 : min(d.rgb / ASPHALT_MEAN, vec3(1.3)) * base * (k == 3 || k == 4 ? 0.82 : 0.9);
 				c = mix(c, dc, a * (k == 11 ? 0.5 : 0.9));
 				oil = (k == 2 || k == 5) ? a : 0.0;
+				// a patch repair sits proud, a crack is a groove
+				hgt += ((k == 3 || k == 4) ? a * 0.005 : 0.0) - ((k == 0 || k == 1) ? a * 0.004 : 0.0);
 			}
 			// the wet sheet: a damp patch in one 24 m stretch of road in six
 			vec2 wid = vec2(floor(uv.x / 24.0), 0.0);
@@ -192,6 +233,8 @@ void fragment() {
 			vec4 dm = decal(tex_marks, r6, t_rot(md, ma), (r6.zw - r6.xy) * 4.0 * 0.77, t_rot(dpx, ma), t_rot(dpy, ma));
 			cover = smoothstep(0.1, 0.55, dm.a);
 			c = mix(c, min(dm.rgb, vec3(0.3)) * 0.6, cover);
+			// the cover lies a centimetre low in its frame, its cast pattern standing out
+			hgt += cover * (dot(dm.rgb, vec3(0.012)) - 0.01);
 		} else {
 			// oil: a stain in about one lane cell in four (7 m cells down the lane middles), long along the lane
 			vec2 oc = vec2(uv.x / 7.0, lane / 3.5);
@@ -209,9 +252,11 @@ void fragment() {
 			vec2 half_sz = vec2(1.0 + 1.8 * t_h2(pid), 0.7 + 0.6 * t_h2(pid + 9.0));
 			float pd = max(abs(pf.x) - half_sz.x, abs(pf.y) - half_sz.y);
 			c *= 1.0 - has * (0.14 * smoothstep(0.02, -0.02, pd) + 0.3 * smoothstep(0.03, 0.0, abs(pd)));
+			hgt += has * smoothstep(0.03, -0.03, pd) * 0.005;
 			// sealed cracks: thin dark wandering lines in a few stretches
 			float crack = (1.0 - smoothstep(0.0, 0.01, abs(t_n2(uv * 0.45 + 3.0) - 0.5))) * smoothstep(0.6, 0.7, t_n2(uv * 0.06 + 9.0));
 			c *= 1.0 - 0.45 * crack * (0.3 + 0.7 * near);
+			hgt -= crack * 0.004;
 			// a manhole cover about every 45 m in the first lane: a cast iron disc in a dark frame
 			float mk = floor(uv.x / 45.0);
 			vec2 md = vec2(uv.x - (mk + 0.3 + 0.4 * t_h2(vec2(mk, 1.0))) * 45.0, uv.y - (1.2 + 3.5 * floor(t_h2(vec2(mk, 2.0)) * 2.0)));
@@ -220,6 +265,7 @@ void fragment() {
 			float ribs = step(0.5, fract(md.x * 9.0)) * step(0.5, fract(md.y * 9.0));
 			c = mix(c, vec3(0.05, 0.05, 0.05) * (1.0 + 0.7 * ribs * near), cover);
 			c *= 1.0 - 0.5 * smoothstep(0.03, 0.0, abs(mr - 0.36));
+			hgt += cover * (0.004 * ribs - 0.01);
 			// skid marks: a pair of thin rubber streaks in one 30 m stretch in three
 			float sk = floor(uv.x / 30.0);
 			float sx = uv.x - sk * 30.0;
@@ -239,6 +285,8 @@ void fragment() {
 		float gfw = clamp(fwidth(w.x) * 34.0, 0.0, 1.0);
 		float grit = step(1.0 - (0.04 + 0.4 * drift), gh) * smoothstep(0.32, 0.18, length(gf));
 		c = mix(c, mix(vec3(0.05, 0.045, 0.04), DUST * 1.7, t_h2(gc + 3.0)), mix(grit, 0.0, gfw) * 0.8);
+		// the dust band lies over the aggregate, the stones on it
+		hgt = mix(hgt, hgt * 0.4, drift) + mix(grit, 0.0, gfw) * 0.004;
 		// litter in the band: a scrap of paper, plastic or a dry leaf now and then
 		vec2 lc = floor(uv * vec2(3.0, 6.0));
 		vec2 lf = (fract(uv * vec2(3.0, 6.0)) - 0.5) / vec2(3.0, 6.0);
@@ -255,7 +303,7 @@ void fragment() {
 			float fw = clamp(fwidth(uv.x) * 24.0, 0.0, 1.0);
 			c = mix(c, mix(PETAL, PETAL_2, t_h2(cell + 4.0)), mix(petal, 0.05 * strew, fw));
 		}
-		nb = t_bend(n, grain.yz * 0.012 * near);
+		nb = lib_bump(t_bend(n, grain.yz * 0.012 * near), v_wpos, hgt * t_depth_fade(t_dist));
 		// a rough, low sheen; smoother where tyres polish it, wet only on oil and damp
 		gloss = 46.0 + 30.0 * track + 220.0 * oil + 60.0 * damp;
 		ks = 0.06 + 0.04 * track + 0.2 * oil + 0.09 * damp + 0.2 * cover;
@@ -266,22 +314,31 @@ void fragment() {
 		float s = UV.x;
 		float h = -UV.y - 1.0;
 		float k = floor(s / 0.5);
-		// each stripe its own width and a slight lean, its edges ragged: past them the neighbour's paint
-		float jag = (t_h2(vec2(k, 1.0)) - 0.5) * 0.06 + (t_n2(vec2(h * 18.0, k * 3.1)) - 0.5) * 0.035 + (t_n2(vec2(h * 90.0, k * 7.3)) - 0.5) * 0.012 + h * (t_h2(vec2(k, 2.0)) - 0.5) * 0.1;
-		float kj = floor((s + jag) / 0.5);
-		vec3 other = COLOR.a < 0.25 ? vec3(0.012, 0.012, 0.014) : (COLOR.a < 0.62 ? vec3(0.86, 0.85, 0.81) : vec3(0.89, 0.53, 0.026));
-		vec3 paint = kj != k ? other : base;
+		// (P2-083 fix round: the stripe was one colour or the other with a hard step, and its fine wobble came from a
+		// value noise a centimetre a cell: crisp black and white bands with stair steps at 2 m.) Each painted edge belongs
+		// to its joint (`b`, shared by the stripes either side, so the two meet), wanders and leans a little, and blends
+		// over a 6 mm feather or the pixel, whichever is wider
+		float sl = k * 0.5 - t_jag(k, h);
+		float sr = (k + 1.0) * 0.5 - t_jag(k + 1.0, h);
+		float dl = s - sl;
+		float dr = sr - s;
+		float aa = max(fwidth(s) * 0.7, 0.006);
+		float own = smoothstep(-aa, aa, min(dl, dr));
+		float kn = dl < dr ? k - 1.0 : k + 1.0;
+		vec3 other = COLOR.a < 0.25 ? vec3(0.03, 0.03, 0.032) : (COLOR.a < 0.62 ? vec3(0.8, 0.79, 0.75) : vec3(0.85, 0.52, 0.03));
+		vec3 bc = dot(base, vec3(0.3, 0.6, 0.1)) < 0.05 ? max(base, vec3(0.03, 0.03, 0.032)) : base;
+		vec3 paint = mix(other, bc, own);
 		// a repainted stripe now and then, a little fresher and off in tone; the rest faded unevenly
-		float k2 = kj != k ? kj : k;
-		float fresh = step(0.86, t_h2(vec2(k2, 4.0)));
+		float fresh = mix(step(0.86, t_h2(vec2(kn, 4.0))), step(0.86, t_h2(vec2(k, 4.0))), own);
 		float lum = dot(paint, vec3(0.3, 0.6, 0.1));
 		float fade = (0.12 + 0.3 * t_n2(vec2(s * 0.7, h * 2.0 + 5.0))) * (1.0 - 0.7 * fresh);
 		c = mix(paint, mix(DUST * 1.6, vec3(lum), 0.4), fade * (lum > 0.3 ? 0.55 : 0.35));
-		c *= 0.94 + 0.12 * t_h2(vec2(k2, 6.0)) + 0.06 * fresh;
-		// chips through to the concrete, most at the top edge and low down where tyres and shoes hit
-		float chip_n = t_n2(vec2(s * 14.0, h * 30.0)) * 0.6 + t_n2(vec2(s * 41.0, h * 70.0)) * 0.4;
+		c *= 0.94 + 0.12 * mix(t_h2(vec2(kn, 6.0)), t_h2(vec2(k, 6.0)), own) + 0.06 * fresh;
+		// chips through to the concrete, most at the top edge and low down where tyres and shoes hit: round, irregular
+		// flakes a centimetre to a few across, soft over the pixel and their mean once under two pixels (t_chips)
 		float chip_zone = 0.15 + 0.6 * smoothstep(0.1, 0.0, h) + 0.5 * smoothstep(0.8, 0.95, fract(h / 0.3 + 0.5) * step(0.0, h)) ;
-		float chip = smoothstep(0.8 - 0.16 * chip_zone, 0.84 - 0.16 * chip_zone, chip_n) * (0.4 + 0.6 * near);
+		float cfp = max(max(fwidth(s), fwidth(h)), 1e-4);
+		float chip = max(t_chips(vec2(s, h), 0.05, 0.04 + 0.2 * chip_zone, cfp), t_chips(vec2(s, h) + 3.7, 0.12, 0.02 + 0.08 * chip_zone, cfp)) * (0.4 + 0.6 * near);
 		// the concrete under the paint: mid grey, a touch dirtier on a dark stripe
 		c = mix(c, CONCRETE * (lum > 0.3 ? 1.1 : 0.85), chip * 0.8);
 		// grime run down from the top, dirt thrown up from the road in an uneven band, tyre scuffs low down
@@ -291,6 +348,10 @@ void fragment() {
 		c = mix(c, c * GRIME * 1.6, 0.25 * smoothstep(0.55, 0.85, t_n2(vec2(s * 3.0, h * 1.5 + 2.0))));
 		float scuff = smoothstep(0.55, 0.8, t_n2(vec2(s * 1.1, h * 22.0))) * smoothstep(0.26, 0.04, h) * smoothstep(0.35, 0.6, t_n2(vec2(s * 0.13, 5.0)));
 		c = mix(c, vec3(0.03, 0.03, 0.03), scuff * 0.7);
+		// enamel on cast concrete: the chips break through the coat into the stone, the pores show under it
+		vec3 kg = t_n2d(vec2(s, h) * 70.0);
+		c *= 1.0 + 0.16 * (kg.x - 0.5) * near;
+		nb = lib_bump(t_bend(n, kg.yz * 0.02 * near), v_wpos, (-0.003 * chip + 0.0012 * (kg.x - 0.5)) * t_depth_fade(t_dist));
 		gloss = 30.0;
 		ks = 0.07 * (1.0 - 0.6 * dirt);
 		ao = mix(0.6, 1.0, smoothstep(0.0, 0.3, h));
@@ -300,6 +361,7 @@ void fragment() {
 		float left = COLOR.a * 8.0;
 		// the paint, a step greyer, each 3 m panel its own tone, broad uneven fading, roller marks up and down
 		float panel = floor(s / 3.0);
+		float hgt = 0.0;
 		c = mix(base, vec3(dot(base, vec3(0.3, 0.6, 0.1))), 0.18) * (0.93 + 0.1 * t_h2(vec2(panel, 3.0)));
 		c *= 0.9 + 0.2 * t_fbm(vec2(s * 0.11, h * 0.3)) + 0.05 * (t_n2(vec2(s * 9.0, h * 0.6)) - 0.5);
 		if (use_concrete > 0.5) {
@@ -307,7 +369,10 @@ void fragment() {
 			vec2 cu = vec2(s, -h) / 2.0;
 			vec2 off = vec2(t_h2(vec2(panel, 11.0)), t_h2(vec2(panel, 13.0)));
 			vec3 cd = textureGrad(tex_concrete, cu + off, dFdx(cu), dFdy(cu)).rgb / CONCRETE_MEAN;
-			c *= mix(1.0, dot(cd, vec3(0.3, 0.6, 0.1)), 0.6 * (0.5 + 0.5 * near));
+			float bl = dot(cd, vec3(0.3, 0.6, 0.1));
+			c *= mix(1.0, bl, 0.6 * (0.5 + 0.5 * near));
+			// the board marks and tie holes of the formwork, a few millimetres deep under the paint
+			hgt += clamp(bl - 1.0, -0.5, 0.3) * 0.006;
 		}
 		// panel seams: an upright joint every 3 m and a lift joint at 2.4 m
 		float js = abs(mod(s + 1.5, 3.0) - 1.5);
@@ -333,7 +398,9 @@ void fragment() {
 		float chip = smoothstep(0.86, 0.9, t_n2(vec2(s, h) * 26.0)) * smoothstep(0.16, 0.02, js) * smoothstep(1.6, 0.2, h) * near;
 		c = mix(c, CONCRETE, chip * 0.8);
 		vec3 g = t_n2d(vec2(s, h) * 17.0);
-		nb = t_bend(n, g.yz * 0.03 * near);
+		// the seams are grooves a centimetre wide, the chips shallow breaks, the paint a rolled coat
+		hgt += -0.006 * seam - 0.002 * chip + 0.0012 * (g.x - 0.5);
+		nb = lib_bump(t_bend(n, g.yz * 0.03 * near), v_wpos, hgt * t_depth_fade(t_dist));
 		gloss = 26.0;
 		ks = 0.07;
 		ao = mix(0.55, 1.0, smoothstep(0.0, 0.9, h)) * mix(0.72, 1.0, smoothstep(0.0, 0.7, left));
@@ -362,6 +429,8 @@ void fragment() {
 		c = mix(c, GRIME * 0.8, dirt * 0.35);
 		vec3 g = t_n2d(lw * 80.0);
 		c *= 0.92 + 0.12 * g.x;
+		// thermoplastic paint, its surface pitted by tyres and grit
+		nb = lib_bump(t_bend(n, g.yz * 0.03 * near), v_wpos, 0.0015 * (wear - 0.5) * t_depth_fade(t_dist));
 		gloss = 34.0;
 		ks = 0.07;
 		ao = 0.9;
@@ -369,6 +438,7 @@ void fragment() {
 		float s = UV.x;
 		float wall = COLOR.a * 4.0;
 		// paint over board-marked concrete: a board line every 1.2 m along, pours of slightly different tone
+		float sh = 0.0;
 		c = mix(base, vec3(dot(base, vec3(0.3, 0.6, 0.1))), 0.25) * (0.92 + 0.08 * t_h2(vec2(floor(s / 7.2), 5.0)));
 		c *= 0.92 + 0.16 * t_fbm(w * 0.21);
 		// the tooth of rolled paint on concrete (P2-083: the audit measured the soffit as one flat tone)
@@ -379,12 +449,18 @@ void fragment() {
 			vec2 cu = UV / 2.0;
 			float pour = floor((s + 3.6) / 7.2);
 			vec3 cd = textureGrad(tex_concrete, cu + vec2(t_h2(vec2(pour, 17.0)), t_h2(vec2(pour, 19.0))), dFdx(cu), dFdy(cu)).rgb / CONCRETE_MEAN;
-			c *= mix(1.0, dot(cd, vec3(0.3, 0.6, 0.1)), 0.35 * (0.5 + 0.5 * near));
+			float bl = dot(cd, vec3(0.3, 0.6, 0.1));
+			c *= mix(1.0, bl, 0.35 * (0.5 + 0.5 * near));
+			sh += clamp(bl - 1.0, -0.5, 0.3) * 0.005;
 		}
 		float jb = abs(mod(s + 0.6, 1.2) - 0.6);
 		float jp = abs(mod(s + 3.6, 7.2) - 3.6);
 		float jw = max(fwidth(s), 0.004);
-		c *= 1.0 - 0.1 * (1.0 - smoothstep(0.006, 0.006 + jw, jb)) - 0.35 * (1.0 - smoothstep(0.012, 0.012 + jw, jp));
+		float board = 1.0 - smoothstep(0.006, 0.006 + jw, jb);
+		float pourj = 1.0 - smoothstep(0.012, 0.012 + jw, jp);
+		c *= 1.0 - 0.1 * board - 0.35 * pourj;
+		// board lines are fins of grout a few millimetres proud, pour joints a step
+		sh += 0.003 * board - 0.006 * pourj;
 		// water stains: a few ringed blotches, seepage along some pour joints, soot along the walls
 		float stain = t_fbm(w * 0.2 + 31.0);
 		float ring = smoothstep(0.02, 0.0, abs(stain - 0.7)) * 0.5;
@@ -392,7 +468,7 @@ void fragment() {
 		c *= 1.0 - 0.13 * smoothstep(0.62, 0.8, stain) - 0.1 * ring - 0.3 * seep;
 		c = mix(c, c * GRIME * 1.2, smoothstep(1.6, 0.0, wall + 0.8 * (t_n2(vec2(s * 0.4, 9.0)) - 0.5)) * 0.75);
 		vec3 g = t_n2d(w * 15.0);
-		nb = t_bend(n, g.yz * 0.03 * near);
+		nb = lib_bump(t_bend(n, g.yz * 0.03 * near), v_wpos, sh * t_depth_fade(t_dist));
 		gloss = 18.0;
 		ks = 0.04;
 		ao = mix(0.6, 1.0, smoothstep(0.0, 1.3, wall));

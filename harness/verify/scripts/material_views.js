@@ -59,12 +59,40 @@ async function wallView(name, x, y, z, nx, nz, o, back, look, h = 1.7, opts = {}
 
 // 1. doors in a gali off Chandni Chowk, 1.5 m off the wall, and the same wall square on from 2.2 m
 await wallView('mv_doors_gali', 87.8, 225.8, -4276.4, 1.0, 0.08, 1.5, 3, 14);
+// the audit proves it can fail before it is trusted to pass (step 2, criterion 2): with its own fixture in the frame (a
+// flat colour box and a library surface with no wear layer, game/debug/material_probe.gd _fixture) it must name both
+// as problems outside the debt list, and they must be gone on the next measure
+if (P.audit) {
+  const r = await D.city('materials', { nearM: 25, fixture: true, edges: false, flush: false });
+  const hit = (node, kind) => r.problems.find((p) => String(p.node).endsWith(`/${node}`) && p.kind === kind && !p.debt);
+  const flat = hit('AuditFixtureFlat', 'flat');
+  const noWear = hit('AuditFixtureNoWear', 'no_wear');
+  out.fixture = { flat: flat ? flat.why : null, noWear: noWear ? noWear.why : null };
+  if (!flat) problems.push('the audit did not fail its flat colour fixture (AuditFixtureFlat)');
+  if (!noWear) problems.push('the audit did not fail its no-wear fixture (AuditFixtureNoWear)');
+  await S.waitSim(0.3);
+  const after = await D.city('materials', { nearM: 25, edges: false, flush: false });
+  if (after.problems.some((p) => String(p.node).includes('AuditFixture'))) problems.push('the audit fixture stayed in the scene');
+}
 await D.setCamera({ pos: [87.8 + 2.2, 225.8 + 1.6, -4276.4 + 0.18 - 3.0], target: [87.8, 225.8 + 1.2, -4276.4 - 3.0] });
 await S.waitSim(1);
 await view('mv_doors_gali_close');
+// the foot of the same wall from 1.6 m at knee height (step 2, criterion 4: bevels, contact grime, edge wear up close)
+await D.setCamera({ pos: [87.8 + 1.6, 225.8 + 0.9, -4276.4 + 0.13 + 1.2], target: [87.8, 225.8 + 0.25, -4276.4 - 0.6] });
+await S.waitSim(1);
+await view('mv_close_wall_base');
 
 // 2. the CP colonnade by day (the night view is last)
 await wallView('mv_cp_colonnade', -0.6, 216.7, -1630.4, -0.27, 0.96, 7, 12, 8);
+// a pillar's foot and plinth from 2 m (step 2, criterion 4)
+{
+  const [ox, oy, oz, nx, nz] = [-0.6, 216.7, -1630.4, -0.27, 0.96];
+  const [tx, tz] = [nz, -nx];
+  const C = P.pillar || { out: 5.6, along: -3.2, h: 1.0, tOut: 3.7, tAlong: -1.6, tH: 0.35 };
+  await D.setCamera({ pos: [ox + nx * C.out + tx * C.along, oy + C.h, oz + nz * C.out + tz * C.along], target: [ox + nx * C.tOut + tx * C.tAlong, oy + C.tH, oz + nz * C.tOut + tz * C.tAlong] });
+  await S.waitSim(1);
+  await view('mv_close_pillar');
+}
 
 // 3. a kerb at CP (Janpath, footpath side) from 2 m
 {
@@ -79,6 +107,10 @@ await wallView('mv_cp_colonnade', -0.6, 216.7, -1630.4, -0.27, 0.96, 7, 12, 8);
     await D.setCamera({ pos: [k.x - left[0] * 1.5 - f[0] * 1.0, k.y + 1.2, k.z - left[1] * 1.5 - f[1] * 1.0], target: [k.x + f[0] * 0.8, k.y + 0.05, k.z + f[1] * 0.8] });
     await S.waitSim(1);
     await view('mv_kerb_cp');
+    // the same kerb from 1 m (step 2, criterion 4)
+    await D.setCamera({ pos: [k.x - left[0] * 0.95 - f[0] * 0.3, k.y + 0.75, k.z - left[1] * 0.95 - f[1] * 0.3], target: [k.x + f[0] * 0.7, k.y + 0.05, k.z + f[1] * 0.7] });
+    await S.waitSim(1);
+    await view('mv_close_kerb');
     // the footpath behind the kerb at eye height, looking along it
     await D.setCamera({ pos: [k.x + left[0] * 1.2 - f[0] * 2.0, k.y + 1.7, k.z + left[1] * 1.2 - f[1] * 2.0], target: [k.x + left[0] * 1.0 + f[0] * 10, k.y + 0.2, k.z + left[1] * 1.0 + f[1] * 10] });
     await S.waitSim(1);

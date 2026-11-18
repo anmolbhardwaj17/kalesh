@@ -1304,6 +1304,21 @@ void fragment() {
 #endif
 	float w = clamp(wear * wear_scale, 0.0, 1.0);
 #ifdef KIT
+	// a soffit (a colonnade's or a balcony's ceiling, the underside of a chhajja; P2-083 fix round: the CP colonnade's
+	// ceiling read as one flat colour at 1 to 3 m): no dust settles on it. Whitewash laid with a broad brush in strokes
+	// one way, its grain, soot drawn up from the shop lamps and the street in soft clouds, and a few damp rings where
+	// water came through; every term is the noise texture's own mip, so it fades to its mean far away
+	if (code < 8 && wnrm.y < -0.7) {
+		float stroke = vnoise(vec2(uv.x * 1.6 + uv.y * 0.35, uv.y * 11.0));
+		float pit = vnoise(uv * 27.0 + 3.0);
+		col *= 1.0 + (stroke - 0.5) * 0.16 + (pit - 0.5) * 0.1;
+		float soot = smoothstep(0.42, 0.78, fbm(uv * 0.32 + 7.0));
+		col = mix(col, col * vec3(0.62, 0.6, 0.57), soot * 0.45);
+		float df = fbm(uv * 0.7 + 23.0);
+		float ring = smoothstep(0.6, 0.64, df) * (1.0 - smoothstep(0.66, 0.7, df));
+		col = mix(col, col * vec3(0.84, 0.76, 0.62), smoothstep(0.62, 0.7, df) * 0.35);
+		col = mix(col, col * 0.7, ring * 0.4);
+	}
 	// (P2-104) the wall grime is for walls: iron, the atlas parts, boards (their wear is painted into each cell), rooms
 	// and dark interiors skip it; its whole chain left out where it is not needed is most of what it costs
 	if (code >= 8) {
@@ -1411,7 +1426,8 @@ void fragment() {
 			col = mix(col, col * 0.45, mask * 0.6 * w);
 		} else {
 			// dust on roofs, ledges and the street (no streaks on flat tops)
-			float dust = smoothstep(0.35, 0.8, fbm(uv * 0.4 + 2.0));
+			// (on tops only: no dust settles on a soffit)
+			float dust = smoothstep(0.35, 0.8, fbm(uv * 0.4 + 2.0)) * step(0.0, wnrm.y);
 			col = mix(col, vec3(0.2, 0.165, 0.12), dust * 0.45 * w);
 #ifndef KIT
 			if (sk == 1) {
@@ -1511,7 +1527,19 @@ void fragment() {
 	// contact grime (P2-082): baked into the vertex alpha where surfaces meet (the wall foot, the inner corner of a
 	// reveal against its door or shutter, under a counter or a step); module_mesh.gd `contact`
 	if (!kit_shell && code <= 9 && COLOR.a < 0.999) {
-		col *= mix(0.42, 1.0, COLOR.a);
+		// (P2-083 step 2, owner: "too clean and sharp") not an even shade: the dirt's edge is ragged (splash, damp and
+		// swept dust never stop at a level line), darkest in the corner itself, with dust settled in it; the noise is
+		// read with the planar gradients from outside the branch
+		// (the band is thinner where the area is kept: a colonnade's feet against the old city's)
+		float g = clamp((1.0 - COLOR.a) * (1.0 / 0.42), 0.0, 1.0) * (0.78 + 0.22 * clamp(wear * wear_scale * 2.0, 0.0, 1.0));
+		vec4 gn = textureGrad(kit_noise, uv * vec2(1.3, 0.7) * (1.0 / 64.0), tuv_dx * (1.3 / 64.0), tuv_dy * (1.3 / 64.0));
+		// the noise moves the band's edge by about half its reach; the corner itself is always in it
+		float gm = smoothstep(0.25, 0.75, g + (gn.r - 0.47) * 1.0) * (0.8 + 0.2 * gn.a);
+		// (seen through the display curve a surface must lose most of its light to read as dirty, and a floor in the
+		// sun sits at the top of the exposure: the dirt is mostly its own dark colour)
+		vec3 dirt = vertical ? col * 0.16 + vec3(0.012, 0.01, 0.008) : col * 0.08 + vec3(0.028, 0.024, 0.018);
+		col = mix(col, dirt, gm * 0.9);
+		col = mix(col, vec3(0.16, 0.13, 0.095), smoothstep(0.75, 1.0, g) * 0.25 * gn.a);
 	}
 #endif
 	ALBEDO = col;

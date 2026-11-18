@@ -20,6 +20,7 @@ const SURFACE := preload("res://render/materials/lib_surface.gdshader")
 const NOISE := "res://world/kits/textures/kit_noise.png"
 ## Metadata on a material: its library id.
 const META := "lib_id"
+const META_OPTS := "lib_opts"
 ## The wear masks an entry may name, and the depth and detail kinds.
 const WEAR := ["contact", "edge", "streak", "dust", "stain", "variation", "blend"]
 const DEPTH := ["bump", "normal", "parallax", "geometry", "none"]
@@ -120,6 +121,9 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("joint", float(opts.get("joint", s.get("joint", 0.008))))
 	m.set_shader_parameter("contact_mode", int(opts.get("contact", s.get("contact", 0))))
 	m.set_shader_parameter("use_color", float(opts.get("use_color", s.get("use_color", 0.0))))
+	var cr: Variant = opts.get("courses", s.get("courses", [0.0, 0.0, 0.0, 0.0]))
+	m.set_shader_parameter("courses", cr if cr is Vector4 else Vector4(float(cr[0]), float(cr[1]), float(cr[2]), float(cr[3])))
+	m.set_shader_parameter("course_yaw", float(opts.get("course_yaw", 0.0)))
 	m.set_shader_parameter("detail", _detail)
 	_apply_cover(m)
 	_cache[key] = m
@@ -127,10 +131,17 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 
 
 ## Marks a material with its library id (for a material whose shader file alone does not say which entry it is).
-static func tag(m: Material, id: String) -> Material:
+static func tag(m: Material, id: String, opts := {}) -> Material:
 	if m != null:
 		m.set_meta(META, id)
+		if not opts.is_empty():
+			m.set_meta(META_OPTS, opts)
 	return m
+
+
+## The options a stand-in was tagged with (`tag`): what the look hands to `surface` with its id.
+static func opts_of(m: Material) -> Dictionary:
+	return m.get_meta(META_OPTS, {}) if m != null else {}
 
 
 ## The stand-in kit's vertex colour materials (game/scenes/standin/kit.gd materials(): satin, metal, paint) of a system
@@ -138,9 +149,23 @@ static func tag(m: Material, id: String) -> Material:
 ## library surfaces tinted by the vertex colour instead of flat colours. Not for anything that moves (the patterns
 ## are fixed in the world).
 const KIT_KEYS := {"metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin"}
+## The infrastructure kits (P2-083 step 2): their concrete, brick and painted masonry by the vertex colour
+## (`kit_structure`), the rail ballast, and the fittings as above. infra.gd makes a copy per group with its wear.
+const INFRA_KEYS := {"matte": "kit_structure", "road": "kit_ballast", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin"}
+## The landmark kit (P2-083 step 2): dressed stone in courses tinted by the vertex colour; a whitewashed landmark
+## (LANDMARK_PLASTER recipes) is lime plaster.
+const LANDMARK_KEYS := {"matte": "kit_stone", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin"}
+const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
+## A landmark whose stone is coursed ashlar (P2-083 fix round, India Gate): the shader draws the courses from the
+## mesh's own frame (`courses`: course height, block length, joint, height of the first bed joint, in metres), one
+## grid over every face of the recipe (piers, vault, panels, attic and the red plinth at its step height), filtered by
+## the pixel's footprint so the lines are soft up close and their mean far off. The recipe draws no joints of its own
+## (two grids never lined up: a double grid at 1 m, P2-083 step 2), and the shader's own stone pieces are off. India
+## Gate: 0.95 m courses of blocks 1.9 m long (area sheet, board photos C11 to C20), kept clean (wear 0.15).
+const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15}}
 ## The same for the boundary walls, posts and site props of the plots (plot_dress.gd): their painted masonry too
 ## (a coloured wall had no texture at all in the stand-in shader), and their iron.
-const PLOT_KEYS := {"matte": "kit_masonry", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin"}
+const PLOT_KEYS := {"matte": "kit_masonry", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin", "glass": "kit_glass"}
 
 
 static func tag_kit(materials: Dictionary, keys := KIT_KEYS) -> void:
@@ -214,6 +239,10 @@ static func problems(d: Dictionary) -> PackedStringArray:
 			out.append("%s: a %s meets the ground or a wall and has no contact mask" % [id, e.get("class", "")])
 		if str(e.get("family", "")) == "lib_surface" and not e.has("surface"):
 			out.append("%s: a lib_surface entry needs its surface uniforms" % id)
+		# a library surface that says it has a contact mask must know where its seam is (contact_mode), or say when
+		# it does not (P2-083 step 2: the claim was on paper for meshes that carry no seam)
+		if e.has("surface") and "contact" in wear and int((e.surface as Dictionary).get("contact", 0)) == 0 and not debt.has("contact"):
+			out.append("%s: lists a contact mask but its surface has no contact mode and no debt entry for it" % id)
 	var shaders: Dictionary = d.get("shaders", {})
 	for path: String in shaders:
 		var rule: Variant = shaders[path]

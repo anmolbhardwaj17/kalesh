@@ -43,6 +43,8 @@ var root: Node3D
 ## tile id -> records (the folder's infra.json "tiles")
 var records: Dictionary
 var materials := {}
+## group -> {"matte", "road"}: the group's own copies, tagged with the group's wear (P2-083 step 2)
+var _group_mats := {}
 ## The tunnel materials that follow the scene's exposure (tick), and the exposure they were last set for.
 var _tunnel: Array = []
 var _exposure := -1.0
@@ -62,8 +64,18 @@ func _init(parent: Node3D, tile_records: Dictionary) -> void:
 	root = parent
 	records = tile_records
 	materials = Kit.materials()
-	# railings, fittings and painted parts draw as library surfaces tinted by their vertex colour (P2-083)
-	load("res://render/materials/material_library.gd").tag_kit(materials)
+	# every piece draws as a library surface tinted by its vertex colour (P2-083): railings, fittings and painted
+	# parts, and since step 2 the concrete, brick and plaster of the structures and the rail ballast, a copy per
+	# group with the group's wear (the stand-in shader took it per node)
+	var lib: GDScript = load("res://render/materials/material_library.gd")
+	lib.tag_kit(materials, lib.INFRA_KEYS)
+	for g: String in InfraKit.GROUPS:
+		var per := {}
+		for k: String in ["matte", "road"]:
+			var m: Material = (materials[k] as Material).duplicate()
+			lib.tag(m, str(lib.INFRA_KEYS[k]), {"wear": clampf(0.3 + float(InfraKit.WEAR.get(g, 0.3)), 0.0, 1.0)})
+			per[k] = m
+		_group_mats[g] = per
 	# the Pragati Maidan tunnel's painted walls (P2-032): drawn by a shader from the quads' UVs (metres along, height)
 	for k: String in MURALS:
 		var m := ShaderMaterial.new()
@@ -173,7 +185,7 @@ func prepare(tile: Dictionary) -> Variant:
 			for k: String in keys:
 				var arr: Array = arrays[k]
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, KitMesh.CUSTOM_FLAGS if arr[Mesh.ARRAY_CUSTOM0] != null else 0)
-				mesh.surface_set_material(mesh.get_surface_count() - 1, materials.get(k, materials["matte"]))
+				mesh.surface_set_material(mesh.get_surface_count() - 1, (_group_mats[g] as Dictionary).get(k, materials.get(k, materials["matte"])))
 			meshes.append({"group": g, "level": level, "mesh": mesh})
 	return {"meshes": meshes, "triangles": int(built.triangles), "nodes": [], "labels": built.get("labels", [])}
 

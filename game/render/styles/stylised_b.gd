@@ -663,7 +663,7 @@ func material_for(original: Material) -> Material:
 		elif original.has_meta("tile_material"):
 			id = Lib.tile(str(original.get_meta("tile_material")))
 		if id != "" and Lib.entry(id).has("surface"):
-			return Lib.surface(id)
+			return Lib.surface(id, Lib.opts_of(original))
 	return super(original)
 
 

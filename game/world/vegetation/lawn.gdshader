@@ -9,6 +9,8 @@ uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D cover_field : filter_linear, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 uniform bool has_cover = false;
+// a hero lawn (world x, z of its middle, radius m, 1 on): the near turf layer below (P2-083, CP Central Park only)
+uniform vec4 hero_lawn = vec4(0.0, 0.0, 0.0, 0.0);
 
 varying vec3 wpos;
 
@@ -22,6 +24,26 @@ float nz(vec2 p) {
 
 float na(vec2 p) {
 	return texture(noise_tex, p * (1.0 / 64.0)).a;
+}
+
+// value noise on an integer hash, in metres from the hero lawn's middle (small numbers: no sin hash precision loss)
+float hh(vec2 c) {
+	uvec2 q = uvec2(ivec2(c) + ivec2(4096)) * uvec2(1597334673u, 3812015801u);
+	uint n = (q.x ^ q.y) * 1597334673u;
+	return float(n >> 8u) * (1.0 / 16777215.0);
+}
+
+float vn(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hh(i), hh(i + vec2(1.0, 0.0)), u.x), mix(hh(i + vec2(0.0, 1.0)), hh(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+// a detail octave of cell size `cell` m, faded out where the pixel's footprint `pix` nears the cell (no shimmer,
+// no per-pixel speckle: the layer only shows where the screen can draw it as strokes several pixels wide)
+float oct(vec2 p, float cell, float pix) {
+	return (vn(p / cell) - 0.5) * (1.0 - smoothstep(0.25 * cell, 0.6 * cell, pix));
 }
 
 void vertex() {
@@ -60,10 +82,34 @@ void fragment() {
 	col *= mix(1.0, 0.8 + blade * 0.38, near);
 	float weed = step(0.93, na(xz * 1.3 + 41.0)) * near;
 	col = mix(col, lin(vec3(0.36, 0.48, 0.2)), weed * 0.5);
+	// the hero lawn up close (P2-083, the board's cp_park_d15 read flat at the player's feet: the texture grain above is
+	// mip-filtered away at eye height): turf tufts and blade strokes, thin patches where the soil shows through, and a
+	// patchy tone (fresher and yellowed clumps), all from the pixel-filtered noise above, fading in within 15 m
+	vec2 fw = fwidth(xz);
+	float pix = max(fw.x, fw.y);
+	vec2 hp = xz - hero_lawn.xy;
+	float hero = hero_lawn.w * (1.0 - smoothstep(hero_lawn.z - 4.0, hero_lawn.z, length(hp)));
+	float turf = hero * (1.0 - smoothstep(8.0, 15.0, dist));
+	vec3 turf_n = vec3(0.0);
+	if (turf > 0.0) {
+		float tone = vn(hp * 0.7 + 3.0) * 0.6 + vn(hp * 2.3 + 9.0) * 0.4;
+		float tuft = oct(hp, 0.16, pix) + oct(hp + 17.0, 0.065, pix) * 0.9;
+		float stroke = oct(vec2(hp.x, hp.y * 0.5) + 31.0, 0.03, pix);
+		float thin = smoothstep(0.62, 0.8, vn(hp * 2.6 + 51.0) * 0.65 + vn(hp * 9.0 + 7.0) * 0.35);
+		float grit = oct(hp + 63.0, 0.03, pix);
+		vec3 fresh = lin(vec3(0.42, 0.53, 0.24));
+		vec3 straw = lin(vec3(0.6, 0.58, 0.36));
+		vec3 t = mix(col, mix(fresh, straw, smoothstep(0.35, 0.75, tone)) * (0.85 + big * 0.25), 0.35);
+		t *= 1.0 + tuft * 0.9 + stroke * 0.7;
+		vec3 soil = lin(vec3(0.5, 0.43, 0.33)) * (0.85 + grit * 0.6);
+		t = mix(t, soil, thin * 0.55 * (1.0 - bare));
+		col = mix(col, t, turf);
+		turf_n = vec3(tuft * 0.5 + stroke * 0.4, 0.0, (tuft - stroke) * 0.4) * turf;
+	}
 	// the look's exposure: plain light colours read near white unless they sit lower (ground_cover.gdshader 0.55)
 	ALBEDO = col * 0.62;
 	ROUGHNESS = 0.92;
 	SPECULAR = 0.25;
 	// grass is not flat: a little light-dependent grain from the blade noise
-	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4((blade - 0.5) * 0.25 * near, 0.0, (fine - 0.5) * 0.25 * near, 0.0)).xyz);
+	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4((blade - 0.5) * 0.25 * near + turf_n.x, 0.0, (fine - 0.5) * 0.25 * near + turf_n.z, 0.0)).xyz);
 }

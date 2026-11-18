@@ -108,6 +108,9 @@ import { platformSources } from './infra/platforms.ts';
 import type { OverheadResult } from './elevation/overhead.ts';
 import type { Shell } from './tile/shells.ts';
 import { runTileStep } from './sources/tilestage.ts';
+import { MATERIAL_ORDER, MERGED } from './tile/cutter.ts';
+import { materialInvariant } from './tile/materialgate.ts';
+import type { MaterialRegistry } from './tile/materialgate.ts';
 import { runCityStep, runClearGroundStep, runParcelStep } from './sources/areastage.ts';
 import type { AreaStep } from './sources/areastage.ts';
 import { readWarm, warmKey, writeWarm } from './sources/warmstart.ts';
@@ -657,6 +660,8 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
         check(g.invariants);
         generated = { shells: g.city.shells, placements: new Map([...g.city.placements].map(([id, t]) => [id, t.list])), lines: g.city.lines.length };
       }
+      // the material audit's bake gate (P2-083): no material name the tiles carry may draw as a flat colour
+      check([materialInvariant(readMaterialRegistry(opts.root), [...new Set([...MATERIAL_ORDER, ...Object.values(MERGED)])], fs.existsSync(path.join(opts.root, 'game', 'project.godot')))]);
       const res = runTileStep({
         root: opts.root, out: report.tiles.out ?? tileFolder(plan), stage: plan.id, block: plan.def.block, origin: plan.origin, offset: blockFrame(districts, plan.def.block).offset,
         outline: repaired.outline, lanes: laneBuild, meshed, ground: grounded, repaired, places: layout.input.places, only: report.tiles.only, log: opts.log,
@@ -688,6 +693,13 @@ export function readGateFile(root: string): GateFile {
   if (!fs.existsSync(f)) return { explanations: [], findings: [] };
   const j = JSON.parse(fs.readFileSync(f, 'utf8')) as Partial<GateFile>;
   return { explanations: j.explanations ?? [], findings: j.findings ?? [] };
+}
+
+/** game/data/materials.json under a repo root (the material library registry), or null when the file is not there. */
+export function readMaterialRegistry(root: string): MaterialRegistry | null {
+  const f = path.join(root, 'game', 'data', 'materials.json');
+  if (!fs.existsSync(f)) return null;
+  return JSON.parse(fs.readFileSync(f, 'utf8')) as MaterialRegistry;
 }
 
 /** The folder a stage's tiles go to: the stage's `tiles` field, else game/world/tiles (gitignored, read by the game). */

@@ -41,6 +41,11 @@ static func build(recs: Dictionary, origin: Vector3) -> Dictionary:
 	for g: String in GROUPS:
 		out[g].base.xf = to_local
 		out[g].near.xf = to_local
+		# chamfered boxes, and each standing piece's foot for the contact grime (P2-083 step 2; the tunnel group's own
+		# shaders read their UVs for other things, so it carries no feet)
+		for level: String in ["base", "near"]:
+			out[g][level].soft = true
+			out[g][level].seams = g != "tunnel"
 	var road: Dictionary = out.road
 	for e: Dictionary in recs.get("edges", []):
 		Road.edge(road.base, road.near, e)

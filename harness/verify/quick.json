@@ -13,7 +13,8 @@
     "city_north_up",
     "city_mirror",
     "city_ito_flyover_drive",
-    "city_chandni_walk"
+    "city_chandni_walk",
+    "material_audit"
   ],
   "areas": [
     {
