@@ -33,6 +33,12 @@ static func cases() -> Array:
 		{"id": "cp_circle", "tier": "hero", "height": 11.5, "yaw": 0.0, "kit": {"recipe": "cp_circle", "sectors": [
 			{"r0": 140.0, "r1": 215.0, "a0": 10.0, "a1": 55.0, "base": 1.0, "band": "inner"},
 			{"r0": 250.0, "r1": 300.0, "a0": 200.0, "a1": 240.0, "base": 2.0, "band": "outer"}]}},
+		# P2-121: a princely house on a butterfly plan (two wings that meet at a hall), front to the south
+		{"id": "baroda_house", "tier": "signature", "height": 15.0, "yaw": 180.0, "kit": {"recipe": "princely_house",
+			"body": [[[-10, -12], [10, -12], [12, 0], [34, 14], [28, 24], [8, 12], [0, 16], [-8, 12], [-28, 24], [-34, 14], [-12, 0]]],
+			"house": {"hall": [0, -2], "hallR": 10.0, "frontDeg": 180.0, "frontM": 18.0}}},
+		{"id": "bikaner_house", "tier": "signature", "height": 12.0, "yaw": 0.0, "kit": {"recipe": "princely_house",
+			"body": [[[-20, -10], [20, -10], [20, 10], [-20, 10]]], "house": {"hall": [0, 0], "hallR": 10.0, "frontDeg": 0.0, "frontM": 10.0}}},
 	]
 
 

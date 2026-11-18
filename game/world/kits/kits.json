@@ -18,6 +18,8 @@
     "commercial_block": "office",
     "civic_hall": "office",
     "bungalow": "lutyens",
+    "vista_block": "lutyens",
+    "vista_lodge": "lutyens",
     "low_row_market": "market",
     "trade_row": "hardware",
     "shed": "hardware"

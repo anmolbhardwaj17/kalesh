@@ -9,7 +9,7 @@ import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import {
   tierOf, zonesFromBlocks, syncZones, checkZones, examStatus, newestReport, finalRefusal, blendRefusal, markFinal, markBlockout, zoneStates,
-  zoneCounts, zoneLine, zonesView, readBlocks, dashboardZones, JUDGE_AGENT_REL,
+  zoneCounts, zoneLine, zonesView, readBlocks, dashboardZones, JUDGE_AGENT_REL, checkDistrictZones, districtZonesFromMap,
 } from './zones.mjs';
 import { validateStoryboard } from './reel_lib.mjs';
 import { copyZones } from './playcopy.mjs';
@@ -177,6 +177,28 @@ describe('the real zones.json', () => {
     expect(c.total).toBeGreaterThanOrEqual(82);
     expect(c.final).toBe(0);
     expect(c.byTier.walkable.blockout + c.byTier.set.blockout + c.byTier.strip.blockout).toBe(c.total);
+  });
+
+  it('lists the district zones of the zone map, each with its building set (P2-121)', () => {
+    const real = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'zones.json'), 'utf8'));
+    const map = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'areas', 'zone_map.json'), 'utf8'));
+    expect(checkDistrictZones(real, map)).toEqual([]);
+    expect(real.districtZones).toHaveLength(map.zones.length);
+    expect(real.districtZones.find((z) => z.id === 'RL/Z-BUNG')).toEqual({ id: 'RL/Z-BUNG', district: 'RL', block: null, name: 'Lutyens bungalows, behind the hedges', set: 'lutyens_bungalow', archetype: 'lutyens_bungalow' });
+  });
+
+  it('sync copies the district zones, keeps them when no map is given, and check finds a drift', () => {
+    const blocks = [{ id: 'PD-01', reach: 'A', tiles: ['1_1'] }];
+    const map = { zones: [{ id: 'PD/PD-01', district: 'PD', block: 'PD-01', name: 'Red Fort crossing', set: 'heritage_fort_precinct', archetype: 'heritage_fort_precinct', rings: [] }, { id: 'PD/Z-MID', district: 'PD', block: null, name: 'The lanes', set: 'old_city_lanes', archetype: 'old_city_dense', rings: [] }] };
+    const a = syncZones(null, blocks, { zoneMap: map });
+    expect(a.data.districtZones).toEqual(districtZonesFromMap(map));
+    expect(a.data.districtZones[1]).toEqual({ id: 'PD/Z-MID', district: 'PD', block: null, name: 'The lanes', set: 'old_city_lanes', archetype: 'old_city_dense' });
+    expect(syncZones(a.data, blocks).data.districtZones).toEqual(a.data.districtZones);
+    expect(checkDistrictZones(a.data, map)).toEqual([]);
+    expect(checkDistrictZones({ zones: [] }, map)).toEqual(['zones.json has no districtZones: the zone map has zones (run zones.mjs sync)']);
+    const drift = { ...a.data, districtZones: [{ ...a.data.districtZones[0], set: 'old_city_bazaar' }, { id: 'PD/Z-GONE', district: 'PD', block: null, name: 'x', set: 'y' }] };
+    expect(checkDistrictZones(drift, map)).toEqual(['PD/PD-01: zones.json differs from the zone map (run zones.mjs sync)', 'PD/Z-MID is a district zone of the zone map but not in zones.json (run zones.mjs sync)', 'PD/Z-GONE is a district zone in zones.json but not in the zone map']);
+    expect(checkDistrictZones({ zones: [] }, null)).toEqual([]);
   });
 });
 

@@ -1,0 +1,59 @@
+{
+ "id": "hotel_strip",
+ "kind": "archetype",
+ "confidence": "low",
+ "sheet": "harness/design/areas/paharganj_station.md; harness/design/map/STAGE2_DISTRICTS.md",
+ "notes": "A strip of budget hotels (P2-121): the hotel stacks of the Paharganj sheet without the station.",
+ "buildings": {
+  "mix": {
+   "hotel_stack": 0.6,
+   "shop_house": 0.25,
+   "commercial_block": 0.15
+  },
+  "floors": {
+   "p10": 3,
+   "p50": 5,
+   "p90": 6
+  },
+  "ground_floor": "shops, travel desks and hotel doors on every street frontage",
+  "colours": [
+   "painted_pink",
+   "painted_blue",
+   "painted_yellow",
+   "brown_cream"
+  ],
+  "materials": [
+   "painted plaster",
+   "brick"
+  ],
+  "roof": {
+   "dish": 0.7
+  },
+  "roofline": "rooftop terraces with cell masts, dish antennas and lit hoardings",
+  "wires": "very_high",
+  "upkeep": "worn"
+ },
+ "props": {
+  "hoardings": "high",
+  "poles_and_wires": "very_high"
+ },
+ "signs": {
+  "density": "very_high"
+ },
+ "greenery": {
+  "street_trees": "rare",
+  "lawns": "none",
+  "species": [
+   "peepal",
+   "neem"
+  ]
+ },
+ "wear": 0.7,
+ "evidence": {
+  "buildings": "sheet paharganj_station 'Buildings': dense tall 4 to 6 storey buildings jammed edge to edge, hotel and guesthouse signs stacked on every floor, painted pink, blue, yellow, rooftop terraces with cell masts and dish antennas; the owner-signed map design STAGE2_DISTRICTS.md 'Building types': hotel strip, neon budget hotels. Shares are an estimate",
+  "props": "sheet paharganj_station 'Street lamps' (large lit hoardings on the roof of hotels) and the archetype old_city_bazaar (wires and hoardings of the same streets)",
+  "signs": "sheet paharganj_station 'Buildings': hotel and guesthouse signs stacked on every floor",
+  "greenery": "the drawn profile paharganj_station (sheet paharganj_station 'Trees and planting': peepal and neem, few)",
+  "wear": "the archetype old_city_dense (0.8) and the sheet paharganj_station for the same streets; an estimate"
+ }
+}

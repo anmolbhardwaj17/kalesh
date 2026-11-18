@@ -36,6 +36,11 @@
     { "id": "infra_fly_t1_piers", "from": "infra", "v": "FLY-T1", "part": "piers", "area": "ito", "size": [5.0, 6.0], "look": 3.0, "eye": 1.7 },
     { "id": "infra_fob_b4_fobs", "from": "infra", "v": "FOB-B4", "part": "fobs", "size": [14.0, 8.0], "deckLook": true, "eye": 1.7, "close": 6, "closeLook": 2.5 },
     { "id": "infra_fob_b3_fobs", "from": "infra", "v": "FOB-B3", "part": "fobs", "area": "ito", "size": [14.0, 8.0], "deckLook": true, "eye": 1.7, "close": 6, "closeLook": 2.5 },
-    { "id": "infra_sub_s4_theads", "from": "infra", "v": "SUB-S4", "part": "theads", "size": [5.0, 3.0] }
+    { "id": "infra_sub_s4_theads", "from": "infra", "v": "SUB-S4", "part": "theads", "size": [5.0, 3.0] },
+    {"id":"lm_hyderabad_house","at":[480.2,214.1,167.4],"facing":[0.41,0.91],"size":[46,16],"look":6,"eye":1.7},
+    {"id":"lm_baroda_house","at":[722.5,215.4,64.5],"facing":[-0.24,0.97],"size":[46,16],"look":6,"eye":1.7},
+    {"id":"lm_patiala_house","at":[1115.1,213.7,204.2],"facing":[-0.88,0.47],"size":[46,16],"look":6,"eye":1.7},
+    {"id":"lm_jaipur_house","at":[1081.9,212.7,763.1],"facing":[-0.84,-0.54],"size":[46,16],"look":6,"eye":1.7},
+    {"id":"lm_bikaner_house","at":[658.4,213.5,874.8],"facing":[-0.12,-0.99],"size":[46,16],"look":6,"eye":1.7}
   ]
 }

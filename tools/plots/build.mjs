@@ -17,6 +17,7 @@ import { geoToWorld } from '../geo/projection.ts';
 import { CL_BUILDING, CL_GREEN, CL_OPEN, CL_ROAD, CL_WALK, CL_WATER, cellOf, distanceField, makeGrid, scanPolygon, scanTriangle, inRing } from './raster.ts';
 import { boundaryRuns, joinRuns, simplify } from './edges.ts';
 import { DRIVEN, footprintOf, makePlan, reachField, ruleOf } from './plan.ts';
+import { dropByZone, fitLine, plotZoneFit } from '../bake/areas/zonefit_io.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const COVER_RES = 2;
@@ -294,6 +295,13 @@ export async function buildPlots(opts = {}) {
     backFaces: (rules.back_faces ?? []).map(pin), vendors: (rules.vendors ?? []).map(pin),
   };
   const plan = makePlan(inp);
+  // the prop recipe of the zone (P2-121): a piece of a kind the building set of its zone never has is not placed
+  // (a works site on the ceremonial lawns, a scrap car in a fort precinct); the zone-fit check below then finds none
+  const zoneDrop = dropByZone(ROOT, plan, off);
+  if (zoneDrop) {
+    plan.stats.zone_dropped = zoneDrop.props + zoneDrop.walls;
+    log(`zone recipes: ${zoneDrop.props} props and ${zoneDrop.walls} walls of a kind their zone never has were not placed (${Object.entries(zoneDrop.byKind).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'})`);
+  }
   log(`plan in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${plan.props.length} props, ${plan.walls.length} walls, ${plan.lines.length} lines`);
 
   if (o.dry) {
@@ -419,6 +427,13 @@ export async function buildPlots(opts = {}) {
     tiles: counts,
   };
   fs.writeFileSync(path.join(o.tiles, 'plots.json'), JSON.stringify(doc, null, 1));
+  // the zone-fit check (P2-121): no plot piece the prop recipe of its zone never has, no layout study fact broken
+  const zoneFit = plotZoneFit(ROOT, index.stage ?? 'pilot', plan, off);
+  if (zoneFit) {
+    plan.checks.zone_fit = zoneFit.failures;
+    plan.checks.zone_facts = zoneFit.facts.failures;
+    log(fitLine(zoneFit));
+  }
   const summary = {
     bakeHash: index.bakeHash,
     seconds: Math.round((Date.now() - t0) / 100) / 10,

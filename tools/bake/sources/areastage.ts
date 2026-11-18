@@ -17,8 +17,10 @@ import { INSTANCE_BYTES, PLACEMENT_BUDGET_BYTES, blendTransects, generateCity, p
 import type { CityResult, ParcelPlan } from '../areas/generator.ts';
 import { AREA_LIMITS, areaInvariants, mb } from '../areas/checks.ts';
 import type { AreasRecord } from '../areas/checks.ts';
-import { buildIndex, checkData, parseAreaFiles } from '../areas/profiles.ts';
-import type { AreaData } from '../areas/profiles.ts';
+import { areasAt, buildIndex, checkData, parseAreaFiles } from '../areas/profiles.ts';
+import type { AreaData, AreaIndex } from '../areas/profiles.ts';
+import { buildingFit, checkFactsFile, factBreaches, fitRecord } from '../areas/zonefit.ts';
+import type { FactsFile, FitBuilding, FitRecord } from '../areas/zonefit.ts';
 import { citySvg, transectSvg } from '../areas/render.ts';
 import type { P2 } from '../geom.ts';
 import { ringCentroid } from '../geom.ts';
@@ -34,6 +36,59 @@ import type { StepContext } from './meshstage.ts';
 const clock = (globalThis as unknown as { performance: { now(): number } }).performance;
 const AREAS_DIR = path.join('harness', 'data', 'areas');
 const BLUEPRINT_DIR = path.join('harness', 'data', 'blueprints');
+/** The layout studies' facts files (P2-147, P2-121): harness/design/areas/<area>_layout_facts.json. */
+const FACTS_DIR = path.join('harness', 'design', 'areas');
+const KITS_FILE = path.join('game', 'world', 'kits', 'kits.json');
+/** Where the zone-fit records go (the dashboard page /zoning reads them). */
+export const ZONING_REPORT_DIR = path.join('harness', 'reports', 'map', 'zoning');
+
+/** The facts files of the layout studies, checked; an empty list when the repo has none. */
+export function readFactsFiles(root: string, areaIds: ReadonlySet<string>): FactsFile[] {
+  const dir = path.join(root, FACTS_DIR);
+  if (!fs.existsSync(dir)) return [];
+  const out: FactsFile[] = [];
+  for (const name of fs.readdirSync(dir).sort()) {
+    if (!name.endsWith('_layout_facts.json')) continue;
+    const f = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')) as FactsFile;
+    const bad = checkFactsFile(f, `harness/design/areas/${name}`, areaIds);
+    if (bad.length) throw new Error(`layout facts: ${bad.length} problems, first: ${bad[0]}`);
+    out.push(f);
+  }
+  return out;
+}
+
+/** Building type to kit id (game/world/kits/kits.json `types`); empty when the game has no kit file. */
+export function readKitOf(root: string): Record<string, string> {
+  const f = path.join(root, KITS_FILE);
+  return fs.existsSync(f) ? ((JSON.parse(fs.readFileSync(f, 'utf8')) as { types?: Record<string, string> }).types ?? {}) : {};
+}
+
+/**
+ * The zone-fit check of the buildings (P2-121): every building against the kits of its zone, and the layout studies'
+ * facts on buildings. Null when the area data has no zone map.
+ */
+export function zoneFitBuildings(stage: string, plan: ParcelPlan, city: CityResult, index: AreaIndex, kitOf: Readonly<Record<string, string>>, facts: readonly FactsFile[]): { record: FitRecord; invariants: InvariantResult[] } | null {
+  const field = plan.sampler.zones;
+  if (!field) return null;
+  const centre = new Map(plan.footprints.map((f) => [f.id, ringCentroid(f.ring)]));
+  const buildings: FitBuilding[] = [];
+  for (const bp of city.plans.values()) {
+    const c = centre.get(bp.id);
+    if (c) buildings.push({ id: bp.id, x: c.x, z: c.z, type: bp.type, floors: bp.floors, worship: bp.worship });
+  }
+  // a drawn area is a hand-made refinement over the zones: where its profile has a weight, its own kits may stand too
+  const areaKits = (x: number, z: number): string[] => plan.sampler.weightsAt(x, z, true).flatMap((w) => (w.key.startsWith('area:') ? (field.map.areas?.[w.key.slice(5)] ?? []) : []));
+  const fit = buildingFit(buildings, field, kitOf, areaKits);
+  const fb = factBreaches(facts, { buildings, kitOf }, (area, x, z) => areasAt(index, x, z).some((a) => a.id === area));
+  const record = fitRecord('buildings', stage, fit, { files: facts.length, ...fb });
+  return {
+    record,
+    invariants: [
+      { id: 'ZONE-01.kit_fit', ok: fit.failures.length === 0, detail: fit.failures.length === 0 ? `${fit.checked} buildings checked against the kits of their zone's building set (${Object.keys(fit.bySet).length} sets, ${fit.noZone} outside every zone): every kit belongs` : `${fit.failures.length} of ${fit.checked} buildings stand in a zone whose building set does not allow their kit: ${fit.failures.slice(0, 4).map((f) => `${f.id} ${f.what}`).join('; ')}` },
+      { id: 'ZONE-02.layout_facts', ok: fb.failures.length === 0, detail: fb.failures.length === 0 ? `${fb.checked} facts of ${facts.length} layout study facts files checked on the buildings (${fb.facts} facts in all, ${fb.unchecked.length} wait for a check of their own): none broken` : `${fb.failures.length} breaches of layout study facts: ${fb.failures.slice(0, 4).map((f) => f.what).join('; ')}` },
+    ],
+  };
+}
 /** The block whose frame the area data is drawn in. */
 export const AREA_BLOCK = 'centre';
 export interface AreaStep {
@@ -54,7 +109,7 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 /** The area data, the blueprints and the keep list from disk; null when the repo has no area data. */
-export function readAreaFiles(root: string): { data: AreaData; blueprints: Blueprint[]; blueprintFiles: number; keep: Set<string>; transects: { id: string; name: string; area: string; from: [number, number]; to: [number, number] }[] } | null {
+export function readAreaFiles(root: string): { data: AreaData; blueprints: Blueprint[]; blueprintFiles: number; keep: Set<string>; transects: { id: string; name: string; area: string; from: [number, number]; to: [number, number] }[]; kitOf: Record<string, string>; facts: FactsFile[] } | null {
   const dir = path.join(root, AREAS_DIR);
   if (!fs.existsSync(path.join(dir, 'areas.geojson'))) return null;
   const files: Record<string, string> = {};
@@ -80,7 +135,7 @@ export function readAreaFiles(root: string): { data: AreaData; blueprints: Bluep
   const keep = new Set<string>(fs.existsSync(keepFile) ? Object.keys((JSON.parse(fs.readFileSync(keepFile, 'utf8')) as { keep?: Record<string, string> }).keep ?? {}) : []);
   const tFile = path.join(dir, 'transects.json');
   const transects = fs.existsSync(tFile) ? (JSON.parse(fs.readFileSync(tFile, 'utf8')) as { transects: { id: string; name: string; area: string; from: [number, number]; to: [number, number] }[] }).transects : [];
-  return { data, blueprints, blueprintFiles, keep, transects };
+  return { data, blueprints, blueprintFiles, keep, transects, kitOf: readKitOf(root), facts: readFactsFiles(root, areaIds) };
 }
 
 /** Rings of the road mesh's faces: the ones the ground meets, and all of them (the decks too). */
@@ -148,7 +203,7 @@ export function runParcelStep(ctx: StepContext, meshed: { input: MeshInput; mesh
   // can run the generator alone in seconds while a profile or a rule is tuned
   const dump = (globalThis as unknown as { process?: { env?: Record<string, string | undefined> } }).process?.env?.['KALESH_AREAS_DUMP'];
   if (dump) fs.writeFileSync(dump, JSON.stringify({ origin, ...map }));
-  const plan = planParcels({ ...map, data: read.data, project: proj, blueprints: read.blueprints, keep: read.keep });
+  const plan = planParcels({ ...map, data: read.data, project: proj, blueprints: read.blueprints, keep: read.keep, kitOf: read.kitOf });
   repaired.footprints = plan.footprints;
   const dir = path.join(reportDir, 'areas');
   fs.mkdirSync(dir, { recursive: true });
@@ -188,6 +243,8 @@ export const AREA_VIEWS: readonly { id: string; name: string; area: string; half
   { id: 'paharganj', name: 'Paharganj and the station', area: 'paharganj_station', halfM: 260 },
   { id: 'ito', name: 'ITO', area: 'ito', halfM: 330 },
   { id: 'cp_edge', name: 'Connaught Place, the outer circle and beyond', area: 'cp_outer_circle', halfM: 520 },
+  // P2-121: the hexagon with the princely houses round it and the Lutyens edge
+  { id: 'india_gate', name: 'India Gate, the princely houses and the Lutyens edge', area: 'india_gate_kartavya_path', halfM: 760 },
 ];
 
 /** Part two: on the built ground. Returns the shells and placements for the tile writer, the record and the checks. */
@@ -204,7 +261,7 @@ export async function runCityStep(
   const rings = faceRings(meshed);
   const left = leftOnRoad(plan.footprints, faceIndex(rings.ground.map((r) => roadFace(r))));
   rec.city = city.stats;
-  rec.transects = transects.map((t) => ({ id: t.id, name: t.name, area: t.area, samples: t.samples.length, maxStep: Math.round(t.maxStep * 1000) / 1000, maxRise: Math.round(t.maxRise * 1000) / 1000, from: Math.round(t.from * 1000) / 1000, to: Math.round(t.to * 1000) / 1000 }));
+  rec.transects = transects.map((t) => ({ id: t.id, name: t.name, area: t.area, samples: t.samples.length, maxStep: Math.round(t.maxStep * 1000) / 1000, maxRise: Math.round(t.maxRise * 1000) / 1000, from: Math.round(t.from * 1000) / 1000, to: Math.round(t.to * 1000) / 1000, ...(t.seamSteps ? { seamSteps: t.seamSteps, maxSeamStep: Math.round(t.maxSeamStep * 1000) / 1000 } : {}) }));
   rec.offRoad = { count: left.count, areaM2: left.areaM2 };
   const dir = step.reportDir;
   const file = path.join(dir, 'generator.json');
@@ -234,6 +291,20 @@ export async function runCityStep(
     if (transects.length) pictures.push(...(await writePicture(ctx.root, `${rel}/blend_${ctx.plan.id}.png`, transectSvg(transects, `Edge blending: the profile mix every 25 m along each transect (${ctx.plan.id})`), 1800)));
     rec.files['pictures'] = pictures;
   }
+  // the zone-fit check (P2-121): every building against the kits of its zone, and the layout studies' facts
+  const zoneInv: InvariantResult[] = [];
+  if (read) {
+    const zf = zoneFitBuildings(ctx.plan.id, plan, city, buildIndex(step.data, (lon, lat) => projectAt(lat, lon, origin)), read.kitOf, read.facts);
+    if (zf) {
+      const zdir = path.join(ctx.root, ZONING_REPORT_DIR);
+      fs.mkdirSync(zdir, { recursive: true });
+      const zfile = path.join(zdir, 'fit_buildings.json');
+      fs.writeFileSync(zfile, JSON.stringify({ _doc: 'The zone-fit check of the buildings of the last bake (P2-121, tools/bake/areas/zonefit.ts): every building against the kits of the building set of its zone (harness/data/areas/zone_map.json, harness/data/districts.json bible) and the layout studies\' facts on buildings. x, z are block metres. The plot pass and the vegetation pass write fit_props.json and fit_plants.json beside it.', ...zf.record }, null, 1) + '\n');
+      rec.zoning = { zones: plan.sampler.zones?.zones.length ?? 0, sets: Object.keys(zf.record.bySet).length, checked: zf.record.checked, failures: zf.record.failures, facts: zf.record.facts, bySet: zf.record.bySet, file: path.relative(ctx.root, zfile) };
+      zoneInv.push(...zf.invariants);
+      ctx.log(`[zones] ${zf.record.checked} buildings against the kits of their zone: ${zf.record.failures} do not belong; layout study facts: ${zf.record.facts.checked} checked of ${zf.record.facts.facts} in ${zf.record.facts.files} files, ${zf.record.facts.failures} broken; by set: ${Object.entries(zf.record.bySet).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+    }
+  }
   rec.ms.city = Math.round(clock.now() - t0);
   for (const [k, v] of Object.entries(s.ms)) rec.ms.parts[`city_${k}`] = v;
   const p = s.placements;
@@ -244,7 +315,7 @@ export async function runCityStep(
   for (const t of transects) ctx.log(`[areas] blend transect ${t.name}: ${t.samples.length} samples 25 m apart, largest step ${(t.maxStep * 100).toFixed(1)} percent, the weight of ${t.area} goes ${t.from.toFixed(2)} to ${t.to.toFixed(2)} (largest rise ${t.maxRise.toFixed(3)})`);
   ctx.log(`[areas] placements: ${p.instances} facade instances of ${p.modules} modules in ${p.tiles} tiles, ${mb(p.bytes)} in all; densest tile ${p.largest ? `${p.largest.id} ${mb(p.largest.bytes)} (${p.largest.instances} instances)` : 'none'} (budget ${mb(PLACEMENT_BUDGET_BYTES)}, ${INSTANCE_BYTES} bytes an instance); ${p.trimmed} instances left out to stay inside it; walls: ${p.exposure.street} on a street, ${p.exposure.open} on open ground, ${p.exposure.hidden} hidden`);
   ctx.log(`[areas] generator ${rec.ms.parcels + rec.ms.city} ms (parcels ${rec.ms.parcels}, buildings ${rec.ms.city}: ${Object.entries(s.ms).map(([k, v]) => `${k} ${v}`).join(', ')}); ${left.count} parcels on a road face`);
-  return { city, rec, invariants: areaInvariants(rec) };
+  return { city, rec, invariants: [...areaInvariants(rec), ...zoneInv] };
 }
 
 const geoOf = (x: number, z: number, origin: { lat: number; lon: number }): { lat: number; lon: number } => {

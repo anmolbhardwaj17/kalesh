@@ -1,5 +1,5 @@
 {
-  "_doc": "Zone states (P2-138). One row per block of the final map: blockout or final. Written only by node harness/bin/zones.mjs (sync, final, blockout); final needs a passing judge report from a judge whose last exam passed. report: the judge report that made it final; exam: the date of that passing exam; date: when it became final.",
+  "_doc": "Zone states (P2-138) and the district zones (P2-121: `districtZones`, the building zones of harness/data/areas/zone_map.json, each with its building set of the district bible; sync copies them from the zone map). One row per block of the final map: blockout or final. Written only by node harness/bin/zones.mjs (sync, final, blockout); final needs a passing judge report from a judge whose last exam passed. report: the judge report that made it final; exam: the date of that passing exam; date: when it became final.",
   "source": "harness/design/map/block_sheet.json",
   "zones": [
     {
@@ -1264,6 +1264,1377 @@
       "exam": null,
       "date": null,
       "history": []
+    }
+  ],
+  "districtZonesSource": "harness/data/areas/zone_map.json",
+  "districtZones": [
+    {
+      "id": "PD/PD-01",
+      "district": "PD",
+      "block": "PD-01",
+      "name": "Red Fort crossing, Netaji Subhash Marg",
+      "set": "heritage_fort_precinct",
+      "archetype": "heritage_fort_precinct"
+    },
+    {
+      "id": "PD/PD-02",
+      "district": "PD",
+      "block": "PD-02",
+      "name": "Chandni Chowk, east half",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "PD/PD-03",
+      "district": "PD",
+      "block": "PD-03",
+      "name": "Chandni Chowk, west half",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "PD/PD-04",
+      "district": "PD",
+      "block": "PD-04",
+      "name": "Meethi Baoli",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "PD/PD-05",
+      "district": "PD",
+      "block": "PD-05",
+      "name": "Jhalar Bazaar and Kucha Zargaran",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "PD/PD-06",
+      "district": "PD",
+      "block": "PD-06",
+      "name": "Kucha Gulab Rai and Kucha Shayar",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "PD/PD-07",
+      "district": "PD",
+      "block": "PD-07",
+      "name": "Kagazi Bazaar and Kitab Sadak",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "PD/PD-08",
+      "district": "PD",
+      "block": "PD-08",
+      "name": "Jama Masjid, steps and gates",
+      "set": "heritage_fort_precinct",
+      "archetype": "heritage_fort_precinct"
+    },
+    {
+      "id": "PD/PD-09",
+      "district": "PD",
+      "block": "PD-09",
+      "name": "Bazaar Dastarkhwan",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "PD/PD-10",
+      "district": "PD",
+      "block": "PD-10",
+      "name": "Sitara Bazaar and the Itwar Bazaar ground",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "PD/PD-11",
+      "district": "PD",
+      "block": "PD-11",
+      "name": "Daryaganj: Itwari Kitab Bazaar and Dilruba Talkies",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "PD/PD-S1",
+      "district": "PD",
+      "block": "PD-S1",
+      "name": "Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+      "set": "heritage_fort_precinct",
+      "archetype": "heritage_fort_precinct"
+    },
+    {
+      "id": "PD/Z-FORT",
+      "district": "PD",
+      "block": null,
+      "name": "Red Fort and its lawns",
+      "set": "heritage_fort_precinct",
+      "archetype": "heritage_fort_precinct"
+    },
+    {
+      "id": "PD/Z-RIVER",
+      "district": "PD",
+      "block": null,
+      "name": "Ring Road bund and Raj Ghat side",
+      "set": "riverside",
+      "archetype": "open_land"
+    },
+    {
+      "id": "PD/Z-DARYA",
+      "district": "PD",
+      "block": null,
+      "name": "Daryaganj grid",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "PD/Z-SOUTH",
+      "district": "PD",
+      "block": null,
+      "name": "The lanes south of Kagazi Bazaar",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "PD/Z-WALL",
+      "district": "PD",
+      "block": null,
+      "name": "Asaf Ali Road front (the south wall line)",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "PD/Z-MID",
+      "district": "PD",
+      "block": null,
+      "name": "The lanes between the Chowk and Kagazi Bazaar",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "PD/Z-MID2",
+      "district": "PD",
+      "block": null,
+      "name": "Z-MID2",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "PD/Z-CIVIC",
+      "district": "PD",
+      "block": null,
+      "name": "Town Hall, the gardens and the bank row",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "PD/Z-STN",
+      "district": "PD",
+      "block": null,
+      "name": "SPM Marg and the Old Delhi station wall",
+      "set": "transit",
+      "archetype": "rail_land"
+    },
+    {
+      "id": "PD/Z-WEST",
+      "district": "PD",
+      "block": null,
+      "name": "The wholesale lanes west and north of Meethi Baoli",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "ST/ST-01",
+      "district": "ST",
+      "block": "ST-01",
+      "name": "Ajmeri Gate forecourt",
+      "set": "transit",
+      "archetype": "rail_land"
+    },
+    {
+      "id": "ST/ST-02",
+      "district": "ST",
+      "block": "ST-02",
+      "name": "GB Road",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "ST/ST-03",
+      "district": "ST",
+      "block": "ST-03",
+      "name": "Musafir Bazaar",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "ST/ST-04",
+      "district": "ST",
+      "block": "ST-04",
+      "name": "Sarai Road hotels",
+      "set": "hotel_strip",
+      "archetype": "hotel_strip"
+    },
+    {
+      "id": "ST/ST-05",
+      "district": "ST",
+      "block": "ST-05",
+      "name": "Gali Imli Wali",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "ST/ST-06",
+      "district": "ST",
+      "block": "ST-06",
+      "name": "Patri Wali Basti",
+      "set": "basti",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "ST/Z-YARD",
+      "district": "ST",
+      "block": null,
+      "name": "New Delhi station and the yards",
+      "set": "rail_land",
+      "archetype": "rail_land"
+    },
+    {
+      "id": "ST/Z-PAH",
+      "district": "ST",
+      "block": null,
+      "name": "Paharganj lanes",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "ST/Z-NABI",
+      "district": "ST",
+      "block": null,
+      "name": "Nabi Karim",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "ST/Z-NABI2",
+      "district": "ST",
+      "block": null,
+      "name": "Z-NABI2",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "ST/Z-RLY",
+      "district": "ST",
+      "block": null,
+      "name": "Railway colonies",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "ST/Z-MINTO",
+      "district": "ST",
+      "block": null,
+      "name": "Minto Road quarters",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "ST/Z-WALL",
+      "district": "ST",
+      "block": null,
+      "name": "The wall line behind GB Road",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "CP/CP-01",
+      "district": "CP",
+      "block": "CP-01",
+      "name": "Inner Circle and Central Park",
+      "set": "colonial_cbd",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "CP/CP-02",
+      "district": "CP",
+      "block": "CP-02",
+      "name": "Outer Circle west: the cinema corner",
+      "set": "colonial_cbd",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "CP/CP-03",
+      "district": "CP",
+      "block": "CP-03",
+      "name": "Outer Circle east: the Barakhamba mouth and Shanti Market",
+      "set": "colonial_cbd",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "CP/CP-04",
+      "district": "CP",
+      "block": "CP-04",
+      "name": "Patal Bazaar and the Janpath mouth",
+      "set": "parks_and_gardens",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "CP/CP-05",
+      "district": "CP",
+      "block": "CP-05",
+      "name": "Pahadi Market, Janpath",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "CP/CP-06",
+      "district": "CP",
+      "block": "CP-06",
+      "name": "Jantar Mantar and the protest road",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "CP/CP-07",
+      "district": "CP",
+      "block": "CP-07",
+      "name": "Agrasen ki Baoli and the Hailey lanes",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "CP/Z-N",
+      "district": "CP",
+      "block": null,
+      "name": "North of the Outer Circle",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "CP/Z-E",
+      "district": "CP",
+      "block": null,
+      "name": "Barakhamba towers",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "CP/Z-S",
+      "district": "CP",
+      "block": null,
+      "name": "Hotels and institutes",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "CP/Z-W",
+      "district": "CP",
+      "block": null,
+      "name": "West of the circle",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "CP/Z-SW",
+      "district": "CP",
+      "block": null,
+      "name": "Z-SW",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "CP/Z-MID",
+      "district": "CP",
+      "block": null,
+      "name": "Offices behind the circle",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "IT/IT-01",
+      "district": "IT",
+      "block": "IT-01",
+      "name": "ITO crossing",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "IT/IT-02",
+      "district": "IT",
+      "block": "IT-02",
+      "name": "Press row, Bahadur Shah Zafar Marg",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "IT/IT-03",
+      "district": "IT",
+      "block": "IT-03",
+      "name": "Feroz Shah Kotla ruins",
+      "set": "ruins_park",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "IT/IT-04",
+      "district": "IT",
+      "block": "IT-04",
+      "name": "Purana Qila lake and the zoo gate",
+      "set": "ruins_park",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "IT/IT-05",
+      "district": "IT",
+      "block": "IT-05",
+      "name": "Raj Ghat",
+      "set": "ruins_park",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "IT/IT-S1",
+      "district": "IT",
+      "block": "IT-S1",
+      "name": "The High Court on Sher Shah Road",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "IT/Z-EXPO",
+      "district": "IT",
+      "block": null,
+      "name": "The exhibition grounds",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "IT/Z-FORT",
+      "district": "IT",
+      "block": null,
+      "name": "Purana Qila and the zoo",
+      "set": "heritage_fort_precinct",
+      "archetype": "heritage_fort_precinct"
+    },
+    {
+      "id": "IT/Z-COURT",
+      "district": "IT",
+      "block": null,
+      "name": "The courts and Tilak Marg",
+      "set": "central_vista_offices",
+      "archetype": "central_vista_offices"
+    },
+    {
+      "id": "IT/Z-MANDI",
+      "district": "IT",
+      "block": null,
+      "name": "Babu Colony, theatres and colleges",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "IT/Z-IP",
+      "district": "IT",
+      "block": null,
+      "name": "IP Estate offices",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "IT/Z-STAD",
+      "district": "IT",
+      "block": null,
+      "name": "Kotla Stadium and the Ring Road front",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "IT/Z-RIVER",
+      "district": "IT",
+      "block": null,
+      "name": "The riverfront",
+      "set": "riverside",
+      "archetype": "open_land"
+    },
+    {
+      "id": "RL/RL-01",
+      "district": "RL",
+      "block": "RL-01",
+      "name": "India Gate and the hexagon",
+      "set": "ceremonial_avenue",
+      "archetype": "ceremonial_avenue"
+    },
+    {
+      "id": "RL/RL-02",
+      "district": "RL",
+      "block": "RL-02",
+      "name": "Vijay Chowk and the Raisina slope",
+      "set": "lutyens_government",
+      "archetype": "lutyens_government"
+    },
+    {
+      "id": "RL/RL-03",
+      "district": "RL",
+      "block": "RL-03",
+      "name": "Nawab Market",
+      "set": "government_colony_market",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "RL/RL-04",
+      "district": "RL",
+      "block": "RL-04",
+      "name": "Lodhi Garden corner",
+      "set": "ridge_forest",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RL/RL-S1",
+      "district": "RL",
+      "block": "RL-S1",
+      "name": "Rajdhani Gymkhana",
+      "set": "walled_compounds",
+      "archetype": "low_density_compounds"
+    },
+    {
+      "id": "RL/RL-S2",
+      "district": "RL",
+      "block": "RL-S2",
+      "name": "Rajdhani Golf Club",
+      "set": "open_ground",
+      "archetype": "open_land"
+    },
+    {
+      "id": "RL/RL-S3",
+      "district": "RL",
+      "block": "RL-S3",
+      "name": "The bungalow on Amaltas Lane",
+      "set": "lutyens_bungalow",
+      "archetype": "lutyens_bungalow"
+    },
+    {
+      "id": "RL/RL-H1",
+      "district": "RL",
+      "block": "RL-H1",
+      "name": "Kartavya Path lawns",
+      "set": "ceremonial_avenue",
+      "archetype": "ceremonial_avenue"
+    },
+    {
+      "id": "RL/Z-EST",
+      "district": "RL",
+      "block": null,
+      "name": "The President's Estate",
+      "set": "lutyens_government",
+      "archetype": "lutyens_government"
+    },
+    {
+      "id": "RL/Z-SEC",
+      "district": "RL",
+      "block": null,
+      "name": "The Secretariat blocks",
+      "set": "lutyens_government",
+      "archetype": "lutyens_government"
+    },
+    {
+      "id": "RL/Z-NORTH",
+      "district": "RL",
+      "block": null,
+      "name": "Hotels and institutes",
+      "set": "central_vista_offices",
+      "archetype": "central_vista_offices"
+    },
+    {
+      "id": "RL/Z-PRINCE",
+      "district": "RL",
+      "block": null,
+      "name": "The princely houses",
+      "set": "princely_houses",
+      "archetype": "princely_houses"
+    },
+    {
+      "id": "RL/Z-BUNG",
+      "district": "RL",
+      "block": null,
+      "name": "Lutyens bungalows, behind the hedges",
+      "set": "lutyens_bungalow",
+      "archetype": "lutyens_bungalow"
+    },
+    {
+      "id": "RL/Z-PAND",
+      "district": "RL",
+      "block": null,
+      "name": "Pandara Road and the colony by the golf course",
+      "set": "lutyens_bungalow",
+      "archetype": "lutyens_bungalow"
+    },
+    {
+      "id": "RL/Z-GOLF",
+      "district": "RL",
+      "block": null,
+      "name": "The golf course",
+      "set": "parks_and_gardens",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RL/Z-LODHI",
+      "district": "RL",
+      "block": null,
+      "name": "Lodhi Garden",
+      "set": "parks_and_gardens",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RL/Z-INST",
+      "district": "RL",
+      "block": null,
+      "name": "Lodhi Estate and the institutes",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "RL/Z-RACE",
+      "district": "RL",
+      "block": null,
+      "name": "The racecourse",
+      "set": "open_ground",
+      "archetype": "open_land"
+    },
+    {
+      "id": "KG/KG-01",
+      "district": "KG",
+      "block": "KG-01",
+      "name": "ISBT",
+      "set": "transit",
+      "archetype": "rail_land"
+    },
+    {
+      "id": "KG/KG-02",
+      "district": "KG",
+      "block": "KG-02",
+      "name": "Kashmere Gate and Purza Bazaar",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "KG/KG-03",
+      "district": "KG",
+      "block": "KG-03",
+      "name": "Kashti Ghat",
+      "set": "riverside",
+      "archetype": "open_land"
+    },
+    {
+      "id": "KG/KG-04",
+      "district": "KG",
+      "block": "KG-04",
+      "name": "Old Delhi station",
+      "set": "transit",
+      "archetype": "rail_land"
+    },
+    {
+      "id": "KG/KG-S1",
+      "district": "KG",
+      "block": "KG-S1",
+      "name": "Purana Yard",
+      "set": "rail_land",
+      "archetype": "rail_land"
+    },
+    {
+      "id": "KG/Z-STN",
+      "district": "KG",
+      "block": null,
+      "name": "Old Delhi station and its yard",
+      "set": "rail_land",
+      "archetype": "rail_land"
+    },
+    {
+      "id": "KG/Z-MORI",
+      "district": "KG",
+      "block": null,
+      "name": "Mori Gate",
+      "set": "old_city_bazaar",
+      "archetype": "old_city_bazaar"
+    },
+    {
+      "id": "KG/Z-CIVIL",
+      "district": "KG",
+      "block": null,
+      "name": "College and church compounds",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "KG/Z-QUD",
+      "district": "KG",
+      "block": null,
+      "name": "Qudsia Bagh and the stack",
+      "set": "parks_and_gardens",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "KG/Z-LOTH",
+      "district": "KG",
+      "block": null,
+      "name": "Lothian Road fronts",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "KG/Z-RIV",
+      "district": "KG",
+      "block": null,
+      "name": "The river side",
+      "set": "riverside",
+      "archetype": "open_land"
+    },
+    {
+      "id": "JP/JP-01",
+      "district": "JP",
+      "block": "JP-01",
+      "name": "Laxmi Nagar market on Vikas Marg",
+      "set": "mixed_midrise",
+      "archetype": "mixed_midrise"
+    },
+    {
+      "id": "JP/JP-02",
+      "district": "JP",
+      "block": "JP-02",
+      "name": "Kiran Mohalla",
+      "set": "mixed_midrise",
+      "archetype": "mixed_midrise"
+    },
+    {
+      "id": "JP/JP-03",
+      "district": "JP",
+      "block": "JP-03",
+      "name": "Topper Gali",
+      "set": "mixed_midrise",
+      "archetype": "mixed_midrise"
+    },
+    {
+      "id": "JP/JP-04",
+      "district": "JP",
+      "block": "JP-04",
+      "name": "Gali Kabadi Wali",
+      "set": "mixed_midrise",
+      "archetype": "mixed_midrise"
+    },
+    {
+      "id": "JP/JP-05",
+      "district": "JP",
+      "block": "JP-05",
+      "name": "Bela basti",
+      "set": "basti",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "JP/JP-H1",
+      "district": "JP",
+      "block": "JP-H1",
+      "name": "Loha Pul",
+      "set": "open_ground",
+      "archetype": "open_land"
+    },
+    {
+      "id": "JP/JP-H2",
+      "district": "JP",
+      "block": "JP-H2",
+      "name": "Khadar tracks",
+      "set": "riverside",
+      "archetype": "open_land"
+    },
+    {
+      "id": "JP/Z-KHADAR",
+      "district": "JP",
+      "block": null,
+      "name": "Floodplain fields",
+      "set": "riverside",
+      "archetype": "open_land"
+    },
+    {
+      "id": "JP/Z-EAST",
+      "district": "JP",
+      "block": null,
+      "name": "Roofs below the bund",
+      "set": "mixed_midrise",
+      "archetype": "mixed_midrise"
+    },
+    {
+      "id": "JP/Z-SHAK",
+      "district": "JP",
+      "block": null,
+      "name": "Back lanes behind the den",
+      "set": "mixed_midrise",
+      "archetype": "mixed_midrise"
+    },
+    {
+      "id": "JP/Z-PPG",
+      "district": "JP",
+      "block": null,
+      "name": "Colony flats along the loop",
+      "set": "mixed_midrise",
+      "archetype": "mixed_midrise"
+    },
+    {
+      "id": "JP/Z-TEMPLE",
+      "district": "JP",
+      "block": null,
+      "name": "The temple grounds",
+      "set": "ruins_park",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "JP/Z-SOUTH",
+      "district": "JP",
+      "block": null,
+      "name": "River land",
+      "set": "riverside",
+      "archetype": "open_land"
+    },
+    {
+      "id": "SS/SS-01",
+      "district": "SS",
+      "block": "SS-01",
+      "name": "AIIMS gates and the Seva hospital",
+      "set": "hospital_campus",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "SS/SS-02",
+      "district": "SS",
+      "block": "SS-02",
+      "name": "Fauji Market and Rajdhani Haat",
+      "set": "government_colony_market",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "SS/SS-03",
+      "district": "SS",
+      "block": "SS-03",
+      "name": "Nalini Nagar Market",
+      "set": "government_colony_market",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "SS/SS-04",
+      "district": "SS",
+      "block": "SS-04",
+      "name": "Gali Qawwal, Nizamuddin",
+      "set": "old_city_lanes",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "SS/SS-05",
+      "district": "SS",
+      "block": "SS-05",
+      "name": "Humayun's Tomb forecourt",
+      "set": "ruins_park",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "SS/SS-06",
+      "district": "SS",
+      "block": "SS-06",
+      "name": "Nizamuddin station",
+      "set": "transit",
+      "archetype": "rail_land"
+    },
+    {
+      "id": "SS/SS-07",
+      "district": "SS",
+      "block": "SS-07",
+      "name": "Rangrez Gali",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "SS/Z-AIRF",
+      "district": "SS",
+      "block": null,
+      "name": "The airfield",
+      "set": "open_ground",
+      "archetype": "open_land"
+    },
+    {
+      "id": "SS/Z-ARC",
+      "district": "SS",
+      "block": null,
+      "name": "Flats and office towers along the arc",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "SS/Z-KID",
+      "district": "SS",
+      "block": null,
+      "name": "Government flats",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "SS/Z-SAFD",
+      "district": "SS",
+      "block": null,
+      "name": "Hospital back blocks",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "SS/Z-LODC",
+      "district": "SS",
+      "block": null,
+      "name": "The colony of flats",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "SS/Z-STAD",
+      "district": "SS",
+      "block": null,
+      "name": "Rajdhani Stadium",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "SS/Z-SEXT",
+      "district": "SS",
+      "block": null,
+      "name": "South Extension, behind walls",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "SS/Z-JANG",
+      "district": "SS",
+      "block": null,
+      "name": "Colony houses",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "SS/Z-TOMB",
+      "district": "SS",
+      "block": null,
+      "name": "The tomb gardens",
+      "set": "ruins_park",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "SS/Z-NIZE",
+      "district": "SS",
+      "block": null,
+      "name": "The colony by the station",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "SS/Z-RAIL",
+      "district": "SS",
+      "block": null,
+      "name": "Z-RAIL",
+      "set": "rail_land",
+      "archetype": "rail_land"
+    },
+    {
+      "id": "SS/Z-SKK",
+      "district": "SS",
+      "block": null,
+      "name": "The bus terminal",
+      "set": "transit",
+      "archetype": "rail_land"
+    },
+    {
+      "id": "HM/HM-01",
+      "district": "HM",
+      "block": "HM-01",
+      "name": "Talaab Wali Gali",
+      "set": "urban_village",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "HM/HM-02",
+      "district": "HM",
+      "block": "HM-02",
+      "name": "Hauz Khas tank and madrasa ruins",
+      "set": "ruins_park",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "HM/HM-03",
+      "district": "HM",
+      "block": "HM-03",
+      "name": "Qutub complex",
+      "set": "ruins_park",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "HM/HM-04",
+      "district": "HM",
+      "block": "HM-04",
+      "name": "Phoolwalon ki Gali",
+      "set": "government_colony_market",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "HM/HM-05",
+      "district": "HM",
+      "block": "HM-05",
+      "name": "Archaeological Park: the stepwell and the twin tomb",
+      "set": "ruins_park",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "HM/HM-06",
+      "district": "HM",
+      "block": "HM-06",
+      "name": "Sanjay Van edge and the Lal Kot walls",
+      "set": "ridge_forest",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "HM/HM-07",
+      "district": "HM",
+      "block": "HM-07",
+      "name": "Shehnai Farms",
+      "set": "walled_compounds",
+      "archetype": "low_density_compounds"
+    },
+    {
+      "id": "HM/HM-S1",
+      "district": "HM",
+      "block": "HM-S1",
+      "name": "Khanna's farmhouse, Amrai Lane",
+      "set": "walled_compounds",
+      "archetype": "low_density_compounds"
+    },
+    {
+      "id": "HM/Z-DEER",
+      "district": "HM",
+      "block": null,
+      "name": "Deer Park and the Rose Garden",
+      "set": "parks_and_gardens",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "HM/Z-GREEN",
+      "district": "HM",
+      "block": null,
+      "name": "Colony houses and shops",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "HM/Z-IIT",
+      "district": "HM",
+      "block": null,
+      "name": "The institute, behind its wall",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "HM/Z-SVAN",
+      "district": "HM",
+      "block": null,
+      "name": "Sanjay Van",
+      "set": "ridge_forest",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "HM/Z-MEHV",
+      "district": "HM",
+      "block": null,
+      "name": "Mehrauli village lanes",
+      "set": "urban_village",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "HM/Z-FARM",
+      "district": "HM",
+      "block": null,
+      "name": "Farmhouses behind high walls",
+      "set": "walled_compounds",
+      "archetype": "low_density_compounds"
+    },
+    {
+      "id": "HM/Z-LADO",
+      "district": "HM",
+      "block": null,
+      "name": "Colony houses and the golf course wall",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "AR/AR-01",
+      "district": "AR",
+      "block": "AR-01",
+      "name": "Terminal 3 forecourt",
+      "set": "institutional_offices",
+      "archetype": "institutional_offices"
+    },
+    {
+      "id": "AR/AR-02",
+      "district": "AR",
+      "block": "AR-02",
+      "name": "Udaan City hotel block",
+      "set": "hotel_strip",
+      "archetype": "hotel_strip"
+    },
+    {
+      "id": "AR/AR-03",
+      "district": "AR",
+      "block": "AR-03",
+      "name": "Mehmaanpur",
+      "set": "hotel_strip",
+      "archetype": "hotel_strip"
+    },
+    {
+      "id": "AR/AR-S1",
+      "district": "AR",
+      "block": "AR-S1",
+      "name": "The apron and the perimeter road",
+      "set": "open_ground",
+      "archetype": "open_land"
+    },
+    {
+      "id": "AR/AR-H1",
+      "district": "AR",
+      "block": "AR-H1",
+      "name": "Dhaula Kuan cloverleaf",
+      "set": "open_ground",
+      "archetype": "open_land"
+    },
+    {
+      "id": "AR/Z-CANTT",
+      "district": "AR",
+      "block": null,
+      "name": "Cantonment, behind its white wall",
+      "set": "walled_compounds",
+      "archetype": "low_density_compounds"
+    },
+    {
+      "id": "AR/Z-EAST",
+      "district": "AR",
+      "block": null,
+      "name": "Army quarters east of the expressway",
+      "set": "walled_compounds",
+      "archetype": "low_density_compounds"
+    },
+    {
+      "id": "AR/Z-AIR",
+      "district": "AR",
+      "block": null,
+      "name": "Airside",
+      "set": "open_ground",
+      "archetype": "open_land"
+    },
+    {
+      "id": "AR/Z-MAH",
+      "district": "AR",
+      "block": null,
+      "name": "Village lanes behind the strip",
+      "set": "urban_village",
+      "archetype": "old_city_dense"
+    },
+    {
+      "id": "AR/Z-RANG",
+      "district": "AR",
+      "block": null,
+      "name": "Approach lights field, behind its fence",
+      "set": "open_ground",
+      "archetype": "open_land"
+    },
+    {
+      "id": "GG/GG-01",
+      "district": "GG",
+      "block": "GG-01",
+      "name": "Cyber Adda",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "GG/GG-02",
+      "district": "GG",
+      "block": "GG-02",
+      "name": "Cyber City towers and Tower 9",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "GG/GG-03",
+      "district": "GG",
+      "block": "GG-03",
+      "name": "Jhatpat Gali",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "GG/GG-04",
+      "district": "GG",
+      "block": "GG-04",
+      "name": "Mall Mile",
+      "set": "government_colony_market",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "GG/GG-H1",
+      "district": "GG",
+      "block": "GG-H1",
+      "name": "Sector 99A",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "GG/GG-H2",
+      "district": "GG",
+      "block": "GG-H2",
+      "name": "Border Naka",
+      "set": "open_ground",
+      "archetype": "open_land"
+    },
+    {
+      "id": "GG/Z-UDYOG",
+      "district": "GG",
+      "block": null,
+      "name": "Sheds and office blocks across the expressway",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "GG/Z-AMB",
+      "district": "GG",
+      "block": null,
+      "name": "Border malls and hotels",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "GG/Z-DLF3",
+      "district": "GG",
+      "block": null,
+      "name": "Colony houses",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "GG/Z-BACK",
+      "district": "GG",
+      "block": null,
+      "name": "Behind the towers",
+      "set": "commercial_midrise",
+      "archetype": "commercial_midrise"
+    },
+    {
+      "id": "GG/Z-PH2",
+      "district": "GG",
+      "block": null,
+      "name": "Colony houses",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "GG/Z-GOLF",
+      "district": "GG",
+      "block": null,
+      "name": "Golf course greens",
+      "set": "parks_and_gardens",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "GG/Z-TOLL",
+      "district": "GG",
+      "block": null,
+      "name": "Toll plaza yards",
+      "set": "open_ground",
+      "archetype": "open_land"
+    },
+    {
+      "id": "RG/RG-01",
+      "district": "RG",
+      "block": "RG-01",
+      "name": "Malcha Mahal",
+      "set": "ridge_forest",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RG/RG-03",
+      "district": "RG",
+      "block": "RG-03",
+      "name": "Purani Rangshala",
+      "set": "ridge_forest",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RG/RG-04",
+      "district": "RG",
+      "block": "RG-04",
+      "name": "Bhuli Bhatiyari ka Mahal",
+      "set": "ridge_forest",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RG/RG-H1",
+      "district": "RG",
+      "block": "RG-H1",
+      "name": "Upper Ridge Road: the crest lookout",
+      "set": "ridge_forest",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RG/RG-02",
+      "district": "RG",
+      "block": "RG-02",
+      "name": "The Hanuman statue block",
+      "set": "ruins_park",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RG/Z-FOR",
+      "district": "RG",
+      "block": null,
+      "name": "The Central Ridge forest",
+      "set": "ridge_forest",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RG/Z-POLO",
+      "district": "RG",
+      "block": null,
+      "name": "The garden and the polo ground",
+      "set": "parks_and_gardens",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RG/Z-TALK",
+      "district": "RG",
+      "block": null,
+      "name": "Talkatora gardens",
+      "set": "parks_and_gardens",
+      "archetype": "ridge_and_parks"
+    },
+    {
+      "id": "RG/Z-QTR",
+      "district": "RG",
+      "block": null,
+      "name": "Quarters and hospital blocks",
+      "set": "government_quarters",
+      "archetype": "government_quarters"
+    },
+    {
+      "id": "RG/Z-KAROL",
+      "district": "RG",
+      "block": null,
+      "name": "Market streets behind the statue",
+      "set": "mixed_midrise",
+      "archetype": "mixed_midrise"
+    },
+    {
+      "id": "RG/Z-CANT",
+      "district": "RG",
+      "block": null,
+      "name": "Z-CANT",
+      "set": "walled_compounds",
+      "archetype": "low_density_compounds"
     }
   ]
 }

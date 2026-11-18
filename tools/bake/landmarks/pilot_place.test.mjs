@@ -308,6 +308,35 @@ describe.skipIf(missing.length > 0)(`pilot centre landmark placement${reason ? `
     expect(cp.sectors.filter((s) => s.band === 'outer').length).toBeGreaterThanOrEqual(5);
     for (const s of cp.sectors) expect(s.r1 - s.r0, `CP block ${s.a0} deg depth`).toBeGreaterThan(8);
     expect(by.get('jama_masjid').kit.recipe).toBe('jama_masjid');
+    // P2-121 acceptance 3: the five princely houses stand at their real sites as named buildings. Each is a signature
+    // landmark of the owner list on its own OSM footprint, within 60 m of its Wikidata point, round the C-Hexagon
+    // (180 to 700 m from India Gate), built by the princely house recipe with its hall and its front
+    const WD = { hyderabad_house: [28.616025, 77.227801], baroda_house: [28.6168, 77.2305], patiala_house: [28.6153817, 77.2348066], jaipur_house: [28.6101, 77.2344], bikaner_house: [28.6089, 77.2299] };
+    const NAMES = { hyderabad_house: 'Hyderabad House', baroda_house: 'Baroda House', patiala_house: 'Patiala House', jaipur_house: 'Jaipur House', bikaner_house: 'Bikaner House' };
+    const gate = by.get('india_gate');
+    for (const [id, [lat, lon]] of Object.entries(WD)) {
+      const h = by.get(id);
+      expect(h, id).toBeDefined();
+      expect(h).toMatchObject({ name: NAMES[id], tier: 'signature', mode: 'structure' });
+      const want = world(lat, lon);
+      const off = Math.hypot(h.pos[0] - want.x, h.pos[2] - want.z);
+      const fromGate = Math.hypot(h.pos[0] - gate.pos[0], h.pos[2] - gate.pos[2]);
+      console.log(`[landmarks] ${h.name}: world ${h.pos[0]}, ${h.pos[2]}, ${off.toFixed(1)} m from its Wikidata point, ${fromGate.toFixed(0)} m from India Gate, kit ${h.kit.recipe}, hall radius ${h.kit.house.hallR} m, front ${h.kit.house.frontDeg} deg`);
+      expect(off, `${id} from its Wikidata point`).toBeLessThanOrEqual(60);
+      expect(fromGate).toBeGreaterThan(180);
+      expect(fromGate).toBeLessThan(700);
+      expect(h.kit.recipe).toBe('princely_house');
+      expect(h.kit.body[0].length).toBeGreaterThanOrEqual(8);
+      expect(h.kit.house.hallR).toBeGreaterThan(8);
+      expect(h.kit.house.frontM).toBeGreaterThan(5);
+      expect(h.lod.slots.map((x) => x.source)).toEqual(['kit', 'kit']);
+      // the front faces the hexagon: within 45 degrees of the bearing from the house to India Gate
+      const bearing = ((Math.atan2(gate.pos[0] - h.pos[0], -(gate.pos[2] - h.pos[2])) * 180) / Math.PI + 360) % 360;
+      const d = Math.abs(((h.kit.house.frontDeg - bearing + 540) % 360) - 180);
+      expect(d, `${id} front ${h.kit.house.frontDeg} against the bearing to India Gate ${bearing.toFixed(0)}`).toBeLessThanOrEqual(45);
+    }
+    // one building, one landmark: the gallery's compound is not a second one
+    expect(by.has('national_gallery_of_modern_art_q1338832')).toBe(false);
     // a placed landmark is in a tile of the set; a far one is not in the placements
     for (const l of file.landmarks) expect(tilesIn.has(l.tile), `${l.id} in tile ${l.tile}`).toBe(true);
     for (const f of file.far) expect(placement.placements.some((p) => p.id === f.id)).toBe(false);

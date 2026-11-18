@@ -76,8 +76,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "ridge_and_parks",
-    "archetype": "ridge_and_parks"
+    "id": "institutional_offices",
+    "archetype": "institutional_offices"
   },
   "flags": [],
   "place": "ok",

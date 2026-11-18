@@ -6,13 +6,20 @@
  "buildings": {
   "generated": "rail yard, platforms, sheds and station buildings from OSM; nothing else",
   "mix": {
-   "shed": 0.6,
-   "station_building": 0.2,
-   "other": 0.2
+   "shed": 0.5,
+   "admin_block": 0.2,
+   "other": 0.2,
+   "station_building": 0.1
+  },
+  "floors": {
+   "p10": 1,
+   "p50": 2,
+   "p90": 3
   }
  },
  "evidence": {
   "buildings.generated": "rule cells with OSM landuse=railway or railway=platform: 51 cells, mean coverage 0.149 (rule_cells.json summary.rail_land); sheet paharganj_station 'Buildings' (long concourse with a metal canopy)",
-  "buildings.mix": "rule cells with OSM landuse=railway or railway=platform: 51 cells, mean coverage 0.149 (rule_cells.json summary.rail_land); shares are an estimate"
+  "buildings.mix": "the owner-signed map design: zone types rail_land (tracks, sheds, walls, signal gantries) and station edge (rail_land walls, godowns, parcel yards) of the district files; railway offices stand in the yards (OSM office=company Northern Railway DRM Office at New Delhi station); the station buildings come from OSM. Shares are an estimate",
+  "buildings.floors": "zone footprints of the pilot bake (zone_map.json summary.rail_land): 7 zones, 216 ha, 3259 footprints, median 46 m2, p90 156 m2; OSM levels n=10, p10 2, median 2, p90 8: sheds and godowns of one or two floors, offices of two or three"
  }
 }

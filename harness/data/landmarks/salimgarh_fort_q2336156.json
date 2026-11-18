@@ -110,8 +110,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "low_density_compounds",
-    "archetype": "low_density_compounds"
+    "id": "rail_land",
+    "archetype": "rail_land"
   },
   "flags": [
     "position_checked_by_hand",

@@ -1252,6 +1252,153 @@
       "_note": "P2-021. The India Gate and Kartavya Path area pass at player height: views matched to the dated photos of the area sheet (view direction and vertical field of view; the refs are in the script), the first sight of India Gate down Kartavya Path in afternoon and golden light (hero_india_gate_first_sight, _golden), the War Memorial rings, and the mission spaces of D03 (family fares at the gate, the C-Hexagon pickup, the Kartavya Path route) for the small-detail rule. Checks: India Gate, the canopy and the War Memorial are built by their kits, every eye stands on drawn ground, no tile error. Side by side sheet: node harness/design/areas/area_sheet.mjs india_gate_kartavya_path."
     },
     {
+      "name": "zoning_lutyens",
+      "query": "light=afternoon&spawn=rajpath_india_gate",
+      "allOnly": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/zoning_sites.js",
+          "timeout": 900000,
+          "stallMs": 240000,
+          "params": {
+            "prefix": "p2121",
+            "sites": [
+              {
+                "id": "hyderabad_house",
+                "pos": [
+                  466.3,
+                  124.3
+                ],
+                "dir": [
+                  0.412,
+                  0.911
+                ],
+                "front": 44.7,
+                "dists": [
+                  15,
+                  60
+                ],
+                "h": 9
+              },
+              {
+                "id": "baroda_house",
+                "pos": [
+                  730.4,
+                  31.3
+                ],
+                "dir": [
+                  -0.242,
+                  0.97
+                ],
+                "front": 29.3,
+                "dists": [
+                  15,
+                  60
+                ],
+                "h": 8
+              },
+              {
+                "id": "patiala_house",
+                "pos": [
+                  1151.6,
+                  188.8
+                ],
+                "dir": [
+                  -0.885,
+                  0.465
+                ],
+                "front": 51.8,
+                "dists": [
+                  15,
+                  60
+                ],
+                "h": 8
+              },
+              {
+                "id": "jaipur_house",
+                "pos": [
+                  1103.5,
+                  775.5
+                ],
+                "dir": [
+                  -0.842,
+                  -0.539
+                ],
+                "front": 36.6,
+                "dists": [
+                  15,
+                  60
+                ],
+                "h": 7
+              },
+              {
+                "id": "bikaner_house",
+                "pos": [
+                  673.7,
+                  907.5
+                ],
+                "dir": [
+                  -0.118,
+                  -0.993
+                ],
+                "front": 33.1,
+                "dists": [
+                  15,
+                  60
+                ],
+                "h": 6
+              },
+              {
+                "id": "ashoka_road",
+                "cam": [
+                  247.6,
+                  120.2
+                ],
+                "look": [
+                  414.6,
+                  226.2
+                ]
+              },
+              {
+                "id": "kg_marg",
+                "cam": [
+                  423.6,
+                  -218.8
+                ],
+                "look": [
+                  504.6,
+                  -101.8
+                ]
+              },
+              {
+                "id": "tilak_marg",
+                "cam": [
+                  1085.6,
+                  33.2
+                ],
+                "look": [
+                  991.6,
+                  192.2
+                ]
+              },
+              {
+                "id": "shahjahan_road",
+                "cam": [
+                  538.6,
+                  865.2
+                ],
+                "look": [
+                  598.6,
+                  784.2
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "_note": "P2-121 zoning round India Gate and the Lutyens edge. The five princely houses (Hyderabad, Baroda, Patiala, Jaipur, Bikaner) from 15 and 60 m in front of their walls and four streets of the edge (Ashoka Road, Kasturba Gandhi Marg, Tilak Marg, Shahjahan Road) down the street, at player height in afternoon light: shots p2121_<site>_<15|60> and p2121_<site>_street. Sheets with the dated photos beside them: node tools/bake/areas/zonesheet.mjs (harness/reports/map/zoning/). Checks only that every site loads; the look is read by eye: bungalows, princely houses and government blocks only. Not in quick."
+    },
+    {
       "name": "landmark_distances",
       "query": "spawn=rajpath_india_gate",
       "steps": [

@@ -52,8 +52,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "open_land",
-    "archetype": "open_land"
+    "id": "rail_land",
+    "archetype": "rail_land"
   },
   "flags": [],
   "place": "ok",

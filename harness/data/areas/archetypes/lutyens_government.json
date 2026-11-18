@@ -1,0 +1,85 @@
+{
+ "id": "lutyens_government",
+ "kind": "archetype",
+ "confidence": "medium",
+ "sheet": "harness/design/areas/india_gate_kartavya_path.md; harness/design/areas/india_gate_kartavya_path_layout.md; harness/design/map/STAGE2_DISTRICTS.md",
+ "notes": "The government blocks of Raisina (P2-121). The great blocks and the dome come from the landmark registry; this archetype is what stands round them and what a building already on the map follows on the vista.",
+ "buildings": {
+  "mix": {
+   "vista_block": 0.7,
+   "vista_lodge": 0.15,
+   "bungalow": 0.15
+  },
+  "floors": {
+   "p10": 2,
+   "p50": 3,
+   "p90": 4
+  },
+  "setback_m": [
+   20,
+   60
+  ],
+  "frontage_m": [
+   60,
+   160
+  ],
+  "ground_floor": "colonnades, tall doors and guarded gates",
+  "colours": [
+   "buff_sandstone",
+   "red_sandstone",
+   "pale_stone"
+  ],
+  "materials": [
+   "buff sandstone",
+   "red sandstone",
+   "lime plaster"
+  ],
+  "balconies": "none: deep window recesses and stone sunshades",
+  "roof": {
+   "water_tanks": 0,
+   "dish": 0.05
+  },
+  "roofline": "long flat parapets with a stone balustrade",
+  "wires": "none",
+  "upkeep": "kept"
+ },
+ "boundaries": {
+  "kinds": [
+   "red sandstone wall with iron railings and gates",
+   "police barricades and guard posts"
+  ],
+  "height_m": [
+   2,
+   3
+  ]
+ },
+ "greenery": {
+  "street_trees": "high",
+  "species": [
+   "jamun",
+   "neem",
+   "arjun"
+  ],
+  "lawns": "high"
+ },
+ "props": {
+  "hoardings": "none",
+  "poles_and_wires": "none",
+  "barricades": "high"
+ },
+ "signs": {
+  "density": "rare",
+  "boards": "official name boards at the gates"
+ },
+ "wear": 0.05,
+ "evidence": {
+  "buildings": "the owner-signed map design STAGE2_DISTRICTS.md 'Building types': lutyens_government, domes, colonnades, sandstone, long symmetrical fronts; owner 2026-11-15 (P2-121): near India Gate the real area is Lutyens and princely Delhi (the princely houses, the Central Vista offices, bungalows behind hedges); area sheet layout study india_gate_kartavya_path_layout.md 'Blocks and floors' (buildings are government and institutional, ground floors are offices, nothing is a shop front)",
+  "buildings.mix": "the owner-signed map design STAGE2_DISTRICTS.md 'Building types': lutyens_government, long symmetrical fronts in sandstone; the lodges and the few bungalows are the guard rooms, gate lodges and staff houses of the walled plots (the owner-signed district text: guard huts at every gate). Shares are an estimate",
+  "buildings.floors": "the long blocks are three tall storeys, an estimate from the area board india_gate_kartavya_path photo set; zone footprints of the pilot bake (zone_map.json summary.lutyens_government): 3 zones, 221 ha, 0 footprints, median null m2, p90 null m2; OSM levels n=0",
+  "boundaries": "sheet india_gate_kartavya_path 'Boundaries' (police barricades striped yellow and black) and the owner-signed district text of Raisina and Lutyens (everything behind a wall: the President's Estate, Parliament); the red sandstone wall is read from the area board india_gate_kartavya_path photo set",
+  "greenery": "sheet india_gate_kartavya_path 'Trees and planting': rows of large avenue trees (jamun, neem, arjun), big lawns",
+  "props": "sheet india_gate_kartavya_path 'What makes this area unlike the others': no shops, no wires, no hoardings; 'Parking and vehicles': police vans at barricades",
+  "signs": "area sheet layout study india_gate_kartavya_path_layout.md 'Signage and shopfront style': almost no shop boards, official signs only",
+  "wear": "sheet india_gate_kartavya_path 'Typical clutter and wear': very clean, wear 0.0 to 0.03"
+ }
+}

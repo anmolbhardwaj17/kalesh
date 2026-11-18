@@ -77,6 +77,8 @@ export interface Tree {
   h: number;
   r: number;
   by: 'osm' | 'avenue' | 'lawn' | 'fill';
+  /** An OSM tree whose species the map names. */
+  tagged?: boolean;
 }
 export interface Plant {
   k: number;
@@ -257,8 +259,12 @@ export function makePlan(inp: PlanInput): Plan {
         continue;
       }
     }
-    const s = o.species && o.species in SPECIES_INDEX ? (SPECIES_INDEX[o.species] as number) : pickSpecies(area, x, z, true);
-    addTree(place(s, c, x, z, 'osm'));
+    const tagged = !!o.species && o.species in SPECIES_INDEX;
+    const s = tagged ? (SPECIES_INDEX[o.species as string] as number) : pickSpecies(area, x, z, true);
+    const tree = place(s, c, x, z, 'osm');
+    // a tree the map names by species is a real tree: the zone-fit check does not hold it to the zone's planting (P2-121)
+    if (tree && tagged) tree.tagged = true;
+    addTree(tree);
   }
 
   // candidates of a pass, in a fixed random order

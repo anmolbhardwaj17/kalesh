@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { P2 } from '../geom.ts';
-import { angleIn, compassOf, cpSectors, groundRings, kitRecipe, outsideWall, wallRuns } from './kit.ts';
+import { angleIn, compassOf, cpSectors, frontDistance, groundRings, hallOf, kitRecipe, outsideWall, wallRuns } from './kit.ts';
 import { buildMassing, farSilhouette } from './massing.ts';
 import type { PlaceFootprint, Placement } from './place.ts';
 
@@ -24,6 +24,28 @@ describe('landmark parts kit inputs (P2-007)', () => {
     // the ground round a ring landmark by radius: a slope down to the east reads as its median and its lowest side
     const g = groundRings(0, 0, [10, 20], (x) => 100 - x * 0.05, 100);
     expect(g).toEqual([{ r: 10, y: 0, lo: -0.5 }, { r: 20, y: 0, lo: -1 }]);
+  });
+
+  it('the five princely houses share one recipe, and a house gets its hall and its front wall (P2-121)', () => {
+    for (const id of ['hyderabad_house', 'baroda_house', 'patiala_house', 'jaipur_house', 'bikaner_house']) expect(kitRecipe(id)).toBe('princely_house');
+    expect(kitRecipe('national_gallery_of_modern_art_q1338832')).toBeNull();
+    // a butterfly plan: a square hall with two wings splayed to the south-west and the south-east
+    const plan: P2[] = [{ x: -10, z: -12 }, { x: 10, z: -12 }, { x: 12, z: 0 }, { x: 34, z: 14 }, { x: 28, z: 24 }, { x: 8, z: 12 }, { x: 0, z: 16 }, { x: -8, z: 12 }, { x: -28, z: 24 }, { x: -34, z: 14 }, { x: -12, z: 0 }];
+    const hall = hallOf(plan);
+    // the hall is the widest part: in the square, on the axis of symmetry, about 11 m from its walls
+    expect(Math.abs(hall.x)).toBeLessThan(1.5);
+    expect(hall.z).toBeGreaterThan(-8);
+    expect(hall.z).toBeLessThan(6);
+    expect(hall.r).toBeGreaterThan(9.5);
+    expect(hall.r).toBeLessThan(13);
+    // the front wall along a bearing is the first wall met from the hall, not a wing beyond the forecourt
+    expect(frontDistance(plan, { x: 0, z: 0 }, 180)).toBeCloseTo(16, 6); // south: the wall between the wings
+    expect(frontDistance(plan, { x: 0, z: 0 }, 0)).toBeCloseTo(12, 6); // north: the back wall
+    expect(frontDistance(plan, { x: 0, z: 0 }, 90)).toBeCloseTo(12, 6); // east
+    const sq: P2[] = [{ x: -20, z: -10 }, { x: 20, z: -10 }, { x: 20, z: 10 }, { x: -20, z: 10 }];
+    expect(hallOf(sq).r).toBeCloseTo(10, 0);
+    expect(frontDistance(sq, { x: 0, z: 0 }, 270)).toBeCloseTo(20, 6);
+    expect(frontDistance(sq, { x: 100, z: 100 }, 135)).toBe(0); // looking away from the ring: no wall
   });
 
   it('compass bearings: 0 north (-z), 90 east; angleIn wraps past 360', () => {

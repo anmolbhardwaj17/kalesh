@@ -363,6 +363,47 @@ describe('the building of a parcel', () => {
     expect(w).toMatchObject({ worship: true, type: 'other', roof: 'flat' });
   });
 
+  it('with a zone map the map\'s building class and an outbuilding\'s shed are taken only where the zone allows their kit (P2-121)', () => {
+    const offices = [{ key: 'area:work', w: 1 }];
+    const flats = parcel('way/50', rect(0, 0, 20, 20), { tags: { building: 'apartments' } });
+    // without a zone map the class decides, as before
+    expect(finishParcel(draftParcel(flats, offices, views, view('rule:plain'))).type).toBe('flats_block');
+    // the zone allows the office kit's types only: the class is not taken, the profile's mix decides
+    const allow = new Set(['govt_slab', 'office_slab', 'admin_block'] as const);
+    const got = finishParcel(draftParcel(flats, offices, views, view('rule:plain'), allow));
+    expect(['govt_slab', 'office_slab', 'shed']).toContain(got.type);
+    expect(got.type).not.toBe('flats_block');
+    // a class the zone allows is still taken
+    expect(finishParcel(draftParcel(parcel('way/51', rect(0, 0, 20, 20), { tags: { building: 'office' } }), offices, views, view('rule:plain'), allow)).type).toBe('office_slab');
+    // an outbuilding is a shed where sheds may stand, else the lowest type of the mix the zone allows
+    const garage = parcel('way/52', rect(0, 0, 4, 5), { tags: { building: 'garage' } });
+    expect(finishParcel(draftParcel(garage, offices, views, view('rule:plain'), new Set(['shed', 'govt_slab'] as const))).type).toBe('shed');
+    const low = finishParcel(draftParcel(garage, offices, views, view('rule:plain'), allow));
+    expect(low).toMatchObject({ floors: 1, height: 3.5, from: 'class' });
+    expect(['govt_slab', 'office_slab']).toContain(low.type);
+    // a lot cut for a profile follows it only where that profile has a weight at the lot's own centre
+    const lot = parcel('lot/1', rect(0, 0, 8, 10), { tags: { building: 'yes', 'gen:profile': 'area:old' } });
+    expect(draftParcel(lot, offices, views, view('rule:plain')).view.key).toBe('area:old');
+    expect(draftParcel(lot, offices, views, view('rule:plain'), allow).view.key).toBe('area:work');
+    expect(draftParcel(lot, [{ key: 'area:old', w: 0.3 }, { key: 'area:work', w: 0.7 }], views, view('rule:plain'), allow).view.key).toBe('area:old');
+  });
+
+  it('a type that stands back behind a lawn shows its ground floor to open ground too (P2-121)', () => {
+    expect(TYPES.bungalow.setBack).toBe(true);
+    expect(TYPES.vista_block.setBack).toBe(true);
+    expect(TYPES.vista_lodge).toMatchObject({ setBack: true, maxFloors: 1, maxArea: 160 });
+    expect(TYPES.vista_block.minArea).toBe(150);
+    expect(TYPES.shop_house.setBack).toBeUndefined();
+    const ring = rect(0, 0, 12, 10);
+    const mk = (type: 'bungalow' | 'house'): number => {
+      const plan = { ...finishParcel(draftParcel(parcel(`way/${type}`, ring), old, views, view('rule:plain'))), type, floors: 2, height: 8, groundM: 4, floorM: 3.1, parapetM: 0.9 };
+      const shell = buildShell(plan.id, ring, plan, TYPES[type].bayM, flat, flat)!;
+      return facadeOf(shell, plan, view('area:old'), TYPES[type], () => 'open', { tx: 0, tz: 0 }).filter((i) => i.module.includes('.gf_')).length;
+    };
+    expect(mk('bungalow')).toBeGreaterThan(0);
+    expect(mk('house')).toBe(0);
+  });
+
   it('the same parcel always gets the same building; another tile or id gives another draw', () => {
     const p = parcel('way/9', rect(0, 0, 9, 11));
     const one = () => {

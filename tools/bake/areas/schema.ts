@@ -19,11 +19,13 @@ export const LAMP_COLOURS = ['warm_white', 'sodium', 'mixed', 'none'] as const;
 
 /**
  * Generated building types (kit modules). There is no worship type on purpose: places of worship come from OSM or the
- * landmark registry, never from an area profile (DELHI_WORLD.md 3, respect rule).
+ * landmark registry, never from an area profile (DELHI_WORLD.md 3, respect rule). `vista_block` and `vista_lodge`
+ * (P2-121) are the sandstone government and institute block of the Lutyens zones and the one storey lodge on its
+ * plot (a gate lodge, a guard room, staff quarters): both are drawn by the Lutyens kit.
  */
 export const BUILDING_TYPES = [
   'colonnade_block', 'arcade_row', 'shop_house', 'haveli', 'hotel_stack', 'trade_row', 'bazaar_block', 'commercial_block', 'office_slab',
-  'office_tower', 'govt_slab', 'low_row_market', 'bungalow', 'flats_block', 'civic_hall', 'admin_block', 'station_building', 'shed', 'house', 'other',
+  'office_tower', 'govt_slab', 'low_row_market', 'bungalow', 'flats_block', 'civic_hall', 'admin_block', 'station_building', 'shed', 'house', 'other', 'vista_block', 'vista_lodge',
 ] as const;
 
 /** Top-level keys that are not claims (no evidence line needed). */

@@ -1,0 +1,17 @@
+{
+ "_doc": "The road lock of the pilot (P2-121, tools/bake/frame/roadlock.ts): the roads of the pilot bake the final road map was checked against (harness/design/map/roads/final_network.json pilotBake). hashes: the step hashes of that bake (harness/reports/map/health.json graph, repair, lanes, elevation, mesh); files: sha256 of its road files in data/pilot_centre/ and of the tile folder's access.json (who may use each road). A rebake that changes buildings, plots or planting gets a new tile bake hash and must keep these: the frame bake checks the files (FRAME-01), `node tools/bake/frame/roadlock.mjs` prints the comparison. Written by roadlock.mjs --write on the signed bake only; a change of the roads is a change of the signed map and goes to the owner first.",
+ "signedBake": "04c7b6d34127ff",
+ "hashes": {
+  "graph": "1f525faa636195",
+  "repair": "1c890c958701bc",
+  "lanes": "09eb742b473846",
+  "elevation": "038c87dc5a5a82",
+  "mesh": "038946bb5efc17"
+ },
+ "files": {
+  "graph_repaired.json": "22405080fb9fdde48e502fbc30f4de63bf810985fe426ecfb383b2f4277709bd",
+  "lanes.json": "9a0fb3efdbe8f2f1be2eee147d281338bd76cb2be889d601a2da50e24f8e6a72",
+  "elevation.json": "e01df5af0f8c8bc68cf88ec6561ee46dea9d71fb7d49a242073479a61bd68ec8",
+  "access.json": "5ef3d3b43cde1749e31c86319ac616a41fa6554b7406522c92ab08c457847a17"
+ }
+}

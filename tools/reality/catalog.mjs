@@ -282,12 +282,16 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
   const lms = readJ(path.join(tiles, 'landmarks.json'), { landmarks: [] });
   const recipeDir = G('world/landmarks/recipes');
   const recipes = fs.existsSync(recipeDir) ? fs.readdirSync(recipeDir).filter((f) => f.endsWith('.gd')).map((f) => f.replace(/\.gd$/, '')) : [];
+  const recipeUse = new Map();
+  for (const l of lms.landmarks || []) if (l.kit?.recipe) recipeUse.set(l.kit.recipe, (recipeUse.get(l.kit.recipe) ?? 0) + 1);
   for (const l of lms.landmarks || []) {
-    if (l.tier !== 'hero' && !recipes.includes(l.id)) continue;
+    // a landmark the kit builds with a recipe shared by several (P2-121: the princely houses) is an object of its own
+    const shared = l.kit && recipes.includes(l.kit.recipe) && !recipes.includes(l.id) && (recipeUse.get(l.kit.recipe) ?? 0) > 1 ? l.kit.recipe : null;
+    if (l.tier !== 'hero' && !recipes.includes(l.id) && !shared) continue;
     use.add(`lm:${l.id}`, l.pos[0], l.pos[2], l.tile);
-    add({ id: `lm_${l.id}`, name: `Landmark: ${l.name}`, kind: 'landmark', defs: [{ file: recipes.includes(l.id) ? `game/world/landmarks/recipes/${l.id}.gd` : 'game/world/landmarks/kit_build.gd', line: 1, symbol: recipes.includes(l.id) ? 'recipe' : 'generic massing' }], usage: use.get(`lm:${l.id}`) });
+    add({ id: `lm_${l.id}`, name: `Landmark: ${l.name}`, kind: 'landmark', defs: [{ file: recipes.includes(l.id) ? `game/world/landmarks/recipes/${l.id}.gd` : shared ? `game/world/landmarks/recipes/${shared}.gd` : 'game/world/landmarks/kit_build.gd', line: 1, symbol: recipes.includes(l.id) || shared ? 'recipe' : 'generic massing' }], usage: use.get(`lm:${l.id}`) });
   }
-  for (const r of recipes) if (!entries.some((e) => e.id === `lm_${r}`)) add({ id: `lm_${r}`, name: `Landmark part: ${pretty(r)}`, kind: 'landmark', defs: [{ file: `game/world/landmarks/recipes/${r}.gd`, line: 1, symbol: 'recipe' }], usage: { count: null, areas: {}, tiles: 0, runtime: 'built with its landmark' } });
+  for (const r of recipes) if (!entries.some((e) => e.id === `lm_${r}`) && (recipeUse.get(r) ?? 0) <= 1) add({ id: `lm_${r}`, name: `Landmark part: ${pretty(r)}`, kind: 'landmark', defs: [{ file: `game/world/landmarks/recipes/${r}.gd`, line: 1, symbol: 'recipe' }], usage: { count: null, areas: {}, tiles: 0, runtime: 'built with its landmark' } });
 
   // ---- characters (the three leads, game/characters/rig/)
   const rig = G('characters/rig');

@@ -1,0 +1,87 @@
+{
+ "id": "lutyens_bungalow",
+ "kind": "archetype",
+ "confidence": "medium",
+ "sheet": "harness/design/areas/india_gate_kartavya_path.md; harness/design/areas/india_gate_kartavya_path_layout.md; harness/design/map/STAGE2_DISTRICTS.md",
+ "notes": "The bungalow zone of the avenues (P2-121). The plot wall, the hedge and the gate are placed by the plot pass; the bungalow itself is the Lutyens kit.",
+ "buildings": {
+  "mix": {
+   "bungalow": 0.7,
+   "vista_lodge": 0.2,
+   "vista_block": 0.1
+  },
+  "floors": {
+   "p10": 1,
+   "p50": 1,
+   "p90": 2
+  },
+  "setback_m": [
+   15,
+   40
+  ],
+  "frontage_m": [
+   40,
+   90
+  ],
+  "ground_floor": "verandas, porches and garden doors behind a hedge and a gate",
+  "colours": [
+   "white_render",
+   "cream",
+   "lime_plaster"
+  ],
+  "materials": [
+   "lime plaster",
+   "brick",
+   "sandstone trim"
+  ],
+  "balconies": "deep verandas on round columns, no balconies",
+  "roof": {
+   "water_tanks": 0.1,
+   "dish": 0.1
+  },
+  "roofline": "flat roofs with a plain parapet, lower than the trees",
+  "wires": "none",
+  "upkeep": "kept"
+ },
+ "boundaries": {
+  "kinds": [
+   "clipped hedge over a low white wall",
+   "white gate piers with an iron gate and a guard hut"
+  ],
+  "height_m": [
+   1.5,
+   2.5
+  ]
+ },
+ "greenery": {
+  "street_trees": "very_high",
+  "species": [
+   "neem",
+   "jamun",
+   "arjun",
+   "peepal",
+   "amaltas"
+  ],
+  "lawns": "high"
+ },
+ "props": {
+  "hoardings": "none",
+  "poles_and_wires": "rare",
+  "parking_bays": "rare"
+ },
+ "signs": {
+  "density": "rare",
+  "boards": "a house number and a name plate on the gate pier"
+ },
+ "wear": 0.06,
+ "evidence": {
+  "buildings": "the owner-signed map design STAGE2_DISTRICTS.md 'Building types': lutyens_bungalow, white bungalows behind hedges and gates on big plots; owner 2026-11-15 (P2-121): near India Gate the real area is Lutyens and princely Delhi (the princely houses, the Central Vista offices, bungalows behind hedges); sheet india_gate_kartavya_path 'Edge blending' (low walls and bungalow roofs); the lodges are the gate lodges, guard huts and staff quarters of the plots (the owner-signed block sheet, RL-S3: a white bungalow behind a hedge and a guard hut, staff quarters). Shares are an estimate",
+  "buildings.setback_m": "area sheet layout study india_gate_kartavya_path_layout.md 'Setbacks and frontages': every building stands 30 m or more behind a wall or railing and a lawn; the bungalow plots are smaller, so 15 to 40 m is an estimate",
+  "buildings.floors": "one storey, a few of two (the owner-signed map design STAGE2_DISTRICTS.md 'Building types': bungalows); zone footprints of the pilot bake (zone_map.json summary.lutyens_bungalow): 3 zones, 596 ha, 21 footprints, median 55.7 m2, p90 440 m2; OSM levels n=0",
+  "boundaries": "sheet india_gate_kartavya_path 'Edge blending': walls and gates replace lawns; the owner-signed map design STAGE2_DISTRICTS.md 'Building types': behind hedges and gates; STAGE2_DISTRICTS.md district 5 backdrop line: seen as hedges, gates, guard huts, tree tops",
+  "greenery": "sheet india_gate_kartavya_path 'Edge blending' and 'Trees and planting': avenue trees (jamun, neem, arjun); the owner-signed district text of Raisina and Lutyens: power, in trees, hedges and tree tunnels; peepal and amaltas are the other avenue species of the design's road names (Amaltas Lane), an estimate",
+  "props": "sheet india_gate_kartavya_path 'What makes this area unlike the others': no shops, no wires, no hoardings; the same holds on the bungalow avenues beside it (owner-signed zoning line: near India Gate only princely houses, government blocks and bungalows)",
+  "signs": "sheet india_gate_kartavya_path 'Buildings': no signs; a gate carries a number and a name plate (an estimate for the bungalow plots)",
+  "wear": "sheet india_gate_kartavya_path 'Typical clutter and wear' (0.0 to 0.03) for the vista; the avenues beside it are kept nearly as clean (an estimate)"
+ }
+}

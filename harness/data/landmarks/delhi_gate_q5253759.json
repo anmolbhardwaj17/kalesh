@@ -63,8 +63,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "mixed_midrise",
-    "archetype": "mixed_midrise"
+    "id": "commercial_midrise",
+    "archetype": "commercial_midrise"
   },
   "flags": [],
   "place": "ok",

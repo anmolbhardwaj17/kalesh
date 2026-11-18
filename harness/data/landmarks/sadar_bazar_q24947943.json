@@ -39,8 +39,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "mixed_midrise",
-    "archetype": "mixed_midrise"
+    "id": "rail_land",
+    "archetype": "rail_land"
   },
   "flags": [
     "position_checked_by_hand",

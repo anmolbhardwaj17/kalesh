@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoning: which buildings belong where</title>
+<style>
+  :root {
+    --ink: #0a0a0a; --night: #111111; --asphalt: #1a1a1a; --line: #232323; --line-2: #2e2e2e; --mute: #8a8a8a; --dim: #5c5c5c;
+    --bone: #ededed; --white: #fafafa; --ok: #7ee2a8; --bad: #ff6a5a; --warn: #f2a33a;
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--bone); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: var(--white); text-underline-offset: 3px; text-decoration-color: var(--dim); }
+  header { position: sticky; top: 0; z-index: 2; background: rgba(10,10,10,.96); border-bottom: 1px solid var(--line); padding: 14px 24px; }
+  h1 { font-size: 19px; font-weight: 600; margin: 0 0 2px; color: var(--white); letter-spacing: -.01em; }
+  h2 { font-size: 15px; font-weight: 600; color: var(--white); margin: 26px 0 8px; }
+  .sub { color: var(--mute); font-size: 12.5px; }
+  main { padding: 18px 24px 80px; max-width: 1500px; margin: 0 auto; }
+  .tabs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .tabs button { font: inherit; font-size: 13px; color: var(--bone); background: var(--asphalt); border: 1px solid var(--line-2); border-radius: 7px; padding: 5px 11px; cursor: pointer; }
+  .tabs button.on { border-color: #6a6a6a; color: var(--white); background: #222; }
+  .map { background: #faf8f3; border-radius: 10px; border: 1px solid var(--line); overflow: auto; max-height: 82vh; }
+  .map img { display: block; width: 100%; height: auto; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .stat { background: var(--night); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 190px; flex: 1; }
+  .stat b { display: block; font-size: 20px; color: var(--white); font-weight: 600; font-family: var(--mono); }
+  .stat.ok b { color: var(--ok); } .stat.bad b { color: var(--bad); } .stat.none b { color: var(--mute); }
+  .stat span { color: var(--mute); font-size: 12.5px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); gap: 12px; }
+  .card { background: var(--night); border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 14.5px; color: var(--white); font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
+  .card dl { margin: 0; display: grid; grid-template-columns: 108px 1fr; gap: 3px 10px; font-size: 12.8px; }
+  .card dt { color: var(--mute); } .card dd { margin: 0; }
+  .chip { display: inline-block; font-size: 11.5px; padding: 0 8px; border-radius: 99px; border: 1px solid var(--line-2); color: var(--bone); margin: 1px 3px 1px 0; white-space: nowrap; }
+  .chip.data { color: var(--mute); }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(255,255,255,.25); }
+  table { border-collapse: collapse; width: 100%; font-size: 12.8px; }
+  th, td { text-align: left; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--mute); font-weight: 500; position: sticky; top: 0; }
+  td.n { font-family: var(--mono); text-align: right; padding-right: 16px; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  .mute { color: var(--mute); }
+  .fail { color: var(--bad); }
+  .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 12px; }
+  .sheets figure { margin: 0; background: var(--night); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .sheets img { display: block; width: 100%; }
+  .sheets figcaption { padding: 6px 10px; font-size: 12.5px; color: var(--mute); }
+  select, input { font: inherit; font-size: 13px; color: var(--bone); background: var(--asphalt); border: 1px solid var(--line-2); border-radius: 7px; padding: 5px 9px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Zoning: which buildings belong where</h1>
+  <div class="sub" id="sub">Loading.</div>
+  <div class="tabs" id="tabs"></div>
+</header>
+<main>
+  <div class="map"><img id="map" alt="The zoning heat map"></div>
+  <div class="row" id="stats"></div>
+
+  <h2>Sheets: the game beside dated photos</h2>
+  <div class="sub">Shots at player height from 15 and 60 m, and the before and after of the fixed sites. Made by the zoning task's shot scenario.</div>
+  <div class="sheets" id="sheets" style="margin-top:10px"></div>
+
+  <h2>Districts: the bible</h2>
+  <div class="sub">Per district: building set, plot pattern, street section, planting, prop recipe and target frames. The six districts outside the pilot are data until their act.</div>
+  <div class="cards" id="districts" style="margin-top:10px"></div>
+
+  <h2>Building sets</h2>
+  <div class="sub">A zone's set says which kits may stand there, which trees are planted and which plot pieces never appear. The zone-fit check fails anything else.</div>
+  <div style="overflow:auto; margin-top:8px"><table id="sets"></table></div>
+
+  <h2>Zones</h2>
+  <div class="row" style="margin:0 0 8px"><select id="fDistrict"></select><input id="fText" type="search" placeholder="Filter by name or set"></div>
+  <div style="overflow:auto"><table id="zones"></table></div>
+
+  <h2>Zone fit: what does not belong</h2>
+  <div id="fit"></div>
+
+  <h2>Market blocks: one identity each</h2>
+  <div style="overflow:auto"><table id="markets"></table></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PICS = { 'heatmap_pilot.png': 'The pilot (six districts)', 'heatmap_india_gate.png': 'India Gate and the Lutyens edge', 'heatmap_all.png': 'All twelve districts' };
+let D = null;
+function showMap(name) {
+  $('map').src = '/zoning/img/' + name + '?t=' + Date.now();
+  for (const b of $('tabs').children) b.classList.toggle('on', b.dataset.pic === name);
+}
+function stat(cls, big, text) { return `<div class="stat ${cls}"><b>${esc(big)}</b><span>${esc(text)}</span></div>`; }
+function render() {
+  const d = D;
+  const pilotZones = d.zones.filter((z) => d.pilot.includes(z.district));
+  $('sub').textContent = d.ok ? `${d.zones.length} zones on ${d.districts.length} districts and ${d.blocks.length} blocks. ${pilotZones.length} zones in the pilot (${d.pilot.join(', ')}). Zones and belts come from the district files of the final map; nothing is drawn here.` : 'No zone map yet. Run: node tools/bake/areas/zonemap.mjs --write';
+  $('tabs').innerHTML = d.pictures.map((p) => `<button data-pic="${p}">${esc(PICS[p] || p)}</button>`).join('');
+  for (const b of $('tabs').children) b.onclick = () => showMap(b.dataset.pic);
+  if (d.pictures.length) showMap(d.pictures[0]);
+  const c = d.check, f = d.fit, s = [];
+  if (c) {
+    s.push(stat(c.speckle.patches.length ? 'bad' : 'ok', c.speckle.patches.length, `patches of one building set under ${c.speckle.minHa} ha in the pilot (speckle)`));
+    s.push(stat(c.diff.byReason.gap || c.diff.belts.differ.length ? 'bad' : 'ok', c.diff.byReason.gap, `cells off the district files by more than ${c.diff.toleranceM} m, of ${c.diff.cells} compared; ${c.diff.byReason.sliver} more are slivers merged on purpose (${c.diff.offHa} ha)`));
+    s.push(stat(c.diff.belts.differ.length ? 'bad' : 'ok', `${c.diff.belts.same} / ${c.diff.belts.design}`, 'belts of the pilot with the width the design gives'));
+  } else s.push(stat('none', 'no check', 'run node tools/bake/areas/zonemap.mjs --write'));
+  if (d.belts) s.push(stat('', d.belts.withWidth, `belts with a width (${d.belts.widths.filter((w) => w > 0).join(', ')} m), ${d.belts.seams} seams with a visible reason, ${d.belts.district} district belts`));
+  for (const [k, label] of [['buildings', 'buildings whose kit does not belong to their zone'], ['props', 'plot pieces their zone never has'], ['plants', 'trees their zone does not plant']]) {
+    const r = f[k];
+    s.push(r ? stat(r.failures || r.facts.failures ? 'bad' : 'ok', r.failures, `${label}, of ${r.checked} checked; layout study facts broken: ${r.facts.failures} of ${r.facts.checked} checked`) : stat('none', 'not run', label));
+  }
+  $('stats').innerHTML = s.join('');
+  $('sheets').innerHTML = d.sheets.length ? d.sheets.map((n) => `<figure><a href="/zoning/img/${encodeURIComponent(n)}" target="_blank" rel="noopener"><img loading="lazy" src="/zoning/img/${encodeURIComponent(n)}"></a><figcaption>${esc(n.replace(/\.(jpg|png)$/, '').replace(/_/g, ' '))}</figcaption></figure>`).join('') : '<div class="mute">No sheets yet.</div>';
+  const setOf = Object.fromEntries(d.sets.map((x) => [x.id, x]));
+  const chip = (id) => { const x = setOf[id]; return `<span class="chip"><span class="sw" style="background:${x ? x.colour : '#888'}"></span>${esc(x ? x.name.split(' (')[0] : id)}</span>`; };
+  $('districts').innerHTML = d.districts.map((x) => `<div class="card"><h3>${esc(x.name)} <span class="mono mute">${x.id}</span> ${x.pilot ? '<span class="chip">built in the pilot</span>' : '<span class="chip data">data until its act</span>'}</h3><dl>
+    <dt>Building set</dt><dd>${x.building_set.map(chip).join('')}</dd>
+    <dt>Plot pattern</dt><dd>${esc(x.plot_pattern)}</dd><dt>Street section</dt><dd>${esc(x.street_section)}</dd>
+    <dt>Planting</dt><dd>${esc(x.planting)}</dd><dt>Prop recipe</dt><dd>${esc(x.prop_recipe)}</dd>
+    <dt>Target frames</dt><dd class="mono">${x.target_frames.map(esc).join(', ')}</dd></dl></div>`).join('');
+  $('sets').innerHTML = '<tr><th>Set</th><th>Generator archetype</th><th>Kits that may stand</th><th>Plot pattern</th><th>Trees</th><th>Never placed</th><th>Zones</th></tr>' + d.sets.map((x) => `<tr><td><span class="sw" style="background:${x.colour}"></span>${esc(x.name)}<div class="mono mute">${x.id}</div></td><td class="mono">${esc(x.archetype)}${x.strays ? `<div class="mute">buildings already there: ${esc(x.strays)}</div>` : ''}</td><td>${x.kits.map((k) => `<span class="chip">${esc(k)}</span>`).join('')}${x.landmarks.map((k) => `<span class="chip">landmark: ${esc(k)}</span>`).join('')}</td><td>${esc(x.plot_pattern)}</td><td>${esc(x.planting.species.join(', '))}<div class="mute">${esc(x.planting.note)}</div></td><td>${esc(x.props.never.join(', '))}<div class="mute">${esc(x.props.note)}</div></td><td class="n">${d.zones.filter((z) => z.set === x.id).length}</td></tr>`).join('');
+  $('fDistrict').innerHTML = '<option value="">All districts</option>' + d.districts.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  $('fDistrict').value = 'RL';
+  zones();
+  const fitHtml = [];
+  for (const [k, label] of [['buildings', 'Buildings (the bake)'], ['props', 'Plot pieces (the plot pass)'], ['plants', 'Trees (the vegetation pass)']]) {
+    const r = f[k];
+    if (!r) { fitHtml.push(`<div class="mute">${label}: not run yet.</div>`); continue; }
+    fitHtml.push(`<div><b>${label}</b>: ${r.checked} checked, <span class="${r.failures ? 'fail' : ''}">${r.failures} do not belong</span>; layout study facts ${r.facts.checked} checked of ${r.facts.facts}, <span class="${r.facts.failures ? 'fail' : ''}">${r.facts.failures} broken</span>${r.facts.unchecked.length ? `, ${r.facts.unchecked.length} wait for a check of their own` : ''}.</div>` + (r.list.length ? '<table>' + r.list.map((x) => `<tr><td class="mono">${esc(x.id)}</td><td class="mono">${x.x}, ${x.z}</td><td>${esc(x.what)}</td></tr>`).join('') + '</table>' : ''));
+  }
+  $('fit').innerHTML = fitHtml.join('');
+  const blockName = Object.fromEntries(d.blocks.map((b) => [b.id, b.name]));
+  $('markets').innerHTML = '<tr><th>Block</th><th>Trade</th><th>Prop</th><th>Activity</th></tr>' + Object.entries(d.markets).map(([id, m]) => `<tr><td>${esc(blockName[id] || id)} <span class="mono mute">${id}</span></td><td>${esc(m.trade)}</td><td>${esc(m.prop)}</td><td>${esc(m.activity)}</td></tr>`).join('');
+}
+function zones() {
+  const dis = $('fDistrict').value, q = $('fText').value.trim().toLowerCase();
+  const setOf = Object.fromEntries(D.sets.map((x) => [x.id, x]));
+  const rows = D.zones.filter((z) => (!dis || z.district === dis) && (!q || (z.name + ' ' + z.set + ' ' + z.type + ' ' + z.id).toLowerCase().includes(q)));
+  $('zones').innerHTML = '<tr><th>Zone</th><th>Name</th><th>Building set</th><th>Kits</th><th>Design type</th><th>Area, ha</th></tr>' + rows.map((z) => { const s = setOf[z.set]; return `<tr><td class="mono">${esc(z.id)}${z.block ? ' <span class="chip">block</span>' : ''}</td><td>${esc(z.name)}</td><td><span class="sw" style="background:${s ? s.colour : '#888'}"></span>${esc(s ? s.name : z.set)}</td><td>${(s ? s.kits : []).map((k) => `<span class="chip">${esc(k)}</span>`).join('')}</td><td class="mute">${esc(z.type)}</td><td class="n">${z.ha ?? ''}</td></tr>`; }).join('');
+}
+$('fDistrict').onchange = zones; $('fText').oninput = zones;
+fetch('/api/zoning').then((r) => r.json()).then((d) => { D = d; render(); }).catch((e) => { $('sub').textContent = 'Could not load the zoning data: ' + e.message; });
+</script>
+</body>
+</html>

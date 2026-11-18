@@ -39,8 +39,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "low_density_compounds",
-    "archetype": "low_density_compounds"
+    "id": "government_quarters",
+    "archetype": "government_quarters"
   },
   "flags": [
     "position_checked_by_hand",

@@ -272,7 +272,7 @@
    ],
    "types": {
     "bungalow": 0.55,
-    "admin_block": 0.45
+    "vista_block": 0.45
    },
    "floors": [
     1,

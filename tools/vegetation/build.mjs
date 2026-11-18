@@ -15,6 +15,8 @@ import { geoToWorld } from '../geo/projection.ts';
 import { distanceField, inRing, scanPolygon, scanTriangle } from '../plots/raster.ts';
 import { BUSHES, SPECIES, mergeGreenery, speciesOf } from './model.ts';
 import { C_BUILDING, C_GREEN, C_MEDIAN, C_OPEN, C_PAVED, C_ROAD, C_WALK, C_WATER, checkPlan, makePlan } from './plan.ts';
+import { fitLine, plantZoneFit } from '../bake/areas/zonefit_io.mjs';
+import { ZoneField } from '../bake/areas/zonemap.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CLASS_OF = {
@@ -97,6 +99,12 @@ function loadAreas(toWorld, off) {
     const k = add(`profile:${id}`, mergeGreenery(base, arch[p.archetype]?.greenery, p.greenery));
     polys.push({ k, ring: f.geometry.coordinates[0].map(([lon, lat]) => toWorld(lat, lon)), holes: f.geometry.coordinates.slice(1).map((r) => r.map(([lon, lat]) => toWorld(lat, lon))) });
   }
+  // the district zone map (P2-121): the ground in no drawn area is planted by the building set of its zone: the tree
+  // and lawn levels of the set's archetype, the species of the set's planting list in the district bible
+  const zoneFile = path.join(dir, 'zone_map.json');
+  const field = fs.existsSync(zoneFile) ? new ZoneField(readJson(zoneFile)) : null;
+  const setIdx = {};
+  if (field) for (const [id, st] of Object.entries(field.map.sets)) setIdx[id] = add(`set:${id}`, mergeGreenery(base, arch[st.archetype]?.greenery, st.species.length ? { species: st.species } : null));
   const cells = readJson(path.join(dir, 'rule_cells.json'));
   const cellMap = new Map();
   for (const [ix, iz, ai] of cells.rows) {
@@ -106,6 +114,8 @@ function loadAreas(toWorld, off) {
   const cm = cells.cell_m ?? 100;
   const areaOf = (x, z) => {
     for (const p of polys) if (inRing(x, z, p.ring) && !p.holes.some((h) => inRing(x, z, h))) return p.k;
+    const zone = field?.zoneAt(x - off[0], z - off[1]);
+    if (zone) return setIdx[zone.set] ?? 0;
     // rule cells are in the bake frame: world minus the folder's offset
     return cellMap.get(`${Math.floor((x - off[0]) / cm)},${Math.floor((z - off[1]) / cm)}`) ?? 0;
   };
@@ -305,6 +315,14 @@ export async function buildVegetation(opts = {}) {
   // trunk within 0.35 m of a road, footway or building triangle, or a bush on one, is dropped
   const exact = exactFilter(tiles, size, plan);
   log(`exact check dropped ${exact.trees} trees and ${exact.bushes} bushes`);
+
+  // the zone-fit check (P2-121): every tree is of a species its zone plants, no layout study fact broken
+  const zoneFit = plantZoneFit(ROOT, index.stage ?? 'pilot', plan.trees, SPECIES.map((s) => s.id), off);
+  if (zoneFit) {
+    checks.zone_fit = zoneFit.failures;
+    checks.zone_facts = zoneFit.facts.failures;
+    log(fitLine(zoneFit));
+  }
 
   // per tile output
   const r2 = (v) => Math.round(v * 100) / 100;

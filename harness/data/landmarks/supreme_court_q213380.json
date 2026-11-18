@@ -57,8 +57,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "open_land",
-    "archetype": "open_land"
+    "id": "central_vista_offices",
+    "archetype": "central_vista_offices"
   },
   "flags": [],
   "place": "ok",

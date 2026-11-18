@@ -5,11 +5,16 @@
 // Files (harness/data/areas/): areas.geojson (drawn polygons), rules.json + rule_cells.json (archetype by rule for the
 // ground in no polygon), archetypes/_base.json (neutral defaults, no claims) and archetypes/<name>.json (only what
 // differs from the base), profiles/<area_id>.json (only what differs from the archetype), overrides.json (inspector
-// edits, laid over the profile), palette.json (colour words to swatches).
+// edits, laid over the profile), palette.json (colour words to swatches), zone_map.json (P2-121: the district zones
+// and their belts; where it is there, the ground in no polygon follows the zone map. rule_cells.json stays the OSM rule
+// grid: the access model reads it, because who may use a road is part of the signed road map, and it is the fallback
+// where the zone map has no zone).
 import { cellKey, cellOf, ruleArchetypes } from './rules.ts';
 import type { RuleTable } from './rules.ts';
 import { EVIDENCE_SOURCE, allText, checkValues, deepMerge, evidenceFor, getPath, isMeta, isObj, leaves, setPath, STEREOTYPE_WORDS } from './schema.ts';
 import type { Json, JsonObject } from './schema.ts';
+import { ZoneField } from './zonemap.ts';
+import type { ZoneMapFile } from './zonemap.ts';
 
 export interface RuleCells {
   cell_m: number;
@@ -37,6 +42,8 @@ export interface AreaData {
   rules: RuleTable;
   cells: RuleCells;
   palette: Record<string, string>;
+  /** The district zone map (P2-121), null in data sets without one (the rule cells alone decide then). */
+  zones: ZoneMapFile | null;
 }
 
 const DIR = 'harness/data/areas/';
@@ -66,6 +73,7 @@ export function parseAreaFiles(files: Record<string, string>): AreaData {
     rules: parse(norm[`${DIR}rules.json`], 'rules.json') as unknown as RuleTable,
     cells: parse(norm[`${DIR}rule_cells.json`], 'rule_cells.json') as unknown as RuleCells,
     palette: parse(norm[`${DIR}palette.json`], 'palette.json') as unknown as Record<string, string>,
+    zones: norm[`${DIR}zone_map.json`] !== undefined ? (parse(norm[`${DIR}zone_map.json`], 'zone_map.json') as unknown as ZoneMapFile) : null,
   };
 }
 
@@ -135,6 +143,8 @@ export interface AreaIndex {
   cellM: number;
   cells: Map<string, string>;
   fallback: string;
+  /** The district zones as the bake reads them (P2-121), null without a zone map. */
+  zones: ZoneField | null;
 }
 export type Project = (lon: number, lat: number) => { x: number; z: number };
 
@@ -160,7 +170,7 @@ export function buildIndex(data: AreaData, project: Project): AreaIndex {
   });
   const cells = new Map<string, string>();
   for (const [ix, iz, ai] of data.cells.rows) cells.set(cellKey(ix, iz), data.cells.archetypes[ai] as string);
-  return { areas, cellM: data.cells.cell_m, cells, fallback: data.rules.fallback };
+  return { areas, cellM: data.cells.cell_m, cells, fallback: data.rules.fallback, zones: data.zones ? new ZoneField(data.zones) : null };
 }
 
 /** Every drawn area holding the point (a valid map has at most one). */
@@ -179,6 +189,8 @@ export interface Resolved {
 export function resolveAt(index: AreaIndex, x: number, z: number): Resolved {
   const hit = areasAt(index, x, z);
   if (hit[0]) return { kind: 'area', id: hit[0].id, archetype: hit[0].archetype };
+  const zone = index.zones?.zoneAt(x, z);
+  if (zone) return { kind: 'rule', id: zone.archetype, archetype: zone.archetype };
   const [ix, iz] = cellOf(x, z, index.cellM);
   const a = index.cells.get(cellKey(ix, iz));
   return a ? { kind: 'rule', id: a, archetype: a } : { kind: 'none', id: '', archetype: '' };
@@ -240,6 +252,13 @@ export function checkData(data: AreaData): string[] {
   for (const id of Object.keys(data.profiles)) if (!data.areas.features.some((f) => f.properties.id === id)) out.push(`profile ${id}: no polygon in areas.geojson`);
   for (const a of ruleArchetypes(data.rules)) if (!data.archetypes[a]) out.push(`rules.json: archetype ${a} has no archetype file`);
   for (const a of data.cells.archetypes) if (!ruleArchetypes(data.rules).includes(a)) out.push(`rule_cells.json: archetype ${a} is not in rules.json`);
+  if (data.zones) {
+    for (const [id, s] of Object.entries(data.zones.sets)) {
+      if (!data.archetypes[s.archetype]) out.push(`zone_map.json: set ${id} names archetype ${s.archetype}, which has no archetype file`);
+      if (s.strays && !data.archetypes[s.strays]) out.push(`zone_map.json: set ${id} names strays archetype ${s.strays}, which has no archetype file`);
+    }
+    for (const z of data.zones.zones) if (!data.zones.sets[z.set] || data.zones.sets[z.set]?.archetype !== z.archetype) out.push(`zone_map.json: zone ${z.id} does not agree with its set ${z.set}`);
+  }
   // the palette must hold every colour word used
   for (const name of [...Object.keys(data.archetypes), ...Object.keys(data.profiles)]) {
     const merged = name in data.profiles ? mergeProfile(data, name) : mergeArchetype(data, name);

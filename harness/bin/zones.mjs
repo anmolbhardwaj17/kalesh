@@ -86,7 +86,7 @@ export const zoneById = (data, id) => zonesOf(data).find((z) => z.id === id) || 
  * block is gone, or whose tier or tiles changed, is refused without force (it was judged as another place).
  * Returns { data, added, removed, changed } or { error }.
  */
-export function syncZones(current, blocks, { source, force = false } = {}) {
+export function syncZones(current, blocks, { source, force = false, zoneMap = null } = {}) {
   let base;
   try { base = zonesFromBlocks(blocks); } catch (e) { return { error: e.message }; }
   const old = new Map(zonesOf(current).map((z) => [z.id, z]));
@@ -103,10 +103,37 @@ export function syncZones(current, blocks, { source, force = false } = {}) {
     if (keep.state === 'final' && changed.includes(z.id)) return { ...z, history: [...keep.history, { at: new Date().toISOString(), to: 'blockout', why: 'its block changed in the block data (sync --force)' }] };
     return { ...z, ...keep };
   });
-  return { data: { _doc: DOC, source: source || current?.source || null, zones }, added, removed, changed };
+  // the district zones (P2-121): the building zones of the zone map, each with its building set; kept as they are when no map is given
+  const districtZones = zoneMap ? districtZonesFromMap(zoneMap) : current?.districtZones;
+  return { data: { _doc: DOC, source: source || current?.source || null, zones, ...(districtZones ? { districtZonesSource: ZONE_MAP_REL, districtZones } : {}) }, added, removed, changed };
 }
 
-export const DOC = 'Zone states (P2-138). One row per block of the final map: blockout or final. Written only by node harness/bin/zones.mjs (sync, final, blockout); final needs a passing judge report from a judge whose last exam passed. report: the judge report that made it final; exam: the date of that passing exam; date: when it became final.';
+export const ZONE_MAP_REL = 'harness/data/areas/zone_map.json';
+export const zoneMapFile = () => H('data', 'areas', 'zone_map.json');
+
+/** The district zones of the zone map (P2-121) as zones.json lists them: id, district, block, name, building set, archetype. */
+export function districtZonesFromMap(map) {
+  return (map?.zones || []).map((z) => ({ id: z.id, district: z.district, block: z.block ?? null, name: z.name, set: z.set, archetype: z.archetype }));
+}
+
+/** Problems of the district zone list against the zone map: [] when it lists exactly the map's zones. */
+export function checkDistrictZones(data, zoneMap) {
+  if (!zoneMap) return [];
+  const want = districtZonesFromMap(zoneMap);
+  const have = Array.isArray(data?.districtZones) ? data.districtZones : null;
+  if (!have) return ['zones.json has no districtZones: the zone map has zones (run zones.mjs sync)'];
+  const out = [];
+  const byId = new Map(have.map((z) => [z.id, z]));
+  for (const z of want) {
+    const h = byId.get(z.id);
+    if (!h) out.push(`${z.id} is a district zone of the zone map but not in zones.json (run zones.mjs sync)`);
+    else if (h.set !== z.set || h.name !== z.name || h.district !== z.district || (h.block ?? null) !== z.block) out.push(`${z.id}: zones.json differs from the zone map (run zones.mjs sync)`);
+  }
+  for (const h of have) if (!want.some((z) => z.id === h.id)) out.push(`${h.id} is a district zone in zones.json but not in the zone map`);
+  return out;
+}
+
+export const DOC = 'Zone states (P2-138) and the district zones (P2-121: `districtZones`, the building zones of harness/data/areas/zone_map.json, each with its building set of the district bible; sync copies them from the zone map). One row per block of the final map: blockout or final. Written only by node harness/bin/zones.mjs (sync, final, blockout); final needs a passing judge report from a judge whose last exam passed. report: the judge report that made it final; exam: the date of that passing exam; date: when it became final.';
 
 /** Problems of a zone list against the block data: [] when they match and every state is valid. */
 export function checkZones(data, blocks) {
@@ -310,11 +337,11 @@ function main(argv) {
 
   if (cmd === 'sync') {
     const { file, blocks } = readBlocks();
-    const r = syncZones(readZones(), blocks, { source: file, force: !!args.force });
+    const r = syncZones(readZones(), blocks, { source: file, force: !!args.force, zoneMap: readJSON(zoneMapFile(), null) });
     if (r.error) return fail(`zones sync refused: ${r.error}`, 1);
     writeJSON(zonesFile(), r.data);
     const c = zoneCounts(r.data);
-    console.log(`zones.json: ${c.total} zones from ${file} (${c.final} final, ${c.blockout} blockout); added ${r.added.length}, removed ${r.removed.length}${r.removed.length ? ` (${r.removed.join(', ')})` : ''}, changed ${r.changed.length}`);
+    console.log(`zones.json: ${c.total} zones from ${file} (${c.final} final, ${c.blockout} blockout); added ${r.added.length}, removed ${r.removed.length}${r.removed.length ? ` (${r.removed.join(', ')})` : ''}, changed ${r.changed.length}${r.data.districtZones ? `; ${r.data.districtZones.length} district zones from ${ZONE_MAP_REL}` : ''}`);
     return 0;
   }
   const data = readZones();
@@ -322,10 +349,10 @@ function main(argv) {
 
   if (cmd === 'check') {
     const { file, blocks } = readBlocks();
-    const p = checkZones(data, blocks);
+    const p = [...checkZones(data, blocks), ...checkDistrictZones(data, readJSON(zoneMapFile(), null))];
     const c = zoneCounts(data);
     if (p.length) { console.log(`zones check: ${p.length} problems against ${file}\n${p.map((x) => '  ' + x).join('\n')}`); return 1; }
-    console.log(`zones check: ok, ${c.total} zones match ${file} (${c.final} final, ${c.blockout} blockout)`);
+    console.log(`zones check: ok, ${c.total} zones match ${file} (${c.final} final, ${c.blockout} blockout)${data.districtZones ? `; ${data.districtZones.length} district zones match ${ZONE_MAP_REL}` : ''}`);
     return 0;
   }
   if (cmd === 'list') {

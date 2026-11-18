@@ -3,13 +3,16 @@
 // counts: an end the one bake joined moves from `explained` to `joinedInOneBake`) and draws
 // harness/reports/map/issues_pilot.png again, so its legend shows the counts of health.json. Runs at the end of every
 // frame bake (main.ts) and by hand: `node tools/bake/sources/pilotissues.ts`. Applies only when the frame bake was
-// made on this pilot bake (frame_bake.json network.pilotBake = health.json tiles bakeHash); else the picture is drawn
-// from the pilot alone. Idempotent: the counts come from issues.json every time, never from the last counts.
+// made on this pilot bake (frame_bake.json network.pilotBake = health.json tiles bakeHash) or on a pilot bake with the
+// same roads (the road lock of P2-121, harness/data/pilot_roads.json: a rebake of buildings keeps the road files);
+// else the picture is drawn from the pilot alone. Idempotent: the counts come from issues.json every time, never from the last counts.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import type { FinalNetwork } from '../frame/network.ts';
+import { ROAD_FILES, roadLock, type RoadRecord } from '../frame/roadlock.ts';
 import { recheckOneway, recheckStitch, type DesignClosure, type OneBakeJoins, type OnewayRecheck, type PilotEdge, type StitchRecheck } from '../frame/pilotrecheck.ts';
 import type { BlockGraph } from '../graph/build.ts';
 import { blockFrame, type LayoutFile } from '../layout/placement.ts';
@@ -49,6 +52,20 @@ interface FrameReport {
 
 const readJson = <T>(f: string): T => JSON.parse(fs.readFileSync(f, 'utf8')) as T;
 
+/**
+ * Whether a pilot bake with another tile hash still has the roads of the signed bake the frame bake was made on (the
+ * road lock, P2-121: a rebake of buildings, plots or planting keeps the road files byte for byte). The road files
+ * stand beside the repaired graph; access.json in the pilot's tile folder.
+ */
+function sameRoads(root: string, signed: string, bakeHash: string, graphRel: string): boolean {
+  const recordFile = path.join(root, 'harness', 'data', 'pilot_roads.json');
+  if (!fs.existsSync(recordFile)) return false;
+  const dir = path.dirname(path.join(root, graphRel));
+  const sha = (f: string): string => (fs.existsSync(f) ? createHash('sha256').update(fs.readFileSync(f)).digest('hex') : '');
+  const files = Object.fromEntries(ROAD_FILES.map((f) => [f, sha(f === 'access.json' ? path.join(root, 'game', 'world', 'tiles', f) : path.join(dir, f))]));
+  return roadLock(readJson<RoadRecord>(recordFile), signed, bakeHash, files).ok;
+}
+
 export async function refreshPilotIssueMap(root: string, log: (l: string) => void, files: { health?: string; issues?: string; frame?: string; network?: string } = {}): Promise<PilotIssuesResult> {
   const healthFile = path.join(root, files.health ?? PILOT_HEALTH);
   const issuesFile = path.join(root, files.issues ?? PILOT_ISSUES);
@@ -71,7 +88,7 @@ export async function refreshPilotIssueMap(root: string, log: (l: string) => voi
   let stitch: StitchRecheck | null = null;
   let oneway: OnewayRecheck | null = null;
   if (!frame) why = `no frame bake report (${path.relative(root, frameFile)})`;
-  else if (!pilotBake || frame.network?.pilotBake !== pilotBake) why = `the frame bake was made on pilot bake ${frame.network?.pilotBake ?? 'unknown'}, health.json is bake ${pilotBake ?? 'unknown'}`;
+  else if (!pilotBake || (frame.network?.pilotBake !== pilotBake && !sameRoads(root, frame.network?.pilotBake ?? '', pilotBake, graphRel))) why = `the frame bake was made on pilot bake ${frame.network?.pilotBake ?? 'unknown'}, health.json is bake ${pilotBake ?? 'unknown'}`;
   else if (!frame.oneGraph?.joins) why = 'the frame bake report has no join record (oneGraph.joins)';
   else {
     why = `frame bake ${frame.tiles?.bakeHash ?? 'unknown'} on pilot bake ${pilotBake}`;

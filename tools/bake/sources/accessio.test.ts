@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { accessFileProblems, readAccessZones } from './accessio.ts';
+import { accessFileProblems, readAccessZones, readAreaLookup } from './accessio.ts';
+import { geoToWorld } from '../../geo/projection.ts';
+import { buildIndex, parseAreaFiles, resolveAt } from '../areas/profiles.ts';
 import { accessText, formatJson } from '../graph/accessfile.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -48,5 +50,43 @@ describe('harness/data/access.json (P2-043)', () => {
   it('the file writer keeps the hand-kept shape: a rewrite of the file is the same text', () => {
     expect(accessText(file)).toBe(fs.readFileSync(path.join(ROOT, 'harness', 'data', 'access.json'), 'utf8'));
     expect(formatJson({ a: [1, 2], b: 'x' })).toBe('{ "a": [1, 2], "b": "x" }');
+  });
+});
+
+describe('the access model keeps the signed rule grid (P2-121)', () => {
+  it('reads the archetype of the OSM rule cells, never of the district zone map: who may use a road is part of the signed road map', () => {
+    const project = (lat: number, lon: number) => { const w = geoToWorld(lat, lon); return { x: w.x, z: w.z }; };
+    const lookup = readAreaLookup(ROOT, project);
+    const files: Record<string, string> = {};
+    const walk = (d: string): void => {
+      for (const n of fs.readdirSync(d)) {
+        const f = path.join(d, n);
+        if (fs.statSync(f).isDirectory()) walk(f);
+        else if (n.endsWith('.json') || n.endsWith('.geojson')) files[path.relative(ROOT, f).split(path.sep).join('/')] = fs.readFileSync(f, 'utf8');
+      }
+    };
+    walk(path.join(ROOT, 'harness', 'data', 'areas'));
+    const data = parseAreaFiles(files);
+    expect(data.zones).not.toBeNull();
+    const withZones = buildIndex(data, (lon, lat) => project(lat, lon));
+    const legacy = buildIndex({ ...data, zones: null }, (lon, lat) => project(lat, lon));
+    // a grid of points over the pilot: the lookup always answers what the rule cells answer
+    let differ = 0;
+    let n = 0;
+    for (let x = -2000; x <= 2400; x += 150) {
+      for (let z = -5500; z <= 400; z += 150) {
+        const want = resolveAt(legacy, x, z);
+        const got = lookup(x, z);
+        n++;
+        expect(got ? got.archetype : '').toBe(want.kind === 'none' ? '' : want.archetype);
+        if (resolveAt(withZones, x, z).archetype !== want.archetype) differ++;
+      }
+    }
+    // and the zone map does say something else at many of them (so the test would catch the zone map leaking in)
+    expect(n).toBeGreaterThan(1000);
+    expect(differ).toBeGreaterThan(100);
+    // the rule grid itself is still the grid of the OSM rules
+    expect(data.cells.archetypes).toEqual(expect.arrayContaining(['mixed_midrise', 'old_city_dense', 'low_density_compounds']));
+    expect(data.cells.archetypes).not.toContain('lutyens_bungalow');
   });
 });

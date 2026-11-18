@@ -54,8 +54,8 @@
   "far": false,
   "area": {
     "kind": "rule",
-    "id": "mixed_midrise",
-    "archetype": "mixed_midrise"
+    "id": "institutional_offices",
+    "archetype": "institutional_offices"
   },
   "flags": [],
   "place": "ok",

@@ -1,0 +1,87 @@
+{
+ "id": "central_vista_offices",
+ "kind": "archetype",
+ "confidence": "low",
+ "sheet": "harness/design/areas/india_gate_kartavya_path_layout.md; harness/design/areas/jantar_mantar.md; harness/design/map/STAGE2_DISTRICTS.md",
+ "notes": "The office blocks and institutes north of Kartavya Path (P2-121): sandstone-faced blocks behind walls, the belt from the vista to Connaught Place.",
+ "buildings": {
+  "mix": {
+   "vista_block": 0.7,
+   "bungalow": 0.15,
+   "vista_lodge": 0.15
+  },
+  "floors": {
+   "p10": 2,
+   "p50": 4,
+   "p90": 7
+  },
+  "setback_m": [
+   15,
+   40
+  ],
+  "frontage_m": [
+   50,
+   150
+  ],
+  "ground_floor": "office entrances and colonnades behind a boundary wall",
+  "colours": [
+   "buff_sandstone",
+   "red_sandstone",
+   "pale_stone",
+   "cream"
+  ],
+  "materials": [
+   "buff and red sandstone facing",
+   "lime plaster",
+   "concrete"
+  ],
+  "balconies": "none: window bands between stone piers",
+  "roof": {
+   "water_tanks": 0.2,
+   "dish": 0.2
+  },
+  "roofline": "flat roofs with a stone parapet",
+  "wires": "rare",
+  "upkeep": "clean"
+ },
+ "boundaries": {
+  "kinds": [
+   "sandstone or brick boundary wall about 2 m with iron gates",
+   "guard hut at the gate"
+  ],
+  "height_m": [
+   1.5,
+   2.5
+  ]
+ },
+ "greenery": {
+  "street_trees": "high",
+  "species": [
+   "neem",
+   "jamun",
+   "arjun",
+   "rain tree",
+   "peepal"
+  ],
+  "lawns": "medium"
+ },
+ "props": {
+  "hoardings": "none",
+  "poles_and_wires": "low"
+ },
+ "signs": {
+  "density": "low",
+  "boards": "office name boards at the gates"
+ },
+ "wear": 0.12,
+ "evidence": {
+  "buildings": "area sheet layout study india_gate_kartavya_path_layout.md 'Plan' (the new Central Vista office blocks [18] and works [19]) and 'Blocks and floors' (new office blocks behind walls; nothing is a shop front); owner 2026-11-15 (P2-121): near India Gate the real area is Lutyens and princely Delhi (the princely houses, the Central Vista offices, bungalows behind hedges); the owner-signed transition table of STAGE2_DISTRICTS.md (CP to Raisina and Lutyens: shops stop, hedges, gates and tree tunnels start; the belt is 250 m of hotels and institutes). Shares are an estimate",
+  "buildings.mix": "office blocks and institutes on walled plots (area sheet layout study india_gate_kartavya_path_layout.md 'Blocks and floors': nothing is a shop front), with the bungalows left between them and the lodges at their gates; zone footprints of the pilot bake (zone_map.json summary.central_vista_offices): 2 zones, 256 ha, 1249 footprints, median 61.4 m2, p90 724 m2; OSM levels n=16, p10 2, median 4, p90 10: the many small footprints are the lodges and outbuildings. Shares are an estimate",
+  "buildings.floors": "area sheet layout study india_gate_kartavya_path_layout.md 'Blocks and floors': new office blocks of 6 to 8 storeys; the older institutes and the bungalows are lower, so the median is 4; zone footprints of the pilot bake (zone_map.json summary.central_vista_offices): 2 zones, 256 ha, 1249 footprints, median 61.4 m2, p90 724 m2; OSM levels n=16, p10 2, median 4, p90 10",
+  "boundaries": "sheet jantar_mantar 'Boundaries' (walls 1.5 to 2 m) and 'Edge blending' (low walls, gates and guard boxes); area sheet layout study india_gate_kartavya_path_layout.md 'Blocks and floors': behind walls",
+  "greenery": "sheet jantar_mantar 'Trees and planting' (old rain trees and neem, continuous canopy) and sheet india_gate_kartavya_path 'Trees and planting' (jamun, neem, arjun)",
+  "props": "sheet jantar_mantar 'Edge blending': shop signs vanish and gates and guard boxes appear; sheet india_gate_kartavya_path 'What makes this area unlike the others': no hoardings",
+  "signs": "sheet jantar_mantar 'Edge blending': shop signs vanish and gates and guard boxes appear",
+  "wear": "sheet jantar_mantar 'Typical clutter and wear' (0.1) for the neighbouring zone"
+ }
+}

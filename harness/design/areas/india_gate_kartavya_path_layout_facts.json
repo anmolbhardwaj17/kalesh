@@ -1,0 +1,15 @@
+{
+ "_doc": "Checkable facts of the layout study india_gate_kartavya_path_layout.md (P2-121, format for P2-147). A fact is one line of the study, or an owner correction, as something a script can check inside the drawn area's outline (harness/data/areas/areas.geojson id `area`). check kinds (tools/bake/areas/zonefit.ts): only_kits (every building's kit is one of `kits`), no_types (no building of these types), max_floors, no_props (no plot piece of these kinds), only_species and no_species (trees). check null: the fact is listed and waits for a check of its own. The bake checks the building facts (invariant ZONE-02), the plot pass the prop facts, the vegetation pass the tree facts.",
+ "area": "india_gate_kartavya_path",
+ "study": "harness/design/areas/india_gate_kartavya_path_layout.md",
+ "facts": [
+  { "id": "no_shops", "text": "No shops on the axis: buildings are government and institutional, nothing is a shop front", "source": "Blocks and floors; owner 2026-11-15: no commercial or residential building kits in the precinct", "check": { "kind": "only_kits", "kits": ["lutyens"] } },
+  { "id": "low_buildings", "text": "What stands in the precinct is one to three storeys", "source": "Blocks and floors; owner 2026-11-15: a toilet or a guard room in a pale Lutyens or Central Vista style", "check": { "kind": "max_floors", "floors": 3 } },
+  { "id": "no_bazaar_types", "text": "No shop houses, bazaar blocks, hotels or flats inside the vista", "source": "owner 2026-11-15 (inbox, P2-121): old-school residential and commercial blocks do not belong near India Gate", "check": { "kind": "no_types", "types": ["shop_house", "bazaar_block", "trade_row", "haveli", "hotel_stack", "flats_block", "house", "commercial_block", "office_slab", "office_tower", "low_row_market"] } },
+  { "id": "no_yards", "text": "Lawns everywhere: no yards, heaps, fuel pumps or scrap on the hexagon panels and the Kartavya Path lawns", "source": "Open space and trees", "check": { "kind": "no_props", "kinds": ["scrap", "generator", "fuel_canopy", "fuel_kiosk", "sand_heap", "bricks", "mixer", "site_hut", "pit", "rebar", "cement_bags", "earth_heap", "pipes", "trench"] } },
+  { "id": "avenue_trees", "text": "Rows of trees (jamun and others) along the lawns: avenue trees, no thorn scrub", "source": "Open space and trees; sheet india_gate_kartavya_path Trees and planting (jamun, neem, arjun)", "check": { "kind": "no_species", "species": ["babul"] } },
+  { "id": "no_kerb_parking", "text": "No kerbside parking on the hexagon itself", "source": "Parking", "check": null },
+  { "id": "chain_bollards", "text": "Low cream stone bollards with black chain along the walks", "source": "Setbacks and frontages (C1 to C8 2022)", "check": null },
+  { "id": "official_signs_only", "text": "Almost no shop boards: official signs only", "source": "Signage and shopfront style", "check": null }
+ ]
+}

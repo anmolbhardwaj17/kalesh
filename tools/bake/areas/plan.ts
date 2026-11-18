@@ -43,6 +43,11 @@ export interface TypeSpec {
   /** Ground floor bays on a street front and the upper bays, with their shares. */
   gf: [string, number][];
   up: [string, number][];
+  /**
+   * The type stands back from the road behind a lawn or a wall (a bungalow, a government block): its ground floor is
+   * drawn on a wall that looks on open ground too, not only on a street front (P2-121).
+   */
+  setBack?: boolean;
 }
 
 const T = (floorM: number, groundM: number, minArea: number, maxArea: number, minFloors: number, maxFloors: number, bayM: number, roofs: [RoofKind, number][], gf: [string, number][], up: [string, number][]): TypeSpec => ({ floorM, groundM, minArea, maxArea, minFloors, maxFloors, bayM, roofs, gf, up });
@@ -66,7 +71,7 @@ export const TYPES: Readonly<Record<BuildingType, TypeSpec>> = {
   office_tower: T(3.6, 4.5, 300, BIG, 8, 60, 3.6, [['crown', 0.8], ['flat', 0.2]], [['gf_plain', 0.7], ['gf_door', 0.3]], [['up_glass', 0.7], ['up_strip', 0.3]]),
   govt_slab: T(3.5, 4.0, 140, BIG, 2, 20, 3.6, [['crown', 0.5], ['flat', 0.5]], [['gf_plain', 0.8], ['gf_door', 0.2]], [['up_strip', 0.5], ['up_window', 0.4], ['up_blank', 0.1]]),
   low_row_market: T(3.2, 3.4, 8, 700, 1, 2, 2.6, [['flat', 1]], [['gf_shop', 0.95], ['gf_door', 0.05]], [['up_window', 0.4], ['up_blank', 0.6]]),
-  bungalow: T(3.8, 4.2, 60, 2000, 1, 2, 3.4, [['flat', 0.7], ['mumty', 0.3]], [['gf_plain', 0.6], ['gf_door', 0.2], ['gf_colonnade', 0.2]], [['up_window', 0.7], ['up_blank', 0.3]]),
+  bungalow: { ...T(3.8, 4.2, 60, 2000, 1, 2, 3.4, [['flat', 0.7], ['mumty', 0.3]], [['gf_plain', 0.6], ['gf_door', 0.2], ['gf_colonnade', 0.2]], [['up_window', 0.7], ['up_blank', 0.3]]), setBack: true },
   flats_block: T(3.0, 3.0, 60, BIG, 3, 14, 3.2, [['mumty', 0.5], ['flat', 0.3], ['crown', 0.2]], [['gf_plain', 0.6], ['gf_door', 0.2], ['gf_gate', 0.2]], [['up_window', 0.45], ['up_balcony', 0.45], ['up_blank', 0.1]]),
   civic_hall: T(4.5, 5.0, 250, BIG, 1, 3, 4.0, [['flat', 1]], [['gf_plain', 0.5], ['gf_door', 0.3], ['gf_colonnade', 0.2]], [['up_window', 0.6], ['up_blank', 0.4]]),
   admin_block: T(3.5, 4.0, 60, BIG, 1, 6, 3.4, [['flat', 0.7], ['mumty', 0.3]], [['gf_plain', 0.75], ['gf_door', 0.25]], [['up_window', 0.7], ['up_strip', 0.2], ['up_blank', 0.1]]),
@@ -74,6 +79,12 @@ export const TYPES: Readonly<Record<BuildingType, TypeSpec>> = {
   shed: T(4.5, 4.5, 4, BIG, 1, 2, 4.0, [['gable', 0.6], ['flat', 0.4]], [['gf_plain', 0.7], ['gf_gate', 0.3]], [['up_blank', 1]]),
   house: T(3.1, 3.1, 12, 450, 1, 5, 3.0, [['mumty', 0.5], ['flat', 0.35], ['setback', 0.15]], [['gf_gate', 0.3], ['gf_door', 0.3], ['gf_plain', 0.4]], [['up_window', 0.45], ['up_balcony', 0.45], ['up_blank', 0.1]]),
   other: T(3.2, 3.2, 0, BIG, 1, 8, 3.0, [['flat', 0.7], ['mumty', 0.3]], [['gf_plain', 0.7], ['gf_door', 0.3]], [['up_window', 0.6], ['up_blank', 0.4]]),
+  // the sandstone government and institute block of the Lutyens zones (P2-121): tall floors, a colonnaded ground floor,
+  // tall windows above, a flat roof behind a balustrade. It needs a footprint of 150 m2: a smaller one on the same
+  // plot is a lodge or a bungalow (the small rule of draftParcel), never a tower on a hut's footprint
+  vista_block: { ...T(4.4, 5.2, 150, BIG, 1, 8, 3.8, [['flat', 1]], [['gf_colonnade', 0.55], ['gf_plain', 0.35], ['gf_door', 0.1]], [['up_window', 0.85], ['up_blank', 0.15]]), setBack: true },
+  // the one storey lodge of a Lutyens plot (P2-121): a gate lodge, a guard room, staff quarters at the back
+  vista_lodge: { ...T(3.4, 3.6, 6, 160, 1, 1, 3.0, [['flat', 1]], [['gf_plain', 0.75], ['gf_door', 0.25]], [['up_blank', 1]]), setBack: true },
 };
 
 /** OSM building classes that name a generated type (the data says so: the mix is not asked). */
@@ -172,17 +183,24 @@ export interface Draft {
   /** The draw of the floor distribution (0 to 1), set by `shareFloors`. */
   u: number;
   capped: boolean;
+  /**
+   * The building types whose kit may stand in the parcel's zone (P2-121), null where no zone map says: the map's
+   * building class and an outbuilding's shed are taken only when the zone allows them, else the profile's mix decides.
+   */
+  allow: ReadonlySet<BuildingType> | null;
 }
 
 /** The profile, the wear and what the map already says about the height: from the parcel's own seed alone. */
-export function draftParcel(f: PlanFootprint, weights: readonly Weight[], views: ReadonlyMap<string, ProfileView>, fallback: ProfileView): Draft {
+export function draftParcel(f: PlanFootprint, weights: readonly Weight[], views: ReadonlyMap<string, ProfileView>, fallback: ProfileView, allow: ReadonlySet<BuildingType> | null = null): Draft {
   const r = rngFor(f.tx, f.tz, f.id, 'profile');
   // the profile: a seeded pick with the blend weights; one that generates nothing hands over to the others
   const live = weights.filter((w) => (views.get(w.key)?.mix.length ?? 0) > 0);
   const uProfile = r.next();
   let view = fallback;
   const asked = f.tags['gen:profile'] !== undefined ? views.get(f.tags['gen:profile'] as string) : undefined;
-  if (asked && asked.mix.length) view = asked; // a lot cut for a profile follows it
+  // a lot cut for a profile follows it; with a zone map only where that profile has a weight at the lot's own centre
+  // (a lot cut at a seam of the zone map belongs to its own side)
+  if (asked && asked.mix.length && (!allow || weights.some((w) => w.key === asked.key && w.w > 0))) view = asked;
   else if (live.length) {
     let total = 0;
     for (const w of live) total += w.w;
@@ -233,7 +251,7 @@ export function draftParcel(f: PlanFootprint, weights: readonly Weight[], views:
   let type: BuildingType | null = null;
   const uSmall = r.next();
   const uFloor = r.next();
-  if (from === 'profile' && !worship && f.source !== 'blueprint' && CLASS_TYPE[cls] === undefined && view.floors.p50 > 2) {
+  if (from === 'profile' && !worship && f.source !== 'blueprint' && classType(cls, allow) === undefined && view.floors.p50 > 2) {
     const fits = view.mix.filter(([t]) => isType(t) && f.area >= TYPES[t as BuildingType].minArea && f.area <= TYPES[t as BuildingType].maxArea);
     if (fits.length && fits.every(([t]) => TYPES[t as BuildingType].maxFloors <= 2)) {
       let total = 0;
@@ -251,7 +269,20 @@ export function draftParcel(f: PlanFootprint, weights: readonly Weight[], views:
       floors = uFloor < 0.3 && f.area >= 20 ? 2 : 1;
     }
   }
-  return { f, view, wear, from, floors, tagHeight, worship, type, u: r.next(), capped: false };
+  return { f, view, wear, from, floors, tagHeight, worship, type, u: r.next(), capped: false, allow };
+}
+
+/** The type the map's building class names, when the zone allows that type's kit (always, without a zone map). */
+function classType(cls: string, allow: ReadonlySet<BuildingType> | null): BuildingType | undefined {
+  const t = CLASS_TYPE[cls];
+  return t !== undefined && (!allow || allow.has(t)) ? t : undefined;
+}
+
+/** An outbuilding's type: a shed where the zone allows one, else the lowest type of the profile's mix the zone allows. */
+function outbuildingType(view: ProfileView, allow: ReadonlySet<BuildingType> | null): BuildingType {
+  if (!allow || allow.has('shed')) return 'shed';
+  const ok = view.mix.map(([t]) => t).filter((t): t is BuildingType => isType(t) && allow.has(t)).sort((a, b) => TYPES[a].maxFloors - TYPES[b].maxFloors || (a < b ? -1 : 1));
+  return ok[0] ?? [...allow].sort((a, b) => TYPES[a].maxFloors - TYPES[b].maxFloors || (a < b ? -1 : 1))[0] ?? 'shed';
 }
 
 /** How strongly the floor draw leans on the footprint size: the spread of the seeded noise added to ln(area). */
@@ -326,11 +357,11 @@ export function finishParcel(d: Draft): BuildingPlan {
   if (isType(bpType)) type = bpType;
   else if (d.type) type = d.type;
   else if (worship) type = 'other';
-  else if (from === 'class') type = 'shed';
-  else if (CLASS_TYPE[cls] !== undefined) type = CLASS_TYPE[cls] as BuildingType;
+  else if (from === 'class') type = outbuildingType(view, d.allow);
+  else if (classType(cls, d.allow) !== undefined) type = classType(cls, d.allow) as BuildingType;
   else {
     const list: [BuildingType, number][] = view.mix.filter(([t]) => isType(t)).map(([t, w]) => [t as BuildingType, w * typeFit(TYPES[t as BuildingType], floors, f.area)] as [BuildingType, number]).filter(([, w]) => w > 0);
-    if (!list.length) type = 'other';
+    if (!list.length) type = d.allow && !d.allow.has('other') ? outbuildingType(view, d.allow) : 'other';
     else {
       let total = 0;
       for (const [, w] of list) total += w;
