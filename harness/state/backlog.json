@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T18:07:14.622Z",
+  "updated": "2026-11-18T18:07:17.739Z",
   "phases": [
     {
       "id": "P0",
@@ -8929,15 +8929,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-154: add a terracotta material to the library; reset road_bollard spec materials to steel; the two Poly Haven scans need heavy decimation (76,914 and 47,813 triangles); plan in asset_library.mjs plans PD-01."
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 640,
-      "type": "prop"
+      "type": "prop",
+      "started": "2026-11-18T18:07:17.739Z"
     },
     {
       "id": "P2-156",

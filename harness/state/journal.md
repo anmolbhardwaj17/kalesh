@@ -2034,3 +2034,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 22:53 [P2-154] start (attempt 1): Golden street props: the 30 kinds, their sources and licences checked
 - 2026-11-18 23:36 [P2-154] done: Set PD-01 in the asset library: 30 prop kinds (24 code meshes, 3 parametric, 2 CC0 plants with saved licence pages, 1 owner vehicle card), licence records, 0 sources without a licence (test), reference sheet 30 of 30 beside dated photos. Criteria 5 to 8 and 10 are the build tasks P2-155 and P2-156. npm test and Godot ok, quick 13/13. PR 195.
 - 2026-11-18 23:37 [P2-155] model: opus
+- 2026-11-18 23:37 [P2-155] start (attempt 1): Golden street props 1 to 15 as real meshes through intake
