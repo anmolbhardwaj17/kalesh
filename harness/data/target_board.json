@@ -30,7 +30,13 @@
        "game": "GTA V",
        "shot": "01",
        "why": "A dense market street at street level by day: stacked shop signs, banners over the street, worn footpath and kerb. The bar for sign density, wear and how a busy front reads.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "9ade335034cd8312bd8cd5862172b6a494ff3f58d7dfac82dfdd78a06d94e2e6",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_g2",
@@ -39,7 +45,13 @@
        "game": "Watch Dogs 2",
        "shot": "01",
        "why": "A sign heavy street from a low vantage: vertical signs, lanterns, shop fronts, trees and street dressing in warm light. The bar for layered fronts and dressing at walking height.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "a550cadc179577fab2b4922ce158b4616150dc0237bddcb383b99d32fef6d6c2",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_g3",
@@ -48,7 +60,13 @@
        "game": "GTA V",
        "shot": "31",
        "why": "A big junction by day at 20 to 40 m: lane markings, crossings, signals, kerbs and traffic. The bar for the crossing itself.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "db1889a886d055dd4655de5b40cb7f1a225a901b70b2db65092f8d6c7502ba5f",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_p1",
@@ -60,7 +78,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Lal_qila_from_chandni_chowk.jpg",
        "why": "The fort wall over the trees seen from the Chandni Chowk side: parking and road signs, tall lamp masts, wires, the haze of a Delhi day.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "c33c6f47da358bda820781f5cd1c31e405c62f257239198283c2f2a24e24ca42",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_p2",
@@ -72,7 +96,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:PXL_20231129_074104045.LONG_EXPOSURE-01.COVER_Red_Fort_Lal_Qila,_Chandni_Chowk,_New_Delhi,_Delhi,_110006_01.jpg",
        "why": "The Lahori Gate forecourt from the road: the red wall across the whole frame, the crowd on the paving, lamp masts, the scale of the fort against people.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "4f65a4b32eef7e35ef31d578e9b3d4c955e202e8a3bdf13a363772053275e63e",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_sv1",
@@ -83,7 +113,13 @@
        "by": "owner",
        "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). Down the road: the low red-painted wall with agave and palms on the fort side, a black and white kerb, tall twin-arm lamp masts; across, billboards on scaffolds, blue subway signs and the subway entry shed, carts and tents; green and yellow autos, scooters and cars on two lanes each way with dashed lines. The ferris wheel is a seasonal fair: event decor only.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "70e53b02610f4fdc073a01d8496fbaf46d8f655515765a236a223a9e83755caa",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_sv2",
@@ -94,7 +130,13 @@
        "by": "owner",
        "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). The temple at the Chowk corner: red shikhara spires over trees, a red iron railing on a red-painted plinth wall, a festival banner arch, the blue four-script Netaji Subhash Marg sign, cars and rickshaws parked behind the railing, wires overhead.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "ca55dfc624acfcde2e9c838bbadaa07d553501c92b61f1fab3a2cc69f1ada9f9",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_sv3",
@@ -105,7 +147,13 @@
        "by": "owner",
        "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). The market front of the 150 m (Radio Market is inspired by it): low red-painted one and two storey blocks with AC units and dishes, a welcome board, red and white striped bollards on the footpath edge, motorbikes on the footpath, red plastic police barricades, cars and autos parked along the kerb, a loading zone sign, umbrellas over stalls.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "0404155ac516ca0737a1a554140a84a261839a1d42be527c4c3c0547d1cdf0f4",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_sv4",
@@ -116,7 +164,13 @@
        "by": "owner",
        "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). The road with palms and a red-painted kerb wall on the fort side; on the other side a long line of stalls under blue tarps beneath a huge tree: clothes, steel goods on the ground, carts, red and white bollards; a mosque minaret far off.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "a167590946bfe2f8a68c7ecc25e1407351729b954e299a46001c824f202e33a9",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_sv5",
@@ -127,7 +181,13 @@
        "by": "owner",
        "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). A row of old fronts with peeling plaster and blue tarp awnings, a green and white arched front with Urdu script, an empty billboard frame, a telecom mast on a roof, cycle rickshaws and e-rickshaws, a car on the footpath, white and red bollards, a black and white kerb with litter at its foot.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "97a58026060492205f26c38da9f68501359406dce8f5d25bbea0e32457f93c3e",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_sv6",
@@ -138,7 +198,13 @@
        "by": "owner",
        "source": "Google Street View capture of October 2025, sent by the owner on 2026-11-18 (local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "Netaji Subhash Marg itself, the content of the 150 m (owner: take reference from these images and the images we have, a mix of both). From the median: dusty soil with litter, neem trees and a palm, a red-painted median wall with a black and white kerb; the fort side walk with traffic cones and a long iron fence. The fair behind the fence is seasonal event decor, not a fixed feature.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "0b5ced0c06a945d65172f629807e763efac626292e19c242fde4e98685bd5d6f",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_day_o2",
@@ -149,7 +215,13 @@
        "by": "owner",
        "source": "owner upload with inbox message mmwmd7lcv, 2026-11-18 (current per the owner; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "Chandni Chowk, only for the one view down the Chowk from the crossing (view chowk_from_crossing); not the content of Netaji Subhash Marg. Owner photo 07 (2026-11-18, current per the owner): the redeveloped Chandni Chowk as it is now, current per the owner. At eye height near the mouth: octagonal carved sandstone bollards with a star motif, red jaali screens, big terracotta urns with plants, cycle rickshaws with red seats, e-rickshaws and the fort wall behind the crossing.",
-       "signed": null,
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "8aec553fce4bc38c55f7dff900572fd62f78d68391da0bacc3cac6398c809046",
+        "inbox": "mmwmdrqpn"
+       },
        "view": "chowk_from_crossing"
       }
      ]
@@ -163,7 +235,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street at dusk from street level: pink sky over fronts, cars with lights on, shop and street lights coming on. The bar for the sky to street balance at dusk.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_dusk_g2",
@@ -172,7 +250,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense shopping street at dusk from a first floor height: lanterns over the street, signs lit, warm pools on the road. The bar for many small lights in a dense street.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_dusk_g3",
@@ -181,7 +265,13 @@
        "game": "Watch Dogs 2",
        "shot": "35",
        "why": "A wide plaza in front of big buildings in low warm light from 40 to 60 m: paving, steps, palms, long shadows. The bar for the forecourt in the last light.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "eca15efcd1f2fd2efa8c50f6f77f100705e8f3847f03aed1aa67b266d9b730f7",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_dusk_o1",
@@ -192,7 +282,13 @@
        "by": "owner",
        "source": "owner upload with inbox message mmwmd7lcv, 2026-11-18 (current per the owner; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "Chandni Chowk, only for the one view down the Chowk from the crossing (view chowk_from_crossing); not the content of Netaji Subhash Marg. Owner photo 08 (2026-11-18, current per the owner): the redeveloped Chandni Chowk as it is now, current per the owner. Evening light: lit heritage fronts, wet sandstone with reflections, the planted median, lamp posts lit, a dense crowd and cycle rickshaws. Filed under dusk: the sky still holds light.",
-       "signed": null,
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "de86f3394b006ac6ad6ce845ef3977baf406eed747483a30e6e68acf8e9fbd65",
+        "inbox": "mmwmdrqpn"
+       },
        "view": "chowk_from_crossing"
       }
      ],
@@ -207,7 +303,13 @@
        "game": "GTA V",
        "shot": "03",
        "why": "Shop fronts at night at street level: lit signs, shop glow spilling on the footpath and kerb, dark sky. The bar for light pools and glow that stays natural.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_night_g2",
@@ -216,7 +318,13 @@
        "game": "Watch Dogs 2",
        "shot": "03",
        "why": "A street at night from a little above: a big lit sign, shop lights along the street, street lights in rhythm. The bar for a readable street at night.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_night_g3",
@@ -225,7 +333,13 @@
        "game": "Watch Dogs 2",
        "shot": "32",
        "why": "A junction at night with queued cars, headlights and street lights. Take the headlights, signals and glow; not the rain or the wet road (Delhi is dry most nights).",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "31e19c3585ff572d8b5d6269f8a70a4ada5b2ef43a3bb351fd5ce66db9edc61c",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_night_p1",
@@ -237,7 +351,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:DSC02639_(2).jpg",
        "why": "The fort wall at night from the Netaji Subhash Marg forecourt: the wall washed in warm orange from below, the gate lit, a black sky, the dark paving in front.",
-       "signed": null
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "37eac4a1e25fb1c81e8a71b25e848743f3b492cb51637759b409036176aeec8d",
+        "inbox": "mmwmdrqpn"
+       }
       },
       {
        "id": "pd01_night_p2",
@@ -249,7 +369,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A4%B9%E0%A5%80%E0%A4%A6%E0%A5%80_%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%B2,_%E0%A4%9A%E0%A4%BE%E0%A4%82%E0%A4%A6%E0%A4%A8%E0%A5%80_%E0%A4%9A%E0%A5%8C%E0%A4%95_2.jpg",
        "why": "Chandni Chowk, only for the one view down the Chowk from the crossing (view chowk_from_crossing); not the content of Netaji Subhash Marg. A Chandni Chowk chowk at night from above: lit shop boards and hoardings on old fronts, white street lights, parked cars, the lit memorial island.",
-       "signed": null,
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "f8d60d403402f8d2daa8196912483c9fb05922d048b132f5708fa0debd7077ea",
+        "inbox": "mmwmdrqpn"
+       },
        "view": "chowk_from_crossing"
       }
      ]
