@@ -22,6 +22,30 @@ export const BOUNDARY = { back: [30, 20, 40, 12, 50], side: [0, 15, -15, 30, -30
 export const DRIVE = { kmh: 45, everyS: 0.5, maxFrames: 80, back: 8, eyeH: 3.2, ahead: 18, tH: 1.4, inside: 120, fov: 65, settle: 1.2, search: 120 };
 /** Walk views in a packet by default (spread over the distances, both lights and the stops). */
 export const WALK_VIEWS = 24;
+/** Judge severities: the board's three plus `later` (owner 2026-11-18, decisions "The look-judge judges against what is
+ * being built now"): a thing a later task brings, named with that task's id. Never a blocker, never final while open. */
+export const JUDGE_SEVERITIES = [...SEVERITIES, 'later'];
+const DONE_STATES = new Set(['done', 'cancelled', 'dropped', 'superseded']);
+
+/**
+ * The zone's scope: what is judged now and what comes later. `tasks`: the backlog's tasks ({ id, title, desc, accept,
+ * status, agent }); a later task is an open builder task whose title, desc or accept names the zone id. `review`: the id of the task under
+ * review (or null). Returns { stage, review: { id, title, accept } | null, later: [{ id, title }], rule }. Only ids,
+ * titles and the reviewed task's acceptance get in: never notes, summaries or attempts.
+ */
+export function scopeOf({ zone, tasks = [], review = null }) {
+  const re = new RegExp(`(^|[^\\w-])${String(zone.id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w-]|$)`);
+  const touches = (t) => re.test([t.title, t.desc, ...(t.accept || [])].join(' '));
+  const r = review ? tasks.find((t) => t.id === review) : null;
+  const later = tasks.filter((t) => t.id !== review && !DONE_STATES.has(t.status) && (t.agent || 'builder') === 'builder' && touches(t)).map((t) => ({ id: t.id, title: t.title })).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
+  return {
+    stage: `${zone.state || 'blockout'} ${zone.tier || ''}`.trim(),
+    review: r ? { id: r.id, title: r.title, accept: [...(r.accept || [])] } : null,
+    later,
+    rule: 'Fail a view only for what is in scope (the task under review) or already built. A missing thing that a later task brings is a finding of severity later with that task id: never a blocker, it does not change the view bar. Something in scope that is missing or wrong still fails. The zone is never final while a later finding stands.',
+  };
+}
+
 /** An area counts for a zone when it covers this share of the zone's 25 m samples. */
 export const AREA_SHARE = 0.1;
 
@@ -348,9 +372,14 @@ export function checkJudgement(j, packet) {
     const at = `finding ${i + 1}`;
     if (!known.has(f.view)) out.push(`${at}: view ${f.view} is not in the packet`);
     if (!LEDGER_CLASSES.includes(f.class)) out.push(`${at}: class ${f.class} is not a ledger class (${LEDGER_CLASSES.join(', ')})`);
-    if (!SEVERITIES.includes(f.severity)) out.push(`${at}: severity is ${SEVERITIES.join(', ')}`);
+    if (!JUDGE_SEVERITIES.includes(f.severity)) out.push(`${at}: severity is ${JUDGE_SEVERITIES.join(', ')}`);
+    if (f.severity === 'later') {
+      const ids = (packet.scope?.later || []).map((t) => t.id);
+      if (!ids.includes(f.task)) out.push(`${at}: a later finding names the later task that brings it (task: ${ids.length ? ids.join(', ') : 'none planned for this zone, so it is not later'})`);
+    }
     if (!isText(f.note)) out.push(`${at}: note says what and where`);
   });
+  if (j.verdict === 'final' && (j.findings || []).some((f) => f.severity === 'later')) out.push('verdict final with a later finding: the zone is not final while something planned for it is still missing');
   const logic = new Map((j.logic || []).map((l) => [l.heading, l]));
   for (const h of packet.headings || []) {
     const l = logic.get(h);

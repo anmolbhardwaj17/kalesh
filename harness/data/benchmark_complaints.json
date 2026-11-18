@@ -1495,7 +1495,7 @@
         "material",
         "mounting"
       ],
-      "match": "cube|box|placeholder|fan|flat|unshaded|crude|red|block|primitive",
+      "match": "cube|box|placeholder|fan|flat|unshaded|shading|crude|red|block|primitive",
       "build": "a455147",
       "fixed": "P2-074",
       "replay": {
@@ -1721,7 +1721,7 @@
         "mounting",
         "detail"
       ],
-      "match": "shop|parking|floor|layout|upper|empty|missing|plan",
+      "match": "shop|parking|parked|floor|layout|upper|empty|missing|plan",
       "build": "fcb3c79",
       "fixed": "P2-078",
       "replay": {
@@ -1904,7 +1904,7 @@
         "detail",
         "game"
       ],
-      "match": "sparse|empty|bare|few|density|thin|open|lacks?|no trees",
+      "match": "sparse|empty|bare|few|density|thin|open|lacks?|no trees|trees?|bush(es)?",
       "build": "2a7fc67",
       "fixed": "P2-102",
       "replay": {
