@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T17:06:36.764Z",
+  "updated": "2026-11-18T17:06:39.962Z",
   "phases": [
     {
       "id": "P0",
@@ -9130,7 +9130,7 @@
       "id": "P2-162",
       "phase": "P2",
       "title": "Golden street life 2: people standing and walking, and the ambient sound bed",
-      "desc": "System audit S4. People standing, sitting and walking on the footpaths (the existing rigs with varied clothing as stand-ins, or approved library characters), walking footpath paths and avoiding each other; an ambient sound bed for the street (traffic, horns, voices, vendors; free licensed placeholders with licences recorded) mixed by time of day. Seed of the P3 crowds. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01): market crowd on the footpath, porters, people at the auto stand, tourists by the fort side.",
+      "desc": "System audit S4. People standing, sitting and walking on the footpaths (the existing rigs with varied clothing as stand-ins, or approved library characters), walking footpath paths and avoiding each other; an ambient sound bed for the street (traffic, horns, voices, vendors; free licensed placeholders with licences recorded) mixed by time of day. Seed of the P3 crowds. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01): market crowd on the footpath, porters, people at the auto stand, tourists by the fort side. P2-146: numbers in GOLDEN_STREET.md section 6 rows 10 to 13 (people in view by day 25 to 50 in the market views, with the counting rule there; sound beds sfx_amb_old_city_avenue and sfx_amb_fort_plaza, horns 6 to 15 a minute by day). Add an audio debug info to GAME_HOOKS.md so the sound numbers can be read.",
       "accept": [
         "People in view meet the GOLDEN_STREET.md numbers by day, dusk and night (metric printed); 0 people in lanes or inside geometry (test)",
         "Ambient audio plays with day and night mixes; licences recorded in the asset library",
