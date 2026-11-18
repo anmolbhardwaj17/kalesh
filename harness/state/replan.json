@@ -108,6 +108,18 @@
         "by": "orchestrator",
         "note": "Added P2-261: district street sections (footpaths, cycle tracks, bus stops, footpath state) drive the bake"
       }
+    },
+    {
+      "id": "RP-10",
+      "msg": "mmwmd4cc4",
+      "text": "Why have you retagged them to Opus? Can Opus handle it, or is it for the budgeting issue? Because quality matters to me, but quality and budget needs to have a balance. So if those notices are not needed, we can remove them from the dashboard.",
+      "at": "2026-11-18T16:55:44.345Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-18T16:55:44.345Z",
+        "by": "orchestrator",
+        "note": "Princely zone notice resolved with the default (signed design kept)"
+      }
     }
   ]
 }
