@@ -1977,3 +1977,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 20:56 mentor message mmwm9xc6e handled (triage answer): Fix: about 1 to 2 hours plus a verifier check; next P2-143 target board, then P2-064, P2-076, P2-157, P2-146.
 - 2026-11-18 20:57 mentor message mmwm9yp25 handled (triage answer): The zoning sets, per zone, which buildings and which tree kinds grow there; a wrong tree in the Lutyens list changed 2,500 trees, so the fix is one list in the zoning.
 - 2026-11-18 21:11 [P2-143] model: opus
+- 2026-11-18 21:11 [P2-143] start (attempt 1): Target board: the single picture target per district and light, signed frame by frame
