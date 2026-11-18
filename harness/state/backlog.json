@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T00:50:04.706Z",
+  "updated": "2026-11-18T01:05:04.592Z",
   "phases": [
     {
       "id": "P0",
@@ -12140,13 +12140,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-18T00:22:51.828Z",
       "type": "tooling",
       "model": "opus",
-      "started": "2026-11-18T00:23:08.815Z"
+      "started": "2026-11-18T00:23:08.815Z",
+      "done": "2026-11-18T01:05:04.573Z",
+      "summary": "62 of 72 reference frames found and checked by eye (GTA V 31/33, WD2 26/33 for Parts A and D, Part B 5/6), 10 not found with reasons; local only; References tab on the dashboard (shot read); tests 24/24. PR 183 merged.",
+      "commit": "98540ab6"
     },
     {
       "id": "P2-250",

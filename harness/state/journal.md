@@ -1905,3 +1905,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-18 06:19 [P2-250] added: Dithered shadow edges and awning stripe aliasing in the current build (type look)
 - 2026-11-18 06:19 [P2-251] added: Board view for c_board_repeat (one newspaper board repeated three times on a corner) (type tooling)
 - 2026-11-18 06:20 [P2-083] start (attempt 1): Material library and the no-flat-colour check
+- 2026-11-18 06:35 [P2-249] done: 62 of 72 reference frames found and checked by eye (GTA V 31/33, WD2 26/33 for Parts A and D, Part B 5/6), 10 not found with reasons; local only; References tab on the dashboard (shot read); tests 24/24. PR 183 merged.
