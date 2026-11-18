@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T07:06:19.006Z",
+  "updated": "2026-11-18T07:13:07.079Z",
   "phases": [
     {
       "id": "P0",
@@ -8307,7 +8307,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Write the report and exam format zones.mjs reads (zones.mjs header, knowledge line of P2-138), so zones can become final."
@@ -8316,7 +8316,10 @@
       "model": "opus",
       "order": 440,
       "type": "tooling",
-      "started": "2026-11-18T06:16:49.069Z"
+      "started": "2026-11-18T06:16:49.069Z",
+      "done": "2026-11-18T07:13:07.059Z",
+      "summary": "look-judge agent and judge.mjs blind packet (walk, board, boundary views, transition drive; no builder shots, test with decoys); record and zones final refuse a failing boundary or drive (tests 38/38); first verdict RL-01 India Gate not_final, 37 findings, report harness/data/judge/RL-01/2026-11-18.json. npm test 1814, quick 12/12. PR 185 merged.",
+      "commit": "310fa5fc"
     },
     {
       "id": "P2-137",
