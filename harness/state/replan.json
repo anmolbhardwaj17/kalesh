@@ -444,6 +444,18 @@
         "by": "orchestrator",
         "note": "landmark watch list replaces P2-276 to P2-283"
       }
+    },
+    {
+      "id": "RP-38",
+      "msg": "mmwo11dy6",
+      "text": "Okay, so in Purani Delhi, I think we should have that Gurudwara on Chandni Chowk. And that Lal Mandir also. Plus, I thought we will have this Parathe Wali Gali. And we should have Imperial Cinema and Sheila Cinema near New Delhi Station, wherever the location will be. Yeah, I noticed this thing. ...",
+      "at": "2026-11-19T20:53:54.376Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T20:53:54.376Z",
+        "by": "orchestrator",
+        "note": "owner picks on the landmark list; P2-286 for Palika Bazaar"
+      }
     }
   ]
 }
