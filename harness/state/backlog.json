@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T21:04:39.209Z",
+  "updated": "2026-11-19T22:11:54.551Z",
   "phases": [
     {
       "id": "P0",
@@ -13562,6 +13562,28 @@
       "notes": [],
       "created": "2026-11-19T21:04:39.208Z",
       "type": "tooling"
+    },
+    {
+      "id": "P2-289",
+      "phase": "P2",
+      "title": "New lead models in the game (Bittu, Meera, Danny from the owner's 20 Nov uploads) and a play choice of lead and vehicle",
+      "desc": "Owner 2026-11-20: 'I have uploaded new 3D model files for Bittu Danny and Meera ... use those now' and 'in my play the latest build thing, I'm always in an auto. Can you do it a car and Mira's character?'. The three GLBs are ingested (public/assets/models/model_lead_*.glb: Bittu 25,772 triangles 52 bones, Meera 24,011 and 52, Danny 28,231 and 28 bones, so Danny has no finger bones; A-pose rest from Mixamo Original Pose). Rebuild the game's lead scenes from them (tools/characters/lead_build.mjs -> game/characters/rig/lead_<id>.scn), check scale, rest pose retarget, materials under the street light, close shots at 2 m in day and night beside the portraits. Add a game arg --lead=bittu|meera|danny and make npm run play take it with --spawn (e.g. npm run play -- --lead=meera --spawn=chandni_bollards_nsm starts Meera in a car); a play preset or dashboard line the owner can copy. Hook contract kept.",
+      "accept": [
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-19T22:11:54.550Z",
+      "type": "system"
     }
   ]
 }
