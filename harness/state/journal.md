@@ -2289,3 +2289,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:43 mentor message mmwo3vwaf handled (triage direction): Ready: send or upload a turnaround sheet and I split it with harness/bin/split4.mjs into front, left, back and right images, saved in assets_inbox/turnarounds/<character>/ with a check strip.
 - 2026-11-20 03:47 replan RP-51 from note mmwo40vwy: applied: Play button start: car at the golden street, lead Meera
 - 2026-11-20 03:47 mentor message mmwo40vwy handled (triage direction): Done for the button: Play now starts you in a car on Netaji Subhash Marg by the golden street. It also asks for Meera; the game shows her once P2-289 is built (first free lane). Until then the car comes with the current driver.
+- 2026-11-20 03:49 [P2-161] model: fable
