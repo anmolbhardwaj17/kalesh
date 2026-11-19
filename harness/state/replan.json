@@ -312,6 +312,18 @@
         "by": "orchestrator",
         "note": "Modes: TWO BUILDERS PLUS ONE VERIFIER on, replaces one builder plus one verifier"
       }
+    },
+    {
+      "id": "RP-27",
+      "msg": "mmwnhued4",
+      "text": "Okay, then yes, cut it.",
+      "at": "2026-11-19T11:59:58.827Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T11:59:58.827Z",
+        "by": "orchestrator",
+        "note": "The cut: golden street first, light process (modes block, parked tasks, lighter rules)"
+      }
     }
   ]
 }

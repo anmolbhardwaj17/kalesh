@@ -2157,3 +2157,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 17:28 [P2-159] deps now: P2-158, P2-083, P2-121
 - 2026-11-19 17:28 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265
 - 2026-11-19 17:28 [P2-265] edited: title, desc, accept
+- 2026-11-19 17:29 replan RP-27 from note mmwnhued4: applied: The cut: golden street first, light process (modes block, parked tasks, lighter rules)
+- 2026-11-19 17:29 mentor message mmwnhued4 handled (triage direction): Cut applied: 30 tasks parked in DEFERRED.md, P2-265 narrowed, modes collapsed to one block, working rules lighter, recorded in decisions.md. Next: P2-158 golden street blueprint and P2-267 relight fix in parallel.
