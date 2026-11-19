@@ -264,6 +264,18 @@
         "by": "orchestrator",
         "note": "Prop pre-check, per-kind recipes, start from passed props: rule from P2-156 on"
       }
+    },
+    {
+      "id": "RP-23",
+      "msg": "mmwmuh4uc",
+      "text": "Okay, I'll do it from next week, not right now. My limit is not enough.",
+      "at": "2026-11-19T01:01:31.747Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T01:01:31.747Z",
+        "by": "orchestrator",
+        "note": "One builder plus one verifier stays; two builders next week on the owner's word"
+      }
     }
   ]
 }
