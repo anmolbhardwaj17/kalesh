@@ -1626,3 +1626,6 @@ Decision: the three lead model cards (model_lead_*) take up to 30,000 triangles,
 
 ## 2026-11-20 Play button starts as Meera in a car
 Decision: the dashboard Play button (and npm run play) starts at spawn pin chandni_bollards_nsm, a car on Netaji Subhash Marg by the golden street, with --lead=meera (harness/bin/playcopy.mjs PLAY_START). This replaces the India Gate start of 2026-11-15. The game ignores --lead until P2-289 reads it. Owner: "When I click on it, it should open car, and meera in game".
+
+## 2026-11-20 Fable for logic work while the owner's weekly Fable lasts
+Decision: Fable budget limit 54 -> 66. Use it, without adding machine load, on logic that is needed anyway: (1) the P3 plan (life and action systems: traffic, pedestrians, police and wanted, combat, mission framework), run now in the light slot (planning only, no game runs); (2) the golden street life tasks P2-161 (traffic on the lane model) and P2-162 (people and sound) run on Fable in the normal builder lanes instead of Opus. No third heavy builder. Replaces "Fable only for P2-083 and P2-121" (2026-11-18). Owner: "I have full week worth of Fable left ... we can prepone only if it won't break my system and all, and it's some logic related thing which anyways needs to come later."
