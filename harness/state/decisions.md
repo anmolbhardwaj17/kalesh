@@ -1629,3 +1629,6 @@ Decision: the dashboard Play button (and npm run play) starts at spawn pin chand
 
 ## 2026-11-20 Fable for logic work while the owner's weekly Fable lasts
 Decision: Fable budget limit 54 -> 66. Use it, without adding machine load, on logic that is needed anyway: (1) the P3 plan (life and action systems: traffic, pedestrians, police and wanted, combat, mission framework), run now in the light slot (planning only, no game runs); (2) the golden street life tasks P2-161 (traffic on the lane model) and P2-162 (people and sound) run on Fable in the normal builder lanes instead of Opus. No third heavy builder. Replaces "Fable only for P2-083 and P2-121" (2026-11-18). Owner: "I have full week worth of Fable left ... we can prepone only if it won't break my system and all, and it's some logic related thing which anyways needs to come later."
+
+## 2026-11-20 Fable: 3 runs, not 12, within 2 days
+Decision: the Fable limit is 57 (3 more than 54), usable until 2026-11-22. Schedule: run 1 the P3 plan (P3-001, started now), run 2 P2-161 traffic, run 3 P2-162 people and sound, as soon as P2-159 merges. If one cannot start by the morning of 2026-11-22, its run moves to the other or lapses; no Fable retry after a failure. Replaces the limit of 66 set earlier today. Owner: "we can use it 3 times ... we have 2 days to do it, so keep a track of that".
