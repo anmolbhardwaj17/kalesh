@@ -2098,3 +2098,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 07:20 [P2-264] added: Walk-up golden street props at the bar: carved sandstone bollard, jaali, terracotta planter, heritage lamp (baked detail) (type prop)
 - 2026-11-19 07:20 [P2-160] deps now: P2-159, P2-156, P2-013, P2-264
 - 2026-11-19 10:57 mentor message mmwn3yokq handled (triage answer): Nothing is broken: those coloured frames are the flicker scan's surface maps (each surface painted one flat colour to see which one wins each pixel). The builder is on its final tests now.
+- 2026-11-19 11:25 mentor message mmwn4yrf6 handled (triage answer): Agreed, and that is exactly round 3: one build step every mesh goes through that welds, removes and offsets layers by itself, plus a build test that fails any new overlap; after it nobody has to think about z-fighting per kit.
