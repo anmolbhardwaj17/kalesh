@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T12:39:48.630Z",
+  "updated": "2026-11-19T13:16:48.752Z",
   "phases": [
     {
       "id": "P0",
@@ -12900,12 +12900,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-19T11:55:20.845Z",
       "type": "bug",
-      "started": "2026-11-19T12:00:20.746Z"
+      "started": "2026-11-19T12:00:20.746Z",
+      "done": "2026-11-19T13:16:48.734Z",
+      "summary": "Cause: stylised_b setup_sun called directional_soft_shadow_filter_set_quality on every live relight; Godot rebuilds every scene shader pipeline on that call, slow with the P2-155 library shaders. Now set only on change. relight_live_street: 629.8 and 624.2 ms before, 0.55 and 1.52 ms after (limit 4 ms), GPU p95 5.2 to 6.5 ms. 10 PD-01 views unchanged (pixel diff = leaf sway and traffic). Quick 17/19: city_north_up and enter_exit_vehicle over the 10 s load budget only while the other builder ran; alone 5.7 and 5.9 s (noted flake). Knowledge line in rendering-and-look.md.",
+      "commit": "61076697"
     },
     {
       "id": "P2-268",
