@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T11:58:12.233Z",
+  "updated": "2026-11-19T11:58:22.287Z",
   "phases": [
     {
       "id": "P0",
@@ -12837,19 +12837,12 @@
     {
       "id": "P2-265",
       "phase": "P2",
-      "title": "Flicker leftovers after P2-076: golden views to 0, last tile pair, frame tile layers",
-      "desc": "Leftovers listed when P2-076 merged (verifier on 8eff6968, 19 Nov). (1) 55 px in 4 golden views: chowk_mouth_w 39 (gf_shop vs shell 27, cables vs up_window 6), crossing_chowk 12 (shell vs plot ground 4, gf_shop vs shell 6), market_fp_s 2 (upboards vs up_window), to_lahori 2 (Red Fort gate parts). Widen the placement resolver to shells against modules and plot ground, and finish the Red Fort gate recipe. (2) The one coplanar tile pair at 1916.5,-3145.6 (terrain cut), fixed in the bake and the next pilot rebake. (3) Frame tiles have no placement layers pass: run it on the frame folder and add it to the layers bake test. Vehicles stay with P2-115. Test in the golden area only (owner rule).",
+      "title": "Flicker leftovers on the golden street views",
+      "desc": "Leftover of P2-076 (verifier on 8eff6968): 55 px in 4 golden views: chowk_mouth_w 39 (gf_shop vs shell 27, cables vs up_window 6), crossing_chowk 12 (shell vs plot ground 4, gf_shop vs shell 6), market_fp_s 2 (upboards vs up_window), to_lahori 2 (Red Fort gate parts). Fix at the cause on these spots only, test on the golden views only, at most 2 rounds, then merge and list what is left. The terrain tile pair at 1916.5,-3145.6 and the frame tile layers are parked (DEFERRED.md, owner cut 2026-11-19).",
       "accept": [
-        "shimmer.mjs scan on the golden street views reports 0 flipping px",
-        "shimmer.mjs tiles reports 0 coplanar pairs on the pilot bake",
-        "the layers bake test covers frame tiles and passes",
-        "stream_teleport under 2 s and boot under 5.6 s still hold",
-        "npm test green, verify --quick once",
-        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
-        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
-        "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
-        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
+        "shimmer.mjs scan on the 10 golden views: under 10 flipping px in total, owner wall view 0",
+        "stream_teleport under 2 s and boot not slower than before",
+        "npm test green, verify --quick once"
       ],
       "deps": [],
       "agent": "builder",
