@@ -964,11 +964,12 @@
       "created": "2026-11-14T15:52:18.472Z",
       "promptAt": "2026-11-14T16:05:12.388Z",
       "review": {
-        "at": "2026-11-15T00:27:17.603Z",
-        "verdict": "redo",
-        "note": "Remove the painted shop name and any lettering, so every sweet shop can use it and it can be mirrored.",
-        "ingestedAt": "2026-11-14T16:40:57.338Z",
-        "removed": false
+        "at": "2026-11-19T21:19:30.440Z",
+        "verdict": "ok",
+        "note": "Good",
+        "ingestedAt": "2026-11-15T11:41:22.964Z",
+        "fit": "pending",
+        "fitNote": "scene check: x"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.603Z",
@@ -1002,11 +1003,12 @@
       "created": "2026-11-14T15:52:18.624Z",
       "promptAt": "2026-11-15T11:53:29.377Z",
       "review": {
-        "at": "2026-11-15T00:27:16.309Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:50:17.098Z",
-        "removed": false
+        "at": "2026-11-19T21:20:10.524Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:46:44.361Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.308Z",
@@ -1040,11 +1042,12 @@
       "created": "2026-11-14T15:52:18.789Z",
       "promptAt": "2026-11-14T16:05:12.786Z",
       "review": {
-        "at": "2026-11-15T00:27:17.562Z",
-        "verdict": "redo",
-        "note": "Counter or cloth bolts at the front instead of the white floor mattress with bolsters in the front third (reads as a bed in the doorway). No painted shop name or lettering.",
-        "ingestedAt": "2026-11-14T16:33:31.937Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.109Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:41:04.889Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.562Z",
@@ -1078,11 +1081,12 @@
       "created": "2026-11-14T15:52:19.047Z",
       "promptAt": "2026-11-15T11:53:29.707Z",
       "review": {
-        "at": "2026-11-15T00:27:16.385Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:44:58.009Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.155Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:43:03.200Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.384Z",
@@ -1151,11 +1155,12 @@
       "created": "2026-11-14T15:52:19.295Z",
       "promptAt": "2026-11-15T11:53:29.802Z",
       "review": {
-        "at": "2026-11-15T00:27:16.457Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:46:27.685Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.201Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:43:55.956Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.456Z",
@@ -1224,11 +1229,12 @@
       "created": "2026-11-14T15:52:19.798Z",
       "promptAt": "2026-11-15T11:53:29.920Z",
       "review": {
-        "at": "2026-11-15T00:27:16.527Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:52:25.213Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.248Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:48:14.620Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.527Z",
@@ -1297,11 +1303,12 @@
       "created": "2026-11-14T15:52:20.080Z",
       "promptAt": "2026-11-15T11:53:29.994Z",
       "review": {
-        "at": "2026-11-15T00:27:16.597Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:47:55.388Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.297Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:44:06.988Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.597Z",
@@ -1370,11 +1377,12 @@
       "created": "2026-11-14T15:52:20.293Z",
       "promptAt": "2026-11-15T11:53:30.060Z",
       "review": {
-        "at": "2026-11-15T00:27:16.667Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:50:09.996Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.342Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:46:31.283Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.666Z",
@@ -1443,11 +1451,12 @@
       "created": "2026-11-14T15:52:20.524Z",
       "promptAt": "2026-11-15T11:53:30.134Z",
       "review": {
-        "at": "2026-11-15T00:27:16.740Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:44:45.203Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.389Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:42:52.873Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.739Z",
@@ -1481,11 +1490,12 @@
       "created": "2026-11-14T15:52:20.672Z",
       "promptAt": "2026-11-14T16:05:14.690Z",
       "review": {
-        "at": "2026-11-15T00:27:17.643Z",
-        "verdict": "redo",
-        "note": "Tone down the soot-black wall: soot as streaks and patches on a lighter wall, not a solid black area (reads as a black blotch at a distance).",
-        "ingestedAt": "2026-11-14T16:41:37.232Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.432Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:41:31.343Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.642Z",
@@ -1519,11 +1529,12 @@
       "created": "2026-11-14T15:52:20.844Z",
       "promptAt": "2026-11-15T11:53:30.221Z",
       "review": {
-        "at": "2026-11-15T00:27:16.826Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:51:07.016Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.475Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:47:06.243Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.826Z",
@@ -1592,11 +1603,12 @@
       "created": "2026-11-14T15:52:21.496Z",
       "promptAt": "2026-11-15T11:53:30.307Z",
       "review": {
-        "at": "2026-11-15T00:27:16.898Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:51:22.086Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.518Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:46:53.145Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.897Z",
@@ -1665,11 +1677,12 @@
       "created": "2026-11-14T15:52:25.318Z",
       "promptAt": "2026-11-15T11:53:30.370Z",
       "review": {
-        "at": "2026-11-15T00:27:16.967Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:48:03.022Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.561Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:44:24.477Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.967Z",
@@ -1738,11 +1751,12 @@
       "created": "2026-11-14T15:52:30.975Z",
       "promptAt": "2026-11-15T11:53:30.430Z",
       "review": {
-        "at": "2026-11-15T00:27:17.060Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:45:12.922Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.604Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:42:44.830Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.059Z",
@@ -1776,11 +1790,12 @@
       "created": "2026-11-14T15:52:33.555Z",
       "promptAt": "2026-11-14T16:05:15.876Z",
       "review": {
-        "at": "2026-11-15T00:27:17.522Z",
-        "verdict": "redo",
-        "note": "Move the glass display cases or the counter to the front; no white floor mattress with bolsters in the front third (through a shop opening it reads as a bed in the doorway). No painted shop name or any lettering, so every jeweller can use it and it can be mirrored.",
-        "ingestedAt": "2026-11-14T16:38:49.049Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.647Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:41:14.615Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.522Z",
@@ -1814,11 +1829,12 @@
       "created": "2026-11-14T15:52:35.039Z",
       "promptAt": "2026-11-15T11:53:30.496Z",
       "review": {
-        "at": "2026-11-15T00:27:17.132Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:48:12.374Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.692Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:46:02.699Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.132Z",
@@ -1887,11 +1903,12 @@
       "created": "2026-11-14T15:52:38.327Z",
       "promptAt": "2026-11-15T11:53:30.552Z",
       "review": {
-        "at": "2026-11-15T00:27:17.205Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:46:39.729Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.743Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:44:15.506Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.205Z",
@@ -1960,11 +1977,12 @@
       "created": "2026-11-14T15:52:40.870Z",
       "promptAt": "2026-11-15T11:53:30.607Z",
       "review": {
-        "at": "2026-11-15T00:27:17.273Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:50:03.579Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.790Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:47:36.172Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.272Z",
@@ -3108,7 +3126,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:50:55.161Z",
-      "promptAt": "2026-11-14T20:51:56.565Z"
+      "promptAt": "2026-11-14T20:51:56.565Z",
+      "review": {
+        "at": "2026-11-19T21:20:06.833Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T20:58:55.666Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_door_wood_plain",
@@ -3135,7 +3161,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:50:55.297Z",
-      "promptAt": "2026-11-14T20:51:56.682Z"
+      "promptAt": "2026-11-14T20:51:56.682Z",
+      "review": {
+        "at": "2026-11-19T21:20:06.877Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:00:51.306Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_shutter_closed_ribbed",
@@ -3162,7 +3196,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:50:55.438Z",
-      "promptAt": "2026-11-14T20:51:56.801Z"
+      "promptAt": "2026-11-14T20:51:56.801Z",
+      "review": {
+        "at": "2026-11-19T21:20:06.924Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:03:16.038Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_shutter_half_open",
@@ -3189,7 +3231,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:50:55.578Z",
-      "promptAt": "2026-11-14T20:51:56.920Z"
+      "promptAt": "2026-11-14T20:51:56.920Z",
+      "review": {
+        "at": "2026-11-19T21:20:06.970Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:03:39.779Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "decal_gate_folding_grille",
@@ -3216,7 +3266,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:56.981Z",
-      "promptAt": "2026-11-14T20:51:57.045Z"
+      "promptAt": "2026-11-14T20:51:57.045Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.013Z",
+        "verdict": "ok",
+        "note": "Good, alpha present.",
+        "ingestedAt": "2026-11-14T20:55:43.733Z",
+        "fit": "pending",
+        "fitNote": "scene check: grille alpha edge on a shopfront at real size"
+      }
     },
     {
       "id": "tex_door_cp_aluminium_glass",
@@ -3243,7 +3301,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.109Z",
-      "promptAt": "2026-11-14T20:51:57.170Z"
+      "promptAt": "2026-11-14T20:51:57.170Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.057Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T20:56:37.301Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_shopfront_cp_glass_frame",
@@ -3270,7 +3336,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.230Z",
-      "promptAt": "2026-11-14T20:51:57.287Z"
+      "promptAt": "2026-11-14T20:51:57.287Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.102Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:31:30.568Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_door_steel_stairwell",
@@ -3297,7 +3371,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.343Z",
-      "promptAt": "2026-11-14T20:51:57.406Z"
+      "promptAt": "2026-11-14T20:51:57.406Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.147Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T20:59:19.132Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_gate_compound_iron",
@@ -3324,7 +3406,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.465Z",
-      "promptAt": "2026-11-14T20:51:57.520Z"
+      "promptAt": "2026-11-14T20:51:57.520Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.192Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:01:10.263Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_wall_oldcity_close",
@@ -3351,7 +3441,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.582Z",
-      "promptAt": "2026-11-14T20:51:57.643Z"
+      "promptAt": "2026-11-14T20:51:57.643Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.236Z",
+        "verdict": "ok",
+        "note": "One wall height with a damp band, not vertically tileable; scene check needed.",
+        "ingestedAt": "2026-11-14T21:07:41.710Z",
+        "fit": "pending",
+        "fitNote": "scene check: use per facade height not tiled vertically; check scale at 2, 15 m"
+      }
     },
     {
       "id": "tex_wall_cement_patched",
@@ -3378,7 +3476,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.705Z",
-      "promptAt": "2026-11-14T20:51:57.771Z"
+      "promptAt": "2026-11-14T20:51:57.771Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.282Z",
+        "verdict": "ok",
+        "note": "One wall height with a damp band, not vertically tileable; scene check needed.",
+        "ingestedAt": "2026-11-14T21:07:43.640Z",
+        "fit": "pending",
+        "fitNote": "scene check: use per facade height not tiled vertically; check scale at 2, 15 m"
+      }
     },
     {
       "id": "tex_wall_cp_whitewash_close",
@@ -3405,7 +3511,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.836Z",
-      "promptAt": "2026-11-14T20:51:57.901Z"
+      "promptAt": "2026-11-14T20:51:57.901Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.325Z",
+        "verdict": "ok",
+        "note": "One wall height with a damp band, not vertically tileable; scene check needed.",
+        "ingestedAt": "2026-11-14T21:06:53.300Z",
+        "fit": "pending",
+        "fitNote": "scene check: use per facade height not tiled vertically; check scale at 2, 15 m"
+      }
     },
     {
       "id": "tex_wall_brick_mortar_patches",
@@ -3432,7 +3546,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.965Z",
-      "promptAt": "2026-11-14T20:51:58.053Z"
+      "promptAt": "2026-11-14T20:51:58.053Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.370Z",
+        "verdict": "ok",
+        "note": "One wall height with a damp band, not vertically tileable; scene check needed.",
+        "ingestedAt": "2026-11-14T21:05:57.055Z",
+        "fit": "pending",
+        "fitNote": "scene check: use per facade height not tiled vertically; check scale at 2, 15 m"
+      }
     },
     {
       "id": "tex_step_stone_worn",
@@ -3459,7 +3581,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:58.150Z",
-      "promptAt": "2026-11-14T20:51:58.248Z"
+      "promptAt": "2026-11-14T20:51:58.248Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.414Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:04:20.702Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_step_cement_worn",
@@ -3486,7 +3616,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:58.303Z",
-      "promptAt": "2026-11-14T20:51:58.367Z"
+      "promptAt": "2026-11-14T20:51:58.367Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.459Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:03:59.167Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "model_veh_innova",
@@ -4552,7 +4690,15 @@
       "priority": 1,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:20.673Z",
-      "promptAt": "2026-11-14T23:40:44.667Z"
+      "promptAt": "2026-11-14T23:40:44.667Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.508Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:50:03.418Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_machinery_night",
@@ -4579,7 +4725,15 @@
       "priority": 1,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:20.764Z",
-      "promptAt": "2026-11-15T11:53:30.664Z"
+      "promptAt": "2026-11-15T11:53:30.664Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.552Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:58:36.660Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_shoes",
@@ -4606,7 +4760,15 @@
       "priority": 1,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:20.852Z",
-      "promptAt": "2026-11-14T23:40:44.832Z"
+      "promptAt": "2026-11-14T23:40:44.832Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.594Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:50:16.925Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_shoes_night",
@@ -4633,7 +4795,15 @@
       "priority": 1,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:20.940Z",
-      "promptAt": "2026-11-15T11:53:30.720Z"
+      "promptAt": "2026-11-15T11:53:30.720Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.636Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:59:02.420Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_cafe",
@@ -4660,7 +4830,15 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.027Z",
-      "promptAt": "2026-11-14T23:40:54.946Z"
+      "promptAt": "2026-11-14T23:40:54.946Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.678Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:51:45.127Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_cafe_night",
@@ -4687,7 +4865,15 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.119Z",
-      "promptAt": "2026-11-15T11:53:30.768Z"
+      "promptAt": "2026-11-15T11:53:30.768Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.721Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:57:40.139Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_bank",
@@ -4714,7 +4900,15 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.209Z",
-      "promptAt": "2026-11-14T23:40:55.121Z"
+      "promptAt": "2026-11-14T23:40:55.121Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.766Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:50:27.644Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_bank_night",
@@ -4741,7 +4935,15 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.297Z",
-      "promptAt": "2026-11-15T11:53:30.819Z"
+      "promptAt": "2026-11-15T11:53:30.819Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.809Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:57:18.249Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_hotel_room",
@@ -4768,7 +4970,15 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.387Z",
-      "promptAt": "2026-11-14T23:40:55.265Z"
+      "promptAt": "2026-11-14T23:40:55.265Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.856Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:52:02.891Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_hotel_room_night",
@@ -4795,7 +5005,15 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.477Z",
-      "promptAt": "2026-11-15T11:53:30.877Z"
+      "promptAt": "2026-11-15T11:53:30.877Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.899Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T12:01:21.751Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_godown",
@@ -4822,7 +5040,15 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.566Z",
-      "promptAt": "2026-11-14T23:40:45.668Z"
+      "promptAt": "2026-11-14T23:40:45.668Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.942Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:51:54.237Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_godown_night",
@@ -4849,7 +5075,15 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.655Z",
-      "promptAt": "2026-11-15T11:53:30.926Z"
+      "promptAt": "2026-11-15T11:53:30.926Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.985Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:58:02.146Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_travel_agent",
@@ -4876,7 +5110,15 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.743Z",
-      "promptAt": "2026-11-14T23:40:55.416Z"
+      "promptAt": "2026-11-14T23:40:55.416Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.029Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:52:13.136Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_travel_agent_night",
@@ -4903,7 +5145,15 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.831Z",
-      "promptAt": "2026-11-15T11:53:30.991Z"
+      "promptAt": "2026-11-15T11:53:30.991Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.074Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T12:02:57.384Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_leaf_card_neem",
@@ -5183,7 +5433,15 @@
       "priority": 1,
       "batch": "B-reels-graphics",
       "created": "2026-11-15T13:59:50.546Z",
-      "promptAt": "2026-11-15T14:08:21.168Z"
+      "promptAt": "2026-11-15T14:08:21.168Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.117Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:28:33.262Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_kalesh_wordmark",
@@ -5208,7 +5466,15 @@
       "priority": 1,
       "batch": "B-reels-graphics",
       "created": "2026-11-15T13:59:50.640Z",
-      "promptAt": "2026-11-15T14:16:47.512Z"
+      "promptAt": "2026-11-15T14:16:47.512Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.163Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:29:13.534Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_bittu",
@@ -5232,7 +5498,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.553Z"
+      "created": "2026-11-15T14:16:47.553Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.209Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:11.284Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_meera",
@@ -5256,7 +5530,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.592Z"
+      "created": "2026-11-15T14:16:47.592Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.251Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:30.359Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_danny",
@@ -5280,7 +5562,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.633Z"
+      "created": "2026-11-15T14:16:47.633Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.297Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:18.230Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_khanna",
@@ -5304,7 +5594,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.674Z"
+      "created": "2026-11-15T14:16:47.674Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.341Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:24.279Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_sethi",
@@ -5328,7 +5626,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.714Z"
+      "created": "2026-11-15T14:16:47.714Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.387Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:42.947Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_skyline",
@@ -5352,7 +5658,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.752Z"
+      "created": "2026-11-15T14:16:47.752Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.431Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:58.018Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_props",
@@ -5376,7 +5690,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.792Z"
+      "created": "2026-11-15T14:16:47.792Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.475Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:38.601Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_bg",
@@ -5400,7 +5722,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.831Z"
+      "created": "2026-11-15T14:16:47.831Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.520Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:24:52.434Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_kalesh_banner_wide",
@@ -5424,7 +5754,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.873Z"
+      "created": "2026-11-15T14:16:47.873Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.564Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:26:05.518Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     }
   ]
 }
