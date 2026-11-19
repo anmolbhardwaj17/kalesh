@@ -10,7 +10,7 @@
   "files": [
     "game/assets/library/cc_bollard_octagonal/cc_bollard_octagonal.glb"
   ],
-  "sha256": "d261c9e45164ca740de86b779462855dfd6d23d251096f776f475f64f340e028",
+  "sha256": "83f4827285e33de766b75fdbac4196ad64dab5ce4c4148ee0fbd5df774df4160",
   "measured": {
     "tris": [
       340,
@@ -24,6 +24,6 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-19T15:52:50.472Z",
+  "date": "2026-11-19T16:44:13.172Z",
   "report": "harness/reports/intake/cc_bollard_octagonal.json"
 }

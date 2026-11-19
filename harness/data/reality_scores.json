@@ -2172,7 +2172,7 @@
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "dda1b288",
+      "commit": "a8291820",
       "sheet": "harness/reports/reality/cc_bollard_octagonal.jpg",
       "refs": [
         "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
@@ -2182,18 +2182,18 @@
         "shape": 8,
         "size": 8,
         "material": 7.5,
-        "wear": 7.5,
+        "wear": 7,
         "detail": 8,
         "mounting": 8,
         "light": 7,
         "game": 8
       },
-      "average": 7.75,
+      "average": 7.69,
       "meets": false,
       "pass": false,
-      "notes": "P2-264: baked high build: square block with broaches, two chamfered octagon tiers and necks, round cap; triple-line star on all four faces with black grime in the lines; night still dark",
+      "notes": "P2-264 round 2: dull brick red stone (#87544a, was pale salmon), broaches 8.5 cm, tiers 9 and 8.4 cm with deeper necks, star lines 1 cm wide in three contours with black grime in all four faces; grain under 0.1 mm (no speckle). Open: road dust and salt at the foot read olive khaki over the darker red; night still dark",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-19",
@@ -2224,6 +2224,23 @@
             "material": 7,
             "wear": 7,
             "detail": 7,
+            "mounting": 8,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.75,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 8,
             "mounting": 8,
             "light": 7,
             "game": 8
