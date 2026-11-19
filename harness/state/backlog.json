@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T11:55:57.392Z",
+  "updated": "2026-11-19T11:56:34.636Z",
   "phases": [
     {
       "id": "P0",
@@ -5637,10 +5637,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
-        "Add a world logic check: no road marking, kerb or decal is emissive or unshaded (owner 2026-11-14, glowing lane lines at night)."
+        "Add a world logic check: no road marking, kerb or decal is emissive or unshaded (owner 2026-11-14, glowing lane lines at night).",
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
       ],
       "created": "2026-11-14T11:13:12.256Z",
       "model": "opus",
