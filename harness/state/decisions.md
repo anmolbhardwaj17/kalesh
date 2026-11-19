@@ -1632,3 +1632,6 @@ Decision: Fable budget limit 54 -> 66. Use it, without adding machine load, on l
 
 ## 2026-11-20 Fable: 3 runs, not 12, within 2 days
 Decision: the Fable limit is 57 (3 more than 54), usable until 2026-11-22. Schedule: run 1 the P3 plan (P3-001, started now), run 2 P2-161 traffic, run 3 P2-162 people and sound, as soon as P2-159 merges. If one cannot start by the morning of 2026-11-22, its run moves to the other or lapses; no Fable retry after a failure. Replaces the limit of 66 set earlier today. Owner: "we can use it 3 times ... we have 2 days to do it, so keep a track of that".
+
+## 2026-11-20 Overhead wires accepted; parked bike is not worked on
+Decision: kit_cables is accepted at critic 7.38 and placed like a passing kind. parked_moto is never rebuilt or tuned again; the owner's bike model replaces it. P2-290 keeps only the electric pole and the billboard. Owner: "the overhead wires can also be proceeded. They seem to be okay. And also parked motorbike should not be produced again or like worked on again, because I will give you the proper bike model later."
