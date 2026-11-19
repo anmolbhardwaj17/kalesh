@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T20:41:40.579Z",
+  "updated": "2026-11-19T20:41:44.443Z",
   "phases": [
     {
       "id": "P0",
@@ -6369,7 +6369,8 @@
         "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
         "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason.",
         "Replan RP-35 (2026-11-20): the Rashtrapati Bhavan, North Block and South Block part of this task moved to P2-276 (bake), P2-278 (study), P2-281, P2-282 and P2-283 (builds). P2-166 drops it from the rewrite of this task.",
-        "Owner 2026-11-20 watch list: when the CP west edge (Baba Kharak Singh Marg, Ashoka Road, Bangla Sahib Road) is built, include Gurudwara Bangla Sahib at its real place, under the respect rule. Study notes were in P2-277/P2-279/P2-280 (skipped)."
+        "Owner 2026-11-20 watch list: when the CP west edge (Baba Kharak Singh Marg, Ashoka Road, Bangla Sahib Road) is built, include Gurudwara Bangla Sahib at its real place, under the respect rule. Study notes were in P2-277/P2-279/P2-280 (skipped).",
+        "Owner 2026-11-20: Statesman House and Palika Kendra are owner picks; keep them at their real places."
       ],
       "created": "2026-11-14T21:57:03.006Z",
       "model": "opus",
