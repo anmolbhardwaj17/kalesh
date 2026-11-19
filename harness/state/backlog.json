@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:50:23.126Z",
+  "updated": "2026-11-19T22:50:26.436Z",
   "phases": [
     {
       "id": "P0",
@@ -3254,7 +3254,8 @@
       "notes": [],
       "created": "2026-11-11T12:33:40.827Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 20
     },
     {
       "id": "P3-003",
@@ -3282,7 +3283,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-11T12:33:40.827Z",
-      "type": "system"
+      "type": "system",
+      "order": 80
     },
     {
       "id": "P3-004",
@@ -3311,7 +3313,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-11T12:33:40.827Z",
-      "type": "system"
+      "type": "system",
+      "order": 90
     },
     {
       "id": "P4-001",
@@ -13885,7 +13888,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.232Z",
       "model": "sonnet",
-      "type": "art"
+      "type": "art",
+      "order": 10
     },
     {
       "id": "P3-024",
@@ -13914,7 +13918,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.232Z",
       "model": "opus",
-      "type": "map"
+      "type": "map",
+      "order": 70
     },
     {
       "id": "P3-025",
@@ -13947,7 +13952,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.233Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 30
     },
     {
       "id": "P3-026",
@@ -14010,7 +14016,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.233Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 50
     },
     {
       "id": "P3-028",
@@ -14077,7 +14084,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.233Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 40
     },
     {
       "id": "P3-030",
@@ -14394,7 +14402,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.235Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 60
     },
     {
       "id": "P3-040",
