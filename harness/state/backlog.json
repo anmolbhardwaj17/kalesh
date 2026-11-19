@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T11:57:24.559Z",
+  "updated": "2026-11-19T11:57:27.805Z",
   "phases": [
     {
       "id": "P0",
@@ -9781,10 +9781,11 @@
       "agent": "orchestrator",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
-        "Owner 2026-11-15: 3 reels a week; his music folder; no characters over footage; title 1.2 s; no 'AI agents' publicly; no phone check (judge sizes on a phone-size preview); wordmark as uploaded; no collage until bigger pieces; first reel satellite to street dive at India Gate; he approves the first five; art cards: no weekly cap of 15. The reel reference board (P2-177) is built by us from public trailers and creators, he does not supply one."
+        "Owner 2026-11-15: 3 reels a week; his music folder; no characters over footage; title 1.2 s; no 'AI agents' publicly; no phone check (judge sizes on a phone-size preview); wordmark as uploaded; no collage until bigger pieces; first reel satellite to street dive at India Gate; he approves the first five; art cards: no weekly cap of 15. The reel reference board (P2-177) is built by us from public trailers and creators, he does not supply one.",
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "order": 940,
