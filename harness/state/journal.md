@@ -2205,3 +2205,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 23:30 [P2-156] start (attempt 1): Golden street props 16 to 30 as real meshes through intake
 - 2026-11-19 23:50 mentor message mmwnvl0fb handled (triage answer): Those are not extra work: the pilot bake draws one picture per area every time it runs (seconds). The builder had to rebake because it changed the ground and kerb builder all tiles share, and the tiles are one set. Nobody judges them for the golden street; its own street views decide.
 - 2026-11-19 23:51 [P2-274] edited: title, desc
+- 2026-11-19 23:51 replan RP-33 from note mmwnvltc4: applied: bollard accepted at 7.44; P2-274 cut to the cost measurement
+- 2026-11-19 23:51 mentor message mmwnvltc4 handled (triage direction): Done: the bollard is accepted at 7.44 and placed like a passing prop. P2-274 now only measures the props' frame cost. Recorded in decisions.md.

@@ -384,6 +384,18 @@
         "by": "orchestrator",
         "note": "decisions.md entry: prop bar 7.5 for every kind; lane 2 gets main merged at hand-back"
       }
+    },
+    {
+      "id": "RP-33",
+      "msg": "mmwnvltc4",
+      "text": "lets allow that bollard as accepted too",
+      "at": "2026-11-19T18:21:16.816Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T18:21:16.816Z",
+        "by": "orchestrator",
+        "note": "bollard accepted at 7.44; P2-274 cut to the cost measurement"
+      }
     }
   ]
 }
