@@ -2359,3 +2359,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:20 order set: P3-026, P3-030, P3-033, P3-005, P3-034, P3-035, P3-028, P3-013, P3-031, P3-036, P3-038, P3-032
 - 2026-11-20 04:20 order set: P3-010, P3-037, P3-008, P3-009, P3-040, P3-041
 - 2026-11-20 04:20 phase P3 planned
+- 2026-11-20 04:20 [P3-003] model: opus
