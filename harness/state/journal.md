@@ -2370,3 +2370,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:22 [P3-017] model: opus
 - 2026-11-20 04:22 [P3-018] model: opus
 - 2026-11-20 04:22 [P3-019] model: opus
+- 2026-11-20 04:22 [P3-020] model: opus
