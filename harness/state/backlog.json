@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:51:25.264Z",
+  "updated": "2026-11-19T22:52:26.367Z",
   "phases": [
     {
       "id": "P0",
@@ -3212,7 +3212,7 @@
       "agent": "planner",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Anmol 2026-11-13 agreed: plan these into P3 (they must be in before the P4 slice): (1) navigation: minimap plus a route line to the destination along the lane graph (GPS style, recalculates on a wrong turn); (2) a phone: contacts, calls and texts that start missions and side jobs; (3) money that matters: fares pay, spending on food, fuel, repairs and the fixer's contacts (light, not a full economy); also make sure audio (horns, engines, crowd, Hindi chatter, radio placeholders), save and load, settings and controller support are covered in P3 or P4.",
@@ -3224,7 +3224,10 @@
       "created": "2026-11-11T12:33:40.827Z",
       "type": "planner",
       "model": "fable",
-      "started": "2026-11-19T22:20:24.836Z"
+      "started": "2026-11-19T22:20:24.836Z",
+      "done": "2026-11-19T22:52:26.348Z",
+      "summary": "P3 planned (Fable run 1): 35 open tasks, build order in four steps, pure-logic cores (traffic decision with Delhi signals and countdown, save and money, police and wanted, combat brain, pedestrian nav, mission framework) can run early; in-city work after P2-165. Signal numbers per the owner's 20 Nov note. plan file harness/state/plan_P3.json.",
+      "commit": "112b43b2"
     },
     {
       "id": "P3-002",
