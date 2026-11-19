@@ -60,6 +60,17 @@ export function writeGraph(root: string, plan: StagePlan, json: string): string 
   return path.relative(root, file);
 }
 
+/**
+ * The repo-relative path of a bake picture beside the bake's own report (P2-245, P2-256): `reportDir` is the folder of
+ * its health.json (harness/reports/map for a real bake, the temp folder of a test bake), so a test bake never redraws
+ * the real pictures and never fills the dashboard's live strip. A temp folder outside the root gives a path with "..":
+ * writePicture resolves it against the root. Throws for a name that is not one plain file name.
+ */
+export function reportPicture(root: string, reportDir: string, name: string): string {
+  if (!name || name.includes('/') || name.includes('\\') || name === '.' || name === '..') throw new Error(`a bake picture name is one file name, not "${name}"`);
+  return path.relative(root, path.join(reportDir, name)).split(path.sep).join('/');
+}
+
 /** Writes an SVG picture and, when sharp loads, a PNG beside it. Returns the files written (repo-relative). */
 export async function writePicture(root: string, file: string, svg: string, widthPx: number): Promise<string[]> {
   const svgFile = path.join(root, file.replace(/\.png$/, '.svg'));

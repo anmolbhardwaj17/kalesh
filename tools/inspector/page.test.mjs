@@ -15,7 +15,9 @@ import { worldToGeo } from '../geo/projection.ts';
 import { patchProblems } from '../bake/repair/overrides.ts';
 import { startInspector } from './serve.mjs';
 
-const SHOTS = path.resolve(import.meta.dirname, '..', '..', 'harness', 'reports', 'inspector');
+// the page shots go to a temp folder (P2-256): a test never writes into harness/reports/inspector, whose pictures the
+// dashboard's live strip shows (tools/inspector/shots.mjs makes the real ones)
+const SHOTS = fs.mkdtempSync(path.join(os.tmpdir(), 'inspector-shots-'));
 let skip = '';
 const REPORT = path.join(ROOT, 'harness', 'reports', 'map');
 let dataDir = REPORT;
@@ -278,7 +280,7 @@ describe('map inspector page', () => {
       expect(await page.locator('#lane').textContent()).toMatch(/Where the lane count comes from/);
     }
     expect(consoleErrors).toEqual([]);
-    // the picture of the layer at ITO (read by the verifier)
+    // the picture of the layer at ITO (a temp folder: real inspector shots come from tools/inspector/shots.mjs)
     fs.mkdirSync(SHOTS, { recursive: true });
     const ito = items[0];
     await page.locator(`#laneList .row[data-lane="${ito.id}"]`).click();

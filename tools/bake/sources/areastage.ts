@@ -39,8 +39,6 @@ const BLUEPRINT_DIR = path.join('harness', 'data', 'blueprints');
 /** The layout studies' facts files (P2-147, P2-121): harness/design/areas/<area>_layout_facts.json. */
 const FACTS_DIR = path.join('harness', 'design', 'areas');
 const KITS_FILE = path.join('game', 'world', 'kits', 'kits.json');
-/** Where the zone-fit records go (the dashboard page /zoning reads them). */
-export const ZONING_REPORT_DIR = path.join('harness', 'reports', 'map', 'zoning');
 
 /** The facts files of the layout studies, checked; an empty list when the repo has none. */
 export function readFactsFiles(root: string, areaIds: ReadonlySet<string>): FactsFile[] {
@@ -296,7 +294,8 @@ export async function runCityStep(
   if (read) {
     const zf = zoneFitBuildings(ctx.plan.id, plan, city, buildIndex(step.data, (lon, lat) => projectAt(lat, lon, origin)), read.kitOf, read.facts);
     if (zf) {
-      const zdir = path.join(ctx.root, ZONING_REPORT_DIR);
+      // beside the bake's own report (P2-256): harness/reports/map/zoning on a real bake, the test's folder on a test bake
+      const zdir = path.join(ctx.reportDir, 'zoning');
       fs.mkdirSync(zdir, { recursive: true });
       const zfile = path.join(zdir, 'fit_buildings.json');
       fs.writeFileSync(zfile, JSON.stringify({ _doc: 'The zone-fit check of the buildings of the last bake (P2-121, tools/bake/areas/zonefit.ts): every building against the kits of the building set of its zone (harness/data/areas/zone_map.json, harness/data/districts.json bible) and the layout studies\' facts on buildings. x, z are block metres. The plot pass and the vegetation pass write fit_props.json and fit_plants.json beside it.', ...zf.record }, null, 1) + '\n');

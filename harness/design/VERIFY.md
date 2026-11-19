@@ -15,6 +15,8 @@ scenario conventions. Verifiers apply the rubric and the severity rule to every 
 | Look | `node harness/bin/lookproof.mjs --set <name> && --compare <name>` | The look views against the approved reference shots, within `look_rules.json`. |
 | Ad hoc | `node harness/bin/shoot.mjs ...` | Any view, any input sequence, any eval. Use it freely while building. |
 
+Tests leave the real reports alone (P2-256, owner 2026-11-18): a test never writes a file under harness/reports/map or harness/reports/inspector, nor any picture the dashboard's live builder strip shows; a test bake keeps its pictures beside its own health.json and a page test shoots into a temp folder. `npm test` runs through `harness/bin/testguard.mjs`, which fails the run and names each file it touched.
+
 ### shoot.mjs behaviour
 
 Run `node harness/bin/shoot.mjs` with no arguments for the option list. Order of operations: `--load`, `--teleport`, `--keys`, `--camera`, `--hud`, `--script`, `--eval`, `--wait`, `--input`, then the shots. `--input` values may be numbers (`jump:1`), booleans (`crouch:true`) or pairs (`move:0,1:1500`). `--quality` adds `&quality=<q>`.
