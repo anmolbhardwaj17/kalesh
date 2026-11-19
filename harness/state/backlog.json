@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:44:16.074Z",
+  "updated": "2026-11-19T22:44:19.625Z",
   "phases": [
     {
       "id": "P0",
@@ -9199,7 +9199,8 @@
       "attempts": 0,
       "notes": [
         "Owner accepted cc_bollard_octagonal at critic 7.44 (decisions.md 2026-11-19): place it like a passing kind; if the placer gates on a counted pass, allow this kind by that decision.",
-        "From P2-159: D1 median gets neem trees, palms and litter on the dusty soil (wall and kerb are built); the flat yellow stand sign and toy-like e-rickshaws at C4; X1 booth and signals; signage per plot."
+        "From P2-159: D1 median gets neem trees, palms and litter on the dusty soil (wall and kerb are built); the flat yellow stand sign and toy-like e-rickshaws at C4; X1 booth and signals; signage per plot.",
+        "Owner 2026-11-20: kit_cables accepted at 7.38 (place it like a passing kind); parked_moto is a stand-in, place it as is, never rework it."
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
