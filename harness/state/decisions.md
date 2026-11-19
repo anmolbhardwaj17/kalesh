@@ -1617,3 +1617,6 @@ Decision: the build-first chain P2-276 to P2-283 is skipped. Landmarks the owner
 
 ## 2026-11-20 Mode: LIGHT SLOT on
 Decision: a third agent slot for low intensity work that never takes the heavy lock (data, docs, art prompts, art review, planning, dialogue, Delhi reference photos, one-file unit tests). No bake, game run, perf or full test suite in it; such a task moves to a builder lane. Art review and art prompts come back early only in this slot. Owner: "Okay, yeah, sure." to the proposal. Why: two builders queue on the heavy lock; light work (58 unreviewed uploads, 8 prompts, landmark positions) can run beside them with almost no load.
+
+## 2026-11-20 The game is set in present-day Delhi
+Decision: Kalesh is set in today's Delhi (the mid-2020s), with no year shown on screen. Everything follows current Delhi: the redeveloped car-free Chandni Chowk, Bharat Mandapam, Kartavya Path and the National War Memorial, CNG autos and e-rickshaws, the Metro, UPI QR codes at stalls, phones everywhere. Old photos are never used for how things look now. Why: the owner, 2026-11-20: "the life the game will show will be based in which year? Current year only, right?"; the docs already build from dated current photos but never wrote the year down.
