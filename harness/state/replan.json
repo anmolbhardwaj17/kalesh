@@ -300,6 +300,18 @@
         "by": "orchestrator",
         "note": "Fix rounds test in one area (the task's own area, here the golden street views), never the whole map; whole-map scans and full runs only at phase gates"
       }
+    },
+    {
+      "id": "RP-26",
+      "msg": "mmwngaa1x",
+      "text": "I feel we can work on two tasks at a time. That means two builders. And verifier. We can proceed with it. I have figured out a way to get more Claude tokens. But that will come later. Let's speed up.",
+      "at": "2026-11-19T11:12:16.849Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T11:12:16.849Z",
+        "by": "orchestrator",
+        "note": "Modes: TWO BUILDERS PLUS ONE VERIFIER on, replaces one builder plus one verifier"
+      }
     }
   ]
 }
