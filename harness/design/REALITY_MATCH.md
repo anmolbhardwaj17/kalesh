@@ -6,7 +6,7 @@ Anmol 2026-11-14: "a proper check of everything you are making with how it looks
 Every visible object class the game draws is in the catalog: kit modules (walls, shutters, railings, grilles, boards, awnings, tanks, AC units), infra pieces (piers, barriers, lamps, fans, fire boxes, kerbs), street props (bollards, bins, poles, signs, plants, pots, benches), landmark parts, vehicles, characters, and anything new a task adds. A catalog tool lists them from the code and data (module ids, kit pieces, infra variants, prop classes), so a new object enters the loop the day it is built.
 
 ## For each object
-1. Reference: 2 to 4 dated photos of the real thing in Delhi (or the closest real place), from the area boards, the owner's photos, or free sources; the date and source written next to them.
+1. Reference: 2 to 4 dated photos of the real thing in Delhi or NCR, with the place named on the sheet. A photo from another city never builds or scores a Delhi object (owner 2026-11-20, the Hyderabad dustbin; rule rm_delhi_refs_only), from the area boards, the owner's photos, or free sources; the date and source written next to them.
 2. Render: the game object alone (front, three quarter, close) and in context at player height, in day and night, through the harness (off-screen).
 3. Compare and score, 0 to 10 per line:
    - Shape and proportion (silhouette, parts, thickness)
@@ -17,7 +17,7 @@ Every visible object class the game draws is in the catalog: kit modules (walls,
    - Mounting and context (attached, placed where it really is, WORLD_LOGIC)
    - Light response (shading, shine, glow only if powered)
    - Game language (fits stylised B and the Watch Dogs 2 bar: real, grounded, not toy-like)
-4. Pass: average 8 or more and no line under 6. Below that, the object gets a fix (the builder improves it and scores again), up to 3 rounds; then a task with a different approach.
+4. Pass: average 7.5 or more and no line under 6 (owner 2026-11-19, every prop kind). Below that, the object gets a fix (the builder improves it and scores again), up to 3 rounds; then a task with a different approach.
 
 ## Where it lives
 - harness/reports/reality/<object>.jpg: the side by side sheet (reference left, game right) with the scores printed on it.
