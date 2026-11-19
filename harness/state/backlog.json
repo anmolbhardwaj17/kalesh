@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:50:00.226Z",
+  "updated": "2026-11-19T22:50:23.126Z",
   "phases": [
     {
       "id": "P0",
@@ -13693,7 +13693,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.229Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 20
     },
     {
       "id": "P3-017",
@@ -13721,7 +13722,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.230Z",
       "model": "fable",
-      "type": "system"
+      "type": "system",
+      "order": 60
     },
     {
       "id": "P3-018",
@@ -13748,7 +13750,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.230Z",
       "model": "fable",
-      "type": "system"
+      "type": "system",
+      "order": 30
     },
     {
       "id": "P3-019",
@@ -13775,7 +13778,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.231Z",
       "model": "fable",
-      "type": "system"
+      "type": "system",
+      "order": 40
     },
     {
       "id": "P3-020",
@@ -13803,7 +13807,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.231Z",
       "model": "fable",
-      "type": "system"
+      "type": "system",
+      "order": 10
     },
     {
       "id": "P3-021",
@@ -13831,7 +13836,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.232Z",
       "model": "fable",
-      "type": "system"
+      "type": "system",
+      "order": 50
     },
     {
       "id": "P3-022",
@@ -13855,7 +13861,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.232Z",
       "model": "sonnet",
-      "type": "content"
+      "type": "content",
+      "order": 70
     },
     {
       "id": "P3-023",

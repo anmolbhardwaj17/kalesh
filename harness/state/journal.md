@@ -2354,3 +2354,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:19 [P3-014] moved P3 -> P3, priority 5
 - 2026-11-20 04:19 phase P5 edited: planned false
 - 2026-11-20 04:19 phase P3 edited: exit+
+- 2026-11-20 04:20 order set: P3-020, P3-016, P3-018, P3-019, P3-021, P3-017, P3-022
