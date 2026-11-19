@@ -39,7 +39,8 @@ const CHANNELS := [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_TANGENT, Mes
 
 ## The finished arrays of one surface. `a`: surface arrays (ARRAY_MAX long, indexed or not); `tags`: one int per
 ## triangle carried through (module_mesh.gd: the LOD level, 0 drawn at every level; a face only cuts a face of an
-## equal or higher tag). Options: scale_min (Vector3, default ONE), weld (default true), near (default NEAR_M).
+## equal or higher tag; `lod` false: the tags are only carried, any face cuts any). Options: scale_min (Vector3,
+## default ONE), weld (default true), near (default NEAR_M), lod (default true).
 ## Answers {arrays, tags, cut (faces cut), dropped (faces gone whole or with no area), lifted, welded (vertices saved)}.
 static func finish(a: Array, tags := PackedInt32Array(), opts := {}) -> Dictionary:
 	var out := {"arrays": a, "tags": tags, "cut": 0, "dropped": 0, "lifted": 0, "welded": 0}
@@ -59,6 +60,7 @@ static func finish(a: Array, tags := PackedInt32Array(), opts := {}) -> Dictiona
 	var lift := PackedFloat32Array()
 	lift.resize(nt)
 	var area: PackedFloat64Array = f.area
+	var lod := bool(opts.get("lod", true))
 	for p: PackedFloat64Array in pairs:
 		var ta := int(p[0])
 		var tb := int(p[1])
@@ -72,7 +74,7 @@ static func finish(a: Array, tags := PackedInt32Array(), opts := {}) -> Dictiona
 		elif area[ta] < area[tb] * 0.99 or (area[ta] <= area[tb] * 1.01 and ta > tb):
 			win = ta
 			lose = tb
-		if tags[win] <= tags[lose]:
+		if not lod or tags[win] <= tags[lose]:
 			if not cuts.has(lose):
 				cuts[lose] = []
 			(cuts[lose] as Array).append(win)

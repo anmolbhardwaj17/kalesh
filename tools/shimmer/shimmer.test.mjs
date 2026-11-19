@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { decode, compare, regions, namePairs, slotOf } from './flicker.mjs';
 import { soup, addMesh, findCoplanar, groupPairs, overlapArea, clipConvex, readDump, auditDump } from './coplanar.mjs';
 import { readKtl, auditTiles } from './scan.mjs';
-import { parse, buildJobs, summarize, KIT_ENVELOPES } from '../../harness/bin/shimmer.mjs';
+import { parse, buildJobs, summarize, layerLine, layersIndex, KIT_ENVELOPES, LAYER_SETS } from '../../harness/bin/shimmer.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CLI = path.join(ROOT, 'harness', 'bin', 'shimmer.mjs');
@@ -258,6 +258,33 @@ describe('shimmer command', () => {
     expect(summarize({ ...clean, kits: { groups: [{ a: 'x', b: 'x' }] } }).ok).toBe(false);
     expect(summarize(null)).toBe(null);
   });
+  it('layers: takes a tile set and a job count, refuses an unknown set or a job count out of 1 to 8', () => {
+    expect(parse(['layers'])).toMatchObject({ cmd: 'layers', flags: {} });
+    expect(parse(['layers', '--set', 'test', '--jobs', '3', '--tiles', '0_0'])).toMatchObject({ cmd: 'layers', flags: { set: 'test', jobs: '3', tiles: '0_0' } });
+    expect(parse(['layers', '--set', 'mars'])).toMatchObject({ exit: 2 });
+    expect(parse(['layers', '--set', 'mars']).text).toContain('no tile set mars');
+    expect(parse(['layers', '--jobs', '0'])).toMatchObject({ exit: 2 });
+    expect(parse(['layers', '--jobs', '9'])).toMatchObject({ exit: 2 });
+    expect(parse(['layers', '--jobs', 'x'])).toMatchObject({ exit: 2 });
+    expect(parse(['layers', '--set'])).toMatchObject({ exit: 2 });
+    expect(parse(['layers', 'extra'])).toMatchObject({ exit: 2 });
+    expect(LAYER_SETS).toMatchObject({ full: 'tiles', test: 'test_tiles', grey: 'tiles_frame' });
+  });
+  it('layers: reads a tile line of the pass and nothing else', () => {
+    expect(layerLine('layers 0_-18 18084 2990 0 1808 28 66106')).toEqual({ id: '0_-18', instances: 18084, fights: 2990, left: 0, moves: 1808, drops: 28, ms: 66106 });
+    expect(layerLine('  layers -3_-6 1 2 3 4 5 6  ')).toMatchObject({ id: '-3_-6', ms: 6 });
+    expect(layerLine('layers done 18752b7a421eb2 85bcad34')).toBe(null);
+    expect(layerLine('layers 0_0 1 2 3')).toBe(null);
+    expect(layerLine('')).toBe(null);
+  });
+  it('layers: the index sums the tile files, names the tiles left with fights, refuses mixed bakes or libraries', () => {
+    const f = (left, bake = 'b1', lib = 'l1') => ({ bakeHash: bake, lib, instances: 10, fights: 4, left, moves: { 'a.b': [1, 0, 0, 400, 2, 0, 0, 800] }, drops: { 'c.d': [7] } });
+    const idx = layersIndex({ '0_0': f(0), '1_0': f(2) }, 'now');
+    expect(idx).toMatchObject({ at: 'now', bakeHash: 'b1', lib: 'l1', tiles: 2, instances: 20, fights: 8, left: 2, moves: 4, drops: 2, leftTiles: ['1_0'] });
+    expect(() => layersIndex({ '0_0': f(0), '1_0': f(0, 'b2') })).toThrow(/2 bakes/);
+    expect(() => layersIndex({ '0_0': f(0), '1_0': f(0, 'b1', 'l2') })).toThrow(/2 module libraries/);
+    expect(layersIndex({}, 'now')).toMatchObject({ tiles: 0, bakeHash: null, left: 0 });
+  });
   describe('on a scratch harness', () => {
     let root;
     beforeAll(() => {
@@ -271,7 +298,7 @@ describe('shimmer command', () => {
       expect(run('jobs', '--check').status).toBe(1);
       const w = run('jobs');
       expect(w.status).toBe(0);
-      expect(w.stdout).toMatch(/\d+ jobs \(20 coverage views\)/);
+      expect(w.stdout).toMatch(/\d+ jobs \(29 coverage views\)/);
       expect(run('jobs', '--check').status).toBe(0);
       expect(fs.existsSync(path.join(ROOT, 'harness', 'data', 'shimmer_jobs.json'))).toBe(true);
     });

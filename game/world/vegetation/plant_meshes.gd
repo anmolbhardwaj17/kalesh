@@ -182,19 +182,9 @@ static func tree(material: Material, shadow := false) -> ArrayMesh:
 		var a := PI * float(k) / 3.0
 		_card(b, CROWN_C + Vector3(0, 0.2, 0), Vector3(cos(a), 0, sin(a)), CROWN_R.x * 1.05, k % 4, [2], 0.95, 0.8, 0.5, sway_of.call(CROWN_C.y), CROWN_C, CROWN_R, 0.0)
 	_card(b, CROWN_C + Vector3(0, 1.4, 0), Vector3.UP, CROWN_R.x * 0.95, 3, [2], 1.0, 0.95, 0.5, sway_of.call(CROWN_C.y + 1.4), CROWN_C, CROWN_R, 0.4)
-	# fallen leaves round the trunk (near only): a ring of 10 quads just over the ground
-	var first := b.v.size()
-	var rad_in := 0.3
-	var rad_out := 1.15
-	for k in 11:
-		var t := TAU * float(k) / 10.0
-		var d := Vector3(cos(t), 0, sin(t))
-		var u := 0.5 + 0.5 * float(k % 2)
-		b.vert(d * rad_in + Vector3(0, 0.035, 0), Vector3.UP, Vector2(u, 0.15), 2.0, 0.0, Color(1, 1, 0.5, 0))
-		b.vert(d * rad_out + Vector3(0, 0.035, 0), Vector3.UP, Vector2(u, 0.98), 2.0, 0.0, Color(1, 1, 0.5, 0))
-	for k in 10:
-		var i := first + k * 2
-		b.quad(i, i + 1, i + 3, i + 2, [0])
+	# no fallen-leaf ring of flat quads round the trunk (P2-076 round 4): the planting's height is a sampled grid a few
+	# cm off the drawn ground, so a flat ring 3.5 cm up crossed the paving and flickered where they met (130 px at the
+	# golden street). Leaf litter belongs in the ground's own material (WORLD_LOGIC.md "Coplanar layers")
 	return b.mesh(material, shadow)
 
 

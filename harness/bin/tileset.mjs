@@ -113,6 +113,8 @@ export const TILE_FIXTURES = [
   { file: 'harness/data/fixtures/city_paths.json', gen: 'node tools/fixtures/gen_city_paths.mjs' },
   // the planting of the vegetation pass (P2-037): trees placed on other tiles may stand on a moved road
   { file: 'game/data/vegetation/index.json', gen: 'npm run plots && npm run vegetation' },
+  // the placement layers (P2-076 round 4): the steps that keep two placed facade modules out of one plane, per tile
+  { file: 'game/data/layers/tiles/index.json', gen: 'node harness/bin/shimmer.mjs layers' },
 ];
 
 /** The tile fixtures of a checkout made from other tiles than its tiles.hash names: [{file, bakeHash, gen}] (none without tiles.hash). */

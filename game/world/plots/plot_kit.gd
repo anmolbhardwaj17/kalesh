@@ -152,7 +152,8 @@ static func _seg_box(s: Geo.Sink, mat: String, col: Color, a: Vector3, b: Vector
 	var top := maxf(a.y, b.y)
 	var mid := (a + b) * 0.5
 	var h := (top - base) + y1 - y0
-	s.box(mat, col, Vector3(mid.x, base + y0 + h * 0.5, mid.z), Vector3(l + extra, h, th), atan2(-d.y, d.x))
+	# a box that starts under the ground has no bottom (P2-076)
+	s.box(mat, col, Vector3(mid.x, base + y0 + h * 0.5, mid.z), Vector3(l + extra, h, th), atan2(-d.y, d.x), y0 < 0.0)
 
 
 ## A see-through panel from a to b, from h0 to h1 over each end's ground, both faces (the shader draws both sides).
@@ -186,15 +187,21 @@ static func _masonry(s: Geo.Sink, q: Dictionary, kind: String, pts: PackedVector
 		# neighbours of one size lay their faces in one plane where they overlap (P2-076)
 		var o := Layers.STEP if k % 2 == 0 else 0.0
 		_seg_box(s, "matte", paint, a, b, th + 2.0 * o, -0.25, h + o, th * 0.5)
-		_seg_box(s, "matte", cope, a, b, th + 0.08 + 2.0 * o, h + o, h + 0.07 + o, th * 0.5)
+		# (its ends 5 mm past the wall's: on a sloped run the level boxes overlap in height at their end faces)
+		_seg_box(s, "matte", cope, a, b, th + 0.08 + 2.0 * o, h + o, h + 0.07 + o, th * 0.5 + 0.01)
 		# a dark plinth band of splashed dirt at the foot
-		_seg_box(s, "matte", paint.darkened(0.32), a, b, th + 0.02 + 2.0 * o, -0.25, 0.22 + o, th * 0.5)
+		_seg_box(s, "matte", paint.darkened(0.32), a, b, th + 0.02 + 2.0 * o, -0.25, 0.22 + o, th * 0.5 + 0.02)  # ends past the wall's
 		_panel(bars, a, b, h + 0.07, h + 0.07 + gh, acc, grille)
 		acc += Vector2(b.x - a.x, b.z - a.z).length()
+	var posts := PackedVector3Array()
 	for e: Array in _every(pts, 3.0):
 		var p: Vector3 = e[0]
+		# one pillar a place (a closed run, a short last leg: two pillars that close share faces, P2-076)
+		if Dress.near_any(posts, p, th + 0.3):
+			continue
+		posts.append(p)
 		var ph := h + gh + 0.1 + 0.25
-		s.box("matte", paint, p + Vector3(0, -0.25 + ph * 0.5, 0), Vector3(th + 0.16, ph, th + 0.16))
+		s.box("matte", paint, p + Vector3(0, -0.25 + ph * 0.5, 0), Vector3(th + 0.16, ph, th + 0.16), 0.0, true)
 		s.box("matte", cope, p + Vector3(0, h + gh + 0.14, 0), Vector3(th + 0.24, 0.08, th + 0.24))
 
 
@@ -210,7 +217,7 @@ static func _railing(s: Geo.Sink, q: Dictionary, pts: PackedVector3Array, v: flo
 		var o := Layers.STEP if k % 2 == 0 else 0.0
 		_seg_box(s, "matte", plinth, a, b, 0.3 + 2.0 * o, -0.2, 0.35 + o, 0.15)
 		_panel(bars, a, b, 0.35, 1.25, acc, iron)
-		_seg_box(s, "metal", iron, a + Vector3(0, 1.25, 0), b + Vector3(0, 1.25, 0), 0.05 + 2.0 * o, -0.02, 0.03 + o)
+		_seg_box(s, "metal", iron, a + Vector3(0, 1.25, 0), b + Vector3(0, 1.25, 0), 0.05 + 2.0 * o, -0.02 - o, 0.03 + o)
 		acc += Vector2(b.x - a.x, b.z - a.z).length()
 	for e: Array in _every(pts, 2.5):
 		var p: Vector3 = e[0]
@@ -262,7 +269,7 @@ static func _strip(s: Geo.Sink, q: Dictionary, pts: PackedVector3Array, w: float
 		var o := Layers.STEP if k % 2 == 0 else 0.0
 		_seg_box(s, "matte", Kit.KERB, a + n * (w - 0.1), b + n * (w - 0.1), 0.2 + 2.0 * o, -0.12, H + 0.01 + o, 0.02)
 		if full:
-			_seg_box(s, "paint", Color("#cfa327"), a + n * 1.1, b + n * 1.1, 0.3, H, H + 0.008)
+			_seg_box(s, "paint", Color("#cfa327"), a + n * 1.1, b + n * 1.1, 0.3 + 2.0 * o, H - o, H + 0.008 + o)
 	if full:
 		for e: Array in _every(pts, 2.4):
 			# the bollard stands on the kerb side: offset from the line along the local left normal
@@ -388,10 +395,11 @@ static func prop(s: Geo.Sink, q: Dictionary, k: String, v: float) -> void:
 			# a kerbed island in a car park band (P2-038): a kerb ring round an earth bed and a tree
 			var hl := 2.1
 			var hw := 0.95
-			s.box("matte", Color("#6e5a44"), Vector3(0, 0.08, 0), Vector3(hw * 2.0 - 0.3, 0.16, hl * 2.0 - 0.3))
+			s.box("matte", Color("#6e5a44"), Vector3(0, 0.08, 0), Vector3(hw * 2.0 - 0.3, 0.16, hl * 2.0 - 0.3), 0.0, true)
+			# kerb ring: long sides whole, short ends fit between them (no shared corner faces, P2-076)
 			for side in [-1.0, 1.0]:
-				s.box("matte", Kit.KERB, Vector3(side * (hw - 0.1), 0.05, 0), Vector3(0.2, 0.34, hl * 2.0))
-				s.box("matte", Kit.KERB, Vector3(0, 0.05, side * (hl - 0.1)), Vector3(hw * 2.0, 0.34, 0.2))
+				s.box("matte", Kit.KERB, Vector3(side * (hw - 0.1), 0.05, 0), Vector3(0.2, 0.34, hl * 2.0), 0.0, true)
+				s.box("matte", Kit.KERB, Vector3(0, 0.05 + Layers.STEP, side * (hl - 0.1)), Vector3(hw * 2.0 - 0.4, 0.34, 0.2), 0.0, true)
 			var tr := RandomNumberGenerator.new()
 			tr.seed = int(v * 100000.0) + 7
 			Kit.tree(s, tr, 0.95)

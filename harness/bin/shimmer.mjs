@@ -10,6 +10,9 @@
 //                                  off screen, heavy lock), then report
 //   report [<verify report.json>]  the scan's numbers per view, the fighting surfaces and the crops
 //                                  (default harness/reports/shimmer/scan.json, else harness/reports/latest.json)
+//   layers [--set full|test|grey] [--tiles a,b] [--jobs N]   the placement pass after a bake: the layer resolver
+//                                  (game/world/kits/placement_layers.gd) over every tile, N engines at once (default 4);
+//                                  writes game/data/layers/<tile folder>/<id>.json and index.json
 // Writes harness/reports/shimmer/report.json (scan) and tiles.json (tiles). Exit 1 when anything flips or overlaps.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,12 +38,17 @@ export const COMMANDS = {
   tiles: { flags: ['tiles', 'all-materials'], words: 0 },
   scan: { flags: ['views', 'build'], words: 0 },
   report: { flags: [], words: 1 },
+  layers: { flags: ['set', 'tiles', 'jobs'], words: 0 },
 };
+/** Flags that take a value. */
+const VALUED = ['tiles', 'views', 'set', 'jobs'];
+/** The tile folders of the layers pass (game/world/streaming/tile_index.gd FOLDERS) and their layers folders. */
+export const LAYER_SETS = { full: 'tiles', test: 'test_tiles', grey: 'tiles_frame' };
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const writeJ = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 1) + '\n'); };
 const rel = (f) => path.relative(ROOT, f);
 
-export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split("\n").slice(1, 13).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split("\n").slice(1, 16).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
 
 /** {cmd, flags, words} or {exit, text} for a command line: --help 0, a wrong command or flag 2 (with the usage). */
 export function parse(argv) {
@@ -56,12 +64,43 @@ export function parse(argv) {
       const k = a.slice(2);
       if (!spec.flags.includes(k)) return { exit: 2, text: `shimmer ${cmd}: unknown flag ${a}\n${usage()}` };
       const v = rest[i + 1];
-      if (v !== undefined && !v.startsWith('--') && ['tiles', 'views'].includes(k)) { flags[k] = v; i++; } else flags[k] = true;
-      if (['tiles', 'views'].includes(k) && flags[k] === true) return { exit: 2, text: `shimmer ${cmd}: ${a} needs a list (a,b)\n${usage()}` };
+      if (v !== undefined && !v.startsWith('--') && VALUED.includes(k)) { flags[k] = v; i++; } else flags[k] = true;
+      if (VALUED.includes(k) && flags[k] === true) return { exit: 2, text: `shimmer ${cmd}: ${a} needs a value\n${usage()}` };
     } else words.push(a);
   }
   if (words.length > spec.words) return { exit: 2, text: `shimmer ${cmd}: too many words (${words.join(' ')})\n${usage()}` };
+  if (cmd === 'layers') {
+    if (flags.set !== undefined && !LAYER_SETS[flags.set]) return { exit: 2, text: `shimmer layers: no tile set ${flags.set} (${Object.keys(LAYER_SETS).join(', ')})\n${usage()}` };
+    if (flags.jobs !== undefined && !(Number.isInteger(Number(flags.jobs)) && Number(flags.jobs) >= 1 && Number(flags.jobs) <= 8)) return { exit: 2, text: `shimmer layers: --jobs takes 1 to 8\n${usage()}` };
+  }
   return { cmd, flags, words };
+}
+
+/** One tile line of the placement pass ("layers <id> <instances> <fights> <left> <moves> <drops> <ms>"), or null. */
+export function layerLine(line) {
+  const m = /^layers (\S+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+)$/.exec(String(line).trim());
+  if (!m) return null;
+  const [, id, ...n] = m;
+  const [instances, fights, left, moves, drops, ms] = n.map(Number);
+  return { id, instances, fights, left, moves, drops, ms };
+}
+
+/** The index of a layers folder from its tile files ({id: parsed file}): sums, the tiles left with fights, and the
+ *  bake and library they were made for. Refuses files of more than one bake or library. */
+export function layersIndex(files, at = new Date().toISOString()) {
+  const ids = Object.keys(files).sort();
+  const bakes = [...new Set(ids.map((id) => files[id].bakeHash))];
+  const libs = [...new Set(ids.map((id) => files[id].lib))];
+  if (bakes.length > 1) throw new Error(`layers files of ${bakes.length} bakes (${bakes.join(', ')}): run the pass over the whole set`);
+  if (libs.length > 1) throw new Error(`layers files of ${libs.length} module libraries (${libs.join(', ')}): run the pass over the whole set`);
+  const sum = (k) => ids.reduce((s, id) => s + (Number(files[id][k]) || 0), 0);
+  const count = (k) => ids.reduce((s, id) => s + Object.values(files[id][k] || {}).reduce((t, l) => t + (k === 'moves' ? l.length / 4 : l.length), 0), 0);
+  return {
+    _doc: 'P2-076 placement layers (node harness/bin/shimmer.mjs layers, game/world/kits/placement_layers.gd): the steps that keep two placed facade modules or pieces out of one plane, one file a tile. Read by game/world/systems/buildings.gd when bakeHash is the tiles\' one.',
+    at, bakeHash: bakes[0] ?? null, lib: libs[0] ?? null, tiles: ids.length,
+    instances: sum('instances'), fights: sum('fights'), left: sum('left'), moves: count('moves'), drops: count('drops'), modulesOut: sum('modulesOut'),
+    leftTiles: ids.filter((id) => files[id].left > 0),
+  };
 }
 
 /** The scan's jobs: every board view whose pose has no moving actor (not lead, not ride) and every coverage view, as
@@ -163,6 +202,43 @@ export async function main(argv) {
     writeJ(F.jobs, data);
     if (!fs.existsSync(report)) return r.status || 1;
     return main(['report', report]);
+  }
+  if (p.cmd === 'layers') {
+    const folder = LAYER_SETS[p.flags.set || 'full'];
+    const out = path.join(ROOT, 'game', 'data', 'layers', folder);
+    const only = typeof p.flags.tiles === 'string' ? p.flags.tiles : '';
+    const jobs = Number(p.flags.jobs || 4);
+    if (!only) fs.rmSync(out, { recursive: true, force: true });
+    fs.mkdirSync(out, { recursive: true });
+    const { execFileSync, spawn } = await import('node:child_process');
+    const bin = execFileSync(process.execPath, [path.join(ROOT, 'harness', 'bin', 'godot.mjs'), 'path'], { encoding: 'utf8' }).trim();
+    const t0 = Date.now();
+    const runs = Array.from({ length: jobs }, (_, i) => new Promise((resolve) => {
+      const c = spawn(bin, ['--headless', '--path', path.join(ROOT, 'game'), '-s', 'res://world/kits/tools/placement_pass.gd', '--', `res://world/${folder}/`, String(i), String(jobs), ...(only ? [only] : [])], { cwd: ROOT });
+      let buf = '';
+      let err = '';
+      c.stdout.on('data', (d) => {
+        buf += d;
+        let k;
+        while ((k = buf.indexOf('\n')) >= 0) {
+          const l = layerLine(buf.slice(0, k));
+          buf = buf.slice(k + 1);
+          if (l) console.log(`  ${l.id}: ${l.instances} placements, ${l.fights} fights, ${l.left} left, ${l.moves} stepped, ${l.drops} left out (${(l.ms / 1000).toFixed(1)} s)`);
+        }
+      });
+      c.stderr.on('data', (d) => { err += d; });
+      c.on('close', (code) => resolve({ code, err }));
+    }));
+    const done = await Promise.all(runs);
+    const bad = done.filter((d) => d.code !== 0 || /SCRIPT ERROR|^ERROR/m.test(d.err));
+    for (const b of bad) console.error(b.err.split('\n').filter((l) => /ERROR|layers:/.test(l)).slice(0, 10).join('\n'));
+    const files = {};
+    for (const f of fs.readdirSync(out)) if (f.endsWith('.json') && f !== 'index.json') files[f.slice(0, -5)] = readJ(path.join(out, f), {});
+    const idx = layersIndex(files);
+    writeJ(path.join(out, 'index.json'), idx);
+    console.log(`layers ${folder}: ${idx.tiles} tiles, ${idx.instances} placements, ${idx.fights} fights, ${idx.left} left, ${idx.moves} stepped, ${idx.drops} left out (bake ${idx.bakeHash}, library ${idx.lib}) in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    if (idx.leftTiles.length) console.log(`  tiles with fights left: ${idx.leftTiles.join(', ')}`);
+    return bad.length ? 1 : idx.left ? 1 : 0;
   }
   if (p.cmd === 'report') {
     const file = p.words[0] ? path.resolve(p.words[0]) : fs.existsSync(path.join(F.out, 'scan.json')) ? path.join(F.out, 'scan.json') : path.join(ROOT, 'harness', 'reports', 'latest.json');

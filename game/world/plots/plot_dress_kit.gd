@@ -36,7 +36,8 @@ static func canal_edge(s: Geo.Sink, pts: PackedVector3Array) -> void:
 			# every other stone a layer wider and taller: neighbours overlap 6 cm at the joint (P2-076)
 			var o := 0.004 if k % 2 == 0 else 0.0
 			_seg_box(s, "matte", stone, prev, p, 0.62 + 2.0 * o, -0.7, 0.3 + o, 0.06)
-			_seg_box(s, "matte", stone.darkened(0.25), prev, p, 0.66 + 2.0 * o, -0.75, -0.1 + o, 0.06)
+			# (its ends 1 cm past the top stone's: the two end faces never in one plane, P2-076)
+			_seg_box(s, "matte", stone.darkened(0.25), prev, p, 0.66 + 2.0 * o, -0.75, -0.1 + o, 0.08)
 			k += 1
 		prev = p
 
@@ -155,10 +156,19 @@ static func _seg_box(s: Geo.Sink, mat: String, col: Color, a: Vector3, b: Vector
 	var top := maxf(a.y, b.y)
 	var mid := (a + b) * 0.5
 	var h := (top - base) + y1 - y0
-	s.box(mat, col, Vector3(mid.x, base + y0 + h * 0.5, mid.z), Vector3(l + extra, h, th), atan2(-d.y, d.x))
+	# a box that starts under the ground has no bottom (P2-076)
+	s.box(mat, col, Vector3(mid.x, base + y0 + h * 0.5, mid.z), Vector3(l + extra, h, th), atan2(-d.y, d.x), y0 < 0.0)
 
 
 static func _wheel(s: Geo.Sink, c: Vector3, r: float, w: float) -> void:
 	var b := Basis(Vector3.BACK, PI * 0.5)
 	s.put("satin", Geo.unit_cyl(WHEEL_SEG), Transform3D(b * Basis.from_scale(Vector3(r, w, r)), c), Color("#1b1b1b"))
 	s.put("metal", Geo.unit_cyl(8), Transform3D(b * Basis.from_scale(Vector3(r * 0.55, w + 0.02, r * 0.55)), c), Color("#8e9396"))
+
+
+## True when a point lies within `d` (on the ground plane) of any of `pts`.
+static func near_any(pts: PackedVector3Array, p: Vector3, d: float) -> bool:
+	for q in pts:
+		if Vector2(q.x - p.x, q.z - p.z).length() < d:
+			return true
+	return false

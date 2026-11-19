@@ -45,6 +45,7 @@ static func build(recs: Dictionary, origin: Vector3) -> Dictionary:
 		# shaders read their UVs for other things, so it carries no feet)
 		for level: String in ["base", "near"]:
 			out[g][level].soft = true
+			out[g][level].across = true
 			out[g][level].seams = g != "tunnel"
 	var road: Dictionary = out.road
 	for e: Dictionary in recs.get("edges", []):
