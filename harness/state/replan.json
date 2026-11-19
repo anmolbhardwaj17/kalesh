@@ -576,6 +576,18 @@
         "by": "orchestrator",
         "note": "task for the new lead models in the game"
       }
+    },
+    {
+      "id": "RP-49",
+      "msg": "mmwo3ua2g",
+      "text": "So in my play the latest build thing, I'm always in an auto. Can you do it a car and Mira's character?",
+      "at": "2026-11-19T22:12:05.529Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T22:12:05.529Z",
+        "by": "orchestrator",
+        "note": "play choice of lead and vehicle in the lead models task"
+      }
     }
   ]
 }
