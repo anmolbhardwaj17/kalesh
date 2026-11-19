@@ -2263,3 +2263,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 02:58 mentor message mmwo2a379 handled (triage direction): Done: 11 cards in Needs you on the dashboard, each with the full ChatGPT prompt to copy: the 3 leads reopened (A-pose, Bittu man bun, Danny fitted jacket) and 8 new crowd people (batch B-people crowd).
 - 2026-11-20 02:58 replan RP-42 from note mmwo2au7t: applied: decisions.md: the game is set in present-day Delhi
 - 2026-11-20 02:58 mentor message mmwo2au7t handled (triage direction): Yes: present-day Delhi, the mid-2020s, with no year shown on screen. Written down in decisions.md now; the docs only implied it.
+- 2026-11-20 02:59 replan RP-43 from note mmwo2cqgg: applied: 5 young crowd portrait cards
+- 2026-11-20 02:59 mentor message mmwo2cqgg handled (triage direction): Yes, young modern Delhi too. 5 more cards in Needs you (batch B-people young): a Gen Z college girl, a young woman dressed for a night out in Hauz Khas, a guy in baggy streetwear, a gym guy, and a young working woman in fusion wear. Shown as real stylish people, never as a joke (respect rule).
