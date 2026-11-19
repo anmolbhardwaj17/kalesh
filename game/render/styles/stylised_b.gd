@@ -308,6 +308,21 @@ func _volfog_for_haze_volumes(env: Environment) -> void:
 	env.volumetric_fog_temporal_reprojection_enabled = true
 
 
+## The soft shadow filter quality the RenderingServer has now (-1 before the first set).
+static var _shadow_q := -1
+
+
+## Sets the directional soft shadow filter quality only when it changes (P2-267). Godot rebuilds every scene shader
+## pipeline on that call even when the value is the same, and waits for the pipelines still compiling in the
+## background first: setup_sun runs on every live relight, so with the P2-155 library shaders one relight frame took
+## 115 to 630 ms. Anything else that sets the quality (reel_rig.gd) goes through here, so the cache stays true.
+static func set_shadow_quality(q: int) -> void:
+	if q == _shadow_q:
+		return
+	_shadow_q = q
+	RenderingServer.directional_soft_shadow_filter_set_quality(q)
+
+
 func setup_sun(sun: DirectionalLight3D) -> void:
 	super(sun)
 	if _lean():
@@ -327,7 +342,7 @@ func setup_sun(sun: DirectionalLight3D) -> void:
 			q = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
 		elif off.has("shadowhigh"):
 			q = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
-		RenderingServer.directional_soft_shadow_filter_set_quality(q)
+		set_shadow_quality(q)
 		# the moon (P2-075 round 2): a lit city drowns moon shadows; at full strength they drew a hard diagonal edge
 		# across a wide pale pavement (Chandni Chowk). The shadow fades with the night (day: 1, unchanged).
 		sun.shadow_opacity = lerpf(1.0, 0.25, clampf(float(light.night), 0.0, 1.0))
