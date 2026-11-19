@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T13:50:23.393Z",
+  "updated": "2026-11-19T14:08:53.735Z",
   "phases": [
     {
       "id": "P0",
@@ -12966,6 +12966,31 @@
       "notes": [],
       "created": "2026-11-19T12:39:48.629Z",
       "type": "tooling"
+    },
+    {
+      "id": "P2-270",
+      "phase": "P2",
+      "title": "Dashboard shows no agents or live shots: agents.mjs writes harness/state/agents.json, the dashboard reads the state tree copy",
+      "desc": "Owner 2026-11-19: 'why do i not see any screenshots in dashboard'. The live strip of each lane shows pictures only for agents in the dashboard's agents file (PATHS.agents, .git/harness-state/harness/state/agents.json). agents.mjs set wrote harness/state/agents.json in the checkout, so the overview said 'No agents running' and showed no shots; the entries there were from 17 Nov. Commits also showed 'No commits yet'. Workaround applied: the file was copied into the state tree. Fix: one path for both (PATHS.agents in every process, whatever the cwd or env), and the commits list fixed. The orchestrator registers every builder and verifier with agents.mjs at spawn and clears it at hand-back.",
+      "accept": [
+        "agents.mjs set from the main checkout and from .worktrees/lane2 shows on the dashboard overview within one refresh (api/state agents and live lanes)",
+        "the overview shows each lane's newest shots and the Commits list shows recent commits",
+        "npm test green",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
+        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-19T14:08:53.732Z",
+      "type": "bug"
     }
   ]
 }
