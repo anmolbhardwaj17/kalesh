@@ -178,3 +178,15 @@ All wait for the golden street (P2-165) and the replan after it (P2-166).
 - Raisina: P2-278 study, P2-281 Rashtrapati Bhavan, P2-282 North Block, South Block and Vijay Chowk, P2-283 the drive from India Gate to the palace gates, then the look-judge.
 
 To refresh this page: rerun the registry and placement (`npm run landmarks`, then a bake) and update the rows that changed.
+
+## Owner watch list (2026-11-20)
+
+The owner's rule: no separate build-first tasks. Keep a note; when work reaches a region, build the landmark there, only at its real place on the streets we copied, and only if it fits there. Places of worship under the GAME.md respect rule.
+
+| Landmark | Region (district) | Where in the plan | Note |
+|---|---|---|---|
+| Gurudwara Bangla Sahib | CP west edge, Ashoka Road and Bangla Sahib Road (both in the final road network) | P2-087 note | Outside the pilot build today, inside the final map |
+| Rashtrapati Bhavan, North and South Block | Raisina, RL-02 Vijay Chowk | P2-116 note | Built landmark, not backdrop |
+| Parliament House | Raisina, seen from Vijay Chowk; Sansad Marg from CP | P2-116 note | Owner pick |
+| Statesman House and Palika Kendra | CP edges (Barakhamba Road; Sansad Marg) | P2-087 | Owner pick, already named there |
+| Safdarjung Tomb | South spine, Lodhi Road at Aurobindo Marg | First task that builds the South spine | Owner pick |
