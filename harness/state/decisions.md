@@ -1577,3 +1577,7 @@ By: orchestrator.
 Decision: the Street View frames show about 10 m kerb to median on each carriageway of Netaji Subhash Marg (two moving lanes and a kerb lane) where the signed network and the lane model have 6.6 m (two lanes of 3.3 m). The golden street keeps the signed 6.6 m; the photos' kerb lane becomes the parking row of the market-side strip (4.7 to 16.5 m wide in the game) and the 2.6 m stand bay on the east kerb, both outside the moving lanes. No road change and no owner notice. The plot by plot study lives in one file, `harness/data/blueprints/chandni_chowk_main.json` `golden` (both sides); its prop counts per 100 m are there and the life numbers stay only in GOLDEN_STREET.md section 6.
 Why: the map is signed and locked (2026-11-18), the parking fits in the strip everywhere (a car row needs 2.5 m), and one place for each number avoids two copies drifting.
 By: builder P2-158.
+
+- 2026-11-19: Vehicles are not checked on the golden street (Anmol: "bro are we chekcing vehicles also, because theya re not finalized right now"). P2-115 (vehicle parts spec and intake check) is parked until his vehicles are final. P2-161 traffic uses the current models as stand-ins and is judged on counts, parking, lanes, stops and overlap only. The look-judge (P2-165) marks vehicle model looks, including flicker on the models, as "later", not a fail. This replaces the goal prompt's item "vehicles P2-115".
+Why: checking models that will change is wasted work; placement and motion still matter now.
+By: orchestrator.
