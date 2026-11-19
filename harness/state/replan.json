@@ -372,6 +372,18 @@
         "by": "orchestrator",
         "note": "Prop pass bar 7.5 for walk-up kinds too"
       }
+    },
+    {
+      "id": "RP-32",
+      "msg": "mmwnsxfjf",
+      "text": "7.7 as a redo. We decided anything above 7.5 passes. (screenshot: cc_bollard_octagonal sheet showing 7.7 REDO, pass: average 8+)",
+      "at": "2026-11-19T17:06:28.694Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T17:06:28.694Z",
+        "by": "orchestrator",
+        "note": "decisions.md entry: prop bar 7.5 for every kind; lane 2 gets main merged at hand-back"
+      }
     }
   ]
 }
