@@ -1,6 +1,6 @@
 {
   "_doc": "Fable run budget (CLAUDE.md \"Fable tier\"). The orchestrator adds 1 to used before each Fable spawn. When used reaches limit, spawn on Opus and note it. Ask Anmol to raise the limit through a dashboard notice when 3 or fewer are left.",
   "limit": 57,
-  "used": 56,
+  "used": 57,
   "_week": "2026-11-20: owner allows 3 more Fable runs (54 -> 57), usable until 2026-11-22. Plan: run 1 P3-001 plan (started 2026-11-20 03:5x), run 2 P2-161 traffic, run 3 P2-162 people and sound, both as soon as P2-159 merges. If either is not startable by 2026-11-22 morning, give its run to the other or let it lapse; never a Fable retry."
 }
