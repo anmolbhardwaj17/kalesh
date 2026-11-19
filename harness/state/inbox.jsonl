@@ -753,3 +753,4 @@
 {"id":"mmwnhs9jd","ts":"2026-11-19T11:53:59.113Z","text":"What all will we cut because of this thing that you've mentioned?","source":"terminal"}
 {"id":"mmwnhued4","ts":"2026-11-19T11:55:38.680Z","text":"Okay, then yes, cut it.","source":"terminal"}
 {"id":"mmwnjaayv","ts":"2026-11-19T12:36:00.391Z","text":"They are waiting for their own background task. I'm so confused. Why? There is two shell commands running and two builders waiting on one shell. What is all that?","source":"terminal"}
+{"id":"mmwnjco04","ts":"2026-11-19T12:37:50.596Z","text":"but what I'm asking is that what is the next task for us?","source":"terminal"}
