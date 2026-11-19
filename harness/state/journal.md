@@ -2183,3 +2183,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 20:07 [P2-271] added: Bench by area: red sandstone bench at India Gate and Kartavya Path, other kinds per district, each judged against its own area's photos (type prop)
 - 2026-11-19 20:08 replan RP-30 from note mmwnngimk: applied: Prop pass bar 7.5 for walk-up kinds too
 - 2026-11-19 20:08 mentor message mmwnngimk handled (triage direction): Done: the prop bar is 7.5 for every prop (no line under 6 kept), changed in scoring, Props page, brief rule and rules (PR 204). No builder reruns props; existing scores are re-read under 7.5. The Props page shows it once the main checkout moves on after P2-159 merges.
+- 2026-11-19 20:08 replan RP-31 from note mmwnnllvs: applied: Prop pass bar 7.5 for walk-up kinds too
+- 2026-11-19 20:08 mentor message mmwnnllvs handled (triage direction): Done: the prop bar is 7.5 for every prop (no line under 6 kept), changed in scoring, Props page, brief rule and rules (PR 204). No builder reruns props; existing scores are re-read under 7.5. The Props page shows it once the main checkout moves on after P2-159 merges.
