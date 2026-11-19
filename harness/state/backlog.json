@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:48:15.773Z",
+  "updated": "2026-11-19T22:48:18.802Z",
   "phases": [
     {
       "id": "P0",
@@ -5545,13 +5545,15 @@
       "id": "P3-010",
       "phase": "P3",
       "title": "Faces for the three leads: talking mouth, blinks, eye and brow expressions on any delivered model",
-      "desc": "Anmol 2026-11-14 asked that leads open their mouths and show eye expressions in cutscenes. Signed architecture: FC2 (about 12 face shapes on the leads and named cast: jaw open, blink left and right, brows up and down, smile, frown, 6 mouth shapes) and LIP2 (jaw by voice loudness, timed talk flap with no voice) in play, LIP1 (mouth shapes from a lip sync tool such as Rhubarb) for big cutscenes once voices exist. Text to 3D models (Bittu is being made this way) arrive with no face shapes, no eyelids and no face bones, and Mixamo adds no face rig. So the game must add the face itself: an ingest step that finds the head of any delivered lead model and adds the face set automatically (mouth cut and jaw shapes, eyelids or eyelid shapes, eyeball meshes that can look around, brow shapes), with the stand-in mannequin given the same set, so nothing waits on the owner's art. Eye look-at toward the speaker and the camera. Respect rule: no caricature.",
+      "desc": "Anmol 2026-11-14 asked that leads open their mouths and show eye expressions in cutscenes. Signed architecture: FC2 (about 12 face shapes on the leads and named cast: jaw open, blink left and right, brows up and down, smile, frown, 6 mouth shapes) and LIP2 (jaw by voice loudness, timed talk flap with no voice) in play, LIP1 (mouth shapes from a lip sync tool such as Rhubarb) for big cutscenes once voices exist. Text to 3D models (Bittu is being made this way) arrive with no face shapes, no eyelids and no face bones, and Mixamo adds no face rig. So the game must add the face itself: an ingest step that finds the head of any delivered lead model and adds the face set automatically (mouth cut and jaw shapes, eyelids or eyelid shapes, eyeball meshes that can look around, brow shapes), with the stand-in mannequin given the same set, so nothing waits on the owner's art. Eye look-at toward the speaker and the camera. Respect rule: no caricature. P3 plan 2026-11-20: the owner's three lead models are in (public/assets/models/model_lead_*.glb, P2-289: Bittu 52 bones, Meera 52, Danny 28 with no finger bones; A-pose rest; made by text-to-3D and the Mixamo auto-rig, so no face shapes, eyelids or face bones). Build the face step on these files first. The jaw value comes from the dialogue player of P3-004; this task makes it visible on the leads. Order inside the task: the jaw and mouth first (the phase exit asks for a jaw that moves), then blinks, eyes and brows. Acceptance added by the plan below. Pillar: Three lives, one city (the three must read as people when they talk), and Filmi, never cheap.",
       "accept": [
         "Face animation costs 0.3 ms or less with three leads on screen; npm test and verify --quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
-        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+        "Scenario face_talk: while a line of its speaker shows, each of the three leads opens and closes the mouth (lip gap 0.5 to 2.5 cm at the peaks, hook and a 6 frame strip at 1.5 m read by the verifier) and the mouth is shut otherwise; blinks every 2 to 6 s; the eyes turn to a look-at target within 15 degrees",
+        "A close sheet of the three faces at rest and talking beside their portraits is read by the verifier: no torn mesh, no dark seam at the mouth cut, no caricature (respect rule)"
       ],
       "deps": [],
       "agent": "builder",
