@@ -42,6 +42,18 @@ describe('perf window (P2-108)', () => {
     expect(judgeCost({ ms: 1.9, budget: 2, clean: true }).level).toBe('ok');
   });
 
+  it('pairs that spread wider than the budget are not judged, unless every kept pair is over it (P2-155 round 3)', () => {
+    // the round 2 verifier read of the props street: 0.44 ms at a spread of 0.61 against 0.3 ms
+    const noisy = windowVerdict({ loads: [4.1], limit: 6, spread: 0.61, minMs: 0.14, budget: 0.3 });
+    expect(noisy.clean).toBe(false);
+    expect(noisy.reasons[0]).toContain('spread 0.61 ms, wider than the budget 0.3 ms');
+    expect(windowVerdict({ loads: [3], limit: 6, spread: 0.06, minMs: 0.07, budget: 0.3 }).clean).toBe(true);
+    // every kept pair over the budget: a sure fail, judged
+    expect(windowVerdict({ loads: [3], limit: 6, spread: 0.9, minMs: 0.5, budget: 0.3 }).clean).toBe(true);
+    // no budget given: the spread is printed only
+    expect(windowVerdict({ loads: [3], limit: 6, spread: 0.9 }).clean).toBe(true);
+  });
+
   it('a load spike during the measure makes it not clean even after a quiet start', () => {
     expect(windowVerdict({ loads: [2, 3, 6.5], limit: 6 }).clean).toBe(false);
     expect(windowVerdict({ loads: [2, 3, 6], limit: 6 }).clean).toBe(true);

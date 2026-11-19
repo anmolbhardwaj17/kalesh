@@ -1,0 +1,30 @@
+{
+  "kind": "barricade_water_red",
+  "class": "hard_surface",
+  "original": "barricade_water_red.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/barricade_water_red/barricade_water_red.glb"
+  ],
+  "sha256": "7f83a8d925353ee035e29bfb8066280a06511d69ee15a3448baec643a3b22b22",
+  "measured": {
+    "tris": [
+      1370,
+      338,
+      44
+    ],
+    "texelDensity": 2678,
+    "materials": [
+      "plastic_moulded",
+      "print_sign"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-18T23:19:03.984Z",
+  "report": "harness/reports/intake/barricade_water_red.json"
+}

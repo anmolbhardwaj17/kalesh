@@ -3,9 +3,9 @@
   "generated": "2026-11-18",
   "bakeHash": "0e565c22ef6be7",
   "tiles": 389,
-  "count": 227,
+  "count": 237,
   "kinds": {
-    "street_prop": 35,
+    "street_prop": 40,
     "plot_edge": 11,
     "vehicle": 22,
     "kit_module": 13,
@@ -13,9 +13,9 @@
     "kit_piece": 12,
     "goods": 4,
     "infra": 76,
-    "street_light": 2,
-    "road_furniture": 4,
-    "vegetation": 15,
+    "street_light": 3,
+    "road_furniture": 6,
+    "vegetation": 17,
     "landmark": 11,
     "character": 3
   },
@@ -277,6 +277,11 @@
           "file": "game/world/plots/plot_kit.gd",
           "line": 331,
           "symbol": "prop \"barricade\""
+        },
+        {
+          "file": "game/world/props/kinds/plot_barricade.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
         }
       ],
       "usage": {
@@ -295,6 +300,30 @@
       "sweep": true,
       "refs": [
         {
+          "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0,
+            0.4,
+            0.3,
+            0.65
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/reality/plot_barricade/01.jpg",
+          "date": "2017-09-16",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Wikimedia Commons \"Delhi Police's Barricade\", CC BY-SA 3.0",
+          "task": "P2-155"
+        },
+        {
           "file": "harness/design/reference/reality/plot_barricade/00.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Graffiti_on_police_barricades_no_nrc_caa_road_blocked_for_protesters_who_have_been_sitting_for_over_three_weeks_in_background_New_Delhi_7_Jan_2020.jpg",
           "date": "2020-01-07",
@@ -302,15 +331,6 @@
           "author": "DiplomatTesterMan",
           "lic": "CC BY-SA 4.0",
           "title": "Graffiti on police barricades no nrc caa road blocked for protesters who have been sitting for over three weeks in background New Delhi 7 Jan 2020.jpg"
-        },
-        {
-          "file": "harness/design/reference/reality/plot_barricade/01.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Delhi_Police%27s_Barricade.jpeg",
-          "date": "2017-09-16",
-          "basis": "upload",
-          "author": "Sidheeq",
-          "lic": "CC BY-SA 3.0",
-          "title": "Delhi Police's Barricade.jpeg"
         }
       ]
     },
@@ -1148,6 +1168,11 @@
           "file": "game/world/plots/plot_kit.gd",
           "line": 104,
           "symbol": "wall \"railing\""
+        },
+        {
+          "file": "game/world/props/kinds/wall_railing.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
         }
       ],
       "usage": {
@@ -1170,6 +1195,36 @@
       "sweep": true,
       "refs": [
         {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 02, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0,
+            0.4,
+            1,
+            0.72
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 06, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.3,
+            0.5,
+            1,
+            0.75
+          ],
+          "task": "P2-155"
+        },
+        {
           "file": "harness/design/reference/reality/wall_railing/06.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:The_ruins_of_Feroz_Shah_Kotla_at_Delhi_32.jpg",
           "date": "2017-09-11",
@@ -1186,15 +1241,6 @@
           "author": "Tarun Bhardwaj",
           "lic": "CC BY-SA 4.0",
           "title": "Qutub Minar Close View.jpg"
-        },
-        {
-          "file": "harness/design/reference/reality/wall_railing/04.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Delhi_Gate_Delhi.jpg",
-          "date": "2017-09-13",
-          "basis": "exif",
-          "author": "Bibek Raj Pandeya",
-          "lic": "CC BY-SA 4.0",
-          "title": "Delhi Gate Delhi.jpg"
         }
       ]
     },
@@ -6742,6 +6788,11 @@
           "file": "game/render/street_lamps.gd",
           "line": 1,
           "symbol": "StreetLamps"
+        },
+        {
+          "file": "game/world/props/kinds/lamp_street_pole.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
         }
       ],
       "usage": {
@@ -6753,6 +6804,36 @@
       "visibility": 20000,
       "sweep": true,
       "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_160.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 01, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.3,
+            0,
+            0.5,
+            0.45
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/target/PD-01/day_p2_lahori-gate-forecourt.jpg",
+          "date": "2023-11-29",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "target board PD-01 \"Lahori Gate forecourt\", CC BY-SA 4.0",
+          "crop": [
+            0.82,
+            0.1,
+            1,
+            0.6
+          ],
+          "task": "P2-155"
+        },
         {
           "file": "harness/design/reference/reality/lamp_street_pole/00.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Karaikudi_-_Madurai_Road.jpg",
@@ -6770,15 +6851,6 @@
           "author": "HEadlot7",
           "lic": "CC BY-SA 4.0",
           "title": "Twilight over Coastal Bridge with Cloudscape and Streetlights.jpg"
-        },
-        {
-          "file": "harness/design/reference/reality/lamp_street_pole/06.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Street_Lamp_2.jpg",
-          "date": "2025-02-07",
-          "basis": "exif",
-          "author": "Ankurpandey2115",
-          "lic": "CC BY 4.0",
-          "title": "Street Lamp 2.jpg"
         }
       ]
     },
@@ -6821,6 +6893,11 @@
           "file": "tools/bake/mesh/build.ts",
           "line": 1,
           "symbol": "baked road mesh"
+        },
+        {
+          "file": "game/world/props/kinds/road_bollard.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
         }
       ],
       "usage": {
@@ -6830,7 +6907,23 @@
       },
       "visibility": 8000,
       "sweep": false,
-      "refs": []
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/wall_chain/03.jpg",
+          "date": "2023-08-13",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Wikimedia Commons \"Kartavya Path 2\", CC BY-SA 4.0",
+          "crop": [
+            0,
+            0.45,
+            1,
+            1
+          ],
+          "task": "P2-155"
+        }
+      ]
     },
     {
       "status": "present",
@@ -6932,9 +7025,9 @@
         }
       ],
       "usage": {
-        "count": 11682,
+        "count": 11846,
         "areas": {
-          "outside_areas": 10355,
+          "outside_areas": 10519,
           "ito": 466,
           "india_gate_kartavya_path": 214,
           "chandni_chowk_galis": 138,
@@ -6953,7 +7046,7 @@
           -3888.5
         ]
       },
-      "visibility": 7009,
+      "visibility": 7108,
       "sweep": true,
       "refs": [
         {
@@ -7004,22 +7097,23 @@
         }
       ],
       "usage": {
-        "count": 4101,
+        "count": 4327,
         "areas": {
-          "outside_areas": 3240,
+          "outside_areas": 3465,
           "india_gate_kartavya_path": 470,
-          "janpath": 360,
+          "janpath": 361,
           "cp_outer_circle": 27,
           "cp_inner_circle": 2,
-          "jantar_mantar": 2
+          "jantar_mantar": 1,
+          "ito": 1
         },
-        "tiles": 247,
+        "tiles": 254,
         "at": [
           -376.7,
           -1157.7
         ]
       },
-      "visibility": 2461,
+      "visibility": 2596,
       "sweep": false,
       "refs": []
     },
@@ -7042,12 +7136,12 @@
         }
       ],
       "usage": {
-        "count": 5527,
+        "count": 5779,
         "areas": {
-          "outside_areas": 4935,
-          "ito": 273,
+          "outside_areas": 5190,
+          "ito": 272,
           "chandni_chowk_galis": 94,
-          "janpath": 84,
+          "janpath": 82,
           "paharganj_station": 65,
           "chandni_chowk_main": 38,
           "gb_road_ajmeri_gate": 17,
@@ -7055,13 +7149,13 @@
           "cp_inner_circle": 9,
           "jantar_mantar": 1
         },
-        "tiles": 340,
+        "tiles": 344,
         "at": [
           -331.3,
           -1128.5
         ]
       },
-      "visibility": 3316,
+      "visibility": 3467,
       "sweep": false,
       "refs": []
     },
@@ -7084,21 +7178,21 @@
         }
       ],
       "usage": {
-        "count": 2593,
+        "count": 2775,
         "areas": {
-          "outside_areas": 2489,
+          "outside_areas": 2670,
           "india_gate_kartavya_path": 95,
           "cp_outer_circle": 5,
           "jantar_mantar": 3,
-          "janpath": 1
+          "janpath": 2
         },
-        "tiles": 243,
+        "tiles": 245,
         "at": [
           999.5,
           717.5
         ]
       },
-      "visibility": 1556,
+      "visibility": 1665,
       "sweep": false,
       "refs": []
     },
@@ -7121,19 +7215,20 @@
         }
       ],
       "usage": {
-        "count": 3416,
+        "count": 3414,
         "areas": {
-          "outside_areas": 2774,
-          "ito": 443,
-          "jantar_mantar": 199
+          "outside_areas": 2769,
+          "ito": 444,
+          "jantar_mantar": 199,
+          "janpath": 2
         },
-        "tiles": 180,
+        "tiles": 181,
         "at": [
           -741.5,
           -1001.5
         ]
       },
-      "visibility": 2050,
+      "visibility": 2048,
       "sweep": false,
       "refs": []
     },
@@ -7156,21 +7251,21 @@
         }
       ],
       "usage": {
-        "count": 1691,
+        "count": 2684,
         "areas": {
-          "outside_areas": 1622,
+          "outside_areas": 2614,
           "red_fort_surroundings": 39,
           "cp_outer_circle": 27,
-          "jantar_mantar": 2,
+          "jantar_mantar": 3,
           "ito": 1
         },
-        "tiles": 165,
+        "tiles": 194,
         "at": [
           -422.5,
           -2063.5
         ]
       },
-      "visibility": 1015,
+      "visibility": 1610,
       "sweep": false,
       "refs": []
     },
@@ -7193,19 +7288,19 @@
         }
       ],
       "usage": {
-        "count": 1643,
+        "count": 2315,
         "areas": {
-          "outside_areas": 1619,
+          "outside_areas": 2291,
           "cp_outer_circle": 16,
           "cp_inner_circle": 8
         },
-        "tiles": 146,
+        "tiles": 177,
         "at": [
           -355.5,
           -1575.5
         ]
       },
-      "visibility": 986,
+      "visibility": 1389,
       "sweep": false,
       "refs": []
     },
@@ -7228,20 +7323,18 @@
         }
       ],
       "usage": {
-        "count": 2510,
+        "count": 25,
         "areas": {
-          "outside_areas": 2485,
           "jantar_mantar": 22,
-          "janpath": 2,
-          "ito": 1
+          "outside_areas": 3
         },
-        "tiles": 177,
+        "tiles": 6,
         "at": [
           -705.5,
           -1220.5
         ]
       },
-      "visibility": 1506,
+      "visibility": 15,
       "sweep": false,
       "refs": []
     },
@@ -7264,9 +7357,9 @@
         }
       ],
       "usage": {
-        "count": 2366,
+        "count": 2343,
         "areas": {
-          "outside_areas": 2337,
+          "outside_areas": 2314,
           "red_fort_surroundings": 20,
           "gb_road_ajmeri_gate": 7,
           "ito": 2
@@ -7277,7 +7370,7 @@
           -2771.5
         ]
       },
-      "visibility": 1420,
+      "visibility": 1406,
       "sweep": false,
       "refs": []
     },
@@ -7300,9 +7393,9 @@
         }
       ],
       "usage": {
-        "count": 10581,
+        "count": 10580,
         "areas": {
-          "outside_areas": 9747,
+          "outside_areas": 9746,
           "ito": 248,
           "jantar_mantar": 127,
           "chandni_chowk_galis": 123,
@@ -7320,7 +7413,7 @@
           -1072.5
         ]
       },
-      "visibility": 6349,
+      "visibility": 6348,
       "sweep": false,
       "refs": []
     },
@@ -7343,9 +7436,9 @@
         }
       ],
       "usage": {
-        "count": 15017,
+        "count": 15015,
         "areas": {
-          "outside_areas": 13770,
+          "outside_areas": 13768,
           "ito": 339,
           "janpath": 254,
           "chandni_chowk_galis": 225,
@@ -7364,7 +7457,7 @@
           -3903.5
         ]
       },
-      "visibility": 9010,
+      "visibility": 9009,
       "sweep": true,
       "refs": [
         {
@@ -7406,9 +7499,9 @@
         }
       ],
       "usage": {
-        "count": 8280,
+        "count": 8287,
         "areas": {
-          "outside_areas": 7619,
+          "outside_areas": 7626,
           "chandni_chowk_galis": 217,
           "ito": 156,
           "janpath": 85,
@@ -7426,7 +7519,7 @@
           -3911.5
         ]
       },
-      "visibility": 4968,
+      "visibility": 4972,
       "sweep": false,
       "refs": []
     },
@@ -7449,9 +7542,9 @@
         }
       ],
       "usage": {
-        "count": 2703,
+        "count": 2702,
         "areas": {
-          "outside_areas": 2523,
+          "outside_areas": 2522,
           "ito": 46,
           "chandni_chowk_galis": 42,
           "janpath": 28,
@@ -7469,7 +7562,7 @@
           -1129.5
         ]
       },
-      "visibility": 1622,
+      "visibility": 1621,
       "sweep": false,
       "refs": []
     },
@@ -7994,6 +8087,540 @@
       "refs": []
     },
     {
+      "status": "present",
+      "variants": [],
+      "id": "barricade_water_red",
+      "name": "Red plastic water-filled road barrier",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/barricade_water_red.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 03, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.4,
+            0.5,
+            0.75,
+            0.78
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "bollard_striped",
+      "name": "Red and white striped footpath bollard",
+      "kind": "road_furniture",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/bollard_striped.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 8000,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 03, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0,
+            0.5,
+            0.35,
+            0.75
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 05, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.45,
+            0.55,
+            0.85,
+            0.78
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_bollard_octagonal",
+      "name": "Chandni Chowk carved octagonal sandstone bollard",
+      "kind": "road_furniture",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_bollard_octagonal.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 8000,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.62,
+            0.62,
+            0.92,
+            1
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 07, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0,
+            0.45,
+            0.5,
+            0.95
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_jaali_screen",
+      "name": "Red sandstone jaali screen",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_jaali_screen.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.5,
+            0.45,
+            0.82,
+            0.75
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_kiosk_sandstone",
+      "name": "Sandstone kiosk of the Chowk",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_kiosk_sandstone.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 03, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.72,
+            0.35,
+            0.95,
+            0.7
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 07, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.55,
+            0.3,
+            1,
+            0.75
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_lamp_heritage",
+      "name": "Chandni Chowk heritage double-arm lamp post with lantern heads",
+      "kind": "street_light",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_lamp_heritage.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 20000,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/01_sandstone_street_sisganj_day.jpg",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 01, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.1,
+            0.2,
+            0.34,
+            1
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/02_night_lit_street.jpg",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 02, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.3,
+            0.6,
+            0.6,
+            1
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_median_fence",
+      "name": "Green mesh fence of the planted median garden",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_median_fence.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 03, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.2,
+            0.6,
+            0.8,
+            1
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 06, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.35,
+            0.3,
+            0.75,
+            0.8
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_planter_terracotta",
+      "name": "Terracotta planter bowl and urn on a sandstone pedestal",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_planter_terracotta.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/09_2026-11-18_159.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 09, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.25,
+            0.62,
+            0.95,
+            1
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.7,
+            0.55,
+            0.92,
+            0.82
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "road_sign",
+      "name": "Road sign (direction board, no parking)",
+      "kind": "sign",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/road_sign.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 02, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.58,
+            0.3,
+            0.85,
+            0.58
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "veg_median_shrub",
+      "name": "Shrub of the planted median garden",
+      "kind": "vegetation",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/veg_median_shrub.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 1,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 03, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.2,
+            0.7,
+            0.75,
+            1
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "veg_planter_sapling",
+      "name": "Young tree in a Chowk planter",
+      "kind": "vegetation",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/veg_planter_sapling.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 1,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/09_2026-11-18_159.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 09, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.3,
+            0.3,
+            0.9,
+            0.75
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.78,
+            0.25,
+            1,
+            0.75
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
       "status": "missing",
       "variants": [],
       "id": "bus_stop",
@@ -8017,6 +8644,15 @@
           "author": "Biswarup Ganguly",
           "lic": "CC BY 3.0",
           "title": "Quest Mall AC Bus Shelter - Syed Amir Ali Avenue - Kolkata 2017-07-15 1575.JPG"
+        },
+        {
+          "file": "harness/design/reference/reality/bus_stop/05.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Bus_Shelter_-_National_Stadium_-_Mathura_Road_-_New_Delhi_2014-05-13_2741.JPG",
+          "date": "2014-05-13",
+          "basis": "exif",
+          "author": "Biswarup Ganguly",
+          "lic": "CC BY 3.0",
+          "title": "Bus Shelter - National Stadium - Mathura Road - New Delhi 2014-05-13 2741.JPG"
         }
       ]
     },
@@ -8069,7 +8705,17 @@
       },
       "visibility": 0,
       "sweep": false,
-      "refs": []
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/police_booth/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hyderabad_Traffic_Police_booth.jpg",
+          "date": "2025-01-27",
+          "basis": "exif",
+          "author": "Oleg Yunakov",
+          "lic": "CC BY-SA 4.0",
+          "title": "Hyderabad Traffic Police booth.jpg"
+        }
+      ]
     },
     {
       "status": "missing",
@@ -8086,7 +8732,17 @@
       },
       "visibility": 0,
       "sweep": false,
-      "refs": []
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/tea_stall/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:20191205_Sprzedawca_masala_czaj_w_Starym_Delhi_0604_6737.jpg",
+          "date": "2019-12-05",
+          "basis": "exif",
+          "author": "Jakub Hałun",
+          "lic": "CC BY-SA 4.0",
+          "title": "20191205 Sprzedawca masala czaj w Starym Delhi 0604 6737.jpg"
+        }
+      ]
     },
     {
       "status": "missing",
@@ -8120,24 +8776,17 @@
       },
       "visibility": 0,
       "sweep": false,
-      "refs": []
-    },
-    {
-      "status": "missing",
-      "variants": [],
-      "id": "road_sign",
-      "name": "Road sign (direction board, no parking)",
-      "kind": "sign",
-      "note": "Not drawn yet: only shop boards and plot stand boards.",
-      "defs": [],
-      "usage": {
-        "count": 0,
-        "areas": {},
-        "tiles": 0
-      },
-      "visibility": 0,
-      "sweep": false,
-      "refs": []
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/traffic_signal/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_07.jpg",
+          "date": "2022-08-30",
+          "basis": "exif",
+          "author": "Pinakpani",
+          "lic": "CC BY-SA 4.0",
+          "title": "Barakhamba Road in New Delhi 07.jpg"
+        }
+      ]
     }
   ]
 }

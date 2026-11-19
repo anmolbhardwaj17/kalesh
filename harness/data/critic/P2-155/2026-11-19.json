@@ -1,0 +1,343 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-155",
+  "commit": "3df9702b",
+  "sha": "3df9702b2cc2a83492f52b21cc031ac012704c21",
+  "date": "2026-11-19",
+  "hash": "4d0dbd6e82ea23ff",
+  "from": "harness/reports/critic/P2-155_round2_3df9702b.md",
+  "imported": "2026-11-18T23:57:29.341Z",
+  "recorded": [
+    "barricade_water_red",
+    "bollard_striped",
+    "cc_bollard_octagonal",
+    "cc_jaali_screen",
+    "cc_kiosk_sandstone",
+    "cc_lamp_heritage",
+    "cc_median_fence",
+    "cc_planter_terracotta",
+    "lamp_street_pole",
+    "plot_barricade",
+    "road_bollard",
+    "road_sign",
+    "veg_median_shrub",
+    "veg_planter_sapling",
+    "wall_railing"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "barricade_water_red",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "arch, slots and chevron panel now match SV 03, but only 5 short slots (photo has taller, more slots), no side hand holes, chair-back read",
+        "material": "red plastic has no moulded sheen or edge roundness, flat orange",
+        "wear": "dust gradient at the foot reads, but as a smooth fade not scuffs or tyre marks",
+        "detail": "label strip and chevrons are faint at 2 m",
+        "light": "matte, no spec on the plastic at golden hour"
+      },
+      "note": "Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes"
+    },
+    {
+      "id": "bollard_striped",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "dome too pointed (egg), photo is a squat round cap on a straight shaft",
+        "material": "painted concrete reads, paint too even",
+        "wear": "grime and chips at the cap, none at the foot where kerb dirt collects",
+        "detail": "one red band only, no moulded ring or flaking lines",
+        "light": "matte paint, no highlight on the dome at golden hour"
+      },
+      "note": "7.6. Close but under 8. Next: lower cap curve, second ring, dirt at the foot"
+    },
+    {
+      "id": "cc_bollard_octagonal",
+      "scores": {
+        "shape": 6.5,
+        "size": 8,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 8,
+        "light": 7,
+        "game": 8
+      },
+      "why": {
+        "shape": "stacked discs are soft and shallow, photo has chamfered octagon tiers, a pyramid tip on each base face",
+        "material": "sandstone tone matches the paving so it melts into it, no grain",
+        "wear": "clean, no dust or damp stain",
+        "detail": "star carving is a faint print, not carved depth",
+        "light": "no self shadow in the carved steps, flat in shade"
+      },
+      "note": "Next source: model the octagon chamfers and corner tips as real geometry and use a normal map for the star, from owner photo 05"
+    },
+    {
+      "id": "cc_jaali_screen",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 6.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "panel, posts and plinth read, but the lattice is regular circles and stars where photo 05 is organic floral scroll",
+        "material": "sandstone fine, flat across the panel",
+        "wear": "clean, no dust in the cut holes, no chipped edges",
+        "detail": "depth in the cut is good, pattern wrong",
+        "light": "cut holes throw no shadow patterns on the paving at this angle"
+      },
+      "note": "Next source: a floral jaali alpha cut from photo 05 as the mesh pattern; add dust and chips"
+    },
+    {
+      "id": "cc_kiosk_sandstone",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 8,
+        "wear": 8,
+        "detail": 8.5,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
+      "why": {
+        "shape": "cornice, canopy, sill, plinth bricks all read",
+        "material": "ribbed green shutter and sandstone courses are real material",
+        "wear": "rust chips on the shutter now sit in the ribs and near the sill, stone is clean",
+        "detail": "ribs, sill, plinth bricks, cornice"
+      },
+      "note": "PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes"
+    },
+    {
+      "id": "cc_lamp_heritage",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
+      "why": {
+        "shape": "curved twin arms and lantern domes good, photo shows hung lanterns on a fluted collar",
+        "material": "dark painted iron, flat, no rust",
+        "wear": "clean pole, no rust at the base or paint loss",
+        "detail": "ring collar only, no fluting or base ornament",
+        "light": "warm pool at night is right"
+      },
+      "note": "The close board frames the sky and shows no base, so the foot was judged on the sheet. Next: lantern shape from photo 02, base casting, paint wear"
+    },
+    {
+      "id": "cc_median_fence",
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7.5,
+        "detail": 8,
+        "mounting": 8.5,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "posted mesh bays round a kerbed oval, mesh sags between posts, same as photos 03 and 06",
+        "material": "kerb and mesh good",
+        "wear": "kerb is too clean, no dust on the soil",
+        "detail": "bevel step on the kerb, post tops, sag",
+        "mounting": "kerb sits on the paving",
+        "light": "mesh shadow is thin at golden hour"
+      },
+      "note": "PASS 8.0. Polish: darker soil and dust on the kerb, denser shrubs inside"
+    },
+    {
+      "id": "cc_planter_terracotta",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "bowl with lip band on a pedestal",
+        "material": "terracotta glow is smooth, no pitting",
+        "wear": "clean, no salt bloom or chips as in photo 09",
+        "detail": "soil is a flat pale disc with white dots",
+        "light": "very dark inside the bowl at night, no bounce"
+      },
+      "note": "7.7. Next: salt bloom and chips on the rim, darker soil with litter"
+    },
+    {
+      "id": "lamp_street_pole",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "tapered octagonal pole and base shroud read, feeder box visible; head only seen small (15 m), the close board shows no head",
+        "material": "weathered grey steel, no paint layer or rust streaks",
+        "wear": "weathered steel and strap read",
+        "detail": "head detail not visible at the sheet size",
+        "light": "no readable lamp glow on the head at night"
+      },
+      "note": "7.7. Close board frames the pole shaft only: ask for a head close shot. Next: head with LED bar, rust at the base"
+    },
+    {
+      "id": "plot_barricade",
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7,
+        "detail": 8.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 9
+      },
+      "why": {
+        "shape": "folding police barricade with feet",
+        "material": "painted steel with chips",
+        "wear": "yellow is clean, real ones are dusty and bent",
+        "detail": "bilingual Delhi Police board, hazard stripes",
+        "light": "no glow or reflective sheeting at night"
+      },
+      "note": "PASS 8.06. Raise wear: dust, bent bars and scrapes on the next pass"
+    },
+    {
+      "id": "road_bollard",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 8.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "steel pipe with two white bands",
+        "material": "brushed steel reads",
+        "wear": "no scuffs, rust at the base bolts or road dirt",
+        "detail": "base plate bolts only",
+        "light": "no reflective band catching the lamp at night",
+        "game": "the reference photo does not show this bollard, so Delhi match is weak"
+      },
+      "note": "7.5. Next: a dated photo of a real steel bollard"
+    },
+    {
+      "id": "road_sign",
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7,
+        "detail": 9,
+        "mounting": 8.5,
+        "light": 8,
+        "game": 9
+      },
+      "why": {
+        "shape": "arrow board and two posts, same as SV 02",
+        "wear": "board is clean, real ones are dusty with stickers",
+        "detail": "four scripts, arrow, post clamps"
+      },
+      "note": "PASS 8.3"
+    },
+    {
+      "id": "veg_median_shrub",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 8,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "three round balls, too even, photo is a dense low mass",
+        "material": "leaf scan reads, balls are pale",
+        "wear": "no dust and no dead leaves",
+        "detail": "leaf layer is uniform, no flowers or dry twigs",
+        "mounting": "kerb is a bare rim",
+        "game": "a plain bed shape, not the netted garden of the photo"
+      },
+      "note": "7.6. Next: denser, irregular mass, darker leaf, fill the bed"
+    },
+    {
+      "id": "veg_planter_sapling",
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7,
+        "detail": 8.5,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
+      "why": {
+        "shape": "real leaf scan on a trunk in a bowl",
+        "wear": "pot and soil clean, soil is a pale disc"
+      },
+      "note": "PASS 8.0"
+    },
+    {
+      "id": "wall_railing",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "red oxide bars on a flange post and plinth",
+        "material": "iron reads, plinth is plain",
+        "wear": "rust streak on plinth, bars clean",
+        "detail": "spear tips are not in SV 02, which has flat tops, and the plinth has no relief",
+        "light": "no sheen on the bars at golden hour"
+      },
+      "note": "7.8. Next: flat bar tops, plinth coping and relief, dust at the foot"
+    }
+  ]
+}

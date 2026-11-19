@@ -18,6 +18,30 @@
   ],
   "areas": [
     {
+      "path": "game/world/props/",
+      "scenarios": [
+        "props_material_audit"
+      ]
+    },
+    {
+      "path": "game/scenes/props/",
+      "scenarios": [
+        "props_material_audit"
+      ]
+    },
+    {
+      "path": "game/assets/library/",
+      "scenarios": [
+        "props_material_audit"
+      ]
+    },
+    {
+      "path": "game/data/props_street.json",
+      "scenarios": [
+        "props_material_audit"
+      ]
+    },
+    {
       "path": "game/camera/fly_",
       "scenarios": [
         "fly_mode"

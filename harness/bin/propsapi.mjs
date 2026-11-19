@@ -20,7 +20,7 @@
 //                                or harness/reports only
 import fs from 'node:fs';
 import path from 'node:path';
-import { rows, coverage, redoRequest, openRequests, allRequests, readJSONL, appendJSONL, countedPass, meetsBar, scorerOf, counts } from '../../tools/reality/scores.mjs';
+import { rows, coverage, redoRequest, openRequests, allRequests, readJSONL, appendJSONL, countedPass, meetsBar, scorerOf, counts, viewClasses, barOf } from '../../tools/reality/scores.mjs';
 import { DAY_VIEWS, NIGHT_VIEWS } from '../../tools/reality/jobs.mjs';
 import { recordOwnerScore } from '../../tools/reality/rescore.mjs';
 
@@ -129,12 +129,14 @@ export function propsData(root) {
     const k = libById.get(id);
     return k ? { class: k.class, source: k.source, licence: k.licence || null, sourceUrl: k.sourceUrl || null, files: k.files || [], state: k.state, stateReason: k.stateReason || [], budget: k.spec?.budget || null, tris: k.spec?.tris || null, breakable: !!k.breakable, scorer: k.score?.scorer || null, verified: !!k.score?.verified } : null;
   };
+  // the view class of each kind (road 7.5, walkup 8; owner 2026-11-19): the bar its score is read under
+  const views = viewClasses(library);
   const has = (rel) => !!findIn(repRoots, rel);
   const allRoots = reportRoots(root, '.');
-  const list = rows(catalog, scores, open).map((r) => {
+  const list = rows(catalog, scores, open, views).map((r) => {
     const e = byId.get(r.id) || {};
     const rec = recs.get(r.id) || null;
-    const shots = [...DAY_VIEWS.map((v) => `shots/${r.id}__${v}.png`), ...NIGHT_VIEWS.map((v) => `shots/${r.id}__${v}_night.png`)].filter(has);
+    const shots = [...[...DAY_VIEWS, 'close_head'].map((v) => `shots/${r.id}__${v}.png`), ...NIGHT_VIEWS.map((v) => `shots/${r.id}__${v}_night.png`)].filter(has);
     const sheet = has(`${r.id}.jpg`) ? `${r.id}.jpg` : null;
     const src = (f) => (f.startsWith('harness/design/reference/reality/') ? `/realityref/${f.slice('harness/design/reference/reality/'.length)}` : /^harness\/(design|reports)\//.test(f) ? `/propfile/${f}` : null);
     const photos = (refs[r.id] || e.refs || []).map((p) => ({ ...p, src: src(p.file) }));
@@ -153,7 +155,7 @@ export function propsData(root) {
       defs: e.defs || [],
       catalogNote: e.note || null,
       // P2-137: who scored it; only a critic, judge or owner score counts (verified), a builder score shows unverified
-      score: rec?.scores ? { scores: rec.scores, average: rec.average, pass: countedPass(rec), meets: meetsBar(rec), scorer: scorerOf(rec), verified: counts(rec), by: rec.by, date: rec.date, notes: rec.notes, round: rec.round || 1, extra: rec.extra || null } : null,
+      score: rec?.scores ? { scores: rec.scores, average: rec.average, view: views.get(r.id) || null, bar: barOf(views.get(r.id)).average, pass: countedPass(rec, views.get(r.id)), meets: meetsBar(rec, views.get(r.id)), scorer: scorerOf(rec), verified: counts(rec), by: rec.by, date: rec.date, notes: rec.notes, round: rec.round || 1, extra: rec.extra || null } : null,
       sheet, otherSheet, shots, photos,
       requests: requests.slice(-5),
       changed,
@@ -171,7 +173,7 @@ export function propsData(root) {
   const libState = library ? (library.kinds || []).reduce((a, k) => ((a[k.state] = (a[k.state] || 0) + 1), a), { placeholder: 0, candidate: 0, approved: 0 }) : null;
   const intakes = list.filter((r) => r.intake);
   const intake = { reports: intakes.length, passed: intakes.filter((r) => r.intake.ok).length, refused: intakes.filter((r) => !r.intake.ok).length, candidates: intakes.filter((r) => r.intake.candidate).length };
-  return { generated: catalog.generated || null, coverage: coverage(catalog, scores, open), intake, library: library ? { count: library.kinds.length, generated: library.generated || null, state: libState } : null, open: open.length, kinds: catalog.kinds || {}, order: { latest: latestOrder(list) }, rows: list };
+  return { generated: catalog.generated || null, coverage: coverage(catalog, scores, open, views), intake, library: library ? { count: library.kinds.length, generated: library.generated || null, state: libState } : null, open: open.length, kinds: catalog.kinds || {}, order: { latest: latestOrder(list) }, rows: list };
 }
 
 /** An object kind the page may mark or score: in the reality catalog, the scores file or the asset library. */
@@ -231,7 +233,8 @@ export function propsHandler(root, dashDir) {
       const scoresFile = path.join(root, 'harness', 'data', 'reality_scores.json');
       const data = readJ(scoresFile, { objects: [] });
       let rec;
-      try { rec = recordOwnerScore(data, id, b.scores || {}, { note: b.note }); } catch (e) { send(res, 400, { error: e.message }); return true; }
+      const view = viewClasses(readJ(path.join(root, 'harness', 'data', 'asset_library.json'), { kinds: [] })).get(id) || null;
+      try { rec = recordOwnerScore(data, id, b.scores || {}, { note: b.note, view }); } catch (e) { send(res, 400, { error: e.message }); return true; }
       fs.writeFileSync(scoresFile, JSON.stringify(data, null, 2) + '\n');
       fs.mkdirSync(path.dirname(redoFile), { recursive: true });
       appendJSONL(redoFile, { ...redoRequest(id, rec.notes, 'owner'), kind: 'score', done: true, scores: rec.scores, average: rec.average });

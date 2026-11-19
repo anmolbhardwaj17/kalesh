@@ -1,0 +1,31 @@
+{
+  "kind": "veg_planter_sapling",
+  "class": "organic",
+  "original": "veg_planter_sapling.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "cc0_library",
+  "licence": "CC0-1.0",
+  "sourceUrl": "https://polyhaven.com/a/pachira_aquatica_01",
+  "author": "Rob Tuytel (scan), Rico Cilliers (model)",
+  "files": [
+    "game/assets/library/veg_planter_sapling/veg_planter_sapling.glb"
+  ],
+  "sha256": "750a82695c74947929085d951c1bf4754da8f2c0d2e17b5732ca29171b974d8d",
+  "measured": {
+    "tris": [
+      5440,
+      1892,
+      4
+    ],
+    "texelDensity": 1258,
+    "materials": [
+      "bark_scan",
+      "foliage_scan"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-11-18T19:14:23.158Z",
+  "report": "harness/reports/intake/veg_planter_sapling.json"
+}

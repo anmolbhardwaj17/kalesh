@@ -10,6 +10,19 @@ export const LINE_TEXT = {
 /** Pass: average 8 or more and no line under 6. */
 export const PASS_AVG = 8;
 export const PASS_MIN = 6;
+/** The bar by how close the player gets to a kind (owner 2026-11-19, decisions.md "Prop bar by how close the player
+ * gets"): a kind seen mostly from the road passes at an average of 7.5, a walk-up kind keeps 8; no line under 6 for
+ * both. The class is the kind's `view` in the asset library (harness/data/asset_library.json), never chosen per score;
+ * a kind with no class keeps the walk-up bar. */
+export const VIEW_CLASSES = ['road', 'walkup'];
+export const VIEW_BARS = { road: { average: 7.5, min: PASS_MIN }, walkup: { average: PASS_AVG, min: PASS_MIN } };
+export const barOf = (view) => VIEW_BARS[view] || VIEW_BARS.walkup;
+/** id -> view class from the asset library data ({kinds: [{id, view}]}); kinds with no class are left out. */
+export function viewClasses(lib) {
+  return new Map((lib?.kinds || []).filter((k) => VIEW_CLASSES.includes(k.view)).map((k) => [k.id, k.view]));
+}
+/** The view class of a record: the one given (from the library), else none (the walk-up bar). */
+const viewOf = (rec, view) => (VIEW_CLASSES.includes(view) ? view : null);
 export const STATUSES = ['ok', 'unverified', 'redo', 'in_progress', 'not_scored', 'missing'];
 
 /** P2-137 (system audit S8, S17): who gave a score. Only an independent scorer counts for pass and for placement: the
@@ -30,23 +43,30 @@ export function scorerOf(rec) {
 }
 /** True when the record's scorer is one whose score counts (critic, judge, owner). */
 export const counts = (rec) => COUNTING.has(scorerOf(rec));
-/** The numbers meet the bar (average 8, no line under 6), whoever gave them. */
-export function meetsBar(rec) {
+/** The numbers meet the bar of the kind's view class (`view`: road 7.5, walk-up or none 8; no line under 6), whoever
+ * gave them. A full score set is always judged again under the class (a stored `meets` is only read for records
+ * without one), so a class change re-reads every score. */
+export function meetsBar(rec, view = null) {
   if (!rec) return false;
+  if (rec.scores && LINES.every((l) => typeof rec.scores[l] === 'number')) return judge(rec.scores, viewOf(rec, view)).pass;
   if (typeof rec.meets === 'boolean') return rec.meets;
-  if (rec.scores && LINES.every((l) => typeof rec.scores[l] === 'number')) return judge(rec.scores).pass;
   return !!rec.pass;
 }
-/** A pass that counts: the bar is met and the scorer is independent. */
-export const countedPass = (rec) => meetsBar(rec) && counts(rec);
-/** Writes scorer, verified, meets and the counted pass on a record (old records gain them; idempotent). */
-export function normalizeRecord(rec) {
+/** A pass that counts: the bar of its view class is met and the scorer is independent. */
+export const countedPass = (rec, view = null) => meetsBar(rec, view) && counts(rec);
+/** Writes scorer, verified, view, meets and the counted pass on a record under its view class (old records gain them;
+ * idempotent). */
+export function normalizeRecord(rec, view = null) {
   if (!rec || rec.average == null) return rec;
-  const meets = meetsBar(rec);
+  const v = viewOf(rec, view);
+  const meets = meetsBar(rec, v);
   rec.scorer = scorerOf(rec);
   rec.verified = COUNTING.has(rec.scorer);
+  if (v) rec.view = v; else delete rec.view;
   rec.meets = meets;
   rec.pass = meets && rec.verified;
+  // a status the score set (not one set by hand with setStatus) follows the bar of its class
+  if (!rec.statusByHand && ['redo', 'ok', 'unverified'].includes(rec.status)) rec.status = !meets ? 'redo' : rec.verified ? 'ok' : 'unverified';
   return rec;
 }
 
@@ -61,13 +81,14 @@ export function checkScores(scores) {
   return bad;
 }
 
-/** Average (one decimal), the lowest line and pass. */
-export function judge(scores) {
+/** Average (two decimals), the lowest line and pass under the bar of the view class (none: the walk-up bar, 8). */
+export function judge(scores, view = null) {
+  const bar = barOf(view);
   const vals = LINES.map((l) => Number(scores[l]));
   const average = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 100) / 100;
   const min = Math.min(...vals);
-  const low = LINES.filter((l) => Number(scores[l]) < PASS_MIN);
-  return { average, min, low, pass: average >= PASS_AVG && min >= PASS_MIN };
+  const low = LINES.filter((l) => Number(scores[l]) < bar.min);
+  return { average, min, low, bar: bar.average, pass: average >= bar.average && min >= bar.min };
 }
 
 /** Adds or replaces the score of one object in the scores file data ({objects: [...]}); the previous score goes to
@@ -83,7 +104,8 @@ export function applyScore(data, id, scores, meta = {}) {
   data.objects ||= [];
   const i = data.objects.findIndex((o) => o.id === id);
   const prev = i >= 0 ? data.objects[i] : null;
-  const j = judge(scores);
+  const view = viewOf(null, meta.view);
+  const j = judge(scores, view);
   const verified = COUNTING.has(scorer);
   const rec = {
     id,
@@ -97,6 +119,7 @@ export function applyScore(data, id, scores, meta = {}) {
     sheet: meta.sheet ?? prev?.sheet ?? `harness/reports/reality/${id}.jpg`,
     refs: meta.refs ?? prev?.refs ?? [],
     scores: Object.fromEntries(LINES.map((l) => [l, Number(scores[l])])),
+    ...(view ? { view } : {}),
     ...(meta.extra ? { extra: meta.extra } : {}),
     ...(meta.why ? { why: meta.why } : {}),
     average: j.average,
@@ -106,8 +129,8 @@ export function applyScore(data, id, scores, meta = {}) {
     // a new score ends a fix round: in_progress drops; redo stays only while it does not meet the bar; a self score
     // that meets it waits for an independent scorer (unverified)
     status: !j.pass ? 'redo' : verified ? 'ok' : 'unverified',
-    round: prev ? (prev.round || 1) + (prev.average == null || meetsBar(prev) ? 0 : 1) : 1,
-    history: [...(prev?.history || []), ...(prev && prev.average != null ? [{ date: prev.date, scorer: scorerOf(prev), by: prev.by, average: prev.average, pass: countedPass(prev), scores: prev.scores }] : [])].slice(-6),
+    round: prev ? (prev.round || 1) + (prev.average == null || meetsBar(prev, view) ? 0 : 1) : 1,
+    history: [...(prev?.history || []), ...(prev && prev.average != null ? [{ date: prev.date, scorer: scorerOf(prev), by: prev.by, average: prev.average, pass: countedPass(prev, view), scores: prev.scores }] : [])].slice(-6),
   };
   if (i >= 0) data.objects[i] = rec; else data.objects.push(rec);
   return rec;
@@ -120,6 +143,7 @@ export function setStatus(data, id, status, note) {
   let rec = data.objects.find((o) => o.id === id);
   if (!rec) { rec = { id, scores: null, average: null, pass: null }; data.objects.push(rec); }
   rec.status = status;
+  rec.statusByHand = true;
   if (note) rec.notes = note;
   return rec;
 }
@@ -127,26 +151,28 @@ export function setStatus(data, id, status, note) {
 /** The status of a catalog entry: missing (the game does not draw it), in_progress, redo (below the bar, or the owner
  * asked for a redo after its last score), unverified (a self score meets the bar; no independent scorer yet), ok (an
  * independent scorer passed it), not_scored. */
-export function statusOf(entry, rec, redoReqs = []) {
+export function statusOf(entry, rec, redoReqs = [], view = null) {
   if (entry?.status === 'missing') return 'missing';
   const asked = redoReqs.filter((r) => r.id === (entry?.id ?? rec?.id) && !r.done);
   if (rec?.status === 'in_progress') return 'in_progress';
   if (asked.some((r) => !rec?.date || r.ts.slice(0, 10) >= rec.date)) return 'redo';
   if (!rec || rec.average == null) return rec?.status === 'redo' ? 'redo' : 'not_scored';
-  if (rec.status === 'redo' || !meetsBar(rec)) return 'redo';
+  const meets = meetsBar(rec, view);
+  // a redo the score set lapses when the class's bar is met (a class read after the score); a redo by hand stays
+  if ((rec.status === 'redo' && rec.statusByHand) || !meets) return 'redo';
   return counts(rec) ? 'ok' : 'unverified';
 }
 
 /** Rows for the list: every catalog entry with its score and status, worst first (scored by average, then the
  * unscored by visibility, missing last). */
-export function rows(catalog, data, redoReqs = []) {
+export function rows(catalog, data, redoReqs = [], views = new Map()) {
   const byId = new Map((data.objects || []).map((o) => [o.id, o]));
   const out = (catalog.entries || []).map((e) => {
     const rec = byId.get(e.id) || null;
-    return { id: e.id, name: e.name, kind: e.kind, status: statusOf(e, rec, redoReqs), average: rec?.average ?? null, min: rec?.scores ? Math.min(...LINES.map((l) => rec.scores[l])) : null, ...scorerFields(rec), usage: e.usage?.count ?? null, visibility: e.visibility ?? 0, note: rec?.notes || e.note || '', sheet: rec?.sheet || null };
+    return { id: e.id, name: e.name, kind: e.kind, status: statusOf(e, rec, redoReqs, views.get(e.id)), view: views.get(e.id) || null, bar: barOf(views.get(e.id)).average, average: rec?.average ?? null, min: rec?.scores ? Math.min(...LINES.map((l) => rec.scores[l])) : null, ...scorerFields(rec), usage: e.usage?.count ?? null, visibility: e.visibility ?? 0, note: rec?.notes || e.note || '', sheet: rec?.sheet || null };
   });
   // scored objects that are not (or no longer) in the catalog still show (tunnel and road surface scores)
-  for (const rec of data.objects || []) if (!out.some((r) => r.id === rec.id)) out.push({ id: rec.id, name: rec.id.replace(/_/g, ' '), kind: 'surface', status: statusOf(null, rec, redoReqs), average: rec.average ?? null, min: rec.scores ? Math.min(...LINES.map((l) => rec.scores[l])) : null, ...scorerFields(rec), usage: null, visibility: 0, note: rec.notes || '', sheet: rec.sheet || null });
+  for (const rec of data.objects || []) if (!out.some((r) => r.id === rec.id)) out.push({ id: rec.id, name: rec.id.replace(/_/g, ' '), kind: 'surface', status: statusOf(null, rec, redoReqs, views.get(rec.id)), view: views.get(rec.id) || null, bar: barOf(views.get(rec.id)).average, average: rec.average ?? null, min: rec.scores ? Math.min(...LINES.map((l) => rec.scores[l])) : null, ...scorerFields(rec), usage: null, visibility: 0, note: rec.notes || '', sheet: rec.sheet || null });
   const rank = (r) => (r.status === 'missing' ? 3 : r.average == null ? 2 : 1);
   return out.sort((a, b) => rank(a) - rank(b) || (a.average ?? 0) - (b.average ?? 0) || (a.min ?? 0) - (b.min ?? 0) || b.visibility - a.visibility);
 }
@@ -159,8 +185,8 @@ function scorerFields(rec) {
 
 /** Coverage: how many catalog entries are scored, pass, fail, missing; the share of the sweep that is scored; and the
  * scores per scorer (all scores, surfaces too) with how many of them count. */
-export function coverage(catalog, data, redoReqs = []) {
-  const all = rows(catalog, data, redoReqs);
+export function coverage(catalog, data, redoReqs = [], views = new Map()) {
+  const all = rows(catalog, data, redoReqs, views);
   const r = all.filter((x) => x.kind !== 'surface');
   const c = { total: r.length, scored: 0, ok: 0, unverified: 0, redo: 0, in_progress: 0, not_scored: 0, missing: 0 };
   for (const x of r) { c[x.status]++; if (x.average != null) c.scored++; }

@@ -1,0 +1,30 @@
+{
+  "kind": "cc_kiosk_sandstone",
+  "class": "hard_surface",
+  "original": "cc_kiosk_sandstone.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/cc_kiosk_sandstone/cc_kiosk_sandstone.glb"
+  ],
+  "sha256": "4891393d95e19d3ecd529e2a27738e22c580712ce3a7cba12f57a17b75a1cae5",
+  "measured": {
+    "tris": [
+      1146,
+      156,
+      116
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "kit_stone",
+      "metal_painted"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-18T22:51:39.213Z",
+  "report": "harness/reports/intake/cc_kiosk_sandstone.json"
+}

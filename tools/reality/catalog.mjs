@@ -300,6 +300,23 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
     add({ id: `char_${who}`, name: `Lead character: ${who}`, kind: 'character', defs: [{ file: `game/characters/rig/${f}`, line: 1, symbol: 'scene' }], usage: { count: 1, areas: {}, tiles: 0, runtime: 'the player' } });
   }
 
+  // ---- library props (P2-155): every kind the asset intake put in game/assets/library/<kind>/ (its model, its kind
+  // script in game/world/props/kinds/). A kind the code already drew elsewhere keeps its entry and gains the library
+  // definition (the city keeps its old mesh until P2-149 moves the placements onto the library).
+  const libDir = G('assets/library');
+  const assetLib = readJ(path.join(root, 'harness', 'data', 'asset_library.json'), { kinds: [] });
+  if (fs.existsSync(libDir)) {
+    for (const id of fs.readdirSync(libDir).filter((d) => fs.existsSync(path.join(libDir, d, 'asset.json'))).sort()) {
+      const k = (assetLib.kinds || []).find((x) => x.id === id) || {};
+      const script = fs.existsSync(G(`world/props/kinds/${id}.gd`)) ? `game/world/props/kinds/${id}.gd` : null;
+      const def = { file: script || `game/assets/library/${id}/${id}.glb`, line: 1, symbol: 'library kind (P2-155)' };
+      const old = entries.find((e) => e.id === id);
+      if (old && old.status !== 'missing') { old.defs = [...(old.defs || []), def]; continue; }
+      if (old) entries.splice(entries.indexOf(old), 1);
+      add({ id, name: k.name || pretty(id), kind: k.catalogKind || (k.class === 'organic' ? 'vegetation' : 'street_prop'), defs: [def], usage: { count: 1, areas: {}, tiles: 0, runtime: 'the props test street (scene props, P2-155); placed in the golden street by P2-160' } });
+    }
+  }
+
   // ---- planned kinds the game does not draw yet
   for (const p of PLANNED) if (!entries.some((e) => e.id === p.id)) add({ ...p, status: 'missing', defs: [], usage: { count: 0, areas: {}, tiles: 0 } });
 

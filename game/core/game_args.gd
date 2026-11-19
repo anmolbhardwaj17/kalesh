@@ -46,6 +46,8 @@ const SCENES := {
 	"landmarks": "res://scenes/standin/landmarks.tscn",
 	"areas": "res://scenes/standin/areas.tscn",
 	"course": "res://scenes/course/course.tscn",
+	# P2-155: the props test street (one of each asset library prop kind)
+	"props": "res://scenes/props/props_street.tscn",
 }
 
 ## The scene that streams the pilot city without a --tiles arg, and the tile set it takes then (CITY_TILES_FALLBACK when

@@ -14,7 +14,8 @@
 //  3. Clean or not: a number is clean when every load read around it was at or under the limit and the reference ratio was
 //     at or under `maxRefRatio`. A number that is not clean never passes and never fails a budget: it is printed as "not
 //     judged", and a phase gate reruns it (gatecheck.mjs).
-//  4. A/B costs: the median of 8 alternating pairs with the single largest pair dropped, printed with its spread.
+//  4. A/B costs: the median of 8 alternating pairs with the single largest pair dropped, printed with its spread. Kept
+//     pairs that spread wider than the budget (and are not all over it) make the number not clean (P2-155 round 3).
 // Pure maths and the wait loop here (perfwindow.test.mjs); verify.mjs and godotdriver.mjs (window.__perfWindow for page
 // scripts) use them.
 import fs from 'node:fs';
@@ -108,7 +109,7 @@ export function refRatio(refMs, quietMs) {
  * slowest reading), `quietRefMs` its quiet value. Returns {clean, limit, loadMax, refMs, quietRefMs, ratio, reasons}.
  * No load reading at all is not clean. A missing quiet reference leaves the ratio unjudged (the reason says so).
  */
-export function windowVerdict({ loads = [], limit = PERF_WINDOW_DEFAULTS.quietLoad, refMs = null, quietRefMs = null, maxRefRatio = PERF_WINDOW_DEFAULTS.maxRefRatio } = {}) {
+export function windowVerdict({ loads = [], limit = PERF_WINDOW_DEFAULTS.quietLoad, refMs = null, quietRefMs = null, maxRefRatio = PERF_WINDOW_DEFAULTS.maxRefRatio, spread = null, minMs = null, budget = null } = {}) {
   const ls = (loads || []).filter(num);
   const loadMax = ls.length ? Math.max(...ls) : null;
   const ratio = refRatio(refMs, quietRefMs);
@@ -118,6 +119,11 @@ export function windowVerdict({ loads = [], limit = PERF_WINDOW_DEFAULTS.quietLo
   else if (loadMax > limit) reasons.push(`load ${loadMax.toFixed(1)} over the quiet limit ${limit}`);
   if (ratio != null && ratio > maxRefRatio) reasons.push(`reference frame ${refMs.toFixed(2)} ms is x${ratio.toFixed(2)} its quiet ${quietRefMs.toFixed(2)} ms (limit x${maxRefRatio}): the GPU is shared`);
   if (ratio == null && num(refMs)) notes.push('no quiet reference value for this driver: ratio not judged');
+  // P2-155 round 3: pairs that spread wider than the budget measure the machine, not the scene (the round 2 verifier
+  // read 0.44 and 0.51 ms of a 0.3 ms budget at spreads of 0.61 and 2.18 ms, with the reference at x1.18; the same
+  // commit reads 0.11 and 0.04 ms at spreads of 0.09 and 0.12 in a quiet run). Unless every kept pair is over the budget
+  // (a sure fail), such a number is not judged.
+  if (num(spread) && num(budget) && spread > budget && !(num(minMs) && minMs > budget)) reasons.push(`the pairs spread ${spread.toFixed(2)} ms, wider than the budget ${budget} ms: the GPU is noisy`);
   return { clean: reasons.length === 0, limit, loadMax: r2(loadMax), refMs: r3(refMs), quietRefMs: r3(quietRefMs), ratio, maxRefRatio, reasons, notes };
 }
 

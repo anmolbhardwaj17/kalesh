@@ -1,0 +1,233 @@
+{
+ "_doc": "The props test street (P2-155, game/scenes/props/props_street.gd builds it; harness/verify/scripts/props_street.js shoots it; tools/assets/props_jobs.mjs makes its camera jobs from this file). A Chowk walk of red sandstone flags raised 15 cm on a sandstone kerb, a road south of it, a fort-side sandstone precinct wall north of it, open ground round it. One of each library kind stands on the walk 3 m back from the kerb, its front (-Z of the kind) turned to the road (yaw 180: facing +Z, south, into the afternoon sun), the kit reference figure (1.74 m) beside it. Metres: x east, z south, y up; `at` is [x, z] on the walk top, `size` [width, height] frames the shots. `closeLook` (optional): the height the close view looks at (a board overhead). `head` (optional, a lamp): the height of its head; the close view then frames the foot at 1.5 to 3 m and a second close view (`close_head`) frames the head from 2.5 m at its own height.",
+ "walk": {
+  "top": 0.15,
+  "z": [
+   -9.0,
+   4.0
+  ],
+  "x": [
+   -30.0,
+   140.0
+  ]
+ },
+ "kerb": {
+  "z": [
+   4.0,
+   4.3
+  ]
+ },
+ "road": {
+  "z": [
+   4.3,
+   14.0
+  ]
+ },
+ "wall": {
+  "z": [
+   -9.5,
+   -9.0
+  ],
+  "height": 3.0
+ },
+ "figure": {
+  "offset": [
+   1.25,
+   0.0
+  ],
+  "yaw": 200
+ },
+ "items": [
+  {
+   "id": "cc_bollard_octagonal",
+   "at": [
+    0.0,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    0.33,
+    0.75
+   ]
+  },
+  {
+   "id": "cc_jaali_screen",
+   "at": [
+    7.0,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    1.3,
+    1.25
+   ]
+  },
+  {
+   "id": "cc_planter_terracotta",
+   "at": [
+    14.0,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    1.1,
+    0.77
+   ]
+  },
+  {
+   "id": "veg_planter_sapling",
+   "at": [
+    21.0,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    1.2,
+    2.9
+   ]
+  },
+  {
+   "id": "cc_median_fence",
+   "at": [
+    28.0,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    4.4,
+    1.05
+   ],
+   "close": 2.6
+  },
+  {
+   "id": "veg_median_shrub",
+   "at": [
+    35.0,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    2.0,
+    0.95
+   ]
+  },
+  {
+   "id": "cc_lamp_heritage",
+   "at": [
+    42.0,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    1.9,
+    4.5
+   ],
+   "head": 3.75
+  },
+  {
+   "id": "cc_kiosk_sandstone",
+   "at": [
+    49.0,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    2.2,
+    2.6
+   ]
+  },
+  {
+   "id": "bollard_striped",
+   "at": [
+    56.2,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    0.22,
+    0.75
+   ]
+  },
+  {
+   "id": "road_bollard",
+   "at": [
+    63.2,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    0.26,
+    0.9
+   ]
+  },
+  {
+   "id": "plot_barricade",
+   "at": [
+    70.2,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    2.0,
+    1.1
+   ]
+  },
+  {
+   "id": "barricade_water_red",
+   "at": [
+    77.2,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    1.04,
+    1.15
+   ]
+  },
+  {
+   "id": "lamp_street_pole",
+   "at": [
+    84.2,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    3.6,
+    9.4
+   ],
+   "head": 9.0
+  },
+  {
+   "id": "wall_railing",
+   "at": [
+    92.3,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    2.4,
+    1.65
+   ]
+  },
+  {
+   "id": "road_sign",
+   "at": [
+    99.7,
+    1.0
+   ],
+   "yaw": 180,
+   "size": [
+    1.8,
+    2.95
+   ],
+   "closeLook": 2.3
+  }
+ ],
+ "context": {
+  "id": "cc_lamp_heritage",
+  "z": -5.5,
+  "from": -24.0,
+  "every": 16.0,
+  "_doc": "the walk's own lamps (the Chowk has a heritage lamp every 15 to 20 m): context and the night light of every prop; drawn as context_* nodes, so the props cost A/B (layers props_*) leaves them on"
+ }
+}
