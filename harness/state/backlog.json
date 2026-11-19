@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:41:19.457Z",
+  "updated": "2026-11-19T22:44:16.074Z",
   "phases": [
     {
       "id": "P0",
@@ -13599,8 +13599,8 @@
     {
       "id": "P2-290",
       "phase": "P2",
-      "title": "Props to the bar after P2-156: overhead cables, electric pole, billboard scaffold (and the parked bike stand-in)",
-      "desc": "Critic at 194709fb (harness/reports/critic/P2-156_194709fb.md): kit_cables 7.38 (2 or 3 more bundles, taps down to a shopfront, taped joints, a hanging coil or kite string, wire sheen and dust), electric_pole 7.38 (a cross arm with three insulators and a cable bundle off it, a meter box with taped ends, more posters), billboard_scaffold 7.25 (its photos are Bishnupur, West Bengal: replace with a dated Delhi hoarding photo first, then a lit face or lamp glow at night). Wear is 7 on most passing kinds and night close boards are dark: a light source pass. parked_moto stays a stand-in until the owner's Splendor model. Bar 7.5, Delhi or NCR references only.",
+      "title": "Props to the bar after P2-156: electric pole and billboard scaffold",
+      "desc": "Critic at 194709fb (harness/reports/critic/P2-156_194709fb.md): electric_pole 7.38 (a cross arm with three insulators and a cable bundle off it, a meter box with taped ends, more posters), billboard_scaffold 7.25 (its photos are Bishnupur, West Bengal: replace with a dated Delhi hoarding photo first, then a lit face or lamp glow at night). Owner 2026-11-20: kit_cables accepted at 7.38; parked_moto is never worked on again (the owner's bike model replaces it). Bar 7.5, Delhi or NCR references only.",
       "accept": [
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
