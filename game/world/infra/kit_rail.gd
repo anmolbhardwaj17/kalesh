@@ -22,6 +22,10 @@ const INSULATOR := Color("#e7e3da")
 ## Half the gauge (1,676 mm) plus half a rail head: the rail centre lines.
 const RAIL_X := 0.8755
 const SLEEPER_EVERY_M := 0.65
+## A sleeper: 2.75 m across the track, 0.19 m deep, 0.25 m along it.
+const SLEEPER_SIZE := Vector3(2.75, 0.19, 0.25)
+## The near level's part the sleepers go in: not finished (systems/infra.gd), so no two may overlap (sleeper_free).
+const SLEEPERS := "sleepers"
 const F_CROSSING := 1
 const F_BRIDGE := 2
 
@@ -82,7 +86,12 @@ static func track(base: KitMesh, near: KitMesh, t: Dictionary) -> void:
 			tops.append([Vector3(p.x, Y[k] + 0.332, p.z) + (U[k] as Vector3) * RAIL_X * s, U[k], Vector3.UP])
 		K.sweep(near, tops, PackedVector2Array([Vector2(-0.03, 0.0), Vector2(0.03, 0.0)]), Vector2(0.0, -1.0), RAIL_TOP)
 	base.use("main", "matte")
-	# sleepers (not across a road)
+	# sleepers (not across a road): a part of their own ("sleepers", SLEEPERS) that the mesh finish skips, kept out of
+	# each other by construction instead (P2-076: finishing about 5,000 chamfered sleepers a rail tile cost 0.6 to 0.85 s
+	# of the tile's prepare and took stream_teleport past its 2 s line)
+	var was_part := near.part
+	var was_mat := near.mat
+	near.use(SLEEPERS, "matte")
 	var walk := 0.0
 	for i in n - 1:
 		var pa: Vector3 = P[i]
@@ -95,9 +104,11 @@ static func track(base: KitMesh, near: KitMesh, t: Dictionary) -> void:
 			var t0 := SLEEPER_EVERY_M - fmod(walk, SLEEPER_EVERY_M)
 			while t0 < len:
 				var p := pa.lerp(pb, t0 / len)
-				K.post(near, p - Vector3.UP * 0.02, Vector3(2.75, 0.19, 0.25), d, SLEEPER)
+				if sleeper_free(near, p, d):
+					K.post(near, p - Vector3.UP * 0.02, SLEEPER_SIZE, d, SLEEPER)
 				t0 += SLEEPER_EVERY_M
 		walk += len
+	near.use(was_part, was_mat)
 	# the overhead line: catenary and contact wire over the track (not on a disused line)
 	if v != "RAIL-DIS" and v != "MET-RAMP":
 		for h: float in [5.93, 7.1]:
@@ -286,3 +297,37 @@ static func _inset(ring: PackedVector2Array, d: float) -> PackedVector2Array:
 		var cosh := maxf(0.35, bis.dot(n0))
 		out.append(p + bis * d / cosh)
 	return out
+
+
+## True when a sleeper at `p` (its base; `d` the unit track direction on the ground) overlaps no sleeper already put in
+## `m` (tracks that meet or run side by side at a switch would put two in one place, their faces in one plane): the
+## sleepers part is drawn without the mesh finish (P2-076), so this keeps it free of overlaps. Records the sleeper when
+## free. A 4 m grid of the sleepers put so far rides on the kit mesh as metadata.
+static func sleeper_free(m: KitMesh, p: Vector3, d: Vector2) -> bool:
+	var grid: Dictionary = m.get_meta(&"sleepers", {})
+	var u := Vector2(d.y, -d.x)
+	var c := Vector2(p.x, p.z)
+	var cell := Vector2i(floori(c.x / 4.0), floori(c.y / 4.0))
+	for dx in range(-1, 2):
+		for dz in range(-1, 2):
+			for o: Array in grid.get(cell + Vector2i(dx, dz), []):
+				if absf(float(o[2]) - p.y) < SLEEPER_SIZE.y and _rects_meet(c, u, d, o[0], o[1], Vector2(-(o[1] as Vector2).y, (o[1] as Vector2).x)):
+					return false
+	if not grid.has(cell):
+		grid[cell] = []
+	(grid[cell] as Array).append([c, u, p.y])
+	m.set_meta(&"sleepers", grid)
+	return true
+
+
+## Two sleeper footprints (centre, unit axis across, unit axis along) overlap by more than 1 mm (separating axes).
+static func _rects_meet(ca: Vector2, ua: Vector2, va: Vector2, cb: Vector2, ub: Vector2, vb: Vector2) -> bool:
+	var hx := SLEEPER_SIZE.x * 0.5
+	var hz := SLEEPER_SIZE.z * 0.5
+	var dc := cb - ca
+	for ax: Vector2 in [ua, va, ub, vb]:
+		var ra := hx * absf(ua.dot(ax)) + hz * absf(va.dot(ax))
+		var rb := hx * absf(ub.dot(ax)) + hz * absf(vb.dot(ax))
+		if absf(dc.dot(ax)) >= ra + rb - 0.001:
+			return false
+	return true

@@ -168,6 +168,13 @@ const UNPLACED := {"lutyens": ["wall", "gate_pier"]}
 ## The mesh of one design with its options (`split`: as the city draws it, the close range surfaces on a surface of
 ## their own, module_mesh.gd mesh_split).
 static func build(design: String, o: Dictionary, kit: String, split := false) -> ArrayMesh:
+	var m := sink(design, o, kit)
+	return m.mesh_split() if split else m.mesh()
+
+
+## The module's sink, drawn but not yet a mesh (module_library.gd finishes many on the worker pool, then makes their
+## meshes: P2-076, the finish step took 0.45 s of the main thread at boot).
+static func sink(design: String, o: Dictionary, kit: String) -> M:
 	var m := M.new()
 	match design:
 		"shop": _shop(m, o, kit)
@@ -219,7 +226,7 @@ static func build(design: String, o: Dictionary, kit: String, split := false) ->
 		"gate_pier": P._gate_pier(m, o)
 		_:
 			U._blank(m, o)
-	return m.mesh_split() if split else m.mesh()
+	return m
 
 
 # ------------------------------------------------------------------ columns

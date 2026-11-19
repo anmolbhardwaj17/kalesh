@@ -14,6 +14,7 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const LandmarkCases := preload("res://tests/test_landmark_kit.gd")
 const InfraCases := preload("res://tests/test_infra_kit.gd")
 const InfraKit := preload("res://world/infra/infra_kit.gd")
+const RailKit := preload("res://world/infra/kit_rail.gd")
 const Geo := preload("res://scenes/standin/geo.gd")
 const PlotKit := preload("res://world/plots/plot_kit.gd")
 const PlotDress := preload("res://world/systems/plot_dress.gd")
@@ -196,7 +197,8 @@ func test_no_infra_kit_has_two_faces_in_one_plane() -> void:
 	var f := "res://world/tiles/infra.json"
 	if FileAccess.file_exists(f):
 		var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(f))
-		for tid: String in ["6_0", "8_1", "10_0"]:
+		# (and -1_-9, the pilot's densest rail tile: its sleepers are drawn unfinished, kit_rail.gd sleeper_free)
+		for tid: String in ["6_0", "8_1", "10_0", "-1_-9"]:
 			if j is Dictionary and (j.tiles as Dictionary).has(tid):
 				sets.append([j.tiles[tid], Vector3(250.0 * int(tid.get_slice("_", 0)), 200.0, 250.0 * int(tid.get_slice("_", 1)))])
 	var bad := []
@@ -204,7 +206,15 @@ func test_no_infra_kit_has_two_faces_in_one_plane() -> void:
 		var built := InfraKit.build(st[0], st[1])
 		for g: String in InfraKit.GROUPS:
 			for level: String in ["base", "near"]:
-				var arrays: Dictionary = built[g][level].arrays_of("main")
+				var km: KitMesh = built[g][level]
+				var arrays: Dictionary = km.arrays_of("main")
+				# the sleepers part, unfinished as systems/infra.gd draws it, judged with the rest of its level
+				if km.parts.has(RailKit.SLEEPERS):
+					km.finishing = false
+					var sl: Dictionary = km.arrays_of(RailKit.SLEEPERS)
+					km.finishing = true
+					for k: String in sl:
+						arrays["sleepers_" + k] = sl[k]
 				for k: String in arrays:
 					var hits := Finish.overlaps(arrays[k])
 					if not hits.is_empty():
