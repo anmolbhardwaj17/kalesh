@@ -7,6 +7,13 @@
 extends RefCounted
 
 
+## The mesh finish step (P2-076 round 3, game/world/kits/mesh_finish.gd): every surface arrays_of gives out has no
+## two faces in one plane and its equal vertices welded.
+const FINISH := preload("res://world/kits/mesh_finish.gd")
+const FINISH_MANY := preload("res://world/kits/mesh_finish_many.gd")
+## (the weld saves memory, not flicker: left out of the parts built on every visit, where it cost a third of the step)
+const NO_WELD := {"weld": false}
+
 ## The format flags of the custom channels (both RGBA float), for add_surface_from_arrays.
 const CUSTOM_FLAGS := (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
 
@@ -44,6 +51,12 @@ var triangles := 0
 ## (lib_surface.gdshader contact_mode 4). A builder sets both for the level the player walks up to.
 var soft := false
 var seams := false
+## Off only for a test that judges the raw recipe (test_mesh_finish.gd).
+var finishing := true
+## Finish every surface of a part together (mesh_finish_many.gd, P2-076 round 4): on for the infrastructure kits (lane
+## lines, petals, mural and lights drawn as surfaces of their own on the tunnel), off for the landmark recipes (the
+## join and split cost took boot and stream_teleport over budget; their parts are finished surface by surface).
+var across := false
 var _foot := NAN
 
 
@@ -524,7 +537,41 @@ func arrays_of(part_name: String) -> Dictionary:
 			a[Mesh.ARRAY_CUSTOM0] = s.cu0
 			a[Mesh.ARRAY_CUSTOM1] = s.cu1
 		a[Mesh.ARRAY_INDEX] = s.i
-		out[k] = a
+		out[k] = FINISH.finish(a, PackedInt32Array(), NO_WELD).arrays if finishing and not across else a
+	if finishing and across and not out.is_empty():
+		# every surface of the part finished together (P2-076 round 4, mesh_finish_many.gd): a layer drawn as a surface
+		# of its own (lane lines, a mural, glow cards) never lies in one plane with the surface under it
+		var keys := out.keys()
+		var done := FINISH_MANY.finish_many(keys.map(func(k: String) -> Array: return out[k]), NO_WELD)
+		for i in keys.size():
+			if (done[i][Mesh.ARRAY_INDEX] as PackedInt32Array).is_empty():
+				out.erase(keys[i])
+			else:
+				out[keys[i]] = done[i]
+	return out
+
+
+## The arrays of every part ({part: {material key: arrays}}), finished together when `finishing`: a face of one part
+## never lies in one plane with a face of another (P2-076 round 4: the parts of one landmark level are drawn at once).
+func arrays_of_parts() -> Dictionary:
+	var was := finishing
+	finishing = false
+	var out := {}
+	var flat := []
+	var at := []
+	for name: String in part_names():
+		out[name] = arrays_of(name)
+		for k: String in out[name]:
+			flat.append(out[name][k])
+			at.append([name, k])
+	finishing = was
+	if was and not flat.is_empty():
+		var done := FINISH_MANY.finish_many(flat, NO_WELD)
+		for i in at.size():
+			if (done[i][Mesh.ARRAY_INDEX] as PackedInt32Array).is_empty():
+				(out[at[i][0]] as Dictionary).erase(at[i][1])
+			else:
+				out[at[i][0]][at[i][1]] = done[i]
 	return out
 
 

@@ -333,26 +333,46 @@ func _build_walls() -> void:
 
 
 func _build() -> void:
-	var by_design := {}
+	var list := []
 	var types: Dictionary = data.types
 	for type: String in types:
 		var kit: String = types[type]
 		var recipe: Dictionary = Modules.RECIPES.get(kit, {})
 		for part: String in PARTS:
 			var r: Array = recipe.get(part, Modules.DEFAULT[part])
-			_add("%s.%s" % [type, part], kit, r[0], r[1], by_design)
+			list.append(["%s.%s" % [type, part], kit, r[0], r[1]])
 	for kit: String in data.kits:
 		for piece: String in Modules.PIECES:
 			if share(kit, piece) > 0.0:
-				_add("%s.%s" % [kit, piece], kit, piece, {}, by_design)
+				list.append(["%s.%s" % [kit, piece], kit, piece, {}])
 		for piece: String in Modules.UNPLACED.get(kit, []):
-			_add("%s.%s" % [kit, piece], kit, piece, {}, by_design)
+			list.append(["%s.%s" % [kit, piece], kit, piece, {}])
+	# every distinct module drawn here, then finished on the worker pool at once (the mesh finish step is pure arrays;
+	# one after another it held the main thread 0.45 s at boot, P2-076), then made into meshes here
+	var sinks := {}
+	for e: Array in list:
+		var key := _key(e[1], e[2], e[3])
+		if not sinks.has(key):
+			sinks[key] = Modules.sink(e[2], e[3], e[1])
+	var all := sinks.values()
+	if all.size() > 1:
+		# the first one here: the finish scripts are compiled on their first call, which is not safe from two threads
+		(all[0] as Modules.M).finished()
+		var task := WorkerThreadPool.add_group_task(func(i: int) -> void: (all[i + 1] as Modules.M).finished(), all.size() - 1, -1, true, "module finish")
+		WorkerThreadPool.wait_for_group_task_completion(task)
+	var by_design := {}
+	for e: Array in list:
+		_add(e[0], e[1], e[2], e[3], by_design, sinks)
 
 
-func _add(id: String, kit: String, design: String, opts: Dictionary, by_design: Dictionary) -> void:
-	var key := "%s/%s/%s" % [kit, design, JSON.stringify(opts)]
+static func _key(kit: String, design: String, opts: Dictionary) -> String:
+	return "%s/%s/%s" % [kit, design, JSON.stringify(opts)]
+
+
+func _add(id: String, kit: String, design: String, opts: Dictionary, by_design: Dictionary, sinks := {}) -> void:
+	var key := _key(kit, design, opts)
 	if not by_design.has(key):
-		var mesh := Modules.build(design, opts, kit, true)
+		var mesh: ArrayMesh = (sinks[key] as Modules.M).mesh_split() if sinks.has(key) else Modules.build(design, opts, kit, true)
 		if materials.has(kit):
 			for si in mesh.get_surface_count():
 				mesh.surface_set_material(si, surf_materials[kit] if mesh.surface_get_name(si) == "surf" else materials[kit])

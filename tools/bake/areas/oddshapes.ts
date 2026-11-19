@@ -263,6 +263,11 @@ export function checkFootprints<F extends OddFootprint>(input: OddInput<F>): Odd
     let changed = false;
     const accept = (next: P2[], oldOverlap: number): boolean => {
       if (next.length < 3 || areaOf(next) < ODD.minAreaM2) return false;
+      // a squared or smoothed outline that folds over itself draws its roof twice in one plane (P2-076)
+      // (or doubles back on itself: a corner sharper than the spike limit)
+      if (next.length >= 4 && selfCrosses(next)) return false;
+      const spikes = cutSpikes(next, ODD.spikeDeg);
+      if (!spikes || spikes.cut > 0) return false;
       if (input.onRoad(next) > ODD.roadTolM2) return false;
       return onNeighbours(f.id, next) <= oldOverlap + ODD.neighbourTolM2;
     };

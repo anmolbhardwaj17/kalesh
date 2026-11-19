@@ -88,8 +88,9 @@ static func _gate_drawn(m: M, x0: float, x1: float, y0: float, y1: float, z: flo
 		for k in tiers:
 			var ya := y0 + th * float(k)
 			var yb := ya + th
+			# the two bars of an X cross a layer apart (P2-076: in one plane they fought where they cross)
 			m.quad(Vector3(xa - w, ya, zl), Vector3(xa + w, ya, zl), Vector3(xb + w, yb, zl), Vector3(xb - w, yb, zl))
-			m.quad(Vector3(xb - w, ya, zl), Vector3(xb + w, ya, zl), Vector3(xa + w, yb, zl), Vector3(xa - w, yb, zl))
+			m.quad(Vector3(xb - w, ya, zl + M.LAYER.STEP), Vector3(xb + w, ya, zl + M.LAYER.STEP), Vector3(xa + w, yb, zl + M.LAYER.STEP), Vector3(xa - w, yb, zl + M.LAYER.STEP))
 	m.fine = was
 
 
@@ -116,3 +117,43 @@ static func _grille_door(m: M, _o := {}) -> void:
 	_gate_drawn(m, r.position.x + 0.02, -0.02, r.position.y + 0.01, y1, z, 0.1)
 	_gate_stack(m, r.end.x - 0.13, r.end.x - 0.02, r.position.y + 0.01, y1, z, 6)
 	m.box(Vector3(r.position.x - 0.06, y1, z - 0.02), Vector3(r.end.x + 0.06, y1 + 0.035, z + 0.025), false, true)
+
+
+## An outside stair up to a floor (moved from kit_pieces.gd, P2-076, to keep that file under the line limit).
+static func _stair(m: M, _o: Dictionary) -> void:
+	# an outside stair from the floor below up to this floor, a landing across the bay, railings on the open side
+	var n := 11
+	var x0 := -1.35
+	var x1 := 1.0
+	var y0 := -M.MODULE_H
+	var z0 := 0.1
+	var z1 := 1.0
+	m.paint(M.CONCRETE, M.WALL, Color(0.8, 0.8, 0.8))
+	for i in n:
+		var xa := x0 + (x1 - x0) * float(i) / n
+		var xb := x0 + (x1 - x0) * float(i + 1) / n
+		var ya := y0 + (0.0 - y0) * float(i) / n
+		var yb := y0 + (0.0 - y0) * float(i + 1) / n
+		# (P2-083) a worn nosing: a small chamfer where the tread meets its riser (a FINE quad, LOD 0 only)
+		m.quad(Vector3(xa, ya, z0), Vector3(xa, ya, z1), Vector3(xa, yb - 0.015, z1), Vector3(xa, yb - 0.015, z0)) # riser faces -x
+		if i == n - 1:
+			# the top tread is the landing's own top (P2-076: drawn twice in one plane)
+			continue
+		m.fine = true; m.quad(Vector3(xa, yb - 0.015, z0), Vector3(xa, yb - 0.015, z1), Vector3(xa + 0.015, yb, z1), Vector3(xa + 0.015, yb, z0)); m.fine = false
+		m.quad(Vector3(xa + 0.015, yb, z0), Vector3(xa + 0.015, yb, z1), Vector3(xb, yb, z1), Vector3(xb, yb, z0)) # tread faces +y
+	# the flight's underside and its outer stringer
+	m.quad(Vector3(x0, y0 - 0.15, z1), Vector3(x0, y0 - 0.15, z0), Vector3(x1, -0.15, z0), Vector3(x1, -0.15, z1))
+	m.quad(Vector3(x0, y0 - 0.15, z1), Vector3(x1, -0.15, z1), Vector3(x1, 0.0, z1), Vector3(x0, y0 + 0.28, z1))
+	# the landing
+	m.box(Vector3(-1.5, -0.14, 0.05), Vector3(1.5, 0.0, z1 + 0.1), false, true)
+	m.paint(M.IRON, M.ACCENT, P.WHITE)
+	# the handrail along the flight: a slanted strip (a box from bar() would fill the flight's whole bounding box)
+	var zr := z1 + 0.05
+	m.quad(Vector3(x0, y0 + 0.92, zr), Vector3(x1, 0.92, zr), Vector3(x1, 0.97, zr), Vector3(x0, y0 + 0.97, zr))
+	m.quad(Vector3(x0, y0 + 0.97, zr), Vector3(x1, 0.97, zr), Vector3(x1, 0.97, zr - 0.04), Vector3(x0, y0 + 0.97, zr - 0.04))
+	m.quad(Vector3(x0, y0 + 0.5, zr), Vector3(x1, 0.5, zr), Vector3(x1, 0.53, zr), Vector3(x0, y0 + 0.53, zr))
+	for f in [0.0, 0.5, 1.0]:
+		var x := lerpf(x0, x1, f)
+		var y := lerpf(y0, 0.0, f)
+		m.bar(Vector3(x, y, z1 + 0.02), Vector3(x, y + 0.95, z1 + 0.02), 0.035)
+	m.railing(-1.5, 1.5, 0.0, 0.95, z1 + 0.09, 0.16)

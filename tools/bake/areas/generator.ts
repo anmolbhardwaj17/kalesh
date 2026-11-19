@@ -32,6 +32,7 @@ import { FLOOR_M, TYPES, applyVariety, draftParcel, finishParcel, shareFloors, s
 import type { BuildingPlan, BuildingType, Draft, PlanFootprint } from './plan.ts';
 import { buildIndex } from './profiles.ts';
 import type { AreaData } from './profiles.ts';
+import { RoofPlanes } from '../roofplanes.ts';
 import { buildShell } from './shellgen.ts';
 import type { GenShell, Wall } from './shellgen.ts';
 import { F_DECK, F_OPEN, F_OUT, F_ROAD, F_WALK, F_WATER, F_ZONE, FlagRaster, RingIndex, ringBox, ringGap } from './space.ts';
@@ -352,9 +353,20 @@ export function generateCity(plan: ParcelPlan, ground: (x: number, z: number) =>
   const lines: ParcelLine[] = [];
   const shellOf = new Map<string, GenShell>();
   let triangles = 0;
+  // no two roofs in one plane where footprints overlap (P2-076): a roof level with an overlapping one is lifted
+  const roofs = new RoofPlanes();
   for (const p of parcels) {
-    const bp = plans.get(p.id) as BuildingPlan;
-    const sh = buildShell(p.id, p.ring, bp, TYPES[bp.type].bayM, ground, fallback);
+    let bp = plans.get(p.id) as BuildingPlan;
+    let sh = buildShell(p.id, p.ring, bp, TYPES[bp.type].bayM, ground, fallback);
+    if (sh) {
+      // a setback has two flat tops over its ring: the terrace a floor under the roof, and the roof
+      const d = roofs.lift(p.ring, sh.terraceY !== undefined ? [sh.roofY, sh.terraceY] : [sh.roofY]);
+      if (d !== 0) {
+        bp = { ...bp, height: bp.height + d };
+        plans.set(p.id, bp);
+        sh = buildShell(p.id, p.ring, bp, TYPES[bp.type].bayM, ground, fallback);
+      }
+    }
     if (!sh) {
       lines.push({ id: p.id, action: 'not_a_shape', detail: 'under three corners or under 1 m2: no shell', x: r2(p.centre.x), z: r2(p.centre.z) });
       continue;

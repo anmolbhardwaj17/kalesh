@@ -432,6 +432,9 @@ export function placeLandmarks(input: PlaceInput): PlaceResult {
   const ground: GroundPiece[] = [];
   const placements: Placement[] = [];
   const padsSoFar: PathsD = [];
+  /** Structure bodies built so far: a later structure whose body is one of them is not built again (two registry
+   *  entries of one building, Fatehpuri Masjid, drew the same walls and roof twice and flickered, P2-076). */
+  const bodiesSoFar: PathsD = [];
   const take = (f: PlaceFootprint, c: P2, area: number, landmark: string, how: Replaced['how']): boolean => {
     if (taken.has(f.id)) return false;
     const rec: Replaced = { id: f.id, landmark, how, areaM2: r1(area), x: r1(c.x + offset.x), z: r1(c.z + offset.z) };
@@ -538,6 +541,19 @@ export function placeLandmarks(input: PlaceInput): PlaceResult {
           // only the part of the body on the pad is built: the massing never hangs over the pad's edge
           const onPad = intersectD(body.map(toPath), [toPath(pad.ring)], FillRule.NonZero, PRECISION);
           body = outers(onPad, 2);
+          // the same building as a structure built before (two registry entries of one footprint): no second body
+          if (bodiesSoFar.length && body.length) {
+            const mine = body.reduce((a, r) => a + areaOf(r), 0);
+            const twin = bodiesSoFar.find((q) => {
+              const both = intersectD(body.map(toPath), [q], FillRule.NonZero, PRECISION).reduce((a, r) => a + Math.abs(ringArea(fromPath(r))), 0);
+              return both >= 0.9 * mine && both >= 0.9 * areaOf(fromPath(q));
+            });
+            if (twin) {
+              body = [];
+              flags.push('same_body_as_another_entry');
+            }
+          }
+          for (const r of body) bodiesSoFar.push(toPath(r));
         } else {
           padWhy = laidPad.why;
           flags.push('no_room_for_pad');

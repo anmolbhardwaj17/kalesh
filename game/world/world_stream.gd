@@ -136,6 +136,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	stand_ins["moat"] = lawn
 	ground_roads = GroundRoads.new(self, stand_ins)
 	buildings = Buildings.new(self, stand_ins)
+	buildings.layers_dir = Buildings.Layers.source(dir, index.bake_hash)
 	colliders = Colliders.new(self)
 	lanes = Lanes.new()
 	var systems: Array = [ground_roads, buildings, colliders, lanes]

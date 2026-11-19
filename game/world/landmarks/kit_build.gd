@@ -42,6 +42,8 @@ static func build(lm: Dictionary) -> Dictionary:
 		# 25,369, over the 25,000 a hero part may have (landmark_heroes); the registry lists Landmark under edge_debt
 		m.seams = lod == 0
 		var r: Dictionary = script.call("build", m, lm.kit, lm, lod)
+		# each part finished across its surfaces (kit_mesh.gd arrays_of, P2-076 round 4); across parts (arrays_of_parts)
+		# cost a fifth more build time and took boot and stream_teleport over budget, so it is not used while streaming
 		var parts := {}
 		var per := {}
 		for name: String in m.part_names():

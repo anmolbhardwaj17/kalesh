@@ -15,6 +15,7 @@ const TileReader := preload("res://world/streaming/tile_reader.gd")
 const Library := preload("res://world/kits/module_library.gd")
 const Modules := preload("res://world/kits/kit_modules.gd")
 const Rooms := preload("res://world/kits/interior_rooms.gd")
+const Layers := preload("res://world/kits/placement_layers.gd")
 const ONLY := ["building"]
 const CELL_M := 125.0
 ## visibility range ends, measured from a cell's middle (a 125 m cell reaches about 88 m from it)
@@ -46,6 +47,9 @@ var multimeshes := 0
 var unknown := 0
 ## Rings whose faces are backs (plots.json back_faces, P2-038), set by world_stream.gd; empty: colonnades everywhere.
 var back_faces: Array = []
+## The placement layers folder of this tile folder (placement_layers.gd source, set by world_stream.gd; "" none): the
+## steps that keep two placements out of one plane, written by the placement pass.
+var layers_dir := ""
 
 
 func _init(parent: Node3D, stand_ins: Dictionary) -> void:
@@ -74,7 +78,7 @@ static func library() -> Library:
 
 
 func prepare(tile: Dictionary) -> Variant:
-	var cells := cells_of(tile, lib, back_faces)
+	var cells := cells_of(tile, lib, back_faces, Layers.read(layers_dir, str(tile.get("path", "")).get_file().get_basename()))
 	# the shells take the same photo wall colours as their modules (a far building keeps its colour as it nears)
 	var tints: Dictionary = cells.tints
 	var kit: String = cells.kit
@@ -104,7 +108,7 @@ func prepare(tile: Dictionary) -> Variant:
 ## The module instances of a tile grouped by mesh and 125 m cell: {groups: [{id, mesh, cell, small, count, buffer
 ## (16 floats an instance: 12 of transform, then colour r, g, b and wear)}], instances, unknown}. Pure: reads the
 ## placements and the library only (the tests call it on the test tiles).
-static func cells_of(tile: Dictionary, library: Library, back_faces: Array = []) -> Dictionary:
+static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [], layers: Dictionary = {}) -> Dictionary:
 	var lists := {}
 	var meta := {}
 	var xfs := []
@@ -164,6 +168,10 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [])
 			var spec: Dictionary = Modules.PIECES[piece]
 			if not part in spec.from:
 				continue
+			# wall paint and posters only on solid wall (P2-076): not on a bay whose window or door they would cover
+			var rec: Array = Modules.RECIPES.get(kit, {}).get(part, Modules.DEFAULT.get(part, ["", {}]))
+			if not Modules.clears(piece, str(rec[0]), rec[1]):
+				continue
 			var s := library.share(kit, piece)
 			var pid := "%s.%s" % [kit, piece]
 			var pm: Mesh = library.mesh_of(pid)
@@ -208,15 +216,30 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [])
 				if on:
 					(pc[2][cell] as Array).append(key)
 					total += 1
+	# the placement layers of the tile (placement_layers.gd, written by the placement pass): a placement that lies in
+	# one plane with another is stepped off it by the layer table, or left out
+	var moves_all: Dictionary = layers.get("moves", {})
+	var drops_all: Dictionary = layers.get("drops", {})
 	var groups := []
 	for k: int in lists:
 		var m: Dictionary = meta[k]
+		var moves: Dictionary = moves_all.get(m.id, {})
+		var drops: Dictionary = drops_all.get(m.id, {})
 		for cell in 4:
 			var list: Array = lists[k][cell]
+			if not drops.is_empty():
+				var kept := []
+				for key: int in list:
+					if not drops.has(key):
+						kept.append(key)
+				total -= list.size() - kept.size()
+				list = kept
 			if list.is_empty():
 				continue
 			var buf := PackedFloat32Array()
 			buf.resize(list.size() * 16)
+			var keys := PackedInt32Array()
+			keys.resize(list.size())
 			var o := 0
 			for key: int in list:
 				var pi := key >> 20
@@ -225,6 +248,12 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [])
 				var b := i * 12
 				for j in 12:
 					buf[o + j] = xf[b + j]
+				if not moves.is_empty() and moves.has(key):
+					var mv: Vector3 = moves[key]
+					buf[o + 3] += mv.x
+					buf[o + 7] += mv.y
+					buf[o + 11] += mv.z
+				keys[o / 16] = key
 				var d: int = (datas[pi] as PackedInt32Array)[i]
 				buf[o + 12] = float((d >> 24) & 255) / 255.0
 				buf[o + 13] = float((d >> 16) & 255) / 255.0
@@ -232,7 +261,7 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [])
 				# the wear, and the room of a shop or window bay with it (interior_rooms.gd encode)
 				buf[o + 15] = Rooms.encode(float(d & 255) / 255.0, int(rooms.get(key, -1)))
 				o += 16
-			groups.append({"id": m.id, "mesh": m.mesh, "cell": cell, "small": m.small, "count": list.size(), "buffer": buf})
+			groups.append({"id": m.id, "mesh": m.mesh, "cell": cell, "small": m.small, "count": list.size(), "buffer": buf, "keys": keys})
 	var top := ""
 	for k: String in kit_n:
 		if top == "" or int(kit_n[k]) > int(kit_n[top]):
@@ -347,6 +376,8 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		# modules buildings_<tile>_m<n>, small pieces buildings_<tile>_p<n> (stream layers can hide either alone)
 		mmi.name = "%s_%s_%s%d" % [id, tile.id, "p" if small else "m", gi]
 		mmi.multimesh = g.mm
+		# (which module or piece it draws, for the harness checks: city('shimmer') and city('tris') name it)
+		mmi.set_meta("module", str(g.id))
 		mmi.position = tile.origin
 		mmi.visibility_range_end = PIECE_RANGE_M if small else MODULE_RANGE_M
 		mmi.visibility_range_end_margin = 20.0

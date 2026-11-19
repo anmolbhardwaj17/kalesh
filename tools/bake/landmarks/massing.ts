@@ -13,6 +13,7 @@ import { pointInRing, ringArea, ringCentroid } from '../geom.ts';
 import { triangulateRing } from '../mesh/solids.ts';
 import type { SourceMesh } from '../tile/cutter.ts';
 import { FLOOR_M, CLASS_HEIGHT_M, DEFAULT_HEIGHT_M } from '../tile/shells.ts';
+import { RoofPlanes } from '../roofplanes.ts';
 import { bearingVector, mainAxis } from './orient.ts';
 import { FORT_WALL_M } from './place.ts';
 import type { FarPlacement, PlaceFootprint, Placement } from './place.ts';
@@ -23,8 +24,17 @@ const SINK_M = 0.3;
 const MAX_EDGE_M = 60;
 
 type V3 = [number, number, number];
+/** A point of a wall run: its place, its foot and its top (block metres). */
+export interface WallPoint {
+  x: number;
+  z: number;
+  base: number;
+  top: number;
+}
+/** A wall corner's mitre reaches at most this many half thicknesses out (a sharper corner is cut short). */
+const MITRE_MAX = 4;
 
-class Tris {
+export class Tris {
   readonly pos: number[] = [];
   readonly nrm: number[] = [];
   count = 0;
@@ -93,31 +103,118 @@ class Tris {
     }
   }
 
-  /** A wall along a line from p to q: a box `thick` wide on the left... centred on the line, with a top from hp to hq. */
-  wall(p: P2, q: P2, basep: number, baseq: number, hp: number, hq: number, thick: number): void {
-    const len = Math.hypot(q.x - p.x, q.z - p.z);
-    if (len < 0.05) return;
-    const tx = (q.x - p.x) / len;
-    const tz = (q.z - p.z) / len;
-    const nx = -tz;
-    const nz = tx;
-    const h = thick / 2;
-    // the box reaches half its thickness past both ends, so two segments close their corner
-    const a: P2 = { x: p.x - tx * h, z: p.z - tz * h };
-    const b: P2 = { x: q.x + tx * h, z: q.z + tz * h };
-    const c = (pt: P2, side: number, y: number): V3 => [pt.x + nx * h * side, y, pt.z + nz * h * side];
-    for (const side of [1, -1]) {
-      const n: V3 = [nx * side, 0, nz * side];
-      this.add(c(a, side, basep), c(b, side, baseq), c(b, side, hq), n);
-      this.add(c(a, side, basep), c(b, side, hq), c(a, side, hp), n);
+  /**
+   * A wall `thick` wide centred on a run of points (each with its foot and top), as one mitred strip: neighbouring
+   * pieces share their corner edge and never overlap (P2-076, WORLD_LOGIC.md "Coplanar layers": the old box per piece
+   * reached half its thickness past both ends, so every joint of a straight run had two side faces and two tops in one
+   * plane, and the fort walls flickered). A closed run joins its last point to its first; an open run has square ends.
+   */
+  strip(run: readonly WallPoint[], thick: number, closed: boolean): void {
+    const pts: WallPoint[] = [];
+    for (const p of run) {
+      const q = pts[pts.length - 1];
+      if (!q || Math.hypot(p.x - q.x, p.z - q.z) >= 0.05) pts.push(p);
     }
-    this.add(c(a, 1, hp), c(b, 1, hq), c(b, -1, hq), [0, 1, 0]);
-    this.add(c(a, 1, hp), c(b, -1, hq), c(a, -1, hp), [0, 1, 0]);
-    this.add(c(a, 1, basep), c(a, -1, basep), c(a, -1, hp), [-tx, 0, -tz]);
-    this.add(c(a, 1, basep), c(a, -1, hp), c(a, 1, hp), [-tx, 0, -tz]);
-    this.add(c(b, 1, baseq), c(b, -1, baseq), c(b, -1, hq), [tx, 0, tz]);
-    this.add(c(b, 1, baseq), c(b, -1, hq), c(b, 1, hq), [tx, 0, tz]);
+    if (closed && pts.length > 2) {
+      const a = pts[0] as WallPoint;
+      const b = pts[pts.length - 1] as WallPoint;
+      if (Math.hypot(a.x - b.x, a.z - b.z) < 0.05) pts.pop();
+    }
+    const n = pts.length;
+    if (n < 2) return;
+    const loop = closed && n > 2;
+    const h = thick / 2;
+    const segs = loop ? n : n - 1;
+    const dir = (i: number): { x: number; z: number } => {
+      const p = pts[i % n] as WallPoint;
+      const q = pts[(i + 1) % n] as WallPoint;
+      const len = Math.hypot(q.x - p.x, q.z - p.z);
+      return { x: (q.x - p.x) / len, z: (q.z - p.z) / len };
+    };
+    // the corner offset at each point: along the mitre of its two pieces (capped, so a hairpin stays short)
+    const off: { x: number; z: number }[] = [];
+    for (let i = 0; i < n; i++) {
+      const din = i > 0 || loop ? dir((i - 1 + n) % n) : dir(0);
+      const dout = i < n - 1 || loop ? dir(i) : dir(n - 2);
+      const n0 = { x: -din.z, z: din.x };
+      const n1 = { x: -dout.z, z: dout.x };
+      let mx = n0.x + n1.x;
+      let mz = n0.z + n1.z;
+      const ml = Math.hypot(mx, mz);
+      if (ml < 1e-6) {
+        mx = n1.x;
+        mz = n1.z;
+      } else {
+        mx /= ml;
+        mz /= ml;
+      }
+      const scale = Math.min(MITRE_MAX, 1 / Math.max(1e-6, mx * n1.x + mz * n1.z));
+      off.push({ x: mx * h * scale, z: mz * h * scale });
+    }
+    const c = (i: number, side: number, y: number): V3 => {
+      const p = pts[i] as WallPoint;
+      const o = off[i] as { x: number; z: number };
+      return [p.x + o.x * side, y, p.z + o.z * side];
+    };
+    for (let k = 0; k < segs; k++) {
+      const i = k;
+      const j = (k + 1) % n;
+      const d = dir(k);
+      const pi = pts[i] as WallPoint;
+      const pj = pts[j] as WallPoint;
+      for (const side of [1, -1]) {
+        const nn: V3 = [-d.z * side, 0, d.x * side];
+        this.add(c(i, side, pi.base), c(j, side, pj.base), c(j, side, pj.top), nn);
+        this.add(c(i, side, pi.base), c(j, side, pj.top), c(i, side, pi.top), nn);
+      }
+      this.add(c(i, 1, pi.top), c(j, 1, pj.top), c(j, -1, pj.top), [0, 1, 0]);
+      this.add(c(i, 1, pi.top), c(j, -1, pj.top), c(i, -1, pi.top), [0, 1, 0]);
+    }
+    if (!loop) {
+      const a = pts[0] as WallPoint;
+      const b = pts[n - 1] as WallPoint;
+      const d0 = dir(0);
+      const d1 = dir(n - 2);
+      this.add(c(0, 1, a.base), c(0, -1, a.base), c(0, -1, a.top), [-d0.x, 0, -d0.z]);
+      this.add(c(0, 1, a.base), c(0, -1, a.top), c(0, 1, a.top), [-d0.x, 0, -d0.z]);
+      this.add(c(n - 1, 1, b.base), c(n - 1, -1, b.base), c(n - 1, -1, b.top), [d1.x, 0, d1.z]);
+      this.add(c(n - 1, 1, b.base), c(n - 1, -1, b.top), c(n - 1, 1, b.top), [d1.x, 0, d1.z]);
+    }
   }
+}
+
+/** Wall runs joined where one ends where another starts or ends (within 5 cm), each joined once. Pure. */
+export function joinRuns(runs: readonly WallPoint[][]): WallPoint[][] {
+  const out = runs.filter((r) => r.length >= 2).map((r) => r.slice());
+  const near = (p: WallPoint, q: WallPoint): boolean => Math.hypot(p.x - q.x, p.z - q.z) < 0.05;
+  const isLoop = (r: WallPoint[]): boolean => r.length > 3 && near(r[0] as WallPoint, r[r.length - 1] as WallPoint);
+  for (let joined = true; joined; ) {
+    joined = false;
+    for (let i = 0; i < out.length && !joined; i++) {
+      const a = out[i] as WallPoint[];
+      if (isLoop(a)) continue;
+      for (let j = 0; j < out.length && !joined; j++) {
+        if (i === j) continue;
+        const b = out[j] as WallPoint[];
+        if (isLoop(b)) continue;
+        const a0 = a[0] as WallPoint;
+        const a1 = a[a.length - 1] as WallPoint;
+        const b0 = b[0] as WallPoint;
+        const b1 = b[b.length - 1] as WallPoint;
+        let next: WallPoint[] | null = null;
+        if (near(a1, b0)) next = [...a, ...b.slice(1)];
+        else if (near(a1, b1)) next = [...a, ...b.slice(0, -1).reverse()];
+        else if (near(a0, b1)) next = [...b, ...a.slice(1)];
+        else if (near(a0, b0)) next = [...b.slice().reverse(), ...a.slice(1)];
+        if (next) {
+          out[i] = next;
+          out.splice(j, 1);
+          joined = true;
+        }
+      }
+    }
+  }
+  return out;
 }
 
 /** A structure broader than this many times its height gets a body and a crown, not one tall block. */
@@ -216,6 +313,8 @@ export interface Massing {
 export function buildMassing(placements: readonly Placement[], footprints: ReadonlyMap<string, PlaceFootprint>, ground: (x: number, z: number) => number, fallback: (x: number, z: number) => number, kit: KitSkip = NO_KIT): Massing {
   const sets: Record<string, Tris> = { landmark: new Tris(), landmark_red: new Tris() };
   const records: MassingRecord[] = [];
+  // no two roofs of the massing in one plane where they overlap (overlapping parts of one height, P2-076)
+  const roofs = new RoofPlanes();
   const at = (x: number, z: number): number => {
     const y = ground(x, z);
     return Number.isFinite(y) ? y : fallback(x, z);
@@ -233,7 +332,7 @@ export function buildMassing(placements: readonly Placement[], footprints: Reado
       const lo = p.pad.level - SINK_M;
       for (const ring of p.body) {
         // the piers of a gate and the body of a block go down into the pad; what stands on them starts where they end
-        for (const sh of structureShapes(ring, p.massingHeightM, p.shape)) out.prism(sh.ring, sh.from === 0 ? lo : p.pad.level + sh.from, p.pad.level + sh.to);
+        for (const sh of structureShapes(ring, p.massingHeightM, p.shape)) out.prism(sh.ring, sh.from === 0 ? lo : p.pad.level + sh.from, roofs.place(sh.ring, p.pad.level + sh.to));
         base = Math.min(base, lo);
         top = Math.max(top, p.pad.level + p.massingHeightM);
         parts++;
@@ -250,13 +349,20 @@ export function buildMassing(placements: readonly Placement[], footprints: Reado
         hi = Math.max(hi, y);
       }
       const h = partHeight(f);
-      out.prism(f.ring, lo - SINK_M, hi + h);
+      out.prism(f.ring, lo - SINK_M, roofs.place(f.ring, hi + h));
       base = Math.min(base, lo - SINK_M);
       top = Math.max(top, hi + h);
       parts++;
     }
+    // every wall line's built pieces as runs between the gates; runs that meet end to end (a gated closed wall's
+    // last and first, two wall lines of the map that share a corner) are joined, so each corner is mitred once
+    const all: WallPoint[][] = [];
     for (const w of byKit ? [] : p.walls) {
       const n = w.pts.length;
+      // the built pieces as runs between the gates: each run is one mitred strip (Tris.strip)
+      const runs: WallPoint[][] = [];
+      let cur: WallPoint[] | null = null;
+      let gated = false;
       for (let k = 0; k < (w.closed ? n : n - 1); k++) {
         const a = w.pts[k] as P2;
         const b = w.pts[(k + 1) % n] as P2;
@@ -275,16 +381,34 @@ export function buildMassing(placements: readonly Placement[], footprints: Reado
           const gm = ground((s.x + e.x) / 2, (s.z + e.z) / 2);
           if (!Number.isFinite(gs) || !Number.isFinite(ge) || !Number.isFinite(gm)) {
             gateM += len / steps;
+            cur = null;
+            gated = true;
             continue;
           }
           const h0 = ha + (hb - ha) * t0;
           const h1 = ha + (hb - ha) * t1;
-          out.wall(s, e, gs - SINK_M, ge - SINK_M, gs + h0, ge + h1, FORT_WALL_M);
+          if (!cur) {
+            cur = [{ x: s.x, z: s.z, base: gs - SINK_M, top: gs + h0 }];
+            runs.push(cur);
+          }
+          cur.push({ x: e.x, z: e.z, base: ge - SINK_M, top: ge + h1 });
           base = Math.min(base, gs - SINK_M, ge - SINK_M);
           top = Math.max(top, gs + h0, ge + h1);
           wallM += len / steps;
         }
       }
+      if (w.closed && !gated && runs.length === 1) {
+        const r = runs[0] as WallPoint[];
+        // a closed wall with no gate: its last point is its first
+        if (Math.hypot((r[0] as WallPoint).x - (r[r.length - 1] as WallPoint).x, (r[0] as WallPoint).z - (r[r.length - 1] as WallPoint).z) >= 0.05) r.push(r[0] as WallPoint);
+      }
+      all.push(...runs);
+    }
+    for (const r of joinRuns(all)) {
+      const a = r[0] as WallPoint;
+      const b = r[r.length - 1] as WallPoint;
+      const closed = r.length > 3 && Math.hypot(a.x - b.x, a.z - b.z) < 0.05;
+      out.strip(r, FORT_WALL_M, closed);
     }
     if (out.count > before) records.push({ id: p.id, triangles: out.count - before, baseM: r2(base), topM: r2(top), heightM: r2(top - p.y), parts, wallM: Math.round(wallM), gateM: Math.round(gateM) });
   }
@@ -437,11 +561,7 @@ export function heroSilhouette(p: Placement, footprints: ReadonlyMap<string, Pla
         const len = Math.hypot(q.x - c.x, q.z - c.z) || 1;
         return hMin + (hMax - hMin) * Math.max(0, Math.min(1, (((q.x - c.x) * front.x + (q.z - c.z) * front.z) / len + 0.35) / 0.7));
       };
-      for (let k = 0; k < s.length; k++) {
-        const a = s[k] as P2;
-        const b = s[(k + 1) % s.length] as P2;
-        t.wall({ x: a.x - o.x, z: a.z - o.z }, { x: b.x - o.x, z: b.z - o.z }, 0, 0, hAt(a), hAt(b), FORT_WALL_M);
-      }
+      t.strip(s.map((q) => ({ x: q.x - o.x, z: q.z - o.z, base: 0, top: hAt(q) })), FORT_WALL_M, true);
     }
     // parts: the largest first, as the boxes of their main axis, while the budget lasts
     const parts = p.partIds.map((id) => footprints.get(id)).filter((f): f is PlaceFootprint => !!f).map((f) => ({ f, area: Math.abs(ringArea(f.ring as P2[])) })).sort((a, b) => b.area - a.area || (a.f.id < b.f.id ? -1 : 1));

@@ -21,12 +21,14 @@ const ALU := Color(0.68, 0.69, 0.7)
 
 static func _band(m: M, y0: float, y1: float, z: float) -> void:
 	m.paint(M.RENDER, M.WALL, SHADE)
-	m.box(Vector3(-1.5, y0, 0.0), Vector3(1.5, y1, z), false, true)
+	# (P2-076: at least a layer proud of the skin; a band 5 cm deep lay in the skin's plane and the two fought)
+	m.box(Vector3(-1.5, y0, 0.0), Vector3(1.5, y1, maxf(z, M.SKIN + M.LAYER.STEP)), false, true)
 
 
 static func _chhajja(m: M, y: float, depth: float) -> void:
 	m.paint(M.CONCRETE, M.WALL, Color(0.82, 0.82, 0.82))
-	m.box(Vector3(-1.5, y, 0.0), Vector3(1.5, y + 0.1, depth), false, true)
+	# (a layer in from the bay's ends, P2-076: its end faces lay in the pier's and lintel's and fought at a row's end)
+	m.box(Vector3(-1.5 + M.LAYER.STEP, y, 0.0), Vector3(1.5 - M.LAYER.STEP, y + 0.1, depth), false, true)
 
 
 static func _grille(m: M, r: Rect2, z: float, step := 0.17) -> void:
@@ -50,7 +52,7 @@ static func _railing(m: M, x0: float, x1: float, y: float, h: float, z: float, s
 ## A railing along x (constant x) from z0 to z1 (the side of a balcony), facing +x or -x.
 static func _side_railing(m: M, x: float, z0: float, z1: float, y: float, h: float, facing: float) -> void:
 	m.paint(M.IRON, M.ACCENT, WHITE)
-	m.bar(Vector3(x, y + h, z0), Vector3(x, y + h, z1), 0.04)
+	m.bar(Vector3(x, y + h, z0), Vector3(x, y + h, z1), 0.04 - 2.0 * M.LAYER.STEP)  # inside the front rail's faces where they cross (P2-076)
 	var z := z0 + 0.12
 	m.fine = true
 	while z < z1:
@@ -125,13 +127,14 @@ static func _window(m: M, o: Dictionary) -> void:
 	# frame: a mullion and a transom
 	m.paint(M.WOOD, M.ACCENT, WHITE)
 	m.front(-0.03, r.position.y, 0.03, r.end.y, M.SKIN + 0.01)
-	m.front(r.position.x, r.end.y - 0.5, r.end.x, r.end.y - 0.45, M.SKIN + 0.01)
+	m.front(r.position.x, r.end.y - 0.5, r.end.x, r.end.y - 0.45, M.SKIN + 0.01 + M.LAYER.STEP)
 	if o.get("arch", false):
 		m.paint(M.RENDER, M.WALL, Color(0.88, 0.88, 0.88))
 		_arch_fill(m, r.position.x, r.end.x, r.end.y - 0.45, r.end.y, M.SKIN + 0.02)
 	# sill
 	m.paint(M.STONE, M.OWN, Color(0.7, 0.68, 0.64))
-	m.bevel_box(Vector3(r.position.x - 0.12, r.position.y - 0.08, 0.0), Vector3(r.end.x + 0.12, r.position.y, 0.2), 0.012, 0.0, true)
+	# (its top a layer over the reveal's sill, which it hides: P2-076, the two in one plane fought)
+	m.bevel_box(Vector3(r.position.x - 0.12, r.position.y - 0.08, 0.0), Vector3(r.end.x + 0.12, r.position.y + M.LAYER.STEP, 0.2), 0.012, 0.0, true)
 	if o.get("shutters", false):
 		m.paint(M.WOOD, M.ACCENT, WHITE)
 		m.front(r.position.x - 0.62, r.position.y, r.position.x - 0.04, r.end.y, M.SKIN + 0.03)
@@ -156,7 +159,8 @@ static func _window(m: M, o: Dictionary) -> void:
 
 
 static func _balcony(m: M, o: Dictionary) -> void:
-	var door := Rect2(-0.55, 0.12, 1.1, 2.25)
+	# (the door's sill a layer over the slab's top, P2-076: at the slab's height the two lay in one plane)
+	var door := Rect2(-0.55, 0.12 + M.LAYER.STEP, 1.1, 2.25 - M.LAYER.STEP)
 	m.paint(M.RENDER, M.WALL, WHITE)
 	m.skin(0.0, M.MODULE_H, [door])
 	_opening(m, door, 0.08, M.WOOD, M.ACCENT, WHITE)
@@ -274,4 +278,6 @@ static func _parapet(m: M, o: Dictionary) -> void:
 		m.paint(M.CONCRETE if o.get("concrete", false) else M.RENDER, M.WALL, WHITE)
 		m.skin(0.0, h, [])
 	m.paint(M.CONCRETE, M.OWN, COPING)
-	m.box(Vector3(-1.5, h - 0.1, -0.08), Vector3(1.5, h, 0.28), false, true)
+	# (the coping starts on the wall plane: its top is the roof line, and reaching 8 cm back over the shell's roof it lay
+	# in the roof's plane and fought along every parapet, P2-076)
+	m.box(Vector3(-1.5, h - 0.1, 0.0), Vector3(1.5, h, 0.28), true, true)

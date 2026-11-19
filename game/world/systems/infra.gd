@@ -10,6 +10,7 @@ extends RefCounted
 const InfraKit := preload("res://world/infra/infra_kit.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
+const RailKit := preload("res://world/infra/kit_rail.gd")
 const MURAL_SHADER := preload("res://world/infra/tunnel_mural.gdshader")
 const MURAL_INSIDE_SHADER := preload("res://world/infra/tunnel_mural_inside.gdshader")
 const TUNNEL_LIT_SHADER := preload("res://world/infra/tunnel_lit.gdshader")
@@ -176,14 +177,26 @@ func prepare(tile: Dictionary) -> Variant:
 	var meshes := []
 	for g: String in InfraKit.GROUPS:
 		for level: String in ["base", "near"]:
-			var arrays: Dictionary = built[g][level].arrays_of("main")
-			if arrays.is_empty():
-				continue
-			var mesh := ArrayMesh.new()
+			var km: KitMesh = built[g][level]
+			var arrays: Dictionary = km.arrays_of("main")
+			var surfs := []
 			var keys := arrays.keys()
 			keys.sort()
 			for k: String in keys:
-				var arr: Array = arrays[k]
+				surfs.append([k, arrays[k]])
+			# the rail sleepers: free of overlaps by construction (kit_rail.gd sleeper_free), so not finished (P2-076)
+			if km.parts.has(RailKit.SLEEPERS):
+				km.finishing = false
+				var sl: Dictionary = km.arrays_of(RailKit.SLEEPERS)
+				km.finishing = true
+				for k: String in sl:
+					surfs.append([k, sl[k]])
+			if surfs.is_empty():
+				continue
+			var mesh := ArrayMesh.new()
+			for ks: Array in surfs:
+				var k: String = ks[0]
+				var arr: Array = ks[1]
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, KitMesh.CUSTOM_FLAGS if arr[Mesh.ARRAY_CUSTOM0] != null else 0)
 				mesh.surface_set_material(mesh.get_surface_count() - 1, (_group_mats[g] as Dictionary).get(k, materials.get(k, materials["matte"])))
 			meshes.append({"group": g, "level": level, "mesh": mesh})

@@ -39,6 +39,9 @@ const SUITES := [
 	"res://tests/test_materials.gd",
 	"res://tests/test_props.gd",
 	"res://tests/test_worker_safety.gd",
+	"res://tests/test_shimmer_layers.gd",
+	"res://tests/test_mesh_finish.gd",
+	"res://tests/test_placement_layers.gd",
 ]
 
 

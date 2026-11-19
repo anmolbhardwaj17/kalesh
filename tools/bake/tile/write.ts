@@ -160,10 +160,13 @@ export function bakeTiles(input: TileBakeInput, emit: (rec: TileRecord, bytes: U
     // lane points and pins take the vertex snap too: exact as float32, the same point in every tile
     const lanes = (lanesBy.get(t.id) ?? []).map(({ tile: _tile, pts, ...l }) => ({ ...l, pts: pts.map((v, i) => snap(v) - (i % 3 === 0 ? x0 : i % 3 === 1 ? y0 : z0)) }));
     const pins: TilePin[] = (pinsBy.get(t.id) ?? []).map((p) => ({ id: p.id, name: p.name, kind: p.kind, pos: [snap(p.x) - x0, snap(p.y) - y0, snap(p.z) - z0], ...(p.extra ?? {}) }));
-    // facade modules: origins take the vertex snap and the tile origin, like every vertex
+    // facade modules: origins relative to the tile origin, not snapped (P2-076): two bays side by side (or two floors
+    // one over the other) must meet on one line, and a snap of each bay's own middle (1/1024 m) moved their ends by
+    // up to half a millimetre each way, so neighbours overlapped by up to 1 mm in one plane and flickered along
+    // every bay joint. Tile-relative float32 keeps them within 0.02 mm.
     const placements = (input.placements?.get(t.id) ?? []).map((p) => ({
       module: p.module, data: p.data.slice(),
-      xforms: p.xforms.map((v, i) => (i % 12 === 3 ? snap(v) - x0 : i % 12 === 7 ? snap(v) - y0 : i % 12 === 11 ? snap(v) - z0 : Math.fround(v))),
+      xforms: p.xforms.map((v, i) => Math.fround(i % 12 === 3 ? v - x0 : i % 12 === 7 ? v - y0 : i % 12 === 11 ? v - z0 : v)),
     }));
     const placed = placements.reduce((n, p) => n + p.data.length, 0);
     const placementBytes = placements.reduce((n, p) => n + p.xforms.length * 4 + p.data.length * 4, 0);

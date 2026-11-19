@@ -583,8 +583,21 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
       const B = [vx[b] as number, yb, vz[b] as number];
       const A2 = [vx[a] as number, na, vz[a] as number];
       const B2 = [vx[b] as number, nb, vz[b] as number];
-      if (Math.abs(ya - na) >= 0.001) skirts.push(...A, ...B, ...A2, ...n);
-      if (Math.abs(yb - nb) >= 0.001) skirts.push(...A2, ...B, ...B2, ...n);
+      const da = ya - na;
+      const db = yb - nb;
+      if (Math.abs(da) >= 0.001 && Math.abs(db) >= 0.001 && da * db < 0) {
+        // the two sides swap which is higher along the edge: the quad would be a bow tie whose two triangles lie in
+        // one plane over each other (P2-076); one triangle each side of the point where the heights cross, each
+        // facing the side that is lower there
+        const t = da / (da - db);
+        const C = [(vx[a] as number) + dx * t, ya + (yb - ya) * t, (vz[a] as number) + dz * t];
+        const sa = da > 0 ? 1 : -1;
+        skirts.push(...A, ...C, ...A2, (dz / len) * sa, 0, (-dx / len) * sa);
+        skirts.push(...C, ...B, ...B2, (dz / len) * -sa, 0, (-dx / len) * -sa);
+      } else {
+        if (Math.abs(da) >= 0.001) skirts.push(...A, ...B, ...A2, ...n);
+        if (Math.abs(db) >= 0.001) skirts.push(...A2, ...B, ...B2, ...n);
+      }
       stats.skirts++;
     }
   }

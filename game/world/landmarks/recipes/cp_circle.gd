@@ -25,6 +25,8 @@ const FLAG_POLE_M := 63.0
 const BACK_R0 := 188.0
 const BACK_R1 := 262.0
 const FLAG_W_M := 27.0
+## On a back face the walk's ring stands this far inside the shops (more than an arc's chord sag at lod 1, P2-076).
+const WALK_BACK_M := 0.15
 ## CP whitewash as the area board shows it (P2-010 fix round: game/world/kits/kits.json colonnade walls, sampled from
 ## harness/design/areas/cp_inner_circle_board.jpg): bright but under 0.83, so the columns and arches keep their
 ## shading in the afternoon sun instead of blowing out
@@ -120,8 +122,11 @@ static func _block(m: KitMesh, r0: float, r1: float, a0: float, a1: float, base:
 		_hulls(m, r0, r1, a0, a1, GROUND_M, H)
 		_hulls(m, s0, s1, inner_a0, inner_a1, foot, GROUND_M)
 	# the walk under the colonnade (cream stone) at the foot
+	# (on a back face the shops stand flush with the storey and reach down to the foot: there the walk's ring stands
+	# back inside them, past the arcs' chord sag, so its side never lies in the shop wall's plane, P2-076)
 	if lod <= 1:
-		m.prism(outer, foot, base + 0.05, Color("#c4baa6"), Color("#c4baa6"), false)
+		var walk := _sector(r0 + (WALK_BACK_M if back0 else 0.0), r1 - (WALK_BACK_M if back1 else 0.0), a0, a1, step)
+		m.prism(walk, foot, base + 0.05, Color("#c4baa6"), Color("#c4baa6"), false)
 	# shopfront glass and sign band on the curved faces under the colonnade; the backs get their own clutter
 	if lod <= 1:
 		for r in [s0, s1]:

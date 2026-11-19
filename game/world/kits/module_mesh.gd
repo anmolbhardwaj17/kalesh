@@ -11,6 +11,12 @@ const MODULE_H := 3.2
 const PARAPET_H := 1.0
 ## the wall skin sits this far in front of the shell wall, so the two never fight for depth
 const SKIN := 0.05
+## The coplanar layer table (P2-076): every layer laid on a face sits at least LAYER.STEP (4 mm) off it.
+const LAYER := preload("res://world/kits/layers.gd")
+## The mesh finish step (P2-076 round 3): every module goes through it before it becomes a surface, judged at the
+## smallest scale an instance gives it (a 1.3 m bay across, a low storey up).
+const FINISH := preload("res://world/kits/mesh_finish.gd")
+const SCALE_MIN := Vector3(1.3 / 3.0, 0.7, 1.0)
 
 ## part codes (kit_b.gdshader): tiling layers 0 to 7, then painted iron, atlas, sign board, dark interior, and a room
 ## seen through an opening by interior mapping (P2-056: UV is the opening's place on the room's front, v down; COLOR r
@@ -383,7 +389,8 @@ func skin(y0: float, y1: float, holes: Array, x0 := -MODULE_W * 0.5, x1 := MODUL
 func railing(x0: float, x1: float, y: float, h: float, z: float, step := 0.16) -> void:
 	paint(IRON, ACCENT)
 	bar(Vector3(x0, y + h, z), Vector3(x1, y + h, z), 0.04)
-	front(x0, y + 0.1, x1, y + 0.13, z)
+	# (the low rail a layer proud of the balusters it crosses, P2-076)
+	front(x0, y + 0.1, x1, y + 0.13, z + LAYER.STEP)
 	var x := x0 + step * 0.5
 	fine = true
 	while x < x1:
@@ -410,10 +417,21 @@ func reveal(r: Rect2, d: float, z := SKIN) -> void:
 	fine = was
 
 
-## The arrays of one surface (ARRAY_MAX long), or an empty array when nothing was drawn.
+## The arrays of one surface (ARRAY_MAX long) after the finish step, or an empty array when nothing was drawn.
 func arrays() -> Array:
 	if idx.is_empty():
 		return []
+	return finished().arrays
+
+
+## The drawn quads through the mesh finish step (mesh_finish.gd: no two faces in one plane, equal vertices welded):
+## {arrays, tags (the LOD level of each triangle), cut, dropped, lifted, welded}. Built once per state of the sink.
+var _done := {}
+
+
+func finished() -> Dictionary:
+	if not _done.is_empty() and int(_done.get("n", -1)) == idx.size():
+		return _done
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)
 	a[Mesh.ARRAY_VERTEX] = v
@@ -422,7 +440,13 @@ func arrays() -> Array:
 	a[Mesh.ARRAY_TEX_UV] = uv
 	a[Mesh.ARRAY_TEX_UV2] = uv2
 	a[Mesh.ARRAY_INDEX] = idx
-	return a
+	var tags := PackedInt32Array()
+	for q in levels.size():
+		tags.append_array([levels[q], levels[q]])
+	# (a module repeats along the wall: where its faces reach past its bay into its copy's plane, the copy draws them)
+	_done = FINISH.finish(a, tags, {"scale_min": SCALE_MIN, "repeat_x": MODULE_W})
+	_done["n"] = idx.size()
+	return _done
 
 
 func mesh() -> ArrayMesh:
@@ -439,19 +463,20 @@ func mesh() -> ArrayMesh:
 ## their LOD levels. Why: the SURF relief writes NORMAL, and with SSAO on Godot runs a shader that writes NORMAL a
 ## second time in its depth prepass; on one surface every kit pixel paid that.
 func mesh_split() -> ArrayMesh:
-	if levels.size() * 6 != idx.size():
-		return mesh()
 	var m := ArrayMesh.new()
 	var a := arrays()
 	if a.is_empty():
 		return m
+	var fi: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+	var tags: PackedInt32Array = finished().tags
+	var fuv2: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
 	for surf: bool in [false, true]:
 		var keep := PackedInt32Array()
-		var lv := PackedByteArray()
-		for q in levels.size():
-			if (roundi(uv2[idx[q * 6]].x) == SURF) == surf:
-				keep.append_array(idx.slice(q * 6, q * 6 + 6))
-				lv.append(levels[q])
+		var lv := PackedInt32Array()
+		for k in tags.size():
+			if (roundi(fuv2[fi[k * 3]].x) == SURF) == surf:
+				keep.append_array([fi[k * 3], fi[k * 3 + 1], fi[k * 3 + 2]])
+				lv.append(tags[k])
 		if keep.is_empty():
 			continue
 		var sa := a.duplicate()
@@ -465,11 +490,12 @@ func mesh_split() -> ArrayMesh:
 ## level that drops nothing is left out. Godot draws LOD i once edge * view width / (distance * 2 tan(hfov / 2)) is
 ## under the mesh LOD threshold (1 px), so the key for a switch at d metres is d * 2 tan(hfov / 2) / 1280.
 func lods() -> Dictionary:
-	return _lods(idx, levels)
+	var a := arrays()
+	return {} if a.is_empty() else _lods(a[Mesh.ARRAY_INDEX], finished().tags)
 
 
-## The LOD index buffers of the quads `ix` (6 indices a quad) with their levels `lvs`.
-func _lods(ix: PackedInt32Array, lvs: PackedByteArray) -> Dictionary:
+## The LOD index buffers of the triangles `ix` (3 indices a triangle) with their levels `lvs`.
+func _lods(ix: PackedInt32Array, lvs: PackedInt32Array) -> Dictionary:
 	var out := {}
 	var k := 2.0 * tan(deg_to_rad(35.0)) * (16.0 / 9.0) / 1280.0
 	var last := ix.size()
@@ -477,7 +503,7 @@ func _lods(ix: PackedInt32Array, lvs: PackedByteArray) -> Dictionary:
 		var keep := PackedInt32Array()
 		for q in lvs.size():
 			if lvs[q] <= int(lv[1]):
-				keep.append_array(ix.slice(q * 6, q * 6 + 6))
+				keep.append_array([ix[q * 3], ix[q * 3 + 1], ix[q * 3 + 2]])
 		if keep.is_empty():
 			# nothing left (a rail is bars only): one triangle with no area
 			keep = PackedInt32Array([0, 0, 0])

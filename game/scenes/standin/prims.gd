@@ -444,3 +444,25 @@ static func rounded_rect(x0: float, y0: float, x1: float, y1: float, rad: float,
 			var a: float = c[1] + PI * 0.5 * i / seg
 			p.append(c[0] + Vector2(cos(a), sin(a)) * rad)
 	return p
+
+
+## The arrays of a primitive without its faces that face down (normal y under -0.5): a box set into the ground
+## (P2-076). Indexed or not; the vertices are kept, only the indices go.
+static func no_bottom(a: Array) -> Array:
+	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] is PackedInt32Array and not (a[Mesh.ARRAY_INDEX] as PackedInt32Array).is_empty() else PackedInt32Array()
+	if idx.is_empty():
+		idx.resize(v.size() - v.size() % 3)
+		for i in idx.size():
+			idx[i] = i
+	var keep := PackedInt32Array()
+	for t in idx.size() / 3:
+		var p0 := v[idx[t * 3]]
+		# Godot's front face is clockwise seen from the front: the front normal is (c - a) x (b - a)
+		var nrm := (v[idx[t * 3 + 2]] - p0).cross(v[idx[t * 3 + 1]] - p0)
+		if nrm.length_squared() > 0.0 and nrm.normalized().y < -0.5:
+			continue
+		keep.append_array([idx[t * 3], idx[t * 3 + 1], idx[t * 3 + 2]])
+	var out := a.duplicate()
+	out[Mesh.ARRAY_INDEX] = keep
+	return out

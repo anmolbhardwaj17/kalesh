@@ -278,6 +278,9 @@ export function placeBarriers(input: BarrierInput): { placements: BarrierPlaceme
   const placements: BarrierPlacement[] = [];
   const missing: BarriersRecord['missing'] = [];
   const done = new Set<string>();
+  // two barrier nodes of the map that land on one place (two gate nodes on a short strip, both held at its middle)
+  // keep their two placements, but the posts are built once: two copies in one place z-fight (P2-076)
+  const drawn = new Set<string>();
   const tris = new Tris();
   const line = (si: number, end: StripEnd, d: number, kind: BarrierKind, source: BarrierPlacement['source'], ref: string, stopsCar: boolean): boolean => {
     const s = strips[si] as Strip;
@@ -292,6 +295,9 @@ export function placeBarriers(input: BarrierInput): { placements: BarrierPlaceme
     done.add(key);
     const at = (lat: number): P2 => ({ x: f.st.x + f.st.nx * lat, z: f.st.z + f.st.nz * lat });
     const y0 = f.st.h - SINK;
+    const spot = `${kind}:${Math.round(f.st.x * 100)}:${Math.round(f.st.z * 100)}`;
+    const draw = !drawn.has(spot);
+    drawn.add(spot);
     const posts: [number, number][] = [];
     let offsets: number[][];
     if (kind === 'gate_open') {
@@ -301,18 +307,18 @@ export function placeBarriers(input: BarrierInput): { placements: BarrierPlaceme
       offsets = [[l + 0.35, r - 0.35]];
       for (const o of offsets[0] as number[]) {
         const p = at(o);
-        tris.prism(box({ x: p.x - f.dir[0] * 0.22, z: p.z - f.dir[1] * 0.22 }, { x: p.x + f.dir[0] * 0.22, z: p.z + f.dir[1] * 0.22 }, 0.22), y0, f.st.h + 1.8);
+        if (draw) tris.prism(box({ x: p.x - f.dir[0] * 0.22, z: p.z - f.dir[1] * 0.22 }, { x: p.x + f.dir[0] * 0.22, z: p.z + f.dir[1] * 0.22 }, 0.22), y0, f.st.h + 1.8);
         posts.push([r3(p.x), r3(p.z)]);
       }
     } else {
       offsets = runs.map(([l, r]) => postOffsets(l, r));
       for (const o of offsets.flat()) {
         const p = at(o);
-        tris.prism(octagon(p.x, p.z, POST_R), y0, f.st.h + POST_H);
+        if (draw) tris.prism(octagon(p.x, p.z, POST_R), y0, f.st.h + POST_H);
         posts.push([r3(p.x), r3(p.z)]);
       }
       if (kind === 'gate_closed') {
-        for (const [l, r] of runs) tris.prism(box(at(l - 0.1), at(r + 0.1), 0.05), f.st.h + 0.85, f.st.h + 0.97);
+        if (draw) for (const [l, r] of runs) tris.prism(box(at(l - 0.1), at(r + 0.1), 0.05), f.st.h + 0.85, f.st.h + 0.97);
       }
     }
     const width = runs.reduce((w, [l, r]) => w + (l - r), 0);

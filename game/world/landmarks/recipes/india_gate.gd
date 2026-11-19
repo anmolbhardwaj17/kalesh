@@ -8,6 +8,7 @@ extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
+const Layers := preload("res://world/kits/layers.gd")
 
 
 ## Pale buff Bharatpur sandstone with a pinkish cast (P2-083 step 2): dated photos 2024 to 2025 (area board C11, C15,
@@ -81,7 +82,8 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 		var t: Array = tiers[k]
 		m.box(Vector3(0, y + float(t[1]) * 0.5, 0), Vector3(t[0], t[1], t[2]), stone)
 		if lod <= 1:
-			m.box(Vector3(0, y + float(t[1]) - 0.15, 0), Vector3(float(t[0]) + 0.5, 0.3, float(t[2]) + 0.5), light, 0.0, false, false)
+			# (its top a layer under the tier's top, P2-076: in one plane the two tops fought over the whole tier)
+			m.box(Vector3(0, y + float(t[1]) - 0.15 - Layers.STEP * 0.5, 0), Vector3(float(t[0]) + 0.5, 0.3 - Layers.STEP, float(t[2]) + 0.5), light, 0.0, false, false)
 		if k == 0 and lod <= 2:
 			# the inscription band of the attic (INDIA, the years either side) on the front and the back
 			for zf in [-1.0, 1.0]:

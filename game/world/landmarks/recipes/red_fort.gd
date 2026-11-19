@@ -206,7 +206,8 @@ static func _piece(m: KitMesh, a: Vector3, b: Vector3, ha: float, hb: float, out
 		var sb: Vector3 = lean.call(b, hb, hb * t) + Vector3(0, b.y + hb * t, 0) - Vector3(0, b.y, 0)
 		var yaw2 := atan2(-(b.z - a.z), b.x - a.x)
 		var len2 := Vector2(b.x - a.x, b.z - a.z).length()
-		m.box((sa + sb) * 0.5 + o * 0.15, Vector3(len2 + 0.3, 0.45, 0.4), Parts.RED_LIGHT, yaw2, false, false)
+		# (exactly the piece long, P2-076: 30 cm longer, each piece's course lay in its neighbour's plane at the joint)
+		m.box((sa + sb) * 0.5 + o * 0.15, Vector3(len2, 0.45, 0.4), Parts.RED_LIGHT, yaw2, false, false)
 	if lod == 0:
 		# blind arches in a row under the parapet
 		var len3 := Vector2(b.x - a.x, b.z - a.z).length()

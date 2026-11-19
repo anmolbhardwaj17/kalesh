@@ -202,12 +202,14 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
   const km = G('world/kits/kit_modules.gd');
   const kmSrc = read(km);
   const shares = (piece) => Object.fromEntries(Object.entries(kits.kits || {}).map(([k, v]) => [k, Number(v.shares?.[piece] || 0)]).filter(([, s]) => s > 0));
-  const designs = matchArms(kmSrc, 'build');
+  // P2-076 round 5 moved the design match from build() into sink() (build wraps it); read whichever holds the arms
+  const armsFn = matchArms(kmSrc, 'sink').length ? 'sink' : 'build';
+  const designs = matchArms(kmSrc, armsFn);
   for (const d of designs) {
     const bay = BAY_PART[d.name];
     if (bay) {
       const u = partArea.get(bay);
-      add({ id: `kit_${d.name}`, name: `${pretty(d.name)} bay (facade module)`, kind: 'kit_module', defs: [{ file: rel(root, km), line: d.line, symbol: `build "${d.name}"` }], usage: { ...u, byKit: partCount[bay] || {} }, variants: Object.keys(partCount[bay] || {}) });
+      add({ id: `kit_${d.name}`, name: `${pretty(d.name)} bay (facade module)`, kind: 'kit_module', defs: [{ file: rel(root, km), line: d.line, symbol: `${armsFn} "${d.name}"` }], usage: { ...u, byKit: partCount[bay] || {} }, variants: Object.keys(partCount[bay] || {}) });
       continue;
     }
     const piece = d.name === 'rail' ? 'roof_rail' : d.name;
@@ -222,7 +224,7 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
       for (const [a, n] of Object.entries(bu.areas)) areas[a] = Math.round((n / tot) * est);
     }
     const byRecipe = !Object.keys(sh).length;
-    add({ id: `kit_${d.name}`, name: `${pretty(d.name)} (kit piece)`, kind: d.name.startsWith('goods_') ? 'goods' : /board|flex|glow|sign|enamel|notice|band|stack|blade|small/.test(d.name) ? 'sign' : 'kit_piece', defs: [{ file: rel(root, km), line: d.line, symbol: `build "${d.name}"` }], usage: byRecipe ? { count: null, areas: {}, tiles: 0, runtime: 'drawn by the module recipes (kit_modules.gd RECIPES), not by a share' } : { count: Math.round(est), estimated: true, areas, tiles: 0, shares: sh, on: basePart || null }, variants: Object.keys(sh) });
+    add({ id: `kit_${d.name}`, name: `${pretty(d.name)} (kit piece)`, kind: d.name.startsWith('goods_') ? 'goods' : /board|flex|glow|sign|enamel|notice|band|stack|blade|small/.test(d.name) ? 'sign' : 'kit_piece', defs: [{ file: rel(root, km), line: d.line, symbol: `${armsFn} "${d.name}"` }], usage: byRecipe ? { count: null, areas: {}, tiles: 0, runtime: 'drawn by the module recipes (kit_modules.gd RECIPES), not by a share' } : { count: Math.round(est), estimated: true, areas, tiles: 0, shares: sh, on: basePart || null }, variants: Object.keys(sh) });
   }
 
   // ---- infrastructure (game/world/infra/, data infra.json): one entry per variant and part family
