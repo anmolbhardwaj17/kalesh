@@ -12,6 +12,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { geoToWorld } from '../geo/projection.ts';
+import { distToLines } from '../bake/mesh/medianwalls.ts';
+import { readWalls } from '../bake/sources/medianwallfile.ts';
 import { distanceField, inRing, scanPolygon, scanTriangle } from '../plots/raster.ts';
 import { BUSHES, SPECIES, mergeGreenery, speciesOf } from './model.ts';
 import { C_BUILDING, C_GREEN, C_MEDIAN, C_OPEN, C_PAVED, C_ROAD, C_WALK, C_WATER, checkPlan, makePlan } from './plan.ts';
@@ -317,16 +319,18 @@ export async function buildVegetation(opts = {}) {
   log(`exact check dropped ${exact.trees} trees and ${exact.bushes} bushes`);
   // a median built as a wall (P2-159, harness/data/median_walls.json; Street View 06: dusty soil and litter, neem
   // trees and palms, no planted shrubs): no median shrubs inside its box (its trees come with the median kit, P2-160)
-  const wallFile = path.join(ROOT, 'harness', 'data', 'median_walls.json');
-  if (fs.existsSync(wallFile)) {
-    const boxes = (JSON.parse(fs.readFileSync(wallFile, 'utf8')).walls ?? []).map((w) => {
-      const [ax, az] = toWorld(w.box.south, w.box.west);
-      const [bx, bz] = toWorld(w.box.north, w.box.east);
-      return [Math.min(ax, bx), Math.min(az, bz), Math.max(ax, bx), Math.max(az, bz)];
-    });
+  // (the stretch between the wall's two ends on the signed map, tools/bake/mesh/medianwalls.ts; only shrubs within 12 m
+  // of the walled street's centre lines, so a planted median of a side street in the paint zone keeps its shrubs)
+  const walls = readWalls(ROOT);
+  if (walls.length) {
     const n0 = plan.bushes.length;
-    plan.bushes = plan.bushes.filter((b) => b.by !== 'median' || !boxes.some(([x0, z0, x1, z1]) => b.x >= x0 && b.x <= x1 && b.z >= z0 && b.z <= z1));
-    log(`median walls: ${n0 - plan.bushes.length} median shrubs left out on ${boxes.length} wall medians`);
+    const onWall = (b) => walls.some((w) => {
+      const x = b.x - off[0];
+      const z = b.z - off[1];
+      return x >= w.box.minX && x <= w.box.maxX && z >= w.box.minZ && z <= w.box.maxZ && distToLines(w.lines, x, z) <= 12;
+    });
+    plan.bushes = plan.bushes.filter((b) => b.by !== 'median' || !onWall(b));
+    log(`median walls: ${n0 - plan.bushes.length} median shrubs left out on ${walls.length} wall medians`);
   }
 
   // the zone-fit check (P2-121): every tree is of a species its zone plants, no layout study fact broken

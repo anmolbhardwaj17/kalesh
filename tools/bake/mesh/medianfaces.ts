@@ -98,6 +98,8 @@ export interface MedianReport {
   disagree: { name: string; refWidthM: number; spanM: number; ref: string }[];
   /** The median kerb lanes laid flat beside a reference divider (faces). */
   flattened: number;
+  /** Median kerb faces raised to a wall's height where the two median kerbs touch (P2-159). */
+  wallKerbs: number;
   list: MedianRun[];
 }
 
@@ -212,8 +214,10 @@ const medianSide = (s: Strip): boolean => {
 };
 
 export function addMedianFaces(fs: FaceSet, strips: readonly Strip[], kinds: readonly ArrayLike<number>[], borders: Borders, grid: FaceGrid, pairs: readonly StripPair[], refs: readonly MedianRef[], firstStripFace: readonly number[], faceIds: number[] = [], walls: readonly MedianWall[] = []): MedianReport {
-  const out: MedianReport = { pairs: 0, runs: 0, faces: 0, metres: { filled: 0, touching: 0, wide: 0, levels: 0, blocked: 0, offEnd: 0 }, bySource: { osm: 0, photo: 0, satellite: 0, default: 0 }, disagree: [], flattened: 0, list: [] };
+  const out: MedianReport = { pairs: 0, runs: 0, faces: 0, metres: { filled: 0, touching: 0, wide: 0, levels: 0, blocked: 0, offEnd: 0 }, bySource: { osm: 0, photo: 0, satellite: 0, default: 0 }, disagree: [], flattened: 0, wallKerbs: 0, list: [] };
   const flatten = new Set<number>();
+  // median kerb quads (strip and station) raised to a wall's height where the two median kerbs touch (P2-159)
+  const raiseTo = new Map<number, number>();
   // a median border segment (strip and station) belongs to one median: a strip paired with two streets, or two
   // strips of one street beside the same stretch, must not fill one gap twice (two faces on one edge, P1-032)
   const claimed = new Map<number, number>();
@@ -281,6 +285,16 @@ export function addMedianFaces(fs: FaceSet, strips: readonly Strip[], kinds: rea
       if (!p.ok || !q.ok) {
         close();
         const why = (p.ok ? q.why : p.why) as keyof MedianReport['metres'];
+        // a wall street whose two median kerbs touch (no median face to raise): those kerbs are the wall (P2-159)
+        if (walls.length && p.why === 'touching' && q.why === 'touching' && p.p && q.p) {
+          const wall = wallFor(walls, A.name, bName, (p.x + q.x) / 2, (p.z + q.z) / 2);
+          if (wall) {
+            raiseTo.set(ai * 1e6 + i, wall.heightM);
+            const lo = Math.min(p.p.u, q.p.u);
+            const hi = Math.max(p.p.u, q.p.u);
+            for (let j = Math.floor(lo); j <= Math.max(Math.floor(lo), Math.ceil(hi) - 1) && j + 1 < B.n; j++) raiseTo.set((B.strip[j] as number) * 1e6 + (B.station[j] as number), wall.heightM);
+          }
+        }
         // every strip of the other street is tried: a stretch past one of them is beside another, so it is not counted
         if (why !== 'offEnd') out.metres[why] += segLen;
         if (why === 'touching') out.bySource.default += segLen;
@@ -399,6 +413,22 @@ export function addMedianFaces(fs: FaceSet, strips: readonly Strip[], kinds: rea
       fs.raise[f] = 0;
       fs.kind[f] = 0;
       out.flattened++;
+    }
+  }
+  // the touching median kerbs of a wall street stand at the wall's height: the kerb face beside the lane is the wall
+  for (const [key, h] of raiseTo) {
+    if (flatten.has(key)) continue;
+    const si = Math.floor(key / 1e6);
+    const i = key % 1e6;
+    const s = strips[si] as Strip;
+    const lane = s.lanes.length - 1;
+    for (let f = firstStripFace[si] as number; f < (firstStripFace[si + 1] as number); f++) {
+      if (fs.station[f] !== i || fs.lane[f] !== lane) continue;
+      const r = fs.raise[f] as number;
+      if (r <= 0 || r >= h) continue;
+      for (let c = fs.start[f] as number; c < (fs.start[f] as number) + (fs.len[f] as number); c++) fs.ys[c] = (fs.ys[c] as number) + h - r;
+      fs.raise[f] = h;
+      out.wallKerbs++;
     }
   }
   for (const k of Object.keys(out.metres) as (keyof MedianReport['metres'])[]) out.metres[k] = Math.round(out.metres[k]);
