@@ -40,6 +40,8 @@ import { reportPicture, writePicture } from './graphinput.ts';
 import { writeSiteTile } from './meshio.ts';
 import type { MedianRef } from '../mesh/medianfaces.ts';
 import { readRules, stripVariants } from '../infra/variants.ts';
+import { flushStrips, parseStreets, pavedSet } from '../mesh/paved.ts';
+import type { PavedStreet } from '../mesh/paved.ts';
 import type { VariantRules } from '../infra/variants.ts';
 
 export interface StepContext {
@@ -65,6 +67,16 @@ export async function runMeshStep(ctx: StepContext, laneBuild: LaneBuild, elevat
   const input = meshInput(laneBuild, elevated.junctionHeights, elevated.kinds, readMedianRefs(ctx.root, (lat, lon) => proj.toWorld(lat, lon)));
   // the infrastructure kit variant of every strip on a structure (P2-034): its pier shape is the pier's collider
   input.variants = stripVariants(input.strips, input.joints, input.kinds, readInfraRules(ctx.root));
+  // streets paved from wall to wall at one level (P2-159): their kerbs and footpaths flush, one material
+  const streets = readStreetSurfaces(ctx.root);
+  if (streets.length) {
+    const access = laneBuild.access;
+    const carOpen = (edge: string): boolean => access?.get(edge)?.modes.includes('car') ?? true;
+    const p = pavedSet(input.strips, input.junctions, streets, carOpen);
+    input.paved = p.set;
+    input.strips = flushStrips(input.strips, p.set);
+    for (const r of p.record.streets) log(`[mesh] paved street ${r.id}: ${r.strips} strips (${r.m} m), ${r.junctions} junctions, flush from wall to wall`);
+  }
   // built twice: the mesh must not depend on anything but the lane model and the heights
   const mesh = buildRoadMesh(input);
   const hash = meshHash(mesh);
@@ -221,6 +233,12 @@ export function runClearStep(ctx: StepContext, meshed: { input: MeshInput; mesh:
 export const defaultBenchDir = path.join('game', 'bench', 'roads', 'gen');
 
 /** harness/data/medians.json (P1-032): reference medians, boxes turned into block metres. Empty when the file is missing; throws on a bad entry. */
+/** The streets paved from wall to wall (harness/data/street_surfaces.json, P2-159); [] without the file. */
+export function readStreetSurfaces(root: string): PavedStreet[] {
+  const file = path.join(root, 'harness', 'data', 'street_surfaces.json');
+  return fs.existsSync(file) ? parseStreets(JSON.parse(fs.readFileSync(file, 'utf8'))) : [];
+}
+
 export function readMedianRefs(root: string, toBlock: (lat: number, lon: number) => P2): MedianRef[] {
   const file = path.join(root, 'harness', 'data', 'medians.json');
   if (!fs.existsSync(file)) return [];

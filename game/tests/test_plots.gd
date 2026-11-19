@@ -150,6 +150,7 @@ func test_ground_cover_materials_read_the_image() -> void:
 	t.ok(g.get_shader_parameter("cover_rect") == Vector4(-10, -20, 8, 6), "the image's frame in metres")
 	t.near((g.get_shader_parameter("wear_by_code") as PackedFloat32Array)[3], 0.9, 1e-6, "the old city's wear")
 	t.ok(int((mats.walkway as ShaderMaterial).get_shader_parameter("surface")) == 2, "a footway is always paved")
+	t.ok(mats.has("chowk") and int((mats.chowk as ShaderMaterial).get_shader_parameter("surface")) == 3, "a street paved from wall to wall draws its own stone (P2-159)")
 	data.cover.w = 5
 	t.ok(PlotDress.ground_materials(dir, data).is_empty(), "an image of the wrong size keeps the stand-in ground")
 

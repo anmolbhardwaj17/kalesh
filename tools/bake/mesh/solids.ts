@@ -121,7 +121,7 @@ export interface TopReport {
  * is a fan around the centre at the solved centre height; anything else goes to the triangulator. `marksOf` gives
  * the marking codes of a strip face's two borders, `centreOf` the centre of a junction piece.
  */
-export function emitTops(fs: FaceSet, sink: Sink, marksOf: (piece: number, lane: number) => [number, number] | null, centreOf: (piece: number) => { x: number; z: number; h: number } | null): TopReport {
+export function emitTops(fs: FaceSet, sink: Sink, marksOf: (piece: number, lane: number) => [number, number] | null, centreOf: (piece: number) => { x: number; z: number; h: number } | null, pavedOf?: (piece: number) => string | undefined): TopReport {
   const out: TopReport = { triangles: 0, laneTriangles: 0, fanned: 0, cut: 0 };
   const up = (a: V3, b: V3, c: V3): V3 => {
     const ux = b[0] - a[0];
@@ -145,7 +145,8 @@ export function emitTops(fs: FaceSet, sink: Sink, marksOf: (piece: number, lane:
     const s = fs.start[f] as number;
     const n = fs.len[f] as number;
     const kind = LANE_KINDS[fs.kind[f] as number] as string;
-    const material = MATERIAL[kind] as string;
+    // a street paved from wall to wall (P2-159) draws every top but its medians' in its own material
+    const material = (kind !== 'median' && kind !== 'planter' ? pavedOf?.(fs.piece[f] as number) : undefined) ?? (MATERIAL[kind] as string);
     const marks = (fs.lane[f] as number) >= 0 ? marksOf(fs.piece[f] as number, fs.lane[f] as number) : null;
     const P = (k: number): V3 => {
       const id = fs.ids[s + k] as number;
@@ -224,13 +225,17 @@ export interface StepReport {
 const FLUSH = new Set(['drive', 'parking', 'gore', 'junction']);
 
 /** The faces between tops of different height along shared edges, and the end caps of raised strip lanes. */
-export function emitSteps(fs: FaceSet, edges: EdgeMap, sink: Sink, kerbRaise: number, setFaces: ReadonlySet<number>): StepReport {
+export function emitSteps(fs: FaceSet, edges: EdgeMap, sink: Sink, kerbRaise: number, setFaces: ReadonlySet<number>, pavedOf?: (piece: number) => string | undefined): StepReport {
   const out: StepReport = { faces: 0, caps: 0, kerbs: { sampled: 0, minM: Infinity, maxM: -Infinity, off: 0, list: [], beside: { sampled: 0, off: 0, minM: Infinity, maxM: -Infinity, list: [] } } };
   for (let f = 0; f < fs.faces; f++) {
     const s = fs.start[f] as number;
     const n = fs.len[f] as number;
     const raise = fs.raise[f] as number;
     const kind = LANE_KINDS[fs.kind[f] as number] as string;
+    // the kerb of a median on a paved street is the street's stone (P2-159)
+    const paved = pavedOf?.(fs.piece[f] as number);
+    // (its own name, no lane UV like kerbface: the cutter merges it into the street's material, cutter.ts MERGED)
+    const stepMat = paved ? `${paved}face` : 'kerbface';
     for (let k = 0; k < n; k++) {
       const c = s + k;
       const d = s + ((k + 1) % n);
@@ -248,7 +253,7 @@ export function emitSteps(fs: FaceSet, edges: EdgeMap, sink: Sink, kerbRaise: nu
       if (twin === undefined) {
         // a raised strip lane that ends across the road with nothing after it
         if (raise < 1e-3 || (fs.station[f] as number) < 0 || Math.abs((fs.vs[c] as number) - (fs.vs[d] as number)) > 1e-6) continue;
-        sink.quad('kerbface', [ax, fs.ys[c] as number, az], [bx, fs.ys[d] as number, bz], [bx, (fs.ys[d] as number) - raise, bz], [ax, (fs.ys[c] as number) - raise, az], nrm);
+        sink.quad(stepMat, [ax, fs.ys[c] as number, az], [bx, fs.ys[d] as number, bz], [bx, (fs.ys[d] as number) - raise, bz], [ax, (fs.ys[c] as number) - raise, az], nrm);
         out.caps++;
         continue;
       }
@@ -259,7 +264,7 @@ export function emitSteps(fs: FaceSet, edges: EdgeMap, sink: Sink, kerbRaise: nu
       const db = (fs.ys[d] as number) - tb;
       // the higher face of the two draws the step
       if (da + db <= 0 || Math.max(da, db) < 0.005) continue;
-      sink.quad('kerbface', [ax, fs.ys[c] as number, az], [bx, fs.ys[d] as number, bz], [bx, tb, bz], [ax, ta, az], nrm);
+      sink.quad(stepMat, [ax, fs.ys[c] as number, az], [bx, fs.ys[d] as number, bz], [bx, tb, bz], [ax, ta, az], nrm);
       out.faces++;
       const other = LANE_KINDS[fs.kind[tf] as number] as string;
       if ((kind === 'kerb' || kind === 'band') && FLUSH.has(other) && fs.cut[f] === 0 && fs.cut[tf] === 0) {

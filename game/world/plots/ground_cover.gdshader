@@ -18,7 +18,8 @@ uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 uniform sampler2DArray tiles : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable;
 uniform float wear_by_code[16];
-// 0 open ground, 1 a landmark forecourt or pad (paved, never lawn), 2 a footway (pavers)
+// 0 open ground, 1 a landmark forecourt or pad (paved, never lawn), 2 a footway (pavers), 3 a street paved from wall
+// to wall (P2-159, the Chandni Chowk sandstone; the bake's tile material `chowk`)
 uniform int surface = 0;
 uniform bool has_cover = true;
 uniform float lib_layers = 1.0;
@@ -131,7 +132,10 @@ void fragment() {
 	vec3 col;
 	// the cover drawn here (a forecourt or a footway is paved whatever the area's cover)
 	int kind = code;
-	if (surface == 2) {
+	if (surface == 3 || code == 9) {
+		// the Chowk: its own faces, and every walk and patch of ground the plots step gave its cover (wall to wall)
+		kind = 9;
+	} else if (surface == 2) {
 		kind = 2;
 	} else if (surface == 1 && (kind == 4 || kind == 0)) {
 		kind = 2;
@@ -223,6 +227,57 @@ void fragment() {
 		float rubble = step(0.95, h12(rc)) * near * (1.0 - smoothstep(0.08, 0.2, length(rf)));
 		vec3 rcol = h12(rc + 2.0) < 0.5 ? lin(vec3(0.5, 0.48, 0.45)) : lin(vec3(0.5, 0.33, 0.25));
 		col = mix(col, rcol, rubble * 0.7);
+	} else if (kind == 9) {
+		// Chandni Chowk since the 2021 redevelopment (owner photos 06 to 09, 2026-11-18): pink and red sandstone from wall
+		// to wall at one level, muted by dust. Along the fronts square slabs in a stretcher bond, redder and spotted with paan
+		// and spills; further out (past about 4 to 6 m from the fronts, where the bollard lines stand) long slabs across the
+		// street, paler, a grey-pink polish worn by rickshaw wheels and feet, dust in the joints. The two lays blend over a
+		// couple of metres (the fronts' distance, B of the cover image, wanders with the plot line, so a hard course there
+		// meandered). `road_d` reads 0 on the street's own faces, so no kerb band is drawn here.
+		float off = build_d + (n1 - 0.5) * 0.4;
+		float walk = 1.0 - smoothstep(3.8, 6.0, off);
+		vec4 pw = lib_pieces_f(xz, vec2(0.6, 0.6), 0.008, 0.5, gfw);
+		vec4 pc = lib_pieces_f(xz.yx, vec2(0.6, 1.2), 0.008, 0.5, gfw.yx);
+		float pfw = lib_piece_fade(vec2(0.6, 0.6), gfw);
+		float pfc = lib_piece_fade(vec2(0.6, 1.2), gfw);
+		// each slab its own stone within one quarry's range, a pale one now and then (their mean once a slab is small)
+		vec3 red_a = lin(vec3(0.66, 0.5, 0.46));
+		vec3 red_b = lin(vec3(0.61, 0.46, 0.42));
+		vec3 pale = lin(vec3(0.7, 0.6, 0.56));
+		vec3 cw = mix(mix(red_a, red_b, h12(pw.zw + 3.0)), pale, step(0.86, h12(pw.zw + 9.0)) * 0.35);
+		cw = mix(mix(red_a, red_b, 0.5), cw, pfw);
+		vec3 cc = mix(mix(lin(vec3(0.67, 0.56, 0.52)), lin(vec3(0.62, 0.51, 0.48)), h12(pc.zw + 5.0)), pale, step(0.84, h12(pc.zw + 11.0)) * 0.3);
+		cc = mix(lin(vec3(0.645, 0.535, 0.5)), cc, pfc);
+		// wheel and foot wear: a grey-pink polish in soft lanes along the street, never a straight stripe
+		float polish = smoothstep(0.35, 0.75, fb(xz * vec2(0.05, 0.35) + 13.0)) * (1.0 - walk);
+		cc = mix(cc, lin(vec3(0.6, 0.56, 0.54)) * (0.94 + mid * 0.1), polish * 0.4);
+		col = mix(cc, cw, walk);
+		jm = mix(pc.x, pw.x, walk);
+		// the stone's own grain: small pale and dark flecks, a soft mottle a slab or two across
+		vec4 t = layer(xz, 3.0, L_CONCRETE);
+		col *= 0.88 + t.r * 0.24;
+		col *= 1.0 + (fb(xz * 0.8 + 3.0) - 0.5) * 0.1;
+		// dust settles in the joints and along the fronts
+		col = mix(col, col * 0.7 + lin(vec3(0.5, 0.44, 0.38)) * 0.12, jm * 0.85);
+		rough = 0.86 - polish * 0.08;
+	} else if (kind == 10) {
+		// the Lahori Gate approach (blueprint golden F4, target day_p2, where the grey stone reads most): grey stone flags
+		// in bays framed by red-pink sandstone courses every 6 m, worn and patched
+		vec4 pf = lib_pieces_f(xz, vec2(0.9, 0.6), 0.01, 0.5, gfw);
+		float fade = lib_piece_fade(vec2(0.9, 0.6), gfw);
+		vec3 grey = mix(lin(vec3(0.6, 0.58, 0.55)), lin(vec3(0.55, 0.53, 0.5)), h12(pf.zw + 2.0));
+		vec3 pink = mix(lin(vec3(0.64, 0.5, 0.46)), lin(vec3(0.6, 0.47, 0.43)), h12(pf.zw + 6.0));
+		vec2 bq = abs(fract(xz / 6.0) - 0.5) * 6.0;
+		float frame = 1.0 - smoothstep(0.55, 0.65, min(bq.x, bq.y));
+		vec3 c = mix(grey, pink, frame);
+		col = mix(mix(lin(vec3(0.575, 0.555, 0.525)), lin(vec3(0.62, 0.485, 0.445)), frame), c, fade);
+		vec4 t = layer(xz, 3.0, L_CONCRETE);
+		col *= 0.86 + t.r * 0.28;
+		jm = pf.x;
+		col = mix(col, col * 0.62, jm * 0.8);
+		// worn soft patches
+		float worn = smoothstep(0.6, 0.75, fb(xz * 0.11 + 4.0));
+		col = mix(col, col * lin(vec3(0.95, 0.93, 0.9)) + lin(vec3(0.5, 0.45, 0.4)) * 0.06, worn * 0.5);
 	} else if (kind == 8) {
 		// a pump forecourt: cast concrete slabs with dark oil stains
 		col = flagged(xz, vec2(4.0, 4.0), lin(vec3(0.6, 0.59, 0.56)), lin(vec3(0.55, 0.54, 0.52)), lin(vec3(0.3, 0.3, 0.29)), 2.4, gfw, jm);
@@ -250,6 +305,10 @@ void fragment() {
 	// on the CP band, already asphalt, a car park is the same surface and only its paint shows
 	float fray = abs(fb(xz * 0.9 + 31.0) - 0.5) * 0.25 + abs(n1 - 0.5) * 0.08;
 	float lot = 1.0 - smoothstep(-0.03, 0.04, lot_sd - fray);
+	// a street paved from wall to wall (kind 9) is never a car park: a lot ring that reaches over it stops at its paving
+	if (kind == 9) {
+		lot = 0.0;
+	}
 	if (lot > 0.0 && kind != 7 && kind != 1) {
 		float pick = smoothstep(0.4, 0.6, vn(xz * 0.045 + 7.0));
 		vec4 t = mix(layer(xz, 7.0, L_ASPHALT), layer(xz.yx + vec2(3.7, 1.3), 11.3, L_ASPHALT), pick);
@@ -265,10 +324,15 @@ void fragment() {
 	}
 	// dirt in bands: at the kerb (a dusty grey-brown line, thicker in places), at the foot of the walls
 	float kerb_band = 1.0 - smoothstep(0.25, 0.9 + mid * 0.8, road_d + (n1 - 0.5) * 0.35);
+	// a street paved from wall to wall has no kerb: its own faces read 0 to the road edge
+	if (kind == 9) {
+		kerb_band = 0.0;
+	}
 	float wall_band = 1.0 - smoothstep(0.1, 0.55 + mid * 0.5, build_d);
 	vec3 dust = lin(vec3(0.5, 0.45, 0.38));
 	col = mix(col, col * 0.62 + dust * 0.2, kerb_band * (0.55 + wear * 0.45));
-	col = mix(col, col * 0.7, wall_band * 0.6);
+	// (the Chowk is swept along its fronts every morning: a lighter band there, kind 9)
+	col = mix(col, col * 0.7, wall_band * (kind == 9 ? 0.3 : 0.6));
 	// weeds and moss (P2-037; P2-104 toned down: the boosted lime clumps up to half a metre read as paint blobs in every
 	// street shot): small ragged tufts of dull olive and dry khaki in the joints of old paving, along the kerb line and at
 	// the foot of the walls, more where the ground is worn, never lighter than the ground they grow from; a few low clumps
@@ -316,7 +380,7 @@ void fragment() {
 	float sr = length(sf) + (vn(xz * 41.0) - 0.5) * 0.16 + (vn(xz * 97.0) - 0.5) * 0.06;
 	spot *= 1.0 - smoothstep(0.1 - sfp, 0.24 + sfp, sr);
 	spot *= 1.0 - smoothstep(0.25, 0.5, sfp);
-	bool paan = h12(sc + 4.0) >= 0.5 && (kind == 3 || kind == 0);
+	bool paan = h12(sc + 4.0) >= 0.5 && (kind == 3 || kind == 0 || kind == 9);
 	vec3 spot_col = paan ? col * lin(vec3(0.72, 0.42, 0.36)) : col * 0.62;
 	col = mix(col, spot_col, spot * (paan ? 0.85 : 0.7));
 	// litter collects at the kerb and the walls: small bright scraps of plastic and paper
@@ -353,6 +417,15 @@ void fragment() {
 			float agg = vn(xz * 53.0 + 7.0) - 0.5;
 			float pit = fb(xz * 29.0 + 3.0) - 0.5;
 			col *= 1.0 + (agg * 0.3 + pit * 0.22) * (1.0 - smoothstep(4.0, 20.0, dist)) * (1.0 - grass_mask);
+		} else if (kind == 9 || kind == 10) {
+			// sandstone up close (P2-159: the audit read the slabs as one tone at 2 m): the stone's sand grain, darker iron
+			// specks and shallow weathering pits a few millimetres across, and the slab's own bedding streaks along its length
+			float sand = vn(xz * 61.0 + 5.0) - 0.5;
+			float speck = smoothstep(0.62, 0.72, fb(xz * 47.0 + 13.0));
+			float bed = fb(vec2(xz.x * 0.9, xz.y * 7.0) + 21.0) - 0.5;
+			float k = 1.0 - smoothstep(4.0, 22.0, dist);
+			col *= 1.0 + (sand * 0.26 + bed * 0.16) * k;
+			col *= 1.0 - speck * 0.22 * k;
 		}
 	}
 	// the look's exposure: plain light colours read near white unless they sit at about half (stylised.gd FLAT_GAIN)

@@ -37,7 +37,7 @@ export interface EdgeLeakResult {
 const CELL = 20;
 
 /** The materials of the drawn faces a car stands on (the ground, the surfaces beside the roads, the roads, kerbs, track beds). */
-export const STAND_MATS: ReadonlySet<string> = new Set(['ground', 'lawn', 'walkway', 'footpath', 'forecourt', 'plot', 'pad', 'bed', 'planter', 'road', 'joint', 'gore', 'parking', 'kerb', 'railbed']);
+export const STAND_MATS: ReadonlySet<string> = new Set(['ground', 'lawn', 'walkway', 'footpath', 'chowk', 'forecourt', 'plot', 'pad', 'bed', 'planter', 'road', 'joint', 'gore', 'parking', 'kerb', 'railbed']);
 /** Of those, the faces of a road: a road that crosses the line has its own barrier, and the edge wall never stands in it. */
 export const ROAD_MATS: ReadonlySet<string> = new Set(['road', 'joint', 'gore', 'parking']);
 /** The face index keeps faces this near the edge line (m). */

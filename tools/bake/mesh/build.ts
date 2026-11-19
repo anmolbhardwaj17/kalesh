@@ -82,6 +82,9 @@ export function buildRoadMesh(input: MeshInput): RoadMesh {
   const sink = new Sink();
   const marks = input.strips.map((s: Strip) => borderMarks(s.lanes));
   const first = input.strips.length;
+  // a street paved from wall to wall (P2-159): its tops and the kerbs of its medians in the street's tile material
+  const paved = input.paved;
+  const pavedOf = paved ? (piece: number): string | undefined => (piece < first ? paved.strips.get(piece) : paved.junctions.get(piece - first)) : undefined;
   const tops = emitTops(
     fs, sink,
     (piece, lane) => (piece < first ? [(marks[piece] as number[])[lane] as number, (marks[piece] as number[])[lane + 1] as number] : null),
@@ -89,9 +92,10 @@ export function buildRoadMesh(input: MeshInput): RoadMesh {
       const j = input.junctions[piece - first];
       return j ? { x: j.centre.x, z: j.centre.z, h: j.h } : null;
     },
+    pavedOf,
   );
   lap('tops');
-  const steps = emitSteps(fs, edges, sink, KERB_RAISE, junctions.setFaces);
+  const steps = emitSteps(fs, edges, sink, KERB_RAISE, junctions.setFaces, pavedOf);
   lap('kerbFaces');
   const grid = new FaceGrid(fs);
   const structures = buildStructures(input, fs, edges, grid, sink, borders, (si, i) => index.sheet(si, Math.min(i, (input.strips[si] as Strip).st.length - 2)));

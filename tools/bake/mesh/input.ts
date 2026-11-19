@@ -10,6 +10,7 @@ import type { Joint, Strip, StripEnd } from '../roads/model.ts';
 import type { ExplainedEnd, LaneBuild } from '../roads/network.ts';
 import type { MidCrossing } from '../roads/netctx.ts';
 import type { MedianRef, StripPair } from './medianfaces.ts';
+import type { PavedSet } from './paved.ts';
 
 /** A ring vertex: border `border` of the arm's strip at its end station, or a free point of corner `corner`. */
 export type MeshRingItem = { kind: 'cut'; arm: number; border: number } | { kind: 'pt'; x: number; z: number; corner: number; frac: number };
@@ -72,6 +73,11 @@ export interface MeshInput {
    * pier. Absent: every pier is the wall of its ring (as before P2-034).
    */
   variants?: readonly (string | null)[];
+  /**
+   * Streets paved from wall to wall (P2-159, paved.ts): strips and junctions drawn with their street's tile material at
+   * one level. Absent: none (the strips' own kerbs and footpaths).
+   */
+  paved?: PavedSet;
 }
 
 /**

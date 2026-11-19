@@ -1,0 +1,13 @@
+{
+  "_doc": "Streets whose whole width is one paved surface at one level (P2-159): no carriageway, no kerb, the paving from wall to wall. Read by the mesh step of the bake (tools/bake/mesh/paved.ts): every lane of a matching strip (drive, kerb, footpath, parking) and every junction whose arms are all matching or closed to cars is drawn with the tile material `material` (game: game/world/plots/ground_cover.gdshader surface 3) at the carriageway's height; medians and planters keep their own top and their kerb. The plots step (tools/plots/build.mjs) gives the open ground between those faces and the fronts the same paving (cover `cover`, harness/data/plot_edges.json covers). A street matches by its name (`names`, the graph edge's name) and, with `carFree`, only on edges the access step closes to cars. Road lines and access are not changed: this is a surface, not a road edit (the map is signed, decisions.md 2026-11-18).",
+  "streets": [
+    {
+      "id": "chandni_chowk",
+      "names": ["Chandni Chowk"],
+      "carFree": true,
+      "material": "chowk",
+      "cover": "chowk",
+      "evidence": "The 2021 redevelopment: red sandstone from wall to wall, no carriageway kerbs, the planted median with carved bollards, walkers, cycle rickshaws and bikes only (owner photos 06 to 09, 2026-11-18, and 01 to 05, 2026-11-14; GOLDEN_STREET.md sections 1 and 6 row 17; blueprint chandni_chowk_main.json golden plot C3). The car-free pieces from the Red Fort crossing to Fatehpuri: a street style belongs to the street (P2-146)."
+    }
+  ]
+}

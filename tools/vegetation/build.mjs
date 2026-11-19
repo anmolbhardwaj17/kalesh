@@ -24,13 +24,13 @@ const CLASS_OF = {
   lawn: C_GREEN, bed: C_GREEN, moat: C_GREEN,
   forecourt: C_PAVED, pad: C_PAVED,
   water: C_WATER,
-  walkway: C_WALK, footpath: C_WALK, kerb: C_WALK, planter: C_WALK, platform: C_WALK,
+  walkway: C_WALK, footpath: C_WALK, chowk: C_WALK, kerb: C_WALK, planter: C_WALK, platform: C_WALK,
   median: C_MEDIAN,
   road: C_ROAD, parking: C_ROAD, gore: C_ROAD, joint: C_ROAD, railbed: C_ROAD, bollard: C_ROAD,
   plot: C_BUILDING, building: C_BUILDING, landmark: C_BUILDING, landmark_red: C_BUILDING, wallbase: C_BUILDING,
 };
 /** Materials of decks and their parts: a triangle of these high over the ground marks the cells under it. */
-const DECK = new Set(['road', 'footpath', 'kerb', 'median', 'marking', 'joint', 'gore', 'parking', 'railbed', 'underside', 'fascia', 'barrier', 'platform', 'fob', 'ceiling', 'abutment', 'retaining', 'pier']);
+const DECK = new Set(['road', 'footpath', 'chowk', 'kerb', 'median', 'marking', 'joint', 'gore', 'parking', 'railbed', 'underside', 'fascia', 'barrier', 'platform', 'fob', 'ceiling', 'abutment', 'retaining', 'pier']);
 const HAS_HEIGHT = new Set([C_OPEN, C_GREEN, C_PAVED, C_MEDIAN]);
 const VEHICLES = new Set(['hatch', 'sedan', 'suv', 'van', 'taxi', 'auto', 'erick', 'scooter', 'moto', 'bus', 'truck', 'tempo']);
 
@@ -410,7 +410,7 @@ function canopyShare(grid, trees, areaOf, ids, names) {
   return Object.fromEntries(Object.keys(tot).map((n) => [n, Math.round((hit[n] / tot[n]) * 1000) / 1000]));
 }
 
-const HARD = new Set(['road', 'parking', 'gore', 'joint', 'median', 'footpath', 'kerb', 'walkway', 'planter', 'building', 'plot', 'landmark', 'landmark_red', 'wallbase', 'railbed', 'platform']);
+const HARD = new Set(['road', 'parking', 'gore', 'joint', 'median', 'footpath', 'chowk', 'kerb', 'walkway', 'planter', 'building', 'plot', 'landmark', 'landmark_red', 'wallbase', 'railbed', 'platform']);
 const SOLID = new Set(['building', 'plot', 'landmark', 'landmark_red', 'wallbase']);
 
 /** Drops plants whose trunk (or bush foot) lies on a hard triangle of its own tile (tools/vegetation/pilot_vegetation.test.mjs checks the same). */

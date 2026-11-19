@@ -56,7 +56,8 @@ const VEHICLE_M := 230.0
 ## The small props drawn only near (NEAR_M).
 const SMALL := ["barricade", "work_sign", "stand_sign", "pipes", "rebar", "cement_bags", "bricks", "trench", "pit", "earth_heap", "sand_heap", "mixer", "bins", "generator", "bench", "cart_icecream", "cart_tea", "balloon_seller", "sign_green"]
 ## Tile materials the ground shader draws (ground_cover.gdshader `surface`).
-const GROUND_SURFACES := {"ground": 0, "forecourt": 1, "pad": 1, "walkway": 2}
+## `chowk`: a street paved from wall to wall (P2-159, its faces in the bake's tile material of that name).
+const GROUND_SURFACES := {"ground": 0, "forecourt": 1, "pad": 1, "walkway": 2, "chowk": 3}
 
 var id := "plot_dress"
 var lane := "mesh"
