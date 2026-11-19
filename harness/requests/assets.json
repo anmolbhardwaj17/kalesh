@@ -109,7 +109,7 @@
       "id": "portrait_lead_bittu",
       "kind": "portrait",
       "intent": "Bittu, the auto driver: the approved look before any 3D model (reference sheet, front, side, back). The 3D model is made from this picture.",
-      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian man from Delhi, age 28, auto rickshaw driver, lean build, 1.72 m, tired but alert eyes, medium brown skin, a thin moustache and light stubble. Hair: thick black hair grown to the shoulders, pulled back into a small man bun at the back of the head, a few loose strands at the temples; clearly different from a short styled cut. Clothes: a khaki uniform shirt worn untucked with the sleeves rolled to the elbows, a little faded and creased, dark grey cotton trousers, brown leather sandals, a red and white checked cotton gamchha over the left shoulder lying flat on the chest and back (not covering the arm), a black thread on the right wrist.",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, hands well away from the hips, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian man from Delhi, age 28, auto rickshaw driver, lean build, 1.72 m, tired but alert eyes, medium brown skin, a thin moustache and light stubble. Hair: thick black hair grown to the shoulders, pulled back into a small man bun at the back of the head, a few loose strands at the temples; clearly different from a short styled cut. Clothes: a khaki uniform shirt worn untucked with the sleeves rolled to the elbows, a little faded and creased, dark grey cotton trousers, brown leather sandals, a red and white checked cotton gamchha over the left shoulder lying flat on the chest and back (not covering the arm), a black thread on the right wrist. Portrait format 2:3.",
       "generate": "portrait 1024x1536",
       "target": {
         "w": 512,
@@ -129,24 +129,23 @@
       "batch": null,
       "created": "2026-11-14T12:12:01.288Z",
       "review": {
-        "at": "2026-11-14T13:10:46.980Z",
-        "verdict": "ok",
-        "note": "Approved 2026-11-14 (lead presence T-pose): open khaki shirt over a dark vest, red gamchha at the neck, distinctive hair with faded sides, cheeky confident half smile, wiry arms, navy trousers, brown belt and sandals, steel watch and black thread; clean T-pose with gaps under the arms and between the legs. Reads as the hero from across a street.",
+        "at": "2026-11-19T21:28:00.130Z",
+        "verdict": "redo",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge).",
         "ingestedAt": "2026-11-14T13:09:30.579Z",
-        "fit": "pending",
-        "fitNote": "Use for image to 3D."
+        "removed": false
       },
       "redo": {
-        "at": "2026-11-14T13:04:53.072Z",
-        "note": "Owner 2026-11-14: Bittu reads as a believable person but not a game lead (no silhouette, low contrast, meek). Redo with lead presence: open khaki shirt over a dark vest, bold red gamchha at the neck, distinctive haircut, wiry strong build, confident stance."
+        "at": "2026-11-19T21:28:00.129Z",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge)."
       },
-      "promptAt": "2026-11-19T21:25:54.411Z"
+      "promptAt": "2026-11-19T21:28:00.130Z"
     },
     {
       "id": "portrait_lead_meera",
       "kind": "portrait",
       "intent": "SI Meera Rana, the cop: the approved look before any 3D model (reference sheet, front, side, back). The 3D model is made from this picture.",
-      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian woman from Delhi, age 31, Sub-Inspector of an invented city police force, fit build, 1.64 m, a direct calm stare, warm brown skin. Hair: black, pulled back tight into a neat low bun at the nape. Clothes: a khaki police uniform shirt with full sleeves, neatly tucked into khaki trousers, shoulder straps with no badges, no insignia, no name tag and no text anywhere, a plain dark brown belt with a closed holster on the right hip, black leather shoes, a small steel watch on the left wrist.",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, hands well away from the hips, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian woman from Delhi, age 31, Sub-Inspector of an invented city police force, fit build, 1.64 m, a direct calm stare, warm brown skin. Hair: black, pulled back tight into a neat low bun at the nape. Clothes: a khaki police uniform shirt with full sleeves, neatly tucked into khaki trousers, shoulder straps with no badges, no insignia, no name tag and no text anywhere, a plain dark brown belt with a closed holster on the right hip, black leather shoes, a small steel watch on the left wrist. Portrait format 2:3.",
       "generate": "portrait 1024x1536",
       "target": {
         "w": 512,
@@ -166,20 +165,23 @@
       "batch": null,
       "created": "2026-11-14T12:12:01.340Z",
       "review": {
-        "at": "2026-11-14T13:02:26.364Z",
-        "verdict": "ok",
-        "note": "Approved 2026-11-14 (T-pose front): clean T-pose, clear background between the legs up to the crotch (an earlier squashed crop of mine wrongly showed them touching), strong composed face with the eyebrow scar, tight bun, uniform, red thread and watch. Ready for image to 3D.",
+        "at": "2026-11-19T21:28:00.225Z",
+        "verdict": "redo",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge).",
         "ingestedAt": "2026-11-14T12:59:18.307Z",
-        "fit": "pending",
-        "fitNote": "Use for image to 3D."
+        "removed": false
       },
-      "promptAt": "2026-11-19T21:25:54.454Z"
+      "promptAt": "2026-11-19T21:28:00.225Z",
+      "redo": {
+        "at": "2026-11-19T21:28:00.225Z",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge)."
+      }
     },
     {
       "id": "portrait_lead_danny",
       "kind": "portrait",
       "intent": "Danny, the small-time fixer: the approved look before any 3D model (reference sheet, front, side, back). The 3D model is made from this picture.",
-      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian man from Delhi, age 28, small-time fixer, slim build, 1.78 m. Face: confident half smile with the mouth closed, short beard stubble, styled wavy black hair with dark sunglasses pushed up on top of the head (not on the eyes); keep this hair exactly. Clothes: a maroon bomber jacket worn open at the front, fitted close to the torso and arms with natural shoulders (not puffy, no bulge at the chest or back), the rib hem sitting at the waist and clearly separate from the jeans; a patterned printed shirt with tan, red and blue blocks, a thin gold chain, a gold bangle on the right wrist and a black watch on the left wrist, slim dark grey jeans, white sneakers.",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, hands well away from the hips, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian man from Delhi, age 28, small-time fixer, slim build, 1.78 m. Face: confident half smile with the mouth closed, short beard stubble, styled wavy black hair with dark sunglasses pushed up on top of the head (not on the eyes); keep this hair exactly. Clothes: a maroon bomber jacket worn open at the front, fitted close to the torso and arms with natural shoulders (not puffy, no bulge at the chest or back), the rib hem sitting at the waist and clearly separate from the jeans; a patterned printed shirt with tan, red and blue blocks, a thin gold chain, a gold bangle on the right wrist and a black watch on the left wrist, slim dark grey jeans, white sneakers. Portrait format 2:3.",
       "generate": "portrait 1024x1536",
       "target": {
         "w": 512,
@@ -199,14 +201,17 @@
       "batch": null,
       "created": "2026-11-14T12:12:01.385Z",
       "review": {
-        "at": "2026-11-14T13:00:27.292Z",
-        "verdict": "ok",
-        "note": "Approved 2026-11-14 (T-pose front): clean T-pose, jacket open with the rib hem clearly separate from the jeans, legs apart, sunglasses up on the head, chain, bangle, watch. Ready for image to 3D.",
+        "at": "2026-11-19T21:28:00.313Z",
+        "verdict": "redo",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge).",
         "ingestedAt": "2026-11-14T12:59:12.611Z",
-        "fit": "pending",
-        "fitNote": "Use for image to 3D."
+        "removed": false
       },
-      "promptAt": "2026-11-19T21:25:54.497Z"
+      "promptAt": "2026-11-19T21:28:00.313Z",
+      "redo": {
+        "at": "2026-11-19T21:28:00.312Z",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge)."
+      }
     },
     {
       "id": "tex_pragati_mural_wave",
@@ -5771,6 +5776,198 @@
         "fit": "pending",
         "fitNote": "reel or UI use only, not a game scene; check in reel compose"
       }
+    },
+    {
+      "id": "portrait_crowd_chai_seller",
+      "kind": "portrait",
+      "intent": "Crowd: chai seller, man 55",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian man from Delhi, age 55, chai seller, thin, grey stubble, deep brown skin, short grey hair; a white cotton vest under an open half-sleeve checked shirt, loose grey pyjama trousers, a small cloth towel over one shoulder, rubber slippers.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_chai_seller.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.360Z"
+    },
+    {
+      "id": "portrait_crowd_student",
+      "kind": "portrait",
+      "intent": "Crowd: college student, woman 20",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian woman from Delhi, age 20, college student, slim, light brown skin, long black hair in a loose ponytail; a mustard cotton kurti over blue jeans, a printed dupatta around the neck, a small sling bag across the body, white canvas sneakers.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_student.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.404Z"
+    },
+    {
+      "id": "portrait_crowd_office",
+      "kind": "portrait",
+      "intent": "Crowd: office worker, man 35",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian man from Delhi, age 35, office worker, average build, medium brown skin, short neat hair, clean shaven; a light blue formal shirt tucked into grey trousers, a plain ID lanyard with no text, a dark laptop backpack on both shoulders, black office shoes.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_office.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.449Z"
+    },
+    {
+      "id": "portrait_crowd_shopper",
+      "kind": "portrait",
+      "intent": "Crowd: shopper in a saree, woman 45",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian woman from Delhi, age 45, shopper, medium build, warm brown skin, black hair in a low bun; a green printed cotton saree with a plain beige cardigan over it, a cloth shopping bag held in one hand away from the body, flat sandals.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_shopper.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.492Z"
+    },
+    {
+      "id": "portrait_crowd_sikh_elder",
+      "kind": "portrait",
+      "intent": "Crowd: Sikh elder, man 65",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an elderly Sikh man from Delhi, age 65, upright and dignified, light brown skin, a white flowing beard, a navy blue turban; a grey wool sweater over a white kurta, dark trousers, brown leather shoes.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_sikh_elder.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.547Z"
+    },
+    {
+      "id": "portrait_crowd_rickshaw",
+      "kind": "portrait",
+      "intent": "Crowd: cycle rickshaw puller, man 40",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian man from Delhi, age 40, cycle rickshaw puller, wiry and strong, dark brown skin, short black hair, a thin moustache; a faded blue checked shirt with sleeves rolled up, brown trousers folded at the ankle, rubber slippers, a cotton towel tied around the neck.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_rickshaw.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.603Z"
+    },
+    {
+      "id": "portrait_crowd_delivery",
+      "kind": "portrait",
+      "intent": "Crowd: delivery rider on foot, man 25",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian man from Delhi, age 25, delivery rider, slim, medium brown skin, short spiky hair; a plain orange zip jacket with no logo or text, black track pants, grey running shoes, a square insulated delivery bag on the back with no logo.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_delivery.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.658Z"
+    },
+    {
+      "id": "portrait_crowd_grandmother",
+      "kind": "portrait",
+      "intent": "Crowd: grandmother in a shawl, woman 62",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian woman from Delhi, age 62, grandmother, small and slightly stooped, light brown skin, grey hair in a bun; a maroon salwar kameez with a cream wool shawl wrapped over the shoulders, simple flat chappals, thin glass bangles.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_grandmother.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.735Z"
     }
   ]
 }
