@@ -744,3 +744,4 @@
 {"id":"mmwn9k594","ts":"2026-11-19T08:03:43.384Z","text":"See, if it doesn't work, we can mark it as deferred with the root causes and all and continue working on rest of the stuff. No need to stop and ask me.","source":"terminal"}
 {"id":"mmwnbzxuz","ts":"2026-11-19T09:11:59.531Z","text":"Bro, I don't like this way that you are doing. Just make this fix, man. And test in one certain area, not the entire thing. We are wasting so much time. Or do you think I'm saying something wrong and that's not how we should proceed?","source":"terminal"}
 {"id":"mmwnek3xs","ts":"2026-11-19T10:23:39.760Z","text":"What if it doesn't get passed? Then what will you do? Also, what are these five shells that are running? Whichever is inactive or we are not using, we can remove those.","source":"terminal"}
+{"id":"mmwneoch6","ts":"2026-11-19T10:26:57.451Z","text":"then what's next?","source":"terminal"}
