@@ -147,3 +147,23 @@ How this list works:
 | Jhandewalan Devi temple | Bhuli Bhatiyari ka Mahal (block anchor) |
 | Birla Mandir (Lakshmi Narayan Temple), edge | Buddha Jayanti Park |
 | Karol Bagh market, edge | Talkatora Garden and Stadium |
+
+## Owner picks, 20 Nov 2026
+
+Built when work reaches the district, at the real place. Places of worship under the respect rule.
+
+| District | Pick | Note |
+|---|---|---|
+| Purani Dilli | Gurudwara Sis Ganj Sahib | A real landmark, not a plain block |
+| Purani Dilli | Digambar Jain Lal Mandir | Red, as the real one (P2-275 fixes the colour on the golden street) |
+| Purani Dilli | Gali Paranthe Wali | The lane off Chandni Chowk with its paratha shops |
+| Station | Imperial Cinema and Sheila Cinema | Near New Delhi station, at their real places |
+| Connaught Place | Palika Bazaar (in game as Patal Bazaar, CP-04) | Now shown as buildings: wrong. Open park on top, the dome and stair entrances. Task P2-286. The market inside later if needed |
+| Connaught Place | Tibetan Market, Janpath | |
+| ITO | Old iron bridge (Loha Pul) | Make the rail bridge look like it |
+| Raisina and Lutyens | Lodhi Garden and its tombs | Block RL-04 already plans the garden corner |
+| Raisina and Lutyens | Lodhi Colony street art | Must have |
+| Raisina and Lutyens | Nawab Market (RL-03) looks like Khan Market | The U-shaped market court |
+| South spine | Safdarjung Hospital opposite AIIMS | Real place, across the road from AIIMS (SS-01) |
+| South spine | INA market | Low priority; in game as Fauji Market (SS-02) |
+| Hauz Khas | Deer park beside the Hauz Khas tank | Only if the area has room for it; no compulsion |
