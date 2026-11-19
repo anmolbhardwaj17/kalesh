@@ -1620,3 +1620,6 @@ Decision: a third agent slot for low intensity work that never takes the heavy l
 
 ## 2026-11-20 The game is set in present-day Delhi
 Decision: Kalesh is set in today's Delhi (the mid-2020s), with no year shown on screen. Everything follows current Delhi: the redeveloped car-free Chandni Chowk, Bharat Mandapam, Kartavya Path and the National War Memorial, CNG autos and e-rickshaws, the Metro, UPI QR codes at stalls, phones everywhere. Old photos are never used for how things look now. Why: the owner, 2026-11-20: "the life the game will show will be based in which year? Current year only, right?"; the docs already build from dated current photos but never wrote the year down.
+
+## 2026-11-20 Lead character models: 30,000 triangles
+Decision: the three lead model cards (model_lead_*) take up to 30,000 triangles, the signed lead budget in FIDELITY_BAR.md row 2; crowd models keep the 25,000 default and aim at about 6,000. Why: the owner's first Tripo Smart Mesh of Bittu came out at 14,361 quads (about 28,700 triangles); the 25,000 card default was a generic number, not the budget.

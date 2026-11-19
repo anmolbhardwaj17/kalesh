@@ -8,7 +8,7 @@
       "generate": "rigged .glb (or the Mixamo .fbx, converted on upload), humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_lead_bittu.glb",
-        "maxTriangles": 25000,
+        "maxTriangles": 30000,
         "maxMaterials": 3
       },
       "placeholder": {
@@ -43,7 +43,7 @@
       "generate": "rigged .glb (or the Mixamo .fbx, converted on upload), humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_lead_meera.glb",
-        "maxTriangles": 25000,
+        "maxTriangles": 30000,
         "maxMaterials": 3
       },
       "placeholder": {
@@ -78,7 +78,7 @@
       "generate": "rigged .glb (or the Mixamo .fbx, converted on upload), humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_lead_danny.glb",
-        "maxTriangles": 25000,
+        "maxTriangles": 30000,
         "maxMaterials": 3
       },
       "placeholder": {
