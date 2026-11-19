@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T10:59:48.998Z",
+  "updated": "2026-11-19T11:00:10.247Z",
   "phases": [
     {
       "id": "P0",
@@ -5965,7 +5965,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "Owner 2026-11-15 screenshot (Bittu at a wall): (1) a dark window panel and the painted wall text 'Cab Waiting Bay' sit on the same plane, so the window cuts the paint with a jagged, flickering edge (z-fighting); (2) posters show a grey rectangular backing card around them (decal quad or alpha not cut out); (3) placement logic: wall paint and posters must never sit over a window or opening (a placement rule: decals only on solid wall area, kept clear of openings, doors and signs). Fix all three at the cause in the kits and the decal placer, add the case to the shimmer and overlap check, and add this view to the benchmark board (P2-084).",
@@ -5985,7 +5985,10 @@
           "approach": "One small speed fix on the teleport path only (layers file read once per tile on the worker or cached; finish skipped for far surfaces); stream_teleport under 2 s and boot under 5.6 s; else undo the costliest change; then merge and defer the rest",
           "at": "2026-11-19T10:31:13.842Z"
         }
-      ]
+      ],
+      "done": "2026-11-19T11:00:10.229Z",
+      "summary": "Rounds 1 to 5: shimmer scan and coplanar audit, mesh finish step for every kit and recipe, placement resolver with layers per placed piece; 66,922 to 55 flipping px on the golden views, owner wall view 0 (verifier on 8eff6968). Round 5 speed fix: rail sleepers kept apart at placement instead of finished, module library finished on the worker pool; stream_teleport CP 1.17 s, ITO 1.48 s (limit 2 s), boot 5.3 to 5.5 s (ceiling 5.6 s), verify --quick 18/18, npm test green, rail yard shot read. Leftovers in DEFERRED.md: P2-265 (55 px, 1 tile pair, frame layers, before P2-165), P2-266 (bare rail at switches), vehicles P2-115.",
+      "commit": "ec1f62ae"
     },
     {
       "id": "P7-002",
