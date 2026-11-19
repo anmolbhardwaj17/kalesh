@@ -284,34 +284,69 @@
     },
     {
       "id": "plot_barricade",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
       "sheet": "harness/reports/reality/plot_barricade.jpg",
       "refs": [
-        "harness/design/reference/reality/plot_barricade/00.jpg",
-        "harness/design/reference/reality/plot_barricade/01.jpg"
+        "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+        "harness/design/reference/reality/plot_barricade/01.jpg",
+        "harness/design/reference/reality/plot_barricade/00.jpg"
       ],
       "scores": {
-        "shape": 3,
-        "size": 6,
-        "material": 4,
-        "wear": 2,
-        "detail": 3,
-        "mounting": 5,
-        "light": 5,
-        "game": 3
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7,
+        "detail": 8.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 9
       },
-      "average": 3.88,
-      "pass": false,
-      "notes": "Striped panels and a white block with a cone. The real Delhi Police barricade is a yellow steel frame on small wheels with a mesh panel and a red DELHI POLICE plate, chipped and dusty. Shape and lettering missing.",
-      "status": "redo",
-      "round": 1,
-      "history": [],
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "why": {
+        "shape": "folding police barricade with feet",
+        "size": "PASS 8.06. Raise wear: dust, bent bars and scrapes on the next pass",
+        "material": "painted steel with chips",
+        "wear": "yellow is clean, real ones are dusty and bent",
+        "detail": "bilingual Delhi Police board, hazard stripes",
+        "mounting": "PASS 8.06. Raise wear: dust, bent bars and scrapes on the next pass",
+        "light": "no glow or reflective sheeting at night",
+        "game": "PASS 8.06. Raise wear: dust, bent bars and scrapes on the next pass"
+      },
+      "average": 8.06,
+      "meets": true,
+      "pass": true,
+      "notes": "PASS 8.06. Raise wear: dust, bent bars and scrapes on the next pass",
+      "status": "ok",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 3.88,
+          "pass": false,
+          "scores": {
+            "shape": 3,
+            "size": 6,
+            "material": 4,
+            "wear": 2,
+            "detail": 3,
+            "mounting": 5,
+            "light": 5,
+            "game": 3
+          }
+        }
+      ]
     },
     {
       "id": "plot_bench",
@@ -778,43 +813,51 @@
     },
     {
       "id": "wall_railing",
-      "task": null,
-      "date": "2026-11-18",
-      "scorer": "judge",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
       "verified": true,
-      "by": "look judge RL-01 2026-11-18",
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
       "source": {
-        "report": "harness/data/judge/RL-01/2026-11-18.json",
-        "zone": "RL-01",
-        "at": "2026-11-18T07:12:14.332Z",
-        "view": "v07",
-        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
       },
       "sheet": "harness/reports/judge/RL-01/2026-11-18_1/views/v07.jpg",
       "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+        "harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg",
         "harness/design/reference/reality/wall_railing/06.jpg",
-        "harness/design/reference/reality/wall_railing/07.jpg",
-        "harness/design/reference/reality/wall_railing/04.jpg"
+        "harness/design/reference/reality/wall_railing/07.jpg"
       ],
       "scores": {
-        "shape": 5,
-        "size": 6,
-        "material": 5,
-        "wear": 4,
-        "detail": 5,
-        "mounting": 4.5,
-        "light": 6,
-        "game": 5
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
       },
-      "extra": {
-        "consistency": 5
+      "why": {
+        "shape": "red oxide bars on a flange post and plinth",
+        "size": "7.8. Next: flat bar tops, plinth coping and relief, dust at the foot",
+        "material": "iron reads, plinth is plain",
+        "wear": "rust streak on plinth, bars clean",
+        "detail": "spear tips are not in SV 02, which has flat tops, and the plinth has no relief",
+        "mounting": "7.8. Next: flat bar tops, plinth coping and relief, dust at the foot",
+        "light": "no sheen on the bars at golden hour",
+        "game": "7.8. Next: flat bar tops, plinth coping and relief, dust at the foot"
       },
-      "average": 5.06,
+      "average": 7.75,
       "meets": false,
       "pass": false,
-      "notes": "Top rail steps at joints, brown smudges float on the bars, one gold panel (v23); placed as a ring round India Gate where the photos show none.",
+      "notes": "7.8. Next: flat bar tops, plinth coping and relief, dust at the foot",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -831,6 +874,23 @@
             "mounting": 6,
             "light": 6,
             "game": 6
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "scorer": "judge",
+          "by": "look judge RL-01 2026-11-18",
+          "average": 5.06,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 6,
+            "material": 5,
+            "wear": 4,
+            "detail": 5,
+            "mounting": 4.5,
+            "light": 6,
+            "game": 5
           }
         }
       ]
@@ -1045,35 +1105,70 @@
     },
     {
       "id": "lamp_street_pole",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
       "sheet": "harness/reports/reality/lamp_street_pole.jpg",
       "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_160.jpg",
+        "harness/design/target/PD-01/day_p2_lahori-gate-forecourt.jpg",
         "harness/design/reference/reality/lamp_street_pole/00.jpg",
-        "harness/design/reference/reality/lamp_street_pole/03.jpg",
-        "harness/design/reference/reality/lamp_street_pole/06.jpg"
+        "harness/design/reference/reality/lamp_street_pole/03.jpg"
       ],
       "scores": {
-        "shape": 5,
-        "size": 6,
-        "material": 5,
-        "wear": 4,
-        "detail": 4,
-        "mounting": 6,
-        "light": 6,
-        "game": 5
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
       },
-      "average": 5.13,
+      "why": {
+        "shape": "tapered octagonal pole and base shroud read, feeder box visible; head only seen small (15 m), the close board shows no head",
+        "size": "7.7. Close board frames the pole shaft only: ask for a head close shot. Next: head with LED bar, rust at the base",
+        "material": "weathered grey steel, no paint layer or rust streaks",
+        "wear": "weathered steel and strap read",
+        "detail": "head detail not visible at the sheet size",
+        "mounting": "7.7. Close board frames the pole shaft only: ask for a head close shot. Next: head with LED bar, rust at the base",
+        "light": "no readable lamp glow on the head at night",
+        "game": "7.7. Close board frames the pole shaft only: ask for a head close shot. Next: head with LED bar, rust at the base"
+      },
+      "average": 7.69,
+      "meets": false,
       "pass": false,
-      "notes": "The road lamp poles are thin and plain and hard to pick out in the frames. Real Delhi road lights: tall octagonal galvanised poles with a curved single or double arm and LED heads, base box, posters and cables.",
+      "notes": "7.7. Close board frames the pole shaft only: ask for a head close shot. Next: head with LED bar, rust at the base",
       "status": "redo",
-      "round": 1,
-      "history": [],
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 5.13,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 6,
+            "material": 5,
+            "wear": 4,
+            "detail": 4,
+            "mounting": 6,
+            "light": 6,
+            "game": 5
+          }
+        }
+      ]
     },
     {
       "id": "kit_shop",
@@ -1882,6 +1977,565 @@
       "pass": false,
       "notes": "Plain plaster wings, no dome. Only a gate photo exists, so the shape is not checked against the real house; a tall narrow piece stands in the middle of the front.",
       "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "barricade_water_red",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/barricade_water_red.jpg",
+      "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "arch, slots and chevron panel now match SV 03, but only 5 short slots (photo has taller, more slots), no side hand holes, chair-back read",
+        "size": "Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes",
+        "material": "red plastic has no moulded sheen or edge roundness, flat orange",
+        "wear": "dust gradient at the foot reads, but as a smooth fade not scuffs or tyre marks",
+        "detail": "label strip and chevrons are faint at 2 m",
+        "mounting": "Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes",
+        "light": "matte, no spec on the plastic at golden hour",
+        "game": "Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes"
+      },
+      "average": 7.56,
+      "meets": false,
+      "pass": false,
+      "notes": "Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "bollard_striped",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/bollard_striped.jpg",
+      "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg",
+        "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "dome too pointed (egg), photo is a squat round cap on a straight shaft",
+        "size": "7.6. Close but under 8. Next: lower cap curve, second ring, dirt at the foot",
+        "material": "painted concrete reads, paint too even",
+        "wear": "grime and chips at the cap, none at the foot where kerb dirt collects",
+        "detail": "one red band only, no moulded ring or flaking lines",
+        "mounting": "7.6. Close but under 8. Next: lower cap curve, second ring, dirt at the foot",
+        "light": "matte paint, no highlight on the dome at golden hour",
+        "game": "7.6. Close but under 8. Next: lower cap curve, second ring, dirt at the foot"
+      },
+      "average": 7.63,
+      "meets": false,
+      "pass": false,
+      "notes": "7.6. Close but under 8. Next: lower cap curve, second ring, dirt at the foot",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "cc_bollard_octagonal",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/cc_bollard_octagonal.jpg",
+      "refs": [
+        "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+        "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg"
+      ],
+      "scores": {
+        "shape": 6.5,
+        "size": 8,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 8,
+        "light": 7,
+        "game": 8
+      },
+      "why": {
+        "shape": "stacked discs are soft and shallow, photo has chamfered octagon tiers, a pyramid tip on each base face",
+        "size": "Next source: model the octagon chamfers and corner tips as real geometry and use a normal map for the star, from owner photo 05",
+        "material": "sandstone tone matches the paving so it melts into it, no grain",
+        "wear": "clean, no dust or damp stain",
+        "detail": "star carving is a faint print, not carved depth",
+        "mounting": "Next source: model the octagon chamfers and corner tips as real geometry and use a normal map for the star, from owner photo 05",
+        "light": "no self shadow in the carved steps, flat in shade",
+        "game": "Next source: model the octagon chamfers and corner tips as real geometry and use a normal map for the star, from owner photo 05"
+      },
+      "average": 7.19,
+      "meets": false,
+      "pass": false,
+      "notes": "Next source: model the octagon chamfers and corner tips as real geometry and use a normal map for the star, from owner photo 05",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "cc_jaali_screen",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/cc_jaali_screen.jpg",
+      "refs": [
+        "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 6.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "panel, posts and plinth read, but the lattice is regular circles and stars where photo 05 is organic floral scroll",
+        "size": "Next source: a floral jaali alpha cut from photo 05 as the mesh pattern; add dust and chips",
+        "material": "sandstone fine, flat across the panel",
+        "wear": "clean, no dust in the cut holes, no chipped edges",
+        "detail": "depth in the cut is good, pattern wrong",
+        "mounting": "Next source: a floral jaali alpha cut from photo 05 as the mesh pattern; add dust and chips",
+        "light": "cut holes throw no shadow patterns on the paving at this angle",
+        "game": "Next source: a floral jaali alpha cut from photo 05 as the mesh pattern; add dust and chips"
+      },
+      "average": 7.56,
+      "meets": false,
+      "pass": false,
+      "notes": "Next source: a floral jaali alpha cut from photo 05 as the mesh pattern; add dust and chips",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "cc_kiosk_sandstone",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/cc_kiosk_sandstone.jpg",
+      "refs": [
+        "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+        "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 8,
+        "wear": 8,
+        "detail": 8.5,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
+      "why": {
+        "shape": "cornice, canopy, sill, plinth bricks all read",
+        "size": "PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes",
+        "material": "ribbed green shutter and sandstone courses are real material",
+        "wear": "rust chips on the shutter now sit in the ribs and near the sill, stone is clean",
+        "detail": "ribs, sill, plinth bricks, cornice",
+        "mounting": "PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes",
+        "light": "PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes",
+        "game": "PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes"
+      },
+      "average": 8.06,
+      "meets": true,
+      "pass": true,
+      "notes": "PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes",
+      "status": "ok",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "cc_lamp_heritage",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/cc_lamp_heritage.jpg",
+      "refs": [
+        "harness/design/reference/owner/chandni_chowk_main/01_sandstone_street_sisganj_day.jpg",
+        "harness/design/reference/owner/chandni_chowk_main/02_night_lit_street.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
+      "why": {
+        "shape": "curved twin arms and lantern domes good, photo shows hung lanterns on a fluted collar",
+        "size": "The close board frames the sky and shows no base, so the foot was judged on the sheet. Next: lantern shape from photo 02, base casting, paint wear",
+        "material": "dark painted iron, flat, no rust",
+        "wear": "clean pole, no rust at the base or paint loss",
+        "detail": "ring collar only, no fluting or base ornament",
+        "mounting": "The close board frames the sky and shows no base, so the foot was judged on the sheet. Next: lantern shape from photo 02, base casting, paint wear",
+        "light": "warm pool at night is right",
+        "game": "The close board frames the sky and shows no base, so the foot was judged on the sheet. Next: lantern shape from photo 02, base casting, paint wear"
+      },
+      "average": 7.5,
+      "meets": false,
+      "pass": false,
+      "notes": "The close board frames the sky and shows no base, so the foot was judged on the sheet. Next: lantern shape from photo 02, base casting, paint wear",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "cc_median_fence",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/cc_median_fence.jpg",
+      "refs": [
+        "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+        "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg"
+      ],
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7.5,
+        "detail": 8,
+        "mounting": 8.5,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "posted mesh bays round a kerbed oval, mesh sags between posts, same as photos 03 and 06",
+        "size": "PASS 8.0. Polish: darker soil and dust on the kerb, denser shrubs inside",
+        "material": "kerb and mesh good",
+        "wear": "kerb is too clean, no dust on the soil",
+        "detail": "bevel step on the kerb, post tops, sag",
+        "mounting": "kerb sits on the paving",
+        "light": "mesh shadow is thin at golden hour",
+        "game": "PASS 8.0. Polish: darker soil and dust on the kerb, denser shrubs inside"
+      },
+      "average": 8,
+      "meets": true,
+      "pass": true,
+      "notes": "PASS 8.0. Polish: darker soil and dust on the kerb, denser shrubs inside",
+      "status": "ok",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "cc_planter_terracotta",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/cc_planter_terracotta.jpg",
+      "refs": [
+        "harness/design/reference/owner/chandni_chowk_main/09_2026-11-18_159.jpg",
+        "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "bowl with lip band on a pedestal",
+        "size": "7.7. Next: salt bloom and chips on the rim, darker soil with litter",
+        "material": "terracotta glow is smooth, no pitting",
+        "wear": "clean, no salt bloom or chips as in photo 09",
+        "detail": "soil is a flat pale disc with white dots",
+        "mounting": "7.7. Next: salt bloom and chips on the rim, darker soil with litter",
+        "light": "very dark inside the bowl at night, no bounce",
+        "game": "7.7. Next: salt bloom and chips on the rim, darker soil with litter"
+      },
+      "average": 7.69,
+      "meets": false,
+      "pass": false,
+      "notes": "7.7. Next: salt bloom and chips on the rim, darker soil with litter",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "road_bollard",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/road_bollard.jpg",
+      "refs": [
+        "harness/design/reference/reality/wall_chain/03.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 8.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "steel pipe with two white bands",
+        "size": "7.5. Next: a dated photo of a real steel bollard",
+        "material": "brushed steel reads",
+        "wear": "no scuffs, rust at the base bolts or road dirt",
+        "detail": "base plate bolts only",
+        "mounting": "7.5. Next: a dated photo of a real steel bollard",
+        "light": "no reflective band catching the lamp at night",
+        "game": "the reference photo does not show this bollard, so Delhi match is weak"
+      },
+      "average": 7.5,
+      "meets": false,
+      "pass": false,
+      "notes": "7.5. Next: a dated photo of a real steel bollard",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "road_sign",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/road_sign.jpg",
+      "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg"
+      ],
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7,
+        "detail": 9,
+        "mounting": 8.5,
+        "light": 8,
+        "game": 9
+      },
+      "why": {
+        "shape": "arrow board and two posts, same as SV 02",
+        "size": "PASS 8.3",
+        "material": "PASS 8.3",
+        "wear": "board is clean, real ones are dusty with stickers",
+        "detail": "four scripts, arrow, post clamps",
+        "mounting": "PASS 8.3",
+        "light": "PASS 8.3",
+        "game": "PASS 8.3"
+      },
+      "average": 8.25,
+      "meets": true,
+      "pass": true,
+      "notes": "PASS 8.3",
+      "status": "ok",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "veg_median_shrub",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/veg_median_shrub.jpg",
+      "refs": [
+        "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 8,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "three round balls, too even, photo is a dense low mass",
+        "size": "7.6. Next: denser, irregular mass, darker leaf, fill the bed",
+        "material": "leaf scan reads, balls are pale",
+        "wear": "no dust and no dead leaves",
+        "detail": "leaf layer is uniform, no flowers or dry twigs",
+        "mounting": "kerb is a bare rim",
+        "light": "7.6. Next: denser, irregular mass, darker leaf, fill the bed",
+        "game": "a plain bed shape, not the netted garden of the photo"
+      },
+      "average": 7.56,
+      "meets": false,
+      "pass": false,
+      "notes": "7.6. Next: denser, irregular mass, darker leaf, fill the bed",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "veg_planter_sapling",
+      "task": "P2-155",
+      "date": "2026-11-19",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-155 3df9702",
+      "commit": "3df9702",
+      "source": {
+        "report": "harness/data/critic/P2-155/2026-11-19.json",
+        "role": "verifier",
+        "task": "P2-155",
+        "commit": "3df9702"
+      },
+      "sheet": "harness/reports/reality/veg_planter_sapling.jpg",
+      "refs": [
+        "harness/design/reference/owner/chandni_chowk_main/09_2026-11-18_159.jpg",
+        "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp"
+      ],
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7,
+        "detail": 8.5,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
+      "why": {
+        "shape": "real leaf scan on a trunk in a bowl",
+        "size": "PASS 8.0",
+        "material": "PASS 8.0",
+        "wear": "pot and soil clean, soil is a pale disc",
+        "detail": "PASS 8.0",
+        "mounting": "PASS 8.0",
+        "light": "PASS 8.0",
+        "game": "PASS 8.0"
+      },
+      "average": 8,
+      "meets": true,
+      "pass": true,
+      "notes": "PASS 8.0",
+      "status": "ok",
       "round": 1,
       "history": []
     }

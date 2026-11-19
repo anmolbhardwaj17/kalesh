@@ -1515,3 +1515,7 @@ Decision: the grey stage sign-off is recorded (task.mjs stagesignoff grey). Its 
 Decision: lib_surface.gdshader takes `age` (vec4, 0 off): x scales the wear marks finer (3 to 5 on a prop), y the road dust and splash band from the ground, z runs from ledges and joints, w the grime film and the sun's fade on paint and plastic. Each kind sets it in its OPTS. Sheets hide a score made before the object's defining files last changed.
 Why: the critic scored wear under 6 on 12 of 15 props: the library's marks are sized for walls and read as blobs and floating smudges on a bollard or a bar. Other surfaces keep age 0, so nothing else changes.
 By: builder P2-155.
+
+## 2026-11-19: Prop bar by how close the player gets (owner)
+Owner, answering notice N35: "Yes, we can do the option. I think we can."
+Decision: a prop kind seen mostly from the road (railings, poles, barriers, road bollards, footpath-edge bollards, median planting) passes the reality bar at an average of 7.5 with no line under 6; a walk-up kind (sandstone bollards, jaali screens, planters, heritage lamps, kiosks, plants in pots, signs read up close) keeps the average of 8 with no line under 6. Each kind's class is stored in the asset library and the pass is computed from it, never chosen per score. Applies from P2-155 round 3 on, and to the round 2 critic scores already recorded.
