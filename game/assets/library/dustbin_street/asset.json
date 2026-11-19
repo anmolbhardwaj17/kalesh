@@ -1,0 +1,32 @@
+{
+  "kind": "dustbin_street",
+  "class": "hard_surface",
+  "original": "dustbin_street.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/dustbin_street/dustbin_street.glb"
+  ],
+  "sha256": "2ed563765644668643ceb5a2cbd375a1689acfa92090502c3fe306c3fdf19be1",
+  "measured": {
+    "tris": [
+      222,
+      124,
+      30
+    ],
+    "texelDensity": 1097,
+    "materials": [
+      "concrete_precast",
+      "metal_painted",
+      "print_sign",
+      "plastic_moulded"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:39:03.713Z",
+  "report": "harness/reports/intake/dustbin_street.json"
+}

@@ -77,7 +77,8 @@ describe('library from the real catalog', () => {
     expect(k('traffic_sedan').files).toContain('public/assets/models/model_veh_dzire.glb');
     expect(k('char_bittu').files).toEqual(['public/assets/models/model_lead_bittu.glb']);
     expect(k('traffic_bus').source).toBe('code_model');
-    expect(k('bus_stop')).toMatchObject({ source: 'none', state: 'placeholder', inGame: false });
+    // (P2-156 built the bus stop as a library prop; a kind the game does not draw yet keeps no source)
+    expect(k('entrance_steps')).toMatchObject({ source: 'none', state: 'placeholder', inGame: false });
   });
   it('breakable kinds carry a break plan with named parts, collision, mass and strength', () => {
     const br = lib.kinds.filter((k) => k.breakable);

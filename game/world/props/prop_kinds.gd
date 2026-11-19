@@ -24,6 +24,9 @@ const IDS := [
 	"cc_bollard_octagonal", "cc_jaali_screen", "cc_planter_terracotta", "veg_planter_sapling", "cc_median_fence",
 	"veg_median_shrub", "cc_lamp_heritage", "cc_kiosk_sandstone", "bollard_striped", "road_bollard",
 	"plot_barricade", "barricade_water_red", "lamp_street_pole", "wall_railing", "road_sign",
+	# (P2-156) kinds 16 to 30
+	"sign_post", "billboard_scaffold", "traffic_signal", "electric_pole", "electric_box", "kit_cables", "stall_tarp",
+	"tea_stall", "handcart", "dustbin_street", "traffic_cone", "police_booth", "bus_stop", "plot_bench", "parked_moto",
 ]
 
 

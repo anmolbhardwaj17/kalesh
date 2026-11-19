@@ -1033,6 +1033,22 @@
         "author": "Pinakpani",
         "lic": "CC BY-SA 4.0",
         "title": "Barakhamba Road in New Delhi 07.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/traffic_signal/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_07.jpg",
+        "date": "2022-08-30",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY-SA 4.0",
+        "title": "Wikimedia Commons \"Barakhamba Road in New Delhi 07\", CC BY-SA 4.0",
+        "crop": [
+          0.3,
+          0,
+          0.7,
+          0.9
+        ],
+        "task": "P2-156"
       }
     ],
     "handcart": [
@@ -1062,6 +1078,37 @@
         "author": "Misa.stefanovic.07",
         "lic": "CC BY-SA 4.0",
         "title": "22 - Old Delhi Bazaar.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/handcart/add_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:22_-_Old_Delhi_Bazaar.jpg",
+        "date": "2026-02-07",
+        "basis": "exif",
+        "author": "Misa.stefanovic.07",
+        "lic": "CC BY-SA 4.0",
+        "title": "Wikimedia Commons \"22 - Old Delhi Bazaar\", CC BY-SA 4.0",
+        "crop": [
+          0,
+          0.3,
+          0.7,
+          1
+        ],
+        "task": "P2-156"
+      },
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 04, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.7,
+          0.45,
+          1,
+          0.7
+        ],
+        "task": "P2-156"
       }
     ],
     "tea_stall": [
@@ -1073,6 +1120,22 @@
         "author": "Jakub Hałun",
         "lic": "CC BY-SA 4.0",
         "title": "20191205 Sprzedawca masala czaj w Starym Delhi 0604 6737.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/tea_stall/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:20191205_Sprzedawca_masala_czaj_w_Starym_Delhi_0604_6737.jpg",
+        "date": "2019-12-05",
+        "basis": "exif",
+        "author": "Jakub Hałun",
+        "lic": "CC BY-SA 4.0",
+        "title": "Wikimedia Commons \"20191205 masala chai seller in Old Delhi\", CC BY-SA 4.0",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "task": "P2-156"
       }
     ],
     "electric_box": [
@@ -1093,6 +1156,22 @@
         "author": "Misa.stefanovic.07",
         "lic": "CC BY-SA 4.0",
         "title": "02 - Old Delhi Bazaar.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/electric_box/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:06_-_Old_Delhi_Bazaar.jpg",
+        "date": "2026-02-07",
+        "basis": "exif",
+        "author": "Misa.stefanovic.07",
+        "lic": "CC BY-SA 4.0",
+        "title": "Wikimedia Commons \"06 - Old Delhi Bazaar\", CC BY-SA 4.0",
+        "crop": [
+          0.5,
+          0.1,
+          0.85,
+          0.75
+        ],
+        "task": "P2-156"
       }
     ],
     "police_booth": [
@@ -1413,6 +1492,182 @@
           0.58
         ],
         "task": "P2-155"
+      }
+    ],
+    "sign_post": [
+      {
+        "file": "harness/design/target/PD-01/day_p1_lal-qila-from-chandni-chowk.jpg",
+        "date": "2024-11-06",
+        "basis": "exif",
+        "author": "see the plan",
+        "lic": "target board PD-01 \"Lal qila from chandni chowk\", CC0",
+        "title": "target board PD-01 \"Lal qila from chandni chowk\", CC0",
+        "crop": [
+          0,
+          0.4,
+          0.33,
+          0.95
+        ],
+        "task": "P2-156"
+      },
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_160.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 01, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.8,
+          0.25,
+          1,
+          0.5
+        ],
+        "task": "P2-156"
+      }
+    ],
+    "billboard_scaffold": [
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 05, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.25,
+          0.15,
+          0.55,
+          0.5
+        ],
+        "task": "P2-156"
+      }
+    ],
+    "electric_pole": [
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 05, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.66,
+          0.12,
+          0.86,
+          0.7
+        ],
+        "task": "P2-156"
+      },
+      {
+        "file": "harness/design/reference/reality/electric_box/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:02_-_Old_Delhi_Bazaar.jpg",
+        "date": "2026-02-07",
+        "basis": "exif",
+        "author": "Misa.stefanovic.07",
+        "lic": "CC BY-SA 4.0",
+        "title": "Wikimedia Commons \"02 - Old Delhi Bazaar\", CC BY-SA 4.0",
+        "crop": [
+          0.7,
+          0.15,
+          0.9,
+          0.9
+        ],
+        "task": "P2-156"
+      }
+    ],
+    "kit_cables": [
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 02, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.35,
+          0.07,
+          1,
+          0.3
+        ],
+        "task": "P2-156"
+      },
+      {
+        "file": "harness/design/reference/reality/electric_box/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:06_-_Old_Delhi_Bazaar.jpg",
+        "date": "2026-02-07",
+        "basis": "exif",
+        "author": "Misa.stefanovic.07",
+        "lic": "CC BY-SA 4.0",
+        "title": "Wikimedia Commons \"06 - Old Delhi Bazaar\", CC BY-SA 4.0",
+        "crop": [
+          0.4,
+          0,
+          1,
+          0.45
+        ],
+        "task": "P2-156"
+      }
+    ],
+    "stall_tarp": [
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 04, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.6,
+          0.38,
+          1,
+          0.68
+        ],
+        "task": "P2-156"
+      },
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 05, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.55,
+          0.35,
+          0.85,
+          0.6
+        ],
+        "task": "P2-156"
+      }
+    ],
+    "dustbin_street": [
+      {
+        "file": "harness/design/reference/reality/plot_bins/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Dustbins_near_Necklace_Road.jpg",
+        "date": "2023-05-01",
+        "basis": "exif",
+        "author": "Kritzolina",
+        "lic": "CC BY-SA 4.0",
+        "title": "Wikimedia Commons \"Dustbins near Necklace Road\", CC BY-SA 4.0",
+        "task": "P2-156"
+      }
+    ],
+    "traffic_cone": [
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 06, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+        "crop": [
+          0.7,
+          0.45,
+          1,
+          0.7
+        ],
+        "task": "P2-156"
       }
     ]
   }

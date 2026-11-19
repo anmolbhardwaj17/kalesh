@@ -368,18 +368,12 @@
     },
     {
       "id": "plot_bench",
-      "task": null,
-      "date": "2026-11-18",
-      "scorer": "judge",
-      "verified": true,
-      "by": "look judge RL-01 2026-11-18",
-      "source": {
-        "report": "harness/data/judge/RL-01/2026-11-18.json",
-        "zone": "RL-01",
-        "at": "2026-11-18T07:12:14.332Z",
-        "view": "v15",
-        "packet": "harness/reports/judge/RL-01/2026-11-18_1"
-      },
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
       "sheet": "harness/reports/judge/RL-01/2026-11-18_1/views/v15.jpg",
       "refs": [
         "harness/design/reference/reality/plot_bench/00.jpg",
@@ -387,24 +381,21 @@
         "harness/design/reference/reality/plot_bench/06.jpg"
       ],
       "scores": {
-        "shape": 5,
-        "size": 6,
-        "material": 5,
-        "wear": 5,
-        "detail": 4.5,
-        "mounting": 6,
-        "light": 6,
-        "game": 5
+        "shape": 8,
+        "size": 8,
+        "material": 8,
+        "wear": 7.5,
+        "detail": 8,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
       },
-      "extra": {
-        "consistency": 6
-      },
-      "average": 5.31,
-      "meets": false,
+      "average": 7.88,
+      "meets": true,
       "pass": false,
-      "notes": "Seen only from 60 m (v09, v15): plain slabs; not shot close, so detail cannot pass.",
-      "status": "redo",
-      "round": 2,
+      "notes": "builder pre-score: cast iron ends with scroll arms, teak slats, foot pads with bolts; baked occlusion and chips",
+      "status": "unverified",
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -421,6 +412,23 @@
             "mounting": 7,
             "light": 6,
             "game": 6
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "scorer": "judge",
+          "by": "look judge RL-01 2026-11-18",
+          "average": 5.31,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 6,
+            "material": 5,
+            "wear": 5,
+            "detail": 4.5,
+            "mounting": 6,
+            "light": 6,
+            "game": 5
           }
         }
       ]
@@ -2973,6 +2981,473 @@
           }
         }
       ]
+    },
+    {
+      "id": "sign_post",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/sign_post.jpg",
+      "refs": [
+        "harness/design/target/PD-01/day_p1_lal-qila-from-chandni-chowk.jpg",
+        "harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_160.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "average": 7.69,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score: blue subway pointer on a galvanised post, four Hindi and three English lines, pictogram, sticker; clean rim",
+      "status": "unverified",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "billboard_scaffold",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/billboard_scaffold.jpg",
+      "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "average": 7.63,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score round 2: the torn faded flex still laced over two thirds of the grid with the ghost of its print, strips on the chord",
+      "status": "unverified",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.44,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 8,
+            "light": 7.5,
+            "game": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "traffic_signal",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/traffic_signal.jpg",
+      "refs": [
+        "harness/design/reference/reality/traffic_signal/add_00.jpg",
+        "harness/design/reference/reality/traffic_signal/add_00.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
+      "average": 7.75,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score: galvanised pole, banded foot, three aspect head with visors, yellow border backboard, 27 countdown; red lit day and night",
+      "status": "unverified",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "electric_pole",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/electric_pole.jpg",
+      "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+        "harness/design/reference/reality/electric_box/add_01.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 7.5,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "average": 7.5,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score: swaged tube pole, two cross arms with pin insulators, LT box, riser, coil, posters; fewer wires than an Old Delhi pole (the bundle is kit_cables)",
+      "status": "unverified",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "electric_box",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/electric_box.jpg",
+      "refs": [
+        "harness/design/reference/reality/electric_box/add_00.jpg",
+        "harness/design/reference/reality/electric_box/add_01.jpg",
+        "harness/design/reference/reality/electric_box/add_00.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "average": 7.75,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score: feeder pillar with doors, hinges, hasp, louvres, cap, danger plate, stencil, sticker, cables into its foot; baked occlusion",
+      "status": "unverified",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_cables",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/kit_cables.jpg",
+      "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+        "harness/design/reference/reality/electric_box/add_00.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "average": 7.31,
+      "meets": false,
+      "pass": false,
+      "notes": "builder pre-score: eleven seeded lines of several thicknesses sagging pole to pole, clamps, a coil; plain black PVC, little wear visible at its height",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "stall_tarp",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/stall_tarp.jpg",
+      "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg",
+        "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7
+      },
+      "average": 7,
+      "meets": false,
+      "pass": false,
+      "notes": "builder pre-score: bamboo frame, sagging patched tarp, takht with folded stacks, four jackets; cloth drawn in the plastic library surface (no weave), garments flat",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "tea_stall",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/tea_stall.jpg",
+      "refs": [
+        "harness/design/reference/reality/tea_stall/add_00.jpg",
+        "harness/design/reference/reality/tea_stall/add_00.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "average": 7.56,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score round 2: blue tin front with rust runs and splash, board fixed on its frame, tea coloured glasses; jars opaque",
+      "status": "unverified",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.44,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7.5,
+            "game": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "handcart",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/handcart.jpg",
+      "refs": [
+        "harness/design/reference/reality/handcart/add_00.jpg",
+        "harness/design/reference/reality/handcart/add_01.jpg",
+        "harness/design/reference/reality/handcart/add_02.jpg",
+        "harness/design/reference/reality/handcart/add_02.jpg",
+        "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "average": 7.75,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score: plank deck on green beams, real round spoked iron wheels, prop leg, two jute sacks; baked occlusion",
+      "status": "unverified",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "dustbin_street",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/dustbin_street.jpg",
+      "refs": [
+        "harness/design/reference/reality/plot_bins/05.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "average": 7.5,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score: MCD twin D bins on a post, dry and wet bands in two scripts, litter; colours a touch bright",
+      "status": "unverified",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "traffic_cone",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/traffic_cone.jpg",
+      "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg"
+      ],
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "average": 7.69,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score: 0.75 m cone, square base, two white sleeves, open top; baked occlusion",
+      "status": "unverified",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "police_booth",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/police_booth.jpg",
+      "refs": [
+        "harness/design/reference/reality/police_booth/add_00.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "average": 7.56,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score: octagonal cabin on a plinth, band in two scripts, windows with bars, red roof, sign box, horn, door and step; glass flat grey",
+      "status": "unverified",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "bus_stop",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/bus_stop.jpg",
+      "refs": [
+        "harness/design/reference/reality/bus_stop/kit_ac_02.jpg",
+        "harness/design/reference/reality/bus_stop/05.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "average": 7.56,
+      "meets": true,
+      "pass": false,
+      "notes": "builder pre-score: cantilever DTC shelter, curved roof, ribs, gutter, name board, bench, two ad boxes both faces, route list on a post",
+      "status": "unverified",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "parked_moto",
+      "task": "P2-156",
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "73d3a29b",
+      "sheet": "harness/reports/reality/parked_moto.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7
+      },
+      "average": 7.06,
+      "meets": false,
+      "pass": false,
+      "notes": "builder pre-score: code stand-in for the owner's Splendor card; wheels, fork, tank, seat, engine, exhaust, mirrors, side stand lean; lofted panels faceted close up",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

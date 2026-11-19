@@ -1,0 +1,32 @@
+{
+  "kind": "electric_box",
+  "class": "hard_surface",
+  "original": "electric_box.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/electric_box/electric_box.glb"
+  ],
+  "sha256": "a26569c673a7baa624ced589b3015c829f05a1e55e54f21270a7f6768508cc21",
+  "measured": {
+    "tris": [
+      294,
+      58,
+      20
+    ],
+    "texelDensity": 1439,
+    "materials": [
+      "concrete_precast",
+      "metal_painted_grey",
+      "print_sign",
+      "plastic_moulded"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:39:01.452Z",
+  "report": "harness/reports/intake/electric_box.json"
+}

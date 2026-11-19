@@ -1,0 +1,32 @@
+{
+  "kind": "electric_pole",
+  "class": "hard_surface",
+  "original": "electric_pole.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/electric_pole/electric_pole.glb"
+  ],
+  "sha256": "a2b6fa5d4abe0743ebfb11abd40baa92ee845e624557ed54ef6ffb2d0d90b4bf",
+  "measured": {
+    "tris": [
+      1804,
+      230,
+      65
+    ],
+    "texelDensity": 1163,
+    "materials": [
+      "concrete_precast",
+      "metal_painted",
+      "plastic_moulded",
+      "print_sign"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:39:01.119Z",
+  "report": "harness/reports/intake/electric_pole.json"
+}

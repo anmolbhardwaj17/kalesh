@@ -72,7 +72,8 @@ describe('the golden street set PD-01 in the committed library', () => {
     expect(validateLibrary(LIB, { catalog: CATALOG, materialIds: MATS })).toEqual([]);
   });
   it('names the current owner files that still need their licence at intake (P2-150)', () => {
-    expect(currentUnlicensed(LIB, 'PD-01').map((c) => c.id)).toEqual(['parked_moto']);
+    // (P2-156: the parked moto is a code stand-in with the project's licence until the owner's Splendor file arrives)
+    expect(currentUnlicensed(LIB, 'PD-01').map((c) => c.id)).toEqual([]);
   });
   it('plans and sets survive a sync from the catalog', () => {
     const lib = buildLibrary(CATALOG, { previous: LIB, materialIds: MATS });

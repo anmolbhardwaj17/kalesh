@@ -1,0 +1,32 @@
+{
+  "kind": "police_booth",
+  "class": "hard_surface",
+  "original": "police_booth.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/police_booth/police_booth.glb"
+  ],
+  "sha256": "a5bfb0469aeacdcd3824b41ebea92db29eb6d6c8e419a58edc05e1b447a00834",
+  "measured": {
+    "tris": [
+      928,
+      334,
+      168
+    ],
+    "texelDensity": 868,
+    "materials": [
+      "concrete_precast",
+      "metal_painted",
+      "kit_glass",
+      "print_sign"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:39:04.605Z",
+  "report": "harness/reports/intake/police_booth.json"
+}

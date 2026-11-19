@@ -3,13 +3,13 @@
   "generated": "2026-11-19",
   "bakeHash": "0932356cbbb889",
   "tiles": 389,
-  "count": 237,
+  "count": 243,
   "kinds": {
-    "street_prop": 40,
+    "street_prop": 45,
     "plot_edge": 11,
     "vehicle": 22,
     "kit_module": 13,
-    "sign": 19,
+    "sign": 20,
     "kit_piece": 12,
     "goods": 4,
     "infra": 76,
@@ -345,6 +345,11 @@
           "file": "game/world/plots/plot_dress_kit.gd",
           "line": 13,
           "symbol": "prop \"bench\""
+        },
+        {
+          "file": "game/world/props/kinds/plot_bench.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
         }
       ],
       "usage": {
@@ -3587,6 +3592,11 @@
           "file": "game/world/kits/kit_modules.gd",
           "line": 203,
           "symbol": "sink \"cables\""
+        },
+        {
+          "file": "game/world/props/kinds/kit_cables.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
         }
       ],
       "usage": {
@@ -3617,7 +3627,39 @@
       },
       "visibility": 26954,
       "sweep": false,
-      "refs": []
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 02, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.35,
+            0.07,
+            1,
+            0.3
+          ],
+          "task": "P2-156"
+        },
+        {
+          "file": "harness/design/reference/reality/electric_box/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:06_-_Old_Delhi_Bazaar.jpg",
+          "date": "2026-02-07",
+          "basis": "exif",
+          "author": "Misa.stefanovic.07",
+          "lic": "CC BY-SA 4.0",
+          "title": "Wikimedia Commons \"06 - Old Delhi Bazaar\", CC BY-SA 4.0",
+          "crop": [
+            0.4,
+            0,
+            1,
+            0.45
+          ],
+          "task": "P2-156"
+        }
+      ]
     },
     {
       "status": "present",
@@ -8128,6 +8170,45 @@
     {
       "status": "present",
       "variants": [],
+      "id": "billboard_scaffold",
+      "name": "Billboard on a steel scaffold",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/billboard_scaffold.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 05, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.25,
+            0.15,
+            0.55,
+            0.5
+          ],
+          "task": "P2-156"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
       "id": "bollard_striped",
       "name": "Red and white striped footpath bollard",
       "kind": "road_furniture",
@@ -8176,6 +8257,48 @@
             0.78
           ],
           "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "bus_stop",
+      "name": "Bus stop shelter (DTC)",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/bus_stop.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/bus_stop/kit_ac_02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Quest_Mall_AC_Bus_Shelter_-_Syed_Amir_Ali_Avenue_-_Kolkata_2017-07-15_1575.JPG",
+          "date": "2017-07-15",
+          "basis": "exif",
+          "author": "Biswarup Ganguly",
+          "lic": "CC BY 3.0",
+          "title": "Quest Mall AC Bus Shelter - Syed Amir Ali Avenue - Kolkata 2017-07-15 1575.JPG"
+        },
+        {
+          "file": "harness/design/reference/reality/bus_stop/05.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Bus_Shelter_-_National_Stadium_-_Mathura_Road_-_New_Delhi_2014-05-13_2741.JPG",
+          "date": "2014-05-13",
+          "basis": "exif",
+          "author": "Biswarup Ganguly",
+          "lic": "CC BY 3.0",
+          "title": "Bus Shelter - National Stadium - Mathura Road - New Delhi 2014-05-13 2741.JPG"
         }
       ]
     },
@@ -8491,6 +8614,268 @@
     {
       "status": "present",
       "variants": [],
+      "id": "dustbin_street",
+      "name": "Street dustbin (MCD twin bin on a post)",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/dustbin_street.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/plot_bins/05.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Dustbins_near_Necklace_Road.jpg",
+          "date": "2023-05-01",
+          "basis": "exif",
+          "author": "Kritzolina",
+          "lic": "CC BY-SA 4.0",
+          "title": "Wikimedia Commons \"Dustbins near Necklace Road\", CC BY-SA 4.0",
+          "task": "P2-156"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "electric_box",
+      "name": "Electric feeder pillar and meter box",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/electric_box.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/electric_box/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:06_-_Old_Delhi_Bazaar.jpg",
+          "date": "2026-02-07",
+          "basis": "exif",
+          "author": "Misa.stefanovic.07",
+          "lic": "CC BY-SA 4.0",
+          "title": "06 - Old Delhi Bazaar.jpg"
+        },
+        {
+          "file": "harness/design/reference/reality/electric_box/add_01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:02_-_Old_Delhi_Bazaar.jpg",
+          "date": "2026-02-07",
+          "basis": "exif",
+          "author": "Misa.stefanovic.07",
+          "lic": "CC BY-SA 4.0",
+          "title": "02 - Old Delhi Bazaar.jpg"
+        },
+        {
+          "file": "harness/design/reference/reality/electric_box/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:06_-_Old_Delhi_Bazaar.jpg",
+          "date": "2026-02-07",
+          "basis": "exif",
+          "author": "Misa.stefanovic.07",
+          "lic": "CC BY-SA 4.0",
+          "title": "Wikimedia Commons \"06 - Old Delhi Bazaar\", CC BY-SA 4.0",
+          "crop": [
+            0.5,
+            0.1,
+            0.85,
+            0.75
+          ],
+          "task": "P2-156"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "electric_pole",
+      "name": "Electric pole with wires and transformer",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/electric_pole.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 05, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.66,
+            0.12,
+            0.86,
+            0.7
+          ],
+          "task": "P2-156"
+        },
+        {
+          "file": "harness/design/reference/reality/electric_box/add_01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:02_-_Old_Delhi_Bazaar.jpg",
+          "date": "2026-02-07",
+          "basis": "exif",
+          "author": "Misa.stefanovic.07",
+          "lic": "CC BY-SA 4.0",
+          "title": "Wikimedia Commons \"02 - Old Delhi Bazaar\", CC BY-SA 4.0",
+          "crop": [
+            0.7,
+            0.15,
+            0.9,
+            0.9
+          ],
+          "task": "P2-156"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "handcart",
+      "name": "Handcart (thela)",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/handcart.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/handcart/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:03_-_Old_Delhi_Bazaar.jpg",
+          "date": "2026-02-07",
+          "basis": "exif",
+          "author": "Misa.stefanovic.07",
+          "lic": "CC BY-SA 4.0",
+          "title": "03 - Old Delhi Bazaar.jpg"
+        },
+        {
+          "file": "harness/design/reference/reality/handcart/add_01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:11_-_Old_Delhi_Bazaar.jpg",
+          "date": "2026-02-07",
+          "basis": "exif",
+          "author": "Misa.stefanovic.07",
+          "lic": "CC BY-SA 4.0",
+          "title": "11 - Old Delhi Bazaar.jpg"
+        },
+        {
+          "file": "harness/design/reference/reality/handcart/add_02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:22_-_Old_Delhi_Bazaar.jpg",
+          "date": "2026-02-07",
+          "basis": "exif",
+          "author": "Misa.stefanovic.07",
+          "lic": "CC BY-SA 4.0",
+          "title": "22 - Old Delhi Bazaar.jpg"
+        },
+        {
+          "file": "harness/design/reference/reality/handcart/add_02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:22_-_Old_Delhi_Bazaar.jpg",
+          "date": "2026-02-07",
+          "basis": "exif",
+          "author": "Misa.stefanovic.07",
+          "lic": "CC BY-SA 4.0",
+          "title": "Wikimedia Commons \"22 - Old Delhi Bazaar\", CC BY-SA 4.0",
+          "crop": [
+            0,
+            0.3,
+            0.7,
+            1
+          ],
+          "task": "P2-156"
+        },
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 04, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.7,
+            0.45,
+            1,
+            0.7
+          ],
+          "task": "P2-156"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "police_booth",
+      "name": "Traffic police booth",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/police_booth.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/police_booth/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hyderabad_Traffic_Police_booth.jpg",
+          "date": "2025-01-27",
+          "basis": "exif",
+          "author": "Oleg Yunakov",
+          "lic": "CC BY-SA 4.0",
+          "title": "Hyderabad Traffic Police booth.jpg"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
       "id": "road_sign",
       "name": "Road sign (direction board, no parking)",
       "kind": "sign",
@@ -8524,6 +8909,251 @@
             0.58
           ],
           "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "sign_post",
+      "name": "Small pole sign (No Parking, loading zone, subway, P)",
+      "kind": "sign",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/sign_post.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/target/PD-01/day_p1_lal-qila-from-chandni-chowk.jpg",
+          "date": "2024-11-06",
+          "basis": "exif",
+          "author": "see the plan",
+          "lic": "target board PD-01 \"Lal qila from chandni chowk\", CC0",
+          "title": "target board PD-01 \"Lal qila from chandni chowk\", CC0",
+          "crop": [
+            0,
+            0.4,
+            0.33,
+            0.95
+          ],
+          "task": "P2-156"
+        },
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_160.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 01, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.8,
+            0.25,
+            1,
+            0.5
+          ],
+          "task": "P2-156"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "stall_tarp",
+      "name": "Pavement stall under a blue tarp",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/stall_tarp.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 04, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.6,
+            0.38,
+            1,
+            0.68
+          ],
+          "task": "P2-156"
+        },
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 05, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.55,
+            0.35,
+            0.85,
+            0.6
+          ],
+          "task": "P2-156"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "tea_stall",
+      "name": "Tea stall (chai thela or tapri)",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/tea_stall.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/tea_stall/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:20191205_Sprzedawca_masala_czaj_w_Starym_Delhi_0604_6737.jpg",
+          "date": "2019-12-05",
+          "basis": "exif",
+          "author": "Jakub Hałun",
+          "lic": "CC BY-SA 4.0",
+          "title": "20191205 Sprzedawca masala czaj w Starym Delhi 0604 6737.jpg"
+        },
+        {
+          "file": "harness/design/reference/reality/tea_stall/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:20191205_Sprzedawca_masala_czaj_w_Starym_Delhi_0604_6737.jpg",
+          "date": "2019-12-05",
+          "basis": "exif",
+          "author": "Jakub Hałun",
+          "lic": "CC BY-SA 4.0",
+          "title": "Wikimedia Commons \"20191205 masala chai seller in Old Delhi\", CC BY-SA 4.0",
+          "crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "task": "P2-156"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "traffic_cone",
+      "name": "Traffic cone",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/traffic_cone.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 06, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.7,
+            0.45,
+            1,
+            0.7
+          ],
+          "task": "P2-156"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "traffic_signal",
+      "name": "Traffic signal pole",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/traffic_signal.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/traffic_signal/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_07.jpg",
+          "date": "2022-08-30",
+          "basis": "exif",
+          "author": "Pinakpani",
+          "lic": "CC BY-SA 4.0",
+          "title": "Barakhamba Road in New Delhi 07.jpg"
+        },
+        {
+          "file": "harness/design/reference/reality/traffic_signal/add_00.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_07.jpg",
+          "date": "2022-08-30",
+          "basis": "exif",
+          "author": "Pinakpani",
+          "lic": "CC BY-SA 4.0",
+          "title": "Wikimedia Commons \"Barakhamba Road in New Delhi 07\", CC BY-SA 4.0",
+          "crop": [
+            0.3,
+            0,
+            0.7,
+            0.9
+          ],
+          "task": "P2-156"
         }
       ]
     },
@@ -8623,42 +9253,6 @@
     {
       "status": "missing",
       "variants": [],
-      "id": "bus_stop",
-      "name": "Bus stop shelter (DTC)",
-      "kind": "street_prop",
-      "note": "Not drawn yet: no bus stop shelter in the game (street furniture, P2-110).",
-      "defs": [],
-      "usage": {
-        "count": 0,
-        "areas": {},
-        "tiles": 0
-      },
-      "visibility": 0,
-      "sweep": false,
-      "refs": [
-        {
-          "file": "harness/design/reference/reality/bus_stop/kit_ac_02.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Quest_Mall_AC_Bus_Shelter_-_Syed_Amir_Ali_Avenue_-_Kolkata_2017-07-15_1575.JPG",
-          "date": "2017-07-15",
-          "basis": "exif",
-          "author": "Biswarup Ganguly",
-          "lic": "CC BY 3.0",
-          "title": "Quest Mall AC Bus Shelter - Syed Amir Ali Avenue - Kolkata 2017-07-15 1575.JPG"
-        },
-        {
-          "file": "harness/design/reference/reality/bus_stop/05.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Bus_Shelter_-_National_Stadium_-_Mathura_Road_-_New_Delhi_2014-05-13_2741.JPG",
-          "date": "2014-05-13",
-          "basis": "exif",
-          "author": "Biswarup Ganguly",
-          "lic": "CC BY 3.0",
-          "title": "Bus Shelter - National Stadium - Mathura Road - New Delhi 2014-05-13 2741.JPG"
-        }
-      ]
-    },
-    {
-      "status": "missing",
-      "variants": [],
       "id": "entrance_steps",
       "name": "Steps at a building entrance",
       "kind": "kit_piece",
@@ -8672,121 +9266,6 @@
       "visibility": 0,
       "sweep": false,
       "refs": []
-    },
-    {
-      "status": "missing",
-      "variants": [],
-      "id": "dustbin_street",
-      "name": "Street dustbin (MCD twin bin on a post)",
-      "kind": "street_prop",
-      "note": "Only the back-of-plot wheeled bins (plot_bins) exist; no kerbside litter bin.",
-      "defs": [],
-      "usage": {
-        "count": 0,
-        "areas": {},
-        "tiles": 0
-      },
-      "visibility": 0,
-      "sweep": false,
-      "refs": []
-    },
-    {
-      "status": "missing",
-      "variants": [],
-      "id": "police_booth",
-      "name": "Traffic police booth",
-      "kind": "street_prop",
-      "note": "Not drawn yet (street furniture, P2-110).",
-      "defs": [],
-      "usage": {
-        "count": 0,
-        "areas": {},
-        "tiles": 0
-      },
-      "visibility": 0,
-      "sweep": false,
-      "refs": [
-        {
-          "file": "harness/design/reference/reality/police_booth/add_00.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Hyderabad_Traffic_Police_booth.jpg",
-          "date": "2025-01-27",
-          "basis": "exif",
-          "author": "Oleg Yunakov",
-          "lic": "CC BY-SA 4.0",
-          "title": "Hyderabad Traffic Police booth.jpg"
-        }
-      ]
-    },
-    {
-      "status": "missing",
-      "variants": [],
-      "id": "tea_stall",
-      "name": "Tea stall (chai thela or tapri)",
-      "kind": "street_prop",
-      "note": "cart_tea is defined (plot_dress_kit.gd) but no plot data places it.",
-      "defs": [],
-      "usage": {
-        "count": 0,
-        "areas": {},
-        "tiles": 0
-      },
-      "visibility": 0,
-      "sweep": false,
-      "refs": [
-        {
-          "file": "harness/design/reference/reality/tea_stall/add_00.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:20191205_Sprzedawca_masala_czaj_w_Starym_Delhi_0604_6737.jpg",
-          "date": "2019-12-05",
-          "basis": "exif",
-          "author": "Jakub Hałun",
-          "lic": "CC BY-SA 4.0",
-          "title": "20191205 Sprzedawca masala czaj w Starym Delhi 0604 6737.jpg"
-        }
-      ]
-    },
-    {
-      "status": "missing",
-      "variants": [],
-      "id": "electric_pole",
-      "name": "Electric pole with wires and transformer",
-      "kind": "street_prop",
-      "note": "Not drawn yet; only wall cables (kit piece cables).",
-      "defs": [],
-      "usage": {
-        "count": 0,
-        "areas": {},
-        "tiles": 0
-      },
-      "visibility": 0,
-      "sweep": false,
-      "refs": []
-    },
-    {
-      "status": "missing",
-      "variants": [],
-      "id": "traffic_signal",
-      "name": "Traffic signal pole",
-      "kind": "street_prop",
-      "note": "Not drawn yet.",
-      "defs": [],
-      "usage": {
-        "count": 0,
-        "areas": {},
-        "tiles": 0
-      },
-      "visibility": 0,
-      "sweep": false,
-      "refs": [
-        {
-          "file": "harness/design/reference/reality/traffic_signal/add_00.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_07.jpg",
-          "date": "2022-08-30",
-          "basis": "exif",
-          "author": "Pinakpani",
-          "lic": "CC BY-SA 4.0",
-          "title": "Barakhamba Road in New Delhi 07.jpg"
-        }
-      ]
     }
   ]
 }

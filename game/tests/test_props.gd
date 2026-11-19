@@ -19,7 +19,7 @@ func _asset(id: String) -> Dictionary:
 
 
 func test_every_kind_has_one_definition() -> void:
-	t.ok(Kinds.IDS.size() == 15, "the first 15 kinds of the golden street list (%d)" % Kinds.IDS.size())
+	t.ok(Kinds.IDS.size() == 30, "the 30 kinds of the golden street list (%d)" % Kinds.IDS.size())
 	for id: String in Kinds.IDS:
 		var info := Kinds.info(id)
 		t.ok(not info.is_empty(), "%s: a kind script in world/props/kinds" % id)

@@ -5,6 +5,7 @@
 ## slot of the model is a library id (game/data/materials.json); the slot gets that id's material:
 ##   a lib_surface entry      material_library.gd surface(id, the kind's OPTS[id])
 ##   emit_lamp_head           the street lamp lens shader (dull by day, set_night() lights it)
+##   emit_glow                prop_glow.gdshader: a lens or digit lit by its vertex colour, always on (P2-156)
 ##   plot_fence               the plot fence shader (OPTS: kind, panel_h)
 ##   print_sign               lib_print.gdshader with the slot's own image (the lettering of a board or plate)
 ##   foliage_scan, bark_scan  the scanned leaf and bark shader with the slot's own images (CC0 plants)
@@ -17,6 +18,7 @@ const HEAD_SHADER := preload("res://render/shaders/lamp_head.gdshader")
 const FENCE_SHADER := preload("res://world/plots/fence.gdshader")
 const PRINT_SHADER := preload("res://render/materials/lib_print.gdshader")
 const SCAN_SHADER := preload("res://world/props/foliage_scan.gdshader")
+const GLOW_SHADER := preload("res://world/props/prop_glow.gdshader")
 const NOISE := "res://world/kits/textures/kit_noise.png"
 
 static var _kinds := {}
@@ -146,6 +148,10 @@ static func material(id: String, opts: Dictionary, src: Material = null) -> Mate
 			if opts.has("body"):
 				m.set_shader_parameter("body", opts.body)
 			_heads.append(m)
+		"emit_glow":
+			# (P2-156) a signal's lenses and digits: lit by the vertex colour, day and night
+			m.shader = GLOW_SHADER
+			m.set_shader_parameter("energy", float(opts.get("energy", 3.0)))
 		"plot_fence":
 			m.shader = FENCE_SHADER
 			m.set_shader_parameter("noise_tex", load(NOISE))

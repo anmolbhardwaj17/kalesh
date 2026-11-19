@@ -1,0 +1,31 @@
+{
+  "kind": "parked_moto",
+  "class": "vehicle",
+  "original": "parked_moto.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/parked_moto/parked_moto.glb"
+  ],
+  "sha256": "e6eb0f7eefe86100e4c6b3eb2d475d527b6a34f705e018039dd4a1b913181db1",
+  "measured": {
+    "tris": [
+      4154,
+      1662,
+      352
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "plastic_moulded",
+      "metal_galvanised",
+      "metal_painted"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:46:27.472Z",
+  "report": "harness/reports/intake/parked_moto.json"
+}

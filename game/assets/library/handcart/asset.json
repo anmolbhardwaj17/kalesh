@@ -1,0 +1,32 @@
+{
+  "kind": "handcart",
+  "class": "hard_surface",
+  "original": "handcart.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/handcart/handcart.glb"
+  ],
+  "sha256": "dcd806a9ba748eb81218ecad5b8c06daf300abadecf87a71e8e4336e0bfd5996",
+  "measured": {
+    "tris": [
+      1932,
+      648,
+      198
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "wood_plank",
+      "metal_painted",
+      "metal_painted_dark",
+      "plastic_moulded"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:39:03.234Z",
+  "report": "harness/reports/intake/handcart.json"
+}
