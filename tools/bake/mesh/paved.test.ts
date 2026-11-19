@@ -1,7 +1,6 @@
 // Streets paved from wall to wall (P2-159): which strips and junctions are paved, and their lanes flush.
 import { describe, expect, it } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
+import surfaces from '../../../harness/data/street_surfaces.json' with { type: 'json' };
 import { lane } from '../roads/model.ts';
 import type { Station, Strip } from '../roads/model.ts';
 import { flushStrips, parseStreets, pavedSet } from './paved.ts';
@@ -41,8 +40,7 @@ describe('paved streets', () => {
   });
 
   it('reads the street table of the repo', () => {
-    const raw = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', '..', '..', 'harness', 'data', 'street_surfaces.json'), 'utf8'));
-    const streets = parseStreets(raw);
+    const streets = parseStreets(surfaces);
     expect(streets.map((s) => s.id)).toContain('chandni_chowk');
     expect(() => parseStreets({ streets: [{ id: 'x', names: [], material: 'Bad Name', cover: 'c' }] })).toThrow();
   });

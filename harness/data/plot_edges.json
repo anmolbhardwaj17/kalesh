@@ -4,6 +4,8 @@
  "covers": {"verge": 0, "cp": 1, "pavers": 2, "old_city": 3, "compound": 4, "ceremonial": 5, "heritage": 6, "site": 7, "concrete": 8, "chowk": 9, "fort_flags": 10},
  "cover_wear": {"chowk": 0.6, "fort_flags": 0.55},
  "cover_rings": [
+  {"id": "fort_side_walk", "cover": "heritage", "ring": [[77.236686, 28.654580], [77.236911, 28.654580], [77.236911, 28.655948], [77.236686, 28.655948], [77.236686, 28.654580]],
+   "evidence": "Blueprint chandni_chowk_main.json golden plot F1: the east kerb and footpath of the southbound carriageway, a black and white kerb and a 3 m grey tile walk, cracked and patched (Street View 01 and 06, October 2025). km x 0.708 to 0.730, y 4.620 to 4.772: the walk lies outside the drawn Red Fort area, so it takes that area's cover here (ground_cover.gdshader draws a footway under cover heritage as grey tiles, P2-159)."},
   {"id": "lahori_gate_approach", "cover": "fort_flags", "ring": [[77.2368931, 28.6559027], [77.2384493, 28.6559027], [77.2384493, 28.6562445], [77.2368931, 28.6562445], [77.2368931, 28.6559027]],
    "evidence": "Blueprint chandni_chowk_main.json golden plot F4: the forecourt edge and the approach to Lahori Gate in grey and red-pink stone flags, worn and patched, 40 to 60 m across (target day_p2, 2023-11-29; red_fort_surroundings_layout.md Footpaths, medians, entrances). km x 0.728 to 0.880 (the east footpath to the moat edge before the barbican), y 4.767 to 4.805."}
  ],
@@ -94,7 +96,7 @@
   {"id": "ndls_ajmeri_autos", "lat": 28.6423, "lon": 77.22255, "kinds": {"auto": 0.6, "taxi": 0.4}, "count": 10, "from": "gb_road_ajmeri_gate_layout [15]"},
   {"id": "ndls_paharganj_autos", "lat": 28.643, "lon": 77.2182, "kinds": {"auto": 0.75, "erick": 0.25}, "count": 10, "from": "paharganj_station_layout [7]"},
   {"id": "main_bazar_mouth", "lat": 28.642, "lon": 77.2183, "kinds": {"erick": 0.7, "auto": 0.3}, "count": 5, "from": "paharganj_station_layout [3]"},
-  {"id": "chandni_red_fort_end", "lat": 28.65584, "lon": 77.23663, "kinds": {"erick": 0.7, "auto": 0.3}, "count": 7, "from": "chandni_chowk_main_layout [18]; moved P2-159 out of the car-free Chowk to the paved apron south of its mouth, outside the bollard line (blueprint golden plot C4: x 0.699 to 0.705, y 4.752 to 4.767)"},
+  {"id": "chandni_red_fort_end", "lat": 28.655765, "lon": 77.23663, "kinds": {"erick": 0.7, "auto": 0.3}, "count": 5, "from": "chandni_chowk_main_layout [18]; moved P2-159 out of the car-free Chowk to the paved apron south of its mouth, outside the bollard line (blueprint golden plot C4: x 0.699 to 0.705, y 4.752 to 4.767); round 2: 8 m further south and 5 long, so the rank runs south from the camera of the fixed view pd01_market_fp_s (1323.8, -4287.8) instead of through it"},
   {"id": "jama_masjid_north", "lat": 28.6517, "lon": 77.2336, "kinds": {"erick": 0.8, "auto": 0.2}, "count": 6, "from": "chandni_chowk_galis_layout [14]"},
   {"id": "ito_metro_autos", "lat": 28.6281, "lon": 77.24189, "kinds": {"auto": 0.7, "erick": 0.3}, "count": 6, "from": "ito_layout [2]"}
  ],

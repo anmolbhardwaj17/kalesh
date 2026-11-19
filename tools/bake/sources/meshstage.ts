@@ -14,6 +14,7 @@ import { checkRoadMesh } from '../mesh/checks.ts';
 import type { MeshChecks } from '../mesh/checks.ts';
 import { meshInput } from '../mesh/input.ts';
 import type { MeshInput } from '../mesh/input.ts';
+import type { MedianWall } from '../mesh/medianfaces.ts';
 import { meshHash, meshRecord, siteTile } from '../mesh/meshout.ts';
 import type { MeshRecord } from '../mesh/meshout.ts';
 import { PAIR_LIMIT_M2 } from '../mesh/proof.ts';
@@ -67,6 +68,9 @@ export async function runMeshStep(ctx: StepContext, laneBuild: LaneBuild, elevat
   const input = meshInput(laneBuild, elevated.junctionHeights, elevated.kinds, readMedianRefs(ctx.root, (lat, lon) => proj.toWorld(lat, lon)));
   // the infrastructure kit variant of every strip on a structure (P2-034): its pier shape is the pier's collider
   input.variants = stripVariants(input.strips, input.joints, input.kinds, readInfraRules(ctx.root));
+  // medians built as a wall (P2-159): a surface rule, the lane model is not touched
+  input.medianWalls = readMedianWalls(ctx.root, (lat, lon) => proj.toWorld(lat, lon));
+  for (const w of input.medianWalls) log(`[mesh] median wall ${w.id}: ${w.names.join(', ')}, ${w.heightM} m`);
   // streets paved from wall to wall at one level (P2-159): their kerbs and footpaths flush, one material
   const streets = readStreetSurfaces(ctx.root);
   if (streets.length) {
@@ -233,6 +237,21 @@ export function runClearStep(ctx: StepContext, meshed: { input: MeshInput; mesh:
 export const defaultBenchDir = path.join('game', 'bench', 'roads', 'gen');
 
 /** harness/data/medians.json (P1-032): reference medians, boxes turned into block metres. Empty when the file is missing; throws on a bad entry. */
+/** The medians built as a wall (harness/data/median_walls.json, P2-159), block metres; [] without the file. */
+export function readMedianWalls(root: string, toBlock: (lat: number, lon: number) => P2): MedianWall[] {
+  const file = path.join(root, 'harness', 'data', 'median_walls.json');
+  if (!fs.existsSync(file)) return [];
+  const raw = JSON.parse(fs.readFileSync(file, 'utf8')) as { walls?: { id: string; names: string[]; box: { south: number; west: number; north: number; east: number }; heightM: number }[] };
+  return (raw.walls ?? []).map((w) => {
+    if (typeof w.id !== 'string' || !Array.isArray(w.names) || !w.names.length || !w.box || !(w.heightM >= 0.3 && w.heightM <= 1.2)) {
+      throw new Error(`harness/data/median_walls.json: entry ${JSON.stringify(w)} needs an id, names, a box (south, west, north, east) and a height of 0.3 to 1.2 m`);
+    }
+    const a = toBlock(w.box.south, w.box.west);
+    const b = toBlock(w.box.north, w.box.east);
+    return { id: w.id, names: w.names, heightM: w.heightM, box: { minX: Math.min(a.x, b.x), maxX: Math.max(a.x, b.x), minZ: Math.min(a.z, b.z), maxZ: Math.max(a.z, b.z) } };
+  });
+}
+
 /** The streets paved from wall to wall (harness/data/street_surfaces.json, P2-159); [] without the file. */
 export function readStreetSurfaces(root: string): PavedStreet[] {
   const file = path.join(root, 'harness', 'data', 'street_surfaces.json');

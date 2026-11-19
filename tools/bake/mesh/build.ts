@@ -69,7 +69,7 @@ export function buildRoadMesh(input: MeshInput): RoadMesh {
   const junctions = addJunctionFaces(fs, input, index);
   lap('junctionFaces');
   const medianFaces: number[] = [];
-  const medians = addMedianFaces(fs, input.strips, input.kinds, borders, new FaceGrid(fs), input.pairs, input.medianRefs, stripFaces.first, medianFaces);
+  const medians = addMedianFaces(fs, input.strips, input.kinds, borders, new FaceGrid(fs), input.pairs, input.medianRefs, stripFaces.first, medianFaces, input.medianWalls ?? []);
   lap('medians');
   // a kerb across every dead end at grade (P1-037), before the T joints are taken out so its edges join the lanes'
   const endKerbs = addEndKerbs(fs, input, borders, new FaceGrid(fs));

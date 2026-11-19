@@ -28,6 +28,8 @@ var _out := {}
 var _style: Texture2D = null
 var _rect := Vector4(0, 0, 25, 0)
 var _cells := Vector2.ONE
+## The boxes of the medians built as a wall (P2-159, road_style.json `walls`), world metres [x0, z0, x1, z1].
+var _walls := PackedVector4Array()
 ## the shader's value noise: 256 px of seeded random values, mipmapped
 var _noise: Texture2D = null
 
@@ -69,6 +71,8 @@ func material(name: String, tone: Color) -> ShaderMaterial:
 		m.set_shader_parameter("style_near", _style)
 		m.set_shader_parameter("style_rect", _rect)
 		m.set_shader_parameter("style_cells", _cells)
+		m.set_shader_parameter("wall_boxes", _walls)
+		m.set_shader_parameter("wall_count", _walls.size())
 	materials[name] = m
 	_apply(m)
 	return m
@@ -152,3 +156,10 @@ func _load_style() -> void:
 	_style = ImageTexture.create_from_image(Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, bytes))
 	_rect = Vector4(float(g.x0) + off.x, float(g.z0) + off.y, float(g.cell_m), 1.0)
 	_cells = Vector2(w, h)
+	# the medians built as a wall (P2-159): boxes in world metres, the bake frame moved by the same offset
+	_walls = PackedVector4Array()
+	var walls: Variant = g.get("walls", [])
+	if walls is Array:
+		for b: Variant in walls:
+			if b is Array and (b as Array).size() == 4 and _walls.size() < 4:
+				_walls.append(Vector4(float(b[0]) + off.x, float(b[1]) + off.y, float(b[2]) + off.x, float(b[3]) + off.y))

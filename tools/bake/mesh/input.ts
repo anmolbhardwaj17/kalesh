@@ -11,6 +11,7 @@ import type { ExplainedEnd, LaneBuild } from '../roads/network.ts';
 import type { MidCrossing } from '../roads/netctx.ts';
 import type { MedianRef, StripPair } from './medianfaces.ts';
 import type { PavedSet } from './paved.ts';
+import type { MedianWall } from './medianfaces.ts';
 
 /** A ring vertex: border `border` of the arm's strip at its end station, or a free point of corner `corner`. */
 export type MeshRingItem = { kind: 'cut'; arm: number; border: number } | { kind: 'pt'; x: number; z: number; corner: number; frac: number };
@@ -65,6 +66,11 @@ export interface MeshInput {
   pairs: StripPair[];
   /** Reference medians (harness/data/medians.json, block metres). */
   medianRefs: readonly MedianRef[];
+  /**
+   * Medians built as a wall (P2-159, harness/data/median_walls.json, block metres): the median between the two
+   * carriageways of a named street, inside its box, stands this high over the road. Absent: kerb height.
+   */
+  medianWalls?: readonly MedianWall[];
   /** Crossings away from the junctions (the lane model's, P1-032). */
   crossings: readonly MidCrossing[];
   /**

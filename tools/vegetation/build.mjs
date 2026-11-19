@@ -315,6 +315,19 @@ export async function buildVegetation(opts = {}) {
   // trunk within 0.35 m of a road, footway or building triangle, or a bush on one, is dropped
   const exact = exactFilter(tiles, size, plan);
   log(`exact check dropped ${exact.trees} trees and ${exact.bushes} bushes`);
+  // a median built as a wall (P2-159, harness/data/median_walls.json; Street View 06: dusty soil and litter, neem
+  // trees and palms, no planted shrubs): no median shrubs inside its box (its trees come with the median kit, P2-160)
+  const wallFile = path.join(ROOT, 'harness', 'data', 'median_walls.json');
+  if (fs.existsSync(wallFile)) {
+    const boxes = (JSON.parse(fs.readFileSync(wallFile, 'utf8')).walls ?? []).map((w) => {
+      const [ax, az] = toWorld(w.box.south, w.box.west);
+      const [bx, bz] = toWorld(w.box.north, w.box.east);
+      return [Math.min(ax, bx), Math.min(az, bz), Math.max(ax, bx), Math.max(az, bz)];
+    });
+    const n0 = plan.bushes.length;
+    plan.bushes = plan.bushes.filter((b) => b.by !== 'median' || !boxes.some(([x0, z0, x1, z1]) => b.x >= x0 && b.x <= x1 && b.z >= z0 && b.z <= z1));
+    log(`median walls: ${n0 - plan.bushes.length} median shrubs left out on ${boxes.length} wall medians`);
+  }
 
   // the zone-fit check (P2-121): every tree is of a species its zone plants, no layout study fact broken
   const zoneFit = plantZoneFit(ROOT, index.stage ?? 'pilot', plan.trees, SPECIES.map((s) => s.id), off);

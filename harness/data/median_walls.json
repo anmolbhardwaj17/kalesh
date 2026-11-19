@@ -1,0 +1,12 @@
+{
+  "_doc": "Medians built as a wall (P2-159): the median between the two carriageways of a named street, inside a lat and lon box, stands heightM over the road, a kerb course at its foot and a rendered wall on it. Read by the mesh step of the bake (tools/bake/sources/meshstage.ts readMedianWalls, tools/bake/mesh/medianfaces.ts wallFor); the lane model, road lines, widths and access are not touched (a surface rule, the map is signed, decisions.md 2026-11-18). The game paints a kerb face taller than 0.4 m as the wall (game/render/shaders/road_b.gdshader, the kerb branch): the area's kerb paint on the bottom 0.16 m, red paint over it with sun fade, peeling, splash and rain runs.",
+  "walls": [
+    {
+      "id": "netaji_subhash_marg_fort",
+      "names": ["Netaji Subhash Marg"],
+      "box": {"south": 28.65242, "west": 77.2358, "north": 28.65755, "east": 77.2378},
+      "heightM": 0.6,
+      "evidence": "The owner's Street View frame 06 of Netaji Subhash Marg (October 2025, harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg) and GOLDEN_STREET.md section 8 'Ground and road': a red-painted median wall about 0.45 m high on a black and white kerb, dusty soil on top with neem trees and palms (blueprint golden D1). From the Jama Masjid road junction to past the Lal Qila ground (game km y 4.38 to 4.95); owner note 2026-11-19: 'the divider in this golden street is different right now'."
+    }
+  ]
+}

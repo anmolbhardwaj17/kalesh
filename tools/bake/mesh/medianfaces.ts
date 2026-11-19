@@ -43,6 +43,28 @@ const MIN_BAND_M = 0.1;
 export type { MedianRef, MedianType } from '../roads/medianrefs.ts';
 export { refFor } from '../roads/medianrefs.ts';
 
+/**
+ * A median built as a wall (P2-159, harness/data/median_walls.json): a surface rule of the mesh step only, so the lane
+ * model, the road lines and the widths stay as signed. Block metres.
+ */
+export interface MedianWall {
+  id: string;
+  names: readonly string[];
+  box: { minX: number; maxX: number; minZ: number; maxZ: number };
+  /** Height of the median's top over the road (m): a kerb course and the wall on it. */
+  heightM: number;
+}
+
+/** The wall rule that covers a median point between strip `aName` and `bName`, or null. */
+export function wallFor(walls: readonly MedianWall[], aName: string, bName: string, x: number, z: number): MedianWall | null {
+  for (const w of walls) {
+    if (!w.names.includes(aName) && !w.names.includes(bName)) continue;
+    if (x < w.box.minX || x > w.box.maxX || z < w.box.minZ || z > w.box.maxZ) continue;
+    return w;
+  }
+  return null;
+}
+
 /** A strip of one carriageway and the strips of the other carriageway of the street, in order along their edge. */
 export type StripPair = readonly [number, readonly number[]];
 
@@ -189,7 +211,7 @@ const medianSide = (s: Strip): boolean => {
   return !!l && (l.type === 'median' || l.type === 'planter' || l.type === 'gore');
 };
 
-export function addMedianFaces(fs: FaceSet, strips: readonly Strip[], kinds: readonly ArrayLike<number>[], borders: Borders, grid: FaceGrid, pairs: readonly StripPair[], refs: readonly MedianRef[], firstStripFace: readonly number[], faceIds: number[] = []): MedianReport {
+export function addMedianFaces(fs: FaceSet, strips: readonly Strip[], kinds: readonly ArrayLike<number>[], borders: Borders, grid: FaceGrid, pairs: readonly StripPair[], refs: readonly MedianRef[], firstStripFace: readonly number[], faceIds: number[] = [], walls: readonly MedianWall[] = []): MedianReport {
   const out: MedianReport = { pairs: 0, runs: 0, faces: 0, metres: { filled: 0, touching: 0, wide: 0, levels: 0, blocked: 0, offEnd: 0 }, bySource: { osm: 0, photo: 0, satellite: 0, default: 0 }, disagree: [], flattened: 0, list: [] };
   const flatten = new Set<number>();
   // a median border segment (strip and station) belongs to one median: a strip paired with two streets, or two
@@ -316,7 +338,9 @@ export function addMedianFaces(fs: FaceSet, strips: readonly Strip[], kinds: rea
       const fA = (d: number): number => (d + wA + wB - (ref?.width ?? 0)) / 2 - wA;
       const fB = (d: number): number => (d + wA + wB - (ref?.width ?? 0)) / 2 - wB;
       const banded = ref !== null && fA(pp.d) >= MIN_BAND_M && fA(qp.d) >= MIN_BAND_M && fB(pp.d) >= MIN_BAND_M && fB(qp.d) >= MIN_BAND_M;
-      const raise = raiseA > 0 ? raiseA : KERB_RAISE;
+      // a median wall rule (P2-159) raises the whole median of its street: its face is the wall
+      const wall = walls.length ? wallFor(walls, A.name, bName, (p.x + q.x) / 2, (p.z + q.z) / 2) : null;
+      const raise = wall ? wall.heightM : raiseA > 0 ? raiseA : KERB_RAISE;
       // no reference: a median of PLANTED_M or more is planted (most of Delhi's wide dividers), a narrower one paved
       const span = (pp.d + qp.d) / 2 + wA + wB;
       const kind: FaceKind = ref ? MEDIAN_KIND[ref.type] : span >= PLANTED_M ? 'planter' : 'median';

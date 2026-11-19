@@ -1,0 +1,143 @@
+{
+  "rows": {
+    "pd01_crossing_chowk": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 5505,
+      "hostLoad": {
+        "avg1": 3.47,
+        "cores": 12,
+        "perCore": 0.29
+      },
+      "cpuP95": 9.43400002098084,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 8.33,
+      "frameCostP95": 8.52,
+      "gpuCostMs": 8.52,
+      "ballastN": 1200,
+      "fps": 122.78618831741,
+      "drawCalls": 859,
+      "triangles": 1273943,
+      "frameP95": 9.43400002098084,
+      "verdict": "warn",
+      "notes": [
+        "load time 5505 ms is over the warn budget 3000 ms"
+      ]
+    },
+    "pd01_market_fp_n": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 5509,
+      "hostLoad": {
+        "avg1": 3.59,
+        "cores": 12,
+        "perCore": 0.3
+      },
+      "cpuP95": 8.69000000143051,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 7.79,
+      "frameCostP95": 7.96,
+      "gpuCostMs": 7.96,
+      "ballastN": 1200,
+      "fps": 131.018495887715,
+      "drawCalls": 701,
+      "triangles": 1645259,
+      "frameP95": 8.69000000143051,
+      "verdict": "warn",
+      "notes": [
+        "load time 5509 ms is over the warn budget 3000 ms"
+      ]
+    },
+    "pd01_fortside_to_market": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 5493,
+      "hostLoad": {
+        "avg1": 3.6,
+        "cores": 12,
+        "perCore": 0.3
+      },
+      "cpuP95": 9.30999998188019,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 8.39,
+      "frameCostP95": 8.44,
+      "gpuCostMs": 8.44,
+      "ballastN": 1200,
+      "fps": 122.894269963075,
+      "drawCalls": 855,
+      "triangles": 1153814,
+      "frameP95": 9.30999998188019,
+      "verdict": "warn",
+      "notes": [
+        "load time 5493 ms is over the warn budget 3000 ms"
+      ]
+    },
+    "pd01_stand": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 5502,
+      "hostLoad": {
+        "avg1": 3.48,
+        "cores": 12,
+        "perCore": 0.29
+      },
+      "cpuP95": 7.91600002431869,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 7.34,
+      "frameCostP95": 7.45,
+      "gpuCostMs": 7.45,
+      "ballastN": 1200,
+      "fps": 141.279552916856,
+      "drawCalls": 677,
+      "triangles": 1523124,
+      "frameP95": 7.91600002431869,
+      "verdict": "warn",
+      "notes": [
+        "load time 5502 ms is over the warn budget 3000 ms"
+      ]
+    },
+    "pd01_chowk_mouth_w": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 5488,
+      "hostLoad": {
+        "avg1": 3.33,
+        "cores": 12,
+        "perCore": 0.28
+      },
+      "cpuP95": 9.08299997329712,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 8.17,
+      "frameCostP95": 8.05,
+      "gpuCostMs": 8.05,
+      "ballastN": 1200,
+      "fps": 124.282336148067,
+      "drawCalls": 858,
+      "triangles": 1280668,
+      "frameP95": 9.08299997329712,
+      "verdict": "warn",
+      "notes": [
+        "load time 5488 ms is over the warn budget 3000 ms"
+      ]
+    }
+  },
+  "driver": "godot",
+  "machine": "macbook-pro, darwin arm64, Apple M2 Pro, 12 cores, 16 GB",
+  "godotVersion": "4.7.2.stable",
+  "renderer": "Forward+",
+  "renderingDriver": "metal",
+  "gpuAdapter": "Apple M2 Pro (Apple8)",
+  "load": {
+    "avg1": 3.42,
+    "cores": 12,
+    "perCore": 0.28
+  },
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "budgets": "harness/verify/perf_budgets.json (signed)",
+  "sceneKind": "city"
+}

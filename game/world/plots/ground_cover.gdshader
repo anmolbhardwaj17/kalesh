@@ -163,6 +163,16 @@ void fragment() {
 		float band = 1.0 - step(1.4 + (n1 - 0.5) * 0.15, road_d);
 		col = paver_col(xz, band, near, gfw, jm);
 		col *= 0.88 + mid * 0.24;
+		if (code == 6) {
+			// the walks of the Red Fort surroundings (cover heritage; blueprint golden F1, Street View 01 and 06, October
+			// 2025): grey cement tiles 0.6 m square, cracked, a few lost and patched with plain grey cement, not red pavers
+			float jt = 0.0;
+			vec3 gt = flagged(xz, vec2(0.6, 0.6), lin(vec3(0.6, 0.59, 0.56)), lin(vec3(0.54, 0.53, 0.5)), lin(vec3(0.38, 0.37, 0.35)), 3.0, gfw, jt);
+			float patched = smoothstep(0.66, 0.7, fb(xz * 0.35 + 21.0));
+			gt = mix(gt, lin(vec3(0.5, 0.49, 0.46)) * (0.9 + mid * 0.2), patched);
+			col = gt * (0.92 + mid * 0.16);
+			jm = jt * (1.0 - patched);
+		}
 		if (surface != 2) {
 			float jf = 0.0;
 			vec3 fl = flagged(xz, vec2(1.2, 0.6), lin(vec3(0.66, 0.65, 0.62)), lin(vec3(0.58, 0.57, 0.55)), lin(vec3(0.74, 0.72, 0.68)), 3.0, gfw, jf);
@@ -257,6 +267,11 @@ void fragment() {
 		vec4 t = layer(xz, 3.0, L_CONCRETE);
 		col *= 0.88 + t.r * 0.24;
 		col *= 1.0 + (fb(xz * 0.8 + 3.0) - 0.5) * 0.1;
+		// (round 2, the close audit read the Chowk cover on open ground at 1.5 to 3 m as one tone: near detail 0.007 to
+		// 0.009 against 0.011) the sandstone's own grain within a few metres: fine pale and dark grains a few mm across,
+		// faded out before they could sparkle
+		float grain_near = 1.0 - smoothstep(4.0, 14.0, dist);
+		col *= 1.0 + ((vn(xz * 31.0) - 0.5) * 0.16 + (vn(xz * 87.0 + 5.0) - 0.5) * 0.1) * grain_near;
 		// dust settles in the joints and along the fronts
 		col = mix(col, col * 0.7 + lin(vec3(0.5, 0.44, 0.38)) * 0.12, jm * 0.85);
 		rough = 0.86 - polish * 0.08;
@@ -266,11 +281,13 @@ void fragment() {
 		vec4 pf = lib_pieces_f(xz, vec2(0.9, 0.6), 0.01, 0.5, gfw);
 		float fade = lib_piece_fade(vec2(0.9, 0.6), gfw);
 		vec3 grey = mix(lin(vec3(0.6, 0.58, 0.55)), lin(vec3(0.55, 0.53, 0.5)), h12(pf.zw + 2.0));
-		vec3 pink = mix(lin(vec3(0.64, 0.5, 0.46)), lin(vec3(0.6, 0.47, 0.43)), h12(pf.zw + 6.0));
+		// (round 2: the courses are one slab wide, 0.6 m, and the pink is the dusty sandstone of the photo, not a salmon
+		// band 1.2 m wide that read as a painted grid from the forecourt)
+		vec3 pink = mix(lin(vec3(0.6, 0.5, 0.47)), lin(vec3(0.57, 0.475, 0.445)), h12(pf.zw + 6.0));
 		vec2 bq = abs(fract(xz / 6.0) - 0.5) * 6.0;
-		float frame = 1.0 - smoothstep(0.55, 0.65, min(bq.x, bq.y));
+		float frame = 1.0 - smoothstep(0.27, 0.33, min(bq.x, bq.y));
 		vec3 c = mix(grey, pink, frame);
-		col = mix(mix(lin(vec3(0.575, 0.555, 0.525)), lin(vec3(0.62, 0.485, 0.445)), frame), c, fade);
+		col = mix(mix(lin(vec3(0.575, 0.555, 0.525)), lin(vec3(0.585, 0.49, 0.46)), frame), c, fade);
 		vec4 t = layer(xz, 3.0, L_CONCRETE);
 		col *= 0.86 + t.r * 0.28;
 		jm = pf.x;

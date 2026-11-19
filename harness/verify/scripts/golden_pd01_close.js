@@ -16,9 +16,16 @@ const VIEWS = [
   ['pd01c_chowk_median', 1300.0, -4308.6, 180, 2.0],
   ['pd01c_chowk_mouth', 1322.0, -4304.0, 94, 3.0],
   ['pd01c_lahori_flags', 1380.0, -4307.8, 84, 2.5],
+  // the median wall of Netaji Subhash Marg (blueprint golden D1, Street View 06) from the southbound kerb lane, and the
+  // grey tile walk of the fort side (F1)
+  ['pd01c_median_wall', 1333.5, -4228.0, 262, 3.0],
+  // the Street View 06 framing: from the southbound kerb lane along the wall, the fort side beyond
+  ['pd01c_median_sv06', 1333.6, -4226.0, 200, 9.0],
+  ['pd01c_fort_walk', 1337.8, -4200.0, 0, 2.5],
   // eye level along the Chowk and across the forecourt (40 m ahead): the walk shots of the street
   ['pd01c_chowk_walk', 1300.0, -4300.0, 274, 40],
   ['pd01c_forecourt_walk', 1360.0, -4307.8, 84, 40],
+  ['pd01c_median_walk', 1334.0, -4170.0, 352, 40],
 ];
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
 const hour = D.state().time ? D.state().time.hour : 15;
