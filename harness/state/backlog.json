@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:34:19.184Z",
+  "updated": "2026-11-19T22:40:31.817Z",
   "phases": [
     {
       "id": "P0",
@@ -13591,6 +13591,31 @@
       "created": "2026-11-19T22:11:54.550Z",
       "type": "system",
       "order": 10
+    },
+    {
+      "id": "P2-290",
+      "phase": "P2",
+      "title": "Props to the bar after P2-156: overhead cables, electric pole, billboard scaffold (and the parked bike stand-in)",
+      "desc": "Critic at 194709fb (harness/reports/critic/P2-156_194709fb.md): kit_cables 7.38 (2 or 3 more bundles, taps down to a shopfront, taped joints, a hanging coil or kite string, wire sheen and dust), electric_pole 7.38 (a cross arm with three insulators and a cable bundle off it, a meter box with taped ends, more posters), billboard_scaffold 7.25 (its photos are Bishnupur, West Bengal: replace with a dated Delhi hoarding photo first, then a lit face or lamp glow at night). Wear is 7 on most passing kinds and night close boards are dark: a light source pass. parked_moto stays a stand-in until the owner's Splendor model. Bar 7.5, Delhi or NCR references only.",
+      "accept": [
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
+        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
+        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
+        "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-19T22:40:31.817Z",
+      "type": "prop"
     }
   ]
 }
