@@ -2324,3 +2324,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:17 [P2-161] start (attempt 1): Golden street life 1: parked vehicles and moving traffic on the lane model [zones PD-01: layout study, blueprint and target frames ready]
 - 2026-11-20 04:17 [P3-005] edited: desc+
 - 2026-11-20 04:17 [P3-005] deps now: P2-289, P2-165
+- 2026-11-20 04:17 [P3-005] moved P3 -> P3, priority 3
