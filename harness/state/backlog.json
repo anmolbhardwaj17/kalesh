@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T19:43:04.508Z",
+  "updated": "2026-11-19T19:43:19.459Z",
   "phases": [
     {
       "id": "P0",
@@ -9017,8 +9017,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "Owner 2026-11-15: 3 reels a week; his music folder; no characters over footage; title 1.2 s; no 'AI agents' publicly; no phone check (judge sizes on a phone-size preview); wordmark as uploaded; no collage until bigger pieces; first reel satellite to street dive at India Gate; he approves the first five; art cards: no weekly cap of 15. The reel reference board (P2-177) is built by us from public trailers and creators, he does not supply one.",
         "From P2-154: add a palm kind (no CC0 palm at the bar: code_model); parked_moto gets its licence at intake.",
@@ -9029,7 +9029,14 @@
       "model": "opus",
       "order": 650,
       "type": "prop",
-      "started": "2026-11-19T18:00:29.877Z"
+      "started": "2026-11-19T19:43:19.459Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Only the 5 kinds under the bar, each from the critic's named source: cables as bundles of 3 to 5 strands with uneven sag, taps to buildings and a hanging coil; dustbin with perforated side, slanted top, clamps, peeled paint; billboard with torn sagging flex, rust streaks, catwalk close board; pole with a second bundle, slack loops, tape, rust at the arms; tarp patched and sagging with rope ties. Wear by the baked-map method of P2-264.",
+          "at": "2026-11-19T19:43:19.459Z"
+        }
+      ]
     },
     {
       "id": "P2-157",
