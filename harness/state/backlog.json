@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:20:18.982Z",
+  "updated": "2026-11-19T22:20:24.836Z",
   "phases": [
     {
       "id": "P0",
@@ -3209,8 +3209,8 @@
       "agent": "planner",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Anmol 2026-11-13 agreed: plan these into P3 (they must be in before the P4 slice): (1) navigation: minimap plus a route line to the destination along the lane graph (GPS style, recalculates on a wrong turn); (2) a phone: contacts, calls and texts that start missions and side jobs; (3) money that matters: fares pay, spending on food, fuel, repairs and the fixer's contacts (light, not a full economy); also make sure audio (horns, engines, crowd, Hindi chatter, radio placeholders), save and load, settings and controller support are covered in P3 or P4.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md rows 2, 15): plan crowds and traffic to the bar's density (people at life points and moving, parked cars both sides, steady mixed traffic) inside the people 0.6 ms and vehicles 0.4 ms lines. Fold in P2-054 (vehicle meshes, LODs, parked variants) and P2-055 (static life at life points) instead of planning new meshes. Add a look critic task after every 3 to 4 look-affecting P3 tasks (FIDELITY_BAR.md 'The look critic').",
@@ -3219,7 +3219,8 @@
       ],
       "created": "2026-11-11T12:33:40.827Z",
       "type": "planner",
-      "model": "fable"
+      "model": "fable",
+      "started": "2026-11-19T22:20:24.836Z"
     },
     {
       "id": "P3-002",
