@@ -3205,5 +3205,14 @@
         }
       ]
     }
-  }
+  },
+  "evidence": [
+    {
+      "inbox": "mmwo1hjue",
+      "date": "2026-11-20",
+      "class": "not_from_photos",
+      "said": "Also here this code is given 7.6, but if you see they are very different. We should fix this. (screenshot: police_booth sheet, Delhi red and blue booth at Ajmeri Gate vs an octagonal white glass booth, critic 7.6 PASS)",
+      "at": "2026-11-19T21:05:46.761Z"
+    }
+  ]
 }
