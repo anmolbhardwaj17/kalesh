@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:46:27.243Z",
+  "updated": "2026-11-19T22:46:38.941Z",
   "phases": [
     {
       "id": "P0",
@@ -3286,7 +3286,7 @@
       "id": "P3-004",
       "phase": "P3",
       "title": "Dialogue line player, Hinglish and English subtitles, and the jaw",
-      "desc": "Seed from the game plan (TECH.md \"Story runtime\": DG1, SB1, LIP2; STORY_OUTLINE.md section 5 for the talk rules). game/story/dialogue_player.gd and subtitles.gd, with game/characters/face.gd for the jaw. A line is data in game/data/dialogue/ (id, speaker, channel, priority, text per language, voice file id, length), written by the content writer. Channels: drive talk, phone, inner voice, radio, ambient; one queue per channel. A crash, a chase start or a higher priority line pauses drive talk, which resumes with a short pickup line. Inner voice and radio duck under talk; the Dialogue bus ducks Music and Ambience. Subtitles: every line has a Hinglish text (Latin letters) and an English text from the start, with the speaker name and a colour per speaker, on by default, in Godot translation tables (CSV); a Devanagari track can be added later as a third language. Mouths: with a voice file the jaw follows its baked loudness curve; with none, a timed talk flap for as long as the subtitle shows. Lip sync from voice files and the small face set are RELEASE (LIP1, FC2) and are not built here. Voice lines are requests on the dashboard; text placeholders until then. Pillar: three lives, one city (most of the story is told in play: drive talk, phone, inner voice).",
+      "desc": "Seed from the game plan (TECH.md \"Story runtime\": DG1, SB1, LIP2; STORY_OUTLINE.md section 5 for the talk rules). game/story/dialogue_player.gd and subtitles.gd, with game/characters/face.gd for the jaw. A line is data in game/data/dialogue/ (id, speaker, channel, priority, text per language, voice file id, length), written by the content writer. Channels: drive talk, phone, inner voice, radio, ambient; one queue per channel. A crash, a chase start or a higher priority line pauses drive talk, which resumes with a short pickup line. Inner voice and radio duck under talk; the Dialogue bus ducks Music and Ambience. Subtitles: every line has a Hinglish text (Latin letters) and an English text from the start, with the speaker name and a colour per speaker, on by default, in Godot translation tables (CSV); a Devanagari track can be added later as a third language. Mouths: with a voice file the jaw follows its baked loudness curve; with none, a timed talk flap for as long as the subtitle shows. Lip sync from voice files and the small face set are RELEASE (LIP1, FC2) and are not built here. Voice lines are requests on the dashboard; text placeholders until then. Pillar: three lives, one city (most of the story is told in play: drive talk, phone, inner voice). P3 plan 2026-11-20: the dialogue data for this task's tests and scenario comes from the P3 text task P3-022 (barks, lead reactions and the T01 proof mission talk). The jaw is judged here by its hook value; the jaw seen on the owner's lead models (Mixamo rigged from text-to-3D, no mouth or jaw bone) comes with P3-010. The fare talk of P3-038 and the phone channel of P3-036 use this player. Runs after the golden street sign-off.",
       "accept": [
         "Scenario dialogue_interrupt: a drive talk line is paused by a crash event within 0.2 s and resumes with a pickup line after the action ends; a higher priority line cuts in and the queue order is kept",
         "Test: every line in game/data/dialogue/ has a Hinglish and an English text, a speaker and a length; no line is over 25 words",
@@ -3298,10 +3298,12 @@
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report"
       ],
       "deps": [
-        "P3-001"
+        "P3-001",
+        "P2-165",
+        "P3-022"
       ],
       "agent": "builder",
-      "priority": 3,
+      "priority": 2,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
