@@ -2086,3 +2086,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 06:27 replan RP-22 from note mmwmubwk1: applied: Prop pre-check, per-kind recipes, start from passed props: rule from P2-156 on
 - 2026-11-19 06:27 mentor message mmwmubwk1 handled (triage direction): Done: the pre-check, per-kind wear recipes and starting from passed props are a rule (REALITY_MATCH.md, decisions.md) and in P2-156's checklist.
 - 2026-11-19 06:28 mentor message mmwmucztc handled (triage answer): Rough estimate end to end at one builder and one verifier: about 8 to 12 months; breakdown in the terminal.
+- 2026-11-19 06:29 mentor message mmwmuet6q handled (triage answer): Two builders work on separate things at once (for example a district kit and a mission, or props and a check); about a third faster, not double, because of shared checks, one machine and reviews.
