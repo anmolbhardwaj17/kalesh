@@ -2300,3 +2300,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:50 mentor message mmwo45mlu handled (triage answer): Expected for now: the button already asks for a car and Meera, but the game cannot place Meera or load the new models until P2-289 is built. P2-289 is now first in line for the next free builder lane.
 - 2026-11-20 03:53 replan RP-53 from note mmwo490he: applied: Fable limit 57, schedule recorded, notice added
 - 2026-11-20 03:53 mentor message mmwo490he handled (triage direction): Set: 3 Fable runs until 22 Nov (limit 57). Run 1 is the P3 plan, running now. Run 2 traffic (P2-161) and run 3 people and sound (P2-162), right after the street build merges. A dashboard notice tracks it.
+- 2026-11-20 03:53 [P2-161] deps now: P2-159
