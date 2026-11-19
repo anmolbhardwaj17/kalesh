@@ -1623,3 +1623,6 @@ Decision: Kalesh is set in today's Delhi (the mid-2020s), with no year shown on 
 
 ## 2026-11-20 Lead character models: 30,000 triangles
 Decision: the three lead model cards (model_lead_*) take up to 30,000 triangles, the signed lead budget in FIDELITY_BAR.md row 2; crowd models keep the 25,000 default and aim at about 6,000. Why: the owner's first Tripo Smart Mesh of Bittu came out at 14,361 quads (about 28,700 triangles); the 25,000 card default was a generic number, not the budget.
+
+## 2026-11-20 Play button starts as Meera in a car
+Decision: the dashboard Play button (and npm run play) starts at spawn pin chandni_bollards_nsm, a car on Netaji Subhash Marg by the golden street, with --lead=meera (harness/bin/playcopy.mjs PLAY_START). This replaces the India Gate start of 2026-11-15. The game ignores --lead until P2-289 reads it. Owner: "When I click on it, it should open car, and meera in game".

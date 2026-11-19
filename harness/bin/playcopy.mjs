@@ -81,8 +81,11 @@ export const PLAY_COMMAND = 'npm run play';
 /** The command that plays the grey drivable test on the current copy (P2-206). */
 export const GREY_COMMAND = 'npm run play -- --grey';
 /** Game (user) args that may be given before `--` on the play command line: they go after it. */
+/** The owner's Play button start (owner 2026-11-20: "it should open car, and meera in game"): Meera in a car on
+ * Netaji Subhash Marg by the golden street. --lead is read by the game from P2-289 on; before that the game ignores it. */
+export const PLAY_START = { spawn: 'chandni_bollards_nsm', lead: 'meera' };
 const GAME_FLAGS = new Set(['--grey', '--debug', '--verify', '--lockstep', '--mute']);
-const GAME_KEYS = ['--spawn=', '--tiles=', '--style=', '--quality=', '--light=', '--time=', '--scene=', '--fps=', '--debug-port='];
+const GAME_KEYS = ['--lead=', '--spawn=', '--tiles=', '--style=', '--quality=', '--light=', '--time=', '--scene=', '--fps=', '--debug-port='];
 
 /**
  * The Godot command line of a play run from the args given after `npm run play --`: engine args (for example
@@ -91,7 +94,7 @@ const GAME_KEYS = ['--spawn=', '--tiles=', '--style=', '--quality=', '--light=',
  * 2026-11-15); the grey test keeps the game's own start, Rafiq's stand in the auto (spawn_pins.json default).
  * Pure: {engine, game, grey}.
  */
-export function playArgs(extra, defaultSpawn = 'rajpath_india_gate') {
+export function playArgs(extra, defaultSpawn = PLAY_START.spawn, defaultLead = PLAY_START.lead) {
   const engine = [], game = [];
   const sep = extra.indexOf('--');
   const before = sep < 0 ? extra : extra.slice(0, sep);
@@ -99,6 +102,7 @@ export function playArgs(extra, defaultSpawn = 'rajpath_india_gate') {
   for (const a of before) (GAME_FLAGS.has(a) || GAME_KEYS.some((k) => a.startsWith(k)) ? game : engine).push(a);
   const grey = game.includes('--grey');
   if (!grey && !game.some((a) => a.startsWith('--spawn='))) game.push(`--spawn=${defaultSpawn}`);
+  if (!grey && defaultLead && !game.some((a) => a.startsWith('--lead='))) game.push(`--lead=${defaultLead}`);
   return { engine, game, grey };
 }
 
@@ -158,7 +162,7 @@ async function play(copy, extra = []) {
   const g = await resolveGodot({ allowDownload: true });
   // The owner's play session starts at India Gate (owner 2026-11-15) unless a --spawn=<pin> is given; the grey test
   // starts at Rafiq's stand (playArgs).
-  const { engine, game, grey } = playArgs(extra, process.env.KALESH_PLAY_SPAWN || 'rajpath_india_gate');
+  const { engine, game, grey } = playArgs(extra, process.env.KALESH_PLAY_SPAWN || PLAY_START.spawn);
   if (grey) {
     const f = frameState(copy.dir);
     if (!f.ok && !(f.status === 'stale' && copyFrame(copy.sha)?.status === 'stale')) {
