@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:47:41.153Z",
+  "updated": "2026-11-19T22:47:44.153Z",
   "phases": [
     {
       "id": "P0",
@@ -4576,7 +4576,7 @@
       "id": "P3-007",
       "phase": "P3",
       "title": "Night city look: streetlight pools, shop glow, lit windows, signboards, headlights",
-      "desc": "Gap found for Anmol 2026-11-13. The full day and night cycle is a release item; the night look must be as finished as the day. Streetlights with pools of light by area type, shop fronts and dhabas glowing, lit windows with fake interiors, glowing signboards and hoardings, vehicle head and tail lights, the metro and flyover lighting, India Gate and Red Fort floodlights. Built on the P1-028 relight and the P14-002 night items.",
+      "desc": "Gap found for Anmol 2026-11-13. The full day and night cycle is a release item; the night look must be as finished as the day. Streetlights with pools of light by area type, shop fronts and dhabas glowing, lit windows with fake interiors, glowing signboards and hoardings, vehicle head and tail lights, the metro and flyover lighting, India Gate and Red Fort floodlights. Built on the P1-028 relight and the P14-002 night items. P3 plan 2026-11-20: moved to P4. This is finishing look work outside the golden street, held behind the golden street gate like the other held look tasks; the P3 exit does not ask for it. The first mission that needs a readable night is M02 (the CP circles at night). P2-164 builds night on the golden street; the replan P2-166 and P4-001 rewrite this seed as zone tasks along the M02 route from the golden street's night recipe. Shutters, sign and window lights and the crowd level by hour read the life schedule table of P3-021 (game/world/life_schedule.gd); headlights of traffic come from the traffic tasks. Pillar: Filmi, never cheap (the night of a Hindi film city), and The city opens up.",
       "accept": [
         "A night wide shot per pilot area read by the verifier against night references",
         "Night frame time inside budget",
