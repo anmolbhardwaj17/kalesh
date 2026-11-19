@@ -181,7 +181,7 @@
       "id": "portrait_lead_danny",
       "kind": "portrait",
       "intent": "Danny, the small-time fixer: the approved look before any 3D model (reference sheet, front, side, back). The 3D model is made from this picture.",
-      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, hands well away from the hips, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian man from Delhi, age 28, small-time fixer, slim build, 1.78 m. Face: confident half smile with the mouth closed, short beard stubble, styled wavy black hair with dark sunglasses pushed up on top of the head (not on the eyes); keep this hair exactly. Clothes: a maroon bomber jacket worn open at the front, fitted close to the torso and arms with natural shoulders (not puffy, no bulge at the chest or back), the rib hem sitting at the waist and clearly separate from the jeans; a patterned printed shirt with tan, red and blue blocks, a thin gold chain, a gold bangle on the right wrist and a black watch on the left wrist, slim dark grey jeans, white sneakers. Portrait format 2:3.",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, hands well away from the hips, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian man from Delhi, age 28, small-time fixer, slim build, 1.78 m. Face: confident half smile with the mouth closed, short beard stubble, styled wavy black hair with dark sunglasses pushed up on top of the head (not on the eyes); keep this hair exactly. Clothes: a maroon bomber jacket worn open at the front, fitted close to the torso and arms with natural shoulders (not puffy, no bulge at the chest or back), the rib hem sitting at the waist and clearly separate from the jeans; a patterned printed shirt with tan, red and blue blocks, a thin gold chain, a gold bangle on the right wrist and a black watch on the left wrist, slim dark grey jeans, white sneakers. Tattoo: a pair of dice with a small crown above them on the right side of the neck, and a compass rose on the back of the right hand, the marks of a hustler who bets on himself. Black and grey ink, healed and a little faded, no letters or words. Portrait format 2:3.",
       "generate": "portrait 1024x1536",
       "target": {
         "w": 512,
@@ -207,7 +207,7 @@
         "ingestedAt": "2026-11-14T12:59:12.611Z",
         "removed": false
       },
-      "promptAt": "2026-11-19T21:28:00.313Z",
+      "promptAt": "2026-11-19T21:31:41.330Z",
       "redo": {
         "at": "2026-11-19T21:28:00.312Z",
         "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge)."
@@ -5997,7 +5997,7 @@
       "id": "portrait_crowd_party_girl",
       "kind": "portrait",
       "intent": "Crowd: young woman dressed for a night out, 24",
-      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian woman from Delhi, age 24, stylish and confident, dressed for a night out in Hauz Khas, medium brown skin, wavy shoulder-length hair with a few brown highlights, light makeup, gold stud earrings; a fitted black satin slip dress to just above the knee with thin straps, a cropped black leather jacket worn open, block-heel ankle boots, a small chain-strap clutch.",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian woman from Delhi, age 24, stylish and confident, dressed for a night out in Hauz Khas, medium brown skin, wavy shoulder-length hair with a few brown highlights, light makeup, gold stud earrings; a fitted black satin slip dress to just above the knee with thin straps, a cropped black leather jacket worn open, block-heel ankle boots, a small chain-strap clutch. Tattoo: a fine-line butterfly with small stars just below the left collarbone and a thin vine of tiny flowers around the right ankle, delicate and playful. Black and grey ink, healed and a little faded, no letters or words. Portrait format 2:3.",
       "generate": "portrait 1024x1536",
       "target": {
         "w": 1024,
@@ -6015,7 +6015,8 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people young",
-      "created": "2026-11-19T21:29:48.778Z"
+      "created": "2026-11-19T21:29:48.778Z",
+      "promptAt": "2026-11-19T21:31:41.549Z"
     },
     {
       "id": "portrait_crowd_baggy_guy",
@@ -6045,7 +6046,7 @@
       "id": "portrait_crowd_gym_guy",
       "kind": "portrait",
       "intent": "Crowd: young gym guy, 26",
-      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian man from Delhi, age 26, gym-goer, broad shoulders and fit build, warm brown skin, short sides with a neat beard; a tight black athletic t-shirt, grey joggers, white running shoes, a smartwatch, a gym bag on one shoulder.",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian man from Delhi, age 26, gym-goer, broad shoulders and fit build, warm brown skin, short sides with a neat beard; a tight black athletic t-shirt, grey joggers, white running shoes, a smartwatch, a gym bag on one shoulder. Tattoo: a roaring lion head on the outer right forearm and a geometric mandala on the left upper arm just below the sleeve, bold and clean, the look of someone proud of his discipline. Black and grey ink, healed and a little faded, no letters or words. Portrait format 2:3.",
       "generate": "portrait 1024x1536",
       "target": {
         "w": 1024,
@@ -6063,7 +6064,8 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people young",
-      "created": "2026-11-19T21:29:48.861Z"
+      "created": "2026-11-19T21:29:48.861Z",
+      "promptAt": "2026-11-19T21:31:41.415Z"
     },
     {
       "id": "portrait_crowd_kurti_modern",
