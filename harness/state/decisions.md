@@ -1646,3 +1646,6 @@ By: orchestrator.
 - 2026-11-19: Prop pass bar 7.5 for every prop, walk-up kinds included (Anmol: "also bro i feel for propers anything above 7.5 should be ok"; "we just have to canhge score and update dashboard or it right, no new uilder for rerunning props right?"). tools/reality/scores.mjs VIEW_BARS walkup 7.5 (was 8), no line under 6 kept; the Props page, the brief rule line and rule rm_view_class_bar say 7.5. Existing critic scores are re-read under the new bar; no props are rebuilt or rescored for this.
 Why: owner's call on the bar.
 By: orchestrator.
+
+## 2026-11-20 P3 plan
+Decision: P3 is planned (35 tasks). T01 is a non-story proof mission (optional milestone); P3-006 (trains), P3-007 (night look) and P3-012 (lead presence) moved to P4, P3-015 (subway) to P5; P3-011 skipped as done in P2-072; look tasks carry an independent verifier score; signal numbers per the owner's 20 Nov note (green 20 to 45 s, amber 3 s, all red 2 s, countdown matches to 1 s, all cars, buses and trucks stop, 5 to 15 percent of two-wheelers and autos creep or jump, horns on green; player's red jump +1 only when police see it). The five P3 cores tagged Fable by the planner run on Opus: the owner allowed 3 Fable runs and the third is P2-162. Fuel in P3-038 (falls only in free roam, empty means a 20 km/h limp) is a Claude call the owner can change at the playtest.
