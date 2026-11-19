@@ -396,6 +396,13 @@
         "by": "orchestrator",
         "note": "bollard accepted at 7.44; P2-274 cut to the cost measurement"
       }
+    },
+    {
+      "id": "RP-34",
+      "msg": "mmwnz7jul",
+      "text": "Add Gurudwara Bangla Sahib (real site by Bangla Sahib Road, west of Connaught Place, inside the pilot) as a landmark: a layout study and dated photos first, then a landmark build (gold dome, white marble, the sarovar, the nishan sahib) under the respect rule (GAME.md: places of worship only where they are, built with care, never a combat arena, no violence there; no mission action inside). Schedule after the golden street sign-off (golden street first mode); a DEFERRED.md row until then.",
+      "at": "2026-11-19T20:02:05.213Z",
+      "status": "open"
     }
   ]
 }
