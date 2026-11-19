@@ -387,6 +387,204 @@
         "relations": 4174
       },
       "note": "the whole map frame cut out of frame_osm_zone with osmium 1.19.1: osmium extract -b 77.055,28.465,77.305,28.695 -s smart (ways and multipolygons that cross the box are kept whole). Read by the road map design (P2-186, harness/design/map/tools/roads_fetch_osm.mjs); the derived files in data/frame/derived are made from it by the same script and are not pinned"
+    },
+    "polyhaven_pachira_aquatica_01_gltf": {
+      "file": "data/polyhaven/pachira_aquatica_01/pachira_aquatica_01_2k.gltf",
+      "bytes": 13730,
+      "sha256": "2d42515bb30ecbeeebf19049ff7c7c702d9cd1996ad9b60df1ad40de1a725a29",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/pachira_aquatica_01/pachira_aquatica_01_2k.gltf",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "pachira_aquatica_01 by Rob Tuytel (scan), Rico Cilliers (model), Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_pachira_aquatica_01_pachira_aquatica_01_bark_diff_2k": {
+      "file": "data/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_bark_diff_2k.jpg",
+      "bytes": 1928932,
+      "sha256": "00edc71207687a8fb1985e5f8f99309ff7e6b2c7a18819949037120126d94223",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pachira_aquatica_01/pachira_aquatica_01_bark_diff_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "pachira_aquatica_01 by Rob Tuytel (scan), Rico Cilliers (model), Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_pachira_aquatica_01_pachira_aquatica_01": {
+      "file": "data/polyhaven/pachira_aquatica_01/pachira_aquatica_01.bin",
+      "bytes": 2036788,
+      "sha256": "a803777635a4744cc304bd936806242d8875430cc588295c9fa2792a64747c8e",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/pachira_aquatica_01/pachira_aquatica_01.bin",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "pachira_aquatica_01 by Rob Tuytel (scan), Rico Cilliers (model), Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_pachira_aquatica_01_pachira_aquatica_01_leaves_diff_2k": {
+      "file": "data/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_diff_2k.jpg",
+      "bytes": 1036339,
+      "sha256": "2aba98e7553d9bb3186750df320b3543ddd4b26d6932e4d452eef64d6d1c7b37",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pachira_aquatica_01/pachira_aquatica_01_leaves_diff_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "pachira_aquatica_01 by Rob Tuytel (scan), Rico Cilliers (model), Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_pachira_aquatica_01_pachira_aquatica_01_bark_arm_2k": {
+      "file": "data/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_bark_arm_2k.jpg",
+      "bytes": 1826058,
+      "sha256": "74d02f755dcfd87993d236163adb76146088526a2a984be379767cdfce57cda6",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pachira_aquatica_01/pachira_aquatica_01_bark_arm_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "pachira_aquatica_01 by Rob Tuytel (scan), Rico Cilliers (model), Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_pachira_aquatica_01_pachira_aquatica_01_leaves_nor_gl_2k": {
+      "file": "data/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_nor_gl_2k.jpg",
+      "bytes": 1682985,
+      "sha256": "d6593780f816dd901d0bf555c417d074067ea3c4a91be8f1171a504d7789e01d",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pachira_aquatica_01/pachira_aquatica_01_leaves_nor_gl_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "pachira_aquatica_01 by Rob Tuytel (scan), Rico Cilliers (model), Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_pachira_aquatica_01_pachira_aquatica_01_bark_nor_gl_2k": {
+      "file": "data/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_bark_nor_gl_2k.jpg",
+      "bytes": 2541964,
+      "sha256": "e4d6ebea2b74ed81ea4feed71a1ead8e0a7955c44d76d03ffcc45bf09e2b1a16",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pachira_aquatica_01/pachira_aquatica_01_bark_nor_gl_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "pachira_aquatica_01 by Rob Tuytel (scan), Rico Cilliers (model), Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_pachira_aquatica_01_pachira_aquatica_01_leaves_arm_2k": {
+      "file": "data/polyhaven/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_arm_2k.jpg",
+      "bytes": 1306823,
+      "sha256": "343639ae2e0f1577d76b9349ff6033454a5db0c1d5b7b9d6a905245105a912a5",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pachira_aquatica_01/pachira_aquatica_01_leaves_arm_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "pachira_aquatica_01 by Rob Tuytel (scan), Rico Cilliers (model), Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_shrub_04_gltf": {
+      "file": "data/polyhaven/shrub_04/shrub_04_2k.gltf",
+      "bytes": 2882,
+      "sha256": "4dee67a480bdcf0f63f3144aea4de00943833e18c576086ffc4ee7b9f82017ed",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/shrub_04/shrub_04_2k.gltf",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "shrub_04 by Rico Cilliers, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_shrub_04_shrub_04_arm_2k": {
+      "file": "data/polyhaven/shrub_04/textures/shrub_04_arm_2k.jpg",
+      "bytes": 1005689,
+      "sha256": "030c84b34ed22469c281310d2b18c298892f78d25518be061e8f0fe22e7423d7",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_04/shrub_04_arm_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "shrub_04 by Rico Cilliers, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_shrub_04_shrub_04": {
+      "file": "data/polyhaven/shrub_04/shrub_04.bin",
+      "bytes": 749084,
+      "sha256": "cb442c39682e54cc63f912aa78ab17a03566f947a61adbbbaaa6473166744f01",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/shrub_04/shrub_04.bin",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "shrub_04 by Rico Cilliers, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_shrub_04_shrub_04_nor_gl_2k": {
+      "file": "data/polyhaven/shrub_04/textures/shrub_04_nor_gl_2k.jpg",
+      "bytes": 1428577,
+      "sha256": "dd2a0aea75996a390f10fd82aa24166263713d02c42ff68edaaaf7d0a884f5eb",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_04/shrub_04_nor_gl_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "shrub_04 by Rico Cilliers, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_shrub_04_shrub_04_diff_2k": {
+      "file": "data/polyhaven/shrub_04/textures/shrub_04_diff_2k.jpg",
+      "bytes": 1202317,
+      "sha256": "a45e95f3c78c31a1d411c58232089bd472bb31ebe146ba4237c3f1a930f49fc9",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_04/shrub_04_diff_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "shrub_04 by Rico Cilliers, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_shrub_02_gltf": {
+      "file": "data/polyhaven/shrub_02/shrub_02_2k.gltf",
+      "bytes": 8083,
+      "sha256": "9ce5762223498bfbaf33d03ef6cf4fdaeeb449cf4745d551e012e7d622a5367e",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/shrub_02/shrub_02_2k.gltf",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "shrub_02 by Rico Cilliers, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_shrub_02_shrub_02": {
+      "file": "data/polyhaven/shrub_02/shrub_02.bin",
+      "bytes": 758692,
+      "sha256": "5c1b79da1cfdbac90599542ccd1f75ba433a3a4d356b1ea03655adb39b0e2c96",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/shrub_02/shrub_02.bin",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "shrub_02 by Rico Cilliers, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_shrub_02_shrub_02_arm_2k": {
+      "file": "data/polyhaven/shrub_02/textures/shrub_02_arm_2k.jpg",
+      "bytes": 1039322,
+      "sha256": "52c769baab5a4d33e8967cea904bf57e34f45767ac8de302103d13f726dd0415",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_02/shrub_02_arm_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "shrub_02 by Rico Cilliers, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_shrub_02_shrub_02_nor_gl_2k": {
+      "file": "data/polyhaven/shrub_02/textures/shrub_02_nor_gl_2k.jpg",
+      "bytes": 1667532,
+      "sha256": "015833e2454cb3140730e1b89c12981de26023144df678eb2c88763d572e6250",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_02/shrub_02_nor_gl_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "shrub_02 by Rico Cilliers, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
+    },
+    "polyhaven_shrub_02_shrub_02_diff_2k": {
+      "file": "data/polyhaven/shrub_02/textures/shrub_02_diff_2k.jpg",
+      "bytes": 1319985,
+      "sha256": "ac1f0a16eef67a6e4884f3a5e913d7562f310c7a7a73d1f6039fbcd120445ca5",
+      "date": "2026-11-18",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_02/shrub_02_diff_2k.jpg",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://polyhaven.com/license",
+      "credit": "shrub_02 by Rico Cilliers, Poly Haven (polyhaven.com), CC0",
+      "note": "P2-155: a CC0 plant of the golden street prop list, brought to its library budget by tools/assets/polyhaven_plants.mjs"
     }
   },
   "unreachable": {}

@@ -3,9 +3,9 @@
   "generated": "2026-11-19",
   "bakeHash": "0932356cbbb889",
   "tiles": 389,
-  "count": 227,
+  "count": 237,
   "kinds": {
-    "street_prop": 35,
+    "street_prop": 40,
     "plot_edge": 11,
     "vehicle": 22,
     "kit_module": 13,
@@ -13,9 +13,9 @@
     "kit_piece": 12,
     "goods": 4,
     "infra": 76,
-    "street_light": 2,
-    "road_furniture": 4,
-    "vegetation": 15,
+    "street_light": 3,
+    "road_furniture": 6,
+    "vegetation": 17,
     "landmark": 11,
     "character": 3
   },
@@ -29,7 +29,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 326,
+          "line": 333,
           "symbol": "prop \"gate\""
         }
       ],
@@ -98,7 +98,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 328,
+          "line": 335,
           "symbol": "prop \"gate_light\""
         }
       ],
@@ -121,7 +121,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 330,
+          "line": 337,
           "symbol": "prop \"guard_hut\""
         }
       ],
@@ -161,7 +161,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 332,
+          "line": 339,
           "symbol": "prop \"booth\""
         }
       ],
@@ -214,7 +214,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 334,
+          "line": 341,
           "symbol": "prop \"stand_sign\""
         }
       ],
@@ -275,8 +275,13 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 338,
+          "line": 345,
           "symbol": "prop \"barricade\""
+        },
+        {
+          "file": "game/world/props/kinds/plot_barricade.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
         }
       ],
       "usage": {
@@ -295,6 +300,30 @@
       "sweep": true,
       "refs": [
         {
+          "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0,
+            0.4,
+            0.3,
+            0.65
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/reality/plot_barricade/01.jpg",
+          "date": "2017-09-16",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Wikimedia Commons \"Delhi Police's Barricade\", CC BY-SA 3.0",
+          "task": "P2-155"
+        },
+        {
           "file": "harness/design/reference/reality/plot_barricade/00.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Graffiti_on_police_barricades_no_nrc_caa_road_blocked_for_protesters_who_have_been_sitting_for_over_three_weeks_in_background_New_Delhi_7_Jan_2020.jpg",
           "date": "2020-01-07",
@@ -302,15 +331,6 @@
           "author": "DiplomatTesterMan",
           "lic": "CC BY-SA 4.0",
           "title": "Graffiti on police barricades no nrc caa road blocked for protesters who have been sitting for over three weeks in background New Delhi 7 Jan 2020.jpg"
-        },
-        {
-          "file": "harness/design/reference/reality/plot_barricade/01.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Delhi_Police%27s_Barricade.jpeg",
-          "date": "2017-09-16",
-          "basis": "upload",
-          "author": "Sidheeq",
-          "lic": "CC BY-SA 3.0",
-          "title": "Delhi Police's Barricade.jpeg"
         }
       ]
     },
@@ -527,7 +547,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 342,
+          "line": 349,
           "symbol": "prop \"work_sign\""
         }
       ],
@@ -556,7 +576,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 346,
+          "line": 353,
           "symbol": "prop \"earth_heap\""
         }
       ],
@@ -585,7 +605,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 349,
+          "line": 356,
           "symbol": "prop \"pipes\""
         }
       ],
@@ -614,7 +634,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 354,
+          "line": 361,
           "symbol": "prop \"trench\""
         }
       ],
@@ -643,7 +663,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 358,
+          "line": 365,
           "symbol": "prop \"sand_heap\""
         }
       ],
@@ -667,7 +687,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 360,
+          "line": 367,
           "symbol": "prop \"bricks\""
         }
       ],
@@ -691,7 +711,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 363,
+          "line": 370,
           "symbol": "prop \"rebar\""
         }
       ],
@@ -715,7 +735,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 367,
+          "line": 374,
           "symbol": "prop \"mixer\""
         }
       ],
@@ -739,7 +759,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 372,
+          "line": 379,
           "symbol": "prop \"site_hut\""
         }
       ],
@@ -763,7 +783,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 376,
+          "line": 383,
           "symbol": "prop \"cement_bags\""
         }
       ],
@@ -787,7 +807,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 379,
+          "line": 386,
           "symbol": "prop \"pit\""
         }
       ],
@@ -811,7 +831,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 383,
+          "line": 390,
           "symbol": "prop \"site_gate\""
         }
       ],
@@ -834,7 +854,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 387,
+          "line": 394,
           "symbol": "prop \"island\""
         }
       ],
@@ -865,7 +885,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 398,
+          "line": 406,
           "symbol": "prop \"bins\""
         }
       ],
@@ -922,7 +942,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 405,
+          "line": 413,
           "symbol": "prop \"generator\""
         }
       ],
@@ -970,7 +990,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 411,
+          "line": 419,
           "symbol": "prop \"fuel_canopy\""
         }
       ],
@@ -999,7 +1019,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 413,
+          "line": 421,
           "symbol": "prop \"fuel_kiosk\""
         }
       ],
@@ -1148,6 +1168,11 @@
           "file": "game/world/plots/plot_kit.gd",
           "line": 105,
           "symbol": "wall \"railing\""
+        },
+        {
+          "file": "game/world/props/kinds/wall_railing.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
         }
       ],
       "usage": {
@@ -1170,6 +1195,36 @@
       "sweep": true,
       "refs": [
         {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 02, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0,
+            0.4,
+            1,
+            0.72
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 06, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.3,
+            0.5,
+            1,
+            0.75
+          ],
+          "task": "P2-155"
+        },
+        {
           "file": "harness/design/reference/reality/wall_railing/06.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:The_ruins_of_Feroz_Shah_Kotla_at_Delhi_32.jpg",
           "date": "2017-09-11",
@@ -1186,15 +1241,6 @@
           "author": "Tarun Bhardwaj",
           "lic": "CC BY-SA 4.0",
           "title": "Qutub Minar Close View.jpg"
-        },
-        {
-          "file": "harness/design/reference/reality/wall_railing/04.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Delhi_Gate_Delhi.jpg",
-          "date": "2017-09-13",
-          "basis": "exif",
-          "author": "Bibek Raj Pandeya",
-          "lic": "CC BY-SA 4.0",
-          "title": "Delhi Gate Delhi.jpg"
         }
       ]
     },
@@ -1763,7 +1809,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 502,
+          "line": 510,
           "symbol": "vehicle \"erick\" (stand-in parts)"
         }
       ],
@@ -1922,7 +1968,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 502,
+          "line": 510,
           "symbol": "vehicle \"scrap\" (stand-in parts)"
         }
       ],
@@ -2322,8 +2368,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 173,
-          "symbol": "build \"shop\""
+          "line": 180,
+          "symbol": "sink \"shop\""
         }
       ],
       "usage": {
@@ -2403,8 +2449,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 174,
-          "symbol": "build \"door\""
+          "line": 181,
+          "symbol": "sink \"door\""
         }
       ],
       "usage": {
@@ -2484,8 +2530,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 175,
-          "symbol": "build \"plain\""
+          "line": 182,
+          "symbol": "sink \"plain\""
         }
       ],
       "usage": {
@@ -2531,8 +2577,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 176,
-          "symbol": "build \"gate\""
+          "line": 183,
+          "symbol": "sink \"gate\""
         }
       ],
       "usage": {
@@ -2572,8 +2618,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 177,
-          "symbol": "build \"colonnade\""
+          "line": 184,
+          "symbol": "sink \"colonnade\""
         }
       ],
       "usage": {
@@ -2607,8 +2653,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 178,
-          "symbol": "build \"arcade\""
+          "line": 185,
+          "symbol": "sink \"arcade\""
         }
       ],
       "usage": {
@@ -2651,8 +2697,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 179,
-          "symbol": "build \"window\""
+          "line": 186,
+          "symbol": "sink \"window\""
         }
       ],
       "usage": {
@@ -2703,8 +2749,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 180,
-          "symbol": "build \"balcony\""
+          "line": 187,
+          "symbol": "sink \"balcony\""
         }
       ],
       "usage": {
@@ -2767,8 +2813,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 181,
-          "symbol": "build \"jharokha\""
+          "line": 188,
+          "symbol": "sink \"jharokha\""
         }
       ],
       "usage": {
@@ -2811,8 +2857,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 182,
-          "symbol": "build \"blank\""
+          "line": 189,
+          "symbol": "sink \"blank\""
         }
       ],
       "usage": {
@@ -2860,8 +2906,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 183,
-          "symbol": "build \"strip\""
+          "line": 190,
+          "symbol": "sink \"strip\""
         }
       ],
       "usage": {
@@ -2902,8 +2948,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 184,
-          "symbol": "build \"glass\""
+          "line": 191,
+          "symbol": "sink \"glass\""
         }
       ],
       "usage": {
@@ -2944,8 +2990,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 185,
-          "symbol": "build \"parapet\""
+          "line": 192,
+          "symbol": "sink \"parapet\""
         }
       ],
       "usage": {
@@ -3000,8 +3046,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 186,
-          "symbol": "build \"board\""
+          "line": 193,
+          "symbol": "sink \"board\""
         }
       ],
       "usage": {
@@ -3070,8 +3116,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 187,
-          "symbol": "build \"board_tilt\""
+          "line": 194,
+          "symbol": "sink \"board_tilt\""
         }
       ],
       "usage": {
@@ -3118,8 +3164,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 188,
-          "symbol": "build \"board_lamp\""
+          "line": 195,
+          "symbol": "sink \"board_lamp\""
         }
       ],
       "usage": {
@@ -3166,8 +3212,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 189,
-          "symbol": "build \"flex\""
+          "line": 196,
+          "symbol": "sink \"flex\""
         }
       ],
       "usage": {
@@ -3216,8 +3262,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 190,
-          "symbol": "build \"glow\""
+          "line": 197,
+          "symbol": "sink \"glow\""
         }
       ],
       "usage": {
@@ -3266,8 +3312,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 191,
-          "symbol": "build \"vboard\""
+          "line": 198,
+          "symbol": "sink \"vboard\""
         }
       ],
       "usage": {
@@ -3336,8 +3382,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 192,
-          "symbol": "build \"band\""
+          "line": 199,
+          "symbol": "sink \"band\""
         }
       ],
       "usage": {
@@ -3387,8 +3433,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 193,
-          "symbol": "build \"upflex\""
+          "line": 200,
+          "symbol": "sink \"upflex\""
         }
       ],
       "usage": {
@@ -3437,8 +3483,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 194,
-          "symbol": "build \"upboards\""
+          "line": 201,
+          "symbol": "sink \"upboards\""
         }
       ],
       "usage": {
@@ -3488,8 +3534,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 195,
-          "symbol": "build \"blade\""
+          "line": 202,
+          "symbol": "sink \"blade\""
         }
       ],
       "usage": {
@@ -3539,8 +3585,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 196,
-          "symbol": "build \"cables\""
+          "line": 203,
+          "symbol": "sink \"cables\""
         }
       ],
       "usage": {
@@ -3588,8 +3634,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 197,
-          "symbol": "build \"shutpaint\""
+          "line": 204,
+          "symbol": "sink \"shutpaint\""
         }
       ],
       "usage": {
@@ -3655,8 +3701,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 202,
-          "symbol": "build \"stack\""
+          "line": 209,
+          "symbol": "sink \"stack\""
         }
       ],
       "usage": {
@@ -3704,8 +3750,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 203,
-          "symbol": "build \"enamel\""
+          "line": 210,
+          "symbol": "sink \"enamel\""
         }
       ],
       "usage": {
@@ -3754,8 +3800,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 204,
-          "symbol": "build \"small\""
+          "line": 211,
+          "symbol": "sink \"small\""
         }
       ],
       "usage": {
@@ -3798,8 +3844,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 205,
-          "symbol": "build \"grille_fold\""
+          "line": 212,
+          "symbol": "sink \"grille_fold\""
         }
       ],
       "usage": {
@@ -3821,8 +3867,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 206,
-          "symbol": "build \"grille_door\""
+          "line": 213,
+          "symbol": "sink \"grille_door\""
         }
       ],
       "usage": {
@@ -3852,8 +3898,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 207,
-          "symbol": "build \"notice\""
+          "line": 214,
+          "symbol": "sink \"notice\""
         }
       ],
       "usage": {
@@ -3903,8 +3949,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 208,
-          "symbol": "build \"wallsign\""
+          "line": 215,
+          "symbol": "sink \"wallsign\""
         }
       ],
       "usage": {
@@ -3952,8 +3998,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 209,
-          "symbol": "build \"wallboards\""
+          "line": 216,
+          "symbol": "sink \"wallboards\""
         }
       ],
       "usage": {
@@ -4002,8 +4048,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 210,
-          "symbol": "build \"overboard\""
+          "line": 217,
+          "symbol": "sink \"overboard\""
         }
       ],
       "usage": {
@@ -4047,8 +4093,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 211,
-          "symbol": "build \"goods_drums\""
+          "line": 218,
+          "symbol": "sink \"goods_drums\""
         }
       ],
       "usage": {
@@ -4086,8 +4132,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 211,
-          "symbol": "build \"goods_pipes\""
+          "line": 218,
+          "symbol": "sink \"goods_pipes\""
         }
       ],
       "usage": {
@@ -4130,8 +4176,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 211,
-          "symbol": "build \"goods_cartons\""
+          "line": 218,
+          "symbol": "sink \"goods_cartons\""
         }
       ],
       "usage": {
@@ -4175,8 +4221,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 211,
-          "symbol": "build \"goods_sacks\""
+          "line": 218,
+          "symbol": "sink \"goods_sacks\""
         }
       ],
       "usage": {
@@ -4218,8 +4264,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 212,
-          "symbol": "build \"stair\""
+          "line": 219,
+          "symbol": "sink \"stair\""
         }
       ],
       "usage": {
@@ -4278,8 +4324,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 213,
-          "symbol": "build \"tank\""
+          "line": 220,
+          "symbol": "sink \"tank\""
         }
       ],
       "usage": {
@@ -4349,8 +4395,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 214,
-          "symbol": "build \"rail\""
+          "line": 221,
+          "symbol": "sink \"rail\""
         }
       ],
       "usage": {
@@ -4401,8 +4447,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 215,
-          "symbol": "build \"ac\""
+          "line": 222,
+          "symbol": "sink \"ac\""
         }
       ],
       "usage": {
@@ -4465,8 +4511,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 216,
-          "symbol": "build \"awning\""
+          "line": 223,
+          "symbol": "sink \"awning\""
         }
       ],
       "usage": {
@@ -4507,8 +4553,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 217,
-          "symbol": "build \"vsign\""
+          "line": 224,
+          "symbol": "sink \"vsign\""
         }
       ],
       "usage": {
@@ -4530,8 +4576,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 218,
-          "symbol": "build \"wall\""
+          "line": 225,
+          "symbol": "sink \"wall\""
         }
       ],
       "usage": {
@@ -4553,8 +4599,8 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 219,
-          "symbol": "build \"gate_pier\""
+          "line": 226,
+          "symbol": "sink \"gate_pier\""
         }
       ],
       "usage": {
@@ -6742,6 +6788,11 @@
           "file": "game/render/street_lamps.gd",
           "line": 1,
           "symbol": "StreetLamps"
+        },
+        {
+          "file": "game/world/props/kinds/lamp_street_pole.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
         }
       ],
       "usage": {
@@ -6753,6 +6804,36 @@
       "visibility": 20000,
       "sweep": true,
       "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_160.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 01, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.3,
+            0,
+            0.5,
+            0.45
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/target/PD-01/day_p2_lahori-gate-forecourt.jpg",
+          "date": "2023-11-29",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "target board PD-01 \"Lahori Gate forecourt\", CC BY-SA 4.0",
+          "crop": [
+            0.82,
+            0.1,
+            1,
+            0.6
+          ],
+          "task": "P2-155"
+        },
         {
           "file": "harness/design/reference/reality/lamp_street_pole/00.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Karaikudi_-_Madurai_Road.jpg",
@@ -6770,15 +6851,6 @@
           "author": "HEadlot7",
           "lic": "CC BY-SA 4.0",
           "title": "Twilight over Coastal Bridge with Cloudscape and Streetlights.jpg"
-        },
-        {
-          "file": "harness/design/reference/reality/lamp_street_pole/06.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Street_Lamp_2.jpg",
-          "date": "2025-02-07",
-          "basis": "exif",
-          "author": "Ankurpandey2115",
-          "lic": "CC BY 4.0",
-          "title": "Street Lamp 2.jpg"
         }
       ]
     },
@@ -6821,6 +6893,11 @@
           "file": "tools/bake/mesh/build.ts",
           "line": 1,
           "symbol": "baked road mesh"
+        },
+        {
+          "file": "game/world/props/kinds/road_bollard.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
         }
       ],
       "usage": {
@@ -6830,7 +6907,23 @@
       },
       "visibility": 8000,
       "sweep": false,
-      "refs": []
+      "refs": [
+        {
+          "file": "harness/design/reference/reality/wall_chain/03.jpg",
+          "date": "2023-08-13",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Wikimedia Commons \"Kartavya Path 2\", CC BY-SA 4.0",
+          "crop": [
+            0,
+            0.45,
+            1,
+            1
+          ],
+          "task": "P2-155"
+        }
+      ]
     },
     {
       "status": "present",
@@ -7994,6 +8087,540 @@
       "refs": []
     },
     {
+      "status": "present",
+      "variants": [],
+      "id": "barricade_water_red",
+      "name": "Red plastic water-filled road barrier",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/barricade_water_red.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 03, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.4,
+            0.5,
+            0.75,
+            0.78
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "bollard_striped",
+      "name": "Red and white striped footpath bollard",
+      "kind": "road_furniture",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/bollard_striped.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 8000,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 03, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0,
+            0.5,
+            0.35,
+            0.75
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 05, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.45,
+            0.55,
+            0.85,
+            0.78
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_bollard_octagonal",
+      "name": "Chandni Chowk carved octagonal sandstone bollard",
+      "kind": "road_furniture",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_bollard_octagonal.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 8000,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.62,
+            0.62,
+            0.92,
+            1
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 07, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0,
+            0.45,
+            0.5,
+            0.95
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_jaali_screen",
+      "name": "Red sandstone jaali screen",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_jaali_screen.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.5,
+            0.45,
+            0.82,
+            0.75
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_kiosk_sandstone",
+      "name": "Sandstone kiosk of the Chowk",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_kiosk_sandstone.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 03, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.72,
+            0.35,
+            0.95,
+            0.7
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 07, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.55,
+            0.3,
+            1,
+            0.75
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_lamp_heritage",
+      "name": "Chandni Chowk heritage double-arm lamp post with lantern heads",
+      "kind": "street_light",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_lamp_heritage.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 20000,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/01_sandstone_street_sisganj_day.jpg",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 01, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.1,
+            0.2,
+            0.34,
+            1
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/02_night_lit_street.jpg",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 02, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.3,
+            0.6,
+            0.6,
+            1
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_median_fence",
+      "name": "Green mesh fence of the planted median garden",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_median_fence.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 03, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.2,
+            0.6,
+            0.8,
+            1
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 06, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.35,
+            0.3,
+            0.75,
+            0.8
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "cc_planter_terracotta",
+      "name": "Terracotta planter bowl and urn on a sandstone pedestal",
+      "kind": "street_prop",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/cc_planter_terracotta.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 40,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/09_2026-11-18_159.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 09, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.25,
+            0.62,
+            0.95,
+            1
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.7,
+            0.55,
+            0.92,
+            0.82
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "road_sign",
+      "name": "Road sign (direction board, no parking)",
+      "kind": "sign",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/road_sign.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 02, Netaji Subhash Marg, Oct 2025 (sent by the owner; local only)",
+          "crop": [
+            0.58,
+            0.3,
+            0.85,
+            0.58
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "veg_median_shrub",
+      "name": "Shrub of the planted median garden",
+      "kind": "vegetation",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/veg_median_shrub.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 1,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 03, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.2,
+            0.7,
+            0.75,
+            1
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "veg_planter_sapling",
+      "name": "Young tree in a Chowk planter",
+      "kind": "vegetation",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/veg_planter_sapling.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 1,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/09_2026-11-18_159.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 09, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.3,
+            0.3,
+            0.9,
+            0.75
+          ],
+          "task": "P2-155"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp",
+          "date": "2026-11-14",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 05, Chandni Chowk (current per the owner; local only)",
+          "crop": [
+            0.78,
+            0.25,
+            1,
+            0.75
+          ],
+          "task": "P2-155"
+        }
+      ]
+    },
+    {
       "status": "missing",
       "variants": [],
       "id": "bus_stop",
@@ -8160,23 +8787,6 @@
           "title": "Barakhamba Road in New Delhi 07.jpg"
         }
       ]
-    },
-    {
-      "status": "missing",
-      "variants": [],
-      "id": "road_sign",
-      "name": "Road sign (direction board, no parking)",
-      "kind": "sign",
-      "note": "Not drawn yet: only shop boards and plot stand boards.",
-      "defs": [],
-      "usage": {
-        "count": 0,
-        "areas": {},
-        "tiles": 0
-      },
-      "visibility": 0,
-      "sweep": false,
-      "refs": []
     }
   ]
 }

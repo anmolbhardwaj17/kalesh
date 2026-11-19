@@ -131,7 +131,7 @@ export function missingWhy(o) {
 /** Records a critic report (already checked) as scorer critic. known(id): the kind exists (catalog, scores or asset
  * library). A row with a bad or unknown id, a missing line, a missing why, a repeat or a newer standing score is
  * skipped with its reason, never half recorded. Returns {written, skipped}. */
-export function recordCriticScores(data, rep, { rel = null, sha = null, known = () => true, refsOf = () => undefined, today } = {}) {
+export function recordCriticScores(data, rep, { rel = null, sha = null, known = () => true, refsOf = () => undefined, viewOf = () => null, today } = {}) {
   if (data.objects !== undefined && !Array.isArray(data.objects)) throw new Error('the scores file has no objects list: nothing written');
   const date = (rep.date || today || new Date().toISOString().slice(0, 10)).slice(0, 10);
   const short = (sha || rep.commit).slice(0, 7);
@@ -156,6 +156,8 @@ export function recordCriticScores(data, rep, { rel = null, sha = null, known = 
       note: o.note || LINES.filter((l) => o.scores[l] < OWN_WHY_BELOW).map((l) => `${l}: ${o.why[l]}`).join('; '),
       why: Object.fromEntries(LINES.map((l) => [l, o.why[l] || o.note])),
       source: { report: rel, role: rep.role, task: rep.task, commit: short },
+      // the bar of the kind's view class in the asset library (road 7.5, walk-up 8; owner 2026-11-19)
+      view: viewOf(id),
       ...(refs?.length ? { refs } : {}),
     }));
   }
@@ -163,10 +165,10 @@ export function recordCriticScores(data, rep, { rel = null, sha = null, known = 
 }
 
 /** The owner's score from the Props page as scorer owner: every line in halves, an optional note in their words. */
-export function recordOwnerScore(data, id, scores, { note = '', now = new Date() } = {}) {
+export function recordOwnerScore(data, id, scores, { note = '', now = new Date(), view = null } = {}) {
   const s = Object.fromEntries(LINES.map((l) => [l, scores?.[l] === '' || scores?.[l] == null ? undefined : Number(scores[l])]));
   return applyScore(data, id, s, {
     scorer: 'owner', by: 'owner (Props page)', date: now.toISOString().slice(0, 10), task: null,
-    note: String(note || '').trim().slice(0, 2000), source: { page: 'props', at: now.toISOString() },
+    note: String(note || '').trim().slice(0, 2000), source: { page: 'props', at: now.toISOString() }, view,
   });
 }

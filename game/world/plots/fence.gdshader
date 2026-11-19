@@ -4,11 +4,15 @@
 //   kind 0  iron bars: grille tops of compound walls, railings, gate leaves (vertical bars every 12 cm, two rails,
 //           spear tips at the top), painted and rusting;
 //   kind 1  green shade net of a construction site: a loose weave that lets light through, sagging, torn here and there;
-//   kind 2  corrugated sheet hoarding: solid, ribbed, painted, rust streaks from the foot and the bolts.
+//   kind 2  corrugated sheet hoarding: solid, ribbed, painted, rust streaks from the foot and the bolts;
+//   kind 3  welded diamond mesh of a garden fence (P2-155, the Chandni Chowk median bed): 3 mm wires on a 5 cm
+//           diamond, `panel_h` metres tall (UV.y 0 to 1), a bent top edge, dust and rust at the foot.
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
 
 uniform int kind = 0;
+// kind 3: the panel's height in metres (UV.y is 0 to 1 over it)
+uniform float panel_h = 1.0;
 uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable;
 
 varying vec3 wpos;
@@ -60,6 +64,27 @@ void fragment() {
 		}
 		col = paint * (0.75 + vn(vec2(UV.x * 3.0, UV.y * 6.0)) * 0.4);
 		rough = 0.95;
+	} else if (kind == 3) {
+		// a diamond of wires 5 cm on the diagonal, each wire 3 mm, filtered by the pixel's footprint so far panels turn
+		// into an even see-through mesh instead of a moire
+		vec2 w = vec2(UV.x, UV.y * panel_h) / 0.05;
+		vec2 d = vec2(w.x + w.y, w.x - w.y);
+		vec2 fw = max(fwidth(d), vec2(1e-4));
+		vec2 l = abs(fract(d) - 0.5);
+		float wire = max(1.0 - smoothstep(0.06 - fw.x, 0.06 + fw.x, 0.5 - l.x), 1.0 - smoothstep(0.06 - fw.y, 0.06 + fw.y, 0.5 - l.y));
+		float far = smoothstep(0.15, 0.45, max(fw.x, fw.y));
+		// the edge wires along the top and the foot
+		float edge = 1.0 - smoothstep(0.004, 0.012, min(UV.y, 1.0 - UV.y) * panel_h);
+		float a = max(max(wire, edge), far * 0.38);
+		if (a < 0.5) {
+			discard;
+		}
+		float foot = 1.0 - smoothstep(0.0, 0.3, UV.y * panel_h);
+		col = paint * (0.85 + vn(vec2(UV.x * 4.0, UV.y * 9.0)) * 0.25);
+		col = mix(col, rust, foot * smoothstep(0.45, 0.7, fb(wpos.xz * 2.0 + vec2(wpos.y * 3.0))) * 0.6);
+		col = mix(col, col * 0.7 + vec3(0.05, 0.045, 0.035), foot * 0.5);
+		rough = 0.7;
+		metal = 0.2;
 	} else {
 		float rib = sin(UV.x * 6.2832 / 0.076);
 		col = paint * (0.86 + rib * 0.08);

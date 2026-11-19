@@ -1,0 +1,31 @@
+{
+  "kind": "wall_railing",
+  "class": "parametric",
+  "original": "wall_railing.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_parametric",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/wall_railing/wall_railing.glb"
+  ],
+  "sha256": "288537d163068c348e3c8351bc2d78716ee131e3ec0abaa99a6e5ebfde15624e",
+  "measured": {
+    "tris": [
+      492,
+      52,
+      12
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "kit_masonry",
+      "metal_painted",
+      "plot_fence"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-18T23:11:21.128Z",
+  "report": "harness/reports/intake/wall_railing.json"
+}

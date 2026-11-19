@@ -22,6 +22,7 @@ export const FONTS = {
   noto_deva: ['NotoSansDevanagari[wdth,wght].ttf', 'wght=800'],
   noto_serif_deva: ['NotoSerifDevanagari[wdth,wght].ttf', 'wght=800'],
   nastaliq: ['NotoNastaliqUrdu[wght].ttf', 'wght=700'],
+  gurmukhi: ['NotoSansGurmukhi[wdth,wght].ttf', 'wght=700'],
   alfa: ['AlfaSlabOne-Regular.ttf', ''],
   oswald: ['Oswald[wght].ttf', 'wght=650'],
   anton: ['Anton-Regular.ttf', ''],

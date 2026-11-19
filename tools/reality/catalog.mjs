@@ -202,12 +202,14 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
   const km = G('world/kits/kit_modules.gd');
   const kmSrc = read(km);
   const shares = (piece) => Object.fromEntries(Object.entries(kits.kits || {}).map(([k, v]) => [k, Number(v.shares?.[piece] || 0)]).filter(([, s]) => s > 0));
-  const designs = matchArms(kmSrc, 'build');
+  // P2-076 round 5 moved the design match from build() into sink() (build wraps it); read whichever holds the arms
+  const armsFn = matchArms(kmSrc, 'sink').length ? 'sink' : 'build';
+  const designs = matchArms(kmSrc, armsFn);
   for (const d of designs) {
     const bay = BAY_PART[d.name];
     if (bay) {
       const u = partArea.get(bay);
-      add({ id: `kit_${d.name}`, name: `${pretty(d.name)} bay (facade module)`, kind: 'kit_module', defs: [{ file: rel(root, km), line: d.line, symbol: `build "${d.name}"` }], usage: { ...u, byKit: partCount[bay] || {} }, variants: Object.keys(partCount[bay] || {}) });
+      add({ id: `kit_${d.name}`, name: `${pretty(d.name)} bay (facade module)`, kind: 'kit_module', defs: [{ file: rel(root, km), line: d.line, symbol: `${armsFn} "${d.name}"` }], usage: { ...u, byKit: partCount[bay] || {} }, variants: Object.keys(partCount[bay] || {}) });
       continue;
     }
     const piece = d.name === 'rail' ? 'roof_rail' : d.name;
@@ -222,7 +224,7 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
       for (const [a, n] of Object.entries(bu.areas)) areas[a] = Math.round((n / tot) * est);
     }
     const byRecipe = !Object.keys(sh).length;
-    add({ id: `kit_${d.name}`, name: `${pretty(d.name)} (kit piece)`, kind: d.name.startsWith('goods_') ? 'goods' : /board|flex|glow|sign|enamel|notice|band|stack|blade|small/.test(d.name) ? 'sign' : 'kit_piece', defs: [{ file: rel(root, km), line: d.line, symbol: `build "${d.name}"` }], usage: byRecipe ? { count: null, areas: {}, tiles: 0, runtime: 'drawn by the module recipes (kit_modules.gd RECIPES), not by a share' } : { count: Math.round(est), estimated: true, areas, tiles: 0, shares: sh, on: basePart || null }, variants: Object.keys(sh) });
+    add({ id: `kit_${d.name}`, name: `${pretty(d.name)} (kit piece)`, kind: d.name.startsWith('goods_') ? 'goods' : /board|flex|glow|sign|enamel|notice|band|stack|blade|small/.test(d.name) ? 'sign' : 'kit_piece', defs: [{ file: rel(root, km), line: d.line, symbol: `${armsFn} "${d.name}"` }], usage: byRecipe ? { count: null, areas: {}, tiles: 0, runtime: 'drawn by the module recipes (kit_modules.gd RECIPES), not by a share' } : { count: Math.round(est), estimated: true, areas, tiles: 0, shares: sh, on: basePart || null }, variants: Object.keys(sh) });
   }
 
   // ---- infrastructure (game/world/infra/, data infra.json): one entry per variant and part family
@@ -298,6 +300,23 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
   if (fs.existsSync(rig)) for (const f of fs.readdirSync(rig).filter((x) => /^lead_[a-z]+\.scn$/.test(x))) {
     const who = f.slice(5, -4);
     add({ id: `char_${who}`, name: `Lead character: ${who}`, kind: 'character', defs: [{ file: `game/characters/rig/${f}`, line: 1, symbol: 'scene' }], usage: { count: 1, areas: {}, tiles: 0, runtime: 'the player' } });
+  }
+
+  // ---- library props (P2-155): every kind the asset intake put in game/assets/library/<kind>/ (its model, its kind
+  // script in game/world/props/kinds/). A kind the code already drew elsewhere keeps its entry and gains the library
+  // definition (the city keeps its old mesh until P2-149 moves the placements onto the library).
+  const libDir = G('assets/library');
+  const assetLib = readJ(path.join(root, 'harness', 'data', 'asset_library.json'), { kinds: [] });
+  if (fs.existsSync(libDir)) {
+    for (const id of fs.readdirSync(libDir).filter((d) => fs.existsSync(path.join(libDir, d, 'asset.json'))).sort()) {
+      const k = (assetLib.kinds || []).find((x) => x.id === id) || {};
+      const script = fs.existsSync(G(`world/props/kinds/${id}.gd`)) ? `game/world/props/kinds/${id}.gd` : null;
+      const def = { file: script || `game/assets/library/${id}/${id}.glb`, line: 1, symbol: 'library kind (P2-155)' };
+      const old = entries.find((e) => e.id === id);
+      if (old && old.status !== 'missing') { old.defs = [...(old.defs || []), def]; continue; }
+      if (old) entries.splice(entries.indexOf(old), 1);
+      add({ id, name: k.name || pretty(id), kind: k.catalogKind || (k.class === 'organic' ? 'vegetation' : 'street_prop'), defs: [def], usage: { count: 1, areas: {}, tiles: 0, runtime: 'the props test street (scene props, P2-155); placed in the golden street by P2-160' } });
+    }
   }
 
   // ---- planned kinds the game does not draw yet

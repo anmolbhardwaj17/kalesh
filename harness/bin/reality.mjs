@@ -31,7 +31,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildCatalog, visibility } from '../../tools/reality/catalog.mjs';
-import { LINES, SCORERS, applyScore, setStatus, rows, coverage, redoRequest, openRequests, readJSONL, appendJSONL, recordJudgeScores, normalizeRecord, scorerOf, counts } from '../../tools/reality/scores.mjs';
+import { LINES, SCORERS, applyScore, setStatus, rows, coverage, redoRequest, openRequests, readJSONL, appendJSONL, recordJudgeScores, normalizeRecord, scorerOf, counts, viewClasses } from '../../tools/reality/scores.mjs';
 import { buildJobs, DAY_VIEWS, NIGHT_VIEWS } from '../../tools/reality/jobs.mjs';
 import { scanGame } from '../../tools/reality/dupes.mjs';
 import { normalizeCriticReport, checkCriticReport, recordCriticScores, reportHash } from '../../tools/reality/rescore.mjs';
@@ -46,6 +46,18 @@ export const FLAGS = {
   list: ['all', 'kind', 'status', 'scorer'], coverage: [], status: ['note'], redo: ['note', 'by'], requests: ['ack', 'task'],
   dupes: ['json'], 'refs-find': ['max'], 'refs-pick': ['from', 'append'], 'refs-add': [],
 };
+/** When the files that define an object last changed (P2-155 round 2, the sheet's stale score check): now (the newest
+ * file time) when one has changes not committed, else the last commit that touched them; null when git cannot say. */
+function defsChangedAt(entry) {
+  const files = [...new Set((entry.defs || []).map((d) => d.file).filter(Boolean))].filter((f) => fs.existsSync(path.join(ROOT, f)));
+  if (!files.length) return null;
+  const st = spawnSync('git', ['status', '--porcelain', '--', ...files], { cwd: ROOT, encoding: 'utf8' });
+  if (st.status !== 0) return null;
+  if (st.stdout.trim()) return new Date(Math.max(...files.map((f) => fs.statSync(path.join(ROOT, f)).mtimeMs))).toISOString();
+  const lg = spawnSync('git', ['log', '-1', '--format=%cI', '--', ...files], { cwd: ROOT, encoding: 'utf8' });
+  return lg.status === 0 && lg.stdout.trim() ? lg.stdout.trim() : null;
+}
+
 const WORDS = { catalog: 0, jobs: 0, shoot: 0, sheet: Infinity, score: 1, judge: 1, critic: 1, scorers: 0, list: 0, coverage: 0, status: 2, redo: 1, requests: 0, dupes: 0, 'refs-find': Infinity, 'refs-pick': 2, 'refs-add': Infinity };
 const BOOLEANS = ['all', 'night', 'day', 'check', 'write', 'json', 'append'];
 
@@ -68,6 +80,7 @@ export const FILES = {
   jobs: path.join(ROOT, 'harness', 'data', 'reality_jobs.json'),
   redo: path.join(ROOT, 'harness', 'state', 'props_redo.jsonl'),
   reports: path.join(ROOT, 'harness', 'reports', 'reality'),
+  library: path.join(ROOT, 'harness', 'data', 'asset_library.json'),
 };
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const writeJ = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n');
@@ -93,11 +106,14 @@ export function writeCatalog() {
 const catalog = () => readJ(FILES.catalog, null) || writeCatalog();
 const scores = () => readJ(FILES.scores, { _doc: '', objects: [] });
 const requests = () => readJSONL(FILES.redo);
+/** id -> view class (road, walkup) of the asset library: the bar each kind's score is read under (owner 2026-11-19). */
+const views = () => viewClasses(readJ(FILES.library, { kinds: [] }));
 
 function fmtRow(r) {
   const s = r.average == null ? '  -  ' : r.average.toFixed(2);
   const who = r.scorer ? `${r.scorer}${r.verified ? '' : ' unverified'}` : '-';
-  return `${s.padStart(5)}  ${r.status.padEnd(11)} ${who.padEnd(16)} ${r.id.padEnd(30)} ${String(r.usage ?? '').padStart(7)}  ${r.name}${r.note ? `  (${r.note.slice(0, 80)})` : ''}`;
+  const bar = r.view ? `${r.view} ${r.bar}` : '';
+  return `${s.padStart(5)}  ${r.status.padEnd(11)} ${who.padEnd(16)} ${bar.padEnd(11)} ${r.id.padEnd(30)} ${String(r.usage ?? '').padStart(7)}  ${r.name}${r.note ? `  (${r.note.slice(0, 80)})` : ''}`;
 }
 
 async function main(argv) {
@@ -142,7 +158,7 @@ async function main(argv) {
         if (!entry) { console.log(`sheet: ${id} is not in the catalog`); continue; }
         const rec = (data.objects || []).find((x) => x.id === id) || null;
         const refs = (readJ(FILES.refs, { refs: {} }).refs || {})[id] || entry.refs || [];
-        const out = await makeSheet({ entry, rec, refs, shots: o.shots ? path.resolve(o.shots) : path.join(FILES.reports, 'shots'), out: path.join(FILES.reports, `${id}.jpg`), root: ROOT });
+        const out = await makeSheet({ entry, rec, refs, shots: o.shots ? path.resolve(o.shots) : path.join(FILES.reports, 'shots'), out: path.join(FILES.reports, `${id}.jpg`), root: ROOT, changedAt: defsChangedAt(entry), view: views().get(id) || null });
         console.log(path.relative(ROOT, out));
       }
       return;
@@ -162,7 +178,7 @@ async function main(argv) {
       const rec = applyScore(data, id, s, { scorer: 'builder', ...(o.task ? { task: String(o.task) } : {}), by: typeof o.by === 'string' ? o.by : 'builder (self score)', note: typeof o.note === 'string' ? o.note : '', commit: commit || undefined, refs: refs.length ? refs : undefined });
       writeJ(FILES.scores, data);
       console.log(`${id}: average ${rec.average} ${rec.meets ? 'meets the bar, UNVERIFIED (builder self score: an independent judge must pass it)' : 'REDO'} (round ${rec.round})`);
-      if (o.sheet !== 'no') { const { makeSheet } = await import('../../tools/reality/sheet.mjs'); const entry = catalog().entries.find((e) => e.id === id); if (entry) await makeSheet({ entry, rec, refs: (readJ(FILES.refs, { refs: {} }).refs || {})[id] || [], shots: path.join(FILES.reports, 'shots'), out: path.join(FILES.reports, `${id}.jpg`), root: ROOT }); }
+      if (o.sheet !== 'no') { const { makeSheet } = await import('../../tools/reality/sheet.mjs'); const entry = catalog().entries.find((e) => e.id === id); if (entry) await makeSheet({ entry, rec, refs: (readJ(FILES.refs, { refs: {} }).refs || {})[id] || [], shots: path.join(FILES.reports, 'shots'), out: path.join(FILES.reports, `${id}.jpg`), root: ROOT, view: views().get(id) || null }); }
       return 0;
     }
     case 'judge': {
@@ -195,24 +211,25 @@ async function main(argv) {
     case 'scorers': {
       const data = scores();
       const recs = (data.objects || []).filter((r) => r.average != null);
-      if (o.write) { for (const r of data.objects || []) normalizeRecord(r); writeJ(FILES.scores, data); }
+      const vw = views();
+      if (o.write) { for (const r of data.objects || []) normalizeRecord(r, vw.get(r.id)); writeJ(FILES.scores, data); }
       const by = Object.fromEntries(SCORERS.map((s) => [s, recs.filter((r) => scorerOf(r) === s).length]));
       console.log(`reality scores: ${recs.length} scored entries; ${SCORERS.map((s) => `${s} ${by[s]}`).join(', ')}; counting (critic, judge, owner) ${recs.filter(counts).length}, unverified ${recs.filter((r) => !counts(r)).length}${o.write ? ` -> ${path.relative(ROOT, FILES.scores)} (scorer, verified, meets filled)` : ''}`);
       return 0;
     }
     case 'list': {
-      let r = rows(catalog(), scores(), requests());
+      let r = rows(catalog(), scores(), requests(), views());
       if (o.kind) r = r.filter((x) => x.kind === o.kind);
       if (o.status) r = r.filter((x) => x.status === o.status);
       if (o.scorer) r = r.filter((x) => x.scorer === o.scorer);
       if (!o.all && !o.kind && !o.status && !o.scorer) r = r.filter((x) => x.average != null || x.status === 'redo' || x.status === 'in_progress');
-      console.log('  avg  status      scorer           id                               usage  name');
+      console.log('  avg  status      scorer           view bar    id                               usage  name');
       for (const x of r) console.log(fmtRow(x));
       if (!o.all) console.log('(scored and open items; --all for every catalog entry)');
       return;
     }
     case 'coverage': {
-      const c = coverage(catalog(), scores(), requests());
+      const c = coverage(catalog(), scores(), requests(), views());
       console.log(`reality coverage: ${c.total} kinds; scored ${c.scored} (${c.scoredShare}% of the drawn ones), ok ${c.ok}, unverified ${c.unverified}, redo ${c.redo}, in progress ${c.in_progress}, not scored ${c.not_scored}, missing ${c.missing}`);
       console.log(`scores by scorer: ${SCORERS.map((s) => `${s} ${c.byScorer[s]}`).join(', ')}; ${c.verifiedScores} count, ${c.unverifiedScores} unverified`);
       return;
@@ -318,9 +335,11 @@ export function importCritic(input, from, { check = false, today = new Date().to
   for (let n = 2; kept.includes(name); n++) name = `${date}_${n}.json`;
   const rel = `harness/data/critic/${rep.task}/${name}`;
   const data = scores();
-  const catalogIds = new Set([...(readJ(FILES.catalog, { entries: [] }).entries || []).map((e) => e.id), ...(data.objects || []).map((x) => x.id), ...(readJ(path.join(ROOT, 'harness', 'data', 'asset_library.json'), { kinds: [] }).kinds || []).map((k) => k.id)]);
+  const lib = readJ(FILES.library, { kinds: [] });
+  const catalogIds = new Set([...(readJ(FILES.catalog, { entries: [] }).entries || []).map((e) => e.id), ...(data.objects || []).map((x) => x.id), ...(lib.kinds || []).map((k) => k.id)]);
+  const vw = viewClasses(lib);
   const refs = readJ(FILES.refs, { refs: {} }).refs || {};
-  const r = recordCriticScores(data, { ...rep, date }, { rel, sha, known: (id) => catalogIds.has(id), refsOf: (id) => (refs[id] || []).map((x) => x.file), today });
+  const r = recordCriticScores(data, { ...rep, date }, { rel, sha, known: (id) => catalogIds.has(id), refsOf: (id) => (refs[id] || []).map((x) => x.file), viewOf: (id) => vw.get(id) || null, today });
   if (!check && r.written.length) {
     fs.mkdirSync(dir, { recursive: true });
     writeJ(path.join(ROOT, rel), { _doc: 'Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.', role: rep.role, task: rep.task, commit: rep.commit, sha, date, hash, from, imported: new Date().toISOString(), recorded: r.written.map((x) => x.id), skipped: r.skipped, objects: rep.objects });

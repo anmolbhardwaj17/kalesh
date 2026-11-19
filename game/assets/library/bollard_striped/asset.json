@@ -1,0 +1,30 @@
+{
+  "kind": "bollard_striped",
+  "class": "hard_surface",
+  "original": "bollard_striped.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/bollard_striped/bollard_striped.glb"
+  ],
+  "sha256": "661b039af06ddce074325dda1839eb8e22f89d7ea70b2acf06ff07590e30306d",
+  "measured": {
+    "tris": [
+      272,
+      130,
+      30
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "concrete_precast",
+      "kit_paint"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-11-18T22:51:39.501Z",
+  "report": "harness/reports/intake/bollard_striped.json"
+}

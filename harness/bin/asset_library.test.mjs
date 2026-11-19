@@ -232,6 +232,22 @@ describe('add, set, measure', () => {
     const k = setKind(lib, 'test_bollard', { source: 'cc0_library', licence: 'CC0-1.0', url: 'https://ambientcg.com/x', files: ['public/assets/models/bollard.glb'] }, { materialIds: MATS });
     expect(k).toMatchObject({ source: 'cc0_library', manual: true });
   });
+  it('the view class (road or walkup) is set by hand, refused when unknown, kept by a sync and sets the bar of the score', () => {
+    const lib = base();
+    expect(() => setKind(lib, 'test_bollard', { view: 'far' }, { materialIds: MATS })).toThrow(/view class far/);
+    const sc = { objects: [{ id: 'test_bollard', scorer: 'critic', scores: { shape: 7.5, size: 7.5, material: 7.5, wear: 7.5, detail: 7.5, mounting: 7.5, light: 7.5, game: 7.5 }, average: 7.5, meets: false, pass: false }] };
+    const road = setKind(lib, 'test_bollard', { view: 'road', scores: sc }, { materialIds: MATS });
+    expect(road).toMatchObject({ view: 'road', score: { bar: 7.5, pass: true, meets: true } });
+    const walk = setKind(lib, 'test_bollard', { view: 'walkup', scores: sc }, { materialIds: MATS });
+    expect(walk).toMatchObject({ view: 'walkup', score: { bar: 8, pass: false, meets: false } });
+    expect(scoreOf(sc.objects[0], 'road')).toMatchObject({ pass: true, bar: 7.5 });
+    expect(scoreOf(sc.objects[0])).toMatchObject({ pass: false, bar: 8 });
+    const cat = { generated: '2026-11-19', entries: [{ id: 'plot_bins', name: 'Bins', kind: 'street_prop', status: 'present', defs: [{ file: 'game/world/plots/plot_kit.gd', line: 391 }] }] };
+    const prev = buildLibrary(cat, { materialIds: MATS });
+    setKind(prev, 'plot_bins', { view: 'road' }, { materialIds: MATS });
+    const again = buildLibrary(cat, { previous: prev, materialIds: MATS, scores: { objects: [{ ...sc.objects[0], id: 'plot_bins' }] } });
+    expect(again.kinds[0]).toMatchObject({ view: 'road', score: { pass: true, bar: 7.5 } });
+  });
   it('sync keeps added kinds, hand-set sources and measurements; it recomputes scores and states', () => {
     const cat = { generated: '2026-11-17', entries: [{ id: 'plot_bins', name: 'Bins', kind: 'street_prop', status: 'present', defs: [{ file: 'game/world/plots/plot_kit.gd', line: 391 }] }] };
     let lib = buildLibrary(cat, { materialIds: MATS });

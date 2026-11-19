@@ -276,6 +276,30 @@
         "by": "orchestrator",
         "note": "One builder plus one verifier stays; two builders next week on the owner's word"
       }
+    },
+    {
+      "id": "RP-24",
+      "msg": "mmwn9k594",
+      "text": "See, if it doesn't work, we can mark it as deferred with the root causes and all and continue working on rest of the stuff. No need to stop and ask me.",
+      "at": "2026-11-19T08:03:46.657Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T08:03:46.657Z",
+        "by": "orchestrator",
+        "note": "P2-076: if round 4 misses zero, merge what works, defer the remainder with root causes in DEFERRED.md plus a fix task, continue without asking"
+      }
+    },
+    {
+      "id": "RP-25",
+      "msg": "mmwnbzxuz",
+      "text": "Bro, I don't like this way that you are doing. Just make this fix, man. And test in one certain area, not the entire thing. We are wasting so much time. Or do you think I'm saying something wrong and that's not how we should proceed?",
+      "at": "2026-11-19T09:12:03.259Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T09:12:03.259Z",
+        "by": "orchestrator",
+        "note": "Fix rounds test in one area (the task's own area, here the golden street views), never the whole map; whole-map scans and full runs only at phase gates"
+      }
     }
   ]
 }

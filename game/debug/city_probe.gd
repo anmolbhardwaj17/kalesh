@@ -75,6 +75,9 @@ func hook(a: Array) -> Dictionary:
 		return {"ok": true, "result": _mirror(city)}
 	if cmd == "screen":
 		return _screen(o)
+	# P2-155: the material audit of the view also runs in a scene with no streamed city (the props test street)
+	if city == null and cmd == "materials":
+		return await _materials(o)
 	if city == null:
 		return {"ok": false, "error": "city: no streamed city in this scene (the city scene, or --tiles=test|full)"}
 	match cmd:
@@ -140,18 +143,7 @@ func hook(a: Array) -> Dictionary:
 				})
 			return {"ok": true, "result": res}
 		"materials":
-			# the material audit of the current view (P2-083, material_probe.gd); {detail: 0|1} first sets the library
-			# surfaces' A/B (0 draws the plain tone each replaced)
-			if o.has("detail"):
-				load("res://render/materials/material_library.gd").set_detail(float(o.detail))
-				if o.get("only", "") == "detail":
-					return {"ok": true, "result": {"detail": float(o.detail)}}
-			var mp := get_node_or_null("MaterialProbe")
-			if mp == null:
-				mp = load("res://debug/material_probe.gd").new()
-				mp.name = "MaterialProbe"
-				add_child(mp)
-			return await mp.run(o)
+			return await _materials(o)
 		"shimmer":
 			# the flicker scan of the current view (P2-076, shimmer_probe.gd): code frames with tiny camera nudges
 			return await _child("ShimmerProbe", "res://debug/shimmer_probe.gd").run(o)
@@ -182,8 +174,7 @@ func hook(a: Array) -> Dictionary:
 	return {"ok": false, "error": "city(cmd, opts): unknown cmd '%s' (pins, landmarks, kit, geo, screen, mirror, surface, tunnel_tex, watch)" % cmd}
 
 
-## The cells with the most contacts on a surface that is not `road`, fullest first: [{x, z (the cell's middle), n,
-## materials}], at most 12.
+## The named debug child node, made from `script` on first use.
 func _child(n: String, script: String) -> Node:
 	var c := get_node_or_null(n)
 	if c == null:
@@ -193,6 +184,8 @@ func _child(n: String, script: String) -> Node:
 	return c
 
 
+## The cells with the most contacts on a surface that is not `road`, fullest first: [{x, z (the cell's middle), n,
+## materials}], at most 12.
 func _off_cells() -> Array:
 	var out := []
 	for ck: Vector2i in _cells:
@@ -365,3 +358,18 @@ func _mirror(city: Node) -> Dictionary:
 		elif why != "":
 			out["more"] = int(out.get("more", 0)) + 1
 	return out
+
+
+## The material audit of the current view (P2-083, material_probe.gd); {detail: 0|1} first sets the library surfaces'
+## A/B (0 draws the plain tone each replaced).
+func _materials(o: Dictionary) -> Dictionary:
+	if o.has("detail"):
+		load("res://render/materials/material_library.gd").set_detail(float(o.detail))
+		if o.get("only", "") == "detail":
+			return {"ok": true, "result": {"detail": float(o.detail)}}
+	var mp := get_node_or_null("MaterialProbe")
+	if mp == null:
+		mp = load("res://debug/material_probe.gd").new()
+		mp.name = "MaterialProbe"
+		add_child(mp)
+	return await mp.run(o)

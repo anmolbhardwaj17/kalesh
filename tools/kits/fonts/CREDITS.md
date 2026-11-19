@@ -16,6 +16,7 @@ lettering is baked into the atlas images.
 | Khand-Bold.ttf | Khand | Indian Type Foundry | SIL Open Font License 1.1 | condensed flex and glow Devanagari |
 | NotoSansDevanagari[wdth,wght].ttf | Noto Sans Devanagari | Google | SIL Open Font License 1.1 | flex Devanagari |
 | NotoSerifDevanagari[wdth,wght].ttf | Noto Serif Devanagari | Google | SIL Open Font License 1.1 | enamel boards |
+| NotoSansGurmukhi[wdth,wght].ttf | Noto Sans Gurmukhi | Google | SIL Open Font License 1.1 | Punjabi lines of the road name boards (P2-155, downloaded 2026-11-19) |
 | NotoNastaliqUrdu[wght].ttf | Noto Nastaliq Urdu | Google | SIL Open Font License 1.1 | Urdu lines (old city) |
 | AlfaSlabOne-Regular.ttf | Alfa Slab One | JM Solé | SIL Open Font License 1.1 | painted slab serif Latin |
 | Oswald[wght].ttf | Oswald | Vernon Adams and contributors | SIL Open Font License 1.1 | printed Latin, phone numbers |
