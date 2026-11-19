@@ -348,6 +348,18 @@
         "by": "orchestrator",
         "note": "P2-115 parked; P2-161 no longer waits on it and uses stand-ins; P2-165 marks vehicle looks later"
       }
+    },
+    {
+      "id": "RP-30",
+      "msg": "mmwnngimk",
+      "text": "also bro i feel for propers anything above 7.5 should be ok",
+      "at": "2026-11-19T14:38:34.794Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T14:38:34.794Z",
+        "by": "orchestrator",
+        "note": "Prop pass bar 7.5 for walk-up kinds too"
+      }
     }
   ]
 }
