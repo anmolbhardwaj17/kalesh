@@ -2285,3 +2285,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:41 mentor message mmwo3ttlw handled (triage direction): All three are in: Bittu 25,772 triangles and 52 bones, Meera 24,011 and 52, Danny 28,231 and 28 bones (Danny's rig has no finger bones). Task added to put them in the game, first free lane.
 - 2026-11-20 03:42 replan RP-49 from note mmwo3ua2g: applied: play choice of lead and vehicle in the lead models task
 - 2026-11-20 03:42 mentor message mmwo3ua2g handled (triage direction): For a car today: npm run play -- --spawn=chandni_bollards_nsm. Playing as Meera needs a small change (a --lead choice); it is in the same task as the new models, first free lane.
+- 2026-11-20 03:43 replan RP-50 from note mmwo3vwaf: applied: split4 tool for turnaround sheets
+- 2026-11-20 03:43 mentor message mmwo3vwaf handled (triage direction): Ready: send or upload a turnaround sheet and I split it with harness/bin/split4.mjs into front, left, back and right images, saved in assets_inbox/turnarounds/<character>/ with a check strip.

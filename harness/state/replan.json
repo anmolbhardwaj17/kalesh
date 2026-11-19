@@ -588,6 +588,18 @@
         "by": "orchestrator",
         "note": "play choice of lead and vehicle in the lead models task"
       }
+    },
+    {
+      "id": "RP-50",
+      "msg": "mmwo3vwaf",
+      "text": "One thing I want you to know is that, okay, in this one prompt itself, it will give me 4. But Treeper wants 4 separate not just one image. So for these NPCs, characters and all, when I send you the image generated, I want you to split it into 4. And save it however you want to save. I'll tell you...",
+      "at": "2026-11-19T22:13:20.421Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T22:13:20.421Z",
+        "by": "orchestrator",
+        "note": "split4 tool for turnaround sheets"
+      }
     }
   ]
 }
