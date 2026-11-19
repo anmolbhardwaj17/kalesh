@@ -1,85 +1,163 @@
-## Chandni Chowk carved sandstone bollard (P2-155, plan PD-01 no. 1; owner photos 05 and 07, 2026-11-14 and 18): a
-## square block 0.30 m with tall stop chamfers (the pointed triangles at its top corners turn it into an octagon), an
-## octagram cut into each face (two squares, one turned 45 degrees, and an inner line: the library surface's `carve`,
-## a cut line in shade with depth, inside the small prop budget), three chamfered octagonal tiers stepping in, the top
-## one flat; 0.75 m tall. Red sandstone of the Chowk (kit_stone tinted: the dusty salmon red of the photos, not the
-## darker fort stone); the library surface gives edge wear, dust on the tops, grime at the foot and the kind's marks.
+## Chandni Chowk carved sandstone bollard (P2-155, plan PD-01 no. 1; P2-264 rebuilt from owner photos 05 and 07,
+## 2026-11-14 and 18): a square block 0.34 m across and 0.36 m tall whose four arrises are stopped near its top by
+## broaches (the pointed triangles of the photos) into an octagon; on it a recessed neck, a tall chamfered octagonal
+## tier, a second neck, a lower tier and a round cushion cap with a rounded edge; 0.64 m tall. An eight pointed star of
+## two squares is cut into every face of the block as three nested lines (photo 05). The game mesh keeps the
+## silhouette inside the small prop budget; the high build (`high`) has the carving, the rounded arrises, the rounded
+## octagons of the tiers and the stone's pitting, baked onto the game mesh (BAKE, tools/assets/prop_bake.mjs): the
+## library surface lights it with that normal and puts dust in the cut lines and the necks, chips on the arrises,
+## salt bloom at the foot. Red sandstone of the Chowk (kit_stone tinted: the dusty pink grey red of the photos).
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
+const PH := preload("res://world/props/prop_high.gd")
 const SOURCE := "code_model"
 const LOD_M := [14.0, 40.0, 110.0]
 const SHADOW := [true, true, false]
-const OPTS := {"kit_stone": {"piece": [3.0, 3.0], "joint": 0.0005, "wear": 0.55, "contact": 1, "age": [3.0, 0.28, 0.55, 0.6],
-	# its wear recipe (round 3): kicks and rickshaw wheels knock the block's arrises to 0.3 m, salt blooms white to
-	# 0.2 m where the washed paving's water wicks up, the top tier is polished dark by hands and by people sitting on
-	# it; the star is cut into each face of the block (two squares, the outer line and an inner one)
-	"marks": [0.3, 0.16, 0.68, 0.0], "carve": [0.17, 0.074, 0.0035, 0.004]}}
-const COLLISION := {"shape": "capsule", "radius": 0.17, "height": 0.75}
-## The Chowk's sandstone (sRGB, as drawn).
-const STONE := Color("#a96752")
-const W := 0.15
-const H := 0.75
-## The octagonal tiers over the block (owner photo 05): each a drum with a 45 degree chamfer round its top, a crisp
-## step in under the next, the top tier flat with its own chamfer. [apothem, foot, top of the face, chamfer] in metres.
-const TIERS := [[0.15, 0.45, 0.52, 0.024], [0.145, 0.548, 0.615, 0.024], [0.14, 0.643, 0.712, 0.026]]
+const OPTS := {"kit_stone": {"piece": [3.0, 3.0], "joint": 0.0, "wear": 0.55, "contact": 1, "age": [3.0, 0.24, 0.5, 0.55],
+	# its wear recipe: kicks and rickshaw wheels knock the block's arrises to 0.3 m, salt blooms white to 0.16 m where
+	# the washed paving's water wicks up, the cap is polished darker by hands and by people sitting on it (0.6 m); the
+	# carving holds the street's dust (the baked maps)
+	"marks": [0.3, 0.16, 0.6, 0.0]}}
+const COLLISION := {"shape": "capsule", "radius": 0.18, "height": 0.64}
+## The levels baked from the high build: the atlas texel (m) at Godot's unwrap, the bake at `scale` times its size.
+const BAKE := {"lods": [0, 1], "texel": 0.008, "scale": [5, 3], "cage": 0.014, "ao": 0.12, "height": 0.004, "crease": 35, "ground": true}
+## The Chowk's sandstone (sRGB, as drawn): a pink grey red with a little salmon (photo 05's lit faces #9a7662 to #ac775e).
+const STONE := Color("#9e6b59")
+## Half the block's width, the total height.
+const W := 0.17
+const H := 0.64
+## The block's top, and the broach stops: from the arris at STOP0 to the full chamfer at STOP1.
+const TOP := 0.36
+const STOP0 := 0.29
+const STOP1 := 0.335
+## The octagons over the block (photo 05), [apothem, y] from the block's top up: the neck, the tall tier with its
+## chamfered top, the second neck, the lower tier, and in under the cap.
+const PROFILE := [[0.17, TOP], [0.15, TOP], [0.15, 0.38], [0.162, 0.38], [0.162, 0.477], [0.15, 0.489], [0.15, 0.507],
+	[0.16, 0.507], [0.16, 0.578], [0.15, 0.588], [0.14, 0.588]]
+## The round cap: [radius, y] (smooth), on the lower tier.
+const CAP := [[0.146, 0.585], [0.152, 0.594], [0.152, 0.62], [0.146, 0.633], [0.125, 0.64], [0.0, 0.643]]
+## The carved star: its centre over the foot, the half size of its two squares, the three lines (inward offsets from
+## the outline), their width and depth.
+const STAR_Y := 0.142
+const STAR_S := 0.079
+const STAR_LINES := [0.0, 0.0115, 0.023]
+const STAR_W := 0.0048
+const STAR_D := 0.0035
+## The round of the block's arrises and of the tiers' corners in the high build.
+const ROUND := 0.006
 
 
 static func build(lod: int) -> PM:
 	var m := PM.new()
 	m.use("kit_stone", STONE)
-	var n := W * tan(deg_to_rad(22.5))
 	var k := 1.0 / cos(deg_to_rad(22.5))
-	if lod < 2:
-		_block(m, n, 0.31, 0.43)
 	if lod == 2:
-		m.lathe(PackedVector2Array([Vector2(W * k, 0.0), Vector2(W * k, 0.69), Vector2(0.12 * k, H), Vector2(0.0, H)]), 8, false, deg_to_rad(22.5))
+		m.lathe(PackedVector2Array([Vector2(W * k, 0.0), Vector2(W * k, TOP), Vector2(0.155 * k, 0.6), Vector2(0.0, H)]), 8, false, deg_to_rad(22.5))
 		return m
-	# the tiers: a vertical octagon face, the chamfer in, and (level 0) a small bevel out under the next tier; level 1
-	# (14 to 40 m) cuts each step to a V and the top to a low cap, inside the small prop budget
+	_block(m, W * tan(deg_to_rad(22.5)), STOP0, STOP1, TOP)
 	var prof := PackedVector2Array()
-	if lod == 1:
-		for i in TIERS.size():
-			var t: Array = TIERS[i]
-			prof.append(Vector2(float(t[0]) * k, float(t[1]) + (0.022 if i > 0 else 0.0)))
-			prof.append(Vector2(float(t[0]) * k, t[2]))
-			if i < TIERS.size() - 1:
-				prof.append(Vector2((float(t[0]) - float(t[3])) * k, float(t[2]) + float(t[3])))
-		prof.append(Vector2(0.0, H))
+	if lod == 0:
+		for p: Array in PROFILE:
+			prof.append(Vector2(float(p[0]) * k, p[1]))
 		m.lathe(prof, 8, false, deg_to_rad(22.5))
+		var cap := PackedVector2Array()
+		for p: Array in CAP:
+			cap.append(Vector2(p[0], p[1]))
+		m.lathe(cap, 16, true, 0.0, false)
 		return m
-	for i in TIERS.size():
-		var t: Array = TIERS[i]
-		var a: float = t[0]
-		var c: float = t[3]
-		if i > 0 and lod == 0:
-			prof.append(Vector2((a - 0.006) * k, t[1]))
-		prof.append(Vector2(a * k, t[1] + (0.004 if i > 0 and lod == 0 else 0.0)))
-		prof.append(Vector2(a * k, t[2]))
-		prof.append(Vector2((a - c) * k, t[2] + c))
-	prof.append(Vector2(0.0, H))
+	# level 1 (14 to 40 m): the two tiers and their necks as one octagonal run, a flat octagonal cap
+	for p: Array in [[0.17, TOP], [0.15, 0.372], [0.162, 0.384], [0.162, 0.48], [0.15, 0.497], [0.16, 0.51], [0.16, 0.6], [0.0, H]]:
+		prof.append(Vector2(float(p[0]) * k, p[1]))
 	m.lathe(prof, 8, false, deg_to_rad(22.5))
 	return m
 
 
-## The square block with stop chamfers: each side a face from the ground to the octagon above, narrowing over the
+## The square block with its broach stops: each side a face from the ground to the octagon above, narrowing over the
 ## stop (y0 to y1) to the octagon's side; each corner a triangle (the stop) and the corner face above it.
-static func _block(m: PM, n: float, y0: float, y1: float) -> void:
-	var top := 0.45
-	for k in 4:
-		var a := PI * 0.5 * k
+static func _block(m: PM, n: float, y0: float, y1: float, top: float, from_y := 0.0) -> void:
+	for f in 4:
+		var a := PI * 0.5 * f
 		var d := Vector3(cos(a), 0.0, sin(a))
 		var s := Vector3(-sin(a), 0.0, cos(a))
 		var c := d * W
-		m.face([c - s * W, c + s * W, c + s * W + Vector3(0, y0, 0), c + s * n + Vector3(0, y1, 0), c + s * n + Vector3(0, top, 0),
-			c - s * n + Vector3(0, top, 0), c - s * n + Vector3(0, y1, 0), c - s * W + Vector3(0, y0, 0)].map(func(p: Vector3) -> Vector3: return p if p.y > 0.0 else p), d)
-		# the corner between this face and the next (at +s)
+		m.face([c - s * W + Vector3(0, from_y, 0), c + s * W + Vector3(0, from_y, 0), c + s * W + Vector3(0, y0, 0), c + s * n + Vector3(0, y1, 0), c + s * n + Vector3(0, top, 0),
+			c - s * n + Vector3(0, top, 0), c - s * n + Vector3(0, y1, 0), c - s * W + Vector3(0, y0, 0)], d)
+		# the corner between this face and the next (at +s): the stop, and the chamfer face over it
 		var corner := c + s * W
 		var d2 := Vector3(cos(a + PI * 0.5), 0.0, sin(a + PI * 0.5))
 		var p_a := c + s * n + Vector3(0, y1, 0)
-		var p_b := d2 * W + (-d) * (-n) + Vector3(0, y1, 0)
+		var p_b := d2 * W + d * n + Vector3(0, y1, 0)
 		var cn := (d + d2).normalized()
 		m.face([corner + Vector3(0, y0, 0), p_a, p_b], (cn + Vector3(0, 0.6, 0)).normalized())
 		m.face([p_a, p_b, p_b + Vector3(0, top - y1, 0), p_a + Vector3(0, top - y1, 0)], cn)
-		# the square corner below the stop is the arris of the two faces (no face of its own)
-	# (no cap: the rings stand on the block)
+
+
+## The high-detail build (BAKE): the faces of the block as relief grids with the carved star and the stone's pits,
+## rounded arrises, the stops, the tiers as rounded octagons with rounded chamfers, the cap turned smooth.
+static func high() -> PH:
+	var m := PH.new()
+	m.use("kit_stone", STONE)
+	var noise := FastNoiseLite.new()
+	noise.seed = 264
+	noise.frequency = 1.0
+	var n := W * tan(deg_to_rad(22.5))
+	for f in 4:
+		var a := PI * 0.5 * f
+		var d := Vector3(cos(a), 0.0, sin(a))
+		var s := Vector3(-sin(a), 0.0, cos(a))
+		var c := d * W
+		var span := 2.0 * (W - ROUND)
+		var h := func(x: float, y: float) -> float:
+			return _star(x - span * 0.5, y - STAR_Y) + _pits(noise, x + f * 0.5, y)
+		m.relief(c - s * (W - ROUND), s * span, Vector3(0, STOP0, 0), d, 224, 190, h)
+		# the arris to the next face, rounded from the foot to the stop
+		var d2 := Vector3(cos(a + PI * 0.5), 0.0, sin(a + PI * 0.5))
+		m.round_edge(c + s * W, c + s * W + Vector3(0, STOP0, 0), d, d2, ROUND, 4, 8)
+		# over the stop: the rest of the face, the stop and the chamfer face (flat, as the game mesh)
+		m.use("kit_stone", STONE)
+		m.face([c - s * W + Vector3(0, STOP0, 0), c + s * W + Vector3(0, STOP0, 0), c + s * n + Vector3(0, STOP1, 0), c + s * n + Vector3(0, TOP, 0),
+			c - s * n + Vector3(0, TOP, 0), c - s * n + Vector3(0, STOP1, 0)], d)
+		var p_a := c + s * n + Vector3(0, STOP1, 0)
+		var p_b := d2 * W + d * n + Vector3(0, STOP1, 0)
+		var cn := (d + d2).normalized()
+		m.face([c + s * W + Vector3(0, STOP0, 0), p_a, p_b], (cn + Vector3(0, 0.6, 0)).normalized())
+		m.face([p_a, p_b, p_b + Vector3(0, TOP - STOP1, 0), p_a + Vector3(0, TOP - STOP1, 0)], cn)
+	# the tiers: rounded octagons with each chamfer and step rounded over a few millimetres
+	var tiers := []
+	var prof := [[0.17, TOP], [0.153, TOP], [0.15, TOP + 0.003], [0.15, 0.377], [0.153, 0.38], [0.159, 0.38], [0.162, 0.383],
+		[0.162, 0.474], [0.1605, 0.479], [0.156, 0.4845], [0.151, 0.488], [0.15, 0.491], [0.15, 0.504], [0.153, 0.507],
+		[0.157, 0.507], [0.16, 0.51], [0.16, 0.575], [0.1585, 0.58], [0.154, 0.5845], [0.149, 0.588], [0.14, 0.588]]
+	for p: Array in prof:
+		tiers.append([PH.rounded_poly(8, float(p[0]), ROUND, 3), float(p[1])])
+	m.rings(tiers)
+	var cap := []
+	for p: Array in [[0.146, 0.585], [0.1495, 0.589], [0.1515, 0.596], [0.152, 0.617], [0.1505, 0.627], [0.1465, 0.634],
+		[0.138, 0.6385], [0.12, 0.6408], [0.08, 0.642], [0.04, 0.6428]]:
+		cap.append([PH.circle(float(p[0]), 96), float(p[1])])
+	cap.append([PackedVector2Array([Vector2.ZERO]), 0.643])
+	m.rings(cap)
+	return m
+
+
+## The carved star at a point of a face (metres from its centre): the three lines cut as V grooves.
+static func _star(x: float, y: float) -> float:
+	var q := Vector2(absf(x), absf(y))
+	var r := Vector2(absf(x + y), absf(y - x)) * 0.70710678
+	var b1 := q - Vector2(STAR_S, STAR_S)
+	var b2 := r - Vector2(STAR_S, STAR_S)
+	var sd := minf(maxf(b1.x, b1.y), maxf(b2.x, b2.y))
+	var cut := 0.0
+	for off: float in STAR_LINES:
+		var t := absf(sd + off) / (STAR_W * 0.5)
+		if t < 1.0:
+			cut = maxf(cut, (1.0 - t * t) * STAR_D)
+	return -cut
+
+
+## The stone's grain: shallow pits and a faint bedding, a fraction of a millimetre.
+static func _pits(noise: FastNoiseLite, x: float, y: float) -> float:
+	var g := noise.get_noise_2d(x * 90.0, y * 90.0)
+	var pit := noise.get_noise_2d(x * 260.0 + 31.0, y * 260.0)
+	var bed := noise.get_noise_2d(x * 4.0, y * 55.0 + 9.0)
+	return g * 0.0005 + bed * 0.0003 - maxf(pit - 0.32, 0.0) * 0.005

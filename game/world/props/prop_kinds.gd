@@ -6,6 +6,11 @@
 ##   SHADOW     the levels that cast sun shadows (thin far levels cast none, FIDELITY_BAR row 2)
 ##   OPTS       per library material id, the options of material_library.gd surface() (tones, piece size, wear)
 ##   COLLISION  {shape: capsule, radius, height} | {shape: box, size: [x, y, z], centre: [x, y, z]} | {shape: convex}
+##   BAKE       (P2-264, optional) {lods: [levels], texel: m, scale, cage: m, ao: m, height: m, crease: deg, ground}: those
+##              levels carry an atlas (UV2) and maps baked from the kind's `high()` build (tools/assets/prop_bake.mjs),
+##              <kind>_lod<n>_n.png and _m.png beside the model; the game draws them with the LIB_BAKE library surface
+##   CUT        (P2-264, optional) {slot, lods, rect: [x0, y0, x1, y1], t, pattern, px: [w, h], range, round}: that slot
+##              of those levels is a pierced panel drawn from <kind>_cut.png (tools/assets/prop_cut.mjs) by LIB_CUT
 ##              (the exporter writes it into the model; the intake checks it against the kind's spec)
 ## The game draws the model the intake wrote (game/assets/library/<kind>/<kind>.glb, prop_library.gd); the build
 ## that made it is checked against it in test_props.gd, so a change here without a new intake fails the tests.
@@ -37,12 +42,21 @@ static func info(id: String) -> Dictionary:
 		"id": id, "source": str(c.get("SOURCE", "code_model")), "lod_m": c.get("LOD_M", [15.0, 40.0, 110.0]),
 		"shadow": c.get("SHADOW", [true, true, false]), "opts": c.get("OPTS", {}), "collision": c.get("COLLISION", {}),
 		"bay_m": float(c.get("BAY_M", 0.0)), "code": has_build(s),
+		# (P2-264) the levels baked from its high-detail build, and a pierced panel's cut map
+		"bake": c.get("BAKE", {}), "cut": c.get("CUT", {}),
 	}
 
 
 ## The model file the intake wrote for a kind.
 static func model_path(id: String) -> String:
 	return "%s%s/%s.glb" % [LIBRARY, id, id]
+
+
+## A baked map of a kind's level ("n" or "m"), or its cut map (`lod` -1, part "cut").
+static func map_path(id: String, lod: int, part: String) -> String:
+	if lod < 0:
+		return "%s%s/%s_%s.png" % [LIBRARY, id, id, part]
+	return "%s%s/%s_lod%d_%s.png" % [LIBRARY, id, id, lod, part]
 
 
 static func has_build(s: GDScript) -> bool:
