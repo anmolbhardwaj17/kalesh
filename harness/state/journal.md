@@ -2273,3 +2273,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:07 mentor message mmwo2n2u3 handled (triage answer): Copied ~/Downloads/danny_original_tpose.png; the face-only follow-up prompt is in the terminal.
 - 2026-11-20 03:08 replan RP-45 from note mmwo2o2x7: applied: Bittu portrait prompt rewritten
 - 2026-11-20 03:08 mentor message mmwo2o2x7 handled (triage direction): Updated the Bittu card prompt: a put-together, friendly, healthy-looking driver, neat tidy man bun, trimmed moustache, pressed clean shirt, neatly folded gamchha, warm half smile. The same-chat line is in the terminal.
+- 2026-11-20 03:10 replan RP-46 from note mmwo2qeu7: applied: Bittu face made a lead face
+- 2026-11-20 03:10 mentor message mmwo2qeu7 handled (triage direction): Bittu's card prompt now asks for a memorable film-lead face (invented, not a real actor): strong jaw, high cheekbones, expressive brows with a small scar through the left one, confident eyes. Same-chat line in the terminal.
