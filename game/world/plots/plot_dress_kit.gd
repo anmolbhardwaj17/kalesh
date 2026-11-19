@@ -30,10 +30,14 @@ static func canal_edge(s: Geo.Sink, pts: PackedVector3Array) -> void:
 	# red-pink granite as on the Central Vista canals (sheet C10, 2022-09-12; P2-021 verifier)
 	var stone := Color("#a8695a")
 	var prev := Vector3.INF
+	var k := 0
 	for p: Vector3 in _every(pts, 1.5):
 		if prev != Vector3.INF:
-			_seg_box(s, "matte", stone, prev, p, 0.62, -0.7, 0.3, 0.06)
-			_seg_box(s, "matte", stone.darkened(0.25), prev, p, 0.66, -0.75, -0.1, 0.06)
+			# every other stone a layer wider and taller: neighbours overlap 6 cm at the joint (P2-076)
+			var o := 0.004 if k % 2 == 0 else 0.0
+			_seg_box(s, "matte", stone, prev, p, 0.62 + 2.0 * o, -0.7, 0.3 + o, 0.06)
+			_seg_box(s, "matte", stone.darkened(0.25), prev, p, 0.66 + 2.0 * o, -0.75, -0.1 + o, 0.06)
+			k += 1
 		prev = p
 
 

@@ -26,11 +26,16 @@ export function decode(data, w, h, channels = 3) {
 /** The slot of a code (the legend index), -1 for nothing drawn. */
 export const slotOf = (code) => ((code & 63) | (((code >> 6) & 63) << 6)) - 1;
 
+/** How far (px) a real edge may move under the nudges: the line where two faces far from parallel cross (a wall
+ *  standing in the ground) slides along a grazing face by up to two pixels for a 2 mm push along the ray, while the
+ *  game itself, with depth exact to micrometres there, never moves it (P2-076 round 2). */
+export const EDGE_PX = 2;
+
 function near(codes, w, h, x, y, c) {
-  for (let dy = -1; dy <= 1; dy++) {
+  for (let dy = -EDGE_PX; dy <= EDGE_PX; dy++) {
     const yy = y + dy;
     if (yy < 0 || yy >= h) continue;
-    for (let dx = -1; dx <= 1; dx++) {
+    for (let dx = -EDGE_PX; dx <= EDGE_PX; dx++) {
       const xx = x + dx;
       if (xx < 0 || xx >= w || (dx === 0 && dy === 0)) continue;
       if (codes[yy * w + xx] === c) return true;

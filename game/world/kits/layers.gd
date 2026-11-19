@@ -15,6 +15,9 @@ const POSTER := 0.008
 const PANEL := 0.012
 ## A trim or band over a panel.
 const TRIM := 0.016
+## A step across a facade module (its x, along the wall): the instance scales x by the bay width over 3 m, as little
+## as 0.43 (a 1.3 m bay), so a step there is 1 cm to stay over STEP in the world.
+const ACROSS := 0.01
 
 
 ## The offset of layer `n` steps over a face (n = 1 is PAINT).

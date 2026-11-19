@@ -87,3 +87,12 @@ func test_flagged_layers_sit_a_step_off() -> void:
 	t.ok(_coplanar_overlaps(shop) == 0, "a gali shop has no two faces in one plane (%d)" % _coplanar_overlaps(shop))
 	var window := Modules.build("window", {"fins": true}, "office", true)
 	t.ok(_coplanar_overlaps(window) == 0, "an office window bay has no two faces in one plane (%d)" % _coplanar_overlaps(window))
+
+
+func test_round_two_pieces_meet_never_overlap() -> void:
+	# an offset across a facade module is scaled by the bay width (a 1.3 m bay: 0.43), so ACROSS stays a step in the world
+	t.ok(L.ACROSS * (1.3 / M.MODULE_W) >= L.STEP, "ACROSS on the narrowest bay is still a step (%.4f m)" % (L.ACROSS * 1.3 / M.MODULE_W))
+	# the parapet's coping off the roof plane, the balcony railing's low rail off its balusters, the drawn gate's X bars
+	for p: Array in [["parapet", {}, "bazaar"], ["balcony", {}, "bazaar"], ["balcony", {"cage": true}, "gali"], ["grille_door", {}, "bazaar"]]:
+		var mesh := Modules.build(p[0], p[1], p[2], true)
+		t.ok(_coplanar_overlaps(mesh) == 0, "%s (%s) has no two faces in one plane (%d)" % [p[0], p[2], _coplanar_overlaps(mesh)])

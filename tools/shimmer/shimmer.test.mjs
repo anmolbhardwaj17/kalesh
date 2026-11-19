@@ -46,6 +46,16 @@ describe('flicker compare', () => {
     expect(r.loose).toBe(0);
     expect(r.pixels).toBe(0);
   });
+  it('an edge where a wall meets a grazing ground slides two pixels: still an edge, not a fight', () => {
+    const a = frame(32, 32, (x, y) => [y < 16 + (x % 3 === 0 ? 0 : 1) ? 1 : 2]);
+    const b = frame(32, 32, (x, y) => [y < 18 + (x % 3 === 0 ? 0 : 1) ? 1 : 2]);
+    const r = compare([a, b], 32, 32);
+    expect(r.flips).toBeGreaterThan(0);
+    expect(r.loose).toBe(0);
+    // three pixels off it is a jump no edge makes
+    const c = frame(32, 32, (x, y) => [y < 19 + (x % 3 === 0 ? 0 : 1) ? 1 : 2]);
+    expect(compare([a, c], 32, 32).loose).toBeGreaterThan(0);
+  });
   it('two surfaces in one plane re-rolling a patch flag its blocks and name both', () => {
     const fight = (seed) => (x, y) => (x >= 8 && x < 24 && y >= 8 && y < 24 ? [((x * 7 + y * 13 + seed) % 3) ? 3 : 4] : [1]);
     const a = frame(32, 32, fight(0));

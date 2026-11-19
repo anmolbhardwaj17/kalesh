@@ -43,6 +43,8 @@ export interface GenShell extends Shell {
   /** The ground line the floors are counted from (the highest ground at the footprint). */
   groundY: number;
   roofY: number;
+  /** A setback's terrace: the flat top a floor under the roof, over the whole ring. */
+  terraceY?: number;
 }
 
 export const SETBACK_M = 1.8;
@@ -51,6 +53,35 @@ export const MUMTY_M = 1.8;
 export const CROWN_M = 2.8;
 /** A wall shorter than this carries no bay. */
 export const MIN_BAY_M = 1.6;
+
+/** A corner closer than this to the line of its two neighbours is no corner (m). */
+const STRAIGHT_M = 0.01;
+
+/**
+ * The ring without the corners that lie within `tol` of the line between their neighbours (P2-076: a corner 5 mm
+ * off a straight wall made the roof's triangulation fold a sliver over its neighbour, two roof faces in one plane).
+ */
+export function straighten(ring: readonly P2[], tol: number): P2[] {
+  const out = ring.slice();
+  for (let changed = true; changed && out.length > 3; ) {
+    changed = false;
+    for (let i = 0; i < out.length && out.length > 3; i++) {
+      const a = out[(i - 1 + out.length) % out.length] as P2;
+      const b = out[i] as P2;
+      const c = out[(i + 1) % out.length] as P2;
+      const len = Math.hypot(c.x - a.x, c.z - a.z);
+      const off = len < 1e-9 ? Math.hypot(b.x - a.x, b.z - a.z) : Math.abs((c.x - a.x) * (b.z - a.z) - (c.z - a.z) * (b.x - a.x)) / len;
+      // only a corner between its neighbours along the line (a spike back along it is left to the outline checks)
+      const along = (b.x - a.x) * (c.x - a.x) + (b.z - a.z) * (c.z - a.z);
+      if (off < tol && along > 0 && along < len * len) {
+        out.splice(i, 1);
+        changed = true;
+        i--;
+      }
+    }
+  }
+  return out;
+}
 
 const openRing = (ring: readonly P2[]): P2[] => (ring.length > 1 && ring[0]!.x === ring[ring.length - 1]!.x && ring[0]!.z === ring[ring.length - 1]!.z ? ring.slice(0, -1) : ring.slice());
 
@@ -75,7 +106,7 @@ export function inset(ring: readonly P2[], d: number): P2[] | null {
  * ring that is not a shape.
  */
 export function buildShell(id: string, ringIn: readonly P2[], plan: BuildingPlan, bayM: number, ground: (x: number, z: number) => number, fallback: (x: number, z: number) => number): GenShell | null {
-  const ring = openRing(ringIn);
+  const ring = straighten(openRing(ringIn), STRAIGHT_M);
   if (ring.length < 3 || Math.abs(ringArea(ring)) < 1) return null;
   let lo = Infinity;
   let hi = -Infinity;
@@ -221,7 +252,7 @@ export function buildShell(id: string, ringIn: readonly P2[], plan: BuildingPlan
       }
       wallsOf(upper, y1, top, plan.floors - 1, 1, true);
       flatRoof(upper, top);
-      return { id, anchor: centre, tris, nrm, uv, base, top, from: fromOf(plan), tint: plan.tint, wear: plan.wear, walls, groundY: hi, roofY: top };
+      return { id, anchor: centre, tris, nrm, uv, base, top, from: fromOf(plan), tint: plan.tint, wear: plan.wear, walls, groundY: hi, roofY: top, terraceY: y1 };
     }
   }
 

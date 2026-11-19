@@ -11,6 +11,7 @@ extends RefCounted
 const Geo := preload("res://scenes/standin/geo.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const Dress := preload("res://world/plots/plot_dress_kit.gd")
+const Layers := preload("res://world/kits/layers.gd")
 
 ## Fence panel kinds of fence.gdshader (its `kind` uniform), by material key.
 const FENCES := {"fence_bars": 0, "fence_net": 1, "fence_sheet": 2}
@@ -117,7 +118,8 @@ static func wall(s: Geo.Sink, q: Dictionary, kind: String, pts: PackedVector3Arr
 			_strip(s, q, pts, 1.6, false)
 		"band_kerb":
 			for k in range(1, pts.size()):
-				_seg_box(s, "matte", Color("#a9a59c"), pts[k - 1], pts[k], 0.25, -0.12, 0.15, 0.1)
+				var o := Layers.STEP if k % 2 == 0 else 0.0
+				_seg_box(s, "matte", Color("#a9a59c"), pts[k - 1], pts[k], 0.25 + 2.0 * o, -0.12, 0.15 + o, 0.1)
 		_:
 			_masonry(s, q, "compound", pts, v)
 
@@ -180,10 +182,13 @@ static func _masonry(s: Geo.Sink, q: Dictionary, kind: String, pts: PackedVector
 	for k in range(1, pts.size()):
 		var a := pts[k - 1]
 		var b := pts[k]
-		_seg_box(s, "matte", paint, a, b, th, -0.25, h, th * 0.5)
-		_seg_box(s, "matte", cope, a, b, th + 0.08, h, h + 0.07, th * 0.5)
+		# every other piece a layer wider and taller: the pieces reach past their ends to close the corners, and two
+		# neighbours of one size lay their faces in one plane where they overlap (P2-076)
+		var o := Layers.STEP if k % 2 == 0 else 0.0
+		_seg_box(s, "matte", paint, a, b, th + 2.0 * o, -0.25, h + o, th * 0.5)
+		_seg_box(s, "matte", cope, a, b, th + 0.08 + 2.0 * o, h + o, h + 0.07 + o, th * 0.5)
 		# a dark plinth band of splashed dirt at the foot
-		_seg_box(s, "matte", paint.darkened(0.32), a, b, th + 0.02, -0.25, 0.22, th * 0.5)
+		_seg_box(s, "matte", paint.darkened(0.32), a, b, th + 0.02 + 2.0 * o, -0.25, 0.22 + o, th * 0.5)
 		_panel(bars, a, b, h + 0.07, h + 0.07 + gh, acc, grille)
 		acc += Vector2(b.x - a.x, b.z - a.z).length()
 	for e: Array in _every(pts, 3.0):
@@ -202,9 +207,10 @@ static func _railing(s: Geo.Sink, q: Dictionary, pts: PackedVector3Array, v: flo
 	for k in range(1, pts.size()):
 		var a := pts[k - 1]
 		var b := pts[k]
-		_seg_box(s, "matte", plinth, a, b, 0.3, -0.2, 0.35, 0.15)
+		var o := Layers.STEP if k % 2 == 0 else 0.0
+		_seg_box(s, "matte", plinth, a, b, 0.3 + 2.0 * o, -0.2, 0.35 + o, 0.15)
 		_panel(bars, a, b, 0.35, 1.25, acc, iron)
-		_seg_box(s, "metal", iron, a + Vector3(0, 1.25, 0), b + Vector3(0, 1.25, 0), 0.05, -0.02, 0.03)
+		_seg_box(s, "metal", iron, a + Vector3(0, 1.25, 0), b + Vector3(0, 1.25, 0), 0.05 + 2.0 * o, -0.02, 0.03 + o)
 		acc += Vector2(b.x - a.x, b.z - a.z).length()
 	for e: Array in _every(pts, 2.5):
 		var p: Vector3 = e[0]
@@ -219,7 +225,7 @@ static func _hedge(s: Geo.Sink, pts: PackedVector3Array, v: float) -> void:
 		var a := pts[k - 1]
 		var b := pts[k]
 		var hh := 0.9 + 0.12 * sin(float(k) * 1.7 + v * 9.0)
-		_seg_box(s, "leaf", leaf, a, b, 0.75, -0.1, hh, 0.35)
+		_seg_box(s, "leaf", leaf, a, b, 0.75 + (2.0 * Layers.STEP if k % 2 == 0 else 0.0), -0.1, hh, 0.35)
 
 
 ## Low cream stone bollards every 2.2 m with a black chain between them (India Gate lawns).
@@ -253,7 +259,8 @@ static func _strip(s: Geo.Sink, q: Dictionary, pts: PackedVector3Array, w: float
 		var n := Vector3(-t.z, 0, t.x)
 		var up := Vector3(0, H, 0)
 		top.quad_up(a - n * 0.3 + up, b - n * 0.3 + up, b + n * w + up, a + n * w + up, white)
-		_seg_box(s, "matte", Kit.KERB, a + n * (w - 0.1), b + n * (w - 0.1), 0.2, -0.12, H + 0.01, 0.02)
+		var o := Layers.STEP if k % 2 == 0 else 0.0
+		_seg_box(s, "matte", Kit.KERB, a + n * (w - 0.1), b + n * (w - 0.1), 0.2 + 2.0 * o, -0.12, H + 0.01 + o, 0.02)
 		if full:
 			_seg_box(s, "paint", Color("#cfa327"), a + n * 1.1, b + n * 1.1, 0.3, H, H + 0.008)
 	if full:

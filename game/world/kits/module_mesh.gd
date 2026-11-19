@@ -385,7 +385,8 @@ func skin(y0: float, y1: float, holes: Array, x0 := -MODULE_W * 0.5, x1 := MODUL
 func railing(x0: float, x1: float, y: float, h: float, z: float, step := 0.16) -> void:
 	paint(IRON, ACCENT)
 	bar(Vector3(x0, y + h, z), Vector3(x1, y + h, z), 0.04)
-	front(x0, y + 0.1, x1, y + 0.13, z)
+	# (the low rail a layer proud of the balusters it crosses, P2-076)
+	front(x0, y + 0.1, x1, y + 0.13, z + LAYER.STEP)
 	var x := x0 + step * 0.5
 	fine = true
 	while x < x1:

@@ -182,5 +182,8 @@ static func _steps(m: KitMesh, c: Vector3, yaw: float, w: float, run: float, P: 
 		var t0 := float(i) / n
 		var depth := run * (1.0 - t0)
 		var y1 := P * (i + 1) / float(n)
-		m.box(Vector3(0, (y1 - 0.6) * 0.5, run * t0 * 0.5), Vector3(w, y1 + 0.6, depth), Parts.RED_LIGHT if i % 2 == 0 else Parts.RED_LIGHT.darkened(0.05), 0.0, false, i == 0)
+		# each step a slab on the one under it (P2-076: a block from the foot each time put every step's sides and
+		# back in the planes of the steps under it, 21,000 m2 of faces fighting)
+		var y0 := -0.6 if i == 0 else P * i / float(n)
+		m.box(Vector3(0, (y0 + y1) * 0.5, run * t0 * 0.5), Vector3(w, y1 - y0, depth), Parts.RED_LIGHT if i % 2 == 0 else Parts.RED_LIGHT.darkened(0.05), 0.0, false, i == 0)
 	m.pop()

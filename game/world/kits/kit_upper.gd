@@ -52,7 +52,7 @@ static func _railing(m: M, x0: float, x1: float, y: float, h: float, z: float, s
 ## A railing along x (constant x) from z0 to z1 (the side of a balcony), facing +x or -x.
 static func _side_railing(m: M, x: float, z0: float, z1: float, y: float, h: float, facing: float) -> void:
 	m.paint(M.IRON, M.ACCENT, WHITE)
-	m.bar(Vector3(x, y + h, z0), Vector3(x, y + h, z1), 0.04)
+	m.bar(Vector3(x, y + h, z0), Vector3(x, y + h, z1), 0.04 - 2.0 * M.LAYER.STEP)  # inside the front rail's faces where they cross (P2-076)
 	var z := z0 + 0.12
 	m.fine = true
 	while z < z1:
@@ -159,7 +159,8 @@ static func _window(m: M, o: Dictionary) -> void:
 
 
 static func _balcony(m: M, o: Dictionary) -> void:
-	var door := Rect2(-0.55, 0.12, 1.1, 2.25)
+	# (the door's sill a layer over the slab's top, P2-076: at the slab's height the two lay in one plane)
+	var door := Rect2(-0.55, 0.12 + M.LAYER.STEP, 1.1, 2.25 - M.LAYER.STEP)
 	m.paint(M.RENDER, M.WALL, WHITE)
 	m.skin(0.0, M.MODULE_H, [door])
 	_opening(m, door, 0.08, M.WOOD, M.ACCENT, WHITE)
@@ -277,4 +278,6 @@ static func _parapet(m: M, o: Dictionary) -> void:
 		m.paint(M.CONCRETE if o.get("concrete", false) else M.RENDER, M.WALL, WHITE)
 		m.skin(0.0, h, [])
 	m.paint(M.CONCRETE, M.OWN, COPING)
-	m.box(Vector3(-1.5, h - 0.1, -0.08), Vector3(1.5, h, 0.28), false, true)
+	# (the coping starts on the wall plane: its top is the roof line, and reaching 8 cm back over the shell's roof it lay
+	# in the roof's plane and fought along every parapet, P2-076)
+	m.box(Vector3(-1.5, h - 0.1, 0.0), Vector3(1.5, h, 0.28), true, true)

@@ -209,7 +209,7 @@ static func build(design: String, o: Dictionary, kit: String, split := false) ->
 		"wallboards": P._wallboards(m, kit)
 		"overboard": P._overboard(m, kit)
 		"goods_drums", "goods_pipes", "goods_cartons", "goods_sacks": Goods.goods(m, design.trim_prefix("goods_"))
-		"stair": P._stair(m, o)
+		"stair": F._stair(m, o)
 		"tank": P._tank(m, o)
 		"rail": P._rail(m, o)
 		"ac": P._ac(m, o)
@@ -287,8 +287,8 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 		# (P2-082) a polished stone plinth under the glass and the pilasters each side, bevelled
 		# (P2-076: their inner faces a layer behind the reveal's sides; in its plane the two fought)
 		m.paint(M.STONE, M.OWN, Color(0.72, 0.7, 0.66))
-		m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(-w - M.LAYER.PAINT, top + 0.1, 0.22), 0.02)
-		m.bevel_box(Vector3(w + M.LAYER.PAINT, 0.0, 0.0), Vector3(1.5, top + 0.1, 0.22), 0.02)
+		m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(-w - M.LAYER.ACROSS, top + 0.1, 0.22), 0.02)
+		m.bevel_box(Vector3(w + M.LAYER.ACROSS, 0.0, 0.0), Vector3(1.5, top + 0.1, 0.22), 0.02)
 		m.ground = false
 		return
 	m.paint(M.RENDER, M.WALL, Color(0.9, 0.9, 0.9))

@@ -315,7 +315,9 @@ static func sos_point(m: KitMesh, foot: Vector3, inw: Vector3, d: Vector3) -> vo
 	K.oquad(m, t0 - d * 0.23, t0 + d * 0.23, t0 + d * 0.23 + inw * 0.26 - Vector3(0, 0.05, 0), t0 - d * 0.23 + inw * 0.26 - Vector3(0, 0.05, 0), Vector3.DOWN, CAM_DARK)
 	# the flag sign over it
 	var s0 := foot + Vector3(0, 2.35, 0)
-	K.beam_box(m, s0 + Vector3(0, 0.16, 0), s0 + inw * 0.5 + Vector3(0, 0.16, 0), 0.03, 0.03, GALV_DARK, true)
+	# (the arm 2.2 cm wide, the sign's dark back 3 cm: its sides a layer inside the back's faces, never in their plane,
+	# P2-076: at 3 cm both the arm's sides lay in the back's faces and flickered along the sign's top)
+	K.beam_box(m, s0 + Vector3(0, 0.16, 0), s0 + inw * 0.5 + Vector3(0, 0.16, 0), 0.03 - 2.0 * Layers.STEP, 0.03, GALV_DARK, true)
 	m.use("main", "tunnel_glow")
 	var blue := Color(SOS_BLUE, LIT_SIGN * 1.5)
 	var wh := Color(EXIT_WHITE, LIT_SIGN * 1.6)

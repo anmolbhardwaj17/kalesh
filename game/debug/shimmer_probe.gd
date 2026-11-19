@@ -33,11 +33,12 @@ float lin(float v) { return v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 
 void vertex() {
 	// the sign key: the slot's own bits (two surfaces next in the slot order always differ in bit 0), turned by a
 	// hash of the instance's place (a multimesh slot is shared by its instances and by every node of that mesh) and of
-	// the triangle's paint (its vertex colour and part code, UV2: two parts of one merged kit mesh that fight show)
+	// the triangle's part code (UV2: two parts of one merged kit mesh that fight show). Never the vertex colour: it
+	// shades across a face (contact grime, wear), so the corners of one face took different pushes, the face tilted
+	// and its own two triangles crossed along their diagonal, a flip no game frame ever shows (P2-076 round 2).
 	vec3 o = floor(MODEL_MATRIX[3].xyz * 64.0);
 	uint h = mm ? (uint(int(o.x)) * 73856093u ^ uint(int(o.y)) * 19349663u ^ uint(int(o.z)) * 83492791u) : 0u;
-	uvec4 c = uvec4(clamp(COLOR, 0.0, 1.0) * 255.0 + 0.5);
-	h ^= (c.r | (c.g << 8u) | (c.b << 16u) | (c.a << 24u)) * 2654435761u ^ uint(int(floor(UV2.x * 8.0 + 0.5))) * 40503u;
+	h ^= uint(int(floor(UV2.x * 8.0 + 0.5))) * 40503u;
 	h ^= h >> 15u; h *= 2246822519u; h ^= h >> 13u;
 	inst = int(h & 63u);
 	uint key = uint(slot) ^ ((h >> 6u) & 15u);
