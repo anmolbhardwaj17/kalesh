@@ -2,10 +2,11 @@
 
 Paste the block below after `/goal` to restart the golden street run. Saved 2026-11-19 when the owner paused the run.
 
-## Where it stopped (2026-11-19)
-- Done and merged: P2-208, P2-245, P2-244 (map follow-ups); P2-135, P2-136, P2-137, P2-139 (the judge; passed its exam at the owner's 85 percent bar); P2-083 (material library), P2-121 (zoning map), P2-150 (asset intake), P2-143 (target board, PD-01 signed by the orchestrator in the owner's words), P2-146 (golden street brief, harness/design/GOLDEN_STREET.md), P2-154 (the 30 props, sources and licences), P2-260 (critic and owner scores count; Props page sorted by latest change).
-- Next: P2-155 round 2 (attempt 2 started, no changes yet: branch task/P2-155-props-1-15; the critic's round 1 table is harness/reports/critic/P2-155_round1_cff2f30b.md, kept local; the task notes hold it too). Then P2-156, P2-256, P2-064, P2-076, P2-151, P2-157, P2-147, P2-158, P2-115, P2-013, P2-159 to P2-164, P2-140, P2-165.
-- The judge changed after its passing exam: it sits one more exam before P2-165 (note on P2-165).
+## Where it stopped (2026-11-19, evening)
+- Done and merged: P2-208, P2-245, P2-244, P2-135, P2-136, P2-137, P2-139, P2-083, P2-121, P2-150, P2-143, P2-146, P2-154, P2-260. P2-155 is blocked (11 of 15 props at the bar, merged in PR 199); its 4 walk-up kinds are P2-264 (baked detail maps).
+- In flight: P2-076 (flicker), branch task/P2-076-shimmer-check in .worktrees/lane2, commit 8eff6968, its tiles 0932356cbbb889 in that worktree. Rounds 1 to 4 built the scan, the mesh finish step and the placement resolver. The verifier failed it on speed only: stream_teleport 2.05 to 2.13 s (limit 2 s), boot 6.1 s (ceiling 5.6 s). Next: ONE small speed fix on the teleport path (task note), checked with verify --only stream_teleport --no-build and quick once; if it does not hold, undo the costliest change. Then merge (PR) and defer the rest (55 px on the golden views, 1 tile pair, frame tiles without the layers pass) in DEFERRED.md with a fix task; vehicles go to P2-115. The verifier works in .worktrees/lane2 (the verify snapshot cannot take these tiles).
+- Owner rules today (decisions.md): test fixes in one area only (the golden street plus the view that showed the fault), whole-map runs only at gates; if a fix misses zero, merge what works and defer the rest without asking.
+- Next after P2-076: P2-147, P2-158, P2-064, P2-151, P2-157, P2-159, then P2-264, P2-156, P2-013, P2-115, P2-160 to P2-164, P2-140, P2-165. The judge sits one more exam before P2-165.
 - Open notice for the owner: N34 (subway at the Red Fort: default, entry built but shut).
 
 ## The prompt
