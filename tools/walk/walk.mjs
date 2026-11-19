@@ -24,7 +24,7 @@ export const K = { NONE: 0, OPEN: 1, WATER: 2, WALK: 3, ROAD: 4, BLOCK: 5 };
 export const MATERIAL_CLASS = {
   ground: K.OPEN, lawn: K.OPEN, bed: K.OPEN, moat: K.OPEN, plot: K.OPEN,
   water: K.WATER,
-  footpath: K.WALK, walkway: K.WALK, kerb: K.WALK, planter: K.WALK, platform: K.WALK, forecourt: K.WALK, pad: K.WALK,
+  footpath: K.WALK, walkway: K.WALK, chowk: K.WALK, kerb: K.WALK, planter: K.WALK, platform: K.WALK, forecourt: K.WALK, pad: K.WALK,
   road: K.ROAD, parking: K.ROAD, joint: K.ROAD, gore: K.ROAD, median: K.ROAD, marking: K.ROAD,
   building: K.BLOCK, wall: K.BLOCK, landmark: K.BLOCK, landmark_red: K.BLOCK, wallbase: K.BLOCK, barrier: K.BLOCK, pier: K.BLOCK, abutment: K.BLOCK, retaining: K.BLOCK,
 };

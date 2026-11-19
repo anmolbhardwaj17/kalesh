@@ -8,7 +8,7 @@
       "generate": "rigged .glb (or the Mixamo .fbx, converted on upload), humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_lead_bittu.glb",
-        "maxTriangles": 25000,
+        "maxTriangles": 30000,
         "maxMaterials": 3
       },
       "placeholder": {
@@ -43,7 +43,7 @@
       "generate": "rigged .glb (or the Mixamo .fbx, converted on upload), humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_lead_meera.glb",
-        "maxTriangles": 25000,
+        "maxTriangles": 30000,
         "maxMaterials": 3
       },
       "placeholder": {
@@ -78,7 +78,7 @@
       "generate": "rigged .glb (or the Mixamo .fbx, converted on upload), humanoid skeleton, up to 25000 triangles and 3 materials",
       "target": {
         "out": "models/model_lead_danny.glb",
-        "maxTriangles": 25000,
+        "maxTriangles": 30000,
         "maxMaterials": 3
       },
       "placeholder": {
@@ -109,7 +109,7 @@
       "id": "portrait_lead_bittu",
       "kind": "portrait",
       "intent": "Bittu, the auto driver: the approved look before any 3D model (reference sheet, front, side, back). The 3D model is made from this picture.",
-      "prompt": "Realistic full body photo of ONE person for a game character 3D model, the lead hero of an open world crime game set in Delhi, front view only, camera at chest height straight on, plain light grey background. The look of a modern open world game like Watch Dogs 2: grounded, real proportions, natural skin and cloth, photoreal, no cartoon. Pose: a strict T-pose: both arms stretched straight out to the sides at shoulder height, palms facing down, fingers slightly apart, a clear gap between the arms and the body, legs apart with background visible between the thighs, feet flat. Clothes hang naturally and do not stick to the body. Whole body visible from head to feet with space around it, even soft studio light, no text, no logo, only one person in the image. The person: an Indian man from Delhi, age 28, auto-rickshaw driver and the game's lead, lean but wiry and strong, defined forearms and shoulders from years of driving, 1.72 m, realistic proportions about 7.5 heads tall, standing straight and alert with a cheeky confident look, mouth closed in a crooked half smile, quick bright eyes. Face: warm brown sun-tanned skin, laugh lines, thin neat moustache and short stubble. Hair: a distinctive cut, short faded sides and longer thick messy black hair on top falling to one side. Clothes with strong contrast: a faded khaki auto driver uniform shirt worn OPEN over a dark charcoal vest, sleeves rolled above the elbows, the shirt hanging loose and untucked; a bright red and white checked cotton gamchha tied loosely around his neck with the ends hanging down the front, his signature item; dark navy cotton trousers with a worn brown belt, worn brown leather sandals; an old plain steel wristwatch on his left wrist and a thin black thread on the right wrist. He should be recognisable from across a street by his silhouette: the open khaki shirt over the dark vest and the red gamchha.",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, hands well away from the hips, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian man from Delhi, age 28, an auto rickshaw driver who takes pride in looking put together, lean and healthy, 1.72 m, good-looking, medium brown skin with a healthy glow, a warm easy half smile with the mouth closed and bright, alert eyes (friendly and street-smart, never sad or tired). Face: a memorable film-lead face, like the hero of a Hindi film (an invented person, not a real actor): a strong defined jawline, high cheekbones, thick expressive eyebrows with a small old scar cutting through the left one, deep-set dark brown eyes with a confident glint, a straight nose, a neatly trimmed thin moustache and very short even stubble along the jaw. Hair: thick black hair grown to the shoulders, combed back neatly and tied into a tidy small man bun at the back of the head, smooth on top, no loose strands. Clothes: a clean, pressed khaki uniform shirt, the top button open, sleeves rolled neatly to the elbows, tucked loosely at the front of the waist; dark grey cotton trousers with a plain brown belt; clean brown leather sandals; a red and white checked cotton gamchha folded neatly over the left shoulder, lying flat; a black thread and a simple steel watch on the right wrist. Portrait format 2:3.",
       "generate": "portrait 1024x1536",
       "target": {
         "w": 512,
@@ -129,24 +129,23 @@
       "batch": null,
       "created": "2026-11-14T12:12:01.288Z",
       "review": {
-        "at": "2026-11-14T13:10:46.980Z",
-        "verdict": "ok",
-        "note": "Approved 2026-11-14 (lead presence T-pose): open khaki shirt over a dark vest, red gamchha at the neck, distinctive hair with faded sides, cheeky confident half smile, wiry arms, navy trousers, brown belt and sandals, steel watch and black thread; clean T-pose with gaps under the arms and between the legs. Reads as the hero from across a street.",
+        "at": "2026-11-19T21:28:00.130Z",
+        "verdict": "redo",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge).",
         "ingestedAt": "2026-11-14T13:09:30.579Z",
-        "fit": "pending",
-        "fitNote": "Use for image to 3D."
+        "removed": false
       },
       "redo": {
-        "at": "2026-11-14T13:04:53.072Z",
-        "note": "Owner 2026-11-14: Bittu reads as a believable person but not a game lead (no silhouette, low contrast, meek). Redo with lead presence: open khaki shirt over a dark vest, bold red gamchha at the neck, distinctive haircut, wiry strong build, confident stance."
+        "at": "2026-11-19T21:28:00.129Z",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge)."
       },
-      "promptAt": "2026-11-14T13:04:53.189Z"
+      "promptAt": "2026-11-19T21:40:26.710Z"
     },
     {
       "id": "portrait_lead_meera",
       "kind": "portrait",
       "intent": "SI Meera Rana, the cop: the approved look before any 3D model (reference sheet, front, side, back). The 3D model is made from this picture.",
-      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background. The look of a modern open world game like Watch Dogs 2: grounded, real proportions, natural skin and cloth, photoreal, no cartoon. Pose: a strict T-pose: both arms stretched straight out to the sides at shoulder height, palms facing down, fingers slightly apart, a clear gap between the arms and the body, legs apart in a wide stance with the feet about shoulder width plus a hand apart, a clear gap of background visible between the thighs and the knees all the way up to the crotch, feet flat. Clothes hang naturally and do not stick to the body: a visible gap of air under the arms and between the jacket or shirt and the arms. Whole body visible from head to feet with space around it, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The person: an Indian woman, age 31, sub-inspector in the Delhi police, fit and strong, 1.64 m, realistic proportions about 7.5 heads tall. Face: sharp and composed, defined jaw and cheekbones, strong straight eyebrows, a direct steady stare, mouth closed, a small pale scar through the left eyebrow, thin kohl only. Hair: black, pulled back tight into a neat low bun, no loose strands. Uniform: crisp khaki shirt tucked in, short sleeves, shoulder epaulettes, a plain name plate (no real badges, insignia or force logos), black leather belt with a steel buckle, khaki straight trousers with sharp creases and the two legs clearly separate, polished black lace-up boots, a thin red thread on the right wrist and a plain steel watch on the left wrist.",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, hands well away from the hips, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian woman from Delhi, age 31, Sub-Inspector of an invented city police force, fit build, 1.64 m, a direct calm stare, warm brown skin. Hair: black, pulled back tight into a neat low bun at the nape. Clothes: a khaki police uniform shirt with full sleeves, neatly tucked into khaki trousers, shoulder straps with no badges, no insignia, no name tag and no text anywhere, a plain dark brown belt with a closed holster on the right hip, black leather shoes, a small steel watch on the left wrist. Portrait format 2:3.",
       "generate": "portrait 1024x1536",
       "target": {
         "w": 512,
@@ -166,20 +165,23 @@
       "batch": null,
       "created": "2026-11-14T12:12:01.340Z",
       "review": {
-        "at": "2026-11-14T13:02:26.364Z",
-        "verdict": "ok",
-        "note": "Approved 2026-11-14 (T-pose front): clean T-pose, clear background between the legs up to the crotch (an earlier squashed crop of mine wrongly showed them touching), strong composed face with the eyebrow scar, tight bun, uniform, red thread and watch. Ready for image to 3D.",
+        "at": "2026-11-19T21:28:00.225Z",
+        "verdict": "redo",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge).",
         "ingestedAt": "2026-11-14T12:59:18.307Z",
-        "fit": "pending",
-        "fitNote": "Use for image to 3D."
+        "removed": false
       },
-      "promptAt": "2026-11-14T13:00:27.661Z"
+      "promptAt": "2026-11-19T21:28:00.225Z",
+      "redo": {
+        "at": "2026-11-19T21:28:00.225Z",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge)."
+      }
     },
     {
       "id": "portrait_lead_danny",
       "kind": "portrait",
       "intent": "Danny, the small-time fixer: the approved look before any 3D model (reference sheet, front, side, back). The 3D model is made from this picture.",
-      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background. The look of a modern open world game like Watch Dogs 2: grounded, real proportions, natural skin and cloth, photoreal, no cartoon. Pose: a strict T-pose: both arms stretched straight out to the sides at shoulder height, palms facing down, fingers slightly apart, a clear gap between the arms and the body, legs slightly apart with a gap between the knees, feet flat. Clothes hang naturally and do not stick to the body: a visible gap of air under the arms and between the jacket or shirt and the arms. Whole body visible from head to feet with space around it, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The person: an Indian man from Delhi, age 28, small-time fixer, slim build, 1.78 m, realistic proportions about 7.5 heads tall. Face: confident half smile with the mouth closed, short beard stubble, styled wavy black hair with dark sunglasses pushed up on top of the head (not on the eyes). Clothes: a maroon bomber jacket worn open at the front, natural fitted shoulders (not puffy), the jacket hem hanging loose and clearly separate from the jeans with a gap, sleeves loose around the outstretched arms; a patterned printed shirt with tan, red and blue blocks, thin gold chain, a gold bangle on the right wrist and a black watch on the left wrist, slim dark grey jeans, white sneakers.",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, a clear gap of air between the arms and the body, hands well away from the hips, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. The person: an Indian man from Delhi, age 28, small-time fixer, slim build, 1.78 m. Face: confident half smile with the mouth closed, short beard stubble, styled wavy black hair with dark sunglasses pushed up on top of the head (not on the eyes); keep this hair exactly. Clothes: a maroon bomber jacket worn open at the front, fitted close to the torso and arms with natural shoulders (not puffy, no bulge at the chest or back), the rib hem sitting at the waist and clearly separate from the jeans; a patterned printed shirt with tan, red and blue blocks, a thin gold chain, a gold bangle on the right wrist and a black watch on the left wrist, slim dark grey jeans, white sneakers. Tattoo: a pair of dice with a small crown above them on the right side of the neck, and a compass rose on the back of the right hand, the marks of a hustler who bets on himself. Black and grey ink, healed and a little faded, no letters or words. Portrait format 2:3.",
       "generate": "portrait 1024x1536",
       "target": {
         "w": 512,
@@ -199,14 +201,17 @@
       "batch": null,
       "created": "2026-11-14T12:12:01.385Z",
       "review": {
-        "at": "2026-11-14T13:00:27.292Z",
-        "verdict": "ok",
-        "note": "Approved 2026-11-14 (T-pose front): clean T-pose, jacket open with the rib hem clearly separate from the jeans, legs apart, sunglasses up on the head, chain, bangle, watch. Ready for image to 3D.",
+        "at": "2026-11-19T21:28:00.313Z",
+        "verdict": "redo",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge).",
         "ingestedAt": "2026-11-14T12:59:12.611Z",
-        "fit": "pending",
-        "fitNote": "Use for image to 3D."
+        "removed": false
       },
-      "promptAt": "2026-11-14T12:53:50.845Z"
+      "promptAt": "2026-11-19T21:31:41.330Z",
+      "redo": {
+        "at": "2026-11-19T21:28:00.312Z",
+        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge)."
+      }
     },
     {
       "id": "tex_pragati_mural_wave",
@@ -964,11 +969,12 @@
       "created": "2026-11-14T15:52:18.472Z",
       "promptAt": "2026-11-14T16:05:12.388Z",
       "review": {
-        "at": "2026-11-15T00:27:17.603Z",
-        "verdict": "redo",
-        "note": "Remove the painted shop name and any lettering, so every sweet shop can use it and it can be mirrored.",
-        "ingestedAt": "2026-11-14T16:40:57.338Z",
-        "removed": false
+        "at": "2026-11-19T21:19:30.440Z",
+        "verdict": "ok",
+        "note": "Good",
+        "ingestedAt": "2026-11-15T11:41:22.964Z",
+        "fit": "pending",
+        "fitNote": "scene check: x"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.603Z",
@@ -1002,11 +1008,12 @@
       "created": "2026-11-14T15:52:18.624Z",
       "promptAt": "2026-11-15T11:53:29.377Z",
       "review": {
-        "at": "2026-11-15T00:27:16.309Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:50:17.098Z",
-        "removed": false
+        "at": "2026-11-19T21:20:10.524Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:46:44.361Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.308Z",
@@ -1040,11 +1047,12 @@
       "created": "2026-11-14T15:52:18.789Z",
       "promptAt": "2026-11-14T16:05:12.786Z",
       "review": {
-        "at": "2026-11-15T00:27:17.562Z",
-        "verdict": "redo",
-        "note": "Counter or cloth bolts at the front instead of the white floor mattress with bolsters in the front third (reads as a bed in the doorway). No painted shop name or lettering.",
-        "ingestedAt": "2026-11-14T16:33:31.937Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.109Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:41:04.889Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.562Z",
@@ -1078,11 +1086,12 @@
       "created": "2026-11-14T15:52:19.047Z",
       "promptAt": "2026-11-15T11:53:29.707Z",
       "review": {
-        "at": "2026-11-15T00:27:16.385Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:44:58.009Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.155Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:43:03.200Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.384Z",
@@ -1151,11 +1160,12 @@
       "created": "2026-11-14T15:52:19.295Z",
       "promptAt": "2026-11-15T11:53:29.802Z",
       "review": {
-        "at": "2026-11-15T00:27:16.457Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:46:27.685Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.201Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:43:55.956Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.456Z",
@@ -1224,11 +1234,12 @@
       "created": "2026-11-14T15:52:19.798Z",
       "promptAt": "2026-11-15T11:53:29.920Z",
       "review": {
-        "at": "2026-11-15T00:27:16.527Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:52:25.213Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.248Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:48:14.620Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.527Z",
@@ -1297,11 +1308,12 @@
       "created": "2026-11-14T15:52:20.080Z",
       "promptAt": "2026-11-15T11:53:29.994Z",
       "review": {
-        "at": "2026-11-15T00:27:16.597Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:47:55.388Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.297Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:44:06.988Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.597Z",
@@ -1370,11 +1382,12 @@
       "created": "2026-11-14T15:52:20.293Z",
       "promptAt": "2026-11-15T11:53:30.060Z",
       "review": {
-        "at": "2026-11-15T00:27:16.667Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:50:09.996Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.342Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:46:31.283Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.666Z",
@@ -1443,11 +1456,12 @@
       "created": "2026-11-14T15:52:20.524Z",
       "promptAt": "2026-11-15T11:53:30.134Z",
       "review": {
-        "at": "2026-11-15T00:27:16.740Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:44:45.203Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.389Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:42:52.873Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.739Z",
@@ -1481,11 +1495,12 @@
       "created": "2026-11-14T15:52:20.672Z",
       "promptAt": "2026-11-14T16:05:14.690Z",
       "review": {
-        "at": "2026-11-15T00:27:17.643Z",
-        "verdict": "redo",
-        "note": "Tone down the soot-black wall: soot as streaks and patches on a lighter wall, not a solid black area (reads as a black blotch at a distance).",
-        "ingestedAt": "2026-11-14T16:41:37.232Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.432Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:41:31.343Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.642Z",
@@ -1519,11 +1534,12 @@
       "created": "2026-11-14T15:52:20.844Z",
       "promptAt": "2026-11-15T11:53:30.221Z",
       "review": {
-        "at": "2026-11-15T00:27:16.826Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:51:07.016Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.475Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:47:06.243Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.826Z",
@@ -1592,11 +1608,12 @@
       "created": "2026-11-14T15:52:21.496Z",
       "promptAt": "2026-11-15T11:53:30.307Z",
       "review": {
-        "at": "2026-11-15T00:27:16.898Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:51:22.086Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.518Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:46:53.145Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.897Z",
@@ -1665,11 +1682,12 @@
       "created": "2026-11-14T15:52:25.318Z",
       "promptAt": "2026-11-15T11:53:30.370Z",
       "review": {
-        "at": "2026-11-15T00:27:16.967Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:48:03.022Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.561Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:44:24.477Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:16.967Z",
@@ -1738,11 +1756,12 @@
       "created": "2026-11-14T15:52:30.975Z",
       "promptAt": "2026-11-15T11:53:30.430Z",
       "review": {
-        "at": "2026-11-15T00:27:17.060Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:45:12.922Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.604Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:42:44.830Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.059Z",
@@ -1776,11 +1795,12 @@
       "created": "2026-11-14T15:52:33.555Z",
       "promptAt": "2026-11-14T16:05:15.876Z",
       "review": {
-        "at": "2026-11-15T00:27:17.522Z",
-        "verdict": "redo",
-        "note": "Move the glass display cases or the counter to the front; no white floor mattress with bolsters in the front third (through a shop opening it reads as a bed in the doorway). No painted shop name or any lettering, so every jeweller can use it and it can be mirrored.",
-        "ingestedAt": "2026-11-14T16:38:49.049Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.647Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:41:14.615Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.522Z",
@@ -1814,11 +1834,12 @@
       "created": "2026-11-14T15:52:35.039Z",
       "promptAt": "2026-11-15T11:53:30.496Z",
       "review": {
-        "at": "2026-11-15T00:27:17.132Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:48:12.374Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.692Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:46:02.699Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.132Z",
@@ -1887,11 +1908,12 @@
       "created": "2026-11-14T15:52:38.327Z",
       "promptAt": "2026-11-15T11:53:30.552Z",
       "review": {
-        "at": "2026-11-15T00:27:17.205Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:46:39.729Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.743Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:44:15.506Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.205Z",
@@ -1960,11 +1982,12 @@
       "created": "2026-11-14T15:52:40.870Z",
       "promptAt": "2026-11-15T11:53:30.607Z",
       "review": {
-        "at": "2026-11-15T00:27:17.273Z",
-        "verdict": "redo",
-        "note": "Redo as a same-camera relight of YOUR DAY IMAGE of this room: upload the day image and ask for the same room at night with every object in the same place and framing, only the light changed. Delhi shops burn cool-white LED tubes, so mostly white light; warm only for sweet, tea stall and jeweller. The current night images are one uniform orange and do not line up with the day ones, which ghosts at dusk in game. Same size as the day image.",
-        "ingestedAt": "2026-11-14T16:50:03.579Z",
-        "removed": false
+        "at": "2026-11-19T21:20:06.790Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:47:36.172Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
       },
       "redo": {
         "at": "2026-11-15T00:27:17.272Z",
@@ -3108,7 +3131,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:50:55.161Z",
-      "promptAt": "2026-11-14T20:51:56.565Z"
+      "promptAt": "2026-11-14T20:51:56.565Z",
+      "review": {
+        "at": "2026-11-19T21:20:06.833Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T20:58:55.666Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_door_wood_plain",
@@ -3135,7 +3166,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:50:55.297Z",
-      "promptAt": "2026-11-14T20:51:56.682Z"
+      "promptAt": "2026-11-14T20:51:56.682Z",
+      "review": {
+        "at": "2026-11-19T21:20:06.877Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:00:51.306Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_shutter_closed_ribbed",
@@ -3162,7 +3201,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:50:55.438Z",
-      "promptAt": "2026-11-14T20:51:56.801Z"
+      "promptAt": "2026-11-14T20:51:56.801Z",
+      "review": {
+        "at": "2026-11-19T21:20:06.924Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:03:16.038Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_shutter_half_open",
@@ -3189,7 +3236,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:50:55.578Z",
-      "promptAt": "2026-11-14T20:51:56.920Z"
+      "promptAt": "2026-11-14T20:51:56.920Z",
+      "review": {
+        "at": "2026-11-19T21:20:06.970Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:03:39.779Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "decal_gate_folding_grille",
@@ -3216,7 +3271,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:56.981Z",
-      "promptAt": "2026-11-14T20:51:57.045Z"
+      "promptAt": "2026-11-14T20:51:57.045Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.013Z",
+        "verdict": "ok",
+        "note": "Good, alpha present.",
+        "ingestedAt": "2026-11-14T20:55:43.733Z",
+        "fit": "pending",
+        "fitNote": "scene check: grille alpha edge on a shopfront at real size"
+      }
     },
     {
       "id": "tex_door_cp_aluminium_glass",
@@ -3243,7 +3306,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.109Z",
-      "promptAt": "2026-11-14T20:51:57.170Z"
+      "promptAt": "2026-11-14T20:51:57.170Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.057Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T20:56:37.301Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_shopfront_cp_glass_frame",
@@ -3270,7 +3341,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.230Z",
-      "promptAt": "2026-11-14T20:51:57.287Z"
+      "promptAt": "2026-11-14T20:51:57.287Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.102Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:31:30.568Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_door_steel_stairwell",
@@ -3297,7 +3376,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.343Z",
-      "promptAt": "2026-11-14T20:51:57.406Z"
+      "promptAt": "2026-11-14T20:51:57.406Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.147Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T20:59:19.132Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_gate_compound_iron",
@@ -3324,7 +3411,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.465Z",
-      "promptAt": "2026-11-14T20:51:57.520Z"
+      "promptAt": "2026-11-14T20:51:57.520Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.192Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:01:10.263Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_wall_oldcity_close",
@@ -3351,7 +3446,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.582Z",
-      "promptAt": "2026-11-14T20:51:57.643Z"
+      "promptAt": "2026-11-14T20:51:57.643Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.236Z",
+        "verdict": "ok",
+        "note": "One wall height with a damp band, not vertically tileable; scene check needed.",
+        "ingestedAt": "2026-11-14T21:07:41.710Z",
+        "fit": "pending",
+        "fitNote": "scene check: use per facade height not tiled vertically; check scale at 2, 15 m"
+      }
     },
     {
       "id": "tex_wall_cement_patched",
@@ -3378,7 +3481,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.705Z",
-      "promptAt": "2026-11-14T20:51:57.771Z"
+      "promptAt": "2026-11-14T20:51:57.771Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.282Z",
+        "verdict": "ok",
+        "note": "One wall height with a damp band, not vertically tileable; scene check needed.",
+        "ingestedAt": "2026-11-14T21:07:43.640Z",
+        "fit": "pending",
+        "fitNote": "scene check: use per facade height not tiled vertically; check scale at 2, 15 m"
+      }
     },
     {
       "id": "tex_wall_cp_whitewash_close",
@@ -3405,7 +3516,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.836Z",
-      "promptAt": "2026-11-14T20:51:57.901Z"
+      "promptAt": "2026-11-14T20:51:57.901Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.325Z",
+        "verdict": "ok",
+        "note": "One wall height with a damp band, not vertically tileable; scene check needed.",
+        "ingestedAt": "2026-11-14T21:06:53.300Z",
+        "fit": "pending",
+        "fitNote": "scene check: use per facade height not tiled vertically; check scale at 2, 15 m"
+      }
     },
     {
       "id": "tex_wall_brick_mortar_patches",
@@ -3432,7 +3551,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:57.965Z",
-      "promptAt": "2026-11-14T20:51:58.053Z"
+      "promptAt": "2026-11-14T20:51:58.053Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.370Z",
+        "verdict": "ok",
+        "note": "One wall height with a damp band, not vertically tileable; scene check needed.",
+        "ingestedAt": "2026-11-14T21:05:57.055Z",
+        "fit": "pending",
+        "fitNote": "scene check: use per facade height not tiled vertically; check scale at 2, 15 m"
+      }
     },
     {
       "id": "tex_step_stone_worn",
@@ -3459,7 +3586,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:58.150Z",
-      "promptAt": "2026-11-14T20:51:58.248Z"
+      "promptAt": "2026-11-14T20:51:58.248Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.414Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:04:20.702Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "tex_step_cement_worn",
@@ -3486,7 +3621,15 @@
       "priority": 1,
       "batch": "doors and walls",
       "created": "2026-11-14T20:51:58.303Z",
-      "promptAt": "2026-11-14T20:51:58.367Z"
+      "promptAt": "2026-11-14T20:51:58.367Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.459Z",
+        "verdict": "ok",
+        "note": "Good. Flat grey outside the object as requested.",
+        "ingestedAt": "2026-11-14T21:03:59.167Z",
+        "fit": "pending",
+        "fitNote": "scene check: door or gate crop and scale in a kit street, grey margin hidden"
+      }
     },
     {
       "id": "model_veh_innova",
@@ -4552,7 +4695,15 @@
       "priority": 1,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:20.673Z",
-      "promptAt": "2026-11-14T23:40:44.667Z"
+      "promptAt": "2026-11-14T23:40:44.667Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.508Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:50:03.418Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_machinery_night",
@@ -4579,7 +4730,15 @@
       "priority": 1,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:20.764Z",
-      "promptAt": "2026-11-15T11:53:30.664Z"
+      "promptAt": "2026-11-15T11:53:30.664Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.552Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:58:36.660Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_shoes",
@@ -4606,7 +4765,15 @@
       "priority": 1,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:20.852Z",
-      "promptAt": "2026-11-14T23:40:44.832Z"
+      "promptAt": "2026-11-14T23:40:44.832Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.594Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:50:16.925Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_shoes_night",
@@ -4633,7 +4800,15 @@
       "priority": 1,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:20.940Z",
-      "promptAt": "2026-11-15T11:53:30.720Z"
+      "promptAt": "2026-11-15T11:53:30.720Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.636Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:59:02.420Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_cafe",
@@ -4660,7 +4835,15 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.027Z",
-      "promptAt": "2026-11-14T23:40:54.946Z"
+      "promptAt": "2026-11-14T23:40:54.946Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.678Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:51:45.127Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_cafe_night",
@@ -4687,7 +4870,15 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.119Z",
-      "promptAt": "2026-11-15T11:53:30.768Z"
+      "promptAt": "2026-11-15T11:53:30.768Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.721Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:57:40.139Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_bank",
@@ -4714,7 +4905,15 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.209Z",
-      "promptAt": "2026-11-14T23:40:55.121Z"
+      "promptAt": "2026-11-14T23:40:55.121Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.766Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:50:27.644Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_bank_night",
@@ -4741,7 +4940,15 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.297Z",
-      "promptAt": "2026-11-15T11:53:30.819Z"
+      "promptAt": "2026-11-15T11:53:30.819Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.809Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:57:18.249Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_hotel_room",
@@ -4768,7 +4975,15 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.387Z",
-      "promptAt": "2026-11-14T23:40:55.265Z"
+      "promptAt": "2026-11-14T23:40:55.265Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.856Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:52:02.891Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_hotel_room_night",
@@ -4795,7 +5010,15 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.477Z",
-      "promptAt": "2026-11-15T11:53:30.877Z"
+      "promptAt": "2026-11-15T11:53:30.877Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.899Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T12:01:21.751Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_godown",
@@ -4822,7 +5045,15 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.566Z",
-      "promptAt": "2026-11-14T23:40:45.668Z"
+      "promptAt": "2026-11-14T23:40:45.668Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.942Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:51:54.237Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_godown_night",
@@ -4849,7 +5080,15 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.655Z",
-      "promptAt": "2026-11-15T11:53:30.926Z"
+      "promptAt": "2026-11-15T11:53:30.926Z",
+      "review": {
+        "at": "2026-11-19T21:20:07.985Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:58:02.146Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_travel_agent",
@@ -4876,7 +5115,15 @@
       "priority": 2,
       "batch": "interiors 2",
       "created": "2026-11-14T23:25:21.743Z",
-      "promptAt": "2026-11-14T23:40:55.416Z"
+      "promptAt": "2026-11-14T23:40:55.416Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.029Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T11:52:13.136Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_interior_travel_agent_night",
@@ -4903,13 +5150,21 @@
       "priority": 2,
       "batch": "interiors 2 night",
       "created": "2026-11-14T23:25:21.831Z",
-      "promptAt": "2026-11-15T11:53:30.991Z"
+      "promptAt": "2026-11-15T11:53:30.991Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.074Z",
+        "verdict": "ok",
+        "note": "Good Delhi interior, matches day or night pair.",
+        "ingestedAt": "2026-11-15T12:02:57.384Z",
+        "fit": "pending",
+        "fitNote": "scene check: interior mapping depth and lighting in a shop window, day and night"
+      }
     },
     {
       "id": "tex_leaf_card_neem",
       "kind": "texture",
       "intent": "Neem compound-leaf sprays on transparent background (alpha cards), several sprays on one sheet, seen from below and the side. Replaces the code-made leaf atlas on the most common Delhi tree.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Alpha leaf cards of neem (Azadirachta indica) as on Delhi avenue trees: long compound sprays with 9 to 13 narrow pointed serrated leaflets along a thin stem, mid green #4f6a2c with a paler underside, a light dust on the upper leaflets, a few yellowing leaves. Six to eight separate sprays on one sheet, some seen from below and some from the side, each spray fully separated with empty space around it. Transparent background, 1024 x 1024, no ground, no shadow, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -4925,15 +5180,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.293Z"
+      "priority": 1,
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.293Z",
+      "promptAt": "2026-11-19T21:20:58.610Z"
     },
     {
       "id": "tex_leaf_card_broad",
       "kind": "texture",
       "intent": "Peepal and jamun broad-leaf clusters on transparent background (alpha cards), several on one sheet. These species need their own leaf shape.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Alpha leaf cards of two Delhi shade trees on one sheet: peepal (Ficus religiosa) with heart shaped leaves ending in a long thin tip on long stalks, and jamun (Syzygium cumini) with glossy oval dark green leaves in dense clusters. Three to four clusters of each, glossy mid green with a paler underside, a few brown edges, separated with empty space around each. Transparent background, 1024 x 1024, no ground, no shadow, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -4950,14 +5206,15 @@
       },
       "used_by": [],
       "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.333Z"
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.333Z",
+      "promptAt": "2026-11-19T21:20:58.770Z"
     },
     {
       "id": "tex_bark_neem",
       "kind": "texture",
       "intent": "Dark fissured neem bark, seamless tile about 1 m, straight-on photo look, dusty. Trunks are seen at 2 m on every avenue.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Bark of a mature Indian neem tree (Azadirachta indica) as seen on the street trees of Netaji Subhash Marg by the Red Fort: dark grey brown, deep vertical fissures, rough flaking ridges, a dusty pale film on the ridges from road dust, a few lighter grey patches, no moss. Wood grain runs straight up and down. About 1 m of trunk per tile. Seamless tileable, 1024 x 1024, flat front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -4973,15 +5230,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.372Z"
+      "priority": 1,
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.372Z",
+      "promptAt": "2026-11-19T21:20:58.571Z"
     },
     {
       "id": "tex_bark_arjun",
       "kind": "texture",
       "intent": "Pale smooth arjun bark with flaking grey and cream patches, seamless tile. Arjun's pale trunk is a Lutyens signature.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Bark of an arjun tree (Terminalia arjuna) on a Lutyens Delhi avenue: smooth pale grey and cream bark, thin flaking patches that peel to show a lighter cream underlayer, a few shallow vertical grooves, light dust, no moss. Wood grain runs straight up and down. About 1 m of trunk per tile. Seamless tileable, 1024 x 1024, flat front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -4997,15 +5255,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.410Z"
+      "priority": 3,
+      "batch": "B5-lutyens-planting",
+      "created": "2026-11-15T07:38:47.410Z",
+      "promptAt": "2026-11-19T21:20:58.811Z"
     },
     {
       "id": "tex_grass_lawn_mown",
       "kind": "texture",
       "intent": "India Gate lawn grass from above, mown, slightly patchy with dry spots, seamless tile about 2 m. The big lawns fill whole frames.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Mown lawn grass seen from straight above, like the Red Fort forecourt lawn and the India Gate lawns: short even blades of Indian lawn grass in leaf green #6d8a3e, a few dry straw coloured patches (#a08a68), tiny bare dusty spots, a few small clover and weed leaves, faint mower stripes kept very subtle. About 2 m of ground per tile. Seamless tileable, 1024 x 1024, flat top-down view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5022,14 +5281,15 @@
       },
       "used_by": [],
       "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.449Z"
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.449Z",
+      "promptAt": "2026-11-19T21:20:58.729Z"
     },
     {
       "id": "tex_leaf_litter_dust",
       "kind": "texture",
       "intent": "Dry fallen neem and peepal leaves scattered on dusty earth, transparent gaps between leaves (alpha), seamless tile. Litter under trees.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Dry fallen neem and peepal leaves on pale dusty Delhi earth, as under the street trees along the Red Fort wall: small yellow-brown neem leaflets, a few larger heart shaped peepal leaves curled and brown, thin twigs, a little grit, leaves overlapping loosely with about 35 percent of the area left as transparent gaps. Seen from straight above. Seamless tileable, 1024 x 1024, flat top-down view, even lighting, no baked shadows, no perspective, transparent gaps between leaves, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5045,15 +5305,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.486Z"
+      "priority": 1,
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.486Z",
+      "promptAt": "2026-11-19T21:20:58.649Z"
     },
     {
       "id": "tex_bougainvillea_card",
       "kind": "texture",
       "intent": "Magenta bougainvillea bract clusters with a few leaves on transparent background (alpha cards), several on one sheet. For medians and walls.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Alpha cards of magenta bougainvillea (bract clusters, #d6336c to a deeper magenta) as hanging over Delhi walls and medians: papery bracts in loose clusters with a few small dark green heart shaped leaves and thin thorny stems, slightly dusty, a few faded pale bracts. Six to eight separate clusters on one sheet with empty space between them. Transparent background, 1024 x 1024, no ground, no shadow, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5070,14 +5331,15 @@
       },
       "used_by": [],
       "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.523Z"
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.523Z",
+      "promptAt": "2026-11-19T21:20:58.692Z"
     },
     {
       "id": "tex_hedge_clipped",
       "kind": "texture",
       "intent": "Clipped dense hedge surface, small dark green leaves, seamless tile, straight-on. Hedges at India Gate and Kartavya Path.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Clipped dense hedge surface as along the India Gate lawns and Kartavya Path: tightly packed small oval dark green leaves (#4f6a2c, shaded to a deeper green), a flat trimmed face with tiny stem ends showing, a few lighter new leaves, a little dust. Seamless tileable, 1024 x 1024, flat straight-on front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5093,9 +5355,10 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.562Z"
+      "priority": 3,
+      "batch": "B5-lutyens-planting",
+      "created": "2026-11-15T07:38:47.562Z",
+      "promptAt": "2026-11-19T21:20:58.849Z"
     },
     {
       "id": "model_cart_tea_cycle",
@@ -5183,7 +5446,15 @@
       "priority": 1,
       "batch": "B-reels-graphics",
       "created": "2026-11-15T13:59:50.546Z",
-      "promptAt": "2026-11-15T14:08:21.168Z"
+      "promptAt": "2026-11-15T14:08:21.168Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.117Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:28:33.262Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_kalesh_wordmark",
@@ -5208,7 +5479,15 @@
       "priority": 1,
       "batch": "B-reels-graphics",
       "created": "2026-11-15T13:59:50.640Z",
-      "promptAt": "2026-11-15T14:16:47.512Z"
+      "promptAt": "2026-11-15T14:16:47.512Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.163Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:29:13.534Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_bittu",
@@ -5232,7 +5511,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.553Z"
+      "created": "2026-11-15T14:16:47.553Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.209Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:11.284Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_meera",
@@ -5256,7 +5543,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.592Z"
+      "created": "2026-11-15T14:16:47.592Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.251Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:30.359Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_danny",
@@ -5280,7 +5575,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.633Z"
+      "created": "2026-11-15T14:16:47.633Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.297Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:18.230Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_khanna",
@@ -5304,7 +5607,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.674Z"
+      "created": "2026-11-15T14:16:47.674Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.341Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:24.279Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_sethi",
@@ -5328,7 +5639,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.714Z"
+      "created": "2026-11-15T14:16:47.714Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.387Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:42.947Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_skyline",
@@ -5352,7 +5671,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.752Z"
+      "created": "2026-11-15T14:16:47.752Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.431Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:58.018Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_props",
@@ -5376,7 +5703,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.792Z"
+      "created": "2026-11-15T14:16:47.792Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.475Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:25:38.601Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_cut_bg",
@@ -5400,7 +5735,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.831Z"
+      "created": "2026-11-15T14:16:47.831Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.520Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:24:52.434Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
     },
     {
       "id": "keyart_kalesh_banner_wide",
@@ -5424,7 +5767,329 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-reels-cutouts",
-      "created": "2026-11-15T14:16:47.873Z"
+      "created": "2026-11-15T14:16:47.873Z",
+      "review": {
+        "at": "2026-11-19T21:20:08.564Z",
+        "verdict": "ok",
+        "note": "Good, in style; grey backdrop is for cut-out.",
+        "ingestedAt": "2026-11-15T14:26:05.518Z",
+        "fit": "pending",
+        "fitNote": "reel or UI use only, not a game scene; check in reel compose"
+      }
+    },
+    {
+      "id": "portrait_crowd_chai_seller",
+      "kind": "portrait",
+      "intent": "Crowd: chai seller, man 55",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian man from Delhi, age 55, chai seller, thin, grey stubble, deep brown skin, short grey hair; a white cotton vest under an open half-sleeve checked shirt, loose grey pyjama trousers, a small cloth towel over one shoulder, rubber slippers.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_chai_seller.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.360Z"
+    },
+    {
+      "id": "portrait_crowd_student",
+      "kind": "portrait",
+      "intent": "Crowd: college student, woman 20",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian woman from Delhi, age 20, college student, slim, light brown skin, long black hair in a loose ponytail; a mustard cotton kurti over blue jeans, a printed dupatta around the neck, a small sling bag across the body, white canvas sneakers.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_student.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.404Z"
+    },
+    {
+      "id": "portrait_crowd_office",
+      "kind": "portrait",
+      "intent": "Crowd: office worker, man 35",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian man from Delhi, age 35, office worker, average build, medium brown skin, short neat hair, clean shaven; a light blue formal shirt tucked into grey trousers, a plain ID lanyard with no text, a dark laptop backpack on both shoulders, black office shoes.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_office.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.449Z"
+    },
+    {
+      "id": "portrait_crowd_shopper",
+      "kind": "portrait",
+      "intent": "Crowd: shopper in a saree, woman 45",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian woman from Delhi, age 45, shopper, medium build, warm brown skin, black hair in a low bun; a green printed cotton saree with a plain beige cardigan over it, a cloth shopping bag held in one hand away from the body, flat sandals.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_shopper.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.492Z"
+    },
+    {
+      "id": "portrait_crowd_sikh_elder",
+      "kind": "portrait",
+      "intent": "Crowd: Sikh elder, man 65",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an elderly Sikh man from Delhi, age 65, upright and dignified, light brown skin, a white flowing beard, a navy blue turban; a grey wool sweater over a white kurta, dark trousers, brown leather shoes.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_sikh_elder.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.547Z"
+    },
+    {
+      "id": "portrait_crowd_rickshaw",
+      "kind": "portrait",
+      "intent": "Crowd: cycle rickshaw puller, man 40",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian man from Delhi, age 40, cycle rickshaw puller, wiry and strong, dark brown skin, short black hair, a thin moustache; a faded blue checked shirt with sleeves rolled up, brown trousers folded at the ankle, rubber slippers, a cotton towel tied around the neck.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_rickshaw.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.603Z"
+    },
+    {
+      "id": "portrait_crowd_delivery",
+      "kind": "portrait",
+      "intent": "Crowd: delivery rider on foot, man 25",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian man from Delhi, age 25, delivery rider, slim, medium brown skin, short spiky hair; a plain orange zip jacket with no logo or text, black track pants, grey running shoes, a square insulated delivery bag on the back with no logo.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_delivery.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.658Z"
+    },
+    {
+      "id": "portrait_crowd_grandmother",
+      "kind": "portrait",
+      "intent": "Crowd: grandmother in a shawl, woman 62",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian woman from Delhi, age 62, grandmother, small and slightly stooped, light brown skin, grey hair in a bun; a maroon salwar kameez with a cream wool shawl wrapped over the shoulders, simple flat chappals, thin glass bangles.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_grandmother.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people crowd",
+      "created": "2026-11-19T21:28:00.735Z"
+    },
+    {
+      "id": "portrait_crowd_genz_girl",
+      "kind": "portrait",
+      "intent": "Crowd: modern college girl, 20",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian woman from Delhi, age 20, a modern college student, slim, light brown skin, long straight black hair left open, small hoop earrings; a fitted white crop top under an open oversized light blue denim shirt, high-waisted beige cargo trousers, chunky white sneakers, a small black sling bag, a phone in one hand held away from the body.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_genz_girl.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people young",
+      "created": "2026-11-19T21:29:48.734Z"
+    },
+    {
+      "id": "portrait_crowd_party_girl",
+      "kind": "portrait",
+      "intent": "Crowd: young woman dressed for a night out, 24",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian woman from Delhi, age 24, stylish and confident, dressed for a night out in Hauz Khas, medium brown skin, wavy shoulder-length hair with a few brown highlights, light makeup, gold stud earrings; a fitted black satin slip dress to just above the knee with thin straps, a cropped black leather jacket worn open, block-heel ankle boots, a small chain-strap clutch. Tattoo: a fine-line butterfly with small stars just below the left collarbone and a thin vine of tiny flowers around the right ankle, delicate and playful. Black and grey ink, healed and a little faded, no letters or words. Portrait format 2:3.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_party_girl.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people young",
+      "created": "2026-11-19T21:29:48.778Z",
+      "promptAt": "2026-11-19T21:31:41.549Z"
+    },
+    {
+      "id": "portrait_crowd_baggy_guy",
+      "kind": "portrait",
+      "intent": "Crowd: young guy in baggy streetwear, 21",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian man from Delhi, age 21, streetwear style, lean, medium brown skin, a messy textured fade haircut, a thin chain and a silver ring; an oversized washed black graphic-free t-shirt, very baggy light blue jeans stacked over chunky sneakers, a bucket hat, wireless earbuds.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_baggy_guy.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people young",
+      "created": "2026-11-19T21:29:48.820Z"
+    },
+    {
+      "id": "portrait_crowd_gym_guy",
+      "kind": "portrait",
+      "intent": "Crowd: young gym guy, 26",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian man from Delhi, age 26, gym-goer, broad shoulders and fit build, warm brown skin, short sides with a neat beard; a tight black athletic t-shirt, grey joggers, white running shoes, a smartwatch, a gym bag on one shoulder. Tattoo: a roaring lion head on the outer right forearm and a geometric mandala on the left upper arm just below the sleeve, bold and clean, the look of someone proud of his discipline. Black and grey ink, healed and a little faded, no letters or words. Portrait format 2:3.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_gym_guy.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people young",
+      "created": "2026-11-19T21:29:48.861Z",
+      "promptAt": "2026-11-19T21:31:41.415Z"
+    },
+    {
+      "id": "portrait_crowd_kurti_modern",
+      "kind": "portrait",
+      "intent": "Crowd: young working woman, fusion wear, 27",
+      "prompt": "Character turnaround sheet for a game character 3D model: the SAME one person shown four times side by side in one row, from left to right: front view, left side view, back view, right side view. Each view full body, camera at chest height and straight on, the same scale and the same pose in all four, feet on the same ground line, equal spacing, the views do not overlap, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, no other people, the same clothes, hair and details in every view, the back view shows the back of the clothes and hair. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, a calm neutral face in the front view. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Wide landscape format 3:2. The person: an Indian woman from Delhi, age 27, young professional, slim, deep brown skin, black hair in a high ponytail, small nose pin; a short printed kurta over straight black trousers, a light denim jacket on top, white sneakers, a tote bag on one shoulder.",
+      "generate": "turnaround 1536x1024",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_kurti_modern.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people young",
+      "created": "2026-11-19T21:29:48.904Z"
     }
   ]
 }

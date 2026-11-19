@@ -1004,6 +1004,246 @@
    "coverage": false
   },
   {
+   "key": "pd01_top_day",
+   "hour": 15,
+   "pos": [
+    1341.6,
+    0,
+    -4213.6
+   ],
+   "target": [
+    1341.6,
+    -320,
+    -4232.8
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 320,
+   "player": [
+    1341.6,
+    0,
+    -4199.6
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_market_fp_n_day",
+   "hour": 15,
+   "pos": [
+    1306.5,
+    0,
+    -4187.8
+   ],
+   "target": [
+    1313.4,
+    0.5,
+    -4227.2
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1304.08,
+    0,
+    -4174.01
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_market_fp_s_day",
+   "hour": 15,
+   "pos": [
+    1323.8,
+    0,
+    -4287.8
+   ],
+   "target": [
+    1316.9,
+    0.5,
+    -4248.4
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1326.22,
+    0,
+    -4301.59
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_crossing_chowk_day",
+   "hour": 15,
+   "pos": [
+    1333.6,
+    0,
+    -4303.8
+   ],
+   "target": [
+    1293.7,
+    0.5,
+    -4306.6
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1347.57,
+    0,
+    -4302.82
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_chowk_mouth_w_day",
+   "hour": 15,
+   "pos": [
+    1313.6,
+    0,
+    -4304.8
+   ],
+   "target": [
+    1273.7,
+    0.5,
+    -4307.6
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1327.57,
+    0,
+    -4303.82
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_chowk_to_fort_day",
+   "hour": 15,
+   "pos": [
+    1281.6,
+    0,
+    -4306.8
+   ],
+   "target": [
+    1321.5,
+    0.5,
+    -4304
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1267.63,
+    0,
+    -4307.78
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_to_lahori_day",
+   "hour": 15,
+   "pos": [
+    1349.6,
+    0,
+    -4307.8
+   ],
+   "target": [
+    1389.4,
+    0.5,
+    -4312
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1335.68,
+    0,
+    -4306.33
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_fortside_to_market_day",
+   "hour": 15,
+   "pos": [
+    1342.1,
+    0,
+    -4232.8
+   ],
+   "target": [
+    1302.3,
+    0.5,
+    -4236.3
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1356.05,
+    0,
+    -4231.57
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_stand_day",
+   "hour": 15,
+   "pos": [
+    1335.6,
+    0,
+    -4189.8
+   ],
+   "target": [
+    1340.5,
+    0.5,
+    -4229.5
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1333.89,
+    0,
+    -4175.91
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_south_drive_day",
+   "hour": 15,
+   "pos": [
+    1350.6,
+    0,
+    -4402.8
+   ],
+   "target": [
+    1348.5,
+    0.5,
+    -4362.9
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.4,
+   "player": [
+    1351.34,
+    0,
+    -4416.78
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
    "key": "cov_pd01_market_fp_n",
    "hour": 15,
    "pos": [
@@ -1592,6 +1832,246 @@
    "coverage": false
   },
   {
+   "key": "pd01_top_dusk",
+   "hour": 19,
+   "pos": [
+    1341.6,
+    0,
+    -4213.6
+   ],
+   "target": [
+    1341.6,
+    -320,
+    -4232.8
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 320,
+   "player": [
+    1341.6,
+    0,
+    -4199.6
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_market_fp_n_dusk",
+   "hour": 19,
+   "pos": [
+    1306.5,
+    0,
+    -4187.8
+   ],
+   "target": [
+    1313.4,
+    0.5,
+    -4227.2
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1304.08,
+    0,
+    -4174.01
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_market_fp_s_dusk",
+   "hour": 19,
+   "pos": [
+    1323.8,
+    0,
+    -4287.8
+   ],
+   "target": [
+    1316.9,
+    0.5,
+    -4248.4
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1326.22,
+    0,
+    -4301.59
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_crossing_chowk_dusk",
+   "hour": 19,
+   "pos": [
+    1333.6,
+    0,
+    -4303.8
+   ],
+   "target": [
+    1293.7,
+    0.5,
+    -4306.6
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1347.57,
+    0,
+    -4302.82
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_chowk_mouth_w_dusk",
+   "hour": 19,
+   "pos": [
+    1313.6,
+    0,
+    -4304.8
+   ],
+   "target": [
+    1273.7,
+    0.5,
+    -4307.6
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1327.57,
+    0,
+    -4303.82
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_chowk_to_fort_dusk",
+   "hour": 19,
+   "pos": [
+    1281.6,
+    0,
+    -4306.8
+   ],
+   "target": [
+    1321.5,
+    0.5,
+    -4304
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1267.63,
+    0,
+    -4307.78
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_to_lahori_dusk",
+   "hour": 19,
+   "pos": [
+    1349.6,
+    0,
+    -4307.8
+   ],
+   "target": [
+    1389.4,
+    0.5,
+    -4312
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1335.68,
+    0,
+    -4306.33
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_fortside_to_market_dusk",
+   "hour": 19,
+   "pos": [
+    1342.1,
+    0,
+    -4232.8
+   ],
+   "target": [
+    1302.3,
+    0.5,
+    -4236.3
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1356.05,
+    0,
+    -4231.57
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_stand_dusk",
+   "hour": 19,
+   "pos": [
+    1335.6,
+    0,
+    -4189.8
+   ],
+   "target": [
+    1340.5,
+    0.5,
+    -4229.5
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1333.89,
+    0,
+    -4175.91
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_south_drive_dusk",
+   "hour": 19,
+   "pos": [
+    1350.6,
+    0,
+    -4402.8
+   ],
+   "target": [
+    1348.5,
+    0.5,
+    -4362.9
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.4,
+   "player": [
+    1351.34,
+    0,
+    -4416.78
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
    "key": "gali_street_night_d15",
    "hour": 22,
    "pos": [
@@ -1910,6 +2390,246 @@
     -20.61,
     216.7,
     -1632.92
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_top_night",
+   "hour": 22,
+   "pos": [
+    1341.6,
+    0,
+    -4213.6
+   ],
+   "target": [
+    1341.6,
+    -320,
+    -4232.8
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 320,
+   "player": [
+    1341.6,
+    0,
+    -4199.6
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_market_fp_n_night",
+   "hour": 22,
+   "pos": [
+    1306.5,
+    0,
+    -4187.8
+   ],
+   "target": [
+    1313.4,
+    0.5,
+    -4227.2
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1304.08,
+    0,
+    -4174.01
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_market_fp_s_night",
+   "hour": 22,
+   "pos": [
+    1323.8,
+    0,
+    -4287.8
+   ],
+   "target": [
+    1316.9,
+    0.5,
+    -4248.4
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1326.22,
+    0,
+    -4301.59
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_crossing_chowk_night",
+   "hour": 22,
+   "pos": [
+    1333.6,
+    0,
+    -4303.8
+   ],
+   "target": [
+    1293.7,
+    0.5,
+    -4306.6
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1347.57,
+    0,
+    -4302.82
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_chowk_mouth_w_night",
+   "hour": 22,
+   "pos": [
+    1313.6,
+    0,
+    -4304.8
+   ],
+   "target": [
+    1273.7,
+    0.5,
+    -4307.6
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1327.57,
+    0,
+    -4303.82
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_chowk_to_fort_night",
+   "hour": 22,
+   "pos": [
+    1281.6,
+    0,
+    -4306.8
+   ],
+   "target": [
+    1321.5,
+    0.5,
+    -4304
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1267.63,
+    0,
+    -4307.78
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_to_lahori_night",
+   "hour": 22,
+   "pos": [
+    1349.6,
+    0,
+    -4307.8
+   ],
+   "target": [
+    1389.4,
+    0.5,
+    -4312
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1335.68,
+    0,
+    -4306.33
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_fortside_to_market_night",
+   "hour": 22,
+   "pos": [
+    1342.1,
+    0,
+    -4232.8
+   ],
+   "target": [
+    1302.3,
+    0.5,
+    -4236.3
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1356.05,
+    0,
+    -4231.57
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_stand_night",
+   "hour": 22,
+   "pos": [
+    1335.6,
+    0,
+    -4189.8
+   ],
+   "target": [
+    1340.5,
+    0.5,
+    -4229.5
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.7,
+   "player": [
+    1333.89,
+    0,
+    -4175.91
+   ],
+   "settle": null,
+   "coverage": false
+  },
+  {
+   "key": "pd01_south_drive_night",
+   "hour": 22,
+   "pos": [
+    1350.6,
+    0,
+    -4402.8
+   ],
+   "target": [
+    1348.5,
+    0.5,
+    -4362.9
+   ],
+   "fov": null,
+   "ground": true,
+   "eyeH": 1.4,
+   "player": [
+    1351.34,
+    0,
+    -4416.78
    ],
    "settle": null,
    "coverage": false

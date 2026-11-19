@@ -1,0 +1,14 @@
+{
+  "_doc": "Medians built as a wall (P2-159): the median between the two carriageways of a named street, between two ends on the signed map (from and to: a U-turn gap id or a node index of harness/design/map/roads/final_network.json, never a lat and lon box), stands heightM over the road, a kerb course at its foot and a rendered wall on it; where the two carriageways' median kerbs touch (no median face, a gap under 15 cm) those kerbs are raised to the wall instead. sideM: metres beside the street's outermost centre line that the paint zone takes in (every kerb black and white, the street worn). Resolved by tools/bake/mesh/medianwalls.ts for the mesh step (meshstage.ts readMedianWalls, medianfaces.ts wallFor), the road style grid (tools/bake/areas/write_roadstyle.mjs) and the vegetation pass (no median shrubs on the wall); the lane model, road lines, widths and access are not touched (a surface rule, the map is signed, decisions.md 2026-11-18). The game paints a kerb face taller than 0.3 m inside the zone as the wall (game/render/shaders/road_b.gdshader, the kerb branch): the area's kerb paint on the bottom 0.16 m, red paint over it with sun fade, peeling, splash and rain runs.",
+  "walls": [
+    {
+      "id": "netaji_subhash_marg_fort",
+      "names": ["Netaji Subhash Marg"],
+      "from": {"uturnGap": "PD-U1"},
+      "to": {"node": 1164},
+      "heightM": 0.6,
+      "sideM": 70,
+      "evidence": "The owner's Street View frame 06 of Netaji Subhash Marg (October 2025, harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg) and GOLDEN_STREET.md section 8 'Ground and road': a red-painted median wall about 0.45 m high on a black and white kerb, dusty soil on top with neem trees and palms (blueprint golden D1). Planned from the Jama Masjid road end to past the Lal Qila ground (game km y 4.38 to 4.95); the ends are the median's own ends on the map: the U-turn gap PD-U1 (y 4.404 to 4.414, where the median breaks south of the Jama Masjid Road mouth at node 331) and node 1164 (y 4.977, the mouth of the lane w813772249 on the southbound carriageway, the first map feature north of 4.95). The Chowk crossing (y 4.775 to 4.783) breaks it in the middle. Owner note 2026-11-19: 'the divider in this golden street is different right now'."
+    }
+  ]
+}

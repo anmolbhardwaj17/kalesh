@@ -14,6 +14,8 @@ import { checkRoadMesh } from '../mesh/checks.ts';
 import type { MeshChecks } from '../mesh/checks.ts';
 import { meshInput } from '../mesh/input.ts';
 import type { MeshInput } from '../mesh/input.ts';
+import type { MedianWall } from '../mesh/medianfaces.ts';
+import { readWalls } from './medianwallfile.ts';
 import { meshHash, meshRecord, siteTile } from '../mesh/meshout.ts';
 import type { MeshRecord } from '../mesh/meshout.ts';
 import { PAIR_LIMIT_M2 } from '../mesh/proof.ts';
@@ -40,6 +42,8 @@ import { reportPicture, writePicture } from './graphinput.ts';
 import { writeSiteTile } from './meshio.ts';
 import type { MedianRef } from '../mesh/medianfaces.ts';
 import { readRules, stripVariants } from '../infra/variants.ts';
+import { flushStrips, parseStreets, pavedSet } from '../mesh/paved.ts';
+import type { PavedStreet } from '../mesh/paved.ts';
 import type { VariantRules } from '../infra/variants.ts';
 
 export interface StepContext {
@@ -65,6 +69,19 @@ export async function runMeshStep(ctx: StepContext, laneBuild: LaneBuild, elevat
   const input = meshInput(laneBuild, elevated.junctionHeights, elevated.kinds, readMedianRefs(ctx.root, (lat, lon) => proj.toWorld(lat, lon)));
   // the infrastructure kit variant of every strip on a structure (P2-034): its pier shape is the pier's collider
   input.variants = stripVariants(input.strips, input.joints, input.kinds, readInfraRules(ctx.root));
+  // medians built as a wall (P2-159): a surface rule, the lane model is not touched
+  input.medianWalls = readMedianWalls(ctx.root);
+  for (const w of input.medianWalls) log(`[mesh] median wall ${w.id}: ${w.names.join(', ')}, ${w.heightM} m, block z ${Math.round(w.box.minZ)} to ${Math.round(w.box.maxZ)}`);
+  // streets paved from wall to wall at one level (P2-159): their kerbs and footpaths flush, one material
+  const streets = readStreetSurfaces(ctx.root);
+  if (streets.length) {
+    const access = laneBuild.access;
+    const carOpen = (edge: string): boolean => access?.get(edge)?.modes.includes('car') ?? true;
+    const p = pavedSet(input.strips, input.junctions, streets, carOpen);
+    input.paved = p.set;
+    input.strips = flushStrips(input.strips, p.set);
+    for (const r of p.record.streets) log(`[mesh] paved street ${r.id}: ${r.strips} strips (${r.m} m), ${r.junctions} junctions, flush from wall to wall`);
+  }
   // built twice: the mesh must not depend on anything but the lane model and the heights
   const mesh = buildRoadMesh(input);
   const hash = meshHash(mesh);
@@ -126,7 +143,7 @@ export async function runMeshStep(ctx: StepContext, laneBuild: LaneBuild, elevat
   log(`[mesh] kerbs: ${c.kerbs.sampled} kerb faces sampled, ${c.kerbs.minM} to ${c.kerbs.maxM} m, ${c.kerbs.off} off 0.15 m by over 0.01 m (beside a surface the polygon set made: ${c.kerbs.beside.off} of ${c.kerbs.beside.sampled}); lane UV ${c.uv.ok ? 'ok' : 'FAILED'}: ${c.uv.lanes} lane quads, ${c.uv.corners} corners, bad u ${c.uv.badU}, bad v ${c.uv.badV}, border mismatches ${c.uv.borderMismatch}, joint mismatches ${c.uv.jointMismatch} of ${c.uv.jointPairs}; stop lines ${c.stopLines.lines} on ${c.stopLines.armsThatStop} arms that stop, missing ${c.stopLines.missing}, crossings ${c.stopLines.crossings}`);
   log(`[mesh] dead ends: ${rec.endKerbs.kerbs} of ${rec.endKerbs.deadEnds} got a kerb across the end (${rec.endKerbs.notAtGrade} not at grade, ${rec.endKerbs.blocked} with another face in the way); ${rec.sliverBands} raised corner pieces the polygon set cut to a sliver left out`);
   const md = mesh.medians;
-  log(`[mesh] medians: ${md.pairs} carriageway strip pairs, ${md.runs} medians filled over ${md.metres.filled} m (${md.faces} faces, ${md.flattened} median kerb quads laid flat beside a reference divider); widths by source (m): OSM ${md.bySource.osm}, photo ${md.bySource.photo}, satellite ${md.bySource.satellite}, default two kerbs ${md.bySource.default}; not filled: touching ${md.metres.touching} m, gap over 12 m ${md.metres.wide} m, two levels ${md.metres.levels} m, something between ${md.metres.blocked} m, past the other carriageway's end ${md.metres.offEnd} m${md.disagree.length ? `; references wider than the gap: ${md.disagree.slice(0, 4).map((d) => `${d.name} ${d.refWidthM} m in ${d.spanM} m`).join(', ')}` : ''}`);
+  log(`[mesh] medians: ${md.pairs} carriageway strip pairs, ${md.runs} medians filled over ${md.metres.filled} m (${md.faces} faces, ${md.flattened} median kerb quads laid flat beside a reference divider, ${md.wallKerbs} touching median kerb quads raised to a wall); widths by source (m): OSM ${md.bySource.osm}, photo ${md.bySource.photo}, satellite ${md.bySource.satellite}, default two kerbs ${md.bySource.default}; not filled: touching ${md.metres.touching} m, gap over 12 m ${md.metres.wide} m, two levels ${md.metres.levels} m, something between ${md.metres.blocked} m, past the other carriageway's end ${md.metres.offEnd} m${md.disagree.length ? `; references wider than the gap: ${md.disagree.slice(0, 4).map((d) => `${d.name} ${d.refWidthM} m in ${d.spanM} m`).join(', ')}` : ''}`);
   log(`[mesh] mid-block crossings: ${mesh.midBlock.crossings} zebras with ${mesh.midBlock.stopLines} stop lines (${mesh.midBlock.skipped} off the ground level)`);
   if (tiles.length + pictures.length) log(`[mesh] wrote ${[...tiles, ...pictures].join(', ')}`);
   const invariants: InvariantResult[] = [
@@ -221,6 +238,17 @@ export function runClearStep(ctx: StepContext, meshed: { input: MeshInput; mesh:
 export const defaultBenchDir = path.join('game', 'bench', 'roads', 'gen');
 
 /** harness/data/medians.json (P1-032): reference medians, boxes turned into block metres. Empty when the file is missing; throws on a bad entry. */
+/** The medians built as a wall (harness/data/median_walls.json, P2-159), block metres, their ends taken from the signed map (medianwalls.ts); [] without the file. */
+export function readMedianWalls(root: string): MedianWall[] {
+  return readWalls(root).map((w) => ({ id: w.id, names: w.names, heightM: w.heightM, box: w.box }));
+}
+
+/** The streets paved from wall to wall (harness/data/street_surfaces.json, P2-159); [] without the file. */
+export function readStreetSurfaces(root: string): PavedStreet[] {
+  const file = path.join(root, 'harness', 'data', 'street_surfaces.json');
+  return fs.existsSync(file) ? parseStreets(JSON.parse(fs.readFileSync(file, 'utf8'))) : [];
+}
+
 export function readMedianRefs(root: string, toBlock: (lat: number, lon: number) => P2): MedianRef[] {
   const file = path.join(root, 'harness', 'data', 'medians.json');
   if (!fs.existsSync(file)) return [];

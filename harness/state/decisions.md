@@ -1582,6 +1582,63 @@ Decision: the Street View frames show about 10 m kerb to median on each carriage
 Why: the map is signed and locked (2026-11-18), the parking fits in the strip everywhere (a car row needs 2.5 m), and one place for each number avoids two copies drifting.
 By: builder P2-158.
 
+## 2026-11-19: Chandni Chowk sandstone as a surface of the mesh step, not a road change (P2-159)
+Decision: the car-free pieces named Chandni Chowk are drawn wall to wall in one tile material (`chowk`, the red sandstone of ground_cover kind 9) with their kerb, footpath and corner band lanes laid at the carriageway's height; medians keep their raised planted top with sandstone sides. The rule lives in `harness/data/street_surfaces.json` and is applied to the mesh input only; the plots step carries the cover to the fronts (14 m walk from the faces, never across a road or building). The rickshaw and auto stand that stood inside the Chowk (plot_edges.json `chandni_red_fort_end`) moved to the apron south of the mouth, outside the bollard line (blueprint C4). The Lahori Gate approach gets grey and red-pink flags as a `cover_rings` entry (fort_flags).
+Why: the owner's photos (2026-11-18) show no carriageway and no kerbs; the map is signed, so road lines, widths and access stay as they are, and the lane files stay byte for byte (the road lock). A surface rule by street name is reusable for the next pedestrianised street.
+By: builder P2-159.
+
+## 2026-11-19: Golden street round 2 (P2-159): median shrubs with bare stretches, the Chowk rank shortened, thinner forecourt courses
+Decision: planted medians skip whole 7 m cells (about 30 percent bare soil) and space their shrubs 2.6 to 5.5 m (`tools/vegetation/plan.ts`), city wide; the e-rickshaw rank at the Chowk mouth (plot_edges.json `chandni_red_fort_end`) moved 8 m south and holds 5 (blueprint C4: 4 to 10); the Lahori Gate approach courses are one slab (0.6 m) wide in a dusty pink.
+Why: the walk shots' pattern check found median rows of 9 to 15 shrubs at one spacing (OWNER_EYE: planted by people, grown by nature); the moved rank had put an e-rickshaw on the camera of the fixed view pd01_market_fp_s; the 1.2 m salmon bands read as a painted grid.
+By: builder P2-159.
+
+## 2026-11-19 Prop bar 7.5 for walk-up kinds too
+Decision: every prop kind, road or walk-up, passes at a critic average of 7.5 with no line under 6 (code: main 0522ca2f, tools/reality/scores.mjs VIEW_BARS). This replaces the walk-up 8 in the entry "Prop bar by how close the player gets". Why: the owner, 19 Nov: "for props anything above 7.5 should be ok", and again on the bollard sheet: "7.7 as a redo. We decided anything above 7.5 passes." The lane 2 branch of P2-264 predated the change and drew REDO at 8; main is merged into it at hand-back and the sheets are made again.
+
+## 2026-11-19 Carved bollard accepted by the owner at 7.44
+Decision: cc_bollard_octagonal is accepted as it is (critic 7.44 at 8ca7dac5, no line under 6) and is placed like a passing kind. The owner: "lets allow that bollard as accepted too". P2-274 keeps only the props_street_cost measurement; the bollard's critic notes (warm foot dust, chips on tier edges, a second star face) are polish. Recorded as reality status ok with the owner's words; the counting owner score is the owner's own click on the Props page, which is his path, not ours.
+
+## 2026-11-20: The Netaji Subhash Marg divider as a red-painted wall (P2-159, owner note 19 Nov)
+Decision: the median between the two carriageways of Netaji Subhash Marg (game km y 4.38 to 4.95) is raised to 0.6 m by a mesh-step rule (`harness/data/median_walls.json`), painted in the road shader as a black and white kerb course under a red-painted wall, inside the rule's box only; every kerb there is black and white and the street wears at 0.8 (dusty soil tops); no median shrubs on it. The Red Fort side walk (blueprint F1) is grey tiles under a cover ring.
+Why: the owner's Street View 06 (October 2025) and GOLDEN_STREET.md section 8 show the wall; the corridor lies in no drawn area, so the area grid gave it plain kerbs and grass. A median reference in medians.json would have refitted the lanes (the road lock), so the wall is a surface rule like the Chowk paving: lanes, elevation, graph and access stay byte for byte (roadlock.mjs), the mesh hash changes.
+By: builder P2-159.
+
+## 2026-11-20 The Netaji Subhash Marg wall runs between map ends, and touching kerbs are the wall (P2-159 round 2)
+Decision: `harness/data/median_walls.json` names the wall's two ends on the signed map instead of a lat and lon box: from the U-turn gap PD-U1 (game km y 4.404 to 4.414, the median's own south end below the Jama Masjid Road mouth) to node 1164 (y 4.977, the lane mouth on the southbound carriageway, the first map feature north of the planned 4.95). `tools/bake/mesh/medianwalls.ts` resolves them for the mesh step, the road style grid and the vegetation pass. Where the two carriageways' median kerbs touch (a gap under 15 cm, so the mesh step builds no median face), those two kerbs are raised to the wall height. The paint zone keeps 70 m each side of the street.
+Why: the verifier saw a plain kerb for the first 60 to 80 m of pd01_south_drive. The old box did reach y 4.949, but north of y 4.842 the carriageway centre lines are 7 m apart, the median kerbs touch, and a rule that raised only median faces had nothing to raise there. The map is signed, so the lane model and widths stay; the wall is the two kerbs it has.
+By: builder P2-159.
+
+## 2026-11-20 P2-156 prop sources
+Decision: parked_moto ships as a code_model stand-in (licence own code) until the owner's Splendor file (model_veh_splendor) arrives; kit_cables (overhead wires) has no collision and an 8 m bay module; spec slot lists set per kind (manual); the signal's lit lenses use the emit_glow slot (prop_glow.gdshader). Why: no block on art; wires are never touched by the player.
+
+## 2026-11-20: Bangla Sahib and Rashtrapati Bhavan join the plan; the pilot's south-west edge gets baked (replan RP-34, RP-35)
+Decision: eight P2 tasks, all after the golden street gate P2-165 and the replan P2-166: P2-276 bakes the pilot's south-west edge (the west of Kartavya Path, RL-H1 and RL-02 Vijay Chowk, Raisina Hill at about 214 to 223 m, the Bangla Sahib compound) on the signed roads and adds registry lines for Gurudwara Bangla Sahib, North Block and South Block, with Rashtrapati Bhavan moved from far to placed; P2-277 and P2-278 are the layout studies; P2-279 and P2-280 build Bangla Sahib (quiet ground, respect rule; the kirtan only from a licensed or owner recording); P2-281 to P2-283 build the palace, the two blocks with Vijay Chowk, and the drive from India Gate to the palace gates. RL-02 was an Act 2 block built with its act (map decision on build order); the owner's words bring it forward. Parliament House and the other missing landmarks are listed for the owner in harness/design/LANDMARKS_STATUS.md, not planned. The Rashtrapati Bhavan parts of P2-087 and P2-116 move to these tasks (notes on both).
+Why: the owner, 2026-11-19: "i feel game should have bangla sahib as well in game", and "we have Rashtrapati Bhavan. Area. So are we building that building as well? I think we should." The current pilot build stops about 600 m west of India Gate (RL-H1 0 of 10 tiles, RL-02 0 of 2), and Bangla Sahib lies just outside its west columns with no registry object, so a bake comes before any study frame or build. The map itself does not change (signed 2026-11-18).
+By: planner, replan RP-34 and RP-35.
+
+## 2026-11-20 Landmarks: a watch list, not build-first tasks
+Decision: the build-first chain P2-276 to P2-283 is skipped. Landmarks the owner wants (Bangla Sahib, Rashtrapati Bhavan with North and South Block, Parliament House, Statesman House, Palika Kendra, Safdarjung Tomb) live on the watch list in harness/design/LANDMARKS_STATUS.md and as notes on the region tasks (P2-087 CP, P2-116 Raisina); each is built when work reaches its region, at its real place on our streets. Owner: "you should have a note of it, so whenever you are working on that particular region, keep in mind to keep that landmark as well ... only if it allows to be there and it's there in actual location also on that street which we have copied."
+
+## 2026-11-20 Mode: LIGHT SLOT on
+Decision: a third agent slot for low intensity work that never takes the heavy lock (data, docs, art prompts, art review, planning, dialogue, Delhi reference photos, one-file unit tests). No bake, game run, perf or full test suite in it; such a task moves to a builder lane. Art review and art prompts come back early only in this slot. Owner: "Okay, yeah, sure." to the proposal. Why: two builders queue on the heavy lock; light work (58 unreviewed uploads, 8 prompts, landmark positions) can run beside them with almost no load.
+
+## 2026-11-20 The game is set in present-day Delhi
+Decision: Kalesh is set in today's Delhi (the mid-2020s), with no year shown on screen. Everything follows current Delhi: the redeveloped car-free Chandni Chowk, Bharat Mandapam, Kartavya Path and the National War Memorial, CNG autos and e-rickshaws, the Metro, UPI QR codes at stalls, phones everywhere. Old photos are never used for how things look now. Why: the owner, 2026-11-20: "the life the game will show will be based in which year? Current year only, right?"; the docs already build from dated current photos but never wrote the year down.
+
+## 2026-11-20 Lead character models: 30,000 triangles
+Decision: the three lead model cards (model_lead_*) take up to 30,000 triangles, the signed lead budget in FIDELITY_BAR.md row 2; crowd models keep the 25,000 default and aim at about 6,000. Why: the owner's first Tripo Smart Mesh of Bittu came out at 14,361 quads (about 28,700 triangles); the 25,000 card default was a generic number, not the budget.
+
+## 2026-11-20 Play button starts as Meera in a car
+Decision: the dashboard Play button (and npm run play) starts at spawn pin chandni_bollards_nsm, a car on Netaji Subhash Marg by the golden street, with --lead=meera (harness/bin/playcopy.mjs PLAY_START). This replaces the India Gate start of 2026-11-15. The game ignores --lead until P2-289 reads it. Owner: "When I click on it, it should open car, and meera in game".
+
+## 2026-11-20 Fable for logic work while the owner's weekly Fable lasts
+Decision: Fable budget limit 54 -> 66. Use it, without adding machine load, on logic that is needed anyway: (1) the P3 plan (life and action systems: traffic, pedestrians, police and wanted, combat, mission framework), run now in the light slot (planning only, no game runs); (2) the golden street life tasks P2-161 (traffic on the lane model) and P2-162 (people and sound) run on Fable in the normal builder lanes instead of Opus. No third heavy builder. Replaces "Fable only for P2-083 and P2-121" (2026-11-18). Owner: "I have full week worth of Fable left ... we can prepone only if it won't break my system and all, and it's some logic related thing which anyways needs to come later."
+
+## 2026-11-20 Fable: 3 runs, not 12, within 2 days
+Decision: the Fable limit is 57 (3 more than 54), usable until 2026-11-22. Schedule: run 1 the P3 plan (P3-001, started now), run 2 P2-161 traffic, run 3 P2-162 people and sound, as soon as P2-159 merges. If one cannot start by the morning of 2026-11-22, its run moves to the other or lapses; no Fable retry after a failure. Replaces the limit of 66 set earlier today. Owner: "we can use it 3 times ... we have 2 days to do it, so keep a track of that".
+
+## 2026-11-20 Overhead wires accepted; parked bike is not worked on
+Decision: kit_cables is accepted at critic 7.38 and placed like a passing kind. parked_moto is never rebuilt or tuned again; the owner's bike model replaces it. P2-290 keeps only the electric pole and the billboard. Owner: "the overhead wires can also be proceeded. They seem to be okay. And also parked motorbike should not be produced again or like worked on again, because I will give you the proper bike model later."
 - 2026-11-19: Vehicles are not checked on the golden street (Anmol: "bro are we chekcing vehicles also, because theya re not finalized right now"). P2-115 (vehicle parts spec and intake check) is parked until his vehicles are final. P2-161 traffic uses the current models as stand-ins and is judged on counts, parking, lanes, stops and overlap only. The look-judge (P2-165) marks vehicle model looks, including flicker on the models, as "later", not a fail. This replaces the goal prompt's item "vehicles P2-115".
 Why: checking models that will change is wasted work; placement and motion still matter now.
 By: orchestrator.

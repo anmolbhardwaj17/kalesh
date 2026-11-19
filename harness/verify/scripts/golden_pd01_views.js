@@ -23,6 +23,8 @@ const VIEWS = [
   ['pd01_south_drive', 1350.6, -4402.8, 183, 1.4],
 ];
 const only = P.only || null;
+// pose: stage the one view of `only` and leave the camera there, no shot (a look proof pose, lookproof.mjs --perf)
+const pose = P.pose === true;
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
 const hour = D.state().time ? D.state().time.hour : 15;
 const light = hour >= 5.5 && hour < 17 ? 'day' : hour >= 17 && hour < 19.5 ? 'dusk' : 'night';
@@ -39,6 +41,7 @@ for (const [name, x, z, heading, h] of VIEWS) {
   else await D.setCamera({ pos: [x, y + h, z], target: [x + fx * 40, y + h + 0.5, z + fz * 40] });
   await S.waitSim(heading < 0 ? 3 : 2);
   out[name] = { teleport: ok, y: Math.round(y * 10) / 10 };
+  if (pose) return S.ok(out);
   await S.shot(`${name}_${light}`);
 }
 await D.setCamera(null);

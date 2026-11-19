@@ -32,6 +32,9 @@ uniform float use_decals = 0.0;
 // the style grid twice (nearest for the kerb kind and flags, linear for wear and paint so areas blend)
 uniform sampler2D style_lin : filter_linear, repeat_disable;
 uniform sampler2D style_near : filter_nearest, repeat_disable;
+// the medians built as a wall (P2-159, road_look.gd from road_style.json `walls`): world boxes [x0, z0, x1, z1]
+uniform vec4 wall_boxes[4];
+uniform int wall_count = 0;
 // world x, z of the grid's north-west corner, the cell size, 1 when a grid is set
 uniform vec4 style_rect = vec4(0.0, 0.0, 25.0, 0.0);
 uniform vec2 style_cells = vec2(1.0, 1.0);
@@ -224,6 +227,19 @@ void fragment() {
 	float paint_lvl = st.y;
 	float kerb_kind = floor(st.z / 64.0);
 	float kerb_share = mod(st.z, 64.0) / 63.0;
+	// inside the box of a median built as a wall (P2-159): the street of Street View 01 to 06 (October 2025), black and
+	// white paint on nearly every kerb and a dusty, worn street, whatever the area grid says (the golden corridor lies
+	// in no drawn area)
+	bool in_wall = false;
+	for (int i = 0; i < wall_count; i++) {
+		vec4 b = wall_boxes[i];
+		in_wall = in_wall || (w.x >= b.x && w.x <= b.z && w.y >= b.y && w.y <= b.w);
+	}
+	if (in_wall) {
+		wear = max(wear, 0.8);
+		kerb_kind = 2.0;
+		kerb_share = 0.95;
+	}
 	bool yellow = st.w >= 127.5;
 	// kerb kind 3, ceremonial (P2-021, Kartavya Path since 2022): white dashed centre, yellow edge lines, a red granite kerb
 	bool ceremonial = kerb_kind > 2.5;
@@ -667,6 +683,35 @@ void fragment() {
 			c = mix(base, base * 0.7, chip * 0.6);
 		}
 		c *= 1.0 - 0.5 * joint;
+		// a median wall (P2-159, harness/data/median_walls.json: the bake raises the median of a named street to a wall,
+		// and only a tall kerb face inside a wall box is painted as one): over a kerb course at its foot (the area's kerb paint, as above) a rendered
+		// wall painted red, the Netaji Subhash Marg divider of Street View 06 (October 2025). The paint fades pink and
+		// dusty in the sun, peels to grey plaster in soft patches, carries road splash up to a third of a metre and
+		// rain runs from the top; a vertical joint every 3 m or so, never a stone course
+		bool wall = in_wall && face && hh > 0.3;
+		if (wall) {
+			float foot = 0.16 + 0.012 * (n2(vec2(ks * 3.0, 7.0)) - 0.5);
+			float up = smoothstep(foot - 0.004 - fp, foot + 0.004 + fp, hk);
+			float bay = floor(ks / 3.1);
+			vec3 red = vec3(0.34, 0.07, 0.045) * (0.9 + 0.18 * h2(vec2(bay, 11.0)));
+			// sun fade and a repaint now and then, bay by bay, low frequency
+			float sun = 0.25 + 0.35 * fbm(vec2(ks * 0.25, hk * 1.5 + 3.0)) + 0.2 * wear;
+			red = mix(red, vec3(0.36, 0.17, 0.13), sun * (1.0 - 0.6 * step(0.8, h2(vec2(bay, 5.0)))));
+			// the plaster under the paint: grey, where the paint has peeled in soft islands
+			float peel = smoothstep(0.62, 0.7, fbm(vec2(ks * 1.1, hk * 3.0) + 17.0)) * (0.4 + 0.6 * wear);
+			vec3 plaster = CONCRETE * 0.9 * (0.9 + 0.2 * fbm(w * 2.3));
+			vec3 wc = mix(red, plaster, peel);
+			// the render's own grain up close
+			wc *= 1.0 + (pore * 0.22 + sand * 0.12) * near;
+			// rain runs from the top and splash from the road, a dusty band up to about 0.3 m
+			wc = mix(wc, wc * 0.72, 0.45 * smoothstep(0.6, 0.85, n2(vec2(ks * 5.0, 2.0))) * smoothstep(foot, hh, hk));
+			float splash = smoothstep(0.32 + 0.08 * fbm(vec2(ks * 0.5, 1.0)), foot, hk);
+			wc = mix(wc, DUST * 0.85, splash * (0.35 + 0.35 * wear));
+			// the vertical joint of the wall's bays
+			float vj = abs(fract(ks / 3.1) - 0.5) * 3.1;
+			wc *= 1.0 - 0.35 * smoothstep(0.012 + fp, 0.0, 1.55 - vj);
+			c = mix(c, wc, up);
+		}
 		// the arris is never a razor (P2-083 step 2, owner: "too clean and sharp"): a cast kerb has a 2 cm round, so
 		// the normal turns from the top to the face across it and the edge catches a line of light; feet and tyres
 		// rub the round pale. The geometry stays square (the bake's mesh): the round is in the shading.

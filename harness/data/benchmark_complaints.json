@@ -3205,5 +3205,21 @@
         }
       ]
     }
-  }
+  },
+  "evidence": [
+    {
+      "inbox": "mmwo1hjue",
+      "date": "2026-11-20",
+      "class": "not_from_photos",
+      "said": "Also here this code is given 7.6, but if you see they are very different. We should fix this. (screenshot: police_booth sheet, Delhi red and blue booth at Ajmeri Gate vs an octagonal white glass booth, critic 7.6 PASS)",
+      "at": "2026-11-19T21:05:46.761Z"
+    },
+    {
+      "inbox": "mmwo21a1e",
+      "date": "2026-11-20",
+      "class": "people",
+      "said": "Bro, now I noticed one thing, that we have Danny in the game, right? I feel because of its jacket, it looks weird. It's some bulge is coming because of that. But before that, I want to know one more thing. What's the best mesh to use to build game characters? (screenshots: 3D generator, HD Model ...",
+      "at": "2026-11-19T21:21:04.256Z"
+    }
+  ]
 }

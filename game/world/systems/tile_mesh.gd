@@ -18,6 +18,8 @@ const COLORS := {
 	# who may use each road (P2-042): paved footways, paths and pedestrian areas in the ground, and the bollards and
 	# gates where the access changes (dark steel; the parts kit gives them their stripes later)
 	"walkway": Color(0.7, 0.6, 0.52), "bollard": Color(0.2, 0.2, 0.22),
+	# a street paved from wall to wall (P2-159, harness/data/street_surfaces.json): the Chandni Chowk sandstone
+	"chowk": Color(0.7, 0.5, 0.44),
 	# the plain shapes the infrastructure kits stand on (P2-034): drawn only when the folder has no infra.json
 	"barrier": Color(0.72, 0.66, 0.56), "fascia": Color(0.72, 0.66, 0.56), "retaining": Color(0.72, 0.66, 0.56),
 	"abutment": Color(0.72, 0.66, 0.56), "railbed": Color(0.48, 0.45, 0.41), "fob": Color(0.5, 0.52, 0.55), "platform": Color(0.6, 0.58, 0.55),
