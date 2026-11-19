@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:50:26.436Z",
+  "updated": "2026-11-19T22:50:29.810Z",
   "phases": [
     {
       "id": "P0",
@@ -4157,7 +4157,8 @@
         "Anmol 2026-11-13 cannot make animations in Blender: the auto seat, scooter ride and speed vault clips are builder work now, not art requests (cards removed). Build them in Godot as authored poses and short keyframed clips on the UAL rig (IK for hands on the handlebar and wheel, feet on the floor board), or from free CC0 clips where they exist. Never ask the owner for animation files."
       ],
       "created": "2026-11-13T08:00:55.449Z",
-      "type": "system"
+      "type": "system",
+      "order": 40
     },
     {
       "id": "P1-045",
@@ -7611,7 +7612,8 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-15T12:09:40.980Z",
-      "type": "system"
+      "type": "system",
+      "order": 80
     },
     {
       "id": "P2-111",
@@ -13983,7 +13985,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.233Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 10
     },
     {
       "id": "P3-027",
@@ -14050,7 +14053,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.233Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 70
     },
     {
       "id": "P3-029",
@@ -14116,7 +14120,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.233Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 20
     },
     {
       "id": "P3-031",
@@ -14151,7 +14156,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 90
     },
     {
       "id": "P3-032",
@@ -14183,7 +14189,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 120
     },
     {
       "id": "P3-033",
@@ -14214,7 +14221,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 30
     },
     {
       "id": "P3-034",
@@ -14243,7 +14251,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 50
     },
     {
       "id": "P3-035",
@@ -14275,7 +14284,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 60
     },
     {
       "id": "P3-036",
@@ -14307,7 +14317,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 100
     },
     {
       "id": "P3-037",
@@ -14372,7 +14383,8 @@
       "notes": [],
       "created": "2026-11-19T22:45:37.234Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 110
     },
     {
       "id": "P3-039",
