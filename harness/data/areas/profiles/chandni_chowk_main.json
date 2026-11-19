@@ -4,7 +4,7 @@
  "archetype": "old_city_bazaar",
  "sheet": "harness/design/areas/chandni_chowk_main.md",
  "confidence": "medium",
- "blueprint": null,
+ "blueprint": "harness/data/blueprints/chandni_chowk_main.json",
  "names_file": "game/data/names/chandni_chowk_main.json",
  "infrastructure": [
   "MET-STN-UG",

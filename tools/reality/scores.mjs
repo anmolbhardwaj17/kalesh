@@ -15,7 +15,7 @@ export const PASS_MIN = 6;
  * both. The class is the kind's `view` in the asset library (harness/data/asset_library.json), never chosen per score;
  * a kind with no class keeps the walk-up bar. */
 export const VIEW_CLASSES = ['road', 'walkup'];
-export const VIEW_BARS = { road: { average: 7.5, min: PASS_MIN }, walkup: { average: PASS_AVG, min: PASS_MIN } };
+export const VIEW_BARS = { road: { average: 7.5, min: PASS_MIN }, walkup: { average: 7.5, min: PASS_MIN } };
 export const barOf = (view) => VIEW_BARS[view] || VIEW_BARS.walkup;
 /** id -> view class from the asset library data ({kinds: [{id, view}]}); kinds with no class are left out. */
 export function viewClasses(lib) {
