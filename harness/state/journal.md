@@ -2195,3 +2195,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 21:28 mentor message mmwnqhtp3 handled (triage answer): Updated goal prompt saved in harness/state/GOAL_PROMPT.md 'The prompt' and shown in the terminal: /clear, then /goal with it.
 - 2026-11-19 22:36 replan RP-32 from note mmwnsxfjf: applied: decisions.md entry: prop bar 7.5 for every kind; lane 2 gets main merged at hand-back
 - 2026-11-19 22:36 mentor message mmwnsxfjf handled (triage direction): You are right. The 7.5 bar is on main, but the lane 2 branch was cut before it, so its sheet still used 8. I told the builder to stop chasing 8; I merge main into it at hand-back and redo the sheets. Recorded in decisions.md.
+- 2026-11-19 23:02 mentor message mmwntvx58 handled (triage answer): A bollard is a short thick post on the street that keeps vehicles out. Here: the carved red sandstone posts on the Chandni Chowk walk (your photo 05).
