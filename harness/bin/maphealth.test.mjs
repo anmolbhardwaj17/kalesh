@@ -132,8 +132,8 @@ describe('dashboard Map health tab', () => {
     expect(await link.count()).toBe(1);
     expect((await fetch(`${url}/inspector/`)).status).toBe(200);
     expect(errors).toEqual([]);
-    const shots = path.resolve(import.meta.dirname, '..', 'reports', 'map');
-    fs.mkdirSync(shots, { recursive: true });
+    // a temp folder (P2-256): a test never draws into harness/reports/map, whose pictures the live strip shows
+    const shots = fs.mkdtempSync(path.join(os.tmpdir(), 'maphealth-shot-'));
     await page.screenshot({ path: path.join(shots, 'dashboard_map_health.png') });
     await page.close();
   }, 30000);

@@ -57,6 +57,12 @@ describe.skipIf(missing.length > 0)(`pilot centre elevation${reason ? ` (skipped
     });
     expect(heights.junctions).toHaveLength(lanes.junctions.length);
     expect(el.files.pictures.filter((p) => p.endsWith('.png')).map((p) => path.basename(p)).sort()).toEqual(['elevation_pilot.png', 'elevation_pilot_ito.png']);
+    // every picture of the test bake lies beside its own health.json, none in the real harness/reports (P2-256)
+    const pictures = [];
+    const walk = (v) => { if (typeof v === 'string') { if (/\.(png|svg)$/.test(v)) pictures.push(v); } else if (v && typeof v === 'object') for (const x of Object.values(v)) walk(x); };
+    walk(health);
+    expect(pictures.filter((p) => /_pilot(_|\.)/.test(p)).length).toBeGreaterThan(20);
+    expect(pictures.filter((p) => p.startsWith('harness/'))).toEqual([]);
   }, T);
 
   it('0 height steps at nodes; grade violations 0; no vertical curve under its class limit', async () => {

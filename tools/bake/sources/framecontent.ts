@@ -62,12 +62,12 @@ export interface CitySide {
   reportDir: string;
 }
 
-export function readCitySide(root: string, districts: DistrictsWithStages & LayoutFile, stage: string, def: StageDef, offset: P2, benchDir: string, reportDir: string, log: (line: string) => void): CitySide {
+export function readCitySide(root: string, districts: DistrictsWithStages & LayoutFile, stage: string, def: StageDef, offset: P2, benchDir: string, reportDir: string, log: (line: string) => void, picturesDir: string = reportDir): CitySide {
   const plan = stagePlan(districts, stage, fs.readFileSync(path.join(root, 'harness', 'data', def.outline), 'utf8'));
   const placesFile = path.join(root, 'harness', 'data', 'districts', 'places.json');
   const places = fs.existsSync(placesFile) ? (JSON.parse(fs.readFileSync(placesFile, 'utf8')) as { places: Place[] }).places : [];
   fs.mkdirSync(reportDir, { recursive: true });
-  return { stage, plan, ctx: { root, plan, offset, benchDir, quick: false, log }, input: readGraphInput(root, plan), places, reportDir };
+  return { stage, plan, ctx: { root, plan, offset, benchDir, quick: false, log, reportDir: picturesDir }, input: readGraphInput(root, plan), places, reportDir };
 }
 
 /**

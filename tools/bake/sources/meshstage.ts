@@ -36,7 +36,7 @@ import { CLEAR, clearFootprints, faceIndex, leftOnRoad, roadFace } from '../repa
 import type { BuildingsRecord, ClearLine, RoadFace } from '../repair/clear.ts';
 import { MEET_NONE, meetOf } from '../terrain/collect.ts';
 import fs from 'node:fs';
-import { writePicture } from './graphinput.ts';
+import { reportPicture, writePicture } from './graphinput.ts';
 import { writeSiteTile } from './meshio.ts';
 import type { MedianRef } from '../mesh/medianfaces.ts';
 import { readRules, stripVariants } from '../infra/variants.ts';
@@ -50,6 +50,8 @@ export interface StepContext {
   benchDir: string;
   /** A partial bake: one build, no site tiles, no pictures. */
   quick: boolean;
+  /** Folder of the bake's own report (health.json): the step's pictures go here (P2-256), never a fixed harness/reports/map. */
+  reportDir: string;
   log: (line: string) => void;
 }
 
@@ -85,7 +87,7 @@ export async function runMeshStep(ctx: StepContext, laneBuild: LaneBuild, elevat
       polys: mesh.structures.piers.map((p) => ({ ring: p.ring, fill: '#f2c14e' })),
       lines: mesh.stops.lines.map((l) => ({ a: l.a, b: l.b, stroke: '#ffffff', width: 0.3 })),
     };
-    pictures.push(...(await writePicture(ctx.root, `harness/reports/map/mesh_${plan.id}_${v.id}.png`, meshSvg(mesh.fs, box, `${v.name}: road mesh faces, north up (${plan.id}). Junction surfaces outlined blue (as planned) or red (made or cut by the polygon set); yellow: piers; white: stop lines`, marks, input.strips.length), 2400)));
+    pictures.push(...(await writePicture(ctx.root, reportPicture(ctx.root, ctx.reportDir, `mesh_${plan.id}_${v.id}.png`), meshSvg(mesh.fs, box, `${v.name}: road mesh faces, north up (${plan.id}). Junction surfaces outlined blue (as planned) or red (made or cut by the polygon set); yellow: piers; white: stop lines`, marks, input.strips.length), 2400)));
     log(`[mesh] site ${v.id}: ${site.triangles} triangles, ${w.bytes} bytes, poses ${site.meta.poses.map((p) => p.name).join(', ')}`);
   }
   // the repaired sites, before (raw graph and issues) and after (the mesh)
@@ -95,7 +97,7 @@ export async function runMeshStep(ctx: StepContext, laneBuild: LaneBuild, elevat
     if (!pointInRing(at, ring)) continue;
     const box = { minX: at.x - v.halfM, maxX: at.x + v.halfM, minZ: at.z - v.halfM, maxZ: at.z + v.halfM };
     const marks = { setFaces: mesh.junctions.setFaces, lines: mesh.stops.lines.map((l) => ({ a: l.a, b: l.b, stroke: '#ffffff', width: 0.3 })) };
-    pictures.push(...(await writePicture(ctx.root, `harness/reports/map/repair_${plan.id}_${v.id}.png`, repairSiteSvg(repair.raw, repair.repaired, repair.issues, mesh.fs, marks, input.strips.length, box, `${v.name} (${plan.id}), north up, ${2 * v.halfM} m across`), 3200)));
+    pictures.push(...(await writePicture(ctx.root, reportPicture(ctx.root, ctx.reportDir, `repair_${plan.id}_${v.id}.png`), repairSiteSvg(repair.raw, repair.repaired, repair.issues, mesh.fs, marks, input.strips.length, box, `${v.name} (${plan.id}), north up, ${2 * v.halfM} m across`), 3200)));
   }
   // top views of the junction surfaces at the sites that had the widest ones
   for (const v of JUNCTION_VIEWS) {
@@ -104,7 +106,7 @@ export async function runMeshStep(ctx: StepContext, laneBuild: LaneBuild, elevat
     if (!pointInRing(at, ring)) continue;
     const box = { minX: at.x - v.halfM, maxX: at.x + v.halfM, minZ: at.z - v.halfM, maxZ: at.z + v.halfM };
     const marks = { setFaces: mesh.junctions.setFaces, polys: mesh.structures.piers.map((p) => ({ ring: p.ring, fill: p.portal ? '#ff7a00' : '#f2c14e' })), lines: [] };
-    pictures.push(...(await writePicture(ctx.root, `harness/reports/map/junctions_${plan.id}_${v.id}.png`, meshSvg(mesh.fs, box, `${v.name}: road mesh faces, north up (${plan.id}). Junctions outlined blue (as planned) or red (polygon set); yellow piers, orange portal legs`, marks, input.strips.length), 2400)));
+    pictures.push(...(await writePicture(ctx.root, reportPicture(ctx.root, ctx.reportDir, `junctions_${plan.id}_${v.id}.png`), meshSvg(mesh.fs, box, `${v.name}: road mesh faces, north up (${plan.id}). Junctions outlined blue (as planned) or red (polygon set); yellow piers, orange portal legs`, marks, input.strips.length), 2400)));
   }
   const rec = meshRecord(input, mesh, c, checksMs, ctx.offset, hash, { siteTiles: tiles, pictures });
   const n = rec.counts;
@@ -167,7 +169,7 @@ export async function runTerrainStep(ctx: StepContext, meshed: { input: MeshInpu
     for (const p of site.meta.poses) if (p.kind === 'eye') p.shot = `ground_${v.id}_eye`;
     for (const p of groundPoses(ground, { id: v.id, x: at.x, z: at.z, halfM: v.halfM })) site.meta.poses.push({ ...p, pos: [round(p.pos[0] - o[0]), round(p.pos[1] - o[1]), round(p.pos[2] - o[2])], target: [round(p.target[0] - o[0]), round(p.target[1] - o[1]), round(p.target[2] - o[2])] });
     const w = writeSiteTile(ctx.root, ctx.benchDir, site);
-    files.push(w.tile, w.poses, ...(await writePicture(ctx.root, `harness/reports/map/ground_${plan.id}_${v.id}.png`, groundSvg(ground, box, `${v.name}: ground triangles, north up (${plan.id}). Grey: ground, green: open land, sand: building footprints, blue: water; dark: the road mesh`), 2400)));
+    files.push(w.tile, w.poses, ...(await writePicture(ctx.root, reportPicture(ctx.root, ctx.reportDir, `ground_${plan.id}_${v.id}.png`), groundSvg(ground, box, `${v.name}: ground triangles, north up (${plan.id}). Grey: ground, green: open land, sand: building footprints, blue: water; dark: the road mesh`), 2400)));
     log(`[terrain] site ${v.id}: ${site.triangles} triangles, ${w.bytes} bytes, poses ${site.meta.poses.map((p) => p.name).join(', ')}`);
   }
   const rec = terrainRecord(ground, c, checksMs, hash, { files });
