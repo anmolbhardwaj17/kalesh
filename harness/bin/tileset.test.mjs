@@ -167,4 +167,9 @@ describe('the frame tile set of the grey test (P2-206)', () => {
     expect(playArgs(['--resolution', '1280x720', '--spawn=cp_inner_circle'])).toEqual({ engine: ['--resolution', '1280x720'], game: ['--spawn=cp_inner_circle', '--lead=meera'], grey: false });
     expect(playArgs(['--quit-after', '60', '--', '--grey', '--mute'])).toEqual({ engine: ['--quit-after', '60'], game: ['--grey', '--mute'], grey: true });
   });
+
+  it('P2-289: a --lead and a --vehicle given on the play command win over the owner start and go to the game', () => {
+    expect(playArgs(['--lead=danny', '--vehicle=auto'])).toEqual({ engine: [], game: ['--lead=danny', '--vehicle=auto', '--spawn=chandni_bollards_nsm'], grey: false });
+    expect(playArgs(['--', '--spawn=cp_auto_stand', '--lead=bittu'])).toEqual({ engine: [], game: ['--spawn=cp_auto_stand', '--lead=bittu'], grey: false });
+  });
 });

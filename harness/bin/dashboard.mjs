@@ -17,7 +17,7 @@ import { mainRootOf, liveLanes, resolveLaneFile } from './livelanes.mjs';
 import { signoffStates } from './signoffs.mjs';
 import { loadStages, stagePanels } from './stages.mjs';
 import { scriptIds, milestoneCounts, isRequired, loadMilestones } from './milestoneset.mjs';
-import { readCopies, COPY_ROOT, PLAY_COMMAND } from './playcopy.mjs';
+import { readCopies, COPY_ROOT, PLAY_COMMAND, PLAY_CHOICES } from './playcopy.mjs';
 import { HEALTH_FILE, mapHealth } from './maphealth.mjs';
 import { dashboardZones } from './zones.mjs';
 import { inspectorHandler } from '../../tools/inspector/server.mjs';
@@ -343,7 +343,7 @@ function playInfo() {
   const c = readCopies()[0];
   let building = false;
   try { const pid = Number(fs.readFileSync(path.join(COPY_ROOT, '.lock'), 'utf8')); process.kill(pid, 0); building = true; } catch { /* idle */ }
-  return { sha: c?.sha || null, subject: c?.subject || null, builtAt: c?.builtAt || null, building, command: PLAY_COMMAND };
+  return { sha: c?.sha || null, subject: c?.subject || null, builtAt: c?.builtAt || null, building, command: PLAY_COMMAND, choices: PLAY_CHOICES };
 }
 
 function serveFile(res, roots, rel, cache = 'no-store') {
@@ -454,7 +454,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && (p === '/play' || p.startsWith('/play/'))) {
       // P0-027: the game is Godot, so there is no page to open. /play/ (old bookmarks) says how to run the newest verified build.
       const c = readCopies()[0];
-      const body = `<!doctype html><meta charset="utf-8"><title>Play</title><body style="background:#111;color:#e8e6e1;font:16px/1.5 -apple-system,'SF Pro Text',system-ui,sans-serif;max-width:560px;margin:12vh auto;padding:0 20px"><h1 style="font-weight:600;font-size:22px">Play the latest verified build</h1><p>The game runs in Godot, not in the browser. Open a terminal in the project folder and run:</p><pre style="background:#1b1b1b;border:1px solid #2c2c2c;border-radius:8px;padding:12px 14px;font-size:15px">${PLAY_COMMAND}</pre><p style="color:#9a968e">${c ? `Current copy: ${c.sha} (${String(c.subject || '').replace(/[<&]/g, '')}).` : 'No copy yet: the command builds one from the newest verified commit.'}</p>`;
+      const body = `<!doctype html><meta charset="utf-8"><title>Play</title><body style="background:#111;color:#e8e6e1;font:16px/1.5 -apple-system,'SF Pro Text',system-ui,sans-serif;max-width:560px;margin:12vh auto;padding:0 20px"><h1 style="font-weight:600;font-size:22px">Play the latest verified build</h1><p>The game runs in Godot, not in the browser. Open a terminal in the project folder and run:</p><pre style="background:#1b1b1b;border:1px solid #2c2c2c;border-radius:8px;padding:12px 14px;font-size:15px">${PLAY_COMMAND}</pre><p>It starts as Meera in a car. Other starts (P2-289):</p>${PLAY_CHOICES.slice(1).map((x) => `<p style="margin:4px 0">${x.label}:</p><pre style="background:#1b1b1b;border:1px solid #2c2c2c;border-radius:8px;padding:8px 14px;font-size:14px;margin:0 0 10px">${x.command}</pre>`).join('')}<p style="color:#9a968e">${c ? `Current copy: ${c.sha} (${String(c.subject || '').replace(/[<&]/g, '')}).` : 'No copy yet: the command builds one from the newest verified commit.'}</p>`;
       return send(res, 200, body, 'text/html; charset=utf-8');
     }
     if (req.method === 'POST' && p === '/api/play') {

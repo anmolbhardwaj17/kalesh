@@ -757,6 +757,19 @@
       "_note": "P2-063. The three lead models in a real street at player height (full pilot tiles, spawn pin chandni_chowk_east, default look): out of the auto with F, a few steps along Chandni Chowk, then each lead in turn (foot('dress')) from the on-foot play camera and from 2.2 m in front at eye height, sim held. Checks each is drawn on its own model. Shots lead_<id>_street_play and lead_<id>_street_close, laid out by harness/bin/leadsheet.mjs. Lockstep."
     },
     {
+      "name": "lead_play_start",
+      "query": "spawn=chandni_bollards_nsm&lead=meera&time=15",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/lead_play_start.js",
+          "timeout": 300000,
+          "data": "harness/data/fixtures/city_routes.json"
+        }
+      ],
+      "_note": "P2-289. The owner's Play start (playcopy.mjs PLAY_START: --spawn=chandni_bollards_nsm --lead=meera), input only: the player starts as Meera in a car at the pin (state().player.lead meera, vehicle car), drives about 50 m down Netaji Subhash Marg (route chandni_bollards), stops and gets out with F, and is Meera on foot on her own model. Shots play_start_car (chase camera at the pin) and play_start_out (on-foot play camera); then, staging for the eye (foot('dress'), timeOfDay, sim held), each lead from 2 m in front at 15:00 and 22:00, lead_<id>_2m_<day|night>. `node harness/bin/leadsheet.mjs --play --draw` lays them out beside the portraits as harness/reports/leads/play_start.png. Lockstep."
+    },
+    {
       "name": "city_landmark_pins",
       "query": "style=none",
       "steps": [
