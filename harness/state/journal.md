@@ -2089,3 +2089,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 06:29 mentor message mmwmuet6q handled (triage answer): Two builders work on separate things at once (for example a district kit and a mission, or props and a check); about a third faster, not double, because of shared checks, one machine and reviews.
 - 2026-11-19 06:31 replan RP-23 from note mmwmuh4uc: applied: One builder plus one verifier stays; two builders next week on the owner's word
 - 2026-11-19 06:31 mentor message mmwmuh4uc handled (triage direction): Noted: one builder and one verifier stays; two builders only when you say so next week.
+- 2026-11-19 06:33 mentor message mmwmuj1x8 handled (triage answer): Feasible: a separate prop factory machine fed by the asset library, gated by intake and a strong critic; cheap or free models can build, but the critic should stay strong. Details in the terminal; nothing changed.
