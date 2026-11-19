@@ -52,3 +52,7 @@ Input for the area pass P2-021 (and the hero roads P2-016). Pictures: `india_gat
 | 8 | No crowds, families or security on the lawns at evening | all | P2-013, P2-055 |
 
 Matched: the hexagon plan, India Gate and the canopy as landmarks, big lawns, the axis.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `india_gate_kartavya_path_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).

@@ -122,3 +122,7 @@ Matched: the ring plan and block count, two storeys, the colonnade with round co
 4. Shopfront glass and lit interiors, then the CP sign mix (section 9).
 5. Metro gate kiosks, Palika plaza and stair heads, bus stops.
 6. Courtyards, rooftop clutter and end pavilions.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `cp_inner_circle_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).

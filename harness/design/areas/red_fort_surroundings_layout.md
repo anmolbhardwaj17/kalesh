@@ -47,3 +47,7 @@ Input for the area pass P2-023. Pictures: `red_fort_surroundings_layout_top.jpg`
 | 7 | The open Lal Qila ground has no event structures or worn earth patches | street 1 | P2-023 (low priority) |
 
 Matched: the fort wall and Lahori Gate (hero landmark), the moat line, lawns west of the wall.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `red_fort_surroundings_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).

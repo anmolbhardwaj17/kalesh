@@ -1,0 +1,15 @@
+{
+ "_doc": "Checkable facts of the layout study jantar_mantar_layout.md (P2-147; format: harness/design/areas/LAYOUT_SUMMARY.md 'Checkable facts'). A fact is one line of the study, or an owner correction, that a script can check inside the drawn area `area` (harness/data/areas/areas.geojson). `zones`: the block zones of the final map (harness/data/zones.json) the study covers; task.mjs start reads them (harness/bin/studygate.mjs). `check`: one of the kinds of tools/bake/areas/zonefit.ts (only_kits, no_types, max_floors, no_props, only_species, no_species), run by the bake (ZONE-02), the plot pass and the vegetation pass; null: the fact is listed and waits for a check of its own, `needs` says which. Backfilled 2026-11-19 with every check null: a check is armed only after a rebake measures it clean.",
+ "area": "jantar_mantar",
+ "study": "harness/design/areas/jantar_mantar_layout.md",
+ "zones": ["CP-06"],
+ "facts": [
+  {"id": "instruments_only", "text": "The observatory is a walled garden with the instruments only (Samrat Yantra, Jai Prakash Yantras, Ram Yantras, Misra Yantra) in red-ochre and pink plaster with white edges; no buildings inside", "source": "Plan [1] to [5]; Blocks and floors (C10 2019, C11 2020, C14 2021, C16 2023)", "check": null, "needs": "no building footprint in the observatory ring other than the instruments (a landmark check)"},
+  {"id": "railing_and_gate", "text": "The observatory sits behind a railing and lawn, with the entry and ticket gate at its north end", "source": "Plan [5]; Setbacks and frontages", "check": null, "needs": "a plot edge check round the observatory"},
+  {"id": "no_shop_boards", "text": "No shop boards except at Mohan Singh Place: offices, hotels, churches and the temple carry name letters and official boards", "source": "Blocks and floors; Signage and shopfront style", "check": null, "needs": "a sign kind check"},
+  {"id": "sansad_marg_walls", "text": "Sansad Marg: compound walls and gates and red sandstone walls along the road, buildings 10 to 30 m back", "source": "Setbacks and frontages (C2 to C8, 2022)", "check": null, "needs": "a setback and plot edge check"},
+  {"id": "taxis_parked", "text": "Taxis parked nose to tail along Sansad Marg", "source": "Parking", "check": null, "needs": "a parked-vehicle check"},
+  {"id": "protest_site", "text": "Jantar Mantar Road holds the protest site: barricades, tents, a small stage, banners and police buses", "source": "Kiosks, vendors, entrances [7][8] (C9 2026-07-21)", "check": null, "needs": "a prop check on Jantar Mantar Road"},
+  {"id": "lutyens_canopy", "text": "Dense Lutyens tree canopy over the avenues and the bungalow compounds", "source": "Open space and trees [21]", "check": null, "needs": "a tree density check"}
+ ]
+}

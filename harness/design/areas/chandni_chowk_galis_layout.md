@@ -39,3 +39,7 @@ Input for the area pass P2-023. Pictures: `chandni_chowk_galis_layout_top.jpg` (
 | 6 | No porters, scooters, rickshaws or crowds | all | P2-055 |
 
 Matched: narrow lanes with 3 to 5 storey shop-houses, balconies and grilles, painted boards and notices, Jama Masjid placed.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `chandni_chowk_galis_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).

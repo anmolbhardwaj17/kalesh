@@ -2,6 +2,7 @@
  "_doc": "Checkable facts of the layout study india_gate_kartavya_path_layout.md (P2-121, format for P2-147). A fact is one line of the study, or an owner correction, as something a script can check inside the drawn area's outline (harness/data/areas/areas.geojson id `area`). check kinds (tools/bake/areas/zonefit.ts): only_kits (every building's kit is one of `kits`), no_types (no building of these types), max_floors, no_props (no plot piece of these kinds), only_species and no_species (trees). check null: the fact is listed and waits for a check of its own. The bake checks the building facts (invariant ZONE-02), the plot pass the prop facts, the vegetation pass the tree facts.",
  "area": "india_gate_kartavya_path",
  "study": "harness/design/areas/india_gate_kartavya_path_layout.md",
+ "zones": ["RL-01", "RL-H1"],
  "facts": [
   { "id": "no_shops", "text": "No shops on the axis: buildings are government and institutional, nothing is a shop front", "source": "Blocks and floors; owner 2026-11-15: no commercial or residential building kits in the precinct", "check": { "kind": "only_kits", "kits": ["lutyens"] } },
   { "id": "low_buildings", "text": "What stands in the precinct is one to three storeys", "source": "Blocks and floors; owner 2026-11-15: a toilet or a guard room in a pale Lutyens or Central Vista style", "check": { "kind": "max_floors", "floors": 3 } },

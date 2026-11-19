@@ -1,0 +1,14 @@
+{
+ "_doc": "Checkable facts of the layout study chandni_chowk_galis_layout.md (P2-147; format: harness/design/areas/LAYOUT_SUMMARY.md 'Checkable facts'). A fact is one line of the study, or an owner correction, that a script can check inside the drawn area `area` (harness/data/areas/areas.geojson). `zones`: the block zones of the final map (harness/data/zones.json) the study covers; task.mjs start reads them (harness/bin/studygate.mjs). `check`: one of the kinds of tools/bake/areas/zonefit.ts (only_kits, no_types, max_floors, no_props, only_species, no_species), run by the bake (ZONE-02), the plot pass and the vegetation pass; null: the fact is listed and waits for a check of its own, `needs` says which. Backfilled 2026-11-19 with every check null: a check is armed only after a rebake measures it clean.",
+ "area": "chandni_chowk_galis",
+ "study": "harness/design/areas/chandni_chowk_galis_layout.md",
+ "zones": ["PD-05", "PD-06", "PD-07"],
+ "facts": [
+  {"id": "narrow_no_footpath", "text": "Lanes of 2 to 4 m in the galis (6 to 10 m on Chawri Bazar and Nai Sarak) with no footpath and no kerb: shop platforms and stacked goods take the edge", "source": "Setbacks and frontages [10] (C9, C10, C13)", "check": null, "needs": "a lane width and kerb check (the map is signed)"},
+  {"id": "no_car_parking", "text": "No car parking in the lanes: two-wheelers against walls and in gali mouths, handcarts overnight", "source": "Parking", "check": null, "needs": "a parked-vehicle check"},
+  {"id": "dense_courtyards", "text": "A dense 3 to 5 storey fabric with courtyard blocks (havelis and katras) round light wells", "source": "Plan [9]", "check": null, "needs": "max_floors 5 (armed after a rebake) and a courtyard check"},
+  {"id": "almost_no_trees", "text": "Almost no open space or trees: a few trees in courtyards and at Jama Masjid", "source": "Open space and trees", "check": null, "needs": "a tree count check"},
+  {"id": "signs_in_bazaar_lanes", "text": "Signs climb only in the bazaar lanes: old painted tin and wood boards, wall lettering with arrows, paper notices, the heaviest wear", "source": "Blocks and floors; Signage and shopfront style (signboards.md, owner signboards/03)", "check": null, "needs": "a sign placement check per lane kind"},
+  {"id": "homes_above", "text": "Upper floors are homes, workshops and godowns with balconies, grilles, clothes lines, water tanks and plants on the roofs", "source": "Blocks and floors [8]", "check": null, "needs": "an upper floor module check"}
+ ]
+}

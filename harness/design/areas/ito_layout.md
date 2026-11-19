@@ -41,3 +41,7 @@ Note: the area polygon covers Vikas Marg from the ITO crossing [1] east to the R
 | 5 | No bus stops, buses or commuters | streets | P2-036, P2-055 |
 
 Matched: the divided Vikas Marg with median and lamps, the Ring Road crossing, the rail line, office scale towers.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `ito_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).

@@ -18,6 +18,7 @@ import { PARTIAL, LANES, laneOf, isLookWork, checkMark, partialsWaitingOn, debtL
 import { phaseIndex, activePhase, computeNext } from './queue.mjs';
 import { TRIAGE, KINDS as TRIAGE_KINDS, TRIAGE_FROM, ACK_USAGE, unknownAckFlags, triageRequired, planTriage, emptyReplan, openReplan, closeReplan } from './triage.mjs';
 import { stringifyRegistry } from './rules_lib.mjs';
+import { studyGate, loadStudyContext } from './studygate.mjs';
 
 const HELP = `Harness task CLI
 
@@ -35,11 +36,16 @@ const HELP = `Harness task CLI
                                   (harness/data/brief_digest.json over rules.json, hard cap), the acceptance template lines it
                                   lacks, target frames, READ_MAP and knowledge lines of its area, the mode lines, and a stamp
                                   line. Paste it unchanged as the agent prompt (harness/bin/briefcheck.mjs checks the stamp)
-  start <id> [--approach "..."] [--force-deps "reason"]
+  start <id> [--approach "..."] [--force-deps "reason"] [--zone <ids>] [--force-study "reason"]
                                   Mark doing (attempts += 1). Refused while a dependency is not done, skipped or partial
                                   (P2-130); --force-deps "reason" overrides it (journaled, shown on the dashboard). After a
                                   failed round on a look, area or prop task, --approach "..." is required and must name a
-                                  different asset source or technique from the earlier rounds (tooling tasks are not held to it)
+                                  different asset source or technique from the earlier rounds (tooling tasks are not held to it).
+                                  P2-147: an area or landmark task (by type) is refused unless each of its zones (--zone, a comma
+                                  list of block zone ids like PD-01 or drawn area ids, kept on the task; else the ids in its title)
+                                  has a layout study with its facts file, a blueprint and target frames for every light
+                                  (node harness/bin/studygate.mjs status shows what each zone lacks); --force-study "reason"
+                                  overrides it (recorded, journaled). A wrong flag prints this line and exits 2
   done <id> --summary "..." [--force-deps "reason"]
                                   Mark done, journal it (on a partial task: closes the partial). Same dependency rule as start
   deps-report                     Tasks closed (done or partial) while a dependency was still open, and tasks forced with --force-deps
@@ -109,11 +115,22 @@ const HELP = `Harness task CLI
 const args = parseArgs(process.argv.slice(2), { repeat: ['accept', 'accept-add', 'exit', 'exit-add'], booleans: ['legacy', 'force'] });
 const cmd = args._[0];
 
+// P2-147: the flags `start` reads; any other flag prints the start usage and exits 2 before the state is opened.
+const START_FLAGS = ['approach', 'force-deps', 'zone', 'force-study'];
+const startUsage = () => { const l = HELP.split('\n'); const s = l.findIndex((x) => x.startsWith('  start ')); let e = s + 1; while (e < l.length && !/^  \S/.test(l[e])) e++; return l.slice(s, e).join('\n'); };
+const startUsageError = () => {
+  if (cmd !== 'start') return null;
+  const bad = [...Object.keys(args).filter((k) => k !== '_' && k !== 'help' && !START_FLAGS.includes(k)).map((k) => `--${k}`), ...args._.slice(2).map(String)];
+  if (bad.length) return { exit: 2, text: `start: unknown ${bad.join(' ')}\n${startUsage()}` };
+  if (args.help !== undefined) return { exit: 0, text: startUsage() };
+  if (args._[1] === undefined) return { exit: 2, text: `start: which task?\n${startUsage()}` };
+  return null;
+};
 // P2-114: every command that writes state runs as one state write: lock the state tree, sync it to main, change the files
 // there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
 // the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
 const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials', 'deps-report', 'stages', 'brief']);
-const readOnlyCmd = () => READ_ONLY.has(cmd) || ((cmd === 'promise' || cmd === 'replan') && (args._[1] === undefined || args._[1] === 'list')) || (cmd === 'inbox-ack' && (args.help === true || args._[1] === '--help' || unknownAckFlags(args).length > 0));
+const readOnlyCmd = () => READ_ONLY.has(cmd) || ((cmd === 'promise' || cmd === 'replan') && (args._[1] === undefined || args._[1] === 'list')) || (cmd === 'inbox-ack' && (args.help === true || args._[1] === '--help' || unknownAckFlags(args).length > 0)) || startUsageError() !== null;
 let stateOpen = false;
 function landState(ok = true) {
   if (!stateOpen) return;
@@ -363,16 +380,27 @@ switch (cmd) {
   case 'show': { const b = loadBacklog(); const t = taskById(b, args._[1]); print(JSON.stringify({ ...t, lane: t.lane ?? `${laneOf(t)} (inferred)`, look: t.look ?? `${isLookWork(t)} (inferred)` }, null, 2)); break; }
 
   case 'start': {
+    const usageErr = startUsageError();
+    if (usageErr) { (usageErr.exit ? console.error : print)(usageErr.text); process.exit(usageErr.exit); }
     const b = loadBacklog(); const t = taskById(b, args._[1]);
     const forced = checkDeps(b, t, 'start');
     // P2-130: after a failed round on look, area or prop work the next start names a different approach.
     const ap = approachCheck(t, args.approach);
     if (ap.error) { console.error(ap.error); process.exit(1); }
+    // P2-147: an area or landmark task starts only in zones with a layout study (and its facts), a blueprint and target frames.
+    const sg = studyGate(t, loadStudyContext(ROOT), { zone: args.zone, force: args['force-study'] });
+    if (sg.error) { console.error(sg.error); process.exit(sg.exit); }
     t.status = 'doing'; t.attempts = (t.attempts || 0) + 1; t.started = nowISO();
     if (ap.approach) t.approaches = [...(t.approaches || []), { attempt: t.attempts, approach: ap.approach, at: nowISO() }];
+    if (typeof args.zone === 'string') t.zones = sg.gated ? sg.zones : [...new Set(args.zone.split(',').map((x) => x.trim()).filter(Boolean))];
+    if (sg.forced) {
+      t.forcedStudy = [...(t.forcedStudy || []), { at: nowISO(), attempt: t.attempts, ...sg.forced }];
+      t.notes = [...(t.notes || []), `start forced without a complete layout study (${sg.forced.missing.slice(0, 3).join('; ')}): ${sg.forced.reason}`];
+    }
     saveBacklog(b); saveState({ currentTask: t.id });
-    appendJournal(`[${t.id}] start (attempt ${t.attempts}): ${t.title}${ap.approach ? ` [approach: ${ap.approach}]` : ''}${forced ? ` [FORCED over open deps ${forced.deps.join(', ')}: ${forced.reason}]` : ''}`);
-    print(`started ${t.id} (attempt ${t.attempts})${ap.approach ? `, approach: ${ap.approach}` : ''}${forced ? ` (FORCED over open deps: ${forced.deps.join(', ')})` : ''}`); break;
+    const studyNote = sg.forced ? ` [FORCED without a complete layout study (${sg.forced.zones.join(', ') || 'no zone'}): ${sg.forced.reason}]` : sg.gated ? ` [zones ${sg.zones.join(', ')}: layout study, blueprint and target frames ready]` : '';
+    appendJournal(`[${t.id}] start (attempt ${t.attempts}): ${t.title}${ap.approach ? ` [approach: ${ap.approach}]` : ''}${forced ? ` [FORCED over open deps ${forced.deps.join(', ')}: ${forced.reason}]` : ''}${studyNote}`);
+    print(`started ${t.id} (attempt ${t.attempts})${ap.approach ? `, approach: ${ap.approach}` : ''}${forced ? ` (FORCED over open deps: ${forced.deps.join(', ')})` : ''}${sg.forced ? ` (FORCED without a complete layout study: ${sg.forced.missing.length} missing)` : sg.gated ? ` (zones ${sg.zones.join(', ')} ready)` : ''}`); break;
   }
 
   case 'done': {

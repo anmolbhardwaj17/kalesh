@@ -36,3 +36,7 @@ Input for the area pass P2-020. Pictures: `jantar_mantar_layout_top.jpg` (Esri W
 | 5 | No taxis parked on Sansad Marg | streets | P2-055 |
 
 Matched: the road plan, office towers round it, the observatory placed in a lawn.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `jantar_mantar_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).

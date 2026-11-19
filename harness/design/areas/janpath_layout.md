@@ -42,3 +42,7 @@ Input for the area pass P2-020 and the hero roads P2-016. Pictures: `janpath_lay
 | 5 | The Imperial and the hotels have no lawns or compound walls | top view | P2-038, P2-020 |
 
 Matched: the straight north-south road, the divided upper part, office and hotel blocks set along it.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `janpath_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).
