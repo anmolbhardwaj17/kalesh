@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T23:27:03.139Z",
+  "updated": "2026-11-19T23:34:28.976Z",
   "phases": [
     {
       "id": "P0",
@@ -13652,7 +13652,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "playcopy.mjs already passes --lead=meera and --spawn=chandni_bollards_nsm on the Play button (PLAY_START, 2026-11-20); the game must read --lead and put that lead in the car at the pin."
@@ -13660,7 +13660,10 @@
       "created": "2026-11-19T22:11:54.550Z",
       "type": "system",
       "order": 10,
-      "started": "2026-11-19T22:41:19.457Z"
+      "started": "2026-11-19T22:41:19.457Z",
+      "done": "2026-11-19T23:34:28.951Z",
+      "summary": "Owner's new Bittu, Meera, Danny models rebuilt into the game (lead scenes and Mixamo clip sets, A-pose rest kept, heights 1.72, 1.64, 1.78 m; Danny's 28-bone rig works). --lead and --vehicle game args; the Play button starts as Meera in a car at chandni_bollards_nsm; play choices on the dashboard. Verifier PASS at e2d1c31d: lead_play_start 1/1 with 0 console errors, real-input drive 84 m and exit as Meera, own side and back shots fine. Gait metrics slightly over limits (Bittu walk slide 5.39 percent vs 5, sprint rate 1.163 vs 1.15; foot_feel jerk 0.1717 vs 0.17) and the hidden seated driver are P2-291.",
+      "commit": "77971676"
     },
     {
       "id": "P2-290",
