@@ -2369,3 +2369,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:22 [P3-001] done: P3 planned (Fable run 1): 35 open tasks, build order in four steps, pure-logic cores (traffic decision with Delhi signals and countdown, save and money, police and wanted, combat brain, pedestrian nav, mission framework) can run early; in-city work after P2-165. Signal numbers per the owner's 20 Nov note. plan file harness/state/plan_P3.json.
 - 2026-11-20 04:22 [P3-017] model: opus
 - 2026-11-20 04:22 [P3-018] model: opus
+- 2026-11-20 04:22 [P3-019] model: opus
