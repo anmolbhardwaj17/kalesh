@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:19:44.358Z",
+  "updated": "2026-11-19T22:19:53.502Z",
   "phases": [
     {
       "id": "P0",
@@ -3218,7 +3218,8 @@
         "REPLAN 2026-11-16, final map: the P3 plan must (1) grow the grey box traffic of P2-203 and the golden street life of P2-161 and P2-162 into the traffic and crowd systems, not start again; (2) read lanes, one-way sense, access and closures from the frame stage (P2-213); (3) size hubs and mission sets from the block data and build on the interior kit seed P3-014 (map audit M7: a shopfront kit, 12 hubs then 5, 22 sets); (4) drive shutters, crowd level, vendors, lights and traffic mix from the schedule type of each block (M13); (5) put barricades at the real junctions the chase loop test of P2-202 names; (6) keep the travel budget in every mission task (P2-131)."
       ],
       "created": "2026-11-11T12:33:40.827Z",
-      "type": "planner"
+      "type": "planner",
+      "model": "fable"
     },
     {
       "id": "P3-002",

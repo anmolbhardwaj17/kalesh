@@ -2291,3 +2291,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:47 mentor message mmwo40vwy handled (triage direction): Done for the button: Play now starts you in a car on Netaji Subhash Marg by the golden street. It also asks for Meera; the game shows her once P2-289 is built (first free lane). Until then the car comes with the current driver.
 - 2026-11-20 03:49 [P2-161] model: fable
 - 2026-11-20 03:49 [P2-162] model: fable
+- 2026-11-20 03:49 [P3-001] model: fable
