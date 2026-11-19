@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T20:54:21.629Z",
+  "updated": "2026-11-19T20:54:24.955Z",
   "phases": [
     {
       "id": "P0",
@@ -9141,8 +9141,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "Stopped by the owner 2026-11-19 ('stop work wherever it can be stopped safely'). Work saved unverified as b12d2543 on task/P2-159-golden-street-build (pushed): buildings, ground, kerbs and materials built, one pilot rebake done (tiles 099142ac9bcd97 in the main checkout), placement layers pass run. Not done: golden views, quick, report, verifier. Resume: continue from that commit.",
         "attempt 1 failed: Verifier at 0fe83403: the median wall box in harness/data/median_walls.json (north 28.65755) ends about 150 m short of the planned 4.38 to 4.95 km; pd01_south_drive_day shows a plain kerb for the first 60 to 80 m (the owner's complaint view). Also: blank red brick cuboids 10 to 20 m tall beside the road and footpath in pd01_south_drive (identify: fort stand-ins or Lal Mandir; a close-range blocker if reachable), a plain buff wall at 3 m in pd01_chowk_to_fort (P2-047 or not). golden_pd01_audit's 17 items are the P2-275 leftovers: accepted as known until P2-275 (orchestrator)."
@@ -9151,9 +9151,16 @@
       "model": "opus",
       "order": 720,
       "type": "area",
-      "started": "2026-11-19T13:50:23.393Z",
+      "started": "2026-11-19T20:54:24.955Z",
       "zones": [
         "PD-01"
+      ],
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Narrow fix: extend the median wall box to the full planned stretch from the real median ends in the map data (not a lat/lon guess), one rebake, reshoot pd01_south_drive and a heading-north view; identify the red cuboids and the buff wall, fix if they are this task's buildings, else name their task.",
+          "at": "2026-11-19T20:54:24.955Z"
+        }
       ]
     },
     {
