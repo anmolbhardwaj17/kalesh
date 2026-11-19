@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:46:38.941Z",
+  "updated": "2026-11-19T22:47:02.781Z",
   "phases": [
     {
       "id": "P0",
@@ -9236,15 +9236,19 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "P2-115 (vehicles) was parked by the owner 2026-11-19; the current vehicle models are stand-ins here (goal 2026-11-20), so the dep is removed."
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "fable",
       "order": 740,
-      "type": "area"
+      "type": "area",
+      "started": "2026-11-19T22:47:02.781Z",
+      "zones": [
+        "PD-01"
+      ]
     },
     {
       "id": "P2-162",
