@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T14:14:02.638Z",
+  "updated": "2026-11-19T14:14:06.860Z",
   "phases": [
     {
       "id": "P0",
@@ -7686,7 +7686,7 @@
       "id": "P2-115",
       "phase": "P2",
       "title": "Vehicle parts spec and intake check",
-      "desc": "Makeshift today: vehicles come in as single crushed meshes. Write harness/design/VEHICLE_SPEC.md (triangle budgets per role, named parts with pivots: body, four wheels at hub pivots, brake discs, steering wheel, doors if opening, light parts; materials: clear-coat paint, glass, chrome, rubber, interior, emissive lamps; LODs; scale and axes; texture sizes) and an intake check in tools/vehicles that rejects a model missing the parts or over budget, so no new vehicle enters the game without it. Model sonnet.  Audit plan 2026-11-15 (S1, S18): this is the vehicle kind contract of the asset library; the check runs inside the general intake gate (P2-150) as its vehicle rules, not as a separate tool. Golden street traffic (P2-161) uses only vehicles that pass it.",
+      "desc": "Makeshift today: vehicles come in as single crushed meshes. Write harness/design/VEHICLE_SPEC.md (triangle budgets per role, named parts with pivots: body, four wheels at hub pivots, brake discs, steering wheel, doors if opening, light parts; materials: clear-coat paint, glass, chrome, rubber, interior, emissive lamps; LODs; scale and axes; texture sizes) and an intake check in tools/vehicles that rejects a model missing the parts or over budget, so no new vehicle enters the game without it. Model sonnet.  Audit plan 2026-11-15 (S1, S18): this is the vehicle kind contract of the asset library; the check runs inside the general intake gate (P2-150) as its vehicle rules, not as a separate tool. Golden street traffic (P2-161) uses only vehicles that pass it. Owner 2026-11-19: vehicles are not finalized. Write the spec and the intake check only; running the owner's models through it is a report, not a gate, and nothing on the golden street waits for it. Parked: after the owner's vehicles are final.",
       "accept": [
         "VEHICLE_SPEC.md written; intake check rejects a single-mesh car and accepts a parted test model (test)",
         "tools/assets/intake.mjs --kind vehicle applies the parts spec and writes its report to harness/reports/intake/",
