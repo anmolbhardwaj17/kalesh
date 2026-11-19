@@ -1540,3 +1540,7 @@ By: builder P2-155 round 3.
 
 - 2026-11-19: P2-076 after round 4 (Anmol: "if it doesn't work, we can mark it as deferred with the root causes and all and continue working on rest of the stuff. No need to stop and ask me."). If round 4 misses zero flicker, the verified checks and fixes are merged, the remainder gets a DEFERRED.md row with its root causes and a fix task, and the golden street work continues without asking.
 - 2026-11-19: Fix rounds test in one area, not the whole map (Anmol: "Just make this fix, man. And test in one certain area, not the entire thing. We are wasting so much time."). A builder checks its fix on the views of the area the work is for (now the golden street, PD-01) plus the view that showed the fault; whole-map scans, whole rebakes and full runs wait for the phase gate. P2-076 round 4 was told mid-run.
+
+- 2026-11-19: Two builders plus one verifier from now (Anmol: "I feel we can work on two tasks at a time. That means two builders. And verifier. We can proceed with it. I have figured out a way to get more Claude tokens. But that will come later. Let's speed up."). Main checkout and .worktrees/lane2, each task on its own branch and PR; tasks must not share files or systems; bakes and heavy checks still one at a time through the heavy lock.
+Why: owner's call on speed and usage.
+By: orchestrator.
