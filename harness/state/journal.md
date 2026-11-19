@@ -2315,3 +2315,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:15 added 28 tasks: P3-016, P3-017, P3-018, P3-019, P3-020, P3-021, P3-022, P3-023, P3-024, P3-025, P3-026, P3-027, P3-028, P3-029, P3-030, P3-031, P3-032, P3-033, P3-034, P3-035, P3-036, P3-037, P3-038, P3-039, P3-040, P3-041, P4-007, P5-001
 - 2026-11-20 04:16 [P3-002] edited: title, desc+, accept
 - 2026-11-20 04:16 [P3-002] deps now: P3-001, P1-003, P2-165
+- 2026-11-20 04:16 [P3-002] moved P3 -> P3, priority 2
