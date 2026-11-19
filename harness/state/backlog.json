@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:11:54.551Z",
+  "updated": "2026-11-19T22:17:41.787Z",
   "phases": [
     {
       "id": "P0",
@@ -13581,7 +13581,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "playcopy.mjs already passes --lead=meera and --spawn=chandni_bollards_nsm on the Play button (PLAY_START, 2026-11-20); the game must read --lead and put that lead in the car at the pin."
+      ],
       "created": "2026-11-19T22:11:54.550Z",
       "type": "system"
     }
