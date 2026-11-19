@@ -2090,3 +2090,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 06:31 replan RP-23 from note mmwmuh4uc: applied: One builder plus one verifier stays; two builders next week on the owner's word
 - 2026-11-19 06:31 mentor message mmwmuh4uc handled (triage direction): Noted: one builder and one verifier stays; two builders only when you say so next week.
 - 2026-11-19 06:33 mentor message mmwmuj1x8 handled (triage answer): Feasible: a separate prop factory machine fed by the asset library, gated by intake and a strong critic; cheap or free models can build, but the critic should stay strong. Details in the terminal; nothing changed.
+- 2026-11-19 06:34 mentor message mmwmulkhf handled (triage answer): The Predator can run Godot for a prop factory; a mid-tier cloud model like Sonnet can build simple and medium props with recipes and a strong critic; a free local model on that 6 GB card cannot reach the bar.
