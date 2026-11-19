@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T14:14:06.860Z",
+  "updated": "2026-11-19T14:14:10.829Z",
   "phases": [
     {
       "id": "P0",
@@ -7702,11 +7702,12 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
       "notes": [
         "From P2-150: the owner's vehicle GLBs fail intake today (no LODs to spec, unmapped veh_body and veh_glass, no collision, texel about 90 px/m): plan a conversion pass; fill VEHICLE_RULES in tools/assets/intake_lib.mjs; wiring game/assets/library/<kind>/ into the game is not built yet.",
-        "From P2-076: the parked vehicle models (alto800, baleno, dzire, auto) have overlapping faces inside one mesh (about 1,000 flickering px in 8 views); the conversion pass must remove them and intake should run the coplanar audit (tools/shimmer/coplanar.mjs) on vehicles."
+        "From P2-076: the parked vehicle models (alto800, baleno, dzire, auto) have overlapping faces inside one mesh (about 1,000 flickering px in 8 views); the conversion pass must remove them and intake should run the coplanar audit (tools/shimmer/coplanar.mjs) on vehicles.",
+        "skipped: Owner 2026-11-19: 'are we checking vehicles also, because they are not finalized right now'. Parked until the owner's vehicles are final; P2-161 uses the current models as stand-ins, the judge marks vehicle looks as later. Row in DEFERRED.md."
       ],
       "created": "2026-11-15T12:28:32.129Z",
       "model": "sonnet",

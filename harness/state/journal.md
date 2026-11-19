@@ -2175,3 +2175,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 19:43 [P2-161] deps now: P2-159
 - 2026-11-19 19:44 [P2-165] edited: desc+
 - 2026-11-19 19:44 [P2-115] edited: desc+
+- 2026-11-19 19:44 [P2-115] skipped: Owner 2026-11-19: 'are we checking vehicles also, because they are not finalized right now'. Parked until the owner's vehicles are final; P2-161 uses the current models as stand-ins, the judge marks vehicle looks as later. Row in DEFERRED.md.
