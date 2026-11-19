@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:49:57.131Z",
+  "updated": "2026-11-19T22:50:00.226Z",
   "phases": [
     {
       "id": "P0",
@@ -3333,7 +3333,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "REPLAN 2026-11-16, final map: M01 runs on the golden route (PD-01 Red Fort crossing, PD-10 hail, the gali of Kagazi Bazaar PD-07, ST-01 Ajmeri Gate forecourt with the right turn of repair T10, on toward CP-05). Its legs are in drive_times.json; leg 2 is 5.6 min on paper and the owner chooses in the grey test whether the hail moves 250 m down Netaji Subhash Marg. M02 CP-01, CP-03, CP-07 (hide-out by the stepwell); M03 IT-01, IT-03 (foot chase in the Kotla ruins); M04 PD-02, PD-05, PD-06, PD-07. Places and names from STAGE3_PLAY.md section 3 and the names registry P2-211."
+        "REPLAN 2026-11-16, final map: M01 runs on the golden route (PD-01 Red Fort crossing, PD-10 hail, the gali of Kagazi Bazaar PD-07, ST-01 Ajmeri Gate forecourt with the right turn of repair T10, on toward CP-05). Its legs are in drive_times.json; leg 2 is 5.6 min on paper and the owner chooses in the grey test whether the hail moves 250 m down Netaji Subhash Marg. M02 CP-01, CP-03, CP-07 (hide-out by the stepwell); M03 IT-01, IT-03 (foot chase in the Kotla ruins); M04 PD-02, PD-05, PD-06, PD-07. Places and names from STAGE3_PLAY.md section 3 and the names registry P2-211.",
+        "P3 plan 2026-11-20 moved or added seeds here; each depends on this task. P3-006 (moving trains: split it, build the pilot's part for M01's 6:10, seed the rest with P7), P3-007 (night look: zone tasks along the M02 route, after P2-166), P3-012 (signature presence of the leads: idles, props, barks, intro shots), P4-007 (the M01 opening scene as the reference cutscene, on the toolkit P3-009). From P3 the slice gets: the mission runner P3-033 with the T01 pattern (P3-041), the fare and passenger code P3-038, the contact's shop of M04 from the interior kit P3-014, working signals and the red light rule (P3-025, P3-031), barricades and the cop's call (P3-032)."
       ],
       "created": "2026-11-11T12:33:40.827Z",
       "type": "planner"
