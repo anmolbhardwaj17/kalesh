@@ -2292,3 +2292,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:49 [P2-161] model: fable
 - 2026-11-20 03:49 [P2-162] model: fable
 - 2026-11-20 03:49 [P3-001] model: fable
+- 2026-11-20 03:50 order set: P2-289
