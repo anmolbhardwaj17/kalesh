@@ -2365,3 +2365,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:21 [P3-005] model: opus
 - 2026-11-20 04:21 [P3-008] model: opus
 - 2026-11-20 04:21 [P3-013] model: opus
+- 2026-11-20 04:21 P3 planned (P3-001): 35 open tasks. Early pure logic, no machine load: P3-016 to P3-021; light slot: P3-022 text, P3-023 cards. All in-city work depends on the golden street gate P2-165; the nav bake P3-024 on P2-213. New to play: proof mission T01 (P3-041). Owner 2026-11-20 signal rule is in P3-020, P3-025 and P3-031.
