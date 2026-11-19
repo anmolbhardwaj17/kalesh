@@ -402,7 +402,12 @@
       "msg": "mmwnz7jul",
       "text": "Add Gurudwara Bangla Sahib (real site by Bangla Sahib Road, west of Connaught Place, inside the pilot) as a landmark: a layout study and dated photos first, then a landmark build (gold dome, white marble, the sarovar, the nishan sahib) under the respect rule (GAME.md: places of worship only where they are, built with care, never a combat arena, no violence there; no mission action inside). Schedule after the golden street sign-off (golden street first mode); a DEFERRED.md row until then.",
       "at": "2026-11-19T20:02:05.213Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T20:33:01.754Z",
+        "by": "planner",
+        "note": "Planned: P2-276 (bake the south-west pilot edge with the Bangla Sahib compound, registry line), P2-277 (study, facts, blueprint, target frames, respect section), P2-279 (hall, dome, chhatris, nishan sahib), P2-280 (sarovar, forecourt, devotees, street edge, quiet ground flag, look-judge). All after P2-165 and P2-166. DEFERRED.md row filled; decisions.md 2026-11-20."
+      }
     },
     {
       "id": "RP-35",
