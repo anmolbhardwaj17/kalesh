@@ -5968,6 +5968,126 @@
       "priority": 1,
       "batch": "B-people crowd",
       "created": "2026-11-19T21:28:00.735Z"
+    },
+    {
+      "id": "portrait_crowd_genz_girl",
+      "kind": "portrait",
+      "intent": "Crowd: modern college girl, 20",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian woman from Delhi, age 20, a modern college student, slim, light brown skin, long straight black hair left open, small hoop earrings; a fitted white crop top under an open oversized light blue denim shirt, high-waisted beige cargo trousers, chunky white sneakers, a small black sling bag, a phone in one hand held away from the body.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_genz_girl.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people young",
+      "created": "2026-11-19T21:29:48.734Z"
+    },
+    {
+      "id": "portrait_crowd_party_girl",
+      "kind": "portrait",
+      "intent": "Crowd: young woman dressed for a night out, 24",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian woman from Delhi, age 24, stylish and confident, dressed for a night out in Hauz Khas, medium brown skin, wavy shoulder-length hair with a few brown highlights, light makeup, gold stud earrings; a fitted black satin slip dress to just above the knee with thin straps, a cropped black leather jacket worn open, block-heel ankle boots, a small chain-strap clutch.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_party_girl.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people young",
+      "created": "2026-11-19T21:29:48.778Z"
+    },
+    {
+      "id": "portrait_crowd_baggy_guy",
+      "kind": "portrait",
+      "intent": "Crowd: young guy in baggy streetwear, 21",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian man from Delhi, age 21, streetwear style, lean, medium brown skin, a messy textured fade haircut, a thin chain and a silver ring; an oversized washed black graphic-free t-shirt, very baggy light blue jeans stacked over chunky sneakers, a bucket hat, wireless earbuds.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_baggy_guy.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people young",
+      "created": "2026-11-19T21:29:48.820Z"
+    },
+    {
+      "id": "portrait_crowd_gym_guy",
+      "kind": "portrait",
+      "intent": "Crowd: young gym guy, 26",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian man from Delhi, age 26, gym-goer, broad shoulders and fit build, warm brown skin, short sides with a neat beard; a tight black athletic t-shirt, grey joggers, white running shoes, a smartwatch, a gym bag on one shoulder.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_gym_guy.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people young",
+      "created": "2026-11-19T21:29:48.861Z"
+    },
+    {
+      "id": "portrait_crowd_kurti_modern",
+      "kind": "portrait",
+      "intent": "Crowd: young working woman, fusion wear, 27",
+      "prompt": "Realistic full body photo of ONE person for a game character 3D model, front view only, camera at chest height straight on, plain light grey background, even soft studio light, no shadow on the background, no text, no logo, only one person in the image. The look of a modern open world game like Watch Dogs 2 or GTA V: grounded, real proportions (about 7.5 heads tall), natural skin and cloth, photoreal, not cartoon. Pose: a relaxed A-pose: standing straight, both arms straight down and out at about 45 degrees from the body, a small bend at the elbows, palms facing down and slightly back, fingers slightly apart, hands well away from the hips, a clear gap of air between the arms and the body, feet shoulder width apart and flat, face to the camera with a calm neutral look. Clothes sit close to the body and do not puff out; shirt and jacket hems hang clearly separate from the trousers. Whole body visible from head to feet with space around it. Portrait format 2:3. The person: an Indian woman from Delhi, age 27, young professional, slim, deep brown skin, black hair in a high ponytail, small nose pin; a short printed kurta over straight black trousers, a light denim jacket on top, white sneakers, a tote bag on one shoulder.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 1024,
+        "h": 1536,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_crowd_kurti_modern.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B-people young",
+      "created": "2026-11-19T21:29:48.904Z"
     }
   ]
 }
