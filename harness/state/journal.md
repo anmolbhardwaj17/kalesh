@@ -2172,3 +2172,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 19:20 [P2-159] start (attempt 1): Golden street build: buildings, ground, kerbs and materials to the target frames [zones PD-01: layout study, blueprint and target frames ready]
 - 2026-11-19 19:38 [P2-270] added: Dashboard shows no agents or live shots: agents.mjs writes harness/state/agents.json, the dashboard reads the state tree copy (type bug)
 - 2026-11-19 19:43 [P2-161] edited: desc+
+- 2026-11-19 19:43 [P2-161] deps now: P2-159
