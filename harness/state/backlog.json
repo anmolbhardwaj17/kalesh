@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-18T23:59:10.215Z",
+  "updated": "2026-11-19T00:32:24.654Z",
   "phases": [
     {
       "id": "P0",
@@ -12464,7 +12464,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-18 saw it: during a props task's npm test, the live builder strip filled with map pictures (graph_pilot, ground_pilot_*, junctions_pilot_*) written by test bakes, hiding the props shots."
@@ -12472,7 +12472,10 @@
       "created": "2026-11-18T08:30:59.562Z",
       "type": "tooling",
       "model": "opus",
-      "started": "2026-11-18T23:51:47.490Z"
+      "started": "2026-11-18T23:51:47.490Z",
+      "done": "2026-11-19T00:32:24.640Z",
+      "summary": "testguard.mjs: npm test fails when a test touches harness/reports/map, inspector or a live-strip picture; test bakes and page tests write to their own folders; rule vf_tests_leave_reports. Before: 48 touched files; after: npm test 2020 and Godot 248 with the guard ok; quick 13/13. PR 198.",
+      "commit": "3df9702b"
     },
     {
       "id": "P2-257",
