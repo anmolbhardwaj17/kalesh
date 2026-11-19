@@ -1,0 +1,166 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-156",
+  "commit": "194709fb",
+  "sha": "194709fb15a387e5b6ed0f057511b0525738aa06",
+  "date": "2026-11-20",
+  "hash": "fefde946d7916a5e",
+  "from": "harness/reports/critic/P2-156_194709fb.md",
+  "imported": "2026-11-19T22:40:28.456Z",
+  "recorded": [
+    "kit_cables",
+    "electric_pole",
+    "billboard_scaffold",
+    "stall_tarp",
+    "dustbin_street",
+    "police_booth"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "kit_cables",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "bundle of four strands with uneven sag, loop and pennant read at 15 m, but the Old Delhi photos show a dense tangle",
+        "size": "pole spacing and sag believable",
+        "material": "dark wire with some sheen, rust on the pole shaft",
+        "wear": "pole has rust and grime, the wires themselves are clean with no tape or dust",
+        "detail": "insulators, hanging loop, pennant and box at the pole read at close range",
+        "mounting": "bundle ends on the arms, sags correctly",
+        "light": "wires vanish at night, no lamp catches them",
+        "game": "reads as an Indian power line, not yet the Chandni Chowk tangle"
+      },
+      "note": "Average 7.31, under 7.5. Refs are Delhi (Netaji Subhash Marg, Old Delhi). Next: a second and third bundle with taps down to a shopfront, taped joints, a kite string and a hanging coil at the head"
+    },
+    {
+      "id": "electric_pole",
+      "scores": {
+        "shape": 7,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 6.5,
+        "mounting": 8,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "pole, box and posters read, but no cross arm or bundle at the head in the close head board, the photo shows a thick tangle",
+        "size": "real height against the figure",
+        "material": "grey concrete with posters, collar worn",
+        "wear": "grime, torn posters, rust at the box",
+        "detail": "close head board shows a box and one black loop only, nothing like the wire clusters and meters in the photo",
+        "mounting": "plinth collar sits on paving, shadow grounded",
+        "light": "night close board dark, lamp nearby only",
+        "game": "reads as an Indian pole but sparse at the top"
+      },
+      "note": "Average 7.19, under 7.5. Refs are Delhi (Street View 05, Old Delhi Bazaar). Next: cross arm with three insulators, a cable bundle coming off it, meter box with tape and cable ends, more posters"
+    },
+    {
+      "id": "billboard_scaffold",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "lattice frame, catwalk, braces and lamp arms read at 15 m",
+        "size": "pole height right against the figure, face a little small",
+        "material": "grey steel, torn flex with cut edge, face reads as a scrap",
+        "wear": "rust streaks and torn flex now, no bird droppings or tape",
+        "detail": "catwalk, bracing and the DARYA flex remnant read in the close head board",
+        "mounting": "base plate sits on paving with bolts",
+        "light": "lamp arms dark at night, no glow on the face",
+        "game": "reads as a roadside hoarding"
+      },
+      "note": "Average 7.25, under 7.5. The sheet photos are Bhagat Singh More in Bishnupur (West Bengal), not Delhi, so they do not count and the Delhi Street View 05 cell is blank. Next: a dated Delhi hoarding photo (Ring Road, Netaji Subhash Marg), then score against it"
+    },
+    {
+      "id": "stall_tarp",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 8,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "bamboo frame, scalloped blue tarp, shirts on a line, folded stack on the table as in the Bangla Sahib photo",
+        "size": "real height against the figure",
+        "material": "bamboo, cotton and tarp all vary, tarp slightly flat",
+        "wear": "tarp is clean with no patches or rope ties, hem not dusty",
+        "detail": "stones at the poles, bulb, shirts, folded stack and guy ropes read at 2 m",
+        "mounting": "poles sit on stones on paving",
+        "light": "night shows the tarp and a lamp bulb",
+        "game": "reads as a pavement stall"
+      },
+      "note": "Average 7.63, passes. Ref is Delhi (Bangla Sahib). Lowest 7: wear"
+    },
+    {
+      "id": "dustbin_street",
+      "scores": {
+        "shape": 8,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 8
+      },
+      "why": {
+        "shape": "moulded twin bin, lids, clasps and wet and dry labels match the MCD bin at Purana Qila",
+        "size": "size near the photo, slightly small against the figure",
+        "material": "moulded plastic with sheen, label print reads",
+        "wear": "clean plastic, a few scuffs, no stains or dust at the base",
+        "detail": "clasps, lid and Hindi and English label read at close",
+        "mounting": "stand feet sit on the paving, small",
+        "light": "night close board dark",
+        "game": "reads as a Delhi twin bin"
+      },
+      "note": "Average 7.5, passes at the line. Ref is Delhi (Purana Qila). Lowest 7: wear and light"
+    },
+    {
+      "id": "police_booth",
+      "scores": {
+        "shape": 8,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7,
+        "game": 8
+      },
+      "why": {
+        "shape": "red upper, blue lower, barred window, sloped roof and sign match the Ajmeri Gate cabin",
+        "size": "real height, a little neat against the figure",
+        "material": "red and blue enamel with rust spots, flat across the red",
+        "wear": "rust speckle on blue, grime at the base, red clean",
+        "detail": "112 plate, Hindi sign, AC unit and barred window read at 2 m, window glass is a flat dark green",
+        "mounting": "plinth sits on paving, shadow grounded",
+        "light": "night dark, lamp nearby does not light it",
+        "game": "reads as a Delhi police booth"
+      },
+      "note": "Average 7.63, passes against the owner Ajmeri Gate photo (Delhi). Lowest 7: light"
+    }
+  ]
+}

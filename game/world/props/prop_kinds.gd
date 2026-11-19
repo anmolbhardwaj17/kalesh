@@ -9,6 +9,7 @@
 ##   BAKE       (P2-264, optional) {lods: [levels], texel: m, scale, cage: m, ao: m, height: m, crease: deg, ground}: those
 ##              levels carry an atlas (UV2) and maps baked from the kind's `high()` build (tools/assets/prop_bake.mjs),
 ##              <kind>_lod<n>_n.png and _m.png beside the model; the game draws them with the LIB_BAKE library surface
+##              (`skip`: slots drawn plain, as a two sided tarp, P2-156)
 ##   CUT        (P2-264, optional) {slot, lods, rect: [x0, y0, x1, y1], t, pattern, px: [w, h], range, round}: that slot
 ##              of those levels is a pierced panel drawn from <kind>_cut.png (tools/assets/prop_cut.mjs) by LIB_CUT
 ##              (the exporter writes it into the model; the intake checks it against the kind's spec)
@@ -24,6 +25,9 @@ const IDS := [
 	"cc_bollard_octagonal", "cc_jaali_screen", "cc_planter_terracotta", "veg_planter_sapling", "cc_median_fence",
 	"veg_median_shrub", "cc_lamp_heritage", "cc_kiosk_sandstone", "bollard_striped", "road_bollard",
 	"plot_barricade", "barricade_water_red", "lamp_street_pole", "wall_railing", "road_sign",
+	# (P2-156) kinds 16 to 30
+	"sign_post", "billboard_scaffold", "traffic_signal", "electric_pole", "electric_box", "kit_cables", "stall_tarp",
+	"tea_stall", "handcart", "dustbin_street", "traffic_cone", "police_booth", "bus_stop", "plot_bench", "parked_moto",
 ]
 
 

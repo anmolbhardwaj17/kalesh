@@ -1,0 +1,29 @@
+{
+  "kind": "traffic_cone",
+  "class": "hard_surface",
+  "original": "traffic_cone.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/traffic_cone/traffic_cone.glb"
+  ],
+  "sha256": "e2bc5c7b34b3e998acaa4599cce1b0129abc3834610e6fc76c75776258a30dc0",
+  "measured": {
+    "tris": [
+      372,
+      160,
+      25
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "plastic_moulded"
+    ],
+    "collision": "convex",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:39:04.135Z",
+  "report": "harness/reports/intake/traffic_cone.json"
+}

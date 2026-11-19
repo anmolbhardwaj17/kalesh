@@ -139,6 +139,7 @@
     "res://render/shaders/lamp_cone.gdshader": "emit_lamp_cone",
     "res://render/shaders/sign_pool.gdshader": "emit_sign_pool",
     "res://render/shaders/glow.gdshader": "emit_glow",
+    "res://world/props/prop_glow.gdshader": "emit_glow",
     "res://render/shaders/glow_window.gdshader": "emit_window",
     "res://render/shaders/haze_b.gdshader": "overlay_haze",
     "res://render/shaders/shimmer.gdshader": "overlay_shimmer"

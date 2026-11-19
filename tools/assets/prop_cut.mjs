@@ -10,6 +10,9 @@
 //                  rosettes in the corners, and between them a field of scrolling vines: interlocking circles whose
 //                  stone runs as curving tendrils round small lens and crescent shaped holes, each tendril carrying a
 //                  leaf; a few centimetres a hole, as many as the photo's.
+//   perforated     punched sheet steel (P2-156 round 2; unused since the owner's 2026-11-20 correction, kept for punched sheet):
+//                  round holes `hole` [diameter, pitch] (metres) on a staggered grid inside each of the CUT's
+//                  `windows` ([x0, y0, x1, y1] in the model's frame, like `rect`), solid sheet round them.
 //   node tools/assets/prop_cut.mjs <pattern> <out.png> [--px 1024,792] [--size 1.06,0.82] [--range 0.02]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -80,7 +83,37 @@ export function chowkFloral(x, y, W, H) {
   return Math.max(s, f);
 }
 
-const PATTERNS = { chowk_floral: chowkFloral };
+/** The signed distance (metres, positive in the sheet) of a perforated panel at (x, y) from the rect's lower left
+ * corner: round holes of `cut.hole` [diameter, pitch] on a staggered (60 degree) grid inside each of `cut.windows`
+ * (the model's frame), a 4 mm rim of whole sheet inside each window's edge. Pure. */
+export function perforated(x, y, W, H, cut) {
+  const [d, pitch] = cut.hole || [0.008, 0.013];
+  const mx = x + cut.rect[0]; const my = y + cut.rect[1];
+  let s = Infinity;
+  for (const [x0, y0, x1, y1] of cut.windows || []) {
+    // outside the window (and its rim): sheet, by the distance to the window
+    const rim = 0.004;
+    const out = Math.max(x0 + rim - mx, mx - (x1 - rim), y0 + rim - my, my - (y1 - rim));
+    if (out > d) { s = Math.min(s, out); continue; }
+    const row = Math.round((my - y0) / (pitch * 0.866));
+    let best = Infinity;
+    for (const r of [row - 1, row, row + 1]) {
+      const cy = y0 + r * pitch * 0.866;
+      const off = (r & 1) ? pitch * 0.5 : 0;
+      const col = Math.round((mx - x0 - off) / pitch);
+      for (const c of [col - 1, col, col + 1]) {
+        const cx = x0 + off + c * pitch;
+        // only whole holes inside the rim
+        if (cx - d / 2 < x0 + rim || cx + d / 2 > x1 - rim || cy - d / 2 < y0 + rim || cy + d / 2 > y1 - rim) continue;
+        best = Math.min(best, len(mx - cx, my - cy) - d / 2);
+      }
+    }
+    s = Math.min(s, Number.isFinite(best) ? best : Math.max(out, pitch / 2));
+  }
+  return Number.isFinite(s) ? s : 0.02;
+}
+
+const PATTERNS = { chowk_floral: chowkFloral, perforated };
 
 /** The cut map of a CUT ({pattern, px: [w, h], rect: [x0, y0, x1, y1], range}) as 8 bit RGBA (row 0 the panel's top). */
 export function drawCut(cut) {
@@ -95,7 +128,7 @@ export function drawCut(cut) {
   for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
     const x = ((c + 0.5) / w) * W;
     const y = (1 - (r + 0.5) / h) * H;
-    const sd = fn(x, y, W, H);
+    const sd = fn(x, y, W, H, cut);
     if (sd > 0) stone++;
     const v = Math.max(0, Math.min(255, Math.round((0.5 + sd / (2 * range)) * 255)));
     const k = (r * w + c) * 4;

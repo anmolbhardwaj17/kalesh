@@ -1,0 +1,34 @@
+{
+  "kind": "tea_stall",
+  "class": "hard_surface",
+  "original": "tea_stall.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/tea_stall/tea_stall.glb"
+  ],
+  "sha256": "7f1b08224cf16861c2e540d433a236b62808503df72b6df3cc05d169d53134e2",
+  "measured": {
+    "tris": [
+      1568,
+      206,
+      52
+    ],
+    "texelDensity": 1024,
+    "materials": [
+      "wood_plank",
+      "metal_painted",
+      "print_sign",
+      "metal_galvanised",
+      "plastic_moulded",
+      "kit_glass"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:54:00.770Z",
+  "report": "harness/reports/intake/tea_stall.json"
+}

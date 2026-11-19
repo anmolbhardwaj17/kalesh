@@ -47,6 +47,8 @@ func _ready() -> void:
 			items.append_array(_bed(p, c.BED, id, float(it.yaw)))
 		elif c.has("RUN"):
 			items.append_array(_run(p, c.RUN, id, float(c.get("BAY_M", 1.5))))
+		elif c.has("SPAN"):
+			items.append_array(_span(p, c.SPAN, id, float(c.get("BAY_M", 8.0)), basis, float(c.get("TOP", 0.0))))
 		else:
 			items.append({"id": id, "xf": Transform3D(basis, p)})
 		var w: float = float((it.size as Array)[0])
@@ -275,6 +277,16 @@ func _run(c: Vector3, run: Dictionary, id: String, bay_m: float) -> Array:
 			var q := Vector2((float(i) + 0.5) / np * w - w * 0.5 + rng.randf_range(-0.1, 0.1), rng.randf_range(-h * 0.5, h * 0.5))
 			var s := rng.randf_range(0.8, 1.05)
 			out.append({"id": plant, "xf": Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(s, s, s)), c + Vector3(q.x, soil, -q.y))})
+	return out
+
+
+## A hanging parametric kind laid as the city lays it (its SPAN, P2-156): two supports of the named kind a bay apart,
+## the bay hung between them at the height and face the SPAN names (its ends at the module's TOP).
+func _span(p: Vector3, span: Dictionary, id: String, bay_m: float, basis: Basis, top: float) -> Array:
+	var out := []
+	for sx: float in [-1.0, 1.0]:
+		out.append({"id": str(span.pole), "xf": Transform3D(basis, p + basis * Vector3(sx * bay_m * 0.5, 0.0, 0.0))})
+	out.append({"id": id, "xf": Transform3D(basis, p + basis * Vector3(0.0, float(span.y) - top, float(span.z)))})
 	return out
 
 

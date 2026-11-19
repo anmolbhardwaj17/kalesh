@@ -1,0 +1,30 @@
+{
+  "kind": "plot_bench",
+  "class": "hard_surface",
+  "original": "plot_bench.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/plot_bench/plot_bench.glb"
+  ],
+  "sha256": "d438a595dc9ea14acafe54241a6546058d4e62a8292ed6c765f6510bc72189a1",
+  "measured": {
+    "tris": [
+      1224,
+      244,
+      96
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "metal_painted_dark",
+      "wood_plank"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:39:05.585Z",
+  "report": "harness/reports/intake/plot_bench.json"
+}
