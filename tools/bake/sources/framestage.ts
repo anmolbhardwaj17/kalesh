@@ -231,9 +231,11 @@ export async function bakeFrame(args: BakeArgs, opts: FrameBakeOptions, district
   // block projection's degrees; it names no real place outside the pilot
   const plan: StagePlan = { id: args.target, def, origin, outline: { id: args.target, name: def.name, coords, properties: {} }, areaKm2: 0, box: geoBox, sources: [] };
   const benchDir = path.join(def.dataDir, 'bench');
-  const ctx = { root, plan, offset, benchDir, quick: false, log, sites: false };
+  // the shared steps' pictures (P2-256): harness/reports/map on the real bake as before, the test's own folder when it
+  // passes a reportDir, so a test bake never redraws the real ones
+  const ctx = { root, plan, offset, benchDir, quick: false, log, sites: false, reportDir: opts.reportDir ?? path.join(root, 'harness', 'reports', 'map') };
   // the pilot stage as the content steps read it (its plan, its map data); their report files go under the one bake's
-  const city = readCitySide(root, districts, def.joins, pilotDef, offset, benchDir, path.join(reportDir, 'onebake'), log);
+  const city = readCitySide(root, districts, def.joins, pilotDef, offset, benchDir, path.join(reportDir, 'onebake'), log, ctx.reportDir);
   const heroes = readRepairInput(root).heroSpecs;
 
   let ground: GroundModel | null = null;

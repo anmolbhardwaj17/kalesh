@@ -88,7 +88,7 @@ import { writeElevation } from './sources/elevationio.ts';
 import { writeLanes } from './sources/lanesio.ts';
 import { readStageGround } from './sources/ground.ts';
 import type { GloReader } from './sources/ground.ts';
-import { readGraphInput, writeGraph, writePicture } from './sources/graphinput.ts';
+import { readGraphInput, reportPicture, writeGraph, writePicture } from './sources/graphinput.ts';
 import { OfflineError, realNet } from './sources/net.ts';
 import type { Net } from './sources/net.ts';
 import { loadSources } from './sources/pinfile.ts';
@@ -268,7 +268,9 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
   let meshChecks: MeshChecks | null = null;
   const conflictsFile = path.join(opts.root, plan.def.dataDir, 'lane_conflicts.json');
   const picture = async (file: string, svg: () => string, width: number): Promise<string[]> => (quick ? [] : writePicture(opts.root, file, svg(), width));
-  const stepCtx = { root: opts.root, plan, offset: blockFrame(districts, plan.def.block).offset, benchDir: opts.benchDir ?? defaultBenchDir, quick, log: opts.log };
+  const stepCtx = { root: opts.root, plan, offset: blockFrame(districts, plan.def.block).offset, benchDir: opts.benchDir ?? defaultBenchDir, quick, log: opts.log, reportDir: path.dirname(healthFile) };
+  // every picture of the bake goes beside its health.json (P2-245, P2-256): a test bake never redraws the real ones
+  const here = (name: string): string => reportPicture(opts.root, stepCtx.reportDir, name);
   let tStep = clock.now();
   for (const step of args.steps as Step[]) {
     if (report.steps.length) stepMs[report.steps[report.steps.length - 1] as string] = Math.round(clock.now() - tStep);
@@ -303,7 +305,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       const counts = graphCounts(g);
       const c = checkGraph(g);
       const file = writeGraph(opts.root, plan, json);
-      const pictures = await picture(`harness/reports/map/graph_${plan.id}.png`, () => graphSvg(g), 2400);
+      const pictures = await picture(here(`graph_${plan.id}.png`), () => graphSvg(g), 2400);
       report.graph = {
         file, picture: pictures, hash: graphHash(g), buildMs, counts,
         checks: { duplicateEdges: c.duplicateEdges.length, zeroLengthEdges: c.zeroLengthEdges.length, missingNodes: c.missingNodes.length, orphanNodes: c.orphanNodes.length, crossingsWithoutEnd: c.crossingsWithoutEnd, badMapEdgeNodes: c.badMapEdgeNodes.length, ok: c.ok },
@@ -363,8 +365,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       const c = checkGraph(res.graph);
       const noProposal = res.issues.filter((i) => i.status === 'open' && !i.proposals.some((p) => p.confidence > 0 && p.reasoning.length > 0 && p.preview.length > 0)).length;
       const files = writeRepair(opts.root, plan, path.dirname(healthFile), res, `production bake, stage ${plan.id}, graph ${graphHash(graph)}`, { offset, outline: stageRing, places: extra.places, toBlock });
-      // beside health.json and issues.json (P2-245): a test bake with its own report folder never redraws the real picture
-      const pictures = await picture(path.relative(opts.root, path.join(path.dirname(healthFile), `issues_${plan.id}.png`)), () => issuesSvg(res.graph, res.issues, { overrides: res.overrides }), 2400);
+      const pictures = await picture(here(`issues_${plan.id}.png`), () => issuesSvg(res.graph, res.issues, { overrides: res.overrides }), 2400);
       const ctx = new RuleContext(res.graph, fb.env, res.graph.marks);
       report.repair = { files: { ...files, picture: pictures }, hash: graphHash(res.graph), rulesMs: timed.ms, rulesTotalMs: timed.totalMs, repairMs, summary: s, secondRunRepairs: again.repairs.length, queuedWithoutProposal: noProposal, heroEdges: res.graph.edges.filter((e) => ctx.heroOf(e)).length, laneFeedback: { rounds: fb.rounds, conflicts: fb.conflicts.length } };
       const byRule: Record<string, number> = {};
@@ -437,7 +438,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
         const at = proj.toWorld(v.lat, v.lon);
         if (!pointInRing(at, outlineRing(plan.outline.coords, plan.origin))) continue;
         const box = { minX: at.x - v.halfM, maxX: at.x + v.halfM, minZ: at.z - v.halfM, maxZ: at.z + v.halfM };
-        pictures.push(...(await picture(`harness/reports/map/lanes_${plan.id}_${v.id}.png`, () => lanesSvg(build, box, `${v.name}: lane model, north up (${plan.id})`), 2400)));
+        pictures.push(...(await picture(here(`lanes_${plan.id}_${v.id}.png`), () => lanesSvg(build, box, `${v.name}: lane model, north up (${plan.id})`), 2400)));
       }
       const rec = lanesRecord(build, c, hash, buildMs, { ...files, pictures });
       report.lanes = rec;
@@ -513,9 +514,9 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       const heights = writeElevation(opts.root, plan, file);
       const ring = outlineRing(plan.outline.coords, plan.origin);
       const box = { minX: Math.min(...ring.map((p) => p.x)), maxX: Math.max(...ring.map((p) => p.x)), minZ: Math.min(...ring.map((p) => p.z)), maxZ: Math.max(...ring.map((p) => p.z)) };
-      const pictures = await picture(`harness/reports/map/elevation_${plan.id}.png`, () => heightMapSvg(build.strips, st.structures, box, `Heights above the ground model, north up (${plan.id}): ${st.structures.length} structures`), 2400);
+      const pictures = await picture(here(`elevation_${plan.id}.png`), () => heightMapSvg(build.strips, st.structures, box, `Heights above the ground model, north up (${plan.id}): ${st.structures.length} structures`), 2400);
       for (const v of PROFILE_VIEWS) {
-        if (build.strips.some((s) => v.match.test(s.name))) pictures.push(...(await picture(`harness/reports/map/elevation_${plan.id}_${v.id}.png`, () => profileSvg(build.strips, (s) => v.match.test(s.name), `${v.name} (${plan.id})`), 2200)));
+        if (build.strips.some((s) => v.match.test(s.name))) pictures.push(...(await picture(here(`elevation_${plan.id}_${v.id}.png`), () => profileSvg(build.strips, (s) => v.match.test(s.name), `${v.name} (${plan.id})`), 2200)));
       }
       const rec = elevationRecord(build.strips, res, c, st, offset, hash, twoRuns, { heights, pictures }, over);
       rec.solveMs = first.report.ms['total'] ?? 0;
