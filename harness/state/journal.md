@@ -2160,3 +2160,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 17:29 replan RP-27 from note mmwnhued4: applied: The cut: golden street first, light process (modes block, parked tasks, lighter rules)
 - 2026-11-19 17:29 mentor message mmwnhued4 handled (triage direction): Cut applied: 30 tasks parked in DEFERRED.md, P2-265 narrowed, modes collapsed to one block, working rules lighter, recorded in decisions.md. Next: P2-158 golden street blueprint and P2-267 relight fix in parallel.
 - 2026-11-19 17:30 [P2-158] start (attempt 1): Golden street layout study, blueprint and checkable facts
+- 2026-11-19 17:30 [P2-267] start (attempt 1): relight_live_street: live relight frame 115 to 518 ms after P2-155 materials (limit 4 ms)
