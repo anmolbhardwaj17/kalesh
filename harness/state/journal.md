@@ -2302,3 +2302,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:53 mentor message mmwo490he handled (triage direction): Set: 3 Fable runs until 22 Nov (limit 57). Run 1 is the P3 plan, running now. Run 2 traffic (P2-161) and run 3 people and sound (P2-162), right after the street build merges. A dashboard notice tracks it.
 - 2026-11-20 03:53 [P2-161] deps now: P2-159
 - 2026-11-20 04:04 [P2-275] edited: desc+
+- 2026-11-20 04:05 mentor message mmwo4mnbt handled (triage answer): P3 is the phase after the golden street that turns the city into a game: traffic and signals, crowds, fights, pistol, wanted levels with police, the mission system, save, HUD, menus, cutscenes and subtitles. The planner (Fable run 1 of 3) is writing its task list now; planning only, nothing is built yet.
