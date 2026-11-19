@@ -552,6 +552,18 @@
         "by": "orchestrator",
         "note": "Bittu face made a lead face"
       }
+    },
+    {
+      "id": "RP-47",
+      "msg": "mmwo3sun0",
+      "text": "Okay, so for protagonist, we have made it with just front view. That's okay. But I feel for other characters, right? Whatever we have added as NPC. Please give me all four directions. A prompt, something like that.",
+      "at": "2026-11-19T22:10:23.690Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T22:10:23.690Z",
+        "by": "orchestrator",
+        "note": "13 crowd prompts turned into 4-view turnaround sheets"
+      }
     }
   ]
 }
