@@ -2207,3 +2207,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 23:51 [P2-274] edited: title, desc
 - 2026-11-19 23:51 replan RP-33 from note mmwnvltc4: applied: bollard accepted at 7.44; P2-274 cut to the cost measurement
 - 2026-11-19 23:51 mentor message mmwnvltc4 handled (triage direction): Done: the bollard is accepted at 7.44 and placed like a passing prop. P2-274 now only measures the props' frame cost. Recorded in decisions.md.
+- 2026-11-20 00:25 mentor message mmwnwudi5 handled (triage answer): Yes. The build has only the pilot map: 389 tiles of stage pilot (India Gate, CP, ITO, Paharganj, Chandni Chowk and the Red Fort, the Yamuna edge). The area pictures you saw are those pilot areas, nothing wider.
