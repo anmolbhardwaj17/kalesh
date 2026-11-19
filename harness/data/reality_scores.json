@@ -3085,11 +3085,17 @@
     {
       "id": "billboard_scaffold",
       "task": "P2-156",
-      "date": "2026-11-19",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "81879bd5",
+      "date": "2026-11-20",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-156 194709f",
+      "commit": "194709f",
+      "source": {
+        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "role": "verifier",
+        "task": "P2-156",
+        "commit": "194709f"
+      },
       "sheet": "harness/reports/reality/billboard_scaffold.jpg",
       "refs": [
         "harness/design/reference/reality/billboard_scaffold/01.jpg",
@@ -3098,19 +3104,30 @@
       ],
       "scores": {
         "shape": 7.5,
-        "size": 8,
-        "material": 7.5,
-        "wear": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 7,
         "detail": 7.5,
         "mounting": 7.5,
-        "light": 7,
+        "light": 6.5,
         "game": 7.5
       },
-      "average": 7.5,
-      "meets": true,
+      "view": "road",
+      "why": {
+        "shape": "lattice frame, catwalk, braces and lamp arms read at 15 m",
+        "size": "pole height right against the figure, face a little small",
+        "material": "grey steel, torn flex with cut edge, face reads as a scrap",
+        "wear": "rust streaks and torn flex now, no bird droppings or tape",
+        "detail": "catwalk, bracing and the DARYA flex remnant read in the close head board",
+        "mounting": "base plate sits on paving with bolts",
+        "light": "lamp arms dark at night, no glow on the face",
+        "game": "reads as a roadside hoarding"
+      },
+      "average": 7.25,
+      "meets": false,
       "pass": false,
-      "notes": "round 2: printed torn flex (faded jeweller ad, rust runs, droppings) billowing between hooks with backing; catwalk guard rail and grating bars; head close board on the catwalk. Floods dark at night.",
-      "status": "unverified",
+      "notes": "Average 7.25, under 7.5. The sheet photos are Bhagat Singh More in Bishnupur (West Bengal), not Delhi, so they do not count and the Delhi Street View 05 cell is blank. Next: a dated Delhi hoarding photo (Ring Road, Netaji Subhash Marg), then score against it",
+      "status": "redo",
       "round": 3,
       "history": [
         {
@@ -3159,6 +3176,23 @@
             "material": 7,
             "wear": 6.5,
             "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.5,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
             "mounting": 7.5,
             "light": 7,
             "game": 7.5
@@ -3235,31 +3269,48 @@
     {
       "id": "electric_pole",
       "task": "P2-156",
-      "date": "2026-11-19",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "81879bd5",
+      "date": "2026-11-20",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-156 194709f",
+      "commit": "194709f",
+      "source": {
+        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "role": "verifier",
+        "task": "P2-156",
+        "commit": "194709f"
+      },
       "sheet": "harness/reports/reality/electric_pole.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
         "harness/design/reference/reality/electric_box/add_01.jpg"
       ],
       "scores": {
-        "shape": 7.5,
+        "shape": 7,
         "size": 8,
         "material": 7.5,
         "wear": 7.5,
-        "detail": 7.5,
-        "mounting": 7.5,
+        "detail": 6.5,
+        "mounting": 8,
         "light": 7,
         "game": 7.5
       },
-      "average": 7.5,
-      "meets": true,
+      "view": "walkup",
+      "why": {
+        "shape": "pole, box and posters read, but no cross arm or bundle at the head in the close head board, the photo shows a thick tangle",
+        "size": "real height against the figure",
+        "material": "grey concrete with posters, collar worn",
+        "wear": "grime, torn posters, rust at the box",
+        "detail": "close head board shows a box and one black loop only, nothing like the wire clusters and meters in the photo",
+        "mounting": "plinth collar sits on paving, shadow grounded",
+        "light": "night close board dark, lamp nearby only",
+        "game": "reads as an Indian pole but sparse at the top"
+      },
+      "average": 7.38,
+      "meets": false,
       "pass": false,
-      "notes": "round 2: second 4-strand bundle down the pole in slack loops with tape, coil under the box, five posters, baked occlusion and rust runs; head close board at the box. Night close board dark.",
-      "status": "unverified",
+      "notes": "Average 7.19, under 7.5. Refs are Delhi (Street View 05, Old Delhi Bazaar). Next: cross arm with three insulators, a cable bundle coming off it, meter box with tape and cable ends, more posters",
+      "status": "redo",
       "round": 2,
       "history": [
         {
@@ -3291,6 +3342,23 @@
             "material": 7,
             "wear": 7,
             "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.5,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
             "mounting": 7.5,
             "light": 7,
             "game": 7.5
@@ -3368,11 +3436,17 @@
     {
       "id": "kit_cables",
       "task": "P2-156",
-      "date": "2026-11-19",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "81879bd5",
+      "date": "2026-11-20",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-156 194709f",
+      "commit": "194709f",
+      "source": {
+        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "role": "verifier",
+        "task": "P2-156",
+        "commit": "194709f"
+      },
       "sheet": "harness/reports/reality/kit_cables.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
@@ -3383,18 +3457,29 @@
         "shape": 7.5,
         "size": 7.5,
         "material": 7.5,
-        "wear": 7.5,
+        "wear": 7,
         "detail": 7.5,
         "mounting": 7.5,
         "light": 7,
         "game": 7.5
       },
-      "average": 7.44,
+      "view": "road",
+      "why": {
+        "shape": "bundle of four strands with uneven sag, loop and pennant read at 15 m, but the Old Delhi photos show a dense tangle",
+        "size": "pole spacing and sag believable",
+        "material": "dark wire with some sheen, rust on the pole shaft",
+        "wear": "pole has rust and grime, the wires themselves are clean with no tape or dust",
+        "detail": "insulators, hanging loop, pennant and box at the pole read at close range",
+        "mounting": "bundle ends on the arms, sags correctly",
+        "light": "wires vanish at night, no lamp catches them",
+        "game": "reads as an Indian power line, not yet the Chandni Chowk tangle"
+      },
+      "average": 7.38,
       "meets": false,
       "pass": false,
-      "notes": "round 2: four twisted ABC bundles (baked lay) with uneven sag, four loose lines (one slack to 1 m), tape, coil, slack loop, caught kite; balcony close board. Night still dark (no source on the bay).",
+      "notes": "Average 7.31, under 7.5. Refs are Delhi (Netaji Subhash Marg, Old Delhi). Next: a second and third bundle with taps down to a shopfront, taped joints, a kite string and a hanging coil at the head",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-19",
@@ -3429,17 +3514,40 @@
             "light": 7,
             "game": 7
           }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.44,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
         }
       ]
     },
     {
       "id": "stall_tarp",
       "task": "P2-156",
-      "date": "2026-11-19",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "81879bd5",
+      "date": "2026-11-20",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-156 194709f",
+      "commit": "194709f",
+      "source": {
+        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "role": "verifier",
+        "task": "P2-156",
+        "commit": "194709f"
+      },
       "sheet": "harness/reports/reality/stall_tarp.jpg",
       "refs": [
         "harness/design/reference/reality/stall_tarp/11.jpg",
@@ -3447,20 +3555,31 @@
         "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg"
       ],
       "scores": {
-        "shape": 7.5,
+        "shape": 8,
         "size": 8,
         "material": 7.5,
-        "wear": 7.5,
-        "detail": 7.5,
+        "wear": 7,
+        "detail": 8,
         "mounting": 7.5,
         "light": 7.5,
-        "game": 7.5
+        "game": 8
       },
-      "average": 7.56,
+      "view": "walkup",
+      "why": {
+        "shape": "bamboo frame, scalloped blue tarp, shirts on a line, folded stack on the table as in the Bangla Sahib photo",
+        "size": "real height against the figure",
+        "material": "bamboo, cotton and tarp all vary, tarp slightly flat",
+        "wear": "tarp is clean with no patches or rope ties, hem not dusty",
+        "detail": "stones at the poles, bulb, shirts, folded stack and guy ropes read at 2 m",
+        "mounting": "poles sit on stones on paving",
+        "light": "night shows the tarp and a lamp bulb",
+        "game": "reads as a pavement stall"
+      },
+      "average": 7.69,
       "meets": true,
-      "pass": false,
-      "notes": "round 2: tarp sags 0.26 m with creases, water stain, two patches, grommet ties, back corners roped to stones, stones at the front poles, red stool, bulb lit at night with its light; tarp and cloth drawn plain (two sided, bake skip).",
-      "status": "unverified",
+      "pass": true,
+      "notes": "Average 7.63, passes. Ref is Delhi (Bangla Sahib). Lowest 7: wear",
+      "status": "ok",
       "round": 3,
       "history": [
         {
@@ -3494,6 +3613,23 @@
             "detail": 7.5,
             "mounting": 7.5,
             "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.56,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7.5,
             "game": 7.5
           }
         },
@@ -3671,30 +3807,47 @@
     {
       "id": "dustbin_street",
       "task": "P2-156",
-      "date": "2026-11-19",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "81879bd5",
+      "date": "2026-11-20",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-156 194709f",
+      "commit": "194709f",
+      "source": {
+        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "role": "verifier",
+        "task": "P2-156",
+        "commit": "194709f"
+      },
       "sheet": "harness/reports/reality/dustbin_street.jpg",
       "refs": [
         "harness/design/reference/reality/dustbin_street/add_01.jpg"
       ],
       "scores": {
-        "shape": 7.5,
+        "shape": 8,
         "size": 7.5,
         "material": 7.5,
         "wear": 7,
         "detail": 7.5,
-        "mounting": 8,
+        "mounting": 7.5,
         "light": 7,
         "game": 8
       },
+      "view": "walkup",
+      "why": {
+        "shape": "moulded twin bin, lids, clasps and wet and dry labels match the MCD bin at Purana Qila",
+        "size": "size near the photo, slightly small against the figure",
+        "material": "moulded plastic with sheen, label print reads",
+        "wear": "clean plastic, a few scuffs, no stains or dust at the base",
+        "detail": "clasps, lid and Hindi and English label read at close",
+        "mounting": "stand feet sit on the paving, small",
+        "light": "night close board dark",
+        "game": "reads as a Delhi twin bin"
+      },
       "average": 7.5,
       "meets": true,
-      "pass": false,
-      "notes": "owner 2026-11-20: rebuilt to the Delhi photo (Purana Qila, 2015): moulded green and blue bins, chamfered corners and foot, rim, lid with hinge plates, Swachh Bharat panels; strapped and bolted to the bars, bars U-clamped to the post; peeled black paint and rust on the steel. Plastic wear light.",
-      "status": "unverified",
+      "pass": true,
+      "notes": "Average 7.5, passes at the line. Ref is Delhi (Purana Qila). Lowest 7: wear and light",
+      "status": "ok",
       "round": 2,
       "history": [
         {
@@ -3729,6 +3882,23 @@
             "mounting": 7,
             "light": 7,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.5,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 7,
+            "game": 8
           }
         },
         {
@@ -3818,30 +3988,47 @@
     {
       "id": "police_booth",
       "task": "P2-156",
-      "date": "2026-11-19",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "81879bd5",
+      "date": "2026-11-20",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-156 194709f",
+      "commit": "194709f",
+      "source": {
+        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "role": "verifier",
+        "task": "P2-156",
+        "commit": "194709f"
+      },
       "sheet": "harness/reports/reality/police_booth.jpg",
       "refs": [
         "harness/design/reference/owner/ajmeri_gate/01_front_arch_street.jpg"
       ],
       "scores": {
-        "shape": 7.5,
-        "size": 8,
+        "shape": 8,
+        "size": 7.5,
         "material": 7.5,
         "wear": 7.5,
-        "detail": 7,
+        "detail": 7.5,
         "mounting": 8,
         "light": 7,
         "game": 8
       },
-      "average": 7.56,
+      "view": "walkup",
+      "why": {
+        "shape": "red upper, blue lower, barred window, sloped roof and sign match the Ajmeri Gate cabin",
+        "size": "real height, a little neat against the figure",
+        "material": "red and blue enamel with rust spots, flat across the red",
+        "wear": "rust speckle on blue, grime at the base, red clean",
+        "detail": "112 plate, Hindi sign, AC unit and barred window read at 2 m, window glass is a flat dark green",
+        "mounting": "plinth sits on paving, shadow grounded",
+        "light": "night dark, lamp nearby does not light it",
+        "game": "reads as a Delhi police booth"
+      },
+      "average": 7.63,
       "meets": true,
-      "pass": false,
-      "notes": "owner 2026-11-20: rebuilt from the Delhi photo (Ajmeri Gate): red and blue steel box cabin on a plinth, lean-to tin roof with overhang (ribs baked), barred front and side windows, door with window and handle, step, Delhi Police tin board, 112 sticker, posters on the west side, junction box; baked dents, chipped paint to rust. No interior behind the dark glass.",
-      "status": "unverified",
+      "pass": true,
+      "notes": "Average 7.63, passes against the owner Ajmeri Gate photo (Delhi). Lowest 7: light",
+      "status": "ok",
       "round": 1,
       "history": [
         {
@@ -3875,6 +4062,23 @@
             "detail": 7.5,
             "mounting": 8,
             "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.56,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7,
+            "mounting": 8,
+            "light": 7,
             "game": 8
           }
         }
