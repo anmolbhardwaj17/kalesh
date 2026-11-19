@@ -8,6 +8,10 @@
 //                                             window parked off screen): per lead the approved picture, the model as
 //                                             delivered and the built model at rest, front and back,
 //                                             harness/reports/leads/rest.png
+//   node harness/bin/leadsheet.mjs --play [--draw]      scenario lead_play_start (P2-289): per lead the portrait beside
+//                                             the 2 m close shots at 15:00 and 22:00 by the car at the Play start, and
+//                                             the start itself (Meera's car at the pin, Meera out of it),
+//                                             harness/reports/leads/play_start.png
 // Writes harness/reports/leads/<id>.png (about 1600 px wide: the standing views, the close-ups, walk and jog from the
 // play and the side camera, the seated pose) and, when they exist, the street shots lead_<id>_street*.png beside them.
 import { spawnSync } from 'node:child_process';
@@ -110,7 +114,52 @@ async function rest() {
   return file;
 }
 
+// --play: rows bittu, meera, danny; columns portrait, 2 m day, 2 m night; a last row with the Play start shots
+async function play() {
+  const T = [400, 520];
+  const cols = [['pic', 'portrait'], ['2m_day', '2 m, 15:00'], ['2m_night', '2 m, 22:00']];
+  const w = 4 * T[0];
+  const h = LABEL + LEADS.length * (T[1] + LABEL);
+  const comp = [{ input: text(w, LABEL, 'Leads beside their portraits at 2 m, day and night, at the Play start pin (chandni_bollards_nsm); right: the start', 16), left: 0, top: 0 }];
+  for (let r = 0; r < LEADS.length; r++) {
+    const id = LEADS[r];
+    const top = LABEL + r * (T[1] + LABEL);
+    for (let c = 0; c < cols.length; c++) {
+      const pic = cols[c][0] === 'pic';
+      const f = pic ? path.join(ROOT, `public/assets/portraits/portrait_lead_${id}.webp`) : path.join(SHOTS, `lead_${id}_${cols[c][0]}.png`);
+      if (!fs.existsSync(f)) continue;
+      let img = sharp(f);
+      if (!pic) {
+        const m = await img.metadata();
+        img = sharp(await img.extract({ left: Math.round(m.width * 0.3), top: 0, width: Math.round(m.width * 0.4), height: m.height }).toBuffer());
+      }
+      comp.push({ input: await img.resize(T[0], T[1], { fit: 'contain', background: '#16181c' }).png().toBuffer(), left: c * T[0], top });
+      comp.push({ input: text(T[0], LABEL, `${id}: ${cols[c][1]}`, 14), left: c * T[0], top: top + T[1] });
+    }
+  }
+  const side = [['play_start_car', 'Play start: Meera in the car'], ['play_start_out', 'out with F: Meera']];
+  for (let i = 0; i < side.length; i++) {
+    const f = path.join(SHOTS, `${side[i][0]}.png`);
+    if (!fs.existsSync(f)) continue;
+    const top = LABEL + i * (T[1] + LABEL);
+    comp.push({ input: await sharp(f).resize(T[0], T[1], { fit: 'contain', background: '#16181c' }).png().toBuffer(), left: 3 * T[0], top });
+    comp.push({ input: text(T[0], LABEL, side[i][1], 14), left: 3 * T[0], top: top + T[1] });
+  }
+  const file = path.join(OUT, 'play_start.png');
+  await sharp({ create: { width: w, height: h, channels: 3, background: '#16181c' } }).composite(comp).png().toFile(file);
+  return file;
+}
+
 async function main() {
+  if (process.argv.includes('--play')) {
+    if (!process.argv.includes('--draw')) {
+      const r = spawnSync('node', ['harness/bin/verify.mjs', '--only', 'lead_play_start', '--no-build', '--no-checks'], { cwd: ROOT, stdio: 'inherit' });
+      if (r.status !== 0) console.log('leadsheet: the scenario did not pass; drawing what there is');
+    }
+    fs.mkdirSync(OUT, { recursive: true });
+    console.log(path.relative(ROOT, await play()));
+    return;
+  }
   if (process.argv.includes('--rest')) {
     fs.mkdirSync(OUT, { recursive: true });
     if (!process.argv.includes('--draw')) {

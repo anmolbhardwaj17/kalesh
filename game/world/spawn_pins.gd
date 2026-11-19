@@ -13,6 +13,16 @@ const VEHICLES := {
 }
 
 
+## The tune of a --vehicle kind (P2-289), or "" for "" and an unknown kind (a log line: the pin's vehicle applies).
+static func vehicle_tune(kind: String) -> String:
+	if kind == "":
+		return ""
+	if not VEHICLES.has(kind):
+		print("game: unknown --vehicle=%s (kinds: %s), the spawn pin's vehicle applies" % [kind, ", ".join(VEHICLES.keys())])
+		return ""
+	return VEHICLES[kind]
+
+
 ## The parsed file: {default, pins: {id: {name, lat, lon, headingDeg, vehicle}}}, or {} when it cannot be read.
 static func load_all(path := PATH) -> Dictionary:
 	var text := FileAccess.get_file_as_string(path)

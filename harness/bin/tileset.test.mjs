@@ -161,10 +161,15 @@ describe('the frame tile set of the grey test (P2-206)', () => {
     expect(frameState(dest)).toMatchObject({ ok: false, status: 'none' });
   });
 
-  it('sends --grey and the game args after the separator, and keeps the India Gate start only without --grey', () => {
+  it('sends --grey and the game args after the separator, and keeps the owner start (Meera in a car) only without --grey', () => {
     expect(playArgs(['--grey', '--quit-after', '600'])).toEqual({ engine: ['--quit-after', '600'], game: ['--grey'], grey: true });
-    expect(playArgs([])).toEqual({ engine: [], game: ['--spawn=rajpath_india_gate'], grey: false });
-    expect(playArgs(['--resolution', '1280x720', '--spawn=cp_inner_circle'])).toEqual({ engine: ['--resolution', '1280x720'], game: ['--spawn=cp_inner_circle'], grey: false });
+    expect(playArgs([])).toEqual({ engine: [], game: ['--spawn=chandni_bollards_nsm', '--lead=meera'], grey: false });
+    expect(playArgs(['--resolution', '1280x720', '--spawn=cp_inner_circle'])).toEqual({ engine: ['--resolution', '1280x720'], game: ['--spawn=cp_inner_circle', '--lead=meera'], grey: false });
     expect(playArgs(['--quit-after', '60', '--', '--grey', '--mute'])).toEqual({ engine: ['--quit-after', '60'], game: ['--grey', '--mute'], grey: true });
+  });
+
+  it('P2-289: a --lead and a --vehicle given on the play command win over the owner start and go to the game', () => {
+    expect(playArgs(['--lead=danny', '--vehicle=auto'])).toEqual({ engine: [], game: ['--lead=danny', '--vehicle=auto', '--spawn=chandni_bollards_nsm'], grey: false });
+    expect(playArgs(['--', '--spawn=cp_auto_stand', '--lead=bittu'])).toEqual({ engine: [], game: ['--spawn=cp_auto_stand', '--lead=bittu'], grey: false });
   });
 });

@@ -14,6 +14,10 @@
 ##                        pilot centre with the player in a vehicle at a spawn pin
 ##   --spawn=<pin>        the city scene's start (game/data/spawn_pins.json, game/world/spawn_pins.gd); default: the
 ##                        file's default pin, the auto stand on Janpath south of Connaught Place
+##   --lead=<id>          the lead the player plays (P2-289): bittu, meera or danny (game/characters/leads.gd); default
+##                        bittu. An unknown id is a log line and the default applies
+##   --vehicle=<kind>     the start vehicle of the city scene instead of the spawn pin's (P2-289): car, auto, scooter or
+##                        patrol_car (game/world/spawn_pins.gd VEHICLES). An unknown kind is a log line, the pin's applies
 ##   --arch=<name>        architecture bench: loads the bench scene from ARCH_SCENES; a setup goes after a colon
 ##                        (--arch=render:city+i3+lod), read by the bench scene with arch_setup()
 ##   --tiles=<name>       stream a baked tile folder into the scaffold scene (game/world/world_stream.gd): `test` is the
@@ -80,6 +84,10 @@ var scene := ""
 var arch := ""
 var tiles := ""
 var spawn := ""
+## The lead the player plays (--lead, P2-289): "" is the default lead (leads.gd DEFAULT).
+var lead := ""
+## The start vehicle kind instead of the spawn pin's (--vehicle, P2-289), or "".
+var vehicle := ""
 var fps := ""
 var lockstep := false
 var mute := false
@@ -97,10 +105,10 @@ var _style_runner: RefCounted = null
 static func parse(args: PackedStringArray) -> Dictionary:
 	var out := {
 		"debug": false, "debug_port": DEFAULT_DEBUG_PORT, "verify": false, "quality": "medium", "style": "", "light": "", "time": "", "style_off": "",
-		"scene": "", "arch": "", "tiles": "", "spawn": "", "fps": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
+		"scene": "", "arch": "", "tiles": "", "spawn": "", "lead": "", "vehicle": "", "fps": "", "lockstep": false, "mute": false, "grey": false, "unknown": [] as Array[String],
 	}
 	var flags := ["debug", "verify", "lockstep", "mute", "grey"]
-	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "fps"]
+	var values := ["debug-port", "quality", "style", "light", "time", "style-off", "scene", "arch", "tiles", "spawn", "lead", "vehicle", "fps"]
 	var i := 0
 	while i < args.size():
 		var a: String = args[i]
@@ -261,6 +269,8 @@ func apply(p: Dictionary) -> void:
 	arch = p.arch
 	tiles = p.tiles
 	spawn = p.spawn
+	lead = p.get("lead", "")
+	vehicle = p.get("vehicle", "")
 	fps = p.fps
 	lockstep = p.lockstep
 	mute = p.mute
@@ -309,5 +319,5 @@ func current_scene_id() -> String:
 func as_dict() -> Dictionary:
 	return {
 		"debug": debug, "debugPort": debug_port, "verify": verify, "quality": quality, "style": style, "light": light, "time": time, "styleOff": style_off,
-		"scene": scene, "arch": arch, "tiles": tiles, "spawn": spawn, "fps": fps, "lockstep": lockstep, "mute": mute, "grey": grey, "unknown": unknown,
+		"scene": scene, "arch": arch, "tiles": tiles, "spawn": spawn, "lead": lead, "vehicle": vehicle, "fps": fps, "lockstep": lockstep, "mute": mute, "grey": grey, "unknown": unknown,
 	}

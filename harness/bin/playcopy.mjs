@@ -12,6 +12,8 @@
 //   node harness/bin/playcopy.mjs --play [engine args]   launch the pinned Godot on the current copy (npm run play); any
 //                                                 further args go to the engine (for example --quit-after 120)
 //   node harness/bin/playcopy.mjs --status        print the current copy
+//   npm run play -- --lead=danny --vehicle=auto   pick the lead (bittu, meera, danny) and the start vehicle (car, auto,
+//                                                 scooter, patrol_car); --spawn=<pin> the start (P2-289, PLAY_CHOICES)
 //   npm run play -- --grey                        the grey drivable test (P2-206): the copy's frame tile set
 //                                                 (game/world/tiles_frame/, cloned like the pilot set when its bake hash is
 //                                                 the one the commit's tiles_frame.hash names), the game started with --grey
@@ -84,8 +86,15 @@ export const GREY_COMMAND = 'npm run play -- --grey';
 /** The owner's Play button start (owner 2026-11-20: "it should open car, and meera in game"): Meera in a car on
  * Netaji Subhash Marg by the golden street. --lead is read by the game from P2-289 on; before that the game ignores it. */
 export const PLAY_START = { spawn: 'chandni_bollards_nsm', lead: 'meera' };
+/** Play choices the owner can copy (P2-289): the lead (--lead=bittu|meera|danny), the start pin (--spawn=<pin>, game/data/
+ * spawn_pins.json) and the vehicle (--vehicle=car|auto|scooter|patrol_car, else the pin's). Shown on the dashboard. */
+export const PLAY_CHOICES = [
+  { label: 'Meera in a car on Netaji Subhash Marg (the Play button)', command: 'npm run play' },
+  { label: 'Bittu in his auto at the Janpath stand', command: 'npm run play -- --lead=bittu --spawn=cp_auto_stand' },
+  { label: 'Danny on a scooter at the same start as Meera', command: 'npm run play -- --lead=danny --vehicle=scooter' },
+];
 const GAME_FLAGS = new Set(['--grey', '--debug', '--verify', '--lockstep', '--mute']);
-const GAME_KEYS = ['--lead=', '--spawn=', '--tiles=', '--style=', '--quality=', '--light=', '--time=', '--scene=', '--fps=', '--debug-port='];
+const GAME_KEYS = ['--lead=', '--vehicle=', '--spawn=', '--tiles=', '--style=', '--quality=', '--light=', '--time=', '--scene=', '--fps=', '--debug-port='];
 
 /**
  * The Godot command line of a play run from the args given after `npm run play --`: engine args (for example

@@ -4,10 +4,12 @@
 ## door (right first: Delhi cars are right hand drive), puts the character there and hands the camera back.
 ## Exactly one node is in the group "player" at a time; state().player.mode reads `mode` ("foot", "vehicle",
 ## "entering", "exiting"). Steps on SimClock.sim_tick. In the group "player_mode".
-## setup() makes the character and the on-foot camera when the scene has none (the course scene calls it).
+## setup() makes the character and the on-foot camera when the scene has none (the course scene calls it). The
+## character is dressed as `lead`, or when that is "" the --lead game arg (P2-289, leads.gd pick: bittu by default).
 extends Node
 
 const OnFoot := preload("res://characters/on_foot.gd")
+const Leads := preload("res://characters/leads.gd")
 const FootCamera := preload("res://camera/on_foot_camera.gd")
 
 const ENTER_REACH := 2.6
@@ -25,6 +27,8 @@ const BRAKE_MAX_S := 3.0
 const DOOR_GAP := 0.5
 
 var mode := "vehicle"
+## The lead to play, set before setup(); "" takes the --lead game arg.
+var lead := ""
 var character: CharacterBody3D
 var foot_camera: Camera3D
 var chase_camera: Camera3D
@@ -61,6 +65,7 @@ func setup(world: Node3D, start_vehicle: Node3D, chase: Camera3D, cam_parent: No
 	chase_camera = chase
 	character = OnFoot.new()
 	character.name = "Player"
+	character.look = Leads.pick(lead if lead != "" else _arg_lead())
 	world.add_child(character)
 	foot_camera = FootCamera.new()
 	foot_camera.name = "FootCamera"
@@ -77,6 +82,12 @@ func setup(world: Node3D, start_vehicle: Node3D, chase: Camera3D, cam_parent: No
 		mode = "foot"
 		foot_camera.make_current()
 		foot_camera.snap_behind(character.heading)
+
+
+## The --lead game arg ("" without the GameArgs autoload, as in a bare test tree).
+func _arg_lead() -> String:
+	var args := get_node_or_null("/root/GameArgs") if is_inside_tree() else null
+	return str(args.get("lead")) if args != null else ""
 
 
 func _tick(_dt: float) -> void:

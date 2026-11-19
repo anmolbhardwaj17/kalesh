@@ -318,12 +318,21 @@ func state() -> Dictionary:
 		# P1-022: on foot or driving (game/characters/player_mode.gd); a scene with no PlayerMode reports its player
 		var pm := get_tree().get_first_node_in_group("player_mode")
 		player["mode"] = pm.get("mode") if pm != null else ("vehicle" if p.has_method("foot_position") else "foot")
+		# P2-289: the lead the player plays (--lead), seated or on foot
+		var who: Node = pm.get("character") if pm != null else null
+		if who != null and "look" in who:
+			player["lead"] = who.look
+		elif "look" in p:
+			player["lead"] = p.look
 		if "heading" in p:
 			player["heading"] = p.heading
 			player["speed"] = p.speed
 		# P2-054: the delivered vehicle model drawn ("" for the procedural stand-in)
 		if "model_id" in p:
 			player["model"] = p.model_id
+		# P2-289: the vehicle kind driven (its tune id: car, auto, scooter, patrol_car)
+		if "tune" in p and p.tune != null:
+			player["vehicle"] = str(p.tune.id)
 	var cam := get_viewport().get_camera_3d()
 	var camera = null
 	if cam != null:

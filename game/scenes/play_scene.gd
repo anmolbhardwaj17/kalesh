@@ -1,6 +1,7 @@
 ## The root of the scenes the player plays in: the city (game/scenes/city.tscn, the game's main scene since P1-024)
 ## and the flat scaffold (main.tscn). It makes PlayerMode (game/characters/player_mode.gd): the player starts in the
-## scene's World/Car with the on-foot character seated in it, F gets out and back in.
+## scene's World/Car with the on-foot character seated in it, F gets out and back in. The character is the --lead
+## (P2-289, leads.gd pick); --vehicle picks the start vehicle instead of the pin's.
 ## In the city (`city` true) the vehicle is the spawn pin's (game/data/spawn_pins.json, --spawn=<pin>), set before the
 ## car is ready; the streamed tiles themselves are attached by GameArgs (attach_tiles) and the debug load().
 ## Coordinates: east +X, north -Z, up +Y, metres.
@@ -34,9 +35,13 @@ func _ready() -> void:
 
 
 ## The tune of the spawn pin the city starts at, or "" (the scene's own car) when the pin's tile is not in the tile set
-## the city will stream (the test block has no Janpath: the old start near India Gate takes the car). `args` is
-## GameArgs.parse() output: this runs before the GameArgs autoload has read the command line at boot.
+## the city will stream (the test block has no Janpath: the old start near India Gate takes the car). A --vehicle kind
+## (P2-289) wins over both. `args` is GameArgs.parse() output: this runs before the GameArgs autoload has read the
+## command line at boot.
 static func start_tune(args: Dictionary) -> String:
+	var forced := SpawnPins.vehicle_tune(str(args.get("vehicle", "")))
+	if forced != "":
+		return forced
 	var pin := SpawnPins.pick(str(args.get("spawn", "")))
 	if pin.is_empty() or pin.tune == "":
 		return ""
