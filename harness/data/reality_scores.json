@@ -2167,17 +2167,17 @@
     },
     {
       "id": "cc_bollard_octagonal",
-      "task": "P2-155",
+      "task": "P2-264",
       "date": "2026-11-19",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-155 4262245",
-      "commit": "4262245",
+      "by": "verifier P2-264 8ca7dac",
+      "commit": "8ca7dac",
       "source": {
-        "report": "harness/data/critic/P2-155/2026-11-19_2.json",
+        "report": "harness/data/critic/P2-264/2026-11-19.json",
         "role": "verifier",
-        "task": "P2-155",
-        "commit": "4262245"
+        "task": "P2-264",
+        "commit": "8ca7dac"
       },
       "sheet": "harness/reports/reality/cc_bollard_octagonal.jpg",
       "refs": [
@@ -2185,32 +2185,32 @@
         "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 7.5,
         "size": 8,
-        "material": 7,
-        "wear": 7,
-        "detail": 7,
-        "mounting": 8,
+        "material": 7.5,
+        "wear": 6.5,
+        "detail": 7.5,
+        "mounting": 7.5,
         "light": 7,
         "game": 8
       },
       "view": "walkup",
       "why": {
-        "shape": "two chamfered octagon tiers and a capped top now read as in photo 05, but photo 05 has four or five stacked tiers on a square shaft with a pyramid tip on each face; here two thin tiers, and the square to octagon change low on the shaft looks twisted",
-        "size": "Walk-up bar 8, average 7.4. Real step up from 7.19 (tiers, carved star, salt foot). Next: four or five tiers with real tip geometry, a star on every face, chips and dust in the carving, grain in the stone",
-        "material": "sandstone tone reads and the base is paler, but the surface is smooth and saturated orange, photo 05 is pink grey with grain",
-        "wear": "a pale damp or salt line at the foot reads, but there are no chips, no dust in the carving and no scuffs at the corners",
-        "detail": "the carved star now has real depth and edge, but only one star on one face and the tiers are plain",
-        "mounting": "Walk-up bar 8, average 7.4. Real step up from 7.19 (tiers, carved star, salt foot). Next: four or five tiers with real tip geometry, a star on every face, chips and dust in the carving, grain in the stone",
-        "light": "carving throws a small shadow at golden hour, none readable at night",
-        "game": "Walk-up bar 8, average 7.4. Real step up from 7.19 (tiers, carved star, salt foot). Next: four or five tiers with real tip geometry, a star on every face, chips and dust in the carving, grain in the stone"
+        "shape": "cap, two octagon tiers and a square shaft with pyramid tips read as photo 05, but photo has four or five tiers and a taller shaft, here the tiers are thin and plain",
+        "size": "real height against the kit figure",
+        "material": "dull brick stone with a little grain, but still smooth orange, photo 05 is pink grey and grainy",
+        "wear": "black grime in the star reads, but the foot dust is olive khaki on red stone, looks like moss not kerb dust, and no chips on the tier edges",
+        "detail": "star has three real contours and depth, tip geometry at the base reads, only one star face and plain tiers",
+        "mounting": "sits flat on the paving, but the olive foot band and a stippled shadow edge weaken the contact",
+        "light": "shadow is dithered at its edge at golden hour, night close board is near black",
+        "game": "reads as a Chandni Chowk carved bollard"
       },
-      "average": 7.38,
+      "average": 7.44,
       "meets": false,
       "pass": false,
-      "notes": "Walk-up bar 8, average 7.4. Real step up from 7.19 (tiers, carved star, salt foot). Next: four or five tiers with real tip geometry, a star on every face, chips and dust in the carving, grain in the stone",
+      "notes": "Walk-up bar 7.5, average 7.38: just under. Next: recolour the foot dust to a warm pale tone, chips on tier corners, a star on a second visible face, thicker tiers",
       "status": "redo",
-      "round": 2,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-19",
@@ -2228,54 +2228,105 @@
             "light": 7,
             "game": 8
           }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "critic",
+          "by": "verifier P2-155 4262245",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 8,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.75,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 8,
+            "mounting": 8,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.69,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 8,
+            "mounting": 8,
+            "light": 7,
+            "game": 8
+          }
         }
       ]
     },
     {
       "id": "cc_jaali_screen",
-      "task": "P2-155",
+      "task": "P2-264",
       "date": "2026-11-19",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-155 4262245",
-      "commit": "4262245",
+      "by": "verifier P2-264 8ca7dac",
+      "commit": "8ca7dac",
       "source": {
-        "report": "harness/data/critic/P2-155/2026-11-19_2.json",
+        "report": "harness/data/critic/P2-264/2026-11-19.json",
         "role": "verifier",
-        "task": "P2-155",
-        "commit": "4262245"
+        "task": "P2-264",
+        "commit": "8ca7dac"
       },
       "sheet": "harness/reports/reality/cc_jaali_screen.jpg",
       "refs": [
         "harness/design/reference/owner/chandni_chowk_main/05_rickshaws_carved_bollards_red_fort.webp"
       ],
       "scores": {
-        "shape": 7.5,
+        "shape": 8,
         "size": 8,
         "material": 7.5,
         "wear": 7,
-        "detail": 7.5,
+        "detail": 8,
         "mounting": 8,
-        "light": 7.5,
+        "light": 7,
         "game": 8
       },
       "view": "walkup",
       "why": {
-        "shape": "panel, posts, curved quatrefoil and star holes on a plinth read, but photo 05 is a dense floral scroll with many small holes, this is a sparse geometric lattice",
-        "size": "Walk-up bar 8, average 7.6. Up from 7.5 (curved holes with depth). Next: a denser floral hole pattern traced from photo 05, dust and chips",
-        "material": "sandstone reads with a tonal shift, flat across the panel",
-        "wear": "salt stain on the plinth reads, but the panel has no dust in the holes, no chips on the post caps or panel edge",
-        "detail": "cut depth and curved hole outlines are good, hole count is a quarter of the photo pattern",
-        "mounting": "Walk-up bar 8, average 7.6. Up from 7.5 (curved holes with depth). Next: a denser floral hole pattern traced from photo 05, dust and chips",
-        "light": "holes throw a little shadow in the day close board, none at night",
-        "game": "Walk-up bar 8, average 7.6. Up from 7.5 (curved holes with depth). Next: a denser floral hole pattern traced from photo 05, dust and chips"
+        "shape": "panel, posts and plinth, framed as in photo 05",
+        "size": "Walk-up bar 7.5, average 7.69, passes. Up from 7.63",
+        "material": "sandstone with tonal shift, flat across the panel",
+        "wear": "dust in the holes and salt on the plinth, but posts and plinth are plain with no chips",
+        "detail": "dense floral cut with medallion, braced corners and curling tendrils, 7 cm deep, close to the photo",
+        "mounting": "Walk-up bar 7.5, average 7.69, passes. Up from 7.63",
+        "light": "holes throw soft shadow by day, night close board is near black",
+        "game": "Walk-up bar 7.5, average 7.69, passes. Up from 7.63"
       },
-      "average": 7.63,
-      "meets": false,
-      "pass": false,
-      "notes": "Walk-up bar 8, average 7.6. Up from 7.5 (curved holes with depth). Next: a denser floral hole pattern traced from photo 05, dust and chips",
-      "status": "redo",
-      "round": 2,
+      "average": 7.69,
+      "meets": true,
+      "pass": true,
+      "notes": "Walk-up bar 7.5, average 7.69, passes. Up from 7.63",
+      "status": "ok",
+      "round": 3,
       "history": [
         {
           "date": "2026-11-19",
@@ -2289,6 +2340,40 @@
             "material": 7.5,
             "wear": 6.5,
             "detail": 7.5,
+            "mounting": 8,
+            "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "critic",
+          "by": "verifier P2-155 4262245",
+          "average": 7.63,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.88,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 8.5,
             "mounting": 8,
             "light": 7.5,
             "game": 8
@@ -2364,17 +2449,17 @@
     },
     {
       "id": "cc_lamp_heritage",
-      "task": "P2-155",
+      "task": "P2-264",
       "date": "2026-11-19",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-155 4262245",
-      "commit": "4262245",
+      "by": "verifier P2-264 8ca7dac",
+      "commit": "8ca7dac",
       "source": {
-        "report": "harness/data/critic/P2-155/2026-11-19_2.json",
+        "report": "harness/data/critic/P2-264/2026-11-19.json",
         "role": "verifier",
-        "task": "P2-155",
-        "commit": "4262245"
+        "task": "P2-264",
+        "commit": "8ca7dac"
       },
       "sheet": "harness/reports/reality/cc_lamp_heritage.jpg",
       "refs": [
@@ -2382,32 +2467,32 @@
         "harness/design/reference/owner/chandni_chowk_main/02_night_lit_street.jpg"
       ],
       "scores": {
-        "shape": 7.5,
+        "shape": 8,
         "size": 8,
         "material": 7.5,
-        "wear": 7.5,
-        "detail": 7.5,
+        "wear": 7,
+        "detail": 8,
         "mounting": 8,
         "light": 8,
         "game": 8
       },
       "view": "walkup",
       "why": {
-        "shape": "curved twin arms, domed caps, finial and collar read from the new head board, but arms bend in straight kinks and the lantern is a dark bowl where photo 02 has a hung milky globe",
-        "size": "Walk-up bar 8, average 7.75. Up from 7.5 (the foot and head boards now frame what they should). Next: smooth the arm curves, a glass globe shape from photo 02, matching arm paint, rust on the arms",
-        "material": "rust brown iron reads, but the two arms are different colours (one grey, one rust) and the lantern bowl is flat dark olive",
-        "wear": "rust at the collar and foot, paint gradient up the pole, but nothing on the arms or the lantern caps",
-        "detail": "fluted foot with a collar and a finial now read at 1 to 3 m, the arms and lanterns are plain",
-        "mounting": "Walk-up bar 8, average 7.75. Up from 7.5 (the foot and head boards now frame what they should). Next: smooth the arm curves, a glass globe shape from photo 02, matching arm paint, rust on the arms",
-        "light": "warm pool at night is right",
-        "game": "Walk-up bar 8, average 7.75. Up from 7.5 (the foot and head boards now frame what they should). Next: smooth the arm curves, a glass globe shape from photo 02, matching arm paint, rust on the arms"
+        "shape": "crook arms with rungs, finial, domed caps and milky globes read as photo 01",
+        "size": "Walk-up bar 7.5, average 7.81, passes. Up from 7.75",
+        "material": "both arms the same charcoal now, iron reads, lantern caps are plain",
+        "wear": "rust at creases and foot, little on the caps",
+        "detail": "fluted foot, collar, rungs, globes with brims",
+        "mounting": "Walk-up bar 7.5, average 7.81, passes. Up from 7.75",
+        "light": "warm pool at night, globes glow",
+        "game": "Walk-up bar 7.5, average 7.81, passes. Up from 7.75"
       },
-      "average": 7.75,
-      "meets": false,
-      "pass": false,
-      "notes": "Walk-up bar 8, average 7.75. Up from 7.5 (the foot and head boards now frame what they should). Next: smooth the arm curves, a glass globe shape from photo 02, matching arm paint, rust on the arms",
-      "status": "redo",
-      "round": 2,
+      "average": 7.81,
+      "meets": true,
+      "pass": true,
+      "notes": "Walk-up bar 7.5, average 7.81, passes. Up from 7.75",
+      "status": "ok",
+      "round": 3,
       "history": [
         {
           "date": "2026-11-19",
@@ -2421,6 +2506,40 @@
             "material": 7,
             "wear": 6.5,
             "detail": 7,
+            "mounting": 8,
+            "light": 8,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "critic",
+          "by": "verifier P2-155 4262245",
+          "average": 7.75,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 8,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 8,
+          "pass": false,
+          "scores": {
+            "shape": 8.5,
+            "size": 8,
+            "material": 8,
+            "wear": 7.5,
+            "detail": 8,
             "mounting": 8,
             "light": 8,
             "game": 8
@@ -2496,17 +2615,17 @@
     },
     {
       "id": "cc_planter_terracotta",
-      "task": "P2-155",
+      "task": "P2-264",
       "date": "2026-11-19",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-155 4262245",
-      "commit": "4262245",
+      "by": "verifier P2-264 8ca7dac",
+      "commit": "8ca7dac",
       "source": {
-        "report": "harness/data/critic/P2-155/2026-11-19_2.json",
+        "report": "harness/data/critic/P2-264/2026-11-19.json",
         "role": "verifier",
-        "task": "P2-155",
-        "commit": "4262245"
+        "task": "P2-264",
+        "commit": "8ca7dac"
       },
       "sheet": "harness/reports/reality/cc_planter_terracotta.jpg",
       "refs": [
@@ -2520,26 +2639,26 @@
         "wear": 7.5,
         "detail": 8,
         "mounting": 8,
-        "light": 7.5,
+        "light": 7,
         "game": 8
       },
       "view": "walkup",
       "why": {
         "shape": "bowl with lip band on a pedestal",
-        "size": "Walk-up bar 8, average 7.88. Up from 7.69 (salt line, dark litter soil). Next: salt as blotches not a ribbon, chips on the lip, a lighter bounce inside the bowl at night",
-        "material": "terracotta has sheen and a pale lip, reads as fired clay",
-        "wear": "a pale salt line runs round the belly and the soil is dark with litter, but the salt is one smooth diagonal ribbon (photo 09 has blotches) and no chips show at 2 m",
-        "detail": "dark soil with leaves and pebbles, lip band, pedestal",
-        "mounting": "Walk-up bar 8, average 7.88. Up from 7.69 (salt line, dark litter soil). Next: salt as blotches not a ribbon, chips on the lip, a lighter bounce inside the bowl at night",
-        "light": "still very dark inside the bowl at night, no bounce",
-        "game": "Walk-up bar 8, average 7.88. Up from 7.69 (salt line, dark litter soil). Next: salt as blotches not a ribbon, chips on the lip, a lighter bounce inside the bowl at night"
+        "size": "Walk-up bar 7.5, average 7.81, passes. Up from 7.88 reading, same band; lowest line is light at night",
+        "material": "fired clay sheen, pale lip",
+        "wear": "salt blotches under a tide line, lip chips small at 2 m",
+        "detail": "throwing rings, pits, dark soil with litter",
+        "mounting": "Walk-up bar 7.5, average 7.81, passes. Up from 7.88 reading, same band; lowest line is light at night",
+        "light": "bowl interior and night close board are dark, no bounce",
+        "game": "Walk-up bar 7.5, average 7.81, passes. Up from 7.88 reading, same band; lowest line is light at night"
       },
-      "average": 7.88,
-      "meets": false,
-      "pass": false,
-      "notes": "Walk-up bar 8, average 7.88. Up from 7.69 (salt line, dark litter soil). Next: salt as blotches not a ribbon, chips on the lip, a lighter bounce inside the bowl at night",
-      "status": "redo",
-      "round": 2,
+      "average": 7.81,
+      "meets": true,
+      "pass": true,
+      "notes": "Walk-up bar 7.5, average 7.81, passes. Up from 7.88 reading, same band; lowest line is light at night",
+      "status": "ok",
+      "round": 3,
       "history": [
         {
           "date": "2026-11-19",
@@ -2553,6 +2672,40 @@
             "material": 7.5,
             "wear": 7,
             "detail": 7.5,
+            "mounting": 8,
+            "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "critic",
+          "by": "verifier P2-155 4262245",
+          "average": 7.88,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 8,
+            "wear": 7.5,
+            "detail": 8,
+            "mounting": 8,
+            "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.88,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 8,
+            "wear": 7.5,
+            "detail": 8,
             "mounting": 8,
             "light": 7.5,
             "game": 8

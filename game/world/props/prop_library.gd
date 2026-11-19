@@ -45,7 +45,7 @@ static func kind(id: String) -> Dictionary:
 		if mi == null:
 			break
 		var mesh: Mesh = mi.mesh
-		_dress(mesh, info.opts)
+		_dress(mesh, info.opts, id, lod, info)
 		lods.append(mesh)
 	for cs: Node in root.find_children("*", "CollisionShape3D", true, false):
 		shape = (cs as CollisionShape3D).shape
@@ -75,16 +75,52 @@ static func _rel(root: Node, n: Node3D) -> Transform3D:
 	return xf
 
 
-## Gives every surface of a level its library material (by the slot's name).
-static func _dress(mesh: Mesh, opts: Dictionary) -> void:
+## Gives every surface of a level its library material (by the slot's name): a baked level's library surfaces draw
+## with its maps (LIB_BAKE), a cut slot as a pierced panel (LIB_CUT; P2-264).
+static func _dress(mesh: Mesh, opts: Dictionary, kind_id := "", lod := -1, info := {}) -> void:
+	var bake: Dictionary = info.get("bake", {})
+	var cut: Dictionary = info.get("cut", {})
 	for k in mesh.get_surface_count():
 		var src := mesh.surface_get_material(k)
 		var id := src.resource_name if src != null else ""
 		if id == "" and mesh is ArrayMesh:
 			id = (mesh as ArrayMesh).surface_get_name(k)
-		var m := material(id, opts.get(id, {}), src)
+		var o: Dictionary = opts.get(id, {})
+		var m: Material = null
+		var lib := Lib.entry(id).has("surface")
+		if lib and not cut.is_empty() and str(cut.get("slot", "")) == id and lod in (cut.get("lods", []) as Array):
+			m = _cut(kind_id, lod, id, o, cut)
+		elif lib and lod in (bake.get("lods", []) as Array) and mesh.surface_get_format(k) & Mesh.ARRAY_FORMAT_TEX_UV2:
+			m = _baked(kind_id, lod, id, o)
+		if m == null:
+			m = material(id, o, src)
 		if m != null:
 			mesh.surface_set_material(k, m)
+
+
+## A baked level's library surface with its maps (null when the maps are missing: the plain surface draws).
+static func _baked(kind_id: String, lod: int, id: String, opts: Dictionary) -> Material:
+	var pn := Kinds.map_path(kind_id, lod, "n")
+	var pm := Kinds.map_path(kind_id, lod, "m")
+	if not (ResourceLoader.exists(pn) and ResourceLoader.exists(pm)):
+		push_warning("prop library: %s level %d has no baked maps (run node tools/assets/props_build.mjs)" % [kind_id, lod])
+		return null
+	return Lib.baked(id, opts, "LIB_BAKE", {"bake_n": load(pn), "bake_m": load(pm)}, "%s|%d|%s" % [kind_id, lod, id])
+
+
+## A pierced panel's material from its cut map.
+static func _cut(kind_id: String, lod: int, id: String, opts: Dictionary, cut: Dictionary) -> Material:
+	var p := Kinds.map_path(kind_id, -1, "cut")
+	if not ResourceLoader.exists(p):
+		push_warning("prop library: %s has no cut map (run node tools/assets/props_build.mjs)" % kind_id)
+		return null
+	var r: Array = cut.get("rect", [0.0, 0.0, 1.0, 1.0])
+	var px: Array = cut.get("px", [1024, 1024])
+	return Lib.baked(id, opts, "LIB_CUT", {
+		"cut_tex": load(p), "cut_rect": Vector4(float(r[0]), float(r[1]), float(r[2]) - float(r[0]), float(r[3]) - float(r[1])),
+		"cut_t": float(cut.get("t", 0.07)), "cut_range": float(cut.get("range", 0.02)), "cut_round": float(cut.get("round", 0.004)),
+		"cut_px": Vector2(float(px[0]), float(px[1])),
+	}, "%s|%d|%s|cut" % [kind_id, lod, id])
 
 
 static var _cache := {}
@@ -106,6 +142,9 @@ static func material(id: String, opts: Dictionary, src: Material = null) -> Mate
 		"emit_lamp_head":
 			m.shader = HEAD_SHADER
 			m.set_shader_parameter("energy", 0.0 if _night < 0.05 else 2.0 + 4.0 * _night)
+			# (P2-264) a glass globe's own colour by day (milky), else the lens shader's dull housing grey
+			if opts.has("body"):
+				m.set_shader_parameter("body", opts.body)
 			_heads.append(m)
 		"plot_fence":
 			m.shader = FENCE_SHADER

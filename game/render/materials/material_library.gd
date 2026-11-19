@@ -317,3 +317,37 @@ static func _two_sided() -> Shader:
 		_two = Shader.new()
 		_two.code = SURFACE.code.replace("cull_back", "cull_disabled")
 	return _two
+
+
+static var _variants := {}
+
+
+## The library shader with a street prop layer on (P2-264, lib_bake.gdshaderinc): "LIB_BAKE" (a kind's high-detail
+## build baked onto its game mesh) or "LIB_CUT" (a pierced stone panel). One shader each; the rest of the world keeps
+## the plain one, so it pays for neither.
+static func variant(define: String) -> Shader:
+	if not _variants.has(define):
+		var sh := Shader.new()
+		sh.code = SURFACE.code.replace("shader_type spatial;\n", "shader_type spatial;\n#define %s\n#define LIB_BASIS\n" % define)
+		_variants[define] = sh
+	return _variants[define]
+
+
+## A street prop's baked or cut material (P2-264): the library surface of `id` with `opts` on the variant `define`,
+## with `params` (its maps and their numbers), one per `key` (kind, level and slot), kept with the library's own so
+## the audit's A/B (set_detail) and the cover reach it.
+static func baked(id: String, opts: Dictionary, define: String, params: Dictionary, key: String) -> ShaderMaterial:
+	var ck := "bake|%s" % key
+	if _cache.has(ck):
+		return _cache[ck]
+	var base := surface(id, opts)
+	if base == null:
+		return null
+	var m := base.duplicate() as ShaderMaterial
+	m.shader = variant(define)
+	m.resource_name = "lib_%s" % id
+	m.set_meta(META, id)
+	for k: String in params:
+		m.set_shader_parameter(k, params[k])
+	_cache[ck] = m
+	return m

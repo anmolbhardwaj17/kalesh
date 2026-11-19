@@ -62,8 +62,25 @@ func export_kind(id: String, info: Dictionary, file: String) -> String:
 	var lv := levels(id)
 	var top_box := AABB()
 	var images: Dictionary = Kinds.script_of(id).get_script_constant_map().get("IMAGES", {})
+	var bake: Dictionary = info.get("bake", {})
+	var high_file := ""
 	for lod in lv.size():
 		var mesh: ArrayMesh = lv[lod].mesh()
+		if lod in (bake.get("lods", []) as Array):
+			# (P2-264) a baked level: its atlas (UV2) and its mesh for the baker, the high build once
+			var err := _unwrap(mesh, float(bake.get("texel", 0.01)))
+			if err != "":
+				root.free()
+				return "%s level %d: %s" % [id, lod, err]
+			if high_file == "":
+				high_file = file.get_basename() + "_high.kpb"
+				var hm: ArrayMesh = (Kinds.script_of(id).call("high") as RefCounted).mesh()
+				dump(hm, high_file)
+			var low_file := file.get_basename() + "_lod%d.kpb" % lod
+			dump(mesh, low_file)
+			var sc: Array = bake.get("scale", [4]) if bake.get("scale", [4]) is Array else [bake.scale]
+			var mul: int = int(sc[mini(lod, sc.size() - 1)])
+			print("BAKE %s %d %s %s %d %d %s" % [id, lod, low_file, high_file, mesh.lightmap_size_hint.x * mul, mesh.lightmap_size_hint.y * mul, JSON.stringify(bake)])
 		for k in mesh.get_surface_count():
 			var mid := mesh.surface_get_name(k)
 			if not shared.has(mid):
@@ -122,6 +139,9 @@ func export_kind(id: String, info: Dictionary, file: String) -> String:
 	front.position = Vector3(0, top_box.size.y * 0.5, minf(top_box.position.z, 0.0) - 0.05)
 	root.add_child(front)
 	front.owner = root
+	var cut: Dictionary = info.get("cut", {})
+	if not cut.is_empty():
+		print("CUT %s %s" % [id, JSON.stringify(cut)])
 	var doc := GLTFDocument.new()
 	var st := GLTFState.new()
 	var err := doc.append_from_scene(root, st)
@@ -132,3 +152,58 @@ func export_kind(id: String, info: Dictionary, file: String) -> String:
 		return "could not write %s (error %d)" % [file, err]
 	print("EXPORT %s %s %s" % [id, file, JSON.stringify(counts)])
 	return ""
+
+
+## Gives a baked level its atlas (Godot's light map unwrap: UV2, one chart per smooth patch), keeping each surface's
+## name and material (the slots stay the library ids).
+static func _unwrap(mesh: ArrayMesh, texel: float) -> String:
+	var names := []
+	var mats := []
+	for k in mesh.get_surface_count():
+		names.append(mesh.surface_get_name(k))
+		mats.append(mesh.surface_get_material(k))
+	var err := mesh.lightmap_unwrap(Transform3D.IDENTITY, texel)
+	if err != OK:
+		return "unwrap failed (error %d)" % err
+	if mesh.get_surface_count() != names.size():
+		return "unwrap changed the surfaces"
+	for k in mesh.get_surface_count():
+		mesh.surface_set_name(k, names[k])
+		mesh.surface_set_material(k, mats[k])
+	return ""
+
+
+## Writes a mesh for the baker (tools/assets/prop_bake.mjs readMesh): every surface in one, positions, normals, UV2
+## when it has them, triangles.
+static func dump(mesh: ArrayMesh, path: String) -> void:
+	var pos := PackedVector3Array()
+	var nrm := PackedVector3Array()
+	var uv2 := PackedVector2Array()
+	var idx := PackedInt32Array()
+	var has_uv2 := true
+	for k in mesh.get_surface_count():
+		var a := mesh.surface_get_arrays(k)
+		var base := pos.size()
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		pos.append_array(v)
+		nrm.append_array(a[Mesh.ARRAY_NORMAL])
+		if a[Mesh.ARRAY_TEX_UV2] != null and (a[Mesh.ARRAY_TEX_UV2] as PackedVector2Array).size() == v.size():
+			uv2.append_array(a[Mesh.ARRAY_TEX_UV2])
+		else:
+			has_uv2 = false
+		var ii: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(v.size()))
+		var at := idx.size()
+		idx.resize(at + ii.size())
+		for q in ii.size():
+			idx[at + q] = ii[q] + base
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_buffer("KPB1".to_ascii_buffer())
+	f.store_32(pos.size())
+	f.store_32(idx.size() / 3)
+	f.store_32(1 if has_uv2 else 0)
+	f.store_buffer(pos.to_byte_array())
+	f.store_buffer(nrm.to_byte_array())
+	if has_uv2:
+		f.store_buffer(uv2.to_byte_array())
+	f.store_buffer(idx.to_byte_array())
+	f.close()

@@ -18,6 +18,8 @@ import { main as intake } from './intake.mjs';
 import { writeFaces } from './prop_faces.mjs';
 import { ensureImageSets } from './polyhaven_plants.mjs';
 import { writeImportSettings, cleanKindDir } from './library_import.mjs';
+import { bake, readMesh, writeMaps, mapImport } from './prop_bake.mjs';
+import { cutMap } from './prop_cut.mjs';
 
 export { importSettings, writeImportSettings } from './library_import.mjs';
 
@@ -33,6 +35,43 @@ export function parseExport(text) {
   for (const l of String(text).split('\n')) {
     const m = /^EXPORT (\S+) (\S+) (\[[\d,]*\])\s*$/.exec(l.trim());
     if (m) out.push({ id: m[1], file: m[2], tris: JSON.parse(m[3]) });
+  }
+  return out;
+}
+
+/** The exporter's bake lines (P2-264): "BAKE <id> <lod> <low.kpb> <high.kpb> <w> <h> <opts json>" as [{id, lod, low,
+ * high, size, opts}] and "CUT <id> <opts json>" as [{id, cut}]. Pure. */
+export function parseBakes(text) {
+  const bakes = [];
+  const cuts = [];
+  for (const l of String(text).split('\n')) {
+    const m = /^BAKE (\S+) (\d+) (\S+) (\S+) (\d+) (\d+) (\{.*\})\s*$/.exec(l.trim());
+    if (m) bakes.push({ id: m[1], lod: Number(m[2]), low: m[3], high: m[4], size: [Number(m[5]), Number(m[6])], opts: JSON.parse(m[7]) });
+    const c = /^CUT (\S+) (\{.*\})\s*$/.exec(l.trim());
+    if (c) cuts.push({ id: c[1], cut: JSON.parse(c[2]) });
+  }
+  return { bakes, cuts };
+}
+
+/** Bakes every level the exporter named and draws every cut map, into `dir`: {id: [files]}. */
+async function runBakes(text, dir) {
+  const { bakes, cuts } = parseBakes(text);
+  const out = {};
+  const highs = new Map();
+  for (const b of bakes) {
+    if (!highs.has(b.high)) highs.set(b.high, readMesh(fs.readFileSync(b.high)));
+    const t0 = Date.now();
+    const o = b.opts;
+    const res = bake(readMesh(fs.readFileSync(b.low)), highs.get(b.high), { size: b.size, cage: o.cage, ao: o.ao, rays: o.rays ?? 24, height: o.height, crease: o.crease, curve: o.curve, ground: !!o.ground });
+    const files = await writeMaps(res, path.join(dir, `${b.id}_lod${b.lod}`));
+    (out[b.id] ||= []).push(...files);
+    console.log(`baked ${b.id} level ${b.lod}: ${b.size.join('x')}, ${res.stats.texels} texels (${res.stats.missed} missed), high ${res.stats.tris} triangles, ${Date.now() - t0} ms`);
+  }
+  for (const c of cuts) {
+    const file = path.join(dir, `${c.id}_cut.png`);
+    await cutMap(c.cut, file);
+    (out[c.id] ||= []).push(file);
+    console.log(`cut map ${c.id}: ${c.cut.pattern} ${c.cut.px.join('x')}`);
   }
   return out;
 }
@@ -61,6 +100,7 @@ export async function main(argv) {
     console.log(`export failed: ${fail ? fail[1] : bad.join('\n') || 'no EXPORT_DONE line'}`);
     return 1;
   }
+  const maps = await runBakes(text, path.join(OUT, 'bake'));
   const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness', 'data', 'asset_library.json'), 'utf8'));
   const rows = parseExport(text);
   let refused = 0;
@@ -70,8 +110,15 @@ export async function main(argv) {
     const code = await intake([row.file, '--kind', row.id, '--licence', LICENCES[row.id] || LICENCE, '--source', sourceFor(kind), ...(args.dry ? ['--dry'] : [])]);
     if (code !== 0) refused++;
     else if (!args.dry) {
-      cleanKindDir(path.join(ROOT, 'game', 'assets', 'library', row.id), row.id);
-      writeImportSettings(path.join(ROOT, 'game', 'assets', 'library', row.id, `${row.id}.glb`));
+      const dir = path.join(ROOT, 'game', 'assets', 'library', row.id);
+      cleanKindDir(dir, row.id);
+      writeImportSettings(path.join(dir, `${row.id}.glb`));
+      // (P2-264) its baked maps beside the model, imported as data
+      for (const f of maps[row.id] || []) {
+        const to = path.join(dir, path.basename(f));
+        fs.copyFileSync(f, to);
+        if (!fs.existsSync(`${to}.import`)) fs.writeFileSync(`${to}.import`, mapImport());
+      }
     }
   }
   if (!args.keep) fs.rmSync(OUT, { recursive: true, force: true });
