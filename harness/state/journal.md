@@ -2281,3 +2281,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:40 replan RP-47 from note mmwo3sun0: applied: 13 crowd prompts turned into 4-view turnaround sheets
 - 2026-11-20 03:40 mentor message mmwo3sun0 handled (triage direction): Done: all 13 crowd cards in Needs you now ask for a turnaround sheet: the same person in one row, front, left side, back, right side, same pose and scale. Leads stay front only.
 - 2026-11-20 03:41 [P2-289] added: New lead models in the game (Bittu, Meera, Danny from the owner's 20 Nov uploads) and a play choice of lead and vehicle (type system)
+- 2026-11-20 03:41 replan RP-48 from note mmwo3ttlw: applied: task for the new lead models in the game
+- 2026-11-20 03:41 mentor message mmwo3ttlw handled (triage direction): All three are in: Bittu 25,772 triangles and 52 bones, Meera 24,011 and 52, Danny 28,231 and 28 bones (Danny's rig has no finger bones). Task added to put them in the game, first free lane.
