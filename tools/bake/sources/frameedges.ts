@@ -35,7 +35,7 @@ export const RASTER_N = N;
 export const RASTER_CELL_M = CELL;
 export const RASTER_TILE_M = TILE;
 /** The materials a walker stands on beside the roads; `ground` first. */
-const GROUND_LIKE = new Set(['lawn', 'walkway', 'footpath', 'forecourt', 'plot', 'pad', 'bed', 'planter']);
+const GROUND_LIKE = new Set(['lawn', 'walkway', 'footpath', 'chowk', 'forecourt', 'plot', 'pad', 'bed', 'planter']);
 
 /** Heights of the faces of the given materials of one tile on a CELL grid (the highest, or with `low` the lowest, per point). */
 function rasterFaces(t: TileContent, mats: ReadonlySet<string>, low = false): Float32Array {

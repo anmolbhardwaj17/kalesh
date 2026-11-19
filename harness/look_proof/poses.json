@@ -1395,6 +1395,71 @@
           "timeout": 10000
         }
       ]
+    },
+    {
+      "name": "pd01_crossing_chowk",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-159 perf: the golden street view pd01_crossing_chowk (harness/verify/scripts/golden_pd01_views.js, GOLDEN_STREET.md section 7) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/golden_pd01_views.js", "timeout": 120000, "params": {"only": ["pd01_crossing_chowk"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "pd01_market_fp_n",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-159 perf: the golden street view pd01_market_fp_n (harness/verify/scripts/golden_pd01_views.js, GOLDEN_STREET.md section 7) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/golden_pd01_views.js", "timeout": 120000, "params": {"only": ["pd01_market_fp_n"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "pd01_fortside_to_market",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-159 perf: the golden street view pd01_fortside_to_market (harness/verify/scripts/golden_pd01_views.js, GOLDEN_STREET.md section 7) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/golden_pd01_views.js", "timeout": 120000, "params": {"only": ["pd01_fortside_to_market"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "pd01_stand",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-159 perf: the golden street view pd01_stand (harness/verify/scripts/golden_pd01_views.js, GOLDEN_STREET.md section 7) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/golden_pd01_views.js", "timeout": 120000, "params": {"only": ["pd01_stand"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "pd01_chowk_mouth_w",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-159 perf: the golden street view pd01_chowk_mouth_w (harness/verify/scripts/golden_pd01_views.js, GOLDEN_STREET.md section 7) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/golden_pd01_views.js", "timeout": 120000, "params": {"only": ["pd01_chowk_mouth_w"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
     }
   ]
 }

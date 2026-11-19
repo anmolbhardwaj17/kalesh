@@ -179,6 +179,8 @@ export function addJunctionFaces(fs: FaceSet, input: MeshInput, index: StripInde
 
   input.junctions.forEach((j, ji) => {
     const piece = strips.length + ji;
+    // a junction of a street paved from wall to wall (P2-159, paved.ts) has its corners flush with the paving
+    const bandRaise = input.paved?.junctions.has(ji) ? 0 : KERB_RAISE;
     const n = j.arms.length;
     const st = j.arms.map((a) => endStation(strips, a));
     const kindAt = (a: MeshArm): number => (kinds[a.strip] as ArrayLike<number>)[a.end === 'start' ? 0 : (strips[a.strip] as Strip).st.length - 1] as number;
@@ -295,7 +297,7 @@ export function addJunctionFaces(fs: FaceSet, input: MeshInput, index: StripInde
     else {
       for (const b of j.bands) {
         const inner = b.ring.filter((it, k): it is Extract<MeshRingItem, { kind: 'pt' }> => it.kind === 'pt' && k < b.inner);
-        const pts = dedupe(b.ring.map((it, k) => corner(it, KERB_RAISE, it.kind === 'pt' && k >= b.inner ? inner : undefined)));
+        const pts = dedupe(b.ring.map((it, k) => corner(it, bandRaise, it.kind === 'pt' && k >= b.inner ? inner : undefined)));
         out.bands++;
         // no band where the edges gave way altogether; a band lies outside the ring, so it turns the other way
         if (pts.length < 3 || Math.abs(area2(pts)) < 0.01 || Math.sign(area2(pts)) === sense) out.droppedBands++;
@@ -449,7 +451,7 @@ export function addJunctionFaces(fs: FaceSet, input: MeshInput, index: StripInde
         if (b.ring.length < 3) continue;
         // where the face meets a strip or a junction built before, it meets it at that one's height (the spread
         // heights are a guess); a neighbour much higher or lower (a ramp on fill beside it) keeps its wall
-        const raise = b.kind === 'band' ? KERB_RAISE : 0;
+        const raise = b.kind === 'band' ? bandRaise : 0;
         for (const c of b.ring) {
           const h = index.edgeHeight(c.x, c.z, MEET_TOL_M) ?? builtHeight(c.x, c.z, sheet, MEET_TOL_M);
           if (h !== null && Math.abs(h + raise - c.y) <= MEET_MAX_M) {
@@ -458,12 +460,12 @@ export function addJunctionFaces(fs: FaceSet, input: MeshInput, index: StripInde
           }
         }
       }
-      const f = fs.add(b.ring, { piece, kind: b.kind, cut, raise: b.kind === 'band' ? KERB_RAISE : 0, sheet });
+      const f = fs.add(b.ring, { piece, kind: b.kind, cut, raise: b.kind === 'band' ? bandRaise : 0, sheet });
       if (f < 0) continue;
       faces.push(f);
       if (b.set) out.setFaces.add(f);
       const fr = flat(b.ring);
-      register({ ring: fr, ys: b.ring.map((c) => c.y - (b.kind === 'band' ? KERB_RAISE : 0)), sheet, ...boxOf([fr]) });
+      register({ ring: fr, ys: b.ring.map((c) => c.y - (b.kind === 'band' ? bandRaise : 0)), sheet, ...boxOf([fr]) });
     }
     out.faces.push(faces);
     out.sheets.push(sheet);

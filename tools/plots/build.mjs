@@ -21,11 +21,63 @@ import { dropByZone, fitLine, plotZoneFit } from '../bake/areas/zonefit_io.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const COVER_RES = 2;
+/** Cells a paved street's ground reaches from its faces (m): the widest Chandni Chowk front is about 9 m off its faces. */
+export const STREET_REACH_M = 14;
+/** ... and only on ground this near a building (m): the walk to the fronts, not an open lot beside the street. */
+export const STREET_FRONT_M = 7;
+
+/** The streets paved from wall to wall (harness/data/street_surfaces.json, P2-159): tile material -> 1-based number, and each number's cover. */
+export function streetCovers(root = ROOT) {
+  const file = path.join(root, 'harness', 'data', 'street_surfaces.json');
+  const byMaterial = new Map();
+  const covers = [];
+  if (!fs.existsSync(file)) return { byMaterial, covers };
+  for (const s of JSON.parse(fs.readFileSync(file, 'utf8')).streets ?? []) {
+    if (byMaterial.has(s.material)) continue;
+    covers.push(s.cover);
+    byMaterial.set(s.material, covers.length);
+  }
+  return { byMaterial, covers };
+}
+
+/**
+ * The ground of the paved streets on the 1 m class grid: a cell holds its street's number when the street's faces
+ * cover it, or when it is open ground or a walk a walk of at most `reach` cells (4-neighbour) from those faces that
+ * never steps on a road, a building, a lawn or water, nor on a cell more than `nearBuild` m from a building (the strip
+ * between the faces and the fronts, never out into an open lot or a forecourt, where the paving ends at the faces' own
+ * straight edge). `buildDist` (m to the nearest building cell) may be null: no such limit. 0 elsewhere. Pure.
+ */
+export function streetGround(grid, cls, pavedCell, reach, buildDist = null, nearBuild = Infinity) {
+  const N = grid.w * grid.h;
+  const out = new Uint8Array(N);
+  const dist = new Uint8Array(N).fill(255);
+  let frontier = [];
+  for (let c = 0; c < N; c++) if (pavedCell[c]) { out[c] = pavedCell[c]; dist[c] = 0; frontier.push(c); }
+  for (let d = 1; d <= reach && frontier.length; d++) {
+    const next = [];
+    for (const c of frontier) {
+      const i = c % grid.w;
+      const j = (c - i) / grid.w;
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const a = i + di; const b = j + dj;
+        if (a < 0 || b < 0 || a >= grid.w || b >= grid.h) continue;
+        const q = b * grid.w + a;
+        if (dist[q] <= d || (cls[q] !== CL_OPEN && cls[q] !== CL_WALK)) continue;
+        if (buildDist && buildDist[q] > nearBuild) continue;
+        dist[q] = d;
+        out[q] = out[c];
+        next.push(q);
+      }
+    }
+    frontier = next;
+  }
+  return out;
+}
 const CLASS_OF = {
   ground: CL_OPEN, forecourt: CL_OPEN, pad: CL_OPEN,
   lawn: CL_GREEN, bed: CL_GREEN, moat: CL_GREEN,
   water: CL_WATER,
-  walkway: CL_WALK, footpath: CL_WALK, kerb: CL_WALK, planter: CL_WALK, platform: CL_WALK,
+  walkway: CL_WALK, footpath: CL_WALK, chowk: CL_WALK, kerb: CL_WALK, planter: CL_WALK, platform: CL_WALK,
   road: CL_ROAD, parking: CL_ROAD, gore: CL_ROAD, marking: CL_ROAD, joint: CL_ROAD, median: CL_ROAD, railbed: CL_ROAD, bollard: CL_ROAD,
   plot: CL_BUILDING, building: CL_BUILDING, landmark: CL_BUILDING, landmark_red: CL_BUILDING, wallbase: CL_BUILDING,
 };
@@ -151,6 +203,11 @@ export async function buildPlots(opts = {}) {
     const j = Math.min(ch - 1, Math.max(0, Math.floor((z - grid.z0) / CG)));
     return coarse[j * cw + i];
   };
+  // streets paved from wall to wall (P2-159, harness/data/street_surfaces.json): the cells their tile material covers
+  // (pavedOf: cover name by material) and, below, the open ground beside them up to the fronts take the street's cover
+  const streets = streetCovers();
+  const pavedOf = streets.byMaterial;
+  const pavedCell = new Uint8Array(N);
   // rasterise by class priority: open, green, water, walk, road, building
   const order = [CL_OPEN, CL_GREEN, CL_WATER, CL_WALK, CL_ROAD, CL_BUILDING];
   for (const want of order) {
@@ -158,6 +215,7 @@ export async function buildPlots(opts = {}) {
       const [ox, oy, oz] = tile.header.origin;
       for (const m of tile.meshes) {
         if (CLASS_OF[m.material] !== want) continue;
+        const paved = pavedOf.has(m.material) ? pavedOf.get(m.material) : 0;
         const p = m.pos;
         const idx = m.idx;
         for (let k = 0; k + 2 < idx.length; k += 3) {
@@ -167,12 +225,13 @@ export async function buildPlots(opts = {}) {
           if ((want === CL_WALK || want === CL_ROAD) && Math.min(ay, by, cy) > lowAt(ax, az) + 3.5) continue;
           if (want === CL_BUILDING && m.material !== 'plot') {
             // roofs and massing: only the cells, never their height
-            scanTriangle(grid, ax, ay, az, p[b] + ox, by, p[b + 2] + oz, p[c] + ox, cy, p[c + 2] + oz, (cell) => { cls[cell] = CL_BUILDING; });
+            scanTriangle(grid, ax, ay, az, p[b] + ox, by, p[b + 2] + oz, p[c] + ox, cy, p[c + 2] + oz, (cell) => { cls[cell] = CL_BUILDING; pavedCell[cell] = 0; });
             continue;
           }
           scanTriangle(grid, ax, ay, az, p[b] + ox, by, p[b + 2] + oz, p[c] + ox, cy, p[c + 2] + oz, (cell, y) => {
             cls[cell] = want;
             if (want === CL_OPEN || want === CL_GREEN) height[cell] = y;
+            pavedCell[cell] = paved;
           });
         }
       }
@@ -373,6 +432,37 @@ export async function buildPlots(opts = {}) {
   wear[covers[rules.default.cover] ?? 0] ??= rules.default.wear;
   for (const ring of plan.dirt) scanPolygon(cg, ring, (c) => { coverCode[c] = covers.site; });
   for (const ring of plan.slabs) scanPolygon(cg, ring, (c) => { coverCode[c] = covers.concrete; });
+  // ground covered by a ring of its own (P2-159: the Lahori Gate forecourt flags), over the area's cover
+  for (const r of rules.cover_rings ?? []) {
+    const code = covers[r.cover];
+    if (code === undefined) throw new Error(`plot_edges.json cover_rings ${r.id}: no cover ${r.cover}`);
+    if (r.wear !== undefined) wear[code] = r.wear;
+    scanPolygon(cg, r.ring.map(([lon, lat]) => toWorld(lat, lon)), (c) => { coverCode[c] = code; });
+  }
+  // a street paved from wall to wall: its own faces and the open ground and walks next to them, up to the fronts and
+  // never across a road or a building (a walk of STREET_REACH_M cells from its faces), take its cover
+  {
+    const reach = streetGround(grid, cls, pavedCell, STREET_REACH_M, buildDist, STREET_FRONT_M);
+    let n = 0;
+    for (let j = 0; j < cg.h; j++) for (let i = 0; i < cg.w; i++) {
+      // the pixel's four 1 m cells: the street whose ground holds most of them (two at least)
+      const votes = new Map();
+      for (const [dx, dz] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+        const c = cellOf(grid, cg.x0 + i * cg.res + dx + 0.5, cg.z0 + j * cg.res + dz + 0.5);
+        if (c >= 0 && reach[c]) votes.set(reach[c], (votes.get(reach[c]) ?? 0) + 1);
+      }
+      let best = 0; let bv = 1;
+      for (const [k, v] of votes) if (v > bv) { best = k; bv = v; }
+      if (!best) continue;
+      const name = streets.covers[best - 1];
+      const code = covers[name];
+      if (code === undefined) throw new Error(`street_surfaces.json: cover ${name} is not in plot_edges.json covers`);
+      coverCode[j * cg.w + i] = code;
+      wear[code] ??= rules.cover_wear?.[name] ?? 0.6;
+      n++;
+    }
+    log(`paved streets: ${n} cover pixels`);
+  }
   // car parks: a 0.5 m mask, then the signed distance at the image's pixel centres
   let lx0 = Infinity; let lx1 = -Infinity; let lz0 = Infinity; let lz1 = -Infinity;
   for (const q of plan.lotQuads) for (const [x, z] of q) { lx0 = Math.min(lx0, x); lx1 = Math.max(lx1, x); lz0 = Math.min(lz0, z); lz1 = Math.max(lz1, z); }

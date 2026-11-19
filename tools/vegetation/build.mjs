@@ -12,6 +12,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { geoToWorld } from '../geo/projection.ts';
+import { distToLines } from '../bake/mesh/medianwalls.ts';
+import { readWalls } from '../bake/sources/medianwallfile.ts';
 import { distanceField, inRing, scanPolygon, scanTriangle } from '../plots/raster.ts';
 import { BUSHES, SPECIES, mergeGreenery, speciesOf } from './model.ts';
 import { C_BUILDING, C_GREEN, C_MEDIAN, C_OPEN, C_PAVED, C_ROAD, C_WALK, C_WATER, checkPlan, makePlan } from './plan.ts';
@@ -24,13 +26,13 @@ const CLASS_OF = {
   lawn: C_GREEN, bed: C_GREEN, moat: C_GREEN,
   forecourt: C_PAVED, pad: C_PAVED,
   water: C_WATER,
-  walkway: C_WALK, footpath: C_WALK, kerb: C_WALK, planter: C_WALK, platform: C_WALK,
+  walkway: C_WALK, footpath: C_WALK, chowk: C_WALK, kerb: C_WALK, planter: C_WALK, platform: C_WALK,
   median: C_MEDIAN,
   road: C_ROAD, parking: C_ROAD, gore: C_ROAD, joint: C_ROAD, railbed: C_ROAD, bollard: C_ROAD,
   plot: C_BUILDING, building: C_BUILDING, landmark: C_BUILDING, landmark_red: C_BUILDING, wallbase: C_BUILDING,
 };
 /** Materials of decks and their parts: a triangle of these high over the ground marks the cells under it. */
-const DECK = new Set(['road', 'footpath', 'kerb', 'median', 'marking', 'joint', 'gore', 'parking', 'railbed', 'underside', 'fascia', 'barrier', 'platform', 'fob', 'ceiling', 'abutment', 'retaining', 'pier']);
+const DECK = new Set(['road', 'footpath', 'chowk', 'kerb', 'median', 'marking', 'joint', 'gore', 'parking', 'railbed', 'underside', 'fascia', 'barrier', 'platform', 'fob', 'ceiling', 'abutment', 'retaining', 'pier']);
 const HAS_HEIGHT = new Set([C_OPEN, C_GREEN, C_PAVED, C_MEDIAN]);
 const VEHICLES = new Set(['hatch', 'sedan', 'suv', 'van', 'taxi', 'auto', 'erick', 'scooter', 'moto', 'bus', 'truck', 'tempo']);
 
@@ -315,6 +317,21 @@ export async function buildVegetation(opts = {}) {
   // trunk within 0.35 m of a road, footway or building triangle, or a bush on one, is dropped
   const exact = exactFilter(tiles, size, plan);
   log(`exact check dropped ${exact.trees} trees and ${exact.bushes} bushes`);
+  // a median built as a wall (P2-159, harness/data/median_walls.json; Street View 06: dusty soil and litter, neem
+  // trees and palms, no planted shrubs): no median shrubs inside its box (its trees come with the median kit, P2-160)
+  // (the stretch between the wall's two ends on the signed map, tools/bake/mesh/medianwalls.ts; only shrubs within 12 m
+  // of the walled street's centre lines, so a planted median of a side street in the paint zone keeps its shrubs)
+  const walls = readWalls(ROOT);
+  if (walls.length) {
+    const n0 = plan.bushes.length;
+    const onWall = (b) => walls.some((w) => {
+      const x = b.x - off[0];
+      const z = b.z - off[1];
+      return x >= w.box.minX && x <= w.box.maxX && z >= w.box.minZ && z <= w.box.maxZ && distToLines(w.lines, x, z) <= 12;
+    });
+    plan.bushes = plan.bushes.filter((b) => b.by !== 'median' || !onWall(b));
+    log(`median walls: ${n0 - plan.bushes.length} median shrubs left out on ${walls.length} wall medians`);
+  }
 
   // the zone-fit check (P2-121): every tree is of a species its zone plants, no layout study fact broken
   const zoneFit = plantZoneFit(ROOT, index.stage ?? 'pilot', plan.trees, SPECIES.map((s) => s.id), off);
@@ -410,7 +427,7 @@ function canopyShare(grid, trees, areaOf, ids, names) {
   return Object.fromEntries(Object.keys(tot).map((n) => [n, Math.round((hit[n] / tot[n]) * 1000) / 1000]));
 }
 
-const HARD = new Set(['road', 'parking', 'gore', 'joint', 'median', 'footpath', 'kerb', 'walkway', 'planter', 'building', 'plot', 'landmark', 'landmark_red', 'wallbase', 'railbed', 'platform']);
+const HARD = new Set(['road', 'parking', 'gore', 'joint', 'median', 'footpath', 'chowk', 'kerb', 'walkway', 'planter', 'building', 'plot', 'landmark', 'landmark_red', 'wallbase', 'railbed', 'platform']);
 const SOLID = new Set(['building', 'plot', 'landmark', 'landmark_red', 'wallbase']);
 
 /** Drops plants whose trunk (or bush foot) lies on a hard triangle of its own tile (tools/vegetation/pilot_vegetation.test.mjs checks the same). */

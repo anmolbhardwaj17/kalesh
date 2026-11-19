@@ -1,0 +1,143 @@
+[
+  {
+    "phase": "P2",
+    "title": "Pilot south-west edge baked: Kartavya Path west, Vijay Chowk, Raisina Hill and the Bangla Sahib site",
+    "desc": "Pillar 3 (the city opens up: real Delhi is the reward, the first sight of a landmark is a moment). Replan RP-34 and RP-35 (owner 2026-11-19: \"i feel game should have bangla sahib as well in game\"; \"we have Rashtrapati Bhavan. Area. So are we building that building as well? I think we should.\"). Golden street first: deps P2-165 and P2-166; a rejection of the golden street reopens it first. Why this task: the current pilot bake (game/world/tiles, tile names are floor(world m / 250)) stops on Kartavya Path about 600 m west of India Gate. Zone coverage by the km grid of harness/data/zones.json: RL-01 8 of 8 tiles baked, RL-H1 Kartavya Path lawns 0 of 10, RL-02 Vijay Chowk 0 of 2. Rashtrapati Bhavan is only a far silhouette at its real bearing (game/world/tiles/landmarks.json far list, about world -2277, 306). Gurudwara Bangla Sahib (real 28.6262 N, 77.2090 E, about world -1380, -1010) lies 130 to 250 m outside the baked west columns, and the registry has no object for it (harness/reports/map/landmarks/registry.json has no 'Bangla'). Do: (1) extend the baked stage (the pilot outline, or the frame bake's content area if the game has moved to it by then; knowledge/world-and-map.md) to cover RL-H1, RL-02, the Rashtrapati Bhavan forecourt to its gates and the palace footprint, North Block, South Block, and the Bangla Sahib compound with its street edge on Baba Kharak Singh Marg and Ashoka Road. Roads come from the signed final_network.json only: no road moves (the map is signed, harness/design/map/BENT_MAP.md). (2) Raisina Hill ground: Vijay Chowk about 214 m, rising about 9 m to about 223 m at the forecourt, with the slope between the two blocks (STAGE2_DISTRICTS.md section 5 'Height'). (3) Registry: landmark_list.json lines by Wikidata and OSM id (never by name) for Gurudwara Bangla Sahib (signature, worship true; find and fix why the pilot extract has no object for it), North Block and South Block (signature); Rashtrapati Bhavan moves from far to placed. Parliament House is not added here (the owner chooses from harness/design/LANDMARKS_STATUS.md). (4) Drawn areas in harness/data/areas/areas.geojson: bangla_sahib and raisina (zones RL-02, RL-H1), rough outlines from the satellite (the compound wall; Vijay Chowk to the palace gates); the studies refine them. (5) The new tiles get the generator's plain output under the Lutyens zoning (near India Gate only princely houses, government blocks and bungalows; no shops or houses in the lawns) and nothing more: finishing waits for the studies. Merge main into the branch first, then one whole bake at the end under the heavy lock.",
+    "accept": [
+      "The new tiles exist and cover RL-H1 10 of 10 and RL-02 2 of 2 tiles (counted with the km grid to world tile rule above), the palace footprint, both blocks and the Bangla Sahib compound; the tile list and the counts are in the report",
+      "Bake gates report 0 or explained; maphealth shows no new problem against the last report; the seam scan pairs on the old tiles do not grow (harness/data/seam_baseline.json)",
+      "Ground heights: Vijay Chowk 213 to 215 m, the forecourt 222 to 224 m, and a height profile along the axis from India Gate to the forecourt with no step over 0.3 m (the profile is printed)",
+      "Registry: npm run landmarks and the pilot registry tests green; Bangla Sahib, North Block, South Block and Rashtrapati Bhavan are placed (not far) and pass the position test at 10 m with north up and -Z",
+      "Perf: india_gate_60, india_gate_140 and india_gate_200 stay inside the signed budget and load time inside its budget (numbers printed with the machine load)",
+      "Eye-level shots at player height, read: Kartavya Path looking west from India Gate, Vijay Chowk, the Bangla Sahib gate. Roads join, no floating or sunk ground, no second Rashtrapati Bhavan (the far silhouette is gone where the placed one stands)",
+      "The ten golden street views (harness/verify/scripts/golden_pd01_views.js) are reshot after the bake and match the shots before it"
+    ],
+    "deps": ["P2-165", "P2-166"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "mentor",
+    "type": "map",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Gurudwara Bangla Sahib: layout study, facts, blueprint and target frames",
+    "desc": "Pillar 3 (the city opens up: real Delhi is the reward, the first sight of a landmark is a moment). Replan RP-34 (owner 2026-11-19: \"i feel game should have bangla sahib as well in game\"). Golden street first: runs after P2-165 and P2-166 through #1. Respect rule (GAME.md 'Respect rule', places of worship): it appears only where it really is, built with care, never a combat arena, no violence there, no mission action inside; it is quiet ground like the Jama Masjid (STAGE2_DISTRICTS.md PD-08). Study the site from the satellite and 8 or more dated photos (Wikimedia Commons; author, licence and source recorded; copies at 1280 px in harness/design/target/bangla_sahib/): the white marble main hall and its arched front, the gold onion dome with its ribbed sheath and kalash, the small gold-domed chhatris, the nishan sahib (the tall pole sheathed in cloth with the saffron flag), the sarovar with its marble walk and colonnade, the gate and forecourt, the shoe deposit and head covering stand, the langar hall front, the edge on Baba Kharak Singh Marg and Ashoka Road (traffic, parking, stalls outside the wall if the photos show them), in day, dusk and night (the dome lit). Write harness/design/areas/bangla_sahib_layout.md with sizes read from the satellite and photos (hall footprint, dome top height, sarovar size, pole height), the facts file harness/design/areas/bangla_sahib_layout_facts.json (format: LAYOUT_SUMMARY.md 'Checkable facts'; for example no shops inside the wall, no vehicles inside, no parked cars on the sarovar side), the blueprint harness/data/blueprints/bangla_sahib.json (parts, sizes, materials from the material library, prop counts, devotees per 100 m2 by time of day) and target board entries in harness/data/target_board.json for day, dusk and night. A section 'How it is shown': devotees with heads covered and barefoot inside the gate; police, chases and fights stop at the gate; the kirtan is sound only from a licensed or owner-made recording (an asset request with assets.mjs; never synthesised); until it arrives the site has water and a quiet murmur. Set the tier and triangle budget: signature (level 0 at most 12,000 triangles, knowledge/world-and-map.md) unless the close bar at 1 to 3 m needs hero (FIDELITY_BAR.md line 2), then hero with the heroesAtFullDetailInView limit checked against the CP circle 1 km away.",
+    "accept": [
+      "node harness/bin/studygate.mjs status bangla_sahib prints the study, facts, blueprint and target frames in day, dusk and night as present",
+      "At least 8 dated photos with author, licence and source are listed in the study; a plan sheet with the satellite, the blueprint and the photos side by side is written and read",
+      "The study gives each size with its source (satellite or photo), the tier with its triangle budget, and the 'How it is shown' section",
+      "The kirtan sound request is registered (node harness/bin/assets.mjs list shows it) and the blueprint names the quiet placeholder sound"
+    ],
+    "deps": ["#1"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "mentor",
+    "type": "planner",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Raisina: layout study, facts, blueprint and target frames for Rashtrapati Bhavan, North and South Block and Vijay Chowk",
+    "desc": "Pillar 3 (the city opens up: first sight of a landmark is a moment) and pillar 2 (filmi, never cheap: M61 starts at Vijay Chowk and runs down Kartavya Path). Replan RP-35 (owner 2026-11-20: \"So are we building that building as well? I think we should.\"). Golden street first: runs after P2-165 and P2-166 through #1. Zones RL-02 (anchor 'The dome, framed by the two blocks') and the west part of RL-H1 ('The dome behind you, the Gate ahead'). Study from the satellite and 12 or more dated photos (Commons; author, licence, source; copies at 1280 px in harness/design/target/raisina/): the palace east front (colonnade, central portico, the dome on its drum, chhatris), the forecourt (Jaipur Column, iron gates and railings, guard posts), North Block and South Block (the twin secretariat blocks in cream and red sandstone, their domes, towers and jaalis, the Dominion Columns), the slope between the blocks (how the dome dips behind the slope from Vijay Chowk), Vijay Chowk (pools, red sandstone, lamps), the view from India Gate down Kartavya Path at about 2 km (the palace pale on the hill through haze), and night (floodlit palace and blocks). Access in play: the climb is public up to the forecourt gates; the President's Estate behind the gates is backdrop (STAGE2_DISTRICTS.md section 5 'Backdrop'). Parliament House is in view to the north east of Vijay Chowk: keep a backdrop slot for it in the blueprint and do not build it (the owner chooses from LANDMARKS_STATUS.md). Write harness/design/areas/raisina_layout.md (sizes with sources: palace front width, dome top height, block lengths, the heights at Vijay Chowk and the forecourt), the facts file (no shops, no houses, no clutter: Lutyens wear 0.03, STYLE_BIBLE.md 'Lutyens bungalow road'), the blueprint harness/data/blueprints/raisina.json, and target board entries for RL-02 and RL-H1 in day, dusk and night, including the India Gate to palace distance frame the owner named. Tier: Rashtrapati Bhavan signature (the owner's word) unless the close bar at 1 to 3 m needs hero (FIDELITY_BAR.md line 2; the skipped P7-004 had it as a hero); North and South Block signature. Fold in the Rashtrapati Bhavan notes of P2-087 and P2-116 (ground under the far palace, pale not dark).",
+    "accept": [
+      "node harness/bin/studygate.mjs status raisina RL-02 prints the study, facts, blueprint and target frames in day, dusk and night as present",
+      "At least 12 dated photos with author, licence and source are listed; a plan sheet with the satellite, the blueprint and the photos side by side is written and read",
+      "The study gives each size with its source, the tier and triangle budget of each of the three landmarks, the sightline of the RL-02 anchor (dome framed between the blocks) and the Parliament backdrop slot"
+    ],
+    "deps": ["#1"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "mentor",
+    "type": "planner",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Gurudwara Bangla Sahib built: the main hall, the gold dome, the chhatris and the nishan sahib",
+    "desc": "Pillar 3 (real Delhi is the reward, the first sight of a landmark is a moment). Replan RP-34. From the study and blueprint of #2: a recipe bangla_sahib.gd in the landmark parts kit (game/world/landmarks/recipes/, keyed in tools/bake/landmarks/kit.ts KIT_RECIPES by registry id): the white marble main hall with its arched front, the gold onion dome with ribs and kalash, the gold-domed chhatris, the nishan sahib with its saffron flag (static until P2-112 brings waving flags), the entrance. LOD chain at the tier's distances (game/world/systems/landmarks.gd RANGES or the hero slots), a far level, night uplight on the dome and the front (the LIT list), materials from the material library: white marble with soft weathering and joints, gold with a warm specular, never a flat yellow. Close detail at 1 to 3 m (jaali, inlay, dome ribs, kalash) by geometry or normal detail inside the budget. worship true. Respect rule: built with care, nothing on or around it that mocks or labels.",
+    "accept": [
+      "Side by side with dated photos at 10 m, at 60 m from Baba Kharak Singh Marg and at 200 m: silhouette and colours match, and the dome height to hall height ratio is within 10 percent of the study",
+      "Level 0 triangles inside the study's budget (printed); the levels cross-fade with no pop (5 shots across each switch distance)",
+      "Night: the dome and front are lit and read from 200 m (shot)",
+      "test_landmark_kit covers the new recipe: every vertex of every level within 0.15 m of the plan; the registry position is within 10 m and the front faces as the study says"
+    ],
+    "deps": ["#2"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "mentor",
+    "type": "landmark",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Gurudwara Bangla Sahib: the sarovar, the forecourt, devotees and the street edge, judged",
+    "desc": "Pillar 3 (the city opens up: a district with people and sound). Replan RP-34. New to play: drive from the CP Outer Circle along Baba Kharak Singh Marg to the gate, leave the vehicle, and walk barefoot ground to the sarovar with the gold dome over the water. Build from the blueprint of #2: the sarovar (the game's water material with a raised marble coping and a step down; the reflection of the dome visible), the marble walk and colonnade, the gate and forecourt, the shoe deposit and head covering stand, the langar hall front, devotees at the blueprint's density by time of day (slow walk, heads covered, barefoot inside the gate), the street edge (traffic and parking on Baba Kharak Singh Marg, stalls outside the wall where the photos show them), the placeholder sound (water and murmur; the kirtan only from the registered request). Quiet ground: a flag in the zone data says no combat, no chase and no police action inside the gate; the P3 combat and wanted systems read it (if they do not exist yet, a DEFERRED.md row names the P3 task that must read it). Then the look-judge on the bangla_sahib area (judge.mjs); a fail becomes one fix task with the judge's items.",
+    "accept": [
+      "An input-only route scenario from the CP Outer Circle to the gate and on foot to the sarovar walk passes (its name in the report); shots at player height at the gate, on the sarovar walk and of the dome over the water are read",
+      "The sarovar reads as water at 2, 15 and 60 m in day and night, with the dome reflected (shots)",
+      "Devotee counts per 100 m2 at day, dusk and night are inside the blueprint's ranges (numbers printed)",
+      "The quiet ground flag is in the zone data and a test reads it; the kirtan request is listed by assets.mjs",
+      "A perf scene at the gate stays inside the signed budget (frame time and draw calls printed)",
+      "A look-judge verdict on the bangla_sahib area exists (judge report path); a fail has become a fix task"
+    ],
+    "deps": ["#4"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "mentor",
+    "type": "landmark",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Rashtrapati Bhavan built: the palace front, the dome, the forecourt and the Jaipur Column",
+    "desc": "Pillar 3 (the first sight of a landmark is a moment). Replan RP-35. From the study and blueprint of #3: a recipe rashtrapati_bhavan.gd in the landmark parts kit: the east front with its colonnade and central portico, the dome on its drum, the chhatris, the forecourt with the Jaipur Column, the iron gates and railings and the guard posts, standing on the Raisina Hill ground of #1 so nothing floats (the owner's note of 2026-11-15: 'seems floating, that's wrong'). LOD chain and a far level that reads pale through the haze from India Gate, never a dark blob (OWNER_EYE.md: far landmarks fade into the haze with the sky colour); night floodlight. Materials: cream and red sandstone from the material library with Lutyens wear (0.03). Close detail at 1 to 3 m on the gates, railings and forecourt stone, and at 10 m on the front.",
+    "accept": [
+      "Side by side with dated photos at 1 to 3 m (gate and forecourt stone), 10 m, 150 m from Vijay Chowk and about 2 km from India Gate: silhouette, dome proportion and colours match",
+      "No floating base: the P2-116 complaint view (Kartavya Path mid-west) and the India Gate view are reshot and show ground under the palace",
+      "Level 0 triangles inside the study's budget (printed); levels cross-fade with no pop (5 shots across each switch distance)",
+      "Night: the floodlit palace reads from India Gate at about 2 km (shot)",
+      "test_landmark_kit covers the recipe; the position test passes at the tier's tolerance (signature 10 m, hero 5 m and 5 degrees)"
+    ],
+    "deps": ["#3"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "mentor",
+    "type": "landmark",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "North Block, South Block and Vijay Chowk built",
+    "desc": "Pillar 3 (the first sight of a landmark is a moment). Replan RP-35. From the study of #3: North Block and South Block from one recipe, each built from its own footprint (not a mirrored copy of the other): the long sandstone ranges, their domes, towers and jaalis, the Dominion Columns on the forecourt; the slope between the blocks to the palace; Vijay Chowk with its pools, red sandstone paving, lamps and the west ends of the Kartavya Path canals. Lutyens zoning and wear, no clutter. The RL-02 anchor must read: from Vijay Chowk the dome sits framed between the two blocks.",
+    "accept": [
+      "Side by side with dated photos at 10 m from each block, from the middle of Vijay Chowk and from the top of the slope: silhouette, domes and colours match",
+      "The anchor frame from Vijay Chowk shows the dome between the two blocks inside the study's sightline (shot read)",
+      "Level 0 triangles inside the budget (printed); test_landmark_kit covers the recipe; both blocks pass the position test at 10 m",
+      "The Vijay Chowk pools read as water at 15 m in day and night (shots)"
+    ],
+    "deps": ["#6"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "mentor",
+    "type": "landmark",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Raisina axis: the drive from India Gate to the palace gates, the lawns, night light and the look-judge",
+    "desc": "Pillar 3 (the city opens up) and pillar 2 (filmi, never cheap: the M61 chase runs down this axis). Replan RP-35. New to play: drive from India Gate along Kartavya Path to Vijay Chowk and up the slope to the closed forecourt gates, with the palace growing out of the haze; walk the lawns and canals. Build the west Kartavya Path lawns, canals and tree rows on the new tiles of #1 to the bar of the RL-01 hexagon (same kits and water), the guard posts and closed gates at the forecourt, and the night light of the whole axis (floodlit palace and blocks, the avenue lamps). Check the far levels and haze from India Gate. Then the look-judge on RL-02 and RL-H1 (judge.mjs); a fail becomes one fix task with the judge's items.",
+    "accept": [
+      "An input-only drive scenario from India Gate to the forecourt gates passes (name and drive time in the report), and an input-only walk scenario on the Kartavya Path lawns passes",
+      "The board views of RL-02 and RL-H1 in day, dusk and night are shot at player height and compared with the target frames of #3",
+      "Perf: india_gate_60, india_gate_140, india_gate_200 and a new perf scene at Vijay Chowk stay inside the signed budget (numbers printed)",
+      "A look-judge verdict on RL-02 and RL-H1 exists (judge report path); a fail has become a fix task"
+    ],
+    "deps": ["#7"],
+    "agent": "builder",
+    "priority": 2,
+    "kind": "mentor",
+    "type": "landmark",
+    "model": "opus"
+  }
+]

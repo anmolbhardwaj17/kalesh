@@ -2250,9 +2250,9 @@
       "average": 7.44,
       "meets": false,
       "pass": false,
-      "notes": "Walk-up bar 7.5, average 7.38: just under. Next: recolour the foot dust to a warm pale tone, chips on tier corners, a star on a second visible face, thicker tiers",
-      "status": "redo",
-      "round": 4,
+      "notes": "owner 2026-11-19: 'lets allow that bollard as accepted too' (critic 7.44 at 8ca7dac5)",
+      "status": "ok",
+      "round": 2,
       "history": [
         {
           "date": "2026-11-19",
@@ -2322,7 +2322,8 @@
             "game": 8
           }
         }
-      ]
+      ],
+      "statusByHand": true
     },
     {
       "id": "cc_jaali_screen",
@@ -3477,8 +3478,8 @@
       "average": 7.38,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.31, under 7.5. Refs are Delhi (Netaji Subhash Marg, Old Delhi). Next: a second and third bundle with taps down to a shopfront, taped joints, a kite string and a hanging coil at the head",
-      "status": "redo",
+      "notes": "owner 2026-11-20: 'the overhead wires can also be proceeded. They seem to be okay.' (critic 7.38 at 194709fb)",
+      "status": "ok",
       "round": 4,
       "history": [
         {
@@ -3532,7 +3533,8 @@
             "game": 7.5
           }
         }
-      ]
+      ],
+      "statusByHand": true
     },
     {
       "id": "stall_tarp",

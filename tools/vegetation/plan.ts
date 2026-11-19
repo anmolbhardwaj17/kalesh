@@ -371,7 +371,11 @@ export function makePlan(inp: PlanInput): Plan {
   for (const c of ordered((c) => inp.cls[c] === C_MEDIAN && bushOk(inp, c), (c) => (areaAt(c).g.street_trees >= 3 ? 1 : 0), 31)) {
     const [x, z] = at(c);
     const k = hash01(Math.floor(x / 150), Math.floor(z / 150), inp.seed + 33) < 0.6 ? BUSH_INDEX.oleander : BUSH_INDEX.bougainvillea;
-    addBush(k as number, c, x, z, yawOf(x, z), 1.3 + hash01(c, 1, inp.seed) * 0.6, 'median', 2.6);
+    // planted by people, grown by nature (OWNER_EYE): never a row at one spacing (P2-159, the walk shots' pattern check
+    // found rows of 9 to 15 median bushes at 3.4 and 5.7 m on Netaji Subhash Marg): a gap now and then, a spacing of
+    // 2.6 to 5.5 m each, and bare stretches of soil 7 m long here and there (packing alone settles at one spacing)
+    if (hash01(Math.floor(x / 7), Math.floor(z / 7), inp.seed + 5) < 0.3) continue;
+    addBush(k as number, c, x, z, yawOf(x, z), 1.3 + hash01(c, 1, inp.seed) * 0.6, 'median', 2.6 + hash01(c, 9, inp.seed + 5) * 2.9);
   }
   // hedges just inside the lawn edge, yawed along the edge (the gradient of the edge distance)
   const edgeYaw = (c: number): number => {

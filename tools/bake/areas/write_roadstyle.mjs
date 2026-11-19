@@ -29,13 +29,20 @@ const ring = JSON.parse(fs.readFileSync('harness/data/districts/pilot_centre.geo
 const PAD = 300;
 const box = { x0: Math.min(...ring.map((p) => p.x)) - PAD, x1: Math.max(...ring.map((p) => p.x)) + PAD, z0: Math.min(...ring.map((p) => p.z)) - PAD, z1: Math.max(...ring.map((p) => p.z)) + PAD };
 const g = buildGrid(table, (x, z) => resolveAt(index, x, z), box);
+// the medians built as a wall (P2-159, harness/data/median_walls.json): their paint zones in the bake frame, the ends
+// taken from the signed map (tools/bake/mesh/medianwalls.ts), so the road shader paints a tall median face there as
+// the wall and nowhere else
+const { readWalls } = await import('../sources/medianwallfile.ts');
+const r10 = (v) => Math.round(v * 10) / 10;
+const walls = readWalls('.').map((w) => [r10(w.box.minX), r10(w.box.minZ), r10(w.box.maxX), r10(w.box.maxZ)]);
 const out = {
-  _doc: 'Road surface style grid of the pilot (P2-035), written by tools/bake/areas/roadstyle.mjs from harness/data/road_style.json and the area division; do not edit by hand. Cells of cell_m metres in the bake frame (origin India Gate, x east, z south) from x0, z0; the game adds its world frame offset. rgba: base64 of w * h RGBA bytes, row by row from z0: R wear, G paint, B kerb paint (kind * 64 + share * 63; kinds plain, black_yellow, black_white), A yellow centre line (128) + drains * 127.',
+  _doc: 'Road surface style grid of the pilot (P2-035), written by tools/bake/areas/roadstyle.mjs from harness/data/road_style.json and the area division; do not edit by hand. Cells of cell_m metres in the bake frame (origin India Gate, x east, z south) from x0, z0; the game adds its world frame offset. rgba: base64 of w * h RGBA bytes, row by row from z0: R wear, G paint, B kerb paint (kind * 64 + share * 63; kinds plain, black_yellow, black_white), A yellow centre line (128) + drains * 127. walls: the paint zones [x0, z0, x1, z1] of the medians built as a wall (harness/data/median_walls.json resolved on the signed map by tools/bake/mesh/medianwalls.ts, P2-159), at most 4.',
   x0: g.x0,
   z0: g.z0,
   cell_m: g.cell_m,
   w: g.w,
   h: g.h,
+  walls: walls.slice(0, 4),
   rgba: Buffer.from(g.bytes).toString('base64'),
 };
 const text = `${JSON.stringify(out, null, 1)}\n`;
