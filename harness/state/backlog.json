@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:48:45.365Z",
+  "updated": "2026-11-19T22:48:49.498Z",
   "phases": [
     {
       "id": "P0",
@@ -12835,7 +12835,7 @@
       "id": "P3-015",
       "phase": "P3",
       "title": "Red Fort pedestrian subway under Netaji Subhash Marg: walkable underground crossing",
-      "desc": "Owner 2026-11-19: 'later on we will build this pedestrian subway, but that will come later, not anytime soon.' Today the golden street (PD-01) builds the subway entry and its signs, shut (notice N34 default; Street View references in harness/design/reference/owner/netaji_subhash_marg/, gitignored). This task makes it walkable: stairs and ramps on both sides, the underground passage with lights, walls and signs, joined to the foot network, at the real place, without moving any road line (the map is signed). Time not set; DEFERRED.md row.",
+      "desc": "Owner 2026-11-19: 'later on we will build this pedestrian subway, but that will come later, not anytime soon.' Today the golden street (PD-01) builds the subway entry and its signs, shut (notice N34 default; Street View references in harness/design/reference/owner/netaji_subhash_marg/, gitignored). This task makes it walkable: stairs and ramps on both sides, the underground passage with lights, walls and signs, joined to the foot network, at the real place, without moving any road line (the map is signed). Time not set; DEFERRED.md row. P3 plan 2026-11-20: moved to P5 at priority 5. Owner: 'that will come later, not anytime soon'. The P3 gate must not wait for it; the Red Fort area gets its next pass with M10 (Red Fort rush) in P5, whose planner decides if it is built then or moved on. Pillar: The city opens up (a real way under the road at the Red Fort).",
       "accept": [
         "A player walks from one side of Netaji Subhash Marg to the other through the subway (play script)",
         "stairs, passage and signs read right at 1 to 3 m against dated photos (sheet read)",
