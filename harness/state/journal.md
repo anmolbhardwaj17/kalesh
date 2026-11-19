@@ -2083,3 +2083,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 06:24 mentor message mmwmu85bk handled (triage answer): Rough estimate for the whole map at one builder and one verifier: about 3 to 4 months (range 2.5 to 5); breakdown and what speeds it up in the terminal.
 - 2026-11-19 06:26 mentor message mmwmua9e7 handled (triage answer): The standard says what good looks like, not how to make it; the builder sees its own work less sharply than the critic, so first versions miss. Proposed fix in the terminal: a pre-check against the critic's own lines before hand-in.
 - 2026-11-19 06:27 [P2-156] edited: accept+
+- 2026-11-19 06:27 replan RP-22 from note mmwmubwk1: applied: Prop pre-check, per-kind recipes, start from passed props: rule from P2-156 on
+- 2026-11-19 06:27 mentor message mmwmubwk1 handled (triage direction): Done: the pre-check, per-kind wear recipes and starting from passed props are a rule (REALITY_MATCH.md, decisions.md) and in P2-156's checklist.

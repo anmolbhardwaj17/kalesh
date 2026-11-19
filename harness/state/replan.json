@@ -252,6 +252,18 @@
         "by": "orchestrator",
         "note": "Prop pass bar by view class: road 7.5, walk-up 8"
       }
+    },
+    {
+      "id": "RP-22",
+      "msg": "mmwmubwk1",
+      "text": "Yes, I agree.",
+      "at": "2026-11-19T00:57:49.515Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T00:57:49.515Z",
+        "by": "orchestrator",
+        "note": "Prop pre-check, per-kind recipes, start from passed props: rule from P2-156 on"
+      }
     }
   ]
 }
