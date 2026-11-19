@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T14:37:13.625Z",
+  "updated": "2026-11-19T15:57:00.622Z",
   "phases": [
     {
       "id": "P0",
@@ -9126,7 +9126,9 @@
       "kind": "feature",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Stopped by the owner 2026-11-19 ('stop work wherever it can be stopped safely'). Work saved unverified as b12d2543 on task/P2-159-golden-street-build (pushed): buildings, ground, kerbs and materials built, one pilot rebake done (tiles 099142ac9bcd97 in the main checkout), placement layers pass run. Not done: golden views, quick, report, verifier. Resume: continue from that commit."
+      ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 720,
