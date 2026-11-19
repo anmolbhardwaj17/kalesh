@@ -1539,3 +1539,4 @@ Why: the owner's bar by view class (2026-11-19) must come from one place, never 
 By: builder P2-155 round 3.
 
 - 2026-11-19: P2-076 after round 4 (Anmol: "if it doesn't work, we can mark it as deferred with the root causes and all and continue working on rest of the stuff. No need to stop and ask me."). If round 4 misses zero flicker, the verified checks and fixes are merged, the remainder gets a DEFERRED.md row with its root causes and a fix task, and the golden street work continues without asking.
+- 2026-11-19: Fix rounds test in one area, not the whole map (Anmol: "Just make this fix, man. And test in one certain area, not the entire thing. We are wasting so much time."). A builder checks its fix on the views of the area the work is for (now the golden street, PD-01) plus the view that showed the fault; whole-map scans, whole rebakes and full runs wait for the phase gate. P2-076 round 4 was told mid-run.
