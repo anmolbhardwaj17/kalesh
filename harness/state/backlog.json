@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T15:57:00.622Z",
+  "updated": "2026-11-19T15:57:04.464Z",
   "phases": [
     {
       "id": "P0",
@@ -12840,7 +12840,9 @@
       "kind": "feature",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Stopped by the owner 2026-11-19. Work saved unverified as a8291820 on task/P2-264-walkup-props (pushed, .worktrees/lane2). With the 7.5 bar the jaali 7.63, lamp 7.75 and planter 7.88 already pass on critic scores; only cc_bollard_octagonal (7.38) is left. It was in its final props_street_shots run. Resume: finish the bollard, quick once, then a critic score."
+      ],
       "created": "2026-11-19T01:50:26.106Z",
       "type": "prop",
       "started": "2026-11-19T13:17:19.856Z"
