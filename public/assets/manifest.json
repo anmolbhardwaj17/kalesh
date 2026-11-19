@@ -4,19 +4,19 @@
       "path": "assets/portraits/portrait_lead_bittu.webp",
       "w": 512,
       "h": 768,
-      "ingestedAt": "2026-11-14T13:09:30.579Z"
+      "ingestedAt": "2026-11-19T21:42:31.239Z"
     },
     "portrait_lead_danny": {
       "path": "assets/portraits/portrait_lead_danny.webp",
       "w": 512,
       "h": 768,
-      "ingestedAt": "2026-11-14T12:59:12.611Z"
+      "ingestedAt": "2026-11-19T21:41:11.051Z"
     },
     "portrait_lead_meera": {
       "path": "assets/portraits/portrait_lead_meera.webp",
       "w": 512,
       "h": 768,
-      "ingestedAt": "2026-11-14T12:59:18.307Z"
+      "ingestedAt": "2026-11-19T21:41:19.180Z"
     },
     "tex_pragati_mural_madhubani": {
       "path": "assets/textures/tex_pragati_mural_madhubani.webp",
@@ -773,6 +773,18 @@
       "w": 1600,
       "h": 800,
       "ingestedAt": "2026-11-15T14:29:13.534Z"
+    },
+    "portrait_crowd_gym_guy": {
+      "path": "assets/portraits/portrait_crowd_gym_guy.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-19T21:41:28.797Z"
+    },
+    "portrait_crowd_genz_girl": {
+      "path": "assets/portraits/portrait_crowd_genz_girl.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-19T21:41:33.011Z"
     }
   },
   "audio": {
@@ -816,21 +828,21 @@
   "models": {
     "model_lead_bittu": {
       "path": "assets/models/model_lead_bittu.glb",
-      "bytes": 18412688,
+      "bytes": 8623092,
       "kind": "model",
-      "ingestedAt": "2026-11-14T13:31:23.427Z"
+      "ingestedAt": "2026-11-19T22:06:09.308Z"
     },
     "model_lead_danny": {
       "path": "assets/models/model_lead_danny.glb",
-      "bytes": 17062280,
+      "bytes": 8616332,
       "kind": "model",
-      "ingestedAt": "2026-11-14T13:16:43.237Z"
+      "ingestedAt": "2026-11-19T22:08:18.746Z"
     },
     "model_lead_meera": {
       "path": "assets/models/model_lead_meera.glb",
-      "bytes": 13582220,
+      "bytes": 5830748,
       "kind": "model",
-      "ingestedAt": "2026-11-14T13:24:11.203Z"
+      "ingestedAt": "2026-11-19T22:10:38.633Z"
     },
     "model_veh_auto_rickshaw": {
       "path": "assets/models/model_veh_auto_rickshaw.glb",
