@@ -129,7 +129,7 @@ export function propsData(root) {
     const k = libById.get(id);
     return k ? { class: k.class, source: k.source, licence: k.licence || null, sourceUrl: k.sourceUrl || null, files: k.files || [], state: k.state, stateReason: k.stateReason || [], budget: k.spec?.budget || null, tris: k.spec?.tris || null, breakable: !!k.breakable, scorer: k.score?.scorer || null, verified: !!k.score?.verified } : null;
   };
-  // the view class of each kind (road 7.5, walkup 8; owner 2026-11-19): the bar its score is read under
+  // the view class of each kind (road and walkup 7.5; owner 2026-11-19): the bar its score is read under
   const views = viewClasses(library);
   const has = (rel) => !!findIn(repRoots, rel);
   const allRoots = reportRoots(root, '.');

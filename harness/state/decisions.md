@@ -1581,3 +1581,7 @@ By: builder P2-158.
 - 2026-11-19: Vehicles are not checked on the golden street (Anmol: "bro are we chekcing vehicles also, because theya re not finalized right now"). P2-115 (vehicle parts spec and intake check) is parked until his vehicles are final. P2-161 traffic uses the current models as stand-ins and is judged on counts, parking, lanes, stops and overlap only. The look-judge (P2-165) marks vehicle model looks, including flicker on the models, as "later", not a fail. This replaces the goal prompt's item "vehicles P2-115".
 Why: checking models that will change is wasted work; placement and motion still matter now.
 By: orchestrator.
+
+- 2026-11-19: Prop pass bar 7.5 for every prop, walk-up kinds included (Anmol: "also bro i feel for propers anything above 7.5 should be ok"; "we just have to canhge score and update dashboard or it right, no new uilder for rerunning props right?"). tools/reality/scores.mjs VIEW_BARS walkup 7.5 (was 8), no line under 6 kept; the Props page, the brief rule line and rule rm_view_class_bar say 7.5. Existing critic scores are re-read under the new bar; no props are rebuilt or rescored for this.
+Why: owner's call on the bar.
+By: orchestrator.

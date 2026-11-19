@@ -8,7 +8,7 @@ const USAGE = `usage: node harness/bin/asset_library.mjs <command> [flags]
            [--task <id>] [--note "..."]   a new kind (one command; refused when invalid)
   set <id> [--class c] [--source s] [--licence "..."] [--url u] [--files a,b] [--note "..."] [--view road|walkup]
                                    change where it comes from; --view sets how close the player gets (the reality bar:
-                                   road 7.5, walkup 8; decisions.md 2026-11-19), its score is read again under it
+                                   road and walkup 7.5; owner 2026-11-19), its score is read again under it
   measure <id> --tris 380,150,40 --texel 512|procedural --materials a,b [--collision box] [--scale 1]
                                    record what the mesh measures; the state follows
   list [--class c] [--state s] [--source s]
