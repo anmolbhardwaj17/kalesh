@@ -1,0 +1,159 @@
+{
+ "_doc": "Blueprint of the drawn area chandni_chowk_main (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `restyle` and `blocks` ([lon, lat] rings); it ignores `golden`. `golden` is the golden street study of block zone PD-01, the Red Fort crossing (P2-158; harness/design/GOLDEN_STREET.md): plot by plot what stands on the market side, the Chowk mouth and the fort side, the street section, the auto stand of M01, the sightlines and the prop counts per 100 m that P2-159 and P2-160 build to. The fort side is in this one file so the street is read in one place; harness/data/blueprints/red_fort_surroundings.json holds only the fort side's open ground ring. Positions in `golden` are game km of harness/design/map/roads/final_network.json (x east, y north; game metres x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2). A plot names what kind of thing stands there, its size, levels and condition: photos are references, not a copy list (decisions.md 2026-11-18), so a builder fills a plot with its own plausible things of those kinds and never contradicts a fixed feature (the fort wall and Lahori Gate, the Digambar Jain Lal Mandir, the Old Lajpat Rai Market blocks, the road lines). Life numbers (people, parked and moving vehicles, handcarts, animals, sound) stay in GOLDEN_STREET.md section 6 only: `golden.per100m.life` points at its rows.",
+ "area": "chandni_chowk_main",
+ "evidence": "Golden street study P2-158 (2026-11-19): Esri World Imagery of the corridor (0.3 m a pixel, capture date not given), the owner's Street View frames of Netaji Subhash Marg (October 2025, harness/design/reference/owner/netaji_subhash_marg/01 to 06), the owner photos of the Chowk (harness/design/reference/owner/chandni_chowk_main/06 to 09, current per the owner 2026-11-18), the target photos harness/design/target/PD-01/ and final_network.json draft 24",
+ "restyle": [
+  {
+   "rings": [[[77.2355834, 28.6546787], [77.2363301, 28.6546786], [77.2363302, 28.6553193], [77.2355835, 28.6553193], [77.2355834, 28.6546787]]],
+   "types": {"low_row_market": 0.75, "trade_row": 0.25},
+   "floors": [1, 3],
+   "tints": ["painted_red", "red_orange_plaster", "brick_red"],
+   "evidence": "Old Lajpat Rai Market (the model of Radio Market), plot M2 and M3 of golden: low red-painted blocks of one to three storeys with AC units and dishes (Street View 03, October 2025; satellite: a grid of small flat roofs between the Radio Market lane, y 4.627, and the lane at y 4.706). Today the bake puts three to five storey shop-houses there (GOLDEN_STREET.md section 3). Types are market and hardware kits only: the building set of PD-01 (heritage_fort_precinct, districts.json, P2-121) allows office, hardware and market kits, and ZONE-01 stops the bake on any other."
+  },
+  {
+   "rings": [[[77.2359926, 28.6553824], [77.2363813, 28.6553824], [77.2363813, 28.655599], [77.2359926, 28.655599], [77.2359926, 28.6553824]]],
+   "types": {"trade_row": 0.6, "low_row_market": 0.4},
+   "floors": [2, 4],
+   "tints": ["faded_pink", "brown_cream", "lime_plaster", "painted_red"],
+   "evidence": "Plot M5 of golden: the old market fronts north of the lane at y 4.706, two to four storeys with peeling plaster, blue tarp awnings, a telecom mast on one roof and the green and white arched shrine front (Street View 05, October 2025)."
+  }
+ ],
+ "blocks": [],
+ "golden": {
+  "zone": "PD-01",
+  "task": "P2-158",
+  "made": "2026-11-19",
+  "study": "harness/design/GOLDEN_STREET.md (the 150 m, the definition of done, the fixed views)",
+  "corridor": {"x": [0.660, 0.740], "y": [4.620, 4.800], "chowkMouth": {"x": [0.600, 0.712], "y": [4.765, 4.800]}, "lengthM": 150},
+  "lines": {
+   "_doc": "Centre lines from final_network.json, as a function of y (km): use them to place things against the kerbs.",
+   "northbound": "w1102507029.1, node 156 [0.687, 4.627] to 332 [0.712, 4.771]: x = 0.687 + 0.1736 (y - 4.627); west kerb x - 0.0033",
+   "southbound": "w44830361.0, node 372 [0.724, 4.775] to 1011 [0.705, 4.625]: x = 0.705 + 0.1267 (y - 4.625); east kerb x + 0.0033",
+   "serviceLane": "w1070593584.2 and .3, node 157 [0.676, 4.627] to 161 [0.680, 4.706] to 197 [0.681, 4.727], 6 m; north of 197 there is no lane, the paved strip runs on to the Jain temple front",
+   "chowk": "south half w44141357.0 (332 west along y 4.771 to 4.779), north half w80940694.13 (west along y 4.789 to 4.783 into 371); the planted median between them on about y 4.781"
+  },
+  "section": {
+   "_doc": "West to east across the golden 150 m. game: what the signed network and the lane model give (TECH: secondary, 2 lanes of 3.3 m one way, footpath 2 m); photos: what the Street View frames and the satellite show. Where they differ the signed road wins and the difference goes outside the carriageway (no road change).",
+   "rows": [
+    {"part": "market fronts", "game": "building line about x 0.673 to 0.677 (service lane west edge); north of y 4.727 the Jain temple compound front at about x 0.682", "photos": "shop platforms and steps meet the footpath; no setback (Street View 03, 05)"},
+    {"part": "market footpath", "game": "1.5 to 2.5 m between the fronts and the service lane", "photos": "broken concrete and grey tile, red and white striped bollards along its edge every 1.5 to 2.5 m, goods and stalls spill onto it (Street View 03, 04, 05)"},
+    {"part": "service lane", "game": "6 m, node 157 to 197 (y 4.627 to 4.727), autos and two-wheelers, no cars", "photos": "the lane in front of the shops with handcarts and parked two-wheelers"},
+    {"part": "market-side strip", "game": "from the service lane east edge to the northbound west kerb: 4.7 m at y 4.627, 8 m at y 4.65, 13.4 m at y 4.70, 16.5 m at y 4.727; north of the lane end it runs from the fronts to the kerb, 18 to 22 m", "photos": "a row of parked cars at the kerb (parallel where narrow, angled nose-in where 8 m or more), two-wheeler rows behind bollards, tarp stalls under two big trees, red plastic barricades at the kerb edge (Street View 03, 04)"},
+    {"part": "northbound carriageway", "game": "6.6 m, two lanes of 3.3 m, one way north, dashed lane line, solid edge lines", "photos": "two moving lanes plus a kerb lane used for parking: about 10 m kerb to median (Street View 01, 03, satellite 10 to 12 m)"},
+    {"part": "median", "game": "the gap between the centre lines minus 6.6 m: 9.4 m at y 4.627 narrowing to 5.4 m at y 4.771", "photos": "a red-painted median wall about 0.45 m high on a black and white kerb, dusty soil with litter, neem trees and palms, tall twin-arm lamp masts (Street View 01, 04, 06; satellite 3 to 6 m)"},
+    {"part": "southbound carriageway", "game": "6.6 m, two lanes of 3.3 m, one way south, no side mouth between node 372 and 1011", "photos": "two moving lanes plus a kerb parking lane on the east (Street View 01)"},
+    {"part": "auto stand bay", "game": "a 2.6 m kerbside lay-by east of the southbound edge line, y 4.640 to 4.675, outside the moving lanes", "photos": "autos and cars stand in the kerb lane on the east (Street View 01; satellite: a row of autos along the east kerb at y 4.66 to 4.69)"},
+    {"part": "east footpath", "game": "3 m grey tile from the east kerb (black and white paint)", "photos": "grey tile walk with red and white bollards and traffic cones at the kerb, the blue subway signs and the subway entry shed near the crossing (Street View 01, 06)"},
+    {"part": "Lal Qila ground edge", "game": "an iron fence on a low red plinth 3 m east of the kerb, the open ground behind it", "photos": "a long brown iron fence on a red plinth, the open ground behind (fair rides in season), trees along the walk (Street View 06)"}
+   ],
+   "widthCheck": "Photos show about 10 m kerb to median on each side (two moving lanes and a kerb lane); the signed network has 6.6 m (two lanes). The lane model agrees with the network (secondary, one way, 2 lanes of 3.3 m). Built: the two lanes of 6.6 m as signed; the photos' kerb lane becomes the parking row of the market-side strip and the stand bay on the east, both outside the carriageway. No road change and no owner notice (decisions.md 2026-11-19 'Golden street section: the kerb lane goes outside the signed carriageway'). Parking fits: the strip is 4.7 m at its narrowest, a parallel car row needs 2.5 m and leaves a 2 m walk.",
+   "levels": "Market footpath and strip 0.15 m over the road (black and white kerb); service lane at road level; median wall top 0.45 m; east footpath 0.15 m; the Chowk is one level of sandstone from wall to wall with no kerb, meeting the crossing pavement flush behind the bollard line"
+  },
+  "plots": [
+   {"id": "M1", "side": "market", "y": [4.622, 4.631], "x": [0.672, 0.688], "what": "the Radio Market lane mouth (node 156 to 157, w1067871270.0, 6 m, autos and two-wheelers, no cars)", "buildings": "low red market blocks on both corners, one and two storeys", "frontage": "corner shop fronts 3 to 4 m wide turning into the lane", "access": "the auto-wide barrier across the mouth at about x 0.682: 4 or 5 steel bollards (road_bollard) with one 1.6 m gap", "signage": "a street name board in four scripts at the corner; small printed shop boards", "encroachment": "a tea stall or a handcart at the corner, goods on the footpath", "wires": "two or three spans from a corner electric pole into the lane", "parking": "two-wheelers in the lane mouth, never in front of the barrier gap", "evidence": "final_network.json; GOLDEN_STREET.md section 2 'Lane mouths'; Street View 03"},
+   {"id": "M2", "side": "market", "y": [4.631, 4.668], "x": [0.660, 0.688], "what": "Old Lajpat Rai Market, south front", "buildings": "low red-painted blocks of 1 to 3 storeys (restyle ring 1); flat roofs with AC units, dishes, water tanks and a few rooftop sheds; one long red block with louvred walls and no shopfront (a substation front)", "frontage": "shops 3 to 4 m wide under a continuous low fascia, shutters, a raised step; the market entry about mid plot (y 4.648 to 4.656): wide steps up between yellow steel bollards under the red and white 'Welcome Old Lajpat Rai Market' board", "arcades": "none on the road front; a shallow covered walk at the entry only", "signage": "printed and painted boards in Hindi first, English, a few in Urdu; electronics and sound brands on lit boxes; a blue 'Zone A' loading zone sign at the kerb", "encroachment": "white sacks and stacked goods on the footpath by the entry, blue umbrella stalls, handcarts at the kerb", "wires": "dense bundles along the fronts at 5 to 7 m on poles every 30 to 35 m, drops into every shop", "parking": "cars parallel at the kerb (the strip is 5 to 8 m here), two-wheelers in rows of 4 to 10 behind the striped bollards", "trees": "one or two street trees in the strip", "furniture": [{"kind": "bollard_striped", "along": "the footpath edge, every 1.5 to 2.5 m"}, {"kind": "road_bollard", "at": [0.676, 4.652], "count": "6 to 10 yellow steel bollards at the entry"}, {"kind": "barricade_water_red", "along": "the northbound kerb edge, 2 to 4, never in a lane"}, {"kind": "sign_post", "at": [0.684, 4.650], "count": "1, the loading zone sign"}, {"kind": "electric_pole", "along": "the footpath, every 30 to 35 m"}, {"kind": "electric_box", "count": "1 or 2 against the fronts"}, {"kind": "dustbin_street", "count": "1"}], "evidence": "Street View 03 (October 2025); satellite; GOLDEN_STREET.md sections 5 and 8"},
+   {"id": "M3", "side": "market", "y": [4.668, 4.705], "x": [0.660, 0.697], "what": "Old Lajpat Rai Market, north front: the Radio Market stalls and the tarp market under the big trees", "buildings": "low red blocks of 1 to 3 storeys (restyle ring 1)", "frontage": "open stall fronts 2 to 3 m deep, lit and stocked (counter, glass cases, phones and covers on pegboard, a tube light), shutters down at night with 1 to 3 left open; the fronts stand on the plot so P3-014 can open one later (GOLDEN_STREET.md section 5)", "signage": "small lit boxes and flex boards, phone and repair shops, Hindi and English", "encroachment": "a run of stalls under blue tarps and umbrellas on the strip from y 4.680 to 4.700 under one huge tree (clothes, utensils, goods laid on the ground and on low tables), bollards in front of them", "wires": "dense along the fronts, a few spans over the tarps", "parking": "angled cars nose-in where the strip is 8 m or more, two-wheeler rows, cycle rickshaws waiting", "trees": "the huge tree (pipal or banyan, crown 18 to 22 m) at about [0.688, 4.690] and one more big tree north of it", "furniture": [{"kind": "stall_tarp", "along": "y 4.680 to 4.700 on the strip, 8 to 15 stalls in two rows"}, {"kind": "bollard_striped", "along": "the footpath and strip edge"}, {"kind": "handcart", "count": "1 or 2 at the stalls"}, {"kind": "electric_pole", "along": "every 30 to 35 m"}], "evidence": "Street View 04 (October 2025, the tarp stalls under the huge tree); satellite (blue tarps at x 0.665 to 0.690, y 4.680 to 4.700; the big crowns)"},
+   {"id": "M4", "side": "market", "y": [4.705, 4.709], "x": [0.596, 0.683], "what": "the lane at node 161 (w1067871271.1, 4.4 m) west into the market, and the service lane on to its dead end at node 197 (y 4.727): a court gate into a yard with a tree or a hand pump", "access": "autos and two-wheelers, no cars; no barrier needed at 161 (the service lane is already car-free)", "wires": "a tangle over the lane mouth", "evidence": "final_network.json; PD.json streetEnds (GOLDEN_STREET.md section 2)"},
+   {"id": "M5", "side": "market", "y": [4.709, 4.735], "x": [0.640, 0.705], "what": "old market fronts", "buildings": "two to four storeys (restyle ring 2) with added floors, peeling plaster in faded pink, beige and white; a telecom mast on one roof; blue tarps on roof edges", "frontage": "shutters, open shops with goods hung out, a green and white arched shrine front with Urdu script (fronts only, respect rule of GAME.md)", "signage": "stacked boards two storeys high, Hindi, English and Urdu; a blue P parking board on a post by the shrine", "encroachment": "tarp awnings over the footpath, cycle rickshaws parked along the footpath", "wires": "heavy: bundles and drops, a pole every 25 to 30 m", "parking": "cycle rickshaws and two-wheelers on the strip, a few cars", "trees": "a big crown over the strip (the second big tree)", "furniture": [{"kind": "billboard_scaffold", "at": [0.694, 4.716], "count": "1, the empty frame on a steel post (Street View 05)"}, {"kind": "sign_post", "at": [0.697, 4.726], "count": "1, the blue P board"}, {"kind": "bollard_striped", "along": "the strip edge"}, {"kind": "electric_pole", "along": "every 25 to 30 m"}], "evidence": "Street View 05 (October 2025)"},
+   {"id": "M6", "side": "market", "y": [4.735, 4.767], "x": [0.640, 0.706], "what": "the Digambar Jain Lal Mandir and the Gauri Shankar temple beside it (fronts only, respect rule)", "buildings": "the Lal Mandir: red shikhara spires over a red-painted compound on a raised red plinth; landmark build, not a generator plot", "frontage": "a red iron railing on the red plinth along the footpath (about x 0.682 to 0.700 along the road, 35 m), the temple's gate arch with a printed event board, cars and e-rickshaws parked inside the railing", "signage": "the four-script road name sign 'Netaji Subhash Marg' (Hindi, English, Punjabi, Urdu) with its arrow at the railing, a CH-450 chainage plate on the plinth", "encroachment": "flower and offering sellers by the gate, never on the steps", "wires": "heavy spans over the road front", "parking": "inside the railing only; on the apron south of the Chowk mouth the e-rickshaw and auto rank (see C4)", "trees": "a big neem and a palm in the compound", "furniture": [{"kind": "wall_railing", "along": "the plinth, 35 m, red"}, {"kind": "road_sign", "at": [0.700, 4.748], "count": "1, four scripts"}, {"kind": "kit_cables", "along": "the front"}], "evidence": "Street View 02 (October 2025); satellite (red roofs at x 0.640 to 0.680, y 4.735 to 4.775); chandni_chowk_main_layout.md pins [1][2]"},
+   {"id": "C1", "side": "chowk", "y": [4.765, 4.772], "x": [0.600, 0.706], "what": "the Chowk's south fronts west of the temples: shop-houses of three and four storeys with added floors", "buildings": "generator (old city front, P2-047 outside PD-01); in PD-01 only the corner and the first 100 m are in view", "frontage": "open shops on a raised platform, shutters, boards stacked two or three storeys", "signage": "Hindi first with English, some Urdu; about 40 percent lit acrylic boxes, 30 percent painted tin and wood, 20 percent flex", "encroachment": "stalls pushed back to the fronts, never on the sandstone carriage space", "wires": "some still cross the street high (owner photo 03), never below 8 m inside the Chowk sightline", "evidence": "owner photos 06 and 07 (2026-11-18); chandni_chowk_main_layout.md 'Blocks and floors'"},
+   {"id": "C2", "side": "chowk", "y": [4.790, 4.800], "x": [0.600, 0.712], "what": "the Chowk's north fronts: shop-houses of three and four storeys", "frontage": "as C1; the corner block at the crossing has a deep first-floor verandah with white carved timber (owner photo 07)", "signage": "as C1", "evidence": "owner photos 06 and 07"},
+   {"id": "C3", "side": "chowk", "y": [4.772, 4.790], "x": [0.600, 0.704], "what": "the Chowk itself inside PD-01: red sandstone from wall to wall at one level, no kerb, the planted median on about y 4.781", "ground": "red sandstone slabs, pale pink and red, in the laid pattern; a chevron inlay at the median beds; drain grates in line", "median": "a raised sandstone bed line about 4 to 5 m wide: garden beds 20 m long fenced in green mesh (cc_median_fence) with shrubs, pairs of big terracotta planters with saplings at the bed ends, red sandstone jaali screens in runs, octagonal carved bollards with the star motif along both bed edges", "sides": "a line of octagonal bollards along each side 4 to 5 m off the fronts, heritage double-arm black lamp posts with lantern heads on those lines every 20 to 25 m, sandstone utility kiosks", "access": "walkers, cycle rickshaws and two-wheelers only; no car, auto or e-rickshaw parked or moving (GOLDEN_STREET.md section 2)", "evidence": "owner photos 06 to 09 (2026-11-18) and 01 to 05 (2026-11-14); OWNER_PHOTOS.md"},
+   {"id": "C4", "side": "chowk", "y": [4.752, 4.794], "x": [0.699, 0.712], "what": "the Chowk mouth on the crossing: the bollard line and the rickshaw rank", "access": "one line of carved octagonal sandstone bollards across both halves at about x 0.704 (y 4.767 to 4.792), 1.3 m gaps (walkers, cycle rickshaws, bikes pass; the access rule keeps cars, autos and e-rickshaws out)", "rank": "4 to 10 cycle rickshaws and e-rickshaws wait outside the line on the paved apron south of the mouth, x 0.699 to 0.705, y 4.752 to 4.767, noses to the crossing, off every road piece (satellite: a cluster of autos and rickshaws there)", "furniture": [{"kind": "cc_bollard_octagonal", "along": "x 0.704, y 4.767 to 4.792, 15 to 19 posts"}, {"kind": "plot_barricade", "count": "1 to 3 yellow Delhi Police barricades at the apron edge"}, {"kind": "cc_lamp_heritage", "count": "1 each side of the mouth"}], "evidence": "owner photos 06, 07 and 09; GOLDEN_STREET.md sections 2 and 6 row 7; satellite"},
+   {"id": "X1", "side": "crossing", "y": [4.766, 4.786], "x": [0.704, 0.728], "what": "the crossing: both carriageways, the two median pieces (walking street, no car turns) and the median nose", "furniture": [{"kind": "police_booth", "at": [0.719, 4.767], "count": "1 on the median's north nose"}, {"kind": "traffic_signal", "count": "4 heads for the pedestrian phase: both kerbs and the median nose at y 4.768"}, {"kind": "plot_barricade", "count": "2 or 3 by the booth"}, {"kind": "traffic_cone", "count": "3 to 6 along the median nose"}], "markings": "zebra across each carriageway at y 4.768, stop lines, worn", "evidence": "GOLDEN_STREET.md section 2 'No car turns'; Street View 01 (signal heads ahead)"},
+   {"id": "D1", "side": "median", "y": [4.627, 4.766], "x": [0.690, 0.712], "what": "the median of Netaji Subhash Marg", "ground": "dusty soil with litter and cut stumps, the red-painted wall 0.45 m high on a black and white kerb", "trees": "neem trees and palms, 4 to 8 per 100 m, agave in places", "furniture": [{"kind": "lamp_street_pole", "at": "the median centre at y 4.635, 4.670, 4.705, 4.740", "count": "4 tall twin-arm masts"}], "people": "a sleeper or two by day under the trees (GOLDEN_STREET.md section 6 row 10 counts people)", "evidence": "Street View 01, 04, 06 (October 2025)"},
+   {"id": "F1", "side": "fort", "y": [4.620, 4.772], "x": [0.708, 0.730], "what": "the east kerb and footpath of the southbound carriageway", "ground": "a black and white kerb, a 3 m grey tile walk, cracked and patched", "furniture": [{"kind": "bollard_striped", "along": "the kerb edge, every 2 to 3 m where no bay is"}, {"kind": "traffic_cone", "along": "the kerb, 4 to 10 per 100 m"}, {"kind": "lamp_street_pole", "along": "the footpath, every 35 m, offset from the median masts"}, {"kind": "road_sign", "at": [0.724, 4.752], "count": "the blue subway signs ('To safely cross road please use subway'), 2"}, {"kind": "billboard_scaffold", "at": [0.728, 4.748], "count": "2 hoardings on scaffolds by the subway shed"}, {"kind": "bus_stop", "at": [0.718, 4.705], "count": "1 DTC shelter north of the stand"}, {"kind": "dustbin_street", "count": "1 or 2"}], "subway": "the subway entry shed at about [0.725, 4.757] (blue roof, blue signs), its stair going down to a shut grille; the network has no foot layer (GOLDEN_STREET.md section 2)", "evidence": "Street View 01 and 06 (October 2025)"},
+   {"id": "F2", "side": "fort", "y": [4.640, 4.675], "x": [0.710, 0.718], "what": "the auto stand of M01 (the built start of the mission; see `stand`)", "evidence": "GOLDEN_STREET.md section 5"},
+   {"id": "F3", "side": "fort", "y": [4.620, 4.772], "x": [0.712, 0.760], "what": "the edge of the Lal Qila ground", "boundary": "a brown iron fence on a low red plinth 3 m east of the kerb, one gate in it at about y 4.700 where the ground's path comes out", "ground": "open earth and dry grass behind the fence, trees along the walk; no building (blueprint red_fort_surroundings.json clear ring, fact pd01_fort_side_open)", "seasonal": "the fair with its ferris wheel and rides is optional event decor, never part of the default street", "evidence": "Street View 06 (October 2025); satellite; red_fort_surroundings_layout.md 'Open space and trees'"},
+   {"id": "F4", "side": "fort", "y": [4.772, 4.800], "x": [0.726, 0.800], "what": "the forecourt edge and the approach to Lahori Gate", "ground": "grey and red-pink stone flags, 40 to 60 m across, worn and patched", "furniture": [{"kind": "plot_bench", "count": "4 to 8 stone or steel benches"}, {"kind": "dustbin_street", "count": "2 MCD bins"}, {"kind": "sign_post", "count": "the blue P board pointing to the Parade Ground car park, ASI and CISF boards, a brown tourist board"}, {"kind": "plot_barricade", "count": "2 to 4 at the security line"}], "beyond": "Lahori Gate [0.93, 4.795] with its barbican and the national flag on the mast above it, the fort wall rising out of the dry grass moat (20 to 25 m), judged at 60 m and more; the Parade Ground car park (M10, design point rf_parking [0.93, 4.45]) is 350 m south-east, outside the corridor, and shows here only as the P board", "evidence": "target photos day_p2 (2023-11-29) and night_p1 (2023-05-08); red_fort_surroundings_layout.md 'Footpaths, medians, entrances'"}
+  ],
+  "stand": {
+   "_doc": "The built auto stand of M01 (GOLDEN_STREET.md section 5): the mission starts here. The design point cc_stand [0.68, 4.58] of harness/design/map/tools/world.mjs stays as it is (map design data); the built stand is about 80 m north of it on the same carriageway, so the hail leg grows by about 0.08 km to about 0.39 km.",
+   "kerb": "east kerb of the southbound carriageway (w44830361.0)",
+   "y": [4.640, 4.675],
+   "kerbX": [0.7102, 0.7146],
+   "world": {"south": [1331.8, -4172.8], "north": [1336.2, -4207.8]},
+   "start": {"spawnPin": "pd01_auto_stand", "km": [0.7108, 4.6575], "world": [1332.4, -4190.3], "lat": 28.654918, "lon": 77.236717, "headingDeg": 187, "vehicle": "auto", "note": "the pin of game/data/spawn_pins.json: the kerb lane of the southbound carriageway at the middle of the rank, facing south; the M01 play script starts with --spawn=pd01_auto_stand"},
+   "rank": "6 to 8 autos nose to tail in the 2.6 m bay, facing south, on the fort side by the Lal Qila ground, facing Radio Market across the road; 2 to 4 drivers standing or squatting by them (counts: GOLDEN_STREET.md section 6 row 6)",
+   "dressing": "a tea stall on the footpath behind the bay, a hand-painted stand board on the fence, a water drum, one electric box on the fence with its wires",
+   "leaving": "an auto leaving the rank drives south to the hail without a U-turn (drive_times.json M01 leg, 0.31 km via Netaji Subhash Marg)"
+  },
+  "sightlines": [
+   {"id": "chowk_to_fort", "what": "the view down Chandni Chowk ends on the Red Fort (STAGE1_OVERVIEW.md designed sightline 1; views pd01_crossing_chowk and pd01_chowk_to_fort)", "band": "the Chowk median line from the crossing [0.712, 4.777] west to x 0.600, 6 m either side (y 4.775 to 4.787)", "rule": "inside the band, 1.8 m to 10 m above the paving: only the thin heritage lamp posts and the saplings; no kiosk, billboard, banner, tree crown, sign or wire below 8 m; the median fence and planters stay under 1.8 m"},
+   {"id": "first_sight_of_fort", "what": "the first sight of the fort from the Chowk mouth (view pd01_chowk_to_fort) and across the forecourt (view pd01_to_lahori)", "band": "from [0.660, 4.774] to Lahori Gate [0.930, 4.795], 8 m either side", "rule": "nothing over 3 m on the crossing and the forecourt inside the band except the lamp masts, signal poles and the police booth (under 3 m); the median nose and fort-side footpath trees are left out inside it"},
+   {"id": "jama_masjid_to_fort", "what": "designed sightline 4, the Jama Masjid steps to the Red Fort ([0.5, 4.3] to [0.95, 4.7])", "band": "crosses the Lal Qila ground at x 0.86 to 0.95, outside the corridor", "rule": "nothing built in the corridor touches it; the fort side clear ring keeps the ground open"}
+  ],
+  "signage": {
+   "scripts": "shop boards in three scripts: Hindi first, English, Urdu on some (the shrine front and older boards); official road name signs in four: Hindi, English, Punjabi, Urdu (Street View 02)",
+   "mix": "market side: printed flex and lit acrylic boxes on the low market blocks, painted tin and stacked boards on the old fronts (M5); fort side: official only (ASI, CISF, brown tourist, the blue P board, subway and metro boards)"
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of corridor length along the road, from the Street View frames, the owner photos and the satellite (estimates by count on the frames, P2-158). P2-160 dresses to them; the placement test of P2-160 counts them on the final bake. Kinds are the asset library set PD-01 (node harness/bin/asset_library.mjs plans PD-01). Trees are counted for the vegetation pass. Ranges are inclusive. A key ending in _m counts metres of that kind, _beds counts garden beds, plot_bench_forecourt is plot_bench on the forecourt.",
+   "props": {
+    "market": {
+     "bollard_striped": [40, 60],
+     "road_bollard": [6, 12],
+     "barricade_water_red": [2, 4],
+     "stall_tarp": [4, 8],
+     "electric_pole": [3, 5],
+     "electric_box": [1, 3],
+     "kit_cables": [6, 12],
+     "sign_post": [2, 4],
+     "billboard_scaffold": [0, 1],
+     "dustbin_street": [1, 2],
+     "tea_stall": [1, 2]
+    },
+    "median": {
+     "lamp_street_pole": [2, 3],
+     "traffic_cone": [0, 4]
+    },
+    "fort": {
+     "bollard_striped": [15, 30],
+     "traffic_cone": [4, 10],
+     "lamp_street_pole": [2, 3],
+     "road_sign": [1, 3],
+     "billboard_scaffold": [0, 2],
+     "kit_cables": [1, 3],
+     "dustbin_street": [1, 2],
+     "wall_railing_m": [90, 100]
+    },
+    "chowk": {
+     "_doc": "per 100 m of the Chowk inside PD-01 and in view from the crossing (x 0.600 to 0.704)",
+     "cc_bollard_octagonal": [140, 170],
+     "cc_planter_terracotta": [14, 20],
+     "veg_planter_sapling": [7, 10],
+     "cc_jaali_screen": [10, 20],
+     "cc_median_fence_m": [60, 80],
+     "veg_median_shrub_beds": [4, 5],
+     "cc_lamp_heritage": [8, 10],
+     "cc_kiosk_sandstone": [4, 8]
+    },
+    "crossing": {
+     "_doc": "once, at the crossing and the Chowk mouth (not per 100 m)",
+     "cc_bollard_octagonal": [15, 19],
+     "traffic_signal": [4, 4],
+     "police_booth": [1, 1],
+     "plot_barricade": [3, 6],
+     "bus_stop": [1, 1],
+     "plot_bench_forecourt": [4, 8]
+    },
+    "trees": {
+     "median_neem_and_palm": [4, 8],
+     "market_strip_big_crowns": [1, 3],
+     "fort_footpath": [4, 8],
+     "chowk_saplings": "the planter saplings above; no big tree inside the Chowk sightline band"
+    }
+   },
+   "life": {
+    "source": "harness/design/GOLDEN_STREET.md section 6",
+    "rows": {"4": "parked two-wheelers", "5": "parked cars and official vehicles", "6": "the auto stand", "7": "rickshaws at the Chowk mouth", "8": "handcarts and vendor carts", "9": "moving vehicles in view", "10": "people in view", "11": "people alive in the corridor", "12": "animals", "13": "ambient sound"},
+    "note": "the numbers live in section 6 only (P2-146: one place, no copy)"
+   }
+  },
+  "views": {
+   "script": "harness/verify/scripts/golden_pd01_views.js (shoot.mjs, --query time=15, 19 or 22)",
+   "board": "harness/data/benchmark.json views pd01_<view>_<day|dusk|night> (30): the same poses and hours, so the judge's packet of PD-01 holds them (node harness/bin/benchmark.mjs shoot --views ...)"
+  },
+  "sheet": "node harness/design/areas/golden_plan_sheet.mjs: harness/reports/golden/PD-01_plan.jpg (satellite with the network and these plots, beside the photos; local only, the owner and Street View photos never enter git)"
+ }
+}

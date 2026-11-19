@@ -4,7 +4,7 @@
  "archetype": "heritage_fort_precinct",
  "sheet": "harness/design/areas/red_fort_surroundings.md",
  "confidence": "medium",
- "blueprint": null,
+ "blueprint": "harness/data/blueprints/red_fort_surroundings.json",
  "names_file": "game/data/names/red_fort_surroundings.json",
  "infrastructure": [
   "FLY-R1",
