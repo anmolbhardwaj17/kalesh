@@ -2372,3 +2372,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:22 [P3-019] model: opus
 - 2026-11-20 04:22 [P3-020] model: opus
 - 2026-11-20 04:22 [P3-021] model: opus
+- 2026-11-20 04:57 [P2-291] added: Retune the Mixamo gait fit for the 20 Nov lead models (foot slide, sprint rate, stop jerk) (type system)
