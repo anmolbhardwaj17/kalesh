@@ -1599,6 +1599,11 @@ Decision: the median between the two carriageways of Netaji Subhash Marg (game k
 Why: the owner's Street View 06 (October 2025) and GOLDEN_STREET.md section 8 show the wall; the corridor lies in no drawn area, so the area grid gave it plain kerbs and grass. A median reference in medians.json would have refitted the lanes (the road lock), so the wall is a surface rule like the Chowk paving: lanes, elevation, graph and access stay byte for byte (roadlock.mjs), the mesh hash changes.
 By: builder P2-159.
 
+## 2026-11-20 The Netaji Subhash Marg wall runs between map ends, and touching kerbs are the wall (P2-159 round 2)
+Decision: `harness/data/median_walls.json` names the wall's two ends on the signed map instead of a lat and lon box: from the U-turn gap PD-U1 (game km y 4.404 to 4.414, the median's own south end below the Jama Masjid Road mouth) to node 1164 (y 4.977, the lane mouth on the southbound carriageway, the first map feature north of the planned 4.95). `tools/bake/mesh/medianwalls.ts` resolves them for the mesh step, the road style grid and the vegetation pass. Where the two carriageways' median kerbs touch (a gap under 15 cm, so the mesh step builds no median face), those two kerbs are raised to the wall height. The paint zone keeps 70 m each side of the street.
+Why: the verifier saw a plain kerb for the first 60 to 80 m of pd01_south_drive. The old box did reach y 4.949, but north of y 4.842 the carriageway centre lines are 7 m apart, the median kerbs touch, and a rule that raised only median faces had nothing to raise there. The map is signed, so the lane model and widths stay; the wall is the two kerbs it has.
+By: builder P2-159.
+
 ## 2026-11-20 P2-156 prop sources
 Decision: parked_moto ships as a code_model stand-in (licence own code) until the owner's Splendor file (model_veh_splendor) arrives; kit_cables (overhead wires) has no collision and an 8 m bay module; spec slot lists set per kind (manual); the signal's lit lenses use the emit_glow slot (prop_glow.gdshader). Why: no block on art; wires are never touched by the player.
 
@@ -1609,3 +1614,6 @@ By: planner, replan RP-34 and RP-35.
 
 ## 2026-11-20 Landmarks: a watch list, not build-first tasks
 Decision: the build-first chain P2-276 to P2-283 is skipped. Landmarks the owner wants (Bangla Sahib, Rashtrapati Bhavan with North and South Block, Parliament House, Statesman House, Palika Kendra, Safdarjung Tomb) live on the watch list in harness/design/LANDMARKS_STATUS.md and as notes on the region tasks (P2-087 CP, P2-116 Raisina); each is built when work reaches its region, at its real place on our streets. Owner: "you should have a note of it, so whenever you are working on that particular region, keep in mind to keep that landmark as well ... only if it allows to be there and it's there in actual location also on that street which we have copied."
+
+## 2026-11-20 Mode: LIGHT SLOT on
+Decision: a third agent slot for low intensity work that never takes the heavy lock (data, docs, art prompts, art review, planning, dialogue, Delhi reference photos, one-file unit tests). No bake, game run, perf or full test suite in it; such a task moves to a builder lane. Art review and art prompts come back early only in this slot. Owner: "Okay, yeah, sure." to the proposal. Why: two builders queue on the heavy lock; light work (58 unreviewed uploads, 8 prompts, landmark positions) can run beside them with almost no load.
