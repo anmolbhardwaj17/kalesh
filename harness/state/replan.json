@@ -276,6 +276,18 @@
         "by": "orchestrator",
         "note": "One builder plus one verifier stays; two builders next week on the owner's word"
       }
+    },
+    {
+      "id": "RP-24",
+      "msg": "mmwn9k594",
+      "text": "See, if it doesn't work, we can mark it as deferred with the root causes and all and continue working on rest of the stuff. No need to stop and ask me.",
+      "at": "2026-11-19T08:03:46.657Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T08:03:46.657Z",
+        "by": "orchestrator",
+        "note": "P2-076: if round 4 misses zero, merge what works, defer the remainder with root causes in DEFERRED.md plus a fix task, continue without asking"
+      }
     }
   ]
 }
