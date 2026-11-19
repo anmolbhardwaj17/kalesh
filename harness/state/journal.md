@@ -2154,3 +2154,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 17:27 [P2-235] skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.
 - 2026-11-19 17:28 [P2-251] skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.
 - 2026-11-19 17:28 [P2-254] skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.
+- 2026-11-19 17:28 [P2-159] deps now: P2-158, P2-083, P2-121
