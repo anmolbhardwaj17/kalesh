@@ -2105,3 +2105,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 14:42 replan RP-25 from note mmwnbzxuz: applied: Fix rounds test in one area (the task's own area, here the golden street views), never the whole map; whole-map scans and full runs only at phase gates
 - 2026-11-19 14:42 mentor message mmwnbzxuz handled (triage direction): You are right. The round 4 builder now tests only the golden street views and your wall view; whole-map scans move to the phase gate.
 - 2026-11-19 15:54 mentor message mmwnek3xs handled (triage answer): If the verifier fails it on something round 4 broke (a missing or cracked piece), one small fix on that spot, checked on the golden views; if it fails only on leftover flicker, merge and defer as agreed. The shells were the verifier's duplicate wait loops; 4 of 5 stopped, the quick run it needs is kept.
+- 2026-11-19 15:57 [P2-156] deps now: P2-264
