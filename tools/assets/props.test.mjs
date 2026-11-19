@@ -61,7 +61,8 @@ describe('props build (pure)', () => {
   it('P2-156: the faces of kinds 16 to 30 are in the faces folder list and sized for their boards (512 px a metre or more)', async () => {
     // [face, the width in metres its picture (or one panel of it) covers, the px across that width]
     const real = { 'sign_post_face.png': [0.6, 512], 'electric_pole_posters.png': [0.24, 256], 'electric_box_face.png': [0.2, 256],
-      'dustbin_labels.png': [0.51, 512], 'tea_stall_board.png': [1.0, 1024], 'police_booth_face.png': [1.19, 1024], 'bus_stop_face.png': [2.2, 2048] };
+      'dustbin_labels.png': [0.3, 512], 'tea_stall_board.png': [1.0, 1024], 'police_booth_face.png': [1.48, 1024], 'bus_stop_face.png': [2.2, 2048],
+      'billboard_flex.png': [4.1, 2112] };
     for (const [name, make] of Object.entries(STREET_FACES)) {
       expect(FACES[name], name).toBe(make);
       const svg = make();
@@ -143,7 +144,9 @@ describe('the props test street', () => {
       const lamp = typeof layout.items.find((x) => x.id === j.id)?.head === 'number';
       expect(Object.keys(j.views).sort(), j.id).toEqual(lamp ? ['close', 'close_head', 'd15', 'd2', 'd60', 'front', 'q3'] : ['close', 'd15', 'd2', 'd60', 'front', 'q3']);
       const c = j.views.close;
-      const d = Math.hypot(c.pos[0] - j.at[0], c.pos[2] - j.at[2]);
+      // (round 2) a close view slid along its item (`closeX`) is 1 to 3 m from its own target's foot
+      const slid = typeof layout.items.find((x) => x.id === j.id)?.closeX === 'number';
+      const d = slid ? Math.hypot(c.pos[0] - c.target[0], c.pos[2] - c.target[2]) : Math.hypot(c.pos[0] - j.at[0], c.pos[2] - j.at[2]);
       expect(d, j.id).toBeGreaterThanOrEqual(0.9);
       expect(d, j.id).toBeLessThanOrEqual(3.0);
       if (lamp) {

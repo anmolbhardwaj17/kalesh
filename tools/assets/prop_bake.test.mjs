@@ -2,7 +2,7 @@
 // tree, and a bake of a high build with a raised boss and a cut groove onto a flat game face.
 import { describe, expect, it } from 'vitest';
 import { readMesh, writeMesh, cornerNormals, buildBvh, trace, bake, dilate, mapImport } from './prop_bake.mjs';
-import { drawCut, chowkFloral } from './prop_cut.mjs';
+import { drawCut, chowkFloral, perforated } from './prop_cut.mjs';
 import { parseBakes } from './props_build.mjs';
 import { isBakedMap } from './library_import.mjs';
 
@@ -102,5 +102,23 @@ describe('prop bake', () => {
     }
     expect(runs).toBeGreaterThan(14);
     expect((longest / img.w) * W).toBeLessThan(0.08);
+  });
+  it('P2-156: draws a punched sheet: round holes on a staggered grid only inside its windows, whole sheet round them', () => {
+    const cut = { pattern: 'perforated', px: [360, 120], rect: [-0.45, 0.48, 0.45, 0.8], windows: [[-0.315, 0.5, -0.145, 0.77]], hole: [0.008, 0.013], range: 0.006 };
+    const W = 0.9; const H = 0.32;
+    // outside the window: sheet; at a hole's centre: deep in the hole; between two holes: sheet
+    expect(perforated(0.7, 0.2, W, H, cut)).toBeGreaterThan(0);
+    const x0 = -0.315 + 0.45; const y0 = 0.5 - 0.48;
+    let inHole = 0;
+    for (let k = 0; k < 400; k++) {
+      const x = x0 + 0.01 + (k % 20) * 0.0075; const y = y0 + 0.01 + Math.floor(k / 20) * 0.012;
+      if (perforated(x, y, W, H, cut) < 0) inHole++;
+    }
+    expect(inHole / 400).toBeGreaterThan(0.15);
+    expect(inHole / 400).toBeLessThan(0.45);
+    const img = drawCut(cut);
+    // the window is 0.17 by 0.27 m of the 0.9 by 0.32 m panel: a few per cent of the panel is open
+    expect(img.open).toBeGreaterThan(0.02);
+    expect(img.open).toBeLessThan(0.08);
   });
 });

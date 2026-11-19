@@ -23,7 +23,8 @@ export const JOBS = path.join(ROOT, 'harness', 'data', 'props_street_jobs.json')
 /** The jobs of a layout (pure). Tall kinds look at their foot and the lower shaft in the close view (what a walker
  * sees at 1.5 to 3 m), the rest at their middle; an item's `closeLook` looks up at what it holds overhead instead,
  * its `close` sets the close view's distance from its middle. A lamp (`head`: the height of its head) frames its foot
- * and base at 1.6 m in `close` and its head from 2.5 m at the head's own height in `close_head` (both close boards). */
+ * and base at 1.6 m in `close` and its head from 2.5 m at the head's own height in `close_head` (both close boards).
+ * `closeEye` and `closeX` (P2-156 round 2) set the close view's eye height and slide it along the item. */
 export function buildJobs(layout) {
   const top = layout.walk.top;
   const jobs = layout.items.map((it) => {
@@ -35,7 +36,14 @@ export function buildJobs(layout) {
     // a wide item (the fence ring round its bed) names its close distance from its middle
     if (typeof it.close === 'number') o.close = it.close;
     if (typeof it.head === 'number') Object.assign(o, { closeLook: 0.55, closeEye: 1.5, close: 1.6 });
+    // (P2-156 round 2) an overhead item's close view from where a person is near it (a first floor balcony beside
+    // a cable bay): `closeEye` the eye's height, `closeX` slides the close view and its target along the item
+    if (typeof it.closeEye === 'number') o.closeEye = it.closeEye;
     const v = views(o);
+    if (typeof it.closeX === 'number') {
+      const t = [facing[1], -facing[0]];
+      for (const k of ['pos', 'target']) v.views.close[k] = [r2(v.views.close[k][0] + t[0] * it.closeX), v.views.close[k][1], r2(v.views.close[k][2] + t[1] * it.closeX)];
+    }
     if (typeof it.head === 'number') {
       const f = facing;
       const d = rot(f, -25);

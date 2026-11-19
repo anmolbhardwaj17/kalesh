@@ -3085,48 +3085,33 @@
     {
       "id": "billboard_scaffold",
       "task": "P2-156",
-      "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-156 045a1e7",
-      "commit": "045a1e7",
-      "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20.json",
-        "role": "verifier",
-        "task": "P2-156",
-        "commit": "045a1e7"
-      },
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "81879bd5",
       "sheet": "harness/reports/reality/billboard_scaffold.jpg",
       "refs": [
+        "harness/design/reference/reality/billboard_scaffold/01.jpg",
+        "harness/design/reference/reality/billboard_scaffold/00.jpg",
         "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg"
       ],
       "scores": {
         "shape": 7.5,
         "size": 8,
-        "material": 7,
-        "wear": 6.5,
-        "detail": 7,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
         "mounting": 7.5,
         "light": 7,
         "game": 7.5
       },
-      "view": "road",
-      "why": {
-        "shape": "lattice frame, catwalk and lamp arms read at 15 m",
-        "size": "tall pole against the figure",
-        "material": "grey steel and a flex face, but the face is a flat smooth poster",
-        "wear": "no rust streaks, no torn flex, no bird droppings",
-        "detail": "the close board only shows the pole foot, no catwalk or bracing visible near",
-        "mounting": "pole foot plate on paving, believable",
-        "light": "lamp arms dark at night, no glow on the face",
-        "game": "reads as a roadside hoarding"
-      },
-      "average": 7.25,
-      "meets": false,
+      "average": 7.5,
+      "meets": true,
       "pass": false,
-      "notes": "Average 7.25, under the bar. Reference cell is empty on the sheet. Next: add a close board of the catwalk and back bracing, torn flex with sag and rust streaks on the frame, and a reference photo",
-      "status": "redo",
-      "round": 2,
+      "notes": "round 2: printed torn flex (faded jeweller ad, rust runs, droppings) billowing between hooks with backing; catwalk guard rail and grating bars; head close board on the catwalk. Floods dark at night.",
+      "status": "unverified",
+      "round": 3,
       "history": [
         {
           "date": "2026-11-19",
@@ -3159,6 +3144,23 @@
             "detail": 7.5,
             "mounting": 8,
             "light": 7.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 045a1e7",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
             "game": 7.5
           }
         }
@@ -3233,17 +3235,11 @@
     {
       "id": "electric_pole",
       "task": "P2-156",
-      "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-156 045a1e7",
-      "commit": "045a1e7",
-      "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20.json",
-        "role": "verifier",
-        "task": "P2-156",
-        "commit": "045a1e7"
-      },
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "81879bd5",
       "sheet": "harness/reports/reality/electric_pole.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
@@ -3252,30 +3248,19 @@
       "scores": {
         "shape": 7.5,
         "size": 8,
-        "material": 7,
-        "wear": 7,
-        "detail": 7,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
         "mounting": 7.5,
         "light": 7,
         "game": 7.5
       },
-      "view": "walkup",
-      "why": {
-        "shape": "swaged pole, cross arms and box read but the real pole has a dense bundle",
-        "size": "real height against the figure",
-        "material": "grey concrete, flat across the shaft",
-        "wear": "some grime and posters, no rust streaks at the arms",
-        "detail": "few wires and insulators, the sheet photo shows a thick tangle",
-        "mounting": "pole foot sits on paving, collar soft",
-        "light": "night close board dark, no source",
-        "game": "reads as an Indian pole but sparse"
-      },
-      "average": 7.31,
-      "meets": false,
+      "average": 7.5,
+      "meets": true,
       "pass": false,
-      "notes": "Average 7.31, under the bar. Next: second cable bundle with slack loops and a hanging coil at the box, rust streaks and tape wrap, more posters",
-      "status": "redo",
-      "round": 1,
+      "notes": "round 2: second 4-strand bundle down the pole in slack loops with tape, coil under the box, five posters, baked occlusion and rust runs; head close board at the box. Night close board dark.",
+      "status": "unverified",
+      "round": 2,
       "history": [
         {
           "date": "2026-11-19",
@@ -3291,6 +3276,23 @@
             "detail": 7,
             "mounting": 8,
             "light": 7.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 045a1e7",
+          "average": 7.31,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
             "game": 7.5
           }
         }
@@ -3366,49 +3368,33 @@
     {
       "id": "kit_cables",
       "task": "P2-156",
-      "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-156 045a1e7",
-      "commit": "045a1e7",
-      "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20.json",
-        "role": "verifier",
-        "task": "P2-156",
-        "commit": "045a1e7"
-      },
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "81879bd5",
       "sheet": "harness/reports/reality/kit_cables.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
-        "harness/design/reference/reality/electric_box/add_00.jpg"
+        "harness/design/reference/reality/electric_box/add_00.jpg",
+        "harness/design/reference/reality/kit_cables/00.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 7.5,
         "size": 7.5,
-        "material": 7,
-        "wear": 6.5,
-        "detail": 6.5,
-        "mounting": 7,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 7.5,
         "light": 7,
-        "game": 7
+        "game": 7.5
       },
-      "view": "road",
-      "why": {
-        "shape": "swag between two poles reads, but a thin clean single wire",
-        "size": "pole spacing believable",
-        "material": "wires are thin dark lines, no insulation sheen",
-        "wear": "no slack bundles, no tape, no hanging junk",
-        "detail": "the close board is a wire against sky, nothing near it reads",
-        "mounting": "wire ends at pole arms, sags correctly",
-        "light": "wires vanish at night",
-        "game": "reads as a power line, not an Old Delhi tangle"
-      },
-      "average": 6.94,
+      "average": 7.44,
       "meets": false,
       "pass": false,
-      "notes": "Average 6.94, under the bar. Next: thicker bundles of 3 to 5 strands with uneven sag, taps down to buildings, a hanging cable coil and a kite string",
+      "notes": "round 2: four twisted ABC bundles (baked lay) with uneven sag, four loose lines (one slack to 1 m), tape, coil, slack loop, caught kite; balcony close board. Night still dark (no source on the bay).",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-19",
@@ -3426,25 +3412,37 @@
             "light": 7.5,
             "game": 7.5
           }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 045a1e7",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
         }
       ]
     },
     {
       "id": "stall_tarp",
       "task": "P2-156",
-      "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-156 045a1e7",
-      "commit": "045a1e7",
-      "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20.json",
-        "role": "verifier",
-        "task": "P2-156",
-        "commit": "045a1e7"
-      },
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "81879bd5",
       "sheet": "harness/reports/reality/stall_tarp.jpg",
       "refs": [
+        "harness/design/reference/reality/stall_tarp/11.jpg",
         "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg",
         "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg"
       ],
@@ -3452,29 +3450,18 @@
         "shape": 7.5,
         "size": 8,
         "material": 7.5,
-        "wear": 7,
+        "wear": 7.5,
         "detail": 7.5,
         "mounting": 7.5,
-        "light": 7,
+        "light": 7.5,
         "game": 7.5
       },
-      "view": "walkup",
-      "why": {
-        "shape": "bamboo frame, taut blue tarp, table and hung shirts read as photos 04 and 05",
-        "size": "real height against the figure",
-        "material": "bamboo and cloth have colour variation, tarp is flat saturated blue",
-        "wear": "tarp is clean and taut, no patches, no rope ties",
-        "detail": "folded cloth on the table and shirts on a line read at 2 m",
-        "mounting": "poles stand on paving, small feet",
-        "light": "night close board dark",
-        "game": "reads as a pavement stall"
-      },
-      "average": 7.44,
-      "meets": false,
+      "average": 7.56,
+      "meets": true,
       "pass": false,
-      "notes": "Average 7.44, just under 7.5. Next: patched and sagging tarp with rope ties and a dusty hem, stones on the poles, a stool and a hanging bulb",
-      "status": "redo",
-      "round": 2,
+      "notes": "round 2: tarp sags 0.26 m with creases, water stain, two patches, grommet ties, back corners roped to stones, stones at the front poles, red stool, bulb lit at night with its light; tarp and cloth drawn plain (two sided, bake skip).",
+      "status": "unverified",
+      "round": 3,
       "history": [
         {
           "date": "2026-11-19",
@@ -3491,6 +3478,40 @@
             "mounting": 7.5,
             "light": 7,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 045a1e7",
+          "average": 7.44,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.56,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7.5,
+            "game": 7.5
           }
         }
       ]
@@ -3650,48 +3671,31 @@
     {
       "id": "dustbin_street",
       "task": "P2-156",
-      "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-156 045a1e7",
-      "commit": "045a1e7",
-      "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20.json",
-        "role": "verifier",
-        "task": "P2-156",
-        "commit": "045a1e7"
-      },
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "81879bd5",
       "sheet": "harness/reports/reality/dustbin_street.jpg",
       "refs": [
-        "harness/design/reference/reality/plot_bins/05.jpg"
+        "harness/design/reference/reality/dustbin_street/add_01.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 7.5,
         "size": 7.5,
-        "material": 7,
-        "wear": 6.5,
-        "detail": 6.5,
-        "mounting": 7,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
         "light": 7,
-        "game": 7.5
+        "game": 8
       },
-      "view": "walkup",
-      "why": {
-        "shape": "two curved shells on a post, but the shells are thin open halves with no perforated side or angled top",
-        "size": "size near the photo, a little small",
-        "material": "green and blue paint without the grime of the photo",
-        "wear": "no peeling, no rust, no stains, clean tin",
-        "detail": "text reads but no mesh panel, brackets or fill",
-        "mounting": "post foot on a plate, bins float off the post at one side",
-        "light": "night close board dark",
-        "game": "reads as a Delhi dustbin"
-      },
-      "average": 7,
-      "meets": false,
+      "average": 7.5,
+      "meets": true,
       "pass": false,
-      "notes": "Average 7.0, under the bar. Next: perforated side panel, angled slanted cut top, stand clamps, peeled paint with rust, litter and stains inside",
-      "status": "redo",
-      "round": 1,
+      "notes": "owner 2026-11-20: rebuilt to the Delhi photo (Purana Qila, 2015): moulded green and blue bins, chamfered corners and foot, rim, lid with hinge plates, Swachh Bharat panels; strapped and bolted to the bars, bars U-clamped to the post; peeled black paint and rust on the steel. Plastic wear light.",
+      "status": "unverified",
+      "round": 2,
       "history": [
         {
           "date": "2026-11-19",
@@ -3708,6 +3712,40 @@
             "mounting": 8,
             "light": 7.5,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 045a1e7",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.5,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 7,
+            "game": 8
           }
         }
       ]
@@ -3780,47 +3818,30 @@
     {
       "id": "police_booth",
       "task": "P2-156",
-      "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-156 045a1e7",
-      "commit": "045a1e7",
-      "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20.json",
-        "role": "verifier",
-        "task": "P2-156",
-        "commit": "045a1e7"
-      },
+      "date": "2026-11-19",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "81879bd5",
       "sheet": "harness/reports/reality/police_booth.jpg",
       "refs": [
-        "harness/design/reference/reality/police_booth/add_00.jpg"
+        "harness/design/reference/owner/ajmeri_gate/01_front_arch_street.jpg"
       ],
       "scores": {
         "shape": 7.5,
         "size": 8,
         "material": 7.5,
-        "wear": 7,
-        "detail": 7.5,
+        "wear": 7.5,
+        "detail": 7,
         "mounting": 8,
-        "light": 7.5,
+        "light": 7,
         "game": 8
       },
-      "view": "walkup",
-      "why": {
-        "shape": "octagon booth, red and blue roof, glass panels and sign read; the sheet photo is a round Hyderabad booth",
-        "size": "real height against the figure",
-        "material": "white wall with some dirt, plain across the faces",
-        "wear": "grime at the base, little at the roof",
-        "detail": "sign board and Hindi band read, panels are faceted close up",
-        "mounting": "plinth sits on paving",
-        "light": "night dark but lamp near",
-        "game": "reads as a traffic booth"
-      },
-      "average": 7.63,
+      "average": 7.56,
       "meets": true,
-      "pass": true,
-      "notes": "Walk-up bar 7.5, average 7.63, passes. Lowest 7: wear",
-      "status": "ok",
+      "pass": false,
+      "notes": "owner 2026-11-20: rebuilt from the Delhi photo (Ajmeri Gate): red and blue steel box cabin on a plinth, lean-to tin roof with overhang (ribs baked), barred front and side windows, door with window and handle, step, Delhi Police tin board, 112 sticker, posters on the west side, junction box; baked dents, chipped paint to rust. No interior behind the dark glass.",
+      "status": "unverified",
       "round": 1,
       "history": [
         {
@@ -3838,6 +3859,23 @@
             "mounting": 8,
             "light": 7.5,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 045a1e7",
+          "average": 7.63,
+          "pass": true,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 7.5,
+            "game": 8
           }
         }
       ]

@@ -5,6 +5,11 @@
 ## walkway along the front with its brackets, and three flood lights on arms over the top. The last flex is torn:
 ## its upper part still laced over the west two thirds of the grid, faded to off white with the ghost of its print, and
 ## three torn strips caught on the bottom chord.
+## Round 2 (critic: "the face is a flat smooth poster, no rust streaks, no torn flex"; reference photos "Bhagat Singh
+## More in Bishnupur", Wikimedia Commons, 2026-11-12): the flex is its print (tools/assets/prop_faces_street.mjs
+## `billboard_flex.png`: a jeweller's ad sun faded, rust run from every lacing hook, droppings, soot), laced to the top
+## chord and billowing out between the hooks, its torn lower edge ragged and curling forward; its grey backing behind it;
+## the catwalk has a guard rail on stanchions and toe board, so its close board (`head` in the props street) shows it.
 ## Wear recipe (galvanised kinds that passed: road_sign, lamp_street_pole): the lattice is dull galvanised with rust
 ## running from every joint (runs strong) and soot from the road; the mast's paint is chalky grey, rubbed through where
 ## the climbers' feet go (hand band) and splashed at its foot; the footing carries road grime.
@@ -18,10 +23,12 @@ const SHADOW := [true, true, false]
 const OPTS := {
 	"metal_galvanised": {"wear": 0.85, "contact": 0, "age": [3.0, 0.0, 0.95, 0.75]},
 	"metal_painted": {"tone": Color("#8e9396"), "tone2": Color("#6a4a36"), "wear": 0.5, "contact": 1, "age": [4.0, 0.4, 0.7, 0.6], "marks": [0.0, 0.0, 1.5, 0.0]},
-	"plastic_moulded": {"wear": 0.8, "contact": 0, "cull": false},
+	"plastic_moulded": {"tone2": Color("#8d8676"), "wear": 0.8, "contact": 0, "age": [4.0, 0.0, 0.6, 0.8]},
+	"print_sign": {"wear": 0.85, "fade": 0.5, "sheen": 0.25, "tone2": Color("#8a8070")},
 	"concrete_precast": {"piece": [3.0, 3.0], "wear": 0.7, "contact": 1, "age": [3.0, 0.3, 0.5, 0.7]},
 }
 const COLLISION := {"shape": "box", "size": [0.9, 6.6, 0.9], "centre": [0.0, 3.3, 0.6]}
+const IMAGES := {"print_sign": "billboard_flex.png"}
 ## The frame: x from -HW to HW, y from Y0 to Y1, its front grid at z ZF and its back at ZB (the mast under the back).
 const HW := 3.0
 const Y0 := 6.6
@@ -31,6 +38,12 @@ const ZB := 0.6
 const LEG := 0.05
 const T := 0.006
 const MAST_R := 0.2
+## What is left of the flex (its print, billboard_flex.png): from FX0 to FX1, from FTOP down FH at most.
+const FX0 := -2.94
+const FX1 := 1.16
+const FTOP := 9.52
+const FH := 2.05
+const BACKING := Color("#bdb8aa")
 ## The torn strips of flex left on the bottom chord: [x, width, length, tint].
 const STRIPS := [[-2.2, 0.55, 1.1, Color("#d8d2bf")], [0.4, 0.35, 0.7, Color("#c9a948")], [1.9, 0.8, 1.6, Color("#d3ccb6")]]
 
@@ -45,48 +58,68 @@ static func build(lod: int) -> PM:
 		_walkway(m, lod)
 		_lights(m, lod)
 	if lod < 2:
-		m.use("plastic_moulded")
 		_flex(m, lod)
 	if lod == 0:
+		m.use("plastic_moulded")
 		for s: Array in STRIPS:
 			_strip(m, s)
 	return m
 
 
-## What is left of the last flex: the upper part of the sheet still laced to the front grid over its west two thirds,
-## torn off in a ragged line below, sun faded to off white with the ghost of its print in blocks, sagging between the
-## lacing points (a two sided sheet a step in front of the grid).
+## What is left of the last flex: the upper part of the sheet still laced to the top chord over its west two thirds,
+## torn off in a ragged line below, billowing out between the lacing hooks (every 0.5 m) and curling forward at the torn
+## edge; its print on the front (UVs from the sheet's own place in the picture), its grey backing a step behind.
 static func _flex(m: PM, lod: int) -> void:
-	var nx: int = 8 if lod == 0 else 4
-	var x0 := -HW + 0.06
-	var x1 := 1.1
-	var z := ZF - 0.045
-	for i in nx:
-		var u0 := float(i) / nx
-		var u1 := float(i + 1) / nx
-		var xa := lerpf(x0, x1, u0)
-		var xb := lerpf(x0, x1, u1)
-		# the torn edge: deep in the middle, high at the east end where it gave way
-		var da := 1.1 + 0.9 * sin(u0 * 2.6) - u0 * 0.9 + 0.12 * sin(u0 * 23.0)
-		var db := 1.1 + 0.9 * sin(u1 * 2.6) - u1 * 0.9 + 0.12 * sin(u1 * 23.0)
-		var rows := 3 if lod == 0 else 1
-		for j in rows:
-			var t0 := float(j) / rows
-			var t1 := float(j + 1) / rows
-			var bow0 := 0.03 * sin(PI * t0)
-			var bow1 := 0.03 * sin(PI * t1)
-			var a := Vector3(xa, Y1 - 0.08 - da * t0, z - bow0)
-			var b := Vector3(xb, Y1 - 0.08 - db * t0, z - bow0)
-			var c := Vector3(xb, Y1 - 0.08 - db * t1, z - bow1)
-			var d := Vector3(xa, Y1 - 0.08 - da * t1, z - bow1)
-			# faded print: a red band along the top, a blue block, the rest bleached
-			var col := Color("#d6d0bf")
-			if j == 0 and i < 5:
-				col = Color("#b8796a")
-			elif j == 1 and i >= 2 and i <= 4:
-				col = Color("#7f93ad")
-			m.tint(col.darkened(0.05 * absf(sin(float(i) * 4.1 + float(j) * 2.3))))
-			m.face([a, b, c, d], Vector3.FORWARD)
+	var nx: int = 16 if lod == 0 else 5
+	var rows := 5 if lod == 0 else 1
+	var grid := []
+	for j in rows + 1:
+		var t := float(j) / rows
+		var row := []
+		for i in nx + 1:
+			var u := float(i) / nx
+			var x := lerpf(FX0, FX1, u)
+			var d := _tear(u)
+			var y := FTOP - d * t
+			# billow between the hooks (deeper away from the chord), the torn edge curling out
+			var hook := absf(sin(PI * (x - FX0) / 0.5))
+			var z := ZF - 0.045 - (0.02 + 0.07 * hook) * sin(PI * minf(t * 1.4, 1.0)) - 0.16 * pow(t, 3.0) * (0.6 + 0.4 * sin(u * 9.0))
+			# the picture reads left to right for someone facing the board (+X is their left)
+			row.append([Vector3(x, y, z), Vector2(1.0 - u, (FTOP - y) / FH)])
+		grid.append(row)
+	for j in rows:
+		for i in nx:
+			var a: Array = grid[j][i]
+			var b: Array = grid[j][i + 1]
+			var c: Array = grid[j + 1][i + 1]
+			var d: Array = grid[j + 1][i]
+			m.use("print_sign")
+			_quad_print(m, a, b, c, d)
+			# the backing, 5 mm behind, facing the frame
+			m.use("plastic_moulded", BACKING)
+			var off := Vector3(0, 0, 0.005)
+			m.face([(b[0] as Vector3) + off, (a[0] as Vector3) + off, (d[0] as Vector3) + off, (c[0] as Vector3) + off], Vector3.BACK)
+
+
+## How far the sheet is torn down at u (0 to 1 across it): deep in the middle, high at the east end where it gave way,
+## ragged.
+static func _tear(u: float) -> float:
+	return clampf(1.1 + 0.9 * sin(u * 2.6) - u * 0.9 + 0.12 * sin(u * 23.0) + 0.05 * sin(u * 61.0), 0.25, FH)
+
+
+## A printed quad of the flex in two triangles (each its own normal: the sheet billows), corners [point, uv].
+static func _quad_print(m: PM, a: Array, b: Array, c: Array, d: Array) -> void:
+	for tri: Array in [[a, b, c], [a, c, d]]:
+		var p0: Vector3 = (tri[0] as Array)[0]
+		var p1: Vector3 = (tri[1] as Array)[0]
+		var p2: Vector3 = (tri[2] as Array)[0]
+		var n := (p1 - p0).cross(p2 - p0).normalized()
+		if n.z > 0.0:
+			n = -n
+		var ids := []
+		for v: Array in tri:
+			ids.append(m.vert(v[0], n, v[1]))
+		m.tri_i(ids[0], ids[1], ids[2])
 
 
 static func _mast(m: PM, lod: int) -> void:
@@ -111,7 +144,7 @@ static func _mast(m: PM, lod: int) -> void:
 		var k := 0
 		while y < Y0 - 0.5:
 			var sx := -1.0 if k % 2 == 0 else 1.0
-			m.box(Vector3(sx * MAST_R - 0.01 if sx > 0 else -MAST_R - 0.2, y, ZB - 0.012), Vector3(MAST_R + 0.2 if sx > 0 else -MAST_R + 0.01, y + 0.024, ZB + 0.012), 0.004)
+			m.box(Vector3(sx * MAST_R - 0.01 if sx > 0 else -MAST_R - 0.2, y, ZB - 0.012), Vector3(MAST_R + 0.2 if sx > 0 else -MAST_R + 0.01, y + 0.024, ZB + 0.012), 0.0, true)
 			y += 0.36
 			k += 1
 
@@ -164,6 +197,17 @@ static func _walkway(m: PM, lod: int) -> void:
 		m.box(Vector3(-HW, Y0 - 0.025, ZF - 0.66), Vector3(HW, Y0 + 0.07, ZF - 0.65), 0.0)
 		for x: float in [-2.4, 0.0, 2.4]:
 			PP.angle(m, Vector3(x, Y0 - 0.06, ZF - 0.6), Vector3(x, Y0 - 0.6, ZB - 0.1), LEG, T, Vector3.RIGHT)
+		# the guard rail: pipe stanchions on the toe board's line, a top rail and a knee rail
+		var zr := ZF - 0.62
+		for x: float in [-HW + 0.05, -1.0, 1.0, HW - 0.05]:
+			m.tube(PackedVector3Array([Vector3(x, Y0 - 0.025, zr), Vector3(x, Y0 + 1.0, zr)]), 0.016, 4, true)
+		for y: float in [Y0 + 0.5, Y0 + 1.0]:
+			m.tube(PackedVector3Array([Vector3(-HW + 0.05, y, zr), Vector3(HW - 0.05, y, zr)]), 0.017, 4, false)
+		# the grating's bearing bars along the walkway, 7.5 cm apart, standing proud of its plate
+		var z := ZF - 0.6
+		while z < ZF - 0.05:
+			m.box(Vector3(-HW, Y0 - 0.025, z - 0.003), Vector3(HW, Y0 - 0.012, z + 0.003), 0.0, false)
+			z += 0.075
 
 
 ## Three flood lights on arms over the top, turned down at the face.
@@ -197,4 +241,7 @@ static func _strip(m: PM, s: Array) -> void:
 			if nrm.z > 0.0:
 				nrm = -nrm
 			m.face([prev[0], prev[1], b, a], nrm)
+			# its backing, 3 mm behind
+			var o := -nrm * 0.003
+			m.face([(prev[1] as Vector3) + o, (prev[0] as Vector3) + o, a + o, b + o], -nrm)
 		prev = [a, b]

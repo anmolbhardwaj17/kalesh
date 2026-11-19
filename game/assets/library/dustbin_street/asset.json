@@ -10,23 +10,23 @@
   "files": [
     "game/assets/library/dustbin_street/dustbin_street.glb"
   ],
-  "sha256": "2ed563765644668643ceb5a2cbd375a1689acfa92090502c3fe306c3fdf19be1",
+  "sha256": "691730904cbbc1f4f9f38decba74ffbb2d760dc296d6372d966e436069d5fefc",
   "measured": {
     "tris": [
-      222,
-      124,
+      386,
+      144,
       30
     ],
-    "texelDensity": 1097,
+    "texelDensity": 1704,
     "materials": [
       "concrete_precast",
       "metal_painted",
-      "print_sign",
-      "plastic_moulded"
+      "plastic_moulded",
+      "print_sign"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-19T18:39:03.713Z",
+  "date": "2026-11-19T22:31:56.652Z",
   "report": "harness/reports/intake/dustbin_street.json"
 }

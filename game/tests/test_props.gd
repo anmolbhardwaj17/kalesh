@@ -117,8 +117,13 @@ func test_baked_and_cut_kinds_draw_their_maps() -> void:
 			var on := 0
 			for sf in mesh.get_surface_count():
 				var m := mesh.surface_get_material(sf) as ShaderMaterial
-				if m != null and Lib.entry(str(Lib.describe(m).get("id", ""))).has("surface"):
+				var sid := str(Lib.describe(m).get("id", "")) if m != null else ""
+				if m != null and Lib.entry(sid).has("surface"):
 					t.ok(mesh.surface_get_format(sf) & Mesh.ARRAY_FORMAT_TEX_UV2 != 0, "%s: level %d surface %d has its atlas (UV2)" % [id, lod, sf])
+					# (P2-156) a slot the BAKE skips (a two sided tarp, clean cloth) keeps its plain surface
+					if sid in (bake.get("skip", []) as Array):
+						t.ok(not m.shader.code.contains("#define LIB_BAKE"), "%s: level %d surface %d (%s, skipped) draws plain" % [id, lod, sf, sid])
+						continue
 					t.ok(m.shader.code.contains("#define LIB_BAKE") and m.get_shader_parameter("bake_n") is Texture2D, "%s: level %d surface %d draws its baked maps" % [id, lod, sf])
 					on += 1
 			t.ok(on > 0, "%s: level %d has a baked library surface" % [id, lod])

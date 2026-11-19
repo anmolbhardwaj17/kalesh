@@ -10,14 +10,14 @@
   "files": [
     "game/assets/library/electric_pole/electric_pole.glb"
   ],
-  "sha256": "a2b6fa5d4abe0743ebfb11abd40baa92ee845e624557ed54ef6ffb2d0d90b4bf",
+  "sha256": "d203bf15ad90f6886624ad7650768c68e8d754b3e0ae51fe8a76823df6cf55f9",
   "measured": {
     "tris": [
-      1804,
+      1992,
       230,
       65
     ],
-    "texelDensity": 1163,
+    "texelDensity": 1177,
     "materials": [
       "concrete_precast",
       "metal_painted",
@@ -27,6 +27,6 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-19T18:39:01.119Z",
+  "date": "2026-11-19T20:32:29.291Z",
   "report": "harness/reports/intake/electric_pole.json"
 }

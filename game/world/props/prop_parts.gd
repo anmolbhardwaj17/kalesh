@@ -62,3 +62,29 @@ static func bolt(m: PM, c: Vector3, d: Vector3, s: float, h: float) -> void:
 	m.push(along(c, c + d, Vector3.UP if absf(d.y) < 0.9 else Vector3.FORWARD))
 	m.prism(6, s * 0.577, s * 0.577, 0.0, h, 0.0, false, 0.0, true)
 	m.pop()
+
+
+## The radius round a bundle of k strands of radius r laid round one another (P2-156 round 2): the game level's
+## tube passes through the strands' crowns.
+static func bundle_radius(k: int, r: float) -> float:
+	return r / sin(PI / k) + r
+
+
+## The k strands (radius r) of an aerial bundled cable laid round its centre line `path`, one turn every `lay`
+## metres, each a round tube (a high build for the bake: the game level draws the bundle as one tube of
+## bundle_radius()).
+static func laid(m: PM, path: PackedVector3Array, k: int, r: float, lay: float) -> void:
+	var rr := r / sin(PI / k)
+	for s in k:
+		var pts := PackedVector3Array()
+		var along := 0.0
+		for j in path.size():
+			if j > 0:
+				along += (path[j] - path[j - 1]).length()
+			var tg := (path[mini(j + 1, path.size() - 1)] - path[maxi(j - 1, 0)]).normalized()
+			var hint := Vector3.UP if absf(tg.y) < 0.9 else Vector3.RIGHT
+			var n1 := tg.cross(hint).normalized()
+			var n2 := tg.cross(n1).normalized()
+			var a := TAU * along / lay + TAU * float(s) / k
+			pts.append(path[j] + (n1 * cos(a) + n2 * sin(a)) * rr)
+		m.tube(pts, r, 8, true)

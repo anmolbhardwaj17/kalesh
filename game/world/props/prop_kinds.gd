@@ -9,6 +9,7 @@
 ##   BAKE       (P2-264, optional) {lods: [levels], texel: m, scale, cage: m, ao: m, height: m, crease: deg, ground}: those
 ##              levels carry an atlas (UV2) and maps baked from the kind's `high()` build (tools/assets/prop_bake.mjs),
 ##              <kind>_lod<n>_n.png and _m.png beside the model; the game draws them with the LIB_BAKE library surface
+##              (`skip`: slots drawn plain, as a two sided tarp, P2-156)
 ##   CUT        (P2-264, optional) {slot, lods, rect: [x0, y0, x1, y1], t, pattern, px: [w, h], range, round}: that slot
 ##              of those levels is a pierced panel drawn from <kind>_cut.png (tools/assets/prop_cut.mjs) by LIB_CUT
 ##              (the exporter writes it into the model; the intake checks it against the kind's spec)

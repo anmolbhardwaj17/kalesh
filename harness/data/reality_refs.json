@@ -1176,13 +1176,19 @@
     ],
     "police_booth": [
       {
-        "file": "harness/design/reference/reality/police_booth/add_00.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Hyderabad_Traffic_Police_booth.jpg",
-        "date": "2025-01-27",
-        "basis": "exif",
-        "author": "Oleg Yunakov",
-        "lic": "CC BY-SA 4.0",
-        "title": "Hyderabad Traffic Police booth.jpg"
+        "file": "harness/design/reference/owner/ajmeri_gate/01_front_arch_street.jpg",
+        "date": "2022+",
+        "basis": "owner",
+        "author": "press or web photo, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Ajmeri Gate, Delhi: the red and blue Delhi Police booth beside the gate (sent by the owner; local only)",
+        "crop": [
+          0.0,
+          0.56,
+          0.29,
+          0.93
+        ],
+        "task": "P2-156"
       }
     ],
     "cc_bollard_octagonal": [
@@ -1528,6 +1534,24 @@
     ],
     "billboard_scaffold": [
       {
+        "file": "harness/design/reference/reality/billboard_scaffold/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Bhagat_Singh_More_in_Bishnupur_07.jpg",
+        "date": "2026-11-12",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Bhagat Singh More in Bishnupur 07.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/billboard_scaffold/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Bhagat_Singh_More_in_Bishnupur_06.jpg",
+        "date": "2026-11-12",
+        "basis": "exif",
+        "author": "Pinakpani",
+        "lic": "CC BY 4.0",
+        "title": "Bhagat Singh More in Bishnupur 06.jpg"
+      },
+      {
         "file": "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
         "date": "2025-10",
         "basis": "owner",
@@ -1607,9 +1631,27 @@
           0.45
         ],
         "task": "P2-156"
+      },
+      {
+        "file": "harness/design/reference/reality/kit_cables/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Old_delhi.jpg",
+        "date": "2017-06-19",
+        "basis": "exif",
+        "author": "Amandeep singh jaryal",
+        "lic": "CC BY-SA 4.0",
+        "title": "Old delhi.jpg"
       }
     ],
     "stall_tarp": [
+      {
+        "file": "harness/design/reference/reality/stall_tarp/11.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Street_stalls_gurudwara_bangla_sahib.jpg",
+        "date": "2018-09-28",
+        "basis": "exif",
+        "author": "Åshild Telle",
+        "lic": "CC BY-SA 4.0",
+        "title": "Street stalls gurudwara bangla sahib.jpg"
+      },
       {
         "file": "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg",
         "date": "2025-10",
@@ -1643,17 +1685,25 @@
     ],
     "dustbin_street": [
       {
-        "file": "harness/design/reference/reality/plot_bins/05.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Dustbins_near_Necklace_Road.jpg",
-        "date": "2023-05-01",
+        "file": "harness/design/reference/reality/dustbin_street/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Delhi_Purana_Kila_-_bin_(29318137037).jpg",
+        "date": "2015-11-07",
         "basis": "exif",
-        "author": "Kritzolina",
-        "lic": "CC BY-SA 4.0",
-        "title": "Wikimedia Commons \"Dustbins near Necklace Road\", CC BY-SA 4.0",
-        "task": "P2-156"
+        "author": "juggadery",
+        "lic": "CC BY-SA 2.0",
+        "title": "Delhi Purana Kila - bin (29318137037).jpg"
       }
     ],
     "traffic_cone": [
+      {
+        "file": "harness/design/reference/reality/traffic_cone/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Traffic_Cones.jpg",
+        "date": "2026-09-12",
+        "basis": "exif",
+        "author": "Eunosfire986",
+        "lic": "CC0",
+        "title": "Traffic Cones.jpg"
+      },
       {
         "file": "harness/design/reference/owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg",
         "date": "2025-10",

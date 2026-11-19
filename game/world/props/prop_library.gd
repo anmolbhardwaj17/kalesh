@@ -78,7 +78,8 @@ static func _rel(root: Node, n: Node3D) -> Transform3D:
 
 
 ## Gives every surface of a level its library material (by the slot's name): a baked level's library surfaces draw
-## with its maps (LIB_BAKE), a cut slot as a pierced panel (LIB_CUT; P2-264).
+## with its maps (LIB_BAKE), a cut slot as a pierced panel (LIB_CUT; P2-264); a slot the BAKE names in `skip` keeps its
+## plain surface (a two sided sheet: one baked normal cannot light both its faces; P2-156).
 static func _dress(mesh: Mesh, opts: Dictionary, kind_id := "", lod := -1, info := {}) -> void:
 	var bake: Dictionary = info.get("bake", {})
 	var cut: Dictionary = info.get("cut", {})
@@ -92,7 +93,7 @@ static func _dress(mesh: Mesh, opts: Dictionary, kind_id := "", lod := -1, info 
 		var lib := Lib.entry(id).has("surface")
 		if lib and not cut.is_empty() and str(cut.get("slot", "")) == id and lod in (cut.get("lods", []) as Array):
 			m = _cut(kind_id, lod, id, o, cut)
-		elif lib and lod in (bake.get("lods", []) as Array) and mesh.surface_get_format(k) & Mesh.ARRAY_FORMAT_TEX_UV2:
+		elif lib and lod in (bake.get("lods", []) as Array) and not id in (bake.get("skip", []) as Array) and mesh.surface_get_format(k) & Mesh.ARRAY_FORMAT_TEX_UV2:
 			m = _baked(kind_id, lod, id, o)
 		if m == null:
 			m = material(id, o, src)

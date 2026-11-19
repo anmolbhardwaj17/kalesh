@@ -4,12 +4,14 @@
 // object does in the dated photos of its plan (asset_library.mjs plans PD-01): scripts by place (Hindi with English on
 // civic boards), phone numbers, stickers pasted over, sun fade and dust in the lower part. 512 px a metre or more.
 //   sign_post_face.png        512 x 768   the blue subway pointer, 0.6 x 0.9 m
-//   electric_pole_posters.png 768 x 384   three posters for a pole: coaching, room to let, plumber (0.22 x 0.36 m each)
+//   electric_pole_posters.png 1280 x 384  five posters for a pole: coaching, room to let, plumber, a festival greeting,
+//                                         packers and movers (0.22 x 0.36 m each)
 //   electric_box_face.png     768 x 256   danger plate, the pillar's stencil, an electrician's sticker
-//   dustbin_labels.png        512 x 400   the twin bin's two bands: dry (blue), wet (green), MCD
+//   dustbin_labels.png        512 x 1024  the twin bin's two front panels (0.3 x 0.3 m each): wet (green), dry (blue)
 //   tea_stall_board.png       1024 x 384  the stall's tin board, 1.0 x 0.375 m
-//   police_booth_face.png     1024 x 512  the booth's band in two scripts and its roof sign with the sponsor
+//   police_booth_face.png     1024 x 1024 the Delhi Police booth's tin board, three posters and the 112 sticker
 //   bus_stop_face.png         2048 x 1024 the shelter's name board, two ad panels and the route list
+//   billboard_flex.png        2112 x 1056 the torn flex left on the billboard: a faded jeweller's ad, 4.1 x 2.05 m
 import { fitLine } from '../kits/signtext.mjs';
 
 const WHITE = '#f3f1ea';
@@ -52,8 +54,9 @@ export function signPostSvg({ w = 512, h = 768 } = {}) {
     + sticker + scuffs([[300, 520, 80, -12], [60, 300, 50, 20], [420, 700, 60, 5]]) + grime(0, 0, w, h, 'g1', 0.45));
 }
 
-/** Three posters for a pole, each 256 x 384: a coaching ad, a room to let, a plumber's notice; torn at the edges. */
-export function polePostersSvg({ w = 768, h = 384 } = {}) {
+/** Five posters for a pole, each 256 x 384: a coaching ad, a room to let, a plumber's notice, a political greeting
+ * (round 2) and a packers and movers bill pasted over an older one; torn at the edges. */
+export function polePostersSvg({ w = 1280, h = 384 } = {}) {
   const p1 = `<rect x="0" y="0" width="256" height="384" fill="#f4e04a"/><rect x="0" y="0" width="256" height="84" fill="#c4261d"/>`
     + fitLine('mukta', 'सफलता कोचिंग', { x: 128, y: 62, maxW: 230, size: 50, attrs: `fill="${WHITE}"` }).svg
     + fitLine('anton', 'IIT-JEE • NEET', { x: 128, y: 140, maxW: 230, size: 44, attrs: 'fill="#13306b"' }).svg
@@ -73,7 +76,22 @@ export function polePostersSvg({ w = 768, h = 384 } = {}) {
     + fitLine('hind', 'मोटर, टंकी, फिटिंग', { x: 128, y: 200, maxW: 230, size: 30, attrs: 'fill="#1b1b1b"' }).svg
     + fitLine('oswald', '99539 11846', { x: 128, y: 290, maxW: 220, size: 46, attrs: 'fill="#1b1b1b"' }).svg
     + torn(0, 340, 256, 44, '#7f7c74', 13) + '</g>';
-  return svg(w, h, p1 + p2 + p3 + scuffs([[40, 260, 120, 8], [330, 120, 90, -6], [600, 230, 70, 14]], '#ffffff', 0.35) + grime(0, 0, w, h, 'g2', 0.5));
+  const p4 = `<g transform="translate(768 0)"><rect x="0" y="0" width="256" height="384" fill="#f2f0ea"/><rect x="0" y="0" width="256" height="70" fill="#f07c1a"/>`
+    + `<rect x="0" y="314" width="256" height="70" fill="#1f7a3a"/><circle cx="128" cy="170" r="62" fill="#c9b79a"/><circle cx="128" cy="150" r="30" fill="#6e4c36"/>`
+    + `<rect x="78" y="182" width="100" height="50" rx="20" fill="#f4f1e8"/>`
+    + fitLine('mukta_b', 'हार्दिक शुभकामनाएँ', { x: 128, y: 50, maxW: 236, size: 38, attrs: `fill="${WHITE}"` }).svg
+    + fitLine('mukta', 'छठ पूजा की', { x: 128, y: 272, maxW: 230, size: 34, attrs: 'fill="#b5201b"' }).svg
+    + fitLine('hind', 'निवेदक: वार्ड 79', { x: 128, y: 360, maxW: 230, size: 28, attrs: `fill="${WHITE}"` }).svg
+    + torn(0, 346, 256, 38, '#7f7c74', 17) + '<rect x="0" y="0" width="256" height="384" fill="#efe3c4" opacity="0.3"/></g>';
+  const p5 = `<g transform="translate(1024 0)"><rect x="0" y="0" width="256" height="384" fill="#5d7fae"/>`
+    + `<rect x="0" y="120" width="256" height="264" fill="#fff6b0"/>`
+    + fitLine('anton', 'PACKERS', { x: 128, y: 58, maxW: 230, size: 52, attrs: `fill="${WHITE}"` }).svg
+    + fitLine('anton', '& MOVERS', { x: 128, y: 108, maxW: 230, size: 40, attrs: 'fill="#ffd23a"' }).svg
+    + fitLine('mukta_b', 'घर का सामान', { x: 128, y: 172, maxW: 230, size: 40, attrs: 'fill="#1b1b1b"' }).svg
+    + fitLine('hind', 'दिल्ली से पूरे भारत', { x: 128, y: 222, maxW: 230, size: 30, attrs: 'fill="#1b1b1b"' }).svg
+    + fitLine('oswald', '88000 41297', { x: 128, y: 300, maxW: 220, size: 46, attrs: 'fill="#b5201b"' }).svg
+    + torn(0, 330, 256, 54, '#c7c0ae', 21) + '</g>';
+  return svg(w, h, p1 + p2 + p3 + p4 + p5 + scuffs([[40, 260, 120, 8], [330, 120, 90, -6], [600, 230, 70, 14], [860, 300, 80, -9], [1100, 160, 100, 4]], '#ffffff', 0.35) + grime(0, 0, w, h, 'g2', 0.5));
 }
 
 /** The feeder pillar's face pieces (each 256 x 256): the danger plate, the stencil, an electrician's sticker. */
@@ -95,15 +113,23 @@ export function electricBoxSvg({ w = 768, h = 256 } = {}) {
   return svg(w, h, plate + sten + stick + scuffs([[30, 150, 70, 10], [300, 60, 120, -4], [560, 140, 90, 6]]) + grime(0, 0, w, h, 'g3', 0.5));
 }
 
-/** The twin bin's bands (each 512 x 200, a 0.51 by 0.2 m band round a bin's front): dry waste on blue, wet waste on
- * green, the MCD roundel, Hindi over English. */
-export function dustbinSvg({ w = 512, h = 400 } = {}) {
-  const band = (y, col, hi, en) => `<rect x="0" y="${y}" width="${w}" height="200" fill="${col}"/>`
-    + `<circle cx="64" cy="${y + 100}" r="46" fill="${WHITE}"/>` + fitLine('anton', 'MCD', { x: 64, y: y + 116, maxW: 70, size: 40, attrs: `fill="${col}"` }).svg
-    + fitLine('mukta', hi, { x: 310, y: y + 92, maxW: 370, size: 76, attrs: `fill="${WHITE}"` }).svg
-    + fitLine('anton', en, { x: 310, y: y + 178, maxW: 360, size: 66, attrs: `fill="${WHITE}"`, track: 3 }).svg;
-  return svg(w, h, band(0, '#1f63b5', 'सूखा कचरा', 'DRY WASTE') + band(200, '#2e8a3e', 'गीला कचरा', 'WET WASTE')
-    + scuffs([[120, 40, 160, 4], [300, 270, 130, -5], [420, 330, 70, 9]], '#e7e2d4', 0.45) + grime(0, 0, w, h, 'g4', 0.35));
+/** The twin bin's front panels (each 512 x 512, a 0.3 by 0.3 m panel; "Delhi Purana Kila - bin", 2015, the yellow
+ * Swachh Bharat panel of Delhi's moulded bins; owner 2026-11-20, Delhi only): the corporation's name, the spectacles,
+ * the waste in Hindi and English on the bin's colour; wet on green, dry on blue. */
+export function dustbinSvg({ w = 512, h = 1024 } = {}) {
+  const panel = (y, col, hi, en) => `<rect x="0" y="${y}" width="${w}" height="512" fill="#f2d43c"/>`
+    + `<path d="M 0 ${y} L 110 ${y} L 40 ${y + 512} L 0 ${y + 512} Z" fill="${col}"/>`
+    + fitLine('mukta_b', 'दिल्ली नगर निगम', { x: 290, y: y + 70, maxW: 380, size: 52, attrs: 'fill="#1b1b1b"' }).svg
+    + `<g transform="translate(290 ${y + 165})" fill="none" stroke="#1b1b1b" stroke-width="7"><circle cx="-62" cy="0" r="46"/><circle cx="62" cy="0" r="46"/>`
+    + '<path d="M -16 -6 Q 0 -22 16 -6 M -108 -8 L -150 -30 M 108 -8 L 150 -30"/></g>'
+    + fitLine('mukta', 'स्वच्छ', { x: 228, y: y + 178, maxW: 70, size: 30, attrs: 'fill="#1b1b1b"' }).svg
+    + fitLine('mukta', 'भारत', { x: 352, y: y + 178, maxW: 70, size: 30, attrs: 'fill="#1b1b1b"' }).svg
+    + fitLine('hind', 'एक कदम स्वच्छता की ओर', { x: 290, y: y + 250, maxW: 360, size: 34, attrs: 'fill="#3a3a3a"' }).svg
+    + `<rect x="90" y="${y + 290}" width="400" height="190" rx="14" fill="${col}"/>`
+    + fitLine('mukta_b', hi, { x: 290, y: y + 375, maxW: 360, size: 78, attrs: `fill="${WHITE}"` }).svg
+    + fitLine('anton', en, { x: 290, y: y + 455, maxW: 340, size: 56, attrs: `fill="${WHITE}"`, track: 3 }).svg;
+  return svg(w, h, panel(0, '#2e8a3e', 'गीला कचरा', 'WET WASTE') + panel(512, '#1f63b5', 'सूखा कचरा', 'DRY WASTE')
+    + scuffs([[120, 120, 160, 4], [300, 500, 130, -5], [160, 760, 90, 9], [380, 930, 120, -3]], '#e7e2d4', 0.45) + grime(0, 0, w, 512, 'g4', 0.35) + grime(0, 512, w, 512, 'g4b', 0.35));
 }
 
 /** The tea stall's board: yellow tin, red name, the goods and the number (Old Delhi chai stalls, 2019 to 2026). */
@@ -116,19 +142,28 @@ export function teaBoardSvg({ w = 1024, h = 384 } = {}) {
     + '<rect x="0" y="0" width="1024" height="90" fill="#2b2118" opacity="0.18"/>' + grime(0, 0, w, h, 'g5', 0.4));
 }
 
-/** The traffic booth: two bands (1024 x 128 each: Hindi, English on blue with a white rule) and the roof sign box
- * (1024 x 256: white, TRAFFIC POLICE in two scripts, the sponsor's line). */
-export function policeBoothSvg({ w = 1024, h = 512 } = {}) {
+/** The Delhi Police booth's faces (owner 2026-11-20, rebuilt from the Ajmeri Gate photo), 1024 x 1024: the tin board
+ * (1024 x 192, 1.48 x 0.26 m: the badge, दिल्ली पुलिस over DELHI POLICE, red and blue stripes), three posters (each 341 x
+ * 384: a missing person notice, a tenant verification notice, a cyber fraud warning) and the 112 sticker (256 x 256). */
+export function policeBoothSvg({ w = 1024, h = 1024 } = {}) {
   const blue = '#1b3d8f';
-  const band = (y, text, font) => `<rect x="0" y="${y}" width="${w}" height="128" fill="${blue}"/><rect x="0" y="${y + 8}" width="${w}" height="6" fill="#d6262b"/>`
-    + `<rect x="0" y="${y + 114}" width="${w}" height="6" fill="#d6262b"/>` + fitLine(font, text, { x: w / 2, y: y + 92, maxW: 960, size: 74, attrs: `fill="${WHITE}"`, track: font === 'anton' ? 6 : 0 }).svg;
-  const sign = `<rect x="0" y="256" width="${w}" height="256" fill="#f1efe8"/><rect x="0" y="256" width="${w}" height="40" fill="${blue}"/>`
-    + `<circle cx="110" cy="390" r="70" fill="${blue}"/><circle cx="110" cy="390" r="52" fill="#f1efe8"/><path d="M 110 350 L 122 384 L 158 384 L 129 405 L 140 440 L 110 418 L 80 440 L 91 405 L 62 384 L 98 384 Z" fill="#d6262b"/>`
-    + fitLine('anton', 'TRAFFIC POLICE', { x: 590, y: 372, maxW: 760, size: 72, attrs: `fill="${blue}"`, track: 5 }).svg
-    + fitLine('mukta', 'यातायात पुलिस सहायता केंद्र', { x: 590, y: 438, maxW: 760, size: 54, attrs: 'fill="#d6262b"' }).svg
-    + fitLine('hind', 'सौजन्य: शर्मा स्वीट्स, चाँदनी चौक', { x: 590, y: 494, maxW: 700, size: 34, attrs: 'fill="#3a3a3a"' }).svg;
-  return svg(w, h, band(0, 'दिल्ली यातायात पुलिस', 'mukta') + band(128, 'DELHI TRAFFIC POLICE', 'anton') + sign
-    + scuffs([[150, 60, 200, 3], [600, 200, 160, -4], [300, 470, 120, 7]], '#ffffff', 0.35) + grime(0, 256, w, 256, 'g6', 0.4));
+  const red = '#c4261d';
+  const board = `<rect x="0" y="0" width="${w}" height="192" fill="#f1efe8"/><rect y="0" width="${w}" height="14" fill="${red}"/><rect y="178" width="${w}" height="14" fill="${blue}"/>`
+    + `<circle cx="96" cy="96" r="66" fill="${blue}"/><circle cx="96" cy="96" r="50" fill="#e9c24a"/><path d="M 96 62 L 105 88 L 132 88 L 110 104 L 118 130 L 96 114 L 74 130 L 82 104 L 60 88 L 87 88 Z" fill="${red}"/>`
+    + fitLine('mukta_b', 'दिल्ली पुलिस', { x: 580, y: 92, maxW: 760, size: 82, attrs: `fill="${red}"` }).svg
+    + fitLine('anton', 'DELHI POLICE', { x: 580, y: 160, maxW: 700, size: 58, attrs: `fill="${blue}"`, track: 6 }).svg;
+  const poster = (x, bg, lines, seed) => `<g transform="translate(${x} 192)"><rect width="341" height="384" fill="${bg}"/>`
+    + lines.map(([font, t, y, size, col]) => fitLine(font, t, { x: 170, y, maxW: 310, size, attrs: `fill="${col}"` }).svg).join('')
+    + torn(0, 340, 341, 44, '#7f7c74', seed) + '</g>';
+  const p1 = poster(0, '#f4f1e6', [['mukta_b', 'गुमशुदा की तलाश', 60, 42, red], ['hind', 'नाम: राहुल, उम्र 14 वर्ष', 220, 28, '#1b1b1b'], ['hind', 'सूचना दें: थाना कमला मार्केट', 270, 26, '#1b1b1b'], ['oswald', '011-23233544', 320, 36, blue]], 31)
+    + '<rect x="110" y="84" width="120" height="104" fill="#9a8f80"/><circle cx="170" cy="122" r="26" fill="#6e5a48"/>';
+  const p2 = poster(341, '#fff3c4', [['mukta_b', 'किरायेदार सत्यापन', 70, 40, blue], ['hind', 'मकान मालिक ध्यान दें', 140, 30, '#1b1b1b'], ['hind', 'नौकर और किरायेदार का', 190, 28, '#1b1b1b'], ['hind', 'पुलिस सत्यापन ज़रूरी है', 236, 28, '#1b1b1b'], ['anton', 'DELHI POLICE', 300, 36, red]], 37);
+  const p3 = poster(682, '#dbe6f4', [['anton', 'CYBER FRAUD?', 70, 44, red], ['mukta', 'OTP किसी को न बताएँ', 150, 34, '#1b1b1b'], ['oswald', 'DIAL 1930', 240, 64, blue], ['hind', 'साइबर हेल्पलाइन', 300, 30, '#1b1b1b']], 41);
+  const sticker = `<g transform="translate(512 576)"><rect width="256" height="256" rx="18" fill="${red}"/><rect x="14" y="14" width="228" height="228" rx="12" fill="none" stroke="#f1efe8" stroke-width="6"/>`
+    + fitLine('anton', '112', { x: 128, y: 150, maxW: 200, size: 120, attrs: 'fill="#f1efe8"' }).svg
+    + fitLine('mukta_b', 'आपातकाल में डायल करें', { x: 128, y: 210, maxW: 210, size: 26, attrs: 'fill="#f1efe8"' }).svg + '</g>';
+  return svg(w, h, board + p1 + p2 + p3 + sticker
+    + scuffs([[150, 60, 200, 3], [600, 120, 160, -4], [300, 470, 120, 7], [560, 700, 90, 12]], '#ffffff', 0.35) + grime(0, 0, w, 192, 'g6', 0.4));
 }
 
 /** The DTC shelter: the name board (2048 x 300), an ad (576 x 724), the route list (524 x 724) and a second ad
@@ -163,6 +198,52 @@ export function busStopSvg({ w = 2048, h = 1024 } = {}) {
     + grime(0, 300, w, 724, 'g7', 0.45) + grime(0, 0, w, 300, 'g8', 0.3));
 }
 
+/** The billboard's last flex (round 2, critic: "a flat smooth poster"): what is left laced to the frame, 4.1 by 2.05 m
+ * at 500 px a metre. A jeweller's ad (Hindi and English, a necklace, the number), sun faded to off white with its reds
+ * gone pink; rust run down from every lacing hook of the top chord, bird droppings under it, soot and dust in the lower
+ * part, the eyelets along the top edge, a crease where it was folded. The geometry tears it (billboard_scaffold.gd). */
+export function billboardFlexSvg({ w = 2048, h = 1024 } = {}) {
+  let seed = 156;
+  const r = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const red = '#c4706a';
+  const gold = '#c9a75a';
+  let body = `<rect width="${w}" height="${h}" fill="#e9e3d3"/><rect width="${w}" height="250" fill="${red}"/>`
+    + `<rect y="250" width="${w}" height="14" fill="#d8b46a"/>`
+    + fitLine('mukta_b', 'राजधानी ज्वैलर्स', { x: 1180, y: 190, maxW: 1500, size: 170, attrs: 'fill="#f4ecd8"' }).svg
+    + fitLine('anton', 'RAJDHANI JEWELLERS', { x: 1260, y: 420, maxW: 1300, size: 120, attrs: 'fill="#7a3a3a"' }).svg
+    + fitLine('mukta', 'शादी का सोना • हॉलमार्क गहने', { x: 1260, y: 560, maxW: 1300, size: 92, attrs: 'fill="#8a5a3a"' }).svg
+    + fitLine('oswald', 'DARYAGANJ  •  98110 63417', { x: 1260, y: 720, maxW: 1300, size: 96, attrs: 'fill="#5a3a3a"' }).svg;
+  // the necklace: a chain of beads in an arc, a pendant
+  for (let k = 0; k <= 22; k++) {
+    const a = Math.PI * (0.12 + 0.76 * (k / 22));
+    const x = 320 + Math.cos(a) * 230; const y = 330 + Math.sin(a) * 260;
+    body += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${k % 2 ? 16 : 22}" fill="${gold}" stroke="#9a7a3a" stroke-width="4"/>`;
+  }
+  body += `<path d="M 320 600 L 270 680 L 320 790 L 370 680 Z" fill="#b5524c" stroke="${gold}" stroke-width="12"/>`;
+  // sun fade: the top bleached most
+  body += `<defs><linearGradient id="bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0.18"/><stop offset="1" stop-color="#7a6a50" stop-opacity="0.3"/></linearGradient>`
+    + '<linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e3a1c" stop-opacity="0.75"/><stop offset="1" stop-color="#7a4a2a" stop-opacity="0"/></linearGradient></defs>'
+    + `<rect width="${w}" height="${h}" fill="url(#bf)"/>`;
+  // rust run from each lacing hook (every 0.5 m), eyelets along the top, bird droppings under the chord
+  for (let k = 0; k < 9; k++) {
+    const x = 60 + k * 248 + (r() - 0.5) * 40;
+    const len = 160 + r() * 320;
+    body += `<rect x="${(x - 5).toFixed(0)}" y="18" width="${(8 + r() * 10).toFixed(0)}" height="${len.toFixed(0)}" rx="5" fill="url(#rs)"/>`;
+    body += `<circle cx="${x.toFixed(0)}" cy="22" r="11" fill="none" stroke="#6b6660" stroke-width="5"/>`;
+  }
+  for (let k = 0; k < 14; k++) {
+    const x = r() * w; const y = 30 + r() * 90; const s = 6 + r() * 12;
+    body += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${s.toFixed(1)}" fill="#f4f2ea" opacity="0.9"/>`
+      + `<rect x="${(x - 2).toFixed(0)}" y="${y.toFixed(0)}" width="4" height="${(20 + r() * 50).toFixed(0)}" fill="#e8e4d8" opacity="0.7"/>`;
+  }
+  // soot and road dust from below, a fold crease across
+  body += `<rect y="${h * 0.55}" width="${w}" height="${h * 0.45}" fill="#5a5040" opacity="0.16"/>`
+    + `<rect y="512" width="${w}" height="6" fill="#ffffff" opacity="0.35"/><rect y="518" width="${w}" height="4" fill="#6a5a48" opacity="0.25"/>`;
+  // drawn on a 2048 x 1024 board, rasterised at 2112 x 1056 (515 px a metre across the 4.1 m)
+  return svg(w, h, body + scuffs([[300, 900, 220, 3], [1500, 860, 160, -4], [900, 640, 120, 8], [1800, 300, 140, -2]], '#ffffff', 0.4))
+    .replace(`width="${w}" height="${h}" viewBox`, `width="${Math.round(w * 1.03125)}" height="${Math.round(h * 1.03125)}" viewBox`);
+}
+
 export const STREET_FACES = {
   'sign_post_face.png': signPostSvg,
   'electric_pole_posters.png': polePostersSvg,
@@ -171,4 +252,5 @@ export const STREET_FACES = {
   'tea_stall_board.png': teaBoardSvg,
   'police_booth_face.png': policeBoothSvg,
   'bus_stop_face.png': busStopSvg,
+  'billboard_flex.png': billboardFlexSvg,
 };

@@ -10,23 +10,24 @@
   "files": [
     "game/assets/library/billboard_scaffold/billboard_scaffold.glb"
   ],
-  "sha256": "4216131879758b77aff24db3a752dd8374fcd92f375750dd5efa407b05476b42",
+  "sha256": "2c4729c020fe986a93e46c79f64d8b99529fa5caff8252057bbba5d637b682a0",
   "measured": {
     "tris": [
-      1746,
-      552,
+      1988,
+      564,
       132
     ],
-    "texelDensity": "procedural",
+    "texelDensity": 510,
     "materials": [
       "concrete_precast",
       "metal_painted",
       "metal_galvanised",
+      "print_sign",
       "plastic_moulded"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-19T18:54:00.493Z",
+  "date": "2026-11-19T20:31:13.359Z",
   "report": "harness/reports/intake/billboard_scaffold.json"
 }

@@ -4,28 +4,52 @@
 ## down with rope at its corners; it is sun bleached on top, patched with a piece of an older orange sheet and torn at
 ## one back corner. Under it a wooden takht 2.6 by 1.3 m holds folded clothes in stacks (shirts, sweaters, shawls), and
 ## four jackets hang on hangers from the front beam. Faces the road (-Z).
-## Wear recipe: the bamboo grey and split at its foot, dusty to 0.4 m; the takht's edge polished by hands, its legs
-## kicked; the tarp's folds dusty, its bleached top lighter; the goods clean (they are for sale).
+## Round 2 (critic: "tarp is clean and taut, no patches, no rope ties"; reference "Street stalls gurudwara bangla
+## sahib", Wikimedia Commons, 2018-09-28): the tarp sags 0.26 m between the beams with creases running to its ties,
+## sun bleached grey-blue on top with a dried water stain in its sag, two patches sewn on (an orange sheet, a white
+## sack), rope ties from its grommets round the front beam, its back corners roped down to stones; broken kerb stones
+## round the front poles' feet; the stallholder's red plastic stool behind the takht; a bare bulb hung from the front
+## beam on its flex (dull by day, lit at night: LIGHTS).
+## Wear recipe (the tea stall and handcart, which passed, and the baked method of P2-264): the bamboo grey and split at
+## its foot, dusty to 0.4 m; the takht's edge polished by hands, its legs kicked, dark under the tarp's shade (the bake's
+## occlusion); the tarp's hem and creases dusty, its bleached top lighter (a two sided sheet: drawn plain, BAKE skip);
+## the stones stained by the road; the goods clean (they are for sale).
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
+const PH := preload("res://world/props/prop_high.gd")
 const PP := preload("res://world/props/prop_parts.gd")
 const SOURCE := "code_model"
 const LOD_M := [35.0, 100.0, 250.0]
 const SHADOW := [true, true, false]
 const OPTS := {
-	"wood_plank": {"tone": Color("#8a7754"), "tone2": Color("#6b5a3e"), "piece": [2.6, 0.2], "wear": 0.7, "contact": 1, "age": [3.0, 0.4, 0.3, 0.6], "marks": [0.3, 0.0, 0.62, 0.0]},
-	"plastic_moulded": {"tone2": Color("#6b6458"), "wear": 0.22, "contact": 1, "age": [6.0, 0.3, 0.1, 0.4], "cull": false},
+	"wood_plank": {"tone": Color("#8a7754"), "tone2": Color("#6b5a3e"), "piece": [2.6, 0.2], "wear": 0.8, "contact": 1, "age": [3.0, 0.4, 0.4, 0.7], "marks": [0.3, 0.0, 0.62, 0.0]},
+	"plastic_moulded": {"tone2": Color("#6b6458"), "wear": 0.25, "contact": 1, "age": [6.0, 0.3, 0.3, 0.6], "cull": false},
+	"concrete_precast": {"piece": [3.0, 3.0], "wear": 0.8, "contact": 1, "age": [3.0, 0.3, 0.5, 0.85]},
+	"emit_lamp_head": {"body": Color("#e9e4d6")},
 }
+## Baked from itself (the tea stall's method): the tarp's shade on the takht and the goods, occlusion at every joint;
+## the tarp, the cloth goods and the ropes (plastic_moulded, two sided: one baked normal cannot light both faces of the
+## sheet, and the cloth stays clean) are skipped.
+const BAKE := {"lods": [0], "texel": 0.02, "scale": [3], "cage": 0.01, "ao": 0.25, "height": 0.004, "crease": 40, "ground": true, "skip": ["plastic_moulded"]}
+## The bulb on the front beam, lit at night (the props street hangs a small warm light under it).
+const LIGHTS := [Vector3(-0.08, 1.86, -0.99)]
+const LIGHT := {"energy": 1.4, "range": 6.0}
 const COLLISION := {"shape": "box", "size": [3.0, 2.45, 2.0], "centre": [0.0, 1.22, 0.0]}
 const HX := 1.45
 const ZF := -0.95
 const ZB := 0.95
 const HF := 2.15
 const HB := 2.45
-const BLUE := Color("#2c5fb5")
-const BLUE_FADED := Color("#5b84c2")
-const PATCH := Color("#c8732c")
+const BLUE := Color("#2f5d9e")
+const BLUE_FADED := Color("#7d93b3")
+const STAIN := Color("#8f9296")
+const HEM := Color("#4a5566")
+## The patches sewn on the tarp: [first cell (i, j), cells (w, h), tint].
+const PATCHES := [[Vector2i(3, 2), Vector2i(2, 2), Color("#c8732c")], [Vector2i(8, 5), Vector2i(2, 1), Color("#d9d4c6")]]
+## The grommets tied round the front beam (cells of the front edge) and the stones the back corners are roped to.
+const TIES := [1, 4, 8, 11]
+const STONE_AT := [Vector3(-2.05, 0.0, 1.7), Vector3(2.0, 0.0, 1.75)]
 const ROPE := Color("#b9a57a")
 const TAKHT_Y := 0.6
 ## The folded goods: [x, z, width, depth, count, tints...] stacks on the takht.
@@ -44,12 +68,24 @@ const JACKETS := [[-1.0, Color("#3a2a24")], [-0.45, Color("#a32b2b")], [0.3, Col
 
 
 static func build(lod: int) -> PM:
-	var m := PM.new()
+	return _draw(PM.new(), lod)
+
+
+## The high build for the bake (BAKE): the game level itself (occlusion under the tarp and at the joints, curvature).
+static func high() -> PH:
+	return _draw(PH.new(), 0) as PH
+
+
+static func _draw(m: PM, lod: int) -> PM:
 	_frame(m, lod)
 	_takht(m, lod)
 	_tarp(m, lod)
 	if lod < 2:
 		_goods(m, lod)
+	if lod == 0:
+		_stones(m)
+		_stool(m)
+		_bulb(m)
 	return m
 
 
@@ -62,7 +98,7 @@ static func _frame(m: PM, lod: int) -> void:
 		m.tube(PackedVector3Array([Vector3(c.x, 0.0, c.z), Vector3(c.x, c.y * 0.5, c.z) + lean, Vector3(c.x, c.y + 0.06, c.z)]), 0.035, sides, true)
 		if lod == 0:
 			# the nodes of the bamboo
-			for y: float in [0.45, 0.95, 1.45, 1.95]:
+			for y: float in [0.7, 1.55]:
 				if y < c.y:
 					m.push(Transform3D(Basis.IDENTITY, Vector3(c.x, y, c.z) + lean * minf(y / (c.y * 0.5), 1.0)))
 					m.prism(sides, 0.039, 0.039, 0.0, 0.025, 0.0, true, 0.0, false)
@@ -91,12 +127,81 @@ static func _takht(m: PM, lod: int) -> void:
 		m.box(Vector3(c.x - 0.045, 0.0, c.y - 0.045), Vector3(c.x + 0.045, TAKHT_Y - 0.06, c.y + 0.045), 0.006 if lod == 0 else 0.0)
 
 
-## The tarp: a grid over the beams, sagging between them, hanging 0.3 m over the front; bleached on top (lighter
-## towards the middle), a patch of an older sheet, one back corner torn away.
+## The tarp: a grid over the beams, sagging between them with creases toward its ties, hanging 0.3 m over the front;
+## bleached on top (lighter towards the middle) with a dried water stain where its sag holds the rain, two patches
+## sewn on, one back corner torn away; rope ties from its grommets round the front beam and its back corners roped down
+## to stones. Two sided (plastic_moulded, cull off).
 static func _tarp(m: PM, lod: int) -> void:
 	m.use("plastic_moulded", BLUE)
-	var nx: int = [8, 4, 1][lod]
-	var nz: int = [6, 3, 1][lod]
+	var nx: int = [12, 4, 1][lod]
+	var nz: int = [7, 3, 1][lod]
+	var pts := _tarp_grid(nx, nz, lod)
+	for j in nz:
+		for i in nx:
+			# the torn back corner (east): no tarp there
+			if lod == 0 and j == nz - 1 and i == nx - 1:
+				continue
+			var u := (float(i) + 0.5) / nx
+			var v := (float(j) + 0.5) / nz
+			var bleach := clampf(sin(PI * u) * sin(PI * v) * 1.2, 0.0, 1.0)
+			var col := BLUE.lerp(BLUE_FADED, bleach * 0.85)
+			# the dried water stain in the lowest part of the sag
+			var low := clampf(1.0 - Vector2((u - 0.5) * 2.4, (v - 0.55) * 2.2).length(), 0.0, 1.0)
+			col = col.lerp(STAIN, low * 0.45)
+			# creases and grime: each quad a shade off its neighbours
+			col = col.darkened(0.07 * absf(sin(float(i) * 3.7 + float(j) * 5.3)))
+			m.tint(col)
+			_quad(m, pts[j][i], pts[j][i + 1], pts[j + 1][i + 1], pts[j + 1][i])
+	if lod < 2:
+		# the front flap hanging over the beam, its hem uneven and dusty
+		for i in nx:
+			var a: Vector3 = pts[0][i]
+			var b: Vector3 = pts[0][i + 1]
+			var da := 0.3 + 0.05 * sin(float(i) * 2.3)
+			var db := 0.3 + 0.05 * sin(float(i + 1) * 2.3)
+			var wa := Vector3(0.0, 0.0, -0.03 - 0.02 * sin(float(i) * 1.9))
+			var wb := Vector3(0.0, 0.0, -0.03 - 0.02 * sin(float(i + 1) * 1.9))
+			m.tint(BLUE.lerp(BLUE_FADED, 0.3))
+			var a1 := a + Vector3(0.0, -da * 0.55, 0.0) + wa
+			var b1 := b + Vector3(0.0, -db * 0.55, 0.0) + wb
+			m.face([a, b, b1, a1], Vector3.FORWARD)
+			m.tint(HEM)
+			m.face([a1, b1, b + Vector3(0.0, -db, -0.015) + wb, a + Vector3(0.0, -da, -0.015) + wa], Vector3.FORWARD)
+	if lod > 0:
+		return
+	# the patches, a layer step over the sheet
+	for p: Array in PATCHES:
+		var c0: Vector2i = p[0]
+		var cw: Vector2i = p[1]
+		m.tint(p[2])
+		var corner := func(fu: float, fv: float) -> Vector3:
+			return _bilerp(pts, float(c0.x) + fu * cw.x, float(c0.y) + fv * cw.y) + Vector3(0.0, 0.004, 0.0)
+		var k := 2
+		for jj in k:
+			for ii in k:
+				var f0 := 0.08 + 0.84 * float(ii) / k
+				var f1 := 0.08 + 0.84 * float(ii + 1) / k
+				var g0 := 0.1 + 0.8 * float(jj) / k
+				var g1 := 0.1 + 0.8 * float(jj + 1) / k
+				_quad(m, corner.call(f0, g0), corner.call(f1, g0), corner.call(f1, g1), corner.call(f0, g1))
+	# the ropes: from the front corners down to the poles, ties from the grommets round the front beam, the back
+	# corners down to the stones
+	m.use("plastic_moulded", ROPE)
+	for sx: float in [-1.0, 1.0]:
+		var top: Vector3 = pts[0][0 if sx < 0.0 else nx]
+		m.tube(PackedVector3Array([top + Vector3(0.0, -0.3, -0.03), Vector3(sx * HX, 1.6, ZF - 0.03)]), 0.005, 3, false)
+	for i: int in TIES:
+		var g: Vector3 = pts[0][i]
+		var bm := Vector3(g.x, HF, ZF - 0.04)
+		m.tube(PackedVector3Array([g + Vector3(0.0, -0.02, -0.02), bm + Vector3(0.0, -0.045, -0.035), bm + Vector3(0.0, -0.04, 0.035), bm + Vector3(0.0, 0.035, 0.03), g + Vector3(0.0, 0.01, 0.0)]), 0.0045, 3, false)
+	for k in 2:
+		var corner: Vector3 = pts[nz][0] if k == 0 else pts[nz - 1][nx]
+		var st: Vector3 = STONE_AT[k]
+		m.tube(PackedVector3Array([corner + Vector3(0.0, -0.01, 0.0), st + Vector3(0.0, 0.12, 0.0)]), 0.005, 3, false)
+
+
+## The tarp's points: (nx + 1) by (nz + 1) over the beams, the sag with its creases.
+static func _tarp_grid(nx: int, nz: int, lod: int) -> Array:
 	var x0 := -HX - 0.2
 	var x1 := HX + 0.2
 	var z0 := ZF - 0.12
@@ -107,52 +212,72 @@ static func _tarp(m: PM, lod: int) -> void:
 		var v := float(j) / nz
 		for i in nx + 1:
 			var u := float(i) / nx
-			var x := lerpf(x0, x1, u)
-			var z := lerpf(z0, z1, v)
 			var y := lerpf(HF, HB, v) + 0.045
-			# sag between the beams (front and back) and between the side beams
-			var s := 0.16 * sin(PI * clampf(v, 0.0, 1.0)) * (0.4 + 0.6 * sin(PI * u))
+			# sag between the beams (front and back) and between the side beams, creases running to the ties
+			var s := 0.26 * sin(PI * v) * (0.35 + 0.65 * sin(PI * u))
+			s += 0.018 * sin(u * 31.0 + v * 7.0) * sin(PI * v)
 			if lod == 2:
 				s = 0.0
-			row.append(Vector3(x, y - s, z))
+			# the torn corner's neighbours droop
+			if lod == 0 and i >= nx - 1 and j >= nz - 1:
+				s += 0.08
+			row.append(Vector3(lerpf(x0, x1, u), y - s, lerpf(z0, z1, v)))
 		pts.append(row)
-	for j in nz:
-		for i in nx:
-			# the torn back corner (east): no tarp there
-			if lod == 0 and j == nz - 1 and i == nx - 1:
-				continue
-			var a: Vector3 = pts[j][i]
-			var b: Vector3 = pts[j][i + 1]
-			var c: Vector3 = pts[j + 1][i + 1]
-			var d: Vector3 = pts[j + 1][i]
-			var u := (float(i) + 0.5) / nx
-			var v := (float(j) + 0.5) / nz
-			var bleach := clampf(sin(PI * u) * sin(PI * v) * 1.2, 0.0, 1.0)
-			var col := BLUE.lerp(BLUE_FADED, bleach * 0.8)
-			# the sheet's creases and grime: each quad a shade off its neighbours
-			col = col.darkened(0.08 * absf(sin(float(i) * 3.7 + float(j) * 5.3)))
-			if lod == 0 and i == 2 and j == 2:
-				col = PATCH
-			m.tint(col)
-			var n1 := (c - a).cross(b - a).normalized()
-			m.face([a, b, c], n1 if n1.y > 0.0 else -n1)
-			var n2 := (d - a).cross(c - a).normalized()
-			m.face([a, c, d], n2 if n2.y > 0.0 else -n2)
-	if lod < 2:
-		# the front flap hanging over the beam, its hem uneven
-		m.tint(BLUE)
-		for i in nx:
-			var a: Vector3 = pts[0][i]
-			var b: Vector3 = pts[0][i + 1]
-			var da := 0.3 + 0.05 * sin(float(i) * 2.3)
-			var db := 0.3 + 0.05 * sin(float(i + 1) * 2.3)
-			m.face([a, b, b + Vector3(0.0, -db, -0.03), a + Vector3(0.0, -da, -0.03)], Vector3.FORWARD)
-	if lod == 0:
-		# the ropes from the front corners of the tarp down to the poles
-		m.use("plastic_moulded", ROPE)
-		for sx: float in [-1.0, 1.0]:
-			var top: Vector3 = pts[0][0 if sx < 0.0 else nx]
-			m.tube(PackedVector3Array([top + Vector3(0.0, -0.3, -0.03), Vector3(sx * HX, 1.6, ZF - 0.03)]), 0.005, 3, false)
+	return pts
+
+
+## A point of the grid at fractional cell (i, j).
+static func _bilerp(pts: Array, fi: float, fj: float) -> Vector3:
+	var i := clampi(int(fi), 0, (pts[0] as Array).size() - 2)
+	var j := clampi(int(fj), 0, pts.size() - 2)
+	var u := fi - i
+	var v := fj - j
+	var a: Vector3 = (pts[j][i] as Vector3).lerp(pts[j][i + 1], u)
+	var b: Vector3 = (pts[j + 1][i] as Vector3).lerp(pts[j + 1][i + 1], u)
+	return a.lerp(b, v)
+
+
+## A quad of the sheet as two triangles facing up.
+static func _quad(m: PM, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
+	var n1 := (c - a).cross(b - a).normalized()
+	m.face([a, b, c], n1 if n1.y > 0.0 else -n1)
+	var n2 := (d - a).cross(c - a).normalized()
+	m.face([a, c, d], n2 if n2.y > 0.0 else -n2)
+
+
+## Broken kerb stones round the front poles' feet and the two the back ropes are tied to.
+static func _stones(m: PM) -> void:
+	m.use("concrete_precast")
+	for sx: float in [-1.0, 1.0]:
+		m.push(Transform3D(Basis(Vector3.UP, 0.4 * sx), Vector3(sx * HX + 0.11 * sx, 0.0, ZF - 0.02)))
+		m.box(Vector3(-0.09, 0.0, -0.07), Vector3(0.09, 0.11, 0.07), 0.015)
+		m.pop()
+	for k in 2:
+		m.push(Transform3D(Basis(Vector3.UP, 0.7 + k), STONE_AT[k]))
+		m.box(Vector3(-0.12, 0.0, -0.09), Vector3(0.12, 0.13, 0.09), 0.02)
+		m.pop()
+
+
+## The stallholder's red plastic stool behind the takht.
+static func _stool(m: PM) -> void:
+	m.use("plastic_moulded", Color("#b3261e"))
+	m.push(Transform3D(Basis.IDENTITY, Vector3(0.95, 0.0, 0.95)))
+	m.lathe(PackedVector2Array([Vector2(0.16, 0.0), Vector2(0.12, 0.27), Vector2(0.145, 0.29), Vector2(0.145, 0.31), Vector2(0.0, 0.315)]), 7, true)
+	m.pop()
+
+
+## The bare bulb on its flex from the front beam, between the jackets.
+static func _bulb(m: PM) -> void:
+	var c: Vector3 = LIGHTS[0]
+	m.use("plastic_moulded", Color("#222222"))
+	m.tube(PackedVector3Array([Vector3(c.x, HF + 0.02, ZF - 0.04), Vector3(c.x + 0.01, c.y + 0.12, c.z)]), 0.003, 3, false)
+	m.push(Transform3D(Basis.IDENTITY, c + Vector3(0.0, 0.06, 0.0)))
+	m.prism(6, 0.016, 0.016, 0.0, 0.05, 0.0, true)
+	m.pop()
+	m.use("emit_lamp_head")
+	m.push(Transform3D(Basis.IDENTITY, c))
+	m.lathe(PackedVector2Array([Vector2(0.0, -0.035), Vector2(0.025, -0.02), Vector2(0.03, 0.005), Vector2(0.014, 0.04), Vector2(0.014, 0.06)]), 8, true)
+	m.pop()
 
 
 ## The folded clothes in stacks and the jackets on the front beam.
