@@ -2102,3 +2102,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 12:53 mentor message mmwn84f7q handled (triage answer): P2-076 round 3 is in its last step: the build-time finish step is in, frame rebaked, whole scan done (tiles down to 1 pair), Godot tests running now; report soon.
 - 2026-11-19 13:33 replan RP-24 from note mmwn9k594: applied: P2-076: if round 4 misses zero, merge what works, defer the remainder with root causes in DEFERRED.md plus a fix task, continue without asking
 - 2026-11-19 13:33 mentor message mmwn9k594 handled (triage direction): Will do: if round 4 does not reach zero, the merged part goes in, the rest goes to DEFERRED.md with its root causes and a task, and work moves on without asking.
+- 2026-11-19 14:42 replan RP-25 from note mmwnbzxuz: applied: Fix rounds test in one area (the task's own area, here the golden street views), never the whole map; whole-map scans and full runs only at phase gates
+- 2026-11-19 14:42 mentor message mmwnbzxuz handled (triage direction): You are right. The round 4 builder now tests only the golden street views and your wall view; whole-map scans move to the phase gate.
