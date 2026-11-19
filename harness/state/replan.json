@@ -420,6 +420,18 @@
         "by": "planner",
         "note": "Planned: P2-276 (bake RL-H1, RL-02, Raisina Hill; registry: North Block, South Block, Rashtrapati Bhavan placed), P2-278 (study), P2-281 (palace), P2-282 (North and South Block, Vijay Chowk), P2-283 (India Gate to palace gates drive, night, look-judge). All after P2-165 and P2-166. The owner's landmark table: harness/design/LANDMARKS_STATUS.md. DEFERRED.md rows filled; decisions.md 2026-11-20."
       }
+    },
+    {
+      "id": "RP-36",
+      "msg": "mmwo0kwvp",
+      "text": "relation. It's not like we have to build that part first and all. I'm just saying that you should have a note of it, so whenever you are working on that particular region, keep in mind to keep that landmark as well. That's all. Keep that landmark only if it allows to be there and it's there in ac...",
+      "at": "2026-11-19T20:41:48.138Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T20:41:48.138Z",
+        "by": "orchestrator",
+        "note": "landmark watch list replaces P2-276 to P2-283"
+      }
     }
   ]
 }
