@@ -2118,3 +2118,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 16:42 replan RP-26 from note mmwngaa1x: applied: Modes: TWO BUILDERS PLUS ONE VERIFIER on, replaces one builder plus one verifier
 - 2026-11-19 16:42 mentor message mmwngaa1x handled (triage direction): Done: two builders plus one verifier from now, recorded in the modes and decisions. The second builder starts now on a task that does not touch the P2-076 merge.
 - 2026-11-19 16:42 [P2-147] start (attempt 1): Area and landmark tasks cannot start without a layout study, blueprint and target frames
+- 2026-11-19 17:21 mentor message mmwnhmiw4 handled (triage answer): Yes, it has become heavier than it needs to be: 27 tooling tasks done in P2 against 0 area tasks. Proposed cut: street first, park the three checkers until your sign-off, bounded fix targets, short branches, one short modes block. Waiting for your yes before changing the goal's task list.
