@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:49:43.999Z",
+  "updated": "2026-11-19T22:49:47.163Z",
   "phases": [
     {
       "id": "P0",
@@ -100,7 +100,8 @@
         "the cutscene player passes its played against skipped end state test, and the dialogue line player pauses drive talk for action and resumes with a pickup line, with Hinglish and English subtitles and a jaw that moves",
         "every system is inside its line of perf_budgets.json systems, measured in the pilot",
         "civilian and respect rules hold by test: children never damageable, no reward for hurting civilians, no combat at a place of worship",
-        "verify --all is green"
+        "verify --all is green",
+        "new to play (system audit S4): the owner plays the proof mission T01 from start to pass (as Bittu: a fare from the Red Fort crossing stand to Daryaganj through traffic that stops at working signals with countdowns, a fistfight with two stand bullies, a wanted level 1 getaway), then roams with traffic, people, police, a repeatable fare job, the phone and the HUD; verify --milestone T01 passes with real inputs only"
       ],
       "milestones": [],
       "status": "planned",
