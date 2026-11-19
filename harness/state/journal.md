@@ -2113,3 +2113,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 16:03 mentor message mmwnew1o0 handled (triage answer): Right, not merged yet, on purpose. The branch is pushed as an off-machine copy. The verifier failed it on load speed only (teleport 2.1 s vs 2 s, boot 6.1 s vs 5.6 s). A builder is on that one speed fix now; the PR opens and merges as soon as it passes.
 - 2026-11-19 16:29 [P2-265] added: Flicker leftovers after P2-076: golden views to 0, last tile pair, frame tile layers (type bug)
 - 2026-11-19 16:29 [P2-266] added: Rail switches: no bare rail where converging tracks drop sleepers (type bug)
+- 2026-11-19 16:29 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-140, P2-265
