@@ -45,3 +45,7 @@ Input for the area pass P2-024. Pictures: `gb_road_ajmeri_gate_layout_top.jpg` (
 | 7 | The school and playground and the mosque are generic | top view | P2-024 |
 
 Matched: the railway yard behind the street with tracks, the station buildings to the south, flex boards on the shop kits.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `gb_road_ajmeri_gate_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).

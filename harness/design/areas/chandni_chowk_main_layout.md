@@ -45,3 +45,7 @@ Input for the area pass P2-023 and the street rebuild P2-047. Pictures: `chandni
 | 7 | The Omaxe multi-level car park has no ramps or car park look | top view | P2-023 |
 
 Matched: the straight street, dense shop-houses with stacked boards and balconies on both sides, gali mouths.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `chandni_chowk_main_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).

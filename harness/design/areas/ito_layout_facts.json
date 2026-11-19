@@ -1,0 +1,14 @@
+{
+ "_doc": "Checkable facts of the layout study ito_layout.md (P2-147; format: harness/design/areas/LAYOUT_SUMMARY.md 'Checkable facts'). A fact is one line of the study, or an owner correction, that a script can check inside the drawn area `area` (harness/data/areas/areas.geojson). `zones`: the block zones of the final map (harness/data/zones.json) the study covers; task.mjs start reads them (harness/bin/studygate.mjs). `check`: one of the kinds of tools/bake/areas/zonefit.ts (only_kits, no_types, max_floors, no_props, only_species, no_species), run by the bake (ZONE-02), the plot pass and the vegetation pass; null: the fact is listed and waits for a check of its own, `needs` says which. Backfilled 2026-11-19 with every check null: a check is armed only after a rebake measures it clean.",
+ "area": "ito",
+ "study": "harness/design/areas/ito_layout.md",
+ "zones": ["IT-01"],
+ "facts": [
+  {"id": "offices_no_shop_rows", "text": "Offices on every floor: no shop rows, only small kiosks at the metro and the bus stops; no shop shutters or shop boards on office ground floors", "source": "Blocks and floors; LAYOUT_SUMMARY.md mismatch 8", "check": null, "needs": "no_types of shop kinds (a check armed after a rebake)"},
+  {"id": "compounds", "text": "Buildings stand 10 to 40 m back behind compound walls with gates and guard booths; the Vikas Marg frontage is wall, gate, trees and footpath", "source": "Setbacks and frontages", "check": null, "needs": "a setback and plot edge check"},
+  {"id": "tall_offices", "text": "Buildings of 4 to 23 storeys (Vikas Minar 23) set in compounds", "source": "Blocks and floors; Plan [10]", "check": null, "needs": "a floors range check"},
+  {"id": "canopy", "text": "Dense tree canopy in the compounds and along Vikas Marg", "source": "Open space and trees", "check": null, "needs": "a tree density check"},
+  {"id": "median_and_footpaths", "text": "Raised median with black and yellow kerbs; grey concrete tile footpaths with tree pits", "source": "Footpaths, medians, entrances (owner 01 to 07)", "check": null, "needs": "a road furniture check (the map is signed)"},
+  {"id": "institutional_signs", "text": "Signs are institutional name boards in metal or painted letters on walls and facades, with blue direction gantries", "source": "Signage and shopfront style", "check": null, "needs": "a sign kind check"}
+ ]
+}

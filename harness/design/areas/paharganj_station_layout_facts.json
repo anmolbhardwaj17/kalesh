@@ -1,0 +1,14 @@
+{
+ "_doc": "Checkable facts of the layout study paharganj_station_layout.md (P2-147; format: harness/design/areas/LAYOUT_SUMMARY.md 'Checkable facts'). A fact is one line of the study, or an owner correction, that a script can check inside the drawn area `area` (harness/data/areas/areas.geojson). `zones`: the block zones of the final map (harness/data/zones.json) the study covers; task.mjs start reads them (harness/bin/studygate.mjs). `check`: one of the kinds of tools/bake/areas/zonefit.ts (only_kits, no_types, max_floors, no_props, only_species, no_species), run by the bake (ZONE-02), the plot pass and the vegetation pass; null: the fact is listed and waits for a check of its own, `needs` says which. Backfilled 2026-11-19 with every check null: a check is armed only after a rebake measures it clean.",
+ "area": "paharganj_station",
+ "study": "harness/design/areas/paharganj_station_layout.md",
+ "zones": ["ST-03", "ST-04", "ST-05"],
+ "facts": [
+  {"id": "main_bazar_no_kerb", "text": "Main Bazar is one bent lane of 6 to 8 m with no kerb and no real footpath: shop platforms and goods spill onto it", "source": "Plan [1]; Setbacks and frontages (C7 to C12, 2024)", "check": null, "needs": "a lane width and kerb check (the map is signed)"},
+  {"id": "no_car_parking", "text": "No car parking on Main Bazar: e-rickshaws and scooters, scooters parked along every lane", "source": "Parking", "check": null, "needs": "a parked-vehicle check"},
+  {"id": "hotels_above_shops", "text": "Buildings of 4 to 6 storeys: shops below, hotel and guest house rooms above, rooftop cafes with canopies", "source": "Blocks and floors [2]", "check": null, "needs": "an upper floor module check"},
+  {"id": "vertical_boards", "text": "Tall vertical hotel boards up the facades and glow boxes, English first with Hindi; neon and LED strings at night", "source": "Signage and shopfront style (signboards.md)", "check": null, "needs": "a sign kind check"},
+  {"id": "almost_no_trees", "text": "Almost no trees on Main Bazar; a few round the station car parks and in the school and church compounds", "source": "Open space and trees", "check": null, "needs": "a tree count check"},
+  {"id": "station_forecourt", "text": "Station forecourt car parks with taxi rows; autos queue on the approach road", "source": "Plan [5][6][7]; Parking", "check": null, "needs": "a lot and stand check"}
+ ]
+}

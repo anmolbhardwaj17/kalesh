@@ -230,7 +230,7 @@ export function modeLines(claudeMd, role) {
 
 /** Board views (benchmark.json) and target frames (target_board.json, once it exists) of the zones a task names. */
 export function zoneFrames(t, { benchmark, targetBoard } = {}, max = 8) {
-  const text = `${t?.title || ''} ${t?.zone || ''} ${t?.area || ''}`.toLowerCase().replace(/[_-]/g, ' ');
+  const text = `${t?.title || ''} ${t?.zone || ''} ${t?.area || ''} ${(Array.isArray(t?.zones) ? t.zones : []).join(' ')}`.toLowerCase().replace(/[_-]/g, ' ');
   const zoneHit = (id) => { const w = String(id).toLowerCase().split(/[_\s-]+/); return text.includes(w.slice(0, 2).join(' ')) || (t?.zone && String(t.zone) === String(id)); };
   const zones = Object.keys(benchmark?.areas || {}).filter(zoneHit);
   const views = (benchmark?.views || []).filter((v) => zones.includes(v.area)).slice(0, max).map((v) => `${v.id} (${v.area}, ${v.tier || '?'}, ${v.time || '?'}): ${cut(String(v.what || ''), 120)}`);

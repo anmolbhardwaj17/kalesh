@@ -1,0 +1,15 @@
+{
+ "_doc": "Checkable facts of the layout study red_fort_surroundings_layout.md (P2-147; format: harness/design/areas/LAYOUT_SUMMARY.md 'Checkable facts'). A fact is one line of the study, or an owner correction, that a script can check inside the drawn area `area` (harness/data/areas/areas.geojson). `zones`: the block zones of the final map (harness/data/zones.json) the study covers; task.mjs start reads them (harness/bin/studygate.mjs). `check`: one of the kinds of tools/bake/areas/zonefit.ts (only_kits, no_types, max_floors, no_props, only_species, no_species), run by the bake (ZONE-02), the plot pass and the vegetation pass; null: the fact is listed and waits for a check of its own, `needs` says which. Backfilled 2026-11-19 with every check null: a check is armed only after a rebake measures it clean.",
+ "area": "red_fort_surroundings",
+ "study": "harness/design/areas/red_fort_surroundings_layout.md",
+ "zones": ["PD-01", "PD-S1"],
+ "facts": [
+  {"id": "wall_from_moat", "text": "The fort wall rises straight out of a dry grass moat of 20 to 25 m on the west and south sides", "source": "Plan [9]; Setbacks and frontages (satellite, C3 to C8 2025)", "check": null, "needs": "a landmark and ground check"},
+  {"id": "forecourt_paved", "text": "A paved forecourt of red sandstone and grey stone leads to Lahori Gate; never bare ground", "source": "Footpaths, medians, entrances [12] (C14 2021, C16 2022)", "check": null, "needs": "a ground surface check"},
+  {"id": "fort_side_open", "text": "On Netaji Subhash Marg the fort side is open ground: the shop-houses stand only on the Chandni Chowk side", "source": "Blocks and floors; Plan [10][14]", "check": null, "needs": "no building footprint on the fort side ring"},
+  {"id": "shops_only_chhatta_chowk", "text": "Inside the fort, shops only in Chhatta Chowk, the vaulted covered bazaar", "source": "Blocks and floors [2]", "check": null, "needs": "no_types of shop kinds inside the fort walls (a ring inside the drawn area)"},
+  {"id": "official_signs_only", "text": "Official signs only on the fort side: ASI and CISF boards, brown tourist boards, a blue parking P board, metro boards", "source": "Signage and shopfront style", "check": null, "needs": "a sign kind check"},
+  {"id": "inside_lawns", "text": "Inside: monuments on plinths, two-storey barracks, lawns and gardens in a grid with large trees", "source": "Plan [3] to [7]; Open space and trees", "check": null, "needs": "max_floors 2 inside the walls (armed after a rebake)"},
+  {"id": "road_trees", "text": "Netaji Subhash Marg is divided with a median; trees line it and the moat edge", "source": "Footpaths, medians, entrances; Open space and trees", "check": null, "needs": "a tree spacing check"}
+ ]
+}

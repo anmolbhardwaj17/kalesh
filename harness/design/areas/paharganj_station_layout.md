@@ -40,3 +40,7 @@ Input for the area pass P2-024. Pictures: `paharganj_station_layout_top.jpg` (Es
 | 5 | Every shop repeats one interior module | street 1 | P2-056 |
 
 Matched: the bent Main Bazar line, 4 to 6 storey fronts with stacked and vertical boards on every floor, the station and platforms to the east.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `paharganj_station_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).

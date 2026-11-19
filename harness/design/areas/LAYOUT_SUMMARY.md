@@ -34,3 +34,23 @@ One layout study per pilot area: `harness/design/areas/<area>_layout.md`, with a
 Also missing in most areas: metro gate kiosks (P2-029), bus stops and shelters (P2-036), the Janpath subway mouths (P2-031), street life and crowds (P2-013, P2-055).
 
 What already matches: the road plans (rings, radials, the hexagon, the axes), the block grain of the old city and the galis, the CP colonnade order and two storeys, the hero landmarks India Gate, the canopy, the Red Fort wall and Jama Masjid, the shop-house kits with stacked boards in the old city and Paharganj.
+
+## Checkable facts (P2-147)
+
+Every layout study ends with its checkable facts in a facts file beside it, `<area>_layout_facts.json`. A fact is one line of the study, or an owner correction, written so a script can check it inside the drawn area. The zone-fit check loads every facts file (`tools/bake/areas/zonefit_io.mjs` for the plot and vegetation passes, `tools/bake/sources/areastage.ts` for the buildings, invariant ZONE-02), and `task.mjs start` reads them for the layout study gate (`harness/bin/studygate.mjs`).
+
+Format (one JSON object; a file that breaks it stops the bake and the gate counts it as missing):
+
+| Field | What |
+|---|---|
+| `_doc` | One line on what the file is. |
+| `area` | The drawn area id of `harness/data/areas/areas.geojson`; the file name is `<area>_layout_facts.json`. |
+| `study` | The layout study file, `harness/design/areas/<area>_layout.md`. |
+| `zones` | The block zones of the final map (`harness/data/zones.json`, e.g. `PD-01`) the study covers. This is how a task that names a block zone finds its studies, blueprints and target frames. |
+| `facts` | A list, at least one. Each fact: `id` (unique in the file), `text` (the fact, 12 characters or more), `source` (the study section or the owner's message with its inbox number and id), `check`, and optional `needs`. |
+| `check` | `null`, or one of the zone-fit kinds of `tools/bake/areas/zonefit.ts`: `only_kits` (`kits`), `no_types` (`types`), `max_floors` (`floors`), `no_props` (`kinds`), `only_species` and `no_species` (`species`). A check holds over the whole drawn area. |
+| `needs` | For a fact with `check: null`: the check it waits for (a new kind, a ring inside the area, or a measured rebake before it is armed). |
+
+Rules: arm a check only after a rebake shows it holds (a breach fails ZONE-02 for every bake). Owner corrections go in as facts the same day, with the inbox number. `node harness/bin/studygate.mjs check` validates every file and lists studies without one; `status` shows what each zone still lacks for area and landmark work (study and facts, blueprint `harness/data/blueprints/<area>.json`, target frames in `harness/data/target_board.json` for day, dusk and night).
+
+Files (2026-11-19): all eleven studies above. The Connaught Place files carry the owner's corrections: no colonnade on the Middle Circle faces (inbox #289 and #299), the Middle Circle not a thin lane (#299), no railings inside the Central Park lawn (#342), and the flag (#343).

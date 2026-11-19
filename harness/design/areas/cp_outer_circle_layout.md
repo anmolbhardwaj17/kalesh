@@ -74,3 +74,7 @@ Matched: the ring and radial road plan, one-way rings, the two-storey colonnade 
 
 ## Owner correction (2026-11-15): the Middle Circle faces are back sides
 Anmol: the colonnade (pillared corridor) runs only on the Inner Circle faces of the inner blocks and the Outer Circle faces of the outer blocks (and the radial road ends). The faces on the Middle Circle are the backs of both rings of blocks: no pillars, no arcade; plain rear walls with service doors, back stairs, small back shops and eateries, kitchens and exhaust ducts, AC units, pipes and wiring, parked cars and two-wheelers along them.
+
+## Checkable facts (P2-147)
+
+The checkable facts of this study, with the owner corrections, are in `cp_outer_circle_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).

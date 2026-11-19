@@ -1,0 +1,16 @@
+{
+ "_doc": "Checkable facts of the layout study chandni_chowk_main_layout.md (P2-147; format: harness/design/areas/LAYOUT_SUMMARY.md 'Checkable facts'). A fact is one line of the study, or an owner correction, that a script can check inside the drawn area `area` (harness/data/areas/areas.geojson). `zones`: the block zones of the final map (harness/data/zones.json) the study covers; task.mjs start reads them (harness/bin/studygate.mjs). `check`: one of the kinds of tools/bake/areas/zonefit.ts (only_kits, no_types, max_floors, no_props, only_species, no_species), run by the bake (ZONE-02), the plot pass and the vegetation pass; null: the fact is listed and waits for a check of its own, `needs` says which. Backfilled 2026-11-19 with every check null: a check is armed only after a rebake measures it clean.",
+ "area": "chandni_chowk_main",
+ "study": "harness/design/areas/chandni_chowk_main_layout.md",
+ "zones": ["PD-01", "PD-02", "PD-03"],
+ "facts": [
+  {"id": "sandstone_no_kerb", "text": "Wall to wall red sandstone at one level since the 2021 redevelopment: no kerb, no asphalt", "source": "Plan [14] (owner photos 01, 03, 05)", "check": null, "needs": "a ground surface check (P2-047)"},
+  {"id": "central_planters", "text": "A central line of planters with carved octagonal sandstone bollards and terracotta pots", "source": "Footpaths, medians, entrances (owner 03, 05)", "check": null, "needs": "a prop check along the centre line"},
+  {"id": "car_free", "text": "No cars from 9 am to 9 pm and no parking on the street: rickshaws, e-rickshaws, handcarts and walkers", "source": "Plan (known); Parking", "check": null, "needs": "a traffic and parked-vehicle check"},
+  {"id": "shophouses_no_setback", "text": "Shop-houses of 3 to 5 storeys wall to wall; ground floor shops 3 to 5 m wide on a raised platform; no setbacks", "source": "Blocks and floors; Setbacks and frontages", "check": null, "needs": "max_floors 5 on the frontage (armed after a rebake)"},
+  {"id": "stacked_boards", "text": "Boards stacked two or three storeys high, Hindi first with English and some Urdu, heavy wear on the old ones", "source": "Blocks and floors [15]; Signage (signboards.md, owner 03, C6 2025, C14 2022)", "check": null, "needs": "a sign stacking check"},
+  {"id": "few_trees", "text": "Few trees: young trees and shrubs in the central planters, palms at Sis Ganj", "source": "Open space and trees (owner 01, 03, 04)", "check": null, "needs": "only_species and a tree count check"},
+  {"id": "heritage_lamps", "text": "Heritage double-arm black lamp posts with lantern heads", "source": "Footpaths, medians, entrances (owner 01)", "check": null, "needs": "a street light kind check"},
+  {"id": "gali_mouths", "text": "Gali mouths open off both sides every 30 to 80 m", "source": "Plan [16][17]", "check": null, "needs": "a frontage gap check"}
+ ]
+}
