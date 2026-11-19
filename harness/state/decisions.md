@@ -1582,3 +1582,22 @@ By: builder P2-158.
 Decision: the car-free pieces named Chandni Chowk are drawn wall to wall in one tile material (`chowk`, the red sandstone of ground_cover kind 9) with their kerb, footpath and corner band lanes laid at the carriageway's height; medians keep their raised planted top with sandstone sides. The rule lives in `harness/data/street_surfaces.json` and is applied to the mesh input only; the plots step carries the cover to the fronts (14 m walk from the faces, never across a road or building). The rickshaw and auto stand that stood inside the Chowk (plot_edges.json `chandni_red_fort_end`) moved to the apron south of the mouth, outside the bollard line (blueprint C4). The Lahori Gate approach gets grey and red-pink flags as a `cover_rings` entry (fort_flags).
 Why: the owner's photos (2026-11-18) show no carriageway and no kerbs; the map is signed, so road lines, widths and access stay as they are, and the lane files stay byte for byte (the road lock). A surface rule by street name is reusable for the next pedestrianised street.
 By: builder P2-159.
+
+## 2026-11-19: Golden street round 2 (P2-159): median shrubs with bare stretches, the Chowk rank shortened, thinner forecourt courses
+Decision: planted medians skip whole 7 m cells (about 30 percent bare soil) and space their shrubs 2.6 to 5.5 m (`tools/vegetation/plan.ts`), city wide; the e-rickshaw rank at the Chowk mouth (plot_edges.json `chandni_red_fort_end`) moved 8 m south and holds 5 (blueprint C4: 4 to 10); the Lahori Gate approach courses are one slab (0.6 m) wide in a dusty pink.
+Why: the walk shots' pattern check found median rows of 9 to 15 shrubs at one spacing (OWNER_EYE: planted by people, grown by nature); the moved rank had put an e-rickshaw on the camera of the fixed view pd01_market_fp_s; the 1.2 m salmon bands read as a painted grid.
+By: builder P2-159.
+
+## 2026-11-19 Prop bar 7.5 for walk-up kinds too
+Decision: every prop kind, road or walk-up, passes at a critic average of 7.5 with no line under 6 (code: main 0522ca2f, tools/reality/scores.mjs VIEW_BARS). This replaces the walk-up 8 in the entry "Prop bar by how close the player gets". Why: the owner, 19 Nov: "for props anything above 7.5 should be ok", and again on the bollard sheet: "7.7 as a redo. We decided anything above 7.5 passes." The lane 2 branch of P2-264 predated the change and drew REDO at 8; main is merged into it at hand-back and the sheets are made again.
+
+## 2026-11-19 Carved bollard accepted by the owner at 7.44
+Decision: cc_bollard_octagonal is accepted as it is (critic 7.44 at 8ca7dac5, no line under 6) and is placed like a passing kind. The owner: "lets allow that bollard as accepted too". P2-274 keeps only the props_street_cost measurement; the bollard's critic notes (warm foot dust, chips on tier edges, a second star face) are polish. Recorded as reality status ok with the owner's words; the counting owner score is the owner's own click on the Props page, which is his path, not ours.
+
+## 2026-11-20: The Netaji Subhash Marg divider as a red-painted wall (P2-159, owner note 19 Nov)
+Decision: the median between the two carriageways of Netaji Subhash Marg (game km y 4.38 to 4.95) is raised to 0.6 m by a mesh-step rule (`harness/data/median_walls.json`), painted in the road shader as a black and white kerb course under a red-painted wall, inside the rule's box only; every kerb there is black and white and the street wears at 0.8 (dusty soil tops); no median shrubs on it. The Red Fort side walk (blueprint F1) is grey tiles under a cover ring.
+Why: the owner's Street View 06 (October 2025) and GOLDEN_STREET.md section 8 show the wall; the corridor lies in no drawn area, so the area grid gave it plain kerbs and grass. A median reference in medians.json would have refitted the lanes (the road lock), so the wall is a surface rule like the Chowk paving: lanes, elevation, graph and access stay byte for byte (roadlock.mjs), the mesh hash changes.
+By: builder P2-159.
+
+## 2026-11-20 P2-156 prop sources
+Decision: parked_moto ships as a code_model stand-in (licence own code) until the owner's Splendor file (model_veh_splendor) arrives; kit_cables (overhead wires) has no collision and an 8 m bay module; spec slot lists set per kind (manual); the signal's lit lenses use the emit_glow slot (prop_glow.gdshader). Why: no block on art; wires are never touched by the player.

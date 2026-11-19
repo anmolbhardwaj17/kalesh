@@ -11,11 +11,11 @@ describe('scores', () => {
     expect(checkScores({ ...all(7), light: 11 })[0]).toMatch(/light/);
     expect(checkScores({ ...all(7), light: 7.3 })[0]).toMatch(/halves/);
   });
-  it('passes on average 8 with no line under 6', () => {
+  it('passes on average 7.5 with no line under 6 (owner 2026-11-19)', () => {
     expect(judge(all(8)).pass).toBe(true);
     expect(judge({ ...all(9), wear: 5 }).pass).toBe(false);
     expect(judge({ ...all(9), wear: 5 }).low).toEqual(['wear']);
-    expect(judge({ ...all(8), wear: 7.5 }).pass).toBe(false);
+    expect(judge(all(7)).pass).toBe(false);
   });
   it('keeps the previous score as history and counts fix rounds', () => {
     const data = { objects: [] };
@@ -100,7 +100,7 @@ describe('scorers (P2-137): only critic, judge and owner scores count', () => {
   });
   it('a failing score of any scorer is a redo; the bar is the same for all', () => {
     expect(applyScore({ objects: [] }, 'x', { ...all(9), wear: 5 }, { scorer: 'judge' })).toMatchObject({ pass: false, meets: false, status: 'redo' });
-    expect(applyScore({ objects: [] }, 'x', all(7.5), {})).toMatchObject({ pass: false, meets: false, status: 'redo' });
+    expect(applyScore({ objects: [] }, 'x', all(7), {})).toMatchObject({ pass: false, meets: false, status: 'redo' });
   });
   it('refuses an unknown scorer and a bad id', () => {
     expect(() => applyScore({ objects: [] }, 'x', all(8), { scorer: 'verifier' })).toThrow(/scorer verifier is not one of builder, critic, judge, owner/);
@@ -171,16 +171,17 @@ describe('scorers (P2-137): only critic, judge and owner scores count', () => {
 });
 
 // Owner 2026-11-19 (decisions.md "Prop bar by how close the player gets"): the bar comes from the kind's view class in
-// the asset library: road 7.5, walk-up (or none) 8; no line under 6 for both.
+// the asset library; since owner 2026-11-19 ("for props anything above 7.5 should be ok") both classes pass at 7.5, no line under 6.
 describe('view class bar', () => {
   const r75 = { ...all(7.5) };
-  it('road kinds pass at 7.5, walk-up and unclassed kinds keep 8, no line under 6 for both', () => {
+  it('road, walk-up and unclassed kinds all pass at 7.5, no line under 6', () => {
     expect(barOf('road').average).toBe(7.5);
-    expect(barOf('walkup').average).toBe(8);
-    expect(barOf(undefined).average).toBe(8);
+    expect(barOf('walkup').average).toBe(7.5);
+    expect(barOf(undefined).average).toBe(7.5);
     expect(judge(r75, 'road').pass).toBe(true);
-    expect(judge(r75, 'walkup').pass).toBe(false);
-    expect(judge(r75).pass).toBe(false);
+    expect(judge(r75, 'walkup').pass).toBe(true);
+    expect(judge(r75).pass).toBe(true);
+    expect(judge(all(7), 'walkup').pass).toBe(false);
     expect(judge({ ...all(8), wear: 5.5 }, 'road').pass).toBe(false);
     expect(judge({ ...all(7.5), wear: 7 }, 'road').pass).toBe(false);
   });
@@ -192,9 +193,9 @@ describe('view class bar', () => {
     const rec = { id: 'rail', scorer: 'critic', scores: r75, average: 7.5, meets: false, pass: false, status: 'redo' };
     expect(meetsBar(rec, v.get('rail'))).toBe(true);
     expect(countedPass(rec, v.get('rail'))).toBe(true);
-    expect(countedPass(rec, v.get('jaali'))).toBe(false);
+    expect(countedPass(rec, v.get('jaali'))).toBe(true);
     expect(statusOf(null, rec, [], 'road')).toBe('ok');
-    expect(statusOf(null, rec, [], 'walkup')).toBe('redo');
+    expect(statusOf(null, rec, [], 'walkup')).toBe('ok');
     // a builder self score never passes, whatever the class
     expect(countedPass({ ...rec, scorer: 'builder' }, 'road')).toBe(false);
   });
@@ -203,11 +204,11 @@ describe('view class bar', () => {
     const road = applyScore(data, 'rail', r75, { scorer: 'critic', view: 'road' });
     expect(road).toMatchObject({ view: 'road', meets: true, pass: true, status: 'ok' });
     const walk = applyScore(data, 'jaali', r75, { scorer: 'critic', view: 'walkup' });
-    expect(walk).toMatchObject({ view: 'walkup', meets: false, pass: false, status: 'redo' });
+    expect(walk).toMatchObject({ view: 'walkup', meets: true, pass: true, status: 'ok' });
     expect(applyScore(data, 'x', r75, { scorer: 'critic', view: 'far' }).view).toBeUndefined();
     const old = { id: 'rail2', scorer: 'critic', scores: r75, average: 7.5, meets: false, pass: false, status: 'redo' };
     expect(normalizeRecord({ ...old }, 'road')).toMatchObject({ view: 'road', meets: true, pass: true, status: 'ok' });
-    expect(normalizeRecord({ ...old }, 'walkup')).toMatchObject({ view: 'walkup', meets: false, pass: false, status: 'redo' });
+    expect(normalizeRecord({ ...old }, 'walkup')).toMatchObject({ view: 'walkup', meets: true, pass: true, status: 'ok' });
     const byHand = { ...old };
     setStatus({ objects: [byHand] }, 'rail2', 'redo', 'owner asked');
     expect(normalizeRecord(byHand, 'road')).toMatchObject({ meets: true, status: 'redo' });
@@ -221,8 +222,8 @@ describe('view class bar', () => {
     const views = new Map([['rail', 'road'], ['jaali', 'walkup']]);
     const r = rows(catalog, data, [], views);
     expect(r.find((x) => x.id === 'rail')).toMatchObject({ status: 'ok', view: 'road', bar: 7.5 });
-    expect(r.find((x) => x.id === 'jaali')).toMatchObject({ status: 'redo', view: 'walkup', bar: 8 });
-    expect(coverage(catalog, data, [], views)).toMatchObject({ ok: 1, redo: 1 });
-    expect(coverage(catalog, data)).toMatchObject({ ok: 0, redo: 2 });
+    expect(r.find((x) => x.id === 'jaali')).toMatchObject({ status: 'ok', view: 'walkup', bar: 7.5 });
+    expect(coverage(catalog, data, [], views)).toMatchObject({ ok: 2, redo: 0 });
+    expect(coverage(catalog, data)).toMatchObject({ ok: 2, redo: 0 });
   });
 });

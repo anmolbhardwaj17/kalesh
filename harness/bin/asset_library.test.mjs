@@ -239,9 +239,9 @@ describe('add, set, measure', () => {
     const road = setKind(lib, 'test_bollard', { view: 'road', scores: sc }, { materialIds: MATS });
     expect(road).toMatchObject({ view: 'road', score: { bar: 7.5, pass: true, meets: true } });
     const walk = setKind(lib, 'test_bollard', { view: 'walkup', scores: sc }, { materialIds: MATS });
-    expect(walk).toMatchObject({ view: 'walkup', score: { bar: 8, pass: false, meets: false } });
+    expect(walk).toMatchObject({ view: 'walkup', score: { bar: 7.5, pass: true, meets: true } });
     expect(scoreOf(sc.objects[0], 'road')).toMatchObject({ pass: true, bar: 7.5 });
-    expect(scoreOf(sc.objects[0])).toMatchObject({ pass: false, bar: 8 });
+    expect(scoreOf(sc.objects[0])).toMatchObject({ pass: true, bar: 7.5 });
     const cat = { generated: '2026-11-19', entries: [{ id: 'plot_bins', name: 'Bins', kind: 'street_prop', status: 'present', defs: [{ file: 'game/world/plots/plot_kit.gd', line: 391 }] }] };
     const prev = buildLibrary(cat, { materialIds: MATS });
     setKind(prev, 'plot_bins', { view: 'road' }, { materialIds: MATS });

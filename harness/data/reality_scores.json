@@ -2208,8 +2208,8 @@
       "average": 7.38,
       "meets": false,
       "pass": false,
-      "notes": "Walk-up bar 8, average 7.4. Real step up from 7.19 (tiers, carved star, salt foot). Next: four or five tiers with real tip geometry, a star on every face, chips and dust in the carving, grain in the stone",
-      "status": "redo",
+      "notes": "owner 2026-11-19: 'lets allow that bollard as accepted too' (critic 7.44 at 8ca7dac5)",
+      "status": "ok",
       "round": 2,
       "history": [
         {
@@ -2229,7 +2229,8 @@
             "game": 8
           }
         }
-      ]
+      ],
+      "statusByHand": true
     },
     {
       "id": "cc_jaali_screen",
