@@ -1,0 +1,30 @@
+{
+  "kind": "kit_cables",
+  "class": "parametric",
+  "original": "kit_cables.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_parametric",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/kit_cables/kit_cables.glb"
+  ],
+  "sha256": "ce3347d869a5a49610c4bf3e501d5d047e31fec2f666d59370bfe0662aa9493c",
+  "measured": {
+    "tris": [
+      1490,
+      180,
+      48
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "plastic_moulded",
+      "metal_galvanised"
+    ],
+    "collision": "none",
+    "scale": 1
+  },
+  "date": "2026-11-19T20:32:29.588Z",
+  "report": "harness/reports/intake/kit_cables.json"
+}

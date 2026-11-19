@@ -1,0 +1,107 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-264",
+  "commit": "8ca7dac5",
+  "sha": "8ca7dac53bbee3bf874fd9f884ccbcf0ec843a5e",
+  "date": "2026-11-19",
+  "hash": "d7a07d71688905b6",
+  "from": "harness/reports/critic/P2-264_8ca7dac5.md",
+  "imported": "2026-11-19T17:59:34.352Z",
+  "recorded": [
+    "cc_bollard_octagonal",
+    "cc_jaali_screen",
+    "cc_lamp_heritage",
+    "cc_planter_terracotta"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "cc_bollard_octagonal",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 6.5,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 8
+      },
+      "why": {
+        "shape": "cap, two octagon tiers and a square shaft with pyramid tips read as photo 05, but photo has four or five tiers and a taller shaft, here the tiers are thin and plain",
+        "size": "real height against the kit figure",
+        "material": "dull brick stone with a little grain, but still smooth orange, photo 05 is pink grey and grainy",
+        "wear": "black grime in the star reads, but the foot dust is olive khaki on red stone, looks like moss not kerb dust, and no chips on the tier edges",
+        "detail": "star has three real contours and depth, tip geometry at the base reads, only one star face and plain tiers",
+        "mounting": "sits flat on the paving, but the olive foot band and a stippled shadow edge weaken the contact",
+        "light": "shadow is dithered at its edge at golden hour, night close board is near black",
+        "game": "reads as a Chandni Chowk carved bollard"
+      },
+      "note": "Walk-up bar 7.5, average 7.38: just under. Next: recolour the foot dust to a warm pale tone, chips on tier corners, a star on a second visible face, thicker tiers"
+    },
+    {
+      "id": "cc_jaali_screen",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 8,
+        "mounting": 8,
+        "light": 7,
+        "game": 8
+      },
+      "why": {
+        "shape": "panel, posts and plinth, framed as in photo 05",
+        "material": "sandstone with tonal shift, flat across the panel",
+        "wear": "dust in the holes and salt on the plinth, but posts and plinth are plain with no chips",
+        "detail": "dense floral cut with medallion, braced corners and curling tendrils, 7 cm deep, close to the photo",
+        "light": "holes throw soft shadow by day, night close board is near black"
+      },
+      "note": "Walk-up bar 7.5, average 7.69, passes. Up from 7.63"
+    },
+    {
+      "id": "cc_lamp_heritage",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 8,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
+      "why": {
+        "shape": "crook arms with rungs, finial, domed caps and milky globes read as photo 01",
+        "material": "both arms the same charcoal now, iron reads, lantern caps are plain",
+        "wear": "rust at creases and foot, little on the caps",
+        "detail": "fluted foot, collar, rungs, globes with brims",
+        "light": "warm pool at night, globes glow"
+      },
+      "note": "Walk-up bar 7.5, average 7.81, passes. Up from 7.75"
+    },
+    {
+      "id": "cc_planter_terracotta",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 8,
+        "wear": 7.5,
+        "detail": 8,
+        "mounting": 8,
+        "light": 7,
+        "game": 8
+      },
+      "why": {
+        "shape": "bowl with lip band on a pedestal",
+        "material": "fired clay sheen, pale lip",
+        "wear": "salt blotches under a tide line, lip chips small at 2 m",
+        "detail": "throwing rings, pits, dark soil with litter",
+        "light": "bowl interior and night close board are dark, no bounce"
+      },
+      "note": "Walk-up bar 7.5, average 7.81, passes. Up from 7.88 reading, same band; lowest line is light at night"
+    }
+  ]
+}

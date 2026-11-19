@@ -19,7 +19,7 @@ func _asset(id: String) -> Dictionary:
 
 
 func test_every_kind_has_one_definition() -> void:
-	t.ok(Kinds.IDS.size() == 15, "the first 15 kinds of the golden street list (%d)" % Kinds.IDS.size())
+	t.ok(Kinds.IDS.size() == 30, "the 30 kinds of the golden street list (%d)" % Kinds.IDS.size())
 	for id: String in Kinds.IDS:
 		var info := Kinds.info(id)
 		t.ok(not info.is_empty(), "%s: a kind script in world/props/kinds" % id)
@@ -93,6 +93,52 @@ func test_the_game_draws_the_intake_models_with_library_materials() -> void:
 		var col: Dictionary = Kinds.info(id).collision
 		if not col.is_empty():
 			t.ok(k.shape != null, "%s: the model's collision shape (%s)" % [id, col.get("shape", "")])
+
+
+## (P2-264) A baked kind's levels carry their atlas and are drawn with their maps (LIB_BAKE); a cut panel's slot with
+## its cut map (LIB_CUT); the variants are the library's own shader with the layer defined, never a copy.
+func test_baked_and_cut_kinds_draw_their_maps() -> void:
+	var baked := 0
+	for id: String in Kinds.IDS:
+		var info := Kinds.info(id)
+		var bake: Dictionary = info.bake
+		var cut: Dictionary = info.cut
+		if bake.is_empty() and cut.is_empty():
+			continue
+		var k := PropLib.kind(id)
+		if k.is_empty():
+			t.ok(false, "%s: the model is in the library" % id)
+			continue
+		for lod: int in bake.get("lods", []):
+			baked += 1
+			var mesh: Mesh = k.lods[lod]
+			for part: String in ["n", "m"]:
+				t.ok(ResourceLoader.exists(Kinds.map_path(id, lod, part)), "%s: level %d's %s map is beside the model" % [id, lod, part])
+			var on := 0
+			for sf in mesh.get_surface_count():
+				var m := mesh.surface_get_material(sf) as ShaderMaterial
+				var sid := str(Lib.describe(m).get("id", "")) if m != null else ""
+				if m != null and Lib.entry(sid).has("surface"):
+					t.ok(mesh.surface_get_format(sf) & Mesh.ARRAY_FORMAT_TEX_UV2 != 0, "%s: level %d surface %d has its atlas (UV2)" % [id, lod, sf])
+					# (P2-156) a slot the BAKE skips (a two sided tarp, clean cloth) keeps its plain surface
+					if sid in (bake.get("skip", []) as Array):
+						t.ok(not m.shader.code.contains("#define LIB_BAKE"), "%s: level %d surface %d (%s, skipped) draws plain" % [id, lod, sf, sid])
+						continue
+					t.ok(m.shader.code.contains("#define LIB_BAKE") and m.get_shader_parameter("bake_n") is Texture2D, "%s: level %d surface %d draws its baked maps" % [id, lod, sf])
+					on += 1
+			t.ok(on > 0, "%s: level %d has a baked library surface" % [id, lod])
+		if not cut.is_empty():
+			t.ok(ResourceLoader.exists(Kinds.map_path(id, -1, "cut")), "%s: its cut map is beside the model" % id)
+			var found := false
+			for lod: int in cut.get("lods", []):
+				var mesh: Mesh = k.lods[lod]
+				for sf in mesh.get_surface_count():
+					var m := mesh.surface_get_material(sf) as ShaderMaterial
+					if m != null and m.shader.code.contains("#define LIB_CUT"):
+						found = m.get_shader_parameter("cut_tex") is Texture2D
+			t.ok(found, "%s: the panel draws its cut map" % id)
+	t.ok(baked >= 3, "the baked kinds' levels (%d)" % baked)
+	t.ok(Lib.variant("LIB_BAKE").code.replace("#define LIB_BAKE\n#define LIB_BASIS\n", "") == Lib.SURFACE.code, "the bake variant is the library shader with its layer defined")
 
 
 func test_the_placer_draws_one_multimesh_per_kind_and_level() -> void:

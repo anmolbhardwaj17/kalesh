@@ -1,0 +1,33 @@
+{
+  "kind": "billboard_scaffold",
+  "class": "hard_surface",
+  "original": "billboard_scaffold.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/billboard_scaffold/billboard_scaffold.glb"
+  ],
+  "sha256": "2c4729c020fe986a93e46c79f64d8b99529fa5caff8252057bbba5d637b682a0",
+  "measured": {
+    "tris": [
+      1988,
+      564,
+      132
+    ],
+    "texelDensity": 510,
+    "materials": [
+      "concrete_precast",
+      "metal_painted",
+      "metal_galvanised",
+      "print_sign",
+      "plastic_moulded"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-19T20:31:13.359Z",
+  "report": "harness/reports/intake/billboard_scaffold.json"
+}

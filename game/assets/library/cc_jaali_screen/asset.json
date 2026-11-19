@@ -10,20 +10,21 @@
   "files": [
     "game/assets/library/cc_jaali_screen/cc_jaali_screen.glb"
   ],
-  "sha256": "cc69e3953fa3b6a487300112c4919dfadd8569b4411f965d4b34eba9156c1856",
+  "sha256": "3b63843189cc5fc3b408ac8e148195fef302d549b6b43864d236ebb4f0b4f056",
   "measured": {
     "tris": [
-      1968,
-      368,
+      248,
+      88,
       80
     ],
     "texelDensity": "procedural",
     "materials": [
-      "kit_stone"
+      "kit_stone",
+      "stone_sandstone_red"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-19T01:01:13.451Z",
+  "date": "2026-11-19T13:57:36.353Z",
   "report": "harness/reports/intake/cc_jaali_screen.json"
 }

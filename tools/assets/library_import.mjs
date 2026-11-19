@@ -26,6 +26,13 @@ export function writeImportSettings(glb) {
 }
 
 
+/** A kind's baked maps and cut map (P2-264: <kind>_lod<n>_n.png, _m.png, <kind>_cut.png, and their .import): the
+ * build writes them after the intake, so a clean keeps them (and their import uids). Pure. */
+export function isBakedMap(f, id) {
+  return new RegExp(`^${id}_(lod\\d+_[nm]|cut)\\.png(\\.import)?$`).test(f);
+}
+
+
 /** After a passed intake (P2-155): takes the images Godot extracted from the kind's last model out of its library
  * folder (<kind>_<slot>_albedo.png and their .import files would stay behind as stale copies; the next import
  * extracts the new model's). Keeps the model, its .import (uid and settings) and asset.json. */
@@ -33,7 +40,7 @@ export function cleanKindDir(dir, id) {
   if (!fs.existsSync(dir)) return [];
   const gone = [];
   for (const f of fs.readdirSync(dir)) {
-    if ([`${id}.glb`, `${id}.glb.import`, 'asset.json'].includes(f)) continue;
+    if ([`${id}.glb`, `${id}.glb.import`, 'asset.json'].includes(f) || isBakedMap(f, id)) continue;
     fs.rmSync(path.join(dir, f), { recursive: true, force: true });
     gone.push(f);
   }

@@ -1,0 +1,30 @@
+{
+  "kind": "sign_post",
+  "class": "hard_surface",
+  "original": "sign_post.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/sign_post/sign_post.glb"
+  ],
+  "sha256": "1a6d028bebf8e5828997d97b2d3d59692827071446ff59890cd1a19c5f11d57a",
+  "measured": {
+    "tris": [
+      334,
+      90,
+      24
+    ],
+    "texelDensity": 853,
+    "materials": [
+      "metal_galvanised",
+      "print_sign"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:39:00.063Z",
+  "report": "harness/reports/intake/sign_post.json"
+}

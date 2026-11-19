@@ -1,0 +1,32 @@
+{
+  "kind": "traffic_signal",
+  "class": "hard_surface",
+  "original": "traffic_signal.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/traffic_signal/traffic_signal.glb"
+  ],
+  "sha256": "7e9fd92c75e40645d2edbad09c6cb9297ef993025557e7c45f681f251d153d95",
+  "measured": {
+    "tris": [
+      792,
+      316,
+      73
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "concrete_precast",
+      "metal_galvanised",
+      "metal_painted",
+      "emit_glow"
+    ],
+    "collision": "box",
+    "scale": 1
+  },
+  "date": "2026-11-19T18:39:00.794Z",
+  "report": "harness/reports/intake/traffic_signal.json"
+}

@@ -1,0 +1,391 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-156",
+  "commit": "045a1e7f",
+  "sha": "045a1e7f84819ed265984639a315a6ee5841b1c8",
+  "date": "2026-11-20",
+  "hash": "7f1e887ddeffbc27",
+  "from": "harness/reports/critic/P2-156_045a1e7f.md",
+  "imported": "2026-11-19T19:43:02.983Z",
+  "recorded": [
+    "sign_post",
+    "billboard_scaffold",
+    "traffic_signal",
+    "electric_pole",
+    "electric_box",
+    "kit_cables",
+    "stall_tarp",
+    "tea_stall",
+    "handcart",
+    "dustbin_street",
+    "traffic_cone",
+    "police_booth",
+    "bus_stop",
+    "plot_bench",
+    "parked_moto"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "sign_post",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "blue pointer on galvanised post, board proportion as PD-01",
+        "size": "real height against the figure",
+        "material": "blue enamel with a little sheen, rim grain light",
+        "wear": "clean face, small sticker, no rust at the clamps or grime on the post",
+        "detail": "pictogram and Hindi and English lines read at close, clamp hardware plain",
+        "mounting": "post meets the paving flat, shadow grounded",
+        "light": "day shading good, night board dark with no street light on it",
+        "game": "reads as a Delhi subway pointer"
+      },
+      "note": "Walk-up bar 7.5, average 7.69, passes"
+    },
+    {
+      "id": "billboard_scaffold",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "lattice frame, catwalk and lamp arms read at 15 m",
+        "size": "tall pole against the figure",
+        "material": "grey steel and a flex face, but the face is a flat smooth poster",
+        "wear": "no rust streaks, no torn flex, no bird droppings",
+        "detail": "the close board only shows the pole foot, no catwalk or bracing visible near",
+        "mounting": "pole foot plate on paving, believable",
+        "light": "lamp arms dark at night, no glow on the face",
+        "game": "reads as a roadside hoarding"
+      },
+      "note": "Average 7.25, under the bar. Reference cell is empty on the sheet. Next: add a close board of the catwalk and back bracing, torn flex with sag and rust streaks on the frame, and a reference photo"
+    },
+    {
+      "id": "traffic_signal",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
+      "why": {
+        "shape": "pole, banded foot, visored head and backboard match the Barakhamba photo",
+        "size": "real height against the figure",
+        "material": "galvanised pole, yellow border, matte",
+        "wear": "clean paint, little chipping on the banding",
+        "detail": "countdown 27 and three aspects read, bolts small",
+        "mounting": "foot plate sits on the paving",
+        "light": "red lit at night from a real lamp",
+        "game": "reads as a Delhi signal"
+      },
+      "note": "Walk-up bar 7.5, average 7.75, passes"
+    },
+    {
+      "id": "electric_pole",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "swaged pole, cross arms and box read but the real pole has a dense bundle",
+        "size": "real height against the figure",
+        "material": "grey concrete, flat across the shaft",
+        "wear": "some grime and posters, no rust streaks at the arms",
+        "detail": "few wires and insulators, the sheet photo shows a thick tangle",
+        "mounting": "pole foot sits on paving, collar soft",
+        "light": "night close board dark, no source",
+        "game": "reads as an Indian pole but sparse"
+      },
+      "note": "Average 7.31, under the bar. Next: second cable bundle with slack loops and a hanging coil at the box, rust streaks and tape wrap, more posters"
+    },
+    {
+      "id": "electric_box",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "double door pillar with plinth matches photo 06",
+        "size": "real height against the figure",
+        "material": "dusty green paint with tonal patches",
+        "wear": "corner rust and grime, doors fairly clean",
+        "detail": "stickers, vents and a plate, hinges small",
+        "mounting": "plinth sits on paving",
+        "light": "night close board near black, no bounce",
+        "game": "reads as a feeder pillar"
+      },
+      "note": "Walk-up bar 7.5, average 7.63, passes. Lowest line is light at night"
+    },
+    {
+      "id": "kit_cables",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "swag between two poles reads, but a thin clean single wire",
+        "size": "pole spacing believable",
+        "material": "wires are thin dark lines, no insulation sheen",
+        "wear": "no slack bundles, no tape, no hanging junk",
+        "detail": "the close board is a wire against sky, nothing near it reads",
+        "mounting": "wire ends at pole arms, sags correctly",
+        "light": "wires vanish at night",
+        "game": "reads as a power line, not an Old Delhi tangle"
+      },
+      "note": "Average 6.94, under the bar. Next: thicker bundles of 3 to 5 strands with uneven sag, taps down to buildings, a hanging cable coil and a kite string"
+    },
+    {
+      "id": "stall_tarp",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "bamboo frame, taut blue tarp, table and hung shirts read as photos 04 and 05",
+        "size": "real height against the figure",
+        "material": "bamboo and cloth have colour variation, tarp is flat saturated blue",
+        "wear": "tarp is clean and taut, no patches, no rope ties",
+        "detail": "folded cloth on the table and shirts on a line read at 2 m",
+        "mounting": "poles stand on paving, small feet",
+        "light": "night close board dark",
+        "game": "reads as a pavement stall"
+      },
+      "note": "Average 7.44, just under 7.5. Next: patched and sagging tarp with rope ties and a dusty hem, stones on the poles, a stool and a hanging bulb"
+    },
+    {
+      "id": "tea_stall",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 8,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "blue counter, kettle, sign board and bench match the reference",
+        "size": "real height against the figure",
+        "material": "blue paint worn to metal at the lower edge",
+        "wear": "flaking paint and soot, little oil on the board",
+        "detail": "glasses, jars, a gas cylinder, Hindi board",
+        "mounting": "legs on paving",
+        "light": "night shows a dark counter, no lamp glow",
+        "game": "reads as a chai thela"
+      },
+      "note": "Walk-up bar 7.5, average 7.81, passes"
+    },
+    {
+      "id": "handcart",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "flat deck, spoked wheels, handles and sacks as in photos 03 and 22",
+        "size": "real height against the figure",
+        "material": "green paint on teak, flat tone",
+        "wear": "clean paint, small chips only, no road grime",
+        "detail": "spokes and rim read at 2 m, deck boards plain",
+        "mounting": "wheels sit on the ground, no wheel sink",
+        "light": "night close board dark",
+        "game": "reads as a thela"
+      },
+      "note": "Walk-up bar 7.5, average 7.5, passes at the line. Lowest 7: wear"
+    },
+    {
+      "id": "dustbin_street",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "two curved shells on a post, but the shells are thin open halves with no perforated side or angled top",
+        "size": "size near the photo, a little small",
+        "material": "green and blue paint without the grime of the photo",
+        "wear": "no peeling, no rust, no stains, clean tin",
+        "detail": "text reads but no mesh panel, brackets or fill",
+        "mounting": "post foot on a plate, bins float off the post at one side",
+        "light": "night close board dark",
+        "game": "reads as a Delhi dustbin"
+      },
+      "note": "Average 7.0, under the bar. Next: perforated side panel, angled slanted cut top, stand clamps, peeled paint with rust, litter and stains inside"
+    },
+    {
+      "id": "traffic_cone",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "cone, two sleeves and square base read at 1 m",
+        "size": "real size 70 cm",
+        "material": "orange rubber with a faint sheen",
+        "wear": "clean sleeves, scuffs light",
+        "detail": "tip hole and base chamfer small",
+        "mounting": "base sits flat",
+        "light": "night sleeves glint a little",
+        "game": "reads as a cone"
+      },
+      "note": "Walk-up bar 7.5, average 7.69, passes. Reference cell is empty on the sheet"
+    },
+    {
+      "id": "police_booth",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "octagon booth, red and blue roof, glass panels and sign read; the sheet photo is a round Hyderabad booth",
+        "size": "real height against the figure",
+        "material": "white wall with some dirt, plain across the faces",
+        "wear": "grime at the base, little at the roof",
+        "detail": "sign board and Hindi band read, panels are faceted close up",
+        "mounting": "plinth sits on paving",
+        "light": "night dark but lamp near",
+        "game": "reads as a traffic booth"
+      },
+      "note": "Walk-up bar 7.5, average 7.63, passes. Lowest 7: wear"
+    },
+    {
+      "id": "bus_stop",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "green shelter, long roof, bench and info board read as the Delhi stop",
+        "size": "real height against the figure",
+        "material": "green paint, galvanised rails, concrete slab",
+        "wear": "clean paint, no ad grime, no rust",
+        "detail": "info board and bench, no glass or lit advert panel as in the photo",
+        "mounting": "posts on the slab",
+        "light": "night dark, no lit ad",
+        "game": "reads as a Delhi stop"
+      },
+      "note": "Walk-up bar 7.5, average 7.69, passes. Lowest 7: wear"
+    },
+    {
+      "id": "plot_bench",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "slat bench with scroll arms, as the photo",
+        "size": "real size",
+        "material": "teak slats and iron",
+        "wear": "clean slats, no peeling",
+        "detail": "scroll arms, bolts",
+        "mounting": "pads on paving",
+        "light": "night close board dark",
+        "game": "reads as a park bench"
+      },
+      "note": "Walk-up bar 7.5, average 7.69, passes. Lowest 7: wear"
+    },
+    {
+      "id": "parked_moto",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "tank, seat, mirrors and fork read as a Splendor, but the mirrors are big flat discs and the engine is a block",
+        "size": "real size",
+        "material": "red tank is one flat colour, plain chrome",
+        "wear": "clean, a few small chips, no rust, no oil",
+        "detail": "faceted panels close up, thin wheel spokes",
+        "mounting": "side stand lean ok, tyres touch",
+        "light": "night close board dark",
+        "game": "reads as a bike, not a Delhi one"
+      },
+      "note": "Average 6.81, under the bar, builder said REDO. No reference photo on the sheet. Next: get a licensed Splendor photo and a real mesh source (CC0 bike) through intake, or a rebuild with round mirrors, spoked wheels and an engine block"
+    }
+  ]
+}

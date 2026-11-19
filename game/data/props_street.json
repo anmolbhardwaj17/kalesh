@@ -1,5 +1,5 @@
 {
- "_doc": "The props test street (P2-155, game/scenes/props/props_street.gd builds it; harness/verify/scripts/props_street.js shoots it; tools/assets/props_jobs.mjs makes its camera jobs from this file). A Chowk walk of red sandstone flags raised 15 cm on a sandstone kerb, a road south of it, a fort-side sandstone precinct wall north of it, open ground round it. One of each library kind stands on the walk 3 m back from the kerb, its front (-Z of the kind) turned to the road (yaw 180: facing +Z, south, into the afternoon sun), the kit reference figure (1.74 m) beside it. Metres: x east, z south, y up; `at` is [x, z] on the walk top, `size` [width, height] frames the shots. `closeLook` (optional): the height the close view looks at (a board overhead). `head` (optional, a lamp): the height of its head; the close view then frames the foot at 1.5 to 3 m and a second close view (`close_head`) frames the head from 2.5 m at its own height.",
+ "_doc": "The props test street (P2-155, game/scenes/props/props_street.gd builds it; harness/verify/scripts/props_street.js shoots it; tools/assets/props_jobs.mjs makes its camera jobs from this file). A Chowk walk of red sandstone flags raised 15 cm on a sandstone kerb, a road south of it, a fort-side sandstone precinct wall north of it, open ground round it. One of each library kind stands on the walk 3 m back from the kerb, its front (-Z of the kind) turned to the road (yaw 180: facing +Z, south, into the afternoon sun), the kit reference figure (1.74 m) beside it. Metres: x east, z south, y up; `at` is [x, z] on the walk top, `size` [width, height] frames the shots. `closeLook` (optional): the height the close view looks at (a board overhead). `head` (optional, a lamp): the height of its head; the close view then frames the foot at 1.5 to 3 m and a second close view (`close_head`) frames the head from 2.5 m at its own height. `closeEye`, `closeX` (optional, P2-156 round 2): the close view's eye height and a slide along the item (a cable bay seen from a first floor balcony beside it).",
  "walk": {
   "top": 0.15,
   "z": [
@@ -8,7 +8,7 @@
   ],
   "x": [
    -30.0,
-   140.0
+   225.0
   ]
  },
  "kerb": {
@@ -46,8 +46,8 @@
    ],
    "yaw": 180,
    "size": [
-    0.33,
-    0.75
+    0.34,
+    0.64
    ]
   },
   {
@@ -122,7 +122,7 @@
     1.9,
     4.5
    ],
-   "head": 3.75
+   "head": 3.85
   },
   {
    "id": "cc_kiosk_sandstone",
@@ -221,6 +221,195 @@
     2.95
    ],
    "closeLook": 2.3
+  },
+  {
+   "id": "sign_post",
+   "at": [
+    106.5,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    0.6,
+    3.0
+   ],
+   "closeLook": 2.3
+  },
+  {
+   "id": "billboard_scaffold",
+   "at": [
+    116.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    6.1,
+    9.97
+   ],
+   "head": 7.2
+  },
+  {
+   "id": "traffic_signal",
+   "at": [
+    125.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    0.62,
+    4.2
+   ],
+   "head": 3.55
+  },
+  {
+   "id": "electric_pole",
+   "at": [
+    132.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    1.4,
+    9.0
+   ],
+   "head": 3.2
+  },
+  {
+   "id": "electric_box",
+   "at": [
+    139.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    0.92,
+    1.45
+   ]
+  },
+  {
+   "id": "kit_cables",
+   "at": [
+    147.5,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    8.6,
+    8.7
+   ],
+   "closeLook": 7.2,
+   "close": 2.2,
+   "closeEye": 6.6,
+   "closeX": 3.0
+  },
+  {
+   "id": "stall_tarp",
+   "at": [
+    159.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    3.3,
+    2.5
+   ]
+  },
+  {
+   "id": "tea_stall",
+   "at": [
+    167.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    3.05,
+    2.0
+   ]
+  },
+  {
+   "id": "handcart",
+   "at": [
+    174.5,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    2.7,
+    0.9
+   ]
+  },
+  {
+   "id": "dustbin_street",
+   "at": [
+    181.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    0.94,
+    1.0
+   ]
+  },
+  {
+   "id": "traffic_cone",
+   "at": [
+    186.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    0.38,
+    0.75
+   ]
+  },
+  {
+   "id": "police_booth",
+   "at": [
+    192.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    2.1,
+    2.6
+   ]
+  },
+  {
+   "id": "bus_stop",
+   "at": [
+    201.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    6.4,
+    3.3
+   ],
+   "close": 2.9
+  },
+  {
+   "id": "plot_bench",
+   "at": [
+    210.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    1.8,
+    0.86
+   ]
+  },
+  {
+   "id": "parked_moto",
+   "at": [
+    216.0,
+    1
+   ],
+   "yaw": 180,
+   "size": [
+    0.8,
+    1.1
+   ]
   }
  ],
  "context": {

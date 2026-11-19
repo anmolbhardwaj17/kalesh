@@ -1,4 +1,4 @@
-// P2-155: the golden street props 1 to 15 through the intake. Pure parts of the build (props_build.mjs, the import
+// P2-155, P2-156: the golden street props 1 to 30 through the intake. Pure parts of the build (props_build.mjs, the import
 // settings, the printed faces, the CC0 plant thinning, the test street jobs) and the intake's parametric bay rule; the
 // models in the library are checked against their spec here, and against their builds in game/tests/test_props.gd.
 import fs from 'node:fs';
@@ -8,7 +8,8 @@ import { Document } from '@gltf-transform/core';
 import sharp from 'sharp';
 import { parseExport, sourceFor, LICENCE, LICENCES } from './props_build.mjs';
 import { importSettings } from './library_import.mjs';
-import { roadSignSvg, barricadeSvg } from './prop_faces.mjs';
+import { roadSignSvg, barricadeSvg, FACES } from './prop_faces.mjs';
+import { STREET_FACES } from './prop_faces_street.mjs';
 import { components, thinLeaves, packGlb } from './polyhaven_plants.mjs';
 import { buildJobs } from './props_jobs.mjs';
 import { judgeIntake } from './intake_lib.mjs';
@@ -19,7 +20,10 @@ const readJ = (f) => JSON.parse(fs.readFileSync(path.join(REPO, f), 'utf8'));
 const LIB = readJ('harness/data/asset_library.json');
 const SIZES = readJ('harness/data/asset_sizes.json');
 const MATS = new Set(Object.keys(readJ('game/data/materials.json').materials));
-const IDS = ['cc_bollard_octagonal', 'cc_jaali_screen', 'cc_planter_terracotta', 'veg_planter_sapling', 'cc_median_fence', 'veg_median_shrub', 'cc_lamp_heritage', 'cc_kiosk_sandstone', 'bollard_striped', 'road_bollard', 'plot_barricade', 'barricade_water_red', 'lamp_street_pole', 'wall_railing', 'road_sign'];
+const IDS = ['cc_bollard_octagonal', 'cc_jaali_screen', 'cc_planter_terracotta', 'veg_planter_sapling', 'cc_median_fence', 'veg_median_shrub', 'cc_lamp_heritage', 'cc_kiosk_sandstone', 'bollard_striped', 'road_bollard', 'plot_barricade', 'barricade_water_red', 'lamp_street_pole', 'wall_railing', 'road_sign',
+  // P2-156: kinds 16 to 30
+  'sign_post', 'billboard_scaffold', 'traffic_signal', 'electric_pole', 'electric_box', 'kit_cables', 'stall_tarp', 'tea_stall', 'handcart',
+  'dustbin_street', 'traffic_cone', 'police_booth', 'bus_stop', 'plot_bench', 'parked_moto'];
 
 describe('props build (pure)', () => {
   it('reads the exporter lines and picks the source by class', () => {
@@ -53,6 +57,21 @@ describe('props build (pure)', () => {
     const svg = roadSignSvg();
     expect(svg).not.toMatch(/<text/);
     expect((svg.match(/<path /g) || []).length).toBeGreaterThan(40);
+  });
+  it('P2-156: the faces of kinds 16 to 30 are in the faces folder list and sized for their boards (512 px a metre or more)', async () => {
+    // [face, the width in metres its picture (or one panel of it) covers, the px across that width]
+    const real = { 'sign_post_face.png': [0.6, 512], 'electric_pole_posters.png': [0.24, 256], 'electric_box_face.png': [0.2, 256],
+      'dustbin_labels.png': [0.3, 512], 'tea_stall_board.png': [1.0, 1024], 'police_booth_face.png': [1.48, 1024], 'bus_stop_face.png': [2.2, 2048],
+      'billboard_flex.png': [4.1, 2112] };
+    for (const [name, make] of Object.entries(STREET_FACES)) {
+      expect(FACES[name], name).toBe(make);
+      const svg = make();
+      expect(svg, name).not.toMatch(/<text/);
+      const m = await sharp(Buffer.from(svg)).metadata();
+      const [w, px] = real[name];
+      expect(m.width, name).toBeGreaterThanOrEqual(px);
+      expect(px / w, name).toBeGreaterThanOrEqual(512);
+    }
   });
 });
 
@@ -111,7 +130,7 @@ describe('CC0 plants (pure)', () => {
 
 describe('the props test street', () => {
   const layout = readJ('game/data/props_street.json');
-  it('places one of each of the 15 kinds, in the plan order, on the walk', () => {
+  it('places one of each of the 30 kinds, in the plan order, on the walk', () => {
     expect(layout.items.map((i) => i.id)).toEqual(IDS);
     const xs = layout.items.map((i) => i.at[0]);
     for (let k = 1; k < xs.length; k++) expect(xs[k] - xs[k - 1], layout.items[k].id).toBeGreaterThanOrEqual(5);
@@ -119,12 +138,15 @@ describe('the props test street', () => {
   });
   it('the jobs frame every prop: six views, the close view 1 to 3 m from it', () => {
     const jobs = buildJobs(layout);
-    expect(jobs.jobs.length).toBe(15);
+    expect(jobs.jobs.length).toBe(30);
     for (const j of jobs.jobs) {
-      const lamp = ['cc_lamp_heritage', 'lamp_street_pole'].includes(j.id);
+      // a lamp or a signal (an item with a `head`) has its head's close view too
+      const lamp = typeof layout.items.find((x) => x.id === j.id)?.head === 'number';
       expect(Object.keys(j.views).sort(), j.id).toEqual(lamp ? ['close', 'close_head', 'd15', 'd2', 'd60', 'front', 'q3'] : ['close', 'd15', 'd2', 'd60', 'front', 'q3']);
       const c = j.views.close;
-      const d = Math.hypot(c.pos[0] - j.at[0], c.pos[2] - j.at[2]);
+      // (round 2) a close view slid along its item (`closeX`) is 1 to 3 m from its own target's foot
+      const slid = typeof layout.items.find((x) => x.id === j.id)?.closeX === 'number';
+      const d = slid ? Math.hypot(c.pos[0] - c.target[0], c.pos[2] - c.target[2]) : Math.hypot(c.pos[0] - j.at[0], c.pos[2] - j.at[2]);
       expect(d, j.id).toBeGreaterThanOrEqual(0.9);
       expect(d, j.id).toBeLessThanOrEqual(3.0);
       if (lamp) {
@@ -141,7 +163,7 @@ describe('the props test street', () => {
   });
 });
 
-describe('the 15 kinds in the library', () => {
+describe('the 30 kinds in the library', () => {
   it('each passed the intake: a candidate model in game/assets/library with its report, inside its spec', () => {
     for (const id of IDS) {
       const k = LIB.kinds.find((x) => x.id === id);

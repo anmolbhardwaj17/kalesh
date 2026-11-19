@@ -16,6 +16,8 @@ shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://render/materials/material_lib.gdshaderinc"
+// (the variants of the street props only: baked detail, cut stone; P2-264)
+#include "res://render/materials/lib_bake.gdshaderinc"
 
 // 0 concrete, 1 pavers or tiles, 2 dressed stone, 3 plaster or painted masonry, 4 painted metal, 5 bare or
 // galvanised metal, 6 earth, 7 still water, 8 wood, 9 plastic or rubber, 10 a structure's masonry by its tint (the
@@ -69,6 +71,11 @@ varying flat float v_seed;
 varying vec4 v_c;
 // the kind this piece draws (kind 10 picks it by the vertex colour; 11: brick)
 varying flat float v_kind;
+#ifdef LIB_BASIS
+varying vec3 v_bx;
+varying vec3 v_by;
+varying vec3 v_bz;
+#endif
 
 void vertex() {
 	v_w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -78,6 +85,11 @@ void vertex() {
 	v_seed = lib_seed(MODEL_MATRIX[3].xyz);
 	v_c = vec4(pow(COLOR.rgb, vec3(2.2)), COLOR.a);
 	v_kind = float(kind);
+#ifdef LIB_BASIS
+	v_bx = normalize((MODEL_MATRIX * vec4(1.0, 0.0, 0.0, 0.0)).xyz);
+	v_by = normalize((MODEL_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+	v_bz = normalize((MODEL_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz);
+#endif
 	if (kind == 10) {
 		vec3 s = COLOR.rgb;
 		float smax = max(s.r, max(s.g, s.b));
@@ -88,6 +100,36 @@ void vertex() {
 
 void fragment() {
 	vec3 n = normalize(v_n);
+#ifdef LIB_BASIS
+	// the normal the light sees (world): the baked or cut one, n stays the face's own for the wear's frame
+	vec3 nw_lit = n;
+#endif
+#ifdef LIB_CUT
+	float ct_wall = 0.0;
+	float ct_depth = 0.0;
+	if (abs(v_nl.z) > 0.9) {
+		vec3 vw = (INV_VIEW_MATRIX * vec4(VIEW, 0.0)).xyz;
+		vec3 dl = -vec3(dot(vw, v_bx), dot(vw, v_by), dot(vw, v_bz));
+		vec2 cc = (v_l.xy - cut_rect.xy) / cut_rect.zw;
+		float lod = max(0.0, log2(max(length(fwidth(cc * cut_px)), 1e-4)));
+		vec4 ch = cut_march(v_l, v_nl, dl, lod);
+		if (ch.w < 0.0) {
+			discard;
+		}
+		ct_wall = abs(ch.z) < 0.5 ? 1.0 : 0.0;
+		ct_depth = ch.w;
+		nw_lit = normalize(v_bx * ch.x + v_by * ch.y + v_bz * ch.z);
+	}
+#endif
+#ifdef LIB_BAKE
+	vec4 bk_n = texture(bake_n, UV2);
+	vec4 bk_m = texture(bake_m, UV2);
+	vec3 bk_l = bk_n.rgb * 2.0 - 1.0;
+	nw_lit = normalize(v_bx * bk_l.x + v_by * bk_l.y + v_bz * bk_l.z);
+	// convex over 0 (arrises, rims), concave under; cut in (carving, grooves) and its depth
+	float bk_curv = (bk_m.r - 0.5) * 2.0;
+	float bk_cav = clamp((0.5 - bk_m.g) * 2.0, 0.0, 1.0);
+#endif
 	int kd = int(v_kind + 0.5);
 	bool brick = kd == 11;
 	if (brick) {
@@ -334,12 +376,22 @@ void fragment() {
 				r = mix(r, 0.6, spot * 0.5);
 			}
 			// exposed corners: paint and plaster chip, stone and concrete polish lighter
-			float edge = lib_edge(n, dist) * (0.4 + wear * 0.6) * (0.55 + 0.45 * lib_vn(pa * 6.0 + 1.0));
+			float e_geo = lib_edge(n, dist);
+#ifdef LIB_BAKE
+			// the baked build's arrises, not the low mesh's facets
+			e_geo = max(e_geo * 0.25, smoothstep(0.12, 0.55, bk_curv) * (1.0 - smoothstep(25.0, 50.0, dist)));
+#endif
+			float edge = e_geo * (0.4 + wear * 0.6) * (0.55 + 0.45 * lib_vn(pa * 6.0 + 1.0));
 			if (kd == 4) {
 				col = mix(col, base2 * 1.1, edge * 0.8);
 				r = mix(r, 0.75, edge);
 			} else {
+#ifdef LIB_BAKE
+				// (a baked arris: a worn, lighter rim, softer than the facet edge of a plain mesh)
+				col = mix(col, col * 1.14 + 0.006, edge * 0.55);
+#else
 				col = mix(col, col * 1.3 + 0.012, edge * 0.55);
+#endif
 			}
 			if (age.x > 0.0) {
 				// a street prop's age, every mark from its cause (P2-155 round 2): the mesh's own height is the height
@@ -382,16 +434,20 @@ void fragment() {
 					float kb = (1.0 - smoothstep(marks.x * 0.6, marks.x * (0.9 + 0.3 * lib_vn(vec2(pa.x * 2.0, 3.0))), hgt)) * fw;
 					float sc = (1.0 - smoothstep(0.0, 0.06, abs(lib_fbm(vec2(pa.x * 0.7, pa.y * 14.0) + 41.0) - 0.5))) * smoothstep(0.5, 0.75, lib_vn(pa * 3.0 + 19.0));
 					col = mix(col, kd == 4 || kd == 9 ? base2 * 0.9 : col * 1.18 + 0.015, sc * kb * close * 0.7);
-					float knock = lib_edge(n, dist) * kb * smoothstep(0.55, 0.7, lib_vn(pa * 5.0 + 23.0));
+					float knock = e_geo * kb * smoothstep(0.55, 0.7, lib_vn(pa * 5.0 + 23.0));
 					col = mix(col, col * 1.25 + 0.02, knock * 0.6);
 					h -= (sc * 0.0008 + knock * 0.002) * kb;
 				}
 				if (marks.y > 0.0 && kd != 4) {
-					// salt bloom: a white crust in a ragged tide line under marks.y, thickest just under the line
-					float tl = marks.y * (0.75 + 0.5 * lib_fbm(vec2(pa.x * 0.9, 5.0) + 61.0));
-					float under = 1.0 - smoothstep(tl - 0.03, tl + 0.01, hgt);
-					float crust = under * smoothstep(0.5, 0.78, lib_fbm(pa * 1.6 + 67.0) + smoothstep(tl - 0.1, tl, hgt) * 0.2);
-					col = mix(col, mix(col, vec3(0.6, 0.58, 0.53), 0.75) * (0.85 + 0.25 * grain), crust * 0.4 * (0.6 + 0.4 * close));
+					// salt bloom (P2-264, owner photo 09: blotches, not a ribbon): white crust in patches a hand or two across,
+					// each broken up by its own grain, under a ragged tide line round marks.y that wanders up and down, with
+					// a thin broken rim of crust where the water dried last
+					float tl = marks.y * (0.6 + 0.6 * lib_fbm(pa * vec2(0.8, 0.35) + 61.0));
+					float under = 1.0 - smoothstep(tl - 0.05, tl + 0.015, hgt);
+					float blot = smoothstep(0.54, 0.68, lib_fbm(pa * 2.2 + 67.0)) * (0.5 + 0.5 * smoothstep(0.3, 0.7, lib_fbm(pa * 7.0 + 71.0)));
+					float rim = smoothstep(tl - 0.05, tl - 0.008, hgt) * under * smoothstep(0.42, 0.6, lib_fbm(pa * 3.3 + 5.0));
+					float crust = max(blot * under, rim * 0.8);
+					col = mix(col, mix(col, vec3(0.62, 0.6, 0.55), 0.75) * (0.85 + 0.25 * grain), crust * 0.3 * (0.6 + 0.4 * close));
 					r = mix(r, 0.97, crust * 0.6);
 					h += crust * 0.0006;
 				}
@@ -430,6 +486,40 @@ void fragment() {
 					h -= cut * carve.w;
 				}
 			}
+#ifdef LIB_BAKE
+			{
+				// wear placed by the baked maps (P2-264): dust and grime packed into the carving and the hollows (its
+				// depth and the occlusion), rust in the creases of iron, chips knocked out of the arrises (fresh stone or
+				// clay under, the primer and the iron under paint)
+				// (a rounded arris lies under the game face too: cut in but convex, so no dust there)
+				float convex = smoothstep(0.05, 0.3, bk_curv);
+				float hollow = max(smoothstep(0.05, 0.6, bk_cav) * (1.0 - convex), smoothstep(0.08, 0.5, -bk_curv)) * (1.0 - smoothstep(30.0, 60.0, dist));
+				float occl = 1.0 - bk_n.a;
+				if (kd == 4 || kd == 5) {
+					col = mix(col, mix(base2 * 0.75, LIB_GRIME * 3.0, 0.35), hollow * (0.35 + wear * 0.4));
+					r = mix(r, 0.9, hollow * 0.6);
+					m = mix(m, 0.0, hollow);
+				} else {
+					col = mix(col, col * 0.5 + LIB_DUST * 0.42, hollow * 0.8);
+					r = mix(r, 0.97, hollow * 0.7);
+					// a deep narrow cut (a carved line) holds black grime, not pale dust (owner photo 05)
+					float deep = smoothstep(0.3, 0.85, bk_cav) * smoothstep(0.05, 0.4, -bk_curv) * (1.0 - smoothstep(20.0, 45.0, dist));
+					col = mix(col, col * 0.28 + LIB_GRIME * 1.2, deep * 0.85);
+				}
+				col = mix(col, col * 0.62 + LIB_DUST * 0.12, smoothstep(0.25, 0.7, occl) * 0.5);
+				float chipb = smoothstep(0.18, 0.6, bk_curv) * smoothstep(0.6, 0.72, lib_fbm(pa * 4.3 + 29.0)) * close * (0.4 + wear);
+				col = mix(col, kd == 4 ? base2 * 0.9 : base * 1.22 + 0.015, chipb * 0.7);
+				r = mix(r, 0.95, chipb * 0.5);
+				h -= chipb * 0.0015;
+			}
+#endif
+#ifdef LIB_CUT
+			if (ct_wall > 0.5) {
+				// a hole's cut wall: dust settled on its ledges, darker the deeper it goes
+				col = mix(col, col * 0.55 + LIB_DUST * 0.3, 0.55) * mix(0.92, 0.55, ct_depth);
+				r = mix(r, 0.97, 0.6);
+			}
+#endif
 			r = clamp(r + contact * 0.06 + jm * 0.05, 0.05, 1.0);
 		}
 	} else {
@@ -439,5 +529,16 @@ void fragment() {
 	ROUGHNESS = r;
 	METALLIC = m;
 	SPECULAR = mix(kd == 7 ? 0.6 : 0.35, kd == 7 ? 0.6 : (m > 0.1 ? 0.35 : 0.04), kit_night);
+#ifdef LIB_BASIS
+	NORMAL = normalize((VIEW_MATRIX * vec4(nw_lit, 0.0)).xyz);
+#endif
 	NORMAL = lib_bump(NORMAL, VERTEX, h * (1.0 - smoothstep(18.0, 45.0, dist)));
+#ifdef LIB_BAKE
+	AO = bk_n.a;
+	AO_LIGHT_AFFECT = 0.3;
+#endif
+#ifdef LIB_CUT
+	AO = 1.0 - ct_wall * (0.25 + 0.5 * ct_depth);
+	AO_LIGHT_AFFECT = 0.4;
+#endif
 }

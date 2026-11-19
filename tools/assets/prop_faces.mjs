@@ -11,6 +11,7 @@
 //   water_barrier_face.png   1024 x 80: the white sticker on the red water barrier's crown, DELHI TRAFFIC POLICE
 //   shrub_leaves.png         1024 x 512 RGBA: the median shrub's leaf (one photographed CC0 leaf of Poly Haven
 //                            shrub_02, cut out) and a cluster of them for its far cards
+//   the faces of props 16 to 30 (P2-156): tools/assets/prop_faces_street.mjs
 // Size: 512 px per metre or more on each (FIDELITY_BAR row 1, the intake's texel check).
 //   node tools/assets/prop_faces.mjs <out dir>
 import fs from 'node:fs';
@@ -18,6 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { fitLine } from '../kits/signtext.mjs';
+import { STREET_FACES } from './prop_faces_street.mjs';
 
 /** The road name board: its outline in picture px (the board is 1.8 by 0.9 m: 1024 by 512 px, the point on the left
  * from x 0 at mid height to x 171 at the top and bottom). */
@@ -76,7 +78,7 @@ export function waterBarrierSvg({ w = 1024, h = 80 } = {}) {
     + `<rect width="${w}" height="${h}" fill="url(#d)"/></svg>`;
 }
 
-export const FACES = { 'road_sign_face.png': roadSignSvg, 'plot_barricade_panel.png': barricadeSvg, 'water_barrier_face.png': waterBarrierSvg };
+export const FACES = { 'road_sign_face.png': roadSignSvg, 'plot_barricade_panel.png': barricadeSvg, 'water_barrier_face.png': waterBarrierSvg, ...STREET_FACES };
 
 /** The leaf of the median shrub: one photographed leaf of Poly Haven shrub_02 (CC0, its colour image at 2k), cut
  * out along its edge (a pointed oval through the leaf's own outline). */

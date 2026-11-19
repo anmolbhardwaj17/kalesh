@@ -61,12 +61,18 @@ export const QUERIES = {
   // P2-154: the golden street kinds (PD-01) that the owner's photos and Street View frames do not show up close
   traffic_signal: { cats: ['Traffic lights in Delhi', 'Traffic lights in India'], q: ['traffic signal Delhi', 'traffic light junction Delhi'], must: 'signal|traffic light|traffic lights' },
   electric_box: { cats: [], q: ['electric feeder pillar Delhi', 'electric distribution box street India', 'electricity meter box street Delhi'], must: 'box|pillar|panel|meter|transformer|electric' },
-  police_booth: { cats: ['Police booths in India'], q: ['police booth Delhi', 'traffic police booth Delhi', 'police post Delhi'], must: 'police' },
+  police_booth: { cats: ['Delhi Traffic Police', 'Delhi Police'], q: ['police booth Delhi', 'traffic police booth Delhi', 'Delhi Traffic Police booth', 'police post New Delhi'], must: 'delhi|gurgaon|gurugram|noida' },
   tea_stall: { cats: ['Tea stalls in India', 'Tea stalls in Delhi'], q: ['chai stall Delhi', 'tea stall Delhi street'], must: 'tea|chai' },
-  dustbin_street: { cats: [], q: ['dustbin Delhi street', 'twin bin Delhi', 'MCD dustbin'], must: 'bin|dust|waste|garbage' },
+  // (owner 2026-11-20: Delhi or NCR only; the Necklace Road photo was Hyderabad)
+  dustbin_street: { cats: ['Waste containers in Delhi', 'Connaught Place, New Delhi'], q: ['dustbin Delhi', 'dustbin New Delhi', 'NDMC dustbin', 'MCD dustbin Delhi', 'litter bin Delhi', 'garbage bin Delhi'], must: 'delhi|ndmc|mcd|connaught|chandni|gurgaon|gurugram|noida' },
   bus_stop: { cats: ['Bus stops in Delhi'], q: ['DTC bus stop Delhi', 'bus shelter Delhi'], must: '' },
   road_bollard: { cats: ['Bollards in India'], q: ['bollards Delhi', 'steel bollards India', 'Chandni Chowk bollards'], must: 'bollard' },
   handcart: { cats: ['Handcarts in India', 'Pushcarts in India'], q: ['handcart Delhi', 'vegetable cart Delhi', 'thela Delhi'], must: 'cart|thela|vendor|hawker' },
+  // P2-156 round 2: the sheet cells that had only the owner's local Street View frames
+  billboard_scaffold: { cats: ['Billboards in India', 'Billboards in Delhi'], q: ['billboard Delhi', 'hoarding Delhi road', 'billboard structure India'], must: 'billboard|hoarding|advert' },
+  kit_cables: { cats: ['Chandni Chowk', 'Old Delhi'], q: ['Old Delhi wires', 'tangled wires Delhi', 'electric wires Chandni Chowk'], must: 'wire|cable|electric' },
+  stall_tarp: { cats: ['Street vendors in Delhi', 'Sarojini Nagar Market'], q: ['street stall tarpaulin Delhi', 'roadside clothes stall Delhi', 'pavement vendor Delhi'], must: 'stall|vendor|market|bazaar|hawker' },
+  traffic_cone: { cats: ['Traffic cones in India', 'Traffic cones'], q: ['traffic cone Delhi', 'traffic cone India road'], must: 'cone' },
 };
 
 const strip = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
