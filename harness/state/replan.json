@@ -414,7 +414,12 @@
       "msg": "mmwnzg820",
       "text": "Raise Rashtrapati Bhavan from backdrop to a built signature landmark (owner 2026-11-20): the palace front, dome and forecourt, with North and South Block on Raisina Hill and the Vijay Chowk approach, at 1 to 3 m and 10 m quality from Vijay Chowk and at distance down Kartavya Path from India Gate. Layout study and dated photos first. After the golden street sign-off; DEFERRED.md row until then. Also give the planner the landmark registry (48 places in harness/data/landmarks) to say which are built, backdrop or missing, so the owner sees one list.",
       "at": "2026-11-19T20:08:50.884Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T20:33:05.384Z",
+        "by": "planner",
+        "note": "Planned: P2-276 (bake RL-H1, RL-02, Raisina Hill; registry: North Block, South Block, Rashtrapati Bhavan placed), P2-278 (study), P2-281 (palace), P2-282 (North and South Block, Vijay Chowk), P2-283 (India Gate to palace gates drive, night, look-judge). All after P2-165 and P2-166. The owner's landmark table: harness/design/LANDMARKS_STATUS.md. DEFERRED.md rows filled; decisions.md 2026-11-20."
+      }
     }
   ]
 }
