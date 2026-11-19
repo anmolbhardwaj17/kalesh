@@ -11,6 +11,8 @@ const MODULE_H := 3.2
 const PARAPET_H := 1.0
 ## the wall skin sits this far in front of the shell wall, so the two never fight for depth
 const SKIN := 0.05
+## The coplanar layer table (P2-076): every layer laid on a face sits at least LAYER.STEP (4 mm) off it.
+const LAYER := preload("res://world/kits/layers.gd")
 
 ## part codes (kit_b.gdshader): tiling layers 0 to 7, then painted iron, atlas, sign board, dark interior, and a room
 ## seen through an opening by interior mapping (P2-056: UV is the opening's place on the room's front, v down; COLOR r

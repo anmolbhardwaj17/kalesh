@@ -127,6 +127,40 @@ const EXTRA_SHARES := {
 	"gali": {"grille_fold": 0.55, "grille_door": 0.3}, "bazaar": {"grille_fold": 0.5, "grille_door": 0.15},
 	"hardware": {"grille_fold": 0.6, "grille_door": 0.3},
 }
+## The wall each flat wall piece covers in the bay frame (x across, y up): paint, posters, notices and boards screwed
+## flat (kit_pieces.gd). P2-076, owner 2026-11-15: wall paint and posters only on solid wall, never over a window,
+## door or opening, so a piece goes only on bays whose openings it clears (`clears`, buildings.gd).
+const WALL_RECTS := {
+	"notice": [Rect2(-1.42, 1.4, 0.64, 0.32), Rect2(0.8, 1.05, 0.64, 0.32)],
+	"wallsign": [Rect2(-1.2, 0.7, 2.4, 0.6)],
+	"wallboards": [Rect2(-1.31, 2.63, 2.52, 0.46), Rect2(-1.41, 1.86, 0.82, 0.48), Rect2(0.57, 1.85, 0.7, 0.36), Rect2(-1.37, 1.35, 1.33, 0.5)],
+	"small": [Rect2(-1.42, 1.75, 0.6, 0.3)],
+	"enamel": [Rect2(0.83, 1.78, 0.54, 0.54)],
+	"overboard": [Rect2(-0.67, 2.76, 1.34, 0.34)],
+}
+
+
+## The openings of a ground floor design with its options (bay frame), for the wall pieces' clear check.
+static func openings(design: String, o: Dictionary) -> Array:
+	match design:
+		"plain":
+			return [Rect2(-1.35, 1.1, 2.7, 1.3)] if o.get("band", false) else [Rect2(-0.45, 1.9, 0.9, 0.6)]
+		"door":
+			return [door_rect(o)]
+		"gate":
+			return [Rect2(-1.15, 0.0, 2.3, 2.35)]
+	return []
+
+
+## True when the wall piece clears every opening of the bay design it would go on (pieces with no wall rect: true).
+static func clears(piece: String, design: String, o: Dictionary) -> bool:
+	for w: Rect2 in WALL_RECTS.get(piece, []):
+		for h: Rect2 in openings(design, o):
+			if w.intersects(h):
+				return false
+	return true
+
+
 ## Modules of a kit no bake placement uses yet (the Lutyens boundary wall and gate pier; DELHI_WORLD.md "Area kits").
 const UNPLACED := {"lutyens": ["wall", "gate_pier"]}
 
@@ -248,11 +282,13 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 		for x in [-w + 0.03, -0.4, 0.4, w - 0.03]:
 			var hw := 0.025 if absf(x) > 1.0 else 0.016
 			U._frame(m, x - hw, 0.08, x + hw, top, 0.13)
-		U._frame(m, -w, top - 0.35, w, top - 0.3, 0.13)
+		# (the transom one layer proud of the mullions it crosses, P2-076)
+		U._frame(m, -w, top - 0.35, w, top - 0.3, 0.13 + M.LAYER.PAINT)
 		# (P2-082) a polished stone plinth under the glass and the pilasters each side, bevelled
+		# (P2-076: their inner faces a layer behind the reveal's sides; in its plane the two fought)
 		m.paint(M.STONE, M.OWN, Color(0.72, 0.7, 0.66))
-		m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(-w, top + 0.1, 0.22), 0.02)
-		m.bevel_box(Vector3(w, 0.0, 0.0), Vector3(1.5, top + 0.1, 0.22), 0.02)
+		m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(-w - M.LAYER.PAINT, top + 0.1, 0.22), 0.02)
+		m.bevel_box(Vector3(w + M.LAYER.PAINT, 0.0, 0.0), Vector3(1.5, top + 0.1, 0.22), 0.02)
 		m.ground = false
 		return
 	m.paint(M.RENDER, M.WALL, Color(0.9, 0.9, 0.9))
@@ -277,7 +313,7 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 	m.box(Vector3(-w, top - 0.22, 0.12), Vector3(w, top, 0.34), false, true)
 	m.paint(M.SURF, M.OWN, Surf.paint(Surf.SHUTTER_SHUT))
 	m.face = true
-	m.front(-w, top - 0.22, w, top, 0.342, Rect2(0.04, 0.02, 0.92, 0.08))
+	m.front(-w, top - 0.22, w, top, 0.34 + M.LAYER.PAINT, Rect2(0.04, 0.02, 0.92, 0.08))
 	if down > 0.0:
 		var dh := top * down
 		var vh := minf(dh / 1.75, 0.88)

@@ -158,7 +158,7 @@ static func _glow(m: M, kit: String, _o := {}) -> void:
 		z0 = 0.06
 		z1 = 0.24
 	m.paint(M.IRON, M.OWN, Color(0.55, 0.56, 0.57))
-	m.box(Vector3(x0, y0, z0), Vector3(x1, y1, z1 - 0.003), true, true)
+	m.box(Vector3(x0, y0, z0), Vector3(x1, y1, z1 - M.LAYER.PAINT), true, true)
 	_sign(m, G_GLOW, 0, F_GLOW)
 	_face(m, x0 + 0.02, y0 + 0.02, x1 - 0.02, y1 - 0.02, z1)
 
@@ -174,8 +174,8 @@ static func _vboard(m: M, y0: float, y1: float, x: float, z0: float, z1: float) 
 	var was := m.face
 	m.face = true
 	# the face towards +x reads with z running left to right seen from +x: left is z1 (out), right z0
-	m.quad(Vector3(x + 0.027, y0, z1), Vector3(x + 0.027, y0, z0), Vector3(x + 0.027, y1, z0), Vector3(x + 0.027, y1, z1), PackedVector2Array([Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]))
-	m.quad(Vector3(x - 0.027, y0, z0), Vector3(x - 0.027, y0, z1), Vector3(x - 0.027, y1, z1), Vector3(x - 0.027, y1, z0), PackedVector2Array([Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]))
+	m.quad(Vector3(x + 0.025 + M.LAYER.PAINT, y0, z1), Vector3(x + 0.025 + M.LAYER.PAINT, y0, z0), Vector3(x + 0.025 + M.LAYER.PAINT, y1, z0), Vector3(x + 0.025 + M.LAYER.PAINT, y1, z1), PackedVector2Array([Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]))
+	m.quad(Vector3(x - 0.025 - M.LAYER.PAINT, y0, z0), Vector3(x - 0.025 - M.LAYER.PAINT, y0, z1), Vector3(x - 0.025 - M.LAYER.PAINT, y1, z1), Vector3(x - 0.025 - M.LAYER.PAINT, y1, z0), PackedVector2Array([Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]))
 	m.face = was
 
 
@@ -232,16 +232,16 @@ static func _small(m: M, _o := {}) -> void:
 	m.paint(M.IRON, M.OWN, STEEL)
 	m.box(Vector3(-1.41, 1.76, 0.05), Vector3(-0.83, 2.04, 0.07), false, true)
 	_sign(m, G_SMALL)
-	_face(m, -1.42, 1.75, -0.82, 2.05, 0.072, -2.4, 0.03)
+	_face(m, -1.42, 1.75, -0.82, 2.05, 0.07 + M.LAYER.PAINT, -2.4, 0.03)
 
 
 ## Paper notices pasted on the wall at eye height (white is the wall).
 static func _notice(m: M, _o := {}) -> void:
 	_sign(m, G_NOTICE, 0, F_KEY)
-	m.front(-1.42, 1.4, -0.78, 1.72, M.SKIN + 0.006, UV1)
+	m.front(-1.42, 1.4, -0.78, 1.72, M.SKIN + M.LAYER.POSTER, UV1)
 	# a second cluster lower on the other side of the bay (notices gather in layers, photo #7)
 	_sign(m, G_NOTICE, 1, F_KEY)
-	m.front(0.8, 1.05, 1.44, 1.37, M.SKIN + 0.007, UV1)
+	m.front(0.8, 1.05, 1.44, 1.37, M.SKIN + M.LAYER.POSTER, UV1)
 
 
 ## Lettering painted straight on a plain bay's wall below its window, at eye height (white is the wall).
@@ -249,14 +249,14 @@ static func _wallsign(m: M, _o := {}) -> void:
 	_sign(m, G_WALL, 0, F_KEY)
 	var was := m.face
 	m.face = true
-	m.front(-1.2, 0.7, 1.2, 1.3, M.SKIN + 0.004, UV1)
+	m.front(-1.2, 0.7, 1.2, 1.3, M.SKIN + M.LAYER.PAINT, UV1)
 	m.face = was
 
 
 ## A small board standing out from the bay's right edge on a bracket, both faces painted, read from down the street
 ## (projecting shop signs, photos #1, #6): above head height, under the awning.
 static func _blade(m: M, _o := {}) -> void:
-	var x := 1.43
+	var x := 1.3  # (on the pier, P2-076: at 1.43 its face lay in the next facade's wall at a corner)
 	var y0 := 2.0
 	var y1 := 2.36
 	var z0 := 0.14
@@ -270,8 +270,8 @@ static func _blade(m: M, _o := {}) -> void:
 	_sign(m, G_SMALL, 3)
 	var was := m.face
 	m.face = true
-	m.quad(Vector3(x + 0.022, y0, z1), Vector3(x + 0.022, y0, z0), Vector3(x + 0.022, y1, z0), Vector3(x + 0.022, y1, z1), PackedVector2Array([Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]))
-	m.quad(Vector3(x - 0.022, y0, z0), Vector3(x - 0.022, y0, z1), Vector3(x - 0.022, y1, z1), Vector3(x - 0.022, y1, z0), PackedVector2Array([Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]))
+	m.quad(Vector3(x + 0.02 + M.LAYER.PAINT, y0, z1), Vector3(x + 0.02 + M.LAYER.PAINT, y0, z0), Vector3(x + 0.02 + M.LAYER.PAINT, y1, z0), Vector3(x + 0.02 + M.LAYER.PAINT, y1, z1), PackedVector2Array([Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]))
+	m.quad(Vector3(x - 0.02 - M.LAYER.PAINT, y0, z0), Vector3(x - 0.02 - M.LAYER.PAINT, y0, z1), Vector3(x - 0.02 - M.LAYER.PAINT, y1, z1), Vector3(x - 0.02 - M.LAYER.PAINT, y1, z0), PackedVector2Array([Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]))
 	m.face = was
 
 
@@ -283,14 +283,14 @@ static func _upboards(m: M, kit: String, _o := {}) -> void:
 	m.box(Vector3(-1.43, 1.53, 0.05), Vector3(-0.83, 1.83, 0.07), false, true)
 	m.box(Vector3(-1.43, 1.98, 0.05), Vector3(-0.83, 2.28, 0.07), false, true)
 	_sign(m, G_SMALL, 1)
-	_face(m, -1.44, 1.52, -0.82, 1.84, 0.072, 2.6, 0.03)
+	_face(m, -1.44, 1.52, -0.82, 1.84, 0.07 + M.LAYER.PAINT, 2.6, 0.03)
 	_sign(m, G_SMALL, 2)
-	_face(m, -1.44, 1.97, -0.82, 2.29, 0.072, -1.5)
+	_face(m, -1.44, 1.97, -0.82, 2.29, 0.07 + M.LAYER.PAINT, -1.5)
 	if kit == "hotel":
 		m.paint(M.IRON, M.OWN, Color(0.55, 0.56, 0.57))
 		m.box(Vector3(-1.0, 2.66, 0.05), Vector3(1.0, 3.07, 0.2), false, true)
 		_sign(m, G_GLOW, 1, F_GLOW)
-		_face(m, -0.98, 2.68, 0.98, 3.05, 0.203)
+		_face(m, -0.98, 2.68, 0.98, 3.05, 0.2 + M.LAYER.PAINT)
 	else:
 		m.box(Vector3(-0.96, 2.68, 0.05), Vector3(0.96, 3.06, 0.08), false, true)
 		_sign(m, G_FASCIA, 3)
@@ -338,13 +338,14 @@ static func shutpaint(m: M, w: float, down: float) -> void:
 ## Cable bundles across the shop fronts (old city, GB Road, Paharganj: photos #6, #7, O-gb_road/02): four or five
 ## wires sagging between two wall brackets at the bay's edges, in front of the boards, each bracket on a junction box,
 ## so no wire ends in the air (WORLD_LOGIC 2). Neighbouring bays continue the run; GB Road and the galis carry ten.
+## (P2-076: the wall brackets stay inside the bay: 14 cm wide they overlapped the next bay's and the boxes fought.)
 static func _cables(m: M, kit := "", _o := {}) -> void:
 	var xe := 1.47
 	var yb := 3.52
 	var zb := 0.8
 	m.paint(M.IRON, M.OWN, Color(0.2, 0.2, 0.21))
 	for x in [-xe, xe]:
-		m.box(Vector3(x - 0.07, yb - 0.1, 0.05), Vector3(x + 0.07, yb + 0.08, 0.13), false, true)
+		m.box(Vector3(x - 0.025, yb - 0.1, 0.05), Vector3(x + 0.025, yb + 0.08, 0.13), false, true)
 		m.bar(Vector3(x, yb, 0.13), Vector3(x, yb, zb + 0.08), 0.022)
 	m.paint(M.IRON, M.OWN, Color(0.05, 0.05, 0.055))
 	var wires := [[0.0, 0.22, 0.0], [0.05, 0.34, 0.04], [-0.04, 0.27, 0.08], [0.02, 0.48, -0.04], [-0.02, 0.4, 0.11]]

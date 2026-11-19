@@ -8,6 +8,7 @@ extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const K := preload("res://world/infra/infra_kit.gd")
+const Layers := preload("res://world/kits/layers.gd")
 
 const GALV := Color("#8a8f93")
 const GALV_DARK := Color("#5d6266")
@@ -163,7 +164,8 @@ static func wall_runs(m: KitMesh, P: Array[Vector3], U: Array[Vector3], S: Packe
 		var d2 := Vector2(d.x, d.z)
 		var q := p - Vector3(0, under + 0.1, 0)
 		K.post(m, q + u * 0.18 - Vector3(0, 0.035, 0), Vector3(0.04, 0.035, 0.36), Vector2(u.x, u.z), GALV_DARK)
-		K.post(m, q + u * 0.02 - Vector3(0, 0.2, 0), Vector3(0.04, 0.2, 0.04), d2, GALV_DARK)
+		# (1 cm proud of the mural band laid 4 cm off the wall, P2-076: its face in the band's plane flickered)
+		K.post(m, q + u * 0.025 - Vector3(0, 0.2, 0), Vector3(0.05, 0.2, 0.04), d2, GALV_DARK)
 		if main:
 			K.post(m, p + u * 0.13 - Vector3(0, under + 0.5 + 0.09, 0), Vector3(0.19, 0.18, 0.035), d2, CLIP)
 		if conduits:
@@ -281,12 +283,12 @@ static func exit_sign(m: KitMesh, p: Vector3, inw: Vector3, d: Vector3, k := 1.0
 	m.use("main", "tunnel_lit")
 	K.post(m, p + inw * 0.03 - up * 0.17, Vector3(0.06, 0.34 * k, 0.78 * k), d2, CAM_DARK)
 	m.use("main", "tunnel_glow")
-	var f := p + inw * 0.062
+	var f := p + inw * (0.06 + Layers.PAINT)
 	var e := d * k
 	var g := Color(EXIT_GREEN, LIT_SIGN)
 	var wh := Color(EXIT_WHITE, LIT_SIGN * 1.6)
 	K.oquad(m, f - e * 0.36 - up * 0.14, f + e * 0.36 - up * 0.14, f + e * 0.36 + up * 0.14, f - e * 0.36 + up * 0.14, inw, g)
-	var o := inw * 0.004
+	var o := inw * Layers.PAINT
 	# the door, the figure (head, body, a leg forward and a leg back) and the arrow
 	K.oquad(m, f + o - e * 0.31 - up * 0.1, f + o - e * 0.2 - up * 0.1, f + o - e * 0.2 + up * 0.1, f + o - e * 0.31 + up * 0.1, inw, wh)
 	K.oquad(m, f + o - e * 0.11 + up * 0.05, f + o - e * 0.06 + up * 0.05, f + o - e * 0.06 + up * 0.1, f + o - e * 0.11 + up * 0.1, inw, wh)

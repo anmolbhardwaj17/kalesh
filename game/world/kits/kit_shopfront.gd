@@ -158,7 +158,7 @@ static func meter(m: M, x: float, y: float, y_top: float, z: float) -> void:
 	m.paint(M.IRON, M.OWN, Color(0.55, 0.56, 0.54))
 	m.bevel_box(Vector3(x - 0.08, y, z), Vector3(x + 0.08, y + 0.26, z + 0.1), 0.01)
 	m.paint(M.GLASS, M.OWN, Color(0.3, 0.33, 0.34))
-	m.front(x - 0.05, y + 0.13, x + 0.05, y + 0.22, z + 0.101)
+	m.front(x - 0.05, y + 0.13, x + 0.05, y + 0.22, z + 0.1 + M.LAYER.PAINT)
 	m.paint(M.IRON, M.OWN, Color(0.2, 0.2, 0.21))
 	m.box(Vector3(x - 0.06, y - 0.2, z), Vector3(x + 0.06, y - 0.05, z + 0.07), false, true)
 	m.fine = true

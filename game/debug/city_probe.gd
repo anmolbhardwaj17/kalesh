@@ -21,6 +21,11 @@
 ##                            (P2-083, game/debug/material_probe.gd): every visible material with its library id, its
 ##                            share of the frame and its measured near detail, and the problems (flat, unregistered,
 ##                            no_wear, no_contact, no_depth, hard_edge, flush) with material, mesh, node and position
+##   shimmer {dir, key, nudges, fixture}  the flicker scan of the current view (P2-076, game/debug/shimmer_probe.gd):
+##                            code frames of every surface with sub-pixel camera nudges, the beauty frame and a slot
+##                            legend written to `dir`; harness/bin/shimmer.mjs compares them
+##   tris {file, at, radiusM, local}  every drawn triangle near a point in world metres (or each loaded mesh once in its
+##                            own space) written to `file` for the coplanar overlap audit (P2-076, shimmer_tris.gd)
 ##   edges {kind, near: [x, z], limit, sets}  the grey world's edge layer (P2-193): {info, sites: [{id, kind (exit, arm,
 ##                            closure, gate, edge), name, barrier, x, y, z, dir, w, set, at, distM}]}; `sets` true opens
 ##                            every mission set (the debug key), false shuts them
@@ -147,6 +152,12 @@ func hook(a: Array) -> Dictionary:
 				mp.name = "MaterialProbe"
 				add_child(mp)
 			return await mp.run(o)
+		"shimmer":
+			# the flicker scan of the current view (P2-076, shimmer_probe.gd): code frames with tiny camera nudges
+			return await _child("ShimmerProbe", "res://debug/shimmer_probe.gd").run(o)
+		"tris":
+			# the triangle dump for the coplanar overlap audit (P2-076, shimmer_tris.gd)
+			return _child("ShimmerTris", "res://debug/shimmer_tris.gd").dump(o)
 		"tunnel_tex":
 			# the owner's images in the tunnel materials (P2-074): {on: false} shows the procedural surfaces (the A/B)
 			if city.infra == null:
@@ -173,6 +184,15 @@ func hook(a: Array) -> Dictionary:
 
 ## The cells with the most contacts on a surface that is not `road`, fullest first: [{x, z (the cell's middle), n,
 ## materials}], at most 12.
+func _child(n: String, script: String) -> Node:
+	var c := get_node_or_null(n)
+	if c == null:
+		c = load(script).new()
+		c.name = n
+		add_child(c)
+	return c
+
+
 func _off_cells() -> Array:
 	var out := []
 	for ck: Vector2i in _cells:

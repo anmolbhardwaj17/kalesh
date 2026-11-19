@@ -164,6 +164,10 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [])
 			var spec: Dictionary = Modules.PIECES[piece]
 			if not part in spec.from:
 				continue
+			# wall paint and posters only on solid wall (P2-076): not on a bay whose window or door they would cover
+			var rec: Array = Modules.RECIPES.get(kit, {}).get(part, Modules.DEFAULT.get(part, ["", {}]))
+			if not Modules.clears(piece, str(rec[0]), rec[1]):
+				continue
 			var s := library.share(kit, piece)
 			var pid := "%s.%s" % [kit, piece]
 			var pm: Mesh = library.mesh_of(pid)
@@ -347,6 +351,8 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		# modules buildings_<tile>_m<n>, small pieces buildings_<tile>_p<n> (stream layers can hide either alone)
 		mmi.name = "%s_%s_%s%d" % [id, tile.id, "p" if small else "m", gi]
 		mmi.multimesh = g.mm
+		# (which module or piece it draws, for the harness checks: city('shimmer') and city('tris') name it)
+		mmi.set_meta("module", str(g.id))
 		mmi.position = tile.origin
 		mmi.visibility_range_end = PIECE_RANGE_M if small else MODULE_RANGE_M
 		mmi.visibility_range_end_margin = 20.0

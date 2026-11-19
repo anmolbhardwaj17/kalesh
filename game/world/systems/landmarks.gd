@@ -78,6 +78,8 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	haze = ShaderMaterial.new()
 	haze.shader = HAZE_SHADER
 	haze.resource_name = "landmark_haze"
+	# (the push back along the view ray of the far levels, P2-076: the shimmer check draws it too)
+	haze.set_meta("depth_push_m", 0.004)
 	haze.set_shader_parameter("cap", HAZE_CAP)
 	for lm: Dictionary in index.landmarks:
 		if not KitBuild.has_recipe(lm):

@@ -27,10 +27,19 @@ uniform float lift_to = 1400.0;
 // as on level 0 (instance parameter, set per part by game/world/systems/landmarks.gd)
 instance uniform float floodlit = 0.0;
 
+// the far levels sit this far behind level 0 along each view ray (P2-076, game/world/kits/layers.gd STEP): nothing
+// moves on screen, but where a level fades in or out over another of the same shape the nearer level always wins
+// the depth test, so the cross-fade never flickers (the shimmer check reads the same value off the material's meta
+// "depth_push_m", game/debug/shimmer_probe.gd)
+uniform float depth_push_m = 0.004;
+
 varying float dist;
 
 void vertex() {
-	dist = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
+	vec4 v = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	dist = length(v.xyz);
+	v.xyz *= 1.0 + depth_push_m / max(dist, 1e-4);
+	POSITION = PROJECTION_MATRIX * v;
 }
 
 void fragment() {

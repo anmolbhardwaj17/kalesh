@@ -405,10 +405,24 @@ function scriptGlobals(ctx) {
     })(),
     __pageCpu: async () => null,
     __probeNoDebug: (opts) => probeNoDebug({ ...(opts || {}), binary: page.binary }),
+    // P2-076 shimmer check (scenario shimmer_scan): the frame and triangle checks run here, on the files the game wrote
+    __shimmer: async (cmd, a, b) => shimmerCall(cmd, a, b),
     __recStart: async () => { throw new Error('screen recording needs the web target (screencast.mjs)'); },
     __recStop: async () => null,
     __realInput: async () => { throw new Error('__realInput needs the web target; drive the game with debug.input'); },
   };
+}
+
+/** The shimmer check's file side for a script (tools/shimmer/scan.mjs, loaded on first use): dir, view, tris. */
+async function shimmerCall(cmd, a, b) {
+  const m = await import('../../tools/shimmer/scan.mjs');
+  const dir = process.env.HARNESS_SHIMMER_DIR ? path.resolve(process.env.HARNESS_SHIMMER_DIR) : path.join(ROOT, 'harness', 'reports', 'shimmer', 'latest');
+  if (cmd === 'dir') return dir;
+  if (cmd === 'view') return m.analyzeView(a, { cropDir: path.join(dir, 'crops'), keep: process.env.HARNESS_SHIMMER_KEEP === 'all', ...(b || {}) });
+  // HARNESS_SHIMMER_KEEP=1 keeps the triangle dumps for a closer look (=all the code frames too)
+  const keep = ['1', 'all'].includes(process.env.HARNESS_SHIMMER_KEEP);
+  if (cmd === 'tris') return m.analyzeDumpFile(a, { keep, ...(b || {}) });
+  throw new Error(`__shimmer: unknown command ${cmd} (dir, view, tris)`);
 }
 
 async function runScript(ctx, step) {

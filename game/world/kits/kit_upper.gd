@@ -21,12 +21,14 @@ const ALU := Color(0.68, 0.69, 0.7)
 
 static func _band(m: M, y0: float, y1: float, z: float) -> void:
 	m.paint(M.RENDER, M.WALL, SHADE)
-	m.box(Vector3(-1.5, y0, 0.0), Vector3(1.5, y1, z), false, true)
+	# (P2-076: at least a layer proud of the skin; a band 5 cm deep lay in the skin's plane and the two fought)
+	m.box(Vector3(-1.5, y0, 0.0), Vector3(1.5, y1, maxf(z, M.SKIN + M.LAYER.STEP)), false, true)
 
 
 static func _chhajja(m: M, y: float, depth: float) -> void:
 	m.paint(M.CONCRETE, M.WALL, Color(0.82, 0.82, 0.82))
-	m.box(Vector3(-1.5, y, 0.0), Vector3(1.5, y + 0.1, depth), false, true)
+	# (a layer in from the bay's ends, P2-076: its end faces lay in the pier's and lintel's and fought at a row's end)
+	m.box(Vector3(-1.5 + M.LAYER.STEP, y, 0.0), Vector3(1.5 - M.LAYER.STEP, y + 0.1, depth), false, true)
 
 
 static func _grille(m: M, r: Rect2, z: float, step := 0.17) -> void:
@@ -125,13 +127,14 @@ static func _window(m: M, o: Dictionary) -> void:
 	# frame: a mullion and a transom
 	m.paint(M.WOOD, M.ACCENT, WHITE)
 	m.front(-0.03, r.position.y, 0.03, r.end.y, M.SKIN + 0.01)
-	m.front(r.position.x, r.end.y - 0.5, r.end.x, r.end.y - 0.45, M.SKIN + 0.01)
+	m.front(r.position.x, r.end.y - 0.5, r.end.x, r.end.y - 0.45, M.SKIN + 0.01 + M.LAYER.STEP)
 	if o.get("arch", false):
 		m.paint(M.RENDER, M.WALL, Color(0.88, 0.88, 0.88))
 		_arch_fill(m, r.position.x, r.end.x, r.end.y - 0.45, r.end.y, M.SKIN + 0.02)
 	# sill
 	m.paint(M.STONE, M.OWN, Color(0.7, 0.68, 0.64))
-	m.bevel_box(Vector3(r.position.x - 0.12, r.position.y - 0.08, 0.0), Vector3(r.end.x + 0.12, r.position.y, 0.2), 0.012, 0.0, true)
+	# (its top a layer over the reveal's sill, which it hides: P2-076, the two in one plane fought)
+	m.bevel_box(Vector3(r.position.x - 0.12, r.position.y - 0.08, 0.0), Vector3(r.end.x + 0.12, r.position.y + M.LAYER.STEP, 0.2), 0.012, 0.0, true)
 	if o.get("shutters", false):
 		m.paint(M.WOOD, M.ACCENT, WHITE)
 		m.front(r.position.x - 0.62, r.position.y, r.position.x - 0.04, r.end.y, M.SKIN + 0.03)
