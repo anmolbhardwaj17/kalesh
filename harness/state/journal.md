@@ -2093,3 +2093,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 06:34 mentor message mmwmulkhf handled (triage answer): The Predator can run Godot for a prop factory; a mid-tier cloud model like Sonnet can build simple and medium props with recipes and a strong critic; a free local model on that 6 GB card cannot reach the bar.
 - 2026-11-19 06:36 mentor message mmwmunkdx handled (triage answer): Yes, Sonnet counts against your plan too, just less than Opus. Free options exist (free tiers of other providers' cloud models, or small local models), with lower quality and limits; details in the terminal.
 - 2026-11-19 07:11 [P2-076] model: opus
+- 2026-11-19 07:11 [P2-076] start (attempt 1): No z-fighting or flicker anywhere: automatic shimmer check
