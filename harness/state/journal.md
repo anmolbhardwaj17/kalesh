@@ -2271,3 +2271,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:06 mentor message mmwo2le2m handled (triage answer): Follow-up prompt for the same ChatGPT chat is in the terminal: keep the face from the old Meera photo, everything else from the new image.
 - 2026-11-20 03:07 mentor message mmwo2lvun handled (triage answer): Copied: ~/Downloads/meera_original_tpose.png (your original Meera upload, 14 Nov, T-pose).
 - 2026-11-20 03:07 mentor message mmwo2n2u3 handled (triage answer): Copied ~/Downloads/danny_original_tpose.png; the face-only follow-up prompt is in the terminal.
+- 2026-11-20 03:08 replan RP-45 from note mmwo2o2x7: applied: Bittu portrait prompt rewritten
+- 2026-11-20 03:08 mentor message mmwo2o2x7 handled (triage direction): Updated the Bittu card prompt: a put-together, friendly, healthy-looking driver, neat tidy man bun, trimmed moustache, pressed clean shirt, neatly folded gamchha, warm half smile. The same-chat line is in the terminal.
