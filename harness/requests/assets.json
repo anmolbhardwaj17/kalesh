@@ -5159,7 +5159,7 @@
       "id": "tex_leaf_card_neem",
       "kind": "texture",
       "intent": "Neem compound-leaf sprays on transparent background (alpha cards), several sprays on one sheet, seen from below and the side. Replaces the code-made leaf atlas on the most common Delhi tree.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Alpha leaf cards of neem (Azadirachta indica) as on Delhi avenue trees: long compound sprays with 9 to 13 narrow pointed serrated leaflets along a thin stem, mid green #4f6a2c with a paler underside, a light dust on the upper leaflets, a few yellowing leaves. Six to eight separate sprays on one sheet, some seen from below and some from the side, each spray fully separated with empty space around it. Transparent background, 1024 x 1024, no ground, no shadow, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5175,15 +5175,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.293Z"
+      "priority": 1,
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.293Z",
+      "promptAt": "2026-11-19T21:20:58.610Z"
     },
     {
       "id": "tex_leaf_card_broad",
       "kind": "texture",
       "intent": "Peepal and jamun broad-leaf clusters on transparent background (alpha cards), several on one sheet. These species need their own leaf shape.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Alpha leaf cards of two Delhi shade trees on one sheet: peepal (Ficus religiosa) with heart shaped leaves ending in a long thin tip on long stalks, and jamun (Syzygium cumini) with glossy oval dark green leaves in dense clusters. Three to four clusters of each, glossy mid green with a paler underside, a few brown edges, separated with empty space around each. Transparent background, 1024 x 1024, no ground, no shadow, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5200,14 +5201,15 @@
       },
       "used_by": [],
       "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.333Z"
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.333Z",
+      "promptAt": "2026-11-19T21:20:58.770Z"
     },
     {
       "id": "tex_bark_neem",
       "kind": "texture",
       "intent": "Dark fissured neem bark, seamless tile about 1 m, straight-on photo look, dusty. Trunks are seen at 2 m on every avenue.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Bark of a mature Indian neem tree (Azadirachta indica) as seen on the street trees of Netaji Subhash Marg by the Red Fort: dark grey brown, deep vertical fissures, rough flaking ridges, a dusty pale film on the ridges from road dust, a few lighter grey patches, no moss. Wood grain runs straight up and down. About 1 m of trunk per tile. Seamless tileable, 1024 x 1024, flat front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5223,15 +5225,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.372Z"
+      "priority": 1,
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.372Z",
+      "promptAt": "2026-11-19T21:20:58.571Z"
     },
     {
       "id": "tex_bark_arjun",
       "kind": "texture",
       "intent": "Pale smooth arjun bark with flaking grey and cream patches, seamless tile. Arjun's pale trunk is a Lutyens signature.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Bark of an arjun tree (Terminalia arjuna) on a Lutyens Delhi avenue: smooth pale grey and cream bark, thin flaking patches that peel to show a lighter cream underlayer, a few shallow vertical grooves, light dust, no moss. Wood grain runs straight up and down. About 1 m of trunk per tile. Seamless tileable, 1024 x 1024, flat front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5247,15 +5250,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.410Z"
+      "priority": 3,
+      "batch": "B5-lutyens-planting",
+      "created": "2026-11-15T07:38:47.410Z",
+      "promptAt": "2026-11-19T21:20:58.811Z"
     },
     {
       "id": "tex_grass_lawn_mown",
       "kind": "texture",
       "intent": "India Gate lawn grass from above, mown, slightly patchy with dry spots, seamless tile about 2 m. The big lawns fill whole frames.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Mown lawn grass seen from straight above, like the Red Fort forecourt lawn and the India Gate lawns: short even blades of Indian lawn grass in leaf green #6d8a3e, a few dry straw coloured patches (#a08a68), tiny bare dusty spots, a few small clover and weed leaves, faint mower stripes kept very subtle. About 2 m of ground per tile. Seamless tileable, 1024 x 1024, flat top-down view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5272,14 +5276,15 @@
       },
       "used_by": [],
       "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.449Z"
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.449Z",
+      "promptAt": "2026-11-19T21:20:58.729Z"
     },
     {
       "id": "tex_leaf_litter_dust",
       "kind": "texture",
       "intent": "Dry fallen neem and peepal leaves scattered on dusty earth, transparent gaps between leaves (alpha), seamless tile. Litter under trees.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Dry fallen neem and peepal leaves on pale dusty Delhi earth, as under the street trees along the Red Fort wall: small yellow-brown neem leaflets, a few larger heart shaped peepal leaves curled and brown, thin twigs, a little grit, leaves overlapping loosely with about 35 percent of the area left as transparent gaps. Seen from straight above. Seamless tileable, 1024 x 1024, flat top-down view, even lighting, no baked shadows, no perspective, transparent gaps between leaves, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5295,15 +5300,16 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.486Z"
+      "priority": 1,
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.486Z",
+      "promptAt": "2026-11-19T21:20:58.649Z"
     },
     {
       "id": "tex_bougainvillea_card",
       "kind": "texture",
       "intent": "Magenta bougainvillea bract clusters with a few leaves on transparent background (alpha cards), several on one sheet. For medians and walls.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Alpha cards of magenta bougainvillea (bract clusters, #d6336c to a deeper magenta) as hanging over Delhi walls and medians: papery bracts in loose clusters with a few small dark green heart shaped leaves and thin thorny stems, slightly dusty, a few faded pale bracts. Six to eight separate clusters on one sheet with empty space between them. Transparent background, 1024 x 1024, no ground, no shadow, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5320,14 +5326,15 @@
       },
       "used_by": [],
       "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.523Z"
+      "batch": "B4-golden-planting",
+      "created": "2026-11-15T07:38:47.523Z",
+      "promptAt": "2026-11-19T21:20:58.692Z"
     },
     {
       "id": "tex_hedge_clipped",
       "kind": "texture",
       "intent": "Clipped dense hedge surface, small dark green leaves, seamless tile, straight-on. Hedges at India Gate and Kartavya Path.",
-      "prompt": null,
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Clipped dense hedge surface as along the India Gate lawns and Kartavya Path: tightly packed small oval dark green leaves (#4f6a2c, shaded to a deeper green), a flat trimmed face with tiny stem ends showing, a few lighter new leaves, a little dust. Seamless tileable, 1024 x 1024, flat straight-on front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5343,9 +5350,10 @@
         "scale": 1
       },
       "used_by": [],
-      "priority": 2,
-      "batch": null,
-      "created": "2026-11-15T07:38:47.562Z"
+      "priority": 3,
+      "batch": "B5-lutyens-planting",
+      "created": "2026-11-15T07:38:47.562Z",
+      "promptAt": "2026-11-19T21:20:58.849Z"
     },
     {
       "id": "model_cart_tea_cycle",
