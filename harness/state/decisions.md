@@ -1649,3 +1649,6 @@ By: orchestrator.
 
 ## 2026-11-20 P3 plan
 Decision: P3 is planned (35 tasks). T01 is a non-story proof mission (optional milestone); P3-006 (trains), P3-007 (night look) and P3-012 (lead presence) moved to P4, P3-015 (subway) to P5; P3-011 skipped as done in P2-072; look tasks carry an independent verifier score; signal numbers per the owner's 20 Nov note (green 20 to 45 s, amber 3 s, all red 2 s, countdown matches to 1 s, all cars, buses and trucks stop, 5 to 15 percent of two-wheelers and autos creep or jump, horns on green; player's red jump +1 only when police see it). The five P3 cores tagged Fable by the planner run on Opus: the owner allowed 3 Fable runs and the third is P2-162. Fuel in P3-038 (falls only in free roam, empty means a 20 km/h limp) is a Claude call the owner can change at the playtest.
+
+## 2026-11-20 P2-289: lead and vehicle choice
+Decision: --lead picks the player lead (default bittu; the Play button passes meera through PLAY_START); --vehicle replaces the pin vehicle. Why: the owner asked to play Meera in a car; the pin stays the place and the vehicle is a separate choice.
