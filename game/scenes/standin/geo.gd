@@ -9,6 +9,7 @@ extends "res://scenes/standin/prims.gd"
 ## coordinates, pop). Only rotations about Y, translations and positive scales go on the stack: never a mirror.
 class Sink:
 	const P := preload("res://scenes/standin/prims.gd")
+	const FINISH := preload("res://world/kits/mesh_finish.gd")
 
 	var batches := {}
 	var stack: Array[Transform3D] = [Transform3D.IDENTITY]
@@ -19,6 +20,9 @@ class Sink:
 	## Softening (P2-083 step 2): boxes get chamfered edges. Off for the stand-in scenes (their approved shots), on
 	## for the city's plots (plot_dress.gd).
 	var soft := false
+	## The mesh finish step on every surface to_mesh gives out (P2-076 round 3, game/world/kits/mesh_finish.gd): on for
+	## the city's plots (plot_dress.gd), off for the stand-in scenes.
+	var finishing := false
 
 	func push(xf: Transform3D) -> void:
 		stack.append(stack[-1] * xf)
@@ -88,7 +92,7 @@ class Sink:
 			var b: Batch = batches[k]
 			if b.verts.is_empty():
 				continue
-			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, b.arrays())
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, FINISH.finish(b.arrays(), PackedInt32Array(), {"weld": false}).arrays if finishing else b.arrays())
 			mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k))
 		return mesh
 

@@ -7,6 +7,12 @@
 extends RefCounted
 
 
+## The mesh finish step (P2-076 round 3, game/world/kits/mesh_finish.gd): every surface arrays_of gives out has no
+## two faces in one plane and its equal vertices welded.
+const FINISH := preload("res://world/kits/mesh_finish.gd")
+## (the weld saves memory, not flicker: left out of the parts built on every visit, where it cost a third of the step)
+const NO_WELD := {"weld": false}
+
 ## The format flags of the custom channels (both RGBA float), for add_surface_from_arrays.
 const CUSTOM_FLAGS := (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
 
@@ -44,6 +50,8 @@ var triangles := 0
 ## (lib_surface.gdshader contact_mode 4). A builder sets both for the level the player walks up to.
 var soft := false
 var seams := false
+## Off only for a test that judges the raw recipe (test_mesh_finish.gd).
+var finishing := true
 var _foot := NAN
 
 
@@ -524,7 +532,7 @@ func arrays_of(part_name: String) -> Dictionary:
 			a[Mesh.ARRAY_CUSTOM0] = s.cu0
 			a[Mesh.ARRAY_CUSTOM1] = s.cu1
 		a[Mesh.ARRAY_INDEX] = s.i
-		out[k] = a
+		out[k] = FINISH.finish(a, PackedInt32Array(), NO_WELD).arrays if finishing else a
 	return out
 
 

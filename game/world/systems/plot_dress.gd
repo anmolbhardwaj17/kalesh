@@ -21,6 +21,7 @@ const Lib := preload("res://render/materials/material_library.gd")
 const PlotKit := preload("res://world/plots/plot_kit.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const Geo := preload("res://scenes/standin/geo.gd")
+const Finish := preload("res://world/kits/mesh_finish.gd")
 const VehicleSet := preload("res://vehicles/vehicle_set.gd")
 const VehicleModels := preload("res://vehicles/vehicle_models.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
@@ -197,6 +198,12 @@ func prepare(tile: Dictionary) -> Variant:
 	# walls, posts, plinths and site props never meet at a bare right angle (P2-083 step 2)
 	far.soft = true
 	near.soft = true
+	# and no two faces in one plane where the small props meet (P2-076 round 3, mesh_finish.gd). The far sink (walls,
+	# posts, the large props) is not finished here: on a dense tile it cost 150 to 250 ms of the tile's worker time and
+	# took a teleport over its 2 s (stream_teleport 3.3 s); its overlaps are held to a recorded count in
+	# test_mesh_finish.gd until the walls are built to meet (P2-076 follow-up)
+	far.finishing = false
+	near.finishing = true
 	var q_far := {}
 	var q_near := {}
 	var veh := {}
@@ -269,7 +276,7 @@ func prepare(tile: Dictionary) -> Variant:
 	_add(part, _veh_mesh(veh), vt, "vehicles", VEHICLE_M, true)
 	if not paint.empty():
 		var pm := ArrayMesh.new()
-		pm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, paint.arrays())
+		pm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, Finish.finish(paint.arrays(), PackedInt32Array(), {"weld": false}).arrays)
 		pm.surface_set_material(0, materials["paint_lines"])
 		_add(part, pm, paint.i.size() / 3, "paint", NEAR_M, false)
 	return part
@@ -381,7 +388,7 @@ func _mesh(s: Geo.Sink, q: Dictionary) -> ArrayMesh:
 		var quads: PlotKit.Quads = q[k]
 		if quads.empty():
 			continue
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, quads.arrays())
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, Finish.finish(quads.arrays(), PackedInt32Array(), {"weld": false}).arrays)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, materials[k])
 	return mesh if mesh.get_surface_count() > 0 else null
 

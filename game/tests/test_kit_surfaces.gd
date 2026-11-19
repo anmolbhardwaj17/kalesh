@@ -7,6 +7,7 @@ extends RefCounted
 const Modules := preload("res://world/kits/kit_modules.gd")
 const Surf := preload("res://world/kits/kit_surfaces.gd")
 const M := preload("res://world/kits/module_mesh.gd")
+const Finish := preload("res://world/kits/mesh_finish.gd")
 const AssetImages := preload("res://core/asset_images.gd")
 const KITS := ["gali", "bazaar", "hardware", "hotel", "office", "market", "colonnade", "lutyens"]
 
@@ -94,38 +95,16 @@ func test_contact_grime_darkens_the_wall_foot_only() -> void:
 
 
 ## Quads of a mesh as [normal, plane offset, min, max] for the coplanar check.
-static func _quads(mesh: ArrayMesh) -> Array:
-	var out := []
-	var a := mesh.surface_get_arrays(0)
-	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
-	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
-	for q in range(0, v.size(), 4):
-		var lo := v[q].min(v[q + 1]).min(v[q + 2].min(v[q + 3]))
-		var hi := v[q].max(v[q + 1]).max(v[q + 2].max(v[q + 3]))
-		out.append([n[q], n[q].dot(v[q]), lo, hi])
-	return out
-
-
 func test_door_faces_never_share_a_plane() -> void:
 	# (P2-095) two faces in one plane fight for depth: the door posts' inner faces and the reveal sides made a dark wedge
-	# that read as a skewed post (door_gali_haveli); faces of opposite sides of a thin board are allowed
+	# that read as a skewed post (door_gali_haveli); faces of opposite sides of a thin board are allowed. Judged by the
+	# coplanar overlap audit of the mesh finish step (P2-076 round 3), on the mesh as built (cut and welded)
 	for kit: String in KITS:
 		var r: Array = Modules.RECIPES.get(kit, {}).get("gf_door", Modules.DEFAULT["gf_door"])
-		var qs := _quads(Modules.build(str(r[0]), r[1], kit))
+		var mesh := Modules.build(str(r[0]), r[1], kit)
 		var fights := 0
-		for i in qs.size():
-			for j in range(i + 1, qs.size()):
-				var a: Array = qs[i]
-				var b: Array = qs[j]
-				if (a[0] as Vector3).dot(b[0]) < 0.999 or absf(float(a[1]) - float(b[1])) > 0.0005:
-					continue
-				var ov: Vector3 = (a[3] as Vector3).min(b[3]) - (a[2] as Vector3).max(b[2])
-				var axes := [ov.x, ov.y, ov.z]
-				var nn: Vector3 = (a[0] as Vector3).abs()
-				var k := 0 if nn.x > 0.9 else (1 if nn.y > 0.9 else 2)
-				axes.remove_at(k)
-				if axes[0] > 0.01 and axes[1] > 0.01:
-					fights += 1
+		for s: int in Finish.mesh_overlaps(mesh):
+			fights += (Finish.mesh_overlaps(mesh)[s] as Array).size()
 		t.ok(fights == 0, "%s door: no two faces overlap in one plane (%d pairs)" % [kit, fights])
 
 
@@ -146,11 +125,11 @@ func test_shop_piers_and_door_frames_are_shallow() -> void:
 			var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
 			var uv2: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
 			var worst := 0.0
-			for q in range(0, v.size(), 4):
+			for q in v.size():
 				var code := roundi(uv2[q].x)
 				if n[q].z < 0.99 or not code in [M.RENDER, M.BRICK, M.STONE, M.CONCRETE, M.WOOD]:
 					continue
-				var cy := (v[q].y + v[q + 2].y) * 0.5
+				var cy := v[q].y
 				if cy < 0.35 or cy > 2.2 or absf(v[q].x) > M.MODULE_W * 0.5 + 0.01:
 					continue
 				worst = maxf(worst, v[q].z)
