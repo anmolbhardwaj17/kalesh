@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T20:53:23.080Z",
+  "updated": "2026-11-19T20:53:51.025Z",
   "phases": [
     {
       "id": "P0",
@@ -7750,7 +7750,8 @@
         "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason.",
         "Replan RP-35 (2026-11-20): Rashtrapati Bhavan's floating base, Raisina Hill ground and North and South Block moved to P2-276, P2-278, P2-281 and P2-282 (the palace is built and placed, not a far silhouette). P2-166 drops that part from the rewrite of this task.",
         "Owner 2026-11-20 watch list: when Vijay Chowk and Raisina Hill are built, Rashtrapati Bhavan is a built landmark (with North and South Block), not backdrop. Study notes were in P2-278/P2-281 to P2-283 (skipped).",
-        "Owner 2026-11-20 watch list: Parliament House too, at its real place (seen from Vijay Chowk)."
+        "Owner 2026-11-20 watch list: Parliament House too, at its real place (seen from Vijay Chowk).",
+        "Owner 2026-11-20 picks for Raisina and Lutyens: Lodhi Garden and its tombs (RL-04), Lodhi Colony street art, Nawab Market (RL-03) to look like Khan Market. Full list: harness/design/LANDMARKS_BY_DISTRICT.md 'Owner picks'."
       ],
       "created": "2026-11-15T12:30:56.154Z",
       "order": 990,
