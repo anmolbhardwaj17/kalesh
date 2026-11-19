@@ -2294,3 +2294,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:49 [P3-001] model: fable
 - 2026-11-20 03:50 order set: P2-289
 - 2026-11-20 03:50 [P3-001] start (attempt 1): Plan phase P3: life and action systems
+- 2026-11-20 03:50 replan RP-52 from note mmwo43n1p: applied: Fable budget 66; P3 plan on Fable now; P2-161 and P2-162 on Fable
+- 2026-11-20 03:50 mentor message mmwo43n1p handled (triage direction): Yes, safely: Fable budget raised by 12. It plans phase P3 now (life and action systems; planning only, no machine load), and the golden street traffic and people tasks run on Fable in the normal lanes. No extra builder.
