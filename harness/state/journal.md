@@ -2261,3 +2261,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 02:56 mentor message mmwo26xss handled (triage direction): Yes: remake the 3 leads in A-pose, and 8 crowd people. Bittu gets shoulder-length hair in a small man bun; Danny keeps his hair, with a fitted jacket to stop the bulge. Prompts for all 11 are in the terminal; the 3 lead cards on the dashboard are updated too.
 - 2026-11-20 02:58 replan RP-41 from note mmwo2a379: applied: 11 portrait cards with full prompts on the dashboard
 - 2026-11-20 02:58 mentor message mmwo2a379 handled (triage direction): Done: 11 cards in Needs you on the dashboard, each with the full ChatGPT prompt to copy: the 3 leads reopened (A-pose, Bittu man bun, Danny fitted jacket) and 8 new crowd people (batch B-people crowd).
+- 2026-11-20 02:58 replan RP-42 from note mmwo2au7t: applied: decisions.md: the game is set in present-day Delhi
+- 2026-11-20 02:58 mentor message mmwo2au7t handled (triage direction): Yes: present-day Delhi, the mid-2020s, with no year shown on screen. Written down in decisions.md now; the docs only implied it.

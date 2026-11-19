@@ -492,6 +492,18 @@
         "by": "orchestrator",
         "note": "11 portrait cards with full prompts on the dashboard"
       }
+    },
+    {
+      "id": "RP-42",
+      "msg": "mmwo2au7t",
+      "text": "Also regarding the game, I have some doubt. So the story, the life the game will show will be based in which year? Current year only, right?",
+      "at": "2026-11-19T21:28:33.162Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T21:28:33.162Z",
+        "by": "orchestrator",
+        "note": "decisions.md: the game is set in present-day Delhi"
+      }
     }
   ]
 }
