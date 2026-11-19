@@ -2303,3 +2303,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 03:53 [P2-161] deps now: P2-159
 - 2026-11-20 04:04 [P2-275] edited: desc+
 - 2026-11-20 04:05 mentor message mmwo4mnbt handled (triage answer): P3 is the phase after the golden street that turns the city into a game: traffic and signals, crowds, fights, pistol, wanted levels with police, the mission system, save, HUD, menus, cutscenes and subtitles. The planner (Fable run 1 of 3) is writing its task list now; planning only, nothing is built yet.
+- 2026-11-20 04:08 replan RP-54 from note mmwo4semd: applied: signal countdown and stopping added to the P3 traffic plan
+- 2026-11-20 04:08 mentor message mmwo4semd handled (triage direction): Yes. Traffic follows lanes and signals (GAME.md). I added to the P3 plan: a live countdown on the signal heads matching the real phase, cars, buses and autos stopping at red behind the line and going on green, a few bikes and autos jumping red the Delhi way, and police noticing your own red-light jump.
