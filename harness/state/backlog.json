@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T11:55:24.069Z",
+  "updated": "2026-11-19T11:55:57.392Z",
   "phases": [
     {
       "id": "P0",
@@ -8698,14 +8698,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "sonnet",
       "order": 550,
       "type": "tooling",
-      "started": "2026-11-19T11:12:34.659Z"
+      "started": "2026-11-19T11:12:34.659Z",
+      "done": "2026-11-19T11:55:57.371Z",
+      "summary": "studygate.mjs: task.mjs start refuses an area or landmark task whose zone lacks a study, blueprint or target frames (--zone, --force-study); 11 facts files, 66 facts with the CP corrections (289, 299, 342), checks armed after a measured rebake. Self-check: studygate check 11 files 0 bad; npm test 2056 vitest and 253 Godot green; quick 12/13, material_audit load-time flake on a loaded machine (rerun 5757 ms ok). Note: 0 of 21 zones ready today; P2-158 makes PD-01 ready.",
+      "commit": "a4769c44"
     },
     {
       "id": "P2-148",
