@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:49:50.556Z",
+  "updated": "2026-11-19T22:49:53.810Z",
   "phases": [
     {
       "id": "P0",
@@ -9306,7 +9306,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "P3 plan 2026-11-20: the P3 crowd and audio grow from this task: P3-027 (crowd bodies and tiers) and P3-028 (pedestrians) extend its people, P3-039 (audio base) extends its sound bed and audio hook. The pure module of P3-021 (game/ai/ped_brain.gd and the life schedule table) may land first: use it for walking and avoidance if it exists. One people system, one bed system."
+      ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "fable",
       "order": 750,
