@@ -2368,3 +2368,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:21 P3 planned (P3-001): 35 open tasks. Early pure logic, no machine load: P3-016 to P3-021; light slot: P3-022 text, P3-023 cards. All in-city work depends on the golden street gate P2-165; the nav bake P3-024 on P2-213. New to play: proof mission T01 (P3-041). Owner 2026-11-20 signal rule is in P3-020, P3-025 and P3-031.
 - 2026-11-20 04:22 [P3-001] done: P3 planned (Fable run 1): 35 open tasks, build order in four steps, pure-logic cores (traffic decision with Delhi signals and countdown, save and money, police and wanted, combat brain, pedestrian nav, mission framework) can run early; in-city work after P2-165. Signal numbers per the owner's 20 Nov note. plan file harness/state/plan_P3.json.
 - 2026-11-20 04:22 [P3-017] model: opus
+- 2026-11-20 04:22 [P3-018] model: opus
