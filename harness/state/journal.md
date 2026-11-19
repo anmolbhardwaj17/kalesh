@@ -2176,3 +2176,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 19:44 [P2-165] edited: desc+
 - 2026-11-19 19:44 [P2-115] edited: desc+
 - 2026-11-19 19:44 [P2-115] skipped: Owner 2026-11-19: 'are we checking vehicles also, because they are not finalized right now'. Parked until the owner's vehicles are final; P2-161 uses the current models as stand-ins, the judge marks vehicle looks as later. Row in DEFERRED.md.
+- 2026-11-19 19:45 replan RP-28 from note mmwnmrvfg: applied: P2-115 parked; P2-161 no longer waits on it and uses stand-ins; P2-165 marks vehicle looks later
+- 2026-11-19 19:45 mentor message mmwnmrvfg handled (triage direction): Nothing was running on vehicles yet. Planned: P2-115, a parts spec and intake check (wheels at hubs, doors, lights, budgets) run over your 20 models, plus traffic P2-161 waiting on it. Now parked until your vehicles are final; traffic uses current models as stand-ins, and the judge marks vehicle looks as later.
