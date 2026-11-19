@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:44:19.625Z",
+  "updated": "2026-11-19T22:45:28.722Z",
   "phases": [
     {
       "id": "P0",
@@ -9146,7 +9146,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "Stopped by the owner 2026-11-19 ('stop work wherever it can be stopped safely'). Work saved unverified as b12d2543 on task/P2-159-golden-street-build (pushed): buildings, ground, kerbs and materials built, one pilot rebake done (tiles 099142ac9bcd97 in the main checkout), placement layers pass run. Not done: golden views, quick, report, verifier. Resume: continue from that commit.",
@@ -9166,7 +9166,10 @@
           "approach": "Narrow fix: extend the median wall box to the full planned stretch from the real median ends in the map data (not a lat/lon guess), one rebake, reshoot pd01_south_drive and a heading-north view; identify the red cuboids and the buff wall, fix if they are this task's buildings, else name their task.",
           "at": "2026-11-19T20:54:24.955Z"
         }
-      ]
+      ],
+      "done": "2026-11-19T22:45:28.701Z",
+      "summary": "Golden street ground, kerbs, median and materials: Netaji Subhash Marg median as a red-painted wall on a black and white kerb with dusty soil (Street View 06), running PD-U1 to node 1164 from the map's own ends; grey tile fort walk, worn asphalt and soft lines, Chowk red sandstone wall to wall, forecourt flags. Verified: round 2 verifier PASS at 0a9f0527 (south drive and 4 own views show the wall continuous), round 1 rows unchanged; typecheck, test:godot ok, quick 13/13 scenarios with 0 console errors. Street p95 7.9 to 9.4 ms at 677 to 859 draw calls (round 1, quiet); not remeasured (load). Leftovers in P2-275 (Red Fort and Lal Mandir massing at the walk, forecourt kerb, fence, audit items), P2-160 (median trees, litter, signs).",
+      "commit": "15bd925a"
     },
     {
       "id": "P2-160",
