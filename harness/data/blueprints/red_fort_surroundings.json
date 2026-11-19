@@ -1,0 +1,13 @@
+{
+ "_doc": "Blueprint of the drawn area red_fort_surroundings (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks` ([lon, lat] rings). The golden street study of block zone PD-01 (both sides of Netaji Subhash Marg, the section, the stand, the counts) is in one place: harness/data/blueprints/chandni_chowk_main.json `golden` (P2-158); `golden` here only points at it. Inside the fort (PD-S1) is the Act 5 set and has no blocks yet.",
+ "area": "red_fort_surroundings",
+ "evidence": "Golden street study P2-158 (2026-11-19): layout study red_fort_surroundings_layout.md ('Blocks and floors': the fort side of Netaji Subhash Marg is open ground; 'Current build compared' mismatch 1: plain red boxes stand by the road), the owner's Street View frames of October 2025 (01, 06: the east footpath, the iron fence of the Lal Qila ground, open ground behind it) and the Esri satellite of the corridor",
+ "clear": [
+  [[77.2367021, 28.6545794], [77.2368058, 28.6553012], [77.2368992, 28.6559508], [77.2373595, 28.6559508], [77.2372661, 28.6553012], [77.2371624, 28.6545793], [77.2367021, 28.6545794]]
+ ],
+ "_notes": {
+  "clear": "ring 1: the fort side strip of the golden street, from 5 m to 50 m east of the southbound centre line of Netaji Subhash Marg (w44830361.0, x = 0.705 + 0.1267 (y - 4.625) km) and from y 4.620 to 4.772 km (the forecourt edge): the east footpath, the iron fence and the edge of the Lal Qila ground, where no building stands (fact pd01_fort_side_open). Map footprints with their centre or a corner on it leave; the fort, its moat and Lahori Gate stand 150 m and more further east and are not touched."
+ },
+ "blocks": [],
+ "golden": {"zone": "PD-01", "see": "harness/data/blueprints/chandni_chowk_main.json golden (plots F1 to F4, X1, the stand, the section, per100m)"}
+}
