@@ -2350,3 +2350,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:18 [P3-015] moved P3 -> P5, priority 5
 - 2026-11-20 04:19 [P3-011] skipped: P3 plan 2026-11-20: done ahead of time. The owner downloaded the 161 Mixamo clips on 2026-11-14 and P2-072 (done, verifier read the motion) converted them into game/characters/rig/mixamo/<category>.res (12 libraries, combat and pistol among them, listed in game/data/mixamo_clips.json), with the retarget (mixamo.gd for_skeleton), the licence rule (raw FBX stay out of git) and the decisions.md entry of 2026-11-15. What is left, picking and retiming the combat and crowd clips, is inside P3-029 (melee), P3-030 (pistol) and P3-027 (crowd bodies). No new download is asked of the owner.
 - 2026-11-20 04:19 [P3-014] edited: desc+, accept
+- 2026-11-20 04:19 [P3-014] deps now: P3-001, P2-165
