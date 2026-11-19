@@ -300,8 +300,7 @@ func lathe(prof: PackedVector2Array, n: int, smooth := true, phase := 0.0, hard 
 		var dl := (b - a).length()
 		if dl < 1e-6:
 			continue
-		# the profile normal (outward in the radius, along y)
-		# the profile runs up the outside and in over the top (counter-clockwise in radius and height): its outward
+		# the profile normal (outward in the radius, along y): the profile runs up the outside and in over the top (counter-clockwise in radius and height): its outward
 		# normal is to its right, so an inner wall going down faces the axis and a cap going in faces up
 		var pn := Vector2(b.y - a.y, -(b.x - a.x)).normalized()
 		var na := pn
@@ -483,13 +482,12 @@ func slab(outline: PackedVector2Array, z0: float, z1: float, e := 0.0, back := t
 		face([Vector3(a.x, a.y, zi0 + k0 * a.y), Vector3(b.x, b.y, zi0 + k0 * b.y), Vector3(b.x, b.y, zi1 + k1 * b.y), Vector3(a.x, a.y, zi1 + k1 * a.y)], nrm)
 
 
-## A plate of thickness `t` (z0 to z0 + t, in the frame) with real holes: `cells` is a grid of cols x rows cells of
-## size `cell` (x, y) starting at `origin`, and every cell gets the hole `hole(i, j)` returns (points round the
-## cell centre, counter-clockwise, as many as `outer` points; [] for no hole). The solid between the holes is a ring
-## from each cell's outline (`outer` points on the cell square at the hole points' angles) to its hole, both faces, and
-## the hole's inner walls. A jaali screen: real holes at 1 m.
-func pierced(origin: Vector2, cell: Vector2, cols: int, rows: int, z0: float, t: float, hole: Callable) -> void:
+## A plate of thickness `t` (z0 to z0 + t) with real holes (a jaali): a grid of cols x rows cells of size `cell` from
+## `origin`, each cut by `hole(i, j)` (points round the cell centre, counter-clockwise, a multiple of 8 so the corners are
+## covered; [] none) as a ring from the cell square to the hole, both faces, and the hole's walls (`wall_tint`).
+func pierced(origin: Vector2, cell: Vector2, cols: int, rows: int, z0: float, t: float, hole: Callable, wall_tint := Color(0, 0, 0, 0)) -> void:
 	var z1 := z0 + t
+	var face_col := _col
 	for j in rows:
 		for i in cols:
 			var c := origin + Vector2((i + 0.5) * cell.x, (j + 0.5) * cell.y)
@@ -514,13 +512,15 @@ func pierced(origin: Vector2, cell: Vector2, cols: int, rows: int, z0: float, t:
 					var ha := h[k]
 					var hb := h[(k + 1) % m]
 					face([Vector3(a.x, a.y, z), Vector3(b.x, b.y, z), Vector3(hb.x, hb.y, z), Vector3(ha.x, ha.y, z)], nrm)
-			# the hole's walls face its centre
+			# the hole's walls face its centre (`wall_tint`: their own tint, the dust a cut collects)
+			_col = wall_tint if wall_tint.a > 0.0 else face_col
 			for k in m:
 				var ha := h[k]
 				var hb := h[(k + 1) % m]
 				var mid := (ha + hb) * 0.5
 				var nrm2 := Vector3(c.x - mid.x, c.y - mid.y, 0.0).normalized()
 				face([Vector3(ha.x, ha.y, z0), Vector3(hb.x, hb.y, z0), Vector3(hb.x, hb.y, z1), Vector3(ha.x, ha.y, z1)], nrm2)
+			_col = face_col
 
 
 ## A polygon (counter-clockwise) set in by `w` along its corner bisectors (mitred): the same number of points, each

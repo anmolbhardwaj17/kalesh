@@ -49,6 +49,15 @@ uniform float detail = 1.0;
 // and dried splash from the ground (contact_mode 1), z runs from its ledges, bolts and joints (rust on iron, grey on
 // stone and plastic), w the city's grime film (low down, in patches) and the sun's fade on paint and plastic tops
 uniform vec4 age = vec4(0.0);
+// a street prop's marks, each from its cause (P2-155 round 3, the kind's wear recipe in its OPTS; 0: none), heights in
+// metres over its foot: x the top of the kick band (shoes, cart and rickshaw wheels: scuffs and knocked arrises low
+// down), y the top of the salt bloom (water wicks up from the washed paving and dries white on stone and clay), z the
+// middle of the hand band (where hands rest and grip: stone polished dark, paint worn to the primer and the iron),
+// w the height of the tyre rub (black rubber smears where wheels and bumpers brush a low post)
+uniform vec4 marks = vec4(0.0);
+// a carved star on the faces of a block (the Chowk bollard's octagram; P2-155 round 3): x the height of its centre
+// over the foot (0: none), y the half size of each of its two squares, z the half width of the cut line, w its depth
+uniform vec4 carve = vec4(0.0);
 uniform sampler2D cover_field : filter_linear, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 
@@ -245,7 +254,9 @@ void fragment() {
 			vec2 pc = floor(p / 0.12);
 			vec2 pf = fract(p / 0.12) - 0.5 + (vec2(lib_hash(pc + 1.0), lib_hash(pc + 2.0)) - 0.5) * 0.5;
 			float peb = step(0.86, lib_hash(pc + 9.0)) * (1.0 - smoothstep(0.1, 0.22, length(pf))) * near * (1.0 - smoothstep(0.012, 0.035, fp));
-			col = mix(col, vec3(0.2, 0.19, 0.17) * (0.7 + lib_hash(pc + 4.0) * 0.6), peb * 0.7);
+			// (a dark damp soil, a planter's, has grit of its own colour, not pale gravel: P2-155 round 3)
+			vec3 pebc = lib_luma(base) < 0.06 ? base * 1.7 + 0.01 : vec3(0.2, 0.19, 0.17);
+			col = mix(col, pebc * (0.7 + lib_hash(pc + 4.0) * 0.6), peb * 0.7);
 			h = peb * 0.006 + (grain - 0.5) * 0.004 * near;
 		} else if (kd == 7) {
 			// still water: dark and green-brown, slow ripples, scum drifting in streaks; it mirrors the sky
@@ -365,6 +376,58 @@ void fragment() {
 						col = mix(col, vec3(lib_luma(col)) * vec3(1.1, 1.03, 0.96) + 0.012, age.w * 0.3 * sun * (0.6 + 0.4 * big));
 					}
 					r = mix(r, 0.9, film * age.w * 0.4);
+				}
+				if (marks.x > 0.0) {
+					// kicks and knocks: short horizontal scuffs and knocked-off arrises in the band shoes and wheels reach
+					float kb = (1.0 - smoothstep(marks.x * 0.6, marks.x * (0.9 + 0.3 * lib_vn(vec2(pa.x * 2.0, 3.0))), hgt)) * fw;
+					float sc = (1.0 - smoothstep(0.0, 0.06, abs(lib_fbm(vec2(pa.x * 0.7, pa.y * 14.0) + 41.0) - 0.5))) * smoothstep(0.5, 0.75, lib_vn(pa * 3.0 + 19.0));
+					col = mix(col, kd == 4 || kd == 9 ? base2 * 0.9 : col * 1.18 + 0.015, sc * kb * close * 0.7);
+					float knock = lib_edge(n, dist) * kb * smoothstep(0.55, 0.7, lib_vn(pa * 5.0 + 23.0));
+					col = mix(col, col * 1.25 + 0.02, knock * 0.6);
+					h -= (sc * 0.0008 + knock * 0.002) * kb;
+				}
+				if (marks.y > 0.0 && kd != 4) {
+					// salt bloom: a white crust in a ragged tide line under marks.y, thickest just under the line
+					float tl = marks.y * (0.75 + 0.5 * lib_fbm(vec2(pa.x * 0.9, 5.0) + 61.0));
+					float under = 1.0 - smoothstep(tl - 0.03, tl + 0.01, hgt);
+					float crust = under * smoothstep(0.5, 0.78, lib_fbm(pa * 1.6 + 67.0) + smoothstep(tl - 0.1, tl, hgt) * 0.2);
+					col = mix(col, mix(col, vec3(0.6, 0.58, 0.53), 0.75) * (0.85 + 0.25 * grain), crust * 0.4 * (0.6 + 0.4 * close));
+					r = mix(r, 0.97, crust * 0.6);
+					h += crust * 0.0006;
+				}
+				if (marks.z > 0.0) {
+					// the hand band: polished darker on stone, the coat worn through to primer and iron on paint
+					float hb = (1.0 - smoothstep(0.12, 0.3, abs(hgt - marks.z))) * smoothstep(0.35, 0.65, lib_fbm(pa * 0.8 + 83.0));
+					if (kd == 4 || kd == 9) {
+						col = mix(col, mix(base2, vec3(0.05, 0.045, 0.04), 0.6), hb * 0.65);
+						r = mix(r, 0.45, hb);
+						m = mix(m, 0.5, hb * 0.6);
+					} else {
+						col = mix(col, col * 0.78, hb * 0.5);
+						r = mix(r, 0.55, hb * 0.7);
+					}
+				}
+				if (marks.w > 0.0) {
+					// tyre rub: black rubber smears in a band at wheel height, on the faces turned to the traffic
+					float tb = (1.0 - smoothstep(0.04, 0.1, abs(hgt - marks.w))) * fw;
+					float rub = tb * smoothstep(0.55, 0.8, lib_fbm(vec2(pa.x * 1.2, pa.y * 6.0) + 97.0));
+					col = mix(col, LIB_GRIME * 1.4, rub * 0.75);
+					r = mix(r, 0.6, rub);
+				}
+				if (carve.x > 0.0 && fw > 0.5 && hgt < carve.x + carve.y * 1.5) {
+					// the carved octagram (two squares, one turned 45 degrees) and its inner line, cut into each face
+					vec2 q = vec2(abs(v_nl.x) > abs(v_nl.z) ? v_l.z : v_l.x, v_l.y - carve.x);
+					vec2 q2 = vec2(q.x + q.y, q.y - q.x) * 0.70710678;
+					vec2 b1 = abs(q) - vec2(carve.y);
+					vec2 b2 = abs(q2) - vec2(carve.y);
+					float sd = min(length(max(b1, 0.0)) + min(max(b1.x, b1.y), 0.0), length(max(b2, 0.0)) + min(max(b2.x, b2.y), 0.0));
+					float fwq = max(fwm, 1e-4);
+					float cut = 1.0 - smoothstep(carve.z - fwq, carve.z + fwq, abs(sd));
+					cut = max(cut, (1.0 - smoothstep(carve.z * 0.7 - fwq, carve.z * 0.7 + fwq, abs(sd + carve.y * 0.22))) * 0.85);
+					// the floor of the cut is in shade and holds dust; its lower lip catches the light
+					col = mix(col, col * 0.42 + LIB_DUST * 0.12, cut * 0.85);
+					r = mix(r, 0.98, cut);
+					h -= cut * carve.w;
 				}
 			}
 			r = clamp(r + contact * 0.06 + jm * 0.05, 0.05, 1.0);

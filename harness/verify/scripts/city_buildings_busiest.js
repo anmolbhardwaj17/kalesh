@@ -123,7 +123,8 @@ for (const p of poses) {
   const gpuCost = gpuStats ? gpuStats.ms : null;
   const ms = gpuCost ?? cost;
   const refs = [refBefore, refAfter].filter((v) => v > 0);
-  const win = PW.verdict({ loads, refMs: refs.length ? Math.max(...refs) : null });
+  const st = gpuStats ?? stats;
+  const win = PW.verdict({ loads, refMs: refs.length ? Math.max(...refs) : null, spread: st?.spread ?? null, minMs: st?.min ?? null, budget: BUDGET });
   const winRec = { ...win, costMs: ms, budgetMs: BUDGET, spread: (gpuStats ?? stats)?.spread ?? null, loadStart: quiet.loadStart, waitedMs: quiet.waitedMs, forced: quiet.forced, refBefore, refAfter, costShareOfRef: ms != null && win.refMs ? Math.round((ms / win.refMs) * 10000) / 10000 : null };
   out.perfWindow.poses[p.id] = winRec;
   if (!win.clean) out.perfWindow.clean = false;

@@ -9,7 +9,7 @@
 //   candidate    passes its spec; no passing score from the independent judge yet.
 //   approved     passes its spec and holds a passing score that is verified (independent judge, P2-137). Until P2-137
 //                lands every score is unverified, so nothing is approved.
-import { countedPass, meetsBar, scorerOf, counts } from '../../tools/reality/scores.mjs';
+import { countedPass, meetsBar, scorerOf, counts, VIEW_CLASSES, barOf } from '../../tools/reality/scores.mjs';
 
 export const SOURCES = ['code_parametric', 'code_model', 'cc0_library', 'ai_3d', 'owner_upload', 'none'];
 export const SOURCE_TEXT = {
@@ -230,10 +230,11 @@ export function currentSource(e, cls, { vehicleSet = null, manifest = null } = {
 }
 
 /** The score of a kind from harness/data/reality_scores.json (P2-137): verified only when its scorer is independent
- * (critic, judge, owner); pass is the counted pass, so a builder self score that meets the bar is never a pass. */
-export function scoreOf(rec) {
+ * (critic, judge, owner); pass is the counted pass, so a builder self score that meets the bar is never a pass. The
+ * bar is the one of the kind's view class (`view`: road 7.5, walk-up 8; owner 2026-11-19). */
+export function scoreOf(rec, view = null) {
   if (!rec || rec.average == null) return null;
-  return { average: rec.average, pass: countedPass(rec), meets: meetsBar(rec), scorer: scorerOf(rec), by: rec.by || null, date: rec.date || null, task: rec.task || null, verified: counts(rec), from: 'harness/data/reality_scores.json' };
+  return { average: rec.average, bar: barOf(view).average, pass: countedPass(rec, view), meets: meetsBar(rec, view), scorer: scorerOf(rec), by: rec.by || null, date: rec.date || null, task: rec.task || null, verified: counts(rec), from: 'harness/data/reality_scores.json' };
 }
 
 /** Does a kind's measured mesh meet its spec? { ok, problems }. Unmeasured is not ok. */
@@ -301,9 +302,10 @@ export function entryFromCatalog(e, { scores = new Map(), vehicleSet = null, man
     measured: null,
     breakable: c.breakable,
     breakPlan: c.breakPlan,
-    score: scoreOf(scores.get(e.id)),
+    score: scoreOf(scores.get(e.id), prev?.view),
   };
   if (prev) {
+    if (prev.view) k.view = prev.view; // the view class (road or walkup) is set by hand and survives a sync
     k.measured = prev.measured ?? null;
     if (prev.intake) k.intake = prev.intake; // P2-150: the last passing intake (tools/assets/intake.mjs) survives a sync
     if (prev.plan) k.plan = prev.plan; // P2-154: the planned source of a set kind (asset_plan_lib.mjs) survives a sync
@@ -322,7 +324,7 @@ export function buildLibrary(catalog, { scores = { objects: [] }, vehicleSet = n
   const ids = new Set(kinds.map((k) => k.id));
   for (const p of previous?.kinds || []) {
     if (ids.has(p.id)) continue;
-    const kept = { ...p, ...(p.origin === 'catalog' ? { inCatalog: false } : {}), score: p.origin === 'added' ? (scoreOf(sc.get(p.id)) || p.score || null) : p.score };
+    const kept = { ...p, ...(p.origin === 'catalog' ? { inCatalog: false } : {}), score: p.origin === 'added' ? (scoreOf(sc.get(p.id), p.view) || p.score || null) : p.score };
     kinds.push(withState(kept, materialIds));
   }
   return {
@@ -379,6 +381,7 @@ export function kindProblems(k, { materialIds = null } = {}) {
     if (!Array.isArray(parts) || !parts.length) at('breakable without a break plan');
     else for (const q of parts) if (!q.name || !COLLISIONS.includes(q.collision) || q.collision === 'none' || !(q.massKg > 0) || !(q.strength > 0)) at(`break part ${q.name || '?'} needs a name, a collision shape, mass and strength`);
   }
+  if (k.view !== undefined && !VIEW_CLASSES.includes(k.view)) at(`view class ${k.view}: one of ${VIEW_CLASSES.join(', ')} (how close the player gets; decisions.md 2026-11-19)`);
   if (k.score) {
     if (typeof k.score.average !== 'number' || typeof k.score.pass !== 'boolean' || !k.score.scorer) at('score needs average, pass and scorer');
     if (k.score.verified && (/self/i.test(k.score.scorer) || k.score.scorer === 'builder')) at('a self score cannot be verified');
@@ -463,7 +466,9 @@ export function setKind(lib, id, o, { materialIds = null } = {}) {
   const i = (lib.kinds || []).findIndex((k) => k.id === id);
   if (i < 0) throw new Error(`${id} is not in the library`);
   const k = { ...lib.kinds[i], manual: true };
-  for (const [f, v] of Object.entries({ class: o.class, source: o.source, licence: o.licence, sourceUrl: o.url, files: o.files, note: o.note })) if (v !== undefined) k[f] = v;
+  for (const [f, v] of Object.entries({ class: o.class, source: o.source, licence: o.licence, sourceUrl: o.url, files: o.files, note: o.note, view: o.view })) if (v !== undefined) k[f] = v;
+  // the score is read again under the class's bar (scores: the reality scores data, when the caller has it)
+  if (o.view !== undefined && o.scores) k.score = scoreOf((o.scores.objects || []).find((r) => r.id === id), k.view) || k.score;
   if (o.class && k.spec && o.class !== 'parametric' && k.spec.scaleRange === null) k.spec = { ...k.spec, scaleRange: [0.95, 1.05], pivot: 'base centre, on the ground' };
   const next = withState(k, materialIds);
   const probs = kindProblems(next, { materialIds });

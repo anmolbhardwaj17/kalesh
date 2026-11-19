@@ -10,11 +10,11 @@
   "files": [
     "game/assets/library/cc_bollard_octagonal/cc_bollard_octagonal.glb"
   ],
-  "sha256": "fc8799955483825561415af1be9f145b01453893b19575379efd2e25e2aa4b14",
+  "sha256": "c47c71b3ac7dffb72739573f6a53f320986e821618ae2523f78ed89554b081e8",
   "measured": {
     "tris": [
-      392,
-      124,
+      204,
+      156,
       40
     ],
     "texelDensity": "procedural",
@@ -24,6 +24,6 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-18T22:51:37.443Z",
+  "date": "2026-11-19T00:55:18.894Z",
   "report": "harness/reports/intake/cc_bollard_octagonal.json"
 }

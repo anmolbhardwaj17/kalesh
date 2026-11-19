@@ -1,5 +1,5 @@
 {
- "_doc": "The props test street (P2-155, game/scenes/props/props_street.gd builds it; harness/verify/scripts/props_street.js shoots it; tools/assets/props_jobs.mjs makes its camera jobs from this file). A Chowk walk of red sandstone flags raised 15 cm on a sandstone kerb, a road south of it, a fort-side sandstone precinct wall north of it, open ground round it. One of each library kind stands on the walk 3 m back from the kerb, its front (-Z of the kind) turned to the road (yaw 180: facing +Z, south, into the afternoon sun), the kit reference figure (1.74 m) beside it. Metres: x east, z south, y up; `at` is [x, z] on the walk top, `size` [width, height] frames the shots. `closeLook` (optional): the height the close view looks at (a board or a lantern overhead).",
+ "_doc": "The props test street (P2-155, game/scenes/props/props_street.gd builds it; harness/verify/scripts/props_street.js shoots it; tools/assets/props_jobs.mjs makes its camera jobs from this file). A Chowk walk of red sandstone flags raised 15 cm on a sandstone kerb, a road south of it, a fort-side sandstone precinct wall north of it, open ground round it. One of each library kind stands on the walk 3 m back from the kerb, its front (-Z of the kind) turned to the road (yaw 180: facing +Z, south, into the afternoon sun), the kit reference figure (1.74 m) beside it. Metres: x east, z south, y up; `at` is [x, z] on the walk top, `size` [width, height] frames the shots. `closeLook` (optional): the height the close view looks at (a board overhead). `head` (optional, a lamp): the height of its head; the close view then frames the foot at 1.5 to 3 m and a second close view (`close_head`) frames the head from 2.5 m at its own height.",
  "walk": {
   "top": 0.15,
   "z": [
@@ -122,7 +122,7 @@
     1.9,
     4.5
    ],
-   "closeLook": 3.3
+   "head": 3.75
   },
   {
    "id": "cc_kiosk_sandstone",
@@ -194,7 +194,8 @@
    "size": [
     3.6,
     9.4
-   ]
+   ],
+   "head": 9.0
   },
   {
    "id": "wall_railing",

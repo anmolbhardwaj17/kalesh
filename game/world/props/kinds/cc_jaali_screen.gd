@@ -1,19 +1,27 @@
 ## Red sandstone jaali screen of the Chowk (P2-155, plan PD-01 no. 2; owner photo 05, 2026-11-14): a pierced stone
 ## lattice 1.06 by 0.82 m and 7 cm thick between two posts with caps, a top rail with a small moulding, a bottom rail
-## and a plinth block; 1.3 m wide and 1.25 m tall in all. The lattice is cut as real holes at level 0 (a four point
-## star and an octagon in turn, the geometric jaali of the Chowk screens), diamonds at level 1, solid past 60 m. The
-## Chowk's sandstone as the bollards (kit_stone tinted), chamfered arrises, the library's edge wear and foot grime.
+## and a plinth block; 1.3 m wide and 1.25 m tall in all. The lattice is cut as real holes at level 0: a floral scroll
+## (round 3, owner photo 05: the Chowk screens are organic, not geometric), each cell a curling quatrefoil whose petals
+## bend one way, so the stone between them reads as curving tendrils, mirrored about the panel's middle;
+## diamonds at level 1, solid past 60 m. The Chowk's sandstone as the bollards (kit_stone tinted), chamfered arrises,
+## dust in the cuts (the hole walls' tint), salt bloom and knocks on the plinth, the library's edge wear and foot grime.
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [22.0, 60.0, 150.0]
 const SHADOW := [true, true, false]
-const OPTS := {"kit_stone": {"piece": [3.0, 3.0], "wear": 0.55, "contact": 1, "age": [3.0, 0.25, 0.6, 0.6]}}
+const OPTS := {"kit_stone": {"piece": [3.0, 3.0], "joint": 0.0005, "wear": 0.55, "contact": 1, "age": [3.0, 0.25, 0.6, 0.6],
+	# its wear recipe (round 3): feet and brooms knock the plinth to 0.18 m, salt blooms on it to 0.15 m
+	"marks": [0.18, 0.15, 0.0, 0.0]}}
 const COLLISION := {"shape": "box", "size": [1.3, 1.25, 0.22], "centre": [0.0, 0.625, 0.0]}
 const STONE := Color("#a96752")
-const COLS := 6
-const ROWS := 4
+## The cut walls: the same stone greyed by the dust that settles in a jaali's holes.
+const DUSTY := Color("#8f6e60")
+## Points round each leaf hole (level 0): a multiple of 8, so the cell's corners are among the ring's points.
+const LEAF_N := 24
+const COLS := 4
+const ROWS := 3
 const X0 := -0.53
 const X1 := 0.53
 const Y0 := 0.24
@@ -46,15 +54,19 @@ static func build(lod: int) -> PM:
 				var a := PI * 0.5 * k
 				out.append(c + Vector2(cos(a) * cell.x * 0.36, sin(a) * cell.y * 0.36))
 			return out
-		# a four point star and an octagon in turn (both eight points, so every cell has the same ring)
-		var starry := (i + j) % 2 == 0
-		for k in 8:
-			var a := PI * 0.25 * k
-			var r := 0.4 if k % 2 == 0 else 0.2
-			if not starry:
-				a += PI / 8.0
-				r = 0.3
-			out.append(c + Vector2(cos(a) * cell.x * r, sin(a) * cell.y * r))
+		# a curling quatrefoil (a polar outline round the cell's middle, so the cut stays one simple hole): four petals
+		# that reach the cell's edges, each bent the same way (the phase warp), so the stone left between the cells runs
+		# as thin curving tendrils round fat knots at the corners; the right half turns the other way (mirrored, as a
+		# carver lays out a panel), alternate rows turn back (the scroll)
+		var mirror := i >= COLS / 2
+		var turn := (-1.0 if mirror else 1.0) * (1.0 if j % 2 == 0 else -1.0)
+		for k in LEAF_N:
+			var th := TAU * float(k) / LEAF_N
+			var w := 4.0 * th
+			var petal := pow(0.5 + 0.5 * cos(w + turn * 0.9 * sin(w)), 1.4)
+			var r := minf(0.27 + 0.2 * petal, 0.47)
+			out.append(c + Vector2(cos(th) * cell.x * r, sin(th) * cell.y * r))
 		return out
-	m.pierced(Vector2(X0, Y0), cell, COLS, ROWS, -T * 0.5, T, hole)
+	m.pierced(Vector2(X0, Y0), cell, COLS, ROWS, -T * 0.5, T, hole, DUSTY if lod == 0 else Color(0, 0, 0, 0))
 	return m
+

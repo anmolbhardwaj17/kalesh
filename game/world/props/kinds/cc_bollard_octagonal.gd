@@ -1,54 +1,64 @@
 ## Chandni Chowk carved sandstone bollard (P2-155, plan PD-01 no. 1; owner photos 05 and 07, 2026-11-14 and 18): a
-## square block 0.30 m with stop chamfers (the little triangles at its top corners turn it into an octagon), an
-## incised eight point star on each face (the dark carved line, 1.5 mm proud of the face so it reads at 1 m without
-## a texture), three octagonal rings with grooves between them and a round cap with a soft edge; 0.75 m tall. Red
-## sandstone of the Chowk (kit_stone tinted: the dusty salmon red of the photos, not the darker fort stone); the
-## library surface gives edge wear, dust on the cap and grime at the foot (contact by the mesh height).
+## square block 0.30 m with tall stop chamfers (the pointed triangles at its top corners turn it into an octagon), an
+## octagram cut into each face (two squares, one turned 45 degrees, and an inner line: the library surface's `carve`,
+## a cut line in shade with depth, inside the small prop budget), three chamfered octagonal tiers stepping in, the top
+## one flat; 0.75 m tall. Red sandstone of the Chowk (kit_stone tinted: the dusty salmon red of the photos, not the
+## darker fort stone); the library surface gives edge wear, dust on the tops, grime at the foot and the kind's marks.
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [14.0, 40.0, 110.0]
 const SHADOW := [true, true, false]
-const OPTS := {"kit_stone": {"piece": [3.0, 3.0], "wear": 0.55, "contact": 1, "age": [3.0, 0.28, 0.55, 0.6]}}
+const OPTS := {"kit_stone": {"piece": [3.0, 3.0], "joint": 0.0005, "wear": 0.55, "contact": 1, "age": [3.0, 0.28, 0.55, 0.6],
+	# its wear recipe (round 3): kicks and rickshaw wheels knock the block's arrises to 0.3 m, salt blooms white to
+	# 0.2 m where the washed paving's water wicks up, the top tier is polished dark by hands and by people sitting on
+	# it; the star is cut into each face of the block (two squares, the outer line and an inner one)
+	"marks": [0.3, 0.16, 0.68, 0.0], "carve": [0.17, 0.074, 0.0035, 0.004]}}
 const COLLISION := {"shape": "capsule", "radius": 0.17, "height": 0.75}
-## The Chowk's sandstone (sRGB, as drawn) and the carved line.
+## The Chowk's sandstone (sRGB, as drawn).
 const STONE := Color("#a96752")
-const LINE := Color("#5a3026")
 const W := 0.15
 const H := 0.75
+## The octagonal tiers over the block (owner photo 05): each a drum with a 45 degree chamfer round its top, a crisp
+## step in under the next, the top tier flat with its own chamfer. [apothem, foot, top of the face, chamfer] in metres.
+const TIERS := [[0.15, 0.45, 0.52, 0.024], [0.145, 0.548, 0.615, 0.024], [0.14, 0.643, 0.712, 0.026]]
 
 
 static func build(lod: int) -> PM:
 	var m := PM.new()
 	m.use("kit_stone", STONE)
 	var n := W * tan(deg_to_rad(22.5))
+	var k := 1.0 / cos(deg_to_rad(22.5))
 	if lod < 2:
-		_block(m, n, 0.33, 0.40)
-
-	# the octagonal rings (apothem W + 5 mm) with grooves between them, then the round cap
-	var r := (W + 0.005) / cos(deg_to_rad(22.5))
-	var g := (W - 0.01) / cos(deg_to_rad(22.5))
-	var o := W / cos(deg_to_rad(22.5))
-	if lod == 0:
-		# (V grooves: a groove's floor is a crease, not a band, so the rings stay inside the small prop budget)
-		m.lathe(PackedVector2Array([Vector2(o, 0.45), Vector2(r, 0.456), Vector2(r, 0.51), Vector2(g, 0.527), Vector2(r, 0.544),
-			Vector2(r, 0.594), Vector2(g, 0.611), Vector2(r, 0.628), Vector2(r, 0.672), Vector2(0.125, 0.68)]), 8, false, deg_to_rad(22.5))
-		m.lathe(PackedVector2Array([Vector2(0.125, 0.68), Vector2(0.158, 0.688), Vector2(0.163, 0.722), Vector2(0.152, 0.745), Vector2(0.0, H)]), 12, true)
-	elif lod == 1:
-		m.lathe(PackedVector2Array([Vector2(o, 0.45), Vector2(r, 0.456), Vector2(r, 0.672), Vector2(0.125, 0.68)]), 8, false, deg_to_rad(22.5))
-		m.lathe(PackedVector2Array([Vector2(0.125, 0.68), Vector2(0.16, 0.7), Vector2(0.155, 0.742), Vector2(0.0, H)]), 8, true)
-	else:
-		m.lathe(PackedVector2Array([Vector2(o, 0.0), Vector2(o, 0.66), Vector2(0.16, 0.7), Vector2(0.0, H)]), 8, false, deg_to_rad(22.5))
-	if lod == 0:
-		# the carved star on each face of the block
-		m.tint(LINE)
-		var outer := PM.star(8, 0.105, 0.105 * 0.765)
-		var inner := PM.inset(outer, 0.009)
-		for d: Vector3 in [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT]:
-			m.push(PM.on_face(d, d * (W + 0.0015) + Vector3(0, 0.17, 0)))
-			m.band(outer, inner)
-			m.pop()
+		_block(m, n, 0.31, 0.43)
+	if lod == 2:
+		m.lathe(PackedVector2Array([Vector2(W * k, 0.0), Vector2(W * k, 0.69), Vector2(0.12 * k, H), Vector2(0.0, H)]), 8, false, deg_to_rad(22.5))
+		return m
+	# the tiers: a vertical octagon face, the chamfer in, and (level 0) a small bevel out under the next tier; level 1
+	# (14 to 40 m) cuts each step to a V and the top to a low cap, inside the small prop budget
+	var prof := PackedVector2Array()
+	if lod == 1:
+		for i in TIERS.size():
+			var t: Array = TIERS[i]
+			prof.append(Vector2(float(t[0]) * k, float(t[1]) + (0.022 if i > 0 else 0.0)))
+			prof.append(Vector2(float(t[0]) * k, t[2]))
+			if i < TIERS.size() - 1:
+				prof.append(Vector2((float(t[0]) - float(t[3])) * k, float(t[2]) + float(t[3])))
+		prof.append(Vector2(0.0, H))
+		m.lathe(prof, 8, false, deg_to_rad(22.5))
+		return m
+	for i in TIERS.size():
+		var t: Array = TIERS[i]
+		var a: float = t[0]
+		var c: float = t[3]
+		if i > 0 and lod == 0:
+			prof.append(Vector2((a - 0.006) * k, t[1]))
+		prof.append(Vector2(a * k, t[1] + (0.004 if i > 0 and lod == 0 else 0.0)))
+		prof.append(Vector2(a * k, t[2]))
+		prof.append(Vector2((a - c) * k, t[2] + c))
+	prof.append(Vector2(0.0, H))
+	m.lathe(prof, 8, false, deg_to_rad(22.5))
 	return m
 
 

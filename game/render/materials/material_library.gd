@@ -5,7 +5,8 @@
 ##   Lib.surface(id, opts)   a material of the general library shader (lib_surface.gdshader: concrete, pavers, stone,
 ##                           plaster, painted and bare metal, earth, water, wood, plastic), shared per id and options.
 ##                           For props and kits: `Lib.surface("metal_painted")` tints by vertex colour;
-##                           opts {tone: Color (sRGB, as drawn), tone2, wear, contact, piece: Vector2, cull: false, age: [scale, splash m, runs, grime]}.
+##                           opts {tone: Color (sRGB, as drawn), tone2, wear, contact, piece: Vector2, cull: false, age: [scale, splash m, runs, grime],
+##                           marks: [kick band m, salt line m, hand band m, tyre rub m], carve: [star centre m, half size, line, depth]}.
 ##   Lib.tile(name, cover)   the id of a bake tile material (road, footpath, wall, ...): the look gives the tile
 ##                           stand-in that material (stylised_b.gd material_for).
 ##   Lib.tag(material, id)   marks a material some other shader family made (roads, facades, tunnels) with its id;
@@ -127,6 +128,10 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	# a street prop's age (lib_surface.gdshader `age`: wear scale, splash height, runs, grime; P2-155 round 2)
 	var ag: Variant = opts.get("age", s.get("age", [0.0, 0.0, 0.0, 0.0]))
 	m.set_shader_parameter("age", ag if ag is Vector4 else Vector4(float(ag[0]), float(ag[1]), float(ag[2]), float(ag[3])))
+	# its marks and a carved star (`marks`: kick band, salt line, hand band, tyre rub; `carve`: P2-155 round 3)
+	for u: String in ["marks", "carve"]:
+		var v: Variant = opts.get(u, s.get(u, [0.0, 0.0, 0.0, 0.0]))
+		m.set_shader_parameter(u, v if v is Vector4 else Vector4(float(v[0]), float(v[1]), float(v[2]), float(v[3])))
 	m.set_shader_parameter("detail", _detail)
 	_apply_cover(m)
 	_cache[key] = m

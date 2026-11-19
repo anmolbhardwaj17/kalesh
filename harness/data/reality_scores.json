@@ -346,7 +346,8 @@
             "game": 3
           }
         }
-      ]
+      ],
+      "view": "road"
     },
     {
       "id": "plot_bench",
@@ -853,10 +854,10 @@
         "game": "7.8. Next: flat bar tops, plinth coping and relief, dust at the foot"
       },
       "average": 7.75,
-      "meets": false,
-      "pass": false,
+      "meets": true,
+      "pass": true,
       "notes": "7.8. Next: flat bar tops, plinth coping and relief, dust at the foot",
-      "status": "redo",
+      "status": "ok",
       "round": 3,
       "history": [
         {
@@ -893,7 +894,8 @@
             "game": 5
           }
         }
-      ]
+      ],
+      "view": "road"
     },
     {
       "id": "wall_chain",
@@ -1145,10 +1147,10 @@
         "game": "7.7. Close board frames the pole shaft only: ask for a head close shot. Next: head with LED bar, rust at the base"
       },
       "average": 7.69,
-      "meets": false,
-      "pass": false,
+      "meets": true,
+      "pass": true,
       "notes": "7.7. Close board frames the pole shaft only: ask for a head close shot. Next: head with LED bar, rust at the base",
-      "status": "redo",
+      "status": "ok",
       "round": 2,
       "history": [
         {
@@ -1168,7 +1170,8 @@
             "game": 5
           }
         }
-      ]
+      ],
+      "view": "road"
     },
     {
       "id": "kit_shop",
@@ -2019,12 +2022,13 @@
         "game": "Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes"
       },
       "average": 7.56,
-      "meets": false,
-      "pass": false,
+      "meets": true,
+      "pass": true,
       "notes": "Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes",
-      "status": "redo",
+      "status": "ok",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "road"
     },
     {
       "id": "bollard_striped",
@@ -2066,12 +2070,13 @@
         "game": "7.6. Close but under 8. Next: lower cap curve, second ring, dirt at the foot"
       },
       "average": 7.63,
-      "meets": false,
-      "pass": false,
+      "meets": true,
+      "pass": true,
       "notes": "7.6. Close but under 8. Next: lower cap curve, second ring, dirt at the foot",
-      "status": "redo",
+      "status": "ok",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "road"
     },
     {
       "id": "cc_bollard_octagonal",
@@ -2118,7 +2123,8 @@
       "notes": "Next source: model the octagon chamfers and corner tips as real geometry and use a normal map for the star, from owner photo 05",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "walkup"
     },
     {
       "id": "cc_jaali_screen",
@@ -2164,7 +2170,8 @@
       "notes": "Next source: a floral jaali alpha cut from photo 05 as the mesh pattern; add dust and chips",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "walkup"
     },
     {
       "id": "cc_kiosk_sandstone",
@@ -2211,7 +2218,8 @@
       "notes": "PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes",
       "status": "ok",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "walkup"
     },
     {
       "id": "cc_lamp_heritage",
@@ -2258,7 +2266,8 @@
       "notes": "The close board frames the sky and shows no base, so the foot was judged on the sheet. Next: lantern shape from photo 02, base casting, paint wear",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "walkup"
     },
     {
       "id": "cc_median_fence",
@@ -2305,7 +2314,8 @@
       "notes": "PASS 8.0. Polish: darker soil and dust on the kerb, denser shrubs inside",
       "status": "ok",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "road"
     },
     {
       "id": "cc_planter_terracotta",
@@ -2352,7 +2362,8 @@
       "notes": "7.7. Next: salt bloom and chips on the rim, darker soil with litter",
       "status": "redo",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "walkup"
     },
     {
       "id": "road_bollard",
@@ -2393,12 +2404,13 @@
         "game": "the reference photo does not show this bollard, so Delhi match is weak"
       },
       "average": 7.5,
-      "meets": false,
-      "pass": false,
+      "meets": true,
+      "pass": true,
       "notes": "7.5. Next: a dated photo of a real steel bollard",
-      "status": "redo",
+      "status": "ok",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "road"
     },
     {
       "id": "road_sign",
@@ -2444,7 +2456,8 @@
       "notes": "PASS 8.3",
       "status": "ok",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "walkup"
     },
     {
       "id": "veg_median_shrub",
@@ -2485,12 +2498,13 @@
         "game": "a plain bed shape, not the netted garden of the photo"
       },
       "average": 7.56,
-      "meets": false,
-      "pass": false,
+      "meets": true,
+      "pass": true,
       "notes": "7.6. Next: denser, irregular mass, darker leaf, fill the bed",
-      "status": "redo",
+      "status": "ok",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "road"
     },
     {
       "id": "veg_planter_sapling",
@@ -2537,7 +2551,8 @@
       "notes": "PASS 8.0",
       "status": "ok",
       "round": 1,
-      "history": []
+      "history": [],
+      "view": "walkup"
     }
   ]
 }

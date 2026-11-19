@@ -71,7 +71,7 @@
 <body>
 <header>
   <h1>Props: real vs game</h1>
-  <div class="sub">Every object the game draws, next to dated photos of the real thing, with its score (8 lines, pass at 8 average and no line under 6) and who gave it. Only a critic, the look judge or Anmol can pass an object; a builder's self score shows as unverified and never counts. Mark redo with a note and a builder task follows. Each card also shows the asset library line: where the mesh comes from, its licence and its state (placeholder: below its spec or the judge; candidate: meets its spec; approved: spec and an independent passing score).</div>
+  <div class="sub">Every object the game draws, next to dated photos of the real thing, with its score (8 lines; pass at an average of 8 for a kind the player walks up to, 7.5 for a kind seen mostly from the road, and no line under 6 for both) and who gave it. Only a critic, the look judge or Anmol can pass an object; a builder's self score shows as unverified and never counts. Mark redo with a note and a builder task follows. Each card also shows the asset library line: where the mesh comes from, its licence and its state (placeholder: below its spec or the judge; candidate: meets its spec; approved: spec and an independent passing score).</div>
   <div class="cov" id="cov"></div>
   <div class="bar">
     <select id="fStatus"><option value="">All statuses</option><option value="redo">Redo</option><option value="unverified">Unverified (self score meets the bar)</option><option value="in_progress">In progress</option><option value="not_scored">Not scored</option><option value="ok">OK</option><option value="missing">Missing in game</option></select>
@@ -120,7 +120,7 @@ function intakeDetail(x) {
 }
 const KIND_TEXT = { street_prop: 'Street props', plot_edge: 'Walls and fences', vehicle: 'Vehicles', kit_module: 'Facade modules', kit_piece: 'Facade pieces', sign: 'Signs', goods: 'Shop goods', infra: 'Bridges, flyovers, tunnels', street_light: 'Street lights', road_furniture: 'Road furniture', vegetation: 'Trees and plants', landmark: 'Landmarks', character: 'Characters', surface: 'Surfaces' };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const VIEW = (f) => { const m = /__([a-z0-9]+)(_night)?\.png$/.exec(f) || []; const v = { front: 'front', q3: 'three quarter', close: 'close', d2: '2 m', d15: '15 m', d60: '60 m' }[m[1]] || m[1]; return (m[2] ? 'night ' : 'day ') + v; };
+const VIEW = (f) => { const m = /__([a-z0-9_]+?)(_night)?\.png$/.exec(f) || []; const v = { front: 'front', q3: 'three quarter', close: 'close', close_head: 'close, head', d2: '2 m', d15: '15 m', d60: '60 m' }[m[1]] || m[1]; return (m[2] ? 'night ' : 'day ') + v; };
 let data = null;
 const CHANGE_TEXT = { score: 'new score', shots: 'new game shots', sheet: 'new sheet', library: 'asset library entry', intake: 'intake report', note: 'redo or note' };
 function ago(iso) {
@@ -172,7 +172,7 @@ function card(x) {
     const reqs = x.requests.map((q) => `<div class="req">${esc(q.ts.slice(0, 16).replace('T', ' '))} ${q.kind === 'note' ? 'note' : q.kind === 'score' ? `your score ${esc(q.average)}` : q.done ? 'redo (closed' + (q.task ? ', ' + esc(q.task) : '') + ')' : 'redo asked'}: ${esc(q.note || '(no note)')}</div>`).join('');
     html += `<div class="detail"><div>
       <div class="lines">${lines}</div>
-      ${x.score ? `<div class="note">${esc(x.score.notes || '')}</div><div class="sub">Scorer: ${esc(SCORER_TEXT[x.score.scorer] || x.score.scorer || '')}${x.score.verified ? ' (counts)' : ' (unverified self score: it never passes the object)'}. ${esc(x.score.by || '')}, ${esc(x.score.date || '')}, round ${x.score.round}${x.score.extra ? `. Also: ${Object.entries(x.score.extra).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(', ')}` : ''}</div>` : ''}
+      ${x.score ? `<div class="note">${esc(x.score.notes || '')}</div><div class="sub">Bar: ${x.score.view === 'road' ? 'seen from the road, pass at 7.5' : x.score.view === 'walkup' ? 'walked up to, pass at 8' : 'pass at 8'}, no line under 6. Scorer: ${esc(SCORER_TEXT[x.score.scorer] || x.score.scorer || '')}${x.score.verified ? ' (counts)' : ' (unverified self score: it never passes the object)'}. ${esc(x.score.by || '')}, ${esc(x.score.date || '')}, round ${x.score.round}${x.score.extra ? `. Also: ${Object.entries(x.score.extra).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(', ')}` : ''}</div>` : ''}
       ${x.sheet ? `<p><a href="/reality/${esc(x.sheet)}" target="_blank" rel="noopener">Open the full sheet</a></p>` : x.otherSheet ? `<p><a href="${esc(x.otherSheet)}" target="_blank" rel="noopener">Open the full sheet</a></p>` : ''}
       ${x.lib ? `<p class="sub">Asset library: ${esc(LIB_TEXT[x.lib.state] || x.lib.state)} because ${esc(x.lib.stateReason.join('; '))}. Budget ${esc(x.lib.budget || '')}${x.lib.tris ? ` (${x.lib.tris.join(' / ')} triangles by LOD)` : ''}${x.lib.breakable ? ', breakable (draft break plan)' : ''}${x.lib.files.length ? `. Files: ${x.lib.files.map((f) => `<code>${esc(f)}</code>`).join(', ')}` : ''}.</p>` : ''}
       ${intakeDetail(x)}

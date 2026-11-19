@@ -1,6 +1,6 @@
 // P2-069: reality match scores, status, worst first, coverage and redo requests.
 import { describe, it, expect } from 'vitest';
-import { LINES, checkScores, judge, applyScore, setStatus, statusOf, rows, coverage, redoRequest, openRequests, scorerOf, counts, meetsBar, countedPass, normalizeRecord, checkJudgeReport, recordJudgeScores } from './scores.mjs';
+import { LINES, checkScores, judge, applyScore, setStatus, statusOf, rows, coverage, redoRequest, openRequests, scorerOf, counts, meetsBar, countedPass, normalizeRecord, checkJudgeReport, recordJudgeScores, viewClasses, barOf } from './scores.mjs';
 
 const all = (v) => Object.fromEntries(LINES.map((l) => [l, v]));
 
@@ -167,5 +167,62 @@ describe('scorers (P2-137): only critic, judge and owner scores count', () => {
     expect(() => recordJudgeScores(data, { objects: [{ id: 'plot_bench', scores: all(10) }] }, { rel: REL })).toThrow(/judge report refused/);
     expect(() => recordJudgeScores({ objects: { plot_bench: {} } }, report([]), { rel: REL })).toThrow(/no objects list/);
     expect(data.objects[0].average).toBe(9);
+  });
+});
+
+// Owner 2026-11-19 (decisions.md "Prop bar by how close the player gets"): the bar comes from the kind's view class in
+// the asset library: road 7.5, walk-up (or none) 8; no line under 6 for both.
+describe('view class bar', () => {
+  const r75 = { ...all(7.5) };
+  it('road kinds pass at 7.5, walk-up and unclassed kinds keep 8, no line under 6 for both', () => {
+    expect(barOf('road').average).toBe(7.5);
+    expect(barOf('walkup').average).toBe(8);
+    expect(barOf(undefined).average).toBe(8);
+    expect(judge(r75, 'road').pass).toBe(true);
+    expect(judge(r75, 'walkup').pass).toBe(false);
+    expect(judge(r75).pass).toBe(false);
+    expect(judge({ ...all(8), wear: 5.5 }, 'road').pass).toBe(false);
+    expect(judge({ ...all(7.5), wear: 7 }, 'road').pass).toBe(false);
+  });
+  it('the class comes from the asset library, never from the score', () => {
+    const lib = { kinds: [{ id: 'rail', view: 'road' }, { id: 'jaali', view: 'walkup' }, { id: 'odd', view: 'far' }, { id: 'none' }] };
+    const v = viewClasses(lib);
+    expect([...v.entries()]).toEqual([['rail', 'road'], ['jaali', 'walkup']]);
+    // a stored meets (written under the old bar) is judged again under the class when the scores are there
+    const rec = { id: 'rail', scorer: 'critic', scores: r75, average: 7.5, meets: false, pass: false, status: 'redo' };
+    expect(meetsBar(rec, v.get('rail'))).toBe(true);
+    expect(countedPass(rec, v.get('rail'))).toBe(true);
+    expect(countedPass(rec, v.get('jaali'))).toBe(false);
+    expect(statusOf(null, rec, [], 'road')).toBe('ok');
+    expect(statusOf(null, rec, [], 'walkup')).toBe('redo');
+    // a builder self score never passes, whatever the class
+    expect(countedPass({ ...rec, scorer: 'builder' }, 'road')).toBe(false);
+  });
+  it('a critic score records under the class; normalize re-reads old records; a redo set by hand stays', () => {
+    const data = { objects: [] };
+    const road = applyScore(data, 'rail', r75, { scorer: 'critic', view: 'road' });
+    expect(road).toMatchObject({ view: 'road', meets: true, pass: true, status: 'ok' });
+    const walk = applyScore(data, 'jaali', r75, { scorer: 'critic', view: 'walkup' });
+    expect(walk).toMatchObject({ view: 'walkup', meets: false, pass: false, status: 'redo' });
+    expect(applyScore(data, 'x', r75, { scorer: 'critic', view: 'far' }).view).toBeUndefined();
+    const old = { id: 'rail2', scorer: 'critic', scores: r75, average: 7.5, meets: false, pass: false, status: 'redo' };
+    expect(normalizeRecord({ ...old }, 'road')).toMatchObject({ view: 'road', meets: true, pass: true, status: 'ok' });
+    expect(normalizeRecord({ ...old }, 'walkup')).toMatchObject({ view: 'walkup', meets: false, pass: false, status: 'redo' });
+    const byHand = { ...old };
+    setStatus({ objects: [byHand] }, 'rail2', 'redo', 'owner asked');
+    expect(normalizeRecord(byHand, 'road')).toMatchObject({ meets: true, status: 'redo' });
+    expect(statusOf(null, byHand, [], 'road')).toBe('redo');
+  });
+  it('rows and coverage count passes under each kind\'s class', () => {
+    const catalog = { entries: [{ id: 'rail', name: 'R', kind: 'street_prop' }, { id: 'jaali', name: 'J', kind: 'street_prop' }] };
+    const data = { objects: [] };
+    applyScore(data, 'rail', r75, { scorer: 'critic' });
+    applyScore(data, 'jaali', r75, { scorer: 'critic' });
+    const views = new Map([['rail', 'road'], ['jaali', 'walkup']]);
+    const r = rows(catalog, data, [], views);
+    expect(r.find((x) => x.id === 'rail')).toMatchObject({ status: 'ok', view: 'road', bar: 7.5 });
+    expect(r.find((x) => x.id === 'jaali')).toMatchObject({ status: 'redo', view: 'walkup', bar: 8 });
+    expect(coverage(catalog, data, [], views)).toMatchObject({ ok: 1, redo: 1 });
+    expect(coverage(catalog, data)).toMatchObject({ ok: 0, redo: 2 });
   });
 });

@@ -6,7 +6,9 @@ const USAGE = `usage: node harness/bin/asset_library.mjs <command> [flags]
   add <id> --class <class> [--name "..."] [--source <s>] [--licence "..."] [--url <u>] [--files a,b]
            [--catalog-kind <kind>] [--budget <tier>] [--materials a,b] [--collision <c>] [--breakable [family]]
            [--task <id>] [--note "..."]   a new kind (one command; refused when invalid)
-  set <id> [--class c] [--source s] [--licence "..."] [--url u] [--files a,b] [--note "..."]   change where it comes from
+  set <id> [--class c] [--source s] [--licence "..."] [--url u] [--files a,b] [--note "..."] [--view road|walkup]
+                                   change where it comes from; --view sets how close the player gets (the reality bar:
+                                   road 7.5, walkup 8; decisions.md 2026-11-19), its score is read again under it
   measure <id> --tris 380,150,40 --texel 512|procedural --materials a,b [--collision box] [--scale 1]
                                    record what the mesh measures; the state follows
   list [--class c] [--state s] [--source s]
@@ -45,7 +47,7 @@ const list = (v) => (v === undefined || v === true ? undefined : String(v).split
 const FLAGS = {
   sync: ['dry'],
   add: ['class', 'name', 'source', 'licence', 'url', 'files', 'catalog-kind', 'budget', 'materials', 'collision', 'breakable', 'task', 'note', 'by'],
-  set: ['class', 'source', 'licence', 'url', 'files', 'note'],
+  set: ['class', 'source', 'licence', 'url', 'files', 'note', 'view'],
   measure: ['tris', 'texel', 'materials', 'collision', 'scale', 'by'],
   list: ['class', 'state', 'source'],
   plan: ['from', 'by'], plans: [], sheet: ['out'],
@@ -121,7 +123,7 @@ async function main(argv) {
       save(lib);
       console.log(`added ${k.id} (${k.class}, source ${k.source}, ${k.state}: ${k.stateReason.join('; ')}); ${countLine(lib)}`);
     } else if (cmd === 'set') {
-      const k = setKind(lib, pos[0], { class: args.class, source: args.source, licence: args.licence, url: args.url, files: list(args.files), note: args.note }, { materialIds: mats });
+      const k = setKind(lib, pos[0], { class: args.class, source: args.source, licence: args.licence, url: args.url, files: list(args.files), note: args.note, view: args.view === undefined ? undefined : String(args.view), scores: args.view === undefined ? undefined : readJ(FILES.scores, { objects: [] }) }, { materialIds: mats });
       save(lib);
       console.log(`${k.id}: source ${k.source}, ${k.state} (${k.stateReason.join('; ')})`);
     } else if (cmd === 'measure') {

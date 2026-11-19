@@ -10,13 +10,20 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { views, yawFacing, DAY_VIEWS, NIGHT_VIEWS } from '../reality/jobs.mjs';
 
+/** The views of the props street by day: the sweep's, plus the head of a lamp close up (P2-155 round 3: a lamp's close
+ * board shows its foot in `close` and its head in `close_head`; the sheet puts them side by side). */
+export const STREET_DAY_VIEWS = [...DAY_VIEWS, 'close_head'];
+const r2 = (v) => Math.round(v * 100) / 100;
+const rot = ([x, z], deg) => { const a = (deg * Math.PI) / 180; return [x * Math.cos(a) - z * Math.sin(a), x * Math.sin(a) + z * Math.cos(a)]; };
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const LAYOUT = path.join(ROOT, 'game', 'data', 'props_street.json');
 export const JOBS = path.join(ROOT, 'harness', 'data', 'props_street_jobs.json');
 
 /** The jobs of a layout (pure). Tall kinds look at their foot and the lower shaft in the close view (what a walker
  * sees at 1.5 to 3 m), the rest at their middle; an item's `closeLook` looks up at what it holds overhead instead,
- * its `close` sets the close view's distance from its middle. */
+ * its `close` sets the close view's distance from its middle. A lamp (`head`: the height of its head) frames its foot
+ * and base at 1.6 m in `close` and its head from 2.5 m at the head's own height in `close_head` (both close boards). */
 export function buildJobs(layout) {
   const top = layout.walk.top;
   const jobs = layout.items.map((it) => {
@@ -27,12 +34,18 @@ export function buildJobs(layout) {
     if (typeof it.closeLook === 'number') Object.assign(o, { closeLook: it.closeLook, closeEye: 1.6 });
     // a wide item (the fence ring round its bed) names its close distance from its middle
     if (typeof it.close === 'number') o.close = it.close;
+    if (typeof it.head === 'number') Object.assign(o, { closeLook: 0.55, closeEye: 1.5, close: 1.6 });
     const v = views(o);
+    if (typeof it.head === 'number') {
+      const f = facing;
+      const d = rot(f, -25);
+      v.views.close_head = { pos: [r2(o.at[0] + d[0] * 2.5), r2(top + it.head - 0.35), r2(o.at[2] + d[1] * 2.5)], target: [r2(o.at[0]), r2(top + it.head), r2(o.at[2])] };
+    }
     return { id: it.id, at: o.at, views: v.views };
   });
   return {
     _doc: 'Camera jobs of the props test street (P2-155), written by node tools/assets/props_jobs.mjs from game/data/props_street.json; do not edit by hand. Views as the reality sweep (tools/reality/jobs.mjs).',
-    scene: 'props', dayViews: DAY_VIEWS, nightViews: NIGHT_VIEWS, jobs,
+    scene: 'props', dayViews: STREET_DAY_VIEWS, nightViews: NIGHT_VIEWS, jobs,
   };
 }
 

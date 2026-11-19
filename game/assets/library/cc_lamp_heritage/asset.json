@@ -10,10 +10,10 @@
   "files": [
     "game/assets/library/cc_lamp_heritage/cc_lamp_heritage.glb"
   ],
-  "sha256": "57a565e2b2e6a7248ab2cca16d45d943aaf5e58c2eca5800fc808b43f9fe4c28",
+  "sha256": "fb19db17c14d9471b41d4498839a44c3558c71d49905562e98aec74736f40608",
   "measured": {
     "tris": [
-      1722,
+      1934,
       380,
       152
     ],
@@ -25,6 +25,6 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-18T22:51:38.918Z",
+  "date": "2026-11-19T00:54:52.552Z",
   "report": "harness/reports/intake/cc_lamp_heritage.json"
 }

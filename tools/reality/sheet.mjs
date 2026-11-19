@@ -39,7 +39,7 @@ export async function cell(file, w, h, label) {
 
 /** Writes the sheet of one object. entry: the catalog entry; rec: its score record or null; refs: [{file, url, date,
  * author, lic, title}]; shots: the shot folder (<id>__<view>.png, night <id>__<view>_night.png). */
-export async function makeSheet({ entry, rec, refs = [], shots, out, root, changedAt = null }) {
+export async function makeSheet({ entry, rec, refs = [], shots, out, root, changedAt = null, view = null }) {
   const stale = staleScore(rec, changedAt);
   const comps = [];
   // header
@@ -54,7 +54,15 @@ export async function makeSheet({ entry, rec, refs = [], shots, out, root, chang
   const nh = Math.round(nw * 9 / 16) + 20;
   const name = (v, night) => path.join(shots, `${entry.id}__${v}${night ? '_night' : ''}.png`);
   const LABEL = { front: 'day: front', q3: 'day: three quarter', close: 'day: close', d2: 'day: 2 m, eye height', d15: 'day: 15 m', d60: 'day: 60 m' };
-  for (const [i, v] of DAY_VIEWS.entries()) comps.push({ input: await cell(name(v, false), cw, ch, LABEL[v]), top: top + Math.floor(i / 3) * ch, left: REF_W + (i % 3) * cw });
+  for (const [i, v] of DAY_VIEWS.entries()) {
+    const at = { top: top + Math.floor(i / 3) * ch, left: REF_W + (i % 3) * cw };
+    // a lamp's close board (P2-155 round 3): its foot and its head side by side when the head was shot close too
+    if (v === 'close' && fs.existsSync(name('close_head', false))) {
+      const hw = Math.floor(cw / 2);
+      comps.push({ input: await cell(name('close', false), hw, ch, 'day: close, foot'), ...at });
+      comps.push({ input: await cell(name('close_head', false), cw - hw, ch, 'day: close, head'), top: at.top, left: at.left + hw });
+    } else comps.push({ input: await cell(name(v, false), cw, ch, LABEL[v]), ...at });
+  }
   for (const [i, v] of NIGHT_VIEWS.entries()) comps.push({ input: await cell(name(v, true), nw, nh, `night: ${v === 'q3' ? 'three quarter' : v.slice(1) + ' m'}`), top: top + 2 * ch, left: REF_W + i * nw });
   const gameH = 2 * ch + nh;
   // reference photos
@@ -95,7 +103,7 @@ export async function makeSheet({ entry, rec, refs = [], shots, out, root, chang
     svg += `<text x="10" y="30" font-family="Helvetica" font-size="18" fill="#d8b23a">${esc(`Not scored since the build changed (${dayOf(changedAt)}): waiting for a critic or the judge.`)}</text>`;
     svg += `<text x="10" y="56" font-family="Helvetica" font-size="12" fill="#888">${esc(`The last score (${Number(rec.average).toFixed(1)}, scorer ${scorerOf(rec)}, ${rec.by || ''} ${rec.date || ''}) was of the old build and is not shown.`)}</text>`;
   } else if (rec?.scores) {
-    const j = judge(rec.scores);
+    const j = judge(rec.scores, view);
     LINES.forEach((l, i) => {
       const x = 10 + (i % 4) * 300;
       const y = 22 + Math.floor(i / 4) * 30;
@@ -106,7 +114,7 @@ export async function makeSheet({ entry, rec, refs = [], shots, out, root, chang
     // P2-137: a self score that meets the bar is UNVERIFIED, never PASS (only a critic, judge or owner passes an object)
     const word = !j.pass ? 'REDO' : counts(rec) ? 'PASS' : 'UNVERIFIED';
     svg += `<text x="1220" y="34" font-family="Helvetica" font-size="26" font-weight="700" fill="${word === 'PASS' ? '#5fbf6a' : word === 'REDO' ? '#e0553f' : '#d8b23a'}">${j.average.toFixed(1)}  ${word}</text>`;
-    svg += `<text x="1220" y="56" font-family="Helvetica" font-size="12" fill="#999">pass: average 8+, no line under 6</text>`;
+    svg += `<text x="1220" y="56" font-family="Helvetica" font-size="12" fill="#999">pass: average ${j.bar}+, no line under 6${view === 'road' ? ' (seen from the road)' : view === 'walkup' ? ' (walked up to)' : ''}</text>`;
     const note = String(rec.notes || '');
     const words = note.split(' ');
     const lines = [''];

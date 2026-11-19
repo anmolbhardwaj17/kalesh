@@ -121,12 +121,22 @@ describe('the props test street', () => {
     const jobs = buildJobs(layout);
     expect(jobs.jobs.length).toBe(15);
     for (const j of jobs.jobs) {
-      expect(Object.keys(j.views).sort(), j.id).toEqual(['close', 'd15', 'd2', 'd60', 'front', 'q3']);
+      const lamp = ['cc_lamp_heritage', 'lamp_street_pole'].includes(j.id);
+      expect(Object.keys(j.views).sort(), j.id).toEqual(lamp ? ['close', 'close_head', 'd15', 'd2', 'd60', 'front', 'q3'] : ['close', 'd15', 'd2', 'd60', 'front', 'q3']);
       const c = j.views.close;
       const d = Math.hypot(c.pos[0] - j.at[0], c.pos[2] - j.at[2]);
       expect(d, j.id).toBeGreaterThanOrEqual(0.9);
       expect(d, j.id).toBeLessThanOrEqual(3.0);
+      if (lamp) {
+        // round 3: the lamp's close boards frame its foot (looking at the base, under 1 m) and its head (at its height)
+        const it = layout.items.find((x) => x.id === j.id);
+        expect(c.target[1] - j.at[1], j.id).toBeLessThan(1.0);
+        const h = j.views.close_head;
+        expect(h.target[1] - j.at[1], j.id).toBeCloseTo(it.head, 1);
+        expect(Math.hypot(h.pos[0] - j.at[0], h.pos[1] - h.target[1], h.pos[2] - j.at[2]), j.id).toBeLessThanOrEqual(3.0);
+      }
     }
+    expect(jobs.dayViews).toContain('close_head');
     expect(`${JSON.stringify(jobs, null, 1)}\n`).toBe(fs.readFileSync(path.join(REPO, 'harness/data/props_street_jobs.json'), 'utf8'));
   });
 });

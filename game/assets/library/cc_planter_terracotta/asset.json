@@ -10,10 +10,10 @@
   "files": [
     "game/assets/library/cc_planter_terracotta/cc_planter_terracotta.glb"
   ],
-  "sha256": "4a075a5a494c3b69e17d28bd9ba4affd688d9d2538cb9fca41f41e272bd7e492",
+  "sha256": "e8261294abf1e23992a9cc775c42eeb13c1b02f4e97e1e97fe15d66e21b9e046",
   "measured": {
     "tris": [
-      1066,
+      1086,
       314,
       82
     ],
@@ -26,6 +26,6 @@
     "collision": "convex",
     "scale": 1
   },
-  "date": "2026-11-18T22:51:38.031Z",
+  "date": "2026-11-19T00:58:55.888Z",
   "report": "harness/reports/intake/cc_planter_terracotta.json"
 }

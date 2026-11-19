@@ -1523,3 +1523,17 @@ Decision: a prop kind seen mostly from the road (railings, poles, barriers, road
 Decision: `npm test` is `heavylock -- testguard -- vitest run && test:godot`. The guard fingerprints every file under harness/reports/map and inspector and every picture the live strip can list, and fails the run naming what changed. Every bake picture goes beside the bake's health.json (`StepContext.reportDir`), the frame bake's beside its `reportDir` when a test passes one (the real frame bake keeps harness/reports/map), and the page tests shoot into temp folders.
 Why: the owner saw the live builder strip fill with test bake and inspector pictures during npm test (2026-11-18). Moving each writer fixes the instances; the guard makes the class fail loudly in every checkout, so it cannot come back unseen. A wrapper (not a vitest teardown) also covers the Godot tests and gives a plain exit code.
 By: builder P2-256.
+
+## 2026-11-19: Fewer prop rounds: pre-check, per-kind recipes, start from passed props (owner)
+Owner: "Yes, I agree." (to the proposal after P2-155 took three rounds)
+Decision: for every prop and look task from P2-156 on: (1) before hand-in the builder scores its own close boards on the critic's exact 8 lines and the last critic table, and fixes any line under the bar; that pre-score never counts and is shown only as builder (unverified); (2) each prop kind carries a short wear and detail recipe (where the dirt, rust, chips and salt go and why), reused for similar kinds; (3) a new kind starts from the materials and methods of kinds that already passed (kiosk stone, road sign print, sapling pot, median fence), never from scratch.
+Why: P2-155 needed three rounds because the builder judged its own first versions too kindly and every method was new.
+
+## 2026-11-19: Two builders from next week, not now (owner)
+Owner: "Okay, I'll do it from next week, not right now. My limit is not enough."
+Decision: one builder plus one verifier stays in force. The owner plans to switch to two builders next week; the switch happens only when he says so (no automatic change).
+
+## 2026-11-19: Prop view class in the asset library; perf pairs wider than the budget are not judged (P2-155 round 3)
+Decision: (1) each asset library kind carries `view` (road or walkup), set with `asset_library.mjs set <id> --view` and kept by a sync; `tools/reality/scores.mjs` reads the bar from it (road 7.5, walkup and unclassed 8, no line under 6 for both) in `judge`, `meetsBar`, `countedPass`, `statusOf`, `rows` and `coverage`, and a full score set is always judged again under the class (a stored `meets` is read only for records without one), so the round 2 critic scores re-read to 11 of 15 with no new scoring. The Props page, the sheets, the critic import and the owner score pass the class from the library. (2) The round 2 props_street_cost fail (0.44 and 0.51 ms) was the machine, not the props: the same commit in the same snapshot read 0.108 and 0.040 ms in a quiet run, at the same draw calls (109 and 91) and triangles (114,222 and 86,342); the failing run's pairs spread 0.61 and 2.18 ms with the reference at x1.18. `perfwindow.windowVerdict` now marks a cost not clean when its kept pairs spread wider than the budget, unless every kept pair is over it (a sure fail).
+Why: the owner's bar by view class (2026-11-19) must come from one place, never per score; and a 0.3 ms budget cannot be judged by pairs that scatter over 2 ms.
+By: builder P2-155 round 3.
