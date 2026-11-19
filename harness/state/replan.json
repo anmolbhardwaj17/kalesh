@@ -516,6 +516,18 @@
         "by": "orchestrator",
         "note": "5 young crowd portrait cards"
       }
+    },
+    {
+      "id": "RP-44",
+      "msg": "mmwo2f55m",
+      "text": "Okay. In these character only, some of them can have a tattoo also. I feel one of the protagonist, of the game should also have a tattoo, probably Danny. So for one of the modern girl and a modern guy, probably the gym guy, and Danny, add some tattoo. Based on their personality. On their body.",
+      "at": "2026-11-19T21:31:42.856Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T21:31:42.856Z",
+        "by": "orchestrator",
+        "note": "tattoos in 3 portrait prompts"
+      }
     }
   ]
 }
