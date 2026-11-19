@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T13:17:19.856Z",
+  "updated": "2026-11-19T13:49:56.832Z",
   "phases": [
     {
       "id": "P0",
@@ -9087,14 +9087,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 710,
       "type": "tooling",
-      "started": "2026-11-19T12:00:16.048Z"
+      "started": "2026-11-19T12:00:16.048Z",
+      "done": "2026-11-19T13:49:56.797Z",
+      "summary": "Blueprints chandni_chowk_main (golden plots M1-M6, C1-C4, X1, D1, F1-F4, section, stand, sightlines, 33 prop counts per 100 m) and red_fort_surroundings (fort-side clear ring); 11 pd01 facts; 30 board views (97 total, 0 problems); spawn pin pd01_auto_stand (auto 0.19 m off the kerb lane). studygate PD-01 READY. Plan sheet read (2431x1162, 16 plots, 10 photos). npm test: 2091 vitest ok, Godot 271 ok and 1 fail from stale local tiles (0e565c vs 0932356), not this change. Quick: load-time misses only under contention, all pass on rerun. Signed 6.6 m carriageway kept; the photo kerb lane is the market-side parking row.",
+      "commit": "1d2bbb10"
     },
     {
       "id": "P2-159",
