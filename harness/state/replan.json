@@ -480,6 +480,18 @@
         "by": "orchestrator",
         "note": "lead portrait prompts updated: A-pose, Bittu man bun, Danny fitted jacket"
       }
+    },
+    {
+      "id": "RP-41",
+      "msg": "mmwo2a379",
+      "text": "No, don't show me here. We should go in needs you with a proper prompt for all of them. So that I can just copy paste and put it in ChatGPT.",
+      "at": "2026-11-19T21:28:07.691Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-19T21:28:07.691Z",
+        "by": "orchestrator",
+        "note": "11 portrait cards with full prompts on the dashboard"
+      }
     }
   ]
 }
