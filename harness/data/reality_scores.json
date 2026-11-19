@@ -2821,6 +2821,15 @@
           }
         }
       ]
+    },
+    {
+      "id": "kit_cables",
+      "scores": null,
+      "average": null,
+      "pass": null,
+      "status": "ok",
+      "statusByHand": true,
+      "notes": "owner 2026-11-20: 'the overhead wires can also be proceeded. They seem to be okay.' (critic 7.38 at 194709fb)"
     }
   ]
 }
