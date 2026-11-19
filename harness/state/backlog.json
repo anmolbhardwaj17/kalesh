@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T18:00:29.877Z",
+  "updated": "2026-11-19T18:21:12.978Z",
   "phases": [
     {
       "id": "P0",
@@ -13086,8 +13086,8 @@
     {
       "id": "P2-274",
       "phase": "P2",
-      "title": "Carved bollard to the 7.5 bar, and props_street_cost measured quietly",
-      "desc": "Leftover of P2-264 (critic 7.44 at 8ca7dac5: wear 6.5, light 7, shape 7.5, material 7.5, detail 7.5; report harness/reports/critic/P2-264_8ca7dac5.md). Next source: warm pale foot dust instead of olive (age.y about 0.12, marks.y about 0.08), chips on tier edges and corners, thicker tiers or a third tier as in owner photo 05, a star on a second visible face, pink grey grain in the stone, check the stippled shadow edge at the bollard. Then measure props_street_cost (0.3 ms) with machine load under 6. Polish from the same report: jaali posts and plinth are plain boxes; night close boards dark.",
+      "title": "props_street_cost measured in a quiet window (0.3 ms) for the P2-264 props",
+      "desc": "Leftover of P2-264: props_street_cost was not measured (machine load 6.6 to 10). Measure it once with load under 6. The bollard look work is dropped: the owner accepted cc_bollard_octagonal at critic 7.44 (2026-11-19, 'lets allow that bollard as accepted too'). Its critic notes stay as polish (warm foot dust, tier chips, second star face).",
       "accept": [
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
