@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T14:13:58.216Z",
+  "updated": "2026-11-19T14:14:02.638Z",
   "phases": [
     {
       "id": "P0",
@@ -9296,7 +9296,7 @@
       "id": "P2-165",
       "phase": "P2",
       "title": "Golden street gate: the look-judge, the owner's sign-off request, and the measured cost",
-      "desc": "System audit S3 and target system 3 (first change 4). Run the look-judge (exam passed) on the street in the three lights with life on. When it passes: zones.mjs final for the street; show it in the Ready for your eye feed beside the target frames and ask the owner to sign; record the hours, builder runs and usage spent on the street (from the journal) in GOLDEN_STREET.md. The street's frames become the target board's own frames and the approved lookproof references per light (P2-001). Never wait: finishing work elsewhere starts on the judge pass; the owner's words are recorded when they come, and a rejection reopens the street as a priority 1 task. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01). After it the golden route goes on: a gali of Kagazi Bazaar, the Ajmeri Gate forecourt, a CP quadrant (P2-166 plans them from the measured cost).",
+      "desc": "System audit S3 and target system 3 (first change 4). Run the look-judge (exam passed) on the street in the three lights with life on. When it passes: zones.mjs final for the street; show it in the Ready for your eye feed beside the target frames and ask the owner to sign; record the hours, builder runs and usage spent on the street (from the journal) in GOLDEN_STREET.md. The street's frames become the target board's own frames and the approved lookproof references per light (P2-001). Never wait: finishing work elsewhere starts on the judge pass; the owner's words are recorded when they come, and a rejection reopens the street as a priority 1 task. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01). After it the golden route goes on: a gali of Kagazi Bazaar, the Ajmeri Gate forecourt, a CP quadrant (P2-166 plans them from the measured cost). Owner 2026-11-19: vehicle models are not final. The look-judge marks vehicle model looks (body, wheels, materials, flicker on the models) as 'later', not a fail; placement and motion of vehicles still count.",
       "accept": [
         "A judge report with verdict final for day, dusk and night, from a judge whose last exam passed",
         "zones.json marks the street final; the approved references per light point at its frames",

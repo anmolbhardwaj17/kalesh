@@ -2173,3 +2173,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-19 19:38 [P2-270] added: Dashboard shows no agents or live shots: agents.mjs writes harness/state/agents.json, the dashboard reads the state tree copy (type bug)
 - 2026-11-19 19:43 [P2-161] edited: desc+
 - 2026-11-19 19:43 [P2-161] deps now: P2-159
+- 2026-11-19 19:44 [P2-165] edited: desc+
