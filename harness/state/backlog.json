@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:23:18.999Z",
+  "updated": "2026-11-19T22:34:19.184Z",
   "phases": [
     {
       "id": "P0",
@@ -13144,7 +13144,7 @@
       "id": "P2-275",
       "phase": "P2",
       "title": "Golden street fixes from P2-159: kerb at the F4 forecourt edge, F3 brown iron fence on a red plinth, Lal Mandir in red (M6)",
-      "desc": "From P2-159 (plan checklist fails): the F4 forecourt meets the southbound road with 12 flush flags and no kerb (bake kerb, golden_pd01_audit); the F3 fort ground edge is a cream compound wall with railings where the plan has a brown iron fence on a low red plinth (plot wall kind); M6 Jain Lal Mandir is a beige landmark box, should be red (landmark kit). Also: 2 open ground spots at the Chowk under the detail line and 1 planter top (golden_pd01_audit), move the camera of pd01_fortside_to_market off the pole, and run the frame bake (tiles_frame) after the pilot rebake. Map is locked: no road line moves.",
+      "desc": "From P2-159 (plan checklist fails): the F4 forecourt meets the southbound road with 12 flush flags and no kerb (bake kerb, golden_pd01_audit); the F3 fort ground edge is a cream compound wall with railings where the plan has a brown iron fence on a low red plinth (plot wall kind); M6 Jain Lal Mandir is a beige landmark box, should be red (landmark kit). Also: 2 open ground spots at the Chowk under the detail line and 1 planter top (golden_pd01_audit), move the camera of pd01_fortside_to_market off the pole, and run the frame bake (tiles_frame) after the pilot rebake. Map is locked: no road line moves.  Also from P2-159 round 2 (blockers at close range in golden views): the Red Fort stand-in massing, 113 plain red prisms about 12 m tall standing 3.3 m from the east footpath (tools/bake/landmarks/massing.ts), needs a finished fort lawn edge (wall kit, plinth, railing or set back) seen from the walk; the Lal Mandir massing 2 m from the Chowk paving (its north face is the Chowk's south edge) needs a real front in red. The wall top joint where median kerbs touch (dark slot) is polish.",
       "accept": [
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
