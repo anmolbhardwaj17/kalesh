@@ -2233,3 +2233,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 02:11 [P2-283] skipped: Owner 2026-11-20: no separate build-first chain; keep a note and build the landmark when work reaches its region, only at its real place on our streets (harness/design/LANDMARKS_STATUS.md watch list)
 - 2026-11-20 02:11 replan RP-36 from note mmwo0kwvp: applied: landmark watch list replaces P2-276 to P2-283
 - 2026-11-20 02:11 mentor message mmwo0kwvp handled (triage direction): Applied: build-first chain skipped; a watch list in LANDMARKS_STATUS.md and notes on P2-087 and P2-116; your picks (Parliament, Safdarjung Tomb, Statesman House, Palika Kendra) added. Answers in the terminal.
+- 2026-11-20 02:11 replan RP-37 from note mmwo0mhgx: applied: landmark watch list replaces P2-276 to P2-283
+- 2026-11-20 02:11 mentor message mmwo0mhgx handled (triage direction): Applied: build-first chain skipped; a watch list in LANDMARKS_STATUS.md and notes on P2-087 and P2-116; your picks (Parliament, Safdarjung Tomb, Statesman House, Palika Kendra) added. Answers in the terminal.
