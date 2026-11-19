@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-19T22:47:37.926Z",
+  "updated": "2026-11-19T22:47:41.153Z",
   "phases": [
     {
       "id": "P0",
@@ -4560,7 +4560,9 @@
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
       ],
-      "deps": [],
+      "deps": [
+        "P4-001"
+      ],
       "agent": "builder",
       "priority": 3,
       "kind": "mentor",
