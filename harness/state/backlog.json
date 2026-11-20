@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-20T16:27:42.092Z",
+  "updated": "2026-11-20T16:51:06.524Z",
   "phases": [
     {
       "id": "P0",
@@ -14733,7 +14733,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-013 round 2 verifier: CP colonnade still empty under the arcade (no bench, bollard, vendor; dress_cp_colonnade); a thin dark-green rod sticks out of a pale cabinet into open air there (check at 1 to 2 m, floating prop); ITO side lane thin at close range (add 1 or 2 fills per 100 m: handcart, tea stall)."
+      ],
       "created": "2026-11-20T12:34:26.254Z",
       "type": "area"
     },
