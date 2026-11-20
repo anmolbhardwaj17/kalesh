@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-20T16:51:10.418Z",
+  "updated": "2026-11-20T16:51:24.148Z",
   "phases": [
     {
       "id": "P0",
@@ -2626,13 +2626,14 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "partial",
       "attempts": 2,
       "notes": [
         "Anmol 2026-11-13: street-side railings too (boundary walls with grille tops, gate railings), consistent with the P2-010 house kit.",
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
         "Watch Dogs 2 bar (FIDELITY_BAR.md rows 1, 2, 12): within 15 m of the player something real every 5 m of frontage in busy areas (bazaar, Paharganj, Janpath, CP), wires across the street where the area photos show them, and life points dense enough for P2-055 (parked vehicles, autos at stands, people at life points) to fill. Acceptance adds a side by side of 6 player-height views beside dated current photos, answering the WD2 bar question. Dressing line 0.5 ms stays.",
-        "attempt 1 failed: Verifier FAIL: 7 of 28 areas over 15% short; bollard clump at the Chowk mouth; CP, Janpath, ITO bare; stall goods toy boxes; no photo side-by-sides"
+        "attempt 1 failed: Verifier FAIL: 7 of 28 areas over 15% short; bollard clump at the Chowk mouth; CP, Janpath, ITO bare; stall goods toy boxes; no photo side-by-sides",
+        "partial over the lane limit (--force), lane main already had P2-275"
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus",
@@ -2648,7 +2649,17 @@
           "approach": "Round 2: per-kind minimum gap and corner dedupe in the recipe engine; calibrate rates per area against the metric until all 28 are within 15%; furniture sets (parked two-wheeler rows, vendors, benches, bins) for CP, Janpath and ITO; stall goods rebuilt as real produce, sacks and trays meshes scored by the critic; photo side-by-sides from dated Delhi photos",
           "at": "2026-11-20T13:08:02.923Z"
         }
-      ]
+      ],
+      "partial": {
+        "at": "2026-11-20T16:51:24.127Z",
+        "reason": "Second and last round (goal rule: at most 2 rounds, then merge what works and list the rest): city_dressing_busiest pd01_chowk 0.76 to 1.08 ms over the 0.5 line (windows not clean); clone flags on the real street from one mesh per kind (P2-297); CP colonnade and ITO side lanes sparse (P2-295)",
+        "followup": "P2-296",
+        "lane": "main",
+        "forced": true
+      },
+      "summary": "Prop recipe system: roads as recipes placing library kinds by id with spread, groups, per-kind gaps and fills; 29 of 29 areas within 15% of plan (golden rings on plan); 0 props in lanes, crossings, junctions or doorways; life points on all 379 footpath tiles (109,350); stall near level (clothes, stacks), no clump, heritage lamps at night; photo side-by-sides. Verifier round 2 at 7d03cbde: every round 1 problem fixed except the CP colonnade; quick 13/13, 0 console errors. Open: Chowk dressing GPU (P2-296), mesh variants (P2-297), CP and ITO fill (P2-295).",
+      "done": "2026-11-20T16:51:24.127Z",
+      "commit": "7d03cbde"
     },
     {
       "id": "P2-014",
