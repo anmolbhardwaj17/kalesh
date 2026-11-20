@@ -170,11 +170,16 @@ static func plinth_railing(s: Geo.Sink, bars: RefCounted, kind: String, pts: Pac
 	var sec := PackedVector2Array([Vector2(-hw, -0.25), Vector2(-hw, 0.0), Vector2(-hw, 0.17), Vector2(-hw, ph - 0.02),
 		Vector2(-hw + 0.02, ph), Vector2(hw - 0.02, ph), Vector2(hw, ph - 0.02), Vector2(hw, 0.17), Vector2(hw, 0.0), Vector2(hw, -0.25)])
 	var mul := PackedFloat32Array([0.5, 0.62, 0.93, 1.0, 1.03, 1.03, 1.0, 0.93, 0.62, 0.5])
-	Sweep.sweep(s, "matte", plinth, pts, sec, mul, true, 0.06)
-	# the coping: 3 cm proud of the faces, a lighter worn red
+	# (P2-298 round 2: the painted render of the plots, "render": cut joints, pores, flaking to the cement)
+	Sweep.sweep(s, "render", plinth, pts, sec, mul, true, 0.06)
+	# the coping: 3 cm proud of the faces, a lighter worn red; along its middle, where the bars stand in it, a soft dark
+	# line of the rust and dirt the rain washes off them and the water that sits there (it also grounds the bars: their
+	# own shadow on the coping is off, fence.gdshader)
 	var ch := hw + 0.03
-	Sweep.sweep(s, "matte", cope, pts, PackedVector2Array([Vector2(-ch, ph - 0.02), Vector2(-ch, ph + 0.05), Vector2(-ch + 0.02, ph + 0.07),
-		Vector2(ch - 0.02, ph + 0.07), Vector2(ch, ph + 0.05), Vector2(ch, ph - 0.02)]), PackedFloat32Array([0.86, 1.0, 1.04, 1.04, 1.0, 0.86]), true, 0.05)
+	Sweep.sweep(s, "render", cope, pts, PackedVector2Array([Vector2(-ch, ph - 0.02), Vector2(-ch, ph + 0.05), Vector2(-ch + 0.02, ph + 0.07),
+		Vector2(-0.05, ph + 0.07), Vector2(-0.012, ph + 0.07), Vector2(0.012, ph + 0.07), Vector2(0.05, ph + 0.07),
+		Vector2(ch - 0.02, ph + 0.07), Vector2(ch, ph + 0.05), Vector2(ch, ph - 0.02)]),
+		PackedFloat32Array([0.86, 1.0, 1.04, 0.97, 0.7, 0.7, 0.97, 1.04, 1.0, 0.86]), true, 0.05)
 	# road dust against the foot, both sides: a low drift sloping out 25 to 35 cm
 	var dust := Color("#8c7f6b")
 	Sweep.sweep(s, "matte", dust, pts, PackedVector2Array([Vector2(-hw - 0.3, -0.05), Vector2(-hw + 0.004, 0.045)]), PackedFloat32Array([1.04, 0.92]), false, 0.08)
@@ -202,6 +207,10 @@ static func plinth_railing(s: Geo.Sink, bars: RefCounted, kind: String, pts: Pac
 			s.box("metal", iron.darkened(0.15), p + Vector3(0, top + 0.12, 0), Vector3(0.11, 0.03, 0.11), yaw)
 			s.ball("metal", iron.darkened(0.05), p + Vector3(0, top + 0.19, 0), Vector3(0.045, 0.055, 0.045), 8)
 			s.box("metal", iron.darkened(0.2), p + Vector3(0, ph + 0.08, 0), Vector3(0.13, 0.02, 0.13), yaw)
+			# (P2-298 round 2, the critic: "the rail has no brackets or welds") the clamp where the top rail meets the
+			# post, and the bottom rail's welded lug
+			s.box("metal", iron.darkened(0.12), p + Vector3(0, top - 0.055, 0), Vector3(0.12, 0.08, 0.075), yaw)
+			s.box("metal", iron.darkened(0.12), p + Vector3(0, ph + 0.07 + (top + 0.16 - ph - 0.07) * 0.08, 0), Vector3(0.11, 0.06, 0.07), yaw)
 
 
 ## The yaw of the polyline's piece nearest a point (as _seg_box turns its boxes: x along the line).

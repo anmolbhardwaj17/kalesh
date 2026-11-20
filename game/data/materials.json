@@ -103,6 +103,8 @@
     "vehicle_body": {"class": "vehicle", "family": "vehicle_b", "detail": "image", "depth": "normal", "rough": true, "wear": ["dust", "stain", "variation"]},
     "vehicle_glass": {"class": "glass", "family": "vehicle_glass", "detail": "procedural", "depth": "geometry", "rough": true, "wear": ["dust"]},
     "character_lead": {"class": "character", "family": "lead_look", "detail": "image", "depth": "geometry", "rough": true, "wear": [], "exempt": "people stay clean (STYLE_BIBLE.md Materials and shading: grime never goes on people)"},
+    "landmark_jali": {"class": "stone", "family": "jali", "detail": "procedural", "depth": "geometry", "rough": true, "wear": ["edge", "dust", "variation"],
+      "debt": {"contact": "a screen set in its arch: the arch's frame covers its edge and the sill box of parts_fill.gd jali stands at its foot; no seam grime of its own"}},
     "landmark_far": {"class": "stone", "family": "landmark_haze", "detail": "procedural", "depth": "geometry", "rough": true, "wear": ["variation"], "exempt": "a landmark's far levels (350 m and beyond) under their own haze: no surface is readable there"},
 
     "emit_lamp_head": {"class": "emitter", "family": "lamp_head", "exempt": "light emitter: a street lamp's lens"},
@@ -137,6 +139,7 @@
     "res://vehicles/shaders/vehicle_glass.gdshader": "vehicle_glass",
     "res://characters/rig/lead_look.gdshader": "character_lead",
     "res://world/landmarks/landmark_haze.gdshader": "landmark_far",
+    "res://world/landmarks/jali.gdshader": "landmark_jali",
     "res://render/shaders/lamp_head.gdshader": "emit_lamp_head",
     "res://render/shaders/lamp_halo.gdshader": "emit_lamp_halo",
     "res://render/shaders/lamp_cone.gdshader": "emit_lamp_cone",

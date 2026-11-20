@@ -4344,25 +4344,25 @@
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "d4833c0b",
+      "commit": "78a88372",
       "sheet": "harness/reports/reality/wall_fort_fence.jpg",
       "refs": [],
       "scores": {
         "shape": 8,
         "size": 8,
-        "material": 7,
-        "wear": 7,
-        "detail": 7,
-        "mounting": 7,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 7.5,
         "light": 7,
         "game": 8
       },
-      "average": 7.38,
-      "meets": false,
+      "average": 7.63,
+      "meets": true,
       "pass": false,
-      "notes": "P2-298 self score: one swept plinth (no box seams) darker toward its foot, coping, dust drifts both sides, bars through the top rail to arrowhead finials, rust at the bar feet and runs from the tips, posts with cap, ball finial and flange; brown fence now also on the south stretch (F3). Thin-bar shadows on the coping dither at 2 m (renderer).",
-      "status": "redo",
-      "round": 4,
+      "notes": "round 2: plinth render with cut joints every 1.8 m, round pores and pits, paint flaked to cement; scaly rust at bar feet and rail, per-bar coat; rail clamps and lugs at posts; no halftone under the rail (foot of panel out of the sun shadow pass); coping stain line under bars (fe_fence_close, fe_fence_walk)",
+      "status": "unverified",
+      "round": 6,
       "history": [
         {
           "date": "2026-11-20",
@@ -4414,6 +4414,40 @@
             "light": 7,
             "game": 8
           }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "critic",
+          "by": "verifier P2-298 78a8837",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 6.5,
+            "light": 7,
+            "game": 8
+          }
         }
       ]
     },
@@ -4424,25 +4458,25 @@
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "d4833c0b",
+      "commit": "78a88372",
       "sheet": "harness/reports/reality/lm_jain_temple.jpg",
       "refs": [],
       "scores": {
-        "shape": 7,
-        "size": 7,
-        "material": 7,
-        "wear": 7,
-        "detail": 7,
-        "mounting": 7,
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 7.5,
         "light": 7,
-        "game": 7
+        "game": 8
       },
-      "average": 7,
-      "meets": false,
+      "average": 7.56,
+      "meets": true,
       "pass": false,
-      "notes": "P2-298 self score: painted render (kit_limewash, trowel mottle stronger at 8 to 25 m, salt bloom on the plinth), jali screens in every ground arch and jharokha, boarded wood doors with panels and brass studs, runs under the chhajja, sun-faded patches, damp at the plinth foot, soot over lamp niches at the gate. Still no event arch or carved detail; front flat at 10 m.",
-      "status": "redo",
-      "round": 4,
+      "notes": "round 2: carved jali in four patterns, one per arch, with depth; fielded door panels; brass name plate with Devanagari-like letters at the gate; per-bay coat, pores, sun fade high up, darker runs and damp (fe_mandir_close, fe_mandir_chowk)",
+      "status": "unverified",
+      "round": 6,
       "history": [
         {
           "date": "2026-11-20",
@@ -4493,6 +4527,40 @@
             "mounting": 7,
             "light": 7,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "critic",
+          "by": "verifier P2-298 78a8837",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 8
           }
         }
       ]

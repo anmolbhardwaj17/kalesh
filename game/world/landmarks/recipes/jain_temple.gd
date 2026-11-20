@@ -19,7 +19,8 @@ const PLINTH := Color("#76301f")
 const TRIM := Color("#c8664a")
 const LINE := Color("#dcc8a8")
 ## The doors (P2-298): dark varnished wood, brass studs and hasp; the jali screens in the cream of the arch lines.
-const WOOD := Color("#4a2e1e")
+## (round 2: "the doors read as deep black") a lighter, oiled teak
+const WOOD := Color("#5c3b26")
 const BRASS := Color("#b08a3e")
 ## How far a wear blob stands off its face (m): over the layer step (game/world/kits/layers.gd), so it never fights.
 const BLOB_Z := 0.006
@@ -223,10 +224,12 @@ static func _side(m: KitMesh, s: Dictionary, lod: int, street: bool, entry: bool
 		# (P2-298: the openings were empty black) a door every third bay, the others a stone jali over a low sill
 		# (the fills are a part of their own: a long front holds 25 to 30 of them)
 		m.use("screens")
+		# (round 2, the critic: "a regular square grid") each screen carved in its own pattern
+		var pat := int(_h(x * 0.37 + len * 1.3) * 4.0)
 		if i % 3 == 1:
-			Fill.doors(m, aw, 2.0, 1.0, lod, WOOD.lerp(Color("#3d4a3a"), 0.35 * float(i % 2)), LINE, BRASS)
+			Fill.doors(m, aw, 2.0, 1.0, lod, WOOD.lerp(Color("#3d4a3a"), 0.35 * float(i % 2)), LINE, BRASS, "wood", false, pat)
 		else:
-			Fill.jali(m, aw, 2.0, 1.0, 0.55, lod, LINE)
+			Fill.jali(m, aw, 2.0, 1.0, 0.55, lod, LINE, pat)
 			if lod == 0:
 				m.box(Vector3(0.0, 0.27, -0.04), Vector3(aw - 0.06, 0.54, 0.06), TRIM.darkened(0.06), 0.0, false, false)
 		m.use("temple")
@@ -237,7 +240,7 @@ static func _side(m: KitMesh, s: Dictionary, lod: int, street: bool, entry: bool
 			m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(x, EAVE_Y + 1.15, 0.0)))
 			Parts.blind_arch(m, 0.0, 0.0, 1.1, 1.5, 0.6, lod, LINE, Parts.SHADOW, 0.06)
 			m.use("screens")
-			Fill.jali(m, 1.1, 1.5, 0.6, 0.0, lod, LINE)
+			Fill.jali(m, 1.1, 1.5, 0.6, 0.0, lod, LINE, int(_h(x * 0.53 + len) * 4.0) + 1)
 			m.use("temple")
 			m.pop()
 			m.box(Vector3(x, EAVE_Y + 3.2, 0.3), Vector3(1.6, 0.18, 0.62), TRIM, 0.0, false, false)
@@ -253,7 +256,7 @@ static func _side(m: KitMesh, s: Dictionary, lod: int, street: bool, entry: bool
 		m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(gx, PLINTH_H + 0.05, 0.62)))
 		Parts.blind_arch(m, 0.0, 0.0, gw - 1.0, 3.2, 1.5, lod, LINE, Parts.SHADOW, 0.1)
 		m.use("screens")
-		Fill.doors(m, gw - 1.0, 3.2, 1.5, lod, WOOD, LINE, BRASS)
+		Fill.doors(m, gw - 1.0, 3.2, 1.5, lod, WOOD, LINE, BRASS, "wood", false, 0)
 		m.use("temple")
 		m.pop()
 		# the steps up to the plinth inside the gate (the paving meets the bottom step)
@@ -264,6 +267,8 @@ static func _side(m: KitMesh, s: Dictionary, lod: int, street: bool, entry: bool
 			for side in [-1.0, 1.0]:
 				Parts.chhatri(m, Vector3(gx + side * (gw * 0.5 - 0.1), 6.6, 0.3), 0.55, 1.9, lod, WALL, TRIM, 4, false)
 			_gate_wear(m, gx, gw)
+			# the temple's brass name plate on the portal's left pier, under the lamp niche, at eye height
+			_plaque(m, gx, gw, len)
 	if lod == 0:
 		_wear(m, len, bays, bw, gate)
 	m.pop()
@@ -279,7 +284,7 @@ static func _wear(m: KitMesh, len: float, bays: int, bw: float, gate: int) -> vo
 		var h := _h(x * 1.7 + len)
 		if i > 0 and i < bays and i != gate and i != gate + 1:
 			# a run from the eave down the pier: darker where the water ran, longest under a leaking spout
-			_blob(m, Vector2(x + (h - 0.5) * 0.3, EAVE_Y - 0.75), 0.26 + 0.1 * h, 0.45, BLOB_Z, WALL.darkened(0.2 + 0.1 * h), WALL, h, 1.4 + h)
+			_blob(m, Vector2(x + (h - 0.5) * 0.3, EAVE_Y - 0.85), 0.3 + 0.12 * h, 0.55, BLOB_Z, WALL.darkened(0.34 + 0.12 * h).lerp(Color("#3a2a24"), 0.15), WALL, h, 2.2 + 1.2 * h)
 		if i < bays and h > 0.35:
 			# the sun-faded paint of the upper storey, between the jharokhas
 			var fx := -len * 0.5 + (i + 0.5) * bw + (h - 0.5) * bw * 0.8
@@ -293,7 +298,7 @@ static func _wear(m: KitMesh, len: float, bays: int, bw: float, gate: int) -> vo
 		# (a blob's wobble reaches 1.34 of its radius: it stays on the face, never past a corner)
 		var rx := minf(0.8 + 0.8 * h, (len * 0.5 - absf(at)) / 1.4)
 		if rx > 0.3:
-			_blob(m, Vector2(at, 0.05), rx, 0.32 + 0.12 * h, 0.12 + BLOB_Z, PLINTH.darkened(0.32).lerp(Color("#3e3a2c"), 0.25), PLINTH, h + 7.0)
+			_blob(m, Vector2(at, 0.05), rx, 0.42 + 0.2 * h, 0.12 + BLOB_Z, PLINTH.darkened(0.42).lerp(Color("#3e3a2c"), 0.3), PLINTH, h + 7.0)
 		at += 2.0 + 2.0 * h
 
 
@@ -308,6 +313,14 @@ static func _gate_wear(m: KitMesh, gx: float, gw: float) -> void:
 		m.box(Vector3(lx, 2.05, 0.602), Vector3(0.22, 0.28, 0.004), face.darkened(0.5), 0.0, false, false)
 		m.box(Vector3(lx, 1.89, 0.64), Vector3(0.3, 0.04, 0.08), face.lightened(0.05), 0.0, false, false)
 		_blob(m, Vector2(lx, 2.95), 0.2, 0.55, 0.6 + BLOB_Z, soot, face, 5.0 + side, 0.0)
+
+
+## The temple's brass name plate (P2-298 round 2, the critic: "no carved lettering or plaque"): on the portal's face
+## (0.6 m out), on the pier left of the gate arch under the lamp niche, at eye height.
+static func _plaque(m: KitMesh, gx: float, gw: float, seed: float) -> void:
+	m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(gx - (gw * 0.5 + 0.34), 1.52, 0.6)))
+	Fill.plaque(m, Vector2.ZERO, 0.4, 0.3, 0.0, BRASS.lightened(0.08), seed, 0)
+	m.pop()
 
 
 ## A Fill.blob on the side's frame (+z out of the wall): turned to face +z at depth z.
