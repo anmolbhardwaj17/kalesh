@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-20T12:34:26.255Z",
+  "updated": "2026-11-20T13:07:52.811Z",
   "phases": [
     {
       "id": "P0",
@@ -2626,12 +2626,13 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
       "notes": [
         "Anmol 2026-11-13: street-side railings too (boundary walls with grille tops, gate railings), consistent with the P2-010 house kit.",
         "Anmol 2026-11-14, quality bar: peak quality, match the real road from photos (add what is missing, remove what is wrong), and never empty. Acceptance adds: (1) side by side of a reference photo and the game at the play camera for at least 3 spots per hero road, read by a verifier; (2) an emptiness check: walking or driving the stretch, no 40 m of frontage without something real (shop, wall, tree, parked vehicle, sign, vendor, furniture) and props per 100 m within the area profile; (3) the look audit (P2-040) lists anything that feels empty as a blocker.",
-        "Watch Dogs 2 bar (FIDELITY_BAR.md rows 1, 2, 12): within 15 m of the player something real every 5 m of frontage in busy areas (bazaar, Paharganj, Janpath, CP), wires across the street where the area photos show them, and life points dense enough for P2-055 (parked vehicles, autos at stands, people at life points) to fill. Acceptance adds a side by side of 6 player-height views beside dated current photos, answering the WD2 bar question. Dressing line 0.5 ms stays."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md rows 1, 2, 12): within 15 m of the player something real every 5 m of frontage in busy areas (bazaar, Paharganj, Janpath, CP), wires across the street where the area photos show them, and life points dense enough for P2-055 (parked vehicles, autos at stands, people at life points) to fill. Acceptance adds a side by side of 6 player-height views beside dated current photos, answering the WD2 bar question. Dressing line 0.5 ms stays.",
+        "attempt 1 failed: Verifier FAIL: 7 of 28 areas over 15% short; bollard clump at the Chowk mouth; CP, Janpath, ITO bare; stall goods toy boxes; no photo side-by-sides"
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus",
