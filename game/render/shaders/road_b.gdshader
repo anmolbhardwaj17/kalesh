@@ -602,7 +602,8 @@ void fragment() {
 		float fpm = max(fwm.x, fwm.y);
 		float crumb = n2(w * 37.0) - 0.5;
 		float fine = n2(w * 113.0) - 0.5;
-		c *= 1.0 + (crumb * 0.34 + fine * 0.22) * near * mix(1.0, 0.75, grass);
+		// (P2-275: a planter top of the Chowk read 0.0102 near detail against 0.011: the crumbs a fifth stronger)
+		c *= 1.0 + (crumb * 0.41 + fine * 0.26) * near * mix(1.0, 0.75, grass);
 		float stone = chips(w + 5.7, 0.045, 0.16 * (1.0 - grass), fpm);
 		c = mix(c, mix(vec3(0.2, 0.185, 0.16), vec3(0.055, 0.05, 0.045), step(0.5, h2(floor((w + 5.7) / 0.045) + 9.0))), stone * 0.7);
 		float leaf = chips(w + 21.3, 0.09, 0.07, fpm);

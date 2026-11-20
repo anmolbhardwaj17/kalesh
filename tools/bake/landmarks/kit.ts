@@ -16,7 +16,7 @@ import { mainAxis } from './orient.ts';
 import type { PlaceFootprint, Placement } from './place.ts';
 import { partHeight, simplifyRing } from './massing.ts';
 
-export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid' | 'war_memorial' | 'princely_house';
+export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid' | 'war_memorial' | 'princely_house' | 'jain_temple';
 
 /** The landmarks the kit builds, by registry id (the pilot heroes, Jama Masjid as a signature, the India Gate canopy). */
 export const KIT_RECIPES: Readonly<Record<string, KitRecipe>> = {
@@ -34,6 +34,9 @@ export const KIT_RECIPES: Readonly<Record<string, KitRecipe>> = {
   patiala_house: 'princely_house',
   jaipur_house: 'princely_house',
   bikaner_house: 'princely_house',
+  // P2-275: the Digambar Jain Lal Mandir at the Chandni Chowk end of Netaji Subhash Marg (golden street plot M6): its
+  // red temple with the shikhara spires, the front on the Chowk and the red railing on its plinth along the road
+  sri_digambar_lal_jain_temple_way_265824666: 'jain_temple',
 };
 /** A marker this close to the War Memorial's centre (the eternal flame of Amar Jawan Jyoti) is built by its kit (m). */
 const WAR_MEMORIAL_SHARED_M = 25;
@@ -58,6 +61,9 @@ export interface KitPart {
   name: string | null;
   /** Its height above the ground (the part's data, else its class default), for a part built as a block. */
   height?: number;
+  /** A fort's block: `rampart` (a barbican or an outwork, at least 8 m) or `lodge` (a low building of its own on the
+   * open ground before the fort, the metro entry: its own height, clad in the fort's stone). */
+  kind?: 'rampart' | 'lodge';
 }
 
 export interface KitSector {
@@ -94,6 +100,12 @@ export interface KitInput {
    * front wall stands from the hall's middle along that bearing (m).
    */
   house?: { hall: XZ; hallR: number; frontDeg: number; frontM: number };
+  /**
+   * A temple on a street (P2-275, the Lal Mandir): every side of its body ring, m from its foot, with the distance
+   * outward to the first road or paved street (m, sampled every metre to TEMPLE_STREET_M; -1 when none): the sides that
+   * face a street get the front, the others are party walls.
+   */
+  temple?: { sides: { a: XZ; b: XZ; streetM: number }[] };
 }
 
 /** The point inside a ring farthest from its outline (to `step` m) and its distance to the outline. */
@@ -183,6 +195,9 @@ export interface KitBuild {
   takenParts: Set<string>;
   /** Landmarks another landmark's kit builds (a fort's gate placed on its own): id to the builder's id. */
   builtBy: Map<string, string>;
+  /** Parts nobody builds (P2-275): a fort's machine-learned footprints on the open ground before it (the seasonal
+   * fair's rides and tents, temporary event sets), by landmark id. They stay taken, so no plain building stands there. */
+  cleared: Map<string, string[]>;
 }
 
 const r2 = (v: number): number => Math.round(v * 100) / 100;
@@ -193,6 +208,29 @@ const FORT_OUTWORK_M = 70;
 
 /** Whether a point lies outside a fort's wall line (further from the middle than the wall) and within FORT_OUTWORK_M of it. */
 export function outsideWall(c: P2, p: Pick<Placement, 'x' | 'z' | 'walls'>): boolean {
+  const w = wallSide(c, p);
+  return w.outside && w.distM <= FORT_OUTWORK_M;
+}
+
+/** Whether a point lies outside a fort's wall line further than FORT_OUTWORK_M: the open ground before the fort. */
+export function onOpenGround(c: P2, p: Pick<Placement, 'x' | 'z' | 'walls'>): boolean {
+  const w = wallSide(c, p);
+  return w.outside && w.distM > FORT_OUTWORK_M;
+}
+
+/** Sources of footprints found by a model on imagery (no survey, no tags): a tent or a fair ride reads as a building. */
+const MACHINE_SOURCES = /^overture:(google|microsoft|esri)$/;
+
+/** Whether a footprint is a machine-learned outline with nothing known of it (no height, levels, class or name). */
+export function machineOnly(f: Pick<PlaceFootprint, 'source' | 'height' | 'levels' | 'tags'>): boolean {
+  if (!f.source || !MACHINE_SOURCES.test(f.source)) return false;
+  if (f.height !== null || f.levels !== null || f.tags['name']) return false;
+  const cls = f.tags['building'];
+  return cls === undefined || cls === 'yes';
+}
+
+/** The side of a fort's wall line a point lies on and its distance to the line (m). */
+function wallSide(c: P2, p: Pick<Placement, 'x' | 'z' | 'walls'>): { outside: boolean; distM: number } {
   let best = Infinity;
   let foot: P2 | null = null;
   for (const w of p.walls) {
@@ -212,10 +250,43 @@ export function outsideWall(c: P2, p: Pick<Placement, 'x' | 'z' | 'walls'>): boo
       }
     }
   }
-  if (!foot || best > FORT_OUTWORK_M) return false;
-  return Math.hypot(c.x - p.x, c.z - p.z) > Math.hypot(foot.x - p.x, foot.z - p.z);
+  if (!foot) return { outside: false, distM: Infinity };
+  return { outside: Math.hypot(c.x - p.x, c.z - p.z) > Math.hypot(foot.x - p.x, foot.z - p.z), distM: best };
 }
 const WALL_PIECE_M = 20;
+
+/** How far out from a temple's side the street is looked for (m). */
+const TEMPLE_STREET_M = 45;
+
+/**
+ * The sides of a temple's ring (each at least 4 m) with the distance outward to the first road or paved street:
+ * `ground` is NaN on a road face (a paved street is a road face too). Pure.
+ */
+export function templeSides(ring: readonly P2[], ground: (x: number, z: number) => number, loc: (q: P2) => XZ): { a: XZ; b: XZ; streetM: number }[] {
+  const r = ring.length > 1 && Math.hypot((ring[0] as P2).x - (ring[ring.length - 1] as P2).x, (ring[0] as P2).z - (ring[ring.length - 1] as P2).z) < 0.05 ? ring.slice(0, -1) : ring.slice();
+  const sign = ringArea(r) > 0 ? 1 : -1;
+  const out: { a: XZ; b: XZ; streetM: number }[] = [];
+  for (let i = 0; i < r.length; i++) {
+    const a = r[i] as P2;
+    const b = r[(i + 1) % r.length] as P2;
+    const len = Math.hypot(b.x - a.x, b.z - a.z);
+    if (len < 4) continue;
+    // outward normal (the same rule as Tris.prism's side faces)
+    const nx = (sign * (b.z - a.z)) / len;
+    const nz = (-sign * (b.x - a.x)) / len;
+    let streetM = -1;
+    for (let d = 1; d <= TEMPLE_STREET_M && streetM < 0; d++) {
+      for (const t of [0.25, 0.5, 0.75]) {
+        if (!Number.isFinite(ground(a.x + (b.x - a.x) * t + nx * d, a.z + (b.z - a.z) * t + nz * d))) {
+          streetM = d;
+          break;
+        }
+      }
+    }
+    out.push({ a: loc(a), b: loc(b), streetM });
+  }
+  return out;
+}
 
 /** The hall and the front of a princely house, m from the landmark's position. */
 function houseOf(ring: readonly P2[], p: Pick<Placement, 'x' | 'z' | 'yawDeg' | 'frontBearingDeg'>): NonNullable<KitInput['house']> {
@@ -235,6 +306,7 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
   const inputs = new Map<string, KitInput>();
   const takenParts = new Set<string>();
   const builtBy = new Map<string, string>();
+  const cleared = new Map<string, string[]>();
   const at = (x: number, z: number): number => {
     const y = ground(x, z);
     return Number.isFinite(y) ? y : fallback(x, z);
@@ -290,8 +362,21 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
         if (takenParts.has(f.id) || f.tags['historic'] === 'city_gate') continue;
         const c = ringCentroid(f.ring as P2[]);
         const nearGate = centres.some((g) => Math.hypot(c.x - p.x - g.x, c.z - p.z - g.z) < FORT_GATE_REACH_M);
-        if (!nearGate && !outsideWall(c, p)) continue;
-        blocks.push({ ...partOf(f), height: r2(partHeight(f)) });
+        if (nearGate || outsideWall(c, p)) {
+          blocks.push({ ...partOf(f), height: r2(partHeight(f)), kind: 'rampart' });
+          takenParts.add(f.id);
+          continue;
+        }
+        // the open ground before the fort (the Lal Qila ground by Netaji Subhash Marg, P2-275): no fort building
+        // stands there (layout study red_fort_surroundings "Open space and trees", fact pd01_fort_side_open). The
+        // footprints a model found on imagery are the seasonal fair and event sets: nothing is built. A building the
+        // map knows (the metro entry) is a low lodge in the fort's stone, at its own height.
+        if (!onOpenGround(c, p)) continue;
+        if (machineOnly(f)) {
+          const list = cleared.get(p.id) ?? [];
+          list.push(f.id);
+          cleared.set(p.id, list);
+        } else blocks.push({ ...partOf(f), height: r2(partHeight(f)), kind: 'lodge' });
         takenParts.add(f.id);
       }
     }
@@ -313,9 +398,10 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
       sectors,
       ...(recipe === 'war_memorial' ? { rings: groundRings(p.x, p.z, WAR_MEMORIAL_RADII, at, y0) } : {}),
       ...(recipe === 'princely_house' && axisRing ? { house: houseOf(axisRing, p) } : {}),
+      ...(recipe === 'jain_temple' && axisRing ? { temple: { sides: templeSides(simplifyRing(axisRing, 0.15), ground, loc) } } : {}),
     });
   }
-  return { inputs, takenParts, builtBy };
+  return { inputs, takenParts, builtBy, cleared };
 }
 
 /** A fort's wall line as runs on the solved ground: the 20 m pieces of the massing, a run ends where a road passes. */

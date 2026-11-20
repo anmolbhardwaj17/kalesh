@@ -6,6 +6,7 @@ extends RefCounted
 
 const Geo := preload("res://scenes/standin/geo.gd")
 const WHEEL_SEG := 10
+const Layers := preload("res://world/kits/layers.gd")
 
 
 static func prop(s: Geo.Sink, k: String, v: float) -> void:
@@ -144,6 +145,83 @@ static func _every(pts: PackedVector3Array, step: float) -> Array:
 	if out[-1] != pts[pts.size() - 1]:
 		out.append(pts[pts.size() - 1])
 	return out
+
+
+## An iron railing on a red-painted masonry plinth (P2-275, golden street). `fort_fence`: the edge of the Lal Qila
+## ground on Netaji Subhash Marg (Street View 06, October 2025), a brown iron bar fence about 1.9 m over a low red
+## plinth, square iron posts every 2.7 m. `temple_railing`: the Jain Lal Mandir's front (Street View 02), a red iron
+## railing on a knee-high red plinth with red square piers every 3 m. The paint is faded and dusty: the plinth's foot
+## darker with splash and soot, its coping a lighter worn red, the iron with rust (fence.gdshader kind 0).
+## `bars` is plot_kit.gd's Quads of the fence_bars shader (UV.x metres along, UV.y 0 to 1 up).
+static func plinth_railing(s: Geo.Sink, bars: RefCounted, kind: String, pts: PackedVector3Array, v: float) -> void:
+	var temple := kind == "temple_railing"
+	var plinth := Color("#9c4530").lerp(Color("#8a3f2c"), v) if temple else Color("#8a4a3b").lerp(Color("#7e4436"), v)
+	var cope := plinth.lightened(0.1).lerp(Color("#a89a8a"), 0.12)
+	var iron := Color("#7a2f22") if temple else Color("#4a3426").lerp(Color("#55392a"), v)
+	var ph := 0.85 if temple else 0.42
+	var top := 2.15 if temple else 1.95
+	var th := 0.34 if temple else 0.3
+	var acc := 0.0
+	var n := 0
+	for k in range(1, pts.size()):
+		var a := pts[k - 1]
+		var b := pts[k]
+		var o := Layers.STEP if k % 2 == 0 else 0.0
+		# the plinth in patches of about 1.3 m (P2-275: one flat paint read flat at 2 m): each patch its own repaint and
+		# fade, its coping worn lighter or darker, its foot splashed to its own height
+		var l := Vector2(b.x - a.x, b.z - a.z).length()
+		var parts := maxi(1, int(round(l / 1.3)))
+		for i in parts:
+			var pa := a.lerp(b, float(i) / parts)
+			var pb := a.lerp(b, float(i + 1) / parts)
+			var h := _h(pa.x * 0.37 + pa.z * 1.91)
+			var oo := Layers.STEP if n % 2 == 0 else 0.0
+			n += 1
+			var paint := plinth.lerp(plinth.lightened(0.16), h * 0.8) if h < 0.5 else plinth.lerp(plinth.darkened(0.14), (h - 0.5) * 1.2)
+			_seg_box(s, "matte", paint, pa, pb, th + 2.0 * oo, -0.25, ph + oo, th * 0.5)
+			_seg_box(s, "matte", cope.darkened(0.12 * _h(pa.x * 1.3 - pa.z)), pa, pb, th + 0.06 + 2.0 * oo, ph + oo, ph + 0.06 + oo, th * 0.5 + 0.01)
+			# the foot: splashed dirt and soot, a hand high and uneven
+			_seg_box(s, "matte", paint.darkened(0.32 + 0.12 * h), pa, pb, th + 0.02 + 2.0 * oo, -0.25, 0.1 + 0.12 * _h(pa.z * 2.1 + pa.x) + oo, th * 0.5 + 0.02)
+		_bar_panel(bars, a, b, ph + 0.06, top, acc, iron)
+		# a top rail a little proud of the bars
+		_seg_box(s, "metal", iron, a + Vector3(0, top - 0.06, 0), b + Vector3(0, top - 0.06, 0), 0.05 + 2.0 * o, -0.02 - o, 0.03 + o)
+		acc += Vector2(b.x - a.x, b.z - a.z).length()
+	var every := 3.0 if temple else 2.7
+	for p: Vector3 in _every(pts, every):
+		if temple:
+			# a red square pier through the railing with a lighter cap
+			s.box("matte", plinth.lightened(0.05), p + Vector3(0, (top + 0.1) * 0.5 - 0.1, 0), Vector3(0.42, top + 0.1, 0.42))
+			s.box("matte", cope, p + Vector3(0, top + 0.05, 0), Vector3(0.5, 0.1, 0.5))
+		else:
+			s.box("metal", iron.darkened(0.1), p + Vector3(0, (ph + top) * 0.5 + 0.03, 0), Vector3(0.08, top - ph + 0.06, 0.08))
+			# rust run from the post's foot down the plinth's faces (a streak 10 mm proud of each face)
+			s.box("matte", Color("#5a3324").lerp(plinth, 0.35), p + Vector3(0, ph - 0.14, 0), Vector3(0.07, 0.3, th + 0.02), _yaw_at(pts, p))
+
+
+## The yaw of the polyline's piece nearest a point (as _seg_box turns its boxes: x along the line).
+static func _yaw_at(pts: PackedVector3Array, p: Vector3) -> float:
+	var best := INF
+	var yaw := 0.0
+	for k in range(1, pts.size()):
+		var a := Vector2(pts[k - 1].x, pts[k - 1].z)
+		var b := Vector2(pts[k].x, pts[k].z)
+		var d := Geometry2D.get_closest_point_to_segment(Vector2(p.x, p.z), a, b).distance_to(Vector2(p.x, p.z))
+		if d < best and a.distance_to(b) > 0.01:
+			best = d
+			yaw = atan2(-(b.y - a.y), b.x - a.x)
+	return yaw
+
+
+## A stable hash 0..1 of a number (patch tones that stay put).
+static func _h(x: float) -> float:
+	return fposmod(sin(x * 12.9898 + 4.1) * 43758.5453, 1.0)
+
+
+## A see-through bar panel from a to b, h0 to h1 over each end's ground (as plot_kit.gd _panel).
+static func _bar_panel(q: RefCounted, a: Vector3, b: Vector3, h0: float, h1: float, s0: float, col: Color) -> void:
+	var l := Vector2(b.x - a.x, b.z - a.z).length()
+	q.call("quad", a + Vector3(0, h0, 0), b + Vector3(0, h0, 0), b + Vector3(0, h1, 0), a + Vector3(0, h1, 0),
+		Vector2(s0, 0), Vector2(s0 + l, 0), Vector2(s0 + l, 1), Vector2(s0, 1), col)
 
 
 ## A box from a to b (thickness th, from y0 to y1 over the lower end's ground), as plot_kit.gd _seg_box.

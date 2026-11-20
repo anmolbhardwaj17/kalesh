@@ -30,7 +30,13 @@ static func cases() -> Array:
 		{"id": "national_war_memorial", "tier": "marker", "height": 15.5, "yaw": 0.0, "kit": {"recipe": "war_memorial", "axis": {"deg": 0.0, "lengthM": 14.0, "widthM": 13.5, "c": [0, 0]}}},
 		{"id": "jama_masjid", "tier": "signature", "height": 41.0, "yaw": 86.3, "worship": true, "kit": {"recipe": "jama_masjid", "axis": {"deg": 86.3, "lengthM": 123.1, "widthM": 121.5, "c": [0, 0]}}},
 		{"id": "red_fort", "tier": "hero", "height": 33.0, "yaw": 270.8, "kit": {"recipe": "red_fort", "walls": _square_walls(150.0, 33.0),
-			"gates": [{"id": "g", "ring": [[-152, -10], [-146, -10], [-146, 10], [-152, 10]], "base": 0.0, "top": 0.0, "name": "Lahori Gate"}]}},
+			"gates": [{"id": "g", "ring": [[-152, -10], [-146, -10], [-146, 10], [-152, 10]], "base": 0.0, "top": 0.0, "name": "Lahori Gate"}],
+			# P2-275: a lodge on the open ground before the fort (the metro entry) in the fort's stone
+			"blocks": [{"id": "metro", "ring": [[-260, -5], [-250, -5], [-250, 5], [-260, 5]], "base": 0.0, "top": 0.0, "height": 6.4, "kind": "lodge"}]}},
+		# P2-275: the Lal Mandir, its north side on the Chowk 3 m away, the road 26 m east, party walls elsewhere
+		{"id": "lal_mandir", "tier": "marker", "height": 26.0, "yaw": 92.8, "worship": true, "kit": {"recipe": "jain_temple",
+			"body": [[[-15, -20], [15, -20], [15, 20], [-15, 20]]], "temple": {"sides": [{"a": [-15, -20], "b": [15, -20], "streetM": 3},
+			{"a": [15, -20], "b": [15, 20], "streetM": 26}, {"a": [15, 20], "b": [-15, 20], "streetM": -1}, {"a": [-15, 20], "b": [-15, -20], "streetM": -1}]}}},
 		{"id": "cp_circle", "tier": "hero", "height": 11.5, "yaw": 0.0, "kit": {"recipe": "cp_circle", "sectors": [
 			{"r0": 140.0, "r1": 215.0, "a0": 10.0, "a1": 55.0, "base": 1.0, "band": "inner"},
 			{"r0": 250.0, "r1": 300.0, "a0": 200.0, "a1": 240.0, "base": 2.0, "band": "outer"}]}},

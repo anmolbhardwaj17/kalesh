@@ -1693,3 +1693,28 @@ By: builder P2-292.
 
 ## 2026-11-20 P2-162 people and sound
 Decision: crowd people are bone-texture MultiMesh instances with 3 LODs (a measured change of TECH AN2: 6 draws for the street, one pose source); `--people=on|off`, on in play, off under --verify and --grey unless asked; walkers stay off live lanes and do not cross carriageways until P3-028; placeholder sound is CC0 only; stand-in bodies get no squat, sleepers, children, sari or head coverings (respect rule: they wait for the owner's crowd models); counts 185 day and 220 dusk are what the three view classes need. The owner's 13 crowd cards drop in as rows of game/data/people/bodies.json plus one run of tools/characters/crowd_build.mjs.
+
+## 2026-11-20: Machine-learned footprints on a fort's open ground are not built (P2-275)
+Decision: a fort's parts outside its wall beyond the outwork reach (70 m) that come only from imagery models (Overture sources google, microsoft, esri, with no height, levels, class or name) stay taken by the landmark zone but are not built (`kit.ts machineOnly`, `onOpenGround`). A building the map knows there is a low lodge in the fort's stone. 49 such footprints on the Lal Qila ground were drawn as 12 m red boxes 3.3 m from the east walk.
+Why: the satellite and the layout study (red_fort_surroundings "Open space and trees") show open earth, trees and the seasonal fair; the plan fact pd01_fort_side_open says no building; the fair is event decor only. Taken parts keep LM-01 (no plain building in a zone) true.
+By: builder P2-275.
+
+## 2026-11-20: A fort precinct's paved grounds meet the road at a kerb (P2-275)
+Decision: a site's forecourt in a `heritage_fort_precinct` area is a kerbed ground piece: the terrain lifts it 15 cm where it meets a carriageway-level face and closes the step with an upright kerb face (tile material `wallbase`); where it meets a footpath it stays at the walk's level. A mesh-only change: no road line, lane, height or access moves.
+Why: the Lahori Gate flags met Netaji Subhash Marg flush (12 flush findings of golden_pd01_audit); kerbs are 15 to 20 cm (WORLD_LOGIC.md real scale).
+By: builder P2-275.
+
+## 2026-11-20: The Jain Lal Mandir is a kit recipe in red (P2-275)
+Decision: registry id sri_digambar_lal_jain_temple_way_265824666 is built by the recipe `jain_temple` (red walls on a darker plinth, two storeys, fronts on every side within 45 m of a street, the gate on the nearest, shikharas and the Jain flag); its parking court is cleared by a blueprint clear ring and fenced by a pinned red railing on its plinth (plot_edges.json `walls`).
+Why: golden plot M6 and Street View 02 (October 2025): a red temple with shikharas behind a red railing; it was a beige 13 m box 2 m from the Chowk. A place of worship: built with care (respect rule).
+By: builder P2-275.
+
+## 2026-11-20: Fixed view pd01_fortside_to_market moved to 1340.6, -4229.8 (P2-275)
+Decision: the camera moves 1.5 m west and 3 m south, same heading and height, in views.js, people.js, benchmark.json, shimmer_views.json, scenarios.json and GOLDEN_STREET.md.
+Why: a pole stood 1 m in front of the old point, and the new fort fence (plot F3) runs through it.
+By: builder P2-275.
+
+## 2026-11-20: The Lal Quila metro entry is clad in the fort's stone (P2-275)
+Decision: OSM way/1377351523 (building=transportation, 2 levels) on the Lal Qila ground is a lodge of the fort kit: red sandstone on a plinth, chhajja band, small kanguras, cusped arch bays, at its own height.
+Why: a best guess, to be checked with a dated photo: the walled city's heritage metro entries are dressed in red sandstone; OSM tags it white cement block, which may be generic.
+By: builder P2-275.
