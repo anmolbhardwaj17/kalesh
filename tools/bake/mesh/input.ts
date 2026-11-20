@@ -11,6 +11,7 @@ import type { ExplainedEnd, LaneBuild } from '../roads/network.ts';
 import type { MidCrossing } from '../roads/netctx.ts';
 import type { MedianRef, StripPair } from './medianfaces.ts';
 import type { PavedSet } from './paved.ts';
+import type { BaySet } from './bays.ts';
 import type { MedianWall } from './medianfaces.ts';
 
 /** A ring vertex: border `border` of the arm's strip at its end station, or a free point of corner `corner`. */
@@ -84,6 +85,8 @@ export interface MeshInput {
    * one level. Absent: none (the strips' own kerbs and footpaths).
    */
   paved?: PavedSet;
+  /** Kerbside lay-bys (P2-292, bays.ts): stretches of a strip's edge lanes drawn as parking at the carriageway's height. Absent: none. */
+  bays?: BaySet;
 }
 
 /**

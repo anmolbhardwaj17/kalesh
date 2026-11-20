@@ -63,7 +63,7 @@ export function buildRoadMesh(input: MeshInput): RoadMesh {
   };
   const fs = new FaceSet();
   const borders = new Borders(input.strips, input.joints);
-  const stripFaces = addStripFaces(fs, input.strips, input.kinds, borders);
+  const stripFaces = addStripFaces(fs, input.strips, input.kinds, borders, input.bays);
   const index = new StripIndex(input.strips, input.kinds, borders);
   lap('stripFaces');
   const junctions = addJunctionFaces(fs, input, index);

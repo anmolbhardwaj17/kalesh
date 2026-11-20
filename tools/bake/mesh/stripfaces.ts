@@ -4,6 +4,8 @@
 import type { Joint, LaneDef, Station, Strip } from '../roads/model.ts';
 import { CUT_EDGE, CUT_NONE, CUT_WALL, FaceSet } from './faces.ts';
 import type { Corner } from './faces.ts';
+import { inBaySet } from './bays.ts';
+import type { BaySet } from './bays.ts';
 
 export const K_GRADE = 0;
 export const K_FILL = 1;
@@ -182,7 +184,7 @@ export function unfold(s: Strip): StripBorders {
 }
 
 /** Adds the lane quads of every strip. Lanes with no width at both stations give no face. */
-export function addStripFaces(fs: FaceSet, strips: readonly Strip[], kinds: readonly ArrayLike<number>[], borders: Borders): StripFaces {
+export function addStripFaces(fs: FaceSet, strips: readonly Strip[], kinds: readonly ArrayLike<number>[], borders: Borders, bays?: BaySet): StripFaces {
   const out: StripFaces = { first: [], quads: 0, foldedBorders: 0, foldedStrips: 0, foldedQuads: 0 };
   // corners in the turning sense every face is stored in: left back, left front, right front, right back
   const c: Corner[] = [{ x: 0, z: 0, y: 0, u: 0, v: 0 }, { x: 0, z: 0, y: 0, u: 0, v: 0 }, { x: 0, z: 0, y: 0, u: 1, v: 0 }, { x: 0, z: 0, y: 0, u: 1, v: 0 }];
@@ -213,12 +215,14 @@ export function addStripFaces(fs: FaceSet, strips: readonly Strip[], kinds: read
       const sheet = Math.max(sheetOf(p, kp), sheetOf(q, kq));
       for (let k = 0; k < L; k++) {
         if ((p.b[k] as number) - (p.b[k + 1] as number) < 1e-4 && (q.b[k] as number) - (q.b[k + 1] as number) < 1e-4) continue;
-        const raise = (s.lanes[k] as LaneDef).raise;
+        // a kerbside lay-by (P2-292, bays.ts): the edge lanes there are a parking surface at the carriageway's height
+        const bay = inBaySet(bays, si, k, p.s, q.s);
+        const raise = bay ? 0 : (s.lanes[k] as LaneDef).raise;
         set(A, i, k, raise);
         set(B, i, k + 1, raise);
         set(C, i + 1, k + 1, raise);
         set(D, i + 1, k, raise);
-        const f = fs.add(c, { piece: si, kind: (s.lanes[k] as LaneDef).type, cut, raise, sheet, station: i, lane: k }, true);
+        const f = fs.add(c, { piece: si, kind: bay ? 'parking' : (s.lanes[k] as LaneDef).type, cut, raise, sheet, station: i, lane: k }, true);
         if (f >= 0) out.quads++;
         else if (f === -2) out.foldedQuads++;
       }

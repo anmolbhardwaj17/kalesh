@@ -3,10 +3,12 @@
 ## (start traffic, set a target); they never move the player. A child of the debug server, made on first use.
 ##   traffic start {count, radius, at: [x, z], mix: {car, auto, two_wheeler}, seed} | start {zone, seed} | stop | info
 ##           | stats {reset} | signals | life {zone} | view {reach}  (P2-161: game/debug/life_probe.gd)
+##           | solid {at: [x, z], r}  (P2-292: the vehicle colliders near, and the player's contact with them)
 ##   gps set {to: [x, y, z] or [x, z]} | clear | info | plan {from: [x, y, z], to: [x, y, z], mode, heading}
 extends Node
 
 const LifeProbe := preload("res://debug/life_probe.gd")
+const Solid := preload("res://ai/traffic_solid.gd")
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -35,7 +37,9 @@ func hook(method: String, a: Array) -> Dictionary:
 				return {"ok": true, "result": LifeProbe.parked(city, str(o.get("zone", "pd01")))}
 			"view":
 				return {"ok": true, "result": LifeProbe.in_view(city, float(o.get("reach", 120.0)))}
-		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view)" % cmd}
+			"solid":
+				return {"ok": true, "result": _solid(city, o)}
+		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view, solid)" % cmd}
 	match cmd:
 		"set":
 			var to: Variant = _vec(o.get("to"))
@@ -56,6 +60,40 @@ func hook(method: String, a: Array) -> Dictionary:
 			var h := float(o.heading) if o.get("heading") is float or o.get("heading") is int else NAN
 			return {"ok": true, "result": city.gps.plan(from, to2, mode, h)}
 	return {"ok": false, "error": "gps(cmd): unknown cmd %s (set, clear, info, plan)" % cmd}
+
+
+## The vehicle colliders (traffic_solid.gd) within `r` m (12) of `at` ([x, z]; the player when left out), and the
+## player's own collision shape against them now: `contacts` (contact pairs, at most 16) and `depthM` (the deepest
+## pair: how far the player's shape is inside a vehicle box; a resting contact reads about 0).
+func _solid(city: Node, o: Dictionary) -> Dictionary:
+	var pl := get_tree().get_first_node_in_group("player") as Node3D
+	var at: Vector3 = pl.global_position if pl != null else Vector3.ZERO
+	var v: Variant = _vec(o.get("at"))
+	if v != null:
+		at = Vector3((v as Vector3).x, at.y, (v as Vector3).z)
+	var space: PhysicsDirectSpaceState3D = (city as Node3D).get_world_3d().direct_space_state
+	var ex: Array[RID] = []
+	var cs: CollisionShape3D = null
+	if pl is CollisionObject3D:
+		ex.append((pl as CollisionObject3D).get_rid())
+		for c: Node in pl.get_children():
+			if c is CollisionShape3D and (c as CollisionShape3D).shape != null and not (c as CollisionShape3D).disabled:
+				cs = c
+				break
+	var out := {"at": [at.x, at.y, at.z], "boxes": Solid.near(space, at, float(o.get("r", 12.0)), ex), "contacts": 0, "depthM": 0.0}
+	if cs != null and (pl as CollisionObject3D).collision_layer != 0:
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = cs.shape
+		q.transform = cs.global_transform
+		q.collision_mask = Solid.LAYER
+		q.exclude = ex
+		var pts: Array[Vector3] = space.collide_shape(q, 16)
+		var deep := 0.0
+		for i in range(0, pts.size() - 1, 2):
+			deep = maxf(deep, (pts[i] as Vector3).distance_to(pts[i + 1]))
+		out.contacts = pts.size() / 2
+		out.depthM = snappedf(deep, 0.001)
+	return out
 
 
 ## [x, z] (y from the ground there is not needed: the route reads the lane height) or [x, y, z] as a Vector3; null

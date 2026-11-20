@@ -9,6 +9,7 @@ const Kit := preload("res://scenes/standin/kit.gd")
 const KitGeo := preload("res://scenes/standin/geo.gd")
 const Standins := preload("res://vehicles/vehicle_standins.gd")
 const VehicleSet := preload("res://vehicles/vehicle_set.gd")
+const Pool := preload("res://vehicles/headlight_pool.gd")
 const DATA := "res://data/traffic/kinds.json"
 ## The kinds ring mode draws for each access mode (the traffic hook's start with count and radius).
 const RING_KIND := {"car": "car_any", "auto": "auto", "two_wheeler": "two_wheeler"}
@@ -34,9 +35,9 @@ static func kind(id: String) -> Dictionary:
 	return kinds().get(id, {})
 
 
-## The body of agent `a` (its kind in a.k): the mesh, and a.hl, a.hw and a.model set from a delivered model's own
-## size. `seed` and the agent id make the pick (its own rng, so the traffic's draws do not change); `kit` is the area
-## kit of the tile it starts on; `parked` draws a delivered body with its parked mesh (a perf probe).
+## The body of agent `a` (its kind in a.k): the mesh, and a.hl, a.hw, a.hh (height, for its collider) and a.model
+## set from a delivered model's own size. `seed` and the agent id make the pick (its own rng, so the traffic's draws do
+## not change); `kit` is the area kit of the tile it starts on; `parked` draws a delivered body with its parked mesh.
 static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: Dictionary) -> Mesh:
 	var k: Dictionary = a.k
 	var body: Dictionary = k.get("body", {})
@@ -56,7 +57,11 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 		if dims.size() >= 3:
 			a.hw = float(dims[0]) * 0.5
 			a.hl = float(dims[2]) * 0.5
-		return VehicleSet.mesh(pk, "parked" if parked else "traffic")
+			a.hh = float(dims[1])
+		if parked:
+			return VehicleSet.mesh(pk, "parked")
+		# a moving vehicle throws its headlamps' pool on the road at night (P2-292)
+		return Pool.with_pool(VehicleSet.mesh(pk, "traffic"), float(a.hl), float(a.hw) < 0.5)
 	var shape := str(body.get("standin", body.get("set", "car")))
 	var variant := id % 3
 	var key := "%s|%d|%s" % [shape, variant, str(body.get("rider", false))]

@@ -238,6 +238,22 @@ describe('pinned rows of an area study (P2-161)', () => {
     expect(plan.stats.row_short_rank).toBe(0);
   });
 
+  it('lays a rank in a lay-by on the road surface outside the lanes when the row says bay (P2-292), never without it', () => {
+    // the road strip z 42 to 44.25 lies between the walk and the lane's edge (the lane is z 44.25 to 47.75)
+    const bay: Row = { ...rank, id: 'bay', a: [98, 43.05], b: [70, 43.05], count: 5, min: 4, on: 'bay' };
+    const plan = block('open', false, false, false, [bay]);
+    const autos = plan.props.filter((p) => p.k === 'auto');
+    expect(autos.length).toBeGreaterThanOrEqual(4);
+    for (const a of autos) {
+      expect(a.on).toBe('bay');
+      expect(a.z).toBeGreaterThan(42.5);
+      expect(a.z).toBeLessThan(43.6);
+    }
+    expect(noScrap(plan.checks)).toEqual(ZERO);
+    const none = block('open', false, false, false, [{ ...bay, on: undefined }]);
+    expect(none.props.filter((p) => p.k === 'auto').length).toBe(0);
+  });
+
   it('stands bikes side by side with their fronts to the left of the line, and cars at an angle to its right', () => {
     const plan = block('open', false, false, false, [bikes, angled]);
     const two = plan.props.filter((p) => p.k === 'scooter' || p.k === 'moto');
