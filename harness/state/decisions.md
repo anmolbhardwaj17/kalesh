@@ -1737,3 +1737,8 @@ By: builder P2-299.
 Decision: keep the targets of GOLDEN_STREET row 11 (60 to 120 alive in the corridor) and the view ranges as signed. In game/data/people/zones.json pd01, chowk_s goes from 17 to 11 walkers and chowk_n from 10 to 6.
 Why: once the Chowk walks were open, the corridor count sat at 114 to 121 (it failed 2 of 3 runs at 121). With 9 and 5 it read 104, but chowk_mouth_w and chowk_to_fort fell to 31. With 11 and 6 a 3-run flakecheck passed 3/3: corridor 102, 102, 101; chowk_mouth_w 36, 36, 37; chowk_to_fort 32, 30, 30 (its floor is 30).
 By: orchestrator decision, applied by builder P2-299.
+
+## 2026-11-21: The dressing's GPU cost is cut by culling, not by thinning the props (P2-296)
+Decision: each dressing level's MultiMesh sets custom_aabb to the box of the cells it draws (game/world/systems/dressing.gd drawn_box). No prop is removed, no level end moved and no material changed, so the golden dressing counts and the look stay as they are. The budget line stays 0.5 ms.
+Why: the per kind profile (scenario city_dressing_kinds) found the cost spread thin (octagonal bollards 0.16 ms, planters 0.10, the rest under 0.03 each) and about 191 dressing draw calls in the Chowk view where only about 116 had a prop in it: the engine's box of a MultiMesh spans its unused zero rows at the tile corner, so every tile's level node stayed in view. With the drawn box: 121 calls and 0.429 ms (clean, load 2.3) against 0.544 ms before (clean, load 5.4).
+By: builder P2-296.

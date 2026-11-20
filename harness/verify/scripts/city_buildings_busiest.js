@@ -76,7 +76,11 @@ const measureRef = async () => {
 const out = { ballastN: n, pairsAsked: PAIRS, perfWindow: { limit: PW.config.quietLoad, refBallastN: REF_N, refKey: PW.config.refKey, quietRefMs: PW.config.quietRefMs, clean: true, poses: {} }, poses: {} };
 const problems = [];
 for (const p of poses) {
-  if (!SCENE) {
+  // P2-296: a pose may name its own layers or parameter A/B (the per-kind cost profile of city_dressing_kinds: the same
+  // camera with one kind's nodes hidden at a time); `same` reuses the previous pose's place (no teleport, no wait)
+  const layers = p.layers || LAYERS;
+  const param = p.param !== undefined ? p.param : PARAM;
+  if (!SCENE && !p.same) {
     await D.teleport(p.tp);
     await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 20, label: `${p.id}: tiles attached` });
   }
@@ -95,24 +99,30 @@ for (const p of poses) {
   const off = [];
   const gpuOn = [];
   const gpuOff = [];
+  // P2-296: the draw calls of the frame with the layers shown and hidden (the A/B's own count: a cost that the draw
+  // calls carry, not the pixels, shows here)
+  const callsOn = [];
+  const callsOff = [];
   await D.bench('ballast', { n });
   try {
     for (let r = 0; r < PAIRS; r++) {
       loads.push(PW.load());
       for (const shown of r % 2 ? [false, true] : [true, false]) {
         if (LIBRARY) await D.city('materials', { detail: shown ? 1 : 0, only: 'detail' });
-        else if (PARAM) await D.stream('layers', { param: { [PARAM.name]: shown ? PARAM.on : PARAM.off }, of: LAYERS });
-        else await D.stream('layers', shown ? { show: LAYERS } : { hide: LAYERS });
+        else if (param) await D.stream('layers', { param: { [param.name]: shown ? param.on : param.off }, of: layers });
+        else await D.stream('layers', shown ? { show: layers } : { hide: layers });
         await D.perf(300);
         const w = await D.perf(1500);
         (shown ? on : off).push(w.frameMs?.p50);
+        if (w.drawCalls != null) (shown ? callsOn : callsOff).push(w.drawCalls);
         if (w.gpuMs && w.gpuMs.p50 > 0) (shown ? gpuOn : gpuOff).push(w.gpuMs.p50);
       }
     }
   } finally {
     await D.bench('ballast', { n: 0 });
     if (LIBRARY) await D.city('materials', { detail: 1, only: 'detail' });
-    else if (!PARAM) await D.stream('layers', { show: LAYERS });
+    else if (param) await D.stream('layers', { param: { [param.name]: param.on }, of: layers });
+    else await D.stream('layers', { show: layers });
   }
   loads.push(PW.load());
   const refAfter = await measureRef();
@@ -129,7 +139,7 @@ for (const p of poses) {
   out.perfWindow.poses[p.id] = winRec;
   if (!win.clean) out.perfWindow.clean = false;
   const calls = plain.drawCalls ?? plain.draws ?? null;
-  out.poses[p.id] = { layers: LAYERS, costMs: cost, gpuCostMs: gpuCost, pairs: pairs.map((v) => Math.round(v * 1000) / 1000), pairStats: gpuStats ?? stats, drawCalls: calls, triangles: plain.triangles ?? null, frameOnP50: median(on), frameOffP50: median(off), window: winRec, buildings: b };
+  out.poses[p.id] = { layers, costMs: cost, gpuCostMs: gpuCost, pairs: pairs.map((v) => Math.round(v * 1000) / 1000), pairStats: gpuStats ?? stats, drawCalls: calls, triangles: plain.triangles ?? null, frameOnP50: median(on), frameOffP50: median(off), drawCallsOn: callsOn.length ? median(callsOn) : null, drawCallsOff: callsOff.length ? median(callsOff) : null, window: winRec, buildings: b };
   const verdict = PW.judge({ ms, budget: BUDGET, clean: win.clean, label: `${p.id}: GPU cost` });
   out.poses[p.id].verdict = verdict.level;
   S.log(`${p.id}: ${PW.pairText(gpuStats ?? stats)}; ${PW.text(win)}; cost / ref ${winRec.costShareOfRef ?? '-'}; ${verdict.level === 'not_judged' ? 'NOT JUDGED' : verdict.level}`);
