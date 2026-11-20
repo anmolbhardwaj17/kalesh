@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-20T16:51:24.148Z",
+  "updated": "2026-11-20T17:23:34.392Z",
   "phases": [
     {
       "id": "P0",
@@ -14832,6 +14832,29 @@
       "zones": [
         "PD-01"
       ]
+    },
+    {
+      "id": "P2-299",
+      "phase": "P2",
+      "title": "golden_pd01_people fails after street dressing (P2-013 merged with main at ca1ff1eb): people in view 14 vs 25 to 50 (market_fp_n) and 20 vs 30 to 70 (chowk_mouth_w); walker 114 on path fronts at 1294.98,-4220.92 reads 'no ground' (dressing bodies in the people ground probe?). Fix on branch task/P2-013-street-dressing before its merge",
+      "desc": "",
+      "accept": [
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
+        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-20T17:23:34.391Z",
+      "type": "bug"
     }
   ]
 }
