@@ -4339,46 +4339,46 @@
     },
     {
       "id": "wall_fort_fence",
-      "task": "P2-275",
-      "date": "2026-11-20",
+      "task": "P2-298",
+      "date": "2026-11-21",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-275 065f2b9",
-      "commit": "065f2b9",
+      "by": "verifier P2-298 404cd7c",
+      "commit": "404cd7c",
       "source": {
-        "report": "harness/data/critic/P2-275/2026-11-20.json",
+        "report": "harness/data/critic/P2-298/2026-11-21_2.json",
         "role": "verifier",
-        "task": "P2-275",
-        "commit": "065f2b9"
+        "task": "P2-298",
+        "commit": "404cd7c"
       },
       "sheet": "harness/reports/reality/wall_fort_fence.jpg",
       "refs": [],
       "scores": {
-        "shape": 7,
+        "shape": 8,
         "size": 8,
-        "material": 6,
-        "wear": 6,
-        "detail": 6,
-        "mounting": 7,
-        "light": 7,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 8,
+        "mounting": 7.5,
+        "light": 7.5,
         "game": 8
       },
       "why": {
-        "shape": "iron fence on a red plinth, right proportions and continuous (fe_fence_walk",
+        "shape": "swept plinth with coping, arrowhead bars, ball-top posts, continuous (fe_fence_walk, fe_north_walk",
         "size": "about 1.6 m fence on a 0.5 m plinth",
-        "material": "plinth is a flat red with blotches; the audit still lists lib_kit_masonry flat (near detail 0.004) at pd01c_median_walk",
-        "wear": "repaint patches are mild, no rust or dust at the foot",
-        "detail": "plain square bar tops, thick posts, no finials or rail brackets (fe_fence_close",
-        "mounting": "sits on the plinth; small joint gaps between plinth blocks",
-        "light": "reads right in day light",
-        "game": "marks the fort edge for the player"
+        "material": "plinth is painted render with joints every 1.8 m and pores (fe_fence_close), bars are flat brown with a mottle, no pitting",
+        "wear": "scaly rust on the rail and spears, flaked paint to cement at the plinth (w_fence_b), but no drip or leach from the rail onto the coping",
+        "detail": "spears, posts with clamps and base plates, ball tops (w_fence_a at 1.5 m shows the rust scale on every spear",
+        "mounting": "bar feet end clean on the coping, no halftone fringe now (fe_fence_close); a pink forecourt apron pokes out in front of the plinth end (w_fence_b) and the ground shadow still dithers (P2-265",
+        "light": "warm and in step with the afternoon key, the coping catches the sun",
+        "game": "marks the fort edge and keeps the walk"
       },
-      "average": 6.88,
-      "meets": false,
-      "pass": false,
-      "notes": "the fence reads as the Street View 06 fence from the walk; close range it is clean and flat",
-      "status": "redo",
-      "round": 3,
+      "average": 7.75,
+      "meets": true,
+      "pass": true,
+      "notes": "the close dither is gone and the plinth has joints, pores and paint loss; reads as the real brown fence on a red plinth at 1.5 m",
+      "status": "ok",
+      "round": 6,
       "history": [
         {
           "date": "2026-11-20",
@@ -4413,51 +4413,119 @@
             "light": 7,
             "game": 7
           }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-275 065f2b9",
+          "average": 6.88,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 6,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "critic",
+          "by": "verifier P2-298 78a8837",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 6.5,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.63,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 8
+          }
         }
       ]
     },
     {
       "id": "lm_jain_temple",
-      "task": "P2-275",
-      "date": "2026-11-20",
+      "task": "P2-298",
+      "date": "2026-11-21",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-275 065f2b9",
-      "commit": "065f2b9",
+      "by": "verifier P2-298 404cd7c",
+      "commit": "404cd7c",
       "source": {
-        "report": "harness/data/critic/P2-275/2026-11-20.json",
+        "report": "harness/data/critic/P2-298/2026-11-21_2.json",
         "role": "verifier",
-        "task": "P2-275",
-        "commit": "065f2b9"
+        "task": "P2-298",
+        "commit": "404cd7c"
       },
       "sheet": "harness/reports/reality/lm_jain_temple.jpg",
       "refs": [],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 6,
-        "wear": 5,
-        "detail": 6,
-        "mounting": 7,
-        "light": 7,
-        "game": 7
+        "shape": 8,
+        "size": 8,
+        "material": 7,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 8
       },
       "why": {
-        "shape": "two storey arched hall with twin red spires, flat front, empty black arch voids (fe_mandir_close",
-        "size": "arches and plinth are in scale",
-        "material": "kit_stone is flat in the audit (0.0057 at pd01c_chowk_walk, share 0.21",
-        "wear": "no soot, damp or fading on a 2.5 m wall",
-        "detail": "no event arch, no jali, door voids are plain dark",
-        "mounting": "red railing on its plinth and steps sit on the ground",
-        "light": "reads fine in day light",
-        "game": "a clear landmark at the Chowk end"
+        "shape": "two storey hall, arches with carved jali in several patterns and panelled doors, twin spires, name plate, steps (fe_mandir_chowk, v_mandir_a",
+        "size": "arches 3 m, doors 2.7 m, steps 15 cm",
+        "material": "jali now stars, rounds and diamond grids per arch, but the red render is still one even blotch and the door boards are flat brown blocks without grain at 2 m (fe_mandir_close, v_mandir_b",
+        "wear": "soot over the niches, damp at the foot, flaked patches on the steps, but the upper wall at 2.5 m is almost clean and the paint coat does not fade towards the parapet",
+        "detail": "raised-panel doors with brass studs, a name plate, bracket stones; the plate text is tiny and the door has no hinge straps or carved lintel",
+        "mounting": "steps, plinth and railing rest on the Chowk stone, no gap (v_mandir_a",
+        "light": "sunlit face reads warm, the arch voids are lit, doors read as deep brown not black",
+        "game": "clear landmark at the Chowk end"
       },
-      "average": 6.38,
-      "meets": false,
-      "pass": false,
-      "notes": "red, with a railing and parked cars as in Street View 02; the close face is still a clean repeated block texture",
-      "status": "redo",
-      "round": 3,
+      "average": 7.56,
+      "meets": true,
+      "pass": true,
+      "notes": "the front now reads as a real mandir at 1 to 3 m and 10 m; remaining gap is the uniform render and plain wood",
+      "status": "ok",
+      "round": 6,
       "history": [
         {
           "date": "2026-11-20",
@@ -4491,6 +4559,74 @@
             "mounting": 8,
             "light": 7,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-275 065f2b9",
+          "average": 6.38,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "critic",
+          "by": "verifier P2-298 78a8837",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.56,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 8
           }
         }
       ]

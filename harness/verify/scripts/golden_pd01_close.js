@@ -31,7 +31,10 @@ await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 
 const hour = D.state().time ? D.state().time.hour : 15;
 const light = hour >= 5.5 && hour < 17 ? 'day' : hour >= 17 && hour < 19.5 ? 'dusk' : 'night';
 const out = { light };
+// params.only: the names of the views to take (a builder's spot check of a few; the scenario takes them all)
+const only = P.only || null;
 for (const [name, x, z, heading, ahead] of VIEWS) {
+  if (only && !only.includes(name)) continue;
   const rad = (heading * Math.PI) / 180;
   const fx = Math.sin(rad);
   const fz = -Math.cos(rad);
@@ -52,6 +55,7 @@ await D.setCamera(null);
 if (P.audit) {
   out.audit = { problems: audit.problems.length, debt: audit.debt.length, list: audit.problems.slice(0, 20), views: audit.views };
   S.log('audit', { problems: audit.problems.length, debt: audit.debt.length });
+  for (const p of audit.problems) S.log('problem', { view: p.view, id: p.id, why: p.why, pos: p.pos, node: p.node });
   if (audit.problems.length) return S.failed(`${audit.problems.length} material problems outside the debt list: ${audit.problems.slice(0, 5).map((p) => `${p.view} ${p.kind} ${p.material}`).join('; ')}`, out);
 }
 return S.ok(out);

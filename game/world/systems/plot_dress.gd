@@ -90,8 +90,8 @@ func _init(parent: Node3D, dir: String, data: Dictionary, ground := {}) -> void:
 	folder = dir
 	tiles = data.get("tiles", {})
 	materials = Kit.materials()
-	# boundary walls, posts and iron draw as library surfaces tinted by their vertex colour (P2-083)
-	Lib.tag_kit(materials, Lib.PLOT_KEYS)
+	# boundary walls, posts and iron draw as library surfaces tinted by their vertex colour (P2-083; `render`: P2-298)
+	Lib.tag_plots(materials)
 	# the raised footpath strips are paved like a footway (ground_cover.gdshader surface 2), or plain kerb stone
 	materials["slab_top"] = ground.get("walkway", materials["road"])
 	var noise: Texture2D = load(NOISE)

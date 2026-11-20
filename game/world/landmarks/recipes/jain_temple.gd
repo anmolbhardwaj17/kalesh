@@ -11,12 +11,19 @@ extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
+const Fill := preload("res://world/landmarks/parts_fill.gd")
 
 ## The painted red of the walls, the plinth and the trim (sRGB; Street View 02: a brighter red than the fort's stone).
 const WALL := Color("#a8432c")
 const PLINTH := Color("#76301f")
 const TRIM := Color("#c8664a")
 const LINE := Color("#dcc8a8")
+## The doors (P2-298): dark varnished wood, brass studs and hasp; the jali screens in the cream of the arch lines.
+## (round 2: "the doors read as deep black") a lighter, oiled teak
+const WOOD := Color("#5c3b26")
+const BRASS := Color("#b08a3e")
+## How far a wear blob stands off its face (m): over the layer step (game/world/kits/layers.gd), so it never fights.
+const BLOB_Z := 0.006
 ## Heights over the foot (m): the plinth, the chhajja over the ground storey, the parapet's foot and top.
 const PLINTH_H := 1.2
 const EAVE_Y := 5.4
@@ -211,14 +218,30 @@ static func _side(m: KitMesh, s: Dictionary, lod: int, street: bool, entry: bool
 		var x := -len * 0.5 + (i + 0.5) * bw
 		if i == gate:
 			continue
+		var aw := minf(2.0, bw - 0.9)
 		m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(x, PLINTH_H + 0.45, 0.0)))
-		Parts.blind_arch(m, 0.0, 0.0, minf(2.0, bw - 0.9), 2.0, 1.0, lod, LINE, Parts.SHADOW, 0.08)
+		Parts.blind_arch(m, 0.0, 0.0, aw, 2.0, 1.0, lod, LINE, Parts.SHADOW, 0.08)
+		# (P2-298: the openings were empty black) a door every third bay, the others a stone jali over a low sill
+		# (the fills are a part of their own: a long front holds 25 to 30 of them)
+		m.use("screens")
+		# (round 2, the critic: "a regular square grid") each screen carved in its own pattern
+		var pat := int(_h(x * 0.37 + len * 1.3) * 4.0)
+		if i % 3 == 1:
+			Fill.doors(m, aw, 2.0, 1.0, lod, WOOD.lerp(Color("#3d4a3a"), 0.35 * float(i % 2)), LINE, BRASS, "wood", false, pat)
+		else:
+			Fill.jali(m, aw, 2.0, 1.0, 0.55, lod, LINE, pat)
+			if lod == 0:
+				m.box(Vector3(0.0, 0.27, -0.04), Vector3(aw - 0.06, 0.54, 0.06), TRIM.darkened(0.06), 0.0, false, false)
+		m.use("temple")
 		m.pop()
-		# the jharokha over it: a small balcony box on a bracket with a curved roof line, its window dark
+		# the jharokha over it: a small balcony box on a bracket with a curved roof line, its window a jali
 		if lod == 0:
 			m.box(Vector3(x, EAVE_Y + 1.0, 0.3), Vector3(1.5, 0.22, 0.6), TRIM, 0.0, false, false)
 			m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(x, EAVE_Y + 1.15, 0.0)))
 			Parts.blind_arch(m, 0.0, 0.0, 1.1, 1.5, 0.6, lod, LINE, Parts.SHADOW, 0.06)
+			m.use("screens")
+			Fill.jali(m, 1.1, 1.5, 0.6, 0.0, lod, LINE, int(_h(x * 0.53 + len) * 4.0) + 1)
+			m.use("temple")
 			m.pop()
 			m.box(Vector3(x, EAVE_Y + 3.2, 0.3), Vector3(1.6, 0.18, 0.62), TRIM, 0.0, false, false)
 		else:
@@ -232,6 +255,9 @@ static func _side(m: KitMesh, s: Dictionary, lod: int, street: bool, entry: bool
 		m.box(Vector3(gx, 3.15, 0.3), Vector3(gw + 1.2, 6.9, 0.6), TRIM.darkened(0.04), 0.0, false, true)
 		m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(gx, PLINTH_H + 0.05, 0.62)))
 		Parts.blind_arch(m, 0.0, 0.0, gw - 1.0, 3.2, 1.5, lod, LINE, Parts.SHADOW, 0.1)
+		m.use("screens")
+		Fill.doors(m, gw - 1.0, 3.2, 1.5, lod, WOOD, LINE, BRASS, "wood", false, 0)
+		m.use("temple")
 		m.pop()
 		# the steps up to the plinth inside the gate (the paving meets the bottom step)
 		for st in 4:
@@ -240,7 +266,73 @@ static func _side(m: KitMesh, s: Dictionary, lod: int, street: bool, entry: bool
 		if lod == 0:
 			for side in [-1.0, 1.0]:
 				Parts.chhatri(m, Vector3(gx + side * (gw * 0.5 - 0.1), 6.6, 0.3), 0.55, 1.9, lod, WALL, TRIM, 4, false)
+			_gate_wear(m, gx, gw)
+			# the temple's brass name plate on the portal's left pier, under the lamp niche, at eye height
+			_plaque(m, gx, gw, len)
+	if lod == 0:
+		_wear(m, len, bays, bw, gate)
 	m.pop()
+
+
+## The wear of a street side (P2-298; the critic read "no soot, damp or fading on a 2.5 m wall"), each from its cause:
+## rain runs hanging from the chhajja down the piers between the arches, sun-faded patches on the upper storey, rising
+## damp and splash at the plinth's foot. Blobs on the faces (Fill.blob), their rims the face's own colour; the side's
+## frame has +z out of the wall, so each is drawn turned to face it.
+static func _wear(m: KitMesh, len: float, bays: int, bw: float, gate: int) -> void:
+	for i in range(0, bays + 1):
+		var x := -len * 0.5 + i * bw
+		var h := _h(x * 1.7 + len)
+		if i > 0 and i < bays and i != gate and i != gate + 1:
+			# a run from the eave down the pier: darker where the water ran, longest under a leaking spout
+			_blob(m, Vector2(x + (h - 0.5) * 0.3, EAVE_Y - 0.85), 0.3 + 0.12 * h, 0.55, BLOB_Z, WALL.darkened(0.34 + 0.12 * h).lerp(Color("#3a2a24"), 0.15), WALL, h, 2.2 + 1.2 * h)
+		if i < bays and h > 0.35:
+			# the sun-faded paint of the upper storey, between the jharokhas
+			var fx := -len * 0.5 + (i + 0.5) * bw + (h - 0.5) * bw * 0.8
+			var frx := minf(0.9 + 0.5 * h, (len * 0.5 - absf(fx)) / 1.4)
+			if frx > 0.3:
+				_blob(m, Vector2(fx, ROOF_Y - 1.4 - h * 0.8), frx, 0.55 + 0.3 * h, BLOB_Z, WALL.lightened(0.1).lerp(Color("#c99a86"), 0.25), WALL, h + 3.0)
+	# rising damp and road splash along the plinth (its face 0.12 out), a patch every 2 to 4 m
+	var at := -len * 0.5 + 0.8
+	while at < len * 0.5 - 0.8:
+		var h := _h(at * 2.3 + 11.0)
+		# (a blob's wobble reaches 1.34 of its radius: it stays on the face, never past a corner)
+		var rx := minf(0.8 + 0.8 * h, (len * 0.5 - absf(at)) / 1.4)
+		if rx > 0.3:
+			_blob(m, Vector2(at, 0.05), rx, 0.42 + 0.2 * h, 0.12 + BLOB_Z, PLINTH.darkened(0.42).lerp(Color("#3e3a2c"), 0.3), PLINTH, h + 7.0)
+		at += 2.0 + 2.0 * h
+
+
+## Soot from the lamps lit at the gate (a dark plume over each lamp niche beside the arch frame)
+## on the portal's face (0.6 m out).
+static func _gate_wear(m: KitMesh, gx: float, gw: float) -> void:
+	var face := TRIM.darkened(0.04)
+	var soot := face.darkened(0.55).lerp(Color("#2b2522"), 0.3)
+	for side: float in [-1.0, 1.0]:
+		var lx: float = gx + side * (gw * 0.5 + 0.32)
+		# the niche: a small dark recess where the diya stands, the soot rising over it
+		m.box(Vector3(lx, 2.05, 0.602), Vector3(0.22, 0.28, 0.004), face.darkened(0.5), 0.0, false, false)
+		m.box(Vector3(lx, 1.89, 0.64), Vector3(0.3, 0.04, 0.08), face.lightened(0.05), 0.0, false, false)
+		_blob(m, Vector2(lx, 2.95), 0.2, 0.55, 0.6 + BLOB_Z, soot, face, 5.0 + side, 0.0)
+
+
+## The temple's brass name plate (P2-298 round 2, the critic: "no carved lettering or plaque"): on the portal's face
+## (0.6 m out), on the pier left of the gate arch under the lamp niche, at eye height.
+static func _plaque(m: KitMesh, gx: float, gw: float, seed: float) -> void:
+	m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(gx - (gw * 0.5 + 0.34), 1.52, 0.6)))
+	Fill.plaque(m, Vector2.ZERO, 0.4, 0.3, 0.0, BRASS.lightened(0.08), seed, 0)
+	m.pop()
+
+
+## A Fill.blob on the side's frame (+z out of the wall): turned to face +z at depth z.
+static func _blob(m: KitMesh, c: Vector2, rx: float, ry: float, z: float, core: Color, rim: Color, seed: float, drop := 0.0) -> void:
+	m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(c.x, c.y, z)))
+	Fill.blob(m, Vector2.ZERO, rx, ry, 0.0, core, rim, seed, drop)
+	m.pop()
+
+
+## A stable hash 0..1 of a number.
+static func _h(x: float) -> float:
+	return fposmod(sin(x * 12.9898 + 4.1) * 43758.5453, 1.0)
 
 
 ## Two tall shikharas and a smaller one between them, a third of the way in from the entrance side, along it.

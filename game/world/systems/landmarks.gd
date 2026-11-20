@@ -15,6 +15,7 @@ const LandmarkModel := preload("res://world/landmarks/landmark_model.gd")
 const LandmarkSlots := preload("res://world/landmark_slots.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const HAZE_SHADER := preload("res://world/landmarks/landmark_haze.gdshader")
+const JALI_SHADER := preload("res://world/landmarks/jali.gdshader")
 ## The haze ceiling of the skyline material (landmark_haze.gdshader): past the distance where the scene fog reaches
 ## it, a landmark stays a pale silhouette. Level 0 keeps the look's own materials and fog.
 const HAZE_CAP := 0.7
@@ -62,9 +63,23 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	# parts, and since step 2 the stone itself (dressed courses; lime plaster on a whitewashed landmark)
 	var lib: GDScript = load("res://render/materials/material_library.gd")
 	lib.tag_kit(materials, lib.LANDMARK_KEYS)
+	# (P2-298) wood, for the doors of the kit's arches (parts_fill.gd): upright boards tinted by the vertex colour
+	materials["wood"] = lib.tag((materials["satin"] as Material).duplicate(), "wood_plank", lib.LANDMARK_WOOD.duplicate())
+	# (P2-298 round 2) the carved stone screens of the kit's arches (jali.gdshader, parts_fill.gd `jali`), and the Lal
+	# Qila metro lodge's own worn sandstone (red_fort.gd: walked up to at 1.5 m, the fort's clean courses read toy-like)
+	var jali := ShaderMaterial.new()
+	jali.shader = JALI_SHADER
+	jali.resource_name = "jali"
+	materials["jali"] = jali
+	materials["lodge"] = lib.tag((materials["matte"] as Material).duplicate(), "kit_stone", lib.LANDMARK_LODGE.duplicate())
 	for recipe: String in lib.LANDMARK_PLASTER:
 		var set := materials.duplicate()
 		set["matte"] = lib.tag((materials["matte"] as Material).duplicate(), str(lib.LANDMARK_PLASTER[recipe]))
+		_recipe_mats[recipe] = set
+	for recipe: String in lib.LANDMARK_SURFACE:
+		var set := materials.duplicate()
+		var spec: Array = lib.LANDMARK_SURFACE[recipe]
+		set["matte"] = lib.tag((materials["matte"] as Material).duplicate(), str(spec[0]), (spec[1] as Dictionary).duplicate())
 		_recipe_mats[recipe] = set
 	for recipe: String in lib.LANDMARK_STONE_OPTS:
 		var set := materials.duplicate()

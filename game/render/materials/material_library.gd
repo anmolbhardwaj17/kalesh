@@ -129,7 +129,8 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	var ag: Variant = opts.get("age", s.get("age", [0.0, 0.0, 0.0, 0.0]))
 	m.set_shader_parameter("age", ag if ag is Vector4 else Vector4(float(ag[0]), float(ag[1]), float(ag[2]), float(ag[3])))
 	# its marks and a carved star (`marks`: kick band, salt line, hand band, tyre rub; `carve`: P2-155 round 3)
-	for u: String in ["marks", "carve"]:
+	# (`render`: painted render up close, P2-298)
+	for u: String in ["marks", "carve", "render"]:
 		var v: Variant = opts.get(u, s.get(u, [0.0, 0.0, 0.0, 0.0]))
 		m.set_shader_parameter(u, v if v is Vector4 else Vector4(float(v[0]), float(v[1]), float(v[2]), float(v[3])))
 	m.set_shader_parameter("detail", _detail)
@@ -171,9 +172,36 @@ const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
 ## (two grids never lined up: a double grid at 1 m, P2-083 step 2), and the shader's own stone pieces are off. India
 ## Gate: 0.95 m courses of blocks 1.9 m long (area sheet, board photos C11 to C20), kept clean (wear 0.15).
 const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15}}
+## A landmark whose walls are painted render, with its own wear (P2-298): [library id, surface options]. The Jain Lal
+## Mandir (blueprint golden M6, Street View 02: red-painted walls on a red plinth; its kit_stone blocks read as a flat
+## repeated block texture at 2 m): painted plaster, worn (patches of newer paint, chips), grime at its foot (contact by
+## the mesh's own height: the recipe's frame stands on the ground; the splash band's drips read as flames), runs from its ledges
+## and the city's grime film low down (lib_surface `age`), salt bloom on the plinth up to about 0.45 m where the washed
+## Chowk paving wicks water up (`marks` y).
+## Round 2 (the critic: "the same soft blotch on every wall", soot and damp faint at 2.5 m): every 3.4 m bay its own
+## coat (`render`: tone 16 percent, a hue shift), pores and pits in the render, the coat faded chalky from about 4 m to
+## the parapet where the sun has it; longer, darker runs and a heavier grime film.
+const LANDMARK_SURFACE := {"jain_temple": ["kit_limewash", {"wear": 0.65, "contact": 1, "age": [1.0, 0.0, 0.85, 0.6], "marks": [0.0, 0.45, 0.0, 0.0], "render": [3.4, 0.16, 1.0, 9.0]}]}
+## The Lal Qila metro lodge (P2-298 round 2, the critic: "flat saturated orange blocks, almost no wear; toy-like at
+## 1.5 m"): the fort's coursed sandstone (kit_stone), worn harder than the fort far off: more block tone, cracks and
+## chipped arrises (wear), runs from the chhajja and the merlons (`age` z) and the city's grime film low down (`age` w).
+const LANDMARK_LODGE := {"wear": 0.85, "age": [1.0, 0.0, 0.8, 0.65]}
+## The painted render of a plinth of the plots (P2-298 round 2, the Lal Qila fence; the critic: "a smooth soft-noise
+## render with no joint or pore"): a cut joint every 1.8 m, each panel its own coat, pores and pits, paint flaked to
+## the grey cement here and there (wear).
+const PLOT_RENDER := {"render": [1.8, 0.12, 1.2, 0.0], "piece": [1.8, 0.0], "joint": 0.012, "wear": 0.85}
+## The wood of the landmark kit's doors (P2-298): upright boards 16 cm wide, tinted by the vertex colour, oiled dark and
+## worn at the edges, grimed from the foot (contact by the mesh's own height).
+const LANDMARK_WOOD := {"tone": Color("#ffffff"), "tone2": Color("#cfc2b0"), "use_color": 1, "piece": [0.16, 2.4], "joint": 0.004, "rough": 0.72, "wear": 0.6, "contact": 1}
 ## The same for the boundary walls, posts and site props of the plots (plot_dress.gd): their painted masonry too
 ## (a coloured wall had no texture at all in the stand-in shader), and their iron.
 const PLOT_KEYS := {"matte": "kit_masonry", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin", "glass": "kit_glass"}
+
+
+## The plots' stand-in materials (plot_dress.gd): PLOT_KEYS, and `render`, a copy of the masonry with PLOT_RENDER.
+static func tag_plots(materials: Dictionary) -> void:
+	tag_kit(materials, PLOT_KEYS)
+	materials["render"] = tag((materials["matte"] as Material).duplicate(), "kit_masonry", PLOT_RENDER.duplicate())
 
 
 static func tag_kit(materials: Dictionary, keys := KIT_KEYS) -> void:

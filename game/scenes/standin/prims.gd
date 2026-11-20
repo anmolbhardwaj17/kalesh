@@ -46,10 +46,14 @@ class Batch:
 		verts.resize(base + count)
 		norms.resize(base + count)
 		cols.resize(base + count)
+		# (P2-298) a primitive may carry its own vertex colours: they multiply `col` (a plinth darker at its foot)
+		var ac := PackedColorArray()
+		if arrays.size() > Mesh.ARRAY_COLOR and arrays[Mesh.ARRAY_COLOR] is PackedColorArray and (arrays[Mesh.ARRAY_COLOR] as PackedColorArray).size() == count:
+			ac = arrays[Mesh.ARRAY_COLOR]
 		for i in count:
 			verts[base + i] = xf * v[i]
 			norms[base + i] = (nb * n[i]).normalized()
-			cols[base + i] = col
+			cols[base + i] = col * ac[i] if not ac.is_empty() else col
 		var ind: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 		var ib := idx.size()
 		idx.resize(ib + ind.size())

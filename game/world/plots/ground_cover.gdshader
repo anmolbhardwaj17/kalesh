@@ -132,6 +132,11 @@ void fragment() {
 	vec3 col;
 	// the cover drawn here (a forecourt or a footway is paved whatever the area's cover)
 	int kind = code;
+	// (code 12, P2-298: a temple's parking court, the Lal Mandir's: interlocking pavers with the wear of parked cars)
+	bool court = code == 12;
+	if (court) {
+		kind = 2;
+	}
 	if (surface == 3 || code == 9) {
 		// the Chowk: its own faces, and every walk and patch of ground the plots step gave its cover (wall to wall)
 		kind = 9;
@@ -164,6 +169,21 @@ void fragment() {
 		float band = 1.0 - step(1.4 + (n1 - 0.5) * 0.15, road_d);
 		col = paver_col(xz, band, near, gfw, jm);
 		col *= 0.88 + mid * 0.24;
+		if (court) {
+			// the cars park nose in day after day (Street View 02): oil and coolant drips in blots a hand to an arm across
+			// where the engines stand, darker tyre tracks along the ways in, sunken and relaid patches of a different
+			// batch of stone, dust blown into the low spots. Shapes a third of a metre and more, so they read at 10 to
+			// 25 m along the ground, where the pavers have long blurred into their mean (golden_pd01_audit 0.007)
+			float drip = smoothstep(0.58, 0.7, fb(xz * 1.4 + 41.0)) * (0.6 + 0.4 * vn(xz * 4.0 + 3.0));
+			float track = smoothstep(0.55, 0.72, fb(vec2(xz.x * 0.25, xz.y * 1.6) + 17.0));
+			float relaid = smoothstep(0.62, 0.66, fb(xz * 0.7 + 63.0));
+			float low = smoothstep(0.5, 0.7, fb(xz * 0.9 + 5.0));
+			col = mix(col, col * lin(vec3(0.92, 0.94, 1.0)) * 1.12, relaid * 0.6);
+			col = mix(col, col * 0.86 + lin(vec3(0.5, 0.45, 0.38)) * 0.12, low * 0.5);
+			col *= 1.0 - track * 0.16;
+			col = mix(col, col * 0.45 + lin(vec3(0.05, 0.045, 0.04)), drip * 0.55);
+			rough = mix(rough, 0.55, drip * 0.6);
+		}
 		if (code == 6) {
 			// the walks of the Red Fort surroundings (cover heritage; blueprint golden F1, Street View 01 and 06, October
 			// 2025): grey cement tiles 0.6 m square, cracked, a few lost and patched with plain grey cement, not red pavers
@@ -431,6 +451,12 @@ void fragment() {
 	vec3 lcol = lh < 0.35 ? lin(vec3(0.7, 0.68, 0.63)) : (lh < 0.5 ? lin(vec3(0.5, 0.3, 0.27)) : (lh < 0.7 ? lin(vec3(0.32, 0.4, 0.5)) : lin(vec3(0.5, 0.44, 0.31))));
 	lcol = mix(lcol, col * 1.4, 0.3);
 	col = mix(col, lcol, lit * 0.85);
+	// the ground seen along the eye from 6 to 40 m (P2-298: there the grain, joints and spots have blurred into their
+	// mean along the grazing view, and the audit read the Chowk by the Lal Mandir, its court and the Lal Qila ground as
+	// one tone, 0.007 to 0.0098 against 0.011): dust, damp and wear in soft patches a third of a metre to a metre across,
+	// the scale that still reads there; gone up close (where the grain carries it) and far off
+	float mband = smoothstep(5.0, 12.0, dist) * (1.0 - smoothstep(40.0, 90.0, dist));
+	col *= 1.0 + ((fb(xz * 1.1 + 71.0) - 0.5) * 0.4 + (fb(xz * 2.3 + 37.0) - 0.5) * 0.24) * mband;
 	// tooth (P2-083: the audit measured slabs and worn concrete as one flat tone up close): every ground surface has
 	// grit a centimetre and a few centimetres across; the noise is mip mapped, so it fades to its mean with distance
 	// (`lib_layers` 0 leaves the grit and the depth out: the cost A/B, scenario city_ground_depth_cost)

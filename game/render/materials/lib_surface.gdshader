@@ -60,6 +60,11 @@ uniform vec4 marks = vec4(0.0);
 // a carved star on the faces of a block (the Chowk bollard's octagram; P2-155 round 3): x the height of its centre
 // over the foot (0: none), y the half size of each of its two squares, z the half width of the cut line, w its depth
 uniform vec4 carve = vec4(0.0);
+// painted render up close (P2-298, the Lal Mandir walls and the Lal Qila fence plinth; 0: off): x the size of a bay or
+// panel along the wall in metres (each its own coat: tone and hue), y how far a bay's tone wanders, z the share of
+// pores and pits in the render, w the height in metres over the foot where the sun has faded the coat chalky (with
+// contact_mode 1: the mesh's own height). With `piece.x` 1 m or more, a joint is cut in the render every piece.x.
+uniform vec4 render = vec4(0.0);
 uniform sampler2D cover_field : filter_linear, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 
@@ -255,6 +260,12 @@ void fragment() {
 			// (P2-275: the audit read a painted plinth at 2 m as 0.0026 near detail against 0.011: the grain of the
 			// render, sand and brush up close, much stronger, still fading with `near`)
 			col = base * (0.92 + (mid - 0.5) * 0.2 + (grain - 0.5) * 0.3 * near);
+			// (P2-298: a painted wall at 5 to 25 m read as one flat tone, 0.004 to 0.008 near detail against 0.011: the
+			// grain is mipped away there) the trowel and brush unevenness of the render, a hand across, and the paint's
+			// own mottle a few centimetres across, both fading with distance
+			// (stronger from 8 to 20 m on: in the shade of a north face at 20 to 25 m it still read 0.0076)
+			float mfar = 1.0 + 1.2 * smoothstep(8.0, 20.0, dist);
+			col *= 1.0 + ((lib_vn(p * 6.5 + 13.0) - 0.5) * 0.18 + (lib_fbm(p * 2.6 + 29.0) - 0.5) * 0.12) * near * mfar;
 			float patchy = smoothstep(0.6, 0.66, lib_fbm(p * 0.23 + 31.0)) * wear;
 			col = mix(col, base2, patchy * 0.6);
 			float hair = (1.0 - smoothstep(0.004, 0.02, abs(lib_fbm(p * 0.9 + 11.0) - 0.5))) * smoothstep(0.45, 0.7, big) * near * (0.4 + wear);
@@ -262,10 +273,53 @@ void fragment() {
 			chip = smoothstep(0.72, 0.78, lib_fbm(pa * 1.7 + 53.0)) * smoothstep(0.5, 0.9, wear + fine * 0.4) * near;
 			col = mix(col, base2 * 0.8 + 0.02, chip * 0.7);
 			h = (mid - 0.5) * 0.004 - hair * 0.002 - chip * 0.002;
+			if (render.x > 0.0) {
+				// painted render (P2-298, the critic: "the same soft blotch on every wall", "no joint or pore"): every bay
+				// its own coat (a newer or older paint, a shade off in tone and hue), the coat faded chalky high up where
+				// the sun has it, pores and pits in the sand render, a cut joint every piece.x, and where the paint has
+				// flaked the grey cement shows with a dark rim of lifted paint
+				vec2 bay = floor(vec2(p.x / render.x, p.y / (render.x * 0.7)));
+				float hb = lib_hash(bay + 7.0);
+				float hb2 = lib_hash(bay + 19.0);
+				col *= 1.0 + (hb - 0.5) * render.y;
+				col = mix(col, col * vec3(1.07, 0.95, 0.88), hb2 * render.y * 1.4);
+				if (contact_mode == 1 && render.w > 0.0) {
+					float fade = smoothstep(render.w * 0.45, render.w, v_l.y) * (0.6 + 0.4 * lib_fbm(p * 0.4 + 3.0));
+					col = mix(col, col * 1.18 + vec3(0.03, 0.026, 0.022), fade * 0.45);
+				}
+				// (a pore is a round dot a third of its 2.2 cm cell, off its centre; a pit a 6 cm cell's: never the whole
+				// cell, which read as square pixels)
+				float pz2 = 1.0 - smoothstep(0.004, 0.01, fp);
+				vec2 pc0 = floor(p / 0.022);
+				vec2 po = fract(p / 0.022) - 0.5 - (vec2(lib_hash(pc0 + 1.0), lib_hash(pc0 + 2.0)) - 0.5) * 0.4;
+				float pore = step(1.0 - render.z * 0.25, lib_hash(pc0 + 5.0)) * (1.0 - smoothstep(0.12, 0.2, length(po))) * smoothstep(0.35, 0.6, lib_vn(p * 6.0 + 2.0)) * pz2;
+				vec2 pc1 = floor(p / 0.06);
+				vec2 pq = fract(p / 0.06) - 0.5 - (vec2(lib_hash(pc1 + 3.0), lib_hash(pc1 + 4.0)) - 0.5) * 0.5;
+				float pit = step(1.0 - render.z * 0.08, lib_hash(pc1 + 9.0)) * (1.0 - smoothstep(0.1, 0.22, length(pq))) * pz2;
+				col *= 1.0 - pore * 0.4 - pit * 0.3;
+				float cj = 0.0;
+				if (piece.x >= 1.0 && wall) {
+					cj = lib_lines(p.x / piece.x, joint / piece.x, fwp.x / piece.x, joint / piece.x * 0.6);
+					col = mix(col, col * 0.42, cj * 0.85);
+				}
+				// (walls only: a trodden step or a coping wears, it does not flake; small and rare, a palm across)
+				float fl = lib_fbm(pa * 1.6 + 211.0);
+				float flake = smoothstep(0.745, 0.765, fl) * smoothstep(0.45, 0.8, wear + fine * 0.3) * near * float(wall);
+				float lift = (smoothstep(0.725, 0.745, fl) * near * float(wall) - flake);
+				vec3 cement = vec3(0.17, 0.15, 0.125) * (0.8 + grain * 0.35);
+				col = mix(col, col * 0.62, max(lift, 0.0) * 0.6);
+				col = mix(col, cement, flake * 0.9);
+				h += -(pore * 0.0012 + pit * 0.002 + cj * 0.004 + flake * 0.0015) + max(lift, 0.0) * 0.0008;
+			}
 		} else if (kd == 4 || kd == 9) {
 			// painted metal, plastic and rubber: an even coat, chips down to the primer or the steel (tone2) where it is
 			// worn, scuffs, rust running down from the chips
 			col = base * (0.95 + (mid - 0.5) * 0.1);
+			// (P2-298: a painted iron post at 1.5 m read one tone, 0.0093 against 0.011) the coat weathered unevenly: chalky,
+			// sun-faded patches, darker dirt held in the brush marks and the pitting of old paint over iron (a centimetre
+			// or two across: on an 8 cm post the only scale that shows within a few pixels), close up only
+			col *= 1.0 + ((lib_vn(pa * 9.0 + 5.0) - 0.5) * 0.16 + (lib_vn(vec2(pa.x * 4.0, pa.y * 26.0) + 19.0) - 0.5) * 0.1
+				+ (lib_vn(pa * 55.0 + 3.0) - 0.5) * 0.3) * close * (0.4 + wear);
 			chip = smoothstep(0.7 - wear * 0.12, 0.76 - wear * 0.12, lib_fbm(pa * 3.1 + 71.0)) * smoothstep(0.3, 0.6, lib_vn(pa * 11.0)) * near;
 			float scuff = (1.0 - smoothstep(0.0, 0.03, abs(lib_fbm(vec2(pa.x * 1.3 + pa.y * 0.4, pa.y * 9.0)) - 0.5))) * close * wear;
 			col = mix(col, col * 1.25 + 0.01, scuff * 0.35);

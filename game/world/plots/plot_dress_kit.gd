@@ -6,7 +6,7 @@ extends RefCounted
 
 const Geo := preload("res://scenes/standin/geo.gd")
 const WHEEL_SEG := 10
-const Layers := preload("res://world/kits/layers.gd")
+const Sweep := preload("res://world/plots/sweep.gd")
 
 
 static func prop(s: Geo.Sink, k: String, v: float) -> void:
@@ -150,9 +150,14 @@ static func _every(pts: PackedVector3Array, step: float) -> Array:
 ## An iron railing on a red-painted masonry plinth (P2-275, golden street). `fort_fence`: the edge of the Lal Qila
 ## ground on Netaji Subhash Marg (Street View 06, October 2025), a brown iron bar fence about 1.9 m over a low red
 ## plinth, square iron posts every 2.7 m. `temple_railing`: the Jain Lal Mandir's front (Street View 02), a red iron
-## railing on a knee-high red plinth with red square piers every 3 m. The paint is faded and dusty: the plinth's foot
-## darker with splash and soot, its coping a lighter worn red, the iron with rust (fence.gdshader kind 0).
-## `bars` is plot_kit.gd's Quads of the fence_bars shader (UV.x metres along, UV.y 0 to 1 up).
+## railing on a knee-high red plinth with red square piers every 3 m. `bars` is plot_kit.gd's Quads of the fence_bars
+## shader (UV.x metres along, UV.y 0 to 1 up).
+## P2-298 (critic: "flat red with block seams, no dust at its foot, bars plain with no finials"): the plinth is one
+## swept piece along the whole line (sweep.gd: mitred, no box ends or steps), its faces darkening smoothly toward the
+## foot where the splash and the damp rise, its tone wandering a little along it, a coping proud of it; road dust
+## drifts against its foot on both sides; the bars run through the top rail to spear finials (fence.gdshader kind 0,
+## rust at their feet); every post has a cap, a ball finial and a flange on the coping (the boxed rust runs under
+## the posts read as seams in the plinth and are gone).
 static func plinth_railing(s: Geo.Sink, bars: RefCounted, kind: String, pts: PackedVector3Array, v: float) -> void:
 	var temple := kind == "temple_railing"
 	var plinth := Color("#9c4530").lerp(Color("#8a3f2c"), v) if temple else Color("#8a4a3b").lerp(Color("#7e4436"), v)
@@ -160,42 +165,52 @@ static func plinth_railing(s: Geo.Sink, bars: RefCounted, kind: String, pts: Pac
 	var iron := Color("#7a2f22") if temple else Color("#4a3426").lerp(Color("#55392a"), v)
 	var ph := 0.85 if temple else 0.42
 	var top := 2.15 if temple else 1.95
-	var th := 0.34 if temple else 0.3
+	var hw := 0.17 if temple else 0.15
+	# the plinth: up its left face, a small chamfer, across the top, down the right face; darker toward the foot
+	var sec := PackedVector2Array([Vector2(-hw, -0.25), Vector2(-hw, 0.0), Vector2(-hw, 0.17), Vector2(-hw, ph - 0.02),
+		Vector2(-hw + 0.02, ph), Vector2(hw - 0.02, ph), Vector2(hw, ph - 0.02), Vector2(hw, 0.17), Vector2(hw, 0.0), Vector2(hw, -0.25)])
+	var mul := PackedFloat32Array([0.5, 0.62, 0.93, 1.0, 1.03, 1.03, 1.0, 0.93, 0.62, 0.5])
+	# (P2-298 round 2: the painted render of the plots, "render": cut joints, pores, flaking to the cement)
+	Sweep.sweep(s, "render", plinth, pts, sec, mul, true, 0.06)
+	# the coping: 3 cm proud of the faces, a lighter worn red; along its middle, where the bars stand in it, a soft dark
+	# line of the rust and dirt the rain washes off them and the water that sits there (it also grounds the bars: their
+	# own shadow on the coping is off, fence.gdshader)
+	var ch := hw + 0.03
+	Sweep.sweep(s, "render", cope, pts, PackedVector2Array([Vector2(-ch, ph - 0.02), Vector2(-ch, ph + 0.05), Vector2(-ch + 0.02, ph + 0.07),
+		Vector2(-0.05, ph + 0.07), Vector2(-0.012, ph + 0.07), Vector2(0.012, ph + 0.07), Vector2(0.05, ph + 0.07),
+		Vector2(ch - 0.02, ph + 0.07), Vector2(ch, ph + 0.05), Vector2(ch, ph - 0.02)]),
+		PackedFloat32Array([0.86, 1.0, 1.04, 0.97, 0.7, 0.7, 0.97, 1.04, 1.0, 0.86]), true, 0.05)
+	# road dust against the foot, both sides: a low drift sloping out 25 to 35 cm
+	var dust := Color("#8c7f6b")
+	Sweep.sweep(s, "matte", dust, pts, PackedVector2Array([Vector2(-hw - 0.3, -0.05), Vector2(-hw + 0.004, 0.045)]), PackedFloat32Array([1.04, 0.92]), false, 0.08)
+	Sweep.sweep(s, "matte", dust, pts, PackedVector2Array([Vector2(hw - 0.004, 0.045), Vector2(hw + 0.3, -0.05)]), PackedFloat32Array([0.92, 1.04]), false, 0.08)
 	var acc := 0.0
-	var n := 0
 	for k in range(1, pts.size()):
 		var a := pts[k - 1]
 		var b := pts[k]
-		var o := Layers.STEP if k % 2 == 0 else 0.0
-		# the plinth in patches of about 1.3 m (P2-275: one flat paint read flat at 2 m): each patch its own repaint and
-		# fade, its coping worn lighter or darker, its foot splashed to its own height
-		var l := Vector2(b.x - a.x, b.z - a.z).length()
-		var parts := maxi(1, int(round(l / 1.3)))
-		for i in parts:
-			var pa := a.lerp(b, float(i) / parts)
-			var pb := a.lerp(b, float(i + 1) / parts)
-			var h := _h(pa.x * 0.37 + pa.z * 1.91)
-			var oo := Layers.STEP if n % 2 == 0 else 0.0
-			n += 1
-			var paint := plinth.lerp(plinth.lightened(0.16), h * 0.8) if h < 0.5 else plinth.lerp(plinth.darkened(0.14), (h - 0.5) * 1.2)
-			_seg_box(s, "matte", paint, pa, pb, th + 2.0 * oo, -0.25, ph + oo, th * 0.5)
-			_seg_box(s, "matte", cope.darkened(0.12 * _h(pa.x * 1.3 - pa.z)), pa, pb, th + 0.06 + 2.0 * oo, ph + oo, ph + 0.06 + oo, th * 0.5 + 0.01)
-			# the foot: splashed dirt and soot, a hand high and uneven
-			_seg_box(s, "matte", paint.darkened(0.32 + 0.12 * h), pa, pb, th + 0.02 + 2.0 * oo, -0.25, 0.1 + 0.12 * _h(pa.z * 2.1 + pa.x) + oo, th * 0.5 + 0.02)
-		_bar_panel(bars, a, b, ph + 0.06, top, acc, iron)
-		# a top rail a little proud of the bars
-		_seg_box(s, "metal", iron, a + Vector3(0, top - 0.06, 0), b + Vector3(0, top - 0.06, 0), 0.05 + 2.0 * o, -0.02 - o, 0.03 + o)
+		# the bars from the coping to their spear tips, 16 cm over the top rail
+		_bar_panel(bars, a, b, ph + 0.07, top + 0.16, acc, iron)
 		acc += Vector2(b.x - a.x, b.z - a.z).length()
+	# the top rail, one swept bar under the tips
+	Sweep.sweep(s, "metal", iron, pts, PackedVector2Array([Vector2(-0.025, top - 0.08), Vector2(-0.025, top - 0.03), Vector2(0.025, top - 0.03),
+		Vector2(0.025, top - 0.08), Vector2(-0.025, top - 0.08)]), PackedFloat32Array([1.0, 1.0, 1.0, 1.0, 1.0]), true, 0.04)
 	var every := 3.0 if temple else 2.7
 	for p: Vector3 in _every(pts, every):
+		var yaw := _yaw_at(pts, p)
 		if temple:
 			# a red square pier through the railing with a lighter cap
-			s.box("matte", plinth.lightened(0.05), p + Vector3(0, (top + 0.1) * 0.5 - 0.1, 0), Vector3(0.42, top + 0.1, 0.42))
-			s.box("matte", cope, p + Vector3(0, top + 0.05, 0), Vector3(0.5, 0.1, 0.5))
+			s.box("matte", plinth.lightened(0.05), p + Vector3(0, (top + 0.1) * 0.5 - 0.1, 0), Vector3(0.42, top + 0.1, 0.42), yaw)
+			s.box("matte", cope, p + Vector3(0, top + 0.05, 0), Vector3(0.5, 0.1, 0.5), yaw)
 		else:
-			s.box("metal", iron.darkened(0.1), p + Vector3(0, (ph + top) * 0.5 + 0.03, 0), Vector3(0.08, top - ph + 0.06, 0.08))
-			# rust run from the post's foot down the plinth's faces (a streak 10 mm proud of each face)
-			s.box("matte", Color("#5a3324").lerp(plinth, 0.35), p + Vector3(0, ph - 0.14, 0), Vector3(0.07, 0.3, th + 0.02), _yaw_at(pts, p))
+			s.box("metal", iron.darkened(0.1), p + Vector3(0, (ph + top) * 0.5 + 0.05, 0), Vector3(0.08, top - ph + 0.1, 0.08), yaw)
+			# its cap and ball finial over the bars' tips, and a flange on the coping
+			s.box("metal", iron.darkened(0.15), p + Vector3(0, top + 0.12, 0), Vector3(0.11, 0.03, 0.11), yaw)
+			s.ball("metal", iron.darkened(0.05), p + Vector3(0, top + 0.19, 0), Vector3(0.045, 0.055, 0.045), 8)
+			s.box("metal", iron.darkened(0.2), p + Vector3(0, ph + 0.08, 0), Vector3(0.13, 0.02, 0.13), yaw)
+			# (P2-298 round 2, the critic: "the rail has no brackets or welds") the clamp where the top rail meets the
+			# post, and the bottom rail's welded lug
+			s.box("metal", iron.darkened(0.12), p + Vector3(0, top - 0.055, 0), Vector3(0.12, 0.08, 0.075), yaw)
+			s.box("metal", iron.darkened(0.12), p + Vector3(0, ph + 0.07 + (top + 0.16 - ph - 0.07) * 0.08, 0), Vector3(0.11, 0.06, 0.07), yaw)
 
 
 ## The yaw of the polyline's piece nearest a point (as _seg_box turns its boxes: x along the line).
@@ -210,11 +225,6 @@ static func _yaw_at(pts: PackedVector3Array, p: Vector3) -> float:
 			best = d
 			yaw = atan2(-(b.y - a.y), b.x - a.x)
 	return yaw
-
-
-## A stable hash 0..1 of a number (patch tones that stay put).
-static func _h(x: float) -> float:
-	return fposmod(sin(x * 12.9898 + 4.1) * 43758.5453, 1.0)
 
 
 ## A see-through bar panel from a to b, h0 to h1 over each end's ground (as plot_kit.gd _panel).

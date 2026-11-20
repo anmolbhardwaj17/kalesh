@@ -1,0 +1,66 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-298",
+  "commit": "78a88372",
+  "sha": "78a88372339678ba0ecf7b7e027828c0b8afdcc3",
+  "date": "2026-11-21",
+  "hash": "063897898b2c1f1e",
+  "from": "harness/reports/critic/P2-298.md",
+  "imported": "2026-11-20T19:27:53.596Z",
+  "recorded": [
+    "wall_fort_fence",
+    "lm_jain_temple"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "wall_fort_fence",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 6.5,
+        "light": 7,
+        "game": 8
+      },
+      "why": {
+        "shape": "swept plinth with coping, arrowhead bars, ball-top posts, continuous (fe_fence_walk, fe_north_walk",
+        "size": "about 1.6 m fence on a 0.5 m plinth",
+        "material": "plinth is a smooth soft-noise red render with no joint or pore at 1.6 m (fe_fence_close), reads as painted concrete but flat",
+        "wear": "dust on the coping and darker foot read, bar rust is only a tint, no paint loss on the plinth",
+        "detail": "finials, posts with base plates, bar tips right; rail has no brackets or welds",
+        "mounting": "bars end in a halftone dither fringe over the coping (alpha shadow dither) at 1.6 m, known renderer-wide",
+        "light": "warm and in step with the afternoon key",
+        "game": "marks the fort edge and keeps the player on the walk"
+      },
+      "note": "continuous fence on a red plinth as in Street View 06; close the plinth is soft and the bar feet dither"
+    },
+    {
+      "id": "lm_jain_temple",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 8
+      },
+      "why": {
+        "shape": "two storey hall, arches with stone jali and boarded doors, twin spires, event gate (fe_mandir_road, fe_mandir_chowk",
+        "size": "arches 3 m, doors 2.7 m, steps 15 cm",
+        "material": "red render is a soft even blotch noise, the same at every wall (fe_mandir_close), stone surrounds and brass studs help",
+        "wear": "soot over the niches, damp at the foot and rain runs are there but faint, nothing on the upper wall at 2.5 m",
+        "detail": "jali is a regular square grid, doors are plain dark panels, no carved lettering or plaque",
+        "mounting": "railing, steps and plinth rest on the Chowk stone, no gap",
+        "light": "reads in the afternoon light, doors read as deep black",
+        "game": "clear landmark at the Chowk end"
+      },
+      "note": "a believable red mandir front now, but close range the face is still uniform and the jali is mechanical"
+    }
+  ]
+}
