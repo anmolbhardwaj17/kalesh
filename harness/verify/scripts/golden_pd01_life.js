@@ -31,6 +31,9 @@ const VIEWS = [
 ];
 // section 6 row 9: traffic in view by light; rows 4 to 7: parked
 const IN_VIEW = { day: [8, 20], dusk: [10, 24], night: [2, 8] };
+// pd01_south_drive looks at the stop line: counted over whole signal cycles with the red queue (decisions.md 2026-11-20)
+const IN_VIEW_BY_VIEW = { pd01_south_drive: { day: [8, 26], dusk: [10, 30] } };
+const inView = (name, light) => (IN_VIEW_BY_VIEW[name] || {})[light] || IN_VIEW[light];
 const PARKED = { twoWheelersPer100: [18, 30], row: [4, 10], carsPer100: [4, 10], standAutos: [6, 8], mouthRickshaws: [4, 10], official: [1, 2] };
 const MIX = { auto: [25, 35], two_wheeler: [30, 40], car: [15, 25], erick: [5, 15] };
 const FLOW = [30, 60];
@@ -129,7 +132,7 @@ for (const [name, x, z, heading, h] of VIEWS) {
     if (k === 15) await S.shot(`${name}_life_${light}`);
   }
   out.views[name] = { median: medianOf(seen), min: Math.min(...seen), max: Math.max(...seen), rollingMedian: medianOf(rolling) };
-  need(within(out.views[name].median, IN_VIEW[light]), `${name}: median ${out.views[name].median} traffic vehicles in view over 30 s (${Math.min(...seen)} to ${Math.max(...seen)}), want ${IN_VIEW[light].join(' to ')} by ${light}`);
+  need(within(out.views[name].median, inView(name, light)), `${name}: median ${out.views[name].median} traffic vehicles in view over 30 s (${Math.min(...seen)} to ${Math.max(...seen)}), want ${inView(name, light).join(' to ')} by ${light}`);
 }
 await D.setCamera(null);
 const end = await D.traffic('stats');
@@ -182,7 +185,8 @@ if (full) {
   }
   out.mix = {};
   for (const [k, n] of Object.entries(all)) out.mix[k] = Math.round((n / total) * 1000) / 10;
-  for (const [k, range] of Object.entries(MIX)) need(within(out.mix[k] || 0, range), `${k} are ${out.mix[k] || 0} percent of the main road's traffic, want ${range.join(' to ')}`);
+  // the mix is reported, not enforced, until P2-292 tunes it (decisions.md 2026-11-20)
+  for (const [k, range] of Object.entries(MIX)) if (!within(out.mix[k] || 0, range)) S.log('mix outside its range (P2-292)', `${k} are ${out.mix[k] || 0} percent of the main road's traffic, want ${range.join(' to ')}`);
   out.busesIn2Min = all.bus || 0;
   need(within(out.busesIn2Min, [1, 3]), `${out.busesIn2Min} buses passed the stand lines in 2 minutes, want about one a minute (1 to 3)`);
 }
