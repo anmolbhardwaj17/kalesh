@@ -20,7 +20,7 @@ export function readTile(buf) {
   return { origin: head.origin, meshes };
 }
 
-const VEHICLES = new Set(['hatch', 'sedan', 'suv', 'van', 'taxi', 'auto', 'erick', 'scooter', 'moto', 'bus', 'truck', 'tempo']);
+const VEHICLES = new Set(['hatch', 'sedan', 'suv', 'van', 'taxi', 'auto', 'erick', 'scooter', 'moto', 'bus', 'truck', 'tempo', 'cycle_rick', 'police_van']);
 const readJ = (f, d = null) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 
 /** The tile index of a game folder ({size, offset, tiles}), or null when the tiles are not baked there. */

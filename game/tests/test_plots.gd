@@ -10,7 +10,8 @@ const Geo := preload("res://scenes/standin/geo.gd")
 
 ## Vehicle footprints of tools/plots/plan.ts SIZES (length, width): a part may not reach past them by more than 10 cm.
 const SIZES := {"hatch": [4.4, 1.8], "sedan": [4.8, 1.8], "suv": [4.8, 1.85], "taxi": [4.8, 1.8], "van": [3.95, 1.55],
-	"auto": [2.9, 1.4], "erick": [2.85, 1.15], "scooter": [1.9, 0.75], "moto": [2.1, 0.85], "scrap": [4.4, 1.8]}
+	"auto": [2.9, 1.4], "erick": [2.85, 1.15], "scooter": [1.9, 0.75], "moto": [2.1, 0.85], "scrap": [4.4, 1.8],
+	"cycle_rick": [2.4, 1.1], "police_van": [4.5, 1.8]}
 
 var t
 var tree: SceneTree

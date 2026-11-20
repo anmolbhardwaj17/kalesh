@@ -1,9 +1,12 @@
 ## The debug hooks traffic(cmd, opts) and gps(cmd, opts) of docs/GAME_HOOKS.md (P2-045): they drive the traffic
 ## stand-in (game/ai/traffic.gd) and the route line (game/ui/gps.gd) of the streamed city the way a mission would
 ## (start traffic, set a target); they never move the player. A child of the debug server, made on first use.
-##   traffic start {count, radius, at: [x, z], mix: {car, auto, two_wheeler}, seed} | stop | info
+##   traffic start {count, radius, at: [x, z], mix: {car, auto, two_wheeler}, seed} | start {zone, seed} | stop | info
+##           | stats {reset} | signals | life {zone} | view {reach}  (P2-161: game/debug/life_probe.gd)
 ##   gps set {to: [x, y, z] or [x, z]} | clear | info | plan {from: [x, y, z], to: [x, y, z], mode, heading}
 extends Node
+
+const LifeProbe := preload("res://debug/life_probe.gd")
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -21,7 +24,18 @@ func hook(method: String, a: Array) -> Dictionary:
 				return {"ok": true, "result": city.traffic.info()}
 			"info":
 				return {"ok": true, "result": city.traffic.info()}
-		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info)" % cmd}
+			# (P2-161) the zone traffic's numbers without the agent list, its signals, and the life metric
+			"stats":
+				if bool(o.get("reset", false)) and city.traffic.zone != null:
+					city.traffic.zone.reset_counters()
+				return {"ok": true, "result": city.traffic.info(false)}
+			"signals":
+				return {"ok": true, "result": city.traffic.signals.info()}
+			"life":
+				return {"ok": true, "result": LifeProbe.parked(city, str(o.get("zone", "pd01")))}
+			"view":
+				return {"ok": true, "result": LifeProbe.in_view(city, float(o.get("reach", 120.0)))}
+		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view)" % cmd}
 	match cmd:
 		"set":
 			var to: Variant = _vec(o.get("to"))

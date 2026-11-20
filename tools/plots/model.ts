@@ -56,6 +56,27 @@ export interface Stand {
   count: number;
 }
 
+/**
+ * A pinned row of parked vehicles (P2-161): a line the area study drew (a blueprint's parking pattern), laid from `a`
+ * toward `b`. `face`: `along` (nose to tail on the line, a rank at a kerb or a parallel row), `across` (side by side,
+ * square to the line, the bike rows at a kerb) or the angle in degrees of the vehicles' fronts from the line (angled
+ * stalls). At most `count` are placed and at least `min` are expected (fewer counts in the check `row_short`). `on`:
+ * `walk` lets the row stand on a paved walk (a rank on a footpath strip where the study says so). `flip`: the share
+ * that faces the other way. `gap`: metres between two neighbours, drawn in that range.
+ */
+export interface Row {
+  id: string;
+  a: XZ;
+  b: XZ;
+  kinds: Record<string, number>;
+  count: number;
+  min?: number;
+  face: 'along' | 'across' | number;
+  on?: 'walk';
+  flip?: number;
+  gap?: [number, number];
+}
+
 export interface Roadwork {
   id: string;
   x: number;
@@ -113,6 +134,8 @@ export interface PlanInput {
   osm: OsmFeatures;
   backFaces?: BackFace[];
   vendors?: VendorPin[];
+  /** Pinned rows of parked vehicles (P2-161, place_rows.ts). */
+  rows?: Row[];
   seed: number;
 }
 
@@ -124,8 +147,10 @@ export interface Prop {
   yaw: number;
   /** A variant draw 0..1 (colour, model). */
   v: number;
-  /** Who placed it: lot, kerb, two_wheeler, stand, site, fuel, compound, osm_wall, roadworks, service. */
+  /** Who placed it: lot, kerb, two_wheeler, stand, site, fuel, compound, osm_wall, roadworks, service, row. */
   by: string;
+  /** `walk`: a pinned row's vehicle that may stand on a paved walk (P2-161); the checks let it. */
+  on?: 'walk';
   /** Half sizes of its footprint along its front and across (props that stand on the ground; vehicles use SIZES). */
   hu?: number;
   hv?: number;
@@ -178,11 +203,13 @@ export const KERB_GAP = 0.35;
 export const SIZES: Record<string, [number, number]> = {
   hatch: [4.4, 1.8], sedan: [4.8, 1.8], suv: [4.8, 1.85], taxi: [4.8, 1.8], van: [3.95, 1.55],
   auto: [2.9, 1.4], erick: [2.85, 1.15], scooter: [1.9, 0.75], moto: [2.1, 0.85], scrap: [4.4, 1.8],
+  // (P2-161) a cycle rickshaw and a police van (a PCR), the golden street's rank and its official vehicle
+  cycle_rick: [2.4, 1.1], police_van: [4.5, 1.8],
 };
 export const CARS = new Set(['hatch', 'sedan', 'suv', 'taxi', 'van']);
-export const VEHICLES = new Set([...CARS, 'auto', 'erick', 'scooter', 'moto', 'scrap']);
-/** Vehicles that must be able to drive out (two-wheelers are wheeled out; scrap stays where it died). */
-export const DRIVEN = new Set([...CARS, 'auto', 'erick']);
+export const VEHICLES = new Set([...CARS, 'auto', 'erick', 'scooter', 'moto', 'scrap', 'cycle_rick', 'police_van']);
+/** Vehicles that must be able to drive out (two-wheelers and cycle rickshaws are wheeled out; scrap stays where it died). */
+export const DRIVEN = new Set([...CARS, 'auto', 'erick', 'police_van']);
 /** A lamp pole stands 1.3 m past a lamp road's edge: vehicles keep this far from such an edge (m). */
 export const LAMP_KEEP = 1.65;
 /** Exit path: the free corridor in front of or behind a vehicle (m), the clearance there to turn (m), and the

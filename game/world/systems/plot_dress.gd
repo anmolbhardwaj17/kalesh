@@ -43,7 +43,7 @@ const FIT_GAP_M := 0.05
 const FIT_CELL_M := 8.0
 const MIRROR_W := 0.9
 const STANDIN_DIMS := {"hatch": [1.74, 4.2], "sedan": [1.74, 4.6], "suv": [1.74, 4.2], "taxi": [1.74, 4.6],
-	"van": [1.5, 3.75], "auto": [1.3, 2.6], "erick": [1.0, 2.7], "scooter": [0.45, 1.5], "moto": [0.55, 2.0], "scrap": [1.74, 4.2]}
+	"van": [1.5, 3.75], "auto": [1.3, 2.6], "erick": [1.0, 2.7], "scooter": [0.45, 1.5], "moto": [0.55, 2.0], "scrap": [1.74, 4.2], "cycle_rick": [1.0, 2.36], "police_van": [1.76, 4.36]}
 const PAINT_SHADER := preload("res://world/plots/paint.gdshader")
 const FENCE_SHADER := preload("res://world/plots/fence.gdshader")
 const GROUND_SHADER := preload("res://world/plots/ground_cover.gdshader")
@@ -83,6 +83,7 @@ var model_vehicles := 0
 ## Parked spots left empty because no model fitted at its real size (live tiles).
 var parked_skipped := 0
 var _banded := {}
+var _parked := {}  # the parked vehicles drawn per live tile, {tile key: [[kind, world x, world z]]} (parked_near())
 var _band_queue: Array = []
 var _band_from := Vector3(INF, INF, INF)
 var _band_count := [0, 0, 0, 0]
@@ -185,7 +186,7 @@ static func _flat(s: Geo.Sink) -> Dictionary:
 
 func prepare(tile: Dictionary) -> Variant:
 	var tid := "%d_%d" % [tile.key.x, tile.key.y]
-	var part := {"meshes": [], "triangles": 0, "vehicles": 0, "walls": 0, "nodes": [], "models": 0, "groups": {}, "skipped": 0}
+	var part := {"meshes": [], "triangles": 0, "vehicles": 0, "walls": 0, "nodes": [], "models": 0, "groups": {}, "skipped": 0, "parked": []}
 	if not tiles.has(tid):
 		return part
 	var path := folder + "plots/%s.json" % tid
@@ -241,6 +242,7 @@ func prepare(tile: Dictionary) -> Variant:
 					if _clear(occupied, fp):
 						_occupy(occupied, fp)
 						_add_parked(groups, pk, xf)
+						(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z])
 						part.vehicles += 1
 						part.models += 1
 						fitted = true
@@ -251,6 +253,7 @@ func prepare(tile: Dictionary) -> Variant:
 			_occupy(occupied, _footprint(xf, [], k))
 			var list: Array = protos[k]
 			_merge(veh, list[clampi(int(v * list.size()), 0, list.size() - 1)], xf)
+			(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z])
 			part.vehicles += 1
 		else:
 			var s: Geo.Sink = near if k in SMALL else far
@@ -414,6 +417,7 @@ static func _tris(s: Geo.Sink, q: Dictionary) -> int:
 ## One mesh node a step (walls and props, the small props, the vehicles, the paint), so a dense tile spreads its
 ## nodes over a few frames instead of adding them all in one (verifier 2026-11-15: hitches on the CP radial path).
 func attach(tile: Dictionary, part: Variant) -> bool:
+	_parked[tile.key] = part.get("parked", [])
 	if not (part.groups as Dictionary).is_empty() and not part.has("mm"):
 		_attach_parked(tile, part)
 		return false
@@ -466,9 +470,18 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 				n.queue_free()
 	part.nodes.clear()
 	part.meshes = []
+	_parked.erase(_tile.key)
 	_banded.erase(_tile.key)
 	part.erase("mm")
 	return true
+
+
+## The parked vehicles drawn now within r m of (x, z), [[kind, x, z]]: the life metric counts them (P2-161).
+func parked_near(x: float, z: float, r: float) -> Array:
+	var out := []
+	for key: Vector2i in _parked:
+		out.append_array((_parked[key] as Array).filter(func(p: Array) -> bool: return Vector2(float(p[1]) - x, float(p[2]) - z).length() <= r))
+	return out
 
 
 func info() -> Dictionary:

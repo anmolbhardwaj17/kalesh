@@ -272,6 +272,58 @@
       ],
       "priority": 1,
       "created": "2026-11-15T11:20:34.536Z"
+    },
+    {
+      "id": "sfx_horn_auto",
+      "desc": "A CNG auto rickshaw horn, one short impatient beep-beep at a signal turning green, close, dry, no music",
+      "prompt": null,
+      "duration_s": 0.8,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "PD-01"
+      ],
+      "priority": 2,
+      "created": "2026-11-20T00:15:11.024Z"
+    },
+    {
+      "id": "sfx_horn_two_wheeler",
+      "desc": "A commuter motorbike horn, one thin high short beep in city traffic, close, dry, no music",
+      "prompt": null,
+      "duration_s": 0.6,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "PD-01"
+      ],
+      "priority": 2,
+      "created": "2026-11-20T00:15:11.080Z"
+    },
+    {
+      "id": "sfx_horn_car",
+      "desc": "A small Indian hatchback horn, two short taps in a traffic queue, close, dry, no music",
+      "prompt": null,
+      "duration_s": 0.9,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "PD-01"
+      ],
+      "priority": 2,
+      "created": "2026-11-20T00:15:11.139Z"
+    },
+    {
+      "id": "sfx_horn_bus",
+      "desc": "A city bus air horn, one loud long blast in Delhi traffic, close, dry, no music",
+      "prompt": null,
+      "duration_s": 1.4,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "PD-01"
+      ],
+      "priority": 3,
+      "created": "2026-11-20T00:15:11.200Z"
     }
   ]
 }
