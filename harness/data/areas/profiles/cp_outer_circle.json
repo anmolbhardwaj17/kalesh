@@ -51,7 +51,8 @@
   "hoardings": "high",
   "bus_shelters": "medium",
   "barricades": "medium",
-  "parking_bays": "very_high"
+  "parking_bays": "very_high",
+  "street_signs": "medium"
  },
  "signs": {
   "density": "very_high",
@@ -87,6 +88,7 @@
   "life": "sheet cp_outer_circle 'Vendors and street life' (more traffic and less leisure, commuters, delivery riders, taxi stands, hawkers at subway mouths) and 'Parking and vehicles' (taxis, autos, buses, a lot of two-wheelers, rows of roadside parking)",
   "sound": "sheet cp_outer_circle 'What makes this area unlike the others': arterial scale, bus traffic and gantry signs; 'Vendors and street life': more traffic and less leisure",
   "wear": "sheet cp_outer_circle 'Typical clutter and wear': wear 0.2",
-  "road": "sheet cp_outer_circle 'Road surface and markings': 3 to 4 lanes per direction in places, grey and black asphalt, the surface wears faster and patches show"
+  "road": "sheet cp_outer_circle 'Road surface and markings': 3 to 4 lanes per direction in places, grey and black asphalt, the surface wears faster and patches show",
+  "props.street_signs": "sheet cp_outer_circle.md Boundaries: gantry signs, direction boards and pedestrian railing at the radial road mouths"
  }
 }

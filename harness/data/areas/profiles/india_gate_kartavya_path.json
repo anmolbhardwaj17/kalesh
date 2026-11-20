@@ -49,7 +49,8 @@
  },
  "props": {
   "parking_bays": "rare",
-  "barricades": "low"
+  "barricades": "low",
+  "bollards": "medium"
  },
  "life": {
   "vendors": "medium",
@@ -75,6 +76,7 @@
   "life": "sheet india_gate_kartavya_path 'Vendors and street life' (evening crowds, vendors outside the lawns near the gate, early morning joggers, parade rehearsal) and 'Parking and vehicles' (tourist buses at the hexagon edge, very few parked cars)",
   "sound": "sheet india_gate_kartavya_path 'What makes this area unlike the others': the widest, flattest, most formal space; if it looks busy it is wrong",
   "wear": "sheet india_gate_kartavya_path 'Typical clutter and wear': wear 0.0 to 0.03; DELHI_WORLD.md 2a table 0.03",
-  "road": "sheet india_gate_kartavya_path 'Road surface and markings': three lanes each side, grey asphalt in very good condition, yellow solid centre line; 'Typical clutter and wear': very clean"
+  "road": "sheet india_gate_kartavya_path 'Road surface and markings': three lanes each side, grey asphalt in very good condition, yellow solid centre line; 'Typical clutter and wear': very clean",
+  "props.bollards": "sheet india_gate_kartavya_path.md Boundaries: white stone posts with chains along the Kartavya Path walks"
  }
 }

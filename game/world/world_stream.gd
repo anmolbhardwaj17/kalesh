@@ -27,6 +27,7 @@ const LandmarkSlots := preload("res://world/landmark_slots.gd")
 const Landmarks := preload("res://world/systems/landmarks.gd")
 const Infra := preload("res://world/systems/infra.gd")
 const PlotDress := preload("res://world/systems/plot_dress.gd")
+const Dressing := preload("res://world/systems/dressing.gd")
 const Vegetation := preload("res://world/systems/vegetation.gd")
 const GreyEdges := preload("res://world/systems/grey_edges.gd")
 const GreyBuildings := preload("res://world/systems/grey_buildings.gd")
@@ -65,6 +66,8 @@ var infra: RefCounted = null
 var plots: RefCounted = null
 ## Trees, shrubs, hedges and lawns (game/world/systems/vegetation.gd, P2-037); null when game/data/vegetation has no index.
 var vegetation: RefCounted = null
+## The street dressing by recipe and its life points (game/world/systems/dressing.gd, P2-013); null without dress.json.
+var dressing: RefCounted = null
 var buildings: RefCounted = null
 ## The parts kit landmarks and the far silhouettes (game/world/systems/landmarks.gd, P2-007).
 var landmarks: Node3D = null
@@ -155,6 +158,11 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	if not Vegetation.load_index().is_empty() and index.count() > 50 and not "vegetation" in off.split(","):
 		vegetation = Vegetation.new(self, index.bake_hash)
 		systems.append(vegetation)
+	# the street dressing by recipe (P2-013): `--style-off=recipes` leaves it out (the cost A/B)
+	var dress_index := Dressing.load_index(dir)
+	if not dress_index.is_empty() and not "recipes" in off.split(","):
+		dressing = Dressing.new(self, dir, dress_index)
+		systems.append(dressing)
 	for sys: Object in systems:
 		core.register(sys)
 	# The core is this node's first child, before any tile node: children leave the tree last child first, so when
@@ -355,6 +363,8 @@ func _process(_delta: float) -> void:
 	# parked model vehicles change distance bands as the camera moves (P2-096)
 	if plots != null:
 		plots.tick()
+	if dressing != null:
+		dressing.tick()
 	if not booted:
 		return
 	var p := fly_node if fly_node != null and is_instance_valid(fly_node) else get_tree().get_first_node_in_group("player") as Node3D
@@ -427,6 +437,8 @@ func ground_at(x: float, z: float, from_y := NAN, tiles_only := false) -> Dictio
 		var skip: Array[RID] = []
 		for b: Node in get_tree().get_nodes_in_group("landmark_kit"):
 			skip.append((b as CollisionObject3D).get_rid())
+		if dressing != null:
+			skip.append_array(dressing.body_rids())
 		query.exclude = skip
 	var res := get_world_3d().direct_space_state.intersect_ray(query)
 	if res.is_empty():
@@ -461,6 +473,7 @@ func info() -> Dictionary:
 	# the plot edges (P2-038): live tiles, triangles, parked vehicles and wall runs
 	out["plots"] = plots.info() if plots != null else {"tiles": 0, "triangles": 0, "vehicles": 0, "walls": 0, "nodes": 0}
 	out["vegetation"] = vegetation.info() if vegetation != null else {"tiles": 0, "trees": 0, "plants": 0, "nodes": 0, "bakeHash": ""}
+	out["dressing"] = dressing.info() if dressing != null else {"tiles": 0, "props": 0, "life": 0, "nodes": 0}
 	out["colliderTriangles"] = int(colliders.triangles)
 	out["colliderChunks"] = int(colliders.chunks)
 	out["lanes"] = lanes.pieces.size()

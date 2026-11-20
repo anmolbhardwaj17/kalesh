@@ -81,7 +81,8 @@
  },
  "props": {
   "poles_and_wires": "very_high",
-  "hoardings": "high"
+  "hoardings": "high",
+  "bollards": "rare"
  },
  "signs": {
   "boards": "hand-painted shop boards and hanging signs; blue and white street-name boards at the corners"
@@ -133,6 +134,7 @@
   "sound": "sheet chandni_chowk_galis 'Vendors and street life': sound dominates; sweet and snack makers frying in the lane; 'Road surface and markings': motorcycles and handcarts use the lane (horn rate is low because the lanes are too narrow for fast traffic: an estimate)",
   "wear": "sheet chandni_chowk_galis 'Typical clutter and wear': wear 1.0 confirmed, 0.9 in the wider market lanes",
   "wear_notes": "sheet chandni_chowk_galis 'Typical clutter and wear': 0.9 in the wider market lanes",
-  "road": "sheet chandni_chowk_galis 'Road surface and markings': patched concrete, stone setts or asphalt, wet patches and spilled water, no markings; 'Typical clutter and wear': spilled water, litter"
+  "road": "sheet chandni_chowk_galis 'Road surface and markings': patched concrete, stone setts or asphalt, wet patches and spilled water, no markings; 'Typical clutter and wear': spilled water, litter",
+  "props.bollards": "sheet chandni_chowk_galis.md Footpaths and Boundaries: no footpath and no kerb in the lanes, one worn surface from shutter to shutter; bollards only at a few lane mouths"
  }
 }

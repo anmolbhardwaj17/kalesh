@@ -68,7 +68,9 @@
   ]
  },
  "props": {
-  "parking_bays": "high"
+  "parking_bays": "high",
+  "bollards": "high",
+  "street_signs": "medium"
  },
  "life": {
   "vendors": "medium",
@@ -104,6 +106,8 @@
   "life": "sheet red_fort_surroundings 'Vendors and street life' (tourists in lines, rickshaw pullers, lemonade and snack sellers, guards, Independence Day crowds, pigeons), 'Street-level top-up' (people of all ages and dress) and 'Parking and vehicles'",
   "sound": "sheet red_fort_surroundings 'What makes this area unlike the others': a security-managed plaza, tour buses and autos in lines, queues",
   "wear": "sheet red_fort_surroundings 'Typical clutter and wear': wear 0.35; DELHI_WORLD.md 2a table 0.35",
-  "road": "sheet red_fort_surroundings 'Road surface and markings': wide arterial 3 lanes each way with a kerbed central divider, worn asphalt, open plaza with painted zones and no markings"
+  "road": "sheet red_fort_surroundings 'Road surface and markings': wide arterial 3 lanes each way with a kerbed central divider, worn asphalt, open plaza with painted zones and no markings",
+  "props.bollards": "owner Street View photo set of Netaji Subhash Marg (October 2025, frames 01 and 06): striped bollards along the fort-side kerb every 2 to 3 m; sheet red_fort_surroundings.md Boundaries",
+  "props.street_signs": "owner Street View photo set (October 2025, frames 01 and 02): blue subway signs and the four-script road name sign at the crossing; sheet red_fort_surroundings.md"
  }
 }
