@@ -3,7 +3,9 @@
 ## benches, barricades, cones, signs, electric boxes, stalls, carts, the Chowk's planters, jaali screens, heritage
 ## lamps and kiosks. Each kind is the asset library's model (prop_library.gd: its levels, materials and collision
 ## shape), drawn as one MultiMesh per kind and level a tile (nodes Dress_<kind>_lod<n>_<x>_<y>, so the stream layers
-## hook can hide `Dress*` for the cost A/B), each level shown from the end of the one before to its own end. Small
+## hook can hide `Dress*` for the cost A/B). The level is chosen per CELL_M cell of the tile by the camera's distance to
+## the cell's props (`tick`, round 2 of P2-013): a MultiMesh's own visibility range is measured to the middle of the
+## whole tile's props of that kind, which drew a stall at 2 m with its far level. Small
 ## dressing casts no sun shadow (DELHI_WORLD.md 5): only the kinds in SHADOW_KINDS cast, and only their nearest level.
 ## The props are solid: one static body a tile, the kind's shape per instance (layer 1, the world). At night the lamp
 ## lenses glow (prop_library.gd set_night) and the nearest lamp and stall heads get a real light (LIGHTS of the kind,
@@ -16,6 +18,17 @@ const Kinds := preload("res://world/props/prop_kinds.gd")
 ## Kinds big enough that their shadow reads (a kiosk, a stall roof, a shelter): the nearest level casts.
 const SHADOW_KINDS := ["cc_kiosk_sandstone", "stall_tarp", "tea_stall", "bus_stop", "police_booth", "cc_lamp_heritage"]
 const NODES_PER_STEP := 4
+## Level bands: cells of CELL_M m, chosen again when the camera has moved REBAND_M (TILES_PER_TICK tiles a frame), with
+## HYST_M of hysteresis at a level's end. A cell past its kind's last level end draws nothing.
+const CELL_M := 8.0
+## The dressing draws a kind's levels a little nearer than the props street does (LEVEL_SCALE of each end but the last)
+## and nothing past FAR_CAP_M: the whole Chowk is dressed, and its far props cost more than they show (P2-013 round 2,
+## city_dressing_busiest at the Chowk mouth).
+const LEVEL_SCALE := 0.85
+const FAR_CAP_M := 150.0
+const REBAND_M := 2.0
+const HYST_M := 2.0
+const TILES_PER_TICK := 2
 ## Real lights at night: at most MAX_LIGHTS heads within LIGHT_M of the camera, chosen again every RELIGHT_S seconds.
 const MAX_LIGHTS := 6
 const LIGHT_M := 45.0
@@ -47,6 +60,11 @@ var _night := -1.0
 var _next_light := 0.0
 var _life_kinds := {}
 var _bodies: Array[RID] = []
+## Live tiles with banded groups (tile key -> part), the tiles waiting for a band pass and where the camera was.
+var _banded := {}
+var _band_queue := []
+var _band_from := Vector3(INF, INF, INF)
+var _band_passes := 0
 
 
 func _init(parent: Node3D, dir: String, data: Dictionary) -> void:
@@ -77,7 +95,7 @@ static func load_index(dir: String) -> Dictionary:
 
 func prepare(tile: Dictionary) -> Variant:
 	var tid := "%d_%d" % [tile.key.x, tile.key.y]
-	var part := {"groups": [], "props": 0, "life": 0, "nodes": [], "next": 0, "shapes": [], "heads": [], "lifeKinds": {}}
+	var part := {"groups": [], "banded": [], "props": 0, "life": 0, "nodes": [], "next": 0, "shapes": [], "heads": [], "lifeKinds": {}}
 	if not tiles.has(tid):
 		return part
 	var path := folder + "dress/%s.json" % tid
@@ -107,22 +125,51 @@ func prepare(tile: Dictionary) -> Variant:
 	for k: String in by:
 		var kd: Dictionary = kinds[k]
 		var xfs: Array = by[k]
+		# the instances in cell order, each cell a run of rows with the box of its props (tile metres)
+		var cell_of := {}
+		for xf: Transform3D in xfs:
+			var c := Vector2i(floori(xf.origin.x / CELL_M), floori(xf.origin.z / CELL_M))
+			if not cell_of.has(c):
+				cell_of[c] = []
+			(cell_of[c] as Array).append(xf)
 		var buf := PackedFloat32Array()
 		buf.resize(xfs.size() * 12)
-		for i in xfs.size():
-			var xf: Transform3D = xfs[i]
-			var b := xf.basis
-			var o := i * 12
-			buf[o] = b.x.x; buf[o + 1] = b.y.x; buf[o + 2] = b.z.x; buf[o + 3] = xf.origin.x
-			buf[o + 4] = b.x.y; buf[o + 5] = b.y.y; buf[o + 6] = b.z.y; buf[o + 7] = xf.origin.y
-			buf[o + 8] = b.x.z; buf[o + 9] = b.y.z; buf[o + 10] = b.z.z; buf[o + 11] = xf.origin.z
+		var cells := PackedFloat32Array()  # per cell: start, count, min x, min z, max x, max z, mean y
+		var i := 0
+		for c: Vector2i in cell_of:
+			var list: Array = cell_of[c]
+			var lo := Vector2(INF, INF)
+			var hi := Vector2(-INF, -INF)
+			var ys := 0.0
+			var start := i
+			for xf: Transform3D in list:
+				var b := xf.basis
+				var o := i * 12
+				buf[o] = b.x.x; buf[o + 1] = b.y.x; buf[o + 2] = b.z.x; buf[o + 3] = xf.origin.x
+				buf[o + 4] = b.x.y; buf[o + 5] = b.y.y; buf[o + 6] = b.z.y; buf[o + 7] = xf.origin.y
+				buf[o + 8] = b.x.z; buf[o + 9] = b.y.z; buf[o + 10] = b.z.z; buf[o + 11] = xf.origin.z
+				lo = Vector2(minf(lo.x, xf.origin.x), minf(lo.y, xf.origin.z))
+				hi = Vector2(maxf(hi.x, xf.origin.x), maxf(hi.y, xf.origin.z))
+				ys += xf.origin.y
+				i += 1
+			cells.append_array(PackedFloat32Array([start, list.size(), lo.x, lo.y, hi.x, hi.y, ys / list.size()]))
+		var mms := []
 		for lod in (kd.lods as Array).size():
 			var mm := MultiMesh.new()
 			mm.transform_format = MultiMesh.TRANSFORM_3D
 			mm.mesh = kd.lods[lod]
 			mm.instance_count = xfs.size()
 			mm.buffer = buf
+			mm.visible_instance_count = 0
+			mms.append(mm)
 			part.groups.append({"mm": mm, "kind": k, "lod": lod})
+		var bands := PackedByteArray()
+		bands.resize(cells.size() / 7)
+		bands.fill(254)
+		var ends := PackedFloat32Array(kd.lod_m)
+		for e in ends.size():
+			ends[e] = minf(ends[e] * (LEVEL_SCALE if e < ends.size() - 1 else 1.0), FAR_CAP_M)
+		part.banded.append({"kind": k, "mms": mms, "rows": buf, "cells": cells, "band": bands, "ends": ends})
 	for l: Array in rec.get("life", []):
 		part.life += 1
 		var lk := str(l[0])
@@ -141,22 +188,37 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		var ends: Array = kd.lod_m
 		var mi := MultiMeshInstance3D.new()
 		mi.name = "Dress_%s_lod%d_%d_%d" % [g.kind, lod, tile.key.x, tile.key.y]
-		mi.multimesh = g.mm
+		# no multimesh until a band pass gives it instances: an empty level is no draw call (its visibility stays the
+		# stream layers hook's)
+		mi.multimesh = null
 		mi.position = tile.origin
-		mi.visibility_range_begin = 0.0 if lod == 0 else float(ends[lod - 1])
-		mi.visibility_range_end = float(ends[lod])
-		mi.visibility_range_begin_margin = 0.0 if lod == 0 else 2.0
-		mi.visibility_range_end_margin = 2.0
+		# the level is chosen per cell (tick); the node only stops past the tile's reach of its kind's last level
+		mi.visibility_range_end = float(ends[ends.size() - 1]) + 180.0
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 		var cast := lod == 0 and str(g.kind) in SHADOW_KINDS
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.set_meta("prop_kind", g.kind)
 		root.add_child(mi)
 		part.nodes.append(mi)
+		g["mi"] = mi
 	part["next"] = end
 	if end < part.groups.size():
 		return false
 	part["body"] = _body(part.shapes, tile.origin)
+	part["origin"] = tile.origin
+	for bg: Dictionary in part.banded:
+		var mis := []
+		mis.resize((bg.mms as Array).size())
+		bg["mis"] = mis
+	for gg: Dictionary in part.groups:
+		for bg: Dictionary in part.banded:
+			if str(bg.kind) == str(gg.kind) and gg.has("mi"):
+				(bg.mis as Array)[int(gg.lod)] = gg.mi
+	if not (part.banded as Array).is_empty():
+		_banded[tile.key] = part
+		var cam := root.get_viewport().get_camera_3d() if root.is_inside_tree() else null
+		if cam != null:
+			_band_part(part, cam.global_position)
 	_heads[tile.key] = part.heads
 	live += 1
 	props += int(part.props)
@@ -209,13 +271,16 @@ func dispose(tile: Dictionary, part: Variant) -> bool:
 		PhysicsServer3D.free_rid(b.body)
 		b.clear()
 	part.groups = []
+	part.banded = []
 	part.shapes = []
 	_heads.erase(tile.key)
+	_banded.erase(tile.key)
 	return true
 
 
 ## Night: the lenses glow with the day clock and the nearest heads get a real light. Called every frame by the stream.
 func tick() -> void:
+	_band_tick()
 	var now := Time.get_ticks_msec() / 1000.0
 	if now < _next_light:
 		return
@@ -227,6 +292,79 @@ func tick() -> void:
 		_night = night
 		PropLib.set_night(night)
 	_place_lights(night)
+
+
+## Bands the live tiles' props by camera distance: when the camera has moved REBAND_M every live tile is queued, and
+## TILES_PER_TICK of them are banded a frame (a kind's buffers are rewritten only when one of its cells changed level).
+func _band_tick() -> void:
+	if _banded.is_empty():
+		return
+	var cam := root.get_viewport().get_camera_3d() if root.is_inside_tree() else null
+	if cam == null:
+		return
+	var at := cam.global_position
+	if _band_queue.is_empty() and at.distance_to(_band_from) > REBAND_M:
+		_band_from = at
+		_band_queue = _banded.keys()
+	for _t in TILES_PER_TICK:
+		if _band_queue.is_empty():
+			return
+		var part: Variant = _banded.get(_band_queue.pop_back())
+		if part != null:
+			_band_part(part, at)
+
+
+func _band_part(part: Dictionary, cam: Vector3) -> void:
+	_band_passes += 1
+	var origin: Vector3 = part.origin
+	var c := cam - origin
+	for g: Dictionary in part.banded:
+		var cells: PackedFloat32Array = g.cells
+		var bands: PackedByteArray = g.band
+		var ends: PackedFloat32Array = g.ends
+		var changed := false
+		for k in bands.size():
+			var o := k * 7
+			# the camera's distance to the nearest of the cell's props (its box), with the height between
+			var dx := maxf(maxf(cells[o + 2] - c.x, c.x - cells[o + 4]), 0.0)
+			var dz := maxf(maxf(cells[o + 3] - c.z, c.z - cells[o + 5]), 0.0)
+			var dy := c.y - cells[o + 6]
+			var d := sqrt(dx * dx + dz * dz + dy * dy)
+			var want := 255
+			for lod in ends.size():
+				if d < ends[lod]:
+					want = lod
+					break
+			var cur := bands[k]
+			if cur < 254 and want != cur:
+				# hysteresis: a cell keeps its level within HYST_M past the end between the two
+				var edge := ends[mini(want, cur)] if mini(want, cur) < ends.size() else INF
+				if absf(d - edge) < HYST_M:
+					want = cur
+			if want != cur:
+				bands[k] = want
+				changed = true
+		if not changed:
+			continue
+		g.band = bands
+		var rows: PackedFloat32Array = g.rows
+		for lod in (g.mms as Array).size():
+			var buf := PackedFloat32Array()
+			for k in bands.size():
+				if bands[k] == lod:
+					var o := k * 7
+					var a := int(cells[o]) * 12
+					buf.append_array(rows.slice(a, a + int(cells[o + 1]) * 12))
+			var mm: MultiMesh = g.mms[lod]
+			var n := buf.size() / 12
+			mm.visible_instance_count = 0
+			if n > 0:
+				buf.resize(mm.instance_count * 12)
+				mm.buffer = buf
+			mm.visible_instance_count = n
+			var mi: Variant = (g.mis as Array)[lod]
+			if mi != null and is_instance_valid(mi):
+				(mi as MultiMeshInstance3D).multimesh = mm if n > 0 else null
 
 
 func _place_lights(night: float) -> void:
@@ -275,4 +413,9 @@ func info() -> Dictionary:
 	for l in _pool:
 		if l.visible:
 			lit += 1
-	return {"tiles": live, "props": props, "life": life, "lifeKinds": _life_kinds, "nodes": nodes, "bodies": bodies, "kinds": kinds.size(), "lights": lit, "bakeHash": bake_hash}
+	var drawn := [0, 0, 0, 0]
+	for key: Vector2i in _banded:
+		for g: Dictionary in _banded[key].banded:
+			for lod in mini((g.mms as Array).size(), 4):
+				drawn[lod] += (g.mms[lod] as MultiMesh).visible_instance_count
+	return {"tiles": live, "props": props, "life": life, "lifeKinds": _life_kinds, "nodes": nodes, "bodies": bodies, "kinds": kinds.size(), "lights": lit, "bakeHash": bake_hash, "drawnByLod": drawn, "bandPasses": _band_passes}

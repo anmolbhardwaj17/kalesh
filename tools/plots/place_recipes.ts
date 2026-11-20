@@ -12,7 +12,9 @@ import type { Footprint } from './check.ts';
 import { footOverlap } from './check.ts';
 import type { Ctx } from './ctx.ts';
 import { lampFeet } from './place_rows.ts';
-import type { Edge, FitFn, Try } from '../bake/areas/dressing.ts';
+import type { DressData, Edge, FitFn, Placement, Try } from '../bake/areas/dressing.ts';
+// @ts-ignore a plain .mjs module: typed under the tools config (allowJs), untyped under the root one
+import { findPatterns } from '../walk/walk.mjs';
 import { layPlans, lifePoints, metric, religiousOutside, streetLength } from '../bake/areas/dressing.ts';
 
 /** A dressing footprint keeps this clear of a car lane's edge (m): the lane's edge is the kerb line. */
@@ -22,6 +24,51 @@ export const FOOT_LANE_HALF = 0.9;
 /** ... and of a street lamp pole's foot (m). */
 export const POLE_PAD = 0.55;
 
+
+/** A row, zigzag or parallel pair of one kind loses every DEROW_EVERY-th member (its gap then doubles: the run is cut). */
+export const DEROW_EVERY = 7;
+/** Metres of the neighbouring tiles each tile's search takes in. */
+export const DEROW_MARGIN = 20;
+
+/**
+ * The placements that break rows: per kind and tile, the same search as the walk shots' pattern check (findPatterns,
+ * tools/walk/walk.mjs), and from each find every DEROW_EVERY-th member, until a tile has none (at most 6 passes). A kind
+ * that carries another or stands on one (a sapling on its planter) is left as it is.
+ */
+export function derow(placed: Placement[], data: DressData, tileM: number): Set<Placement> {
+  const out = new Set<Placement>();
+  const carried = new Set(Object.values(data.kinds).map((k) => k.on).filter((k): k is string => !!k));
+  // per kind and tile, with DEROW_MARGIN m of the tiles round it (a row across a tile edge is found too)
+  const groups = new Map<string, Placement[]>();
+  for (const p of placed) {
+    if (data.kinds[p.k]?.on || carried.has(p.k)) continue;
+    const i0 = Math.floor((p.x - DEROW_MARGIN) / tileM);
+    const i1 = Math.floor((p.x + DEROW_MARGIN) / tileM);
+    const j0 = Math.floor((p.z - DEROW_MARGIN) / tileM);
+    const j1 = Math.floor((p.z + DEROW_MARGIN) / tileM);
+    for (let i = i0; i <= i1; i++) {
+      for (let j = j0; j <= j1; j++) {
+        const key = `${p.k}|${i},${j}`;
+        let l = groups.get(key);
+        if (!l) groups.set(key, (l = []));
+        l.push(p);
+      }
+    }
+  }
+  for (const list of groups.values()) {
+    let live = list.filter((p) => !out.has(p));
+    for (let pass = 0; pass < 6 && live.length >= 8; pass++) {
+      const pts = live.map((p, i) => ({ id: i, x: p.x, z: p.z }));
+      const finds = findPatterns(pts) as { ids: number[] }[];
+      if (!finds.length) break;
+      for (const f of finds) for (let i = DEROW_EVERY - 1; i < f.ids.length; i += DEROW_EVERY) out.add(live[f.ids[i] as number] as Placement);
+      // a find shorter than DEROW_EVERY loses its middle member
+      for (const f of finds) if (f.ids.length < DEROW_EVERY) out.add(live[f.ids[f.ids.length >> 1] as number] as Placement);
+      live = live.filter((p) => !out.has(p));
+    }
+  }
+  return out;
+}
 
 export function placeRecipes(c: Ctx): void {
   const d = c.inp.dress;
@@ -76,7 +123,7 @@ export function placeRecipes(c: Ctx): void {
   };
 
   const fresh = (): FitFn => {
-    const own = new Map<string, Footprint[]>();
+    const own = new Map<string, (Footprint & { k: string })[]>();
     const bk = (x: number, z: number): string => `${Math.floor(x / 4)},${Math.floor(z / 4)}`;
     return (t: Try, take = true): boolean => {
       const why = (w: string): false => {
@@ -109,17 +156,22 @@ export function placeRecipes(c: Ctx): void {
       }
       const fp: Footprint = { x: t.x, z: t.z, fx: t.fx, fz: t.fz, hu: t.hu, hv: t.hv };
       if (c.clashes(fp, 0.05)) return why('clash');
-      const r = Math.hypot(t.hu, t.hv) + 2;
+      // the kind's own spacing: never closer than its gap to another of its kind (a corner where two edges meet)
+      const gap = d.data.kinds[t.kind]?.gap ?? 0;
+      const r = Math.max(Math.hypot(t.hu, t.hv) + 2, gap);
       for (let i = Math.floor((t.x - r) / 4); i <= Math.floor((t.x + r) / 4); i++) {
         for (let j = Math.floor((t.z - r) / 4); j <= Math.floor((t.z + r) / 4); j++) {
-          for (const q of own.get(`${i},${j}`) ?? []) if (footOverlap(fp, q, 0.04)) return why('own');
+          for (const q of own.get(`${i},${j}`) ?? []) {
+            if (footOverlap(fp, q, 0.04)) return why('own');
+            if (gap > 0 && q.k === t.kind && Math.hypot(q.x - t.x, q.z - t.z) < gap) return why('gap');
+          }
         }
       }
       if (!take) return true;
       const k = bk(t.x, t.z);
       let l = own.get(k);
       if (!l) own.set(k, (l = []));
-      l.push(fp);
+      l.push({ ...fp, k: t.kind });
       return true;
     };
   };
@@ -136,6 +188,13 @@ export function placeRecipes(c: Ctx): void {
   if (bad.length) {
     stat('dress_religious_dropped', bad.length);
     placed = placed.filter((p) => !bad.includes(p));
+  }
+  // the clone and pattern check of the walk shots (P2-135) on the laid props: a run of one kind at one step (where
+  // edge pieces join two groups, or a crowded edge packs a kind at its gap) loses every DEROW_EVERY-th member
+  const derowed = derow(placed, d.data, d.tileM ?? 250);
+  if (derowed.size) {
+    stat('dress_derowed', derowed.size);
+    placed = placed.filter((p) => !derowed.has(p));
   }
   for (const p of placed) p.y = setY((p.edge ?? 'open').split(':')[0] as string, p.x, p.z);
   plan.dress = placed;

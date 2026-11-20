@@ -25,6 +25,9 @@ export interface DressKind {
   on?: string;
   /** A trade stand: a vendor life point stands at its front. */
   vendor?: boolean;
+  /** Metres from its middle to the middle of the next one of its kind, at least (a bollard line never clumps where two
+   * edges meet at a corner). */
+  gap?: number;
 }
 
 /** One way a class is laid: a kind, its share of the class, the edges it stands on and how. */
@@ -51,6 +54,15 @@ export interface Entry {
   ends?: number;
   /** Only where the walk at the edge is this deep (m, measured inward): the narrow market footpath, not a wide strip. */
   depth?: [number, number];
+  /** Laid in groups of this many (a run of bollards, then a gap): inside a group the step is `inner` of the mean step,
+   * between groups the gap makes up the rest, so no run of one kind ever reaches the length of a row at a fixed step
+   * (the clone and pattern check, P2-135, flags 8 in a row). */
+  group?: [number, number];
+  /** Share of the mean step between two members of a group (default 0.5). */
+  inner?: number;
+  /** Laid only to make up its class's shortfall in an area after the class's own entries (a cart along the kerb where
+   * a stall finds no room): its share of the class is whatever the others could not place. */
+  fill?: boolean;
 }
 
 export interface Recipe {
@@ -151,6 +163,13 @@ export type FitFn = (t: Try, take?: boolean) => boolean;
  * quarter of the step, then a seeded draw of them is placed until the count is met; a few items never settle by
  * calibrating the step (the count of one pass swings with every refused place). */
 export const PICK_MAX = 24;
+
+/** The gap between two groups of a grouped entry is at least this many of its inner steps. */
+export const GROUP_GAP = 2.1;
+
+/** The R2 low discrepancy sequence's steps (1 / g and 1 / g^2 for g the plastic number). */
+const R2_A = 0.7548776662;
+const R2_B = 0.5698402910;
 
 export function rng(seed: number): () => number {
   let a = seed >>> 0;
@@ -284,14 +303,34 @@ export function layEntry(
     const line = new Line(edge.pts);
     if (line.length < 1) continue;
     const r = rng(hashStr(`${cls}:${e.kind}:${edge.pts[0]?.[0]},${edge.pts[0]?.[1]}`) ^ seed);
-    let s = r() * step;
+    const g = e.group;
+    const gMean = g ? (g[0] + g[1]) / 2 : 1;
+    // inside a group: `inner` of the mean step, never under the kind's own gap (a calibrated step that small would
+    // close the groups into one long row at the gap)
+    const innerStep = Math.max(step * (e.inner ?? 0.5), (kind.gap ?? 0) * 1.1);
+    // the gap between two groups: the mean step times what the group's inner steps leave of it, at least GROUP_GAP
+    // inner steps (the check cuts a run where a gap is 1.4 times its neighbours)
+    const outer = Math.max(step * gMean - innerStep * (gMean - 1), innerStep * GROUP_GAP);
+    // a piece of edge starts at least half a group gap in, so two pieces never join two groups into one long run
+    let s = g ? Math.max(outer * (0.5 + 0.3 * r()), innerStep * 1.8) : r() * step;
+    let left = 0;
+    // turn and scale walk an R2 sequence from a seeded start: neighbours along an edge never share a turn and a size
+    // (fewer identical twins in view than independent draws give)
+    const u0 = r();
+    const v0 = r();
+    let seq = 0;
     for (let guard = 0; guard < 4000 && s < line.length; guard++) {
       const here = s;
-      s += step * (1 + (r() * 2 - 1) * spread);
+      if (g) {
+        if (left <= 0) left = g[0] + Math.floor(r() * (g[1] - g[0] + 1));
+        left--;
+        s += left > 0 ? innerStep * (1 + r() * spread * 0.5) : outer * (1 + (r() * 2 - 1) * 0.15);
+      } else s += step * (1 + (r() * 2 - 1) * spread);
       if (e.ends !== undefined && here > e.ends && here < line.length - e.ends) continue;
       if (e.skip && r() < e.skip) continue;
       let done = false;
-      for (let k = 0; k < 4 && !done; k++) {
+      // a refused place is tried a little further on (a group's members keep their own steps: one try)
+      for (let k = 0; k < (g ? 1 : 4) && !done; k++) {
         const p = line.at(here + k * 0.45);
         const d = e.out[0] + r() * (e.out[1] - e.out[0]);
         const x = p.x + p.nx * d;
@@ -307,10 +346,13 @@ export function layEntry(
           fz = p.tz;
         }
         let a = Math.atan2(fx, fz);
-        a = e.yaw === 'any' || kind.sym ? r() * Math.PI * 2 : a + (r() * 2 - 1) * jit;
+        const tu = (u0 + seq * R2_A + r() * 0.04) % 1;
+        const tv = (v0 + seq * R2_B + r() * 0.04) % 1;
+        seq++;
+        a = e.yaw === 'any' || kind.sym ? tu * Math.PI * 2 : a + (tu * 2 - 1) * jit;
         fx = Math.sin(a);
         fz = Math.cos(a);
-        const sc = e.scale ? e.scale[0] + r() * (e.scale[1] - e.scale[0]) : 1;
+        const sc = e.scale ? e.scale[0] + tv * (e.scale[1] - e.scale[0]) : 1;
         const hu = kind.half[0] * sc;
         const hv = kind.half[1] * sc;
         const t: Try = { kind: e.kind, edge: edge.kind, x, z, fx, fz, hu, hv, ex: p.x, ez: p.z, nx: p.nx, nz: p.nz, keep: e.keep ?? 0, ...(e.depth ? { depth: e.depth } : {}) };
@@ -354,41 +396,27 @@ export interface Plan {
 export function layPlans(plans: Plan[], edgesByArea: Map<string, Edge[]>, data: DressData, fresh: () => FitFn, seed: number, rounds = 4): Placement[] {
   const scale = new Map<string, number>();
   let out: Placement[] = [];
+  let fit: FitFn = fresh();
   for (let round = 0; round <= rounds; round++) {
-    const fit = fresh();
+    fit = round === 0 ? fit : fresh();
     out = [];
     const got = new Map<string, number>();
     for (const pl of plans) {
       const edges = edgesByArea.get(pl.area) ?? [];
       if (!edges.length || pl.lengthM < 1) continue;
       for (const [i, { cls, e, per100 }] of pl.entries.entries()) {
-        if (per100 <= 0) continue;
+        if (per100 <= 0 || e.fill) continue;
         const key = `${pl.area}|${cls}|${e.kind}|${i}`;
         // the plain step: one item every 100 / per100 m of street, over the street's edges that the entry uses
-        const usable = edges.filter((x) => e.edges.includes(x.kind)).reduce((s, x) => s + new Line(x.pts).length, 0);
+        const usable = usableM(edges, e);
         if (usable < 1) continue;
         const plain = (usable / pl.lengthM) * (100 / per100);
         const step = Math.max(0.6, plain * (scale.get(key) ?? 1));
         const want = (per100 * pl.lengthM) / 100;
         let made: Placement[];
         if (want <= PICK_MAX) {
-          // probe candidates at a quarter of the plain step, then place a seeded draw of them until the count is met
-          const cands = layEntry(e, cls, edges, Math.max(0.6, plain / 4), data, fit, seed ^ hashStr(pl.area), [], false).filter((m) => m.k === e.kind && m.t);
-          const r = rng(hashStr(`pick:${key}`) ^ seed);
-          for (let i = cands.length - 1; i > 0; i--) {
-            const j = Math.floor(r() * (i + 1));
-            [cands[i], cands[j]] = [cands[j] as Placement, cands[i] as Placement];
-          }
-          const n = Math.floor(want) + (r() < want - Math.floor(want) ? 1 : 0);
-          made = [];
-          const on = data.kinds[e.kind]?.on;
-          for (const c of cands) {
-            if (made.filter((m) => m.k === e.kind).length >= n) break;
-            if (!fit(c.t as Try, true)) continue;
-            const { t: _t, ...p } = c;
-            if (on) made.push({ ...p, k: on });
-            made.push(p);
-          }
+          const n = Math.floor(want) + (rng(hashStr(`n:${key}`) ^ seed)() < want - Math.floor(want) ? 1 : 0);
+          made = pick(e, cls, edges, n, Math.max(0.6, plain / 4), data, fit, seed ^ hashStr(pl.area), `pick:${key}`);
           out.push(...made);
         } else made = layEntry(e, cls, edges, step, data, fit, seed ^ hashStr(pl.area), out);
         got.set(key, made.filter((m) => m.k === e.kind).length);
@@ -411,7 +439,89 @@ export function layPlans(plans: Plan[], edgesByArea: Map<string, Edge[]>, data: 
     }
     if (!moved) break;
   }
-  return out;
+  // the fill entries make up what each class could not place in its area, on the ground the pass above left
+  for (const pl of plans) {
+    const edges = edgesByArea.get(pl.area) ?? [];
+    if (!edges.length || pl.lengthM < 1) continue;
+    const classes = new Set(pl.entries.filter((x) => x.e.fill).map((x) => x.cls));
+    for (const cls of classes) {
+      const own = pl.entries.filter((x) => x.cls === cls);
+      const kinds = new Set(own.map((x) => x.e.kind));
+      const target = (own.reduce((t, x) => t + x.per100, 0) * pl.lengthM) / 100;
+      const have = out.filter((p) => p.area === pl.area && p.cls === cls && kinds.has(p.k)).length;
+      let short = Math.round(target - have);
+      const fills = own.filter((x) => x.e.fill);
+      const total = fills.reduce((t, x) => t + (x.e.share ?? 1), 0) || 1;
+      for (const [j, { e }] of fills.entries()) {
+        if (short <= 0) break;
+        // each fill entry its share of the shortfall; the last one takes what is left
+        const n = j === fills.length - 1 ? short : Math.ceil((short * (e.share ?? 1)) / total);
+        const usable = usableM(edges, e);
+        if (usable < 1) continue;
+        const made = pick(e, cls, edges, n, Math.max(0.6, Math.min(usable / (n * 3), 6)), data, fit, seed ^ hashStr(pl.area) ^ 0x51, `fill:${pl.area}|${cls}|${e.kind}`);
+        out.push(...made);
+        short -= made.filter((m) => m.k === e.kind).length;
+      }
+    }
+  }
+  // a class that overshot its target in an area (a small area where the calibration swings) gives back a seeded draw
+  // of its items, never one that carries another (a sapling's planter)
+  const drop = new Set<Placement>();
+  for (const pl of plans) {
+    if (pl.lengthM < 1) continue;
+    for (const cls of new Set(pl.entries.map((x) => x.cls))) {
+      const own = pl.entries.filter((x) => x.cls === cls);
+      if (own.some((x) => data.kinds[x.e.kind]?.on)) continue;
+      const kinds = new Set(own.map((x) => x.e.kind));
+      const target = (own.reduce((t, x) => t + x.per100, 0) * pl.lengthM) / 100;
+      const mine = out.filter((p) => p.area === pl.area && p.cls === cls && kinds.has(p.k));
+      const over = mine.length - Math.round(target * TRIM_OVER);
+      if (over <= 0) continue;
+      const r = rng(hashStr(`trim:${pl.area}|${cls}`) ^ seed);
+      for (let i = mine.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [mine[i], mine[j]] = [mine[j] as Placement, mine[i] as Placement];
+      }
+      for (const p of mine.slice(0, mine.length - Math.round(target))) drop.add(p);
+    }
+  }
+  return drop.size ? out.filter((p) => !drop.has(p)) : out;
+}
+
+/** A class over its target by more than this share in an area is trimmed back to its target. */
+export const TRIM_OVER = 1.08;
+
+/** Metres of the edges an entry may use. */
+function usableM(edges: Edge[], e: Entry): number {
+  return edges.filter((x) => e.edges.includes(x.kind)).reduce((s, x) => s + new Line(x.pts).length, 0);
+}
+
+/**
+ * Places `n` items of an entry by picking: candidates probed along its edges at `probe` metres (no ground taken), a
+ * seeded shuffle of them, then placed in that order until `n` stand (each one taking its ground). The places are a
+ * random draw of the free ones: never a row at a fixed step.
+ */
+export function pick(e: Entry, cls: string, edges: Edge[], n: number, probe: number, data: DressData, fit: FitFn, seed: number, key: string): Placement[] {
+  if (n <= 0) return [];
+  // candidates three to a probe step with the widest spread: the draw of them is never a row at the probe's step
+  const cands = layEntry({ ...e, group: undefined, spread: 0.9, skip: 0 }, cls, edges, Math.max(0.3, probe / 3), data, fit, seed, [], false).filter((m) => m.k === e.kind && m.t);
+  const r = rng(hashStr(key) ^ seed);
+  for (let i = cands.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [cands[i], cands[j]] = [cands[j] as Placement, cands[i] as Placement];
+  }
+  const made: Placement[] = [];
+  const on = data.kinds[e.kind]?.on;
+  let k = 0;
+  for (const c of cands) {
+    if (k >= n) break;
+    if (!fit(c.t as Try, true)) continue;
+    const { t: _t, ...p } = c;
+    if (on) made.push({ ...p, k: on });
+    made.push(p);
+    k++;
+  }
+  return made;
 }
 
 /** Per area: street metres, each class's count, per 100 m against its target, and the total. */
@@ -519,8 +629,8 @@ export function planOf(data: DressData, area: string, recipe: string, lengthM: n
   const entries: Plan['entries'] = [];
   for (const [cls, list] of Object.entries(rec)) {
     const target = t[cls] ?? 0;
-    const total = list.reduce((s, e) => s + (e.share ?? 1), 0) || 1;
-    for (const e of list) entries.push({ cls, e, per100: (target * (e.share ?? 1)) / total });
+    const total = list.filter((e) => !e.fill).reduce((s, e) => s + (e.share ?? 1), 0) || 1;
+    for (const e of list) entries.push({ cls, e, per100: e.fill ? 0 : (target * (e.share ?? 1)) / total });
   }
   return { area, recipe, lengthM, entries };
 }

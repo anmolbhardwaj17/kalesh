@@ -224,7 +224,7 @@ export function dressInput({ root, grid, cls, extras, runs, toWorld, kmWorld, la
   const ad = parseAreaFiles(areaFiles(root));
   const index = buildIndex(ad, (lon, lat) => { const [x, z] = toWorld(lat, lon); return { x, z }; });
   const inRing = (x, z, ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i]; const b = ring[j]; if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
-  const rings = (data.rings ?? []).map((r) => ({ ...r, ring: r.ring_km.map(kmWorld), per100: blueprintPer100(root, r.per100_from) }));
+  const rings = (data.rings ?? []).map((r) => ({ ...r, ring: r.ring_km.map(kmWorld), per100: { ...blueprintPer100(root, r.per100_from), ...(r.per100_add ?? {}) } }));
   const areaOf = (x, z) => {
     for (const r of rings) if (inRing(x, z, r.ring)) return r.id;
     const a = resolveAt(index, x, z);

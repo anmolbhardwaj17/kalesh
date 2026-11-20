@@ -10,8 +10,9 @@ import { CL_BUILDING, CL_OPEN, CL_ROAD, CL_WALK, cellOf, distanceField, makeGrid
 import { boundaryRuns } from './edges.ts';
 import type { DressInput, Plan as PlotPlan, Rules } from './plan.ts';
 import { makePlan } from './plan.ts';
+import { derow } from './place_recipes.ts';
 import type { DressData, Edge } from '../bake/areas/dressing.ts';
-import { checkDressing, layEntry, metric, planOf, recipeOf, religiousOutside, rng } from '../bake/areas/dressing.ts';
+import { checkDressing, layEntry, layPlans, metric, planOf, recipeOf, religiousOutside, rng } from '../bake/areas/dressing.ts';
 // @ts-expect-error a plain .mjs module without types
 import { blueprintPer100, hull, pieces, placeable } from './dress_input.mjs';
 // @ts-expect-error a plain .mjs module without types
@@ -187,6 +188,16 @@ describe('the 500 m fixture street', () => {
     }
   });
 
+  it('keeps each kind its gap from its own kind (no clump where two edges meet)', () => {
+    let close = 0;
+    for (const [k, kd] of Object.entries(data.kinds)) {
+      if (!kd.gap) continue;
+      const mine = placed.filter((p) => p.k === k);
+      for (let i = 0; i < mine.length; i++) for (let j = i + 1; j < mine.length; j++) if (Math.hypot(mine[i]!.x - mine[j]!.x, mine[i]!.z - mine[j]!.z) < kd.gap - 1e-6) close++;
+    }
+    expect(close).toBe(0);
+  });
+
   it('reports props per 100 m against the plan (criterion 1, the metric)', () => {
     const rows = plan.dressMetric ?? [];
     expect(rows.length).toBe(1);
@@ -228,6 +239,44 @@ describe('respect rule', () => {
 });
 
 describe('the engine', () => {
+  it('lays a grouped entry along 2 km of kerb with no row of 8 at one step (the real street, not only the fixture)', () => {
+    // a long kerb in 24 m pieces, as the edges of the real street come; every place fits
+    const pts: [number, number][] = [];
+    for (let x = 0; x <= 2000; x += 4) pts.push([x, Math.sin(x / 90) * 3]);
+    const edges: Edge[] = pieces(pts, 24).map((pc: [number, number][]) => ({ kind: 'foot:road', pts: pc, area: 'a' }));
+    const e = recipeOf(DATA, 'old_city').bollards![0]!;
+    expect(e.group).toBeDefined();
+    const made = layEntry(e, 'bollards', edges, 2.4, DATA, () => true, 7, []);
+    expect(made.length).toBeGreaterThan(600);
+    const items = made.map((p, i) => ({ id: `b${i}`, x: p.x, z: p.z }));
+    expect(findPatterns(items)).toEqual([]);
+    // and the mean step about holds (skips and each piece's lead-in take a share; layPlans calibrates the rest)
+    expect(Math.abs(made.length / (2000 / 2.4) - 1)).toBeLessThan(0.25);
+  });
+
+  it('breaks a row of one kind at one step by taking out every 7th member (the de-row pass)', () => {
+    const row = Array.from({ length: 20 }, (_, i) => ({ k: 'bollard_striped', x: 10 + i * 1.5, z: 5, yaw: i, s: 1, area: 'a', cls: 'bollards' }));
+    const out = derow(row, DATA, 250);
+    expect(out.size).toBeGreaterThan(0);
+    expect(out.size).toBeLessThanOrEqual(4);
+    const left = row.filter((p) => !out.has(p)).map((p, i) => ({ id: `b${i}`, x: p.x, z: p.z }));
+    expect(findPatterns(left)).toEqual([]);
+  });
+
+  it('makes up a class with its fill entries where its own kinds find no room', () => {
+    const edges: Edge[] = [{ kind: 'foot:road', pts: [[0, 0], [400, 0]], area: 'a' }];
+    const plan = planOf(DATA, 'a', 'default', 200, { vendors: 6 });
+    const fills = plan.entries.filter((x) => x.cls === 'vendors' && x.e.fill);
+    expect(fills.length).toBeGreaterThan(0);
+    expect(fills.every((x) => x.per100 === 0)).toBe(true);
+    // the stalls never fit (a narrow walk); carts and tea stalls along the kerb do
+    const fresh = () => (t: { kind: string }) => t.kind !== 'stall_tarp';
+    const out = layPlans([plan], new Map([['a', edges]]), DATA, fresh as never, 3);
+    const row = metric([plan], out)[0]!;
+    expect(out.some((p) => p.k === 'stall_tarp')).toBe(false);
+    expect(Math.abs(row.classes.vendors!.per100 / 6 - 1)).toBeLessThan(0.1);
+  });
+
   it('lays an entry with irregular steps and skips, and the metric counts it', () => {
     const edges: Edge[] = [{ kind: 'foot:road', pts: [[0, 0], [500, 0]], area: 'a' }];
     const out: never[] = [];

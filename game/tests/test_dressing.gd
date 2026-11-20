@@ -1,7 +1,8 @@
 ## The street dressing by recipe (P2-013, game/world/systems/dressing.gd): a tile record of library props turns into one
 ## MultiMesh per kind and level with the kind's own levels and ranges, small dressing casts no sun shadow (only the
 ## big kinds' nearest level does), the props are solid (one static body a tile, a shape per instance), the life
-## points are counted and never drawn, and a disposed tile leaves nothing behind.
+## points are counted and never drawn, each cell draws the level of the camera's distance to it, and a disposed tile leaves
+## nothing behind.
 extends RefCounted
 
 const Dressing := preload("res://world/systems/dressing.gd")
@@ -52,8 +53,11 @@ func test_a_tile_draws_its_kinds_solid_and_counts_its_life() -> void:
 		if kind == "bollard_striped" or kind == "dustbin_street":
 			t.ok(not cast, "%s: small dressing casts no sun shadow" % mi.name)
 		if kind == "bollard_striped":
-			bollards = mi.multimesh.instance_count
 			t.ok(mi.position == tile.origin, "the tile's MultiMesh sits at the tile origin")
+			t.ok(mi.multimesh == null, "%s: no MultiMesh drawn before a band pass (an empty level is no draw call)" % mi.name)
+	for g: Dictionary in part.banded:
+		if str(g.kind) == "bollard_striped":
+			bollards = (g.mms[0] as MultiMesh).instance_count
 	t.ok(bollards == 2, "both bollards in their MultiMesh (%d)" % bollards)
 	var body: Dictionary = part.body
 	t.ok(not body.is_empty() and int(body.n) == 4, "one static body with a shape per prop (%s)" % [body.get("n", 0)])
@@ -62,6 +66,19 @@ func test_a_tile_draws_its_kinds_solid_and_counts_its_life() -> void:
 	var info: Dictionary = sys.info()
 	t.ok(int(info.props) == 4 and int(info.life) == 3 and int(info.tiles) == 1, "info counts the live tile: %s" % [info])
 	t.ok(int((info.lifeKinds as Dictionary).get("vendor", 0)) == 1, "life points by kind: %s" % [info.lifeKinds])
+	# the level is chosen per cell by the camera's distance to its props, never to the middle of the tile's kind
+	sys._band_part(part, tile.origin + Vector3(21.0, 1.6, 13.5))
+	t.ok(_drawn(part, "stall_tarp") == [1, 0, 0], "the stall 2 m away draws its nearest level: %s" % [_drawn(part, "stall_tarp")])
+	t.ok(_drawn(part, "bollard_striped") == [2, 0, 0], "the bollards 10 m away draw their nearest level: %s" % [_drawn(part, "bollard_striped")])
+	var shown := 0
+	for n: Node in part.nodes:
+		if str(n.get_meta("prop_kind")) == "bollard_striped" and (n as MultiMeshInstance3D).multimesh != null:
+			shown += 1
+	t.ok(shown == 1, "only the bollards' drawn level has its MultiMesh (%d)" % shown)
+	sys._band_part(part, tile.origin + Vector3(80.0, 1.6, 12.0))
+	t.ok(_drawn(part, "stall_tarp") == [0, 1, 0], "the stall 60 m away draws its middle level: %s" % [_drawn(part, "stall_tarp")])
+	sys._band_part(part, tile.origin + Vector3(400.0, 1.6, 12.0))
+	t.ok(_drawn(part, "bollard_striped") == [0, 0, 0], "past its last level a bollard draws nothing: %s" % [_drawn(part, "bollard_striped")])
 	sys.dispose(tile, part)
 	var after: Dictionary = sys.info()
 	t.ok(int(after.props) == 0 and int(after.tiles) == 0 and int(after.nodes) == 0, "a disposed tile leaves nothing: %s" % [after])
@@ -71,3 +88,14 @@ func test_a_tile_draws_its_kinds_solid_and_counts_its_life() -> void:
 
 func test_a_folder_without_dressing_has_none() -> void:
 	t.ok(Dressing.load_index("res://nowhere/").is_empty(), "no dress.json: no dressing system")
+
+
+## Instances drawn per level of a kind in a prepared part.
+func _drawn(part: Dictionary, kind: String) -> Array:
+	for g: Dictionary in part.banded:
+		if str(g.kind) == kind:
+			var out := []
+			for mm: MultiMesh in g.mms:
+				out.append(mm.visible_instance_count)
+			return out
+	return []
