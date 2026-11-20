@@ -15,7 +15,7 @@ const VIEWS = [
   // [name, x, z, heading, camera height m, class]
   ['pd01_market_fp_n', 1306.5, -4187.8, 10, 1.7, 'market'],
   ['pd01_market_fp_s', 1323.8, -4287.8, 190, 1.7, 'market'],
-  ['pd01_fortside_to_market', 1342.1, -4232.8, 275, 1.7, 'market'],
+  ['pd01_fortside_to_market', 1340.6, -4229.8, 275, 1.7, 'market'],
   ['pd01_crossing_chowk', 1333.6, -4303.8, 274, 1.7, 'chowk'],
   ['pd01_chowk_mouth_w', 1313.6, -4304.8, 274, 1.7, 'chowk'],
   ['pd01_chowk_to_fort', 1281.6, -4306.8, 94, 1.7, 'chowk'],

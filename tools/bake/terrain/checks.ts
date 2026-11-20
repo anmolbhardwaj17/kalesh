@@ -14,6 +14,7 @@ import { DECK_DEPTH } from '../roads/model.ts';
 import type { Ground } from './build.ts';
 import { MEET_EDGE, MEET_NONE, offGround } from './collect.ts';
 import { checkPortals } from './portals.ts';
+import { FORECOURT_KERB_M } from './surface.ts';
 import type { PortalChecks } from './portals.ts';
 import { toUnits } from './predicates.ts';
 import { C_DROPPED, C_GROUND, C_LAWN, C_OUT, C_PLOT, C_ROAD, C_WATER } from './triangulate.ts';
@@ -131,6 +132,9 @@ export function checkGround(g: Ground): TerrainChecks {
   };
   let sum = 0;
   let other = -1;
+  // a kerbed forecourt (P2-275) stands a kerb over the carriageway on purpose: its kerb faces close the step
+  const kerbed = (input.landmarks ?? []).filter((g) => g.kerb).map((g) => g.ring as P2[]);
+  const onKerbed = (x: number, z: number): boolean => kerbed.some((r) => pointInRing({ x, z }, r) || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => pointInRing({ x: x + (dx as number), z: z + (dz as number) }, r)));
   /** Road edge under another road face, by 25 m cell: where the lane model's faces lie on each other. */
   const underRoad = new Map<string, { x: number; z: number; m: number; pieces: Set<string> }>();
   const outline = input.outline as P2[];
@@ -156,6 +160,7 @@ export function checkGround(g: Ground): TerrainChecks {
     const roadY = (x: number, z: number): number => ya + (yb - ya) * Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / (len * len)));
     const sample = (x: number, z: number, y: number): void => {
       const d = y - roadY(x, z);
+      if (atEdge && kerbed.length && Math.abs(d - FORECOURT_KERB_M) < 0.02 && onKerbed(x, z)) return;
       if (atEdge) {
         gap.samples++;
         sum += Math.abs(d);

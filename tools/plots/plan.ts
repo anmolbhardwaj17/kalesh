@@ -15,13 +15,14 @@ import { placeDress } from './place_dress.ts';
 import { placeEdges } from './place_edges.ts';
 import { placeFinish } from './place_finish.ts';
 import { placePieces } from './place_pieces.ts';
-import { placeRows } from './place_rows.ts';
+import { placePinnedWalls, placeRows } from './place_rows.ts';
 
 export * from './model.ts';
 export * from './check.ts';
 
 export function makePlan(inp: PlanInput): Plan {
   const c = makeCtx(inp);
+  placePinnedWalls(c);
   placeRows(c);
   placePieces(c);
   placeEdges(c);

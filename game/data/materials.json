@@ -155,7 +155,8 @@
     "_doc": "Node name prefixes whose pieces the audit's hard edge check may find square, with the follow-up (material_probe.gd _hard_edges). Kit modules (module_mesh.gd box) and street lamps are chamfered and not listed.",
     "Plots_": "plot walls, gate posts and site props are plain boxes of the stand-in geometry kit: chamfered pieces with the prop lane (P2-110)",
     "Infra_": "infrastructure kit fittings and barriers are plain boxes of the stand-in geometry kit: chamfered pieces with the prop lane (P2-110)",
-    "Landmark": "landmark parts are plain stand-in geometry near the player: chamfers with the landmark detail pass"
+    "Landmark": "landmark parts are plain stand-in geometry near the player: chamfers with the landmark detail pass",
+    "LM_": "the parts kit levels of a landmark (game/world/systems/landmarks.gd names them LM_<id>_<part>_l<n>; P2-275 brought the Lal Mandir within 2 m of the Chowk walk): the same stand-in geometry, chamfers with the landmark detail pass"
   },
   "not_world": {
     "_doc": "Shaders that draw no world surface: listed so the registry test knows every shader file under game/.",

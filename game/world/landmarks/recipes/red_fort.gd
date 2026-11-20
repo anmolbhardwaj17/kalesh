@@ -348,10 +348,22 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 	if lod >= 3 and absf(KitMesh._area(poly)) < 1500.0:
 		return
 	var y0 := float(b.base) - 0.6
-	var top := float(b.top) + maxf(8.0, float(b.get("height", 10.0)))
-	if lod <= 1:
-		m.prism(poly, y0, float(b.base) + 3.0, Parts.RED_DARK, Color(0, 0, 0, 0), false)
-		m.prism(poly, float(b.base) + 3.0, top, Parts.RED, Parts.RED_LIGHT.darkened(0.12))
+	# a lodge (P2-275: a low building of its own on the open ground before the fort, the metro entry clad in the
+	# fort's stone) keeps its own height over a plinth; a rampart block is at least 8 m
+	var lodge := str(b.get("kind", "")) == "lodge"
+	var top := float(b.top) + (clampf(float(b.get("height", 6.0)), 4.0, 9.0) if lodge else maxf(8.0, float(b.get("height", 10.0))))
+	var foot := float(b.base) + (0.9 if lodge else 3.0)
+	if lodge and lod <= 1:
+		# the plinth a hand proud of the walls with a lighter top; the walls start on it
+		var plinth := Geometry2D.offset_polygon(poly, 0.25)
+		if plinth.size() == 1:
+			m.prism(plinth[0], y0, foot, Parts.RED_DARK, Parts.RED_LIGHT.darkened(0.05))
+		else:
+			m.prism(poly, y0, foot, Parts.RED_DARK, Color(0, 0, 0, 0), false)
+		m.prism(poly, foot, top, Parts.RED, Parts.RED_LIGHT.darkened(0.12))
+	elif lod <= 1:
+		m.prism(poly, y0, foot, Parts.RED_DARK, Color(0, 0, 0, 0), false)
+		m.prism(poly, foot, top, Parts.RED, Parts.RED_LIGHT.darkened(0.12))
 	else:
 		m.prism(poly, y0, top, Parts.RED, Parts.RED_LIGHT.darkened(0.12))
 	if lod >= 3:
@@ -367,10 +379,31 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 		# outward: a positive shoelace area in x, z runs clockwise seen from above (z south)
 		var o2 := Vector2(d.y, -d.x) if area > 0.0 else Vector2(-d.y, d.x)
 		var o := Vector3(o2.x, 0, o2.y)
-		Parts.merlons(m, Vector3(a2.x, top, a2.y) - o * 0.45, Vector3(b2.x, top, b2.y) - o * 0.45, o, 1.4, 2.0, 0.8, lod, Parts.RED)
+		if lodge:
+			# a low parapet with small kanguras over a chhajja band
+			Parts.merlons(m, Vector3(a2.x, top, a2.y) - o * 0.2, Vector3(b2.x, top, b2.y) - o * 0.2, o, 0.7, 0.9, 0.3, lod, Parts.RED)
+		else:
+			Parts.merlons(m, Vector3(a2.x, top, a2.y) - o * 0.45, Vector3(b2.x, top, b2.y) - o * 0.45, o, 1.4, 2.0, 0.8, lod, Parts.RED)
 		if lod <= 1:
 			var yaw := atan2(-d.y, d.x)
-			m.box(Vector3((a2.x + b2.x) * 0.5, top - 4.0, (a2.y + b2.y) * 0.5) + o * 0.12, Vector3(len, 0.4, 0.3), Parts.RED_LIGHT, yaw, false, false)
+			if lodge:
+				m.box(Vector3((a2.x + b2.x) * 0.5, top - 1.0, (a2.y + b2.y) * 0.5) + o * 0.3, Vector3(len, 0.22, 0.6), Parts.RED_LIGHT, yaw, false, false)
+			else:
+				m.box(Vector3((a2.x + b2.x) * 0.5, top - 4.0, (a2.y + b2.y) * 0.5) + o * 0.12, Vector3(len, 0.4, 0.3), Parts.RED_LIGHT, yaw, false, false)
+		if lodge:
+			if lod == 0 and len > 4.0:
+				var lb := Basis(Vector3.UP, atan2(-d.y, d.x))
+				if (lb * Vector3(0, 0, -1)).dot(o) < 0.0:
+					lb = Basis(Vector3.UP, atan2(-d.y, d.x) + PI)
+				# cusped blind arches on the plinth, one every 3.2 m (the door and window bays of the entry)
+				var na := maxi(1, int(len / 3.2))
+				var ah := clampf(top - foot - 2.2, 1.2, 2.6)
+				for i in na:
+					var pa := a2.lerp(b2, (i + 0.5) / float(na))
+					m.push(Transform3D(lb, Vector3(pa.x, foot + 0.15, pa.y)))
+					Parts.blind_arch(m, 0.0, 0.0, 1.9, ah, 0.9, lod, Parts.RED_LIGHT, Parts.SHADOW, 0.07)
+					m.pop()
+			continue
 		if lod == 0 and len > 8.0:
 			var basis := Basis(Vector3.UP, atan2(-d.y, d.x))
 			if (basis * Vector3(0, 0, -1)).dot(o) < 0.0:

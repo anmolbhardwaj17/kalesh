@@ -365,6 +365,8 @@ export async function buildPlots(opts = {}) {
     backFaces: (rules.back_faces ?? []).map(pin), vendors: (rules.vendors ?? []).map(pin),
     // pinned rows of parked vehicles (P2-161): ends in game km (a_km, b_km) or as [lat, lon] (a, b)
     rows: (rules.rows ?? []).map((r) => ({ ...r, a: r.a_km ? kmWorld(r.a_km) : toWorld(r.a[0], r.a[1]), b: r.b_km ? kmWorld(r.b_km) : toWorld(r.b[0], r.b[1]) })),
+    // pinned wall lines (P2-275): a railing the study drew (the Lal Mandir's front), points in game km
+    walls: (rules.walls ?? []).map((w) => ({ ...w, pts: w.pts_km.map(kmWorld), inside: w.inside_km ? kmWorld(w.inside_km) : null })),
   };
   const plan = makePlan(inp);
   // the prop recipe of the zone (P2-121): a piece of a kind the building set of its zone never has is not placed

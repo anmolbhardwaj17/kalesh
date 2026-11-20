@@ -252,7 +252,9 @@ void fragment() {
 			}
 		} else if (kd == 3) {
 			// plaster and painted masonry: trowel undulation, hairline cracks, patches of newer paint, flaking at wear
-			col = base * (0.92 + (mid - 0.5) * 0.2 + (grain - 0.5) * 0.08 * near);
+			// (P2-275: the audit read a painted plinth at 2 m as 0.0026 near detail against 0.011: the grain of the
+			// render, sand and brush up close, much stronger, still fading with `near`)
+			col = base * (0.92 + (mid - 0.5) * 0.2 + (grain - 0.5) * 0.3 * near);
 			float patchy = smoothstep(0.6, 0.66, lib_fbm(p * 0.23 + 31.0)) * wear;
 			col = mix(col, base2, patchy * 0.6);
 			float hair = (1.0 - smoothstep(0.004, 0.02, abs(lib_fbm(p * 0.9 + 11.0) - 0.5))) * smoothstep(0.45, 0.7, big) * near * (0.4 + wear);

@@ -140,6 +140,7 @@ void fragment() {
 	} else if (surface == 1 && (kind == 4 || kind == 0)) {
 		kind = 2;
 	}
+	// (code 11, P2-275: the Lal Qila ground by Netaji Subhash Marg: dry trodden earth, even where a landmark's grounds lie)
 	vec3 earth = lin(vec3(0.56, 0.49, 0.39)) * (0.8 + big * 0.35 + (mid - 0.5) * 0.25);
 	vec3 dry_grass = lin(vec3(0.47, 0.47, 0.3)) * (0.75 + mid * 0.45);
 	vec3 concrete_tiles = flagged(xz, vec2(0.6, 0.6), lin(vec3(0.62, 0.61, 0.58)), lin(vec3(0.55, 0.54, 0.52)), lin(vec3(0.42, 0.41, 0.39)), 2.4, gfw, jm);
@@ -300,6 +301,18 @@ void fragment() {
 		col = flagged(xz, vec2(4.0, 4.0), lin(vec3(0.6, 0.59, 0.56)), lin(vec3(0.55, 0.54, 0.52)), lin(vec3(0.3, 0.3, 0.29)), 2.4, gfw, jm);
 		float oil = smoothstep(0.62, 0.7, fb(xz * 0.5 + 21.0));
 		col *= 1.0 - oil * 0.55;
+	} else if (kind == 11) {
+		// the open ground of a fort (P2-275, blueprint golden F3, Street View 06): trodden dry earth with thin straw grass in
+		// clumps, wheel and foot paths worn bare and paler, the dust darker in hollows; litter here and there
+		float grass = smoothstep(0.58, 0.74, fb(xz * 0.17 + 23.0)) * (0.4 + 0.6 * vn(xz * 1.1));
+		float path = 1.0 - smoothstep(0.0, 0.08, abs(fb(vec2(xz.x * 0.03 + xz.y * 0.011, xz.y * 0.025) + 41.0) - 0.5));
+		vec3 dust = lin(vec3(0.6, 0.53, 0.42)) * (0.85 + big * 0.25);
+		vec3 g = mix(earth, dry_grass * 0.92, grass * 0.8);
+		g = mix(g, dust, path * 0.6);
+		g *= 1.0 - smoothstep(0.62, 0.8, fb(xz * 0.12 + 5.0)) * 0.12;
+		grass_mask = grass * 0.8 * (1.0 - path);
+		col = g;
+		rough = 0.95;
 	} else {
 		// the default verge: a tiled footpath strip, dusty earth with dry grass beyond, concrete at the buildings
 		float strip = 1.0 - smoothstep(1.8, 2.05, road_d + (n1 - 0.5) * 0.25);
@@ -433,7 +446,8 @@ void fragment() {
 		if (kind == 3 || kind == 0) {
 			float agg = vn(xz * 53.0 + 7.0) - 0.5;
 			float pit = fb(xz * 29.0 + 3.0) - 0.5;
-			col *= 1.0 + (agg * 0.3 + pit * 0.22) * (1.0 - smoothstep(4.0, 20.0, dist)) * (1.0 - grass_mask);
+			// (P2-275: the open apron by the Lal Mandir read 0.0094 against 0.011: a fifth stronger)
+			col *= 1.0 + (agg * 0.36 + pit * 0.26) * (1.0 - smoothstep(4.0, 20.0, dist)) * (1.0 - grass_mask);
 		} else if (kind == 9 || kind == 10) {
 			// sandstone up close (P2-159: the audit read the slabs as one tone at 2 m): the stone's sand grain, darker iron
 			// specks and shallow weathering pits a few millimetres across, and the slab's own bedding streaks along its length
@@ -441,7 +455,9 @@ void fragment() {
 			float speck = smoothstep(0.62, 0.72, fb(xz * 47.0 + 13.0));
 			float bed = fb(vec2(xz.x * 0.9, xz.y * 7.0) + 21.0) - 0.5;
 			float k = 1.0 - smoothstep(4.0, 22.0, dist);
-			col *= 1.0 + (sand * 0.26 + bed * 0.16) * k;
+			// (P2-275: two open spots of the Chowk still read 0.008 to 0.009 near detail against 0.011: the grain and the
+			// bedding about 1.6 times as strong)
+			col *= 1.0 + (sand * 0.46 + bed * 0.25) * k;
 			col *= 1.0 - speck * 0.22 * k;
 		}
 	}

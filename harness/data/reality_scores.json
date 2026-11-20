@@ -4336,6 +4336,98 @@
       "status": "redo",
       "round": 1,
       "history": []
+    },
+    {
+      "id": "wall_fort_fence",
+      "task": "P2-275",
+      "date": "2026-11-20",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-275 round 2",
+      "commit": "b7e7da7f",
+      "sheet": "harness/reports/reality/wall_fort_fence.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 8,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 8,
+        "light": 7,
+        "game": 7
+      },
+      "average": 6.88,
+      "meets": false,
+      "pass": false,
+      "notes": "Round 2: dry trodden earth behind it now (Street View 06), plinth in 1.3 m repaint patches with an uneven splashed foot and rust runs under the posts. Still: kit_masonry reads flat in the audit (near detail 0.004), coping plain, bars a shader panel.",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder P2-275",
+          "average": 6.75,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 8,
+            "light": 7,
+            "game": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "lm_jain_temple",
+      "task": "P2-275",
+      "date": "2026-11-20",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-275 round 2",
+      "commit": "b7e7da7f",
+      "sheet": "harness/reports/reality/lm_jain_temple.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 8,
+        "light": 7,
+        "game": 7
+      },
+      "average": 6.63,
+      "meets": false,
+      "pass": false,
+      "notes": "Round 2: the map building is off its court, red railing on its plinth with piers and parked cars inside (Street View 02), chamfered corners and bevelled plinth and parapet, taller twin shikharas. Still: walls read flat in the audit (kit_stone 0.004 to 0.005), no event arch at the gate, spires simpler than the real ones.",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder P2-275",
+          "average": 6.5,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 8,
+            "light": 7,
+            "game": 7
+          }
+        }
+      ]
     }
   ]
 }

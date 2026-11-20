@@ -165,7 +165,7 @@ export async function runPlaceStep(
     for (let k = 0; k < outlineW.length; k++) if (pointSegment(p, outlineW[k] as P2, outlineW[(k + 1) % outlineW.length] as P2).d < reach) return true;
     return false;
   };
-  const footprints: PlaceFootprint[] = repaired.footprints.map((f) => ({ id: f.id, ring: f.ring, height: f.height, levels: f.levels, tags: f.tags }));
+  const footprints: PlaceFootprint[] = repaired.footprints.map((f) => ({ id: f.id, ring: f.ring, height: f.height, levels: f.levels, tags: f.tags, source: f.source }));
   const barriers = barrierLines(elements, project);
   const result = placeLandmarks({
     stage: plan.id, block: plan.def.block, entries: reg.entries, project, offset: ctx.offset, outline: repaired.outline, footprints, roads,
@@ -264,7 +264,11 @@ export function runMassingStep(ctx: StepContext, step: PlaceStep, ground: Ground
   const massing = buildMassing(result.placements, step.takenFootprints, at, model, { ids: new Set([...kit.inputs.keys(), ...kit.builtBy.keys()]), parts: kit.takenParts });
   const budget = result.limits.farSilhouetteTriangles;
   const silhouettes: Silhouette[] = [];
-  for (const p of result.placements) if (p.lod.far) silhouettes.push(heroSilhouette(p, step.takenFootprints, yOf(p), budget));
+  // the parts nobody builds (a fort's fair and event sets on its open ground, P2-275) stay out of the far shape too
+  const clearedIds = new Set([...kit.cleared.values()].flat());
+  const standing = new Map([...step.takenFootprints].filter(([id]) => !clearedIds.has(id)));
+  for (const [id, list] of kit.cleared) ctx.log(`[landmarks] ${id}: ${list.length} machine-learned footprints on the open ground before it left unbuilt (seasonal fair and event sets)`);
+  for (const p of result.placements) if (p.lod.far) silhouettes.push(heroSilhouette(p, standing, yOf(p), budget));
   // a far landmark stands at the mean height of the stage's ground: the backdrop has no ground model of its own
   let sum = 0;
   let n = 0;

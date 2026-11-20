@@ -18,6 +18,10 @@
    "evidence": "Plot M5 of golden: the old market fronts north of the lane at y 4.706, two to four storeys with peeling plaster, blue tarp awnings, a telecom mast on one roof and the green and white arched shrine front (Street View 05, October 2025)."
   }
  ],
+ "clear": [
+  [[77.2363013, 28.6556262], [77.2366064, 28.6556262], [77.2366064, 28.6558878], [77.2363013, 28.6558878], [77.2363013, 28.6556262]]
+ ],
+ "_notes_clear": "P2-275: ring 1 is the parking court of the Digambar Jain Lal Mandir (golden plot M6), game km x 0.6702 to 0.7000, y 4.736 to 4.765, between the temple's east face and the road: open ground behind the temple's red railing with cars and e-rickshaws parked inside (Street View 02, October 2025). A map building (a 3 storey shell of the generator) stood on it in front of the temple's road front. The temple's own outline (x to 0.6697) lies outside the ring.",
  "blocks": [],
  "golden": {
   "zone": "PD-01",

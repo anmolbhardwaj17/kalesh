@@ -60,7 +60,8 @@ func test_a_tile_record_builds_walls_vehicles_props_and_paint() -> void:
 			["barricade", 40.0, 0.0, 40.0, 0.0, 0.2], ["fuel_canopy", 60.0, 0.0, 60.0, 0.4, 0.1]],
 		"w": [["compound", [0.0, 0.0, 5.0, 27.4, 0.0, 5.0]], ["railing", [0.0, 0.0, 9.0, 20.0, 0.0, 9.0]], ["hedge", [0.0, 0.0, 12.0, 8.0, 0.0, 12.0]],
 			["site_mesh", [0.0, 0.0, 70.0, 10.0, 0.0, 70.0, 10.0, 0.0, 80.0]], ["chain", [0.0, 0.0, 90.0, 9.0, 0.0, 90.0]],
-			["strip", [100.0, 0.0, 0.0, 120.0, 0.0, 0.0]], ["band_kerb", [100.0, 0.0, 20.0, 115.0, 0.0, 20.0]]],
+			["strip", [100.0, 0.0, 0.0, 120.0, 0.0, 0.0]], ["band_kerb", [100.0, 0.0, 20.0, 115.0, 0.0, 20.0]],
+			["fort_fence", [130.0, 0.0, 0.0, 145.0, 0.0, 0.0]], ["temple_railing", [130.0, 0.0, 10.0, 145.0, 0.0, 10.0]]],
 		"l": [[8.75, 0.0, 17.6, 8.75, 0.0, 22.4, 0]],
 	}
 	var f := FileAccess.open(dir + "plots/0_0.json", FileAccess.WRITE)
@@ -76,7 +77,7 @@ func test_a_tile_record_builds_walls_vehicles_props_and_paint() -> void:
 	for m: Dictionary in part.meshes:
 		levels[m.level] = m
 	t.ok(levels.has("static") and levels.has("small") and levels.has("vehicles") and levels.has("paint"), "walls and big props, small props, vehicles and paint each get a mesh (%s)" % [levels.keys()])
-	t.ok(int(part.vehicles) == 2 and int(part.walls) == 7, "two vehicles and seven wall runs (%d, %d)" % [part.vehicles, part.walls])
+	t.ok(int(part.vehicles) == 2 and int(part.walls) == 9, "two vehicles and nine wall runs (%d, %d)" % [part.vehicles, part.walls])
 	var mats := {}
 	var st: ArrayMesh = levels.static.mesh
 	for i in st.get_surface_count():

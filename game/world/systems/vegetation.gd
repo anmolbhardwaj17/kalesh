@@ -89,6 +89,7 @@ static func lawn_material(ground: Dictionary) -> ShaderMaterial:
 	var g: ShaderMaterial = ground.get("ground", null)
 	if g != null:
 		m.set_shader_parameter("cover_field", g.get_shader_parameter("cover_field"))
+		m.set_shader_parameter("cover_code", g.get_shader_parameter("cover_code"))
 		m.set_shader_parameter("cover_rect", g.get_shader_parameter("cover_rect"))
 		m.set_shader_parameter("has_cover", true)
 	return m

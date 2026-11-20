@@ -1,0 +1,323 @@
+## The Digambar Jain Lal Mandir at the Chandni Chowk end of Netaji Subhash Marg (P2-275, golden street plot M6): the
+## red temple on its raised plinth, built on the footprint of the map. Owner's Street View frame 02 (October 2025) and
+## the satellite (red roofs over the whole footprint): red-painted walls on a darker plinth, two storeys with a
+## chhajja (a stone eave) between them, cusped arches on the ground storey and jharokha windows over them on every
+## side that faces a street, the entrance gate on the side nearest the street (the Chowk), a parapet with small
+## kanguras and corner chhatris, and the red shikhara spires with their amalaka and kalash over the sanctum, with the
+## five-coloured Jain flag. The sides that face no street are plain party walls with the plinth and the bands.
+## A place of worship (respect rule, GAME.md): built with care, nothing on it mocks or breaks; worship flag in the file.
+## A stand-in in the signed stylised look until a model arrives.
+extends RefCounted
+
+const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
+const Parts := preload("res://world/landmarks/parts.gd")
+
+## The painted red of the walls, the plinth and the trim (sRGB; Street View 02: a brighter red than the fort's stone).
+const WALL := Color("#a8432c")
+const PLINTH := Color("#76301f")
+const TRIM := Color("#c8664a")
+const LINE := Color("#dcc8a8")
+## Heights over the foot (m): the plinth, the chhajja over the ground storey, the parapet's foot and top.
+const PLINTH_H := 1.2
+const EAVE_Y := 5.4
+const ROOF_Y := 9.6
+const PARAPET_Y := 10.6
+## A side faces a street when the street lies within this many metres of it.
+const STREET_M := 45.0
+## The chamfer cut off every corner of the massing at the near level (m).
+const CHAMFER_M := 0.08
+## Jain flag: red, yellow, white, green and blue bands.
+const FLAG := [Color("#c8262b"), Color("#f2c230"), Color("#f2f0ea"), Color("#2f8a3a"), Color("#1f4fa0")]
+
+
+static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dictionary:
+	var ring := _ring(kit)
+	m.use("temple")
+	if ring.size() < 3:
+		return {"heightM": 0.0, "heightPart": "no footprint"}
+	var roof := WALL.darkened(0.25)
+	if lod >= 3:
+		m.prism(ring, -0.3, PARAPET_Y, WALL, roof, false)
+	elif lod >= 1:
+		m.prism(ring, -0.3, PLINTH_H, PLINTH, Color(0, 0, 0, 0), false)
+		m.prism(ring, PLINTH_H, EAVE_Y, WALL, Color(0, 0, 0, 0), false)
+		m.prism(ring, EAVE_Y, ROOF_Y, WALL, Color(0, 0, 0, 0), false)
+		m.prism(ring, ROOF_Y, ROOF_Y + 0.35, TRIM, Color(0, 0, 0, 0), false)
+		m.prism(ring, ROOF_Y + 0.35, PARAPET_Y, WALL, roof, false)
+	else:
+		# up close every long edge is softened (P2-275, no razor edges): the corners cut by a chamfer, the plinth a hand
+		# proud of the walls with a bevelled top, the parapet's top bevelled; boxes (brackets, sills, the portal) chamfered
+		m.soft = true
+		var cr := _chamfer(ring, CHAMFER_M)
+		var pr := Geometry2D.offset_polygon(ring, 0.12)
+		_soft_prism(m, _chamfer(pr[0] if pr.size() == 1 else ring, CHAMFER_M), -0.3, PLINTH_H, PLINTH, PLINTH.lightened(0.08), 0.05)
+		m.prism(cr, PLINTH_H, PLINTH_H + 0.18, TRIM, Color(0, 0, 0, 0), false)
+		m.prism(cr, PLINTH_H + 0.18, EAVE_Y, WALL, Color(0, 0, 0, 0), false)
+		m.prism(cr, EAVE_Y, ROOF_Y, WALL, Color(0, 0, 0, 0), false)
+		m.prism(cr, ROOF_Y, ROOF_Y + 0.35, TRIM, Color(0, 0, 0, 0), false)
+		_soft_prism(m, cr, ROOF_Y + 0.35, PARAPET_Y, WALL, roof, 0.05)
+	_colliders(m, ring)
+	var sides := _sides(kit, ring)
+	# the entrance: the street side nearest a street, at its middle
+	var entry := -1
+	for k in sides.size():
+		var sm := float(sides[k].street)
+		if sm >= 0.0 and sm <= STREET_M and (entry < 0 or sm < float(sides[entry].street)):
+			entry = k
+	if lod <= 1:
+		for k in sides.size():
+			var s: Dictionary = sides[k]
+			_side(m, s, lod, float(s.street) >= 0.0 and float(s.street) <= STREET_M, k == entry)
+	# corner chhatris on the parapet
+	if lod <= 2:
+		for q in ring:
+			var c := _inset(ring, q, 1.6)
+			if c != Vector2.INF:
+				Parts.chhatri(m, Vector3(c.x, PARAPET_Y, c.y), 1.3, 3.4, maxi(lod, 1), WALL, TRIM, 4, false)
+	# the shikharas over the sanctum: two tall spires and a smaller one between, set back from the entrance front
+	var top := PARAPET_Y
+	var spires := _spire_spots(ring, sides, entry)
+	for sp: Dictionary in spires:
+		var at: Vector2 = sp.c
+		var h: float = sp.h
+		var w: float = sp.w
+		# the spire's own plinth (the mandapa roof it rises from)
+		m.prism(_square(at, w * 0.62), ROOF_Y, ROOF_Y + 1.4, TRIM.darkened(0.05), WALL.darkened(0.1))
+		Parts.shikhara(m, Vector3(at.x, ROOF_Y + 1.4, at.y), w, h, lod, WALL)
+		top = maxf(top, ROOF_Y + 1.4 + h)
+		if bool(sp.get("flag", false)) and lod <= 1:
+			_flag(m, Vector3(at.x, ROOF_Y + 1.4 + h * 0.9, at.y), 3.2, 1.6)
+	return {"heightM": top, "heightPart": "the kalash of the tallest shikhara"}
+
+
+## A ring with every corner cut by a chamfer of `e` m along both its sides (corners of sides shorter than 3 e stay).
+static func _chamfer(ring: PackedVector2Array, e: float) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var n := ring.size()
+	for k in n:
+		var p := ring[(k - 1 + n) % n]
+		var q := ring[k]
+		var r := ring[(k + 1) % n]
+		if q.distance_to(p) < 3.0 * e or q.distance_to(r) < 3.0 * e:
+			out.append(q)
+			continue
+		out.append(q + (p - q).normalized() * e)
+		out.append(q + (r - q).normalized() * e)
+	return out
+
+
+## A prism whose top edge is bevelled `e` m in: the walls to y1 - e, a sloped band in to the top, the top at y1.
+static func _soft_prism(m: KitMesh, poly: PackedVector2Array, y0: float, y1: float, col: Color, roof: Color, e: float) -> void:
+	var ins := Geometry2D.offset_polygon(poly, -e)
+	if ins.size() != 1 or ins[0].size() != poly.size():
+		m.prism(poly, y0, y1, col, roof, false)
+		return
+	m.prism(poly, y0, y1 - e, col, Color(0, 0, 0, 0), false)
+	# the inset ring's points in the order of `poly` (offset_polygon may start elsewhere): nearest point each
+	var inner := PackedVector2Array()
+	for q in poly:
+		var best := ins[0][0]
+		for t in ins[0]:
+			if t.distance_to(q) < best.distance_to(q):
+				best = t
+		inner.append(best)
+	var n := poly.size()
+	var ccw := KitMesh._area(poly) < 0.0
+	for k in n:
+		var a := poly[k]
+		var b := poly[(k + 1) % n]
+		var ia := inner[k]
+		var ib := inner[(k + 1) % n]
+		var a3 := Vector3(a.x, y1 - e, a.y)
+		var b3 := Vector3(b.x, y1 - e, b.y)
+		var ia3 := Vector3(ia.x, y1, ia.y)
+		var ib3 := Vector3(ib.x, y1, ib.y)
+		if ccw:
+			m.quad(a3, b3, ib3, ia3, col)
+		else:
+			m.quad(b3, a3, ia3, ib3, col)
+	m.cap(inner, y1, roof, true)
+
+
+## The ring the recipe builds on: the body off the roads, else the footprint (m from the foot, x east, z south).
+static func _ring(kit: Dictionary) -> PackedVector2Array:
+	var src: Array = []
+	if kit.get("body") is Array and (kit.body as Array).size() > 0 and kit.body[0] is Array:
+		src = kit.body[0]
+	elif kit.get("footprint") is Array:
+		src = kit.footprint
+	var out := PackedVector2Array()
+	for p in src:
+		out.append(Vector2(float(p[0]), float(p[1])))
+	if out.size() > 1 and out[0].is_equal_approx(out[out.size() - 1]):
+		out.remove_at(out.size() - 1)
+	return out
+
+
+## The sides of 4 m or more with their outward normal and the street distance of the bake (kit.temple.sides); without
+## that input every side counts as a party wall.
+static func _sides(kit: Dictionary, ring: PackedVector2Array) -> Array:
+	var out := []
+	var given: Array = (kit.temple.get("sides", []) as Array) if kit.get("temple") is Dictionary else []
+	if not given.is_empty():
+		for s: Dictionary in given:
+			var a := Vector2(float(s.a[0]), float(s.a[1]))
+			var b := Vector2(float(s.b[0]), float(s.b[1]))
+			out.append(_side_of(ring, a, b, float(s.get("streetM", -1.0))))
+		return out
+	for k in ring.size():
+		var a := ring[k]
+		var b := ring[(k + 1) % ring.size()]
+		if a.distance_to(b) >= 4.0:
+			out.append(_side_of(ring, a, b, -1.0))
+	return out
+
+
+static func _side_of(ring: PackedVector2Array, a: Vector2, b: Vector2, street: float) -> Dictionary:
+	var d := (b - a).normalized()
+	var n := Vector2(d.y, -d.x)
+	if Geometry2D.is_point_in_polygon((a + b) * 0.5 + n * 0.4, ring):
+		n = -n
+	return {"a": a, "b": b, "n": n, "len": a.distance_to(b), "street": street}
+
+
+## One side: bands on every side; on a street side the ground storey's cusped arches (the entrance gate in the middle
+## of the entry side), the chhajja on its brackets and the jharokha windows of the upper storey.
+static func _side(m: KitMesh, s: Dictionary, lod: int, street: bool, entry: bool) -> void:
+	var a: Vector2 = s.a
+	var b: Vector2 = s.b
+	var n: Vector2 = s.n
+	var len: float = s.len
+	var mid := (a + b) * 0.5
+	# frame: +z looks out of the wall, +x runs along it (seen from outside, left to right)
+	m.push(Transform3D(Basis(Vector3.UP, atan2(n.x, n.y)), Vector3(mid.x, 0.0, mid.y)))
+	if not street:
+		m.pop()
+		return
+	# the chhajja: a sloped stone eave, a thin band 0.8 m out, with brackets every 1.6 m at full detail
+	m.quad(Vector3(-len * 0.5, EAVE_Y + 0.25, 0.02), Vector3(-len * 0.5, EAVE_Y - 0.1, 0.82), Vector3(len * 0.5, EAVE_Y - 0.1, 0.82), Vector3(len * 0.5, EAVE_Y + 0.25, 0.02), TRIM)
+	m.quad(Vector3(-len * 0.5, EAVE_Y - 0.22, 0.82), Vector3(len * 0.5, EAVE_Y - 0.22, 0.82), Vector3(len * 0.5, EAVE_Y - 0.1, 0.82), Vector3(-len * 0.5, EAVE_Y - 0.1, 0.82), TRIM.darkened(0.15))
+	m.quad(Vector3(len * 0.5, EAVE_Y - 0.22, 0.82), Vector3(-len * 0.5, EAVE_Y - 0.22, 0.82), Vector3(-len * 0.5, EAVE_Y - 0.22, 0.02), Vector3(len * 0.5, EAVE_Y - 0.22, 0.02), WALL.darkened(0.3))
+	if lod == 0:
+		var nb := int(len / 1.6)
+		for i in nb:
+			var x := -len * 0.5 + (i + 0.5) * len / nb
+			m.box(Vector3(x, EAVE_Y - 0.45, 0.35), Vector3(0.16, 0.4, 0.66), TRIM.darkened(0.08), 0.0, false, false)
+	# the bays of the ground storey: cusped arches every 3.4 m (the openings dark), the gate wider and taller
+	var bays := maxi(1, int(len / 3.4))
+	var bw := len / bays
+	var gate := bays / 2 if entry else -1
+	for i in bays:
+		var x := -len * 0.5 + (i + 0.5) * bw
+		if i == gate:
+			continue
+		m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(x, PLINTH_H + 0.45, 0.0)))
+		Parts.blind_arch(m, 0.0, 0.0, minf(2.0, bw - 0.9), 2.0, 1.0, lod, LINE, Parts.SHADOW, 0.08)
+		m.pop()
+		# the jharokha over it: a small balcony box on a bracket with a curved roof line, its window dark
+		if lod == 0:
+			m.box(Vector3(x, EAVE_Y + 1.0, 0.3), Vector3(1.5, 0.22, 0.6), TRIM, 0.0, false, false)
+			m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(x, EAVE_Y + 1.15, 0.0)))
+			Parts.blind_arch(m, 0.0, 0.0, 1.1, 1.5, 0.6, lod, LINE, Parts.SHADOW, 0.06)
+			m.pop()
+			m.box(Vector3(x, EAVE_Y + 3.2, 0.3), Vector3(1.6, 0.18, 0.62), TRIM, 0.0, false, false)
+		else:
+			m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(x, EAVE_Y + 1.15, 0.0)))
+			Parts.blind_arch(m, 0.0, 0.0, 1.1, 1.5, 0.6, lod, LINE, Parts.SHADOW, 0.06)
+			m.pop()
+	if gate >= 0:
+		var gx := -len * 0.5 + (gate + 0.5) * bw
+		# the gate: a framed portal 0.6 m proud of the wall, a tall cusped arch, two small chhatris on its top
+		var gw := minf(4.6, bw + 1.4)
+		m.box(Vector3(gx, 3.15, 0.3), Vector3(gw + 1.2, 6.9, 0.6), TRIM.darkened(0.04), 0.0, false, true)
+		m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(gx, PLINTH_H + 0.05, 0.62)))
+		Parts.blind_arch(m, 0.0, 0.0, gw - 1.0, 3.2, 1.5, lod, LINE, Parts.SHADOW, 0.1)
+		m.pop()
+		# the steps up to the plinth inside the gate (the paving meets the bottom step)
+		for st in 4:
+			var sy := PLINTH_H * (st + 1) / 4.0
+			m.box(Vector3(gx, sy * 0.5 - 0.1, 0.75 + (3 - st) * 0.3), Vector3(gw - 1.0, sy + 0.2, 0.3), Color("#8e5a48"), 0.0, false, false)
+		if lod == 0:
+			for side in [-1.0, 1.0]:
+				Parts.chhatri(m, Vector3(gx + side * (gw * 0.5 - 0.1), 6.6, 0.3), 0.55, 1.9, lod, WALL, TRIM, 4, false)
+	m.pop()
+
+
+## Two tall shikharas and a smaller one between them, a third of the way in from the entrance side, along it.
+static func _spire_spots(ring: PackedVector2Array, sides: Array, entry: int) -> Array:
+	var c := Vector2.ZERO
+	for q in ring:
+		c += q
+	c /= float(ring.size())
+	var along := Vector2(1, 0)
+	var inward := Vector2(0, 1)
+	if entry >= 0:
+		var s: Dictionary = sides[entry]
+		along = ((s.b as Vector2) - (s.a as Vector2)).normalized()
+		inward = -(s.n as Vector2)
+		var smid := ((s.a as Vector2) + (s.b as Vector2)) * 0.5
+		# a third of the depth from the entrance side toward the middle
+		c = smid + inward * maxf(7.0, (c - smid).dot(inward) * 0.7)
+	var out := []
+	for spec in [[-5.5, 6.4, 15.0, true], [5.5, 6.4, 15.0, false], [0.0, 4.2, 9.5, false]]:
+		var at: Vector2 = c + along * float(spec[0]) + (inward * 2.5 if float(spec[0]) == 0.0 else Vector2.ZERO)
+		if _clear(ring, at) < float(spec[1]) * 0.45:
+			continue
+		out.append({"c": at, "w": float(spec[1]), "h": float(spec[2]), "flag": bool(spec[3])})
+	return out
+
+
+## The distance from a point to the ring's outline, negative outside.
+static func _clear(ring: PackedVector2Array, c: Vector2) -> float:
+	var d := INF
+	for k in ring.size():
+		var q := Geometry2D.get_closest_point_to_segment(c, ring[k], ring[(k + 1) % ring.size()])
+		d = minf(d, c.distance_to(q))
+	return d if Geometry2D.is_point_in_polygon(c, ring) else -d
+
+
+## A corner pulled `by` m inside the ring along its bisector; INF when the corner is too flat to hold a chhatri.
+static func _inset(ring: PackedVector2Array, q: Vector2, by: float) -> Vector2:
+	var k := ring.find(q)
+	var p := ring[(k - 1 + ring.size()) % ring.size()]
+	var r := ring[(k + 1) % ring.size()]
+	var d1 := (p - q).normalized()
+	var d2 := (r - q).normalized()
+	if absf(d1.dot(d2)) > 0.6:
+		return Vector2.INF
+	var c := q + (d1 + d2).normalized() * by * 1.41
+	return c if _clear(ring, c) > 1.0 else Vector2.INF
+
+
+static func _square(c: Vector2, h: float) -> PackedVector2Array:
+	return PackedVector2Array([c + Vector2(-h, -h), c + Vector2(h, -h), c + Vector2(h, h), c + Vector2(-h, h)])
+
+
+## The Jain flag on a thin pole from the spire's top: five bands flying to +x.
+static func _flag(m: KitMesh, c: Vector3, pole: float, w: float) -> void:
+	m.cyl(c, 0.05, pole, 6, Color("#d9d6cf"), 0.6)
+	var fh := w * 0.6
+	for k in FLAG.size():
+		var y0 := c.y + pole - fh + fh * (FLAG.size() - 1 - k) / FLAG.size()
+		var y1 := y0 + fh / FLAG.size()
+		var a := Vector3(c.x + 0.05, y0, c.z)
+		var b := Vector3(c.x + w, y0 - 0.15, c.z)
+		var cc := Vector3(c.x + w, y1 - 0.15, c.z)
+		var d := Vector3(c.x + 0.05, y1, c.z)
+		m.quad(a, b, cc, d, FLAG[k])
+		m.quad(b, a, d, cc, FLAG[k])
+
+
+## Collision: the plan in convex pieces to the parapet.
+static func _colliders(m: KitMesh, ring: PackedVector2Array) -> void:
+	if not m.collide:
+		return
+	var pieces := Geometry2D.decompose_polygon_in_convex(ring)
+	if pieces.is_empty():
+		pieces = [ring]
+	for piece: PackedVector2Array in pieces:
+		var pts := PackedVector3Array()
+		for q in piece:
+			pts.append(m.xf * Vector3(q.x, -0.3, q.y))
+			pts.append(m.xf * Vector3(q.x, PARAPET_Y, q.y))
+		m.colliders.append({"kind": "hull", "points": pts})

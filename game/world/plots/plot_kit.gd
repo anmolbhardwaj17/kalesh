@@ -105,6 +105,8 @@ static func wall(s: Geo.Sink, q: Dictionary, kind: String, pts: PackedVector3Arr
 			_masonry(s, q, kind, pts, v)
 		"railing":
 			_railing(s, q, pts, v)
+		"fort_fence", "temple_railing":
+			Dress.plinth_railing(s, _quads(q, "fence_bars"), kind, pts, v)
 		"hedge":
 			_hedge(s, pts, v)
 		"chain":

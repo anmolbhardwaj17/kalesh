@@ -49,6 +49,8 @@ export interface Surface {
   nrm: Float32Array;
   /** Upright faces that close height steps: nine numbers per triangle and three for its normal. */
   skirts: number[];
+  /** The kerb faces of a kerbed landmark forecourt where it meets a carriageway (P2-275), as `skirts`. */
+  kerbs: number[];
   waters: WaterBody[];
   /** Per vertex: 1 pinned to a road edge at grade, 2 at a wall, 3 on a landmark pad (at the pad's level), 0 free. */
   role: Uint8Array;
@@ -60,8 +62,13 @@ export interface Surface {
     underDeck: number; loweredUnderDeck: number; overTunnel: number; raisedOverTunnel: number; bedOverTunnel: number; mouthCorners: number; maxOffsetM: number; wallClamped: number;
     /** Landmark ground (P2-006): triangles by class, pad vertices at their level, pad corners a road pin holds off it, moat bed vertices. */
     landmark: { pad: number; forecourt: number; wallbase: number; moat: number; walkway: number; padVertices: number; padPinnedByRoad: number; moatBed: number };
+    /** Kerbed forecourts (P2-275): vertices lifted by the kerb, kerb edges along a carriageway and their length (m). */
+    kerb: { vertices: number; edges: number; lengthM: number };
   };
 }
+
+/** A kerbed forecourt stands this far over the carriageway it meets (m): a kerb (WORLD_LOGIC.md, 15 to 20 cm). */
+export const FORECOURT_KERB_M = 0.15;
 
 const pointInFace = (fs: FaceSet, f: number, x: number, z: number): boolean => {
   const s = fs.start[f] as number;
@@ -268,7 +275,7 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
   }
   const role = new Uint8Array(nv);
   const vy = new Float64Array(nv).fill(NaN);
-  const stats: Surface['stats'] = { emitted: ne, byClass, pinned: 0, wallVertices: 0, stepVertices: 0, stepCorners: 0, unresolvedSteps: 0, skirts: 0, underDeck: 0, loweredUnderDeck: 0, overTunnel: 0, raisedOverTunnel: 0, bedOverTunnel: 0, mouthCorners: 0, maxOffsetM: 0, wallClamped: 0, landmark: lmStats };
+  const stats: Omit<Surface['stats'], 'kerb'> = { emitted: ne, byClass, pinned: 0, wallVertices: 0, stepVertices: 0, stepCorners: 0, unresolvedSteps: 0, skirts: 0, underDeck: 0, loweredUnderDeck: 0, overTunnel: 0, raisedOverTunnel: 0, bedOverTunnel: 0, mouthCorners: 0, maxOffsetM: 0, wallClamped: 0, landmark: lmStats };
   const fxs: number[] = [];
   const fzs: number[] = [];
   const fos: number[] = [];
@@ -502,6 +509,96 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
     });
   }
 
+  // a kerbed forecourt (P2-275, the Lahori Gate approach): its flags stand a kerb over the carriageway they meet. The
+  // edges of its triangles that lie on a road edge whose face beyond is at carriageway level (raise 0) are kerb edges;
+  // their vertices and every vertex inside the piece go up by the kerb, the vertices it shares with a footpath (a
+  // raised face) stay, so the flags meet the walk level; an upright kerb face closes each kerb edge down to the road
+  const kerbs: number[] = [];
+  const kerbStats = { vertices: 0, edges: 0, lengthM: 0 };
+  if (pieces.some((g) => g.kerb)) {
+    const lift = new Uint8Array(nv);
+    const keep = new Uint8Array(nv);
+    const carriagewayAt = (x: number, z: number): boolean => {
+      for (const f of input.grid.near(x, z, x, z)) if (pointInFace(fs, f, x, z)) return (fs.raise[f] as number) === 0;
+      return false;
+    };
+    for (let e = 0; e < ne; e++) {
+      const gi = over[e] as number;
+      if (gi < 0 || !(pieces[gi] as LandmarkGround).kerb) continue;
+      const t = tOf[e] as number;
+      const p0 = tri[e * 3] as number;
+      const p1 = tri[e * 3 + 1] as number;
+      const p2 = tri[e * 3 + 2] as number;
+      const cx = ((vx[p0] as number) + (vx[p1] as number) + (vx[p2] as number)) / 3;
+      const cz = ((vz[p0] as number) + (vz[p1] as number) + (vz[p2] as number)) / 3;
+      for (let i = 0; i < 3; i++) {
+        const a = tri[e * 3 + ((i + 1) % 3)] as number;
+        const b = tri[e * 3 + ((i + 2) % 3)] as number;
+        if (role[a] !== 1 || role[b] !== 1) {
+          for (const v of [a, b]) if (role[v] === 0) lift[v] = 1;
+          continue;
+        }
+        const m = cdt.tn[t * 3 + i] as number;
+        if (m >= 0 && (emitOf[m] as number) >= 0) continue;
+        const mx = ((vx[a] as number) + (vx[b] as number)) / 2;
+        const mz = ((vz[a] as number) + (vz[b] as number)) / 2;
+        const ol = Math.hypot(mx - cx, mz - cz) || 1;
+        if (carriagewayAt(mx + ((mx - cx) / ol) * 0.15, mz + ((mz - cz) / ol) * 0.15)) {
+          lift[a] = 1;
+          lift[b] = 1;
+        } else {
+          keep[a] = 1;
+          keep[b] = 1;
+        }
+      }
+    }
+    const before = new Float64Array(vy);
+    for (let v = 0; v < nv; v++) {
+      if (!lift[v] || keep[v]) continue;
+      vy[v] = (vy[v] as number) + FORECOURT_KERB_M;
+      kerbStats.vertices++;
+    }
+    // every road edge of the ground that a lifted vertex now stands over gets its upright face (the kerb edges, and
+    // the edges of the ground next to the forecourt that share a lifted corner: no crack against the road)
+    for (let e = 0; e < ne; e++) {
+      const t = tOf[e] as number;
+      for (let i = 0; i < 3; i++) {
+        const a = tri[e * 3 + ((i + 1) % 3)] as number;
+        const b = tri[e * 3 + ((i + 2) % 3)] as number;
+        if (role[a] !== 1 || role[b] !== 1) continue;
+        const ya = vy[a] as number;
+        const yb = vy[b] as number;
+        const na = before[a] as number;
+        const nb = before[b] as number;
+        if (ya - na < 0.001 && yb - nb < 0.001) continue;
+        const m = cdt.tn[t * 3 + i] as number;
+        if (m >= 0 && (emitOf[m] as number) >= 0) continue;
+        const p0 = tri[e * 3] as number;
+        const p1 = tri[e * 3 + 1] as number;
+        const p2 = tri[e * 3 + 2] as number;
+        const cx = ((vx[p0] as number) + (vx[p1] as number) + (vx[p2] as number)) / 3;
+        const cz = ((vz[p0] as number) + (vz[p1] as number) + (vz[p2] as number)) / 3;
+        const dx = (vx[b] as number) - (vx[a] as number);
+        const dz = (vz[b] as number) - (vz[a] as number);
+        const len = Math.hypot(dx, dz) || 1;
+        // the face looks away from the ground, to the road
+        const mx = (vx[a] as number) + dx / 2;
+        const mz = (vz[a] as number) + dz / 2;
+        let n = [dz / len, 0, -dx / len];
+        if ((mx + (n[0] as number) - cx) ** 2 + (mz + (n[2] as number) - cz) ** 2 < (mx - cx) ** 2 + (mz - cz) ** 2) n = [-(n[0] as number), 0, -(n[2] as number)];
+        const A = [vx[a] as number, ya, vz[a] as number];
+        const B = [vx[b] as number, yb, vz[b] as number];
+        const A2 = [vx[a] as number, na, vz[a] as number];
+        const B2 = [vx[b] as number, nb, vz[b] as number];
+        if (ya - na >= 0.001) kerbs.push(...A, ...B, ...A2, ...n);
+        if (yb - nb >= 0.001) kerbs.push(...A2, ...B, ...B2, ...n);
+        kerbStats.edges++;
+        kerbStats.lengthM += len;
+      }
+    }
+    kerbStats.lengthM = Math.round(kerbStats.lengthM * 10) / 10;
+  }
+
   // corner heights: the vertex height, except at a vertex where road faces of different heights end
   const cy = new Float64Array(ne * 3);
   for (let e = 0; e < ne; e++) for (let i = 0; i < 3; i++) cy[e * 3 + i] = vy[tri[e * 3 + i] as number] as number;
@@ -632,7 +729,7 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
     } else nrm[v * 3 + 1] = 1;
   }
   stats.maxOffsetM = Math.round(stats.maxOffsetM * 100) / 100;
-  return { tri, cls, cy, body, vy, nrm, skirts, waters, role, over, pieces, stats };
+  return { tri, cls, cy, body, vy, nrm, skirts, kerbs, waters, role, over, pieces, stats: { ...stats, kerb: kerbStats } };
 }
 
 /** The tunnel headwall whose line a point lies on (within 5 cm, between its ends), if any (P1-037). */

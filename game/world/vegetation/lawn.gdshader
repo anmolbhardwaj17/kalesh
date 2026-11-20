@@ -7,6 +7,9 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 
 uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D cover_field : filter_linear, repeat_disable;
+// the plot pass's cover codes (harness/data/plot_edges.json covers): 11 turns the lawn into the dry open ground of a
+// fort (P2-275, the Lal Qila ground)
+uniform sampler2D cover_code : filter_nearest, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 uniform bool has_cover = false;
 // a hero lawn (world x, z of its middle, radius m, 1 on): the near turf layer below (P2-083, CP Central Park only)
@@ -55,8 +58,18 @@ void fragment() {
 	float dist = length(VERTEX);
 	float near = 1.0 - smoothstep(25.0, 80.0, dist);
 	float road_d = 25.5;
+	int code = 0;
 	if (has_cover) {
 		road_d = texture(cover_field, (xz - cover_rect.xy) / cover_rect.zw).g * 25.5;
+		code = int(texture(cover_code, (xz - cover_rect.xy) / cover_rect.zw).r * 255.0 + 0.5);
+		// the cover image is 2 m a pixel: a lawn pixel next to the dry ground reads it within 1 m, so no green fringe is
+		// left behind a fence that stands on the line
+		for (int k = 0; k < 4 && code != 11; k++) {
+			vec2 o = vec2(k == 0 ? 1.0 : (k == 1 ? -1.0 : 0.0), k == 2 ? 1.0 : (k == 3 ? -1.0 : 0.0));
+			if (int(texture(cover_code, (xz + o - cover_rect.xy) / cover_rect.zw).r * 255.0 + 0.5) == 11) {
+				code = 11;
+			}
+		}
 	}
 	float big = nz(xz * 0.05);
 	float mid = nz(xz * 0.31 + 11.0);
@@ -78,6 +91,16 @@ void fragment() {
 	float bare = clamp(max(worn, path * 0.8) * (0.6 + fine * 0.6), 0.0, 1.0);
 	vec3 earth = lin(vec3(0.55, 0.47, 0.36)) * (0.8 + mid * 0.35);
 	col = mix(col, earth, smoothstep(0.35, 0.75, bare));
+	// the dry open ground of a fort (code 11, P2-275, Street View 06): no mown lawn, trodden earth with straw clumps
+	if (code == 11) {
+		float tuftd = smoothstep(0.58, 0.76, nz(xz * 0.17 + 23.0)) * (0.4 + 0.6 * mid);
+		float trod = 1.0 - smoothstep(0.0, 0.08, abs(nz(vec2(xz.x * 0.03 + xz.y * 0.011, xz.y * 0.025) + 41.0) - 0.5));
+		vec3 straw = lin(vec3(0.5, 0.48, 0.31)) * (0.8 + mid * 0.35);
+		vec3 dirt = lin(vec3(0.57, 0.5, 0.39)) * (0.8 + big * 0.3 + (mid - 0.5) * 0.25);
+		col = mix(dirt, straw, tuftd * 0.75);
+		col = mix(col, lin(vec3(0.62, 0.55, 0.44)), trod * 0.55);
+		col *= 1.0 + (fine - 0.5) * 0.3 * near;
+	}
 	// blade grain and small weeds near the camera
 	col *= mix(1.0, 0.8 + blade * 0.38, near);
 	float weed = step(0.93, na(xz * 1.3 + 41.0)) * near;

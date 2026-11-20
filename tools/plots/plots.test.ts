@@ -9,6 +9,7 @@ import type { Plan, Row } from './plan.ts';
 import { LANE_CLEAR, SIZES, VEHICLES, checkPlan, footOverlap, footprintOf, makePlan, rectCorners } from './plan.ts';
 import { pruneEmptyLots } from './place_finish.ts';
 import { lampFeet } from './place_rows.ts';
+import { joinRailings } from './place_edges.ts';
 
 describe('raster', () => {
   it('fills the cells whose centres lie in a triangle, with its height', () => {
@@ -61,7 +62,7 @@ describe('edges', () => {
 });
 
 /** A 120 x 60 m block: open ground z 0..40 with a building z < 0, a footpath z 40..42 and a road z 42..50. */
-function block(frontage: 'open' | 'compound', kerb: boolean, twoWheelers: boolean, lamp = false, rows: Row[] = []) {
+function block(frontage: 'open' | 'compound', kerb: boolean, twoWheelers: boolean, lamp = false, rows: Row[] = [], walls: unknown[] = []) {
   const g = makeGrid(-10, -20, 130, 60, 1);
   const cls = new Uint8Array(g.w * g.h);
   scanPolygon(g, [[-10, -20], [130, -20], [130, 60], [-10, 60]], (c) => { cls[c] = CL_OPEN; });
@@ -92,7 +93,7 @@ function block(frontage: 'open' | 'compound', kerb: boolean, twoWheelers: boolea
   ];
   const inp = {
     grid: g, cls, height, roadDist, buildDist, runs, greenRuns: [], lanes, areaAt: () => null, rules,
-    lots: [], stands: [], roadworks: [], osm: { lots: [], walls: [], sites: [], fuel: [], taxi: [] }, seed: 1, rows,
+    lots: [], stands: [], roadworks: [], osm: { lots: [], walls: [], sites: [], fuel: [], taxi: [] }, seed: 1, rows, walls,
   };
   return Object.assign(makePlan(inp), { inp });
 }
@@ -342,5 +343,50 @@ describe('area dressing (P2-021)', () => {
     expect(noScrap(plan.checks)).toEqual(ZERO);
     const bare = park(false);
     expect(bare.props.length + bare.walls.length).toBe(0);
+  });
+});
+
+describe('plinth railings (P2-275)', () => {
+  it('joins the panels of one fence across short breaks, keeps a gate gap and a turn apart', () => {
+    const walls = [
+      { k: 'fort_fence', pts: [[0, 0], [5, 0]] as [number, number][], by: 'compound', v: 0.2 },
+      { k: 'fort_fence', pts: [[7, 0], [12, 0]] as [number, number][], by: 'compound', v: 0.2 },
+      { k: 'fort_fence', pts: [[14.5, 0], [20, 0]] as [number, number][], by: 'compound', v: 0.2, gate: true },
+      // a gate gap of 5.2 m: stays open
+      { k: 'fort_fence', pts: [[25.2, 0], [30, 0]] as [number, number][], by: 'compound', v: 0.2, gate: true },
+      // a piece at a right angle 2 m off the end: not the same run
+      { k: 'fort_fence', pts: [[32, 2], [32, 8]] as [number, number][], by: 'compound', v: 0.2 },
+      // a compound wall is never joined
+      { k: 'compound', pts: [[-5, 0], [-1, 0]] as [number, number][], by: 'compound', v: 0.2 },
+    ];
+    joinRailings(walls);
+    const fences = walls.filter((w) => w.k === 'fort_fence');
+    expect(fences.length).toBe(3);
+    expect(fences[0]!.pts).toEqual([[0, 0], [5, 0], [7, 0], [12, 0], [14.5, 0], [20, 0]]);
+    expect(walls.find((w) => w.k === 'compound')!.pts).toEqual([[-5, 0], [-1, 0]]);
+  });
+});
+
+describe('pinned wall lines (P2-275)', () => {
+  it('lays a pinned railing first, open at its gate, the gate facing the inside, and nothing else on its line', () => {
+    const plan = block('open', true, true, false, [], [{ id: 'm6', kind: 'temple_railing', pts: [[20, 30], [60, 30]], inside: [40, 10], gates_m: [20], v: 0.55 }]);
+    const pieces = plan.walls.filter((w) => w.k === 'temple_railing');
+    expect(pieces.length).toBe(2);
+    expect(pieces.every((w) => w.by === 'pinned' && w.pts.every(([, z]) => Math.abs(z - 30) < 1e-6))).toBe(true);
+    // the gap is the gate: 2.6 m each side of 20 m along
+    expect(Math.max(...pieces[0]!.pts.map(([x]) => x))).toBeCloseTo(37.4, 5);
+    expect(Math.min(...pieces[1]!.pts.map(([x]) => x))).toBeCloseTo(42.6, 5);
+    const g = plan.props.find((p) => p.k === 'gate' && p.by === 'pinned')!;
+    expect(g.x).toBeCloseTo(40, 5);
+    // its front toward the inside (z 10): yaw atan2(-nx, -nz) with n = (0, -1)
+    expect(Math.abs(g.yaw - Math.atan2(0, 1))).toBeLessThan(1e-6);
+    // nothing else stands on the railing line
+    expect(plan.props.filter((p) => p !== g && Math.abs(p.z - 30) < 1 && p.x > 20 && p.x < 60).length).toBe(0);
+  });
+  it('a pinned line with gate_kind null leaves an open way and no gate prop', () => {
+    const plan = block('open', true, true, false, [], [{ id: 'm6', kind: 'temple_railing', pts: [[20, 30], [60, 30]], inside: [40, 10], gates_m: [20], gate_kind: null }]);
+    expect(plan.walls.filter((w) => w.k === 'temple_railing').length).toBe(2);
+    expect(plan.props.filter((p) => p.by === 'pinned').length).toBe(0);
+    expect(plan.props.filter((p) => Math.abs(p.z - 30) < 3 && Math.abs(p.x - 40) < 2).length).toBe(0);
   });
 });

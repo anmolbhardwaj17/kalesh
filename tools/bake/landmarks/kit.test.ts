@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { P2 } from '../geom.ts';
-import { angleIn, compassOf, cpSectors, frontDistance, groundRings, hallOf, kitRecipe, outsideWall, wallRuns } from './kit.ts';
+import { angleIn, buildKitInputs, compassOf, cpSectors, frontDistance, groundRings, hallOf, kitRecipe, machineOnly, onOpenGround, outsideWall, templeSides, wallRuns } from './kit.ts';
 import { buildMassing, farSilhouette } from './massing.ts';
 import type { PlaceFootprint, Placement } from './place.ts';
 
@@ -109,6 +109,50 @@ describe('landmark parts kit inputs (P2-007)', () => {
     expect(outsideWall({ x: 0, z: -140 }, p)).toBe(true);
     expect(outsideWall({ x: 0, z: -60 }, p)).toBe(false);
     expect(outsideWall({ x: 0, z: -200 }, p)).toBe(false);
+  });
+
+  it('the open ground before a fort: machine-learned footprints are left unbuilt, a building the map knows is a lodge (P2-275)', () => {
+    const walls = [{ pts: [{ x: -100, z: -100 }, { x: 100, z: -100 }, { x: 100, z: 100 }, { x: -100, z: 100 }], heights: [30, 30, 30, 30], closed: true, source: 'test' }];
+    const p = { x: 0, z: 0, walls };
+    expect(onOpenGround({ x: 0, z: -200 }, p)).toBe(true);
+    expect(onOpenGround({ x: 0, z: -140 }, p)).toBe(false);
+    expect(onOpenGround({ x: 0, z: -60 }, p)).toBe(false);
+    const ml = { ...fp('overture/a', []), source: 'overture:google', tags: {} };
+    expect(machineOnly(ml)).toBe(true);
+    expect(machineOnly({ ...ml, source: 'overture:microsoft', tags: { building: 'yes' } })).toBe(true);
+    expect(machineOnly({ ...ml, source: 'osm' })).toBe(false);
+    expect(machineOnly({ ...ml, levels: 2 })).toBe(false);
+    expect(machineOnly({ ...ml, tags: { building: 'transportation' } })).toBe(false);
+    expect(machineOnly({ ...ml, source: undefined })).toBe(false);
+    const sq = (cx: number, cz: number): P2[] => [{ x: cx - 4, z: cz - 4 }, { x: cx + 4, z: cz - 4 }, { x: cx + 4, z: cz + 4 }, { x: cx - 4, z: cz + 4 }];
+    const fps = new Map<string, PlaceFootprint>([
+      ['tent', { id: 'tent', ring: sq(0, -220), height: null, levels: null, tags: {}, source: 'overture:google' }],
+      ['metro', { id: 'metro', ring: sq(20, -230), height: null, levels: 2, tags: { building: 'transportation' }, source: 'osm' }],
+      ['bastion', { id: 'bastion', ring: sq(0, -130), height: null, levels: null, tags: {}, source: 'overture:google' }],
+      ['inside', { id: 'inside', ring: sq(0, 0), height: null, levels: null, tags: {}, source: 'overture:google' }],
+    ]);
+    const fort = { id: 'red_fort', mode: 'site', x: 0, z: 0, walls, body: [], footprint: null, pad: null, partIds: [...fps.keys()], zone: null } as unknown as Placement;
+    const g = (): number => 0;
+    const k = buildKitInputs([fort], fps, g, g, () => 0);
+    expect(k.cleared.get('red_fort')).toEqual(['tent']);
+    const blocks = k.inputs.get('red_fort')!.blocks;
+    expect(blocks.map((b) => [b.id, b.kind])).toEqual([['metro', 'lodge'], ['bastion', 'rampart']]);
+    // the cleared tent leaves the tile massing like the blocks; the fort's own buildings inside stay in it
+    expect([...k.takenParts].sort()).toEqual(['bastion', 'metro', 'tent']);
+  });
+
+  it('a temple knows which of its sides face a street (P2-275)', () => {
+    // a 30 by 40 m temple; a paved street (NaN ground) north of it 2 m away, a road 25 m east, buildings elsewhere
+    const ring: P2[] = [{ x: 0, z: 0 }, { x: 30, z: 0 }, { x: 30, z: 40 }, { x: 0, z: 40 }];
+    const g = (x: number, z: number): number => (z < -2 || x > 55 ? NaN : 0);
+    const sides = templeSides(ring, g, (q) => [q.x, q.z]);
+    const north = sides.find((s) => s.a[1] === 0 && s.b[1] === 0)!;
+    const east = sides.find((s) => s.a[0] === 30 && s.b[0] === 30)!;
+    const south = sides.find((s) => s.a[1] === 40 && s.b[1] === 40)!;
+    expect(north.streetM).toBe(3);
+    expect(east.streetM).toBe(26);
+    expect(south.streetM).toBe(-1);
+    expect(kitRecipe('sri_digambar_lal_jain_temple_way_265824666')).toBe('jain_temple');
   });
 
   it('the tile massing leaves out what the kit builds', () => {

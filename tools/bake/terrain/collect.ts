@@ -46,6 +46,8 @@ export interface LandmarkGround {
   /** A moat: how far its bed lies under the ground (m). */
   depth?: number;
   material: string;
+  /** A forecourt that stands a kerb over the carriageway it meets (P2-275; terrain/surface.ts FORECOURT_KERB_M). */
+  kerb?: boolean;
 }
 
 export interface TerrainInput {
