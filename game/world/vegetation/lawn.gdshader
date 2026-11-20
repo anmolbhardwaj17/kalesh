@@ -100,6 +100,10 @@ void fragment() {
 		col = mix(dirt, straw, tuftd * 0.75);
 		col = mix(col, lin(vec3(0.62, 0.55, 0.44)), trod * 0.55);
 		col *= 1.0 + (fine - 0.5) * 0.3 * near;
+		// (P2-298, as ground_cover.gdshader: the open ground through the fence at 6 to 40 m read one tone, 0.0094) dust,
+		// straw and trodden patches a third of a metre to a metre across, the scale that still reads along the eye there
+		float mband = smoothstep(5.0, 12.0, dist) * (1.0 - smoothstep(40.0, 90.0, dist));
+		col *= 1.0 + ((nz(xz * 1.1 + 71.0) - 0.5) * 0.34 + (nz(xz * 2.3 + 37.0) - 0.5) * 0.2) * mband;
 	}
 	// blade grain and small weeds near the camera
 	col *= mix(1.0, 0.8 + blade * 0.38, near);

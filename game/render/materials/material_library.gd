@@ -171,6 +171,16 @@ const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
 ## (two grids never lined up: a double grid at 1 m, P2-083 step 2), and the shader's own stone pieces are off. India
 ## Gate: 0.95 m courses of blocks 1.9 m long (area sheet, board photos C11 to C20), kept clean (wear 0.15).
 const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15}}
+## A landmark whose walls are painted render, with its own wear (P2-298): [library id, surface options]. The Jain Lal
+## Mandir (blueprint golden M6, Street View 02: red-painted walls on a red plinth; its kit_stone blocks read as a flat
+## repeated block texture at 2 m): painted plaster, worn (patches of newer paint, chips), grime at its foot (contact by
+## the mesh's own height: the recipe's frame stands on the ground; the splash band's drips read as flames), runs from its ledges
+## and the city's grime film low down (lib_surface `age`), salt bloom on the plinth up to about 0.45 m where the washed
+## Chowk paving wicks water up (`marks` y).
+const LANDMARK_SURFACE := {"jain_temple": ["kit_limewash", {"wear": 0.6, "contact": 1, "age": [1.0, 0.0, 0.5, 0.45], "marks": [0.0, 0.45, 0.0, 0.0]}]}
+## The wood of the landmark kit's doors (P2-298): upright boards 16 cm wide, tinted by the vertex colour, oiled dark and
+## worn at the edges, grimed from the foot (contact by the mesh's own height).
+const LANDMARK_WOOD := {"tone": Color("#ffffff"), "tone2": Color("#cfc2b0"), "use_color": 1, "piece": [0.16, 2.4], "joint": 0.004, "rough": 0.72, "wear": 0.6, "contact": 1}
 ## The same for the boundary walls, posts and site props of the plots (plot_dress.gd): their painted masonry too
 ## (a coloured wall had no texture at all in the stand-in shader), and their iron.
 const PLOT_KEYS := {"matte": "kit_masonry", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin", "glass": "kit_glass"}

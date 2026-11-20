@@ -41,9 +41,12 @@ void fragment() {
 		float hpx = max(fwidth(u), 1e-4);
 		float bar = 1.0 - smoothstep(0.012, 0.012 + hpx, abs(fract(u / 0.12) - 0.5) * 0.12);
 		float rails = 1.0 - smoothstep(0.02, 0.05, min(abs(UV.y - 0.08), abs(UV.y - 0.86)));
-		// spear tips: a bar narrows to a point over the last tenth
-		float tip = smoothstep(0.9, 1.0, UV.y);
-		bar *= 1.0 - smoothstep(0.012 * (1.0 - tip), 0.012 * (1.0 - tip) + hpx, abs(fract(u / 0.12) - 0.5) * 0.12) * tip;
+		// spear tips over the last tenth (P2-298, the critic: "plain square bar tops"): the bar swells to an arrowhead
+		// twice its width a third of the way up the tip, then narrows to a point
+		float t = clamp((UV.y - 0.9) / 0.1, 0.0, 1.0);
+		float hw = 0.012 * (t < 0.3 ? mix(1.0, 2.0, smoothstep(0.0, 0.3, t)) : 2.0 * (1.0 - (t - 0.3) / 0.7));
+		float off = abs(fract(u / 0.12) - 0.5) * 0.12;
+		bar = UV.y > 0.9 ? 1.0 - smoothstep(hw, hw + hpx, off) : bar;
 		// far away the bars melt into a see-through haze instead of shimmering
 		float far = smoothstep(0.03, 0.08, hpx);
 		float a = max(max(bar, rails * step(UV.y, 0.95)), far * 0.42);
@@ -51,6 +54,12 @@ void fragment() {
 			discard;
 		}
 		col = mix(paint, rust, smoothstep(0.55, 0.75, fb(wpos.xz * 3.0 + vec2(0.0, wpos.y * 4.0))) * 0.7);
+		// rust where water sits: at the bars' feet in the coping and at the bottom rail, and runs down from the tips
+		float wet = (1.0 - smoothstep(0.0, 0.1, UV.y)) + (1.0 - smoothstep(0.02, 0.06, abs(UV.y - 0.08))) * 0.6;
+		float runs = smoothstep(0.6, 0.75, vn(vec2(u * 17.0, 2.0))) * smoothstep(0.7, 0.95, UV.y);
+		col = mix(col, rust * (0.8 + 0.4 * vn(wpos.xz * 9.0 + wpos.y * 7.0)), clamp(wet * smoothstep(0.3, 0.6, fb(wpos.xz * 5.0 + wpos.y)) + runs * 0.6, 0.0, 0.85));
+		// the paint faded and dusty where the sun and the road reach it
+		col = mix(col, col * 1.25 + vec3(0.02, 0.018, 0.012), smoothstep(0.45, 0.8, fb(vec2(u * 0.4, UV.y * 2.0) + 9.0)) * 0.35);
 		rough = 0.55;
 		metal = 0.3;
 	} else if (kind == 1) {

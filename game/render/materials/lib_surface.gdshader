@@ -255,6 +255,12 @@ void fragment() {
 			// (P2-275: the audit read a painted plinth at 2 m as 0.0026 near detail against 0.011: the grain of the
 			// render, sand and brush up close, much stronger, still fading with `near`)
 			col = base * (0.92 + (mid - 0.5) * 0.2 + (grain - 0.5) * 0.3 * near);
+			// (P2-298: a painted wall at 5 to 25 m read as one flat tone, 0.004 to 0.008 near detail against 0.011: the
+			// grain is mipped away there) the trowel and brush unevenness of the render, a hand across, and the paint's
+			// own mottle a few centimetres across, both fading with distance
+			// (stronger from 8 to 20 m on: in the shade of a north face at 20 to 25 m it still read 0.0076)
+			float mfar = 1.0 + 1.2 * smoothstep(8.0, 20.0, dist);
+			col *= 1.0 + ((lib_vn(p * 6.5 + 13.0) - 0.5) * 0.18 + (lib_fbm(p * 2.6 + 29.0) - 0.5) * 0.12) * near * mfar;
 			float patchy = smoothstep(0.6, 0.66, lib_fbm(p * 0.23 + 31.0)) * wear;
 			col = mix(col, base2, patchy * 0.6);
 			float hair = (1.0 - smoothstep(0.004, 0.02, abs(lib_fbm(p * 0.9 + 11.0) - 0.5))) * smoothstep(0.45, 0.7, big) * near * (0.4 + wear);
@@ -266,6 +272,11 @@ void fragment() {
 			// painted metal, plastic and rubber: an even coat, chips down to the primer or the steel (tone2) where it is
 			// worn, scuffs, rust running down from the chips
 			col = base * (0.95 + (mid - 0.5) * 0.1);
+			// (P2-298: a painted iron post at 1.5 m read one tone, 0.0093 against 0.011) the coat weathered unevenly: chalky,
+			// sun-faded patches, darker dirt held in the brush marks and the pitting of old paint over iron (a centimetre
+			// or two across: on an 8 cm post the only scale that shows within a few pixels), close up only
+			col *= 1.0 + ((lib_vn(pa * 9.0 + 5.0) - 0.5) * 0.16 + (lib_vn(vec2(pa.x * 4.0, pa.y * 26.0) + 19.0) - 0.5) * 0.1
+				+ (lib_vn(pa * 55.0 + 3.0) - 0.5) * 0.3) * close * (0.4 + wear);
 			chip = smoothstep(0.7 - wear * 0.12, 0.76 - wear * 0.12, lib_fbm(pa * 3.1 + 71.0)) * smoothstep(0.3, 0.6, lib_vn(pa * 11.0)) * near;
 			float scuff = (1.0 - smoothstep(0.0, 0.03, abs(lib_fbm(vec2(pa.x * 1.3 + pa.y * 0.4, pa.y * 9.0)) - 0.5))) * close * wear;
 			col = mix(col, col * 1.25 + 0.01, scuff * 0.35);

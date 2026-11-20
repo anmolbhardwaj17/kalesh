@@ -62,9 +62,16 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	# parts, and since step 2 the stone itself (dressed courses; lime plaster on a whitewashed landmark)
 	var lib: GDScript = load("res://render/materials/material_library.gd")
 	lib.tag_kit(materials, lib.LANDMARK_KEYS)
+	# (P2-298) wood, for the doors of the kit's arches (parts_fill.gd): upright boards tinted by the vertex colour
+	materials["wood"] = lib.tag((materials["satin"] as Material).duplicate(), "wood_plank", lib.LANDMARK_WOOD.duplicate())
 	for recipe: String in lib.LANDMARK_PLASTER:
 		var set := materials.duplicate()
 		set["matte"] = lib.tag((materials["matte"] as Material).duplicate(), str(lib.LANDMARK_PLASTER[recipe]))
+		_recipe_mats[recipe] = set
+	for recipe: String in lib.LANDMARK_SURFACE:
+		var set := materials.duplicate()
+		var spec: Array = lib.LANDMARK_SURFACE[recipe]
+		set["matte"] = lib.tag((materials["matte"] as Material).duplicate(), str(spec[0]), (spec[1] as Dictionary).duplicate())
 		_recipe_mats[recipe] = set
 	for recipe: String in lib.LANDMARK_STONE_OPTS:
 		var set := materials.duplicate()

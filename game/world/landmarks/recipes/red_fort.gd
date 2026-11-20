@@ -10,6 +10,7 @@ extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
+const Fill := preload("res://world/landmarks/parts_fill.gd")
 
 const SECTORS := 6
 ## Wall thickness at the foot and at the top (m): the outer face leans back (the batter), the inner face is upright.
@@ -347,7 +348,8 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 	# the far silhouette keeps the large ones only
 	if lod >= 3 and absf(KitMesh._area(poly)) < 1500.0:
 		return
-	var y0 := float(b.base) - 0.6
+	# (P2-298: a lodge's plinth goes a metre into the ground: on the sloping open ground its corner stood over the grass)
+	var y0 := float(b.base) - (1.2 if str(b.get("kind", "")) == "lodge" else 0.6)
 	# a lodge (P2-275: a low building of its own on the open ground before the fort, the metro entry clad in the
 	# fort's stone) keeps its own height over a plinth; a rampart block is at least 8 m
 	var lodge := str(b.get("kind", "")) == "lodge"
@@ -398,11 +400,23 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 				# cusped blind arches on the plinth, one every 3.2 m (the door and window bays of the entry)
 				var na := maxi(1, int(len / 3.2))
 				var ah := clampf(top - foot - 2.2, 1.2, 2.6)
+				# (each face's bays and their fills go into the fort's lightest part: a lodge with its screens tipped one
+				# part over the hero rule's 25,000 triangles, P2-298)
+				var keep := m.part
+				m.use(_lightest(m))
 				for i in na:
 					var pa := a2.lerp(b2, (i + 0.5) / float(na))
 					m.push(Transform3D(lb, Vector3(pa.x, foot + 0.15, pa.y)))
 					Parts.blind_arch(m, 0.0, 0.0, 1.9, ah, 0.9, lod, Parts.RED_LIGHT, Parts.SHADOW, 0.07)
+					# (P2-298: the bays were flat dark panels) the middle bay of a long face is the way in, a pair of
+					# painted iron doors under a jali fanlight; the others a red stone jali over a low sill
+					if i == na / 2 and len > 6.0:
+						Fill.doors(m, 1.9, ah, 0.9, lod, Color("#3f4a3c"), Parts.RED_LIGHT, Color("#8c8a80"), "paint", true)
+					else:
+						Fill.jali(m, 1.9, ah, 0.9, 0.5, lod, Parts.RED_LIGHT, true)
+						m.box(Vector3(0.0, 0.25, -0.04), Vector3(1.84, 0.5, 0.06), Parts.RED, 0.0, false, false)
 					m.pop()
+				m.use(keep)
 			continue
 		if lod == 0 and len > 8.0:
 			var basis := Basis(Vector3.UP, atan2(-d.y, d.x))
@@ -415,3 +429,12 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 				m.push(Transform3D(basis, Vector3(p.x, top - 8.0, p.y)))
 				Parts.blind_arch(m, 0.0, 0.0, 2.4, 2.4, 1.4, lod, Parts.RED_LIGHT, Parts.RED_DARK, 0.08)
 				m.pop()
+
+
+## The part with the fewest triangles so far (P2-298).
+static func _lightest(m: KitMesh) -> String:
+	var best := m.part
+	for n: String in m.part_names():
+		if m.count(n) < m.count(best):
+			best = n
+	return best

@@ -4339,46 +4339,30 @@
     },
     {
       "id": "wall_fort_fence",
-      "task": "P2-275",
+      "task": "P2-298",
       "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-275 065f2b9",
-      "commit": "065f2b9",
-      "source": {
-        "report": "harness/data/critic/P2-275/2026-11-20.json",
-        "role": "verifier",
-        "task": "P2-275",
-        "commit": "065f2b9"
-      },
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "d4833c0b",
       "sheet": "harness/reports/reality/wall_fort_fence.jpg",
       "refs": [],
       "scores": {
-        "shape": 7,
+        "shape": 8,
         "size": 8,
-        "material": 6,
-        "wear": 6,
-        "detail": 6,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
         "mounting": 7,
         "light": 7,
         "game": 8
       },
-      "why": {
-        "shape": "iron fence on a red plinth, right proportions and continuous (fe_fence_walk",
-        "size": "about 1.6 m fence on a 0.5 m plinth",
-        "material": "plinth is a flat red with blotches; the audit still lists lib_kit_masonry flat (near detail 0.004) at pd01c_median_walk",
-        "wear": "repaint patches are mild, no rust or dust at the foot",
-        "detail": "plain square bar tops, thick posts, no finials or rail brackets (fe_fence_close",
-        "mounting": "sits on the plinth; small joint gaps between plinth blocks",
-        "light": "reads right in day light",
-        "game": "marks the fort edge for the player"
-      },
-      "average": 6.88,
+      "average": 7.38,
       "meets": false,
       "pass": false,
-      "notes": "the fence reads as the Street View 06 fence from the walk; close range it is clean and flat",
+      "notes": "P2-298 self score: one swept plinth (no box seams) darker toward its foot, coping, dust drifts both sides, bars through the top rail to arrowhead finials, rust at the bar feet and runs from the tips, posts with cap, ball finial and flange; brown fence now also on the south stretch (F3). Thin-bar shadows on the coping dither at 2 m (renderer).",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-20",
@@ -4413,51 +4397,52 @@
             "light": 7,
             "game": 7
           }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-275 065f2b9",
+          "average": 6.88,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 6,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 7,
+            "game": 8
+          }
         }
       ]
     },
     {
       "id": "lm_jain_temple",
-      "task": "P2-275",
+      "task": "P2-298",
       "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-275 065f2b9",
-      "commit": "065f2b9",
-      "source": {
-        "report": "harness/data/critic/P2-275/2026-11-20.json",
-        "role": "verifier",
-        "task": "P2-275",
-        "commit": "065f2b9"
-      },
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "d4833c0b",
       "sheet": "harness/reports/reality/lm_jain_temple.jpg",
       "refs": [],
       "scores": {
-        "shape": 6,
+        "shape": 7,
         "size": 7,
-        "material": 6,
-        "wear": 5,
-        "detail": 6,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
         "mounting": 7,
         "light": 7,
         "game": 7
       },
-      "why": {
-        "shape": "two storey arched hall with twin red spires, flat front, empty black arch voids (fe_mandir_close",
-        "size": "arches and plinth are in scale",
-        "material": "kit_stone is flat in the audit (0.0057 at pd01c_chowk_walk, share 0.21",
-        "wear": "no soot, damp or fading on a 2.5 m wall",
-        "detail": "no event arch, no jali, door voids are plain dark",
-        "mounting": "red railing on its plinth and steps sit on the ground",
-        "light": "reads fine in day light",
-        "game": "a clear landmark at the Chowk end"
-      },
-      "average": 6.38,
+      "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "red, with a railing and parked cars as in Street View 02; the close face is still a clean repeated block texture",
+      "notes": "P2-298 self score: painted render (kit_limewash, trowel mottle stronger at 8 to 25 m, salt bloom on the plinth), jali screens in every ground arch and jharokha, boarded wood doors with panels and brass studs, runs under the chhajja, sun-faded patches, damp at the plinth foot, soot over lamp niches at the gate. Still no event arch or carved detail; front flat at 10 m.",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-20",
@@ -4489,6 +4474,23 @@
             "wear": 5,
             "detail": 6,
             "mounting": 8,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-275 065f2b9",
+          "average": 6.38,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 7,
             "light": 7,
             "game": 7
           }

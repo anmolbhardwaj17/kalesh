@@ -596,6 +596,10 @@ void fragment() {
 		float clump = smoothstep(0.7, 0.8, n2(w * 1.6 + 3.0)) * grass;
 		c = mix(c, vec3(0.03, 0.042, 0.018), clump * 0.75);
 		c = mix(c, DUST, 0.25 * smoothstep(0.55, 0.85, fbm(w * 0.3 + 9.0)) * (0.4 + 0.6 * wear));
+		// (P2-298: the median's top along the eye at 6 to 40 m read one tone, 0.0094 against 0.011) clods, hollows and
+		// dust in patches a third of a metre to a metre across, the scale that still reads there
+		float mband = smoothstep(5.0, 12.0, dist) * (1.0 - smoothstep(40.0, 90.0, dist));
+		c *= 1.0 + ((fbm(w * 1.1 + 71.0) - 0.5) * 0.3 + (n2(w * 2.3 + 37.0) - 0.5) * 0.18) * mband;
 		// up close (P2-083 step 2: the audit read the top as one flat tone): crumbs of soil, small stones and dry
 		// leaves on the bare ground, blades in the grass; each fades to its mean with distance
 		vec2 fwm = fwidth(w);
