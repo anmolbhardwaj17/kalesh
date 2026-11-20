@@ -1,7 +1,8 @@
 ## The parts of the plot edge pass (P2-038): compound walls with grille tops, red sandstone walls, iron railings on a
 ## plinth, hedges, chain bollards, construction hoardings (green shade net, corrugated sheet), gates, guard huts, car
 ## park booths, stand boards, barricades and works, construction site props, petrol pump canopies, and the parked
-## vehicles (cars, taxis, vans, autos, e-rickshaws, scooters, motorbikes). Shapes go into a Geo.Sink with the stand-in
+## vehicles (cars, taxis, vans, autos, scooters, motorbikes; e-rickshaws, cycle rickshaws and the police van come
+## from game/vehicles/vehicle_standins.gd). Shapes go into a Geo.Sink with the stand-in
 ## kit's material keys (game/scenes/standin/kit.gd materials(): the look restyles them), except the see-through
 ## fence panels and the car park paint, which go into Quads with UVs for their own shaders (fence.gdshader,
 ## paint.gdshader). Every part faces -Z, origin on the ground; walls run along their polyline. Pure geometry, safe on
@@ -12,6 +13,7 @@ const Geo := preload("res://scenes/standin/geo.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const Dress := preload("res://world/plots/plot_dress_kit.gd")
 const Layers := preload("res://world/kits/layers.gd")
+const Standins := preload("res://vehicles/vehicle_standins.gd")
 
 ## Fence panel kinds of fence.gdshader (its `kind` uniform), by material key.
 const FENCES := {"fence_bars": 0, "fence_net": 1, "fence_sheet": 2}
@@ -25,7 +27,6 @@ const CAR_PAINTS := [Color("#efefec"), Color("#efefec"), Color("#c3c6c8"), Color
 	Color("#7c1d1d"), Color("#1f3a66"), Color("#efefec"), Color("#5d4b3c"), Color("#c3c6c8"), Color("#9a2a22")]
 const SCOOTER_PAINTS := [Color("#1c1d20"), Color("#8f1f22"), Color("#e8e6df"), Color("#2b4f7c"), Color("#8b8f92"),
 	Color("#5a6b3a"), Color("#c25a18")]
-const ERICK_PAINTS := [Color("#2f6e9c"), Color("#3a7a4a"), Color("#6b6f73"), Color("#7b3a2a")]
 ## Petrol pump brands (fascia band, second band): orange and blue, green and yellow, blue and red.
 const FUEL_BRANDS := [[Color("#e2711d"), Color("#1d3f8a")], [Color("#1f7a3a"), Color("#f2c230")], [Color("#1d3f8a"), Color("#c62828")]]
 
@@ -507,7 +508,8 @@ static func _wheel(s: Geo.Sink, c: Vector3, r: float, w: float) -> void:
 
 
 ## The parked vehicle kinds and how many paint variants each has.
-const VEHICLES := {"hatch": 11, "sedan": 11, "suv": 11, "taxi": 1, "van": 3, "auto": 2, "erick": 4, "scooter": 7, "moto": 5, "scrap": 3}
+const VEHICLES := {"hatch": 11, "sedan": 11, "suv": 11, "taxi": 1, "van": 3, "auto": 2, "erick": 4, "scooter": 7, "moto": 5, "scrap": 3,
+	"cycle_rick": 3, "police_van": 1}
 
 
 ## The parked vehicle of a kind and paint variant into a sink (faces -Z, origin on the ground at its middle).
@@ -543,8 +545,8 @@ static func vehicle(s: Geo.Sink, kind: String, variant: int) -> void:
 			_wheel(s, Vector3(0, 0.23, -1.05), 0.23, 0.14)
 			for xs in [-1.0, 1.0]:
 				_wheel(s, Vector3(xs * 0.64, 0.23, 0.85), 0.23, 0.14)
-		"erick":
-			_erick(s, ERICK_PAINTS[variant % ERICK_PAINTS.size()])
+		"erick", "cycle_rick", "police_van":
+			Standins.build(s, kind, variant)
 		"scooter":
 			s.push(Transform3D(Basis(Vector3.BACK, 0.09), Vector3.ZERO))
 			Kit.scooter(s, SCOOTER_PAINTS[variant % SCOOTER_PAINTS.size()], false)
@@ -567,22 +569,6 @@ static func vehicle(s: Geo.Sink, kind: String, variant: int) -> void:
 static func _plates(s: Geo.Sink, hl: float, col: Color) -> void:
 	s.box("paint", col, Vector3(0, 0.52, -hl - 0.07), Vector3(0.52, 0.12, 0.02))
 	s.box("paint", col, Vector3(0, 0.62, hl + 0.07), Vector3(0.52, 0.12, 0.02))
-
-
-## A battery e-rickshaw: a low painted tub, two bench seats, a light canopy on four poles, three small wheels.
-static func _erick(s: Geo.Sink, col: Color) -> void:
-	s.box("paint", col, Vector3(0, 0.55, 0.25), Vector3(1.05, 0.45, 1.9))
-	s.box("paint", col, Vector3(0, 0.7, -0.95), Vector3(0.7, 0.75, 0.5))
-	s.box("satin", Color("#2b2b2b"), Vector3(0, 0.88, 0.0), Vector3(0.95, 0.12, 0.45))
-	s.box("satin", Color("#2b2b2b"), Vector3(0, 0.88, 0.75), Vector3(0.95, 0.12, 0.45))
-	for x in [-0.48, 0.48]:
-		for z in [-0.8, 1.1]:
-			s.rod("metal", Color("#8e9396"), Vector3(x, 0.75, z), Vector3(x, 1.85, z), 0.02, 6)
-	s.box("paint", Color("#e9e7df"), Vector3(0, 1.88, 0.15), Vector3(1.12, 0.06, 2.15))
-	s.box("glass", Kit.GLASS, Vector3(0, 1.45, -0.86), Vector3(0.9, 0.7, 0.02))
-	_wheel(s, Vector3(0, 0.22, -1.0), 0.22, 0.1)
-	for x in [-0.5, 0.5]:
-		_wheel(s, Vector3(x, 0.22, 0.85), 0.22, 0.1)
 
 
 ## A commuter motorbike on its side stand: tank, seat, engine, two spoked-size wheels.

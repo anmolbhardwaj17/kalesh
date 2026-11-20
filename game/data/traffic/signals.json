@@ -1,0 +1,28 @@
+{
+ "_doc": "Traffic signals (P2-161, game/ai/traffic_signals.gd; the seed of the P3 traffic system). A signal is data: junction (the junction of the lane model it stands at; its paths are that id plus a number), groups (each a set of approach lane pieces that get green together), free (junction paths that never wait: a left turn off the main road, a turn back inside a car-free street's mouth), stop_back_m (the stop line lies this far before an approach piece's end: the zebra is drawn on its last metres), phases in order (go or amber names the group, allred is every group red; s seconds: green 20 to 45, amber 3, all red 2, the owner's numbers of 20 Nov), offset_s (a shift of its cycle on the sim clock), heads (signal poles of the asset library kind traffic_signal, placed and driven by the signal: at_km in game km of the signed road map, yaw the compass bearing its lenses face, group the group it shows; each head shows the aspect and counts down the seconds to the group's next change, to 1). The traffic's lane followers stop behind the stop line at red and go on green; what a kind does at a red (creep, jump, set off early) is its own data (kinds.json).",
+ "version": 1,
+ "signals": {
+  "pd01_crossing": {
+   "name": "The Red Fort crossing: Netaji Subhash Marg and the mouth of Chandni Chowk (PD-01)",
+   "junction": "jn560827592",
+   "groups": {
+    "main": {"approaches": ["s436.2:1", "s436.3:1", "s5127.2:1", "s5127.3:1"]},
+    "chowk": {"approaches": ["s5614.2:1", "s5614.3:1"]}
+   },
+   "free": ["jn560827592.8:0", "jn560827592.0:0"],
+   "stop_back_m": 5.0,
+   "phases": [
+    {"go": "main", "s": 42}, {"amber": "main", "s": 3}, {"allred": true, "s": 2},
+    {"go": "chowk", "s": 20}, {"amber": "chowk", "s": 3}, {"allred": true, "s": 2}
+   ],
+   "offset_s": 0,
+   "heads": [
+    {"id": "nb_kerb", "at_km": [0.7052, 4.7585], "yaw": 180, "group": "main"},
+    {"id": "nb_median", "at_km": [0.7140, 4.7585], "yaw": 180, "group": "main"},
+    {"id": "sb_kerb", "at_km": [0.7289, 4.7940], "yaw": 0, "group": "main"},
+    {"id": "sb_median", "at_km": [0.7203, 4.7940], "yaw": 0, "group": "main"}
+   ],
+   "from": "GOLDEN_STREET.md section 6 row 9 and the owner's note of 20 Nov (signals behave like Delhi signals); blueprint chandni_chowk_main.json golden plot X1: 4 heads at the crossing, zebras and stop lines across each carriageway. The four heads of the blueprint are these: the dressing recipe places no other traffic_signal at this crossing"
+  }
+ }
+}

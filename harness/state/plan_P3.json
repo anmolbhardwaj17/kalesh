@@ -1,0 +1,629 @@
+[
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [],
+  "title": "Save core and the money ledger: versioned JSON, migrations, all three character states",
+  "priority": 1,
+  "desc": "Early task (pure logic): it may run in the light slot before the golden street sign-off. No game window, no bake, no full test suite: the builder runs only this task's own test files headless; the orchestrator runs npm test and verify --quick once on a builder lane before the merge. New files only, so it cannot collide with the golden street builders. Build game/core/save.gd as a pure module with no scene access (TECH.md 'Save', GAME.md 'Characters and save'): one JSON save per profile in user://saves/ with a version number and one migration function per version. It holds all three character states from day 1, for driver, cop and fixer each: place (block id plus position and heading), vehicle id and vehicle health, money, weapons and ammo, health, wanted level, chapter progress. Shared data: mission flags, best score and medal per mission, opened districts, the last checkpoint, playtime. Money moves only through one ledger call (add or spend with a reason word: fare, reward, salary, food, fuel, repair, contact, busted, wasted) that refuses to go below zero and keeps the last 20 entries per character; busted takes 10 percent of money and the guns, wasted 10 percent of money (GAME.md 'Police and wanted'). Calls: new_game(), load(profile), save(profile), autosave(reason), state_of(lead), set_checkpoint(), to_progress() for state().progress. Writes are atomic (a temp file, then a rename). A corrupt file or a file from a newer version is kept as .bak and the last good autosave loads with one warning, never a crash. Other systems register a small get and set pair, so missions, wanted and vehicles add their part later without editing save.gd. Tests in game/tests/test_save.gd with fixture files. Write the save shape into docs/ARCHITECTURE.md and the state().progress shape into docs/GAME_HOOKS.md. Pillar: Three lives, one city (all three states are saved from day 1, so switching never needs a rewrite).",
+  "accept": [
+   "Unit tests in game/tests/test_save.gd: a save with three different character states is written, loaded and compared field by field with 0 differences; a new game holds all three states",
+   "Migration test: a version 1 fixture loads through the migration into the current version with every field set; a file with a higher version than the game is refused with a clear message and kept as .bak",
+   "Corrupt file test: a truncated JSON file does not crash; the last good autosave loads and one warning is logged (no console error)",
+   "Ledger tests: a spend below zero is refused; busted takes 10 percent of money and the guns, wasted 10 percent of money; the last 20 entries per character are kept",
+   "The save shape is in docs/ARCHITECTURE.md and state().progress is documented in docs/GAME_HOOKS.md",
+   "typecheck and this task's own test files are green when run alone in the light slot; npm test and verify --quick are run once on a builder lane before the merge and their summary lines are in the report",
+   "No scene is needed here: the tests call the module through its public calls with scripted inputs; the first proof with real inputs through a play script is the in-city task of this phase that uses the module, named in the report"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "fable",
+  "deps": [
+   "#1"
+  ],
+  "title": "Mission framework core: mission data, objectives, checkpoints, fail reasons, instant retry and rewards as pure logic",
+  "priority": 1,
+  "desc": "Early task (pure logic): it may run in the light slot before the golden street sign-off. No game window, no bake, no full test suite: the builder runs only this task's own test files headless; the orchestrator runs npm test and verify --quick once on a builder lane before the merge. New files only, so it cannot collide with the golden street builders. Model: Fable while the owner's weekly Fable lasts, else Opus. Build game/missions/mission_core.gd with no scene access; the world is reached through a small adapter so tests pass a fake one. Mission data lives in game/data/missions/<ID>.json with ids that match harness/data/milestones.json and places in district-local coordinates (block id plus metres), GAME.md 'Mission system'. Schema: lead, start (place, vehicle, time of day), objectives in order (id, kind: go_to, ride_to, pick_up, drop_off, escape_wanted, defeat, protect, arrest, talk, wait; goal text key, marker, optional timer, expected seconds, fail list), checkpoints, rewards (money by lead, a place opened, a flag), a score rule (time with medal times) and the minutes of each leg. The schema check refuses: no goal text on the first objective; no objective in a vehicle; more than 90 s of expected play between two checkpoints; a fail without a reason text key; a normal leg over 3 minutes, an auto leg over 5, any other leg over 6 (STAGE3_PLAY.md section 2). State machine: idle, starting, running, failed, retrying, completed. A fail offers the retry and restores the checkpoint snapshot (player place, vehicle and its health, health, wanted level, objective index, timers, flags, mission actors through the adapter). Completion works out the score and the medal, compares with the best in the save (the 'Save core' task of this phase), pays the reward once through the money ledger and autosaves. Busted or wasted inside a mission is a fail with its reason (GAME.md). Events: mission:start, mission:objective, mission:checkpoint, mission:fail (reason), mission:retry, mission:done (score, best, reward). The state().mission shape (id, goal, objective, timer, checkpoint, fails, done) goes into docs/GAME_HOOKS.md. Tests in game/tests/test_mission_core.gd with a fake adapter and two fixture missions (a three objective fare run, and one that fails by its timer). The in-game runner, markers and cards are the task 'Mission runner in the game' of this phase. Read GAME.md 'Mission system' and 'Level design rules', VERIFY.md 'Writing acceptance criteria' (the four fun criteria), TECH.md 'Scenes and levels'. Pillar: Three lives, one city (every mission moves one life forward), and Filmi, never cheap (fair fails and an instant retry).",
+  "accept": [
+   "Unit tests in game/tests/test_mission_core.gd: the fare fixture runs from start through every objective to done with the events in order, and state.goal is set on the first tick (the 5 s goal rule holds by construction)",
+   "Fail and retry test: a timer fail emits mission:fail with a non-empty reason; the retry restores the checkpoint snapshot exactly (objective index, timers, flags, the fake player place and vehicle health) within 1 tick of the core, so the 3 s budget is left for the runner",
+   "Schema tests: a mission with no vehicle objective, one with 120 s between checkpoints, one with a fail that has no reason and one with a 7 minute leg are each refused with the rule named; both fixtures pass",
+   "Reward test: completion pays the ledger once, records score and best (a slower second run keeps the best, a faster one replaces it), sets the flag and autosaves once; a retry never pays twice",
+   "Busted and wasted events during a mission end it with their own reason keys; state().mission is documented in docs/GAME_HOOKS.md",
+   "typecheck and this task's own test files are green when run alone in the light slot; npm test and verify --quick are run once on a builder lane before the merge and their summary lines are in the report",
+   "No scene is needed here: the tests call the module through its public calls with scripted inputs; the first proof with real inputs through a play script is the in-city task of this phase that uses the module, named in the report"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "fable",
+  "deps": [],
+  "title": "Police and wanted core: the Lal Batti rules and the pursuit and barricade planner as pure logic",
+  "priority": 1,
+  "desc": "Early task (pure logic): it may run in the light slot before the golden street sign-off. No game window, no bake, no full test suite: the builder runs only this task's own test files headless; the orchestrator runs npm test and verify --quick once on a builder lane before the merge. New files only, so it cannot collide with the golden street builders. Model: Fable while the owner's weekly Fable lasts, else Opus. Two pure modules with no scene access. (1) game/ai/wanted_core.gd with its numbers in game/data/wanted.json: the rules of GAME.md 'Police and wanted'. Crimes arrive as events (kind, place, seen by police or not, witness ids). Assault +1. Hurting a civilian +1, killing a civilian sets at least 2. Shooting in public +1, near police +2. Hurting police sets at least 3. Jumping a red light and wrong side riding +1 only when a police unit sees it (owner 2026-11-20: the player's red light jump at a working Delhi signal brings +1). A crime not seen by police is phoned in by a witness after 5 s, unless the witness is over 60 m away before the call ends; pending_calls() gives who and the seconds left for the HUD. Levels 1 to 3 in the slice; the table carries rows 4 and 5 (RELEASE) behind a max_level of 3. Search: a circle of 150, 250 or 400 m round the last seen place; SEEN while any police unit has line of sight, SEARCHING otherwise; the level clears after 15, 30 or 45 s unseen and outside the circle; each new sighting recentres the circle and restarts the count. Busted: held 3 s on foot (an officer within 2 m while the player is stopped or down) or boxed in a stopped vehicle for 3 s. Wasted at health 0. Outcomes: wake at the nearest police station or hospital from a data list, lose 10 percent of money (and the guns when busted) through the save ledger. Response table: level 1 foot police and 1 patrol car; level 2 2 or 3 cars and a barricade at the next junction ahead; level 3 4 cars and armed units with pistols. The cop lead uses the same rules in the slice. Calls: report_crime, tick(dt, sightings), level(), state(), circle(), pending_calls(), response(). (2) game/ai/pursuit_plan.gd on the lane graph through game/ai/lane_router.gd (exists, P2-045). From the target's lane piece, heading and speed it gives: the next real junction ahead on the target's lane chain where a barricade fits (a junction of the lane model, 80 to 400 m ahead, never on a flyover deck or in a tunnel, the arm wide enough for two cars across), the arm to block and where the cars stand, leaving one lane width open on the far left; intercept routes for n pursuit cars from spawn points the caller marks as out of sight (over 120 m away on connected lanes); box-in slots round a stopped vehicle. The same code serves the cop's 'call a barricade' (B). Tests in game/tests/test_wanted_core.gd and test_pursuit_plan.gd; the planner tests run on the committed test tiles (game/world/test_tiles: the ITO flyover with its junction and part of Connaught Place) loaded headless as data. Read GAME.md 'Police and wanted' and 'Civilians and violence', HUD.md 'Lal Batti (wanted level)', and the lane piece notes in harness/state/knowledge/world-runtime.md (pieces chain through next only inside their own lane; back lists are often empty). Respect rule: the police force is invented, no real unit names. Pillar: Filmi, never cheap (a wanted level with weight that is fair to escape).",
+  "accept": [
+   "Unit tests in game/tests/test_wanted_core.gd: each raise rule gives the stated level in a table of 9 cases (assault seen 1; civilian hurt +1; civilian killed at least 2; shot in public +1 and +2 near police; police hurt at least 3; red light jump unseen 0 and seen +1; wrong side seen +1)",
+   "Witness test: an unseen crime with a witness raises after 5.0 s (within 1 tick); no raise when the witness is beyond 60 m before the call ends; pending_calls reports the seconds left",
+   "Escape test: levels 1, 2 and 3 clear after 15, 30 and 45 s unseen and outside 150, 250 and 400 m; a sighting at second 14 restarts the count and recentres the circle; inside the circle the count does not run",
+   "Busted and wasted tests: the 3 s rule on foot and boxed in a vehicle; the outcome picks the nearest station or hospital of the data list and takes 10 percent (and the guns when busted)",
+   "Planner tests on the test tiles: for 20 seeded target states the barricade junction lies ahead on the target's lane chain at 80 to 400 m, never on a deck or in a tunnel; 0 intercept routes use a piece the car mode may not use; every route ends on the chosen arm; one plan costs under 2 ms headless (printed with the machine load)",
+   "typecheck and this task's own test files are green when run alone in the light slot; npm test and verify --quick are run once on a builder lane before the merge and their summary lines are in the report",
+   "No scene is needed here: the tests call the module through its public calls with scripted inputs; the first proof with real inputs through a play script is the in-city task of this phase that uses the module, named in the report"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "fable",
+  "deps": [],
+  "title": "Combat rules and fighter brain core: damage, combo, block, dodge, takedown, pistol, the protection rules and enemy decisions as pure logic",
+  "priority": 1,
+  "desc": "Early task (pure logic): it may run in the light slot before the golden street sign-off. No game window, no bake, no full test suite: the builder runs only this task's own test files headless; the orchestrator runs npm test and verify --quick once on a builder lane before the merge. New files only, so it cannot collide with the golden street builders. Model: Fable while the owner's weekly Fable lasts, else Opus. game/combat/combat_core.gd and game/combat/fighter_brain.gd with numbers in game/data/combat.json (GAME.md 'Combat and on foot', 'Shooting and aiming'). Rules: player health 100; 8 s out of combat, then health regenerates to 50. Fists do 10, 10 and 20 on the 3 hit combo and the third knocks down a basic enemy. Lathi or bat 25 a hit. Block takes 70 percent off melee damage. Dodge gives 0.25 s of no damage. An enemy that took 2 hits in 1.5 s staggers for 1 s; a takedown in that window knocks them out. Pistol: 12 rounds, 34 damage, 2x on the head, range 40 m, soft lock on within 25 m. A thrown brick or bottle stuns for 1.5 s and does 15. Basic enemy health 100. Hit zones: head, torso, limbs. The combo is a state machine with input buffering (a press up to 0.2 s early counts) and attack windows in ticks (wind up, active, recovery) read from the data file per move, so the animation task can retime them; dodge cancels a recovery, block does not; the lock target is the nearest threat in view within range and stays for 0.5 s. Protection rules as code, each with a test (GAME.md 'Respect rule', 'Civilians and violence'): a child is never damageable (damage is 0, the only reaction is flee); hurting a civilian pays nothing of any kind, sends one crime event for the wanted core and one cue for the lead's line that treats it as wrong; no attack starts while the attacker or the target stands inside a no-combat zone. Write the zone file game/data/no_combat_zones.json (id, name, outline in block metres) with a first list from the landmark registry harness/data/landmarks/: every place of worship and memorial inside the built pilot, at least Jama Masjid with its steps (block PD-08 is quiet ground), Sunehri Masjid, Raj Ghat and the National War Memorial; a place with no registry outline is listed in the report, not guessed. Fighter brain for the slice enemy kinds (melee thug, pistol thug, foot cop, police driver on foot, civilian): states idle, alert, approach, circle, attack, staggered, down, flee, surrender. An attack token pool lets at most 2 enemies attack at once while the others circle, so fights stay fair and read like a film. The pistol thug keeps 8 to 20 m, fires in bursts with a miss chance by distance and never fires when the caller's line check shows a civilian in the way. The foot cop arrests and uses the lathi at wanted 1 and 2, the pistol only at level 3 or when shot at. Civilians flee or cower and never fight back in the slice. Same seed, same result. Tests in game/tests/test_combat_core.gd and test_fighter_brain.gd. Never cruel: no gore beyond small blood hits. Pillar: Filmi, never cheap (every fight has weight, a reason and a fair read).",
+  "accept": [
+   "Unit tests in game/tests/test_combat_core.gd, damage table: combo 10, 10, 20 with a knockdown on the third; lathi 25; a blocked hit does 30 percent; a hit inside the 0.25 s dodge window does 0; pistol 34 and 68 on the head, 0 beyond 40 m; brick 15 with a 1.5 s stun",
+   "Stagger and takedown: 2 hits within 1.5 s open a 1.0 s stagger; a takedown inside it knocks out, outside it is refused; regen: 8 s without damage, then up to 50 and not above, damage restarts the wait",
+   "Input buffer and windows: a press 0.2 s early chains, 0.3 s early does not; the windows come from combat.json (a changed fixture changes the result)",
+   "Protection tests: a child takes 0 damage and no knockdown from all 6 attack kinds; hurting a civilian sends exactly one crime event and pays 0; an attack is refused when the attacker or the target is inside a zone of no_combat_zones.json; the file lists the named places or the report names those without a registry outline",
+   "Brain tests in game/tests/test_fighter_brain.gd: with 4 melee thugs never more than 2 are in the attack state in any tick of a seeded 60 s fight; the pistol thug stays 8 to 20 m away when free and fires 0 shots with a civilian on the line; the same seed gives the same event list",
+   "typecheck and this task's own test files are green when run alone in the light slot; npm test and verify --quick are run once on a builder lane before the merge and their summary lines are in the report",
+   "No scene is needed here: the tests call the module through its public calls with scripted inputs; the first proof with real inputs through a play script is the in-city task of this phase that uses the module, named in the report"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "fable",
+  "deps": [],
+  "title": "Traffic decision core: Delhi signals with countdown phases, car following, gap acceptance, lane choice and density as pure logic on the lane graph",
+  "priority": 1,
+  "desc": "Early task (pure logic): it may run in the light slot before the golden street sign-off. No game window, no bake, no full test suite: the builder runs only this task's own test files headless; the orchestrator runs npm test and verify --quick once on a builder lane before the merge. New files only, so it cannot collide with the golden street builders. Model: Fable while the owner's weekly Fable lasts, else Opus. The brain of traffic as pure functions in game/ai/traffic_brain.gd with numbers in game/data/traffic.json, no node and no scene access, unit tested on the lane graph of the committed test tiles (game/world/test_tiles loaded as data; game/world/systems/lanes.gd and game/ai/lane_router.gd exist). It must fit the follower that exists: game/ai/traffic.gd (P2-045, P2-096: kinematic lane followers with spacing and give way) and the golden street follower of P2-161. Read both first. If P2-161 is merged, move its decisions behind this module; if not, write the module so P2-161 can call it. Never a second follower. Parts: (1) Signals that work like Delhi signals (owner 2026-11-20). From a junction's paths (arm, turn, stop flag, shape) build phase groups with no conflict: paths whose centre lines cross or merge are never green together. A fixed cycle per junction class from data: green 20 to 45 s per phase, amber 3 s, all red 2 s, cycle 60 to 150 s. The phase is a pure function of the day clock, so it is the same on every run. For every arm the module gives the phase and the seconds left in it, as the number the countdown display on the signal head shows (red counts down to green, green counts down to amber). A path with stop true and no signal is a give way. (2) Red light behaviour by mode: cars, buses, trucks and autos stop behind the stop line at amber when they can brake at 2.5 m/s2, and wait for green. Delhi habits as data: 5 to 15 percent of two-wheelers and autos creep up to 2 m past the stop line in the last 5 s of red, and up to half of those jump the red in its last 3 s only when no crossing vehicle is within 4 s; cars and buses never jump. When green comes, 1 to 4 horn events fire from the queue inside 2 s if the front vehicle has not moved within 1 s. (3) Car following: a smooth speed choice from the gap and the closing speed to the body ahead, per mode numbers for car, auto, two_wheeler, bus, truck, e_rickshaw and cycle_rickshaw (10 km/h or less); never an overlap; comfortable braking 2.5 m/s2, hard braking 6 m/s2. (4) Gap acceptance at junction mouths, merges and the U-turn gaps of medians: go when the time gap to each conflicting vehicle is over the mode's critical gap (car 4 s, auto 3 s, two_wheeler 2.5 s, less 0.5 s for every 5 s waited, floor 1.5 s: the Delhi nose-in). (5) Lane choice: among next pieces by route intent, keep left unless overtaking; a lane change between side by side lanes of one road (neighbours derived at load from the lane ids of a strip) when the lane ahead is slower by 3 m/s and the target gap is free; two-wheelers filter between lanes of stopped traffic when 1.0 m is free. (6) Density and mix: vehicles per lane km by road class and level (light, medium), the mix by block schedule and hour from the life schedule table of this phase. Reference for a bazaar edge main road by day: autos 25 to 35 percent, two-wheelers 30 to 40, cars 15 to 25, e-rickshaws 5 to 15, about one bus a minute (GOLDEN_STREET.md section 6 row 9). Access by mode always through lane_router usable(). (7) Reactions as inputs: a horn behind (move left or speed up when there is room), a siren (pull left and slow), a blocked lane (wait, then go round when the next lane is free), a hit (stop). Each agent decides every 3 to 6 ticks and moves every tick. Present-day Delhi: left hand traffic, CNG autos, e-rickshaws. Tests in game/tests/test_traffic_brain.gd. Read GAME.md 'Vehicles and driving', TECH.md 'Characters, crowds and navigation', harness/state/knowledge/world-runtime.md. Pillar: The city opens up (a living Delhi road is the reward), and Filmi, never cheap (gap weaving needs traffic that behaves).",
+  "accept": [
+   "Unit tests in game/tests/test_traffic_brain.gd, signals: for every signalised junction of the test tiles 0 pairs of crossing or merging paths are green together over a full cycle; every path gets green at least once a cycle; green is 20 to 45 s, amber 3 s, all red 2 s, cycle 60 to 150 s; the same clock gives the same phase",
+   "Countdown: for every arm the seconds left equal the real time to the phase change within 1 s at 200 sampled clock times, and reach 0 on the tick the phase changes",
+   "Red light behaviour over 20 seeded cycles with 200 arrivals: 100 percent of cars, buses and trucks stop behind the stop line (front bumper 0 to 2 m before it); 5 to 15 percent of two-wheelers and autos creep or jump, none of them when a crossing vehicle is within 4 s; 0 overlaps; 1 to 4 horn events inside 2 s of green when the front vehicle is slow to move",
+   "Following: a platoon of 12 mixed vehicles behind a stopping leader over 60 s has 0 overlaps, a least gap of 1.0 m and no braking over 6 m/s2",
+   "Gap acceptance: in a scripted main road flow with 3 s and 5 s gaps a car enters only the 5 s gaps; after 10 s of waiting it takes a 3 s gap; nobody takes a gap under 1.5 s; lane changes in 200 seeded cases give 0 overlaps and two-wheelers filter only with 1.0 m free",
+   "Density and mix: a 10 minute headless run on the test tiles at medium holds vehicles per lane km within 15 percent of the table and the mix inside its ranges, with 0 agents on a piece their mode may not use; the brain for 150 agents deciding in turns costs under 0.4 ms a tick on average (printed with the machine load)",
+   "typecheck and this task's own test files are green when run alone in the light slot; npm test and verify --quick are run once on a builder lane before the merge and their summary lines are in the report",
+   "No scene is needed here: the tests call the module through its public calls with scripted inputs; the first proof with real inputs through a play script is the in-city task of this phase that uses the module, named in the report"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "fable",
+  "deps": [],
+  "title": "Pedestrian navigation core and the life schedule table: walking, avoidance, part, flee and cower as pure logic, and one table of life by block and hour",
+  "priority": 1,
+  "desc": "Early task (pure logic): it may run in the light slot before the golden street sign-off. No game window, no bake, no full test suite: the builder runs only this task's own test files headless; the orchestrator runs npm test and verify --quick once on a builder lane before the merge. New files only, so it cannot collide with the golden street builders. Model: Fable while the owner's weekly Fable lasts, else Opus. (1) game/ai/ped_brain.gd: pure functions, no nodes. Walkers move on a footpath graph: nodes and edges with a width, a kind (footpath, crossing, plaza, shared lane, stair) and a block id. Until the nav export task of this phase puts that graph in the tiles, the tests use small fixture graphs and the walker pieces game/ai/lane_router.gd already gives. Parts: path following along edges with a side offset so two streams pass (keep left), speeds 1.2 to 1.6 m/s by person; avoidance between neighbours from a grid (no pair closer than 0.35 m centre to centre, heading change under 90 degrees a second at a walk, no jitter); stop at the kerb and cross on the walk phase or a 4 s gap (the signal phase of the traffic core is an input); waiting, standing and sitting at points. The player: walkers step aside up to 0.6 m for a walking player, a bump at a walk moves them, a sprint knocks one down (an event with weight for the combat rules). States: walk, wait, idle_at_point, part, startled, flee, cower, down, gone. Triggers: a gunshot within 60 m, a fight within 15 m, a vehicle on the footpath within 8 m, a horn from a moving vehicle within 6 m (step back to the kerb), a siren. Flee picks the edge that grows the distance to the threat fastest and never crosses a live lane while another edge leads away. Cower when cornered or within 4 m of a gun. Calm after 20 s without a trigger. Panic does not spread from person to person in the slice (RELEASE). Children flee first on every trigger, are never damageable and never knocked down (GAME.md 'Respect rule'). A person within 30 m with a clear line who is not cowering can witness a crime (input of the wanted core). Agents are packed arrays; each decides every 4 to 8 ticks. (2) game/data/life_schedule.json and game/world/life_schedule.gd (pure): for each of the 16 schedule types of the block data (harness/design/map/block_sheet.json 'schedule': retail, wholesale, resi, heritage, food, set, transit, nightlife, hotel, basti, office, lutyens, river, hospital, forest, highway) and each hour of the day clock: the share of shutters open, crowd level 0 to 1, vendors on or off, sign and window lights, the parked share, the traffic level (light or medium) and the mix shift. Present-day Delhi (decisions.md 2026-11-20): markets open about 10:30 to 11 and shut about 8 to 9 pm, wholesale starts early, food lanes peak late in the evening, offices empty after 7 pm, transit never sleeps, Chandni Chowk is car-free with cycle rickshaws and e-rickshaws at the bollards. Each row names its basis in a notes field, from a Delhi or NCR source only (rule rm_delhi_refs_only). Weekly closing days are left out of the slice and listed for later. Call: level(block id or type, hour), blended over 30 game minutes. The crowd, the traffic mix, shutters, vendors and lights all read this one table (map audit M13). Tests in game/tests/test_ped_brain.gd and test_life_schedule.gd. Read GAME.md 'Civilians and crowds' and 'Civilians and violence', TECH.md 'Characters, crowds and navigation'. Pillar: The city opens up (people make the place), and Filmi, never cheap (a crowd that parts and flees).",
+  "accept": [
+   "Unit tests in game/tests/test_ped_brain.gd: 60 walkers in two streams on a 4 m wide, 80 m long fixture footpath for 120 s: 0 pairs under 0.35 m, 0 walkers off the footpath, mean speed 1.0 to 1.6 m/s, no heading change over 90 degrees a second at a walk",
+   "Crossing: walkers wait at the kerb on a red walk phase and cross on green or a 4 s gap; 0 walkers on a live lane outside a crossing in 120 s",
+   "Reactions: after a gunshot event at 30 m every adult within 60 m leaves walk within 0.5 s, fleeing ones gain distance over 5 s, the cornered one cowers, all are calm 20 to 25 s later; a horn 6 m ahead moves the walker to the kerb within 1 s",
+   "Player pass: a body moving at 1.6 m/s through a stream is never blocked for over 0.5 s; at a sprint the walker in the way gets exactly one knockdown event",
+   "Child rule: on every trigger a child enters flee, and the damage and knockdown calls on a child do nothing (test over all triggers and attack kinds)",
+   "Unit tests in game/tests/test_life_schedule.gd: all 16 types have 24 hours, values in range, no step over 0.1 in 5 game minutes; retail shutters are 0 open at 3 am and at least 0.9 at 1 pm; the transit crowd level is never 0; every row has a notes source; 150 walkers deciding in turns cost under 0.4 ms a tick on average (printed with the machine load)",
+   "typecheck and this task's own test files are green when run alone in the light slot; npm test and verify --quick are run once on a builder lane before the merge and their summary lines are in the report",
+   "No scene is needed here: the tests call the module through its public calls with scripted inputs; the first proof with real inputs through a play script is the in-city task of this phase that uses the module, named in the report"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "content-writer",
+  "kind": "content",
+  "type": "content",
+  "model": "sonnet",
+  "deps": [],
+  "title": "P3 text: barks for passengers, crowd, police and thugs, lead reactions, UI words and the proof mission lines",
+  "priority": 1,
+  "desc": "Light slot task, may run before the golden street sign-off. Write data files only: game/data/dialogue/ (the line format of TECH.md 'Story runtime': id, speaker, channel, priority, text.hinglish in Latin letters, text.en, voice file id, length; one file per group) and game/data/translations/ui.csv (key, en, hinglish). The UI is English with bilingual place names (owner, decisions.md '2026-11-11: HUD answers (P1-003)'). Groups: (1) passenger barks for fares: board, hurry, near miss, crash, too slow, thanks, pay (cash or 'UPI kar diya'): 10 voices of varied age and both genders, 8 lines each. (2) Crowd barks: bumped, startled, flee, cower, calm again, horn: 40 lines. Vendor calls for a bazaar edge: 20 lines. (3) Police barks of the invented force (no real unit names): spot, chase, lose sight, search, found, arrest, barricade radio: 40 lines. (4) Thug barks: taunt, hit, hurt, flee, surrender: 30 lines. (5) Lead reactions, 6 each for Bittu, Meera and Danny in their own voices (STORY_OUTLINE.md section 3): hurting a civilian (always treated as wrong, GAME.md 'Civilians and violence'), near miss, wanted raised, escaped, low health, vehicle smoking. (6) UI words: HUD labels, the Lal Batti state words SEEN and SEARCHING, the witness call hint, prompts (a verb for every action of GAME.md 'Player verbs'), menus (title, pause, settings rows), mission cards (start, passed, failed, retry), the general fail reasons ('The police got you', 'You were wasted', 'Deep water', 'Your vehicle is wrecked'), busted and wasted cards, phone panel labels, fare meter words, the 'Not here' line of a no-combat zone, the reason lines of unopened districts on the map. (7) The proof mission T01 of this phase (as Bittu: a fare from the Red Fort crossing stand to Daryaganj, two stand bullies who take a cut from drivers, a wanted level 1 getaway): the goal lines, 3 phone texts that offer the fare, 12 lines of talk for the fare (drive talk with one pickup line after an interruption), 6 lines for the bullies, 5 fail reasons, the pass card text. Rules: no line over 25 words; Hinglish as spoken in Delhi today (the game is set in present-day Delhi, decisions.md 2026-11-20); no real people, parties, brands or police units; no community, caste or religion is the butt of a line or the criminal group; poor characters have dignity and humour (GAME.md 'Respect rule'); plain English in the en column; no em dashes. Register every voice line as a request with node harness/bin/assets.mjs so nothing waits for audio. Pillar: Three lives, one city (each lead sounds like themselves), and Filmi, never cheap.",
+  "accept": [
+   "Every file parses (JSON.parse; every CSV row has the same column count) and a script prints: lines per group at least the counts in the desc, 0 lines over 25 words, 0 lines without both a Hinglish and an English text, 0 duplicate ids",
+   "Every voice line is registered with assets.mjs as a voice request (the printed count equals the line count)",
+   "Respect rule (GAME.md): the lines are read for it; a grep with the word list in the report finds no real brand, party or police unit name, and the em dash count is 0",
+   "Each lead's 6 reaction lines are distinct in voice: a table in the report names the trait each line shows (Bittu jokes, Meera speaks procedure, Danny prices things)",
+   "Every UI key needed by the SLICE rows of HUD.md 'Component list' and by GAME.md 'Menus' has a row in ui.csv (a script checks the key list, 0 missing)"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "art-director",
+  "kind": "art",
+  "type": "art",
+  "model": "sonnet",
+  "deps": [],
+  "title": "P3 asset cards: crowd models from the turnaround images, police and thugs, weapons, and the sound set",
+  "priority": 2,
+  "desc": "Light slot task, may run before the golden street sign-off. Cards only (harness/requests/ through node harness/bin/assets.mjs). Nothing in the game waits for them: every id names its procedural stand-in. (1) Crowd: the owner makes 13 crowd people as four-view turnaround images (cards portrait_crowd_*: chai seller, student, office worker, shopper, Sikh elder, rickshaw puller, delivery rider, grandmother, and five young modern Delhi people). For each, write a model card model_crowd_<name> with no-skill steps only: the four split views into an image-to-3D tool, then the Mixamo auto-rig with an A-pose rest, about 6,000 triangles wanted and up to 25,000 accepted (the game simplifies). Never Blender or animation work (harness/state/knowledge.md). Order them so the first sitting gives the widest mix of age, gender and clothing. Add turnaround portrait cards for the gaps the crowd rule needs (STYLE_BIBLE.md 'Characters': no two neighbours alike): at least a middle-aged woman in a salwar suit, a schoolchild in uniform, an older man in kurta pyjama, a labourer, a woman constable and a man constable of the invented force (khaki, an invented badge, no real insignia), a traffic policeman, and two thugs who carry no marker of any community. (2) Model cards with stand-ins: a pistol with no brand marks, a lathi, a cricket bat, a brick, a glass bottle, a police barricade with the invented force name, a beacon light bar. (3) Sound cards with prompt text or a named CC0 source: horns for auto, car, bus, scooter and e-rickshaw; the two-tone siren; punches, body falls, a lathi hit; pistol shot, dry fire, reload; glass, wood and metal breaks; a gas cylinder hiss and burst; crowd walla for a bazaar and for panic; UI clicks, the Lal Batti raise chirp and lost sting, mission pass and fail stings; engine layers (idle, mid, high) for auto, scooter and car. The twelve area ambience cards hidden on 2026-11-16 get their prompts. (4) Music cue cards: chase, fight, calm ride (original music only). Every card follows STYLE_BIBLE.md and present-day Delhi (decisions.md 2026-11-20); reference photos are Delhi or NCR only (rule rm_delhi_refs_only). Respect rule: people of every class drawn with the same care, no caricature, no real police unit, no real brand. Pillar: The city opens up (the people of Delhi are the city).",
+  "accept": [
+   "Every card has an id, an intent, a size and format and a prompt that follows STYLE_BIBLE.md; harness/requests/*.json parse and node harness/bin/assets.mjs list shows each new id",
+   "Counts printed: 13 crowd model cards, at least 9 new people portrait cards, 7 weapon and prop model cards, at least 30 sound cards, 3 music cards; each of the 12 hidden ambience cards now has a prompt",
+   "The cards are ordered into sittings (the first: 6 crowd models of the widest mix, horns, the siren, punches, the pistol) and nothing in the code waits for them: each id names its stand-in",
+   "Respect rule: the prompts are read for it: no caricature, no real person, brand or police unit, references from Delhi or NCR only"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "map",
+  "model": "opus",
+  "deps": [
+   "P2-213"
+  ],
+  "title": "Nav export in the bake: footpath graph, crossings, navmesh regions and junction control in the tiles",
+  "priority": 2,
+  "desc": "Core bake task (TECH.md 'Characters, crowds and navigation' N1; next_phase_notes.md P3 item 1: the navmesh build was never measured, so measure it). It runs after P2-213, so it reads lanes, one-way sense, access and closures from the final road map's frame stage and the pilot's lane model in one pass. Merge main first and bake once at the end, under the heavy lock. Build tools/bake/nav/ as pure functions (bake rule: no file access below main.ts and sources/). (1) Footpath graph: nodes and edges along every footpath strip, shared lane (galis, the car-free Chandni Chowk), plaza and forecourt, zebra and junction crossing, foot over bridge and open subway. Each edge has a width, a kind, a block id and the lane pieces it crosses. (2) Navmesh polygons per 250 m tile from the same surfaces: convex polygons, kerb heights kept, eroded by a 0.3 m agent radius, one region per tile. Vertices on tile lines are the same float32 numbers on both sides (snapped to 1/1024 m like the tile cutter), so regions join. Holes for buildings, walls, medians, tree pits and props with colliders from the placement layers; the gaps between car-stopping bollards stay walkable. (3) Junction control in the lane data: for each junction its control kind (signals, stop, none) and for each path its arm id, so the traffic core builds its signal phases and the countdown; side by side lane neighbours when they cannot be derived from the ids; the place and facing of each signal head prop per arm when the tile has one. (4) Frontage hints per footpath edge from the area profile (shop front, wall, park edge, stand), so the crowd knows where people stand. KTL1 tile: new optional sections behind a version step that game/world/streaming/tile_reader.gd handles; old tiles still load, and the version and magnitude checks stay. Game side: game/world/systems/navmesh.gd as a streamed system (prepare on a worker with no node and no mesh, attach steps under 1 ms, dispose) feeding NavigationServer3D with one region per tile; game/world/systems/lanes.gd gains the footpath graph with its 32 m grid. Nothing moves: no road line, lane or block changes (the map is signed and locked, harness/design/map/BENT_MAP.md); this task only adds data. Checks: every footpath edge lies within 0.05 m of the drawn walkable surface; an on-foot path exists between the 20 pairs of places of M01 to M04 (harness/data/milestones.json) that are walked; 0 navmesh triangles inside a building footprint or on a live lane outside a crossing. Measure: bake seconds added (the whole bake stays under 30 minutes), tile bytes added (average under 1.5 MB, worst under 4 MB), the navmesh attach step, the NavigationServer sync when a tile attaches. Landmark watch (rule pl_landmark_watch): list the owner's landmark picks inside the baked area and whether each has a walkable approach. Renders under harness/reports/map/: the footpath graph and navmesh of the Red Fort crossing (PD-01) and of one Kagazi Bazaar gali. Read MAP_REPAIR.md, TECH.md 'Tile format' and 'Streaming', docs/ARCHITECTURE.md 'Target module map' (bake/nav, world/systems), the footpath lines of harness/state/knowledge/world-and-map.md, SALVAGE_AUDIT.md section 8. Pillar: The city opens up (people and police on foot need ground they can walk).",
+  "accept": [
+   "The bake run twice gives the same tiles.hash (printed twice); maphealth and the bake gates show no new problem against the last report (both summaries pasted); the lane sections of the tiles are equal to the previous bake apart from the new control fields (diff count printed)",
+   "Coordinate test green: north is up and -Z, the footpath nodes of the Red Fort crossing land within 0.5 m of their projected positions, nothing is mirrored",
+   "Tests (vitest, tools/bake/nav): the vertices on shared tile lines are equal on both sides for every neighbour pair of the pilot (0 mismatches); 0 navmesh triangles inside a building footprint or on a live lane outside a crossing; every footpath edge within 0.05 m of the drawn walkable surface; every signalised junction has a control kind and an arm id on every path",
+   "Reach test: an on-foot path exists for all 20 listed pairs of mission places of M01 to M04; Chandni Chowk is walkable from wall to wall and no car lane crosses it",
+   "Measured and printed: bake time added and total (under 30 minutes), tile bytes average under 1.5 MB and worst under 4 MB, navmesh attach step p95 under 1.0 ms; scenarios stream_140 and stream_memory stay inside their signed budget on a quiet machine with the load printed",
+   "Game test game/tests/test_navmesh.gd on the test tiles: the regions of neighbour tiles join (a NavigationServer path crosses a tile line) and dispose frees every region (object count equal before and after)",
+   "A before and after render of the footpath graph and navmesh at PD-01 and at a Kagazi Bazaar gali under harness/reports/map/ is read and kept with keepshot.mjs",
+   "The report lists each landmark watch pick inside the baked area with its walkable approach, or says why not"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#5",
+   "P2-161",
+   "P2-165"
+  ],
+  "title": "Traffic in the city 1: lane followers on the traffic core, working Delhi signals with live countdowns, density by road and hour",
+  "priority": 2,
+  "desc": "Runs after the golden street sign-off (GOLDEN STREET FIRST). Grow the traffic that exists into the slice system (TECH.md TR1); do not start again. Today: game/ai/traffic.gd (P2-045, P2-096: kinematic lane followers, spacing, 0 overlaps, off until the debug hook starts it) and the golden street follower of P2-161 (parked vehicles by pattern, speed by lane, a stop at the signal on PD-01). Put the 'Traffic decision core' of this phase (game/ai/traffic_brain.gd, game/data/traffic.json) in charge of every decision and make traffic a normal part of the city scene. (1) Agents in packed arrays, a share decides each tick. Spawn and despawn in a ring round the player: only out of sight or beyond 150 m, never within 30 m, never popping in view; despawn beyond 250 m or after 10 s behind the player. Density and mix per road class from traffic.json and the life schedule table (light or medium by block schedule and hour). (2) Signals that work like Delhi signals (owner 2026-11-20). Phase groups per junction on the day clock: green 20 to 45 s, amber 3 s, all red 2 s, cycle 60 to 150 s. The signal head prop (library kind traffic_signal, which already has the countdown display) shows the lamp of its arm's phase (emissive red, amber, green) and a live countdown of the seconds left, the same number the core gives, on every signal head that stands at a signalised junction; no new props are placed here. Cars, buses, trucks and autos stop at red behind the stop line and go on green. Delhi habits: a few two-wheelers and autos creep past the line or jump the red in its last seconds when the crossing is clear (5 to 15 percent of them, never cars or buses, never into a crossing vehicle), and horns sound when green comes and the front does not move. Junction control kind and arm ids come from the nav export of this phase; until its bake lands use this rule: a junction with 3 or more arms of class secondary or higher whose entering paths all carry the stop flag is signalised. (3) The player and red lights: an event red_light_jump when the player's vehicle crosses a stop line on red (with the arm, the speed and whether a police unit or a traffic policeman had line of sight), exposed in state().drive; the wanted task turns a seen jump into +1 (GAME.md 'Police and wanted'), an unseen one into nothing. (4) Following, gap acceptance at junction mouths, merges and the U-turn gaps of medians, lane choice and lane change, two-wheeler filtering. (5) Modes and models: cars, autos, two-wheelers, buses, e-rickshaws and cycle rickshaws where the access model allows, trucks on arterials at night only, from game/vehicles/vehicle_set.gd (the models of P2-054 and P2-096 as they are: the owner said vehicle models are not final, so this task is judged on counts, lanes, stops and motion, never on how a model looks). (6) Parked vehicles stay with the parked layer (P2-161, P2-055); no moving agent is spawned into a parked row. Access by mode through lane_router usable(): 0 cars, autos or e-rickshaws on a car-free piece (Chandni Chowk). The debug hook traffic() gains info fields: count by mode, overlaps, off-lane, red light runs by mode, stopped behind the line, mean speed, density per lane km in view, and signal(arm) with phase and seconds left. Scenarios (city scene, sim-timed): traffic_signals_ito, traffic_countdown_ito, traffic_density_cp, traffic_pd01, traffic_ring_pop, player_red_jump. Measure the lines of perf_budgets.json systems: agents 1.0 ms CPU shared with pedestrians (traffic share 0.5 ms), vehicles 0.4 ms GPU. Read docs/GAME_HOOKS.md traffic(), docs/ARCHITECTURE.md rows ai/ and vehicles/, GOLDEN_STREET.md section 6 rows 4 to 9, FIDELITY_BAR.md rows 2 and 15, harness/state/knowledge/world-runtime.md and driving-and-camera.md. Pillar: The city opens up (steady mixed traffic and its signals are what make it Delhi), and Filmi, never cheap.",
+  "accept": [
+   "Scenario traffic_signals_ito over 3 full cycles at the ITO junction: green 20 to 45 s per phase, amber 3 s, all red 2 s (measured from the hook); 0 conflicting paths green together; 100 percent of cars, buses and trucks arriving on red stop with the front bumper 0 to 2 m behind the stop line, and at least 85 percent of all vehicles stop; 5 to 15 percent of two-wheelers and autos creep or jump, 0 of them into a crossing vehicle; 0 overlaps, 0 off-lane; every arm discharges at least 3 vehicles per green; 1 to 4 horns inside 2 s of green when the front is slow",
+   "Scenario traffic_countdown_ito: the number on each signal head equals the real seconds to its phase change within 1 s at 60 samples over 2 cycles (hook signal(arm) against the measured change), reaches 0 on the change, and the lamp colour equals the phase at every sample; a close shot of one signal head at red, amber and green with its countdown is read by the verifier",
+   "Scenario player_red_jump with real inputs: crossing the stop line on red fires one red_light_jump event with the arm and the seen flag; waiting for green fires none; a jump on amber fires none",
+   "Scenarios traffic_density_cp and traffic_pd01: moving vehicles in view, median over 30 s sampled each second: 8 to 20 by day at PD-01 (GOLDEN_STREET.md row 9) and within 15 percent of the traffic.json table at CP; the mix inside the table ranges; 0 cars, autos or e-rickshaws on a car-free piece",
+   "Scenario traffic_ring_pop: in a 2 minute run at 60 km/h along Netaji Subhash Marg 0 vehicles appear or vanish in view within 150 m and none spawns within 30 m of the player; a 5 minute run at medium density at the ITO junction has no vehicle waiting over 150 s and 0 gridlocks",
+   "Perf on a quiet machine with the load printed: traffic thinking 0.5 ms CPU p95 or less and vehicles 0.4 ms GPU or less in city_buildings_busiest_cp with traffic at medium; frame p95 at or under 10 ms (perf_budgets.json)",
+   "Player-height shots traffic_cp_day, traffic_ito_day and traffic_pd01_day are read by the verifier: vehicles in their lanes, queues behind the stop lines, left hand traffic, nothing floating or inside another"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#10"
+  ],
+  "title": "Traffic in the city 2: the horn as a verb, Delhi habits, wake to physics near the player, near misses and gap weaving",
+  "priority": 3,
+  "desc": "On 'Traffic in the city 1'. (1) The horn (H) is a verb (GAME.md 'Vehicle actions'): a vehicle ahead in the player's lane within 25 m moves left or speeds up when there is room, a stopped one at a green goes; people react through the pedestrian task. Traffic uses its own horns: at a blocked lane after 2 s, when overtaking, at a green that does not move; 6 to 15 horns a minute in view by day on a main road, 0 to 3 at night (GOLDEN_STREET.md section 6 row 13), played through the audio base or a placeholder id. (2) Delhi habits from the traffic core as data switches: two-wheelers and autos fill the gaps to the front of a queue, buses pull out from stops with a blinker and little warning, autos stop at the kerb to pick up, the nose-in at junction mouths, slow cycle rickshaws are overtaken. It is how the road works, never a joke at anyone's cost. (3) Wake to physics (TECH.md TR1): a traffic vehicle becomes a V2 physics vehicle (game/vehicles/vehicle.gd) when the player's vehicle is within 12 m and closing, or when it is hit. At most 16 physics vehicles exist in the world, the player's and pursuit cars included: a small pool manager game/ai/physics_pool.gd owns the cap and the pursuit task uses it too. A woken vehicle goes back to a kinematic follower after 5 s at rest on a lane, or is removed out of sight when wrecked. The swap keeps place, heading and speed within 0.1 m and 0.5 m/s. A hit vehicle stops and its horn sounds or it pulls over; no driver gets out in the slice. (4) Near miss and gap weaving (GAME.md 'Vehicle actions'): an event near_miss when the player's vehicle passes a moving vehicle with a side gap under 0.6 m at over 25 km/h relative speed without contact, a chain counter with a 4 s window, and gap_weave when it passes between two vehicles under 3.0 m apart; in state().drive (nearMiss, chain, best) for missions and the HUD. (5) Sirens: traffic within 60 m ahead pulls left and slows. Scenarios: traffic_horn_react, traffic_wake_hit, near_miss_chain, traffic_habits_cp, traffic_siren, traffic_wake_cost. Read harness/state/knowledge/driving-and-camera.md and world-runtime.md. Pillar: Filmi, never cheap (weaving through honking traffic is the driver's 30 seconds), and The city opens up.",
+  "accept": [
+   "Scenario traffic_horn_react with real inputs: the player's auto behind a car at 30 km/h on a 2 lane road sounds the horn; within 2 s the car moves to the left lane or gains 5 km/h; a stopped car at a green moves within 1 s",
+   "Scenario traffic_wake_hit: ramming a traffic car at 40 km/h wakes it to physics on the tick of contact with the swap inside 0.1 m and 0.5 m/s (hook prints the deltas); with 30 vehicles around, physics vehicles never exceed 16; a rested vehicle is back on its lane as a follower within 8 s",
+   "Scenario near_miss_chain: a scripted weave through 6 vehicles on the ITO flyover gives 4 or more near_miss events and a chain of 3 or more with 0 contacts; a contact breaks the chain; state().drive shows the best",
+   "Scenario traffic_habits_cp over 3 minutes at medium density: 6 to 15 horns a minute in view by day, at least 1 bus pull-out and 3 queue gap fills logged, 0 overlaps",
+   "Scenario traffic_siren: with a siren on behind, vehicles within 60 m ahead move left and slow by 30 percent or more within 3 s",
+   "Perf, scenario traffic_wake_cost on a quiet machine with the load printed: physics step 1.0 ms and vehicles 0.6 ms CPU p95 or less with 16 awake; frame p95 at or under 10 ms"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "P2-162",
+   "P2-165",
+   "P2-289"
+  ],
+  "title": "Crowd bodies: skinned people near, baked animation far, and the crowd set from the owner's turnaround people",
+  "priority": 2,
+  "desc": "Runs after the golden street sign-off (GOLDEN STREET FIRST). TECH.md AN2: people within about 25 m are skinned with an AnimationTree (cap 40), from 25 to 120 m they are baked vertex animation in a MultiMesh, nobody beyond; 30 to 60 people in the slice, 120 at release. Build game/characters/crowd/crowd_near.gd, crowd_far.gd and vat.gdshader on the people of P2-162 (golden street life 2): read what it built and extend it, never a second system. (1) The crowd set: at least 12 distinct people for the slice. Use delivered crowd models where they exist (public/assets/manifest.json ids model_crowd_*: the owner makes them from his four-view turnaround images, 13 crowd cards are out). Until they arrive, build stand-ins from the mannequin with the clothes shader (game/characters/rig/lead_look.gdshader paints clothes from the rest pose), dressed to the garments and palette of each delivered portrait_crowd_* turnaround (chai seller, student, office worker, shopper, Sikh elder with the turban as mesh, rickshaw puller, delivery rider, grandmother, the young modern people), with body height and build varied by 0.92 to 1.06, both genders, ages from child to old. A child body (1.1 to 1.4 m) exists from day 1 because the child rules need it. A delivered model goes through a build script with no hand work: about 6,000 triangles for the near tier, about 1,500 for the far tier, one atlas. Never ask the owner for Blender or animation work (harness/state/knowledge.md). Variety rule (STYLE_BIBLE.md 'Characters'): the picker never puts the same body and clothing pair within 8 m. Dress is present-day Delhi (decisions.md 2026-11-20). Respect rule: every class is drawn with the same care, no caricature, no costume that marks a community as a type. (2) Motion: walk, idle kinds (stand, phone, talk, wait), sit, startled, run, cower, bump stagger, knockdown and get up, from the converted Mixamo library (game/characters/rig/mixamo/<category>.res, listed in game/data/mixamo_clips.json; always through mixamo.gd for_skeleton, never raw) and the UAL set; the far tier's 4 to 6 clips per body are baked to vertex animation textures offline by a tool script. (3) The tier swap has no pop: the same pose phase on both sides of the 25 m line, a 2 m band of hysteresis, the nearest people and the ones in view get the 40 skinned slots. (4) A person is a row of packed arrays that the pedestrian task will own: this task gives the draw call (body, clothes, place, heading, clip, phase, tier per row) and a debug hook crowd('spawn', {n, place}) for still test crowds. Re-measure with this rig: people 0.6 ms GPU and animation 1.0 ms CPU for 60 people (40 near) at the Chandni Chowk mouth, and print the numbers for 120. Shots: a sheet of the 12 people at 3 m by day beside their turnaround portraits; a bazaar view with 60 people at player height by day and at dusk. The verifier, not the builder, scores the sheet (builder scores never count); fix target: this sheet and these two views, at most 2 rounds, then list what is left with a fix task. Read harness/state/knowledge/characters-ai-combat.md (Mixamo, AnimationTree notes), FIDELITY_BAR.md row 2, GOLDEN_STREET.md section 6 rows 10 and 11. Pillar: The city opens up (the people are the place).",
+  "accept": [
+   "Scenario crowd_tiers: 60 people at the Chandni Chowk mouth: at most 40 skinned, the rest in the MultiMesh, 0 beyond 120 m; moving the view across the 25 m line shows no pop: the pose difference at the swap is under 3 cm at hands and feet (hook), and a frame strip is read",
+   "Variety: over 5 seeded crowds of 60 there are 0 pairs with the same body and clothing within 8 m; at least 12 distinct people, both genders, child, adult and old (counts printed)",
+   "Perf on a quiet machine with the load printed (scenarios crowd_cost and crowd_cost_night): people 0.6 ms GPU or less and animation 1.0 ms CPU or less for 60 people, the numbers for 120 printed; frame p95 at or under 10 ms",
+   "The crowd sheet (12 people at 3 m beside their portrait cards) and the two bazaar views are read by the verifier against REALITY_MATCH.md and OWNER_EYE.md with an independent score per person; feet on the ground, no stretched limbs, no two alike side by side; a person under the bar is listed with a fix or a redo card and stand-ins stay marked stand-in",
+   "Respect rule (GAME.md): the sheet and the views are read for it: no caricature, the same craft for every class",
+   "Test: a fixture model goes through the build script to about 6,000 and about 1,500 triangles with one atlas; with no delivered model_crowd_* file the stand-ins are used and the report says so"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#6",
+   "#9",
+   "#12"
+  ],
+  "title": "Pedestrians in the city: 30 to 60 people in the bazaar who walk, part, flee and cower, hurt with weight, children never",
+  "priority": 3,
+  "desc": "On the 'Pedestrian navigation core' (game/ai/ped_brain.gd, game/world/life_schedule.gd), the nav export (footpath graph and navmesh in the tiles) and the crowd bodies of this phase. game/ai/pedestrians.gd owns the people: packed arrays, decisions in turns, bodies through the crowd draw call. (1) Spawn in a ring round the player, only out of sight or beyond 60 m, on footpath edges weighted by the frontage hints and by the life schedule level of the block and hour: 30 to 60 people alive in a bazaar view (GAME.md), 60 to 120 in the PD-01 corridor by day (GOLDEN_STREET.md section 6 rows 10 and 11), fewer elsewhere by the table. Standing and sitting people at life points (P2-162 on PD-01, P2-055 later) are taken over, never doubled. (2) Walking with avoidance; crossing at crossings on the walk phase or a gap; traffic gives way to a person on a crossing (the traffic core gets them as blockers). (3) The player on foot (GAME.md 'Push through crowds'): people part; a bump at a walk moves them with a stagger and a line; a sprint knocks one down, with weight: they get up after 3 to 5 s, say a line, and people nearby look. The player moves through a dense stream at 60 percent speed and is never stuck. (4) Vehicles: people step back for a horn and run from a vehicle on the footpath; a person hit by a vehicle at over 15 km/h is hurt and falls (a ragdoll when the melee task has landed, a knockdown clip until then), and the crime event goes to the wanted core. (5) Fear: flee and cower at gunshots, fights and sirens close by; calm after 20 s; panic does not spread (RELEASE). (6) Civilians can be hurt, with weight (owner, GAME.md 'Civilians and violence'): health 100, they never fight back in the slice, people nearby flee and cower, the lead says a line that treats it as wrong (the text task), and no reward ever comes from it. Children are never damageable and never knocked down; they flee. (7) Witnesses: who saw a crime is given to the wanted core. (8) The crowd level follows the hour and the block's schedule type. Debug hook crowd('info'): alive, near, far, by state, in lanes, inside geometry, children. Scenarios in the city scene: crowd_bazaar_60 (a 60 s walk through the Chandni Chowk mouth), crowd_part_flee (a walk, then one gunshot event through the hook, which is an event and not a position write), crowd_horn (the auto at walking speed along the Chowk edge with the horn), crowd_child_rule, crowd_crossing_ito, life_cost_bazaar. Agents line: 1.0 ms CPU shared with traffic. Read GAME.md 'Civilians and crowds' and 'Respect rule', TECH.md 'Characters, crowds and navigation'. Pillar: The city opens up (a bazaar is its people), and Filmi, never cheap (hurting a bystander has weight and no reward).",
+  "accept": [
+   "Scenario crowd_bazaar_60 with real inputs: 30 to 60 people alive in the bazaar view for the whole 60 s walk (counted each second), at least 10 walking; 0 in a live lane outside a crossing, 0 inside geometry; the player is never held still for over 0.5 s",
+   "Scenario crowd_part_flee: within 0.5 s of the gunshot event every adult within 60 m leaves walk; after 5 s the median distance of the fleeing people to the shot has grown by 8 m or more; at least one cornered person cowers; all calm after 20 to 25 s; shots crowd_calm, crowd_flee and crowd_cower are read",
+   "Scenario crowd_horn: people within 6 m ahead of the moving auto step aside within 1 s of the horn (real input H); 0 people hit at 8 km/h",
+   "Scenario crowd_child_rule: a child takes 0 damage and is never knocked down or made a ragdoll by a punch, a sprint bump, a thrown item and a vehicle contact at 20 km/h, and flees each time; hurting an adult pays 0 money and sends exactly one crime event",
+   "Scenario crowd_crossing_ito over 3 signal cycles: people cross only on the walk phase or a gap, traffic gives way to people on the crossing, 0 contacts",
+   "Perf, scenario life_cost_bazaar on a quiet machine with the load printed: agents 1.0 ms CPU p95 or less with traffic at medium and 60 people; frame p95 at or under 10 ms by day and in the night bazaar lane",
+   "Respect rule (GAME.md): the named shots and the barks heard in them are read for it"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#4",
+   "P2-289",
+   "P2-165"
+  ],
+  "title": "Melee in play: the 3 hit combo, block, dodge, takedowns, lathi and bat, hit reactions and up to 8 ragdolls",
+  "priority": 2,
+  "desc": "Runs after the golden street sign-off (GOLDEN STREET FIRST). CB1 part 1 (TECH.md 'On foot and combat') on the 'Combat rules and fighter brain core' of this phase (game/combat/combat_core.gd, fighter_brain.gd, game/data/combat.json): this task makes it playable and good to watch. (1) Player: light attack on the left mouse button with the 3 hit combo, block on hold Q, dodge on V with 0.25 s of no damage, a takedown on E when a staggered enemy shows the prompt, one takedown per lead style (Bittu the brawler, Meera trained, Danny the street fighter), a weapon slot with the lathi (Meera) and a bat, switched with the wheel or 1 to 4. The three leads are the owner's models (P2-289: Mixamo rigged, A-pose rest; Danny's rig has no finger bones, so fists and grips are posed at the hand bone and a held weapon hangs off the hand bone with an offset per lead, never off a finger). (2) Motion from the converted Mixamo library (game/characters/rig/mixamo/<category>.res listed in game/data/mixamo_clips.json; played through mixamo.gd for_skeleton and anim_layers.gd, never raw): punches, a kick or elbow for the third hit, the block pose, the dodge step, hit reactions by direction (the flinch is laid at 0.45), knockdown, get up, and the takedowns with the enemy snapped to a mark within 0.3 m. The attack windows in combat.json are retimed to each clip's contact frame by a build step. No root motion: the capsule moves by the foot motor with a lunge of up to 1.2 m toward the locked target. (3) Hits: a swept hand or weapon shape against the three hit zones in the active ticks, one hit per swing per target, a hit stop of 3 to 5 ticks and a small shake that the shake setting turns off; small blood hits only, no gore (GAME.md 'Respect rule'). (4) Ragdolls: game/characters/ragdoll.gd on PhysicalBoneSimulator3D for knockdowns, at most 8 at once (a ninth settles the oldest into a pose), asleep after about 2 s, then a get up through a pose match or staying down when knocked out. (5) Enemies: the melee thug on the fighter brain (at most 2 attack at once), health 100, staggers, can be taken down, drops a held bat; a debug hook combat('spawn', {kind, n, place}) for scenarios. (6) A soft melee lock toward the nearest threat in view; the brackets come with the wanted and combat HUD task. In a fight the on-foot view (game/camera/on_foot_camera.gd) pulls back to 3.6 m and keeps the player and the locked enemy in frame; walls fade as today. (7) No-combat zones (game/data/no_combat_zones.json): inside one no attack starts, weapons are lowered and a short line says why ('Not here'); proven at the Jama Masjid steps or the nearest zone inside the built tiles. (8) Player health, regen and the down state (wasted itself belongs to the wanted task). Scenarios in the course scene and one in the city: melee_combo, melee_block_dodge, melee_takedown, melee_three_thugs, ragdoll_cap, no_combat_zone. Lines of perf_budgets.json systems: combat 0.6 ms CPU, on-foot physics characters 0.3 ms for up to 8. Read harness/state/knowledge/characters-ai-combat.md in full, docs/ARCHITECTURE.md 'On foot', 'Humanoid', 'On-foot feel'. Pillar: Filmi, never cheap (fistfights with weight, a reason and a fair read).",
+  "accept": [
+   "Scenario melee_combo with real inputs: three presses land 10, 10 and 20 damage on a 100 health dummy and the third knocks it down; each hit lands within 2 ticks of its clip's contact frame (hook prints both)",
+   "Scenario melee_block_dodge: a blocked thug hit does 30 percent of its damage; a dodge started up to 0.25 s before contact takes 0; with no input the hit lands in full",
+   "Scenario melee_takedown: two hits inside 1.5 s open a 1 s stagger with the prompt; E inside it knocks the enemy out with a different takedown for each lead (three frame strips read); outside the window nothing happens",
+   "Scenario melee_three_thugs: over a 60 s fight never more than 2 thugs attack in the same tick; a scripted player who uses combo, block and dodge wins with over 40 health in 3 of 3 seeded runs, and one who never blocks loses",
+   "Scenario ragdoll_cap: 10 knockdowns in a row keep at most 8 ragdolls alive; each sleeps within 3 s; nobody falls through the ground or flies off (top speed under 12 m/s); perf: combat 0.6 ms CPU p95 or less on a quiet machine with the load printed",
+   "Scenario no_combat_zone: inside the zone an attack input starts no attack and the line shows; one step outside it works",
+   "Camera: in melee_three_thugs the player and the locked enemy stay inside the frame for the whole fight, every tick, and the camera is never inside geometry; a 5 run flakecheck by the builder passes",
+   "Frame strips of the combo, a hit reaction from the side and a takedown per lead are read by the verifier: the fist reaches the target (gap under 8 cm at contact), planted feet slide under 5 cm, Danny holds the bat without finger bones, small blood hits only (respect rule)"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#14"
+  ],
+  "title": "Pistol with soft lock-on and headshots, one thrown item, dropped weapons and the arrest hold",
+  "priority": 3,
+  "desc": "CB1 part 2, on the combat core and 'Melee in play'. (1) Aim on hold right mouse: over the shoulder (FOV 55, shoulder offset 0.45 m to the right, GAME.md 'Movement and camera feel'), soft lock on to the nearest threat in view within 25 m, on by default (accessibility), kept for 0.5 s, a flick switches target. Shoot on the left button while aiming, reload on R: 12 rounds, 34 damage, 2x on the head, range 40 m. Hitscan rays against the three hit zones (game/combat/hitscan.gd), a tracer, a muzzle flash, a plain hit decal on walls (the breakable props task brings the decal set), sound ids. The upper body aims through anim_layers.gd (two-handed actions keep both arms; Danny's rig has no finger bones, so the grip is posed at the hand bone). (2) The thrown item (G): a brick or a bottle picked from the ground or carried (2 at most), an aim arc shown while held, a short physics arc, a 1.5 s stun, 15 damage, a break effect, and a noise that startles the crowd. (3) Weapons as items (game/combat/weapons.gd): pistol, lathi, bat, brick, bottle. Enemies drop theirs on a knockdown; E picks one up; ammo counts; each lead's weapons go to the save. The cop starts with the lathi and the pistol; the fixer has a pistol when a mission gives it; the driver has none. (4) The pistol thug (its brain exists): keeps 8 to 20 m, fires in bursts with a miss chance by distance, never fires through a civilian. A damage direction event for the HUD. (5) Rules: a shot in public is a crime event (+1, or +2 with police within 40 m); a civilian hit is hurt with weight, pays nothing and brings the lead's line that treats it as wrong; a child takes no damage; inside a no-combat zone the gun stays lowered. (6) The arrest for the cop: a lone enemy under 30 health who is aimed at for 1 s surrenders; hold E on a downed or surrendering target to arrest. Scenarios: pistol_lock_headshot, throw_stun, weapon_pickup, pistol_thug_duel, pistol_rules, arrest_hold. Read GAME.md 'Weapons', 'Shooting and aiming', 'Respect rule' (over the top in style, never cruel). Pillar: Filmi, never cheap (gunfights with weight, every shot has a cost).",
+  "accept": [
+   "Scenario pistol_lock_headshot with real inputs: holding aim locks the nearest threat within 25 m in under 0.2 s and nothing beyond 25 m; a body shot does 34, a head shot 68, a shot at 45 m does 0; 12 shots empty the clip and R refills it in the reload time of combat.json",
+   "Scenario throw_stun: a thrown brick lands within 0.5 m of the shown arc's end at 10 m, stuns for 1.4 to 1.6 s and does 15",
+   "Scenario weapon_pickup: a knocked down thug drops his bat within 1 m, E picks it up, the weapon and ammo show in state().player.weapons and are in the save after an autosave",
+   "Scenario pistol_thug_duel: the thug stays 8 to 20 m away when it can, its hit rate at 15 m is 25 to 45 percent over 40 seeded shots, it fires 0 shots with a civilian on the line, and a scripted player who uses the lock wins with over 30 health",
+   "Scenario pistol_rules: a shot in public sends one crime event (+1, or +2 with police within 40 m); a civilian hit sends the crime, pays 0 and plays the lead's line; a child takes 0; inside a no-combat zone the trigger does nothing",
+   "Scenario arrest_hold: a lone thug under 30 health aimed at for 1 s surrenders, and holding E for the hold time arrests him (event arrest)",
+   "Camera: while aiming in pistol_thug_duel the camera is never inside geometry and the locked target stays in frame for the whole duel; a 5 run flakecheck by the builder passes; combat rays cost 0.05 ms or less (printed)"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#3",
+   "#13",
+   "#15",
+   "#1",
+   "#10"
+  ],
+  "title": "Wanted in the city: crimes, witnesses who phone it in, foot police, the search circle, busted and wasted",
+  "priority": 3,
+  "desc": "Police part 1, on the 'Police and wanted core' (game/ai/wanted_core.gd, game/data/wanted.json). game/ai/police.gd. (1) Crime sources wired in: assault and hurting or killing a civilian (melee, pistol and pedestrian tasks), shooting in public, hurting police, ramming a police vehicle, and the two traffic crimes only when a police unit or a traffic policeman sees them: the player's red light jump (the red_light_jump event of 'Traffic in the city 1', from the working signals with countdowns) and wrong side riding (the lane direction under the player's vehicle, in the manner of game/world/access_watch.gd). A seen jump is +1, an unseen one is nothing (GAME.md 'Police and wanted'; owner 2026-11-20). (2) Seeing: police units and witnesses see by distance, a view cone and a ray to the head or the vehicle roof. A witness phones it in after 5 s; the HUD shows the pending call; leaving the witness's sight range before the call ends stops it; hurting the witness is a new crime. (3) Level 1 response: foot police of the invented force (no real unit names) from the nearest post of a data list (police booth props that exist, stations from the landmark registry) walk and run on the navmesh, shout, and try to arrest: busted when the player is held 3 s (an officer within 2 m while the player is stopped or down). They use the lathi at levels 1 and 2 and the pistol only at level 3 or when shot at. The patrol cars come with the pursuit task; until it lands level 1 is foot police only. (4) Search: SEEN and SEARCHING, the circle of 150, 250 or 400 m round the last seen place, the level clears after 15, 30 or 45 s unseen and outside it; searching officers walk the last seen place and the footpaths near it; hiding out of sight in a gali works. (5) Busted and wasted: a short fade, wake at the nearest police station or hospital pin of a data list inside the built pilot (the Thana by ITO, a hospital), lose 10 percent of money and, when busted, the guns, through the save ledger. Inside a mission both are a mission fail with their reason and the instant retry (mission core). (6) The cop lead has the same rules in the slice (GAME.md). (7) state().wanted (level, state, circle, escapeLeft, pendingCalls, units) in docs/GAME_HOOKS.md. Respect rule: police are people doing a job, shown without mockery; inside a no-combat zone officers only follow and arrest outside it. Scenarios in the city scene: wanted_raise_table, wanted_red_light, wanted_witness_call, wanted_escape_los (on foot into a gali at Chandni Chowk), wanted_busted, wanted_wasted_respawn. Police thinking stays inside the agents line. Pillar: Filmi, never cheap (a wanted level that sends the police after you and is fair to escape).",
+  "accept": [
+   "Scenario wanted_raise_table with real inputs: punching a thug in an officer's sight gives level 1; hurting a civilian +1; a shot in public +1 and +2 near police; hurting an officer gives at least 3",
+   "Scenario wanted_red_light: the player jumps a red at a signalised junction (the countdown on the signal head above 0) with a police unit in sight: the level rises by exactly 1 within 1 s; the same jump with no police in sight gives 0; crossing on green or amber gives 0; wrong side riding seen by a unit gives +1",
+   "Scenario wanted_witness_call: an unseen assault with one witness raises after 4.9 to 5.2 s of sim and state().wanted.pendingCalls shows the countdown; when the player is out of the witness's range before the call ends there is no raise",
+   "Scenario wanted_escape_los: at level 1 the player leaves the 150 m circle and stays unseen, and the level clears 14.5 to 16 s later; a sighting at second 10 restarts the count; the same at level 2 with 250 m and 30 s",
+   "Scenarios wanted_busted and wanted_wasted_respawn: held 3 s gives busted and the player wakes at the nearest station pin with 10 percent less money and no guns; at health 0 the player wakes at the hospital pin with 10 percent less; the save shows both",
+   "Foot police reach a player standing 120 m away along the footpaths in under 60 s with 0 ticks inside geometry or on a live lane outside a crossing, and fire 0 pistol shots at levels 1 and 2 unless shot at (hook counts)",
+   "Shots wanted_seen and wanted_search are read by the verifier with the respect rule; perf: police, crowd and traffic thinking together stay inside agents 1.0 ms CPU p95 on a quiet machine with the load printed"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#16",
+   "#11",
+   "P3-013"
+  ],
+  "title": "Pursuit and barricades: patrol cars on the lane graph, wanted levels 2 and 3, barricades at real junctions and the cop's barricade call",
+  "priority": 3,
+  "desc": "Police part 2. (1) Patrol cars are V2 physics vehicles (game/vehicles/vehicle.gd, the white patrol model of P2-054 with an invented force livery, a light bar and a two-tone siren through the audio base or a placeholder id) with a pursuit driver: it follows the lane graph to the target with game/ai/lane_router.gd, rams lightly, and tries to box a slow or stopped target (boxed for 3 s is busted). It respects the cap of 16 physics vehicles (game/ai/physics_pool.gd from 'Traffic in the city 2') and spawns out of sight on connected lanes over 120 m away (game/ai/pursuit_plan.gd). Level 1: one car joins the foot police. Level 2: 2 or 3 cars and a barricade at the next real junction ahead of the player, picked by pursuit_plan.gd: 80 to 400 m ahead on the lane chain, never on a flyover deck or in a tunnel; two patrol cars and barricade props across the arm with one lane width open on the far left that a small vehicle can thread at a cost; officers on foot beside it. Level 3: 4 cars and armed units with pistols who fire at a player on foot, or at the vehicle (vehicle health, never an instant stop) once it has rammed police. (2) Barricades: the props are pushable with mass (the vehicle damage and breakable props task P3-013: they fall and slide, the vehicle takes damage); traffic stops behind a barricade and is let go when it clears; a barricade is removed out of sight after the level clears. (3) The cop's verb (B, GAME.md 'Player verbs' and 'Vehicle actions'): in a pursuit as Meera, 'call a barricade' puts the same barricade at the next junction ahead of the suspect, with a 20 s cooldown. A suspect driver on the lane graph flees at chase speed, takes another way at a blocked junction when one exists, stops or crashes at the barricade and runs on foot. (4) The chase loop test that the grey test left for the real build (P2-202 was skipped; STAGE3_PLAY.md section 5): on the CP Outer Circle (the M02 chase, eight ways out) and on the ITO flyover pair (M03), both ways round, a runner car holds the loop at chase speed, leaves by one of its ways out when pressed, and a barricade call at each named junction of the loop stops it. The scenario records how long the chase was held and where the runner left. (5) Traffic pulls left for the siren. (6) Escape routes stay real: galis too narrow for a patrol car (lane width and access by mode), flyovers and bridges; police never ride onto car-free pieces: they stop at the bollards and go on by foot. Scenarios: pursuit_l2_barricade, pursuit_box_busted, pursuit_gali_escape, cop_call_barricade, chase_loop_cp, chase_loop_ito, pursuit_l3_armed. Lines: vehicles 0.6 ms CPU with 16 physics vehicles, physics 1.0 ms. Respect rule: the police force is invented, no real unit names or cases. Pillar: Filmi, never cheap (chases with weight on real junctions), and Three lives, one city (the cop's signature skill).",
+  "accept": [
+   "Scenario pursuit_l2_barricade: at level 2 a barricade stands at a real junction 80 to 400 m ahead on the player's lane chain within 6 s, built out of sight or beyond 150 m, never on a deck or in a tunnel (5 seeded starts at CP, ITO and Netaji Subhash Marg); hitting it at 50 km/h moves the props, costs vehicle health and does not stop the vehicle dead",
+   "Scenario pursuit_box_busted: a player who stops is boxed by 2 cars within 10 s and busted after 3 s boxed; scenario pursuit_gali_escape: turning the scooter into a two-wheeler gali at Chandni Chowk loses the cars (0 patrol cars on a piece their mode may not use), officers follow on foot, and the level clears by the rules",
+   "Scenario cop_call_barricade with real inputs as Meera: B during a pursuit puts a barricade at the next junction ahead of the suspect; he stops or crashes within 8 s of reaching it and runs on foot; a second call inside 20 s is refused",
+   "Scenarios chase_loop_cp and chase_loop_ito, both ways round: the runner holds the loop at chase speed for at least 60 s when not pressed, leaves by a way out when pressed, and a barricade call at each named junction of the loop stops it; the held seconds and the exit places are in the report",
+   "Scenario pursuit_l3_armed: 4 cars at level 3, armed units fire only at level 3; physics vehicles never exceed 16; perf on a quiet machine with the load printed: vehicles 0.6 ms and physics 1.0 ms CPU p95 or less, frame p95 at or under 10 ms",
+   "Player-height shots of a barricade at ITO and at CP by day are read by the verifier: cars and props on the road, nothing floating, the invented force livery, no real unit name (respect rule)"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#2",
+   "#1",
+   "P3-002"
+  ],
+  "title": "Mission runner in the game: markers, checkpoints, fail reasons, instant retry under 3 s and the mission cards",
+  "priority": 3,
+  "desc": "On the 'Mission framework core' (game/missions/mission_core.gd) and the save core. game/missions/mission_runner.gd runs on the sim clock with the real world adapter. It places actors and vehicles at anchors (block id plus metres to world through game/geo), spawns the mission's people through the crowd, combat and traffic hooks that exist (each is optional: a mission that needs a system that is not built yet fails its schema check with the system named), sets the day clock and the lead (--lead and the lead scenes of P2-289), the GPS target (game/ui/gps.gd) and the world objective pin of each objective, runs timers and the fail checks (vehicle wrecked at health 0, a protected person dead, out of time, left the area, busted, wasted, deep water), and takes checkpoints: a snapshot and restore of the player, the vehicle with its health, the wanted level, the objective index, timers and mission actors. The instant retry returns control in under 3 s of sim from the retry press, without reloading tiles that are live. Mission cards in the signed HUD look (HUD.md 'Layouts' and mockup 04; the owner's answers in decisions.md '2026-11-11: HUD answers (P1-003)': louder and more filmi, a freeze-frame pass card): the start card (mission name, the lead's tint), the pass card (freeze frame, time against the best, the medal, the money reward counting up, the hook line), the fail card with the reason in words and Retry and Quit, and the busted and wasted cards outside missions. A mission starts from a marker in the world, from a phone text (the menus and phone task) or from the debug hook mission('start', id). Money per character shows on completion and is written to the save. One tiny built-in mission DRV0 in the course scene proves the runner: walk to the vehicle, a 300 m run to a marker with a 60 s timer, one checkpoint, completion. The phase's proof mission T01 is its own task. Scenarios: mission_drv0 (real inputs, play script style), mission_fail_retry, mission_retry_time. state().mission and the events are as the core documents them. The gameplay line of perf_budgets.json systems (0.4 ms CPU) is shared with HUD, audio, cutscenes and dialogue. Read GAME.md 'Mission system' and 'Level design rules', VERIFY.md 'Writing acceptance criteria' and 'Play scripts'. Pillar: Three lives, one city (missions move a life forward), and Filmi, never cheap (fair fails, instant retry, a pass card worth seeing).",
+  "accept": [
+   "Scenario mission_drv0 with real inputs only: the goal line and the objective pin are on screen within 5 s of sim after the start (state().mission.goal set; shot drv0_goal), every objective completes, mission:done fires and the reward is in state().progress",
+   "Scenario mission_fail_retry: the timer fail fires mission:fail with a non-empty reason shown in words on the fail card (shot drv0_fail); Retry returns control at the last checkpoint in under 3 s of sim (time printed) with the vehicle, health, wanted level and timer of the snapshot; five retries in a row leak no nodes (object count equal)",
+   "The pass card shows the time, the best, the medal and the money reward (shot drv0_done); a faster second run updates the best; the save holds both after the game restarts",
+   "Busted and wasted during DRV0 end it with their reasons and the retry; outside a mission they show their own cards",
+   "Three card shots (start, pass, fail) are read by the verifier against HUD.md and the owner's answers: text at 15 px or more at 1080p, nothing covers the player in play; perf: the gameplay line stays at 0.4 ms CPU p95 or less with a mission running (printed with the load)"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "P3-002"
+  ],
+  "title": "Minimap and route guidance: the minimap, the route line, the turn card, the road ribbon and the arrival cue",
+  "priority": 3,
+  "desc": "HUD part 2 (split from the seed P3-002, which is now the HUD core). Owner answers (decisions.md '2026-11-11: HUD answers (P1-003)'; Anmol 2026-11-13 agreed the route line): road chevrons near turns plus the minimap line; the minimap turns while riding (heading up in vehicles) and is north up on foot; English UI with bilingual place names. Build from HUD.md 'Component list' and 'Route guidance'. (1) Minimap: a rounded square at the bottom left; roads as a 2D road texture per tile, made at tile attach from the lane pieces or at bake time (measure both and take the cheaper; made at attach it needs no bake), parks and landmarks, the objective, police and hostile blips, the street name in two scripts (names from game/data/names), zoom out with speed (80 m radius on foot to about 320 m at 120 km/h); the wanted search circle and rim are left as hooks for the wanted HUD task. (2) The route line on the minimap (marigold to the objective, white to a player waypoint) from game/ai/lane_router.gd through game/ui/gps.gd (exists: it reroutes on a mode change, 20 m off the line or every 5 s). (3) The road ribbon: today's stand-in chevrons become the HUD.md ribbon: in the lane to take, 150 to 250 m ahead, strongest 40 to 120 m ahead, 3 to 5 chevrons visible, never under the player's vehicle or over the subtitle area; a setting: always, near turns (the default) or off. (4) The turn card above the minimap: arrow, distance, road name; shown 6 s ahead at the current speed and at least 150 m ahead. (5) The arrival cue: a ground ring at the stop point, the pin pulses, a chime id. (6) Off route: the line goes grey for 1 s and reroutes, with no nagging. (7) A setting for main roads or galis. Access by mode: the route never uses a piece the player's mode may not use (an auto never routes into car-free Chandni Chowk). Everything is readable through debug.hud. Scenarios: minimap_route_cp, minimap_wrong_turn, minimap_on_foot_north_up; lookproof views ribbon_day, ribbon_night, minimap_close. The signed HUD line is 0.1 ms GPU for the whole HUD and HUD.md estimates the minimap alone at 0.3 ms: measure, and if it is over, record the number and the reason in decisions.md. Pillar: The city opens up (finding your way through real Delhi is the game).",
+  "accept": [
+   "Scenario minimap_route_cp with real inputs: with a target set across Connaught Place the minimap line, the turn card and the ribbon agree on the next turn at 5 sampled points; the turn card appears 6 s or 150 m before each turn (measured); the route uses 0 pieces closed to the player's mode",
+   "Scenario minimap_wrong_turn: 20 m off the line the route recalculates within 1.5 s of sim and the line shows grey for about 1 s",
+   "Heading by debug.hud at 4 headings: in a vehicle the map's up is the vehicle heading within 5 degrees; on foot north is up (TECH.md: north is -Z)",
+   "Views ribbon_day, ribbon_night and minimap_close are read by the verifier against HUD.md and the mockups: 3 to 5 chevrons visible, none under the vehicle or over subtitles; the HUD covers under 9 percent of the frame; the street name is correct in Devanagari and Latin",
+   "Perf on a quiet machine with the load printed: the whole HUD at 0.1 ms GPU or less, or the measured number with its reason in decisions.md; no tick of the route search adds over 0.4 ms to the gameplay line"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "P3-002",
+   "#3",
+   "#4"
+  ],
+  "title": "Wanted and combat HUD: Lal Batti beacons and search states, the weapon card, reticle and lock, hostile marks, damage arcs and the cop chips",
+  "priority": 3,
+  "desc": "HUD part 3 (split from the seed P3-002). From HUD.md 'Lal Batti (wanted level)' and 'Component list'. Owner answers (decisions.md '2026-11-11: HUD answers (P1-003)'): Lal Batti with 5 beacons, louder and more filmi (levels 4 and 5 are RELEASE: the row has 5 slots and the game uses 3). It reads state only: the wanted core (level, SEEN or SEARCHING, escape seconds left, pending witness calls, the circle) and the combat core (weapon, ammo, lock target, hits). So it can be built on the pure cores with scripted states before the in-city systems land. (1) Lal Batti: squat police beacons, lit or empty, never stars; a Devanagari and Latin label; the state word; the raise pop (scale 1.0 to 1.25 to 1.0 in 0.3 s) with a chirp id; while SEARCHING the beacons blink at 1 Hz and a thin ring empties over the escape time; lost: the beacons drain left to right in 0.6 s with a sting id; a small phone icon by the beacons during the 5 s before a witness call raises the level. On the minimap: the search circle in red at 16 percent fill with a dashed edge, police blips, and a red and blue rim while chased (off with reduced motion). (2) The weapon card: an icon drawn as our own line art in code, the name, clip and total ammo, the throwable count with its key; it shows on a change, in combat and while aiming, and hides after 4 s of calm. (3) A dot reticle while aiming, soft lock brackets with a health pip, a hit mark; the melee lock shows the brackets only. (4) Hostile marks: small red down chevrons over hostiles who are in a fight with you, nothing over calm people. (5) Damage arcs toward the hit for 0.9 s and a low health vignette under 30 percent. (6) Cop extras: the barricade call chip [B] with its cooldown ring, the arrest hold ring. (7) Takedown and pickup prompts on the target. Shape and colour both carry meaning (GAME.md 'Accessibility'). Everything is readable through debug.hud. Scenarios: hud_wanted_states (scripted state changes through the wanted core's public calls in a test scene), hud_combat_views. Pillar: Filmi, never cheap (quiet until needed, loud when it matters).",
+  "accept": [
+   "Scenario hud_wanted_states: the lit beacon count equals the wanted level at each of 20 changes (levels 0 to 3) and the state word matches SEEN or SEARCHING; the ring's share equals the escape seconds left within 5 percent; the phone icon shows for the 5 s of a pending witness call",
+   "Motion numbers by hook: raise pop 0.25 to 0.35 s, search blink 1 Hz, lost drain 0.5 to 0.7 s; with reduced motion the minimap rim is off",
+   "Scenario hud_combat_views: the ammo on the card equals the weapon state after each of 12 shots and a reload; the card hides after 4 s of calm; the lock brackets sit on the locked target's screen box within 10 px while it moves; a damage arc points within 15 degrees of the hit direction",
+   "Four views (wanted seen, wanted searching, aiming with a lock, melee with hostile marks) are read by the verifier against HUD.md, mockup 03 and the owner's answers: signals carry shape and colour, no text under 15 px at 1080p, nothing covers the player, the HUD covers under 9 percent of the frame",
+   "Perf: the HUD still costs 0.1 ms GPU or less with these elements on (printed with the load), or the number is recorded with its reason"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#1",
+   "P3-002",
+   "#18",
+   "#7"
+  ],
+  "title": "Menus, settings, gamepad defaults and the phone: title, pause, settings that persist, and texts that start missions and jobs",
+  "priority": 3,
+  "desc": "GAME.md 'Menus' (SLICE rows) and the light phone the owner agreed on 2026-11-13 (decisions.md 'Route line, phone, money': contacts, calls and texts that start missions and side jobs, in before the P4 slice). (1) Title: continue, new game, settings, quit; continue loads the save and is disabled when there is none. (2) Pause on Esc: resume, map (a stub until the map screen task lands), settings, quit to title, over a blurred held frame; the sim is held (SimClock hold) while frames keep drawing. (3) Settings in game/core/settings.gd (a JSON file in user://, applied at boot): a graphics preset switch (it calls the preset system of P2-070 when that exists; today TAA on or off and the MetalFX spatial switch), volumes for the Master, Music, Dialogue, SFX, Ambience and UI buses, subtitles on or off with size and language (Hinglish with an English line, or English only), camera shake on or off, the road ribbon mode, HUD scale. The key remap screen is RELEASE; every action is already an InputMap action. (4) Gamepad defaults in the Xbox layout for every action of GAME.md 'Player verbs' as second events in project.godot, with a glyph map for prompts; the full gamepad pass comes by the first release. (5) The phone, kept light: the Up arrow raises a panel in the signed HUD look with three tabs. Messages: texts with a sender, a Hinglish line and its translation; a text can carry a mission or job offer with Accept, which calls the mission runner. Contacts: the lead's people; a call plays lines on the dialogue player's phone channel when that exists, text until then. Jobs: offers that wait. Incoming texts show as notification cards at the top right for 6 s, a queue of 3, never over a mission card. Data per lead in game/data/phone/<lead>.json. Present-day Delhi: an invented phone look, no real apps or brands. The phone never pauses the game; in a vehicle it sits on a dash mount. Readable through debug.hud. Text keys come from the P3 text task (game/data/translations/ui.csv). Menus take real event paths (harness/state/knowledge/ui-and-input.md: Input.parse_input_event; never capture the mouse under --verify). Scenarios: menus_flow, settings_persist, phone_accept_job (a text arrives, Accept starts the DRV0 mission of the runner task), and the test gamepad_defaults. Pillar: Three lives, one city (each lead has their own phone, people and jobs).",
+  "accept": [
+   "Scenario menus_flow with real key events: title to new game to play in under 10 s; Esc pauses with the sim held (sim time equal before and after 2 s of wall time) and resume continues; quit to title and continue return to the same place within 1 m with the same money",
+   "Scenario settings_persist: each setting is changed, the game restarted, and the value is kept and applied (bus volumes in dB by hook, the subtitle language, camera shake off gives 0 shake offset on a hit, ribbon off hides it)",
+   "Unit test gamepad_defaults: every SLICE action of GAME.md 'Player verbs' has a joypad event; a scenario rides the vehicle for 200 m with joypad events only",
+   "Scenario phone_accept_job: a text shows as a card for 6 s, Up opens the phone, Accept starts the mission within 1 s; the sim is never held by the phone, and the phone hides in story scenes and on the map screen",
+   "Five views (title, pause, settings, phone messages, a notification in play) are read by the verifier against HUD.md and STYLE_BIBLE.md 'UI': safe margins of 64 px left and right and 56 px top and bottom, no text under 15 px at 1080p, English UI with bilingual names, no real brand"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#19",
+   "#1"
+  ],
+  "title": "Map screen: the whole city north up, districts opened and unopened, markers and a waypoint",
+  "priority": 4,
+  "desc": "GAME.md 'Menus': the map screen is SLICE (HUD.md 'Component list': size L). M opens the full map over the held frame. North is up always (TECH.md coordinate rule: north is -Z). It draws the whole signed city inside the edge from baked data: the road texture source of the minimap task for the built tiles, the final road map from the frame tiles or game/data/grey_map.json as the base, rivers and parks, landmarks. The 12 districts show opened or unopened: the slice opens the pilot's four (Purani Dilli, Station, Connaught Place, ITO and the riverfront); the other eight are dimmed with a reason line each, never an invisible wall (GAME.md 'Progression and economy'). Markers: the player with heading, the mission marker, the lead's stand or station, the police station, the hospital, the spend points that exist. A waypoint set with a click or the pad feeds game/ui/gps.gd and the minimap's white line. A legend, zoom and pan with limits, place names in Devanagari and Latin (invented names from game/data/names; real names for real landmarks and main roads). The HUD hides on the map screen. The map geometry is signed and locked: this screen draws data and changes none. Landmark watch (rule pl_landmark_watch): an owner pick that is built shows its landmark icon; one that is not built shows nothing. The opened state of each district is read from the save. Scenarios: map_north_up, map_waypoint_route, map_screen_open. Pillar: The city opens up (the map shows what is open and what is still a promise).",
+  "accept": [
+   "Scenario map_north_up: India Gate, the Red Fort and Connaught Place sit at their projected map positions within 4 px at the base zoom, the Red Fort north of India Gate and east of Connaught Place, nothing mirrored",
+   "Scenario map_waypoint_route with real inputs: a click sets a waypoint; closing the map shows the white minimap line and the ribbon to it; the route length equals the router's within 1 percent",
+   "Districts: the 4 opened districts are drawn full and the other 8 dimmed with a reason line each, from the save; debug.hud lists the 12 with their states",
+   "Scenario map_screen_open: open and close take under 0.3 s each with the sim held while open; zoom and pan keep the map inside its limits; the player marker's heading matches the player's within 5 degrees",
+   "Three views (the whole map, zoomed on Chandni Chowk, an unopened district with its reason) are read by the verifier against HUD.md and STYLE_BIBLE.md 'UI': names readable at 15 px or more, both scripts correct, north up"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#1",
+   "P3-005",
+   "P3-004",
+   "#10",
+   "#12",
+   "#7",
+   "P3-002"
+  ],
+  "title": "Passengers who talk and react, one fare from the stand with the fare meter, and money that matters",
+  "priority": 3,
+  "desc": "Owner 2026-11-13 (decisions.md 'Route line, phone, money'): money that matters: fares pay; spending on food, fuel, repairs and the fixer's contacts; light, not a full economy. GAME.md: 'Passengers who talk and react' SLICE, 'Fares (driver): one fare type in the slice', 'Money per character'. (1) Passengers: a person hails at the kerb (an arm up, a marker); the player stops within 3 m; the passenger walks to the vehicle and boards by the entry path of the vehicle entry task P3-005 (passenger seats use the same path; the auto has no door), sits in a seat pose, reacts with barks (the P3 text task) to speed, near misses, crashes, the horn and the route (drive talk through the dialogue player of P3-004: paused by action, resumed with a pickup line), and gets out at the drop. A hard crash throws the passenger out and ends the fare. Up to 3 passengers in the auto. Story passengers will use the same code. (2) One fare type for the driver, repeatable: at the lead's stand (the Red Fort crossing stand of PD-01) hails appear inside the service ring (1.75 km, 3.5 km with a tip: STAGE3_PLAY.md section 2). The fare meter of HUD.md (LED style: fare, km and time) runs. The fare pays by distance and time with a tip for speed and comfort and less for a rough ride. The passenger pays in cash or by UPI as a bark (present-day Delhi). Money goes through the save ledger. A reason to retry: the best tip and a 3 star comfort rating on the drop card. Never a chore: no daily targets (GAME.md 'Left out'). (3) Spend points, light, as world interactions with a prompt, two of each inside the built pilot at shopfronts or props that exist (game/data/spend_points.json: block id plus metres; no new buildings), prices in game/data/economy.json: a food stall (30 to 80 rupees, health to 100, a short eat pose); a puncture and repair shop (vehicle health to 1000 for a price by damage); a CNG pump; and one contact of the fixer who sells pistol ammo to Danny (a man at a stall, text only, no real gun shop). Fuel rule, a Claude call the owner can change at the playtest, written to decisions.md by the builder: a gauge that falls with distance in free roam only and never inside a mission; at empty the vehicle limps at 20 km/h until a fill. Money never blocks a story mission (GAME.md): a mission start refuels and repairs for free. (4) Salary and reward for the cop and the fixer are ledger reasons only here. Scenarios: fare_stand_loop, fare_rough_ride, spend_food_repair_fuel. Respect rule: passengers are people of every class with dignity and humour, never a joke. Pillar: Three lives, one city (the driver's life is fares), and The city opens up.",
+  "accept": [
+   "Scenario fare_stand_loop with real inputs: the passenger boards within 6 s of the stop without passing through the body (a 4 frame strip is read), the meter runs, the fare paid is within 10 percent of the economy.json formula for the distance and time, the money is in state().progress and in the save, and the best tip and stars show on the drop card",
+   "Scenario fare_rough_ride: 3 hard brakes and a crash at 30 km/h cut the tip to 0 and bring 2 or more passenger barks; a crash at over 50 km/h ends the fare with its reason; drive talk pauses within 0.2 s of the crash and resumes with a pickup line",
+   "Over 20 seeded hails every hail is inside 1.75 km of the stand and every drop inside 3.5 km (the largest of each printed); no fare leg is over 5 minutes by auto",
+   "Scenario spend_food_repair_fuel: each spend point takes its price through the ledger and refuses with a line when money is short; food sets health to 100, repair sets vehicle health to 1000, a fill sets the gauge to full; the gauge does not fall inside a mission; at empty in free roam the top speed is 20 km/h; the fuel rule is in decisions.md as a Claude call",
+   "Respect rule (GAME.md): the passenger lines and the shots are read for it; views fare_hail, fare_ride and fare_drop are read by the verifier at player height"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "P2-162",
+   "P2-165"
+  ],
+  "title": "Audio base: buses and ducking, the three layer engine blend, horns, area beds, combat sounds, the siren and placeholder music",
+  "priority": 2,
+  "desc": "Runs after the golden street sign-off (GOLDEN STREET FIRST). TECH.md 'Audio' and 'Audio standard' (the loudness and mixing rules are set by the first audio task: this one) and GAME.md 'Audio'. Grow the ambient bed and the audio debug info of P2-162 (golden street life 2); never a second system. In game/audio/: (1) Buses Master, Music, Dialogue, SFX, Ambience and UI in a saved bus layout. Dialogue ducks Music and Ambience by 8 dB with a 0.2 s attack and a 0.6 s release. A limiter on Master. The standard, written into TECH.md 'Audio standard': the mix aims at -16 LUFS integrated with peaks under -1 dBFS. (2) Vehicles: a three layer engine blend (idle, mid, high by revs and load) per vehicle on the four CC0 placeholders kept from the old game (decisions.md 'KEEP'), tyre skid and handbrake sounds, a horn per vehicle kind on H, collision thumps by impulse. Traffic vehicles use one cheap layer culled by distance: at most 16 vehicle voices. (3) Ambience beds per area profile sound.bed (bazaar, traffic core, lawns, river), crossfaded by place over 30 m and by the hour through the life schedule (day and night mixes), with one-shots: vendor calls 1 to 4 a minute by day in a bazaar, horns from traffic events. No sound of a place of worship is used as decoration; none is in the slice. (4) Combat: punches, body falls, the lathi, the pistol shot, reload and dry fire, a brick break, ragdoll thumps. (5) The two-tone police siren, the Lal Batti chirp and lost sting, UI clicks, mission stings. (6) Music: one placeholder loop each for chase, fight and calm (original or CC0), switched by game state with 2 s crossfades; a radio placeholder in vehicles on the Music bus (radio stations are RELEASE). (7) Voices: at most 32 at once by priority; mono 3D sources for vehicles, horns, people and weapons, stereo beds. Every sound is an id in public/assets/manifest.json with a CC0 or procedural placeholder; a missing one plays a beep under -30 dB and has a request card (the asset cards task), so nothing blocks. Every placeholder's licence is in game/data/credits.json. Debug hook audio('info'): bus levels, voices by group, the current bed, the ducking state. Scenarios: audio_buses, audio_engine_sweep, audio_bed_cross (a walk from the Chowk mouth to the fort side of Netaji Subhash Marg), audio_voice_cap. Pillar: Filmi, never cheap (a loud Hindi film city), and The city opens up.",
+  "accept": [
+   "Scenario audio_buses: while a Dialogue line plays, Music and Ambience fall by 7 to 9 dB within 0.3 s and return within 1 s after it (hook levels); Master peaks stay under -1 dBFS over a 60 s busy scene",
+   "Scenario audio_engine_sweep with real inputs: for the auto, the scooter and the car the engine rises from idle to top speed with no gap or click (the layer gains sum to 0.8 to 1.2 at every sampled point) and the horn plays within 1 tick of H",
+   "Scenario audio_bed_cross: a 60 m walk across Netaji Subhash Marg crossfades the two beds with no silence over 0.5 s and no step over 3 dB between ticks; the night mix differs from the day mix (levels listed)",
+   "Scenario audio_voice_cap: with traffic at medium, 60 people and a fight, voices never exceed 32 and vehicle voices never exceed 16; perf: audio stays inside the gameplay line of 0.4 ms CPU p95 shared with missions and HUD (printed with the load)",
+   "A script prints 0 sound ids without a manifest entry or placeholder and 0 placeholders without a credits row; a 30 s capture of the bazaar by day is kept under harness/reports/audio/ and reads -18 to -14 LUFS; the standard is in TECH.md"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#11",
+   "#13",
+   "#15",
+   "#17",
+   "#18",
+   "#20",
+   "#24"
+  ],
+  "title": "Life and action inside the budgets: the worst cases measured together and one fix round",
+  "priority": 4,
+  "desc": "Phase exit: every system is inside its line of perf_budgets.json systems, measured in the pilot. Each system task measured its own line alone; this task measures them together and fixes what is over, once. Build three perf scenarios in the city scene, sim-timed, on Vulkan with vsync off and the GPU ballast (TECH.md 'Performance budgets'), on a quiet machine with the load printed, a fail rerun once: p3_worst_bazaar_night (the Chandni Chowk mouth at night: 60 people, traffic at medium on Netaji Subhash Marg, a fight with 4 thugs and 8 ragdolls, wanted level 2 with 3 patrol cars, the HUD on, a dialogue line playing); p3_worst_cp_day (the CP Outer Circle at 60 km/h by day with traffic at medium and a level 3 pursuit with 16 physics vehicles); p3_worst_ito_fast (140 km/h over the ITO flyover with traffic while tiles attach). Each prints every system line: GPU people 0.6, vehicles 0.4, HUD 0.1; CPU physics 1.0, vehicles 0.6, agents 1.0, on foot 0.3, combat 0.6, animation 1.0, tile attach 1.0, gameplay 0.4, render 2.0; and the frame p95 (warn 10, fail 12), the fps floor of 55, draw calls (city scenes: warn 2,500, fail 3,500) and video memory. One fix round on the worst lines (decisions in turns, caps by distance, fewer skinned people at night, voice caps, pooled nodes). What is still over after that round is listed with its number and gets a fix task each; nothing is hidden (LIGHT PROCESS: at most 2 rounds, then list). The three scenarios join the gate set; one joins quick only if it runs in under 30 s. Update the measured columns of TECH.md 'Performance budgets' and the measured notes of perf_budgets.json; the signed budget numbers do not change. Pillar: base task for all three pillars (the owner's target: the game runs on the M2 smoothly, no struggles).",
+  "accept": [
+   "The perf scenarios p3_worst_bazaar_night, p3_worst_cp_day and p3_worst_ito_fast exist and print every system line with the host load; each is run twice with results within 10 percent",
+   "Frame p95 at or under 10.0 ms in each and never over 12.0; fps floor 55; draw calls under 2,500; GPU time plus the gameplay CPU subtotal under 16.6 ms",
+   "Each system line is at or under its signed budget, or the report lists it with its number, the cause and the id of the fix task added with task.mjs add; no line over by more than 50 percent is left without a fix inside this task",
+   "Hook counts in all three: physics vehicles never over 16, ragdolls never over 8, skinned people never over 40, voices never over 32",
+   "TECH.md measured columns and the perf_budgets.json measured notes carry the date and commit; the signed budget numbers are unchanged (diff shown)"
+  ]
+ },
+ {
+  "phase": "P3",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "deps": [
+   "#17",
+   "#18",
+   "#19",
+   "#20",
+   "#23",
+   "#24",
+   "#7",
+   "#11",
+   "#13",
+   "#21",
+   "#25"
+  ],
+  "title": "T01 proof mission: a fare from the stand, a fistfight and a getaway (the new thing to play in P3)",
+  "priority": 4,
+  "desc": "The last task of the phase and its new thing to play (system audit S4): the owner plays one whole small mission, then roams with traffic, people, police, working signals, a fare job and the HUD. It proves the four fun criteria end to end before P4 builds M01 to M04 (phase exit). It is not a story mission. Add id T01 to harness/data/milestones.json as an optional entry (required false, slice false, lead driver, blocks PD-01 and PD-11, budgetMs 300000) with the play script harness/verify/milestones/T01.js (VERIFY.md 'Play scripts': real inputs only, waits in sim time, a log and a shot per beat). Mission data game/data/missions/T01.json on the mission runner. Beats, in the built pilot round the golden street (the Red Fort crossing PD-01, the final zone; M01 will start at the same stand): 1. Bittu stands at the auto stand at the Red Fort crossing on a hot hazy afternoon. A phone text offers a fare; on Accept the goal line 'Pick up the fare at the Chowk mouth' and the pin show within 5 s. 2. Get in the auto (the animated entry) and ride about 150 m to the hail outside the bollard line. Chandni Chowk is car-free: the route never sends the auto into it. The fare boards. 3. Goal 'Daryaganj before the shop shuts' with a timer: about 1.3 km south on Netaji Subhash Marg through traffic at medium, signals with their countdowns and people crossing. Two routes: the main road, or the service lane and a side street (one input-only route scenario each: route_t01_main and route_t01_lane). Near misses add to the score. The fare talks (drive talk with a pickup line after an interruption). 4. Drop off and get paid (meter and tip). Checkpoint. 5. Two stand bullies who take a cut from drivers block the auto and attack Bittu: a fistfight with 2 melee thugs (combo, block, dodge, one takedown). They are invented people; no community or group is implied; the fight has a reason and a cost (GAME.md 'Respect rule'). Checkpoint at the fight's start. 6. A witness phones it in: Lal Batti level 1. Goal 'Lose the police': get in the auto, leave the 150 m circle and stay unseen for 15 s. 7. The pass card (freeze frame): fare and tip, time against the best, a medal, the best near miss chain. Fails, each with its reason in words and the instant retry from the last checkpoint: 'The fare walked off' (timer), 'Your auto is wrecked', 'The fare was thrown out' (a crash at over 50 km/h), 'You were beaten', 'The police got you'. No child is spawned in the fight's area and no no-combat zone is entered. Travel rule: every leg is 3 minutes or less at the auto's average speed. Checkpoints are never over 90 s apart. On foot is 40 percent of the mission or less (the fight is the only on-foot part). Lines and card text come from the P3 text task. After the pass the game returns to free roam with the save written and the fare job open at the stand. Record a 60 to 90 s capture of the run for the owner under harness/reports/play/ and keep 2 shots with keepshot.mjs. Then run task.mjs milestone T01 playable. Pillar: Three lives, one city (a day in the driver's life), Filmi, never cheap (a ride against the clock, a fistfight and a wanted level, each with weight), The city opens up (the Red Fort crossing alive).",
+  "accept": [
+   "node harness/bin/verify.mjs --milestone T01 passes: the play script plays T01 from start to finish with real inputs only and reaches the game's own milestone done state inside its budget; then task.mjs milestone T01 playable is run",
+   "Fun 1, clear goal: state().mission.goal is set and the objective pin is on screen within 5 s of sim after the start (the play script asserts it; shot T01_goal)",
+   "Fun 2, fair fail: each of the 5 fails fires mission:fail with its reason in words (shot T01_fail for two of them) and the instant retry returns control at the last checkpoint in under 3 s of sim (scenario t01_fail_retry, the time printed)",
+   "Fun 3, a reason to retry: the time, the medal and the best near miss chain show next to the best so far on the pass card (shot T01_done), and a faster second run updates the best",
+   "Fun 4, a reward that matters: the fare and tip reach the save (the play script compares state().progress money before and after), and free roam goes on with the fare job open at the stand",
+   "Driving stays central: the play script logs the time on foot and in the vehicle; on foot is 40 percent or less; each leg takes 3 minutes or less (logged); checkpoints are never over 90 s apart",
+   "Routes: scenarios route_t01_main and route_t01_lane each reach the drop with inputs only; 6 player-height shots along both routes and at the fight are read by the verifier against the VERIFY.md rubric: traffic in its lanes and stopped at red, people on the footpaths, the HUD readable, nothing floating",
+   "Respect rule (GAME.md): the mission text and the named shots are read for it; perf: the frame stays inside the signed budget for the whole run (frame p95 at or under 10 ms, printed with the load)"
+  ]
+ },
+ {
+  "phase": "P4",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "system",
+  "model": "opus",
+  "priority": 2,
+  "title": "M01 opening scene at the stand: the reference cutscene, built from a written shot list",
+  "deps": [
+   "P4-001",
+   "P4-002",
+   "P3-009",
+   "P3-010"
+  ],
+  "desc": "Seed for the P4 plan, split from P3-009 by the P3 plan (2026-11-20): P3-009 keeps the cinematic toolkit, this task builds the reference scene with it. Anmol 2026-11-14: amazing cinematography and cutscenes; camera angles and ambience make or break the story (STYLE_BIBLE.md 'Cinematography and cutscenes'). The scene is the opening of M01: Bittu at the auto stand at the Red Fort crossing (PD-01, the golden street: the only final zone, and where M01 starts in harness/data/milestones.json; the older text of P3-009 said the CP stand) on a hot hazy afternoon, 45 to 60 s, 8 to 12 shots, from a written shot list file that uses every shot type of the shot library once (establishing, two-shot, over-the-shoulder and reverse, close-up, insert, push-in, slow motion). Lines come from the slice script (P4-002); faces from P3-010; the leads are the owner's models (P2-289). It is the reference for every later scene: its shot list format, light rig and hand-back to play are the pattern. Skip to the declared end state must work (the cutscene runtime of P3-003). Respect rule: the people at the stand have dignity and humour. Pillar: Three lives, one city (the first sight of the first life), and Filmi, never cheap.",
+  "accept": [
+   "The shot list file of the scene exists and the scene is built from it: 8 to 12 shots in 45 to 60 s, every shot type of the shot library used once (a script compares the list with the cutscene data)",
+   "180 degree line test: no reverse shot crosses the line unless the shot list marks it; the camera is never inside geometry in any frame; the hand-back to play has no pop (test)",
+   "Played to the end and skipped at 3 different times give the same end state (test of the cutscene runtime on this scene)",
+   "A contact sheet of every shot is read by the verifier against the shot list and STYLE_BIBLE.md 'Cinematography and cutscenes': framing, lens and light judged; respect rule read",
+   "Camera and framing: every actor a shot names is in frame for the whole shot, moving actors included, and a 5 run flakecheck by the builder passes; perf: the scene's frame p95 stays at or under 10 ms (printed with the load)"
+  ]
+ },
+ {
+  "phase": "P5",
+  "agent": "builder",
+  "kind": "feature",
+  "type": "area",
+  "model": "opus",
+  "priority": 3,
+  "title": "Parade Ground car park, two levels below ground: the M10 fight set on the interior kit (PD-01)",
+  "deps": [
+   "P3-014"
+  ],
+  "desc": "Seed for the P5 plan, split from P3-014 by the P3 plan (2026-11-20): P3-014 builds the interior kit and proves it on a Radio Market stall; this task builds mission set 1 of STAGE3_PLAY.md section 9 with that kit: the Parade Ground car park at the Red Fort crossing (PD-01), two levels below ground, the fight of M10 (the fixer fights in the parking lot). Ramps and stairs from the street, two parking levels with columns, parked cars from the parked layer, lights that fit a real Delhi basement car park (dated Delhi or NCR photos only, rule rm_delhi_refs_only), colliders that match, loaded with its tile. The street above is the golden street and is final: no road line, kerb or lane changes (the map is signed and locked). Landmark watch (rule pl_landmark_watch): list the owner's landmark picks in Purani Dilli in the report and whether this task touches their surroundings. Respect rule and the area sheet of the old city (harness/design/areas/). Pillar: Three lives, one city (the three meet at the Red Fort; the fixer's fight is below it).",
+  "accept": [
+   "An input-only walk goes from the street down both levels of the car park and back up (scenario carpark_walk), and a car rides down the ramp to level 2 and out again (scenario carpark_ramp)",
+   "Collider against drawn surface within 0.05 m on stairs and ramps (test); no hole or light leak at the thresholds in six player-height shots",
+   "The block data lists the set under PD-01 and the map facts report counts it; road lines and lanes above are unchanged (road lock check)",
+   "Perf: frame p95 at or under 10 ms on both levels with 6 fighters, on a quiet machine with the load printed",
+   "Respect rule (GAME.md): the named shots are read for it; a side by side of a dated Delhi basement car park photo and the game view is read"
+  ]
+ }
+]

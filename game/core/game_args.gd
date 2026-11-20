@@ -28,6 +28,9 @@
 ##   --fps=<on|off>       the FPS counter (game/ui/fps_counter.gd): `on` shows it even under --verify (harness runs start it off),
 ##                        `off` hides it; without the arg it follows the build (on in development play, off in a release)
 ##   --mute               master bus muted
+##   --traffic=<on|off>   zone traffic (game/ai/traffic.gd, P2-161): `on` starts a traffic zone by itself when the player comes
+##                        near (the default outside --verify and --grey), `off` never (the default under --verify: the
+##                        harness starts a zone when a scenario asks). Read by the traffic node, like --vehicle-models
 ##   --grey               the grey drivable test (P2-191): the city scene streams the frame tile set (`npm run bake --
 ##                        frame`, game/world/tiles_frame/) with one flat grey road and one flat grey ground material, no
 ##                        style, kits, props, plots, vegetation or landmarks; the start is the default spawn pin (the

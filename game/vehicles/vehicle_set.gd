@@ -24,8 +24,9 @@ static func data() -> Dictionary:
 
 
 ## A weighted pick of a delivered model for `mode` of table "traffic" or "parked" in area kit `kit` ("" = default),
-## with its paint and wear drawn from the same rng. {} when no model of the mode is delivered.
-static func pick(table: String, mode: String, kit: String, rng: RandomNumberGenerator) -> Dictionary:
+## with its paint and wear drawn from the same rng. {} when no model of the mode is delivered. `skip` (P2-161): model
+## ids left out of the pick (a traffic kind that is never a bus).
+static func pick(table: String, mode: String, kit: String, rng: RandomNumberGenerator, skip: Array = []) -> Dictionary:
 	var d := data()
 	var modes: Dictionary = (d.get(table, {}) as Dictionary).get(mode, {})
 	var mix: Dictionary = modes.get(kit, modes.get("default", {}))
@@ -35,7 +36,7 @@ static func pick(table: String, mode: String, kit: String, rng: RandomNumberGene
 	var weights: Array = []
 	var total := 0.0
 	for id: String in mix:
-		if id.begins_with("_") or VehicleModels.model(id).is_empty():
+		if id.begins_with("_") or id in skip or VehicleModels.model(id).is_empty():
 			continue
 		ids.append(id)
 		weights.append(float(mix[id]))
@@ -49,13 +50,23 @@ static func pick(table: String, mode: String, kit: String, rng: RandomNumberGene
 		if r <= 0.0:
 			chosen = ids[i]
 			break
-	var info: Dictionary = (d.models as Dictionary).get(chosen, {})
-	var paints: Array = (d.get("paints", {}) as Dictionary).get(mix_paints if mix_paints != "" else str(info.get("paints", "own")), [])
+	return pick_model(chosen, rng, mix_paints)
+
+
+## One model by id with its paint and wear drawn from rng (P2-161: a traffic kind that is one model, the city bus);
+## {} when it is not delivered. `paints` names a paint list over the model's own.
+static func pick_model(id: String, rng: RandomNumberGenerator, paints_name := "") -> Dictionary:
+	var m := VehicleModels.model(id)
+	if m.is_empty():
+		return {}
+	var d := data()
+	var info: Dictionary = (d.models as Dictionary).get(id, {})
+	var paints: Array = (d.get("paints", {}) as Dictionary).get(paints_name if paints_name != "" else str(info.get("paints", "own")), [])
 	var paint := Color(str(paints[rng.randi_range(0, paints.size() - 1)])) if paints.size() > 0 else Color(0, 0, 0, 0)
 	var wr: Array = info.get("wear", [0.0, 0.0])
 	# wear in a few steps, so the material cache stays small
 	var wear := snappedf(rng.randf_range(float(wr[0]), float(wr[1])), 0.25)
-	return {"id": chosen, "model": VehicleModels.model(chosen), "paint": paint, "wear": wear}
+	return {"id": id, "model": m, "paint": paint, "wear": wear}
 
 
 ## The painted mesh of a pick: "traffic" (LOD0 with wheels, mesh LODs down to the far proxy) or "parked" (LOD1 base).
