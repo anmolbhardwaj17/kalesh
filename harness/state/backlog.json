@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-20T10:12:34.906Z",
+  "updated": "2026-11-20T10:12:38.346Z",
   "phases": [
     {
       "id": "P0",
@@ -14628,12 +14628,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-20T01:05:46.665Z",
       "type": "system",
-      "started": "2026-11-20T01:36:18.917Z"
+      "started": "2026-11-20T01:36:18.917Z",
+      "done": "2026-11-20T10:12:38.331Z",
+      "summary": "Traffic and parked vehicles are solid (kinematic colliders on layer 2: car into a red queue stops at 0.028 m overlap, on foot into a parked auto 0 m); the auto stand bay is in the bake (map lines byte-identical) and 6 autos stand in it off the footpath; the mix is in range (autos 33.3, two-wheelers 34.6, cars 19.2, e-rickshaws 10.3) and the mix check is hard again; headlight pools at night. Verifier PASS at 44038335 (golden_pd01_solid, golden_pd01_life, quick 13/13, 0 console errors, traffic tick 0.78 ms). Open in P2-293: vehicles GPU 0.86 ms vs 0.4 (parked bikes), small-vehicle red jumps 3.4 percent; headlight bar at night noted on P2-164.",
+      "commit": "41b77920"
     },
     {
       "id": "P2-293",
