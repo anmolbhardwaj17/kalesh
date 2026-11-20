@@ -362,9 +362,9 @@ func test_build_and_dispose_on_the_test_block() -> void:
 	# everything out: only the core is left under the city, no chunk, no lane, and the engine's objects are back
 	core.unload_all()
 	# the core, the landmarks system (game/world/systems/landmarks.gd, not tile bound) and the P2-045 lane readers
-	# (access watch, traffic, route line) stay
-	var kept := city.get_child_count() == 5 and city.get_node_or_null("Landmarks") != null
-	for n: String in ["Access", "Traffic", "Gps"]:
+	# (access watch, traffic, route line) stay, and so do the people and the ambient sound (P2-162, world/life_systems.gd)
+	var kept := city.get_child_count() == 7 and city.get_node_or_null("Landmarks") != null
+	for n: String in ["Access", "Traffic", "Gps", "People", "Ambience"]:
 		kept = kept and city.get_node_or_null(n) != null
 	t.ok(kept and int(city.colliders.chunks) == 0 and (city.lanes.pieces as Dictionary).is_empty() and (city.lanes._grid as Dictionary).is_empty() and int(city.ground_roads.live) == 0 and int(city.buildings.live) == 0, "dispose frees every node, body, lane and lane grid cell")
 	var objects1 := Performance.get_monitor(Performance.OBJECT_COUNT)

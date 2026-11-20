@@ -1,0 +1,215 @@
+## The debug hooks people(cmd, opts) and audio(cmd, opts) of docs/GAME_HOOKS.md (P2-162). They read the people system
+## (game/ai/people.gd) and the ambient sound (game/audio/ambience.gd) of the streamed city, and can put a still sheet
+## of crowd people into any scene for look checks; they never move the player. A child of the debug server, made on
+## first use.
+##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear}
+##          | survey {rect: [x0, z0, x1, z1], step}
+##   audio  info | events {reset}
+extends Node
+
+const CrowdBodies := preload("res://characters/crowd/crowd_bodies.gd")
+const Looks := preload("res://characters/crowd/crowd_looks.gd")
+const Scan := preload("res://ai/people_scan.gd")
+const DrawnSurface := preload("res://debug/drawn_surface.gd")
+## Survey letters of the drawn ground by tile material; anything else is '.'.
+const SURVEY_MATS := {"footpath": "f", "road": "r", "kerb": "k", "ground": "g", "plot": "p", "chowk": "c", "forecourt": "o", "walkway": "a", "pad": "d", "building": "B", "median": "m"}
+
+var _sheet: Node3D = null
+
+
+func hook(method: String, a: Array) -> Dictionary:
+	var cmd := str(a[0]) if a.size() > 0 else "info"
+	var o: Dictionary = a[1] if a.size() > 1 and a[1] is Dictionary else {}
+	if method == "people" and cmd == "sheet":
+		return {"ok": true, "result": _make_sheet(o)}
+	var city := get_tree().get_first_node_in_group("world_stream")
+	if city == null or not city.booted:
+		return {"ok": false, "error": "%s: no streamed city ready in this scene" % method}
+	if method == "audio":
+		var amb: Node = city.get_node_or_null("Ambience")
+		if amb == null:
+			return {"ok": false, "error": "audio: this city has no ambience node"}
+		match cmd:
+			"info":
+				return {"ok": true, "result": amb.info()}
+			"events":
+				if bool(o.get("reset", false)):
+					amb.reset_counters()
+				return {"ok": true, "result": amb.events_info()}
+		return {"ok": false, "error": "audio(cmd): unknown cmd %s (info, events)" % cmd}
+	if method == "people" and cmd == "survey":
+		return {"ok": true, "result": _survey(city, o)}
+	if method == "people" and cmd == "probe":
+		return {"ok": true, "result": _probe_at(city, o)}
+	var people: Node = city.get_node_or_null("People")
+	if people == null:
+		return {"ok": false, "error": "people: this city has no people node"}
+	match cmd:
+		"info":
+			return {"ok": true, "result": people.info(bool(o.get("list", false)))}
+		"view":
+			return {"ok": true, "result": people.in_view(float(o.get("reach", 80.0)))}
+		"check":
+			return {"ok": true, "result": people.check()}
+	return {"ok": false, "error": "people(cmd): unknown cmd %s (info, view, check, sheet, survey)" % cmd}
+
+
+## A still sheet of people (a look check, the reality shots): a grid of `n` people from `at`, each on the next clip
+## of `clips` and a look drawn for it. {people: [{id, body, look, key, clip, pos, height}], info} or {cleared}.
+func _make_sheet(o: Dictionary) -> Dictionary:
+	if _sheet != null and is_instance_valid(_sheet):
+		SimClock.sim_tick.disconnect(_tick_sheet)
+		_sheet.get_parent().remove_child(_sheet)
+		_sheet.free()
+	_sheet = null
+	if bool(o.get("clear", false)):
+		return {"cleared": true}
+	var scene := get_tree().current_scene
+	var at := Vector3.ZERO
+	var v: Variant = o.get("at")
+	if v is Array and (v as Array).size() == 3:
+		at = Vector3(float(v[0]), float(v[1]), float(v[2]))
+	var n := clampi(int(o.get("n", 12)), 1, 200)
+	var cols := maxi(1, int(o.get("cols", 6)))
+	var spacing := float(o.get("spacing", 1.0))
+	var heading := deg_to_rad(float(o.get("heading", 180.0)))
+	var bodies := CrowdBodies.new()
+	bodies.name = "PeopleSheet"
+	scene.add_child(bodies)
+	if not bodies.setup(n, AABB(at - Vector3(200, 20, 200), Vector3(400, 60, 400))):
+		var err: String = bodies.error
+		scene.remove_child(bodies)
+		bodies.free()
+		return {"error": err}
+	_sheet = bodies
+	var data := Looks.data()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(o.get("seed", 7))
+	var sexes: Array = ["m", "f"] if str(o.get("sex", "any")) == "any" else [str(o.sex)]
+	var clips: Array = o.get("clips", ["idle_a"])
+	var tags: Array = o.get("tags", [])
+	var want: Array = o.get("looks", [])
+	var out := []
+	for i in n:
+		var sex := str(sexes[i % sexes.size()])
+		var body: String = bodies.bodies_of(sex)[0]
+		var list := Looks.choices(data, sex, tags)
+		if not want.is_empty():
+			list = list.filter(func(c: Array) -> bool: return want.has(str(c[0].id)))
+			if list.is_empty():
+				for l: Dictionary in data.looks:
+					if want.has(str(l.id)) and str(l.sex) == sex:
+						list.append([l, 1.0])
+		if list.is_empty():
+			continue
+		var rnd := PackedFloat32Array()
+		for k in 16:
+			rnd.append(rng.randf())
+		var p := Looks.draw(data, Looks.weighted(list, rng.randf()), rnd)
+		var id: int = bodies.add(body, p.texels)
+		var clip := str(clips[i % clips.size()])
+		var k: Dictionary = bodies.clip(body, clip)
+		# east of `at` along a row, the next row behind (north)
+		var pos := at + Vector3(float(i % cols) * spacing, 0.0, -float(i / cols) * spacing * 1.6)
+		var lift := -float(k.get("seat", 0.0)) if bool(o.get("seated", false)) else 0.0
+		bodies.place(id, pos, heading, float(p.height), float(p.build), clip, lift)
+		bodies.play(id, clip, 1.0)
+		out.append({"id": id, "body": body, "look": p.look, "key": p.key, "age": p.age, "clip": clip, "pos": [pos.x, pos.y, pos.z], "height": snappedf(float(p.height), 0.01)})
+	var cam := get_viewport().get_camera_3d()
+	bodies.relevel(cam.global_position if cam != null else at)
+	SimClock.sim_tick.connect(_tick_sheet)
+	return {"people": out, "info": bodies.info()}
+
+
+func _tick_sheet(dt: float) -> void:
+	if _sheet == null or not is_instance_valid(_sheet):
+		return
+	var cam := get_viewport().get_camera_3d()
+	_sheet.tick(dt, cam.global_position if cam != null else Vector3.ZERO)
+
+
+## A plan of what a person may stand on (the tool the zone's paths are drawn from, and a check of them): one letter a
+## cell of `step` metres over rect [x0, z0, x1, z1], rows north to south. '#' a collider, 'T' a placed thing or a tree,
+## 'L' a live lane, 'w' a lane of a walking street, '?' no ground, else the drawn ground's material (SURVEY_MATS). `y`: a height near the ground.
+func _survey(city: Node, o: Dictionary) -> Dictionary:
+	var r: Array = o.get("rect", [])
+	if r.size() != 4:
+		return {"error": "survey: rect must be [x0, z0, x1, z1]"}
+	var step := maxf(0.25, float(o.get("step", 0.5)))
+	var scan := Scan.new()
+	var rect := Rect2(Vector2(minf(r[0], r[2]), minf(r[1], r[3])), Vector2(absf(float(r[2]) - float(r[0])), absf(float(r[3]) - float(r[1]))))
+	scan.load_things(city.index, city.index.folder, rect)
+	var drawn := DrawnSurface.new(city.index)
+	var space: PhysicsDirectSpaceState3D = city.get_world_3d().direct_space_state
+	var y0 := float(o.get("y", 216.5))
+	var rows := PackedStringArray()
+	var z := rect.position.y
+	while z <= rect.end.y:
+		var line := ""
+		var x := rect.position.x
+		while x <= rect.end.x:
+			# the hint is the drawn ground here (the lowest drawn face that is not a building), so a slope is followed
+			var hint := INF
+			var mat := ""
+			for h: Array in drawn.heights(x, z):
+				if str(h[1]) != "building" and float(h[0]) < hint:
+					hint = float(h[0])
+					mat = str(h[1])
+			var pr := scan.probe(space, city.lanes, x, z, hint if hint < INF else y0, 0.0)
+			var ch := "."
+			if pr.ok:
+				ch = str(SURVEY_MATS.get(mat, "."))
+				# a lane piece no car or auto may use (a walking street's rickshaw and cycle lanes)
+				var any: Dictionary = city.lanes.closest(x, float(pr.y), z, 6.0, Callable(), 4.0)
+				if not any.is_empty() and float(any.d) < float((city.lanes.pieces[any.id] as Dictionary).get("width", 3.3)) * 0.5:
+					ch = "w"
+			elif str(pr.why) == "no ground":
+				ch = "?"
+			elif str(pr.why) in ["collider", "step", "cover"]:
+				ch = "#"
+			elif str(pr.why).begins_with("lane"):
+				ch = "L"
+			else:
+				ch = "T"
+			line += ch
+			x += step
+		rows.append(line)
+		z += step
+	return {"rows": rows, "x0": rect.position.x, "z0": rect.position.y, "step": step, "things": {"boxes": scan.boxes, "walls": scan.walls, "circles": scan.circles}}
+
+
+## One point of the survey in full: {ok, y, why, material, colliders: [names], heights: [[y, material]]}.
+func _probe_at(city: Node, o: Dictionary) -> Dictionary:
+	var at: Array = o.get("at", [0, 0])
+	var x := float(at[0])
+	var z := float(at[1])
+	var scan := Scan.new()
+	scan.load_things(city.index, city.index.folder, Rect2(x - 5.0, z - 5.0, 10.0, 10.0))
+	var space: PhysicsDirectSpaceState3D = city.get_world_3d().direct_space_state
+	var out: Dictionary = scan.probe(space, city.lanes, x, z, float(o.get("y", 216.5)), 0.0)
+	var drawn := DrawnSurface.new(city.index)
+	out["heights"] = drawn.heights(x, z)
+	var q := PhysicsShapeQueryParameters3D.new()
+	var shape := CapsuleShape3D.new()
+	shape.radius = Scan.BODY_R
+	shape.height = Scan.BODY_H
+	q.shape = shape
+	q.collision_mask = 1
+	q.transform = Transform3D(Basis.IDENTITY, Vector3(x, float(out.y) + Scan.BODY_LIFT + Scan.BODY_H * 0.5, z))
+	var names := []
+	for h: Dictionary in space.intersect_shape(q, 4):
+		var c: Object = h.get("collider")
+		names.append(str(c.get_path()) if c is Node else str(h.get("rid")))
+	out["colliders"] = names
+	# what stands round the point: rays 1.2 m out and back in, north, south, east and west, at knee and chest height
+	if bool(o.get("rays", false)):
+		var hits := []
+		for h: float in [0.5, 1.1]:
+			for d: Vector3 in [Vector3(0, 0, -1), Vector3(0, 0, 1), Vector3(1, 0, 0), Vector3(-1, 0, 0)]:
+				var a := Vector3(x, float(out.y) + h, z)
+				for pair: Array in [[a, a + d * 1.2, "out"], [a + d * 1.2, a, "in"]]:
+					var r := space.intersect_ray(PhysicsRayQueryParameters3D.create(pair[0], pair[1], 1))
+					if not r.is_empty():
+						hits.append({"h": h, "dir": [d.x, d.z], "way": pair[2], "at": [snappedf(r.position.x, 0.01), snappedf(r.position.z, 0.01)], "n": [snappedf(r.normal.x, 0.01), snappedf(r.normal.y, 0.01), snappedf(r.normal.z, 0.01)]})
+		out["rays"] = hits
+	return out

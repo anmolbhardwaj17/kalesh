@@ -108,6 +108,8 @@ const has = (re) => (e) => re.test(e.id);
 
 /** Class, budget, materials, collision, scale and break family of a catalog entry (first matching row wins). */
 const RULES = [
+  // the crowd's bodies and the street animals (P2-162): organic, not the leads' class (the source table: people in crowds, animals)
+  [(e) => e.kind === 'character' && /^(crowd|animal)_/.test(e.id), { cls: 'organic', budget: 'crowd_member', mats: ['character_lead'], col: 'capsule', scale: [0.82, 1.02] }],
   [(e) => e.kind === 'character', { cls: 'hero_character', budget: 'lead_character', mats: ['character_lead'], col: 'capsule', scale: [1, 1] }],
   [(e) => e.kind === 'vehicle' && /^traffic_/.test(e.id), { cls: 'vehicle', budget: 'player_vehicle', mats: ['vehicle_body', 'vehicle_glass'], col: 'convex', scale: [1, 1] }],
   [(e) => e.kind === 'vehicle', { cls: 'vehicle', budget: 'parked_vehicle', mats: ['vehicle_body', 'vehicle_glass'], col: 'convex', scale: [1, 1] }],

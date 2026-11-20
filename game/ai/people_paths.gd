@@ -1,0 +1,234 @@
+## The footpath strips people walk on (P2-162; the base of game/ai/people_walk.gd, split from it for size). A path is
+## a centre line (world metres), a half width and a grid over it (GRID_S metres along, GRID_L across) that says where a
+## body fits (people_scan.gd asks the world once when the zone wakes), where a standing person is (mark) and how high
+## the ground is. Paths join at their ends, or an end onto another path's line (link); an end that joins nothing is a
+## portal. Pure: no nodes; unit tested with the walkers in game/tests/test_people.gd.
+extends RefCounted
+
+const GRID_S := 0.5
+const GRID_L := 0.3
+
+## Each path: {id, pts: PackedVector3Array, cum: PackedFloat32Array, len, half, ns, nl, free: PackedByteArray,
+## occ: PackedByteArray, ys: PackedFloat32Array, ends: [[{path, end}], [{path, end}]] (joins at s 0 and at len),
+## open: [bool, bool] (a portal), weight}.
+var paths: Array[Dictionary] = []
+# the fields of each path a walker's tick reads, by path index, with no dictionary in the way (kept in step with
+# `paths` by add_path, set_cell and mark)
+var _nl := PackedInt32Array()
+var _ns := PackedInt32Array()
+var _len := PackedFloat32Array()
+var _pts: Array[PackedVector3Array] = []
+var _cum: Array[PackedFloat32Array] = []
+var _free: Array[PackedByteArray] = []
+var _occ: Array[PackedByteArray] = []
+var _ys: Array[PackedFloat32Array] = []
+
+## A path from its centre line. The grid starts all free and flat at the line's own heights; the owner fills it with
+## set_cell(). `half` is the walkable half width.
+func add_path(id: String, pts: PackedVector3Array, half: float, weight := 1.0) -> int:
+	var line := smooth(pts)
+	var cum := PackedFloat32Array([0.0])
+	for i in range(1, line.size()):
+		cum.append(cum[i - 1] + Vector2(line[i].x - line[i - 1].x, line[i].z - line[i - 1].z).length())
+	var length := cum[cum.size() - 1]
+	var ns := maxi(2, ceili(length / GRID_S) + 1)
+	var nl := 2 * maxi(0, floori((half - 0.05) / GRID_L)) + 1
+	var free := PackedByteArray()
+	free.resize(ns * nl)
+	free.fill(1)
+	var occ := PackedByteArray()
+	occ.resize(ns * nl)
+	var ys := PackedFloat32Array()
+	ys.resize(ns * nl)
+	var p := {"id": id, "pts": line, "cum": cum, "len": length, "half": half, "ns": ns, "nl": nl, "free": free, "occ": occ, "ys": ys,
+		"ends": [[], []], "open": [true, true], "weight": weight}
+	paths.append(p)
+	for i in ns:
+		var cy := line_y(line, cum, minf(i * GRID_S, length))
+		for j in nl:
+			ys[i * nl + j] = cy
+	p.ys = ys
+	_nl.append(nl)
+	_ns.append(ns)
+	_len.append(length)
+	_pts.append(line)
+	_cum.append(cum)
+	_free.append(free)
+	_occ.append(occ)
+	_ys.append(ys)
+	return paths.size() - 1
+
+
+## The height of a centre line at s (its own points' heights, before the grid is filled).
+static func line_y(pts: PackedVector3Array, cum: PackedFloat32Array, s: float) -> float:
+	var i := _seg(cum, s)
+	var seg := cum[i + 1] - cum[i]
+	return lerpf(pts[i].y, pts[i + 1].y, clampf((s - cum[i]) / seg, 0.0, 1.0) if seg > 1e-6 else 0.0)
+
+
+## Corners cut twice (Chaikin), ends kept, so a walker's side offset does not jump at a bend.
+static func smooth(pts: PackedVector3Array) -> PackedVector3Array:
+	var cur := pts
+	for pass_n in 2:
+		if cur.size() < 3:
+			break
+		var out := PackedVector3Array([cur[0]])
+		for i in cur.size() - 1:
+			var a := cur[i]
+			var b := cur[i + 1]
+			if i > 0:
+				out.append(a.lerp(b, 0.25))
+			if i < cur.size() - 2:
+				out.append(a.lerp(b, 0.75))
+		out.append(cur[cur.size() - 1])
+		cur = out
+	return cur
+
+
+## Joins every path end to the other path ends within `tol` metres of it, and an end that meets no end to the line
+## of a path it lies on (a side walk that meets a main one: {path, end -1, s}). A joined end is no portal.
+func link(tol := 1.5) -> void:
+	for a in paths.size():
+		for ea in 2:
+			var pa := end_point(a, ea)
+			for b in paths.size():
+				for eb in 2:
+					if a == b:
+						continue
+					var pb := end_point(b, eb)
+					if Vector2(pa.x - pb.x, pa.z - pb.z).length() <= tol:
+						(paths[a].ends[ea] as Array).append({"path": b, "end": eb, "s": 0.0})
+						paths[a].open[ea] = false
+			if not (paths[a].ends[ea] as Array).is_empty():
+				continue
+			for b in paths.size():
+				if a == b:
+					continue
+				var at := project(b, pa.x, pa.z)
+				if float(at.d_end) <= 0.0 and absf(float(at.lat)) <= float(paths[b].half) + tol:
+					(paths[a].ends[ea] as Array).append({"path": b, "end": -1, "s": float(at.s)})
+					paths[a].open[ea] = false
+					break
+
+
+func end_point(path: int, end: int) -> Vector3:
+	var pts: PackedVector3Array = paths[path].pts
+	return pts[0] if end == 0 else pts[pts.size() - 1]
+
+
+## The lateral offsets of a path's grid lines, left positive.
+func lat_of(path: int, j: int) -> float:
+	return (float(j) - float(int(paths[path].nl) - 1) * 0.5) * GRID_L
+
+
+func cell(path: int, s: float, lat: float) -> int:
+	var nl := _nl[path]
+	var i := clampi(roundi(s / GRID_S), 0, _ns[path] - 1)
+	var j := clampi(roundi(lat / GRID_L + float(nl - 1) * 0.5), 0, nl - 1)
+	return i * nl + j
+
+
+func set_cell(path: int, i: int, j: int, free: bool, y: float) -> void:
+	var p: Dictionary = paths[path]
+	var k := i * _nl[path] + j
+	var f := _free[path]
+	f[k] = 1 if free else 0
+	_free[path] = f
+	p.free = f
+	var ys := _ys[path]
+	ys[k] = y
+	_ys[path] = ys
+	p.ys = ys
+
+
+## Marks (add true) or clears a standing body of radius `r` at world (x, z) in every path it touches.
+func mark(x: float, z: float, r: float, add: bool) -> void:
+	for pi in paths.size():
+		var p: Dictionary = paths[pi]
+		var at := project(pi, x, z)
+		if absf(float(at.lat)) > float(p.half) + r or float(at.d_end) > r:
+			continue
+		var occ: PackedByteArray = p.occ
+		var nl := int(p.nl)
+		var i0 := maxi(0, floori((float(at.s) - r) / GRID_S))
+		var i1 := mini(int(p.ns) - 1, ceili((float(at.s) + r) / GRID_S))
+		for i in range(i0, i1 + 1):
+			for j in nl:
+				if Vector2(float(i) * GRID_S - float(at.s), lat_of(pi, j) - float(at.lat)).length() <= r:
+					var k := i * nl + j
+					occ[k] = clampi(int(occ[k]) + (1 if add else -1), 0, 255)
+		p.occ = occ
+		_occ[pi] = occ
+
+
+func is_free(path: int, s: float, lat: float) -> bool:
+	var k := cell(path, s, lat)
+	return _free[path][k] == 1 and _occ[path][k] == 0
+
+
+## The world point of (s, lat) on a path; y is the grid's ground there.
+func point(path: int, s: float, lat: float) -> Vector3:
+	var pts := _pts[path]
+	var cum := _cum[path]
+	var i := _seg(cum, s)
+	var a := pts[i]
+	var b := pts[i + 1]
+	var seg := cum[i + 1] - cum[i]
+	var f := clampf((s - cum[i]) / seg, 0.0, 1.0) if seg > 1e-6 else 0.0
+	var d := Vector2(b.x - a.x, b.z - a.z)
+	d = d / seg if seg > 1e-6 else Vector2(0, -1)
+	# left of the direction of travel (east +X, north -Z: left of north is west)
+	var c := a.lerp(b, f)
+	return Vector3(c.x + d.y * lat, _ys[path][cell(path, s, lat)], c.z - d.x * lat)
+
+
+static func _seg(cum: PackedFloat32Array, s: float) -> int:
+	var lo := 0
+	var hi := cum.size() - 2
+	while lo < hi:
+		var mid := (lo + hi + 1) / 2
+		if cum[mid] <= s:
+			lo = mid
+		else:
+			hi = mid - 1
+	return lo
+
+
+## The compass heading of a path at s, walking toward its end (dir 1) or its start (-1).
+func heading(path: int, s: float, dir: float) -> float:
+	var p: Dictionary = paths[path]
+	var pts: PackedVector3Array = p.pts
+	var i := _seg(p.cum, s)
+	var d := Vector2(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z) * dir
+	return atan2(d.x, -d.y)
+
+
+## (x, z) in a path's frame: {s, lat, d_end (how far past an end, 0 inside)}.
+func project(path: int, x: float, z: float) -> Dictionary:
+	var p: Dictionary = paths[path]
+	var pts: PackedVector3Array = p.pts
+	var cum: PackedFloat32Array = p.cum
+	var at := Vector2(x, z)
+	var best := INF
+	var out := {"s": 0.0, "lat": 0.0, "d_end": 0.0}
+	for i in pts.size() - 1:
+		var a := Vector2(pts[i].x, pts[i].z)
+		var ab := Vector2(pts[i + 1].x, pts[i + 1].z) - a
+		var l2 := ab.length_squared()
+		if l2 < 1e-9:
+			continue
+		var t := (at - a).dot(ab) / l2
+		var f := clampf(t, 0.0, 1.0)
+		var q := a + ab * f
+		var d := at.distance_to(q)
+		if d < best:
+			best = d
+			var n := ab.normalized()
+			var side := (at - q).dot(Vector2(n.y, -n.x))
+			var past := 0.0
+			if i == 0 and t < 0.0:
+				past = -t * sqrt(l2)
+			elif i == pts.size() - 2 and t > 1.0:
+				past = (t - 1.0) * sqrt(l2)
+			out = {"s": cum[i] + sqrt(l2) * f, "lat": side, "d_end": past}
+	return out

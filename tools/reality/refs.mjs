@@ -16,6 +16,11 @@ const FREE = /^(CC BY|CC0|CC-BY|Public domain|PD|CC BY-SA|Attribution|GODL)/i;
 
 /** Commons search words per catalog id (the real thing, in Delhi or the closest Indian city). */
 export const QUERIES = {
+  // P2-162: the crowd stand-ins and the street animals (people as they dress on a Delhi street today)
+  crowd_man_a: { cats: ['People of Delhi', 'Chandni Chowk'], q: ['Chandni Chowk street people 2023', 'Delhi market crowd men 2022'], must: 'delhi|chandni|chowk' },
+  crowd_woman_a: { cats: ['Women of Delhi', 'Chandni Chowk'], q: ['Delhi market women shopping 2023', 'Chandni Chowk women street'], must: 'delhi|chandni|chowk' },
+  animal_pigeon: { cats: ['Columba livia in Delhi', 'Columba livia in India'], q: ['pigeons Delhi'], must: 'pigeon|columba' },
+  animal_street_dog: { cats: ['Stray dogs in Delhi', 'Indian pariah dog'], q: ['street dog Delhi sleeping'], must: 'dog' },
   plot_bins: { cats: ['Waste containers in India'], q: ['dustbin Delhi street', 'garbage bin India street'], must: 'bin|waste|garbage|dust|trash|litter' },
   plot_booth: { cats: ['Kiosks in India'], q: ['parking booth India', 'parking attendant booth', 'toll booth India'], must: 'booth|kiosk|cabin|parking|toll' },
   plot_guard_hut: { cats: ['Sentry boxes'], q: ['security cabin India', 'guard post India gate'], must: 'india|delhi|mumbai|kolkata|bangalore|bengaluru|chennai|hyderabad|indian' },

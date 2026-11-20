@@ -39,6 +39,7 @@ const Traffic := preload("res://ai/traffic.gd")
 const Gps := preload("res://ui/gps.gd")
 const FlyPlaces := preload("res://world/fly_places.gd")
 const LaneRouter := preload("res://ai/lane_router.gd")
+const LifeSystems := preload("res://world/life_systems.gd")
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
 ## The kit landmarks within this distance of the start are built before the game says ready (no hero pops in).
 const LANDMARK_READY_M := 1800.0
@@ -166,6 +167,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	if infra != null and build_landmarks:
 		Infra.skyline(self, index.infra_skyline, landmarks.haze)
 	_lane_systems(dir)
+	LifeSystems.attach(self)
 	return true
 
 

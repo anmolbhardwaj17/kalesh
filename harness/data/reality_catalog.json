@@ -3,7 +3,7 @@
   "generated": "2026-11-19",
   "bakeHash": "0932356cbbb889",
   "tiles": 389,
-  "count": 243,
+  "count": 247,
   "kinds": {
     "street_prop": 45,
     "plot_edge": 11,
@@ -17,7 +17,7 @@
     "road_furniture": 6,
     "vegetation": 17,
     "landmark": 11,
-    "character": 3
+    "character": 7
   },
   "entries": [
     {
@@ -9262,6 +9262,108 @@
         "count": 0,
         "areas": {},
         "tiles": 0
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_man_a",
+      "name": "Crowd person: man_a (stand-in mannequin)",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"man_a\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "crowd_woman_a",
+      "name": "Crowd person: woman_a (stand-in mannequin)",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/data/people/bodies.json",
+          "line": 1,
+          "symbol": "body \"woman_a\""
+        },
+        {
+          "file": "game/characters/crowd/crowd_bodies.gd",
+          "line": 1,
+          "symbol": "CrowdBodies"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/people.gd), looks of game/data/people/looks.json"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "animal_pigeon",
+      "name": "Street animal: pigeon (stand-in)",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/ai/street_animals.gd",
+          "line": 1,
+          "symbol": "pigeon_mesh"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/street_animals.gd)"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "animal_street_dog",
+      "name": "Street animal: street dog (stand-in)",
+      "kind": "character",
+      "defs": [
+        {
+          "file": "game/ai/street_animals.gd",
+          "line": 1,
+          "symbol": "dog_mesh"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "people zones (game/ai/street_animals.gd)"
       },
       "visibility": 0,
       "sweep": false,

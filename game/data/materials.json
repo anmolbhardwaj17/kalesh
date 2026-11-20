@@ -162,6 +162,8 @@
     "res://render/shaders/sky_b.gdshader": "the sky",
     "res://render/shaders/surface.gdshader": "the first stylised look, kept for the style switch (--style=stylised), not the game's look",
     "res://debug/reel_draw.gdshader": "the reel rig's 2D draw",
-    "res://debug/ballast.gdshader": "the GPU ballast of the perf probes"
+    "res://debug/ballast.gdshader": "the GPU ballast of the perf probes",
+    "res://characters/crowd/crowd_body.gdshader": "the street's people (P2-162): bodies skinned from a bone texture, clothes from the look texture",
+    "res://ai/animal.gdshader": "the street's pigeons and dogs (P2-162), stand-in meshes"
   }
 }

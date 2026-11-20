@@ -27,6 +27,7 @@ target web: serves the build folder, public/ first for new assets)
   --keys "KeyW:1500 Space Enter"             web: raw keyboard: key[:holdMs] (godot: use --input)
   --eval "<js expression>"                   run in the page (several: separate with ';;')
   --script harness/verify/scripts/x.js       a page-side script (async function body, returns {ok, reason, log}); may call await window.__shot(name)
+  --params '{"shots":true}'                 with --script: its window.__scriptParams (JSON), as a scenario step's params
   --frames 4 --every 500  a sequence of shots (animation checks)
   --out name              file name (default shot_<time>) -> harness/reports/shots/<name>.png
   --size 1280x720 | --headed | --dpr 2     (--headed and --dpr: web only)
@@ -79,7 +80,7 @@ async function main() {
       }
       if (args.hud === 'off') await step({ call: 'hud', args: [false] });
       if (str(args.script)) {
-        const r = await step({ script: str(args.script), timeout: Number(args.scriptTimeout || 180000) });
+        const r = await step({ script: str(args.script), timeout: Number(args.scriptTimeout || 180000), ...(str(args.params) ? { params: JSON.parse(str(args.params)) } : {}) });
         console.log(`script ${args.script}: ${r.ok ? 'ok' : 'FAIL ' + r.error}${r.value?.log ? '\n' + r.value.log.join('\n') : ''}`);
       }
       if (str(args.eval)) for (const e of str(args.eval).split(';;')) await step({ eval: e });

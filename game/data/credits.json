@@ -93,6 +93,134 @@
       "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
       "source": "https://sketchfab.com/3d-models/ambulance-1061168f9ec345db81cffb81c17f3649",
       "since": "P2-054"
+    },
+    {
+      "id": "snd_freesound_516655",
+      "text": "Sound \"-39 SE 4ch DELHI ATMO street traffic horns walk hindu voices bazaar.wav\" by SoundEnsemble (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/SoundEnsemble/sounds/516655/",
+      "since": "P2-162",
+      "note": "files: amb_crowd_market.ogg"
+    },
+    {
+      "id": "snd_freesound_516661",
+      "text": "Sound \"-55 SE 4CH WALK DELHI sunday at India gate & fields around.wav\" by SoundEnsemble (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/SoundEnsemble/sounds/516661/",
+      "since": "P2-162",
+      "note": "files: amb_crowd_plaza.ogg"
+    },
+    {
+      "id": "snd_freesound_386004",
+      "text": "Sound \"Allahabad_Traffic.aif\" by bashrambali (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/bashrambali/sounds/386004/",
+      "since": "P2-162",
+      "note": "files: amb_traffic_road.ogg"
+    },
+    {
+      "id": "snd_freesound_509932",
+      "text": "Sound \"-20 SE 4ch DELHI ATMO busy city at night from far distance, horns.wav\" by SoundEnsemble (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/SoundEnsemble/sounds/509932/",
+      "since": "P2-162",
+      "note": "files: amb_night_city.ogg"
+    },
+    {
+      "id": "snd_freesound_208698",
+      "text": "Sound \"Lodi garden birds.wav\" by sanjibar61 (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/sanjibar61/sounds/208698/",
+      "since": "P2-162",
+      "note": "files: amb_birds_day.ogg"
+    },
+    {
+      "id": "snd_freesound_563346",
+      "text": "Sound \"BEEP BEEP.mp3\" by Anzbot (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/Anzbot/sounds/563346/",
+      "since": "P2-162",
+      "note": "files: horn_auto_1.ogg, horn_auto_2.ogg"
+    },
+    {
+      "id": "snd_freesound_378336",
+      "text": "Sound \"13FMikovaA_jawa klakson.wav\" by 13FPanska_Mikova_Adela (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/13FPanska_Mikova_Adela/sounds/378336/",
+      "since": "P2-162",
+      "note": "files: horn_bike_1.ogg"
+    },
+    {
+      "id": "snd_freesound_378351",
+      "text": "Sound \"13FMikovaA_simson klakson.wav\" by 13FPanska_Mikova_Adela (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/13FPanska_Mikova_Adela/sounds/378351/",
+      "since": "P2-162",
+      "note": "files: horn_bike_2.ogg"
+    },
+    {
+      "id": "snd_freesound_451321",
+      "text": "Sound \"auto horn honk real nice clean slight street echo India.flac\" by kyles (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/kyles/sounds/451321/",
+      "since": "P2-162",
+      "note": "files: horn_car_1.ogg"
+    },
+    {
+      "id": "snd_freesound_451320",
+      "text": "Sound \"auto horn honk real nice and throaty motorcycle pass medium speed deep India.flac\" by kyles (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/kyles/sounds/451320/",
+      "since": "P2-162",
+      "note": "files: horn_car_2.ogg"
+    },
+    {
+      "id": "snd_freesound_513741",
+      "text": "Sound \"Truck Horn\" by danlucaz (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/danlucaz/sounds/513741/",
+      "since": "P2-162",
+      "note": "files: horn_bus_1.ogg"
+    },
+    {
+      "id": "snd_commons_rotating_bicycle_bell_wav",
+      "text": "Sound \"File:Rotating-bicycle-bell.wav\" by AntumDeluge (Wikimedia Commons), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://commons.wikimedia.org/wiki/File:Rotating-bicycle-bell.wav",
+      "since": "P2-162",
+      "note": "files: bell_cycle_1.ogg"
+    },
+    {
+      "id": "snd_commons_bicycle_bell_1_wav",
+      "text": "Sound \"File:Bicycle-bell-1.wav\" by Soundscape_Leuphana (Wikimedia Commons), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://commons.wikimedia.org/wiki/File:Bicycle-bell-1.wav",
+      "since": "P2-162",
+      "note": "files: bell_cycle_2.ogg"
+    },
+    {
+      "id": "snd_freesound_450730",
+      "text": "Sound \"Kolkata market_ppl selling cloths_CsG.wav\" by csaszi (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/csaszi/sounds/450730/",
+      "since": "P2-162",
+      "note": "files: call_vendor_1.ogg, call_vendor_2.ogg, call_vendor_3.ogg"
+    },
+    {
+      "id": "snd_freesound_528250",
+      "text": "Sound \"pigeons_fly away_ wing flaps_CsG\" by csaszi (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/csaszi/sounds/528250/",
+      "since": "P2-162",
+      "note": "files: pigeon_wings_1.ogg"
+    },
+    {
+      "id": "snd_freesound_792440",
+      "text": "Sound \"Thuir Distant dog bark - 2025 03 14 00h01 - XY H2N\" by Sadiquecat (freesound.org), changed: cut, levelled, looped or made mono; a placeholder until the game's own sound is made",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "source": "https://freesound.org/people/Sadiquecat/sounds/792440/",
+      "since": "P2-162",
+      "note": "files: dog_bark_far_1.ogg"
     }
   ]
 }
