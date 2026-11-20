@@ -4341,10 +4341,16 @@
       "id": "wall_fort_fence",
       "task": "P2-275",
       "date": "2026-11-20",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder P2-275 round 2",
-      "commit": "b7e7da7f",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-275 065f2b9",
+      "commit": "065f2b9",
+      "source": {
+        "report": "harness/data/critic/P2-275/2026-11-20.json",
+        "role": "verifier",
+        "task": "P2-275",
+        "commit": "065f2b9"
+      },
       "sheet": "harness/reports/reality/wall_fort_fence.jpg",
       "refs": [],
       "scores": {
@@ -4353,16 +4359,26 @@
         "material": 6,
         "wear": 6,
         "detail": 6,
-        "mounting": 8,
+        "mounting": 7,
         "light": 7,
-        "game": 7
+        "game": 8
+      },
+      "why": {
+        "shape": "iron fence on a red plinth, right proportions and continuous (fe_fence_walk",
+        "size": "about 1.6 m fence on a 0.5 m plinth",
+        "material": "plinth is a flat red with blotches; the audit still lists lib_kit_masonry flat (near detail 0.004) at pd01c_median_walk",
+        "wear": "repaint patches are mild, no rust or dust at the foot",
+        "detail": "plain square bar tops, thick posts, no finials or rail brackets (fe_fence_close",
+        "mounting": "sits on the plinth; small joint gaps between plinth blocks",
+        "light": "reads right in day light",
+        "game": "marks the fort edge for the player"
       },
       "average": 6.88,
       "meets": false,
       "pass": false,
-      "notes": "Round 2: dry trodden earth behind it now (Street View 06), plinth in 1.3 m repaint patches with an uneven splashed foot and rust runs under the posts. Still: kit_masonry reads flat in the audit (near detail 0.004), coping plain, bars a shader panel.",
+      "notes": "the fence reads as the Street View 06 fence from the walk; close range it is clean and flat",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-20",
@@ -4380,6 +4396,23 @@
             "light": 7,
             "game": 7
           }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder P2-275 round 2",
+          "average": 6.88,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 6,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 8,
+            "light": 7,
+            "game": 7
+          }
         }
       ]
     },
@@ -4387,28 +4420,44 @@
       "id": "lm_jain_temple",
       "task": "P2-275",
       "date": "2026-11-20",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder P2-275 round 2",
-      "commit": "b7e7da7f",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-275 065f2b9",
+      "commit": "065f2b9",
+      "source": {
+        "report": "harness/data/critic/P2-275/2026-11-20.json",
+        "role": "verifier",
+        "task": "P2-275",
+        "commit": "065f2b9"
+      },
       "sheet": "harness/reports/reality/lm_jain_temple.jpg",
       "refs": [],
       "scores": {
-        "shape": 7,
+        "shape": 6,
         "size": 7,
         "material": 6,
         "wear": 5,
         "detail": 6,
-        "mounting": 8,
+        "mounting": 7,
         "light": 7,
         "game": 7
       },
-      "average": 6.63,
+      "why": {
+        "shape": "two storey arched hall with twin red spires, flat front, empty black arch voids (fe_mandir_close",
+        "size": "arches and plinth are in scale",
+        "material": "kit_stone is flat in the audit (0.0057 at pd01c_chowk_walk, share 0.21",
+        "wear": "no soot, damp or fading on a 2.5 m wall",
+        "detail": "no event arch, no jali, door voids are plain dark",
+        "mounting": "red railing on its plinth and steps sit on the ground",
+        "light": "reads fine in day light",
+        "game": "a clear landmark at the Chowk end"
+      },
+      "average": 6.38,
       "meets": false,
       "pass": false,
-      "notes": "Round 2: the map building is off its court, red railing on its plinth with piers and parked cars inside (Street View 02), chamfered corners and bevelled plinth and parapet, taller twin shikharas. Still: walls read flat in the audit (kit_stone 0.004 to 0.005), no event arch at the gate, spires simpler than the real ones.",
+      "notes": "red, with a railing and parked cars as in Street View 02; the close face is still a clean repeated block texture",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-20",
@@ -4418,6 +4467,23 @@
           "pass": false,
           "scores": {
             "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 8,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder P2-275 round 2",
+          "average": 6.63,
+          "pass": false,
+          "scores": {
+            "shape": 7,
             "size": 7,
             "material": 6,
             "wear": 5,
