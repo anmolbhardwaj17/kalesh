@@ -29,7 +29,7 @@ const RANGES := {
 const FADE := 0.1
 ## Wear (the look's grime mask) per recipe, from the area sheets: the Red Fort's soot-darkened walls, India Gate kept
 ## clean (STYLE_BIBLE.md "Landmark tiers").
-const WEAR := {"red_fort": 0.35, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08}
+const WEAR := {"red_fort": 0.35, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4}
 ## Parts whose level 0 gets the night uplight of the look (its decorate() lights meshes named Landmark_*).
 const LIT := ["gate", "gate0", "gate1", "masjid", "canopy"]
 ## Far landmarks of the backdrop that are floodlit at night (their silhouettes keep a warm wash, P2-106).

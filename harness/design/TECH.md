@@ -179,6 +179,7 @@ Built in P1-019 (`game/world/streaming/`, `game/world/systems/`, `game/world/wor
 
 - Navmesh polygons come from the bake (footpaths, crossings, plazas, shared lanes), one region per tile joined at the edges. Ambient pedestrians follow the footpath graph; fighters and police on foot use the navmesh. A Recast bake in the game is only a fallback for odd places.
 - Crowd: skinned with an AnimationTree within about 25 m (cap 40), baked vertex animation in a MultiMesh from 25 to 120 m, nobody beyond. 30 to 60 agents in the slice, 120 at release. Re-measure with the real rig.
+- Built in P2-162 (the golden street, docs/ARCHITECTURE.md "People (P2-162)"): the first people. Every person is an instance of a MultiMesh of its body, skinned in the shader from a texture of bone matrices baked per body by `tools/characters/crowd_build.mjs`, so near and far people share one pose source and a level change cannot pop; clothes are a row of a look texture. Measured against the two tier wording above (CPU skinned near, vertex animated far) it costs no skeleton on the CPU and less memory; P3-027 adds CPU skinned bodies only for people who must react. A new character model is a row of `game/data/people/bodies.json`. Walkers follow hand drawn footpath strips of `game/data/people/zones.json` until the nav export puts the footpath graph in the tiles.
 - Animation: Quaternius Universal Animation Library 1 and 2 (CC0), retargeted to one humanoid profile. Missing moves (auto driver seat, lathi) are art requests with stand-ins. Built in P1-023 (docs/ARCHITECTURE.md "Humanoid (P1-023)"): Godot's SkeletonProfileHumanoid through the import bone map `game/characters/rig/ual_bone_map.tres`, so any later humanoid model imported with the same profile plays the same clips; art requests `model_anim_auto_seat`, `model_anim_scooter_ride`, `model_anim_vault`, `model_lead_bittu`, `model_lead_meera`, `model_lead_danny`.
 
 ### Story runtime (CS2, DG1, LIP2 then LIP1, FC2, SB1, SK1)
@@ -207,7 +208,7 @@ Assets are referenced by id (delivered images: `game/core/asset_images.gd`, P2-0
 
 ### Audio
 
-Godot audio buses: Master, Music, Dialogue, SFX, Ambience, UI. Dialogue ducks Music and Ambience. Placeholders: the four CC0 sounds kept from the old game (decisions.md), then requests through the dashboard.
+Godot audio buses: Master, Music, Dialogue, SFX, Ambience, UI. Dialogue ducks Music and Ambience. Placeholders: the four CC0 sounds kept from the old game (decisions.md), then requests through the dashboard. Built in P2-162: the ambient bed (`game/audio/ambience.gd`, docs/ARCHITECTURE.md "Ambient sound (P2-162)"): area beds as layer mixes per light, crossfaded across a line, one-shots by rate, on the bus Ambience (made at run time until P3-039 brings the saved bus layout); a `--verify` run mutes the Master bus.
 
 ### Debug hooks
 

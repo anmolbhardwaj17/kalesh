@@ -33,6 +33,8 @@ export interface PlaceFootprint {
   height: number | null;
   levels: number | null;
   tags: Readonly<Record<string, string>>;
+  /** Where the footprint comes from ("osm", "overture:google", "overture:microsoft", ...), when the bake knows it. */
+  source?: string;
 }
 
 export interface PlaceArea {
@@ -99,6 +101,8 @@ export interface GroundPiece {
   depth?: number;
   /** The ground material: pad, forecourt, lawn, wallbase or moat. */
   material: string;
+  /** A paved forecourt that stands a kerb over the carriageway it meets (P2-275: a fort precinct's flags). */
+  kerb?: boolean;
 }
 
 export interface Surround {
@@ -671,7 +675,9 @@ export function placeLandmarks(input: PlaceInput): PlaceResult {
             if (size > 0) surroundings.push({ kind: 'moat', source: 'rule', ref: e.footprint?.ref ?? '', size: r1(size), note: `a band ${mw} m wide, ${gap} m outside the wall, on the front half (edit: ${String(e.extent?.['moat_source'] ?? 'extent')})` });
           }
         }
-        ground.push({ landmark: e.id, cls: 'forecourt', ring: zr, material: style.forecourt });
+        // a fort precinct's paved grounds meet the road at a kerb, never flush (P2-275, the Lahori Gate approach)
+        const kerb = style.forecourt === 'forecourt' && style.archetype === 'heritage_fort_precinct';
+        ground.push({ landmark: e.id, cls: 'forecourt', ring: zr, material: style.forecourt, ...(kerb ? { kerb } : {}) });
         surroundings.push({ kind: 'forecourt', source: 'rule', ref: `the grounds of the site (${style.paving}; area ${style.archetype})`, size: zone.areaM2 });
       }
       // what the map draws in the zone: lawns, water, walls and fences

@@ -1703,3 +1703,27 @@ By: builder P2-013.
 Decision: (1) a recipe class may name `fill` entries: after the class's own kinds are calibrated, smaller kinds that fit (a hand cart or tea stall where a tarp stall finds no room, water barricades and cones where a plot barricade does not fit) make up the class's shortfall in its area, and a class more than 8 percent over its target is trimmed back by a seeded draw. (2) Dense kinds (bollards) are laid in groups of 3 to 7 with a longer gap between groups, and every kind may keep a `gap` to its own kind. (3) The rest of the redeveloped Chandni Chowk (x -0.66 to 0.6 km) is the ring `cc_main` with the Chowk's blueprint numbers plus hand carts, so its bollards, planters, jaali, heritage lamps and kiosks run the whole street, not only the golden 104 m. (4) The game picks a prop's level per 8 m cell by camera distance (dressing.gd tick), not by the MultiMesh visibility range.
 Why: the verifier of round 1 found 7 areas over 15 percent short (stalls and plot barricades do not fit narrow footpaths), a clump of Chowk bollards where two edges meet, rows of bollards on the real street, the Chowk west of the golden street bare at night, and a stall drawn with its far level at 2 m (a MultiMesh's range is measured to the middle of the whole tile). Real Chowk bollards stand in long lines; groups keep them in lines with breaks so the owner's no fixed-step rows rule (S17) holds.
 By: builder P2-013.
+## 2026-11-20: Machine-learned footprints on a fort's open ground are not built (P2-275)
+Decision: a fort's parts outside its wall beyond the outwork reach (70 m) that come only from imagery models (Overture sources google, microsoft, esri, with no height, levels, class or name) stay taken by the landmark zone but are not built (`kit.ts machineOnly`, `onOpenGround`). A building the map knows there is a low lodge in the fort's stone. 49 such footprints on the Lal Qila ground were drawn as 12 m red boxes 3.3 m from the east walk.
+Why: the satellite and the layout study (red_fort_surroundings "Open space and trees") show open earth, trees and the seasonal fair; the plan fact pd01_fort_side_open says no building; the fair is event decor only. Taken parts keep LM-01 (no plain building in a zone) true.
+By: builder P2-275.
+
+## 2026-11-20: A fort precinct's paved grounds meet the road at a kerb (P2-275)
+Decision: a site's forecourt in a `heritage_fort_precinct` area is a kerbed ground piece: the terrain lifts it 15 cm where it meets a carriageway-level face and closes the step with an upright kerb face (tile material `wallbase`); where it meets a footpath it stays at the walk's level. A mesh-only change: no road line, lane, height or access moves.
+Why: the Lahori Gate flags met Netaji Subhash Marg flush (12 flush findings of golden_pd01_audit); kerbs are 15 to 20 cm (WORLD_LOGIC.md real scale).
+By: builder P2-275.
+
+## 2026-11-20: The Jain Lal Mandir is a kit recipe in red (P2-275)
+Decision: registry id sri_digambar_lal_jain_temple_way_265824666 is built by the recipe `jain_temple` (red walls on a darker plinth, two storeys, fronts on every side within 45 m of a street, the gate on the nearest, shikharas and the Jain flag); its parking court is cleared by a blueprint clear ring and fenced by a pinned red railing on its plinth (plot_edges.json `walls`).
+Why: golden plot M6 and Street View 02 (October 2025): a red temple with shikharas behind a red railing; it was a beige 13 m box 2 m from the Chowk. A place of worship: built with care (respect rule).
+By: builder P2-275.
+
+## 2026-11-20: Fixed view pd01_fortside_to_market moved to 1340.6, -4229.8 (P2-275)
+Decision: the camera moves 1.5 m west and 3 m south, same heading and height, in views.js, people.js, benchmark.json, shimmer_views.json, scenarios.json and GOLDEN_STREET.md.
+Why: a pole stood 1 m in front of the old point, and the new fort fence (plot F3) runs through it.
+By: builder P2-275.
+
+## 2026-11-20: The Lal Quila metro entry is clad in the fort's stone (P2-275)
+Decision: OSM way/1377351523 (building=transportation, 2 levels) on the Lal Qila ground is a lodge of the fort kit: red sandstone on a plinth, chhajja band, small kanguras, cusped arch bays, at its own height.
+Why: a best guess, to be checked with a dated photo: the walled city's heritage metro entries are dressed in red sandstone; OSM tags it white cement block, which may be generic.
+By: builder P2-275.

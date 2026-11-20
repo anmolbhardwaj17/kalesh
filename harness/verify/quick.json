@@ -24,6 +24,42 @@
       ]
     },
     {
+      "path": "game/data/audio/",
+      "scenarios": [
+        "golden_pd01_people"
+      ]
+    },
+    {
+      "path": "game/audio/",
+      "scenarios": [
+        "golden_pd01_people"
+      ]
+    },
+    {
+      "path": "game/data/people/",
+      "scenarios": [
+        "golden_pd01_people"
+      ]
+    },
+    {
+      "path": "game/characters/crowd/",
+      "scenarios": [
+        "golden_pd01_people"
+      ]
+    },
+    {
+      "path": "game/ai/street_animals.gd",
+      "scenarios": [
+        "golden_pd01_people"
+      ]
+    },
+    {
+      "path": "game/ai/people",
+      "scenarios": [
+        "golden_pd01_people"
+      ]
+    },
+    {
       "path": "game/scenes/props/",
       "scenarios": [
         "props_material_audit"

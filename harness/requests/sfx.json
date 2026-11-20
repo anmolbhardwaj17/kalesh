@@ -324,6 +324,71 @@
       ],
       "priority": 3,
       "created": "2026-11-20T00:15:11.200Z"
+    },
+    {
+      "id": "sfx_horn_bike",
+      "desc": "motorbike or scooter horn, Delhi: one or two sharp taps, thin and nasal, dry",
+      "prompt": null,
+      "duration_s": 0.7,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "chandni_chowk_main"
+      ],
+      "priority": 3,
+      "created": "2026-11-20T00:50:57.692Z"
+    },
+    {
+      "id": "sfx_bell_cycle",
+      "desc": "cycle rickshaw bell: two or three quick rings of a thumb bell, dry",
+      "prompt": null,
+      "duration_s": 1.2,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "chandni_chowk_main"
+      ],
+      "priority": 3,
+      "created": "2026-11-20T00:50:57.899Z"
+    },
+    {
+      "id": "sfx_call_vendor",
+      "desc": "a market vendor's call from a little way off in an old Delhi bazaar, Hindi, calling out goods and a price, an original performance (never a copy of a real person's voice), no music",
+      "prompt": null,
+      "duration_s": 3,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "chandni_chowk_main"
+      ],
+      "priority": 2,
+      "created": "2026-11-20T00:50:57.962Z"
+    },
+    {
+      "id": "sfx_pigeon_wings",
+      "desc": "a small flock of pigeons taking off from stone paving: wing claps and flutter, no voices",
+      "prompt": null,
+      "duration_s": 3,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "red_fort_surroundings"
+      ],
+      "priority": 3,
+      "created": "2026-11-20T00:50:58.036Z"
+    },
+    {
+      "id": "sfx_dog_bark_far",
+      "desc": "a street dog barking two or three times far off at night in a quiet city, some echo off buildings",
+      "prompt": null,
+      "duration_s": 2,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "chandni_chowk_main"
+      ],
+      "priority": 3,
+      "created": "2026-11-20T00:50:58.100Z"
     }
   ]
 }

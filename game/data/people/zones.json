@@ -1,0 +1,1297 @@
+{
+ "_doc": "People zones (P2-162, game/ai/people.gd; the seed of the P3 crowds, which will lay people over the city from the life schedule and the nav export). A zone is a piece of the map with people in it: it wakes when the camera is within activate_m of centre_km and its ground is attached, and sleeps beyond sleep_m. Points are game km of final_network.json (x east, y north; world metres = km x 1000 plus the tile index offset). paths: strips of footpath people walk (pts_km the centre line, half the walkable half width in metres, n the walkers by day; dusk and night when they differ from n times 1.2 and n times night_share; tags the roles its walkers draw looks for; door true: walkers may leave at its open ends in view). A path end within join_m of another path's end, or of its line, joins it; an end that joins nothing is a portal where walkers leave and arrive, out of sight. stands: groups of standing people inside ring_km or along line_km (n by day, dusk, night; groups the sizes drawn; poses the weights for people alone: idle, phone, wait, hail, lean; face_km where people alone look; tags, sex and female_share who they are; gap metres between people on a line). spots: one anchored person (at_km, face_km or heading in degrees, pose, tags, sex, when the lights it is there in); a sit spot needs a real seat 0.3 to 0.62 m high there or it is left out. Nothing here places a person blindly: every path cell, stand slot and spot is asked of the world when the zone wakes (colliders, placed things and trees, live lanes: game/ai/people_scan.gd) and a place that is taken is skipped, so new street dressing never ends up inside a person. The paths were drawn from the stand-on plan (tools/people/survey_map.mjs). animals (game/ai/street_animals.gd): pigeons in flocks inside ring_km and dogs asleep at points_km, n by light (row 12). Counts: GOLDEN_STREET.md section 6 rows 10 and 11. Respect rule: nobody stands at the temple fronts as decoration, nobody sleeps on the street as a prop.",
+ "version": 1,
+ "zones": {
+  "pd01": {
+   "name": "Netaji Subhash Marg at the Red Fort crossing, the mouth of Chandni Chowk and the Lahori Gate forecourt (PD-01, the golden street)",
+   "centre_km": [
+    0.705,
+    4.715
+   ],
+   "activate_m": 330,
+   "sleep_m": 560,
+   "seed": 162,
+   "join_m": 1.5,
+   "night_share": 0.08,
+   "female_share": 0.34,
+   "bounds_km": [
+    [
+     0.598,
+     4.615
+    ],
+    [
+     0.822,
+     4.81
+    ]
+   ],
+   "corridor_km": [
+    [
+     0.66,
+     4.62
+    ],
+    [
+     0.74,
+     4.62
+    ],
+    [
+     0.74,
+     4.8
+    ],
+    [
+     0.66,
+     4.8
+    ]
+   ],
+   "views": {
+    "market": [
+     "pd01_market_fp_n",
+     "pd01_market_fp_s",
+     "pd01_fortside_to_market"
+    ],
+    "chowk": [
+     "pd01_crossing_chowk",
+     "pd01_chowk_mouth_w",
+     "pd01_chowk_to_fort"
+    ],
+    "forecourt": [
+     "pd01_to_lahori"
+    ],
+    "stand": [
+     "pd01_stand"
+    ]
+   },
+   "paths": [
+    {
+     "id": "kerb_w",
+     "what": "the footpath along the northbound kerb, market side",
+     "pts_km": [
+      [
+       0.6829,
+       4.632
+      ],
+      [
+       0.686,
+       4.65
+      ],
+      [
+       0.6895,
+       4.67
+      ],
+      [
+       0.693,
+       4.69
+      ],
+      [
+       0.6965,
+       4.71
+      ],
+      [
+       0.7,
+       4.73
+      ],
+      [
+       0.7035,
+       4.75
+      ],
+      [
+       0.7058,
+       4.763
+      ]
+     ],
+     "half": 0.95,
+     "n": 12,
+     "night": 3,
+     "tags": [
+      "shopper",
+      "office",
+      "porter"
+     ]
+    },
+    {
+     "id": "fronts",
+     "what": "in front of the Old Lajpat Rai Market shops, west of the service lane",
+     "pts_km": [
+      [
+       0.6708,
+       4.636
+      ],
+      [
+       0.6715,
+       4.65
+      ],
+      [
+       0.6725,
+       4.66
+      ],
+      [
+       0.673,
+       4.67
+      ],
+      [
+       0.6737,
+       4.68
+      ],
+      [
+       0.6742,
+       4.69
+      ],
+      [
+       0.675,
+       4.699
+      ]
+     ],
+     "half": 1.4,
+     "n": 11,
+     "night": 2,
+     "tags": [
+      "shopper",
+      "porter",
+      "vendor"
+     ],
+     "door": true
+    },
+    {
+     "id": "strip_walk",
+     "what": "between the parked rows of the strip, from the market crossing place to the open ground",
+     "pts_km": [
+      [
+       0.685,
+       4.66
+      ],
+      [
+       0.6842,
+       4.67
+      ],
+      [
+       0.685,
+       4.68
+      ],
+      [
+       0.6862,
+       4.69
+      ],
+      [
+       0.6888,
+       4.7
+      ],
+      [
+       0.6888,
+       4.71
+      ],
+      [
+       0.6905,
+       4.722
+      ],
+      [
+       0.6925,
+       4.7328
+      ]
+     ],
+     "half": 1.0,
+     "n": 6,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "porter",
+      "driver"
+     ]
+    },
+    {
+     "id": "apron",
+     "what": "across the open ground south of the Chowk mouth",
+     "pts_km": [
+      [
+       0.6992,
+       4.7305
+      ],
+      [
+       0.69,
+       4.734
+      ],
+      [
+       0.681,
+       4.741
+      ],
+      [
+       0.6775,
+       4.75
+      ],
+      [
+       0.6748,
+       4.758
+      ],
+      [
+       0.6745,
+       4.768
+      ]
+     ],
+     "half": 1.5,
+     "n": 6,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "student"
+     ]
+    },
+    {
+     "id": "chowk_s",
+     "what": "Chandni Chowk, the walk along the south fronts",
+     "pts_km": [
+      [
+       0.7058,
+       4.763
+      ],
+      [
+       0.703,
+       4.766
+      ],
+      [
+       0.697,
+       4.7668
+      ],
+      [
+       0.692,
+       4.7672
+      ],
+      [
+       0.685,
+       4.7682
+      ],
+      [
+       0.67,
+       4.7688
+      ],
+      [
+       0.65,
+       4.7703
+      ],
+      [
+       0.63,
+       4.7713
+      ],
+      [
+       0.606,
+       4.7728
+      ]
+     ],
+     "half": 1.2,
+     "n": 17,
+     "night": 2,
+     "tags": [
+      "shopper",
+      "porter",
+      "student",
+      "tourist"
+     ]
+    },
+    {
+     "id": "chowk_n",
+     "what": "Chandni Chowk, the walk along the north fronts",
+     "pts_km": [
+      [
+       0.7082,
+       4.7888
+      ],
+      [
+       0.704,
+       4.7887
+      ],
+      [
+       0.697,
+       4.7892
+      ],
+      [
+       0.685,
+       4.7893
+      ],
+      [
+       0.67,
+       4.7898
+      ],
+      [
+       0.65,
+       4.7908
+      ],
+      [
+       0.63,
+       4.7923
+      ],
+      [
+       0.606,
+       4.7933
+      ]
+     ],
+     "half": 1.3,
+     "n": 10,
+     "night": 2,
+     "tags": [
+      "shopper",
+      "porter",
+      "student",
+      "tourist"
+     ]
+    },
+    {
+     "id": "kerb_nw",
+     "what": "the northbound kerb footpath north of the crossing",
+     "pts_km": [
+      [
+       0.7082,
+       4.7888
+      ],
+      [
+       0.7098,
+       4.793
+      ],
+      [
+       0.7102,
+       4.8
+      ],
+      [
+       0.7105,
+       4.807
+      ]
+     ],
+     "half": 0.9,
+     "n": 1,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "office"
+     ]
+    },
+    {
+     "id": "kerb_e",
+     "what": "the east footpath between the southbound kerb and the Lal Qila ground fence, north of the auto stand",
+     "pts_km": [
+      [
+       0.7167,
+       4.682
+      ],
+      [
+       0.7189,
+       4.7
+      ],
+      [
+       0.7215,
+       4.72
+      ],
+      [
+       0.724,
+       4.74
+      ],
+      [
+       0.7265,
+       4.757
+      ]
+     ],
+     "half": 0.9,
+     "n": 3,
+     "night": 1,
+     "tags": [
+      "office",
+      "tourist",
+      "shopper"
+     ]
+    },
+    {
+     "id": "fort_edge",
+     "what": "the forecourt's west edge, round the parked cars",
+     "pts_km": [
+      [
+       0.7265,
+       4.757
+      ],
+      [
+       0.73,
+       4.765
+      ],
+      [
+       0.736,
+       4.772
+      ],
+      [
+       0.7365,
+       4.787
+      ],
+      [
+       0.73,
+       4.794
+      ],
+      [
+       0.7297,
+       4.8
+      ],
+      [
+       0.73,
+       4.807
+      ]
+     ],
+     "half": 1.3,
+     "n": 3,
+     "night": 1,
+     "tags": [
+      "tourist",
+      "office"
+     ]
+    },
+    {
+     "id": "fore_a",
+     "what": "across the forecourt to Lahori Gate, north line",
+     "pts_km": [
+      [
+       0.7365,
+       4.787
+      ],
+      [
+       0.76,
+       4.7865
+      ],
+      [
+       0.79,
+       4.786
+      ],
+      [
+       0.815,
+       4.7855
+      ]
+     ],
+     "half": 2.2,
+     "n": 6,
+     "night": 1,
+     "tags": [
+      "tourist",
+      "student"
+     ]
+    },
+    {
+     "id": "fore_b",
+     "what": "across the forecourt to Lahori Gate, south line",
+     "pts_km": [
+      [
+       0.73,
+       4.765
+      ],
+      [
+       0.76,
+       4.7625
+      ],
+      [
+       0.79,
+       4.762
+      ],
+      [
+       0.815,
+       4.7615
+      ]
+     ],
+     "half": 2.2,
+     "n": 6,
+     "night": 0,
+     "tags": [
+      "tourist",
+      "student"
+     ]
+    },
+    {
+     "id": "fore_x",
+     "what": "across the forecourt on the slant",
+     "pts_km": [
+      [
+       0.745,
+       4.787
+      ],
+      [
+       0.77,
+       4.775
+      ],
+      [
+       0.795,
+       4.762
+      ]
+     ],
+     "half": 1.8,
+     "n": 2,
+     "night": 0,
+     "tags": [
+      "tourist"
+     ]
+    }
+   ],
+   "stands": [
+    {
+     "id": "shopfronts",
+     "what": "shoppers and shopkeepers at the market fronts",
+     "ring_km": [
+      [
+       0.662,
+       4.637
+      ],
+      [
+       0.6695,
+       4.637
+      ],
+      [
+       0.6705,
+       4.655
+      ],
+      [
+       0.6712,
+       4.67
+      ],
+      [
+       0.6722,
+       4.685
+      ],
+      [
+       0.673,
+       4.698
+      ],
+      [
+       0.6708,
+       4.698
+      ],
+      [
+       0.67,
+       4.685
+      ],
+      [
+       0.669,
+       4.67
+      ],
+      [
+       0.6682,
+       4.658
+      ],
+      [
+       0.662,
+       4.656
+      ]
+     ],
+     "n": 11,
+     "night": 0,
+     "groups": [
+      1,
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 4,
+      "phone": 2,
+      "wait": 2
+     },
+     "face_km": [
+      0.69,
+      4.667
+     ],
+     "tags": [
+      "shopper",
+      "vendor",
+      "porter"
+     ]
+    },
+    {
+     "id": "strip",
+     "what": "people among the parked rows between the service lane and the kerb",
+     "ring_km": [
+      [
+       0.6812,
+       4.645
+      ],
+      [
+       0.6842,
+       4.645
+      ],
+      [
+       0.6935,
+       4.7
+      ],
+      [
+       0.6975,
+       4.724
+      ],
+      [
+       0.685,
+       4.724
+      ],
+      [
+       0.6838,
+       4.7
+      ],
+      [
+       0.6822,
+       4.66
+      ]
+     ],
+     "n": 7,
+     "night": 0,
+     "groups": [
+      1,
+      1,
+      2
+     ],
+     "poses": {
+      "idle": 3,
+      "phone": 2,
+      "wait": 2
+     },
+     "face_km": [
+      0.71,
+      4.69
+     ],
+     "tags": [
+      "shopper",
+      "driver",
+      "office"
+     ]
+    },
+    {
+     "id": "at_apron",
+     "what": "people on the open ground south of the Chowk mouth",
+     "ring_km": [
+      [
+       0.6725,
+       4.731
+      ],
+      [
+       0.697,
+       4.731
+      ],
+      [
+       0.7,
+       4.75
+      ],
+      [
+       0.684,
+       4.754
+      ],
+      [
+       0.676,
+       4.754
+      ],
+      [
+       0.6725,
+       4.745
+      ]
+     ],
+     "n": 8,
+     "night": 0,
+     "groups": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 3,
+      "phone": 2,
+      "wait": 1
+     },
+     "face_km": [
+      0.72,
+      4.745
+     ],
+     "tags": [
+      "shopper",
+      "student",
+      "office"
+     ]
+    },
+    {
+     "id": "rank_w",
+     "what": "pullers and riders at the rickshaw rank south of the Chowk mouth",
+     "ring_km": [
+      [
+       0.6935,
+       4.7525
+      ],
+      [
+       0.7028,
+       4.7525
+      ],
+      [
+       0.7042,
+       4.7648
+      ],
+      [
+       0.6935,
+       4.7655
+      ]
+     ],
+     "n": 5,
+     "night": 1,
+     "groups": [
+      1,
+      1,
+      2
+     ],
+     "poses": {
+      "idle": 3,
+      "wait": 2,
+      "phone": 1
+     },
+     "face_km": [
+      0.712,
+      4.772
+     ],
+     "tags": [
+      "driver",
+      "porter",
+      "shopper"
+     ],
+     "female_share": 0.2
+    },
+    {
+     "id": "at_chowk_s",
+     "what": "people standing along the Chowk's south fronts",
+     "ring_km": [
+      [
+       0.608,
+       4.7722
+      ],
+      [
+       0.63,
+       4.7707
+      ],
+      [
+       0.65,
+       4.7697
+      ],
+      [
+       0.67,
+       4.7682
+      ],
+      [
+       0.69,
+       4.7667
+      ],
+      [
+       0.69,
+       4.7682
+      ],
+      [
+       0.67,
+       4.7697
+      ],
+      [
+       0.65,
+       4.7712
+      ],
+      [
+       0.63,
+       4.7722
+      ],
+      [
+       0.608,
+       4.7737
+      ]
+     ],
+     "n": 15,
+     "night": 1,
+     "groups": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 3,
+      "phone": 2,
+      "wait": 1
+     },
+     "face_km": [
+      0.65,
+      4.781
+     ],
+     "tags": [
+      "shopper",
+      "vendor",
+      "tourist",
+      "student"
+     ],
+     "female_share": 0.42
+    },
+    {
+     "id": "at_chowk_n",
+     "what": "people standing along the Chowk's north fronts",
+     "ring_km": [
+      [
+       0.608,
+       4.7925
+      ],
+      [
+       0.63,
+       4.7915
+      ],
+      [
+       0.65,
+       4.79
+      ],
+      [
+       0.67,
+       4.789
+      ],
+      [
+       0.69,
+       4.7885
+      ],
+      [
+       0.69,
+       4.7905
+      ],
+      [
+       0.67,
+       4.791
+      ],
+      [
+       0.65,
+       4.7922
+      ],
+      [
+       0.63,
+       4.7937
+      ],
+      [
+       0.608,
+       4.7947
+      ]
+     ],
+     "n": 12,
+     "night": 1,
+     "groups": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 3,
+      "phone": 2,
+      "wait": 1
+     },
+     "face_km": [
+      0.65,
+      4.781
+     ],
+     "tags": [
+      "shopper",
+      "vendor",
+      "tourist",
+      "student"
+     ],
+     "female_share": 0.42
+    },
+    {
+     "id": "mouth_s",
+     "what": "people at the south side of the Chowk mouth",
+     "ring_km": [
+      [
+       0.69,
+       4.7605
+      ],
+      [
+       0.7045,
+       4.7605
+      ],
+      [
+       0.7045,
+       4.7662
+      ],
+      [
+       0.69,
+       4.7662
+      ]
+     ],
+     "n": 9,
+     "night": 0,
+     "groups": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 3,
+      "phone": 2,
+      "wait": 2
+     },
+     "face_km": [
+      0.712,
+      4.775
+     ],
+     "tags": [
+      "shopper",
+      "student",
+      "tourist",
+      "office"
+     ],
+     "female_share": 0.42
+    },
+    {
+     "id": "mouth_mid",
+     "what": "people on the paving between the two halves of the Chowk at its mouth",
+     "ring_km": [
+      [
+       0.6962,
+       4.7762
+      ],
+      [
+       0.6995,
+       4.7762
+      ],
+      [
+       0.6995,
+       4.7798
+      ],
+      [
+       0.6962,
+       4.7798
+      ]
+     ],
+     "n": 2,
+     "night": 0,
+     "groups": [
+      1,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 2,
+      "phone": 1,
+      "wait": 1
+     },
+     "face_km": [
+      0.72,
+      4.778
+     ],
+     "tags": [
+      "shopper",
+      "tourist",
+      "student"
+     ]
+    },
+    {
+     "id": "corner_nw",
+     "what": "people at the corner north of the Chowk mouth",
+     "ring_km": [
+      [
+       0.688,
+       4.7915
+      ],
+      [
+       0.7005,
+       4.7915
+      ],
+      [
+       0.7005,
+       4.801
+      ],
+      [
+       0.688,
+       4.801
+      ]
+     ],
+     "n": 1,
+     "night": 0,
+     "groups": [
+      1,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 2,
+      "phone": 1,
+      "wait": 2
+     },
+     "face_km": [
+      0.712,
+      4.78
+     ],
+     "tags": [
+      "shopper",
+      "student"
+     ]
+    },
+    {
+     "id": "stand_drivers",
+     "what": "auto drivers by their autos at the stand (GOLDEN_STREET.md row 6: 2 to 4)",
+     "line_km": [
+      [
+       0.7143,
+       4.644
+      ],
+      [
+       0.7158,
+       4.656
+      ],
+      [
+       0.7172,
+       4.667
+      ],
+      [
+       0.7186,
+       4.678
+      ]
+     ],
+     "n": 3,
+     "dusk": 3,
+     "night": 2,
+     "gap": 2.2,
+     "poses": {
+      "idle": 3,
+      "wait": 2,
+      "phone": 1
+     },
+     "face_km": [
+      0.7,
+      4.661
+     ],
+     "tags": [
+      "driver"
+     ],
+     "sex": "m"
+    },
+    {
+     "id": "kerb_wait",
+     "what": "people waiting for a bus or an auto on the east footpath",
+     "line_km": [
+      [
+       0.7207,
+       4.714
+      ],
+      [
+       0.7224,
+       4.727
+      ]
+     ],
+     "n": 2,
+     "night": 0,
+     "gap": 1.2,
+     "poses": {
+      "wait": 3,
+      "phone": 2,
+      "hail": 1,
+      "idle": 1
+     },
+     "face_km": [
+      0.702,
+      4.72
+     ],
+     "tags": [
+      "office",
+      "shopper",
+      "student"
+     ]
+    },
+    {
+     "id": "forecourt",
+     "what": "visitors on the forecourt before Lahori Gate",
+     "ring_km": [
+      [
+       0.742,
+       4.7578
+      ],
+      [
+       0.812,
+       4.7578
+      ],
+      [
+       0.812,
+       4.7935
+      ],
+      [
+       0.742,
+       4.7935
+      ]
+     ],
+     "n": 27,
+     "night": 0,
+     "groups": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+     ],
+     "poses": {
+      "idle": 4,
+      "phone": 3,
+      "wait": 1
+     },
+     "face_km": [
+      0.93,
+      4.795
+     ],
+     "tags": [
+      "tourist",
+      "student",
+      "shopper"
+     ],
+     "female_share": 0.46
+    },
+    {
+     "id": "night_tea",
+     "what": "a few people round a tea seller on the strip after the shutters come down",
+     "ring_km": [
+      [
+       0.687,
+       4.699
+      ],
+      [
+       0.6905,
+       4.699
+      ],
+      [
+       0.6915,
+       4.705
+      ],
+      [
+       0.688,
+       4.705
+      ]
+     ],
+     "n": 0,
+     "dusk": 0,
+     "night": 4,
+     "groups": [
+      4,
+      3
+     ],
+     "poses": {
+      "idle": 1
+     },
+     "tags": [
+      "vendor",
+      "porter",
+      "driver"
+     ],
+     "sex": "m"
+    }
+   ],
+   "spots": [
+    {
+     "id": "guard_market",
+     "what": "a night guard at the market fronts",
+     "at_km": [
+      0.6742,
+      4.69
+     ],
+     "face_km": [
+      0.69,
+      4.692
+     ],
+     "pose": "idle",
+     "tags": [
+      "guard"
+     ],
+     "sex": "m",
+     "when": [
+      "night"
+     ]
+    },
+    {
+     "id": "guard_fore_a",
+     "what": "a guard at the forecourt edge",
+     "at_km": [
+      0.7385,
+      4.781
+     ],
+     "face_km": [
+      0.72,
+      4.781
+     ],
+     "pose": "idle",
+     "tags": [
+      "guard"
+     ],
+     "sex": "m",
+     "when": [
+      "day",
+      "dusk",
+      "night"
+     ]
+    },
+    {
+     "id": "guard_fore_b",
+     "what": "a guard on the forecourt",
+     "at_km": [
+      0.762,
+      4.769
+     ],
+     "face_km": [
+      0.73,
+      4.775
+     ],
+     "pose": "idle",
+     "tags": [
+      "guard"
+     ],
+     "sex": "m",
+     "when": [
+      "dusk",
+      "night"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "id": "forecourt_pigeons",
+     "kind": "pigeon",
+     "what": "pigeons pecking on the forecourt by day",
+     "ring_km": [
+      [
+       0.742,
+       4.76
+      ],
+      [
+       0.8,
+       4.76
+      ],
+      [
+       0.8,
+       4.792
+      ],
+      [
+       0.742,
+       4.792
+      ]
+     ],
+     "flocks": 3,
+     "spread_m": 2.8,
+     "n": {
+      "day": 30,
+      "dusk": 8,
+      "night": 0
+     }
+    },
+    {
+     "id": "market_dogs",
+     "kind": "dog",
+     "what": "street dogs asleep by the shut market at night",
+     "points_km": [
+      [
+       0.6692,
+       4.652
+      ],
+      [
+       0.6722,
+       4.676
+      ],
+      [
+       0.6855,
+       4.716
+      ]
+     ],
+     "n": {
+      "day": 0,
+      "dusk": 0,
+      "night": 2
+     }
+    }
+   ]
+  }
+ }
+}

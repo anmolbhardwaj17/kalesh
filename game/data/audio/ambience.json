@@ -1,0 +1,590 @@
+{
+ "_doc": "Ambient sound (P2-162, game/audio/ambience.gd; the seed of the P3 audio base). sounds: every sound id the ambience plays, with its placeholder files (free licensed recordings under game/audio/placeholder/, each with its title, author, licence, source page, place of recording, the seconds cut from it and what was changed; all CC0 1.0, fetched 2026-11-20, credits in game/data/credits.json, the licence record cc0_sound_recordings in harness/data/licence_records.json). The owner's own file for an id (public/assets/manifest.json audio, made from the request card of that id) plays in place of the placeholder as soon as it is ingested. beds: the area beds of the area profiles (sound.bed) as mixes of looping layers, in dB per light (day, dusk, night; the hour blends them); own: the level of the bed's own delivered file per light, which replaces the layers once the owner's file for the bed id is in the manifest. zones: where the beds play (centre_km, radius_m, fading out over fade_out_m), the line two beds meet across (split: line_km drawn south to north, the bed west and east of it, fade_m the width of the crossfade) and the one-shots: sounds drawn from, perMin for each light, line_km the line they sound from (a point of it within reach_m of the listener and no nearer than near_m), unit_m and gainDb how loud. Numbers: GOLDEN_STREET.md section 6 row 13 (horns 6 to 15 a minute by day on the main road, 0 to 3 at night; vendor calls 1 to 4 a minute by day; no silence over 5 s by day). No sound of a place of worship is used. Nobody has listened to the placeholders yet: they were picked from their pages, tags and measurements (see the task report); the vendor calls were recorded in a Kolkata market and are the first to replace.",
+ "version": 1,
+ "bus": "Ambience",
+ "sounds": {
+  "sfx_amb_layer_crowd_market": {
+   "what": "a bazaar street crowd over street traffic (a layer of the beds)",
+   "loop": true,
+   "files": [
+    {
+     "file": "res://audio/placeholder/amb_crowd_market.ogg",
+     "seconds": 32.0,
+     "channels": 2,
+     "title": "-39 SE 4ch DELHI ATMO street traffic horns walk hindu voices bazaar.wav",
+     "author": "SoundEnsemble",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/SoundEnsemble/sounds/516655/",
+     "place": "Delhi, India: a bazaar street, 'probably near Bengali Market' (page text)",
+     "cut": "0.50 to 34.50",
+     "changes": "cut 34.00 s, last 2 s crossfaded into the first 2 s (equal power) for a seamless 32.00 s loop, resampled to 44.1 kHz stereo, gain +4.7 dB to -23 LUFS, stereo width reduced to 71% (source left/right were out of phase, correlation -0.08, now 0.27), a few peaks limited to stay under -2 dBFS, Ogg Vorbis 44.1 kHz stereo at 128 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_amb_layer_crowd_plaza": {
+   "what": "visitors on open lawns and a plaza (a layer of the beds)",
+   "loop": true,
+   "files": [
+    {
+     "file": "res://audio/placeholder/amb_crowd_plaza.ogg",
+     "seconds": 25.59,
+     "channels": 2,
+     "title": "-55 SE 4CH WALK DELHI sunday at India gate & fields around.wav",
+     "author": "SoundEnsemble",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/SoundEnsemble/sounds/516661/",
+     "place": "New Delhi, India: India Gate and the lawns around it, a Sunday",
+     "cut": "183.20 to 210.79",
+     "changes": "cut 27.59 s, last 2 s crossfaded into the first 2 s (equal power) for a seamless 25.59 s loop, resampled to 44.1 kHz stereo, gain +8.7 dB to -23 LUFS, stereo width reduced to 50% (source left/right were out of phase, correlation -0.40, now 0.25), a few peaks limited to stay under -2 dBFS, Ogg Vorbis 44.1 kHz stereo at 128 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_amb_layer_traffic_road": {
+   "what": "city road traffic close by (a layer of the beds)",
+   "loop": true,
+   "files": [
+    {
+     "file": "res://audio/placeholder/amb_traffic_road.ogg",
+     "seconds": 31.0,
+     "channels": 2,
+     "title": "Allahabad_Traffic.aif",
+     "author": "bashrambali",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/bashrambali/sounds/386004/",
+     "place": "Allahabad (Prayagraj), Uttar Pradesh, India",
+     "cut": "33.60 to 66.60",
+     "changes": "cut 33.00 s, last 2 s crossfaded into the first 2 s (equal power) for a seamless 31.00 s loop, resampled to 44.1 kHz stereo, gain +8.9 dB to -23 LUFS, Ogg Vorbis 44.1 kHz stereo at 128 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_amb_layer_night_city": {
+   "what": "a city night with far traffic (a layer of the beds)",
+   "loop": true,
+   "files": [
+    {
+     "file": "res://audio/placeholder/amb_night_city.ogg",
+     "seconds": 25.19,
+     "channels": 2,
+     "title": "-20 SE 4ch DELHI ATMO busy city at night from far distance, horns.wav",
+     "author": "SoundEnsemble",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/SoundEnsemble/sounds/509932/",
+     "place": "New Delhi, India",
+     "cut": "20.30 to 47.49",
+     "changes": "cut 27.19 s, last 2 s crossfaded into the first 2 s (equal power) for a seamless 25.19 s loop, resampled to 44.1 kHz stereo, gain +7.5 dB to -23 LUFS, stereo width reduced to 80% (source left/right were out of phase, correlation 0.03, now 0.25), Ogg Vorbis 44.1 kHz stereo at 128 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_amb_layer_birds_day": {
+   "what": "birds in tall trees (a layer of the beds)",
+   "loop": true,
+   "files": [
+    {
+     "file": "res://audio/placeholder/amb_birds_day.ogg",
+     "seconds": 32.0,
+     "channels": 2,
+     "title": "Lodi garden birds.wav",
+     "author": "sanjibar61",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/sanjibar61/sounds/208698/",
+     "place": "Lodi Gardens, New Delhi, India",
+     "cut": "54.00 to 88.00",
+     "changes": "cut 34.00 s, last 2 s crossfaded into the first 2 s (equal power) for a seamless 32.00 s loop, resampled to 44.1 kHz stereo, gain +3.0 dB to -23 LUFS, Ogg Vorbis 44.1 kHz stereo at 128 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_horn_auto": {
+   "what": "an auto's short double beep",
+   "files": [
+    {
+     "file": "res://audio/placeholder/horn_auto_1.ogg",
+     "seconds": 0.38,
+     "channels": 1,
+     "title": "BEEP BEEP.mp3",
+     "author": "Anzbot",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/Anzbot/sounds/563346/",
+     "place": "India (city not stated)",
+     "cut": "0.488 to 0.868",
+     "changes": "cut 0.488 to 0.868 s, mixed to mono, 10 ms fade in, 50 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +0.8 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    },
+    {
+     "file": "res://audio/placeholder/horn_auto_2.ogg",
+     "seconds": 0.44,
+     "channels": 1,
+     "title": "BEEP BEEP.mp3",
+     "author": "Anzbot",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/Anzbot/sounds/563346/",
+     "place": "India (city not stated)",
+     "cut": "1.188 to 1.629",
+     "changes": "cut 1.188 to 1.629 s, mixed to mono, 10 ms fade in, 50 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +2.3 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_horn_bike": {
+   "what": "a motorbike or scooter horn",
+   "files": [
+    {
+     "file": "res://audio/placeholder/horn_bike_1.ogg",
+     "seconds": 0.86,
+     "channels": 1,
+     "title": "13FMikovaA_jawa klakson.wav",
+     "author": "13FPanska_Mikova_Adela",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/13FPanska_Mikova_Adela/sounds/378336/",
+     "place": "not stated (not India: a Jawa motorbike, uploader is a Czech school account)",
+     "cut": "0.955 to 1.820",
+     "changes": "cut 0.955 to 1.820 s, mixed to mono, 10 ms fade in, 150 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +2.7 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    },
+    {
+     "file": "res://audio/placeholder/horn_bike_2.ogg",
+     "seconds": 0.7,
+     "channels": 1,
+     "title": "13FMikovaA_simson klakson.wav",
+     "author": "13FPanska_Mikova_Adela",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/13FPanska_Mikova_Adela/sounds/378351/",
+     "place": "not stated (not India: a Simson moped, uploader is a Czech school account)",
+     "cut": "0.455 to 1.160",
+     "changes": "cut 0.455 to 1.160 s, mixed to mono, 10 ms fade in, 150 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +7.8 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_horn_car": {
+   "what": "a car horn, a tap and a longer honk",
+   "files": [
+    {
+     "file": "res://audio/placeholder/horn_car_1.ogg",
+     "seconds": 0.84,
+     "channels": 1,
+     "title": "auto horn honk real nice clean slight street echo India.flac",
+     "author": "kyles",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/kyles/sounds/451321/",
+     "place": "India (city not stated)",
+     "cut": "0.935 to 1.780",
+     "changes": "cut 0.935 to 1.780 s, mixed to mono, high-pass 200 Hz, 10 ms fade in, 150 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +4.4 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    },
+    {
+     "file": "res://audio/placeholder/horn_car_2.ogg",
+     "seconds": 0.96,
+     "channels": 1,
+     "title": "auto horn honk real nice and throaty motorcycle pass medium speed deep India.flac",
+     "author": "kyles",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/kyles/sounds/451320/",
+     "place": "India (city not stated)",
+     "cut": "2.455 to 3.420",
+     "changes": "cut 2.455 to 3.420 s, mixed to mono, high-pass 200 Hz, 10 ms fade in, 150 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain -4.7 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_horn_bus": {
+   "what": "a bus or truck horn, short",
+   "files": [
+    {
+     "file": "res://audio/placeholder/horn_bus_1.ogg",
+     "seconds": 0.51,
+     "channels": 1,
+     "title": "Truck Horn",
+     "author": "danlucaz",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/danlucaz/sounds/513741/",
+     "place": "not stated",
+     "cut": "0.060 to 0.572",
+     "changes": "cut 0.060 to 0.572 s, mixed to mono, 10 ms fade in, 80 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain -5.4 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_bell_cycle": {
+   "what": "a cycle rickshaw or bicycle bell",
+   "files": [
+    {
+     "file": "res://audio/placeholder/bell_cycle_1.ogg",
+     "seconds": 1.34,
+     "channels": 1,
+     "title": "File:Rotating-bicycle-bell.wav",
+     "author": "AntumDeluge",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Rotating-bicycle-bell.wav",
+     "place": "not stated",
+     "cut": "0.000 to 1.345",
+     "changes": "cut 0.000 to 1.345 s, mixed to mono, 10 ms fade in, 150 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +6.2 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    },
+    {
+     "file": "res://audio/placeholder/bell_cycle_2.ogg",
+     "seconds": 1.46,
+     "channels": 1,
+     "title": "File:Bicycle-bell-1.wav",
+     "author": "Soundscape_Leuphana",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Bicycle-bell-1.wav",
+     "place": "Leuphana Universitaet Lueneburg, Germany",
+     "cut": "0.000 to 1.460",
+     "changes": "cut 0.000 to 1.460 s, mixed to mono, 10 ms fade in, 150 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain -0.7 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_call_vendor": {
+   "what": "a market vendor calling out, a real street recording",
+   "files": [
+    {
+     "file": "res://audio/placeholder/call_vendor_1.ogg",
+     "seconds": 3.02,
+     "channels": 1,
+     "title": "Kolkata market_ppl selling cloths_CsG.wav",
+     "author": "csaszi",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/csaszi/sounds/450730/",
+     "place": "Kolkata, India: a market, people selling clothes",
+     "cut": "8.720 to 11.740",
+     "changes": "cut 8.720 to 11.740 s, mixed to mono, 10 ms fade in, 120 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +4.3 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    },
+    {
+     "file": "res://audio/placeholder/call_vendor_2.ogg",
+     "seconds": 1.8,
+     "channels": 1,
+     "title": "Kolkata market_ppl selling cloths_CsG.wav",
+     "author": "csaszi",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/csaszi/sounds/450730/",
+     "place": "Kolkata, India: a market, people selling clothes",
+     "cut": "34.170 to 35.970",
+     "changes": "cut 34.170 to 35.970 s, mixed to mono, 10 ms fade in, 100 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +6.9 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    },
+    {
+     "file": "res://audio/placeholder/call_vendor_3.ogg",
+     "seconds": 3.74,
+     "channels": 1,
+     "title": "Kolkata market_ppl selling cloths_CsG.wav",
+     "author": "csaszi",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/csaszi/sounds/450730/",
+     "place": "Kolkata, India: a market, people selling clothes",
+     "cut": "44.380 to 48.120",
+     "changes": "cut 44.380 to 48.120 s, mixed to mono, 10 ms fade in, 150 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +4.2 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_pigeon_wings": {
+   "what": "pigeons taking off",
+   "files": [
+    {
+     "file": "res://audio/placeholder/pigeon_wings_1.ogg",
+     "seconds": 2.98,
+     "channels": 1,
+     "title": "pigeons_fly away_ wing flaps_CsG",
+     "author": "csaszi",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/csaszi/sounds/528250/",
+     "place": "not stated",
+     "cut": "0.020 to 3.000",
+     "changes": "cut 0.020 to 3.000 s, mixed to mono, one loud clap limited by 8 dB so the rest sits higher, 10 ms fade in, 150 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +9.4 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  },
+  "sfx_dog_bark_far": {
+   "what": "a dog barking far off",
+   "files": [
+    {
+     "file": "res://audio/placeholder/dog_bark_far_1.ogg",
+     "seconds": 1.3,
+     "channels": 1,
+     "title": "Thuir Distant dog bark - 2025 03 14 00h01 - XY H2N",
+     "author": "Sadiquecat",
+     "licence": "CC0 1.0",
+     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://freesound.org/people/Sadiquecat/sounds/792440/",
+     "place": "Thuir, southern France",
+     "cut": "0.000 to 1.300",
+     "changes": "cut 0.000 to 1.300 s, mixed to mono, 10 ms fade in, 150 ms fade out, resampled to 44.1 kHz, peak normalised to -3 dBFS (gain +0.8 dB), Ogg Vorbis mono at 80 kbps nominal (the rate of quality 4)",
+     "fetched": "2026-11-20"
+    }
+   ]
+  }
+ },
+ "beds": {
+  "sfx_amb_old_city_avenue": {
+   "what": "the market side of Netaji Subhash Marg and the mouth of Chandni Chowk",
+   "layers": {
+    "day": {
+     "sfx_amb_layer_crowd_market": -4,
+     "sfx_amb_layer_traffic_road": -9
+    },
+    "dusk": {
+     "sfx_amb_layer_crowd_market": -3,
+     "sfx_amb_layer_traffic_road": -8
+    },
+    "night": {
+     "sfx_amb_layer_night_city": -8,
+     "sfx_amb_layer_traffic_road": -20,
+     "sfx_amb_layer_crowd_market": -28
+    }
+   },
+   "own": {
+    "day": -6,
+    "dusk": -5,
+    "night": -14
+   }
+  },
+  "sfx_amb_fort_plaza": {
+   "what": "the fort side: the Lal Qila ground and the Lahori Gate forecourt",
+   "layers": {
+    "day": {
+     "sfx_amb_layer_crowd_plaza": -6,
+     "sfx_amb_layer_traffic_road": -14,
+     "sfx_amb_layer_birds_day": -12
+    },
+    "dusk": {
+     "sfx_amb_layer_crowd_plaza": -5,
+     "sfx_amb_layer_traffic_road": -13,
+     "sfx_amb_layer_birds_day": -14
+    },
+    "night": {
+     "sfx_amb_layer_night_city": -9,
+     "sfx_amb_layer_traffic_road": -24
+    }
+   },
+   "own": {
+    "day": -7,
+    "dusk": -6,
+    "night": -15
+   }
+  }
+ },
+ "zones": {
+  "pd01": {
+   "name": "Netaji Subhash Marg at the Red Fort crossing (PD-01, the golden street)",
+   "centre_km": [
+    0.705,
+    4.715
+   ],
+   "radius_m": 300,
+   "fade_out_m": 120,
+   "split": {
+    "line_km": [
+     [
+      0.6935,
+      4.6
+     ],
+     [
+      0.699,
+      4.65
+     ],
+     [
+      0.7085,
+      4.71
+     ],
+     [
+      0.7175,
+      4.773
+     ],
+     [
+      0.7195,
+      4.83
+     ]
+    ],
+    "west": "sfx_amb_old_city_avenue",
+    "east": "sfx_amb_fort_plaza",
+    "fade_m": 30
+   },
+   "oneshots": [
+    {
+     "id": "horn",
+     "what": "horns on the main road",
+     "sounds": [
+      "sfx_horn_auto",
+      "sfx_horn_auto",
+      "sfx_horn_auto",
+      "sfx_horn_bike",
+      "sfx_horn_bike",
+      "sfx_horn_car",
+      "sfx_horn_car",
+      "sfx_horn_bus"
+     ],
+     "perMin": {
+      "day": 10,
+      "dusk": 12,
+      "night": 1.5
+     },
+     "line_km": [
+      [
+       0.6935,
+       4.6
+      ],
+      [
+       0.7085,
+       4.71
+      ],
+      [
+       0.7175,
+       4.773
+      ],
+      [
+       0.7225,
+       4.84
+      ]
+     ],
+     "reach_m": 90,
+     "near_m": 8,
+     "unit_m": 14,
+     "gainDb": -8,
+     "height_m": 1.0
+    },
+    {
+     "id": "bell",
+     "what": "cycle rickshaw bells in the Chowk",
+     "sounds": [
+      "sfx_bell_cycle"
+     ],
+     "perMin": {
+      "day": 4,
+      "dusk": 4,
+      "night": 0.5
+     },
+     "line_km": [
+      [
+       0.705,
+       4.781
+      ],
+      [
+       0.62,
+       4.782
+      ]
+     ],
+     "reach_m": 70,
+     "near_m": 5,
+     "unit_m": 8,
+     "gainDb": -10,
+     "height_m": 1.0
+    },
+    {
+     "id": "vendor",
+     "what": "vendors calling at the market fronts and the Chowk",
+     "sounds": [
+      "sfx_call_vendor"
+     ],
+     "perMin": {
+      "day": 2.5,
+      "dusk": 2.5,
+      "night": 0
+     },
+     "line_km": [
+      [
+       0.668,
+       4.64
+      ],
+      [
+       0.672,
+       4.7
+      ],
+      [
+       0.69,
+       4.768
+      ],
+      [
+       0.65,
+       4.77
+      ]
+     ],
+     "reach_m": 80,
+     "near_m": 7,
+     "unit_m": 9,
+     "gainDb": -9,
+     "height_m": 1.5
+    },
+    {
+     "id": "pigeons",
+     "what": "pigeons lifting off the forecourt",
+     "sounds": [
+      "sfx_pigeon_wings"
+     ],
+     "perMin": {
+      "day": 0.8,
+      "dusk": 0.4,
+      "night": 0
+     },
+     "line_km": [
+      [
+       0.74,
+       4.775
+      ],
+      [
+       0.8,
+       4.775
+      ]
+     ],
+     "reach_m": 90,
+     "near_m": 6,
+     "unit_m": 8,
+     "gainDb": -12,
+     "height_m": 2.0
+    },
+    {
+     "id": "dog",
+     "what": "a dog far off behind the market at night",
+     "sounds": [
+      "sfx_dog_bark_far"
+     ],
+     "perMin": {
+      "day": 0,
+      "dusk": 0.2,
+      "night": 0.8
+     },
+     "line_km": [
+      [
+       0.655,
+       4.65
+      ],
+      [
+       0.655,
+       4.72
+      ]
+     ],
+     "reach_m": 140,
+     "near_m": 20,
+     "unit_m": 12,
+     "gainDb": -14,
+     "height_m": 0.5
+    }
+   ]
+  }
+ }
+}

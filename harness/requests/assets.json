@@ -6113,6 +6113,52 @@
       "priority": 3,
       "batch": null,
       "created": "2026-11-20T00:15:10.967Z"
+    },
+    {
+      "id": "model_animal_pigeon",
+      "kind": "model",
+      "intent": "a rock pigeon standing, for the flocks on the Lahori Gate forecourt (the stand-in is built from rounded shapes in game/ai/street_animals.gd)",
+      "prompt": "1. Find a free low poly rock pigeon (CC0 or CC BY) on Sketchfab or Poly Pizza, standing, wings folded, under 2,000 triangles. 2. Download it as .glb. 3. Upload it on this card with the page link in the note, so the credit and licence can be recorded. No rig or animation is needed.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_animal_pigeon.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "red_fort_surroundings"
+      ],
+      "priority": 3,
+      "batch": null,
+      "created": "2026-11-20T02:32:04.118Z"
+    },
+    {
+      "id": "model_animal_street_dog",
+      "kind": "model",
+      "intent": "an Indian street dog (tan, short coat, pointed ears, curled tail) lying asleep, for the night street (the stand-in is built from rounded shapes in game/ai/street_animals.gd)",
+      "prompt": "1. Find a free low poly dog lying down or sleeping (CC0 or CC BY) on Sketchfab or Poly Pizza, short coat, under 5,000 triangles; a standing dog is fine too if no lying one exists. 2. Download it as .glb. 3. Upload it on this card with the page link in the note, so the credit and licence can be recorded. No rig or animation is needed.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_animal_street_dog.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "chandni_chowk_main"
+      ],
+      "priority": 3,
+      "batch": null,
+      "created": "2026-11-20T02:32:04.162Z"
     }
   ]
 }

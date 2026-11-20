@@ -1183,7 +1183,7 @@
         "lic": "owner reference, local only (never committed or put in the game)",
         "title": "Ajmeri Gate, Delhi: the red and blue Delhi Police booth beside the gate (sent by the owner; local only)",
         "crop": [
-          0.0,
+          0,
           0.56,
           0.29,
           0.93
@@ -1718,6 +1718,75 @@
           0.7
         ],
         "task": "P2-156"
+      }
+    ],
+    "crowd_man_a": [
+      {
+        "file": "harness/design/reference/reality/crowd_man_a/06.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_16.jpg",
+        "date": "2019-11-08",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 16.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/crowd_man_a/08.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buiobuione_Street_photography_of_daily_life_in_Delhi_India_-_15.jpg",
+        "date": "2019-11-08",
+        "basis": "exif",
+        "author": "Buiobuione",
+        "lic": "CC BY-SA 4.0",
+        "title": "Buiobuione Street photography of daily life in Delhi India - 15.jpg"
+      }
+    ],
+    "crowd_woman_a": [
+      {
+        "file": "harness/design/reference/reality/crowd_woman_a/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
+        "date": "2025-04-03",
+        "basis": "exif",
+        "author": "Pecha tenzin",
+        "lic": "CC0",
+        "title": "Chandni Chowk Area.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/crowd_woman_a/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Old_Delhi_market,_Jama_Masjid.jpg",
+        "date": "2024-03-25",
+        "basis": "exif",
+        "author": "Benison P Baby",
+        "lic": "CC BY-SA 4.0",
+        "title": "Old Delhi market, Jama Masjid.jpg"
+      }
+    ],
+    "animal_pigeon": [
+      {
+        "file": "harness/design/reference/reality/animal_pigeon/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Pigeon_of_Taxila_IIT_Delhi.jpg",
+        "date": "2026-02-11",
+        "basis": "exif",
+        "author": "Conellian",
+        "lic": "CC BY-SA 4.0",
+        "title": "Pigeon of Taxila IIT Delhi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/animal_pigeon/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Pigeons_feeding_Delhi_2016.jpg",
+        "date": "2016-05-17",
+        "basis": "exif",
+        "author": "Vis M",
+        "lic": "CC BY-SA 4.0",
+        "title": "Pigeons feeding Delhi 2016.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/animal_pigeon/07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Delhi_2015-03-08.jpg",
+        "date": "2015",
+        "basis": "exif",
+        "author": "Alexey Komarov",
+        "lic": "CC BY-SA 4.0",
+        "title": "Delhi 2015-03-08.jpg"
       }
     ]
   }

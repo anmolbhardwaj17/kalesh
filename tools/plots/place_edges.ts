@@ -2,12 +2,14 @@
 // a booth per lot, compound walls with gates and guard huts, lawn edges (railings, chain bollards, hedges). Pure.
 import { CL_GREEN, CL_OPEN, cellOf } from './raster.ts';
 import { Path } from './edges.ts';
-import type { XZ } from './model.ts';
+import type { Wall, XZ } from './model.ts';
 import { AISLE_W, KERB_GAP, MIN_WALL_M, SIZES, STALL_D, STALL_W, carMix, hashStr, pick, rectCorners, rng, ruleOf } from './model.ts';
 import { polyLength } from './check.ts';
 import type { Ctx } from './ctx.ts';
 
 /** The entry and exit gaps of a deep car park band: this wide (m), one every DRIVE_EVERY_M along the road edge. */
+/** Wall kinds that are an iron railing on a painted plinth (plot_kit.gd _plinth_railing, P2-275). */
+const PLINTH_RAILINGS: ReadonlySet<string> = new Set(['fort_fence', 'temple_railing']);
 const DRIVE_GAP_M = 7.5;
 const DRIVE_EVERY_M = 45;
 /** A kerbed island with a tree takes every this many stall places of the deeper rows. */
@@ -242,16 +244,18 @@ export function placeEdges(c: Ctx): void {
         emit(false);
         for (const gs of gates) {
           const p = wp.at(gs);
-          gate(kind === 'railing' ? 'gate_light' : 'gate', p, style, 'compound');
+          gate(kind === 'railing' || kind === 'fort_fence' ? 'gate_light' : 'gate', p, style, 'compound');
           stat('compound_gates');
-          if (r() < 0.5) {
+          // an open ground or a temple court has no guard hut at its gate (P2-275)
+          if (!PLINTH_RAILINGS.has(kind) && r() < 0.5) {
             const side = r() < 0.5 ? 1 : -1;
             prop('guard_hut', p.x + p.nx * 2.3 + p.tx * side * 4.2, p.z + p.nz * 2.3 + p.tz * side * 4.2, -p.nx, -p.nz, 0.9, 0.9, r(), 'compound', { green: true });
           }
         }
         // cars parked inside the compound along the wall, nose to it, now and then (clear of the gates' ways)
         for (let s = 3; s < wp.length - 3; s += STALL_W + 0.2) {
-          if (gates.some((gs) => Math.abs(s - gs) < 5) || r() > 0.25) continue;
+          // the Lal Qila ground is open earth: no cars along its fence (P2-275)
+          if (kind === 'fort_fence' || gates.some((gs) => Math.abs(s - gs) < 5) || r() > 0.25) continue;
           const p = wp.at(s);
           const c = 0.75 + STALL_D / 2;
           vehicle(pick(r(), carMix(rule.mix)), p.x + p.nx * c, p.z + p.nz * c, -p.nx, -p.nz, r(), 'compound', { build: 1.0 });
@@ -290,6 +294,10 @@ export function placeEdges(c: Ctx): void {
     }
     flush();
   }
+
+  // an iron railing on a plinth runs on across the short breaks between the road runs it was built along (P2-275: the
+  // Lal Qila fence stood in 5 m panels with 2 m gaps where the real one is one long fence; a gate's 5.2 m stays open)
+  joinRailings(plan.walls);
 
   // ------------------------------------------------------------------ lawn edges: railings, chain bollards, hedges
   for (const run of inp.greenRuns) {
@@ -330,5 +338,53 @@ export function placeEdges(c: Ctx): void {
       } else flush();
     }
     flush();
+  }
+}
+
+/** Pieces of a plinth railing whose ends lie this near each other are one fence (m). */
+const RAILING_JOIN_M = 3.2;
+
+/**
+ * Joins the pieces of a plinth railing kind whose ends lie within RAILING_JOIN_M of each other and run on in about the
+ * same direction, in place (a gate leaves 5.2 m open, so it is never closed). Pure.
+ */
+export function joinRailings(walls: Wall[]): void {
+  const pick = (): [number, number, boolean, boolean] | null => {
+    for (let i = 0; i < walls.length; i++) {
+      const a = walls[i] as Wall;
+      if (!PLINTH_RAILINGS.has(a.k) || a.pts.length < 2) continue;
+      for (let j = 0; j < walls.length; j++) {
+        const b = walls[j] as Wall;
+        if (i === j || b.k !== a.k || b.pts.length < 2) continue;
+        for (const ae of [false, true]) {
+          for (const bs of [true, false]) {
+            const p = (ae ? a.pts[a.pts.length - 1] : a.pts[0]) as XZ;
+            const q = (bs ? b.pts[0] : b.pts[b.pts.length - 1]) as XZ;
+            const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+            if (d > RAILING_JOIN_M || d < 1e-6) continue;
+            // the direction each piece runs at that end, toward the gap: both must point along the gap
+            const pa = (ae ? a.pts[a.pts.length - 2] : a.pts[1]) as XZ;
+            const qb = (bs ? b.pts[1] : b.pts[b.pts.length - 2]) as XZ;
+            const ux = (p[0] - pa[0]) / (Math.hypot(p[0] - pa[0], p[1] - pa[1]) || 1);
+            const uz = (p[1] - pa[1]) / (Math.hypot(p[0] - pa[0], p[1] - pa[1]) || 1);
+            const vx = (qb[0] - q[0]) / (Math.hypot(qb[0] - q[0], qb[1] - q[1]) || 1);
+            const vz = (qb[1] - q[1]) / (Math.hypot(qb[0] - q[0], qb[1] - q[1]) || 1);
+            const gx = (q[0] - p[0]) / d;
+            const gz = (q[1] - p[1]) / d;
+            if (ux * gx + uz * gz > 0.9 && vx * gx + vz * gz > 0.9) return [i, j, ae, bs];
+          }
+        }
+      }
+    }
+    return null;
+  };
+  for (let m = pick(); m; m = pick()) {
+    const [i, j, ae, bs] = m;
+    const a = walls[i] as Wall;
+    const b = walls[j] as Wall;
+    const ap = ae ? a.pts : a.pts.slice().reverse();
+    const bp = bs ? b.pts : b.pts.slice().reverse();
+    a.pts = [...ap, ...bp];
+    walls.splice(j, 1);
   }
 }

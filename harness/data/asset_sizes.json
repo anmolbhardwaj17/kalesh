@@ -42,6 +42,7 @@
     { "match": "^veg_bush_", "height": [0.15, 5], "footprint": [0.2, 6] },
     { "match": "_(scooter|moto)$", "height": [0.9, 1.6], "footprint": [1.5, 2.5] },
     { "match": "_(auto|erick)$", "height": [1.5, 2.1], "footprint": [2.2, 3.5] },
+    { "match": "_cycle_rick$", "height": [1.6, 2.3], "footprint": [1.8, 2.9], "note": "P2-275 catalog refresh: a cycle rickshaw with its canopy up, 1.9 m tall, 2.4 m long" },
     { "match": "_(hatch|sedan|taxi|scrap)$", "height": [1.3, 1.8], "footprint": [3.3, 5.1] },
     { "match": "_(suv|mpv)$", "height": [1.55, 2.05], "footprint": [3.9, 5.3] },
     { "match": "_van$", "height": [1.7, 2.7], "footprint": [3.5, 6.2] },
@@ -52,11 +53,15 @@
     { "match": "^lm_india_gate$", "height": [38, 46], "footprint": [20, 40], "note": "42 m arch" },
     { "match": "^lm_canopy$", "height": [11, 20], "footprint": [6, 20] },
     { "match": "^lm_red_fort$", "height": [15, 60], "footprint": [300, 1200] },
+    { "match": "^lm_jain_temple$", "height": [10, 32], "footprint": [20, 60], "note": "P2-275 the Digambar Jain Lal Mandir: two storeys to a 10.6 m parapet, shikharas to about 24 m, a 32 by 41 m plan" },
     { "match": "^lm_jama_masjid$", "height": [35, 50], "footprint": [60, 120], "note": "40 m minarets" },
     { "match": "^lm_war_memorial$", "height": [12, 20], "footprint": [5, 250], "note": "15.5 m obelisk inside the circles" },
     { "match": "^lm_cp_circle$", "height": [8, 30], "footprint": [100, 700] },
     { "match": "^lm_(hyderabad|baroda|patiala|jaipur|bikaner)_house$", "height": [10, 30], "footprint": [30, 140], "note": "P2-121 princely houses: two tall storeys, 12 to 15 m to the parapet, the dome over it; plans 45 m (Baroda) to 130 m (Hyderabad) across" },
-    { "match": "^char_", "height": [1.45, 2], "footprint": [0.3, 2], "note": "leads in T or A pose" }
+    { "match": "^char_", "height": [1.45, 2], "footprint": [0.3, 2], "note": "leads in T or A pose" },
+    {"match": "^crowd_", "height": [1.45, 1.9], "footprint": [0.3, 2.0], "note": "P2-162: a crowd body in its rest pose (arms out); people are drawn 1.5 to 1.85 m tall (WORLD_LOGIC.md scale)"},
+    {"match": "^animal_pigeon$", "height": [0.12, 0.25], "footprint": [0.2, 0.4], "note": "P2-162: a rock pigeon, about 32 cm beak to tail, standing"},
+    {"match": "^animal_street_dog$", "height": [0.15, 0.75], "footprint": [0.5, 1.2], "note": "P2-162: an Indian street dog, lying (the stand-in) or standing"}
   ],
   "classes": {
     "hard_surface": { "height": [0.05, 15], "footprint": [0.05, 20] },

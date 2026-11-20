@@ -20,7 +20,7 @@ const DebugInput := preload("res://debug/debug_input.gd")
 const PROTOCOL := 1
 const METHODS := [
 	"ping", "state", "clock", "frames", "input", "perf", "load", "teleport", "setCamera", "timeScale", "hold",
-	"events", "hud", "shot", "quality", "timeOfDay", "bench", "stream", "vehicle", "foot", "traffic", "gps", "reel", "fly", "quit",
+	"events", "hud", "shot", "quality", "timeOfDay", "bench", "stream", "vehicle", "foot", "traffic", "gps", "reel", "fly", "people", "audio", "quit",
 ]
 const QUALITY_PRESETS := ["low", "medium", "high"]
 
@@ -213,6 +213,8 @@ func _call(method: String, a: Array) -> Dictionary:
 			return await _city_probe().hook(a)
 		"traffic", "gps":
 			return _route_probe().hook(method, a)
+		"people", "audio":
+			return _probe("PeopleProbe", "res://debug/people_probe.gd").hook(method, a)
 		"reel":
 			return await _reel_rig().hook(a)
 		"fly":
@@ -532,10 +534,15 @@ func _city_probe() -> Node:
 
 ## The traffic stand-in and the route line (route_probe.gd: traffic and gps), made on first use (P2-045).
 func _fly_probe() -> Node:
-	var probe := get_node_or_null("FlyProbe")
+	return _probe("FlyProbe", "res://debug/fly_probe.gd")
+
+
+## A probe child by name, made from its script on first use (fly, people and audio: people_probe.gd, P2-162).
+func _probe(probe_name: String, script: String) -> Node:
+	var probe := get_node_or_null(probe_name)
 	if probe == null:
-		probe = load("res://debug/fly_probe.gd").new()
-		probe.name = "FlyProbe"
+		probe = load(script).new()
+		probe.name = probe_name
 		add_child(probe)
 	return probe
 

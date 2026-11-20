@@ -1,0 +1,153 @@
+## The looks of the crowd (P2-162): game/data/people/looks.json turned into what a person wears. A look is a recipe
+## (lists of colours and ranges); draw() takes one value from each with the person's own random numbers and answers a
+## row of the look texture that crowd_body.gdshader paints from, plus the person's height and build. Pure: no nodes,
+## unit tested (game/tests/test_people.gd). The texture is filled by crowd_bodies.gd, one row a person.
+extends RefCounted
+
+const DATA := "res://data/people/looks.json"
+## Texels of a look row (crowd_body.gdshader `look(k)`).
+const ROW_W := 10
+const AGES := ["adult", "young", "elder"]
+
+static var _data := {}
+
+
+static func data() -> Dictionary:
+	if _data.is_empty() and FileAccess.file_exists(DATA):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+		if d is Dictionary:
+			_data = d
+	return _data
+
+
+## Problems of the looks file, [] when it is sound (unit tested, and read by the people system at start).
+static func validate(d: Dictionary) -> PackedStringArray:
+	var bad := PackedStringArray()
+	for k in ["skin", "hair", "hairGrey"]:
+		if not (d.get(k) is Array) or (d[k] as Array).is_empty():
+			bad.append("%s: a list of colours is missing" % k)
+	var ids := {}
+	var sexes := {}
+	for l: Variant in d.get("looks", []):
+		if not (l is Dictionary):
+			bad.append("a look is not an object")
+			continue
+		var id := str(l.get("id", ""))
+		if id == "" or ids.has(id):
+			bad.append("look %s: missing or repeated id" % id)
+		ids[id] = true
+		if not str(l.get("sex", "")) in ["m", "f"]:
+			bad.append("look %s: sex must be m or f" % id)
+		sexes[str(l.get("sex", ""))] = true
+		for k in ["top", "bottom", "shoes"]:
+			if not (l.get(k) is Array) or (l[k] as Array).is_empty():
+				bad.append("look %s: %s needs at least one colour" % [id, k])
+		for a: Variant in l.get("ages", []):
+			if not str(a) in AGES:
+				bad.append("look %s: unknown age %s" % [id, a])
+		var h: Variant = l.get("height")
+		# WORLD_LOGIC.md "Scale and proportion": people 1.5 to 1.85 m
+		if not (h is Array) or (h as Array).size() != 2 or float(h[0]) < 1.45 or float(h[1]) > 1.86 or float(h[0]) > float(h[1]):
+			bad.append("look %s: height must be a range inside 1.45 to 1.86 m" % id)
+	if not (sexes.has("m") and sexes.has("f")):
+		bad.append("looks: both sexes need a look")
+	return bad
+
+
+## The looks a person of `sex` with any of `tags` may wear ([] tags: every look with a weight): [[look, weight]].
+static func choices(d: Dictionary, sex: String, tags: Array) -> Array:
+	var out := []
+	for l: Dictionary in d.get("looks", []):
+		if str(l.sex) != sex:
+			continue
+		var w := float(l.get("weight", 1.0))
+		if not tags.is_empty():
+			var hit := false
+			for t: Variant in tags:
+				if (l.get("tags", []) as Array).has(t):
+					hit = true
+			if not hit:
+				continue
+			# a look made for one role (weight 0 in the open draw) is a full choice when that role asks for it
+			w = maxf(w, 6.0)
+		if w > 0.0:
+			out.append([l, w])
+	return out
+
+
+static func _pick(v: Variant, r: float) -> Variant:
+	if v is Array:
+		var a: Array = v
+		return a[mini(int(r * a.size()), a.size() - 1)] if not a.is_empty() else null
+	return v
+
+
+static func _range(v: Variant, r: float, fallback: float) -> float:
+	if v is Array and (v as Array).size() == 2:
+		return lerpf(float(v[0]), float(v[1]), r)
+	if v is float or v is int:
+		return float(v)
+	return fallback
+
+
+## A colour of the list as the shader needs it: linear (the file holds sRGB hex, the look texture holds raw floats).
+static func _col(v: Variant, r: float, fallback: String) -> Color:
+	var c: Variant = _pick(v, r)
+	return (Color.html(str(c)) if c != null else Color.html(fallback)).srgb_to_linear()
+
+
+## One person of `look`: {look, age, key (what makes two people look alike: look, top and bottom colour), height,
+## build, texels: PackedColorArray of ROW_W (the look row), tags}. `rnd` is 16 numbers in 0..1 (the person's own).
+static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array) -> Dictionary:
+	var sex := str(look.sex)
+	var ages: Array = look.get("ages", ["adult"])
+	var age := str(_pick(ages, rnd[0]))
+	var hl: Dictionary = (d.get("hairline", {}) as Dictionary).get(sex, {})
+	var skin := _col(d.get("skin"), rnd[1], "#a86b45")
+	var hair := _col(d.get("hairGrey") if age == "elder" else d.get("hair"), rnd[2], "#1f1b1a")
+	var top := _col(look.get("top"), rnd[3], "#d9d4c6")
+	var top2 := _col(look.get("top2"), rnd[4], "#8a8478")
+	var bottom := _col(look.get("bottom"), rnd[5], "#3b3a3c")
+	var shoes := _col(look.get("shoes"), rnd[6], "#2a2726")
+	var scarf_kind := float(_pick(look.get("scarf", 0), rnd[7]))
+	var scarf := _col(look.get("scarfCol"), rnd[8], "#e8d8b8")
+	var accent := _col(look.get("accent"), rnd[8], "#f2f0ea")
+	var pattern := float(_pick(look.get("pattern", 0), rnd[9]))
+	var footwear := float(_pick(look.get("footwear", 0), rnd[10]))
+	var face := float(_pick(look.get("face", 0), rnd[11])) if sex == "m" else 0.0
+	var long_hair := float(_pick(look.get("hairLong", 0), rnd[12]))
+	# a kurta set's bottom often matches its top; a dupatta never has the top's own colour
+	if scarf_kind > 1.5 and scarf.is_equal_approx(top):
+		scarf = scarf.lerp(Color.html("#f0e6d2").srgb_to_linear(), 0.6)
+	var build := _range(look.get("build"), rnd[2] * 0.5 + rnd[9] * 0.5, 1.0)
+	var px: PackedColorArray = [
+		Color(skin.r, skin.g, skin.b, _range(look.get("sleeve"), rnd[13], 0.5)),
+		Color(hair.r, hair.g, hair.b, _range(look.get("hem"), rnd[14], 0.93)),
+		Color(top.r, top.g, top.b, _range(hl.get("front"), rnd[15], 1.76) + (0.02 if age == "elder" and sex == "m" else 0.0)),
+		Color(top2.r, top2.g, top2.b, _range(hl.get("back"), rnd[15], 1.6)),
+		Color(bottom.r, bottom.g, bottom.b, pattern),
+		Color(shoes.r, shoes.g, shoes.b, footwear),
+		Color(scarf.r, scarf.g, scarf.b, scarf_kind),
+		Color(accent.r, accent.g, accent.b, long_hair),
+		Color(face, float(hl.get("eye", 1.69)), float(look.get("denim", 0)), float(look.get("collar", 0))),
+		# the heavier half of the builds carries a belly (0 none to 1)
+		Color(clampf((build - 1.0) * 6.0, 0.0, 1.0) * (0.6 if sex == "f" else 1.0), 0.0, 0.0, 0.0),
+	]
+	var h := _range(look.get("height"), rnd[0] * 0.37 + rnd[5] * 0.63, 1.68)
+	if age == "elder":
+		h -= 0.02
+	return {"look": str(look.id), "sex": sex, "age": age, "key": "%s/%s/%s" % [look.id, top.linear_to_srgb().to_html(false), bottom.linear_to_srgb().to_html(false)],
+		"height": h, "build": build, "texels": px, "tags": look.get("tags", [])}
+
+
+## A weighted choice of `choices` ([[item, weight]]) by r in 0..1.
+static func weighted(list: Array, r: float) -> Variant:
+	var sum := 0.0
+	for c: Array in list:
+		sum += float(c[1])
+	var at := r * sum
+	for c: Array in list:
+		at -= float(c[1])
+		if at <= 0.0:
+			return c[0]
+	return list[list.size() - 1][0] if not list.is_empty() else null

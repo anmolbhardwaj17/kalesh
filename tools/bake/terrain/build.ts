@@ -117,6 +117,22 @@ export function emitGround(g: Pick<Ground, 'tg' | 'surface'>, pick: (cx: number,
     const facing = (uy * wz - uz * wy) * (n[0] as number) + (uz * wx - ux * wz) * (n[1] as number) + (ux * wy - uy * wx) * (n[2] as number);
     for (const i of facing > 0 ? [0, 2, 1] : [0, 1, 2]) m.idx.push(at.grp.vertex('ground', -1, (p[k + i * 3] as number) - at.o.x, p[k + i * 3 + 1] as number, (p[k + i * 3 + 2] as number) - at.o.z, n[0] as number, n[1] as number, n[2] as number));
   }
+  // the kerb faces of a kerbed forecourt (P2-275) in the landmark footing stone
+  for (let k = 0; k + 11 < s.kerbs.length; k += 12) {
+    const p = s.kerbs;
+    const at = groupAt(((p[k] as number) + (p[k + 3] as number) + (p[k + 6] as number)) / 3, ((p[k + 2] as number) + (p[k + 5] as number) + (p[k + 8] as number)) / 3);
+    if (!at) continue;
+    const m = at.grp.mesh('wallbase');
+    const n = [p[k + 9] as number, p[k + 10] as number, p[k + 11] as number];
+    const ux = (p[k + 3] as number) - (p[k] as number);
+    const uy = (p[k + 4] as number) - (p[k + 1] as number);
+    const uz = (p[k + 5] as number) - (p[k + 2] as number);
+    const wx = (p[k + 6] as number) - (p[k] as number);
+    const wy = (p[k + 7] as number) - (p[k + 1] as number);
+    const wz = (p[k + 8] as number) - (p[k + 2] as number);
+    const facing = (uy * wz - uz * wy) * (n[0] as number) + (uz * wx - ux * wz) * (n[1] as number) + (ux * wy - uy * wx) * (n[2] as number);
+    for (const i of facing > 0 ? [0, 2, 1] : [0, 1, 2]) m.idx.push(at.grp.vertex('wallbase', -1, (p[k + i * 3] as number) - at.o.x, p[k + i * 3 + 1] as number, (p[k + i * 3 + 2] as number) - at.o.z, n[0] as number, n[1] as number, n[2] as number));
+  }
   const out = new Map<number, MeshData[]>();
   for (const [id, grp] of groups) out.set(id, GROUND_MATERIALS.map((name) => grp.meshes.get(name)).filter((m): m is MeshData => m !== undefined && m.idx.length > 0));
   return out;
