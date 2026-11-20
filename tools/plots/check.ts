@@ -187,8 +187,8 @@ export function exitOf(inp: PlanInput, p: Prop, self: number, idx: ItemIndex, rf
   if (!f) return null;
   const g = inp.grid;
   const dirs: XZ[] = [[f.fx, f.fz], [-f.fx, -f.fz]];
-  // a stand's queue along the kerb pulls out sideways
-  if (p.by === 'stand') dirs.push([-f.fz, f.fx], [f.fz, -f.fx]);
+  // a stand's queue along the kerb pulls out sideways, and so does a pinned row (P2-161: a rank, a parallel row)
+  if (p.by === 'stand' || p.by === 'row') dirs.push([-f.fz, f.fx], [f.fz, -f.fx]);
   for (const [dx, dz] of dirs) {
     const along = Math.abs(dx * f.fx + dz * f.fz) > 0.5;
     const half = along ? f.hu : f.hv;
@@ -232,9 +232,13 @@ export function checkPlan(inp: PlanInput, plan: Plan): Record<string, number> {
   const out: Record<string, number> = {
     vehicle_overlap: 0, vehicle_wall: 0, vehicle_prop: 0, vehicle_off_ground: 0, vehicle_in_lane: 0, vehicle_no_exit: 0,
     scrap: 0, wall_stubs: 0, wall_on_path: 0, gate_no_way: 0,
+    // (P2-161) pinned rows that hold fewer vehicles than their study expects (place_rows.ts)
+    row_short: plan.stats.row_short ?? 0,
   };
   const idx = new ItemIndex(plan);
   const lanes = new LaneIndex(inp.lanes);
+  // (P2-161) a pinned row is checked against the lanes' own edges: it keeps off the lamp poles one by one
+  const laneEdges = new LaneIndex(inp.lanes.map((l) => ({ ...l, lamp: false })));
   // the raised footpath strips: nothing parks on them (their width from the area rule at their first point)
   const strips = new Map<string, { a: XZ; b: XZ; w: number }[]>();
   for (const w of plan.walls) {
@@ -291,8 +295,9 @@ export function checkPlan(inp: PlanInput, plan: Plan): Record<string, number> {
       for (let b = -1; b <= 1.0001; b += 0.5) {
         const x = f.x + f.fx * a * (f.hu - 0.08) - f.fz * b * (f.hv - 0.08);
         const z = f.z + f.fz * a * (f.hu - 0.08) + f.fx * b * (f.hv - 0.08);
-        if (clsAt(x, z) !== CL_OPEN || (strips.size && onStrip(x, z))) off = true;
-        if (lanes.clearance(x, z, y) < LANE_CLEAR - 1e-6) lane = true;
+        const k = clsAt(x, z);
+        if ((k !== CL_OPEN && !(p.on === 'walk' && k === CL_WALK) && !(p.on === 'bay' && k === CL_ROAD)) || (strips.size && onStrip(x, z))) off = true;
+        if ((p.by === 'row' ? laneEdges : lanes).clearance(x, z, y) < LANE_CLEAR - 1e-6) lane = true;
         if (idx.blocked(x, z, i, -1e9, 0.1) && !idx.blocked(x, z, i, -1e9, 0)) wall = true;
       }
     }

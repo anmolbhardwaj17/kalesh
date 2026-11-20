@@ -302,7 +302,18 @@ export async function buildPlots(opts = {}) {
     holes: f.geometry.coordinates.slice(1).map((r) => r.map(([lon, lat]) => toWorld(lat, lon))),
   }));
   // the first area that holds the point (outside its holes: the CP outer ring has the inner circle as a hole)
-  const areaAt = (x, z) => { for (const a of areas) if (inRing(x, z, a.ring) && !a.holes.some((h) => inRing(x, z, h))) return a.id; return null; };
+  // game km of the signed road map (final_network.json, the blueprints) to world metres: the tile index offset
+  const kmWorld = ([kx, ky]) => [kx * 1000 + off[0], -(ky * 1000) + off[1]];
+  const ringOf = (r) => (r.ring_km ? r.ring_km.map(kmWorld) : r.ring.map(([lon, lat]) => toWorld(lat, lon)));
+  // rule rings (P2-161): a ring of ground with its own rule fields over its area's (the golden street's market strip
+  // is open frontage, where the default would wall it as a compound); first match wins, before the areas
+  const ruleRings = (rules.rule_rings ?? []).map((r) => ({ id: `ring:${r.id}`, ring: ringOf(r), rule: r.rule ?? {} }));
+  const baseAreaAt = (x, z) => { for (const a of areas) if (inRing(x, z, a.ring) && !a.holes.some((h) => inRing(x, z, h))) return a.id; return null; };
+  for (const r of ruleRings) {
+    const c = r.ring.reduce((s, p) => [s[0] + p[0] / r.ring.length, s[1] + p[1] / r.ring.length], [0, 0]);
+    rules.areas[r.id] = { ...(rules.areas[baseAreaAt(c[0], c[1])] ?? {}), ...r.rule };
+  }
+  const areaAt = (x, z) => { for (const r of ruleRings) if (inRing(x, z, r.ring)) return r.id; return baseAreaAt(x, z); };
   const osm = { lots: [], walls: [], sites: [], fuel: [], taxi: [], water: [] };
   if (fs.existsSync(o.osm)) {
     const data = JSON.parse(fs.readFileSync(o.osm, 'utf8'));
@@ -352,6 +363,8 @@ export async function buildPlots(opts = {}) {
     grid, cls, height, roadDist, buildDist, runs, greenRuns, lanes, areaAt, rules,
     lots: rules.lots.map(pin), stands: rules.stands.map(pin), roadworks: rules.roadworks.map(pin), osm, seed: 38,
     backFaces: (rules.back_faces ?? []).map(pin), vendors: (rules.vendors ?? []).map(pin),
+    // pinned rows of parked vehicles (P2-161): ends in game km (a_km, b_km) or as [lat, lon] (a, b)
+    rows: (rules.rows ?? []).map((r) => ({ ...r, a: r.a_km ? kmWorld(r.a_km) : toWorld(r.a[0], r.a[1]), b: r.b_km ? kmWorld(r.b_km) : toWorld(r.b[0], r.b[1]) })),
   };
   const plan = makePlan(inp);
   // the prop recipe of the zone (P2-121): a piece of a kind the building set of its zone never has is not placed

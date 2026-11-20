@@ -34,7 +34,7 @@ const CLASS_OF = {
 /** Materials of decks and their parts: a triangle of these high over the ground marks the cells under it. */
 const DECK = new Set(['road', 'footpath', 'chowk', 'kerb', 'median', 'marking', 'joint', 'gore', 'parking', 'railbed', 'underside', 'fascia', 'barrier', 'platform', 'fob', 'ceiling', 'abutment', 'retaining', 'pier']);
 const HAS_HEIGHT = new Set([C_OPEN, C_GREEN, C_PAVED, C_MEDIAN]);
-const VEHICLES = new Set(['hatch', 'sedan', 'suv', 'van', 'taxi', 'auto', 'erick', 'scooter', 'moto', 'bus', 'truck', 'tempo']);
+const VEHICLES = new Set(['hatch', 'sedan', 'suv', 'van', 'taxi', 'auto', 'erick', 'scooter', 'moto', 'bus', 'truck', 'tempo', 'cycle_rick', 'police_van']);
 
 function f32(buf, at, n) {
   const out = new Float32Array(n);

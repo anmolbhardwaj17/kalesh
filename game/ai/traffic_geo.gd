@@ -1,0 +1,228 @@
+## The geometry of the lane followers (game/ai/traffic.gd): where a body stands on a lane piece, the footprint scan
+## that says how much room it has ahead of any other body, and the overlap test of two footprints. A footprint is a
+## Dictionary {p (centre), f (forward, flat, unit), l (left), hl, hw (half length and width), vis (drawn)}; the
+## traffic's agents carry those fields themselves, so the scan reads them with no copy. Pure and static: no state.
+## World metres (east +X, north -Z); the left of a heading t is (t.z, 0, -t.x).
+extends RefCounted
+
+## Sideways clearance two bodies keep (a body this far off the path ahead is not in the way), metres.
+const SIDE_M := 0.3
+## The bumper to bumper gap kept to a body ahead when stopped, metres.
+const GAP_M := 1.6
+## A body farther ahead than this is not looked at, metres.
+const LOOK_M := 24.0
+## Lanes narrower than this are shared by both directions: a body keeps left in them.
+const NARROW_M := 4.0
+
+
+## [position, direction] at distance s along a piece. `keep_left` (the ring's agents): kept left in a narrow lane
+## (shared by both directions) by enough that two bodies of half width hw coming the other way pass.
+static func frame(p: Dictionary, s: float, hw: float, keep_left := true) -> Array:
+	var pts: PackedVector3Array = p.pts
+	# the distance of every point along the piece, worked out once and kept on the piece (main thread only)
+	if not p.has("acc"):
+		var runs := PackedFloat32Array([0.0])
+		for k in range(1, pts.size()):
+			runs.append(runs[k - 1] + pts[k - 1].distance_to(pts[k]))
+		p["acc"] = runs
+	var acc: PackedFloat32Array = p.acc
+	# the last point at or before s (a point doubled by the bake has a zero segment: step back past it)
+	var i := clampi(acc.bsearch(s, false) - 1, 0, maxi(0, pts.size() - 2))
+	while i > 0 and acc[i + 1] - acc[i] < 1e-4:
+		i -= 1
+	while i < pts.size() - 2 and acc[i + 1] - acc[i] < 1e-4:
+		i += 1
+	var seg := acc[i + 1] - acc[i] if pts.size() > 1 else 0.0
+	var at := pts[0]
+	var dir := Vector3.FORWARD
+	if seg >= 1e-4:
+		dir = (pts[i + 1] - pts[i]) / seg
+		at = pts[i].lerp(pts[i + 1], clampf((s - acc[i]) / seg, 0.0, 1.0))
+	var w := float(p.width)
+	if keep_left and w > 0.0 and w < NARROW_M:
+		var left := Vector3(dir.z, 0.0, -dir.x).normalized()
+		# far enough for two to pass, but the body never more than 0.15 m over the lane's edge
+		at += left * maxf(0.0, minf(w * 0.5 - hw * 0.6 - 0.1, w * 0.5 - hw + 0.15))
+	return [at, dir]
+
+
+## The flat unit direction of a piece at its end (`at_end`) or its start.
+static func dir(pts: PackedVector3Array, at_end: bool) -> Vector2:
+	var a := pts[maxi(0, pts.size() - 2)] if at_end else pts[0]
+	var b := pts[pts.size() - 1] if at_end else pts[mini(1, pts.size() - 1)]
+	return Vector2(b.x - a.x, b.z - a.z).normalized()
+
+
+## Grid cells of `cell` metres -> the indices of the drawn bodies in them.
+static func grid(bodies: Array, cell: float) -> Dictionary:
+	var g := {}
+	for i in bodies.size():
+		var b: Dictionary = bodies[i]
+		if not bool(b.vis):
+			continue
+		var p: Vector3 = b.p
+		var k := Vector2i(floori(p.x / cell), floori(p.z / cell))
+		if g.has(k):
+			(g[k] as Array).append(i)
+		else:
+			g[k] = [i]
+	return g
+
+
+## The bumper to bumper room ahead of body i to any body in its way, and that body: Vector2(room, index), room INF
+## and index -1 when none. A body is in the way when its footprint reaches within SIDE_M of i's path. Where the
+## paths cross (headings over about 45 degrees apart), the one with farther to go to the crossing gives way and stops
+## before the other's path; the nearer one goes on. Bodies coming the other way pass by (keep left does the rest).
+static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float) -> Vector2:
+	var A: Dictionary = bodies[i]
+	if not bool(A.vis):
+		return Vector2(INF, -1.0)
+	var best := INF
+	var lead := -1
+	var ap: Vector3 = A.p
+	var af: Vector3 = A.f
+	var al: Vector3 = A.l
+	var ahl := float(A.hl)
+	var ahw := float(A.hw)
+	var k := Vector2i(floori(ap.x / cell), floori(ap.z / cell))
+	for dx in [-1, 0, 1]:
+		for dz in [-1, 0, 1]:
+			# a cell wholly behind the body holds nothing ahead of it
+			if af.x * dx + af.z * dz < -0.75:
+				continue
+			var bucket: Variant = g.get(k + Vector2i(dx, dz))
+			if bucket == null:
+				continue
+			for j: int in bucket:
+				if j == i:
+					continue
+				var B: Dictionary = bodies[j]
+				var r: Vector3 = (B.p as Vector3) - ap
+				if absf(r.y) > 3.0:
+					continue
+				r.y = 0.0
+				var fwd := r.dot(af)
+				if fwd <= 0.0 or fwd > LOOK_M:
+					continue
+				var bf: Vector3 = B.f
+				var c := af.dot(bf)
+				if c < -0.7:
+					continue
+				var ca := absf(c)
+				var sa := sqrt(maxf(0.0, 1.0 - ca * ca))
+				var bhl := float(B.hl)
+				var bhw := float(B.hw)
+				var ext_side := bhw * ca + bhl * sa
+				var ext_fwd := bhl * ca + bhw * sa
+				var side := r.dot(al)
+				var room := INF
+				if ca < 0.7:
+					# crossing paths: distances along each heading to where the centre lines meet
+					var den := af.x * bf.z - af.z * bf.x
+					if absf(den) < 1e-4:
+						continue
+					var ta := (r.x * bf.z - r.z * bf.x) / den
+					var tb := (r.x * af.z - r.z * af.x) / den
+					# room before A's front reaches B's path, and before B's front reaches A's path
+					var ra := ta - ahl - (bhw / maxf(sa, 0.3)) - SIDE_M
+					var rb := tb - bhl - (ahw / maxf(sa, 0.3)) - SIDE_M
+					if absf(side) < ahw + ext_side + SIDE_M:
+						room = fwd - ahl - ext_fwd
+					elif ta > 0.0 and ta < 20.0 and tb > -bhl - ahw - SIDE_M and tb < 20.0:
+						# both headed for the crossing: whoever is farther from it (in its own room) gives way;
+						# one already over the line goes on
+						var a_first := ra <= 0.0 and rb > 0.0
+						var b_first := rb <= 0.0 and ra > 0.0
+						if b_first or (not a_first and (rb < ra or (is_equal_approx(rb, ra) and j < i))):
+							room = ra + GAP_M
+				elif absf(side) < ahw + ext_side + SIDE_M:
+					room = fwd - ahl - ext_fwd
+				if room < best:
+					best = room
+					lead = j
+	return Vector2(best, float(lead))
+
+
+## True when the lane beside body i, `shift` metres to its left (negative: right), is free for it to move over: no
+## body whose middle lies in that lane within `back` metres behind or `front` metres ahead of i's middle.
+static func side_free(i: int, bodies: Array, g: Dictionary, cell: float, shift: float, back: float, front: float) -> bool:
+	var A: Dictionary = bodies[i]
+	var ap: Vector3 = A.p
+	var af: Vector3 = A.f
+	var al: Vector3 = A.l
+	var k := Vector2i(floori(ap.x / cell), floori(ap.z / cell))
+	for dx in [-1, 0, 1]:
+		for dz in [-1, 0, 1]:
+			var bucket: Variant = g.get(k + Vector2i(dx, dz))
+			if bucket == null:
+				continue
+			for j: int in bucket:
+				if j == i:
+					continue
+				var B: Dictionary = bodies[j]
+				var r: Vector3 = (B.p as Vector3) - ap
+				if absf(r.y) > 3.0:
+					continue
+				var fwd := r.dot(af)
+				var reach := float(A.hl) + float(B.hl)
+				if fwd < -back - reach or fwd > front + reach:
+					continue
+				# anywhere in the band i sweeps counts (a body already moving over is in the way too), but not a body
+				# in line with i in its own lane: its leader and its follower stay where they are
+				var side := r.dot(al)
+				var clear := float(A.hw) + float(B.hw) + SIDE_M
+				if side > minf(0.0, shift) - clear and side < maxf(0.0, shift) + clear and absf(side) > clear - SIDE_M * 0.5:
+					return false
+	return true
+
+
+## Overlap depth of two footprints (separating axis test on the four box axes), each shrunk by `inset` a side; 0 when
+## they do not overlap.
+static func box_overlap(A: Dictionary, B: Dictionary, inset: float) -> float:
+	var d: Vector3 = (B.p as Vector3) - (A.p as Vector3)
+	d.y = 0.0
+	var depth := INF
+	for ax: Vector3 in [A.f, A.l, B.f, B.l]:
+		var ra := half_on(A, ax) - inset
+		var rb := half_on(B, ax) - inset
+		var o := ra + rb - absf(d.dot(ax))
+		if o <= 0.0:
+			return 0.0
+		depth = minf(depth, o)
+	return depth
+
+
+static func half_on(P: Dictionary, ax: Vector3) -> float:
+	return float(P.hl) * absf((P.f as Vector3).dot(ax)) + float(P.hw) * absf((P.l as Vector3).dot(ax))
+
+
+## The pairs of drawn bodies among the first `n` whose footprints overlap (boxes shrunk by `inset` a side), as
+## [index, index, depth metres], found through the grid (each body against the 3 x 3 cells around it).
+static func overlaps(bodies: Array, n: int, g: Dictionary, cell: float, inset: float) -> Array:
+	var out := []
+	for i in n:
+		var A: Dictionary = bodies[i]
+		if not bool(A.vis):
+			continue
+		var ap: Vector3 = A.p
+		var k := Vector2i(floori(ap.x / cell), floori(ap.z / cell))
+		for dx in [-1, 0, 1]:
+			for dz in [-1, 0, 1]:
+				var bucket: Variant = g.get(k + Vector2i(dx, dz))
+				if bucket == null:
+					continue
+				for j: int in bucket:
+					if j <= i or j >= n:
+						continue
+					var B: Dictionary = bodies[j]
+					var bp: Vector3 = B.p
+					if absf(bp.y - ap.y) > 3.0:
+						continue
+					# two bodies farther apart than their long sides reach cannot touch (most of a cell's bodies)
+					var reach := float(A.hl) + float(A.hw) + float(B.hl) + float(B.hw)
+					if absf(bp.x - ap.x) > reach or absf(bp.z - ap.z) > reach:
+						continue
+					var depth := box_overlap(A, B, inset)
+					if depth > 0.0:
+						out.append([i, j, snappedf(depth, 0.01)])
+	return out

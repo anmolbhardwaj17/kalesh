@@ -237,7 +237,7 @@ func _lane_systems(dir: String) -> void:
 	add_child(access)
 	traffic = Traffic.new()
 	traffic.name = "Traffic"
-	traffic.setup(lanes)
+	traffic.setup(lanes, self)
 	add_child(traffic)
 	gps = Gps.new()
 	gps.name = "Gps"

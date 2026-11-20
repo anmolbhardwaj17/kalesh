@@ -10,7 +10,8 @@ const Geo := preload("res://scenes/standin/geo.gd")
 
 ## Vehicle footprints of tools/plots/plan.ts SIZES (length, width): a part may not reach past them by more than 10 cm.
 const SIZES := {"hatch": [4.4, 1.8], "sedan": [4.8, 1.8], "suv": [4.8, 1.85], "taxi": [4.8, 1.8], "van": [3.95, 1.55],
-	"auto": [2.9, 1.4], "erick": [2.85, 1.15], "scooter": [1.9, 0.75], "moto": [2.1, 0.85], "scrap": [4.4, 1.8]}
+	"auto": [2.9, 1.4], "erick": [2.85, 1.15], "scooter": [1.9, 0.75], "moto": [2.1, 0.85], "scrap": [4.4, 1.8],
+	"cycle_rick": [2.4, 1.1], "police_van": [4.5, 1.8]}
 
 var t
 var tree: SceneTree
@@ -192,11 +193,18 @@ func test_parked_kinds_draw_delivered_models_as_banded_multimeshes() -> void:
 	while not sys.attach(tile, part):
 		pass
 	var mm := 0
+	var shadows := []
 	for n: Node in root.get_children():
 		if n is MultiMeshInstance3D:
 			mm += 1
 			t.ok(String(n.name).begins_with("Plots_parked_"), "%s is a parked model node" % n.name)
-	t.ok(mm == (part.groups as Dictionary).size() * 4, "four band nodes per model (%d)" % mm)
+			shadows.append((n as GeometryInstance3D).cast_shadow)
+	t.ok(mm == (part.groups as Dictionary).size() * 7, "four band nodes and three shadow proxies per model (%d)" % mm)
+	t.ok(shadows.slice(0, 7) == [0, 0, 0, 0, 3, 3, 3], "the bands cast no shadow, their lower-level proxies only cast (%s)" % str(shadows.slice(0, 7)))
+	# the proxy holds the close band's rows (a camera at the first sedan bands it close)
+	var g0: Dictionary = part.groups[part.groups.keys()[0]]
+	sys._band_group(g0, Vector3(g0.origin) + (g0.pos as PackedVector3Array)[0])
+	t.ok((g0.mm[4] as MultiMesh).visible_instance_count == (g0.mm[0] as MultiMesh).visible_instance_count and (g0.mm[0] as MultiMesh).visible_instance_count >= 1, "the shadow proxy draws the close band's vehicles")
 	t.ok(sys.info().modelVehicles == 2, "info counts the model vehicles")
 	sys.dispose(tile, part)
 	t.ok(sys.info().modelVehicles == 0, "dispose takes them back")

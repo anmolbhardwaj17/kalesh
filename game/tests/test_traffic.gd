@@ -1,0 +1,300 @@
+## The traffic's data and pure parts (P2-161): the kinds and the golden street zone hold the numbers of
+## GOLDEN_STREET.md section 6 row 9, a mix is dealt in its exact shares, the signal's phases, its countdown and what it
+## tells a vehicle at each aspect, the footprint scan and the lane beside, the lanes beside a piece by its id, and the
+## signal head's lenses and countdown face lying where the countdown shader looks for them. The run itself (2 minutes
+## on the real tiles: no overlap, no body off its lane, stops at the red) is the scenario golden_pd01_life.
+extends RefCounted
+
+const Bodies := preload("res://ai/traffic_bodies.gd")
+const Zone := preload("res://ai/traffic_zone.gd")
+const Signals := preload("res://ai/traffic_signals.gd")
+const Habits := preload("res://ai/traffic_habits.gd")
+const TG := preload("res://ai/traffic_geo.gd")
+const Standins := preload("res://vehicles/vehicle_standins.gd")
+const KitGeo := preload("res://scenes/standin/geo.gd")
+const PropLib := preload("res://world/props/prop_library.gd")
+const SignalKind := preload("res://world/props/kinds/traffic_signal.gd")
+const MODES := ["car", "auto", "two_wheeler", "cycle", "emergency"]
+
+var t: RefCounted
+var tree: SceneTree
+
+
+## A lanes system with no tiles: every piece is unloaded.
+class NoLanes extends RefCounted:
+	func piece(_id: String) -> Dictionary:
+		return {}
+
+
+func test_kinds_are_whole_and_a_cycle_rickshaw_is_slow() -> void:
+	var kinds := Bodies.kinds()
+	for id: String in ["car", "car_any", "auto", "two_wheeler", "erick", "cycle_rick", "bus"]:
+		t.ok(kinds.has(id), "kind %s is in kinds.json" % id)
+	for id: String in kinds:
+		var k: Dictionary = kinds[id]
+		t.ok(str(k.get("mode", "")) in MODES, "%s drives as an access mode of the lane model (%s)" % [id, k.get("mode")])
+		t.ok(float(k.get("speed", 0.0)) > 0.0 and (k.get("half", []) as Array).size() == 2, "%s has a speed and a footprint" % id)
+		var body: Dictionary = k.get("body", {})
+		t.ok(body.has("set") or body.has("model") or body.has("standin"), "%s names what is drawn for it" % id)
+		var red: Dictionary = k.get("red", {})
+		t.ok(float(red.get("jump", 0.0)) + float(red.get("creep", 0.0)) <= 1.0, "%s: the red habits are shares of one draw" % id)
+	var rick: Dictionary = kinds.cycle_rick
+	t.ok(str(rick.mode) == "cycle", "a cycle rickshaw drives as mode cycle (the only wheels the Chowk lets in)")
+	t.less(float(rick.speed) * float((rick.vary as Array)[1]) * 3.6, 10.0, "the fastest cycle rickshaw stays under 10 km/h")
+	t.ok(str(kinds.erick.mode) == "auto", "an e-rickshaw is kept out where autos are")
+	# the owner's rule of 20 Nov: every car and bus stops, 5 to 15 percent of two-wheelers and autos creep or jump
+	for id: String in ["car", "car_any", "bus"]:
+		var r: Dictionary = kinds[id].red
+		t.ok(float(r.creep) + float(r.jump) + float(r.early_p) == 0.0, "every %s stops at a red" % id)
+	for id: String in ["two_wheeler", "auto"]:
+		var r: Dictionary = kinds[id].red
+		var share := float(r.creep) + float(r.jump) + float(r.early_p)
+		t.ok(share >= 0.05 and share <= 0.15 + 1e-9, "5 to 15 percent of %s creep, jump or set off early (%.0f)" % [id, share * 100.0])
+	for id: String in Bodies.RING_KIND.values():
+		t.ok(kinds.has(id), "the ring's kind %s exists" % id)
+
+
+func test_the_golden_zone_holds_the_design_numbers() -> void:
+	var z: Dictionary = Zone.zones().get("pd01", {})
+	t.ok(not z.is_empty(), "the zone pd01 is in zones.json")
+	if z.is_empty():
+		return
+	# the day flow and mix of one carriageway, from its sources (northbound: ids nb_*)
+	var per_min := {}
+	var total := 0.0
+	for s: Dictionary in z.sources:
+		if not str(s.id).begins_with("nb_"):
+			continue
+		if s.has("everyS"):
+			per_min[str(s.kind)] = float(per_min.get(str(s.kind), 0.0)) + 60.0 / float(s.everyS)
+			total += 60.0 / float(s.everyS)
+			continue
+		var mix: Dictionary = z.mixes[str(s.mix)]
+		var sum := 0.0
+		for k: String in mix:
+			sum += float(mix[k])
+		for k: String in mix:
+			per_min[k] = float(per_min.get(k, 0.0)) + float(s.perMin) * float(mix[k]) / sum
+		total += float(s.perMin)
+	t.ok(total * 2.0 >= 30.0 and total * 2.0 <= 60.0, "30 to 60 vehicles pass a carriageway's stand line in 2 minutes by day (%.1f)" % (total * 2.0))
+	for row: Array in [["auto", 25.0, 35.0], ["two_wheeler", 30.0, 40.0], ["car", 15.0, 25.0], ["erick", 5.0, 15.0]]:
+		var share := float(per_min.get(row[0], 0.0)) / total * 100.0
+		t.ok(share >= float(row[1]) + 2.0 and share <= float(row[2]) - 2.0, "%s are %.1f percent of the day mix, well inside %d to %d" % [row[0], share, int(row[1]), int(row[2])])
+	t.near(float(per_min.get("bus", 0.0)) * 2.0, 1.0, 0.3, "about one bus a minute over both carriageways")
+	for s: Dictionary in z.sources:
+		if str(s.id).begins_with("chowk"):
+			t.ok((z.mixes[str(s.mix)] as Dictionary).keys() == ["cycle_rick"], "only cycle rickshaws are put down in the Chowk (%s)" % s.id)
+	# no car turns at the crossing: every listed turn but the rickshaws' turn back is shut
+	for path: String in z.turns:
+		t.ok(float(z.turns[path]) == 0.0 or path == "jn560827592.8:0", "the turn %s is shut (the turn back inside the Chowk mouth is the one open)" % path)
+	t.ok(Zone.light_of(15.0) == "day" and Zone.light_of(19.0) == "dusk" and Zone.light_of(22.0) == "night" and Zone.light_of(5.0) == "night", "day, dusk and night split as the target board does")
+	var w := Zone.km_world([0.705, 4.71], Vector2(621.6, 467.2))
+	t.near(w.x, 1326.6, 1e-3, "game km to world metres, x")
+	t.near(w.z, -4242.8, 1e-3, "game km to world metres, z (north is -Z)")
+
+
+func test_a_mix_is_dealt_in_its_exact_shares() -> void:
+	var z := Zone.new()
+	z.d = Zone.zones().get("pd01", {})
+	z._rng.seed = 3
+	var s := {"spec": {"mix": "nsm_kerb"}, "deck": []}
+	var got := {}
+	for n in Zone.DECK:
+		var k := z._deal(s)
+		got[k] = int(got.get(k, 0)) + 1
+	var mix: Dictionary = z.d.mixes.nsm_kerb
+	for k: String in mix:
+		t.ok(absf(float(got.get(k, 0)) - float(mix[k]) * Zone.DECK) < 1.0, "one deck of %d holds %s in its share (%d of %.1f)" % [Zone.DECK, k, int(got.get(k, 0)), float(mix[k]) * Zone.DECK])
+	t.ok((s.deck as Array).is_empty(), "the deck is dealt out, the next card starts a new one")
+	t.ok(z.turn_weight("jn560827592.1:0", true) == 0.0 and z.turn_weight("jn560827592.8:0", false) == 3.0, "a listed turn has its weight, straightest or not")
+	t.ok(z.turn_weight("s436.2:1", true) == 1.0 and z.turn_weight("jn11133944376.7:0", false) == 0.0, "a way not listed is taken only when it is the straightest on")
+
+
+## A deck's cards are spread (P2-292): any 18 cards in a row (a source's 2 minutes) hold each kind of the mix to within
+## 2 cards of its share, across deck boundaries, for every mix of the golden zone.
+func test_any_run_of_cards_holds_the_mix() -> void:
+	var z := Zone.new()
+	z.d = Zone.zones().get("pd01", {})
+	for mix: String in ["nsm_kerb", "nsm_median"]:
+		z._rng.seed = 11
+		var s := {"spec": {"mix": mix}, "deck": []}
+		var cards := []
+		for n in Zone.DECK * 4:
+			cards.append(z._deal(s))
+		var shares: Dictionary = z.d.mixes[mix]
+		var total := 0.0
+		for k: String in shares:
+			total += float(shares[k])
+		var worst := 0.0
+		for at in cards.size() - 18:
+			var run := cards.slice(at, at + 18)
+			for k: String in shares:
+				worst = maxf(worst, absf(float(run.count(k)) - float(shares[k]) / total * 18.0))
+		t.ok(worst <= 2.0, "%s: every run of 18 cards within %.1f cards of the shares (2 at most)" % [mix, worst])
+	var r := RandomNumberGenerator.new()
+	r.seed = 1
+	var spread := Zone.spread(["a", "a", "a", "a", "b", "b", "b", "b", "c", "c"], r)
+	t.ok(spread.size() == 10 and spread.count("a") == 4 and spread.count("c") == 2, "spreading keeps every card")
+
+
+func _signals() -> Node3D:
+	var s: Node3D = Signals.new()
+	s.setup(NoLanes.new(), null)
+	return s
+
+
+func test_the_signal_runs_its_phases_and_counts_down_to_one() -> void:
+	var s := _signals()
+	var sig: Dictionary = s.signals.get("pd01_crossing", {})
+	t.ok(not sig.is_empty(), "the Red Fort crossing's signal is in signals.json")
+	if sig.is_empty():
+		s.free()
+		return
+	t.near(float(sig.cycle_s), 72.0, 1e-6, "its cycle is 72 s")
+	for ph: Dictionary in sig.phases:
+		var want_s := [20.0, 45.0] if ph.has("go") else [3.0, 3.0] if ph.has("amber") else [2.0, 2.0]
+		t.ok(float(ph.s) >= want_s[0] and float(ph.s) <= want_s[1], "a phase of %s s is inside the owner's numbers (green 20 to 45, amber 3, all red 2)" % ph.s)
+	# [sim second, main aspect, shows, chowk aspect]
+	for row: Array in [[0.0, 2, 42, 0], [41.2, 2, 1, 0], [42.5, 1, 0, 0], [45.5, 0, 27, 0], [47.5, 0, 25, 2], [66.5, 0, 6, 2], [71.4, 0, 1, 0], [72.0, 2, 42, 0]]:
+		s.t = float(row[0])
+		var main: Dictionary = s._state(sig, "main")
+		var chowk: Dictionary = s._state(sig, "chowk")
+		t.ok(int(main.aspect) == int(row[1]) and int(chowk.aspect) == int(row[3]), "at %.1f s main is %s and the Chowk %s" % [row[0], ["red", "amber", "green"][int(row[1])], ["red", "amber", "green"][int(row[3])]])
+		t.ok(Signals._shown(main) == int(row[2]), "at %.1f s the main heads show %d (%d)" % [row[0], int(row[2]), Signals._shown(main)])
+	# the groups are never green together, and each second of a cycle the countdown steps by one
+	var last := -1
+	for k in 144:
+		s.t = float(k) * 0.5
+		var m: Dictionary = s._state(sig, "main")
+		var c: Dictionary = s._state(sig, "chowk")
+		t.ok(not (int(m.aspect) != 0 and int(c.aspect) != 0), "main and the Chowk are never open together (%.1f s)" % s.t)
+		var shows := Signals._shown(m)
+		if k % 2 == 0:
+			t.ok(last < 0 or shows == 0 or last == 0 or shows == last - 1 or (last == 1 and shows > 1), "the countdown steps a second at a time (%d after %d at %.0f s)" % [shows, last, s.t])
+			last = shows
+	s.free()
+
+
+func test_what_the_signal_tells_a_vehicle() -> void:
+	var s := _signals()
+	s.reset(5)
+	var law := {"red": {"creep": 0.0, "creep_m": 0.0, "jump": 0.0, "early": 0.0, "early_p": 0.0}}
+	var p := {"length": 43.0}
+	var car := {"piece": "s436.2:1", "s": 20.0, "hl": 2.0, "speed": 8.0, "k": law}
+	s.step(1.0 / 60.0, 10.0)
+	t.ok(is_inf(s.room(car, p, "jn560827592.3:0", false, 0.05)), "green: go")
+	t.ok(is_inf(s.room({"piece": "s125.1:0", "s": 1.0, "hl": 2.0, "speed": 8.0, "k": law}, p, "", false, 0.05)), "a piece with no signal: go")
+	# amber at 42 s: 16 m from the line at 8 m/s it can stop (needs 10.7 m); at 3 m from it, it cannot and goes on
+	s.step(1.0 / 60.0, 42.5)
+	t.near(s.room(car, p, "jn560827592.3:0", false, 0.05), 43.0 - 5.0 - 22.0 - Signals.LINE_GAP_M, 1e-4, "amber with room to stop: its front may go to half a metre before the line")
+	var late := {"piece": "s436.3:1", "s": 33.0, "hl": 2.0, "speed": 8.0, "k": law}
+	t.ok(is_inf(s.room(late, p, "jn560827592.2:0", false, 0.05)), "amber too near to stop: it goes on")
+	# red at 45 s
+	s.step(1.0 / 60.0, 46.0)
+	t.ok(is_inf(s.room(late, p, "jn560827592.2:0", false, 0.05)), "and it stays committed through the red that follows")
+	t.near(s.room(car, p, "jn560827592.3:0", false, 0.05), 15.5, 1e-4, "red: the same stop point")
+	var at_line := {"piece": "s436.2:1", "s": 35.6, "hl": 2.0, "speed": 0.0, "k": law}
+	t.ok(s.room(at_line, p, "jn560827592.3:0", false, 0.05) == 0.0, "red, front at the stop point: stand")
+	t.ok(is_inf(s.room({"piece": "s436.2:1", "s": 30.0, "hl": 1.2, "speed": 2.0, "k": law}, p, "jn560827592.0:0", false, 0.05)), "a movement that never waits (the left turn into the Chowk) goes on red")
+	t.ok(int(s.audit.ranRed) == 0, "no front past the line on red so far")
+	var runner := {"piece": "s5127.2:1", "s": 172.0, "hl": 2.0, "speed": 8.0, "k": law, "red": {"n": int(s.signals.pd01_crossing.groups.main.red), "habit": "stop", "early": 0.0, "creep": 0.0, "counted": false, "over": false, "ran": false}}
+	s.room(runner, {"length": 175.0}, "jn560827592.6:0", false, 0.05)
+	t.ok(int(s.audit.ranRed) == 1, "a law-abiding front 4 m past the line on red is counted")
+	# a jumper goes when the box is empty, never when another group is in it
+	var bike := {"piece": "s436.2:1", "s": 30.0, "hl": 1.0, "speed": 3.0, "k": {"red": {"creep": 0.0, "creep_m": 0.0, "jump": 1.0, "early": 0.0, "early_p": 0.0}}}
+	t.ok(not is_inf(s.room(bike, p, "jn560827592.3:0", true, 0.05)), "a jumper waits while the box is busy")
+	t.ok(is_inf(s.room(bike, p, "jn560827592.3:0", false, 0.05)) and int(s.audit.jumped) == 1, "and goes through when it is empty (counted once)")
+	bike["kind"] = "two_wheeler"
+	# a creeper at the front rolls on a little, never further than its kind says
+	var creeper := {"piece": "s436.3:1", "s": 36.0, "hl": 1.0, "speed": 0.0, "k": {"red": {"creep": 1.0, "creep_m": 2.0, "jump": 0.0, "early": 0.0, "early_p": 0.0}}}
+	var room := 0.0
+	for k in 400:
+		room = s.room(creeper, p, "jn560827592.2:0", false, 0.05)
+	t.near(room, 43.0 - 5.0 - 37.0 - Signals.LINE_GAP_M + 2.0, 1e-3, "a creeper's stop point moves 2 m past its first one")
+	t.ok(int(s.audit.crept) == 1 and int(s.audit.ranRed) == 1, "a creep is counted as a creep, not as running the red")
+	s.free()
+
+
+func _body(x: float, z: float, hl := 2.0, hw := 0.9) -> Dictionary:
+	return {"p": Vector3(x, 0.0, z), "f": Vector3(0, 0, -1), "l": Vector3(-1, 0, 0), "hl": hl, "hw": hw, "vis": true}
+
+
+func test_the_room_ahead_and_the_lane_beside() -> void:
+	# a body heading north at the origin; east is +X, so the lane on its right is at x +3.3 (left is -X)
+	var ahead := [_body(0, 0), _body(0, -12)]
+	var fr := TG.free_ahead(0, ahead, TG.grid(ahead, 24.0), 24.0)
+	t.near(fr.x, 8.0, 1e-4, "a body 12 m ahead in the lane: 8 m bumper to bumper")
+	t.ok(int(fr.y) == 1, "and it is the body that limits the room")
+	var beside := [_body(0, 0), _body(3.3, -12)]
+	t.ok(is_inf(TG.free_ahead(0, beside, TG.grid(beside, 24.0), 24.0).x), "a body in the next lane is not in the way")
+	var alongside := [_body(0, 0), _body(3.3, 1.0)]
+	t.ok(not TG.side_free(0, alongside, TG.grid(alongside, 24.0), 24.0, -3.3, 6.0, 4.0), "no moving over with a body alongside in that lane")
+	var clear := [_body(0, 0), _body(3.3, -30.0), _body(0, -6.0)]
+	t.ok(TG.side_free(0, clear, TG.grid(clear, 24.0), 24.0, -3.3, 6.0, 4.0), "the lane is free when its bodies are far ahead, and the body in line ahead does not count")
+	var half := [_body(0, 0), _body(2.3, 5.0)]
+	t.ok(not TG.side_free(0, half, TG.grid(half, 24.0), 24.0, -3.3, 6.0, 4.0), "a body moving over between the two lanes, just behind, is in the way")
+	var follower := [_body(0, 0), _body(0.4, 6.0)]
+	t.ok(TG.side_free(0, follower, TG.grid(follower, 24.0), 24.0, -3.3, 6.0, 4.0), "the body that follows in line is not: it sees the one ahead move")
+	var bikes := [_body(-1.0, 0, 0.95, 0.3), _body(0.9, -0.5, 0.95, 0.3)]
+	t.ok(is_inf(TG.free_ahead(0, bikes, TG.grid(bikes, 24.0), 24.0).x), "two bikes ride side by side in one lane")
+	var hit := [_body(0, 0), _body(0.5, -3.0)]
+	var found := TG.overlaps(hit, 2, TG.grid(hit, 24.0), 24.0, 0.1)
+	t.ok(found.size() == 1 and float(found[0][2]) > 0.5, "two bodies inside each other are found through the grid (%s)" % [found])
+
+
+func test_the_lanes_beside_a_piece() -> void:
+	t.ok(Array(Habits.siblings("s3815.2:1")) == ["s3815.3:1", "s3815.1:1"], "the lanes beside s3815.2:1 are lanes 3 and 1 of the same strip and part")
+	t.ok(Habits.siblings("oddname").is_empty(), "an id with no lane number has none")
+
+
+func test_stand_in_bodies_fit_their_footprints() -> void:
+	for kind: String in Standins.SIZES:
+		var s := KitGeo.Sink.new()
+		t.ok(Standins.build(s, kind, 1), "%s is a body this file builds" % kind)
+		var mesh := s.to_mesh({})
+		var box := mesh.get_aabb()
+		var size: Array = Standins.SIZES[kind]
+		t.ok(mesh.get_surface_count() > 0 and box.size.y > 1.0, "%s is a real shape (%.2f m tall)" % [kind, box.size.y])
+		t.less(box.size.z, float(size[0]) + 0.1, "%s is no longer than its footprint (%.2f m)" % [kind, box.size.z])
+		t.less(box.size.x, float(size[1]) + 0.1, "%s is no wider than its footprint (%.2f m)" % [kind, box.size.x])
+		t.near(box.position.y, 0.0, 0.06, "%s stands on the ground" % kind)
+	t.ok(not Standins.build(KitGeo.Sink.new(), "hatch", 0), "a kind it does not build is left to the caller")
+
+
+## The countdown shader finds a signal head's parts by where they lie on the model: the kind must put them there.
+func test_the_signal_head_is_where_the_countdown_shader_looks() -> void:
+	var k := PropLib.kind("traffic_signal")
+	t.ok(not k.is_empty(), "the traffic signal is in the prop library")
+	if k.is_empty():
+		return
+	var mesh: Mesh = k.lods[0]
+	var lens_y := SignalKind.HEAD_C.y
+	var found := false
+	for i in mesh.get_surface_count():
+		var mat := mesh.surface_get_material(i)
+		if not (mat is ShaderMaterial) or (mat as ShaderMaterial).shader != PropLib.GLOW_SHADER:
+			continue
+		found = true
+		var sm := mat as ShaderMaterial
+		t.near(float(sm.shader.get_shader_uniform_list().size()), 4.0, 0.0, "the shader has its four numbers (energy and the three heights)")
+		var verts: PackedVector3Array = mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+		var lens := [0, 0, 0]
+		var face_lo := INF
+		var face_hi := -INF
+		var face_x := 0.0
+		for v in verts:
+			if v.y > lens_y - 0.55:
+				var idx := 0 if v.y - lens_y > 0.165 else 2 if v.y - lens_y < -0.165 else 1
+				lens[idx] += 1
+				t.ok(absf(v.y - (lens_y + [0.33, 0.0, -0.33][idx])) <= SignalKind.LENS_R + 0.02, "a lens vertex lies in its own band (%.3f)" % v.y)
+			else:
+				face_lo = minf(face_lo, v.y)
+				face_hi = maxf(face_hi, v.y)
+				face_x = maxf(face_x, absf(v.x))
+		t.ok(lens[0] > 0 and lens[0] == lens[1] and lens[1] == lens[2], "three lenses of the same build, red at the top (%s)" % [lens])
+		t.near(face_lo, SignalKind.TIMER_C.y - 0.12, 0.002, "the countdown face starts 12 cm under its middle")
+		t.near(face_hi, SignalKind.TIMER_C.y + 0.12, 0.002, "and ends 12 cm over it")
+		t.near(face_x, 0.15, 0.002, "and is 30 cm wide: two digits at plus and minus 6.5 cm")
+	t.ok(found, "the head has a surface drawn by the countdown shader")
+	t.near(SignalKind.TIMER_C.y, 2.8, 1e-6, "the shader's timer_y is the kind's")
+	t.near(lens_y, 3.55, 1e-6, "the shader's lens_y is the kind's")

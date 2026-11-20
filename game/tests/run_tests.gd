@@ -23,6 +23,8 @@ const SUITES := [
 	"res://tests/test_tiles.gd",
 	"res://tests/test_streaming.gd",
 	"res://tests/test_access_routes.gd",
+	"res://tests/test_traffic.gd",
+	"res://tests/test_traffic_solid.gd",
 	"res://tests/test_landmarks.gd",
 	"res://tests/test_landmark_kit.gd",
 	"res://tests/test_infra_kit.gd",

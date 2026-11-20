@@ -43,6 +43,8 @@ import { writeSiteTile } from './meshio.ts';
 import type { MedianRef } from '../mesh/medianfaces.ts';
 import { readRules, stripVariants } from '../infra/variants.ts';
 import { flushStrips, parseStreets, pavedSet } from '../mesh/paved.ts';
+import { baySet, parseBays } from '../mesh/bays.ts';
+import type { StreetBay } from '../mesh/bays.ts';
 import type { PavedStreet } from '../mesh/paved.ts';
 import type { VariantRules } from '../infra/variants.ts';
 
@@ -81,6 +83,16 @@ export async function runMeshStep(ctx: StepContext, laneBuild: LaneBuild, elevat
     input.paved = p.set;
     input.strips = flushStrips(input.strips, p.set);
     for (const r of p.record.streets) log(`[mesh] paved street ${r.id}: ${r.strips} strips (${r.m} m), ${r.junctions} junctions, flush from wall to wall`);
+  }
+  // kerbside lay-bys (P2-292): stretches of edge lanes drawn as parking at the carriageway's height
+  const bays = readStreetBays(ctx.root);
+  if (bays.length) {
+    const b = baySet(input.strips, bays);
+    input.bays = b.set;
+    for (const r of b.record) {
+      if (!r.quads) throw new Error(`street_bays.json: bay ${r.id} covers no station quad of its edge (check edge, fromS, toS)`);
+      log(`[mesh] lay-by ${r.id}: ${r.strips} strip(s), ${r.quads} quads (${r.m} m)`);
+    }
   }
   // built twice: the mesh must not depend on anything but the lane model and the heights
   const mesh = buildRoadMesh(input);
@@ -247,6 +259,12 @@ export function readMedianWalls(root: string): MedianWall[] {
 export function readStreetSurfaces(root: string): PavedStreet[] {
   const file = path.join(root, 'harness', 'data', 'street_surfaces.json');
   return fs.existsSync(file) ? parseStreets(JSON.parse(fs.readFileSync(file, 'utf8'))) : [];
+}
+
+/** The kerbside lay-bys (harness/data/street_bays.json, P2-292); [] without the file. */
+export function readStreetBays(root: string): StreetBay[] {
+  const file = path.join(root, 'harness', 'data', 'street_bays.json');
+  return fs.existsSync(file) ? parseBays(JSON.parse(fs.readFileSync(file, 'utf8'))) : [];
 }
 
 export function readMedianRefs(root: string, toBlock: (lat: number, lon: number) => P2): MedianRef[] {

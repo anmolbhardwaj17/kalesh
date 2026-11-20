@@ -5,9 +5,10 @@ import { describe, expect, it } from 'vitest';
 import { CL_BUILDING, CL_GREEN, CL_OPEN, CL_ROAD, CL_WALK, CL_WATER, cellOf, distanceField, makeGrid, sampleField, scanPolygon, scanTriangle } from './raster.ts';
 import { Path, boundaryRuns, joinRuns, simplify } from './edges.ts';
 import type { Rules } from './plan.ts';
-import type { Plan } from './plan.ts';
+import type { Plan, Row } from './plan.ts';
 import { LANE_CLEAR, SIZES, VEHICLES, checkPlan, footOverlap, footprintOf, makePlan, rectCorners } from './plan.ts';
 import { pruneEmptyLots } from './place_finish.ts';
+import { lampFeet } from './place_rows.ts';
 
 describe('raster', () => {
   it('fills the cells whose centres lie in a triangle, with its height', () => {
@@ -60,7 +61,7 @@ describe('edges', () => {
 });
 
 /** A 120 x 60 m block: open ground z 0..40 with a building z < 0, a footpath z 40..42 and a road z 42..50. */
-function block(frontage: 'open' | 'compound', kerb: boolean, twoWheelers: boolean, lamp = false) {
+function block(frontage: 'open' | 'compound', kerb: boolean, twoWheelers: boolean, lamp = false, rows: Row[] = []) {
   const g = makeGrid(-10, -20, 130, 60, 1);
   const cls = new Uint8Array(g.w * g.h);
   scanPolygon(g, [[-10, -20], [130, -20], [130, 60], [-10, 60]], (c) => { cls[c] = CL_OPEN; });
@@ -91,12 +92,12 @@ function block(frontage: 'open' | 'compound', kerb: boolean, twoWheelers: boolea
   ];
   const inp = {
     grid: g, cls, height, roadDist, buildDist, runs, greenRuns: [], lanes, areaAt: () => null, rules,
-    lots: [], stands: [], roadworks: [], osm: { lots: [], walls: [], sites: [], fuel: [], taxi: [] }, seed: 1,
+    lots: [], stands: [], roadworks: [], osm: { lots: [], walls: [], sites: [], fuel: [], taxi: [] }, seed: 1, rows,
   };
   return Object.assign(makePlan(inp), { inp });
 }
 
-const ZERO = { vehicle_overlap: 0, vehicle_wall: 0, vehicle_prop: 0, vehicle_off_ground: 0, vehicle_in_lane: 0, vehicle_no_exit: 0, wall_stubs: 0, wall_on_path: 0, gate_no_way: 0 };
+const ZERO = { vehicle_overlap: 0, vehicle_wall: 0, vehicle_prop: 0, vehicle_off_ground: 0, vehicle_in_lane: 0, vehicle_no_exit: 0, wall_stubs: 0, wall_on_path: 0, gate_no_way: 0, row_short: 0 };
 const noScrap = (c: Record<string, number>) => Object.fromEntries(Object.entries(c).filter(([k]) => k !== 'scrap'));
 
 describe('plan', () => {
@@ -164,7 +165,8 @@ describe('plan', () => {
     const bikes = plan.props.filter((p) => p.k === 'scooter' || p.k === 'moto');
     expect(bikes.length).toBeGreaterThan(20);
     for (const b of bikes) expect(b.z).toBeGreaterThan(0.9);
-    expect([...VEHICLES].length).toBe(10);
+    // (P2-161: the cycle rickshaw and the police van joined the ten)
+    expect([...VEHICLES].length).toBe(12);
   });
 
   it('passes its own checks: no overlap, no vehicle off the ground or in a lane, every car can drive out, no wall stub', () => {
@@ -199,6 +201,89 @@ describe('plan', () => {
     expect(c.wall_stubs).toBe(1);
     expect(c.gate_no_way).toBe(1);
     expect(footOverlap(footprintOf(plan.props[0]!)!, footprintOf(plan.props[1]!)!)).toBe(true);
+  });
+});
+
+describe('pinned rows of an area study (P2-161)', () => {
+  // the block's footpath is z 40..42, its open ground z 0..40; a row runs from a toward b
+  const rank: Row = { id: 'rank', a: [100, 41], b: [70, 41], kinds: { auto: 1 }, count: 6, min: 5, face: 'along', on: 'walk' };
+  const bikes: Row = { id: 'bikes', a: [30, 30], b: [38.5, 30], kinds: { scooter: 0.5, moto: 0.5 }, count: 7, min: 5, face: 'across', flip: 0 };
+  const angled: Row = { id: 'angled', a: [50, 20], b: [70, 20], kinds: { hatch: 1 }, count: 5, min: 3, face: -60, gap: [0.6, 0.9] };
+
+  it('lays a rank nose to tail on a footpath strip when the row says it may stand on a walk', () => {
+    const plan = block('open', false, false, false, [rank]);
+    const autos = plan.props.filter((p) => p.k === 'auto');
+    expect(autos.length).toBe(6);
+    for (const a of autos) {
+      expect(a.by).toBe('row');
+      expect(a.on).toBe('walk');
+      expect(a.z).toBeGreaterThan(40.5);
+      expect(a.z).toBeLessThan(41.5);
+      // facing from a toward b: west
+      expect(-Math.sin(a.yaw)).toBeLessThan(-0.99);
+    }
+    // nose to tail: 2.9 m bodies with a gap of 0.6 to 1.0 m
+    const xs = autos.map((a) => a.x).sort((p, q) => p - q);
+    for (let i = 1; i < xs.length; i++) {
+      expect(xs[i]! - xs[i - 1]!).toBeGreaterThan(2.9 + 0.55);
+      expect(xs[i]! - xs[i - 1]!).toBeLessThan(2.9 + 1.05);
+    }
+    expect(noScrap(plan.checks)).toEqual(ZERO);
+  });
+
+  it('refuses the same row on the footpath without that word, and counts the row as short', () => {
+    const plan = block('open', false, false, false, [{ ...rank, on: undefined }]);
+    expect(plan.props.filter((p) => p.k === 'auto').length).toBe(0);
+    expect(plan.checks.row_short).toBe(1);
+    expect(plan.stats.row_short_rank).toBe(0);
+  });
+
+  it('lays a rank in a lay-by on the road surface outside the lanes when the row says bay (P2-292), never without it', () => {
+    // the road strip z 42 to 44.25 lies between the walk and the lane's edge (the lane is z 44.25 to 47.75)
+    const bay: Row = { ...rank, id: 'bay', a: [98, 43.05], b: [70, 43.05], count: 5, min: 4, on: 'bay' };
+    const plan = block('open', false, false, false, [bay]);
+    const autos = plan.props.filter((p) => p.k === 'auto');
+    expect(autos.length).toBeGreaterThanOrEqual(4);
+    for (const a of autos) {
+      expect(a.on).toBe('bay');
+      expect(a.z).toBeGreaterThan(42.5);
+      expect(a.z).toBeLessThan(43.6);
+    }
+    expect(noScrap(plan.checks)).toEqual(ZERO);
+    const none = block('open', false, false, false, [{ ...bay, on: undefined }]);
+    expect(none.props.filter((p) => p.k === 'auto').length).toBe(0);
+  });
+
+  it('stands bikes side by side with their fronts to the left of the line, and cars at an angle to its right', () => {
+    const plan = block('open', false, false, false, [bikes, angled]);
+    const two = plan.props.filter((p) => p.k === 'scooter' || p.k === 'moto');
+    expect(two.length).toBeGreaterThanOrEqual(6);
+    expect(two.length).toBeLessThanOrEqual(7);
+    // the line runs east: its left is north (-z)
+    for (const b of two) expect(-Math.cos(b.yaw)).toBeLessThan(-0.95);
+    const xs = two.map((b) => b.x).sort((p, q) => p - q);
+    for (let i = 1; i < xs.length; i++) expect(xs[i]! - xs[i - 1]!).toBeLessThan(1.6);
+    const cars = plan.props.filter((p) => p.k === 'hatch');
+    expect(cars.length).toBeGreaterThanOrEqual(3);
+    // 60 degrees to the right of an east line: noses to the south east
+    for (const c of cars) {
+      expect(-Math.cos(c.yaw)).toBeGreaterThan(0.75);
+      expect(-Math.sin(c.yaw)).toBeGreaterThan(0.35);
+    }
+    expect(noScrap(plan.checks)).toEqual(ZERO);
+  });
+
+  it('gives a row its ground before the kerb parking and the bike rows of the area', () => {
+    const plan = block('open', true, true, false, [bikes, angled, rank]);
+    expect(plan.props.filter((p) => p.by === 'row').length).toBeGreaterThanOrEqual(14);
+    expect(noScrap(plan.checks)).toEqual(ZERO);
+  });
+
+  it('knows where street lamp poles may stand: both sides of a lamp lane, every 30 m from 15 m', () => {
+    const feet = lampFeet([{ pts: [[0, 0, 46], [120, 0, 46]], half: 1.75, lamp: true }, { pts: [[0, 0, 10], [120, 0, 10]], half: 1.75 }]);
+    expect(feet.length).toBe(8);
+    expect(feet.map((f) => f[0]).filter((x, i, a) => a.indexOf(x) === i)).toEqual([15, 45, 75, 105]);
+    for (const [, z] of feet) expect(Math.min(Math.abs(z - (46 - 3.05)), Math.abs(z - (46 + 3.05)))).toBeLessThan(1e-6);
   });
 });
 

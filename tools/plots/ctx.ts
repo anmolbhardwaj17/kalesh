@@ -1,6 +1,6 @@
 // The plot edge plan (P2-038), its working state: the taken cells, the exact footprints placed so far, the car parks,
 // and the helpers every placement goes through (samples, fits, take, vehicle, prop, gate). Pure.
-import { CL_GREEN, CL_OPEN, CL_WALK, cellOf, inRing, sampleField } from './raster.ts';
+import { CL_GREEN, CL_OPEN, CL_ROAD, CL_WALK, cellOf, inRing, sampleField } from './raster.ts';
 import type { Plan, PlanInput, Wall, XZ } from './model.ts';
 import { LANE_CLEAR, LaneIndex, OCC_INSET, OCC_M, RunIndex, SIZES, STALL_D, STALL_W, rectCorners } from './model.ts';
 import type { Footprint } from './check.ts';
@@ -13,6 +13,8 @@ export interface Fit {
   green?: boolean;
   /** May stand on a paved walk (benches, vendor carts; P2-021). */
   walk?: boolean;
+  /** May stand on a road surface outside every lane: a kerbside lay-by (P2-292, harness/data/street_bays.json). */
+  bay?: boolean;
   lane?: boolean;
 }
 
@@ -25,6 +27,8 @@ export function makeCtx(inp: PlanInput) {
   const occKey = (x: number, z: number): number => Math.floor((z - g.z0) / OCC_M) * ow + Math.floor((x - g.x0) / OCC_M);
   const occAt = (x: number, z: number): boolean => occSet.has(occKey(x, z));
   const lanes = new LaneIndex(inp.lanes);
+  // the lanes' own edges, without the street lamps' band (P2-161: a pinned row at a kerb keeps off the poles one by one)
+  const laneEdges = new LaneIndex(inp.lanes.map((l) => ({ ...l, lamp: false })));
   const plan: Plan = { props: [], walls: [], lines: [], lotQuads: [], dirt: [], slabs: [], stats: {}, frontage: {}, laneRefusals: 0, checks: {} };
   const stat = (k: string, n = 1): void => {
     plan.stats[k] = (plan.stats[k] ?? 0) + n;
@@ -66,7 +70,7 @@ export function makeCtx(inp: PlanInput) {
       const c = cellOf(g, x, z);
       if (c < 0) return false;
       const k = cls[c] as number;
-      if (k !== CL_OPEN && !(f.green && k === CL_GREEN) && !(f.walk && k === CL_WALK)) return false;
+      if (k !== CL_OPEN && !(f.green && k === CL_GREEN) && !(f.walk && k === CL_WALK) && !(f.bay && k === CL_ROAD)) return false;
       if (occ && occAt(x, z)) return false;
       if (f.road !== undefined && (roadDist[c] as number) < f.road) return false;
       if (f.build !== undefined && (buildDist[c] as number) < f.build) return false;
@@ -77,7 +81,7 @@ export function makeCtx(inp: PlanInput) {
     for (const [x, z] of pts) occSet.add(occKey(x, z));
   };
   /** Clearance of a vehicle footprint from every lane at its level; false (and counted) when it reaches into one. */
-  const laneFree = (corners: XZ[], cx: number, cz: number): boolean => {
+  const laneFree = (corners: XZ[], cx: number, cz: number, index: LaneIndex = lanes): boolean => {
     const y = heightAt(cx, cz);
     const pts: XZ[] = [...corners, [cx, cz]];
     for (let i = 0; i < 4; i++) {
@@ -86,7 +90,7 @@ export function makeCtx(inp: PlanInput) {
       pts.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
     }
     for (const [x, z] of pts) {
-      if (lanes.clearance(x, z, y) < LANE_CLEAR) {
+      if (index.clearance(x, z, y) < LANE_CLEAR) {
         plan.laneRefusals++;
         return false;
       }
@@ -154,8 +158,9 @@ export function makeCtx(inp: PlanInput) {
     for (const q of lotLive.get(bk(x, z)) ?? []) if (inFoot(q, x, z, pad)) return true;
     return false;
   };
-  /** Places a vehicle of kind k at c facing (fx, fz); checks the ground and the lanes. */
-  const vehicle = (k: string, cx: number, cz: number, fx: number, fz: number, v: number, by: string, f: Fit = {}): boolean => {
+  /** Places a vehicle of kind k at c facing (fx, fz); checks the ground and the lanes. `pinned` (a row of the area
+   * study, P2-161): the lanes' own edges count, not the lamp band, and `f.walk` stays on the placed item. */
+  const vehicle = (k: string, cx: number, cz: number, fx: number, fz: number, v: number, by: string, f: Fit = {}, pinned = false): boolean => {
     const s = SIZES[k] as [number, number];
     const hu = s[0] / 2 + 0.1;
     const hv = s[1] / 2 + 0.08;
@@ -166,11 +171,11 @@ export function makeCtx(inp: PlanInput) {
     if (!fits(pts, f)) return void stat(`refused_${by}_taken`), false;
     const fp: Footprint = { x: cx, z: cz, fx, fz, hu: s[0] / 2, hv: s[1] / 2 };
     if (clashes(fp, 0.15)) return void stat(`refused_${by}_clash`), false;
-    if (!laneFree(rectCorners(cx, cz, fx, fz, hu, hv), cx, cz)) return void stat(`refused_${by}_lane`), false;
+    if (!laneFree(rectCorners(cx, cz, fx, fz, hu, hv), cx, cz, pinned ? laneEdges : lanes)) return void stat(`refused_${by}_lane`), false;
     take(pts);
     addFoot(fp);
     // the local frame faces -Z: rotation.y = atan2(-fx, -fz)
-    plan.props.push({ k, x: cx, z: cz, yaw: Math.atan2(-fx, -fz), v, by });
+    plan.props.push({ k, x: cx, z: cz, yaw: Math.atan2(-fx, -fz), v, by, ...(pinned && f.walk ? { on: 'walk' as const } : pinned && f.bay ? { on: 'bay' as const } : {}) });
     stat(`v_${k}`);
     return true;
   };
@@ -234,7 +239,7 @@ export function makeCtx(inp: PlanInput) {
     for (let x = mnx; x <= mxx; x += 0.5) for (let z = mnz; z <= mxz; z += 0.5) if (inRing(x, z, ring)) out.push([x, z]);
     return out;
   }
-  return { inp, g, cls, roadDist, buildDist, plan, lanes, occAt, stat, clsAt, field, heightAt, samples, fits, take, laneFree, clashes, addFoot, addLot, nearFoot, vehicle, prop, gate, gateWay, stallLines, samplesOfRing, roadRuns, runIndex };
+  return { inp, g, cls, roadDist, buildDist, plan, lanes, laneEdges, occAt, stat, clsAt, field, heightAt, samples, fits, take, laneFree, clashes, addFoot, addLot, nearFoot, vehicle, prop, gate, gateWay, stallLines, samplesOfRing, roadRuns, runIndex };
 }
 
 export type Ctx = ReturnType<typeof makeCtx>;
