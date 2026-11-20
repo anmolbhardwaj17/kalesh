@@ -4,6 +4,9 @@
 extends RefCounted
 
 const GameArgs := preload("res://core/game_args.gd")
+const Leads := preload("res://characters/leads.gd")
+const SpawnPinsScript := preload("res://world/spawn_pins.gd")
+const PlaySceneScript := preload("res://scenes/play_scene.gd")
 const SimClockScript := preload("res://core/sim_clock.gd")
 const GameEventsScript := preload("res://core/game_events.gd")
 const Stats := preload("res://debug/perf_stats.gd")
@@ -49,6 +52,18 @@ func test_city_scene_and_spawn_arg() -> void:
 		t.ok(ResourceLoader.exists(GameArgs.SCENES[id]), "scene %s exists" % id)
 	t.ok(GameArgs.parse(PackedStringArray()).spawn == "", "no --spawn by default")
 	t.ok(GameArgs.parse(PackedStringArray(["--spawn=ito_flyover_south"])).spawn == "ito_flyover_south", "--spawn=<pin>")
+	# P2-289: the lead and the start vehicle
+	var lv := GameArgs.parse(PackedStringArray(["--lead=meera", "--vehicle", "car"]))
+	t.ok(lv.lead == "meera" and lv.vehicle == "car" and lv.unknown.is_empty(), "--lead=<id> and --vehicle <kind> (%s)" % [lv])
+	t.ok(GameArgs.parse(PackedStringArray()).lead == "", "no --lead by default")
+	t.ok(Leads.pick("") == Leads.DEFAULT and Leads.DEFAULT == "bittu", "no --lead plays Bittu")
+	t.ok(Leads.pick("meera") == "meera" and Leads.pick("Danny") == "danny", "a lead by id, any case")
+	t.ok(Leads.pick("raju") == Leads.DEFAULT, "an unknown lead plays the default")
+	# P2-289: --vehicle picks the start vehicle over the pin's (and over the scene's own car); an unknown kind is ignored
+	t.ok(SpawnPinsScript.vehicle_tune("") == "" and SpawnPinsScript.vehicle_tune("tank") == "", "no or an unknown --vehicle: none")
+	t.ok(SpawnPinsScript.vehicle_tune("scooter") == SpawnPinsScript.VEHICLES.scooter, "--vehicle=scooter: the scooter tune")
+	t.ok(PlaySceneScript.start_tune({"tiles": "test", "spawn": "", "vehicle": "auto"}) == SpawnPinsScript.VEHICLES.auto, "--vehicle=auto wins on the test block")
+	t.ok(PlaySceneScript.start_tune({"tiles": "test", "spawn": "", "vehicle": "tank"}) == "", "an unknown --vehicle keeps the old start")
 	var live := tree.root.get_node("GameArgs")
 	if live.tiles == "":
 		t.ok(live.tiles_for("scaffold") == "" and live.tiles_for("course") == "", "only the city streams without --tiles")

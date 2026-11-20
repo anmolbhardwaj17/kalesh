@@ -116,7 +116,13 @@ func test_a_humanoid_poses_its_skeleton() -> void:
 	var sk: Skeleton3D = h.skeleton
 	var b := sk.find_bone("LeftUpperArm")
 	var moved := sk.get_bone_pose_rotation(b).angle_to(sk.get_bone_rest(b).basis.get_rotation_quaternion())
-	t.ok(rad_to_deg(moved) > 20.0, "the arm left the rest pose (T): %.1f degrees" % rad_to_deg(moved))
+	# P2-289: the 20 Nov models rest in Mixamo's A pose (upper arms about 61 degrees below horizontal), the older ones
+	# in a T: the walk must move the arm off its rest and hang it at the side either way
+	t.ok(rad_to_deg(moved) > 5.0, "the arm left the rest pose: %.1f degrees" % rad_to_deg(moved))
+	var sh := sk.get_bone_global_pose(b).origin
+	var el := sk.get_bone_global_pose(sk.find_bone("LeftLowerArm")).origin
+	var below := rad_to_deg(asin(clampf((sh.y - el.y) / maxf((el - sh).length(), 1e-6), -1.0, 1.0)))
+	t.ok(below > 60.0, "the upper arm hangs at the side in the walk: %.1f degrees below horizontal" % below)
 	var rate_want := 1.6 / (float(h.locomotion().get_meta("gaits").Walk_K.model_speed) * h.body_scale)
 	t.near(h.rate, rate_want, 1e-3, "walk rate is ground speed over the built clip's speed at this body's scale")
 	if h.lead_model.is_empty():

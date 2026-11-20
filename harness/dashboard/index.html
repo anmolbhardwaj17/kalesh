@@ -611,7 +611,9 @@ function renderSide() {
   // The game is Godot: no page to open. The play command launches the stable copy of a verified commit (playcopy.mjs); Refresh builds the newest verified one.
   const pl = S.play || {};
   $('#playInfo').innerHTML = (pl.sha ? `Build ${esc(pl.sha)}, made ${esc(ago(pl.builtAt))}` : 'No stable copy yet: Play builds one first')
-    + ` · <a href="#" data-playcopy="1" style="color:inherit">${pl.building ? 'building a new copy...' : 'Refresh'}</a>`;
+    + ` · <a href="#" data-playcopy="1" style="color:inherit">${pl.building ? 'building a new copy...' : 'Refresh'}</a>`
+    // P2-289: the lead and vehicle choices, one command each to copy into a terminal in the project folder
+    + (pl.choices || []).map((c) => `<div class="small muted" title="${esc(c.label)}">${esc(c.label)}: <code>${esc(c.command)}</code></div>`).join('');
   // The side tools fold on a phone (closed by default there), so the For you now box shows on the first screen.
   const sm = $('#sideMore'); if (!sm.dataset.init) { sm.dataset.init = '1'; sm.open = innerWidth > 860; }
   // P2-222 (2): red only for owner actions. Needs you counts what he can do now (dashview.mjs forYouItems badge).

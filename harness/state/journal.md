@@ -2321,3 +2321,61 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 04:16 [P3-004] edited: desc+
 - 2026-11-20 04:16 [P3-004] deps now: P3-001, P2-165, P3-022
 - 2026-11-20 04:16 [P3-004] moved P3 -> P3, priority 2
+- 2026-11-20 04:17 [P2-161] start (attempt 1): Golden street life 1: parked vehicles and moving traffic on the lane model [zones PD-01: layout study, blueprint and target frames ready]
+- 2026-11-20 04:17 [P3-005] edited: desc+
+- 2026-11-20 04:17 [P3-005] deps now: P2-289, P2-165
+- 2026-11-20 04:17 [P3-005] moved P3 -> P3, priority 3
+- 2026-11-20 04:17 [P3-006] edited: desc+
+- 2026-11-20 04:17 [P3-006] moved P3 -> P4, priority 3
+- 2026-11-20 04:17 [P3-006] deps now: P4-001
+- 2026-11-20 04:17 [P3-007] edited: desc+
+- 2026-11-20 04:17 [P3-007] moved P3 -> P4, priority 3
+- 2026-11-20 04:17 [P3-007] deps now: P4-001, P2-166
+- 2026-11-20 04:17 [P3-008] edited: desc+
+- 2026-11-20 04:17 [P3-008] deps now: P2-289, P2-165
+- 2026-11-20 04:17 [P3-008] moved P3 -> P3, priority 4
+- 2026-11-20 04:18 [P3-009] edited: title, desc+, accept
+- 2026-11-20 04:18 [P3-009] deps now: P3-003, P3-004, P2-289
+- 2026-11-20 04:18 [P3-009] moved P3 -> P3, priority 4
+- 2026-11-20 04:18 [P3-010] edited: desc+, accept+
+- 2026-11-20 04:18 [P3-010] deps now: P3-004, P2-289
+- 2026-11-20 04:18 [P3-010] moved P3 -> P3, priority 4
+- 2026-11-20 04:18 [P3-012] edited: desc+
+- 2026-11-20 04:18 [P3-012] moved P3 -> P4, priority 2
+- 2026-11-20 04:18 [P3-012] deps now: P4-001, P2-289
+- 2026-11-20 04:18 [P3-013] edited: title, desc+, accept+
+- 2026-11-20 04:18 [P3-013] deps now: P3-030, P2-165
+- 2026-11-20 04:18 [P3-013] moved P3 -> P3, priority 3
+- 2026-11-20 04:18 [P3-015] edited: desc+
+- 2026-11-20 04:18 [P3-015] moved P3 -> P5, priority 5
+- 2026-11-20 04:19 [P3-011] skipped: P3 plan 2026-11-20: done ahead of time. The owner downloaded the 161 Mixamo clips on 2026-11-14 and P2-072 (done, verifier read the motion) converted them into game/characters/rig/mixamo/<category>.res (12 libraries, combat and pistol among them, listed in game/data/mixamo_clips.json), with the retarget (mixamo.gd for_skeleton), the licence rule (raw FBX stay out of git) and the decisions.md entry of 2026-11-15. What is left, picking and retiming the combat and crowd clips, is inside P3-029 (melee), P3-030 (pistol) and P3-027 (crowd bodies). No new download is asked of the owner.
+- 2026-11-20 04:19 [P3-014] edited: desc+, accept
+- 2026-11-20 04:19 [P3-014] deps now: P3-001, P2-165
+- 2026-11-20 04:19 [P3-014] moved P3 -> P3, priority 5
+- 2026-11-20 04:19 phase P5 edited: planned false
+- 2026-11-20 04:19 phase P3 edited: exit+
+- 2026-11-20 04:20 order set: P3-020, P3-016, P3-018, P3-019, P3-021, P3-017, P3-022
+- 2026-11-20 04:20 order set: P3-023, P3-002, P3-025, P3-029, P3-027, P3-039, P3-024, P3-003, P3-004
+- 2026-11-20 04:20 order set: P3-026, P3-030, P3-033, P3-005, P3-034, P3-035, P3-028, P3-013, P3-031, P3-036, P3-038, P3-032
+- 2026-11-20 04:20 order set: P3-010, P3-037, P3-008, P3-009, P3-040, P3-041
+- 2026-11-20 04:20 phase P3 planned
+- 2026-11-20 04:20 [P3-003] model: opus
+- 2026-11-20 04:21 [P3-004] model: opus
+- 2026-11-20 04:21 mentor message mmwo598wo handled (triage answer): Estimate: the golden street in your hands for sign-off around the evening of 22 Nov, or 23 Nov if the judge or a verifier sends work back. Breakdown in the terminal.
+- 2026-11-20 04:21 [P3-005] model: opus
+- 2026-11-20 04:21 [P3-008] model: opus
+- 2026-11-20 04:21 [P3-013] model: opus
+- 2026-11-20 04:21 P3 planned (P3-001): 35 open tasks. Early pure logic, no machine load: P3-016 to P3-021; light slot: P3-022 text, P3-023 cards. All in-city work depends on the golden street gate P2-165; the nav bake P3-024 on P2-213. New to play: proof mission T01 (P3-041). Owner 2026-11-20 signal rule is in P3-020, P3-025 and P3-031.
+- 2026-11-20 04:22 [P3-001] done: P3 planned (Fable run 1): 35 open tasks, build order in four steps, pure-logic cores (traffic decision with Delhi signals and countdown, save and money, police and wanted, combat brain, pedestrian nav, mission framework) can run early; in-city work after P2-165. Signal numbers per the owner's 20 Nov note. plan file harness/state/plan_P3.json.
+- 2026-11-20 04:22 [P3-017] model: opus
+- 2026-11-20 04:22 [P3-018] model: opus
+- 2026-11-20 04:22 [P3-019] model: opus
+- 2026-11-20 04:22 [P3-020] model: opus
+- 2026-11-20 04:22 [P3-021] model: opus
+- 2026-11-20 04:57 [P2-291] added: Retune the Mixamo gait fit for the 20 Nov lead models (foot slide, sprint rate, stop jerk) (type system)
+- 2026-11-20 05:04 [P2-289] done: Owner's new Bittu, Meera, Danny models rebuilt into the game (lead scenes and Mixamo clip sets, A-pose rest kept, heights 1.72, 1.64, 1.78 m; Danny's 28-bone rig works). --lead and --vehicle game args; the Play button starts as Meera in a car at chandni_bollards_nsm; play choices on the dashboard. Verifier PASS at e2d1c31d: lead_play_start 1/1 with 0 console errors, real-input drive 84 m and exit as Meera, own side and back shots fine. Gait metrics slightly over limits (Bittu walk slide 5.39 percent vs 5, sprint rate 1.163 vs 1.15; foot_feel jerk 0.1717 vs 0.17) and the hidden seated driver are P2-291.
+- 2026-11-20 05:05 [P2-162] start (attempt 1): Golden street life 2: people standing and walking, and the ambient sound bed [zones PD-01: layout study, blueprint and target frames ready]
+- 2026-11-20 06:35 [P2-292] added: Golden street traffic fixes before the gate: solid traffic (colliders), vehicles GPU cost to 0.4 ms, the auto stand lay-by, the two-wheeler and auto mix (type system)
+- 2026-11-20 06:36 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292
+- 2026-11-20 07:05 [P2-292] edited: desc+
+- 2026-11-20 07:05 [P2-161] done: Parked vehicles by the blueprint (two-wheelers 22.7 per 100 m in rows, cars 6.7, 7 stand autos, Chowk mouth 9, 1 police van, 0 in lanes, 0 motor vehicles in the Chowk); a data-driven lane follower on Netaji Subhash Marg (flow 35 and 43 per 2 min, 0 overlaps, 0 off-lane, 0 car turns at the crossing, cycle rickshaws 9.3 km/h); the crossing signal with green 42 s and 20 s, amber 3, all red 2, live countdowns in step on all heads (480 of 480 samples), cars and buses never jump, a few small vehicles creep or jump, horns on green as events. Verifier PASS at d9a20607 (row 9 under the 2026-11-20 counting rule); traffic tick 0.61 ms. Open in P2-292 (before the gate): colliders, vehicles GPU 1.17 ms vs 0.4, the stand lay-by, the mix, headlights.

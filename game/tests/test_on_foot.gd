@@ -123,3 +123,22 @@ func test_camera_numbers() -> void:
 	t.ok(off.x < -2.9 and off.z > 0.4, "yaw east: the camera sits west of the head, its right shoulder south: %s" % off)
 	t.ok(c._offset(1.35, 0.0).y > 2.5, "the highest lift is over the head")
 	c.free()
+
+
+## P2-289: PlayerMode dresses the player as the lead it is given (the --lead arg when none), drawn on that lead's model.
+func test_player_mode_plays_the_given_lead() -> void:
+	var PlayerMode: GDScript = load("res://characters/player_mode.gd")
+	var world := Node3D.new()
+	tree.root.add_child(world)
+	for id in ["meera", "danny"]:
+		var pm: Node = PlayerMode.new()
+		world.add_child(pm)
+		pm.lead = id
+		pm.setup(world, null, null, world)
+		t.ok(pm.character.look == id, "PlayerMode plays %s (got %s)" % [id, pm.character.look])
+		var h: Node3D = pm.character.humanoid
+		t.ok(h != null and h.look_id == id and not h.lead_model.is_empty(), "%s is drawn on her or his own model" % id)
+		pm.foot_camera.free()
+		pm.character.free()
+		pm.free()
+	world.free()

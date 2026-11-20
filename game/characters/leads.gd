@@ -37,6 +37,22 @@ const LOOKS := {
 	},
 }
 
+## The lead the player plays without a --lead arg (P2-289).
+const DEFAULT := "bittu"
+
+
+## The lead for a --lead value (P2-289): "" is DEFAULT; an unknown id is a log line and DEFAULT. Pure apart from the
+## log line, unit tested.
+static func pick(id: String) -> String:
+	var want := id.strip_edges().to_lower()
+	if want == "":
+		return DEFAULT
+	if not LOOKS.has(want):
+		print("game: unknown --lead=%s (leads: %s), playing %s" % [id, ", ".join(LOOKS.keys()), DEFAULT])
+		return DEFAULT
+	return want
+
+
 ## The built lead model of a look, or "" when there is none (the stand-in mannequin is drawn then).
 const MODEL_PATH := "res://characters/rig/lead_%s.scn"
 
