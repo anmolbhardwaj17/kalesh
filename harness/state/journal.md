@@ -2377,3 +2377,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-20 05:05 [P2-162] start (attempt 1): Golden street life 2: people standing and walking, and the ambient sound bed [zones PD-01: layout study, blueprint and target frames ready]
 - 2026-11-20 06:35 [P2-292] added: Golden street traffic fixes before the gate: solid traffic (colliders), vehicles GPU cost to 0.4 ms, the auto stand lay-by, the two-wheeler and auto mix (type system)
 - 2026-11-20 06:36 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292
+- 2026-11-20 07:05 [P2-292] edited: desc+
