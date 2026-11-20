@@ -129,6 +129,52 @@ func test_a_tile_draws_its_kinds_solid_and_counts_its_life() -> void:
 	root.queue_free()
 
 
+func test_a_level_is_culled_by_the_box_of_its_drawn_props() -> void:
+	# P2-296: the engine's box of a MultiMesh spans every row of its buffer, the unused zero rows at the tile origin
+	# too, so a tile's bollards near the camera were culled by a box from the tile corner to the far end of the tile:
+	# every tile's level stayed in the view and the sun's shadow pass (a third of the dressing's draw calls at the
+	# Chowk mouth, city_dressing_busiest). The box is the MultiMesh's custom_aabb (the headless server keeps no box of
+	# its own: get_aabb() reads empty here)
+	var dir := "user://test_dressing_box/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir + "dress"))
+	var f := FileAccess.open(dir + "dress/0_0.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify({"d": [["bollard_striped", 100.0, 0.15, 100.0, 0.3, 1.0], ["bollard_striped", 101.0, 0.15, 100.0, 1.0, 1.1],
+		["bollard_striped", 180.0, 0.4, 100.0, 2.0, 0.9]], "life": []}))
+	f.close()
+	var root := Node3D.new()
+	tree.root.add_child(root)
+	var sys := Dressing.new(root, dir, {"tiles": {"0_0": [3, 0]}, "kinds": {"bollard_striped": 3}})
+	var tile := {"key": Vector2i(0, 0), "origin": Vector3(0, 200, 0)}
+	var part: Variant = sys.prepare(tile)
+	var guard := 0
+	while not sys.attach(tile, part) and guard < 50:
+		guard += 1
+	sys._band_part(part, tile.origin + Vector3(100.0, 1.6, 95.0))
+	t.ok(_drawn(part, "bollard_striped") == [2, 0, 1], "the two near bollards draw level 0, the one 80 m off level 2: %s" % [_drawn(part, "bollard_striped")])
+	var mms: Array = []
+	for g: Dictionary in part.banded:
+		if str(g.kind) == "bollard_striped":
+			mms = g.mms
+	if mms.size() == 3:
+		var near: AABB = (mms[0] as MultiMesh).custom_aabb
+		var far: AABB = (mms[2] as MultiMesh).custom_aabb
+		t.ok(near.has_point(Vector3(100, 0.6, 100)) and near.has_point(Vector3(101, 0.6, 100)), "the near level's box holds its bollards: %s" % [near])
+		t.ok(not near.has_point(Vector3(0.5, 0.2, 0.5)) and near.size.x < 6.0 and near.size.z < 6.0,
+			"and nothing else: not the tile corner (the unused rows) nor the far bollard: %s" % [near])
+		t.ok(far.has_point(Vector3(180, 0.9, 100)) and far.size.x < 4.0 and not far.has_point(Vector3(100, 0.6, 100)), "the far level's box is its one bollard: %s" % [far])
+		var kd: Dictionary = PropLib.kind("bollard_striped")
+		var top := 0.4 + (kd.aabb as AABB).end.y * 1.1
+		t.ok(far.end.y >= top - 0.01 and near.position.y <= 0.15 + minf((kd.aabb as AABB).position.y, 0.0) + 0.001, "and reaches the model's top and foot at its scale: %s" % [far])
+	# the camera walks past: the far bollard comes near, its box follows the cells drawn at each level
+	sys._band_part(part, tile.origin + Vector3(178.0, 1.6, 104.0))
+	t.ok(_drawn(part, "bollard_striped") == [1, 0, 2], "now the far one is near: %s" % [_drawn(part, "bollard_striped")])
+	if mms.size() == 3:
+		var near2: AABB = (mms[0] as MultiMesh).custom_aabb
+		t.ok(near2.has_point(Vector3(180, 0.9, 100)) and not near2.has_point(Vector3(100, 0.6, 100)), "level 0's box moved to it: %s" % [near2])
+	sys.dispose(tile, part)
+	root.queue_free()
+
+
 func test_a_folder_without_dressing_has_none() -> void:
 	t.ok(Dressing.load_index("res://nowhere/").is_empty(), "no dress.json: no dressing system")
 
