@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-20T10:13:12.011Z",
+  "updated": "2026-11-20T10:37:44.154Z",
   "phases": [
     {
       "id": "P0",
@@ -9331,7 +9331,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "P3 plan 2026-11-20: the P3 crowd and audio grow from this task: P3-027 (crowd bodies and tiers) and P3-028 (pedestrians) extend its people, P3-039 (audio base) extends its sound bed and audio hook. The pure module of P3-021 (game/ai/ped_brain.gd and the life schedule table) may land first: use it for walking and avoidance if it exists. One people system, one bed system."
@@ -9343,7 +9343,10 @@
       "started": "2026-11-19T23:35:04.774Z",
       "zones": [
         "PD-01"
-      ]
+      ],
+      "done": "2026-11-20T10:37:44.135Z",
+      "summary": "People standing and walking on the golden street footpaths and the Chowk (day 185, dusk 220, night few; varied ages, genders, dress), pigeons and night dogs, an ambient sound bed by time of day (two beds crossfaded, horns 9.5 per minute by day, vendor calls 2.6, night mix), all placeholder sound CC0 with licences recorded. Verifier at 462e919b: people counts in range day, dusk and night with traffic on, 0 in lanes, 0 in geometry, 0 overlaps; audio numbers and licences met; failed only on test:godot from a materials.json merge error, fixed (main's file plus the two people shaders) and test:godot ok; a stand-in look that read as bare legs got darker pyjamas. Open in P2-294: dusk tick, seats, Delhi sounds, the stand camera; stand-in bodies wait for the owner's 13 crowd models.",
+      "commit": "6ff97549"
     },
     {
       "id": "P2-163",
