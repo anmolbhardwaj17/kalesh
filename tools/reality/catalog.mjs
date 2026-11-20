@@ -302,6 +302,15 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
     add({ id: `char_${who}`, name: `Lead character: ${who}`, kind: 'character', defs: [{ file: `game/characters/rig/${f}`, line: 1, symbol: 'scene' }], usage: { count: 1, areas: {}, tiles: 0, runtime: 'the player' } });
   }
 
+  // ---- the crowd (P2-162): every body of game/data/people/bodies.json and the street animals
+  const bodiesFile = G('data/people/bodies.json');
+  if (fs.existsSync(bodiesFile)) {
+    for (const b of JSON.parse(fs.readFileSync(bodiesFile, 'utf8')).bodies || []) {
+      add({ id: `crowd_${b.id}`, name: `Crowd person: ${b.id}${b.standIn ? ' (stand-in mannequin)' : ''}`, kind: 'character', defs: [{ file: 'game/data/people/bodies.json', line: 1, symbol: `body "${b.id}"` }, { file: 'game/characters/crowd/crowd_bodies.gd', line: 1, symbol: 'CrowdBodies' }], usage: { count: null, areas: {}, tiles: 0, runtime: 'people zones (game/ai/people.gd), looks of game/data/people/looks.json' } });
+    }
+    for (const a of ['pigeon', 'street_dog']) add({ id: `animal_${a}`, name: `Street animal: ${a.replace('_', ' ')} (stand-in)`, kind: 'character', defs: [{ file: 'game/ai/street_animals.gd', line: 1, symbol: `${a === 'pigeon' ? 'pigeon' : 'dog'}_mesh` }], usage: { count: null, areas: {}, tiles: 0, runtime: 'people zones (game/ai/street_animals.gd)' } });
+  }
+
   // ---- library props (P2-155): every kind the asset intake put in game/assets/library/<kind>/ (its model, its kind
   // script in game/world/props/kinds/). A kind the code already drew elsewhere keeps its entry and gains the library
   // definition (the city keeps its old mesh until P2-149 moves the placements onto the library).

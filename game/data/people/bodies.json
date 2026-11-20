@@ -1,0 +1,239 @@
+{
+  "_doc": "Crowd bodies (P2-162, the seed of the P3 crowd; game/characters/crowd/). A body is a skinned humanoid model (Godot's SkeletonProfileHumanoid bone names, the same profile as the leads) that tools/characters/crowd_build.mjs bakes into game/characters/rig/crowd/<id>.res: its mesh at three detail levels and every clip of `clips` as a texture of bone matrices, so one draw call animates every person of that body (crowd_body.gdshader). A new character model drops in as a row of `bodies`: `scene` (a built model with %GeneralSkeleton and one skinned mesh), `paint` (`look`: clothes painted from the rest pose by the looks of looks.json, the stand-in mannequins; `albedo`: the model's own texture, an owner model), `sex` (m, f: which looks may wear it) and `retarget` (true for a model that keeps another rest than the mannequin's: its limbs are aimed like a lead's). `tailor` (stand-in mannequins only): arm, chestDepth, waist and leg (shares that slim the library's athlete in the rest pose) and cloth ([top, bottom] metres a clothed part stands out). Then run the build; nothing else changes. `clips`: id -> src (`ual:<clip>` rig/ual_clips.res, `loco:<clip>` rig/loco_clips.res, `mx:<clip>` the Mixamo library by name), kind (walk, stand, sit, squat), fps (keys a second in the texture; the shader blends between keys), from and to (seconds, a cut of a long clip; the cut's end is faded into its start so it loops), tags (who may play it: looks and spots ask by tag). The build measures and stores per clip: the ground height, a walk's own speed and a sit's seat height. `lods`: triangles of each detail level and the camera distance it is drawn to (m).",
+  "version": 1,
+  "out": "res://characters/rig/crowd/",
+  "lods": [
+    {
+      "tris": 7000,
+      "to": 10
+    },
+    {
+      "tris": 1800,
+      "to": 40
+    },
+    {
+      "tris": 850,
+      "to": 135
+    }
+  ],
+  "bodies": [
+    {
+      "id": "man_a",
+      "scene": "res://characters/rig/mannequin_m.scn",
+      "paint": "look",
+      "sex": "m",
+      "standIn": true,
+      "tailor": {
+        "arm": 0.7,
+        "chestDepth": 0.8,
+        "waist": 1.1,
+        "leg": 0.9,
+        "cloth": [
+          0.011,
+          0.006
+        ]
+      }
+    },
+    {
+      "id": "woman_a",
+      "scene": "res://characters/rig/mannequin_f.scn",
+      "paint": "look",
+      "sex": "f",
+      "standIn": true,
+      "tailor": {
+        "arm": 0.88,
+        "chestDepth": 0.92,
+        "waist": 1.1,
+        "leg": 0.96,
+        "cloth": [
+          0.011,
+          0.005
+        ]
+      }
+    }
+  ],
+  "clips": {
+    "walk_a": {
+      "src": "loco:Walk_K",
+      "kind": "walk",
+      "fps": 30,
+      "tags": [
+        "any",
+        "brisk"
+      ]
+    },
+    "walk_b": {
+      "src": "mx:walking",
+      "kind": "walk",
+      "fps": 30,
+      "tags": [
+        "any",
+        "brisk"
+      ]
+    },
+    "walk_c": {
+      "src": "mx:walking_1",
+      "kind": "walk",
+      "fps": 30,
+      "tags": [
+        "any",
+        "slow"
+      ]
+    },
+    "walk_d": {
+      "src": "mx:walking_2",
+      "kind": "walk",
+      "fps": 30,
+      "tags": [
+        "any",
+        "slow"
+      ]
+    },
+    "walk_f": {
+      "src": "mx:female_walk",
+      "kind": "walk",
+      "fps": 30,
+      "tags": [
+        "f"
+      ]
+    },
+    "walk_text": {
+      "src": "mx:walking_while_texting",
+      "kind": "walk",
+      "fps": 24,
+      "tags": [
+        "phone"
+      ]
+    },
+    "idle_a": {
+      "src": "mx:idle_1",
+      "kind": "stand",
+      "fps": 12,
+      "tags": [
+        "idle"
+      ]
+    },
+    "idle_b": {
+      "src": "mx:idle_4",
+      "kind": "stand",
+      "fps": 12,
+      "tags": [
+        "idle"
+      ]
+    },
+    "idle_c": {
+      "src": "mx:neutral_idle",
+      "kind": "stand",
+      "fps": 12,
+      "tags": [
+        "idle"
+      ]
+    },
+    "idle_d": {
+      "src": "mx:breathing_idle",
+      "kind": "stand",
+      "fps": 12,
+      "tags": [
+        "idle",
+        "wait"
+      ]
+    },
+    "idle_e": {
+      "src": "mx:happy_idle",
+      "kind": "stand",
+      "fps": 15,
+      "tags": [
+        "idle",
+        "listen"
+      ]
+    },
+    "bored": {
+      "src": "mx:bored",
+      "kind": "stand",
+      "fps": 12,
+      "tags": [
+        "wait"
+      ]
+    },
+    "talk_a": {
+      "src": "mx:standing_arguing",
+      "kind": "stand",
+      "fps": 15,
+      "from": 1.0,
+      "to": 9.0,
+      "tags": [
+        "talk"
+      ]
+    },
+    "talk_b": {
+      "src": "mx:shrugging",
+      "kind": "stand",
+      "fps": 15,
+      "tags": [
+        "talk"
+      ]
+    },
+    "phone": {
+      "src": "mx:talking_on_phone",
+      "kind": "stand",
+      "fps": 12,
+      "from": 2.0,
+      "to": 12.0,
+      "tags": [
+        "phone"
+      ]
+    },
+    "text": {
+      "src": "mx:texting_while_standing",
+      "kind": "stand",
+      "fps": 12,
+      "from": 2.0,
+      "to": 12.0,
+      "tags": [
+        "phone",
+        "wait"
+      ]
+    },
+    "wave": {
+      "src": "mx:waving_gesture",
+      "kind": "stand",
+      "fps": 24,
+      "tags": [
+        "hail"
+      ]
+    },
+    "lean_wall": {
+      "src": "mx:leaning_on_a_wall",
+      "kind": "stand",
+      "fps": 12,
+      "tags": [
+        "lean"
+      ]
+    },
+    "sit_a": {
+      "src": "mx:sitting_idle",
+      "kind": "sit",
+      "fps": 12,
+      "tags": [
+        "sit"
+      ]
+    },
+    "sit_b": {
+      "src": "ual:Sitting_Idle",
+      "kind": "sit",
+      "fps": 12,
+      "tags": [
+        "sit"
+      ]
+    },
+    "sit_talk": {
+      "src": "mx:talking",
+      "kind": "sit",
+      "fps": 15,
+      "tags": [
+        "sit",
+        "talk"
+      ]
+    }
+  }
+}

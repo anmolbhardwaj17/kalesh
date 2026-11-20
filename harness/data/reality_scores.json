@@ -4214,6 +4214,128 @@
           }
         }
       ]
+    },
+    {
+      "id": "crowd_man_a",
+      "task": "P2-162",
+      "date": "2026-11-20",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "656c4c1b",
+      "sheet": "harness/reports/reality/crowd_man_a.jpg",
+      "refs": [
+        "harness/design/reference/reality/crowd_man_a/06.jpg",
+        "harness/design/reference/reality/crowd_man_a/08.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 8,
+        "material": 4,
+        "wear": 5,
+        "detail": 5,
+        "mounting": 8,
+        "light": 6,
+        "game": 4
+      },
+      "average": 5.63,
+      "meets": false,
+      "pass": false,
+      "notes": "Stand-in: the library mannequin in painted clothes, tailored in the shader (slimmer limbs, cloth edges). Against the two dated Delhi street photos: dress kinds and colours are in range (checked and plain half sleeve shirts, dark trousers, sandals), heights 1.6 to 1.8 m, feet on the ground everywhere (people check 0). Below the bar: the athlete's build and ball joints show under the paint, cloth has no folds or volume, hands and face are simple, no headcloth or bag. Replaced by the owner's crowd models through bodies.json.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "crowd_woman_a",
+      "task": "P2-162",
+      "date": "2026-11-20",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "656c4c1b",
+      "sheet": "harness/reports/reality/crowd_woman_a.jpg",
+      "refs": [
+        "harness/design/reference/reality/crowd_woman_a/01.jpg",
+        "harness/design/reference/reality/crowd_woman_a/05.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 8,
+        "material": 4,
+        "wear": 5,
+        "detail": 5,
+        "mounting": 8,
+        "light": 6,
+        "game": 4
+      },
+      "average": 5.63,
+      "meets": false,
+      "pass": false,
+      "notes": "Stand-in: the library's female mannequin in painted clothes (kurti with leggings, kurta set with a dupatta, top and jeans, shirt and trousers). Against the two dated Chandni Chowk photos: colours and kinds of dress in range, heights 1.5 to 1.68 m. Below the bar: a painted dupatta and kurta have no drape, no sari can be painted on a mannequin so none is shown, long hair is paint on the back, simple face.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "animal_pigeon",
+      "task": "P2-162",
+      "date": "2026-11-20",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "656c4c1b",
+      "sheet": "harness/reports/reality/animal_pigeon.jpg",
+      "refs": [
+        "harness/design/reference/reality/animal_pigeon/00.jpg",
+        "harness/design/reference/reality/animal_pigeon/05.jpg",
+        "harness/design/reference/reality/animal_pigeon/07.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 7,
+        "material": 4,
+        "wear": 5,
+        "detail": 4,
+        "mounting": 7,
+        "light": 6,
+        "game": 4
+      },
+      "average": 5.25,
+      "meets": false,
+      "pass": false,
+      "notes": "Stand-in: a rock pigeon from rounded shapes (about 400 triangles), blue grey with two wing bars and a green neck, pecking and shifting in loose flocks on the forecourt. Against three dated Delhi photos: size and flock spacing right, colour in range. Below the bar: no feathers, wings or eye, no take off; a model card is the fix.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "animal_street_dog",
+      "task": "P2-162",
+      "date": "2026-11-20",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "656c4c1b",
+      "sheet": "harness/reports/reality/animal_street_dog.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 4,
+        "size": 7,
+        "material": 4,
+        "wear": 5,
+        "detail": 3,
+        "mounting": 7,
+        "light": 5,
+        "game": 3
+      },
+      "average": 4.75,
+      "meets": false,
+      "pass": false,
+      "notes": "Stand-in: a tan street dog asleep on its chest, from rounded shapes (about 700 triangles), breathing. No Delhi reference photo picked yet (the candidates found were from other cities, so they were not used: rm_delhi_refs_only). Reads as a sleeping dog from the road at night; at 2 m it is a blob with ears. A model card is the fix.",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }
