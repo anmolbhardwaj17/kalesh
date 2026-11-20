@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-20T21:56:22.118Z",
+  "updated": "2026-11-20T21:56:26.143Z",
   "phases": [
     {
       "id": "P0",
@@ -14836,7 +14836,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Verifier FAIL: critic wall_fort_fence 7.38 (mounting 6.5, bar dither) and lm_jain_temple 7.38 under 7.5; temple render uniform, square jali, plain doors; lodge toy-like at 1.5 m"
@@ -14853,7 +14853,10 @@
           "approach": "Round 2: per-bay render variation with stronger causal wear readable at 2.5 m, carved cusped or star jali per arch, panelled doors with plaques; fence bars opaque (no alpha-scissor dither), plinth joints, pores and paint loss; lodge material and wear pass",
           "at": "2026-11-20T19:27:59.303Z"
         }
-      ]
+      ],
+      "done": "2026-11-20T21:56:26.121Z",
+      "summary": "Round 2 PASS at 404cd7c9: carved jali in four patterns per arch (jali.gdshader), raised-panel doors with studs and a brass plate, per-bay render with fade, runs and damp; fence plinth with joints, pores and paint loss, scaly rust, no bar dither on the coping; lodge in worn sandstone; brown fence over the south stretch. Critic wall_fort_fence 7.75 PASS, lm_jain_temple 7.56 PASS; golden_pd01_audit 0 problems; quick 13/13, 0 console errors. Polish listed in a follow-up.",
+      "commit": "ab6f50fe"
     },
     {
       "id": "P2-299",
