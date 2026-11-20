@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-20T16:51:06.524Z",
+  "updated": "2026-11-20T16:51:10.418Z",
   "phases": [
     {
       "id": "P0",
@@ -12996,7 +12996,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-013 verifier: tree shadows on the paving show a halftone dither pattern (dress_close_stall, fort-side shots): shadow filter on the ground, check with the flicker work."
+      ],
       "created": "2026-11-19T10:59:34.288Z",
       "type": "bug"
     },
