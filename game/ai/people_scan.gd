@@ -13,7 +13,7 @@ extends RefCounted
 const PlotDress := preload("res://world/systems/plot_dress.gd")
 const VEG := "res://data/vegetation/%s.json"
 const CELL := 4.0
-## A standing person: the capsule that must be free (m), from knee height up: what is lower (a kerb, a slab edge, the
+## A standing person: the cylinder that must be free (m), from knee height up: what is lower (a kerb, a slab edge, the
 ## low skirts some baked ground edges carry) is stepped over, and anything with a top is found by its height instead
 ## (probe()'s `step`, and the walk grid's rule that two cells next to each other differ by STEP_M at most).
 const BODY_R := 0.24
@@ -39,8 +39,14 @@ var walls := 0
 var _grid := {}
 var _lanes := {}
 var _lanes_loaded := false
-var _shape := CapsuleShape3D.new()
+## A cylinder, not a capsule: a capsule's round foot with room (radius 0.54 m) rises 0.34 m at its rim and missed a
+## 0.64 m bollard 0.5 m off a cell's middle, so a walker stood in it (P2-299 flakecheck); a flat foot at knee height
+## meets anything taller than a knee across the whole room.
+var _shape := CylinderShape3D.new()
 var _query := PhysicsShapeQueryParameters3D.new()
+## The street dressing (dressing.gd) or null: its props are solid to a body (the cylinder) but never the ground under
+## one (the ground ray leaves them out, P2-299).
+var props: RefCounted = null
 
 
 func _init() -> void:
@@ -199,6 +205,10 @@ static func lane_at(lanes: RefCounted, x: float, y: float, z: float, margin := 0
 ## `room`: metres of extra room round the body (the walk grid asks with some, so a walker between two cells is clear).
 func probe(space: PhysicsDirectSpaceState3D, lanes: RefCounted, x: float, z: float, y_hint: float, lane_margin := 0.15, room := 0.0) -> Dictionary:
 	var ray := PhysicsRayQueryParameters3D.create(Vector3(x, y_hint + 1.9, z), Vector3(x, y_hint - 2.5, z), 1)
+	# a street prop's top is not ground: a stall roof 2.5 m up read as ground put walkers on it (P2-299); the body
+	# test below still finds the prop
+	if props != null:
+		ray.exclude = props.body_rids()
 	var hit := space.intersect_ray(ray)
 	if hit.is_empty():
 		return {"ok": false, "y": y_hint, "why": "no ground"}
@@ -214,7 +224,7 @@ func probe(space: PhysicsDirectSpaceState3D, lanes: RefCounted, x: float, z: flo
 	var thing := thing_at(x, z, BODY_R + room)
 	if thing != "":
 		return {"ok": false, "y": y, "why": thing}
-	# with room the capsule is wider and taller by it (a low awning a walker's head would meet counts too)
+	# with room the cylinder is wider and taller by it (a low awning a walker's head would meet counts too)
 	_shape.radius = BODY_R + room
 	_shape.height = BODY_H + room
 	_query.transform = Transform3D(Basis.IDENTITY, Vector3(x, y + BODY_LIFT + (BODY_H + room) * 0.5, z))

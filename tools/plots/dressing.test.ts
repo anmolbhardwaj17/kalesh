@@ -1,0 +1,290 @@
+// Tests of the street dressing by recipe (P2-013): the recipes name library kinds only (and only kinds a zone may
+// place); on a 500 m fixture street the recipe pass lays its props with spacing and turn drawn inside the recipe's
+// range, never in a lane, a zebra crossing, a junction or a doorway; the clone and pattern check of the walk shots
+// (P2-135) finds nothing on it; a religious kind stands only inside a place of worship; the metric reports props per
+// 100 m against the plan; every tile with a footpath gets life points.
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { CL_BUILDING, CL_OPEN, CL_ROAD, CL_WALK, cellOf, distanceField, makeGrid, scanPolygon } from './raster.ts';
+import { boundaryRuns } from './edges.ts';
+import type { DressInput, Plan as PlotPlan, Rules } from './plan.ts';
+import { makePlan } from './plan.ts';
+import { derow } from './place_recipes.ts';
+import type { DressData, Edge } from '../bake/areas/dressing.ts';
+import { checkDressing, layEntry, layPlans, metric, planOf, recipeOf, religiousOutside, rng } from '../bake/areas/dressing.ts';
+// @ts-expect-error a plain .mjs module without types
+import { blueprintPer100, hull, pieces, placeable } from './dress_input.mjs';
+// @ts-expect-error a plain .mjs module without types
+import { cloneCheck, findPatterns } from '../walk/walk.mjs';
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness', 'data', 'dressing.json'), 'utf8')) as DressData & { rings: { id: string; per100_from: string; recipe: string }[] };
+
+/** The fixture street: x 0..520 m, buildings north of z -1, open ground z -1..0, a footpath z 0..4 (kerb at z 4), the
+ * road z 4..14 with one lane each way, a side road across at x 250..262 (the junction), a zebra across at x 180..184,
+ * a doorway in front of the buildings at x 100..103. */
+const L = 520;
+function street(religious = false) {
+  const g = makeGrid(-10, -30, L + 10, 40, 1);
+  const cls = new Uint8Array(g.w * g.h);
+  scanPolygon(g, [[-10, -30], [L + 10, -30], [L + 10, 40], [-10, 40]], (c) => { cls[c] = CL_OPEN; });
+  scanPolygon(g, [[-10, -30], [L + 10, -30], [L + 10, -1], [-10, -1]], (c) => { cls[c] = CL_BUILDING; });
+  scanPolygon(g, [[-10, 0], [L + 10, 0], [L + 10, 4], [-10, 4]], (c) => { cls[c] = CL_WALK; });
+  scanPolygon(g, [[-10, 4], [L + 10, 4], [L + 10, 14], [-10, 14]], (c) => { cls[c] = CL_ROAD; });
+  scanPolygon(g, [[250, -30], [262, -30], [262, 14], [250, 14]], (c) => { cls[c] = CL_ROAD; });
+  const height = new Float32Array(g.w * g.h).fill(0);
+  const roadDist = distanceField(g, (c) => cls[c] === CL_WALK || cls[c] === CL_ROAD);
+  const buildDist = distanceField(g, (c) => cls[c] === CL_BUILDING);
+  // the footpath as triangles, west and east of the side road: its edges are the recipe's
+  const xz = new Float64Array([-10, 0, 250, 0, 250, 4, -10, 4, 262, 0, L + 10, 0, L + 10, 4, 262, 4]);
+  const tris = new Uint32Array([0, 2, 1, 0, 3, 2, 4, 6, 5, 4, 7, 6]);
+  const edges: Edge[] = [];
+  for (const r of boundaryRuns(xz, tris, g, cls)) for (const pc of pieces(r.pts, 24)) edges.push({ kind: `foot:${r.kind}`, pts: pc, area: 'fixture' });
+  const blocked = new Uint8Array(g.w * g.h);
+  const zebra: [number, number][] = [[180, 4], [184, 4], [184, 14], [180, 14]];
+  scanPolygon(g, [[178, 2], [186, 2], [186, 14], [178, 14]], (c) => { blocked[c] = 1; });
+  const junction = hull([[250, 4], [262, 4], [262, 14], [250, 14], [256, 2], [256, 16]]) as [number, number][];
+  scanPolygon(g, junction, (c) => { if (cls[c] === CL_ROAD) blocked[c] = 2; });
+  const door: [number, number][] = [[100, -1], [103, -1], [103, 0.5], [100, 0.5]];
+  scanPolygon(g, door, (c) => { blocked[c] = 3; });
+  const lanes = [
+    { pts: [[-10, 0, 6.5], [L + 10, 0, 6.5]] as [number, number, number][], half: 2.5 },
+    { pts: [[-10, 0, 11.5], [L + 10, 0, 11.5]] as [number, number, number][], half: 2.5 },
+  ];
+  const data: DressData = {
+    ...DATA,
+    kinds: religious ? { ...DATA.kinds, sign_post: { ...DATA.kinds.sign_post!, religious: true } } : DATA.kinds,
+  };
+  const targets = { bollards: 12, bins: 2, benches: 1, barricades: 3, poles_and_wires: 2, street_signs: 3, vendors: 6, bus_shelters: 0 };
+  const plans = [planOf(data, 'fixture', 'old_city', L, targets)];
+  const dress: DressInput = {
+    data, edges, plans, walkY: new Float32Array(g.w * g.h).fill(0.15), blocked, worship: [[50, 2, 60]],
+    valuesOf: () => ({ life: { pedestrians: 'high', parked_two_wheelers: 'medium', animals: { dogs: 'low' } } }), tileM: 250,
+  };
+  const rules: Rules = { covers: { verge: 0 }, default: { cover: 'verge', wear: 0.5, frontage: 'open', wall: 'compound', green_edge: 'none', kerb_parking: null, two_wheelers: null, mix: { hatch: 1 } }, areas: {} };
+  const inp = {
+    grid: g, cls, height, roadDist, buildDist, runs: [], greenRuns: [], lanes, areaAt: () => null, rules,
+    lots: [], stands: [], roadworks: [], osm: { lots: [], walls: [], sites: [], fuel: [], taxi: [] }, seed: 1, dress,
+  };
+  const plan: PlotPlan = makePlan(inp);
+  return { plan, g, cls, lanes, zebra, junction, door, data };
+}
+
+const inPoly = (x: number, z: number, ring: [number, number][]): boolean => {
+  let c = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const a = ring[i]!;
+    const b = ring[j]!;
+    if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) c = !c;
+  }
+  return c;
+};
+/** The corners and middle of a placement's footprint. */
+function cornersOf(p: { x: number; z: number; yaw: number; s: number; k: string }, data: DressData): [number, number][] {
+  const kd = data.kinds[p.k]!;
+  const fx = -Math.sin(p.yaw);
+  const fz = -Math.cos(p.yaw);
+  // (5 cm inside the corners: the pass samples its footprint 2 cm inside its edges)
+  const hu = kd.half[0] * p.s - 0.05;
+  const hv = kd.half[1] * p.s - 0.05;
+  const out: [number, number][] = [[p.x, p.z]];
+  for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) out.push([p.x + fx * hu * a - fz * hv * b, p.z + fz * hu * a + fx * hv * b]);
+  return out;
+}
+
+describe('recipes', () => {
+  it('name library kinds only, each with a model, and only kinds a zone may place (criterion 8)', () => {
+    const { library, accepted } = placeable(ROOT, DATA);
+    expect(library.size).toBeGreaterThan(20);
+    expect(checkDressing(DATA, library, accepted)).toEqual([]);
+    // every recipe resolves (extends) and every class it names has a rate or is a ring's own kind
+    for (const name of Object.keys(DATA.recipes)) expect(Object.keys(recipeOf(DATA, name)).length).toBeGreaterThan(0);
+    // a kind that is not in the library is refused
+    const bad = { ...DATA, recipes: { ...DATA.recipes, x: { classes: { bins: [{ kind: 'gold_statue', edges: ['foot:road'], out: [0.3, 0.4] as [number, number] }] } } } };
+    expect(checkDressing(bad, library, accepted).some((p) => p.includes('gold_statue is not a library kind'))).toBe(true);
+    // a library kind the critic has not passed (and the owner has not accepted) is refused too
+    const notYet = { ...DATA, kinds: { ...DATA.kinds, billboard_scaffold: { half: [0.5, 3] as [number, number] } }, recipes: { ...DATA.recipes, y: { classes: { bins: [{ kind: 'billboard_scaffold', edges: ['foot:road'], out: [0.3, 0.4] as [number, number] }] } } } };
+    expect(checkDressing(notYet, library, accepted).some((p) => p.includes('billboard_scaffold is not an accepted kind'))).toBe(true);
+  });
+
+  it('take the golden street rings from their blueprint (the midpoints of its ranges)', () => {
+    const market = blueprintPer100(ROOT, DATA.rings.find((r) => r.id === 'pd01_market')!.per100_from);
+    expect(market.bollard_striped).toBe(50);
+    expect(market.wall_railing_m).toBeUndefined();
+    const chowk = blueprintPer100(ROOT, DATA.rings.find((r) => r.id === 'pd01_chowk')!.per100_from);
+    const plan = planOf(DATA, 'pd01_chowk', 'ring_pd01_chowk', 104, chowk);
+    // the planters under the saplings are counted with the saplings: the bare planters are the rest
+    expect(plan.entries.find((e) => e.e.kind === 'cc_planter_terracotta')!.per100).toBeCloseTo(chowk.cc_planter_terracotta! - chowk.veg_planter_sapling!, 5);
+  });
+});
+
+describe('the 500 m fixture street', () => {
+  const { plan, g, cls, lanes, zebra, junction, door, data } = street();
+  const placed = plan.dress ?? [];
+
+  it('is dressed: every class of the plan has props', () => {
+    expect(placed.length).toBeGreaterThan(100);
+    for (const c of ['bollards', 'bins', 'barricades', 'street_signs', 'vendors', 'poles_and_wires']) expect(placed.filter((p) => p.cls === c).length).toBeGreaterThan(0);
+  });
+
+  it('has 0 props in a lane, a crossing, a junction or a doorway, all on the walk (criterion 2)', () => {
+    let lane = 0;
+    let crossing = 0;
+    let jn = 0;
+    let doorway = 0;
+    let off = 0;
+    for (const p of placed) {
+      for (const [x, z] of cornersOf(p, data)) {
+        for (const l of lanes) if (Math.abs(z - (l.pts[0]![2] as number)) < l.half) lane++;
+        if (inPoly(x, z, zebra)) crossing++;
+        if (inPoly(x, z, junction)) jn++;
+        if (inPoly(x, z, door)) doorway++;
+        if (cls[cellOf(g, x, z)] !== CL_WALK) off++;
+      }
+    }
+    expect({ lane, crossing, jn, doorway, off }).toEqual({ lane: 0, crossing: 0, jn: 0, doorway: 0, off: 0 });
+  });
+
+  it('draws spacing and turn inside the recipe range: no fixed step, no repeated turn (criterion 8)', () => {
+    const bollards = placed.filter((p) => p.k === 'bollard_striped').sort((a, b) => a.x - b.x);
+    expect(bollards.length).toBeGreaterThan(30);
+    // the gaps along the kerb, leaving out the ones across the zebra's pad and the side road
+    const gaps = bollards.slice(1).map((p, i) => [bollards[i]!.x, p.x] as const).filter(([a, b]) => !(a < 186 && b > 178) && !(a < 262 && b > 250)).map(([a, b]) => b - a);
+    const mean = gaps.reduce((s, v) => s + v, 0) / gaps.length;
+    const sd = Math.sqrt(gaps.reduce((s, v) => s + (v - mean) ** 2, 0) / gaps.length);
+    expect(sd / mean).toBeGreaterThan(0.25);
+    // a round kind takes any turn: the turns spread over the circle
+    const turns = new Set(bollards.map((p) => Math.round(((p.yaw % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) * 4)));
+    expect(turns.size).toBeGreaterThan(18);
+    // a kind with a front faces the road give or take its jitter, each a little differently
+    const bins = placed.filter((p) => p.k === 'dustbin_street');
+    expect(new Set(bins.map((p) => p.yaw.toFixed(3))).size).toBe(bins.length);
+    expect(new Set(bollards.map((p) => p.s.toFixed(3))).size).toBeGreaterThan(bollards.length * 0.5);
+  });
+
+  it('passes the clone and pattern check of the walk shots on the dressed street (criterion 9, P2-135)', () => {
+    const items = placed.map((p, i) => ({ id: `d:${i}`, cls: 'prop', kind: p.k, mesh: `lib:${p.k}`, x: p.x, y: 0.15, z: p.z, yaw: p.yaw, h: 1, scale: p.s, spread: null, front: true }));
+    let flags = 0;
+    const r = rng(9);
+    for (let k = 0; k < 40; k++) {
+      // eye height on the footpath, looking along the street (both ways) and across it, at 2, 15 and 60 m distances
+      const x = 20 + r() * 480;
+      const a = r() * Math.PI * 2;
+      for (const d of [2, 15, 60]) {
+        const cam = [x - Math.cos(a) * d, d === 60 ? 22 : d === 15 ? 4.5 : 1.65, 2 - Math.sin(a) * d];
+        const out = cloneCheck(items, { cam, target: [x, 1, 2], d });
+        if (!out.clone.ok || !out.pattern.ok) {
+          flags++;
+          if (process.env.DRESS_DEBUG) console.log(d, out.clone.note, out.pattern.note);
+        }
+      }
+    }
+    expect(flags).toBe(0);
+    // and no straight row at a fixed step or zigzag of any kind along the whole street
+    for (const k of new Set(placed.map((p) => p.k))) {
+      const pts = items.filter((i) => i.kind === k);
+      expect(findPatterns(pts).filter((f: { kind: string }) => f.kind !== 'parallel')).toEqual([]);
+    }
+  });
+
+  it('keeps each kind its gap from its own kind (no clump where two edges meet)', () => {
+    let close = 0;
+    for (const [k, kd] of Object.entries(data.kinds)) {
+      if (!kd.gap) continue;
+      const mine = placed.filter((p) => p.k === k);
+      for (let i = 0; i < mine.length; i++) for (let j = i + 1; j < mine.length; j++) if (Math.hypot(mine[i]!.x - mine[j]!.x, mine[i]!.z - mine[j]!.z) < kd.gap - 1e-6) close++;
+    }
+    expect(close).toBe(0);
+  });
+
+  it('reports props per 100 m against the plan (criterion 1, the metric)', () => {
+    const rows = plan.dressMetric ?? [];
+    expect(rows.length).toBe(1);
+    expect(rows[0]!.area).toBe('fixture');
+    expect(rows[0]!.target).toBeCloseTo(29, 5);
+    expect(rows[0]!.per100).toBeGreaterThan(0);
+    expect(rows[0]!.classes.bollards!.n).toBeGreaterThan(0);
+    if (process.env.DRESS_DEBUG) console.log('fixture metric', JSON.stringify(rows[0]));
+    // the calibration brings the street to its plan within 15 percent
+    expect(rows[0]!.ok).toBe(true);
+  });
+
+  it('writes life points on the footpath: people, vendors at the stalls, two-wheelers at the kerb (criterion 4)', () => {
+    const life = plan.life ?? [];
+    expect(life.filter((p) => p.k === 'person').length).toBeGreaterThan(10);
+    expect(life.filter((p) => p.k === 'vendor').length).toBe(placed.filter((p) => data.kinds[p.k]?.vendor).length);
+    expect(life.filter((p) => p.k === 'two_wheeler').length).toBeGreaterThan(5);
+    for (const p of life.filter((q) => q.k !== 'vendor')) {
+      expect(cls[cellOf(g, p.x, p.z)] === CL_WALK || cls[cellOf(g, p.x, p.z)] === CL_OPEN).toBe(true);
+      for (const l of lanes) expect(Math.abs(p.z - (l.pts[0]![2] as number))).toBeGreaterThanOrEqual(l.half);
+    }
+  });
+});
+
+describe('respect rule', () => {
+  it('a religious kind stands only inside a registry place of worship (criterion 6)', () => {
+    const { plan, data } = street(true);
+    const signs = (plan.dress ?? []).filter((p) => p.k === 'sign_post');
+    // the fixture's place of worship is a 60 m disc round x 50: every religious piece is inside it, some were placed
+    expect(signs.length).toBeGreaterThan(0);
+    expect(signs.every((p) => Math.hypot(p.x - 50, p.z - 2) <= 60)).toBe(true);
+    expect(plan.stats.dress_religious_dropped).toBeGreaterThan(0);
+    expect(religiousOutside(plan.dress ?? [], data, [[50, 2, 60]])).toEqual([]);
+  });
+
+  it('no kind the recipes place is a religious kind today (the library holds none)', () => {
+    expect(Object.entries(DATA.kinds).filter(([, k]) => k.religious)).toEqual([]);
+  });
+});
+
+describe('the engine', () => {
+  it('lays a grouped entry along 2 km of kerb with no row of 8 at one step (the real street, not only the fixture)', () => {
+    // a long kerb in 24 m pieces, as the edges of the real street come; every place fits
+    const pts: [number, number][] = [];
+    for (let x = 0; x <= 2000; x += 4) pts.push([x, Math.sin(x / 90) * 3]);
+    const edges: Edge[] = pieces(pts, 24).map((pc: [number, number][]) => ({ kind: 'foot:road', pts: pc, area: 'a' }));
+    const e = recipeOf(DATA, 'old_city').bollards![0]!;
+    expect(e.group).toBeDefined();
+    const made = layEntry(e, 'bollards', edges, 2.4, DATA, () => true, 7, []);
+    expect(made.length).toBeGreaterThan(600);
+    const items = made.map((p, i) => ({ id: `b${i}`, x: p.x, z: p.z }));
+    expect(findPatterns(items)).toEqual([]);
+    // and the mean step about holds (skips and each piece's lead-in take a share; layPlans calibrates the rest)
+    expect(Math.abs(made.length / (2000 / 2.4) - 1)).toBeLessThan(0.25);
+  });
+
+  it('breaks a row of one kind at one step by taking out every 7th member (the de-row pass)', () => {
+    const row = Array.from({ length: 20 }, (_, i) => ({ k: 'bollard_striped', x: 10 + i * 1.5, z: 5, yaw: i, s: 1, area: 'a', cls: 'bollards' }));
+    const out = derow(row, DATA, 250);
+    expect(out.size).toBeGreaterThan(0);
+    expect(out.size).toBeLessThanOrEqual(4);
+    const left = row.filter((p) => !out.has(p)).map((p, i) => ({ id: `b${i}`, x: p.x, z: p.z }));
+    expect(findPatterns(left)).toEqual([]);
+  });
+
+  it('makes up a class with its fill entries where its own kinds find no room', () => {
+    const edges: Edge[] = [{ kind: 'foot:road', pts: [[0, 0], [400, 0]], area: 'a' }];
+    const plan = planOf(DATA, 'a', 'default', 200, { vendors: 6 });
+    const fills = plan.entries.filter((x) => x.cls === 'vendors' && x.e.fill);
+    expect(fills.length).toBeGreaterThan(0);
+    expect(fills.every((x) => x.per100 === 0)).toBe(true);
+    // the stalls never fit (a narrow walk); carts and tea stalls along the kerb do
+    const fresh = () => (t: { kind: string }) => t.kind !== 'stall_tarp';
+    const out = layPlans([plan], new Map([['a', edges]]), DATA, fresh as never, 3);
+    const row = metric([plan], out)[0]!;
+    expect(out.some((p) => p.k === 'stall_tarp')).toBe(false);
+    expect(Math.abs(row.classes.vendors!.per100 / 6 - 1)).toBeLessThan(0.1);
+  });
+
+  it('lays an entry with irregular steps and skips, and the metric counts it', () => {
+    const edges: Edge[] = [{ kind: 'foot:road', pts: [[0, 0], [500, 0]], area: 'a' }];
+    const out: never[] = [];
+    const made = layEntry({ kind: 'traffic_cone', edges: ['foot:road'], out: [0.3, 0.5], spread: 0.6, skip: 0.1, yaw: 'any' }, 'barricades', edges, 5, DATA, () => true, 3, out);
+    expect(made.length).toBeGreaterThan(70);
+    expect(made.length).toBeLessThan(115);
+    const rows = metric([{ area: 'a', recipe: 'x', lengthM: 500, entries: [{ cls: 'barricades', e: { kind: 'traffic_cone', edges: ['foot:road'], out: [0.3, 0.5] }, per100: 20 }] }], made);
+    expect(rows[0]!.per100).toBeCloseTo((made.length * 100) / 500, 5);
+    expect(rows[0]!.ok).toBe(Math.abs(rows[0]!.per100 / 20 - 1) <= 0.15);
+  });
+});

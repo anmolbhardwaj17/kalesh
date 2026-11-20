@@ -104,7 +104,9 @@
   "hoardings": "medium",
   "barricades": "low",
   "poles_and_wires": "medium",
-  "parking_bays": "medium"
+  "parking_bays": "medium",
+  "bollards": "low",
+  "street_signs": "low"
  },
  "signs": {
   "density": "medium",

@@ -1,0 +1,144 @@
+## The street dressing by recipe (P2-013, game/world/systems/dressing.gd): a tile record of library props turns into one
+## MultiMesh per kind and level with the kind's own levels and ranges, small dressing casts no sun shadow (only the
+## big kinds' nearest level does), the props are solid (a static body a tile, a shape per instance; the kinds the eye sees through in a second body a
+## sight line leaves out), a stall's roof is never ground to the people probe (P2-299), the life
+## points are counted and never drawn, each cell draws the level of the camera's distance to it, and a disposed tile leaves
+## nothing behind.
+extends RefCounted
+
+const Dressing := preload("res://world/systems/dressing.gd")
+const PropLib := preload("res://world/props/prop_library.gd")
+const Scan := preload("res://ai/people_scan.gd")
+
+var t
+var tree: SceneTree
+
+
+func _folder() -> String:
+	var dir := "user://test_dressing/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir + "dress"))
+	var rec := {
+		"d": [["bollard_striped", 10.0, 0.15, 10.0, 0.3, 1.02], ["bollard_striped", 12.0, 0.15, 10.0, 2.1, 0.95],
+			["dustbin_street", 14.0, 0.15, 10.5, 3.0, 1.0], ["stall_tarp", 20.0, 0.15, 12.0, 1.57, 1.0],
+			["no_such_kind", 30.0, 0.15, 12.0, 0.0, 1.0]],
+		"life": [["person", 11.0, 0.15, 11.0, 0.0], ["vendor", 20.5, 0.15, 12.6, 1.57], ["two_wheeler", 15.0, 0.15, 9.0, 0.0]],
+	}
+	var f := FileAccess.open(dir + "dress/0_0.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(rec))
+	f.close()
+	return dir
+
+
+func test_a_tile_draws_its_kinds_solid_and_counts_its_life() -> void:
+	var dir := _folder()
+	var root := Node3D.new()
+	tree.root.add_child(root)
+	var sys := Dressing.new(root, dir, {"tiles": {"0_0": [5, 3]}, "kinds": {"bollard_striped": 2, "dustbin_street": 1, "stall_tarp": 1}})
+	t.ok(sys.kinds.size() == 3, "the three kinds of the index are loaded from the library (%d)" % sys.kinds.size())
+	var tile := {"key": Vector2i(0, 0), "origin": Vector3(0, 200, 0)}
+	var part: Variant = sys.prepare(tile)
+	t.ok(int(part.props) == 4, "four props of known kinds (the unknown one is left out): %d" % int(part.props))
+	t.ok(int(part.life) == 3, "three life points counted: %d" % int(part.life))
+	var guard := 0
+	while not sys.attach(tile, part) and guard < 50:
+		guard += 1
+	var levels := 0
+	for k: String in ["bollard_striped", "dustbin_street", "stall_tarp"]:
+		levels += (PropLib.kind(k).lods as Array).size()
+	t.ok((part.nodes as Array).size() == levels, "one MultiMesh per kind and level (%d of %d)" % [(part.nodes as Array).size(), levels])
+	var bollards := 0
+	for n: Node in part.nodes:
+		var mi := n as MultiMeshInstance3D
+		t.ok(str(mi.name).begins_with("Dress_"), "%s is named for the stream layers hook" % mi.name)
+		var kind := str(mi.get_meta("prop_kind"))
+		var cast := mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if kind == "bollard_striped" or kind == "dustbin_street":
+			t.ok(not cast, "%s: small dressing casts no sun shadow" % mi.name)
+		if kind == "bollard_striped":
+			t.ok(mi.position == tile.origin, "the tile's MultiMesh sits at the tile origin")
+			t.ok(mi.multimesh == null, "%s: no MultiMesh drawn before a band pass (an empty level is no draw call)" % mi.name)
+	for g: Dictionary in part.banded:
+		if str(g.kind) == "bollard_striped":
+			bollards = (g.mms[0] as MultiMesh).instance_count
+	t.ok(bollards == 2, "both bollards in their MultiMesh (%d)" % bollards)
+	var body: Dictionary = part.body
+	t.ok(not body.is_empty() and int(body.n) == 4, "a shape per prop (%s)" % [body.get("n", 0)])
+	if not body.is_empty():
+		t.ok((body.bodies as Array).size() == 2, "two static bodies: the solid props and the stall the eye sees through (%d)" % (body.bodies as Array).size())
+		for rid: RID in body.bodies:
+			t.ok(PhysicsServer3D.body_get_collision_layer(rid) == 1, "the props are on the world layer")
+	var open := sys.sight_skip_rids()
+	t.ok(open.size() == 1 and sys.see_through.has("stall_tarp") and not sys.see_through.has("dustbin_street"),
+		"only the stall's body is left out of a sight line (P2-299): %d, %s" % [open.size(), sys.see_through])
+	if open.size() == 1:
+		t.ok(sys.kind_at(open[0], 0) == "stall_tarp", "a hit on that body names its kind: %s" % sys.kind_at(open[0], 0))
+	t.ok(sys.body_rids().size() == 2, "both bodies are left out of a ground probe (%d)" % sys.body_rids().size())
+	# a stall's roof is never ground (P2-299: walkers walked on a stall 2.5 m up and read 'no ground' by its edge)
+	var floor_body := StaticBody3D.new()
+	var floor_shape := CollisionShape3D.new()
+	var fb := BoxShape3D.new()
+	fb.size = Vector3(60, 1, 60)
+	floor_shape.shape = fb
+	floor_body.add_child(floor_shape)
+	floor_body.position = Vector3(20, 199.65, 12)
+	root.add_child(floor_body)
+	await tree.physics_frame
+	await tree.physics_frame
+	var space := root.get_world_3d().direct_space_state
+	var scan := Scan.new()
+	var roof := 200.15 + 2.45
+	var bare: Dictionary = scan.probe(space, null, 20.0, 12.0, roof)
+	t.ok(bare.ok and absf(float(bare.y) - roof) < 0.05, "without the props link the stall's roof reads as ground (the fault): %s" % [bare])
+	scan.props = sys
+	var on_roof: Dictionary = scan.probe(space, null, 20.0, 12.0, roof)
+	t.ok(not on_roof.ok and str(on_roof.why) != "no ground", "with it a hint on the roof finds the ground and the stall in the way: %s" % [on_roof])
+	var beside: Dictionary = scan.probe(space, null, 20.0, 16.0, 200.15)
+	t.ok(beside.ok and absf(float(beside.y) - 200.15) < 0.05, "and 4 m off the stall a person stands on the ground: %s" % [beside])
+	# the walk grid asks with room (0.3 m): its body is a cylinder, so a bollard 0.62 m off the cell's middle is in
+	# the way (a capsule's round foot passed over it and a walker stood in the bollard: P2-299 flakecheck)
+	var near_bollard: Dictionary = scan.probe(space, null, 10.62, 10.0, 200.15, 0.15, 0.3)
+	t.ok(not near_bollard.ok and str(near_bollard.why) == "collider", "a cell 0.62 m off a bollard is taken: %s" % [near_bollard])
+	var past_bollard: Dictionary = scan.probe(space, null, 10.8, 10.0, 200.15, 0.15, 0.3)
+	t.ok(past_bollard.ok, "and one 0.8 m off it is free: %s" % [past_bollard])
+	# the counting rule's sight line passes through the stall's open frame and stops at the bin
+	var sight := PhysicsRayQueryParameters3D.create(Vector3(20, 201.8, 6), Vector3(20, 201.7, 18), 1)
+	t.ok(not space.intersect_ray(sight).is_empty(), "a plain ray meets the stall's box")
+	sight.exclude = open
+	t.ok(space.intersect_ray(sight).is_empty(), "a sight line that leaves the open bodies out passes through it")
+	var info: Dictionary = sys.info()
+	t.ok(int(info.props) == 4 and int(info.life) == 3 and int(info.tiles) == 1, "info counts the live tile: %s" % [info])
+	t.ok(int((info.lifeKinds as Dictionary).get("vendor", 0)) == 1, "life points by kind: %s" % [info.lifeKinds])
+	# the level is chosen per cell by the camera's distance to its props, never to the middle of the tile's kind
+	sys._band_part(part, tile.origin + Vector3(21.0, 1.6, 13.5))
+	t.ok(_drawn(part, "stall_tarp") == [1, 0, 0], "the stall 2 m away draws its nearest level: %s" % [_drawn(part, "stall_tarp")])
+	t.ok(_drawn(part, "bollard_striped") == [2, 0, 0], "the bollards 10 m away draw their nearest level: %s" % [_drawn(part, "bollard_striped")])
+	var shown := 0
+	for n: Node in part.nodes:
+		if str(n.get_meta("prop_kind")) == "bollard_striped" and (n as MultiMeshInstance3D).multimesh != null:
+			shown += 1
+	t.ok(shown == 1, "only the bollards' drawn level has its MultiMesh (%d)" % shown)
+	sys._band_part(part, tile.origin + Vector3(80.0, 1.6, 12.0))
+	t.ok(_drawn(part, "stall_tarp") == [0, 1, 0], "the stall 60 m away draws its middle level: %s" % [_drawn(part, "stall_tarp")])
+	sys._band_part(part, tile.origin + Vector3(400.0, 1.6, 12.0))
+	t.ok(_drawn(part, "bollard_striped") == [0, 0, 0], "past its last level a bollard draws nothing: %s" % [_drawn(part, "bollard_striped")])
+	sys.dispose(tile, part)
+	var after: Dictionary = sys.info()
+	t.ok(int(after.props) == 0 and int(after.tiles) == 0 and int(after.nodes) == 0, "a disposed tile leaves nothing: %s" % [after])
+	t.ok((part.nodes as Array).is_empty() and (part.body as Dictionary).is_empty(), "its nodes and body are freed")
+	t.ok(sys.body_rids().is_empty() and sys.sight_skip_rids().is_empty(), "and its bodies are off the lists")
+	root.queue_free()
+
+
+func test_a_folder_without_dressing_has_none() -> void:
+	t.ok(Dressing.load_index("res://nowhere/").is_empty(), "no dress.json: no dressing system")
+
+
+## Instances drawn per level of a kind in a prepared part.
+func _drawn(part: Dictionary, kind: String) -> Array:
+	for g: Dictionary in part.banded:
+		if str(g.kind) == kind:
+			var out := []
+			for mm: MultiMesh in g.mms:
+				out.append(mm.visible_instance_count)
+			return out
+	return []

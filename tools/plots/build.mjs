@@ -18,6 +18,8 @@ import { CL_BUILDING, CL_GREEN, CL_OPEN, CL_ROAD, CL_WALK, CL_WATER, cellOf, dis
 import { boundaryRuns, joinRuns, simplify } from './edges.ts';
 import { DRIVEN, footprintOf, makePlan, reachField, ruleOf } from './plan.ts';
 import { dropByZone, fitLine, plotZoneFit } from '../bake/areas/zonefit_io.mjs';
+import { dressInput, tileExtras } from './dress_input.mjs';
+import { metricLines, writeDress } from './dress_write.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const COVER_RES = 2;
@@ -122,6 +124,8 @@ function args() {
     // folder and draws harness/reports/plots/debug_<x>_<z>.png (classes, the reach field, lots, kept and removed cars)
     else if (a[i] === '--near') o.near = a[++i].split(',').map(Number);
     else if (a[i] === '--dry') o.dry = true;
+    // the street dressing by recipe (P2-013) left out: the plot pass as it was
+    else if (a[i] === '--no-dress') o.noDress = true;
   }
   return o;
 }
@@ -149,6 +153,7 @@ export async function buildPlots(opts = {}) {
 
   // ---------------------------------------------------------------- tiles: classes, heights, runs, lanes
   const tiles = [];
+  const extras = [];
   for (const t of index.tiles) {
     const buf = fs.readFileSync(path.join(o.tiles, t.file));
     const { tile, head, base } = readTile(buf);
@@ -162,9 +167,11 @@ export async function buildPlots(opts = {}) {
         if (l.kind !== 'lane') continue;
         const q = [];
         for (let i = 0; i < l.count; i++) q.push([pts[(l.start + i) * 3] + ox, pts[(l.start + i) * 3 + 1] + oy, pts[(l.start + i) * 3 + 2] + oz]);
-        if (q.length >= 2) lanes.push({ pts: q, half: l.widthM / 2, lamp: LAMP_CLASSES.has(l.cls) });
+        if (q.length >= 2) lanes.push({ pts: q, half: l.widthM / 2, lamp: LAMP_CLASSES.has(l.cls), foot: Array.isArray(l.modes) && !l.modes.includes('car') });
       }
     }
+    // the street dressing's own reading of the tile (P2-013): walk set triangles, markings, junction paths, doorways
+    if (!o.noDress) extras.push(tileExtras(buf, head, base));
     tiles.push({ t, tile, lanes });
   }
   // coarse lowest ground (25 m), to keep flyover decks and viaducts out of the road class of the ground under them
@@ -368,6 +375,10 @@ export async function buildPlots(opts = {}) {
     // pinned wall lines (P2-275): a railing the study drew (the Lal Mandir's front), points in game km
     walls: (rules.walls ?? []).map((w) => ({ ...w, pts: w.pts_km.map(kmWorld), inside: w.inside_km ? kmWorld(w.inside_km) : null })),
   };
+  if (!o.noDress) {
+    inp.dress = { ...dressInput({ root: ROOT, grid, cls, extras, runs, toWorld, kmWorld, landmarks, lowAt, log }), tileM: size };
+    extras.length = 0;
+  }
   const plan = makePlan(inp);
   // the prop recipe of the zone (P2-121): a piece of a kind the building set of its zone never has is not placed
   // (a works site on the ceremonial lawns, a scrap car in a fort precinct); the zone-fit check below then finds none
@@ -379,13 +390,15 @@ export async function buildPlots(opts = {}) {
   log(`plan in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${plan.props.length} props, ${plan.walls.length} walls, ${plan.lines.length} lines`);
 
   if (o.dry) {
-    await debugMap(o, grid, cls, inp, plan);
+    // the picture only for a close look (a whole pilot at half a metre a pixel would not fit in memory)
+    if (!o.near || o.near[2] <= 1500) await debugMap(o, grid, cls, inp, plan);
     const kept = {};
     for (const p of plan.props) if (DRIVEN.has(p.k)) kept[p.by] = (kept[p.by] ?? 0) + 1;
     log(`driven vehicles kept by placer: ${JSON.stringify(kept)}`);
     log(`stats: ${JSON.stringify(plan.stats)}`);
     log(`checks: ${JSON.stringify(plan.checks)}`);
-    return { stats: plan.stats, checks: plan.checks };
+    for (const line of metricLines(plan.dressMetric ?? [])) log(line);
+    return { stats: plan.stats, checks: plan.checks, dress: plan.dress, life: plan.life, metric: plan.dressMetric };
   }
   // ---------------------------------------------------------------- heights and per tile output
   const groundY = (x, z) => {
@@ -532,6 +545,8 @@ export async function buildPlots(opts = {}) {
     tiles: counts,
   };
   fs.writeFileSync(path.join(o.tiles, 'plots.json'), JSON.stringify(doc, null, 1));
+  // the street dressing by recipe and the life points (P2-013): dress/<id>.json, dress.json and the metric report
+  const dress = inp.dress ? writeDress({ root: ROOT, tilesDir: o.tiles, index, plan, grid, walkY: inp.dress.walkY, groundY, edges: inp.dress.edges, log }) : null;
   // the zone-fit check (P2-121): no plot piece the prop recipe of its zone never has, no layout study fact broken
   const zoneFit = plotZoneFit(ROOT, index.stage ?? 'pilot', plan, off);
   if (zoneFit) {
@@ -548,6 +563,7 @@ export async function buildPlots(opts = {}) {
     dropped,
     laneRefusals: plan.laneRefusals,
     checks: plan.checks,
+    dress: dress ? { props: dress.props, life: dress.life, metricOff: dress.metric.filter((r) => !r.ok).map((r) => r.area), tilesWithFootpathNoLife: dress.tilesWithFootpathNoLife.length } : null,
     stats: plan.stats,
     frontage: plan.frontage,
     osm: { lots: osm.lots.length, walls: osm.walls.length, sites: osm.sites.length, fuel: osm.fuel.length, taxi: osm.taxi.length },
@@ -574,7 +590,8 @@ export async function buildPlots(opts = {}) {
 /** The --dry picture: 0.5 m a pixel over the --near circle. */
 async function debugMap(o, grid, cls, inp, plan) {
   const [nx, nz, nr] = o.near ?? [grid.x0 + (grid.w * grid.res) / 2, grid.z0 + (grid.h * grid.res) / 2, 300];
-  const R = 0.5;
+  // half a metre a pixel, finer for a close look (a radius under 300 m)
+  const R = Math.min(0.5, Math.max(0.1, nr / 600));
   const W = Math.round((2 * nr) / R);
   const px = Buffer.alloc(W * W * 3);
   const CLS_COL = { [CL_OPEN]: [190, 170, 130], [CL_GREEN]: [110, 150, 90], [CL_WATER]: [80, 110, 160], [CL_WALK]: [215, 210, 200], [CL_ROAD]: [90, 90, 90], [CL_BUILDING]: [30, 30, 30] };
@@ -591,7 +608,7 @@ async function debugMap(o, grid, cls, inp, plan) {
     const z = nz - nr + (j + 0.5) * R;
     const c = cellOf(grid, x, z);
     let col = c < 0 ? [0, 0, 0] : (CLS_COL[cls[c]] ?? [255, 0, 255]);
-    if (c >= 0 && rf.reached[c]) col = [Math.round(col[0] * 0.6), Math.round(col[1] * 0.7), Math.min(255, col[2] + 70)];
+    if (c >= 0 && rf.reached[c] && !inp.dress) col = [Math.round(col[0] * 0.6), Math.round(col[1] * 0.7), Math.min(255, col[2] + 70)];
     put(x, z, col);
   }
   const fill = (ring, col) => {
@@ -631,6 +648,33 @@ async function debugMap(o, grid, cls, inp, plan) {
     const a = l.pts[k - 1]; const b = l.pts[k];
     const n = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 0.5);
     for (let t = 0; t <= n; t++) put(a[0] + ((b[0] - a[0]) * t) / n, a[2] + ((b[2] - a[2]) * t) / n, [0, 200, 255]);
+  }
+  // the street dressing (P2-013): cells it may not take tinted red, its edges by kind, its props as blue boxes
+  if (inp.dress) {
+    const d = inp.dress;
+    for (let j = 0; j < W; j += 1) for (let i = 0; i < W; i += 1) {
+      const x = nx - nr + (i + 0.5) * R; const z = nz - nr + (j + 0.5) * R;
+      const c = cellOf(grid, x, z);
+      if (c >= 0 && d.blocked[c]) { const k = (j * W + i) * 3; px[k] = Math.min(255, px[k] + 90); }
+    }
+    const EDGE_COL = { 'foot:road': [230, 30, 30], 'foot:building': [255, 150, 0], 'foot:other': [150, 90, 0], 'chowk:walk': [0, 230, 230], 'chowk:building': [0, 130, 130], 'planter:walk': [40, 200, 40], 'open:road': [200, 0, 200] };
+    for (const e of d.edges) {
+      const col = EDGE_COL[e.kind];
+      if (!col) continue;
+      for (let k = 1; k < e.pts.length; k++) {
+        const a = e.pts[k - 1]; const b = e.pts[k];
+        const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.2);
+        for (let t = 0; t <= n; t++) put(a[0] + ((b[0] - a[0]) * t) / n, a[1] + ((b[1] - a[1]) * t) / n, col);
+      }
+    }
+    for (const p of plan.dress ?? []) {
+      const kd = d.data.kinds[p.k];
+      if (!kd) continue;
+      const fx = -Math.sin(p.yaw); const fz = -Math.cos(p.yaw);
+      const hu = kd.half[0] * p.s; const hv = kd.half[1] * p.s;
+      fill([[p.x + fx * hu - fz * hv, p.z + fz * hu + fx * hv], [p.x + fx * hu + fz * hv, p.z + fz * hu - fx * hv], [p.x - fx * hu + fz * hv, p.z - fz * hu - fx * hv], [p.x - fx * hu - fz * hv, p.z - fz * hu + fx * hv]], [20, 60, 255]);
+    }
+    for (const p of plan.life ?? []) put(p.x, p.z, [255, 255, 0]);
   }
   const dir = path.join(ROOT, 'harness', 'reports', 'plots');
   fs.mkdirSync(dir, { recursive: true });

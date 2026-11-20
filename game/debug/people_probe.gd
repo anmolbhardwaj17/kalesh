@@ -48,7 +48,7 @@ func hook(method: String, a: Array) -> Dictionary:
 		"info":
 			return {"ok": true, "result": people.info(bool(o.get("list", false)))}
 		"view":
-			return {"ok": true, "result": people.in_view(float(o.get("reach", 80.0)))}
+			return {"ok": true, "result": people.in_view(float(o.get("reach", 80.0)), bool(o.get("list", false)))}
 		"check":
 			return {"ok": true, "result": people.check()}
 	return {"ok": false, "error": "people(cmd): unknown cmd %s (info, view, check, sheet, survey)" % cmd}
@@ -139,6 +139,7 @@ func _survey(city: Node, o: Dictionary) -> Dictionary:
 	var scan := Scan.new()
 	var rect := Rect2(Vector2(minf(r[0], r[2]), minf(r[1], r[3])), Vector2(absf(float(r[2]) - float(r[0])), absf(float(r[3]) - float(r[1]))))
 	scan.load_things(city.index, city.index.folder, rect)
+	scan.props = city.get("dressing")
 	var drawn := DrawnSurface.new(city.index)
 	var space: PhysicsDirectSpaceState3D = city.get_world_3d().direct_space_state
 	var y0 := float(o.get("y", 216.5))
@@ -185,6 +186,7 @@ func _probe_at(city: Node, o: Dictionary) -> Dictionary:
 	var z := float(at[1])
 	var scan := Scan.new()
 	scan.load_things(city.index, city.index.folder, Rect2(x - 5.0, z - 5.0, 10.0, 10.0))
+	scan.props = city.get("dressing")
 	var space: PhysicsDirectSpaceState3D = city.get_world_3d().direct_space_state
 	var out: Dictionary = scan.probe(space, city.lanes, x, z, float(o.get("y", 216.5)), 0.0)
 	var drawn := DrawnSurface.new(city.index)
@@ -201,6 +203,26 @@ func _probe_at(city: Node, o: Dictionary) -> Dictionary:
 		var c: Object = h.get("collider")
 		names.append(str(c.get_path()) if c is Node else str(h.get("rid")))
 	out["colliders"] = names
+	# everything a ray straight down meets from 4 m over to 6 m under the hint, nearest first ([y, what])
+	var column := []
+	var skip: Array[RID] = []
+	var y_from := float(o.get("y", 216.5))
+	for i in 8:
+		var cq := PhysicsRayQueryParameters3D.create(Vector3(x, y_from + 4.0, z), Vector3(x, y_from - 6.0, z), 1)
+		cq.exclude = skip
+		var ch := space.intersect_ray(cq)
+		if ch.is_empty():
+			break
+		var c: Object = ch.get("collider")
+		var by := "body"
+		var dressing: RefCounted = city.get("dressing")
+		if dressing != null and dressing.kind_at(ch.rid, int(ch.shape)) != "":
+			by = "dress:" + dressing.kind_at(ch.rid, int(ch.shape))
+		elif c is Node:
+			by = str((c as Node).name)
+		column.append([snappedf(float(ch.position.y), 0.001), by])
+		skip.append(ch.rid)
+	out["column"] = column
 	# what stands round the point: rays 1.2 m out and back in, north, south, east and west, at knee and chest height
 	if bool(o.get("rays", false)):
 		var hits := []

@@ -100,6 +100,8 @@ export interface Lane {
   half: number;
   /** A car road that gets street lamp poles 1.3 m past its kerb side edge (game/render/street_lamps.gd). */
   lamp?: boolean;
+  /** A lane no car may use (a walking street's: the Chowk); dressing keeps only its middle free (P2-013). */
+  foot?: boolean;
 }
 
 /** A ring round a centre whose building faces are back sides (the Middle Circle faces of the CP blocks). */
@@ -136,7 +138,30 @@ export interface PlanInput {
   vendors?: VendorPin[];
   /** Pinned rows of parked vehicles (P2-161, place_rows.ts). */
   rows?: Row[];
+  /** The street dressing by recipe (P2-013, place_recipes.ts): the walk edges, masks and plans. */
+  dress?: DressInput;
   seed: number;
+}
+
+/** What the recipe pass reads (P2-013): built by tools/plots/dress_input.mjs from the tiles and harness/data/dressing.json. */
+export interface DressInput {
+  data: import('../bake/areas/dressing.ts').DressData;
+  /** Walk, Chowk, planter and open ground edges with the area or ring of each piece. */
+  edges: import('../bake/areas/dressing.ts').Edge[];
+  /** One plan per area and ring (targets per 100 m of its street). */
+  plans: import('../bake/areas/dressing.ts').Plan[];
+  /** Height of the walk tops per cell (NaN where none). */
+  walkY: Float32Array;
+  /** Cells no dressing may take: zebra crossings and their kerb ramps, junction surfaces, doorways (1 per cell). */
+  blocked: Uint8Array;
+  /** Places of worship of the registry: [x, z, r]. */
+  worship: [number, number, number][];
+  /** Merged profile values of an area or ring id (life levels). */
+  valuesOf: (area: string | null) => Record<string, unknown> | null;
+  /** The tile size (m): every tile with a footpath gets at least one life point. */
+  tileM?: number;
+  /** The walk top of a set (foot, chowk, planter) under a point from its exact triangles; NaN off the set. */
+  onSet?: (set: string, x: number, z: number) => number;
 }
 
 export interface Prop {
@@ -193,6 +218,10 @@ export interface Plan {
   checks: Record<string, number>;
   /** Driven vehicles the exit pass took away (no way out): for the --dry debug picture only. */
   removed?: Prop[];
+  /** Street dressing (P2-013): library props by recipe, the seeded life points and the metric per area. */
+  dress?: import('../bake/areas/dressing.ts').Placement[];
+  life?: import('../bake/areas/dressing.ts').LifePoint[];
+  dressMetric?: import('../bake/areas/dressing.ts').MetricRow[];
 }
 
 /** Car stall width and depth, aisle width, kerb gap (m). */
