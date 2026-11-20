@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-20T19:27:59.303Z",
+  "updated": "2026-11-20T19:50:40.655Z",
   "phases": [
     {
       "id": "P0",
@@ -14721,7 +14721,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-299: chowk_to_fort people view reads 30 to 32 against its floor 30 (kiosk at x 1283 beside the camera hides about 20); give it margin (camera or walk line), corridor now 101 to 102."
+      ],
       "created": "2026-11-20T05:15:04.109Z",
       "type": "system"
     },
