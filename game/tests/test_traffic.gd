@@ -110,6 +110,33 @@ func test_a_mix_is_dealt_in_its_exact_shares() -> void:
 	t.ok(z.turn_weight("s436.2:1", true) == 1.0 and z.turn_weight("jn11133944376.7:0", false) == 0.0, "a way not listed is taken only when it is the straightest on")
 
 
+## A deck's cards are spread (P2-292): any 18 cards in a row (a source's 2 minutes) hold each kind of the mix to within
+## 2 cards of its share, across deck boundaries, for every mix of the golden zone.
+func test_any_run_of_cards_holds_the_mix() -> void:
+	var z := Zone.new()
+	z.d = Zone.zones().get("pd01", {})
+	for mix: String in ["nsm_kerb", "nsm_median"]:
+		z._rng.seed = 11
+		var s := {"spec": {"mix": mix}, "deck": []}
+		var cards := []
+		for n in Zone.DECK * 4:
+			cards.append(z._deal(s))
+		var shares: Dictionary = z.d.mixes[mix]
+		var total := 0.0
+		for k: String in shares:
+			total += float(shares[k])
+		var worst := 0.0
+		for at in cards.size() - 18:
+			var run := cards.slice(at, at + 18)
+			for k: String in shares:
+				worst = maxf(worst, absf(float(run.count(k)) - float(shares[k]) / total * 18.0))
+		t.ok(worst <= 2.0, "%s: every run of 18 cards within %.1f cards of the shares (2 at most)" % [mix, worst])
+	var r := RandomNumberGenerator.new()
+	r.seed = 1
+	var spread := Zone.spread(["a", "a", "a", "a", "b", "b", "b", "b", "c", "c"], r)
+	t.ok(spread.size() == 10 and spread.count("a") == 4 and spread.count("c") == 2, "spreading keeps every card")
+
+
 func _signals() -> Node3D:
 	var s: Node3D = Signals.new()
 	s.setup(NoLanes.new(), null)

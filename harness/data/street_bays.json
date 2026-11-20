@@ -1,0 +1,13 @@
+{
+  "_doc": "Kerbside lay-bys (P2-292): a stretch of a strip's edge lanes on one side (the kerb and the footpath beyond it) drawn as a parking surface at the carriageway's height, outside the moving lanes, with a kerb face at each end. Read by the mesh step of the bake (tools/bake/mesh/bays.ts); the lane model, its borders and every road line stay as they are (a surface rule like street_surfaces.json). edge: the graph edge of the strips (lanes.json strip `edge`); fromS, toS: metres along it (station `s`, a bay covers the station quads with both ends inside); side: left or right of the station order. The plot rows that stand in a bay say `on: bay` (harness/data/plot_edges.json).",
+  "bays": [
+    {
+      "id": "pd01_auto_stand",
+      "edge": "w44830361.0",
+      "fromS": 99,
+      "toS": 140,
+      "side": "left",
+      "evidence": "The auto stand of M01 (GOLDEN_STREET.md section 5; blueprint chandni_chowk_main.json golden.stand: east kerb of the southbound carriageway, game y 4.640 to 4.675, world [1331.8, -4172.8] to [1336.2, -4207.8]). Stations 99.3 to 139.2 of the edge (10 quads, 40 m: the 35 m rank and a few metres to pull in and out), the 2.3 m from the edge line to the Lal Qila ground's wall (the bake's kerb and footpath); the blueprint's 2.6 m bay and 3 m walk behind it do not fit between the signed carriageway and the wall, so the walk ends at the bay (decisions.md 2026-11-20 P2-292)."
+    }
+  ]
+}

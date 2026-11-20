@@ -61,7 +61,7 @@ export interface Stand {
  * toward `b`. `face`: `along` (nose to tail on the line, a rank at a kerb or a parallel row), `across` (side by side,
  * square to the line, the bike rows at a kerb) or the angle in degrees of the vehicles' fronts from the line (angled
  * stalls). At most `count` are placed and at least `min` are expected (fewer counts in the check `row_short`). `on`:
- * `walk` lets the row stand on a paved walk (a rank on a footpath strip where the study says so). `flip`: the share
+ * `walk` lets the row stand on a paved walk (a rank on a footpath strip where the study says so), `bay` on a lay-by's road surface (P2-292). `flip`: the share
  * that faces the other way. `gap`: metres between two neighbours, drawn in that range.
  */
 export interface Row {
@@ -72,7 +72,7 @@ export interface Row {
   count: number;
   min?: number;
   face: 'along' | 'across' | number;
-  on?: 'walk';
+  on?: 'walk' | 'bay';
   flip?: number;
   gap?: [number, number];
 }
@@ -149,8 +149,9 @@ export interface Prop {
   v: number;
   /** Who placed it: lot, kerb, two_wheeler, stand, site, fuel, compound, osm_wall, roadworks, service, row. */
   by: string;
-  /** `walk`: a pinned row's vehicle that may stand on a paved walk (P2-161); the checks let it. */
-  on?: 'walk';
+  /** `walk`: a pinned row's vehicle that may stand on a paved walk (P2-161); `bay`: on a lay-by's road surface outside
+   * every lane (P2-292); the checks let it. */
+  on?: 'walk' | 'bay';
   /** Half sizes of its footprint along its front and across (props that stand on the ground; vehicles use SIZES). */
   hu?: number;
   hv?: number;

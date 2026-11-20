@@ -566,7 +566,8 @@
       "scenarios": [
         "city_access_traffic",
         "city_access_gps",
-        "golden_pd01_life"
+        "golden_pd01_life",
+        "golden_pd01_solid"
       ]
     },
     {
@@ -587,7 +588,8 @@
       "path": "game/debug/route_probe.gd",
       "scenarios": [
         "city_access_traffic",
-        "city_access_gps"
+        "city_access_gps",
+        "golden_pd01_solid"
       ]
     }
   ]

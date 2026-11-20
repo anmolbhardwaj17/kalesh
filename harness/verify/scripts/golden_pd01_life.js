@@ -185,8 +185,8 @@ if (full) {
   }
   out.mix = {};
   for (const [k, n] of Object.entries(all)) out.mix[k] = Math.round((n / total) * 1000) / 10;
-  // the mix is reported, not enforced, until P2-292 tunes it (decisions.md 2026-11-20)
-  for (const [k, range] of Object.entries(MIX)) if (!within(out.mix[k] || 0, range)) S.log('mix outside its range (P2-292)', `${k} are ${out.mix[k] || 0} percent of the main road's traffic, want ${range.join(' to ')}`);
+  // the mix is a hard check again since P2-292 spread the sources' decks (any 2 minutes deal the mix's shares)
+  for (const [k, range] of Object.entries(MIX)) need(within(out.mix[k] || 0, range), `${k} are ${out.mix[k] || 0} percent of the main road's traffic at the stand lines in 2 minutes, want ${range.join(' to ')}`);
   out.busesIn2Min = all.bus || 0;
   need(within(out.busesIn2Min, [1, 3]), `${out.busesIn2Min} buses passed the stand lines in 2 minutes, want about one a minute (1 to 3)`);
 }

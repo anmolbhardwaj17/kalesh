@@ -8,6 +8,7 @@ extends RefCounted
 const LaneRouter := preload("res://ai/lane_router.gd")
 const TG := preload("res://ai/traffic_geo.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
+const Solid := preload("res://ai/traffic_solid.gd")
 
 ## No agent is put down nearer the focus than this.
 const CLEAR_M := 30.0
@@ -122,3 +123,4 @@ static func _hide(a: Dictionary) -> void:
 	a.vis = false
 	if is_instance_valid(a.node):
 		(a.node as Node3D).visible = false
+		Solid.off(a.node)

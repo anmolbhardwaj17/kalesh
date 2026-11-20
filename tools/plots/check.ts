@@ -296,7 +296,7 @@ export function checkPlan(inp: PlanInput, plan: Plan): Record<string, number> {
         const x = f.x + f.fx * a * (f.hu - 0.08) - f.fz * b * (f.hv - 0.08);
         const z = f.z + f.fz * a * (f.hu - 0.08) + f.fx * b * (f.hv - 0.08);
         const k = clsAt(x, z);
-        if ((k !== CL_OPEN && !(p.on === 'walk' && k === CL_WALK)) || (strips.size && onStrip(x, z))) off = true;
+        if ((k !== CL_OPEN && !(p.on === 'walk' && k === CL_WALK) && !(p.on === 'bay' && k === CL_ROAD)) || (strips.size && onStrip(x, z))) off = true;
         if ((p.by === 'row' ? laneEdges : lanes).clearance(x, z, y) < LANE_CLEAR - 1e-6) lane = true;
         if (idx.blocked(x, z, i, -1e9, 0.1) && !idx.blocked(x, z, i, -1e9, 0)) wall = true;
       }

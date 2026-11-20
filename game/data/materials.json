@@ -162,6 +162,7 @@
     "res://render/shaders/sky_b.gdshader": "the sky",
     "res://render/shaders/surface.gdshader": "the first stylised look, kept for the style switch (--style=stylised), not the game's look",
     "res://debug/reel_draw.gdshader": "the reel rig's 2D draw",
-    "res://debug/ballast.gdshader": "the GPU ballast of the perf probes"
+    "res://debug/ballast.gdshader": "the GPU ballast of the perf probes",
+    "res://vehicles/shaders/headlight_pool.gdshader": "light, not a surface: the added glow a moving vehicle's headlamps throw on the road at night (P2-292, game/vehicles/headlight_pool.gd)"
   }
 }

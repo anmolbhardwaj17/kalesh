@@ -8,6 +8,7 @@
 extends RefCounted
 
 const TG := preload("res://ai/traffic_geo.gd")
+const Bodies := preload("res://ai/traffic_bodies.gd")
 const DATA := "res://data/traffic/zones.json"
 ## A deck of this many cards deals a mix (the shares hold after one deck).
 const DECK := 20
@@ -125,14 +126,38 @@ func _deal(s: Dictionary) -> String:
 		while deck.size() < DECK and not rest.is_empty():
 			deck.append(rest[at % rest.size()][1])
 			at += 1
-		# shuffled with the zone's own draws
-		for i in range(deck.size() - 1, 0, -1):
-			var j := _rng.randi_range(0, i)
-			var tmp: Variant = deck[i]
-			deck[i] = deck[j]
-			deck[j] = tmp
+		deck = spread(deck, _rng)
 		s.deck = deck
 	return str(deck.pop_back())
+
+
+## A deck's cards spread through it (P2-292): each kind as evenly apart as its share lets it (a smooth weighted round
+## robin), then neighbours swapped at random with `rng`. Any run of cards holds the mix's shares to a card or two, so a
+## 2 minute count at a stand line reads the mix and not the luck of one shuffle (a full shuffle read two-wheelers 28
+## and autos 36 percent of a 31 and 37 percent mix). Dealt from the back.
+static func spread(deck: Array, rng: RandomNumberGenerator) -> Array:
+	var counts := {}
+	for k: Variant in deck:
+		counts[k] = int(counts.get(k, 0)) + 1
+	var kinds := counts.keys()
+	kinds.sort()
+	var credit := {}
+	var order := []
+	for n in deck.size():
+		var best: Variant = null
+		for k: Variant in kinds:
+			credit[k] = float(credit.get(k, 0.0)) + float(counts[k])
+			if best == null or float(credit[k]) > float(credit[best]):
+				best = k
+		credit[best] = float(credit[best]) - float(deck.size())
+		order.append(best)
+	for i in range(0, order.size() - 1, 2):
+		if rng.randf() < 0.5:
+			var tmp: Variant = order[i]
+			order[i] = order[i + 1]
+			order[i + 1] = tmp
+	order.reverse()
+	return order
 
 
 ## The first piece of a source that is loaded, or "".
@@ -197,7 +222,7 @@ func fill(focus: Vector3) -> int:
 		while guard < 400:
 			guard += 1
 			var kind := probe if probe != "" else _deal(s)
-			var k: Dictionary = traffic.kind_of(kind)
+			var k: Dictionary = Bodies.kind(kind)
 			var speed := speed_of(kind, k)
 			var step_m := speed * gap_s * (1.0 if spec.has("everyS") else _rng.randf_range(0.4, 1.6))
 			if guard == 1:

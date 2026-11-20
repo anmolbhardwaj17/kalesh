@@ -5,15 +5,15 @@
 ## kind and on any piece (a footprint scan, traffic_geo.gd), gives way where two paths cross, stops behind the stop
 ## line of a red signal (traffic_signals.gd; a few two-wheelers and autos creep or jump, as its kind's data says),
 ## sounds its horn when the green comes and the queue has not moved, and moves over to the lane beside it past a body
-## that stands or crawls. Kinematic: no physics; the player is a body the agents wait for, never one they push.
+## that stands or crawls. Kinematic: the player is a body the agents wait for, never one they push; each body carries a
+## kinematic box the player's vehicle and the player on foot hit (traffic_solid.gd, P2-292).
 ## Two ways to run it:
 ##   a zone (traffic_zone.gd, game/data/traffic/zones.json): flows through a street by the light of the day, with
 ##     signals; started by start({zone}) or by itself when the player comes near (game arg --traffic=on, the default
 ##     outside harness runs; --traffic=off never);
 ##   the ring (the old stand-in, start({count, radius, ...})): `count` agents put down on random pieces round the
 ##     player and put down again when they fall behind; no signals, no lane changes.
-## Every agent's piece is checked against its mode on every tick (`audit`), apart from the chooser, so a scenario can
-## prove the rule; overlaps and bodies off their lane are counted as they happen. Steps on the sim tick. World metres.
+## Pieces are checked against the mode every tick (`audit`); overlaps and bodies off their lane are counted. Sim tick.
 extends Node3D
 
 ## An agent sounded its horn (`why`: green, the signal changed and the queue stands; blocked, a body stands in its way).
@@ -27,6 +27,7 @@ const Signals := preload("res://ai/traffic_signals.gd")
 const Habits := preload("res://ai/traffic_habits.gd")
 const Ring := preload("res://ai/traffic_ring.gd")
 const Audit := preload("res://ai/traffic_audit.gd")
+const Solid := preload("res://ai/traffic_solid.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 
 ## The bumper to bumper gap kept to a body ahead when stopped, metres, and the time gap added at speed, seconds.
@@ -151,10 +152,6 @@ func stop() -> void:
 	_dirty = true
 
 
-func kind_of(id: String) -> Dictionary:
-	return Bodies.kind(id)
-
-
 ## A new agent of a kind, not yet on a piece and with no body.
 func new_agent(kind_id: String) -> Dictionary:
 	var k := Bodies.kind(kind_id)
@@ -185,6 +182,7 @@ func body(a: Dictionary, kit: String) -> void:
 	m.visible = false
 	m.visibility_range_end = 420.0
 	add_child(m)
+	Solid.attach(m, float(a.hl), float(a.hw), Solid.height_of(a))
 	a.node = m
 
 
@@ -514,6 +512,7 @@ func _shelve(a: Dictionary) -> void:
 	if not is_instance_valid(a.node):
 		return
 	var waiting: Array = _pool.get(a.kind, [])
+	Solid.off(a.node)
 	if waiting.size() >= POOL:
 		(a.node as Node).queue_free()
 	else:
@@ -551,6 +550,7 @@ func place(a: Dictionary, p: Dictionary) -> void:
 	a.l = left
 	a.vis = true
 	(a.node as Node3D).global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP), pos)
+	Solid.put(a.node, bool(a.far))
 
 
 func _auto(dt: float) -> void:
