@@ -172,7 +172,7 @@ func _try_wake(focus: Vector3) -> void:
 		for p: Dictionary in z.get("paths", []):
 			for v: Variant in p.pts_km:
 				var a := km(v)
-				if not city.ground_at(a.x, a.y).hit:
+				if not city.ground_at(a.x, a.y, NAN, false, true).hit:
 					return
 		_wake(zid, z)
 		return
@@ -191,12 +191,13 @@ func _wake(zid: String, z: Dictionary) -> void:
 	for p: Variant in z.get("corridor_km", []):
 		_corridor.append(km(p))
 	scan.load_things(city.index, city.index.folder, _bounds)
+	scan.props = city.get("dressing")
 	scan.load_lanes(city.lanes, _bounds)
 	if bodies == null:
 		bodies = CrowdBodies.new()
 		bodies.name = "Bodies"
 		add_child(bodies)
-		var y0: float = city.ground_at(_bounds.get_center().x, _bounds.get_center().y).y
+		var y0: float = city.ground_at(_bounds.get_center().x, _bounds.get_center().y, NAN, false, true).y
 		if not bodies.setup(CAPACITY, AABB(Vector3(_bounds.position.x - 30.0, y0 - 40.0, _bounds.position.y - 30.0), Vector3(_bounds.size.x + 60.0, 90.0, _bounds.size.y + 60.0))):
 			error = bodies.error
 			print("people: %s" % error)
@@ -218,7 +219,8 @@ func _wake(zid: String, z: Dictionary) -> void:
 		var pts := PackedVector3Array()
 		for q: Variant in p.pts_km:
 			var w := km(q)
-			pts.append(Vector3(w.x, float(city.ground_at(w.x, w.y).y), w.y))
+			# the ground, never a street prop on it (a stall roof read as ground lifted a whole stretch of a path 2.5 m: P2-299)
+			pts.append(Vector3(w.x, float(city.ground_at(w.x, w.y, NAN, false, true).y), w.y))
 		var pi := walk.add_path(str(p.id), pts, float(p.half))
 		path_defs.append({"def": p, "walkers": 0})
 		for i in int(walk.paths[pi].ns):
@@ -562,9 +564,9 @@ func info(list := false) -> Dictionary:
 	return Checks.info(self, list)
 
 
-func in_view(reach := 80.0) -> Dictionary:
+func in_view(reach := 80.0, list := false) -> Dictionary:
 	sync_positions()
-	return Checks.in_view(self, reach)
+	return Checks.in_view(self, reach, list)
 
 
 func check() -> Dictionary:

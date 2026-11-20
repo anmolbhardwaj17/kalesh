@@ -428,16 +428,16 @@ func teleport(player: Node3D, to: Vector3, heading := NAN) -> bool:
 
 
 ## The collider surface under a point: a ray straight down from `from_y` (NAN: from above everything).
-## {hit, y, tile}. `tiles_only` leaves the parts kit landmarks' colliders out (the tile files hold only the ground).
-func ground_at(x: float, z: float, from_y := NAN, tiles_only := false) -> Dictionary:
+## {hit, y, tile}. `tiles_only` leaves kit landmark colliders out; it and `no_props` leave street props out (P2-299).
+func ground_at(x: float, z: float, from_y := NAN, tiles_only := false, no_props := false) -> Dictionary:
 	var key: Vector2i = WorldFrame.tile_of(x, z)
 	var base: float = index.tiles[key].origin.y if index.has(key) else 0.0
 	var top := base + RAY_UP if is_nan(from_y) else from_y
 	# layer 1 only: the world's colliders, never a vehicle body (layer 2) standing there
 	var query := PhysicsRayQueryParameters3D.create(Vector3(x, top, z), Vector3(x, base - RAY_DOWN, z), 1)
-	if tiles_only:
+	if tiles_only or no_props:
 		var skip: Array[RID] = []
-		for b: Node in get_tree().get_nodes_in_group("landmark_kit"):
+		for b: Node in (get_tree().get_nodes_in_group("landmark_kit") if tiles_only else []):
 			skip.append((b as CollisionObject3D).get_rid())
 		if dressing != null:
 			skip.append_array(dressing.body_rids())

@@ -1727,3 +1727,13 @@ By: builder P2-275.
 Decision: OSM way/1377351523 (building=transportation, 2 levels) on the Lal Qila ground is a lodge of the fort kit: red sandstone on a plinth, chhajja band, small kanguras, cusped arch bays, at its own height.
 Why: a best guess, to be checked with a dated photo: the walled city's heritage metro entries are dressed in red sandstone; OSM tags it white cement block, which may be generic.
 By: builder P2-275.
+
+## 2026-11-21: Street props are never ground; the Chowk's people stand and walk beside the kiosk line (P2-299)
+Decision: the people ground probes and path heights leave the dressing bodies out (a stall roof had become ground 2.5 m up); kinds the eye sees through (`SEE_THROUGH`, the tarp stall) get a second static body that the people counting rule's sight line leaves out, while solid props (kiosks, electric boxes) still hide people. In pd01 the Chowk walks (chowk_s, chowk_n) run in the open walking lanes between the side line of kiosks and lamps and the median bed, at_chowk_s stands at the kiosk counters, and the east ends of at_chowk_s and at_chowk_n stop short of the golden corridor.
+Why: from the Chowk mouth the kiosk row hid every person standing or walking in its line (21 of 41), and the open walks raised the corridor count to 123 to 127 (over 120); the targets and the dressing counts stay as signed.
+By: builder P2-299.
+
+## 2026-11-21: Fewer Chowk walkers, so the golden corridor count sits mid-range (P2-299)
+Decision: keep the targets of GOLDEN_STREET row 11 (60 to 120 alive in the corridor) and the view ranges as signed. In game/data/people/zones.json pd01, chowk_s goes from 17 to 11 walkers and chowk_n from 10 to 6.
+Why: once the Chowk walks were open, the corridor count sat at 114 to 121 (it failed 2 of 3 runs at 121). With 9 and 5 it read 104, but chowk_mouth_w and chowk_to_fort fell to 31. With 11 and 6 a 3-run flakecheck passed 3/3: corridor 102, 102, 101; chowk_mouth_w 36, 36, 37; chowk_to_fort 32, 30, 30 (its floor is 30).
+By: orchestrator decision, applied by builder P2-299.

@@ -16,7 +16,7 @@ const SEAT_MAX := 0.62
 ## roof or an awning), else the collider under the open sky.
 static func ground_hint(pp: Node, x: float, z: float) -> float:
 	var best := INF
-	var y: float = pp.city.ground_at(x, z).y
+	var y: float = pp.city.ground_at(x, z, NAN, false, true).y
 	for pi in pp.walk.paths.size():
 		var at: Dictionary = pp.walk.project(pi, x, z)
 		var d := maxf(0.0, absf(float(at.lat)) - float(pp.walk.paths[pi].half)) + float(at.d_end)

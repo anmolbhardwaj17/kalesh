@@ -1,12 +1,14 @@
 ## The street dressing by recipe (P2-013, game/world/systems/dressing.gd): a tile record of library props turns into one
 ## MultiMesh per kind and level with the kind's own levels and ranges, small dressing casts no sun shadow (only the
-## big kinds' nearest level does), the props are solid (one static body a tile, a shape per instance), the life
+## big kinds' nearest level does), the props are solid (a static body a tile, a shape per instance; the kinds the eye sees through in a second body a
+## sight line leaves out), a stall's roof is never ground to the people probe (P2-299), the life
 ## points are counted and never drawn, each cell draws the level of the camera's distance to it, and a disposed tile leaves
 ## nothing behind.
 extends RefCounted
 
 const Dressing := preload("res://world/systems/dressing.gd")
 const PropLib := preload("res://world/props/prop_library.gd")
+const Scan := preload("res://ai/people_scan.gd")
 
 var t
 var tree: SceneTree
@@ -60,9 +62,49 @@ func test_a_tile_draws_its_kinds_solid_and_counts_its_life() -> void:
 			bollards = (g.mms[0] as MultiMesh).instance_count
 	t.ok(bollards == 2, "both bollards in their MultiMesh (%d)" % bollards)
 	var body: Dictionary = part.body
-	t.ok(not body.is_empty() and int(body.n) == 4, "one static body with a shape per prop (%s)" % [body.get("n", 0)])
+	t.ok(not body.is_empty() and int(body.n) == 4, "a shape per prop (%s)" % [body.get("n", 0)])
 	if not body.is_empty():
-		t.ok(PhysicsServer3D.body_get_collision_layer(body.body) == 1, "the props are on the world layer")
+		t.ok((body.bodies as Array).size() == 2, "two static bodies: the solid props and the stall the eye sees through (%d)" % (body.bodies as Array).size())
+		for rid: RID in body.bodies:
+			t.ok(PhysicsServer3D.body_get_collision_layer(rid) == 1, "the props are on the world layer")
+	var open := sys.sight_skip_rids()
+	t.ok(open.size() == 1 and sys.see_through.has("stall_tarp") and not sys.see_through.has("dustbin_street"),
+		"only the stall's body is left out of a sight line (P2-299): %d, %s" % [open.size(), sys.see_through])
+	if open.size() == 1:
+		t.ok(sys.kind_at(open[0], 0) == "stall_tarp", "a hit on that body names its kind: %s" % sys.kind_at(open[0], 0))
+	t.ok(sys.body_rids().size() == 2, "both bodies are left out of a ground probe (%d)" % sys.body_rids().size())
+	# a stall's roof is never ground (P2-299: walkers walked on a stall 2.5 m up and read 'no ground' by its edge)
+	var floor_body := StaticBody3D.new()
+	var floor_shape := CollisionShape3D.new()
+	var fb := BoxShape3D.new()
+	fb.size = Vector3(60, 1, 60)
+	floor_shape.shape = fb
+	floor_body.add_child(floor_shape)
+	floor_body.position = Vector3(20, 199.65, 12)
+	root.add_child(floor_body)
+	await tree.physics_frame
+	await tree.physics_frame
+	var space := root.get_world_3d().direct_space_state
+	var scan := Scan.new()
+	var roof := 200.15 + 2.45
+	var bare: Dictionary = scan.probe(space, null, 20.0, 12.0, roof)
+	t.ok(bare.ok and absf(float(bare.y) - roof) < 0.05, "without the props link the stall's roof reads as ground (the fault): %s" % [bare])
+	scan.props = sys
+	var on_roof: Dictionary = scan.probe(space, null, 20.0, 12.0, roof)
+	t.ok(not on_roof.ok and str(on_roof.why) != "no ground", "with it a hint on the roof finds the ground and the stall in the way: %s" % [on_roof])
+	var beside: Dictionary = scan.probe(space, null, 20.0, 16.0, 200.15)
+	t.ok(beside.ok and absf(float(beside.y) - 200.15) < 0.05, "and 4 m off the stall a person stands on the ground: %s" % [beside])
+	# the walk grid asks with room (0.3 m): its body is a cylinder, so a bollard 0.62 m off the cell's middle is in
+	# the way (a capsule's round foot passed over it and a walker stood in the bollard: P2-299 flakecheck)
+	var near_bollard: Dictionary = scan.probe(space, null, 10.62, 10.0, 200.15, 0.15, 0.3)
+	t.ok(not near_bollard.ok and str(near_bollard.why) == "collider", "a cell 0.62 m off a bollard is taken: %s" % [near_bollard])
+	var past_bollard: Dictionary = scan.probe(space, null, 10.8, 10.0, 200.15, 0.15, 0.3)
+	t.ok(past_bollard.ok, "and one 0.8 m off it is free: %s" % [past_bollard])
+	# the counting rule's sight line passes through the stall's open frame and stops at the bin
+	var sight := PhysicsRayQueryParameters3D.create(Vector3(20, 201.8, 6), Vector3(20, 201.7, 18), 1)
+	t.ok(not space.intersect_ray(sight).is_empty(), "a plain ray meets the stall's box")
+	sight.exclude = open
+	t.ok(space.intersect_ray(sight).is_empty(), "a sight line that leaves the open bodies out passes through it")
 	var info: Dictionary = sys.info()
 	t.ok(int(info.props) == 4 and int(info.life) == 3 and int(info.tiles) == 1, "info counts the live tile: %s" % [info])
 	t.ok(int((info.lifeKinds as Dictionary).get("vendor", 0)) == 1, "life points by kind: %s" % [info.lifeKinds])
@@ -83,6 +125,7 @@ func test_a_tile_draws_its_kinds_solid_and_counts_its_life() -> void:
 	var after: Dictionary = sys.info()
 	t.ok(int(after.props) == 0 and int(after.tiles) == 0 and int(after.nodes) == 0, "a disposed tile leaves nothing: %s" % [after])
 	t.ok((part.nodes as Array).is_empty() and (part.body as Dictionary).is_empty(), "its nodes and body are freed")
+	t.ok(sys.body_rids().is_empty() and sys.sight_skip_rids().is_empty(), "and its bodies are off the lists")
 	root.queue_free()
 
 

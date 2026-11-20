@@ -73,7 +73,8 @@ static func info(pp: Node, list := false) -> Dictionary:
 			var p: Dictionary = pp.people[id]
 			var at: Vector3 = p.pos
 			rows.append({"id": id, "kind": p.kind, "pose": p.pose, "clip": p.clip, "look": p.look, "key": p.key, "sex": p.sex, "age": p.age,
-				"pos": [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)], "height": snappedf(float(p.height), 0.01)})
+				"pos": [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)], "height": snappedf(float(p.height), 0.01),
+				"where": str(pp.stands[int(p.stand)].def.id) if str(p.kind) == "stand" else str(pp.path_defs[int(p.home)].def.id)})
 		out["people"] = rows
 	return out
 
@@ -112,9 +113,20 @@ static func clones(pp: Node) -> Dictionary:
 	return {"sideBySide": near, "within8m": within}
 
 
+## What a ray hit, for the reports: "dress:<kind>" for a street prop, else the collider's node name (or "body").
+static func _what(pp: Node, hit: Dictionary) -> String:
+	var dressing: RefCounted = pp.city.get("dressing") if pp.city != null else null
+	if dressing != null:
+		var k: String = dressing.kind_at(hit.get("rid", RID()), int(hit.get("shape", -1)))
+		if k != "":
+			return "dress:" + k
+	var c: Variant = hit.get("collider")
+	return str((c as Node).name) if c is Node else "body"
+
+
 ## People the camera sees by the counting rule: {count, walking, standing, sitting, reach, byStand, byPath, camera}.
-static func in_view(pp: Node, reach := 80.0) -> Dictionary:
-	var out := {"count": 0, "walking": 0, "standing": 0, "sitting": 0, "reach": reach, "hidden": 0, "far": 0, "byStand": {}, "byPath": {},
+static func in_view(pp: Node, reach := 80.0, list := false) -> Dictionary:
+	var out := {"count": 0, "walking": 0, "standing": 0, "sitting": 0, "reach": reach, "hidden": 0, "hiddenBy": {}, "hiddenAt": [], "far": 0, "byStand": {}, "byPath": {},
 		"light": Spots.light_name(DayClock.hour), "alive": pp.people.size()}
 	var cam: Camera3D = pp.get_viewport().get_camera_3d()
 	if cam == null or pp.bodies == null:
@@ -122,6 +134,11 @@ static func in_view(pp: Node, reach := 80.0) -> Dictionary:
 	var from: Vector3 = cam.global_position
 	out["camera"] = [snappedf(from.x, 0.1), snappedf(from.y, 0.1), snappedf(from.z, 0.1)]
 	var space: PhysicsDirectSpaceState3D = pp.get_world_3d().direct_space_state
+	# the street props the eye sees through (a stall's open frame) hide nobody (P2-299)
+	var dressing: RefCounted = pp.city.get("dressing") if pp.city != null else null
+	var skip: Array[RID] = []
+	if dressing != null:
+		skip = dressing.sight_skip_rids()
 	for id: int in pp.people:
 		var p: Dictionary = pp.people[id]
 		var head := _head(p)
@@ -130,9 +147,17 @@ static func in_view(pp: Node, reach := 80.0) -> Dictionary:
 		if head.distance_to(from) > reach:
 			out.far += 1
 			continue
-		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(from, head, 1))
+		var sight := PhysicsRayQueryParameters3D.create(from, head, 1)
+		sight.exclude = skip
+		var hit: Dictionary = space.intersect_ray(sight)
 		if not hit.is_empty() and (hit.position as Vector3).distance_to(head) > 0.3:
 			out.hidden += 1
+			var by := _what(pp, hit)
+			out.hiddenBy[by] = int(out.hiddenBy.get(by, 0)) + 1
+			if list:
+				var hp: Vector3 = hit.position
+				out.hiddenAt.append({"id": id, "by": by, "head": [snappedf(head.x, 0.01), snappedf(head.y, 0.01), snappedf(head.z, 0.01)],
+					"hit": [snappedf(hp.x, 0.01), snappedf(hp.y, 0.01), snappedf(hp.z, 0.01)]})
 			continue
 		out.count += 1
 		if str(p.kind) == "walk":

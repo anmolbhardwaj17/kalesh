@@ -60,6 +60,11 @@ var _night := -1.0
 var _next_light := 0.0
 var _life_kinds := {}
 var _bodies: Array[RID] = []
+## body rid -> the kind of each of its shapes, in shape order (kind_at: what a ray hit).
+var _body_kinds := {}
+## The bodies of the kinds the eye sees through (_body) and those kinds (kind -> true).
+var _open_bodies: Array[RID] = []
+var see_through := {}
 ## Live tiles with banded groups (tile key -> part), the tiles waiting for a band pass and where the camera was.
 var _banded := {}
 var _band_queue := []
@@ -80,6 +85,8 @@ func _init(parent: Node3D, dir: String, data: Dictionary) -> void:
 		kinds[k] = kd
 		var s := Kinds.script_of(k)
 		var c := s.get_script_constant_map() if s != null else {}
+		if bool(c.get("SEE_THROUGH", false)):
+			see_through[k] = true
 		if c.has("LIGHTS"):
 			lights_of[k] = {"at": c.LIGHTS, "spec": c.get("LIGHT", {"energy": 2.0, "range": 9.0})}
 
@@ -116,7 +123,7 @@ func prepare(tile: Dictionary) -> Variant:
 		(by[k] as Array).append(xf)
 		var kd: Dictionary = kinds[k]
 		if kd.get("shape") != null:
-			part.shapes.append([kd.shape, xf * (kd.shape_xf as Transform3D)])
+			part.shapes.append([kd.shape, xf * (kd.shape_xf as Transform3D), k])
 		if lights_of.has(k):
 			var spec: Dictionary = lights_of[k].spec
 			for local: Vector3 in lights_of[k].at:
@@ -231,20 +238,36 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 	return true
 
 
-## One static body for the tile's props: every instance adds its kind's shape (shared, never freed here).
+## The static bodies of the tile's props: every instance adds its kind's shape (shared, never freed here). The kinds
+## the eye sees through (SEE_THROUGH of the kind script: a stall's open frame, whose shape is a closed box so nobody
+## walks through it) go in a second body, which a sight line leaves out (sight_skip_rids, P2-299).
 func _body(shapes: Array, origin: Vector3) -> Dictionary:
 	if shapes.is_empty() or not root.is_inside_tree():
 		return {}
-	var body := PhysicsServer3D.body_create()
-	PhysicsServer3D.body_set_mode(body, PhysicsServer3D.BODY_MODE_STATIC)
-	PhysicsServer3D.body_set_collision_layer(body, 1)
-	PhysicsServer3D.body_set_collision_mask(body, 0)
-	PhysicsServer3D.body_set_state(body, PhysicsServer3D.BODY_STATE_TRANSFORM, Transform3D(Basis.IDENTITY, origin))
+	var solid := []
+	var open := []
 	for s: Array in shapes:
-		PhysicsServer3D.body_add_shape(body, (s[0] as Shape3D).get_rid(), s[1])
-	PhysicsServer3D.body_set_space(body, root.get_world_3d().space)
-	_bodies.append(body)
-	return {"body": body, "n": shapes.size()}
+		(open if see_through.has(str(s[2])) else solid).append(s)
+	var rids: Array[RID] = []
+	for list: Array in [solid, open]:
+		if list.is_empty():
+			continue
+		var body := PhysicsServer3D.body_create()
+		PhysicsServer3D.body_set_mode(body, PhysicsServer3D.BODY_MODE_STATIC)
+		PhysicsServer3D.body_set_collision_layer(body, 1)
+		PhysicsServer3D.body_set_collision_mask(body, 0)
+		PhysicsServer3D.body_set_state(body, PhysicsServer3D.BODY_STATE_TRANSFORM, Transform3D(Basis.IDENTITY, origin))
+		var names := PackedStringArray()
+		for s: Array in list:
+			PhysicsServer3D.body_add_shape(body, (s[0] as Shape3D).get_rid(), s[1])
+			names.append(str(s[2]))
+		PhysicsServer3D.body_set_space(body, root.get_world_3d().space)
+		_bodies.append(body)
+		_body_kinds[body] = names
+		if list == open:
+			_open_bodies.append(body)
+		rids.append(body)
+	return {"bodies": rids, "n": shapes.size()}
 
 
 func dispose(tile: Dictionary, part: Variant) -> bool:
@@ -267,8 +290,11 @@ func dispose(tile: Dictionary, part: Variant) -> bool:
 	part.nodes.clear()
 	var b: Dictionary = part.get("body", {})
 	if not b.is_empty():
-		_bodies.erase(b.body)
-		PhysicsServer3D.free_rid(b.body)
+		for rid: RID in b.bodies:
+			_bodies.erase(rid)
+			_open_bodies.erase(rid)
+			_body_kinds.erase(rid)
+			PhysicsServer3D.free_rid(rid)
 		b.clear()
 	part.groups = []
 	part.banded = []
@@ -406,6 +432,21 @@ func _place_lights(night: float) -> void:
 ## (world_stream.gd ground_at tiles_only).
 func body_rids() -> Array[RID]:
 	return _bodies.duplicate()
+
+
+## The bodies of the props the eye sees through (a stall's open frame): a sight line (who the camera sees, P2-299)
+## leaves them out; a body, a walker and the ground probe never do.
+func sight_skip_rids() -> Array[RID]:
+	return _open_bodies.duplicate()
+
+
+## The kind of the dressing prop a physics hit names (its `rid` and `shape` index), or "" when the hit is not a
+## dressing body.
+func kind_at(rid: RID, shape: int) -> String:
+	var names: Variant = _body_kinds.get(rid)
+	if names == null or shape < 0 or shape >= (names as PackedStringArray).size():
+		return ""
+	return (names as PackedStringArray)[shape]
 
 
 func info() -> Dictionary:
