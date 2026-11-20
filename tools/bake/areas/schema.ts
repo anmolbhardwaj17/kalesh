@@ -176,6 +176,8 @@ export const FIELD_CHECKS: Record<string, Check> = {
   'props.barricades': level,
   'props.poles_and_wires': level,
   'props.parking_bays': level,
+  'props.bollards': level,
+  'props.street_signs': level,
   'props.notes': str,
   'signs.density': level,
   'signs.scripts': scripts,

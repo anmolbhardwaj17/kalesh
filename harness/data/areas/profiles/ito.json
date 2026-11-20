@@ -78,7 +78,8 @@
   "barricades": "high",
   "bus_shelters": "high",
   "hoardings": "high",
-  "poles_and_wires": "high"
+  "poles_and_wires": "high",
+  "street_signs": "medium"
  },
  "signs": {
   "scripts": [
@@ -126,6 +127,7 @@
   "sound": "sheet ito 'What makes this area unlike the others': infrastructure scale and noise, closest thing to modern Delhi traffic",
   "wear": "sheet ito 'Typical clutter and wear': wear 0.4; DELHI_WORLD.md 2a table 0.35 on main roads, 0.5 on side streets",
   "wear_notes": "sheet ito 'Street-level top-up': wear on the side streets about 0.5; main roads about 0.35",
-  "road": "sheet ito 'Road surface and markings' and 'Street-level top-up': six to eight lanes at the crossing, mixed age asphalt, patched, oil-stained, carriageways 10 to 11 m each way, medians 2 to 3 m"
+  "road": "sheet ito 'Road surface and markings' and 'Street-level top-up': six to eight lanes at the crossing, mixed age asphalt, patched, oil-stained, carriageways 10 to 11 m each way, medians 2 to 3 m",
+  "props.street_signs": "sheet ito.md Boundaries and the ITO photo set: direction boards and gantry signs at the crossing mouths and on Bahadur Shah Zafar Marg"
  }
 }

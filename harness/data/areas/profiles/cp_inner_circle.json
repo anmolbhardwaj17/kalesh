@@ -56,7 +56,8 @@
  },
  "props": {
   "parking_bays": "high",
-  "barricades": "low"
+  "barricades": "low",
+  "bollards": "medium"
  },
  "signs": {
   "density": "high",
@@ -96,6 +97,7 @@
   "life": "sheet cp_inner_circle 'Vendors and street life' (a few hawkers by day, dense crowds at night, calm compared with Janpath), 'Parking and vehicles' (SUVs and sedans, a few autos, two-wheelers tight at the column line, buses on the radials) and 'Typical clutter and wear' (pigeons on parapets)",
   "sound.bed": "sheet cp_inner_circle 'Vendors and street life' and 'Parking and vehicles': a colonnade of walkers and slow cars, quiet by day, crowded at night",
   "wear": "sheet cp_inner_circle 'Typical clutter and wear': wear 0.15",
-  "road": "sheet cp_inner_circle 'Road surface and markings': smooth, repainted often; 'Typical clutter and wear': litter is low"
+  "road": "sheet cp_inner_circle 'Road surface and markings': smooth, repainted often; 'Typical clutter and wear': litter is low",
+  "props.bollards": "sheet cp_inner_circle.md Boundaries: cast bollards along the colonnade walk and at the radial mouths, green steel railing on the park side"
  }
 }

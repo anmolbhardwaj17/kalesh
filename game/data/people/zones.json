@@ -235,7 +235,7 @@
     },
     {
      "id": "chowk_s",
-     "what": "Chandni Chowk, the walk along the south fronts",
+     "what": "Chandni Chowk, the walk of the south half: past the kiosk counters, between the side line of kiosks and lamps and the median bed (P2-299: through the side line it ran in the kiosks' lee)",
      "pts_km": [
       [
        0.7058,
@@ -255,27 +255,27 @@
       ],
       [
        0.685,
-       4.7682
+       4.7697
       ],
       [
-       0.67,
-       4.7688
+       0.6734,
+       4.7742
       ],
       [
        0.65,
-       4.7703
+       4.7754
       ],
       [
        0.63,
-       4.7713
+       4.7764
       ],
       [
        0.606,
-       4.7728
+       4.7777
       ]
      ],
      "half": 1.2,
-     "n": 17,
+     "n": 11,
      "night": 2,
      "tags": [
       "shopper",
@@ -286,7 +286,7 @@
     },
     {
      "id": "chowk_n",
-     "what": "Chandni Chowk, the walk along the north fronts",
+     "what": "Chandni Chowk, the walk of the north half: between the median bed and the side line of kiosks and lamps (P2-299)",
      "pts_km": [
       [
        0.7082,
@@ -302,27 +302,27 @@
       ],
       [
        0.685,
-       4.7893
+       4.7857
       ],
       [
        0.67,
-       4.7898
+       4.7847
       ],
       [
        0.65,
-       4.7908
+       4.7859
       ],
       [
        0.63,
-       4.7923
+       4.7868
       ],
       [
        0.606,
-       4.7933
+       4.788
       ]
      ],
      "half": 1.3,
-     "n": 10,
+     "n": 6,
      "night": 2,
      "tags": [
       "shopper",
@@ -745,47 +745,47 @@
     },
     {
      "id": "at_chowk_s",
-     "what": "people standing along the Chowk's south fronts",
+     "what": "people at the kiosk counters and along the south side line of the Chowk (P2-299: the strip between the side line and the fronts is in the kiosks' lee from the Chowk mouth)",
      "ring_km": [
       [
        0.608,
-       4.7722
+       4.7748
       ],
       [
        0.63,
-       4.7707
+       4.7736
       ],
       [
        0.65,
-       4.7697
+       4.7725
       ],
       [
        0.67,
-       4.7682
+       4.7714
       ],
       [
-       0.69,
-       4.7667
+       0.6734,
+       4.7713
       ],
       [
-       0.69,
-       4.7682
+       0.6734,
+       4.773
       ],
       [
        0.67,
-       4.7697
+       4.7731
       ],
       [
        0.65,
-       4.7712
+       4.7742
       ],
       [
        0.63,
-       4.7722
+       4.7753
       ],
       [
        0.608,
-       4.7737
+       4.7765
       ]
      ],
      "n": 15,
@@ -815,7 +815,7 @@
     },
     {
      "id": "at_chowk_n",
-     "what": "people standing along the Chowk's north fronts",
+     "what": "people standing along the Chowk's north fronts, west of the golden corridor (P2-299: east of it the north kiosks hid them from the mouth and they crowded the corridor count)",
      "ring_km": [
       [
        0.608,
@@ -830,20 +830,12 @@
        4.79
       ],
       [
-       0.67,
-       4.789
+       0.6596,
+       4.7896
       ],
       [
-       0.69,
-       4.7885
-      ],
-      [
-       0.69,
-       4.7905
-      ],
-      [
-       0.67,
-       4.791
+       0.6596,
+       4.7917
       ],
       [
        0.65,

@@ -88,6 +88,9 @@
   "condition": "asphalt worn smooth, oil-stained and patched, no lane lines in places",
   "cleanliness": "low"
  },
+ "props": {
+  "bollards": "medium"
+ },
  "evidence": {
   "buildings.mix": "sheet chandni_chowk_main 'Buildings': continuous 3 to 5 storey bazaar blocks of the 19th and early 20th century with lime plaster and brick, shops on every frontage (places of worship on the road come from OSM or the registry, not from this mix). Shares are an estimate",
   "buildings.floors": "sheet chandni_chowk_main 'Buildings': 3 to 5 storeys",
@@ -101,6 +104,7 @@
   "life": "sheet chandni_chowk_main 'Vendors and street life' (the densest crowd in the pilot: rickshaws, hawkers, porters, shoppers, food and garland sellers; morning shutters and porters) and 'Parking and vehicles' (cycle rickshaws, e-rickshaws, autos, handcarts, scooters, no parking)",
   "sound.bed": "sheet chandni_chowk_main 'Vendors and street life': the densest crowd in the pilot with rickshaws, hawkers and porters",
   "wear": "sheet chandni_chowk_main 'Typical clutter and wear': wear 0.9",
-  "road": "sheet chandni_chowk_main 'Road surface and markings': asphalt worn smooth, no lane lines in places, oil-stained and patched; 'Typical clutter and wear': grime, litter, damp"
+  "road": "sheet chandni_chowk_main 'Road surface and markings': asphalt worn smooth, no lane lines in places, oil-stained and patched; 'Typical clutter and wear': grime, litter, damp",
+  "props.bollards": "Street View photo set of Netaji Subhash Marg (owner, October 2025, frames 03 and 05): red and white striped bollards along the market footpath edge; sheet chandni_chowk_main.md Boundaries: metal barriers on the pedestrian side"
  }
 }

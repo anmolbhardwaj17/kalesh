@@ -1,0 +1,175 @@
+{
+ "_doc": "Street dressing recipes (P2-013, tools/bake/areas/dressing.ts; run by the plot pass, tools/plots/place_recipes.ts). `kinds`: the library kinds dressing may place (ids of game/world/props/kinds/, footprint half sizes [along the front, across] in m from the kind's collision box; sym: any turn; on: stands on that kind; vendor: a vendor life point at its front; religious: only inside a registry place of worship; gap: metres to the next of its kind at least, so a line never clumps where two edges meet). `accepted_by_owner`: kinds the owner accepted below the critic bar (decisions.md 2026-11-19 and 2026-11-20); with every critic pass of harness/data/reality_scores.json they are the kinds a recipe may name. `keep_views`: benchmark view id prefixes whose camera spots stay clear by `view_clear_m` (the judge's fixed views of the golden street). `classes`: a class of street things, the profile value that holds its level (DELHI_WORLD.md 2 profile schema) and its count per 100 m of street at full density (very_high is 0.95 of it, medium half). `recipes`: per class the entries that lay it (kind, share, edges `<set>:<outside>`, metres in from the edge, spacing spread and skips, turn, scale, walk to keep free, depth of walk at the edge; group [min, max]: laid in groups of that many at `inner` of the mean step with the rest as the gap between groups, so no run of one kind reaches a row of 8 at one step; fill: laid only to make up what its class's own entries could not place in the area, a cart along the kerb where a stall finds no room); a recipe may extend another. `recipe_of`: archetype or area id to recipe ('*' the default). `rings`: the golden street strips (game km of final_network.json), each with its own recipe and its numbers per 100 m of `length_m` from its blueprint (`per100_from`, the midpoint of each range; kinds the recipe does not name are left to P2-160; `per100_add` adds kinds the blueprint does not count, from the ring's photos). `life`: the seeded life points per 100 m of street at full density of the profile level, on which edges and how far in. Every number here is a rate or a range, never a place: the places are drawn by seed.",
+ "kinds": {
+  "bollard_striped": {"half": [0.12, 0.12], "sym": true, "gap": 0.9},
+  "road_bollard": {"half": [0.14, 0.14], "sym": true, "gap": 0.9},
+  "cc_bollard_octagonal": {"half": [0.19, 0.19], "sym": true, "gap": 1.0},
+  "plot_barricade": {"half": [0.36, 1.0]},
+  "barricade_water_red": {"half": [0.24, 0.53]},
+  "traffic_cone": {"half": [0.19, 0.19], "sym": true, "gap": 0.7},
+  "dustbin_street": {"half": [0.24, 0.48]},
+  "plot_bench": {"half": [0.32, 0.93]},
+  "bus_stop": {"half": [1.18, 3.22]},
+  "electric_box": {"half": [0.27, 0.47]},
+  "sign_post": {"half": [0.12, 0.3]},
+  "road_sign": {"half": [0.15, 0.9]},
+  "stall_tarp": {"half": [1.0, 1.6], "vendor": true},
+  "tea_stall": {"half": [0.55, 1.55], "vendor": true},
+  "handcart": {"half": [0.65, 1.4], "vendor": true},
+  "police_booth": {"half": [0.72, 0.87]},
+  "cc_planter_terracotta": {"half": [0.56, 0.56], "sym": true, "gap": 1.6},
+  "veg_planter_sapling": {"half": [0.56, 0.56], "sym": true, "on": "cc_planter_terracotta"},
+  "cc_jaali_screen": {"half": [0.12, 0.66]},
+  "cc_lamp_heritage": {"half": [0.22, 0.22], "gap": 9},
+  "cc_kiosk_sandstone": {"half": [0.78, 1.02], "gap": 7}
+ },
+ "accepted_by_owner": ["cc_bollard_octagonal", "kit_cables"],
+ "keep_views": ["pd01_"],
+ "view_clear_m": 2.2,
+ "classes": {
+  "bollards": {"level": "props.bollards", "full": 40},
+  "bins": {"level": "props.bins", "full": 4},
+  "benches": {"level": "props.benches", "full": 4},
+  "bus_shelters": {"level": "props.bus_shelters", "full": 0.8},
+  "barricades": {"level": "props.barricades", "full": 6},
+  "poles_and_wires": {"level": "props.poles_and_wires", "full": 2.5},
+  "street_signs": {"level": "props.street_signs", "full": 4},
+  "vendors": {"level": "life.vendors", "full": 8}
+ },
+ "recipes": {
+  "default": {
+   "classes": {
+    "bollards": [
+     {"kind": "road_bollard", "edges": ["foot:road", "open:road"], "out": [0.25, 0.34], "yaw": "any", "spread": 0.6, "group": [3, 6], "skip": 0.06, "scale": [0.86, 1.14]},
+     {"kind": "road_bollard", "fill": true, "edges": ["foot:road", "open:road", "foot:other", "open:walk"], "out": [0.22, 0.35], "yaw": "any", "scale": [0.86, 1.14]}
+    ],
+    "bins": [
+     {"kind": "dustbin_street", "edges": ["foot:road", "open:road"], "out": [0.5, 0.75], "yaw": "face", "jitter": 24, "spread": 0.6, "scale": [0.9, 1.1]},
+     {"kind": "dustbin_street", "fill": true, "edges": ["foot:building", "foot:other", "foot:green", "foot:road", "open:road", "open:walk", "open:building", "chowk:building", "chowk:other"], "out": [0.4, 0.6], "yaw": "face", "jitter": 30, "scale": [0.9, 1.1]}
+    ],
+    "benches": [
+     {"kind": "plot_bench", "edges": ["foot:building", "foot:other", "foot:green", "foot:road", "open:road"], "out": [0.45, 0.7], "yaw": "back", "jitter": 24, "spread": 0.6, "keep": 1.2, "scale": [0.9, 1.1]},
+     {"kind": "plot_bench", "fill": true, "edges": ["foot:building", "foot:other", "foot:green", "foot:road", "open:road", "open:walk", "open:building", "chowk:building", "chowk:other"], "out": [0.4, 0.6], "yaw": "back", "jitter": 24, "keep": 0.8, "scale": [0.9, 1.1]}
+    ],
+    "bus_shelters": [{"kind": "bus_stop", "edges": ["foot:road", "open:road"], "out": [1.3, 1.5], "yaw": "face", "jitter": 2, "spread": 0.5, "keep": 0.9, "scale": [0.97, 1.03]}],
+    "barricades": [
+     {"kind": "plot_barricade", "share": 0.4, "edges": ["foot:road", "open:road", "open:walk"], "out": [0.45, 0.65], "yaw": "along", "jitter": 24, "spread": 0.7, "scale": [0.9, 1.1]},
+     {"kind": "barricade_water_red", "share": 0.35, "edges": ["foot:road", "open:road", "open:walk"], "out": [0.35, 0.5], "yaw": "along", "jitter": 24, "spread": 0.7, "scale": [0.9, 1.1]},
+     {"kind": "traffic_cone", "share": 0.25, "edges": ["foot:road", "open:road"], "out": [0.3, 0.45], "yaw": "any", "spread": 0.8, "scale": [0.86, 1.14]},
+     {"kind": "barricade_water_red", "fill": true, "share": 0.6, "edges": ["foot:road", "foot:other", "foot:building", "open:road", "open:walk"], "out": [0.3, 0.45], "yaw": "along", "jitter": 30, "scale": [0.9, 1.1]},
+     {"kind": "traffic_cone", "fill": true, "share": 0.4, "edges": ["foot:road", "foot:other", "open:road", "open:walk"], "out": [0.25, 0.4], "yaw": "any", "scale": [0.86, 1.14]}
+    ],
+    "poles_and_wires": [
+     {"kind": "electric_box", "edges": ["foot:building", "foot:other", "foot:road", "open:road", "open:building"], "out": [0.32, 0.45], "yaw": "back", "jitter": 14, "spread": 0.6, "keep": 1.0, "scale": [0.9, 1.1]},
+     {"kind": "electric_box", "fill": true, "edges": ["foot:building", "foot:other", "foot:green", "foot:road", "open:road", "open:walk", "open:building", "chowk:building", "chowk:other"], "out": [0.3, 0.4], "yaw": "back", "jitter": 14, "keep": 0.6, "scale": [0.9, 1.1]}
+    ],
+    "street_signs": [
+     {"kind": "sign_post", "share": 0.7, "edges": ["foot:road", "open:road"], "out": [0.3, 0.45], "yaw": "face", "jitter": 20, "spread": 0.6, "scale": [0.9, 1.1]},
+     {"kind": "road_sign", "share": 0.3, "edges": ["foot:road"], "out": [1.0, 1.2], "yaw": "along", "jitter": 10, "spread": 0.6, "scale": [0.97, 1.03]},
+     {"kind": "sign_post", "fill": true, "edges": ["foot:road", "foot:other", "foot:building", "open:road", "open:walk", "chowk:other"], "out": [0.25, 0.4], "yaw": "face", "jitter": 20, "scale": [0.9, 1.1]}
+    ],
+    "vendors": [
+     {"kind": "stall_tarp", "share": 0.4, "edges": ["foot:building", "foot:other", "foot:road", "open:road", "open:walk", "open:building"], "out": [1.05, 1.25], "yaw": "back", "jitter": 14, "spread": 0.7, "keep": 1.0, "scale": [0.9, 1.1]},
+     {"kind": "handcart", "share": 0.4, "edges": ["foot:building", "foot:other", "foot:road", "open:road", "open:walk", "open:building"], "out": [0.75, 0.95], "yaw": "back", "jitter": 24, "spread": 0.7, "keep": 0.6, "scale": [0.9, 1.1]},
+     {"kind": "tea_stall", "share": 0.2, "edges": ["foot:building", "foot:other", "foot:road", "open:road", "open:walk", "open:building"], "out": [0.6, 0.75], "yaw": "back", "jitter": 14, "spread": 0.7, "keep": 1.0, "scale": [0.9, 1.1]},
+     {"kind": "handcart", "fill": true, "share": 0.7, "edges": ["foot:building", "foot:other", "foot:green", "foot:road", "open:road", "open:walk", "open:building", "chowk:building", "chowk:other"], "out": [0.68, 0.85], "yaw": "back", "jitter": 30, "keep": 0.4, "scale": [0.88, 1.08]},
+     {"kind": "tea_stall", "fill": true, "share": 0.3, "edges": ["foot:building", "foot:other", "foot:green", "foot:road", "open:road", "open:walk", "open:building", "chowk:building", "chowk:other"], "out": [0.58, 0.72], "yaw": "back", "jitter": 20, "keep": 0.4, "scale": [0.9, 1.05]}
+    ]
+   }
+  },
+  "old_city": {
+   "extends": "default",
+   "classes": {
+    "bollards": [
+     {"kind": "bollard_striped", "edges": ["foot:road", "open:road"], "out": [0.22, 0.32], "yaw": "any", "spread": 0.6, "group": [3, 6], "skip": 0.08, "scale": [0.86, 1.14]},
+     {"kind": "bollard_striped", "fill": true, "edges": ["foot:road", "open:road", "foot:other", "open:walk"], "out": [0.22, 0.35], "yaw": "any", "scale": [0.86, 1.14]}
+    ],
+    "vendors": [
+     {"kind": "stall_tarp", "share": 0.45, "edges": ["foot:building", "foot:other", "foot:road", "open:road", "open:walk", "open:building"], "out": [1.05, 1.25], "yaw": "back", "jitter": 14, "spread": 0.75, "keep": 0.9, "scale": [0.9, 1.1]},
+     {"kind": "handcart", "share": 0.4, "edges": ["foot:building", "foot:other", "foot:road", "open:road", "open:walk", "open:building", "chowk:building"], "out": [0.75, 1.0], "yaw": "back", "jitter": 24, "spread": 0.75, "keep": 0.6, "scale": [0.9, 1.1]},
+     {"kind": "tea_stall", "share": 0.15, "edges": ["foot:building", "foot:other", "foot:road", "open:road", "chowk:building", "open:walk", "open:building"], "out": [0.6, 0.8], "yaw": "back", "jitter": 14, "spread": 0.75, "keep": 0.9, "scale": [0.9, 1.1]},
+     {"kind": "handcart", "fill": true, "share": 0.7, "edges": ["foot:building", "foot:other", "foot:green", "foot:road", "open:road", "open:walk", "open:building", "chowk:building", "chowk:other"], "out": [0.68, 0.85], "yaw": "back", "jitter": 30, "keep": 0.4, "scale": [0.88, 1.08]},
+     {"kind": "tea_stall", "fill": true, "share": 0.3, "edges": ["foot:building", "foot:other", "foot:green", "foot:road", "open:road", "open:walk", "open:building", "chowk:building", "chowk:other"], "out": [0.58, 0.72], "yaw": "back", "jitter": 20, "keep": 0.4, "scale": [0.9, 1.05]}
+    ]
+   }
+  },
+  "fort_precinct": {
+   "extends": "default",
+   "classes": {
+    "bollards": [
+     {"kind": "bollard_striped", "edges": ["foot:road", "open:road"], "out": [0.22, 0.32], "yaw": "any", "spread": 0.6, "group": [3, 6], "skip": 0.06, "scale": [0.86, 1.14]},
+     {"kind": "bollard_striped", "fill": true, "edges": ["foot:road", "open:road", "foot:other", "open:walk"], "out": [0.22, 0.35], "yaw": "any", "scale": [0.86, 1.14]}
+    ],
+    "barricades": [
+     {"kind": "plot_barricade", "share": 0.5, "edges": ["foot:road", "open:road", "foot:other"], "out": [0.45, 0.7], "yaw": "along", "jitter": 24, "spread": 0.8, "scale": [0.9, 1.1]},
+     {"kind": "traffic_cone", "share": 0.5, "edges": ["foot:road", "open:road"], "out": [0.3, 0.45], "yaw": "any", "spread": 0.8, "scale": [0.86, 1.14]},
+     {"kind": "barricade_water_red", "fill": true, "share": 0.6, "edges": ["foot:road", "foot:other", "foot:building", "open:road", "open:walk"], "out": [0.3, 0.45], "yaw": "along", "jitter": 30, "scale": [0.9, 1.1]},
+     {"kind": "traffic_cone", "fill": true, "share": 0.4, "edges": ["foot:road", "foot:other", "open:road", "open:walk"], "out": [0.25, 0.4], "yaw": "any", "scale": [0.86, 1.14]}
+    ]
+   }
+  },
+  "ceremonial": {
+   "extends": "default",
+   "classes": {
+    "vendors": [
+     {"kind": "handcart", "edges": ["foot:other", "foot:green", "foot:road", "open:road"], "out": [0.75, 1.0], "yaw": "back", "jitter": 24, "spread": 0.8, "keep": 1.2, "scale": [0.9, 1.1]},
+     {"kind": "handcart", "fill": true, "share": 0.7, "edges": ["foot:building", "foot:other", "foot:green", "foot:road", "open:road", "open:walk", "open:building", "chowk:building", "chowk:other"], "out": [0.68, 0.85], "yaw": "back", "jitter": 30, "keep": 0.4, "scale": [0.88, 1.08]},
+     {"kind": "tea_stall", "fill": true, "share": 0.3, "edges": ["foot:building", "foot:other", "foot:green", "foot:road", "open:road", "open:walk", "open:building", "chowk:building", "chowk:other"], "out": [0.58, 0.72], "yaw": "back", "jitter": 20, "keep": 0.4, "scale": [0.9, 1.05]}
+    ]
+   }
+  },
+  "ring_pd01_market": {
+   "classes": {
+    "bollard_striped": [{"kind": "bollard_striped", "edges": ["foot:road"], "out": [0.22, 0.3], "yaw": "any", "spread": 0.6, "group": [4, 7], "skip": 0.03, "scale": [0.86, 1.14], "depth": [0.8, 3.6]}],
+    "road_bollard": [{"kind": "road_bollard", "edges": ["foot:road", "open:road"], "out": [0.25, 0.32], "yaw": "any", "spread": 0.6, "scale": [0.86, 1.14], "ends": 9}],
+    "barricade_water_red": [{"kind": "barricade_water_red", "edges": ["open:road", "open:walk"], "out": [0.45, 0.6], "yaw": "along", "jitter": 24, "spread": 0.8, "scale": [0.9, 1.1]}],
+    "stall_tarp": [{"kind": "stall_tarp", "edges": ["open:walk", "open:road", "open:building", "foot:building", "foot:other", "foot:road"], "out": [1.1, 1.7], "yaw": "back", "jitter": 14, "spread": 0.8, "keep": 0.4, "scale": [0.9, 1.1]}],
+    "electric_box": [{"kind": "electric_box", "edges": ["foot:building", "foot:other", "foot:road"], "out": [0.32, 0.45], "yaw": "back", "jitter": 14, "spread": 0.7, "keep": 1.0, "scale": [0.9, 1.1]}],
+    "sign_post": [{"kind": "sign_post", "edges": ["foot:road"], "out": [0.3, 0.45], "yaw": "face", "jitter": 20, "spread": 0.7, "scale": [0.9, 1.1]}],
+    "dustbin_street": [{"kind": "dustbin_street", "edges": ["foot:road", "foot:building", "foot:other", "open:walk", "open:building"], "out": [0.4, 0.75], "yaw": "face", "jitter": 24, "spread": 0.7, "scale": [0.9, 1.1]}],
+    "tea_stall": [{"kind": "tea_stall", "edges": ["open:walk", "open:road", "open:building", "foot:building", "foot:other", "foot:road"], "out": [0.6, 1.2], "yaw": "back", "jitter": 14, "spread": 0.8, "keep": 0.4, "scale": [0.9, 1.1]}]
+   }
+  },
+  "ring_pd01_fort": {
+   "classes": {
+    "bollard_striped": [{"kind": "bollard_striped", "edges": ["foot:road"], "out": [0.22, 0.3], "yaw": "any", "spread": 0.6, "group": [3, 6], "skip": 0.08, "scale": [0.86, 1.14]}],
+    "traffic_cone": [{"kind": "traffic_cone", "edges": ["foot:road"], "out": [0.4, 0.6], "yaw": "any", "spread": 0.9, "scale": [0.86, 1.14]}],
+    "road_sign": [{"kind": "road_sign", "edges": ["foot:road"], "out": [1.0, 1.25], "yaw": "along", "jitter": 8, "spread": 0.6, "scale": [0.97, 1.03]}],
+    "dustbin_street": [{"kind": "dustbin_street", "edges": ["foot:road", "foot:other"], "out": [0.6, 0.8], "yaw": "face", "jitter": 24, "spread": 0.7, "scale": [0.9, 1.1]}]
+   }
+  },
+  "ring_pd01_chowk": {
+   "classes": {
+    "cc_bollard_octagonal": [
+     {"kind": "cc_bollard_octagonal", "edges": ["chowk:walk"], "out": [0.4, 0.48], "yaw": "any", "spread": 0.55, "group": [4, 7], "inner": 0.6, "skip": 0.04, "scale": [0.86, 1.14], "share": 0.6},
+     {"kind": "cc_bollard_octagonal", "edges": ["chowk:other", "chowk:building"], "out": [1.8, 2.1], "yaw": "any", "spread": 0.55, "group": [3, 6], "depth": [6, 30], "skip": 0.04, "scale": [0.86, 1.14], "share": 0.4}
+    ],
+    "cc_planter_terracotta": [{"kind": "cc_planter_terracotta", "edges": ["planter:walk"], "out": [0.7, 0.85], "yaw": "any", "spread": 0.7, "scale": [0.86, 1.14]}],
+    "veg_planter_sapling": [{"kind": "veg_planter_sapling", "edges": ["planter:walk"], "out": [0.7, 0.85], "yaw": "any", "spread": 0.7, "scale": [0.86, 1.14]}],
+    "cc_jaali_screen": [{"kind": "cc_jaali_screen", "edges": ["planter:walk"], "out": [0.25, 0.32], "yaw": "face", "jitter": 3, "spread": 0.7, "scale": [0.97, 1.03]}],
+    "cc_lamp_heritage": [{"kind": "cc_lamp_heritage", "edges": ["chowk:other", "chowk:building"], "out": [1.8, 2.1], "depth": [6, 30], "yaw": "face", "jitter": 4, "spread": 0.25, "scale": [0.97, 1.03]}],
+    "cc_kiosk_sandstone": [{"kind": "cc_kiosk_sandstone", "edges": ["chowk:other", "chowk:building"], "out": [1.9, 2.2], "depth": [6, 30], "yaw": "back", "jitter": 4, "spread": 0.8, "scale": [0.97, 1.03]}]
+   }
+  },
+  "ring_cc_main": {
+   "extends": "ring_pd01_chowk",
+   "classes": {
+    "handcart": [{"kind": "handcart", "edges": ["chowk:building", "chowk:other"], "out": [1.0, 1.4], "yaw": "back", "jitter": 30, "spread": 0.8, "keep": 1.0, "scale": [0.9, 1.1], "depth": [6, 30]}]
+   }
+  }
+ },
+ "recipe_of": {"*": "default", "old_city_bazaar": "old_city", "old_city_lanes": "old_city", "old_city_dense": "old_city", "heritage_fort_precinct": "fort_precinct", "ceremonial_avenue": "ceremonial", "lutyens_government": "ceremonial", "central_vista_offices": "ceremonial"},
+ "rings": [
+  {"id": "pd01_market", "name": "golden street, market side (GOLDEN_STREET.md 6, blueprint plots M1 to M6)", "recipe": "ring_pd01_market", "length_m": 150, "per100_from": "harness/data/blueprints/chandni_chowk_main.json#golden.per100m.props.market", "ring_km": [[0.655, 4.618], [0.6865, 4.618], [0.7115, 4.7655], [0.655, 4.7655]]},
+  {"id": "pd01_fort", "name": "golden street, fort side (blueprint plots F1 to F3)", "recipe": "ring_pd01_fort", "length_m": 150, "per100_from": "harness/data/blueprints/chandni_chowk_main.json#golden.per100m.props.fort", "ring_km": [[0.7045, 4.618], [0.765, 4.618], [0.765, 4.7685], [0.7235, 4.7685]]},
+  {"id": "pd01_chowk", "name": "golden street, the Chowk in view from the crossing (blueprint plot C3)", "recipe": "ring_pd01_chowk", "length_m": 104, "per100_from": "harness/data/blueprints/chandni_chowk_main.json#golden.per100m.props.chowk", "ring_km": [[0.6, 4.7665], [0.7035, 4.7665], [0.7035, 4.7995], [0.6, 4.7995]]},
+  {"id": "cc_main", "name": "Chandni Chowk west of the golden street to Fatehpuri: the same redeveloped street (owner photos chandni_chowk_main 01, 03, 06, 07: octagonal bollards, terracotta planters, jaali screens and heritage lamps the whole length, hand carts on the paving)", "recipe": "ring_cc_main", "length_m": 1262, "per100_from": "harness/data/blueprints/chandni_chowk_main.json#golden.per100m.props.chowk", "per100_add": {"handcart": 3}, "ring_km": [[-0.66, 4.834], [0.6, 4.7665], [0.6, 4.7995], [-0.66, 4.87]]}
+ ],
+ "life": {
+  "person": {"level": "life.pedestrians", "full": 16, "edges": ["foot:building", "foot:other", "foot:road", "chowk:building", "chowk:walk", "chowk:other", "open:road"], "out": [0.6, 1.4]},
+  "dog": {"level": "life.animals.dogs", "full": 2.5, "edges": ["foot:building", "foot:other", "foot:road", "open:road", "chowk:building"], "out": [0.3, 1.0]},
+  "cow": {"level": "life.animals.cows", "full": 1.5, "edges": ["open:road", "foot:road"], "out": [0.8, 1.6]},
+  "pigeons": {"level": "life.animals.pigeons", "full": 1.0, "edges": ["foot:other", "chowk:walk", "open:road"], "out": [1.0, 2.5]},
+  "two_wheeler": {"level": "life.parked_two_wheelers", "full": 14, "edges": ["foot:road", "open:road"], "out": [0.9, 1.2]}
+ }
+}

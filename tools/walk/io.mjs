@@ -48,7 +48,7 @@ export function loadWorld(gameDir, rect, margin = 100) {
 }
 
 /** The placement records over a rectangle (grown by margin): trees and shrubs from the build's vegetation data, props
- * from the plot files (p = [kind, x, y, z, yaw, draw]). A tree's mesh is its species plus its variant (t[7], once the planting has variants; the game
+ * from the plot files (p = [kind, x, y, z, yaw, draw]) and the street dressing (dress/<id>.json, P2-013). A tree's mesh is its species plus its variant (t[7], once the planting has variants; the game
  * draws every tree from one mesh deformed per species, vegetation.gd), a shrub's its kind plus variant, a prop's its
  * kind (plus the model a parked vehicle draws). Props have a front, plants do not. y is world metres (tile origin y plus the record's). */
 export function loadPlacements(gameDir, rect, { origins = {}, size = 250, margin = 160 } = {}) {
@@ -83,6 +83,15 @@ export function loadPlacements(gameDir, rect, { origins = {}, size = 250, margin
       const kind = String(p[0]);
       const variant = VEHICLES.has(kind) ? Math.floor(Number(p[5] || 0) * 4) : 0;
       items.push({ id: `p:${id}:${k}`, cls: 'prop', kind, mesh: `prop:${kind}:${variant}`, x, y: oy + p[2], z, yaw: p[4], h: 1.2, scale: 1, spread: null, front: true });
+    });
+    // the street dressing by recipe (P2-013, dress/<id>.json d = [kind, x, y, z, yaw, scale]): one library mesh per kind,
+    // turned and scaled per place (a round bollard turned is still told apart by its own seams and wear)
+    const dress = readJ(path.join(gameDir, 'world', 'tiles', 'dress', `${id}.json`), null);
+    (dress?.d || []).forEach((d, k) => {
+      const x = ox + d[1], z = oz + d[3];
+      if (!inside(x, z)) return;
+      const kind = String(d[0]);
+      items.push({ id: `d:${id}:${k}`, cls: 'prop', kind, mesh: `lib:${kind}`, x, y: oy + d[2], z, yaw: d[4], h: 1.0, scale: Number(d[5] ?? 1), spread: null, front: true });
     });
   }
   return items;

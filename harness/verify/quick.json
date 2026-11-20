@@ -564,6 +564,13 @@
       ]
     },
     {
+      "path": "game/world/systems/dressing.gd",
+      "scenarios": [
+        "city_dressing_shots",
+        "city_collide_probe"
+      ]
+    },
+    {
       "path": "game/world/systems/landmarks.gd",
       "scenarios": [
         "landmark_heroes",

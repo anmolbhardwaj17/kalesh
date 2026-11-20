@@ -36,6 +36,9 @@ const BAKE := {"lods": [0], "texel": 0.02, "scale": [3], "cage": 0.01, "ao": 0.2
 const LIGHTS := [Vector3(-0.08, 1.86, -0.99)]
 const LIGHT := {"energy": 1.4, "range": 6.0}
 const COLLISION := {"shape": "box", "size": [3.0, 2.45, 2.0], "centre": [0.0, 1.22, 0.0]}
+## The box above is closed so nobody walks through the stall, but the eye sees through it between the takht and the
+## tarp: a sight line (the people counting rule) leaves this kind's collider out (dressing.gd sight_skip_rids, P2-299).
+const SEE_THROUGH := true
 const HX := 1.45
 const ZF := -0.95
 const ZB := 0.95
