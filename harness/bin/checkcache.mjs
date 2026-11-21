@@ -7,7 +7,8 @@
 // files the tests and the typecheck read: harness/bench, tsconfig.tools.json, kit.config.json (the pinned engine), docs,
 // the text files of harness/design, .claude/agents, CLAUDE.md and harness/state/knowledge. Pictures in those folders
 // and the live state files (backlog, journal) are left out; so are gitignored inputs (bake caches in harness/reports/map,
-// data/pilot*): a change there alone never misses, so after a rebake run verify with --checks.
+// data/pilot*): a change there alone never misses, so after a rebake run verify with --checks. Unlike the verify tree hash
+// (freshreport), it hashes the score and state files whole (lib.mjs TREE_SKIP, TREE_STRIP; P2-306): tests read them.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -32,7 +33,8 @@ export function extraFiles(root = ROOT) {
 
 /** The checks hash of root's working tree, or null outside git. */
 export function checkHash(root = ROOT) {
-  return treeHash(root, { files: extraFiles(root) });
+  // full: the score and state files that treeHash leaves out (lib.mjs TREE_SKIP, TREE_STRIP; P2-306) count here, since tests read them.
+  return treeHash(root, { files: extraFiles(root), full: true });
 }
 
 /** harness/reports/checks of the main checkout (a worktree shares it), or of root itself outside git. */

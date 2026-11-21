@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { treeHash } from './lib.mjs';
+import { treeHash, TREE_RULE } from './lib.mjs';
 
 // P4-068: the verifier reuses the builder's quick run when the snapshot's tree hash matches. The hash covers only the
 // game and the verify scripts, so state, docs and report commits, and junk a verifier leaves untracked in its snapshot
@@ -97,5 +97,88 @@ describe('treeHash (P4-068)', () => {
     const stale = run();
     expect(stale.stdout).toContain('STALE');
     expect(stale.status).toBe(1);
+  });
+});
+
+describe('treeHash leaves out score and state files (P2-306)', () => {
+  const lib = (state, extra = {}) => JSON.stringify({ _doc: 'lib', generated: state === 'a' ? '2026-11-21' : '2026-11-22', count: 1, kinds: [{ id: 'k', files: ['game/x.glb'], ...extra, score: { average: state === 'a' ? 5 : 8, pass: state !== 'a' }, state: state === 'a' ? 'placeholder' : 'approved', stateReason: [state], intake: { state: state === 'a' ? 'candidate' : 'approved', stateReason: state, sha256: 'ab' } }] });
+  beforeEach(() => {
+    for (const [f, t] of Object.entries({
+      'harness/data/reality_scores.json': '{"objects":[]}\n', 'harness/data/rules.json': '{"rules":[]}\n',
+      'harness/data/brief_digest.json': '{"lines":[]}\n', 'harness/data/benchmark_complaints.json': '{"classes":[]}\n',
+      'harness/data/critic/P2-1/2026-11-20.json': '{}\n', 'harness/data/asset_library.json': lib('a'),
+      'harness/data/dressing.json': '{"recipes":[]}\n', 'harness/data/zones.json': '{"zones":[]}\n',
+      'harness/data/areas/rules.json': '{"rules":[]}\n',
+    })) put(dir, f, t);
+    commit(dir, 'data');
+  });
+
+  it('TREE_RULE is bumped past the P4-068 rule (3)', () => {
+    expect(TREE_RULE).toBeGreaterThanOrEqual(4);
+  });
+
+  it('a commit that changes only reality_scores.json, rules.json, the digest, the ledger or a critic record keeps the hash', () => {
+    const before = treeHash(dir);
+    put(dir, 'harness/data/reality_scores.json', '{"objects":[{"id":"k","scorer":"critic","pass":true}]}\n');
+    expect(treeHash(dir)).toBe(before);
+    commit(dir, '[P2-1] critic scores recorded');
+    put(dir, 'harness/data/rules.json', '{"rules":[{"id":"new"}]}\n');
+    put(dir, 'harness/data/brief_digest.json', '{"lines":[1]}\n');
+    put(dir, 'harness/data/benchmark_complaints.json', '{"classes":[1]}\n');
+    put(dir, 'harness/data/critic/P2-1/2026-11-22.json', '{"a":1}\n');
+    commit(dir, 'rule row and ledger');
+    expect(treeHash(dir)).toBe(before);
+  });
+
+  it('the state fields of asset_library.json do not count; any other field does', () => {
+    const before = treeHash(dir);
+    put(dir, 'harness/data/asset_library.json', lib('b'));
+    expect(treeHash(dir)).toBe(before);
+    put(dir, 'harness/data/asset_library.json', lib('b', { files: ['game/y.glb'] }));
+    expect(treeHash(dir)).not.toBe(before);
+  });
+
+  for (const f of ['harness/data/dressing.json', 'harness/data/zones.json', 'harness/data/areas/rules.json', 'harness/data/missions.json']) {
+    it(`an edit to ${f} changes it`, () => {
+      const before = treeHash(dir);
+      put(dir, f, '{"changed":true}\n');
+      expect(treeHash(dir)).not.toBe(before);
+    });
+  }
+
+  it('full (the checks hash) still counts the score and state files, since tests read them', () => {
+    const before = treeHash(dir, { full: true });
+    put(dir, 'harness/data/reality_scores.json', '{"objects":[1]}\n');
+    expect(treeHash(dir, { full: true })).not.toBe(before);
+    put(dir, 'harness/data/reality_scores.json', '{"objects":[]}\n');
+    put(dir, 'harness/data/asset_library.json', lib('b'));
+    expect(treeHash(dir, { full: true })).not.toBe(before);
+  });
+
+  it('freshreport --tree prints FRESH in a snapshot taken after a score commit', () => {
+    put(dir, 'game/world/street.gd', 'extends Node\n');
+    const builderTree = treeHash(dir);
+    put(dir, 'harness/reports/history/2026-11-22T10-00-00-000Z-quick.json', JSON.stringify({ mode: 'quick', ok: true, tree: builderTree, treeRule: TREE_RULE, finishedAt: '2026-11-22T10:00:00Z' }));
+    commit(dir, '[P2-1] street (verifying)');
+    put(dir, 'harness/data/reality_scores.json', '{"objects":[{"id":"k","scorer":"critic","pass":true}]}\n');
+    put(dir, 'harness/data/asset_library.json', lib('b'));
+    put(dir, 'harness/data/rules.json', '{"rules":[{"id":"r"}]}\n');
+    commit(dir, '[P2-1] critic scores recorded');
+    const snap = path.join(dir, '.worktrees', 'verify');
+    git(dir, 'worktree', 'add', '-q', '--detach', snap, 'HEAD');
+    const r = spawnSync(process.execPath, [FRESHREPORT, '--tree', dir], { env: { ...process.env, HARNESS_ROOT: snap }, encoding: 'utf8' });
+    expect(r.stdout).toContain('FRESH');
+    expect(r.status).toBe(0);
+  });
+
+  it('freshreport: --help prints the usage; a wrong flag prints it and exits non-zero', () => {
+    const run = (...a) => spawnSync(process.execPath, [FRESHREPORT, ...a], { env: { ...process.env, HARNESS_ROOT: dir }, encoding: 'utf8' });
+    const help = run('--help');
+    expect(help.status).toBe(0);
+    expect(help.stdout).toMatch(/^Usage: node harness\/bin\/freshreport\.mjs/);
+    const bad = run('--bogus');
+    expect(bad.status).toBe(2);
+    expect(bad.stderr).toMatch(/unknown argument --bogus[\s\S]*Usage:/);
+    expect(run('--mode', 'nightly').status).toBe(2);
   });
 });

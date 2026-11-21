@@ -32,6 +32,10 @@ describe('shared bake cache key', () => {
     put('tools/bake/graph/build.test.ts', 'a different test\n');
     put('harness/data/milestones.json', '{"x":1}\n');
     put('data/SOURCES.json', JSON.stringify({ files: { osm: { sha256: 'aa' }, other: { sha256: 'cc' } } }));
+    // P2-306: score and state files (lib.mjs TREE_SKIP) are not bake inputs either
+    put('harness/data/reality_scores.json', '{"objects":[1]}\n');
+    put('harness/data/rules.json', '{"rules":[1]}\n');
+    put('harness/data/critic/P2-1/2026-11-22.json', '{}\n');
     expect(key()).toBe(base);
     // bake inputs
     put('tools/bake/graph/build.ts', 'export const b = 2;\n');

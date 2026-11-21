@@ -12,9 +12,9 @@
 //
 // The cache key is a hash of everything the bake reads: the bake code (tools/bake, tools/geo, this folder, test files
 // left out so a test edit keeps the cache), harness/data (districts, overrides, hero roads, the gate list; the
-// milestones file is not a bake input), the pins of the pilot source files, and the node version. Any change to one
-// of them gives a new folder and the old folder is deleted. The cache lives in node_modules/.cache/kalesh-bake
-// (gitignored; about 400 MB). To force a fresh bake: delete that folder.
+// milestones file and the score and state files of lib.mjs TREE_SKIP are not bake inputs), the pins of the pilot
+// source files, and the node version. Any change to one of them gives a new folder and the old folder is deleted.
+// The cache lives in node_modules/.cache/kalesh-bake (gitignored; about 400 MB). To force a fresh bake: delete that folder.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from '../bake/cli.ts';
 import { stagePlan } from '../bake/layout/stages.ts';
 import { bake, offlineNet } from '../bake/main.ts';
+import { TREE_SKIP } from '../../harness/bin/lib.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const CACHE = path.join(ROOT, 'node_modules', '.cache', 'kalesh-bake');
@@ -45,6 +46,11 @@ function walk(dir, keep, out = []) {
 }
 
 const isTest = (p) => /\.test\.(ts|mjs)$/.test(p);
+/** P2-306: score and state files of harness/data (lib.mjs TREE_SKIP) are not bake inputs: a score commit keeps the key. */
+const notBakeInput = (root, p) => {
+  const rel = path.relative(root, p).split(path.sep).join('/');
+  return rel === 'harness/data/milestones.json' || TREE_SKIP.some((s) => rel === s || rel.startsWith(`${s}/`));
+};
 
 /**
  * The hash of everything the bake reads under `root`: the bake code, the data folder and the pins of `sourceIds`
@@ -55,7 +61,7 @@ export function hashInputs(root, sourceIds) {
     ...walk(path.join(root, 'tools', 'bake'), (p) => !isTest(p)),
     ...walk(path.join(root, 'tools', 'geo'), (p) => !isTest(p)),
     ...walk(path.join(root, 'tools', 'testkit'), (p) => !isTest(p)),
-    ...walk(path.join(root, 'harness', 'data'), (p) => !p.endsWith(`${path.sep}milestones.json`)),
+    ...walk(path.join(root, 'harness', 'data'), (p) => !notBakeInput(root, p)),
   ];
   const h = crypto.createHash('sha256');
   for (const f of files) h.update(path.relative(root, f)).update('\0').update(fs.readFileSync(f)).update('\0');

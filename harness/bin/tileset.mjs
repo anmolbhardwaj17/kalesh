@@ -65,7 +65,7 @@ function completeReason(from, have, set) {
   return null;
 }
 
-function cloneDir(src, dest) {
+export function cloneDir(src, dest) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   // APFS clone: instant and copy on write. Other systems fall back to a plain recursive copy.
   if (process.platform === 'darwin') {
