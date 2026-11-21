@@ -721,6 +721,18 @@
           "P3-042"
         ]
       }
+    },
+    {
+      "id": "RP-60",
+      "msg": "mmwqts63j",
+      "text": "Owner early look feedback 2026-11-22 (11 images): So many of these direction boards, man, and all saying the same thing. Doesn't make sense at all. But the direction that they're showing on that side, it's Red Fort. The road where we are on right now is Netaji Subhash Marg, as far as I know. Plus...",
+      "at": "2026-11-21T19:54:24.070Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-21T19:54:24.070Z",
+        "by": "orchestrator",
+        "note": "Added P2-310, P2-311, P2-312 to the golden order (after P2-306, before P2-301, P2-164 and P2-165); photos in harness/design/reference/owner/2026-11-22_early_look"
+      }
     }
   ]
 }

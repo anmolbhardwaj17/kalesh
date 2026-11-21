@@ -2495,3 +2495,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-22 01:24 [P2-164] deps now: P2-160, P2-301, P2-304, P2-305, P2-311
 - 2026-11-22 01:24 [P2-312] deps now: P2-306
 - 2026-11-22 01:24 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292, P2-307, P2-163, P2-301, P2-310, P2-311, P2-312
+- 2026-11-22 01:24 replan RP-60 from note mmwqts63j: applied: Added P2-310, P2-311, P2-312 to the golden order (after P2-306, before P2-301, P2-164 and P2-165); photos in harness/design/reference/owner/2026-11-22_early_look
+- 2026-11-22 01:24 mentor message mmwqts63j handled (triage direction): Thank you. All 11 notes are in: P2-310 (signs, NSM median trees from your photo, benches facing the road, cones only with a purpose, the odd building, the empty Chowk court, jaali screens aligned where they hide something, Chowk bollards equally spaced on the green edge, symmetric planting, raised shop walkway with the tactile strip), P2-311 (Red Fort Lahori Gate front and the barricade line with one opening), P2-312 (monument haze in fly mode). All before day, dusk and night and before the judge. Your photos are saved as references.
