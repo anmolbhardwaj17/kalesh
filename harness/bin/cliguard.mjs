@@ -87,9 +87,9 @@ export function milestoneIds(root, dir = 'harness/verify/milestones') {
 }
 
 /** Flags verify.mjs reads (without --). `quick` selects the default mode. */
-export const VERIFY_FLAGS = ['quick', 'all', 'milestone', 'only', 'dry', 'changed', 'full', 'headed', 'jobs', 'query', 'repeat', 'report', 'shots', 'timescale', 'trace', 'base-url', 'min-mean', 'no-build', 'no-checks'];
+export const VERIFY_FLAGS = ['quick', 'all', 'milestone', 'only', 'dry', 'changed', 'full', 'headed', 'jobs', 'query', 'repeat', 'report', 'shots', 'timescale', 'trace', 'base-url', 'min-mean', 'no-build', 'no-checks', 'checks'];
 /** verify.mjs flags that never take a value, so `--no-build camera_jump` is not read as no-build="camera_jump". */
-export const VERIFY_BOOLEANS = ['quick', 'all', 'dry', 'full', 'headed', 'trace', 'no-build', 'no-checks'];
+export const VERIFY_BOOLEANS = ['quick', 'all', 'dry', 'full', 'headed', 'trace', 'no-build', 'no-checks', 'checks'];
 
 /**
  * The verify.mjs argument check, before anything builds or runs. Returns { exit: null } to go on, or { exit: 2, text }:
@@ -107,6 +107,8 @@ export function checkVerifyArgs(args, { scenarios, milestones, usage = '' }) {
     } else errs.push(`unknown word${stray.length > 1 ? 's' : ''}: ${stray.join(' ')} (verify takes no bare words; lists are comma separated, like --milestone M01,M20)`);
   }
   errs.push(...unknownFlags(args, VERIFY_FLAGS));
+  // P2-304: --checks runs typecheck and tests even when the checks cache has this code; --no-checks skips them.
+  if (args.checks && args['no-checks']) errs.push('--checks (run typecheck and tests even when cached) and --no-checks (skip them) cannot go together');
   for (const f of ['milestone', 'only']) if (args[f] === true || (args[f] !== undefined && !commaList(args[f]).length)) errs.push(`--${f} needs a comma separated list, like --${f} ${f === 'milestone' ? 'M01,M20' : 'move_seq_camera_jump,test_street*'}`);
   if (typeof args.milestone === 'string') {
     const u = unknownNames(commaList(args.milestone).filter((m) => !m.endsWith('*')), milestones);

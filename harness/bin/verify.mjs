@@ -7,7 +7,10 @@
 //   node harness/bin/verify.mjs --only a,b*        typecheck + tests + build + boot + only the named scenarios (prefix* allowed)
 //   --quick --dry [--changed a,b] prints the quick set and why each mapped scenario is in it, runs nothing
 //   --all --dry (or --only a,b --dry) prints the run order (perf scenarios first and alone, the pool, the solo ones, milestones)
-// Options: --no-build (reuse the build), --no-checks (skip typecheck and tests), --headed, --jobs N (pages side by side,
+// Checks cache (P2-304, checkcache.mjs): a passing typecheck plus npm test is recorded in harness/reports/checks/<hash>.json
+//   (hash of the code and the files the tests read); a later run of the same hash skips both and prints
+//   "checks FRESH <hash> (passed <time>)". A failed run is never recorded. --checks ignores the cache and runs them.
+// Options: --no-build (reuse the build), --no-checks (skip typecheck and tests), --checks (run them even when cached), --headed, --jobs N (pages side by side,
 //   default 4 on web, 2 on godot), --repeat N (with --only: each scenario N times and a pass table; flakecheck.mjs drives it), --report <file>,
 //   --shots <dir>, --query "a=1" (extra page params for milestone pages), --base-url <url> (test a served copy, no build)
 // Writes harness/reports/latest.json (+ history/) and screenshots in harness/reports/shots/. Exit code 1 if not ok.
@@ -29,13 +32,17 @@ import { loadBudgets, judgeBudgets } from './perfbudget.mjs';
 import { ballastPerf, measureBlank } from './ballast.mjs';
 import { perfWindowConfig, readLoad, refKey, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
 
-if (process.argv.includes('--help') || process.argv.includes('-h')) {
-  console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 15).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
-  process.exit(0);
-}
+// The usage: the comment block at the top of this file (--help prints it; a wrong flag prints it up to the "Writes" line).
+const HEADER = (() => {
+  const lines = fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1);
+  const end = lines.findIndex((l) => !l.startsWith('//'));
+  return lines.slice(0, end < 0 ? lines.length : end).map((l) => l.replace(/^\/\/ ?/, ''));
+})();
+const USAGE = HEADER.slice(0, Math.max(1, HEADER.findIndex((l) => l.startsWith('Writes')))).join('\n');
+if (process.argv.includes('--help') || process.argv.includes('-h')) { console.log(HEADER.join('\n')); process.exit(0); }
 const args = parseArgs(process.argv.slice(2), { booleans: VERIFY_BOOLEANS });
 {
-  const chk = checkVerifyArgs(args, { scenarios: scenarioNames(ROOT), milestones: milestoneIds(ROOT) });
+  const chk = checkVerifyArgs(args, { scenarios: scenarioNames(ROOT), milestones: milestoneIds(ROOT), usage: USAGE });
   if (chk.exit !== null) { console.log(chk.text); process.exit(chk.exit); }
 }
 const CFG = config();
@@ -329,10 +336,12 @@ async function main() {
   const BASE_URL = typeof args['base-url'] === 'string' ? String(args['base-url']).replace(/\/?$/, '/') : null;
   const steps = BASE_URL ? [] : mode === 'milestone' || args['no-checks'] ? ['build'] : ['typecheck', 'test', 'build'];
   if (args['no-build'] && steps.includes('build')) steps.splice(steps.indexOf('build'), 1);
+  // P2-304: typecheck and npm test once per code state (checkcache.mjs); every failing step is reported, the first one fails the run.
+  const { runChecks } = await import('./checkcache.mjs');
+  runChecks({ steps, force: !!args.checks, run: npmRun, report, commit: report.commit, timeoutFor: (s) => (s === 'test' ? { timeoutMs: 1200000 } : {}) });
   for (const s of steps) {
-    const r = npmRun(s, s === 'test' ? { timeoutMs: 1200000 } : {});
-    report.checks[s] = r;
-    console.log(`  ${s}: ${!r.ran ? 'skipped (' + r.tail + ')' : r.ok ? `ok (${Math.round(r.ms / 1000)} s)` : 'FAIL'}`);
+    const r = report.checks[s];
+    if (!r) continue;
     if (!r.ran && s === 'build') fail('package.json has no "build" script');
     if (r.ran && !r.ok) fail(`${s} failed:\n${r.tail}`);
   }
