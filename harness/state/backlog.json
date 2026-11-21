@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T15:47:30.968Z",
+  "updated": "2026-11-21T16:13:59.558Z",
   "phases": [
     {
       "id": "P0",
@@ -15006,6 +15006,181 @@
       "notes": [],
       "created": "2026-11-21T15:47:30.967Z",
       "type": "look"
+    },
+    {
+      "id": "P2-304",
+      "phase": "P2",
+      "title": "Test suite once per code state: verify.mjs caches a passing typecheck and npm test by its hash and skips them on a match",
+      "desc": "Process review 2026-11-21 (harness/reports/process/process_review_2026-11-21.md) section 3 change A, section 5 step 7; owner on the review's changes: \"Bro u can decide best I feel\" (decisions.md 2026-11-21). Today the builder, the snapshot and the verifier each run typecheck and npm test on the same code: 30 to 45 min per round. verify.mjs records a passing typecheck plus npm test run under the hash of TREE_HASH_PATHS (harness/bin/lib.mjs) and skips both on a later run with the same hash. A failed run is never cached. Harness tools only, no game code; it runs alone between golden street tasks (one builder at a time), right after P2-160. Until it lands, builders iterate with --only <names> --no-build --no-checks. Pillar: base task, it unblocks all three pillars (three lives, one city; filmi, never cheap; the city opens up).",
+      "accept": [
+        "verify.mjs writes a passing typecheck plus npm test run to harness/reports/checks/<hash>.json and, on a later run with the same hash, skips both and prints 'checks FRESH <hash> (passed <time>)'; a failed run is never written; --checks forces a run",
+        "Unit tests (vitest, a scratch HARNESS_ROOT with HARNESS_STATE=local) cover: a hit skips, an edit to a hashed path misses, a failed run is not cached, --checks forces, a wrong flag prints the usage and exits non-zero",
+        "Measured: two back to back runs of verify.mjs --only hooks_contract on one commit; the second spends under 60 s in checks (both timings in the report)",
+        "The --help line names the cache and --checks; docs/ARCHITECTURE.md, the READ_MAP area and one gotcha line in harness/state/knowledge/<area>.md say what was added",
+        "verify --quick green once at the end (summary line in the report); each line above names the test, command or file that proves it"
+      ],
+      "deps": [
+        "P2-160"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-21T16:13:59.555Z",
+      "model": "opus",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-305",
+      "phase": "P2",
+      "title": "Early look for the owner after P2-160: play copy, day shots of the golden views and a notice",
+      "desc": "Owner 2026-11-21 (decisions.md, process review section 4 and section 5 step 10): \"Yes, early look\". After P2-160 is verified and merged: node harness/bin/playcopy.mjs --verified; keep 3 or 4 day shots of the golden fixed views (keepshot.mjs, from P2-160's verified shots); node harness/bin/notice.mjs add with text like 'Early look: walk the golden street as it is (npm run play, start at the Red Fort crossing). Lighting, flicker and polish are still open. This is not the sign-off; tell us anything you would change.' Orchestrator work, no machine time; the next task starts at once. Pillar: filmi, never cheap.",
+      "accept": [
+        "A play copy of the verified main after P2-160 exists (playcopy.mjs --verified prints the commit)",
+        "A dashboard notice (notice.mjs add) points at the play command and 3 or 4 day shots of the golden fixed views, says lighting, flicker and polish are open and that it is not the sign-off, and that work goes on by default",
+        "No other task waits for the answer: his notes are recorded verbatim with task.mjs inbox-add and triaged as usual when they come",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence"
+      ],
+      "deps": [
+        "P2-160"
+      ],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "mentor",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-21T16:13:59.556Z",
+      "type": "owner"
+    },
+    {
+      "id": "P2-306",
+      "phase": "P2",
+      "title": "Snapshot reuses the builder's quick run: linked test inputs, score and state files out of the hash, snapshot before score commits",
+      "desc": "Process review 2026-11-21 section 3 change B, section 5 step 6; owner: \"Bro u can decide best I feel\". Today the verifier's snapshot cannot reuse the builder's quick: the snapshot lacks gitignored inputs the tests read, and score or rule commits made after the builder's run change the tree hash. (1) snapshot.mjs links the gitignored inputs the tests read (harness/reports/map/*.json, data/pilot*, data/ual) the way it provides tiles. (2) TREE_HASH_PATHS (harness/bin/lib.mjs) leaves out score and state files (reality_scores.json, rules.json, brief_digest.json, benchmark_complaints.json, the state fields of asset_library.json, by moving them to their own file or by hashing the file without them) and keeps every harness/data file that drives the game or the bake (dressing.json, zones). Bump TREE_RULE. (3) The docs say: snapshot the builder's commit before any score, rule or merge commit. Harness tools only; runs alone between golden tasks. Pillar: base task, it unblocks all three pillars (three lives, one city; filmi, never cheap; the city opens up).",
+      "accept": [
+        "npm test in a fresh snapshot (snapshot.mjs) passes the same tests as in the main checkout: pass and fail counts printed for both",
+        "Unit tests (vitest, scratch HARNESS_ROOT): a commit that changes only reality_scores.json or rules.json keeps the hash; an edit to dressing.json or zones changes it; TREE_RULE is bumped",
+        "freshreport.mjs --tree <main checkout> in a snapshot taken after a score commit prints FRESH for the builder's quick run (output in the report)",
+        "docs/ARCHITECTURE.md, the READ_MAP area and one gotcha line in harness/state/knowledge/<area>.md say what changed and the snapshot order",
+        "verify --quick green once at the end; each line above names the test, command or file that proves it",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-304"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-21T16:13:59.556Z",
+      "model": "opus",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-307",
+      "phase": "P2",
+      "title": "Golden street balance pass: the coupled counts of GOLDEN_STREET.md section 6 (people, props, parked vehicles) read once on the final bake and tuned once, before the judge",
+      "desc": "Process review 2026-11-21 section 3 change I and section 4 'New: balance pass'; owner: \"Bro u can decide best I feel\". Earlier golden tasks moved each other's counts and re-tuned them inside their own rounds. From now on a task that moves a neighbour's count by under 15 percent outside its range reports it and goes on; this task balances all of them once. Scope: the golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km) and the fixed views of GOLDEN_STREET.md section 7. Merge main first, bake once at the end. Also fix two golden view cameras so the counts read true: the pd01_stand fixed view sits inside a parked auto (from P2-294), golden_pd01_fortedge.js keeps a fixed height over the ground (from P2-300); and give chowk_to_fort's people count margin over its floor 30 (from the P2-299 note on P2-294). Rows 1, 2 and 15 belong to the judge and the gate: report, do not tune. Pillar: filmi, never cheap.",
+      "accept": [
+        "All 17 rows of GOLDEN_STREET.md section 6 read on the final bake in one table in the report: row, number, range, pass or fail, and the scenario or view that proves it; rows 3 to 14 and 16 to 17 inside their ranges, each tuned at most once here",
+        "pd01_stand's fixed view camera is out of the parked auto and golden_pd01_fortedge.js holds a fixed height over the ground (both re-shot and read); chowk_to_fort reads 33 or more people against its floor 30",
+        "golden_pd01_life, golden_pd01_views and golden_pd01_audit pass once each, driven with real inputs only (no position or flag writes); a fail that passes on one rerun is a noted flake; no new debug hook outside window.__game.debug (GAME_HOOKS unchanged)",
+        "Perf: frame p95 at the golden views no more than 0.5 ms over P2-163's numbers at the same views and light, load printed",
+        "The dressing and zone data unit tests (vitest) pass; verify --quick green once at the end; each line above names its scenario, test or view",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence"
+      ],
+      "deps": [
+        "#6"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-21T16:13:59.556Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-308",
+      "phase": "P2",
+      "title": "Golden street polish batch after the judge: the judge's findings plus the P2-300, P2-290, P2-294 and P2-293 lists",
+      "desc": "Process review 2026-11-21 section 3 change H and section 4; owner: \"Bro u can decide best I feel\". Four polish tasks (four verifier rounds and four PRs) become one batch with one verifier pass, after the P2-165 judge and with the judge's findings. If the judge does not name an item, it may wait for the owner's walk: then it stays a line here. Fault list: (a) every finding of the P2-165 judge report that was not a blocker; (b) from P2-300: Lal Mandir render varied by bay and height (soot, fade to the parapet), door boards with grain and hinge straps, the lodge wall base washed band over kit_stone at the plinth, the pink forecourt apron poking out at the fence plinth end (z -4250); (c) from P2-290: electric_pole (7.38: cross arm with three insulators and a cable bundle, a meter box with taped ends, more posters) and billboard_scaffold (7.25: a dated Delhi hoarding photo first, then a lit face or lamp glow at night) to 7.5, placed on the street only once they pass; (d) from P2-294: seats for the sit spots, people checked against the stand bay, parked rows, signal and rickshaw rank, Delhi sounds for the vendor calls, horns, bells, pigeons and dogs (placeholders until the owner's or Delhi recordings land, never waiting), the owner's 13 crowd models for the stand-in bodies (5.6 at 1.5 to 3 m) through bodies.json and crowd_build.mjs, the people tick at dusk inside the shared 1.0 ms agents line; (e) from P2-293: parked vehicles GPU cost to 0.4 ms (golden_pd01_vehicle_cost, start with the 25k triangle two-wheeler LOD0 under 12 m), small vehicles' red-jump habit 5 to 15 percent; (f) the leftovers P2-160, P2-301, P2-164 and the balance pass list at merge. If the list is more than one builder round, the orchestrator runs it as two builder runs on this task (props and buildings first; then people, sound and vehicles). At most 2 rounds, then merge what works and list the rest. Golden corridor only. Pillar: filmi, never cheap.",
+      "accept": [
+        "The report answers the fault list (a) to (f) item by item: fixed with its shot or number, or left with the reason and where it went",
+        "Close shots (1 to 3 m) beside a dated Delhi photo for each changed item, read against OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md; every changed prop kind has a library score of 7.5 or more from a critic, no line under 6 (never a self-score)",
+        "The judge's finding views (complaint views) are re-shot at the same camera and pass; the board views sit beside the signed target frames; walk shots of PD-01 pass the clone and support checks",
+        "Perf: golden_pd01_vehicle_cost at or under 0.4 ms and frame p95 of the golden views at or under 10 ms (fail 12) in a clean window, load printed",
+        "verify --quick green once at the end; each line above names the scenario, test, view or shot that proves it"
+      ],
+      "deps": [
+        "P2-165"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "polish",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-21T16:13:59.557Z",
+      "model": "opus",
+      "type": "look"
+    },
+    {
+      "id": "P2-309",
+      "phase": "P2",
+      "title": "Load-time and perf lines fail only when perfwindow.mjs says the machine is quiet; otherwise they warn as not judged",
+      "desc": "Process review 2026-11-21 section 3 change J, section 5 step 8; owner: \"Bro u can decide best I feel\". On 20 Nov four false fails came from the other project's load on the machine. The other project is not paused: perf waits for a quiet window instead. verify.mjs judges the load budget (over 10 s) and every perf_budgets.json line as fail only when perfwindow.mjs reports a clean window; in a loaded window it prints WARN with the load and 'not judged', and the report marks the line unjudged. The gate still needs clean numbers: task.mjs gate refuses a phase gate on an unjudged perf line. One quiet perf session measures the open perf lines together. Step 8 if needed: if P2-163 found its clean window and no load line false-failed since P2-160, skip this task with that note (task.mjs skip). Harness tools only; runs alone between golden tasks. Pillar: base task, it unblocks all three pillars (three lives, one city; filmi, never cheap; the city opens up).",
+      "accept": [
+        "verify.mjs: in a clean window a perf or load line over budget fails as before; in a loaded window it prints WARN with the load and 'not judged' and the report marks it unjudged; task.mjs gate refuses a gate with an unjudged perf line",
+        "perfwindow.mjs --session <scenarios> waits up to 60 min for a clean window (polling every 2 min), runs the named perf scenarios together and writes harness/reports/perf/session_<date>.json; with no clean window it records not judged and exits 0, never asking the owner to pause anything",
+        "Unit tests (vitest, scratch HARNESS_ROOT): clean fail stays fail, loaded fail turns warn, the gate refuses unjudged perf, the session gives up after its time; a wrong flag prints the usage and exits non-zero",
+        "The --help lines, docs/ARCHITECTURE.md, the READ_MAP area and one gotcha line in harness/state/knowledge/<area>.md say what changed",
+        "verify --quick green once at the end; each line above names the test, command or file that proves it"
+      ],
+      "deps": [
+        "P2-163"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-21T16:13:59.557Z",
+      "model": "opus",
+      "type": "tooling"
+    },
+    {
+      "id": "P3-042",
+      "phase": "P3",
+      "title": "Dzire body flicker inside the vehicle model (27 px in the golden views), at the vehicle intake finish once the owner's vehicles are final",
+      "desc": "Split from P2-301 by replan RP-59 (process review 2026-11-21 section 4; owner: \"Bro u can decide best I feel\"). The owner said on 19 Nov that the vehicle models are not final, and the judge marks vehicle model looks, flicker on the models included, as 'later' (P2-165). The dzire body shows 27 flipping px over the 10 golden views (P2-265 verifier; harness/reports/shimmer/report.json). Fix it at the cause in the vehicle intake finish (coplanar or overlapping body parts), for every car built from the same source, not by hiding it in one view. Held behind the golden street gate (DEFERRED.md row). Pillar: filmi, never cheap.",
+      "accept": [
+        "shimmer.mjs scan on the 10 golden views: the dzire body under 2 flipping px (was 27), the numbers before and after in the report (fails before the fix, passes after)",
+        "A driving shot and a parked shot of the dzire re-shot at the same cameras and read; no quick scenario regressed",
+        "The class (overlapping faces inside a vehicle body) is a rule row in harness/data/rules.json or a REALITY_MATCH.md line named in the report with the check that enforces it",
+        "npm test and verify --quick green once at the end; each line above names its scan, shot or test",
+        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence"
+      ],
+      "deps": [
+        "P2-165"
+      ],
+      "agent": "builder",
+      "priority": 4,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-21T16:13:59.557Z",
+      "model": "opus",
+      "type": "bug"
     }
   ]
 }

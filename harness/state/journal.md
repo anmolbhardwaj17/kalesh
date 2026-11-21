@@ -2430,3 +2430,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-21 21:24 mentor message mmwql8n2w handled (triage direction): Yes. One Fable run (budget 57 to 58) started as a read-only process review: causes ranked with evidence, what must not change for quality, a recommended setup with time saved and risk per change, a task scope check for the remaining golden street tasks, and a rollout list. Report at harness/reports/process/process_review_2026-11-21.md; Opus or Sonnet applies what you approve.
 - 2026-11-21 21:32 replan RP-59 from note mmwqlk02a: open
 - 2026-11-21 21:32 mentor message mmwqlk02a handled (triage direction): Applying all 8 review changes (quality bar, critic, judge, photos and eye-level shots unchanged), switching to the shorter golden plan, and an early look notice after P2-160 merges.
+- 2026-11-21 21:43 added 7 tasks: P2-304, P2-305, P2-306, P2-307, P2-308, P2-309, P3-042
