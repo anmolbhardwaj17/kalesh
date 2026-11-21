@@ -1175,22 +1175,22 @@
    "key": "pd01_fortside_to_market_day",
    "hour": 15,
    "pos": [
-    1342.1,
+    1340.6,
     0,
-    -4232.8
+    -4229.8
    ],
    "target": [
-    1302.3,
+    1300.8,
     0.5,
-    -4236.3
+    -4233.3
    ],
    "fov": null,
    "ground": true,
    "eyeH": 1.7,
    "player": [
-    1356.05,
+    1354.55,
     0,
-    -4231.57
+    -4228.57
    ],
    "settle": null,
    "coverage": false
@@ -1391,22 +1391,22 @@
    "key": "cov_pd01_fortside_to_market",
    "hour": 15,
    "pos": [
-    1342.1,
+    1340.6,
     0,
-    -4232.8
+    -4229.8
    ],
    "target": [
-    1302.25,
+    1300.75,
     0.5,
-    -4236.29
+    -4233.29
    ],
    "fov": null,
    "ground": true,
    "eyeH": 1.7,
    "player": [
-    1356.05,
+    1354.55,
     0,
-    -4231.58
+    -4228.58
    ],
    "settle": null,
    "coverage": true
@@ -2003,22 +2003,22 @@
    "key": "pd01_fortside_to_market_dusk",
    "hour": 19,
    "pos": [
-    1342.1,
+    1340.6,
     0,
-    -4232.8
+    -4229.8
    ],
    "target": [
-    1302.3,
+    1300.8,
     0.5,
-    -4236.3
+    -4233.3
    ],
    "fov": null,
    "ground": true,
    "eyeH": 1.7,
    "player": [
-    1356.05,
+    1354.55,
     0,
-    -4231.57
+    -4228.57
    ],
    "settle": null,
    "coverage": false
@@ -2566,22 +2566,22 @@
    "key": "pd01_fortside_to_market_night",
    "hour": 22,
    "pos": [
-    1342.1,
+    1340.6,
     0,
-    -4232.8
+    -4229.8
    ],
    "target": [
-    1302.3,
+    1300.8,
     0.5,
-    -4236.3
+    -4233.3
    ],
    "fov": null,
    "ground": true,
    "eyeH": 1.7,
    "player": [
-    1356.05,
+    1354.55,
     0,
-    -4231.57
+    -4228.57
    ],
    "settle": null,
    "coverage": false

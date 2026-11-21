@@ -167,6 +167,29 @@ func test_stylised_b_lean_path_for_the_performance_target() -> void:
 	t.ok(not p34._lean(), "--style-off=p34 measures the old setup")
 
 
+## P2-265: every soft filter draws its penumbra as a band of halftone dots (a few taps turned by a screen hash, no TAA
+## to average them); the sun's shadows are hard filtered on the default 4096 atlas (8192 cost 2.2 to 2.9 ms), set once.
+func test_stylised_b_sun_shadow_has_no_dithered_penumbra() -> void:
+	var SB: GDScript = load(DIR + "stylised_b.gd")
+	var root := Node3D.new()
+	tree.root.add_child(root)
+	var sun := DirectionalLight3D.new()
+	root.add_child(sun)
+	var st := _style("stylised_b", "afternoon")
+	st.setup_sun(sun)
+	t.ok(SB._shadow_q == RenderingServer.SHADOW_QUALITY_HARD, "the sun's shadow filter is hard (no rotated soft taps)")
+	t.ok(SB._shadow_atlas == SB.SHADOW_ATLAS, "the directional shadow atlas is %d" % SB.SHADOW_ATLAS)
+	t.near(sun.light_angular_distance, 0.0, 1e-6, "no PCSS (its blocker search is hashed too)")
+	t.near(sun.directional_shadow_split_1, 0.04, 1e-6, "the first split ends near (finer texels where the player looks)")
+	var low := _style("stylised_b", "afternoon")
+	low.set_off(PackedStringArray(["shadowlow", "atlas8k"]))
+	low.setup_sun(sun)
+	t.ok(SB._shadow_q == RenderingServer.SHADOW_QUALITY_SOFT_LOW, "--style-off=shadowlow puts the old Low filter back")
+	t.ok(SB._shadow_atlas == 8192, "--style-off=atlas8k the finer atlas")
+	st.setup_sun(sun)
+	root.free()
+
+
 # ---------------------------------------------------------------- realistic reference (P0-038)
 
 

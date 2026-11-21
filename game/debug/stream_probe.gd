@@ -179,6 +179,15 @@ func hook(a: Array) -> Dictionary:
 			return {"ok": true, "result": pr}
 		"layers":
 			return {"ok": true, "result": StreamLayers.apply(city, o)}
+		"shadow":
+			# P2-265: the sun's shadow filter and atlas for an in-session cost A/B ({quality: RenderingServer
+			# ShadowQuality, atlas: texels a side}; -1 or left out keeps it); through stylised_b's set-once guards
+			var SB: GDScript = load("res://render/styles/stylised_b.gd")
+			if o.has("quality") and int(o.quality) >= 0:
+				SB.set_shadow_quality(int(o.quality))
+			if o.has("atlas") and int(o.atlas) > 0:
+				SB.set_shadow_atlas(int(o.atlas))
+			return {"ok": true, "result": {"quality": SB._shadow_q, "atlas": SB._shadow_atlas}}
 		"lamps":
 			var lamps: Node = null
 			if get_tree().current_scene != null:
@@ -186,7 +195,7 @@ func hook(a: Array) -> Dictionary:
 			if lamps == null or not lamps.has_method("set_ab"):
 				return {"ok": false, "error": "stream(lamps): no street lamps in this scene (the stylised B look of the city makes them)"}
 			return {"ok": true, "result": lamps.set_ab(o)}
-	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, holes, precision, layers, lamps)" % cmd}
+	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, holes, precision, layers, lamps, shadow)" % cmd}
 
 
 # ---------------------------------------------------------------- the scripted drive

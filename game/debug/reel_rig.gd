@@ -309,7 +309,7 @@ func _apply_quality() -> void:
 	RenderingServer.positional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
 	RenderingServer.camera_attributes_set_dof_blur_quality(RenderingServer.DOF_BLUR_QUALITY_HIGH, true)
 	RenderingServer.camera_attributes_set_dof_blur_bokeh_shape(RenderingServer.DOF_BOKEH_CIRCLE)
-	RenderingServer.directional_shadow_atlas_set_size(8192, true)
+	load("res://render/styles/stylised_b.gd").set_shadow_atlas(8192)
 	_apply_sun()
 	_apply_haze()
 
