@@ -2455,3 +2455,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-21 21:46 [P2-163] edited: title, desc, accept
 - 2026-11-21 21:46 [P2-164] edited: desc+, accept
 - 2026-11-21 21:46 [P2-165] edited: desc+, accept+
+- 2026-11-21 21:46 [P2-103] partial closed: Bookkeeping close (replan RP-59, process review 2026-11-21 section 4): the follow-up chain ends in P2-104, which is done.
