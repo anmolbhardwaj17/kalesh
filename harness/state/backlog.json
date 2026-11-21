@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:17:05.850Z",
+  "updated": "2026-11-21T16:17:09.405Z",
   "phases": [
     {
       "id": "P0",
@@ -10345,7 +10345,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "partial",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-205: exit X2's marker in final_network.json sits 107 m off its listed spot, on the Bhogal road side instead of the Mathura Road booths; fix it with the exits.",
@@ -10359,10 +10359,13 @@
         "at": "2026-11-16T16:33:34.207Z",
         "reason": "Edges and barriers built and holding, lane joins fixed by rule, 0 bare stubs, grey drive ok; reach not yet equal to the design (car 27 pieces, auto 136, two-wheeler 49), auto-passable posts, A01 step and 34 unplaced closures left",
         "followup": "P2-218",
-        "lane": "map"
+        "lane": "map",
+        "closedAt": "2026-11-21T16:17:09.405Z",
+        "closeSummary": "Bookkeeping close (replan RP-59, process review 2026-11-21 section 4): the follow-up chain ends in P2-243, which is done."
       },
       "done": "2026-11-16T16:33:34.207Z",
-      "commit": "1e0abdd3"
+      "commit": "1e0abdd3",
+      "closed": "2026-11-21T16:17:09.405Z"
     },
     {
       "id": "P2-194",
