@@ -378,7 +378,7 @@ Build and prove both layers on the pilot centre (section 0.4) before scaling up:
 
 Signed with the architecture (TECH.md "Rendering of the city", budgets in `perf_budgets.json` blocks `systems` and `world`):
 - Generated buildings: unique shells merged per tile and material; repeated facade modules, props, trees, poles and parked vehicles as MultiMesh per module per 125 m cell. Draw calls grow with kits in view, not with buildings. GPU budget 2.0 ms (part of the 3.5 ms city line).
-- Street dressing, decals, signs and grime: 0.5 ms; decals only within 55 m, no shadows from small dressing.
+- Street dressing, decals, signs and grime: 0.5 ms; decals only within 55 m; every dressing kind casts a sun shadow at its near level (within about 30 m), only far levels drop it (owner 2026-11-21, rule lk_prop_near_shadow; replaces "no shadows from small dressing").
 - Landmarks: 0.5 ms; up to 8 parts of 25,000 triangles per hero, 3 LODs per part, one far silhouette under 2,000 triangles; at most 2 heroes at full detail in view.
 - Life (people, vendors, animals): skinned within 25 m (cap 40), vertex animation to 120 m, 120 people at release, 0.6 ms GPU.
 - One Texture2DArray and one trim and decal atlas per area kit, VRAM compressed (BPTC or S3TC and ASTC or ETC2, both sets), 60 MB per kit at most.

@@ -52,6 +52,7 @@ Every builder brief for a look task, every verifier and every look audit reads t
   - Golden hour is warm light on a neutral scene, not an orange frame; a dry road at night is matte, never a glossy sheet.
   - Far landmarks fade into the haze with the sky colour, never a dark blob on the horizon.
   - No z-fighting, overlapping decals or visible backing cards; no per-pixel speckle or dithered shadow edges.
+  - Every prop a player can walk up to casts a sun shadow at close range (within about 30 m): bollards, planters, jaali, saplings, bins, cones, barricades, carts, benches. A prop with no shadow looks pasted on (owner 2026-11-21, rule lk_prop_near_shadow).
   - Props sit at the detail floor of their neighbours: no toy-like carts, octagon wheels or box hedges.
   - Glow is soft and shaped by its source (no white ovals on facades); the same board never repeats on one corner; a flag is cloth moving in the wind.
 - Every new owner screenshot becomes a benchmark board view the same day (harness/data/benchmark_complaints.json, harness/design/BENCHMARK.md).
