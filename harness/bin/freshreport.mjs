@@ -7,10 +7,23 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { PATHS, ROOT, readJSON } from './lib.mjs';
 
+const USAGE = 'Usage: node harness/bin/freshreport.mjs [--mode all|quick] | --tree <main checkout>   (FRESH exit 0, STALE exit 1)';
+{
+  const a = process.argv.slice(2);
+  if (a.includes('--help') || a.includes('-h')) { console.log(USAGE); process.exit(0); }
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === '--tree' || a[i] === '--mode') { i++; continue; }
+    console.error(`freshreport: unknown argument ${a[i]}\n${USAGE}`); process.exit(2);
+  }
+  const mi = a.indexOf('--mode');
+  if (mi >= 0 && !['all', 'quick'].includes(a[mi + 1])) { console.error(`freshreport: --mode is all or quick\n${USAGE}`); process.exit(2); }
+}
+
 // --tree <checkout>: does <checkout> (the builder's main folder) have a passing quick or all run whose tree hash equals
 // this tree? Used by the verifier on the snapshot (owner, 2026-10-09). Prints FRESH or STALE like below.
 // The hash covers only lib.mjs TREE_HASH_PATHS (game and verify files), so state, docs and report commits and junk left
-// untracked in the snapshot do not count (P4-068).
+// untracked in the snapshot do not count (P4-068); nor do score, rule and ledger commits (lib.mjs TREE_SKIP and the state
+// fields of asset_library.json, TREE_STRIP; P2-306).
 if (process.argv.includes('--tree')) {
   const { treeHash, TREE_RULE } = await import('./lib.mjs');
   const from = path.resolve(process.argv[process.argv.indexOf('--tree') + 1] || ROOT);

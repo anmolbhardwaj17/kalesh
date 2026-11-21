@@ -197,13 +197,36 @@ export function withLock(fn) {
  * CLAUDE.md, .claude, assets_inbox, and junk a verifier leaves untracked in its snapshot) is left out of treeHash.
  * kit.config.json `treeHashPaths` replaces the list for a repo with another layout.
  */
-/** Bump when TREE_HASH_PATHS or the hash method changes: reports record it, so freshreport can say why an older run never matches. */
-export const TREE_RULE = 3;
+/** Bump when TREE_HASH_PATHS, TREE_SKIP, TREE_STRIP or the hash method changes: reports record it, so freshreport can say why an older run never matches. */
+export const TREE_RULE = 4;
 export const TREE_HASH_PATHS = [
   'src', 'public', 'index.html', 'package.json', 'package-lock.json', 'tsconfig.json', 'tsconfig.node.json',
   'vite.config.ts', 'vite.config.mts', 'vite.config.js', 'vitest.config.ts', 'vitest.config.mts', 'build',
   'harness/bin', 'harness/verify', 'harness/data', 'harness/look_proof/poses.json', 'game', 'tools',
 ];
+/**
+ * P2-306: score and state files under the hashed paths, left out of treeHash. Judges, critics, triage and the brief
+ * tools write them after a builder's quick run (a score, rule or ledger commit); the game and the bake never read them
+ * (the dressing reads reality_scores.json only when `npm run plots` runs, and its output in game/ is hashed). Exact
+ * paths (a folder: all of it): harness/data/areas/rules.json, the zoning rules, still counts. Every other harness/data
+ * file (dressing.json, zones.json, the fixtures, the areas) stays in. The checks hash (checkcache.mjs) adds them back,
+ * since tests read them.
+ */
+export const TREE_SKIP = ['harness/data/reality_scores.json', 'harness/data/rules.json', 'harness/data/brief_digest.json', 'harness/data/benchmark_complaints.json', 'harness/data/critic'];
+/** P2-306: the state fields of a kind in harness/data/asset_library.json (set from the scores by asset_library.mjs), and its date. */
+export function stripLibraryState(doc) {
+  const out = { ...doc };
+  delete out.generated;
+  out.kinds = (doc.kinds || []).map((k) => {
+    const kk = { ...k };
+    delete kk.score; delete kk.state; delete kk.stateReason;
+    if (kk.intake && typeof kk.intake === 'object') { kk.intake = { ...kk.intake }; delete kk.intake.state; delete kk.intake.stateReason; }
+    return kk;
+  });
+  return out;
+}
+/** P2-306: files hashed through a filter (path -> parsed JSON -> the JSON that counts). A file that does not parse is hashed as it is. */
+export const TREE_STRIP = { 'harness/data/asset_library.json': stripLibraryState };
 /** The hashed paths: kit.config.json `treeHashPaths`, else TREE_HASH_PATHS. */
 export function treeHashPaths() { const c = config().treeHashPaths; return Array.isArray(c) && c.length ? c : TREE_HASH_PATHS; }
 
@@ -211,15 +234,28 @@ export function treeHashPaths() { const c = config().treeHashPaths; return Array
  * Content hash of the TREE_HASH_PATHS part of the working tree as git would commit it (tracked plus untracked, ignored
  * files left out). A builder's uncommitted tree and the verify snapshot of the commit made from it give the same hash,
  * so the verifier can reuse the builder's quick run (owner, 2026-10-09). It starts from an empty index, so
- * nothing outside the allow list (state commits, docs, a snapshot's node_modules symlink, look proof junk) counts.
+ * nothing outside the allow list (state commits, docs, a snapshot's node_modules symlink, look proof junk) counts, and
+ * neither do the TREE_SKIP files or the TREE_STRIP state fields (P2-306: a score commit after the builder's run keeps it).
+ * full: true (the checks hash, P2-304) hashes TREE_SKIP and TREE_STRIP files whole, as the tests read them.
  */
-export function treeHash(root = ROOT, { files = null } = {}) {
+export function treeHash(root = ROOT, { files = null, full = false } = {}) {
   const idx = path.join(os.tmpdir(), `harness-tree-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.idx`);
   try {
     const env = { ...process.env, GIT_INDEX_FILE: idx };
     // git add fails on a pathspec that matches nothing, so pass only the ones present (a deleted path just drops out).
     const paths = treeHashPaths().filter((p) => fs.existsSync(path.join(root, p)));
-    if (paths.length) execFileSync('git', ['add', '-A', '--', ...paths], { cwd: root, env, stdio: 'ignore' });
+    const skip = full ? [] : TREE_SKIP.map((p) => `:(exclude,literal)${p}`);
+    if (paths.length) execFileSync('git', ['add', '-A', '--', ...paths, ...skip], { cwd: root, env, stdio: 'ignore' });
+    if (!full) {
+      for (const [rel, strip] of Object.entries(TREE_STRIP)) {
+        const f = path.join(root, rel);
+        if (!fs.existsSync(f) || !paths.some((p) => rel === p || rel.startsWith(`${p}/`))) continue;
+        let text;
+        try { text = JSON.stringify(strip(JSON.parse(fs.readFileSync(f, 'utf8')))); } catch { continue; } // not JSON: hashed as it is
+        const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd: root, env, input: text, encoding: 'utf8' }).trim();
+        execFileSync('git', ['update-index', '--add', '--cacheinfo', `100644,${blob},${rel}`], { cwd: root, env, stdio: 'ignore' });
+      }
+    }
     // files (P2-304, the checks cache): extra single files (relative to root) hashed with the paths, taken literally.
     const extra = (files || []).filter((f) => fs.existsSync(path.join(root, f)));
     if (extra.length) execFileSync('git', ['--literal-pathspecs', 'add', '-f', '--pathspec-from-file=-', '--pathspec-file-nul'], { cwd: root, env, input: extra.join('\0'), stdio: ['pipe', 'ignore', 'ignore'] });
