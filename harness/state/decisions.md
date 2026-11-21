@@ -1742,3 +1742,21 @@ By: orchestrator decision, applied by builder P2-299.
 Decision: each dressing level's MultiMesh sets custom_aabb to the box of the cells it draws (game/world/systems/dressing.gd drawn_box). No prop is removed, no level end moved and no material changed, so the golden dressing counts and the look stay as they are. The budget line stays 0.5 ms.
 Why: the per kind profile (scenario city_dressing_kinds) found the cost spread thin (octagonal bollards 0.16 ms, planters 0.10, the rest under 0.03 each) and about 191 dressing draw calls in the Chowk view where only about 116 had a prop in it: the engine's box of a MultiMesh spans its unused zero rows at the tile corner, so every tile's level node stayed in view. With the drawn box: 121 calls and 0.429 ms (clean, load 2.3) against 0.544 ms before (clean, load 5.4).
 By: builder P2-296.
+
+## 2026-11-21: Golden street props at blueprint points and planted beds, laid by the plot pass (P2-160)
+Decision: the things the blueprint pins to one place (the police booth on the median's north nose, barricades and cones by it, a barricade and two heritage lamps at the Chowk mouth, the DTC shelter, the subway signs, the loading zone sign, the P boards, the four-script road sign, the forecourt's benches, bins, boards, security line barricades and handcarts) are `points` of harness/data/dressing.json: each stands at the nearest place within a few metres of its blueprint point where the dressing's ground rules let it (dressing.ts layPoints). The Chowk median's planted beds (blueprint plot C3, 4 to 5 per 100 m) are `beds`: a stadium of cc_median_fence bays round veg_median_shrub plants, 5.5 to 7 m by 1.8 to 2.2 m, laid on the planter strip before the recipes (dressing.ts layBeds), in the golden Chowk and the rest of the Chowk (cc_main). Both take their ground before the recipes, so jaali screens, planters and bollards keep off them. The fort ring's road_sign recipe is dropped: the two subway signs of F1 are its signs. Market handcarts come from per100_add (3 per 100 m, GOLDEN_STREET row 8).
+Why: a recipe draws places by seed along edges; a booth on a median nose or a shelter north of the stand is one place, and the blueprint names it. The beds are 5.5 to 7 m, not the blueprint's 20 m, so the fence metres (60 to 80 per 100 m) and the beds (4 to 5 per 100 m) of the same blueprint both hold: 20 m beds at 4.5 per 100 m would need 180 m of fence.
+By: builder P2-160.
+
+## 2026-11-21: An asset library kind's state reads the model its intake passed (P2-160)
+Decision: asset_library_lib.mjs deriveState takes the intake's source and measurement when the catalog entry has none of its own. After a sync, 25 kinds read approved (intake passed and a critic score at the bar), among them the golden street kinds; they all read placeholder before, so "0 placeholders" could never be shown.
+Why: the intake (P2-150) records the model the game draws under `intake`; the state rule only looked at the catalog's own `source` and `measured`, which stay empty for code kinds.
+By: builder P2-160.
+
+## 2026-11-21: The DTC shelter of plot F1 stands at the forecourt's road edge, not north of the stand (P2-160)
+Decision: the one bus shelter of the golden street stands on the Lahori Gate forecourt's paving at its road edge (game km about 0.729, 4.78), facing the southbound carriageway, instead of at the blueprint's y 4.705.
+Why: at y 4.705 the east walk is 2 m wide (signed map) with the Lal Qila ground's fence at its back (P2-275, P2-298); a DTC shelter is 2.4 m deep, so it either blocks the walk, stands in the kerb lane or stands behind the fence where nobody can reach it (the first plot pass put it there). The forecourt edge is open paving by the same carriageway, 75 m north.
+By: builder P2-160.
+
+## 2026-11-21: one builder at a time (mode switch)
+Anmol: "bro from now on, only use one builder at a time". TWO BUILDERS PLUS ONE VERIFIER is off; ONE BUILDER PLUS ONE VERIFIER is on (CLAUDE.md Modes). Anmol then: "after u finish these currently running one": the two running builders (P2-160 main, P2-265 lane2) finish; from the next task on, one builder at a time. Light slot unchanged.
