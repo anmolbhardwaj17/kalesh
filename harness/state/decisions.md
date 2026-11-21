@@ -1773,3 +1773,6 @@ By: builder P2-160.
 
 ## 2026-11-21: Fable process review (owner)
 Anmol asked for a separate Fable agent to find why the loop slowed (tasks done per day 15 to 33 until 18 Nov, then 8, 7, 3) and suggest a setup that keeps quality and moves forward, including task scope. Fable budget 57 -> 58 (one run, his words). The run is read-only: it writes harness/reports/process/process_review_2026-11-21.md; Opus or Sonnet applies what Anmol approves.
+
+## 2026-11-21: Fable process review applied (owner)
+Anmol on the review's changes: "Bro u can decide best I feel"; on the shorter golden plan: "Yes, switch (Recommended)"; on an early look: "Yes, early look". Decision: apply all 8 changes of harness/reports/process/process_review_2026-11-21.md section 3 (the bars, critic, judge, Delhi photos, eye-level shots, M2 budgets and real-regression blocks stay). Rollout: planner REPLAN for the task plan (section 4) now in the light slot; Sonnet light slot for agent instructions, acceptance cut, reading cut and project-rule edits; Opus builder tasks, one at a time between golden tasks, for snapshot and hash, tests once per tree (first), and clean-window perf. The other project on this Mac is not paused; perf waits for a quiet window instead. Early look notice after P2-160 merges. Fresh orchestrator session at the P2-160 boundary (log 39 MB).
