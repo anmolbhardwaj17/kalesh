@@ -10,9 +10,11 @@ import { CL_BUILDING, CL_OPEN, CL_ROAD, CL_WALK, cellOf, distanceField, makeGrid
 import { boundaryRuns } from './edges.ts';
 import type { DressInput, Plan as PlotPlan, Rules } from './plan.ts';
 import { makePlan } from './plan.ts';
-import { derow } from './place_recipes.ts';
+import { auditPlaced, derow, detwin } from './place_recipes.ts';
 import type { DressData, Edge } from '../bake/areas/dressing.ts';
 import { checkDressing, layEntry, layPlans, metric, planOf, recipeOf, religiousOutside, rng } from '../bake/areas/dressing.ts';
+import { dirOf, layBeds, layPoints } from '../bake/areas/dressing_fixed.ts';
+import type { BedSpec, FitFn, PointEntry, Try } from '../bake/areas/dressing.ts';
 // @ts-expect-error a plain .mjs module without types
 import { blueprintPer100, hull, pieces, placeable } from './dress_input.mjs';
 // @ts-expect-error a plain .mjs module without types
@@ -144,6 +146,9 @@ describe('the 500 m fixture street', () => {
       }
     }
     expect({ lane, crossing, jn, doorway, off }).toEqual({ lane: 0, crossing: 0, jn: 0, doorway: 0, off: 0 });
+    // and the pass's own audit of its final placements says the same (the report the golden street reads, P2-160)
+    const au = plan.dressAudit?.fixture;
+    expect(au && { lane: au.lane, crossing: au.crossing, junction: au.junction, doorway: au.doorway }).toEqual({ lane: 0, crossing: 0, junction: 0, doorway: 0 });
   });
 
   it('draws spacing and turn inside the recipe range: no fixed step, no repeated turn (criterion 8)', () => {
@@ -286,5 +291,97 @@ describe('the engine', () => {
     const rows = metric([{ area: 'a', recipe: 'x', lengthM: 500, entries: [{ cls: 'barricades', e: { kind: 'traffic_cone', edges: ['foot:road'], out: [0.3, 0.5] }, per100: 20 }] }], made);
     expect(rows[0]!.per100).toBeCloseTo((made.length * 100) / 500, 5);
     expect(rows[0]!.ok).toBe(Math.abs(rows[0]!.per100 / 20 - 1) <= 0.15);
+  });
+});
+
+describe('the golden street: blueprint points and planted beds (P2-160)', () => {
+  /** A fit on a 4 m walk strip (z 0 to 4) with a taken box: the ground rule of the pass, simplified. */
+  const strip = (taken: [number, number, number, number][] = []): FitFn => {
+    const own: Try[] = [];
+    return (t: Try, take = true) => {
+      for (const [u, v] of [[1, 1], [1, -1], [-1, 1], [-1, -1], [0, 0]] as const) {
+        const x = t.x + t.fx * t.hu * u - t.fz * t.hv * v;
+        const z = t.z + t.fz * t.hu * u + t.fx * t.hv * v;
+        if (z < 0 || z > 4) return false;
+        if (taken.some(([x0, z0, x1, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1)) return false;
+        if (own.some((q) => Math.abs(x - q.x) < q.hv + 0.05 && Math.abs(z - q.z) < q.hu + 0.05)) return false;
+      }
+      if (take) own.push(t);
+      return true;
+    };
+  };
+
+  it('places each point at the nearest place that fits, facing its heading, and members along its line', () => {
+    const pts: PointEntry[] = [
+      { id: 'booth', kind: 'police_booth', area: 'x', at: [10, 1.0], set: ['foot'], head: 0, r: 2.5 },
+      { id: 'cones', kind: 'traffic_cone', area: 'x', at: [20, 2], set: ['foot'], n: 4, along: 90, step: [1.0, 1.4], r: 0.9 },
+    ];
+    const out = layPoints(pts, DATA, strip([[9, 0, 11, 0.5]]), 5);
+    const booth = out.find((p) => p.k === 'police_booth')!;
+    // pushed off the taken box and onto the strip, as near its point as it fits
+    expect(booth).toBeDefined();
+    expect(Math.hypot(booth.x - 10, booth.z - 1)).toBeLessThanOrEqual(2.5);
+    expect(booth.z - DATA.kinds.police_booth!.half[0]).toBeGreaterThanOrEqual(0.5 - 1e-6);
+    // the front faces north: yaw 0 (the kind's front is -Z)
+    expect(Math.abs(booth.yaw)).toBeLessThan(1e-9);
+    const cones = out.filter((p) => p.k === 'traffic_cone').sort((a, b) => a.x - b.x);
+    expect(cones.length).toBe(4);
+    for (let i = 1; i < cones.length; i++) expect(cones[i]!.x - cones[i - 1]!.x).toBeGreaterThan(0.3);
+    expect(out.every((p) => p.area === 'x' && String(p.edge).endsWith(':point'))).toBe(true);
+    expect(dirOf(90)[0]).toBeCloseTo(1, 9);
+    expect(dirOf(0)[1]).toBeCloseTo(-1, 9);
+  });
+
+  it('lays the beds on the strip: a closed ring of fence bays round plants, the count asked, no two beds overlapping', () => {
+    const spec: BedSpec = { fence: 'cc_median_fence', plant: 'veg_median_shrub', edges: ['foot:road'], per100: 4.5, length: [5.5, 7], width: [1.8, 2.2], margin: 0.8, bay: 1.5, per_m2: 1.4, plantInset: 0.45, plantScale: [0.8, 1.05] };
+    // the strip's road edge runs east along z 4 (the walk inward is -z)
+    const edges: Edge[] = [{ kind: 'foot:road', pts: [[100, 4], [0, 4]], area: 'r' }];
+    const fit = strip();
+    const beds = layBeds(spec, edges, 5, DATA, fit, () => 4, 2);
+    expect(beds.length).toBe(5);
+    for (const b of beds) {
+      const fence = b.items.filter((p) => p.k === 'cc_median_fence');
+      const plants = b.items.filter((p) => p.k === 'veg_median_shrub');
+      // every bay about a bay long (scale near 1), the ring about 14 to 18 m round
+      expect(fence.every((p) => p.s > 0.8 && p.s < 1.2)).toBe(true);
+      expect(b.fenceM).toBeGreaterThan(12);
+      expect(b.fenceM).toBeLessThan(19);
+      expect(plants.length).toBeGreaterThan(4);
+      // the plants stand inside the bed's footprint, the fence on it, all on the strip
+      for (const p of [...fence, ...plants]) {
+        expect(p.z).toBeGreaterThan(0.5);
+        expect(p.z).toBeLessThan(3.5);
+        expect(Math.abs(p.x - b.t.x)).toBeLessThanOrEqual(b.t.hv + 1e-6);
+      }
+    }
+    for (let i = 0; i < beds.length; i++) for (let j = i + 1; j < beds.length; j++) expect(Math.abs(beds[i]!.t.x - beds[j]!.t.x)).toBeGreaterThan(beds[i]!.t.hv + beds[j]!.t.hv);
+    // fence metres per 100 m of street and beds per 100 m inside the blueprint's ranges (60 to 80, 4 to 5)
+    const per100 = beds.reduce((s, b) => s + b.fenceM, 0);
+    expect(per100).toBeGreaterThanOrEqual(60);
+    expect(per100).toBeLessThanOrEqual(90);
+  });
+
+  it('audits the final placements: a prop in a lane, on a crossing or in a doorway is counted', () => {
+    const placed = [
+      { k: 'traffic_cone', x: 5, z: 2, yaw: 0, s: 1, area: 'a', cls: 'c' },
+      { k: 'traffic_cone', x: 5, z: 9, yaw: 0, s: 1, area: 'a', cls: 'c' },
+      { k: 'plot_bench', x: 50, z: 2, yaw: 0, s: 1, area: 'b', cls: 'c' },
+    ];
+    const a = auditPlaced(placed, DATA, (_x, z) => z > 4, (x) => (x > 45 && x < 55 ? 3 : 0));
+    expect(a.a).toEqual({ n: 2, lane: 1, crossing: 0, junction: 0, doorway: 0, view: 0 });
+    expect(a.b!.doorway).toBe(1);
+  });
+});
+
+describe('de-twin (P2-160)', () => {
+  it('turns round kinds so no two of a kind near each other share their size and turn', () => {
+    const r = rng(4);
+    const placed = Array.from({ length: 120 }, (_, i) => ({ k: 'bollard_striped', x: (i % 40) * 2, z: Math.floor(i / 40) * 3, yaw: Math.floor(r() * 6) * 0.5, s: 0.95 + Math.floor(r() * 2) * 0.03, area: 'a', cls: 'c' }));
+    const before = cloneCheck(placed.map((p, i) => ({ id: `b${i}`, cls: 'prop', kind: p.k, mesh: 'lib:b', x: p.x, y: 0, z: p.z, yaw: p.yaw, h: 1, scale: p.s, spread: null, front: true })), { cam: [40, 40, -60], target: [40, 0, 3], d: 60 });
+    expect(before.clone.ok).toBe(false);
+    expect(detwin(placed, DATA, 1)).toBeGreaterThan(50);
+    const after = cloneCheck(placed.map((p, i) => ({ id: `b${i}`, cls: 'prop', kind: p.k, mesh: 'lib:b', x: p.x, y: 0, z: p.z, yaw: p.yaw, h: 1, scale: p.s, spread: null, front: true })), { cam: [40, 40, -60], target: [40, 0, 3], d: 60 });
+    expect(after.clone.ok).toBe(true);
+    expect(placed.every((p) => p.s >= 0.84 && p.s <= 1.16)).toBe(true);
   });
 });

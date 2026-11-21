@@ -6,8 +6,9 @@
 ## hook can hide `Dress*` for the cost A/B). The level is chosen per CELL_M cell of the tile by the camera's distance to
 ## the cell's props (`tick`, round 2 of P2-013): a MultiMesh's own visibility range is measured to the middle of the
 ## whole tile's props of that kind, which drew a stall at 2 m with its far level. Each level is culled by the box of
-## its drawn cells (`drawn_box`, P2-296), never the engine's box of the whole buffer. Small
-## dressing casts no sun shadow (DELHI_WORLD.md 5): only the kinds in SHADOW_KINDS cast, and only their nearest level.
+## its drawn cells (`drawn_box`, P2-296), never the engine's box of the whole buffer. Every kind's nearest level casts
+## the sun's shadow (owner 2026-11-21, rule lk_prop_near_shadow, DELHI_WORLD.md 5: a planter, bollard or jaali a player
+## walks up to is grounded by its shadow); its far levels never do (P2-160).
 ## The props are solid: one static body a tile, the kind's shape per instance (layer 1, the world). At night the lamp
 ## lenses glow (prop_library.gd set_night) and the nearest lamp and stall heads get a real light (LIGHTS of the kind,
 ## at most MAX_LIGHTS within LIGHT_M of the camera): every glow has its pool. The life points of the file are data for
@@ -16,9 +17,10 @@ extends RefCounted
 
 const PropLib := preload("res://world/props/prop_library.gd")
 const Kinds := preload("res://world/props/prop_kinds.gd")
-## Kinds big enough that their shadow reads (a kiosk, a stall roof, a shelter): the nearest level casts.
-const SHADOW_KINDS := ["cc_kiosk_sandstone", "stall_tarp", "tea_stall", "bus_stop", "police_booth", "cc_lamp_heritage"]
 const NODES_PER_STEP := 4
+## Metres from the camera within which a prop casts the sun's shadow (rule lk_prop_near_shadow): a kind whose nearest
+## level ends nearer than this casts from its second level too.
+const NEAR_SHADOW_M := 30.0
 ## Level bands: cells of CELL_M m, chosen again when the camera has moved REBAND_M (TILES_PER_TICK tiles a frame), with
 ## HYST_M of hysteresis at a level's end. A cell past its kind's last level end draws nothing.
 const CELL_M := 8.0
@@ -211,7 +213,13 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		# the level is chosen per cell (tick); the node only stops past the tile's reach of its kind's last level
 		mi.visibility_range_end = float(ends[ends.size() - 1]) + 180.0
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
-		var cast := lod == 0 and str(g.kind) in SHADOW_KINDS
+		# the nearest level casts (every kind: rule lk_prop_near_shadow), unless the kind's own SHADOW says its near
+		# level never does; the far levels never cast
+		var sh: Array = kd.get("shadow", [true])
+		# a level casts when it begins inside NEAR_SHADOW_M (and a cell more: a level is chosen per CELL_M cell, so a
+		# prop at the edge of a nearer cell can draw with the next level)
+		var begin := 0.0 if lod == 0 else float(ends[lod - 1]) * LEVEL_SCALE
+		var cast := begin < NEAR_SHADOW_M + CELL_M and (sh.is_empty() or bool(sh[0]))
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.set_meta("prop_kind", g.kind)
 		root.add_child(mi)
@@ -371,8 +379,10 @@ func _band_part(part: Dictionary, cam: Vector3) -> void:
 					want = lod
 					break
 			var cur := bands[k]
-			if cur < 254 and want != cur:
-				# hysteresis: a cell keeps its level within HYST_M past the end between the two
+			if cur < 254 and want != cur and absi(int(want) - int(cur)) == 1:
+				# hysteresis: a cell keeps its level within HYST_M past the end between the two (only between neighbouring
+				# levels: after a jump of the camera a cell two levels off takes its level at once; P2-160 found a planter
+				# 19 m away still drawn with its far level after a teleport)
 				var edge := ends[mini(want, cur)] if mini(want, cur) < ends.size() else INF
 				if absf(d - edge) < HYST_M:
 					want = cur
@@ -503,4 +513,37 @@ func info() -> Dictionary:
 			for mi: Variant in g.get("mis", []):
 				if mi != null and is_instance_valid(mi) and (mi as MultiMeshInstance3D).multimesh != null:
 					drawn_nodes += 1
-	return {"tiles": live, "props": props, "life": life, "lifeKinds": _life_kinds, "nodes": nodes, "drawnNodes": drawn_nodes, "bodies": bodies, "kinds": kinds.size(), "lights": lit, "bakeHash": bake_hash, "drawnByLod": drawn, "bandPasses": _band_passes}
+	var shade := near_shadow()
+	return {"tiles": live, "props": props, "life": life, "lifeKinds": _life_kinds, "nodes": nodes, "drawnNodes": drawn_nodes, "bodies": bodies, "kinds": kinds.size(), "lights": lit, "bakeHash": bake_hash, "drawnByLod": drawn, "bandPasses": _band_passes,
+		"nearCast": shade.cast, "nearNoShadow": shade.none, "nearNoShadowKinds": shade.kinds}
+
+
+## The check of rule lk_prop_near_shadow (P2-302): the props drawn within NEAR_SHADOW_M of the camera, how many by a level
+## that casts the sun's shadow and how many by one that does not (0 allowed), with the kinds of the latter.
+func near_shadow() -> Dictionary:
+	var out := {"cast": 0, "none": 0, "kinds": {}}
+	var cam := root.get_viewport().get_camera_3d() if root.is_inside_tree() else null
+	if cam == null:
+		return out
+	var at := cam.global_position
+	for key: Vector2i in _banded:
+		var part: Dictionary = _banded[key]
+		var origin: Vector3 = part.get("origin", Vector3.ZERO)
+		for g: Dictionary in part.banded:
+			var mis: Array = g.get("mis", [])
+			for lod in mini((g.mms as Array).size(), mis.size()):
+				var mm := g.mms[lod] as MultiMesh
+				var mi: Variant = mis[lod]
+				if mm == null or mi == null or not is_instance_valid(mi):
+					continue
+				var casts := (mi as MultiMeshInstance3D).cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				for i in mm.visible_instance_count:
+					if (origin + mm.get_instance_transform(i).origin).distance_to(at) > NEAR_SHADOW_M:
+						continue
+					if casts:
+						out.cast += 1
+					else:
+						out.none += 1
+						var kk := "%s@lod%d" % [g.kind, lod]
+						out.kinds[kk] = int(out.kinds.get(kk, 0)) + 1
+	return out

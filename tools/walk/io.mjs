@@ -20,6 +20,8 @@ export function readTile(buf) {
   return { origin: head.origin, meshes };
 }
 
+/** Parametric kinds the dressing lays as runs of bays (asset library class parametric): left out of the clone check. */
+export const RUN_KINDS = new Set(['cc_median_fence', 'kit_cables', 'wall_railing']);
 const VEHICLES = new Set(['hatch', 'sedan', 'suv', 'van', 'taxi', 'auto', 'erick', 'scooter', 'moto', 'bus', 'truck', 'tempo', 'cycle_rick', 'police_van']);
 const readJ = (f, d = null) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 
@@ -91,6 +93,8 @@ export function loadPlacements(gameDir, rect, { origins = {}, size = 250, margin
       const x = ox + d[1], z = oz + d[3];
       if (!inside(x, z)) return;
       const kind = String(d[0]);
+      // a bay of a run (a fence round a bed, a cable span) is a piece of one fence, not a prop of its own (P2-160)
+      if (RUN_KINDS.has(kind)) return;
       items.push({ id: `d:${id}:${k}`, cls: 'prop', kind, mesh: `lib:${kind}`, x, y: oy + d[2], z, yaw: d[4], h: 1.0, scale: Number(d[5] ?? 1), spread: null, front: true });
     });
   }

@@ -10,10 +10,10 @@
   "files": [
     "game/assets/library/stall_tarp/stall_tarp.glb"
   ],
-  "sha256": "d4879ef9913ecfb2e66d373a17c66084962ba60d866c48689c5d1c9403d5413f",
+  "sha256": "032f869c3a4a5d9395825566356e3f200c0ad5145d96ada3ce034dc109d1308d",
   "measured": {
     "tris": [
-      1973,
+      1961,
       340,
       86
     ],
@@ -21,12 +21,13 @@
     "materials": [
       "wood_plank",
       "plastic_moulded",
+      "metal_galvanised",
       "concrete_precast",
       "emit_lamp_head"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-19T22:27:25.990Z",
+  "date": "2026-11-20T22:13:36.373Z",
   "report": "harness/reports/intake/stall_tarp.json"
 }

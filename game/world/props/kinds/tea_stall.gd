@@ -21,7 +21,12 @@ const OPTS := {
 	"kit_glass": {"wear": 0.4},
 	"plastic_moulded": {"wear": 0.4, "contact": 0},
 	"print_sign": {"wear": 0.65, "fade": 0.4, "sheen": 0.4, "tone2": Color("#8b8276")},
+	"emit_lamp_head": {"body": Color("#e9e4d6")},
 }
+## (P2-160) The bare bulb over the counter, hung on its flex from a rod bent forward off the board's west pipe: lit at
+## night (dressing.gd gives the nearest heads a real light), the glow every chai stall has after dark.
+const LIGHTS := [Vector3(-0.9, 1.72, 0.02)]
+const LIGHT := {"energy": 1.0, "range": 5.0}
 const COLLISION := {"shape": "box", "size": [3.0, 1.0, 0.8], "centre": [0.17, 0.5, 0.0]}
 const BAKE := {"lods": [0], "texel": 0.02, "scale": [3], "cage": 0.01, "ao": 0.2, "height": 0.004, "crease": 40, "ground": true}
 const IMAGES := {"print_sign": "tea_stall_board.png"}
@@ -53,7 +58,28 @@ static func _draw(m: PM, lod: int) -> PM:
 		_stove(m, lod)
 	if lod == 0:
 		_wares(m)
+	if lod < 2:
+		_bulb(m, lod)
 	return m
+
+
+## (P2-160) The rod off the west pipe's top, bent forward over the counter, the flex down from it and the bulb in its
+## holder; the flex runs back along the rod and down the pipe.
+static func _bulb(m: PM, lod: int) -> void:
+	var c: Vector3 = LIGHTS[0]
+	var top := Vector3(CX0 + 0.1, 1.98, CD - 0.03)
+	m.use("metal_painted", BLACK)
+	m.tube(PackedVector3Array([top, top + Vector3(0.0, 0.06, -0.08), Vector3(c.x, 2.04, c.z + 0.04), Vector3(c.x, 2.0, c.z)]), 0.008, 4 if lod == 0 else 3, false)
+	if lod == 0:
+		m.use("plastic_moulded", Color("#222222"))
+		m.tube(PackedVector3Array([Vector3(c.x, 2.0, c.z), Vector3(c.x + 0.006, 1.88, c.z), Vector3(c.x, c.y + 0.11, c.z)]), 0.0028, 3, false)
+		m.push(Transform3D(Basis.IDENTITY, c + Vector3(0.0, 0.055, 0.0)))
+		m.prism(6, 0.016, 0.016, 0.0, 0.05, 0.0, true)
+		m.pop()
+	m.use("emit_lamp_head")
+	m.push(Transform3D(Basis.IDENTITY, c))
+	m.lathe(PackedVector2Array([Vector2(0.0, -0.035), Vector2(0.025, -0.02), Vector2(0.03, 0.005), Vector2(0.014, 0.04), Vector2(0.014, 0.06)]), 8 if lod == 0 else 5, true)
+	m.pop()
 
 
 static func _counter(m: PM, lod: int) -> void:

@@ -16,6 +16,8 @@ import type { DressData, Edge, FitFn, Placement, Try } from '../bake/areas/dress
 // @ts-ignore a plain .mjs module: typed under the tools config (allowJs), untyped under the root one
 import { findPatterns } from '../walk/walk.mjs';
 import { layPlans, lifePoints, metric, religiousOutside, streetLength } from '../bake/areas/dressing.ts';
+import { layBeds, layPoints } from '../bake/areas/dressing_fixed.ts';
+import type { Bed } from '../bake/areas/dressing_fixed.ts';
 
 /** A dressing footprint keeps this clear of a car lane's edge (m): the lane's edge is the kerb line. */
 export const DRESS_LANE_CLEAR = 0.05;
@@ -65,6 +67,126 @@ export function derow(placed: Placement[], data: DressData, tileM: number): Set<
       // a find shorter than DEROW_EVERY loses its middle member
       for (const f of finds) if (f.ids.length < DEROW_EVERY) out.add(live[f.ids[f.ids.length >> 1] as number] as Placement);
       live = live.filter((p) => !out.has(p));
+    }
+  }
+  return out;
+}
+
+/** Metres round a prop in which no other of its kind may be its twin (the walk shots' 60 m pose counts props to 160 m). */
+export const DETWIN_M = 150;
+/** Turn steps for a round kind (9 degrees: more than the clone check's 8 apart) and the absolute size steps (each 6.5
+ * percent over the one before: more than its 6). */
+const DETWIN_YAWS = 40;
+const DETWIN_SCALES = [0.84, 0.895, 0.953, 1.015, 1.081, 1.151];
+/** A kind with a front may turn at most this far off its laid turn (radians, 9 degrees) and change size by at most 8
+ * percent: it keeps facing its street. */
+const DETWIN_FRONT_TURN = (9 * Math.PI) / 180;
+const DETWIN_FRONT_SIZE = 0.08;
+
+/**
+ * Gives every placement a turn and size that no other of its kind within DETWIN_M shares (the clone check's twin: one
+ * mesh, the size within 6 percent and the turn within 8 degrees): a round kind (`sym`) any of DETWIN_YAWS turns and any
+ * size step, a kind with a front its own turn or 9 degrees either side and the size steps within 8 percent of its own.
+ * Laid in a space-filling order (neighbours along a street get different slots); a kind that carries another or stands
+ * on one keeps its own. Returns how many changed.
+ */
+export function detwin(placed: Placement[], data: DressData, _seed: number, fits: (p: Placement) => boolean = () => true): number {
+  const carried = new Set(Object.values(data.kinds).map((k) => k.on).filter((k): k is string => !!k));
+  const step = (Math.PI * 2) / DETWIN_YAWS;
+  const near = new Map<string, Placement[]>();
+  const key = (k: string, i: number, j: number): string => `${k}|${i},${j}`;
+  const C = DETWIN_M;
+  let changed = 0;
+  const list = placed.filter((p) => data.kinds[p.k] && !data.kinds[p.k]?.on && !carried.has(p.k) && !RUN_KINDS.has(p.k));
+  // a Morton order of 8 m cells: items close along a street come one after another
+  const morton = (p: Placement): number => {
+    const x = Math.max(0, Math.floor(p.x / 8) + 4096);
+    const z = Math.max(0, Math.floor(p.z / 8) + 4096);
+    let m = 0;
+    for (let b = 0; b < 13; b++) m += (((x >> b) & 1) << (2 * b)) + (((z >> b) & 1) << (2 * b + 1));
+    return m;
+  };
+  list.sort((a, b) => morton(a) - morton(b));
+  for (const p of list) {
+    const i0 = Math.floor(p.x / C);
+    const j0 = Math.floor(p.z / C);
+    const others: Placement[] = [];
+    for (let i = i0 - 1; i <= i0 + 1; i++) for (let j = j0 - 1; j <= j0 + 1; j++) for (const q of near.get(key(p.k, i, j)) ?? []) if (Math.hypot(q.x - p.x, q.z - p.z) <= C) others.push(q);
+    const twin = (yaw: number, s: number): boolean => others.some((q) => Math.max(q.s, s) / Math.min(q.s, s) - 1 <= 0.0625 && Math.abs(angle(q.yaw - yaw)) <= 0.15);
+    if (twin(p.yaw, p.s)) {
+      const sym = !!data.kinds[p.k]?.sym;
+      const sizes = DETWIN_SCALES.filter((v) => sym || Math.abs(v / p.s - 1) <= DETWIN_FRONT_SIZE).sort((a, b) => Math.abs(a - p.s) - Math.abs(b - p.s));
+      const k0 = Math.round(p.yaw / step);
+      const yaws = sym ? Array.from({ length: DETWIN_YAWS }, (_, n) => (k0 + (n % 2 ? (n + 1) / 2 : -n / 2)) * step) : [p.yaw, p.yaw + DETWIN_FRONT_TURN, p.yaw - DETWIN_FRONT_TURN];
+      let done = false;
+      for (const yaw of yaws) {
+        for (const sz of [p.s, ...sizes]) {
+          if (twin(yaw, sz)) continue;
+          const was = [p.yaw, p.s] as const;
+          p.yaw = yaw;
+          p.s = sz;
+          // its footprint must still keep the ground rules (on its walk, off lanes, crossings and doorways)
+          if (fits(p)) {
+            done = true;
+            break;
+          }
+          [p.yaw, p.s] = was;
+        }
+        if (done) break;
+      }
+      changed++;
+    }
+    let l = near.get(key(p.k, i0, j0));
+    if (!l) near.set(key(p.k, i0, j0), (l = []));
+    l.push(p);
+  }
+  return changed;
+}
+/** Parametric kinds laid as runs of bays: a fence's bays are one fence (tools/walk/io.mjs RUN_KINDS). */
+const RUN_KINDS = new Set(['cc_median_fence', 'kit_cables', 'wall_railing']);
+const angle = (a: number): number => {
+  let d = a % (2 * Math.PI);
+  if (d > Math.PI) d -= 2 * Math.PI;
+  if (d < -Math.PI) d += 2 * Math.PI;
+  return d;
+};
+
+/** Per area: placed props, and how many stand with a footprint point (corners and middle, 5 cm in) in a lane, on a
+ * zebra crossing or its kerb ramps (blocked code 1), a junction surface (2), a doorway (3) or a fixed view's camera
+ * spot (4). An audit of the final placements, the blueprint points and the beds included (P2-160, criterion 3). */
+export interface DressAudit {
+  n: number;
+  lane: number;
+  crossing: number;
+  junction: number;
+  doorway: number;
+  view: number;
+}
+export function auditPlaced(placed: Placement[], data: DressData, inLane: (x: number, z: number, y: number) => boolean, blockedAt: (x: number, z: number) => number): Record<string, DressAudit> {
+  const out: Record<string, DressAudit> = {};
+  const KEYS = ['', 'crossing', 'junction', 'doorway', 'view'] as const;
+  for (const p of placed) {
+    const a = (out[p.area ?? '(none)'] ??= { n: 0, lane: 0, crossing: 0, junction: 0, doorway: 0, view: 0 });
+    a.n++;
+    const kd = data.kinds[p.k];
+    if (!kd) continue;
+    const fx = -Math.sin(p.yaw);
+    const fz = -Math.cos(p.yaw);
+    const hu = Math.max(0, kd.half[0] * p.s - 0.05);
+    const hv = Math.max(0, kd.half[1] * p.s - 0.05);
+    let lane = false;
+    const hit = new Set<number>();
+    for (const [u, v] of [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+      const x = p.x + fx * hu * u - fz * hv * v;
+      const z = p.z + fz * hu * u + fx * hv * v;
+      if (inLane(x, z, p.y ?? 0)) lane = true;
+      const b = blockedAt(x, z);
+      if (b > 0) hit.add(b);
+    }
+    if (lane) a.lane++;
+    for (const b of hit) {
+      const k = KEYS[b];
+      if (k) a[k]++;
     }
   }
   return out;
@@ -145,6 +267,8 @@ export function placeRecipes(c: Ctx): void {
         if (lanes.clearance(x, z, y) < DRESS_LANE_CLEAR) return why('lane');
       }
       if (nearPole(t.x, t.z, Math.hypot(t.hu, t.hv) + POLE_PAD)) return why('pole');
+      const vm = d.data.kinds[t.kind]?.view_m ?? 0;
+      if (vm > 0 && (d.views ?? []).some(([vx, vz]) => Math.hypot(vx - t.x, vz - t.z) < vm)) return why('view');
       // the walk past its inner side stays free for walkers
       if (t.keep > 0) {
         const reach = Math.abs(t.fx * t.nx + t.fz * t.nz) * t.hu + Math.abs(-t.fz * t.nx + t.fx * t.nz) * t.hv;
@@ -183,7 +307,27 @@ export function placeRecipes(c: Ctx): void {
     if (!l) byArea.set(a, (l = []));
     l.push(e);
   }
-  let placed = layPlans(d.plans, byArea, d.data, fresh, inp.seed ^ 0x13);
+  // the blueprint points and the planted beds first (P2-160): they take their ground, and every pass of the recipes
+  // after them starts from a fit that holds it (layPlans forgets a pass's ground between its calibration rounds)
+  const first = fresh();
+  const pinned = layPoints(d.points ?? [], d.data, first, inp.seed ^ 0x160);
+  const beds: Bed[] = [];
+  for (const b of d.beds ?? []) {
+    const laid = layBeds(b.spec, byArea.get(b.ring) ?? [], b.count, d.data, first, depthAt, inp.seed ^ 0x161);
+    stat(`dress_beds_${b.ring}`, laid.length);
+    if (laid.length < b.count) stat(`dress_beds_short_${b.ring}`, b.count - laid.length);
+    beds.push(...laid);
+  }
+  const held = [...pinned.map((p) => p.t as Try), ...beds.map((b) => b.t)];
+  const freshHeld = (): FitFn => {
+    const f = fresh();
+    for (const t of held) f(t, true);
+    return f;
+  };
+  for (const p of pinned) delete p.t;
+  let placed = layPlans(d.plans, byArea, d.data, freshHeld, inp.seed ^ 0x13);
+  placed = [...pinned, ...beds.flatMap((b) => b.items), ...placed];
+  plan.dressBeds = beds.map((b) => ({ area: b.t.edge, ring: b.items[0]?.area ?? null, x: b.t.x, z: b.t.z, fenceM: Math.round(b.fenceM * 10) / 10, plants: b.items.filter((p) => p.k !== b.t.kind).length }));
   const bad = religiousOutside(placed, d.data, d.worship);
   if (bad.length) {
     stat('dress_religious_dropped', bad.length);
@@ -191,13 +335,34 @@ export function placeRecipes(c: Ctx): void {
   }
   // the clone and pattern check of the walk shots (P2-135) on the laid props: a run of one kind at one step (where
   // edge pieces join two groups, or a crowded edge packs a kind at its gap) loses every DEROW_EVERY-th member
-  const derowed = derow(placed, d.data, d.tileM ?? 250);
+  // (the blueprint points and the beds are laid by hand rule, not by spacing: left out of the search)
+  const fixed = new Set<Placement>([...pinned, ...beds.flatMap((b) => b.items)]);
+  const derowed = derow(placed.filter((p) => !fixed.has(p)), d.data, d.tileM ?? 250);
   if (derowed.size) {
     stat('dress_derowed', derowed.size);
     placed = placed.filter((p) => !derowed.has(p));
   }
+  // a round kind's turn and size are free inside its range: no two of a kind near each other share both (the clone
+  // check of the walk shots counts them as twins, P2-160)
+  const footFits = (p: Placement): boolean => {
+    const kd = d.data.kinds[p.k];
+    if (!kd) return true;
+    const set = (p.edge ?? 'open').split(':')[0] as string;
+    const fx = -Math.sin(p.yaw);
+    const fz = -Math.cos(p.yaw);
+    const y = setY(set, p.x, p.z);
+    for (const [x, z] of c.samples(p.x, p.z, fx, fz, kd.half[0] * p.s, kd.half[1] * p.s, 0.3, 0.02)) {
+      if (!onSet(set, x, z) || blockedAt(x, z) || lanes.clearance(x, z, y) < DRESS_LANE_CLEAR) return false;
+    }
+    return true;
+  };
+  stat('dress_detwinned', detwin(placed, d.data, inp.seed ^ 0x7a, footFits));
   for (const p of placed) p.y = setY((p.edge ?? 'open').split(':')[0] as string, p.x, p.z);
   plan.dress = placed;
+  plan.dressAudit = auditPlaced(placed, d.data, (x, z, y) => lanes.clearance(x, z, y) < DRESS_LANE_CLEAR, (x, z) => {
+    const k = cellOf(g, x, z);
+    return k < 0 ? 0 : (d.blocked[k] as number);
+  });
   for (const p of placed) stat(`dress_${p.k}`);
   plan.dressMetric = metric(d.plans, placed);
   // the life points keep to the walk or the open ground, off the lanes, crossings, junctions and doorways, and off

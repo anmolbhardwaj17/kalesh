@@ -24,9 +24,10 @@ const LOD_M := [35.0, 100.0, 250.0]
 const SHADOW := [true, true, false]
 const OPTS := {
 	"wood_plank": {"tone": Color("#8a7754"), "tone2": Color("#6b5a3e"), "piece": [2.6, 0.2], "wear": 0.8, "contact": 1, "age": [3.0, 0.4, 0.4, 0.7], "marks": [0.3, 0.0, 0.62, 0.0]},
-	"plastic_moulded": {"tone2": Color("#6b6458"), "wear": 0.25, "contact": 1, "age": [6.0, 0.3, 0.3, 0.6], "cull": false},
+	"plastic_moulded": {"tone2": Color("#5a544a"), "wear": 0.4, "contact": 1, "age": [6.0, 0.3, 0.3, 0.6], "cull": false},
 	"concrete_precast": {"piece": [3.0, 3.0], "wear": 0.8, "contact": 1, "age": [3.0, 0.3, 0.5, 0.85]},
 	"emit_lamp_head": {"body": Color("#e9e4d6")},
+	"metal_galvanised": {"tone": Color("#b9bbb8"), "wear": 0.45, "contact": 1, "age": [5.0, 0.0, 0.25, 0.7]},
 }
 ## Baked from itself (the tea stall's method): the tarp's shade on the takht and the goods, occlusion at every joint;
 ## the tarp, the cloth goods and the ropes (plastic_moulded, two sided: one baked normal cannot light both faces of the
@@ -49,25 +50,30 @@ const BLUE_FADED := Color("#7d93b3")
 const STAIN := Color("#8f9296")
 const HEM := Color("#4a5566")
 ## The patches sewn on the tarp: [first cell (i, j), cells (w, h), tint].
-const PATCHES := [[Vector2i(3, 2), Vector2i(2, 2), Color("#c8732c")], [Vector2i(8, 5), Vector2i(2, 1), Color("#d9d4c6")]]
+const PATCHES := [[Vector2i(3, 2), Vector2i(2, 2), Color("#c8732c")], [Vector2i(6, 4), Vector2i(2, 1), Color("#d9d4c6")]]
 ## The grommets tied round the front beam (cells of the front edge) and the stones the back corners are roped to.
-const TIES := [1, 4, 8, 11]
+const TIES := [1, 3, 7, 9]
 const STONE_AT := [Vector3(-2.05, 0.0, 1.7), Vector3(2.0, 0.0, 1.75)]
 const ROPE := Color("#b9a57a")
 const TAKHT_Y := 0.6
-## The folded goods: [x, z, width, depth, count, tints...] stacks on the takht.
+## The folded goods (P2-160 round 3; critic of P2-013: "plain coloured boxes, a toy look at 2 m"): stacks of folded
+## shirts and trousers, each piece a soft fold (its front edge rounded where the cloth turns, a little narrower or wider
+## than the one under it and turned a few degrees), [x, z, width, depth, tints bottom to top]; the steel at the east
+## end (a stack of thalis, tumblers), strips of snack and shampoo sachets hung from the front beam, and a white sack of
+## stock under the takht, as on the Lal Qila side stalls (Street View 04 of Netaji Subhash Marg, 2025-10).
 const STACKS := [
-	[-0.95, -0.25, 0.36, 0.3, 6, [Color("#8e3a35"), Color("#cfc6b2"), Color("#34405e"), Color("#8e3a35"), Color("#5d6b4a"), Color("#cfc6b2")]],
-	[-0.5, -0.3, 0.34, 0.28, 5, [Color("#46664c"), Color("#bba878"), Color("#46664c"), Color("#7a4a5a"), Color("#bba878")]],
-	[-0.05, -0.22, 0.4, 0.32, 6, [Color("#5e4166"), Color("#a86a80"), Color("#d6d0c2"), Color("#4f3134"), Color("#5e4166"), Color("#8b8f96")]],
-	[0.42, -0.28, 0.36, 0.3, 5, [Color("#262f45"), Color("#262f45"), Color("#6f7b8a"), Color("#262f45"), Color("#a19a8a")]],
-	[0.88, -0.25, 0.38, 0.3, 6, [Color("#b39543"), Color("#8f4a33"), Color("#d4ccb9"), Color("#34587e"), Color("#b39543"), Color("#6a5a4a")]],
-	[-0.7, 0.25, 0.42, 0.34, 4, [Color("#7c3330"), Color("#414b5c"), Color("#7c3330"), Color("#c2b8a2")]],
-	[0.15, 0.3, 0.42, 0.34, 5, [Color("#c9c1ad"), Color("#8d7259"), Color("#c9c1ad"), Color("#4d5a48"), Color("#8d7259")]],
-	[0.85, 0.28, 0.4, 0.32, 4, [Color("#3d5e48"), Color("#9c4a35"), Color("#3d5e48"), Color("#cfc6b2")]],
+	[-1.0, -0.26, 0.38, 0.3, [Color("#8e3a35"), Color("#cfc6b2"), Color("#34405e"), Color("#8e3a35"), Color("#5d6b4a")]],
+	[-0.55, -0.3, 0.34, 0.28, [Color("#46664c"), Color("#bba878"), Color("#7a4a5a"), Color("#bba878")]],
+	[-0.1, -0.24, 0.4, 0.32, [Color("#5e4166"), Color("#a86a80"), Color("#d6d0c2"), Color("#4f3134"), Color("#8b8f96")]],
+	[-0.78, 0.27, 0.42, 0.34, [Color("#262f45"), Color("#262f45"), Color("#6f7b8a"), Color("#262f45"), Color("#a19a8a")]],
+	[-0.22, 0.3, 0.42, 0.34, [Color("#c9c1ad"), Color("#8d7259"), Color("#3d5e48"), Color("#9c4a35"), Color("#c9c1ad")]],
 ]
 ## The jackets on the front beam: [x, tint].
-const JACKETS := [[-1.0, Color("#3a2a24")], [-0.45, Color("#a32b2b")], [0.3, Color("#24324f")], [0.85, Color("#6c6f4a")]]
+const JACKETS := [[-1.0, Color("#3a2a24")], [-0.45, Color("#a32b2b")]]
+## The sachet strips on the front beam: [x, tints of the sachets top to bottom].
+const SACHETS := [[0.5, [Color("#e0b21f"), Color("#d4462f"), Color("#e0b21f"), Color("#2f6fb3"), Color("#e0b21f"), Color("#d4462f")]],
+	[0.92, [Color("#2a8a4f"), Color("#e9e2d0"), Color("#2a8a4f"), Color("#c03a7a"), Color("#2a8a4f"), Color("#e9e2d0")]]]
+const STEEL := Color("#c4c6c4")
 
 
 static func build(lod: int) -> PM:
@@ -136,8 +142,8 @@ static func _takht(m: PM, lod: int) -> void:
 ## to stones. Two sided (plastic_moulded, cull off).
 static func _tarp(m: PM, lod: int) -> void:
 	m.use("plastic_moulded", BLUE)
-	var nx: int = [12, 4, 1][lod]
-	var nz: int = [7, 3, 1][lod]
+	var nx: int = [10, 4, 1][lod]
+	var nz: int = [6, 3, 1][lod]
 	var pts := _tarp_grid(nx, nz, lod)
 	for j in nz:
 		for i in nx:
@@ -283,27 +289,35 @@ static func _bulb(m: PM) -> void:
 	m.pop()
 
 
-## The folded clothes in stacks and the jackets on the front beam.
+## The goods: the folded clothes in stacks, the steel, the jackets and the sachet strips on the front beam, the sack.
 static func _goods(m: PM, lod: int) -> void:
 	m.use("plastic_moulded")
 	for s: Array in STACKS:
-		var tints: Array = s[5]
+		var tints: Array = s[4]
+		var n := tints.size()
+		var w: float = s[2]
+		var dp: float = s[3]
+		if lod == 1:
+			# the far level: one block of the stack's first colour, its front rounded
+			m.tint(tints[0])
+			_fold(m, Vector3(float(s[0]), TAKHT_Y, float(s[1])), w, dp, 0.045 * n, 0.0)
+			continue
 		var y := TAKHT_Y
-		var n: int = s[4] if lod == 0 else 1
-		var h := 0.04 if lod == 0 else 0.04 * float(s[4])
 		for k in n:
-			m.tint(tints[k] if lod == 0 else tints[0])
-			# each folded piece a little off the one under it
-			var off := Vector2(sin(float(k) * 1.7 + float(s[0])) * 0.015, cos(float(k) * 2.1) * 0.012)
-			var w: float = s[2]
-			var dp: float = s[3]
-			m.box(Vector3(float(s[0]) - w * 0.5 + off.x, y, float(s[1]) - dp * 0.5 + off.y), Vector3(float(s[0]) + w * 0.5 + off.x, y + h - 0.003, float(s[1]) + dp * 0.5 + off.y), 0.012 if lod == 0 and k == n - 1 else 0.0)
+			var h := 0.04 + 0.012 * sin(float(k) * 2.3 + float(s[0]) * 5.0)
+			var dw := 0.025 * sin(float(k) * 1.7 + float(s[1]) * 3.0)
+			var off := Vector3(sin(float(k) * 1.9 + float(s[0])) * 0.014, 0.0, cos(float(k) * 2.6) * 0.012)
+			m.tint(tints[k])
+			_fold(m, Vector3(float(s[0]), y, float(s[1])) + off, w + dw, dp, h - 0.002, 0.05 * sin(float(k) * 3.1 + float(s[0])))
 			y += h
 	if lod == 1:
 		return
-	for j: Array in JACKETS:
-		m.tint(j[1])
-		m.push(Transform3D(Basis.IDENTITY, Vector3(float(j[0]), HF - 0.08, ZF - 0.06)))
+	_steel(m)
+	m.use("plastic_moulded")
+	for j in JACKETS.size():
+		var jk: Array = JACKETS[j]
+		m.tint(jk[1])
+		m.push(Transform3D(Basis.IDENTITY, Vector3(float(jk[0]), HF - 0.08, ZF - 0.06)))
 		# a jacket on its hanger: shoulders, sleeves hanging, the body, 0.04 m thick
 		var o := PackedVector2Array([Vector2(-0.2, -0.75), Vector2(0.2, -0.75), Vector2(0.21, -0.25), Vector2(0.27, -0.6), Vector2(0.33, -0.58),
 			Vector2(0.27, -0.1), Vector2(0.18, -0.03), Vector2(0.05, -0.05), Vector2(-0.05, -0.05), Vector2(-0.18, -0.03), Vector2(-0.27, -0.1),
@@ -314,3 +328,53 @@ static func _goods(m: PM, lod: int) -> void:
 		m.tint(Color("#2a2a2a"))
 		m.tube(PackedVector3Array([Vector3(0.0, 0.08, 0.02), Vector3(0.0, -0.03, 0.0)]), 0.004, 3, false)
 		m.pop()
+	# the sachet strips: a string tied round the beam, the sachets (a two sided sheet each) clipped down it, each turned
+	# a little on the string
+	for st: Array in SACHETS:
+		var x: float = st[0]
+		var tints: Array = st[1]
+		var y0 := HF - 0.05
+		m.use("plastic_moulded", ROPE)
+		m.tube(PackedVector3Array([Vector3(x, HF + 0.02, ZF - 0.06), Vector3(x, y0 - 0.11 * tints.size(), ZF - 0.07)]), 0.0025, 3, false)
+		m.use("plastic_moulded")
+		for k in tints.size():
+			m.tint(tints[k])
+			var yt := y0 - 0.11 * k
+			var turn := 0.25 * sin(float(k) * 2.2 + x * 7.0)
+			var u := Vector3(cos(turn), 0.0, sin(turn)) * 0.045
+			var zc := Vector3(x, 0.0, ZF - 0.075)
+			m.face([zc + Vector3(0.0, yt - 0.1, 0.0) - u, zc + Vector3(0.0, yt - 0.1, 0.0) + u, zc + Vector3(0.0, yt - 0.005, 0.0) + u * 0.9, zc + Vector3(0.0, yt - 0.005, 0.0) - u * 0.9],
+				Vector3(-sin(turn), 0.0, cos(turn)) * -1.0)
+	# the sack of stock under the takht: white woven poly, its mouth tied
+	m.use("plastic_moulded", Color("#d8d3c6"))
+	m.push(Transform3D(Basis(Vector3.UP, 0.4), Vector3(0.62, 0.0, 0.22)))
+	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.2, 0.01), Vector2(0.25, 0.14), Vector2(0.22, 0.34), Vector2(0.1, 0.44), Vector2(0.0, 0.5)]), 7, true)
+	m.pop()
+
+
+## One folded piece: its middle bottom at p, `w` across (x), `dp` deep (z), `h` tall, turned `turn` radians; its front
+## edge (-z) rounded where the cloth folds over, the top dipping a little to the back where the fold is loose.
+static func _fold(m: PM, p: Vector3, w: float, dp: float, h: float, turn: float) -> void:
+	var r := minf(h * 0.5, 0.025)
+	var o := PackedVector2Array([Vector2(-dp * 0.5 + r, 0.0), Vector2(dp * 0.5, 0.0), Vector2(dp * 0.5, h * 0.9), Vector2(-dp * 0.5 + r, h),
+		Vector2(-dp * 0.5, h * 0.5)])
+	# the outline's x is the piece's depth (world z), its y the height; the slab runs across it (world x)
+	m.push(Transform3D(Basis(Vector3.UP, turn) * Basis(Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(-1, 0, 0)), p))
+	m.slab(o, -w * 0.5, w * 0.5, 0.0, true, true)
+	m.pop()
+
+
+## The steel at the east end of the takht: a stack of thalis with their rims, three tumblers and a stack of katoris.
+static func _steel(m: PM) -> void:
+	m.use("metal_galvanised", STEEL)
+	m.push(Transform3D(Basis.IDENTITY, Vector3(0.5, TAKHT_Y, -0.28)))
+	var plates := PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.13, 0.0), Vector2(0.156, 0.022), Vector2(0.153, 0.042), Vector2(0.162, 0.062), Vector2(0.0, 0.064)])
+	m.lathe(plates, 10, true, 0.0, false)
+	m.pop()
+	for k in 3:
+		m.push(Transform3D(Basis.IDENTITY, Vector3(0.82 + 0.09 * k, TAKHT_Y, -0.36 + 0.05 * (k % 2))))
+		m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.03, 0.0), Vector2(0.037, 0.11), Vector2(0.033, 0.11), Vector2(0.026, 0.01)]), 6, true, 0.0, false)
+		m.pop()
+	m.push(Transform3D(Basis.IDENTITY, Vector3(0.78, TAKHT_Y, 0.22)))
+	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.05, 0.0), Vector2(0.075, 0.035), Vector2(0.08, 0.07), Vector2(0.0, 0.04)]), 8, true, 0.0, false)
+	m.pop()

@@ -166,7 +166,15 @@ export function placeable(root, data) {
   const library = new Set(lib.kinds.map((k) => k.id).filter((id) => fs.existsSync(path.join(root, 'game', 'assets', 'library', id, `${id}.glb`))));
   const scores = JSON.parse(fs.readFileSync(path.join(root, 'harness', 'data', 'reality_scores.json'), 'utf8')).objects;
   const accepted = new Set(data.accepted_by_owner ?? []);
-  for (const o of scores) if (o.pass && ['critic', 'judge', 'owner'].includes(o.scorer)) accepted.add(o.id);
+  // the latest counting score decides (critic, judge or owner), its history included: a newer builder self score never
+  // passes a kind and never takes a counting pass away either (P2-160: a builder that changes a passed kind scores it
+  // again, and the kind keeps its place until the critic rescores it)
+  const COUNTING = ['critic', 'judge', 'owner'];
+  for (const o of scores) {
+    const rows = [...(o.history ?? []), o].filter((r) => COUNTING.includes(r.scorer));
+    const last = rows[rows.length - 1];
+    if (last && last.pass) accepted.add(o.id);
+  }
   return { library, accepted };
 }
 
@@ -357,7 +365,25 @@ export function dressInput({ root, grid, cls, extras, runs, toWorld, kmWorld, la
     worship.push([lm.pos[0], lm.pos[2], r]);
   }
   log(`dressing: ${edges.length} edge pieces (${Object.entries(edges.reduce((m, e) => { m[e.kind] = (m[e.kind] ?? 0) + 1; return m; }, {})).map(([k, n]) => `${k} ${n}`).join(', ')}), ${plans.length} plans, ${nMarks} marking triangles, ${nJunctions} junctions, ${nDoors} doorways, ${views.length} view spots kept clear, ${worship.length} places of worship, ${accepted.size} accepted kinds`);
-  return { data, edges, plans, walkY, blocked, worship, valuesOf, junctionRings, rings, onSet: (set, x, z) => sets.y(set, x, z) };
+  // the things at blueprint points (P2-160): world places from the game km of the blueprint
+  const points = (data.points ?? []).map((p) => ({ ...p, at: kmWorld(p.at_km) }));
+  // the planted beds per ring: how many from the ring's length and the blueprint's beds per 100 m
+  const beds = [];
+  for (const [ringId, spec] of Object.entries(data.beds ?? {})) {
+    const ring = rings.find((r) => r.id === ringId);
+    if (!ring) throw new Error(`dressing.json: beds of ${ringId}, which is no ring`);
+    let per100 = spec.per100;
+    if (spec.per100_from) {
+      const [file, at] = String(spec.per100_from).split('#');
+      let v = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+      for (const k of at.split('.')) v = v?.[k];
+      if (!Array.isArray(v)) throw new Error(`dressing: ${spec.per100_from} names no range`);
+      per100 = (v[0] + v[1]) / 2;
+    }
+    beds.push({ ring: ringId, spec: { ...spec, per100 }, count: Math.round((per100 * ring.length_m) / 100) });
+  }
+  log(`dressing: ${points.length} blueprint points, ${beds.map((b) => `${b.count} beds in ${b.ring}`).join(', ') || 'no beds'}`);
+  return { data, edges, plans, walkY, blocked, worship, valuesOf, junctionRings, rings, points, beds, views, onSet: (set, x, z) => sets.y(set, x, z) };
 }
 
 /** Is a world point inside a zebra crossing, a junction surface or a lane? The test of criterion 2 (dress.test.mjs). */

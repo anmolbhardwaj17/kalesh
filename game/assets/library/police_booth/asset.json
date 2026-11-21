@@ -10,11 +10,11 @@
   "files": [
     "game/assets/library/police_booth/police_booth.glb"
   ],
-  "sha256": "72b38a599fd293190ceb29afe92935633db391a0b9d0965587b9f1157a087776",
+  "sha256": "620cfa3f24314882691dfbcf5ce65a431076e7c6a4d8f7e3a02deeef25846870",
   "measured": {
     "tris": [
-      570,
-      112,
+      682,
+      144,
       42
     ],
     "texelDensity": 931,
@@ -22,11 +22,12 @@
       "concrete_precast",
       "metal_painted",
       "kit_glass",
-      "print_sign"
+      "print_sign",
+      "emit_lamp_head"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-19T21:25:08.577Z",
+  "date": "2026-11-20T22:09:58.069Z",
   "report": "harness/reports/intake/police_booth.json"
 }

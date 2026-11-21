@@ -162,6 +162,12 @@ export interface DressInput {
   tileM?: number;
   /** The walk top of a set (foot, chowk, planter) under a point from its exact triangles; NaN off the set. */
   onSet?: (set: string, x: number, z: number) => number;
+  /** Things at blueprint points, world places filled (P2-160). */
+  points?: import('../bake/areas/dressing.ts').PointEntry[];
+  /** The eyes [x, z] of the zones' fixed views (the judge's camera spots). */
+  views?: [number, number][];
+  /** Planted beds per ring: the spec and how many (P2-160). */
+  beds?: { ring: string; spec: import('../bake/areas/dressing.ts').BedSpec; count: number }[];
 }
 
 export interface Prop {
@@ -222,6 +228,9 @@ export interface Plan {
   dress?: import('../bake/areas/dressing.ts').Placement[];
   life?: import('../bake/areas/dressing.ts').LifePoint[];
   dressMetric?: import('../bake/areas/dressing.ts').MetricRow[];
+  /** The planted beds laid (P2-160): middle, fence metres and plants of each. */
+  dressAudit?: Record<string, import('./place_recipes.ts').DressAudit>;
+  dressBeds?: { area: string; ring: string | null; x: number; z: number; fenceM: number; plants: number }[];
 }
 
 /** Car stall width and depth, aisle width, kerb gap (m). */
