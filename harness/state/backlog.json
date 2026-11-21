@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:14:29.311Z",
+  "updated": "2026-11-21T16:14:32.649Z",
   "phases": [
     {
       "id": "P0",
@@ -14771,7 +14771,9 @@
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
         "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass"
       ],
-      "deps": [],
+      "deps": [
+        "P2-165"
+      ],
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
