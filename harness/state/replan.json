@@ -702,7 +702,25 @@
       "msg": "mmwqlk02a",
       "text": "Apply the Fable process review task plan (harness/reports/process/process_review_2026-11-21.md section 4): finish P2-160 on its own lines; merge P2-302 into P2-303; split P2-301 and defer the dzire body flicker (vehicle looks later); batch P2-301 kept part, P2-303 and P2-297 into one run; shrink P2-163 to a quiet-window measurement; give P2-164 a named fault list; fold P2-273 into the gate; P2-300, P2-294, P2-290, P2-293 become one polish batch after the judge; defer P2-295, P2-291, P2-271, P2-286, P2-252 past the golden sign-off (DEFERRED.md rows); close bookkeeping partials; add an early look notice step after P2-160 merges. Golden street bar unchanged.",
       "at": "2026-11-21T16:02:59.781Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-11-21T16:18:41.468Z",
+        "by": "planner",
+        "note": "Process review 2026-11-21 section 4 applied. Golden order: P2-160, P2-304 (tests once per code state), P2-305 (early look), P2-306 (snapshot and hash), P2-301 (golden prop finish: model flicker, near shadows from P2-302/P2-303, clone re-measure from P2-297; closes the P2-265 partial), P2-164 (lighting, named fault list, one round), P2-163 (quiet-window cost, no rebuild; P2-274 folded in), P2-309 (clean-window perf, skip if not needed), P2-307 (balance pass), P2-165 (judge with the P2-273 plan checklist), P2-308 (polish batch: P2-300, P2-290, P2-294, P2-293 plus judge findings). Dzire flicker deferred to P3-042. P2-295, P2-291, P2-271, P2-286, P2-252 held behind P2-165 (DEFERRED.md rows). 11 partials closed as bookkeeping. The batch runs before P2-164 because the open P2-265 partial holds golden look work until P2-301 closes.",
+        "tasks": [
+          "P2-301",
+          "P2-163",
+          "P2-164",
+          "P2-165",
+          "P2-304",
+          "P2-305",
+          "P2-306",
+          "P2-307",
+          "P2-308",
+          "P2-309",
+          "P3-042"
+        ]
+      }
     }
   ]
 }
