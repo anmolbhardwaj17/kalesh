@@ -660,6 +660,30 @@
         "by": "orchestrator",
         "note": "kit_cables accepted; parked_moto frozen; P2-290 narrowed"
       }
+    },
+    {
+      "id": "RP-56",
+      "msg": "mmwqczwz2",
+      "text": "bro from now on, only use one builder at a time",
+      "at": "2026-11-21T12:03:31.594Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-21T12:03:31.594Z",
+        "by": "orchestrator",
+        "note": "CLAUDE.md Modes: ONE BUILDER PLUS ONE VERIFIER on, TWO BUILDERS off; decisions.md entry 2026-11-21"
+      }
+    },
+    {
+      "id": "RP-57",
+      "msg": "mmwqd0i2k",
+      "text": "after u finish these currently running one",
+      "at": "2026-11-21T12:03:47.689Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-21T12:03:47.689Z",
+        "by": "orchestrator",
+        "note": "Mode line and decisions entry say the one-builder rule starts after P2-160 and P2-265"
+      }
     }
   ]
 }
