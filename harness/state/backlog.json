@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:15:51.679Z",
+  "updated": "2026-11-21T16:16:06.542Z",
   "phases": [
     {
       "id": "P0",
@@ -9378,16 +9378,13 @@
     {
       "id": "P2-163",
       "phase": "P2",
-      "title": "Render budget re-measured on the golden street: AO, probes or baked light, reflections, fog, AA",
-      "desc": "System audit S16 (lighting, grade and render pipeline foundation). The lean path (no SSR, no GI, no volumetric fog) was signed for stylised B; the city costs about 7.4 ms of 16.6 ms. On the golden street, test each candidate A/B against the target frames and price it in ms on the M2 in a quiet window: ambient occlusion quality (SSAO settings, SSIL), baked lightmaps or probe lighting (LightmapGI for static parts, VoxelGI, SDFGI), reflections on water and glass (SSR, reflection probes), volumetric fog, and anti-aliasing for wires and railings (from P2-057). Write the results in FIDELITY_BAR.md, re-sign the budgets in perf_budgets.json from them with a decisions.md entry, and turn on what wins.",
+      "title": "Golden street frame cost measured in a quiet window: p95 and draw calls of the fixed views by day, dusk and night, and the open perf lines, no rebuild",
+      "desc": "Replan RP-59 (process review 2026-11-21 section 3 change J and section 4; owner: \"Bro u can decide best I feel\"). Shrunk from the render budget A/B: measure the current pipeline on the golden street after the lighting work (P2-164), in one quiet perf session. The other project is not paused: wait for perfwindow.mjs to report a clean window (GPU ballast as GOLDEN_STREET.md row 15 says); if none comes in the session, print the numbers with the load as not judged and go on. Measure: frame p95 and draw calls of the 10 golden fixed views (GOLDEN_STREET.md section 7) at --time=15, 19 and 22, and a 60 s drive and walk of the corridor; in the same session the open perf lines: props_street_cost 0.3 ms (from P2-274), city_dressing_busiest pd01_chowk 0.5 ms (P2-160, P2-301), golden_pd01_vehicle_cost with parked vehicles 0.4 ms (P2-293), the people tick at dusk in the shared 1.0 ms agents line (P2-294). No pipeline change. The A/B of ambient occlusion, probes or baked light, reflections, volumetric fog and anti-aliasing is deferred to after the golden sign-off (DEFERRED.md row; anti-aliasing stays P2-057). Only if night p95 fails 12 ms: price at most the two cheapest candidates night needs, in ms each, and write the call to decisions.md. An over-line sub-line goes to the polish batch P2-308; a failed frame p95 is a blocker before the judge (a fix line on the balance pass P2-307). Self-check tier. Pillar: filmi, never cheap.",
       "accept": [
-        "harness/reports/render_ab/<candidate>.json for each candidate with its ms cost (quiet window, load quoted) and a side by side beside the target frames",
-        "perf_budgets.json updated with a decisions.md entry; frame p95 on the street by day and night at or under the signed budget",
-        "typecheck, test:godot, npm test and quick green",
-        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
-        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
-        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+        "harness/reports/render_ab/golden_baseline.json: frame p95 and draw calls per golden fixed view at --time=15, 19 and 22 plus the 60 s corridor drive and walk (a play script with real inputs only), each with the perfwindow.mjs verdict and the load; budget p95 10.0 ms warn, 12.0 fail, fps floor 55 (GOLDEN_STREET.md row 15)",
+        "The open perf lines measured in the same session, each number against its line: props_street_cost 0.3 ms, city_dressing_busiest pd01_chowk 0.5 ms, golden_pd01_vehicle_cost 0.4 ms, people tick at dusk within the 1.0 ms agents line",
+        "No render pipeline change and no new debug hook (GAME_HOOKS unchanged), so no new unit tests; if night p95 fails 12 ms, at most two candidates are priced in ms and the call is a decisions.md entry",
+        "Each over-line number is a line on P2-308 (or on P2-307 when frame p95 fails) named in the report; verify --quick once only if a file changed"
       ],
       "deps": [
         "P2-159",
