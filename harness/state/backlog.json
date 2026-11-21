@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:18:25.428Z",
+  "updated": "2026-11-21T16:18:28.767Z",
   "phases": [
     {
       "id": "P0",
@@ -14999,7 +14999,8 @@
         "Perf: dressing cost at the Chowk mouth (city_dressing_busiest pd01_chowk) 0.5 ms or less with the near shadows on, load printed; in a loaded window the number is printed and P2-163 judges it",
         "Clone re-measure: walk shots of PD-01 at the 36 day poses give 0 clone flags on cc_bollard_octagonal, bollard_striped and cc_planter_terracotta (the number in the report); a kind still flagged gets mesh variants through intake",
         "The rebuilt glbs pass intake (triangles and texel inside the kind's spec, intake report pasted); close shots (1 to 3 m) of stall_tarp, the water barricade and the handcart beside their Delhi photos are read against OWNER_EYE.md",
-        "npm test and verify --quick green once at the end; no quick scenario regressed; each line above names its scan, scenario, view or shot"
+        "npm test and verify --quick green once at the end; no quick scenario regressed; each line above names its scan, scenario, view or shot",
+        "The report answers them one by one with the number and its range"
       ],
       "deps": [
         "P2-306"
