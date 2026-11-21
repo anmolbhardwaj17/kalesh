@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T19:20:23.293Z",
+  "updated": "2026-11-21T19:20:26.397Z",
   "phases": [
     {
       "id": "P0",
@@ -15032,15 +15032,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-304: update .claude/agents/builder.md and verifier.md: drop --no-checks as the default (verify.mjs now skips tests on a cached pass, 'checks FRESH'), the verifier relies on checks FRESH; refresh the old knowledge lines that say --only runs the whole suite first; run verify --checks after a rebake (bake caches are not hashed)."
       ],
       "created": "2026-11-21T16:13:59.556Z",
       "model": "opus",
       "type": "tooling",
-      "order": 30
+      "order": 30,
+      "started": "2026-11-21T19:20:26.397Z"
     },
     {
       "id": "P2-307",
