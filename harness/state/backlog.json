@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:16:33.398Z",
+  "updated": "2026-11-21T16:16:36.672Z",
   "phases": [
     {
       "id": "P0",
@@ -13019,7 +13019,8 @@
       "status": "partial",
       "attempts": 1,
       "notes": [
-        "From P2-013 verifier: tree shadows on the paving show a halftone dither pattern (dress_close_stall, fort-side shots): shadow filter on the ground, check with the flicker work."
+        "From P2-013 verifier: tree shadows on the paving show a halftone dither pattern (dress_close_stall, fort-side shots): shadow filter on the ground, check with the flicker work.",
+        "Replan RP-59: closes with P2-301 (the golden prop finish batch). When P2-301 is done, run task.mjs done P2-265; until then the open partial holds golden look work in lane main, which is why the batch runs before P2-164."
       ],
       "created": "2026-11-19T10:59:34.288Z",
       "type": "bug",
