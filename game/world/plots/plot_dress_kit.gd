@@ -7,6 +7,10 @@ extends RefCounted
 const Geo := preload("res://scenes/standin/geo.gd")
 const WHEEL_SEG := 10
 const Sweep := preload("res://world/plots/sweep.gd")
+## The dust drift at a plinth's foot (P2-265): how far out its outer edge lies and how deep under the line's ground it
+## ends there; its slope (0.17 over 0.18, about 43 degrees) stays far steeper than any ground across the line.
+const DUST_OUT := 0.18
+const DUST_DIP := 0.12
 
 
 static func prop(s: Geo.Sink, k: String, v: float) -> void:
@@ -180,10 +184,14 @@ static func plinth_railing(s: Geo.Sink, bars: RefCounted, kind: String, pts: Pac
 		Vector2(-0.05, ph + 0.07), Vector2(-0.012, ph + 0.07), Vector2(0.012, ph + 0.07), Vector2(0.05, ph + 0.07),
 		Vector2(ch - 0.02, ph + 0.07), Vector2(ch, ph + 0.05), Vector2(ch, ph - 0.02)]),
 		PackedFloat32Array([0.86, 1.0, 1.04, 0.97, 0.7, 0.7, 0.97, 1.04, 1.0, 0.86]), true, 0.05)
-	# road dust against the foot, both sides: a low drift sloping out 25 to 35 cm
+	# road dust against the foot, both sides: a drift banked against the plinth, 5 cm high at the face, meeting the
+	# ground about 10 cm out. P2-265: it dips into the ground steeply (about 40 degrees). The ground rises or falls a few
+	# cm a metre across the line and the drift cannot see it, so the old long low slope (30 cm out, 5 cm under) met the
+	# ground at about 15 degrees in a band where both lay within 2 mm along the whole fence: the flicker scan read 141
+	# px of it at the auto stand (cov_pd01_stand). A steep dip leaves that band under a pixel.
 	var dust := Color("#8c7f6b")
-	Sweep.sweep(s, "matte", dust, pts, PackedVector2Array([Vector2(-hw - 0.3, -0.05), Vector2(-hw + 0.004, 0.045)]), PackedFloat32Array([1.04, 0.92]), false, 0.08)
-	Sweep.sweep(s, "matte", dust, pts, PackedVector2Array([Vector2(hw - 0.004, 0.045), Vector2(hw + 0.3, -0.05)]), PackedFloat32Array([0.92, 1.04]), false, 0.08)
+	Sweep.sweep(s, "matte", dust, pts, PackedVector2Array([Vector2(-hw - DUST_OUT, -DUST_DIP), Vector2(-hw + 0.004, 0.05)]), PackedFloat32Array([1.04, 0.92]), false, 0.08)
+	Sweep.sweep(s, "matte", dust, pts, PackedVector2Array([Vector2(hw - 0.004, 0.05), Vector2(hw + DUST_OUT, -DUST_DIP)]), PackedFloat32Array([0.92, 1.04]), false, 0.08)
 	var acc := 0.0
 	for k in range(1, pts.size()):
 		var a := pts[k - 1]

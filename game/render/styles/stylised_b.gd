@@ -323,6 +323,24 @@ static func set_shadow_quality(q: int) -> void:
 	RenderingServer.directional_soft_shadow_filter_set_quality(q)
 
 
+## The directional shadow atlas size (texels a side) the sun's splits share (P2-265): Godot's default 4096. Measured in
+## one session at the golden street (city_buildings_busiest.js params.shadow, ballast): 8192 halved the hard filter's
+## edge steps but cost 2.2 to 2.9 ms a frame; the hard filter itself against Low at 4096 cost -0.05 to -0.3 ms.
+const SHADOW_ATLAS := 4096
+## The sun's split ends as shares of its shadow distance (P2-265, setup_sun): the first split near, so its texels are fine.
+const SHADOW_SPLITS := [0.04, 0.12, 0.35]
+## The atlas size the RenderingServer has now (-1 before the first set).
+static var _shadow_atlas := -1
+
+
+## Sets the directional shadow atlas size only when it changes (a reallocation; same rule as set_shadow_quality).
+static func set_shadow_atlas(size: int) -> void:
+	if size == _shadow_atlas:
+		return
+	_shadow_atlas = size
+	RenderingServer.directional_shadow_atlas_set_size(size, true)
+
+
 func setup_sun(sun: DirectionalLight3D) -> void:
 	super(sun)
 	if _lean():
@@ -333,16 +351,30 @@ func setup_sun(sun: DirectionalLight3D) -> void:
 		sun.shadow_blur = 1.6 if off.has("blurwide") else 1.0
 		sun.directional_shadow_blend_splits = false
 		# P2-105 (owner: "what is this dotted effect on edges"): the soft filter spreads a few rotated taps over the blur
-		# radius, so a wide penumbra (blur 1.6) drew a band of halftone dots (no TAA to resolve it). Measured: Medium and
-		# High alone left the dots about as they were and Medium read 1.3 to 3.7 ms more in the busiest building views;
-		# the narrower blur (1.0) shrinks the band at no cost. The filter stays Godot's default Low; --style-off=shadowmed
-		# and shadowhigh try Medium and High, blurwide the old blur.
-		var q := RenderingServer.SHADOW_QUALITY_SOFT_LOW
-		if off.has("shadowmed"):
+		# radius, so a wide penumbra (blur 1.6) drew a band of halftone dots (no TAA to resolve it); the narrower blur (1.0)
+		# only narrowed the band. P2-265: the dots are the soft filter itself (Low: a few taps turned per pixel by a
+		# screen hash, which nothing averages without TAA), on every penumbra (tree and pole shadows on paving, the Chowk
+		# sandstone, under vehicles): with the sun's shadow off they go, with the hard filter (one bilinear compare tap,
+		# no hash) they go too, and Medium and High only thin them at 1.3 to 3.7 ms more. So the sun draws hard filtered
+		# shadows (a crisp edge with steps of one shadow texel) on the default atlas (SHADOW_ATLAS, set once).
+		# --style-off=shadowlow puts the old Low filter back, shadowmed and shadowhigh try Medium and High, atlas8k an 8192
+		# atlas (finer steps, 2.2 to 2.9 ms), farsplit Godot's split distances, blurwide the old blur.
+		var q := RenderingServer.SHADOW_QUALITY_HARD
+		if off.has("shadowlow"):
+			q = RenderingServer.SHADOW_QUALITY_SOFT_LOW
+		elif off.has("shadowmed"):
 			q = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
 		elif off.has("shadowhigh"):
 			q = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
 		set_shadow_quality(q)
+		set_shadow_atlas(8192 if off.has("atlas8k") else SHADOW_ATLAS)
+		# the hard edge steps by one texel of its split: a nearer first split (to about 10 m of the 240, Godot's 0.1 put
+		# it at 24 m) gives the on-foot and chase distances finer texels for nothing (the atlas and the drawing are the
+		# same; the far split is a little coarser). --style-off=farsplit keeps Godot's 0.1, 0.2, 0.5.
+		var sp: Array = [0.1, 0.2, 0.5] if off.has("farsplit") else SHADOW_SPLITS
+		sun.directional_shadow_split_1 = float(sp[0])
+		sun.directional_shadow_split_2 = float(sp[1])
+		sun.directional_shadow_split_3 = float(sp[2])
 		# the moon (P2-075 round 2): a lit city drowns moon shadows; at full strength they drew a hard diagonal edge
 		# across a wide pale pavement (Chandni Chowk). The shadow fades with the night (day: 1, unchanged).
 		sun.shadow_opacity = lerpf(1.0, 0.25, clampf(float(light.night), 0.0, 1.0))
