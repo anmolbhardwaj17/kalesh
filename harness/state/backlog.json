@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:16:44.249Z",
+  "updated": "2026-11-21T16:16:48.045Z",
   "phases": [
     {
       "id": "P0",
@@ -7334,7 +7334,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "partial",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T05:47:18.131Z",
@@ -7347,8 +7347,11 @@
         "reason": "Doors round 3 at about 7.7; kit shading cost over budget and last door gaps in P2-103",
         "followup": "P2-103",
         "lane": "main",
-        "legacy": true
-      }
+        "legacy": true,
+        "closedAt": "2026-11-21T16:16:48.045Z",
+        "closeSummary": "Bookkeeping close (replan RP-59, process review 2026-11-21 section 4): the follow-up chain ends in P2-104, which is done."
+      },
+      "closed": "2026-11-21T16:16:48.045Z"
     },
     {
       "id": "P2-101",
