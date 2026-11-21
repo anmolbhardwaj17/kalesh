@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T18:54:11.164Z",
+  "updated": "2026-11-21T18:54:15.012Z",
   "phases": [
     {
       "id": "P0",
@@ -9192,7 +9192,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "Owner accepted cc_bollard_octagonal at critic 7.44 (decisions.md 2026-11-19): place it like a passing kind; if the placer gates on a counted pass, allow this kind by that decision.",
@@ -9217,7 +9217,10 @@
           "approach": "Round 2: test to the near-shadow rule; market poles and sagging pole-to-pole cable spans; stall goods as crates, sacks, trays and printed packet strips; tea stall soot, stains and a lit bulb; dressing line 0.65 ms per decision",
           "at": "2026-11-21T17:03:44.166Z"
         }
-      ]
+      ],
+      "done": "2026-11-21T18:54:14.994Z",
+      "summary": "Golden street props by recipe from the library: 23 kinds, 0 placeholders, 0 candidates; 495 corridor props, 0 in a lane, crossing, junction or doorway; per 100 m Chowk 1.8%, fort 13%, market 13.6% (poles and cables to P2-308); dressing clone flags 0 at 72 poses (trees and bushes to P2-308); near shadows on every walk-up prop (rule lk_prop_near_shadow, check in city_dressing_shots); stall goods (crates, kinnow, onion and potato piles, paraat, sack, sachets) and tea stall (soot, flame, glasses, painted price) rebuilt; critic stall_tarp 7.5, tea_stall 7.56, police_booth 7.81, cc_kiosk_sandstone 7.81. Verifier round 2 PASS at 3889ae07: quick 13/13, 0 console errors, perf_baseline p95 5.9 ms, city_dressing_busiest pd01_chowk 0.632 ms (line 0.65).",
+      "commit": "8007b56a"
     },
     {
       "id": "P2-161",
