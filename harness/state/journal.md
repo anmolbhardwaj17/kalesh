@@ -2491,3 +2491,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-22 01:23 [P2-312] added: Landmarks ignore distance haze in fly and map mode: far monuments stay sharp, the fog only hits them up close (type bug)
 - 2026-11-22 01:24 [P2-310] deps now: P2-306
 - 2026-11-22 01:24 [P2-301] deps now: P2-306, P2-310
+- 2026-11-22 01:24 [P2-311] deps now: P2-306
