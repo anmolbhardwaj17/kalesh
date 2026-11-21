@@ -684,6 +684,18 @@
         "by": "orchestrator",
         "note": "Mode line and decisions entry say the one-builder rule starts after P2-160 and P2-265"
       }
+    },
+    {
+      "id": "RP-58",
+      "msg": "mmwql8n2w",
+      "text": "I feel Fable model should be run in a separate agent to understand what's the problem here. And suggested fixes. Because I really don't want to lose on quality, but that doesn't mean that I just want to stay working on these tasks only and not move forward also. We have to have a fine balance bet...",
+      "at": "2026-11-21T15:54:42.871Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-21T15:54:42.871Z",
+        "by": "orchestrator",
+        "note": "Fable process review run started (decisions.md 2026-11-21)"
+      }
     }
   ]
 }
