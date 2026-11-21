@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:14:46.529Z",
+  "updated": "2026-11-21T16:15:03.411Z",
   "phases": [
     {
       "id": "P0",
@@ -14946,15 +14946,16 @@
     {
       "id": "P2-301",
       "phase": "P2",
-      "title": "Golden view flicker inside models (after P2-160, follow-up of P2-265): mesh finish in tools/assets/props_export.gd and lifted print slots for stall_tarp 30 px, water barricade print_sign 30 px, handcart 14 px, rebuild their glbs; vehicle intake finish for the dzire body (27 px); cross-part finish for Red Fort gate0, gate1, wall0 (4 px); gf_shop 57/58 at chowk_mouth_w (4 px); shimmer scan on the 10 golden views under 10 px",
-      "desc": "",
+      "title": "Golden prop finish (one run): flicker inside prop models and the fort and shop parts, near sun shadows for walk-up props (from P2-302 and P2-303), clone re-measure of bollards and planters (from P2-297)",
+      "desc": "Replan RP-59 (process review 2026-11-21 section 4; owner: \"Bro u can decide best I feel\"; batch plan accepted with \"Yes, switch (Recommended)\"). One builder run, one rebuild of the glbs, one verifier pass for three jobs on the same files (tools/assets/props_export.gd, the prop kinds, the exports, game/world/systems/dressing.gd). Golden corridor only (x 0.660 to 0.740 km, y 4.620 to 4.800 km) and its 10 fixed views. (1) Flicker, follow-up of the P2-265 partial: mesh finish in props_export.gd and lifted print slots for stall_tarp (30 px), the water barricade print_sign (26 to 30 px) and the handcart (14 px), rebuild their glbs; cross-part finish for Red Fort gate0, gate1 and wall0 (4 px); gf_shop 57/58 at chowk_mouth_w (4 px); the 21 unattributed px of loose blocks in market_fp_n and crossing_chowk (start from harness/reports/shimmer/report.json regions). The dzire body (27 px) is out: vehicle looks are later (P3-042, DEFERRED.md). (2) Near shadows, owner note mmwqkzs65 and rule lk_prop_near_shadow: every dressing kind's nearest level casts the sun shadow within about 30 m of the camera; far levels may drop it. The check is one assertion in the golden audit scenario, not a separate tool (P2-302 merged here). (3) Clone re-measure, P2-297: P2-160's detwin pass (decisions.md 2026-11-21) already gives the dressing props 0 clone flags at all 36 day poses of PD-01 in its own run; re-measure on the merged build and add mesh variants only for a kind still flagged. PD-02 is outside the golden corridor: its flags go to P2-295. A leftover goes to the golden polish batch P2-308, not a new task. At done, also close the P2-265 partial (task.mjs done P2-265). Pillar: filmi, never cheap.",
       "accept": [
-        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
-        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
-        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
-        "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
-        "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
+        "Flicker: shimmer.mjs scan on the 10 golden views under 10 flipping px in total outside vehicle bodies (was 126 with the dzire's 27; fails before the fix, passes after; both scans in the report)",
+        "Near shadows: one assertion in golden_pd01_audit counts dressing props within 30 m of each golden view camera with cast_shadow off: more than 0 on the old build, 0 after (both numbers); harness/data/rules.json row lk_prop_near_shadow names it in enforced_by with status enforced and rules.mjs validate exits 0",
+        "The owner's view of note mmwqkzs65 (stones and pots on Chandni Chowk Road without shadow) is re-shot at the same camera by day, passes and is kept as a permanent test view",
+        "Perf: dressing cost at the Chowk mouth (city_dressing_busiest pd01_chowk) 0.5 ms or less with the near shadows on, load printed; in a loaded window the number is printed and P2-163 judges it",
+        "Clone re-measure: walk shots of PD-01 at the 36 day poses give 0 clone flags on cc_bollard_octagonal, bollard_striped and cc_planter_terracotta (the number in the report); a kind still flagged gets mesh variants through intake",
+        "The rebuilt glbs pass intake (triangles and texel inside the kind's spec, intake report pasted); close shots (1 to 3 m) of stall_tarp, the water barricade and the handcart beside their Delhi photos are read against OWNER_EYE.md",
+        "npm test and verify --quick green once at the end; no quick scenario regressed; each line above names its scan, scenario, view or shot"
       ],
       "deps": [
         "P2-306"
