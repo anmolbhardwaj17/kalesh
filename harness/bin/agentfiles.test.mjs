@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const AGENTS = path.join(ROOT, '.claude', 'agents');
-const CAP = 6144;
+const CAP = 7680; // 7.5 KB (was 6 KB; raised 2026-11-21 for the process review rules)
 const EXPECTED = ['art-director', 'art-reviewer', 'builder', 'content-writer', 'director', 'editor', 'planner', 'verifier'];
 
 // The two halves of the rule every copy must carry, and wording of the old rule that must not come back.
@@ -24,7 +24,7 @@ describe('agent files (.claude/agents)', () => {
     const have = fs.readdirSync(AGENTS).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));
     for (const n of EXPECTED) expect(have).toContain(n);
   });
-  it('each is 6 KB or less, names Godot and task.mjs brief, and has no browser-era or em dash text', () => {
+  it('each is 7.5 KB or less, names Godot and task.mjs brief, and has no browser-era or em dash text', () => {
     for (const { n, t } of files) {
       expect(Buffer.byteLength(t), n).toBeLessThanOrEqual(CAP);
       expect(t, n).toMatch(/Godot/);
