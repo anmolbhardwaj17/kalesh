@@ -2488,3 +2488,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-22 01:09 mentor message mmwqtatrk handled (triage answer): Explained: the verifier checks a frozen copy of the builder's code (the snapshot); it lacked some data files and small score commits made it look changed, so the verifier redid 20 to 40 min of checks each round. P2-306 fixes both.
 - 2026-11-22 01:23 [P2-310] added: Golden street owner early look fixes: signs, NSM median planting, benches, cones, Chowk median order, raised Chowk footpath (type area)
 - 2026-11-22 01:23 [P2-311] added: Red Fort front from the Chowk: Lahori Gate facade and the forecourt closed by Delhi Police barricades with one opening (type landmark)
+- 2026-11-22 01:23 [P2-312] added: Landmarks ignore distance haze in fly and map mode: far monuments stay sharp, the fog only hits them up close (type bug)
