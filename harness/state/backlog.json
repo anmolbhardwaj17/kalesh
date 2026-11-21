@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:15:34.254Z",
+  "updated": "2026-11-21T16:15:37.590Z",
   "phases": [
     {
       "id": "P0",
@@ -14943,9 +14943,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: Replan RP-59: moved to the golden polish batch P2-308 (item b) after the judge; the golden_pd01_fortedge.js fixed-height camera moved to the balance pass P2-307."
+      ],
       "created": "2026-11-20T21:56:22.117Z",
       "type": "area"
     },
