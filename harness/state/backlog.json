@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T19:54:33.992Z",
+  "updated": "2026-11-21T19:59:27.129Z",
   "phases": [
     {
       "id": "P0",
@@ -15037,7 +15037,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-304: update .claude/agents/builder.md and verifier.md: drop --no-checks as the default (verify.mjs now skips tests on a cached pass, 'checks FRESH'), the verifier relies on checks FRESH; refresh the old knowledge lines that say --only runs the whole suite first; run verify --checks after a rebake (bake caches are not hashed)."
@@ -15046,7 +15046,10 @@
       "model": "opus",
       "type": "tooling",
       "order": 30,
-      "started": "2026-11-21T19:20:26.397Z"
+      "started": "2026-11-21T19:20:26.397Z",
+      "done": "2026-11-21T19:59:27.111Z",
+      "summary": "snapshot.mjs links the gitignored test inputs (data/frame, pilot, pilot_centre, polyhaven, ual, harness/reports/map: 43 files in 240 ms); the tree hash (TREE_RULE 4) leaves out score and state files (reality_scores, rules, brief_digest, benchmark_complaints, critic, asset_library state fields) and keeps dressing, zones, area rules, missions; npm test in the snapshot and the main checkout both 2170/2170 (206 files); unit tests 89/89 incl. freshreport FRESH after a score commit; agent files and knowledge updated; quick 13/13, 0 console errors (one earlier Godot test timeout under load). Self-checked (tooling).",
+      "commit": "daf19995"
     },
     {
       "id": "P2-307",
