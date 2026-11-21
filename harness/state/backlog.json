@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:17:37.540Z",
+  "updated": "2026-11-21T16:18:25.428Z",
   "phases": [
     {
       "id": "P0",
@@ -9397,7 +9397,8 @@
         "harness/reports/render_ab/golden_baseline.json: frame p95 and draw calls per golden fixed view at --time=15, 19 and 22 plus the 60 s corridor drive and walk (a play script with real inputs only), each with the perfwindow.mjs verdict and the load; budget p95 10.0 ms warn, 12.0 fail, fps floor 55 (GOLDEN_STREET.md row 15)",
         "The open perf lines measured in the same session, each number against its line: props_street_cost 0.3 ms, city_dressing_busiest pd01_chowk 0.5 ms, golden_pd01_vehicle_cost 0.4 ms, people tick at dusk within the 1.0 ms agents line",
         "No render pipeline change and no new debug hook (GAME_HOOKS unchanged), so no new unit tests; if night p95 fails 12 ms, at most two candidates are priced in ms and the call is a decisions.md entry",
-        "Each over-line number is a line on P2-308 (or on P2-307 when frame p95 fails) named in the report; verify --quick once only if a file changed"
+        "Each over-line number is a line on P2-308 (or on P2-307 when frame p95 fails) named in the report; verify --quick once only if a file changed",
+        "The report answers them one by one with the number and its range"
       ],
       "deps": [
         "P2-159",
