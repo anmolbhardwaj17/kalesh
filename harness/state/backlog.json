@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:17:09.405Z",
+  "updated": "2026-11-21T16:17:12.888Z",
   "phases": [
     {
       "id": "P0",
@@ -10302,7 +10302,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "partial",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-16: the grey test's main goal is terrain by altitude, how the roads sit on it, and travel times. Include the terrain itself: the one ground across the whole frame (the Ridge, Raisina Hill, the floodplain and bunds, the Aravalli rise) with no steps or seams, the open off-road ground of P2-215 drivable by off-road car and walkable, and slopes on tracks within limits; a few drives across open ground.",
@@ -10322,10 +10322,13 @@
         "reason": "Crack filled with a gap gate, underpasses walled, no holes, drive and edges pass; grey_structures has 14 drives blocked by road map faults and 18 slow climbs (P2-230)",
         "followup": "P2-230",
         "lane": "map",
-        "forced": true
+        "forced": true,
+        "closedAt": "2026-11-21T16:17:12.888Z",
+        "closeSummary": "Bookkeeping close (replan RP-59, process review 2026-11-21 section 4): the follow-up chain ends in P2-243, which is done."
       },
       "done": "2026-11-17T00:56:12.871Z",
-      "commit": "971fbf47"
+      "commit": "971fbf47",
+      "closed": "2026-11-21T16:17:12.888Z"
     },
     {
       "id": "P2-193",
