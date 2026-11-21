@@ -696,6 +696,13 @@
         "by": "orchestrator",
         "note": "Fable process review run started (decisions.md 2026-11-21)"
       }
+    },
+    {
+      "id": "RP-59",
+      "msg": "mmwqlk02a",
+      "text": "Apply the Fable process review task plan (harness/reports/process/process_review_2026-11-21.md section 4): finish P2-160 on its own lines; merge P2-302 into P2-303; split P2-301 and defer the dzire body flicker (vehicle looks later); batch P2-301 kept part, P2-303 and P2-297 into one run; shrink P2-163 to a quiet-window measurement; give P2-164 a named fault list; fold P2-273 into the gate; P2-300, P2-294, P2-290, P2-293 become one polish batch after the judge; defer P2-295, P2-291, P2-271, P2-286, P2-252 past the golden sign-off (DEFERRED.md rows); close bookkeeping partials; add an early look notice step after P2-160 merges. Golden street bar unchanged.",
+      "at": "2026-11-21T16:02:59.781Z",
+      "status": "open"
     }
   ]
 }
