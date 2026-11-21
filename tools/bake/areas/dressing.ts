@@ -66,6 +66,18 @@ export interface Entry {
   /** Laid only to make up its class's shortfall in an area after the class's own entries (a cart along the kerb where
    * a stall finds no room): its share of the class is whatever the others could not place. */
   fill?: boolean;
+  /** Designed street furniture (P2-310, owner 2026-11-22: benches, the Chowk's bollard lines): laid formally, not
+   * scattered. Every item at the middle of `out` from its edge, at one `pitch` (m) on a lattice anchored in the world
+   * along the edge's direction (two parallel edges, the two sides of a median, share one lattice; two pieces of one
+   * edge continue it), at the yaw's own turn with no jitter (a round kind turned to the edge), at the middle of its
+   * scale; a place the ground refuses (a crossing, a lane, a doorway) is a gap, never a nudge. Not calibrated to a
+   * count, never derowed or detwinned, and the walk shots' clone check leaves it out (a designed row, not a copy). */
+  formal?: boolean;
+  /** The formal lattice step (m); without it a formal entry takes the calibrated step of its area. */
+  pitch?: number;
+  /** The walk set its footprint stands on when that is not the edge's own (a bollard line laid `out` metres off the
+   * median's edge onto the Chowk paving: edge planter:walk, on chowk, out negative). */
+  on?: string;
 }
 
 export interface Recipe {
@@ -139,6 +151,42 @@ export interface BedSpec {
   plantScale: [number, number];
 }
 
+/** The redeveloped Chowk's median laid as designed (P2-310, dressing_fixed.ts layMedian): per piece of the strip one
+ * symmetric module of the `pattern` (bed, screens, box), from these kinds and sizes (m). */
+export interface MedianSpec {
+  /** Edges of the strip (`planter:walk`): the strip lies inward of them. */
+  edges: string[];
+  pattern: ('bed' | 'screens' | 'box')[];
+  planter: string;
+  sapling: string;
+  screen: string;
+  box: string;
+  fence: string;
+  plant: string;
+  /** Pieces shorter than this or narrower or wider than these are left bare. */
+  minLength: number;
+  minWidth: number;
+  maxWidth: number;
+  /** Kept free at each end of a piece (the crossing gap's sides) and room for an end planter. */
+  endM: number;
+  endPlanterM: number;
+  /** A bed's length and width over its fence, its margin from the strip's edges, the fence bay, the plants' inset. */
+  bedLength: [number, number];
+  bedWidth: [number, number];
+  margin: number;
+  bay: number;
+  plantInset: number;
+  plantScale: [number, number];
+  /** Metres between shrubs on the axis. */
+  shrubStep: number;
+  /** A screen line's metres in from the strip's edge (its middle) and its most screens. */
+  screenInset: number;
+  screensMax: number;
+  /** The big planter's scale (with its sapling) and the small ones'. */
+  bigScale: number;
+  smallScale: number;
+}
+
 export interface DressData {
   kinds: Record<string, DressKind>;
   classes: Record<string, ClassRate>;
@@ -153,6 +201,8 @@ export interface DressData {
   points?: PointEntry[];
   /** Planted beds per ring id (P2-160). */
   beds?: Record<string, BedSpec>;
+  /** The designed median per ring id (P2-310). */
+  medians?: Record<string, MedianSpec>;
 }
 
 export interface LifeRates {
@@ -183,6 +233,9 @@ export interface Placement {
   y?: number;
   /** The candidate it was laid from (a probe's, layPlans picking). */
   t?: Try;
+  /** Laid formally (P2-310): a designed line or a blueprint place; never derowed or detwinned, and the dress record
+   * carries a 1 at its end so the walk shots' clone check leaves it out. */
+  f?: boolean;
 }
 
 export interface LifePoint {
@@ -309,7 +362,9 @@ export function checkDressing(data: DressData, library: Set<string>, accepted?: 
         if (!library.has(e.kind)) out.push(`recipe ${name} ${cls}: ${e.kind} is not a library kind`);
         else if (!data.kinds[e.kind]) out.push(`recipe ${name} ${cls}: ${e.kind} has no footprint in kinds`);
         if (accepted && !accepted.has(e.kind)) out.push(`recipe ${name} ${cls}: ${e.kind} is not an accepted kind`);
-        if (!(e.out[0] >= 0 && e.out[1] >= e.out[0])) out.push(`recipe ${name} ${cls}: ${e.kind} out must be [min, max]`);
+        // a negative out (off the edge, onto its outside) only for an entry that names the set it stands on there
+        if (!((e.out[0] >= 0 || e.on) && e.out[1] >= e.out[0])) out.push(`recipe ${name} ${cls}: ${e.kind} out must be [min, max]${e.out[0] < 0 ? ' (negative only with on)' : ''}`);
+        if (e.on && !['foot', 'chowk', 'planter', 'open'].includes(e.on)) out.push(`recipe ${name} ${cls}: ${e.kind} on ${e.on} is no walk set`);
         if (!e.edges.length) out.push(`recipe ${name} ${cls}: ${e.kind} has no edges`);
       }
     }
@@ -322,6 +377,7 @@ export function checkDressing(data: DressData, library: Set<string>, accepted?: 
     if (!p.set?.length) out.push(`point ${p.id}: no set to stand on`);
   }
   for (const [ring, b] of Object.entries(data.beds ?? {})) named.push([`beds ${ring}`, b.fence], [`beds ${ring}`, b.plant]);
+  for (const [ring, m] of Object.entries(data.medians ?? {})) for (const k of [m.planter, m.sapling, m.screen, m.box, m.fence, m.plant]) named.push([`median ${ring}`, k]);
   for (const [where, k] of named) {
     if (!library.has(k)) out.push(`${where}: ${k} is not a library kind`);
     else if (!data.kinds[k]) out.push(`${where}: ${k} has no footprint in kinds`);
@@ -351,7 +407,10 @@ export function withoutUnaccepted(data: DressData, accepted: Set<string>): { dat
   const points = (data.points ?? []).filter((p) => keep(p.kind));
   const beds: Record<string, BedSpec> = {};
   for (const [ring, b] of Object.entries(data.beds ?? {})) if (keep(b.fence) && keep(b.plant)) beds[ring] = b;
-  return { data: { ...data, recipes, points, beds }, dropped: [...dropped].sort() };
+  // a designed median keeps its rhythm only whole: a kind under the bar leaves the whole median bare until it passes
+  const medians: Record<string, MedianSpec> = {};
+  for (const [ring, m] of Object.entries(data.medians ?? {})) if ([m.planter, m.sapling, m.screen, m.box, m.fence, m.plant].map(keep).every(Boolean)) medians[ring] = m;
+  return { data: { ...data, recipes, points, beds, medians }, dropped: [...dropped].sort() };
 }
 
 /** Target per 100 m of street of each class for a profile's merged values. */
@@ -387,6 +446,11 @@ export function layEntry(
 ): Placement[] {
   const kind = data.kinds[e.kind] as DressKind;
   const made: Placement[] = [];
+  if (e.formal) {
+    layFormal(e, cls, edges, e.pitch ?? step, data, fit, made, take);
+    out.push(...made);
+    return made;
+  }
   const spread = Math.min(0.9, e.spread ?? 0.45);
   const jit = ((e.jitter ?? 6) * Math.PI) / 180;
   for (const edge of edges) {
@@ -458,6 +522,57 @@ export function layEntry(
   return made;
 }
 
+/**
+ * A formal entry (P2-310): along each edge it may use, one item every `pitch` metres on a world lattice along the edge's
+ * own direction (u = the dot of the place with the unit tangent: positions where u is a whole number of pitches, so
+ * parallel edges and the pieces of one edge line up), `out` at its middle, the yaw's turn exactly (a round kind square
+ * to the edge), the middle of its scale. A refused place stays empty.
+ */
+function layFormal(e: Entry, cls: string, edges: Edge[], pitch: number, data: DressData, fit: FitFn, made: Placement[], take: boolean): void {
+  const kind = data.kinds[e.kind] as DressKind;
+  const p0 = Math.max(0.3, pitch);
+  const d = (e.out[0] + e.out[1]) / 2;
+  const sc = e.scale ? (e.scale[0] + e.scale[1]) / 2 : 1;
+  for (const edge of edges) {
+    if (!e.edges.includes(edge.kind)) continue;
+    const line = new Line(edge.pts);
+    if (line.length < 0.5) continue;
+    const a = edge.pts[0] as XZ;
+    const b = edge.pts[edge.pts.length - 1] as XZ;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    // the lattice's direction: the chord's, signed so both sides of a median (opposite directions) read the same axis
+    let ux = (b[0] - a[0]) / L;
+    let uz = (b[1] - a[1]) / L;
+    if (ux < -1e-9 || (Math.abs(ux) <= 1e-9 && uz < 0)) {
+      ux = -ux;
+      uz = -uz;
+    }
+    const u0 = a[0] * ux + a[1] * uz;
+    const forward = (b[0] - a[0]) * ux + (b[1] - a[1]) * uz > 0;
+    // the arc length of the first lattice place past the edge's start (the chord's projection is close to the arc)
+    const first = forward ? Math.ceil(u0 / p0) * p0 - u0 : u0 - Math.floor(u0 / p0) * p0;
+    const edgeKind = e.on ? `${e.on}:${edge.kind.split(':')[1]}` : edge.kind;
+    for (let s = first; s <= line.length + 1e-6; s += p0) {
+      const p = line.at(s);
+      const x = p.x + p.nx * d;
+      const z = p.z + p.nz * d;
+      let fx = p.tz;
+      let fz = -p.tx;
+      if (e.yaw === 'back') {
+        fx = -fx;
+        fz = -fz;
+      } else if (e.yaw === 'along' || e.yaw === 'any' || kind.sym) {
+        fx = ux;
+        fz = uz;
+      }
+      const t: Try = { kind: e.kind, edge: edgeKind, x, z, fx, fz, hu: kind.half[0] * sc, hv: kind.half[1] * sc, ex: p.x, ez: p.z, nx: p.nx, nz: p.nz, keep: e.keep ?? 0, ...(e.depth ? { depth: e.depth } : {}) };
+      if (!fit(t, take)) continue;
+      if (kind.on) made.push({ k: kind.on, x, z, yaw: yawOf(fx, fz), s: sc, area: edge.area, cls, edge: edgeKind, f: true });
+      made.push({ k: e.kind, x, z, yaw: yawOf(fx, fz), s: sc, area: edge.area, cls, edge: edgeKind, f: true, ...(take ? {} : { t }) });
+    }
+  }
+}
+
 /** Street length (m) per area: the road-side edges (kerbs and verges) of its streets, halved (a street has two sides). */
 export function streetLength(edges: Edge[]): Record<string, number> {
   const out: Record<string, number> = {};
@@ -505,7 +620,8 @@ export function layPlans(plans: Plan[], edgesByArea: Map<string, Edge[]>, data: 
         const step = Math.max(0.6, plain * (scale.get(key) ?? 1));
         const want = (per100 * pl.lengthM) / 100;
         let made: Placement[];
-        if (want <= PICK_MAX) {
+        if (e.formal) made = layEntry(e, cls, edges, e.pitch ?? plain, data, fit, seed ^ hashStr(pl.area), out);
+        else if (want <= PICK_MAX) {
           const n = Math.floor(want) + (rng(hashStr(`n:${key}`) ^ seed)() < want - Math.floor(want) ? 1 : 0);
           made = pick(e, cls, edges, n, Math.max(0.6, plain / 4), data, fit, seed ^ hashStr(pl.area), `pick:${key}`);
           out.push(...made);
@@ -519,7 +635,7 @@ export function layPlans(plans: Plan[], edgesByArea: Map<string, Edge[]>, data: 
       for (const [i, { cls, e, per100 }] of pl.entries.entries()) {
         const key = `${pl.area}|${cls}|${e.kind}|${i}`;
         const n = got.get(key);
-        if (n === undefined || per100 <= 0) continue;
+        if (n === undefined || per100 <= 0 || e.formal) continue;
         const want = (per100 * pl.lengthM) / 100;
         if (want <= PICK_MAX) continue;
         const ratio = n > 0 ? n / want : 0.4;
@@ -565,6 +681,7 @@ export function layPlans(plans: Plan[], edgesByArea: Map<string, Edge[]>, data: 
       if (own.some((x) => data.kinds[x.e.kind]?.on)) continue;
       const kinds = new Set(own.map((x) => x.e.kind));
       const target = (own.reduce((t, x) => t + x.per100, 0) * pl.lengthM) / 100;
+      if (own.some((x) => x.e.formal)) continue;
       const mine = out.filter((p) => p.area === pl.area && p.cls === cls && kinds.has(p.k));
       const over = mine.length - Math.round(target * TRIM_OVER);
       if (over <= 0) continue;

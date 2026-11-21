@@ -168,6 +168,8 @@ export interface DressInput {
   views?: [number, number][];
   /** Planted beds per ring: the spec and how many (P2-160). */
   beds?: { ring: string; spec: import('../bake/areas/dressing.ts').BedSpec; count: number }[];
+  /** The designed medians per ring (P2-310, dressing_fixed.ts layMedian). */
+  medians?: { ring: string; spec: import('../bake/areas/dressing.ts').MedianSpec }[];
 }
 
 export interface Prop {

@@ -385,8 +385,14 @@ export function dressInput({ root, grid, cls, extras, runs, toWorld, kmWorld, la
     }
     beds.push({ ring: ringId, spec: { ...spec, per100 }, count: Math.round((per100 * ring.length_m) / 100) });
   }
-  log(`dressing: ${points.length} blueprint points, ${beds.map((b) => `${b.count} beds in ${b.ring}`).join(', ') || 'no beds'}`);
-  return { data, edges, plans, walkY, blocked, worship, valuesOf, junctionRings, rings, points, beds, views, onSet: (set, x, z) => sets.y(set, x, z) };
+  // the designed medians (P2-310): per ring, laid by dressing_fixed.ts layMedian
+  const medians = [];
+  for (const [ringId, spec] of Object.entries(data.medians ?? {})) {
+    if (!rings.some((r) => r.id === ringId)) throw new Error(`dressing.json: median of ${ringId}, which is no ring`);
+    medians.push({ ring: ringId, spec });
+  }
+  log(`dressing: ${points.length} blueprint points, ${beds.map((b) => `${b.count} beds in ${b.ring}`).join(', ') || 'no beds'}, ${medians.length} designed medians`);
+  return { data, edges, plans, walkY, blocked, worship, valuesOf, junctionRings, rings, points, beds, medians, views, onSet: (set, x, z) => sets.y(set, x, z) };
 }
 
 /** Is a world point inside a zebra crossing, a junction surface or a lane? The test of criterion 2 (dress.test.mjs). */

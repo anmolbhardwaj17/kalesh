@@ -331,6 +331,8 @@ export async function buildVegetation(opts = {}) {
     });
     plan.bushes = plan.bushes.filter((b) => b.by !== 'median' || !onWall(b));
     log(`median walls: ${n0 - plan.bushes.length} median shrubs left out on ${walls.length} wall medians`);
+    const grown = wallMedianPlanting(walls, grid, cls, height, carDist, overheadDist, off, plan);
+    log(`median walls: ${grown.trees} trees and ${grown.bushes} shrubs grown in the wall medians (P2-310)`);
   }
 
   // the zone-fit check (P2-121): every tree is of a species its zone plants, no layout study fact broken
@@ -398,6 +400,78 @@ export async function buildVegetation(opts = {}) {
   }, null, 1));
   log(`wrote ${Object.keys(counts).length} tile files in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   return summary;
+}
+
+/**
+ * The wall median's own planting (P2-310, owner 2026-11-22 note 2 and his photo 02, Street View of Netaji Subhash
+ * Marg, October 2025: a red-painted median wall with neem trees, palms and shrubs growing in its dusty soil). On the
+ * median's middle cells (0.5 m or more from the carriageway on a 1 m grid: its middle, no deck overhead) of each wall's stretch, a tree at
+ * uneven steps of 10 to 18 m along the street (blueprint golden trees median_neem_and_palm, 4 to 8 per 100 m) (mostly neem, now and then a jamun or a young peepal, each its own size)
+ * and a clump of one to three shrubs between two trees. The palms of the photo wait for a palm mesh (no palm species
+ * yet). Laid after the general checks, which count a median as road; these keep their own rules here. Seeded.
+ */
+function wallMedianPlanting(walls, grid, cls, height, carDist, overheadDist, off, plan) {
+  let seed = 0x310;
+  const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  const speciesAt = (r) => SPECIES.findIndex((x) => x.id === (r < 0.72 ? 'neem' : r < 0.86 ? 'jamun' : 'peepal'));
+  const shrubs = ['karonda', 'oleander', 'hibiscus'].map((id) => BUSHES.findIndex((b) => b.id === id)).filter((k) => k >= 0);
+  let trees = 0;
+  let bushes = 0;
+  for (const w of walls) {
+    const line = w.lines[0];
+    if (!line || line.length < 2) continue;
+    const a = line[0];
+    const b = line[line.length - 1];
+    const L = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+    const ux = (b.x - a.x) / L;
+    const uz = (b.z - a.z) / L;
+    // the median's middle cells along the street, binned per metre: the bin's most central cell
+    const bins = new Map();
+    const i0 = Math.max(0, Math.floor((w.box.minX + off[0] - grid.x0) / grid.res));
+    const i1 = Math.min(grid.w - 1, Math.floor((w.box.maxX + off[0] - grid.x0) / grid.res));
+    const j0 = Math.max(0, Math.floor((w.box.minZ + off[1] - grid.z0) / grid.res));
+    const j1 = Math.min(grid.h - 1, Math.floor((w.box.maxZ + off[1] - grid.z0) / grid.res));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const c = j * grid.w + i;
+      if (cls[c] !== C_MEDIAN || carDist[c] < 0.5 || overheadDist[c] < 8 || !Number.isFinite(height[c])) continue;
+      const x = grid.x0 + (i + 0.5) * grid.res;
+      const z = grid.z0 + (j + 0.5) * grid.res;
+      if (distToLines(w.lines, x - off[0], z - off[1]) > 12) continue;
+      const u = Math.floor((x - off[0]) * ux + (z - off[1]) * uz);
+      const got = bins.get(u);
+      if (!got || carDist[c] > got.d) bins.set(u, { x, z, y: height[c], d: carDist[c] });
+    }
+    const us = [...bins.keys()].sort((p, q) => p - q);
+    let next = -Infinity;
+    let last = null;
+    for (const u of us) {
+      if (u < next) continue;
+      const p = bins.get(u);
+      const sp = speciesAt(rnd());
+      const S = SPECIES[sp];
+      const young = rnd() < 0.3;
+      const h = young ? S.h[0] * (0.6 + 0.2 * rnd()) : S.h[0] + rnd() * (S.h[1] - S.h[0]);
+      const r = (S.crown[0] + rnd() * (S.crown[1] - S.crown[0])) * (young ? 0.65 : 1);
+      plan.trees.push({ s: sp, x: p.x, z: p.z, y: p.y, yaw: rnd() * Math.PI * 2, h, r, by: 'median' });
+      trees++;
+      // a clump of shrubs half way back to the tree before, on the middle cells
+      if (last && shrubs.length) {
+        const mu = Math.round((last.u + u) / 2);
+        const n = 1 + Math.floor(rnd() * 3);
+        for (let k = 0; k < n; k++) {
+          const q = bins.get(mu + k - 1);
+          if (!q || q.d < 0.5) continue;
+          const kind = shrubs[Math.floor(rnd() * shrubs.length)];
+          const B = BUSHES[kind];
+          plan.bushes.push({ k: kind, x: q.x + (rnd() - 0.5) * 0.4, z: q.z + (rnd() - 0.5) * 0.4, y: q.y, yaw: rnd() * Math.PI * 2, h: B.h[0] + rnd() * (B.h[1] - B.h[0]) * 0.7, by: 'median' });
+          bushes++;
+        }
+      }
+      last = { u };
+      next = u + 10 + rnd() * 8;
+    }
+  }
+  return { trees, bushes };
 }
 
 /** Share of each named area's ground (2 m samples, buildings counted) under a tree crown. */
