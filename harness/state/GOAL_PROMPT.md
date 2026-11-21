@@ -2,7 +2,13 @@
 
 Paste the block below after `/goal` to restart the golden street run. Saved 2026-11-19 when the owner paused the run.
 
-## Where it stopped (2026-11-22, fresh session for the log size, 46 MB)
+## Where it stopped (2026-11-22 02:00, stopped by the owner: "stop all work immediately, we'll continue later")
+
+- P2-310 (owner early look fixes) was in progress, about 30 min in: its work is saved as a WIP commit ac1eacea on branch task/P2-310-owner-layout-fixes (the builder was starting the game side of the raised Chowk strip). Resume it from that branch with the same brief; nothing else was running.
+- Merged since the last note: P2-304 (tests once per tree, PR 219), P2-306 (snapshot reuse, PR 220). Added from the owner's early look: P2-310, P2-311 (Red Fort front and barricades), P2-312 (landmark haze in fly mode); his photos in harness/design/reference/owner/2026-11-22_early_look.
+- Order: P2-310, P2-301, P2-311, P2-312, P2-164, P2-163, P2-307, P2-165, then P2-308.
+
+## Earlier stop (2026-11-22, fresh session for the log size, 46 MB)
 
 - Merged and done since 19 Nov: P2-159, P2-264, P2-156, P2-013 (with P2-299 people fix and P2-296 cost fix), P2-161, P2-162, P2-292, P2-275 and P2-298 (fort edge, Lal Mandir), P2-160 (golden props, PR 218), P2-305 early look (notice N39, 3 shots in progress/). P2-265 flicker is a partial: its follow-up is P2-301; run `task.mjs done P2-265` when P2-301 is done.
 - Process review (Fable, harness/reports/process/process_review_2026-11-21.md, local): applied per the owner ("Bro u can decide best I feel"). Done: task plan (RP-59), agent instructions (tests once, verifier reuse and depth, leftovers to P2-308, coupled counts balanced once in P2-307, golden-only scope, right-size rule), acceptance cut. Still to do: split decisions.md into a short current file plus the archive (P2-127 or the light slot), trim CLAUDE.md to the live loop, and the builder tasks P2-304 (tests once per tree), P2-306 (snapshot reuse), P2-309 (clean-window perf).
