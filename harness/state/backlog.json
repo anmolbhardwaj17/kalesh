@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:18:28.767Z",
+  "updated": "2026-11-21T16:18:32.032Z",
   "phases": [
     {
       "id": "P0",
@@ -9427,7 +9427,8 @@
         "Night readability at --time=22 in pd01_south_drive, pd01_crossing_chowk and pd01_market_fp_n: the road edge, the kerbs, the median and people at 20 m read in the shot (builder and verifier both read it); dusk at --time=19 has lamps and shop glow on",
         "Three board views per light (--time=15, 19, 22) side by side with dated Delhi photos of the same place and light (no signed target frame yet), read against OWNER_EYE.md and WORLD_LOGIC.md (every light has a source); respect rule holds",
         "Perf: frame p95 of the golden views at --time=22 at or under 10 ms (fail 12), load printed; P2-163 takes the clean-window number",
-        "One round; verify --quick green once at the end; leftovers are named lines on P2-308; each line above names its view or shot"
+        "One round; verify --quick green once at the end; leftovers are named lines on P2-308; each line above names its view or shot",
+        "The report answers them one by one with the shot and its number; lamp and fitting positions follow the blueprint (harness/data/blueprints/chandni_chowk_main.json)"
       ],
       "deps": [
         "P2-160",
