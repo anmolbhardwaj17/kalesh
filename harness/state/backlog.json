@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:16:30.102Z",
+  "updated": "2026-11-21T16:16:33.398Z",
   "phases": [
     {
       "id": "P0",
@@ -9283,7 +9283,8 @@
         "From P2-159: D1 median gets neem trees, palms and litter on the dusty soil (wall and kerb are built); the flat yellow stand sign and toy-like e-rickshaws at C4; X1 booth and signals; signage per plot.",
         "Owner 2026-11-20: kit_cables accepted at 7.38 (place it like a passing kind); parked_moto is a stand-in, place it as is, never rework it.",
         "From P2-161: do not place traffic_signal at the crossing (the traffic signal owns its 4 heads); treat plot vehicles as obstacles when placing props.",
-        "From P2-013: stall_tarp goods are plain coloured boxes (toy look at 2 m, dress_close_stall). Rebuild the goods as real Delhi stall goods (fruit and veg in crates, sacks, steel trays, hanging packets) and send stall_tarp to the critic at 7.5. Also: golden tea stall 0.7 per 100 m vs 1 to 2; Chowk side lines 3 m off the fronts vs plan 4 to 5 m."
+        "From P2-013: stall_tarp goods are plain coloured boxes (toy look at 2 m, dress_close_stall). Rebuild the goods as real Delhi stall goods (fruit and veg in crates, sacks, steel trays, hanging packets) and send stall_tarp to the critic at 7.5. Also: golden tea stall 0.7 per 100 m vs 1 to 2; Chowk side lines 3 m off the fronts vs plan 4 to 5 m.",
+        "Replan RP-59 (process review 2026-11-21, owner: 'Bro u can decide best I feel'): finish and merge on its own lines 1 to 4 (0 placeholders, clone check 0 flags, props per 100 m within 15 percent and 0 in lanes, crossings or doorways, perf printed and quick green). Lines 6 to 8 (pending: P2-150, P2-149) are not held against it. Anything short, including carried notes not done (stall goods rebuild, tea stall rate, Chowk side lines, median trees and litter, signage per plot), goes as a named line to the golden polish batch P2-308, not a new task. After it merges: P2-304 (tests once per code state), then the early look P2-305."
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
