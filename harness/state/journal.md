@@ -2454,3 +2454,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-21 21:45 [P2-293] skipped: Replan RP-59: moved to the golden polish batch P2-308 (item e) after the judge; the parked vehicles cost line is measured in P2-163's quiet session first.
 - 2026-11-21 21:46 [P2-163] edited: title, desc, accept
 - 2026-11-21 21:46 [P2-164] edited: desc+, accept
+- 2026-11-21 21:46 [P2-165] edited: desc+, accept+

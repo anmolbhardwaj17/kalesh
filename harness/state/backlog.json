@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:16:19.013Z",
+  "updated": "2026-11-21T16:16:30.102Z",
   "phases": [
     {
       "id": "P0",
@@ -9438,7 +9438,7 @@
       "id": "P2-165",
       "phase": "P2",
       "title": "Golden street gate: the look-judge, the owner's sign-off request, and the measured cost",
-      "desc": "System audit S3 and target system 3 (first change 4). Run the look-judge (exam passed) on the street in the three lights with life on. When it passes: zones.mjs final for the street; show it in the Ready for your eye feed beside the target frames and ask the owner to sign; record the hours, builder runs and usage spent on the street (from the journal) in GOLDEN_STREET.md. The street's frames become the target board's own frames and the approved lookproof references per light (P2-001). Never wait: finishing work elsewhere starts on the judge pass; the owner's words are recorded when they come, and a rejection reopens the street as a priority 1 task. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01). After it the golden route goes on: a gali of Kagazi Bazaar, the Ajmeri Gate forecourt, a CP quadrant (P2-166 plans them from the measured cost). Owner 2026-11-19: vehicle models are not final. The look-judge marks vehicle model looks (body, wheels, materials, flicker on the models) as 'later', not a fail; placement and motion of vehicles still count.",
+      "desc": "System audit S3 and target system 3 (first change 4). Run the look-judge (exam passed) on the street in the three lights with life on. When it passes: zones.mjs final for the street; show it in the Ready for your eye feed beside the target frames and ask the owner to sign; record the hours, builder runs and usage spent on the street (from the journal) in GOLDEN_STREET.md. The street's frames become the target board's own frames and the approved lookproof references per light (P2-001). Never wait: finishing work elsewhere starts on the judge pass; the owner's words are recorded when they come, and a rejection reopens the street as a priority 1 task. Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01). After it the golden route goes on: a gali of Kagazi Bazaar, the Ajmeri Gate forecourt, a CP quadrant (P2-166 plans them from the measured cost). Owner 2026-11-19: vehicle models are not final. The look-judge marks vehicle model looks (body, wheels, materials, flicker on the models) as 'later', not a fail; placement and motion of vehicles still count. Replan RP-59 (process review 2026-11-21 section 4; owner: \"Bro u can decide best I feel\"): the balance pass P2-307 runs before the judge (all 17 rows of GOLDEN_STREET.md section 6 on the final bake). The plan sweep P2-273 is folded in here: the verifier and the judge pass read the GOLDEN_STREET.md section 8 plan checklist, every element against its photo on the current build, median wall first. Order: judge, then at most one fix batch for blockers, then the notice to the owner. Findings that are not blockers go to the polish batch P2-308, which runs after this task.",
       "accept": [
         "A judge report with verdict final for day, dusk and night, from a judge whose last exam passed",
         "zones.json marks the street final; the approved references per light point at its frames",
@@ -9446,7 +9446,8 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The owner's words are recorded verbatim (task.mjs inbox-add) and acknowledged, and the decision is written to decisions.md with the date",
         "No other task waits for the answer: work goes on with the default and the answer is applied when it arrives",
-        "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default"
+        "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default",
+        "The verifier and judge pass answer the GOLDEN_STREET.md section 8 plan checklist (from P2-273) row by row against its photo on the current build, median wall first, each with pass or fail and its shot; a blocker goes to the one fix batch, the rest to P2-308"
       ],
       "deps": [
         "P2-161",
