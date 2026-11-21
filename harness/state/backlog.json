@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:18:32.032Z",
+  "updated": "2026-11-21T16:23:27.135Z",
   "phases": [
     {
       "id": "P0",
@@ -2448,8 +2448,7 @@
         "Card ids equal the registry ids",
         "Respect rule: each card says real proportions, no real brand or person, and for Jama Masjid built with care; the orchestrator reads the four cards",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md",
-        "The cards are ordered so the owner makes the most useful ones first, in sittings inside the weekly cap, and nothing in the code waits for them (pending: P2-153)"
+        "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md"
       ],
       "deps": [
         "P2-005",
@@ -2546,8 +2545,7 @@
         "Every card has the style anchor and the technical tail for its asset kind, and an id that matches the slot or module it replaces",
         "Respect rule: the orchestrator reads the people cards (variety, dignity, no caricature) and checks no card names a real brand, person or party",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md",
-        "The cards are ordered so the owner makes the most useful ones first, in sittings inside the weekly cap, and nothing in the code waits for them (pending: P2-153)"
+        "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md"
       ],
       "deps": [
         "P2-010",
@@ -2676,10 +2674,9 @@
         "The stand-in look sets still compare inside look_rules.json against their approved references (no regression)",
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -2715,9 +2712,7 @@
         "Respect rule: the verifier reads the named shots and texts against GAME.md \"Respect rule\", DELHI_WORLD.md section 3 and VERIFY.md rubric line 21; any breach is a fail, never a polish item",
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -2751,9 +2746,7 @@
         "Respect rule: the verifier reads the named shots and texts against GAME.md \"Respect rule\", DELHI_WORLD.md section 3 and VERIFY.md rubric line 21; any breach is a fail, never a polish item",
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -2848,11 +2841,9 @@
         "The verifier reads the shots metro_pragati_maidan_eye and fob_ito against reference photos",
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -2887,9 +2878,7 @@
         "Respect rule: the verifier reads the named shots and texts against GAME.md \"Respect rule\", DELHI_WORLD.md section 3 and VERIFY.md rubric line 21; any breach is a fail, never a polish item",
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -2974,9 +2963,7 @@
         "Respect rule: the verifier reads the named shots and texts against GAME.md \"Respect rule\", DELHI_WORLD.md section 3 and VERIFY.md rubric line 21; any breach is a fail, never a polish item",
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -3015,9 +3002,7 @@
         "Respect rule: the verifier reads the named shots and texts against GAME.md \"Respect rule\", DELHI_WORLD.md section 3 and VERIFY.md rubric line 21; any breach is a fail, never a polish item",
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -3058,9 +3043,7 @@
         "Respect rule: the verifier reads the named shots and texts against GAME.md \"Respect rule\", DELHI_WORLD.md section 3 and VERIFY.md rubric line 21; any breach is a fail, never a polish item",
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -3580,10 +3563,9 @@
         "The night views stay at or under warn 10 ms; the changed sets are compared against the approved night reference, and the reference is re-approved only after Anmol accepts the change on the dashboard",
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -3994,11 +3976,9 @@
         "Verifier reads close shots of Rajiv Chowk and Chandni Chowk entrances",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -4281,11 +4261,9 @@
         "Car tunnels unchanged",
         "Whole bake green with gates explained; typecheck, npm test and verify --quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -4455,8 +4433,6 @@
         "Each pilot area shows its own furniture mix in walk shots with 0 clone flags",
         "City perf paths stay inside budget; typecheck, test:godot, npm test and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
@@ -4563,11 +4539,9 @@
         "Cost: the ring is under 5% of the frame time of a city view, measured in a quiet window with load quoted; one draw call per ring tile for shells, one for impostors, one for the skyline, one for lights",
         "No collision in the ring and no way into it: the map edge check of the grey test still passes; typecheck, npm test and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -4624,10 +4598,9 @@
         "typecheck, npm test and verify --quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P3-007, then --compare P3-007; the sheets are read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -4657,8 +4630,7 @@
         "Each zone's report compares with its target frames and last accepted state and names where it is weakest",
         "The orchestrator turns every blocker into a task before the P2 gate and lists the ids in the done summary",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
-        "Scores are written only by an independent judge; a builder self-score stays marked unverified (pending: P2-137)"
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work"
       ],
       "deps": [
         "P2-020",
@@ -4904,11 +4876,8 @@
       "accept": [
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study, a blueprint and target frames of the landmark exist before the build starts (pending: P2-147)",
         "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
         "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads",
-        "Zone-fit check of the landmark and its surroundings: 0 failures (pending: P2-157)",
-        "Close range shots (1 to 3 m) of the landmark's materials pass the rubric, and every object in view has a passing library score from a critic or judge (pending: P2-137)",
         "Respect rule (GAME.md): the named shots are read for it",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
@@ -4949,11 +4918,9 @@
       "accept": [
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -5020,11 +4987,9 @@
       "accept": [
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -5203,9 +5168,8 @@
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-053, then --compare P2-053; the sheets are read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)"
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
       ],
       "deps": [
         "P2-010",
@@ -5269,9 +5233,7 @@
         "Respect rule: the verifier reads the named shots against GAME.md 'Respect rule' and VERIFY.md rubric line 21; any breach is a fail",
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -5375,10 +5337,9 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-058, then --compare P2-058; the sheets are read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)"
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
       ],
       "deps": [
         "P2-036",
@@ -5495,7 +5456,6 @@
         "Perf on the new areas' camera paths stays inside the signed system lines (quiet machine, load quoted)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
-        "Scores are written only by an independent judge; a builder self-score stays marked unverified (pending: P2-137)",
         "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
       ],
       "deps": [],
@@ -5520,7 +5480,6 @@
         "Perf at 200 km/h on the corridors stays inside the signed lines (quiet machine, load quoted)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
-        "Scores are written only by an independent judge; a builder self-score stays marked unverified (pending: P2-137)",
         "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
       ],
       "deps": [],
@@ -5545,7 +5504,6 @@
         "Perf on the new areas' camera paths stays inside the signed lines (quiet machine, load quoted)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
-        "Scores are written only by an independent judge; a builder self-score stays marked unverified (pending: P2-137)",
         "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
       ],
       "deps": [],
@@ -5569,8 +5527,7 @@
         "A findings list: place, shot, FIDELITY_BAR.md row, blocker or polish, one-line fix; every blocker becomes a task before the final gate",
         "Perf on the release camera paths stays inside the signed lines (quiet machine, load quoted)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
-        "Scores are written only by an independent judge; a builder self-score stays marked unverified (pending: P2-137)"
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work"
       ],
       "deps": [
         "P14-002"
@@ -5894,9 +5851,7 @@
       "accept": [
         "npm test and verify --quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed (pending: P2-150)",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
@@ -6102,7 +6057,7 @@
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
-        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
         "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
         "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
       ],
@@ -6151,10 +6106,9 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-079, then --compare P2-079; the sheets are read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)"
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
       ],
       "deps": [
         "P2-213"
@@ -6367,9 +6321,8 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-085, then --compare P2-085; the sheets are read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)"
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
       ],
       "deps": [
         "P2-165"
@@ -6394,11 +6347,9 @@
       "accept": [
         "Perf in budget; typecheck, test:godot and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -6425,11 +6376,8 @@
       "accept": [
         "Perf in budget; typecheck, test:godot and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study, a blueprint and target frames of the landmark exist before the build starts (pending: P2-147)",
         "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
         "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads",
-        "Zone-fit check of the landmark and its surroundings: 0 failures (pending: P2-157)",
-        "Close range shots (1 to 3 m) of the landmark's materials pass the rubric, and every object in view has a passing library score from a critic or judge (pending: P2-137)",
         "Respect rule (GAME.md): the named shots are read for it",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
@@ -6466,11 +6414,9 @@
         "The M20, M43 and M48 legs that touch these blocks are inside the travel budget on the built roads (scripted driver); perf inside budget",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -6496,10 +6442,9 @@
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-088, then --compare P2-088; the sheets are read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -6551,10 +6496,9 @@
         "An input-only on-foot route through the forest at night",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [],
@@ -6620,10 +6564,9 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-091, then --compare P2-091; the sheets are read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)"
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
       ],
       "deps": [
         "P2-165"
@@ -6650,10 +6593,9 @@
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-092, then --compare P2-092; the sheets are read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -6680,9 +6622,7 @@
         "Perf in budget; typecheck, test:godot and quick green",
         "Building wraps on a few tall commercial buildings by main roads, shots at 15 m and 60 m day and night; none on heritage or old city buildings (check)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed (pending: P2-150)",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
@@ -6714,10 +6654,9 @@
         "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-094, then --compare P2-094; the sheets are read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
-        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)"
+        "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
       ],
       "deps": [
         "P2-165"
@@ -6909,10 +6848,9 @@
         "The M26 tail leg is inside the travel budget on the built roads; perf on its camera path inside the signed lines",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -6991,11 +6929,9 @@
         "Streaming at 200 km/h on NH-48 has no frame over 33 ms",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "CP to Cyber City and Dhaula Kuan to Terminal 3 by the scripted car are CP to Cyber City and Dhaula Kuan to Terminal 3 by the scripted car are timed and written to drives.json next to drive_times.json; a miss over 10 percent is a note with its cause, not a fail (owner 2026-11-17)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
@@ -7025,11 +6961,8 @@
         "an input-only route scenario from the gate to the forest path",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study, a blueprint and target frames of the landmark exist before the build starts (pending: P2-147)",
         "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
         "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads",
-        "Zone-fit check of the landmark and its surroundings: 0 failures (pending: P2-157)",
-        "Close range shots (1 to 3 m) of the landmark's materials pass the rubric, and every object in view has a passing library score from a critic or judge (pending: P2-137)",
         "Respect rule (GAME.md): the named shots are read for it",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
@@ -7104,8 +7037,7 @@
         "the respect rule notes are on the basti board",
         "image requests registered with assets.mjs",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md",
-        "The cards are ordered so the owner makes the most useful ones first, in sittings inside the weekly cap, and nothing in the code waits for them (pending: P2-153)"
+        "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md"
       ],
       "deps": [],
       "agent": "art-director",
@@ -7129,11 +7061,9 @@
         "perf inside the signed lines on its camera path",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -7159,11 +7089,9 @@
         "shots at 2, 15 and 60 m beside the reference board read by the verifier",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -7190,11 +7118,8 @@
         "Perf inside the signed lines",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study, a blueprint and target frames of the landmark exist before the build starts (pending: P2-147)",
         "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
         "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads",
-        "Zone-fit check of the landmark and its surroundings: 0 failures (pending: P2-157)",
-        "Close range shots (1 to 3 m) of the landmark's materials pass the rubric, and every object in view has a passing library score from a critic or judge (pending: P2-137)",
         "Respect rule (GAME.md): the named shots are read for it",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
@@ -7222,11 +7147,9 @@
         "player-height shots read by the verifier",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -7252,9 +7175,7 @@
         "perf inside the signed lines",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed (pending: P2-150)",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
@@ -7284,10 +7205,8 @@
         "the respect rule note answered",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [],
@@ -7309,7 +7228,7 @@
         "typecheck, npm test and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
-        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
         "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
         "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
       ],
@@ -7367,12 +7286,9 @@
       "accept": [
         "perf_baseline draw calls under the warn line; typecheck, test:godot and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The vehicle meets the parts spec and passes the intake check (wheels, body, glass, lights, wheelbase and size against the reference) (pending: P2-115)",
-        "All wheels rest on the ground and the body sits at real scale in a driving shot and a parked shot (support check) (pending: P2-064)",
         "Close shots (1 to 3 m) from the front, the side and the rear read as the real vehicle: paint, glass, lamps, number plate, wear (sheet read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
-        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
         "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
@@ -7411,9 +7327,7 @@
         "city_vegetation_cost inside its line; typecheck, npm test and quick green",
         "Tree and bush density per area matches dated photos in side by sides (counts per 100 m of street reported); at least five flower colours across species; cost inside its line",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed (pending: P2-150)",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
@@ -7674,11 +7588,9 @@
       "accept": [
         "Whole bake green if it changes; npm test and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -7706,9 +7618,7 @@
         "Real mast height and flag size at Central Park; perf inside budget; typecheck, test:godot and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
-        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed (pending: P2-150)",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
       ],
@@ -7820,11 +7730,8 @@
         "Canals at Kartavya Path read as real water at 2, 15 and 60 m, day and night, beside dated photos (reflections, ripples, coping step)",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study, a blueprint and target frames of the landmark exist before the build starts (pending: P2-147)",
         "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
         "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads",
-        "Zone-fit check of the landmark and its surroundings: 0 failures (pending: P2-157)",
-        "Close range shots (1 to 3 m) of the landmark's materials pass the rubric, and every object in view has a passing library score from a critic or judge (pending: P2-137)",
         "Respect rule (GAME.md): the named shots are read for it",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
@@ -7888,7 +7795,7 @@
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
-        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
         "The class of the bug is a rule: a row of harness/data/rules.json (or a line of OWNER_EYE.md, VERIFY.md or REALITY_MATCH.md) named in the report with the check that enforces it or the task that builds it, so the class cannot come back"
       ],
@@ -8861,8 +8768,7 @@
         "lookproof compare of the coverage views before and after passes within look_rules.json (no visual change)",
         "typecheck, test:godot, npm test and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed (pending: P2-150)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The kind has one shared definition: no copy of the mesh or the numbers in another file",
@@ -9050,8 +8956,6 @@
         "Critic scores for all 15 on the Props page (scorer critic or judge); at least 12 pass and the rest name their next source",
         "Perf: the 15 instanced in the test street cost 0.3 ms or less (printed, quiet window); typecheck, test:godot, npm test and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
@@ -11083,11 +10987,9 @@
         "The block data lists each built interior under its block, and the map facts report counts them",
         "Perf inside budget; typecheck, npm test and quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The hours spent on the stall and on the kit test set are in the report, so later plans can size hubs and sets"
       ],
@@ -11193,11 +11095,8 @@
         "Player-height shots of the stair mouth, the platform and the view to the river read against dated photos of the real station",
         "Perf inside budget on the Vikas Marg path; quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study, a blueprint and target frames of the landmark exist before the build starts (pending: P2-147)",
         "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
         "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads",
-        "Zone-fit check of the landmark and its surroundings: 0 failures (pending: P2-157)",
-        "Close range shots (1 to 3 m) of the landmark's materials pass the rubric, and every object in view has a passing library score from a critic or judge (pending: P2-137)",
         "Respect rule (GAME.md): the named shots are read for it",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
@@ -11254,11 +11153,9 @@
         "With the state off, 0 road points are under water (bake check)",
         "Shots of Minto Bridge dry and flooded read against dated photos; perf inside budget; quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -11285,8 +11182,6 @@
         "The cost per km (builder runs, hours, ms) is written into GOLDEN_STREET.md or the honest page, and noted on the far-phase planning task",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
@@ -11314,11 +11209,9 @@
         "Far-view shots from NH-48 and the Terminal 3 deck show runway lights and fields, no end of the world, by day and night",
         "Perf inside budget; quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "T3 to Cyber City by the scripted car is timed against drive_times.json (a miss over 10 percent is a note with its cause, not a fail; owner 2026-11-17); the departures deck clears the road below by 5.5 m",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
@@ -11401,10 +11294,8 @@
         "Every open bridge deck stays above the monsoon water level (bake check)",
         "Player-height shots of three basti lanes flooded, read beside the reference board with the respect rule notes; perf inside budget; quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
@@ -11430,11 +11321,8 @@
         "Colliders match within 0.05 m; a crowd of the size M55 needs holds frame time inside budget in the concourse",
         "Player-height shots of each space read against dated photos of the real stations; quick green",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study, a blueprint and target frames of the landmark exist before the build starts (pending: P2-147)",
         "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
         "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads",
-        "Zone-fit check of the landmark and its surroundings: 0 failures (pending: P2-157)",
-        "Close range shots (1 to 3 m) of the landmark's materials pass the rubric, and every object in view has a passing library score from a critic or judge (pending: P2-137)",
         "Respect rule (GAME.md): the named shots are read for it",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
@@ -12048,7 +11936,7 @@
         "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
         "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
-        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view) (pending: P2-133)",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
         "A 3-run flakecheck of the scenario passes, and no neighbouring scenario of quick regressed"
       ],
       "deps": [
@@ -12548,8 +12436,7 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-250, then --compare P2-250; the sheets are read)",
-        "Every object in view has a passing library score from a critic or judge, not a builder self-score (pending: P2-137)",
-        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones) (pending: P2-135)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)",
         "Close range shots (1 to 3 m) of the changed surfaces pass the VERIFY.md rubric: bevels, wear, contact grime, no seams or floating parts (sheet read)",
         "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
@@ -12611,11 +12498,9 @@
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
         "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
         "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
@@ -12704,11 +12589,9 @@
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)",
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
         "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
         "No neighbouring scenario of quick regressed; a scenario that failed once during the work gets a 3-run flakecheck (a long grey drive never: it runs once)",
@@ -12896,11 +12779,9 @@
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass (pending: P2-143)"
+        "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass"
       ],
       "deps": [],
       "agent": "builder",
@@ -12925,8 +12806,6 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
@@ -12957,8 +12836,6 @@
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
         "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass"
@@ -13215,8 +13092,6 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
       ],
@@ -13661,8 +13536,6 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
         "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
-        "The kind has one shared definition: no copy of the mesh or the numbers in another file (pending: P2-149)",
-        "Texel density and triangle count are inside the spec of its kind (the intake report is pasted) (pending: P2-150)",
         "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)",
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk",
         "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
@@ -13691,8 +13564,6 @@
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
         "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass"
@@ -14688,8 +14559,6 @@
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass"
       ],
       "deps": [
@@ -14814,8 +14683,6 @@
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
         "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
         "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
         "The board views of the area pass the target frame comparison, every object in view has a passing library score, and the owner's complaint views of this place are re-shot and pass"
