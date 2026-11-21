@@ -2432,3 +2432,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-21 21:32 mentor message mmwqlk02a handled (triage direction): Applying all 8 review changes (quality bar, critic, judge, photos and eye-level shots unchanged), switching to the shorter golden plan, and an early look notice after P2-160 merges.
 - 2026-11-21 21:43 added 7 tasks: P2-304, P2-305, P2-306, P2-307, P2-308, P2-309, P3-042
 - 2026-11-21 21:44 [P2-307] deps now: P2-309
+- 2026-11-21 21:44 [P2-301] deps now: P2-306
