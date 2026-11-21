@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:17:16.220Z",
+  "updated": "2026-11-21T16:17:19.752Z",
   "phases": [
     {
       "id": "P0",
@@ -10714,7 +10714,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "mentor",
-      "status": "partial",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-16: roads only. Run only the checks of the road network (heights, slopes, clearances, tunnels and flyovers, closures and edge, reach, drive times, mission legs, no holes); drop the checks that needed blocks, landmarks, water, rail, Metro or traffic.",
@@ -10732,11 +10732,14 @@
         "reason": "Command, rows, dead stretch report and sweep built and proven; the rows' final pass waits for the final bake",
         "followup": "P2-232",
         "lane": "map",
-        "forced": true
+        "forced": true,
+        "closedAt": "2026-11-21T16:17:19.752Z",
+        "closeSummary": "Bookkeeping close (replan RP-59, process review 2026-11-21 section 4): the follow-up P2-232 is done."
       },
       "summary": "greytest.mjs --checks (19 rows), Dead stretches report (55 fast runs, 19 candidates), Block sheet (67 blocks, 0 missing), grey_sweep 197 sites 394 shots; tests 14; quick 12/12.",
       "done": "2026-11-17T07:53:26.686Z",
-      "commit": "59be5e2f"
+      "commit": "59be5e2f",
+      "closed": "2026-11-21T16:17:19.752Z"
     },
     {
       "id": "P2-205",

@@ -2465,3 +2465,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-21 21:47 [P2-193] partial closed: Bookkeeping close (replan RP-59, process review 2026-11-21 section 4): the follow-up chain ends in P2-243, which is done.
 - 2026-11-21 21:47 [P2-192] partial closed: Bookkeeping close (replan RP-59, process review 2026-11-21 section 4): the follow-up chain ends in P2-243, which is done.
 - 2026-11-21 21:47 [P2-194] partial closed: Bookkeeping close (replan RP-59, process review 2026-11-21 section 4): the follow-up P2-232 is done.
+- 2026-11-21 21:47 [P2-204] partial closed: Bookkeeping close (replan RP-59, process review 2026-11-21 section 4): the follow-up P2-232 is done.
