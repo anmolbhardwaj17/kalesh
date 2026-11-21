@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:16:55.299Z",
+  "updated": "2026-11-21T16:16:58.561Z",
   "phases": [
     {
       "id": "P0",
@@ -11931,7 +11931,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "partial",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-17T04:02:42.336Z",
@@ -11942,11 +11942,14 @@
         "at": "2026-11-17T08:48:09.930Z",
         "reason": "Loha Pul deck, seam gate, CP ramp, climbs done; S018 needs the rail patch rebake (in P2-218); kerb wedges, Mehmaanpur, Tilak island and nose to P2-234",
         "followup": "P2-218",
-        "lane": "map"
+        "lane": "map",
+        "closedAt": "2026-11-21T16:16:58.561Z",
+        "closeSummary": "Bookkeeping close (replan RP-59, process review 2026-11-21 section 4): the follow-up chain ends in P2-243, which is done."
       },
       "summary": "Loha Pul upper deck; side by side rule in the pilot; FRAME-20 seam gate; CP ramp 18 to 0 pairs; climbs a measurement fault; npm test 1541/1541; quick 12/12.",
       "done": "2026-11-17T08:48:09.930Z",
-      "commit": "996a99d4"
+      "commit": "996a99d4",
+      "closed": "2026-11-21T16:16:58.561Z"
     },
     {
       "id": "P2-232",
