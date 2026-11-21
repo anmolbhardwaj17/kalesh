@@ -2,15 +2,13 @@
 
 Paste the block below after `/goal` to restart the golden street run. Saved 2026-11-19 when the owner paused the run.
 
-## Where it stopped (2026-11-19, night: stopped by the owner, "stop work wherever it can be stopped safely")
-- Merged today: P2-076 (PR 200), P2-147 (201), P2-267 relight fix (202), P2-158 golden blueprint (203), prop bar 7.5 (204).
-- The cut (owner: "Okay, then yes, cut it."): golden street first, light process; modes in one block in the project rules; parked in DEFERRED.md: P2-064, P2-151, P2-157, P2-140, reels P2-167 to P2-182, process tooling (10 tasks), and P2-115 vehicles (owner: vehicles not final; P2-161 uses stand-ins, the judge marks vehicle looks later). Two builders plus one verifier.
-- Prop bar 7.5 for every prop (owner). With it the jaali, lamp and planter pass; P2-155 is at 14 of 15, only cc_bollard_octagonal (7.38) is left.
-- In flight, stopped and saved unverified (pushed): P2-159 street build at b12d2543 on task/P2-159-golden-street-build in the main checkout (its rebake tiles 099142ac9bcd97 are in game/world/tiles; still to do: golden views, quick, report, verifier). P2-264 at a8291820 on task/P2-264-walkup-props in .worktrees/lane2 (bollard only, then quick and a critic score). Resume each from its commit; task notes say what is left.
-- The main checkout is on task/P2-159-golden-street-build, not main. The dashboard runs from it.
-- Next after these: P2-156, P2-013, P2-162, P2-163, P2-160, P2-161, P2-164, P2-265, P2-268, P2-269 (templates), P2-270 (dashboard agents path: until fixed, copy harness/state/agents.json into .git/harness-state/harness/state/ after agents.mjs set), the judge's exam, P2-165. Then P2-271 (benches by area) and P2-266.
-- The play copy is 12 h old (cfc652c0): run playcopy.mjs --verified once P2-159 merges.
-- Open notice for the owner: N34 (subway at the Red Fort: default, entry built but shut).
+## Where it stopped (2026-11-22, fresh session for the log size, 46 MB)
+
+- Merged and done since 19 Nov: P2-159, P2-264, P2-156, P2-013 (with P2-299 people fix and P2-296 cost fix), P2-161, P2-162, P2-292, P2-275 and P2-298 (fort edge, Lal Mandir), P2-160 (golden props, PR 218), P2-305 early look (notice N39, 3 shots in progress/). P2-265 flicker is a partial: its follow-up is P2-301; run `task.mjs done P2-265` when P2-301 is done.
+- Process review (Fable, harness/reports/process/process_review_2026-11-21.md, local): applied per the owner ("Bro u can decide best I feel"). Done: task plan (RP-59), agent instructions (tests once, verifier reuse and depth, leftovers to P2-308, coupled counts balanced once in P2-307, golden-only scope, right-size rule), acceptance cut. Still to do: split decisions.md into a short current file plus the archive (P2-127 or the light slot), trim CLAUDE.md to the live loop, and the builder tasks P2-304 (tests once per tree), P2-306 (snapshot reuse), P2-309 (clean-window perf).
+- Mode: ONE BUILDER PLUS ONE VERIFIER (owner 2026-11-21). Stop each agent (TaskStop) and its wait loops at hand-back.
+- Order to the owner's hands: P2-304, P2-306, P2-301 (golden prop finish batch: model flicker, near-shadow check, clone re-measure), P2-164 (day, dusk, night, named fault list), P2-163 (quiet-window frame cost), P2-309 if needed, P2-307 (balance pass of the 17 rows), P2-165 (judge exam, verdict, red notice). Then P2-308 polish batch. `next` may print bugs first (P2-270, P2-118): take the golden order unless a bug blocks the street.
+- Dressing cost line is 0.65 ms with near shadows (decision 2026-11-21); the Chowk mouth reads 0.59 to 0.70, noise-limited.
 
 ## The prompt
 
@@ -25,8 +23,8 @@ If Anmol changes a target, scope or rule, his words in decisions.md replace the 
 
 How to work:
 
-Follow CLAUDE.md, its modes (TWO BUILDERS PLUS ONE VERIFIER; GOLDEN STREET FIRST, LIGHT PROCESS), decisions.md and knowledge.md. First read harness/state/GOAL_PROMPT.md "Where it stopped" and run node harness/bin/task.mjs status.
-Two builders at once (main checkout and .worktrees/lane2) on tasks that touch different files, plus one verifier only for tasks that change what is seen or played. Register every agent with agents.mjs set and clear it at hand-back. Opus for builders and planners, Sonnet for verifiers and small mechanical work. Fable only if Anmol raises the budget.
+Follow CLAUDE.md, its modes (ONE BUILDER PLUS ONE VERIFIER; GOLDEN STREET FIRST, LIGHT PROCESS; LIGHT SLOT), decisions.md and knowledge.md. First read harness/state/GOAL_PROMPT.md "Where it stopped" and run node harness/bin/task.mjs status.
+One builder at a time (owner 2026-11-21), plus one verifier only for tasks that change what is seen or played. Register every agent with agents.mjs set and clear it at hand-back. Opus for builders and planners, Sonnet for verifiers and small mechanical work. Fable only if Anmol raises the budget.
 Fix targets are a number in the task's own area, at most 2 rounds, then merge what works and list the rest with a fix task. Prop pass bar 7.5, no line under 6. A task that fails twice gets a root cause check.
 The map is signed and locked: any road or block move goes to Anmol first as a notice with a recommended default.
 Quality bar: FIDELITY_BAR.md and OWNER_EYE.md, a frame that sits next to Watch Dogs 2 or GTA V, in stylised B. Photos are references for kind and condition, not a copy list; owner and Google photos stay gitignored. Agents build props in code as real meshes; Anmol gives only vehicles, the player and hero characters. Builder self-scores never count; critic scores enter through node harness/bin/reality.mjs critic <report>.
