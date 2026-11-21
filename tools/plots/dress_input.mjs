@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { boundaryRuns, joinRuns, simplify } from './edges.ts';
 import { CL_ROAD, cellOf, scanPolygon, scanTriangle } from './raster.ts';
-import { checkDressing, planOf, streetLength, targetsOf } from '../bake/areas/dressing.ts';
+import { checkDressing, planOf, streetLength, targetsOf, withoutUnaccepted } from '../bake/areas/dressing.ts';
 import { buildIndex, mergeArchetype, mergeProfile, parseAreaFiles, resolveAt } from '../bake/areas/profiles.ts';
 
 /** Tile materials of each walk set (a footprint of a set stands on its own class; edges come from its triangles). */
@@ -225,10 +225,13 @@ function areaFiles(root) {
  * `landmarks` the folder's landmarks.json list.
  */
 export function dressInput({ root, grid, cls, extras, runs, toWorld, kmWorld, landmarks, lowAt, log = () => {} }) {
-  const data = JSON.parse(fs.readFileSync(path.join(root, 'harness', 'data', 'dressing.json'), 'utf8'));
-  const { library, accepted } = placeable(root, data);
-  const problems = checkDressing(data, library, accepted);
+  const given = JSON.parse(fs.readFileSync(path.join(root, 'harness', 'data', 'dressing.json'), 'utf8'));
+  const { library, accepted } = placeable(root, given);
+  // the data's own faults stop the pass; a kind under the critic bar only leaves the street (withoutUnaccepted)
+  const problems = checkDressing(given, library);
   if (problems.length) throw new Error(`dressing.json: ${problems.slice(0, 5).join('; ')}`);
+  const { data, dropped } = withoutUnaccepted(given, accepted);
+  if (dropped.length) log(`dressing: left out until a counting score passes them: ${dropped.join(', ')}`);
   const ad = parseAreaFiles(areaFiles(root));
   const index = buildIndex(ad, (lon, lat) => { const [x, z] = toWorld(lat, lon); return { x, z }; });
   const inRing = (x, z, ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i]; const b = ring[j]; if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };

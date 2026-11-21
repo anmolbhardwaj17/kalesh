@@ -12,7 +12,7 @@ import type { DressInput, Plan as PlotPlan, Rules } from './plan.ts';
 import { makePlan } from './plan.ts';
 import { auditPlaced, derow, detwin } from './place_recipes.ts';
 import type { DressData, Edge } from '../bake/areas/dressing.ts';
-import { checkDressing, layEntry, layPlans, metric, planOf, recipeOf, religiousOutside, rng } from '../bake/areas/dressing.ts';
+import { checkDressing, layEntry, layPlans, metric, planOf, recipeOf, religiousOutside, rng, withoutUnaccepted } from '../bake/areas/dressing.ts';
 import { dirOf, layBeds, layPoints } from '../bake/areas/dressing_fixed.ts';
 import type { BedSpec, FitFn, PointEntry, Try } from '../bake/areas/dressing.ts';
 // @ts-expect-error a plain .mjs module without types
@@ -99,7 +99,10 @@ describe('recipes', () => {
   it('name library kinds only, each with a model, and only kinds a zone may place (criterion 8)', () => {
     const { library, accepted } = placeable(ROOT, DATA);
     expect(library.size).toBeGreaterThan(20);
-    expect(checkDressing(DATA, library, accepted)).toEqual([]);
+    // the data's own faults stop the plot pass; a kind under the critic bar only leaves the street (P2-160 round 2)
+    expect(checkDressing(DATA, library)).toEqual([]);
+    const placed = withoutUnaccepted(DATA, accepted);
+    expect(checkDressing(placed.data, library, accepted)).toEqual([]);
     // every recipe resolves (extends) and every class it names has a rate or is a ring's own kind
     for (const name of Object.keys(DATA.recipes)) expect(Object.keys(recipeOf(DATA, name)).length).toBeGreaterThan(0);
     // a kind that is not in the library is refused
@@ -108,6 +111,12 @@ describe('recipes', () => {
     // a library kind the critic has not passed (and the owner has not accepted) is refused too
     const notYet = { ...DATA, kinds: { ...DATA.kinds, billboard_scaffold: { half: [0.5, 3] as [number, number] } }, recipes: { ...DATA.recipes, y: { classes: { bins: [{ kind: 'billboard_scaffold', edges: ['foot:road'], out: [0.3, 0.4] as [number, number] }] } } } };
     expect(checkDressing(notYet, library, accepted).some((p) => p.includes('billboard_scaffold is not an accepted kind'))).toBe(true);
+    // ... and the plot pass leaves it out of every recipe, point and bed instead of stopping
+    const left = withoutUnaccepted({ ...notYet, points: [...(notYet.points ?? []), { id: 'bb', area: 'pd01_market', kind: 'billboard_scaffold', at_km: [0.7, 4.7], set: ['foot'] } as never] }, accepted);
+    expect(left.dropped).toContain('billboard_scaffold');
+    expect(JSON.stringify(left.data.recipes)).not.toContain('billboard_scaffold');
+    expect((left.data.points ?? []).some((pt) => pt.kind === 'billboard_scaffold')).toBe(false);
+    expect(checkDressing(left.data, library, accepted)).toEqual([]);
   });
 
   it('take the golden street rings from their blueprint (the midpoints of its ranges)', () => {

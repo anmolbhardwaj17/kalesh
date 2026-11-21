@@ -52,8 +52,11 @@ func test_a_tile_draws_its_kinds_solid_and_counts_its_life() -> void:
 		t.ok(str(mi.name).begins_with("Dress_"), "%s is named for the stream layers hook" % mi.name)
 		var kind := str(mi.get_meta("prop_kind"))
 		var cast := mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if kind == "bollard_striped" or kind == "dustbin_street":
-			t.ok(not cast, "%s: small dressing casts no sun shadow" % mi.name)
+		# rule lk_prop_near_shadow (2026-11-21): a walk-up prop's near level casts a sun shadow
+		if (kind == "bollard_striped" or kind == "dustbin_street") and str(mi.name).contains("_lod0_"):
+			t.ok(cast, "%s: the near level of a walk-up prop casts a sun shadow" % mi.name)
+		if kind == "dustbin_street" and str(mi.name).contains("_lod2_"):
+			t.ok(not cast, "%s: a far level (from 51 m) casts no sun shadow" % mi.name)
 		if kind == "bollard_striped":
 			t.ok(mi.position == tile.origin, "the tile's MultiMesh sits at the tile origin")
 			t.ok(mi.multimesh == null, "%s: no MultiMesh drawn before a band pass (an empty level is no draw call)" % mi.name)

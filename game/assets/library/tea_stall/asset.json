@@ -10,26 +10,27 @@
   "files": [
     "game/assets/library/tea_stall/tea_stall.glb"
   ],
-  "sha256": "0bea1ad9271cd2c11780226077143aba68436952cc4926bcd5a22131c74b08c2",
+  "sha256": "eaf7688946b1ab75fff29486087405d202950befb818799b13652e1b9a600e58",
   "measured": {
     "tris": [
-      1678,
+      1850,
       259,
       52
     ],
-    "texelDensity": 1024,
+    "texelDensity": 916,
     "materials": [
       "wood_plank",
       "metal_painted",
       "print_sign",
       "metal_galvanised",
       "plastic_moulded",
+      "emit_glow",
       "kit_glass",
       "emit_lamp_head"
     ],
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-20T22:09:57.771Z",
+  "date": "2026-11-21T17:20:39.305Z",
   "report": "harness/reports/intake/tea_stall.json"
 }

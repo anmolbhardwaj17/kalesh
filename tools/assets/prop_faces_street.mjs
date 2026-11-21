@@ -8,7 +8,9 @@
 //                                         packers and movers (0.22 x 0.36 m each)
 //   electric_box_face.png     768 x 256   danger plate, the pillar's stencil, an electrician's sticker
 //   dustbin_labels.png        512 x 1024  the twin bin's two front panels (0.3 x 0.3 m each): wet (green), dry (blue)
-//   tea_stall_board.png       1024 x 384  the stall's tin board, 1.0 x 0.375 m
+//   tea_stall_board.png       1024 x 512  the stall's tin board, 1.0 x 0.375 m, and the price on its tin front
+//   stall_tarp_goods.png      1024 x 1024 the pavement stall's goods (P2-160 round 2): kinnow, onion and potato heaps,
+//                                         the crate's slats, eight masala and namkeen packets (0.09 x 0.13 m each)
 //   police_booth_face.png     1024 x 1024 the Delhi Police booth's tin board, three posters and the 112 sticker
 //   bus_stop_face.png         2048 x 1024 the shelter's name board, two ad panels and the route list
 //   billboard_flex.png        2112 x 1056 the torn flex left on the billboard: a faded jeweller's ad, 4.1 x 2.05 m
@@ -133,13 +135,102 @@ export function dustbinSvg({ w = 512, h = 1024 } = {}) {
 }
 
 /** The tea stall's board: yellow tin, red name, the goods and the number (Old Delhi chai stalls, 2019 to 2026). */
-export function teaBoardSvg({ w = 1024, h = 384 } = {}) {
-  return svg(w, h, `<rect width="${w}" height="${h}" fill="#f0c531"/><rect x="10" y="10" width="${w - 20}" height="${h - 20}" fill="none" stroke="#b42318" stroke-width="10"/>`
+export function teaBoardSvg({ w = 1024, h = 512 } = {}) {
+  // (P2-160 round 2) soot climbing from the stove over the board's west end (the reader's right), and under the board
+  // (y 384..512) the price painted by hand on the blue tin front of the counter, 1.0 x 0.25 m
+  const soot = '<defs><radialGradient id="soot" cx="0.5" cy="1" r="0.9"><stop offset="0" stop-color="#140f0b" stop-opacity="0.85"/><stop offset="0.55" stop-color="#2a2018" stop-opacity="0.45"/><stop offset="1" stop-color="#2a2018" stop-opacity="0"/></radialGradient></defs>'
+    + '<clipPath id="sootc"><rect width="1024" height="384"/></clipPath><g clip-path="url(#sootc)"><ellipse cx="850" cy="384" rx="210" ry="300" fill="url(#soot)"/><ellipse cx="900" cy="384" rx="90" ry="200" fill="url(#soot)"/></g>';
+  const price = `<rect x="0" y="384" width="${w}" height="128" fill="#2f5f8c"/>`
+    + fitLine('mukta_b', 'कड़क चाय ₹10', { x: 340, y: 470, maxW: 560, size: 86, attrs: 'fill="#f4efe0" opacity="0.9"' }).svg
+    + fitLine('oswald', 'SPECIAL ₹15', { x: 820, y: 466, maxW: 300, size: 58, attrs: 'fill="#f0c531" opacity="0.9"' }).svg
+    + '<rect x="0" y="490" width="1024" height="22" fill="#3a2a1a" opacity="0.35"/>' + scuffs([[80, 420, 120, 3], [600, 430, 90, -6], [900, 500, 70, 2]], '#cfd8e0', 0.45);
+  return svg(w, h, price + `<rect width="${w}" height="384" fill="#f0c531"/><rect x="10" y="10" width="${w - 20}" height="364" fill="none" stroke="#b42318" stroke-width="10"/>`
     + fitLine('mukta', 'राजू टी स्टॉल', { x: w / 2, y: 150, maxW: 900, size: 140, attrs: 'fill="#b42318"', stroke: '#5a1008', strokePx: 6 }).svg
     + fitLine('mukta_b', 'चाय • कॉफ़ी • बिस्कुट • मठरी', { x: w / 2, y: 250, maxW: 880, size: 70, attrs: 'fill="#1d2f6b"' }).svg
     + fitLine('oswald', 'Mob. 98112 34567', { x: w / 2, y: 340, maxW: 600, size: 62, attrs: 'fill="#1b1b1b"' }).svg
     + scuffs([[120, 60, 140, 6], [700, 300, 160, -3], [420, 200, 80, 12]], '#fff7d6', 0.5)
-    + '<rect x="0" y="0" width="1024" height="90" fill="#2b2118" opacity="0.18"/>' + grime(0, 0, w, h, 'g5', 0.4));
+    + '<rect x="0" y="0" width="1024" height="90" fill="#2b2118" opacity="0.18"/>' + grime(0, 0, w, 384, 'g5', 0.4) + soot);
+}
+
+/** A seeded heap of round produce in a cell: dark gaps between the pieces, each piece shaded from the top left with a
+ * rim in shadow, sizes and tints drawn from the lists. `piece(x, y, r, tint, k)` draws one piece. */
+const heapCell = (x0, y0, w, h, seed, rMin, rMax, gap, piece) => {
+  let s = seed;
+  const r = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  let out = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${gap}"/>`;
+  const step = (rMin + rMax) * 0.92;
+  let k = 0;
+  for (let y = y0 - rMax * 0.5, row = 0; y < y0 + h + rMax; y += step * 0.86, row++) {
+    for (let x = x0 - rMax + (row % 2) * step * 0.5; x < x0 + w + rMax; x += step) {
+      const rr = rMin + r() * (rMax - rMin);
+      out += piece(x + (r() - 0.5) * step * 0.3, y + (r() - 0.5) * step * 0.3, rr, r(), k++);
+    }
+  }
+  return `<g><clipPath id="hc${seed}"><rect x="${x0}" y="${y0}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#hc${seed})">${out}</g></g>`;
+};
+
+/** The pavement stall's goods (P2-160 round 2; critic: "the goods read as toy paper squares at 2 m"; the fruit and
+ * vegetable stalls of Netaji Subhash Marg and Chandni Chowk, Street View 2025-10): a heap of kinnow (orange, dimpled,
+ * a green stalk end here and there), a heap of red onions (papery pink to purple skins with streaks and dry tops), a
+ * heap of potatoes (dusty brown, eyes), the slats of a wooden crate (rough boards, nail heads, a stencilled mark) and
+ * eight sachet packets (masala and namkeen: printed film with a crimped silver seal top and bottom, a window, the
+ * name in Hindi and a price). Laid out: kinnow 0..512 x 0..512, onion 512..1024 x 0..512, potato 0..512 x 512..768,
+ * crate slats 0..512 x 768..1024, packets 512..1024 x 512..1024 (4 across, 2 down, 128 x 256 each). */
+export function stallGoodsSvg({ w = 1024, h = 1024 } = {}) {
+  const grad = `<defs>
+    <radialGradient id="kin" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffc36a"/><stop offset="0.45" stop-color="#f08a1c"/><stop offset="0.85" stop-color="#b9560c"/><stop offset="1" stop-color="#6e2f08"/></radialGradient>
+    <radialGradient id="oni" cx="0.38" cy="0.3" r="0.78"><stop offset="0" stop-color="#e6a9b4"/><stop offset="0.4" stop-color="#b54a6a"/><stop offset="0.85" stop-color="#6e2240"/><stop offset="1" stop-color="#3a1020"/></radialGradient>
+    <radialGradient id="pot" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#d9b98a"/><stop offset="0.5" stop-color="#a8804e"/><stop offset="0.9" stop-color="#6b4a28"/><stop offset="1" stop-color="#3e2a16"/></radialGradient>
+  </defs>`;
+  const kinnow = heapCell(0, 0, 512, 512, 11, 30, 38, '#3a2410', (x, y, r, t) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#kin)"/>`
+    + `<circle cx="${(x - r * 0.3).toFixed(1)}" cy="${(y - r * 0.35).toFixed(1)}" r="${(r * 0.18).toFixed(1)}" fill="#fff1c8" opacity="0.45"/>`
+    + (t < 0.3 ? `<circle cx="${(x + r * 0.15).toFixed(1)}" cy="${(y - r * 0.1).toFixed(1)}" r="${(r * 0.1).toFixed(1)}" fill="#4f6b22"/>` : '')
+    + (t > 0.9 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#8a9a2a" opacity="0.2"/>` : '')
+    + `<path d="M ${(x + r * 0.95).toFixed(1)} ${(y - r * 0.2).toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(x - r * 0.3).toFixed(1)} ${(y + r * 0.95).toFixed(1)} A ${(r * 1.1).toFixed(1)} ${(r * 1.1).toFixed(1)} 0 0 0 ${(x + r * 0.95).toFixed(1)} ${(y - r * 0.2).toFixed(1)} Z" fill="#5a2406" opacity="0.45"/>`);
+  const onion = heapCell(512, 0, 512, 512, 17, 26, 34, '#2a1410', (x, y, r, t) => {
+    const a = (t * 70 - 35).toFixed(0);
+    return `<g transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r * 0.88).toFixed(1)}" fill="url(#oni)"/>`
+      + `<path d="M ${(x - r * 0.6).toFixed(1)} ${(y - r * 0.4).toFixed(1)} Q ${x.toFixed(1)} ${(y + r * 0.2).toFixed(1)} ${(x + r * 0.55).toFixed(1)} ${(y - r * 0.5).toFixed(1)}" stroke="#f3cfd2" stroke-width="1.6" fill="none" opacity="0.5"/>`
+      + `<path d="M ${(x - r * 0.4).toFixed(1)} ${(y + r * 0.1).toFixed(1)} Q ${x.toFixed(1)} ${(y + r * 0.6).toFixed(1)} ${(x + r * 0.5).toFixed(1)} ${(y + r * 0.05).toFixed(1)}" stroke="#4a1428" stroke-width="1.4" fill="none" opacity="0.5"/>`
+      + `<path d="M ${(x + r * 0.7).toFixed(1)} ${(y - r * 0.55).toFixed(1)} l ${(r * 0.18).toFixed(1)} ${(-r * 0.14).toFixed(1)}" stroke="#c9a77a" stroke-width="3" opacity="0.9"/>`
+      + `<path d="M ${(x + r * 0.9).toFixed(1)} ${(y - r * 0.1).toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(x - r * 0.4).toFixed(1)} ${(y + r * 0.8).toFixed(1)} A ${(r * 1.1).toFixed(1)} ${(r * 1.1).toFixed(1)} 0 0 0 ${(x + r * 0.9).toFixed(1)} ${(y - r * 0.1).toFixed(1)} Z" fill="#200810" opacity="0.4"/>`
+      + (t > 0.7 ? `<ellipse cx="${(x - r * 0.1).toFixed(1)}" cy="${(y + r * 0.2).toFixed(1)}" rx="${(r * 0.5).toFixed(1)}" ry="${(r * 0.3).toFixed(1)}" fill="#e8c9a8" opacity="0.5"/>` : '') + '</g>';
+  });
+  const potato = heapCell(0, 512, 512, 256, 23, 24, 34, '#2e2216', (x, y, r, t) => {
+    const a = (t * 160).toFixed(0);
+    return `<g transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(r * 1.15).toFixed(1)}" ry="${(r * 0.8).toFixed(1)}" fill="url(#pot)"/>`
+      + `<circle cx="${(x + r * 0.3).toFixed(1)}" cy="${(y - r * 0.1).toFixed(1)}" r="2.2" fill="#4a3018"/><circle cx="${(x - r * 0.4).toFixed(1)}" cy="${(y + r * 0.2).toFixed(1)}" r="1.8" fill="#4a3018"/>`
+      + `<ellipse cx="${x.toFixed(1)}" cy="${(y + r * 0.3).toFixed(1)}" rx="${(r * 0.9).toFixed(1)}" ry="${(r * 0.35).toFixed(1)}" fill="#8a7458" opacity="0.35"/></g>`;
+  });
+  // the crate's slats: three rough boards with dark gaps, grain, nail heads, a stencilled mark
+  let crate = '<rect x="0" y="768" width="512" height="256" fill="#1e1610"/>';
+  const boards = ['#9c7a52', '#a8875c', '#8f6f49'];
+  for (let i = 0; i < 3; i++) {
+    const y = 776 + i * 82;
+    crate += `<rect x="0" y="${y}" width="512" height="68" fill="${boards[i]}"/>`;
+    for (let g = 0; g < 7; g++) crate += `<rect x="0" y="${y + 6 + g * 9}" width="512" height="1.5" fill="#5e4428" opacity="${(0.25 + 0.1 * (g % 3)).toFixed(2)}"/>`;
+    crate += `<circle cx="22" cy="${y + 34}" r="4" fill="#3a3a38"/><circle cx="490" cy="${y + 34}" r="4" fill="#3a3a38"/>`;
+    crate += `<rect x="0" y="${y + 60}" width="512" height="8" fill="#4a3620" opacity="0.4"/>`;
+  }
+  crate += fitLine('oswald', 'NASIK  A-1', { x: 256, y: 878, maxW: 300, size: 54, attrs: 'fill="#2a2a6a" opacity="0.6"' }).svg
+    + '<rect x="0" y="960" width="512" height="64" fill="#5a4a36" opacity="0.3"/>';
+  // the packets: printed film, a window over the goods, the name, a price, the crimped seals
+  const packs = [['#c8261d', '#f6c81e', 'गरम मसाला', '₹10'], ['#f2c21b', '#b8221a', 'नमकीन', '₹5'], ['#2f7d3a', '#f4efe0', 'चाट मसाला', '₹10'],
+    ['#e8701a', '#ffffff', 'भुजिया', '₹5'], ['#1f4f9e', '#f6c81e', 'हल्दी', '₹10'], ['#7a1f5c', '#f4efe0', 'कसूरी मेथी', '₹10'],
+    ['#d9a21a', '#7a1a10', 'मठरी', '₹5'], ['#b3261e', '#ffffff', 'लाल मिर्च', '₹10']];
+  let packets = '';
+  packs.forEach(([bg, fg, name, price], i) => {
+    const x = 512 + (i % 4) * 128;
+    const y = 512 + Math.floor(i / 4) * 256;
+    packets += `<g><rect x="${x}" y="${y}" width="128" height="256" fill="${bg}"/>`
+      + `<rect x="${x}" y="${y}" width="128" height="22" fill="#c9cccf"/><rect x="${x}" y="${y + 234}" width="128" height="22" fill="#c9cccf"/>`;
+    for (let c = 0; c < 16; c++) packets += `<rect x="${x + c * 8}" y="${y}" width="3" height="22" fill="#8d9195"/><rect x="${x + c * 8}" y="${y + 234}" width="3" height="22" fill="#8d9195"/>`;
+    packets += `<ellipse cx="${x + 64}" cy="${y + 150}" rx="40" ry="34" fill="${i % 2 ? '#e8b04a' : '#a8361c'}"/><ellipse cx="${x + 64}" cy="${y + 150}" rx="40" ry="34" fill="#ffffff" opacity="0.18"/>`
+      + fitLine('mukta_b', name, { x: x + 64, y: y + 84, maxW: 112, size: 34, attrs: `fill="${fg}"` }).svg
+      + fitLine('oswald', price, { x: x + 64, y: y + 220, maxW: 60, size: 26, attrs: `fill="${fg}"` }).svg
+      + `<rect x="${x + 6}" y="${y + 24}" width="6" height="208" fill="#ffffff" opacity="0.22"/><rect x="${x + 116}" y="${y + 24}" width="6" height="208" fill="#000000" opacity="0.18"/></g>`;
+  });
+  return svg(w, h, grad + kinnow + onion + potato + crate + packets + grime(512, 512, 512, 512, 'g9', 0.22));
 }
 
 /** The Delhi Police booth's faces (owner 2026-11-20, rebuilt from the Ajmeri Gate photo), 1024 x 1024: the tin board
@@ -250,6 +341,7 @@ export const STREET_FACES = {
   'electric_box_face.png': electricBoxSvg,
   'dustbin_labels.png': dustbinSvg,
   'tea_stall_board.png': teaBoardSvg,
+  'stall_tarp_goods.png': stallGoodsSvg,
   'police_booth_face.png': policeBoothSvg,
   'bus_stop_face.png': busStopSvg,
   'billboard_flex.png': billboardFlexSvg,

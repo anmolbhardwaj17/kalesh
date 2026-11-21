@@ -330,6 +330,30 @@ export function checkDressing(data: DressData, library: Set<string>, accepted?: 
   return out;
 }
 
+/**
+ * The data without the kinds a zone may not place (P2-160 round 2): a kind the critic sends back (a REDO under the
+ * bar) leaves every recipe, blueprint point and bed until a counting score passes it again, so a rescore never stops
+ * the plot pass. Returns the kinds left out (named in a recipe, point or bed but not accepted) and the data without them.
+ */
+export function withoutUnaccepted(data: DressData, accepted: Set<string>): { data: DressData; dropped: string[] } {
+  const dropped = new Set<string>();
+  const keep = (k: string): boolean => {
+    if (accepted.has(k)) return true;
+    dropped.add(k);
+    return false;
+  };
+  const recipes: DressData['recipes'] = {};
+  for (const [name, r] of Object.entries(data.recipes)) {
+    const classes: Record<string, Entry[]> = {};
+    for (const [cls, entries] of Object.entries(r.classes ?? {})) classes[cls] = entries.filter((e) => keep(e.kind));
+    recipes[name] = { ...r, classes };
+  }
+  const points = (data.points ?? []).filter((p) => keep(p.kind));
+  const beds: Record<string, BedSpec> = {};
+  for (const [ring, b] of Object.entries(data.beds ?? {})) if (keep(b.fence) && keep(b.plant)) beds[ring] = b;
+  return { data: { ...data, recipes, points, beds }, dropped: [...dropped].sort() };
+}
+
 /** Target per 100 m of street of each class for a profile's merged values. */
 export function targetsOf(data: DressData, values: Record<string, unknown>): Record<string, number> {
   const out: Record<string, number> = {};

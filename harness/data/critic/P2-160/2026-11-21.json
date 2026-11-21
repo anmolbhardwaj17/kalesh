@@ -1,0 +1,110 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-160",
+  "commit": "e0e4bd00",
+  "sha": "e0e4bd00c378664d0cfdc2fde8a3f6d51b2ab98d",
+  "date": "2026-11-21",
+  "hash": "bd2e6c9d0bf5d9ff",
+  "from": "harness/reports/critic/P2-160.md",
+  "imported": "2026-11-21T17:03:39.148Z",
+  "recorded": [
+    "stall_tarp",
+    "tea_stall",
+    "police_booth",
+    "cc_kiosk_sandstone"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "stall_tarp",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "bamboo poles, scalloped blue tarp, plank table read as a Delhi pavement stall at 2 m (dress_close_stall",
+        "material": "faded tarp with patches and weathered bamboo, table planks plain",
+        "wear": "tarp is patched, but the table, poles and goods carry no dust or stains",
+        "detail": "the goods are stacked cloth slabs with flat colour bands and five flat coloured cards hanging as sachets, they read as toy paper squares at 2 m, not fruit, sacks, trays or packets; the shirts are flat sheets",
+        "mounting": "pole feet sit on small stones, a rope runs to the ground",
+        "light": "the bulb is a plain sphere, no glow read at night (night_pd01_market_fp_n",
+        "game": "a market stall that fits the Delhi pavement, but the goods do not read as a trade"
+      },
+      "note": "Average 7.3, under 7.5. The goods rebuild did not reach the real-goods bar named in P2-013 (fruit and veg in crates, sacks, steel trays, hanging packets). Next: fold the cards into packets with thickness and print, add crates and sacks"
+    },
+    {
+      "id": "tea_stall",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "brick counter with kettle, jars, gas cylinder, stool and bench reads (p160_tea_close",
+        "material": "brick courses and dark top read, bench is plain wood",
+        "wear": "no soot on the counter, no tea stains, no chips",
+        "detail": "kettle, jars, glasses and a lit sign board are small, the counter side is a plain brick grid",
+        "mounting": "stands on the paving",
+        "light": "no flame or bulb glow at night",
+        "game": "right place and trade for the market side, thin on activity"
+      },
+      "note": "Average 7.3, under 7.5. Next: soot at the kettle, stained top, a hanging bulb, a stack of glasses"
+    },
+    {
+      "id": "police_booth",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 8,
+        "wear": 7.5,
+        "detail": 8,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "red and blue cabin, canopy, barred window, step and Delhi Police board, same read as the Delhi photo (p160_booth_close",
+        "material": "painted steel with rust chips, board with real script",
+        "wear": "rust specks and chips on both leaves, the base is clean",
+        "detail": "112 plate, Hindi and English board, camera box, grille, plinth step",
+        "mounting": "slab and step sit on the median soil, no dirt line at the base",
+        "light": "no lamp glow read at night"
+      },
+      "note": "Average 7.8, passes. Next: dirt line and grass at the plinth, a roof lamp"
+    },
+    {
+      "id": "cc_kiosk_sandstone",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 8,
+        "wear": 7.5,
+        "detail": 8,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "cornice, canopy, sill and plinth read at 3 m (dress_pd01_chowk_mouth_w",
+        "material": "ribbed green shutter and sandstone courses",
+        "wear": "rust chips sit in the shutter ribs, the stone is clean",
+        "detail": "ribs, sill, cornice courses",
+        "mounting": "plinth sits on the paving, no contact dirt",
+        "light": "no glow at night"
+      },
+      "note": "Average 7.8, passes. Next: dust at the plinth, a stain under the canopy"
+    }
+  ]
+}
