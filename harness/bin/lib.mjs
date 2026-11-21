@@ -204,7 +204,8 @@ export const TREE_HASH_PATHS = [
   'vite.config.ts', 'vite.config.mts', 'vite.config.js', 'vitest.config.ts', 'vitest.config.mts', 'build',
   'harness/bin', 'harness/verify', 'harness/data', 'harness/look_proof/poses.json', 'game', 'tools',
 ];
-function hashPaths() { const c = config().treeHashPaths; return Array.isArray(c) && c.length ? c : TREE_HASH_PATHS; }
+/** The hashed paths: kit.config.json `treeHashPaths`, else TREE_HASH_PATHS. */
+export function treeHashPaths() { const c = config().treeHashPaths; return Array.isArray(c) && c.length ? c : TREE_HASH_PATHS; }
 
 /**
  * Content hash of the TREE_HASH_PATHS part of the working tree as git would commit it (tracked plus untracked, ignored
@@ -212,13 +213,16 @@ function hashPaths() { const c = config().treeHashPaths; return Array.isArray(c)
  * so the verifier can reuse the builder's quick run (owner, 2026-10-09). It starts from an empty index, so
  * nothing outside the allow list (state commits, docs, a snapshot's node_modules symlink, look proof junk) counts.
  */
-export function treeHash(root = ROOT) {
-  const idx = path.join(os.tmpdir(), `harness-tree-${process.pid}-${Date.now()}.idx`);
+export function treeHash(root = ROOT, { files = null } = {}) {
+  const idx = path.join(os.tmpdir(), `harness-tree-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.idx`);
   try {
     const env = { ...process.env, GIT_INDEX_FILE: idx };
     // git add fails on a pathspec that matches nothing, so pass only the ones present (a deleted path just drops out).
-    const paths = hashPaths().filter((p) => fs.existsSync(path.join(root, p)));
+    const paths = treeHashPaths().filter((p) => fs.existsSync(path.join(root, p)));
     if (paths.length) execFileSync('git', ['add', '-A', '--', ...paths], { cwd: root, env, stdio: 'ignore' });
+    // files (P2-304, the checks cache): extra single files (relative to root) hashed with the paths, taken literally.
+    const extra = (files || []).filter((f) => fs.existsSync(path.join(root, f)));
+    if (extra.length) execFileSync('git', ['--literal-pathspecs', 'add', '-f', '--pathspec-from-file=-', '--pathspec-file-nul'], { cwd: root, env, input: extra.join('\0'), stdio: ['pipe', 'ignore', 'ignore'] });
     return execFileSync('git', ['write-tree'], { cwd: root, env, encoding: 'utf8' }).trim();
   } catch { return null; } finally { try { fs.unlinkSync(idx); } catch { /* none */ } }
 }
