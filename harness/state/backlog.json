@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T16:16:06.542Z",
+  "updated": "2026-11-21T16:16:19.013Z",
   "phases": [
     {
       "id": "P0",
@@ -9407,16 +9407,13 @@
       "id": "P2-164",
       "phase": "P2",
       "title": "Golden street in day, dusk and night to the target frames",
-      "desc": "System audit S3 and S16. Light the street by day, dusk and night with the winners of the render A/B: lamp pools from real fixtures, shop glow, lit windows, headlights of the moving traffic, a matte night road with no broad sheen (owner, night road), no light without a source (WORLD_LOGIC.md). Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01); the fort wall is lit as the real one is, and the haze turns it soft. P2-146: lights are --time=15, 19 and 22 (GOLDEN_STREET.md section 5); fort wall floodlit, no lamp cone shafts in clear air (seen today in pd01_stand_night).",
+      "desc": "System audit S3 and S16. Light the street by day, dusk and night with the winners of the render A/B: lamp pools from real fixtures, shop glow, lit windows, headlights of the moving traffic, a matte night road with no broad sheen (owner, night road), no light without a source (WORLD_LOGIC.md). Final map 2026-11-16 (harness/design/map/roads/FINAL_MAP.md, decisions.md): the street is the Red Fort crossing (PD-01); the fort wall is lit as the real one is, and the haze turns it soft. P2-146: lights are --time=15, 19 and 22 (GOLDEN_STREET.md section 5); fort wall floodlit, no lamp cone shafts in clear air (seen today in pd01_stand_night). Replan RP-59 (process review 2026-11-21 section 4; owner: \"Bro u can decide best I feel\"): one round against a named fault list, on the current render pipeline (the render A/B is deferred; P2-163 now measures the cost after this task). No signed target frame exists for the zone yet: compare with dated Delhi photos of the same place and light. Fault list: (a) the hard narrow pale-yellow headlight bar on the road in the foreground at night (game/vehicles/shaders/headlight_pool.gdshader): soften and widen it, or fade it near the camera; (b) street lamp pools on the asphalt are faint at night; (c) the fort wall floodlit as the real one is, soft in the haze; (d) no lamp cone shafts in clear air (seen in pd01_stand_night); (e) a matte night road, no broad sheen; (f) night readability: road edge, kerbs, median and people readable at 20 m; (g) dusk at --time=19 reads as dusk (lamps and shop glow on), not a dimmed day. What is not fixed after the round is a line in the polish batch P2-308, not a new task. Golden corridor only.",
       "accept": [
-        "Board views and walk shots in the three lights beside the target frames; light-has-source and sheen checks report 0 flags",
-        "Perf in budget in all three lights (printed); quick green",
-        "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
-        "A layout study (harness/design/areas/<area>_layout.md), a blueprint and target frames exist before the build starts (pending: P2-147)",
-        "Zone-fit check over the buildings, props and plants of the area: 0 failures (pending: P2-157)",
-        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
-        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class",
-        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+        "Fault list re-shot at the same cameras at --time=19 and 22 and read: (a) no hard headlight bar within 6 m of the camera; (b) a lamp pool centre at least twice the luminance of the asphalt midway between two lamps in pd01_south_drive and pd01_market_fp_n (measured on the shot); (c) fort wall floodlit and soft in the haze; (d) 0 cone shafts in clear air in pd01_stand_night; (e) no broad sheen on the night road",
+        "Night readability at --time=22 in pd01_south_drive, pd01_crossing_chowk and pd01_market_fp_n: the road edge, the kerbs, the median and people at 20 m read in the shot (builder and verifier both read it); dusk at --time=19 has lamps and shop glow on",
+        "Three board views per light (--time=15, 19, 22) side by side with dated Delhi photos of the same place and light (no signed target frame yet), read against OWNER_EYE.md and WORLD_LOGIC.md (every light has a source); respect rule holds",
+        "Perf: frame p95 of the golden views at --time=22 at or under 10 ms (fail 12), load printed; P2-163 takes the clean-window number",
+        "One round; verify --quick green once at the end; leftovers are named lines on P2-308; each line above names its view or shot"
       ],
       "deps": [
         "P2-160",

@@ -2453,3 +2453,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-21 21:45 [P2-294] skipped: Replan RP-59: moved to the golden polish batch P2-308 (item d) after the judge; the pd01_stand camera inside a parked auto and the chowk_to_fort people margin moved to the balance pass P2-307 (judge views); the dusk people tick is measured in P2-163.
 - 2026-11-21 21:45 [P2-293] skipped: Replan RP-59: moved to the golden polish batch P2-308 (item e) after the judge; the parked vehicles cost line is measured in P2-163's quiet session first.
 - 2026-11-21 21:46 [P2-163] edited: title, desc, accept
+- 2026-11-21 21:46 [P2-164] edited: desc+, accept
