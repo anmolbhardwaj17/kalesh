@@ -1,0 +1,64 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-160",
+  "commit": "3889ae07",
+  "sha": "3889ae07b4f7d5fb99ba831e8e55b92e3a06b6a9",
+  "date": "2026-11-22",
+  "hash": "1484c55e747f9bc1",
+  "from": "harness/reports/critic/P2-160_r2.md",
+  "imported": "2026-11-21T18:50:30.502Z",
+  "recorded": [
+    "stall_tarp",
+    "tea_stall"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "stall_tarp",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "bamboo poles, scalloped blue tarp, plank table read as a Delhi pavement stall at 2 m (dress_close_stall, v_tea_c",
+        "material": "weathered bamboo, patched tarp, plank table with grain and a gunny sack",
+        "wear": "tarp is patched and the poles weathered, the goods and the table carry no dust or splashes",
+        "detail": "printed Nashik crates of kinnow, an onion pile, a potato pile, a steel paraat, glasses and hanging sachet strips with print read as a fruit and veg trade at 2 m; the sack is a plain lathe cone and the red stool is faceted",
+        "mounting": "pole feet sit on stones with rope to the ground, table legs on the paving",
+        "light": "the hanging bulb lights up at night (v_stall_n) but casts no visible pool",
+        "game": "right trade for the market side, reads as a stall now"
+      },
+      "note": "Average 7.5, passes. Next: dust on goods, a rounder sack and stool, a lit pool under the bulb"
+    },
+    {
+      "id": "tea_stall",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7.5,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "blue painted counter with a burner, steel pot, kettle, jars, glass stack, gas cylinder, bench and a yellow sign board, same read as a Delhi chai thela (v_tea_e, v_tea_f, tea_stall__close",
+        "material": "peeling blue paint with rust streaks over brick, steel and wood, painted price board",
+        "wear": "paint peel, rust drips, soot plate, spills at the burner; the bench is clean",
+        "detail": "Hindi board with a phone number, price board, blue gas flame, glasses on a tray; the back of the sign is a flat black panel seen from the pavement (dress_close_stall",
+        "mounting": "stands on the paving, gas pipe to the cylinder",
+        "light": "the sign board is lit at night (v_tea_n), the flame and the counter give no glow",
+        "game": "right place and trade, thin on activity (no vendor posed here"
+      },
+      "note": "Average 7.6, passes. Next: a grey metal back on the sign, a stained bench, a glow from the flame"
+    }
+  ]
+}

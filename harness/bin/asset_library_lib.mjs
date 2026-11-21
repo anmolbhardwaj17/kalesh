@@ -264,8 +264,11 @@ export function specCheck(kind, materialIds = null) {
 }
 
 /** The state the evidence allows, with its reasons. The source never decides it on its own. */
-export function deriveState(kind, materialIds = null) {
+export function deriveState(kind0, materialIds = null) {
   const why = [];
+  // (P2-160) the model the intake passed is the one the game draws: its source and measurement stand for the kind's
+  // when the catalog entry has none of its own (every kind built through the intake read "no source yet" before)
+  const kind = kind0.intake && (kind0.source === 'none' || !kind0.measured) ? { ...kind0, source: kind0.source === 'none' ? kind0.intake.source : kind0.source, measured: kind0.measured || kind0.intake.measured } : kind0;
   if (kind.source === 'none') why.push(kind.inGame === false ? 'not in the game yet' : 'no source yet');
   const sc = specCheck(kind, materialIds);
   if (!sc.ok) why.push(`below its spec: ${sc.problems.join('; ')}`);
@@ -471,6 +474,12 @@ export function setKind(lib, id, o, { materialIds = null } = {}) {
   for (const [f, v] of Object.entries({ class: o.class, source: o.source, licence: o.licence, sourceUrl: o.url, files: o.files, note: o.note, view: o.view })) if (v !== undefined) k[f] = v;
   // the score is read again under the class's bar (scores: the reality scores data, when the caller has it)
   if (o.view !== undefined && o.scores) k.score = scoreOf((o.scores.objects || []).find((r) => r.id === id), k.view) || k.score;
+  // (P2-160) the spec's material slots: a kind that gains a fitting (a lamp lens) names its slot here before its intake
+  if (o.slots !== undefined && o.slots !== null) {
+    if (!Array.isArray(o.slots) || !o.slots.length) throw new Error('--slots needs the library material ids, e.g. metal_painted,emit_lamp_head');
+    if (materialIds) for (const m of o.slots) if (!materialIds.has(m)) throw new Error(`material ${m} is not in the material library (game/data/materials.json)`);
+    k.spec = { ...k.spec, materialSlots: [...o.slots] };
+  }
   if (o.class && k.spec && o.class !== 'parametric' && k.spec.scaleRange === null) k.spec = { ...k.spec, scaleRange: [0.95, 1.05], pivot: 'base centre, on the ground' };
   const next = withState(k, materialIds);
   const probs = kindProblems(next, { materialIds });

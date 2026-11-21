@@ -15,7 +15,12 @@ const SHADOW := [true, true, true]
 const OPTS := {
 	"kit_stone": {"piece": [0.6, 0.3], "joint": 0.004, "wear": 0.55, "contact": 1, "age": [3.0, 0.35, 0.65, 0.6]},
 	"metal_painted": {"wear": 0.75, "contact": 1, "age": [5.0, 0.3, 0.6, 0.7]},
+	"emit_lamp_head": {"body": Color("#dcd8cc")},
 }
+## (P2-160) The caged bulkhead lamp on the lintel over the shutter: lit at night, it lights the counter ledge and the
+## paving in front (dressing.gd gives the nearest heads a real light).
+const LIGHTS := [Vector3(0.0, 2.06, -0.81)]
+const LIGHT := {"energy": 0.9, "range": 5.0}
 const COLLISION := {"shape": "box", "size": [2.0, 2.6, 1.5], "centre": [0.0, 1.3, 0.0]}
 const STONE := Color("#a96752")
 const SHUTTER := Color("#6f7a6c")
@@ -89,7 +94,28 @@ static func build(lod: int) -> PM:
 	else:
 		m.face([Vector3(sx0, 0.2, z - 0.01), Vector3(sx1, 0.2, z - 0.01), Vector3(sx1, 1.98, z - 0.01), Vector3(sx0, 1.98, z - 0.01)], Vector3.FORWARD)
 	m.box(Vector3(sx0 - 0.03, 1.9, z - 0.13), Vector3(sx1 + 0.03, 1.98, z + 0.02), e * 0.5)
+	if lod < 2:
+		_bulkhead(m, lod)
 	return m
+
+
+## (P2-160) A bulkhead lamp on the lintel: a cast base plate on four screws, a frosted globe out from it, a wire guard
+## of three bars over the globe; its conduit runs up under the eave.
+static func _bulkhead(m: PM, lod: int) -> void:
+	var c: Vector3 = LIGHTS[0]
+	var wz := -D
+	m.use("metal_painted", TRIM)
+	m.box(Vector3(c.x - 0.075, c.y - 0.075, wz - 0.025), Vector3(c.x + 0.075, c.y + 0.075, wz), 0.006 if lod == 0 else 0.0)
+	if lod == 0:
+		for k in 3:
+			var a := PI * 0.5 + TAU * float(k) / 3.0
+			m.tube(PackedVector3Array([Vector3(c.x + cos(a) * 0.05, c.y + sin(a) * 0.05, wz - 0.025), Vector3(c.x + cos(a) * 0.054, c.y + sin(a) * 0.054, c.z - 0.005),
+				Vector3(c.x, c.y, c.z - 0.04)]), 0.0035, 3, false)
+		m.tube(PackedVector3Array([Vector3(c.x, c.y + 0.075, wz - 0.012), Vector3(c.x, H + 0.0, wz - 0.012)]), 0.008, 5, false)
+	m.use("emit_lamp_head")
+	m.push(Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(c.x, c.y, wz - 0.025)))
+	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.046, 0.0), Vector2(0.048, 0.03), Vector2(0.036, 0.062), Vector2(0.0, 0.07)]), 10 if lod == 0 else 6, true)
+	m.pop()
 
 
 ## A sloping eave round the box at height y: out `reach` metres, dropping `drop`, a fascia under its edge.

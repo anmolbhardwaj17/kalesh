@@ -28,6 +28,9 @@ export interface DressKind {
   /** Metres from its middle to the middle of the next one of its kind, at least (a bollard line never clumps where two
    * edges meet at a corner). */
   gap?: number;
+  /** A tall solid kind (a kiosk) keeps this many metres from every fixed view's camera spot: it would fill the view and
+   * hide the street behind it (P2-160, the Chowk mouth view). */
+  view_m?: number;
 }
 
 /** One way a class is laid: a kind, its share of the class, the edges it stands on and how. */
@@ -88,6 +91,54 @@ export interface Ring {
   per100: Record<string, number>;
 }
 
+/** A thing at a blueprint point (P2-160: the police booth on the median nose, the bus shelter, the forecourt benches):
+ * the kind stands at the nearest place within `r` metres of its point where it fits the ground rules (dress_input fills
+ * `at` from the data's `at_km`); `n` members go along a line from the point. */
+export interface PointEntry {
+  id: string;
+  kind: string;
+  /** The ring or place it belongs to (the placement report counts it there). */
+  area: string;
+  /** World [x, z] of the first member. */
+  at: XZ;
+  /** Walk sets it may stand on, tried in order (foot, chowk, planter, open). */
+  set: string[];
+  /** Compass heading its front faces (degrees, 0 north, 90 east); none: any turn. */
+  head?: number;
+  /** Degrees of turn drawn round the heading. */
+  jitter?: number;
+  /** Members (default 1), along the compass heading `along` at a step drawn in `step` (m). */
+  n?: number;
+  along?: number;
+  step?: [number, number];
+  /** Metres round each member's place it may move to fit (default 3). */
+  r?: number;
+  scale?: [number, number];
+}
+
+/** A planted bed of the Chowk median (P2-160, blueprint plot C3): a stadium of fence bays round shrubs, laid on a walk
+ * set's strip (the planter beds) between its two edges, `per100` beds per 100 m of the ring. */
+export interface BedSpec {
+  fence: string;
+  plant: string;
+  /** Edges the beds are laid from (the strip lies inward of them). */
+  edges: string[];
+  per100: number;
+  /** The blueprint range the beds per 100 m come from (`file#a.b.c`, its midpoint; dress_input fills per100). */
+  per100_from?: string;
+  /** Bed length and width over the fence line (m). */
+  length: [number, number];
+  width: [number, number];
+  /** Metres the fence line keeps from the strip's edges at least. */
+  margin: number;
+  /** The fence's bay (m): the ring is cut into bays this long (scaled to fit the ring). */
+  bay: number;
+  /** Plants per square metre inside the fence, kept `plantInset` m inside it, and their scale. */
+  per_m2: number;
+  plantInset: number;
+  plantScale: [number, number];
+}
+
 export interface DressData {
   kinds: Record<string, DressKind>;
   classes: Record<string, ClassRate>;
@@ -98,6 +149,10 @@ export interface DressData {
   /** Benchmark view id prefixes whose camera spots stay clear (the judge's fixed views), and how far round them (m). */
   keep_views?: string[];
   view_clear_m?: number;
+  /** Things at blueprint points (P2-160). */
+  points?: PointEntry[];
+  /** Planted beds per ring id (P2-160). */
+  beds?: Record<string, BedSpec>;
 }
 
 export interface LifeRates {
@@ -168,8 +223,8 @@ export const PICK_MAX = 24;
 export const GROUP_GAP = 2.1;
 
 /** The R2 low discrepancy sequence's steps (1 / g and 1 / g^2 for g the plastic number). */
-const R2_A = 0.7548776662;
-const R2_B = 0.5698402910;
+export const R2_A = 0.7548776662;
+export const R2_B = 0.5698402910;
 
 export function rng(seed: number): () => number {
   let a = seed >>> 0;
@@ -260,7 +315,43 @@ export function checkDressing(data: DressData, library: Set<string>, accepted?: 
     }
   }
   for (const k of Object.values(data.recipe_of)) if (!data.recipes[k]) out.push(`recipe_of: no recipe ${k}`);
+  // the blueprint points and the beds (P2-160) name library kinds a zone may place, like a recipe
+  const named: [string, string][] = [];
+  for (const p of data.points ?? []) {
+    named.push([`point ${p.id}`, p.kind]);
+    if (!p.set?.length) out.push(`point ${p.id}: no set to stand on`);
+  }
+  for (const [ring, b] of Object.entries(data.beds ?? {})) named.push([`beds ${ring}`, b.fence], [`beds ${ring}`, b.plant]);
+  for (const [where, k] of named) {
+    if (!library.has(k)) out.push(`${where}: ${k} is not a library kind`);
+    else if (!data.kinds[k]) out.push(`${where}: ${k} has no footprint in kinds`);
+    if (accepted && !accepted.has(k)) out.push(`${where}: ${k} is not an accepted kind`);
+  }
   return out;
+}
+
+/**
+ * The data without the kinds a zone may not place (P2-160 round 2): a kind the critic sends back (a REDO under the
+ * bar) leaves every recipe, blueprint point and bed until a counting score passes it again, so a rescore never stops
+ * the plot pass. Returns the kinds left out (named in a recipe, point or bed but not accepted) and the data without them.
+ */
+export function withoutUnaccepted(data: DressData, accepted: Set<string>): { data: DressData; dropped: string[] } {
+  const dropped = new Set<string>();
+  const keep = (k: string): boolean => {
+    if (accepted.has(k)) return true;
+    dropped.add(k);
+    return false;
+  };
+  const recipes: DressData['recipes'] = {};
+  for (const [name, r] of Object.entries(data.recipes)) {
+    const classes: Record<string, Entry[]> = {};
+    for (const [cls, entries] of Object.entries(r.classes ?? {})) classes[cls] = entries.filter((e) => keep(e.kind));
+    recipes[name] = { ...r, classes };
+  }
+  const points = (data.points ?? []).filter((p) => keep(p.kind));
+  const beds: Record<string, BedSpec> = {};
+  for (const [ring, b] of Object.entries(data.beds ?? {})) if (keep(b.fence) && keep(b.plant)) beds[ring] = b;
+  return { data: { ...data, recipes, points, beds }, dropped: [...dropped].sort() };
 }
 
 /** Target per 100 m of street of each class for a profile's merged values. */

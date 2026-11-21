@@ -79,6 +79,12 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     tilesWithFootpath: footTiles.size,
     tilesWithFootpathNoLife: noLife,
     metric: plan.dressMetric ?? [],
+    // (P2-160) the planted beds laid and the things at blueprint points, per place and kind
+    beds: plan.dressBeds ?? [],
+    audit: plan.dressAudit ?? {},
+    // (P2-160) props per kind in each golden street ring and place (the placement report reads it)
+    byArea: (plan.dress ?? []).filter((p) => /^(pd01_|cc_main)/.test(p.area ?? '')).reduce((m, p) => { const a = (m[p.area] ??= {}); a[p.k] = (a[p.k] ?? 0) + 1; return m; }, {}),
+    points: (plan.dress ?? []).filter((p) => String(p.edge ?? '').endsWith(':point')).reduce((m, p) => { const a = (m[p.area ?? '(none)'] ??= {}); a[p.k] = (a[p.k] ?? 0) + 1; return m; }, {}),
     refusals: Object.fromEntries(Object.entries(plan.stats).filter(([k]) => k.startsWith('dress_refused') || k === 'dress_religious_dropped' || k.startsWith('life_'))),
   };
   const rep = path.join(root, 'harness', 'reports', 'map', 'dressing');

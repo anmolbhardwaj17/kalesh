@@ -597,7 +597,8 @@
         "measured": "estimate: traffic, parked and the player vehicle"
       },
       "dressing": {
-        "ms": 0.5,
+        "ms": 0.65,
+        "_why": "0.5 ms until 2026-11-21; 0.65 ms while near prop shadows are on (rule lk_prop_near_shadow, decisions.md 2026-11-21; P2-163 measures again, P2-301 may cut cost)",
         "measured": "decals about 0.5 ms (TECH.md); P2-013 street dressing by recipe (scenario city_dressing_busiest, 2026-11-20, second lane running, perf window not clean): 0.25 ms at the golden street market side, 0.40 ms at the Chowk mouth, CP colonnade inside the noise; draw calls 711 to 1,039. P2-296 (2026-11-21, clean windows, load 2.3 to 5.4): each level culled by the box of its drawn cells (dressing.gd drawn_box): Chowk mouth 0.544 ms to 0.429 ms, dressing draw calls 191 to 121; market side 0.32 to 0.27 ms (152 to 111 calls); CP colonnade 0.05 to 0.02 ms. Per kind at the Chowk mouth (city_dressing_kinds, not all clean): octagonal bollards 0.16, terracotta planters 0.10, sapling, jaali, lamps and kiosks under 0.03 each; the library surface detail 0.18"
       },
       "lightExtras": {
@@ -711,7 +712,7 @@
     },
     "dressing": {
       "decalRangeM": 55,
-      "shadowsFromSmallDressing": false,
+      "shadowsFromSmallDressing": "near level only (within 30 m, rule lk_prop_near_shadow)",
       "realLightsInView": 16
     },
     "landmarks": {

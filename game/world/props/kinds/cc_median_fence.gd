@@ -17,6 +17,10 @@ const OPTS := {"metal_painted": {"wear": 0.95, "contact": 1, "tone2": Color("#5a
 ## fence `inset` metres inside the kerb's outer edge), the bed planted with `plant` at `per_m2`.
 const RUN := {"shape": "stadium", "size": [4.4, 2.2], "inset": 0.3, "kerb": [0.24, 0.18], "plant": "veg_median_shrub", "per_m2": 2.4}
 const COLLISION := {"shape": "box", "size": [1.5, 1.0, 0.06], "centre": [0.0, 0.5, 0.0]}
+## The mesh is open (the fence shader cuts real holes): the box stops a walker, but the eye sees through it, so a sight
+## line (the people counting rule) leaves this kind's collider out (dressing.gd sight_skip_rids; P2-160: on the Chowk's
+## raised beds its top stands 1.6 m over the paving, at head height across the median).
+const SEE_THROUGH := true
 const GREEN := Color("#2f6b3c")
 const PANEL_H := 0.9
 

@@ -14,6 +14,14 @@
 ## its foot, dusty to 0.4 m; the takht's edge polished by hands, its legs kicked, dark under the tarp's shade (the bake's
 ## occlusion); the tarp's hem and creases dusty, its bleached top lighter (a two sided sheet: drawn plain, BAKE skip);
 ## the stones stained by the road; the goods clean (they are for sale).
+## Round 3 (P2-160 round 2; critic: "the goods are stacked cloth slabs ... and five flat coloured cards hanging as
+## sachets, they read as toy paper squares at 2 m, not fruit, sacks, trays or packets"): a fruit and vegetable stall as
+## on the pavements of Netaji Subhash Marg and the Chowk (Street View 2025-10): kinnow in a wooden crate tipped to the
+## customer, potatoes in a second crate, a heap of red onions on a jute sheet, a pyramid of kinnow, potatoes in a steel
+## paraat, the steel thalis and tumblers, an open gunny sack of onions on the paving with its mouth rolled down, and two
+## strips of masala and namkeen sachets hung from the front beam, each a sealed pillow pouch with its print (the goods
+## atlas stall_tarp_goods.png, tools/assets/prop_faces_street.mjs). The produce is a lumpy heap with the atlas's pieces
+## printed on it; the takht, poles and crates take dust and stains (wood wear up).
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
@@ -23,15 +31,25 @@ const SOURCE := "code_model"
 const LOD_M := [35.0, 100.0, 250.0]
 const SHADOW := [true, true, false]
 const OPTS := {
-	"wood_plank": {"tone": Color("#8a7754"), "tone2": Color("#6b5a3e"), "piece": [2.6, 0.2], "wear": 0.8, "contact": 1, "age": [3.0, 0.4, 0.4, 0.7], "marks": [0.3, 0.0, 0.62, 0.0]},
-	"plastic_moulded": {"tone2": Color("#6b6458"), "wear": 0.25, "contact": 1, "age": [6.0, 0.3, 0.3, 0.6], "cull": false},
+	"wood_plank": {"tone": Color("#8a7754"), "tone2": Color("#5e4e35"), "piece": [2.6, 0.2], "wear": 0.95, "contact": 1, "age": [3.5, 0.45, 0.6, 0.85], "marks": [0.35, 0.0, 0.62, 0.0]},
+	"plastic_moulded": {"tone2": Color("#5a544a"), "wear": 0.4, "contact": 1, "age": [6.0, 0.3, 0.3, 0.6], "cull": false},
 	"concrete_precast": {"piece": [3.0, 3.0], "wear": 0.8, "contact": 1, "age": [3.0, 0.3, 0.5, 0.85]},
 	"emit_lamp_head": {"body": Color("#e9e4d6")},
+	"metal_galvanised": {"tone": Color("#b9bbb8"), "wear": 0.45, "contact": 1, "age": [5.0, 0.0, 0.25, 0.7]},
+	"print_sign": {"wear": 0.5, "fade": 0.15, "sheen": 0.25, "rough": 0.6, "tone2": Color("#5a4a36")},
 }
+## The goods atlas (1 m across, 1024 px): kinnow, onion, potato heaps, the crate's slats, eight sachets.
+const IMAGES := {"print_sign": "stall_tarp_goods.png"}
+const UV_KINNOW := Rect2(0.0, 0.0, 0.5, 0.5)
+const UV_ONION := Rect2(0.5, 0.0, 0.5, 0.5)
+const UV_POTATO := Rect2(0.0, 0.5, 0.5, 0.25)
+const UV_CRATE := Rect2(0.0, 0.75, 0.5, 0.25)
+## One sachet's print: column 0..3, row 0..1 of the packets block.
+const UV_PACKS := Rect2(0.5, 0.5, 0.5, 0.5)
 ## Baked from itself (the tea stall's method): the tarp's shade on the takht and the goods, occlusion at every joint;
 ## the tarp, the cloth goods and the ropes (plastic_moulded, two sided: one baked normal cannot light both faces of the
 ## sheet, and the cloth stays clean) are skipped.
-const BAKE := {"lods": [0], "texel": 0.02, "scale": [3], "cage": 0.01, "ao": 0.25, "height": 0.004, "crease": 40, "ground": true, "skip": ["plastic_moulded"]}
+const BAKE := {"lods": [0], "texel": 0.02, "scale": [3], "cage": 0.01, "ao": 0.25, "height": 0.004, "crease": 40, "ground": true, "skip": ["plastic_moulded", "print_sign"]}
 ## The bulb on the front beam, lit at night (the props street hangs a small warm light under it).
 const LIGHTS := [Vector3(-0.08, 1.86, -0.99)]
 const LIGHT := {"energy": 1.4, "range": 6.0}
@@ -49,25 +67,23 @@ const BLUE_FADED := Color("#7d93b3")
 const STAIN := Color("#8f9296")
 const HEM := Color("#4a5566")
 ## The patches sewn on the tarp: [first cell (i, j), cells (w, h), tint].
-const PATCHES := [[Vector2i(3, 2), Vector2i(2, 2), Color("#c8732c")], [Vector2i(8, 5), Vector2i(2, 1), Color("#d9d4c6")]]
+const PATCHES := [[Vector2i(3, 2), Vector2i(2, 2), Color("#c8732c")], [Vector2i(6, 4), Vector2i(2, 1), Color("#d9d4c6")]]
 ## The grommets tied round the front beam (cells of the front edge) and the stones the back corners are roped to.
-const TIES := [1, 4, 8, 11]
+const TIES := [1, 3, 7, 9]
 const STONE_AT := [Vector3(-2.05, 0.0, 1.7), Vector3(2.0, 0.0, 1.75)]
 const ROPE := Color("#b9a57a")
 const TAKHT_Y := 0.6
-## The folded goods: [x, z, width, depth, count, tints...] stacks on the takht.
-const STACKS := [
-	[-0.95, -0.25, 0.36, 0.3, 6, [Color("#8e3a35"), Color("#cfc6b2"), Color("#34405e"), Color("#8e3a35"), Color("#5d6b4a"), Color("#cfc6b2")]],
-	[-0.5, -0.3, 0.34, 0.28, 5, [Color("#46664c"), Color("#bba878"), Color("#46664c"), Color("#7a4a5a"), Color("#bba878")]],
-	[-0.05, -0.22, 0.4, 0.32, 6, [Color("#5e4166"), Color("#a86a80"), Color("#d6d0c2"), Color("#4f3134"), Color("#5e4166"), Color("#8b8f96")]],
-	[0.42, -0.28, 0.36, 0.3, 5, [Color("#262f45"), Color("#262f45"), Color("#6f7b8a"), Color("#262f45"), Color("#a19a8a")]],
-	[0.88, -0.25, 0.38, 0.3, 6, [Color("#b39543"), Color("#8f4a33"), Color("#d4ccb9"), Color("#34587e"), Color("#b39543"), Color("#6a5a4a")]],
-	[-0.7, 0.25, 0.42, 0.34, 4, [Color("#7c3330"), Color("#414b5c"), Color("#7c3330"), Color("#c2b8a2")]],
-	[0.15, 0.3, 0.42, 0.34, 5, [Color("#c9c1ad"), Color("#8d7259"), Color("#c9c1ad"), Color("#4d5a48"), Color("#8d7259")]],
-	[0.85, 0.28, 0.4, 0.32, 4, [Color("#3d5e48"), Color("#9c4a35"), Color("#3d5e48"), Color("#cfc6b2")]],
+## The produce on the takht: [kind uv, centre x, z, half x, half z, height, crate (0 none, 1 crate), tilt to the front].
+const HEAPS := [
+	[UV_KINNOW, -0.95, -0.3, 0.24, 0.16, 0.2, 1, 0.16],
+	[UV_POTATO, -0.95, 0.24, 0.24, 0.15, 0.17, 1, 0.0],
+	[UV_ONION, -0.32, -0.24, 0.25, 0.22, 0.15, 0, 0.0],
+	[UV_KINNOW, -0.3, 0.3, 0.2, 0.18, 0.2, 0, 0.0],
 ]
-## The jackets on the front beam: [x, tint].
-const JACKETS := [[-1.0, Color("#3a2a24")], [-0.45, Color("#a32b2b")], [0.3, Color("#24324f")], [0.85, Color("#6c6f4a")]]
+## The sachet strips on the front beam: [x, designs top to bottom (0..7)].
+const SACHETS := [[0.5, [0, 1, 0, 4, 1, 2]], [0.92, [3, 6, 5, 7, 3, 6]]]
+const JUTE := Color("#8c7350")
+const STEEL := Color("#c4c6c4")
 
 
 static func build(lod: int) -> PM:
@@ -136,8 +152,8 @@ static func _takht(m: PM, lod: int) -> void:
 ## to stones. Two sided (plastic_moulded, cull off).
 static func _tarp(m: PM, lod: int) -> void:
 	m.use("plastic_moulded", BLUE)
-	var nx: int = [12, 4, 1][lod]
-	var nz: int = [7, 3, 1][lod]
+	var nx: int = [10, 4, 1][lod]
+	var nz: int = [6, 3, 1][lod]
 	var pts := _tarp_grid(nx, nz, lod)
 	for j in nz:
 		for i in nx:
@@ -283,34 +299,185 @@ static func _bulb(m: PM) -> void:
 	m.pop()
 
 
-## The folded clothes in stacks and the jackets on the front beam.
+## The goods: the produce heaps (in their crates or on a jute sheet), the steel and a paraat of potatoes, the sachet
+## strips on the front beam, the open gunny sack on the paving and the white sack of stock under the takht.
 static func _goods(m: PM, lod: int) -> void:
-	m.use("plastic_moulded")
-	for s: Array in STACKS:
-		var tints: Array = s[5]
-		var y := TAKHT_Y
-		var n: int = s[4] if lod == 0 else 1
-		var h := 0.04 if lod == 0 else 0.04 * float(s[4])
-		for k in n:
-			m.tint(tints[k] if lod == 0 else tints[0])
-			# each folded piece a little off the one under it
-			var off := Vector2(sin(float(k) * 1.7 + float(s[0])) * 0.015, cos(float(k) * 2.1) * 0.012)
-			var w: float = s[2]
-			var dp: float = s[3]
-			m.box(Vector3(float(s[0]) - w * 0.5 + off.x, y, float(s[1]) - dp * 0.5 + off.y), Vector3(float(s[0]) + w * 0.5 + off.x, y + h - 0.003, float(s[1]) + dp * 0.5 + off.y), 0.012 if lod == 0 and k == n - 1 else 0.0)
-			y += h
+	var k := 0
+	for hp: Array in HEAPS:
+		var c := Vector3(float(hp[1]), TAKHT_Y, float(hp[2]))
+		var hx: float = hp[3]
+		var hz: float = hp[4]
+		var tilt: float = hp[7]
+		m.push(Transform3D(Basis(Vector3.RIGHT, -tilt), c + Vector3(0.0, hz * sin(tilt), 0.0)))
+		if int(hp[6]) == 1:
+			_crate(m, hx + 0.02, hz + 0.02, 0.17, lod)
+			# the heap fills the crate to its brim and crowns over it
+			_heap(m, Vector3(0.0, 0.135, 0.0), hx + 0.016, hz + 0.016, float(hp[5]) - 0.125, hp[0], 0.95, lod, k)
+		else:
+			if lod == 0 and k == 2:
+				# the jute sheet under the onions, its corners folded under
+				m.use("plastic_moulded", JUTE)
+				m.face([Vector3(-hx - 0.06, 0.004, -hz - 0.05), Vector3(hx + 0.07, 0.004, -hz - 0.04), Vector3(hx + 0.05, 0.004, hz + 0.06), Vector3(-hx - 0.05, 0.004, hz + 0.05)], Vector3.UP)
+			_heap(m, Vector3.ZERO, hx, hz, float(hp[5]), hp[0], 1.0, lod, k, true)
+		m.pop()
+		if tilt > 0.0:
+			# the crate is tipped to the customer on a brick under its back edge
+			var hzc := hz + 0.02
+			var back := 2.0 * hzc * sin(tilt)
+			m.use("concrete_precast", Color("#9a5a3e"))
+			m.box(Vector3(c.x - 0.11, TAKHT_Y, c.z + hzc * cos(tilt) - 0.08), Vector3(c.x + 0.11, TAKHT_Y + back, c.z + hzc * cos(tilt) - 0.01), 0.004 if lod == 0 else 0.0)
+		k += 1
 	if lod == 1:
 		return
-	for j: Array in JACKETS:
-		m.tint(j[1])
-		m.push(Transform3D(Basis.IDENTITY, Vector3(float(j[0]), HF - 0.08, ZF - 0.06)))
-		# a jacket on its hanger: shoulders, sleeves hanging, the body, 0.04 m thick
-		var o := PackedVector2Array([Vector2(-0.2, -0.75), Vector2(0.2, -0.75), Vector2(0.21, -0.25), Vector2(0.27, -0.6), Vector2(0.33, -0.58),
-			Vector2(0.27, -0.1), Vector2(0.18, -0.03), Vector2(0.05, -0.05), Vector2(-0.05, -0.05), Vector2(-0.18, -0.03), Vector2(-0.27, -0.1),
-			Vector2(-0.33, -0.58), Vector2(-0.27, -0.6), Vector2(-0.21, -0.25)])
-		m.push(PM.on_face(Vector3.FORWARD, Vector3.ZERO) * Transform3D(Basis.IDENTITY.scaled(Vector3(0.82, 0.86, 1.0)), Vector3.ZERO))
-		m.slab(o, -0.015, 0.015, 0.0, true, true)
+	_steel(m)
+	# a steel paraat of potatoes beside the thalis
+	m.use("metal_galvanised", STEEL)
+	m.push(Transform3D(Basis.IDENTITY, Vector3(0.98, TAKHT_Y, 0.3)))
+	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.17, 0.0), Vector2(0.2, 0.05), Vector2(0.215, 0.06)]), 8, true, 0.0, false)
+	_heap(m, Vector3(0.0, 0.02, 0.0), 0.15, 0.12, 0.1, UV_POTATO, 1.0, lod, 9, true)
+	m.pop()
+	# the sachet strips: a string tied round the beam, the pouches clipped down it, each turned a little on the string
+	for st: Array in SACHETS:
+		var x: float = st[0]
+		var designs: Array = st[1]
+		var y0 := HF - 0.05
+		m.use("plastic_moulded", ROPE)
+		m.tube(PackedVector3Array([Vector3(x, HF + 0.02, ZF - 0.06), Vector3(x, y0 - 0.14 * designs.size(), ZF - 0.07)]), 0.0025, 3, false)
+		m.use("print_sign")
+		for j in designs.size():
+			var turn := 0.3 * sin(float(j) * 2.2 + x * 7.0)
+			_pouch(m, Vector3(x, y0 - 0.14 * j - 0.07, ZF - 0.075), turn, int(designs[j]))
+	# the open gunny sack of onions on the paving at the takht's east front, its mouth rolled down
+	m.use("plastic_moulded", JUTE)
+	m.push(Transform3D(Basis(Vector3.UP, 0.5), Vector3(0.98, 0.0, -0.8)))
+	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.16, 0.0), Vector2(0.225, 0.13), Vector2(0.19, 0.3), Vector2(0.245, 0.325), Vector2(0.205, 0.35)]), 8, true)
+	_heap(m, Vector3(0.0, 0.33, 0.0), 0.15, 0.15, 0.07, UV_ONION, 1.0, lod, 11, true)
+	m.pop()
+	# the sack of stock under the takht: white woven poly, its mouth tied
+	m.use("plastic_moulded", Color("#d8d3c6"))
+	m.push(Transform3D(Basis(Vector3.UP, 0.4), Vector3(0.62, 0.0, 0.22)))
+	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.2, 0.01), Vector2(0.25, 0.14), Vector2(0.22, 0.34), Vector2(0.1, 0.44), Vector2(0.0, 0.5)]), 7, true)
+	m.pop()
+
+
+## A heap of produce with its base rectangle (half sizes hx, hz) at `c` in the frame, `h` high at its crown: a lumpy
+## dome (a grid of 4 by 3 cells, 2 by 2 far) whose pieces are the atlas cell `uv`, printed at `dens` of the atlas's
+## metre (the cell's pieces at their real size); `round` makes the base an ellipse (in a paraat or a sack mouth).
+static func _heap(m: PM, c: Vector3, hx: float, hz: float, h: float, uv: Rect2, dens: float, lod: int, seed: int, round := false) -> void:
+	m.use("print_sign")
+	var nu := 4 if lod == 0 else 2
+	var nv := 4 if lod == 0 else 2
+	var idx := []
+	for j in nv + 1:
+		for i in nu + 1:
+			var fu := float(i) / nu * 2.0 - 1.0
+			var fv := float(j) / nv * 2.0 - 1.0
+			var p := _heap_at(fu, fv, hx, hz, h, seed, round)
+			var e := 0.02
+			var nx := (_heap_at(fu + e, fv, hx, hz, h, seed, round) - _heap_at(fu - e, fv, hx, hz, h, seed, round))
+			var nz := (_heap_at(fu, fv + e, hx, hz, h, seed, round) - _heap_at(fu, fv - e, hx, hz, h, seed, round))
+			var nrm := nz.cross(nx).normalized()
+			if nrm.y < 0.0:
+				nrm = -nrm
+			var t := Vector2((p.x + hx) * dens, (p.z + hz) * dens)
+			t = Vector2(minf(t.x, uv.size.x), minf(t.y, uv.size.y))
+			idx.append(m.vert(c + p, nrm, uv.position + t))
+	for j in nv:
+		for i in nu:
+			var a: int = idx[j * (nu + 1) + i]
+			var b: int = idx[j * (nu + 1) + i + 1]
+			var d: int = idx[(j + 1) * (nu + 1) + i]
+			var e2: int = idx[(j + 1) * (nu + 1) + i + 1]
+			m.tri_i(a, b, e2)
+			m.tri_i(a, e2, d)
+
+
+## A point of the heap at (fu, fv) in -1..1: a dome falling to a low rim, with lumps of about one piece's size.
+static func _heap_at(fu: float, fv: float, hx: float, hz: float, h: float, seed: int, round: bool) -> Vector3:
+	var x := fu * hx
+	var z := fv * hz
+	if round:
+		# the square grid pulled in to an ellipse (corners onto the rim)
+		var k := maxf(absf(fu), absf(fv))
+		var l := Vector2(fu, fv).length()
+		if l > 1e-5:
+			x = fu / l * k * hx
+			z = fv / l * k * hz
+	var r2 := clampf((x / hx) * (x / hx) + (z / hz) * (z / hz), 0.0, 1.0) if round else clampf(maxf(fu * fu, fv * fv), 0.0, 1.0)
+	# a pile on the board slopes from its crown to a low foot; a crate's fill is level with the brim, crowned a little
+	var dome := 0.08 + 0.92 * pow(1.0 - sqrt(r2), 0.85) if round else 0.6 + 0.4 * (1.0 - r2)
+	var lump := 0.01 * sin(x * 17.0 + float(seed) * 1.7) * cos(z * 15.0 + float(seed) * 2.3)
+	return Vector3(x, h * dome + lump * (1.0 - r2 * 0.5), z)
+
+
+## A wooden crate, half sizes hx, hz, `h` tall, standing on the frame's origin: four sides of rough slats (the atlas's
+## crate cell, outside and in), no lid; the produce heap fills it.
+static func _crate(m: PM, hx: float, hz: float, h: float, lod: int) -> void:
+	m.use("print_sign")
+	var cs := [Vector3(-hx, 0.0, -hz), Vector3(hx, 0.0, -hz), Vector3(hx, 0.0, hz), Vector3(-hx, 0.0, hz)]
+	for k in 4:
+		var a: Vector3 = cs[k]
+		var b: Vector3 = cs[(k + 1) % 4]
+		var out := (a + b).normalized()
+		out.y = 0.0
+		var nrm := Vector3(signf(out.x), 0.0, 0.0) if absf(a.z - b.z) > 0.01 else Vector3(0.0, 0.0, signf(out.z))
+		var w := (b - a).length()
+		var uv := Rect2(UV_CRATE.position, Vector2(minf(w, UV_CRATE.size.x), UV_CRATE.size.y * h / 0.25))
+		# the print reads left to right for a reader outside: the reader's right is -nrm x up
+		if (b - a).dot((-nrm).cross(Vector3.UP)) < 0.0:
+			var t := a
+			a = b
+			b = t
+		m.picture(a, b, b + Vector3(0, h, 0), a + Vector3(0, h, 0), nrm, uv)
+		if lod == 0:
+			var ia := a - nrm * 0.015
+			var ib := b - nrm * 0.015
+			if k % 2 == 0:
+				# the top of the long slats (the short ends are seen edge on)
+				m.picture(a + Vector3(0, h, 0), b + Vector3(0, h, 0), ib + Vector3(0, h, 0), ia + Vector3(0, h, 0), Vector3.UP, Rect2(UV_CRATE.position + Vector2(0.0, 0.01), Vector2(minf(w, 0.5), 0.012)))
+
+
+## A sealed sachet pouch, 0.09 by 0.13 m, hanging with its top centre at `top`, turned `turn` on its string: its front
+## and back bulge 8 mm at the middle (a filled pillow), the seals flat; the print is sachet `design` of the atlas.
+static func _pouch(m: PM, top: Vector3, turn: float, design: int) -> void:
+	var w := 0.09
+	var h := 0.13
+	var cell := Rect2(UV_PACKS.position + Vector2(float(design % 4) * 0.125, float(design / 4) * 0.25), Vector2(0.125, 0.25))
+	var bs := Basis(Vector3.UP, turn)
+	for side: float in [-1.0, 1.0]:
+		var idx := []
+		for j in 3:
+			for i in 3:
+				var fu := float(i) / 2.0
+				var fv := float(j) / 2.0
+				var bulge := 0.008 * sin(PI * fu) * sin(PI * fv) * (1.0 if (j == 1) else 0.6)
+				if j != 1:
+					bulge = 0.0
+				var p := Vector3((fu - 0.5) * w, 0.07 - fv * h, side * (0.002 + bulge))
+				var nrm := Vector3((0.5 - fu) * 0.6 * absf(side) * (1.0 if j == 1 else 0.0), 0.0, side).normalized()
+				var u := fu if side < 0.0 else 1.0 - fu
+				idx.append(m.vert(top + bs * p, bs * nrm, cell.position + Vector2(u * cell.size.x, fv * cell.size.y)))
+		for j in 2:
+			for i in 2:
+				var a: int = idx[j * 3 + i]
+				var b: int = idx[j * 3 + i + 1]
+				var c: int = idx[(j + 1) * 3 + i]
+				var d: int = idx[(j + 1) * 3 + i + 1]
+				m.tri_i(a, b, d)
+				m.tri_i(a, d, c)
+
+
+## The steel at the east end of the takht: a stack of thalis with their rims, three tumblers and a stack of katoris.
+static func _steel(m: PM) -> void:
+	m.use("metal_galvanised", STEEL)
+	m.push(Transform3D(Basis.IDENTITY, Vector3(0.5, TAKHT_Y, -0.28)))
+	var plates := PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.13, 0.0), Vector2(0.156, 0.022), Vector2(0.153, 0.042), Vector2(0.162, 0.062), Vector2(0.0, 0.064)])
+	m.lathe(plates, 10, true, 0.0, false)
+	m.pop()
+	for k in 3:
+		m.push(Transform3D(Basis.IDENTITY, Vector3(0.82 + 0.09 * k, TAKHT_Y, -0.36 + 0.05 * (k % 2))))
+		m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.03, 0.0), Vector2(0.037, 0.11), Vector2(0.033, 0.11), Vector2(0.026, 0.01)]), 6, true, 0.0, false)
 		m.pop()
-		m.tint(Color("#2a2a2a"))
-		m.tube(PackedVector3Array([Vector3(0.0, 0.08, 0.02), Vector3(0.0, -0.03, 0.0)]), 0.004, 3, false)
-		m.pop()
+	m.push(Transform3D(Basis.IDENTITY, Vector3(0.78, TAKHT_Y, 0.22)))
+	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.05, 0.0), Vector2(0.075, 0.035), Vector2(0.08, 0.07), Vector2(0.0, 0.04)]), 8, true, 0.0, false)
+	m.pop()

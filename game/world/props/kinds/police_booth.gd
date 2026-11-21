@@ -22,7 +22,11 @@ const OPTS := {
 	"metal_painted": {"wear": 0.85, "contact": 1, "age": [4.0, 0.5, 0.9, 0.75], "marks": [0.45, 0.0, 1.1, 0.0]},
 	"kit_glass": {"tone2": Color("#6f746f"), "wear": 0.6},
 	"print_sign": {"wear": 0.7, "fade": 0.5, "sheen": 0.3, "tone2": Color("#8b8a84")},
+	"emit_lamp_head": {"body": Color("#e6e4dc")},
 }
+## (P2-160) The tube light on the front wall over the window: lit at night, it lights the step and the walk in front (dressing.gd gives the nearest heads a real light).
+const LIGHTS := [Vector3(-0.39, 1.885, -0.676)]
+const LIGHT := {"energy": 1.1, "range": 6.0}
 const COLLISION := {"shape": "box", "size": [1.7, 2.5, 1.4], "centre": [0.0, 1.25, 0.0]}
 const BAKE := {"lods": [0], "texel": 0.02, "scale": [3], "cage": 0.012, "ao": 0.25, "height": 0.005, "crease": 40, "ground": true}
 const IMAGES := {"print_sign": "police_booth_face.png"}
@@ -75,6 +79,7 @@ static func _draw(m: PM, lod: int, hi: bool) -> PM:
 		_dents(m as PH)
 	_front(m, lod)
 	_board(m, lod)
+	_tube(m, lod)
 	if lod == 0:
 		for sx: float in [-1.0, 1.0]:
 			_side_window(m, sx)
@@ -188,6 +193,24 @@ static func _board(m: PM, lod: int) -> void:
 	m.use("print_sign")
 	m.picture(Vector3(0.74, 2.0, z - 0.019), Vector3(-0.74, 2.0, z - 0.019), Vector3(-0.74, 2.26, z - 0.019), Vector3(0.74, 2.26, z - 0.019), Vector3.FORWARD,
 		Rect2(0.0, 0.0, 1.0, 0.1875))
+
+
+## (P2-160) The tube light: a white batten 0.5 m long on two brackets on the red wall between the window's top and the
+## board, its milky tube lit at night (emit_lamp_head); its flex runs along the wall to the door's hinge side.
+static func _tube(m: PM, lod: int) -> void:
+	var c: Vector3 = LIGHTS[0]
+	var z := -HZ
+	m.use("metal_painted", Color("#d9d7cf"))
+	m.box(Vector3(c.x - 0.27, c.y + 0.012, z - 0.045), Vector3(c.x + 0.27, c.y + 0.04, z - 0.002), 0.004 if lod == 0 else 0.0, true)
+	if lod == 0:
+		for hx: float in [-0.24, 0.24]:
+			m.box(Vector3(c.x + hx - 0.01, c.y - 0.02, z - 0.05), Vector3(c.x + hx + 0.01, c.y + 0.012, z - 0.002), 0.0, true)
+		m.use("metal_painted", DARK)
+		m.tube(PackedVector3Array([Vector3(c.x + 0.27, c.y + 0.03, z - 0.01), Vector3(DOOR[0] - 0.03, c.y + 0.03, z - 0.008), Vector3(DOOR[0] - 0.03, 1.5, z - 0.008)]), 0.0035, 3, false)
+	m.use("emit_lamp_head")
+	m.push(Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(c.x, c.y, c.z)))
+	m.lathe(PackedVector2Array([Vector2(0.0, -0.25), Vector2(0.014, -0.25), Vector2(0.014, 0.25), Vector2(0.0, 0.25)]), 8 if lod == 0 else 5, true)
+	m.pop()
 
 
 ## A small barred window in a side wall (sx: +1 east, -1 west).

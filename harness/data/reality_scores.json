@@ -2426,17 +2426,17 @@
     },
     {
       "id": "cc_kiosk_sandstone",
-      "task": "P2-155",
-      "date": "2026-11-19",
+      "task": "P2-160",
+      "date": "2026-11-21",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-155 4262245",
-      "commit": "4262245",
+      "by": "verifier P2-160 e0e4bd0",
+      "commit": "e0e4bd0",
       "source": {
-        "report": "harness/data/critic/P2-155/2026-11-19_2.json",
+        "report": "harness/data/critic/P2-160/2026-11-21.json",
         "role": "verifier",
-        "task": "P2-155",
-        "commit": "4262245"
+        "task": "P2-160",
+        "commit": "e0e4bd0"
       },
       "sheet": "harness/reports/reality/cc_kiosk_sandstone.jpg",
       "refs": [
@@ -2447,27 +2447,27 @@
         "shape": 8,
         "size": 8,
         "material": 8,
-        "wear": 8,
-        "detail": 8.5,
-        "mounting": 8,
-        "light": 8,
+        "wear": 7.5,
+        "detail": 8,
+        "mounting": 7.5,
+        "light": 7.5,
         "game": 8
       },
       "view": "walkup",
       "why": {
-        "shape": "cornice, canopy, sill, plinth bricks all read",
-        "size": "unchanged since round 2; PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes",
-        "material": "ribbed green shutter and sandstone courses are real material",
-        "wear": "rust chips on the shutter now sit in the ribs and near the sill, stone is clean",
-        "detail": "ribs, sill, plinth bricks, cornice",
-        "mounting": "unchanged since round 2; PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes",
-        "light": "unchanged since round 2; PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes",
-        "game": "unchanged since round 2; PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes"
+        "shape": "cornice, canopy, sill and plinth read at 3 m (dress_pd01_chowk_mouth_w",
+        "size": "Average 7.8, passes. Next: dust at the plinth, a stain under the canopy",
+        "material": "ribbed green shutter and sandstone courses",
+        "wear": "rust chips sit in the shutter ribs, the stone is clean",
+        "detail": "ribs, sill, cornice courses",
+        "mounting": "plinth sits on the paving, no contact dirt",
+        "light": "no glow at night",
+        "game": "Average 7.8, passes. Next: dust at the plinth, a stain under the canopy"
       },
-      "average": 8.06,
+      "average": 7.81,
       "meets": true,
       "pass": true,
-      "notes": "unchanged since round 2; PASS 8.0. Reference photo is a distant stall, so judged on the owner kiosk notes",
+      "notes": "Average 7.8, passes. Next: dust at the plinth, a stain under the canopy",
       "status": "ok",
       "round": 1,
       "history": [
@@ -2483,6 +2483,40 @@
             "material": 8,
             "wear": 8,
             "detail": 8.5,
+            "mounting": 8,
+            "light": 8,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "critic",
+          "by": "verifier P2-155 4262245",
+          "average": 8.06,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 8,
+            "wear": 8,
+            "detail": 8.5,
+            "mounting": 8,
+            "light": 8,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "builder",
+          "by": "builder P2-160",
+          "average": 7.94,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 8,
+            "wear": 7.5,
+            "detail": 8,
             "mounting": 8,
             "light": 8,
             "game": 8
@@ -3538,17 +3572,17 @@
     },
     {
       "id": "stall_tarp",
-      "task": "P2-156",
-      "date": "2026-11-20",
+      "task": "P2-160",
+      "date": "2026-11-22",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-156 194709f",
-      "commit": "194709f",
+      "by": "verifier P2-160 3889ae0",
+      "commit": "3889ae0",
       "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "report": "harness/data/critic/P2-160/2026-11-22.json",
         "role": "verifier",
-        "task": "P2-156",
-        "commit": "194709f"
+        "task": "P2-160",
+        "commit": "3889ae0"
       },
       "sheet": "harness/reports/reality/stall_tarp.jpg",
       "refs": [
@@ -3561,50 +3595,118 @@
         "size": 8,
         "material": 7.5,
         "wear": 7,
-        "detail": 8,
+        "detail": 7.5,
         "mounting": 7.5,
-        "light": 7.5,
-        "game": 8
+        "light": 7,
+        "game": 7.5
       },
       "view": "walkup",
       "why": {
-        "shape": "bamboo frame, scalloped blue tarp, shirts on a line, folded stack on the table as in the Bangla Sahib photo",
-        "size": "real height against the figure",
-        "material": "bamboo, cotton and tarp all vary, tarp slightly flat",
-        "wear": "tarp is clean with no patches or rope ties, hem not dusty",
-        "detail": "stones at the poles, bulb, shirts, folded stack and guy ropes read at 2 m",
-        "mounting": "poles sit on stones on paving",
-        "light": "night shows the tarp and a lamp bulb",
-        "game": "reads as a pavement stall"
+        "shape": "bamboo poles, scalloped blue tarp, plank table read as a Delhi pavement stall at 2 m (dress_close_stall, v_tea_c",
+        "size": "Average 7.5, passes. Next: dust on goods, a rounder sack and stool, a lit pool under the bulb",
+        "material": "weathered bamboo, patched tarp, plank table with grain and a gunny sack",
+        "wear": "tarp is patched and the poles weathered, the goods and the table carry no dust or splashes",
+        "detail": "printed Nashik crates of kinnow, an onion pile, a potato pile, a steel paraat, glasses and hanging sachet strips with print read as a fruit and veg trade at 2 m; the sack is a plain lathe cone and the red stool is faceted",
+        "mounting": "pole feet sit on stones with rope to the ground, table legs on the paving",
+        "light": "the hanging bulb lights up at night (v_stall_n) but casts no visible pool",
+        "game": "right trade for the market side, reads as a stall now"
       },
-      "average": 7.69,
+      "average": 7.5,
       "meets": true,
       "pass": true,
-      "notes": "Average 7.63, passes. Ref is Delhi (Bangla Sahib). Lowest 7: wear",
+      "notes": "Average 7.5, passes. Next: dust on goods, a rounder sack and stool, a lit pool under the bulb",
       "status": "ok",
-      "round": 3,
+      "round": 5,
       "history": [
         {
           "date": "2026-11-19",
           "scorer": "builder",
           "by": "builder",
-          "average": 7,
+          "average": 7.56,
           "pass": false,
           "scores": {
-            "shape": 7,
-            "size": 7.5,
-            "material": 6.5,
-            "wear": 6.5,
-            "detail": 7,
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
             "mounting": 7.5,
-            "light": 7,
-            "game": 7
+            "light": 7.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.56,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7.5,
+            "game": 7.5
           }
         },
         {
           "date": "2026-11-20",
           "scorer": "critic",
-          "by": "verifier P2-156 045a1e7",
+          "by": "verifier P2-156 194709f",
+          "average": 7.69,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 8,
+            "mounting": 7.5,
+            "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "builder",
+          "by": "builder P2-160",
+          "average": 7.69,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 8,
+            "mounting": 7.5,
+            "light": 8,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "critic",
+          "by": "verifier P2-160 e0e4bd0",
+          "average": 7.31,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 6.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "builder",
+          "by": "builder P2-160",
           "average": 7.44,
           "pass": false,
           "scores": {
@@ -3617,56 +3719,22 @@
             "light": 7,
             "game": 7.5
           }
-        },
-        {
-          "date": "2026-11-19",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 7.56,
-          "pass": false,
-          "scores": {
-            "shape": 7.5,
-            "size": 8,
-            "material": 7.5,
-            "wear": 7.5,
-            "detail": 7.5,
-            "mounting": 7.5,
-            "light": 7.5,
-            "game": 7.5
-          }
-        },
-        {
-          "date": "2026-11-19",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 7.56,
-          "pass": false,
-          "scores": {
-            "shape": 7.5,
-            "size": 8,
-            "material": 7.5,
-            "wear": 7.5,
-            "detail": 7.5,
-            "mounting": 7.5,
-            "light": 7.5,
-            "game": 7.5
-          }
         }
       ]
     },
     {
       "id": "tea_stall",
-      "task": "P2-156",
-      "date": "2026-11-20",
+      "task": "P2-160",
+      "date": "2026-11-22",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-156 045a1e7",
-      "commit": "045a1e7",
+      "by": "verifier P2-160 3889ae0",
+      "commit": "3889ae0",
       "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20.json",
+        "report": "harness/data/critic/P2-160/2026-11-22.json",
         "role": "verifier",
-        "task": "P2-156",
-        "commit": "045a1e7"
+        "task": "P2-160",
+        "commit": "3889ae0"
       },
       "sheet": "harness/reports/reality/tea_stall.jpg",
       "refs": [
@@ -3678,28 +3746,28 @@
         "size": 8,
         "material": 7.5,
         "wear": 7.5,
-        "detail": 8,
-        "mounting": 8,
-        "light": 7.5,
-        "game": 8
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
       },
       "view": "walkup",
       "why": {
-        "shape": "blue counter, kettle, sign board and bench match the reference",
-        "size": "real height against the figure",
-        "material": "blue paint worn to metal at the lower edge",
-        "wear": "flaking paint and soot, little oil on the board",
-        "detail": "glasses, jars, a gas cylinder, Hindi board",
-        "mounting": "legs on paving",
-        "light": "night shows a dark counter, no lamp glow",
-        "game": "reads as a chai thela"
+        "shape": "blue painted counter with a burner, steel pot, kettle, jars, glass stack, gas cylinder, bench and a yellow sign board, same read as a Delhi chai thela (v_tea_e, v_tea_f, tea_stall__close",
+        "size": "Average 7.6, passes. Next: a grey metal back on the sign, a stained bench, a glow from the flame",
+        "material": "peeling blue paint with rust streaks over brick, steel and wood, painted price board",
+        "wear": "paint peel, rust drips, soot plate, spills at the burner; the bench is clean",
+        "detail": "Hindi board with a phone number, price board, blue gas flame, glasses on a tray; the back of the sign is a flat black panel seen from the pavement (dress_close_stall",
+        "mounting": "stands on the paving, gas pipe to the cylinder",
+        "light": "the sign board is lit at night (v_tea_n), the flame and the counter give no glow",
+        "game": "right place and trade, thin on activity (no vendor posed here"
       },
-      "average": 7.81,
+      "average": 7.56,
       "meets": true,
       "pass": true,
-      "notes": "Walk-up bar 7.5, average 7.81, passes",
+      "notes": "Average 7.6, passes. Next: a grey metal back on the sign, a stained bench, a glow from the flame",
       "status": "ok",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-19",
@@ -3722,6 +3790,74 @@
           "date": "2026-11-19",
           "scorer": "builder",
           "by": "builder",
+          "average": 7.56,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 045a1e7",
+          "average": 7.81,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 8,
+            "mounting": 8,
+            "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "builder",
+          "by": "builder P2-160",
+          "average": 7.75,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 8,
+            "mounting": 7.5,
+            "light": 8,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "critic",
+          "by": "verifier P2-160 e0e4bd0",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "builder",
+          "by": "builder P2-160",
           "average": 7.56,
           "pass": false,
           "scores": {
@@ -3989,17 +4125,17 @@
     },
     {
       "id": "police_booth",
-      "task": "P2-156",
-      "date": "2026-11-20",
+      "task": "P2-160",
+      "date": "2026-11-21",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-156 194709f",
-      "commit": "194709f",
+      "by": "verifier P2-160 e0e4bd0",
+      "commit": "e0e4bd0",
       "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "report": "harness/data/critic/P2-160/2026-11-21.json",
         "role": "verifier",
-        "task": "P2-156",
-        "commit": "194709f"
+        "task": "P2-160",
+        "commit": "e0e4bd0"
       },
       "sheet": "harness/reports/reality/police_booth.jpg",
       "refs": [
@@ -4007,29 +4143,29 @@
       ],
       "scores": {
         "shape": 8,
-        "size": 7.5,
-        "material": 7.5,
+        "size": 8,
+        "material": 8,
         "wear": 7.5,
-        "detail": 7.5,
-        "mounting": 8,
-        "light": 7,
+        "detail": 8,
+        "mounting": 7.5,
+        "light": 7.5,
         "game": 8
       },
       "view": "walkup",
       "why": {
-        "shape": "red upper, blue lower, barred window, sloped roof and sign match the Ajmeri Gate cabin",
-        "size": "real height, a little neat against the figure",
-        "material": "red and blue enamel with rust spots, flat across the red",
-        "wear": "rust speckle on blue, grime at the base, red clean",
-        "detail": "112 plate, Hindi sign, AC unit and barred window read at 2 m, window glass is a flat dark green",
-        "mounting": "plinth sits on paving, shadow grounded",
-        "light": "night dark, lamp nearby does not light it",
-        "game": "reads as a Delhi police booth"
+        "shape": "red and blue cabin, canopy, barred window, step and Delhi Police board, same read as the Delhi photo (p160_booth_close",
+        "size": "Average 7.8, passes. Next: dirt line and grass at the plinth, a roof lamp",
+        "material": "painted steel with rust chips, board with real script",
+        "wear": "rust specks and chips on both leaves, the base is clean",
+        "detail": "112 plate, Hindi and English board, camera box, grille, plinth step",
+        "mounting": "slab and step sit on the median soil, no dirt line at the base",
+        "light": "no lamp glow read at night",
+        "game": "Average 7.8, passes. Next: dirt line and grass at the plinth, a roof lamp"
       },
-      "average": 7.63,
+      "average": 7.81,
       "meets": true,
       "pass": true,
-      "notes": "Average 7.63, passes against the owner Ajmeri Gate photo (Delhi). Lowest 7: light",
+      "notes": "Average 7.8, passes. Next: dirt line and grass at the plinth, a roof lamp",
       "status": "ok",
       "round": 1,
       "history": [
@@ -4082,6 +4218,40 @@
             "mounting": 8,
             "light": 7,
             "game": 8
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 194709f",
+          "average": 7.63,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 7.5,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "builder",
+          "by": "builder P2-160",
+          "average": 7.75,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 8,
+            "game": 7.5
           }
         }
       ]
