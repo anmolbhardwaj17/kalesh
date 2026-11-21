@@ -2412,3 +2412,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-21 03:27 [P2-265] start (attempt 1): Flicker leftovers on the golden street views
 - 2026-11-21 17:33 replan RP-56 from note mmwqczwz2: applied: CLAUDE.md Modes: ONE BUILDER PLUS ONE VERIFIER on, TWO BUILDERS off; decisions.md entry 2026-11-21
 - 2026-11-21 17:33 mentor message mmwqczwz2 handled (triage direction): Done: one builder at a time from now. Props placed (P2-160) keeps going; flicker (P2-265) is paused with its work saved and resumes after it.
+- 2026-11-21 17:33 replan RP-57 from note mmwqd0i2k: applied: Mode line and decisions entry say the one-builder rule starts after P2-160 and P2-265
+- 2026-11-21 17:33 mentor message mmwqd0i2k handled (triage direction): Got it: both running builders finish their tasks, then one builder at a time.
