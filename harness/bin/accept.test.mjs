@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadTemplates, loadRules, guessType, linesFor, missingLines, appendTemplate, typeForNewTask, hardenable, offenders, baseText, pendingTask } from './accept_lib.mjs';
+import { loadTemplates, loadRules, guessType, linesFor, missingLines, appendTemplate, typeForNewTask, hardenable, offenders, baseText, pendingTask, templateLines, renderLine, MAX_TEMPLATE_LINES } from './accept_lib.mjs';
 import { checkMission, journeyOverflow, budgetOf, checkTasks, DEFAULT_BUDGET } from './travel_budget.mjs';
 
 vi.setConfig({ testTimeout: 30000 });
@@ -61,27 +61,36 @@ describe('type guess and add rules', () => {
 });
 
 describe('appending the template', () => {
-  it('look: the five look lines, pending ones name the task that builds the check', () => {
+  it('look: at most 3 template lines, hard ones only; pending lines are dropped, not written', () => {
     const t = task('P2-900', 'Night street light follow-up', { accept: ['One custom line'] });
     const r = appendTemplate(tpl, 'look', t, ctx);
     expect(r.accept[0]).toBe('One custom line');
+    expect(r.added).toHaveLength(MAX_TEMPLATE_LINES);
     const text = r.accept.join('\n');
     expect(text).toMatch(/target frame comparison/);
-    expect(text).toMatch(/library score/);
-    expect(text).toMatch(/Random walk shots/);
     expect(text).toMatch(/Close range shots \(1 to 3 m\)/);
-    expect(text).toMatch(/complaint view/);
-    const walk = r.accept.find((a) => /Random walk/.test(a));
-    expect(pendingTask(walk)).toBe('P2-135');
-    expect(pendingTask(r.accept.find((a) => /library score/.test(a)))).toBe('P2-137');
-    expect(pendingTask(r.accept.find((a) => /Close range/.test(a)))).toBeNull();
+    expect(text).not.toMatch(/pending:/);
+    expect(text).not.toMatch(/library score/);
+    expect(text).not.toMatch(/Random walk shots/);
+    expect(text).not.toMatch(/names the scenario, test, view or shot/);
     expect(r.accept.find((a) => /target frame comparison/.test(a))).toContain('lookproof --set P2-900');
   });
 
+  it('a line whose check task is done comes back as a plain line', () => {
+    const t = task('P2-905', 'Night street light follow-up', { accept: ['One custom line'] });
+    const done = { rules, backlog: { tasks: [{ id: 'P2-135', status: 'done' }] } };
+    const ids = templateLines(tpl, 'look', t, done).map((l) => l.id);
+    expect(templateLines(tpl, 'look', t, ctx).map((l) => l.id)).not.toContain('look_walk');
+    expect(ids.length).toBeLessThanOrEqual(MAX_TEMPLATE_LINES);
+    const all = linesFor(tpl, 'look', t).filter((l) => l.task === 'P2-135');
+    expect(all.length).toBeGreaterThan(0);
+    expect(renderLine(all[0], t, done)).not.toContain('pending');
+  });
+
   it('area adds the layout study and zone-fit lines, and landmark the same plus a position line', () => {
-    const a = appendTemplate(tpl, 'area', task('P2-901', 'Area pass: X'), ctx).accept.join('\n');
+    const a = linesFor(tpl, 'area', task('P2-901', 'Area pass: X')).map((l) => l.text).join('\n');
     expect(a).toMatch(/layout study/); expect(a).toMatch(/Zone-fit check .* 0 failures/); expect(a).toMatch(/side by side/);
-    const l = appendTemplate(tpl, 'landmark', task('P2-902', 'India Gate'), ctx).accept.join('\n');
+    const l = linesFor(tpl, 'landmark', task('P2-902', 'India Gate')).map((l) => l.text).join('\n');
     expect(l).toMatch(/layout study/); expect(l).toMatch(/registry position/); expect(l).toMatch(/Zone-fit/);
   });
 
@@ -110,18 +119,23 @@ describe('appending the template', () => {
     expect(linesFor(tpl, 'look', task('P', 'Fix')).map((l) => l.id)).not.toContain('bug_repro');
   });
 
-  it('a pending line becomes hard when its rule is enforced or its task is done', () => {
+  it('an old pending line is plain when its rule is enforced or its task is done, and dropped otherwise', () => {
     const t = task('P2-904', 'Area pass: X', { type: 'look' });
-    const withWalk = appendTemplate(tpl, 'look', t, ctx).accept;
-    const tt = { ...t, accept: withWalk };
-    expect(hardenable(tpl, tt, ctx)).toEqual([]);
+    const pend = linesFor(tpl, 'look', t).map((l) => renderLine(l, t, ctx)).filter((x) => /\(pending: /.test(x));
+    expect(pend.length).toBeGreaterThan(1);
+    const tt = { ...t, accept: pend };
+    const none = hardenable(tpl, tt, ctx);
+    expect(none).toHaveLength(pend.length);
+    expect(none.every((h) => h.to === null)).toBe(true);
     const done = { rules, backlog: { tasks: [{ id: 'P2-135', status: 'done' }, { id: 'P2-137', status: 'todo' }] } };
     const h = hardenable(tpl, tt, done);
-    expect(h).toHaveLength(1);
-    expect(h[0].to).toBe(baseText(h[0].from));
-    expect(h[0].to).toMatch(/Random walk/);
+    const plain = h.filter((x) => x.to !== null);
+    expect(plain).toHaveLength(1);
+    expect(plain[0].to).toBe(baseText(plain[0].from));
+    expect(plain[0].to).toMatch(/Random walk/);
+    expect(h.filter((x) => x.to === null)).toHaveLength(pend.length - 1);
     const enforced = { rules: { rules: rules.rules.map((r) => (r.id === 'rm_builder_scores' ? { ...r, status: 'enforced', enforced_by: ['x'] } : r)) }, backlog: { tasks: [] } };
-    expect(hardenable(tpl, tt, enforced).map((x) => x.to).join('|')).toMatch(/library score/);
+    expect(hardenable(tpl, tt, enforced).filter((x) => x.to !== null).map((x) => x.to).join('|')).toMatch(/library score/);
   });
 
   it('the acceptance rules of VERIFY.md are enforced lines now (no pending suffix)', () => {
@@ -135,7 +149,7 @@ describe('appending the template', () => {
 
 describe('mission template and the travel budget', () => {
   it('the mission template holds the fun criteria, driving, respect and the travel budget lines', () => {
-    const lines = appendTemplate(tpl, 'mission', task('P4-900', 'M99: Test mission'), ctx).accept.join('\n');
+    const lines = linesFor(tpl, 'mission', task('P4-900', 'M99: Test mission')).map((l) => renderLine(l, task('P4-900', 'M99'), ctx)).join('\n');
     expect(lines).toMatch(/Fun 1, clear goal/); expect(lines).toMatch(/Fun 2, fair fail/); expect(lines).toMatch(/Fun 3, a reason to retry/); expect(lines).toMatch(/Fun 4, a reward that matters/);
     expect(lines).toMatch(/Driving stays central/); expect(lines).toMatch(/Respect rule/);
     expect(lines).toMatch(/a normal leg 3 min or less/); expect(lines).toMatch(/auto leg never over 5/); expect(lines).toMatch(/any other leg never over 6/); expect(lines).toMatch(/one journey of up to 10 per act/);
@@ -245,7 +259,8 @@ describe('task.mjs add, add-json, edit --type, apply_templates and accept_check 
     expect(t.type).toBe('look');
     expect(t.accept[0]).toBe('custom one');
     expect(t.accept.join('\n')).toMatch(/target frame comparison/);
-    expect(t.accept.join('\n')).toMatch(/complaint view/);
+    expect(t.accept.length).toBeLessThanOrEqual(1 + MAX_TEMPLATE_LINES);
+    expect(t.accept.join('\n')).not.toMatch(/pending:/);
     const n = backlog().tasks.length;
     const bad = run('task.mjs', 'add', '--phase', 'P2', '--title', 'Area pass: Sadar Bazar', '--desc', 'd');
     expect(bad.status).toBe(2);
@@ -263,7 +278,7 @@ describe('task.mjs add, add-json, edit --type, apply_templates and accept_check 
     const r = run('task.mjs', 'add-json', f);
     expect(r.status, r.stderr).toBe(0);
     const ts = backlog().tasks.slice(-2);
-    expect(ts[0].type).toBe('look'); expect(ts[0].accept.length).toBeGreaterThanOrEqual(5);
+    expect(ts[0].type).toBe('look'); expect(ts[0].accept.length).toBe(1 + MAX_TEMPLATE_LINES);
     expect(ts[1].type).toBe('tooling');
     const n = backlog().tasks.length;
     fs.writeFileSync(f, JSON.stringify([{ phase: 'P2', title: 'task.mjs c' }, { phase: 'P2', title: 'Area pass: Rohini' }]));
@@ -279,7 +294,8 @@ describe('task.mjs add, add-json, edit --type, apply_templates and accept_check 
     const t = get('P2-001');
     expect(t.type).toBe('area');
     expect(t.accept[0]).toBe('looks right');
-    expect(t.accept.join('\n')).toMatch(/layout study/);
+    expect(t.accept.length).toBeLessThanOrEqual(1 + MAX_TEMPLATE_LINES);
+    expect(t.accept.join('\n')).not.toMatch(/pending:/);
   });
 
   it('accept_check lists the offenders; apply_templates --dry writes nothing; the real run leaves 0 offenders and is idempotent', () => {
@@ -306,7 +322,7 @@ describe('task.mjs add, add-json, edit --type, apply_templates and accept_check 
     expect(get('P2-001').accept[0]).toBe('looks right');
     expect(get('P2-003').type).toBe('mission');
     expect(get('P2-003').accept.slice(0, 4)).toEqual(['a', 'b', 'c', 'd']);
-    expect(get('P2-003').accept.join('\n')).toMatch(/Travel budget/);
+    expect(get('P2-003').accept.length).toBe(4 + MAX_TEMPLATE_LINES);
     expect(get('P2-008').type).toBe('bug');
     expect(get('P2-008').accept[0]).toBe('one line');
     // done, partial, doing and skipped tasks are untouched
@@ -318,7 +334,7 @@ describe('task.mjs add, add-json, edit --type, apply_templates and accept_check 
     expect(JSON.parse(fs.readFileSync(file('state', 'backlog.json'), 'utf8')).tasks.map((t) => t.accept)).toEqual(JSON.parse(snap).tasks.map((t) => t.accept));
   });
 
-  it('--skip leaves named tasks alone; --harden strips a suffix once its task is done', () => {
+  it('--skip leaves named tasks alone; --harden makes a pending line plain when its task is done and drops the others', () => {
     const r = run('apply_templates.mjs', '--quiet', '--skip', 'P2-001');
     expect(r.status, r.stderr).toBe(0);
     expect(get('P2-001').type).toBeUndefined();
@@ -326,16 +342,22 @@ describe('task.mjs add, add-json, edit --type, apply_templates and accept_check 
     run('apply_templates.mjs', '--quiet');
     const walk = (id) => get(id).accept.find((a) => /Random walk/.test(a));
     run('task.mjs', 'edit', 'P2-002', '--type', 'look');
+    // an old task that still carries pending lines (written before the cap)
     const b = backlog();
-    expect(walk('P2-002')).toContain('(pending: P2-135)');
-    // P2-135 done: the walk line is hard now
-    b.tasks.push(task('P2-135', 'Walk shots', { status: 'done' }));
+    const t2 = b.tasks.find((x) => x.id === 'P2-002');
+    t2.accept.push(...linesFor(tpl, 'look', t2).filter((l) => /Random walk|library score/.test(l.text)).map((l) => renderLine(l, t2, { rules, backlog: { tasks: [] } })));
     fs.writeFileSync(file('state', 'backlog.json'), JSON.stringify(b));
+    expect(walk('P2-002')).toContain('(pending: P2-135)');
+    const b2 = backlog();
+    b2.tasks.push(task('P2-135', 'Walk shots', { status: 'done' }));
+    fs.writeFileSync(file('state', 'backlog.json'), JSON.stringify(b2));
     const chk = run('accept_check.mjs');
     expect(chk.stdout).toMatch(/ready to harden/);
     const h = run('apply_templates.mjs', '--harden', '--quiet');
     expect(h.status, h.stderr).toBe(0);
+    expect(walk('P2-002')).toBeDefined();
     expect(walk('P2-002')).not.toContain('(pending');
+    expect(get('P2-002').accept.join('\n')).not.toMatch(/pending:/);
   });
 });
 

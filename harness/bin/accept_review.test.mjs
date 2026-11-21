@@ -87,7 +87,7 @@ describe('line switches', () => {
 });
 
 describe('pending checks', () => {
-  it('a line pending on the task itself is hard; a skipped check task is flagged, not hardened', () => {
+  it('a line pending on the task itself is hard; a pending line on a skipped task is flagged to drop', () => {
     const pre = line('reel_pre');
     const ctx = { rules, backlog: { tasks: [] } };
     expect(renderLine(pre, task('P2-174', 'Reel preflight 1'), ctx)).not.toContain('pending');
@@ -99,7 +99,7 @@ describe('pending checks', () => {
     expect(t.accept.find((a) => a.startsWith('zz'))).toBe('zz check (pending: P2-901)');
     const o = offenders(fake, bl, { rules });
     expect(o.map((x) => x.id)).toEqual(['P2-902']);
-    expect(o[0].problems.join()).toMatch(/wait on a skipped task.*zz \(P2-901\)/);
+    expect(o[0].problems.join()).toMatch(/to drop or harden/);
   });
 });
 

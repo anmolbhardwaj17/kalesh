@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Apply the acceptance templates to every open task (P2-131, system audit S6). Only appends: a task gets its type and the
+// Apply the acceptance templates to every open task (P2-131, system audit S6). Appends at most 3 template lines beyond a task's own, hard ones only (pending ones are dropped): a task gets its type and the
 // template lines it lacks; no existing line is changed or removed, nothing is duplicated (accept_lib.mjs covers()).
 //   node harness/bin/apply_templates.mjs --dry                 print per task the type, how it was found and the lines added; writes nothing
 //   node harness/bin/apply_templates.mjs                       write them through the state path (one state write, committed and pushed to main)
-//   node harness/bin/apply_templates.mjs --harden              only strip the (pending: <task>) suffix of lines whose check is built now (rule enforced or task done)
+//   node harness/bin/apply_templates.mjs --harden              only clean the (pending: <task>) lines: plain line when the check is built now (rule enforced or task done), dropped when its task is skipped, parked or unbuilt
 //   --skip P2-193,P2-217      leave these tasks alone (tasks in progress are always left alone)
 //   --types '{"P2-001":"look"}'  force the type of a task over the guess
 // Open means todo or blocked, phase P2 or later. Done, partial, skipped and doing tasks are never touched.
@@ -34,7 +34,11 @@ export function plan(backlog, tpl, rules, { skip = new Set(), force = {}, harden
 export function applyPlan(backlog, rows) {
   for (const r of rows) {
     const t = backlog.tasks.find((x) => x.id === r.id);
-    if (r.how === 'harden') { for (const h of r.hardened) t.accept[h.index] = h.to; continue; }
+    if (r.how === 'harden') {
+      for (const h of r.hardened) t.accept[h.index] = h.to;
+      t.accept = t.accept.filter((x) => x !== null);
+      continue;
+    }
     t.type = r.type;
     t.accept = [...(t.accept || []), ...r.added.map((a) => a.text)];
   }
@@ -46,7 +50,7 @@ function summary(rows, backlog, tpl, rules, harden) {
   let lines = 0;
   for (const r of rows) { by[r.type] = (by[r.type] || 0) + 1; lines += r.added.length + r.hardened.length; }
   const typed = rows.filter((r) => r.added.length || r.hardened.length || !r.was).length;
-  console.log(`${rows.length} open tasks looked at, ${typed} changed, ${lines} ${harden ? 'suffixes removed' : 'lines added'}`);
+  console.log(`${rows.length} open tasks looked at, ${typed} changed, ${lines} ${harden ? 'pending lines hardened or dropped' : 'lines added'}`);
   console.log('by type: ' + Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', '));
   if (!harden) {
     const after = applyPlan(JSON.parse(JSON.stringify(backlog)), rows);
