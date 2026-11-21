@@ -2415,3 +2415,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-21 17:33 replan RP-57 from note mmwqd0i2k: applied: Mode line and decisions entry say the one-builder rule starts after P2-160 and P2-265
 - 2026-11-21 17:33 mentor message mmwqd0i2k handled (triage direction): Got it: both running builders finish their tasks, then one builder at a time.
 - 2026-11-21 18:22 mentor message mmwqerd6h handled (triage answer): The street objects on the golden street (Red Fort crossing): bollards, lamps, stalls, kiosks, planters, booths, trees and litter on the median, placed from the prop library by task P2-160.
+- 2026-11-21 18:45 mentor message mmwqfk94a handled (triage answer): Both builders stopped about 15 hours on the weekly usage limit (reset 17:30 today) and resumed then. Props (P2-160) is in its people check now; flicker (P2-265) is mid-run. Only two builders are registered; no verifier is running.
