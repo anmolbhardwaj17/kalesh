@@ -2433,3 +2433,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-21 21:43 added 7 tasks: P2-304, P2-305, P2-306, P2-307, P2-308, P2-309, P3-042
 - 2026-11-21 21:44 [P2-307] deps now: P2-309
 - 2026-11-21 21:44 [P2-301] deps now: P2-306
+- 2026-11-21 21:44 [P2-164] deps now: P2-160, P2-301, P2-304, P2-305
