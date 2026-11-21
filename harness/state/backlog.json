@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-21T17:03:44.166Z",
+  "updated": "2026-11-21T18:54:11.164Z",
   "phases": [
     {
       "id": "P0",
@@ -15076,7 +15076,9 @@
       "kind": "polish",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-160 verifier (2026-11-22): market electric poles and kit_cables spans (after P2-290 passes the pole); PD-01 neem and shrub clone flags (34 of 72 walk poses); D1 median trees and litter; signage per plot; Chowk side lines at 4 to 5 m off the fronts; tea stall sign back is a flat black panel (grey back); stall dust, rounder sack and stool; a glow pool under the stall bulb; dressing line 0.65 ms is noise-limited at the Chowk mouth (0.589 to 0.705 clean)."
+      ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
       "type": "look",
