@@ -2442,3 +2442,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-21 21:44 [P2-286] deps now: P2-165
 - 2026-11-21 21:44 [P2-252] deps now: P2-165
 - 2026-11-21 21:45 [P2-301] edited: title, desc, accept
+- 2026-11-21 21:45 [P2-302] skipped: Replan RP-59 (process review 2026-11-21): merged into P2-303 as one assertion in golden_pd01_audit, and P2-303 is batched into P2-301 (golden prop finish). A stand-alone check tool is second-occurrence work. Rule lk_prop_near_shadow is now enforced through P2-301.
