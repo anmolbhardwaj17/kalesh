@@ -2503,3 +2503,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 02:37 mentor message mmwtrb9xz handled (triage answer): Yes. The latest goal prompt with the stop note was only on the P2-310 branch; now also on main (harness/state/GOAL_PROMPT.md).
 - 2026-11-24 02:38 mentor message mmwtrcenh handled (triage answer): https://github.com/anmolbhardwaj17/kalesh/blob/main/harness/state/GOAL_PROMPT.md
 - 2026-11-24 02:39 mentor message mmwqvrfxj handled (triage answer): Stopped then. Resumed on 24 Nov from the saved P2-310 branch.
+- 2026-11-24 02:40 mentor message mmwnmjinc handled (triage answer): Eye-level shots of the street are in the progress album (progress/, dashboard Progress view) and the live builder strip shows a builder's renders while it works. The golden sign-off notice will carry day, dusk and night shots.

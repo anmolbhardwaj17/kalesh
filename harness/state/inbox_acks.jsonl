@@ -865,3 +865,4 @@
 {"id":"mmwtrb9xz","ts":"2026-11-23T21:07:44.992Z","reply":"Yes. The latest goal prompt with the stop note was only on the P2-310 branch; now also on main (harness/state/GOAL_PROMPT.md).","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwtrcenh","ts":"2026-11-23T21:08:15.751Z","reply":"https://github.com/anmolbhardwaj17/kalesh/blob/main/harness/state/GOAL_PROMPT.md","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmwqvrfxj","ts":"2026-11-23T21:09:56.478Z","reply":"Stopped then. Resumed on 24 Nov from the saved P2-310 branch.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmwnmjinc","ts":"2026-11-23T21:10:01.236Z","reply":"Eye-level shots of the street are in the progress album (progress/, dashboard Progress view) and the live builder strip shows a builder's renders while it works. The golden sign-off notice will carry day, dusk and night shots.","tasks":[],"triage":{"kind":"answer"}}
