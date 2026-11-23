@@ -2504,3 +2504,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 02:38 mentor message mmwtrcenh handled (triage answer): https://github.com/anmolbhardwaj17/kalesh/blob/main/harness/state/GOAL_PROMPT.md
 - 2026-11-24 02:39 mentor message mmwqvrfxj handled (triage answer): Stopped then. Resumed on 24 Nov from the saved P2-310 branch.
 - 2026-11-24 02:40 mentor message mmwnmjinc handled (triage answer): Eye-level shots of the street are in the progress album (progress/, dashboard Progress view) and the live builder strip shows a builder's renders while it works. The golden sign-off notice will carry day, dusk and night shots.
+- 2026-11-24 02:40 mentor message mmwo2kxzb handled (triage answer): Not sure which photo you meant (Bittu and the inspector portraits?). Copying to Downloads was blocked here; the current portraits are public/assets/portraits/portrait_lead_bittu.webp and portrait_lead_meera.webp. Say the file and I will copy it.
