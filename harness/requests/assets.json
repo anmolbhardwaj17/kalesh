@@ -129,11 +129,12 @@
       "batch": null,
       "created": "2026-11-14T12:12:01.288Z",
       "review": {
-        "at": "2026-11-19T21:28:00.130Z",
-        "verdict": "redo",
-        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge).",
-        "ingestedAt": "2026-11-14T13:09:30.579Z",
-        "removed": false
+        "at": "2026-11-23T21:11:20.140Z",
+        "verdict": "ok",
+        "note": "Clean front A-pose, plain grey, one person, matches the character brief.",
+        "ingestedAt": "2026-11-19T21:42:31.239Z",
+        "fit": "pending",
+        "fitNote": "scene check: compare with the lead 3D model (looks, clothes, colours) once the model is made from this picture"
       },
       "redo": {
         "at": "2026-11-19T21:28:00.129Z",
@@ -165,11 +166,12 @@
       "batch": null,
       "created": "2026-11-14T12:12:01.340Z",
       "review": {
-        "at": "2026-11-19T21:28:00.225Z",
-        "verdict": "redo",
-        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge).",
-        "ingestedAt": "2026-11-14T12:59:18.307Z",
-        "removed": false
+        "at": "2026-11-23T21:11:20.180Z",
+        "verdict": "ok",
+        "note": "Clean front A-pose, plain grey, one person, matches the character brief.",
+        "ingestedAt": "2026-11-19T21:41:19.180Z",
+        "fit": "pending",
+        "fitNote": "scene check: compare with the lead 3D model (looks, clothes, colours) once the model is made from this picture"
       },
       "promptAt": "2026-11-19T21:28:00.225Z",
       "redo": {
@@ -201,11 +203,12 @@
       "batch": null,
       "created": "2026-11-14T12:12:01.385Z",
       "review": {
-        "at": "2026-11-19T21:28:00.313Z",
-        "verdict": "redo",
-        "note": "Owner 2026-11-20: remake in A-pose for the game (Bittu: man bun; Danny: fitted jacket, no bulge).",
-        "ingestedAt": "2026-11-14T12:59:12.611Z",
-        "removed": false
+        "at": "2026-11-23T21:11:20.219Z",
+        "verdict": "ok",
+        "note": "Clean front A-pose, plain grey, one person, matches the character brief.",
+        "ingestedAt": "2026-11-19T21:41:11.051Z",
+        "fit": "pending",
+        "fitNote": "scene check: compare with the lead 3D model (looks, clothes, colours) once the model is made from this picture"
       },
       "promptAt": "2026-11-19T21:31:41.330Z",
       "redo": {
@@ -5991,7 +5994,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people young",
-      "created": "2026-11-19T21:29:48.734Z"
+      "created": "2026-11-19T21:29:48.734Z",
+      "review": {
+        "at": "2026-11-23T21:11:20.256Z",
+        "verdict": "ok",
+        "note": "Front A-pose only instead of a four-view sheet, but clean and usable for image to 3D.",
+        "ingestedAt": "2026-11-19T21:41:33.011Z",
+        "fit": "pending",
+        "fitNote": "scene check: compare with the crowd NPC model once built"
+      }
     },
     {
       "id": "portrait_crowd_party_girl",
@@ -6065,7 +6076,15 @@
       "priority": 1,
       "batch": "B-people young",
       "created": "2026-11-19T21:29:48.861Z",
-      "promptAt": "2026-11-19T21:31:41.415Z"
+      "promptAt": "2026-11-19T21:31:41.415Z",
+      "review": {
+        "at": "2026-11-23T21:11:20.294Z",
+        "verdict": "ok",
+        "note": "Front A-pose only instead of a four-view sheet, but clean and usable for image to 3D.",
+        "ingestedAt": "2026-11-19T21:41:28.797Z",
+        "fit": "pending",
+        "fitNote": "scene check: compare with the crowd NPC model once built"
+      }
     },
     {
       "id": "portrait_crowd_kurti_modern",
