@@ -1,7 +1,7 @@
 {
  "_doc": "The bake hash of the full tile set (game/world/tiles/index.json bakeHash) that the repo expects. Written by a whole bake; harness/bin/tileset.mjs gives a snapshot or play copy the tiles only when they carry this hash.",
  "stage": "pilot",
- "bakeHash": "1a90ee9500a2a9",
+ "bakeHash": "1f848d59826d3c",
  "tiles": 389,
- "bytes": 503565171
+ "bytes": 503562031
 }

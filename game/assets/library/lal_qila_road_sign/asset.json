@@ -1,0 +1,30 @@
+{
+  "kind": "lal_qila_road_sign",
+  "class": "hard_surface",
+  "original": "lal_qila_road_sign.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/lal_qila_road_sign/lal_qila_road_sign.glb"
+  ],
+  "sha256": "3986293d3b4d6fbc3d8ed1d79856bdc4a7dc8bab6c84fa0ec03523b94e81a30e",
+  "measured": {
+    "tris": [
+      136,
+      72,
+      40
+    ],
+    "texelDensity": 569,
+    "materials": [
+      "metal_galvanised",
+      "print_sign"
+    ],
+    "collision": "convex",
+    "scale": 1
+  },
+  "date": "2026-11-23T21:27:27.897Z",
+  "report": "harness/reports/intake/lal_qila_road_sign.json"
+}

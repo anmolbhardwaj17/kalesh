@@ -140,6 +140,9 @@ export interface PlanInput {
   rows?: Row[];
   /** The street dressing by recipe (P2-013, place_recipes.ts): the walk edges, masks and plans. */
   dress?: DressInput;
+  /** The raised front walk of the street paved from wall to wall whose ground holds the point, or null (P2-310,
+   * harness/data/street_surfaces.json `front_walk`, frontwalk.ts). */
+  frontWalkAt?: (x: number, z: number) => import('./frontwalk.ts').FrontWalk | null;
   seed: number;
 }
 
@@ -158,6 +161,8 @@ export interface DressInput {
   worship: [number, number, number][];
   /** Merged profile values of an area or ring id (life levels). */
   valuesOf: (area: string | null) => Record<string, unknown> | null;
+  /** The area or ring id of a point (the edges' own; P2-310: the raised walks' step lines become edges too). */
+  areaOf?: (x: number, z: number) => string | null;
   /** The tile size (m): every tile with a footpath gets at least one life point. */
   tileM?: number;
   /** The walk top of a set (foot, chowk, planter) under a point from its exact triangles; NaN off the set. */
@@ -233,6 +238,8 @@ export interface Plan {
   /** The planted beds laid (P2-160): middle, fence metres and plants of each. */
   dressAudit?: Record<string, import('./place_recipes.ts').DressAudit>;
   dressBeds?: { area: string; ring: string | null; x: number; z: number; fenceM: number; plants: number }[];
+  /** The raised front walks laid (P2-310): what stands on them is lifted to their top, nothing straddles their step. */
+  raised?: import('./frontwalk.ts').RaisedIndex;
 }
 
 /** Car stall width and depth, aisle width, kerb gap (m). */

@@ -13,6 +13,7 @@ const Geo := preload("res://scenes/standin/geo.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const Dress := preload("res://world/plots/plot_dress_kit.gd")
 const Layers := preload("res://world/kits/layers.gd")
+const Walk := preload("res://world/plots/plot_walk_kit.gd")
 const Standins := preload("res://vehicles/vehicle_standins.gd")
 
 ## Fence panel kinds of fence.gdshader (its `kind` uniform), by material key.
@@ -119,6 +120,8 @@ static func wall(s: Geo.Sink, q: Dictionary, kind: String, pts: PackedVector3Arr
 			_strip(s, q, pts, 2.6, true)
 		"strip_narrow":
 			_strip(s, q, pts, 1.6, false)
+		"strip_chowk":
+			Walk.strip_chowk(s, _quads(q, "slab_chowk"), pts)
 		"band_kerb":
 			for k in range(1, pts.size()):
 				var o := Layers.STEP if k % 2 == 0 else 0.0

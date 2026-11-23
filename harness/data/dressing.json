@@ -13,6 +13,7 @@
   "electric_box": {"half": [0.27, 0.47]},
   "sign_post": {"half": [0.12, 0.3]},
   "road_sign": {"half": [0.15, 0.9]},
+  "lal_qila_road_sign": {"half": [0.15, 0.9]},
   "stall_tarp": {"half": [1.0, 1.6], "vendor": true},
   "tea_stall": {"half": [0.55, 1.55], "vendor": true},
   "handcart": {"half": [0.65, 1.4], "vendor": true},
@@ -137,7 +138,7 @@
    "classes": {
     "cc_bollard_octagonal": [
      {"kind": "cc_bollard_octagonal", "_why": "P2-310 (owner 2026-11-22 notes 8 and 9, photos chandni_chowk_main 06, 07, 09): on the green median's edge, one line each side at one step, square to the street; a gap only at a crossing", "edges": ["planter:walk"], "out": [0.3, 0.3], "yaw": "any", "formal": true, "pitch": 1.25, "scale": [1.0, 1.0], "share": 0.6},
-     {"kind": "cc_bollard_octagonal", "_why": "P2-310 (owner 2026-11-22 notes 8 and 9, photo 10): the far lines where the shop-front walk's edge runs, parallel to the median (laid off its edge onto the paving, clear of the rickshaw lanes), at one step, a gap only where the paving breaks (a gali mouth, a crossing)", "edges": ["planter:walk"], "on": "chowk", "out": [-7.1, -7.1], "yaw": "any", "formal": true, "pitch": 2.9, "scale": [1.0, 1.0], "share": 0.4}
+     {"kind": "cc_bollard_octagonal", "_why": "P2-310 (owner 2026-11-22 notes 8 and 9, his photo of the raised shop-front walk with its tactile line): the far lines stand on the paving along the step of the raised front walk (edge open:step, street_surfaces.json front_walk), 0.35 m off it, at one step, square to the street; a gap only where the walk breaks (a gali mouth, a corner, the crossing)", "edges": ["open:step"], "out": [0.35, 0.35], "yaw": "any", "formal": true, "pitch": 1.25, "scale": [1.0, 1.0], "share": 0.4}
     ],
     "cc_lamp_heritage": [{"kind": "cc_lamp_heritage", "edges": ["chowk:other", "chowk:building"], "out": [1.8, 2.1], "depth": [6, 30], "yaw": "face", "jitter": 4, "spread": 0.25, "scale": [0.97, 1.03]}],
     "cc_kiosk_sandstone": [{"kind": "cc_kiosk_sandstone", "edges": ["chowk:other", "chowk:building"], "out": [1.9, 2.2], "depth": [6, 30], "yaw": "back", "jitter": 4, "spread": 0.8, "scale": [0.97, 1.03]}]
@@ -167,11 +168,12 @@
   {"id": "c4_lamp_s", "area": "pd01_crossing", "kind": "cc_lamp_heritage", "at_km": [0.6965, 4.7700], "set": ["chowk", "foot"], "head": 90, "jitter": 3, "r": 2.0, "_from": "blueprint C4: 1 heritage lamp each side of the mouth"},
   {"id": "c4_lamp_n", "area": "pd01_crossing", "kind": "cc_lamp_heritage", "at_km": [0.6965, 4.7898], "set": ["chowk", "foot"], "head": 90, "jitter": 3, "r": 2.0, "_from": "blueprint C4 (by the north front, off the walk chowk_n)"},
   {"id": "f1_bus_stop", "area": "pd01_crossing", "kind": "bus_stop", "at_km": [0.7287, 4.7805], "set": ["open"], "head": 270, "jitter": 2, "r": 2.5, "_from": "blueprint F1: 1 DTC shelter; moved from y 4.705 (a 2 m walk with the Lal Qila fence behind it) to the forecourt's road edge (decisions.md 2026-11-21, P2-160)"},
-  {"id": "f1_subway_signs", "area": "pd01_fort", "kind": "sign_post", "at_km": [0.7232, 4.749], "set": ["foot", "open"], "head": 270, "jitter": 0, "n": 2, "along": 0, "step": [4.0, 4.0], "r": 1.5, "_from": "blueprint F1: the blue subway signs, 2 (P2-310: the subway pointer kind, sign_post; the road name board read Netaji Subhash Marg twice here and pointed into the fort, owner 2026-11-22 note 1)"},
+  {"id": "f1_subway_signs", "area": "pd01_fort", "kind": "sign_post", "at_km": [0.7232, 4.749], "set": ["foot", "open"], "head": 270, "jitter": 0, "n": 2, "along": 180, "step": [6.0, 6.0], "r": 2.5, "_from": "blueprint F1: the blue subway signs, 2 (P2-310: the subway pointer kind, sign_post; the road name board read Netaji Subhash Marg twice here and pointed into the fort, owner 2026-11-22 note 1)"},
   {"id": "m2_loading_sign", "area": "pd01_market", "kind": "sign_post", "at_km": [0.684, 4.65], "set": ["foot", "open"], "head": 90, "jitter": 10, "r": 3, "_from": "blueprint M2: the loading zone sign"},
   {"id": "m5_p_board", "area": "pd01_market", "kind": "sign_post", "at_km": [0.697, 4.726], "set": ["foot", "open"], "head": 90, "jitter": 10, "r": 3, "_from": "blueprint M5: the blue P board"},
   {"id": "m6_flower_sellers", "area": "pd01_market", "kind": "stall_tarp", "at_km": [0.6957, 4.7535], "set": ["foot", "open"], "head": 90, "jitter": 0, "n": 2, "along": 0, "step": [3.2, 3.2], "r": 1.2, "_from": "P2-310 (owner 2026-11-22 note 6): blueprint M6 encroachment, the flower and offering sellers by the Lal Mandir's gate (never on its steps): two stalls under their tarps on the walk outside the railing, north of the gate, facing the road"},
   {"id": "m6_road_sign", "area": "pd01_market", "kind": "road_sign", "at_km": [0.7, 4.748], "set": ["foot", "open"], "head": 90, "jitter": 6, "r": 3, "_from": "blueprint M6: the four-script road sign"},
+  {"id": "x1_lal_qila_board", "area": "pd01_crossing", "kind": "lal_qila_road_sign", "at_km": [0.7322, 4.8150], "set": ["foot", "open"], "head": 0, "jitter": 0, "r": 3, "_from": "P2-310 (owner 2026-11-22 note 1: one correct board per approach, the arrow side is the Red Fort): the direction board for the southbound approach, on the east kerb before the crossing, facing the oncoming traffic; its point (the reader's left) shows east to the Lahori Gate forecourt. The northbound approach keeps the one road name board of Street View 02 (m6_road_sign); no other road or direction board in PD-01."},
   {"id": "f4_benches_n", "area": "pd01_forecourt", "kind": "plot_bench", "at_km": [0.744, 4.7935], "set": ["open"], "head": 180, "jitter": 0, "n": 3, "along": 90, "step": [7, 7], "r": 0.6, "scale": [1.0, 1.0], "_from": "blueprint F4: 4 to 8 benches"},
   {"id": "f4_benches_s", "area": "pd01_forecourt", "kind": "plot_bench", "at_km": [0.748, 4.7505], "set": ["open"], "head": 0, "jitter": 0, "n": 3, "along": 90, "step": [7, 7], "r": 0.6, "scale": [1.0, 1.0], "_from": "blueprint F4"},
   {"id": "f4_bins", "area": "pd01_forecourt", "kind": "dustbin_street", "at_km": [0.7355, 4.7925], "set": ["open"], "head": 180, "jitter": 20, "r": 2.5, "_from": "blueprint F4: 2 MCD bins"},

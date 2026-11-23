@@ -4800,6 +4800,64 @@
           }
         }
       ]
+    },
+    {
+      "id": "lal_qila_road_sign",
+      "task": "P2-310",
+      "date": "2026-11-23",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-310",
+      "commit": "209dec81",
+      "sheet": "harness/reports/reality/lal_qila_road_sign.jpg",
+      "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 8,
+        "wear": 7,
+        "detail": 8,
+        "mounting": 8,
+        "light": 8,
+        "game": 8
+      },
+      "average": 7.88,
+      "meets": true,
+      "pass": false,
+      "notes": "road_sign's passed board build with the Red Fort face in four scripts (Hindi, English, Punjabi, Urdu), arrow to the fort; one board for the southbound approach on the east kerb (shot p01_board_close). Wear is road_sign's recipe; the face has no stickers yet.",
+      "status": "unverified",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "wall_strip_chowk",
+      "task": "P2-310",
+      "date": "2026-11-23",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-310",
+      "commit": "209dec81",
+      "sheet": "harness/reports/reality/wall_strip_chowk.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7,
+        "game": 7
+      },
+      "average": 7.25,
+      "meets": false,
+      "pass": false,
+      "notes": "The Chowk's raised shop-front walk: 15 cm sandstone step stone, the Chowk's slabs on top, a grey tactile line with four bars 1.2 m in, ramps at breaks, bollards on the paving along the step (shots p10_walk_front, p10_walk_close; owner Street View photo of the Chowk). Step stone and tactile tiles carry little wear yet.",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

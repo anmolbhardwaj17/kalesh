@@ -427,8 +427,7 @@ func teleport(player: Node3D, to: Vector3, heading := NAN) -> bool:
 	return true
 
 
-## The collider surface under a point: a ray straight down from `from_y` (NAN: from above everything).
-## {hit, y, tile}. `tiles_only` leaves kit landmark colliders out; it and `no_props` leave street props out (P2-299).
+## The collider under a point: a ray down from `from_y` (NAN: from above everything), {hit, y, tile}. `tiles_only` leaves out kit landmarks and raised walks (P2-310); it and `no_props` street props (P2-299).
 func ground_at(x: float, z: float, from_y := NAN, tiles_only := false, no_props := false) -> Dictionary:
 	var key: Vector2i = WorldFrame.tile_of(x, z)
 	var base: float = index.tiles[key].origin.y if index.has(key) else 0.0
@@ -439,6 +438,7 @@ func ground_at(x: float, z: float, from_y := NAN, tiles_only := false, no_props 
 		var skip: Array[RID] = []
 		for b: Node in (get_tree().get_nodes_in_group("landmark_kit") if tiles_only else []):
 			skip.append((b as CollisionObject3D).get_rid())
+		skip.append_array(preload("res://world/plots/plot_walk_kit.gd").live.keys() if tiles_only else [])
 		if dressing != null:
 			skip.append_array(dressing.body_rids())
 		query.exclude = skip

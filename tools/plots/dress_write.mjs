@@ -16,10 +16,11 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
   const size = index.size ?? 250;
   const originY = {};
   for (const t of index.tiles) originY[`${t.x}_${t.z}`] = t.origin[1];
+  // what stands on a raised front walk (P2-310, plan.raised) stands on its top
   const yAt = (x, z) => {
     const c = cellOf(grid, x, z);
     const w = c >= 0 ? walkY[c] : NaN;
-    return Number.isFinite(w) ? w : groundY(x, z);
+    return (Number.isFinite(w) ? w : groundY(x, z)) + (plan.raised ? plan.raised.liftAt(x, z) : 0);
   };
   const out = {};
   const slot = (x, z) => {

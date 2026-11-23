@@ -220,3 +220,44 @@ func test_parked_kinds_draw_delivered_models_as_banded_multimeshes() -> void:
 	if VehicleSet.has_parked("moto") and not VehicleSet.pick("parked", "moto", "", r).is_empty():
 		t.ok(int(part2.models) == 1 and int(part2.skipped) == 1, "overlapping bikes: one drawn, one slot left empty (%d, %d)" % [part2.models, part2.skipped])
 	(sys2.root as Node).free()
+
+
+## The Chowk's raised shop-front walk (P2-310): pairs of points (a step point, its back point under the front; the
+## walk on the step line's left, +z here), its top 15 cm up, a tactile line on it, a collider box per piece under its
+## top, and the sizes the plot pass reads (harness/data/street_surfaces.json).
+func test_chowk_walk_is_raised_tactile_and_solid() -> void:
+	var Walk = PlotKit.Walk
+	var s := Geo.Sink.new()
+	var q := {}
+	var pts := PackedVector3Array([Vector3(0, 0, 0), Vector3(0, 0, 3.6), Vector3(10, 0, 0), Vector3(10, 0, 3.6), Vector3(20, 0, 0), Vector3(20, 0, 3.6)])
+	PlotKit.wall(s, q, "strip_chowk", pts, 0.0)
+	t.ok(q.has("slab_chowk"), "the walk's top goes to the Chowk's slab quads")
+	var top := -INF
+	var zmin := INF
+	var zmax := -INF
+	for v: Vector3 in (q["slab_chowk"] as RefCounted).v:
+		top = maxf(top, v.y)
+		zmin = minf(zmin, v.z)
+		zmax = maxf(zmax, v.z)
+	t.near(top, Walk.WALK_H, 0.001, "the walk stands 15 cm up")
+	t.near(zmax, 3.6, 0.01, "the walk reaches back to its back points on its left (+z)")
+	t.ok(zmin > -0.01, "nothing of the walk lies on the street side of its step (%.3f)" % zmin)
+	var hi := -INF
+	for k: String in s.batches:
+		for v: Vector3 in s.batches[k].verts:
+			hi = maxf(hi, v.y)
+	t.ok(hi > Walk.WALK_H + 0.008 and hi < Walk.WALK_H + 0.03, "the tactile bars stand a few millimetres over the top (%.3f)" % hi)
+	var solids: Array = Walk.walk_solids(pts)
+	t.ok(solids.size() == 2, "one collider box per piece (%d)" % solids.size())
+	var xf: Transform3D = solids[0][0]
+	var he: Vector3 = solids[0][1]
+	t.ok(xf.basis.determinant() > 0.99, "the collider is never mirrored")
+	t.near(xf.origin.y + he.y, Walk.WALK_H, 0.001, "the collider's top is the walk's top")
+	t.near((xf * Vector3(0, 0, -he.z)).z, 0.0, 0.01, "the collider starts at the step")
+	t.near((xf * Vector3(0, 0, he.z)).z, 3.6, 0.01, "and reaches back as deep as the walk")
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://../harness/data/street_surfaces.json"))
+	var fw: Dictionary = {}
+	for st: Dictionary in (data as Dictionary).streets:
+		if st.id == "chandni_chowk":
+			fw = st.get("front_walk", {})
+	t.ok(not fw.is_empty() and is_equal_approx(float(fw.height), Walk.WALK_H) and float(fw.min_depth) >= Walk.STEP_D + Walk.TACTILE_IN, "street_surfaces.json front_walk is the walk the game draws: its height, deep enough for the step stone and the tactile line (%s)" % str(fw))

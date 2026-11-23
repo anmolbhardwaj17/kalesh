@@ -78,9 +78,13 @@ describe.skipIf(!!skip)(`committed planting on the pilot tiles${skip ? ` (skippe
       for (const tr of rec.t) {
         trees++;
         const [, x, y, z] = tr;
-        for (const [dx, dz] of [[0, 0], [0.35, 0], [-0.35, 0], [0, 0.35], [0, -0.35]]) {
+        // (a trunk on a raised median bed keeps its own radius off the carriageway, P2-310; elsewhere 0.35 m)
+        const at = hit(meshes, x, y, z, 1.0);
+        const r = at === 'median' || at === 'planter' ? 0.2 : 0.35;
+        for (const [dx, dz] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) {
           const m = hit(meshes, x + dx, y, z + dz, 1.0);
-          if (m) { bad.push(`${id} tree at ${x}, ${z} on ${m}`); break; }
+          // (a median is no road: the wall medians of Netaji Subhash Marg grow their own trees, P2-310)
+          if (m && m !== 'median' && m !== 'planter') { bad.push(`${id} tree at ${x}, ${z} on ${m}`); break; }
         }
       }
       for (const b of rec.b) {

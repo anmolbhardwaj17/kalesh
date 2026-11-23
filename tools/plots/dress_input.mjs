@@ -170,10 +170,20 @@ export function placeable(root, data) {
   // passes a kind and never takes a counting pass away either (P2-160: a builder that changes a passed kind scores it
   // again, and the kind keeps its place until the critic rescores it)
   const COUNTING = ['critic', 'judge', 'owner'];
+  const lastCounting = new Map();
   for (const o of scores) {
     const rows = [...(o.history ?? []), o].filter((r) => COUNTING.includes(r.scorer));
     const last = rows[rows.length - 1];
+    if (last) lastCounting.set(o.id, last);
     if (last && last.pass) accepted.add(o.id);
+  }
+  // a face of a passed board (P2-310: the Red Fort direction board is road_sign's own build with another print,
+  // asset library `variantOf`) stands with its board until a counting score of its own fails it; the critic scores it
+  // at the task's verification like any kind it touched
+  for (const k of lib.kinds) {
+    if (!k.variantOf || accepted.has(k.id) || !accepted.has(k.variantOf)) continue;
+    const own = lastCounting.get(k.id);
+    if (!own || own.pass) accepted.add(k.id);
   }
   return { library, accepted };
 }
@@ -392,7 +402,7 @@ export function dressInput({ root, grid, cls, extras, runs, toWorld, kmWorld, la
     medians.push({ ring: ringId, spec });
   }
   log(`dressing: ${points.length} blueprint points, ${beds.map((b) => `${b.count} beds in ${b.ring}`).join(', ') || 'no beds'}, ${medians.length} designed medians`);
-  return { data, edges, plans, walkY, blocked, worship, valuesOf, junctionRings, rings, points, beds, medians, views, onSet: (set, x, z) => sets.y(set, x, z) };
+  return { data, edges, plans, walkY, blocked, worship, valuesOf, areaOf, junctionRings, rings, points, beds, medians, views, onSet: (set, x, z) => sets.y(set, x, z) };
 }
 
 /** Is a world point inside a zebra crossing, a junction surface or a lane? The test of criterion 2 (dress.test.mjs). */

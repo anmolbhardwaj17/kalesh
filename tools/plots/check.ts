@@ -318,8 +318,9 @@ export function checkPlan(inp: PlanInput, plan: Plan): Record<string, number> {
       plan.stats[`check_wall_stub_${w.by}`] = (plan.stats[`check_wall_stub_${w.by}`] ?? 0) + 1;
     }
     // (a band kerb is the kerb between the road and a car park, a strip's line is the building front, a canal coping
-    // the water's edge (P2-021): all stand on an edge by design)
-    if (w.k !== 'band_kerb' && w.k !== 'strip' && w.k !== 'strip_narrow' && w.k !== 'canal_edge' && w.pts.some(([x, z]) => {
+    // the water's edge (P2-021): all stand on an edge by design; a raised front walk's back points lie under its
+    // fronts' walls, P2-310)
+    if (w.k !== 'band_kerb' && w.k !== 'strip' && w.k !== 'strip_narrow' && w.k !== 'strip_chowk' && w.k !== 'canal_edge' && w.pts.some(([x, z]) => {
       const k = clsAt(x, z);
       return k === CL_WALK || k === CL_ROAD || k === CL_BUILDING;
     })) out.wall_on_path = (out.wall_on_path ?? 0) + 1;

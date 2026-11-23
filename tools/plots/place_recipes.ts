@@ -7,7 +7,7 @@
 // street (dressing.ts layPlans). Then the seeded life points. Pure.
 import { CL_OPEN, CL_WALK, cellOf } from './raster.ts';
 import type { XZ } from './model.ts';
-import { LaneIndex } from './model.ts';
+import { LaneIndex, rectCorners } from './model.ts';
 import type { Footprint } from './check.ts';
 import { footOverlap } from './check.ts';
 import type { Ctx } from './ctx.ts';
@@ -277,6 +277,8 @@ export function placeRecipes(c: Ctx): void {
         if (lanes.clearance(x, z, y) < DRESS_LANE_CLEAR) return why('lane');
       }
       if (nearPole(t.x, t.z, t.fx, t.fz, t.hu, t.hv)) return why('pole');
+      // never across the step of a raised front walk (P2-310): on it (lifted to its top) or off it
+      if (raised?.straddles([...rectCorners(t.x, t.z, t.fx, t.fz, t.hu, t.hv), [t.x, t.z]])) return why('step');
       const vm = d.data.kinds[t.kind]?.view_m ?? 0;
       if (vm > 0 && (d.views ?? []).some(([vx, vz]) => Math.hypot(vx - t.x, vz - t.z) < vm)) return why('view');
       // the walk past its inner side stays free for walkers
@@ -311,7 +313,15 @@ export function placeRecipes(c: Ctx): void {
   };
 
   const byArea = new Map<string, Edge[]>();
-  for (const e of d.edges) {
+  // the step lines of the raised front walks (P2-310) are edges of the open ground too (`open:step`): the Chowk's
+  // bollards line them
+  const raised = plan.raised;
+  const stepEdges: Edge[] = (raised?.steps() ?? []).filter((pts) => pts.length >= 2).map((pts) => {
+    const m = pts[Math.floor(pts.length / 2)] as XZ;
+    return { kind: 'open:step', pts, area: d.areaOf?.(m[0], m[1]) ?? null };
+  });
+  if (stepEdges.length) stat('dress_step_edges', stepEdges.length);
+  for (const e of [...d.edges, ...stepEdges]) {
     const a = e.area ?? '';
     let l = byArea.get(a);
     if (!l) byArea.set(a, (l = []));
@@ -400,6 +410,8 @@ export function placeRecipes(c: Ctx): void {
   const free = (x: number, z: number): boolean => {
     const k = classAt(x, z);
     if ((k !== CL_WALK && k !== CL_OPEN) || blockedAt(x, z) || c.occAt(x, z) || c.nearFoot(x, z, 0.2)) return false;
+    // a person stands on a raised walk or off it, never on its step (P2-310)
+    if (raised?.straddles([[x - 0.25, z - 0.25], [x + 0.25, z - 0.25], [x - 0.25, z + 0.25], [x + 0.25, z + 0.25]])) return false;
     if (lanes.clearance(x, z, yAt(x, z)) < 0.3) return false;
     for (let i = Math.floor(x / 4) - 1; i <= Math.floor(x / 4) + 1; i++) {
       for (let j = Math.floor(z / 4) - 1; j <= Math.floor(z / 4) + 1; j++) {

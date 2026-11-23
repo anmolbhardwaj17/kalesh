@@ -333,6 +333,9 @@ export async function buildVegetation(opts = {}) {
     log(`median walls: ${n0 - plan.bushes.length} median shrubs left out on ${walls.length} wall medians`);
     const grown = wallMedianPlanting(walls, grid, cls, height, carDist, overheadDist, off, plan);
     log(`median walls: ${grown.trees} trees and ${grown.bushes} shrubs grown in the wall medians (P2-310)`);
+    // the same exact check on them, the median's own triangles (its wall and its planted top) allowed (a trunk within 0.4 m of the carriageway leaves)
+    const again = exactFilter(tiles, size, plan, new Set(['median', 'planter']));
+    log(`median walls: the exact check dropped ${again.trees} trees and ${again.bushes} shrubs of them`);
   }
 
   // the zone-fit check (P2-121): every tree is of a species its zone plants, no layout study fact broken
@@ -407,7 +410,7 @@ export async function buildVegetation(opts = {}) {
  * Marg, October 2025: a red-painted median wall with neem trees, palms and shrubs growing in its dusty soil). On the
  * median's middle cells (0.5 m or more from the carriageway on a 1 m grid: its middle, no deck overhead) of each wall's stretch, a tree at
  * uneven steps of 10 to 18 m along the street (blueprint golden trees median_neem_and_palm, 4 to 8 per 100 m) (mostly neem, now and then a jamun or a young peepal, each its own size)
- * and a clump of one to three shrubs between two trees. The palms of the photo wait for a palm mesh (no palm species
+ * and a clump of two to four shrubs between two trees. The palms of the photo wait for a palm mesh (no palm species
  * yet). Laid after the general checks, which count a median as road; these keep their own rules here. Seeded.
  */
 function wallMedianPlanting(walls, grid, cls, height, carDist, overheadDist, off, plan) {
@@ -457,13 +460,17 @@ function wallMedianPlanting(walls, grid, cls, height, carDist, overheadDist, off
       // a clump of shrubs half way back to the tree before, on the middle cells
       if (last && shrubs.length) {
         const mu = Math.round((last.u + u) / 2);
-        const n = 1 + Math.floor(rnd() * 3);
+        // (P2-310 round 2: the photo's median is thick with shrubs: two to four a clump, a metre or so apart, never in a
+        // line: each a little off the middle cells)
+        const n = 2 + Math.floor(rnd() * 3);
         for (let k = 0; k < n; k++) {
-          const q = bins.get(mu + k - 1);
+          const q = bins.get(mu + Math.round((k - (n - 1) / 2) * 1.3));
           if (!q || q.d < 0.5) continue;
           const kind = shrubs[Math.floor(rnd() * shrubs.length)];
           const B = BUSHES[kind];
-          plan.bushes.push({ k: kind, x: q.x + (rnd() - 0.5) * 0.4, z: q.z + (rnd() - 0.5) * 0.4, y: q.y, yaw: rnd() * Math.PI * 2, h: B.h[0] + rnd() * (B.h[1] - B.h[0]) * 0.7, by: 'median' });
+          // off the middle cell, never nearer the carriageway than 0.4 m
+          const j = Math.max(0, Math.min(0.9, 2 * (q.d - 0.9)));
+          plan.bushes.push({ k: kind, x: q.x + (rnd() - 0.5) * j, z: q.z + (rnd() - 0.5) * j, y: q.y, yaw: rnd() * Math.PI * 2, h: B.h[0] + rnd() * (B.h[1] - B.h[0]) * 0.85, by: 'median' });
           bushes++;
         }
       }
@@ -505,7 +512,7 @@ const HARD = new Set(['road', 'parking', 'gore', 'joint', 'median', 'footpath', 
 const SOLID = new Set(['building', 'plot', 'landmark', 'landmark_red', 'wallbase']);
 
 /** Drops plants whose trunk (or bush foot) lies on a hard triangle of its own tile (tools/vegetation/pilot_vegetation.test.mjs checks the same). */
-function exactFilter(tiles, size, plan) {
+function exactFilter(tiles, size, plan, allow = new Set()) {
   const byTile = new Map();
   for (const { t, tile } of tiles) byTile.set(`${t.x}_${t.z}`, tile);
   const buckets = new Map();
@@ -550,7 +557,12 @@ function exactFilter(tiles, size, plan) {
     return null;
   };
   const before = { trees: plan.trees.length, bushes: plan.bushes.length };
-  plan.trees = plan.trees.filter((t) => ![[0, 0], [0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].some(([dx, dz]) => hit(t.x + dx, t.y, t.z + dz, 1.0)));
+  // a trunk keeps 0.4 m off every hard triangle; on an allowed raised bed (a wall median's top, P2-310) its own radius
+  // (0.2 m) off the carriageway below the bed's wall is enough
+  plan.trees = plan.trees.filter((t) => {
+    const r = allow.size && allow.has(hit(t.x, t.y, t.z, 1.0)) ? 0.2 : 0.4;
+    return ![[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].some(([dx, dz]) => { const m = hit(t.x + dx, t.y, t.z + dz, 1.0); return m && !allow.has(m); });
+  });
   plan.bushes = plan.bushes.filter((b) => { const m = hit(b.x, b.y, b.z, 0.6); return !m || m === 'median'; });
   return { trees: before.trees - plan.trees.length, bushes: before.bushes - plan.bushes.length };
 }

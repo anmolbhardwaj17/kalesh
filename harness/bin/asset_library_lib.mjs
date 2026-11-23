@@ -314,6 +314,7 @@ export function entryFromCatalog(e, { scores = new Map(), vehicleSet = null, man
     k.measured = prev.measured ?? null;
     if (prev.intake) k.intake = prev.intake; // P2-150: the last passing intake (tools/assets/intake.mjs) survives a sync
     if (prev.plan) k.plan = prev.plan; // P2-154: the planned source of a set kind (asset_plan_lib.mjs) survives a sync
+    if (prev.variantOf) k.variantOf = prev.variantOf; // P2-310: a print variant of a passed board (dress_input.mjs placeable) survives a sync
     if (prev.manual) {
       for (const f of ['class', 'source', 'licence', 'sourceUrl', 'files', 'models', 'spec', 'breakable', 'breakPlan', 'note', 'manual']) if (prev[f] !== undefined) k[f] = prev[f];
     } else if (prev.note) k.note = prev.note;

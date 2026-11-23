@@ -5,6 +5,7 @@ import type { Plan, PlanInput, Wall, XZ } from './model.ts';
 import { LANE_CLEAR, LaneIndex, OCC_INSET, OCC_M, RunIndex, SIZES, STALL_D, STALL_W, rectCorners } from './model.ts';
 import type { Footprint } from './check.ts';
 import { footOverlap, inFoot } from './check.ts';
+import { RaisedIndex } from './frontwalk.ts';
 
 /** What a placement asks of the ground under it: clearance from the road edge and the buildings, a lawn allowed. */
 export interface Fit {
@@ -29,7 +30,9 @@ export function makeCtx(inp: PlanInput) {
   const lanes = new LaneIndex(inp.lanes);
   // the lanes' own edges, without the street lamps' band (P2-161: a pinned row at a kerb keeps off the poles one by one)
   const laneEdges = new LaneIndex(inp.lanes.map((l) => ({ ...l, lamp: false })));
-  const plan: Plan = { props: [], walls: [], lines: [], lotQuads: [], dirt: [], slabs: [], stats: {}, frontage: {}, laneRefusals: 0, checks: {} };
+  const plan: Plan = { props: [], walls: [], lines: [], lotQuads: [], dirt: [], slabs: [], stats: {}, frontage: {}, laneRefusals: 0, checks: {}, raised: new RaisedIndex() };
+  /** Would a footprint stand across the step of a raised front walk (P2-310)? Half on the walk, half off it. */
+  const acrossStep = (pts: XZ[]): boolean => (plan.raised as RaisedIndex).straddles(pts);
   const stat = (k: string, n = 1): void => {
     plan.stats[k] = (plan.stats[k] ?? 0) + n;
   };
@@ -168,6 +171,7 @@ export function makeCtx(inp: PlanInput) {
     const full = samples(cx, cz, fx, fz, hu, hv, 0.2, 0.06);
     const pts = samples(cx, cz, fx, fz, hu, hv, 0.6);
     if (!fits(full, f, false)) return void stat(`refused_${by}_ground`), false;
+    if (acrossStep(full)) return void stat(`refused_${by}_step`), false;
     if (!fits(pts, f)) return void stat(`refused_${by}_taken`), false;
     const fp: Footprint = { x: cx, z: cz, fx, fz, hu: s[0] / 2, hv: s[1] / 2 };
     if (clashes(fp, 0.15)) return void stat(`refused_${by}_clash`), false;
@@ -182,6 +186,7 @@ export function makeCtx(inp: PlanInput) {
   const prop = (k: string, cx: number, cz: number, fx: number, fz: number, hu: number, hv: number, v: number, by: string, f: Fit = {}): boolean => {
     const pts = samples(cx, cz, fx, fz, hu, hv, 0.5);
     if (!fits(samples(cx, cz, fx, fz, hu, hv, 0.4, 0.05), f, false) || !fits(pts, f)) return false;
+    if (acrossStep(samples(cx, cz, fx, fz, hu, hv, 0.4, 0.05))) return false;
     const fp: Footprint = { x: cx, z: cz, fx, fz, hu, hv };
     if (clashes(fp, 0.05)) return false;
     take(pts);
@@ -239,7 +244,7 @@ export function makeCtx(inp: PlanInput) {
     for (let x = mnx; x <= mxx; x += 0.5) for (let z = mnz; z <= mxz; z += 0.5) if (inRing(x, z, ring)) out.push([x, z]);
     return out;
   }
-  return { inp, g, cls, roadDist, buildDist, plan, lanes, laneEdges, occAt, stat, clsAt, field, heightAt, samples, fits, take, laneFree, clashes, addFoot, addLot, nearFoot, vehicle, prop, gate, gateWay, stallLines, samplesOfRing, roadRuns, runIndex };
+  return { inp, g, cls, roadDist, buildDist, plan, lanes, laneEdges, occAt, acrossStep, stat, clsAt, field, heightAt, samples, fits, take, laneFree, clashes, addFoot, addLot, nearFoot, vehicle, prop, gate, gateWay, stallLines, samplesOfRing, roadRuns, runIndex };
 }
 
 export type Ctx = ReturnType<typeof makeCtx>;
