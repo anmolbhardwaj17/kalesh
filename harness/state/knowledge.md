@@ -1,6 +1,6 @@
 # Knowledge (core)
 
-Gotchas that hold across every area of this repo, one line each. Area gotchas go in harness/state/knowledge/<area>.md (area names match the docs/READ_MAP.md headings). Keep this file under 12 KB; the planner's CONSOLIDATE mode merges and prunes.
+Gotchas that hold across every area of this repo, one line each. Area gotchas go in harness/state/knowledge/<area>.md (area names match the docs/READ_MAP.md headings). Keep this file under 12 KB; the planner's CONSOLIDATE mode merges and prunes. Older lines: harness/state/knowledge_archive/core.md.
 
 - Every harness page is opened with ?debug=1&verify=1 (kit.config.json pageQuery). Debug UI must hide under verify=1 or it shows in every shot.
 - A console.error fails verification. Use console.warn or nothing for expected situations.
@@ -20,7 +20,7 @@ Gotchas that hold across every area of this repo, one line each. Area gotchas go
 - Access and road use follow common sense, not only OSM tags (Anmol 2026-11-14): width, context (parks, monuments, campuses, bazaars, precincts, forecourts), surface and the judge pass decide who may use a way; OSM tags are one input.
 - Restarting the dashboard: never `pkill -f harness/bin/dashboard.mjs`: another project on this Mac runs a dashboard with the same path. Find the kalesh one by its folder (`lsof -p <pid> | grep cwd`), kill that pid, start it again from the main checkout. A worktree's own dashboard (`HARNESS_DASHBOARD_PORT=<port> node harness/bin/dashboard.mjs`) shows that worktree's health.json.
 - Worktree data/pilot_centre/ holds symlinks to the main checkout's source files (osm.json, overture_buildings.json, gedtm30_window.json, wikidata.json). Never rsync a worktree's data/ into the main checkout with -a: it replaces the real files with self-loop links and destroys them (happened 2026-11-14). To bring new source files back, copy regular files only: `rsync -a --no-links .worktrees/map/data/pilot_centre/ data/pilot_centre/`.
-- State commits to main while the main checkout is on a task branch go through .worktrees/state (branch main), never through .worktrees/verify or verify2: those are verifier snapshots, and switching them under a running verifier invalidates its runs (2026-11-14).
+- Never switch .worktrees/verify or verify2 to make a state commit: those are verifier snapshots, and switching them under a running verifier invalidates its runs (2026-11-14). State commits go through the state worktree <git common dir>/harness-state (P2-114).
 - Never chain task.mjs done or a commit after a merge in the same command without checking for conflicts: run the merge, check git diff --name-only --diff-filter=U is empty, then continue (2026-11-14, conflict markers reached main).
 - A data file or image written into the tile folder must not be a PNG (the Godot importer picks it up): write raw bytes and build the Image with Image.create_from_data (P2-038 plots_cover.bin).
 - Play copy after a merge: run `node harness/bin/playcopy.mjs $(git rev-parse --short origin/main)` (playcopy --verified follows the main checkout's HEAD, which is often a task branch) and confirm the printed sha is the merge (2026-11-15).
