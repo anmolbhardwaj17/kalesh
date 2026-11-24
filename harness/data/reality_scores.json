@@ -2696,10 +2696,16 @@
       "id": "cc_median_fence",
       "task": "P2-301",
       "date": "2026-11-24",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder P2-301",
-      "commit": "05024de8",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-301 f70b350",
+      "commit": "f70b350",
+      "source": {
+        "report": "harness/data/critic/P2-301/2026-11-24.json",
+        "role": "verifier",
+        "task": "P2-301",
+        "commit": "f70b350"
+      },
       "sheet": "harness/reports/reality/cc_median_fence.jpg",
       "refs": [
         "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
@@ -2715,11 +2721,22 @@
         "light": 7,
         "game": 7
       },
-      "average": 7,
-      "meets": false,
-      "pass": false,
-      "notes": "Panel runs post to post and between the wires, a step clear of both",
-      "status": "redo",
+      "view": "road",
+      "why": {
+        "shape": "chain link between slim posts round the planted bed (cc_median_fence__close, __q3",
+        "size": "Average 8.0, passes. Next: rust at the post feet, a tag tied on the mesh",
+        "material": "green coated mesh and posts",
+        "wear": "slightly leaning posts, no rust",
+        "detail": "diamond mesh with sag, post caps, shrubs behind",
+        "mounting": "posts stand in the soil of the bed on the kerb",
+        "light": "mesh throws a net shadow on the soil",
+        "game": "fits the median bed"
+      },
+      "average": 8,
+      "meets": true,
+      "pass": true,
+      "notes": "Average 8.0, passes. Next: rust at the post feet, a tag tied on the mesh",
+      "status": "ok",
       "round": 1,
       "history": [
         {
@@ -3642,10 +3659,16 @@
       "id": "stall_tarp",
       "task": "P2-301",
       "date": "2026-11-24",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder P2-301",
-      "commit": "05024de8",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-301 f70b350",
+      "commit": "f70b350",
+      "source": {
+        "report": "harness/data/critic/P2-301/2026-11-24.json",
+        "role": "verifier",
+        "task": "P2-301",
+        "commit": "f70b350"
+      },
       "sheet": "harness/reports/reality/stall_tarp.jpg",
       "refs": [
         "harness/design/reference/reality/stall_tarp/11.jpg",
@@ -3662,11 +3685,22 @@
         "light": 7,
         "game": 7
       },
-      "average": 6.88,
-      "meets": false,
-      "pass": false,
-      "notes": "Mesh finish: tarp rests on its beams (grid lines on the beams, sag between), patches are sheet cells in the patch colour, ropes and strings are crossed cords; close and q3 shots read against Street View 04 and 05: blue tarp, produce, sachet strips hold; flicker gone in the golden views",
-      "status": "redo",
+      "view": "walkup",
+      "why": {
+        "shape": "scalloped blue tarp on four bamboo poles, plank takht, rope ties (dress_close_stall, stall_tarp__close, __d2",
+        "size": "Average 7.5, passes. No flicker seen in the close shots. Next: visible patches again, dust on the goods",
+        "material": "weathered bamboo, blue sheet, plank table with grain",
+        "wear": "tarp creased and stained, goods and table carry no dust",
+        "detail": "sachet strips with print, kinnow crate, onion and potato piles, paraat, glasses; the sewn patches are now only a colour change of the sheet and barely read, ropes are thin crossed ribbons",
+        "mounting": "pole feet on stones, rope to the ground, table legs on the paving",
+        "light": "bulb lit at night but no pool of light",
+        "game": "right trade for the market side, reads at 2 m and at close range"
+      },
+      "average": 7.5,
+      "meets": true,
+      "pass": true,
+      "notes": "Average 7.5, passes. No flicker seen in the close shots. Next: visible patches again, dust on the goods",
+      "status": "ok",
       "round": 5,
       "history": [
         {
@@ -3928,10 +3962,16 @@
       "id": "handcart",
       "task": "P2-301",
       "date": "2026-11-24",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder P2-301",
-      "commit": "05024de8",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-301 f70b350",
+      "commit": "f70b350",
+      "source": {
+        "report": "harness/data/critic/P2-301/2026-11-24.json",
+        "role": "verifier",
+        "task": "P2-301",
+        "commit": "f70b350"
+      },
       "sheet": "harness/reports/reality/handcart.jpg",
       "refs": [
         "harness/design/reference/reality/handcart/add_00.jpg",
@@ -3950,11 +3990,22 @@
         "light": 7,
         "game": 7
       },
-      "average": 7.25,
-      "meets": false,
-      "pass": false,
-      "notes": "Cross bearers two steps under the beam tops, handle bands on the handle line; close shot beside the Old Delhi Bazaar photos: green beams, iron wheels, sacks unchanged",
-      "status": "redo",
+      "view": "walkup",
+      "why": {
+        "shape": "green plank bed, two spoked iron wheels, raised handles with yellow wraps, two sacks (handcart__close, __d2",
+        "size": "Average 7.5, passes. Same read as before the task, no loss of detail seen. Next: lumpier sacks with a tie, stains on the bed",
+        "material": "green paint chipped to wood, rusty iron wheels",
+        "wear": "paint chipped, no grease or stains on the bed",
+        "detail": "spokes, hubs and rims, handle wraps; the sacks are plain lumps and no night shot exists",
+        "mounting": "wheels and a back leg on the paving, handles up",
+        "light": "no night shot on the sheet",
+        "game": "right trade for Old Delhi, a cart a player can walk round"
+      },
+      "average": 7.5,
+      "meets": true,
+      "pass": true,
+      "notes": "Average 7.5, passes. Same read as before the task, no loss of detail seen. Next: lumpier sacks with a tie, stains on the bed",
+      "status": "ok",
       "round": 1,
       "history": [
         {
