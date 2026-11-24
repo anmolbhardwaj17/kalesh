@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T20:48:49.185Z",
+  "updated": "2026-11-24T20:48:52.582Z",
   "phases": [
     {
       "id": "P0",
@@ -15698,14 +15698,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.795Z",
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "started": "2026-11-24T19:56:17.535Z"
+      "started": "2026-11-24T19:56:17.535Z",
+      "done": "2026-11-24T20:48:52.563Z",
+      "summary": "Running gear rig (hubs, spinning wheels with 2 rim designs, discs, calipers, arms, coils, rear axle beam, prop shaft, frame), carbay scene, car probe view/rig/stats/block. Verifier PASS at 17b3de93 on all six criteria: hub, coil and tyre gap 0 mm at ride, block and stand; inner wheel 4.52 deg more at full lock (ackermann 0.5); spin 0.23 % off at 41.5 km/h; rear wheels stop 0.133 s; wheel 1,736 tris, gear 3,720, 17 draw calls; platform_rig, platform_susp, platform_fit ok; npm test green; 0 console errors. Critic veh_running_gear 6.13 at the grey-box stage, carried to P2-329 (materials); arm to sidewall clearance at full lock carried to P2-342.",
+      "commit": "aa339f6b"
     },
     {
       "id": "P2-327",
