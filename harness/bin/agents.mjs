@@ -3,12 +3,14 @@
 //   node harness/bin/agents.mjs set <name> --lane <main|map|cars|lane2|verify|verify2> --role <builder|verifier|helper> --task <id> --what "<one line>"
 //   node harness/bin/agents.mjs clear <name>
 //   node harness/bin/agents.mjs list
-// File: harness/state/agents.json (live state, not committed): { agents: [{ name, lane, role, task, what, since }] }.
+//   node harness/bin/agents.mjs where          (the one agents file every checkout and the dashboard use)
+// File: PATHS.agents (live state, not committed), <git common dir>/harness-state/harness/state/agents.json from every checkout
+// and cwd (P2-270; a scratch root keeps its own harness/state/agents.json): { agents: [{ name, lane, role, task, what, since }] }.
 // `since` is when the agent was first set for that task; setting the same name and task again keeps it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PATHS, nowISO } from './lib.mjs';
+import { PATHS, ROOT, nowISO } from './lib.mjs';
 
 export const LANES = ['main', 'map', 'cars', 'lane2', 'verify', 'verify2'];
 const OPTS = ['lane', 'role', 'task', 'what'];
@@ -60,7 +62,13 @@ export function parseArgs(argv) {
   return { pos, opts };
 }
 
-const usage = () => String(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8')).split('\n').slice(1, 6).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+const usage = () => String(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8')).split('\n').slice(1, 8).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+
+/** P2-270: a checkout's own harness/state/agents.json when it is not the shared file. Nothing reads it; it only misleads. */
+export function strayAgentsFile(root = ROOT, file = PATHS.agents) {
+  const own = path.join(root, 'harness', 'state', 'agents.json');
+  return path.resolve(own) !== path.resolve(file) && fs.existsSync(own) ? own : null;
+}
 
 function main(argv) {
   const { pos, opts } = parseArgs(argv);
@@ -70,6 +78,9 @@ function main(argv) {
     (wrong.length ? console.error : console.log)(`${wrong.length ? `unknown option ${wrong.map((k) => `--${k}`).join(', ')}\n` : ''}${usage()}`);
     return wrong.length ? 2 : 0;
   }
+  const stray = strayAgentsFile();
+  if (stray) console.error(`note: ${stray} is a stray copy nobody reads (P2-270); the agents file is ${PATHS.agents}`);
+  if (cmd === 'where') { console.log(PATHS.agents); return 0; }
   const list = readAgents();
   if (cmd === 'set') {
     const { list: next, agent } = setAgent(list, name, opts);
