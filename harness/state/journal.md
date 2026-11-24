@@ -2549,3 +2549,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 19:45 mentor message mmwus0qgo handled (triage answer): Now: Red Fort stone round 2 (P2-316). Six tasks left before your sign-off. Latest verified build (up to the Red Fort front, 24 Nov): npm run play. Slow because look tasks need two rounds to reach the 7.5 bar and another project keeps the Mac busy.
 - 2026-11-24 19:52 replan RP-61 from note mmwus9pz2: applied: Look tasks merge after one round at critic 7.0, no line under 6; leftovers to P2-308 (CLAUDE.md modes, decisions.md 2026-11-24)
 - 2026-11-24 19:52 mentor message mmwus9pz2 handled (triage direction): Done. Look tasks now merge after one round when the critic gives 7.0 or more with no line under 6; the rest goes to the end polish pass. Red Fort and Chowk shops scored under 7, so their second round still runs.
+- 2026-11-24 20:18 added 3 tasks: P2-319, P2-320, P2-321
