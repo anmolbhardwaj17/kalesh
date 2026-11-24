@@ -134,3 +134,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 04:07 replan RP-68 from note mmwv9y8jl: applied: Project rules and decisions.md: fewer repeat checks; both running builders told to skip verify --quick
 - 2026-11-25 04:07 mentor message mmwv9y8jl handled (triage direction): Done. Builders now run only their own tests, logic tasks get no verifier, look tasks keep one, and the full check runs on main every 3 or 4 merges.
 - 2026-11-25 04:30 mentor message mmwvarrnk handled (triage answer): Fair. The two running tasks started before the change and are stuck behind a 45 min street rebuild; the faster rules start with the next tasks.
+- 2026-11-25 04:30 mentor message mmwvas30j handled (triage answer): Dashboard does list both builders; no new shots since 02:53 because both have been in non-picture work (street rebuild, car cost test). Shots resume when the goods check runs.
