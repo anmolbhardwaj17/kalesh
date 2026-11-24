@@ -6178,6 +6178,34 @@
       "priority": 3,
       "batch": null,
       "created": "2026-11-20T02:32:04.162Z"
+    },
+    {
+      "id": "portrait_car_suv_bichhoo_ref",
+      "kind": "portrait",
+      "intent": "Reference photos of the Scorpio-style SUV for the first car we build ourselves (parody name Mahabali Bichhoo). Real photos, not AI pictures. The body is traced from them and judged against them.",
+      "prompt": "Eight photos of one car, in daylight, the whole car in frame: 1 straight front, 2 straight rear, 3 left side, 4 right side (side shots square on, from about 8 m, camera at door handle height), 5 front three quarter, 6 rear three quarter, 7 one wheel and its arch close up, 8 the dashboard through the open driver's door. Any model year is fine: we build the one your photos show. Easiest way to give them: paste them in the terminal, or drop them in harness/design/reference/owner/cars/suv_bichhoo/ (that folder is not published). A file uploaded on this card is published with the game repo, so use the card only for a photo with no readable number plate. Nothing waits for these: until they come we work from dated public photos.",
+      "generate": "portrait 1024x1536",
+      "target": {
+        "w": 512,
+        "h": 768,
+        "tileable": false,
+        "normalMap": false,
+        "alpha": true,
+        "out": "portraits/portrait_car_suv_bichhoo_ref.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-339",
+        "P2-340",
+        "P2-341"
+      ],
+      "priority": 2,
+      "batch": "Cars: Bichhoo SUV reference photos",
+      "created": "2026-11-24T16:37:53.566Z"
     }
   ]
 }
