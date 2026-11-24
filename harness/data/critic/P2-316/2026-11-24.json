@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-316",
+  "commit": "56badf69",
+  "sha": "56badf694a580ecf3b230502057c0dc9b20bb805",
+  "date": "2026-11-24",
+  "hash": "e07923183fd65af9",
+  "from": "harness/reports/critic/P2-316.md",
+  "imported": "2026-11-24T11:01:03.765Z",
+  "recorded": [
+    "lm_red_fort"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_red_fort",
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "two domed chhatri towers, white dome gallery, faceted bastions and barbican read as in the photos (rf_gate_mid_day, rf_barbican_10m_day); the lodge cornice ends in an angular clipped wedge and a stub ledge beside the window (rf_lodge_win_3m_day",
+        "size": "wall 21 m over the forecourt, barbican half of it, merlons and arch niches at real size, window 1.2 m (rf_barbican_10m_day, rf_lodge_win_3m_day",
+        "material": "patch hue 14 to 15, sat 0.45 at 2 and 10 m matches the builder's number, but the photo's wall reads hue 5 to 8, value 0.35 to 0.42 and the game's value is 0.63 to 0.65, so it still reads salmon terracotta, not dark dusty red-brown (P2-316_sidebyside_stone10m, rf_barbican_2m_day); sat 0.64 at dusk 3 m (v_bastion_3m_dusk",
+        "wear": "vertical runs and a damp foot exist, but the foot band reads as a pale hazy smear floating on the wall rather than a damp or salt line, and the soot or lime at the parapet is faint (rf_barbican_2m_day, v_bastion_3m_dusk",
+        "detail": "the dotted joint at 2 m is gone and the lodge window now has sill, frame, casements, bars and glass (rf_lodge_win_3m_day), but the cornice and ledge beside it end in clipped angular wedges and the glass is flat grey-green",
+        "mounting": "stands on its footprint, nothing floats, the wide shot hazes with the city (rf_wide_day); in one of two runs a dark red block still stood on the far wall corner at the top right (first rf_wide_day run",
+        "light": "floods light the barbican foot, the gate face no longer glows and the arch ring is no longer a bright ring (rf_gate_mid_night, v_gate_face_night_night), but the lit wall is a flat peach wash and the photo's lit windows and lamps are missing",
+        "game": "the owner's front is recognisable from the forecourt, the Chowk and the opening, colour still too orange"
+      },
+      "note": "Average 6.88, under the 7.5 bar. Lowest lines 6.5 (material, wear, detail). Next: drop value to about 0.45 and hue toward 8 to 10, make the damp foot a crisp-soft salt line and a stain not a haze, trim the lodge cornice wedge, confirm the Delhi Gate far block in every run"
+    }
+  ]
+}
