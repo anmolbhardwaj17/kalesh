@@ -2517,3 +2517,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 09:41 [P2-265] partial closed: Brought to its bar by P2-301: 7 flipping px outside vehicle bodies on the golden views (under 10); the dzire body is vehicle looks, deferred to P3-042.
 - 2026-11-24 09:41 [P2-314] added: Jain temple limewash wall at the Chowk middle reads flat: lib_kit_limewash near detail 0.0058 against 0.011 keeps golden_pd01_audit red (type bug)
 - 2026-11-24 09:41 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292, P2-307, P2-163, P2-301, P2-310, P2-311, P2-312, P2-313, P2-314
+- 2026-11-24 10:21 [P2-311] start (attempt 1): Red Fort front from the Chowk: Lahori Gate facade and the forecourt closed by Delhi Police barricades with one opening [zones red_fort_surroundings: layout study, blueprint and target frames ready]
