@@ -49,7 +49,9 @@ function street(religious = false) {
   const junction = hull([[250, 4], [262, 4], [262, 14], [250, 14], [256, 2], [256, 16]]) as [number, number][];
   scanPolygon(g, junction, (c) => { if (cls[c] === CL_ROAD) blocked[c] = 2; });
   const door: [number, number][] = [[100, -1], [103, -1], [103, 0.5], [100, 0.5]];
-  scanPolygon(g, door, (c) => { blocked[c] = 3; });
+  // the pass blocks a door's box as deep as the real one (dress_input.mjs DOORS: gf_door 1.5 m off the front): a 0.5 m
+  // box on the 1 m raster blocks no cell of the walk, and a formal bench line (P2-310) may then touch its corner
+  scanPolygon(g, [[100, -1], [103, -1], [103, 1.5], [100, 1.5]], (c) => { blocked[c] = 3; });
   const lanes = [
     { pts: [[-10, 0, 6.5], [L + 10, 0, 6.5]] as [number, number, number][], half: 2.5 },
     { pts: [[-10, 0, 11.5], [L + 10, 0, 11.5]] as [number, number, number][], half: 2.5 },
@@ -125,8 +127,14 @@ describe('recipes', () => {
     expect(market.wall_railing_m).toBeUndefined();
     const chowk = blueprintPer100(ROOT, DATA.rings.find((r) => r.id === 'pd01_chowk')!.per100_from);
     const plan = planOf(DATA, 'pd01_chowk', 'ring_pd01_chowk', 104, chowk);
-    // the planters under the saplings are counted with the saplings: the bare planters are the rest
-    expect(plan.entries.find((e) => e.e.kind === 'cc_planter_terracotta')!.per100).toBeCloseTo(chowk.cc_planter_terracotta! - chowk.veg_planter_sapling!, 5);
+    // the median's planters, saplings and jaali are laid by the designed median (P2-310), never by a recipe entry
+    for (const k of ['cc_planter_terracotta', 'veg_planter_sapling', 'cc_jaali_screen']) expect(plan.entries.some((e) => e.e.kind === k)).toBe(false);
+    const m = DATA.medians?.pd01_chowk;
+    expect(m && [m.planter, m.sapling, m.screen, m.box, m.fence, m.plant]).toEqual(['cc_planter_terracotta', 'veg_planter_sapling', 'cc_jaali_screen', 'electric_box', 'cc_median_fence', 'veg_median_shrub']);
+    // the bollards stand in formal lines (one pitch, one offset), the median's on its edge
+    const b = plan.entries.filter((e) => e.e.kind === 'cc_bollard_octagonal');
+    expect(b.length).toBe(2);
+    expect(b.every((e) => e.e.formal && e.e.pitch && e.e.out[0] === e.e.out[1])).toBe(true);
   });
 });
 
@@ -136,7 +144,9 @@ describe('the 500 m fixture street', () => {
 
   it('is dressed: every class of the plan has props', () => {
     expect(placed.length).toBeGreaterThan(100);
-    for (const c of ['bollards', 'bins', 'barricades', 'street_signs', 'vendors', 'poles_and_wires']) expect(placed.filter((p) => p.cls === c).length).toBeGreaterThan(0);
+    // (barricades: none on this 4 m footpath since the cones are no scatter kind (P2-310, a cone stands only where it has
+    // a reason, at a blueprint point); a plot or water barricade at the kerb is laid where the ground is open)
+    for (const c of ['bollards', 'bins', 'benches', 'street_signs', 'vendors', 'poles_and_wires']) expect(placed.filter((p) => p.cls === c).length).toBeGreaterThan(0);
   });
 
   it('has 0 props in a lane, a crossing, a junction or a doorway, all on the walk (criterion 2)', () => {

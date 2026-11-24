@@ -7,7 +7,7 @@
 // street (dressing.ts layPlans). Then the seeded life points. Pure.
 import { CL_OPEN, CL_WALK, cellOf } from './raster.ts';
 import type { XZ } from './model.ts';
-import { LaneIndex } from './model.ts';
+import { LaneIndex, rectCorners } from './model.ts';
 import type { Footprint } from './check.ts';
 import { footOverlap } from './check.ts';
 import type { Ctx } from './ctx.ts';
@@ -16,7 +16,7 @@ import type { DressData, Edge, FitFn, Placement, Try } from '../bake/areas/dress
 // @ts-ignore a plain .mjs module: typed under the tools config (allowJs), untyped under the root one
 import { findPatterns } from '../walk/walk.mjs';
 import { layPlans, lifePoints, metric, religiousOutside, streetLength } from '../bake/areas/dressing.ts';
-import { layBeds, layPoints } from '../bake/areas/dressing_fixed.ts';
+import { layBeds, layMedian, layPoints } from '../bake/areas/dressing_fixed.ts';
 import type { Bed } from '../bake/areas/dressing_fixed.ts';
 
 /** A dressing footprint keeps this clear of a car lane's edge (m): the lane's edge is the kerb line. */
@@ -97,7 +97,8 @@ export function detwin(placed: Placement[], data: DressData, _seed: number, fits
   const key = (k: string, i: number, j: number): string => `${k}|${i},${j}`;
   const C = DETWIN_M;
   let changed = 0;
-  const list = placed.filter((p) => data.kinds[p.k] && !data.kinds[p.k]?.on && !carried.has(p.k) && !RUN_KINDS.has(p.k));
+  // a formal item (P2-310) keeps its designed turn and size
+  const list = placed.filter((p) => data.kinds[p.k] && !data.kinds[p.k]?.on && !carried.has(p.k) && !RUN_KINDS.has(p.k) && !p.f);
   // a Morton order of 8 m cells: items close along a street come one after another
   const morton = (p: Placement): number => {
     const x = Math.max(0, Math.floor(p.x / 8) + 4096);
@@ -206,10 +207,19 @@ export function placeRecipes(c: Ctx): void {
     if (!l) poleAt.set(k, (l = []));
     l.push(p);
   }
-  const nearPole = (x: number, z: number, r: number): boolean => {
+  /** Is a street lamp pole within POLE_PAD of the footprint (its box, front fx, fz, half sizes hu along it, hv across)?
+   * The box, not its circle: a long bed or bench beside a pole keeps its place (P2-310). */
+  const nearPole = (x: number, z: number, fx: number, fz: number, hu: number, hv: number): boolean => {
+    const r = Math.hypot(hu, hv) + POLE_PAD;
     for (let i = Math.floor((x - r) / 8); i <= Math.floor((x + r) / 8); i++) {
       for (let j = Math.floor((z - r) / 8); j <= Math.floor((z + r) / 8); j++) {
-        for (const p of poleAt.get(`${i},${j}`) ?? []) if (Math.hypot(p[0] - x, p[1] - z) < r) return true;
+        for (const p of poleAt.get(`${i},${j}`) ?? []) {
+          const dx = p[0] - x;
+          const dz = p[1] - z;
+          const u = Math.max(0, Math.abs(dx * fx + dz * fz) - hu);
+          const v = Math.max(0, Math.abs(-dx * fz + dz * fx) - hv);
+          if (Math.hypot(u, v) < POLE_PAD) return true;
+        }
       }
     }
     return false;
@@ -266,7 +276,9 @@ export function placeRecipes(c: Ctx): void {
         if (c.occAt(x, z)) return why('taken');
         if (lanes.clearance(x, z, y) < DRESS_LANE_CLEAR) return why('lane');
       }
-      if (nearPole(t.x, t.z, Math.hypot(t.hu, t.hv) + POLE_PAD)) return why('pole');
+      if (nearPole(t.x, t.z, t.fx, t.fz, t.hu, t.hv)) return why('pole');
+      // never across the step of a raised front walk (P2-310): on it (lifted to its top) or off it
+      if (raised?.straddles([...rectCorners(t.x, t.z, t.fx, t.fz, t.hu, t.hv), [t.x, t.z]])) return why('step');
       const vm = d.data.kinds[t.kind]?.view_m ?? 0;
       if (vm > 0 && (d.views ?? []).some(([vx, vz]) => Math.hypot(vx - t.x, vz - t.z) < vm)) return why('view');
       // the walk past its inner side stays free for walkers
@@ -301,7 +313,15 @@ export function placeRecipes(c: Ctx): void {
   };
 
   const byArea = new Map<string, Edge[]>();
-  for (const e of d.edges) {
+  // the step lines of the raised front walks (P2-310) are edges of the open ground too (`open:step`): the Chowk's
+  // bollards line them
+  const raised = plan.raised;
+  const stepEdges: Edge[] = (raised?.steps() ?? []).filter((pts) => pts.length >= 2).map((pts) => {
+    const m = pts[Math.floor(pts.length / 2)] as XZ;
+    return { kind: 'open:step', pts, area: d.areaOf?.(m[0], m[1]) ?? null };
+  });
+  if (stepEdges.length) stat('dress_step_edges', stepEdges.length);
+  for (const e of [...d.edges, ...stepEdges]) {
     const a = e.area ?? '';
     let l = byArea.get(a);
     if (!l) byArea.set(a, (l = []));
@@ -318,7 +338,18 @@ export function placeRecipes(c: Ctx): void {
     if (laid.length < b.count) stat(`dress_beds_short_${b.ring}`, b.count - laid.length);
     beds.push(...laid);
   }
-  const held = [...pinned.map((p) => p.t as Try), ...beds.map((b) => b.t)];
+  // the designed medians (P2-310): one symmetric module per piece of the strip, its beds counted with the others
+  const medianItems: Placement[] = [];
+  const medianTries: Try[] = [];
+  for (const m of d.medians ?? []) {
+    const laid = layMedian(m.spec, byArea.get(m.ring) ?? [], d.data, first, depthAt);
+    stat(`dress_median_pieces_${m.ring}`, laid.pieces);
+    stat(`dress_beds_${m.ring}`, laid.beds.length);
+    medianItems.push(...laid.items);
+    medianTries.push(...laid.tries);
+    beds.push(...laid.beds);
+  }
+  const held = [...pinned.map((p) => p.t as Try), ...beds.map((b) => b.t), ...medianTries];
   const freshHeld = (): FitFn => {
     const f = fresh();
     for (const t of held) f(t, true);
@@ -326,7 +357,8 @@ export function placeRecipes(c: Ctx): void {
   };
   for (const p of pinned) delete p.t;
   let placed = layPlans(d.plans, byArea, d.data, freshHeld, inp.seed ^ 0x13);
-  placed = [...pinned, ...beds.flatMap((b) => b.items), ...placed];
+  const bedItems = new Set(beds.flatMap((b) => b.items));
+  placed = [...pinned, ...beds.flatMap((b) => b.items), ...medianItems.filter((p) => !bedItems.has(p)), ...placed];
   plan.dressBeds = beds.map((b) => ({ area: b.t.edge, ring: b.items[0]?.area ?? null, x: b.t.x, z: b.t.z, fenceM: Math.round(b.fenceM * 10) / 10, plants: b.items.filter((p) => p.k !== b.t.kind).length }));
   const bad = religiousOutside(placed, d.data, d.worship);
   if (bad.length) {
@@ -336,7 +368,7 @@ export function placeRecipes(c: Ctx): void {
   // the clone and pattern check of the walk shots (P2-135) on the laid props: a run of one kind at one step (where
   // edge pieces join two groups, or a crowded edge packs a kind at its gap) loses every DEROW_EVERY-th member
   // (the blueprint points and the beds are laid by hand rule, not by spacing: left out of the search)
-  const fixed = new Set<Placement>([...pinned, ...beds.flatMap((b) => b.items)]);
+  const fixed = new Set<Placement>([...pinned, ...beds.flatMap((b) => b.items), ...medianItems, ...placed.filter((p) => p.f)]);
   const derowed = derow(placed.filter((p) => !fixed.has(p)), d.data, d.tileM ?? 250);
   if (derowed.size) {
     stat('dress_derowed', derowed.size);
@@ -378,6 +410,8 @@ export function placeRecipes(c: Ctx): void {
   const free = (x: number, z: number): boolean => {
     const k = classAt(x, z);
     if ((k !== CL_WALK && k !== CL_OPEN) || blockedAt(x, z) || c.occAt(x, z) || c.nearFoot(x, z, 0.2)) return false;
+    // a person stands on a raised walk or off it, never on its step (P2-310)
+    if (raised?.straddles([[x - 0.25, z - 0.25], [x + 0.25, z - 0.25], [x - 0.25, z + 0.25], [x + 0.25, z + 0.25]])) return false;
     if (lanes.clearance(x, z, yAt(x, z)) < 0.3) return false;
     for (let i = Math.floor(x / 4) - 1; i <= Math.floor(x / 4) + 1; i++) {
       for (let j = Math.floor(z / 4) - 1; j <= Math.floor(z / 4) + 1; j++) {

@@ -1483,6 +1483,23 @@
         "task": "P2-155"
       }
     ],
+    "lal_qila_road_sign": [
+      {
+        "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "Street View 02, Netaji Subhash Marg, Oct 2025: the same blue four-script Delhi road board (sent by the owner; local only)",
+        "crop": [
+          0.58,
+          0.3,
+          0.85,
+          0.58
+        ],
+        "task": "P2-310"
+      }
+    ],
     "road_sign": [
       {
         "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
@@ -1787,6 +1804,38 @@
         "author": "Alexey Komarov",
         "lic": "CC BY-SA 4.0",
         "title": "Delhi 2015-03-08.jpg"
+      }
+    ],
+    "wall_strip_chowk": [
+      {
+        "file": "harness/design/reference/owner/2026-11-22_early_look/10_photo_chowk_bollards_raised_footpath_tactile.png",
+        "date": "2025-10",
+        "basis": "owner",
+        "author": "Google Street View, sent by the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 10, the Chowk by Lal Qila: the raised walk, its grey sett band and the bollards (Street View Oct 2025; local only)",
+        "crop": [
+          0,
+          0.5,
+          0.35,
+          0.78
+        ],
+        "task": "P2-310"
+      },
+      {
+        "file": "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg",
+        "date": "2026-11-18",
+        "basis": "owner",
+        "author": "the owner",
+        "lic": "owner reference, local only (never committed or put in the game)",
+        "title": "owner photo 06, Chandni Chowk: the shop-front walk along the left row with its bollard line (local only)",
+        "crop": [
+          0,
+          0.3,
+          0.4,
+          1
+        ],
+        "task": "P2-310"
       }
     ]
   }

@@ -23,6 +23,9 @@ const MID_M := 28.0
 const FAR_M := 85.0
 ## The shadow stand-in switches to the impostor past this (its shadow is a few pixels by then).
 const SHADOW_FAR_M := 45.0
+## UV2.x of a shrub's leaf cards (still the leaf part, 0.5 to 1.5, for the shader): its leaves drawn at half the size
+## (P2-310 round 2: a shrub scaled up to 2 m showed hand-sized leaf shapes, read as flat shards at 2 to 3 m).
+const SHRUB_PART := 1.25
 
 
 class Build:
@@ -110,8 +113,9 @@ static func _tube(b: Build, a: Vector3, bb: Vector3, ra: float, rb: float, sides
 		b.quad(i, i + 2, i + 3, i + 1, levels)
 
 
-## A leaf card through `c` facing `nrm`, half size `h`, atlas cell `cell` (0..3), normals bent out of the crown.
-static func _card(b: Build, c: Vector3, nrm: Vector3, h: float, cell: int, levels: Array, tone: float, ao: float, draw: float, sway: float, crown_c: Vector3, crown_r: Vector3, roll: float) -> void:
+## A leaf card through `c` facing `nrm`, half size `h`, atlas cell `cell` (0..3), normals bent out of the crown;
+## `part` its UV2.x (1 a tree's card, SHRUB_PART a shrub's: the shader draws its leaves at half the size).
+static func _card(b: Build, c: Vector3, nrm: Vector3, h: float, cell: int, levels: Array, tone: float, ao: float, draw: float, sway: float, crown_c: Vector3, crown_r: Vector3, roll: float, part := 1.0) -> void:
 	var t1 := nrm.cross(Vector3.UP)
 	if t1.length() < 0.2:
 		t1 = nrm.cross(Vector3.RIGHT)
@@ -127,7 +131,7 @@ static func _card(b: Build, c: Vector3, nrm: Vector3, h: float, cell: int, level
 		# the crown's own normal: out of the ellipsoid, so the cards light as one soft mass, not as flat planes
 		var sn := ((p - crown_c) / crown_r).normalized()
 		var nr := (sn * 0.8 + nrm * 0.2).normalized()
-		ids.append(b.vert(p, nr, uvs[k], 1.0, 1.0, Color(tone, ao, draw, sway)))
+		ids.append(b.vert(p, nr, uvs[k], part, 1.0, Color(tone, ao, draw, sway)))
 	b.quad(ids[0], ids[1], ids[2], ids[3], levels)
 
 
@@ -201,7 +205,7 @@ static func bush(material: Material) -> ArrayMesh:
 		var p := cc + Vector3(cos(th) * rad, yy, sin(th) * rad) * cr * 0.6
 		for q in 3:
 			var nrm := Vector3(r.randf_range(-1, 1), r.randf_range(-0.2, 1.0), r.randf_range(-1, 1)).normalized()
-			_card(b, p, nrm, r.randf_range(0.38, 0.5), (k + q) % 4, [0], r.randf_range(0.85, 1.05), lerpf(0.7, 1.0, (yy + 1.0) * 0.5), r.randf(), 0.35 + 0.65 * (p.y / 1.1), cc, cr, r.randf() * TAU)
+			_card(b, p, nrm, r.randf_range(0.38, 0.5), (k + q) % 4, [0], r.randf_range(0.85, 1.05), lerpf(0.7, 1.0, (yy + 1.0) * 0.5), r.randf(), 0.35 + 0.65 * (p.y / 1.1), cc, cr, r.randf() * TAU, SHRUB_PART)
 	return b.mesh(material)
 
 

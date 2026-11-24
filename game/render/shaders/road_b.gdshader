@@ -612,9 +612,31 @@ void fragment() {
 		c = mix(c, mix(vec3(0.2, 0.185, 0.16), vec3(0.055, 0.05, 0.045), step(0.5, h2(floor((w + 5.7) / 0.045) + 9.0))), stone * 0.7);
 		float leaf = chips(w + 21.3, 0.09, 0.07, fpm);
 		c = mix(c, vec3(0.16, 0.1, 0.035) * (0.7 + 0.6 * n2(w * 9.0)), leaf * 0.75 * near);
+		// (P2-310 round 2, owner photo 02 of Netaji Subhash Marg: a little litter in the wall median's soil) now and then
+		// a scrap of paper, a torn plastic bag or a wrapper, 8 to 25 cm, each its own turn; gone to its mean once small
+		float lit = 0.0;
+		vec3 lcol = vec3(0.0);
+		if (in_wall) {
+			vec2 lq = floor(w * 2.2);
+			float lh = h2(lq + 131.0);
+			float la = h2(lq + 7.0) * 6.2832;
+			vec2 lf = fract(w * 2.2) - 0.5 - (vec2(h2(lq + 3.0), h2(lq + 5.0)) - 0.5) * 0.3;
+			vec2 rl = vec2(cos(la) * lf.x + sin(la) * lf.y, -sin(la) * lf.x + cos(la) * lf.y);
+			vec2 hs = vec2(0.09 + 0.18 * h2(lq + 11.0), 0.06 + 0.1 * h2(lq + 13.0));
+			// a ragged edge, crumpled
+			float rag = (n2(w * 41.0) - 0.5) * 0.05;
+			float sd = max(abs(rl.x) - hs.x, abs(rl.y) - hs.y) + rag;
+			float aa = max(fpm * 2.2, 0.004);
+			lit = step(0.95, lh) * (1.0 - smoothstep(-aa, aa, sd)) * near * (1.0 - clamp(fpm * 5.0, 0.0, 1.0));
+			float pick = h2(lq + 17.0);
+			lcol = pick < 0.4 ? vec3(0.5, 0.49, 0.45) : (pick < 0.6 ? vec3(0.07, 0.12, 0.3) : (pick < 0.8 ? vec3(0.36, 0.08, 0.1) : vec3(0.025, 0.025, 0.028)));
+			lcol *= 0.75 + 0.5 * n2(w * 23.0);
+			c = mix(c, lcol, lit * 0.9);
+		}
 		// clods and stones stand out of the soil, tufts out of the grass
 		hgt = 0.014 * (n2h(w * 9.0) - 0.5) + 0.006 * (n2h(w * 37.0) - 0.5) + 0.002 * (n2h(w * 113.0) - 0.5) + 0.006 * stone + 0.002 * leaf + grass * (0.012 * (n2h(w * 23.0) - 0.5) + 0.03 * clump);
-		rough = 0.95;
+		hgt = mix(hgt, 0.01 + 0.004 * n2h(w * 41.0), lit);
+		rough = mix(0.95, 0.6, lit);
 		spec = 0.25;
 	} else {
 		// a kerb: concrete kerb stones, painted in alternate colours in runs where the area paints them. One wear for

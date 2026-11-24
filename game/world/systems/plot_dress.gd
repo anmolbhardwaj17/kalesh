@@ -2,8 +2,8 @@
 ## compound walls with grille tops and gates, sandstone walls, railings, hedges, bollards, hoardings, guard huts, booths,
 ## stand boards, works, site props and petrol pumps (one mesh, stand-in kit materials, fence panels on fence.gdshader);
 ## the parked vehicles (stand-in kinds as one merged mesh of prebuilt parts moved by one native call each), each with a
-## box in one static body a tile (traffic_solid.gd, P2-292: the player hits them); the car park lines (paint.gdshader).
-## Built on a worker thread, attached in steps; the ground under them is ground_cover.gdshader on the tiles' ground.
+## box in one static body a tile (traffic_solid.gd, P2-292: the player hits them); the car park lines (paint.gdshader);
+## the Chowk's raised walk solid (plot_walk_kit.gd, P2-310). Built on a worker thread, attached in steps; ground: ground_cover.gdshader.
 ## Parked models (P2-096): a kind with delivered models (vehicle_set.json `parked`) is drawn from them, picked per spot,
 ## as MultiMeshes per tile and model in bands by camera distance (`tick`): close LOD0, near LOD1 (3k), mid LOD2 (900),
 ## far proxy (200); taxis, e-rickshaws and scrap cars keep the stand-in parts. Budget: the city's GPU line (world.gpuMs),
@@ -21,9 +21,8 @@ const Buildings := preload("res://world/systems/buildings.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 ## Parked model bands (P2-096): the parked mesh to NEAR_BAND_M, LOD2 to MID_BAND_M, the far proxy beyond; HYST_M of
-## hysteresis; bands are chosen again when the camera has moved REBAND_M (one tile a frame). Shadows by band (P2-292):
-## a band casts none itself; a shadow-only MultiMesh of the next lower level with the same rows casts it (close by
-## LOD1, near by LOD2, mid by the far proxy); the far band casts none.
+## hysteresis; rebanded when the camera has moved REBAND_M (a tile a frame). Shadows (P2-292): a band casts none, a
+## shadow-only MultiMesh of the next lower level with its rows does (close: LOD1, near: LOD2, mid: far proxy; far none).
 const BAND_MESH := ["close", "near", "mid", "far", "near", "mid", "far"]
 const BAND_SHADOW := [0, 0, 0, 0, 3, 3, 3]
 const CLOSE_BAND_M := 12.0
@@ -32,9 +31,8 @@ const MID_BAND_M := 90.0
 const HYST_M := 3.0
 const REBAND_M := 3.0
 const ROW := 16  # MultiMesh row floats: a 3 x 4 transform and the custom data (paint rgb, +-(1 + wear))
-## Parked models at their real size (P2-096 fix round): a spot tries FIT_TRIES picks and takes the first whose
-## footprint (width times MIRROR_W, length) clears the vehicles already there by FIT_GAP_M (an inset: bodies may touch
-## within 5 cm); the stand-in kinds keep their own size (STANDIN_DIMS, width and length) and are put down first come.
+## Parked models at their real size (P2-096): a spot takes the first of FIT_TRIES picks whose footprint (width x MIRROR_W,
+## length) clears the vehicles there by FIT_GAP_M (may touch within 5 cm); stand-ins keep STANDIN_DIMS, first come.
 const FIT_TRIES := 4
 const FIT_GAP_M := 0.05
 const FIT_CELL_M := 8.0
@@ -92,8 +90,9 @@ func _init(parent: Node3D, dir: String, data: Dictionary, ground := {}) -> void:
 	materials = Kit.materials()
 	# boundary walls, posts and iron draw as library surfaces tinted by their vertex colour (P2-083; `render`: P2-298)
 	Lib.tag_plots(materials)
-	# the raised footpath strips are paved like a footway (ground_cover.gdshader surface 2), or plain kerb stone
+	# raised strips are paved like a footway (ground_cover surface 2), the Chowk's walk like the Chowk (3, P2-310)
 	materials["slab_top"] = ground.get("walkway", materials["road"])
+	materials["slab_chowk"] = ground.get("chowk", materials["slab_top"])
 	var noise: Texture2D = load(NOISE)
 	for k: String in PlotKit.FENCES:
 		var m := ShaderMaterial.new()
@@ -181,7 +180,7 @@ static func _flat(s: Geo.Sink) -> Dictionary:
 
 func prepare(tile: Dictionary) -> Variant:
 	var tid := "%d_%d" % [tile.key.x, tile.key.y]
-	var part := {"meshes": [], "triangles": 0, "vehicles": 0, "walls": 0, "nodes": [], "models": 0, "groups": {}, "skipped": 0, "parked": [], "solid": []}
+	var part := {"meshes": [], "triangles": 0, "vehicles": 0, "walls": 0, "nodes": [], "models": 0, "groups": {}, "skipped": 0, "parked": [], "solid": [], "walk": []}
 	if not tiles.has(tid):
 		return part
 	var path := folder + "plots/%s.json" % tid
@@ -195,10 +194,9 @@ func prepare(tile: Dictionary) -> Variant:
 	# walls, posts, plinths and site props never meet at a bare right angle (P2-083 step 2)
 	far.soft = true
 	near.soft = true
-	# and no two faces in one plane where the small props meet (P2-076 round 3, mesh_finish.gd). The far sink (walls,
-	# posts, the large props) is not finished here: on a dense tile it cost 150 to 250 ms of the tile's worker time and
-	# took a teleport over its 2 s (stream_teleport 3.3 s); its overlaps are held to a recorded count in
-	# test_mesh_finish.gd until the walls are built to meet (P2-076 follow-up)
+	# no two faces in one plane where the small props meet (P2-076 round 3, mesh_finish.gd); the far sink (walls, posts,
+	# large props) is not finished here (150 to 250 ms a dense tile: stream_teleport 3.3 s), its overlaps held to a
+	# recorded count in test_mesh_finish.gd until the walls are built to meet (P2-076 follow-up)
 	far.finishing = false
 	near.finishing = true
 	var q_far := {}
@@ -219,6 +217,7 @@ func prepare(tile: Dictionary) -> Variant:
 		var v := float(w[2]) if w.size() > 2 else fposmod(sin(pts[0].x * 12.9898 + pts[0].z * 78.233) * 43758.5453, 1.0)
 		PlotKit.wall(far, q_far, str(w[0]), pts, v)
 		part.walls += 1
+		if str(w[0]) == "strip_chowk": (part.walk as Array).append_array(PlotKit.Walk.walk_solids(pts))  # solid (P2-310)
 	for p: Array in rec.get("p", []):
 		var k := str(p[0])
 		var xf := Transform3D(Basis(Vector3.UP, float(p[4])), Vector3(float(p[1]), float(p[2]), float(p[3])))
@@ -447,6 +446,7 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 	nodes += part.nodes.size()
 	# the parked vehicles are solid: one static body with a box each (traffic_solid.gd, P2-292)
 	part["body"] = Solid.parked_body(root.get_world_3d().space if root.is_inside_tree() else RID(), part.solid, tile.origin)
+	part["walk_body"] = PlotKit.Walk.body(root.get_world_3d().space if root.is_inside_tree() else RID(), part.get("walk", []), tile.origin)
 	part["on"] = true
 	return true
 
@@ -468,7 +468,7 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 			else:
 				n.queue_free()
 	part.nodes.clear()
-	Solid.free_parked(part.get("body", {}))
+	for b: String in ["body", "walk_body"]: Solid.free_parked(PlotKit.Walk.forget(part.get(b, {})))
 	part.meshes = []
 	_parked.erase(_tile.key)
 	_banded.erase(_tile.key)

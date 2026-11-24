@@ -6,6 +6,7 @@
 //   road_sign_face.png       1024 x 512: the blue four-script name board of Netaji Subhash Marg (Street View 02,
 //                            2025-10): white border and the arrow outline at the pointed end, Hindi, English, Punjabi,
 //                            Urdu lines in white
+//   lal_qila_road_sign_face.png 1024 x 512: the same board naming the Red Fort (Lal Qila) in the four scripts (P2-310)
 //   plot_barricade_panel.png 1024 x 240: the Delhi Police barricade sheet, yellow with black hazard stripes at the
 //                            ends, "दिल्ली पुलिस" in red over "DELHI POLICE" in black
 //   water_barrier_face.png   1024 x 80: the white sticker on the red water barrier's crown, DELHI TRAFFIC POLICE
@@ -78,7 +79,11 @@ export function waterBarrierSvg({ w = 1024, h = 80 } = {}) {
     + `<rect width="${w}" height="${h}" fill="url(#d)"/></svg>`;
 }
 
-export const FACES = { 'road_sign_face.png': roadSignSvg, 'plot_barricade_panel.png': barricadeSvg, 'water_barrier_face.png': waterBarrierSvg, ...STREET_FACES };
+/** The Red Fort direction board (P2-310): the road board's face with the fort's name in the same four scripts. */
+export const LAL_QILA_LINES = ['लाल क़िला', 'Red Fort', 'ਲਾਲ ਕਿਲਾ', 'لال قلعہ'];
+export const lalQilaSignSvg = (o = {}) => roadSignSvg({ ...o, lines: LAL_QILA_LINES });
+
+export const FACES = { 'road_sign_face.png': roadSignSvg, 'lal_qila_road_sign_face.png': lalQilaSignSvg,'plot_barricade_panel.png': barricadeSvg, 'water_barrier_face.png': waterBarrierSvg, ...STREET_FACES };
 
 /** The leaf of the median shrub: one photographed leaf of Poly Haven shrub_02 (CC0, its colour image at 2k), cut
  * out along its edge (a pointed oval through the leaf's own outline). */

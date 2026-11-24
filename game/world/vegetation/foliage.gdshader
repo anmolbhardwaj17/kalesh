@@ -116,6 +116,16 @@ void fragment() {
 		spec = 0.2;
 	} else if (v_part < 1.5) {
 		vec4 t = texture(leaf_tex, UV);
+		// a shrub's card (UV2.x 1.25, plant_meshes.gd SHRUB_PART; P2-310 round 2): its leaves at half the size, the
+		// cell's cluster four times over in a card that keeps its round outline (a shrub scaled to 2 m showed hand-sized
+		// flat leaves that read as shards at 2 to 3 m). The derivatives of the whole card, so no mip seam at the joins
+		if (v_part > 1.1) {
+			vec2 cell = floor(UV * vec2(4.0, 2.0));
+			vec2 lc = fract(UV * vec2(4.0, 2.0));
+			vec2 sub = fract(lc * 2.0 + vec2(0.13, 0.29) * float(cell.x + cell.y));
+			t = textureGrad(leaf_tex, (cell + sub) / vec2(4.0, 2.0), dFdx(UV) * 2.0, dFdy(UV) * 2.0);
+			t.a *= 1.0 - smoothstep(0.38, 0.5, length(lc - 0.5));
+		}
 		alpha = t.a;
 		// per clump tone (sun side, new growth) and per tree draw; leaves pass some light
 		float tone = v_vc.r * (0.88 + 0.24 * fract(v_cu.z * 7.13 + v_vc.b));
@@ -124,11 +134,32 @@ void fragment() {
 		float yel = step(0.82, h12(floor(UV * 96.0) + v_vc.b * 31.0)) * 0.35;
 		leaf = mix(leaf, leaf * vec3(1.35, 1.2, 0.55), yel);
 		// flowers (bushes): small blooms over the outer cards
+		// (P2-310 round 2: square cells of a 40 grid cut by the leaves read as pink shards at 2 to 3 m) round flowers about
+		// 5 cm across with a darker eye, in clusters a hand across at the twig ends; a bloom stands out of the leaf mass
+		// (it widens the card's cut), and its mean once it is under a couple of pixels
 		if (v_cu.w > 0.0) {
 			float code = floor(v_cu.w);
 			float share = fract(v_cu.w);
-			float fl = step(1.0 - share, h12(floor(UV * 40.0) + v_vc.b * 17.0)) * step(0.5, t.r);
-			leaf = mix(leaf, flower(code) * (0.8 + 0.3 * t.g), fl);
+			// card cell units: one atlas cell is one card
+			vec2 lc = UV * vec2(4.0, 2.0);
+			vec2 cg = lc * 5.0;
+			float gate = step(1.0 - clamp(share * 1.6, 0.0, 0.9), h12(floor(cg) + v_vc.b * 17.0));
+			float inside = 1.0 - smoothstep(0.22, 0.42, length(fract(cg) - 0.5));
+			vec2 bg = lc * 22.0;
+			vec2 bi = floor(bg);
+			vec2 jit = vec2(h12(bi + 3.1), h12(bi + 8.7)) - 0.5;
+			float rr = length(fract(bg) - 0.5 - jit * 0.35);
+			float on = gate * inside * step(0.35, h12(bi + v_vc.b * 5.0));
+			// on the card's own leaf disc (the atlas cell's corners stay empty)
+			on *= 1.0 - smoothstep(0.36, 0.44, length(fract(lc) - 0.5));
+			float fw = max(fwidth(bg.x), fwidth(bg.y));
+			float far = clamp(fw * 2.0 - 0.4, 0.0, 1.0);
+			float disc = mix(1.0 - smoothstep(0.3 - fw * 0.5, 0.3 + fw * 0.5, rr), 0.28, far);
+			float fl = on * disc;
+			vec3 pc = flower(code) * (0.85 + 0.25 * h12(bi + 2.0));
+			pc = mix(pc * 0.55, pc, clamp(smoothstep(0.05, 0.13, rr) + far, 0.0, 1.0));
+			leaf = mix(leaf, pc, fl * mix(1.0, step(0.4, t.a), far));
+			alpha = max(alpha, fl * (1.0 - far));
 		}
 		// Delhi foliage carries dust: a little less saturated and darker than the clean leaf colour
 		leaf = mix(leaf, vec3(dot(leaf, vec3(0.3, 0.55, 0.15))), 0.18) * 0.88;

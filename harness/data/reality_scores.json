@@ -4800,6 +4800,232 @@
           }
         }
       ]
+    },
+    {
+      "id": "lal_qila_road_sign",
+      "task": "P2-310",
+      "date": "2026-11-24",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-310 12d43cf",
+      "commit": "12d43cf",
+      "source": {
+        "report": "harness/data/critic/P2-310/2026-11-24.json",
+        "role": "verifier",
+        "task": "P2-310",
+        "commit": "12d43cf"
+      },
+      "sheet": "harness/reports/reality/lal_qila_road_sign.jpg",
+      "refs": [
+        "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 8,
+        "mounting": 7,
+        "light": 7.5,
+        "game": 8
+      },
+      "view": "walkup",
+      "why": {
+        "shape": "blue board with a white arrow, rounded corners, two posts, reads as a Delhi direction board (w_board_back",
+        "size": "board about 0.9 m tall and slightly small next to the fence posts",
+        "material": "painted tin with a plain grey back (w_board_far), face clean and flat",
+        "wear": "the face is clean, no stickers, rust or fade at 6 m, the back has only light rust",
+        "detail": "Hindi, English, Punjabi and Urdu lines with the arrow, legible at 15 m",
+        "mounting": "stands on the forecourt side beyond the railing, not on the kerb as in the Street View photo",
+        "light": "matt, takes the sun and the shade of the tree correctly",
+        "game": "names the Red Fort, arrow points east to the fort as in the real place"
+      },
+      "average": 7.56,
+      "meets": true,
+      "pass": true,
+      "notes": "Average 7.56, passes. Next: stickers and fade on the face, move it to the kerb side of the railing",
+      "status": "ok",
+      "round": 1,
+      "history": [
+        {
+          "date": "2026-11-23",
+          "scorer": "builder",
+          "by": "builder P2-310",
+          "average": 7.88,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 8,
+            "wear": 7,
+            "detail": 8,
+            "mounting": 8,
+            "light": 8,
+            "game": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall_strip_chowk",
+      "task": "P2-310",
+      "date": "2026-11-24",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-310 f03523a",
+      "commit": "f03523a",
+      "source": {
+        "report": "harness/data/critic/P2-310/2026-11-24_2.json",
+        "role": "verifier",
+        "task": "P2-310",
+        "commit": "f03523a"
+      },
+      "sheet": "harness/reports/reality/wall_strip_chowk.jpg",
+      "refs": [
+        "harness/design/reference/owner/2026-11-22_early_look/10_photo_chowk_bollards_raised_footpath_tactile.png",
+        "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg"
+      ],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "15 cm sandstone step, grey sett strip with square joints along the shop fronts, bollards on the lip, matches owner photo 10 (p10r2_walk_close, p10r2_walk_front",
+        "size": "step and strip width in scale with the 2.1 m doors",
+        "material": "slabs have relief and joints, the strip reads as worn grey sett, not a flat band",
+        "wear": "dust at the lip, a grey cement patch, dark gum spots and a few stains; still lighter wear than the photo (no litter, no chewed edges",
+        "detail": "sett joints and slab edges read at 1.5 m, no bar relief on the strip",
+        "mounting": "sits on the slabs, bollards stand on the paving beside the lip",
+        "light": "takes sun and shade, no glow needed",
+        "game": "right place, now carries wear and a tactile route; bare of shop spill"
+      },
+      "average": 7.63,
+      "meets": true,
+      "pass": true,
+      "notes": "Average 7.63, at the 7.5 bar, no line under 6. Next: litter and edge chips at 1 m",
+      "status": "ok",
+      "round": 3,
+      "history": [
+        {
+          "date": "2026-11-23",
+          "scorer": "builder",
+          "by": "builder P2-310",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 8,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-310 12d43cf",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.5,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7.5,
+            "game": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "veg_bush_oleander",
+      "task": "P2-310",
+      "date": "2026-11-24",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-310 f03523a",
+      "commit": "f03523a",
+      "source": {
+        "report": "harness/data/critic/P2-310/2026-11-24_2.json",
+        "role": "verifier",
+        "task": "P2-310",
+        "commit": "f03523a"
+      },
+      "sheet": "harness/reports/reality/veg_bush_oleander.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "a round mass with flower clusters at the twig ends, reads as an oleander bush (pd01c_median_sv06_day",
+        "size": "about 1.5 to 2 m, a person-high shrub on the median",
+        "material": "dusty dark leaf, pink and red blooms with an eye, no shards at 2 to 3 m",
+        "wear": "dusty, a little yellowing, no dead twigs or litter caught in it",
+        "detail": "round blooms read at 2 m, leaf cards still a little flat at under 1 m",
+        "mounting": "stands on the median soil, the stems are hidden by leaf, no root flare",
+        "light": "leaves take sun and shadow as one mass, no sky glow",
+        "game": "reads as the median planting of Delhi roads"
+      },
+      "average": 7.5,
+      "meets": true,
+      "pass": true,
+      "notes": "Average 7.5, at the bar, no line under 6. Next: dead twigs, a trunk base and litter caught at the foot",
+      "status": "ok",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.19,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        }
+      ]
     }
   ]
 }

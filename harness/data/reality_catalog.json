@@ -1,15 +1,15 @@
 {
   "_doc": "Reality match catalog (P2-069, tools/reality/catalog.mjs; do not edit by hand, run node harness/bin/reality.mjs catalog). Every visible object kind the game draws, found from the code and the baked data: id, name, kind, status (present, or missing: the owner asked for it and the game does not draw it yet), defs (file, line, symbol), usage (instances in the pilot, by area, tiles; estimated for kit pieces from the module placements and the kit shares; runtime for things placed while playing), visibility (a rough rank), sweep (in the shot sweep list), refs (dated reference photos, harness/data/reality_refs.json). Scores: harness/data/reality_scores.json. outside_areas: in the pilot but outside the 11 area outlines.",
-  "generated": "2026-11-20",
-  "bakeHash": "0d3f60635fe5ff",
+  "generated": "2026-11-24",
+  "bakeHash": "1f848d59826d3c",
   "tiles": 389,
-  "count": 252,
+  "count": 254,
   "kinds": {
     "street_prop": 45,
-    "plot_edge": 13,
+    "plot_edge": 14,
     "vehicle": 24,
     "kit_module": 13,
-    "sign": 20,
+    "sign": 21,
     "kit_piece": 12,
     "goods": 4,
     "infra": 76,
@@ -29,7 +29,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 336,
+          "line": 348,
           "symbol": "prop \"gate\""
         }
       ],
@@ -98,7 +98,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 338,
+          "line": 350,
           "symbol": "prop \"gate_light\""
         }
       ],
@@ -122,7 +122,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 340,
+          "line": 352,
           "symbol": "prop \"guard_hut\""
         }
       ],
@@ -162,7 +162,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 342,
+          "line": 354,
           "symbol": "prop \"booth\""
         }
       ],
@@ -215,7 +215,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 344,
+          "line": 356,
           "symbol": "prop \"stand_sign\""
         }
       ],
@@ -276,7 +276,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 348,
+          "line": 360,
           "symbol": "prop \"barricade\""
         },
         {
@@ -344,7 +344,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_dress_kit.gd",
-          "line": 14,
+          "line": 18,
           "symbol": "prop \"bench\""
         },
         {
@@ -405,7 +405,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_dress_kit.gd",
-          "line": 16,
+          "line": 20,
           "symbol": "prop \"cart_icecream\""
         }
       ],
@@ -428,7 +428,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_dress_kit.gd",
-          "line": 18,
+          "line": 22,
           "symbol": "prop \"cart_tea\""
         }
       ],
@@ -451,7 +451,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_dress_kit.gd",
-          "line": 20,
+          "line": 24,
           "symbol": "prop \"balloon_seller\""
         }
       ],
@@ -474,7 +474,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_dress_kit.gd",
-          "line": 22,
+          "line": 26,
           "symbol": "prop \"sign_green\""
         }
       ],
@@ -497,7 +497,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_dress_kit.gd",
-          "line": 24,
+          "line": 28,
           "symbol": "prop \"lamp_lantern\""
         }
       ],
@@ -553,7 +553,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 352,
+          "line": 364,
           "symbol": "prop \"work_sign\""
         }
       ],
@@ -582,7 +582,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 356,
+          "line": 368,
           "symbol": "prop \"earth_heap\""
         }
       ],
@@ -611,7 +611,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 359,
+          "line": 371,
           "symbol": "prop \"pipes\""
         }
       ],
@@ -640,7 +640,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 364,
+          "line": 376,
           "symbol": "prop \"trench\""
         }
       ],
@@ -669,7 +669,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 368,
+          "line": 380,
           "symbol": "prop \"sand_heap\""
         }
       ],
@@ -693,7 +693,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 370,
+          "line": 382,
           "symbol": "prop \"bricks\""
         }
       ],
@@ -717,7 +717,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 373,
+          "line": 385,
           "symbol": "prop \"rebar\""
         }
       ],
@@ -741,7 +741,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 377,
+          "line": 389,
           "symbol": "prop \"mixer\""
         }
       ],
@@ -765,7 +765,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 382,
+          "line": 394,
           "symbol": "prop \"site_hut\""
         }
       ],
@@ -789,7 +789,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 386,
+          "line": 398,
           "symbol": "prop \"cement_bags\""
         }
       ],
@@ -813,7 +813,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 389,
+          "line": 401,
           "symbol": "prop \"pit\""
         }
       ],
@@ -837,7 +837,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 393,
+          "line": 405,
           "symbol": "prop \"site_gate\""
         }
       ],
@@ -860,7 +860,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 397,
+          "line": 409,
           "symbol": "prop \"island\""
         }
       ],
@@ -891,7 +891,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 409,
+          "line": 421,
           "symbol": "prop \"bins\""
         }
       ],
@@ -948,7 +948,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 416,
+          "line": 428,
           "symbol": "prop \"generator\""
         }
       ],
@@ -996,7 +996,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 422,
+          "line": 434,
           "symbol": "prop \"fuel_canopy\""
         }
       ],
@@ -1025,7 +1025,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 424,
+          "line": 436,
           "symbol": "prop \"fuel_kiosk\""
         }
       ],
@@ -1077,14 +1077,14 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 104,
+          "line": 114,
           "symbol": "wall \"compound\""
         }
       ],
       "usage": {
-        "count": 12496,
+        "count": 12493,
         "areas": {
-          "outside_areas": 11891,
+          "outside_areas": 11888,
           "ito": 494,
           "cp_outer_circle": 51,
           "janpath": 32,
@@ -1102,7 +1102,7 @@
           -2733.5
         ]
       },
-      "visibility": 74976,
+      "visibility": 74958,
       "sweep": true,
       "refs": [
         {
@@ -1143,7 +1143,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 104,
+          "line": 114,
           "symbol": "wall \"sandstone\""
         }
       ],
@@ -1172,7 +1172,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 106,
+          "line": 116,
           "symbol": "wall \"railing\""
         },
         {
@@ -1259,14 +1259,14 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 108,
+          "line": 118,
           "symbol": "wall \"fort_fence\""
         }
       ],
       "usage": {
-        "count": 6,
+        "count": 7,
         "areas": {
-          "outside_areas": 4,
+          "outside_areas": 5,
           "red_fort_surroundings": 2
         },
         "tiles": 2,
@@ -1275,7 +1275,7 @@
           -4340.7
         ]
       },
-      "visibility": 36,
+      "visibility": 42,
       "sweep": false,
       "refs": []
     },
@@ -1288,16 +1288,23 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 108,
+          "line": 118,
           "symbol": "wall \"temple_railing\""
         }
       ],
       "usage": {
-        "count": 0,
-        "areas": {},
-        "tiles": 0
+        "count": 2,
+        "areas": {
+          "outside_areas": 1,
+          "chandni_chowk_main": 1
+        },
+        "tiles": 1,
+        "at": [
+          1315.9,
+          -4285.4
+        ]
       },
-      "visibility": 0,
+      "visibility": 12,
       "sweep": false,
       "refs": []
     },
@@ -1310,7 +1317,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 110,
+          "line": 120,
           "symbol": "wall \"hedge\""
         }
       ],
@@ -1340,7 +1347,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 112,
+          "line": 122,
           "symbol": "wall \"chain\""
         }
       ],
@@ -1398,7 +1405,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 114,
+          "line": 124,
           "symbol": "wall \"canal_edge\""
         }
       ],
@@ -1427,7 +1434,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 116,
+          "line": 126,
           "symbol": "wall \"site_mesh\""
         }
       ],
@@ -1451,7 +1458,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 116,
+          "line": 126,
           "symbol": "wall \"site_sheet\""
         }
       ],
@@ -1475,7 +1482,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 118,
+          "line": 128,
           "symbol": "wall \"strip\""
         }
       ],
@@ -1505,7 +1512,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 120,
+          "line": 130,
           "symbol": "wall \"strip_narrow\""
         }
       ],
@@ -1528,13 +1535,72 @@
     {
       "status": "present",
       "variants": [],
+      "id": "wall_strip_chowk",
+      "name": "Strip chowk (plot edge)",
+      "kind": "plot_edge",
+      "defs": [
+        {
+          "file": "game/world/plots/plot_kit.gd",
+          "line": 132,
+          "symbol": "wall \"strip_chowk\""
+        }
+      ],
+      "usage": {
+        "count": 101,
+        "areas": {
+          "chandni_chowk_main": 101
+        },
+        "tiles": 6,
+        "at": [
+          206.6,
+          -4392.1
+        ]
+      },
+      "visibility": 606,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/2026-11-22_early_look/10_photo_chowk_bollards_raised_footpath_tactile.png",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 10, the Chowk by Lal Qila: the raised walk, its grey sett band and the bollards (Street View Oct 2025; local only)",
+          "crop": [
+            0,
+            0.5,
+            0.35,
+            0.78
+          ],
+          "task": "P2-310"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 06, Chandni Chowk: the shop-front walk along the left row with its bollard line (local only)",
+          "crop": [
+            0,
+            0.3,
+            0.4,
+            1
+          ],
+          "task": "P2-310"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
       "id": "wall_band_kerb",
       "name": "Band kerb (plot edge)",
       "kind": "plot_edge",
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 122,
+          "line": 134,
           "symbol": "wall \"band_kerb\""
         }
       ],
@@ -1576,7 +1642,7 @@
         }
       ],
       "usage": {
-        "count": 4237,
+        "count": 4239,
         "areas": {
           "outside_areas": 3565,
           "cp_outer_circle": 205,
@@ -1587,7 +1653,7 @@
           "india_gate_kartavya_path": 16,
           "paharganj_station": 12,
           "jantar_mantar": 4,
-          "chandni_chowk_main": 2
+          "chandni_chowk_main": 4
         },
         "tiles": 305,
         "at": [
@@ -1595,7 +1661,7 @@
           -2765.8
         ]
       },
-      "visibility": 25422,
+      "visibility": 25434,
       "sweep": true,
       "refs": [
         {
@@ -1644,7 +1710,7 @@
         }
       ],
       "usage": {
-        "count": 2646,
+        "count": 2648,
         "areas": {
           "outside_areas": 2004,
           "cp_outer_circle": 210,
@@ -1655,7 +1721,7 @@
           "gb_road_ajmeri_gate": 38,
           "india_gate_kartavya_path": 11,
           "paharganj_station": 4,
-          "chandni_chowk_main": 2
+          "chandni_chowk_main": 4
         },
         "tiles": 286,
         "at": [
@@ -1663,7 +1729,7 @@
           -2808.2
         ]
       },
-      "visibility": 15876,
+      "visibility": 15888,
       "sweep": false,
       "refs": []
     },
@@ -1866,24 +1932,24 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 513,
+          "line": 525,
           "symbol": "vehicle \"erick\" (stand-in parts)"
         }
       ],
       "usage": {
-        "count": 14,
+        "count": 18,
         "areas": {
+          "chandni_chowk_main": 8,
           "outside_areas": 7,
-          "chandni_chowk_main": 4,
           "ito": 3
         },
         "tiles": 3,
         "at": [
-          1322.9,
-          -4282.9
+          1294.3,
+          -4275.9
         ]
       },
-      "visibility": 84,
+      "visibility": 108,
       "sweep": true,
       "refs": [
         {
@@ -1931,7 +1997,7 @@
         }
       ],
       "usage": {
-        "count": 3704,
+        "count": 3708,
         "areas": {
           "chandni_chowk_galis": 1949,
           "red_fort_surroundings": 538,
@@ -1939,7 +2005,7 @@
           "ito": 198,
           "cp_outer_circle": 192,
           "cp_inner_circle": 172,
-          "chandni_chowk_main": 165,
+          "chandni_chowk_main": 169,
           "janpath": 111,
           "gb_road_ajmeri_gate": 97,
           "outside_areas": 44,
@@ -1952,7 +2018,7 @@
           -2986.9
         ]
       },
-      "visibility": 22224,
+      "visibility": 22248,
       "sweep": true,
       "refs": [
         {
@@ -1996,7 +2062,7 @@
         }
       ],
       "usage": {
-        "count": 2964,
+        "count": 2962,
         "areas": {
           "chandni_chowk_galis": 1498,
           "red_fort_surroundings": 435,
@@ -2004,7 +2070,7 @@
           "cp_inner_circle": 164,
           "ito": 164,
           "cp_outer_circle": 154,
-          "chandni_chowk_main": 118,
+          "chandni_chowk_main": 116,
           "janpath": 92,
           "gb_road_ajmeri_gate": 85,
           "outside_areas": 42,
@@ -2017,7 +2083,7 @@
           -2988.3
         ]
       },
-      "visibility": 17784,
+      "visibility": 17772,
       "sweep": false,
       "refs": []
     },
@@ -2030,7 +2096,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 513,
+          "line": 525,
           "symbol": "vehicle \"scrap\" (stand-in parts)"
         }
       ],
@@ -2060,7 +2126,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 513,
+          "line": 525,
           "symbol": "vehicle \"cycle_rick\" (stand-in parts)"
         }
       ],
@@ -2088,7 +2154,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 513,
+          "line": 525,
           "symbol": "vehicle \"police_van\" (stand-in parts)"
         }
       ],
@@ -2487,13 +2553,13 @@
         }
       ],
       "usage": {
-        "count": 21461,
+        "count": 21454,
         "areas": {
           "outside_areas": 13536,
           "chandni_chowk_galis": 4126,
           "paharganj_station": 1554,
           "gb_road_ajmeri_gate": 1074,
-          "chandni_chowk_main": 738,
+          "chandni_chowk_main": 731,
           "janpath": 182,
           "red_fort_surroundings": 110,
           "cp_outer_circle": 88,
@@ -2505,7 +2571,7 @@
           -4795.3
         ],
         "byKit": {
-          "bazaar": 14217,
+          "bazaar": 14210,
           "gali": 1177,
           "hardware": 1661,
           "office": 2801,
@@ -2568,13 +2634,13 @@
         }
       ],
       "usage": {
-        "count": 38807,
+        "count": 38800,
         "areas": {
           "outside_areas": 31360,
           "chandni_chowk_galis": 3811,
           "paharganj_station": 1673,
           "gb_road_ajmeri_gate": 641,
-          "chandni_chowk_main": 546,
+          "chandni_chowk_main": 539,
           "janpath": 232,
           "ito": 230,
           "red_fort_surroundings": 128,
@@ -2587,7 +2653,7 @@
           -4783.5
         ],
         "byKit": {
-          "bazaar": 10380,
+          "bazaar": 10373,
           "gali": 11857,
           "hardware": 1670,
           "office": 8939,
@@ -2816,14 +2882,14 @@
         }
       ],
       "usage": {
-        "count": 366991,
+        "count": 366948,
         "areas": {
-          "outside_areas": 307869,
+          "outside_areas": 307871,
           "chandni_chowk_galis": 29793,
           "paharganj_station": 9961,
           "ito": 5471,
           "gb_road_ajmeri_gate": 5003,
-          "chandni_chowk_main": 4521,
+          "chandni_chowk_main": 4476,
           "janpath": 1628,
           "red_fort_surroundings": 1432,
           "jantar_mantar": 879,
@@ -2835,7 +2901,7 @@
           -4805.9
         ],
         "byKit": {
-          "bazaar": 91906,
+          "bazaar": 91863,
           "gali": 121211,
           "hardware": 11064,
           "office": 94886,
@@ -2845,7 +2911,7 @@
           "hotel": 10145
         }
       },
-      "visibility": 18350,
+      "visibility": 18347,
       "sweep": false,
       "refs": []
     },
@@ -2868,12 +2934,12 @@
         }
       ],
       "usage": {
-        "count": 196533,
+        "count": 196503,
         "areas": {
           "outside_areas": 152937,
           "chandni_chowk_galis": 30799,
           "paharganj_station": 6902,
-          "chandni_chowk_main": 3169,
+          "chandni_chowk_main": 3139,
           "gb_road_ajmeri_gate": 2122,
           "red_fort_surroundings": 349,
           "ito": 97,
@@ -2887,13 +2953,13 @@
           -4790
         ],
         "byKit": {
-          "bazaar": 71499,
+          "bazaar": 71469,
           "gali": 112227,
           "hardware": 4542,
           "hotel": 8265
         }
       },
-      "visibility": 9827,
+      "visibility": 9825,
       "sweep": true,
       "refs": [
         {
@@ -2976,14 +3042,14 @@
         }
       ],
       "usage": {
-        "count": 155449,
+        "count": 155431,
         "areas": {
-          "outside_areas": 131388,
+          "outside_areas": 131394,
           "chandni_chowk_galis": 11650,
           "ito": 2560,
           "paharganj_station": 2497,
           "gb_road_ajmeri_gate": 2326,
-          "chandni_chowk_main": 2060,
+          "chandni_chowk_main": 2036,
           "janpath": 1096,
           "cp_outer_circle": 731,
           "jantar_mantar": 693,
@@ -2995,9 +3061,9 @@
           -4792.3
         ],
         "byKit": {
-          "bazaar": 34923,
+          "bazaar": 34899,
           "gali": 33845,
-          "hardware": 12421,
+          "hardware": 12427,
           "office": 62842,
           "colonnade": 1291,
           "lutyens": 7664,
@@ -3109,13 +3175,13 @@
         }
       ],
       "usage": {
-        "count": 76267,
+        "count": 76254,
         "areas": {
           "outside_areas": 61581,
           "chandni_chowk_galis": 6884,
           "paharganj_station": 3405,
           "gb_road_ajmeri_gate": 1379,
-          "chandni_chowk_main": 1038,
+          "chandni_chowk_main": 1025,
           "janpath": 625,
           "ito": 531,
           "jantar_mantar": 315,
@@ -3128,7 +3194,7 @@
           -4783.5
         ],
         "byKit": {
-          "bazaar": 19714,
+          "bazaar": 19701,
           "gali": 23403,
           "hardware": 2846,
           "office": 20694,
@@ -3165,14 +3231,14 @@
         }
       ],
       "usage": {
-        "count": 5404,
+        "count": 5402,
         "estimated": true,
         "areas": {
           "outside_areas": 3409,
           "chandni_chowk_galis": 1039,
           "paharganj_station": 391,
           "gb_road_ajmeri_gate": 270,
-          "chandni_chowk_main": 186,
+          "chandni_chowk_main": 184,
           "janpath": 46,
           "red_fort_surroundings": 28,
           "cp_outer_circle": 22,
@@ -3242,7 +3308,7 @@
           "chandni_chowk_galis": 496,
           "paharganj_station": 187,
           "gb_road_ajmeri_gate": 129,
-          "chandni_chowk_main": 89,
+          "chandni_chowk_main": 88,
           "janpath": 22,
           "red_fort_surroundings": 13,
           "cp_outer_circle": 11,
@@ -3283,14 +3349,14 @@
         }
       ],
       "usage": {
-        "count": 2011,
+        "count": 2010,
         "estimated": true,
         "areas": {
           "outside_areas": 1268,
           "chandni_chowk_galis": 387,
           "paharganj_station": 146,
           "gb_road_ajmeri_gate": 101,
-          "chandni_chowk_main": 69,
+          "chandni_chowk_main": 68,
           "janpath": 17,
           "red_fort_surroundings": 10,
           "cp_outer_circle": 8,
@@ -3331,14 +3397,14 @@
         }
       ],
       "usage": {
-        "count": 4611,
+        "count": 4610,
         "estimated": true,
         "areas": {
-          "outside_areas": 2908,
+          "outside_areas": 2909,
           "chandni_chowk_galis": 887,
           "paharganj_station": 334,
           "gb_road_ajmeri_gate": 231,
-          "chandni_chowk_main": 159,
+          "chandni_chowk_main": 157,
           "janpath": 39,
           "red_fort_surroundings": 24,
           "cp_outer_circle": 19,
@@ -3381,14 +3447,14 @@
         }
       ],
       "usage": {
-        "count": 5947,
+        "count": 5945,
         "estimated": true,
         "areas": {
           "outside_areas": 3751,
           "chandni_chowk_galis": 1143,
           "paharganj_station": 431,
           "gb_road_ajmeri_gate": 298,
-          "chandni_chowk_main": 204,
+          "chandni_chowk_main": 203,
           "janpath": 50,
           "red_fort_surroundings": 30,
           "cp_outer_circle": 24,
@@ -3431,15 +3497,15 @@
         }
       ],
       "usage": {
-        "count": 90326,
+        "count": 90311,
         "estimated": true,
         "areas": {
-          "outside_areas": 75775,
-          "chandni_chowk_galis": 7333,
+          "outside_areas": 75771,
+          "chandni_chowk_galis": 7332,
           "paharganj_station": 2452,
-          "ito": 1347,
+          "ito": 1346,
           "gb_road_ajmeri_gate": 1231,
-          "chandni_chowk_main": 1113,
+          "chandni_chowk_main": 1102,
           "janpath": 401,
           "red_fort_surroundings": 352,
           "jantar_mantar": 216,
@@ -3456,7 +3522,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 9033,
+      "visibility": 9031,
       "sweep": true,
       "refs": [
         {
@@ -3501,15 +3567,15 @@
         }
       ],
       "usage": {
-        "count": 128101,
+        "count": 128088,
         "estimated": true,
         "areas": {
-          "outside_areas": 107464,
-          "chandni_chowk_galis": 10399,
+          "outside_areas": 107466,
+          "chandni_chowk_galis": 10400,
           "paharganj_station": 3477,
           "ito": 1910,
           "gb_road_ajmeri_gate": 1746,
-          "chandni_chowk_main": 1578,
+          "chandni_chowk_main": 1562,
           "janpath": 568,
           "red_fort_surroundings": 500,
           "jantar_mantar": 307,
@@ -3527,7 +3593,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 12810,
+      "visibility": 12809,
       "sweep": false,
       "refs": []
     },
@@ -3552,7 +3618,7 @@
         }
       ],
       "usage": {
-        "count": 36041,
+        "count": 36036,
         "estimated": true,
         "areas": {
           "outside_areas": 30235,
@@ -3560,7 +3626,7 @@
           "paharganj_station": 978,
           "ito": 537,
           "gb_road_ajmeri_gate": 491,
-          "chandni_chowk_main": 444,
+          "chandni_chowk_main": 440,
           "janpath": 160,
           "red_fort_surroundings": 141,
           "jantar_mantar": 86,
@@ -3602,15 +3668,15 @@
         }
       ],
       "usage": {
-        "count": 138923,
+        "count": 138904,
         "estimated": true,
         "areas": {
-          "outside_areas": 116543,
+          "outside_areas": 116541,
           "chandni_chowk_galis": 11278,
           "paharganj_station": 3771,
           "ito": 2071,
           "gb_road_ajmeri_gate": 1894,
-          "chandni_chowk_main": 1711,
+          "chandni_chowk_main": 1694,
           "janpath": 616,
           "red_fort_surroundings": 542,
           "jantar_mantar": 333,
@@ -3627,7 +3693,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 13892,
+      "visibility": 13890,
       "sweep": false,
       "refs": []
     },
@@ -3653,15 +3719,15 @@
         }
       ],
       "usage": {
-        "count": 182161,
+        "count": 182137,
         "estimated": true,
         "areas": {
-          "outside_areas": 152815,
+          "outside_areas": 152814,
           "chandni_chowk_galis": 14788,
           "paharganj_station": 4944,
           "ito": 2716,
           "gb_road_ajmeri_gate": 2483,
-          "chandni_chowk_main": 2244,
+          "chandni_chowk_main": 2222,
           "janpath": 808,
           "red_fort_surroundings": 711,
           "jantar_mantar": 436,
@@ -3679,7 +3745,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 18216,
+      "visibility": 18214,
       "sweep": false,
       "refs": []
     },
@@ -3709,15 +3775,15 @@
         }
       ],
       "usage": {
-        "count": 269438,
+        "count": 269401,
         "estimated": true,
         "areas": {
-          "outside_areas": 226031,
+          "outside_areas": 226029,
           "chandni_chowk_galis": 21873,
           "paharganj_station": 7313,
           "ito": 4017,
           "gb_road_ajmeri_gate": 3673,
-          "chandni_chowk_main": 3319,
+          "chandni_chowk_main": 3286,
           "janpath": 1195,
           "red_fort_surroundings": 1051,
           "jantar_mantar": 645,
@@ -3734,7 +3800,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 26944,
+      "visibility": 26940,
       "sweep": false,
       "refs": [
         {
@@ -3799,14 +3865,14 @@
         }
       ],
       "usage": {
-        "count": 16161,
+        "count": 16155,
         "estimated": true,
         "areas": {
-          "outside_areas": 10193,
+          "outside_areas": 10192,
           "chandni_chowk_galis": 3107,
           "paharganj_station": 1170,
           "gb_road_ajmeri_gate": 809,
-          "chandni_chowk_main": 556,
+          "chandni_chowk_main": 550,
           "janpath": 137,
           "red_fort_surroundings": 83,
           "cp_outer_circle": 66,
@@ -3866,15 +3932,15 @@
         }
       ],
       "usage": {
-        "count": 184159,
+        "count": 184129,
         "estimated": true,
         "areas": {
-          "outside_areas": 154491,
+          "outside_areas": 154485,
           "chandni_chowk_galis": 14950,
-          "paharganj_station": 4999,
+          "paharganj_station": 4998,
           "ito": 2745,
-          "gb_road_ajmeri_gate": 2511,
-          "chandni_chowk_main": 2269,
+          "gb_road_ajmeri_gate": 2510,
+          "chandni_chowk_main": 2246,
           "janpath": 817,
           "red_fort_surroundings": 719,
           "jantar_mantar": 441,
@@ -3891,7 +3957,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 18416,
+      "visibility": 18413,
       "sweep": false,
       "refs": []
     },
@@ -3915,14 +3981,14 @@
         }
       ],
       "usage": {
-        "count": 9381,
+        "count": 9378,
         "estimated": true,
         "areas": {
           "outside_areas": 7580,
           "chandni_chowk_galis": 921,
           "paharganj_station": 404,
           "gb_road_ajmeri_gate": 155,
-          "chandni_chowk_main": 132,
+          "chandni_chowk_main": 130,
           "janpath": 56,
           "ito": 56,
           "red_fort_surroundings": 31,
@@ -3965,14 +4031,14 @@
         }
       ],
       "usage": {
-        "count": 18709,
+        "count": 18707,
         "estimated": true,
         "areas": {
-          "outside_areas": 15119,
+          "outside_areas": 15120,
           "chandni_chowk_galis": 1837,
           "paharganj_station": 807,
           "gb_road_ajmeri_gate": 309,
-          "chandni_chowk_main": 263,
+          "chandni_chowk_main": 260,
           "janpath": 112,
           "ito": 111,
           "red_fort_surroundings": 62,
@@ -4213,14 +4279,14 @@
         }
       ],
       "usage": {
-        "count": 9059,
+        "count": 9056,
         "estimated": true,
         "areas": {
-          "outside_areas": 5713,
+          "outside_areas": 5714,
           "chandni_chowk_galis": 1742,
           "paharganj_station": 656,
           "gb_road_ajmeri_gate": 453,
-          "chandni_chowk_main": 312,
+          "chandni_chowk_main": 309,
           "janpath": 77,
           "red_fort_surroundings": 46,
           "cp_outer_circle": 37,
@@ -4341,14 +4407,14 @@
         }
       ],
       "usage": {
-        "count": 3814,
+        "count": 3813,
         "estimated": true,
         "areas": {
-          "outside_areas": 2406,
+          "outside_areas": 2405,
           "chandni_chowk_galis": 733,
           "paharganj_station": 276,
           "gb_road_ajmeri_gate": 191,
-          "chandni_chowk_main": 131,
+          "chandni_chowk_main": 130,
           "janpath": 32,
           "red_fort_surroundings": 20,
           "cp_outer_circle": 16,
@@ -4386,14 +4452,14 @@
         }
       ],
       "usage": {
-        "count": 2177,
+        "count": 2176,
         "estimated": true,
         "areas": {
           "outside_areas": 1373,
-          "chandni_chowk_galis": 419,
+          "chandni_chowk_galis": 418,
           "paharganj_station": 158,
           "gb_road_ajmeri_gate": 109,
-          "chandni_chowk_main": 75,
+          "chandni_chowk_main": 74,
           "janpath": 18,
           "red_fort_surroundings": 11,
           "cp_outer_circle": 9,
@@ -4429,7 +4495,7 @@
         }
       ],
       "usage": {
-        "count": 19838,
+        "count": 19834,
         "estimated": true,
         "areas": {
           "outside_areas": 16767,
@@ -4437,7 +4503,7 @@
           "ito": 327,
           "paharganj_station": 319,
           "gb_road_ajmeri_gate": 297,
-          "chandni_chowk_main": 263,
+          "chandni_chowk_main": 260,
           "janpath": 140,
           "cp_outer_circle": 93,
           "jantar_mantar": 88,
@@ -4452,7 +4518,7 @@
         },
         "on": "up_blank"
       },
-      "visibility": 1984,
+      "visibility": 1983,
       "sweep": true,
       "refs": [
         {
@@ -4489,17 +4555,17 @@
         }
       ],
       "usage": {
-        "count": 17069,
+        "count": 17066,
         "estimated": true,
         "areas": {
           "outside_areas": 13782,
           "chandni_chowk_galis": 1541,
           "paharganj_station": 762,
           "gb_road_ajmeri_gate": 309,
-          "chandni_chowk_main": 232,
+          "chandni_chowk_main": 229,
           "janpath": 140,
           "ito": 119,
-          "jantar_mantar": 71,
+          "jantar_mantar": 70,
           "red_fort_surroundings": 60,
           "cp_outer_circle": 53
         },
@@ -4560,14 +4626,14 @@
         }
       ],
       "usage": {
-        "count": 32996,
+        "count": 32989,
         "estimated": true,
         "areas": {
-          "outside_areas": 26642,
+          "outside_areas": 26641,
           "chandni_chowk_galis": 2978,
           "paharganj_station": 1473,
           "gb_road_ajmeri_gate": 597,
-          "chandni_chowk_main": 449,
+          "chandni_chowk_main": 443,
           "janpath": 270,
           "ito": 230,
           "jantar_mantar": 136,
@@ -4585,7 +4651,7 @@
         },
         "on": "roof_parapet"
       },
-      "visibility": 3300,
+      "visibility": 3299,
       "sweep": false,
       "refs": []
     },
@@ -4612,7 +4678,7 @@
         }
       ],
       "usage": {
-        "count": 100186,
+        "count": 100173,
         "estimated": true,
         "areas": {
           "outside_areas": 84046,
@@ -4620,7 +4686,7 @@
           "paharganj_station": 2719,
           "ito": 1494,
           "gb_road_ajmeri_gate": 1366,
-          "chandni_chowk_main": 1234,
+          "chandni_chowk_main": 1222,
           "janpath": 444,
           "red_fort_surroundings": 391,
           "jantar_mantar": 240,
@@ -4639,7 +4705,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 10019,
+      "visibility": 10017,
       "sweep": true,
       "refs": [
         {
@@ -7185,19 +7251,19 @@
         }
       ],
       "usage": {
-        "count": 11847,
+        "count": 11876,
         "areas": {
-          "outside_areas": 10522,
+          "outside_areas": 10553,
           "ito": 466,
           "india_gate_kartavya_path": 214,
           "chandni_chowk_galis": 136,
           "janpath": 131,
           "jantar_mantar": 103,
-          "red_fort_surroundings": 71,
+          "red_fort_surroundings": 72,
           "cp_outer_circle": 66,
           "gb_road_ajmeri_gate": 64,
           "paharganj_station": 40,
-          "chandni_chowk_main": 30,
+          "chandni_chowk_main": 27,
           "cp_inner_circle": 4
         },
         "tiles": 365,
@@ -7206,7 +7272,7 @@
           -3888.5
         ]
       },
-      "visibility": 7108,
+      "visibility": 7126,
       "sweep": true,
       "refs": [
         {
@@ -7257,9 +7323,9 @@
         }
       ],
       "usage": {
-        "count": 4327,
+        "count": 4334,
         "areas": {
-          "outside_areas": 3465,
+          "outside_areas": 3472,
           "india_gate_kartavya_path": 470,
           "janpath": 361,
           "cp_outer_circle": 27,
@@ -7273,7 +7339,7 @@
           -1157.7
         ]
       },
-      "visibility": 2596,
+      "visibility": 2600,
       "sweep": false,
       "refs": []
     },
@@ -7296,18 +7362,19 @@
         }
       ],
       "usage": {
-        "count": 5779,
+        "count": 5780,
         "areas": {
-          "outside_areas": 5189,
+          "outside_areas": 5197,
           "ito": 272,
           "chandni_chowk_galis": 94,
           "janpath": 82,
           "paharganj_station": 65,
-          "chandni_chowk_main": 39,
+          "chandni_chowk_main": 31,
           "gb_road_ajmeri_gate": 17,
           "cp_outer_circle": 11,
           "cp_inner_circle": 9,
-          "jantar_mantar": 1
+          "jantar_mantar": 1,
+          "red_fort_surroundings": 1
         },
         "tiles": 344,
         "at": [
@@ -7315,7 +7382,7 @@
           -1128.5
         ]
       },
-      "visibility": 3467,
+      "visibility": 3468,
       "sweep": false,
       "refs": []
     },
@@ -7553,17 +7620,17 @@
         }
       ],
       "usage": {
-        "count": 8297,
+        "count": 8372,
         "areas": {
-          "outside_areas": 7616,
+          "outside_areas": 7690,
           "ito": 203,
           "chandni_chowk_galis": 121,
           "janpath": 95,
           "jantar_mantar": 84,
-          "red_fort_surroundings": 57,
+          "red_fort_surroundings": 61,
           "paharganj_station": 51,
           "cp_outer_circle": 28,
-          "chandni_chowk_main": 20,
+          "chandni_chowk_main": 17,
           "gb_road_ajmeri_gate": 17,
           "india_gate_kartavya_path": 5
         },
@@ -7573,7 +7640,7 @@
           -1072.5
         ]
       },
-      "visibility": 4978,
+      "visibility": 5023,
       "sweep": false,
       "refs": []
     },
@@ -7596,7 +7663,7 @@
         }
       ],
       "usage": {
-        "count": 13182,
+        "count": 13175,
         "areas": {
           "outside_areas": 12115,
           "ito": 280,
@@ -7604,8 +7671,8 @@
           "janpath": 200,
           "paharganj_station": 96,
           "jantar_mantar": 75,
-          "chandni_chowk_main": 49,
           "cp_outer_circle": 43,
+          "chandni_chowk_main": 42,
           "gb_road_ajmeri_gate": 37,
           "red_fort_surroundings": 31,
           "india_gate_kartavya_path": 27,
@@ -7617,7 +7684,7 @@
           -3903.5
         ]
       },
-      "visibility": 7909,
+      "visibility": 7905,
       "sweep": true,
       "refs": [
         {
@@ -7659,9 +7726,9 @@
         }
       ],
       "usage": {
-        "count": 8288,
+        "count": 8360,
         "areas": {
-          "outside_areas": 7627,
+          "outside_areas": 7695,
           "chandni_chowk_galis": 217,
           "ito": 156,
           "janpath": 85,
@@ -7670,7 +7737,7 @@
           "cp_outer_circle": 29,
           "jantar_mantar": 27,
           "gb_road_ajmeri_gate": 27,
-          "red_fort_surroundings": 10,
+          "red_fort_surroundings": 14,
           "cp_inner_circle": 3
         },
         "tiles": 347,
@@ -7679,7 +7746,7 @@
           -3911.5
         ]
       },
-      "visibility": 4973,
+      "visibility": 5016,
       "sweep": false,
       "refs": []
     },
@@ -7702,27 +7769,27 @@
         }
       ],
       "usage": {
-        "count": 2702,
+        "count": 2854,
         "areas": {
-          "outside_areas": 2523,
+          "outside_areas": 2657,
           "ito": 46,
           "chandni_chowk_galis": 42,
           "janpath": 28,
           "paharganj_station": 20,
-          "red_fort_surroundings": 11,
+          "red_fort_surroundings": 20,
+          "chandni_chowk_main": 15,
           "cp_outer_circle": 9,
           "jantar_mantar": 8,
           "gb_road_ajmeri_gate": 8,
-          "chandni_chowk_main": 6,
           "cp_inner_circle": 1
         },
-        "tiles": 324,
+        "tiles": 325,
         "at": [
           -303.5,
           -1129.5
         ]
       },
-      "visibility": 1621,
+      "visibility": 1712,
       "sweep": false,
       "refs": []
     },
@@ -9163,6 +9230,45 @@
             0.7
           ],
           "task": "P2-156"
+        }
+      ]
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "lal_qila_road_sign",
+      "name": "Red Fort direction board (four-script blue road board)",
+      "kind": "sign",
+      "defs": [
+        {
+          "file": "game/world/props/kinds/lal_qila_road_sign.gd",
+          "line": 1,
+          "symbol": "library kind (P2-155)"
+        }
+      ],
+      "usage": {
+        "count": 1,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "the props test street (scene props, P2-155); placed in the golden street by P2-160"
+      },
+      "visibility": 0,
+      "sweep": false,
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "Street View 02, Netaji Subhash Marg, Oct 2025: the same blue four-script Delhi road board (sent by the owner; local only)",
+          "crop": [
+            0.58,
+            0.3,
+            0.85,
+            0.58
+          ],
+          "task": "P2-310"
         }
       ]
     },

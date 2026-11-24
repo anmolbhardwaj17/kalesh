@@ -28,6 +28,8 @@ const IDS := [
 	# (P2-156) kinds 16 to 30
 	"sign_post", "billboard_scaffold", "traffic_signal", "electric_pole", "electric_box", "kit_cables", "stall_tarp",
 	"tea_stall", "handcart", "dustbin_street", "traffic_cone", "police_booth", "bus_stop", "plot_bench", "parked_moto",
+	# (P2-310) the Red Fort direction board: road_sign's board with its own face
+	"lal_qila_road_sign",
 ]
 
 

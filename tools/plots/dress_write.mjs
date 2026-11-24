@@ -16,10 +16,11 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
   const size = index.size ?? 250;
   const originY = {};
   for (const t of index.tiles) originY[`${t.x}_${t.z}`] = t.origin[1];
+  // what stands on a raised front walk (P2-310, plan.raised) stands on its top
   const yAt = (x, z) => {
     const c = cellOf(grid, x, z);
     const w = c >= 0 ? walkY[c] : NaN;
-    return Number.isFinite(w) ? w : groundY(x, z);
+    return (Number.isFinite(w) ? w : groundY(x, z)) + (plan.raised ? plan.raised.liftAt(x, z) : 0);
   };
   const out = {};
   const slot = (x, z) => {
@@ -34,7 +35,9 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     const s = slot(p.x, p.z);
     if (!s) { dropped++; continue; }
     const y = Number.isFinite(p.y) ? p.y : yAt(p.x, p.z);
-    s.rec.d.push([p.k, r2(p.x - s.ox), r3(y - s.oy), r2(p.z - s.oz), r3(p.yaw), r3(p.s)]);
+    // a formal item (P2-310: a designed line, a blueprint place, the median) carries a 1 at its end: the walk shots'
+    // clone check leaves it out (tools/walk/io.mjs); the game reads the first six
+    s.rec.d.push(p.f ? [p.k, r2(p.x - s.ox), r3(y - s.oy), r2(p.z - s.oz), r3(p.yaw), r3(p.s), 1] : [p.k, r2(p.x - s.ox), r3(y - s.oy), r2(p.z - s.oz), r3(p.yaw), r3(p.s)]);
     kinds[p.k] = (kinds[p.k] ?? 0) + 1;
   }
   const lifeKinds = {};
@@ -56,7 +59,7 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     tiles[id] = [rec.d.length, rec.life.length];
   }
   fs.writeFileSync(path.join(tilesDir, 'dress.json'), JSON.stringify({
-    _doc: 'Street dressing by recipe and the seeded life points (P2-013, tools/plots/place_recipes.ts, dress_write.mjs). tiles: id -> [props, life points] of dress/<id>.json, whose d = library props [kind, x, y, z, yaw, scale] and life = [kind, x, y, z, yaw] (tile metres from the tile origin; yaw is Godot rotation.y of the kind\'s front, -Z). kinds: props per library kind; life: points per kind (person, vendor, dog, cow, pigeons, two_wheeler). game/world/systems/dressing.gd draws the props; the crowd system of P3 reads the life points.',
+    _doc: 'Street dressing by recipe and the seeded life points (P2-013, tools/plots/place_recipes.ts, dress_write.mjs). tiles: id -> [props, life points] of dress/<id>.json, whose d = library props [kind, x, y, z, yaw, scale, formal 1 or none] and life = [kind, x, y, z, yaw] (tile metres from the tile origin; yaw is Godot rotation.y of the kind\'s front, -Z). kinds: props per library kind; life: points per kind (person, vendor, dog, cow, pigeons, two_wheeler). game/world/systems/dressing.gd draws the props; the crowd system of P3 reads the life points.',
     version: 1,
     bakeHash: index.bakeHash,
     kinds,

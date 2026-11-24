@@ -8,6 +8,7 @@
 // is ctx.ts, the types and rules model.ts, the checks check.ts (checkPlan: every count but scrap stays zero). Seeded:
 // the same input gives the same plan. Pure: no files.
 // Before all of them place_rows.ts lays the pinned rows of the area studies (P2-161: a blueprint's parking pattern);
+// then place_pieces.ts placeStrips the raised walks along the fronts (CP strips, the Chowk's shop-front walk, P2-310);
 // after them place_recipes.ts dresses the walks with library props by recipe and writes the life points (P2-013).
 import { checkPlan } from './check.ts';
 import { makeCtx } from './ctx.ts';
@@ -15,7 +16,7 @@ import type { Plan, PlanInput } from './model.ts';
 import { placeDress } from './place_dress.ts';
 import { placeEdges } from './place_edges.ts';
 import { placeFinish } from './place_finish.ts';
-import { placePieces } from './place_pieces.ts';
+import { placePieces, placeStrips } from './place_pieces.ts';
 import { placeRecipes } from './place_recipes.ts';
 import { placePinnedWalls, placeRows } from './place_rows.ts';
 
@@ -26,6 +27,9 @@ export function makePlan(inp: PlanInput): Plan {
   const c = makeCtx(inp);
   placePinnedWalls(c);
   placeRows(c);
+  // the raised walks along the fronts (where place_pieces.ts began with them): what comes after stands on them or off
+  // them, never across their step
+  placeStrips(c);
   placePieces(c);
   placeEdges(c);
   placeDress(c);

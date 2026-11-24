@@ -78,6 +78,17 @@ describe.skipIf(!!skip)(`committed planting on the pilot tiles${skip ? ` (skippe
       for (const tr of rec.t) {
         trees++;
         const [, x, y, z] = tr;
+        // (a trunk on a wall median's raised top, P2-310: at least 0.25 m in from the top's edge (0.4 m on the wide top,
+        // 0.25 on a narrow wall), every sample on the top itself within 0.3 m of its foot, the carriageway lying 0.45 m
+        // or more below; elsewhere 0.35 m off every hard triangle)
+        const bed = (m) => m === 'median' || m === 'planter';
+        if (bed(hit(meshes, x, y, z, 0.3))) {
+          for (const [dx, dz] of [[0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]]) {
+            const m = hit(meshes, x + dx, y, z + dz, 0.3);
+            if (!bed(m)) { bad.push(`${id} median tree at ${x}, ${z} within 0.25 m of its top's edge (${m})`); break; }
+          }
+          continue;
+        }
         for (const [dx, dz] of [[0, 0], [0.35, 0], [-0.35, 0], [0, 0.35], [0, -0.35]]) {
           const m = hit(meshes, x + dx, y, z + dz, 1.0);
           if (m) { bad.push(`${id} tree at ${x}, ${z} on ${m}`); break; }
@@ -85,8 +96,9 @@ describe.skipIf(!!skip)(`committed planting on the pilot tiles${skip ? ` (skippe
       }
       for (const b of rec.b) {
         bushes++;
+        // (bushes may stand on a median, and on a wall median's planted top, P2-310)
         const m = hit(meshes, b[1], b[2], b[3], 0.6);
-        if (m && m !== 'median') bad.push(`${id} bush at ${b[1]}, ${b[3]} on ${m}`);
+        if (m && m !== 'median' && m !== 'planter') bad.push(`${id} bush at ${b[1]}, ${b[3]} on ${m}`);
       }
     }
     expect(trees).toBeGreaterThan(10000);

@@ -25,21 +25,34 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 export const COVER_RES = 2;
 /** Cells a paved street's ground reaches from its faces (m): the widest Chandni Chowk front is about 9 m off its faces. */
 export const STREET_REACH_M = 14;
-/** ... and only on ground this near a building (m): the walk to the fronts, not an open lot beside the street. */
-export const STREET_FRONT_M = 7;
+/** ... and only on ground this near a building (m): the walk to the fronts, not an open lot beside the street (P2-310:
+ * 14, was 7; the Chowk's open ground runs up to 13 m to its fronts and 7 left a blotch of the area's pavers in it). */
+export const STREET_FRONT_M = 14;
+
+/** A street's `front_walk` checked ({step, minDepth, height, tactile}: m from the paved edge to the step, the least
+ * depth, the height), or null when it has none. Problems throw. */
+export function frontWalkOf(s) {
+  const f = s.front_walk;
+  if (f === undefined || f === null) return null;
+  if (!(f.step >= 0.5 && f.step <= 3) || !(f.min_depth >= 1 && f.min_depth <= 6) || !(f.height > 0 && f.height <= 0.3)) throw new Error(`street_surfaces.json ${s.id}: front_walk needs step 0.5 to 3 m, min_depth 1 to 6 m and height up to 0.3 m`);
+  return { step: f.step, minDepth: f.min_depth, height: f.height, tactile: f.tactile === true };
+}
 
 /** The streets paved from wall to wall (harness/data/street_surfaces.json, P2-159): tile material -> 1-based number, and each number's cover. */
 export function streetCovers(root = ROOT) {
   const file = path.join(root, 'harness', 'data', 'street_surfaces.json');
   const byMaterial = new Map();
   const covers = [];
-  if (!fs.existsSync(file)) return { byMaterial, covers };
+  // a street's raised walk along its fronts (P2-310, `front_walk`: step, min_depth, height in m, tactile), or null
+  const walks = [];
+  if (!fs.existsSync(file)) return { byMaterial, covers, walks };
   for (const s of JSON.parse(fs.readFileSync(file, 'utf8')).streets ?? []) {
     if (byMaterial.has(s.material)) continue;
     covers.push(s.cover);
+    walks.push(frontWalkOf(s));
     byMaterial.set(s.material, covers.length);
   }
-  return { byMaterial, covers };
+  return { byMaterial, covers, walks };
 }
 
 /**
@@ -251,6 +264,14 @@ export async function buildPlots(opts = {}) {
   const buildDist = distanceField(grid, (c) => cls[c] === CL_BUILDING);
   for (let c = 0; c < N; c++) buildDist[c] = Math.max(0, buildDist[c] - 0.5);
   log(`distance fields in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  // the ground of the streets paved from wall to wall (their faces and the open ground beside them up to the fronts):
+  // the cover image takes their cover there, and the plan lays a street's raised front walk on it (P2-310)
+  const streetReach = streetGround(grid, cls, pavedCell, STREET_REACH_M, buildDist, STREET_FRONT_M);
+  const frontWalkAt = (x, z) => {
+    const c = cellOf(grid, x, z);
+    const k = c >= 0 ? streetReach[c] : 0;
+    return k ? (streets.walks[k - 1] ?? null) : null;
+  };
 
   const runsRaw = [];
   const greenRaw = [];
@@ -374,6 +395,7 @@ export async function buildPlots(opts = {}) {
     rows: (rules.rows ?? []).map((r) => ({ ...r, a: r.a_km ? kmWorld(r.a_km) : toWorld(r.a[0], r.a[1]), b: r.b_km ? kmWorld(r.b_km) : toWorld(r.b[0], r.b[1]) })),
     // pinned wall lines (P2-275): a railing the study drew (the Lal Mandir's front), points in game km
     walls: (rules.walls ?? []).map((w) => ({ ...w, pts: w.pts_km.map(kmWorld), inside: w.inside_km ? kmWorld(w.inside_km) : null })),
+    frontWalkAt,
   };
   if (!o.noDress) {
     inp.dress = { ...dressInput({ root: ROOT, grid, cls, extras, runs, toWorld, kmWorld, landmarks, lowAt, log }), tileM: size };
@@ -426,14 +448,17 @@ export async function buildPlots(opts = {}) {
   for (const p of plan.props) {
     const s = slot(p.x, p.z);
     if (!s) { dropped++; continue; }
-    s.rec.p.push([p.k, r2(p.x - s.ox), r2(groundY(p.x, p.z) - s.oy), r2(p.z - s.oz), Math.round(p.yaw * 1000) / 1000, Math.round(p.v * 1000) / 1000]);
+    // a prop or a parked two-wheeler on a raised front walk (P2-310) stands on its top
+    const lift = plan.raised ? plan.raised.liftAt(p.x, p.z) : 0;
+    s.rec.p.push([p.k, r2(p.x - s.ox), r2(groundY(p.x, p.z) + lift - s.oy), r2(p.z - s.oz), Math.round(p.yaw * 1000) / 1000, Math.round(p.v * 1000) / 1000]);
   }
   for (const w of plan.walls) {
     const mid = w.pts[Math.floor(w.pts.length / 2)];
     const s = slot(mid[0], mid[1]);
     if (!s) { dropped++; continue; }
     const flat = [];
-    for (const [x, z] of simplify(w.pts, 0.04)) flat.push(r2(x - s.ox), r2(groundY(x, z) - s.oy), r2(z - s.oz));
+    // (a raised front walk is pairs of points, step and back: never thinned, P2-310)
+    for (const [x, z] of w.k === 'strip_chowk' ? w.pts : simplify(w.pts, 0.04)) flat.push(r2(x - s.ox), r2(groundY(x, z) - s.oy), r2(z - s.oz));
     s.rec.w.push([w.k, flat, Math.round(w.v * 1000) / 1000]);
   }
   for (const l of plan.lines) {
@@ -460,17 +485,10 @@ export async function buildPlots(opts = {}) {
   wear[covers[rules.default.cover] ?? 0] ??= rules.default.wear;
   for (const ring of plan.dirt) scanPolygon(cg, ring, (c) => { coverCode[c] = covers.site; });
   for (const ring of plan.slabs) scanPolygon(cg, ring, (c) => { coverCode[c] = covers.concrete; });
-  // ground covered by a ring of its own (P2-159: the Lahori Gate forecourt flags), over the area's cover
-  for (const r of rules.cover_rings ?? []) {
-    const code = covers[r.cover];
-    if (code === undefined) throw new Error(`plot_edges.json cover_rings ${r.id}: no cover ${r.cover}`);
-    if (r.wear !== undefined) wear[code] = r.wear;
-    scanPolygon(cg, r.ring.map(([lon, lat]) => toWorld(lat, lon)), (c) => { coverCode[c] = code; });
-  }
   // a street paved from wall to wall: its own faces and the open ground and walks next to them, up to the fronts and
   // never across a road or a building (a walk of STREET_REACH_M cells from its faces), take its cover
   {
-    const reach = streetGround(grid, cls, pavedCell, STREET_REACH_M, buildDist, STREET_FRONT_M);
+    const reach = streetReach;
     let n = 0;
     for (let j = 0; j < cg.h; j++) for (let i = 0; i < cg.w; i++) {
       // the pixel's four 1 m cells: the street whose ground holds most of them (two at least)
@@ -490,6 +508,14 @@ export async function buildPlots(opts = {}) {
       n++;
     }
     log(`paved streets: ${n} cover pixels`);
+  }
+  // ground covered by a ring of its own (P2-159: the Lahori Gate forecourt flags), over the area's cover and over a
+  // paved street's (P2-310: a ring is drawn by hand for its place, the Lal Mandir's court keeps its pavers)
+  for (const r of rules.cover_rings ?? []) {
+    const code = covers[r.cover];
+    if (code === undefined) throw new Error(`plot_edges.json cover_rings ${r.id}: no cover ${r.cover}`);
+    if (r.wear !== undefined) wear[code] = r.wear;
+    scanPolygon(cg, r.ring.map(([lon, lat]) => toWorld(lat, lon)), (c) => { coverCode[c] = code; });
   }
   // car parks: a 0.5 m mask, then the signed distance at the image's pixel centres
   let lx0 = Infinity; let lx1 = -Infinity; let lz0 = Infinity; let lz1 = -Infinity;

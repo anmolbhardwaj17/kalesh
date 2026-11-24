@@ -95,6 +95,9 @@ export function loadPlacements(gameDir, rect, { origins = {}, size = 250, margin
       const kind = String(d[0]);
       // a bay of a run (a fence round a bed, a cable span) is a piece of one fence, not a prop of its own (P2-160)
       if (RUN_KINDS.has(kind)) return;
+      // a formal item (d[6] = 1, P2-310: the Chowk's bollard lines, the median modules, benches square to the kerb) is a
+      // designed row, not a copy: the owner asked for equal spacing and one facing (2026-11-22)
+      if (d[6] === 1) return;
       items.push({ id: `d:${id}:${k}`, cls: 'prop', kind, mesh: `lib:${kind}`, x, y: oy + d[2], z, yaw: d[4], h: 1.0, scale: Number(d[5] ?? 1), spread: null, front: true });
     });
   }

@@ -13,6 +13,7 @@ const Geo := preload("res://scenes/standin/geo.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const Dress := preload("res://world/plots/plot_dress_kit.gd")
 const Layers := preload("res://world/kits/layers.gd")
+const Walk := preload("res://world/plots/plot_walk_kit.gd")
 const Standins := preload("res://vehicles/vehicle_standins.gd")
 
 ## Fence panel kinds of fence.gdshader (its `kind` uniform), by material key.
@@ -57,6 +58,15 @@ class Quads:
 			quad(a, d, cc, b, Vector2(a.x, a.z), Vector2(d.x, d.z), Vector2(cc.x, cc.z), Vector2(b.x, b.z), col)
 		else:
 			quad(a, b, cc, d, Vector2(a.x, a.z), Vector2(b.x, b.z), Vector2(cc.x, cc.z), Vector2(d.x, d.z), col)
+
+	## quad_up with a colour per corner (`cols` in the order a b cc d), kept with its corner whichever way it winds.
+	func quad_up_c(a: Vector3, b: Vector3, cc: Vector3, d: Vector3, cols: Array) -> void:
+		var base := c.size()
+		quad_up(a, b, cc, d, Color(1, 1, 1))
+		var flip := (b - a).cross(d - a).y < 0.0
+		var order := [0, 3, 2, 1] if flip else [0, 1, 2, 3]
+		for k in 4:
+			c[base + k] = cols[order[k]]
 
 	func empty() -> bool:
 		return v.is_empty()
@@ -119,6 +129,8 @@ static func wall(s: Geo.Sink, q: Dictionary, kind: String, pts: PackedVector3Arr
 			_strip(s, q, pts, 2.6, true)
 		"strip_narrow":
 			_strip(s, q, pts, 1.6, false)
+		"strip_chowk":
+			Walk.strip_chowk(s, _quads(q, "slab_chowk"), pts)
 		"band_kerb":
 			for k in range(1, pts.size()):
 				var o := Layers.STEP if k % 2 == 0 else 0.0

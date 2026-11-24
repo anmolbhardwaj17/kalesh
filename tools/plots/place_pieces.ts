@@ -1,19 +1,23 @@
 // The plot edge plan (P2-038), first placements: OSM car parks (rows across the lot), OSM walls, fences and hedges with
 // their gates, auto, e-rickshaw and taxi stands, barricaded roadworks, construction sites, petrol pumps. Pure.
-import { CL_BUILDING, CL_GREEN, CL_OPEN, cellOf, inRing } from './raster.ts';
+import { CL_BUILDING, CL_GREEN, CL_OPEN, CL_WALK, cellOf, inRing } from './raster.ts';
 import { Path } from './edges.ts';
 import type { Stand, XZ } from './model.ts';
 import { AISLE_W, MIN_WALL_M, SIZES, STALL_D, STALL_W, carMix, centroid, hashStr, nearestOn, pick, rectCorners, ringArea, rng, ruleOf } from './model.ts';
 import { polyLength } from './check.ts';
 import type { Ctx } from './ctx.ts';
+import type { FrontWalk, RaisedIndex } from './frontwalk.ts';
 
-export function placePieces(c: Ctx): void {
-  const { inp, g, roadDist, buildDist, plan, occAt, stat, clsAt, field, samples, fits, take, addFoot, addLot, nearFoot, vehicle, prop, gate, stallLines, samplesOfRing, runIndex } = c;
-  // ------------------------------------------------------------------ raised footpath strips along the building fronts
-  // Where the area asks for one (CP: owner 2026-11-15, cp_inner_circle_layout.md section 3: a paved strip of 2 to 3 m
-  // with bollards and a tactile line in front of the colonnade), a strip about 15 cm up behind a kerb runs along every
-  // building front that faces open ground; nothing parks or stands on it. Its line is the building edge, the ground on
-  // its left; the game builds the slab, the kerb, the ramps at its ends, the bollards and the tactile line.
+/**
+ * Raised footpath strips along the building fronts, laid before anything else takes the ground.
+ * Where the area asks for one (CP: owner 2026-11-15, cp_inner_circle_layout.md section 3: a paved strip of 2 to 3 m
+ * with bollards and a tactile line in front of the colonnade), a strip about 15 cm up behind a kerb runs along every
+ * building front that faces open ground; nothing parks or stands on it. Its line is the building edge, the ground on
+ * its left; the game builds the slab, the kerb, the ramps at its ends, the bollards and the tactile line.
+ * Then the raised front walks of the streets paved from wall to wall (frontWalks).
+ */
+export function placeStrips(c: Ctx): void {
+  const { inp, plan, stat, clsAt, samples, take, addFoot } = c;
   for (const run of inp.runs) {
     if (run.kind !== 'building') continue;
     const path = new Path(run.pts);
@@ -26,9 +30,9 @@ export function placePieces(c: Ctx): void {
         const sp = new Path(cur);
         for (let s = 0; s < sp.length; s += 1.0) {
           const q = sp.at(s);
-          const c = curW / 2;
-          take(samples(q.x + q.nx * c, q.z + q.nz * c, q.tx, q.tz, 0.6, c, 0.4, 0));
-          addFoot({ x: q.x + q.nx * c, z: q.z + q.nz * c, fx: q.tx, fz: q.tz, hu: 0.55, hv: c + 0.15 });
+          const c2 = curW / 2;
+          take(samples(q.x + q.nx * c2, q.z + q.nz * c2, q.tx, q.tz, 0.6, c2, 0.4, 0));
+          addFoot({ x: q.x + q.nx * c2, z: q.z + q.nz * c2, fx: q.tx, fz: q.tz, hu: 0.55, hv: c2 + 0.15 });
         }
         stat('strip_m', polyLength(cur));
       }
@@ -55,7 +59,116 @@ export function placePieces(c: Ctx): void {
     }
     flush();
   }
+  frontWalks(c);
+}
 
+/** Metres a front may lie past the paved street's edge (farther: a gali, a lot, a forecourt, no walk). */
+export const WALK_REACH_M = 16;
+
+/** The `<set>:other` edges of the dressing joined end to end where one piece ends at the next one's start (the
+ * dressing cuts its edges into pieces of about 25 m for their areas): whole lines along a street. Pure. */
+export function joinedEdges(edges: readonly { kind: string; pts: XZ[] }[], keep: (e: { kind: string; pts: XZ[] }) => boolean): XZ[][] {
+  const list = edges.filter((e) => e.pts.length >= 2 && keep(e));
+  const key = (p: XZ): string => `${Math.round(p[0] * 100)},${Math.round(p[1] * 100)}`;
+  const starts = new Map<string, number[]>();
+  list.forEach((e, i) => {
+    const k = `${e.kind}|${key(e.pts[0] as XZ)}`;
+    const l = starts.get(k);
+    if (l) l.push(i);
+    else starts.set(k, [i]);
+  });
+  const ends = new Set(list.map((e) => `${e.kind}|${key(e.pts[e.pts.length - 1] as XZ)}`));
+  const used = new Set<number>();
+  const out: XZ[][] = [];
+  const chain = (i0: number): void => {
+    let i: number | undefined = i0;
+    const pts: XZ[] = [];
+    while (i !== undefined && !used.has(i)) {
+      used.add(i);
+      const e = list[i] as { kind: string; pts: XZ[] };
+      pts.push(...(pts.length ? e.pts.slice(1) : e.pts));
+      i = (starts.get(`${e.kind}|${key(e.pts[e.pts.length - 1] as XZ)}`) ?? []).find((j) => !used.has(j));
+    }
+    if (pts.length >= 2) out.push(pts);
+  };
+  // the line starts first (no piece ends where they begin), then whatever is left (a closed ring)
+  list.forEach((e, i) => {
+    if (!ends.has(`${e.kind}|${key(e.pts[0] as XZ)}`)) chain(i);
+  });
+  list.forEach((_, i) => chain(i));
+  return out;
+}
+
+/**
+ * The raised front walks (P2-310: Chandni Chowk, owner 2026-11-22 note 9 and his photo: the shop-front walk a step
+ * above the Chowk paving, a tactile line on it, the carved bollards along its step). Traced from the outer edge of the
+ * paved street (its walk set's `<set>:other` dressing edges joined into whole lines, where the faces inside the edge
+ * are that street's, frontWalkAt): the step runs `step` m off the edge, parallel to it, so it reads as one line down
+ * the street, and the slab reaches back from it across the open ground to the first building front within
+ * WALK_REACH_M, under its wall. A gali mouth, a lane, a lawn, a front too far or nearer the step than `min_depth`
+ * breaks it; a stretch another walk already holds is left out. The wall piece `strip_chowk` is the step line with the
+ * walk on its left, written as pairs [step point, back point] (frontwalk.ts walkPairs). People, stalls and parked
+ * two-wheelers stand on it (lifted to its top, plan.raised); nothing stands across its step.
+ */
+function frontWalks(c: Ctx): void {
+  const { inp, plan, stat, clsAt } = c;
+  const raised = plan.raised as RaisedIndex;
+  const walkOf = (p: { x: number; z: number; nx: number; nz: number }): FrontWalk | null => inp.frontWalkAt?.(p.x + p.nx * 0.5, p.z + p.nz * 0.5) ?? null;
+  const lines = joinedEdges(inp.dress?.edges ?? [], (e) => {
+    if (!e.kind.endsWith(':other')) return false;
+    const l = new Path(e.pts);
+    return walkOf(l.at(l.length / 2)) !== null;
+  });
+  for (const pts of lines) {
+    const line = new Path(pts);
+    if (line.length < MIN_WALL_M) continue;
+    let cur: { step: XZ; back: XZ }[] = [];
+    let curWalk: FrontWalk | null = null;
+    const flush = (): void => {
+      const pc = cur;
+      const walk = curWalk;
+      cur = [];
+      curWalk = null;
+      if (pc.length < 2 || !walk) return;
+      // walked back so the walk lies on the step line's left (the street's edge has its own set on its left)
+      pc.reverse();
+      const steps = pc.map((q) => q.step);
+      if (polyLength(steps) < MIN_WALL_M) return;
+      plan.walls.push({ k: 'strip_chowk', pts: pc.flatMap((q) => [q.step, q.back]), by: 'strip', v: 0 });
+      raised.addPairs(pc, walk.height);
+      stat('front_walk_m', polyLength(steps));
+    };
+    for (let s = 0; s <= line.length; s += 0.5) {
+      const p = line.at(s);
+      // the edge's own set (the paved street) is on its left: the open ground and the fronts on its right
+      const ox = -p.nx;
+      const oz = -p.nz;
+      const walk = walkOf(p);
+      let f: number | null = null;
+      if (walk && line.turn(s - 1, s + 1) < 0.35) {
+        for (let o = 0.25; o <= WALK_REACH_M; o += 0.25) {
+          const k = clsAt(p.x + ox * o, p.z + oz * o);
+          // (the class raster's 1 m cells: the edge's own street may hold the first cell past its exact edge)
+          if (k === CL_OPEN || (o < 1.5 && k === CL_WALK)) continue;
+          if (k === CL_BUILDING) f = o;
+          break;
+        }
+      }
+      const sx = p.x + ox * (walk?.step ?? 0);
+      const sz = p.z + oz * (walk?.step ?? 0);
+      const ok = walk !== null && f !== null && f - walk.step >= walk.minDepth && raised.liftAt(sx + ox * 0.6, sz + oz * 0.6) === 0;
+      if (!ok || (curWalk && walk !== curWalk)) flush();
+      if (!ok || !walk) continue;
+      curWalk = walk;
+      const b = (f as number) + 0.3;
+      cur.push({ step: [sx, sz], back: [p.x + ox * b, p.z + oz * b] });
+    }
+    flush();
+  }
+}
+
+export function placePieces(c: Ctx): void {
+  const { inp, g, roadDist, buildDist, plan, occAt, stat, clsAt, field, samples, fits, take, addLot, nearFoot, vehicle, prop, gate, stallLines, samplesOfRing, runIndex } = c;
   // ------------------------------------------------------------------ OSM car parks: rows across the lot
   for (const lot of inp.osm.lots) {
     if (lot.ring.length < 4) continue;

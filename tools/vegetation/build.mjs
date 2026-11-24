@@ -331,6 +331,11 @@ export async function buildVegetation(opts = {}) {
     });
     plan.bushes = plan.bushes.filter((b) => b.by !== 'median' || !onWall(b));
     log(`median walls: ${n0 - plan.bushes.length} median shrubs left out on ${walls.length} wall medians`);
+    const grown = wallMedianPlanting(walls, grid, cls, carDist, overheadDist, off, plan, triIndex(tiles, size));
+    log(`median walls: ${grown.trees} trees and ${grown.bushes} shrubs grown in the wall medians (P2-310)`);
+    // the same exact check on them, the median's own triangles (its wall and its planted top) allowed (a trunk within 0.4 m of the carriageway leaves)
+    const again = exactFilter(tiles, size, plan, new Set(['median', 'planter']));
+    log(`median walls: the exact check dropped ${again.trees} trees and ${again.bushes} shrubs of them`);
   }
 
   // the zone-fit check (P2-121): every tree is of a species its zone plants, no layout study fact broken
@@ -400,6 +405,189 @@ export async function buildVegetation(opts = {}) {
   return summary;
 }
 
+/**
+ * The wall median's own planting (P2-310, owner 2026-11-22 note 2 and his photo 02, Street View of Netaji Subhash
+ * Marg, October 2025: a red-painted median wall thick with neem trees, palms and shrubs growing in its dusty soil). On
+ * the median's cells (0.5 m or more from the carriageway on a 1 m grid, no deck overhead) of each wall's stretch,
+ * binned per metre along the street: a row of trees down its middle at uneven steps of 8 to 13 m (mostly neem, now and
+ * then a jamun or a young peepal, each its own size); where the median is wider than about 6 m a second tree half way
+ * between two of the row, off to one side and the other in turn (never a straight double avenue); a clump of two to
+ * four shrubs half way between two trees of the row; and shrubs along both walls' insides every 3 to 6 m in ones,
+ * twos and threes, gaps left at random (round 2, verifier: "too thin against photo 02"). The palms of the photo wait
+ * for a palm mesh (no palm species yet, DEFERRED.md). Laid after the general checks, which count a median as road;
+ * these keep their own rules here (exactFilter with the median's top allowed). Seeded.
+ */
+function wallMedianPlanting(walls, grid, cls, carDist, overheadDist, off, plan, tri) {
+  let seed = 0x310;
+  const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  const speciesAt = (r) => SPECIES.findIndex((x) => x.id === (r < 0.72 ? 'neem' : r < 0.86 ? 'jamun' : 'peepal'));
+  const shrubs = ['karonda', 'oleander', 'hibiscus', 'karonda'].map((id) => BUSHES.findIndex((b) => b.id === id)).filter((k) => k >= 0);
+  let trees = 0;
+  let bushes = 0;
+  // (a tree off the middle, or on a narrow median, is never a young one: its crown would hang low over the lane)
+  const tree = (p, scale = 1, side = false) => {
+    const sp = speciesAt(rnd());
+    const S = SPECIES[sp];
+    const young = !side && rnd() < 0.3;
+    const h = (young ? S.h[0] * (0.6 + 0.2 * rnd()) : S.h[0] + rnd() * (S.h[1] - S.h[0])) * scale;
+    const r = (S.crown[0] + rnd() * (S.crown[1] - S.crown[0])) * (young ? 0.65 : 1) * scale;
+    plan.trees.push({ s: sp, x: p.x, z: p.z, y: p.y, yaw: rnd() * Math.PI * 2, h, r, by: 'median' });
+    trees++;
+  };
+  const shrub = (q, spread) => {
+    const kind = shrubs[Math.floor(rnd() * shrubs.length)];
+    const B = BUSHES[kind];
+    // off the cell's middle, never nearer the carriageway than 0.4 m
+    const j = Math.max(0, Math.min(spread, 2 * (q.d - 0.9)));
+    plan.bushes.push({ k: kind, x: q.x + (rnd() - 0.5) * j, z: q.z + (rnd() - 0.5) * j, y: q.y, yaw: rnd() * Math.PI * 2, h: B.h[0] + rnd() * (B.h[1] - B.h[0]) * 0.85, by: 'median' });
+    bushes++;
+  };
+  for (const w of walls) {
+    const line = w.lines[0];
+    if (!line || line.length < 2) continue;
+    const a = line[0];
+    const b = line[line.length - 1];
+    const L = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+    const ux = (b.x - a.x) / L;
+    const uz = (b.z - a.z) / L;
+    // the median's cells along the street, binned per metre: every cell with its offset across (v) and its distance to
+    // the carriageway (d); `mid` the bin's most central cell
+    const bins = new Map();
+    const i0 = Math.max(0, Math.floor((w.box.minX + off[0] - grid.x0) / grid.res));
+    const i1 = Math.min(grid.w - 1, Math.floor((w.box.maxX + off[0] - grid.x0) / grid.res));
+    const j0 = Math.max(0, Math.floor((w.box.minZ + off[1] - grid.z0) / grid.res));
+    const j1 = Math.min(grid.h - 1, Math.floor((w.box.maxZ + off[1] - grid.z0) / grid.res));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const c = j * grid.w + i;
+      // the wall median's top is the tiles' `planter` (class C_WALK) between two strips of `median` kerb (C_MEDIAN)
+      if ((cls[c] !== C_MEDIAN && cls[c] !== C_WALK) || carDist[c] < 0.5 || overheadDist[c] < 8) continue;
+      const x = grid.x0 + (i + 0.5) * grid.res;
+      const z = grid.z0 + (j + 0.5) * grid.res;
+      if (distToLines(w.lines, x - off[0], z - off[1]) > 12) continue;
+      const top = tri.top(x, z, BED);
+      if (top === null) continue;
+      const u = Math.floor((x - off[0]) * ux + (z - off[1]) * uz);
+      const v = -(x - off[0]) * uz + (z - off[1]) * ux;
+      const cell = { x, z, y: top, d: carDist[c], v };
+      const got = bins.get(u);
+      if (!got) bins.set(u, { mid: cell, cells: [cell] });
+      else {
+        got.cells.push(cell);
+        if (cell.d > got.mid.d) got.mid = cell;
+      }
+    }
+    // the cell of bin u nearest offset `v`, at least `dmin` from the carriageway
+    const near = (u, v, dmin) => {
+      const bn = bins.get(u);
+      if (!bn) return null;
+      let best = null;
+      for (const q of bn.cells) if (q.d >= dmin && (!best || Math.abs(q.v - v) < Math.abs(best.v - v))) best = q;
+      return best;
+    };
+    // a narrow wall's top across point p (tile triangles, 5 cm steps): its middle {x, y, z} and its width w, or null
+    const across = (p0) => {
+      const nx = -uz;
+      const nz = ux;
+      // (the grid cell's centre may lie off a wall under a metre wide: the nearest point of its top within a metre)
+      let p = null;
+      for (let t = 0; t <= 1 && !p; t += 0.05) {
+        for (const sg of t ? [-1, 1] : [1]) {
+          const q = { x: p0.x + nx * sg * t, z: p0.z + nz * sg * t };
+          if (tri.top(q.x, q.z, BED) !== null) { p = q; break; }
+        }
+      }
+      if (!p) return null;
+      const y0 = tri.top(p.x, p.z, BED);
+      const reach = (sgn) => {
+        let t = 0;
+        while (t < 2) {
+          const yy = tri.top(p.x + nx * sgn * (t + 0.05), p.z + nz * sgn * (t + 0.05), BED);
+          if (yy === null || yy < y0 - 0.2) break;
+          t += 0.05;
+        }
+        return t;
+      };
+      const a = reach(-1);
+      const b = reach(1);
+      const m = (b - a) / 2;
+      const x = p.x + nx * m;
+      const z = p.z + nz * m;
+      const y = tri.top(x, z, BED);
+      return y === null ? null : { x, z, y, w: a + b };
+    };
+    const us = [...bins.keys()].sort((p, q) => p - q);
+    let next = -Infinity;
+    let last = null;
+    let side = rnd() < 0.5 ? -1 : 1;
+    for (const u of us) {
+      if (u < next) continue;
+      const p = bins.get(u).mid;
+      // a bare wall under about 1.2 m wide (south of the crossing): the wall's own top, centred across it; a top under
+      // 0.6 m is a kerb cap with no soil (most of it, 0.25 to 0.5 m), left bare
+      if (p.d < 0.6) {
+        const c = across(p);
+        if (!c || c.w < 0.6) { next = u + 1; continue; }
+        // a mature tree now and then on the wall's middle line (its trunk 0.25 m in from each edge; never a young one,
+        // whose low crown would hang over the lanes), and between trees one or two shrubs on its top every 4 to 7 m,
+        // each a low one, so it spills over the wall's edges a little as in photo 02
+        if (c.w >= 1.0 && (!last || u - last.u >= 13 + rnd() * 6)) {
+          tree(c, 1, true);
+          plan.trees[plan.trees.length - 1].narrow = true;
+          last = { u };
+        } else {
+          const n = 1 + Math.floor(rnd() * 2);
+          for (let k = 0; k < n; k++) {
+            const kind = shrubs[Math.floor(rnd() * shrubs.length)];
+            const B = BUSHES[kind];
+            plan.bushes.push({ k: kind, x: c.x + ux * (k - (n - 1) / 2) * 0.9, z: c.z + uz * (k - (n - 1) / 2) * 0.9, y: c.y, yaw: rnd() * Math.PI * 2, h: B.h[0] * (0.75 + 0.2 * rnd()), by: 'median' });
+            bushes++;
+          }
+        }
+        next = u + 4 + rnd() * 3;
+        continue;
+      }
+      // (a median a metre and a half wide still grows its trees, as in photo 02: the exact check keeps each trunk 0.4 m
+      // in from the top's edges; only a wide one grows young trees, whose low crowns would hang over the lane)
+      tree(p, 1, p.d < 3.0);
+      if (last) {
+        const mu = Math.round((last.u + u) / 2);
+        const mid = bins.get(mu)?.mid;
+        // a clump of shrubs half way back to the tree before, on the middle cells, a metre or so apart, never in a line
+        const n = 2 + Math.floor(rnd() * 3);
+        for (let k = 0; k < n; k++) {
+          const q = bins.get(mu + Math.round((k - (n - 1) / 2) * 1.3))?.mid;
+          if (q && q.d >= 0.5) shrub(q, 0.9);
+        }
+        // on a wide median a second tree half way, off to one side (each side in turn)
+        if (mid && mid.d >= 3.0) {
+          const q = near(mu, mid.v + side * (mid.d - 1.6), 1.5);
+          if (q) tree(q, 0.9, true);
+          side = -side;
+        }
+      }
+      last = { u };
+      next = u + 8 + rnd() * 5;
+    }
+    // shrubs along the inside of both walls, every 3 to 6 m, in ones, twos and threes, some gaps
+    for (const sgn of [-1, 1]) {
+      let at = us.length ? us[0] + rnd() * 4 : 0;
+      const lastU = us.length ? us[us.length - 1] : 0;
+      while (at < lastU) {
+        const u = Math.round(at);
+        at += 3 + rnd() * 3;
+        const mid = bins.get(u)?.mid;
+        if (!mid || mid.d < 1.6 || rnd() < 0.2) continue;
+        const n = 1 + Math.floor(rnd() * 3);
+        for (let k = 0; k < n; k++) {
+          const q = near(u + k - Math.floor(n / 2), mid.v + sgn * (mid.d - 1.0), 0.8);
+          if (q) shrub(q, 0.5);
+        }
+      }
+    }
+  }
+  return { trees, bushes };
+}
+
 /** Share of each named area's ground (2 m samples, buildings counted) under a tree crown. */
 function canopyShare(grid, trees, areaOf, ids, names) {
   const want = new Map(names.map((n) => [ids.indexOf(n), n]).filter(([k]) => k >= 0));
@@ -430,8 +618,15 @@ function canopyShare(grid, trees, areaOf, ids, names) {
 const HARD = new Set(['road', 'parking', 'gore', 'joint', 'median', 'footpath', 'chowk', 'kerb', 'walkway', 'planter', 'building', 'plot', 'landmark', 'landmark_red', 'wallbase', 'railbed', 'platform']);
 const SOLID = new Set(['building', 'plot', 'landmark', 'landmark_red', 'wallbase']);
 
-/** Drops plants whose trunk (or bush foot) lies on a hard triangle of its own tile (tools/vegetation/pilot_vegetation.test.mjs checks the same). */
-function exactFilter(tiles, size, plan) {
+/** The wall median's top and its kerb strips (tile materials), where its own planting stands (P2-310). */
+const BED = new Set(['planter', 'median']);
+
+/**
+ * The hard triangles of the tiles, bucketed per 4 m: `hit(x, y, z, dy)` the material of the one under (x, z) within dy
+ * of height y (a solid one anywhere over y - dy), else null; `top(x, z, mats)` the highest y of a triangle of `mats`
+ * under (x, z), else null.
+ */
+function triIndex(tiles, size) {
   const byTile = new Map();
   for (const { t, tile } of tiles) byTile.set(`${t.x}_${t.z}`, tile);
   const buckets = new Map();
@@ -461,7 +656,8 @@ function exactFilter(tiles, size, plan) {
     buckets.set(id, cells);
     return cells;
   };
-  const hit = (x, y, z, dy) => {
+  // every triangle under (x, z) with its height there
+  const under = (x, z, fn) => {
     const cells = cellsOf(`${Math.floor(x / size)}_${Math.floor(z / size)}`);
     for (const t of cells.get(`${Math.floor(x / 4)},${Math.floor(z / 4)}`) ?? []) {
       const [mat, ax, ay, az, bx, by, bz, cx, cy, cz] = t;
@@ -470,14 +666,37 @@ function exactFilter(tiles, size, plan) {
       const u = ((x - ax) * (cz - az) - (cx - ax) * (z - az)) / det;
       const v = ((bx - ax) * (z - az) - (x - ax) * (bz - az)) / det;
       if (u < 0 || v < 0 || u + v > 1) continue;
-      const ty = ay + u * (by - ay) + v * (cy - ay);
-      if (SOLID.has(mat) ? ty > y - dy : Math.abs(ty - y) < dy) return mat;
+      if (fn(mat, ay + u * (by - ay) + v * (cy - ay))) return mat;
     }
     return null;
   };
+  const hit = (x, y, z, dy) => under(x, z, (mat, ty) => (SOLID.has(mat) ? ty > y - dy : Math.abs(ty - y) < dy));
+  const top = (x, z, mats) => {
+    let best = null;
+    under(x, z, (mat, ty) => { if (mats.has(mat) && (best === null || ty > best)) best = ty; return false; });
+    return best;
+  };
+  return { hit, top };
+}
+
+/** Drops plants whose trunk (or bush foot) lies on a hard triangle of its own tile (tools/vegetation/pilot_vegetation.test.mjs checks the same). */
+function exactFilter(tiles, size, plan, allow = new Set()) {
+  const { hit } = triIndex(tiles, size);
   const before = { trees: plan.trees.length, bushes: plan.bushes.length };
-  plan.trees = plan.trees.filter((t) => ![[0, 0], [0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].some(([dx, dz]) => hit(t.x + dx, t.y, t.z + dz, 1.0)));
-  plan.bushes = plan.bushes.filter((b) => { const m = hit(b.x, b.y, b.z, 0.6); return !m || m === 'median'; });
+  // a trunk keeps 0.4 m off every hard triangle; on an allowed raised bed (a wall median's top, P2-310) its own radius
+  // (0.2 m) off the carriageway below the bed's wall is enough
+  plan.trees = plan.trees.filter((t) => {
+    // on an allowed raised bed (a wall median's top, P2-310): the trunk stands 0.4 m in from the bed's edge, every sample
+    // on the bed's own top (within 0.3 m of the trunk's foot: the carriageway lies 0.45 m or more under it and was read
+    // as a hit within 1 m, which dropped most of the median's trees in round 1)
+    // (a bare narrow wall, south of the crossing: 0.25 m)
+    if (allow.size && allow.has(hit(t.x, t.y, t.z, 0.3))) {
+      const r = t.narrow ? 0.25 : 0.4;
+      return [[r, 0], [-r, 0], [0, r], [0, -r]].every(([dx, dz]) => allow.has(hit(t.x + dx, t.y, t.z + dz, 0.3)));
+    }
+    return ![[0, 0], [0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].some(([dx, dz]) => { const m = hit(t.x + dx, t.y, t.z + dz, 1.0); return m && !allow.has(m); });
+  });
+  plan.bushes = plan.bushes.filter((b) => { const m = hit(b.x, b.y, b.z, 0.6); return !m || m === 'median' || allow.has(m); });
   return { trees: before.trees - plan.trees.length, bushes: before.bushes - plan.bushes.length };
 }
 
