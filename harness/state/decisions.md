@@ -1842,3 +1842,8 @@ Why: verifier round 1 (wall 33 m against the photo's 21, deferral not accepted; 
 By: builder P2-311.
 
 - 2026-11-24 P2-311 merged as partial after 2 rounds (owner rule: at most 2 rounds, then merge what works). Moat cut, wall 21 m, barbican, barricade line with one opening and guard all pass; lm_red_fort critic 6.63 (material 6, wear 6). Root cause check: stone colour was tuned by a 45 m hazy hue reading while the critic judges 2 to 30 m against photos; follow-up P2-316 uses a numeric photo patch check at 2, 10 and 30 m. Load-time quick reds judged machine load (load 9 to 18, scenes without fort tiles), re-measured in P2-163.
+
+- 2026-11-24 Look tasks merge after one round at critic 7.0.
+Decision: a look task whose critic score is 7.0 or more with no line under 6 merges after round 1 (as done, the bar for the golden street); the rows that kept it under 7.5 go to the end polish pass P2-308. A second round only when the score is under 7.0 or a line is under 6. Replaces "at most 2 rounds" for look tasks in GOLDEN STREET FIRST, LIGHT PROCESS. P2-316 (6.88) and P2-313 (5.56, 5.94) were under 7.0, so their round 2 still runs.
+Why: Anmol 2026-11-24, after "the progress seems very slow": "Regarding the suggestion you gave to make it faster, yeah, let's do it." Most look tasks took two rounds to go from about 7 to 7.5; the Red Fort alone took a day.
+By: orchestrator.
