@@ -1,0 +1,91 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-311",
+  "commit": "05d57c01",
+  "sha": "05d57c019397cff9336c4403e0796c5a5e566509",
+  "date": "2026-11-24",
+  "hash": "e366c6ebb2f8d349",
+  "from": "harness/reports/critic/P2-311.md",
+  "imported": "2026-11-24T06:37:51.057Z",
+  "recorded": [
+    "lm_red_fort",
+    "plot_barricade",
+    "barricade_water_red"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_red_fort",
+      "scores": {
+        "shape": 6.5,
+        "size": 5.5,
+        "material": 5,
+        "wear": 4,
+        "detail": 5.5,
+        "mounting": 7,
+        "light": 5.5,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "the gate reads (two domed chhatri towers, arched face, white dome gallery with minarets, flag) from the Chowk and the crossing (rf_wide, pd01_to_lahori), but from the forecourt at 30 to 60 m the barbican wall hides the iwan arch and the lower gate (vf_gate_mid, vf_gate_near",
+        "size": "the city wall stands 33 m over the forecourt against about 21 m in the photo, so the wall dwarfs the gate; the builder's own proportion fix (barbican at half the wall) still leaves the gate buried (P2-311_sidebyside_forecourt",
+        "material": "one saturated orange for wall, barbican and bastion against the dusty red-brown sandstone of the photos; at 10 m the round bastion shows fine vertical stripes and at 2 m dotted course lines and a ghost band (rf_bastion_10m, rf_barbican_2m",
+        "wear": "no soot, damp, lime or stain on the barbican, bastion or wall at 2, 6 and 10 m (vf_barbican_6m); only random pale brick patches",
+        "detail": "merlons, arched niches, cornice and corner chhatris read, but no door leaves, no ticket or security fittings and the flag is a static mesh",
+        "mounting": "stands on its footprint, pad 2.3 m off the facts, bearing 279.9 vs 279.5 (test_red_fort_front), nothing floats",
+        "light": "day haze reads right; at night the wall is a flat red glow with no source (vfn_gate_mid",
+        "game": "recognisable as the Lahori Gate and the right place on the map, but the owner's complaint about the front is only half answered"
+      },
+      "note": "Average 5.69, under the 7.5 bar. Next: cut the dry moat so the wall drops to about 21 m, lower the barbican so the arch shows, a stone material with the photos' muted red and wear, fix the bastion UV stripes"
+    },
+    {
+      "id": "plot_barricade",
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7,
+        "detail": 8.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 9
+      },
+      "why": {
+        "shape": "yellow tubular frames with a printed panel and hazard end blocks, end to end in a line (vf_line_close, vf_opening_from_road",
+        "size": "about 1 m high, 2.1 m long, right against the 1.7 m eye",
+        "material": "painted steel, bent rail, crisp print",
+        "wear": "still clean in a line of 16, little dirt or chips at the feet",
+        "detail": "Delhi Police in Hindi and English, hazard blocks",
+        "mounting": "feet rest on the paving",
+        "light": "sun only, reads in the dusk shot too (vfn_opening_from_road",
+        "game": "the line with one opening is what the owner described"
+      },
+      "note": "Average 8.06, at the bar, no line under 6. Next: grime at the foot of the frame"
+    },
+    {
+      "id": "barricade_water_red",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "arched top, white banded bars, scalloped foot at both ends of the opening",
+        "size": "person-high, right next to the steel sheets",
+        "material": "moulded red plastic, chalky foot, flat colour",
+        "wear": "new looking, no mud or tyre marks at the foot",
+        "detail": "embossed arrows and panel, bands",
+        "mounting": "stands flat with a shadow",
+        "light": "reads the same at night",
+        "game": "right prop for the opening ends"
+      },
+      "note": "Average 7.5, at the bar, no line under 6. Next: mud at the foot and a bigger embossed panel"
+    }
+  ]
+}
