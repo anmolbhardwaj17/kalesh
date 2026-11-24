@@ -1,0 +1,66 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-310",
+  "commit": "f03523a3",
+  "sha": "f03523a309be98c45ac4f3886b33b4579b23b8c8",
+  "date": "2026-11-24",
+  "hash": "d2c4977ae4e29d48",
+  "from": "harness/reports/critic/P2-310.md",
+  "imported": "2026-11-24T02:21:05.506Z",
+  "recorded": [
+    "wall_strip_chowk",
+    "veg_bush_oleander"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "wall_strip_chowk",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "15 cm sandstone step, grey sett strip with square joints along the shop fronts, bollards on the lip, matches owner photo 10 (p10r2_walk_close, p10r2_walk_front",
+        "size": "step and strip width in scale with the 2.1 m doors",
+        "material": "slabs have relief and joints, the strip reads as worn grey sett, not a flat band",
+        "wear": "dust at the lip, a grey cement patch, dark gum spots and a few stains; still lighter wear than the photo (no litter, no chewed edges",
+        "detail": "sett joints and slab edges read at 1.5 m, no bar relief on the strip",
+        "mounting": "sits on the slabs, bollards stand on the paving beside the lip",
+        "light": "takes sun and shade, no glow needed",
+        "game": "right place, now carries wear and a tactile route; bare of shop spill"
+      },
+      "note": "Average 7.63, at the 7.5 bar, no line under 6. Next: litter and edge chips at 1 m"
+    },
+    {
+      "id": "veg_bush_oleander",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "a round mass with flower clusters at the twig ends, reads as an oleander bush (pd01c_median_sv06_day",
+        "size": "about 1.5 to 2 m, a person-high shrub on the median",
+        "material": "dusty dark leaf, pink and red blooms with an eye, no shards at 2 to 3 m",
+        "wear": "dusty, a little yellowing, no dead twigs or litter caught in it",
+        "detail": "round blooms read at 2 m, leaf cards still a little flat at under 1 m",
+        "mounting": "stands on the median soil, the stems are hidden by leaf, no root flare",
+        "light": "leaves take sun and shadow as one mass, no sky glow",
+        "game": "reads as the median planting of Delhi roads"
+      },
+      "note": "Average 7.5, at the bar, no line under 6. Next: dead twigs, a trunk base and litter caught at the foot"
+    }
+  ]
+}
