@@ -2542,3 +2542,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 18:18 mentor message mmwuowfoz handled (triage answer): Right now traffic cars are fixed boxes and props are fixed walls, so you stop dead. Added P2-318: cars push each other by weight, and cones, barricades and light bollards fall when hit hard. It runs after the golden street tasks.
 - 2026-11-24 18:18 mentor message mmwuowlv6 handled (triage answer): Noted. Send the rest as you find them; each one becomes a task.
 - 2026-11-24 18:19 mentor message mmwuozdqj handled (triage answer): Yes, I handle the work. Only two things need you: restart the session when I say the log is full, and walk and sign the golden street when the red notice asks.
+- 2026-11-24 18:21 mentor message mmwup1oi4 handled (triage answer): Yes, the same /goal golden street prompt you used for this session. No copy of it is in the repo, so use your own saved copy.
