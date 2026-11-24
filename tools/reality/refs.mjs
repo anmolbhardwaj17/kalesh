@@ -73,6 +73,8 @@ export const QUERIES = {
   bus_stop: { cats: ['Bus stops in Delhi'], q: ['DTC bus stop Delhi', 'bus shelter Delhi'], must: '' },
   road_bollard: { cats: ['Bollards in India'], q: ['bollards Delhi', 'steel bollards India', 'Chandni Chowk bollards'], must: 'bollard' },
   handcart: { cats: ['Handcarts in India', 'Pushcarts in India'], q: ['handcart Delhi', 'vegetable cart Delhi', 'thela Delhi'], must: 'cart|thela|vendor|hawker' },
+  // P2-326: the platform car's visible running gear
+  veh_running_gear: { cats: [], q: ['brake disc caliper front wheel SUV', 'front suspension coil spring control arm 4x4', 'off-road suspension articulation flex', 'ladder frame chassis truck', 'underside chassis 4x4 differential axle', 'rear axle leaf spring pickup', 'live axle differential driveshaft', 'chassis rolling frame display truck', 'Land Cruiser chassis', 'Hilux suspension', 'Jeep Wrangler suspension axle', 'Mahindra Thar suspension'], must: 'frame|chassis|axle|suspension|underside|undercarriage|brake|caliper|skid plate|differential|driveshaft|articulation|control arm|leaf spring|coil spring' },
   // P2-156 round 2: the sheet cells that had only the owner's local Street View frames
   billboard_scaffold: { cats: ['Billboards in India', 'Billboards in Delhi'], q: ['billboard Delhi', 'hoarding Delhi road', 'billboard structure India'], must: 'billboard|hoarding|advert' },
   kit_cables: { cats: ['Chandni Chowk', 'Old Delhi'], q: ['Old Delhi wires', 'tangled wires Delhi', 'electric wires Chandni Chowk'], must: 'wire|cable|electric' },

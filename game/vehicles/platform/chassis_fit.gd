@@ -285,9 +285,21 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 		"engineFit": {"meanTorqueNm": snappedf(t_mean, 0.1), "peakPowerKw": snappedf(peak.x / 1000.0, 0.1), "peakPowerRpm": peak.y,
 			"engineNPerDrivenWheel": roundf(t.engine), "driven": driven, "shiftAt": snappedf(shift_at, 0.0001), "gears": gear_rows},
 		"notes": notes,
+		# the visible running gear (P2-326, game/vehicles/platform/rig/): the rim design the sheet picks, the rim size
+		# (inches) from the chassis wheels, the drawn brake disc
+		"rig": {"rim": str(sheet.get("rim", "alloy_6")), "rimIn": _rim_size(str(wh.get("rim", "17 x 7"))).x,
+			"rimWidthIn": _rim_size(str(wh.get("rim", "17 x 7"))).y, "discM": float(br.get("disc_m", 0.30))},
 	}
 	t.set_meta("platform_fit", report)
 	return {"ok": true, "error": "", "errors": [], "tune": t, "report": report}
+
+
+## A rim size "17 x 7" as (diameter, width) in inches; 17 by 7 when it does not read.
+static func _rim_size(s: String) -> Vector2:
+	var p := s.to_lower().replace(" ", "").split("x")
+	if p.size() == 2 and p[0].is_valid_float() and p[1].is_valid_float():
+		return Vector2(float(p[0]), float(p[1]))
+	return Vector2(17.0, 7.0)
 
 
 ## One axle's springs: the fitted rate, the ride frequency it gives the sprung corner (the chassis's, by construction),

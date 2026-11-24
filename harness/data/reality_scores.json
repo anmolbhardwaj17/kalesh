@@ -5401,6 +5401,37 @@
           }
         }
       ]
+    },
+    {
+      "id": "veh_running_gear",
+      "task": "P2-326",
+      "date": "2026-11-24",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "2aa686a9",
+      "sheet": "harness/reports/reality/veh_running_gear.jpg",
+      "refs": [
+        "harness/design/reference/reality/veh_running_gear/add_00.jpg",
+        "harness/design/reference/reality/veh_running_gear/add_01.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 8,
+        "material": 5,
+        "wear": 3,
+        "detail": 6,
+        "mounting": 8,
+        "light": 6,
+        "game": 7
+      },
+      "average": 6.13,
+      "meets": false,
+      "pass": false,
+      "notes": "P2-326 builder self score: true dimensions and every part attached and moving with the physics (hub 0 mm, coil 0 mm); grey box quality: flat vertex colours, no wear, boxy engine lump and frame, plain tread; the photo 2 underside is a leaf spring Land Cruiser (frame rail and axle beam match, coils do not)",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }
