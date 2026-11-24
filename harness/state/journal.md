@@ -2509,3 +2509,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 05:53 [P2-310] start (attempt 2): Golden street owner early look fixes: signs, NSM median planting, benches, cones, Chowk median order, raised Chowk footpath [approach: Round 2, narrow: plant the NSM median densely from owner photo 02 with the existing neem and shrub kinds plus litter; fix the pink shrub's close leaf cards or LOD swap; wear recipe and owner photo 10 ref for wall_strip_chowk with real raised tactile tiles] [zones PD-01: layout study, blueprint and target frames ready]
 - 2026-11-24 07:51 [P2-313] added: Chowk shop fronts open by day: shutters up with goods at the fronts on the raised walk (WORLD_LOGIC), from P2-310 (type area)
 - 2026-11-24 07:51 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292, P2-307, P2-163, P2-301, P2-310, P2-311, P2-312, P2-313
+- 2026-11-24 07:51 [P2-313] deps now: P2-310
