@@ -243,6 +243,33 @@ describe('a drain on a slope (P1-037)', () => {
   });
 });
 
+describe('a drain along the floor of a moat (P2-311 round 2)', () => {
+  const s = new Sketch();
+  s.way([[-200, 0], [200, 0]].map((p) => p as [number, number]), { highway: 'primary', name: 'Main Road' });
+  // a moat band 50 m wide and 10 m deep, a drain running along its middle (the Red Fort's moat has one)
+  const band = box(-120, 40, 120, 90);
+  const drain = { id: 'way/9', kind: 'waterway=drain', pts: [{ x: 110, z: 65 }, { x: -110, z: 65 }], tunnel: false };
+  const { g } = build(s, { waterLines: [drain], landmarks: [{ landmark: 'fort', cls: 'moat', ring: band, depth: 10, material: 'moat' }] });
+
+  it('the drain goes down with the bed: no ground in the moat stands at the level of the land round it', () => {
+    const meshes = groundInBox(g, { minX: -150, maxX: 150, minZ: -150, maxZ: 150 });
+    const moat = meshes.find((m) => m.material === 'moat')!;
+    expect(moat).toBeTruthy();
+    let high = 0;
+    let low = 0;
+    for (let k = 0; k < moat.pos.length; k += 3) {
+      const x = moat.pos[k]!;
+      const z = moat.pos[k + 2]!;
+      // the inside of the band, clear of its banks
+      if (x < -100 || x > 100 || z < 50 || z > 80) continue;
+      if (moat.pos[k + 1]! > slope(x) - 5) high++;
+      else low++;
+    }
+    expect(low).toBeGreaterThan(20);
+    expect(high).toBe(0);
+  });
+});
+
 describe('a tunnel under a park (P1-037)', () => {
   const s = new Sketch();
   const w = s.way([[-300, 0], [-250, 0]].map((p) => p as [number, number]), { highway: 'primary', name: 'Tunnel Road' });

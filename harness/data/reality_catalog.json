@@ -1,7 +1,7 @@
 {
   "_doc": "Reality match catalog (P2-069, tools/reality/catalog.mjs; do not edit by hand, run node harness/bin/reality.mjs catalog). Every visible object kind the game draws, found from the code and the baked data: id, name, kind, status (present, or missing: the owner asked for it and the game does not draw it yet), defs (file, line, symbol), usage (instances in the pilot, by area, tiles; estimated for kit pieces from the module placements and the kit shares; runtime for things placed while playing), visibility (a rough rank), sweep (in the shot sweep list), refs (dated reference photos, harness/data/reality_refs.json). Scores: harness/data/reality_scores.json. outside_areas: in the pilot but outside the 11 area outlines.",
   "generated": "2026-11-24",
-  "bakeHash": "1f848d59826d3c",
+  "bakeHash": "04cc68c23c79de",
   "tiles": 389,
   "count": 254,
   "kinds": {
@@ -1082,9 +1082,9 @@
         }
       ],
       "usage": {
-        "count": 12493,
+        "count": 12489,
         "areas": {
-          "outside_areas": 11888,
+          "outside_areas": 11884,
           "ito": 494,
           "cp_outer_circle": 51,
           "janpath": 32,
@@ -1102,7 +1102,7 @@
           -2733.5
         ]
       },
-      "visibility": 74958,
+      "visibility": 74934,
       "sweep": true,
       "refs": [
         {
@@ -1352,10 +1352,10 @@
         }
       ],
       "usage": {
-        "count": 498,
+        "count": 499,
         "areas": {
           "india_gate_kartavya_path": 275,
-          "red_fort_surroundings": 221,
+          "red_fort_surroundings": 222,
           "outside_areas": 2
         },
         "tiles": 20,
@@ -1364,7 +1364,7 @@
           365.7
         ]
       },
-      "visibility": 2988,
+      "visibility": 2994,
       "sweep": true,
       "refs": [
         {
@@ -1642,9 +1642,9 @@
         }
       ],
       "usage": {
-        "count": 4239,
+        "count": 4237,
         "areas": {
-          "outside_areas": 3565,
+          "outside_areas": 3563,
           "cp_outer_circle": 205,
           "janpath": 131,
           "cp_inner_circle": 124,
@@ -1661,7 +1661,7 @@
           -2765.8
         ]
       },
-      "visibility": 25434,
+      "visibility": 25422,
       "sweep": true,
       "refs": [
         {
@@ -1997,10 +1997,10 @@
         }
       ],
       "usage": {
-        "count": 3708,
+        "count": 3597,
         "areas": {
           "chandni_chowk_galis": 1949,
-          "red_fort_surroundings": 538,
+          "red_fort_surroundings": 427,
           "paharganj_station": 211,
           "ito": 198,
           "cp_outer_circle": 192,
@@ -2012,13 +2012,13 @@
           "jantar_mantar": 24,
           "india_gate_kartavya_path": 3
         },
-        "tiles": 82,
+        "tiles": 81,
         "at": [
           -2.1,
           -2986.9
         ]
       },
-      "visibility": 22248,
+      "visibility": 21582,
       "sweep": true,
       "refs": [
         {
@@ -2062,10 +2062,10 @@
         }
       ],
       "usage": {
-        "count": 2962,
+        "count": 2878,
         "areas": {
           "chandni_chowk_galis": 1498,
-          "red_fort_surroundings": 435,
+          "red_fort_surroundings": 351,
           "paharganj_station": 193,
           "cp_inner_circle": 164,
           "ito": 164,
@@ -2077,13 +2077,13 @@
           "jantar_mantar": 16,
           "india_gate_kartavya_path": 3
         },
-        "tiles": 78,
+        "tiles": 77,
         "at": [
           -7.4,
           -2988.3
         ]
       },
-      "visibility": 17772,
+      "visibility": 17268,
       "sweep": false,
       "refs": []
     },
@@ -7251,28 +7251,28 @@
         }
       ],
       "usage": {
-        "count": 11876,
+        "count": 11858,
         "areas": {
-          "outside_areas": 10553,
+          "outside_areas": 10547,
           "ito": 466,
           "india_gate_kartavya_path": 214,
           "chandni_chowk_galis": 136,
           "janpath": 131,
           "jantar_mantar": 103,
-          "red_fort_surroundings": 72,
           "cp_outer_circle": 66,
           "gb_road_ajmeri_gate": 64,
+          "red_fort_surroundings": 60,
           "paharganj_station": 40,
           "chandni_chowk_main": 27,
           "cp_inner_circle": 4
         },
         "tiles": 365,
         "at": [
-          1536.5,
-          -3888.5
+          1535.5,
+          -3857.5
         ]
       },
-      "visibility": 7126,
+      "visibility": 7115,
       "sweep": true,
       "refs": [
         {
@@ -7478,10 +7478,10 @@
         }
       ],
       "usage": {
-        "count": 2684,
+        "count": 2680,
         "areas": {
           "outside_areas": 2614,
-          "red_fort_surroundings": 39,
+          "red_fort_surroundings": 35,
           "cp_outer_circle": 27,
           "jantar_mantar": 3,
           "ito": 1
@@ -7492,7 +7492,7 @@
           -2063.5
         ]
       },
-      "visibility": 1610,
+      "visibility": 1608,
       "sweep": false,
       "refs": []
     },
@@ -7584,10 +7584,10 @@
         }
       ],
       "usage": {
-        "count": 2343,
+        "count": 2340,
         "areas": {
-          "outside_areas": 2314,
-          "red_fort_surroundings": 20,
+          "outside_areas": 2312,
+          "red_fort_surroundings": 19,
           "gb_road_ajmeri_gate": 7,
           "ito": 2
         },
@@ -7597,7 +7597,7 @@
           -2771.5
         ]
       },
-      "visibility": 1406,
+      "visibility": 1404,
       "sweep": false,
       "refs": []
     },
@@ -7620,27 +7620,27 @@
         }
       ],
       "usage": {
-        "count": 8372,
+        "count": 8374,
         "areas": {
-          "outside_areas": 7690,
+          "outside_areas": 7691,
           "ito": 203,
           "chandni_chowk_galis": 121,
           "janpath": 95,
           "jantar_mantar": 84,
-          "red_fort_surroundings": 61,
+          "red_fort_surroundings": 62,
           "paharganj_station": 51,
           "cp_outer_circle": 28,
           "chandni_chowk_main": 17,
           "gb_road_ajmeri_gate": 17,
           "india_gate_kartavya_path": 5
         },
-        "tiles": 347,
+        "tiles": 348,
         "at": [
           -306.5,
           -1072.5
         ]
       },
-      "visibility": 5023,
+      "visibility": 5024,
       "sweep": false,
       "refs": []
     },
@@ -7812,12 +7812,12 @@
         }
       ],
       "usage": {
-        "count": 34339,
+        "count": 34328,
         "areas": {
-          "outside_areas": 16880,
+          "outside_areas": 16849,
           "india_gate_kartavya_path": 14310,
           "jantar_mantar": 2169,
-          "red_fort_surroundings": 762,
+          "red_fort_surroundings": 782,
           "cp_inner_circle": 197,
           "cp_outer_circle": 21
         },
@@ -7827,7 +7827,7 @@
           -3884.5
         ]
       },
-      "visibility": 20603,
+      "visibility": 20597,
       "sweep": true,
       "refs": [
         {

@@ -2,15 +2,21 @@
 ## the river side to 33 m on the city side (en.wikipedia 'Red Fort', registry edit lm_0003), with its batter, a
 ## soot-darkened foot, a string course, a row of blind arches under the parapet, merlons (kanguras), round bastions
 ## along it (a chhatri on the corner ones), and the gates the map draws (the Lahori Gate on Netaji Subhash Marg, the
-## Delhi Gate): an iwan with a pointed arch between two octagonal towers crowned with chhatris, the gallery of small
-## white domed chhatris between them, two slender pinnacles and the national flag (the area sheet
-## harness/design/areas/red_fort_surroundings.md, board photos 1, 5, 9, 13, 14, 16). The fort's own buildings stay in
+## Delhi Gate), their barbicans and the lodges out on the open ground, built by red_fort_gate.gd (P2-311: each gate
+## on its own footprint, the barbican at its own height, read from the dated photos of the front). The fort's own buildings stay in
 ## the tile massing (they are behind the walls). Parts: the wall in six stretches of about the same length, one per gate with the buildings round it (8 at most).
 extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Fill := preload("res://world/landmarks/parts_fill.gd")
+const Gate := preload("res://world/landmarks/recipes/red_fort_gate.gd")
+const Ground := preload("res://world/landmarks/recipes/red_fort_ground.gd")
+const Barbican := preload("res://world/landmarks/recipes/red_fort_barbican.gd")
+## The fort's sandstone (red_fort_gate.gd, P2-311 round 2).
+const RED := Gate.RED
+const RED_DARK := Gate.RED_DARK
+const RED_LIGHT := Gate.RED_LIGHT
 
 const SECTORS := 6
 ## Two of the fort's buildings closer than this (m) touch: they go into one part (P2-301).
@@ -32,20 +38,27 @@ const CORNER_DEG := 25.0
 
 
 static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dictionary:
-	var gates := _gates(kit)
+	# the gates from their own footprints (red_fort_gate.gd, P2-311)
+	var gates := Gate.frames(kit)
 	var city_h := 0.0
-	# the wall goes into SECTORS parts of about the same length (the parts stay under the hero rule's 25,000 triangles)
-	var total := 0.0
+	# the city wall's runs; a run that stands in front of a gate is its barbican, built from its block at its own
+	# height (P2-311: at the wall's 33 m it hid the Lahori Gate from the forecourt)
+	var runs := []
 	for run: Dictionary in kit.get("walls", []):
-		total += _length(run)
-	var walked := {"m": 0.0, "total": maxf(1.0, total)}
-	for run: Dictionary in kit.get("walls", []):
-		_run(m, run, gates, lod, walked)
 		for h in run.h:
 			city_h = maxf(city_h, float(h))
+		if Gate.barbican_run(run, gates) < 0:
+			runs.append(run)
+	# the wall goes into SECTORS parts of about the same length (the parts stay under the hero rule's 25,000 triangles)
+	var total := 0.0
+	for run: Dictionary in runs:
+		total += _length(run)
+	var walked := {"m": 0.0, "total": maxf(1.0, total), "mids": []}
+	for run: Dictionary in runs:
+		_run(m, run, gates, lod, walked)
 	for k in gates.size():
 		m.use("gate%d" % k)
-		_gate(m, gates[k], lod)
+		Gate.gate(m, gates[k], lod)
 	# the fort's own buildings round its gates and outside its wall go into the lightest part so far (each part stays
 	# under the hero rule's 25,000 triangles), a group of buildings that touch one another into one part: the mesh
 	# finish runs part by part, and two touching buildings in two parts flickered where their walls and roofs meet
@@ -55,7 +68,8 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 	for group: Array in _touching(blocks):
 		var best := ""
 		for n: String in names:
-			if best == "" or m.count(n) < m.count(best):
+			# (never a gate's part: its box places the gate's floodlights, red_fort_ground.gd `floods`)
+			if not n.begins_with("gate") and (best == "" or m.count(n) < m.count(best)):
 				best = n
 		# a group round a gate (its barbican, guard rooms) goes in with the gate, whose foot it meets
 		var gk := _gate_of(blocks, group, gates)
@@ -63,8 +77,61 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 			best = "gate%d" % gk
 		m.use(best if best != "" else "blocks")
 		for k: int in group:
-			_block(m, blocks[k], lod)
+			var b: Dictionary = blocks[k]
+			var bk := Gate.barbican_of(b, gates)
+			if bk >= 0:
+				Barbican.barbican(m, b, gates[bk], lod)
+			elif Gate.outside(b, runs, gates):
+				# a ticket or security room out on the forecourt or the Lal Qila ground (P2-311: not a rampart block)
+				Ground.lodge(m, b, lod)
+			else:
+				_block(m, b, lod)
+	# the dry moat's retaining wall, each stretch in the part of the wall beside it (P2-311 round 2)
+	var mids: Array = walked.mids
+	var part_at := func(p: Vector2) -> String:
+		var near := INF
+		var name := "wall0"
+		for e: Array in mids:
+			var d := (e[0] as Vector2).distance_squared_to(p)
+			if d < near:
+				near = d
+				name = e[1]
+		return name
+	Ground.moat_walls(m, kit, runs, lod, part_at)
+	_lights(m, kit, gates, lod, part_at)
 	return {"heightM": city_h, "heightPart": "the crest of the city side wall (merlons excluded)"}
+
+
+## The floodlights of the gates (P2-311 round 2, the verifier: "the wall is a flat red glow with no light source"): the
+## look lights a part named gate<k> from two lamps on its west side (stylised_b.gd `_floodlight`, game/world/systems/
+## landmarks.gd LIT). Where both lamps stand on the forecourt the recipe draws them there (red_fort_ground.gd `floods`);
+## where one would stand in the moat the part is renamed fortgate<k>, so it is not floodlit (a light with no lamp).
+static func _lights(m: KitMesh, kit: Dictionary, gates: Array, lod: int, part_at: Callable) -> void:
+	for k in gates.size():
+		var name := "gate%d" % k
+		if not m.parts.has(name):
+			continue
+		var lo := Vector3(INF, INF, INF)
+		var hi := -lo
+		for key: String in m.parts[name]:
+			for v: Vector3 in (m.parts[name][key] as KitMesh.Surf).v:
+				lo = lo.min(v)
+				hi = hi.max(v)
+		var c := (lo + hi) * 0.5
+		var ok := true
+		for side: float in [-1.0, 1.0]:
+			var p := Vector2(lo.x - Ground.FLOOD_OUT, c.z + side * (hi.z - lo.z) * Ground.FLOOD_SPREAD)
+			if Ground.in_moat(kit, p):
+				ok = false
+		if ok:
+			var keep := m.part
+			m.use(str(part_at.call(Vector2(lo.x, c.z))))
+			if lod == 0:
+				Ground.floods(m, lo, hi, float(gates[k].y), lod)
+			m.use(keep)
+		else:
+			m.parts["fortgate%d" % k] = m.parts[name]
+			m.parts.erase(name)
 
 
 ## The blocks in groups that touch (footprints within TOUCH_M of each other), each group in the blocks' order.
@@ -91,16 +158,24 @@ static func _touching(blocks: Array) -> Array:
 	return out.values()
 
 
-## The gate a group of blocks stands round (a block's middle within GATE_REACH_M of the gate's own reach), or -1.
+## The gate a group of blocks stands round (its barbican, or a block within GATE_REACH_M that meets the gate's own
+## footprint), or -1.
 static func _gate_of(blocks: Array, group: Array, gates: Array) -> int:
+	# (P2-311 round 2: a group goes with the gate only when one of its blocks is the gate's barbican or meets the gate's
+	# own footprint; by distance alone the lodges and rooms 100 m out joined the gate's part, and the part's box is what
+	# the look floodlights it from: the lamps stood out at the barricade line and the light washed the whole front)
 	for k: int in group:
+		var b: Dictionary = blocks[k]
+		var bk := Gate.barbican_of(b, gates)
+		if bk >= 0:
+			return bk
+		var ring := Gate._poly(b.get("ring", []))
 		var c := Vector2.ZERO
-		var ring: Array = (blocks[k] as Dictionary).get("ring", [])
-		for q: Array in ring:
-			c += Vector2(float(q[0]), float(q[1]))
+		for q in ring:
+			c += q
 		c /= maxf(1.0, ring.size())
 		for g in gates.size():
-			if c.distance_to(gates[g].at) < float(gates[g].half) + GATE_REACH_M:
+			if c.distance_to(gates[g].at) < float(gates[g].half) + GATE_REACH_M and _rings_touch(ring, gates[g].ring):
 				return g
 	return -1
 
@@ -119,42 +194,6 @@ static func _rings_touch(a: PackedVector2Array, b: PackedVector2Array) -> bool:
 			if Geometry2D.get_closest_point_to_segment(p, a[i], a[(i + 1) % a.size()]).distance_to(p) < TOUCH_M:
 				return true
 	return false
-
-
-## The gates: centre on the wall line, the wall's direction and outward normal there, its ground and wall height.
-static func _gates(kit: Dictionary) -> Array:
-	var out := []
-	for g: Dictionary in kit.get("gates", []):
-		var ring: Array = g.ring
-		var cx := 0.0
-		var cz := 0.0
-		for q: Array in ring:
-			cx += float(q[0])
-			cz += float(q[1])
-		var gc := Vector2(cx, cz) / maxf(1.0, ring.size())
-		var best := INF
-		var hit := {}
-		for run: Dictionary in kit.get("walls", []):
-			var pts: Array = run.pts
-			for i in pts.size() - 1:
-				var a := Vector2(float(pts[i][0]), float(pts[i][2]))
-				var b := Vector2(float(pts[i + 1][0]), float(pts[i + 1][2]))
-				var q := Geometry2D.get_closest_point_to_segment(gc, a, b)
-				var d := q.distance_to(gc)
-				if d < best:
-					best = d
-					hit = {"at": q, "dir": (b - a).normalized(), "h": float(run.h[i]), "y": float(pts[i][1])}
-		if hit.is_empty() or best > 40.0:
-			continue
-		var dir: Vector2 = hit.dir
-		var n := Vector2(dir.y, -dir.x)
-		var at: Vector2 = hit.at
-		if n.dot(at) < 0.0:
-			n = -n
-		var big := str(g.get("name", "")).contains("Lahori")
-		var s := 1.0 if big else 0.85
-		out.append({"at": at, "dir": dir, "out": n, "h": hit.h, "y": float(g.get("base", hit.y)), "scale": s, "half": 17.0 * s + 2.0, "name": str(g.get("name", ""))})
-	return out
 
 
 static func _near_gate(p: Vector2, gates: Array) -> bool:
@@ -199,6 +238,7 @@ static func _run(m: KitMesh, run: Dictionary, gates: Array, lod: int, walked: Di
 			since = 0.0
 			continue
 		m.use("wall%d" % mini(SECTORS - 1, int(floor(float(walked.m) / float(walked.total) * SECTORS))))
+		(walked.mids as Array).append([mid, m.part])
 		var dir := (b - a).normalized()
 		var out := Vector2(dir.y, -dir.x)
 		if out.dot(mid) < 0.0:
@@ -226,8 +266,8 @@ static func _piece(m: KitMesh, a: Vector3, b: Vector3, ha: float, hb: float, out
 	var fb := b.y - sink
 	var ta := a.y + ha
 	var tb := b.y + hb
-	var dark := Parts.RED_DARK
-	var red := Parts.RED
+	var dark := RED_DARK
+	var red := RED
 	# the outer face: the soot-darkened foot, then the face leaning back to the top
 	var foot := 4.0 if lod <= 1 else 0.0
 	var oa0 := a + o * OUT_FOOT
@@ -249,8 +289,8 @@ static func _piece(m: KitMesh, a: Vector3, b: Vector3, ha: float, hb: float, out
 	var top_b := Vector3(obt.x, tb, obt.z)
 	var in_ta := Vector3(ia.x, ta, ia.z)
 	var in_tb := Vector3(ib.x, tb, ib.z)
-	_wall_quad(m, Vector3(ia.x, fa, ia.z), Vector3(ib.x, fb, ib.z), in_tb, in_ta, -o, Parts.RED_LIGHT.darkened(0.08))
-	_wall_quad(m, in_ta, in_tb, top_b, top_a, Vector3.UP, Parts.RED_LIGHT.darkened(0.12))
+	_wall_quad(m, Vector3(ia.x, fa, ia.z), Vector3(ib.x, fb, ib.z), in_tb, in_ta, -o, RED_LIGHT.darkened(0.08))
+	_wall_quad(m, in_ta, in_tb, top_b, top_a, Vector3.UP, RED_LIGHT.darkened(0.12))
 	var along := (b - a).normalized()
 	if first:
 		_wall_quad(m, Vector3(ia.x, fa, ia.z), Vector3(oa0.x, fa, oa0.z), top_a, in_ta, -along, red)
@@ -270,7 +310,7 @@ static func _piece(m: KitMesh, a: Vector3, b: Vector3, ha: float, hb: float, out
 	if lod <= 1:
 		var ya := ta + 0.5
 		var yb := tb + 0.5
-		_wall_quad(m, Vector3(ia.x, ta, ia.z), Vector3(ib.x, tb, ib.z), Vector3(ib.x, yb, ib.z), Vector3(ia.x, ya, ia.z), -o, Parts.RED_LIGHT)
+		_wall_quad(m, Vector3(ia.x, ta, ia.z), Vector3(ib.x, tb, ib.z), Vector3(ib.x, yb, ib.z), Vector3(ia.x, ya, ia.z), -o, RED_LIGHT)
 	if lod <= 1:
 		# the string course two thirds up the face
 		var t := 0.66
@@ -279,11 +319,19 @@ static func _piece(m: KitMesh, a: Vector3, b: Vector3, ha: float, hb: float, out
 		var yaw2 := atan2(-(b.z - a.z), b.x - a.x)
 		var len2 := Vector2(b.x - a.x, b.z - a.z).length()
 		# (exactly the piece long, P2-076: 30 cm longer, each piece's course lay in its neighbour's plane at the joint)
-		m.box((sa + sb) * 0.5 + o * 0.15, Vector3(len2, 0.45, 0.4), Parts.RED_LIGHT, yaw2, false, false)
+		# (in the plain dressed trim, round 2: in the wall's coursed stone its joints ran on through it, a ghost band)
+		# (and 2 cm short of a free end of the wall: in another material its end lay in the plane of the wall's end face)
+		var cut_a := 0.02 if first else 0.0
+		var cut_b := 0.02 if last else 0.0
+		var dir3 := (b - a) / maxf(0.001, (b - a).length())
+		var mid3 := (sa + sb) * 0.5 + Vector3(dir3.x, 0, dir3.z).normalized() * (cut_a - cut_b) * 0.5
+		m.use(m.part, "lodge")
+		m.box(mid3 + o * 0.15, Vector3(len2 - cut_a - cut_b, 0.45, 0.4), RED_LIGHT, yaw2, false, false)
+		m.use(m.part)
 	if lod == 0:
 		# blind arches in a row under the parapet
 		var len3 := Vector2(b.x - a.x, b.z - a.z).length()
-		var count := int(floor(len3 / 6.0))
+		var count := int(floor(len3 / 6.5))
 		var yaw3 := atan2(-(b.z - a.z), b.x - a.x)
 		var face_basis := Basis(Vector3.UP, yaw3)
 		# the panel frame faces -z: turn it so -z is the outward normal
@@ -296,7 +344,7 @@ static func _piece(m: KitMesh, a: Vector3, b: Vector3, ha: float, hb: float, out
 			var y := base.y + hh - 6.2
 			var p: Vector3 = lean.call(base, hh, hh - 6.2)
 			m.push(Transform3D(face_basis, Vector3(p.x, y, p.z)))
-			Parts.blind_arch(m, 0.0, 0.0, 2.6, 2.2, 1.4, lod, Parts.RED_LIGHT, Parts.RED_DARK, 0.1)
+			Parts.blind_arch(m, 0.0, 0.0, 2.6, 2.2, 1.4, lod, RED_LIGHT, RED_DARK, 0.1)
 			m.pop()
 
 
@@ -316,15 +364,17 @@ static func _bastion(m: KitMesh, p: Vector3, h: float, out2: Vector2, corner: bo
 	var top := h + 1.2
 	if lod >= 3:
 		return
-	var s := Parts.seg(lod, 20)
-	m.lathe(PackedVector2Array([Vector2(r, -0.6), Vector2(r, 3.4), Vector2(r, 3.4), Vector2(r * 0.9, top), Vector2(r * 0.9, top), Vector2(0, top)]), s, c,
-		Parts.RED, PackedColorArray([Parts.RED_DARK, Parts.RED_DARK, Parts.RED, Parts.RED, Parts.RED_LIGHT.darkened(0.12), Parts.RED_LIGHT.darkened(0.12)]))
+	var s := Parts.seg(lod, 24)
+	# a faceted drum (round 2: the smooth one showed fine vertical stripes, the stone's frame turning with its normal)
+	Ground.drum(m, c, r, 3.4, top, 0.9, lod, RED, RED_DARK, RED_LIGHT.darkened(0.12))
 	if m.collide:
 		m.solid(c + Vector3(0, top * 0.5 - 0.3, 0), Vector3(r * 1.6, top + 0.6, r * 1.6))
 	if lod >= 3:
 		return
 	if lod <= 1:
-		m.cyl(c + Vector3(0, top * 0.62, 0), r * 0.97, 0.45, s, Parts.RED_LIGHT, 1.0, false)
+		m.use(m.part, "lodge")
+		m.ngon(c + Vector3(0, top * 0.62, 0), r * 0.97, s, 0.0, 0.45, RED_LIGHT)
+		m.use(m.part)
 	var count := 18 if corner else 14
 	for k in count:
 		var a0 := TAU * k / count
@@ -332,80 +382,9 @@ static func _bastion(m: KitMesh, p: Vector3, h: float, out2: Vector2, corner: bo
 		var pa := c + Vector3(cos(a0) * r * 0.86, top, sin(a0) * r * 0.86)
 		var pb := c + Vector3(cos(a1) * r * 0.86, top, sin(a1) * r * 0.86)
 		var o := Vector3(cos((a0 + a1) * 0.5), 0, sin((a0 + a1) * 0.5))
-		Parts.merlons(m, pa, pb, o, minf(1.4, pa.distance_to(pb)), 2.0, 0.8, maxi(lod, 1), Parts.RED)
+		Parts.merlons(m, pa, pb, o, minf(1.4, pa.distance_to(pb)), 2.0, 0.8, maxi(lod, 1), RED)
 	if corner:
-		Parts.chhatri(m, c + Vector3(0, top, 0), 3.8, 8.5, lod, Parts.RED, Parts.RED_LIGHT, 8, true)
-
-
-## A gate of the fort: the iwan between two octagonal towers with chhatris, the gallery of small white domes, two
-## pinnacles and the flag. Built in a frame whose -z is the outward normal and x runs along the wall.
-static func _gate(m: KitMesh, g: Dictionary, lod: int) -> void:
-	var s: float = g.scale
-	var out: Vector2 = g.out
-	var at: Vector2 = g.at
-	var yaw := atan2(-out.x, -out.y)
-	m.push(Transform3D(Basis(Vector3.UP, yaw), Vector3(at.x, float(g.y), at.y) + Vector3(out.x, 0, out.y) * 2.0))
-	var H: float = float(g.h) + 1.0
-	var W := 30.0 * s
-	var D := 22.0 * s
-	var red := Parts.RED
-	# the gate block with the passage through it (a pointed arch) and its foot
-	var passage := Parts.pointed_arch(7.0 * s, 8.0 * s, 4.0 * s, 8 if lod <= 1 else 4)
-	var was := m.collide
-	m.collide = false
-	m.push(Transform3D(Basis.IDENTITY, Vector3(0, -0.6, -D * 0.5)))
-	m.extrude(Parts.wall_with_opening(W, H + 0.6, passage), D, red)
-	m.pop()
-	m.collide = was
-	for xs in [-1.0, 1.0]:
-		m.solid(Vector3(xs * (W * 0.25 + 1.75 * s), H * 0.5, 0), Vector3(W * 0.5 - 3.5 * s, H, D))
-	m.solid(Vector3(0, (H + 12.0 * s) * 0.5, 0), Vector3(7.0 * s, H - 12.0 * s, D))
-	if lod <= 2:
-		# the iwan: a tall recessed pointed arch round the passage, with a white marble edge
-		m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, -D * 0.5)))
-		Parts.blind_arch(m, 0.0, 0.0, 13.0 * s, 14.0 * s, 6.5 * s, mini(lod, 1), Parts.MARBLE_SHADE, Parts.RED_DARK, 0.25)
-		m.pop()
-		m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, -D * 0.5 - 0.06)))
-		m.extrude(passage, 0.02, Color("#2a1f1a"), true)
-		m.pop()
-	if lod <= 1:
-		# merlons along the front top edge between the towers
-		Parts.merlons(m, Vector3(-W * 0.5 + 6.0 * s, H, -D * 0.5 + 0.6), Vector3(W * 0.5 - 6.0 * s, H, -D * 0.5 + 0.6), Vector3(0, 0, -1), 1.3, 1.9, 0.8, lod, red)
-	# the two octagonal towers, standing forward of the face, each crowned with a chhatri
-	var tr := 6.2 * s
-	var th := H + 4.0 * s
-	for xs in [-1.0, 1.0]:
-		var tc := Vector3(xs * (W * 0.5 - tr * 0.55), 0, -D * 0.5 - tr * 0.35)
-		m.ngon(tc + Vector3(0, -0.6, 0), tr, 8, 0.0, 3.6, Parts.RED_DARK, PI / 8.0)
-		m.ngon(tc + Vector3(0, -0.6, 0), tr * 0.97, 8, 3.6, th + 0.6, red, PI / 8.0)
-		if m.collide:
-			m.solid(tc + Vector3(0, th * 0.5, 0), Vector3(tr * 1.6, th, tr * 1.6))
-		if lod <= 1:
-			for f in [0.45, 0.8]:
-				m.ngon(tc + Vector3(0, th * f, 0), tr * 1.02, 8, 0.0, 0.5, Parts.RED_LIGHT, PI / 8.0)
-			for k in 3:
-				# blind arches on the three outward faces of the octagon
-				var a := -PI * 0.5 + (k - 1) * PI / 4.0
-				var fb := Basis(Vector3.UP, -a - PI * 0.5)
-				var fp := tc + Vector3(cos(a), 0, sin(a)) * tr * 0.92
-				m.push(Transform3D(fb, fp + Vector3(0, th * 0.55, 0)))
-				Parts.blind_arch(m, 0.0, 0.0, 2.6 * s, 3.4 * s, 1.6 * s, lod, Parts.RED_LIGHT, Parts.RED_DARK, 0.12)
-				m.pop()
-		Parts.chhatri(m, tc + Vector3(0, th, 0), 4.8 * s, 10.0 * s, lod, red, Parts.RED_LIGHT, 8, true)
-	# the gallery of small white domed chhatris over the iwan, the two pinnacles and the flag
-	var gy := H
-	m.box(Vector3(0, gy + 1.3 * s, -D * 0.5 + 2.4 * s), Vector3(15.0 * s, 2.6 * s, 4.0 * s), red)
-	var count := 7 if lod <= 1 else (4 if lod == 2 else 0)
-	for k in count:
-		var x := -6.6 * s + 13.2 * s * k / float(count - 1)
-		Parts.chhatri(m, Vector3(x, gy + 2.6 * s, -D * 0.5 + 2.4 * s), 1.15 * s, 4.4 * s, maxi(lod, 1), Parts.RED_LIGHT, Parts.MARBLE, 4, true)
-	for xs in ([-1.0, 1.0] if lod <= 2 else []):
-		var pc := Vector3(xs * 8.4 * s, gy, -D * 0.5 + 2.0 * s)
-		m.cyl(pc, 0.7 * s, 8.5 * s, Parts.seg(lod, 12), Parts.MARBLE_SHADE, 0.75)
-		Parts.onion_dome(m, pc + Vector3(0, 8.5 * s, 0), 0.75 * s, 1.6 * s, maxi(lod, 1), Parts.MARBLE)
-	if g.name.contains("Lahori"):
-		Parts.flag(m, Vector3(0, gy + 2.6 * s, -D * 0.5 + 5.5 * s), 13.0, 4.5, lod, PI * 0.5)
-	m.pop()
+		Parts.chhatri(m, c + Vector3(0, top, 0), 3.8, 8.5, lod, RED, RED_LIGHT, 8, true)
 
 
 ## A building of the fort round a gate (the barbican, a guard room): its footprint in the fort's stone to its height,
@@ -438,10 +417,13 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 			m.prism(poly, y0, foot, LODGE_DARK, Color(0, 0, 0, 0), false)
 		m.prism(poly, foot, top, LODGE, LODGE_LIGHT.darkened(0.12))
 	elif lod <= 1:
-		m.prism(poly, y0, foot, Parts.RED_DARK, Color(0, 0, 0, 0), false)
-		m.prism(poly, foot, top, Parts.RED, Parts.RED_LIGHT.darkened(0.12))
+		# (the face's contact grime from the ground, not from the dark foot's top: red_fort_barbican.gd)
+		m._foot = (m.xf * Vector3(0, float(b.base), 0)).y
+		m.prism(poly, y0, foot, RED_DARK, Color(0, 0, 0, 0), false)
+		m.prism(poly, foot, top, RED, RED_LIGHT.darkened(0.12))
+		m._foot = NAN
 	else:
-		m.prism(poly, y0, top, Parts.RED, Parts.RED_LIGHT.darkened(0.12))
+		m.prism(poly, y0, top, RED, RED_LIGHT.darkened(0.12))
 	if lod >= 3:
 		return
 	var area := KitMesh._area(poly)
@@ -459,13 +441,13 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 			# a low parapet with small kanguras over a chhajja band
 			Parts.merlons(m, Vector3(a2.x, top, a2.y) - o * 0.2, Vector3(b2.x, top, b2.y) - o * 0.2, o, 0.7, 0.9, 0.3, lod, LODGE)
 		else:
-			Parts.merlons(m, Vector3(a2.x, top, a2.y) - o * 0.45, Vector3(b2.x, top, b2.y) - o * 0.45, o, 1.4, 2.0, 0.8, lod, Parts.RED)
+			Parts.merlons(m, Vector3(a2.x, top, a2.y) - o * 0.45, Vector3(b2.x, top, b2.y) - o * 0.45, o, 1.4, 2.0, 0.8, lod, RED)
 		if lod <= 1:
 			var yaw := atan2(-d.y, d.x)
 			if lodge:
 				m.box(Vector3((a2.x + b2.x) * 0.5, top - 1.0, (a2.y + b2.y) * 0.5) + o * 0.3, Vector3(len, 0.22, 0.6), LODGE_LIGHT, yaw, false, false)
 			else:
-				m.box(Vector3((a2.x + b2.x) * 0.5, top - 4.0, (a2.y + b2.y) * 0.5) + o * 0.12, Vector3(len, 0.4, 0.3), Parts.RED_LIGHT, yaw, false, false)
+				m.box(Vector3((a2.x + b2.x) * 0.5, top - 4.0, (a2.y + b2.y) * 0.5) + o * 0.12, Vector3(len, 0.4, 0.3), RED_LIGHT, yaw, false, false)
 		if lodge:
 			if lod == 0 and len > 4.0:
 				var lb := Basis(Vector3.UP, atan2(-d.y, d.x))
@@ -521,7 +503,7 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 				var t := (i + 0.5) / float(n)
 				var p := a2.lerp(b2, t)
 				m.push(Transform3D(basis, Vector3(p.x, top - 8.0, p.y)))
-				Parts.blind_arch(m, 0.0, 0.0, 2.4, 2.4, 1.4, lod, Parts.RED_LIGHT, Parts.RED_DARK, 0.08)
+				Parts.blind_arch(m, 0.0, 0.0, 2.4, 2.4, 1.4, lod, RED_LIGHT, RED_DARK, 0.08)
 				m.pop()
 
 
@@ -529,6 +511,7 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 static func _lightest(m: KitMesh) -> String:
 	var best := m.part
 	for n: String in m.part_names():
-		if m.count(n) < m.count(best):
+		# (never a gate's part: its box places the gate's floodlights, P2-311 round 2)
+		if not n.begins_with("gate") and (best.begins_with("gate") or m.count(n) < m.count(best)):
 			best = n
 	return best

@@ -171,7 +171,14 @@ const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
 ## the pixel's footprint so the lines are soft up close and their mean far off. The recipe draws no joints of its own
 ## (two grids never lined up: a double grid at 1 m, P2-083 step 2), and the shader's own stone pieces are off. India
 ## Gate: 0.95 m courses of blocks 1.9 m long (area sheet, board photos C11 to C20), kept clean (wear 0.15).
-const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15}}
+## The Red Fort (P2-311 round 2, the critic: "one saturated orange, no soot, damp, lime or stains"; dotted joints at
+## 2 m and fine stripes on the bastions): its red sandstone in 0.5 m courses of 1.4 m blocks (the shader's red courses),
+## worn as the old city wears (wear 0.85: chipped arrises and dirty joints), runs from the merlons and string courses
+## down the faces (`age` z) and the city's grime film in patches, heavier low down and in the damp of the moat (`age` w).
+## Its second tone a neutral, slightly rosy grey (the library's warm buff pushed the red toward orange). Its trims and
+## lodges keep LANDMARK_LODGE's plain dressed stone.
+const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15},
+	"red_fort": {"courses": [0.5, 1.4, 0.018, 0.0], "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.7], "tone2": Color("#e2d6d2")}}
 ## A landmark whose walls are painted render, with its own wear (P2-298): [library id, surface options]. The Jain Lal
 ## Mandir (blueprint golden M6, Street View 02: red-painted walls on a red plinth; its kit_stone blocks read as a flat
 ## repeated block texture at 2 m): painted plaster, worn (patches of newer paint, chips), grime at its foot (contact by

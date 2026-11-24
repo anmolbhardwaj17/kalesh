@@ -85,6 +85,9 @@ export interface KitInput {
   axis: { deg: number; lengthM: number; widthM: number; c: XZ } | null;
   pad: { ring: XZ[]; level: number } | null;
   walls: KitWallRun[];
+  /** A fort's dry moat (moat.ts, P2-311 round 2): the band's rings (x, ground y at the bank's top, z; m from the
+   * landmark's foot), the depth of its bed under that ground and its width (m). The recipe builds its retaining wall. */
+  moat?: { rings: [number, number, number][][]; depthM: number; widthM: number };
   /** The gates of a fort (parts tagged historic=city_gate, and gate landmarks inside its zone). */
   gates: KitPart[];
   /** A fort's buildings near its gates (the barbican, the guard rooms): built as rampart blocks in its stone. */
@@ -254,6 +257,11 @@ function wallSide(c: P2, p: Pick<Placement, 'x' | 'z' | 'walls'>): { outside: bo
   return { outside: Math.hypot(c.x - p.x, c.z - p.z) > Math.hypot(foot.x - p.x, foot.z - p.z), distM: best };
 }
 const WALL_PIECE_M = 20;
+/** The ground outside a moat is read this far past its width (m), outward from the wall; the moat is looked for this
+ * far out from the wall line (past the wall's foot, 4 m out, and the bank). */
+const MOAT_REACH_M = 4;
+const MOAT_PROBE_M = 6;
+const MOAT_SLOPE_M = 1.5;
 
 /** How far out from a temple's side the street is looked for (m). */
 const TEMPLE_STREET_M = 45;
@@ -393,6 +401,7 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
       axis: ax ? { deg: r2(ax.axisDeg), lengthM: r2(ax.lengthM), widthM: r2(ax.widthM), c: loc(ax.centre) } : null,
       pad: p.pad ? { ring: ring(p.pad.ring), level: r2(p.pad.level - y0) } : null,
       walls: wallRuns(p, ground, y0),
+      ...(p.moat ? { moat: { rings: p.moat.rings.map((r) => r.map((q): [number, number, number] => [r2(q.x - p.x), r2(ground(q.x, q.z) - y0), r2(q.z - p.z)])), depthM: p.moat.depthM, widthM: p.moat.widthM } } : {}),
       gates,
       blocks,
       sectors,
@@ -405,8 +414,33 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
 }
 
 /** A fort's wall line as runs on the solved ground: the 20 m pieces of the massing, a run ends where a road passes. */
-export function wallRuns(p: Pick<Placement, 'walls' | 'x' | 'z'>, ground: (x: number, z: number) => number, y0: number): KitWallRun[] {
+export function wallRuns(p: Pick<Placement, 'walls' | 'x' | 'z'> & { moat?: Placement['moat'] }, ground: (x: number, z: number) => number, y0: number): KitWallRun[] {
   const runs: KitWallRun[] = [];
+  // a wall that rises out of the moat's bed (moat.ts): the moat lies past its foot (probed MOAT_PROBE_M out), the wall
+  // stands on the bed there and its height over the ground outside the moat (read MOAT_REACH_M past the band's width)
+  // gets the drop to the bed added, so its crest runs on level with the wall beside it
+  const moat = p.moat ?? null;
+  const centre = { x: p.x, z: p.z };
+  const inMoat = (q: P2): boolean => !!moat && moat.rings.some((r) => pointInRing(q, r));
+  const foot = (q: P2, o: P2, gq: number): { y: number; drop: number } => {
+    if (!moat) return { y: gq, drop: 0 };
+    const pr = { x: q.x + o.x * MOAT_PROBE_M, z: q.z + o.z * MOAT_PROBE_M };
+    if (!inMoat(pr)) return { y: gq, drop: 0 };
+    // (the middle of a few points out on the bed: one may still be on the step down from the wall's footing, one in
+    // the drain that runs along the moat's floor)
+    const beds: number[] = [];
+    for (const d of [MOAT_PROBE_M, MOAT_PROBE_M + 3, MOAT_PROBE_M + 6]) {
+      const gb = ground(q.x + o.x * d, q.z + o.z * d);
+      if (Number.isFinite(gb) && inMoat({ x: q.x + o.x * d, z: q.z + o.z * d })) beds.push(gb);
+    }
+    beds.sort((u, v) => u - v);
+    const bed = Math.min(gq, beds.length ? (beds[Math.floor(beds.length / 2)] as number) : gq);
+    const ref = ground(q.x + o.x * (moat.widthM + MOAT_REACH_M), q.z + o.z * (moat.widthM + MOAT_REACH_M));
+    const y = Number.isFinite(bed) ? bed : gq;
+    // (the ground outside may rise or fall a little, never by more than MOAT_SLOPE_M: a probe that lands in the moat
+    // again or on a bank reads the moat's own depth)
+    return { y, drop: Number.isFinite(ref) ? Math.max(moat.depthM - MOAT_SLOPE_M, Math.min(moat.depthM + MOAT_SLOPE_M, ref - y)) : moat.depthM };
+  };
   for (const w of p.walls) {
     const n = w.pts.length;
     let cur: KitWallRun | null = null;
@@ -433,10 +467,14 @@ export function wallRuns(p: Pick<Placement, 'walls' | 'x' | 'z'>, ground: (x: nu
           close();
           continue;
         }
-        const c: KitWallRun = cur ?? { pts: [[r2(s.x - p.x), r2(gs - y0), r2(s.z - p.z)]], h: [r2(ha + (hb - ha) * t0)] };
+        let o = { x: (e.z - s.z) / (len / steps || 1), z: -(e.x - s.x) / (len / steps || 1) };
+        if (o.x * ((s.x + e.x) / 2 - centre.x) + o.z * ((s.z + e.z) / 2 - centre.z) < 0) o = { x: -o.x, z: -o.z };
+        const fs = foot(s, o, gs);
+        const fe = foot(e, o, ge);
+        const c: KitWallRun = cur ?? { pts: [[r2(s.x - p.x), r2(fs.y - y0), r2(s.z - p.z)]], h: [r2(ha + (hb - ha) * t0 + fs.drop)] };
         cur = c;
-        c.pts.push([r2(e.x - p.x), r2(ge - y0), r2(e.z - p.z)]);
-        c.h.push(r2(ha + (hb - ha) * t1));
+        c.pts.push([r2(e.x - p.x), r2(fe.y - y0), r2(e.z - p.z)]);
+        c.h.push(r2(ha + (hb - ha) * t1 + fe.drop));
       }
     }
     close();

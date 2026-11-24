@@ -22,6 +22,7 @@ import type { PathD, PathsD } from 'clipper2-ts';
 import { boxOf, boxesMeet, pointInRing, polylineLength, ringArea, ringCentroid } from '../geom.ts';
 import type { Box2, P2 } from '../geom.ts';
 import { bearingVector } from './orient.ts';
+import { MOAT_PART_MAX_M2, layMoat, moatAlongWalls, moatOutsideRing, moatSpec } from './moat.ts';
 import type { Entry, Tier } from './types.ts';
 
 export type Mode = 'structure' | 'site' | 'point';
@@ -182,6 +183,8 @@ export interface Placement {
   zone: { ring: P2[]; clearM: number; areaM2: number; from: 'pad_and_clear_ring' | 'site' | 'radius' } | null;
   /** Wall lines of the stand-in massing (a fort's outline): block metres, with the height at each point. */
   walls: { pts: P2[]; heights: number[]; closed: boolean; source: string }[];
+  /** A fort's dry moat along its drawn walls (moat.ts): the band's rings, block metres, its depth and width (m). */
+  moat: { rings: P2[][]; depthM: number; widthM: number } | null;
   surroundings: Surround[];
   /** Road faces under the footprint (m2): a map repair issue when not 0. */
   roadUnderFootprintM2: number;
@@ -518,6 +521,7 @@ export function placeLandmarks(input: PlaceInput): PlaceResult {
     let body: P2[][] = [];
     const walls: Placement['walls'] = [];
     const partIds: string[] = [];
+    let moat: Placement['moat'] = null;
     let replaced = 0;
     let parts = 0;
     let roadUnder = 0;
@@ -635,9 +639,20 @@ export function placeLandmarks(input: PlaceInput): PlaceResult {
           const nearRing = outers(inflate([toPath(fpRing)], 8), 1)[0] ?? fpRing;
           const drawn = lineIndex.near(box, 8).filter((l) => /wall/.test(l.kind) && l.pts.every((q) => pointInRing(q, nearRing))).sort((p, q) => (p.id < q.id ? -1 : 1));
           const drawnM = drawn.reduce((sum, l) => sum + polylineLength(l.pts as P2[]), 0);
+          const spec = moatSpec(e.extent);
           if (drawnM >= 0.3 * perimeter) {
             for (const l of drawn) walls.push({ pts: l.pts.map((q) => ({ x: q.x, z: q.z })), heights: l.pts.map(heightAt), closed: false, source: `OSM ${l.id} (barrier=${l.kind}), ${frontH} m at the front, ${backH} m at the back` });
             flags.push('walls_from_osm_lines');
+            if (spec) {
+              // the dry moat along the drawn wall's high front (moat.ts, P2-311 round 2)
+              const mbox = { minX: box.minX - spec.widthM, maxX: box.maxX + spec.widthM, minZ: box.minZ - spec.widthM, maxZ: box.maxZ + spec.widthM };
+              const own = partIds.map((id) => fpIndex.near(mbox).find((q) => q.f.id === id)?.f.ring).filter((r): r is readonly P2[] => !!r && areaOf(r) <= MOAT_PART_MAX_M2);
+              const cut = moatAlongWalls(walls, c, frontH, backH, spec, { roads: roadsNear(mbox, 4), water: waterIndex.near(mbox, 2).map((w) => toPath(w.ring)), parts: own, pads: padsSoFar });
+              const laid = layMoat(e.id, walls, cut, spec, frontH, backH, String(e.extent?.['moat_source'] ?? 'extent'), e.footprint?.ref ?? '');
+              ground.push(...laid.ground);
+              surroundings.push(...laid.surroundings);
+              moat = laid.moat;
+            }
           } else {
             walls.push({ pts: fpRing, heights: fpRing.map(heightAt), closed: true, source: `the outline of ${e.footprint?.ref} (${e.kind}): a fort's outline is its wall` });
             const rds = roadsNear(box, 4);
@@ -646,33 +661,14 @@ export function placeLandmarks(input: PlaceInput): PlaceResult {
             }
             surroundings.push({ kind: 'wall', source: 'rule', ref: e.footprint?.ref ?? '', size: r1(perimeter), note: `a fort's outline is its wall: ${frontH} m at the front, ${backH} m at the back` });
           }
-          // a moat band outside the wall, where an edit gives its width with evidence
+          // a moat band outside the outline wall, where an edit gives its width with evidence (moat.ts moatOutsideRing)
           const mw = Number(e.extent?.['moat_width_m'] ?? 0);
-          if (mw > 0) {
+          if (mw > 0 && !flags.includes('walls_from_osm_lines')) {
             const gap = Number(e.extent?.['moat_gap_m'] ?? 6);
-            let band = minus(inflate([toPath(fpRing)], gap + mw), inflate([toPath(fpRing)], gap));
-            // only on the front half (the river side of a river fort has no moat)
-            if (front) {
-              const far2 = Math.hypot(box.maxX - box.minX, box.maxZ - box.minZ) * 2;
-              const side = { x: -front.z, z: front.x };
-              const back: P2[] = [
-                { x: c.x + side.x * far2, z: c.z + side.z * far2 }, { x: c.x - side.x * far2, z: c.z - side.z * far2 },
-                { x: c.x - side.x * far2 - front.x * far2, z: c.z - side.z * far2 - front.z * far2 }, { x: c.x + side.x * far2 - front.x * far2, z: c.z + side.z * far2 - front.z * far2 },
-              ];
-              band = minus(band, [toPath(back)]);
-            }
             const mbox = { minX: box.minX - gap - mw, maxX: box.maxX + gap + mw, minZ: box.minZ - gap - mw, maxZ: box.maxZ + gap + mw };
-            const rds = roadsNear(mbox, 4);
-            if (rds.length) band = minus(band, inflate(unite(rds), 1.5));
-            const wet = waterIndex.near(mbox, 2).map((w) => toPath(w.ring));
-            if (wet.length) band = minus(band, inflate(wet, 0.5));
-            let size = 0;
-            for (const ring of outers(band, 30)) {
-              // no moat under a building that stays
-              ground.push({ landmark: e.id, cls: 'moat', ring, depth: Number(e.extent?.['moat_depth_m'] ?? 3), material: 'moat' });
-              size += areaOf(ring);
-            }
-            if (size > 0) surroundings.push({ kind: 'moat', source: 'rule', ref: e.footprint?.ref ?? '', size: r1(size), note: `a band ${mw} m wide, ${gap} m outside the wall, on the front half (edit: ${String(e.extent?.['moat_source'] ?? 'extent')})` });
+            const out = moatOutsideRing(e.id, fpRing, c, front, mw, gap, Number(e.extent?.['moat_depth_m'] ?? 3), roadsNear(mbox, 4), waterIndex.near(mbox, 2).map((w) => toPath(w.ring)), String(e.extent?.['moat_source'] ?? 'extent'), e.footprint?.ref ?? '');
+            ground.push(...out.ground);
+            surroundings.push(...out.surroundings);
           }
         }
         // a fort precinct's paved grounds meet the road at a kerb, never flush (P2-275, the Lahori Gate approach)
@@ -725,7 +721,7 @@ export function placeLandmarks(input: PlaceInput): PlaceResult {
       shape: /\b(arch|gate|darwaza)\b/i.test(`${e.type} ${e.kind.replace(/[=_]/g, ' ')} ${e.name.en}`) ? 'gate' : 'block',
       material: /historic=(castle|fort)/.test(e.kind) || e.area?.archetype === 'heritage_fort_precinct' ? 'landmark_red' : 'landmark',
       underground: !!e.underground, worship: !!e.worship, area: e.area ? { id: e.area.id, archetype: e.area.archetype } : null, style,
-      footprint: fpRing ? fpRing.map((p) => ({ x: r3(p.x), z: r3(p.z) })) : null, body, pad, padWhy, zone, walls, surroundings, roadUnderFootprintM2: roadUnder, replaced, parts, partIds,
+      footprint: fpRing ? fpRing.map((p) => ({ x: r3(p.x), z: r3(p.z) })) : null, body, pad, padWhy, zone, walls, moat, surroundings, roadUnderFootprintM2: roadUnder, replaced, parts, partIds,
       lod: lodSlots(e.tier, input.budgets, hasMassing), flags: flags.sort(),
     });
   }

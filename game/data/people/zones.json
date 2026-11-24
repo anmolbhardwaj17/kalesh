@@ -396,7 +396,7 @@
     },
     {
      "id": "fort_edge",
-     "what": "the forecourt's west edge, round the parked cars",
+     "what": "the forecourt's west edge, round the parked cars and outside the barricade line (P2-311)",
      "pts_km": [
       [
        0.7265,
@@ -407,11 +407,11 @@
        4.765
       ],
       [
-       0.736,
-       4.772
+       0.7305,
+       4.7745
       ],
       [
-       0.7365,
+       0.7305,
        4.787
       ],
       [
@@ -466,11 +466,15 @@
     },
     {
      "id": "fore_b",
-     "what": "across the forecourt to Lahori Gate, south line",
+     "what": "across the forecourt to Lahori Gate, south line, in through the barricade line's one opening (P2-311)",
      "pts_km": [
       [
-       0.73,
-       4.765
+       0.7345,
+       4.7748
+      ],
+      [
+       0.745,
+       4.7685
       ],
       [
        0.76,
@@ -1186,10 +1190,10 @@
     },
     {
      "id": "guard_fore_a",
-     "what": "a guard at the forecourt edge",
+     "what": "a guard at the one opening of the barricade line, inside it (P2-311)",
      "at_km": [
-      0.7385,
-      4.781
+      0.7342,
+      4.7762
      ],
      "face_km": [
       0.72,

@@ -1,0 +1,87 @@
+// A fort's dry moat along its drawn walls (P2-311 round 2, moat.ts): the band runs on the high front only, from
+// just inside the wall line out to its width, keeps clear of roads and the fort's own buildings, and its bed is
+// inset from the band's edge; the wall's registry height is from the bed, so over the ground outside it stands less
+// the depth on the front and its own height at the back.
+import { describe, expect, it } from 'vitest';
+import type { PathsD } from 'clipper2-ts';
+import { pointInRing, ringArea } from '../geom';
+import type { P2 } from '../geom';
+import { MOAT_BANK_M, MOAT_BED_FROM_WALL_M, MOAT_INSIDE_M, moatAlongWalls, moatSpec, visibleHeight } from './moat';
+
+const path = (r: P2[]): PathsD => [r.map((p) => ({ x: p.x, y: p.z }))];
+const inAny = (p: P2, rings: P2[][]): boolean => rings.some((r) => pointInRing(p, r));
+
+// a square fort 200 m across round (0, 0); x east, z south: its front (33 m) is the west wall, its back (18 m) the east
+const W = 100;
+const wallPts: P2[] = [{ x: -W, z: -W }, { x: -W, z: W }, { x: W, z: W }, { x: W, z: -W }, { x: -W, z: -W }];
+const heightAt = (p: P2): number => (p.x < 0 ? 33 : 18);
+const walls = [{ pts: wallPts, heights: wallPts.map(heightAt) }];
+const spec = { widthM: 22, depthM: 12 };
+const none = { roads: [] as PathsD, water: [] as PathsD, parts: [] as P2[][], pads: [] as PathsD };
+
+describe('a fort moat along its walls', () => {
+  it('reads its width and depth from the registry extent, none without both', () => {
+    expect(moatSpec({ moat_width_m: 22, moat_depth_m: 12 })).toEqual(spec);
+    expect(moatSpec({ moat_width_m: 22 })).toBeNull();
+    expect(moatSpec(null)).toBeNull();
+  });
+
+  it('runs on the high front only, from inside the wall line out to its width', () => {
+    const cut = moatAlongWalls(walls, { x: 0, z: 0 }, 33, 18, spec, none);
+    expect(cut.rings.length).toBe(1);
+    // the west wall: the band holds the line itself, a point under the wall's body and the point 21 m out
+    expect(inAny({ x: -W, z: 0 }, cut.rings)).toBe(true);
+    expect(inAny({ x: -W + MOAT_INSIDE_M - 0.3, z: 0 }, cut.rings)).toBe(true);
+    expect(inAny({ x: -W - 21, z: 0 }, cut.rings)).toBe(true);
+    // not past its width, not inside the fort past the wall's body, not on the low back (east, 18 m)
+    expect(inAny({ x: -W - 23, z: 0 }, cut.rings)).toBe(false);
+    expect(inAny({ x: -W + MOAT_INSIDE_M + 0.5, z: 0 }, cut.rings)).toBe(false);
+    expect(inAny({ x: W + 10, z: 0 }, cut.rings)).toBe(false);
+    // the bed: inset from the band's edge by the bank
+    expect(inAny({ x: -W - 21, z: 0 }, cut.beds)).toBe(false);
+    expect(inAny({ x: -W - 22 + MOAT_BANK_M + 0.3, z: 0 }, cut.beds)).toBe(true);
+    // the bed keeps off the wall's footing, the step down stays under the wall's foot (4 m out)
+    expect(inAny({ x: -W - MOAT_BED_FROM_WALL_M + 0.3, z: 0 }, cut.beds)).toBe(false);
+    expect(inAny({ x: -W - 4, z: 0 }, cut.beds)).toBe(true);
+    // the bed keeps off the wall's footing, the step down stays under the wall's foot (4 m out)
+    expect(inAny({ x: -W - MOAT_BED_FROM_WALL_M + 0.3, z: 0 }, cut.beds)).toBe(false);
+    expect(inAny({ x: -W - 4, z: 0 }, cut.beds)).toBe(true);
+    for (const b of cut.beds) for (const p of b) expect(inAny(p, cut.rings)).toBe(true);
+  });
+
+  it('keeps clear of a road and the fort building on its causeway', () => {
+    const road: P2[] = [{ x: -140, z: -50 }, { x: -90, z: -50 }, { x: -90, z: -44 }, { x: -140, z: -44 }];
+    const barbican: P2[] = [{ x: -160, z: 10 }, { x: -98, z: 10 }, { x: -98, z: 60 }, { x: -160, z: 60 }];
+    const cut = moatAlongWalls(walls, { x: 0, z: 0 }, 33, 18, spec, { ...none, roads: path(road), parts: [barbican] });
+    expect(inAny({ x: -110, z: -47 }, cut.rings)).toBe(false);
+    expect(inAny({ x: -110, z: 35 }, cut.rings)).toBe(false);
+    expect(inAny({ x: -110, z: 9.5 }, cut.rings)).toBe(false);
+    expect(inAny({ x: -110, z: 0 }, cut.rings)).toBe(true);
+    expect(inAny({ x: -110, z: 80 }, cut.rings)).toBe(true);
+    for (const r of cut.rings) expect(Math.abs(ringArea(r))).toBeGreaterThan(30);
+  });
+
+  it('leaves out a sliver between the wall and a path at its foot, a ditch beyond the path, an inner wall and a barbican loop', () => {
+    // a path 4 m wide along the west wall's foot, 4.6 m out, from z 20 to z 100: no moat on that stretch at all
+    const pathRing: P2[] = [{ x: -W - 6.6, z: 20 }, { x: -W - 2.6, z: 20 }, { x: -W - 2.6, z: 100 }, { x: -W - 6.6, z: 100 }];
+    // an inner wall 30 m in, and the loop of a barbican in front of the west wall
+    const inner = { pts: [{ x: -W + 30, z: -60 }, { x: -W + 30, z: -20 }], heights: [33, 33] };
+    const loopPts: P2[] = [{ x: -W, z: -40 }, { x: -W - 50, z: -40 }, { x: -W - 50, z: -10 }, { x: -W, z: -10 }];
+    const loop = { pts: loopPts, heights: loopPts.map(() => 33) };
+    const cut = moatAlongWalls([...walls, inner, loop], { x: 0, z: 0 }, 33, 18, spec, { ...none, roads: path(pathRing), parts: [loopPts] });
+    expect(inAny({ x: -W - 1, z: 60 }, cut.rings)).toBe(false);
+    expect(inAny({ x: -W - 15, z: 60 }, cut.rings)).toBe(false);
+    expect(inAny({ x: -W + 29, z: -40 }, cut.rings)).toBe(false);
+    expect(inAny({ x: -W - 30, z: -25 }, cut.rings)).toBe(false);
+    expect(inAny({ x: -W - 10, z: -70 }, cut.rings)).toBe(true);
+  });
+
+  it('the wall over the ground outside: 33 m from the bed is 21 m at the front, the back keeps its 18 m', () => {
+    expect(visibleHeight(33, 33, 18, 12)).toBe(21);
+    expect(visibleHeight(18, 33, 18, 12)).toBe(18);
+    // the flanks blend: never higher than the front's crest over the ground nor lower than the back
+    const mid = visibleHeight(25.5, 33, 18, 12);
+    expect(mid).toBeGreaterThanOrEqual(18);
+    expect(mid).toBeLessThanOrEqual(21);
+  });
+});
