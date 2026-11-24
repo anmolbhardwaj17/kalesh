@@ -2560,3 +2560,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 21:51 replan RP-64 from note mmwuwisi5: applied: Planner told: body sources (code or imported parts), intake path, quality gate with fallback task
 - 2026-11-24 21:51 mentor message mmwuwisi5 handled (triage direction): Yes. The platform takes a body from code or from a model file split into the same parts (a bought game-ready model, or an AI 3D model from your photos). If the code body is under 7.0 after 2 rounds, we switch to a model; chassis, damage and mods work the same either way.
 - 2026-11-24 21:53 added 1 tasks: P2-322
+- 2026-11-24 21:53 replan RP-65 from note mmwuwlcch: applied: Added P2-322 lead model diagnosis and fix
+- 2026-11-24 21:53 mentor message mmwuwlcch handled (triage direction): Likely causes: Tripo bakes light into the texture and our lighting lights it again; texture compression blurs it; animations made for another body bend their shoulders and arms oddly. P2-322 puts each lead side by side with the Tripo look and fixes the causes; the same lessons guard the car bodies.
