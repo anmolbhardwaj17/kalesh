@@ -1885,3 +1885,8 @@ By: orchestrator.
 Decision: the pause menu (Esc or P) has a time of day row with five presets (dawn 06:00, morning 09:00, afternoon 14:00, evening 18:30, night 22:00) and L steps through them in play. A pick sets the day clock to the hour and pins it there (the clock stands still until another pick or a --time run), so the owner can look round at that light. The menu holds the sim while open. It is an autoload in every build, not a debug feature.
 Why: owner note mmwut76xz asked for 3 or 4 time options in the play build; a clock that kept running from the picked hour would drift out of the chosen look in a few minutes (one game hour every two minutes).
 By: builder.
+
+- 2026-11-24 The owner judges the car body; the switch to an imported model is his call.
+Decision: replaces the automatic gate in "Body sources and fallback": the critic still scores each car body, but a score under 7.0 never switches the source by itself. After 2 rounds under 7.0 the code body merges as a stand-in and a red notice with shots asks the owner to keep it or switch; P2-344 starts only on his yes. Car tasks run in their own lane in plan order (P2-324 next).
+Why: owner 2026-11-24 (mmwuxdafy): "I feel I should decide if the car looks good and all rather than the score given by that person. They can give the score and all, that's okay, but if we want to switch to an imported model, that should be decision on me." and (mmwuxd7rm): "we can run a different agent just to build the cars, whatever plan we have. Build in that order."
+By: orchestrator.
