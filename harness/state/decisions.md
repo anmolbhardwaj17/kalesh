@@ -223,3 +223,6 @@ Decision: the car builder runs only its own car tests and the replay fixture, no
 Why: Anmol 2026-11-25 asked why car tasks take 40 to 90 minutes; quick is 13 minutes and a verifier 15 to 20, and car logic acceptance is numbers a rerun proves. The checkpoint catches breakage of the old vehicles within a few tasks; the replay fixture catches it at once.
 
 - 2026-11-24 P2-325: the suspension per axle in the V2 vehicle.
+
+## 2026-11-25 P2-326 ladder_suv Ackermann 0.5
+Decision: ladder_suv ackermann 0.5 (was 0.8). Why: 0.8 turned the inner wheel 7.8 degrees more than the outer at full lock; a real road car is 2 to 6 degrees, 0.5 gives 4.5, the turning circle is unchanged. By: builder P2-326.
