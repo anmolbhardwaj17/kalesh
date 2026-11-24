@@ -62,7 +62,9 @@ describe('props build (pure)', () => {
     // [face, the width in metres its picture (or one panel of it) covers, the px across that width]
     const real = { 'sign_post_face.png': [0.6, 512], 'electric_pole_posters.png': [0.24, 256], 'electric_box_face.png': [0.2, 256],
       'dustbin_labels.png': [0.3, 512], 'tea_stall_board.png': [1.0, 1024], 'stall_tarp_goods.png': [0.5, 512], 'police_booth_face.png': [1.48, 1024], 'bus_stop_face.png': [2.2, 2048],
-      'billboard_flex.png': [4.1, 2112] };
+      'billboard_flex.png': [4.1, 2112],
+      // (P2-348) the kiosk's stock: a box front of 128 px over about 0.15 m
+      'kiosk_stock.png': [0.15, 128] };
     for (const [name, make] of Object.entries(STREET_FACES)) {
       expect(FACES[name], name).toBe(make);
       const svg = make();

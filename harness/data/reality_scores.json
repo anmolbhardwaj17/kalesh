@@ -2494,12 +2494,12 @@
     },
     {
       "id": "cc_kiosk_sandstone",
-      "task": "P2-313",
+      "task": "P2-348",
       "date": "2026-11-24",
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "78d8a9db",
+      "commit": "bc2c285f",
       "sheet": "harness/reports/reality/cc_kiosk_sandstone.jpg",
       "refs": [
         "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
@@ -2507,20 +2507,20 @@
       ],
       "scores": {
         "shape": 7,
-        "size": 7.5,
-        "material": 6.5,
-        "wear": 6,
-        "detail": 6.5,
-        "mounting": 7.5,
-        "light": 6.5,
-        "game": 7
+        "size": 7,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
       },
-      "average": 6.81,
+      "average": 7.06,
       "meets": false,
       "pass": false,
-      "notes": "round 2: open by day, shutter rolled into its box, counter front, booth 0.7 m deep with steel shelves of packets and bottles, packet strips, tins on the ledge, tube light; stock in tinted paint reads as blocks at 1 m (p13d5_kiosk_1m, p13d3_kiosk_3m)",
+      "notes": "P2-348: printed stock from kiosk_stock.png: biscuit, rusk, tea, soap boxes at mixed heights with printed sides, back rows, PET bottles with labels and caps, toffee jars with ribbed lids, chips packs on pegs on a string, sachet strips on wire hooks, papers, hand written price card; 1980 tris LOD0 (p48c_kiosk_1m, p48c_kiosk_3m)",
       "status": "redo",
-      "round": 1,
+      "round": 2,
       "history": [
         {
           "date": "2026-11-19",
@@ -2588,6 +2588,23 @@
             "mounting": 7.5,
             "light": 7.5,
             "game": 8
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.81,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7.5,
+            "light": 6.5,
+            "game": 7
           }
         }
       ]
@@ -5278,30 +5295,30 @@
     },
     {
       "id": "kit_goods_rack",
-      "task": "P2-313",
+      "task": "P2-348",
       "date": "2026-11-24",
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "78d8a9db",
+      "commit": "bc2c285f",
       "sheet": "harness/reports/reality/kit_goods_rack.jpg",
       "refs": [],
       "scores": {
-        "shape": 6.5,
+        "shape": 7,
         "size": 7,
-        "material": 6.5,
-        "wear": 6,
-        "detail": 6.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
         "mounting": 7,
-        "light": 6,
+        "light": 7,
         "game": 7
       },
-      "average": 6.56,
+      "average": 6.94,
       "meets": false,
       "pass": false,
-      "notes": "round 2: waterfall stand with castors and two sloped arms, 8 kurtas on hangers (yoke embroidery, sleeves, price tag), 5 gathered sari falls with side borders and pallu; shader print per garment (buti, stripes, check, block print, bandhani), zari border, weave grain, sun bleach, dust, fold creases, colours turned per shop. Still faceted folds, no translucency (p13d3_rack_1m, p13d4_sari_1m, p13d3_shop_3m)",
+      "notes": "P2-348: smooth drape, shaped set-in sleeves, each kurta turned on a visible chrome hook and hanger, placket; a print per garment (bandhani, stripes, check, chikan, plain slub); shoulder dust, sun fade on fold crowns and above the cover line, creases (p48c_rack_1m, p48b_rack_3m)",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-24",
@@ -5336,35 +5353,52 @@
             "light": 5.5,
             "game": 7
           }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.56,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6,
+            "game": 7
+          }
         }
       ]
     },
     {
       "id": "kit_goods_cartons",
-      "task": "P2-313",
+      "task": "P2-348",
       "date": "2026-11-24",
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "78d8a9db",
+      "commit": "bc2c285f",
       "sheet": "harness/reports/reality/kit_goods_cartons.jpg",
       "refs": [],
       "scores": {
         "shape": 7,
         "size": 7,
         "material": 7,
-        "wear": 6.5,
+        "wear": 7,
         "detail": 7,
         "mounting": 7,
-        "light": 6.5,
+        "light": 7,
         "game": 7
       },
-      "average": 6.88,
+      "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "round 2: kraft board grids with chamfered edges, bulged faces, pressed corners; shader fibre, flutes, scuffed pale edges, damp foot and tide line, dust on tops, worn block print, arrows, paper label with barcode; packing tape with a lifting end, a blue strap; dull brown-grey, no yellow cast (p13d2_cartons_1m, p13d5_walk_front)",
+      "notes": "P2-348: 5 to 11 mm rounds varied per box, crushed corners with a buckle, front dents, an opened box with flaps up and newsprint inside, damp tide stains, water ring, hand marks, torn tape end curling (p48c_cartons_1m, p48c_cartons_3m)",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-24",
@@ -5397,6 +5431,23 @@
             "detail": 5.5,
             "mounting": 7,
             "light": 5.5,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.88,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 6.5,
             "game": 7
           }
         }
