@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T04:11:32.318Z",
+  "updated": "2026-11-24T04:11:35.866Z",
   "phases": [
     {
       "id": "P0",
@@ -15272,6 +15272,26 @@
       "notes": [],
       "created": "2026-11-24T02:21:31.435Z",
       "type": "area"
+    },
+    {
+      "id": "P2-314",
+      "phase": "P2",
+      "title": "Jain temple limewash wall at the Chowk middle reads flat: lib_kit_limewash near detail 0.0058 against 0.011 keeps golden_pd01_audit red",
+      "desc": "Found by the P2-301 verifier; also red at 12d43cf1 (P2-310), so older than P2-301. golden_pd01_audit fails on pd01c_chowk_middle flat lib_kit_limewash. Give the limewash its near detail layer (brush texture, damp, flaking at the base) to the material rule, re-shoot pd01c_chowk_middle_day, and golden_pd01_audit goes green (it carries lk_prop_near_shadow now).",
+      "accept": [
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T04:11:35.866Z",
+      "type": "bug"
     }
   ]
 }
