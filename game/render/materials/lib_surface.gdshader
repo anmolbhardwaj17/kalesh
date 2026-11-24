@@ -65,6 +65,13 @@ uniform vec4 carve = vec4(0.0);
 // pores and pits in the render, w the height in metres over the foot where the sun has faded the coat chalky (with
 // contact_mode 1: the mesh's own height). With `piece.x` 1 m or more, a joint is cut in the render every piece.x.
 uniform vec4 render = vec4(0.0);
+// a monument's stone weathered by cause (P2-316, the Red Fort; 0: off). Only on a piece whose mesh gives its foot and
+// top (contact_mode 4, kit_mesh.gd `_top`: UV.x is 1 plus the piece's height over its foot), on its upright faces:
+// x the top of the damp band over the foot in metres (rising damp: the stone darker and duller, its top ragged and
+// feathered, wandering up and down along the wall), y the salt and lime bloom along its tide line, z the runs from the
+// parapet (the merlons shed water through their gaps: soot-grey runs and pale lime runs a few metres long, a grimy film
+// just under the crest), w water stains (big soft patches a few metres across) and the odd replaced block
+uniform vec4 weather = vec4(0.0);
 uniform sampler2D cover_field : filter_linear, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 
@@ -176,6 +183,9 @@ void fragment() {
 	float r = rough;
 	float m = metal;
 	float jm = 0.0;
+	// the joints' share of the height (the bump): a coursed joint's profile is widened to about three pixels, as the
+	// bump reads it by screen derivatives a 2 by 2 block at a time (a thin joint drew a dotted serration at 2 m, P2-316)
+	float jh = 0.0;
 	float chip = 0.0;
 	// the A/B of the audit and the cost probe: with `detail` 0 none of the layers below is worked out
 	if (detail > 0.5) {
@@ -215,6 +225,9 @@ void fragment() {
 				float jy = lib_lines(q.y, jq.y, fq.y, jq.y * 0.6);
 				float jx = lib_lines(q.x, jq.x, fq.x, jq.x * 0.6);
 				pc = vec4(1.0 - (1.0 - jx) * (1.0 - jy), lib_hash(vec2(floor(q.x), row) + 17.0), floor(q.x), row);
+				float jyh = lib_lines(q.y, jq.y, fq.y * 3.0, jq.y * 1.4);
+				float jxh = lib_lines(q.x, jq.x, fq.x * 3.0, jq.x * 1.4);
+				jh = 1.0 - (1.0 - jxh) * (1.0 - jyh);
 				pf = lib_piece_fade(cs, cfw);
 				// worn arrises a finger wide either side of the joint, and the dirt the rain leaves in a joint, a hand wide
 				vec2 rq = jq * 4.0;
@@ -223,6 +236,7 @@ void fragment() {
 				halo = lib_lines(q.y, hq.y, fq.y, hq.y * 0.5) * (0.6 + 0.4 * lib_vn(cf * vec2(1.3, 4.0)));
 			} else {
 				pc = lib_pieces_f(pp, pz, jw * (kd == 2 ? 1.0 + fine : 1.0), bond, fwp);
+				jh = pc.x;
 				pf = lib_piece_fade(pz, fwp);
 				rim = lib_pieces_f(pp, pz, jw * 4.0, bond, fwp).x - pc.x;
 			}
@@ -233,6 +247,13 @@ void fragment() {
 			col *= 0.9 + (lib_vn(p * 7.0) - 0.5) * 0.16 * near + (mid - 0.5) * 0.14;
 			if (kd == 2) {
 				col *= 0.94 + 0.12 * lib_fbm(vec2(p.x * 0.8, p.y * 6.0) + mix(4.5, pc.y * 9.0, pf));
+			}
+			if (coursed && weather.w > 0.0) {
+				// a weathered monument's blocks each a tone and a shade of their own (P2-316, the dated photos: lighter
+				// pinkish and darker brown blocks side by side, a few newer replacements)
+				float bt = lib_hash(pc.zw + 77.0);
+				col *= 1.0 + (bt - 0.5) * 0.24 * pf * weather.w;
+				col *= mix(vec3(1.0), vec3(1.05, 0.97, 0.95), lib_hash(pc.zw + 91.0) * pf * weather.w);
 			}
 			// worn arrises: a lighter, polished rim just inside each joint
 			col = mix(col, col * 1.16 + 0.004, rim * (0.25 + wear * 0.35) * near);
@@ -253,7 +274,9 @@ void fragment() {
 			} else {
 				col = mix(col, col * 0.45, max(jm * (0.55 + wear * 0.3), crack * 0.7));
 				col *= 1.0 - halo * 0.1;
-				h = -(jm * 0.005 + crack * 0.003) + (pc.y - 0.5) * 0.002 * near * pf + (grain - 0.5) * 0.001 * near;
+				// (a coursed monument's blocks lie flush: a height of its own per block stepped at every joint, and the bump's
+				// 2 by 2 derivatives drew that step as a dotted line along the joint at 2 m, P2-316)
+				h = -(jh * 0.005 + crack * 0.003) + (pc.y - 0.5) * 0.002 * near * pf * (coursed ? 0.0 : 1.0) + (grain - 0.5) * 0.001 * near;
 			}
 		} else if (kd == 3) {
 			// plaster and painted masonry: trowel undulation, hairline cracks, patches of newer paint, flaking at wear
@@ -413,6 +436,40 @@ void fragment() {
 				contact = lib_contact(seam, 0.28 + wear * 0.3, p);
 				col = mix(col, col * 0.5 + LIB_GRIME, contact * (0.45 + wear * 0.4));
 				col = mix(col, LIB_DUST * 0.8, (1.0 - smoothstep(0.0, 0.07, seam)) * 0.5);
+			}
+			if (weather != vec4(0.0) && contact_mode == 4 && UV.x > 1.01 && wall) {
+				// a monument weathered by cause (P2-316, `weather`): heights over the piece's foot and under its top
+				float hf = seam;
+				float dt = UV.x - 1.0 - hf;
+				// rising damp: the wet stone darker, duller and a little cooler; its top ragged, wandering up and down
+				// along the wall, feathered over a hand or two (the critic: "a hard-edged band")
+				float wand = lib_fbm(vec2(p.x * 0.09, 1.3) + 3.0);
+				float rag = lib_fbm(vec2(p.x * 0.8, hf * 0.6) + 11.0);
+				float dtop = weather.x * (0.55 + 0.9 * wand) + (rag - 0.5) * 0.7;
+				float damp = (1.0 - smoothstep(dtop - 0.6, dtop + 0.15, hf)) * (0.75 + 0.25 * lib_vn(p * vec2(0.6, 1.4) + 17.0));
+				vec3 wet = mix(col, vec3(lib_luma(col)), 0.3) * vec3(0.56, 0.56, 0.59);
+				col = mix(col, wet, damp * 0.8);
+				r = mix(r, 0.97, damp * 0.4);
+				// salt and lime bloom along its tide line: a pale broken crust where the water dries out
+				float tide = (1.0 - smoothstep(0.02, 0.12, abs(hf - dtop - 0.04))) * smoothstep(0.42, 0.6, lib_fbm(p * vec2(2.2, 6.0) + 29.0)) * (0.6 + 0.4 * lib_vn(p * 9.0 + 3.0));
+				col = mix(col, mix(col, vec3(0.42, 0.39, 0.36), 0.45), tide * weather.y * (0.6 + 0.4 * near));
+				// the parapet sheds its water through the merlons' gaps: runs down from the crest, each its own length and
+				// width, soot-grey (the city's grime carried down) or pale (lime washed out of the pointing), and a grimy
+				// film just under the crest
+				float wl = floor(p.x / 1.85);
+				float wx = fract(p.x / 1.85);
+				float wh = lib_hash(vec2(wl, 7.0));
+				float ww = 0.16 + 0.2 * lib_hash(vec2(wl, 11.0));
+				float wob = (lib_vn(vec2(wl * 3.1, dt * 0.8)) - 0.5) * 0.18;
+				float rlen = mix(1.5, 7.0, lib_hash(vec2(wl, 13.0)));
+				float wrun = (1.0 - smoothstep(ww * 0.35, ww, abs(wx - 0.5 - wob))) * (1.0 - smoothstep(rlen * 0.35, rlen, dt + (lib_vn(vec2(wl, dt * 2.0)) - 0.5) * 0.8)) * step(0.0, dt) * step(0.35, wh) * (0.6 + 0.4 * lib_fbm(vec2(p.x * 3.0, dt * 0.7) + 41.0));
+				vec3 wc = wh > 0.8 ? mix(col, vec3(0.5, 0.48, 0.44), 0.45) : col * 0.6 + LIB_GRIME * 0.6;
+				col = mix(col, wc, wrun * weather.z * 0.75);
+				float film = (1.0 - smoothstep(0.3, 1.6 + 0.8 * lib_fbm(vec2(p.x * 0.4, 2.0)), dt)) * step(0.0, dt);
+				col = mix(col, col * 0.8 + LIB_GRIME * 0.3, film * weather.z * 0.45);
+				// water stains: big soft patches a few metres across, darker and a little browner
+				float stain2 = smoothstep(0.55, 0.78, lib_fbm(p * vec2(0.22, 0.32) + 57.0));
+				col = mix(col, col * vec3(0.8, 0.77, 0.74), stain2 * weather.w);
 			}
 			// rain runs down walls; dust settles on tops; floors get big soft stains and small dark spots (gum, oil, paan).
 			// Every mask is read outside the branches on the normal (texture derivatives)

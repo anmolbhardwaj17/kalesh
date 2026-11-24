@@ -58,6 +58,8 @@ static func build(lm: Dictionary) -> Dictionary:
 			out.colliders = m.colliders
 			out.heightM = float(r.get("heightM", m.top))
 			out.heightPart = str(r.get("heightPart", ""))
+			# the lamps a recipe draws for a floodlit part (P2-316): {part: [{p, at, range, angle, energy}]}, landmark frame
+			out["lamps"] = r.get("lamps", {})
 			out.topM = m.top
 	out["ms"] = (Time.get_ticks_usec() - t0) / 1000.0
 	return out

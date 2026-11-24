@@ -1340,12 +1340,28 @@ func _set_haze(m: ShaderMaterial, wear: float) -> void:
 	m.set_shader_parameter("density", light.area_haze * wear * 0.32)
 
 
-## Warm floodlights on a landmark at night (India Gate style), from the ground in front of it.
+## Warm floodlights on a landmark at night (India Gate style), from the ground in front of it. A part whose recipe
+## places its own lamps (MeshInstance meta `lamps`: [{p, at, range, angle, energy}] in the part's frame, set by
+## game/world/systems/landmarks.gd from the recipe's `lamps`, P2-316) is lit from those, where its lamps are drawn.
 func _floodlight(mi: MeshInstance3D) -> void:
 	var box := mi.get_aabb()
 	var c := box.get_center()
 	var holder := Node3D.new()
 	holder.name = "Floodlights"
+	if mi.has_meta("lamps"):
+		for l: Dictionary in mi.get_meta("lamps"):
+			var s := SpotLight3D.new()
+			s.light_color = Color("#ffd9a8")
+			s.light_energy = float(l.energy) * light.night
+			s.spot_range = float(l.range)
+			s.spot_angle = float(l.angle)
+			s.spot_attenuation = 0.6
+			s.light_volumetric_fog_energy = 0.0
+			s.transform = Transform3D(Basis.looking_at(Vector3(l.at) - Vector3(l.p), Vector3.UP), Vector3(l.p))
+			_night_light(s, float(l.energy))
+			holder.add_child(s)
+		mi.add_child.call_deferred(holder)
+		return
 	for side in [-1.0, 1.0]:
 		var p := Vector3(box.position.x - 6.0, 0.4, c.z + side * box.size.z * 0.3)
 		var target := Vector3(c.x, box.position.y + box.size.y * 0.6, c.z)

@@ -38,6 +38,10 @@ const VIEWS = [
   ['rf_flood_2m', 1455.0, -4283.0, 1.6, 1459.0, -4279.0, 0.4],
   // a lodge on the open ground south of the forecourt at 3 m
   ['rf_lodge_3m', 1439.3, -4235.1, 1.7, 1439.3, -4228.1, 1.8],
+  // P2-316: a lodge window at 3 m on a sunlit face (sill, casements, glass, bars), and the barbican at 30 m on the
+  // forecourt (the stone's colour and wear at the critic's 2, 10 and 30 m)
+  ['rf_lodge_win_3m', 1440.7, -4225.6, 1.7, 1440.9, -4228.6, 1.9],
+  ['rf_barbican_30m', 1438.0, -4292.0, 1.7, 1472.0, -4300.0, 7.0],
   // the barricade line's opening at 10 m, with the crowd (shoot with people=on)
   ['rf_opening_10m', 1345.0, -4296.0, 1.7, 1356.0, -4308.0, 1.0],
 ];

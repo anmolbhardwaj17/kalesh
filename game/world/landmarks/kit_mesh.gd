@@ -58,6 +58,10 @@ var finishing := true
 ## join and split cost took boot and stream_teleport over budget; their parts are finished surface by surface).
 var across := false
 var _foot := NAN
+## The height of the piece's top in the mesh's frame (P2-316; NAN: not known). With `seams` and a foot, UV.x carries 1
+## plus the piece's height over its foot, so a library surface knows its parapet too (lib_surface.gdshader `weather`:
+## runs from the top, the damp band at the foot). A recipe sets it round the faces of a wall it builds.
+var _top := NAN
 
 
 func push(local: Transform3D) -> void:
@@ -83,6 +87,13 @@ func _surf() -> Surf:
 	return p[mat]
 
 
+## The seam UV of the piece being drawn (see `seams` and `_top`).
+func _seam_uv() -> Vector2:
+	if is_nan(_foot):
+		return Vector2.ZERO
+	return Vector2(1.0 + (maxf(0.0, _top - _foot) if not is_nan(_top) else 0.0), _foot)
+
+
 ## One flat triangle, a b c counter-clockwise seen from the side it faces.
 func tri(a: Vector3, b: Vector3, c: Vector3, col: Color) -> void:
 	var wa := xf * a
@@ -100,7 +111,7 @@ func tri(a: Vector3, b: Vector3, c: Vector3, col: Color) -> void:
 	if seams:
 		if s.uv.size() < base:
 			s.uv.resize(base)
-		var u := Vector2.ZERO if is_nan(_foot) else Vector2(1.0, _foot)
+		var u := _seam_uv()
 		s.uv.append_array([u, u, u])
 	elif not s.uv.is_empty():
 		s.uv.append_array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
@@ -127,7 +138,7 @@ func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, col: Color) -> void:
 	if seams:
 		if s.uv.size() < base:
 			s.uv.resize(base)
-		var u := Vector2.ZERO if is_nan(_foot) else Vector2(1.0, _foot)
+		var u := _seam_uv()
 		s.uv.append_array([u, u, u, u])
 	elif not s.uv.is_empty():
 		s.uv.append_array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])

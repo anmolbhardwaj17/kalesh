@@ -129,8 +129,8 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	var ag: Variant = opts.get("age", s.get("age", [0.0, 0.0, 0.0, 0.0]))
 	m.set_shader_parameter("age", ag if ag is Vector4 else Vector4(float(ag[0]), float(ag[1]), float(ag[2]), float(ag[3])))
 	# its marks and a carved star (`marks`: kick band, salt line, hand band, tyre rub; `carve`: P2-155 round 3)
-	# (`render`: painted render up close, P2-298)
-	for u: String in ["marks", "carve", "render"]:
+	# (`render`: painted render up close, P2-298; `weather`: a monument's stone weathered by cause, P2-316)
+	for u: String in ["marks", "carve", "render", "weather"]:
 		var v: Variant = opts.get(u, s.get(u, [0.0, 0.0, 0.0, 0.0]))
 		m.set_shader_parameter(u, v if v is Vector4 else Vector4(float(v[0]), float(v[1]), float(v[2]), float(v[3])))
 	m.set_shader_parameter("detail", _detail)
@@ -163,7 +163,7 @@ const KIT_KEYS := {"metal": "kit_metal", "paint": "kit_paint", "satin": "kit_sat
 const INFRA_KEYS := {"matte": "kit_structure", "road": "kit_ballast", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin"}
 ## The landmark kit (P2-083 step 2): dressed stone in courses tinted by the vertex colour; a whitewashed landmark
 ## (LANDMARK_PLASTER recipes) is lime plaster.
-const LANDMARK_KEYS := {"matte": "kit_stone", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin"}
+const LANDMARK_KEYS := {"matte": "kit_stone", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin", "glass": "kit_glass"}
 const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
 ## A landmark whose stone is coursed ashlar (P2-083 fix round, India Gate): the shader draws the courses from the
 ## mesh's own frame (`courses`: course height, block length, joint, height of the first bed joint, in metres), one
@@ -175,10 +175,15 @@ const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
 ## 2 m and fine stripes on the bastions): its red sandstone in 0.5 m courses of 1.4 m blocks (the shader's red courses),
 ## worn as the old city wears (wear 0.85: chipped arrises and dirty joints), runs from the merlons and string courses
 ## down the faces (`age` z) and the city's grime film in patches, heavier low down and in the damp of the moat (`age` w).
-## Its second tone a neutral, slightly rosy grey (the library's warm buff pushed the red toward orange). Its trims and
-## lodges keep LANDMARK_LODGE's plain dressed stone.
+## Its trims and lodges keep LANDMARK_LODGE's plain dressed stone.
+## P2-316 (the critic: "still one saturated terracotta at 2 to 30 m", "a hard-edged band, no soot, lime or stains"):
+## its second tone a neutral grey a shade cool (the rosy one warmed every block a little more), and its weathering by
+## cause on the faces the recipe gives a foot and a top (lib_surface `weather`: rising damp to about 2 m with a ragged,
+## feathered top and a salt line, runs of soot and lime from the merlons' gaps, water stains). The recipe draws no
+## dark foot band of its own any more.
 const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15},
-	"red_fort": {"courses": [0.5, 1.4, 0.018, 0.0], "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.7], "tone2": Color("#e2d6d2")}}
+	"red_fort": {"courses": [0.5, 1.4, 0.018, 0.0], "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.7], "tone2": Color("#d5d6d8"),
+		"weather": [2.0, 0.4, 0.85, 0.85]}}
 ## A landmark whose walls are painted render, with its own wear (P2-298): [library id, surface options]. The Jain Lal
 ## Mandir (blueprint golden M6, Street View 02: red-painted walls on a red plinth; its kit_stone blocks read as a flat
 ## repeated block texture at 2 m): painted plaster, worn (patches of newer paint, chips), grime at its foot (contact by

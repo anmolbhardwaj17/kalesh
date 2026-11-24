@@ -24,16 +24,22 @@ const RUN_ON := 1.6
 ## The damp, darker band at the foot of the moat's walls (m).
 const DAMP_M := 1.8
 ## The lodges: walls over the plinth (m), a single storey and its parapet; the fort's stone, dustier and lighter than
-## round 1's dark brown (the verifier: "plain dark boxes").
+## round 1's dark brown (the verifier: "plain dark boxes"), as greyed as the fort's own (P2-316, red_fort_gate.gd RED).
 const LODGE_H := 3.6
-const LODGE := Color("#9a6656")
-const LODGE_DARK := Color("#76493b")
-const LODGE_LIGHT := Color("#ad7b67")
+const LODGE := Color("#8a6b69")
+const LODGE_DARK := Color("#6c5352")
+const LODGE_LIGHT := Color("#9a7a78")
 const DOOR_PAINT := Color("#4d5a4c")
-## The floodlights: 6 m out from the lit face, at the two places the look's floodlight puts its lamps
-## (stylised_b.gd `_floodlight`: the box's west side, 0.3 of its depth either side of its middle, 0.4 m up).
+## The forecourt's floodlights: 6 m out from the lit face, 0.3 of the part's depth either side of its middle (gate_lamps).
 const FLOOD_OUT := 6.0
 const FLOOD_SPREAD := 0.3
+## How far the forecourt's floods reach (m: the barbican's face 6 to 20 m off, the gate 45 m on, never lit by them),
+## and the courtyard's floods in front of the gate: from COURT_OUT m out of its front, COURT_SPREAD of its width either
+## side of its middle, reaching its face's head over the barbican.
+const FOOT_RANGE := 30.0
+const COURT_OUT := 9.0
+const COURT_SPREAD := 0.22
+const COURT_RANGE := 48.0
 const HOUSING := Color("#3a3a38")
 const LENS := Color("#fff1d6")
 
@@ -43,7 +49,12 @@ const LENS := Color("#fff1d6")
 ## in from r to r * lean at the top, a flat top. `c` the middle of its foot.
 static func drum(m: KitMesh, c: Vector3, r: float, foot: float, h: float, lean: float, lod: int, col: Color, dark: Color, cap: Color) -> void:
 	var n := Parts.seg(lod, 24)
-	var rings := [[-0.6, r, dark], [foot, r, dark], [foot, r, col], [h, r * lean, col]]
+	# (P2-316: the foot in the same stone, its damp drawn by the stone's weathering from the drum's foot and crest;
+	# `dark` stays for the far levels, which have no weathering)
+	var low: Color = col.lerp(dark, 0.5) if lod >= 1 else col
+	var rings := [[-0.6, r, low], [foot, r, low], [foot, r, col], [h, r * lean, col]]
+	m._foot = (m.xf * c).y
+	m._top = (m.xf * (c + Vector3(0, h, 0))).y
 	for j in n:
 		var a0 := TAU * j / n
 		var a1 := TAU * (j + 1) / n
@@ -55,6 +66,8 @@ static func drum(m: KitMesh, c: Vector3, r: float, foot: float, h: float, lean: 
 			var hi: Array = rings[k + 1]
 			Gate._q(m, c + d0 * float(lo[1]) + Vector3(0, float(lo[0]), 0), c + d1 * float(lo[1]) + Vector3(0, float(lo[0]), 0),
 				c + d1 * float(hi[1]) + Vector3(0, float(hi[0]), 0), c + d0 * float(hi[1]) + Vector3(0, float(hi[0]), 0), out, lo[2])
+	m._foot = NAN
+	m._top = NAN
 	m.cap(KitMesh.ngon_poly(c, r * lean, n), c.y + h, cap)
 
 
@@ -114,8 +127,13 @@ static func _retain(m: KitMesh, a: Vector2, b: Vector2, ya: float, yb: float, in
 		return Vector3(p.x + inn.x * off, y, p.y + inn.y * off)
 	# the face into the moat: its damp foot, then the coursed stone to the parapet's top
 	var damp := minf(ya, yb) - depth + DAMP_M
-	Gate._q(m, at.call(a, FACE_IN, bed), at.call(b, FACE_IN, bed), at.call(b, FACE_IN, damp), at.call(a, FACE_IN, damp), n3, Gate.RED_DARK)
+	# (P2-316: one stone from the bed to the parapet, the damp drawn by its weathering from the bed and the coping)
+	m._foot = minf(ya, yb) - depth
+	m._top = minf(ya, yb) + PARAPET_H
+	Gate._q(m, at.call(a, FACE_IN, bed), at.call(b, FACE_IN, bed), at.call(b, FACE_IN, damp), at.call(a, FACE_IN, damp), n3, Gate.RED)
 	Gate._q(m, at.call(a, FACE_IN, damp), at.call(b, FACE_IN, damp), at.call(b, FACE_IN, yb + PARAPET_H), at.call(a, FACE_IN, ya + PARAPET_H), n3, Gate.RED)
+	m._foot = NAN
+	m._top = NAN
 	# the parapet's outer face over the ledge, its coping, the ledge and its lip at the lawn
 	var po := FACE_IN - PARAPET_T
 	Gate._q(m, at.call(a, po, ya + LEDGE_UP), at.call(b, po, yb + LEDGE_UP), at.call(b, po, yb + PARAPET_H), at.call(a, po, ya + PARAPET_H), -n3, Gate.RED)
@@ -145,32 +163,59 @@ static func in_moat(kit: Dictionary, p: Vector2) -> bool:
 	return false
 
 
-## The two floodlights of a lit part (its box `lo` to `hi`, landmark frame): ground lamps on short concrete plinths
-## at the places the look lights it from (`_floodlight`), tilted up at the box's middle, their lenses drawn in the glow
-## material. `ground` is the forecourt's level there. Level 2 and on: none.
-static func floods(m: KitMesh, lo: Vector3, hi: Vector3, ground: float, lod: int) -> void:
-	if lod >= 2:
-		return
+## The lamps that light a gate's part at night (P2-316), landmark frame: [{p, at, range, angle, energy, court}].
+## Its box `lo` to `hi` (the gate faces west, -x, as the look's default lamps assumed), `ground` the forecourt's level.
+## - Three groups of ground floods on the forecourt, 6 m out from the barbican's face, at its middle and 0.3 of the
+##   box's depth either side (round 2's places), aimed low at the face (the photo's even wash); their reach ends short
+##   of the gate.
+## - Where the barbican leaves a courtyard in front of the gate (`barbican` its footprint), two floods there a third of
+##   the gate's width either side of its middle, aimed up at its face over the barbican's crest: the photo's lit gate.
+static func gate_lamps(lo: Vector3, hi: Vector3, ground: float, g: Dictionary, barbican: PackedVector2Array) -> Array:
+	var out := []
 	var c := (lo + hi) * 0.5
 	var size := hi - lo
-	var target := Vector3(c.x, lo.y + size.y * 0.6, c.z)
+	for side: float in [-1.0, 0.0, 1.0]:
+		var p := Vector3(lo.x - FLOOD_OUT, ground, c.z + side * size.z * FLOOD_SPREAD)
+		out.append({"p": p + Vector3(0, 0.55, 0), "at": Vector3(lo.x + 3.0, ground + 5.0, p.z), "range": FOOT_RANGE, "angle": 58.0, "energy": 8.5, "court": false, "foot": p})
+	if barbican.size() < 3:
+		return out
+	var f: Vector2 = g.front
+	var n: Vector2 = g.out
+	var along := Vector2(-n.y, n.x)
+	var face := float(g.h) + Gate.FACE_OVER * float(g.scale)
+	for side: float in [-1.0, 1.0]:
+		var d := COURT_OUT
+		while d < 30.0:
+			var q := f + n * d + along * side * float(g.w) * COURT_SPREAD
+			if not Geometry2D.is_point_in_polygon(q, barbican):
+				var p := Vector3(q.x, ground, q.y)
+				var t := Vector3(f.x, ground + face * 0.62, f.y) + Vector3(along.x, 0, along.y) * side * float(g.w) * 0.2
+				out.append({"p": p + Vector3(0, 0.55, 0), "at": t, "range": COURT_RANGE, "angle": 38.0, "energy": 9.0, "court": true, "foot": p})
+				break
+			d += 1.0
+	return out
+
+
+## A ground flood on a short concrete plinth (lamp `l` of gate_lamps), its housing turned to where it aims, its lens
+## drawn in the glow material. Leaves the part on its material.
+static func lamp(m: KitMesh, l: Dictionary) -> void:
 	var keep := m.part
 	var mat := m.mat
-	for side: float in [-1.0, 1.0]:
-		var p := Vector3(lo.x - FLOOD_OUT, ground, c.z + side * size.z * FLOOD_SPREAD)
-		for dz: float in [-0.9, 0.0, 0.9]:
-			var q := p + Vector3(0, 0, dz)
-			m.use(keep, "matte")
-			m.box(q + Vector3(0, 0.12, 0), Vector3(0.7, 0.4, 0.55), Color("#8d8a82"))
-			m.use(keep, "metal")
-			var aim := (target - (q + Vector3(0, 0.5, 0))).normalized()
-			var basis := Basis.looking_at(aim, Vector3.UP)
-			m.push(Transform3D(basis, q + Vector3(0, 0.55, 0)))
-			m.box(Vector3(0, 0, 0.05), Vector3(0.5, 0.36, 0.22), HOUSING, 0.0, false, false)
-			m.box(Vector3(0, -0.24, 0.05), Vector3(0.08, 0.14, 0.08), HOUSING, 0.0, false, false)
-			m.use(keep, "glow")
-			Gate._q(m, Vector3(-0.21, -0.14, -0.065), Vector3(0.21, -0.14, -0.065), Vector3(0.21, 0.14, -0.065), Vector3(-0.21, 0.14, -0.065), Vector3(0, 0, -1), LENS)
-			m.pop()
+	var q: Vector3 = l.foot
+	var target: Vector3 = l.at
+	for dz: float in ([-0.9, 0.0, 0.9] if not l.court else [-0.6, 0.6]):
+		var qq := q + Vector3(0, 0, dz)
+		m.use(keep, "matte")
+		m.box(qq + Vector3(0, 0.12, 0), Vector3(0.7, 0.4, 0.55), Color("#8d8a82"))
+		m.use(keep, "metal")
+		var aim := (target - (qq + Vector3(0, 0.5, 0))).normalized()
+		var basis := Basis.looking_at(aim, Vector3.UP)
+		m.push(Transform3D(basis, qq + Vector3(0, 0.55, 0)))
+		m.box(Vector3(0, 0, 0.05), Vector3(0.5, 0.36, 0.22), HOUSING, 0.0, false, false)
+		m.box(Vector3(0, -0.24, 0.05), Vector3(0.08, 0.14, 0.08), HOUSING, 0.0, false, false)
+		m.use(keep, "glow")
+		Gate._q(m, Vector3(-0.21, -0.14, -0.065), Vector3(0.21, -0.14, -0.065), Vector3(0.21, 0.14, -0.065), Vector3(-0.21, 0.14, -0.065), Vector3(0, 0, -1), LENS)
+		m.pop()
 	m.use(keep, mat)
 
 
@@ -217,7 +262,8 @@ static func lodge(m: KitMesh, b: Dictionary, lod: int) -> void:
 			var lb := Basis(Vector3.UP, yaw)
 			if (lb * Vector3(0, 0, -1)).dot(o) < 0.0:
 				lb = Basis(Vector3.UP, yaw + PI)
-			var na := maxi(1, int(len / 4.2))
+			# (a bay every 5 m: the windows' sills, frames and glass, P2-316, cost a bay twice its old triangles)
+			var na := maxi(1, int(len / 5.0))
 			var door := na / 2 if absf(len - longest) < 0.01 else -1
 			for i in na:
 				var pa := a2.lerp(b2, (i + 0.5) / float(na))
@@ -234,15 +280,48 @@ static func lodge(m: KitMesh, b: Dictionary, lod: int) -> void:
 						Gate._q(m, Vector3(minf(x0, x1) + 0.08, 0.12, -0.055), Vector3(maxf(x0, x1) - 0.08, 0.12, -0.055), Vector3(maxf(x0, x1) - 0.08, 0.32, -0.055), Vector3(minf(x0, x1) + 0.08, 0.32, -0.055), Vector3(0, 0, -1), DOOR_PAINT.darkened(0.3))
 					m.use(keep, "lodge")
 				else:
-					# a barred window in an arched frame: the frame, the dark opening over a sill and three iron bars (flat
-					# strips: 47 rooms of boxed bars took the fort's wall parts over the hero rule's 25,000 triangles)
+					# a window in an arched frame (P2-316, the verifier: "a flat black rectangle with a clipped sill stub")
 					Parts.blind_arch(m, 0.0, 0.0, 1.8, 1.9, 0.8, lod, LODGE_LIGHT, LODGE.darkened(0.08), 0.07)
-					Gate._q(m, Vector3(-0.5, 1.0, -0.03), Vector3(0.5, 1.0, -0.03), Vector3(0.5, 2.1, -0.03), Vector3(-0.5, 2.1, -0.03), Vector3(0, 0, -1), Color("#2b2420"))
-					Gate._q(m, Vector3(-0.6, 1.0, -0.17), Vector3(0.6, 1.0, -0.17), Vector3(0.6, 1.0, 0.0), Vector3(-0.6, 1.0, 0.0), Vector3.UP, LODGE_LIGHT)
-					Gate._q(m, Vector3(-0.6, 0.92, -0.17), Vector3(0.6, 0.92, -0.17), Vector3(0.6, 1.0, -0.17), Vector3(-0.6, 1.0, -0.17), Vector3(0, 0, -1), LODGE_LIGHT.darkened(0.08))
-					m.use(keep, "metal")
-					for bx: float in [-0.3, 0.0, 0.3]:
-						Gate._q(m, Vector3(bx - 0.014, 1.0, -0.07), Vector3(bx + 0.014, 1.0, -0.07), Vector3(bx + 0.014, 2.1, -0.07), Vector3(bx - 0.014, 2.1, -0.07), Vector3(0, 0, -1), Color("#2f2c29"))
+					_window(m, keep)
 					m.use(keep, "lodge")
 				m.pop()
 	m.use(keep)
+
+
+## A lodge window in the frame of its arch (y up from the plinth's top, -z out of the wall), as the ticket and guard
+## rooms of the dated photos have them: a dressed stone sill proud of the wall with its ends, a painted timber frame
+## with two glazed casements (their meeting stiles and a glazing bar each), glass that takes the sky (the room's dark
+## behind it), and three iron bars in front. Flat faces where only the front shows (the fort's parts keep the
+## hero rule's 25,000 triangles); the sill a box. Leaves the part on "lodge".
+static func _window(m: KitMesh, keep: String) -> void:
+	var x0 := -0.52
+	var x1 := 0.52
+	var y0 := 1.0
+	var y1 := 2.12
+	var n := Vector3(0, 0, -1)
+	# the glass of the two casements (the meeting stiles drawn over it)
+	m.use(keep, "glass")
+	Gate._q(m, Vector3(x0, y0 + 0.06, -0.04), Vector3(x1, y0 + 0.06, -0.04), Vector3(x1, y1, -0.04), Vector3(x0, y1, -0.04), n, Color("#6d7a80"))
+	# the painted timber: the outer frame, the meeting stiles and a glazing bar across each leaf
+	m.use(keep, "paint")
+	var paint := DOOR_PAINT.darkened(0.05)
+	var fz := -0.065
+	for r: Array in [[x0 - 0.06, y0, x1 + 0.06, y0 + 0.06], [x0 - 0.06, y1, x1 + 0.06, y1 + 0.06], [x0 - 0.06, y0 + 0.06, x0, y1], [x1, y0 + 0.06, x1 + 0.06, y1]]:
+		Gate._q(m, Vector3(r[0], r[1], fz), Vector3(r[2], r[1], fz), Vector3(r[2], r[3], fz), Vector3(r[0], r[3], fz), n, paint)
+	Gate._q(m, Vector3(-0.04, y0 + 0.06, -0.06), Vector3(0.04, y0 + 0.06, -0.06), Vector3(0.04, y1, -0.06), Vector3(-0.04, y1, -0.06), n, paint)
+	var gy := y0 + (y1 - y0) * 0.62
+	Gate._q(m, Vector3(x0, gy - 0.02, -0.05), Vector3(x1, gy - 0.02, -0.05), Vector3(x1, gy + 0.02, -0.05), Vector3(x0, gy + 0.02, -0.05), n, paint.darkened(0.08))
+	# the iron bars in front
+	m.use(keep, "metal")
+	for bx: float in [-0.3, 0.0, 0.3]:
+		Gate._q(m, Vector3(bx - 0.012, y0 + 0.02, -0.1), Vector3(bx + 0.012, y0 + 0.02, -0.1), Vector3(bx + 0.012, y1 + 0.02, -0.1), Vector3(bx - 0.012, y1 + 0.02, -0.1), n, Color("#2f2c29"))
+	# the sill: a dressed stone box 20 cm proud of the wall, its top, front and ends
+	m.use(keep, "lodge")
+	var sill := LODGE_LIGHT.darkened(0.04)
+	var sx := 0.68
+	var sy0 := y0 - 0.08
+	var sz := -0.22
+	Gate._q(m, Vector3(-sx, y0, sz), Vector3(sx, y0, sz), Vector3(sx, y0, 0.0), Vector3(-sx, y0, 0.0), Vector3.UP, sill)
+	Gate._q(m, Vector3(-sx, sy0, sz), Vector3(sx, sy0, sz), Vector3(sx, y0, sz), Vector3(-sx, y0, sz), n, sill.darkened(0.06))
+	for e: float in [-1.0, 1.0]:
+		Gate._q(m, Vector3(e * sx, sy0, sz), Vector3(e * sx, sy0, 0.0), Vector3(e * sx, y0, 0.0), Vector3(e * sx, y0, sz), Vector3(e, 0, 0), sill.darkened(0.1))
