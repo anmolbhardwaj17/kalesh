@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T02:21:50.951Z",
+  "updated": "2026-11-24T02:21:55.519Z",
   "phases": [
     {
       "id": "P0",
@@ -15175,7 +15175,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "Root of faults 3, 4, 7, 8: the recipe system scatters with random spacing and turns (P2-013 audit S1), right for a bazaar kerb but wrong for designed street furniture. Add a formal placement mode to the recipes (aligned, equal spacing, a fixed facing, gaps only at entries, symmetric clusters) for the redeveloped Chowk, benches, jaali screens and the median beds; keep the loose mode for vendors, carts and litter.",
@@ -15193,7 +15193,10 @@
           "approach": "Round 2, narrow: plant the NSM median densely from owner photo 02 with the existing neem and shrub kinds plus litter; fix the pink shrub's close leaf cards or LOD swap; wear recipe and owner photo 10 ref for wall_strip_chowk with real raised tactile tiles",
           "at": "2026-11-24T00:23:23.582Z"
         }
-      ]
+      ],
+      "done": "2026-11-24T02:21:55.475Z",
+      "summary": "All nine owner early look faults fixed: one Lal Qila board per approach (critic 7.56), NSM median planted (57 trees, 309 shrubs, litter; palms deferred), benches aligned, cones only with a purpose, lone corner tower removed (no map footprint), Lal Mandir court as a parking court, jaali in lines hiding beds and boxes, bollards at equal spacing, raised shop-front walk with step stone and grey sett tactile band (wall_strip_chowk 7.63, oleander 7.5). Formal placement mode in the recipes. Verifier round 2 at f03523a3: look criteria met, 0 console errors; perf_baseline red under other-project load but equal to round 1 in matched pairs, re-measured in P2-163 (decisions 2026-11-24). Follow-up P2-313 shop fronts open by day.",
+      "commit": "f03523a3"
     },
     {
       "id": "P2-311",
