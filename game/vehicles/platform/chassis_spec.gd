@@ -11,6 +11,7 @@ const NUMBERS := [
 	"mass.kg", "mass.centre_height_m", "mass.front_share", "mass.unsprung_corner_kg",
 	"front.ride_hz", "front.damping_bump", "front.damping_rebound", "front.travel_bump_m", "front.travel_droop_m",
 	"rear.ride_hz", "rear.damping_bump", "rear.damping_rebound", "rear.travel_bump_m", "rear.travel_droop_m",
+	"front.anti_roll_n_per_m", "rear.anti_roll_n_per_m", "roll.deg_per_g", "roll.axis_height_m", "wheels.mass_kg",
 	"steering.turning_circle_m", "steering.ackermann", "steering.rate_rad_s", "steering.return_rad_s",
 	"gearbox.reverse", "gearbox.final_drive", "gearbox.efficiency", "gearbox.shift_up_rpm", "gearbox.shift_down_rpm",
 	"gearbox.shift_time_s", "wheels.radius_m", "wheels.width_m",

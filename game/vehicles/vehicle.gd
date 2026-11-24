@@ -14,17 +14,14 @@ extends RigidBody3D
 const Tune := preload("res://vehicles/vehicle_tune.gd")
 const DriveInput := preload("res://vehicles/drive_input.gd")
 const Tyre := preload("res://vehicles/tyre_model.gd")
-const Kit := preload("res://scenes/standin/kit.gd")
-const KitGeo := preload("res://scenes/standin/geo.gd")
-const VehicleModels := preload("res://vehicles/vehicle_models.gd")
+const VehicleBody := preload("res://vehicles/vehicle_body.gd")
+const Susp := preload("res://vehicles/platform/suspension.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 ## How far below the wheel ray a settle looks for ground after place().
 ## What the body collides with: the world (1), vehicles (2) and characters on foot (4).
 const MASK := 7
 const SETTLE_REACH := 60.0
 const SETTLE_UP := 2.5
-## Where the kit car bodies (Kit.car, width 1.74 m) put a wheel centre across: the drawn wheel sits there.
-const KIT_WHEEL_X := 0.81
 
 @export var tune_path := "res://data/vehicles/car.tres"
 ## The player's vehicle reads the InputMap actions and joins the group "player"; others take controls().
@@ -50,7 +47,7 @@ var health := 1000.0
 var cpu_us := 0
 var cpu_ticks := 0
 var contacts := 0
-## Ticks in which a wheel was pushed to the end of its travel.
+## Ticks in which a wheel was pushed to the end of its travel (past full bump with the platform suspension).
 var bottomed := 0
 ## Wheel rays that missed on a mesh edge and hit 1 cm to the side.
 var edge_retries := 0
@@ -60,6 +57,14 @@ var susp_force := PackedFloat32Array()
 var wheel_hits := PackedVector3Array()
 ## The visual lean of the drawn body in radians, positive to the right (0 unless the tune has lean_max).
 var lean := 0.0
+## The platform suspension (P2-325, tune.axle_springs()): each wheel's compression from the ride position (m, positive
+## in bump; a wheel in the air hangs at full droop), its spin (rad/s, positive rolling forward), the slip of its tread
+## over the ground (m/s) and whether it is locked (1: the handbrake, or a brake past the grip). The rig and the sound
+## read these. A hand written tune fills only wheel_spin, from the ground speed.
+var susp_x := PackedFloat32Array()
+var wheel_spin := PackedFloat32Array()
+var wheel_slip := PackedFloat32Array()
+var wheel_locked := PackedByteArray()
 
 var _n := 0
 var _hard := PackedVector3Array()
@@ -89,6 +94,22 @@ var _carry_speed := 0.0
 var _connected := false
 ## Where place() or carry() last put the body.
 var _staged := Transform3D.IDENTITY
+## The platform suspension per wheel (copied from the tune at setup): rate, preload, bump and rebound dampers, travel
+## up and down, the anti-roll partner (-1 none) and bar rate, and the distance ahead of the rear axle (Ackermann).
+var _axle_mode := false
+var _k := PackedFloat64Array()
+var _pre := PackedFloat64Array()
+var _cb := PackedFloat64Array()
+var _cr := PackedFloat64Array()
+var _up := PackedFloat64Array()
+var _down := PackedFloat64Array()
+var _arb_of := PackedInt32Array()
+var _arb_k := PackedFloat64Array()
+var _ack := PackedFloat64Array()
+var _iw := 1.0
+var _sj := Vector3.ZERO
+var _st := Vector3.ZERO
+var _braked := 0
 
 
 func _init() -> void:
@@ -159,21 +180,17 @@ func setup(t: Tune) -> void:
 	_lean_node.name = "Lean"
 	_lean_node.position = Vector3(0, -t.ride_height(), 0)
 	add_child(_lean_node)
-	var model_wheels := _build_body(t)
+	var built := VehicleBody.build(_lean_node, t, body_color)
+	model_id = built.model_id
+	var model_wheels: Array = built.wheels
 	_n = t.wheels.size()
 	for arr in [_hard, _r, _nrm, _axle, _fdir, wheel_hits]:
 		arr.resize(_n)
 	for arr in [_steers, _drives, _front, _hit]:
 		arr.resize(_n)
-	for arr in [_fi, _si, _spin, susp_len, susp_force]:
+	for arr in [_fi, _si, _spin, susp_len, susp_force, susp_x, wheel_spin, wheel_slip]:
 		arr.resize(_n)
-	var tyre := StandardMaterial3D.new()
-	tyre.albedo_color = Color(0.08, 0.08, 0.09)
-	tyre.roughness = 0.9
-	var hub := StandardMaterial3D.new()
-	hub.albedo_color = Color(0.62, 0.63, 0.66)
-	hub.metallic = 0.6
-	hub.roughness = 0.4
+	wheel_locked.resize(_n)
 	for i in _n:
 		var w: Array = t.wheels[i]
 		_hard[i] = Vector3(w[0], w[1], w[2])
@@ -181,141 +198,25 @@ func setup(t: Tune) -> void:
 		_drives[i] = 1 if w[4] else 0
 		_front[i] = 1 if float(w[2]) < 0.0 else 0
 		susp_len[i] = t.rest
-		var pivot := Node3D.new()
-		pivot.name = "Wheel%d" % i
-		pivot.position = _hard[i] - Vector3(0, t.rest, 0) - _lean_node.position
-		var mw := _match_wheel(model_wheels, _hard[i])
-		if not mw.is_empty():
-			# the model's own wheel at its own axle (in Lean space: Lean sits on the ground); the suspension moves it
-			_model_axle.append(mw.pos)
-			pivot.position = mw.pos
-			var wmi := MeshInstance3D.new()
-			wmi.name = "ModelWheel"
-			wmi.mesh = mw.mesh
-			pivot.add_child(wmi)
-			_lean_node.add_child(pivot)
-			_wheel_nodes.append(pivot)
-			continue
-		_model_axle.append(Vector3(NAN, NAN, NAN))
-		if model_id != "":
-			# the model's wheels are part of its body: the pivot only (no stand-in cylinder)
-			_lean_node.add_child(pivot)
-			_wheel_nodes.append(pivot)
-			continue
-		# the drawn wheel stands just proud of the body side (the physics hardpoint stays where the tune puts it); under
-		# a kit car body, where the kit draws its own wheels (their centre KIT_WHEEL_X out)
-		var side_x := KIT_WHEEL_X if _kit_car(t) else t.box_half.x - t.wheel_width * 0.5 + 0.025
-		var outward := signf(_hard[i].x) * maxf(0.0, side_x - absf(_hard[i].x))
-		var wm := MeshInstance3D.new()
-		var cyl := CylinderMesh.new()
-		cyl.top_radius = t.radius
-		cyl.bottom_radius = t.radius
-		cyl.height = t.wheel_width
-		cyl.radial_segments = 20
-		cyl.material = tyre
-		wm.mesh = cyl
-		wm.rotation = Vector3(0, 0, PI / 2.0)
-		wm.position = Vector3(outward, 0, 0)
-		pivot.add_child(wm)
-		# a hub plate on the outer face, so the wheel reads as turning
-		var hm := MeshInstance3D.new()
-		var hb := BoxMesh.new()
-		hb.size = Vector3(0.02, t.radius * 1.1, t.radius * 0.35)
-		hb.material = hub
-		hm.mesh = hb
-		hm.position = Vector3(outward + signf(_hard[i].x) * (t.wheel_width * 0.5 + 0.005), 0, 0)
-		pivot.add_child(hm)
-		_lean_node.add_child(pivot)
-		_wheel_nodes.append(pivot)
+	_wheel_nodes = VehicleBody.wheels(_lean_node, t, _hard, model_wheels, model_id, _model_axle)
 	_query.collision_mask = 1
+	_setup_axles(t)
 
 
-## The stand-in body: the kit's auto, scooter, hatch or sedan (origin on the ground, so it sits on the Lean node; the
-## cars without their own wheels), or a plain body over the collision box with a cabin set back from the bonnet.
-## With a delivered model (tune.model) it draws that and answers its wheels [{pos, mesh}] (empty when the model's
-## wheel count differs from the tune's: the model's wheels then stay in its body and the stand-in wheels are hidden).
-func _build_body(t: Tune) -> Array:
-	var col := body_color if body_color.a > 0.0 else t.paint
-	if t.model != "":
-		var m := VehicleModels.model(t.model)
-		if not m.is_empty():
-			var km := MeshInstance3D.new()
-			km.name = "Body"
-			var paint := col if (t.model_paint or body_color.a > 0.0) else Color(0, 0, 0, 0)
-			var wheels: Array = m.wheels
-			var mesh_kind := "body" if wheels.size() == t.wheels.size() else "traffic"
-			km.mesh = VehicleModels.painted(m, mesh_kind, paint, 0.0)
-			_lean_node.add_child(km)
-			model_id = t.model
-			if mesh_kind == "traffic":
-				return []
-			var out := []
-			for w: Dictionary in wheels:
-				var wm: ArrayMesh = (w.mesh as ArrayMesh).duplicate()
-				for s in wm.get_surface_count():
-					wm.surface_set_material(s, VehicleModels.material(m, paint, 0.0))
-				out.append({"pos": w.pos, "mesh": wm})
-			return out
-	if t.body == "auto" or t.body == "scooter" or _kit_car(t):
-		var sink := KitGeo.Sink.new()
-		if t.body == "auto":
-			Kit.driven_auto(sink)
-		elif t.body == "scooter":
-			Kit.ridden_scooter(sink, col)
-		else:
-			Kit.car(sink, col, t.body, false)
-		var km := MeshInstance3D.new()
-		km.name = "Body"
-		km.mesh = sink.to_mesh(Kit.materials())
-		_lean_node.add_child(km)
-		return []
-	var paint := StandardMaterial3D.new()
-	paint.albedo_color = col
-	paint.roughness = 0.45
-	var glass := StandardMaterial3D.new()
-	glass.albedo_color = Color(0.13, 0.16, 0.19)
-	glass.roughness = 0.25
-	var h := t.box_half
-	# the drawn body starts a little above the collision box bottom, so the wheels show under it
-	var bottom := t.box_y - h.y + t.body_lift
-	var lower_h := (h.y * 2.0 - t.body_lift) * 0.55
-	var body := MeshInstance3D.new()
-	body.name = "Body"
-	var bm := BoxMesh.new()
-	bm.size = Vector3(h.x * 2.0, lower_h, h.z * 2.0)
-	bm.material = paint
-	body.mesh = bm
-	body.position = Vector3(0, bottom + lower_h * 0.5, 0) - _lean_node.position
-	_lean_node.add_child(body)
-	var cabin := MeshInstance3D.new()
-	cabin.name = "Cabin"
-	var cm := BoxMesh.new()
-	var cab_h := h.y * 2.0 - t.body_lift - lower_h
-	cm.size = Vector3(h.x * 2.0 * 0.9, cab_h, h.z * 2.0 * 0.5)
-	cm.material = glass
-	cabin.mesh = cm
-	cabin.position = Vector3(0, bottom + lower_h + cab_h * 0.5, h.z * 0.12) - _lean_node.position
-	_lean_node.add_child(cabin)
-	return []
-
-
-## The model wheel nearest a tune hardpoint on the same side ({} when there is none).
-func _match_wheel(wheels: Array, hard: Vector3) -> Dictionary:
-	var best := {}
-	var bd := INF
-	for w: Dictionary in wheels:
-		var p: Vector3 = w.pos
-		if absf(hard.x) > 0.05 and signf(p.x) != signf(hard.x):
-			continue
-		var d := absf(p.z - hard.z) + absf(p.x - hard.x) * 0.5
-		if d < bd:
-			bd = d
-			best = w
-	return best
-
-
-static func _kit_car(t: Tune) -> bool:
-	return t.body == "hatch" or t.body == "sedan"
+## The platform suspension's per wheel numbers (P2-325); a hand written tune keeps the old spring (_axle_mode false).
+func _setup_axles(t: Tune) -> void:
+	var tb := Susp.wheel_table(t, _hard, _steers)
+	_axle_mode = tb.on
+	_iw = tb.inertia
+	_k = tb.rate
+	_pre = tb.preload
+	_cb = tb.bump
+	_cr = tb.rebound
+	_up = tb.up
+	_down = tb.down
+	_arb_of = tb.arb_of
+	_arb_k = tb.arb_k
+	_ack = tb.ack
 
 
 ## Staging: stands the vehicle on the ground at x, z (ground_y, or `y` when given), facing a compass heading, at rest.
@@ -466,54 +367,61 @@ func _step(dt: float) -> void:
 	var braked := 0
 	var hit_stop := false
 
-	# suspension: one ray per wheel, spring and damper along the contact normal
-	for i in _n:
-		var hard := xf * _hard[i]
-		_query.from = hard
-		_query.to = hard - up * ray_len
-		var hit := space.intersect_ray(_query)
-		if hit.is_empty():
-			# a ray exactly on a shared edge of a triangle mesh can miss both triangles (a wheel on the centre line on a
-			# seam of the ground mesh): look once more 1 cm to the side
-			_query.from = hard + right * 0.01
-			_query.to = _query.from - up * ray_len
-			hit = space.intersect_ray(_query)
-			if not hit.is_empty():
-				edge_retries += 1
-				# the contact stays on the wheel's own line
-				hit.position = (hit.position as Vector3) - right * 0.01
-		if hit.is_empty():
-			_hit[i] = 0
-			susp_len[i] = minf(hi, susp_len[i] + 0.02)
-			susp_force[i] = 0.0
-			continue
-		var cp: Vector3 = hit.position
-		wheel_hits[i] = cp
-		var nrm: Vector3 = hit.normal
-		var dist := (hard - cp).dot(up)
-		var length := clampf(dist - radius, lo, hi)
-		if dist - radius < lo:
-			hit_stop = true
-		var r := cp - com
-		var denom := nrm.dot(up)
-		var inv := 10.0
-		var rel_vel := 0.0
-		if denom > 0.1:
-			inv = 1.0 / denom
-			rel_vel = nrm.dot(v + w.cross(r)) * inv
-		var force := tune.stiffness * (rest - length) * inv - (tune.compression if rel_vel < 0.0 else tune.relaxation) * rel_vel
-		force = clampf(force * mass, 0.0, tune.max_force)
-		_hit[i] = 1
-		_r[i] = r
-		_nrm[i] = nrm
-		susp_len[i] = length
-		susp_force[i] = force
-		contacts += 1
-		if _drives[i] == 0 or input.engine == 0.0:
-			braked += 1
-		var j := nrm * (force * dt)
-		sum_j += j
-		sum_t += r.cross(j)
+	if _axle_mode:
+		# the platform suspension (P2-325): preloaded springs, bump stops, dampers in N s/m, anti-roll bars
+		hit_stop = _springs(xf, up, right, com, v, w, dt, space)
+		sum_j = _sj
+		sum_t = _st
+		braked = _braked
+	else:
+		# suspension: one ray per wheel, spring and damper along the contact normal
+		for i in _n:
+			var hard := xf * _hard[i]
+			_query.from = hard
+			_query.to = hard - up * ray_len
+			var hit := space.intersect_ray(_query)
+			if hit.is_empty():
+				# a ray exactly on a shared edge of a triangle mesh can miss both triangles (a wheel on the centre line on a
+				# seam of the ground mesh): look once more 1 cm to the side
+				_query.from = hard + right * 0.01
+				_query.to = _query.from - up * ray_len
+				hit = space.intersect_ray(_query)
+				if not hit.is_empty():
+					edge_retries += 1
+					# the contact stays on the wheel's own line
+					hit.position = (hit.position as Vector3) - right * 0.01
+			if hit.is_empty():
+				_hit[i] = 0
+				susp_len[i] = minf(hi, susp_len[i] + 0.02)
+				susp_force[i] = 0.0
+				continue
+			var cp: Vector3 = hit.position
+			wheel_hits[i] = cp
+			var nrm: Vector3 = hit.normal
+			var dist := (hard - cp).dot(up)
+			var length := clampf(dist - radius, lo, hi)
+			if dist - radius < lo:
+				hit_stop = true
+			var r := cp - com
+			var denom := nrm.dot(up)
+			var inv := 10.0
+			var rel_vel := 0.0
+			if denom > 0.1:
+				inv = 1.0 / denom
+				rel_vel = nrm.dot(v + w.cross(r)) * inv
+			var force := tune.stiffness * (rest - length) * inv - (tune.compression if rel_vel < 0.0 else tune.relaxation) * rel_vel
+			force = clampf(force * mass, 0.0, tune.max_force)
+			_hit[i] = 1
+			_r[i] = r
+			_nrm[i] = nrm
+			susp_len[i] = length
+			susp_force[i] = force
+			contacts += 1
+			if _drives[i] == 0 or input.engine == 0.0:
+				braked += 1
+			var j := nrm * (force * dt)
+			sum_j += j
+			sum_t += r.cross(j)
 	if hit_stop:
 		bottomed += 1
 
@@ -529,7 +437,7 @@ func _step(dt: float) -> void:
 		var r := _r[i]
 		var axle := right
 		if _steers[i] == 1 and steer != 0.0:
-			axle = right.rotated(up, -steer)
+			axle = right.rotated(up, -(steer if tune.ackermann == 0.0 else Susp.ackermann(steer, _hard[i].x, _ack[i], tune.ackermann)))
 		axle = (axle - nrm * axle.dot(nrm)).normalized()
 		var f := nrm.cross(axle)
 		var vel := v2 + w2.cross(r)
@@ -541,12 +449,19 @@ func _step(dt: float) -> void:
 		var eng := input.engine if _drives[i] == 1 else 0.0
 		var fi := Tyre.forward_impulse(eng, brk, f.dot(vel), Tyre.inv_mass_along(inv_mass, inv_i, r, f), braked, dt)
 		var grip := tune.grip_front if front else (tune.grip_handbrake if hb else tune.grip_rear)
-		var k := Tyre.grip_scale(fi, side, susp_force[i] * dt * grip)
+		var cap := susp_force[i] * dt * grip
+		var k := Tyre.grip_scale(fi, side, cap)
+		if _axle_mode:
+			_spin_wheel(i, f.dot(vel), fi, fi * k, cap, hb and not front, dt)
 		fi *= k
 		side *= k
 		var jf := f * fi
 		sum_j += jf
-		sum_t += r.cross(jf)
+		if tune.pitch_influence == 1.0:
+			sum_t += r.cross(jf)
+		else:
+			# anti-dive and anti-squat (P2-325): the forward impulse acts higher, so less of its pitch moment reaches the body
+			sum_t += (r - up * (r.dot(up) * (1.0 - tune.pitch_influence))).cross(jf)
 		# the side impulse acts lower on the body than the contact point (roll influence), so the car leans less
 		var rr := r - up * (r.dot(up) * (1.0 - tune.roll_influence))
 		var js := axle * side
@@ -565,6 +480,90 @@ func _step(dt: float) -> void:
 	apply_torque_impulse(sum_t)
 
 
+## The platform suspension (P2-325): one ray per wheel for its compression from the ride position, then per wheel
+## the preloaded spring and its bump stop, the anti-roll bar from the partner's compression and the damper, along the
+## contact normal. Sums the impulses in _sj and _st; true when a wheel went past full bump.
+func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vector3, w: Vector3, dt: float, space: PhysicsDirectSpaceState3D) -> bool:
+	var rest := tune.rest
+	var radius := tune.radius
+	var last := tune.stop_last
+	var rate_x := tune.stop_rate_x
+	var stop := false
+	_sj = Vector3.ZERO
+	_st = Vector3.ZERO
+	_braked = 0
+	contacts = 0
+	for i in _n:
+		var hard := xf * _hard[i]
+		var hit := _ground_ray(hard, up, right, rest + _down[i] + radius, space)
+		if hit.is_empty():
+			_hit[i] = 0
+			susp_x[i] = -_down[i]
+			susp_len[i] = minf(rest + _down[i], susp_len[i] + 0.02)
+			susp_force[i] = 0.0
+			continue
+		var cp: Vector3 = hit.position
+		var x := rest - ((hard - cp).dot(up) - radius)
+		_hit[i] = 1
+		wheel_hits[i] = cp
+		_nrm[i] = hit.normal
+		_r[i] = cp - com
+		susp_x[i] = x
+		# the drawn wheel never goes past full bump
+		susp_len[i] = rest - minf(x, _up[i])
+		if x > _up[i]:
+			stop = true
+	for i in _n:
+		if _hit[i] == 0:
+			continue
+		var x := susp_x[i]
+		var f := Susp.spring(x, _k[i], _pre[i], _up[i], last, rate_x)
+		if _arb_of[i] >= 0:
+			f += _arb_k[i] * (x - susp_x[_arb_of[i]])
+		var nrm := _nrm[i]
+		var r := _r[i]
+		var denom := nrm.dot(up)
+		var inv := 10.0
+		var rel_vel := 0.0
+		if denom > 0.1:
+			inv = 1.0 / denom
+			rel_vel = nrm.dot(v + w.cross(r)) * inv
+		var force := maxf(0.0, f * inv - (_cb[i] if rel_vel < 0.0 else _cr[i]) * rel_vel)
+		susp_force[i] = force
+		contacts += 1
+		if _drives[i] == 0 or input.engine == 0.0:
+			_braked += 1
+		var j := nrm * (force * dt)
+		_sj += j
+		_st += r.cross(j)
+	return stop
+
+
+## One wheel ray down from a hardpoint, with the 1 cm side retry on a mesh seam (as the old loop).
+func _ground_ray(hard: Vector3, up: Vector3, right: Vector3, reach: float, space: PhysicsDirectSpaceState3D) -> Dictionary:
+	_query.from = hard
+	_query.to = hard - up * reach
+	var hit := space.intersect_ray(_query)
+	if hit.is_empty():
+		_query.from = hard + right * 0.01
+		_query.to = _query.from - up * reach
+		hit = space.intersect_ray(_query)
+		if not hit.is_empty():
+			edge_retries += 1
+			hit.position = (hit.position as Vector3) - right * 0.01
+	return hit
+
+
+## A wheel's spin state after its tyre impulses (P2-325): fi0 the forward impulse asked for, fi the one the grip let
+## through, cap the grip impulse, locked under the handbrake.
+func _spin_wheel(i: int, v_roll: float, fi0: float, fi: float, cap: float, locked: bool, dt: float) -> void:
+	var use := absf(fi) * 0.5 / cap if cap > 0.0 else 0.0
+	var s := Susp.spin(wheel_spin[i], v_roll, tune.radius, _iw, fi0 - fi, use, fi, locked, dt)
+	wheel_spin[i] = s.x
+	wheel_slip[i] = s.y
+	wheel_locked[i] = 1 if locked or (s.x == 0.0 and absf(v_roll) > 0.1) else 0
+
+
 func _update_wheels(dt: float) -> void:
 	var fwd_speed := linear_velocity.dot(-global_transform.basis.z)
 	if tune.lean_max > 0.0 and dt > 0.0:
@@ -579,6 +578,13 @@ func _update_wheels(dt: float) -> void:
 			node.position = _model_axle[i] + Vector3(0, tune.rest - susp_len[i], 0)
 		else:
 			node.position = _hard[i] - Vector3(0, susp_len[i], 0) - _lean_node.position
-		_spin[i] = wrapf(_spin[i] - fwd_speed * dt / tune.radius, -PI, PI)
-		var yaw := -input.steer if _steers[i] == 1 else 0.0
+		if not _axle_mode:
+			wheel_spin[i] = fwd_speed / tune.radius
+		elif _hit[i] == 0 and input.handbrake and _front[i] == 0:
+			wheel_spin[i] = 0.0
+		_spin[i] = wrapf(_spin[i] - wheel_spin[i] * dt, -PI, PI)
+		var st := input.steer
+		if _steers[i] == 1 and tune.ackermann != 0.0:
+			st = Susp.ackermann(st, _hard[i].x, _ack[i], tune.ackermann)
+		var yaw := -st if _steers[i] == 1 else 0.0
 		node.basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, _spin[i])
