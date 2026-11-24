@@ -2594,3 +2594,5 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 22:14 [P2-347] tagged: lane cars, look auto
 - 2026-11-24 22:16 [P2-323] done: Lane cars in partials.mjs and agents.mjs (unknown flag exits 2), dashboard label; 25 car tasks P2-323 to P2-347 tagged lane cars; next --lane cars gives car tasks, next --lane main none. Self-check: tsc ok, vitest 194 files 2085 tests green (2 new partials cases, 1 agents case, fixture test).
 - 2026-11-24 22:17 mentor message mmwuxd7rm handled (triage answer): Yes, started. The car lane runs its own builder in plan order; P2-323 (the lane) is merged and P2-324 (the chassis) starts now.
+- 2026-11-24 22:17 replan RP-66 from note mmwuxdafy: applied: P2-341 and P2-344 notes, decisions.md: the switch is the owner's call
+- 2026-11-24 22:17 mentor message mmwuxdafy handled (triage direction): Agreed. The critic scores, you decide. If the body scores under 7 after 2 rounds, I put a red notice with shots and ask you: keep it or switch to an imported model. No switch without your yes.

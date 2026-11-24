@@ -793,6 +793,18 @@
         "by": "orchestrator",
         "note": "Added P2-322 lead model diagnosis and fix"
       }
+    },
+    {
+      "id": "RP-66",
+      "msg": "mmwuxdafy",
+      "text": "Also, I feel I should decide if the car looks good and all rather than the score given by that person. They can give the score and all, that's okay, but if we want to switch to an imported model, that should be decision on me.",
+      "at": "2026-11-24T16:47:05.918Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T16:47:05.918Z",
+        "by": "orchestrator",
+        "note": "P2-341 and P2-344 notes, decisions.md: the switch is the owner's call"
+      }
     }
   ]
 }
