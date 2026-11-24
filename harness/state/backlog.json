@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T07:00:43.765Z",
+  "updated": "2026-11-24T09:54:09.023Z",
   "phases": [
     {
       "id": "P0",
@@ -15345,6 +15345,26 @@
       "done": "2026-11-24T06:19:37.868Z",
       "summary": "snapdress.mjs provideDress, called by snapshot.mjs after the tiles: clones game/world/tiles/dress.json and dress/ from the main checkout when the source is consistent and its bake hash matches the snapshot's tiles.hash; digest check after the copy; statuses none, missing, refused, kept, copied (a refusal warns, never stops the snapshot). Self-checked: typecheck ok, vitest snapdress 7/7 and snapinputs 3/3, --help and wrong-flag exit 2, read-only check on the real main checkout OK (383 tiles). Quick not run in the light slot (no game; the next verifier snapshot is the live check).",
       "commit": "0bece96a"
+    },
+    {
+      "id": "P2-316",
+      "phase": "P2",
+      "title": "Red Fort stone and close range finish: photo-matched red-brown at 2 to 30 m, wear by cause, lodge windows, lit gate face at night",
+      "desc": "P2-311 merged below its bar (lm_red_fort critic 6.63, material 6, wear 6; report harness/reports/verify_notes/P2-311_round2.md). Root cause of two failed colour rounds: the builder tuned the stone by a hue reading at 45 m through haze, while the critic judges 2 to 30 m against the dated photos. Fix: sample the dated photos' stone (hue 12 to 17, saturation about 0.45, dusty) and the game's stone at 2, 10 and 30 m with a numeric patch check, then tune; one real wear cause (lime or soot at the parapets, feathered damp base band, stains); lodge windows with sill, leaf and glass; remove the dotted course joint serration at 2 m; light the gate face at night from a real lamp or drop its glow, soften the pale arch ring (also seen at 100 m); find the stray dark-red block above the far wall in rf_wide_day; barbican roof flat green from above (polish). Material and light only, no bake expected. lm_red_fort must reach 7.5 with no line under 6.",
+      "accept": [
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T09:54:09.022Z",
+      "type": "landmark"
     }
   ]
 }
