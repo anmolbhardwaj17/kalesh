@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T23:15:45.743Z",
+  "updated": "2026-11-24T23:25:37.531Z",
   "phases": [
     {
       "id": "P0",
@@ -15729,14 +15729,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.795Z",
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "started": "2026-11-24T20:49:15.728Z"
+      "started": "2026-11-24T20:49:15.728Z",
+      "done": "2026-11-24T23:25:37.500Z",
+      "summary": "Drivetrain: torque curve, ratios, clutch slip at 1,400 rpm launch, rpm shifts with 0.3 s pause, engine braking, aero and rolling drag, info gives rpm, gear, load. Builder: 0-100 12.12 s, top 165.5 km/h, 1-2 shift 3,871 to 2,142 rpm, coast 87.3 km/h after 5 s, ramp loss 0.1 km/h, replay fixture exact for car, auto, scooter, patrol_car. Orchestrator self-check on 0c5d1fe1: platform_engine and car_accel ok, godot tests 348 passed. Cost 0.052 ms a car over 0.0375, but 0.048 without the drivetrain (rise predates it): P2-349.",
+      "commit": "bc2c285f"
     },
     {
       "id": "P2-328",
