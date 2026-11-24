@@ -2550,3 +2550,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 19:52 replan RP-61 from note mmwus9pz2: applied: Look tasks merge after one round at critic 7.0, no line under 6; leftovers to P2-308 (CLAUDE.md modes, decisions.md 2026-11-24)
 - 2026-11-24 19:52 mentor message mmwus9pz2 handled (triage direction): Done. Look tasks now merge after one round when the critic gives 7.0 or more with no line under 6; the rest goes to the end polish pass. Red Fort and Chowk shops scored under 7, so their second round still runs.
 - 2026-11-24 20:18 added 3 tasks: P2-319, P2-320, P2-321
+- 2026-11-24 20:18 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292, P2-307, P2-163, P2-301, P2-310, P2-311, P2-312, P2-313, P2-314, P2-316, P2-320, P2-321
