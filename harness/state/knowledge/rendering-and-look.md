@@ -74,3 +74,4 @@ One line per gotcha. Detail and older lines: `harness/state/knowledge_archive/re
 - Under the 120 fps window cap, scenes cheaper than about 7 ms read 6 to 7 ms: use the ballast cost (P1-026).
 - Cost levers measured: shadow passes for small dressing (put wires on no-shadow meshes), module LOD distances, kit shading not geometry, road noise from a texture not hashes. (P0, P2-035, P2-100, P2-104)
 - `verify.mjs --only` runs checks first; use `--no-checks` for look iterations. (P2-010)
+- A kit change (kit_goods.gd etc.) changes the module library hash: rerun `shimmer.mjs layers` and `layers --set test` (about 51 min under load) or test_placement_layers fails; never wrap it in a short `timeout`, a killed pass leaves index.json deleted and half the tiles gone. cc_kiosk_sandstone LOD0 sits at 1980 of 2000 tris; module cloth normals are smoothed inside one piece only, keyed by position and side (P2-348).

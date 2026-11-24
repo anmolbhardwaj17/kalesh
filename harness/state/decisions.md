@@ -232,3 +232,6 @@ Anmol: "Do you think this report each and every time thing and verifying so much
 
 ## 2026-11-25 P2-327 rpm-only shifts
 With the drivetrain, gears shift by rpm only (up at 3,900, down at 1,500, as ladder_suv says); at 100 km/h full throttle the car is in 3rd near 3,750 rpm. No part-throttle shift schedule yet (P2-342 drive feel). Why: the task says use the numbers as they are. The car cost over 0.0375 ms predates this task (0.048 without the drivetrain) and goes to P2-349.
+
+## 2026-11-25 P2-348 kiosk triangle budget
+cc_kiosk_sandstone kept within the medium prop 2,000 triangle budget (1,980) by dropping the chamfers of its 12 small stone brackets, to fit printed stock. Why: stock reads at walk-up range, bracket chamfers do not.
