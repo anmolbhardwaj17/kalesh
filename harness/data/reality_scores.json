@@ -5082,28 +5082,44 @@
       "id": "lm_red_fort",
       "task": "P2-311",
       "date": "2026-11-24",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder P2-311 round 2",
-      "commit": "33df920b",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-311 5c0226b",
+      "commit": "5c0226b",
+      "source": {
+        "report": "harness/data/critic/P2-311/2026-11-24_2.json",
+        "role": "verifier",
+        "task": "P2-311",
+        "commit": "5c0226b"
+      },
       "sheet": "harness/reports/reality/lm_red_fort.jpg",
       "refs": [],
       "scores": {
-        "shape": 7.5,
-        "size": 7.5,
-        "material": 6.5,
+        "shape": 7,
+        "size": 7,
+        "material": 6,
         "wear": 6,
         "detail": 6.5,
-        "mounting": 7.5,
-        "light": 7,
-        "game": 7.5
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
       },
-      "average": 7,
+      "why": {
+        "shape": "two domed chhatri towers, white dome gallery with minarets and flag, faceted bastions and the barbican read as in the photos (v_gate_oblique, v_gate_far, pd01_chowk_to_fort_day); the pale arch ring shows from 100 m where the photo shows none, and at 30 m the arch is hidden by the barbican (v_gate_30m), as the builder argues",
+        "size": "wall now 21 m over the forecourt and the gate stands right against it (v_gate_30m, v_gate_oblique); barbican 10 m",
+        "material": "still one fairly saturated terracotta orange at 2 to 30 m against the dated photos' dusty red-brown (rf_barbican_2m, v_gate_30m); coursed stone with soft mottling, no razor edges",
+        "wear": "vertical rain streaks and a darker damp band at the foot read as wear (v_bastion_5m, rf_barbican_2m), but a hard-edged band, no soot, lime or stains, uniform across the wall",
+        "detail": "merlons, arched niches, cornice, faceted drums with chhatris, lodge windows; the lodge window is a flat black rectangle with a clipped sill stub (rf_lodge_3m) and a faint dotted serration on a course joint at 2 m (rf_barbican_2m",
+        "mounting": "stands on its footprint on the forecourt, nothing floats; a stray dark-red block stands above the far wall line in rf_wide_day",
+        "light": "night floods at the barbican foot are a real source and the bastions fall to silhouette (rf_gate_mid_night), but the gate face above reads glowing with no lamp reaching it, and the arch is a bright ring",
+        "game": "the owner's front is recognisable from the Chowk, the crossing and the forecourt; the stone colour is still off the photos"
+      },
+      "average": 6.63,
       "meets": false,
       "pass": false,
-      "notes": "Round 2: the dry moat is cut (22 m wide, 12 m deep), the wall stands 21 m over the forecourt and 33 m over its bed (pd01_to_lahori against pd01_day_p2 2023-11-29); barbican 10 m with a niche row, the gate's face and towers 8.5 and 10 m over the crest, iwan head and face over the barbican from 110 m; coursed worn stone redder and less saturated (hue 19, sat 0.54 at 45 m against the photo's 12 to 17, 0.45), runs and grime film, faceted bastions without stripes, trims off the coursing (no ghost band); floodlights at the barbican's foot light it at night; lodges with barred windows and painted doors; open door leaves; cloth flag with folds. Open: stone still a touch orange at mid range, joints a little dotted at 2 m, the two flood pools leave a darker middle at night",
+      "notes": "Average 6.63, under the 7.5 bar; lowest lines are 6 (material, wear). Next: pull the stone hue and saturation to the photos (muted red-brown, a lime or soot cause), soften the base band, a window with a sill and a leaf, check the stray block on the far wall",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-24",
@@ -5137,6 +5153,23 @@
             "mounting": 7,
             "light": 5.5,
             "game": 6.5
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder P2-311 round 2",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
           }
         }
       ]
