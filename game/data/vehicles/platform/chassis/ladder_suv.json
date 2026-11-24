@@ -36,7 +36,8 @@
     "anti_roll_n_per_m": 8000,
     "bump_stop": {"last_m": 0.025, "rate_x": 4}
   },
-  "roll": {"deg_per_g": 5},
+  "roll": {"_doc": "deg_per_g: the body roll the fit solves the anti-roll bars for (the front and rear anti_roll_n_per_m above give only their share). axis_height_m: the roll axis height under the centre of mass (front wishbones low, the rear live axle high); the side forces act there (P2-325).", "deg_per_g": 5, "axis_height_m": 0.25},
+  "pitch": {"_doc": "anti_dive: the share of the brake and drive pitch moment the suspension links carry (double wishbones in front, the live axle's links behind; P2-325). 0 is a plain spring.", "anti_dive": 0.25},
   "steering": {
     "_doc": "turning_circle_m kerb to kerb; ackermann the share of full Ackermann geometry; rate and return as the V2 car; cut_max and cut_kmh the lock lost with speed (as the V2 car).",
     "turning_circle_m": 10.8,
@@ -76,10 +77,10 @@
     "mass_kg": 28
   },
   "tyres": {
-    "_doc": "The V2 grip numbers per axle (game/vehicles/tyre_model.gd), started from the V2 car's; tuned in the drive feel task.",
-    "grip_front": 3.1,
-    "grip_rear": 2.2,
-    "grip_handbrake": 0.9,
+    "_doc": "The V2 grip numbers per axle (game/vehicles/tyre_model.gd); tuned in the drive feel task. P2-325: the grip is a road tyre's friction (about 1 g), not the V2 car's arcade 3.1 and 2.2: with the real roll axis of the suspension per axle a tall SUV on 3 g tyres tips over at full lock, as a real one would. The forward grip counts half in the grip circle, so braking still has 2 g.",
+    "grip_front": 1.05,
+    "grip_rear": 1.0,
+    "grip_handbrake": 0.5,
     "side_front": 1.2,
     "side_rear": 1.1,
     "side_damp": 0.2

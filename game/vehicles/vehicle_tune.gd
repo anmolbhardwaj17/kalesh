@@ -50,6 +50,33 @@ extends Resource
 ## Share of the side impulse that acts at the contact point height (the rest acts at the centre of mass): less lean.
 @export var roll_influence := 0.1
 
+@export_group("Suspension per axle")
+## The platform suspension (P2-325, game/vehicles/platform/suspension.gd), one entry per wheel in wheel order. Empty
+## (every hand written tune) steps the spring per unit mass above, exactly as before. With it: preloaded springs whose
+## travel counts from the loaded ride position (`rest` is then the hardpoint to wheel centre length at ride for every
+## wheel), a progressive bump stop, dampers in N s/m and anti-roll bars.
+## Spring rate at the wheel (N/m) and the spring force at the ride position (N, the static load of that corner).
+@export var spring_rate: Array = []
+@export var spring_preload: Array = []
+## Damper rates in bump and rebound (N s/m).
+@export var damp_bump: Array = []
+@export var damp_rebound: Array = []
+## Travel up to full bump and down to full droop from the ride position (m).
+@export var travel_up: Array = []
+@export var travel_down: Array = []
+## The bump stop: over its last `stop_last` metres of bump its rate climbs to stop_rate_x times the spring rate.
+@export var stop_last := 0.025
+@export var stop_rate_x := 4.0
+## Anti-roll bars: [left wheel index, right wheel index, rate N/m] per bar.
+@export var anti_roll: Array = []
+## Share of the drive and brake pitch moment that reaches the body (1: the forward impulse acts at the contact point,
+## as before; 1 - anti-dive: the suspension links carry the rest, so the nose dives and squats less).
+@export var pitch_influence := 1.0
+## Share of full Ackermann on the steered wheels (0: both turn by the steer angle, as before).
+@export var ackermann := 0.0
+## One wheel's spin inertia (kg m2) for its spin state; 0 takes a 20 kg wheel at the tyre radius.
+@export var wheel_inertia := 0.0
+
 @export_group("Stability")
 ## The hidden stabiliser (the scooter's, TECH.md "Vehicles (V2)"): while a wheel touches, a roll spring and damper about
 ## the forward axis keeps the body upright. Angular acceleration per radian of roll and per rad/s of roll rate; 0 is off.
@@ -124,11 +151,17 @@ func wheelbase() -> float:
 ## g / (stiffness x wheels) whatever the load on each, so it uses the mean hardpoint height (a platform car sets each
 ## axle's hardpoints apart so its body sits level, P2-324; the hand written tunes have all wheels at one height).
 func ride_height(gravity: float = 9.8) -> float:
-	var sag := gravity / (stiffness * wheels.size())
+	# preloaded springs (P2-325) sit at the ride position at rest: no sag
+	var sag := 0.0 if axle_springs() else gravity / (stiffness * wheels.size())
 	var y := 0.0
 	for w in wheels:
 		y += float(w[1])
 	return radius + (rest - sag) - y / wheels.size()
+
+
+## True when the tune has the platform suspension per wheel (P2-325).
+func axle_springs() -> bool:
+	return not spring_rate.is_empty() and spring_rate.size() == wheels.size()
 
 
 func force_share(gear: int) -> float:
@@ -141,4 +174,5 @@ func to_dict() -> Dictionary:
 		"stiffness": stiffness, "compression": compression, "relaxation": relaxation, "gripFront": grip_front, "gripRear": grip_rear,
 		"maxSteer": max_steer, "engineN": engine, "gearForce": gear_force, "gearTopKmh": gears, "brake": brake, "health": health,
 		"body": body, "cameraView": camera_view, "rollStiffness": roll_stiffness, "leanMaxDeg": snappedf(rad_to_deg(lean_max), 0.1),
+		"axleSprings": axle_springs(), "ackermann": ackermann,
 	}

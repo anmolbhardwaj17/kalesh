@@ -490,6 +490,28 @@
       "_note": "P2-324. The vehicle platform's first car, input only: vehicle('use', {id: 'suv_mule'}) in the course scene (the ladder_suv chassis fitted to the mule_suv box body from data, game/vehicles/platform/chassis_fit.gd). At rest on the flat straight (car('fit')): 4 wheels touch, the sill clearance 0.195 to 0.205 m, each wheel's static sag inside its travel; a full throttle run (vehicle('run') straight) reaches 100 km/h in 9 to 16 s of sim, time printed. Headless, time scale 4."
     },
     {
+      "name": "platform_susp",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_susp.js",
+          "timeout": 420000
+        }
+      ],
+      "_note": "P2-325. The suspension per axle with suv_mule in the course scene, input only (vehicle('run') presses the InputMap actions; the bounce probe pushes once on the bumper): bounce ride frequency front 1.15 to 1.35 Hz and rear 1.35 to 1.55 Hz, settled within 2 cycles; a steady 30 m circle at 52 km/h rolls 3 to 5 degrees with four wheels down; the brake from 100 km/h dives 1.5 to 3.0 degrees; full lock at 60 km/h never tips; the course kerb at 40 km/h rolls under 8 degrees with fewer than 6 bottomed ticks; the flyover joints lose no wheel before the joint window; the handbrake locks the rear wheels. Shots with D.input: platform_susp_kerb, platform_susp_circle, platform_susp_dive. Windowed (shots), probes at time scale 4."
+    },
+    {
+      "name": "platform_susp_cost",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_susp_cost.js",
+          "timeout": 180000
+        }
+      ],
+      "_note": "P2-325. Cost of the suspension per axle: vehicle('cost', {n: 16, id: 'suv_mule'}), 16 mules drive on the course straight beside the player; the median physics iteration with them less without, over 16. Acceptance 0.0375 ms or less a car per tick, printed with the machine load. Windowed at time scale 4."
+    },
+    {
       "name": "platform_fit_city",
       "query": "spawn=chandni_bollards_nsm&vehicle=suv_mule",
       "lockstep": true,

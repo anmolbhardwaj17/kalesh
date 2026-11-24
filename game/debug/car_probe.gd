@@ -4,7 +4,8 @@
 ## teleport does.
 ##   fit {at: [x, z], settleS}   the player's vehicle at rest: its fit report (platform cars; null for a .tres tune),
 ##                               the wheels that touch, the sill clearance (rays from the box bottom at mid wheelbase,
-##                               left and right, down to the ground), each wheel's static sag and the travel left, the
+##                               left and right, down to the ground), each wheel's static sag and the travel left (with
+##                               the preloaded springs of P2-325: its compression from the ride position), the
 ##                               body's pitch and roll. With `at` it is staged there first (the course scene's ground).
 ##   cars                        the platform car ids and whether each one fits ({id: {ok, error}})
 extends Node
@@ -74,6 +75,14 @@ func _fit(v: Node, o: Dictionary) -> Dictionary:
 		sills.append(snappedf(p.y - (hit.position as Vector3).y, 0.0001) if not hit.is_empty() else null)
 	var wheels := []
 	for i in v.wheel_count():
+		if tune.axle_springs():
+			# preloaded springs (P2-325): at rest a wheel sits near its ride position, between full droop and full bump
+			var x: float = v.susp_x[i]
+			var up := float(tune.travel_up[i])
+			var down := float(tune.travel_down[i])
+			wheels.append({"touches": v._hit[i] == 1, "sagM": snappedf(x, 0.0001), "bumpLeftM": snappedf(up - x, 0.0001),
+				"droopLeftM": snappedf(down + x, 0.0001), "inTravel": x > -down and x < up, "forceN": roundf(v.susp_force[i])})
+			continue
 		var length: float = v.susp_len[i]
 		var sag: float = tune.rest - length
 		var left: float = length - (tune.rest - tune.travel)
