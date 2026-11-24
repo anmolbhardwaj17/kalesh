@@ -7,6 +7,7 @@
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
+const PF := preload("res://world/props/prop_finish.gd")
 const SOURCE := "code_model"
 const LOD_M := [25.0, 70.0, 160.0]
 const SHADOW := [true, true, false]
@@ -48,7 +49,9 @@ static func build(lod: int) -> PM:
 	var x1 := L - T
 	m.box(Vector3(x0, y0, -0.0015), Vector3(x1, y1, 0.0015), 0.0)
 	m.use("print_sign")
-	# (seen from -Z the reader's right is -X, from +Z it is +X)
-	m.picture(Vector3(x1, y0, -0.0025), Vector3(x0, y0, -0.0025), Vector3(x0, y1, -0.0025), Vector3(x1, y1, -0.0025), Vector3.FORWARD)
-	m.picture(Vector3(x0, y0, 0.0025), Vector3(x1, y0, 0.0025), Vector3(x1, y1, 0.0025), Vector3(x0, y1, 0.0025), Vector3.BACK)
+	# (seen from -Z the reader's right is -X, from +Z it is +X; P2-301: the print one layer step, 4 mm, off the sheet's
+	# faces, WORLD_LOGIC.md "Coplanar layers": at 1 mm it flickered at every level, 241 px in the Lahori Gate view)
+	var zp := 0.0015 + PF.LIFT
+	m.picture(Vector3(x1, y0, -zp), Vector3(x0, y0, -zp), Vector3(x0, y1, -zp), Vector3(x1, y1, -zp), Vector3.FORWARD)
+	m.picture(Vector3(x0, y0, zp), Vector3(x1, y0, zp), Vector3(x1, y1, zp), Vector3(x0, y1, zp), Vector3.BACK)
 	return m

@@ -10,7 +10,7 @@
   "files": [
     "game/assets/library/handcart/handcart.glb"
   ],
-  "sha256": "dcd806a9ba748eb81218ecad5b8c06daf300abadecf87a71e8e4336e0bfd5996",
+  "sha256": "6ac8abd0bc094cae688f15c9608e0cb141193c0ad27f5c6b7b538ff5cc0d397b",
   "measured": {
     "tris": [
       1932,
@@ -27,6 +27,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-19T18:39:03.234Z",
+  "date": "2026-11-24T02:56:08.009Z",
   "report": "harness/reports/intake/handcart.json"
 }

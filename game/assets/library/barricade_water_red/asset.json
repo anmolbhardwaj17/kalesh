@@ -10,7 +10,7 @@
   "files": [
     "game/assets/library/barricade_water_red/barricade_water_red.glb"
   ],
-  "sha256": "7f83a8d925353ee035e29bfb8066280a06511d69ee15a3448baec643a3b22b22",
+  "sha256": "01602a46333b740bd8443e543efbf0c26900af7f56fb223bd3939579e677473c",
   "measured": {
     "tris": [
       1370,
@@ -25,6 +25,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-18T23:19:03.984Z",
+  "date": "2026-11-24T02:37:49.050Z",
   "report": "harness/reports/intake/barricade_water_red.json"
 }

@@ -13,6 +13,10 @@ const Parts := preload("res://world/landmarks/parts.gd")
 const Fill := preload("res://world/landmarks/parts_fill.gd")
 
 const SECTORS := 6
+## Two of the fort's buildings closer than this (m) touch: they go into one part (P2-301).
+const TOUCH_M := 1.0
+## A group of buildings this far (m) past a gate's reach goes into the gate's part (P2-301).
+const GATE_REACH_M := 30.0
 ## The Lal Qila metro lodge's sandstone (P2-298 round 2): a browner, less saturated red than the fort's far walls, read
 ## at 1.5 m against the street photos of the metro entries (Street View 06): weathered, not fresh-cut orange.
 const LODGE := Color("#855246")
@@ -43,16 +47,78 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 		m.use("gate%d" % k)
 		_gate(m, gates[k], lod)
 	# the fort's own buildings round its gates and outside its wall go into the lightest part so far (each part stays
-	# under the hero rule's 25,000 triangles)
+	# under the hero rule's 25,000 triangles), a group of buildings that touch one another into one part: the mesh
+	# finish runs part by part, and two touching buildings in two parts flickered where their walls and roofs meet
+	# (P2-301, the Lahori Gate view)
 	var names: Array = m.part_names()
-	for b: Dictionary in kit.get("blocks", []):
+	var blocks: Array = kit.get("blocks", [])
+	for group: Array in _touching(blocks):
 		var best := ""
 		for n: String in names:
 			if best == "" or m.count(n) < m.count(best):
 				best = n
+		# a group round a gate (its barbican, guard rooms) goes in with the gate, whose foot it meets
+		var gk := _gate_of(blocks, group, gates)
+		if gk >= 0:
+			best = "gate%d" % gk
 		m.use(best if best != "" else "blocks")
-		_block(m, b, lod)
+		for k: int in group:
+			_block(m, blocks[k], lod)
 	return {"heightM": city_h, "heightPart": "the crest of the city side wall (merlons excluded)"}
+
+
+## The blocks in groups that touch (footprints within TOUCH_M of each other), each group in the blocks' order.
+static func _touching(blocks: Array) -> Array:
+	var rings := []
+	for b: Dictionary in blocks:
+		var r := PackedVector2Array()
+		for q: Array in b.get("ring", []):
+			r.append(Vector2(float(q[0]), float(q[1])))
+		rings.append(r)
+	var group := range(blocks.size())
+	for i in blocks.size():
+		for j in range(i + 1, blocks.size()):
+			if group[i] != group[j] and _rings_touch(rings[i], rings[j]):
+				var from: int = group[j]
+				for k in group.size():
+					if group[k] == from:
+						group[k] = group[i]
+	var out := {}
+	for k in group.size():
+		if not out.has(group[k]):
+			out[group[k]] = []
+		(out[group[k]] as Array).append(k)
+	return out.values()
+
+
+## The gate a group of blocks stands round (a block's middle within GATE_REACH_M of the gate's own reach), or -1.
+static func _gate_of(blocks: Array, group: Array, gates: Array) -> int:
+	for k: int in group:
+		var c := Vector2.ZERO
+		var ring: Array = (blocks[k] as Dictionary).get("ring", [])
+		for q: Array in ring:
+			c += Vector2(float(q[0]), float(q[1]))
+		c /= maxf(1.0, ring.size())
+		for g in gates.size():
+			if c.distance_to(gates[g].at) < float(gates[g].half) + GATE_REACH_M:
+				return g
+	return -1
+
+
+static func _rings_touch(a: PackedVector2Array, b: PackedVector2Array) -> bool:
+	if a.is_empty() or b.is_empty():
+		return false
+	if not Geometry2D.intersect_polygons(a, b).is_empty():
+		return true
+	for p: Vector2 in a:
+		for i in b.size():
+			if Geometry2D.get_closest_point_to_segment(p, b[i], b[(i + 1) % b.size()]).distance_to(p) < TOUCH_M:
+				return true
+	for p: Vector2 in b:
+		for i in a.size():
+			if Geometry2D.get_closest_point_to_segment(p, a[i], a[(i + 1) % a.size()]).distance_to(p) < TOUCH_M:
+				return true
+	return false
 
 
 ## The gates: centre on the wall line, the wall's direction and outward normal there, its ground and wall height.

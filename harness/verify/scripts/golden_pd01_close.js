@@ -4,6 +4,8 @@
 // the ground. Same frame as golden_pd01_views.js (world metres, compass heading). Shots pd01c_<view>_<light>.
 // With params.audit (scenario golden_pd01_audit) every view is also measured by the material audit (city('materials'),
 // game/debug/material_probe.gd, as material_views.js does): the run fails on any problem the registry does not list as debt.
+// With params.audit or params.shadows, the near shadow check of rule lk_prop_near_shadow at the fixed golden views and the
+// owner's view of note mmwqkzs65 (P2-301, below).
 // Use: node harness/bin/shoot.mjs --query "time=15" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_close.js
 const S = window.__sim;
 const D = S.D;
@@ -50,6 +52,54 @@ for (const [name, x, z, heading, ahead] of VIEWS) {
     audit.views[name] = { counts: r.counts, materials: r.materials.filter((m) => m.blocks >= 20).map((m) => ({ material: m.material, id: m.id, share: m.share, detail: m.detail })) };
     for (const p of r.problems) (p.debt ? audit.debt : audit.problems).push({ view: name, ...p });
   }
+}
+// P2-301, rule lk_prop_near_shadow (owner note mmwqkzs65, 2026-11-21: "stones and pots on Chandni Chowk Road ... don't
+// cast a shadow"): at each fixed golden view (GOLDEN_STREET.md section 7, the shimmer views cov_pd01_*) and the owner's
+// view of that note (the Chowk mouth looking west along Chandni Chowk Road over its octagonal bollards and terracotta
+// planters, kept as pd01c_owner_mmwqkzs65_<light>), the dressing props within 30 m of the camera drawn by a level that
+// casts no sun shadow (state().world.dressing.nearNoShadow, dressing.gd near_shadow): 0 allowed. The same views are
+// counted once more under the rule before P2-160 (stream('dressing', {shadowRule: 'big'}): only the big kinds cast),
+// which must find the owner's case (more than 0), so the check is shown able to fail.
+const SHADOW_VIEWS = [
+  // [name, eye [x, z], target [x, z], eye height over the ground, shot]
+  ['pd01_market_fp_n', [1306.5, -4187.8], [1313.45, -4227.19], 1.7],
+  ['pd01_market_fp_s', [1323.8, -4287.8], [1316.85, -4248.41], 1.7],
+  ['pd01_crossing_chowk', [1333.6, -4303.8], [1293.7, -4306.59], 1.7],
+  ['pd01_chowk_mouth_w', [1313.6, -4304.8], [1273.7, -4307.59], 1.7],
+  ['pd01_chowk_to_fort', [1281.6, -4306.8], [1321.5, -4304.01], 1.7],
+  ['pd01_to_lahori', [1349.6, -4307.8], [1389.38, -4311.98], 1.7],
+  ['pd01_fortside_to_market', [1340.6, -4229.8], [1300.75, -4233.29], 1.7],
+  ['pd01_stand', [1335.6, -4189.8], [1340.47, -4229.5], 1.7],
+  ['pd01_south_drive', [1350.6, -4402.8], [1348.51, -4362.85], 1.4],
+  ['pd01c_owner_mmwqkzs65', [1309.0, -4306.0], [1270.0, -4302.5], 1.65, true],
+];
+if (P.audit || P.shadows) {
+  const shade = { views: {}, now: 0, before: 0 };
+  for (const [name, eye, look, h, shoot] of SHADOW_VIEWS) {
+    if (only && !only.includes(name)) continue;
+    // the player stands 3 m behind the eye (out of the frame); the ground there gives the eye's height
+    const fl = Math.hypot(look[0] - eye[0], look[1] - eye[1]) || 1;
+    await D.teleport([eye[0] - ((look[0] - eye[0]) / fl) * 3, 0, eye[1] - ((look[1] - eye[1]) / fl) * 3]);
+    await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 30, label: `${name}: tiles attached` });
+    const gy = D.state().player.pos[1];
+    await D.setCamera({ pos: [eye[0], gy + h, eye[1]], target: [look[0], gy + 0.5, look[1]] });
+    await S.waitSim(1.5);
+    const d = D.state().world.dressing || {};
+    const before = await D.stream('dressing', { shadowRule: 'big' });
+    const after = await D.stream('dressing', { shadowRule: 'near' });
+    shade.views[name] = { cast: d.nearCast, none: d.nearNoShadow, kinds: d.nearNoShadowKinds, beforeNone: before.none, beforeKinds: before.kinds, afterNone: after.none };
+    shade.now += (d.nearNoShadow || 0) + (after.none || 0);
+    shade.before += before.none || 0;
+    S.log(`SHADOW ${name}: ${d.nearCast} props within 30 m cast, ${d.nearNoShadow} do not; under the old rule ${before.none} would not`);
+    if (shoot) {
+      await S.waitSim(0.5);
+      await S.shot(`${name}_${light}`);
+    }
+  }
+  out.nearShadow = shade;
+  S.log('near shadow', { now: shade.now, before: shade.before });
+  if (shade.now > 0) return S.failed(`rule lk_prop_near_shadow: ${shade.now} dressing props within 30 m of the golden view cameras cast no shadow: ${Object.entries(shade.views).filter(([, v]) => v.none || v.afterNone).map(([k, v]) => `${k} ${JSON.stringify(v.kinds)}`).join('; ')}`, out);
+  if (!(shade.before > 0)) return S.failed('rule lk_prop_near_shadow: the old rule (only big kinds cast) found no prop without a shadow either, so this check cannot see the owner case of note mmwqkzs65', out);
 }
 await D.setCamera(null);
 if (P.audit) {
