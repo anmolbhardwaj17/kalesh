@@ -20,7 +20,7 @@ const DebugInput := preload("res://debug/debug_input.gd")
 const PROTOCOL := 1
 const METHODS := [
 	"ping", "state", "clock", "frames", "input", "perf", "load", "teleport", "setCamera", "timeScale", "hold",
-	"events", "hud", "shot", "quality", "timeOfDay", "bench", "stream", "vehicle", "foot", "traffic", "gps", "reel", "fly", "people", "audio", "quit",
+	"events", "hud", "shot", "quality", "timeOfDay", "bench", "stream", "vehicle", "car", "foot", "traffic", "gps", "reel", "fly", "people", "audio", "quit",
 ]
 const QUALITY_PRESETS := ["low", "medium", "high"]
 
@@ -207,6 +207,8 @@ func _call(method: String, a: Array) -> Dictionary:
 			return await _stream_probe().hook(a)
 		"vehicle":
 			return await _vehicle_probe().hook(a)
+		"car":
+			return await _probe("CarProbe", "res://debug/car_probe.gd").hook(method, a)
 		"foot":
 			return await _foot_probe().hook(a)
 		"city":

@@ -1,0 +1,95 @@
+{
+  "_doc": "Chassis spec ladder_suv (harness/design/VEHICLE_PLATFORM.md section 2, P2-324): a frame under the body, engine in front, drive to the rear. Units: metres, kilograms, newtons, seconds, rpm, radians unless a field says deg. Front is -Z, right is +X, up is +Y, never mirrored. Read by game/vehicles/platform/chassis_spec.gd; game/vehicles/platform/chassis_fit.gd turns it plus a body's needs and a build sheet into the tune the vehicle steps with. Ranges are [low, high].",
+  "id": "ladder_suv",
+  "name": "Ladder frame SUV, front engine, rear drive",
+  "fit": {
+    "wheelbase_m": [2.55, 2.95],
+    "track_front_m": [1.40, 1.62],
+    "track_rear_m": [1.40, 1.62],
+    "ground_clearance_m": [0.16, 0.26],
+    "tyre_radius_m": [0.33, 0.40]
+  },
+  "mass": {
+    "_doc": "kg is the chassis without the body, unsprung corners included; centre_height_m above the ground at the ride position; front_share of the chassis weight on the front axle.",
+    "kg": 1050,
+    "centre_height_m": 0.48,
+    "front_share": 0.56,
+    "unsprung_corner_kg": 45
+  },
+  "front": {
+    "kind": "double_wishbone_coil",
+    "ride_hz": 1.25,
+    "damping_bump": 0.28,
+    "damping_rebound": 0.55,
+    "travel_bump_m": 0.10,
+    "travel_droop_m": 0.11,
+    "anti_roll_n_per_m": 22000,
+    "bump_stop": {"last_m": 0.025, "rate_x": 4}
+  },
+  "rear": {
+    "kind": "live_axle_coil",
+    "ride_hz": 1.45,
+    "damping_bump": 0.28,
+    "damping_rebound": 0.55,
+    "travel_bump_m": 0.11,
+    "travel_droop_m": 0.13,
+    "anti_roll_n_per_m": 8000,
+    "bump_stop": {"last_m": 0.025, "rate_x": 4}
+  },
+  "roll": {"deg_per_g": 5},
+  "steering": {
+    "_doc": "turning_circle_m kerb to kerb; ackermann the share of full Ackermann geometry; rate and return as the V2 car; cut_max and cut_kmh the lock lost with speed (as the V2 car).",
+    "turning_circle_m": 10.8,
+    "ackermann": 0.8,
+    "rate_rad_s": 1.1,
+    "return_rad_s": 1.85,
+    "cut_max": 0.6,
+    "cut_kmh": 170
+  },
+  "engine": "d22_130",
+  "engines": {
+    "d22_130": {
+      "_doc": "2.2 litre diesel four. torque_nm: [rpm, N m] points; peak power about 97 kW at 3,750 rpm.",
+      "idle_rpm": 800,
+      "redline_rpm": 4500,
+      "torque_nm": [[800, 180], [1200, 250], [1600, 300], [2800, 300], [3750, 247], [4500, 190]],
+      "engine_brake_nm": 45,
+      "cylinders": 4,
+      "fuel": "diesel"
+    }
+  },
+  "gearbox": {
+    "ratios": [4.10, 2.25, 1.40, 1.00, 0.80, 0.66],
+    "reverse": 3.90,
+    "final_drive": 3.73,
+    "efficiency": 0.88,
+    "shift_up_rpm": 3900,
+    "shift_down_rpm": 1500,
+    "shift_time_s": 0.3
+  },
+  "drive": {"layout": "rear", "front_share": 0.0},
+  "wheels": {
+    "tyre": "235/65 R17",
+    "radius_m": 0.369,
+    "width_m": 0.235,
+    "rim": "17 x 7",
+    "mass_kg": 28
+  },
+  "tyres": {
+    "_doc": "The V2 grip numbers per axle (game/vehicles/tyre_model.gd), started from the V2 car's; tuned in the drive feel task.",
+    "grip_front": 3.1,
+    "grip_rear": 2.2,
+    "grip_handbrake": 0.9,
+    "side_front": 1.2,
+    "side_rear": 1.1,
+    "side_damp": 0.2
+  },
+  "brakes": {
+    "stop_from_100_m": 43,
+    "front_share": 0.65,
+    "handbrake_share_of_rear": 0.5,
+    "disc_m": 0.30
+  },
+  "drag": {"rolling": 0.015},
+  "exhaust": {"pipes": 1, "side": "rear_right", "tip_m": 0.06, "sound": "diesel four with a soft silencer"}
+}
