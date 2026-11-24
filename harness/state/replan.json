@@ -733,6 +733,30 @@
         "by": "orchestrator",
         "note": "Added P2-310, P2-311, P2-312 to the golden order (after P2-306, before P2-301, P2-164 and P2-165); photos in harness/design/reference/owner/2026-11-22_early_look"
       }
+    },
+    {
+      "id": "RP-61",
+      "msg": "mmwus9pz2",
+      "text": "Regarding the suggestion you gave to make it faster, yeah, let's do it.",
+      "at": "2026-11-24T14:22:14.556Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T14:22:14.556Z",
+        "by": "orchestrator",
+        "note": "Look tasks merge after one round at critic 7.0, no line under 6; leftovers to P2-308 (CLAUDE.md modes, decisions.md 2026-11-24)"
+      }
+    },
+    {
+      "id": "RP-62",
+      "msg": "mmwut76xz",
+      "text": "Now my concern is that I'll show you the shops. One second. [Image 4] If you see, bus stand is coming out of the footpath. [Image 5] Top looks too weird from angles. [Image 6] [Image 7] [Image 8] These boundary in this looks great, but I feel it should be covered from all sides, not just two side...",
+      "at": "2026-11-24T14:48:59.928Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T14:48:59.928Z",
+        "by": "orchestrator",
+        "note": "Three tasks added: P2-319 time picker (priority 1), P2-320 shop interiors and awning tops, P2-321 bus shelter and jaali ring; P2-320 and P2-321 now gate P2-165"
+      }
     }
   ]
 }
