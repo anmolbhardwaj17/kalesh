@@ -817,6 +817,18 @@
         "by": "orchestrator",
         "note": "Car lane: own car tests only, no quick per task; logic tasks self-checked by the orchestrator; a car checkpoint verifier every 3 or 4 car tasks; look tasks keep a verifier (project rules and decisions.md)"
       }
+    },
+    {
+      "id": "RP-68",
+      "msg": "mmwv9y8jl",
+      "text": "Oh man, that would be great. Let's do it.",
+      "at": "2026-11-24T22:37:20.379Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T22:37:20.379Z",
+        "by": "orchestrator",
+        "note": "Project rules and decisions.md: fewer repeat checks; both running builders told to skip verify --quick"
+      }
     }
   ]
 }
