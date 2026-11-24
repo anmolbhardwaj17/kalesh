@@ -1,0 +1,10 @@
+{
+  "_doc": "Build sheet suv_mule (P2-324): one platform car, the ladder_suv chassis under the mule_suv box body. game/vehicles/platform/platform_cars.gd fits it into the tune the vehicle steps with (--vehicle=suv_mule, vehicle('use', {id: 'suv_mule'})). extra_mass_kg is what the sheet adds (driver, fittings); paint is an sRGB hex colour; camera_view the chase view it starts in.",
+  "id": "suv_mule",
+  "name": "Mule SUV",
+  "chassis": "ladder_suv",
+  "body": "mule_suv",
+  "extra_mass_kg": 0,
+  "paint": "#5d6166",
+  "camera_view": "wide"
+}

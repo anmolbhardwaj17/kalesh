@@ -478,6 +478,31 @@
       "_note": "P1-021. The scooter (game/data/vehicles/scooter.tres): top speed 88 to 92 km/h with full throttle. Runs in the course scene (load('course')) after vehicle('use') swaps in the tune, headless, at time scale 4; the probe is the debug hook vehicle('run') (game/debug/vehicle_probe.gd), which presses the InputMap actions and measures in sim ticks."
     },
     {
+      "name": "platform_fit",
+      "query": "style=none",
+      "headless": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_fit.js",
+          "timeout": 180000
+        }
+      ],
+      "_note": "P2-324. The vehicle platform's first car, input only: vehicle('use', {id: 'suv_mule'}) in the course scene (the ladder_suv chassis fitted to the mule_suv box body from data, game/vehicles/platform/chassis_fit.gd). At rest on the flat straight (car('fit')): 4 wheels touch, the sill clearance 0.195 to 0.205 m, each wheel's static sag inside its travel; a full throttle run (vehicle('run') straight) reaches 100 km/h in 9 to 16 s of sim, time printed. Headless, time scale 4."
+    },
+    {
+      "name": "platform_fit_city",
+      "query": "spawn=chandni_bollards_nsm&vehicle=suv_mule",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_fit_city.js",
+          "timeout": 300000,
+          "data": "harness/data/fixtures/city_routes.json"
+        }
+      ],
+      "_note": "P2-324. --vehicle=suv_mule starts the city in the first platform car (SpawnPins.vehicle_tune resolves platform car ids): state().player.vehicle suv_mule, 4 wheels down at the pin (car('fit')), shot platform_fit_city (chase view: a box body on four wheels); a short drive on route chandni_bollards with real inputs and a stop, shot platform_fit_city_drive; the car from 3 m off its left side with the sim held, platform_fit_city_side. Lockstep."
+    },
+    {
       "name": "scooter_accel",
       "query": "style=none",
       "headless": true,

@@ -4,7 +4,8 @@
 ## way teleport does. Run in the course scene (scene id `course`, game/scenes/course/).
 ##   info                    the player vehicle: tune, speed, heading, gear, contacts, health, script cost, camera view
 ##   use {id}                the player drives another vehicle (game/data/vehicles/<id>.tres: car, auto, scooter,
-##                           patrol_car), made where the old one stands; the chase camera takes it in its tune's view
+##                           patrol_car; or a platform car, game/data/vehicles/platform/cars/<id>.json, P2-324), made
+##                           where the old one stands; the chase camera takes it in its tune's view
 ##   run {test}              one feel probe, answers its numbers: straight (latency, 0 to opts.mark km/h (100), top
 ##                           speed, opts.brakeFrom (100) to 0; opts.until "<kmh>" stops the throttle 1 km/h over it),
 ##                           lock (full right lock radius at a held speed, opts.kmh, default 38), kerb (a one-sided
@@ -20,6 +21,7 @@ extends Node
 const Course := preload("res://bench/physics/course.gd")
 const Routes := preload("res://debug/vehicle_routes.gd")
 const Vehicle := preload("res://vehicles/vehicle.gd")
+const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const ACTIONS := ["throttle", "brake", "steer_left", "steer_right", "handbrake"]
 
 var _rec := false
@@ -48,8 +50,11 @@ func hook(a: Array) -> Dictionary:
 		"use":
 			var id := str(o.get("id", "car"))
 			var path := "res://data/vehicles/%s.tres" % id
-			if not id.is_valid_filename() or not ResourceLoader.exists(path):
-				return {"ok": false, "error": "vehicle(use): no tune %s" % path}
+			if id.is_valid_filename() and not ResourceLoader.exists(path):
+				# a platform car (P2-324): its build sheet, fitted when the vehicle loads it
+				path = PlatformCars.path_of(id)
+			if not id.is_valid_filename() or path == "":
+				return {"ok": false, "error": "vehicle(use): no tune res://data/vehicles/%s.tres and no platform car %s" % [id, id]}
 			return {"ok": true, "result": await _use(v, path)}
 		"run":
 			if get_tree().current_scene == null or not get_tree().current_scene.has_method("ground_y"):

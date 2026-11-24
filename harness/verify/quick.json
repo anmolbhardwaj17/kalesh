@@ -265,6 +265,30 @@
       ]
     },
     {
+      "path": "game/vehicles/platform/",
+      "scenarios": [
+        "platform_fit",
+        "platform_fit_city",
+        "car_accel",
+        "auto_top",
+        "scooter_top"
+      ]
+    },
+    {
+      "path": "game/data/vehicles/platform/",
+      "scenarios": [
+        "platform_fit",
+        "platform_fit_city"
+      ]
+    },
+    {
+      "path": "game/debug/car_probe.gd",
+      "scenarios": [
+        "platform_fit",
+        "platform_fit_city"
+      ]
+    },
+    {
       "path": "game/data/vehicles/",
       "scenarios": [
         "car_accel",

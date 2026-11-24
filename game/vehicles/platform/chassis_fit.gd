@@ -1,0 +1,308 @@
+## The fit of the vehicle platform (harness/design/VEHICLE_PLATFORM.md sections 2 and 3, P2-324): a chassis spec
+## (chassis_spec.gd), a body's needs block (body_needs.gd) and a build sheet go in; the tune the V2 vehicle steps with
+## (vehicle_tune.gd) and a report dictionary come out. Nobody writes the tune of a platform car by hand.
+##   fit(chassis, needs, sheet) -> {ok, error, errors, tune, report}; a failed fit has ok false and a named error
+##   (`fit_wheelbase_out_of_range`, `fit_track_front_out_of_range`, `fit_track_rear_out_of_range`,
+##   `fit_clearance_out_of_range`, `fit_tyre_radius_out_of_range`, `fit_engine_unknown`, `fit_turning_circle_too_small`,
+##   `fit_axle_too_light`, `fit_tyre_too_big_for_arch`, or the first chassis_* or needs_* error of the inputs).
+## What it works out: the four hardpoints at the body's wheelbase and tracks; total mass, centre of mass, axle loads and
+## inertia from chassis, body and sheet; spring rates per axle from the ride frequency and the sprung corner mass
+## ((2 pi f)^2 m); dampers from the damping ratios; the tyre in the arch at full bump; the outer and inner wheel lock
+## from the turning circle (Ackermann share); brake force from the stop target and the mass; drag from the body's drag
+## area; the gear table from the ratios and the torque curve.
+## Until the suspension and engine tasks land, the tune is the one vehicle.gd steps today: one spring stiffness from
+## the mean of the two axle rates (per kg of the whole car, with the hardpoints per axle set so the body sits level at
+## rest), one steer angle (the single track angle that gives the turning circle), a gear table (force share and top
+## speed per gear) and a linear drag matched at 120 km/h. Front is -Z, right is +X, up is +Y; the tune's origin is
+## the centre of mass. Pure logic, unit tested (game/tests/test_chassis_fit.gd). No class_name: loaded by path.
+extends RefCounted
+
+const Tune := preload("res://vehicles/vehicle_tune.gd")
+const ChassisSpec := preload("res://vehicles/platform/chassis_spec.gd")
+const BodyNeeds := preload("res://vehicles/platform/body_needs.gd")
+
+const G := 9.8
+## One sim tick (SimClock): the brake caps are impulses per wheel and tick.
+const TICK := 1.0 / 60.0
+const AIR_DENSITY := 1.225
+## The linear drag of the V2 vehicle matches the real drag (air plus rolling) at this speed.
+const DRAG_REF_KMH := 120.0
+## The tyre keeps this much room under the arch at full bump.
+const ARCH_SPARE_M := 0.025
+## The spring's unloaded length over the travel (the hardpoint sits this much higher than it must).
+const REST_MARGIN_M := 0.05
+## The frame drawn as a slab for the inertia: this high and this much longer than the wheelbase.
+const FRAME_H := 0.35
+const FRAME_OVERHANG := 1.0
+
+
+static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {}) -> Dictionary:
+	var ce := ChassisSpec.validate(chassis)
+	if not ce.is_empty():
+		return _fail(ce[0], ce)
+	var nr := BodyNeeds.read(needs_in)
+	if not (nr.errors as Array).is_empty():
+		return _fail(nr.errors[0], nr.errors)
+	var n: Dictionary = nr.needs
+	var wh: Dictionary = chassis.wheels
+	var r_tyre: float = wh.radius_m if is_nan(float(n.tyre_radius_m)) else n.tyre_radius_m
+	var w_tyre: float = wh.width_m if is_nan(float(n.tyre_width_m)) else n.tyre_width_m
+	var engine_id: String = str(chassis.engine) if str(n.engine) == "" else str(n.engine)
+	if not (chassis.engines as Dictionary).has(engine_id):
+		return _fail("fit_engine_unknown", ["the body asks for engine %s; the chassis has %s" % [engine_id, ", ".join((chassis.engines as Dictionary).keys())]])
+	var L := float(n.wheelbase_m)
+	var tf := float(n.track_front_m)
+	var tr := float(n.track_rear_m)
+	var sill := float(n.sill_clearance_m)
+	for c: Array in [["wheelbase_m", L, "fit_wheelbase_out_of_range"], ["track_front_m", tf, "fit_track_front_out_of_range"],
+			["track_rear_m", tr, "fit_track_rear_out_of_range"], ["ground_clearance_m", sill, "fit_clearance_out_of_range"],
+			["tyre_radius_m", r_tyre, "fit_tyre_radius_out_of_range"]]:
+		var rg: Array = chassis.fit[c[0]]
+		if float(c[1]) < float(rg[0]) - 1e-6 or float(c[1]) > float(rg[1]) + 1e-6:
+			return _fail(c[2], ["%s %.3f m is outside the chassis range %.3f to %.3f m" % [c[0], c[1], rg[0], rg[1]]])
+	var notes: Array[String] = []
+
+	# mass: chassis + body + sheet; x is the distance behind the front axle, y the height over the ground at rest
+	var cm: Dictionary = chassis.mass
+	var m_ch := float(cm.kg)
+	var m_body := float(n.mass_kg)
+	var m_sheet := float(sheet.get("extra_mass_kg", 0.0))
+	var mc: Dictionary = n.mass_centre
+	var ch_x := (1.0 - float(cm.front_share)) * L
+	var ch_y := float(cm.centre_height_m)
+	var b_x := float(mc.behind_front_axle_m)
+	var b_y := float(mc.height_m)
+	var M := m_ch + m_body + m_sheet
+	# the sheet's mass (driver, fittings) sits at the body's centre
+	var x_cg := (m_ch * ch_x + (m_body + m_sheet) * b_x) / M
+	var y_cg := (m_ch * ch_y + (m_body + m_sheet) * b_y) / M
+	var share_f := 1.0 - x_cg / L
+	var axle_f := M * share_f
+	var axle_r := M - axle_f
+	var u := float(cm.unsprung_corner_kg)
+	var corner_f := (axle_f - 2.0 * u) * 0.5
+	var corner_r := (axle_r - 2.0 * u) * 0.5
+	if corner_f <= 0.0 or corner_r <= 0.0:
+		return _fail("fit_axle_too_light", ["an axle carries less than its unsprung mass (front %.0f kg, rear %.0f kg)" % [axle_f, axle_r]])
+
+	# springs: rate = (2 pi f)^2 times the sprung corner mass, per axle; the V2 vehicle has one stiffness (the mean)
+	var fr: Dictionary = chassis.front
+	var rr: Dictionary = chassis.rear
+	var k_f := pow(TAU * float(fr.ride_hz), 2.0) * corner_f
+	var k_r := pow(TAU * float(rr.ride_hz), 2.0) * corner_r
+	var k_mean := (k_f + k_r) * 0.5
+	var sag_f := axle_f * 0.5 * G / k_mean
+	var sag_r := axle_r * 0.5 * G / k_mean
+
+	# the tyre in its arch at full bump: with no arch_centre_up_m the arch is drawn round the wheel at full bump
+	var bump_f := float(fr.travel_bump_m)
+	var bump_r := float(rr.travel_bump_m)
+	var arch_r := float(n.arch_radius_m)
+	var arch := {}
+	for side: Array in [["front", bump_f], ["rear", bump_r]]:
+		var bump: float = side[1]
+		var up: float = bump if is_nan(float(n.arch_centre_up_m)) else float(n.arch_centre_up_m)
+		var spare := arch_r - (r_tyre + bump - up)
+		var cut := 0.0
+		if spare < ARCH_SPARE_M - 1e-9:
+			cut = ARCH_SPARE_M - spare
+			if bump - cut <= 0.0:
+				return _fail("fit_tyre_too_big_for_arch", ["the %s tyre (radius %.3f m) does not fit the arch (radius %.3f m) even at rest" % [side[0], r_tyre, arch_r]])
+			notes.append("%s bump travel cut by %.3f m so the tyre clears the arch by %.3f m" % [side[0], cut, ARCH_SPARE_M])
+		arch[side[0]] = {"centreUpM": snappedf(up, 0.0001), "spareAtBumpM": snappedf(spare + cut, 0.0001), "bumpCutM": snappedf(cut, 0.0001)}
+	bump_f -= float(arch.front.bumpCutM)
+	bump_r -= float(arch.rear.bumpCutM)
+	# the V2 spring is symmetric about its unloaded length: the travel holds the static sag plus the bump of each axle
+	var travel := maxf(sag_f + bump_f, sag_r + bump_r)
+	var rest := travel + REST_MARGIN_M
+	var droop_f := float(fr.travel_droop_m)
+	var droop_r := float(rr.travel_droop_m)
+	if sag_f < droop_f or sag_r < droop_r:
+		notes.append("droop is short of the spec until the preloaded springs land (front %.3f of %.3f m, rear %.3f of %.3f m)" % [sag_f, droop_f, sag_r, droop_r])
+	# dampers: c = 2 zeta sqrt(k m) for a corner of the V2 vehicle (a quarter of the whole mass on the mean spring)
+	var crit := 2.0 * sqrt(k_mean * M * 0.25)
+	var zb := (float(fr.damping_bump) + float(rr.damping_bump)) * 0.5
+	var zr := (float(fr.damping_rebound) + float(rr.damping_rebound)) * 0.5
+	var stop: Dictionary = fr.get("bump_stop", {"last_m": 0.025, "rate_x": 4.0})
+
+	# steering: the outer front wheel's tyre centre runs on the turning circle less half a tyre width
+	var st: Dictionary = chassis.steering
+	var r_outer := float(st.turning_circle_m) * 0.5 - w_tyre * 0.5
+	if r_outer <= L or r_outer * r_outer - L * L <= pow(tf, 2.0):
+		return _fail("fit_turning_circle_too_small", ["a %.2f m turning circle cannot be met with a %.3f m wheelbase" % [st.turning_circle_m, L]])
+	var lock_outer := asin(L / r_outer)
+	var x_outer := sqrt(r_outer * r_outer - L * L)
+	var lock_inner_full := atan(L / (x_outer - tf))
+	var lock_inner := lock_outer + float(st.ackermann) * (lock_inner_full - lock_outer)
+	var lock_single := atan(L / (x_outer - tf * 0.5))
+
+	# brakes: the stop target from 100 km/h gives the deceleration; the force follows the mass
+	var br: Dictionary = chassis.brakes
+	var v100 := 100.0 / 3.6
+	var decel := v100 * v100 / (2.0 * float(br.stop_from_100_m))
+	var brake_n := M * decel
+	var brake_rear := brake_n * (1.0 - float(br.front_share))
+
+	# drag: air (the body's drag area) plus rolling, as a linear damp matched at DRAG_REF_KMH
+	var v_ref := DRAG_REF_KMH / 3.6
+	var drag_n := 0.5 * AIR_DENSITY * float(n.drag_area_m2) * v_ref * v_ref + float(chassis.drag.rolling) * M * G
+	var linear_damp := drag_n / (M * v_ref)
+
+	# engine and gears: the mean torque over the shift band, the force share and the redline speed per gear
+	var eng: Dictionary = chassis.engines[engine_id]
+	var gb: Dictionary = chassis.gearbox
+	var ratios: Array = gb.ratios
+	var fd := float(gb.final_drive)
+	var eff := float(gb.efficiency)
+	var redline := float(eng.redline_rpm)
+	var t_mean := _mean_torque(eng.torque_nm, float(gb.shift_down_rpm), float(gb.shift_up_rpm))
+	var layout := str(chassis.drive.layout)
+	var driven := 4 if layout == "all" else 2
+	var gears := []
+	var shares := []
+	var gear_rows := []
+	for r: Variant in ratios:
+		var top := redline / 60.0 * TAU * r_tyre / (float(r) * fd) * 3.6
+		gears.append(snappedf(top, 0.01))
+		shares.append(snappedf(float(r) / float(ratios[0]), 0.0001))
+		gear_rows.append({"ratio": r, "redlineKmh": snappedf(top, 0.1), "wheelForceN": roundf(t_mean * float(r) * fd * eff / r_tyre)})
+	var shift_at := float(gb.shift_up_rpm) / redline
+	var peak := _peak_power(eng.torque_nm, float(eng.idle_rpm), redline)
+
+	var t := Tune.new()
+	t.id = str(sheet.get("id", needs_in.get("id", "platform")))
+	t.mass = M
+	t.box_half = BodyNeeds.box(n) * 0.5
+	t.box_y = sill + t.box_half.y - y_cg
+	t.body = "box"
+	t.body_lift = 0.0
+	t.model = ""
+	t.paint = Color.html(str(sheet.get("paint", "#8d9095")))
+	t.camera_view = str(sheet.get("camera_view", "wide"))
+	t.inertia = _inertia(M, m_ch, u, m_body + m_sheet, BodyNeeds.box(n), Vector2(b_x, b_y), Vector2(ch_x, ch_y), Vector2(x_cg, y_cg), L, (tf + tr) * 0.5, r_tyre)
+	t.linear_damp = linear_damp
+	var front_drives := layout != "rear"
+	var rear_drives := layout != "front"
+	var yf := r_tyre + rest - sag_f - y_cg
+	var yr := r_tyre + rest - sag_r - y_cg
+	t.wheels = [
+		[-tf * 0.5, yf, -x_cg, true, front_drives], [tf * 0.5, yf, -x_cg, true, front_drives],
+		[-tr * 0.5, yr, L - x_cg, false, rear_drives], [tr * 0.5, yr, L - x_cg, false, rear_drives],
+	]
+	t.radius = r_tyre
+	t.wheel_width = w_tyre
+	t.rest = rest
+	t.stiffness = k_mean / M
+	t.compression = crit * zb / M
+	t.relaxation = crit * zr / M
+	t.travel = travel
+	t.max_force = k_mean * (travel + float(stop.rate_x) * float(stop.last_m))
+	var ty: Dictionary = chassis.get("tyres", {})
+	for k: String in ["grip_front", "grip_rear", "grip_handbrake", "side_front", "side_rear", "side_damp"]:
+		if ty.has(k):
+			t.set(k, float(ty[k]))
+	t.max_steer = lock_single
+	t.steer_rate = float(st.rate_rad_s)
+	t.steer_return = float(st.return_rad_s)
+	t.steer_cut_max = float(st.get("cut_max", t.steer_cut_max))
+	t.steer_cut_kmh = float(st.get("cut_kmh", t.steer_cut_kmh))
+	t.engine = t_mean * float(ratios[0]) * fd * eff / r_tyre / driven
+	t.gear_force = shares
+	t.gears = gears
+	t.shift_at = shift_at
+	t.fade_share = minf(0.06, 1.0 - shift_at)
+	t.shift_pause = float(gb.shift_time_s)
+	t.reverse_share = minf(1.0, float(gb.reverse) / float(ratios[0]))
+	t.reverse_kmh = float(gb.shift_up_rpm) / 60.0 * TAU * r_tyre / (float(gb.reverse) * fd) * 3.6
+	t.brake = brake_n / t.wheels.size() * TICK
+	t.handbrake = brake_rear * float(br.handbrake_share_of_rear) * 0.5 * TICK
+
+	var report := {
+		"ok": true, "car": t.id, "chassis": str(chassis.get("id", "")), "body": str(needs_in.get("id", sheet.get("body", ""))),
+		"engine": engine_id,
+		"hardpoints": {"wheelbaseM": snappedf(L, 0.0001), "trackFrontM": snappedf(tf, 0.0001), "trackRearM": snappedf(tr, 0.0001),
+			"frontAxleZ": snappedf(-x_cg, 0.0001), "rearAxleZ": snappedf(L - x_cg, 0.0001), "wheels": t.wheels},
+		"mass": {"totalKg": snappedf(M, 0.01), "chassisKg": m_ch, "bodyKg": m_body, "sheetKg": m_sheet,
+			"unsprungKg": 4.0 * u, "comHeightM": snappedf(y_cg, 0.0001), "comBehindFrontAxleM": snappedf(x_cg, 0.0001),
+			"frontShare": snappedf(share_f, 0.0001), "axleKg": [snappedf(axle_f, 0.1), snappedf(axle_r, 0.1)],
+			"inertia": [roundf(t.inertia.x), roundf(t.inertia.y), roundf(t.inertia.z)]},
+		"springs": {
+			"front": _axle_row(k_f, corner_f, fr, sag_f, travel, axle_f, k_mean),
+			"rear": _axle_row(k_r, corner_r, rr, sag_r, travel, axle_r, k_mean),
+			"meanRateNPerM": roundf(k_mean), "tuneStiffness": snappedf(t.stiffness, 0.0001), "travelM": snappedf(travel, 0.0001),
+			"restM": snappedf(rest, 0.0001), "compression": snappedf(t.compression, 0.0001), "relaxation": snappedf(t.relaxation, 0.0001),
+			"maxForceN": roundf(t.max_force),
+		},
+		"ride": {"sillClearanceM": sill, "comHeightM": snappedf(y_cg, 0.0001), "tuneRideHeightM": snappedf(t.ride_height(G), 0.0001),
+			"tyreRadiusM": r_tyre, "tyreWidthM": w_tyre, "boxBottomM": snappedf(t.box_y - t.box_half.y + y_cg, 0.0001)},
+		"arch": arch,
+		"steering": {"turningCircleM": st.turning_circle_m, "lockOuterRad": snappedf(lock_outer, 0.0001),
+			"lockInnerRad": snappedf(lock_inner, 0.0001), "lockInnerFullAckermannRad": snappedf(lock_inner_full, 0.0001),
+			"tuneMaxSteerRad": snappedf(lock_single, 0.0001)},
+		"brakes": {"forceN": roundf(brake_n), "frontN": roundf(brake_n - brake_rear), "rearN": roundf(brake_rear),
+			"decelMs2": snappedf(decel, 0.001), "capPerWheelNs": snappedf(t.brake, 0.01), "handbrakeNs": snappedf(t.handbrake, 0.01)},
+		"drag": {"areaM2": n.drag_area_m2, "rolling": chassis.drag.rolling, "forceAtRefN": roundf(drag_n), "refKmh": DRAG_REF_KMH,
+			"linearDamp": snappedf(linear_damp, 0.00001)},
+		"engineFit": {"meanTorqueNm": snappedf(t_mean, 0.1), "peakPowerKw": snappedf(peak.x / 1000.0, 0.1), "peakPowerRpm": peak.y,
+			"engineNPerDrivenWheel": roundf(t.engine), "driven": driven, "shiftAt": snappedf(shift_at, 0.0001), "gears": gear_rows},
+		"notes": notes,
+	}
+	t.set_meta("platform_fit", report)
+	return {"ok": true, "error": "", "errors": [], "tune": t, "report": report}
+
+
+## One axle's springs: the fitted rate, the ride frequency it gives the sprung corner (the chassis's, by construction),
+## the frequency the V2 vehicle's one mean spring gives the whole corner, the static sag and the room left.
+static func _axle_row(k: float, corner: float, s: Dictionary, sag: float, travel: float, axle_kg: float, k_mean: float) -> Dictionary:
+	return {
+		"rateNPerM": roundf(k), "sprungCornerKg": snappedf(corner, 0.1), "rideHz": snappedf(sqrt(k / corner) / TAU, 0.0001),
+		"specHz": s.ride_hz, "tuneRideHz": snappedf(sqrt(k_mean / (axle_kg * 0.5)) / TAU, 0.0001),
+		"staticSagM": snappedf(sag, 0.0001), "bumpLeftM": snappedf(travel - sag, 0.0001), "droopM": snappedf(sag, 0.0001),
+		"specBumpM": s.travel_bump_m, "specDroopM": s.travel_droop_m,
+	}
+
+
+## The mean torque over an rpm band (where the gearbox keeps the engine at full throttle).
+static func _mean_torque(curve: Array, lo: float, hi: float) -> float:
+	var n := 64
+	var sum := 0.0
+	for i in n + 1:
+		sum += ChassisSpec.torque_at(curve, lerpf(lo, hi, float(i) / n))
+	return sum / (n + 1)
+
+
+## Peak power in watts and its rpm.
+static func _peak_power(curve: Array, lo: float, hi: float) -> Vector2:
+	var best := Vector2.ZERO
+	var rpm := lo
+	while rpm <= hi + 0.1:
+		var p := ChassisSpec.torque_at(curve, rpm) * rpm * TAU / 60.0
+		if p > best.x:
+			best = Vector2(p, rpm)
+		rpm += 25.0
+	return best
+
+
+## Principal inertia about the centre of mass (x pitch, y yaw, z roll, kg m2): the body as a box about its own centre,
+## the sprung frame as a slab about the chassis centre, the four unsprung corners as points at the wheel centres. The
+## vectors are (distance behind the front axle, height over the ground).
+static func _inertia(_total: float, m_ch: float, u: float, m_body: float, box: Vector3, b: Vector2, ch: Vector2, cg: Vector2,
+		L: float, track: float, r_tyre: float) -> Vector3:
+	var i := _box_i(m_body, box.x, box.y, box.z, Vector2(b.x - cg.x, b.y - cg.y))
+	i += _box_i(m_ch - 4.0 * u, track, FRAME_H, L + FRAME_OVERHANG, Vector2(ch.x - cg.x, ch.y - cg.y))
+	for z: float in [0.0, L]:
+		var dz := z - cg.x
+		var dy := r_tyre - cg.y
+		var dx := track * 0.5
+		i += 2.0 * u * Vector3(dy * dy + dz * dz, dx * dx + dz * dz, dx * dx + dy * dy)
+	return i
+
+
+## A box's inertia about its centre moved by `off` (along, up) to the centre of mass (parallel axes).
+static func _box_i(m: float, w: float, h: float, l: float, off: Vector2) -> Vector3:
+	var own := m / 12.0 * Vector3(h * h + l * l, w * w + l * l, w * w + h * h)
+	return own + m * Vector3(off.y * off.y + off.x * off.x, off.x * off.x, off.y * off.y)
+
+
+static func _fail(err: String, details: Array) -> Dictionary:
+	return {"ok": false, "error": err, "errors": details, "tune": null, "report": {"ok": false, "error": err, "details": details}}

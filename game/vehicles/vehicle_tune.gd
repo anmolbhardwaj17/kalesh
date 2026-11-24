@@ -33,6 +33,9 @@ extends Resource
 ## Repaint the model's paint with `paint` (false keeps the model's own colour).
 @export var model_paint := true
 @export var paint := Color(0.95, 0.76, 0.0)
+## How far above the collision box bottom the plain "box" body starts, so the wheels show under it (a platform car's
+## fitted box body sits on its sill: 0, P2-324).
+@export var body_lift := 0.12
 ## The chase camera view this vehicle starts in ("wide" or "close", GAME.md: the auto uses the close chase).
 @export var camera_view := "wide"
 
@@ -117,10 +120,15 @@ func wheelbase() -> float:
 	return hi - lo
 
 
-## Height of the origin over flat ground at rest (the suspension loaded by gravity).
+## Height of the origin over flat ground at rest (the suspension loaded by gravity). The mean sag of the wheels is
+## g / (stiffness x wheels) whatever the load on each, so it uses the mean hardpoint height (a platform car sets each
+## axle's hardpoints apart so its body sits level, P2-324; the hand written tunes have all wheels at one height).
 func ride_height(gravity: float = 9.8) -> float:
 	var sag := gravity / (stiffness * wheels.size())
-	return radius + (rest - sag) - float(wheels[0][1])
+	var y := 0.0
+	for w in wheels:
+		y += float(w[1])
+	return radius + (rest - sag) - y / wheels.size()
 
 
 func force_share(gear: int) -> float:
