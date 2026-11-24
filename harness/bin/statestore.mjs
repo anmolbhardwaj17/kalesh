@@ -45,6 +45,35 @@ export function stateInfo(root) {
   return info;
 }
 
+/**
+ * The git common dir of a checkout, read from the files alone (P2-270): no git process, no environment variable. A main
+ * checkout's .git folder, or for a linked worktree the folder its ".git" file points at, followed by that folder's "commondir".
+ * Null when the root is not a git checkout (a scratch copy made by a test).
+ */
+export function commonDirOf(root) {
+  const dotgit = path.join(path.resolve(root), '.git');
+  let st;
+  try { st = fs.statSync(dotgit); } catch { return null; }
+  if (st.isDirectory()) return dotgit;
+  let gitdir;
+  try { const m = /^gitdir:\s*(.+)$/m.exec(fs.readFileSync(dotgit, 'utf8')); if (!m) return null; gitdir = path.resolve(path.dirname(dotgit), m[1].trim()); }
+  catch { return null; }
+  try { return path.resolve(gitdir, fs.readFileSync(path.join(gitdir, 'commondir'), 'utf8').trim()); } catch { return gitdir; }
+}
+
+/**
+ * A live (not committed) file of harness/state that every checkout and every process must share, such as agents.json (P2-270):
+ * <common dir>/harness-state/harness/state/<name>, the same folder as the state tree's files. Resolved from the files alone, so
+ * the cwd, a failing git, VITEST or HARNESS_STATE=local can never send one process to a different copy. A root that is not a
+ * git checkout (a scratch copy) keeps it in its own harness/state.
+ */
+export function liveStateFile(root, name) {
+  const common = commonDirOf(root);
+  return common ? path.join(common, TREE_NAME, 'harness', 'state', name) : path.join(path.resolve(root), 'harness', 'state', name);
+}
+/** The live files ensureTree keeps when it (re)creates the tree folder. */
+export const LIVE_FILES = ['agents.json'];
+
 const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 
@@ -80,6 +109,8 @@ function ensureTree(info) {
   try {
     if (fs.existsSync(path.join(info.tree, '.git'))) return info.tree;
     git(info.root, ['worktree', 'prune']);
+    const keep = {}; // live files written before the tree existed (P2-270) survive its creation
+    for (const f of LIVE_FILES) { try { keep[f] = fs.readFileSync(path.join(info.tree, 'harness', 'state', f)); } catch { /* none */ } }
     try { fs.rmSync(info.tree, { recursive: true, force: true }); } catch { /* none */ }
     const base = baseRef(info);
     let r = git(info.root, ['worktree', 'add', '--detach', '--no-checkout', info.tree, base]);
@@ -87,6 +118,7 @@ function ensureTree(info) {
     git(info.tree, ['sparse-checkout', 'set', '--no-cone', '/harness/state/']);
     r = git(info.tree, ['checkout', '--detach', base]);
     if (!r.ok) throw new Error(`cannot check out the state worktree: ${r.err}`);
+    for (const [f, bytes] of Object.entries(keep)) { try { fs.mkdirSync(path.join(info.tree, 'harness', 'state'), { recursive: true }); fs.writeFileSync(path.join(info.tree, 'harness', 'state', f), bytes); } catch { /* best effort */ } }
     return info.tree;
   } finally { release(); }
 }

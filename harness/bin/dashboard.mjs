@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 import { debtList, PARTIAL } from './partials.mjs';
 import { forcedList } from './deps.mjs';
 import { openList as openPromises, emptyList as emptyPromises } from './promises.mjs';
-import { PATHS, ROOT, R, H, config, readJSON, readJSONL, appendJSONL, nowISO, git, manifest, manifestEntry, statusOf, stateWrite } from './lib.mjs';
+import { PATHS, ROOT, R, H, config, readJSON, readJSONL, appendJSONL, nowISO, recentCommits, manifest, manifestEntry, statusOf, stateWrite } from './lib.mjs';
 import { perfSummary } from './perfgate.mjs';
 import { readNotices, openNotices } from './notice.mjs';
 import { readAgents } from './agents.mjs';
@@ -250,6 +250,7 @@ function buildState() {
   const mc = milestoneCounts(milestones, mstatus, scripts);
   const cfg = config();
   const agents = readAgents(AGENTS_FILE);
+  const commits = recentCommits([ROOT, MAIN]);
   const reqs = { images: req(PATHS.reqAssets, 'requests'), sfx: req(PATHS.reqSfx, 'requests'), music: req(PATHS.reqMusic, 'requests'), voices: voice.voices || [], lines: (voice.lines || []).map((l) => ({ ...l, status: statusOf(l.id, l, man), file: man.audio?.[l.id]?.path || null })) };
   return {
     now: nowISO(),
@@ -291,11 +292,14 @@ function buildState() {
     requests: reqs,
     inbox,
     notices: openNotices(readNotices()),
-    // Agents now (P2-050): one line per running builder or verifier, from harness/state/agents.json.
+    // Agents now (P2-050): one line per running builder or verifier, from PATHS.agents (P2-270: the one shared file).
     agents,
+    agentsFile: AGENTS_FILE,
     processes: processesInfo(),
     journal: tail(PATHS.journal, 80),
-    commits: git('log --oneline -12').split('\n').filter(Boolean),
+    // P2-270: the checkout's newest commits (the main checkout when this root is gone); the reason when git log fails.
+    commits: commits.commits,
+    commitsError: commits.error,
     playCommand: PLAY_COMMAND,
     play: playInfo(),
     // P2-222: the grey test panel, the perf trend and "For you now" (dashview.mjs).

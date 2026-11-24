@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { execSync, execFileSync } from 'node:child_process';
-import { stateBase, stateFile, beginWrite, endWrite, withStateWrite } from './statestore.mjs';
+import { stateBase, stateFile, beginWrite, endWrite, withStateWrite, liveStateFile } from './statestore.mjs';
 
 // HARNESS_ROOT points the whole harness at a scratch copy (tests run in one); it is never set in normal use.
 export const ROOT = process.env.HARNESS_ROOT ? path.resolve(process.env.HARNESS_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -30,7 +30,9 @@ export const PATHS = {
   // P2-134: replan items, owner notes triaged as direction (harness/bin/triage.mjs); open ones make `next` print REPLAN.
   get replan() { return SP('replan.json'); },
   // Agents now (P2-050): who is working, one line each, managed with harness/bin/agents.mjs. Live file, not committed.
-  get agents() { return SP('agents.json'); },
+  // P2-270: one path for every process (agents.mjs, the dashboard) from any checkout, cwd or env: <common>/harness-state/
+  // harness/state/agents.json, resolved from the files alone (statestore.mjs liveStateFile), never the checkout's own copy.
+  get agents() { return liveStateFile(ROOT, 'agents.json'); },
   // Milestones: the playable end-to-end units of the game (levels, missions, stages, quests). Word and files in kit.config.json.
   get milestoneStatus() { return SP('milestones_status.json'); },
   milestones: H('data', 'milestones.json'),
@@ -108,6 +110,21 @@ export function appendJournal(line) {
 export function git(cmd) {
   try { return execSync(`git ${cmd}`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); }
   catch { return ''; }
+}
+
+/**
+ * The newest commits of the first folder in `dirs` where git log works (P2-270: the dashboard Commits list said "No commits
+ * yet" when its one git call failed silently). { commits: ['<sha> <subject>', ...], error: null } or { commits: [], error }
+ * naming why, so the page can show the reason instead of an empty list. `run` is for tests.
+ */
+export function recentCommits(dirs, n = 12, run = (dir) => execFileSync('git', ['-C', dir, 'log', '--oneline', `-${n}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 15000 })) {
+  let error = 'no folder to read';
+  for (const dir of [...new Set(dirs.filter(Boolean))]) {
+    if (!fs.existsSync(dir)) { error = `${dir} does not exist`; continue; }
+    try { return { commits: String(run(dir)).split('\n').map((l) => l.trim()).filter(Boolean), error: null }; }
+    catch (e) { error = `git log in ${dir} failed: ${String(e.stderr || e.message || e).trim().split('\n')[0]}`; }
+  }
+  return { commits: [], error };
 }
 
 // Parse "--flag value" and "--flag=value" plus positionals. `booleans` (P5-089) names flags that never take a value, so

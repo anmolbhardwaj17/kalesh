@@ -623,7 +623,7 @@ function renderOverview() {
     <h2>Verification</h2>${v}
     ${liveStrip()}
     <div class="cols"><div><h2>Recent work</h2><ul class="journal">${S.journal.slice(-10).reverse().map((l) => `<li>${esc(l.slice(2))}</li>`).join('') || '<li class="muted">Nothing yet</li>'}</ul></div>
-    <div><h2>Commits</h2><ul class="journal">${S.commits.map((c) => `<li>${esc(c)}</li>`).join('') || '<li class="muted">No commits yet</li>'}</ul></div></div>`;
+    <div><h2>Commits</h2><ul class="journal">${(S.commits || []).map((c) => `<li>${esc(c)}</li>`).join('') || `<li class="muted">${S.commitsError ? `Commits not read: ${esc(S.commitsError)}` : 'No commits yet'}</li>`}</ul></div></div>`;
 }
 
 // Review state of a delivered image: being checked, checked ok (with game fit), or nothing yet.
