@@ -26,9 +26,9 @@ const DAMP_M := 1.8
 ## The lodges: walls over the plinth (m), a single storey and its parapet; the fort's stone, dustier and lighter than
 ## round 1's dark brown (the verifier: "plain dark boxes"), as greyed as the fort's own (P2-316, red_fort_gate.gd RED).
 const LODGE_H := 3.6
-const LODGE := Color("#8a6b69")
-const LODGE_DARK := Color("#6c5352")
-const LODGE_LIGHT := Color("#9a7a78")
+const LODGE := Color("#5b4547")
+const LODGE_DARK := Color("#473637")
+const LODGE_LIGHT := Color("#665052")
 const DOOR_PAINT := Color("#4d5a4c")
 ## The forecourt's floodlights: 6 m out from the lit face, 0.3 of the part's depth either side of its middle (gate_lamps).
 const FLOOD_OUT := 6.0
@@ -219,11 +219,71 @@ static func lamp(m: KitMesh, l: Dictionary) -> void:
 	m.use(keep, mat)
 
 
+## The plinth and the chhajja band of a range of touching lodges (`rooms`, P2-316 round 2): one plinth and one band
+## round their joined outline, at the level of the highest room's ground (a room's own, at its own level, ended in a
+## stub and a slanted wedge where it met the next; the default square join cut every outside corner on a slant).
+## Mitred corners; the band a slab 0.6 m proud of the walls with its underside, its middle hidden inside the rooms.
+## Returns the rooms' floor level (NAN: no rooms, or level 2 on, where lodges are not drawn).
+static func lodge_range(m: KitMesh, rooms: Array, lod: int) -> float:
+	if lod >= 2 or rooms.is_empty():
+		return NAN
+	var foot := -INF
+	var y0 := INF
+	var outline: Array = []
+	for b: Dictionary in rooms:
+		var poly := Gate._poly(b.ring)
+		if poly.size() < 3:
+			continue
+		foot = maxf(foot, float(b.top) + 0.5)
+		y0 = minf(y0, float(b.base) - 1.0)
+		outline.append(poly)
+	if outline.is_empty():
+		return NAN
+	var keep := m.part
+	m.use(keep, "lodge")
+	var top := foot + LODGE_H
+	for ring: PackedVector2Array in _joined(outline, 0.25):
+		m.prism(ring, y0, foot, LODGE_DARK, LODGE_LIGHT.darkened(0.05))
+	for ring: PackedVector2Array in _joined(outline, 0.6):
+		m.prism(ring, top - 1.01, top - 0.79, LODGE_LIGHT, LODGE_LIGHT, false)
+		m.cap(ring, top - 1.01, LODGE_LIGHT.darkened(0.1), false)
+	m.use(keep)
+	return foot
+
+
+## The outlines `polys` each grown by `by` metres with mitred corners, joined where they meet (outer rings only).
+static func _joined(polys: Array, by: float) -> Array:
+	var out: Array = []
+	for poly: PackedVector2Array in polys:
+		var grown := Geometry2D.offset_polygon(poly, by, Geometry2D.JOIN_MITER)
+		if not grown.is_empty():
+			out.append(grown[0])
+	var merged := true
+	while merged and out.size() > 1:
+		merged = false
+		for i in out.size():
+			for j in range(i + 1, out.size()):
+				var u := Geometry2D.merge_polygons(out[i], out[j])
+				var outer: Array = []
+				for g: PackedVector2Array in u:
+					# (a hole of the union winds the other way)
+					if Geometry2D.is_polygon_clockwise(g) == Geometry2D.is_polygon_clockwise(out[i]):
+						outer.append(g)
+				if outer.size() == 1:
+					out[i] = outer[0]
+					out.remove_at(j)
+					merged = true
+					break
+			if merged:
+				break
+	return out
+
+
 ## A lodge on the open ground outside the fort (a ticket or security room): a single storey of dusty sandstone on a
 ## plinth, a chhajja band, a plain parapet, and on its long faces bays of barred windows in arched
 ## frames with a pair of painted iron doors in the middle of the longest face (round 1: "plain dark boxes"). Not drawn
-## far off (level 2 on).
-static func lodge(m: KitMesh, b: Dictionary, lod: int) -> void:
+## far off (level 2 on). It stands on its range's plinth at `foot` (lodge_range).
+static func lodge(m: KitMesh, b: Dictionary, lod: int, foot := NAN) -> void:
 	if lod >= 2:
 		return
 	var poly := Gate._poly(b.ring)
@@ -231,14 +291,9 @@ static func lodge(m: KitMesh, b: Dictionary, lod: int) -> void:
 		return
 	var keep := m.part
 	m.use(keep, "lodge")
-	var y0 := float(b.base) - 1.0
-	var foot := float(b.top) + 0.5
+	if is_nan(foot):
+		foot = float(b.top) + 0.5
 	var top := foot + LODGE_H
-	var plinth := Geometry2D.offset_polygon(poly, 0.25)
-	if plinth.size() == 1:
-		m.prism(plinth[0], y0, foot, LODGE_DARK, LODGE_LIGHT.darkened(0.05))
-	else:
-		m.prism(poly, y0, foot, LODGE_DARK, Color(0, 0, 0, 0))
 	m.prism(poly, foot, top, LODGE, LODGE_LIGHT.darkened(0.12))
 	var area := KitMesh._area(poly)
 	var longest := 0.0
@@ -257,7 +312,6 @@ static func lodge(m: KitMesh, b: Dictionary, lod: int) -> void:
 		var yaw := atan2(-d.y, d.x)
 		var mid := Vector3((a2.x + b2.x) * 0.5, top, (a2.y + b2.y) * 0.5)
 		m.box(mid + Vector3(0, 0.39, 0) - o * 0.12, Vector3(len, 0.78, 0.26), LODGE, yaw, false, false)
-		m.box(Vector3((a2.x + b2.x) * 0.5, top - 0.9, (a2.y + b2.y) * 0.5) + o * 0.3, Vector3(len, 0.22, 0.6), LODGE_LIGHT, yaw, false, false)
 		if lod == 0 and len > 6.0:
 			var lb := Basis(Vector3.UP, yaw)
 			if (lb * Vector3(0, 0, -1)).dot(o) < 0.0:
@@ -267,7 +321,8 @@ static func lodge(m: KitMesh, b: Dictionary, lod: int) -> void:
 			var door := na / 2 if absf(len - longest) < 0.01 else -1
 			for i in na:
 				var pa := a2.lerp(b2, (i + 0.5) / float(na))
-				m.push(Transform3D(lb, Vector3(pa.x, foot + 0.15, pa.y)))
+				# (the bay stands on the plinth: 15 cm up, its jambs hung over a gap of shadow at 3 m, P2-316 round 2)
+				m.push(Transform3D(lb, Vector3(pa.x, foot, pa.y)))
 				if i == door:
 					# a pair of painted iron doors in an arched frame: two leaves a hand proud of the dark opening, a
 					# meeting line between them (the jali fanlight of the metro lodge's doors cost 400 triangles a room)

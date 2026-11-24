@@ -41,7 +41,8 @@ const VIEWS = [
   // P2-316: a lodge window at 3 m on a sunlit face (sill, casements, glass, bars), and the barbican at 30 m on the
   // forecourt (the stone's colour and wear at the critic's 2, 10 and 30 m)
   ['rf_lodge_win_3m', 1440.7, -4225.6, 1.7, 1440.9, -4228.6, 1.9],
-  ['rf_barbican_30m', 1438.0, -4292.0, 1.7, 1472.0, -4300.0, 7.0],
+  // (round 2: 30 m to the face along the view; it stood 34 m off)
+  ['rf_barbican_30m', 1442.1, -4293.0, 1.7, 1472.0, -4300.0, 7.0],
   // the barricade line's opening at 10 m, with the crowd (shoot with people=on)
   ['rf_opening_10m', 1345.0, -4296.0, 1.7, 1356.0, -4308.0, 1.0],
 ];

@@ -30,9 +30,13 @@ const Fill := preload("res://world/landmarks/parts_fill.gd")
 ## the afternoon sun and the grade warm the albedo about 10 degrees and raise its saturation by two thirds, so the
 ## albedo sits cooler and greyer than the photo (a dusty mauve red-brown; first try #805e5a read hue 16.5, sat 0.48). Its dressed trim a shade lighter; RED_DARK is the
 ## dark of a recess (the foot's damp is the stone's weathering: material_library.gd LANDMARK_STONE_OPTS red_fort).
-const RED := Color("#806161")
-const RED_DARK := Color("#5e4646")
-const RED_LIGHT := Color("#8f7070")
+## Round 2 (the verifier: value 0.2 too bright and 8 degrees too orange, hue 5 to 8, value 0.35 to 0.42 in the photo):
+## matched by hue, saturation and value at 2, 10 and 30 m (rf_barbican_2m, _10m, _30m at 15:00), a dark mauve albedo
+## that the warm sun and grade turn red-brown: 2 m hue 6, sat 0.44, value 0.41; 10 m hue 9, sat 0.43, value 0.43. At
+## 30 m the afternoon haze (fog 0.0026, a buff fog colour) adds about 8 degrees of hue (fog off: 30 m reads as 2 m).
+const RED := Color("#533b41")
+const RED_DARK := Color("#3c2b30")
+const RED_LIGHT := Color("#5d444c")
 ## The colour of a face's foot (its first 3 to 4 m): on level 0 the stone itself, whose weathering draws the rising
 ## damp; on the far levels (no weathering there) a shade toward RED_DARK, so the foot still reads darker from afar.
 static func foot_col(lod: int) -> Color:

@@ -102,6 +102,14 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 		if gk >= 0:
 			best = "gate%d" % gk
 		m.use(best if best != "" else "blocks")
+		# touching rooms out on the ground stand as one range: one plinth and one chhajja band round them all, at the
+		# level of the highest (P2-316 round 2: each room's own, 13 cm apart, ended in a stub and a wedge at the joint)
+		var rooms: Array = []
+		for k: int in group:
+			var b: Dictionary = blocks[k]
+			if Gate.barbican_of(b, gates) < 0 and Gate.outside(b, runs, gates):
+				rooms.append(b)
+		var room_foot := Ground.lodge_range(m, rooms, lod)
 		for k: int in group:
 			var b: Dictionary = blocks[k]
 			var bk := Gate.barbican_of(b, gates)
@@ -109,7 +117,7 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 				Barbican.barbican(m, b, gates[bk], lod)
 			elif Gate.outside(b, runs, gates):
 				# a ticket or security room out on the forecourt or the Lal Qila ground (P2-311: not a rampart block)
-				Ground.lodge(m, b, lod)
+				Ground.lodge(m, b, lod, room_foot)
 			else:
 				_block(m, b, lod)
 	var lamps := _lights(m, kit, gates, lod, part_at)
@@ -445,7 +453,7 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 		# own worn sandstone ("lodge": material_library.gd LANDMARK_LODGE) and a browner, weathered red
 		m.use(m.part, "lodge")
 		# the plinth a hand proud of the walls with a lighter top; the walls start on it
-		var plinth := Geometry2D.offset_polygon(poly, 0.25)
+		var plinth := Geometry2D.offset_polygon(poly, 0.25, Geometry2D.JOIN_MITER)
 		if plinth.size() == 1:
 			m.prism(plinth[0], y0, foot, LODGE_DARK, LODGE_LIGHT.darkened(0.05))
 		else:
